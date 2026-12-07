@@ -404,11 +404,24 @@ def make_materials():
     plain("POTR_SP_Interior_Shelving", (0.55, 0.56, 0.52), 0.5, 0.3)
     plain("POTR_SP_Interior_Books", (0.25, 0.14, 0.08), 0.8, 0, 0.8, 30)
     plain("POTR_SP_Interior_Cabinet", (0.42, 0.35, 0.25), 0.6)
-    plain("POTR_SP_Interior_DoorWood", (0.30, 0.17, 0.08), 0.5)
+    plain("POTR_SP_Interior_DoorWood", (0.42, 0.25, 0.11), 0.5)  # r03: flush medium-oak doors (interior_layout.md)
     plain("POTR_SP_Interior_Restroom_Partition", (0.45, 0.47, 0.50), 0.4, 0.2)
     plain("POTR_SP_Interior_Porcelain", (0.85, 0.85, 0.83), 0.2)
     plain("POTR_SP_Interior_DonorWall", (0.20, 0.13, 0.07), 0.4)
     plain("POTR_SP_Interior_Plant", (0.04, 0.12, 0.03), 0.8)
+    # r03 materials (interior_layout.md: smartlab_potr141 sheet, study2016 lab photos/CAD notes)
+    checker("POTR_SP_Interior_Carpet_TanTile", (0.30, 0.24, 0.17), (0.25, 0.20, 0.14), 1.64, 1.0)  # 24-inch tiles, quarter-turn
+    plain("POTR_SP_Interior_CoveBase_Dark", (0.03, 0.025, 0.02), 0.5)
+    plain("POTR_SP_Interior_Pegboard", (0.50, 0.50, 0.48), 0.7, 0, 0.6, 120)
+    plain("POTR_SP_Interior_Whiteboard", (0.86, 0.86, 0.85), 0.15)
+    plain("POTR_SP_Interior_Metal_Blue", (0.12, 0.20, 0.30), 0.45, 0.5)
+    plain("POTR_SP_Interior_Cubicle_Fabric", (0.33, 0.33, 0.34), 0.95)
+    plain("POTR_SP_Interior_Water", (0.05, 0.16, 0.20), 0.05)
+    plain("POTR_SP_Interior_Net", (0.08, 0.08, 0.08), 0.8)
+    plain("POTR_SP_Interior_Cabinet_RedOrange", (0.55, 0.13, 0.04), 0.5)
+    plain("POTR_SP_Interior_Metal_DarkFrame", (0.06, 0.055, 0.05), 0.45, 0.6)
+    plain("POTR_SP_Interior_ExposedAggregate", (0.48, 0.44, 0.38), 0.95, 0, 0.7, 60)
+    plain("POTR_SP_Tree_Bark", (0.12, 0.09, 0.07), 0.95, 0, 0.4, 20)
 
 
 def shrub(acc, cx, cy, z0, r, h, mat, seed=0, n=10):
@@ -449,7 +462,7 @@ RESOLVE_STATS = {}
 RANK_MAT = {
     "POTR_SP_Frame_DarkBronze": 3, "POTR_SP_Rail_Metal": 3, "POTR_SP_Interior_Metal_Grey": 3,
     "POTR_SP_Glass_Window": 3, "POTR_SP_Glass_Storefront": 3, "POTR_SP_Interior_LightPanel": 3,
-    "POTR_SP_Interior_DoorWood": 3, "POTR_SP_Interior_ElevatorSteel": 3,
+    "POTR_SP_Interior_DoorWood": 3, "POTR_SP_Interior_ElevatorSteel": 3, "POTR_SP_Interior_Metal_DarkFrame": 3,
     "POTR_SP_Precast_Coping": 2, "POTR_SP_Roof_Membrane": 2,
     "POTR_SP_Concrete": 0, "POTR_SP_Concrete_Foundation": 0,
 }

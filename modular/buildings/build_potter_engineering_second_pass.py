@@ -16,6 +16,10 @@ second-pass geometry built by modular/buildings/second_pass/build_potter_enginee
 r02: brief 1.5 below-grade ruling (2026-12-07): no geometry below grade (z 0). The basement and mezzanine M060 are
 documented in research/second_pass/buildings/potter_engineering/interior_layout.md, not modelled; lib.clip_below_grade()
 is a safety net whose counts are written to the build report (below_grade).
+
+r03: east F1 bays per research answer 7 (room 102 storefronts, blank bays), tower doors/slots on the straight east
+walls, west brick triplets, NE/SE canopies abutting the towers, penthouse strip/arm walls, roof equipment, plaza trees
+and curb, room 102 open to lobby 1H01, room 141 per the SMART-lab sheet, wall base, finish colours.
 """
 import hashlib
 import json
@@ -27,7 +31,7 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix
 
-REVISION = "r02"
+REVISION = "r03"
 BUILDING = "potter_engineering"
 SCENE, COLL, ROOT = "Building_potter_engineering", "Asset_potter_engineering", "AssetRoot_potter_engineering"
 KEEP_PREFIXES = ("POTR_Historic2016_Lab205_", "POTR_R205_")

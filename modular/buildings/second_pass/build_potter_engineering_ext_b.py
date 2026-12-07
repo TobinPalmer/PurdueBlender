@@ -8,6 +8,7 @@ from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE
 
 MEM, EQ, RAIL = "POTR_SP_Roof_Membrane", "POTR_SP_Equipment", "POTR_SP_Rail_Metal"
 RED, PLANT, MULCH, BOLL = "POTR_SP_RedMetal_StandingSeam", "POTR_SP_Planting", "POTR_SP_Mulch", "POTR_SP_Bollard_Yellow"
+BARK = "POTR_SP_Tree_Bark"
 AHU, LIGHT, DECK = "POTR_SP_Interior_AHU", "POTR_SP_Interior_LightPanel", "POTR_SP_Interior_SteelDeck"
 
 # Plan rectangles of the full-height block (x0, y0, x1, y1, exterior flags W, S, E, N)
@@ -229,15 +230,16 @@ def build_entrances():
                 if cx < x1 - 0.1 and cy < y1 - 0.1:
                     shrub(pl, cx, cy, 0.12, 0.30 + 0.04 * ((k + 2 * j) % 3), 0.42 + 0.08 * ((k + j) % 3), PLANT, seed=k * 7 + j)
     # --- SE corner entrance (doors in the SE bay, y 2.67) ---
-    box(can, 54.0, -2.0, 3.55, 58.8, 2.67, 3.85, PRE, under(MEM, PRE))
-    paneled(can, Frame(54.0, -2.0, 1, 0), 0.0, 4.8, -0.2, 0.0, 3.1, 4.0)
-    paneled(can, Frame(58.8, -2.0, 0, 1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0)
-    paneled(can, Frame(54.0, 2.67, 0, -1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0)
-    for x in (54.35, 58.45):
-        box(can, x - 0.15, -1.85, 0.61, x + 0.15, -1.55, 3.1, PRE)
+    # r03 [E: dscf1157 SE photo, RA7 f]: the canopy abuts the SE tower east wall (x 52.7, embedded 0.1 m) like the NE
+    # one; 3 fascia panels on the south face, 2 on the east return, no west fascia; one brick pier at the SE corner
+    # replaces the two precast posts (which stood on the landing edge 0.61 m above grade).
+    box(can, 52.6, -2.0, 3.55, 58.8, 2.67, 3.85, PRE, under(MEM, PRE))
+    paneled(can, Frame(52.6, -2.0, 1, 0), 0.0, 6.2, -0.2, 0.0, 3.1, 4.0, 2.1)
+    paneled(can, Frame(58.8, -2.0, 0, 1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0, 2.3)
+    box(can, 58.3, -1.98, 0.0, 58.75, -1.5, 3.1, BRICK)
     box(site, 52.7, -0.6, 0.0, 58.8, 2.67, 0.61, CONC)
     steps_down(site, 52.7, 58.8, -0.6, -1, n=4)
-    for x in (53.2, 55.75, 58.3):
+    for x in (53.2, 55.75, 57.95):
         rail_run(rail, (x, -0.6, 0.61), (x, -1.5, 0.15), posts=2)
     rail_run(rail, (58.75, -0.5, 0.61), (58.75, 2.5, 0.61), posts=3)
 
@@ -246,7 +248,8 @@ def build_dock():
     acc = bucket("POTR_SP_Ext_Dock_Canopy", "E")
     plat = bucket("POTR_SP_Ext_Dock_Platform", "Est")
     box(acc, 6.0, 42.0, 4.5, 18.3, 46.5, 4.9, CONC, under(MEM, CONC))
-    paneled(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.25, 0.0, 4.1, 5.3, 1.55)
+    # r03: 6 fascia panels on the long north face (RA7 f: study_2016_loading_dock.jpeg); west return stays 3 (Est)
+    paneled(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.25, 0.0, 4.1, 5.3, 2.05)
     paneled(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.25, 0.0, 4.1, 5.3, 1.5)
     fbox(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.28, 0.03, 5.3, 5.38, COP)
     fbox(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.28, 0.03, 5.3, 5.38, COP)
@@ -296,17 +299,26 @@ def build_plaza():
     steps_down(acc, 1.6, 5.4, 19.3, -1, top=0.6, n=4)
     for x in (1.75, 5.25):
         rail_run(bucket("POTR_SP_Ext_Entrance_Rails", "Est"), (x, 19.3, 0.6), (x, 18.4, 0.15), posts=2)
-    # raised planter along the building
-    box(par, 6.7, 23.3, 0.6, 8.7, 32.5, 1.05, BRICK)
-    box(par, 6.75, 23.35, 1.05, 8.65, 32.45, 1.06, MULCH)
+    # r03 [E: civil plan p.67 'West Plaza 3-Tree Planter', IndianaMap ortho 2023, cam18 2015; Est: positions, sizes]:
+    # planter strip along the wall x 7.1-8.7, y 22.8-31.0 (CAD p.175 outline; raised vs sunken unresolved -> RR8),
+    # an E-W brick curb at y ~26.6 and three small deciduous trees in tree pits on the southern deck.
+    box(par, 7.1, 22.8, 0.6, 8.7, 31.0, 1.05, BRICK)
+    box(par, 7.15, 22.85, 1.05, 8.65, 30.95, 1.06, MULCH)
     pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
-    for k in range(16):
-        y = 23.8 + k * 0.55
-        shrub(pl, 7.55 + 0.1 * math.sin(1.3 * k), y, 1.03, 0.36 + 0.04 * (k % 3), 0.42 + 0.07 * ((k * 2) % 3), PLANT, seed=40 + k)
+    for k in range(14):
+        y = 23.3 + k * 0.55
+        shrub(pl, 7.7 + 0.08 * math.sin(1.3 * k), y, 1.03, 0.30 + 0.04 * (k % 3), 0.42 + 0.07 * ((k * 2) % 3), PLANT, seed=40 + k)
         if k % 2 == 0:
-            shrub(pl, 8.15, y + 0.27, 1.03, 0.3, 0.36 + 0.05 * (k % 3), PLANT, seed=80 + k)
-    # benches on the deck
-    for y in (27.0, 36.0, 40.0):
+            shrub(pl, 8.25, y + 0.27, 1.03, 0.26, 0.36 + 0.05 * (k % 3), PLANT, seed=80 + k)
+    box(par, 0.72, 26.45, 0.6, 7.1, 26.75, 1.0, BRICK)
+    box(par, 0.69, 26.42, 1.0, 7.1, 26.78, 1.05, COP)
+    trunks = bucket("POTR_SP_Ext_Site_Tree_Trunks", "Est")
+    for i, (tx, ty) in enumerate(((3.0, 21.3), (5.7, 22.7), (3.3, 24.9))):
+        box(par, tx - 0.6, ty - 0.6, 0.6, tx + 0.6, ty + 0.6, 0.62, MULCH)
+        cyl(trunks, tx, ty, 0.12, 0.62, 2.8, BARK, 10)
+        shrub(pl, tx, ty, 2.4, 1.7 - 0.1 * i, 4.8 - 0.3 * i, PLANT, seed=120 + 9 * i, n=14)
+    # benches on the deck (r03: the y 27 bench moved to y 28.6, clear of the dividing curb)
+    for y in (28.6, 36.0, 40.0):
         box(acc, 2.2, y - 0.9, 0.6, 2.7, y + 0.9, 1.05, CONC)
     # deck plinth walls (above grade part only; the basement rooms B047-B049 below are documented, not modelled)
     fd = bucket("POTR_SP_Ext_Foundation_Walls", "Est")

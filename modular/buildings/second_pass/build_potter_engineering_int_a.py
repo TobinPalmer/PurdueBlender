@@ -130,7 +130,7 @@ def tower_stairs(tag, tw, y_mouth):
         box(lights, cx - 0.6, min(ya, yb), zl + 2.0, cx + 0.6, max(ya, yb), zl + 2.06, LIGHT)
     if BELOW_GRADE:
         fbox(walls, F, 1.4, 4.76, -0.1, 0.1, ZB, Z1, WALL)
-    fbox(walls, F, 1.4, 4.48, -0.1, 0.1, Z1, Z3 + 2.9, WALL)
+    fbox(walls, F, 1.4, 4.48, -0.1, 0.1, Z1, Z3 + 2.9, "POTR_SP_Interior_ExposedAggregate")  # r03: exposed-aggregate stairwell walls (study2016 pp. 159, 188)
     rail_run(rails, F.P(1.4, -hw + 0.05, Z3), F.P(1.4, -0.1, Z3), posts=2)
     # partition with a door across the tower mouth on every floor
     M = Frame(cx - rin - 0.05, y_mouth, 1, 0)
@@ -139,9 +139,9 @@ def tower_stairs(tag, tw, y_mouth):
     for z in ((ZB,) if BELOW_GRADE else ()) + (Z1, Z2, Z3):
         top = (Z1 - 0.4) if z == ZB else z + 3.87
         holes_wall(walls, M, 0.0, L, d0, d1, z, top, [(L / 2 - 0.5, L / 2 + 0.5, z, z + 2.1)], WALL)
-        fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
-        fbox(rails, M, L / 2 + 0.5, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
-        fbox(rails, M, L / 2 - 0.55, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z + 2.1, z + 2.15, MGREY)
+        fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, "POTR_SP_Interior_Metal_DarkFrame")
+        fbox(rails, M, L / 2 + 0.5, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z, z + 2.15, "POTR_SP_Interior_Metal_DarkFrame")
+        fbox(rails, M, L / 2 - 0.55, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z + 2.1, z + 2.15, "POTR_SP_Interior_Metal_DarkFrame")
         dl0, dl1 = (-0.07, 0.0) if sgn > 0 else (0.0, 0.07)  # wall light above the door, tower side
         fbox(lights, M, L / 2 - 0.3, L / 2 + 0.3, dl0, dl1, z + 2.3, z + 2.4, LIGHT)
 

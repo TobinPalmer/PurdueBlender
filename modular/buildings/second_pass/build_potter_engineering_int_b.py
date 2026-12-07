@@ -5,11 +5,13 @@ accurate to about +/-0.5 m. Door positions are estimates (one per room on its co
 """
 import math
 
-from build_potter_engineering_lib import (Frame, box, bucket, fbox, quad_up)
+from build_potter_engineering_lib import (Frame, add_poly, box, bucket, fbox, quad_up)
 from build_potter_engineering_ext_a import (WALL, ZB, Z1, Z2, Z3, holes_wall)
 from build_potter_engineering_int_a import (B060A, CARPET, CEIL_H, CEIL_HOLES, LEVELS, LIGHT, MGREY, TERR, plates)
 
 DOOR = "POTR_SP_Interior_DoorWood"
+DFRAME = "POTR_SP_Interior_Metal_DarkFrame"  # r03: dark hollow-metal door frames (interior_layout.md)
+COVE = "POTR_SP_Interior_CoveBase_Dark"  # r03: ~4 in dark vinyl cove base (smartlab_potr141 sheet, study2016 lab photos)
 FULL_B = Z1 - 0.4 - ZB  # B060A walls run to the underside of the first-floor slab
 
 
@@ -145,9 +147,9 @@ def partition(acc, dacc, spec, z, lv):
     WALLS.setdefault(lv, []).append((ax, c, a, b))
     for (sa, sb, za, zb) in holes:
         e = t / 2 + 0.012
-        fbox(dacc, F, sa - 0.05, sa, -e, e, za, zb + 0.05, MGREY)
-        fbox(dacc, F, sb, sb + 0.05, -e, e, za, zb + 0.05, MGREY)
-        fbox(dacc, F, sa, sb, -e, e, zb, zb + 0.05, MGREY)
+        fbox(dacc, F, sa - 0.05, sa, -e, e, za, zb + 0.05, DFRAME)
+        fbox(dacc, F, sb, sb + 0.05, -e, e, za, zb + 0.05, DFRAME)
+        fbox(dacc, F, sa, sb, -e, e, zb, zb + 0.05, DFRAME)
         d0 = t / 2 if sg > 0 else -t / 2 - 0.88
         fbox(dacc, F, sb - 0.045, sb, d0, d0 + 0.88, za + 0.01, zb - 0.01, DOOR)
         fbox(dacc, F, sb - 0.11, sb - 0.045, d0 + 0.74 if sg > 0 else d0 + 0.06, d0 + 0.82 if sg > 0 else d0 + 0.14, za + 1.0, za + 1.03, MGREY)
@@ -159,25 +161,58 @@ def build_partitions():
         dacc = bucket(f"POTR_SP_Interior_{lv}_Doors", "Est")
         for spec in SPECS[lv]:
             partition(acc, dacc, spec, z, lv)
-    # F1: slanted lobby wall (51.5, 17) -> (53.5, 6) with a door to room 102
-    acc, dacc = bucket("POTR_SP_Interior_F1_Partitions", "M"), bucket("POTR_SP_Interior_F1_Doors", "Est")
-    F = Frame(51.5, 17.0, 2.0, -11.0)
-    L = math.hypot(2.0, 11.0)
-    holes_wall(acc, F, 0.0, L, -0.075, 0.075, Z1, Z1 + CEIL_H, [(5.1, 6.05, Z1, Z1 + 2.1)], WALL)
-    fbox(dacc, F, 6.005, 6.05, -0.955, -0.075, Z1 + 0.01, Z1 + 2.09, DOOR)
-    for k in range(6):
-        y0 = 17.0 - k * 11.0 / 6
-        x = 51.5 + 2.0 * (k + 0.5) / 6
-        WALLS["F1"].append(("x", x, y0 - 11.0 / 6, y0))
+    # r03: no slanted lobby wall. Room 102 (COE Flex Space / Malott Commons) is open to lobby 1H01; only the floor
+    # finish changes along the diagonal (51.5, 17.2)-(53.5, 6.0) [M: 2016 plans pp. 128, 143; interior_layout.md].
+
+
+def xd(y):
+    """x of the 1H01 terrazzo / room 102 carpet boundary at y."""
+    return 53.5 - 2.0 * (y - 6.0) / 11.2
+
+
+BASE_RUNS = [("y", 40.1, 1, TERR), ("y", 42.6, -1, TERR), ("x", 47.8, 1, TERR), ("x", 50.3, -1, TERR), ("y", 22.5, 1, COVE)]
+
+
+def build_wall_base():
+    """r03: terrazzo base on the F1 corridor faces, dark cove base in room 141; strips stop at door frames."""
+    acc = bucket("POTR_SP_Interior_F1_Wall_Base", "E")
+    z0, z1 = Z1 - 0.02, Z1 + 0.1
+    for (ax, c, face, mat) in BASE_RUNS:
+        for spec in SPECS["F1"]:
+            if spec[0] != ax or abs(spec[1] - c) > 1e-6:
+                continue
+            a, b = clip(ax, c, min(spec[2], spec[3]), max(spec[2], spec[3]), "F1")
+            cuts = sorted((p - 0.525, p + 0.525) for p in spec[4] if 0.6 < p - a < b - a - 0.6)
+            segs, lo = [], a
+            for (u, v) in cuts:
+                if u > lo:
+                    segs.append((lo, u))
+                lo = max(lo, v)
+            if b > lo:
+                segs.append((lo, b))
+            dn, dx = (c + 0.06, c + 0.087) if face > 0 else (c - 0.087, c - 0.06)
+            for (u, v) in segs:
+                if v - u < 0.05:
+                    continue
+                if ax == "y":
+                    box(acc, u, dn, z0, v, dx, z1, mat)
+                else:
+                    box(acc, dn, u, z0, dx, v, z1, mat)
+    box(acc, 9.185, 22.575, z0, 9.212, 37.425, z1, COVE)  # west brick wall, inner face x 9.2 (room 141)
 
 
 def build_finishes():
     terr = bucket("POTR_SP_Interior_F1_Corridor_Lobby_Terrazzo", "E")
     zt = Z1 + 0.003
     for (x0, y0, x1, y1) in ((13.4, 40.18, 18.3, 41.52), (18.3, 40.18, 47.8, 42.52), (47.88, 12.4, 50.22, 48.3),
-                             (47.88, 48.3, 52.7, 51.75), (52.7, 48.38, 57.71, 50.7), (46.48, 2.74, 53.5, 12.4),
-                             (53.5, 3.18, 57.71, 5.92), (50.22, 12.4, 51.6, 16.92), (13.4, 40.18, 15.42, 41.52)):
+                             (47.88, 48.3, 52.7, 51.75), (52.7, 48.38, 57.71, 50.7), (46.48, 2.74, 53.5, 6.0),
+                             (53.5, 3.18, 57.71, 5.92), (13.4, 40.18, 15.42, 41.52)):
         quad_up(terr, x0, y0, x1, y1, zt, TERR)
+    # r03: 1H01 terrazzo west of the diagonal, room 102 carpet tile east of it
+    add_poly(terr, [(46.48, 6.0, zt), (53.5, 6.0, zt), (xd(12.4), 12.4, zt), (46.48, 12.4, zt)], TERR)
+    add_poly(terr, [(50.22, 12.4, zt), (xd(12.4), 12.4, zt), (xd(16.92), 16.92, zt), (50.22, 16.92, zt)], TERR)
+    add_poly(bucket("POTR_SP_Interior_F1_Room102_Carpet", "M"),
+             [(xd(6.08), 6.08, zt), (57.71, 6.08, zt), (57.71, 16.92, zt), (xd(16.92), 16.92, zt)], CARPET)
     carp = bucket("POTR_SP_Interior_F2_F3_Carpet", "Est")
     for z in (Z2, Z3):
         for (x0, y0, x1, y1) in ((52.38, 3.2, 57.6, 50.65),):
@@ -253,4 +288,5 @@ def build_lights():
 def build_int_b():
     build_partitions()
     build_finishes()
+    build_wall_base()
     build_lights()

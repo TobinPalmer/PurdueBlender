@@ -13,6 +13,7 @@ BRICK, PRE, COP = "POTR_SP_Brick_RedBrown", "POTR_SP_Precast_Cream", "POTR_SP_Pr
 GL, GLS, FR = "POTR_SP_Glass_Window", "POTR_SP_Glass_Storefront", "POTR_SP_Frame_DarkBronze"
 WALL, FOUND, CONC = "POTR_SP_Interior_Wall", "POTR_SP_Concrete_Foundation", "POTR_SP_Concrete"
 WIN_ROWS = [(5.65, 6.25), (9.90, 10.50)]
+EXPAGG = "POTR_SP_Interior_ExposedAggregate"  # r03: D-tower stairwell walls (interior_layout.md, study2016 pp. 159, 188)
 HOODS = [(6.30, 6.45), (10.55, 10.70)]
 
 
@@ -69,13 +70,23 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
     if f1 and f1["kind"] == "brick":
         piers = f1["piers"]
         skip = f1.get("skip_bays", set())
+        wide = f1.get("wide_bays", set())
         bays = [((piers[i] + piers[i + 1]) / 2) for i in range(len(piers) - 1)]
-        wh = [(c - 0.375, c + 0.375, 1.325, 2.075) for i, c in enumerate(bays) if i not in skip]
-        holes_wall(ab, F, s0, s1, -0.6, -0.25, 0.0, base_z0, wh, BRICK, mat_in=WALL)
+        wh = [(c - 0.375, c + 0.375, 1.325, 2.075) for i, c in enumerate(bays) if i not in skip and i not in wide]
+        ww = [(piers[i] + 0.4, piers[i + 1] - 0.4, 0.75, 2.5) for i in range(len(bays)) if i in wide]
+        holes_wall(ab, F, s0, s1, -0.6, -0.25, 0.0, base_z0, wh + ww, BRICK, mat_in=WALL)
         for p in piers:
             fbox(ab, F, max(s0, p - 0.25), min(s1, p + 0.25), -0.25, -0.07, 0.0, base_z0, BRICK)
         for (a, b, za, zb) in wh:
             window_unit(afr, ag, asl, F, (a + b) / 2, 0.75, za, zb, -0.40, sill=False)
+            fbox(ab, F, a - 0.05, b + 0.05, -0.32, -0.19, za - 0.07, za, CONC)
+        for (a, b, za, zb) in ww:
+            # r03: full-bay storefront windows (room 102, RA7 c: photo dscf1157; z from the photo, Est)
+            fbox(afr, F, a, b, -0.48, -0.40, za, za + 0.06, FR)
+            fbox(afr, F, a, b, -0.48, -0.40, zb - 0.06, zb, FR)
+            for s in (a, (a + b) / 2 - 0.03, b - 0.06):
+                fbox(afr, F, s, s + 0.06, -0.48, -0.40, za + 0.06, zb - 0.06, FR)
+            fquad(ag, F, a + 0.06, b - 0.06, -0.44, za + 0.06, zb - 0.06, GLS)
             fbox(ab, F, a - 0.05, b + 0.05, -0.32, -0.19, za - 0.07, za, CONC)
     elif f1 and f1["kind"] == "storefront":
         piers = f1["piers"]
@@ -148,7 +159,8 @@ def build_facades():
     F = Frame(58.3, 2.67, 0, 1)
     L = 51.19 - 2.67
     piers = [0.25 + i * (L - 0.5) / 15 for i in range(16)]
-    precast_face("East", F, 0.0, L, 0.1, L - 0.1, 30, f1=dict(kind="brick", piers=piers))
+    # r03: F1 bays k0/k4/k13/k14 blank, k1-k3 full-bay storefronts of room 102 (RA7 c: dscf1157, plan p.53)
+    precast_face("East", F, 0.0, L, 0.1, L - 0.1, 30, f1=dict(kind="brick", piers=piers, skip_bays={0, 4, 13, 14}, wide_bays={1, 2, 3}))
     # North face y 51.75, x 48.2 -> 18.3 (18 modules); F1 bays under the red lean-to (x 18.5-22.5) are blank
     F = Frame(48.2, 51.75, -1, 0)
     piers = [0.25, 3.35, 6.80, 10.04, 13.30, 16.60, 19.82, 23.10, 26.38, 29.65]
@@ -289,12 +301,12 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
             xo, xm, xi = P0[i][0], P1[i][0], P2[i][0]
             for (ya, za, yb, zb) in rects_minus((ylo, 0.0, yhi, ZR), holes_e):
                 prism(acc, [(xo, ya, za), (xo, yb, za), (xm, yb, za), (xm, ya, za)], (0, 0, zb - za), BRICK, uvfn=uvr)
-                prism(accw, [(xm, ya, za), (xm, yb, za), (xi, yb, za), (xi, ya, za)], (0, 0, zb - za), WALL)
+                prism(accw, [(xm, ya, za), (xm, yb, za), (xi, yb, za), (xi, ya, za)], (0, 0, zb - za), EXPAGG)
             tower_openings(tag, xo, holes_e, accg)
         else:
             for za, zb in ivs:
                 prism(acc, [(x, y, za) for x, y in quad_o], (0, 0, zb - za), BRICK, uvfn=uvf)
-                prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), WALL)
+                prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), EXPAGG)
         full = [(P0[i][0], P0[i][1]), (P0[i + 1][0], P0[i + 1][1]), (P2[i + 1][0], P2[i + 1][1]), (P2[i][0], P2[i][1])]
         prism(acc, [(x, y, ZR) for x, y in full], (0, 0, ZTOP - ZR), BRICK, uvfn=uvf)
         if ZF < -1e-6:
