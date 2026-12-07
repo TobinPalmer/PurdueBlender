@@ -81,12 +81,13 @@ def build_g3_interior(mb):
     g3p = gfp(G3P)
     sth = gfp(rect(G3_ST[0], G3_ST[1] + 1.3, G3_ST[2], G3_ST[3]))
     well = rect(6.5, 6.5, 27.7, 12.6)
+    wellb = rect(6.38, 6.38, 27.82, 12.72)  # bulkhead 0.12 m outside the brick light-well walls (no z-fighting)
     slab(mb, g3p, [], 0.15, 0.15, "terrazzo", None, "int_white")
     for zt, zb in GW_LV[1:]:
         slab(mb, g3p, [sth], zt, zt - zb, "carpet", "ceil_g3", "int_white")
-    slab(mb, g3p, [gfp(well)], 19.4, 0.0, None, "ceil_g3")
-    slab(mb, gfp(well), [], 17.5, 0.0, None, "ceil_g3")
-    F.box(mb, "int_white", *well[0], *well[2], 17.5, 19.4, skip=("top", "bottom"))   # bulkhead under the well
+    slab(mb, g3p, [gfp(wellb)], 19.4, 0.0, None, "ceil_g3")
+    slab(mb, gfp(wellb), [], 17.5, 0.0, None, "ceil_g3")
+    F.box(mb, "int_white", *wellb[0], *wellb[2], 17.5, 19.4, skip=("top", "bottom"))   # bulkhead under the well
     S = [Vector(p) for p in VOL["g3_south"]]
     fam = FAM["gw20"]
     sp = sorted(piers(S[0], S[1], fam, F) + piers(S[4], S[5], fam, F) +
@@ -128,7 +129,7 @@ def build_g3_interior(mb):
     # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
     z0 = 12.5
     grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
-    plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(well)], 3.4, 3.0)
+    plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(wellb)], 3.4, 3.0)
     lights(mb, F, 6.8, 6.8, 27.4, 12.3, 17.5, sa=3.4, sb=2.0)
     # ---- stair and enclosure (all floors)
     ustair(mb, F, *G3_ST, [0.15, 7.9, 12.5])
