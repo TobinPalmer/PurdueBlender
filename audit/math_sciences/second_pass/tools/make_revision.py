@@ -36,6 +36,8 @@ ap.add_argument("--res", type=int, default=1100)
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--skip-render", action="store_true")
 ap.add_argument("--skip-closeups", action="store_true")
+ap.add_argument("--no-multi", action="store_true", help="one run_blender call per step (old behaviour)")
+ap.add_argument("--coplanar", default="", help="ABS json path: also run coplanar_audit.py (min area 0.002)")
 a = ap.parse_args()
 os.chdir(WC)
 T0 = datetime.datetime.now(datetime.timezone.utc)
@@ -49,10 +51,10 @@ def sha(p):
     return h.hexdigest()
 
 
-def run(args, log):
+def run(args, log, rb=None):
     lp = os.path.join(C, log)
     with open(lp, "w", encoding="utf-8", errors="replace") as f:
-        r = subprocess.run(RB + args, stdout=f, stderr=subprocess.STDOUT)
+        r = subprocess.run((rb or RB) + args, stdout=f, stderr=subprocess.STDOUT)
     txt = open(lp, encoding="utf-8", errors="replace").read()
     errs = [l for l in txt.splitlines() if ("Error" in l or "Traceback" in l) and "CUEW" not in l][:10]
     print("RUN", log, "rc", r.returncode, "errors", errs)
@@ -117,31 +119,47 @@ br = json.load(open(os.path.join(SP, "build_report.json"), encoding="utf-8"))
 shutil.copy2(os.path.join(SP, "build_report.json"), os.path.join(out, "build_report.json"))
 print("BUILD_REPORT sha", br.get("sha256"), "objects", br.get("object_count"), "within", br.get("within_manifest_bounds"))
 
-# 3. fresh-open check
+# 3-5. fresh-open check, official 13-view set (sp_render.py), close-ups + matched views (closeups.py) and the optional
+# coplanar audit: ONE Blender process via multi_run.py (one run_blender slot; fresh-open runs first on the file as
+# Blender opened it, later steps reopen the saved asset). --no-multi restores one run_blender call per step.
 fo = os.path.join(out, "fresh_open_%s.json" % a.tag)
-run([A, "--python", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"), "--",
-     "Asset_math_sciences", "Building_math_sciences", "AssetRoot_math_sciences", fo], "fresh_%s.log" % a.tag)
+cuc = os.path.join(C, "view", a.tag + "_full_cu")
+cur = os.path.join(out, "closeups")
+steps = [("fresh_open", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"),
+          ["Asset_math_sciences", "Building_math_sciences", "AssetRoot_math_sciences", fo], False)]
+if not a.skip_render:
+    steps.append(("sp_render", os.path.join(WC, "scripts", "second_pass", "sp_render.py"),
+                  [A, out, "--res", str(a.res), "--samples", str(a.samples), "--collection", "Asset_math_sciences"], True))
+if not a.skip_closeups:
+    steps.append(("closeups", os.path.join(SP, "tools", "closeups.py"), [A, cuc, str(a.res), str(a.samples)], True))
+if a.coplanar:
+    steps.append(("coplanar", os.path.join(SP, "tools", "coplanar_audit.py"), ["0.002", a.coplanar], True))
+if a.no_multi:
+    for nm, scr, argv, _ in steps:
+        run([A, "--python", scr, "--"] + argv, "%s_%s.log" % (nm, a.tag))
+else:
+    spec = os.path.join(C, "multi_%s.json" % a.tag)
+    json.dump({"asset": A, "steps": [{"name": n, "script": s, "argv": v, "reopen": r} for n, s, v, r in steps]},
+              open(spec, "w", encoding="utf-8"), indent=1)
+    blog = os.path.join(C, "multi_%s_blender.log" % a.tag)
+    rbl = RB[:-1] + ["--timeout", "9000", "--log", blog, "--"]
+    rc, _ = run([A, "--python", os.path.join(SP, "tools", "multi_run.py"), "--", spec], "multi_%s.log" % a.tag, rbl)
+    full = open(blog, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(blog) else []
+    print("\n".join(l for l in full if l.startswith("MULTI_")))
+    print("MULTI_ERRORS", [l for l in full if ("Error" in l or "Traceback" in l) and "CUEW" not in l][:12])
 try:
     d = json.load(open(fo, encoding="utf-8"))
     print("FRESH", json.dumps(d)[:900])
 except Exception as e:
     print("FRESH FAILED", e)
 
-# 4. official 13-view set
-if not a.skip_render:
-    run([A, "--python", os.path.join(WC, "scripts", "second_pass", "sp_render.py"), "--", A, out, "--res", str(a.res),
-         "--samples", str(a.samples), "--collection", "Asset_math_sciences"], "render_%s.log" % a.tag)
+# 4. official 13-view set (rendered in the run above)
 vp = [os.path.join(out, v + ".png") for v in VIEWS]
 fresh_views = [v for v, p in zip(VIEWS, vp) if os.path.exists(p) and
                datetime.datetime.fromtimestamp(os.path.getmtime(p), datetime.timezone.utc) >= T0]
 print("VIEWS rendered this run", len(fresh_views), "of", len(VIEWS), "present", sum(os.path.exists(p) for p in vp))
 
 # 5. close-ups + matched views (PNG in cache, JPEG in the repo)
-cuc = os.path.join(C, "view", a.tag + "_full_cu")
-cur = os.path.join(out, "closeups")
-if not a.skip_closeups:
-    run([A, "--python", os.path.join(SP, "tools", "closeups.py"), "--", A, cuc, str(a.res), str(a.samples)],
-        "cu_full_%s.log" % a.tag)
 os.makedirs(cur, exist_ok=True)
 cpngs = sorted(glob.glob(os.path.join(cuc, "*.png")))
 for p in cpngs:

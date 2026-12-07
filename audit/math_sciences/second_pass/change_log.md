@@ -22,6 +22,10 @@ moved, clamped or nudged where they produced an exterior-visible defect (logged 
 
 ## r01 — exterior rebuild (first reviewed revision)
 
+Asset SHA-256 `604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77` (869,285 bytes; cache copy
+`r01_604fd8fde85f.blend`); 580 objects in `Asset_math_sciences`, world bounds x −18.815..18.58, y −33.995..33.805,
+z −0.005..40.5 (inside the manifest bounds), root identity, no images or libraries (`r01/build_report.json`).
+
 ### Removed (superseded first-pass exterior; regex list in the main builder)
 
 `^MATH_SP_` (stale second-pass objects), `^MATH_Ground_Slab`, `^MATH_Corner_Tower`, `^MATH_End_(Glass|Mullion|Wall)`,

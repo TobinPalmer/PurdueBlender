@@ -1,0 +1,459 @@
+{
+ "revision": "r01",
+ "asset": "modular/buildings/math_sciences.blend",
+ "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+ "asset_bytes": 869285,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\math_sciences\\assets\\r01_604fd8fde85f.blend",
+ "generated_utc": "2026-12-07T11:54:43+00:00",
+ "official_set": {
+  "script": "scripts/second_pass/sp_render.py",
+  "views": [
+   "north",
+   "south",
+   "east",
+   "west",
+   "northeast",
+   "northwest",
+   "southeast",
+   "southwest",
+   "roof",
+   "eye_south",
+   "eye_north",
+   "eye_east",
+   "eye_west"
+  ],
+  "res": 1100,
+  "samples": 24,
+  "engine": "CYCLES CPU",
+  "world": "uniform sky 0.6 + sun 2.6 @ elev 40deg az 35deg, Standard view, exposure -0.4",
+  "res_y": 682,
+  "rendered_this_run": [
+   "north",
+   "south",
+   "east",
+   "west",
+   "northeast",
+   "northwest",
+   "southeast",
+   "southwest",
+   "roof",
+   "eye_south",
+   "eye_north",
+   "eye_east",
+   "eye_west"
+  ],
+  "cameras": {
+   "north": {
+    "loc": [
+     -0.11750030517578125,
+     138.55521392822266,
+     18.222250461205842
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 35
+   },
+   "south": {
+    "loc": [
+     -0.11750030517578125,
+     -138.74538803100586,
+     18.222250461205842
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 35
+   },
+   "east": {
+    "loc": [
+     123.33021354675293,
+     -0.09508705139160156,
+     18.222250461205842
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 35
+   },
+   "west": {
+    "loc": [
+     -123.56521415710449,
+     -0.09508705139160156,
+     18.222250461205842
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 35
+   },
+   "northeast": {
+    "loc": [
+     82.29266204833984,
+     82.31507530212401,
+     42.4495009418577
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 32
+   },
+   "northwest": {
+    "loc": [
+     -82.5276626586914,
+     82.31507530212401,
+     42.4495009418577
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 32
+   },
+   "southeast": {
+    "loc": [
+     82.29266204833984,
+     -82.50524940490722,
+     42.4495009418577
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 32
+   },
+   "southwest": {
+    "loc": [
+     -82.5276626586914,
+     -82.50524940490722,
+     42.4495009418577
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     16.19700040780008
+    ],
+    "lens_or_ortho": 32
+   },
+   "roof": {
+    "loc": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     176.100341796875
+    ],
+    "target": [
+     -0.11750030517578125,
+     -0.09508705139160156,
+     -0.005000019446015358
+    ],
+    "lens_or_ortho": 77.97019653320312
+   },
+   "eye_south": {
+    "loc": [
+     -9.4662504196167,
+     -67.72523422241211,
+     1.6949999805539846
+    ],
+    "target": [
+     3.621999740600586,
+     -33.995174407958984,
+     18.222250461205842
+    ],
+    "lens_or_ortho": 28
+   },
+   "eye_north": {
+    "loc": [
+     9.231249809265137,
+     67.53506011962891,
+     1.6949999805539846
+    ],
+    "target": [
+     -3.8570003509521484,
+     33.80500030517578,
+     18.222250461205842
+    ],
+    "lens_or_ortho": 28
+   },
+   "eye_east": {
+    "loc": [
+     52.31005973815918,
+     -17.045129776000977,
+     1.6949999805539846
+    ],
+    "target": [
+     18.579999923706055,
+     6.684930038452149,
+     18.222250461205842
+    ],
+    "lens_or_ortho": 28
+   },
+   "eye_west": {
+    "loc": [
+     -52.545060348510745,
+     16.854955673217773,
+     1.6949999805539846
+    ],
+    "target": [
+     -18.815000534057617,
+     -6.875104141235352,
+     18.222250461205842
+    ],
+    "lens_or_ortho": 28
+   }
+  }
+ },
+ "closeups": {
+  "script": "audit/math_sciences/second_pass/tools/closeups.py (sp_render.setup_scene lighting)",
+  "res": 1100,
+  "samples": 24,
+  "cameras": {
+   "cu_west_strips": {
+    "loc": [
+     -16.0,
+     -9.0,
+     13.0
+    ],
+    "target": [
+     -5.55,
+     -6.0,
+     17.0
+    ],
+    "lens": 55
+   },
+   "cu_west_canopy": {
+    "loc": [
+     -14.0,
+     -19.5,
+     1.7
+    ],
+    "target": [
+     -6.0,
+     -8.0,
+     3.4
+    ],
+    "lens": 32
+   },
+   "cu_west_entrance": {
+    "loc": [
+     -13.0,
+     -12.5,
+     1.7
+    ],
+    "target": [
+     -5.0,
+     -20.0,
+     2.4
+    ],
+    "lens": 30
+   },
+   "cu_top_west": {
+    "loc": [
+     -34.0,
+     -2.0,
+     30.0
+    ],
+    "target": [
+     -3.0,
+     -5.0,
+     35.0
+    ],
+    "lens": 45
+   },
+   "cu_top_east": {
+    "loc": [
+     46.0,
+     -2.0,
+     30.0
+    ],
+    "target": [
+     15.0,
+     -5.0,
+     35.0
+    ],
+    "lens": 45
+   },
+   "cu_nw_corner": {
+    "loc": [
+     -12.0,
+     20.0,
+     1.7
+    ],
+    "target": [
+     -6.0,
+     11.0,
+     1.5
+    ],
+    "lens": 30
+   },
+   "cu_south_base": {
+    "loc": [
+     4.0,
+     -52.0,
+     6.0
+    ],
+    "target": [
+     6.0,
+     -30.0,
+     8.0
+    ],
+    "lens": 35
+   },
+   "cu_north_neck": {
+    "loc": [
+     -16.0,
+     27.0,
+     1.7
+    ],
+    "target": [
+     3.0,
+     17.0,
+     3.5
+    ],
+    "lens": 28
+   },
+   "cu_east_ground": {
+    "loc": [
+     30.0,
+     -24.0,
+     1.7
+    ],
+    "target": [
+     17.5,
+     -12.0,
+     3.4
+    ],
+    "lens": 32
+   },
+   "cu_roof": {
+    "loc": [
+     6.0,
+     -48.0,
+     62.0
+    ],
+    "target": [
+     6.0,
+     -8.0,
+     36.0
+    ],
+    "lens": 35
+   },
+   "cu_singles_south": {
+    "loc": [
+     -12.0,
+     -42.0,
+     16.0
+    ],
+    "target": [
+     -4.0,
+     -27.05,
+     20.0
+    ],
+    "lens": 50
+   },
+   "cu_ne_corner": {
+    "loc": [
+     30.0,
+     26.0,
+     1.7
+    ],
+    "target": [
+     16.5,
+     12.5,
+     1.5
+    ],
+    "lens": 30
+   },
+   "cu_vestibule": {
+    "loc": [
+     -16.0,
+     5.0,
+     1.7
+    ],
+    "target": [
+     -7.0,
+     10.5,
+     1.4
+    ],
+    "lens": 32
+   },
+   "match_823_se": {
+    "loc": [
+     42.0,
+     -72.0,
+     1.7
+    ],
+    "target": [
+     6.0,
+     -6.0,
+     17.0
+    ],
+    "lens": 35
+   },
+   "match_824_w": {
+    "loc": [
+     -110.0,
+     -6.0,
+     14.0
+    ],
+    "target": [
+     0.0,
+     -6.0,
+     15.0
+    ],
+    "lens": 50
+   },
+   "match_stats_sw": {
+    "loc": [
+     -28.0,
+     -44.0,
+     1.7
+    ],
+    "target": [
+     -5.5,
+     -14.0,
+     16.0
+    ],
+    "lens": 35
+   }
+  },
+  "repo_folder": "closeups/ (JPEG q90)"
+ },
+ "matched_views": {
+  "match_823_se": {
+   "source_id": "HIST823",
+   "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/823/"
+  },
+  "match_824_w": {
+   "source_id": "HIST824",
+   "source_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/824/"
+  },
+  "match_stats_sw": {
+   "source_id": "STATS",
+   "source_url": "https://www.stat.purdue.edu/external_relations/statcom/getting_started.html"
+  }
+ },
+ "before_after": {
+  "previous": "baseline_next30",
+  "sheets": [
+   "before_after_1.jpg",
+   "before_after_2.jpg",
+   "before_after_3.jpg",
+   "before_after_4.jpg"
+  ]
+ },
+ "builder_snapshot": "builder_src/",
+ "fresh_open": "fresh_open_r01.json",
+ "build_report": "build_report.json"
+}

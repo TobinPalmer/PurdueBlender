@@ -5,16 +5,23 @@
   "mode": "exterior_only",
   "interior_status": {
     "level": "partial",
-    "summary": "Provisional, from the baseline (first-pass) object list only, before cutaways. Nine typical floor slabs (02-10) and a ground slab exist, plus three furnished spaces: a third-floor library (stacks, books, carrels, group rooms, testing room 352, core stairs and elevators), the MATH 175 tiered lecture hall and a 10th-floor seminar/lounge room. There is no full floor layout (no corridors, offices or classrooms on the other floors).",
+    "summary": "Provisional (cutaways come with the final revision). Kept first-pass interior: nine typical floor plates (F02-F10) rebuilt at the measured floor levels, the MATH 175 tiered lecture hall on the ground floor, a furnished third-floor library set and a 10th-floor seminar/lounge set, plus glazing support (ceilings, back walls, blinds) behind every window. No full floor layouts (no corridors, offices or classrooms on the other floors).",
     "evidence": [
       "audit/math_sciences/second_pass/baseline_next30/inspect_baseline.json",
-      "audit/math_sciences/second_pass/baseline_next30/objects_baseline.json"
+      "audit/math_sciences/second_pass/baseline_next30/objects_baseline.json",
+      "audit/math_sciences/second_pass/r01/closeups/cu_west_entrance.jpg",
+      "audit/math_sciences/second_pass/r01/closeups/cu_west_canopy.jpg"
     ],
-    "checked_revision": "r00"
+    "checked_revision": "r01"
   },
-  "phase": "research",
-  "current_revision": "r00",
-  "current_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "threshold": {
+    "acceptance_threshold": 9.5,
+    "target_score": 10.0,
+    "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction."
+  },
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -24,5 +31,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T07:05:00Z"
+  "updated_at": "2026-12-07T14:58:00Z"
 }

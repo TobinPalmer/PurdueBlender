@@ -1,0 +1,36 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\math_sciences.blend",
+ "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 580,
+ "mesh_count": 536,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -18.815,
+   18.58
+  ],
+  [
+   -33.995,
+   33.805
+  ],
+  [
+   -0.005,
+   40.5
+  ]
+ ],
+ "evidence_tag_counts": {
+  "GIS footprint + LiDAR 2018 heights + photos HIST823/HIST824/STATS (brick, strips, singles)": 2,
+  "photo STATS (paired strips, 2 panes/floor) + HIST823/HIST824 + GIS/LiDAR positions": 6,
+  "LiDAR 2018 coping heights + photos HIST823/STATS": 1,
+  "LiDAR 2018 heightmap + z20 aerial (roof layout; 35.5 m element nature unverified)": 6,
+  "GIS footprint ring + LiDAR 2018 + photos HIST823/STATS (canopies, projections, north wing)": 14,
+  "glazing support behind windows (exterior work, not an interior model)": 3
+ }
+}
