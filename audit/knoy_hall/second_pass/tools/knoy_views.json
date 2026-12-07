@@ -15,7 +15,7 @@
   "close_ramp": {"group": "close", "loc": [19.5, -3.5, 3.2], "target": [12.5, -13.5, 0.5], "lens": 28},
   "close_flags": {"group": "close", "loc": [-20.0, 45.0, 18.0], "target": [-6.75, 25.75, 24.0], "lens": 50},
   "close_ne_ends": {"group": "close", "loc": [32.0, 32.0, 8.0], "target": [12.0, 28.0, 7.0], "lens": 28},
-  "close_sw_bump": {"group": "close", "loc": [-35.0, -50.0, 4.0], "target": [-18.0, -35.0, 3.0], "lens": 28},
+  "close_west_entrance": {"group": "close", "loc": [-25.0, 9.0, 1.7], "target": [-15.9, 15.0, 1.9], "lens": 28, "note": "r02: W_N entrance alcove (y 12.5-16.2) and the seats north of it, from the south-west at eye height"},
   "close_west": {"group": "close", "loc": [-42.0, -8.0, 5.0], "target": [-17.0, -8.0, 7.0], "lens": 28},
   "close_nw": {"group": "close", "loc": [-40.0, 20.0, 5.0], "target": [-16.0, 18.0, 8.0], "lens": 28},
   "close_north": {"group": "close", "loc": [-20.0, 56.0, 4.0], "target": [-2.3, 38.8, 8.0], "lens": 28},
