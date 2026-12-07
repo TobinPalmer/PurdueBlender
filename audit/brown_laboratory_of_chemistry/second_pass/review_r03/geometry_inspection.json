@@ -1,0 +1,582 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\brown_laboratory_of_chemistry.blend",
+  "asset_sha256": "13d913d4c1aec6c91fa9622ab71d32514654d1632391f5c63edb15bd03cef43b",
+  "expected_collection": "Asset_brown_laboratory_of_chemistry",
+  "collection_found": true,
+  "object_count": 106,
+  "mesh_objects": [
+    {
+      "name": "BRWN_Exterior_Main",
+      "verts": 32152,
+      "faces": 24066
+    },
+    {
+      "name": "BRWN_Exterior_Bridge_Roof",
+      "verts": 8384,
+      "faces": 5808
+    },
+    {
+      "name": "BRWN_Interior_Core",
+      "verts": 9312,
+      "faces": 6984
+    },
+    {
+      "name": "BRWN_Interior_Rooms",
+      "verts": 141856,
+      "faces": 92870
+    }
+  ],
+  "light_count": 101,
+  "other_objects": [
+    {
+      "name": "AssetRoot_brown_laboratory_of_chemistry",
+      "type": "EMPTY"
+    }
+  ],
+  "leaked_objects": [],
+  "total_verts": 191704,
+  "total_faces": 129728,
+  "bounds_min": [
+    -56.1502,
+    -19.7579,
+    -0.0061
+  ],
+  "bounds_max": [
+    58.2663,
+    19.7068,
+    24.08
+  ],
+  "size_m": [
+    114.4165,
+    39.4647,
+    24.0861
+  ],
+  "gis_vertex_count": 56,
+  "max_gis_error_m": 0.1356,
+  "mean_gis_error_m": 0.0405,
+  "gis_errs_over_05m": [],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 1307,
+  "same_normal_coplanar_top": {
+    "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall vs BRWN_Interior_Rooms:BRWN_Int_CMU_Wall": 384,
+    "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall vs BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile": 153,
+    "BRWN_Exterior_Main:BRWN_Int_CMU_Wall vs BRWN_Exterior_Main:BRWN_Int_CMU_Wall": 124,
+    "BRWN_Exterior_Main:BRWN_Brick_Exterior vs BRWN_Exterior_Main:BRWN_Brick_Exterior": 108,
+    "BRWN_Exterior_Main:BRWN_Brick_Exterior vs BRWN_Exterior_Main:BRWN_Int_CMU_Wall": 100,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete vs BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete": 56,
+    "BRWN_Interior_Rooms:BRWN_Int_Plaster vs BRWN_Interior_Rooms:BRWN_Int_Plaster": 50,
+    "BRWN_Interior_Core:BRWN_Corridor_Terrazzo vs BRWN_Interior_Core:BRWN_Corridor_Terrazzo": 40,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Int_Plaster vs BRWN_Exterior_Bridge_Roof:BRWN_Int_Plaster": 32,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete vs BRWN_Exterior_Bridge_Roof:BRWN_Precast_Light": 30,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Int_Plaster vs BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete": 30,
+    "BRWN_Interior_Core:BRWN_Acoustic_Ceiling vs BRWN_Interior_Core:BRWN_Acoustic_Ceiling": 28,
+    "BRWN_Exterior_Main:BRWN_Concrete_Base vs BRWN_Exterior_Main:BRWN_Int_CMU_Wall": 24,
+    "BRWN_Exterior_Main:BRWN_Precast_Concrete vs BRWN_Exterior_Main:BRWN_Precast_Concrete": 16,
+    "BRWN_Interior_Rooms:BRWN_Int_Plaster vs BRWN_Interior_Rooms:BRWN_Office_Carpet": 16,
+    "BRWN_Exterior_Main:BRWN_Dark_Bronze vs BRWN_Exterior_Main:BRWN_Dark_Bronze": 14,
+    "BRWN_Interior_Core:BRWN_Int_CMU_Wall vs BRWN_Interior_Core:BRWN_Int_CMU_Wall": 12,
+    "BRWN_Exterior_Main:BRWN_Concrete_Base vs BRWN_Exterior_Main:BRWN_Precast_Concrete": 9,
+    "BRWN_Exterior_Main:BRWN_Int_CMU_Wall vs BRWN_Interior_Core:BRWN_Corridor_Terrazzo": 9,
+    "BRWN_Exterior_Main:BRWN_Int_CMU_Wall vs BRWN_Exterior_Main:BRWN_Precast_Concrete": 8,
+    "BRWN_Interior_Core:BRWN_Dark_Bronze vs BRWN_Interior_Core:BRWN_Int_CMU_Wall": 8,
+    "BRWN_Exterior_Main:BRWN_Concrete_Base vs BRWN_Exterior_Main:BRWN_Concrete_Base": 6,
+    "BRWN_Interior_Core:BRWN_Int_CMU_Wall vs BRWN_Interior_Core:BRWN_Restroom_Tile": 5,
+    "BRWN_Exterior_Main:BRWN_Concrete_Base vs BRWN_Interior_Core:BRWN_Corridor_Terrazzo": 4,
+    "BRWN_Exterior_Main:BRWN_Brick_Exterior vs BRWN_Exterior_Main:BRWN_Concrete_Base": 4
+  },
+  "diff_material_coplanar_total": 437,
+  "diff_material_zfight_samples": [
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.299,
+        0.25
+      ],
+      "center_a": [
+        -18.199,
+        16.074,
+        0.0
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.299,
+        0.25
+      ],
+      "center_a": [
+        -18.199,
+        16.074,
+        0.415
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.145,
+        0.06
+      ],
+      "center_a": [
+        -17.987,
+        15.853,
+        0.0
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "plane_dist": 0.001,
+      "overlap": [
+        0.145,
+        0.06
+      ],
+      "center_a": [
+        -17.987,
+        15.853,
+        0.415
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.821,
+        0.053
+      ],
+      "center_a": [
+        -32.892,
+        12.31,
+        0.42
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.82,
+        0.059
+      ],
+      "center_a": [
+        -32.606,
+        12.24,
+        9.833
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.821,
+        0.053
+      ],
+      "center_a": [
+        -32.892,
+        12.31,
+        19.245
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Exterior_Main:BRWN_Precast_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.82,
+        0.059
+      ],
+      "center_a": [
+        -32.606,
+        12.24,
+        9.833
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        3.0
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        3.0
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        3.9
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        3.9
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        0.42
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        0.55
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        0.55
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        2.95
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        2.95
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Concrete_Base",
+      "b": "BRWN_Exterior_Main:BRWN_Precast_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        3.08,
+        0.133
+      ],
+      "center_a": [
+        -18.199,
+        16.074,
+        0.0
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        0.045
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        0.045
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        3.855
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        3.855
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        19.21
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        19.21
+      ]
+    },
+    {
+      "a": "BRWN_Exterior_Main:BRWN_Brick_Exterior",
+      "b": "BRWN_Exterior_Main:BRWN_Int_CMU_Wall",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.482,
+        0.051
+      ],
+      "center_a": [
+        -18.159,
+        16.061,
+        19.245
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        7.705
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        11.555
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        15.405
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        7.705
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        11.555
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -17.94,
+        8.666,
+        15.405
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -5.026,
+        8.777,
+        7.705
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -5.026,
+        8.777,
+        7.705
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.164,
+        0.082
+      ],
+      "center_a": [
+        -5.026,
+        8.777,
+        11.555
+      ]
+    },
+    {
+      "a": "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall",
+      "b": "BRWN_Interior_Rooms:BRWN_Lab_Floor_Tile",
+      "plane_dist": 0.0,
+      "overlap": [
+        14.174,
+        0.082
+      ],
+      "center_a": [
+        -5.026,
+        8.777,
+        11.555
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "asset_path": "modular/buildings/massing_marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "c2db7b6a1412240fcd266046cc0e4d50c04a2c1416ca21275946c287e6662106",
+  "scene_name": "Building_massing_marriot_hall_7cd3eb5",
+  "collection_name": "Asset_massing_marriot_hall_7cd3eb5",
+  "objects_in_collection": 55,
+  "mesh_objects": 10,
+  "light_objects": 45,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "images": 0,
+  "libraries": 0,
+  "total_verts": 35176,
+  "total_faces": 24388,
+  "bounds_world_m": {
+    "x": [
+      -300.032,
+      -260.576
+    ],
+    "y": [
+      -344.052,
+      -277.162
+    ],
+    "z": [
+      -0.02,
+      12.16
+    ]
+  },
+  "gis_fid_862_bbox_m": {
+    "min_x": -299.787,
+    "max_x": -261.287,
+    "min_y": -343.416,
+    "max_y": -278.517
+  },
+  "same_facing_zfighting_total": 0,
+  "same_facing_zfighting_sample": []
+}

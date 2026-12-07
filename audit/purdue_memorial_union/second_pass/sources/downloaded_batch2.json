@@ -1,0 +1,44 @@
+[
+  {
+    "file": "purdue_PMU-Web-Maps_Basement.png",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/PMU-Web-Maps_Basement.png",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "643fd35fe4a5d5380c3210d77c4202fe18ec40e4498e313768896b47f9d8f4a9"
+  },
+  {
+    "file": "purdue_PMU-Web-Maps_FirstFloor.png",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/PMU-Web-Maps_FirstFloor.png",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "d861cc3718a97eee4524671b2d15fc28239288975e1abcec6e091be46cc7b71f"
+  },
+  {
+    "file": "purdue_2025_RJR6756-1.jpg",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/03/2025_RJR6756-1.jpg",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "34c986c60f05e753ee1dfdffa52c5cfe0aa233fde4bcf558b8846a7c577b5357"
+  },
+  {
+    "file": "purdue_20230425_WorkshopPurdue_38.jpg",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/20230425_WorkshopPurdue_38.jpg",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "fc95b52c0b16a0fda0f6e828383fab2b17561d4d18ba4e7454b74b82556c754b"
+  },
+  {
+    "file": "purdue_2024_KAL_5526.jpg",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/2024_KAL_5526.jpg",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "d15fd7ebdcaff53c40aa5f3931ac16d253454809a220884a56ec851c65918e86"
+  },
+  {
+    "file": "purdue_Purdue_32.jpg",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/Purdue_32.jpg",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "134194299d81852c040c426c19fccd3ef18f421474ad90423eb0d0c9a7ade3ab"
+  },
+  {
+    "file": "purdue_visit-hero.jpg",
+    "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Hero/visit-hero.jpg",
+    "provider": "Purdue University Operations PMU",
+    "sha256": "5a1cf59d548d21d0f36aa77e3c35eeecc4baaae2b97b9ecafe8bdcdbd96796b2"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "building_id": "krannert_building",
+  "official_name": "Krannert Building (KRAN)",
+  "address": "403 Mitch Daniels Blvd (formerly State St), West Lafayette, IN 47907",
+  "gis_fid": 54,
+  "retrieved_date": "2026-12-07",
+  "exterior_sources": [
+    {
+      "id": "EXT-W1",
+      "provider": "Wikimedia Commons",
+      "title": "Krannert School of Management (North State Street facade high-res color photograph)",
+      "url": "https://commons.wikimedia.org/wiki/File:Krannert_School_of_Management.JPG",
+      "local_path": "audit/krannert_building/second_pass/sources/photos/Krannert_School_of_Management.JPG",
+      "facade": "North (State St / Mitch Daniels Blvd) full elevation + rooftop corrugated silver mechanical penthouse",
+      "key_facts": "Confirms exact 16 narrow vertical dark glazed slots across 6 upper floors (2F-7F) between 17 broad ashlar Indiana limestone piers, thin horizontal window transom bars per floor, recessed dark red-brown stone 1F street base with wide storefront windows, cantilevered entrance canopy on 4 square columns with pierced white mid-century screen walls, and silver vertical-ribbed corrugated penthouse with 3 dark louver banks."
+    },
+    {
+      "id": "EXT-P1",
+      "provider": "Purdue University Events",
+      "title": "Krannert Building current exterior oblique photograph",
+      "url": "https://events.purdue.edu/krannert_building",
+      "local_path": "audit/batch2_krannert/krannert_current_exterior_purdue.jpg",
+      "facade": "North-West oblique (State St frontage, West return, Rawls Hall to East)",
+      "key_facts": "Confirms current ashlar buff-gray Indiana limestone cladding, red-brown granite/masonry 1F base, cantilevered North canopy with pierced white screen walls, and continuation of vertical pier-and-slot rhythm onto the West return."
+    },
+    {
+      "id": "EXT-P2",
+      "provider": "Indiana Society of Architects / Indiana Architect (Oct 1965, p. 32)",
+      "title": "Krannert Building archival frontal elevation (Walter Scholer & Associates)",
+      "url": "https://usmodernist.org/AIAIN/AIAIN-1965-10.pdf",
+      "local_path": "audit/batch2_krannert/krannert_architect_1965_photo_crop.png",
+      "facade": "North (State St) frontal elevation",
+      "key_facts": "Confirms exact 16-slot rhythmic bay cadence, 6 upper window stories above 1F dark street base, cantilevered entry canopy, and 3-louver vertical-ribbed penthouse screen."
+    },
+    {
+      "id": "EXT-H1",
+      "provider": "Purdue Libraries Archives (1963 construction aerial)",
+      "title": "From the Archives: Standard Oil — Krannert construction oblique aerial",
+      "url": "https://blogs.lib.purdue.edu/news/2017/09/24/from-the-archives-standard-oil/",
+      "local_path": "audit/batch2_krannert/krannert_aerial_1963_construction.jpg",
+      "facade": "Elevated NE-SW oblique showing full L-shaped tower, solid East end, West wing, and L-shaped rooftop penthouse",
+      "key_facts": "Establishes clean monolithic L-shaped 7-story tower massing and recessed L-shaped rooftop mechanical penthouse; proves North canopy & SW dock are 1-story street-level appendages, not full-height towers."
+    },
+    {
+      "id": "EXT-T0",
+      "provider": "Purdue Mitchell E. Daniels, Jr. School of Business",
+      "title": "Self-Guided Tour cover photograph (Krannert-Rawls 2F Glazed Skybridge & East Facade)",
+      "url": "https://business.purdue.edu",
+      "local_path": "audit/batch2_krannert/source_page_0.png",
+      "facade": "East Grant Street corner & 2F Krannert-Rawls pedestrian skybridge",
+      "key_facts": "Shows 2F glazed diagonal-truss skybridge connecting Krannert East facade to Rawls Hall across Grant St, vertical limestone slot windows turning onto East corner, and vertical Daniels School of Business banner."
+    },
+    {
+      "id": "EXT-A1",
+      "provider": "Indiana Geographic Information Office / Purdue GIS FID 54",
+      "title": "2023 Spring 6-inch Orthophoto with FID 54 footprint overlay & 2018 3DEP LiDAR summary",
+      "url": "https://di-ingov.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "local_path": "audit/batch2_krannert/krannert_2023_orthophoto_footprint_overlay_r7.png",
+      "facade": "Top-down roof plan & multi-wing footprint verification",
+      "key_facts": "Verifies exact 41-vertex FID 54 local footprint, L-shaped tower + L-shaped roof penthouse, 1-story North canopy, 1-story SW loading pavilion, 1-story South walkway, rhythmic south courtyard piers, and 2018 3DEP DSM height (32.45-32.81 m main parapet)."
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "INT-EM1",
+      "provider": "Purdue Daniels School Safety & Facilities",
+      "title": "Krannert Building Emergency Maps (9 floors: Basement, Ground, 1F-7F)",
+      "url": "https://apps.it.purdue.edu/sites/Facilities/Faq/Item/Download/2342",
+      "local_path": "audit/batch2_krannert/krannert_emergency_map_page-1.png",
+      "rooms": "Complete floor-by-floor room, corridor, elevator (3-car main bank + 1 service elevator), stacked restroom, stairwell (twin East, central, SW), 1F Drawing Room (105/105E/105W), 1F-2F Krannert Auditorium (140/250), 1F-2F helical Grand Staircase, 2F Parrish Library (200-260), 3F-6F faculty offices/seminars, and 7F Dean Executive Suite (758).",
+      "notes": "All 9 pages inspected (`page-1.png` through `page-9.png`); north arrow points left on sheets."
+    },
+    {
+      "id": "INT-MEL",
+      "provider": "Purdue Libraries / McGee Designhouse",
+      "title": "Krannert Building MEL Renovation Phase III — 2nd Floor Furniture Plan (Parrish Library)",
+      "url": "https://lib.purdue.edu/wp-content/uploads/2024/04/schematic.pdf",
+      "local_path": "audit/batch2_krannert/krannert_mel_2f_plan_source-1.png",
+      "rooms": "2F Roland G. Parrish Library of Management & Economics: curved circular wood-slat Info Services desk (211), helical Grand Staircase (2505), long winding serpentine study table & gathering zones (208, 210, 213), low oak print collection bookstacks (205), conference room (204), collaborative staff office (201), and cafe alcoves (220/221)."
+    },
+    {
+      "id": "INT-T4",
+      "provider": "Purdue Mitchell E. Daniels, Jr. School of Business",
+      "title": "Self-Guided Tour p. 4 — Parrish Library interior photograph",
+      "local_path": "audit/batch2_krannert/source_page_4.png",
+      "rooms": "2F Parrish Library showing low warm-oak bookstacks, built-in oak & dark-leather lounge daybeds with striped back cushions, bright open reading room, and dark architectural ceiling."
+    },
+    {
+      "id": "INT-T5",
+      "provider": "Purdue Mitchell E. Daniels, Jr. School of Business",
+      "title": "Self-Guided Tour p. 5 — Tiered Business Case-Study Classroom photograph",
+      "local_path": "audit/batch2_krannert/source_page_5.png",
+      "rooms": "Tiered business case-study classroom with curved/angled warm-oak continuous writing tables, dark modesty panels, carpeted tiers, and black swivel chairs."
+    },
+    {
+      "id": "INT-T6",
+      "provider": "Purdue Mitchell E. Daniels, Jr. School of Business",
+      "title": "Self-Guided Tour p. 6 — 1st Floor Krannert Drawing Room (KRAN 105) photograph",
+      "local_path": "audit/batch2_krannert/source_page_6.png",
+      "rooms": "1F Krannert Drawing Room (KRAN 105): tall pale structural columns with full-height windows, dark striated charcoal carpet tile, blue acoustic privacy booth dividers with lime-green seat cushions, oak cafe tables, patterned blue curved club chairs with walnut arms, curved modular navy sofa, white window high-top counters with white sled stools, and green EXIT signage."
+    }
+  ],
+  "uncertainties": [
+    "Sub-grade basement/ground classroom levels sit below Mitch Daniels Blvd street grade; to keep campus ground registration cleanly at Z=0.00m without an exposed concrete pedestal, 1F (Drawing Room + Krannert Auditorium + Main Entrance) sits at Z=0.00m and representative tiered case-study classrooms are faithfully modeled on 3F alongside full 1F-7F interiors.",
+    "South inner courtyard and far West exterior fenestration counts follow the verified pier-and-slot module established by North/West photos, 2023 orthophoto pier shadows, and official 3F-7F emergency floor plans."
+  ]
+}

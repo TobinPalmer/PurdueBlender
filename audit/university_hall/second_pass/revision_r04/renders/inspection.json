@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/university_hall.blend",
+  "asset_sha256": "3780c4c4bcf4db0501658d48c355c1d7a82d6142ee07c0e751a296a4ace2a839",
+  "collection": "Asset_university_hall",
+  "object_count": 94,
+  "mesh_objects": 53,
+  "bounds_min": [
+    -19.525379180908203,
+    -22.227270126342773,
+    -0.003888888983055949
+  ],
+  "bounds_max": [
+    9.903871536254883,
+    23.00727081298828,
+    30.450000762939453
+  ],
+  "size_m": [
+    29.429250717163086,
+    45.23454284667969,
+    30.453889846801758
+  ],
+  "blender": "5.3.0"
+}

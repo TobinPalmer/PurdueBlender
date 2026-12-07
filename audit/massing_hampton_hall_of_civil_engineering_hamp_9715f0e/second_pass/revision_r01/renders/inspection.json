@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+  "asset_sha256": "4c86511cab99ec6c671fd17ddda9c91b87320c883875570a3a02608c4be87627",
+  "collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "object_count": 79,
+  "mesh_objects": 62,
+  "bounds_min": [
+    -142.33026123046875,
+    259.9300537109375,
+    -0.17499999701976776
+  ],
+  "bounds_max": [
+    -38.42560577392578,
+    370.5661315917969,
+    20.649999618530273
+  ],
+  "size_m": [
+    103.90465545654297,
+    110.63607788085938,
+    20.82499885559082
+  ],
+  "blender": "5.3.0"
+}

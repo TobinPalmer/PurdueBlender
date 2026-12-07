@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/baseline/massing_hall_of_data_science_and_ai_dsai_c8a41cc_baseline.blend",
+  "asset_sha256": "843b55c4f8881b9f543c57fe1486e4c191414edcbb73931c43c212a368c91c26",
+  "collection": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "object_count": 45,
+  "mesh_objects": 45,
+  "bounds_min": [
+    -130.26654052734375,
+    139.5706329345703,
+    0.0
+  ],
+  "bounds_max": [
+    -65.8086166381836,
+    211.34429931640625,
+    13.430000305175781
+  ],
+  "size_m": [
+    64.45792388916016,
+    71.77366638183594,
+    13.430000305175781
+  ],
+  "blender": "5.3.0"
+}

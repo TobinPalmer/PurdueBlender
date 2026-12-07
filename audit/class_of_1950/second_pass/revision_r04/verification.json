@@ -1,0 +1,30 @@
+{
+  "asset_path": "modular/buildings/class_of_1950.blend",
+  "sha256": "403cb8a75e7c9eee3f6d71eadc683fc25f0f3bcd570fc136d8a1440ebb2ed75b",
+  "scene_name": "Building_class_of_1950",
+  "collection": "Asset_class_of_1950",
+  "total_objects": 73,
+  "mesh_objects": 66,
+  "font_objects": 6,
+  "lights_in_asset": [],
+  "cameras_in_asset": [],
+  "external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "portable": true,
+  "bounds_min": [
+    -30.5225,
+    -18.37,
+    0.0
+  ],
+  "bounds_max": [
+    13.2025,
+    19.03,
+    10.96
+  ],
+  "size_m": [
+    43.7251,
+    37.4,
+    10.96
+  ]
+}
