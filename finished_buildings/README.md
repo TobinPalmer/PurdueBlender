@@ -29,3 +29,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Hampton Hall of Civil Engineering (HAMP) | `massing_hampton_hall_of_civil_engineering_hamp_9715f0e` | `revision_r05` | 8 |
 | Delta Tau Delta (400 Northwestern Ave) | `massing_delta_tau_delta_e06b0b5` | `revision_r07` | 8 |
 | Phi Delta Theta (503 Mitch Daniels Blvd) | `massing_phi_delta_theta_258cddd` | `revision_r02` | 8 |
+| Delta Sigma Phi (341 Northwestern Ave) | `massing_house_860826641_2c90f97` | `revision_r02` | 8 |

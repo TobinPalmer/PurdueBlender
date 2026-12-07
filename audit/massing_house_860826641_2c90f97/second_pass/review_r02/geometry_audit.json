@@ -1,0 +1,52 @@
+{
+  "asset_path": "modular/buildings/massing_house_860826641_2c90f97.blend",
+  "asset_sha256": "7decbd12d1f9d3a3d557fdb9e69ca7d43837f533809601fc5b0a5e193f8365ad",
+  "scene_name": "Building_massing_house_860826641_2c90f97",
+  "collection_found": true,
+  "collection_name": "Asset_massing_house_860826641_2c90f97",
+  "collection_objects": 50,
+  "scene_objects": 50,
+  "stray_objects": [],
+  "mesh_objects": 9,
+  "light_objects": 40,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "total_verts": 53644,
+  "total_faces": 38596,
+  "packed_images": [
+    "DSP_Composite_Tex",
+    "DSP_Crest_Art_Tex",
+    "DSP_Painting_Tex",
+    "DSP_Rug_Art_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -20.078,
+    -16.39,
+    0.0
+  ],
+  "bbox_max": [
+    20.518,
+    16.265,
+    12.18
+  ],
+  "bbox_size": [
+    40.597,
+    32.655,
+    12.18
+  ],
+  "visible_true_2d_sat_diff_overlaps": 3,
+  "visible_true_2d_sat_same_overlaps": 4,
+  "diff_overlap_samples": [
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_F1_Social[DSP_Black_Metal] @ (3.24,-4.61,1.88) n=(-0.8,-0.6,0.0)",
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_Structure[DSP_Plaster_Cream] @ (2.75,-4.02,3.07) n=(-0.8,-0.6,0.0)",
+    "DSP_Interior_F1_Social[DSP_Plaster_Cream] vs DSP_Interior_F2_Suites[DSP_Oak_Dark] @ (5.17,0.28,4.18) n=(0.0,0.0,1.0)"
+  ],
+  "same_overlap_samples": [
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_F1_Social[DSP_Oak_Dark] @ (18.59,-8.29,2.35) n=(0.8,0.6,0.0)",
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_F1_Social[DSP_Oak_Dark] @ (17.55,-7.03,2.35) n=(0.8,0.6,0.0)",
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_F1_Social[DSP_Oak_Dark] @ (16.81,-6.13,2.35) n=(0.8,0.6,0.0)",
+    "DSP_Exterior_Glazing[DSP_Oak_Dark] vs DSP_Interior_F1_Social[DSP_Oak_Dark] @ (15.77,-4.87,2.35) n=(0.8,0.6,0.0)"
+  ]
+}
