@@ -94,7 +94,7 @@ Scale: 14.567 px per metre, found by matching the plan wall lengths to the GIS r
 
 - **Footprint.** FID 433 ring: 39 vertices, 1,702 m². A bar about 26 × 68 m, long axis north–south.
   - Each long face is split into three brick segments by two 4.5 m-long notches. West notches are 1.4 m deep; east notches are 1.9 m (north) and 3.1 m (south) deep.
-  - A one-storey vestibule projects at the north-west (x −2.33..8.39, y 32.80..35.70).
+  - A double-height vestibule and meeting-room projection sits at the north-west (x −2.33..8.39, y 32.80..35.70); see the north facade section.
 - **South side.** It abuts Dudley Hall's hinge. Dudley's polygon (FID 432) includes a 4.5 m strip at x −2.95..21.12, y −34.1..−38.7, which holds the atrium, the yellow feature stair and the glass bridge. Lambertus therefore has **no exterior south facade**: its south side is a party wall, modelled as plain brick with no Dudley geometry.
 - **Levels** (estimated, ±0.5 m):
 
@@ -145,10 +145,12 @@ Three brick segments: N (y 13.6..32.8), M (y −10.3..9.1) and S (y −34.2..−
 
 ### North facade (plan-derived; no photo)
 
-- **NW vestibule.** One storey (roof ≈ 5.6 m plus parapet ≈ 6.0 m; estimated) across x −2.33..8.39.
-  - A solid meeting-room part at x −2.3..2.5.
-  - A glass vestibule at x ≈ 2.5..8.4 with two pairs of double doors on the north face (x ≈ 3.1..7.1).
-  - A skylight or monitor on its roof at x 2.2..5.6 (hatched on plan C).
+- **NW projection** (x −2.33..8.39, y 32.80..35.70). **Double height:** roof ≈ 8.2 m, parapet ≈ 8.9 m (estimated, ±0.7 m).
+  - *Corrected in r01.* The earlier reading (one storey, roof ≈ 5.6 m, with a skylight) was wrong. Plan D (L3) draws the projection's roof, with crickets and two drains; plan C (L2) shows no roof over it. The roof therefore lies between the L2 and L3 plan cut heights.
+  - A meeting room at x −2.3..2.5 (plan B: a table for eight).
+  - A glass vestibule at x ≈ 2.5..8.4, with two pairs of double doors on the north face (x ≈ 3.1..7.1) and an inner pair in the main north wall.
+  - Both north fronts are glazed (thin curtain-wall lines on plan B). The west and east ends are solid (thick walls on plan B).
+  - Plan C draws a striped strip at x ≈ 2.3..5.8 inside the projection outline. Its meaning is unclear (skylight, louvres or a slatted ceiling). It is not modelled; the roof is plain membrane.
 - **Main north wall above the vestibule** (measured positions):
 
   | Element | x range | Notes |

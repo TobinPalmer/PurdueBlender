@@ -30,9 +30,14 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 
 ## Circulation (plan)
 
-- **Corridor.** A north–south corridor at x ≈ 13.8..16.6 on L1–L5 separates the west zone (high bay, classrooms) from the east band of rooms (x 16.6..21.9).
+- **Corridor.** A north–south corridor along the east band of rooms (x 16.6..21.9) on every level. Its west side moves from level to level (plan):
+  - L1–L2: x ≈ 13.8..16.54 (glass high-bay wall on L1, office strip on L2)
+  - L3: x 13.2..16.54, open on its west side to a lounge strip x 10.74..13.2 in front of the classrooms
+  - L4: a narrow corridor x 14.85..16.54, plus an inner corridor x 0.42..2.12 (y 2.19..27.73) and a cross corridor y 27.73..29.29 that runs from the west glazing (it ends on exactly one lite of the north bay) to the east corridor and the stair door
+  - L5: x 13.0..16.54 south of y 8.6 and x 12.5..16.54 north of it, so that no partition meets the north slot glazing (x 12.6..15.7)
+- **Service cores (grey on the plans; restrooms and shafts, estimate of use).** Two per level beside the corridor: L1 x 11.0..13.6 at y 4.5..8.0 and −9.0..−5.5; L3 x 10.74..13.13 at y 5.3..8.5 and −11.6..−9.0; L4 x 11.0..14.78 at y 4.6..8.5 and −10.5..−6.4; L5 x 10.6..12.93 at y 5.2..8.3 and −10.6..−7.6 (plan). Modelled as grey floor-to-ceiling blocks; furniture keeps clear of them.
 - **NE stair.** An enclosed brick stair core at x 16.3..20.1, y 26.0..32.2 serves all levels.
-- **Shafts.** Vertical shafts sit at x 17.4..18.4, y 7.6..8.6 and y −10..−9 (X-boxes on the plans). The west piers hold shafts too (dossier).
+- **Shafts.** Vertical shafts sit at x 17.4..18.4, y 7.6..8.6 and y −10..−9 (X-boxes on the plans). The west piers hold shafts too (y 14.3..19.5, −9.65..−4.2, −33.55..−27.6, x wall..−2.5); rooms stop at x −2.43 there.
 - **Main feature stair.** The yellow SAFTI fire-rated glass stair and the open yellow feature stair (BSA N286/N288, Ennead 0004, SAFTI photos) lie in the **hinge**, inside Dudley Hall's GIS polygon (FID 432) south of the party line. They belong to Dudley's asset and are **not modelled** in Lambertus. Lambertus uses the NE stair plus the hinge connections at the south end.
 - **Elevators.** In the hinge and in Dudley (estimate from the plans). Not modelled.
 
@@ -60,37 +65,45 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 | Meeting rooms | x 7.8..16, y 26.5..32.6 | plan | tables |
 | South lounge (orange) | x −2.6..10.6, y −34..−28 | plan, photo (BSA N299 lounge) | lounge chairs |
 
-## Level 3: active learning
+## Level 3: active learning (plan D)
 
 | Space | Extent | Label | Modelled as |
 | --- | --- | --- | --- |
-| Three large active-learning classrooms with operable partitions | N x −3.4..9.9, y 14.4..32.5; M y −9.7..8.6; S y −34..−15.8 | plan | grids of tables and chairs, white walls, LED panels |
-| Classrooms across the notches (dark blue) | x −2.6..12.6, y 8.6..14 and −15.7..−9.7 | plan | tables |
-| Lounge strip | x 10..12.5, soft seating | plan, photo (BSA N292 study nook) | lounge chairs |
-| East classrooms and labs | east band | plan | tables |
+| Three large active-learning classrooms with operable partitions | corridor-side wall x 10.67; S y −33.6..−15.3 (track y −21.05), M y −9.7..8.6 (track −3.2), N y 14.15..32.4 (track 26.171); each track meets the west wall on a mullion or brick | plan | grids of table groups, teaching wall and display on the corridor side, operable-partition track and stack, two doors per room (door positions estimate) |
+| Classrooms in the notches (dark blue) | x −2.3..13.2, y −15.3..−9.7 (teaching wall on the south partition, the core takes its NE corner) and 8.6..14.15 | plan | table groups, display |
+| Lounge strip | x 10.74..13.2, open to the corridor; nine seating groups between the cores and doors | plan, photo (BSA N292 study nook) | facing sofas, low tables, pendants |
+| Service cores | x 10.74..13.13, y 5.3..8.5 and −11.6..−9.0 | plan (use estimate) | grey blocks |
+| East classrooms, offices, study alcoves | east band | plan | tables, desks, benches |
 
-## Level 4
-
-| Space | Extent | Label | Modelled as |
-| --- | --- | --- | --- |
-| Offices, north | y 28.5..32.5 | plan | desks |
-| Offices, west N segment | x −3.4..0.4 | plan | desks |
-| Conference room | x 1.3..10.6, y 20.5..27.3 | plan, photo (BSA N298 meeting room) | long table |
-| Open workstations | y 13.5..20.5 and 2.5..9 | plan | desk rows |
-| Lounge | y 9..13.5 | plan | seating |
-| Teaching labs | y −4..2.5 and −15..−4; dark-blue rooms x 6..12.5 | plan | benches |
-| Large lab or classroom | y −27.3..−15.5 | plan | tables |
-| Small labs | y −34..−27.5 | plan | benches |
-| East offices; rooms in the notches | east band | plan | desks |
-
-## Level 5
+## Level 4 (plan E)
 
 | Space | Extent | Label | Modelled as |
 | --- | --- | --- | --- |
-| Nuclear Engineering labs (suite 5281) | y 26..32.5, 20.5..26, 14..20.5 | plan, BEP listing | lab benches with fume hoods (estimate) |
-| Lab | y 2.5..8.6 | plan | benches |
-| Large classrooms | y −16..2.5 and −34..−16 | plan | tables |
-| East offices and labs | east band | plan | desks, benches |
+| North office row | y 29.29..32.4, dividers x 0.773 / 5.307 (mullions), 8.33 (jamb), 11.35 (brick) | plan | desks |
+| Open meeting area at the stair door | x 11.42..16.47, y 29.29..32.4 (behind the north slot glazing) | plan | commons table |
+| West office column | x wall..0.42, breaks 2.19 / 5.24 / 8.6 / 14.15 / 17.2 / 20.2 / 23.06 / 27.73; the notch room is a meeting room | plan | desks, meeting table |
+| Conference room | x 5.9..14.85, y 20.2..27.73 | plan, photo (BSA N298 meeting room) | 14-seat table, display |
+| Two small offices | x 2.12..5.9, y 20.2..23.9 and 23.9..27.73 | plan | desks |
+| Meeting room | x 11.0..14.85, y 16.6..20.2 | plan | meeting table |
+| Open workstations | x 2.12..11.0, y 14.37..20.2 and 2.19..10.0 (open to the inner corridor) | plan | desk grids |
+| Lounge | y 10.0..14.37, open to the east corridor through a wide opening | plan | sofa groups |
+| Lab support room (blue) | x 11.0..14.85, y 2.19..4.6 | plan (use estimate) | storage rack |
+| Teaching labs | y −4..2.19 split at x 5.5; y −15.3..−4 split at x 7.2 (connecting door; the core sits in the east lab) | plan | benches, fume hoods (estimate) |
+| Large classroom | x wall..14.85, y −27.3..−15.3 | plan | table groups, display |
+| Small labs | y −33.6..−27.3 split at x 9.45 | plan | benches, fume hoods |
+| East offices; study alcoves in the notches | east band | plan | desks, benches |
+
+## Level 5 (plan F)
+
+| Space | Extent | Label | Modelled as |
+| --- | --- | --- | --- |
+| Two large classrooms | y −33.6..−16.81 and −16.81..2.19 (operable partition on the −16.81 mullion line; the core sits in the north room's east side) | plan | table groups, displays |
+| Lab | y 2.19..8.6 | plan | benches, fume hoods |
+| Notch classroom | y 8.6..14.15 | plan | table groups |
+| Nuclear Engineering labs (suite 5281) | y 14.15..20.1 and 20.1..26.17 | plan, BEP listing | lab benches with fume hoods (estimate) |
+| North classroom | y 26.17..32.4, x wall..12.5 | plan | table groups |
+| Corridor | x 13.0..16.54 (12.5..16.54 north of y 8.6); plan F shows no furniture in it | plan | lights only |
+| East offices, lab, Nuclear Engineering lab, study alcoves | east band (breaks −24.8, −18.5, −15.2, −9.7, 2.475, 8.7, 14.15, 20.4, 23.15, 26.0) | plan | desks, benches |
 
 ## Signature interior spaces
 
