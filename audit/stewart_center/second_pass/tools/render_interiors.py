@@ -39,8 +39,8 @@ VIEWS = {
     'sec_south_y-40': ('secy', (-5.0, -40.5, 7.0), None, 140.0, (2000, 700), 0.6),
     'sec_hsse_x-27': ('secx', (-27.5, -10.0, 7.0), None, 100.0, (1800, 800), 0.6),
     'int_loeb_house': ('persp', (-63.5, 22.0, 3.0), (-38.0, 22.0, 4.8), 16.0, (1600, 900), 1.6),
-    'int_loeb_stage': ('persp', (-35.5, 22.0, 2.9), (-64.0, 22.0, 6.0), 15.0, (1600, 900), 1.6),
-    'int_loeb_lobby': ('persp', (-72.9, 11.6, 1.75), (-67.2, 30.0, 3.6), 16.0, (1600, 900), 1.4),
+    'int_loeb_stage': ('persp', (-35.5, 22.0, 2.9), (-64.0, 22.0, 6.0), 15.0, (1600, 900), 0.5),
+    'int_loeb_lobby': ('persp', (-72.9, 11.6, 1.75), (-67.2, 30.0, 3.6), 16.0, (1600, 900), 2.2),
     'int_fowler': ('persp', (-44.4, -40.5, 2.4), (-66.0, -40.5, 3.6), 16.0, (1600, 900), 1.6),
     'int_foyer': ('persp', (-69.0, -31.0, 1.8), (-57.5, -17.0, 5.0), 16.0, (1600, 900), 1.2),
     'int_hsse': ('persp', (-50.0, -25.0, 2.8), (-27.4, -10.5, 2.0), 16.0, (1600, 900), 1.4),
@@ -49,11 +49,38 @@ VIEWS = {
     'int_admissions': ('persp', (-27.5, -45.0, 1.9), (8.0, -36.0, 2.6), 16.0, (1600, 900), 1.2),
     'int_welcome': ('persp', (41.5, -45.0, 2.0), (56.0, -35.5, 2.6), 16.0, (1600, 900), 1.2),
     'int_theatre': ('persp', (22.0, -18.6, 2.2), (22.0, -4.5, 1.2), 16.0, (1600, 900), 1.4),
+    'sec_theatre_x20': ('secx', (20.0, -20.0, 6.5), None, 52.0, (1800, 900), 0.6),
+    'int_over_theatre': ('persp', (13.2, -18.6, 7.0), (28.0, -6.0, 6.0), 16.0, (1600, 900), 1.4),
+    'int_trustees': ('persp', (-30.0, -48.6, 10.7), (-38.5, -40.5, 10.2), 16.0, (1600, 900), 1.4),
+    'int_classroom': ('persp', (10.3, -45.5, 10.7), (-9.0, -36.0, 10.0), 16.0, (1600, 900), 1.4),
+    'int_hsse_upper': ('persp', (-56.0, -0.5, 6.9), (-20.0, -12.0, 6.2), 16.0, (1600, 900), 1.4),
+    'int_lounge': ('persp', (58.6, -26.9, 2.7), (31.0, -21.0, 2.3), 16.0, (1600, 900), 1.4),
+    'int_preevent': ('persp', (29.2, -27.0, 2.6), (13.0, -21.5, 2.0), 16.0, (1600, 900), 1.4),
     'glass_south': ('persp', (-10.0, -72.0, 3.0), (-10.0, -46.0, 3.5), 32.0, (1600, 900), 0.0),
     'glass_west': ('persp', (-97.0, -12.0, 3.0), (-70.0, -12.0, 4.5), 32.0, (1600, 900), 0.0),
     'glass_loeb_west': ('persp', (-97.0, 22.0, 3.0), (-74.0, 22.0, 5.0), 30.0, (1600, 900), 0.0),
     'aerial_sw': ('persp', (-150.0, -160.0, 85.0), (-2.0, -6.0, 4.0), 38.0, (1600, 1000), 0.0),
 }
+
+if '--matched' in ARGV:          # matched views: approximate photo cameras from the research viewpoint log
+    try:
+        _here = os.path.dirname(os.path.abspath(__file__))
+        _wc = os.path.abspath(os.path.join(_here, '..', '..', '..', '..'))
+    except NameError:
+        _wc = os.getcwd()
+    _log = json.load(open(os.path.join(_wc, 'research', 'second_pass', 'buildings', 'stewart_center',
+                                       'viewpoint_log.json'), encoding='utf-8'))
+    for _v in _log['views']:
+        _c = _v.get('approx_camera_local')
+        if not _c:
+            continue
+        _h = math.radians(_c['heading_deg'])
+        _dx, _dy = math.sin(_h), math.cos(_h)
+        _t = max(20.0, -_c['x'] * _dx - _c['y'] * _dy)          # closest approach of the view ray to the centre
+        _tz = 6.0 if _c['z_eye'] < 5 else 4.0
+        _lens = 18.0 / math.tan(math.radians(_c.get('hfov_deg') or 50) / 2)
+        VIEWS['match_' + _v['id']] = ('persp', (_c['x'], _c['y'], _c['z_eye']),
+                                      (_c['x'] + _t * _dx, _c['y'] + _t * _dy, _tz), _lens, (1500, 1000), 0.0)
 
 scn = bpy.context.scene
 col = bpy.data.collections.get('Asset_stewart_center')

@@ -1120,7 +1120,8 @@ OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-20.0, -14.0, 1.1, 3.6), (0.0, 4.0, 1.1, 3.6
          (30.0, 35.6, 1.1, 3.6), (41.0, 45.0, 1.1, 3.6)]
 wall('S', -33.15, -42.95, 59.95, 1.1, 4.9, OPS_S, group='IntWalls', mat='PlasterWhite')
 # south range | NE block (under the strip wall at y -19.1): theatre rear doors, office doors
-wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1.1, 3.4), (40.0, 41.6, 5.2, 7.4)],
+wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1.1, 3.4), (40.0, 41.6, 5.2, 7.4),
+                                          (16.0, 17.6, 5.2, 7.4), (26.0, 27.6, 5.2, 7.4)],
      group='IntWalls', mat='PlasterWhite')
 # slot fillers between blocks (exterior brick)
 box('Walls', 'Brick', 12.3, 12.5, 9.5, 15.3, 0.0, Z_EAVE)
@@ -1501,7 +1502,7 @@ wall('S', -32.70, -57.05, -43.4, Z1, 2.3, [(-47.4, -44.4, 1.1, 3.4)], t=0.03, gr
 wall('S', -32.70, -42.95, 59.95, Z1, 2.3, OPS_S, t=0.03, group='Linings', mat='Marble')
 troffers(-57.0, 59.9, -31.6, -29.1, 3.80, sx=3.0, sy=2.5)
 for i, ob in enumerate(fam('STEW_Lantern_')):
-    place_light(ob.name, (-20.0, 10.0, 45.0)[i % 3], -30.35, 3.6)
+    place_light(ob.name, (-20.0, 10.0, 45.0)[i % 3], -30.35, 3.6, energy=80.0)   # first pass 1600 W: far too hot
 fit('STEW_Directional_Sign_Bar', -50.0, -44.0, -28.21, -28.03, 2.85, 3.45)
 fit('STEW_Directional_Sign_Face', -49.9, -44.1, -28.24, -28.21, 2.9, 3.4)
 fit('Ringel_Title_Board', -42.6, -39.0, -28.10, -28.03, 2.5, 3.4)
@@ -1526,7 +1527,7 @@ for pre in ('HSSE_BookStack_', 'HSSE_Books_', 'HSSE_Stack_'):
         rigid(ob, T_STACK)
 for ob in fam('HSSE_Wall_Sconce_'):
     rigid(ob, Matrix.Translation((-10.0, -4.32, 0.4)))
-place_light('HSSE_Main_Light', -27.4, -10.5, 4.2)
+place_light('HSSE_Main_Light', -27.4, -10.5, 4.2, energy=300.0)                    # first pass 4000 W
 RCX, RCY = -27.4, -10.5                                                             # rotunda
 for i in range(12):
     a = 2 * PI * (i + 0.5) / 12
@@ -1686,7 +1687,9 @@ for xx in (43.5, 46.5):
 
 # ----------------------------------------------------------------------------
 # 23. Theatre (THEATRE rects): raked rows stepping down to a stage at the north wall, faceted wood ceiling
-#     (PHOTO wa_theater); pre-event lobby with herringbone stone floor (PHOTO wa_theater_preevent); lounge
+#     (PHOTO wa_theater); single storey: a second-floor meeting room sits directly above it (PLAN
+#     pmu_plan_second; the third-floor plan marks this zone OPEN, so that room rises to the 10.2 ceiling);
+#     pre-event lobby with herringbone stone floor (PHOTO wa_theater_preevent); lounge
 # ----------------------------------------------------------------------------
 TX0, TX1 = 12.35, 29.9
 box('Theatre', 'PlasterWhite', 12.20, 12.36, -19.1, -4.0, 0.0, 10.2)               # side walls (full height)
@@ -1701,7 +1704,7 @@ for y0, z in TR:
 YF = TR[-1][0] + 0.95
 box('Theatre', 'CarpetGrey', TX0, TX1, YF, -5.4, 0.0, 0.10)
 box('Theatre', 'StageWood', TX0, TX1, -5.4, -4.45, 0.0, 0.70)
-box('Theatre', 'Whiteboard', 15.5, 26.8, -4.47, -4.45, 2.2, 7.4)                    # projection screen
+box('Theatre', 'Whiteboard', 15.5, 26.8, -4.47, -4.45, 1.55, 3.95)                  # projection screen
 box('Theatre', 'WoodPanel', 26.0, 26.8, -5.2, -4.7, 0.70, 1.75)                     # lectern
 nts = 0
 for y0, z in TR:
@@ -1712,13 +1715,23 @@ for y0, z in TR:
         seat_geo(xx, y0 + 0.55, z, PI / 2, 'TheatreSeats')
         nts += 1
 REP['theatre_seats'] = nts
-for i in range(8):                                                                 # faceted wood ceiling
+slab(THEATRE, Z2, fmat='CarpetGrey', cmat='PlasterWhite')                         # floor of the room above
+for i in range(8):                                                                 # folded wood ceiling under it
     y0 = -18.9 + 1.8 * i
     y1 = y0 + 1.7
-    za, zb = (8.4, 9.0) if i % 2 == 0 else (9.0, 8.4)
+    za, zb = (4.25, 4.75) if i % 2 == 0 else (4.75, 4.25)
     pb = [(TX0 + 0.3, y0, za), (TX1 - 0.3, y0, za), (TX1 - 0.3, y1, zb), (TX0 + 0.3, y1, zb)]
     poly_solid('Theatre', 'WoodPanel', pb, [(x, y, z + 0.06) for x, y, z in pb])
-    box('Lights', 'LightPanel', TX0 + 1.0, TX1 - 1.0, y1 + 0.02, y1 + 0.08, 9.45, 9.5)
+    if i < 7:                                                                      # light slot in each fold gap
+        box('Lights', 'LightPanel', TX0 + 1.0, TX1 - 1.0, y1 + 0.02, y1 + 0.08, zb + 0.07, zb + 0.10)
+    zc = 0.5 * (za + zb)
+    for xx in (15.0, 18.6, 22.2, 25.8, 28.6):                                       # recessed downlights
+        cyl('Lights', 'Downlight', xx, 0.5 * (y0 + y1), 0.14, 0.14, zc - 0.05, zc + 0.02, seg=12)
+# second-floor meeting room over the theatre (open to the 10.2 ceiling): banquet / conference set-up
+for yc in (-16.2, -11.7, -7.2):
+    for xc in (16.2, 21.1, 26.0):
+        table_set(xc, yc, Z2, 'x', n=3, l=3.0, w=1.2, group='Upper')
+troffers(12.6, 29.5, -18.8, -4.7, 10.17, sx=3.6, sy=3.2)
 # pre-event lobby: bar counter, high tables, pendants
 box('PreEvent', 'WoodPanel', 13.0, 17.5, -26.9, -26.3, Z1, Z1 + 1.05)
 box('PreEvent', 'TableTop', 12.95, 17.55, -26.95, -26.25, Z1 + 1.05, Z1 + 1.09)
@@ -1764,49 +1777,141 @@ for yy in (12.0, 18.0, 24.0, 30.0):
     box('Lights', 'Lamp', -22.0, -16.5, yy - 0.08, yy + 0.08, 8.40, 8.48)
 
 # ----------------------------------------------------------------------------
-# 25. Second (+5.2) and third (+9.0) floors: meeting rooms along the south face, one per 6.65 m bay
-#     (PLAN pmu_plan_second / pmu_plan_third; partitions per bay are estimates), HSSE upper stacks,
-#     Trustees Room 322 (position estimated within +-3 m), NE-block offices and reading rooms
+# 25. Second (+5.2) and third (+9.0) floors after the PMU event plans (PLAN pmu_plan_second / pmu_plan_third,
+#     registered locally on known walls; room lines +-0.5 m; furniture, office / study partitions and the stack
+#     layout are estimates): south-face meeting rooms and classrooms, the Trustees Meeting Room in the SW
+#     pavilion (third floor), HSSE upper floors (stacks + study on a column grid, offices north, small rooms south)
 # ----------------------------------------------------------------------------
 BAYX = [-28.95] + [-28.5 + 6.65 * k for k in range(1, 8)] + [25.1]
-for zf, zc, rm in ((Z2, 8.67, 'Rooms2'), (Z3, 12.27, 'Rooms3')):
-    doors = [(b - 1.7, b - 0.7, zf, zf + 2.2) for b in BAYX[1:]]
-    ptn('X', -30.6, -28.95, 25.1, zf, zc, doors, group=rm)                       # corridor wall
-    for xb in BAYX[1:-1]:
-        ptn('Y', xb, -46.15, -30.675, zf, zc, t=0.12, group=rm)
-    for xa, xb in zip(BAYX[:-1], BAYX[1:]):
-        cx = 0.5 * (xa + xb)
-        table_set(cx, -39.2, zf, 'y', n=5, l=6.0, w=1.4, group=rm)
-        box(rm, 'Whiteboard', xb - 0.08, xb - 0.06, -37.0, -33.0, zf + 0.9, zf + 2.1)
-        troffers(xa + 0.4, xb - 0.4, -45.8, -31.0, zc, sx=3.0, sy=3.0)
-    troffers(-28.8, 25.0, -30.4, -27.8, zc, sx=3.4, sy=2.6)                       # corridor
-    for xa, xb in ((40.15, 45.4), (45.4, 50.6), (50.6, 55.8)):                     # east section: larger rooms
-        ptn('Y', xb, -45.85, -30.675, zf, zc, t=0.12, group=rm)
-        table_set(0.5 * (xa + xb), -38.6, zf, 'y', n=6, l=7.0, w=1.6, group=rm)
-        troffers(xa + 0.4, xb - 0.4, -45.5, -31.0, zc, sx=2.6, sy=3.0)
-    ptn('X', -30.6, 40.3, 59.95, zf, zc, [(44.0, 45.0, zf, zf + 2.2), (49.2, 50.2, zf, zf + 2.2),
-                                         (54.4, 55.4, zf, zf + 2.2)], group=rm)
-    table_set(-36.0, -38.0, zf, 'y', n=4, l=4.8, w=1.4, group=rm)                 # SW pavilion room
-    troffers(-42.7, -29.2, -45.2, -27.8, zc, sx=3.2, sy=3.0)
-    troffers(25.4, 39.9, -44.8, -27.8, zc, sx=3.4, sy=3.0)                         # SE pavilion lounge
-    sofa(30.0, -41.0, 'N', z=zf, l=2.4)
-    sofa(35.0, -41.0, 'N', z=zf, l=2.4)
-for xs in [-52.0 + 3.0 * i for i in range(15)]:                                   # HSSE second-floor stacks
-    box('Upper', 'Shelf', xs - 0.3, xs + 0.3, -24.5, -6.0, Z2, Z2 + 2.2)
-for xc in (-50.0, -40.0, -30.0, -20.0, -10.0):
-    table_set(xc, 1.5, Z2, 'x', n=3, l=3.2, w=1.2, group='Upper')
-troffers(-56.8, 11.6, -27.3, 6.5, 8.67, sx=4.0, sy=3.4)
-# third floor over the library: Trustees Room 322 (wood panelled, boardroom table) and offices
-ptn('X', -18.9, -21.0, -5.0, Z3, 12.27, [(-7.4, -5.8, Z3, Z3 + 2.4)], group='Rooms3')
-ptn('Y', -21.0, -27.55, -18.9, Z3, 12.27, group='Rooms3')
-ptn('Y', -5.0, -27.55, -18.9, Z3, 12.27, group='Rooms3')
-box('Rooms3', 'WoodPanel', -20.9, -5.1, -27.53, -27.50, Z3, Z3 + 2.6)
-box('Rooms3', 'WoodPanel', -20.9, -5.1, -19.0, -18.97, Z3, Z3 + 2.6)
-table_set(-13.0, -23.2, Z3, 'x', n=8, l=9.5, w=2.2, group='Rooms3')
-for xs in (-45.0, -35.0, -28.0, 2.0):
-    ptn('X', -12.0, xs - 3.0, xs + 3.0, Z3, 12.27, group='Rooms3')
-    table_set(xs, -6.0, Z3, 'x', n=2, l=2.4, w=1.2, group='Rooms3')
-troffers(-56.8, 11.6, -27.3, 6.5, 12.27, sx=4.0, sy=3.4)
+DH = 2.2
+ZC2, ZC3 = 8.67, 12.27
+CW2, CW3 = -31.6, -32.2                                                            # corridor south walls
+
+
+def dr(a, z, w=1.0):
+    return (a, a + w, z, z + DH)
+
+
+def rooms_row(zf, zc, rm, cw, xs, south):
+    for x in xs:
+        ptn('Y', x, south(x), cw - 0.075, zf, zc, t=0.12, group=rm)
+
+
+def south2(x):
+    return -46.15 if x <= 25.15 else (-45.1 if x <= 40.15 else -45.85)
+
+
+def south3(x):
+    return -46.15 if x < 25.0 else (-46.6 if x < 25.5 else (-49.15 if x < 39.7 else -45.85))
+
+
+# second floor: eight per-bay meeting rooms (X -28.95..25.1) and three larger rooms (X 25.1..59.95)
+ptn('X', CW2, -28.95, 59.95, Z2, ZC2, [dr(b - 1.7, Z2) for b in BAYX[1:]] + [dr(34.4, Z2), dr(44.1, Z2),
+                                                                           dr(58.2, Z2)], group='Rooms2')
+rooms_row(Z2, ZC2, 'Rooms2', CW2, BAYX[1:] + [35.8, 45.5], south2)
+for xa, xb in zip(BAYX[:-1], BAYX[1:]):
+    cx = 0.5 * (xa + xb)
+    table_set(cx, -39.0, Z2, 'y', n=5, l=6.0, w=1.4, group='Rooms2')
+    box('Rooms2', 'Whiteboard', xb - 0.08, xb - 0.06, -37.0, -33.0, Z2 + 0.9, Z2 + 2.1)
+    troffers(xa + 0.4, xb - 0.4, -45.8, CW2 - 0.3, ZC2, sx=3.0, sy=3.0)
+for xa, xb, ys in ((25.1, 35.8, -45.1), (35.8, 45.5, -45.1), (45.5, 59.95, -45.85)):
+    n_t = 1 if xb - xa < 12 else 2
+    for k in range(n_t):
+        table_set(xa + (xb - xa) * (k + 0.5) / n_t, -38.4, Z2, 'y', n=6, l=7.0, w=1.6, group='Rooms2')
+    troffers(xa + 0.4, xb - 0.4, ys + 0.4, CW2 - 0.3, ZC2, sx=3.2, sy=3.0)
+table_set(-36.0, -38.0, Z2, 'y', n=4, l=4.8, w=1.4, group='Rooms2')                 # SW pavilion room
+troffers(-42.7, -29.2, -45.2, CW2 - 0.3, ZC2, sx=3.2, sy=3.0)
+troffers(-42.7, 59.8, CW2 + 0.3, -28.0, ZC2, sx=3.4, sy=2.6)                         # corridor
+ptn('X', -27.775, -42.95, 11.9, Z2, ZC2, [dr(-37.0, Z2, 2.0), dr(-21.5, Z2), dr(-6.0, Z2, 2.0), dr(8.0, Z2)],
+    t=0.45, mat='PlasterWhite', group='Rooms2')                                     # library south wall
+ptn('Y', 11.9, -27.55, -19.55, Z2, ZC2, [dr(-23.0, Z2)], group='Rooms2')
+for xx in (18.0, 26.0, 34.0, 42.0, 50.0):                                          # east lounge (estimate)
+    sofa(xx, -21.0, 'S', z=Z2, l=2.2, group='Rooms2')
+troffers(12.1, 59.7, -27.3, -19.8, ZC2, sx=4.0, sy=3.0)
+# third floor: Trustees Meeting Room (SW pavilion) behind two stair cores, two classrooms joined by an operable
+# partition, three meeting rooms (X 11.1..59.95)
+ptn('X', CW3, -42.95, 59.95, Z3, ZC3, [dr(-41.2, Z3), dr(-37.45, Z3, 3.0), dr(-31.4, Z3), dr(-27.8, Z3),
+                                      dr(-11.4, Z3), dr(-8.7, Z3), dr(9.7, Z3), dr(23.7, Z3), dr(37.9, Z3),
+                                      dr(58.2, Z3)], group='Rooms3')
+rooms_row(Z3, ZC3, 'Rooms3', CW3, [-37.95, -33.95], lambda x: -38.2)                # stair cores
+ptn('X', -38.2, -42.95, -28.95, Z3, ZC3, [dr(-36.7, Z3, 1.5)], group='Rooms3')       # Trustees room north wall
+ptn('Y', -28.95, -46.15, CW3 - 0.075, Z3, ZC3, group='Rooms3')
+lining('X', -38.275, -1, -42.9, -29.03, Z3, Z3 + 2.8, 'WoodPanel')
+lining('Y', -29.025, -1, -46.1, -38.3, Z3, Z3 + 2.8, 'WoodPanel')
+table_set(-35.95, -43.9, Z3, 'x', n=8, l=9.0, w=2.2, group='Rooms3')                 # boardroom table
+box('Rooms3', 'Screen', -38.0, -34.0, -38.31, -38.295, Z3 + 1.0, Z3 + 2.6)
+troffers(-42.6, -29.3, -49.2, -38.5, ZC3, sx=3.4, sy=2.8)
+ptn('Y', -9.7, -46.15, CW3 - 0.075, Z3, ZC3, t=0.12, mat='WoodPanel', group='Rooms3')   # operable partition
+for xa, xb in ((-28.875, -9.76), (-9.64, 11.1)):                                    # classrooms
+    box('Rooms3', 'Whiteboard', xa + 0.02, xa + 0.04, -42.5, -35.5, Z3 + 0.9, Z3 + 2.2)
+    for k in range(5):
+        xc = xa + 3.4 + 3.1 * k
+        for yc in (-43.4, -39.6, -35.8):
+            box('Rooms3', 'TableTop', xc - 0.3, xc + 0.3, yc - 1.6, yc + 1.6, Z3 + 0.70, Z3 + 0.74)
+            for ly in (yc - 1.5, yc + 1.45):
+                box('Rooms3', 'SteelBlack', xc - 0.25, xc + 0.25, ly, ly + 0.05, Z3, Z3 + 0.70)
+            for dy in (-1.05, 0.0, 1.05):
+                box('Rooms3', 'Upholstery', xc + 0.45, xc + 0.9, yc + dy - 0.22, yc + dy + 0.22, Z3, Z3 + 0.46)
+    troffers(xa + 0.4, xb - 0.4, -45.8, CW3 - 0.3, ZC3, sx=3.0, sy=3.0)
+rooms_row(Z3, ZC3, 'Rooms3', CW3, [11.1, 25.1, 39.4], south3)
+for xa, xb, ys in ((11.1, 25.1, -46.15), (25.1, 39.4, -46.3), (39.4, 59.95, -45.85)):
+    n_t = 1 if xb - xa < 15 else 2
+    for k in range(n_t):
+        table_set(xa + (xb - xa) * (k + 0.5) / n_t, -39.0, Z3, 'y', n=6, l=7.0, w=1.6, group='Rooms3')
+    box('Rooms3', 'Whiteboard', xb - 0.1, xb - 0.08, -37.5, -34.0, Z3 + 0.9, Z3 + 2.1)
+    troffers(xa + 0.4, xb - 0.4, ys + 0.4, CW3 - 0.3, ZC3, sx=3.2, sy=3.0)
+troffers(-42.7, 59.8, CW3 + 0.3, -28.0, ZC3, sx=3.4, sy=2.6)                         # corridor
+# third floor north of the corridor: small rooms along the library's south side, east meeting rooms + lounge
+ptn('X', -27.775, -42.95, 59.95, Z3, ZC3, [dr(-38.0, Z3, 2.0), dr(-27.0, Z3), dr(-6.5, Z3), dr(18.0, Z3),
+                                          dr(30.0, Z3), dr(38.0, Z3, 4.0), dr(52.0, Z3)],
+    t=0.45, mat='PlasterWhite', group='Rooms3')
+SX3 = [-52.4, -47.8, -43.2, -31.0, -22.0, -16.0, -9.0, -3.0, 4.0]
+ptn('X', -20.5, -57.05, 11.9, Z3, ZC3, [dr(x - 1.5, Z3) for x in SX3 + [11.9]], group='Rooms3')
+rooms_row(Z3, ZC3, 'Rooms3', -20.5, SX3, lambda x: -27.55)
+for x in (11.9, 24.9, 35.0, 47.0):
+    ptn('Y', x, -27.55, -19.55, Z3, ZC3, group='Rooms3')
+for xa, xb in ((-57.05, -52.4), (-52.4, -47.8), (-47.8, -43.2)):                   # group-study rooms
+    table_set(0.5 * (xa + xb), -24.0, Z3, 'x', n=2, l=2.4, w=1.2, group='Rooms3')
+for xx in (-41.0, -36.5):                                                          # department commons
+    sofa(xx, -26.6, 'N', z=Z3, l=2.2, group='Rooms3')
+table_set(-34.0, -23.0, Z3, 'x', n=2, l=2.4, w=1.2, group='Rooms3')
+table_set(-26.5, -24.0, Z3, 'x', n=4, l=5.0, w=1.6, group='Rooms3')                 # conference room
+for cx, cy, ang in ((-30.5, -27.05, PI / 4), (-22.5, -27.05, 3 * PI / 4), (-30.5, -21.0, 3 * PI / 4),
+                    (-22.5, -21.0, PI / 4)):                                       # its canted corners
+    obox('Rooms3', 'Partition', cx, cy, Z3, ZC3, 0.06, 0.71, ang)
+table_set(18.4, -23.5, Z3, 'x', n=4, l=5.0, w=1.6, group='Rooms3')                  # east meeting rooms
+table_set(29.95, -23.5, Z3, 'x', n=3, l=4.0, w=1.4, group='Rooms3')
+for xx in (38.5, 43.5):                                                            # lounge
+    sofa(xx, -21.0, 'S', z=Z3, l=2.2, group='Rooms3')
+troffers(12.1, 59.7, -27.3, -19.8, ZC3, sx=3.6, sy=3.0)
+# second floor south strip (group-study rooms) and the HSSE upper floors (stacks + study on a column grid,
+# offices / study rooms along the north wall); the same layout on both floors (PLAN, estimates)
+SX2 = [-52.4, -47.8, -43.2, -38.6, -34.0, -29.4, -24.8, -20.2, -15.6]
+ptn('X', -20.5, -57.05, -15.6, Z2, ZC2, [dr(x - 1.5, Z2) for x in SX2], group='Upper')
+rooms_row(Z2, ZC2, 'Upper', -20.5, SX2, lambda x: -27.55)
+for xa, xb in zip([-57.05] + SX2[:-1], SX2):
+    table_set(0.5 * (xa + xb), -24.2, Z2, 'x', n=2, l=2.4, w=1.2, group='Upper')
+COLX = [-48.6, -43.0, -37.4, -31.8, -26.2, -20.6]
+COLY = [-1.3, -6.9, -12.5, -18.1]
+STX = [-52.3, -50.5] + [c + d for c in COLX[:-1] for d in (1.87, 3.73)] + [-14.0 + 2.0 * i for i in range(12)]
+OFX = [-43.0 + 3.62 * k for k in range(16)]
+for zf, zc, rm in ((Z2, ZC2, 'Upper'), (Z3, ZC3, 'Rooms3')):
+    for cx in COLX:
+        for cy in COLY:
+            column(cx, cy, zf, zc, w=0.5, group=rm)
+    for xs in STX:                                                                 # stack ranges (N-S)
+        box(rm, 'Shelf', xs - 0.3, xs + 0.3, -19.4, -8.6, zf, zf + 2.2)
+    for xc in (-52.8, -45.8, -34.6, -23.4, -10.0, -2.0, 6.0):                      # study tables
+        table_set(xc, -4.1, zf, 'x', n=3, l=3.2, w=1.2, group=rm)
+    ptn('X', 1.3, -43.0, 11.3, zf, zc, [dr(x + 1.2, zf) for x in OFX[:-1]], group=rm)
+    for x in OFX[1:-1]:
+        ptn('Y', x, 1.375, 6.79, zf, zc, t=0.12, group=rm)
+    for xa, xb in zip(OFX[:-1], OFX[1:]):
+        box(rm, 'TableTop', xa + 0.3, xb - 0.3, 5.6, 6.3, zf + 0.72, zf + 0.75)
+        box(rm, 'SteelBlack', xa + 0.4, xb - 0.4, 5.7, 6.2, zf, zf + 0.72)
+        box(rm, 'Upholstery', 0.5 * (xa + xb) - 0.25, 0.5 * (xa + xb) + 0.25, 4.7, 5.2, zf, zf + 0.5)
+troffers(-56.8, 11.6, -27.3, 6.5, ZC2, sx=4.0, sy=3.4)
+troffers(-56.8, 11.6, -27.3, 6.5, ZC3, sx=4.0, sy=3.4)
 # NE block (1913 library): Registrar and Bursar counters, offices, upper reading rooms
 for x0, x1 in ((14.0, 25.6), (38.0, 49.6)):
     box('NE', 'WoodPanel', x0, x1, 19.6, 20.3, Z1, Z1 + 1.05)

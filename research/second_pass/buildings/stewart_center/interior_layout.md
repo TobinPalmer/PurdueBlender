@@ -44,7 +44,7 @@ Labels:
 | Team Store | 11.1..26.4 | −47.0..−32.7 | Retail space behind the south windows (PLAN); fit-out (E). |
 | South entrance lobby | 26.4..38.5 | −49.6..−32.7 | Behind the three doors of the SE pavilion (PLAN). |
 | Boilermaker Station Welcome Center | 38.5..60.4 | −47.0..−34.5 | Wood-slat walls, gold graphic walls, black/gold/grey chevron carpet, linear LED ceiling lights, Boilermaker Station desk, touchscreen wall, replica Gateway arch (PHOTO `pt_welcome_5114`, `pt_welcome_5070`, `pt_welcome_5128`, `pmu_boilermaker_station_21`). |
-| Theatre (renovated lecture theatre) | 14.2..29.9 | −17.4..−5.1 | Raked seating, faceted wood ceiling (PHOTO `wa_theater`); pre-event lobby with herringbone stone floor (PHOTO `wa_theater_preevent`). |
+| Theatre (renovated lecture theatre) | 12.35..29.9 | −19.1..−4.0 | About 300 seats on 12 raked rows stepping down to a low stage and projection screen at the north wall; folded (faceted) wood ceiling with downlights in the folds (PHOTO `wa_theater`). Single storey: the second-floor plan shows a meeting room directly above it (PLAN `pmu_plan_second`), so its ceiling is under the +5.2 slab (folds at about +4.25..+4.8). Pre-event lobby with herringbone stone floor (PHOTO `wa_theater_preevent`). Seat count and rake are (E). |
 | Lounges | along the corridor | | Stone-clad square columns, saucer ceiling fixtures (PHOTO `ea_1346`, `ea_1347`, `pmu_workshop_13`, `pmu_workshop_20`). |
 | NE block (1913 library) | 12.7..50.2 | −4.6..31.1 | Stacks (central), Registrar and Bursar offices in the wings (PLAN). |
 
@@ -52,19 +52,26 @@ Labels:
 
 ### Second floor (+5.2) (PLAN `pmu_plan_second`)
 
+The upper-floor plans are not at one common scale; each was registered locally on known walls (south face Y −46.15, corridor north wall Y −27.55, the room lines at X −28.95 / 25.1), so the room lines below are ±0.5–1 m.
+
 - Loeb balcony over the rear of the house: 13 rows AA–NN without II (MAP). Wood balcony fascia with a cove light about 10.5 m in front of the rear wall; the rows rise from +5.8 to +9.4 with a rear landing at +9.6, reached from the lobby gallery (E).
 - Open to below: the Loeb lobby, the stage house, the West Foyer and Fowler Hall. Fowler's projection booth sits east of the hall (PLAN).
-- HSSE second-floor stacks and study rooms over the library (X −57.4..4.0, Y −27..7).
-- E–W corridor at about Y −30.6..−27.0.
-- **Meeting rooms along the south face:** eight rooms on the main section, one per 6.65 m window bay (X −28.5..25.1), plus three larger rooms on the east section (X 40.15..55.8). Interfaith prayer room near X 10–14 (PLAN).
+- E–W corridor between the meeting-room wall at Y ≈ −31.6 and the library wall at Y −27.55 (PLAN).
+- **Meeting rooms along the south face:** eight rooms on the main section, one per 6.65 m window bay (X −28.95..25.1), and three larger rooms on the east section, X 25.1..35.8, 35.8..45.5 and 45.5..59.95 (PLAN). Furniture (E).
+- **HSSE upper level** over the library (X −57.05..11.9, Y −27.55..6.79): stacks and study areas on a column grid (about 5.6 m: X ≈ −48.6, −43.0, −37.4, −31.8, −26.2, −20.6; Y ≈ −1.3, −6.9, −12.5, −18.1), offices / study rooms along the north wall (Y ≈ 1.3..6.79), small group-study rooms along the south (Y −27.55..−20.5), stacks and study in the centre (X −15.6..11.3) (PLAN; shelf rows, room partitions and furniture E).
+- **Meeting rooms over the Theatre and the Bursar** (X 12.35..29.75 and 30.05..50.85, Y −19.1..−4.0). The third-floor plan marks this zone "OPEN", so both rooms rise to the NE-block ceiling at +10.2 (PLAN). Interfaith prayer room near X 10–14 (PLAN, not modelled separately).
+- East of the library, north of the corridor (X 11.9..59.95, Y −27.55..−19.55): lounge seating (E).
 - NE block: stack level 3, offices, two meeting rooms.
 
 ### Third floor (+9.0) (PLAN `pmu_plan_third`)
 
 - Loeb projection room and the ceiling cove bridge over the rear of the house.
-- Meeting rooms 302–313 along the south face, one per bay, lit by the three-light third-floor windows.
-- Trustees Room 322 (PLAN; position on the main section, estimated within ±3 m).
-- NE block offices.
+- Corridor between the room wall at Y ≈ −32.2 and the wall at Y −27.55 (PLAN).
+- **Trustees Meeting Room in the SW pavilion** (X −42.95..−28.95, Y −49.51..−38.2), entered through a vestibule between two stair cores (Y −38.2..−32.2) (PLAN). Wood panelling, boardroom table and screen (E).
+- **Two classrooms** (X −28.95..−9.7 and −9.7..11.1) joined by an operable partition, and **three meeting rooms** (X 11.1..25.1, 25.1..39.4, 39.4..59.95) along the south face (PLAN). Furniture (E).
+- North of the corridor: three small group-study rooms, a department commons, a conference room with canted corners (about X −31..−22), storage, elevators and a stair along the library's south side (Y −27.55..−20.5); two meeting rooms (X 11.9..24.9 and 24.9..35.0), a lounge and restrooms / stairs east of the library (PLAN; partition positions ±1 m, E).
+- **HSSE upper level:** a large open stacks / study room on the same column grid, a row of offices along the north wall, central stacks with study rooms to their north (PLAN; layout of shelves and desks E).
+- NE block: the zone over the Theatre and Bursar is open to the second-floor rooms (PLAN); offices in the wings.
 
 ### Attic (+12.6)
 
@@ -81,7 +88,8 @@ Labels:
 - **Estimates (E):**
   - the house rakes and the stage heights
   - the exact seat counts per row (totals are tuned to the published capacities, 1,011 and 388)
-  - the partitions between the upper-floor meeting rooms (one per bay)
+  - the partitions between the per-bay meeting rooms, the office / study-room rows, the stacks layout and all upper-floor furniture
+  - the Theatre seat count (about 300) and rake
   - the Team Store, South entrance lobby, NE-block office and stacks fit-out
   - colours and materials beyond those visible in the photographs
   - the stage-house gallery and grid heights
