@@ -14,9 +14,24 @@ from the brick S corner (`WL(a, b)` in the builder).
 |---|---|---|
 | Bar + SE wing slab tops | L1 0.05, L2 5.95, L3 11.95 | **evidence**: exterior window rows and the floor-line transoms (photos 2016_01/02, Kawneer north). **Estimate**: storey height 5.9-6.0 m |
 | West wing | L1 double height to the W2 slab (top 8.25), glass top floor W3 at 11.95 | **evidence**: two-storey window units on the wing faces. **Estimate**: W2 level |
-| Lower level | not modelled | **evidence** (Purdue News 2007: "four floors, including a lower level"). Left out because the review harness puts its ground plane at the asset's lowest point |
+| Lower level, partial sub-basement | not modelled (see "Below grade" below) | **evidence**: Purdue News 2007, Purdue OEP, FRP structural description |
 | Slabs | 0.25 m; undersides 5.70 / 8.00 / 11.70 behind the transoms | **estimate**; the window check confirms no slab or ceiling crosses glass |
 | Ceilings | L1 4.2, L2 10.0, L3 15.9 (bar); lay-in grid with linear lamps | **evidence** for the finish: MDPI Sensors 2020 fig. 5 corridor photos (painted CMU, polished floor, lay-in ceiling, oak doors). **Estimate** for the heights |
+
+## Below grade (not modelled: sp_render ground constraint)
+
+Brief section 1.5: fully below-grade levels are documented here and not modelled, because the shared
+`scripts/second_pass/sp_render.py` puts its ground plane at the asset's lowest point. The asset's lowest geometry is at
+z -0.1 (base course and steps), so the official renders keep the ground at grade.
+
+| Level | What is known | Depth | Evidence |
+|---|---|---|---|
+| Lower level (basement) | One full storey under the whole footprint, Purdue's level "B". The 2008 shelter-in-place plan and Sensors 2020 fig. 7 show: a corridor spine along the bar with rooms on both sides; the elevator core and stairs under the L1 core; restrooms; service rooms (electrical, mechanical, telecom); the SE wing rooms; and in the west wing the tiered lecture rooms **B061** (west part) and **B071** (north end). Hall **1010** also appears on that plan (south-centre of the wing), so its lowest rows probably start below grade | about 4.5-5.5 m below grade (**estimate**, one storey) | Purdue News 2007 ("four floors, including a lower level"); Purdue Office of Emergency Preparedness (four accessible levels: lower, grade, two upper); FRP structural description ("basement"); `purdue_ene_2008_shelter_plan_basement.jpg`; `mdpi_sensors2020_fig7_basement_plan.jpg`; corridor finishes in `mdpi_sensors2020_fig5_basement_corridors.jpg` |
+| Partial sub-basement | Mechanical/service level under part of the footprint; extent unknown | unknown | FRP structural description ("partial sub-basement") |
+
+The model keeps all of ARMS 1010 at and above L1 (rake top 1.88 m, stage at L1) because of the ground constraint. B061 and
+B071 are not modelled; the L1 rooms above them are estimates. The stairs and lifts stop at L1 in the model; their
+shafts are not carried below grade.
 
 ## Signature spaces
 

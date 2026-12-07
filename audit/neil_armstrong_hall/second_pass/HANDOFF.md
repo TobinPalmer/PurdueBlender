@@ -29,3 +29,17 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - review_r02 (r2-era, 6.95) findings mostly addressed by r3-r8; remaining: brick tone, window details, curtain-wall grid to ground, north wide gridded bay on west wing.
 - Always pass ABSOLUTE output paths to sp_render.py and Blender save/render calls.
 - Permission gates: GATED protocol v3 (brief section 2).
+
+
+## Paused 2026-12-07T15:12Z (coordinator pause for a laptop restart)
+
+- Stopped at: r09 interior check renders (`r09/cams_int.json`, 13 views, `interior_render.py`, 1200 px, 32 samples).
+  Only `atrium_sw` and `atrium_balcony` finished (`r09/wip/int1/`, WIP, not committed); the job was killed at about
+  9 min per view. The other 11 views are missing.
+- Asset on disk: the r09 candidate build, SHA-256 `890f8ea007f558503e267bf530641daedf6a8e8f1fbf51a5a0f3d2dba5f610ef`
+  (1,819,204 bytes, uncommitted; it is rebuilt before the r09 commit anyway).
+- Re-run first: the int1 render with `--only nw_lobby,arms1010,high_bay,classroom_e,corridor_l2,w3_office,east_lobby,north_glass_ext,south_cw_ext,section_N_w,section_N_e`
+  (same command as before, absolute paths). Consider `--res 1000 --samples 24` to save slot time.
+- Then: inspect views, fix defects, rebuild, per-revision copies, cache copy, fresh-open check, final r09 renders,
+  docs, commit, primary review r03. No reviewer subagent is running.
+- interior_layout.md now has the brief section 1.5 "Below grade (not modelled: sp_render ground constraint)" section.
