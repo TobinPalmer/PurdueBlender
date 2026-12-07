@@ -12,7 +12,7 @@
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "baseline",
+  "current_revision": "r01 (build queued)",
   "current_asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
   "reviews": [],
   "best_score": null,
@@ -24,8 +24,9 @@
   "final_asset_sha256": null,
   "blockers": [],
   "notes": [
-    "Baseline Blender job (inspect, fresh-open, cutaways, 13-view sp_render) is queued in the main run_blender queue; it reads the byte-identical cache copy cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend so later saves to the official path cannot contaminate it.",
-    "Research lead dossier: RESEARCH READY 818d30ec, RESEARCH ANSWER 1 818d30ec."
+    "Combined main-queue job (task-95) runs baseline_next30/driver_spec.json: baseline 13-view renders from the byte-identical cache copy, then the r01 build, fresh-open, inspect, 13-view renders, matched views and baseline + r01 cutaways. Spec extended to the r01 steps at 19:12Z while the job was still queued.",
+    "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
+    "Research lead dossier: RESEARCH READY 818d30ec, RESEARCH ANSWER 1 818d30ec, RESEARCH ANSWER 2 8b55b8d0."
   ],
-  "updated_at": "2026-12-07T18:10:00Z"
+  "updated_at": "2026-12-07T19:15:00Z"
 }

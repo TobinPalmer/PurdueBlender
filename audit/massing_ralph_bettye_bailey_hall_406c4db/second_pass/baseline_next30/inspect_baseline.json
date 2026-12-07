@@ -1,0 +1,300 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_ralph_bettye_bailey_hall_406c4db\\assets\\baseline_99e0f25c9028.blend",
+ "sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+ "size": 247714,
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  "Building_massing_ralph_bettye_bailey_hall_406c4db"
+ ],
+ "collections": [
+  [
+   "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+   1,
+   []
+  ]
+ ],
+ "libraries": [],
+ "images": [
+  {
+   "name": "diffuse.jpg",
+   "filepath": "//..\\..\\materials\\textures\\red_brick\\diffuse.jpg",
+   "source": "FILE",
+   "packed": false,
+   "users": 1,
+   "size": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "height.jpg",
+   "filepath": "//..\\..\\materials\\textures\\red_brick\\height.jpg",
+   "source": "FILE",
+   "packed": false,
+   "users": 1,
+   "size": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "normal.jpg",
+   "filepath": "//..\\..\\materials\\textures\\red_brick\\normal.jpg",
+   "source": "FILE",
+   "packed": false,
+   "users": 1,
+   "size": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "rough.jpg",
+   "filepath": "//..\\..\\materials\\textures\\red_brick\\rough.jpg",
+   "source": "FILE",
+   "packed": false,
+   "users": 1,
+   "size": [
+    0,
+    0
+   ]
+  }
+ ],
+ "render_filepath": {
+  "Building_massing_ralph_bettye_bailey_hall_406c4db": "//"
+ },
+ "worlds": [
+  "Indiana daylight.001"
+ ],
+ "materials": [
+  {
+   "name": "Bailey_Dark_Glazing",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Entry_Metal",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Roof_Slate",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Circulation",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Lobby",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Rehearsal",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Support",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Indiana_Bedford_Limestone",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Purdue_Red_Brick",
+   "users": 1,
+   "image_nodes": [
+    "diffuse.jpg",
+    "normal.jpg",
+    "rough.jpg",
+    "height.jpg"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "Ralph & Bettye Bailey Hall",
+   "type": "MESH",
+   "parent": null,
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {
+    "asset_id": "massing_ralph_bettye_bailey_hall_406c4db",
+    "gis_feature_id": "411",
+    "proposed_master_placement_xy_m": "<bpy id property array [2]>",
+    "coordinate_frame": "local geometry; placement at projected FID 411 polygon centroid",
+    "interior_status": "first-floor room zones follow Purdue OEP plan; scale and north orientation are schematic/unverified",
+    "interior_source": "Purdue OEP BALY first floor plan; page revision 2026-04-03",
+    "interior_schematic_assumptions": "Room zones traced and proportionally fitted inside GIS outline; no plan scale or north arrow; dimensions, exact walls, and orientation unverified.",
+    "documented_first_floor_spaces": "Lounge; Large Rehearsal 1; Large Rehearsal 2; Small Rehearsal 1; Small Rehearsal 2; Lobby; Reception; Restrooms; Custodial; Storage; Stairs; Telecom; Elevator; Vestibules; Sound Lock"
+   },
+   "mesh": "Ralph & Bettye Bailey Hall",
+   "verts": 13408,
+   "faces": 4698,
+   "materials": [
+    "Purdue_Red_Brick",
+    "Indiana_Bedford_Limestone",
+    "Bailey_Dark_Glazing",
+    "Bailey_Roof_Slate",
+    "Bailey_Entry_Metal",
+    "Bailey_Schematic_Lobby",
+    "Bailey_Schematic_Rehearsal",
+    "Bailey_Schematic_Support",
+    "Bailey_Schematic_Circulation"
+   ],
+   "faces_per_material": {
+    "Indiana_Bedford_Limestone": 1402,
+    "Purdue_Red_Brick": 28,
+    "Bailey_Roof_Slate": 46,
+    "Bailey_Dark_Glazing": 312,
+    "Bailey_Entry_Metal": 300,
+    "Bailey_Schematic_Rehearsal": 1108,
+    "Bailey_Schematic_Circulation": 906,
+    "Bailey_Schematic_Lobby": 110,
+    "Bailey_Schematic_Support": 486
+   },
+   "z_range_per_material": {
+    "Indiana_Bedford_Limestone": [
+     0.0,
+     10.18
+    ],
+    "Purdue_Red_Brick": [
+     0.0,
+     10.18
+    ],
+    "Bailey_Roof_Slate": [
+     0.0,
+     7.5
+    ],
+    "Bailey_Dark_Glazing": [
+     0.05,
+     9.8
+    ],
+    "Bailey_Entry_Metal": [
+     0.152,
+     5.71
+    ],
+    "Bailey_Schematic_Rehearsal": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Circulation": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Lobby": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Support": [
+     0.08,
+     0.08
+    ]
+   },
+   "x_range_per_material": {
+    "Indiana_Bedford_Limestone": [
+     -15.209,
+     14.312
+    ],
+    "Purdue_Red_Brick": [
+     -13.759,
+     14.022
+    ],
+    "Bailey_Roof_Slate": [
+     -14.064,
+     14.022
+    ],
+    "Bailey_Dark_Glazing": [
+     -13.872,
+     14.107
+    ],
+    "Bailey_Entry_Metal": [
+     -13.989,
+     14.208
+    ],
+    "Bailey_Schematic_Rehearsal": [
+     -11.751,
+     12.999
+    ],
+    "Bailey_Schematic_Circulation": [
+     -11.751,
+     13.549
+    ],
+    "Bailey_Schematic_Lobby": [
+     -5.701,
+     0.349
+    ],
+    "Bailey_Schematic_Support": [
+     -3.501,
+     7.499
+    ]
+   },
+   "y_range_per_material": {
+    "Indiana_Bedford_Limestone": [
+     -16.992,
+     19.23
+    ],
+    "Purdue_Red_Brick": [
+     -16.701,
+     18.94
+    ],
+    "Bailey_Roof_Slate": [
+     -16.701,
+     18.94
+    ],
+    "Bailey_Dark_Glazing": [
+     -16.786,
+     19.026
+    ],
+    "Bailey_Entry_Metal": [
+     -16.887,
+     19.127
+    ],
+    "Bailey_Schematic_Rehearsal": [
+     -16.151,
+     16.849
+    ],
+    "Bailey_Schematic_Circulation": [
+     -16.151,
+     18.499
+    ],
+    "Bailey_Schematic_Lobby": [
+     -10.101,
+     -4.601
+    ],
+    "Bailey_Schematic_Support": [
+     -16.151,
+     17.399
+    ]
+   },
+   "uv_layers": [
+    "FacadeUV"
+   ],
+   "bounds": [
+    [
+     -15.209,
+     14.312
+    ],
+    [
+     -16.992,
+     19.23
+    ],
+    [
+     0.0,
+     10.18
+    ]
+   ]
+  }
+ ]
+}
