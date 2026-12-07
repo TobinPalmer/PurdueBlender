@@ -5,8 +5,9 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
 
 ## r01 (2026-12-07)
 
-- **Asset SHA-256:** `__R01_SHA__` (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, __R01_MB__ MB, compressed).
-  Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01___R01_SHA12__.blend`.
+- **Asset SHA-256:** `847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96` (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, 11.65 MB, compressed;
+  235 objects, 218 meshes, 369,956 faces, 77 materials).
+  Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01_847190a37c0b.blend`.
 - **Builder:** `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py` (+ copy `..._second_pass_r01.py`),
   assembled from `audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/` by `tools/assemble_builder.py`
   (static checks: duplicate defs, undefined globals, call signatures). It opens the base asset (SHA-checked), so the
@@ -64,8 +65,10 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
 - Stairs S1 (central north), S2 (SW of WTHR 200), S3 (west), S5 (east), S6 (north near 230 A) with flights, landings,
   rails and slab holes; elevator shaft and doors at the south corridor SE of WTHR 200.
 - Signature spaces: split-level main entrance (vestibule +0.80 behind the three portico doors, glazed screen, central
-  half flight up to the 2nd-floor lobby, side half flights down to the 1st floor, oak-panelled double-height lobby with
-  warm plaster upper walls, 6 large warm-white recessed light panels and 4 bronze wall sconces; caffeine-molecule light
+  half flight up to the 2nd-floor lobby, side half flights down to the 1st floor; double-height entrance volume whose
+  side walls carry a wood-panel wainscot with an oak cap rail up to +2.3 m (just below the 2nd-floor level, so it is
+  seen from the vestibule and the side flights) and warm plaster above, 6 large warm-white recessed light panels and 4
+  bronze wall sconces; caffeine-molecule light
   sculpture re-hung in it, its emission capped at 1.0 so it does not wash out the lobby); WTHR 200 lecture hall (17 curved tiers on arcs
   centred north of the lecture bench, fixed seats with writing desks, two radial aisles in line with the plan's doors,
   lecture bench with demonstration hood, chalkboards and projection screen, booth at the back, ceiling at 8.8 with light
