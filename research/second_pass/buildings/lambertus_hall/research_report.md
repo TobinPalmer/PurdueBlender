@@ -1,9 +1,10 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/lambertus_hall/research_report.md: updated with verified closures for GAP-01..GAP-07 (`RESEARCH REQUEST 1..5, 7`) and deferred status for GAP-08 (`RESEARCH REQUEST 6`)
-- research/second_pass/buildings/lambertus_hall/README.md: added Split-research verification section (`REQ 2` measured vertical datum ±0.12 m, `REQ 1` verified North & East per-floor schedules, `REQ 4` lean-corrected roof equipment positions & shadow heights)
-- research/second_pass/buildings/lambertus_hall/interior_layout.md: appended verified interior photo attributions (`REQ 3`), `Plan B` + Purdue IE CAD L1 `ELECTRICAL`/`IDF` cores & `NANO-BIO`/`LASER ADDITIVE` labs (`REQ 5`), East-notch L1–L2 double-height finding, and `LMBS` room numbers (`REQ 7`) without disturbing `r01` active tables
+- research/second_pass/buildings/lambertus_hall/research_report.md: updated with verified closures for GAP-01..GAP-07 (`RESEARCH REQUEST 1..5, 7`), `RESEARCH REQUEST 8` (East Notch alcove geometry, open corridor edge, `FID 433` back-wall reconciliation, mirrored furniture), and queued `r02` layout list for GAP-08 (`RESEARCH REQUEST 6`)
+- research/second_pass/buildings/lambertus_hall/README.md: added Split-research verification section (`REQ 2`, `REQ 1`, `REQ 4`) and reconciled East Notch `FID 433` back-wall coordinates (`x = 18.754..18.775 m` N, `x = 18.844..18.866 m` S; curtainwall on `FID 433` line)
+- research/second_pass/buildings/lambertus_hall/interior_layout.md: appended verified interior photo attributions (`REQ 3`), `Plan B` + IE CAD L1 cores/labs (`REQ 5`), exact North vs South East-Notch alcove geometry/open-corridor/mirrored-banquette proof (`REQ 8`), and `LMBS` room numbers (`REQ 7`) without disturbing `r01` active tables
+- audit/lambertus_hall/second_pass/sources/plan_BC_east_alcoves_grid.jpg: calibrated `0.5 m` local-grid crop of BSA Plans B & C across both East Notch alcoves (`reference_index.json` `66` entries total)
 - research/second_pass/buildings/lambertus_hall/coverage_matrix.md: updated exterior & interior coverage marks with 2023 Indiana 6-in ortho, `purdue_leed_2023_ext`, `purdue_ie_l1_cad_plan`, `bsa_n292` and `ennead_dsc6339`
 - research/second_pass/buildings/lambertus_hall/viewpoint_log.json: added 5 verified exterior/ortho/interior viewpoints (`15` total)
 - research/second_pass/buildings/lambertus_hall/discrepancy_checklist.md: fixed stale row 3 (double-height ~8.3 m NW projection with flat dark membrane, no skylight) and updated rows 1–11 to `built r01` with measured bounds

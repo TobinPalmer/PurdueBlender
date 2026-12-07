@@ -1121,6 +1121,23 @@
    "local_path": "audit/lambertus_hall/second_pass/sources/plan_B_cores_canopy_grid.jpg",
    "design_intent_only": false,
    "notes": "High-resolution metric check for REQ 1 and REQ 5."
+  },
+  {
+   "id": "plan_BC_east_alcoves_grid",
+   "kind": "plan crops",
+   "provider": "derived (BSA Plans B & C calibrated 0.5 m local grid)",
+   "url": null,
+   "page_url": null,
+   "author_license": "derived",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "L1-L2 double-height East North Alcove (y 9.0..13.67, glazing at x ~18.76) and East South Alcove (y -15.0..-10.2, glazing at x ~18.85): open to L1 corridor (no x 16.6 wall/door on L1; solid L2 corridor wall on Plan C), mirrored banquette + 2 chairs + 4-chair group"
+   ],
+   "viewpoint": "plan (0.5 m red Y / blue X local grid)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/plan_BC_east_alcoves_grid.jpg",
+   "design_intent_only": false,
+   "notes": "Resolves REQ 8: glazing sits on FID 433 notch line (~2.10 m clear alcove depth), L1 alcoves are open to corridor, South Alcove mirrors North Alcove."
   }
  ]
 }
