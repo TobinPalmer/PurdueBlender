@@ -1,72 +1,258 @@
-# Agricultural Administration Building — second-pass exterior research
+# Agricultural Administration Building (`agricultural_administration_building`) — Second-Pass Exterior Research Dossier
 
-**Queue rank:** 38 · **stable ID:** `agricultural_administration_building` · **asset owner:** Rossen
-**Identity:** Agricultural Administration Building (AGAD), Purdue GIS FID 267, 615 Mitch Daniels Boulevard
-**Review date:** 2026-10-30 · **Status:** focused pass saved; all-face, current-roof, phase and measured-height gaps retained. Provisional, not build-ready.
+- **Queue rank:** 38 · **Stable ID:** `agricultural_administration_building` · **Asset owner:** Rossen
+- **Mode:** Exterior-only (`AGENT_BRIEF.md` section 1.6) · **Split research mode** (`AGENT_BRIEF.md` section 1.7)
+- **Official Purdue GIS identity:** `BuildingShapesZip4` Feature `FID = 267` (`BuildingShapes_view` `FID = 609`), code **`AGAD`**, building number `1003` (`4000-WADM-1003`), **Agricultural Administration Building**, **615 Mitch Daniels Boulevard** (formerly **615 West State Street**), West Lafayette, IN 47907-2053.
+- **Dossier date:** 2026-12-07 · **Status:** Build-ready second-pass exterior dossier (with explicit measured vs. estimated classifications and remaining courtyard ground-level photo limits documented in Section 8).
+- **Companion files:** `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`, `research_report.md`, and `audit/agricultural_administration_building/second_pass/reference_index.json` (`S01`–`S12`). Earlier 2026-10-30 stub research history (`source_register.json`) is preserved and superseded where new primary evidence resolved its open questions.
 
-This pass directly inspected the current Purdue photograph (Rebecca McElhoe, 2023) and the paired archival facade image credited to Purdue Archives. The current image establishes the accessible entrance composition, tall narrow glazed portal, pale masonry base and horizontal bands, dark red/brown brick, and varied vertical window groupings on the entrance wall. The historic photo shows an earlier two-story-plus-basement building with a pitched tile roof and different upper cornice/window treatment. Purdue Archives records later renovations; the old roof and facade arrangement must not be projected onto the current building without phase-specific evidence.
+---
 
-## Identity, phases and boundary
+## 1. Identity, Construction Chronology, Orientation, and Boundaries
 
-Purdue GIS FID 267 identifies Agricultural Administration Building, abbreviation AGAD, address 615 Mitch Daniels Blvd. Its one-ring footprint is preserved in `audit/agricultural_administration_building/sources/agricultural_administration_gis_feature_267_current.json`. The official map ring is not a certified survey; positional accuracy and relationship between outline, wall face and roof overhang are undocumented. The project used the repository's approximate geographic meter transform, not a survey CRS. GIS attributes include `Level_=4`, `NUM_LEVELS=5`, `CountOfFLO=5`, `Extrution=34`, `F01=8.2`, `F02=24.7`, `F03=40.95`, and zero F04/F05 values. The data service supplies no units, vertical datum or field semantics; preserve them as raw fields, not measured elevations.
+### 1.1 Historical & Renovation Chronology
+1. **1907–1909 Original Construction (`S10`, `S12`):** Designed in **Beaux-Arts / Renaissance Revival** style by Indianapolis architects **R. P. Daggett & Co.** (approved by Purdue Board of Trustees Sept. 4, 1907, `bot/29957`) and erected by general contractor **William P. Jungclaus Construction Company** (`historic_db_96.json`) for `$109,639.63`, replacing the demolished 1880s Experiment Station. Dedicated **January 14, 1909** as the **Agricultural Experiment Station Building**. Built fireproof with reinforced concrete floors, iron-and-slate stairs, dark red-brown brick walls, Indiana limestone raised basement and crossette trimmings, projecting classical modillion cornice, and a steep hipped clay-tile roof.
+   - **Original 1908 Plan:** Symmetrical U-shaped building with a `63.42 m` North main bar (`Edges 1–9`) and two equal `~25.8 m` south-projecting wings (`West Wing` and original `5-bay East Wing`), plus an original **1-story flat-roofed masonry terrace/vestibule (`Edges 20–22`)** on the south end of the West Wing (`S12: pbuildings/2046`).
+2. **1965–1978 Updates (`S10`, `S12`):** Roof replacement approved June–Sept. 1965 (`bot/22245, 23251`, General Roofing & Siding Co.); officially renamed **Agricultural Administration Building (`AGAD`)** on August 27, 1969 (`bot/7996, 8022`). Oblique aerial `pbuildings/2088` (**1978-11-04**, `S12`) proves that as of late 1978, the East Wing still ended at its original 5-bay (`~25.2 m`) length and the roof still carried dark tiles, tiny rear attic dormers, and two tall brick chimneys.
+3. **Post-1978 Sympathetic East Wing Extension & Modern Exterior Envelope (`S01, S02, S03–S09`):** Between 1979 and 2013:
+   - **East Wing Southward Extension (`~15.1 m`, `Bays E6–E8`):** Extended south to `40.315 m` total (`Edge 10`, reaching `Y = -25.567 m`). Leaf-off March 2024 photography (`S08`) and 2018 LiDAR (`S02`) prove this 3-bay addition **replicates the 1908 R. P. Daggett vocabulary seamlessly**: identical raised limestone basement with segmental-arched windows, continuous limestone water-table belt, matching red-brown brick, crossette-eared stone window lintels, continuous entablature and modillion cornice, and uninterrupted `38.1°` hipped roof. An intermediate full-height brick pilaster at `Y ≈ -10.5 m` marks the original 1908 SE corner.
+   - **Standing-Seam Terracotta Metal Roof:** Original clay tiles, two brick chimneys, and small rear attic dormers were replaced by a **terracotta-salmon standing-seam metal roof** (`~0.42 m` rib spacing, `S01, S03, S08, S09`) with 5 small modern exhaust vents/hatches (`S01, S02`).
+   - **Thermal Sash & Accessible East Entrance (`AGAD3`):** Original multi-pane white wood sash were replaced throughout by **dark bronze/black anodized aluminum `1-over-1` sash** (`S03–S09`). On the East facade (`Edge 10`, `Bay E2` at `Y = +4.37 m`), the original grade-level doorway was enlarged into a sunken ADA-compliant **stacked-glass storefront portal (`AGAD3`)** approached via brick-walled walk and north switchback ramp (`S01, S07, S08, S11`). On the North central frieze, the 1908 stone panel (`AGRICULTURAL EXPERIMENT STATION`) was replaced with flush matching brick, while the tympanum inscription **`ERECTED / A.D. 1908.`** remains intact (`S09`).
 
-Purdue Archives states the building opened in 1908 as the Agricultural Experiment Station, with two stories plus a basement, brick/stone trim and a tile roof. The Archives record also notes later renovations. Purdue's March 2023 article explicitly contrasts an archival facade photograph with a contemporary entrance photograph, showing that accessibility upgrades have changed the approach/entry. The present wall height, floor count and roof silhouette are not determined by the opening-era description. Treat historic and current sources as separate conditions until intermediate renovation records explain the transitions.
+### 1.2 Campus Frame, Street Frontages, and Asset Boundaries
+- **Local coordinate system (measured, `S11`):** Metres, `+X` East, `+Y` North, `+Z` Up; `placement_origin_xy_m = [-57.69633181530767, -443.67338239975965]` (`WGS84 40.423404°N, 86.914380°W`). Building principal axes are rotated **`~1.1°–1.6°` clockwise** from cardinal (`North wall outward normal ≈ (+0.019, +1.000)`; `East wall outward normal ≈ (+1.000, -0.029)`).
+- **Surrounding streets & separate neighboring assets (do NOT merge into AGAD):**
+  - **North (`Y ≈ +74 m`):** **Mitch Daniels Boulevard** (formerly W. State Street) across a deep landscaped lawn (`The Entomologist` sculpture at `Y ≈ +48 m` is campus art, outside asset).
+  - **East (`X ≈ +53 m`):** **Marsteller Street** running N–S parallel to `Edge 10`.
+  - **South (`Y < -35 m`):** Courtyard surface parking lot (`X = -16 .. +10, Y = -28 .. -5`), bounded to the south by separate campus assets **Forestry Building (`FORS`, 195 Marsteller St, `FID 520` — the 1912 Seed House / Ag Annex I)**, **Entomology Environmental Lab (`EEL`, `FID 512`)**, and **Forest Products Building (`FPRD`, `FID 601`)**.
+  - **West (`X < -45 m`):** Pedestrian walks and lawn toward **Pfendler Hall (`PFEN`, 715 Mitch Daniels Blvd)** to the WNW and **Whistler Hall (`WSLR`)** to the WSW. Note: the small concrete equipment pad/enclosure at `X = -37.5 .. -33.2, Y = -14.8 .. -10.0` (`S01, S02`) lies **outside** GIS `FID 267` and must **not** be added to `Asset_agricultural_administration_building` (`no_footprint_regression` gate).
 
-## Viewpoint and source register
+---
 
-| ID | Source/view | Inspected evidence | Date and limitations |
-|---|---|---|---|
-| **A1** | Purdue University photo by Rebecca McElhoe, [2023 entrance photograph](https://stories.purdue.edu/app/uploads/2023/03/AGAD-entrance-2023.jpg), retained as `audit/agricultural_administration_building/sources/agad_entrance_2023.jpg`; article [Purdue’s path toward a thriving Disability Resource Center](https://stories.purdue.edu/early-advocacy-paved-way-for-purdues-thriving-disability-resource-center/). | Near-frontal entrance crop at pedestrian height: central stacked-glass portal, brick fields, upper windows, pale foundation/stringcourses, inset ground-level openings and accessible paved approach/low retaining walls. | Article dated 2023-03-09. Camera GPS/height/bearing unavailable; image crop omits complete wings, roof and corners. Tree branches shade the upper right and a seated visitor/landscape masks part of approach detail. |
-| **A2** | Archival photograph credited to Purdue Archives and Special Collections, displayed alongside A1 in the same Purdue story; retained as `agad_archival_facade_2023.jpg`. Original photograph date unknown. | Historical oblique corner showing the earlier brick mass, upper window groups, deep cornice with repeated bracket-like detail, pitched tile roof and arched/stone lower openings. | It depicts a historical state, not the present roof/facade. Perspective, tree occlusion and low-resolution reproduction prevent dimension or complete window counts. |
-| **A3** | Purdue Archives corporate history, [Agricultural Administration Building](https://archives.lib.purdue.edu/agents/corporate_entities/569), raw structured JSON snapshot retained in prior audit. | Text source for 1908 opening, initial two stories plus basement, brick/stone trim, original tile roof and later renovation history. | Does not provide as-built drawings or date/describe each later facade/roof change. |
-| **A4** | Purdue GIS FID 267 and FeatureServer layer metadata, retained in prior audit. | Exact map identity and footprint ring. | GIS attribute units/vertical datum and feature survey accuracy unavailable. |
+## 2. Exact GIS Perimeter & Wing Breakdown (`FID 267`)
 
-The two photographs supply two genuinely different periods and camera angles, but only A1 is current-condition facade evidence. They do not complete an exterior walkaround. No current rear/east/west/south full elevation, corner sequence, roof plan or georegistered aerial was inspected in this pass. Crops of A1/A2 are not separate viewpoints.
+The 24-vertex clockwise GIS perimeter (`S11`, area `1,722.19 m²` in local ground metres; local XY bounds `[-34.164, 29.258] × [-25.567, 16.568] m`) defines every exterior wall plane:
 
-## Current entrance wall schedule (A1, source-relative)
+| Edge(s) | Architectural Segment | Start `(X, Y)` -> End `(X, Y)` (m) | Length (m) | Massing Role |
+| :--- | :--- | :--- | ---: | :--- |
+| **`E00`** | **West Facade** (West Wing outer wall) | `(-34.164, -9.205) -> (-33.667, 16.568)` | **25.778** | 2-story + raised basement; hipped roof |
+| **`E01`** | **North — West End Pavilion** | `(-33.667, 16.568) -> (-16.100, 16.230)` | **17.570** | Projects `1.73 m` N of hyphen; 3 paired bays |
+| **`E02`** | West Pavilion East Return | `(-16.100, 16.230) -> (-16.131, 14.504)` | **1.726** | Blind masonry return with stone bands |
+| **`E03`** | **North — West Recessed Hyphen** | `(-16.131, 14.504) -> (-7.791, 14.357)` | **8.341** | 2 paired bays |
+| **`E04`** | Center Pavilion West Return | `(-7.791, 14.357) -> (-7.787, 14.711)` | **0.354** | Shallow frontispiece projection |
+| **`E05`** | **North — Central Pedimented Pavilion** | `(-7.787, 14.711) -> (3.831, 14.591)` | **11.619** | Main formal stair, `1908` portal, `3×3` arch, pediment |
+| **`E06`** | Center Pavilion East Return | `(3.831, 14.591) -> (3.824, 13.860)` | **0.731** | Frontispiece east return |
+| **`E07`** | **North — East Recessed Hyphen** | `(3.824, 13.860) -> (11.734, 13.781)` | **7.910** | 2 paired bays |
+| **`E08`** | East Pavilion West Return | `(11.734, 13.781) -> (11.750, 15.326)` | **1.545** | Blind masonry return with stone bands |
+| **`E09`** | **North — East End Pavilion** | `(11.750, 15.326) -> (29.258, 14.731)` | **17.518** | Projects `1.55 m` N of hyphen; 3 paired bays |
+| **`E10`** | **East Facade** (Marsteller St front) | `(29.258, 14.731) -> (28.102, -25.567)` | **40.315** | 8 bays (`5` 1908 N bays incl. `AGAD3` + `3` S ext. bays) |
+| **`E11`** | **East Wing South End** | `(28.102, -25.567) -> (10.725, -25.071)` | **17.384** | 2-story + base; 3 bays + SE grade exit door |
+| **`E12`** | **East Wing West Courtyard Wall** | `(10.725, -25.071) -> (11.319, -4.181)` | **20.898** | 2-story + base; courtyard elevation (`4` bays) |
+| **`E13`** | **Main Bar South Courtyard — East Run** | `(11.319, -4.181) -> (-1.276, -3.824)` | **12.600** | 2-story + base; 3 courtyard bays |
+| **`E14–E16`** | **South Courtyard 1-Story Porch** | `(-1.276, -3.824) .. (-5.047, -3.735)` | `3.769 × 1.586` | **1-story (`Z ≈ 3.4 m`)** vestibule; 2-story wall runs straight behind |
+| **`E17`** | **Main Bar South Courtyard — West Run** | `(-5.047, -3.735) -> (-16.789, -3.441)` | **11.746** | 2-story + base; 3 courtyard bays |
+| **`E18`** | **West Wing East Courtyard Return** | `(-16.789, -3.441) -> (-16.941, -9.628)` | **6.189** | 2-story + base; 1 bay |
+| **`E19, E23`** | **West Wing 2-Story South Wall Line** | `(-16.941, -9.628) .. (-34.164, -9.205)` | **17.228** total | 2-story wall + south hipped eave terminates along `Y ≈ -9.4 m` (`4` single bays) |
+| **`E20–E22`** | **West Wing 1-Story South Terrace** | `(-18.416, -9.595) .. (-32.945, -9.229)` | `14.533 × 3.86` | **1-story (`Z = 3.43 m` deck, `3.54 m` coping)** original 1908 terrace |
 
-The source is a close crop rather than a full elevation. Describe the visible wall sequence without treating partial windows as whole-building counts.
+---
 
-| Zone, image-left to right | Visible arrangement | Architectural/material observation | Limit |
-|---|---|---|---|
-| Upper brick fields | Dark red/brown running-bond brick; tall window groups occur on either side of the central portal and toward both image edges. | Several window groups are vertically organized, with dark metal-looking frames, reflective blue-gray glass, pale stone-like sill/head pieces and occasional horizontal pale course bands. | A1 crops the sides/top and tree branches obscure portions. No full facade count or per-floor opening schedule is defensible. |
-| Central upper portal stack | Tall, narrow glazed composition centered over the main doorway, with visible horizontal divisions and an upper stone lintel/marker. | The portal extends above the ground entry as a vertical glass stack within pale stone jambs; one central stone block projects at its head. The glass has poster/graphic panels in the photo, which are changeable display content. | Exact number of transoms, glass bays, portal height and depth are not dimensioned. Posters are temporary, not permanent architecture. |
-| Ground masonry band | Broad pale gray/buff stone-like base and continuous projecting belt spanning the visible wall. | The band runs behind/along the portal and frames recessed ground-floor panels. Weathering and mottled color are visible but lighting and processing are uncalibrated. | Material could be limestone, cast stone or concrete; no specification found. Exact section and projection unknown. |
-| Flanking ground openings | To both sides of portal are wide dark/recessed panels and narrow vertical windows. Two smaller arched-head dark openings are visible on the image-right; another arched/round form appears image-left. | Recessed infill/panels sit within pale masonry frames. Small round-headed openings create a distinct lower-level rhythm. | These appear to be lower openings, but whether they correspond to basement, Floor G or an at-grade lower level is unresolved. A1 does not show the whole base. |
-| Accessible approach | Straight paved walk aligns with the portal; low brick/stone planters and bench/rail elements frame the near approach. | Contemporary approach is integrated with a level entrance route; do not mistake retaining walls, bench, handrail, people or plantings for the building facade. | Exact slope, ramp/landing lengths and handrail location are outside the photo's scale/crop. Need current site plan and side view. |
-| Cornice/roof | Current upper wall reaches out of frame; A1 does not show the roof. | No current roof shape can be inferred. | Historical A2 tile roof/cornice is not current-condition proof. |
+## 3. Vertical Datums, Roof Geometry, and LiDAR Measurements
 
-### Historical comparison (A2)
+### 3.1 Reconciled Vertical Datums & `SP_Ground` Constraint
+Merging Indiana 3DEP QL2 LiDAR tiles `in2018_29951880_12` and `in2018_29951885_12` (**2018-04-20**, `EPSG:2968 + NAVD88 ftUS`, `92,264` returns, `S02`) with Purdue GIS `FID 267` (`S11`), Purdue BEP (`4 levels: Basement, 1st floor, 2nd floor, Storage Attic`, `S10`), and calibrated `2023` East-portal photogrammetry (`48.27 px/m` on `S07`) establishes that GIS vertical fields `Elevation=619.7`, `F01=8.2`, `F02=24.7`, `F03=40.95`, and `R=70` are **feet (`ftUS`)**:
 
-A2 shows the earlier building as an angled two-story-plus-basement masonry block: pale stone course/base, brick upper wall, grouped rectangular sash openings, a substantial projecting cornice with repeated dentil/bracket-like elements, and a large pitched tile roof. The image also suggests arched lower openings and a raised stone/brick entry composition. It is low-resolution, shaded and partly hidden by a tree. The 1908 archival description corroborates brick/stone and tile roof, but neither text nor photo proves that these exact features remain on any current face. Do not carry the historical roof, cornice or old opening count onto A1's modernized facade.
+| Level / Datum | Measured / Derived `Z` (m above local `Z=0` grade) | Basis, Method & Uncertainty |
+| :--- | ---: | :--- |
+| **Local ground datum (`Z = 0.00 m`)** | **`0.00 m`** (`188.909 m` NAVD88 = `619.78 ftUS`) | **Measured (`S02`):** Class 2 ground median around perimeter (`n = 8,858`). North lawn `+0.28 m`; East lawn `-0.21 m`; South courtyard `-0.23 m`; West walk `+0.15 m`. *(GIS `Elevation = 619.7 ft` = `188.88 m`.)* |
+| **`sp_render.py` `min_z` floor rule** | **`>= 0.00 m`** (strict) | **Constraint (`AGENT_BRIEF` 1.5/1.6):** `sp_render.py` sets `SP_Ground` to asset `min_z`. Although the real East accessible walk (`AGAD3`) is recessed to `-1.13 m` between retaining walls (`S02, S07`), do **not** extend mesh geometry below `Z = 0.00 m`; set the East portal door threshold at `Z = 0.00 m` so the building sits flush on grade without floating! |
+| **Basement window sills / heads** | Sill **`0.45 m`**, Spring **`1.65 m`**, Arch crown **`2.02 m`** | **Measured photogrammetrically (`S07`, `±0.08 m`):** Calibrated against `2.134 m` (`7'-0"`) ADA door frame (`0.02072 m/px`), adjusted to `Z = 0.0` grade. Keystone tops reach the `2.65 m` water-table molding. |
+| **Recessed dark-brick base panels** | **`1.35 m .. 2.39 m`** (`1.93 m` W × `1.04 m` H) | **Measured photogrammetrically (`S07`, `±0.06 m`):** Recessed `~0.06 m` into the Indiana limestone base ashlar. |
+| **Floor 1 interior slab (`F01`)** | **`2.50 m`** (`8.20 ft`) | **Measured (`S11` GIS `F01 = 8.2 ft` = `2.50 m`, corroborated by `S09` 8-riser North stair landing at `~1.85–2.20 m` + threshold):** Top of structural raised basement. |
+| **Limestone water-table / F1 sill belt** | Molding **`2.65..3.05 m`**, F1 Window Sill **`3.35 m`** | **Measured photogrammetrically (`S07, S09`, `±0.08 m`):** Projecting molded limestone cap (`+0.10 m` proud of brick) at `2.65–3.05 m`, topped by smooth limestone sill course (`3.05–3.35 m`). |
+| **Floor 1 main window heads** | Opening head **`6.42 m`**, Crossette top **`6.83 m`** | **Measured photogrammetrically (`S07`, `±0.08 m`):** Window clear height `3.07 m`; crossette-eared stone lintel + keystone `0.41 m` tall above opening. |
+| **West Wing S 1-story terrace (`E20–E22`)** | Deck **`3.43 m`**, Coping top **`3.54 m`** | **Measured (`S02` LiDAR, `n = 194`, `±0.05 m`):** Interior deck median `3.43 m`; perimeter limestone parapet coping `p90 = 3.54 m` (aligns cleanly with F1 sill belt!). |
+| **South Courtyard 1-story porch (`E14–E16`)**| Eave **`~3.05 m`**, Ridge **`~3.55 m`** | **Measured (`S02` LiDAR `3.16–3.44 m` returns + `S01` ortho, `±0.12 m`):** Low-slope terracotta standing-seam hipped/gablet roof. |
+| **Floor 2 interior slab (`F02`)** | **`7.53 m`** (`24.70 ft`) | **Measured (`S11` GIS `F02 = 24.7 ft` = `7.53 m`; `F02 - F01 = 5.03 m` story height, matching `S07/S09` photogrammetry `±0.10 m`).** |
+| **Floor 2 main windows** | Sill **`8.15 m`**, Opening head **`11.22 m`**, Crossette top **`11.63 m`** | **Estimated from calibrated photogrammetry (`S03, S07, S08, S09`, `±0.12 m`):** Matches Floor 1 window height (`3.07 m`, `1-over-1` sash; in `S03/S08` F1 and F2 paired windows have equal sash proportions). |
+| **Shifted Staircase Windows (`Bays E2, W2`)**| East `E2` portal **`0.00..4.22 m`** (real `-1.41..4.22 m`); Stair window **`5.94..11.22 m`** | **Measured & 3D-wireframe verified (`S07`, `rmse = 9.4 px`, `±0.08 m`):** Total `5.63 m` `E2` storefront runs from the `-1.41 m` sunken walk up to **`Z = +4.22 m`** (`0.87 m` above the `3.35 m` F1 window sill!), with stone lintel **`4.22..4.59 m`** and keystone **`4.59..4.90 m`**, leaving `1.04 m` of brick spandrel below the **`2.20 m × 5.28 m` (`2×3` pane) stair window at `Z = 5.94..11.22 m`**. Because `min_z >= 0.00 m` (`SP_Ground`), model the above-grade `Z = 0.00..4.22 m` portion as a **4-row (`2.13 m` door row + `3` transom rows of `~0.70 m`) × 3-column storefront** so its head sits accurately at `4.22 m`! On `W2` (`Edge 00`), standard grade doorway (`0.00..3.15 m`) + tall stair window (`5.85..11.22 m`, `S10 pb 2862`). |
+| **Limestone Architrave, Frieze & Cornice** | Architrave **`11.65..12.10 m`**; Brick frieze **`12.10..13.85 m`**; Modillion cornice **`13.85..14.66 m`** | **Measured eave top (`S02` LiDAR `14.66 m ± 0.06 m`); band proportions calibrated on `S03, S08, S09` (`±0.12 m`):** Cornice projects **`0.33–0.58 m`** outward from brick plane (note: manifest `local_bounds_m` allows `0.325 m` overhang on outer perimeter without exceeding first-pass XY bounds!). |
+| **Attic slab (`F03`, interior/unseen)** | **`12.48 m`** (`40.95 ft`) | **Measured (`S11` GIS `F03 = 40.95 ft` = `12.48 m`):** Sits behind the solid brick frieze (`S10` BEP confirms unoccupied storage attic). |
+| **North Central Pediment (`Edge 5`)** | Raking base **`14.55 m`**, Ridge/Apex **`16.72 m`**, Finial top **`17.02 m`** | **Measured (`S02` LiDAR 2-plane fit `21.4°` slope, `rmse = 0.115 m`, apex `16.72 m`) + `S09` photogrammetry** for rectangular brick/stone finial pedestal (`+0.30 m` at peak). |
+| **Main Hipped Roof Ridges** | Main E–W ridge **`21.28 m`**; East wing N–S ridge **`21.11 m`**; West wing N–S ridge **`21.05 m`** | **Measured (`S02` LiDAR 12-plane robust fit across `2,953` roof returns, `rmse = 0.058–0.075 m`; GIS `R = 70 ft = 21.336 m`).** Primary roof pitch is **`38.1° ± 0.3°` (`9.5 : 12`, `dz/dxy = 0.784`)** on all main slopes and north hips! |
 
-## Materials, massing, levels and evidence limits
+### 3.2 Exact 3D Roof Topology & Ridge/Hip Coordinates (`S01`, `S02`)
+- **Main Bar E–W Ridge (`Z = 21.28 m`):** Runs from West Wing hip/ridge junction **`(-24.66, +4.78, 21.15)`** to East Wing hip/ridge junction **`(+20.78, +3.55, 21.20)`** (`~0.784` rise/run from `Z = 14.66 m` eaves). Note how on the North front, the `1.73 m` / `1.55 m` projections of the West and East Pavilions (`Edges 1 & 9`) create clean step-hipped roof valleys (`S01, S03, S10 pb 121`)!
+- **West Wing N–S Ridge (`Z = 21.05 m`):** Runs along `X ≈ -25.1 m` from **`(-25.1, +7.6, 21.05)`** south to south hip apex **`(-25.3, -0.8, 21.05)`**, hipping down (`~29°–38°`) to the 2-story south eave at `Y = -9.45 m, Z = 14.66 m`.
+- **East Wing N–S Ridge (`Z = 21.11 m`):** Runs along `X ≈ +20.4 m` from **`(+20.7, +6.5, 21.11)`** south to south hip apex **`(+20.0, -14.3, 21.11)`**, hipping down (`S01, S02`) to the south eave at `Edge 11` (`Y = -25.32 m, Z = 14.66 m`).
+- **North Central Pediment Roof (`Edge 5`, `X = -7.79 .. +3.83`):** Gable ridge along `X ≈ -1.98 m` at `Z = 16.72 m` running south from `Y = +14.65 m` until it intersects the `38.2°` main North roof slope at `Y ≈ +11.6 m` (`S01, S02, S09`).
+- **5 Contemporary Rooftop Vents / Hatches (`S01` 2023 ortho + `S02` LiDAR; NO brick chimneys):**
+  1. **East Wing cylindrical exhaust stack:** `(X = +18.0, Y = -10.5)`, dark metal cylinder `~0.75 m` dia., top `Z ≈ 21.8 m` (`~1.5 m` above west slope, casting oval shadow in `S01`).
+  2. **Main south slope white roof hatch:** `(X = -13.5, Y = +0.5)`, `0.9 × 0.9 × 0.35 m` curb.
+  3. **Main ridge small dark exhaust cap:** `(X = -7.0, Y = +3.5)`, `0.5 × 0.5 × 0.5 m`.
+  4. **East junction small vent curb:** `(X = +18.2, Y = +3.0)`, `0.6 × 0.6 × 0.45 m`.
+  5. **West wing west slope plumbing vent pipe:** `(X = -29.8, Y = +4.2)`, `0.25 m` dia. × `0.6 m` high.
 
-A1 supports dark red/brown brick with visible horizontal courses; pale gray/buff masonry at the base, entry surround, sills and stringcourses; dark frames; blue-gray reflective glazing. A2 shows aged pale masonry and tile-like roof covering in the archival condition. Neither provides calibrated color/specification. The current parapet/eave type, roof membrane/pitch, service screens, rooftop machinery and current roof plant are unknown.
+---
 
-GIS `NUM_LEVELS=5` and `CountOfFLO=5` are only diagrammatic level evidence. Archives describes the original building as two stories plus basement; this does not establish current heights after renovation. GIS `F01`–`F05`, `Extrution` and roof/level fields are not interpretable as metric heights without the service data dictionary, units and vertical datum. The first-pass massing uses five equal 3.44 m facade bands to a 17.2 m envelope, explicitly as a diagram, not a measured section. No current exterior-wide photo establishes the number of visible floors around the whole building, and no measured elevation/section or point-cloud clip was retained.
+## 4. Complete Per-Face, Per-Floor Opening Schedule
 
-## Builder-facing brief and inherited-asset checks
+Every sequence below specifies its exact reproducible starting corner, travel direction, local `(X, Y)` span, bay count, window/door family, and supporting sources.
 
-- Retain the official FID 267 ring and campus placement as a map-derived footprint, with survey accuracy and wall/roof edge distinction open.
-- Use A1 for current facade evidence: brick-and-pale-masonry composition, narrow vertically grouped windows, prominent stacked-glass portal, pale projecting base/belts and accessible paved entrance approach.
-- Treat A2 as a historical condition only: two stories plus basement, tile roof and deep decorative cornice are documented for the original building, not necessarily current.
-- Keep currently unseen roof, all other sides and their openings unresolved. Do not use the GIS five-level/vertical fields as measured floor elevations or set the roof to the historical tile form.
-- Against the previous asset, retain the source-supported front portal and masonry/window palette as partial evidence. Its even five-band vertical envelope, entry location and neutral flat cap are diagrammatic placeholders; no current photo verifies the opposite elevations, roof or total height.
+### 4.1 Opening & Trim Families (Calibrated on `S03, S04, S07, S08, S09`)
+- **`WIN_PAIR` (Standard Paired Main Window, F1 & F2):** Total rough masonry opening **`2.59 m` W × `3.07 m` H** (measured `S07`, `±0.08 m`), recessed **`0.18 m`** into brick reveal. Divided by a central dark-bronze/masonry mullion (`0.16 m` W) into two **`1.15 m` W × `3.00 m` H** `1-over-1` dark bronze/black aluminum sash (horizontal meeting rail at mid-height).
+  - **Head Trim:** Indiana limestone **3-piece crossette-eared lintel** (`0.41 m` tall, flush/proud `+0.03 m`): left L-shaped crossette ear (`0.48 m` W, dropping `0.24 m` down outer jamb), central trapezoidal keystone (`0.36 m` W × `0.48 m` H), right L-shaped crossette ear (`0.48 m` W), with red-brick flat jack-arch segments between them (`S07, S08`).
+  - **Sill Trim:** Continuous or lug Indiana limestone sill (`0.22 m` H, projecting `+0.06 m`). Between F1 head and F2 sill, a flush horizontal limestone band (`0.30 m` H at `Z ≈ 7.85..8.15 m`) links the crossette/pilaster rhythm (`S07, S08`).
+- **`WIN_SINGLE` (Single Main Window, West & South Courtyard Wings, F1 & F2):** **`1.28 m` W × `3.07 m` H** (`±0.10 m`, `S10 pb 2862`, `S12 pb 2046`), `1-over-1` dark bronze sash, recessed `0.18 m`, with 2-ear + central keystone limestone crossette head (`S10 pb 2862`).
+- **`BSMT_ARCH_WIDE` (Wide Segmental-Arched Double Basement Window):** **`2.20 m` W × `1.57 m` H** (`Z = 0.45..2.02 m`, `S03, S04, S08`), divided into 2 dark-framed panes (`1.0 m` each) under a gentle segmental arch cut into the limestone ashlar, crowned by a tall trapezoidal limestone keystone (`0.38 m` W, rising to `2.65 m` water-table molding).
+- **`BSMT_ARCH_NARROW` (Narrow Segmental-Arched Basement Window):** **`0.95 m` W × `1.57 m` H** (`Z = 0.45..2.02 m`, measured `S07` `±0.05 m`), single dark-framed sash under segmental stone arch + keystone. *(Note: in `S07`, the bay just south of `AGAD3` houses a circular white HVAC louver inside its upper pane.)*
+- **`BASE_BRICK_PANEL` (Recessed Dark-Brick Base Spandrel Panel):** **`1.93 m` W × `1.04 m` H** (`Z = 1.35..2.39 m`, measured `S07`, `~1.35 m` W on narrower piers), recessed `0.06 m` into the limestone basement face on all primary elevations between basement windows (`S03, S04, S07, S08`).
+- **`PILASTER_GIANT` (Full-Height Brick Pilaster):** **`0.95–1.15 m` W**, projecting **`+0.10 m`** proud of the brick wall field from the `3.15 m` limestone water-table top up to `11.65 m`, crowned by a **carved Indiana limestone capital (`0.45 m` H, Ionic/foliate scroll detail in `S08, S09`)** directly supporting the `11.65 m` limestone architrave. Corner pilasters are wider (`~1.45 m` W).
 
-## Specific unresolved evidence
+---
 
-| Gap | Evidence tried / limitation | What would resolve it | Accuracy impact |
-|---|---|---|---|
-| All-face contemporary walkaround | A1 is a cropped current entrance view; A2 is archival and no current aerial/Street View was calibrated. | Current geotagged photos of each face, corners, entrance and service areas at near/medium/far distances, plus a north-up roof view. | Major mass and facade layout beyond the entrance are unknown. |
-| Current roof form and services | A1 omits roof; A2 tile roof is explicitly historical; GIS vertical fields are undocumented. | Recent elevated imagery, as-built roof plan/sections and facilities mechanical/equipment records. | Roof silhouette and mechanical screen placements cannot be supported. |
-| Present floor count and grade | Original archive says two stories + basement; GIS level fields say five; no current elevation. | Current measured facade elevations/sections and grade survey tied to floor datums; resolve FID attribute semantics. | Equal modeled story bands and lower-floor exposure may be wrong. |
-| Phase chronology | 1908 opening and “later renovations” identified; no detailed change record inspected. | Renovation permits, Archives photographs by date, and capital project as-builts. | Original vs altered wall, cornice and roof boundaries remain unknown. |
-| Opening schedule and profiles | A1 cropped front photo and A2 low-resolution historic corner view. | Full-resolution square-on current images of each facade plus close window/stone/portal profile views. | Bay totals, frame divisions, recess depth and infill states remain uncertain. |
-| Current material identities | Two uncalibrated photos from different eras and exposures. | Current shaded/sunlit detail photography and finish schedule (brick, mortar, stone/cast-stone, roof, glazing). | Exact material identity/color and weathering remain unverified. |
-| Vertical survey data | No building clip; GIS level/Extrution units and datum absent. | Identify exact Indiana 3DEP/IndianaMap tile, capture date, horizontal/vertical CRS, units and class counts; isolate ground and roof returns. | No independent eave/ridge/ground heights. |
-| Accessibility/site relationship | A1 shows a walk and low retaining walls only; no measured accessible route plan. | Current accessibility site plan or registered side views of walk, ramps, slopes and entrance threshold. | Approach geometry could be confused with facade and level changes. |
+### 4.2 North Facade (`Edges E01–E09`, West to East, `X = -33.67 -> +29.26 m`, `11` Bays Total)
+Verified across **6 independent photographs** (`S03, S04, S05, S06, S08, S09` + `S10 pb 120`): **100% symmetrical `3 + 2 + 1 + 2 + 3` Beaux-Arts elevation**.
 
-## Provenance
+1. **`Edge E01` — West Projecting Pavilion (`X = -33.667 -> -16.100 m`, `17.570 m` W, `Y ≈ +16.40 m`):**
+   - **Sequence (W -> E):** Wide NW Corner Pilaster (`1.45 m`) — **Bay N1** (`X ≈ -30.15 m`) — Giant Pilaster (`1.00 m`) — **Bay N2** (`X ≈ -24.88 m`) — Giant Pilaster (`1.00 m`) — **Bay N3** (`X ≈ -19.61 m`) — Wide NE-of-Pavilion Corner Pilaster (`1.45 m`).
+   - **Floor 2 (`Z = 8.15..11.22 m`):** `3 × WIN_PAIR` (`N1, N2, N3`).
+   - **Floor 1 (`Z = 3.35..6.42 m`):** `3 × WIN_PAIR` (`N1, N2, N3`).
+   - **Raised Basement (`Z = 0.00..3.15 m`):** `4 × BASE_BRICK_PANEL` (under the 4 pilasters) alternating with `3 × BSMT_ARCH_WIDE` centered under `N1, N2, N3`.
+2. **`Edge E02` — West Pavilion East Return (`Y = +16.23 -> +14.50 m`, `1.726 m`):** Blind brick/limestone return (continuous stone base, water-table, architrave, and cornice wrapping the `1.73 m` jog; **0 openings**).
+3. **`Edge E03` — West Recessed Hyphen (`X = -16.131 -> -7.791 m`, `8.341 m` W, `Y ≈ +14.43 m`):**
+   - **Sequence (W -> E):** **Bay N4** (`X ≈ -13.95 m`) — Giant Pilaster (`0.95 m` at `X ≈ -11.96 m`) — **Bay N5** (`X ≈ -9.97 m`).
+   - **Floor 2 & Floor 1:** `2 × WIN_PAIR` (`N4, N5`). *(Note: in `S04`, one upper window in `N5` had a temporary window AC unit, absent/optional — do not bake movable clutter).*
+   - **Raised Basement:** `2 × BSMT_ARCH_WIDE` under `N4, N5`, flanked by `BASE_BRICK_PANEL` under the central pilaster and ends (`S04, S06`).
+4. **`Edge E04` (`0.354 m`) & `Edge E06` (`0.731 m`):** Shallow blind masonry steps framing the Central Frontispiece (`0` openings).
+5. **`Edge E05` — Central Pedimented Entrance Pavilion (`X = -7.787 -> +3.831 m`, `11.619 m` W, `Y ≈ +14.65 m`, Center `X = -1.978 m`):**
+   - **Flanking Giant Framing (`S03, S09`):** Outer brick piers (`~2.1 m` W on each side, each carrying `BASE_BRICK_PANEL` in the limestone base and paired/wide giant brick pilasters with double carved limestone capitals supporting the pediment corners).
+   - **Approach Stair (`S04, S09, S02, S11`):** Centered at `X = -1.98 m`, projecting north from `Y = +14.65 m` to `Y ≈ +17.4 m` *(verify against `no_footprint_regression` gate: note `buildings.json` `local_bounds_m` Y max is **`+16.887 m`**, which is `+0.32 m` north of `E01`'s `+16.568 m`! Because `E05` is recessed at `Y = +14.65 m`, a **`2.20 m` deep stair** from `Y = +14.65 m` to `Y = +16.85 m` fits **100% INSIDE** `local_bounds_m` `Y <= 16.887 m` with zero footprint bound expansion!!)*: **8 limestone risers** (`~0.23 m` rise × `0.28 m` tread, `~4.6 m` clear width) flanked by **2-tier stepped Indiana limestone cheek walls** (`0.55 m` thick, stepping from `Z = 1.15 m` front block to `Z = 1.85 m` rear block) and **3 brushed-aluminum pipe handrails** (left, center divider, right).
+   - **North Formal Limestone Portal (`Bay N6`, Floor 1 / Basement transition, `Z = 1.85..6.85 m`, calibrated on `S09`):**
+     - Overall carved limestone frontispiece width **`5.40 m`** (`X = -4.68 .. +0.72 m`).
+     - Center recessed dark-bronze double glazed doors (`1.85 m` W × `2.20 m` H, `Agricultural Administration Building` white text on right leaf) + `2×2` glazed transom (`0.95 m` H) set `0.45 m` back inside stone reveal.
+     - Flanked immediately by **2 smooth round engaged Tuscan/Doric limestone columns** (`0.38 m` shaft dia., `~3.15 m` H on `0.65 m` pedestals) supporting a molded horizontal stone entablature (`Z ≈ 5.15..5.55 m`).
+     - Outside the columns, **2 narrow vertical sidelight windows** (`0.42 m` W × `1.85 m` H at `Z = 3.15..5.00 m`) framed by outer fluted/molded limestone pilasters!
+     - Above the entablature (`Z = 5.55..6.85 m`): **segmental-arched limestone tympanum** (`~3.40 m` span) with deeply incised two-line inscription **`ERECTED` / `A.D. 1908.`** beneath a carved foliate scroll keystone!
+   - **Floor 2 Monumental Arched Window (`Z = 7.45..11.55 m`, `S03, S09`):**
+     - Single grand **segmental-arched 3-part window (`3.85 m` W × `4.10 m` H)** divided by two heavy dark-bronze mullions (`0.14 m` W) and two transoms into a **`3 × 3` grid of 9 panes**!
+     - Framed in a full **Indiana limestone crossette surround** (`0.32 m` wide jambs with crossette ears at top and bottom) and a **stepped 3-part limestone keystone** (`0.75 m` W) touching the `11.65 m` architrave!
+   - **Triangular Pediment (`Z = 13.85..17.02 m`, `S02, S03, S09`):**
+     - Horizontal modillion cornice continues across `E05` at `Z = 13.85..14.55 m` (`~26` square console modillions across `11.62 m`), surmounted by a **`21.4°` raking modillion cornice** enclosing a red-brick tympanum with a recessed brick border, a small **diamond limestone inset (`0.35 × 0.25 m`)** just below the peak, and a **rectangular brick/stone acroterion/pedestal block (`1.35 m` W × `0.35 m` H above raking peak, reaching `Z = 17.02 m`)**!
+6. **`Edge E07` — East Recessed Hyphen (`X = +3.824 -> +11.734 m`, `7.910 m` W, `Y ≈ +13.82 m`):**
+   - **Mirror of `E03` (`S03, S04, S08`):** **Bay N7** (`X ≈ +5.80 m`) — Giant Pilaster (`X ≈ +7.78 m`) — **Bay N8** (`X ≈ +9.76 m`). `2 × WIN_PAIR` on F2, `2 × WIN_PAIR` on F1, `2 × BSMT_ARCH_WIDE` + `BASE_BRICK_PANEL`s in limestone base.
+7. **`Edge E08` — East Pavilion West Return (`1.545 m`):** Blind brick/limestone return (`0` openings, `S08`).
+8. **`Edge E09` — East Projecting Pavilion (`X = +11.750 -> +29.258 m`, `17.518 m` W, `Y ≈ +15.03 m`):**
+   - **Mirror of `E01` (`S03, S08`):** Corner Pilaster — **Bay N9** (`X ≈ +15.25 m`) — Giant Pilaster — **Bay N10** (`X ≈ +20.50 m`) — Giant Pilaster — **Bay N11** (`X ≈ +25.75 m`) — NE Corner Pilaster. `3 × WIN_PAIR` on F2, `3 × WIN_PAIR` on F1, `3 × BSMT_ARCH_WIDE` + `4 × BASE_BRICK_PANEL` in limestone base.
 
-New Purdue story HTML is saved in `sources/purdue_story_2023.html`; original A1/A2 image files, GIS record, Archive history JSON, and build evidence remain in `audit/agricultural_administration_building/sources/`. `source_register.json` records source IDs, dates, local paths and SHA-256 values. The archived facade is credited to Purdue Archives; the current entrance image is credited to Purdue University by Rebecca McElhoe. No building geometry, builder, placement, manifest or master scene was edited in this research-only pass.
+---
+
+### 4.3 East Facade (`Edge E10`, North to South, `Y = +14.731 -> -25.567 m`, `40.315 m` Long, `8` Bays Total)
+Directly verified in March 2024 leaf-off oblique `S08`, March 2023 close-up `S07`, and 1909 `S10 pb 121/3054`:
+
+- **Northern 1908 Section (`Y = +14.73 -> -10.45 m`, `25.18 m`, `5` Bays `E1–E5`):**
+  1. **Bay E1 (`Y ≈ +10.20 m`):** `WIN_PAIR` on F2 (`8.15..11.22 m`), `WIN_PAIR` on F1 (`3.35..6.42 m`); below in limestone base (`S07` right side, `S08`): `BASE_BRICK_PANEL` near NE corner, then **`2 × BSMT_ARCH_NARROW`** (`Y ≈ +10.8` and `+9.0 m`)!
+  2. **Giant Brick Pilaster** (`Y ≈ +7.3 m`).
+  3. **Bay E2 — Accessible East Storefront Portal `AGAD3` (`Y ≈ +4.37 m`, `S07, S08, S11`):**
+     - **Portal (`Z_real = -1.41..+4.22 m`; modeled above `Z = 0.00 m` as `Z = 0.00..4.22 m`, 3D-wireframe verified on `S07`):** **`2.28 m` W** dark-bronze glazed storefront grid (**3 columns**: `0.54 m` left sidelight + `0.87 m` center ADA door/transom stack + `0.54 m` right sidelight). In reality the `5.63 m` tall frame starts at `Z_real = -1.41 m` in the sunken accessible walk so its **frame head sits at `Z = +4.22 m`** (just `0.87 m` above the `3.35 m` F1 window sill!). To respect `min_z = 0.00 m` (`SP_Ground`) while preserving exact facade alignment at `Z = +4.22 m`, model `Z = 0.00..4.22 m` (`2.13 m` door row + `3` upper glazed rows across `2.13..4.22 m`), recessed `0.25 m` inside **`0.33 m` W Indiana limestone jambs** (`2.94 m` outer stone width) + **`0.37 m` stone lintel (`4.22..4.59 m`)** + **fluted/stepped limestone keystone (`0.50 m` W × `0.31 m` H reaching `Z = 4.90 m`)**. *(Do NOT bake temporary photo posters onto glass; keep clean subtle reflective glazing.)*
+     - **Shifted Staircase Window (`Z = 5.94..11.22 m`, `S07`):** **`2.20 m` W × `5.28 m` H** paired window (`2` columns × `3` vertical tiers = `6` panes) starting `1.04 m` above the portal keystone, with limestone lug sill supported on two small stone corbel blocks, topped by a crossette-eared stone head at the F2 head line (`11.22 m`).
+  4. **Giant Brick Pilaster** (`Y ≈ +1.4 m`), with `BASE_BRICK_PANEL` (`1.93 × 1.04 m`) at its base (`S07`).
+  5. **Bay E3 (`Y ≈ -1.40 m`, `S07` left edge + `S08`):** `WIN_PAIR` on F2, `WIN_PAIR` on F1; below in limestone base: **`2 × BSMT_ARCH_NARROW`** (`S07, S08`).
+  6. **Bays E4 (`Y ≈ -5.60 m`) & E5 (`Y ≈ -9.40 m`, `S08`):** In `S08` (zoomed East facade), bays south of `E2/E3` maintain uniform `~4.4–4.8 m` bay spacing with `WIN_PAIR` (or narrow paired sash) on F1 & F2, crossette-eared stone heads, brick pilasters, and segmental-arched basement windows, terminating the 1908 block at a **wide full-height intermediate brick pilaster at `Y ≈ -10.5 m`**.
+- **Southern Post-1978 Extension (`Y = -10.50 -> -25.567 m`, `15.07 m`, `3` Bays `E6–E8`, `S08`):**
+  - **Bays E6 (`Y ≈ -13.5 m`), E7 (`Y ≈ -18.0 m`), E8 (`Y ≈ -22.5 m`) -> SE Corner Pilaster (`Y = -25.57 m`):** `3 × WIN_PAIR` on F2, `3 × WIN_PAIR` on F1, separated by matching giant brick pilasters, with matching crossette-eared limestone heads, continuous limestone water-table and architrave, continuous modillion cornice, and segmental-arched basement windows + brick inset panels in the limestone base (`S08`).
+
+---
+
+### 4.4 West Facade (`Edge E00`, North to South, `Y = +16.568 -> -9.205 m`, `25.778 m` Long, `5` Bays Total)
+Directly verified in full unobstructed view `S10 (pbuildings/2862, 79, 1313)`, 2023 ortho `S01`, and OSM entrance node `(-33.76, +6.03)` (`S11`). *(No post-1978 extension occurred on the West Wing.)*
+
+1. **NW Corner Pilaster** (`1.45 m` W at `Y = +16.57 m`).
+2. **Bay W1 (`Y ≈ +12.30 m`):** `WIN_PAIR` (`2.59 m` W) on F2, `WIN_PAIR` on F1; `1 × BSMT_ARCH_WIDE` + flanking `BASE_BRICK_PANEL` in limestone base (`S10 pb 2862`).
+3. **Giant Brick Pilaster** (`Y ≈ +9.20 m`).
+4. **Bay W2 — West Entrance & Staircase Bay (`Y ≈ +6.03 m`, `S01, S10 pb 2862, S11`):**
+   - **West Entrance Doorway (`Z = 0.00..3.45 m`):** Tall narrow Indiana limestone surround (`~1.95 m` outer W, recessed dark-bronze double/single door + glazed transom) cutting through the limestone base up to the water-table belt (with stepped stone lintel/keystone like the original 1908 side portals in `pb 121` & `pb 2862`, `S10`).
+   - **Shifted Staircase Window (`Z = 5.85..11.22 m`):** **`2.20 m` W × `5.37 m` H** paired staircase window (`2 × 3` panes) with crossette-eared limestone head (`S10 pb 2862`).
+5. **Giant Brick Pilaster** (`Y ≈ +3.00 m`).
+6. **Bays W3 (`Y ≈ +0.40 m`), W4 (`Y ≈ -3.20 m`), W5 (`Y ≈ -6.80 m`) -> SW Corner Pilaster (`Y = -9.21 m`):**
+   - **Verified `S10 (pb 2862)`:** **THREE SINGLE WINDOWS (`3 × WIN_SINGLE`, `1.28 m` W × `3.07 m` H)** on Floor 2, **`3 × WIN_SINGLE`** on Floor 1 (spaced evenly in a single brick panel between the `Y = +3.0 m` pilaster and SW corner pilaster — **no intermediate pilasters between `W3–W4–W5`**!), and **`3 × BSMT_ARCH_NARROW`** in the limestone basement below!
+
+---
+
+### 4.5 South Wing Ends & U-Shaped Courtyard Elevations (`Edges E11–E23`)
+Verified by combining historical low-altitude South oblique aerials `S12 (pbuildings/2046, 2018, 2088)`, sunlit 3-inch 2023 ortho lintel/sill signatures (`S01`), 2018 LiDAR (`S02`), and OSM entrance data (`S11`):
+
+1. **West Wing South End (`Edges E19–E23`, `X = -34.16 -> -16.94 m`):**
+   - **2-Story Brick Wall along `Y ≈ -9.45 m` (`17.23 m` W):** **4 single-window bays (`4 × WIN_SINGLE` on F2, `4 × WIN_SINGLE` on F1, centered at `X ≈ -31.0, -27.3, -23.7, -20.0 m`)** with crossette-eared stone lintels, corner brick pilasters, and full entablature + modillion cornice (`S12 pb 2046`, `S01`).
+   - **Original 1908 1-Story Flat-Roofed Terrace/Vestibule (`Edges E20–E22`, `X = -33.03 -> -18.42 m`, `Y = -13.43 -> -9.60 m`, `14.53 × 3.86 m`, `Z = 0.00..3.54 m`):** Built in Indiana limestone ashlar (matching the raised basement course, `S12 pb 2046`) with a **dark-gray EPDM/bitumen flat roof deck at `Z = 3.43 m`** inside a **`0.45 m` thick Indiana limestone parapet coping at `Z = 3.54 m`** (`S01, S02`). South face (`Edge E21`) has **3 openings** (`S12 pb 2046` + `S11` OSM entrance at `X = -25.64, Y = -13.36`): central recessed dark-bronze entrance door (`X = -25.64 m`) flanked by `1` basement/ground window on each side (`X ≈ -30.2 m` and `-21.1 m`); short `3.86 m` east/west returns (`E20, E22`) are solid limestone ashlar.
+2. **West Wing East Courtyard Return (`Edge E18`, `Y = -9.63 -> -3.44 m`, `6.19 m`):** **Estimated `1 × WIN_SINGLE`** per floor (`Y ≈ -6.5 m`, `±1 bay` uncertainty; partly shaded in `S12 pb 2046`), continuous limestone base, water-table, and modillion cornice.
+3. **Main Bar South Courtyard Wall (`Edges E17, E14–E16, E13`, West to East, `X = -16.79 -> +11.32 m`, `28.11 m` Total, `7` Bays):**
+   - **Verified `7-bay` (`3 + 1 + 3`) sequence in `S12 (pb 2046 & 2088)` + `S01` sunlit stone dashes:**
+     - **`Edge E17` (`X = -16.79 -> -5.05 m`, `11.75 m`):** **3 bays** (`X ≈ -14.3, -10.8, -7.3 m`) — `WIN_SINGLE` (or narrow `1.8 m` paired sash; in `pb 2046` they read as regular `~1.4–1.6 m` wide openings) on F2 and F1, plus `3` basement windows in the limestone base.
+     - **Center Courtyard Porch Bay (`Edges E14–E16`, `X = -5.09 -> -1.28 m`, center `X = -3.18 m`):**
+       - **1-Story Courtyard Vestibule (`3.77 m` W × `1.59 m` D, `Z = 0.00..3.55 m`, `S01, S02`):** Brick/limestone enclosure with south double doors (`Edge E15`), capped by a **low-pitched terracotta standing-seam metal hipped/gablet roof** (`eave Z ≈ 3.05 m, peak Z ≈ 3.55 m`, matching main roof terracotta in `S01`).
+       - **Upper Wall at `Y = -3.78 m` above Porch:** Central staircase/corridor window bay (`WIN_PAIR` on F2 / shifted landing, `S12 pb 2046`).
+     - **`Edge E13` (`X = -1.28 -> +11.32 m`, `12.60 m`):** **3 bays** (`X ≈ +1.4, +5.0, +8.6 m`) — symmetrical with `Edge E17` on F2, F1, and Basement (`S01, S12`).
+4. **East Wing West Courtyard Wall (`Edge E12`, South to North, `Y = -25.07 -> -4.18 m`, `20.90 m`):**
+   - **Estimated from `~4.8 m` East-Wing structural module + `S02` LiDAR wall/window returns (`±1 bay` uncertainty, no close courtyard photo):** **4 bays** (`Y ≈ -21.8, -17.0, -12.2, -7.4 m`) of `WIN_PAIR` (or `WIN_SINGLE` matching courtyard vocabulary) on F2 and F1 over limestone base with `BSMT_ARCH_NARROW` windows, continuous limestone water-table, architrave, and `14.66 m` modillion cornice.
+5. **East Wing South End (`Edge E11`, West to East, `X = +10.72 -> +28.10 m`, `17.38 m`):**
+   - **Constrained by `S01` (3 sunlit limestone lintel dashes!) + `S11` (OSM entrance node at `X = +25.87, Y = -25.5`):** **3 bays** across `17.38 m` (`X ≈ +13.9, +19.4, +24.9 m`, matching `17.52 m` 3-bay `Edge E09`!): `3 × WIN_PAIR` (or `WIN_SINGLE` outer + `WIN_PAIR` center) on F2 and F1 with crossette-eared stone lintels; in the eastern bay (`X ≈ +25.2 m`) at grade (`Z = 0.00..2.80 m`), a **secondary recessed dark-bronze exit door** in a limestone surround (`S01` walk + `S11` OSM `entrance=yes`), with segmental-arched basement windows under the central/western bays.
+
+---
+
+## 5. Signature Architectural Details & Profiles
+
+1. **Deep Classical Modillion Cornice (`Z = 13.85..14.66 m`, all 2-story faces + North Pediment, `S03, S08, S09`):**
+   - Projects **`0.33–0.55 m`** outward from the brick frieze *(keep outer perimeter drip edge within `±0.33 m` of GIS wall ring on outer N/E/S/W bounds if strict `local_bounds_m` parity is desired, or `0.50 m` with heavy shadow line)*.
+   - **Profile from bottom to top:** Limestone architrave (`11.65..12.10 m`, `+0.08 m` proud) -> red-brick frieze (`12.10..13.85 m`) -> lower stone bed-molding (`13.85..14.05 m`) -> **closely spaced square projecting console modillions** (`~0.18 m` W × `0.22 m` H × `0.32 m` D at **`~0.45 m` on-center**, clearly countable in `S08` and `S09`!) -> corona fascia + cyma gutter molding (`14.30..14.66 m`), painted/finished in warm pale limestone-gray (`S08, S09`).
+2. **Crossette-Eared Limestone Window Heads (`S07, S08, S09`):**
+   - Defining signature of AGAD! Do **not** use plain rectangular lintel bars: every F1 and F2 rectangular window has **two L-shaped Indiana limestone corner crossette blocks** (stepping outward `0.18 m` beyond jambs and dropping `0.24 m` down) plus a **projecting central trapezoidal limestone keystone** (`+0.05 m` proud), with dark-red brick flat-arch segments between the stone blocks!
+3. **Raised Limestone Ashlar Basement & Water-Table (`Z = 0.00..3.15 m`, `S04, S07, S08, S09`):**
+   - Coursed smooth Indiana limestone ashlar (`~0.35 m` course height, subtle horizontal rustication joints) projecting **`+0.08 m`** proud of the upper brick wall plane, punctuated by recessed dark-brick spandrel rectangles (`-0.06 m` inset) and deep-set (`-0.22 m`) segmental-arched basement windows with tall stone keystones, capped by a multi-stepped molded limestone water-table (`2.65..3.15 m`).
+
+---
+
+## 6. Facade-Specific Material & Color Map (Compared Across `S03–S09`)
+
+*(Photographic color descriptions below compare sunlit `S03, S04, S08` against overcast neutral daylight `S06` and shaded `S07, S09`; values are uncalibrated visual target ranges for procedural shaders, not spectrometer measurements.)*
+
+| Element | Material & Surface Structure | Daylight / Overcast Color Behavior & Procedural Shader Guidance | Supporting Sources |
+| :--- | :--- | :--- | :--- |
+| **Upper Wall Field & Pilasters** | Wire-cut / pressed **dark red-brown clay brick** in running bond with dark/weathered mortar joints (`~65 mm` course height). | Deeper, browner, and more muted than bright modern orange-red brick: reads **deep russet / dark maroon-brown** (`linear RGB ~0.14, 0.055, 0.042` / `sRGB #6B3A31`–`#7A4338`) with subtle brick-to-brick tonal variation (warm plum-brown to dark terracotta), roughness `~0.82`. Same brick tone on post-1978 East Wing extension (`S08`). | `S06` (overcast), `S07` (close), `S08` (2024 sun), `S09` |
+| **Recessed Base Spandrel Panels** | Darker vitrified/header-toned **chocolate-maroon brick** inset panels in limestone base. | Visibly **15–20% darker** than main upper brick field (`sRGB #4E2B26`), creating crisp dark rectangles against the pale limestone ashlar (`S07, S08`). | `S04, S06, S07, S08` |
+| **Raised Base, Portal, Crossettes & Bands** | **Indiana Oolitic Limestone** (smooth ashlar blocks, carved capitals, keystones, steps, coping). | **Warm pale buff-cream / light gray-beige** (`sRGB #CEC7B8` in sun, `#B5AEA0` overcast), with subtle horizontal soot/rain streaking below the `3.05 m` water-table drip edge and basement sills (`S07, S08`). Roughness `~0.72`. | `S04, S06, S07, S08, S09` |
+| **Modillion Cornice & Pediment Trim** | Painted sheet-metal / stone **classical modillion cornice** (`S09` shows subtle weathered gray-buff painted metal patina on upper flashing). | Slightly cooler **pale warm-gray / limestone-putty** (`sRGB #C2BEB4`), matching the limestone architrave from medium distance (`S03, S08`) with crisp shadow contrast under the modillions. | `S03, S08, S09` |
+| **Hipped Roof & S Courtyard Porch** | **Standing-seam coated metal panels** (`~0.42 m` seam pitch, `~35 mm` raised vertical ribs, ridge/hip caps). | **Muted terracotta / salmon-clay red** (`sRGB #B86B58` sunlit in `S03, S09`; `#9E5A49` oblique `S08`), semi-matte architectural fluoropolymer finish (roughness `~0.48`, slight metallic/specular sheen — **not** rough clay tiles!). | `S01, S03, S08, S09` |
+| **West Wing 1-Story Terrace Deck** | Flat **dark-gray single-ply / modified bitumen membrane** (`Edges E20–E22`). | Matte charcoal-gray (`sRGB #484A4D`, roughness `~0.88`) inside buff Indiana limestone coping (`S01`). | `S01` |
+| **Window Sash, Mullions & Doors** | **Dark bronze / matte charcoal-black** anodized aluminum frames (`S07, S09`). | Very dark warm bronze-black (`sRGB #232120`, roughness `~0.38`, metallic `~0.6`). North handrails (`3` lines) are **brushed silver aluminum** (`sRGB #B8BCC0`, metallic `~0.85`, `S04, S09`). | `S04, S07, S08, S09` |
+| **Glazing & Interior Backing** | Clear/low-E **blue-gray reflective insulated glass** (`IOR 1.52`, low roughness `~0.04`). | Reflects sky/trees at oblique angles (`S07, S08`) while transmitting faint interior room depth and **off-white / cream interior roller blinds** pulled to varied heights (`S04, S07, S08`). | `S04, S07, S08, S09` |
+
+---
+
+## 7. Evidence-Led Construction Brief for Modeler
+
+1. **Preserve Exact GIS Footprint & Origin (`FID 267`):** Keep all 24 base wall vertices aligned to `ring_local_xy` at `Z = 0.00 m` (`min_z = 0.00 m` strict so `SP_Ground` never drops!). Keep cornice horizontal overhang conservative (`~0.32 m` on outer N/E/S/W faces, matching `buildings.json` `local_bounds_m` `[-34.49, 29.59] × [-28.78, 16.89]`, and keep North stair within `Y <= 16.88 m`).
+2. **Split Massing into 3 Height Volumes:**
+   - **Main 2-Story + Raised-Basement U-Building (`Z = 0.00..14.66 m` eave, `21.05–21.28 m` `38.1°` hipped standing-seam roof):** Covers North Bar (`E01–E09`), full `40.31 m` East Wing (`E10–E12`), and West Wing north of `Y = -9.45 m` (`E00, E01, E18, E19, E23`).
+   - **West Wing 1-Story South Terrace (`E20–E22`, `Z = 0.00..3.54 m`):** Limestone ashlar walls, `3.43 m` dark membrane flat deck, `3.54 m` stone parapet coping, 3 south openings (center door at `X = -25.64 m`).
+   - **South Courtyard 1-Story Central Porch (`E14–E16`, `Z = 0.00..3.55 m`):** Brick/stone vestibule with south double doors and `3.05..3.55 m` terracotta standing-seam hipped/gablet roof.
+3. **Model Real 3D Depth & Signature Ornament:** Recessed window reveals (`0.18 m`), `1-over-1` dark bronze sash + meeting rails, 3-piece crossette-eared stone lintels, recessed dark-brick basement panels (`-0.06 m`), segmental-arched basement windows + keystones, giant brick pilasters (`+0.10 m`) + stone capitals, 3D modillion cornice brackets (`~0.45 m` spacing), North `1908` columned portal + `3×3` arched 2nd-floor window + `21.4°` raking pediment + 8-riser stone stair, and East `3×5` stacked-glass accessible storefront (`AGAD3`) + shifted stair window.
+4. **Glazing Support Slabs (Exterior-Only Rule 1.6):** Place clean interior floor slabs + simple ceilings at `Z = 2.50 m` (`F01`), `Z = 7.53 m` (`F02`), and `Z = 12.48 m` (`Attic`), **cutting stairwell voids back (`~3.5 m` deep) behind North center (`X = -4.5..+0.5`), East `Bay E2` (`Y = +2.5..+6.2`), and West `Bay W2` (`Y = +4.2..+7.8`)** so no slab ever cuts across the tall `AGAD3` storefront or half-level staircase windows! Add varied cream/white roller blinds behind selected office windows.
+
+---
+
+## 8. Specific Gap and Conflict Register
+
+| Gap / Feature | Affected Face / Level | Why Current Evidence Is Limited & Sources Tried | What Would Resolve It | Modeling Impact & Chosen Default |
+| :--- | :--- | :--- | :--- | :--- |
+| **Contemporary ground-level close-up of South Courtyard & East Wing W wall (`E12–E18`)** | `E12, E13–E17, E18` (Floors B, 1, 2) | Searched Purdue websites, Wikimedia Commons, Flickr, e-Archives (`2000–2024`), OEP/BEP, and drone blogs; courtyard parking lot is utilitarian and unphotographed in public press. Resolved overall bay counts (`3+1+3` on `E13–E17`, `4` single bays on W wing S wall, `3` bays on 1-story terrace) via `1925/1978` oblique aerials (`S12`), `2023` 3-inch ortho sunlit lintels (`S01`), and `2018` LiDAR (`S02`). | Contemporary courtyard ground photos or Purdue Facilities CAD elevations. | **Low–Moderate** (rear courtyard views): `E13–E17` (`7` bays) and W wing S (`4` bays) counts are photo-backed (`S12` + `S01`); `E12` (`4` bays) and `E18` (`1` bay) follow exact structural bay spacing and matching 1908/extension brick-and-crossette vocabulary. |
+| **Contemporary ground-level close-up of West Facade (`E00`)** | `E00` (`Bays W1–W5`) | Full 5-bay layout (`W1` paired, `W2` W door + shifted stair window, `W3–W5` three single windows) is 100% clear in 4 historic photos (`S10 pb 2862, 79, 80, 1313`), and 2023 ortho + OSM confirm the `W2` entrance plaza remains active (`S01, S11`). No post-2000 close ground photo between Pfendler and AGAD was publicly posted. | Contemporary photo from Pfendler/Whistler walk looking east. | **Low:** Architecture on N and E faces (`S03–S09`) remained 100% faithful to 1908 masonry openings with dark-bronze `1-over-1` sash replacements; applying the verified `pb 2862` 5-bay masonry layout with modern dark-bronze sash is strongly supported. |
+| **Exact construction year of post-1978 East Wing 3-bay south extension** | `E10` south (`Bays E6–E8`), `E11`, `E12` south | Bounded to **after Nov. 1978** (`S12 pb 2088`) and **before 2013/2018** (`S09, S02`); digitized BOT minutes in e-Archives end in 1978. | Post-1978 Purdue capital project records. | **Zero geometric impact:** 2024 photo `S08`, 2023 ortho `S01`, and 2018 LiDAR `S02` directly show its present-day built form, 3-bay count, matching cornice, and roof height. |
+
+---
+
+## 9. Interior Evidence Presence Note (Exterior-Only Scope, Brief 1.6)
+
+Per `AGENT_BRIEF.md` section 1.6, interior research and modeling are **out of scope**. For campus inventory tracking, public interior evidence consists only of:
+- **Purdue BEP text (`S10`, `purdue.edu/operations/emergency-preparedness/agad/`):** Documents 4 levels (**Basement**, **1st Floor**, **2nd Floor**, and restricted storage **Attic** with Rooms `304, 308`), **3 staircases** (east, middle, west — matching `Bay E2`, `North/South center`, and `Bay W2`!), 1 elevator, Room `213` restroom, and Basement Room `14` corridor. Official BEP evacuation floor plans require Purdue career-account login (not accessed).
+- **Departmental directories & `pbuildings/128`:** Name Room `11` (Ground/Basement Employment Center), Room `105/109/114` (Dean's/Admin suites, 1st floor), Room `121` (Hageman Center / Office of Academic Programs, 1st floor), and historic `pbuildings/128` looking north through the 2nd-floor central `3×3` arched window. First-pass asset had **no interior** (`none`, hollow shell of 6 exterior objects).
