@@ -1,0 +1,141 @@
+{
+  "building_id": "brown_laboratory_of_chemistry",
+  "building_name": "Herbert C. Brown Laboratory of Chemistry (BRWN)",
+  "address": "560 Oval Drive / 425 Central Drive, West Lafayette, IN 47907",
+  "architect": "Scholer Corporation (Walter Scholer & Associates), 1970-1973 (dedicated 1987)",
+  "gis_feature_id": 247,
+  "placement_origin_xy_m": [145.5986824, -90.6512413],
+  "rotation_deg_ccw": 0.49207,
+  "retrieved_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "BRWN_GIS_247",
+      "provider": "Purdue Campus GIS / ArcGIS BuildingShapesZip4 (local snapshot)",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/footprint_ring.json",
+      "source_date": "2026-08",
+      "coverage": "Exact 56-vertex footprint ring (FID 247), origin (145.5986824, -90.6512413), +0.49207 deg CCW rotation, 5 north + 5 south projecting concrete exhaust piers, 6 main lab bays, East stair wing, West stair step-in, and West Wetherill bridge connector.",
+      "uncertainties": "GIS level fields (F01=23.25..R=87 ft -> 19.43 m main roof) lack explicit vertical datum; reconciled with street-level human-scale proportions."
+    },
+    {
+      "id": "BRWN_AERIAL_ESRI",
+      "provider": "Esri World Imagery MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/esri_aerial_brwn_zoom.png",
+      "source_date": "2024-2026 leaf-off",
+      "coverage": "North-up orthographic roof & site: central raised mechanical penthouse, 8 symmetric rooftop fume-hood exhaust fan houses (4 N-S pairs) with vertical stainless stack clusters, dark roof walkway pads, 5 N & 5 S white concrete piers, 6x4=24 South vertical window slots, and South face of precast-fin West Wetherill bridge.",
+      "uncertainties": "Exact rooftop penthouse height estimated ~3.4 m above main parapet."
+    },
+    {
+      "id": "BRWN_GSV_NORTH_CROWN_CENTER",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426883,-86.911938,3a,90y,185h,114t/data=!3m6!1e1!3m4!1sjgZ9qzXdbBvjyEDQt2iHbQ!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_crown_center.jpg",
+      "source_date": "2017-08",
+      "coverage": "North Main Entrance Brutalist precast concrete portico (4 concave-fluted piers, 3 open bays, flanking 5-slot vertical concrete screens, white cylindrical pier sconces), full 5-story height of main North facade, 4 vertical dark-bronze window/spandrel slots per bay, sculpted central-spine precast exhaust piers rising ~1.4 m above vertical-jointed precast roof parapet fascia."
+    },
+    {
+      "id": "BRWN_GSV_NORTH_ENTRANCE",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426883,-86.911938,3a,85y,185h,98t/data=!3m6!1e1!3m4!1sjgZ9qzXdbBvjyEDQt2iHbQ!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_entrance.jpg",
+      "source_date": "2017-08",
+      "coverage": "Eye-level North Main Entrance: grade-level entry sidewalk, dark-bronze recessed glazed double doors & sidelights, fluted precast concrete portico piers, white vertical cylindrical wall sconces, flanking 5-slot concrete arcade screen."
+    },
+    {
+      "id": "BRWN_GSV_NORTH_CROWN_WEST",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426835,-86.912101,3a,90y,145h,112t/data=!3m6!1e1!3m4!1scERy8257uVqYPjfEEjjHrQ!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_crown_west.jpg",
+      "source_date": "2017-09",
+      "coverage": "North facade West-Center oblique showing sculpted twin-cheek central-spine concrete exhaust pier crowns, recessed corner glazing slots beside pier returns, 4 vertical window strips per bay, and vertical-panelled concrete roof parapet."
+    },
+    {
+      "id": "BRWN_GSV_NORTH_CROWN_EAST",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426843,-86.911781,3a,90y,225h,112t/data=!3m6!1e1!3m4!1svStAWIyWCsL_doye5Or1Qg!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_north_crown_east.jpg",
+      "source_date": "2017-07",
+      "coverage": "North facade East-Center oblique confirming symmetric east 5-slot concrete arcade screen flanking North portico, 4 vertical bronze window/spandrel strips per bay, and sculpted concrete pier tops."
+    },
+    {
+      "id": "BRWN_GSV_NW_BRIDGE",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426812,-86.912705,3a,85y,150h,98t/data=!3m6!1e1!3m4!1sjpD_MuwMHrpFMVRQ2js5Kg!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_nw_bridge.jpg",
+      "source_date": "2017-09",
+      "coverage": "West Wetherill Bridge Connector (Floors 2-4): pale precast concrete exterior with deep vertical concrete fins framing 8 west + 3 east full-height dark-bronze window/spandrel bays over an open Ground-floor pedestrian breezeway on square concrete pilotis columns."
+    },
+    {
+      "id": "BRWN_GSV_NW_OBLIQUE",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426813,-86.912592,3a,85y,135h,98t/data=!3m6!1e1!3m4!1sQNAc0ETegkXV3iBVMH-vBg!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_nw_oblique.jpg",
+      "source_date": "2017-09",
+      "coverage": "NW junction of West Bridge Connector with solid red-brown brick West Stairwell wing & Bay 1 West return, topped by vertical-jointed pale precast concrete parapet fascia."
+    },
+    {
+      "id": "BRWN_GSV_WEST_BRIDGE_UP",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426813,-86.912592,3a,85y,215h,102t/data=!3m6!1e1!3m4!1sQNAc0ETegkXV3iBVMH-vBg!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_west_bridge_up.jpg",
+      "source_date": "2017-09",
+      "coverage": "West end of Wetherill Bridge Connector junction against Wetherill Hall east brick wall, confirming Floors 2-4 height, precast vertical fin profile, and ground-level open underpass."
+    },
+    {
+      "id": "BRWN_GSV_EAST_WING",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426819,-86.911184,3a,85y,225h,100t/data=!3m6!1e1!3m4!1sXIyl9r20iSYaWD3s7JniFQ!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_east_wing_close.jpg",
+      "source_date": "2007-09",
+      "coverage": "East Stairwell/Lab Wing: 3 full-height vertical window slots on East face north half, East Ground entrance concrete canopy/vestibule, 2 vertical window slots on East wing North return, solid brick Bay 6 East return, vertical-jointed precast parapet fascia, and low brick cryogen/service yard wall."
+    },
+    {
+      "id": "BRWN_GSV_EAST_FAR",
+      "provider": "Google Street View",
+      "url": "https://www.google.com/maps/@40.426806,-86.910896,3a,80y,255h,98t/data=!3m6!1e1!3m4!1sjjG4LPKeutL4FjfPeIYgWw!2e0",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/gsv_east_far.jpg",
+      "source_date": "2009-06",
+      "coverage": "NE & East elevation massing context confirming solid brick Bay 6 East return and vertical-panelled concrete roof parapet."
+    },
+    {
+      "id": "BRWN_SOUTH_1999",
+      "provider": "Alexander Sergeev Purdue Photo Archive (Photo 91-16)",
+      "url": "https://www.asergeev.com/pictures/archives/compress/1999/91/16.htm",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/brown_exterior_1999.jpg",
+      "source_date": "1999-06-21",
+      "coverage": "South facade oblique looking West down the brick mall toward Wetherill: confirms sculpted twin-cheek projecting concrete exhaust piers rising above parapet, 4 vertical bronze window/spandrel strips per bay, warm red-brown running-bond brick, and South entrance concrete portico."
+    },
+    {
+      "id": "BRWN_PURDUE_SOUTH_PORTICO",
+      "provider": "Purdue University Department of Chemistry",
+      "url": "https://www.chem.purdue.edu/images/about_us/facts/Brown.jpg",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_brown_ext.jpg",
+      "source_date": "Undated official Purdue Chemistry photo",
+      "coverage": "Confirms South Main Entrance has the identical Brutalist precast concrete portico (sculpted concave-fluted piers, open entry bays, flanking 5-slot vertical concrete arcade screen, white pier sconces)."
+    },
+    {
+      "id": "BRWN_PLANS_B_TO_5",
+      "provider": "Purdue University Department of Chemistry",
+      "url": "https://www.chem.purdue.edu/building/",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/brwn-1-floorplan.jpg",
+      "source_date": "Official Purdue Chemistry floor plan series (B, 1, 2, 3, 4, 5)",
+      "coverage": "Complete room-by-room floor plans for Basement + Floors 1-5: double-loaded central corridor (1199A-5199A), 3 stairwells (H/J/K), 3 elevators (E/F/G), restrooms (43/45), Floor 1 General Chemistry/Journal/Dai/Staff Lounge + open West bridge pilotis, Floor 2 Main Office/Procurement/Copy Center in bridge + Prep Labs, Floor 3 Instrument Facility/Laser/Analytical Teaching Labs, Floor 4 Bridge Conference Room 4100 & Organic Offices + Instrument Facility + Science IT, Floor 5 Inorganic Conference Room + Research Labs + Emeritus/TA Offices."
+    },
+    {
+      "id": "BRWN_PURDUE_INTERIOR_NMR",
+      "provider": "Purdue University Department of Chemistry Facilities",
+      "url": "https://www.chem.purdue.edu/facilities/images/facilities4.jpg",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_facilities4.jpg",
+      "source_date": "Official Purdue Chemistry photo",
+      "coverage": "Real Purdue Chemistry Bruker Ascend 500 NMR superconducting cryostat, black stanchions/white chains, hazard sign, painted pale-cream CMU block walls, brown/terracotta lab floor, and computer workstation."
+    },
+    {
+      "id": "BRWN_PURDUE_INTERIOR_LAB",
+      "provider": "Purdue University Department of Chemistry Facilities",
+      "url": "https://www.chem.purdue.edu/facilities/images/facilities1.jpg",
+      "file": "audit/brown_laboratory_of_chemistry/second_pass/sources/purdue_chem_facilities1.jpg",
+      "source_date": "Official Purdue Chemistry photo",
+      "coverage": "Real Brown Lab painted cream CMU walls, gray steel lab storage cabinets, and wood/epoxy lab casework."
+    }
+  ]
+}

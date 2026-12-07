@@ -1,0 +1,44 @@
+{
+  "building_id": "massing_stone_hall_ston_d3f479a",
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "20d7ddbcc1f53ea9c32e30fc8e7905ac335ab3a812b6036e9cfcc14a087caf23",
+  "collection": "Asset_massing_stone_hall_ston_d3f479a",
+  "object_count": 13,
+  "objects": [
+    "STON_Exterior_Masonry",
+    "STON_Exterior_Limestone_Trim",
+    "STON_Exterior_Windows_Frames",
+    "STON_Windows_Glazing",
+    "STON_South_Main_Portal",
+    "STON_Roof_Mansard_And_Decks",
+    "STON_Roof_Mechanical_Equipment",
+    "STON_Interior_Slabs_Walls",
+    "STON_Interior_Stairs_Elevator",
+    "STON_Interior_Doors_Frames",
+    "STON_Interior_Ceilings_Lights",
+    "STON_Interior_Furniture_Labs",
+    "STON_Interior_Exhibits_Signage"
+  ],
+  "total_vertices": 283264,
+  "total_faces": 70816,
+  "bounds_min_m": [
+    -171.845,
+    -338.69,
+    0.0
+  ],
+  "bounds_max_m": [
+    -113.267,
+    -273.716,
+    14.51
+  ],
+  "size_m": [
+    58.578,
+    64.975,
+    14.51
+  ],
+  "unpacked_external_images": [],
+  "portable": true,
+  "blender_version": "5.3.0",
+  "built_on": "2026-12-07"
+}

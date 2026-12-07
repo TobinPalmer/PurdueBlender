@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/heine_pharmacy/second_pass/baseline/heine_pharmacy_baseline.blend",
+  "asset_sha256": "962fe3572903061e9d590759118ea945b28d32c338a0a5f6b8ce40da18e7d9d7",
+  "collection": "Asset_heine_pharmacy",
+  "object_count": 108,
+  "mesh_objects": 105,
+  "bounds_min": [
+    -36.25848388671875,
+    -37.041168212890625,
+    -1.1799999475479126
+  ],
+  "bounds_max": [
+    36.23880386352539,
+    34.06120300292969,
+    23.52248764038086
+  ],
+  "size_m": [
+    72.49728393554688,
+    71.10237121582031,
+    24.70248794555664
+  ],
+  "blender": "5.3.0"
+}

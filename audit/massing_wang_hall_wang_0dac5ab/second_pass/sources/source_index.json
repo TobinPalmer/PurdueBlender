@@ -1,0 +1,209 @@
+{
+  "building_id": "massing_wang_hall_wang_0dac5ab",
+  "building_name": "Seng-Liang Wang Hall (WANG)",
+  "address": "516 Northwestern Avenue, West Lafayette, IN",
+  "osm_way": 301932787,
+  "gis_fid": 895,
+  "sources": [
+    {
+      "file": "cso_wang_photo_01.jpg",
+      "sha256": "599f8bde112cc6bdb15f685626de546d3c2f2fec50a6d2f9023ca441561bc395",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/01_Wang.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2014-2025 built",
+      "view": "Exterior NW corner + SW Northwestern Ave elevation (4 NW bays + 6+6 SW bays + Atrium + PEFCU signage)",
+      "notes": "Full ground-level built photograph verifying bay count, limestone arcade, double-height L2+L3 windows, L4 paired windows, curved silver Atrium crown."
+    },
+    {
+      "file": "cso_wang_photo_08.jpg",
+      "sha256": "02322e3ce464ad0ac300d9ff7eba0cb8fff7ba2805351e1b86d5b1c42bb5b33f",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/08_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "2018-2025 built",
+      "view": "Exterior elevated SE oblique + Northwestern Ave + SE silver metal tower + XTRRA white radome",
+      "notes": "Shows SE 2-bay brick return, 4-story glass corner stairwell, tall silver metal-clad SE tower, white spherical XTRRA weather radar dome, rooftop mechanical screen, 6-bay SE + 6-bay NW wings."
+    },
+    {
+      "file": "purdue_wang_dedication_2014.jpg",
+      "sha256": "734300752c300aac5ba3d89f94449068ced0f225465849571c88e793c914e5c7",
+      "provider": "Purdue University News Service",
+      "url": "https://www.purdue.edu/uns/images/2014/wang-dedication.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2014-09-19",
+      "view": "Exterior SW Atrium Pavilion & adjacent bays close-up",
+      "notes": "High-res 2580x1757 built photo showing exact mullion grid, recessed 4-story glass hyphens, champagne canopy with white Seng-Liang Wang Hall lettering, arched silver barrel-vault crown."
+    },
+    {
+      "file": "wang-hall-finished.jpg",
+      "sha256": "bd61832fb9a53be617e30a342aad4c69429f0055531daf0a730366e1276a63a6",
+      "provider": "Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2014-09",
+      "view": "Exterior SW Atrium Pavilion oblique",
+      "notes": "Matches purdue_wang_dedication_2014.jpg."
+    },
+    {
+      "file": "wang_hall_esri_aerial_2026-10-26.jpg",
+      "sha256": "0becdefb008b52aa632abb9ef16177b7ef94094f0ec3eeae33d63c35ed9cf599",
+      "provider": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "retrieved": "2026-10-26",
+      "source_date": "aerial",
+      "view": "Overhead roof & site plan",
+      "notes": "Shows white membrane roof, central mechanical penthouse w/ chiller fans, curved Atrium vault, SE metal tower + white XTRRA radome, NE parking lot."
+    },
+    {
+      "file": "footprint_overlay_on_aerial.png",
+      "sha256": "0904cc55ec8e60aff42cb9c97aa8fb640d86a168424aa6b5800711606a4f3dda",
+      "provider": "OSM way 301932787 + Purdue GIS FID 895 on Esri aerial",
+      "url": "https://www.openstreetmap.org/way/301932787",
+      "retrieved": "2026-10-26",
+      "source_date": "2026-10-26",
+      "view": "Footprint verification overlay",
+      "notes": "Cyan OSM ring matches aerial roof/wall perimeter to sub-meter accuracy; local anchor = [98.2955, 339.9101]."
+    },
+    {
+      "file": "Wang_plans2.jpg",
+      "sha256": "ab57fc050ab2247985f2f0dd18b114ca39128bddbae060f366bb3789034fd7ae",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Site context plan with north arrow",
+      "notes": "Establishes exact orientation along Northwestern Ave opposite Physics/Forney/ME/EE."
+    },
+    {
+      "file": "Wang_plans4.jpg",
+      "sha256": "31550b59c7dc75af8a48fc8cb5e5e06c6ed7f8ca249f19d885474945e7a914cc",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Interior First Floor Plan (dimensioned w/ scale bar)",
+      "notes": "PEFCU, Bookstore, Coffee Shop, 4-story Atrium, Lg. Conf., CAD/Power/Vehicle/Energy/Machines Labs, 5 Grad Offices, restrooms, elevators, stairs."
+    },
+    {
+      "file": "Wang_plans6.jpg",
+      "sha256": "7492f34c8cd46902b79876c4d04a364e5d49fd3b287a0b1882b93372ee33971e",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Interior Second Floor Plan (dimensioned w/ scale bar)",
+      "notes": "Atrium open to below + NE skybridge, Grad Commons/Kit, 8 SW Faculty Offices + SE Conf., VLSI/Testing/Microgrids/Simulation Labs, NW leasable/academic wing."
+    },
+    {
+      "file": "Wang_plans7.jpg",
+      "sha256": "34d9a1afcbca3e548666002ba885e56251f4ca465c09a6e3ea97e5ee972c9789",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Interior Third Floor Plan (dimensioned w/ scale bar)",
+      "notes": "Atrium skybridge, Anechoic Chamber, Instruction/MEMS/IDEAS/Clean Labs, 6 NE Grad Offices + On-Chip, 7 SW Faculty Offices + SE Conf., NW academic wing."
+    },
+    {
+      "file": "Wang_plans8.jpg",
+      "sha256": "ffd9ba88bc6b4245150da18399e41c1fb2be34d73ab13d69c85cd530c87800ed",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Interior Fourth Floor Plan (dimensioned w/ scale bar)",
+      "notes": "Atrium skybridge, NW & SE modern research/office wings, restrooms, elevators, stairs."
+    },
+    {
+      "file": "Wang_plans12.jpg",
+      "sha256": "1c54be5e416f350d3c7cabe57dce26c867d040da9983e31612823f1eef3bc27c",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Exterior North Context View (architectural rendering)",
+      "notes": "Supports 4-bay NW end elevation rhythm (verified built in cso_wang_photo_01.jpg)."
+    },
+    {
+      "file": "Wang_plans14.jpg",
+      "sha256": "7a870908fa80cce19d89f271b3b7428fb937c42a1429060703f9468ab699d9ad",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Exterior South Context View (architectural rendering)",
+      "notes": "Shows SE corner elevation next to Northwestern Ave Parking Garage (verified built in cso_wang_photo_08.jpg)."
+    },
+    {
+      "file": "Wang_plans16.jpg",
+      "sha256": "c761eaee30e5ba7c73d493ad31fd97894362bb67d8f103f9eb193435de54b709",
+      "provider": "CSO Architects / Purdue ECE",
+      "url": "https://engineering.purdue.edu/ECE/AboutUs/Facilities/WangHall",
+      "retrieved": "2026-10-26",
+      "source_date": "2013-2014",
+      "view": "Exterior View from Northwest (architectural rendering)",
+      "notes": "Matches cso_wang_photo_01.jpg built elevation."
+    },
+    {
+      "file": "cso_wang_photo_02.jpg",
+      "sha256": "9c2e8df8f4781aa1e2c1de95f685e0b34e2493875bf19086d50857d21563799d",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/02_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior Open Research Neighborhood & Glass Offices",
+      "notes": "White desks w/ frosted-green dividers, blue 5-star chairs, chartreuse window armchairs, silver-framed glass offices, 2x2 drop ceiling w/ 2x4 troffers."
+    },
+    {
+      "file": "cso_wang_photo_03.jpg",
+      "sha256": "4dbd725f73342e3f4922806b2eaa63ae0915477fbd20b4556521dce94737e378",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/03_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior MediaScape Collaborative Huddle Alcove & Corridor",
+      "notes": "Silver portal + white/red open shelving, teardrop white high-top table, dual wall monitors, 6 orange-seat swivel stools w/ footrings, green EXIT signs."
+    },
+    {
+      "file": "cso_wang_photo_04.jpg",
+      "sha256": "5c9e9a4774ca8d28d51dee9a89e5fe9124307d8d12e7082ac2e88ed1213cbbb5",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/04_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior IDEAS / Fabrication Makerspace Lab",
+      "notes": "Lime-green accent wall, butcher-block oak workbenches over rolling tool chests, orange retractable ceiling cord reels, 3D printer, dark epoxy counter."
+    },
+    {
+      "file": "cso_wang_photo_05.jpg",
+      "sha256": "1915d20331d5d48eccae3be1ca0ec0a193c3790bac9813506f0fb1e3acb8247b",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/05_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior Graduate Commons Red-Soffit Kitchenette Break Bar",
+      "notes": "Dropped bright-red ceiling soffit w/ linear LEDs & 4 glass pendants, colorful Mondrian tile backsplash, speckled granite waterfall counter w/ 6 white barstools, fridge."
+    },
+    {
+      "file": "cso_wang_photo_06.jpg",
+      "sha256": "678ca8f0c08f238b865806b4ec6a4f7ffc204042ee8220e37419980642b10c09",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/06_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior Purdue Engineering Professional Education Corridor",
+      "notes": "Navy feature wall w/ frosted glass graphics, white 3D embossed circles, warm oak plaque w/ 3D brushed-silver lettering."
+    },
+    {
+      "file": "cso_wang_photo_07.jpg",
+      "sha256": "600db02fd548884d553fcdbf83f4c46ff0124d0b089355532980ffe0209ad211",
+      "provider": "CSO Architects",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/07_Wang.jpg",
+      "retrieved": "2026-10-26",
+      "source_date": "built interior",
+      "view": "Interior Large Active-Learning Seminar / Lecture Classroom",
+      "notes": "3 angled rows of seminar tables w/ black rolling mesh chairs, dual wall LCD screens, ceiling repeaters, oak doors w/ vision lites & green EXIT signs."
+    }
+  ]
+}
