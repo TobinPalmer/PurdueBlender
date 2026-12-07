@@ -16,7 +16,7 @@ This folder is a **read-only reference copy** of Rossen's earlier second-pass wo
 
 | Path | Content |
 | --- | --- |
-| `rossen_local_r5_reference.blend` | Byte-identical copy of the local r5 asset. **SHA-256 `3fdad4c3601eab430733d55ea3ebc51fa8489476b719a12ef92b41ed1eca5ef3`** (verified after copy). Reference only; it is not the official asset. |
+| `rossen_local_r5_reference.blend` | Byte-identical copy of the local r5 asset. **SHA-256 `3fdad4c3601eab430733d55ea3ebc51fa8489476b719a12ef92b41ed1eca5ef3`** (verified after copy). Reference only; it is not the official asset. **Not in git:** the repository `.gitignore` (line 10, `audit/**/*.blend`) excludes it, and `git_sync` only adds non-ignored files, so it exists in this working copy and as a cache copy (`cache/mechanical_engineering/assets/rossen_local_r5_3fdad4c3601e.blend`); the SHA-256 above identifies it. |
 | `build_mechanical_engineering_second_pass_rossen_local_r5.py` | Byte-identical copy of the local builder that produced r5 (renamed so it cannot be confused with Tobin's builder on master). It reads `volumes.json` from the original `audit/mechanical_engineering/second_pass/` location, so paths inside it refer to the source layout. |
 | `README_source_local.md` | The source folder's own `README.md`, unchanged (renamed so this file can hold the provenance). |
 | `change_log.md`, `coverage_matrix.md`, `discrepancy_checklist.md`, `lidar_profiles.md`, `reference_index.json`, `volumes.json`, `comparison_pairs.json`, `*.py` | Copied unchanged. |
@@ -34,7 +34,7 @@ This folder is a **read-only reference copy** of Rossen's earlier second-pass wo
 | `.py` | 13 | copied unchanged |
 | `.md` | 6 | copied unchanged (`README.md` renamed to `README_source_local.md`) |
 | `.npy` | 2 | copied unchanged (`review_r01/rv_lidar.npy`, `rv_model_dsm.npy`; 437 KB each, numeric DSM grids) |
-| **Total** | **200** | + builder + blend + this README + `import_manifest.json` = 204 files, about 28 MB |
+| **Total** | **200** | + builder + blend + this README + `import_manifest.json` = 204 files on disk, about 28 MB; 203 committed (the blend is git-ignored) |
 
 Markdown and JSON files that mention `*.png` names now refer to the `*.jpg` files with the same stem.
 
