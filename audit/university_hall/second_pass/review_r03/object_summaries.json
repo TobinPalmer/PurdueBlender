@@ -1,0 +1,889 @@
+[
+  {
+    "name": "Ext_BrickWalls",
+    "verts": 3144,
+    "faces": 1026,
+    "min": [
+      -18.776,
+      -21.478,
+      2.4
+    ],
+    "max": [
+      3.716,
+      22.258,
+      15.2
+    ],
+    "materials": [
+      "UH_Brick_Red"
+    ]
+  },
+  {
+    "name": "Ext_CopperTrim",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      -17.64,
+      -21.357,
+      0.1
+    ],
+    "max": [
+      2.228,
+      22.137,
+      21.59
+    ],
+    "materials": [
+      "UH_Copper_Trim"
+    ]
+  },
+  {
+    "name": "Ext_Cornice",
+    "verts": 3680,
+    "faces": 2120,
+    "min": [
+      -19.525,
+      -22.227,
+      14.96
+    ],
+    "max": [
+      4.465,
+      23.007,
+      16.05
+    ],
+    "materials": [
+      "UH_Cream_Wood_Trim"
+    ]
+  },
+  {
+    "name": "Ext_DormersSlate",
+    "verts": 392,
+    "faces": 154,
+    "min": [
+      -19.259,
+      -9.827,
+      16.17
+    ],
+    "max": [
+      3.849,
+      10.607,
+      18.967
+    ],
+    "materials": [
+      "UH_Slate_Mansard"
+    ]
+  },
+  {
+    "name": "Ext_DormersTrim",
+    "verts": 616,
+    "faces": 322,
+    "min": [
+      -19.349,
+      -9.849,
+      16.11
+    ],
+    "max": [
+      3.94,
+      10.629,
+      18.967
+    ],
+    "materials": [
+      "UH_Cream_Wood_Trim"
+    ]
+  },
+  {
+    "name": "Ext_EastStairs",
+    "verts": 448,
+    "faces": 258,
+    "min": [
+      3.191,
+      -10.494,
+      0.0
+    ],
+    "max": [
+      9.904,
+      11.834,
+      2.84
+    ],
+    "materials": [
+      "UH_Limestone_Trim"
+    ]
+  },
+  {
+    "name": "Ext_EastStairsBase",
+    "verts": 240,
+    "faces": 180,
+    "min": [
+      3.195,
+      -10.304,
+      0.0
+    ],
+    "max": [
+      9.256,
+      11.54,
+      2.501
+    ],
+    "materials": [
+      "UH_Limestone_Rusticated"
+    ]
+  },
+  {
+    "name": "Ext_Glass",
+    "verts": 1249,
+    "faces": 198,
+    "min": [
+      -19.084,
+      -21.152,
+      0.53
+    ],
+    "max": [
+      3.675,
+      21.932,
+      21.15
+    ],
+    "materials": [
+      "UH_Glass_Arch"
+    ]
+  },
+  {
+    "name": "Ext_Ironwork",
+    "verts": 3264,
+    "faces": 1720,
+    "min": [
+      -17.169,
+      -10.319,
+      0.22
+    ],
+    "max": [
+      9.741,
+      11.661,
+      30.45
+    ],
+    "materials": [
+      "UH_Wrought_Iron"
+    ]
+  },
+  {
+    "name": "Ext_LanternGlow",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      3.358,
+      -10.131,
+      4.63
+    ],
+    "max": [
+      3.978,
+      11.349,
+      5.01
+    ],
+    "materials": [
+      "UH_Lantern_Glow"
+    ]
+  },
+  {
+    "name": "Ext_LimestonePlinth",
+    "verts": 272,
+    "faces": 68,
+    "min": [
+      -18.71,
+      -21.412,
+      0.0
+    ],
+    "max": [
+      3.65,
+      22.192,
+      2.4
+    ],
+    "materials": [
+      "UH_Limestone_Rusticated"
+    ]
+  },
+  {
+    "name": "Ext_PlinthReveals",
+    "verts": 480,
+    "faces": 120,
+    "min": [
+      -18.665,
+      -21.371,
+      0.05
+    ],
+    "max": [
+      2.103,
+      22.151,
+      2.4
+    ],
+    "materials": [
+      "UH_Limestone_Rusticated"
+    ]
+  },
+  {
+    "name": "Ext_RoofDiamonds",
+    "verts": 2720,
+    "faces": 680,
+    "min": [
+      -18.495,
+      -20.313,
+      16.984
+    ],
+    "max": [
+      3.082,
+      21.093,
+      24.99
+    ],
+    "materials": [
+      "UH_Slate_Diamond"
+    ]
+  },
+  {
+    "name": "Ext_RoofMembrane",
+    "verts": 32,
+    "faces": 12,
+    "min": [
+      -17.559,
+      -18.085,
+      18.25
+    ],
+    "max": [
+      2.146,
+      18.865,
+      21.45
+    ],
+    "materials": [
+      "UH_Roof_Membrane"
+    ]
+  },
+  {
+    "name": "Ext_RoofsSlate",
+    "verts": 252,
+    "faces": 64,
+    "min": [
+      -19.239,
+      -21.972,
+      16.05
+    ],
+    "max": [
+      3.826,
+      22.752,
+      28.6
+    ],
+    "materials": [
+      "UH_Slate_Mansard"
+    ]
+  },
+  {
+    "name": "Ext_StoneTrim",
+    "verts": 10461,
+    "faces": 4956,
+    "min": [
+      -18.812,
+      -21.506,
+      0.05
+    ],
+    "max": [
+      3.795,
+      22.286,
+      21.55
+    ],
+    "materials": [
+      "UH_Limestone_Trim"
+    ]
+  },
+  {
+    "name": "Ext_TowerBrick",
+    "verts": 80,
+    "faces": 50,
+    "min": [
+      -2.272,
+      -11.297,
+      15.75
+    ],
+    "max": [
+      3.538,
+      -5.487,
+      22.15
+    ],
+    "materials": [
+      "UH_Brick_Red"
+    ]
+  },
+  {
+    "name": "Ext_TowerTrim",
+    "verts": 928,
+    "faces": 416,
+    "min": [
+      -2.86,
+      -11.886,
+      16.6
+    ],
+    "max": [
+      4.127,
+      -4.898,
+      24.24
+    ],
+    "materials": [
+      "UH_Cream_Wood_Trim"
+    ]
+  },
+  {
+    "name": "Ext_WindowReveals",
+    "verts": 3264,
+    "faces": 816,
+    "min": [
+      -18.666,
+      -21.372,
+      2.4
+    ],
+    "max": [
+      3.606,
+      22.152,
+      14.82
+    ],
+    "materials": [
+      "UH_Brick_Red"
+    ]
+  },
+  {
+    "name": "Ext_WindowTrim",
+    "verts": 9552,
+    "faces": 5404,
+    "min": [
+      -18.496,
+      -21.202,
+      0.72
+    ],
+    "max": [
+      3.436,
+      21.982,
+      14.82
+    ],
+    "materials": [
+      "UH_Cream_Wood_Trim"
+    ]
+  },
+  {
+    "name": "Int_AcousticCharcoal",
+    "verts": 184,
+    "faces": 138,
+    "min": [
+      -11.992,
+      -4.023,
+      2.7
+    ],
+    "max": [
+      -2.518,
+      5.909,
+      10.71
+    ],
+    "materials": [
+      "UH_Int_Acoustic_Charcoal"
+    ]
+  },
+  {
+    "name": "Int_AtticInterior",
+    "verts": 119,
+    "faces": 67,
+    "min": [
+      -18.434,
+      -11.344,
+      16.05
+    ],
+    "max": [
+      3.543,
+      10.351,
+      24.05
+    ],
+    "materials": [
+      "UH_Int_Acoustic_Charcoal"
+    ]
+  },
+  {
+    "name": "Int_BrassAccents",
+    "verts": 248,
+    "faces": 166,
+    "min": [
+      -16.541,
+      -5.406,
+      4.73
+    ],
+    "max": [
+      1.518,
+      12.573,
+      14.95
+    ],
+    "materials": [
+      "UH_Int_Brass"
+    ]
+  },
+  {
+    "name": "Int_CeilingLEDs",
+    "verts": 1440,
+    "faces": 994,
+    "min": [
+      -16.455,
+      -18.428,
+      2.455
+    ],
+    "max": [
+      1.395,
+      19.208,
+      14.955
+    ],
+    "materials": [
+      "UH_Int_LED_Light"
+    ]
+  },
+  {
+    "name": "Int_ElevatorDoors",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -11.12,
+      5.381,
+      0.05
+    ],
+    "max": [
+      -9.838,
+      5.506,
+      13.21
+    ],
+    "materials": [
+      "UH_Int_Stainless"
+    ]
+  },
+  {
+    "name": "Int_FloorCarpet",
+    "verts": 104,
+    "faces": 78,
+    "min": [
+      -16.639,
+      -20.851,
+      0.05
+    ],
+    "max": [
+      3.097,
+      21.631,
+      11.068
+    ],
+    "materials": [
+      "UH_Int_Carpet_Pattern"
+    ]
+  },
+  {
+    "name": "Int_FloorClassCarpet",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -16.39,
+      -20.851,
+      2.68
+    ],
+    "max": [
+      1.33,
+      21.631,
+      6.868
+    ],
+    "materials": [
+      "UH_Int_Carpet_Classroom"
+    ]
+  },
+  {
+    "name": "Int_FloorMarble",
+    "verts": 168,
+    "faces": 126,
+    "min": [
+      -15.092,
+      -11.923,
+      0.05
+    ],
+    "max": [
+      3.097,
+      12.821,
+      12.11
+    ],
+    "materials": [
+      "UH_Int_Marble_White"
+    ]
+  },
+  {
+    "name": "Int_FloorSlabs",
+    "verts": 216,
+    "faces": 162,
+    "min": [
+      -18.157,
+      -20.851,
+      0.0
+    ],
+    "max": [
+      3.097,
+      21.631,
+      15.3
+    ],
+    "materials": [
+      "UH_Int_Ceiling_Grid"
+    ]
+  },
+  {
+    "name": "Int_Furniture",
+    "verts": 4192,
+    "faces": 3144,
+    "min": [
+      -15.455,
+      -19.849,
+      0.325
+    ],
+    "max": [
+      1.451,
+      20.629,
+      11.91
+    ],
+    "materials": [
+      "UH_Int_Fabric_Slate",
+      "UH_Int_Fabric_Cobalt",
+      "UH_Int_Fabric_Ochre",
+      "UH_Int_Fabric_Navy"
+    ]
+  },
+  {
+    "name": "Int_FurnitureTop",
+    "verts": 280,
+    "faces": 150,
+    "min": [
+      -14.672,
+      -2.537,
+      3.398
+    ],
+    "max": [
+      -3.493,
+      3.062,
+      11.81
+    ],
+    "materials": [
+      "UH_Int_Acoustic_Charcoal"
+    ]
+  },
+  {
+    "name": "Int_FurnitureWood",
+    "verts": 2656,
+    "faces": 1976,
+    "min": [
+      -15.766,
+      -19.804,
+      0.065
+    ],
+    "max": [
+      1.507,
+      20.584,
+      11.83
+    ],
+    "materials": [
+      "UH_Int_Walnut_Dark",
+      "UH_Int_Oak_Warm"
+    ]
+  },
+  {
+    "name": "Int_GalleryStructure",
+    "verts": 936,
+    "faces": 526,
+    "min": [
+      -12.32,
+      -8.862,
+      2.68
+    ],
+    "max": [
+      1.202,
+      9.945,
+      10.75
+    ],
+    "materials": [
+      "UH_Wrought_Iron"
+    ]
+  },
+  {
+    "name": "Int_Glass",
+    "verts": 168,
+    "faces": 126,
+    "min": [
+      -11.382,
+      -16.046,
+      0.09
+    ],
+    "max": [
+      -2.064,
+      16.688,
+      14.8
+    ],
+    "materials": [
+      "UH_Glass_Arch",
+      "UH_Glass_Frosted"
+    ]
+  },
+  {
+    "name": "Int_HistoricColumns",
+    "verts": 960,
+    "faces": 510,
+    "min": [
+      -14.905,
+      -8.883,
+      0.25
+    ],
+    "max": [
+      -4.855,
+      2.703,
+      14.89
+    ],
+    "materials": [
+      "UH_Int_Column_Historic"
+    ]
+  },
+  {
+    "name": "Int_Ironwork",
+    "verts": 19320,
+    "faces": 13560,
+    "min": [
+      -18.014,
+      -19.344,
+      -0.004
+    ],
+    "max": [
+      1.15,
+      20.124,
+      14.95
+    ],
+    "materials": [
+      "UH_Wrought_Iron"
+    ]
+  },
+  {
+    "name": "Int_MarbleBase",
+    "verts": 544,
+    "faces": 408,
+    "min": [
+      -16.639,
+      -20.688,
+      0.05
+    ],
+    "max": [
+      3.097,
+      21.468,
+      11.25
+    ],
+    "materials": [
+      "UH_Int_Marble_Black"
+    ]
+  },
+  {
+    "name": "Int_MosaicTile",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -6.375,
+      -9.632,
+      2.7
+    ],
+    "max": [
+      1.916,
+      10.709,
+      6.876
+    ],
+    "materials": [
+      "UH_Int_Mosaic_Tile"
+    ]
+  },
+  {
+    "name": "Int_PerimeterPlaster",
+    "verts": 6680,
+    "faces": 1670,
+    "min": [
+      -18.699,
+      -21.401,
+      0.0
+    ],
+    "max": [
+      3.639,
+      22.181,
+      15.2
+    ],
+    "materials": [
+      "UH_Int_Plaster_White"
+    ]
+  },
+  {
+    "name": "Int_Portraits",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      -5.466,
+      -5.434,
+      8.3
+    ],
+    "max": [
+      1.476,
+      12.511,
+      13.52
+    ],
+    "materials": [
+      "UH_Int_Portrait_Canvas"
+    ]
+  },
+  {
+    "name": "Int_ReclaimedTimber",
+    "verts": 176,
+    "faces": 132,
+    "min": [
+      -8.265,
+      5.587,
+      4.4
+    ],
+    "max": [
+      -3.203,
+      5.836,
+      9.2
+    ],
+    "materials": [
+      "UH_Int_Timber_Reclaimed"
+    ]
+  },
+  {
+    "name": "Int_Screens",
+    "verts": 176,
+    "faces": 132,
+    "min": [
+      -13.395,
+      -13.0,
+      1.1
+    ],
+    "max": [
+      1.034,
+      13.892,
+      13.7
+    ],
+    "materials": [
+      "UH_Int_Screen_Display"
+    ]
+  },
+  {
+    "name": "Int_StairAcousticWall",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -18.116,
+      -11.99,
+      0.05
+    ],
+    "max": [
+      -11.691,
+      12.482,
+      14.95
+    ],
+    "materials": [
+      "UH_Int_Acoustic_Charcoal"
+    ]
+  },
+  {
+    "name": "Int_StairTreads",
+    "verts": 976,
+    "faces": 732,
+    "min": [
+      -17.994,
+      -11.868,
+      0.05
+    ],
+    "max": [
+      -11.713,
+      12.361,
+      11.07
+    ],
+    "materials": [
+      "UH_Int_Carpet_Classroom"
+    ]
+  },
+  {
+    "name": "Int_TealWalls",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -16.068,
+      -12.05,
+      2.848
+    ],
+    "max": [
+      1.008,
+      12.83,
+      10.518
+    ],
+    "materials": [
+      "UH_Int_Teal_Accent"
+    ]
+  },
+  {
+    "name": "Int_Walls",
+    "verts": 800,
+    "faces": 600,
+    "min": [
+      -16.639,
+      -20.688,
+      0.05
+    ],
+    "max": [
+      3.097,
+      21.468,
+      14.95
+    ],
+    "materials": [
+      "UH_Int_Plaster_White"
+    ]
+  },
+  {
+    "name": "Int_Whiteboards",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -14.344,
+      -12.046,
+      3.748
+    ],
+    "max": [
+      -0.716,
+      12.826,
+      9.218
+    ],
+    "materials": [
+      "UH_Int_Whiteboard"
+    ]
+  },
+  {
+    "name": "Int_WindowCasings",
+    "verts": 4608,
+    "faces": 2576,
+    "min": [
+      -18.433,
+      -20.855,
+      0.05
+    ],
+    "max": [
+      3.293,
+      21.635,
+      14.93
+    ],
+    "materials": [
+      "UH_Int_Oak_Warm"
+    ]
+  },
+  {
+    "name": "Int_Woodwork",
+    "verts": 2032,
+    "faces": 1332,
+    "min": [
+      -16.659,
+      -18.212,
+      0.05
+    ],
+    "max": [
+      3.097,
+      19.125,
+      14.95
+    ],
+    "materials": [
+      "UH_Int_Oak_Warm"
+    ]
+  }
+]

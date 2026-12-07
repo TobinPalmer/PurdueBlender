@@ -1,0 +1,36 @@
+# Robert E. Heine Pharmacy Building (`heine_pharmacy`) — Revision `r05` Changelog
+
+- **Asset**: `modular/buildings/heine_pharmacy.blend`
+- **SHA-256**: `463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6`
+- **Collection / Root / Scene**: `Asset_heine_pharmacy` / `AssetRoot_heine_pharmacy` / `Scene` (`13` objects, `0` stray, `0` external images/libraries, `164,703` polygons)
+- **Bounds (m)**: `min=[-36.450, -34.146, -0.250]`, `max=[36.296, 34.118, 23.350]`, `size=[72.746, 68.263, 23.600]`
+- **Self-Audit (`self_audit.json`)**: **`0` diff-material coplanar overlaps** (`0` above-ground, `0` z0, `0` interior — down from `832` in `r04`) and **`0` blocked exterior glass hits** across `1,274` exterior glazing faces.
+
+## Summary of All 9 `review_r04` Findings Resolved
+
+### Exterior (`EXT-1` .. `EXT-3`, `GEO-1`)
+1. **`EXT-1` (Arcade Fascia & Sconces)**: Removed unverified 3D text signage from BOTH NE (`1H05`) and SE (`1H04`) 5-bay precast round-arch arcades so both entablature fascias are 100% blank precast concrete matching `purdue_events_heine.jpg`, `heine_exterior_2023.jpg`, and `aerial_zoom_se_sw.png`. Centered twin warm-white globe wall sconces cleanly inside arch bays `(0, 1, 3, 4)` with flush dark-bronze backplates on the recessed brick wall.
+2. **`EXT-2` (Brick & Roof Materials Under Neutral Daylight)**: Deepened `RHPH_Brick_Exterior` to warm rich Purdue reddish-brown terracotta (`Color1=(0.095,0.024,0.011)`, `Color2=(0.055,0.014,0.007)`, `Mortar=(0.18,0.16,0.14)`) and darkened `RHPH_Roof_EPDM_Charcoal` to authentic near-black charcoal EPDM (`(0.012,0.013,0.015)` / `(0.007,0.008,0.009)`) contrasting sharply with the white TPO West Wing roof.
+3. **`EXT-3` (Mitered Parapet Coping, Leftmost SE Stack & South Egress Doorway)**:
+   - Built mathematically seamless mitered parapet & limestone coping ribbons (`add_mitered_coping_strip`) across ALL three tiers (Main Tower, Auditorium, West Wing), eliminating every outer-corner dark square notch (`roof.png`, `match_SW_auditorium_commons.png`).
+   - Shifted Stairwell `1S01` cleanly inward (`s_nw = 2.8..6.2`) behind a sunlit perimeter study bay so the leftmost SE vertical window stack is 100% unobstructed across all 4 stories (`match_SE_pharmacy_mall.png`).
+   - Moved the RHPH 164 South exterior egress doorway to the east end (`s = 11.65`) with a recessed dark-bronze double glazed storefront doorway and concrete step apron matching `aerial_zoom_se_sw.png` and `oep_floor1_aed_full.jpg`.
+4. **`GEO-1` (0 Coplanar Overlaps)**: Separated exterior brick shell and interior plaster lining cleanly (`18 mm` horizontal gap, `±16 mm` vertical clip, `±10 mm` jamb inset), inset roof slabs inside parapets, separated stair soffits/treads, and cleared elevator doors from wall baseboards — reducing coplanar overlaps from `832` to **`0`**.
+
+### Interior (`INT-1` .. `INT-5`)
+5. **`INT-1` (RHPH 164 Lecture Hall Front Wall & `1H07` Vestibule)**: Enclosed the east-end South egress doorway into its own plaster-walled `1H07` vestibule with oak fire door (`X ∈ [-19.5, -15.6]`), leaving RHPH 164 with a 100% continuous smooth plaster front wall below the 5 sunlit clerestory windows, framed projection whiteboard + marker tray, sloped walnut/oak AV lectern, and zero raw brick or doorway behind the podium (`int_08_f1_lecture_hall_164.png`).
+6. **`INT-2` (Commons Stair Join, Ceiling Grids, Waffle Grilles, HVAC & Baseboards)**:
+   - Joined the Collaboration Commons floating stair outer glass balustrade and brushed-steel handrail **flush to the millimeter** into the curved mezzanine corner post (`mezz_pts[3] = (-8.11, -4.71)`), eliminating overshoot (`int_01`, `int_02`).
+   - Removed the banquette-clipping café table, positioned 4 café sets + 2 yellow lounge chairs + potted plants cleanly clear of the curved banquette and exterior wall.
+   - Added procedural `2×2` suspended acoustic ceiling tile grids (`RHPH_Acoustic_Ceiling`), `4` recessed white `2.45 × 2.45 m` egg-crate waffle ceiling grilles above the ring chandeliers, brushed-aluminum 4-way ceiling HVAC diffusers, striated gold-dash architectural carpet (`RHPH_Commons_Carpet`), and dark rubber cove baseboards throughout.
+7. **`INT-3` (Multi-Part Designer Seating, Welcome Lounge & RHPH 172)**:
+   - Replaced all single-peg chairs and boxy armchairs with realistic multi-part furniture: curved Eames wireframe shell chairs on 4 splayed chrome legs (Commons cafés & guest seating), 5-star caster ergonomic wheeled task chairs with armrests (F2 renovated classroom, study tables, computer lab, offices), mustard-yellow splayed-leg bucket lounge chairs, sleek curved-wing teal-over-charcoal armchairs on 4 splayed oak legs + 3-splayed-oak-leg white side table + diagonal gold/white chevron stripes & unobstructed `WELCOME` signage (`int_03`), 4-leg chrome bar stools, and contoured theater seats with twin floor stanchions, walnut armrests & oak tablet arms (`int_07`, `int_08`).
+   - In RHPH 172 (`int_07`): filled both radial aisles with smooth stepped carpeted stairs (eliminating vertical oak fence walls), mounted both bright white framed projection screens flush facing the audience, and upgraded cube podiums to paneled walnut/oak sloped AV lecterns with touchscreens & gooseneck mics.
+8. **`INT-4` (Pharmacy 118, Wet Labs, Main Lobby & Stairwell 1S03)**:
+   - **Pharmacy 118 (`int_06`)**: Added POS checkout terminals & monitors, privacy counter dividers, recessed oak-framed back dispensing shelving stocked with 16-seg cylindrical amber/green/white capped Rx bottles, and 5-star pharmacist stools.
+   - **Dispensing Lab 123 & F4–F5 Wet Labs (`int_09`, `int_10`)**: Added recessed oak cabinet doors/drawers with steel pulls, stainless cup sinks & chrome gooseneck faucets, smooth 16-seg translucent borosilicate Erlenmeyer flasks & beakers + collared amber bottles, detailed glass-sash/baffle fume hoods with service controls & interior glassware, double-door yellow flammable & blue acid safety cabinets with handles & red/white hazard placards, and 5-star caster lab stools with chrome footrings.
+   - **Main Lobby (`int_05`)**: Added 3D gold `BUILDING DIRECTORY` signage & structured charcoal/gold/white floor listing board, upholstered oak/charcoal lobby benches, and potted plants.
+   - **Stairwell 1S03 (`int_11`)**: Thick monolithic sloped concrete soffits hiding every tread underside plus plastered F1 under-stair closure eliminating dark void.
+9. **`INT-5` (Complete Floor Population Across F1–F5 & Furnished Restrooms)**:
+   - Furnished all 5 floors' ADA restrooms with tiled floors, 3 raised stalls, white porcelain toilets, door-clear vanity counters, 3 sinks + chrome faucets, and wall mirrors (`int_14_f2_restroom.png`).
+   - Populated F1 central-south `103/105/107` (Seminar + Advising Office), F2–F3 entire `~200 m²` central core (Pharmacy Practice Computer Simulation Lab w/ 16 grounded dual-monitor workstations + 2 Active-Learning Huddle/Seminar rooms, `int_12_f2_core_computer_lab.png`), F4–F5 central core (Superconducting NMR/Mass Spec Core + dual wet chemistry labs), and upgraded every NE/SE/NW/Central-West/West Wing office to a full executive suite with L-desk, dual monitors, wheeled chair, 2 guest chairs, drawer-pull filing cabinet, and inward-facing stocked 5-shelf oak bookcase (`int_13_f1_se_office_suite.png`, `cutaway_floor1..4`).
