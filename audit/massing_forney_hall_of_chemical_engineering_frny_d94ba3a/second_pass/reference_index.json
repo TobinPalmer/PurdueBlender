@@ -1,0 +1,594 @@
+{
+ "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+ "generated": "2026-12-07",
+ "notes": "Snapshots are downscaled (long edge <=1600 px). Purdue-owned images are kept only as low-resolution research snapshots with rights noted; full-size originals stay in the agent cache.",
+ "images": [
+  {
+   "id": "F01",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F01_purdue_events_forney_exterior.jpg",
+   "original_cache_file": "photos/F01_official_exterior.jpg",
+   "original_size_px": [
+    956,
+    620
+   ],
+   "original_sha256": "d058d7e1b8b02f13e7224d65d9ff57fe6b3dba8b5d0ae6317da807016af09eaa",
+   "snapshot_size_px": [
+    956,
+    620
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://events.purdue.edu/forney_hall_of_chemical_engineering",
+   "provider": "Purdue University Events Calendar (venue page image)",
+   "author": "Purdue University (photographer not stated)",
+   "license": "Purdue University; used as research reference only",
+   "capture_date": "unknown (leafless/early-spring, modern windows, post-2004)",
+   "shows": [
+    "SW facade (left, 17 bays, central arched entrance with roundel at F2, 9th bay from S corner)",
+    "S corner",
+    "SE facade (right, very oblique, first ~6 bays)",
+    "hip roof with green copper gutter",
+    "exhaust stacks above roof (addition mechanical)",
+    "limestone water table, belts, cornice, pilasters, patterned spandrels"
+   ],
+   "viewpoint": "ground, ~1.6 m, roughly SSW of the S corner (approx. campus XY (-45,160)), heading ~NE; estimated from matched geometry",
+   "also_in_repo": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/official_exterior.jpg"
+  },
+  {
+   "id": "F02",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/F02_commons_ForneyHall-April2021.jpg",
+   "original_cache_file": "photos/F02_ForneyHall-April2021.jpg",
+   "original_size_px": [
+    2016,
+    1512
+   ],
+   "original_sha256": "af1a269a330295166317f8f95567e5591b824bc97a81a06d5ddd08374678da59",
+   "snapshot_size_px": [
+    1600,
+    1200
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://commons.wikimedia.org/wiki/File:ForneyHall-April2021.jpg",
+   "provider": "Wikimedia Commons",
+   "author": "Okla201919",
+   "license": "CC BY-SA 4.0 (attribution required, share-alike)",
+   "capture_date": "2021-04-21 13:35:45 (EXIF; iPhone XR 4.25 mm)",
+   "shows": [
+    "SE facade from the Engineering Fountain plaza, near-frontal through trees",
+    "SE central secondary entrance: carved limestone door surround with scrolled/cartouche crown, steps with rails, glass-block stair window above",
+    "G-floor windows below the water table",
+    "copper eave"
+   ],
+   "viewpoint": "ground ~1.6 m at the N opening of the Engineering Fountain balustrade (approx. XY (-8,158)), heading ~N along the straight path to the SE entrance",
+   "also_in_repo": "research/second_pass/buildings/forney_hall_of_chemical_engineering/sources/ForneyHall-April2021.jpg"
+  },
+  {
+   "id": "P01",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/P01_purdue_che_history_building_1939.jpg",
+   "original_cache_file": "photos/P01_che_building_1939.jpg",
+   "original_size_px": [
+    754,
+    530
+   ],
+   "original_sha256": "47f87f24eaa03378db499737787393d986c6ba0ee0d0a2fa523d9eae246dca47",
+   "snapshot_size_px": [
+    754,
+    530
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://engineering.purdue.edu/ChE/controls/block_settings/banner_2026-08-11-14-30-56-514/che-building-1939.jpg",
+   "page": "https://engineering.purdue.edu/ChE/about/history",
+   "provider": "Purdue School of Chemical Engineering, history page",
+   "author": "unknown (historic photograph, 1939-40)",
+   "license": "Purdue University; research reference only",
+   "capture_date": "c. 1939-1940 (construction sign \"George A. Fuller Company\" in foreground)",
+   "shows": [
+    "S corner, elevated",
+    "SW facade complete: 17 bays, central arched entrance + roundel, 3-bay centre",
+    "SE facade complete: 15 bays, central bay 8 light stone entrance/stair bay",
+    "hip roof, cornice, water table, pilasters, F3 attic row",
+    "original roof with skylight/monitor band"
+   ],
+   "viewpoint": "elevated ~15-20 m, S/SSE of the S corner, heading ~N"
+  },
+  {
+   "id": "P02",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/P02_purdue_campusdb_253_forney.jpg",
+   "original_cache_file": "photos/P02_campusdb_253_forney.jpeg",
+   "original_size_px": [
+    1400,
+    884
+   ],
+   "original_sha256": "edc0e7af63f45804e3e6a2c46ee5abf7d28e2282a708c9d9aafc59850120df2f",
+   "snapshot_size_px": [
+    1400,
+    884
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://collections.lib.purdue.edu/campus/images/buildings/253-forney-hall-of-chemical-engineering.jpeg",
+   "page": "https://collections.lib.purdue.edu/campus/buildings/253",
+   "provider": "Purdue University Libraries, Campus Facilities and Buildings Historic Database",
+   "author": "Purdue University Libraries (photographer not stated)",
+   "license": "Purdue University Libraries; research reference only",
+   "capture_date": "unknown (autumn, modern)",
+   "shows": [
+    "SW facade from the W end, receding to the S corner",
+    "central 3-bay pavilion flanked by copper downspouts, arched entrance, roundel",
+    "window grammar: G square-ish, F1/F2 tall with transom, F3 attic",
+    "dark louvred mechanical penthouse behind the ridge (addition)",
+    "cluster of exhaust stacks (addition mechanical)"
+   ],
+   "viewpoint": "ground ~1.6 m, W/NW of the SW facade near the W corner, heading ~SE"
+  },
+  {
+   "id": "A425",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/A425_purdue_earchives_pbuildings_425.jpg",
+   "original_cache_file": "photos/A_pbuildings_425.jpg",
+   "original_size_px": [
+    578,
+    510
+   ],
+   "original_sha256": "31e1aa80d25041e52b65c8ec57921a78e90ae06a2068a0dfa7da8ac1ca5f4ca4",
+   "snapshot_size_px": [
+    578,
+    510
+   ],
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW facade full length from near the S corner: 17 bays, central arched entrance with roundel, pilasters, downspouts flanking the 3-bay centre",
+    "S corner and start of SE facade in shadow"
+   ],
+   "viewpoint": "ground, S/SW of the S corner, heading ~NW along the SW facade",
+   "title": "Forney Hall of Chemical Engineering",
+   "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:425/full/full/0/default.jpg",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/425",
+   "provider": "Purdue University Libraries e-Archives, collection pbuildings (Purdue Buildings and Campus Scenes)",
+   "identifier": "PPBUC00372",
+   "author": "unknown",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (Courtesy Purdue University Libraries, Archives and Special Collections); low-resolution research snapshot retained for provenance only",
+   "capture_date": "undated (c. 1940s-1960s by cars/vegetation)"
+  },
+  {
+   "id": "A427",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/A427_purdue_earchives_pbuildings_427.jpg",
+   "original_cache_file": "photos/A_pbuildings_427.jpg",
+   "original_size_px": [
+    583,
+    510
+   ],
+   "original_sha256": "a11b8f6af45d66883f3676b239c87598b8edcc7956b034a1672a117f0c9d773e",
+   "snapshot_size_px": [
+    583,
+    510
+   ],
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SE facade frontal from the old fountain/sculpture plaza: 15 bays with central entrance (bay 8)",
+    "S corner and SW facade receding left",
+    "neighbouring hip-roofed building to the NE (not Forney)"
+   ],
+   "viewpoint": "ground, S/SE of the SE facade (Engineering Mall fountain area), heading ~NW/N",
+   "title": "Forney Hall of Chemical Engineering",
+   "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:427/full/full/0/default.jpg",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/427",
+   "provider": "Purdue University Libraries e-Archives, collection pbuildings (Purdue Buildings and Campus Scenes)",
+   "identifier": "PPBUC00374",
+   "author": "unknown",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (Courtesy Purdue University Libraries, Archives and Special Collections); low-resolution research snapshot retained for provenance only",
+   "capture_date": "undated (c. 1940s-1960s by cars/vegetation)"
+  },
+  {
+   "id": "A246",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/A246_purdue_earchives_pbuildings_246.jpg",
+   "original_cache_file": "photos/A_pbuildings_246.jpg",
+   "original_size_px": [
+    639,
+    468
+   ],
+   "original_sha256": "23b104aa16241b6ef0efbbd709c3cc2b7c8686bb1fa0fc5c30176b6ee50ec381",
+   "snapshot_size_px": [
+    639,
+    468
+   ],
+   "retrieved": "2026-12-07",
+   "shows": [
+    "long plain facade (~20 bays) with a white arched door near the far end and a short ~5-bay return; title \"Chemical Engineering\", description \"Exterior photograph of Chemistry & Metallurgical\"",
+    "configuration does NOT match the SW/SE street facades; interpreted (low confidence) as the pre-2002 courtyard (NW) face of the SE wing with the NE end face; not used for street facades"
+   ],
+   "viewpoint": "ground, N of the SE wing (interpretation), heading ~S",
+   "title": "Chemical Engineering",
+   "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:246/full/full/0/default.jpg",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/246",
+   "provider": "Purdue University Libraries e-Archives, collection pbuildings (Purdue Buildings and Campus Scenes)",
+   "identifier": "PPBUC00193",
+   "author": "unknown",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (Courtesy Purdue University Libraries, Archives and Special Collections); low-resolution research snapshot retained for provenance only",
+   "capture_date": "undated (c. 1940s-1960s by cars/vegetation)"
+  },
+  {
+   "id": "A428",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/A428_purdue_earchives_pbuildings_428.jpg",
+   "original_cache_file": "photos/A_pbuildings_428.jpg",
+   "original_size_px": [
+    590,
+    510
+   ],
+   "original_sha256": "f831182c42dec0b8913f45856e6407478bf7262418f114417c17c35745c2264e",
+   "snapshot_size_px": [
+    590,
+    510
+   ],
+   "retrieved": "2026-12-07",
+   "shows": [
+    "1938-39 construction (structural frame, masonry under way)"
+   ],
+   "viewpoint": "ground",
+   "title": "Chemical Engineering building under construction",
+   "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:428/full/full/0/default.jpg",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/428",
+   "provider": "Purdue University Libraries e-Archives, collection pbuildings (Purdue Buildings and Campus Scenes)",
+   "identifier": "PPBUC00375",
+   "author": "unknown",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (Courtesy Purdue University Libraries, Archives and Special Collections); low-resolution research snapshot retained for provenance only",
+   "capture_date": "undated (c. 1940s-1960s by cars/vegetation)"
+  },
+  {
+   "id": "I01",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I01_che_about_leadership_interior.jpg",
+   "original_cache_file": "photos/I_about_leadershipphoto.jpg",
+   "original_size_px": [
+    712,
+    400
+   ],
+   "original_sha256": "626330ae14e4969700b689da896ba8c12e08c4d55536ae123ab12e4b02ae40c8",
+   "snapshot_size_px": [
+    712,
+    400
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://engineering.purdue.edu/ChE/about/leadershipphoto.jpg",
+   "page": "https://engineering.purdue.edu/ChE/about",
+   "provider": "Purdue School of Chemical Engineering",
+   "author": "Purdue ChE",
+   "license": "Purdue University; research reference only",
+   "capture_date": "unknown (recent)",
+   "shows": [
+    "interior (room not stated): cream full-height wall of horizontal panels (strips about 0.45-0.5 m high)",
+    "loose cluster of small textured-gold and black hexagons (about 0.3-0.35 m across) at about 1.4-2.8 m",
+    "square two-tone orange pier; an orange surface at the far left"
+   ],
+   "viewpoint": "interior, eye height; dimensions approximate (estimated by scale, not measured)"
+  },
+  {
+   "id": "I02",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I02_che_about_corridor_interior.jpg",
+   "original_cache_file": "photos/I_about_newsandevents.jpg",
+   "original_size_px": [
+    712,
+    400
+   ],
+   "original_sha256": "09780f17e0a09765a56a9274c60165cc2295b4bec89a680010b089b99568d20b",
+   "snapshot_size_px": [
+    712,
+    400
+   ],
+   "retrieved": "2026-12-07",
+   "url": "https://engineering.purdue.edu/ChE/about/newsandevents.jpg",
+   "page": "https://engineering.purdue.edu/ChE/about",
+   "provider": "Purdue School of Chemical Engineering",
+   "author": "Purdue ChE",
+   "license": "Purdue University; research reference only",
+   "capture_date": "unknown (recent)",
+   "shows": [
+    "interior corridor (location not stated): purple-painted lower wall",
+    "large white pinboard of photos and posters; beige far wall with framed art",
+    "dark floor, acoustic-tile ceiling"
+   ],
+   "viewpoint": "interior corridor, eye height; dimensions approximate (estimated by scale, not measured)"
+  },
+  {
+   "id": "I03",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+   "original_cache_file": "photos/interior/li_image_web.jpg",
+   "original_size_px": [
+    900,
+    599
+   ],
+   "original_sha256": "cc6a2c246a529379972cdb264b5e02c682b685be8e8c62f3df12df57b44fed8e",
+   "snapshot_size_px": [
+    900,
+    599
+   ],
+   "snapshot_sha256": "03c6743fbf1b5a065fe97ac82d2475ee346cc1ed1f70309ce46eade312be9ee5",
+   "retrieved": "2026-12-07",
+   "url": "https://engineering.purdue.edu/ChE/news/2023/the-davidson-school-of-chemical-engineering-establishes-its-first-named-research-area-8211-the-dr-norman-and-jane-li-chemical-engineering-separations-area-/image-web.jpg",
+   "page": "https://engineering.purdue.edu/ChE/news/2023/the-davidson-school-of-chemical-engineering-establishes-its-first-named-research-area-8211-the-dr-norman-and-jane-li-chemical-engineering-separations-area-",
+   "title": "The Davidson School of Chemical Engineering Establishes its First Named Research Area - the Dr. Norman and Jane Li Chemical Engineering Separations Area",
+   "provider": "Purdue Davidson School of Chemical Engineering (news); re-fetched 2026-12-07, byte-identical to the cached original",
+   "author": "Purdue ChE (photographer not credited)",
+   "license": "Purdue University; research reference only",
+   "capture_date": "2023-04-14 (dedication ceremony; the story places it in the Robert T. Henson Atrium)",
+   "shows": [
+    "ChE display wall at the dedication (Henson Atrium per the story): white/grey hexagonal tiles (about 0.4 m across) with a large outline motion-P (about 2.2 m wide, z about 1.3-2.25 m), cream inside",
+    "title lettering about 3.9 m long (cap about 0.28 m) with a subtitle of the same width (cap about 0.11 m)",
+    "row of narrow banners (about 0.45 m wide, pitch about 0.75 m, z about 1.05-2.0 m) with a taller centre poster banner (z about 0.85-2.0 m); gold horizontal band at about 1.8 m behind the banners",
+    "wood benches on steel frames along the full wall; light grey terrazzo floor with large tiles; acoustic-tile ceiling at about 3 m with 2x4 troffers; black text panels at both display ends",
+    "the black ribbon with gold text held at about 1 m is the temporary ceremonial ribbon, not part of the wall"
+   ],
+   "viewpoint": "interior, about 5 m from the display wall, eye height, square-on; dimensions approximate (scaled from people and benches, not measured)"
+  },
+  {
+   "id": "D01",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D01_P01_facade_zoom_2x.jpg",
+   "original_cache_file": "photos/P01_facade_2x.jpg",
+   "original_size_px": [
+    1420,
+    460
+   ],
+   "original_sha256": "f197d60b9a72a7b7f8bf5b775e3f86feedd45544ce7debf490a54091c744e6ba",
+   "snapshot_size_px": [
+    1420,
+    460
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "P01 crop x2: bay counts SW 17 (entrance bay 9) and SE 15 (bay 8 light stair/entrance bay)"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D02",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D02_A425_facade_zoom_2x.jpg",
+   "original_cache_file": "photos/A425_2x.jpg",
+   "original_size_px": [
+    1064,
+    510
+   ],
+   "original_sha256": "819f739c98fc44aa901edf6b9369f7236fafd0f5a676c66e3d83c40d455e8d2f",
+   "snapshot_size_px": [
+    1064,
+    510
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "A425 crop x2: SW facade 8+1+8 bays, downspouts flanking the 3-bay centre, pilasters, spandrel panels"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D03",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D03_F02_SE_entrance_zoom.jpg",
+   "original_cache_file": "photos/F02_crop_entrance2.jpg",
+   "original_size_px": [
+    900,
+    690
+   ],
+   "original_sha256": "e59aadff282e5be8e9b5da1f70b4dac2ec8a2ea23ad831442357f581477c03c5",
+   "snapshot_size_px": [
+    900,
+    690
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "F02 crop: SE secondary entrance surround, steps/rails, glass-block window, G and F1 windows"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D04",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D04_P02_SW_facade_zoom.jpg",
+   "original_cache_file": "photos/P02_crop_left.jpg",
+   "original_size_px": [
+    1120,
+    640
+   ],
+   "original_sha256": "2cb1dadaebcbd9aad33b3ab659280705fae0c73c9a95de2518f270fd9423be5d",
+   "snapshot_size_px": [
+    1120,
+    640
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "P02 crop: SW facade grammar, pavilion, penthouse and stacks"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D05",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D05_A427_SE_facade_zoom_2x.jpg",
+   "original_cache_file": "photos/A427_2x.jpg",
+   "original_size_px": [
+    1166,
+    326
+   ],
+   "original_sha256": "1ddee040f51359f0a3c6f54b9eb79937c736f7b457a32b2802bd32c0077bbac8",
+   "snapshot_size_px": [
+    1166,
+    326
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "A427 crop x2: SE facade 7+1+7 bays with central entrance"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D06",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D06_esri_aerial_site_rings.jpg",
+   "original_cache_file": "research/aerial_crop_site.jpg",
+   "original_size_px": [
+    800,
+    930
+   ],
+   "original_sha256": "d1c135d7532bcd3b463b8436a8d9216d93651f49dabdb658fb59f66ea16a86e2",
+   "snapshot_size_px": [
+    800,
+    930
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "Esri World Imagery z19 mosaic with GIS 485 (cyan) and GIS 12 (red); Engineering Fountain plaza S of the S corner"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D07",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D07_esri_aerial_roofs_2x.jpg",
+   "original_cache_file": "research/aerial_addition_2x.jpg",
+   "original_size_px": [
+    806,
+    812
+   ],
+   "original_sha256": "5c364e2907ad55feffe8cf5ada266f9ab06b97a855978264beb896758b8019c7",
+   "snapshot_size_px": [
+    806,
+    812
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "Esri z19 x2 of roofs with 10 m campus grid: hip roofs on the L, truncated SE hip with flat inner deck, addition stepped white roofs"
+   ],
+   "viewpoint": "n/a"
+  },
+  {
+   "id": "D08",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D08_lidar_height_bands.jpg",
+   "original_cache_file": "lidar/frny_hag_crop.png",
+   "original_size_px": [
+    680,
+    659
+   ],
+   "original_sha256": "4d82081e3bce3381ccf0ceeaf327ef6fd7cdedea3e8fa01be8b8a2ad77d9ff8f",
+   "snapshot_size_px": [
+    680,
+    659
+   ],
+   "retrieved": "2026-12-07",
+   "provider": "derived by second-pass agent from the sources above",
+   "license": "derivative of listed source",
+   "shows": [
+    "USGS 2017 LiDAR DSM minus ground (190.13 m), 0.5 m cells; bands <1,1-6,6-12,12-14.5,14.5-16.5,16.5-17.6,17.6-18.2,18.2-19,19-21,21-24,>24 m"
+   ],
+   "viewpoint": "n/a"
+  }
+ ],
+ "other_sources": [
+  {
+   "id": "GIS485",
+   "url": "Purdue campus GIS historical building feature 485 (snapshot in repo)",
+   "local_path": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/purdue_gis_current.json",
+   "provider": "Purdue University GIS",
+   "shows": [
+    "1939 L footprint: SW facade 67.3 m, SE facade 56.95 m, wing depths 16.5/16.74 m"
+   ],
+   "retrieved": "first pass (in repo)"
+  },
+  {
+   "id": "GIS12",
+   "url": "Purdue campus GIS current building feature 12 (snapshot in repo)",
+   "local_path": "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/purdue_gis_current.json",
+   "provider": "Purdue University GIS",
+   "shows": [
+    "current outline incl. 2002-04 addition, NE arc, N tip, NW light well; 0.23 m central projection on SW facade 27.0-40.2 m from S corner"
+   ],
+   "retrieved": "first pass (in repo)"
+  },
+  {
+   "id": "OSM",
+   "url": "https://www.openstreetmap.org/way/117146497",
+   "provider": "OpenStreetMap contributors (ODbL)",
+   "shows": [
+    "outline corroboration"
+   ],
+   "retrieved": "first pass"
+  },
+  {
+   "id": "LIDAR",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/IN_Statewide_Opt2_B2_2017/LAZ/",
+   "tiles": [
+    "USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_29951885_12.laz",
+    "in2018_30001885_12.copc.laz"
+   ],
+   "provider": "USGS 3DEP / Indiana Statewide LiDAR 2017 (public domain)",
+   "crs": "EPSG:2966 (US ft), NAVD88",
+   "shows": [
+    "roof heights: L eave 15.9 m, ridge 18.6 m, ~24 deg; SE wing deck 18.3 / inner flat 17.75; addition 17.5 / 22-23 / mech 26.5; NE arc strip 3-5 m; N tip 5-7 m"
+   ],
+   "local_path": "cache only (raw); derived D08",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "CAMPUSDB",
+   "url": "https://collections.lib.purdue.edu/campus/buildings/253",
+   "provider": "Purdue University Libraries, Campus Facilities and Buildings Historic Database",
+   "shows": [
+    "1939 architect Scholer Corp., contractors Kettelhut / George A. Fuller, 80,596 sq ft",
+    "2002-04 addition: Schmidt Associates, F.A. Wilhelm, $19.5M, 177,971 sq ft, brick",
+    "2004-06 MEP renovation",
+    "room list levels B,G,1,2,3 incl. G140 200-seat auditorium, Henson Atrium (clock, bubble cap column), G118/G124 classrooms, G111/G014 labs, 1060 main office, B142 lounge"
+   ],
+   "local_path": "cache research/purdue_campus_db_253.json (parsed)",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "ESRI",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer (via audit/second_pass_rossen_next30/tools/tiles.py)",
+   "provider": "Esri World Imagery",
+   "shows": [
+    "roof colours and plan shapes; site paths"
+   ],
+   "local_path": "derived D06, D07",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "DOSSIER0",
+   "url": "repo",
+   "local_path": "research/second_pass/buildings/forney_hall_of_chemical_engineering/README.md",
+   "provider": "earlier repo dossier (read-only)",
+   "shows": [
+    "history, F01/F02 analysis, gap register"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T01",
+   "url": "http://purduewiep.blogspot.com/2023/11/my-majors-home.html",
+   "provider": "Purdue WIEP student blog",
+   "shows": [
+    "interior colour description only (no measurements)"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T02",
+   "url": "https://engineering.purdue.edu/Engr/AboutUs/Facilities",
+   "provider": "Purdue College of Engineering, Facilities page",
+   "shows": [
+    "facility description text for Forney Hall; 44,687 assignable sq ft"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T03",
+   "url": "https://www.purdue.edu/uns/x/2007a/070412VarmaChe.html",
+   "provider": "Purdue University News Service (2007)",
+   "shows": [
+    "Robert T. Henson Atrium with multi-level balconies; 200-seat auditorium"
+   ],
+   "retrieved": "2026-12-07"
+  }
+ ]
+}

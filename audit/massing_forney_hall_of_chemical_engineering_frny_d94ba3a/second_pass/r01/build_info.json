@@ -1,0 +1,11 @@
+{
+ "revision": "r01",
+ "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+ "size_bytes": 1649113,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_forney_hall_of_chemical_engineering_frny_d94ba3a\\assets\\r01_d801bd3b3941.blend",
+ "base_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+ "builder": "modular/buildings/second_pass/build_massing_forney_hall_of_chemical_engineering_frny_d94ba3a_second_pass.py",
+ "built_at": "2026-12-07T10:25:29+00:00",
+ "fresh_open_check_exit": 0
+}
