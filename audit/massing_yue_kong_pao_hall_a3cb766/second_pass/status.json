@@ -12,7 +12,7 @@
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "r01 (builder committed, build queued; asset not yet replaced)",
+  "current_revision": "r01 (internal iteration build; builder frozen at d04a5360, build + iteration renders queued after the 22:10Z restart; repo asset not yet replaced; r02 will be the first official revision)",
   "current_asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
   "reviews": [],
   "best_score": null,
@@ -23,5 +23,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T14:20:00-05:00"
+  "updated_at": "2026-12-07T18:26:00-05:00"
 }
