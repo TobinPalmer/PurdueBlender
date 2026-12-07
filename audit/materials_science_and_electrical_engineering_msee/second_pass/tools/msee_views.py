@@ -196,6 +196,12 @@ VIEWS = {
     'm_DD19': dict(cam=(0, -D - 130, 1.6), tgt=(0, -D, 7.0), lens=50, sun=SW_SUN, exp=-0.4),
     # EARCHIVES_PB1137 (cache only): the fanlight seen from inside, 2F gallery height, looking SW
     'm_PB1137': dict(cam=(0.0, -9.0, 7.9), tgt=(0.0, -D, 6.6), lens=32, sun=SW_SUN, exp=0.4, interior=True),
+    # r02b: WANG2013 photos from Wang Hall (cache refs). Pinhole cameras fitted to hand-read NE-face window centres
+    # (cache r02/work/fit_cam.py; IMG_1763 rms 2.5 px over 35 eq, IMG_1748 rms 0.5 px over 20 eq). Estimates, not survey.
+    'm_WANG_NE': dict(cam=(-49.13, 91.6, 5.87), tgt=(-26.22, 58.87, 7.87), lens=60.5, aspect=0.667, sun=(50, 35), exp=-0.4),
+    'm_WANG_NW': dict(cam=(-55.07, 88.01, 21.92), tgt=(-41.71, 50.52, 17.97), lens=71.0, aspect=0.667, sun=(50, 35), exp=-0.4),
+    # EARCHIVES_PB2751 (2005, before the ring chandeliers): atrium looking SW from the 2F gallery edge (portrait; estimate)
+    'm_PB2751': dict(cam=(0.0, -2.0, 7.9), tgt=(0.0, -D, 3.2), lens=40, aspect=1.5, sun=SW_SUN, exp=0.6, interior=True),
     # orthographic elevations (each face lit square-on)
     'e_SW': dict(cam=(0, -D - 100, 9.6), tgt=(0, -D, 9.6), ortho=82, aspect=0.34, sun=SW_SUN, exp=-0.4),
     'e_NE': dict(cam=(0, D + 100, 9.6), tgt=(0, D, 9.6), ortho=82, aspect=0.34, sun=(50, 35), exp=-0.4),

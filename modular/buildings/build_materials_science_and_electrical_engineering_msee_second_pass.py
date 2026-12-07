@@ -366,6 +366,10 @@ def build_materials():
     mat_simple('stone_beige', (210, 196, 168), 0.6)                            # r02: Brown atrium band (ECE2019_BROWN)
     mat_simple('paint_charcoal', (58, 58, 60), 0.75)
     mat_simple('paint_maroon', (132, 36, 64), 0.7)                             # r02: raspberry band (ECE2019_RICE)
+    mat_simple('ph_crimson', (118, 30, 36), 0.5, 0.15)                         # r02b: penthouse ribbed siding (RA1)
+    mat_simple('ph_coping', (150, 34, 34), 0.45, 0.2)                          # r02b: red penthouse coping caps (RA1)
+    mat_simple('stack_white', (226, 228, 228), 0.35, 0.3)                      # r02b: white / silver exhaust stacks (RA1)
+    mat_emit('ring_light', (255, 252, 246), 4.0)                               # r02b: atrium ring chandeliers (RA3)
     mat_simple('poster_a', (196, 168, 120), 0.5, nscale=6.0, nvar=0.35)
     mat_simple('poster_b', (92, 128, 168), 0.5, nscale=6.0, nvar=0.35)
     mat_simple('poster_c', (210, 206, 196), 0.5, nscale=9.0, nvar=0.30)
@@ -663,15 +667,21 @@ TALL = (4.48, 9.01); DOOR_H = 3.74
 ARCH_R, ARCH_ZC, ARCH_SPR = 3.67, 4.55, 4.48
 ENT_IN, ENT_OUT = 4.42, 6.74          # door / tall-window jambs |X''|
 PORTAL_Z = (6.31, 9.10)
-END_POS = [0.0, 3.71, -3.71, 7.42, -7.42, 11.13, -11.13]
+END8 = [(4.5 - j) * BAY for j in range(1, 9)]   # r02b (RA2): end walls carry an 8-bay grid Y'_j = (4.5 - j) * BAY
 GF_PAIRS = [11.13, 18.55, 25.97]
-# r02 NE entrance portal (pb315 1987 design elevation, scaled ~16.3 px/m; LiDAR class-1 returns 6.7 m above
-# grade 0.6-1.0 m beyond the wall confirm the raised centre).  Depths and mullion spacing are estimates.
-PORT_C, PORT_CH = 3.05, 5.05                   # centre opening half-width, head
-PORT_WI, PORT_WO, PORT_WH = 4.75, 6.95, 4.05   # wing openings |s| and head
-PORT_HC, PORT_HO = 4.45, 7.90                  # raised centre / whole portal half-widths
-PORT_TC, PORT_TW = 6.46, 5.18                  # top of centre / wing masonry (copings 0.12 above)
+# r02b NE entrance portal, RA1 (research lead, commit 0fd6271a: WANG2013_NE_FRONTAL IMG_1762/1763, WANG2014_NE_WINDOW
+# IMG_2747, BEP 1F plan E1): brick centre pavilion X'' +-4.50 projecting 1.05-1.10, stone coping z 6.10-6.42; 1.35 m
+# brick piers frame a 4-bay fixed, slightly convex dark-bronze glazed wall X'' +-3.15, z 0.20-4.47 (3 mullions,
+# transom z 3.24, no doors); brick wings to +-7.60 projecting ~0.60, stone coping z 4.47-4.80 (level with the glass
+# head); recessed double doors + transoms at +-4.50..+-6.55 (leaf head ~2.20, transom head ~3.40).
+PORT_C, PORT_CH = 3.15, 4.47                   # glazed opening half-width, glass head
+PORT_WI, PORT_WO, PORT_WH = 4.50, 6.55, 3.40   # wing door openings |s| and transom head
+PORT_HC, PORT_HO = 4.50, 7.60                  # centre pavilion / whole portal half-widths
+PORT_TC, PORT_TW = 6.10, 4.47                  # coping bottoms: centre / wings
+PORT_KC, PORT_KW = 0.32, 0.33                  # coping thickness: centre / wings
 PORT_DC, PORT_DW = 1.10, 0.60                  # projection of centre / wings
+PORT_ZG, PORT_TR, PORT_LH = 0.20, 3.24, 2.20   # glass sill, transom centre, door-leaf head (end doors: assumed)
+ALC_W, ALC_H, ALC_D = 2.10, 3.05, 1.20         # r02b end-wall entrance alcove half-width / head / depth (estimates)
 
 
 def op(s0, s1, z0, z1, typ, **kw):
@@ -709,25 +719,28 @@ def schedule(f):
             ops.append(op(-ARCH_R, ARCH_R, ARCH_SPR, ARCH_ZC + ARCH_R, 'fan', kind='arch', zc=ARCH_ZC, r=ARCH_R))
         else:
             # r02: projecting entrance portal (pb315 + LiDAR); GIS entrance MSEE2 (X''=-5.565) is a wing door
-            ops.append(op(-PORT_C, PORT_C, 0.0, PORT_CH, 'ne_main', rev='stone'))
+            ops.append(op(-PORT_C, PORT_C, 0.0, PORT_CH, 'ne_main'))         # r02b: brick reveals (RA1 brick piers)
             for sg in (-1, 1):
                 a, b = sorted((sg * PORT_WI, sg * PORT_WO))
-                ops.append(op(a, b, 0.0, PORT_WH, 'ne_wing', rev='stone'))
+                ops.append(op(a, b, 0.0, PORT_WH, 'ne_wing'))
     else:
         sgn = 1.0 if f == 'SE' else -1.0     # SE: s = Y', NW: s = -Y'
-        portal = (8.4, 11.6) if f == 'SE' else (5.62, 9.22)      # in Y'
+        # r02b (RA2: WANG2013 + E1-E6 end-wall photos): 8 bays.  2F skybridge portal SE (EE) Y' 8.4..11.6 over bay 2,
+        # NW (Physics) Y' 4.2..7.6 over bay 3, with a recessed door under it (GIS MSEE6 / MSEE5); recessed central
+        # entrance alcove over bays 4-5 (GIS MSEE4 / MSEE1); single 1F windows in the other bays.
+        portal, pj = ((8.4, 11.6), 2) if f == 'SE' else ((4.2, 7.6), 3)      # in Y'
         ps0, ps1 = sorted((sgn * portal[0], sgn * portal[1]))
-        for y in END_POS:
+        for j, y in enumerate(END8, 1):
             s = sgn * y
             ops.append(op(s - W3 / 2, s + W3 / 2, *Z3, 'win3'))
             if not (y + W2 / 2 + 0.22 > portal[0] - 0.25 and y - W2 / 2 - 0.22 < portal[1] + 0.25):   # ears clear the surround
                 ops.append(op(s - W2 / 2, s + W2 / 2, *Z2, 'win2'))
+            if j == pj:
+                ops.append(op(s - 0.9, s + 0.9, 0.0, 2.95, 'door_end', setback=0.30))
+            elif j not in (4, 5):
+                ops.append(op(s - 1.1, s + 1.1, *ZG, 'gf1'))
         ops.append(op(ps0, ps1, PORTAL_Z[0], PORTAL_Z[1], 'portal', setback=0.30, rev='stone'))
-        ops.append(op(-1.15, 1.15, 0.0, 2.95, 'door_end'))
-        for y in (5.565, -5.565):
-            ops.append(op(y - 2.2, y + 2.2, *ZG, 'gf2'))
-        for y in (11.13, -11.13):
-            ops.append(op(y - 1.1, y + 1.1, *ZG, 'gf1'))
+        ops.append(op(-ALC_W, ALC_W, 0.0, ALC_H, 'alcove', setback=T))
     return ops
 
 
@@ -790,29 +803,34 @@ def fanlight(mf, mg, f, sc, zspr, zc, r, sb=SET, n=32):
     fbox(mf, f, sc - 0.12, sc + 0.12, d0, d1 + 0.01, zc, zc + 0.16, fm)
 
 
-def ne_bow(mf, mg, f, s0, s1, z0, z1, n=8, bow=0.25):
-    """r02 (BEP 1F plan E1): fixed glazed wall across the NE portal front, slightly convex in plan.  Scaled from
-    the plan (estimate): ends ~0.8 m, centre ~1.05 m beyond the wall face.  Bronze base / transom / head rails and
-    a mullion at every facet joint."""
+def ne_bow(mf, mg, f, s0, s1, z0, z1, n=4, bow=0.25):
+    """r02b (RA1: WANG2013_NE_FRONTAL + BEP 1F plan E1): fixed, slightly convex dark-bronze glazed wall across the
+    NE portal front - 4 bays (3 mullions), transom at z 3.24, glass z 0.20-4.47 on a stone kerb.  Plan depth scaled
+    from E1 (estimate): ends ~0.8 m, centre ~1.05 m beyond the wall face."""
     dc = PORT_DC - 0.30
     c, h = (s0 + s1) / 2, (s1 - s0) / 2
     ss = [s0 + (s1 - s0) * i / n for i in range(n + 1)]
     dd = [dc + bow * (1 - ((s - c) / h) ** 2) for s in ss]
     nf = FN(f)
     ni = (-nf[0], -nf[1], 0.0)
+    zg = z0 + PORT_ZG
+    rails = ((z0, zg, 0.09, 'stone'), (zg, zg + 0.12, 0.035, 'bronze'), (PORT_TR - 0.05, PORT_TR + 0.05, 0.035, 'bronze'),
+             (z1 - 0.10, z1, 0.035, 'bronze'))
     for i in range(n):
         sa, sb, da, db = ss[i], ss[i + 1], dd[i], dd[i + 1]
-        mg.face([FP(f, sa, da, z0), FP(f, sb, db, z0), FP(f, sb, db, z1), FP(f, sa, da, z1)], 'glass_door', nrm=nf)
-        for za, zb in ((z0, z0 + 0.12), (2.60, 2.70), (z1 - 0.10, z1)):
-            for e, nn in ((0.035, nf), (-0.035, ni)):
+        mg.face([FP(f, sa, da, zg), FP(f, sb, db, zg), FP(f, sb, db, z1), FP(f, sa, da, z1)], 'glass_door', nrm=nf)
+        for za, zb, e0, mm in rails:
+            for e, nn in ((e0, nf), (-e0, ni)):
                 mf.face([FP(f, sa, da + e, za), FP(f, sb, db + e, za), FP(f, sb, db + e, zb), FP(f, sa, da + e, zb)],
-                        'bronze', nrm=nn)
+                        mm, nrm=nn)
             for zz, nz in ((za, -1.0), (zb, 1.0)):
-                mf.face([FP(f, sa, da - 0.035, zz), FP(f, sb, db - 0.035, zz), FP(f, sb, db + 0.035, zz),
-                         FP(f, sa, da + 0.035, zz)], 'bronze', nrm=(0.0, 0.0, nz))
+                mf.face([FP(f, sa, da - e0, zz), FP(f, sb, db - e0, zz), FP(f, sb, db + e0, zz),
+                         FP(f, sa, da + e0, zz)], mm, nrm=(0.0, 0.0, nz))
     for s, d in zip(ss, dd):
-        fbox(mf, f, s - 0.05, s + 0.05, d - 0.06, d + 0.06, z0, z1, 'bronze')
-    LOG['ne_bow'] = {'facets': n, 'd_ends': round(dc, 3), 'd_centre': round(dc + bow, 3), 'source': 'BEP 1F plan E1 (scaled)'}
+        fbox(mf, f, s - 0.05, s + 0.05, d - 0.06, d + 0.06, zg, z1, 'bronze')
+    LOG['ne_bow'] = {'facets': n, 'mullions': n - 1, 'd_ends': round(dc, 3), 'd_centre': round(dc + bow, 3),
+                     'glass_z': [round(zg, 3), round(z1, 3)], 'transom_z': PORT_TR,
+                     'source': 'RA1 WANG2013_NE_FRONTAL (bays, heights) + BEP 1F plan E1 (plan depth scaled, estimate)'}
 
 
 def build_unit(mf, mg, f, o):
@@ -835,8 +853,11 @@ def build_unit(mf, mg, f, o):
         unit(mf, mg, f, s0, s1, z0, z1, trans=((2.58, 2.67),), fw=0.08, gmat='glass_door')
     elif t == 'fan':
         fanlight(mf, mg, f, (s0 + s1) / 2, z0, o['zc'], o['r'])
-    elif t in ('door_end', 'ne_wing'):     # ne_wing: portal wing doors, glazed transom to the wing lintel
-        door_pair(mf, mg, f, s0, s1, z0, 2.58, z1)
+    elif t in ('door_end', 'ne_wing'):     # r02b: leaf head 2.20 (RA1 NE wings; end doors assumed the same) + transom
+        door_pair(mf, mg, f, s0, s1, z0, PORT_LH, z1, sb=o.get('setback', SET) + 0.06)
+    elif t == 'alcove':                   # r02b (RA2): double doors + transom at the back of the end-wall alcove
+        c = (s0 + s1) / 2
+        door_pair(mf, mg, f, c - 1.15, c + 1.15, z0, PORT_LH, z1 - 0.10, sb=ALC_D + 0.095)
     elif t == 'ne_main':
         # r02 (BEP 1F plan E1): fixed, slightly convex glazed wall at the portal front with no doors; the entrances
         # are the corner vestibules behind the wing doors.  Supersedes the r01 pb315 reading of centre doors.
@@ -909,11 +930,22 @@ def facade_trim(mt, f, ops, half):
     for o in ops:
         if o['type'] in ('gf1', 'gf2'):
             fbox(mt, f, o['s0'] - 0.08, o['s1'] + 0.08, -0.02, 0.06, 0.70, 0.85, 'stone')
-        if o['type'] in ('gf1', 'gf2', 'door_end'):
+        if o['type'] in ('gf1', 'gf2', 'door_end', 'alcove'):
             a, b = o['s0'] - 0.45, o['s1'] + 0.45
             fbox(mt, f, a, b, -0.02, 0.04, LINTEL[0], LINTEL[1], 'stone')
             fbox(mt, f, a, a + 0.35, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
             fbox(mt, f, b - 0.35, b, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
+        if o['type'] == 'alcove':          # r02b: recessed end-wall entrance alcove (RA2); depth ALC_D is an estimate
+            a, b, zt = o['s0'], o['s1'], o['z1']
+            c, dB = (a + b) / 2, -ALC_D - 0.20
+            fbox(mt, f, a - 0.20, a, dB, -T, 0.0, zt + 0.20, 'brick')                # side walls
+            fbox(mt, f, b, b + 0.20, dB, -T, 0.0, zt + 0.20, 'brick')
+            fbox(mt, f, a, c - 1.15, dB, -ALC_D, 0.0, zt, 'brick')                  # back wall beside the doors
+            fbox(mt, f, c + 1.15, b, dB, -ALC_D, 0.0, zt, 'brick')
+            fbox(mt, f, c - 1.15, c + 1.15, dB, -ALC_D, zt - 0.10, zt, 'brick')     # over the transom
+            fbox(mt, f, a, b, dB, -T, zt, zt + 0.20, 'stone')                       # soffit
+            fbox(mt, f, a, b, -ALC_D, 0.0, 0.0, 0.006, 'terrazzo')                   # alcove floor
+            LOG['alcove'] = {'half_width': ALC_W, 'head': ALC_H, 'depth': ALC_D, 'source': 'RA2 (span); depth estimate'}
     # base course (plinth), interrupted at openings that reach the ground
     doors = sorted((o['s0'], o['s1']) for o in ops if o['z0'] <= 0.001)
     if f == 'NE':                       # r02: the projecting portal replaces the plinth across its width
@@ -948,21 +980,21 @@ def facade_trim(mt, f, ops, half):
 
 
 def ne_portal(mt):
-    """r02: projecting NE entrance portal (pb315 1987 elevation: raised centre bay ~6.5 m high flanked by lower
-    wings ~5.3 m; piers drawn light and unhatched -> precast / limestone, an estimate).  The coping of the
-    centre meets the 2F stone band.  Projections are estimates bounded by LiDAR (centre) and the eave (wings)."""
+    """r02b (RA1): projecting NE entrance portal - brick centre pavilion (X'' +-4.50, projection 1.10, stone coping
+    z 6.10-6.42) whose 1.35 m brick piers frame the glazed bow; brick wings to +-7.60 (projection 0.60, stone coping
+    z 4.47-4.80) with recessed double doors.  Projections: RA1 1.05-1.10 / ~0.60."""
     f, d0 = 'NE', -0.02
     for sg in (-1, 1):
         def S(a, b):
             return sorted((sg * a, sg * b))
-        fbox(mt, f, *S(PORT_C, PORT_HC), d0, PORT_DC, 0.0, PORT_TC, 'stone')                  # centre piers
-        fbox(mt, f, *S(PORT_HC, PORT_WI), d0, PORT_DW, 0.0, PORT_TW, 'stone')                 # wing inner jambs
-        fbox(mt, f, *S(PORT_WO, PORT_HO), d0, PORT_DW, 0.0, PORT_TW, 'stone')                 # wing outer piers
-        fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, PORT_WH, PORT_TW, 'stone')             # wing lintels
-        fbox(mt, f, *S(PORT_HC, PORT_HO + 0.08), d0, PORT_DW + 0.06, PORT_TW, PORT_TW + 0.12, 'stone')  # copings
+        fbox(mt, f, *S(PORT_C, PORT_HC), d0, PORT_DC, 0.0, PORT_TC, 'brick')                  # centre piers
+        fbox(mt, f, *S(PORT_HC, PORT_WI), d0, PORT_DW, 0.0, PORT_TW, 'brick')                 # wing inner jambs (none: WI = HC)
+        fbox(mt, f, *S(PORT_WO, PORT_HO), d0, PORT_DW, 0.0, PORT_TW, 'brick')                 # wing outer piers
+        fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, PORT_WH, PORT_TW, 'brick')             # brick over the wing doors
+        fbox(mt, f, *S(PORT_HC, PORT_HO + 0.08), d0, PORT_DW + 0.06, PORT_TW, PORT_TW + PORT_KW, 'stone')  # copings
         fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, 0.0, 0.02, 'concrete')                 # wing thresholds
-    fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, PORT_CH, PORT_TC, 'stone')                      # centre lintel
-    fbox(mt, f, -PORT_HC - 0.10, PORT_HC + 0.10, d0, PORT_DC + 0.08, PORT_TC, PORT_TC + 0.12, 'stone')  # coping
+    fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, PORT_CH, PORT_TC, 'brick')                      # brick over the glazing
+    fbox(mt, f, -PORT_HC - 0.10, PORT_HC + 0.10, d0, PORT_DC + 0.08, PORT_TC, PORT_TC + PORT_KC, 'stone')  # coping
     fbox(mt, f, -PORT_C, PORT_C, -T - 0.02, PORT_DC - 0.30, 0.0, 0.006, 'terrazzo')            # r02: floor inside the bow
     fbox(mt, f, -PORT_C, PORT_C, PORT_DC - 0.30, PORT_DC, 0.0, 0.02, 'concrete')               # threshold
 
@@ -1120,20 +1152,23 @@ def build_roof():
     # membrane deck on insulation over the roof slab
     for c in cells(-RIDGE_X + tw, RIDGE_X - tw, -RIDGE_Y + tw, RIDGE_Y - tw, [stair_hole('SE')]):
         ms.box(c[0], c[1], c[2], c[3], LV['R'], Z_DECK, 'membrane', skip=('-z',))      # opening: SE stair head
-    # penthouses (LiDAR roof_spec.json, tops 19.68; walls estimated metal panel)
+    # penthouses (LiDAR roof_spec.json, tops 19.68).  r02b (RA1, WANG2013 IMG_1747/1762): vertical-ribbed crimson /
+    # maroon painted metal siding with red coping caps (replaces the estimated grey panel + louvre bands)
     for name, (x0, x1, y0, y1) in (('B', (6.0, 15.5, -3.0, 6.5)), ('A', (20.5, 30.5, 0.5, 7.5))):
         ztop = 19.68
-        mp.box(x0, x1, y0, y1, Z_DECK, ztop - 0.12, 'panel_metal', skip=('-z', '+z') if name == 'A' else ('+z',))
-        mp.box(x0 - 0.06, x1 + 0.06, y0 - 0.06, y1 + 0.06, ztop - 0.12, ztop, 'fascia', mats={'+z': 'roof_white'})
-        # louvre band on the SW and NE walls, panel seams
-        for yy, sg in ((y0, -1), (y1, 1)):
-            for k in range(int((x1 - x0) / 1.2)):
-                xa = x0 + 0.3 + k * 1.2
-                if xa + 0.9 > x1 - 0.2:
-                    break
-                mp.box(xa, xa + 0.9, yy + sg * 0.0, yy + sg * 0.03, 17.2, 18.6, 'spandrel')
+        zr = ztop - 0.12
+        mp.box(x0, x1, y0, y1, Z_DECK, zr, 'ph_crimson', skip=('-z', '+z') if name == 'A' else ('+z',))
+        mp.box(x0 - 0.06, x1 + 0.06, y0 - 0.06, y1 + 0.06, zr, ztop, 'ph_coping', mats={'+z': 'roof_white'})
+        for yy, sg in ((y0, -1), (y1, 1)):              # ribs at 0.30 m (spacing an estimate)
+            for k in range(1, int((x1 - x0) / 0.30)):
+                xa = x0 + k * 0.30
+                mp.box(xa - 0.025, xa + 0.025, yy, yy + sg * 0.035, Z_DECK, zr, 'ph_crimson', skip=('-z', '+z'))
+        for xx, sg in ((x0, -1), (x1, 1)):
+            for k in range(1, int((y1 - y0) / 0.30)):
+                ya = y0 + k * 0.30
+                mp.box(xx, xx + sg * 0.035, ya - 0.025, ya + 0.025, Z_DECK, zr, 'ph_crimson', skip=('-z', '+z'))
         if name == 'A':
-            mp.box(29.0, 30.0, y1, y1 + 0.03, Z_DECK, Z_DECK + 2.2, 'fascia')    # roof access door
+            mp.box(29.0, 30.0, y1, y1 + 0.05, Z_DECK, Z_DECK + 2.2, 'fascia')    # roof access door
     # PH B footprint = LiDAR penthouses_gt_18p2[0] (X'' 6.0..15.5, Y' -3.0..6.5); the dark block NE/NW of it in Esri
     # z20 is its cast shadow (deck-level LiDAR returns there), not roof structure.
     # r02: PH3 (LiDAR u 21.5..23, v 4..6, top 18.6) reads in Esri z20 as a round domed tank on a curb (was a box)
@@ -1142,7 +1177,7 @@ def build_roof():
         mp.cyl(-22.6, 5.15, r, za, zb, 'mech_grey', seg=20)
     # r02: LiDAR item u 23..25 (p50 16.64, max 18.13) = fan unit + exhaust stack (was a solid 2.7 m block)
     mp.box(-25.0, -23.2, -1.3, 0.8, Z_DECK, 16.64, 'mech_grey')
-    mp.cyl(-23.7, -0.25, 0.2, 16.64, 18.13, 'steel', seg=10)
+    mp.cyl(-23.7, -0.25, 0.2, 16.64, 18.13, 'stack_white', seg=10)
     units = [(19.5, 23, 8, 10, 16.5), (28.5, 30, -10, -7.5, 16.6), (28.5, 30.5, 8, 10, 16.6), (-16.5, -14.5, 8, 9.5, 16.4),
              (-22.5, -19.5, -10, -8.5, 16.5), (-7.5, -6.5, -1.5, 0, 16.3), (-17.5, -16, 0, 1, 16.3), (-10, -9, 1.5, 2.5, 16.3),
              # r02: smaller units read from the Esri z20 orthophoto (NE-up crop, +-1 m), below the LiDAR 0.7 m / 3-cell
@@ -1155,7 +1190,7 @@ def build_roof():
     # r02: exhaust stacks: LiDAR maxima (18.12 / 18.13) and thin cast shadows in Esri z20 (heights estimated)
     for sx, sy, zt in ((21.2, 9.0, 18.12), (-20.4, -1.8, 18.1), (-10.6, 8.6, 17.4), (-6.1, 8.6, 17.4),
                        (-11.4, -3.8, 17.4), (-0.65, -3.6, 17.4), (4.8, -4.1, 17.2), (9.9, -4.1, 17.2)):
-        mp.cyl(sx, sy, 0.13, Z_DECK, zt, 'steel', seg=10)
+        mp.cyl(sx, sy, 0.13, Z_DECK, zt, 'stack_white', seg=10)
     STATS['roof_units'] = len(units)
     for x0, x1, y0, y1, zt in units:
         mp.box(x0, x1, y0, y1, Z_DECK, zt, 'mech_grey')
@@ -1181,7 +1216,7 @@ SB_BOX = (-14.2, 22.26, -10.0, 10.0)        # r02: west end moved from -22.26 so
 LECT_Y = -11.975                            # r02: partition between the lecture hall (B012) and its support room
 LECT_HOLE = (-29.68 + TH / 2, -14.84 - TH / 2, LECT_Y + TH / 2, -CW - TH / 2)   # B slab opening under the tiered hall
 SB_STAIR = (8.0, 17.5, 8.35, 9.70)          # straight service stair B -> SB, top at X''=8.0
-LOBBY_CEIL = 5.30                           # r02: NE entrance lobby ceiling, above the 5.05 m portal glazing (estimate)
+LOBBY_CEIL = 5.30                           # r02: NE entrance lobby ceiling, above the 4.47 m portal glass head (RA1)
 CAFE_SF = (8.67, 13.45)                     # r02: cafe storefront on the SW corridor wall (X'' range, estimate)
 CAFE_Y = -5.6                               # r02: partition between the cafe and the conference room behind it
 CAFE_XS = 8.4                               # r02: cafe glass front facing the atrium alcove (X'')
@@ -1769,6 +1804,10 @@ def build_level(lv):
             a, b = CAFE_SF
             corr[sd].append((a, b, z0 + 0.05, z0 + 3.0))
             storefront(mx, md, sd * CW, a, b, z0)
+    if lv == '1F':                         # r02b: corridor walls stop at the back of the end-wall entrance alcoves
+        for sd in (-1, 1):
+            for a, b in ((-IN_X, -L + ALC_D + 0.20), (L - ALC_D - 0.20, IN_X)):
+                corr[sd].append((a, b, z0 - 1.0, z1 + 1.0))
     for sd in (-1, 1):
         ops = list(corr[sd]) + [(a, b, z0 - 1.0, z1 + 1.0) for a, b in open_corr[sd]]
         iwall(mw, lv, 'x', sd * CW, -IN_X, IN_X, z0, z1, ops)
@@ -2086,6 +2125,26 @@ def arc_wall(mb, cx, cy, r0, r1, z0, z1, mat, a0=0.0, a1=math.pi, n=16):
                      (cx + r * ca, cy + r * sa, z1)], mat, nrm=(sgn * rn[0], sgn * rn[1], 0.0))
 
 
+def ring_band(mb, c, R, h, tk, phi, tilt, mi, mo, mr, n=48):
+    """r02b: luminous flat ring band (atrium chandelier, RA3 ECE_HISTORY_309).  The band axis is the vertical tilted
+    by `tilt` about the horizontal direction at angle `phi`; returns three cable attachment points on the top rim."""
+    st, ct, cp, sp = math.sin(tilt), math.cos(tilt), math.cos(phi), math.sin(phi)
+    a, u, v = (sp * st, -cp * st, ct), (cp, sp, 0.0), (-ct * sp, ct * cp, st)
+
+    def pt(r, th, s):
+        d = [math.cos(th) * u[k] + math.sin(th) * v[k] for k in range(3)]
+        return tuple(c[k] + r * d[k] + s * a[k] for k in range(3))
+    ro, ri, hh = R + tk / 2, R - tk / 2, h / 2
+    for i in range(n):
+        t0, t1, tm = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n, 2 * math.pi * (i + 0.5) / n
+        dm = tuple(math.cos(tm) * u[k] + math.sin(tm) * v[k] for k in range(3))
+        mb.face([pt(ro, t0, -hh), pt(ro, t1, -hh), pt(ro, t1, hh), pt(ro, t0, hh)], mo, nrm=dm)
+        mb.face([pt(ri, t0, -hh), pt(ri, t1, -hh), pt(ri, t1, hh), pt(ri, t0, hh)], mi, nrm=tuple(-x for x in dm))
+        mb.face([pt(ri, t0, hh), pt(ro, t0, hh), pt(ro, t1, hh), pt(ri, t1, hh)], mr, nrm=a)
+        mb.face([pt(ri, t0, -hh), pt(ro, t0, -hh), pt(ro, t1, -hh), pt(ri, t1, -hh)], mr, nrm=tuple(-x for x in a))
+    return [pt(ro, math.pi / 2 + 2 * math.pi * k / 3, hh) for k in range(3)]
+
+
 def build_atrium():
     ma = MB('atrium', 'interior')
     z0, zt = LV['1F'], LV['3F'] - SLAB
@@ -2148,6 +2207,15 @@ def build_atrium():
         inst('lounge', xx, yy, z0, yaw_face(fx, 0))
     for xx in (-3.4, 3.4):
         inst('cafe_table', xx, -9.2, z0, 0.0)
+    # r02b: three interlocking luminous ring-band chandeliers hung on cables in front of the SW arch window (RA3:
+    # ECE_HISTORY_309 collage).  Position, diameters (3.4-4.4 m), band height and tilts are estimates from one photo.
+    rings = ((0.0, -12.6, 7.30, 2.20, 0.0, 0.26), (0.55, -12.2, 7.05, 1.90, 2.1, 0.40), (-0.50, -12.9, 7.55, 1.70, 4.2, 0.33))
+    for (rx, ry, rz, rr, ph, tl) in rings:
+        for (px, py, pz) in ring_band(ma, (rx, ry, rz), rr, 0.40, 0.04, ph, tl, 'ring_light', 'ring_light', 'paint_white'):
+            ma.cyl(px, py, 0.006, pz, zt - 0.01, 'steel', seg=6, caps=False)
+    LOG['chandelier'] = {'rings': [{'centre': [rx, ry, rz], 'radius': rr, 'tilt_deg': round(math.degrees(tl), 1)}
+                                   for (rx, ry, rz, rr, ph, tl) in rings], 'band_h': 0.40,
+                         'source': 'RA3 ECE_HISTORY_309 photo (position, size and tilt are estimates)'}
     ma.build()
     # r02: larger, deeper raised metal letters (ECE2019_BROWN photo); centre moved to Y' -10.0 to clear the SW vestibule
     lettering('Max W. Brown Atrium', 0.55, 7.42 - TH / 2 - 0.33, -10.0, 2.62, (-1.0, 0.0), 'brushed_metal', depth=0.03)

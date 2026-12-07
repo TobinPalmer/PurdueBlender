@@ -116,8 +116,22 @@ TBD (official r01 vs r02 pairs in `r02/comparisons/`, inspection views in `r02/v
 
 ### Remaining uncertainties
 
-- The NE face and both end walls still have no ground-level photos. The r01 review failed the reference_coverage gate on this; request RQ1 to the research lead is open.
+- The NE face and both end walls are now covered by the research lead's RA1/RA2 photo sets (WANG2013 elevated views from Wang Hall, BEP_PHYS_EAST, the NW/SE end sheet), which answer the r01 reference_coverage failure. Still estimates there: bow depth, alcove depth, bridge-door heads.
 - Cafe and Brown wall position: E1 shows an egress stair (DN/UP) at X'' +7.4..+9, Y' -2.7..+1.3 and possible restrooms near the SW face. The model has neither; the cafe stays an estimate.
 - Not modelled: E1's NW lobby door pair (Y' 5.9-8.0), its column at X'' +7.7, Y' +5.4, and the thin outer arc (r about 2.04 m) around the stair end.
 - The SW centre door between the arch side doors is kept from M01.
 - Still unresolved: whether GIS entries MSEE5/MSEE6 are bridge connections or 1F doors, and whether the NE grade is about 0.7 m lower than the SW terrace.
+
+### Additions after research answers RA1-RA3 (research commit 0fd6271a; installed 22:30Z)
+
+"RA" items are the research lead's photo readings (pixel rulers on the cited photos); "estimate" marks my own readings.
+
+- NE portal (RA1: WANG2013 IMG_1762/1763, BEP_PHYS_EAST): all masonry is brick (centre piers, wing jambs, outer piers, the walls over the doors and the glazing); stone only in the copings, wings 4.47-4.80 m and centre 6.10-6.42 m. Centre bow 4.50 m wide (6.55 m over the piers), glass head 4.47 m, 4 facets (3 mullions) on a 0.20 m stone kerb, bronze transom 3.19-3.29 m. Wing door pairs: 2.20 m leaves under a 3.40 m head. Bow depth 0.80 m at the ends and 1.05 m at the centre is an estimate. NE reveals are brick (no stone reveal).
+- NE 1F wings (RA1): singles at bays 1, 6, 13, 18 and pairs at 2/3, 4/5, 14/15, 16/17; bays 7 and 12 are blank piers.
+- End walls (RA2, sheet_NW_and_SE_ends_bridges_2013_2026): an 8-bay grid (3.71 m) with 3F windows in all 8 bays and 2F windows in every bay except the bridge bay. Bridge portals are unchanged (NW Y' 4.2-7.6, SE 8.4-11.6). Under each bridge there is a 1F glazed door pair (NW bay 3, SE bay 2; 2.95 m head and 0.30 m setback are estimates). Each end has a recessed central entrance alcove 2.10 m wide and 3.05 m high (the 1.20 m depth is an estimate), with brick side and back walls, a stone soffit, a terrazzo floor and a glazed door pair. Its "wide trapezoidal eared lintel" (RA2) is simplified to the standard eared lintel band. The other bays get 1F single windows.
+- The 1F corridors now end at the alcove back walls (X'' +-36.10).
+- Penthouses (RA1): crimson ribbed metal siding (ribs 0.05 x 0.035 m at 0.30 m) with red copings and white tops, replacing the louvre bands; the exhaust stacks are white/silver.
+- Atrium (RA3, ECE_HISTORY_309): three interlocking luminous ring-band chandeliers (radii 1.7-2.2 m, 0.40 m bands, tilts 15-23 deg) on steel cables in front of the SW arch window, z 6.1-8.3 m. Position, size and tilt are estimates from one photo. PB2751 (2005) predates them.
+- New matched views: m_WANG_NE (IMG_1763) and m_WANG_NW (IMG_1748), with cameras fitted to hand-read window centres (cache `r02/work/fit_cam.py`; rms 2.5 px over 35 equations and 0.5 px over 20; both fits put the camera at about X'' -49..-55, Y' 88-92, consistent with one building at heights 5.9 m and 21.9 m), and m_PB2751 (viewpoint estimate).
+- Pre-build check: a mock run of the builder outside Blender (cache `r02/work/mock_build.py`: bpy/bmesh mocked, geometry recorded) completes every build step with no undefined materials and z_min -0.02. This is not proof that the Blender build works; the build log and fresh-open check are.
+- Deferred to r03 (RESEARCH REQUEST 6): the 1F layout SE of the atrium. RA3 shows an enclosed E1 UP/DN stair at X'' 7.4-9, Y' -4.8..+1.5 with the "Max W. Brown Atrium" letters on its NW face, Starbucks on the NE side facing an open NE passage, and a column at (7.7, 5.4). The model keeps the cafe alcove and the lettering on the SE feature wall at Y' -10.0.

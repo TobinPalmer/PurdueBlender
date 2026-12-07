@@ -5,6 +5,17 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-07 ~22:35Z, r02 re-queued after the 22:10Z server restart)
+
+- The 19:51Z cancel and the 22:10Z restart stopped chain1/chain4 before they got a slot; nothing of r02 was built or rendered. The coordinator committed my WIP (0bfbb252). No per-building branch any more: the coordinator pushes committed work to master (brief 3).
+- Research answers RA1-RA3 (research commit 0fd6271a) are applied in the builder installed at 22:30Z (change_log "Additions after research answers RA1-RA3"): brick NE portal with stone copings and a 4-facet bow; NE 1F wing pattern; 8-bay end walls with bridge door pairs and central alcoves; corridors end at the alcoves; crimson ribbed penthouses with white stacks; three atrium ring chandeliers. Work copy and mock harness: `cache/<id>/r02/work/` (`builder_r02b.py`, `mock_build.py`, `mock_r02c.json`; `fit_cam.py` for the WANG cameras).
+- Queued (main lane, 2 tickets, no guard jobs; brief 4):
+  1. task-2493 `cache/<id>/r02/chain1.py`: build (via `tools/msee_ensure_build.py`, lock `cache/<id>/build.lock`) + 21 inspection views (ONLY_A, 1000 px, 16/24 samples) to `r02/views/`, then cache copy, fresh-open (express) and `cache/<id>/r02/contact_A.jpg`. Log `cache/<id>/r02/chain1.log`.
+  2. task-2499 `cache/<id>/r02/chain4.py`: ensure build (reuses chain1's valid build) -> stock `sp_render.py` official set to `r02/` (1100 px, 24 samples) -> all remaining views (skips views already rendered for this SHA). Log `cache/<id>/r02/chain4.log`.
+- If chain1's views show a defect: kill chain4 if it has not started, fix the builder (any builder edit forces a rebuild), re-queue.
+- Deferred to r03: 1F layout SE of the atrium (E1 stair block with the Brown lettering, Starbucks on the NE side, NE passage, column at 7.7/5.4); Rice studio details (radial black beams with LED strips, white cone pendants).
+- Finish note (brief 11 step 4, accepted only): `finished_buildings/<id>/` gallery copied byte-for-byte from the final SHA's review renders; interior images must be PNG renders of that SHA.
+
 ## State (2026-12-07 ~18:15Z, r02 build running)
 
 - Resumed 15:41Z after the laptop restart. Since 17:16Z brief 1.8 applies (think-like-claude proof rules; `final_report.md` in skill section 10 format before the final commit). Since 17:37Z brief 1.7 **Split research mode**: research lead `f09f9720-cbd0-4b52-9ea3-d41359eaf0cb` (Gemini Pro) owns `research/second_pass/buildings/<id>/`, `second_pass/sources/` and `second_pass/reference_index.json`. I do not edit those, do no primary web research, and commit with `git_sync --paths` only. Handover sent (E1-E6, RQ1-4); lead replied RESEARCH READY dd18738a (8 gaps; top gap = NE facade/portal photo coverage). No RESEARCH ANSWER yet.
