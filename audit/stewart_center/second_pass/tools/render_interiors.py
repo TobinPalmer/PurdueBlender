@@ -40,7 +40,7 @@ VIEWS = {
     'sec_hsse_x-27': ('secx', (-27.5, -10.0, 7.0), None, 100.0, (1800, 800), 0.6),
     'int_loeb_house': ('persp', (-63.5, 22.0, 3.0), (-38.0, 22.0, 4.8), 16.0, (1600, 900), 1.6),
     'int_loeb_stage': ('persp', (-35.5, 22.0, 2.9), (-64.0, 22.0, 6.0), 15.0, (1600, 900), 1.6),
-    'int_loeb_lobby': ('persp', (-72.6, 9.5, 1.9), (-67.0, 30.0, 3.5), 16.0, (1600, 900), 1.4),
+    'int_loeb_lobby': ('persp', (-72.9, 11.6, 1.75), (-67.2, 30.0, 3.6), 16.0, (1600, 900), 1.4),
     'int_fowler': ('persp', (-44.4, -40.5, 2.4), (-66.0, -40.5, 3.6), 16.0, (1600, 900), 1.6),
     'int_foyer': ('persp', (-69.0, -31.0, 1.8), (-57.5, -17.0, 5.0), 16.0, (1600, 900), 1.2),
     'int_hsse': ('persp', (-50.0, -25.0, 2.8), (-27.4, -10.5, 2.0), 16.0, (1600, 900), 1.4),
@@ -68,6 +68,16 @@ scn.cycles.use_denoising = True
 scn.cycles.max_bounces = 8
 scn.render.film_transparent = False
 scn.render.image_settings.file_format = 'PNG'
+for _vt in ('AgX', 'Filmic', 'Standard'):          # highlight roll-off for emissive fittings
+    try:
+        scn.view_settings.view_transform = _vt
+        break
+    except TypeError:
+        continue
+try:
+    scn.view_settings.look = 'None'
+except TypeError:
+    pass
 
 world = bpy.data.worlds.new('PreviewSky')
 world.use_nodes = True
@@ -94,6 +104,16 @@ cam_d = bpy.data.cameras.new('PreviewCam')
 cam = bpy.data.objects.new('PreviewCam', cam_d)
 scn.collection.objects.link(cam)
 scn.camera = cam
+# fill light on the cut plane (plan: just below the cut, facing down; section: on the plane, facing in);
+# never visible to the camera; geometry above / behind the cut does not shadow it
+fill_d = bpy.data.lights.new('PreviewCutFill', 'AREA')
+fill_d.shape = 'RECTANGLE'
+fill = bpy.data.objects.new('PreviewCutFill', fill_d)
+scn.collection.objects.link(fill)
+try:
+    fill.visible_camera = False
+except AttributeError:
+    pass
 
 BB = {}
 OBJS = list(col.all_objects)          # fixed list: toggling hide_render invalidates the all_objects cache
@@ -122,7 +142,18 @@ for name, (kind, loc, tgt, lens, res, expo) in VIEWS.items():
                    (kind == 'secx' and hi[0] < loc[0])
             ob.hide_render = hide
     ground.hide_render = kind != 'persp' or name.startswith('int_')
-    sun.hide_render = False
+    sun.hide_render = kind == 'plan'
+    fill.hide_render = kind == 'persp'
+    if kind == 'plan':
+        fill.location = (loc[0], loc[1], loc[2] - 0.05); fill.rotation_euler = (0.0, 0.0, 0.0)
+        fill_d.size, fill_d.size_y = lens * 1.15, lens * 1.15 * res[1] / res[0]
+        fill_d.energy = 2.2 * fill_d.size * fill_d.size_y
+    elif kind in ('secy', 'secx'):
+        off = (0.0, 0.05, 0.0) if kind == 'secy' else (0.05, 0.0, 0.0)
+        fill.location = (loc[0] + off[0], loc[1] + off[1], loc[2])
+        fill.rotation_euler = (math.radians(90), 0.0, 0.0 if kind == 'secy' else math.radians(-90))
+        fill_d.size, fill_d.size_y = lens * 1.15, lens * 1.15 * res[1] / res[0]
+        fill_d.energy = 1.2 * fill_d.size * fill_d.size_y
     bg.inputs['Strength'].default_value = 0.35 if name.startswith('int_') else 1.0
     cam.location = loc
     if kind == 'plan':

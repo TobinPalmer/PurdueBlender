@@ -239,6 +239,7 @@ mat_plain('SteelBlack', (0.05, 0.05, 0.05), rough=0.4, metal=0.8)
 mat_plain('Upholstery', (0.55, 0.30, 0.10), rough=0.9)
 mat_plain('Shelf', (0.45, 0.42, 0.38), rough=0.6, metal=0.2)
 mat_plain('Screen', (0.05, 0.08, 0.12), rough=0.3, emit=(0.30, 0.45, 0.70), emit_str=0.8)
+mat_plain('Downlight', (0.95, 0.95, 0.92), rough=0.5, emit=(1.0, 0.93, 0.80), emit_str=15.0)   # recessed cans
 
 # ----------------------------------------------------------------------------
 # 3. Geometry accumulator: one mesh object per (group, material)
@@ -1363,7 +1364,7 @@ fit('Loeb_Proscenium_Jamb_R', -40.1, -38.82, 30.1, 31.6, 1.1, 8.6)
 fit('Loeb_Proscenium_Header', -40.1, -38.82, 13.6, 31.6, 8.6, 9.7)
 fit('Loeb_Proscenium_Gold_Trim', -40.16, -40.1, 13.5, 31.7, 9.52, 9.7)
 fit('Loeb_Proscenium_Seal', -40.19, -40.16, 21.4, 22.6, 8.7, 9.48)
-fit('Loeb_Curtain_Main', -38.62, -38.5, 16.9, 28.3, 1.1, 8.5)
+fit('Loeb_Curtain_Main', -38.30, -38.18, 16.9, 28.3, 9.9, 17.3)                # house curtain flown out
 fit('Loeb_Curtain_Valance', -38.76, -38.62, 15.1, 30.1, 7.7, 8.6)
 fit('Loeb_Curtain_Swag_L', -38.8, -38.62, 15.1, 16.9, 1.1, 8.5)
 fit('Loeb_Curtain_Swag_R', -38.8, -38.62, 28.3, 30.1, 1.1, 8.5)
@@ -1449,10 +1450,18 @@ wall('S', FY0, -64.2, -43.4, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink
 wall('S', FY0 + 0.02, -64.2, -43.4, 0.1, 2.3, t=0.03, group='Linings', mat='WoodSlat')
 wall('W', -43.42, FY0, FY1, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink')
 box('Fowler', 'CeilingMaroon', -64.2, -43.42, FY0, FY1, 8.6, 8.77)
-for i in range(5):
-    for j in range(3):
-        cyl('Fowler', 'LightPanel', -60.5 + i * 4.0, -45.0 + j * 4.9, 0.32, 0.32, 8.58, 8.6, seg=16)
+for i in range(7):                                                                  # recessed downlights
+    for j in range(4):
+        cyl('Fowler', 'Downlight', -61.6 + i * 2.95, -45.6 + j * 3.5, 0.16, 0.16, 8.585, 8.6, seg=16)
+for yc in (FY0 + 0.6, FY1 - 0.6):                                                   # wall-wash slots
+    box('Fowler', 'CoveGlow', -63.6, -44.0, yc - 0.1, yc + 0.1, 8.585, 8.6)
 box('Fowler', 'Lamp', -64.15, -64.05, -45.3, -35.7, 6.2, 6.35)                    # proscenium light bar
+box('Fowler', 'SteelBlack', -68.2, -67.9, -46.0, -35.1, 8.25, 8.4)                  # stage electric
+for k in range(8):
+    cyl('Fowler', 'Downlight', -68.05, -45.3 + k * 1.4, 0.1, 0.1, 8.2, 8.25, seg=12)
+box('Fowler', 'WoodPanel', -65.9, -65.3, -37.9, -37.3, Z1, Z1 + 1.15)               # lectern
+box('Fowler', 'WoodPanel', -66.0, -65.2, -38.0, -37.2, Z1 + 1.15, Z1 + 1.2)
+box('Fowler', 'Screen', -69.82, -69.78, -44.0, -37.0, 3.0, 6.9)                     # projection screen
 
 # ----------------------------------------------------------------------------
 # 18. West Foyer (X -72.65..-57.5, Y -32.7..6.79): ticket booths, Savage mural over a marble lower wall,
@@ -1576,7 +1585,7 @@ for i, (px, py) in enumerate(((-39.6, -22.9), (-33.6, -22.9), (-36.6, -19.9), (-
     if sc is not None:
         rigid(sc, M)
 for i, (px, py) in enumerate(((-39.0, -22.97), (-34.2, -22.97), (-36.6, -20.5), (-36.6, -25.4))):
-    place_light('Ringel_Light_%d' % (i + 1), px, py, 4.2)
+    place_light('Ringel_Light_%d' % (i + 1), px, py, 4.2, energy=40.0)
 
 
 # ----------------------------------------------------------------------------
@@ -1876,6 +1885,22 @@ for _ob in COL.all_objects:
     if _a[0] < -74.335 - 1e-3 or _b[0] > 74.65 + 1e-3 or _a[1] < -60.375 - 1e-3 or _b[1] > 60.375 + 1e-3 \
             or _a[2] < -1e-3:
         _oob.append({'name': _ob.name, 'min': [round(v, 3) for v in _a], 'max': [round(v, 3) for v in _b]})
+REP['lights'] = sorted([_ob.name, _ob.data.type, round(_ob.data.energy, 1), [round(v, 2) for v in _ob.matrix_world.translation]]
+                       for _ob in COL.all_objects if _ob.type == 'LIGHT')
+_em = {}
+for _ob in COL.all_objects:
+    if _ob.type != 'MESH' or _ob.name.startswith('STW2_'):
+        continue
+    for _ms in _ob.material_slots:
+        _m = _ms.material
+        if _m is None or not _m.use_nodes or _m.name in _em:
+            continue
+        for _n in _m.node_tree.nodes:
+            if _n.type == 'EMISSION' or (_n.type == 'BSDF_PRINCIPLED' and 'Emission Strength' in _n.inputs):
+                _s = _n.inputs['Strength' if _n.type == 'EMISSION' else 'Emission Strength'].default_value
+                if _s > 0:
+                    _em[_m.name] = max(_em.get(_m.name, 0.0), round(float(_s), 2))
+REP['first_pass_emitters'] = _em
 REP.update({
     'collection_objects': len(COL.all_objects), 'mesh_objects': _nmesh, 'light_objects': _nlight,
     'vertices': _nv, 'faces': _nf, 'bbox_min': [round(v, 3) for v in _lo], 'bbox_max': [round(v, 3) for v in _hi],
