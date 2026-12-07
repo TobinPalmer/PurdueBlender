@@ -33,6 +33,7 @@ RB = [sys.executable, os.path.join(TOOLS, 'run_blender.py'), '--building', BID, 
 FOC = os.path.join(TOOLS, 'fresh_open_check.py')
 SPR = os.path.join(WC, 'scripts', 'second_pass', 'sp_render.py')
 EXTRA = os.path.join(HERE, 'render_extra.py')
+CHAIN = os.path.join(HERE, 'chain.py')
 COLN, SCENE, ROOT = 'Asset_' + BID, 'Building_' + BID, 'AssetRoot'
 OFFICIAL = ['north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest', 'roof',
             'eye_south', 'eye_north', 'eye_east', 'eye_west']
@@ -179,7 +180,9 @@ def do_full(rev, prev, skip_sp, skip_extra, res, samples, xres, xsamples):
     out = os.path.join(SP, rev)
     raw = os.path.join(CACHE, 'renders', rev)
     os.makedirs(out, exist_ok=True); os.makedirs(raw, exist_ok=True)
-    shutil.copy2(BUILDER, BUILDER[:-3] + '_%s.py' % rev)
+    frozen = BUILDER[:-3] + '_%s.py' % rev
+    if not os.path.exists(frozen):          # `chain` freezes the builder copy before it builds; never clobber it
+        shutil.copy2(BUILDER, frozen)
     sha = sha256(ASSET)
     rc = 0
     if not skip_sp:
@@ -239,6 +242,58 @@ def do_full(rev, prev, skip_sp, skip_extra, res, samples, xres, xsamples):
     return rc
 
 
+def do_chain(rev, prev, views, res, samples, xres, xsamples, timeout):
+    """ONE run_blender slot (slots are scarce): build with a frozen builder copy -> reopen the saved asset from disk +
+    fresh_open_check -> official sp_render set -> render_extra views; then build_info.json and the plain-Python part
+    of `full` (JPEG copies, metadata, contact sheets, comparisons, before/after)."""
+    if not os.path.exists(BASE) or sha256(BASE) != BASE_SHA:
+        log('BASE missing or wrong sha:', BASE)
+        return 1
+    frozen = BUILDER[:-3] + '_%s.py' % rev
+    shutil.copy2(BUILDER, frozen)
+    out = os.path.join(SP, rev); raw = os.path.join(CACHE, 'renders', rev)
+    for d in (out, raw, os.path.join(CACHE, 'logs')):
+        os.makedirs(d, exist_ok=True)
+    foc = os.path.join(out, 'fresh_open_check.json')
+    xargs = [ASSET, os.path.join(raw, 'extra'), '--res', str(xres), '--samples', str(xsamples)] + (['--views', views] if views else [])
+    spec = {'continue_on_error': False, 'steps': [
+        {'name': 'build', 'script': frozen, 'args': [ASSET]},
+        {'name': 'fresh_open_check', 'script': FOC, 'args': [COLN, SCENE, ROOT, foc], 'reopen': ASSET},
+        {'name': 'sp_render', 'script': SPR, 'args': [ASSET, raw, '--res', str(res), '--samples', str(samples), '--collection', COLN]},
+        {'name': 'render_extra', 'script': EXTRA, 'args': xargs}]}
+    sp = os.path.join(CACHE, 'logs', 'chain_%s.json' % rev)
+    with open(sp, 'w', encoding='utf-8') as fh:
+        json.dump(spec, fh, indent=1)
+    rc = run([sys.executable, os.path.join(TOOLS, 'run_blender.py'), '--building', BID, '--timeout', str(timeout), '--',
+              BASE, '--python', CHAIN, '--', sp], tail=40)
+    steps = {}
+    if os.path.exists(sp + '.log.json'):
+        steps = {s['name']: s for s in json.load(open(sp + '.log.json'))['steps']}
+    log('chain steps:', {k: (v.get('status'), v.get('seconds')) for k, v in steps.items()})
+    if steps.get('build', {}).get('status') != 'ok' or not os.path.exists(ASSET):
+        log('build step failed:', steps.get('build'))
+        return rc or 1
+    sha = sha256(ASSET); size = os.path.getsize(ASSET)
+    keep = os.path.join(CACHE, 'assets', '%s_%s.blend' % (rev, sha[:12]))
+    shutil.copy2(ASSET, keep)
+    info = {'revision': rev, 'asset_path': os.path.relpath(ASSET, WC).replace('\\', '/'), 'asset_sha256': sha,
+            'size_bytes': size, 'cache_copy': keep, 'base_asset_sha256': BASE_SHA,
+            'builder': os.path.relpath(frozen, WC).replace('\\', '/'), 'builder_sha256': sha256(frozen),
+            'built_at': datetime.datetime.fromtimestamp(os.path.getmtime(ASSET), datetime.timezone.utc).isoformat(timespec='seconds'),
+            'fresh_open_check_method': 'chain.py step 2: wm.open_mainfile(asset) from disk after the build save, '
+                                       'then fresh_open_check.py (same session, one run_blender slot)',
+            'fresh_open_check_status': steps.get('fresh_open_check', {}).get('status'),
+            'chain_steps': {k: {'status': v.get('status'), 'seconds': v.get('seconds')} for k, v in steps.items()}}
+    with open(os.path.join(out, 'build_info.json'), 'w') as fh:
+        json.dump(info, fh, indent=1)
+    log('SHA', sha, 'size', size, 'cache copy', keep)
+    if os.path.exists(foc):
+        log('FOC', open(foc).read()[:3000])
+    rc_full = do_full(rev, prev, True, True, res, samples, xres, xsamples)
+    ok = all(steps.get(k, {}).get('status') == 'ok' for k in ('build', 'fresh_open_check', 'sp_render', 'render_extra'))
+    return rc_full or (0 if ok else 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd')
@@ -251,6 +306,10 @@ def main():
     f.add_argument('--skip-sp', action='store_true'); f.add_argument('--skip-extra', action='store_true')
     f.add_argument('--res', type=int, default=1100); f.add_argument('--samples', type=int, default=24)
     f.add_argument('--xres', type=int, default=1000); f.add_argument('--xsamples', type=int, default=16)
+    c = sub.add_parser('chain'); c.add_argument('--rev', required=True); c.add_argument('--prev', default='baseline')
+    c.add_argument('--views', default=''); c.add_argument('--timeout', type=int, default=16200)
+    c.add_argument('--res', type=int, default=1100); c.add_argument('--samples', type=int, default=24)
+    c.add_argument('--xres', type=int, default=800); c.add_argument('--xsamples', type=int, default=10)
     a = ap.parse_args()
     t0 = time.time()
     if a.cmd == 'build':
@@ -261,6 +320,8 @@ def main():
         rc = do_wip(); tag = 'wip'
     elif a.cmd == 'full':
         rc = do_full(a.rev, a.prev, a.skip_sp, a.skip_extra, a.res, a.samples, a.xres, a.xsamples); tag = a.rev
+    elif a.cmd == 'chain':
+        rc = do_chain(a.rev, a.prev, a.views, a.res, a.samples, a.xres, a.xsamples, a.timeout); tag = a.rev
     else:
         ap.print_help(); return 4
     log('pipeline %s %s finished rc=%s in %.0f s' % (a.cmd, tag, rc, time.time() - t0))
