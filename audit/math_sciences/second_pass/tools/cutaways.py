@@ -90,7 +90,7 @@ for i, (nm, ax, val, fl, loc, scale) in enumerate(CUTS):
     spr.add_ground(mn, mx)
     killed = cut_front(ax, val, fl)
     fd = bpy.data.lights.new("SP_Fill", "SUN")
-    fd.energy = 1.4
+    fd.energy = 0.0 if ax == 2 else 2.0  # plans are sunlit from above; sections get a near-horizontal fill
     fill = bpy.data.objects.new("SP_Fill", fd)
     sc.collection.objects.link(fill)
     tgt = list(loc)
@@ -107,7 +107,7 @@ for i, (nm, ax, val, fl, loc, scale) in enumerate(CUTS):
     else:
         cam = spr.cam_at(sc, loc, tgt, ortho=scale)
         d = Vector(tgt) - Vector(loc)
-        fill.rotation_euler = (d + Vector((0, 0, -0.6 * d.length))).to_track_quat("-Z", "Y").to_euler()
+        fill.rotation_euler = (d + Vector((0, 0, -0.12 * d.length))).to_track_quat("-Z", "Y").to_euler()
     cam.data.clip_start = D - 0.02
     sc.render.filepath = os.path.join(out, nm + ".jpg")
     bpy.ops.render.render(write_still=True)
