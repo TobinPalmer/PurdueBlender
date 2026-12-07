@@ -3,7 +3,7 @@ import math
 
 from mathutils import Vector
 
-from build_potter_engineering_lib import (Frame, add_poly, box, bucket, fbox, prism, quad_up, rects_minus, seg_frame)
+from build_potter_engineering_lib import (SMOOTH, Frame, add_poly, box, bucket, fbox, prism, quad_up, rects_minus, seg_frame, shrub)
 from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, ZR, holes_wall, window_unit, door_unit)
 
 MEM, EQ, RAIL = "POTR_SP_Roof_Membrane", "POTR_SP_Equipment", "POTR_SP_Rail_Metal"
@@ -177,9 +177,9 @@ def build_entrances():
         box(pl, x0, y0, 0.0, x1, y1, 0.15, MULCH)
         for k in range(int((x1 - x0) / 0.55) + 1):
             for j in range(int((y1 - y0) / 0.55) + 1):
-                cx, cy = x0 + 0.25 + k * 0.55, y0 + 0.25 + j * 0.55
-                if cx < x1 and cy < y1:
-                    box(pl, cx - 0.22, cy - 0.22, 0.15, cx + 0.22, cy + 0.22, 0.55 + 0.1 * ((k + j) % 3), PLANT)
+                cx, cy = x0 + 0.27 + k * 0.55 + 0.05 * math.sin(3.1 * j + k), y0 + 0.27 + j * 0.55
+                if cx < x1 - 0.1 and cy < y1 - 0.1:
+                    shrub(pl, cx, cy, 0.12, 0.30 + 0.04 * ((k + 2 * j) % 3), 0.42 + 0.08 * ((k + j) % 3), PLANT, seed=k * 7 + j)
     # --- SE corner entrance (doors in the SE bay, y 2.67) ---
     box(can, 54.0, -2.0, 3.55, 58.8, 2.67, 3.85, PRE, under(MEM, PRE))
     paneled(can, Frame(54.0, -2.0, 1, 0), 0.0, 4.8, -0.2, 0.0, 3.1, 4.0)
@@ -229,7 +229,8 @@ def build_leanto():
         k += 1
     for x in (x0, x1 - 0.05):
         prism(acc, [(x, y0, 0.0), (x, y1, 0.0), (x, y1, zl), (x, y0, zh)], (0.05, 0, 0), RED, uvfn=red_uv)
-    prism(acc, [(x0, y1 - 0.05, 0.0), (x1, y1 - 0.05, 0.0), (x1, y1 - 0.05, zl), (x0, y1 - 0.05, zl)], (0, 0.05, 0), RED, uvfn=red_uv)
+    # north wall sits BETWEEN the side walls (its end caps were coplanar with the side walls' outer faces)
+    prism(acc, [(x0 + 0.05, y1 - 0.05, 0.0), (x1 - 0.05, y1 - 0.05, 0.0), (x1 - 0.05, y1 - 0.05, zl), (x0 + 0.05, y1 - 0.05, zl)], (0, 0.05, 0), RED, uvfn=red_uv)
     box(acc, x0 - 0.05, y0, 0.0, x1 + 0.05, y1 + 0.05, 0.12, CONC)
 
 
@@ -250,9 +251,12 @@ def build_plaza():
     # raised planter along the building
     box(par, 6.7, 23.3, 0.6, 8.7, 32.5, 1.05, BRICK)
     box(par, 6.75, 23.35, 1.05, 8.65, 32.45, 1.06, MULCH)
+    pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
     for k in range(16):
         y = 23.8 + k * 0.55
-        box(bucket("POTR_SP_Ext_Site_Planting", "Est"), 7.2, y - 0.22, 1.06, 8.2, y + 0.22, 1.45 + 0.1 * (k % 3), PLANT)
+        shrub(pl, 7.55 + 0.1 * math.sin(1.3 * k), y, 1.03, 0.36 + 0.04 * (k % 3), 0.42 + 0.07 * ((k * 2) % 3), PLANT, seed=40 + k)
+        if k % 2 == 0:
+            shrub(pl, 8.15, y + 0.27, 1.03, 0.3, 0.36 + 0.05 * (k % 3), PLANT, seed=80 + k)
     # benches on the deck
     for y in (27.0, 36.0, 40.0):
         box(acc, 2.2, y - 0.9, 0.6, 2.7, y + 0.9, 1.05, CONC)
@@ -304,6 +308,7 @@ def build_foundation_extras():
 
 
 def build_ext_b():
+    SMOOTH.add("POTR_SP_Ext_Site_Planting")
     build_roof()
     build_penthouse()
     build_entrances()

@@ -84,8 +84,8 @@ def build_mezzanine_shelving():
     lt = bucket("POTR_SP_Interior_Mezzanine_Lights", "Est")
     for zc in (ZM - 0.14, Z1 - 0.42):
         for x in (9.55, 10.9, 12.25, 13.6, 14.95, 16.3, 17.65):
-            for y in range(-6, 22, 3):
-                box(lt, x - 0.06, y, zc - 0.03, x + 0.06, y + 1.2, zc, LIGHT)
+            for y in range(-6, 21, 3):  # 0.3 x 2.4 m aisle strips (stack lighting)
+                box(lt, x - 0.15, y, zc - 0.03, x + 0.15, y + 2.4, zc, LIGHT)
 
 
 def tower_stairs(tag, tw, y_mouth):
@@ -115,8 +115,8 @@ def tower_stairs(tag, tw, y_mouth):
         rail_run(rails, FB.P(0.0, -hw + 0.06, zl), FB.P(run, -hw + 0.06, zb), h=0.9)
         rail_run(rails, F.P(1.4, -0.16, za), F.P(s_end, -0.16, zl), h=0.9)
         rail_run(rails, FB.P(0.0, -0.16, zl), FB.P(run, -0.16, zb), h=0.9)
-        ax, ay = cx, cy + sgn * (rin - 0.06)
-        box(lights, ax - 0.25, ay - 0.05, zl + 2.0, ax + 0.25, ay + 0.05, zl + 2.12, LIGHT)
+        ya, yb = cy + sgn * 1.32, cy + sgn * 1.58  # landing light (1.2 x 0.26 m) under the next landing
+        box(lights, cx - 0.6, min(ya, yb), zl + 2.0, cx + 0.6, max(ya, yb), zl + 2.06, LIGHT)
     fbox(walls, F, 1.4, 4.76, -0.1, 0.1, ZB, Z1, WALL)
     fbox(walls, F, 1.4, 4.48, -0.1, 0.1, Z1, Z3 + 2.9, WALL)
     rail_run(rails, F.P(1.4, -hw + 0.05, Z3), F.P(1.4, -0.1, Z3), posts=2)
@@ -130,6 +130,8 @@ def tower_stairs(tag, tw, y_mouth):
         fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
         fbox(rails, M, L / 2 + 0.5, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
         fbox(rails, M, L / 2 - 0.55, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z + 2.1, z + 2.15, MGREY)
+        dl0, dl1 = (-0.07, 0.0) if sgn > 0 else (0.0, 0.07)  # wall light above the door, tower side
+        fbox(lights, M, L / 2 - 0.3, L / 2 + 0.3, dl0, dl1, z + 2.3, z + 2.4, LIGHT)
 
 
 def core_switchback(tag, F, hw, n, g, pairs, l_half, floor_land=0.0, ev="Est"):

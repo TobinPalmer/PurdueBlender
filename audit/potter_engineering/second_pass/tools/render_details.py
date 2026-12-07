@@ -40,8 +40,8 @@ INTERIORS = {  # loc, target, lens (mm)
     "int_room141_potr_lab_F1": ((29.2, 33.4, Z1 + 1.7), (10.0, 24.0, Z1 + 0.5), 16),
     "int_corridor_F1_east": ((49.05, 17.8, Z1 + 1.65), (49.05, 40.0, Z1 + 1.3), 20),
     "int_corridor_F1_north": ((47.2, 41.35, Z1 + 1.65), (19.0, 41.35, Z1 + 1.3), 20),
-    "int_tower_SE_stair": ((50.5, 1.3, Z1 + 1.3), (50.5, -4.0, Z1 + 4.2), 14),
-    "int_mezzanine_M060": ((17.6, 21.6, ZM + 1.55), (10.0, -5.0, ZM + 0.4), 16),
+    "int_tower_SE_stair": ((51.2, 1.9, Z1 + 1.6), (51.2, -2.5, Z1 + 3.2), 14),
+    "int_mezzanine_M060": ((13.575, 21.0, ZM + 1.55), (13.575, -5.0, ZM + 0.6), 16),
     "int_room205_vignette_F2": ((47.5, 11.4, Z2 + 1.7), (41.0, 7.5, Z2 + 0.6), 16),
 }
 GLAZING = {  # loc, target, lens (mm)
@@ -63,7 +63,7 @@ def parse():
     ap.add_argument("--res", type=int, default=1100)
     ap.add_argument("--samples", type=int, default=20)
     ap.add_argument("--viewpoints", default="")
-    ap.add_argument("--int-exposure", type=float, default=0.6)
+    ap.add_argument("--int-exposure", type=float, default=2.0)
     return ap.parse_args(argv)
 
 

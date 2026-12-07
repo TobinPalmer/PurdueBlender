@@ -210,16 +210,39 @@ def build_lights():
         pl = plates(lv, 0.75)
         holes = CEIL_HOLES[lv]
         walls = WALLS.get(lv, [])
+        cents = []
+
+        def free(r):
+            return inside(pl, *r) and not any(h[0] - 0.3 < r[2] and r[0] < h[2] + 0.3 and h[1] - 0.3 < r[3] and r[1] < h[3] + 0.3
+                                              for h in holes)
+
+        def put(r):
+            box(acc, r[0], r[1], zc - 0.016, r[2], r[3], zc - 0.004, LIGHT)
+            cents.append(((r[0] + r[2]) / 2, (r[1] + r[3]) / 2))
+
         x = 9.9
         while x < 58.0:
             y = -6.6
             while y < 51.5:
                 r = (x - 0.3, y - 0.6, x + 0.3, y + 0.6)
-                ok = inside(pl, *r) and not any(h[0] - 0.3 < r[2] and r[0] < h[2] + 0.3 and h[1] - 0.3 < r[3] and r[1] < h[3] + 0.3 for h in holes)
-                if ok and not hits_wall(*r, walls):
-                    box(acc, r[0], r[1], zc - 0.016, r[2], r[3], zc - 0.004, LIGHT)
+                if free(r) and not hits_wall(*r, walls):
+                    put(r)
                 y += 2.44
             x += 2.44
+        # fill pass on the 0.61 m ceiling module: corridors and narrow rooms the 2.44 m grid misses
+        # (either orientation, 0.08 m wall clearance, no other panel centre within 1.9 m)
+        x = 9.9
+        while x < 58.0:
+            y = -6.6
+            while y < 51.5:
+                if all((x - cx) ** 2 + (y - cy) ** 2 >= 3.61 for cx, cy in cents):
+                    for (hx, hy) in ((0.3, 0.6), (0.6, 0.3)):
+                        r = (x - hx, y - hy, x + hx, y + hy)
+                        if free(r) and not hits_wall(*r, walls, m=0.08):
+                            put(r)
+                            break
+                y += 0.61
+            x += 0.61
         if lv == "B":
             for (x0, y0, x1, y1) in ((2.0, 21.0, 7.5, 29.5), (2.0, 31.5, 7.5, 36.5), (2.0, 38.5, 7.5, 44.0)):
                 for cx in (x0 + (x1 - x0) * 0.3, x0 + (x1 - x0) * 0.7):

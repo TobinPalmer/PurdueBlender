@@ -383,10 +383,10 @@ def make_materials():
     plain("POTR_SP_Mulch", (0.07, 0.045, 0.03), 1.0)
     plain("POTR_SP_Interior_Wall", (0.66, 0.64, 0.58), 0.9)
     terrazzo("POTR_SP_Interior_Terrazzo")
-    checker("POTR_SP_Interior_VCT", (0.55, 0.54, 0.50), (0.46, 0.46, 0.43), 1.64, 0.5)
+    checker("POTR_SP_Interior_VCT", (0.55, 0.54, 0.50), (0.50, 0.49, 0.46), 3.28, 0.5)  # 12-inch tiles, low contrast
     plain("POTR_SP_Interior_Carpet", (0.10, 0.11, 0.14), 1.0, 0, 0.4, 40)
     brick_like("POTR_SP_Interior_AcousticCeiling", (0.74, 0.74, 0.71), (0.72, 0.72, 0.69), (0.42, 0.42, 0.42), 1.22, 0.61, 0.012, 0.95, 0.0, 0.0)
-    emission("POTR_SP_Interior_LightPanel", (1.0, 0.97, 0.90), 3.0)
+    emission("POTR_SP_Interior_LightPanel", (1.0, 0.97, 0.90), 1.2)
     plain("POTR_SP_Interior_Wood", (0.33, 0.19, 0.09), 0.5)
     plain("POTR_SP_Interior_Furniture_Dark", (0.05, 0.05, 0.055), 0.6)
     plain("POTR_SP_Interior_Metal_Grey", (0.40, 0.41, 0.42), 0.45, 0.5)
@@ -409,27 +409,346 @@ def make_materials():
     plain("POTR_SP_Interior_Plant", (0.04, 0.12, 0.03), 0.8)
 
 
+def shrub(acc, cx, cy, z0, r, h, mat, seed=0, n=10):
+    """Low-poly rounded shrub with SHARED verts (put the bucket in SMOOTH for smooth shading)."""
+    prof = [(0.0, 0.55), (0.18, 0.92), (0.45, 1.0), (0.72, 0.86), (0.9, 0.52), (1.0, 0.12)]
+    rings = []
+    for (fz, fr) in prof:
+        ring = []
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.5 * (seed % 2)) / n
+            j = 1.0 + 0.09 * math.sin(3.0 * a + seed * 1.7) + 0.05 * math.cos(5.0 * a + seed)
+            ring.append(len(acc.verts))
+            acc.verts.append((cx + r * fr * j * math.cos(a), cy + r * fr * j * math.sin(a), z0 + h * fz))
+        rings.append(ring)
+
+    def face(idx):
+        acc.faces.append(tuple(idx))
+        acc.fmat.append(mat)
+        acc.uvs.append([(acc.verts[i][0] + acc.verts[i][2], acc.verts[i][1] + acc.verts[i][2]) for i in idx])
+
+    face(rings[0][::-1])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(n):
+            k2 = (k + 1) % n
+            face([a[k], a[k2], b[k2], b[k]])
+    face(rings[-1])
+
+
+# ----------------------------------------------------------------------------------------------
+# Coplanar resolver. Same-facing, coplanar, overlapping faces (also across buckets) make Cycles
+# shadow/bounce rays stop on the twin face, which renders as black patches, and they z-fight in
+# the viewport. Faces are grouped by plane; higher-priority faces win (trim/metal/glass > coping,
+# sills, membrane > walls/precast/brick > plain concrete; then larger area), and every losing
+# axis-aligned rectangle is re-cut into rectangles around the winners (UVs mapped affinely).
+# ----------------------------------------------------------------------------------------------
+SMOOTH = set()
+RESOLVE_STATS = {}
+RANK_MAT = {
+    "POTR_SP_Frame_DarkBronze": 3, "POTR_SP_Rail_Metal": 3, "POTR_SP_Interior_Metal_Grey": 3,
+    "POTR_SP_Glass_Window": 3, "POTR_SP_Glass_Storefront": 3, "POTR_SP_Interior_LightPanel": 3,
+    "POTR_SP_Interior_DoorWood": 3, "POTR_SP_Interior_ElevatorSteel": 3,
+    "POTR_SP_Precast_Coping": 2, "POTR_SP_Roof_Membrane": 2,
+    "POTR_SP_Concrete": 0, "POTR_SP_Concrete_Foundation": 0,
+}
+
+
+def _rank(bname, mat):
+    if bname.endswith("_Precast_Sills"):
+        return 2
+    return RANK_MAT.get(mat, 1)
+
+
+def _basis(n):
+    if abs(n.z) > 0.999:
+        return Vector((1.0, 0.0, 0.0)), Vector((0.0, 1.0, 0.0))
+    u = Vector((0.0, 0.0, 1.0)).cross(n)
+    u.normalize()
+    return u, n.cross(u)
+
+
+def _two_groups(vals, tol):
+    s = sorted(vals)
+    if s[1] - s[0] < tol and s[3] - s[2] < tol and s[2] - s[1] > tol:
+        return s[0], s[3]
+    return None
+
+
+def _uniq(vals, tol):
+    out = []
+    for v in sorted(vals):
+        if not out or v - out[-1] > tol:
+            out.append(v)
+    return out
+
+
+def _inside(q2, x, y):
+    c = False
+    n = len(q2)
+    for i in range(n):
+        (x1, y1), (x2, y2) = q2[i], q2[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            c = not c
+    return c
+
+
+def _rectilinear_cells(q2, tol):
+    """Rectilinear polygon (all edges along U or V) -> merged cell rects; None otherwise."""
+    n = len(q2)
+    for i in range(n):
+        a, b = q2[i], q2[(i + 1) % n]
+        if abs(a[0] - b[0]) > tol and abs(a[1] - b[1]) > tol:
+            return None
+    xs, ys = _uniq([q[0] for q in q2], tol), _uniq([q[1] for q in q2], tol)
+    if len(xs) < 2 or len(ys) < 2 or len(xs) * len(ys) > 4000:
+        return None
+    out = []
+    for i in range(len(xs) - 1):
+        run = None
+        for j in range(len(ys) - 1):
+            if _inside(q2, (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2):
+                if run is None:
+                    run = [xs[i], ys[j], xs[i + 1], ys[j + 1]]
+                else:
+                    run[3] = ys[j + 1]
+            elif run is not None:
+                out.append(tuple(run))
+                run = None
+        if run is not None:
+            out.append(tuple(run))
+    return out
+
+
+def _affine(q2, P, T):
+    """(u, v) -> (3D point, uv) affine map fitted on the largest vertex triangle of a planar face."""
+    best = (0.0, 1, 2)
+    for j in range(1, len(q2)):
+        for k in range(j + 1, len(q2)):
+            a = (q2[j][0] - q2[0][0]) * (q2[k][1] - q2[0][1]) - (q2[k][0] - q2[0][0]) * (q2[j][1] - q2[0][1])
+            if abs(a) > abs(best[0]):
+                best = (a, j, k)
+    det, j, k = best
+    if abs(det) < 1e-12:
+        return None
+    (u0, v0), (u1, v1), (u2, v2) = q2[0], q2[j], q2[k]
+
+    def f(cu, cv):
+        du, dv = cu - u0, cv - v0
+        s = (du * (v2 - v0) - dv * (u2 - u0)) / det
+        t = ((u1 - u0) * dv - (v1 - v0) * du) / det
+        return P[0] + (P[j] - P[0]) * s + (P[k] - P[0]) * t, T[0] + (T[j] - T[0]) * s + (T[k] - T[0]) * t
+    return f
+
+
+def _resolve_ngon(acc, fi, P, q2, tol, holes_for, add_rect, st):
+    """Rectilinear n-gons (walls with door notches, frame profile caps): occlude, or re-cut around winners."""
+    rl = _rectilinear_cells(q2, tol)
+    if not rl:
+        st["nonrect_skipped"] += 1
+        return
+    hs = [holes_for(r) for r in rl]
+    if not any(hs):
+        for r in rl:
+            add_rect(r)
+        st["ngon_occluders"] += 1
+        return
+    fmap = _affine(q2, P, [Vector(t) for t in acc.uvs[fi]])
+    if fmap is None:
+        st["nonrect_skipped"] += 1
+        return
+    nrm = newell(P)
+    mat = acc.fmat[fi]
+    acc.faces[fi] = None
+    st["ngon_split"] += 1
+    for r, h in zip(rl, hs):
+        for (a0, b0, a1, b1) in (rects_minus(r, h) if h else [r]):
+            cs = [fmap(a0, b0), fmap(a1, b0), fmap(a1, b1), fmap(a0, b1)]
+            if newell([c[0] for c in cs]).dot(nrm) < 0:
+                cs = cs[::-1]
+            base = len(acc.verts)
+            acc.verts.extend([tuple(c[0]) for c in cs])
+            acc.faces.append(tuple(range(base, base + 4)))
+            acc.fmat.append(mat)
+            acc.uvs.append([(c[1].x, c[1].y) for c in cs])
+            add_rect((a0, b0, a1, b1))
+            st["pieces_added"] += 1
+
+
+def _newell64(pts):
+    nx = ny = nz = 0.0
+    k = len(pts)
+    for i in range(k):
+        a, b = pts[i], pts[(i + 1) % k]
+        nx += (a[1] - b[1]) * (a[2] + b[2])
+        ny += (a[2] - b[2]) * (a[0] + b[0])
+        nz += (a[0] - b[0]) * (a[1] + b[1])
+    return nx, ny, nz
+
+
+def resolve_coplanar(tol_off=5e-4, tol=1e-5, cell=2.0):
+    # Vertices are float32 (mathutils), so a thin face's own normal can tilt by ~1e-5 and n.p then drifts by
+    # ~5e-4 m far from the origin. Plane offsets therefore use the group's area-weighted mean normal (float64).
+    groups = {}
+    for bname, acc in BUCKETS.items():
+        for fi, f in enumerate(acc.faces):
+            if f is None:
+                continue
+            pts = [acc.verts[i] for i in f]
+            nx, ny, nz = _newell64(pts)
+            ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+            if ln < 1e-12:
+                continue
+            k = len(pts)
+            c = (sum(p[0] for p in pts) / k, sum(p[1] for p in pts) / k, sum(p[2] for p in pts) / k)
+            key = (round(nx / ln, 3), round(ny / ln, 3), round(nz / ln, 3))
+            groups.setdefault(key, []).append((c, ln * 0.5, bname, fi, (nx, ny, nz)))
+    st = dict(clusters_multi=0, faces_checked=0, faces_clipped=0, faces_removed=0, pieces_added=0, nonrect_skipped=0,
+              ngon_split=0, ngon_occluders=0)
+    for key, raw in groups.items():
+        sx, sy, sz = sum(r[4][0] for r in raw), sum(r[4][1] for r in raw), sum(r[4][2] for r in raw)
+        sl = math.sqrt(sx * sx + sy * sy + sz * sz)
+        nk = (sx / sl, sy / sl, sz / sl)
+        items = sorted(((nk[0] * c[0] + nk[1] * c[1] + nk[2] * c[2], area, b, fi) for (c, area, b, fi, _n) in raw),
+                       key=lambda t: t[0])
+        Uv, Vv = _basis(Vector(nk))
+        U, V = tuple(Uv), tuple(Vv)
+        clusters, cur = [], [items[0]]
+        for it in items[1:]:
+            if it[0] - cur[-1][0] <= tol_off:
+                cur.append(it)
+            else:
+                clusters.append(cur)
+                cur = [it]
+        clusters.append(cur)
+        for cl in clusters:
+            if len(cl) < 2:
+                continue
+            st["clusters_multi"] += 1
+            recs = sorted(((_rank(b, BUCKETS[b].fmat[fi]), area, b, fi) for (_o, area, b, fi) in cl),
+                          key=lambda r: (-r[0], -r[1]))
+            grid, accepted = {}, []
+
+            def cells(r):
+                for gx in range(int(math.floor(r[0] / cell)), int(math.floor(r[2] / cell)) + 1):
+                    for gy in range(int(math.floor(r[1] / cell)), int(math.floor(r[3] / cell)) + 1):
+                        yield (gx, gy)
+
+            def add_rect(r):
+                k = len(accepted)
+                accepted.append(r)
+                for c in cells(r):
+                    grid.setdefault(c, []).append(k)
+
+            def holes_for(r):
+                hits = set()
+                for c in cells(r):
+                    hits.update(grid.get(c, ()))
+                out = []
+                for k in hits:
+                    a = accepted[k]
+                    x0, y0, x1, y1 = max(r[0], a[0]), max(r[1], a[1]), min(r[2], a[2]), min(r[3], a[3])
+                    if x1 - x0 > tol and y1 - y0 > tol:
+                        out.append((x0, y0, x1, y1))
+                return out
+
+            for (_rk, _area, bname, fi) in recs:
+                acc = BUCKETS[bname]
+                f = acc.faces[fi]
+                st["faces_checked"] += 1
+                P = [Vector(acc.verts[i]) for i in f]
+                q2 = [(p[0] * U[0] + p[1] * U[1] + p[2] * U[2], p[0] * V[0] + p[1] * V[1] + p[2] * V[2]) for p in P]
+                labels = None
+                if len(f) == 4:
+                    gu = _two_groups([q[0] for q in q2], tol)
+                    gv = _two_groups([q[1] for q in q2], tol)
+                    if gu is not None and gv is not None:
+                        (u0, u1), (v0, v1) = gu, gv
+                        labels = [(0 if abs(q[0] - u0) < tol else 1, 0 if abs(q[1] - v0) < tol else 1) for q in q2]
+                        if len(set(labels)) != 4:
+                            labels = None
+                if labels is None:
+                    _resolve_ngon(acc, fi, P, q2, tol, holes_for, add_rect, st)
+                    continue
+                r = (u0, v0, u1, v1)
+                holes = holes_for(r)
+                if not holes:
+                    add_rect(r)
+                    continue
+                pieces = rects_minus(r, holes)
+                lab = {lb: i for i, lb in enumerate(labels)}
+                P00, P10, P01 = P[lab[(0, 0)]], P[lab[(1, 0)]], P[lab[(0, 1)]]
+                T = [Vector(t) for t in acc.uvs[fi]]
+                T00, T10, T01 = T[lab[(0, 0)]], T[lab[(1, 0)]], T[lab[(0, 1)]]
+                du, dv = u1 - u0, v1 - v0
+                mat = acc.fmat[fi]
+                acc.faces[fi] = None
+                st["faces_clipped" if pieces else "faces_removed"] += 1
+                for (a0, b0, a1, b1) in pieces:
+                    corner = {(0, 0): (a0, b0), (1, 0): (a1, b0), (1, 1): (a1, b1), (0, 1): (a0, b1)}
+                    pts, uvs = [], []
+                    for lb in labels:
+                        cu, cv = corner[lb]
+                        su, sv = (cu - u0) / du, (cv - v0) / dv
+                        pts.append(tuple(P00 + (P10 - P00) * su + (P01 - P00) * sv))
+                        t = T00 + (T10 - T00) * su + (T01 - T00) * sv
+                        uvs.append((t.x, t.y))
+                    base = len(acc.verts)
+                    acc.verts.extend(pts)
+                    acc.faces.append(tuple(range(base, base + 4)))
+                    acc.fmat.append(mat)
+                    acc.uvs.append(uvs)
+                    add_rect((a0, b0, a1, b1))
+                    st["pieces_added"] += 1
+    RESOLVE_STATS.update(st)
+    return st
+
+
+def _compact(acc):
+    verts, faces, fmat, uvs, remap = [], [], [], [], {}
+    for f, m, uv in zip(acc.faces, acc.fmat, acc.uvs):
+        if f is None:
+            continue
+        nf = []
+        for vi in f:
+            j = remap.get(vi)
+            if j is None:
+                j = remap[vi] = len(verts)
+                verts.append(acc.verts[vi])
+            nf.append(j)
+        faces.append(tuple(nf))
+        fmat.append(m)
+        uvs.append(uv)
+    return verts, faces, fmat, uvs
+
+
 def finalize(coll, root):
+    resolve_coplanar()
     made = []
     for name, acc in BUCKETS.items():
-        if not acc.faces:
+        verts, faces, fmats, fuvs = _compact(acc)
+        if not faces:
             continue
         me = bpy.data.meshes.new(name)
-        me.from_pydata(acc.verts, [], acc.faces)
+        me.from_pydata(verts, [], faces)
         names = []
-        for mname in acc.fmat:
+        for mname in fmats:
             if mname not in names:
                 names.append(mname)
         for mname in names:
             me.materials.append(MATS[mname])
         idx = {n: i for i, n in enumerate(names)}
-        me.polygons.foreach_set("material_index", [idx[m] for m in acc.fmat])
+        me.polygons.foreach_set("material_index", [idx[m] for m in fmats])
         uvl = me.uv_layers.new(name="UVMap")
         flat = []
-        for f in acc.uvs:
+        for f in fuvs:
             for u, v in f:
                 flat.extend((u, v))
         uvl.data.foreach_set("uv", flat)
+        if name in SMOOTH:
+            try:
+                me.shade_smooth()
+            except Exception:
+                me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
         me.validate(clean_customdata=False)
         me.update()
         ob = bpy.data.objects.new(name, me)

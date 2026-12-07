@@ -162,6 +162,7 @@ def main():
         "libraries_removed": libs_removed, "objects_given_fallback_material": no_mat,
         "second_pass_objects": len(made), "object_count": len(all_objs(coll)),
         "mesh_vertices": verts, "mesh_faces": faces,
+        "coplanar_resolver": dict(lib.RESOLVE_STATS),
         "world_bounds": [[round(mins[i], 3), round(maxs[i], 3)] for i in range(3)],
         "materials": sorted(m.name for m in bpy.data.materials),
         "objects": per_obj, "build_seconds": round(time.time() - t0, 1),
