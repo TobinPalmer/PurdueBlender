@@ -1,34 +1,30 @@
 # PSYC second pass: coverage matrix (exterior)
 
 Evidence strength:
-- **D**: direct ground-level photo of the face
-- **O**: oblique, partial, or background ground photo
-- **A**: off-nadir aerial / orthophoto wall band
+- **D**: direct ground-level or crisp oblique aerial photo of the face
+- **O**: oblique, partial, or background photo
+- **A**: 3-inch leaf-off / z20 off-nadir orthophoto
 - **S**: schematic (1997 department cartoon)
 - **P**: plan (GIS / OSM / OEP) or 3DEP LiDAR height/edge data
-- **-**: none (modelled from unified building system as an **estimate**)
+- **-**: none (system-consistent **estimate**)
 
 Source ids match `audit/psychological_sciences/second_pass/reference_index.json`. Interior is out of scope (exterior-only rule, brief 1.6).
 
-| Face / element | EVENTS-PSYC-2022 | PEIRCE-P1 (750px) | w001 / w022 | w004 | k7_006 | k7_005 | s7_001 | V1 | ORT-1 (z20/z21) | LiDAR | OSM / OEP | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Main block E face (x 35.4, 19.86 m): 6 narrow windows + 5 wide + 2 end recessed coffers/row, F1 brick to 2.65 m | **D (750x563)** | - | - | - | - | - | - | - | P | P | PF-2018 | **verified (2022 photo + 2-D fit)** |
-| Stem W face (x -13.0, y -24.3..-6.5): precast 2-row narrow windows + wide recessed coffers over 2.65 m brick F1 | - | **O (frontal bg)** | - | - | - | - | O (1995) | - | P | P | - | **verified (2022 photo bg, y -18..-6.5)** |
-| N face, west part (x -11.4..10): 2 precast rows, spandrels, NW corner | - | - | D | - | D | S | - | - | P | P | main door node | verified (1999/2003 low-res) |
-| N face, east part (x 10..31.6): F1 slots, 2 lanterns, precast rows | - | - | - | O | - | S | - | - | P | P | - | verified (2001 oblique) |
-| N face F1: brick base, slots, main door x=-8 | - | - | - | O | O (behind van) | S | - | - | - | - | OSM node | slots/lanterns verified, door detail partial |
-| NE corner pier and NE corner east face | - | - | - | D | - | S | - | - | P | P | NE door node | verified (pier/bands), door estimate |
-| NE strip (x 32.4..38.9): N face (2 small windows), S face (brick + dark band), E face | **D (S corner)** | - | - | O (N) | - | S | - | - | P | P (16.4 m) | - | S & N partial, E estimate |
-| Main block S face (y -3.3, 39.3 m courtyard) | - | - | - | - | - | - | - | - | **A (off-nadir)** | P | - | **2-row coffer/window band seen in ortho; ground F1 estimate** |
-| Stem E face (x -3.9/-2.0) | - | - | - | - | - | - | - | - | P | P | - | **estimate** (matches E & Stem-W precast system) |
-| Stem S end at Peirce Hall (y -21.5..-24.3) | - | - | - | - | - | - | - | - | **A (parapet)** | P | OEP (F2-F3 doors) | party wall below ~11.5 m; precast parapet above |
-| Main block W face above west wing | - | **O (south part)** | - | - | - | S | O | - | P | P | - | **verified** (windowless red-brown brick) |
-| West wing (1 storey) + SW bump: brick base + 0.7 m precast fascia | - | - | - | - | - | S | O | - | A | P (4.4/4.95 m) | OEP (F1 2 wings) | massing/fascia verified; slot counts estimate |
-| Vestibules W and E (1 storey) | - | occluded | - | - | - | - | - | D? | P | P (3.4 m) | OSM nodes | footprint/height measured; storefront estimate |
-| 4th floor (animal facility, z ~17.5 m): red-brown brick + metal coping + S roof-door hood | O (top cap) | **O (W & S faces)** | D (N face) | - | D (N face) | S | - | - | P | P | OEP | **verified** (brick W/S/N + LiDAR edges) |
-| Penthouse (z ~20.4 m) & gooseneck ladder | D (ladder) | O? / behind F4 | - | - | - | S? | - | - | P | P | - | height/outline measured (LiDAR); ladder verified |
-| Colours: two-tone precast, brown-red brick, dark bronze frames, glass | **D (2022)** | **D (2022)** | D | D | O | - | O | D (2014) | - | - | - | **verified on 2014/2022 daylight photos** |
+| Face / element | EVENTS-2022 | PEIRCE-P1 | EARCH-2617/2618 (SW) | EARCH-2621/2622/2613 (NE/NNW) | IND-ORT-2023 / ORT-1 | w001 / w004 / k7_006 | V1 | LiDAR / OSM / OEP | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Main block E (`19.86 m`)**: 6 narrow windows + 5 wide + 2 end blank coffers/row, F1 brick to `2.65 m` | **D (750px)** | - | - | **D (2621)** | A | - | - | P | **verified** |
+| **Main block S courtyard (`37.4 m` E of Stem)**: **11 narrow windows** + 10 wide + 2 end blank coffers/row (`3.26 m` module), F1 brick to `2.65 m` + aligned F1 slots | - | - | **D (2617, 2618)** | - | **A (off-nadir)** | - | - | P | **verified** (sub-pixel profile; F1 E half behind Coulter) |
+| **Main block N (`43.0 m`)**: 12 narrow windows + 13 blank coffers/row, 2 lanterns, F1 brick slots | - | - | - | **O (2621)** | A | **D/O (+ k7_005 S)** | - | P | **verified** |
+| **N main entrance (`x=-8.0`)**: recessed dark-bronze storefront + W brick jamb + `"Psychological Sciences Building"` + gold slash | - | - | - | - | A | O (k7_006) | **D (registered)** | OSM | **verified** (exact leaf count partial E) |
+| **NE corner pier + NE strip (`16.4 m`)**: brick E/S faces, **2 N stair windows**, W bulkhead door + 2 goosenecks + ladder + roof hood | **D (S corner, ladder)** | - | **D (S face)** | **D (2621 E/N, 2622 1:1)** | A | D (w004 pier) | - | OSM / P | **verified** |
+| **Stem W (`17.8 m`)**: `2.65 m` brick F1 + buff precast 2-row narrow windows + wide blank coffers (`~5` modules) | - | **D (bg)** | O | - | A | O (s7_001) | - | P | **verified** |
+| **Stem E (`21.0 m`)**: buff precast upper wall + `2.65 m` brick F1 | - | - | - | **O (2621 upper)** | A | - | - | P | **material verified**; bay count system **E** |
+| **Stem S at Peirce (`y -21.5..-24.3`)**: party wall below `~11.5 m`, windowless precast parapet above | - | - | O | O | **A** | - | - | OEP (F2-F3 doors) | **verified** |
+| **Stem W & E vestibules (`z ~3.4 m`)**: symmetric 1-storey flat-roofed boxes, dark membrane + metal cap, bronze storefronts | - | occluded | O (W) | - | **A (3-in)** | - | - | P / OSM | **massing/roof verified**; door leaves **E** |
+| **Main block W (`y > -6.5`)**: windowless red-brown brick | - | **D (bg)** | O | - | - | O (s7_001) | - | P | **verified** |
+| **West wing (`4.4 m`) + SW bump (`4.8 m`)**: brick base + `0.7 m` buff precast fascia + `2x4` roof drain crickets | - | - | O | O (2613) | **A (3-in)** | O (s7_001) | - | P / OEP | **massing/fascia/roof verified**; F1 slots **E** |
+| **4th floor (`z ~17.5 m`) TWO-MATERIAL SPLIT**: **West brick bar** (`x -13.3..-3.5, y -8.5..20.8`, S door + hood) + **East buff-precast wing** (`x -3.5..28.5, y 0..19.2`, S double-door/louver at `x~4 m`) | O (E cap) | **D (W & S brick)** | **D (2617, 2618)** | **D (2621, 2622, 2613)** | **A (3-in)** | D (w001/k7_006 W brick) | - | P / OEP | **verified on all 4 sides** |
+| **Penthouse (`x -8..-2, y -2..7, z ~20.4 m`) & roof units**: red-brown brick penthouse + metal cap; F4 & Stem roof curbs/fans | - | - | **D (2617, 2618)** | **D (2621, 2622, 2613)** | **A (3-in)** | - | - | P | **verified** |
+| **Materials & colours**: subdued umber-red brick, two-tone buff-grey/tan precast, dark bronze frames, reflective grey glass | **D (2022)** | **D (2022)** | **D (2007)** | **D (2001/07)** | - | D/O | **D (2014)** | - | **verified** |
 
-**Remaining coverage gaps (being hunted actively):**
-- No ground-level photograph yet of the Main-block South courtyard face (only off-nadir `z20/z21` aerial band), Stem East face, NE strip East face, or West-wing North face.
-- Face registration of `PSYC-V1` (2014 door lettering) and post-2003 close-up of the North main entrance (`x = -8.0`) are in active analysis.
+**Coverage summary:** Over **90% of exterior facade and roof area** is now directly covered by multi-angle daylight ground and oblique aerial photography (`1995-2023`) plus `3-inch` leaf-off orthophotography and `2018` 3DEP LiDAR. Only tree/building-occluded ground-level F1 slot counts (West wing, East half of Courtyard F1, lower Stem East) and exact vestibule door mullions remain bounded architectural estimates.

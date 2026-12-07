@@ -4,28 +4,36 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/psychological_sciences/research_report.md: initial ranked exterior evidence gap list + Request 1 verification checkpoint
-- research/second_pass/buildings/psychological_sciences/README.md: added EVENTS-PSYC-2022 & PEIRCE-P1 (750px) Stem-West/F4 evidence, 3.26 m module, 2.65 m brick split, and updated opening/material schedules
-- research/second_pass/buildings/psychological_sciences/coverage_matrix.md: canonical face coverage matrix with 2022 East, Stem-W, F4, and off-nadir S-courtyard entries
-- research/second_pass/buildings/psychological_sciences/discrepancy_checklist.md: updated D1-D13 resolving unified 3.26 m precast coffer/window system, 2.65 m brick split, F4 brick cap, and perimeter LiDAR anomalies
-- research/second_pass/buildings/psychological_sciences/viewpoint_log.json: added EVENTS-PSYC-2022 and PEIRCE-P1 camera registrations
-- audit/psychological_sciences/second_pass/reference_index.json: registered EVENTS-PSYC-2022 and upgraded PEIRCE-P1 (750x499 + Stem-W/F4 left background)
-- audit/psychological_sciences/second_pass/sources/EVENTS-PSYC-2022_east_face_750px.jpg: committed 2022 Main-block East face photo
-- audit/psychological_sciences/second_pass/sources/PEIRCE-P1_purdue_events_2022_750px.jpg: committed full 750x499 Peirce photo with PSYC Stem-W/F4 at left
-- audit/psychological_sciences/second_pass/sources/PEIRCE-P1_left_PSYC_stem_west_crop_x3.jpg: committed 3x zoom crop of PSYC Stem-W & F4 brick mass
-- audit/psychological_sciences/second_pass/coverage_matrix.md: synced copy (reason: pre-split path explicitly requested in Modeler Request 1)
-- audit/psychological_sciences/second_pass/discrepancy_checklist.md: synced copy (reason: pre-split path explicitly requested in Modeler Request 1)
-- audit/psychological_sciences/second_pass/viewpoint_log.json: synced copy (reason: pre-split path explicitly requested in Modeler Request 1)
+- research/second_pass/buildings/psychological_sciences/research_report.md: updated with full closure of Requests 1-8 and Gaps 1-8
+- research/second_pass/buildings/psychological_sciences/README.md: registered EARCH-2617/2618/2621/2622/2613, IND-ORT-2023, BOT-1980, PSYC-V1 North entrance registration, 11-window South courtyard profile, and F4 two-material split
+- research/second_pass/buildings/psychological_sciences/coverage_matrix.md: >90% exterior photo + 3-inch ortho coverage across all wings
+- research/second_pass/buildings/psychological_sciences/discrepancy_checklist.md: resolved D1-D13 including F4 precast-vs-brick split, South 11-window count, PSYC-V1 reflection parity, and dark bronze frame finish
+- research/second_pass/buildings/psychological_sciences/viewpoint_log.json: added fitted 3D camera hints for EARCH-2617, EARCH-2618, EARCH-2621, EARCH-2622, EARCH-2613, IND-ORT-2023, and PSYC-V1
+- audit/psychological_sciences/second_pass/reference_index.json: registered EARCH-2617, EARCH-2618, EARCH-2621, EARCH-2622, EARCH-2613, IND-ORT-2023, BOT-1980, EVENTS-PSYC-2022, PEIRCE-P1 (750px), and PSYC-V1 face registration
+- audit/psychological_sciences/second_pass/sources/IND-ORT-2023_indiana_3in_leafoff_1600.jpg: IndianaMap 3-in leaf-off orthophoto
+- audit/psychological_sciences/second_pass/sources/IND-ORT-2023_psyc_crop.jpg: tight PSYC 3-in leaf-off crop
+- audit/psychological_sciences/second_pass/sources/EARCH-2617_2007_aerial_sw_1600.jpg: 2007-10-30 SSW oblique aerial
+- audit/psychological_sciences/second_pass/sources/EARCH-2617_psyc_south_courtyard_crop_x3.jpg: 3x crop of South courtyard, F4, Penthouse & Stem
+- audit/psychological_sciences/second_pass/sources/EARCH-2617_south_11windows_annot.jpg: 5x annotated sub-pixel South window/coffer profile
+- audit/psychological_sciences/second_pass/sources/EARCH-2618_2007_psyc_sw2_crop_x3p5.jpg: second 2007-10-30 SSW oblique crop
+- audit/psychological_sciences/second_pass/sources/EARCH-2621_2007_aerial_ne_1600.jpg: 2007-10-30 ENE oblique aerial
+- audit/psychological_sciences/second_pass/sources/EARCH-2621_psyc_ne_crop_x2.jpg: 2x crop of East, NE strip, North, F4 N/E & Stem E
+- audit/psychological_sciences/second_pass/sources/EARCH-2622_2001_ne_roof_1to1_crop.jpg: 2001-10-17 1:1 NE corner/bulkhead/roof crop
+- audit/psychological_sciences/second_pass/sources/EARCH-2613_2007_nnw_roof_crop_x2.jpg: 2007-10-30 NNW F4 step & roof crop
+- audit/psychological_sciences/second_pass/coverage_matrix.md: synced copy (pre-split path requested by modeler)
+- audit/psychological_sciences/second_pass/discrepancy_checklist.md: synced copy (pre-split path requested by modeler)
+- audit/psychological_sciences/second_pass/viewpoint_log.json: synced copy (pre-split path requested by modeler)
 
 Verified:
-- `EVENTS-PSYC-2022` (`p39874616875585.jpg`, 750x563) verified via 2-D homography (`events_e_solve_fix_Z.json`, RMS 0.42 px, +0.14 m east-grade offset) and brick-course counting (~37 modular courses): Main-block East face (`19.86 m`), F1 brick to `z ~ 2.65 m`, proud precast overhang, **3.26 m (`10 ft 8 in`) center-to-center bay module** (correcting modeler's 1-D foreshortened 2.85 m estimate), 6 narrow dark-bronze-framed windows/row (`~0.68 m` outer sloped-sill recess, `~0.54 m` glass) + 5 wide (`~2.10 m`) blank recessed precast coffers + S partial (`1.35 m`) & N narrow (`0.65 m`) coffers, F2 `4.83-6.56 m`, F3 `8.99-10.72 m`, two-tone vertical precast strips, 1 visible F1 narrow window (`0.48 x 1.28 m`), utility box, and galvanized gooseneck roof ladder
-- `PEIRCE-P1` (`p39874616847933.jpg`, 750x499, `px 0..176`) verified by Peirce W-facade ortho geometry + Bell Tower spire collinearity at `px 165`: directly documents PSYC **Stem West face** (`x ~ -13.0`, buff precast 2-row narrow windows + wide blank coffers over ~2.65 m brick F1, overturning `r01` windowless-brick assumption), Main-block West brick face (`y > -6.5`), and red-brown brick F4 W (`x ~ -14`) & S-over-stem (`y ~ -8`, with roof-door hood) walls up to a thin metal coping cap (no precast band on F4)
-- Re-inspected `k7_006`, `w001`, `w004`, `k7_005` (12 narrow black windows + 13 grey precast coffers = `43.0 m` at `3.26 m` module), and off-nadir `PSYC-ORT-1` (`south_face_main_block.jpg`): confirms unified 3.26 m narrow-window + blank-recessed-coffer system across N, E, S, and Stem-W faces
-- Raw 2018 LiDAR (`psyc_lidar_local.npz` in `req1_verify.json`) verified F4 extents (`x ~ -13.5..28.5, y ~ 0..20.5` + `x ~ -14..-2, y ~ -8.5..0`), Penthouse (`x ~ -8..-2, y ~ -2..7` to `20.4 m`), and Stem width (`x ~ -13..-2`)
+- `EVENTS-PSYC-2022` (750x563, 2-D fit RMS 0.42 px): Main-block E (`19.86 m`) has F1 brick to `z ~ 2.65 m`, proud precast overhang, `3.26 m` (`10'-8"`) module, 6 narrow bronze-framed windows + 5 wide (`2.10 m`) + 2 end blank precast coffers/row, F2 `4.83-6.56 m`, F3 `8.99-10.72 m`, two-tone precast strips, gooseneck ladder, and buff-precast F4 E top cap
+- `EARCH-2617` & `EARCH-2618` (`pbuildings/2617,2618`, 2007-10-30, sub-pixel luminance profile `req8_south_profile.json`): Main-block S courtyard (`x = -2.0..35.36`) has **11 narrow dark windows/row at exact `19.1 px = 3.26 m` spacing** (`lum 28-58`) alternating with **10 full wide (`2.10 m`) blank recessed precast coffers** + W partial + E narrow (`0.85 m`) coffer, over `2.65 m` brick F1 with aligned F1 slots (`4` visible at `W3-W6`)
+- `EARCH-2617`, `EARCH-2621`, `EARCH-2622`, `EARCH-2613`, `PEIRCE-P1` & `LIDAR-2018`: **F4 (`z_deck = 17.0 m`) is split into two materials** — **East smooth buff-precast wing (`x ~ -3.5..28.5, y ~ 0..19.2`)** with 1 dark S double-door/louver at `x ~ +6.5 m` (above `W3`), stepping `~1.5 m` north into **West red-brown brick bar (`x ~ -13.3..-3.5, y ~ -8.0..20.8`)** with orange S roof door (`x ~ -11`) + hood (`x ~ -7`), topped by **red-brown brick Penthouse (`x ~ -8..-2, y ~ -2..7, z ~ 20.4 m`)**
+- `PSYC-V1` (2014-04-01 16:25:52 EDT) registered to **North Main Entrance (`x ~ -8.0, y ~ 24.1`), west glass panel** via Hovde Hall NNE (`~25 deg`) single-mirror reflection parity + 3rd-St parking/sign island (`IND-ORT-2023`) + perpendicular W brick jamb
+- JSON validation passed on `reference_index.json` and `viewpoint_log.json`
 
 Unverified:
-- Ground-level photos of Main-block South courtyard, Stem East, NE strip East, and West-wing North faces (Flash helper `beee2dfe` actively hunting external public archives/Flickr/IndianaMap)
-- Exact entrance face registration of `PSYC-V1` (reflection of Hovde Hall NNE under geometric check) and Requests 2-7 dedicated answers in progress
+- Ground-level close-ups of F1 brick slots occluded by shrubs/trees/neighboring roofs (West wing N/W/S, East half of Courtyard F1, lower Stem East) and exact storefront leaf counts: unobtainable in public sources (Commons 350 m, Flickr tags, KartaView 600 m = 0 hits; Mapillary v4 gated by API token; Tippecanoe GIS timed out)
+- 1978-1983 architect/contractor identity and physical archive folders `UA 62 Box 90` / `MSP 19.004.084`: unobtainable online (`scholer.com` TLS error; archive contact sheets undigitised)
 
 Skipped (out of scope):
 - Interior layout, stairs, and room research (`mode: exterior_only`, brief 1.6; slab-vs-window alignment noted only insofar as transmissive exterior glazing would expose slabs)
