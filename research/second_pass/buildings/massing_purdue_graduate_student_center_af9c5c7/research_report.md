@@ -1,12 +1,16 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: resolved Pier 2 GIS-vs-photo spacing conflict via vanishing-point cross-ratio (x_VP=-646.8 px) and rectified header-brick DFT (P1_NW to P2_NW = 47.0% of P1..P3 = 7.64 m, u_SE=-2.66..-1.85 m vs FID526 v4-v3 at -4.61 m)
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded projective cross-ratio & rectified brick-count verification for Pier 2 spacing
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: answered RESEARCH REQUEST 3 — verified 0.914 m (4.5-stretcher / 9-header = 36 in) square pier width, 4-station DFT course-period vanishing point x_VP = -347.6 px (P2 at u_SE = -2.39 .. -1.476 m), and 2.76 m 2x4 landscape storefront grid (u_SE = -7.13 .. -4.37 m) with lobby corner column at -7.50 .. -7.13 m
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/coverage_matrix.md: updated pier width (0.914 m), Bay 1 storefront span (4.74 m), and REF-14 provenance
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/discrepancy_checklist.md: updated target pier width to 0.914 m and Bay 1/Bay 2 opening schedules to match REF-14
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded RESEARCH REQUEST 3 verification commands and outputs
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json: added REF-14 (6x-8x multi-pier stretcher/header count and vanishing-point verification sheet), totaling 19 indexed sources
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref14_pgsc_9header_pier_and_vp_proof.jpg: 1480x960 multi-pier verification sheet from REF-01 and unoccluded REF-02 proving 9-header (0.914 m) pier faces and x_VP = -347.6 px
 
 Verified:
-- `python -c "... rectified header DFT ..."` -> `Exact rectified header width = 21.160 rect_px -> total fascia 809..1910 = 151.2 headers = 75.61 bricks = 15.365 m!` (`P1_NW` to `P2_NW` = `47.0%` of `P1_NW..P3_NW` = `7.64 m` out of `16.26 m`)
-- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified exact 2 modified research files match `Changed:` above
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\verify_r3_p1_p2_p3.py` -> `Outer colonnade linear fit: px_per_course(x) = 0.002718 * x + (0.9449) -> x_VP = -347.6 px!` (`P1=3.1650`, `Fascia_950=3.5800`, `P2=4.1700`, `P3=6.1300 px/course`; `(P1..P2)/(P1..P3) = 49.55%`)
+- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified exact 6 modified/added research files match `Changed:` above
 
 Unverified:
 - Close-up ground-level opening details on the 21.14 m South face (`v2-v1`) - occluded by courtyard trees in aerials (`REF-04`, `REF-06`) and zero ground-level public photos exist across Purdue, e-Archives, Commons, Flickr, or KartaView (`REF-12` CAD plan shows continuous exterior wall line ending at `v1` stair/elevator core)
