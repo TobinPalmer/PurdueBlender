@@ -1,0 +1,46 @@
+{
+  "asset_path": "modular/buildings/massing_university_lutheran_church_20903f1.blend",
+  "asset_sha256": "8d7976749b73a28b5d30ce1ee3e4debab6859cee38d4893b55c1155ec35dbcee",
+  "scene_name": "Building_massing_university_lutheran_church_20903f1",
+  "collection_found": true,
+  "collection_name": "Asset_massing_university_lutheran_church_20903f1",
+  "collection_objects": 39,
+  "scene_objects": 39,
+  "stray_objects": [],
+  "mesh_objects": 19,
+  "light_objects": 19,
+  "bad_lights": [],
+  "total_verts": 92262,
+  "total_faces": 74050,
+  "packed_images": [
+    "ULu_Floral_Tex",
+    "ULu_FuelBanner_Tex",
+    "ULu_FuelMenu_Tex",
+    "ULu_StainedGlass_Tex",
+    "ULu_WelcomeBanner_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -15.194,
+    -15.143,
+    -2.84
+  ],
+  "bbox_max": [
+    14.871,
+    15.466,
+    13.94
+  ],
+  "bbox_size": [
+    30.066,
+    30.609,
+    16.78
+  ],
+  "diff_mat_coplanar_overlaps": 2,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_overlap_samples": [
+    "ULu_Exterior_Shell[ULu_Roof_Shingle] vs ULu_Interior_Floor3_Sanctuary[ULu_Plenum_Dark] @ (0.44,-0.65,13.74)",
+    "ULu_Exterior_Shell[ULu_Roof_Shingle] vs ULu_Interior_Floor3_Sanctuary[ULu_Plenum_Dark] @ (0.28,-0.19,13.74)"
+  ],
+  "same_overlap_samples": []
+}
