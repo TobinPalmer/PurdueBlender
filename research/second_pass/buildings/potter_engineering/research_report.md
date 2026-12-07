@@ -1,96 +1,52 @@
-STATUS: DONE_WITH_CONCERNS
+STATUS: DONE
 
 Changed:
-- research/second_pass/buildings/potter_engineering/research_report.md: initial ranked evidence gap list on joining running building (brief 1.7 / 1.8)
+- research/second_pass/buildings/potter_engineering/README.md: updated second-pass opening schedule, West/East/Penthouse/D-tower photo & CAD findings, East face line Discrepancy Item 19 resolution, south ramp registration, and rooftop exhaust fan schedule
+- research/second_pass/buildings/potter_engineering/interior_layout.md: updated Malott Commons (`102` + `1H01`) from `[Est]` to `[E][M]`, added verified `POTR #141` SMART Lab photos & finishes, and added 30+ verified POTR interior lab/ceiling/door/stairwell finish specs
+- audit/potter_engineering/second_pass/reference_index.json: registered `study_ramp` viewpoint and added 7 new verified multi-source entries (`ecn_cam18_west_2015`, `ecn_cam68_ne_2020`, `purdue_exterior_full`, `indianamap_ortho_2023`, `smart_lab_facilities` photos, `study_potr_interior_labs`, `study_cad_and_civil_evidence`)
+- audit/potter_engineering/second_pass/sources/: saved 8 downscaled JPEG reference snapshots/sheets (`ecn_cam18_2015_potter_west_full.jpg`, `ecn_cam68_2020_potter_ne_tower_4kcrop.jpg`, `purdue_exterior_full_potr_dscf1157.jpg`, `indianamap_ortho_potter_2023.jpg`, `smartlab_potr141_interior_sheet.jpg`, `study2016_potr_labs_interior_sheet.jpg`, `study2016_cad_evidence_sheet.jpg`, `study2016_p067_civil_and_p271_minutes.jpg`, each `150-343 KB`)
+- research/second_pass/buildings/potter_engineering/research_report.md: recorded closure of modeler `RESEARCH REQUEST 1..6` and ranked evidence gaps
 
 Verified:
-- Read dossier (`research/second_pass/buildings/potter_engineering/README.md`, `interior_layout.md`), `audit/potter_engineering/second_pass/{reference_index.json,coverage_matrix.md,viewpoint_log.json,discrepancy_checklist.md,status.json,HANDOFF.md,change_log.md,lidar_face_calibration.json,lidar_edges.json}`, and `sources/*_index.json`.
-- `python audit/second_pass_rossen_next30/tools/git_sync.py --building potter_engineering --status` -> confirmed zero `review_r*` folders exist yet (`status.json` `reviews: []`, `r02` currently building/rendering).
+- Visually inspected every saved image and composite sheet in `audit/potter_engineering/second_pass/sources/` via `read_file`; excluded false-positive photos (`ennead_dudley_ext_0007.jpg` = Knoy Hall; `potter_study.pdf` p. 108 = Grissom Hall; pp. 86-104 = Young/Stewart/Schleman Halls; `lambertus_hall` `maps_northeast_context_2025.png` = Knoy Hall).
+- Calibrated architectural CAD (`potter_study.pdf` pp. 121, 177, 179) against the `30 * 5'-4" = 160'-0" = 48.768 m` East precast span (`51.267 px/m`) and verified `49.68 m` West-brick-to-East-fin width against Purdue GIS (`49.60 m`, `0.08 m` agreement).
 
 Unverified:
-- All 12 ranked evidence gaps listed below remain open at initial handover prior to gap-closing research passes.
+- Standalone interior photographs of Malott Commons (`102`/`1H01`) and K.S. Fu Room `234`: `https://engineering.purdue.edu/ECN/Resources/Tools/RAT/Entities/Potter` returned `HTTP 401 Unauthorized` (Purdue login required; skipped per brief section 6).
+- Post-2017 ground-level photograph of the narrow West alley between WALC and Potter (no public Street View, Wikimedia Commons, Mapillary, or ECN cam enters the pedestrian canyon after WALC's 2017 completion; geometry is fully constrained by pre-WALC 2015 `cam18` + 2016 WALC/Potter civil site plan p. 67 + 2023 IndianaMap 3-inch leaf-off ortho).
+- Post-2017 permanence of North F3 window AC units (modules 1 & ~6 from west): no post-2017 ground photo looks into Potter's north service court; `potter_study.pdf` p. 68 confirms northern F3 air handlers `ACP-7`/`ACP-8` ran near max capacity even in winter, explaining supplemental window AC units.
+- Exact dimensioned exterior elevation sheet: none included in `potter_study.pdf` or `potter_supplemental_study.pdf`, so window sill/head heights remain perspective-rectified (`+/-0.25 m`) constrained by `14'-0"` floor-to-floor and `5.4 sf` window area.
 
 Skipped (out of scope):
-- Re-sourcing facts already backed by primary evidence in the existing first-pass and Opus modeler second-pass dossier (settled per brief 1.7 "Joining a building already in progress").
-- Editing `audit/potter_engineering/second_pass/{coverage_matrix.md,viewpoint_log.json,discrepancy_checklist.md}` (owned by the modeler per handover `8f2946d5`; research findings go into `research/second_pass/buildings/potter_engineering/`, `audit/potter_engineering/second_pass/sources/`, and `audit/potter_engineering/second_pass/reference_index.json`).
+- Editing `audit/potter_engineering/second_pass/{coverage_matrix.md,viewpoint_log.json,discrepancy_checklist.md}` (outside research write set per brief 1.7 and handover `8f2946d5`; all findings delivered to the modeler via dossier + `reference_index.json` + `RESEARCH ANSWER 1..6`).
 
 Concerns:
-- Initial `RESEARCH READY` handover checkpoint: 12 evidence gaps (including modeler `RESEARCH REQUEST 1..6`) remain queued for active investigation below.
+- None blocking modelling; waiting on modeler `r02` review / `r03` integration for any follow-up `RESEARCH REQUEST`s.
 
 ---
 
-## Ranked Evidence Gap List (Highest Visual / Score Impact First)
+## Resolution Summary for Ranked Gaps & Modeler Requests 1-6
 
-No independent review (`review_r*`) has run yet (`HANDOFF.md:74`, `status.json:15`). Gaps are compiled from the dossier (`README.md`, `interior_layout.md`), `coverage_matrix.md`, `discrepancy_checklist.md` (items 1-20), `reference_index.json`, `HANDOFF.md`, and `change_log.md`.
+1. **Gap 1 / REQUEST 3 (West Facade, `[3]+[3]` Brick Windows, West Plaza Deck & `1S05`) — CLOSED:**
+   - Pre-WALC ECN `cam18` (`ecn_cam18_2015_potter_west_full.jpg`, Jan/Mar 2015) + registered plans (`study2016_cad_evidence_sheet.jpg`) + IndianaMap 3-inch ortho (`indianamap_ortho_potter_2023.jpg`) + p. 67 civil plan (`study2016_p067_civil_and_p271_minutes.jpg`) establish:
+     - **West Brick Wing (`x = 8.7, y = 19.15..42`):** **Two triplets (`[3]+[3] = 6` windows/row)** at both F2 and F3 (`y ~ 29.6, 30.9, 32.2 m` in Rm 262/360 and `y ~ 35.8, 37.1, 38.4 m` in Rm 248/348; `r01/r02` had only 3/row); on F1, **3 windows (`y ~ 24.2, 26.8, 29.3 m`)** behind a `1.6 m` sunken basement lightwell curb (`x = 7.1..8.7, y = 22.8..30.6`) and blank brick north of `30.6`.
+     - **West Precast (`x = 8.7, y = -4.62..19.15`):** Confirmed **14 modules** (fins project `0.406 m` west to `x = 8.29 m`); F1 has **5 small windows (`y ~ 6.2, 9.5, 12.7, 15.8, 18.2 m`)** and blank brick at `y = -7.5..-0.6` and `2.6..5.2`.
+     - **Rounded SW Stair `1S05` (`x = 3.4..8.7, y = -0.6..2.6`):** Strictly **1-storey internal stair headhouse** (`B-M-F1`, absent on F2) with **0 exterior doors and 0 exterior windows** on Existing F1 Plan (`p. 54`, surrounded by shrubs on p. 67 civil plan; interior door at `x = 8.7, y ~ 0.6..1.5`).
+     - **West Plaza Deck (`x = 0.42..8.7, y = 19.3..45.4`):** Bounded by a **red-brown brick perimeter parapet wall with pale precast coping** (`ecn_cam18_2015_potter_west_full.jpg`), 3 deciduous trees in a raised south-west planter (`y = 19.3..30.5`), dividing curb at `y ~ 30.5`, and single white skylight/curb at `x ~ 4.5, y ~ 33`.
 
-### Gap 1: West facade (`x = 8.7`, `y = -7.5..42`) and south-projection west return — no ground or oblique photo
-- **Face / feature:** Main west precast run (`y = -4.62..19.15`, 14 modules, 6 F1 brick windows + 1 blank bay), west brick run (`y = 19.15..42`, 3+3 upper small windows at `y = 29.1..30.9`, 7 F1 small windows including 6 for Room 141 at estimated `y = 23.75..36.25`), and west face of south projection (`y = -7.5..2.15`).
-- **Missing or doubtful:** Zero photographs of the west elevation (two Street View queries resolved inside WALC; `context_download_index.json`). Opening counts, F1 window positions, blank bay location, and brick/precast transitions rely solely on 2016 floor-plan wall ticks and 2018 LiDAR.
-- **Where flagged:** `README.md:41-43,75,105,178`; `interior_layout.md:70`; `coverage_matrix.md:20,47`; `discrepancy_checklist.md` items 5, 14; `change_log.md:77`.
-- **Likely score impact:** High (0.5-1.5 pts exterior under *Windows and openings* 3.0 and *Consistency across views* 1.0; `reference_coverage` gate risk).
+2. **Gap 2 / REQUEST 4 (East Facade Module Count, F1 Windows & Discrepancy Item 19) — CLOSED:**
+   - Confirmed **30 precast modules** (`160'-0" = 48.768 m`).
+   - **East F1 has 13 small windows (not 15):** Bays 1 (`1H02`, `y = 2.7..6.0`) and 14 (`122` N bay, `y = 44.9..48.2`) are **blank brick**; Bays 2-13 (`y ~ 7.6..43.3`) have 12 windows; Bay 15 (`1H03`, `y ~ 49.7`) has 1 window.
+   - **Discrepancy Item 19 solved:** CAD building width from West Brick (`x = 8.70 m`) to East Precast Fin / Corner Brick outer face is **`49.68 m` (`x = 58.38 m`)**, matching GIS (`58.30 m`) to `0.08 m`. F2-F3 precast fin tips/cornice sit flush with the `58.30..58.38 m` NE/SE corner brick bays while F1 brick piers (`~58.12 m`) and F1 brick window wall (`~57.92 m`) recess beneath the F2 spandrel (`purdue_exterior_full_potr_dscf1157.jpg`). Apparent LiDAR `p90` at `59.1 m` is unclassified class-1 tree branches overhanging the east parapet (`p50` median is `+0.33 m`).
 
-### Gap 2: East precast facade (`x = 58.3`, `y = 2.67..51.19`) — oblique-only photos, module count (`30` vs `29`), and GIS vs LiDAR face line (`x = 58.3` vs `~59.1`)
-- **Face / feature:** Full east elevation (`x = 58.3`), precast module rhythm, 15 F1 brick windows, and east building line.
-- **Missing or doubtful:** (a) Seen only at steep obliques (`purdue_exterior`, `sv_north_entry_2017`, `sv_southeast_entry_2017`) with tree occlusion; module count (`30`, `+/-1` module, `<=1.5%` spacing difference vs `5'-4"`) comes from plan ticks. (b) Discrepancy item 19: GIS footprint places east face at `x = 58.3`, whereas 2018 LiDAR roof returns reach `x ~ 59.0-59.14` (`lidar_face_calibration.json` fits east edge `+0.84 m` and west edge `+0.38 m` outside GIS, `main_block_fit` `+1.22 m` wider than GIS; first pass had `x_max = 58.872`). Cause of the ~0.6-0.8 m difference is unresolved.
-- **Where flagged:** `HANDOFF.md:75`; `README.md:178-179`; `coverage_matrix.md:14,48`; `discrepancy_checklist.md` items 13, 19; `change_log.md:22-23,75`; `lidar_face_calibration.json:6-58,423-426`.
-- **Likely score impact:** High (0.3-1.0 pts exterior under *Windows and openings* 3.0 and *Proportions, massing and roof* 2.0; `no_unresolved_material_discrepancy` gate risk).
+3. **Gap 4 / REQUEST 1 & REQUEST 2 (POTR Interior Photos & Malott Commons Location) — CLOSED:**
+   - **Malott Commons (`REQUEST 2`):** Proven via 2011 POTR Directory (`OPP: 110, 114, 118`) + `potter_study.pdf` p. 49 (2012 Malott gift to OPP) + p. 54 Existing F1 Plan (`110` replaced by **open pink `COE Flex Space` `102`, `732 SF`, `x = 50.3..58.3, y = 6.0..17.2` with ZERO west corridor wall into `1H01`**, 3 east windows) + p. 271 CoE Minutes item 16 (laptop/small-table teaming lounge, terrazzo + carpet tile). Also `1H01` west wall (`x = 48.2, y = 2.7..6.0`) has **3 small windows** onto the south terrace.
+   - **Interior Photos (`REQUEST 1`):** Saved `smartlab_potr141_interior_sheet.jpg` (`POTR #141` SMART Lab: tan striped carpet tiles, beige walls, 2x4 ceiling/troffer rows, metal workbenches, 3D printers, cubicles, robot pool) and `study2016_potr_labs_interior_sheet.jpg` (`1E01` + POTR rooms `205, 231, 254, 256, 263, 277, 337, 337A`: 2x4 acoustic grid/troffers vs exposed concrete waffle slabs, speckled VCT, flush oak doors in dark frames, red-orange/blue-grey/olive metal lab cabinets) + stairwell exposed aggregate walls (`pp. 159, 188`).
 
-### Gap 3: West plaza deck (`x = 0.42..8.7`, `y = 19.3..45.4`) and rounded SW stair `1S05` (`x = 3.4..8.7`, `y = -0.6..2.6`) — estimated heights, railings, and deck details
-- **Face / feature:** Elevated plaza deck over basement rooms `B047-B049` (parapet/rail, skylights/planters, paving) and rounded above-grade stair headhouse `1S05`.
-- **Missing or doubtful:** No close-up photos; LiDAR on `1S05` and plaza rail is partially obscured by trees (`rail height +/-0.5 m`, `1S05` height/door/roof details estimated, deck finish estimated). `potter_supplemental_study.pdf` (92 pages, 2017 food-service/WALC-side options) has not yet been fully inspected for existing-condition west-plaza drawings or photos.
-- **Where flagged:** `coverage_matrix.md:21-22,50`; `discrepancy_checklist.md` items 4, 15; `interior_layout.md:40,47,113`; `change_log.md:37-38,76`.
-- **Likely score impact:** Medium-High (0.3-0.8 pts exterior in `west`, `northwest`, `southwest`, `eye_west` under *Signature architecture* 2.5 and *Proportions, massing and roof* 2.0).
+4. **Gap 7 / REQUEST 6 (NE & SE D-Tower Slot Windows) — CLOSED:**
+   - 4K `ecn_cam68_2020_potter_ne_tower_4kcrop.jpg` + `purdue_exterior_full_potr_dscf1157.jpg` + CAD plans prove **both** NE (`1S02`) and SE (`1S01`) D-towers have **0 slots on their curved noses or west walls**, and **1 single vertical stack of narrow slot windows (1 at F2, 1 at F3) on their straight east wall (`x = 52.7`, facing `+X` east)** ~1.3 m from the re-entrant corner above the F1 egress door (`r01/r02` had 2 slots/floor on the curved noses).
 
-### Gap 4: Signature interior spaces (`Malott Commons`, `K.S. Fu Room 234`, `Room 141`, `Lobby 1H01`) — zero interior photos and estimated Malott Commons location
-- **Face / feature:** Interior F1-F3 public/signature spaces, Malott Commons placement, ceiling height (`2.75 m` above slab), and furnishings.
-- **Missing or doubtful:** (a) Malott Commons (dedicated 2012) is unlabelled on the 2016 floor plans and placed in `1H01` east lobby as an `[Est]` estimate (`discrepancy_checklist.md` item 11). (b) No interior photographs found yet for Malott Commons, K.S. Fu Room 234, Room 141 (Siegesmund Library / post-2017 SMART "POTR lab"), or terrazzo corridors; SMART Lab video frame and uninspected pages of `potter_study.pdf` (282 pp.) / `potter_supplemental_study.pdf` (92 pp.) / Purdue 2012 dedication news not yet exhausted. (c) Ceiling height `2.75 m` and room furnishings/present occupant of Room 141 are `[Est]`.
-- **Where flagged:** `README.md:170-175,179`; `interior_layout.md:18,21,36,67,70,81,89,102,118-131`; `coverage_matrix.md:38,42-43,51`; `discrepancy_checklist.md` items 10, 11; `change_log.md:50-52,78`.
-- **Likely score impact:** Medium-High (0.4-1.2 pts interior under *Layout follows evidence* 3.0 and *Signature interior spaces* 2.0 if study PDFs or Purdue archives show actual location/appearance).
-
-### Gap 5: Window sill/head heights (`+/-0.3 m`), sash profiles, precast panel relief, and south F1 7-bay storefront divisions
-- **Face / feature:** Repetitive precast modules (`P`), upper window openings (`0.85 x 0.60 m`, sills `5.65 / 9.90 m`), `1'-4"` hoods, sloped sills, F1 square windows (`0.75 x 0.75 m`), and south F1 7-bay storefront (`S-G1..G7`, head `3.30 m`).
-- **Missing or doubtful:** Vertical heights derived from oblique Street Views (`+/-0.3 m`) and text area (`5.4 sf`); exact panel recess depth (`0.41-0.71 m`), sloped sill profile, and south storefront mullion/transom spacing not checked against section/elevation drawings in `potter_study.pdf` (e.g., p. 64 `"ELEVATION"`, pp. 117-199) or `potter_supplemental_study.pdf` (p. 25 `"ELEVATION"`).
-- **Where flagged:** `README.md:49-51,77,87-89,97,99,164-166,178`; `coverage_matrix.md:49`; `discrepancy_checklist.md` item 12; `change_log.md:76`.
-- **Likely score impact:** Medium (0.2-0.6 pts exterior under *Windows and openings* 3.0 and *Signature architecture* 2.5; also governs interior ceiling clearance).
-
-### Gap 6: Public corner entrances (`1H03` NE, `1H02` SE), `study_2016_ramp.jpeg` corner registration, and conflicting study compass labels
-- **Face / feature:** NE and SE recessed brick portals, projecting precast canopies and square supports, concrete stairs/ramps/rails, and door/transom divisions.
-- **Missing or doubtful:** `study_2016_ramp.jpeg` has `viewpoint: null` (`unregistered` in `reference_index.json:220-224` and `viewpoint_log.json:144-148`); 2016 study text conflicts on main-entrance direction (printed p. 48 "southwest" vs p. 52 "southeast"); NE canopy LiDAR height (`~3.5-4 m`) is marked uncertain; post-2017 accessible ramp/step changes around WALC/Grant St unverified.
-- **Where flagged:** `README.md:22,27,53,76,102`; `reference_index.json:218-224`; `viewpoint_log.json:144-151`; `coverage_matrix.md:12,15`.
-- **Likely score impact:** Medium (0.2-0.5 pts exterior in `northeast`, `southeast`, `eye_north`, `eye_south` under *Signature architecture* 2.5).
-
-### Gap 7: NE and SE rounded "D" brick stair towers (`1S02`, `1S01`) — vertical slot counts and hidden curve faces
-- **Face / feature:** Convex outer brick walls and straight returns of NE (`x = 48.2..52.7, y = 51.75..59.4`) and SE (`x = 48.35..52.7, y = -5.46..2.15`) stair towers.
-- **Missing or doubtful:** Complete vertical slot count per floor/landing and angular placement on tree-obscured/unseen curve segments (`discrepancy_checklist.md` item 16; `README.md:100-101,162` models 2 slots/floor F1-F3 on NE east curve and SE south curve). Ground/F1 slot presence behind canopies/trees needs verification on F1/F2/F3 plan strips and leaf-off imagery.
-- **Where flagged:** `README.md:100-101,162`; `discrepancy_checklist.md` item 16; `change_log.md:32,77`.
-- **Likely score impact:** Medium (0.2-0.5 pts exterior under *Signature architecture* 2.5 and *Windows and openings* 3.0).
-
-### Gap 8: North-face window AC / louver inserts (`P-X`, discrepancy item 20) and post-2017 facade exceptions
-- **Face / feature:** F3 window AC units on north precast face (modules 1 and ~6 from west) and potential louvers/inserts behind tree-obscured bays (modules 2-3, 7-18) or other faces.
-- **Missing or doubtful:** East AC unit position has `+/-1` module uncertainty; modules hidden by summer trees in 2017 Street View and post-2017 permanence of AC units are unverified.
-- **Where flagged:** `README.md:51,98`; `HANDOFF.md:10-12,76`; `discrepancy_checklist.md` item 20; `change_log.md:76`.
-- **Likely score impact:** Low-Medium (0.1-0.3 pts exterior in matched north comparisons).
-
-### Gap 9: NW loading dock (`1H04`) and red sloped metal enclosure (`NW-R`, `x = 18.5..22.5`, `y = 51.75..55.1`)
-- **Face / feature:** One-storey NW loading dock canopy/recess (`x = 6..18.3, y = 42..46.5`) and adjacent red standing-seam sloped enclosure over basement areaway `B038A`.
-- **Missing or doubtful:** Dock canopy depth (`+/-0.3 m`), deep-shadow service door configuration (`1H04`), dock apron depression (`~0.3 m` omitted per `sp_render` ground rule), and exact roof slope, side-wall openings, function, and post-2017 permanence of the red metal lean-to.
-- **Where flagged:** `README.md:55,103-104`; `interior_layout.md:50,54,60`; `coverage_matrix.md:23-24`; `discrepancy_checklist.md` items 6, 7; `change_log.md:76`.
-- **Likely score impact:** Low-Medium (0.1-0.3 pts exterior in `northwest` and matched dock view).
-
-### Gap 10: Penthouse "T" (`401`/`401A`/`4S04`) cladding/openings and rooftop mechanical equipment
-- **Face / feature:** T-shaped mechanical penthouse (`strip x = 27.3..39.9, y = 11..43, roof 18.3 m`; `west arm x = 15..27.3, y = 31..39, roof 17.2 m`) and main/penthouse roof equipment.
-- **Missing or doubtful:** Plan-vs-LiDAR outline offset (`+/-0.3 m` on 1 m LiDAR grid, `discrepancy_checklist.md` item 1); north, east, and west penthouse wall cladding/louvers/windows lack close oblique photos; rooftop units/vents are unresolved beyond coarse Esri World Imagery / 2018 LiDAR blobs (IndianaMap higher-res leaf-off orthophotos and study mechanical/roof pages pp. 58, 62, 65, 117, 141, 189 not yet cross-checked).
-- **Where flagged:** `README.md:56,71,110`; `coverage_matrix.md:26-27,41`; `discrepancy_checklist.md` item 1; `change_log.md:21-22,33`.
-- **Likely score impact:** Low-Medium (0.15-0.4 pts exterior in `roof` and distant obliques under *Proportions, massing and roof* 2.0).
-
-### Gap 11: Interior partition hand-tracing (`+/-0.5 m`), door placements, and below-grade mezzanine `M060` registration (`+/-1 m`)
-- **Face / feature:** F1-F3 interior wall lines, corridor doors, and documented below-grade mezzanine `M060` (`interior_layout.md`).
-- **Missing or doubtful:** Partitions were hand-traced (`+/-0.5 m`) from small-scale 2016 space plans; corridor door positions are estimated; mezzanine `M060` page registration has `3-4 m` raw shift (`+/-1 m` fitted to `B060A`). Larger-scale architectural/renovation base plans in `potter_study.pdf` (pp. 68-199) and `potter_supplemental_study.pdf` (pp. 16-80) have not yet been checked for vector walls, door swings, and column grids.
-- **Where flagged:** `interior_layout.md:8-9,61`; `status.json:8`; `discrepancy_checklist.md` items 14, 18; `change_log.md:48,78`.
-- **Likely score impact:** Low-Medium (0.1-0.3 pts interior under *Layout follows evidence* 3.0).
-
-### Gap 12: Material/colour specification cross-check and canonical dossier file placement
-- **Face / feature:** Exterior precast cream vs overcast grey-green appearance, brick/mortar spec, canopy fascia, interior terrazzo/VCT/carpet finishes, and dossier completeness in `research/second_pass/buildings/potter_engineering/`.
-- **Missing or doubtful:** Material/finish specifications in uninspected assessment pages of `potter_study.pdf` / `potter_supplemental_study.pdf` not yet extracted; `coverage_matrix.md:28` mislabels `archives_166` as `b/w` (it is a colour photo); `coverage_matrix.md`, `viewpoint_log.json`, and `discrepancy_checklist.md` are missing from `research/second_pass/buildings/potter_engineering/`.
-- **Where flagged:** `README.md:60-63,112-113,121-125`; `coverage_matrix.md:28,42`; `AGENT_BRIEF.md:140,375-379`.
-- **Likely score impact:** Low (0.1-0.25 pts under *Materials and colour* 1.5 and reviewer traceability).
+5. **Gaps 6, 8, 9, 10, 11, 12 (Entrances/Ramp, North AC, NW Dock, Penthouse Cladding, CAD Doors, Materials) — CLOSED / BOUNDED:**
+   - **Penthouse T (Gap 10):** `ecn_cam18_2015_potter_west_full.jpg` proves the tall N-S penthouse (`401`) is **cream/buff ribbed precast concrete with continuous vertical fins (`15` W, `6` S) and upper cornice**, while the lower West Arm (`4S04`) is **windowless red-brown brick**; IndianaMap 3-inch ortho gives exact rooftop exhaust stack coordinates.
+   - **Entrances & Ramp (Gap 6):** `study_2016_ramp.jpeg` registered to `[22, -13] m`, heading `65 deg` (`106 ft` west of SE entry per pp. 60, 64, 67; p. 60 "southwest" confirmed typo for "southeast"); NE canopy has 3 fascia panels (`cam68`), SE canopy has 4 (`POTR-DSCF1157`).
+   - **North AC (`REQUEST 5` / Gap 8):** Unobtainable post-2017 photo; mechanical basis documented (`p. 68` `ACP-7`/`ACP-8`).
