@@ -122,6 +122,12 @@ VIEWS = [
          note="portico back wall: F01 doors and F02 windows"),
     look("g_rear_entrance", "glazing", W(6.0, -19.5, 1.7), W(-1.2, -10.0, 3.0), ("h", 60.0),
          note="SE rear wing: raised stair-bay door on the half landing, side flight with brick cheek wall"),
+    look("g_rear_projection", "glazing", W(12.0, -31.0, 1.7), W(19.48, -11.07, 11.5), ("h", 56.0),
+         note="rear central projection from the rear (SE side): F01-F03 window strips with brick spandrels, attic "
+              "windows in the frieze, pilasters, pediment with oculus (the Elliott Hall connector is not part of "
+              "this asset, so the ground storey it hides is exposed)"),
+    look("g_portico_side", "glazing", W(4.0, 18.5, 1.7), W(12.68, 11.3, 7.5), ("h", 60.0),
+         note="SE side return of the portico: anta, side door, loggia openings, entablature return"),
 ]
 for lv, z in zip(("G", "F01", "F02", "F03"), F):
     VIEWS.append(dict(name="c_plan_" + lv, group="cutaway", loc=W(19.48, 2.5, 60.0), heading=HV, pitch=-90.0,
