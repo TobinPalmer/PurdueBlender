@@ -185,13 +185,26 @@
       "perspective": "oblique",
       "capture_date": "1961-1962",
       "limitations": "Distant 1961-62 aerial crop; confirms 3-story West wall under hipped roof and 2-story North Wing massing, but resolution cannot count individual West/North windows."
+    },
+    {
+      "id": "S21",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s21_cso_marriott_09_west_facade_close.jpg",
+      "faces": ["west (SW corner pier + southernmost Bays 1-2 on 1F & 2F + downspout + South eave profile)"],
+      "position_campus_m": [-266.0, -326.0, 2.2],
+      "heading_deg": 90,
+      "pitch_deg": 4,
+      "distance_m": 26.8,
+      "elevation_type": "eye_level",
+      "perspective": "frontal",
+      "capture_date": "post-2012",
+      "limitations": "Framed through Marriott Hall's east curtain wall; covers SW corner and southernmost 2 West bays (Bays 1-2) up to 3F sill band, leaving Bays 3-13 and North Wing West wall outside the window frame."
     }
   ],
   "missing_viewpoints": [
     {
-      "face": "west (Main Block V12->V01 along S. Russell St & North Wing West wall V02->V03)",
-      "reason": "No close-up public ground-level photograph along the 100-200 S. Russell St block was found on Wikimedia Commons, Flickr, Purdue websites, or Purdue e-Archives (Purdue Exponent returned HTTP 429; unofficial Street View endpoints are prohibited by brief section 6).",
-      "partial_evidence": "S01 & S02 show SW corner brick/water-table/belt-course/cornice wrap onto the West face; S15 & S17 (2023 leaf-off orthophotos) show the unbroken West clay-tile hip eave and a central concrete entrance landing + south-running ADA ramp at Y=-301.5..-311.5 m (opposite East central Bay 7); S18 (LiDAR) measures West grade (-0.75 m along Russell St sidewalk) and exact West hip slope (28.5 deg); S19 confirms 3-story West brick facade under hip roof."
+      "face": "west (Main Block central/northern Bays 3-13 along S. Russell St & North Wing West wall V02->V03)",
+      "reason": "S21 directly verifies the West facade's SW corner pier (~2.15 m), ~4.15 m bay module, 1F/2F 2x3 windows, 1F soldier-brick tablets, water table, belt courses, and Bay 1-2 downspout across S. Russell St, but no public non-Street-View ground photo covers central/northern Bays 3-13 or V02->V03.",
+      "partial_evidence": "S21 confirms the West facade uses the exact same ~2.15 m end pier + ~4.15 m bay rhythm and trim as the 13-bay East facade; S15 & S17 (2023 leaf-off orthophotos) prove an unbroken West hip eave (no roof portico) and locate the central concrete entrance landing + south-running ADA ramp at Y=-301.5..-311.5 m (Bay 7); S18 (LiDAR) measures West hip slope (28.5 deg) and belt/wall ledges."
     },
     {
       "face": "north_wing_north (V03->V04 facing W. Third St / Duhme Hall)",

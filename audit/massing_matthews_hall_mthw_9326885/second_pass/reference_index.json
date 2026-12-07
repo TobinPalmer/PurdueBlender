@@ -322,6 +322,22 @@
       "local_path": "audit/matthews_hall_mthw_9326885/sources/feature_235_wgs84.json",
       "size_px": null,
       "sha256": "f8e659a20a22a0a73747bff0e4bb171e3e0b82d5d2810a7e859bda15ca9577b8"
+    },
+    {
+      "id": "S21",
+      "title": "CSO Architects Marriott Hall Lavazza cafe window view looking East across S. Russell St at Matthews Hall West facade",
+      "url": "https://www.csoinc.net/projects/marriott-hall/",
+      "image_url": "https://www.csoinc.net/wp-content/uploads/2026/02/09_Marriott_Hall.jpg",
+      "provider": "CSO Architects project portfolio (also retained in origin/master Marriott Hall dossier)",
+      "author": "CSO Architects",
+      "license": "Architect portfolio image; retained as review reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "post-2012 (modern summer daylight)",
+      "faces_shown": ["west (SW corner pier, southernmost 2 bays on 1F & 2F, 2x3 olive-taupe windows, 1F soldier-brick tablets, 0.95 m water table, 1F/2F belt course, 2F slip sills, 3F sill band, downspout between Bays 1-2, and South 1.05 m eave profile)"],
+      "viewpoint_approx": {"position_campus_m": [-266.0, -326.0, 2.2], "heading_deg": 90, "type": "eye-level close frontal"},
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s21_cso_marriott_09_west_facade_close.jpg",
+      "size_px": [1920, 1080],
+      "sha256": "f52c3e2288c0f46327cc6d66a5d5be5ad20e8480ef4fb725968f3cd13b05ca39"
     }
   ]
 }

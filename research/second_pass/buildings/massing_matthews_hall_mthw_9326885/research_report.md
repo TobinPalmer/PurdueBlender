@@ -26,14 +26,15 @@ Changed:
 - audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s17_esri_z20_gis_fid235_overlay.jpg: Esri World Imagery zoom-20 mosaic with GIS FID 235 14-vertex overlay (659x1059)
 - audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s18_usgs_3dep_2017_lidar_sections.jpg: USGS 3DEP 2017 native EPSG:2968/6360 LiDAR height DSM and N-S / E-W cross-sections (1500x1100)
 - audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s19_earchives_2176_nw_aerial_1961.jpg: Purdue e-Archives pbuildings/2176 1961-62 distant NW aerial past Duhme Hall (598x510)
+- audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s21_cso_marriott_09_west_facade_close.jpg: CSO Architects Marriott Hall cafe window photo looking East across S. Russell St at MTHW West facade Bays 1-2, SW corner pier, soldier tablets, and downspout (1920x1080)
 
 Verified:
 - `python step3_native_lidar.py` & `python step4_lidar_rasters_and_arcgis.py` -> clipped 39,103 native USGS 3DEP points (`USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_29951885_12.laz`); measured perimeter ground `190.25 m NAVD88` (`624.18 ft`), Main flat deck `17.91 m` (`n=1,827`), 4 hip slopes `28.52-29.14 deg` (`H=14.15-14.47 m` at FID 235 drip), central skylight/penthouse `19.02-19.35 m`, junction penthouse `13.24 m`, North Wing roof `10.09 m` / parapet `10.28 m`, North belt ledge `5.50 m`, and NE projection `6.48 m`
 - `python step13_exact_eave_overhang_proof.py` & `python step13b_wall_lidar_hist.py` -> confirmed FID 235 matches Main Block roof drip line (`p01/p05` within `0.07 m` on W/E) and North Wing parapet line, while Main Block brick walls are inset `1.05 m +- 0.08 m` (`23.70 x 56.33 m` brick plan; verified independently by 3D perspective projection on S01, orthographic profile on S10, sub-eave LiDAR wall/belt returns, and 47,404 gross sq ft check)
-- `python step12d_finalize_sources_list.py` -> verified all 19 JPEG snapshots in `audit/massing_matthews_hall_mthw_9326885/second_pass/sources/` are `<= 2048 px`, `< 1.25 MB`, visually inspected via `read_file`, with recorded SHA-256 digests
+- `python step12d_finalize_sources_list.py` & `python step15_save_s21.py` -> verified all 20 JPEG snapshots (`s01`-`s19`, `s21`) in `audit/massing_matthews_hall_mthw_9326885/second_pass/sources/` are `<= 2048 px`, `< 1.25 MB`, visually inspected via `read_file`, with recorded SHA-256 digests
 
 Unverified:
-- Direct modern street-level window counts and West central door detail along S. Russell St (`56.33 m` Main Block West wall) and North Wing West/North walls (`V02->V03`, `V03->V04`): constrained by leaf-off ortho (`S15`), LiDAR (`S18`), SW corner wraps (`S01`/`S02`), and 1961 distant aerial (`S19`), but no close ground-level public photo was found without prohibited Street View endpoints
+- Direct modern street-level window counts for West Main Block central/northern Bays 3-13 (Bays 1-2, SW pier, trim, soldier tablets, and downspout are now directly verified by `S21`!) and North Wing West/North walls (`V02->V03`, `V03->V04`): constrained by `S21` module, leaf-off ortho (`S15`), LiDAR (`S18`), and 1961 distant aerial (`S19`), after checking 39 neighbor Hagle/Marriott/Duhme/Beering/NPEB images
 - Lower step/ramp apron of East central Bay 7 entrance (`MTHW6`) and lower walls of NE 1-story projection (`V05-V08`): screened by Founders Park foliage, shrubs, and Loeb Fountain spray in available photos (`S10`-`S13`)
 
 Skipped (out of scope):
