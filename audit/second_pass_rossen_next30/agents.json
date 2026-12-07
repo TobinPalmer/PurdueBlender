@@ -1,7 +1,7 @@
 {
   "coordinator": "caedf53d-cd98-484b-9f9e-864ecb70a98c",
   "model": "Antigravity Opus 5.5 (inherit), TypeName self",
-  "updated_at": "2026-12-07T05:18:35+00:00",
+  "updated_at": "2026-12-07T06:24:28+00:00",
   "agents": [
     {
       "building_id": "mechanical_engineering",
@@ -82,6 +82,69 @@
       "conversation_id": "a13ac93f-37d1-4e5b-b2b7-fd857a1ca218",
       "launched_at": "2026-12-07T05:18:35+00:00",
       "state": "running"
+    },
+    {
+      "building_id": "american_railway_building",
+      "rank": 22,
+      "wave": 2,
+      "conversation_id": "44c39c05-3820-4f09-9eac-e5ec8c66843b",
+      "launched_at": "2026-12-07T06:24:24+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "psychological_sciences",
+      "rank": 24,
+      "wave": 2,
+      "conversation_id": "0873d7ff-89d4-4212-823e-213a9930e5b8",
+      "launched_at": "2026-12-07T06:24:25+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "lawson_hall",
+      "rank": 26,
+      "wave": 2,
+      "conversation_id": "fb59ef2e-8bc2-491e-aef0-28f4f892c1a6",
+      "launched_at": "2026-12-07T06:24:25+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "hicks_library",
+      "rank": 28,
+      "wave": 2,
+      "conversation_id": "d8b4514a-82ae-4a9d-92ce-05257cd3e087",
+      "launched_at": "2026-12-07T06:24:26+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "math_sciences",
+      "rank": 30,
+      "wave": 2,
+      "conversation_id": "77675a53-9589-46d1-9714-53e7b87e4bd9",
+      "launched_at": "2026-12-07T06:24:26+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "massing_union_club_hotel_0d22460",
+      "rank": 32,
+      "wave": 2,
+      "conversation_id": "f249dab7-dc22-4cc3-a416-538fe7c9338c",
+      "launched_at": "2026-12-07T06:24:27+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "peirce_hall",
+      "rank": 34,
+      "wave": 2,
+      "conversation_id": "f05851aa-65bf-4ccf-b2d4-6438faf01e90",
+      "launched_at": "2026-12-07T06:24:28+00:00",
+      "state": "running",
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
     }
   ]
 }
