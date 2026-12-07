@@ -1,11 +1,11 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/hovde_hall/README.md: linked split-research exterior/interior additions and updated source count (78 sources)
+- research/second_pass/buildings/hovde_hall/README.md: linked split-research exterior/interior additions and Request 7–8 calibrations; updated source count (79 sources)
 - research/second_pass/buildings/hovde_hall/second_pass_findings.md: added calibrated 6-bay SE/NW end-face CAD/photo schedule (`purdue_footprint.json`, `pbuildings/405, 374, 388, 604`, `commons:77510`), reconciled full-width (`u=12.10..26.86`) SW rear limestone projection, pediment, keystoned oval oculus (`z=17.40m`) & `F01` Elliott bridge (`2018 LiDAR`, unmasked `2019` SV, `pbuildings/404`), measured SE Bay 5 Staff Entrance stoop (`z=1.64m` LiDAR) vs NW Bay 5 asymmetry, and shrub-free 1937 NE front pavilion G windows (`debris/25666`)
-- research/second_pass/buildings/hovde_hall/interior_layout.md: preserved `r01` as-built model description and appended 34 BEP/archival `HOVD` room numbers (`HOVD 200` President, `HOVD 247` Trustees in NW wing, `HOVD 100` Provost), stairwell/exit/elevator topology, 1942 lobby John Purdue portrait + F02 presidential portrait gallery, 1947 F03 completion & attic evidence, and 1960s/2016/2026 interior photos
-- research/second_pass/buildings/hovde_hall/research_report.md: updated gap ledger with closed items, archival proof, and documented unobtainables
-- audit/hovde_hall/second_pass/reference_index.json: added 19 verified sources (total 78; e-Archives images kept analysis-only in cache)
+- research/second_pass/buildings/hovde_hall/interior_layout.md: updated modelled layout description to `r02` per Request 8(d) (`pada 179/196/197` Trustees' Room armchairs, 3 uplighter-bowl pendants, continuous corridor-wall photo row, centred SE double door with fluted pilasters & corniced overdoor, removal of unsourced walnut seal panel; `F02` 12 past-president portraits; `F01` Hovde plaque; `G -> F01` dog-leg stair with `1.99 m` half-landing) alongside the 34 BEP `HOVD` room numbers, stairwell/exit/elevator topology, 1947 `F03` completion evidence, and 1960s/2016/2026 interior photos
+- research/second_pass/buildings/hovde_hall/research_report.md: updated gap ledger with Request 7–8 calibrations, closed items, and documented unobtainables
+- audit/hovde_hall/second_pass/reference_index.json: added 20 verified sources including `earchives:pada/179` (total 79; e-Archives images kept analysis-only in cache)
 - audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg: Public Domain SSE elevated view of Hovde SE end, SW rear pavilion, and Elliott bridge (2048x1328 JPEG)
 - audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg: March 2026 Purdue OEP interior photo of HOVD 200 (President's Office reception, F02)
 - audit/hovde_hall/second_pass/sources/oep_aed_hovd_327_2026.jpg: March 2026 Purdue OEP interior photo of HOVD 327 (F03 wall and room plaque)
@@ -14,7 +14,7 @@ Changed:
 - audit/hovde_hall/second_pass/sources/purdue_campus_db_132.html: Purdue Campus Facilities & Buildings Historic Database entry 132
 
 Verified:
-- `python -c "import json; d=json.load(open('audit/hovde_hall/second_pass/reference_index.json')); print(len(d['entries']))"` -> `78` valid entries; all committed `local_path` files verified on disk and `<= 1.2 MB` each.
+- `python -c "import json; d=json.load(open('audit/hovde_hall/second_pass/reference_index.json')); print(len(d['entries']))"` -> `79` valid entries; all committed `local_path` files verified on disk and `<= 1.2 MB` each.
 - Visually inspected all newly acquired photos and calibrated crops via downscaled PIL sheets (`<= 1560 px` wide) in `cache/hovde_hall/refs/sheets/{sheet_oep_commons.jpg,sheet_elliott_ext_1.jpg,sheet_elliott_ext_2.jpg,sheet_int_trustees_1.jpg,sheet_int_trustees_2.jpg,sheet_debris_37_39_1.jpg,diag_end_faces_se_vs_nw.jpg,diag_sw_rear_comparison.jpg,ruler_ends_and_nw_rear.jpg,ruler_rear_proj_and_77510.jpg}`.
 - `python audit/second_pass_rossen_next30/tools/git_sync.py --building hovde_hall --status` -> confirmed research commits touch only research-owned `--paths`.
 
@@ -26,7 +26,6 @@ Unverified:
 
 Skipped (out of scope):
 - Editing `audit/hovde_hall/second_pass/{discrepancy_checklist.md,coverage_matrix.md,viewpoint_log.json,change_log.md,status.json,HANDOFF.md}` or running Blender (owned by modeler `1f9e9364`).
-- Modifying the `r01` as-built geometry paragraphs in `interior_layout.md` (retained intact until modeler requests exact text changes for `r02`).
 
 Concerns:
 - **High-score-impact exterior corrections surfaced for `r02`:**

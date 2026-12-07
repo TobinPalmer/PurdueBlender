@@ -1442,6 +1442,22 @@
    "evidence_type": "estimated",
    "local_path": null,
    "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\debris_25666_full.jpg"
+  },
+  {
+   "id": "earchives:pada/179",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/179",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated (ca. 1950s)",
+   "title": "Purdue Board of Trustees with President Hovde",
+   "faces_or_spaces": [
+    "interior: Trustees' Room corridor wall and table: wooden armchairs with low leather backs around the conference table, dark flush panelling to window-head height with one continuous row of small framed photographs along the panelling ledge"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pada_179_full.jpg"
   }
  ]
 }
