@@ -1,0 +1,28 @@
+{
+ "retrieved": "2026-12-07T02:42:57-0500",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "errors": {},
+ "campus": {
+  "links": [],
+  "fetched": []
+ },
+ "osm2_endpoint": "https://overpass-api.de/api/interpreter",
+ "osm2": {
+  "buildings": 17,
+  "entrances": 44,
+  "highways": 139
+ },
+ "earch2": {
+  "records": 125,
+  "listing": 2819,
+  "listing_hits": 122,
+  "thumbs": 120
+ },
+ "commons2": {
+  "titles": 35,
+  "categories": [],
+  "with_info": 35,
+  "thumbs": 35,
+  "sheets": 1
+ }
+}

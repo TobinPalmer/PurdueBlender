@@ -1,0 +1,30 @@
+{
+ "rev": "r01",
+ "started": "2026-12-07T06:36:17",
+ "stages": {
+  "build": {
+   "seconds": 0.9,
+   "exit": 0
+  },
+  "fresh_open": {
+   "seconds": 0.0,
+   "exit": 0
+  },
+  "sp_render": {
+   "seconds": 390.1,
+   "exit": 0
+  },
+  "matched": {
+   "seconds": 670.4,
+   "exit": 0
+  }
+ },
+ "asset": {
+  "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\psychological_sciences.blend",
+  "sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "size_bytes": 289360,
+  "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\assets\\r01_3e2648a40998.blend",
+  "cache_copy_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28"
+ },
+ "finished": "2026-12-07T06:53:59"
+}

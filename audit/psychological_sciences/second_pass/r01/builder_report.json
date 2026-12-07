@@ -1,0 +1,203 @@
+{
+ "revision": "r01",
+ "base_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
+ "builder": "modular/buildings/build_psychological_sciences_second_pass.py",
+ "kept_interior_objects": {
+  "MESH": 31,
+  "FONT": 40
+ },
+ "render_filepath_reset": "//",
+ "interior_fix": {
+  "floors": {
+   "PSYC_Interior_Floor_S0": {
+    "z": 0.28,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE",
+     "WestWing",
+     "SWBump",
+     "VestW",
+     "VestE"
+    ]
+   },
+   "PSYC_Interior_Floor_S1": {
+    "z": 3.24,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE",
+     "WestWing",
+     "SWBump"
+    ]
+   },
+   "PSYC_Interior_Floor_S2": {
+    "z": 6.2,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE"
+    ]
+   },
+   "PSYC_Interior_Floor_S3": {
+    "z": 9.16,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE"
+    ]
+   },
+   "PSYC_Interior_Floor_S4": {
+    "z": 12.12,
+    "rebuilt_in": [
+     "Base",
+     "Stem",
+     "NE"
+    ]
+   }
+  },
+  "meshes": {
+   "PSYC_Corridor_Wall_Return_S0": {
+    "parts": 60,
+    "parts_removed_outside_massing": 2
+   },
+   "PSYC_Reception_Counter_S0": {
+    "parts": 28,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Waiting_Seat_S0": {
+    "parts": 24,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_One_Way_Observation_Glazing_S0": {
+    "parts": 1,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Teaching_Display_S0": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Desk_Monitor_S0": {
+    "parts": 12,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S1": {
+    "parts": 60,
+    "parts_removed_outside_massing": 26
+   },
+   "PSYC_Oak_Research_Desk_S1": {
+    "parts": 27,
+    "parts_removed_outside_massing": 2
+   },
+   "PSYC_Research_Chair_S1": {
+    "parts": 13,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Desk_Monitor_S1": {
+    "parts": 16,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Observation_Window_S1": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S2": {
+    "parts": 60,
+    "parts_removed_outside_massing": 26
+   },
+   "PSYC_Oak_Research_Desk_S2": {
+    "parts": 26,
+    "parts_removed_outside_massing": 6
+   },
+   "PSYC_Research_Chair_S2": {
+    "parts": 10,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Desk_Monitor_S2": {
+    "parts": 20,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Observation_Window_S2": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S3": {
+    "parts": 60,
+    "parts_removed_outside_massing": 26
+   },
+   "PSYC_Oak_Research_Desk_S3": {
+    "parts": 31,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Research_Chair_S3": {
+    "parts": 21,
+    "parts_removed_outside_massing": 1
+   },
+   "PSYC_Desk_Monitor_S3": {
+    "parts": 16,
+    "parts_removed_outside_massing": 8
+   },
+   "PSYC_Teaching_Display_S3": {
+    "parts": 2,
+    "parts_removed_outside_massing": 0
+   },
+   "PSYC_Corridor_Wall_Return_S4": {
+    "parts": 60,
+    "parts_removed_outside_massing": 33
+   },
+   "PSYC_Oak_Research_Desk_S4": {
+    "parts": 31,
+    "parts_removed_outside_massing": 13
+   },
+   "PSYC_Research_Chair_S4": {
+    "parts": 21,
+    "parts_removed_outside_massing": 21,
+    "hidden": true
+   },
+   "PSYC_Desk_Monitor_S4": {
+    "parts": 16,
+    "parts_removed_outside_massing": 9
+   },
+   "PSYC_Teaching_Display_S4": {
+    "parts": 2,
+    "parts_removed_outside_massing": 1
+   }
+  },
+  "fonts_hidden": [
+   "Schematic_Room_Label_S2_Faculty_offices",
+   "Schematic_Room_Label_S2_Developmental_research",
+   "Schematic_Room_Label_S3_Faculty_offices",
+   "Schematic_Room_Label_S3_Cognitive_research_lab",
+   "Schematic_Room_Label_S4_Faculty_offices",
+   "Schematic_Room_Label_S4_Cognitive_research_lab"
+  ],
+  "hidden_objects": [
+   "PSYC_Research_Chair_S4"
+  ]
+ },
+ "facade_counts": {
+  "slots_north": 12,
+  "slots_south": 13,
+  "slots_east": 7,
+  "entrances": 4,
+  "ribbon_north": 58,
+  "ribbon_south": 54,
+  "ribbon_east": 26,
+  "brick_faces": 10,
+  "wall_lanterns": 2,
+  "slots_stem_east": 4,
+  "slots_stem_west": 3,
+  "ribbon_stem_east": 18,
+  "slots_ne": 5,
+  "ne_small_windows": 2,
+  "slots_westwing": 21,
+  "slots_swbump": 4
+ },
+ "objects_total": 150,
+ "objects_by_type": {
+  "MESH": 109,
+  "FONT": 40,
+  "EMPTY": 1
+ },
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\psychological_sciences.blend"
+}

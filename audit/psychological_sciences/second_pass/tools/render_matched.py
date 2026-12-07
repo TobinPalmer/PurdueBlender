@@ -1,0 +1,83 @@
+"""Matched reference views + close-ups for psychological_sciences (PSYC), Cycles CPU, never saves.
+
+Usage (absolute paths):
+  run_blender.py --building psychological_sciences -- --python audit/psychological_sciences/second_pass/tools/render_matched.py --
+      <asset.blend> <out_dir> [--res 1100] [--samples 24] [--views a,b,...] [--collection Asset_psychological_sciences]
+
+Cameras are ESTIMATES of the reference viewpoints (see reference_index.json / viewpoint_log.json).
+Lighting/world = scripts/second_pass/sp_render.py setup_scene (same as the official set).
+"""
+import argparse
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import bpy
+
+REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / 'scripts' / 'second_pass'))
+import sp_render as R  # noqa: E402
+
+# name: (loc, target, lens_mm or None, aspect w/h, ortho_scale or None, note)
+VIEWS = {
+    'm_w004': ((38.0, 32.0, 1.7), (8.0, 19.3, 3.2), 31.2, 400 / 188, None, 'w004 Building2.jpg: N face east part from the NE, eye level, heading ~247 deg'),
+    'm_w001': ((-3.0, 46.0, 1.7), (-5.0, 24.0, 7.5), 44.6, 218 / 150, None, 'w001 psychmap: N face west part from the north'),
+    'm_k7006': ((9.0, 50.0, 1.6), (-1.0, 24.0, 6.5), 35.0, 200 / 152, None, 'k7_006 buildfr.jpg: N face from Third Street (interpretation)'),
+    'm_s7001': ((-82.0, -16.0, 1.7), (-24.0, 6.0, 6.0), 40.0, 1.39, None, 's7_001 1995 QuickTake: from the WSW across the lawn'),
+    'm_k7005_north_elev': ((0.0, 120.0, 9.0), (0.0, 0.0, 9.0), None, 360 / 177, 84.0, 'k7_005 cartoon: north elevation (orthographic)'),
+    'm_ortho_roof': ((0.0, 0.0, 120.0), (0.0, 0.0, 0.0), None, 92 / 60, 92.0, 'PSYC-ORT-1: top orthographic x -46..46, y -30..30'),
+    'c_n_ribbons': ((12.0, 36.0, 8.0), (12.0, 24.0, 8.0), 45.0, 1.5, None, 'close-up: N face window rows and spandrel'),
+    'c_main_door': ((-8.0, 34.0, 1.7), (-8.0, 24.0, 3.0), 32.0, 1.5, None, 'close-up: north main entrance x=-8.0'),
+    'c_ne_corner': ((41.0, 29.5, 2.0), (32.5, 22.0, 6.5), 28.0, 1.5, None, 'close-up: NE corner pier, NE door, NE strip'),
+    'c_lantern_slots': ((24.0, 29.0, 2.2), (27.0, 24.0, 3.2), 35.0, 1.5, None, 'close-up: F1 slots + lantern east part of N face'),
+    'c_e_face': ((52.0, 6.0, 2.0), (35.4, 6.0, 6.5), 30.0, 1.5, None, 'close-up: main block east face (estimate facade)'),
+    'c_s_face': ((16.0, -20.0, 2.0), (16.0, -3.3, 6.5), 30.0, 1.5, None, 'close-up: main block south face from the courtyard (estimate facade)'),
+    'c_e_vestibule': ((7.0, -13.0, 1.7), (-2.0, -18.5, 2.0), 30.0, 1.5, None, 'close-up: east vestibule storefront (PSYC-V1 colour)'),
+    'c_west_wing': ((-52.0, 12.0, 2.0), (-38.9, 8.0, 3.5), 30.0, 1.5, None, 'close-up: west wing west face + fascia, brick main block behind'),
+}
+
+
+def main():
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument('blend')
+    ap.add_argument('out')
+    ap.add_argument('--res', type=int, default=1100)
+    ap.add_argument('--samples', type=int, default=24)
+    ap.add_argument('--views', default='')
+    ap.add_argument('--collection', default='Asset_psychological_sciences')
+    a = ap.parse_args(argv)
+    os.makedirs(a.out, exist_ok=True)
+    digest = R.sha256(a.blend)
+    bpy.ops.wm.open_mainfile(filepath=os.path.abspath(a.blend))
+    col = bpy.data.collections.get(a.collection)
+    objs = list(col.all_objects) if col else list(bpy.context.scene.objects)
+    mn, mx = R.world_bounds(objs)
+    sc = R.setup_scene(a.res)
+    sc.cycles.samples = a.samples
+    R.add_ground(mn, mx)
+    sel = [v for v in a.views.split(',') if v] or list(VIEWS)
+    meta = {'asset_path': a.blend, 'asset_sha256': digest, 'engine': 'CYCLES CPU', 'samples': a.samples,
+            'world': 'sp_render.setup_scene (uniform sky 0.6 + sun 2.6, Standard, exposure -0.4)', 'cameras': {}}
+    for nm in sel:
+        loc, tgt, lens, aspect, ortho, note = VIEWS[nm]
+        for o in list(bpy.data.objects):
+            if o.name.startswith('SP_Cam'):
+                bpy.data.objects.remove(o, do_unlink=True)
+        R.cam_at(sc, loc, tgt, lens=lens or 35, ortho=ortho)
+        sc.render.resolution_x = a.res
+        sc.render.resolution_y = max(64, int(round(a.res / aspect)))
+        sc.render.filepath = os.path.join(a.out, nm + '.png')
+        bpy.ops.render.render(write_still=True)
+        hfov = None if ortho else round(math.degrees(2 * math.atan(18.0 / (lens or 35))), 1)
+        meta['cameras'][nm] = {'loc': loc, 'target': tgt, 'lens_mm': lens, 'hfov_deg': hfov, 'ortho_scale': ortho,
+                               'res': [sc.render.resolution_x, sc.render.resolution_y], 'note': note}
+        print('rendered', nm, flush=True)
+    Path(a.out, 'render_meta_matched.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
+    print('MATCHED_OK', len(sel))
+
+
+if __name__ == '__main__':
+    main()

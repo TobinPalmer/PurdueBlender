@@ -2,7 +2,7 @@
 
 **Queue rank:** 24 · **stable ID:** `psychological_sciences` · **model owner:** Unassigned
 **Asset:** `modular/buildings/psychological_sciences.blend`
-**Pass status:** Focused exterior research saved with substantial face, opening, connection, roof, and height gaps; no modeling or model-readiness claim.
+**Pass status:** Focused exterior research saved with substantial face, opening, connection, roof, and height gaps; no modeling or model-readiness claim. **Second pass (2026-12-07, Rossen, exterior-only):** new registered sources, LiDAR heights and an opening schedule are at the end of this file; they supersede the V2-based facade notes.
 
 ## Identity, levels, and Peirce Hall connection
 
@@ -36,7 +36,7 @@ The following source IDs are stable in [`sources/second_pass_source_register.jso
 
 ### Partial facade schedule and construction brief
 
-- **Facade family visible in PSYC-V2, compass side unknown:** red/brown brick wall fields separated by pale projecting vertical piers/frames, with pale horizontal bands/sills and repeated rectangular multi-light window groups. The photograph establishes the vocabulary and layered relief, but the visible crop cannot support a full bay sequence or count. Do not apply a single count to all faces.
+- **(Superseded 2026-12-07: the wall behind the sign is Peirce Hall, not PSYC. See "Second pass, 2026-12-07" below and D1.)** **Facade family visible in PSYC-V2, compass side unknown:** red/brown brick wall fields separated by pale projecting vertical piers/frames, with pale horizontal bands/sills and repeated rectangular multi-light window groups. The photograph establishes the vocabulary and layered relief, but the visible crop cannot support a full bay sequence or count. Do not apply a single count to all faces.
 - **Window treatment:** visible openings are rectangular, vertically proportioned and divided into multiple lights; their exact sash/mullion pattern, reveal depth, floor-specific alignment and infilled/service exceptions are unresolved. The upper and lower runs are partly visible, but the image does not identify the story level because the full building is not shown in a registered elevation.
 - **Entrance:** PSYC-V1 records lettering on exterior glazing, not a measured entrance. The prior audit’s recessed entrance/canopy wording is model-side interpretation until a view shows the whole opening and its relationship to steps, landings and facade bays.
 - **Massing/connection:** GIS and PSYC-ORT-1 show a stepped, multi-wing footprint. The OEP page independently distinguishes two first-floor wings from one upper wing on floors two and three, and identifies two connection doors into Peirce on those levels. Determine the real connecting wall/bridge form, floor 4 interface, and ownership of shared walls before extending facade runs between assets.
@@ -69,3 +69,75 @@ The following source IDs are stable in [`sources/second_pass_source_register.jso
 ## Research-only disposition
 
 Focused exterior pass complete with major face, connector, opening, roof, and height gaps retained. No building geometry, master Blender file, placement, owner assignment, or grade was changed. The existing five-above-grade-level asset interpretation is specifically unverified against Purdue’s current four-stories-plus-basement record.
+
+
+## Second pass, 2026-12-07 (Rossen next30, exterior-only): findings that supersede parts above
+
+Exterior-only mode (batch brief section 1.6). Source ids are the ones in `audit/psychological_sciences/second_pass/reference_index.json`; reasoning on every conflict is in `audit/psychological_sciences/second_pass/discrepancy_checklist.md` (D1-D13) and source coverage per face in `coverage_matrix.md`.
+
+### Superseded statements
+
+- **PSYC-V2 "facade family" (Partial facade schedule, first bullet, and the V2 table row):** superseded. The red-brick wall with white multi-light punched windows behind the 2014 sign belongs to **Peirce Hall**, not PSYC. The same window family appears in the Purdue Events place photo of Peirce (PEIRCE-P1) and in the department's own `building1.jpg` (k7_001 / w006 / w027; the department offices were in Peirce). The sign stands by the PSYC/Peirce junction. V2 is kept only as identity evidence. See D1.
+- **"No registered facade photos" / "all direct facade photos date from 2014":** superseded. The department web site (Wayback Machine captures 1997-2003) and the School of Liberal Arts site (1997 capture of a 1995 photo) carry five photo or drawing sources labelled as the Psychological Sciences Building (below).
+- **Heights "not independently surveyed":** superseded by Indiana 3DEP LiDAR 2018 (below).
+
+### New exterior evidence (all public; Wayback captures fetched 2026-12-07)
+
+| Id | Source | What it shows | Face assignment |
+| --- | --- | --- | --- |
+| w004 (= w025, k7_002) | `psych.purdue.edu/gfx/Building2.jpg`, capture 2001-02-02, 400 px | Eye-level oblique: brick F1 with tall narrow slots, buff precast spandrel above with two bronze wall lanterns, full-height brick corner mass with recessed bands and a projecting pier, lower window row at the upper right. | North face, east part, from the NE (interpretation, D2) |
+| w001 (= w022) | `psych.purdue.edu/Images/psychmap.gif`, capture 1999-01-25 | Two continuous window rows of alternating wide and narrow panes with light mullions in buff precast; plain brick 4th floor set back above, its west edge flush with the face's west corner. | North face, west part, from the north (interpretation, D3) |
+| s7_001 (= w031, k7_003, k7_008) | `sla.purdue.edu/images/psych.gif`, capture 1997-05-04 (1995 QuickTake) | Long low 1-storey west wing with a light fascia band; tall plain red-brick walls of the main block and stem behind it. | From the WSW (interpretation, D6) |
+| k7_005 | `psych.purdue.edu/images/psycbldg.jpg`, capture 1997-07-08 (cartoon drawing) | North elevation: brick NE mass with two small windows, two window rows, two lanterns, brick base with doors, 1-storey wing continuing west. | North elevation (drawing, schematic) |
+| k7_006 | `psych.purdue.edu/Clinical/buildfr.jpg`, capture 2003-01-27, 200 x 152 px | Two-row buff precast elevation behind parked cars. | Probably the north face from Third Street (interpretation) |
+| LIDAR-2018 | Indiana 3DEP LiDAR 2018, tile in2018_29951885_12 | Roof heights per wing (below). | All roofs |
+| OSM | OpenStreetMap entrance nodes | North main door at x = -8.0; NE door on the NE corner east face; east faces of both stem vestibules. | Entrances (D8) |
+
+Rejected as PSYC evidence: PSYC-V2's background, PEIRCE-P1, k7_001 / w006 / w027 and w036 (Peirce Hall, D1).
+
+### Heights (LiDAR 2018, ground z0 = 189.80 m; measured, about +-0.2 m)
+
+| Part | Deck | Parapet / coping |
+| --- | ---: | ---: |
+| West wing (1 storey) | 4.4 m | about 4.95 m |
+| SW bump | about 4.8 m | 5.3-5.4 m |
+| Main block + stem (3 storeys) | 12.6 m | 13.0-13.3 m |
+| NE strip (brick stair / mechanical mass) | about 16.0 m | about 16.4 m |
+| 4th floor (animal facility, set back) | 17.0 m | 17.4-17.9 m |
+| Penthouse | about 20.0-20.3 m | n/a |
+| Stem vestibules | 3.3-3.5 m | n/a |
+
+The storey count (D7) follows the OEP page: 4 storeys + basement (GIS NUM_LEVELS = 5 counts the basement). The first-pass asset's five above-grade levels are not used for the exterior.
+
+### Opening schedule per face and floor (r01 model; M = measured or counted from evidence, E = estimate)
+
+Module sizes (E, from w004 / w001 perspective scaling, about +-15 %): F1 slots 0.6 x 2.3 m, sill 1.25 m, 3.15 m nominal spacing. Window rows 1.55 m tall with sills at 6.1 m and 9.6 m. Each row is one wide pane (1.88 m), then repeated [mullion 0.17, narrow 0.58, mullion 0.17, wide 1.88] (2.8 m module). F2 floor line / top of brick 4.06 m (E, from w004 and the LiDAR deck).
+
+| Face | F1 (brick) | F2 / F3 (precast) | Above | Status |
+| --- | --- | --- | --- | --- |
+| Main block north (43 m) | 12 slots (14 module positions, 2 skipped at the main door); main door 3.6 x 3.0 m with stone surround at x = -8.0 | 2 rows, each 15 wide + 14 narrow panes; solid spandrel 4.06-6.1 m; 2 bronze lanterns | Brick 4th floor set back | Vocabulary M (w004, w001, k7_005); counts and sizes E |
+| NE corner pier + NE corner east face | Brick, recessed bands every 1.354 m; NE door 1.5 x 2.55 m | Brick, banded | to coping | M (w004 vocabulary); door size E |
+| NE strip (16 m) | 5 slots (2 N, 2 E, 1 S) | 2 small windows on the north face (k7_005) | Brick parapet | Small windows M (cartoon); slots E |
+| Main block east (19.9 m) | 7 slots | 2 rows, each 7 wide + 6 narrow | Brick 4th floor (set back) | E (north-face vocabulary, D5) |
+| Main block south (39.3 m, courtyard side) | 13 slots | 2 rows, each 14 wide + 13 narrow | Brick 4th floor | E (D5) |
+| Main block west, above the west wing | n/a (west wing in front) | Brick, windowless | Brick 4th floor | Interpretation (s7_001, D6) |
+| Stem east (3 runs) | 4 slots | 2 rows: 5 + 1 + 3 panes per row | n/a | E (D5) |
+| Stem west | 3 slots | Brick, windowless | n/a | Low confidence (D6) |
+| West wing (1 storey) | 21 slots (7 W, 7 N, 6 S, 1 S2); light precast fascia 0.7 m | n/a | n/a | Fascia M (s7_001); slots E |
+| SW bump | 4 slots; fascia 0.7 m | n/a | n/a | E |
+| Stem vestibules (E and W) | Dark bronze storefront 3.0 x 2.75 m each (PSYC-V1 colour) | n/a | n/a | Positions M (OSM); sizes E |
+
+Rooftop equipment (E, from LiDAR high points): stem exhaust unit to 16.2 m, stem air handler to 14.0 m, a 4th-floor unit to 18.4 m, a north duct to 13.3 m and two small exhaust fans to 13.6 m.
+
+### Materials and colours (photo medians, sRGB -> linear; approximate, D10)
+
+- Precast: w004 (184,166,119)-(190,165,136), w001 spandrel (180,156,135); model linear (0.50, 0.37, 0.26), stack-bond panels with fine joints.
+- Brick: w001 4th floor (122,87,85), PSYC-V1 dark red-brown; model linear (0.22, 0.075, 0.05), modular brick with buff-grey mortar.
+- Mullions: w001 (224,220,212); model linear (0.62, 0.60, 0.55). Storefronts and lanterns: dark bronze.
+
+### Remaining gaps (exterior)
+
+1. East, south and stem-east faces have no registered photograph; they use the north-face vocabulary (D5).
+2. Every count and size is scaled from low-resolution 1995-2003 photos (400 px at best); no current close-up walkaround is available under the evidence rules.
+3. The east-stair fire chimney (OEP) and the Peirce connector geometry are not identified in any photo or in the LiDAR (D12).
+4. The 1980-1982 archive contact sheets (UA 62 box 90; MSP 19.004.084) are still not available as images.

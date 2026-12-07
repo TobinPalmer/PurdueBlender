@@ -1,0 +1,27 @@
+{
+ "retrieved": "2026-12-07T02:31:19-0500",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "errors": {
+  "osm": "HTTPError('504 Server Error: Gateway Timeout for url: https://overpass-api.de/api/interpreter')"
+ },
+ "commons": {
+  "titles": 484,
+  "geosearch_titles": 101,
+  "categories": [],
+  "selected": 0,
+  "sheets": 0
+ },
+ "openverse": {
+  "results": 48,
+  "sheets": 2
+ },
+ "earchives": {
+  "records": 387,
+  "thumbs": 60
+ },
+ "pages": {
+  "campus_db": 200,
+  "hhs_psy": 200,
+  "hhs_psy_about": 403
+ }
+}

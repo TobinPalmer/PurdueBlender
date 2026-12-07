@@ -1,0 +1,75 @@
+{
+ "retrieved": "2026-12-07",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "hhs": [
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/Hero_CFJ7328-FullRes-3x1-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\Hero_CFJ7328-FullRes-3x1-1.png",
+   "size": [
+    1920,
+    640
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/Background_CFJ6985-FullRes-16x4-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\Background_CFJ6985-FullRes-16x4-1.png",
+   "size": [
+    1920,
+    480
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/UndergradPrograms_AAD4198-3x2-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\UndergradPrograms_AAD4198-3x2-1.png",
+   "size": [
+    960,
+    640
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/GradPrograms_CFJ7096-FullRes-3x2-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\GradPrograms_CFJ7096-FullRes-3x2-1.png",
+   "size": [
+    960,
+    640
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/DepartmentReseartch_AAT0315-3x2-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\DepartmentReseartch_AAT0315-3x2-1.png",
+   "size": [
+    960,
+    640
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/CommunityEngagement_RJM2995-3x2-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\CommunityEngagement_RJM2995-3x2-1.png",
+   "size": [
+    960,
+    640
+   ]
+  },
+  {
+   "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/ConnectWithUs-16x4-1.png",
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\hhs\\ConnectWithUs-16x4-1.png",
+   "size": [
+    1920,
+    480
+   ]
+  }
+ ],
+ "earch3": [],
+ "commons3": {
+  "categories": [
+   "Category:CC-BY-SA-3.0",
+   "Category:Purdue University West Lafayette campus",
+   "Category:Self-published work",
+   "Category:Taken with iPhone 4S"
+  ],
+  "titles": 86,
+  "with_info": 86,
+  "thumbs": 86,
+  "sheets": 3
+ }
+}
