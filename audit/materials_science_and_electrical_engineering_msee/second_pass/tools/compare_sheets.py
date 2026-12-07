@@ -44,6 +44,15 @@ MATCHED = [
      "ECE 2019 Rice Design Studio (cache only)", "not stated", False),
     ("ECN_HALL", CACHE / "refs" / "interior" / "ECN_mseeHall.jpg", "i_corridor_1F",
      "ECN MSEE hallway (cache only)", "not stated", False),
+    # r02: research lead's RA1-RA3 photos (cache only; cameras for m_WANG_* fitted to window centres)
+    ("WANG_NE", CACHE / "refs" / "wang_2013_11_06" / "Wang_photos_2013_11_06__IMG_1763.jpg", "m_WANG_NE",
+     "WANG2013 IMG_1763 from Wang Hall, 2013-11-06 (cache only)", "not stated", False),
+    ("WANG_NW", CACHE / "refs" / "wang_2013_11_06" / "Wang_photos_2013_11_06__IMG_1748.jpg", "m_WANG_NW",
+     "WANG2013 IMG_1748 from Wang Hall, 2013-11-06 (cache only)", "not stated", False),
+    ("PB2751", CACHE / "refs" / "view_r02_lead" / "PB2751_1500.jpg", "m_PB2751",
+     "PB2751 e-Archives 2005, atrium looking SW, before the ring chandeliers (cache only)", "not stated", False),
+    ("ECE309_RINGS", CACHE / "refs" / "view_r02_lead" / "ECE309_BL_1500.jpg", "m_PB1137",
+     "ECE_HISTORY_309 ring chandeliers at the SW arch (cache only; viewpoint differs)", "not stated", False),
 ]
 BEFORE_AFTER = ["southwest", "northeast", "southeast", "northwest", "eye_south", "eye_north", "roof"]
 GROUPS = [("matched", "m_"), ("elevations", "e_"), ("closeups", "x_"), ("cutaways", "c_"),
