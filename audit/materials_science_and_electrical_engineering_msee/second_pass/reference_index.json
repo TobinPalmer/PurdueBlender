@@ -428,20 +428,34 @@
   },
   {
    "id": "REGISTRAR_B012",
-   "kind": "search lead",
-   "url": "https://www.purdue.edu/registrar/calendars/classrooms/index.html (Purdue classroom database, via search_web summary)",
+   "kind": "web page and seating chart (cache only)",
+   "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/msee-b012/",
    "provider": "Purdue Office of the Registrar",
    "author": "Purdue",
    "license": "n/a",
    "capture_date": "unknown",
    "retrieved": "2026-12-07",
    "shows": [
-    "MSEE B012: 96 fixed tiered stations, 24 ft whiteboard, dual projection (search summary; the database page itself was not opened)"
+    "MSEE B012 basement lecture hall: 96 fixed tablet-arm stations (9 left-handed: A6-G6, H5, I5), exam capacity 53, tiered floor, rows A-J in 6+5 blocks split by a central aisle, 22 ft AV screen, 24 ft whiteboard, dual projection, hearing loop"
    ],
    "viewpoint": "n/a",
-   "local_paths": [],
-   "use": "Lead for the basement lecture hall size (estimate status).",
-   "files": []
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\sources\\registrar\\room_msee_b012.html",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\sources\\registrar\\room_msee_b012_img0.png"
+   ],
+   "use": "Direct room specification and seating chart for basement lecture hall B012 (documented in interior_layout.md under Below grade; not modelled per brief 1.5).",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\sources\\registrar\\room_msee_b012.html",
+     "sha256": "3e6dabc29476f48920fe6e29eb538f46c7eb90b48227c4c3a05e353ceb9d5907",
+     "bytes": 78127
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\sources\\registrar\\room_msee_b012_img0.png",
+     "sha256": "d291443727cfede5f771cbfbaa311a83df54cdb2731c0ca143ac358ef08e5a4e",
+     "bytes": 94441
+    }
+   ]
   },
   {
    "id": "GIS_FID646",
@@ -849,6 +863,378 @@
    ],
    "use": "Position, width and projection of the NE portal (as built), confirming the design-stage pb315 portal.",
    "files": []
+  },
+  {
+   "id": "WANG2013_NE_FRONTAL",
+   "kind": "exterior photographs (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/IMG_1762.jpg ; https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/IMG_1763.jpg",
+   "provider": "Purdue Elmore Family School of ECE (Wang Hall construction photo archive)",
+   "author": "Purdue ECE",
+   "license": "Copyright Purdue University (kept cache-only, not committed)",
+   "capture_date": "2013-11-06",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Full-width unobstructed elevated frontal/near-frontal views of the entire 75.0 m NE (Northwestern Ave) facade in leaf-off condition (1000x667 px each)",
+    "NE 3F: 18 eared windows on continuous pale stone sill band (bays 1..18, pitch 3.71 m)",
+    "NE 2F: 15 eared windows = 7 NW (bays 1..7) + 1 centred at X''=0.00 over the portal + 7 SE (bays 12..18); bays 8, 9, 10, 11 omitted",
+    "NE 1F outside portal: 4 singles (bays 1, 6, 13, 18) + 4 paired 4-light windows (bays 2/3, 4/5, 14/15, 16/17), each under an individual splayed/trapezoidal eared cast-stone lintel; bays 7 and 12 are blank brick piers next to the portal wings",
+    "NE three-part projecting brick-and-stone entrance portal: centre pavilion X'' ~ -4.50..+4.50 m (stone coping z ~ 6.10..6.42 m just below 2F band) with 4-bay fixed curved dark-bronze glazed wall (X'' ~ -3.15..+3.15 m, z ~ 0.20..4.47 m, 3 vertical mullions, horizontal transom at z ~ 3.24 m, shrubs along base confirming no centre doors); lower vestibule wings to X'' ~ +-7.60 m (stone coping z ~ 4.47..4.80 m) with recessed double doors + transoms (X'' ~ +-4.50..+-6.55 m)",
+    "Continuous ~0.70 m pale cast-stone plinth along the NE plaza (same level as SW terrace), modillion cornice, red-brown barrel-tile hipped roof, and crimson metal penthouses"
+   ],
+   "viewpoint": "From Seng-Liang Wang Hall (516 Northwestern Ave) upper floor/roof across Northwestern Ave: IMG_1763 at F'' ~ (+2, +68), z ~ 16 m, heading ~220 deg (SSW); IMG_1762 at F'' ~ (-14, +68), z ~ 16 m, heading ~215 deg (SSW).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1762.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1763.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\ne_nw_se_zooms\\portal_ruler_1763.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_NE_facade_and_portal_2013_2026.jpg"
+   ],
+   "use": "Primary photographic verification and metric schedule of the NE (Northwestern Ave) facade and entrance portal (closes review_r01 reference_coverage gap on NE face).",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1762.jpg",
+     "sha256": "05e649aed21d460ca3aa5fa7c1cb0ec769e3bbc05d5bfc09c47d75fb405bf6aa",
+     "bytes": 204492
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1763.jpg",
+     "sha256": "06a1c58c93be9a4c074fa59d2dd92e3217c59d4fa95b0a4deb5615fb3c9e0176",
+     "bytes": 184553
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_NE_facade_and_portal_2013_2026.jpg",
+     "sha256": "4ac7476610704fe22e4968f0b71478953c9238776c850f6d30e94c4f22570595",
+     "bytes": 325372
+    }
+   ]
+  },
+  {
+   "id": "WANG2013_NE_NW_SE_OBLIQUES",
+   "kind": "exterior photographs (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/ (IMG_1746.jpg, IMG_1747.jpg, IMG_1748.jpg, IMG_1749.jpg, IMG_1750.jpg, IMG_1753.jpg, IMG_1691.jpg, IMG_1719.jpg, IMG_1720.jpg)",
+   "provider": "Purdue Elmore Family School of ECE (Wang Hall construction photo archive)",
+   "author": "Purdue ECE",
+   "license": "Copyright Purdue University (kept cache-only, not committed)",
+   "capture_date": "2013-11-06",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "IMG_1748: full oblique view of the NW end wall (X'' = -37.50 m) and Physics skybridge: resolves 8 evenly spaced 3F eared windows (j=1..8 from NE to SW), 2 regular 2F windows NE of the Physics skybridge (j=1,2), the 2F Physics skybridge at j=3 (dark bronze glazing, white steel Warren-truss diagonals, pitched standing-seam dark metal roof), 5 regular 2F windows SW of the bridge (j=4..8), 2 single 1F windows at j=1,2, and a recessed 1F doorway directly under the bridge at j=3 (resolving GIS MSEE5)",
+    "IMG_1746, IMG_1753, IMG_1691, IMG_1719, IMG_1720: elevated obliques looking S/SSE across Northwestern Ave at MSEE's NE-SE corner, SE hipped roof, and the 2F MSEE-BHEE (EE) skybridge (same 4-bay glazed steel Warren-truss design and pitched standing-seam roof)",
+    "IMG_1747, IMG_1749, IMG_1750: elevated obliques of NE face, portal wings, and rooftop mechanical penthouses PH_A and PH_B clad in vertical-ribbed crimson/maroon-red painted metal siding with white exhaust stacks"
+   ],
+   "viewpoint": "Wang Hall roof and upper floors (F'' ~ (-35..-55, +68..+75), z ~ 14..19 m, headings ~165..210 deg true).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1747.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1748.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1749.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1750.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1753.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_NW_and_SE_ends_bridges_2013_2026.jpg"
+   ],
+   "use": "Primary photographic verification of the NW end wall (8-bay grid, 2F bridge omission, 1F under-bridge door MSEE5), SE skybridge and corner, and penthouse crimson metal cladding.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1747.jpg",
+     "sha256": "551bd6e037030c74e44c931fa58346710c42da2ac9877444615fb8a7ea024fbc",
+     "bytes": 216219
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1748.jpg",
+     "sha256": "cbfa07103eebcab3afb81b1e1423cceadcd987f17aeb662f1472ec683798e2ce",
+     "bytes": 233377
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1749.jpg",
+     "sha256": "190a859ee5dc681ccffbe73d76a625af9abd2d7a6aed07b541e8d0a1ed59eeed",
+     "bytes": 264892
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1750.jpg",
+     "sha256": "70fed8293e19fb67ec53a61aa4bfb6a1959a33ce94b4c972109e5347cc329dc8",
+     "bytes": 202562
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_2013_11_06\\Wang_photos_2013_11_06__IMG_1753.jpg",
+     "sha256": "8095d4c5e81e9e3f147910cb54c06a6831fadcc1265267f68482d16196a05f48",
+     "bytes": 194432
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_NW_and_SE_ends_bridges_2013_2026.jpg",
+     "sha256": "f3ae9d1a648abfd137cef4f6be72c32c8eb7654abc7202552902d9d0a767d971",
+     "bytes": 333524
+    }
+   ]
+  },
+  {
+   "id": "WANG2014_NE_WINDOW",
+   "kind": "exterior views through window (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2014_06_10/IMG_2747.jpg ; https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2014_06_10/IMG_2802.jpg",
+   "provider": "Purdue Elmore Family School of ECE",
+   "author": "Purdue ECE",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2014-06-10",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "IMG_2747: clear daylight view from Wang Hall SE conference room straight at MSEE NE central portal, single 2F window over portal, and 3F window row",
+    "IMG_2802: view from Wang Hall 3F office showing MSEE NW end wall and Physics skybridge"
+   ],
+   "viewpoint": "Inside Wang Hall SE corner (F'' ~ (-33, +68), z ~ 11 m, heading ~205 deg).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_gallery\\jackpot\\IMG_2747.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_gallery\\jackpot\\IMG_2802.jpg"
+   ],
+   "use": "Independent 2014 daylight corroboration of NE portal and brick/tile colour.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_gallery\\jackpot\\IMG_2747.jpg",
+     "sha256": "d991fbbdae44b91c33a1c37915291ca311f0b67831a031b5b16c68dc73d7e4a9",
+     "bytes": 175187
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\wang_gallery\\jackpot\\IMG_2802.jpg",
+     "sha256": "1c76394a3ac34a5117c1d69afe8e59d4e2f353a921ccd6d3e178bad48fd4412b",
+     "bytes": 136724
+    }
+   ]
+  },
+  {
+   "id": "BEP_PHYS_MSEE_BREEZEWAY",
+   "kind": "exterior 3-panel photograph (cache only)",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/PHYS-MSEE-outside-assembly-BEP.jpg (embedded on https://www.purdue.edu/operations/emergency-preparedness/phys/)",
+   "provider": "Purdue Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2026-03 / 2026-04 (upload 2026-04)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Panel 1 (left): ground-level view looking SW through the PHYS-MSEE breezeway under the 2F Physics skybridge (4 glazed bays, diagonal white steel Warren truss, dark bronze frame, flat pale soffit); shows SW half of MSEE NW end wall: 2F eared windows (j=5..8), recessed central 1F entrance alcove (MSEE1) under wide trapezoidal eared stone lintel with wall lantern on SW pier, and 3 individual single 1F windows (j=6,7,8) with individual eared stone lintels (no 4-light paired windows on NW wall)",
+    "Panel 2 (middle): ground-level view from MSEE NW-SW corner looking SE along MSEE SW 1st-floor facade: confirms two-course limestone ashlar plinth and separate per-opening eared cast-stone 1F lintels separated by full brick piers down to the plinth (resolving M05 lintel-continuity question)",
+    "Panel 3 (right): Engineering Mall plaza SW of MSEE"
+   ],
+   "viewpoint": "Panel 1: PHYS-MSEE breezeway at F'' ~ (-45, +14), z ~ 1.6 m, heading ~220 deg (SW). Panel 2: SW walkway at MSEE NW-SW corner F'' ~ (-40, -18.5), z ~ 1.6 m, heading ~141 deg (SE).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-outside-assembly-BEP.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\E2_panel1_lifted.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\E2_panel2_lifted.jpg"
+   ],
+   "use": "Ground-level 2026 photographic verification of MSEE NW end wall (SW half + central door MSEE1), Physics skybridge underside, and SW 1F individual lintels.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-outside-assembly-BEP.jpg",
+     "sha256": "4fb88350f487ec8451af099d34118fef3773093ec3df2a9097462c4543d9fb44",
+     "bytes": 165652
+    }
+   ]
+  },
+  {
+   "id": "BEP_PHYS_EAST",
+   "kind": "exterior photograph (cache only)",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/PHYS-building-east-elevation-BEP-2.jpg (embedded on https://www.purdue.edu/operations/emergency-preparedness/phys/)",
+   "provider": "Purdue Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2026 (leaf-on; uploaded 2026-04)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Physics east elevation along Northwestern Ave; at the far left edge (x=0..250 px), beyond Physics SE stone corner pier (F'' = (-54.35, +27.25)), shows MSEE NE face NW bays 1-4 (X'' ~ -20..-32 m): red barrel-tile NW hip roof, modillion cornice, 3F and 2F eared windows on continuous stone sill bands, and 1F wide window under eared stone lintel (unchanged in 2026 vs 2013)"
+   ],
+   "viewpoint": "NE sidewalk of Northwestern Ave opposite Physics, F'' ~ (-125, +55), z ~ 1.6 m, heading ~215 deg (SSW).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-building-east-elevation-BEP-2.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\E3_left_MSEE_NE_lifted.jpg"
+   ],
+   "use": "2026 ground-level confirmation that MSEE NE face NW bays 1-4 match the 2013 WANG2013_NE_FRONTAL schedule and current envelope.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-building-east-elevation-BEP-2.jpg",
+     "sha256": "44f9c62815b16bf8dba7bb34d8a734bd0652a4c5421a2a47f87ba416a24cf4aa",
+     "bytes": 774188
+    }
+   ]
+  },
+  {
+   "id": "BEP_MSEE_PLAN_1F",
+   "kind": "interior posted floor-plan photograph (cache only)",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/20260410_101359.jpg (embedded on https://www.purdue.edu/operations/emergency-preparedness/msee/)",
+   "provider": "Purdue Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2026-04-10",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Photograph of a 1st-floor Space Management plan of MSEE's central spine (1017x1920 px, ~50.4 px/m; top = NE face, bottom = SW face, left = NW, right = SE)",
+    "NE portal: convex curved fixed glazed centre wall (4 bays, 3 mullions, no doors) between large piers; flanking corner vestibules 1H07 Northeast Vestibule and 1H06 Southeast Vestibule with outer and inner double doors (inner line Y' ~ +14.1)",
+    "Central spine: 1D01 Study Area (NE), monumental straight-run stair 1S04 (marked DN only to basement, well X'' -1.33..+1.33, Y' -4.11..+4.4 with semicircular NE end), 1H03 Lobby (AED blue dot on NW side near 150.3 Waiting Area), 1D02 Study Area (SW, X'' ~ -4.4..+4.4 floor/void rectangle)",
+    "SW entrance: 3 straight fixed glazed bays between brick piers (no centre doors), flanked by corner vestibules 1H05 Northwest Vestibule and 1H04 Southwest Vestibule",
+    "Five round columns (~0.9 m dia) at (X'' +-3.7, Y' +5.4), (X'' +-3.7, Y' -5.9), and (X'' +7.7, Y' +5.4)",
+    "Cut-off SE edge (X'' > +7.0): L-shaped counter/storefront zone SE of 1H06 on NE side (Y' +7..+17, matching Starbucks @MSEE in ECE2019_BROWN), open E-W corridor at Y' +1.5..+7.0, enclosed UP/DN egress stair at X'' +7.4..+9, Y' -4.5..+1.5 (whose NW wall faces 1S04 as the Max W. Brown Atrium feature wall), and cut-off restroom labels near SW face"
+   ],
+   "viewpoint": "plan (top = NE 50.6 deg, right = SE 140.8 deg)",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\msee__20260410_101359.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_interior_E1_PB2751_ECE309.jpg"
+   ],
+   "use": "Primary 1st-floor plan evidence for the NE and SW vestibules, curved NE portal glass, stair 1S04, spine columns, Brown feature wall, and Starbucks adjacency.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\msee__20260410_101359.jpg",
+     "sha256": "fcb996b0212cea287c9223bdd2c0d2d483ffe7472fb8be0ba19807071de281d0",
+     "bytes": 168833
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_interior_E1_PB2751_ECE309.jpg",
+     "sha256": "08ae85c0074ed7d9efb436f7cc36c1264797420927fbb5f8cc20bea0d8653748",
+     "bytes": 267459
+    }
+   ]
+  },
+  {
+   "id": "BEP_MSEE_LIVE_2026",
+   "kind": "web pages and basement photos (cache only)",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/msee/ ; https://www.purdue.edu/operations/emergency-preparedness/phys/",
+   "provider": "Purdue Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2026-04-10",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "MSEE live BEP text: 5 floors (2 underground), basement tunnel system to Physics and Northwestern Ave Parking Garage, two 2F skybridges (North end to Physics, South end to BHEE)",
+    "Room numbers with fume hoods: 3F rooms MSEE 341, 345, 361, 387, 389, 390, 391, 396; Sub-basement rooms SB6, SB10, SB16, SB18, SB22, SB40",
+    "PHYS BEP photos PHYS-MSEE-indoor-assembly-BEP.jpg and PHYS-MSEE-basement-hallway-BEP.jpg: MSEE basement stair landing near vending machines and basement tunnel corridor (documented under Below grade; not modelled)"
+   ],
+   "viewpoint": "interior basement / campus maps",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\bep_report.txt",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\msee__20260410_101724.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\msee__20260410_101854.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-indoor-assembly-BEP.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-basement-hallway-BEP.jpg"
+   ],
+   "use": "Confirms 3F lab programme (fume hoods), SB room numbering, and basement tunnel/stair configuration for Below-grade documentation.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\bep_report.txt",
+     "sha256": "a01b7138fb77fb730ce7aa8071312e0d5c0fb617dfbe93a1b6cfc9670e1c746c",
+     "bytes": 18917
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-indoor-assembly-BEP.jpg",
+     "sha256": "a4b99c188ae23f8bbf6114c830fc0516e64f14bfcda19af1b5f5a3e4e63bd0de",
+     "bytes": 92060
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\phys__PHYS-MSEE-basement-hallway-BEP.jpg",
+     "sha256": "b262aa65b06ffed60e67b12097b5b0173a1c8252b0eacb92ae03c440d6a7f863",
+     "bytes": 51170
+    }
+   ]
+  },
+  {
+   "id": "EARCHIVES_PB2751",
+   "kind": "interior photograph looking out SW arch (cache only)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2751 (image: https://earchives.lib.purdue.edu/iiif/2/pbuildings:2751/full/full/0/default.jpg)",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives, PPBUC2611)",
+   "author": "Purdue Marketing / University News Service",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections (no reuse licence; cache only)",
+   "capture_date": "2005-05-17",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Full-height elevated view inside MSEE 1D02 atrium looking SW out the arched window and 1st-floor storefront (3025x4580 px)",
+    "3 fixed floor-to-impost glazed bays between two brick piers under the pale limestone impost beam (confirms zero doors in the 3 central bays under the arch)",
+    "Glazed corner vestibule walls (1H05 NW / 1H04 SW) flanking both sides of the atrium well",
+    "Two-tone polished terrazzo floor inlay (dark border, cream centre) and 2nd-floor gallery slabs with limestone fascia and guardrails flanking both sides of the ~8.8 m arch well"
+   ],
+   "viewpoint": "Inside atrium at 2F gallery edge (F'' ~ (0, -6.5), z ~ 7.9 m, heading ~231 deg SW).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\flash_hunt1\\earchives_pbuildings_2751_msee_students_2005.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\PB2751_1500.jpg"
+   ],
+   "use": "Verifies SW atrium storefront (fixed 3 bays, corner vestibule glazing), terrazzo floor, and 2F atrium gallery edges.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\flash_hunt1\\earchives_pbuildings_2751_msee_students_2005.jpg",
+     "sha256": "0e2316ae144544372d1e431a79e44b29e8ff42785782560210e52df0f2c9a424",
+     "bytes": 2001923
+    }
+   ]
+  },
+  {
+   "id": "ECE_HISTORY_309",
+   "kind": "interior 4-panel collage photograph (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/AboutUs/History/images/309 (embedded on https://engineering.purdue.edu/ECE/AboutUs/History)",
+   "provider": "Purdue Elmore Family School of ECE",
+   "author": "Purdue ECE",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "2019-11 (post-renovation)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "7500x5000 4-panel collage of the Nov 2019 MSEE student-space dedication",
+    "Top-left panel: wide-angle full-room view of Bill and Shirley Rice Design Studio (MSEE 190): plum entrance wall with glazed aluminum exit doors, charcoal dado + plum upper band with title-case brushed-metal lettering, wood doors, dual wall monitors, square cream structural column, radial black ceiling baffle beams with linear LED bars + white conical pendants over white lay-in tile, rolling whiteboards, white pod tables with grey/blue chairs, patterned benches",
+    "Bottom-left panel: 2F view inside renovated Max W. Brown Atrium looking SW through the arch fanlight toward Hovde Hall, showing three large interlocking luminous white ring chandeliers suspended in the two-storey arch space"
+   ],
+   "viewpoint": "Interior wide views of MSEE 190 Rice Design Studio (1F) and Max W. Brown Atrium (2F looking SW).",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_4cfef709_309.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\ECE309_TL_1500.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\ECE309_BL_1500.jpg"
+   ],
+   "use": "Additional wide-angle interior evidence for Rice Design Studio ceiling/doors/column and Brown Atrium ring chandeliers.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_4cfef709_309.jpg",
+     "sha256": "3330927ef006419624bff1f2fb8fdc2b3e74e243a2e7b8730be8052865046bbe",
+     "bytes": 19189692
+    }
+   ]
+  },
+  {
+   "id": "ECE_HISTORY_ELMORE",
+   "kind": "exterior close-up photograph (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/AboutUs/History/images/313 (embedded on https://engineering.purdue.edu/ECE/AboutUs/History)",
+   "provider": "Purdue Elmore Family School of ECE",
+   "author": "Purdue ECE",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "circa 2021 (Elmore naming)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW entrance plaza close-up (900x600 px): half-round arch fanlight, soldier-brick arch ring, tall bay 11 with transoms and dark spandrel, individual pale cast-stone eared lintels over 1F paired windows with continuous brick piers between them, warm red-brown running-bond brick, pineapple/carved stone finial pier"
+   ],
+   "viewpoint": "SW plaza F'' ~ (+4, -34), z ~ 1.5 m, heading ~45 deg.",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_1f2b3f14_313.jpg"
+   ],
+   "use": "Contemporary daylight colour check for brick and cast stone; confirms separate per-window eared 1F lintels on SW face.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_1f2b3f14_313.jpg",
+     "sha256": "e23c8871fa8f37419fbe42777a384f91754746b0659680205919300c51bc003b",
+     "bytes": 814384
+    }
+   ]
+  },
+  {
+   "id": "ECE_HISTORY_CONSTRUCTION_1987",
+   "kind": "historic construction photograph (cache only)",
+   "url": "https://engineering.purdue.edu/ECE/AboutUs/History/images/230 (embedded on https://engineering.purdue.edu/ECE/AboutUs/History)",
+   "provider": "Purdue Elmore Family School of ECE",
+   "author": "Purdue ECE / University Archives",
+   "license": "Copyright Purdue University (cache only)",
+   "capture_date": "1987",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "1987 construction view looking SW toward Hovde Hall (500x329 px): 3-storey structural steel frame + steel hipped roof trusses on SE half, deep two-level concrete foundation excavation (basement + sub-basement) on NW/central half"
+   ],
+   "viewpoint": "Elevated view from NE side looking SW across MSEE site toward Hovde Hall.",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_c7e404fd_230.jpg"
+   ],
+   "use": "Corroborates two below-grade levels (basement + sub-basement) and 3-storey steel structural grid.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\web2\\w_c7e404fd_230.jpg",
+     "sha256": "dd3f8fc0222c24c1206cb31bd29713c8f0249d44cdd65bc95092238e52ae6519",
+     "bytes": 203690
+    }
+   ]
   }
  ]
 }

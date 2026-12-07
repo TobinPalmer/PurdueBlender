@@ -6,7 +6,7 @@
 
 The target is Purdue GIS FID646, building code MSEE, address 501 Northwestern Avenue. Use the existing asset `modular/buildings/materials_science_and_electrical_engineering_msee.blend` and preserve its origin. The cached Purdue footprint has four corner vertices and a rotated rectangular outline. A local tangent conversion of the WGS84 ring at its mean latitude gives approximate edge lengths of 34.7 m and 75.0 m (area about 2,600 m²; perimeter about 219 m); these are GIS-derived horizontal constraints, not a field survey. The same feature reports `Shape__Area=4,494.1` and `Shape__Length=288.4` with `geometryProperties.units=esriMeters` despite its EPSG:4326 ring. Those service fields do not match the coordinates and remain unresolved; prefer the ring position/orientation, not the conflicting stored metrics. Other published GIS fields include `NUM_LEVELS=4`, `Extrution=36`, `Elevation=624.8` and `R=50.1`, with no documented vertical units or datum. Do not read the four-level count or undocumented GIS extrusion as measured height.
 
-Purdue source dates conflict: the ECN history and Purdue Archives building record say MSEE opened/built in 1988, while Purdue's 2018 College of Engineering article says it was originally completed in 1989. Retain both claims pending construction records. The official archive record describes a two-story glass atrium and two pedestrian skyways connecting toward Electrical Engineering and Physics. The saved 2007 frontal image shows three visible above-grade facade bands below a shallow red roof; an official 2013 emergency plan describes sub-basement, basement, first, second and third floors plus attic equipment. These counts refer to different conventions and should remain separate until elevations or sections reconcile them. Purdue describes a broader student-centered renovation beginning in 2017, with the atrium work reopened in 2019; sources located so far do not establish exterior alterations.
+Purdue source dates conflict: the ECN history and Purdue Archives building record say MSEE opened/built in 1988, while Purdue's 2018 College of Engineering article says it was originally completed in 1989. Retain both claims pending construction records. Second-pass archival research confirmed the 1986–1988 architect was **Scholer Corporation** and the primary general contractor was **Kettelhut Construction, Inc.** (with Bunker Hill, Inc. and L.K. Comstock; 1987 steel-frame and deep two-basement excavation photo indexed as `ECE_HISTORY_CONSTRUCTION_1987`). The official archive record describes a two-story glass atrium and two pedestrian skyways connecting toward Electrical Engineering and Physics. The saved 2007 frontal image shows three visible above-grade facade bands below a shallow red roof; an official 2013 emergency plan and 2026 live BEP (`BEP_MSEE_LIVE_2026`) describe sub-basement, basement, first, second and third floors plus attic equipment. These counts refer to different conventions and should remain separate until elevations or sections reconcile them. Purdue describes a broader student-centered renovation beginning in 2017, with the atrium work reopened in 2019; 2013–2026 exterior photos (`WANG2013_NE_FRONTAL`, `BEP_PHYS_MSEE_BREEZEWAY`, `BEP_PHYS_EAST`, `ECE_HISTORY_ELMORE`) confirm the exterior brick, cast-stone trim, portal glazing and red barrel-tile roof were unaltered by the 2019 interior renovation.
 
 FID646 is the building-shell reference, not a proof that the connecting skyways are MSEE-owned. Identify both attachments and their facade penetrations before any future model work. Keep approach paving, bollards, plantings and the mall outside the asset boundary.
 
@@ -84,31 +84,39 @@ Second-pass agent conversation `6176010b-89b2-4773-ad59-77df84da53b4`. Builder: 
 
 ### Opening schedule per face and floor
 
-**SW, Engineering Mall (measured: M01, DD19, M04, M05)**
+**SW, Engineering Mall (measured: M01, DD19, M04, M05, BEP_PHYS_MSEE_BREEZEWAY, ECE_HISTORY_ELMORE, BEP_MSEE_PLAN_1F, EARCHIVES_PB2751)**
 
 | Floor | Openings | Width (m) | Sill / head z (m) | Notes |
 | --- | --- | ---: | --- | --- |
 | 3F | 18, one per bay | 1.19 | 11.39 / 12.93 | stone sill band 11.22-11.61 notched to the sills; stone ears 12.88-13.16 |
 | 2F | 14 (bays 1-7, 12-18) | 1.60 | 7.02 / 8.79 | band 6.58-7.13; ears 8.75-9.08 |
-| 2F+1F | tall glazed bays 8 and 11 | 2.32 (abs X'' 4.42-6.74) | 4.48 / 9.01 | two transoms (6.55-6.65, 7.05-7.15) with a dark spandrel between; door-height glazing below (0-3.74) |
-| 1F+2F | half-round arch over bays 9-10 | R 3.67 | springing 4.48, crown 8.22 | soldier-brick ring to R 3.86; fanlight with transom, centre bar, two radials, rings at 0.43R and 0.30R; door opening abs(s) <= 1.025, h 3.74; side lights 1.565-3.65 |
-| 1F | bays 1 and 18: single windows; bay pairs 2/3, 4/5, 6/7, 12/13, 14/15, 16/17: 4-light windows 4.4 m wide | - | 0.85 / 2.75 | lintel band 3.10-3.77 with dropped ears 2.80-3.10; stone sills 0.70-0.85; plinth -0.15-0.70; soldier band 3.74-4.48 and impost blocks 3.70-4.31 across the entrance zone (abs X'' <= 6.74) |
+| 2F+1F | tall glazed bays 8 and 11 | 2.32 (abs X'' 4.42-6.74) | 4.48 / 9.01 | two transoms (6.55-6.65, 7.05-7.15) with a dark spandrel between; corner vestibule outer double doors below (`1H05` NW / `1H04` SE per `BEP_MSEE_PLAN_1F`, 0-3.74) |
+| 1F+2F | half-round arch over bays 9-10 | R 3.67 | springing 4.48, crown 8.22 | soldier-brick ring to R 3.86; fanlight with transom, centre bar, two radials, rings at 0.43R and 0.30R; 3 fixed floor-to-impost glazed storefront bays below (`BEP_MSEE_PLAN_1F`, `EARCHIVES_PB2751`: no centre doors; exterior entrance doors are in flanking tall bays 8 and 11) |
+| 1F | bays 1 and 18: single windows; bay pairs 2/3, 4/5, 6/7, 12/13, 14/15, 16/17: 4-light windows 4.4 m wide | - | 0.85 / 2.75 | individual per-opening eared cast-stone lintels 3.10-3.77 with dropped ears 2.80-3.10 separated by continuous brick piers down to the two-course limestone plinth (`BEP_PHYS_MSEE_BREEZEWAY` panel 2, `ECE_HISTORY_ELMORE`); stone sills 0.70-0.85; plinth -0.15-0.70; soldier band 3.74-4.48 and impost blocks 3.70-4.31 across the entrance zone (abs X'' <= 6.74) |
 
-**NE, Northwestern Avenue (estimated; no public photo of this face was found)**
+**NE, Northwestern Avenue (measured: `WANG2013_NE_FRONTAL` `IMG_1762`/`1763`, `WANG2014_NE_WINDOW` `IMG_2747`, `BEP_PHYS_EAST`, `BEP_MSEE_PLAN_1F`, `EARCHIVES_PB315`, `LIDAR_NE_PORTAL`)**
 
-- 3F 18 and 2F 18 windows (no arch; same sizes and lines as SW, because the LiDAR eave and the aerials show the same cornice and band lines all round).
-- 1F: single windows at bays 1, 11 and 18; 4-light windows at the six bay pairs and at bays 9/10; entrance door at bay 8 (X'' -5.565, 2.3 m wide, 2.95 m high).
-- The door position is **supported** by the Purdue GIS accessible-entry point MSEE2 (BldgAccessibleEntry_view), which falls at X'' ~ -5.0, Y' ~ +15.9, i.e. on the NE wall line at bay 8 within the layer's ~2 m precision.
+Unobstructed elevated frontal/near-frontal leaf-off photographs taken from Wang Hall across Northwestern Avenue (`WANG2013_NE_FRONTAL`, `WANG2014_NE_WINDOW`), corroborated in 2026 by `BEP_PHYS_EAST` (NW bays 1-4) and `BEP_MSEE_PLAN_1F` (1F portal plan), resolve the as-built NE schedule and three-part entrance portal on the same 18-bay grid (`X'' = (k - 9.5) x 3.71 m`, `k = 1..18` from NW to SE):
 
-**SE end, toward EE (estimated, partly constrained)**
+| Floor | Openings | Width (m) | Sill / head z (m) | Notes |
+| --- | --- | ---: | --- | --- |
+| 3F | 18, one per bay (`bays 1..18`) | 1.19 | 11.39 / 12.93 | continuous pale stone sill band 11.22-11.61 notched to sills; stone ears 12.88-13.16 |
+| 2F | 15 (`7 NW + 1 centre + 7 SE`) | 1.60 | 7.02 / 8.79 | regular eared windows at bays 1-7 and 12-18; **bays 8, 9, 10, 11 omitted**; **1 single eared window centred at `X'' = 0.00 m`** (between bay 9 and 10 lines) on the continuous 6.58-7.13 stone band directly above the portal coping |
+| 1F (portal) | centred 3-part projecting brick-and-stone portal (`X'' ~ -7.60..+7.60`) | 15.20 total | grade to 6.42 (centre) / 4.80 (wings) | **Centre pavilion (`X'' ~ -4.50..+4.50`, ~1.05-1.10 m projection, pale stone coping `z ~ 6.10-6.42`):** brick piers `~1.35 m` wide framing a **4-bay fixed slightly convex-curved dark-bronze glazed curtain wall** (`X'' ~ -3.15..+3.15`, `z ~ 0.20-4.47`, 3 vertical mullions, horizontal transom bar at `z ~ 3.24`, **no doors** — continuous shrubs along exterior base). **Flanking vestibule wings (`1H07` NW / `1H06` SE, outer edges `X'' ~ +-7.60`, ~0.60 m projection, pale stone coping `z ~ 4.47-4.80`):** recessed exterior double doors + glazed transoms (`X'' ~ +-4.50..+-6.55`, door head `~2.20`, transom head `~3.40`; GIS `MSEE2` lands on NW wing `1H07`). Continuous `~0.70 m` stone plinth wraps all portal piers |
+| 1F (wings) | 4 singles (`bays 1, 6, 13, 18`) + 4 paired 4-lights (`bays 2/3, 4/5, 14/15, 16/17`) = 8 windows | 1.60 / 4.40 | 0.85 / 2.75 | **bays 7 and 12 (`X'' = +-9.275`) are blank brick piers** flanking the portal wings; each window has its own individual splayed/eared cast-stone lintel (`2.80-3.77`) and stone sill above the continuous `0.70 m` plinth |
 
-- 3F: 7 windows at Y' 0, +-3.71, +-7.42, +-11.13. 2F: 5 windows; Y' 7.42 and 11.13 are omitted for the skybridge portal (Y' 8.4-11.6 from LiDAR +-1 m, z 6.31-9.10, stone surround). 1F: centre door 2.3 m (GIS accessible entry MSEE4 at Y' ~ -0.2), 4-light windows at Y' +-5.565, single windows at +-11.13.
-- EE Street View 2025 (EE dossier) shows the SE skybridge but no usable view of the MSEE 2F end windows.
+**NW end, toward Physics (measured: `WANG2013_NE_NW_SE_OBLIQUES` `IMG_1748`, `WANG2014_NE_WINDOW` `IMG_2802`, `BEP_PHYS_MSEE_BREEZEWAY` panel 1)**
 
-**NW end, toward Physics (estimated, partly constrained)**
+`IMG_1748` (elevated oblique of the full NW wall and Physics skybridge) and `BEP_PHYS_MSEE_BREEZEWAY` panel 1 (2026 ground-level view under the bridge) prove that the `34.67 m` end wall uses an **8-bay grid** at the standard `3.71 m` pitch (`j = 1..8` from NE `+Y'` to SW `-Y'`, bay centres `Y'_j = (4.5 - j) x 3.71 m` = `+12.985, +9.275, +5.565, +1.855, -1.855, -5.565, -9.275, -12.985 m`, end piers `4.35 m`), **not** a 7-bay grid:
 
-- As SE, but the Physics skybridge portal is at Y' 5.62-9.22 (LiDAR) and only the 2F window at Y' 7.42 is omitted. Centre door supported by GIS accessible entry MSEE1 (Y' ~ -0.4). M05 shows the NW corner obliquely.
-- GIS accessible entries MSEE5 (NW wall, Y' ~ 6.6) and MSEE6 (SE wall, Y' ~ 9.3) lie on the two skybridge lines, matching PHYS1 (Y' 6.6) and EE3 (Y' 10.1) at the far ends of the bridges. They mark the bridge connections or doors beneath the bridges; which of the two is unresolved.
+- **3F:** **8 eared windows** (`j = 1..8`, directly counted in `nw_3f_count_1748.jpg`) on the continuous `11.22-11.61 m` stone sill band.
+- **2F:** **7 eared windows + Physics skybridge portal** — **2 regular eared windows NE of the bridge** (`j = 1, 2` at `Y' = +12.985, +9.275 m`), **Physics skybridge portal at `j = 3`** (`Y' ~ +5.57 m`, spanning `~+4.2..+7.6 m`, floor `z = 6.31 m`; 4-bay dark-bronze glazed bridge with white diagonal steel Warren truss, pitched standing-seam dark metal roof and flat pale soffit), and **5 regular eared windows SW of the bridge** (`j = 4..8` at `Y' = +1.855..-12.985 m`).
+- **1F:** **5 single windows + 2 recessed entrances (no 4-light paired windows)** — **2 single eared-lintel windows** at `j = 1, 2` (`+12.985, +9.275 m`, `IMG_1748`), **1 recessed 1F service/egress doorway directly under the Physics skybridge** at `j = 3` (`Y' ~ +5.57 m`, with wall lanterns and trash bins in `IMG_1748`, resolving GIS accessible entry `MSEE5`), **1 recessed central entrance alcove** at `Y' ~ 0.00 m` (between/spanning `j = 4..5`, under a wide trapezoidal eared stone lintel with wall lantern in `BEP_PHYS_MSEE_BREEZEWAY` panel 1, matching GIS `MSEE1`), and **3 single eared-lintel windows** at `j = 6, 7, 8` (`-5.565, -9.275, -12.985 m`, `BEP_PHYS_MSEE_BREEZEWAY` panel 1).
+
+**SE end, toward EE/BHEE (bridge & corner photographed in `WANG2013_NE_NW_SE_OBLIQUES` `IMG_1753`/`1746`/`1691` and `EE_SV2025`; lower wall schedule constrained estimate)**
+
+- `IMG_1746`, `IMG_1753`, `IMG_1691`, `IMG_1719` and `IMG_1720` show MSEE's NE-SE brick corner, continuous stone sill bands, SE hipped tile roof, and the **2F MSEE-BHEE (EE) skybridge** (same 4-bay dark-bronze glazed curtain wall, white diagonal steel Warren truss, pitched standing-seam metal roof and flat soffit as the Physics bridge).
+- No ground-level photograph of the SE wall plane below/SW of the bridge was located in any public archive (see `discrepancy_checklist.md`). Applying the verified **8-bay end-wall grid** (`Y'_j = (4.5 - j) x 3.71 m`), the LiDAR SE bridge (`Y' = +8.4..+11.6 m`) and GIS accessible entry `MSEE6` (`Y' ~ +9.2 m`, matching `EE3` `+9.9 m`) land directly on **bay `j = 2` (`Y' = +9.275 m`)**, giving the constrained 8-bay estimate: **3F = 8 windows** (`j = 1..8`); **2F = 7 windows + EE skybridge portal** (`1` window NE of bridge at `j = 1` `+12.985`, EE bridge portal at `j = 2` `~+8.4..+11.6`, and `6` windows SW of bridge at `j = 3..8`); **1F = 5 single windows (`j = 1, 3, 6, 7, 8`) + recessed doorway under bridge at `j = 2` (`MSEE6`) + central recessed entrance alcove at `Y' ~ 0.00` (`MSEE4`)**. (Note: r01/early-r02 modelled a 7-bay end template before `IMG_1748` resolved the 8-bay end grid.)
 
 ### Vertical schedule (z above the SW terrace = 1st floor; measured on M01 at 15.07 px/m vertical unless noted)
 
@@ -131,30 +139,30 @@ Second-pass agent conversation `6176010b-89b2-4773-ad59-77df84da53b4`. Builder: 
 ### Roof (measured from LiDAR; `audit/<id>/second_pass/roof_spec.json`)
 
 - A red barrel-tile hipped band rises about 24 deg from the gutter to a flat ring at z 18.69 (ring at X'' +-31.0, Y' +-10.75). Inside the ring the roof is a recessed flat membrane well (deck 15.42) with metal-panel inner walls from 15.27 to 18.69.
-- Two mechanical penthouses (tops 19.68): B at X'' 6-15.5, Y' -3 to 6.5; A at X'' 20.5-30.5, Y' 0.5-7.5 (it houses the SE stair head). Rooftop units sit on the deck.
-- No downspouts are visible on the SW face in M01, M04 or DD19 (internal drainage assumed).
+- Two mechanical penthouses (tops 19.68): B at X'' 6-15.5, Y' -3 to 6.5; A at X'' 20.5-30.5, Y' 0.5-7.5 (it houses the SE stair head; LiDAR `rooftop_objects.json` `penthouse_gt_18.5` gives `X'' 7.5-17.0, Y' -4.0..+6.5` and `X'' 22.0-32.0, Y' +0.5..+7.0` in `-u` coordinates). `WANG2013_NE_NW_SE_OBLIQUES` (`IMG_1747`) confirms both penthouses are clad in **vertical-ribbed crimson/maroon-red painted metal siding** with matching red metal coping caps and white/silver exhaust stacks behind them. Rooftop units sit on the recessed membrane deck.
+- No downspouts are visible on the SW face in M01, M04 or DD19, nor on the NE face or NW end wall in `WANG2013_NE_FRONTAL` / `IMG_1748` (internal roof drainage confirmed on SW, NE and NW).
 
-### Materials and colour (photo comparison, M01, DD19, M04, M05)
+### Materials and colour (photo comparison, M01, DD19, M04, M05, WANG2013_NE_FRONTAL, BEP_PHYS_MSEE_BREEZEWAY, ECE_HISTORY_ELMORE)
 
-- Wall: red-brown brick in running bond, with soldier courses at the arch ring and the entrance band.
-- Trim: pale limestone or precast for the bands, sills, ears, imposts, modillions and corbel caps.
-- Roof: terracotta barrel tile, warm orange-red, with hip caps.
-- Windows: dark bronze frames, dark grey glass (low daytime transmission). Fascia is dark bronze and the gutter grey-green.
+- Wall: warm medium-dark red-brown brick in running bond, with soldier courses at the arch ring and the entrance band (consistent across 2007-2026 photos).
+- Trim: pale buff limestone / cast stone for the two-course ashlar plinth, sill bands, individual 1F splayed eared lintels, upper window ears, portal copings, imposts, modillions and corbel caps.
+- Roof & penthouses: warm terracotta-red barrel tile with hip caps on the perimeter sloped band; vertical-ribbed crimson/maroon-red painted metal siding on both rooftop penthouses (`IMG_1747`).
+- Windows: dark bronze frames, dark grey/bronze-tinted reflective glass (low daytime transmission). Fascia is dark bronze and the gutter grey-green.
 - Modelled sRGB values are in the builder (`build_materials`); the matched comparisons in `audit/<id>/second_pass/rNN/comparisons/` show the colour check.
 
 ### Datum
 
 - LiDAR: Indiana statewide point cloud (NAD83(HARN) Indiana West, US survey feet, NAVD88 Geoid12B), converted with x 0.3048006 and registered to the GIS footprint with a shift of x -0.76 m, y +1.25 m.
-- The eave (gutter top) is about 15.45 m above the SW terrace. The GIS Elevation attribute (624.8 ft) suggests the NE grade is about 0.7 m lower than the SW terrace; this is unverified, so the model keeps one grade line at z 0.
+- The eave (gutter top) is about 15.45 m above the SW terrace. Although the undocumented GIS `Elevation` attribute (624.8 ft) hinted at a ~0.7 m drop, `LIDAR2018` (`roof_spec.json` NE sidewalk profile) and `WANG2013_NE_FRONTAL` (`IMG_1762`/`1763` showing the continuous ~0.70 m cast-stone plinth level along Northwestern Ave with flat walk-in vestibule thresholds) confirm the NE plaza grade is within ~0.1-0.3 m of `z = 0`.
 
 ### Interior (summary; details in `interior_layout.md`)
 
-- Levels: SB -11.70 and B -4.85 (existence from the 2013 Building Emergency Plan, depths estimated), 1F 0.00, 2F 6.31 and 3F 10.79 (GIS floor attributes), roof slab 15.27.
-- Evidence-based spaces: the two-storey Max W. Brown Atrium behind the arch (ECE 2019 photos, IMPRINTS 2018, archive "two-story glass atrium"), the Bill and Shirley Rice Design Studio (MSEE 190), the café at the atrium edge and the 1F ECN corridor finishes. Everything else (corridor position, room modules, stairs, elevator core, labs, offices, lecture hall) is an estimate consistent with the exterior.
+- Levels: SB -11.70 and B -4.85 (existence from `BEP` and `BEP_MSEE_LIVE_2026`, depths estimated; documented and not modelled per brief 1.5), 1F 0.00, 2F 6.31 and 3F 10.79 (GIS floor attributes), roof slab 15.27.
+- Evidence-based spaces: the central 1F spine (`BEP_MSEE_PLAN_1F`: NE/SW corner vestibules `1H07`/`1H06`/`1H05`/`1H04`, fixed curved NE portal glazing, fixed 3-bay SW arch storefront, monumental `DN` stair `1S04` limestone guard, 0.90 m round spine columns), the two-storey Max W. Brown Atrium (`ECE2019_BROWN`, `ECE_HISTORY_309`, `IMPRINTS2018`, `EARCHIVES_PB1137`, `EARCHIVES_PB2751`), the Bill and Shirley Rice Design Studio `MSEE 190` (`ECE2019_RICE`, `ECE_HISTORY_309`, `ECE2019_TEXT`), the Starbucks `@MSEE` café (`ECE2019_BROWN`, `BEP_MSEE_PLAN_1F`), the 1F ECN corridor finishes (`ECN_HALL`), 3F/SB fume-hood lab lists (`BEP_MSEE_LIVE_2026`), and basement tiered lecture hall `B012` (`REGISTRAR_B012`). Outer wing room layouts on 1F-3F remain estimates consistent with the exterior.
 
 ### Gaps after the second-pass research
 
-1. No licensed or public photo of the NE face or of either end wall at close range; those schedules are estimates constrained by LiDAR, the aerials, GIS entry points and the M05 oblique.
-2. M04 and M05 (and the ECE 2019 interior photos) have no reuse licence; they are cache-only and are not committed.
-3. No public floor plan of any level.
-4. Opening date: sources give both 1988 and 1989 (see `discrepancy_checklist.md`); GIS NUM_LEVELS = 4 while the emergency plan lists five levels including the sub-basement.
+1. **SE end wall below the 2F EE skybridge:** while `WANG2013_NE_NW_SE_OBLIQUES` (`IMG_1753`, `IMG_1746`, `IMG_1691`) and `EE_SV2025` photograph the NE-SE corner, SE hip roof and 2F MSEE-BHEE skybridge, no ground-level public photo shows the SE wall plane SW of/below the bridge; its schedule is constrained by the verified 8-bay NW end-wall template (`IMG_1748`, `BEP_PHYS_MSEE_BREEZEWAY`), LiDAR bridge roof (`Y' 8.4-11.6`) and GIS entries `MSEE4`/`MSEE6`.
+2. **Cache-only licensing:** Purdue-hosted exterior/interior photos (`WANG2013_*`, `WANG2014_*`, `BEP_*`, `EARCHIVES_PB315`/`1137`/`2751`, `ECE2019_*`, `ECE_HISTORY_*`) plus `M04` and `M05` carry no open reuse licence and remain in `cache/` only (indexed with SHA-256 and contact sheets in `reference_index.json`).
+3. **Floor plans:** `BEP_MSEE_PLAN_1F` covers only the 1F central spine (cut off at `X'' ~ +8..+9 m`); no public floor plans exist for the outer 1F wings, 2F, 3F, B or SB.
+4. **Metadata discrepancies:** sources give both 1988 and 1989 for opening/completion (`discrepancy_checklist.md` #13), and GIS `NUM_LEVELS = 4` / `Shape__Area = 4,494.1` differ from the 5-level emergency plan and WGS84 footprint ring.
