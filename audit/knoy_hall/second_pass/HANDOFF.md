@@ -1,24 +1,21 @@
-# knoy_hall second pass (Rossen next30): handoff
+# knoy_hall second pass: handoff
 
-- Agent: a13ac93f-37d1-4e5b-b2b7-fd857a1ca218 (coordinator caedf53d-cd98-484b-9f9e-864ecb70a98c)
-- Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (re-read after any restart)
-- Asset: `modular/buildings/knoy_hall.blend`, collection `Asset_knoy_hall`, scene `Building_knoy_hall`, root `AssetRoot_knoy_hall`
-- Base asset (first pass, graded 8.1): sha256 `45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016`, 158 objects, 0 images, 0 libraries
-- Cache: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\` (assets/, sources/, scripts/, renders/)
-- Always pass ABSOLUTE output paths to sp_render.py and any Blender render/save call (coordinator notice 2026-12-07).
+Updated 2026-12-07 02:35 EST. Agent conversation a13ac93f-37d1-4e5b-b2b7-fd857a1ca218. Mode: exterior and interior. Target 10/10 both, acceptance 9.5/9.5 (brief 1.1).
 
 ## State
 
-- Phase: research (baseline renders in `baseline_next30/`).
-- No revisions or reviews yet.
+- Phase: **building r01**. Asset on disk is still the first-pass baseline r00, SHA `45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016` (exact copy in `cache/knoy_hall/assets/r00_45e8c72b9620.blend`).
+- Baseline renders and fresh-open check: `baseline_next30/` (all gates pass).
+- Research checkpoint done: `reference_index.json` (18 sources), `sources/`, `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md` (14 items, all open), `research/second_pass/buildings/knoy_hall/interior_layout.md`, dossier section "Second-pass additions (2026-12-07)".
 
-## Key findings so far
+## r01 plan (rebuild exterior shell from the registered ring; keep and fix interior)
 
-- First-pass exterior is a generic uniform 5-storey shell with full-length dark ribbon glass and pale bands; the real building is red-brown brick with narrow strip windows, stepped terraces and parapets.
-- Indiana 2018 QL2 LiDAR (CC0) shows roof terraces at ~5.2 / ~9.7 / ~14.2 / ~18.7 m above ground (1/2/3/4 storeys at 14'-8" = 4.47 m floor-to-floor), parapets ~19.5-20 m, penthouses 21-25 m.
-- Terraces: west bar 4 storeys (x -16..-9); NE wing = four 45-degree bars stepping 4/3/2/1 storeys to the SE; south block 4 storeys (x -9..17) with a 3-storey strip on its west side (x -15.5..-9.5); main penthouse at x -17..-1, y -4.5..4.5; NW stair/elevator tower penthouse near (-12..-6, 24..32).
+- Geometry module `modular/buildings/build_knoy_hall_geometry.py` (pure Python): ring v0..v28, derived points, regions R1..R5, roof polygons, levels (FFL 0.45/4.92/9.39/13.86/18.33; roofs 4.40/5.32/9.79/14.27/18.73/22.40), face schedule; `--selftest`, `--dump`.
+- bpy builder `modular/buildings/build_knoy_hall_second_pass.py` (+ `_r01` copies): opens the cached r00 base, deletes the old shell objects (logged), builds stepped brick walls with real openings and reveals, recessed glass, bronze frames, cream copings, roof slabs and membrane, porch/storefront/letters/ramp, PV and solar thermal, penthouse, tower and flagpole; rebuilds slabs at the new FFLs; rebuilds partitions/doors/fixtures/stairs/columns at the new levels, clipped to each storey; adds ceilings with troffers, VCT/terrazzo floors, lobby, lab benches, elevator shaft; parents everything to AssetRoot; packs and saves compressed.
+- No below-grade geometry (keeps sp_render cameras above ground); basement documented as not modelled.
 
 ## Next steps
 
-1. Commit baseline; research (photos, elevations, interior plans); write reference_index, coverage, viewpoint log, discrepancy checklist, interior_layout.md.
-2. Build r01 (rebuild exterior massing from LiDAR terraces; brick + strip windows; keep/fix first-pass interior).
+1. Write builder, selftest, build r01, fresh-open check, cache copy.
+2. Render r01 (sp_render full set + own extra views: close-ups, cutaways, signature spaces, through-glazing, matched views), comparisons, change_log, commit.
+3. Primary review r01 (fresh reviewer, brief section 10).

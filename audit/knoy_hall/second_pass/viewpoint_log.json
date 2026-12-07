@@ -1,0 +1,15 @@
+{
+  "building_id": "knoy_hall",
+  "frame": "asset-local metres; heading degrees clockwise from north; camera heights above the plaza datum (z = 0)",
+  "note": "Approximate viewpoints recovered by matching visible faces against the verified footprint and LiDAR massing. Used for the matched cameras in audit/knoy_hall/second_pass/tools/render_knoy_extra.py.",
+  "viewpoints": [
+    {"source": "polytechnic_featured", "camera_local_m": [17.5, -17.0, 1.6], "target_local_m": [9.0, -6.0, 3.5], "lens_mm": 28, "faces": ["ENT", "SED corner"], "confidence": "medium"},
+    {"source": "hist152_2018", "camera_local_m": [32.0, -30.0, 1.6], "target_local_m": [9.0, -10.0, 5.0], "lens_mm": 30, "faces": ["ENT", "CH_A", "D", "SED"], "confidence": "medium"},
+    {"source": "gateway2018_p38", "camera_local_m": [27.0, -22.0, 1.6], "target_local_m": [8.0, -8.0, 6.0], "lens_mm": 30, "faces": ["ENT", "CH_A", "D", "flags"], "confidence": "medium"},
+    {"source": "earchives_pbuildings_1125", "camera_local_m": [36.0, -4.0, 1.7], "target_local_m": [12.0, -4.0, 4.0], "lens_mm": 35, "faces": ["SED", "ENT", "D"], "confidence": "low-medium"},
+    {"source": "earchives_pbuildings_1126", "camera_local_m": [60.0, 0.0, 2.0], "target_local_m": [5.0, -12.0, 8.0], "lens_mm": 35, "faces": ["SB_E", "ENT", "NE ends"], "confidence": "low"},
+    {"source": "campus_bldg75", "camera_local_m": [75.0, -12.0, 28.0], "target_local_m": [0.0, 0.0, 8.0], "lens_mm": 40, "faces": ["SB_E", "CH_A", "D", "SED", "NE terraces", "penthouse", "tower"], "confidence": "medium"},
+    {"source": "polytechnic_news_2017_pv", "camera_local_m": [8.0, -28.0, 20.5], "target_local_m": [0.0, -40.0, 20.5], "lens_mm": 24, "faces": ["R4 south roof PV"], "confidence": "medium"},
+    {"source": "esri_world_imagery_z20", "camera": "orthographic top", "faces": ["roof"], "confidence": "high"}
+  ]
+}
