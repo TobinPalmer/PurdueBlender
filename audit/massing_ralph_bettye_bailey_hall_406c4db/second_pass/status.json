@@ -1,0 +1,31 @@
+{
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "rank": 44,
+  "agent_conversation_id": "3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c",
+  "research_lead_conversation_id": "15f2a75e-8e91-46b0-b386-3a4658a7bc2c",
+  "mode": "exterior_only",
+  "split_research_mode": true,
+  "interior_status": {
+    "level": "placeholder",
+    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued and will replace this provisional note.",
+    "evidence": [],
+    "checked_revision": "baseline"
+  },
+  "phase": "building",
+  "current_revision": "baseline",
+  "current_asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": [
+    "Baseline Blender job (inspect, fresh-open, cutaways, 13-view sp_render) is queued in the main run_blender queue; it reads the byte-identical cache copy cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend so later saves to the official path cannot contaminate it.",
+    "Research lead dossier: RESEARCH READY 818d30ec, RESEARCH ANSWER 1 818d30ec."
+  ],
+  "updated_at": "2026-12-07T18:10:00Z"
+}
