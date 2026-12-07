@@ -36,8 +36,10 @@ MATCHED = [
      "M04 VIPER lab page (licence not stated, cache only)", "not stated", False),
     ("M05", CACHE / "refs" / "view" / "M05_DanielKlass_2013_DSC0214_1600.jpg", "m_M05",
      "M05 Daniel Klass 2013 (licence not stated, cache only)", "not stated", False),
-    ("ECE2019_BROWN", CACHE / "refs" / "view" / "ECE2019_brown_atrium_1600.jpg", "i_atrium_ne",
+    ("ECE2019_BROWN", CACHE / "refs" / "view" / "ECE2019_brown_atrium_1600.jpg", "m_ECE2019_BROWN",
      "ECE 2019 Max W. Brown Atrium (cache only)", "not stated", False),
+    ("PB1137", CACHE / "sources" / "evidence6" / "pb1137_pbuildings_1137_full.jpg", "m_PB1137",
+     "PB1137 Purdue e-Archives, fanlight from inside (licence not stated, cache only)", "not stated", False),
     ("ECE2019_RICE", CACHE / "refs" / "view" / "ECE2019_rice_studio_1600.jpg", "i_rice",
      "ECE 2019 Rice Design Studio (cache only)", "not stated", False),
     ("ECN_HALL", CACHE / "refs" / "interior" / "ECN_mseeHall.jpg", "i_corridor_1F",
@@ -178,7 +180,8 @@ def main():
     if not a.skip_contacts:
         items = [(v, rev_dir / f"{v}.png") for v in OFFICIAL if (rev_dir / f"{v}.png").exists()]
         cs = grid_sheet(items, rev_dir / "contact_sheet.jpg", cols=4, cell_w=400,
-                        title=f"MSEE {a.rev} {s12}: official 13-view set (sp_render_grade --ground-z 0)")
+                        title=f"MSEE {a.rev} {s12}: official 13-view set ("
+                              + ("sp_render_grade --ground-z 0" if a.rev == "r01" else "stock sp_render.py") + ")")
         if cs:
             index["contact_sheet"] = cs
         vdir = rev_dir / "views"
