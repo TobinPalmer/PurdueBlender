@@ -1,0 +1,69 @@
+{
+ "sheets": [
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r01/comparisons/cmp_roof.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/aerial20_ring.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/aerial20_ring.jpg",
+   "render": "audit/lambertus_hall/second_pass/r01/renders/roof.jpg",
+   "size": [
+    1524,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r01/comparisons/cmp_cu_west_S_letters.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg",
+   "render": "audit/lambertus_hall/second_pass/r01/extra/closeups/cu_west_S_letters.jpg",
+   "size": [
+    1603,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r01/comparisons/cmp_eye_west.jpg",
+   "reference": "research/second_pass/buildings/lambertus_hall/sources/purdue_dedication_2023.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "research/second_pass/buildings/lambertus_hall/sources/purdue_dedication_2023.jpg",
+   "render": "audit/lambertus_hall/second_pass/r01/renders/eye_west.jpg",
+   "size": [
+    2381,
+    734
+   ]
+  }
+ ],
+ "missing": [
+  {
+   "render": "cut_z_L1_plan",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_B_level1.jpg",
+   "render_found": false,
+   "ref_found": true
+  },
+  {
+   "render": "cut_z_L2_plan",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_C_level2.jpg",
+   "render_found": false,
+   "ref_found": true
+  },
+  {
+   "render": "cut_z_L3_plan",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_D_level3.jpg",
+   "render_found": false,
+   "ref_found": true
+  },
+  {
+   "render": "cut_z_L4_plan",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+   "render_found": false,
+   "ref_found": true
+  },
+  {
+   "render": "cut_z_L5_plan",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_F_level5.jpg",
+   "render_found": false,
+   "ref_found": true
+  }
+ ]
+}

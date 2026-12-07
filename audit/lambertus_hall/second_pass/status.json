@@ -3,9 +3,10 @@
   "rank": 10,
   "agent_conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
   "mode": "exterior_and_interior",
-  "interior_status": {"level": "complete", "summary": "r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; review pending. Split research mode since 17:37Z (research lead 6a6d8bec-1dfa-48ad-89c6-3ddfca945152).", "evidence": ["BSA project-story plans A-F", "Ennead and BSA interior photos", "BEP page"], "checked_revision": null},
+  "interior_status": {"level": "complete", "summary": "Asset on disk is r01 (143 room records). r02 builder committed (a9391822): research-answer batch (0d1de39e), L1 cores and small offices, NANO-BIO / LASER ADDITIVE labs, double-height notch alcoves with teal wall + banquette, L2 voids, L4 west teaching labs with butcher-block benches, door-aware furniture; dry run 153 rooms, 444 instances, 0 wall/door/overlap hits. r02 test build queued for a Blender slot. r01 review skipped (decision 18:49Z: superseded by ~20 research-answer changes; see HANDOFF). Split research mode since 17:37Z (research lead 6a6d8bec-1dfa-48ad-89c6-3ddfca945152).", "evidence": ["BSA project-story plans A-F", "Ennead and BSA interior photos", "BEP page", "research answers 0d1de39e"], "checked_revision": null},
   "phase": "building",
   "current_revision": "r01",
+  "working_revision": "r02",
   "current_asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
   "reviews": [],
   "best_score": 0.0,
@@ -16,5 +17,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T17:46:00Z"
+  "updated_at": "2026-12-07T19:42:00Z"
 }
