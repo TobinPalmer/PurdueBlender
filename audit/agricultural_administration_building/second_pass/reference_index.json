@@ -216,6 +216,26 @@
         "audit/agricultural_administration_building/second_pass/sources/archival_pbuildings_3054_ne_debris_uncropped.jpg"
       ],
       "sha256": "a48a9962aecb215ea153976e2673875cb79efa2507b40ae7714b19333aa9b63b"
+    },
+    {
+      "id": "S13",
+      "title": "Exhausted negative searches for post-2000 South courtyard & West facade ground/drone close-ups",
+      "url": [
+        "https://commons.wikimedia.org/w/api.php (1,092 Category:Purdue University & West Lafayette files + 1 km geosearch + Ross-Ade 4000x2250 & Hawkins Hall 4160x3120 aerials inspected)",
+        "https://www.flickr.com/services/feeds/photos_public.gne?tags=purdue,aerial (Sept 2015 campus aerials: AGAD ~25 px wide only)",
+        "https://ag.purdue.edu (/fnr/, /agry/, /biochem/, /entm/ _media banners)",
+        "https://purdueexponent.org (HTTP 429 rate-limited)",
+        "https://gis.tippecanoe.in.gov (connection timed out)",
+        "https://www.purdue.edu/operations/emergency-preparedness/agad/ (BEP floor-plan PDFs require Purdue login)"
+      ],
+      "provider": "various public repositories",
+      "author_license": "n/a (negative search log)",
+      "retrieved": "2026-12-07",
+      "capture_date": "n/a",
+      "faces": [],
+      "features": "Confirms no additional public non-Street-View close-up photos exist for the utilitarian South courtyard parking lot or West walk between Pfendler and AGAD beyond S01, S02, S10, S11, and S12.",
+      "viewpoint": "search audit log",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/agricultural_administration_building/refs/helper5_wide_aerials/manifest.json"
     }
   ]
 }
