@@ -4,14 +4,16 @@
 - **Agent:** `84b45220-dcde-41a1-b050-857cb5494761`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. It is the authority; reread it after any restart.
 
-## State
+## State (updated 2026-12-07T18:10Z)
 
-- **r01 is built.** SHA `d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e`; exact copy `cache/<id>/assets/r01_d801bd3b3941.blend`.
-  - Reopen record: `r01/fresh_open_check.json`.
-  - Build record: `r01/build_info.json`.
-  - Changes: `change_log.md`.
-- **r01 renders:** official set, extra views, comparisons and before/after sheets in `audit/<id>/second_pass/r01/`. Full-size PNGs stay in `cache/<id>/renders/r01/`.
-- **Next:** primary review r01, in the folder `audit/<id>/second_pass/review_r01/`.
+- **r01:** SHA `d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e`, exact copy `cache/<id>/assets/r01_d801bd3b3941.blend`. Reviewed 8.55 ext / 8.75 int; gate `no_unresolved_material_discrepancy` failed (`review_r01/`, commit c7f0e04).
+- **r02 builder is frozen:** `modular/buildings/second_pass/build_<id>_second_pass_r02.py` (sha256 9dfa60bd..., commit 2f9de49e).
+  - The r02 chain job (build, reopen + fresh_open_check, official sp_render set, 25 extra views at 720 px / 8 samples) was queued at about 17:58Z as background task-1660 with `--timeout 21600`. The Blender queue was about 23 jobs deep, so expect a wait of several hours.
+  - Outputs: chain log `cache/<id>/logs/chain_r02.json.log.json`, raw PNGs `cache/<id>/renders/r02/` (+ `extra/`), committed copies `audit/<id>/second_pass/r02/` (`build_info.json`, `fresh_open_check.json`, JPEGs, comparisons).
+  - If the chain dies before it finishes, re-run only what is missing: check `build_info.json` and the chain log. For post-processing alone, run `pipeline.py full --rev r02 --prev r01 --skip-sp --skip-extra`.
+- **Split research mode (brief 1.7)** since 17:38Z. The research lead is `6494d931-6f04-437f-84f7-c1854b6700cf` (RESEARCH READY 62e1d094, 8 gaps). It owns `research/second_pass/buildings/<id>/`, `second_pass/sources/` and `reference_index.json`, so don't edit those. RESEARCH REQUESTs 1-4 and RESEARCH NOTE r02 have been sent.
+- **Next:** once the chain finishes: verify SHA, counts, bounds and fresh_open; view the renders; write the change_log r02 entry and update status.json; commit; then a fresh primary reviewer, folder `review_r02/`, prompt built from brief section 10 (rules 1-13 verbatim, with the slow-slot note).
+- **Reviewers:** none running. The r01 reviewer `4a9e0a69-...` is finished; every round gets a fresh reviewer.
 
 ## How to rebuild or render
 
@@ -23,11 +25,12 @@ python audit/<id>/second_pass/tools/pipeline.py qc --tag <tag> --views a,b
 python audit/<id>/second_pass/tools/pipeline.py full --rev rNN --prev <rNN-1|baseline>
 ```
 
+- **Preferred, since slots are scarce:** `python audit/<id>/second_pass/tools/pipeline.py chain --rev rNN --prev rMM --timeout 21600 --xres 720 --xsamples 8 --views <priority list>`. It runs one run_blender slot (`tools/chain.py`) that freezes the builder as `_rNN.py`, builds, reopens the saved asset from disk and runs fresh_open_check, then the official sp_render set and render_extra. After that it writes the cache copy and `build_info.json` and does the `full` post-processing.
 - `build` runs the builder on the exact first-pass base (`cache/<id>/assets/base_24d28f56.blend`).
   - It saves the official asset, keeps `assets/<rev>_<sha12>.blend` and runs `fresh_open_check`.
 - To restore a revision, copy its cache `.blend` back to the asset path. Don't re-run the builder.
 
-## Open items queued for r02 (plus every reviewer finding)
+## Open items queued for r02 (all in the r02 builder except the eave check; still unverified until the r02 renders exist)
 
 - **I01 wall:**
   - Make the cream wall horizontal panel strips about 0.47 m high.

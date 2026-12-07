@@ -793,16 +793,16 @@ for c0, c1 in zip(SE_C[:-1], SE_C[1:]):
     mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 10.90, 'brick')
 # SE entrance bay (D03, F02 crop): paired glazed doors + transom, glass-block stair windows, F3 window
 xe = SE_C[7]
-DW, DH = 0.85, 4.0
+DW, DH = 0.85, 4.45      # r02: door head ~ F1 sill level (F02 crop scale; estimate)
 F.cells.append((xe - DW, xe + DW, 0.76, DH, 'void'))
 O, t, n = F.a, F.t, F.n
 for s0, s1 in ((xe - DW, xe - DW + 0.09), (xe + DW - 0.09, xe + DW), (xe - 0.035, xe + 0.035)):
     mbFr.obox(O, t, n, s0, s1, -0.36, -0.28, 0.76, DH, 'door')        # stiles + meeting stile
 mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.29, 0.76, 1.15, 'door')    # bottom rails / kick panels
-mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.27, 3.20, 3.30, 'door')    # transom bar
+mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.27, 3.35, 3.45, 'door')    # transom bar
 mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.28, DH - 0.08, DH, 'door') # head
-for s0, s1, z0, z1 in ((xe - DW + 0.09, xe - 0.035, 1.15, 3.20), (xe + 0.035, xe + DW - 0.09, 1.15, 3.20),
-                       (xe - DW + 0.09, xe + DW - 0.09, 3.30, DH - 0.08)):
+for s0, s1, z0, z1 in ((xe - DW + 0.09, xe - 0.035, 1.15, 3.35), (xe + 0.035, xe + DW - 0.09, 1.15, 3.35),
+                       (xe - DW + 0.09, xe + DW - 0.09, 3.45, DH - 0.08)):
     mbG.poly([F.P(s0, -0.32, z0), F.P(s1, -0.32, z0), F.P(s1, -0.32, z1), F.P(s0, -0.32, z1)], 'glass')
 for u in (-0.13, 0.13):
     mbFr.obox(O, t, n, xe + u - 0.015, xe + u + 0.015, -0.28, -0.24, 1.55, 2.45, 'steel')     # pull bars
@@ -903,27 +903,30 @@ mbE = MB('FRNY_SP_SE_Entrance')
 for side in (-1, 1):
     a, b = sorted((xe + side * DW, xe + side * 1.21))
     mbE.obox(O, t, n, a - 0.02, b + 0.02, -0.02, 0.20, 0.76, 1.05, 'stone')      # plinth
-    mbE.obox(O, t, n, a, b, -0.02, 0.16, 1.05, 3.92, 'stone')                     # shaft
-    mbE.obox(O, t, n, a - 0.04, b + 0.04, -0.02, 0.22, 3.92, 4.10, 'stone')       # capital
-mbE.obox(O, t, n, xe - DW, xe + DW, -0.02, 0.12, DH, 4.10, 'stone')               # lintel
-mbE.obox(O, t, n, xe - 1.30, xe + 1.30, -0.02, 0.22, 4.10, 4.32, 'stone')         # architrave
-mbE.obox(O, t, n, xe - 1.27, xe + 1.27, -0.02, 0.20, 4.32, 4.56, 'stone_carve')   # frieze
-mbE.obox(O, t, n, xe - 1.42, xe + 1.42, -0.02, 0.30, 4.56, 4.70, 'stone')         # cornice
-for side in (-1, 1):   # broken pediment halves rising to scrolled ends
-    fprism(mbE, FS, [(xe + side * 1.42, 4.70), (xe + side * 0.42, 4.70), (xe + side * 0.42, 5.18),
-                     (xe + side * 1.42, 4.86)], -0.02, 0.24, 'stone')
-    fprism(mbE, FS, ellipse(xe + side * 0.42, 5.08, 0.13, 0.13, 16), 0.0, 0.27, 'stone')        # volute
-    fprism(mbE, FS, ellipse(xe + side * 0.42, 5.08, 0.06, 0.06, 12), 0.27, 0.29, 'stone_carve')
-mbE.obox(O, t, n, xe - 0.13, xe + 0.13, -0.02, 0.18, 4.70, 4.86, 'stone')         # cartouche plinth
-fprism(mbE, FS, ellipse(xe, 5.07, 0.15, 0.21, 20), -0.02, 0.20, 'stone')          # cartouche frame
-fprism(mbE, FS, ellipse(xe, 5.07, 0.115, 0.17, 20), 0.20, 0.23, 'stone_carve')    # cartouche field
+    mbE.obox(O, t, n, a, b, -0.02, 0.16, 1.05, 4.37, 'stone')                     # shaft
+    mbE.obox(O, t, n, a - 0.04, b + 0.04, -0.02, 0.22, 4.37, 4.55, 'stone')       # capital
+mbE.obox(O, t, n, xe - DW, xe + DW, -0.02, 0.12, DH, 4.55, 'stone')               # lintel
+mbE.obox(O, t, n, xe - 1.30, xe + 1.30, -0.02, 0.22, 4.55, 4.75, 'stone')         # architrave
+mbE.obox(O, t, n, xe - 1.27, xe + 1.27, -0.02, 0.20, 4.75, 4.99, 'stone_carve')   # frieze
+mbE.obox(O, t, n, xe - 1.42, xe + 1.42, -0.02, 0.30, 4.99, 5.15, 'stone')         # cornice
+for side in (-1, 1):   # r02: swan-neck (scrolled) broken pediment, ogee rakes rising inward to volutes (F02 crop x3)
+    ps_o, ps_i = xe + side * 1.42, xe + side * 0.40
+    ps_top = [(ps_o + (ps_i - ps_o) * k / 10, 5.30 + 0.42 * (3 * (k / 10) ** 2 - 2 * (k / 10) ** 3)) for k in range(11)]
+    fprism(mbE, FS, [(ps_o, 5.15), (ps_i, 5.15)] + ps_top[::-1], -0.02, 0.22, 'stone')            # tympanum half
+    fprism(mbE, FS, [(s, z - 0.11) for s, z in ps_top] + [(s, z + 0.03) for s, z in ps_top[::-1]],
+           -0.02, 0.30, 'stone')                                                                # ogee raking moulding
+    fprism(mbE, FS, ellipse(ps_i, 5.70, 0.13, 0.13, 16), 0.0, 0.32, 'stone')                    # volute
+    fprism(mbE, FS, ellipse(ps_i, 5.70, 0.065, 0.065, 12), 0.32, 0.34, 'stone_carve')
+mbE.obox(O, t, n, xe - 0.15, xe + 0.15, -0.02, 0.20, 5.15, 5.22, 'stone')    # cartouche plinth
+fprism(mbE, FS, ellipse(xe, 5.52, 0.20, 0.31, 20), -0.02, 0.24, 'stone')     # cartouche frame (top 5.83 < sill 5.89)
+fprism(mbE, FS, ellipse(xe, 5.52, 0.15, 0.24, 20), 0.24, 0.27, 'stone_carve')  # cartouche field
 LX = xe + 1.62     # wall lantern right of the right pilaster, above the water table (F02 crop)
-mbE.obox(O, t, n, LX - 0.07, LX + 0.07, 0.0, 0.03, 3.80, 4.36, 'lamp')            # back plate
-mbE.obox(O, t, n, LX - 0.02, LX + 0.02, 0.03, 0.20, 4.18, 4.22, 'lamp')           # arm
-mbE.obox(O, t, n, LX - 0.10, LX + 0.10, 0.11, 0.31, 3.86, 3.94, 'lamp')           # base
-mbE.obox(O, t, n, LX - 0.085, LX + 0.085, 0.125, 0.295, 3.94, 4.34, 'lamp_glow')  # lantern glass
-mbE.obox(O, t, n, LX - 0.11, LX + 0.11, 0.10, 0.32, 4.34, 4.42, 'lamp')           # cap
-mbE.obox(O, t, n, LX - 0.03, LX + 0.03, 0.18, 0.24, 4.42, 4.48, 'lamp')           # finial
+mbE.obox(O, t, n, LX - 0.07, LX + 0.07, 0.0, 0.03, 4.00, 4.56, 'lamp')            # back plate
+mbE.obox(O, t, n, LX - 0.02, LX + 0.02, 0.03, 0.20, 4.38, 4.42, 'lamp')           # arm
+mbE.obox(O, t, n, LX - 0.10, LX + 0.10, 0.11, 0.31, 4.06, 4.14, 'lamp')           # base
+mbE.obox(O, t, n, LX - 0.085, LX + 0.085, 0.125, 0.295, 4.14, 4.54, 'lamp_glow')  # lantern glass
+mbE.obox(O, t, n, LX - 0.11, LX + 0.11, 0.10, 0.32, 4.54, 4.62, 'lamp')           # cap
+mbE.obox(O, t, n, LX - 0.03, LX + 0.03, 0.18, 0.24, 4.62, 4.68, 'lamp')           # finial
 for i in range(5):                                                                 # 5 risers x 0.152
     mbE.obox(O, t, n, xe - 1.6, xe + 1.6, 0.0, 1.9 - i * 0.38, 0.0, 0.152 * (i + 1), 'stone')
 for side in (-1, 1):   # sloped pipe rails with posts (F02 crop: light painted pipe)
@@ -1764,9 +1767,9 @@ def _stroke(mb, pts, w, y, mat):
         mb.poly([(x0 - uz, y, z0 + ux), (x1 - uz, y, z1 + ux), (x1 + uz, y, z1 - ux), (x0 + uz, y, z0 - ux)], mat)
 
 
-_P = [(27.85, 0.95), (27.85, 2.25), (29.55, 2.25)] + \
-     [(29.55 + 0.4 * math.cos(math.radians(90 - 18 * k)), 1.85 + 0.4 * math.sin(math.radians(90 - 18 * k))) for k in range(1, 11)] + \
-     [(27.85, 1.45)]
+_P = [(27.85, 0.95), (27.85, 2.10), (29.55, 2.10)] + \
+     [(29.55 + 0.4 * math.cos(math.radians(90 - 18 * k)), 1.70 + 0.4 * math.sin(math.radians(90 - 18 * k))) for k in range(1, 11)] + \
+     [(27.85, 1.30)]   # r02: whole P below the subtitle (I03)
 _P = [(x + 0.15 * (z - 0.95), z) for x, z in _P]                              # slanted 'motion P' (approximate)
 _stroke(mbHex, _P, 0.2, 43.663, 'dark_panel'); _stroke(mbHex, _P, 0.06, 43.6615, 'gold')
 # atrium: emissive panels under the balcony slabs
@@ -2045,7 +2048,7 @@ B(mbFu, icol)
 SIGNS = {
     'FRNY_Atrium_Interior_Label': ('ROBERT T. HENSON ATRIUM', (14.7, 16.97, 2.6), 0.22, 180),
     'FRNY_Auditorium_Interior_Label': ('G140  DOW CHEMICAL COMPANY FOUNDATION\nMULTIMEDIA AUDITORIUM', (50.30, 43.5, 6.3), 0.16, 90),
-    'FRNY_Laboratory_Interior_Label': ('G014  ALAN H. FOX UNIT OPERATIONS LABORATORY', (23.6, 43.70, 2.75), 0.13, 0),
+    'FRNY_Laboratory_Interior_Label': ('G014\nALAN H. FOX UNIT OPERATIONS LABORATORY', (24.0, 43.70, 2.80), 0.075, 0),
 }
 for nm, (txt, p, size, rot) in SIGNS.items():
     o = bpy.data.objects.get(nm)
@@ -2074,12 +2077,12 @@ def add_text(name, body, p, size, rot, mat='sign_ink', ext=0.003):
     return o
 
 
-t1 = add_text('FRNY_Lobby_Display_Title', 'CHEMICAL ENGINEERING RESEARCH', (28.85, 43.60, 2.44), 0.33, 0, 'title_silver', 0.02)
-t2 = add_text('FRNY_Lobby_Display_Title_Shadow', 'CHEMICAL ENGINEERING RESEARCH', (28.865, 43.627, 2.428), 0.33, 0)
+t1 = add_text('FRNY_Lobby_Display_Title', 'CHEMICAL ENGINEERING RESEARCH', (28.85, 43.60, 2.47), 0.31, 0, 'title_silver', 0.02)
+t2 = add_text('FRNY_Lobby_Display_Title_Shadow', 'CHEMICAL ENGINEERING RESEARCH', (28.862, 43.627, 2.460), 0.31, 0)
 for o in (t1, t2):      # I03: condensed bold-italic title about 60 % of the banner run (~3.4 m), cap height ~0.24 m
-    o.data.shear = 0.18; o.scale = (0.566, 1.0, 1.0)
-t3 = add_text('FRNY_Lobby_Display_Subtitle', 'PUSHING THE BOUNDARIES OF KNOWLEDGE', (28.85, 43.60, 2.30), 0.115, 0)
-t3.data.space_character = 1.32      # I03: tracked subtitle about as wide as the title
+    o.data.shear = 0.18; o.data.space_character = 1.10; o.scale = (0.56, 1.0, 1.0)   # r02: open the letter gaps
+t3 = add_text('FRNY_Lobby_Display_Subtitle', 'PUSHING THE BOUNDARIES OF KNOWLEDGE', (28.85, 43.60, 2.33), 0.125, 0)
+t3.data.space_character = 1.20      # I03: tracked subtitle about as wide as the title
 
 # ------------------------------------------------------------------ hygiene, scene, save
 for o in list(col.all_objects):

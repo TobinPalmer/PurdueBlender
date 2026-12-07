@@ -102,7 +102,7 @@ plan('plan_F1', 6.2, 'floor 1 plan cut at z 6.2 m')
 plan('plan_F2', 10.3, 'floor 2 plan cut at z 10.3 m')
 plan('plan_F3', 13.8, 'floor 3 plan cut at z 13.8 m')
 # ---------------------------------------------------------------- interiors (signature spaces + typical rooms)
-persp('int_atrium', 'interior', (14.7, 18.6, 1.7), (14.7, 50.0, 5.5), 16, exposure=0.5,
+persp('int_atrium', 'interior', (15.8, 18.2, 1.7), (14.6, 50.0, 6.0), 16, exposure=0.5,   # r02: beside, not behind, the stair glass
       note='Robert T. Henson Atrium looking NW: I01 display wall, benches, balconies (I01, I03, T03)')
 persp('int_atrium_ne', 'interior', (13.2, 48.5, 5.0), (16.0, 18.0, 6.0), 18, exposure=0.5,
       note='Henson Atrium looking SE: clock and name on the SE end wall, open stair, balconies (CAMPUSDB clock, T03)')
@@ -200,6 +200,21 @@ def add_ground(sc, mn, mx):
     me.materials.append(m)
 
 
+def dump_meta(out, meta):
+    """Write render_meta.json, merging views of an earlier run only if it rendered the same asset SHA."""
+    mp = os.path.join(out, 'render_meta.json')
+    views = {}
+    if os.path.exists(mp):
+        try:
+            old = json.load(open(mp))
+        except (OSError, ValueError):
+            old = {}
+        if old.get('asset_sha256') == meta['asset_sha256']:
+            views = old.get('views', {})
+    views.update(meta['views'])
+    json.dump(dict(meta, views=views), open(mp, 'w'), indent=1)
+
+
 def main():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
@@ -267,15 +282,7 @@ def main():
                              'res': [sc.render.resolution_x, sc.render.resolution_y], 'exposure': v['exposure'],
                              'shadowless_headlight_energy': v['headlight'], 'note': v['note'], 'file': nm + '.png'}
         print('rendered', nm, flush=True)
-    mp = os.path.join(out, 'render_meta.json')
-    old = {}
-    if os.path.exists(mp):
-        try:
-            old = json.load(open(mp)).get('views', {})
-        except Exception:
-            old = {}
-    old.update(meta['views']); meta['views'] = old
-    json.dump(meta, open(mp, 'w'), indent=1)
+        dump_meta(out, meta)      # r02: after every view, so a slot timeout keeps the metadata of the finished views
 
 
 main()
