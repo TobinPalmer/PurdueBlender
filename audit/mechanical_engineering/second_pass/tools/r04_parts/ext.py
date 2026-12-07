@@ -159,6 +159,7 @@ def mats():
     M["iron_green"] = principled(PFX + "Int_Clock_Cast_Iron_Green", (0.05, 0.15, 0.08), rough=0.45, metal=0.2)[0]
     M["brass"] = principled(PFX + "Int_Clock_Brass_Wheels", (0.66, 0.48, 0.17), rough=0.25, metal=0.95)[0]
     M["oak"] = principled(PFX + "Int_Oak_Light", (0.58, 0.42, 0.24), rough=0.5)[0]
+    M["frame_brown"] = principled(PFX + "Int_Clock_Frame_Brown", (0.16, 0.085, 0.06), rough=0.45, metal=0.3)[0]
     M["door"] = principled(PFX + "Int_Door_Wood", (0.40, 0.25, 0.12), rough=0.5)[0]
     # r04 renovated bar corridor (I28 post-2025 photo): light grey speckled resilient floor with dark grey inlay
     # bands, white 2x2 lay-in ceiling with linear LED slots, red-oak doors with vision lites in light grey
