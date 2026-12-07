@@ -77,3 +77,139 @@ dock) and the SMART Lab facilities page. Index: `reference_index.json`; viewpoin
 - Window heights +/-0.3 m (item 12); lean-to slope (item 6); dock canopy depth +/-0.3 m (item 7); deck rail height +/-0.5 m (item 4).
 - West face of the south projection and hidden tower sides have no photo (items 5, 16).
 - Partitions +/-0.5 m, door positions, furnishing, Malott Commons location and the present use of room 141 are estimates.
+
+## r02 (2026-12-07) - built, not reviewed (superseded by r03)
+
+- **Why:** brief section 1.5 below-grade ruling (coordinator commit 2ef0d01). `scripts/second_pass/sp_render.py`
+  `add_ground()` puts `SP_Ground` at the asset's lowest z, so the r01 basement (elevator pits at -4.36) put the review
+  ground ~4 m below grade and showed the foundation walls as a plinth that does not exist (item 17). Everything below
+  z = 0 is removed and documented in `research/second_pass/buildings/potter_engineering/interior_layout.md`
+  ("Below grade (not modelled: sp_render ground constraint)").
+- **Asset SHA-256:** `15f3a42e3e02f6e5f745159010dcfcde8776ab09ed5c8e1a0de8a362beef096e` (1,345,904 bytes, compressed).
+  Exact copy: `cache/potter_engineering/assets/r02_15f3a42e3e02.blend` (copied 22:51Z from the working tree, SHA
+  verified after the copy). The same bytes are in git: commit 27d4dd29 (coordinator WIP after the 22:10Z restart; the
+  Git LFS pointer oid is this SHA).
+- **Builder:** same modules as r01, built again from the first-pass base (SHA `db9c22c8cd12...`); per-revision snapshot
+  `modular/buildings/build_potter_engineering_second_pass_r02.py`. One Blender session runs
+  `tools/plans/build_final.json`: build, fresh-open check, coplanar export, official renders, detail renders.
+- **Result:** 161 objects (159 meshes; 127 second-pass objects, the 33 kept vignette objects and the root), 171,238
+  vertices, 43,826 faces, 46 materials. World bounds x 0.36..58.804, y -8.065..59.37, z 0.0..19.4.
+
+### Removed (below grade, brief 1.5)
+
+| Part | r01 | r02 |
+| --- | --- | --- |
+| Basement slab, partitions, ceilings and lights (BH01/BH02, B060/B060A, B047-B049 and the other B rooms) | modelled at -4.06 | documented only |
+| Mezzanine M060 deck, rails and stack shelving | modelled at -1.72 | documented only |
+| Exterior foundation walls (precast and brick faces, towers, 1S05, south projection) | down to -4.2 | start at grade (`ZF = 0`) |
+| Plaza-deck walls around basement rooms B047-B049 | down to -4.2 | above-grade deck plinth only |
+| B044 dock walls, areaway B038A, sunken dock apron (`build_foundation_extras`) | modelled | not built |
+| Stairs 1S04 (B-F1), MS04 (B-M), the 1S05 flights and the tower flights B-F1 | modelled | not built; each D tower gets a floor at the F1 landing, 1S05 keeps its above-grade enclosure |
+| Elevators 1E01 / 1E02 | pits at -4.36, basement and mezzanine stops | shafts start at grade, stops at F1 and above |
+| F1 slab opening for 1S04 | open | closed |
+| Safety net | none | `lib.clip_below_grade()` drops or clips any face below z 0; counts in `r02/build_report.json` (`below_grade`) |
+
+### Added and changed
+
+- **North-face window AC units (new item 20):** two white through-window units (0.64 x 0.40 m chassis with a darker
+  front grille, ~0.13 m proud of the panel face) on the bottom frames of the F3 windows in north modules 1 and 6 counted
+  from the west (x ~19.2 and ~27.5). Evidence: `streetview_north_panels_service_2017`,
+  `streetview_northwest_loading_2017`. New materials `POTR_SP_AC_Unit_White`, `POTR_SP_AC_Unit_Grille`.
+- **Room 141 (POTR lab):** the plain 1.4 m equipment block at x 23-25, y 30.5-32 became a tool bench with a shelf and
+  three stools (furnishing estimate, item 10).
+- **Detail views:** the mezzanine view is replaced by `int_area160_workshop_F1`; plan cuts F1/F2/F3 only. No `grade/`
+  render copy is needed any more (the official ground is at grade).
+- **Item 19 (east face line):** re-checked with a tower-calibrated LiDAR edge fit (`tools/lidar_face_calibration.py`,
+  `lidar_face_calibration.json`); the model keeps the GIS line x 58.3.
+
+### QA
+
+- **Below grade:** `r02/build_report.json` `below_grade`: grade_z 0.0, `faces_dropped` and `faces_clipped` both empty
+  (nothing reached the safety net); world z min 0.0.
+- **Coplanar faces:** resolver: 39,793 faces checked, 3,296 clipped, 2,530 removed, 4,718 pieces added. Export
+  `faces_r02.json` (43,826 faces) -> `coplanar_analyze.py --ground -0.02` (run 22:58Z): 7 overlapping same-facing
+  pairs left: 3 groups of downward faces at z 0.61 (bottoms of Malott furniture and partitions resting on the F1 floor,
+  not visible) and
+  4 groups of sub-0.03 m2 overlaps between rail posts and rail sides (stairs 1S03/4S04, NE/SE towers, entrance rails).
+- **Fresh open (`r02/fresh_open.json`):** SHA matches; scene, collection and root present, root at identity; 161
+  objects (159 meshes); no linked libraries, no external images, no objects without a material. Evidence tags: M 43,
+  E 33, Est 51, kept first-pass vignette 33.
+
+### Renders and why r02 was not reviewed
+
+The single r02 session (build_final pipeline, started 18:46Z) built the asset, passed the fresh-open check, exported the
+faces and saved 8 of the 13 official views (north, south, east, west, northeast, northwest, southeast, southwest; cache
+only, `cache/potter_engineering/renders/r02/official/`). Its log has no output after 19:49Z, and the 22:10Z server
+restart stopped it. Meanwhile the research lead's RA7 and new photo evidence (2015/2020 webcams, the 2023 ortho, the
+full-resolution SE photo) showed changes worth making first, so r02 was superseded by r03 without a review (brief 1.5).
+The r02 renders were not finalized or committed.
+
+### Remaining uncertainties (as of r02)
+
+- Item 19: the east and west precast roof edges may each sit ~0.3 m further out than modelled (LiDAR, no photo).
+- Item 20: the east AC unit could be +/-1 module off; units behind the trees, or added or removed after 2017, are unknown.
+- Unchanged from r01: module spacing and east count (item 13), window heights (item 12), lean-to slope (item 6), dock
+  canopy depth (item 7), deck rail height (item 4), no photo of the south projection's west face or the hidden tower
+  sides (items 5, 16), partitions +/-0.5 m, door positions, furnishing, Malott Commons location, present use of room 141.
+
+## r03 (2026-12-07)
+
+- **Why:** first revision with the research lead's answers (RA7, commit 0ee6353a) and the new evidence in
+  `reference_index.json`: ECN webcam crops (cam18 2015 west, cam68 2020 NE), the IndianaMap 2023 ortho, the
+  full-resolution SE photo DSCF1157, civil plan p.67, the 2016 CAD sheets (p.175), the SMART-lab sheet for room 141 and
+  the 2016 lab photos (`interior_layout.md`). Labels: M = measured from registered plans/ortho, E = shown in a photo or
+  named in a source, Est = estimate.
+- **Asset SHA-256:** __R03_SHA__
+- **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z; the module
+  sha256 values are in its docstring), built from the first-pass base in one Blender session with
+  `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
+  sections now render at 12 samples in a second details step). Queued 22:54Z.
+- **Result:** __R03_RESULT__
+
+### Exterior changes
+
+| Part | r02 | r03 | Evidence |
+| --- | --- | --- | --- |
+| West brick zone (x 8.7, y 19.15-42) | one F1 window at y ~40, 6 single windows on F1-F3, 3 small windows at y 29.1-30.9 | two triplets of narrow windows (0.5 m wide, ~1.05 m tall, heads at the precast heads) at y 23.63/24.55/25.48 and 28.55/29.46/30.37 on each of F1-F3; solid wall north of y 31 | M: registered 2016 plans pp. 53-55; E: cam18 2015 (both triplets on F2/F3, tops of F1); Est: heights from cam18 proportions |
+| East F1, room 102 | a small square window in every bay | bays k1-k3 are full-bay storefronts (z 0.75-2.5 above grade, mid mullion, sill); k0, k4, k13, k14 blank | E: DSCF1157 (RA7 c), plan p.53; Est: storefront heights |
+| D-tower openings | slots on the curves (NE 20/45 deg, SE 300/330 deg) | no slots on the curves; on each straight east wall one F2/F3 slot stack and the F1 egress door pair in a dark frame (NE y 52.0-53.46, SE y 0.46-2.0) | M: plan p.53 door openings; E: cam68 2020, DSCF1157; Est: leaf count and width (RR8 b) |
+| NE canopy | x 53.0-57.0 on two precast posts, west fascia, west guard rail | from the tower east wall (x 52.6, embedded 0.1 m) to one brick pier at the east end; 3 north fascia panels; no west fascia; landing reaches the tower door | E: cam68 2020 NE crop |
+| SE canopy | x 54.0-58.8 on two precast posts on the landing edge, west fascia | abuts the SE tower east wall (x 52.6-58.8); 3 south and 2 east fascia panels; no west fascia; one brick pier at the SE corner | E: DSCF1157 (RA7 f); west support unconfirmed (RR8 c) |
+| NW dock canopy | 8 north fascia panels (pitch 1.55) | 6 north panels (pitch 2.05); west return keeps 3 | E: study_2016_loading_dock (RA7 f); Est: west return (RR8 d) |
+| Penthouse walls | windowed walls (Est) | strip: cream precast band with close vertical fins (~1.07 m) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); Est: east and north faces assumed to match |
+| Roof equipment | first-pass boxes, hatch and small vents | 20 lab exhaust fans on curbs with round stacks, one larger fan, 2 small fans at the north edge, 3 mushroom vents near the west edge, an expansion-joint curb at y 32.2, 3 small hatches on the penthouse | E: IndianaMap ortho 2023 (positions +/-0.7 m), cam18; Est: heights from shadow lengths |
+| West plaza | planter x 6.7-8.7, y 23.3-32.5; benches at y 27/36/40 | planter x 7.1-8.7, y 22.8-31.0 (kept raised; raised vs sunken is open, RR8 a); E-W brick curb with coping at y 26.45-26.75; three small trees in pits at (3.0, 21.3), (5.7, 22.7), (3.3, 24.9); bench moved to y 28.6 | E: civil plan p.67 "West Plaza 3-Tree Planter", ortho 2023, cam18 2015; Est: sizes, tree form |
+
+### Interior changes
+
+| Space | r02 | r03 | Evidence |
+| --- | --- | --- | --- |
+| Lobby 1H01 / room 102 (COE Flex Space, Malott Commons) | slanted wall with a door between lobby and 102; one table with 2 chairs | no wall: 102 is open to the lobby; terrazzo west of the diagonal (51.5, 17.2)-(53.5, 6.0), carpet tile east of it; laptop counter along the east storefronts (x 57.1-57.65, y 6.5-15.5) with 8 stools; five 0.9 m teaming tables with 2 chairs each; lounge, donor wall and planters kept | M: plans pp. 128, 143; E: p.271 item 16 "laptop space; little tables"; Est: furniture layout (RR8 e) |
+| Room 141 (SMART lab) | 12 workstations at benches, library shelves, a tool bench | tan carpet tile; two long desks under the west window triplets (3 monitors and chairs each); 6 grey fabric cubicles (1.4 m panels); whiteboard on the south wall; 3D-printer table with 4 printers; 3 steel workbenches with pegboard uprights and bin rails on the east wall and an island workbench with stools; netted robot pool (x 21.6-25.6, y 35.0-38.2); meeting table kept | E: smartlab_potr141 sheet; Est: layout, sizes, pool position |
+| D-tower stairwells | painted walls | exposed-aggregate walls (tower inner walls and the stair spine wall) | E: study2016 pp. 159, 188 (interior_layout.md) |
+| Doors | grey frames, dark leaves | flush medium-oak leaves in dark hollow-metal frames (F1-F3 doors, tower-mouth frames) | E: interior_layout.md |
+| F1 wall base | none | terrazzo base on the corridor faces (y 40.1, 42.6, x 47.8, 50.3), dark cove base in room 141 (south and west walls); strips stop at door frames | E: study2016 photos, smartlab sheet; Est: height 0.1 m |
+| Room 205 casework | grey | red-orange (bench helper in the room-205 spine) | E: study2016 room 205/337 photos (interior_layout.md) |
+
+New materials: Carpet_TanTile, CoveBase_Dark, Pegboard, Whiteboard, Metal_Blue, Cubicle_Fabric, Water, Net,
+Cabinet_RedOrange, Metal_DarkFrame, ExposedAggregate (`POTR_SP_Interior_*`) and `POTR_SP_Tree_Bark`; DoorWood lighter.
+Detail cameras: `int_malott_commons_F1` now looks from 1H01 across the diagonal into room 102;
+`int_room141_potr_lab_F1` looks from the NE corner of room 141 toward the cubicles, pool and west windows. Matched
+views added: `study_ramp` (registered by the research lead), `ecn_cam18_west_2015`, `ecn_cam68_ne_2020` (pitch and FOV
+are estimates chosen to frame the saved crops).
+
+### QA
+
+__R03_QA__
+
+### Not changed on purpose
+
+- Exposed waffle slabs in rooms 254/256/337: not in any review camera; documented in `interior_layout.md`, not modelled.
+- Below grade: as r02 (brief 1.5).
+
+### Remaining uncertainties
+
+- RR8 (sent 22:49Z): plaza strip raised vs sunken (a), tower egress door width (b), SE canopy west support (c), dock
+  west return (d), photos of room 102 / 1H01 and K. S. Fu 234 furnishings (e).
+- Penthouse east and north faces (no photo); roof equipment heights; room 141 layout and pool size.
+- Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.

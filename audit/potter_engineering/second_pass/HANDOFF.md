@@ -3,7 +3,39 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
-## Current state (2026-12-07 ~17:21Z)
+## Current state (2026-12-07 ~23:05Z)
+- **r03 is queued** as one Blender session started from the first-pass base: `tools/plans/build_final.json rev=r03` =
+  build -> reopen -> fresh_open_check (r03/fresh_open.json) -> coplanar_export (cache/diag/faces_r03.json) -> reopen ->
+  13 official sp_render views (1100 px, 24 samples; cache/renders/r03/official) -> reopen -> render_details interiors,
+  glazing, matched (1100 px, 20 samples, viewpoints from viewpoint_log.json; cache/renders/r03/details) -> reopen ->
+  render_details plans, sections (1100 px, 12 samples). Launched 22:54Z as agent background task-1941 (queue position
+  27 at launch, CPU saturated: expect hours of waiting and ~5-6 h of running). Logs: cache/diag/pipe_r03.log (wrapper),
+  cache/diag/blender_r03.log (Blender). Command (exit 75 = queue wait expired: relaunch it unchanged):
+  `python audit/second_pass_rossen_next30/tools/run_blender.py --building potter_engineering --no-quick --timeout 28800 --wait 57600 --log <cache>\diag\blender_r03.log -- <cache>\assets\base_db9c22c8cd12.blend --python <wc>\audit\potter_engineering\second_pass\tools\pipeline.py -- <wc>\audit\potter_engineering\second_pass\tools\plans\build_final.json rev=r03`
+- The r03 snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` was written from the live builder at
+  22:48Z, before the job. pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
+  render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
+  step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies.
+- What r03 changes: change_log.md "r03" (west window triplets, east F1 storefronts, D-tower doors without curve slots,
+  NE/SE canopies, dock fascia, penthouse fins + brick arm, roof equipment from the 2023 ortho, west plaza trees/curb;
+  room 102 open to lobby 1H01 with the laptop counter, room 141 SMART lab, exposed-aggregate tower walls, door colours,
+  F1 wall base, red-orange casework in 205). Evidence: research lead's RA7 (commit 0ee6353a) and reference_index.json.
+- r02 (SHA 15f3a42e3e02f6e5f745159010dcfcde8776ab09ed5c8e1a0de8a362beef096e, cache/assets/r02_15f3a42e3e02.blend,
+  committed by the coordinator in 27d4dd29) built and passed the fresh-open check, but its render session stalled after
+  8/13 official views (no log output after 19:49Z; stopped by the 22:10Z server restart). Superseded by r03, never
+  reviewed. Its 8 official PNGs stay in cache/renders/r02/official for before/after pairs only.
+- RESEARCH REQUEST 8 to the lead (sent 22:49Z, open): plaza strip x 7.1-8.7 raised or sunken; tower egress door leaves
+  and width; SE canopy west support / SW pier; dock west-return panel count; photos or furniture plans of 102/1H01 and
+  K.S. Fu 234; whether and where the room 141 robot pool exists. The next request number is 9.
+- When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
+  SHA, below_grade empty, z min 0, no fallback materials) and r03/fresh_open.json; confirm the new buckets
+  (Tower_NE/SE_Door_Frames, Penthouse_Arm_Brick, Site_Tree_Trunks, F1_Wall_Base, F1_Room102_Carpet, F1_Room141_Carpet)
+  and that no Penthouse_Window_* bucket is left; `coplanar_analyze.py <cache>\diag\faces_r03.json --ground -0.02`; copy
+  the asset to cache/assets/r03_<sha12>.blend; `finalize_renders.py r03 --baseline baseline_next30`; before/after pairs
+  against r02 official / the baseline; fill __R03_SHA__, __R03_RESULT__, __R03_QA__ in change_log.md; status.json;
+  commit; fill review_prompts/r03_primary.md; spawn the primary reviewer (fresh subagent, prompt = r03_primary.md).
+
+## Earlier state (r02 session, 2026-12-07 ~17:21Z)
 - r02 is being rebuilt with one combined Blender session, `tools/plans/build_final.json` (build -> reopen ->
   fresh_open_check -> coplanar_export -> official sp_render set -> render_details; renders to
   cache/potter_engineering/renders/r02/). Logs: cache/diag/pipe_r02c.log (wrapper), cache/diag/blender_r02c.log (Blender).

@@ -142,12 +142,16 @@
   {
    "id": "study_ramp",
    "viewpoint": {
-    "local_xy_m": null,
-    "heading_deg": null,
-    "registration": "unregistered"
+    "local_xy_m": [
+     22,
+     -13
+    ],
+    "heading_deg": 65,
+    "eye_height_m": 1.6,
+    "registration": "from reference_index.json (research lead): potter_study.pdf pp. 60, 64 ('106 feet from the entrance') and p. 67 civil/landscape plan; FOV not known (horizontal 62 deg default)"
    },
    "shows": [
-    "brick-sided raised ramp to a recessed canopy entrance (registered as the SE/NE entrance approach; exact corner uncertain)"
+    "brick-sided raised ramp along the south terrace toward the south entrance (registered by the research lead, RA7)"
    ]
   },
   {
@@ -163,6 +167,40 @@
    },
    "shows": [
     "NW one-storey dock canopy: deep paneled precast fascia on brick, open dock recess, yellow bollards, brick retaining wall, red enclosure at left"
+   ]
+  },
+  {
+   "id": "ecn_cam18_west_2015",
+   "viewpoint": {
+    "local_xy_m": [
+     -210,
+     -75
+    ],
+    "heading_deg": 68,
+    "pitch_deg": -4.6,
+    "vertical_fov_deg": 10.7,
+    "eye_height_m": 28.0,
+    "registration": "position, heading and height from reference_index.json (elevated webcam on Beering Hall); pitch aims at z ~7 m on the building (estimate); FOV chosen to frame the west face like the saved crop (estimate, horizontal ~16 deg)"
+   },
+   "shows": [
+    "west face: precast west wing with F1 window triplets, west plaza deck, planter, trees and curb, penthouse arm above the roof"
+   ]
+  },
+  {
+   "id": "ecn_cam68_ne_2020",
+   "viewpoint": {
+    "local_xy_m": [
+     95,
+     135
+    ],
+    "heading_deg": 205,
+    "pitch_deg": -10.7,
+    "vertical_fov_deg": 16.8,
+    "eye_height_m": 24.0,
+    "registration": "position, heading and height from reference_index.json (elevated webcam on the MSEE roof); pitch aims at z ~7 m on the NE tower (estimate); FOV chosen to frame the NE tower and entrance like the saved 4K crop (estimate, horizontal ~25 deg)"
+   },
+   "shows": [
+    "NE D-tower with slot windows and door, NE entrance bay and canopy, north and east precast faces, rooftop penthouse and equipment"
    ]
   }
  ]
