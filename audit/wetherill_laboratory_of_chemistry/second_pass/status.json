@@ -2,7 +2,7 @@
   "building_id": "wetherill_laboratory_of_chemistry",
   "rank": 4,
   "agent_conversation_id": "7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d",
-  "phase": "research",
+  "phase": "building",
   "current_revision": null,
   "current_asset_sha256": "e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7",
   "reviews": [],
@@ -14,6 +14,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Fresh start 2026-12-07. Base asset = first pass (graded 8.3), SHA e94d053c...790c7. Baseline next30 render in progress; research phase.",
-  "updated_at": "2026-12-07T05:30:00Z"
+  "notes": "Research checkpoint done (reference_index, coverage_matrix, viewpoint_log, discrepancy_checklist, sources/, interior_layout.md, dossier section). Building r01.",
+  "updated_at": "2026-12-07T06:40:00Z"
 }
