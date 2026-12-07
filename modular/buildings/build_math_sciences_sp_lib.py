@@ -277,3 +277,114 @@ class Facade:
         F = [(0, 1, 3, 2), (5, 4, 6, 7), (4, 0, 2, 6), (1, 5, 7, 3), (2, 3, 7, 6), (4, 5, 1, 0)]
         for q in F:
             mb.face(mat, [c[i] for i in q])
+
+
+# ---------------------------------------------------------------- r02 additions
+EVIDENCE.update({
+    "Tower": "GIS FID 227 + LIDAR2018 heights + BOT2022_EXB window schedule + PURDUE_EVENTS_EAST + FLICKR_4062109632 (brick, strips, singles, belt)",
+    "Windows": "BOT2022_EXB strip/single positions + FLICKR_4062109632 1:1 + PURDUE_EVENTS_EAST (hopper/vision/spandrel, feet, drops)",
+    "Coping": "LIDAR2018 heights + PURDUE_EVENTS_EAST + FLICKR_4062109632 (0.50 m cornice with relief blocks, central coping, base belt)",
+    "Roof": "LIDAR2018 heightmap + AERIAL_Z20 + GIO_ORTHO_2023 (decks, cross bands, plant)",
+    "Screen35": "FLICKR_4062109632 + PURDUE_EVENTS_EAST + BRNG_DJI_0527 + AERIAL_Z20 (ribbed metal screen wall, pilaster panels, trim, tie-backs)",
+    "Penthouse": "FLICKR_4062109632 + BRNG_DJI_0527 + LIDAR2018 (brick penthouse, pilasters, metal coping, steel-braced end frames)",
+    "Ground": "GIS FID 227 + BOT2022_EXB + PURDUE_EVENTS_EAST + FLICKR_4062109632 + RCAC2024_NEWS (canopies, lobby, vestibule, neck)",
+    "Breezeway": "PURDUE_EVENTS_EAST + PURDUE_ALUMNUS_2019 + OEP_MATH (open passage y -21.46..-4.59, columns, soffit downlights)",
+    "LowWings": "GIS FID 227 + LIDAR2018 + BRNG_DJI_0529 + GIO_ORTHO_2023 + PURDUE_EVENTS_EAST (SW block, south projection, north wing)",
+})
+
+
+def _isect(p1, p2, p3, p4):
+    d1x, d1y = p2[0] - p1[0], p2[1] - p1[1]
+    d2x, d2y = p4[0] - p3[0], p4[1] - p3[1]
+    den = d1x * d2y - d1y * d2x
+    if abs(den) < 1e-9:
+        return (p3[0], p3[1])
+    t = ((p3[0] - p1[0]) * d2y - (p3[1] - p1[1]) * d2x) / den
+    return (p1[0] + t * d1x, p1[1] + t * d1y)
+
+
+def offset_pts(pts, d, closed=True):
+    """Offset a CCW polyline by d (positive = outward = right of travel) with mitred corners."""
+    n = len(pts)
+    m = n if closed else n - 1
+    segs = []
+    for i in range(m):
+        a, b = pts[i], pts[(i + 1) % n]
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        nx, ny = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
+        segs.append(((a[0] + nx * d, a[1] + ny * d), (b[0] + nx * d, b[1] + ny * d)))
+    out = []
+    for i in range(n):
+        if not closed and i == 0:
+            out.append(segs[0][0])
+        elif not closed and i == n - 1:
+            out.append(segs[-1][1])
+        else:
+            s0, s1 = segs[i - 1], segs[i % m]
+            out.append(_isect(s0[0], s0[1], s1[0], s1[1]))
+    return out
+
+
+def band(mb, mat, pts, z0, z1, out, inn=None, closed=True, inner_z0=None, top=True, bottom=True):
+    """Mitred band along a CCW polyline: outer face `out` proud of the line, optional inner face `inn` behind it
+    (from inner_z0). One continuous mesh, so corners never carry coincident overlapping faces."""
+    o = offset_pts(pts, out, closed)
+    i_ = offset_pts(pts, -inn, closed) if inn is not None else list(pts)
+    n = len(pts)
+    m = n if closed else n - 1
+    iz0 = z0 if inner_z0 is None else inner_z0
+    for k in range(m):
+        a, b = k, (k + 1) % n
+        mb.quad_v(mat, o[a], o[b], z0, z1)
+        if inn is not None:
+            mb.quad_v(mat, i_[b], i_[a], iz0, z1)
+        if top:
+            mb.face(mat, [(o[a][0], o[a][1], z1), (o[b][0], o[b][1], z1), (i_[b][0], i_[b][1], z1), (i_[a][0], i_[a][1], z1)])
+        if bottom:
+            mb.face(mat, [(i_[a][0], i_[a][1], z0), (i_[b][0], i_[b][1], z0), (o[b][0], o[b][1], z0), (o[a][0], o[a][1], z0)])
+
+
+def beam(mb, mat, p0, p1, w):
+    """Square-section member of width w from 3D point p0 to p1 (outward normals)."""
+    a, b = Vector(p0), Vector(p1)
+    d = b - a
+    if d.length < 1e-6:
+        return
+    d.normalize()
+    up = Vector((0.0, 0.0, 1.0)) if abs(d.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+    u = d.cross(up).normalized() * (w / 2)
+    v = d.cross(u).normalized() * (w / 2)
+    c = [tuple(p + s * u + t * v) for p in (a, b) for (s, t) in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for k in range(4):
+        k1 = (k + 1) % 4
+        mb.face(mat, [c[k], c[k1], c[4 + k1], c[4 + k]])
+    mb.face(mat, [c[3], c[2], c[1], c[0]])
+    mb.face(mat, [c[4], c[5], c[6], c[7]])
+
+
+def stair(mb, mat, axis, a0, a1, b0, b1, z0, z1):
+    """Open steel stair climbing along `axis` ('x' or 'y') from a0 (at z0) to a1 (at z1), across b0..b1:
+    treads, two stringers, handrails and end posts."""
+    n = max(2, int(round((z1 - z0) / 0.18)))
+    rise, go = (z1 - z0) / n, (a1 - a0) / n
+
+    def P(a, b, z):
+        return (a, b, z) if axis == "x" else (b, a, z)
+
+    for k in range(n):
+        z = z0 + rise * (k + 1)
+        p, q = sorted((a0 + go * k, a0 + go * (k + 1)))
+        if axis == "x":
+            mb.box(mat, p, q, b0 + 0.065, b1 - 0.065, z - 0.04, z)
+        else:
+            mb.box(mat, b0 + 0.065, b1 - 0.065, p, q, z - 0.04, z)
+    for b in (b0 + 0.03, b1 - 0.03):
+        beam(mb, mat, P(a0, b, z0), P(a1, b, z1 - 0.04), 0.06)
+        beam(mb, mat, P(a0, b, z0 + rise + 0.90), P(a1, b, z1 + 0.90), 0.04)
+        for a, z in ((a0, z0 + rise), (a1, z1)):
+            beam(mb, mat, P(a, b, z - 0.10), P(a, b, z + 0.92), 0.04)
+
+
+def disc(mb, mat, cx, cy, z, r, n=16, down=True):
+    pts = [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n), z) for k in range(n)]
+    mb.face(mat, pts[::-1] if down else pts)

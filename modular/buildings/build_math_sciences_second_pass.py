@@ -12,7 +12,8 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 ASSET = os.path.join(REPO, "modular", "buildings", "math_sciences.blend")
 CACHE_BASE = os.environ.get("MATH_SCI_BASE_BLEND", r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\math_sciences\assets\r00_6b9b873d0f82.blend")
 REPORT = os.environ.get("MATH_SCI_REPORT", os.path.join(REPO, "audit", "math_sciences", "second_pass", "build_report.json"))
-REV = os.environ.get("MATH_SCI_REV", "r01")
+REV = os.environ.get("MATH_SCI_REV", "r02")
+ASSET_OUT = os.environ.get("MATH_SCI_OUT", ASSET)  # preview builds can write to the cache instead of the asset
 
 
 def sha256(p):
@@ -115,13 +116,11 @@ def move_set(key, regex, delta):
     rep["moved"][key] = {"delta_m": list(delta), "regex": regex, "top_level_moved": moved, "set_size": len(objs)}
 
 
-move_set("lecture_hall_175", r"^MATH_175_", (9.0, 0.0, -0.4))  # base slab (0.4 m plinth) was deleted
 move_set("third_floor_library_set", r"^(MATH_Lib_|MATH_2026_Library_|MATH_2026_Inferred_Group_Room_|MATH_2026_Testing_Room_352_|MATH_2026_Third_Floor_)", (4.6, -18.0, 1.47))
 move_set("tenth_floor_set", r"^MATH_10th_", (6.8, -3.5, 2.57))
 # coincident (coplanar overlapping) faces render black in Cycles; these two pairs can be seen through the glazing
 # (coplanar_audit.py): nudge one member of each pair by a few millimetres
 move_set("coplanar_lib_border_terrazzo", r"^MATH_Lib_Border_Terrazzo$", (0.0, 0.0, -0.003))
-move_set("coplanar_175_screen_displays", r"^MATH_175_Screen_Display_", (0.0, 0.004, 0.0))
 
 for o in bpy.data.objects:
     if o.type == "MESH" and re.match(r"^MATH_10th_(Floor_Walnut_Parquet|Ceiling|Feature_Wall_(North|South))", o.name):
@@ -169,6 +168,14 @@ for o in COLL.all_objects:
         set_world(o, mw)
         rep["reparented"].append(o.name)
 VL.update()
+
+# r02: the ground floor between y -21.46 and -4.59 is an open breezeway (PURDUE_EVENTS_EAST); the first-pass lecture
+# hall 175 set stood in it, so it is hidden (kept in the file, logged) before the hidden-object bake below.
+h175 = [o for o in bpy.data.objects if re.match(r"^MATH_175_", o.name)]
+for o in h175:
+    o.hide_render = True
+    o.hide_viewport = True
+rep["hidden"].append("lecture hall 175 set (%d objects): stood in the open ground-floor breezeway (PURDUE_EVENTS_EAST)" % len(h175))
 
 # hidden (viewport-disabled / render-hidden) meshes: bake the saved world transform into single-user mesh data and
 # give them an identity world, so any tool that reads matrix_world after a fresh open gets their true position.
@@ -225,17 +232,23 @@ M = {}
 def _m(key, mat):
     M[key] = mat.name
 
-_m("brick", brick_mat(PFX + "Brick_RedBrown", (0.30, 0.095, 0.055), (0.36, 0.13, 0.075), (0.42, 0.40, 0.36)))
-_m("white", principled(PFX + "Precast_White", (0.78, 0.77, 0.73), 0.55))
+_m("brick", brick_mat(PFX + "Brick_RedBrown", (0.24, 0.105, 0.070), (0.30, 0.135, 0.090), (0.42, 0.40, 0.36)))
+_m("white", principled(PFX + "Precast_White", (0.66, 0.625, 0.58), 0.55))
 _m("frame", principled(PFX + "Frame_White", (0.80, 0.80, 0.78), 0.35))
 _m("glass", glass_mat(PFX + "Glass_Tinted"))
-_m("spandrel", principled(PFX + "Glass_Spandrel", (0.035, 0.04, 0.045), 0.06, 0.0, 0.7))
+_m("spandrel", principled(PFX + "Glass_Spandrel", (0.016, 0.016, 0.015), 0.08, 0.0, 0.7))
+_m("hopper", glass_mat(PFX + "Glass_Hopper", tint=(0.16, 0.17, 0.18)))
+_m("silver", principled(PFX + "Aluminum_Clear_Anodized", (0.62, 0.63, 0.64), 0.30, 0.85))
+_m("screen_silver", ribbed_mat(PFX + "Metal_Screen_Silver", (0.52, 0.58, 0.65)))
+_m("coping_metal", principled(PFX + "Coping_Metal", (0.33, 0.34, 0.35), 0.40, 0.70))
+_m("metal_dark", principled(PFX + "Metal_Dark", (0.10, 0.10, 0.11), 0.45, 0.60))
+_m("steel", principled(PFX + "Steel_Galvanized", (0.45, 0.46, 0.46), 0.45, 0.80))
+_m("downlight", principled(PFX + "Downlight", (0.9, 0.9, 0.88), 0.5, 0.0, 0.5, (1.0, 0.93, 0.80), 2.0))
 _m("louvre", principled(PFX + "Louvre_Dark", (0.025, 0.025, 0.028), 0.6))
 _m("louvre_slat", principled(PFX + "Louvre_Slat", (0.10, 0.10, 0.10), 0.5, 0.4))
 _m("membrane", principled(PFX + "Roof_Membrane", (0.085, 0.085, 0.09), 0.85))
 _m("membrane_light", principled(PFX + "Roof_Membrane_Grey", (0.25, 0.25, 0.25), 0.85))
 _m("curb", principled(PFX + "Roof_Curb_Light", (0.55, 0.55, 0.53), 0.7))
-_m("screen", ribbed_mat(PFX + "Metal_Screen_Ribbed", (0.62, 0.63, 0.63)))
 _m("metal", ribbed_mat(PFX + "Metal_Enclosure_Grey", (0.50, 0.51, 0.52), 0.25))
 _m("hvac", principled(PFX + "HVAC_White", (0.70, 0.71, 0.71), 0.45, 0.2))
 _m("hvac_dark", principled(PFX + "HVAC_Top_Dark", (0.12, 0.12, 0.13), 0.6, 0.3))
@@ -250,9 +263,9 @@ _m("blind", principled(PFX + "Int_Blind", (0.62, 0.62, 0.60), 0.7))
 
 # ---------------------------------------------------------------- 4. exterior + glazing support
 FL = [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370]
-_exec("build_math_sciences_sp_tower.py")
-_exec("build_math_sciences_sp_ground.py")
-new_objs = build_tower() + build_ground() + build_support()
+for _f in ("tower", "roof", "ground", "wings"):
+    _exec("build_math_sciences_sp_%s.py" % _f)
+new_objs = build_tower() + build_roof() + build_ground() + build_wings() + build_support()
 rep["new_objects"] = sorted(o.name for o in new_objs)
 
 for o in COLL.all_objects:
@@ -299,10 +312,10 @@ except Exception as ex:
     rep["notes"].append("pack_all: %s" % ex)
 rep["object_count_collection"] = len(COLL.all_objects)
 rep["object_count_total"] = len(bpy.data.objects)
-bpy.ops.wm.save_as_mainfile(filepath=ASSET, compress=True)
-rep["saved"] = ASSET
-rep["sha256"] = sha256(ASSET)
-rep["bytes"] = os.path.getsize(ASSET)
+bpy.ops.wm.save_as_mainfile(filepath=ASSET_OUT, compress=True)
+rep["saved"] = ASSET_OUT
+rep["sha256"] = sha256(ASSET_OUT)
+rep["bytes"] = os.path.getsize(ASSET_OUT)
 os.makedirs(os.path.dirname(REPORT), exist_ok=True)
 with open(REPORT, "w", encoding="utf-8") as f:
     json.dump(rep, f, indent=1)

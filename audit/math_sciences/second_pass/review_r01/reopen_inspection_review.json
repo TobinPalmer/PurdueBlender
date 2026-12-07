@@ -1,0 +1,1442 @@
+{
+ "blend_filepath": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\math_sciences\\review_r01\\math_sciences_r01_copy.blend",
+ "blender": "5.2.3 LTS",
+ "sha256_copy": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+ "scenes": [
+  "Building_math_sciences"
+ ],
+ "active_scene": "Building_math_sciences",
+ "collection_present": true,
+ "root_present": true,
+ "root_in_collection": true,
+ "root_matrix_world": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "root_identity": true,
+ "root_parent": null,
+ "root_type": "EMPTY",
+ "objects_total": 580,
+ "objects_not_under_root_count": 0,
+ "objects_not_under_root_sample": [],
+ "type_counts": {
+  "EMPTY": 2,
+  "MESH": 536,
+  "FONT": 5,
+  "LIGHT": 37
+ },
+ "collection_linked_in_scene": true,
+ "scene_objects_outside_collection": [
+  "MATH_Spandrel_West_0",
+  "MATH_Spandrel_East_0",
+  "MATH_Spandrel_West_1",
+  "MATH_Spandrel_East_1",
+  "MATH_Spandrel_West_2",
+  "MATH_Spandrel_East_2",
+  "MATH_Spandrel_West_3",
+  "MATH_Spandrel_East_3",
+  "MATH_Spandrel_West_4",
+  "MATH_Spandrel_East_4",
+  "MATH_Spandrel_West_5",
+  "MATH_Spandrel_East_5",
+  "MATH_Spandrel_West_6",
+  "MATH_Spandrel_East_6",
+  "MATH_Spandrel_West_7",
+  "MATH_Spandrel_East_7",
+  "MATH_Spandrel_West_8",
+  "MATH_Spandrel_East_8",
+  "MATH_Spandrel_West_9",
+  "MATH_Spandrel_East_9",
+  "MATH_Ribbon_Glass_West_2",
+  "MATH_Ribbon_Glass_East_2",
+  "MATH_Ribbon_Glass_West_3",
+  "MATH_Ribbon_Glass_East_3",
+  "MATH_Ribbon_Glass_West_4",
+  "MATH_Ribbon_Glass_East_4",
+  "MATH_Ribbon_Glass_West_5",
+  "MATH_Ribbon_Glass_East_5",
+  "MATH_Ribbon_Glass_West_6",
+  "MATH_Ribbon_Glass_East_6",
+  "MATH_Ribbon_Glass_West_7",
+  "MATH_Ribbon_Glass_East_7",
+  "MATH_Ribbon_Glass_West_8",
+  "MATH_Ribbon_Glass_East_8",
+  "MATH_Ribbon_Glass_West_9",
+  "MATH_Ribbon_Glass_East_9",
+  "MATH_Ribbon_Glass_West_10",
+  "MATH_Ribbon_Glass_East_10",
+  "MATH_Roof_Deck_Gravel",
+  "MATH_Parapet_East",
+  "MATH_Parapet_West",
+  "MATH_West_Door_Leaf_-1.2",
+  "MATH_West_Door_Frame_-1.2",
+  "MATH_West_Door_Handle_-1.2",
+  "MATH_West_Door_Leaf_1.2",
+  "MATH_West_Door_Frame_1.2",
+  "MATH_West_Door_Handle_1.2",
+  "MATH_175_Chair_Pedestal_0_-4.8",
+  "MATH_175_Chair_Seat_0_-4.8",
+  "MATH_175_Chair_Back_0_-4.8",
+  "MATH_175_Chair_Pedestal_0_-2.9",
+  "MATH_175_Chair_Seat_0_-2.9",
+  "MATH_175_Chair_Back_0_-2.9",
+  "MATH_175_Desk_Leg_1_-5.0",
+  "MATH_175_Chair_Pedestal_1_-4.8",
+  "MATH_175_Chair_Seat_1_-4.8",
+  "MATH_175_Chair_Back_1_-4.8",
+  "MATH_175_Chair_Pedestal_1_-2.9",
+  "MATH_175_Chair_Seat_1_-2.9",
+  "MATH_175_Chair_Back_1_-2.9"
+ ],
+ "libraries": [],
+ "linked_ids": [],
+ "images": [],
+ "external_images": [],
+ "fonts_external": [],
+ "sounds": [],
+ "cache_files": [],
+ "volumes": [],
+ "mesh_without_material_count": 0,
+ "mesh_without_material": [],
+ "bounds_all_min": [
+  -18.815000534057617,
+  -33.995174407958984,
+  -0.005000019446015358
+ ],
+ "bounds_all_max": [
+  18.579999923706055,
+  33.80500030517578,
+  40.5
+ ],
+ "bounds_render_visible_min": [
+  -18.815000534057617,
+  -33.995174407958984,
+  -0.005000019446015358
+ ],
+ "bounds_render_visible_max": [
+  18.579999923706055,
+  33.80500030517578,
+  40.5
+ ],
+ "evaluated_polys": 19209,
+ "evaluated_verts": 32703,
+ "hidden_render_count": 33,
+ "materials": {
+  "Book_Crimson": {
+   "users": 40,
+   "base": [
+    0.35,
+    0.05,
+    0.08,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "Book_Forest": {
+   "users": 43,
+   "base": [
+    0.05,
+    0.25,
+    0.08,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "Book_Gold": {
+   "users": 40,
+   "base": [
+    0.86,
+    0.71,
+    0.28,
+    1.0
+   ],
+   "rough": 0.25,
+   "metal": 0.85,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "Book_Navy": {
+   "users": 40,
+   "base": [
+    0.05,
+    0.1,
+    0.3,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "Elliott_ArtDeco_Bronze": {
+   "users": 156,
+   "base": [
+    0.22,
+    0.17,
+    0.13,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.75,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Book_Brick": {
+   "users": 1,
+   "base": [
+    0.38,
+    0.12,
+    0.09,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Book_Navy": {
+   "users": 1,
+   "base": [
+    0.08,
+    0.15,
+    0.2,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Book_Olive": {
+   "users": 1,
+   "base": [
+    0.29,
+    0.31,
+    0.16,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Book_Tan": {
+   "users": 1,
+   "base": [
+    0.52,
+    0.37,
+    0.2,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Book_Teal": {
+   "users": 1,
+   "base": [
+    0.1,
+    0.28,
+    0.31,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Core_Partition": {
+   "users": 3,
+   "base": [
+    0.62,
+    0.59,
+    0.53,
+    1.0
+   ],
+   "rough": 0.78,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Group_Room_Clear_Glass": {
+   "users": 2,
+   "base": [
+    0.54,
+    0.68,
+    0.7,
+    1.0
+   ],
+   "rough": 0.16,
+   "metal": 0.08,
+   "Transmission Weight": 0.45,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "MAP_RANGE",
+    "MIX_SHADER",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Library_Aisle_Carpet": {
+   "users": 2,
+   "base": [
+    0.3,
+    0.32,
+    0.29,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Library_Carpet": {
+   "users": 2,
+   "base": [
+    0.34,
+    0.32,
+    0.28,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "OUTPUT_MATERIAL",
+    "TEX_NOISE"
+   ]
+  },
+  "MATH_2026_Library_Chair": {
+   "users": 4,
+   "base": [
+    0.34,
+    0.25,
+    0.17,
+    1.0
+   ],
+   "rough": 0.56,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Library_Oak": {
+   "users": 7,
+   "base": [
+    0.42,
+    0.25,
+    0.12,
+    1.0
+   ],
+   "rough": 0.43,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Library_Partition_Base": {
+   "users": 1,
+   "base": [
+    0.27,
+    0.25,
+    0.22,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_2026_Library_Steel": {
+   "users": 8,
+   "base": [
+    0.105,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "rough": 0.36,
+   "metal": 0.72,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Office_Floor": {
+   "users": 10,
+   "base": [
+    0.56,
+    0.54,
+    0.49,
+    1.0
+   ],
+   "rough": 0.76,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_2026_Window_Metal": {
+   "users": 4,
+   "base": [
+    0.34,
+    0.37,
+    0.36,
+    1.0
+   ],
+   "rough": 0.33,
+   "metal": 0.68,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Bankers_Green_Glass": {
+   "users": 4,
+   "base": [
+    0.06,
+    0.1,
+    0.14,
+    1.0
+   ],
+   "rough": 0.08,
+   "metal": 0.0,
+   "Transmission Weight": 0.85,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Bedford_Limestone": {
+   "users": 6,
+   "base": [
+    0.82,
+    0.79,
+    0.72,
+    1.0
+   ],
+   "rough": 0.72,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Blackboard_Porcelain": {
+   "users": 5,
+   "base": [
+    0.06,
+    0.12,
+    0.08,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_BoardFormed_Concrete": {
+   "users": 3,
+   "base": [
+    0.58,
+    0.57,
+    0.55,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Chalk_Emissive": {
+   "users": 5,
+   "base": [
+    0.95,
+    0.98,
+    0.95,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_Dark_Walnut": {
+   "users": 39,
+   "base": [
+    0.16,
+    0.09,
+    0.05,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Honey_Oak": {
+   "users": 24,
+   "base": [
+    0.32,
+    0.2,
+    0.12,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Leather_Burgundy": {
+   "users": 44,
+   "base": [
+    0.22,
+    0.04,
+    0.06,
+    1.0
+   ],
+   "rough": 0.38,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Navy_Carpet": {
+   "users": 105,
+   "base": [
+    0.04,
+    0.08,
+    0.18,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Persian_Rug": {
+   "users": 1,
+   "base": [
+    0.35,
+    0.08,
+    0.1,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MIX_RGB",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Photo_Brick_Metre": {
+   "users": 1,
+   "base": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "rough": 0.83,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "OUTPUT_MATERIAL",
+    "TEX_BRICK",
+    "TEX_COORD"
+   ]
+  },
+  "MATH_Polished_Brass": {
+   "users": 10,
+   "base": [
+    0.9,
+    0.75,
+    0.3,
+    1.0
+   ],
+   "rough": 0.2,
+   "metal": 0.95,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "MATH_Precast_Concrete": {
+   "users": 30,
+   "base": [
+    0.58,
+    0.57,
+    0.55,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Roof_Gravel": {
+   "users": 1,
+   "base": [
+    0.2,
+    0.21,
+    0.23,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Screen_White": {
+   "users": 6,
+   "base": [
+    0.92,
+    0.92,
+    0.92,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Brick_Joint_Dark": {
+   "users": 1,
+   "base": [
+    0.1,
+    0.07,
+    0.06,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Brick_RedBrown": {
+   "users": 2,
+   "base": [
+    0.3,
+    0.095,
+    0.055,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "OUTPUT_MATERIAL",
+    "TEX_BRICK",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_SP_Floor_Terrazzo": {
+   "users": 1,
+   "base": [
+    0.48,
+    0.46,
+    0.43,
+    1.0
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Frame_White": {
+   "users": 1,
+   "base": [
+    0.8,
+    0.8,
+    0.78,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Glass_Spandrel": {
+   "users": 2,
+   "base": [
+    0.035,
+    0.04,
+    0.045,
+    1.0
+   ],
+   "rough": 0.06,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Glass_Tinted": {
+   "users": 2,
+   "base": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rough": 0.04,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "ADD_SHADER",
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_HVAC_Top_Dark": {
+   "users": 2,
+   "base": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.3,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_HVAC_White": {
+   "users": 2,
+   "base": [
+    0.7,
+    0.71,
+    0.71,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.2,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Int_Blind": {
+   "users": 1,
+   "base": [
+    0.62,
+    0.62,
+    0.6,
+    1.0
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Int_Ceiling_Lit": {
+   "users": 2,
+   "base": [
+    0.7,
+    0.7,
+    0.68,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Int_Wall_Light": {
+   "users": 1,
+   "base": [
+    0.6,
+    0.58,
+    0.54,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Louvre_Dark": {
+   "users": 1,
+   "base": [
+    0.025,
+    0.025,
+    0.028,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Louvre_Slat": {
+   "users": 1,
+   "base": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.4,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Metal_Enclosure_Grey": {
+   "users": 1,
+   "base": [
+    0.5,
+    0.51,
+    0.52,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.35,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MATH",
+    "OUTPUT_MATERIAL",
+    "SEPXYZ",
+    "TEX_COORD"
+   ]
+  },
+  "MATH_SP_Metal_Screen_Ribbed": {
+   "users": 1,
+   "base": [
+    0.62,
+    0.63,
+    0.63,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.35,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MATH",
+    "OUTPUT_MATERIAL",
+    "SEPXYZ",
+    "TEX_COORD"
+   ]
+  },
+  "MATH_SP_Paving_Concrete": {
+   "users": 1,
+   "base": [
+    0.42,
+    0.41,
+    0.39,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Precast_White": {
+   "users": 4,
+   "base": [
+    0.78,
+    0.77,
+    0.73,
+    1.0
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Roof_Curb_Light": {
+   "users": 1,
+   "base": [
+    0.55,
+    0.55,
+    0.53,
+    1.0
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Roof_Membrane": {
+   "users": 2,
+   "base": [
+    0.085,
+    0.085,
+    0.09,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Roof_Membrane_Grey": {
+   "users": 1,
+   "base": [
+    0.25,
+    0.25,
+    0.25,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Soffit_White": {
+   "users": 1,
+   "base": [
+    0.7,
+    0.7,
+    0.68,
+    1.0
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_SP_Storefront_Bronze": {
+   "users": 1,
+   "base": [
+    0.055,
+    0.042,
+    0.032,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.6,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "MATH_Terrazzo_Charcoal": {
+   "users": 1,
+   "base": [
+    0.58,
+    0.57,
+    0.55,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "MATH_Terrazzo_Cream": {
+   "users": 1,
+   "base": [
+    0.58,
+    0.57,
+    0.55,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "Purdue_Aluminum": {
+   "users": 1,
+   "base": [
+    0.75,
+    0.77,
+    0.8,
+    1.0
+   ],
+   "rough": 0.3,
+   "metal": 0.65,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "Purdue_Concrete": {
+   "users": 4,
+   "base": [
+    0.58,
+    0.57,
+    0.55,
+    1.0
+   ],
+   "rough": 0.82,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  },
+  "Purdue_Old_Gold": {
+   "users": 2,
+   "base": [
+    0.86,
+    0.71,
+    0.28,
+    1.0
+   ],
+   "rough": 0.25,
+   "metal": 0.85,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "Purdue_Red_Brick": {
+   "users": 51,
+   "base": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "COMBXYZ",
+    "MATH",
+    "MIX",
+    "NEW_GEOMETRY",
+    "OUTPUT_MATERIAL",
+    "SEPXYZ",
+    "TEX_BRICK",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "Solar_Ribbon_Glass": {
+   "users": 20,
+   "base": [
+    0.06,
+    0.1,
+    0.14,
+    1.0
+   ],
+   "rough": 0.08,
+   "metal": 0.0,
+   "Transmission Weight": 0.85,
+   "Alpha": 1.0,
+   "base_linked": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "MAP_RANGE",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB"
+   ]
+  }
+ }
+}
