@@ -231,8 +231,8 @@ def mat_tile(name):
     w.inputs['Distortion'].default_value = 0.0
     nt.links.new(uv, w.inputs['Vector'])
     n = noise(nt, uv, 0.9, 3.0)
-    base = ramp(nt, n.outputs['Fac'], srgb((160, 58, 42)), srgb((188, 74, 52)), 0.3, 0.7)   # r02: deeper terracotta (M01/DD19)
-    p = principled(nt, srgb((175, 64, 46)), 0.62, 0.0, 0.45)
+    base = ramp(nt, n.outputs['Fac'], srgb((152, 70, 50)), srgb((176, 86, 62)), 0.3, 0.7)   # r02: muted terracotta (M01/DD19 samples)
+    p = principled(nt, srgb((164, 78, 56)), 0.62, 0.0, 0.45)
     # darken the lower lip of each course
     cr = nt.nodes.new('ShaderNodeValToRGB')
     e = cr.color_ramp.elements
@@ -337,12 +337,12 @@ def mat_grid(name, tile_rgb, grid_rgb, w, h, gsize=0.022, rough=0.8):
 
 
 def build_materials():
-    mat_brick('brick', (140, 66, 50), (115, 56, 44), (150, 138, 124))        # r02: deeper red-brown (M01/DD19)
-    mat_brick('brick_soldier', (134, 62, 47), (110, 53, 42), (150, 138, 124), soldier=True)
+    mat_brick('brick', (136, 70, 50), (110, 57, 44), (150, 138, 124))        # r02: red-brown, less saturated (M01/DD19 samples)
+    mat_brick('brick_soldier', (130, 66, 48), (106, 55, 42), (150, 138, 124), soldier=True)
     mat_simple('stone', (214, 204, 184), 0.7, nscale=3.0, nvar=0.06)
     mat_simple('stone_int', (222, 212, 192), 0.45, nscale=2.0, nvar=0.05)      # interior limestone cladding
     mat_tile('tile')
-    mat_simple('tile_cap', (168, 60, 44), 0.6, nscale=1.5, nvar=0.12)
+    mat_simple('tile_cap', (156, 70, 52), 0.6, nscale=1.5, nvar=0.12)
     mat_glass('glass')
     mat_glass('glass_door', tint=0.5, refl_lo=0.12, refl_hi=0.7)
     mat_simple('fan_white', (226, 227, 222), 0.4)                              # r02: painted fanlight bars (M01/M04)
@@ -358,7 +358,9 @@ def build_materials():
     mat_simple('mech_grey', (150, 154, 156), 0.5, 0.4)
     mat_simple('concrete', (150, 148, 142), 0.9, nscale=6.0, nvar=0.08)
     mat_simple('paint_cream', (226, 218, 198), 0.75)
-    mat_simple('paint_bluegrey', (140, 154, 168), 0.7)                         # r02: light blue-grey (ECE2019_BROWN)
+    mat_simple('paint_bluegrey', (170, 182, 192), 0.7)                         # r02: light blue-grey (ECE2019_BROWN)
+    mat_simple('paint_plum', (124, 38, 84), 0.7)                               # r02: Rice studio band (ECE2019_RICE)
+    mat_simple('stone_beige', (210, 196, 168), 0.6)                            # r02: Brown atrium band (ECE2019_BROWN)
     mat_simple('paint_charcoal', (58, 58, 60), 0.75)
     mat_simple('paint_maroon', (132, 36, 64), 0.7)                             # r02: raspberry band (ECE2019_RICE)
     mat_simple('poster_a', (196, 168, 120), 0.5, nscale=6.0, nvar=0.35)
@@ -376,7 +378,8 @@ def build_materials():
     mat_simple('steel', (180, 182, 184), 0.25, 1.0)
     mat_simple('brushed_metal', (200, 202, 204), 0.3, 1.0)
     mat_simple('white_table', (240, 240, 236), 0.35)
-    mat_simple('chair_grey', (88, 90, 94), 0.6)
+    mat_simple('chair_grey', (196, 198, 200), 0.6)                             # r02: light-grey shells (ECE2019_RICE)
+    mat_simple('maroon_chair', (128, 28, 40), 0.6)                             # r02: tablet chairs (ECE2019_RICE)
     mat_simple('seat_blue', (40, 82, 150), 0.7)
     mat_simple('lounge_red', (176, 36, 36), 0.75)
     mat_simple('black_plastic', (22, 22, 24), 0.5)
@@ -388,6 +391,7 @@ def build_materials():
     mat_simple('elevator', (170, 172, 172), 0.3, 0.9)
     mat_emit('troffer', (255, 250, 238), 2.0)                                  # r02: 1.2 -> 2.0 (interiors read too dark)
     mat_emit('led_strip', (255, 248, 236), 3.0)
+    mat_emit('pendant', (255, 236, 200), 3.0)
     mat_emit('screen_lit', (205, 220, 255), 0.6)
     mat_screen('screen_dir', (14, 28, 60), (222, 228, 238), 0.7)                 # r02: lobby directory (dark board)
     mat_screen('screen_slide', (226, 232, 244), (46, 66, 112), 0.6, row=0.09, word=0.45, gap=0.04)
@@ -658,6 +662,13 @@ ENT_IN, ENT_OUT = 4.42, 6.74          # door / tall-window jambs |X''|
 PORTAL_Z = (6.31, 9.10)
 END_POS = [0.0, 3.71, -3.71, 7.42, -7.42, 11.13, -11.13]
 GF_PAIRS = [11.13, 18.55, 25.97]
+# r02 NE entrance portal (pb315 1987 design elevation, scaled ~16.3 px/m; LiDAR class-1 returns 6.7 m above
+# grade 0.6-1.0 m beyond the wall confirm the raised centre).  Depths and mullion spacing are estimates.
+PORT_C, PORT_CH = 3.05, 5.05                   # centre opening half-width, head
+PORT_WI, PORT_WO, PORT_WH = 4.75, 6.95, 4.05   # wing openings |s| and head
+PORT_HC, PORT_HO = 4.45, 7.90                  # raised centre / whole portal half-widths
+PORT_TC, PORT_TW = 6.46, 5.18                  # top of centre / wing masonry (copings 0.12 above)
+PORT_DC, PORT_DW = 1.10, 0.60                  # projection of centre / wings
 
 
 def op(s0, s1, z0, z1, typ, **kw):
@@ -674,12 +685,14 @@ def schedule(f):
         for k in range(1, 19):
             s = sgn * bayc(k)
             ops.append(op(s - W3 / 2, s + W3 / 2, *Z3, 'win3'))
-            if f == 'NE' or k <= 7 or k >= 12:
+            if k <= 7 or k >= 12:          # r02: NE also lacks 2F windows in bays 8-11 (pb315)
                 ops.append(op(s - W2 / 2, s + W2 / 2, *Z2, 'win2'))
-        for k in (1, 18):
+        if f == 'NE':
+            ops.append(op(-W2 / 2, W2 / 2, *Z2, 'win2'))        # single centred 2F window over the portal (pb315)
+        for k in ((1, 18) if f == 'SW' else (1, 6, 13, 18)):
             s = bayc(k)
             ops.append(op(s - 1.1, s + 1.1, *ZG, 'gf1'))
-        for c in GF_PAIRS:
+        for c in (GF_PAIRS if f == 'SW' else GF_PAIRS[1:]):
             for s in (c, -c):
                 ops.append(op(s - 2.2, s + 2.2, *ZG, 'gf2'))
         if f == 'SW':
@@ -692,10 +705,11 @@ def schedule(f):
             ops.append(op(1.565, 3.65, 0.0, DOOR_H, 'arch_side'))
             ops.append(op(-ARCH_R, ARCH_R, ARCH_SPR, ARCH_ZC + ARCH_R, 'fan', kind='arch', zc=ARCH_ZC, r=ARCH_R))
         else:
-            s = 5.565                                        # bay 8 (X''=-5.565) seen from the NE
-            ops.append(op(s - 1.15, s + 1.15, 0.0, 2.95, 'door_ne'))
-            ops.append(op(-2.2, 2.2, *ZG, 'gf2'))
-            ops.append(op(-5.565 - 1.1, -5.565 + 1.1, *ZG, 'gf1'))
+            # r02: projecting entrance portal (pb315 + LiDAR); GIS entrance MSEE2 (X''=-5.565) is a wing door
+            ops.append(op(-PORT_C, PORT_C, 0.0, PORT_CH, 'ne_main', rev='stone'))
+            for sg in (-1, 1):
+                a, b = sorted((sg * PORT_WI, sg * PORT_WO))
+                ops.append(op(a, b, 0.0, PORT_WH, 'ne_wing', rev='stone'))
     else:
         sgn = 1.0 if f == 'SE' else -1.0     # SE: s = Y', NW: s = -Y'
         portal = (8.4, 11.6) if f == 'SE' else (5.62, 9.22)      # in Y'
@@ -734,6 +748,11 @@ def unit(mf, mg, f, s0, s1, z0, z1, mull=(), trans=(), spand=(), fw=0.06, sb=SET
 def door_pair(mf, mg, f, s0, s1, z0, zt, ztop, sb=SET + 0.06):
     """Double glazed doors z0..zt with bronze stiles, transom bar, glazed transom zt..ztop."""
     unit(mf, mg, f, s0, s1, z0, ztop, mull=((s0 + s1) / 2,), trans=((zt, zt + 0.09),), fw=0.09, sb=sb, gmat='glass_door', mw=0.12)
+    door_leaves(mf, f, s0, s1, z0, zt, sb)
+
+
+def door_leaves(mf, f, s0, s1, z0, zt, sb):
+    """Two glazed leaves s0..s1: bronze stiles, kick rails and pull handles (the unit supplies the glass)."""
     w = (s1 - s0) / 2
     for a in (s0, s0 + w):           # door stiles + kick rails + pull handles
         fbox(mf, f, a + 0.09, a + 0.17, -sb - 0.035, -sb + 0.03, z0, zt, 'bronze')
@@ -788,8 +807,15 @@ def build_unit(mf, mg, f, o):
         unit(mf, mg, f, s0, s1, z0, z1, trans=((2.58, 2.67),), fw=0.08, gmat='glass_door')
     elif t == 'fan':
         fanlight(mf, mg, f, (s0 + s1) / 2, z0, o['zc'], o['r'])
-    elif t in ('door_ne', 'door_end'):
+    elif t in ('door_end', 'ne_wing'):     # ne_wing: portal wing doors, glazed transom to the wing lintel
         door_pair(mf, mg, f, s0, s1, z0, 2.58, z1)
+    elif t == 'ne_main':
+        # NE portal centre (pb315): sidelights, two double doors about a centre post, transom bar, clerestory
+        sb = SET + 0.06
+        unit(mf, mg, f, s0, s1, z0, z1, mull=(-1.9, 0.0, 1.9), trans=((2.60, 2.70),), fw=0.10, sb=sb,
+             gmat='glass_door', mw=0.10)
+        for a, b in ((-1.9, 0.0), (0.0, 1.9)):
+            door_leaves(mf, f, a, b, z0, 2.60, sb)
     elif t == 'portal':
         door_pair(mf, mg, f, s0 + 0.15, s1 - 0.15, z0, z0 + 2.40, z1, sb=0.30)
         fbox(mf, f, s0, s0 + 0.15, -0.36, -0.26, z0, z1, 'bronze')
@@ -858,13 +884,15 @@ def facade_trim(mt, f, ops, half):
     for o in ops:
         if o['type'] in ('gf1', 'gf2'):
             fbox(mt, f, o['s0'] - 0.08, o['s1'] + 0.08, -0.02, 0.06, 0.70, 0.85, 'stone')
-        if o['type'] in ('gf1', 'gf2', 'door_ne', 'door_end'):
+        if o['type'] in ('gf1', 'gf2', 'door_end'):
             a, b = o['s0'] - 0.45, o['s1'] + 0.45
             fbox(mt, f, a, b, -0.02, 0.04, LINTEL[0], LINTEL[1], 'stone')
             fbox(mt, f, a, a + 0.35, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
             fbox(mt, f, b - 0.35, b, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
     # base course (plinth), interrupted at openings that reach the ground
     doors = sorted((o['s0'], o['s1']) for o in ops if o['z0'] <= 0.001)
+    if f == 'NE':                       # r02: the projecting portal replaces the plinth across its width
+        doors = sorted([d for d in doors if d[1] < -PORT_HO or d[0] > PORT_HO] + [(-PORT_HO, PORT_HO)])
     xs, cur = [], -ext
     for a, b in doors:
         xs.append((cur, a)); cur = b
@@ -890,6 +918,27 @@ def facade_trim(mt, f, ops, half):
             fbox(mt, f, o['s1'], o['s1'] + 0.25, -0.02, 0.05, o['z0'] - 0.25, o['z1'] + 0.25, 'stone')
             fbox(mt, f, o['s0'], o['s1'], -0.02, 0.05, o['z1'], o['z1'] + 0.25, 'stone')
             fbox(mt, f, o['s0'], o['s1'], -0.02, 0.05, o['z0'] - 0.25, o['z0'], 'stone')
+    if f == 'NE':
+        ne_portal(mt)
+
+
+def ne_portal(mt):
+    """r02: projecting NE entrance portal (pb315 1987 elevation: raised centre bay ~6.5 m high flanked by lower
+    wings ~5.3 m; piers drawn light and unhatched -> precast / limestone, an estimate).  The coping of the
+    centre meets the 2F stone band.  Projections are estimates bounded by LiDAR (centre) and the eave (wings)."""
+    f, d0 = 'NE', -0.02
+    for sg in (-1, 1):
+        def S(a, b):
+            return sorted((sg * a, sg * b))
+        fbox(mt, f, *S(PORT_C, PORT_HC), d0, PORT_DC, 0.0, PORT_TC, 'stone')                  # centre piers
+        fbox(mt, f, *S(PORT_HC, PORT_WI), d0, PORT_DW, 0.0, PORT_TW, 'stone')                 # wing inner jambs
+        fbox(mt, f, *S(PORT_WO, PORT_HO), d0, PORT_DW, 0.0, PORT_TW, 'stone')                 # wing outer piers
+        fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, PORT_WH, PORT_TW, 'stone')             # wing lintels
+        fbox(mt, f, *S(PORT_HC, PORT_HO + 0.08), d0, PORT_DW + 0.06, PORT_TW, PORT_TW + 0.12, 'stone')  # copings
+        fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, 0.0, 0.02, 'concrete')                 # wing thresholds
+    fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, PORT_CH, PORT_TC, 'stone')                      # centre lintel
+    fbox(mt, f, -PORT_HC - 0.10, PORT_HC + 0.10, d0, PORT_DC + 0.08, PORT_TC, PORT_TC + 0.12, 'stone')  # coping
+    fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, 0.0, 0.02, 'concrete')                          # threshold
 
 
 def ring(mb, f, sc, zc, r0, r1, dp, n=36):
@@ -1332,6 +1381,17 @@ def _chair(m):
     m.box(-0.025, 0.025, -0.28, 0.28, 0.0, 0.06, 'chair_grey')
 
 
+def _tchair(m):
+    """r02: maroon tablet-arm chair (ECE2019_RICE, SE end of the studio); front = local -Y, tablet at the right."""
+    m.box(-0.24, 0.24, -0.24, 0.22, 0.42, 0.49, 'maroon_chair')
+    m.box(-0.23, 0.23, 0.20, 0.26, 0.49, 0.90, 'maroon_chair')
+    m.box(-0.025, 0.025, -0.025, 0.025, 0.06, 0.42, 'steel')
+    m.box(-0.28, 0.28, -0.025, 0.025, 0.0, 0.06, 'black_plastic')
+    m.box(-0.025, 0.025, -0.28, 0.28, 0.0, 0.06, 'black_plastic')
+    m.box(-0.45, -0.05, -0.40, -0.05, 0.70, 0.73, 'white_table')
+    m.box(-0.27, -0.24, -0.10, 0.05, 0.49, 0.70, 'steel')
+
+
 def _table(m):
     m.box(-0.9, 0.9, -0.45, 0.45, 0.71, 0.74, 'white_table')
     for sx in (-0.85, 0.82):
@@ -1423,7 +1483,8 @@ def _pump(m):
 def build_library():
     for nm, fn in (('desk', _desk), ('chair', _chair), ('table', _table), ('bench', _bench), ('hood', _hood),
                    ('shelf', _shelf), ('cafe_table', _cafe_table), ('stool', _stool), ('lounge', _lounge),
-                   ('lseat', _lseat), ('lseat_l', _lseat_l), ('ahu', _ahu), ('pump', _pump)):
+                   ('lseat', _lseat), ('lseat_l', _lseat_l), ('ahu', _ahu), ('pump', _pump),
+                   ('tchair', _tchair)):
         libdef(nm, fn)
 
 
