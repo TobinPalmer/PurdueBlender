@@ -1,0 +1,351 @@
+{
+  "asset_path": "modular/buildings/massing_lilly_hall_e7fc13e.blend",
+  "asset_sha256": "c7917cc4db64efc31ea741af45fcb4083638b9110bd6e61ec737bf17270405f7",
+  "scene": "Building_massing_lilly_hall_e7fc13e",
+  "collection": "Asset_massing_lilly_hall_e7fc13e",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_lilly_hall_e7fc13e",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 216,
+  "mesh_count": 11,
+  "light_count": 204,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 402918,
+  "total_faces": 266980,
+  "bounds_min": [
+    -458.9187,
+    -518.0823,
+    -0.25
+  ],
+  "bounds_max": [
+    -319.0673,
+    -402.6237,
+    20.35
+  ],
+  "size_m": [
+    139.8514,
+    115.4586,
+    20.6
+  ],
+  "manifest_bounds": [
+    [
+      -458.8880310058594,
+      -320.9998779296875
+    ],
+    [
+      -518.1865844726562,
+      -408.0195007324219
+    ],
+    [
+      0.0,
+      25.0545597076416
+    ]
+  ],
+  "packed_images": [
+    "LILY_LifeSciencesMural"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "materials_count": 45,
+  "non_ground_diff_mat_coplanar_total": 21,
+  "non_ground_diff_mat_coplanar_pairs": {
+    "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze": 18,
+    "LILY_Ext_Brick:LILY_RedBrick vs LILY_Ext_Limestone:LILY_Limestone": 2,
+    "LILY_Ext_Metal:LILY_StainlessSteel vs LILY_Ext_Stairs_Ramp_Mech:LILY_Concrete": 1
+  },
+  "coplanar_samples": [
+    {
+      "pair": "LILY_Ext_Brick:LILY_RedBrick vs LILY_Ext_Limestone:LILY_Limestone",
+      "uvz": [
+        -11.16,
+        -0.21,
+        1.2
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": "LILY_Ext_Brick:LILY_RedBrick vs LILY_Ext_Limestone:LILY_Limestone",
+      "uvz": [
+        -11.16,
+        -0.21,
+        17.65
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -39.74,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.25,
+        -39.74,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -27.25,
+        -39.74,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -39.74,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.25,
+        -39.74,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -27.25,
+        -39.74,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -39.74,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.25,
+        -39.74,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -27.25,
+        -39.74,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Ext_Metal:LILY_StainlessSteel vs LILY_Ext_Stairs_Ramp_Mech:LILY_Concrete",
+      "uvz": [
+        -4.4,
+        5.4,
+        0.46
+      ],
+      "normal": [
+        0.01,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -11.46,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.75,
+        -11.46,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -11.46,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.75,
+        -11.46,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -32.75,
+        -11.46,
+        6.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -75.75,
+        -11.46,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -53.75,
+        -11.46,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -32.75,
+        -11.46,
+        10.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": "LILY_Int_Furniture_Labs:LILY_BookRed vs LILY_Int_Furniture_Labs:LILY_DarkBronze",
+      "uvz": [
+        -32.75,
+        -11.46,
+        2.09
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    }
+  ]
+}
