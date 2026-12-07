@@ -312,7 +312,21 @@
       "base_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+      "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "prepared": true,
+      "prepared_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+      "prepared_asset_size": 618082,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "//forney_render.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/forney_hall_of_chemical_engineering_frny_d94ba3a",
+        "audit/forney_hall_of_chemical_engineering_frny_d94ba3a_independent_grade",
+        "research/second_pass/buildings/forney_hall_of_chemical_engineering"
+      ]
     },
     {
       "rank": 16,
@@ -485,10 +499,24 @@
         ]
       ],
       "manifest_object_count": 693,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-american_railway_building"
+      "branch": "rossen/second-pass-american_railway_building",
+      "prepared": true,
+      "prepared_asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+      "prepared_asset_size": 442333,
+      "prepared_scan": {
+        "blend_paths": [
+          "//../site/foliage_library/engineering_foliage_library.blend",
+          "//..\\site\\foliage_library\\engineering_foliage_library.blend",
+          "/engineering_foliage_library.blend"
+        ],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/american_railway"
+      ]
     },
     {
       "rank": 24,
@@ -523,10 +551,20 @@
         ]
       ],
       "manifest_object_count": 80,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-psychological_sciences"
+      "branch": "rossen/second-pass-psychological_sciences",
+      "prepared": true,
+      "prepared_asset_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
+      "prepared_asset_size": 317907,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\new_psyc\\interior_cutaway.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 26,
@@ -568,7 +606,19 @@
       "base_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-lawson_hall"
+      "branch": "rossen/second-pass-lawson_hall",
+      "prepared": true,
+      "prepared_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+      "prepared_asset_size": 553854,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "c:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\renders\\lwsn_topdown_footprint.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/batch2_lawson"
+      ]
     },
     {
       "rank": 28,
@@ -613,7 +663,19 @@
         "modular/buildings/hicks_library_evidence/"
       ],
       "prior_work": "",
-      "branch": "rossen/second-pass-hicks_library"
+      "branch": "rossen/second-pass-hicks_library",
+      "prepared": true,
+      "prepared_asset_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
+      "prepared_asset_size": 325809,
+      "prepared_scan": {
+        "blend_paths": [
+          "/buildings/hicks_library.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\batch2_hicks\\r2_exterior_sloped_walls.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 30,
@@ -656,7 +718,17 @@
       "base_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-math_sciences"
+      "branch": "rossen/second-pass-math_sciences",
+      "prepared": true,
+      "prepared_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
+      "prepared_asset_size": 735878,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "https://www.stat.purdue.edu/images/about/Math-Bldg-.jpg"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 32,
@@ -680,7 +752,18 @@
       "base_asset_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
       "extra_paths": [],
       "prior_work": "The Union Club Hotel is part of the Purdue Memorial Union complex. PMU (rank 13) is flagged for human review and is NOT in this batch. You may read PMU evidence through `git show origin/master:audit/purdue_memorial_union/...` and research/second_pass/buildings/purdue_memorial_union/ (also via git show) for shared materials and context, but never edit PMU files.",
-      "branch": "rossen/second-pass-massing_union_club_hotel_0d22460"
+      "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+      "prepared": true,
+      "prepared_asset_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
+      "prepared_asset_size": 2047108,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 34,
@@ -717,10 +800,20 @@
         ]
       ],
       "manifest_object_count": 1236,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-peirce_hall"
+      "branch": "rossen/second-pass-peirce_hall",
+      "prepared": true,
+      "prepared_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
+      "prepared_asset_size": 539426,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 36,
@@ -741,10 +834,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885"
+      "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885",
+      "prepared": true,
+      "prepared_asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+      "prepared_asset_size": 141440,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/matthews_hall_mthw_9326885"
+      ]
     },
     {
       "rank": 38,
@@ -787,7 +890,20 @@
       "base_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/agricultural_administration_building/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-agricultural_administration_building"
+      "branch": "rossen/second-pass-agricultural_administration_building",
+      "prepared": true,
+      "prepared_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+      "prepared_asset_size": 1097902,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\agricultural_administration_building\\agricultural_administration_building_overview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/agricultural_administration_building_independent_grade_r2",
+        "audit/agricultural_administration_building_independent_grade_r3"
+      ]
     },
     {
       "rank": 40,
@@ -808,10 +924,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 363,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766"
+      "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766",
+      "prepared": true,
+      "prepared_asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+      "prepared_asset_size": 825451,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/yue_kong_pao_hall"
+      ]
     },
     {
       "rank": 42,

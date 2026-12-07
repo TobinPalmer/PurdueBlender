@@ -19,9 +19,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import git_sync as gs  # noqa: E402
 
-GENERIC = {"massing", "hall", "house", "building", "center", "centre", "the", "of", "and", "purdue", "university",
-           "fraternity", "sorority", "cooperative", "church", "independent", "grade", "refine", "complete", "batch",
-           "next", "fid", "lab", "laboratory", "engineering", "for", "at", "a", "s", "r2", "r3", "revision"}
+GREEK = {"alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda", "mu", "nu",
+         "xi", "omicron", "pi", "rho", "sigma", "tau", "upsilon", "phi", "chi", "psi", "omega"}
+GEN_TRAIL = {"building", "hall", "halls", "fraternity", "sorority", "house", "center", "centre", "cooperative",
+             "laboratory", "laboratories", "lab", "evidence", "facility"}
+RELATED_ROOTS = ["audit", "renders", "research/second_pass/buildings", "modular/buildings"]
 
 
 def git(args, root, env=None, check=True):
@@ -35,19 +37,62 @@ def git(args, root, env=None, check=True):
     return p
 
 
-def tokens(s):
-    out = set()
-    for t in re.split(r"[^a-z0-9]+", s.lower()):
-        if len(t) < 3 or t in GENERIC or re.fullmatch(r"[0-9a-f]{7}", t) or re.fullmatch(r"fid\d+", t):
-            continue
-        out.add(t)
-    return out
+def canon(s):
+    w = [x for x in re.split(r"[^a-z0-9]+", s.lower()) if x and x not in ("and", "of", "the")]
+    if w and w[0] == "purdue":
+        w = w[1:]
+    while len(w) > 1 and w[-1] in GEN_TRAIL:
+        w = w[:-1]
+    return "_".join(w)
+
+
+def norm_dir(d):
+    s = d.rstrip("/").split("/")[-1].lower()
+    s = re.sub(r"^massing_", "", s)
+    s = re.sub(r"^batch[a-z0-9]*_", "", s)
+    s = re.sub(r"_independent_grade(_r\d+)?$", "", s)
+    s = re.sub(r"_(fid\d+|[0-9a-f]{7})$", "", s)
+    return canon(s)
+
+
+def norm_id(bid):
+    s = re.sub(r"^massing_", "", bid.lower())
+    s = re.sub(r"_(fid\d+|[0-9a-f]{7})$", "", s)
+    return canon(s)
+
+
+def norm_name(n):
+    return canon(re.sub(r"\([^)]*\)", " ", n.lower()).replace("'", ""))
+
+
+def all_greek(s):
+    return bool(s) and all(t in GREEK for t in s.split("_"))
 
 
 def related_ok(b, d):
-    base = d.split("/")[-1].lower()
-    nt, it = tokens(b.get("name", "")), tokens(b["building_id"])
-    return bool((nt and all(t in base for t in nt)) or (it and all(t in base for t in it)))
+    """Strict match of a prior-work folder to this building (Greek-letter names need an exact match)."""
+    nd = norm_dir(d)
+    if not nd:
+        return False
+    targets = [t for t in (norm_id(b["building_id"]), norm_name(b.get("name", ""))) if t]
+    if nd in targets:
+        return True
+    if all_greek(nd) or len(nd) < 4:
+        return False
+    for t in targets:
+        if all_greek(t) or len(t) < 4:
+            continue
+        if nd.endswith("_" + t):
+            return True
+    return False
+
+
+def candidate_dirs(root):
+    out = []
+    for r in RELATED_ROOTS:
+        p = git(["ls-tree", "-d", "--name-only", "origin/master", r + "/"], root, check=False)
+        out += [x.strip() for x in p.stdout.splitlines() if x.strip()]
+    return out
 
 
 def is_real(path):
@@ -75,6 +120,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", nargs="*", default=[])
     ap.add_argument("--next", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true", help="only print the folders that would be added")
     a = ap.parse_args()
     root = gs.repo_root()
     gdir = gs.git_dir(root)
@@ -88,6 +134,7 @@ def main():
             if b["building_id"] not in todo and not (is_real(os.path.join(root, b["asset"])) and b.get("prepared")):
                 todo.append(b["building_id"])
     report = {}
+    cands = candidate_dirs(root)
     for bid in todo:
         b = blds.get(bid)
         if not b:
@@ -96,8 +143,11 @@ def main():
         sparse = set(git(["sparse-checkout", "list"], root).stdout.split())
         dirs = ["audit/" + bid, "renders/" + bid, "research/second_pass/buildings/" + bid]
         dirs += [p.rstrip("/") for p in b.get("extra_paths", []) if p.endswith("/")]
-        rel = [d for d in b.get("related_dirs", []) if related_ok(b, d)]
-        new = [d for d in dirs + rel if d not in sparse]
+        rel = sorted({d for d in cands + list(b.get("related_dirs", [])) if related_ok(b, d)} - set(dirs))
+        new = [d for d in dirs + rel if not any(d == s or d.startswith(s + "/") for s in sparse)]
+        if a.dry_run:
+            print("dry-run: %s add=%s related=%s" % (bid, new, rel), flush=True)
+            continue
         lock = gs.RepoLock(gdir, "_prep:" + bid)
         if not lock.acquire():
             print("prep: lock timeout for", bid)
@@ -127,6 +177,8 @@ def main():
             if r and r["real"]:
                 b["prepared"] = True
                 b["prepared_asset_sha256"] = r["sha256"]
+                if not b.get("base_asset_sha256"):
+                    b["base_asset_sha256"] = r["sha256"]
                 b["prepared_asset_size"] = r["size"]
                 b["prepared_scan"] = r["scan"]
                 b["related_dirs_checked_out"] = r["related_kept"]
