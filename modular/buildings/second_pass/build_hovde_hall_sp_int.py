@@ -1,0 +1,354 @@
+"""Hovde Hall second pass: interior (Rossen batch, 2026-12-07).
+
+Layout is an ESTIMATE labelled in research/second_pass/buildings/hovde_hall/interior_layout.md: double-loaded
+corridors in the wings, F01 lobby and imperial stair hall in the central block, President's office (F02 centre),
+Trustees' Room (F02 NW front), dog-leg secondary stairs at the rear bay-5 stair windows. Slabs sit between the
+measured window bands (G 0.02, F01 3.99, F02 7.97, F03 11.60, F03 ceiling 13.75).
+"""
+import math
+import bpy
+from build_hovde_hall_sp_lib import MB, box, Plane, lbox, wall, lathe, W
+from build_hovde_hall_sp_ext_a import Mirror, MC, BW, beam
+
+LV = [(0.02, 0.02, 3.69), (3.99, 0.30, 7.67), (7.97, 0.30, 11.30), (11.60, 0.30, 13.75)]  # (top, th, ceiling)
+FRONT = [(-14.96, -3.68, 9.44), (-3.48, -0.16, 8.58), (0.04, 6.0, 8.58), (6.2, 13.08, 8.58)]
+REAR = [(-14.96, -3.68, -10.30), (0.44, 6.0, -9.43), (6.2, 13.08, -9.43)]
+PART_F = [(-3.58, 9.44), (-0.06, 8.58), (6.10, 8.58)]
+PART_R = [(-3.58, -10.30), (0.34, -9.43), (6.10, -9.43)]
+SA, SB = (-3.48, -1.72), (-1.52, 0.24)  # secondary stair: flight lanes
+
+
+def slab(s, u0, u1, v0, v1, top, th, fmat, cmat):
+    box(s, u0, u1, v0, v1, top - th, top, {"Z": fmat, "z": cmat, "*": "plaster"})
+
+
+def pwall(w, d, axis, c, a0, a1, z0, z1, doors=(), opens=(), leaf=True):
+    """0.2 m plastered partition centred on c, with door holes (centre, width) and plain openings (a0, a1, h)."""
+    pl = Plane(axis, c + 0.1, 1)
+    holes = [(x - wd / 2, x + wd / 2, z0, z0 + 2.2) for (x, wd) in doors]
+    holes += [(o[0], o[1], z0, z0 + o[2]) for o in opens]
+    wall(w, pl, a0, a1, z0, z1, 0.2, holes, (), "plaster", "plaster", rmat="plaster")
+    for (x, wd) in doors:
+        h0, h1 = x - wd / 2, x + wd / 2
+        for dd in (0.0, -0.2):
+            sg = 1 if dd == 0.0 else -1
+            for (b0, b1) in ((h0 - 0.08, h0), (h1, h1 + 0.08)):
+                lbox(d, pl, b0, b1, min(dd, dd + 0.02 * sg), max(dd, dd + 0.02 * sg), z0, z0 + 2.28, "wood_dark", "")
+            lbox(d, pl, h0, h1, min(dd, dd + 0.02 * sg), max(dd, dd + 0.02 * sg), z0 + 2.2, z0 + 2.28, "wood_dark", "")
+        if leaf:
+            lbox(d, pl, h0, h1, -0.12, -0.08, z0, z0 + 2.19, "wood_mid", "")
+            lbox(d, pl, h1 - 0.12, h1 - 0.08, -0.07, -0.04, z0 + 0.95, z0 + 1.05, "brass", "")
+
+
+def flight(st, b, lane, v0, dirn, z0, n, rise, tread, rail_side=None):
+    u0, u1 = lane
+    for k in range(n - 1):
+        va, vb = sorted((v0 + dirn * k * tread, v0 + dirn * (k + 1) * tread))
+        zt = z0 + (k + 1) * rise
+        box(st, u0, u1, va, vb, zt - rise - 0.06, zt, {"Z": "terrazzo", "*": "step"}, "z")
+    v1 = v0 + dirn * (n - 1) * tread
+    um = (u0 + u1) / 2
+    beam(st, (um, v0, z0), (um, v1, z0 + (n - 1) * rise), u1 - u0, 0.22, "plaster", lift=-0.28)
+    if rail_side is not None:
+        ur = u1 - 0.05 if rail_side > 0 else u0 + 0.05
+        beam(b, (ur, v0, z0 + rise), (ur, v1, z0 + n * rise), 0.06, 0.05, "wood_dark", lift=0.9)
+        for k in range(0, n, 2):
+            vk = v0 + dirn * (k + 0.5) * tread
+            zk = z0 + (k + 1) * rise
+            box(b, ur - 0.012, ur + 0.012, vk - 0.012, vk + 0.012, zk, zk + 0.9, "metal", "z")
+
+
+def sec_stair(s, st, b):
+    """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24); half landings 5.98 / 9.79 sit below and above
+    the rear stair window (6.30-9.20)."""
+    slab(s, -3.48, 0.24, -9.43, -2.0, 0.02, 0.02, "terrazzo", "plaster")
+    slab(s, SA[0], SB[0], -4.57, -2.0, 3.99, 0.30, "terrazzo", "ceil_plaster")
+    slab(s, SB[0], SB[1], -2.64, -2.0, 3.99, 0.30, "terrazzo", "ceil_plaster")
+    for (top, v0) in ((5.98, -7.93), (9.79, -7.93)):
+        slab(s, -3.48, 0.24, -9.43, v0, top, 0.30, "terrazzo", "ceil_plaster")
+    slab(s, -3.48, 0.24, -4.57, -2.0, 7.97, 0.30, "terrazzo", "ceil_plaster")
+    slab(s, -3.48, 0.24, -4.85, -2.0, 11.60, 0.30, "terrazzo", "ceil_plaster")
+    flight(st, b, SB, -7.93, 1, 0.02, 24, 3.97 / 24, 0.23, -1)
+    flight(st, b, SA, -4.57, -1, 3.99, 13, 1.99 / 13, 0.28, 1)
+    flight(st, b, SB, -7.93, 1, 5.98, 13, 1.99 / 13, 0.28, -1)
+    flight(st, b, SA, -4.57, -1, 7.97, 12, 1.82 / 12, 0.305, 1)
+    flight(st, b, SB, -7.93, 1, 9.79, 12, 1.81 / 12, 0.28, -1)
+
+
+def wing(s, w, d, st, b, lt, nw):
+    """SE wing interior (the NW wing is the same code through Mirror; nw=True adds the Trustees' Room)."""
+    for li, (top, th, ceil) in enumerate(LV):
+        trustees = nw and li == 2
+        fl = "floor_office"
+        cm = "ceiling" if li < 3 else "ceil_plaster"
+        cm_below = "plaster" if li == 0 else "ceiling"
+        slab(s, -15.26, 13.08, -2.0, 1.2, top, th, "terrazzo", cm_below)
+        slab(s, -15.26, -3.38, 1.2, 9.74, top, th, fl, cm_below)
+        slab(s, -3.38, 13.08, 1.2, 8.88, top, th, "carpet_red" if trustees else fl, cm_below)
+        slab(s, -15.26, -3.48, -10.60, -2.0, top, th, fl, cm_below)
+        slab(s, 0.24, 13.08, -9.73, -2.0, top, th, fl, cm_below)
+        z0, z1 = top, ceil
+        fdoors = [(-13.9, 1.0), (-2.4, 1.0), (1.1, 1.0), (7.3, 1.0)]
+        if trustees:
+            fdoors = [(-13.9, 1.0), (-2.4, 1.0), (1.96, 1.2), (11.96, 1.2)]
+        pwall(w, d, "v", 1.0, -14.96, 13.08, z0, z1, fdoors)
+        pwall(w, d, "v", -2.0, -14.96, 13.08, z0, z1, [(-13.9, 1.0), (1.5, 1.0), (7.3, 1.0)],
+              opens=[(-3.40, 0.16, 2.45)])
+        for (c, vin) in PART_F:
+            if trustees and c > 5:
+                continue
+            pwall(w, d, "u", c, 1.2, vin, z0, z1)
+        for (c, vin) in PART_R:
+            pwall(w, d, "u", c, vin, -2.0, z0, z1)
+        pwall(w, d, "u", 13.08, -9.87, 9.18, z0, z1, opens=[(-1.8, 1.0, 2.6)])
+        for (a0, a1, vin) in FRONT + REAR:
+            if trustees and a0 > -0.1 and vin > 0:
+                continue
+            vm = (1.2 + vin) / 2 if vin > 0 else (-2.0 + vin) / 2
+            for k in range(max(1, int((a1 - a0) / 4.5))):
+                um = a0 + (k + 0.5) * (a1 - a0) / max(1, int((a1 - a0) / 4.5))
+                light(lt, um, vm, z1)
+        for k in range(9):
+            light(lt, -13.5 + k * 3.2, -0.4, z1, 0.3, 1.2)
+    sec_stair(s, st, b)
+
+
+def light(lt, u, v, z, hu=0.6, hv=0.6):
+    lt.face([(u - hu, v - hv, z - 0.01), (u + hu, v - hv, z - 0.01), (u + hu, v + hv, z - 0.01),
+             (u - hu, v + hv, z - 0.01)], "light", (0, 0, -1))
+
+
+# ---------------------------------------------------------------- central block
+
+def central(s, w, d, st, b, lt, cof, pan):
+    for li, (top, th, ceil) in enumerate(LV):
+        below = "plaster" if li == 0 else ("ceil_plaster" if li in (2, 3) else "ceiling")
+        if li == 2:
+            slab(s, 13.08, 25.88, -2.0, 11.0, top, th, "terrazzo", below)
+            slab(s, 15.6, 23.4, 1.2, 10.7, top + 0.005, 0.005, "carpet_blue", below)
+            slab(s, 16.9, 22.06, -2.6, -2.0, top, th, "terrazzo", "ceil_plaster")
+            for (u0, u1) in ((13.08, 16.9), (22.06, 25.88)):
+                slab(s, u0, u1, -5.5, -2.0, top, th, "terrazzo", "ceil_plaster")
+        else:
+            slab(s, 13.08, 25.88, -10.17, 11.0, top, th, "marble" if li == 1 else "terrazzo", below)
+    z = [lv[0] for lv in LV]
+    c = [lv[2] for lv in LV]
+    # G: rear entrance hall and offices
+    pwall(w, d, "v", 1.0, 13.28, 25.68, z[0], c[0], [(16.4, 1.0), (22.56, 1.0)], opens=[(18.48, 20.48, 2.6)])
+    pwall(w, d, "v", -2.0, 13.28, 25.68, z[0], c[0], [(14.6, 1.0), (24.36, 1.0)], opens=[(18.28, 20.68, 2.6)])
+    pwall(w, d, "u", 19.38, 1.2, 10.7, z[0], c[0])
+    for x in (15.5, 23.26):
+        pwall(w, d, "u", x, -9.87, -2.0, z[0], c[0])
+    # F01: lobby and stair hall open to the cross corridor
+    pwall(w, d, "v", 1.0, 13.28, 25.68, z[1], c[1], opens=[(15.0, 23.96, 3.2)])
+    pwall(w, d, "v", -2.0, 13.28, 25.68, z[1], c[1], opens=[(16.0, 22.96, 3.2)])
+    # F02: President's office suite; galleries open onto the stair hall
+    pwall(w, d, "v", 1.0, 13.28, 25.68, z[2], c[2], [(14.4, 1.0), (19.48, 1.4), (24.56, 1.0)])
+    pwall(w, d, "v", -2.0, 13.28, 25.68, z[2], c[2], opens=[(13.4, 25.56, 2.9)])
+    for x in (15.4, 23.4):
+        pwall(w, d, "u", x, 1.2, 10.7, z[2], c[2], [(9.3 if x < 19 else 9.3, 0.9)])
+    # F03 offices
+    pwall(w, d, "v", 1.0, 13.28, 25.68, z[3], c[3], [(15.2, 1.0), (19.48, 1.0), (23.76, 1.0)])
+    pwall(w, d, "v", -2.0, 13.28, 25.68, z[3], c[3], [(15.2, 1.0), (19.48, 1.0), (23.76, 1.0)])
+    for x in (18.08, 20.78):
+        pwall(w, d, "u", x, 1.2, 10.7, z[3], c[3])
+    pwall(w, d, "u", 19.38, -9.87, -2.0, z[3], c[3])
+    pwall(w, d, "u", 25.68, -9.87, 9.18, z[0], c[3], opens=[(-1.8, 1.0, 2.6)])
+    for li in (1, 2, 3):
+        pwall(w, d, "u", 25.68, -9.87, 9.18, z[li], c[li], opens=[(-1.8, 1.0, 2.6)])
+    imperial_stair(st, b)
+    lobby(cof, pan, lt)
+    for (u, v, zc) in ((15.0, 5.95, c[0]), (24.0, 5.95, c[0]), (16.6, -6.0, c[0]), (22.4, -6.0, c[0]),
+                       (15.7, 5.95, c[3]), (19.4, 5.95, c[3]), (23.2, 5.95, c[3]), (16.4, -6.0, c[3]),
+                       (22.6, -6.0, c[3]), (19.48, -0.4, c[2])):
+        light(lt, u, v, zc)
+    for (u, v) in ((16.2, -6.0), (22.8, -6.0)):
+        light(lt, u, v, 11.30, 1.0, 1.0)
+
+
+def imperial_stair(st, b):
+    """F01 3.99 -> centre flight (18 x 0.162) -> landing 6.90 at the rear wall -> twin return flights -> F02 galleries."""
+    flight(st, b, (17.98, 20.98), -2.2, -1, 3.99, 18, 0.162, 0.30)
+    box(st, 13.28, 25.68, -9.87, -7.3, 6.60, 6.906, {"Z": "marble", "z": "ceil_plaster", "*": "step"})
+    for lane in ((14.5, 16.9), (22.06, 24.46)):
+        flight(st, b, lane, -7.3, 1, 6.906, 7, (7.97 - 6.906) / 7, 0.30)
+    for (p0, p1) in (((17.98, -2.2, 3.99), (17.98, -7.3, 6.906)), ((20.98, -2.2, 3.99), (20.98, -7.3, 6.906))):
+        beam(b, p0, p1, 0.16, 0.95, "plaster", lift=0.10)
+        beam(b, p0, p1, 0.22, 0.06, "wood_dark", lift=1.05)
+    for lane in ((14.5, 16.9), (22.06, 24.46)):
+        for u in lane:
+            beam(b, (u, -7.3, 6.906), (u, -5.5, 7.97), 0.16, 0.95, "plaster", lift=0.05)
+            beam(b, (u, -7.3, 6.906), (u, -5.5, 7.97), 0.22, 0.06, "wood_dark", lift=1.0)
+    for (u0, u1, v0, v1, zt) in ((13.28, 14.5, -7.3, -7.14, 6.906), (16.9, 17.98, -7.3, -7.14, 6.906),
+                                 (20.98, 22.06, -7.3, -7.14, 6.906), (24.46, 25.68, -7.3, -7.14, 6.906),
+                                 (16.82, 16.98, -5.5, -2.6, 7.97), (21.98, 22.14, -5.5, -2.6, 7.97),
+                                 (16.9, 22.06, -2.76, -2.6, 7.97), (13.28, 14.5, -5.66, -5.5, 7.97),
+                                 (24.46, 25.68, -5.66, -5.5, 7.97)):
+        box(b, u0, u1, v0, v1, zt, zt + 0.95, "plaster", "z")
+        box(b, u0 - 0.03, u1 + 0.03, v0 - 0.03, v1 + 0.03, zt + 0.95, zt + 1.01, "wood_dark", "")
+
+
+def lobby(cof, pan, lt):
+    for k in range(9):
+        u = 13.28 + 0.12 + k * 1.52
+        box(cof, u - 0.12, u + 0.12, 1.2, 10.7, 7.40, 7.67, "ceil_plaster", "Z")
+    for k in range(8):
+        v = 1.2 + 0.12 + k * 1.32
+        box(cof, 13.28, 25.68, v - 0.12, v + 0.12, 7.40, 7.67, "ceil_plaster", "Z")
+    for (u0, u1) in ((13.28, 13.30), (25.66, 25.68)):
+        pass
+    for x, sg in ((13.28, 1), (25.68, -1)):
+        box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), 1.2, 9.6, 3.99, 5.10, "lime_s", "")
+        box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), 1.2, 9.6, 5.10, 5.16, "lime_s", "")
+    box(pan, 13.28, 25.68, 1.20, 1.23, 3.99, 5.10, "lime_s", "")
+    for (u, v) in ((16.32, 3.18), (22.64, 3.18), (16.32, 8.46), (22.64, 8.46)):
+        light(lt, u, v, 7.40, 0.4, 0.4)
+
+
+# ---------------------------------------------------------------- signature rooms
+
+def panelling(pan, wallsegs, z0, z1, ledge=True):
+    """wallsegs: (axis, face, sign, a0, a1) with sign = direction into the room."""
+    for (axis, f, sg, a0, a1) in wallsegs:
+        pl = Plane(axis, f, sg)
+        lbox(pan, pl, a0, a1, 0.0, 0.03, z0, z1, "panel", "b")
+        lbox(pan, pl, a0, a1, 0.0, 0.05, z0, z0 + 0.18, "wood_dark", "b")
+        if ledge:
+            lbox(pan, pl, a0, a1, 0.0, 0.09, z1, z1 + 0.06, "wood_dark", "b")
+
+
+def trustees(t, pan, rad):
+    """Trustees' Room, F02 NW front, authored in SE-equivalent coordinates (u' = 38.96 - u) and mirrored."""
+    z0, zp, zc = 7.97, 10.57, 11.30
+    wins = [1.48, 4.56, 7.64, 10.72]
+    segs = [("v", 1.2, 1, 0.04, 13.08), ("u", 0.04, 1, 1.2, 8.58), ("u", 13.08, -1, 1.2, 8.58)]
+    panelling(pan, segs, z0, zp)
+    edges = [0.04] + [x for b in wins for x in (b - 0.71, b + 0.71)] + [13.08]
+    for i in range(0, len(edges), 2):
+        panelling(pan, [("v", 8.58, -1, edges[i], edges[i + 1])], z0, zp)
+    for b in wins:
+        panelling(pan, [("v", 8.58, -1, b - 0.71, b + 0.71)], z0, 8.40, ledge=False)
+        box(rad, b - 0.6, b + 0.6, 8.30, 8.42, 8.05, 8.40, "radiator", "")
+    for a in (3.02, 6.10, 9.18):
+        box(t, a - 0.22, a + 0.22, 8.46, 8.58, z0, zp, "panel", "V")
+        box(t, a - 0.27, a + 0.27, 8.42, 8.58, zp - 0.25, zp, "wood_dark", "V")
+    for k, a in enumerate((1.4, 2.9, 4.4, 7.8, 9.3, 10.8)):
+        box(t, a - 0.32, a + 0.32, 1.23, 1.26, 10.72, 11.12, "brass", "")
+        box(t, a - 0.27, a + 0.27, 1.26, 1.27, 10.77, 11.07, "photo", "")
+    box(t, 0.07, 0.10, 4.09, 5.69, 8.70, 10.35, "brass", "")
+    box(t, 0.10, 0.11, 4.19, 5.59, 8.80, 10.25, "canvas", "")
+    for a in (3.6, 8.6):
+        box(t, a - 0.01, a + 0.01, 4.88, 4.90, 10.45, zc, "brass", "z")
+        lathe(t, a, 4.89, [(0.05, 10.30), (0.30, 10.34), (0.36, 10.45), (0.08, 10.48)], 16, "lamp", True, False,
+              True)
+
+
+def presidents(t, pan, rad):
+    z0, zp = 7.97, 10.40
+    segs = [("v", 1.2, 1, 15.6, 23.4), ("u", 15.6, 1, 1.2, 10.7), ("u", 23.4, -1, 1.2, 10.7)]
+    panelling(pan, segs, z0, zp)
+    wins = [16.88, 19.48, 22.08]
+    edges = [15.6] + [x for b in wins for x in (b - 0.71, b + 0.71)] + [23.4]
+    for i in range(0, len(edges), 2):
+        panelling(pan, [("v", 10.7, -1, edges[i], edges[i + 1])], z0, zp)
+    for b in wins:
+        box(rad, b - 0.6, b + 0.6, 10.42, 10.54, 8.05, 8.40, "radiator", "")
+    for (u0, u1) in ((15.65, 15.95), (23.05, 23.35)):
+        for (v0, v1) in ((2.4, 4.4), (7.6, 9.6)):
+            box(t, u0, u1, v0, v1, z0, z0 + 2.3, "wood_dark", "")
+            for k in range(5):
+                zz = z0 + 0.15 + k * 0.44
+                uu0, uu1 = (u1, u1 + 0.005) if u0 < 19 else (u0 - 0.005, u0)
+                box(t, uu0, uu1, v0 + 0.06, v1 - 0.06, zz, zz + 0.30, "paper", "")
+    lathe(t, 19.48, 5.95, [(0.05, 10.95), (0.45, 11.0), (0.52, 11.12), (0.10, 11.20)], 20, "brass", True, False,
+          True)
+    box(t, 19.47, 19.49, 5.94, 5.96, 11.20, 11.30, "brass", "z")
+
+
+# ---------------------------------------------------------------- furniture (linked duplicates)
+
+def furniture_meshes(M, coll, parent, build):
+    ws = MB("HOVD2_Workstation")
+    box(ws, -0.8, 0.8, -0.4, 0.4, 0.72, 0.75, "wood_mid")
+    box(ws, 0.35, 0.75, -0.38, 0.38, 0.0, 0.72, "wood_mid", "Z")
+    box(ws, -0.75, 0.35, 0.35, 0.38, 0.30, 0.72, "wood_mid", "Z")
+    box(ws, -0.25, 0.25, 0.18, 0.22, 0.75, 1.08, "steel")
+    box(ws, -0.25, 0.25, -0.95, -0.45, 0.42, 0.50, "fabric")
+    box(ws, -0.24, 0.24, -1.00, -0.94, 0.50, 0.95, "fabric")
+    box(ws, -0.03, 0.03, -0.73, -0.67, 0.08, 0.42, "steel", "zZ")
+    box(ws, -0.30, 0.30, -0.73, -0.67, 0.02, 0.08, "steel")
+    box(ws, -0.03, 0.03, -1.0, -0.40, 0.02, 0.08, "steel")
+    sto = MB("HOVD2_Storage")
+    box(sto, -0.45, 0.45, -0.18, 0.18, 0.0, 2.0, "wood_mid", "V")
+    for k in range(4):
+        zz = 0.08 + k * 0.48
+        box(sto, -0.43, 0.43, -0.16, 0.15, zz, zz + 0.02, "wood_mid", "z")
+        box(sto, -0.41, 0.41, -0.14, 0.12, zz + 0.02, zz + 0.32, "paper", "z")
+    box(sto, 0.55, 1.0, -0.3, 0.3, 0.0, 1.32, "steel")
+    for k in range(4):
+        zz = 0.12 + k * 0.30
+        box(sto, 0.60, 0.95, 0.30, 0.31, zz, zz + 0.24, "steel", "v")
+    return build(ws, M, coll, parent), build(sto, M, coll, parent)
+
+
+def place_furniture(ws_ob, sto_ob, coll, parent):
+    out = []
+
+    def dup(src, u, v, z, th_uv, name):
+        ob = bpy.data.objects.new(name, src.data)
+        coll.objects.link(ob)
+        ob.parent = parent
+        ob.location = W(u, v, z)
+        ob.rotation_euler = (0.0, 0.0, -th_uv)
+        out.append(ob)
+
+    n = 0
+    for nw in (False, True):
+        mu = (lambda u: MC - u) if nw else (lambda u: u)
+        for li, (top, th, ceil) in enumerate(LV):
+            for (a0, a1, vin) in FRONT + REAR:
+                if nw and li == 2 and vin > 0 and a0 > -0.1:
+                    continue
+                front = vin > 0
+                k = max(1, int((a1 - a0) / 3.4))
+                for i in range(k):
+                    u = a0 + (i + 0.5) * (a1 - a0) / k
+                    v = vin - 1.7 if front else vin + 1.7
+                    dup(ws_ob, mu(u), v, top, 0.0 if front else math.pi, "HOVD2_Workstation_%03d" % n)
+                    n += 1
+                vs = (1.2 + vin) / 2 if front else (-2.0 + vin) / 2
+                ua = a0 + 0.20
+                th_uv = -math.pi / 2 if not nw else math.pi / 2
+                dup(sto_ob, mu(ua), vs, top, th_uv, "HOVD2_Storage_%03d" % n)
+                n += 1
+    for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (14.4, -6.0, 0.02, math.pi),
+                         (24.6, -6.0, 0.02, math.pi), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
+                         (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi)):
+        dup(ws_ob, u, v, z, t, "HOVD2_Workstation_%03d" % n)
+        n += 1
+    return out
+
+
+def build_interior(M, coll, parent, build):
+    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad")
+    mb = {k: MB("HOVD2_Int_" + k.capitalize()) for k in names}
+    mb["slab"].name, mb["wall"].name = "HOVD2_Floor_Slabs", "HOVD2_Interior_Walls"
+    mb["door"].name, mb["stair"].name = "HOVD2_Interior_Doors", "HOVD2_Interior_Stairs"
+    mb["bal"].name, mb["light"].name = "HOVD2_Stair_Balustrades", "HOVD2_Ceiling_Light_Panels"
+    mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Coffers", "HOVD2_Wood_Panelling"
+    mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
+    mb["rad"].name = "HOVD2_Radiators"
+    for nw in (False, True):
+        g = (lambda k: Mirror(mb[k])) if nw else (lambda k: mb[k])
+        wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw)
+    trustees(Mirror(mb["tr"]), Mirror(mb["pan"]), Mirror(mb["rad"]))
+    central(mb["slab"], mb["wall"], mb["door"], mb["stair"], mb["bal"], mb["light"], mb["cof"], mb["pan"])
+    presidents(mb["po"], mb["pan"], mb["rad"])
+    # F03 ceiling slab over the whole plan
+    for (u0, u1, v0, v1) in ((-15.26, 13.08, -9.73, 8.88), (-15.26, -3.38, -10.60, 9.74), (13.08, 25.88, -10.17, 11.0)):
+        for m in ((mb["slab"], Mirror(mb["slab"])) if u0 < 0 else (mb["slab"],)):
+            slab(m, u0, u1, v0, v1, 13.95, 0.20, "plaster", "ceil_plaster")
+    objs = [build(mb[k], M, coll, parent, merge=k in ("slab", "wall", "door", "cof", "pan")) for k in names]
+    ws, sto = furniture_meshes(M, coll, parent, build)
+    objs += [ws, sto] + place_furniture(ws, sto, coll, parent)
+    return [o for o in objs if o]
