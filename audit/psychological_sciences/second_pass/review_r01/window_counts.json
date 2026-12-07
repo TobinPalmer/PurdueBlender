@@ -1,0 +1,26 @@
+{
+ "building_id": "psychological_sciences",
+ "revision": "r01",
+ "method": "Model counts: glazing islands ray-classified per facade/floor (window_counts_model_raw.json, from renders/glazing_islands.json) cross-checked visually on o_north/o_south/o_east/o_west and close-ups. Reference counts: visual counts on the source images listed. 'unverified' = no registered reference for that face.",
+ "rows": [
+  {"facade": "N main", "floor": "F1", "reference": "w004 (east part, foliage), k7_005 cartoon (schematic)", "reference_count": "w004: one slightly wider first opening after the NE pier + 9-10 slots visible before foliage; cartoon ~13 openings", "model_count": "12 slots (0.6 x 2.3 m, sill 1.25) + main storefront at x -8 (4 panels + transom) + 1 slot in the NE brick mass", "status": "partially verified: east-part rhythm and first wider opening match; full count not visible in any photo"},
+  {"facade": "N main", "floor": "F2/F3", "reference": "w001/w022 + k7_006 (west end), w004 (east end, oblique), k7_005", "reference_count": "west end reads [wide][narrow][wide][narrow][wide-at-corner]; cartoon ~13 openings per row (schematic)", "model_count": "1 continuous 41.08 m island per row = 29 panes (15 wide ~1.85 m + 14 narrow ~0.5 m, 2.79 m bay), sills 6.1 / 9.6 m, height 1.55 m", "status": "rhythm verified at the west end; total count unverifiable; reveal depth / fin profile does not match (see findings)"},
+  {"facade": "N NE brick mass", "floor": "F1-F3", "reference": "w004 (pier with recessed bands), k7_005", "reference_count": "cartoon: 2 small windows + door", "model_count": "F1 1 slot + F2 and F3 one 0.9 x 1.5 m window each", "status": "verified at cartoon level only"},
+  {"facade": "N main", "floor": "lanterns", "reference": "w004, k7_005", "reference_count": "2", "model_count": "2", "status": "count verified; mounting height slightly low"},
+  {"facade": "E main", "floor": "F1", "reference": "none", "reference_count": null, "model_count": "8 islands (slots + 1.5 m NE door)", "status": "unverified"},
+  {"facade": "E main", "floor": "F2/F3", "reference": "none", "reference_count": null, "model_count": "1 ribbon 18.68 m per row (13 panes: 7 wide + 6 narrow)", "status": "unverified"},
+  {"facade": "E NE strip", "floor": "F1", "reference": "none", "reference_count": null, "model_count": "2 slots", "status": "unverified"},
+  {"facade": "E stem", "floor": "F1", "reference": "none (V1 door lettering photo is not face-registered)", "reference_count": null, "model_count": "4 slots + vestibule storefront 3.0 m", "status": "unverified"},
+  {"facade": "E stem", "floor": "F2/F3", "reference": "none", "reference_count": null, "model_count": "3 groups per row (1.88 / 4.68 / 7.48 m)", "status": "unverified"},
+  {"facade": "S main (courtyard)", "floor": "F1", "reference": "none", "reference_count": null, "model_count": "13 slots", "status": "unverified"},
+  {"facade": "S main (courtyard)", "floor": "F2/F3", "reference": "none", "reference_count": null, "model_count": "1 ribbon 38.28 m per row (x -3.4..34.85)", "status": "unverified"},
+  {"facade": "West wing N", "floor": "F1", "reference": "none", "reference_count": null, "model_count": "8 slots (7 + 1 SW bump)", "status": "unverified"},
+  {"facade": "West wing S", "floor": "F1", "reference": "s7_001 (1995, WSW, thumbnail resolution)", "reference_count": "light fascia visible; openings not resolvable", "model_count": "7 slots (6 + 1 SW bump)", "status": "unverified (resolution)"},
+  {"facade": "West wing W / SW bump W", "floor": "F1", "reference": "s7_001", "reference_count": "not resolvable", "model_count": "7 + 2 slots", "status": "unverified (resolution)"},
+  {"facade": "W stem", "floor": "F1", "reference": "none", "reference_count": null, "model_count": "3 slots + vestibule storefront", "status": "unverified"},
+  {"facade": "Main block W face above wing", "floor": "F2-F4", "reference": "s7_001", "reference_count": "windowless brick", "model_count": "windowless brick", "status": "consistent (low resolution)"},
+  {"facade": "Stem S face", "floor": "F1-F3", "reference": "none", "reference_count": null, "model_count": "large windowless precast panel", "status": "unverified"},
+  {"facade": "Interior (not exterior)", "floor": "S0-S2", "reference": "n/a", "reference_count": null, "model_count": "1 one-way observation glazing (S0) + 4 observation windows (S1-S2); 2 exterior-glass islands (PSYC_Base_F1_Glass, PSYC_WestWing_Glass) fell >1.5 m inside the ring in the automated classifier (likely re-entrant faces; no visible defect in the orthos)", "status": "not scored"}
+ ],
+ "summary": "Only the north face (east-part F1 slots, west-end upper-row rhythm, NE brick mass, lanterns) can be compared with photographs. E, S, stem and west-wing faces (about 57% of facade area, plus 19% seen only at thumbnail resolution) have no usable reference, so their counts are estimates and are not verified."
+}

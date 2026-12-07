@@ -1,0 +1,332 @@
+{
+ "cells_core_compared": 1860,
+ "mean_diff_model_minus_lidar_m": -0.189,
+ "mean_abs_diff_m": 0.619,
+ "median_abs_diff_m": 0.35999999999999943,
+ "p90_abs_diff_m": 0.9600000000000009,
+ "share_within_1m": 0.913,
+ "share_within_1_5m": 0.926,
+ "cells_model_low_gt_1_5m": 122,
+ "cells_model_high_gt_1_5m": 16,
+ "core_cells_no_model_hit": 0,
+ "core_cells_lidar_veg_or_none": 3,
+ "outside_ring_model_cells_gt_1m": 0,
+ "mismatch_zones_gt_1_5m": [
+  {
+   "cells": 44,
+   "sign": "model_lower",
+   "x": [
+    -8.0,
+    22.0
+   ],
+   "y": [
+    -2.0,
+    6.0
+   ],
+   "lidar_median": 18,
+   "model_median": 12.64,
+   "model_objects": [
+    "PSYC_Base_Deck",
+    "PSYC_F4_Coping",
+    "PSYC_F4_Deck"
+   ]
+  },
+  {
+   "cells": 25,
+   "sign": "model_lower",
+   "x": [
+    23.0,
+    29.0
+   ],
+   "y": [
+    0.0,
+    20.0
+   ],
+   "lidar_median": 18,
+   "model_median": 12.64,
+   "model_objects": [
+    "PSYC_Base_Deck",
+    "PSYC_NE_Coping"
+   ]
+  },
+  {
+   "cells": 13,
+   "sign": "model_lower",
+   "x": [
+    6.0,
+    13.0
+   ],
+   "y": [
+    20.0,
+    23.0
+   ],
+   "lidar_median": 17,
+   "model_median": 12.64,
+   "model_objects": [
+    "PSYC_Base_Deck",
+    "PSYC_Roof_NorthDuct"
+   ]
+  },
+  {
+   "cells": 9,
+   "sign": "model_lower",
+   "x": [
+    -14.0,
+    -12.0
+   ],
+   "y": [
+    12.0,
+    20.0
+   ],
+   "lidar_median": 17,
+   "model_median": 13.28,
+   "model_objects": [
+    "PSYC_Base_Coping",
+    "PSYC_WestWing_Coping"
+   ]
+  },
+  {
+   "cells": 8,
+   "sign": "model_higher",
+   "x": [
+    -9.0,
+    -8.0
+   ],
+   "y": [
+    0.0,
+    8.0
+   ],
+   "lidar_median": 17,
+   "model_median": 20.31,
+   "model_objects": [
+    "PSYC_Penthouse_Coping"
+   ]
+  },
+  {
+   "cells": 7,
+   "sign": "model_lower",
+   "x": [
+    -12.0,
+    -5.0
+   ],
+   "y": [
+    -8.0,
+    -7.0
+   ],
+   "lidar_median": 18,
+   "model_median": 12.64,
+   "model_objects": [
+    "PSYC_Roof_StemExhaustUnit",
+    "PSYC_Stem_Deck"
+   ]
+  },
+  {
+   "cells": 6,
+   "sign": "model_lower",
+   "x": [
+    -14.0,
+    -12.0
+   ],
+   "y": [
+    -5.0,
+    -2.0
+   ],
+   "lidar_median": 18,
+   "model_median": 13.28,
+   "model_objects": [
+    "PSYC_Base_Coping",
+    "PSYC_Stem_Coping",
+    "PSYC_WestWing_Coping"
+   ]
+  },
+  {
+   "cells": 5,
+   "sign": "model_lower",
+   "x": [
+    -4.0,
+    -2.0
+   ],
+   "y": [
+    -21.0,
+    -17.0
+   ],
+   "lidar_median": 13,
+   "model_median": 3.34,
+   "model_objects": [
+    "PSYC_Stem_Upper_Stone",
+    "PSYC_VestE_Deck"
+   ]
+  },
+  {
+   "cells": 4,
+   "sign": "model_higher",
+   "x": [
+    -10.0,
+    -7.0
+   ],
+   "y": [
+    -10.0,
+    -8.0
+   ],
+   "lidar_median": 13,
+   "model_median": 16.2,
+   "model_objects": [
+    "PSYC_Roof_StemExhaustUnit"
+   ]
+  },
+  {
+   "cells": 4,
+   "sign": "model_lower",
+   "x": [
+    -14.0,
+    -12.0
+   ],
+   "y": [
+    8.0,
+    11.0
+   ],
+   "lidar_median": 18,
+   "model_median": 13.28,
+   "model_objects": [
+    "PSYC_Base_Coping",
+    "PSYC_WestWing_Coping"
+   ]
+  },
+  {
+   "cells": 3,
+   "sign": "model_higher",
+   "x": [
+    -3.0,
+    0.0
+   ],
+   "y": [
+    19.0,
+    20.0
+   ],
+   "lidar_median": 16,
+   "model_median": 17.58,
+   "model_objects": [
+    "PSYC_F4_Coping"
+   ]
+  },
+  {
+   "cells": 2,
+   "sign": "model_lower",
+   "x": [
+    -14.0,
+    -13.0
+   ],
+   "y": [
+    5.0,
+    7.0
+   ],
+   "lidar_median": 7,
+   "model_median": 4.95,
+   "model_objects": [
+    "PSYC_WestWing_Coping"
+   ]
+  },
+  {
+   "cells": 2,
+   "sign": "model_lower",
+   "x": [
+    7.0,
+    8.0
+   ],
+   "y": [
+    7.0,
+    9.0
+   ],
+   "lidar_median": 19,
+   "model_median": 17.04,
+   "model_objects": [
+    "PSYC_F4_Deck"
+   ]
+  },
+  {
+   "cells": 2,
+   "sign": "model_lower",
+   "x": [
+    -18.0,
+    -16.0
+   ],
+   "y": [
+    18.0,
+    19.0
+   ],
+   "lidar_median": 9,
+   "model_median": 4.44,
+   "model_objects": [
+    "PSYC_WestWing_Deck"
+   ]
+  },
+  {
+   "cells": 1,
+   "sign": "model_higher",
+   "x": [
+    -13.0,
+    -12.0
+   ],
+   "y": [
+    -21.0,
+    -20.0
+   ],
+   "lidar_median": 3,
+   "model_median": 13.28,
+   "model_objects": [
+    "PSYC_Stem_Coping"
+   ]
+  },
+  {
+   "cells": 1,
+   "sign": "model_lower",
+   "x": [
+    -14.0,
+    -13.0
+   ],
+   "y": [
+    11.0,
+    12.0
+   ],
+   "lidar_median": 11,
+   "model_median": 4.95,
+   "model_objects": [
+    "PSYC_WestWing_Coping"
+   ]
+  },
+  {
+   "cells": 1,
+   "sign": "model_lower",
+   "x": [
+    -16.0,
+    -15.0
+   ],
+   "y": [
+    19.0,
+    20.0
+   ],
+   "lidar_median": 11,
+   "model_median": 4.44,
+   "model_objects": [
+    "PSYC_WestWing_Deck"
+   ]
+  },
+  {
+   "cells": 1,
+   "sign": "model_lower",
+   "x": [
+    12.0,
+    13.0
+   ],
+   "y": [
+    20.0,
+    21.0
+   ],
+   "lidar_median": 16,
+   "model_median": 12.64,
+   "model_objects": [
+    "PSYC_Base_Deck"
+   ]
+  }
+ ]
+}
