@@ -695,18 +695,22 @@ cornice('W', -43.4, -48.36, -28.0)
 # ----------------------------------------------------------------------------
 # 9. North side (dossier 4.4; estimate except heights: no frontal photograph)
 # ----------------------------------------------------------------------------
-f = 37.24  # Loeb north wall
-ops = [door('N', f, xc - 0.9, xc + 0.9, 2.4) for xc in (-70.0, -45.0)]
+f = 37.24  # Loeb north wall: exit doors at the +1.1 floor (NW stair tower, house side aisle) with stoops
+ops = [door('N', f, xc - 0.9, xc + 0.9, 3.5, z0=1.1) for xc in (-70.0, -42.5)]
 ops += [win('N', f, xc, 0.9, 10.6, 11.5, sur=0.18, proud=0.05, sill=0.08, inset=0.15) for xc in (-62.0, -56.0, -50.0)]
 wall('N', f, -74.15, -38.82, 0.0, Z_EAVE, ops)
 band('N', f, -74.15, -38.82, 0.0, 0.7, proud=0.08)
 band('N', f, -74.15, -38.82, 7.8, 8.2, proud=0.08)
 cornice('N', f, -74.15, -38.82)
-for xc in (-70.0, -45.0):
-    box('Steps', 'Concrete', xc - 1.4, xc + 1.4, 37.24, 38.6, 0.0, 0.15)
+for xc in (-70.0, -42.5):
+    box('Steps', 'Concrete', xc - 1.4, xc + 1.4, 37.24, 38.6, 0.0, 1.1)
+    steps('N', 38.6, xc - 1.4, xc + 1.4, 1.1, 6, group='Steps', mat='Concrete')
+    for uu in (xc - 1.25, xc + 1.25):
+        rail('N', 38.6, uu, 0.0, -1.8, 0.0, 1.1)
 
 FT = 23.5  # stage house (fly tower), LiDAR 23.1 deck / 23.5-23.8 edges
-ops = [door('N', 42.06, -33.6, -29.6, 6.0)]
+ops = [door('N', 42.06, -33.6, -29.6, 7.1, z0=1.1)]  # scenery door at stage level, dock platform
+box('Steps', 'Concrete', -34.6, -28.6, 42.06, 44.2, 0.0, 1.1)
 ops += [win('N', 42.06, xc, 1.0, 1.6, 3.2, sur=0, inset=0.15) for xc in (-36.6, -26.6)]
 wall('N', 42.06, -38.83, -24.46, 0.0, FT, ops)
 wall('E', -24.46, 7.5, 42.06, 0.0, FT)
@@ -720,7 +724,8 @@ band('W', -38.82, 37.33, 42.06, 0.0, 0.7, proud=0.08)
 band('E', -24.46, 37.2, 42.06, 0.0, 0.7, proud=0.08)
 
 f = 37.2  # scene shop north wall: large scenery door
-ops = [door('N', f, -21.3, -17.3, 5.0)]
+ops = [door('N', f, -21.3, -17.3, 5.6, z0=1.1)]
+box('Steps', 'Concrete', -22.3, -16.3, 37.2, 39.4, 0.0, 1.1)
 wall('N', f, -24.46, -14.1, 0.0, Z_LOW, ops)
 band('N', f, -24.46, -14.1, 0.0, 0.6, proud=0.08)
 coping('N', f, -24.46, -14.1, Z_LOW)
@@ -813,8 +818,8 @@ wall('W', 36.8, 30.34, 31.76, 0.0, Z_EAVE)
 wall('W', 36.8, 9.5, 30.34, 11.0, Z_EAVE)
 cornice('W', 36.8, 9.5, 31.76, proj=0.45)
 # wing south faces above the central part's north hip
-wall('S', 9.5, 12.5, 26.9, 0.0, Z_EAVE)
-wall('S', 9.5, 36.8, 51.0, 0.0, Z_EAVE)
+wall('S', 9.5, 12.5, 26.9, 0.0, Z_EAVE, [(19.0, 20.6, 1.1, 3.4), (19.0, 20.6, 5.2, 7.5)])  # interior doors
+wall('S', 9.5, 36.8, 51.0, 0.0, Z_EAVE, [(42.0, 43.6, 1.1, 3.4), (42.0, 43.6, 5.2, 7.5)])
 cornice('S', 9.5, 12.5, 26.9, proj=0.3)
 cornice('S', 9.5, 36.8, 51.0, proj=0.3)
 wall('N', -19.1, 12.3, 41.5, 11.0, Z_EAVE)  # strip between the south-range eave and the S1a eave
@@ -921,3 +926,270 @@ for vx, vy in ((-30.0, -36.0), (-15.0, -36.0), (0.0, -36.0), (15.0, -36.0), (30.
         cyl('Roof', 'Rail', vx, vy, r, r, z0, z1, seg=16)
 box('Roof', 'ServiceDoor', -48.0, -44.0, -15.0, -12.0, Z_DECK, 17.6)
 box('Roof', 'ServiceDoor', 20.0, 24.0, -33.0, -30.5, Z_DECK, 17.4)
+
+
+
+# ============================================================================
+# PART 3. Interior (research/second_pass/buildings/stewart_center/interior_layout.md; estimates labelled there)
+# Levels: first +1.1, second +5.2, third +9.0, attic +12.6 (main block and south wing); NE block +1.1 and +5.2.
+# Every slab edge sits behind an opaque band of the facade (spandrel 4.1-6.0, brick 8.45-9.3, brick 11.85-12.6).
+# ============================================================================
+Z1, Z2, Z3, ZA = 1.1, 5.2, 9.0, 12.6
+mat_plain('InlayRed', (0.42, 0.07, 0.06), rough=0.3)
+mat_plain('InlayGreen', (0.08, 0.26, 0.17), rough=0.3)
+mat_brick('StoneHerring', (0.60, 0.56, 0.50), (0.34, 0.32, 0.29), bw=0.60, rh=0.30, ms=0.006, var=0.10, rough=0.35,
+          along='floor', bump=False)
+mat_noise('CarpetGrey', (0.30, 0.30, 0.32), (0.22, 0.22, 0.25), scale=40.0, rough=0.95)
+mat_plain('Whiteboard', (0.90, 0.90, 0.88), rough=0.25)
+mat_plain('TableTop', (0.50, 0.36, 0.22), rough=0.45)
+mat_plain('Sofa', (0.18, 0.22, 0.30), rough=0.9)
+
+
+def floor1(rects, fmat, top=Z1, group='Floor1'):
+    """First floor on fill (solid in section) with a finish layer; fmat None leaves 3 cm for a kept old floor."""
+    for x0, x1, y0, y1 in rects:
+        box(group, 'Concrete', x0, x1, y0, y1, 0.0, top - 0.03)
+        if fmat:
+            box(group, fmat, x0, x1, y0, y1, top - 0.03, top)
+
+
+def slab(rects, ztop, fmat='CarpetGrey', cmat='Acoustic', group='Slabs', drop=0.0):
+    """Concrete slab (ztop-0.30..ztop-0.03), floor finish on top, ceiling layer under it (lowered by drop)."""
+    for x0, x1, y0, y1 in rects:
+        box(group, 'Concrete', x0, x1, y0, y1, ztop - 0.30, ztop - 0.03)
+        if fmat:
+            box(group, fmat, x0, x1, y0, y1, ztop - 0.03, ztop)
+        if cmat:
+            box(group, cmat, x0, x1, y0, y1, ztop - 0.33 - drop, ztop - 0.30 - drop)
+
+
+def ptn(ax, f, u0, u1, z0, z1, ops=(), t=0.15, mat='Partition', group='Partitions'):
+    """Interior partition centred on y = f (ax 'X': runs along X) or x = f (ax 'Y': runs along Y), with holes."""
+    wall('S' if ax == 'X' else 'W', f - t / 2, u0, u1, z0, z1, ops, t=t, group=group, mat=mat)
+
+
+def iwall(x0, x1, y0, y1, z0, z1, mat='PlasterWhite', slot=False, group='IntWalls'):
+    """Interior wall box; slot=True puts a brick course at 9.1-9.5 where the wall shows above a 9.1 m flat roof
+    under a 9.5 m upper wall (closes the slot between roof deck and upper wall)."""
+    if slot:
+        box(group, mat, x0, x1, y0, y1, z0, 9.1)
+        box(group, 'Brick', x0, x1, y0, y1, 9.1, min(z1, 9.5))
+        if z1 > 9.5:
+            box(group, mat, x0, x1, y0, y1, 9.5, z1)
+    else:
+        box(group, mat, x0, x1, y0, y1, z0, z1)
+
+
+def lining(ax, f, side, u0, u1, z0, z1, mat, t=0.02, group='Linings'):
+    """Finish panel on a wall face at y = f (ax 'X') or x = f (ax 'Y'), on its + side (side 1) or - side (-1)."""
+    a, b = (f, f + t) if side > 0 else (f - t, f)
+    if ax == 'X':
+        box(group, mat, u0, u1, a, b, z0, z1)
+    else:
+        box(group, mat, a, b, u0, u1, z0, z1)
+
+
+def obox(group, mat, cx, cy, z0, z1, hd, hw, ang):
+    """Box rotated about Z: half-depth hd along direction ang (radians), half-width hw across it."""
+    c, s = math.cos(ang), math.sin(ang)
+    prism(group, mat, [(cx + du * c - dv * s, cy + du * s + dv * c)
+                       for du, dv in ((-hd, -hw), (hd, -hw), (hd, hw), (-hd, hw))], z0, z1)
+
+
+def _area(p):
+    return 0.5 * abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p))))
+
+
+def clip_rect(poly, rect):
+    """Sutherland-Hodgman clip of a convex polygon to the rectangle (x0, x1, y0, y1)."""
+    x0, x1, y0, y1 = rect
+
+    def cut(pts, inside, inter):
+        out = []
+        for i in range(len(pts)):
+            a, b = pts[i], pts[(i + 1) % len(pts)]
+            if inside(a):
+                out.append(a)
+                if not inside(b):
+                    out.append(inter(a, b))
+            elif inside(b):
+                out.append(inter(a, b))
+        return out
+
+    def ix(xv):
+        return lambda a, b: (xv, a[1] + (b[1] - a[1]) * (xv - a[0]) / (b[0] - a[0]))
+
+    def iy(yv):
+        return lambda a, b: (a[0] + (b[0] - a[0]) * (yv - a[1]) / (b[1] - a[1]), yv)
+
+    pts = list(poly)
+    for inside, inter in ((lambda p: p[0] >= x0, ix(x0)), (lambda p: p[0] <= x1, ix(x1)),
+                          (lambda p: p[1] >= y0, iy(y0)), (lambda p: p[1] <= y1, iy(y1))):
+        if len(pts) < 3:
+            return []
+        pts = cut(pts, inside, inter)
+    return pts if len(pts) >= 3 else []
+
+
+def band_slices(group, mat, cx, cy, r0, r1, a_c, a_half, z0, z1, rects, nseg=48):
+    """Annular sector (radii r0..r1, angles a_c +- a_half in radians) as convex slices clipped to each rect."""
+    for i in range(nseg):
+        a0 = a_c - a_half + 2 * a_half * i / nseg
+        a1 = a_c - a_half + 2 * a_half * (i + 1) / nseg
+        quad = [(cx + r0 * math.cos(a0), cy + r0 * math.sin(a0)), (cx + r1 * math.cos(a0), cy + r1 * math.sin(a0)),
+                (cx + r1 * math.cos(a1), cy + r1 * math.sin(a1)), (cx + r0 * math.cos(a1), cy + r0 * math.sin(a1))]
+        for rect in rects:
+            poly = clip_rect(quad, rect)
+            if poly and _area(poly) > 1e-4:
+                prism(group, mat, poly, z0, z1)
+
+
+def stair(group, mat, x0, x1, y0, y1, z0, z1, axis, n, solid=True):
+    """Stair rising along axis '+x', '-x', '+y' or '-y' from z0 to z1 in n risers; solid=False: 0.25 m treads."""
+    for i in range(n):
+        a, b = i / n, (i + 1) / n
+        zt = z0 + (z1 - z0) * (i + 1) / n
+        zb = z0 if solid else max(z0, zt - 0.25)
+        if axis == '+x':
+            box(group, mat, x0 + (x1 - x0) * a, x0 + (x1 - x0) * b, y0, y1, zb, zt)
+        elif axis == '-x':
+            box(group, mat, x1 - (x1 - x0) * b, x1 - (x1 - x0) * a, y0, y1, zb, zt)
+        elif axis == '+y':
+            box(group, mat, x0, x1, y0 + (y1 - y0) * a, y0 + (y1 - y0) * b, zb, zt)
+        else:
+            box(group, mat, x0, x1, y1 - (y1 - y0) * b, y1 - (y1 - y0) * a, zb, zt)
+
+
+def troffers(x0, x1, y0, y1, z, sx=3.2, sy=2.4, w=0.6, l=1.2, group='Lights', mat='LightPanel'):
+    """Light panels 2 cm proud of a ceiling underside at z, on a regular grid inside the rectangle."""
+    nx = max(1, int((x1 - x0) / sx)); ny = max(1, int((y1 - y0) / sy))
+    for i in range(nx):
+        cx = x0 + (x1 - x0) * (i + 0.5) / nx
+        for j in range(ny):
+            cy = y0 + (y1 - y0) * (j + 0.5) / ny
+            box(group, mat, cx - l / 2, cx + l / 2, cy - w / 2, cy + w / 2, z - 0.02, z)
+
+
+def table_set(cx, cy, z, along='x', n=2, l=1.8, w=0.9, group='Furniture'):
+    """Table (top + legs block) with n chairs on each long side; along = direction of the long side."""
+    hx, hy = (l / 2, w / 2) if along == 'x' else (w / 2, l / 2)
+    box(group, 'TableTop', cx - hx, cx + hx, cy - hy, cy + hy, z + 0.70, z + 0.74)
+    box(group, 'SteelBlack', cx - hx + 0.1, cx + hx - 0.1, cy - hy + 0.1, cy + hy - 0.1, z, z + 0.70)
+    for k in range(n):
+        t = (k + 0.5) / n
+        for sgn in (-1, 1):
+            if along == 'x':
+                px, py = cx - hx + 2 * hx * t, cy + sgn * (hy + 0.35)
+            else:
+                px, py = cx + sgn * (hx + 0.35), cy - hy + 2 * hy * t
+            box(group, 'Upholstery', px - 0.22, px + 0.22, py - 0.22, py + 0.22, z, z + 0.46)
+
+
+# ----------------------------------------------------------------------------
+# 13. Interior structural walls, slot fillers and first-floor partitions
+# ----------------------------------------------------------------------------
+# W1 Loeb south wall (Loeb lobby/house | West Foyer/HSSE); brick course 9.1-9.5 above the foyer roof
+wall('S', 6.79, -73.1, -57.5, 0.0, 9.1, [(-68.5, -66.9, 1.1, 3.4)], group='IntWalls', mat='PlasterWhite')
+box('IntWalls', 'Brick', -73.1, -57.5, 6.79, 7.24, 9.1, 9.5)
+box('IntWalls', 'PlasterWhite', -57.5, -38.82, 6.79, 7.24, 0.0, 12.6)
+# W2 / W3: main block | stage house and scene shop
+box('IntWalls', 'PlasterWhite', -38.82, -24.46, 6.79, 7.5, 0.0, 12.6)
+iwall(-24.46, -14.1, 6.79, 7.5, 0.0, 9.5, slot=True)
+# W4: main-block north part | scene shop (under the upper wall at x -14.1)
+iwall(-14.1, -13.65, 7.5, 15.3, 0.0, 9.5, slot=True)
+# W5: West Foyer | HSSE (mural wall), plus the projection-booth wall above the corridor mouth
+wall('W', -57.5, -28.0, 6.79, 0.0, 9.1, [(2.0, 4.0, 1.1, 3.4)], group='IntWalls', mat='PlasterWhite')
+box('IntWalls', 'Brick', -57.5, -57.05, -28.0, 6.79, 9.1, 9.5)
+iwall(-57.5, -57.05, -32.7, -28.0, 4.3, 8.8)
+# W6: corridor north wall; W6a under the upper wall at y -28.0 (slot), W6b first floor only
+wall('S', -28.0, -57.05, -42.95, 0.0, 9.1, [(-52.0, -50.4, 1.1, 3.4)], group='IntWalls', mat='PlasterWhite')
+box('IntWalls', 'Brick', -57.05, -42.95, -28.0, -27.55, 9.1, 9.5)
+OPS_W6 = [(-38.4, -34.8, 1.1, 3.6), (-24.0, -22.0, 1.1, 3.4), (-6.0, -4.0, 1.1, 3.4), (7.0, 8.6, 1.1, 3.4),
+          (16.0, 20.0, 1.1, 3.6), (34.0, 38.0, 1.1, 3.6), (50.0, 54.0, 1.1, 3.6)]
+wall('S', -28.0, -42.95, 59.95, 1.1, 4.9, OPS_W6, group='IntWalls', mat='PlasterWhite')
+# W7: Fowler | SW lobby (open below 4.9 where the corridor passes)
+iwall(-43.4, -42.95, -48.36, -32.7, 0.0, 9.5, slot=True)
+iwall(-43.4, -42.95, -32.7, -28.0, 4.9, 9.5, slot=True)
+# W8: Fowler Hall north wall (stage door, rear house doors, projection ports), under the 9.1 roofs
+wall('S', -33.15, -70.15, -43.4, 0.0, 8.8, [(-68.5, -67.0, 1.1, 3.4), (-47.4, -44.4, 1.1, 3.4),
+                                             (-53.0, -51.8, 6.2, 7.0), (-49.6, -48.4, 6.2, 7.0)],
+     group='IntWalls', mat='PlasterWhite')
+# corridor south wall (south rooms side), first floor only
+OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-20.0, -14.0, 1.1, 3.6), (0.0, 4.0, 1.1, 3.6), (16.0, 20.0, 1.1, 3.6),
+         (30.0, 35.6, 1.1, 3.6), (41.0, 45.0, 1.1, 3.6)]
+wall('S', -33.15, -42.95, 59.95, 1.1, 4.9, OPS_S, group='IntWalls', mat='PlasterWhite')
+# south range | NE block (under the strip wall at y -19.1): theatre rear doors, office doors
+wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1.1, 3.4), (40.0, 41.6, 5.2, 7.4)],
+     group='IntWalls', mat='PlasterWhite')
+# slot fillers between blocks (exterior brick)
+box('Walls', 'Brick', 12.3, 12.5, 9.5, 15.3, 0.0, Z_EAVE)
+box('Walls', 'Brick', 12.3, 12.5, 15.3, 20.5, 0.0, 5.0)
+wall('N', 15.3, -14.1, 12.3, 4.4, 5.0)
+box('Walls', 'Brick', -70.6, -70.15, -12.42, -11.97, 0.0, Z_LOW)
+# first-floor partitions
+ptn('Y', -28.725, -46.6, -33.15, 1.1, 4.9, [(-44.0, -36.0, 1.1, 4.2)], t=0.45, mat='PlasterWhite')  # SW lobby | Admissions
+ptn('Y', 11.1, -46.15, -33.15, 1.1, 4.9, [(-36.5, -34.5, 1.1, 3.4)])                                 # Admissions | Team Store
+ptn('Y', 25.325, -46.6, -33.15, 1.1, 4.9, [(-38.0, -36.0, 1.1, 3.4)], t=0.45, mat='PlasterWhite')    # Team Store | S lobby
+ptn('Y', 40.225, -46.3, -33.15, 1.1, 4.9)                                                            # S lobby | Welcome
+ptn('Y', 4.0, -27.55, 6.79, 1.1, 4.9, [(-12.0, -10.4, 1.1, 3.4)])                                    # HSSE | offices
+ptn('Y', 11.825, -27.55, -19.55, 1.1, 4.9, [(-25.0, -23.4, 1.1, 3.4)])                               # offices | pre-event
+ptn('Y', 30.0, -27.55, -19.55, 1.1, 4.9, [(-26.5, -22.5, 1.1, 3.6)])                                 # pre-event | lounge
+ptn('X', 6.865, -13.65, 11.9, 1.1, 4.9, [(-2.0, 0.0, 1.1, 3.4), (8.0, 9.6, 1.1, 3.4)])               # HSSE | north part
+
+# ----------------------------------------------------------------------------
+# 14. First floor (+1.1) on fill; second (+5.2), third (+9.0) and attic (+12.6) slabs
+# ----------------------------------------------------------------------------
+floor1([(-68.9, -66.45, 7.24, 10.5), (-73.7, -66.45, 10.5, 16.55), (-71.95, -66.45, 16.55, 17.0),
+        (-71.6, -66.45, 17.0, 27.0), (-71.95, -66.45, 27.0, 27.45), (-73.7, -66.45, 27.45, 33.5),
+        (-68.9, -66.45, 33.5, 36.79)], 'Terrazzo', group='LoebLobby')
+floor1([(-73.7, -68.9, 7.24, 10.5), (-73.7, -68.9, 33.5, 36.79)], 'Concrete', group='Towers')
+floor1([(-24.46, -14.55, 7.5, 36.75), (-14.55, -14.1, 7.5, 15.3)], 'Concrete', group='Shop')
+floor1([(-72.65, -57.5, -11.97, -7.74), (-71.6, -57.5, -7.74, 2.7), (-72.65, -57.5, 2.7, 6.79),
+        (-70.15, -57.5, -32.7, -11.97)], 'Terrazzo', group='Foyer')
+floor1([(-57.5, 59.95, -32.7, -28.0)], None, group='Corridor')           # old concourse floor goes on top
+floor1([(-57.05, 4.0, -27.55, 6.79)], None, group='HSSE')                # old HSSE parquet goes on top
+floor1([(4.0, 11.9, -27.55, 6.79)], 'Vinyl', group='Offices')
+floor1([(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 14.85), (-13.65, 12.3, 14.85, 20.05)], 'Vinyl',
+       group='NorthPart')
+floor1([(-42.95, -28.95, -49.51, -33.15)], 'Terrazzo', group='SouthRooms')                       # SW lobby
+floor1([(-28.95, 11.1, -46.15, -33.15), (-28.95, -28.5, -46.6, -46.15)], 'Terrazzo', group='Admissions')
+floor1([(11.1, 25.1, -46.15, -33.15)], 'Vinyl', group='SouthRooms')                              # Team Store
+floor1([(25.55, 39.7, -49.15, -46.6), (25.1, 39.7, -46.6, -46.3), (25.1, 40.15, -46.3, -33.15)], 'Terrazzo',
+       group='SouthRooms')                                                                       # south lobby
+floor1([(40.15, 59.95, -45.85, -33.15)], 'CarpetChevron', group='Welcome')
+floor1([(11.9, 30.0, -27.55, -19.55)], 'StoneHerring', group='PreEvent')
+floor1([(30.0, 59.95, -27.55, -19.55)], 'Terrazzo', group='Lounge')
+NE_RECTS = [(29.9, 50.85, -19.1, -4.0), (49.15, 50.85, -4.0, -3.09), (14.95, 49.15, -4.0, 9.5),
+            (12.95, 26.9, 9.95, 30.25), (12.95, 26.45, 30.25, 31.21), (36.8, 50.55, 9.95, 30.34),
+            (37.25, 50.55, 30.34, 31.31)]
+THEATRE = [(12.35, 14.5, -19.1, -4.45), (14.5, 29.9, -19.1, -4.0)]
+floor1(NE_RECTS, 'Vinyl', group='NE')
+floor1([(26.9, 36.8, 9.5, 29.8)], 'Vinyl', group='Stacks')
+
+MAIN = [(-57.05, 11.9, -27.55, 6.79)]
+NPART = [(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 14.85)]
+SOUTH2 = [(-42.95, -28.95, -45.46, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
+          (25.1, 40.15, -45.1, -27.55), (40.15, 59.95, -45.85, -27.55)]     # pavilions: 4.5 m set back
+SOUTH3 = [(-42.95, -28.95, -49.51, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
+          (25.55, 39.7, -49.15, -46.6), (25.1, 39.7, -46.6, -46.3), (25.1, 40.15, -46.3, -27.55),
+          (40.15, 59.95, -45.85, -27.55)]
+EASTR = [(11.9, 59.95, -27.55, -19.55)]
+slab(MAIN, Z2, cmat=None)                       # HSSE keeps its first-pass ceiling (refitted at 4.5-4.6)
+slab(NPART + SOUTH2 + EASTR, Z2, drop=0.38)     # first-floor ceilings at 4.5, behind the spandrel band
+slab(MAIN + NPART + SOUTH3 + EASTR, Z3)
+slab(MAIN + NPART + SOUTH3 + EASTR, ZA, fmat=None)
+slab([(-57.05, -43.4, -32.7, -28.0)], Z2, fmat='Vinyl', cmat=None)          # Fowler projection booth floor
+box('Slabs', 'Acoustic', -57.05, -43.4, -32.7, -28.0, 8.77, 8.8)            # booth ceiling under the 9.1 roof
+slab(NE_RECTS, Z2, fmat='Vinyl')
+slab(NE_RECTS + THEATRE, 10.5, fmat=None, cmat='PlasterWhite')               # NE ceiling 10.2-10.5
+for zt in (3.6, 6.4, 9.0):                                                    # stack levels (windows between)
+    box('Stacks', 'Concrete', 26.9, 36.8, 9.65, 29.8, zt - 0.2, zt - 0.02)
+    box('Stacks', 'Vinyl', 26.9, 36.8, 9.65, 29.8, zt - 0.02, zt)
+box('Stacks', 'PlasterWhite', 26.9, 36.8, 9.5, 29.8, 10.95, 11.1)
+ptn('Y', 26.825, 9.95, 30.25, 1.1, 10.2, [(18.0, 19.6, 1.1, 3.4), (18.0, 19.6, 5.2, 7.4)])   # W wing | stacks
+ptn('Y', 36.875, 9.95, 30.34, 1.1, 10.2, [(18.0, 19.6, 1.1, 3.4), (18.0, 19.6, 5.2, 7.4)])   # E wing | stacks
+ptn('X', 9.575, 26.9, 36.8, 1.1, 10.2, [(30.9, 32.8, 1.1, 3.4)])                             # central | stacks
+for xc in (29.65, 32.15, 34.65):                                              # stack shelving on every level
+    for zl in (1.1, 3.6, 6.4, 9.0):
+        for y0, y1 in ((10.6, 19.0), (20.4, 29.2)):
+            box('Stacks', 'Shelf', xc - 0.3, xc + 0.3, y0, y1, zl, zl + (1.7 if zl == 9.0 else 2.3))
