@@ -25,7 +25,7 @@ Legend: **P** = primary evidence (dimensions or counts taken from it), **S** = s
 | Brick wall north of west part (y 42, x 8.7-18.3), 3 small windows F2/F3 | - | S | P | - | - | - | - | S | P | P | P | moderate |
 | Penthouse "T" (strip x 27.3-39.9, y 11-43; west arm x 15-27.3, y 31-39) | - | S (top edge) | S | - | P (precast, small window row) | - | S | - | P (rooms 401/401A/4S04 outlines, offset) | P (roof 18.3/17.2, parapet 18.9/18.0) | P | good (LiDAR heights) |
 | Main roof, parapets, roof equipment | - | - | - | - | S | - | - | - | - | P (13.41 membrane, 14.3 parapet; equipment blobs) | P | good |
-| Materials and colours (brick red-brown, cream precast, dark bronze frames) | P | P | P | P | P | S (b/w) | P | P | P (study text: precast + brick cavity veneer) | - | S | good |
+| Materials and colours (brick red-brown, cream precast, dark bronze frames) | P | P | P | P | P | P (colour photo) | P | P | P (study text: precast + brick cavity veneer) | - | S | good |
 
 ## Interior spaces and levels
 

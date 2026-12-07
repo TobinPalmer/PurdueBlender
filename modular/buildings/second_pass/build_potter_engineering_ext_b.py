@@ -69,24 +69,40 @@ def steps_down(acc, x0, x1, y_edge, direction, top=0.61, n=4, g=0.3, along="y"):
             box(acc, a, x0, 0.0, b, x1, z, CONC)
 
 
+def exhaust_unit(eq, x, y, z, w=1.4, h=3.6):
+    """r03: lab exhaust fan on a curb with a tall round stack (light base + housing + stack, as in the 2023 ortho)."""
+    c = w / 2
+    box(eq, x - c, y - c, z, x + c, y + c, z + 0.35, CONC)
+    box(eq, x - c + 0.15, y - c + 0.15, z + 0.35, x + c - 0.15, y + c - 0.15, z + 1.25, EQ)
+    cyl(eq, x, y, 0.22 * w / 1.4, z + 1.25, z + h, EQ, 12)
+    cyl(eq, x, y, 0.27 * w / 1.4, z + h - 0.12, z + h, EQ, 12)
+
+
 def build_roof():
     acc = bucket("POTR_SP_Ext_Roof_Membrane", "E")
     for r in plate_rects(0.3):
         for (x0, y0, x1, y1) in rects_minus(r, ROOF_HOLES):
             box(acc, x0, y0, 13.06, x1, y1, ZR, MEM, under(MEM, CONC))
     eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
-    # grouped equipment / vents seen in the overhead and LiDAR (positions approximate)
-    box(eq, 40.0, 32.0, ZR, 46.0, 37.0, 15.0, EQ)
-    box(eq, 40.3, 32.3, 15.0, 45.7, 36.7, 15.2, EQ)
-    for x in (41.5, 43.0, 44.5):
-        cyl(eq, x, 34.5, 0.55, 15.2, 15.55, EQ)
-    box(eq, 41.0, 20.0, ZR, 46.0, 22.0, 14.6, EQ)
-    box(eq, 12.0, 23.0, ZR, 13.0, 27.0, 14.3, EQ)
-    for (x, y) in ((26.5, 44.0), (37.0, 44.0), (30.0, 46.5), (44.0, 46.0)):
-        cyl(eq, x, y, 0.3, ZR, 14.2, EQ, 12)
-        cyl(eq, x, y, 0.42, 14.2, 14.35, EQ, 12)
-    # roof hatch + drains
-    box(eq, 47.0, 26.0, ZR, 47.9, 27.0, 14.0, EQ)
+    # r03: exhaust fans with stacks placed from the 2023 ortho (indianamap_ortho_potter_2023; light bases + north
+    # shadows; positions +/-0.7 m, heights from shadow lengths) [Est]. The first-pass boxes, hatch and small vents
+    # are gone: the ortho shows none of them.
+    for (x, y) in ((41.6, 38.3), (41.6, 36.6), (41.2, 34.4), (42.7, 33.8), (44.2, 33.6), (45.0, 38.4), (45.0, 36.8),
+                   (48.2, 39.6), (48.2, 38.0), (47.4, 34.6), (50.6, 36.6), (50.0, 34.4),
+                   (41.7, 23.4), (41.7, 21.8), (45.0, 23.4), (45.0, 21.8),
+                   (21.0, 5.6), (19.6, 0.4), (21.5, -1.0), (23.6, -0.3)):
+        exhaust_unit(eq, x, y, ZR)
+    box(eq, 40.4, 16.6, ZR, 42.6, 17.8, ZR + 0.35, CONC)
+    box(eq, 40.6, 16.8, ZR + 0.35, 42.4, 17.6, ZR + 1.25, EQ)
+    cyl(eq, 41.5, 17.2, 0.25, ZR + 1.25, ZR + 3.8, EQ, 12)
+    for x in (27.0, 28.3):
+        exhaust_unit(eq, x, 44.6, ZR, w=1.0, h=3.2)
+    # three round mushroom vents near the west edge (dark domes with lit south sides in the ortho; light caps in cam18)
+    for (y, s) in ((30.8, 0.7), (28.6, 1.0), (25.4, 1.0)):
+        cyl(eq, 14.0, y, 0.45 * s, ZR, ZR + 0.9 * s, EQ, 16)
+        cyl(eq, 14.0, y, 0.75 * s, ZR + 0.9 * s, ZR + 1.15 * s, EQ, 16)
+    # expansion-joint curb across the east roof (dark line at y 32.2 in the ortho)
+    box(eq, 40.1, 32.0, ZR, 57.9, 32.4, ZR + 0.3, MEM)
 
 
 def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
@@ -105,30 +121,62 @@ def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
         window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
 
 
+def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.07):
+    """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with close vertical fins (~1.07 m;
+    ~25 visible on the west face) between a sill band and a plain cornice, over a dark brick base; no windows.
+    East/north faces assumed to match the west [Est]. ext_end closes the cornice at a convex corner."""
+    F, L = seg_frame(x0, y0, x1, y1)
+    e = 0.12 if ext_end else 0.0
+    if z0 < zb:
+        holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zb, [], BRICK, mat_in=WALL)
+    za = max(z0, zb)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, za, zroof, [], PRE, mat_in=WALL)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, zroof, ztop, [], PRE)
+    zc = ztop - 1.35
+    fbox(acc, F, 0.0, L + e, 0.0, 0.12, max(za, zc), ztop, PRE)
+    fbox(acc, F, -0.02, L + e + 0.02, -0.34, 0.14, ztop, ztop + 0.08, COP)
+    if za < zc:
+        zf = za
+        if z0 < zb:
+            fbox(acc, F, 0.0, L + e, 0.0, 0.12, zb, zb + 0.15, PRE)
+            zf = zb + 0.15
+        nb = max(1, round(L / pitch))
+        m = L / nb
+        for i in range(1, nb):
+            fbox(acc, F, m * i - 0.1, m * i + 0.1, 0.0, 0.12, zf, zc, PRE)
+
+
+def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop):
+    """r03 [E: cam18 2015]: the 4S04 arm is windowless red-brown brick with a thin pale coping."""
+    F, L = seg_frame(x0, y0, x1, y1)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, [], BRICK, mat_in=WALL)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, zroof, ztop, [], BRICK)
+    fbox(acc, F, -0.02, L + 0.02, -0.34, 0.06, ztop, ztop + 0.08, COP)
+
+
 def build_penthouse():
     acc = bucket("POTR_SP_Ext_Penthouse_Precast", "E")
-    accg = bucket("POTR_SP_Ext_Penthouse_Window_Glass", "Est")
-    accfr = bucket("POTR_SP_Ext_Penthouse_Window_Frames", "Est")
+    accb = bucket("POTR_SP_Ext_Penthouse_Arm_Brick", "E")
     accr = bucket("POTR_SP_Ext_Penthouse_Roof", "E")
     sx0, sy0, sx1, sy1 = PH_STRIP
     ax0, ay0, ax1, ay1 = PH_ARM
     S_TOP, S_ROOF, A_TOP, A_ROOF = 18.9, 18.3, 18.0, 17.2
-    ph_wall(acc, accg, accfr, sx0, sy0, sx1, sy0, ZR, S_ROOF - 0.3, S_TOP)
-    ph_wall(acc, accg, accfr, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP)
-    ph_wall(acc, accg, accfr, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP)
-    ph_wall(acc, accg, accfr, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP)
-    ph_wall(acc, accg, accfr, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
-    ph_wall(acc, accg, accfr, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
-    ph_wall(acc, accg, accfr, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
-    ph_wall(acc, accg, accfr, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP)
-    ph_wall(acc, accg, accfr, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP, windows=False)
+    ph_strip_wall(acc, sx0, sy0, sx1, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
+    ph_strip_wall(acc, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
+    ph_strip_wall(acc, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
+    ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP)
+    ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
+    ph_brick_wall(accb, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
+    ph_brick_wall(accb, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
+    ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
+    ph_strip_wall(acc, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP)
     box(accr, sx0 + 0.28, sy0 + 0.28, S_ROOF - 0.3, sx1 - 0.28, sy1 - 0.28, S_ROOF, MEM, under(MEM, DECK))
     box(accr, ax0 + 0.28, ay0 + 0.28, A_ROOF - 0.3, sx0 + 0.3, ay1 - 0.28, A_ROOF, MEM, under(MEM, DECK))
-    # roof-top items on the penthouse
+    # r03: no boxes on the strip roof in the 2023 ortho; three dark ~0.9 m hatches/louvred vents on the arm and the
+    # strip roof edge [Est: ortho positions]
     eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
-    for (x, y) in ((31.0, 18.0), (36.0, 18.0), (33.5, 30.0), (31.0, 38.0)):
-        box(eq, x - 0.8, y - 0.8, S_ROOF, x + 0.8, y + 0.8, S_ROOF + 0.9, EQ)
-        cyl(eq, x, y, 0.5, S_ROOF + 0.9, S_ROOF + 1.1, EQ)
+    for (x, y, z) in ((25.0, 37.8, A_ROOF), (26.6, 36.6, A_ROOF), (29.6, 37.0, S_ROOF)):
+        box(eq, x - 0.45, y - 0.45, z, x + 0.45, y + 0.45, z + 0.35, FR)
     # penthouse interior: floor finish, air handlers, ducts, lights
     ins = bucket("POTR_SP_Interior_Penthouse_Floor", "Est")
     for r in ((sx0 + 0.3, sy0 + 0.3, sx1 - 0.3, sy1 - 0.3), (ax0 + 0.3, ay0 + 0.3, sx0 + 0.3, ay1 - 0.3)):
@@ -161,17 +209,17 @@ def build_entrances():
     rail = bucket("POTR_SP_Ext_Entrance_Rails", "Est")
     pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
     # --- NE corner entrance (doors in the NE bay, y 51.19) ---
-    box(can, 53.0, 51.19, 3.55, 57.0, 54.0, 3.85, PRE, under(MEM, PRE))
-    paneled(can, Frame(57.0, 54.0, -1, 0), 0.0, 4.0, -0.2, 0.0, 3.1, 4.0)
+    # r03 [E: cam68 2020 NE crop]: the canopy runs from the tower east wall (embedded 0.1 m) to one brick pier at its
+    # east end; 3 fascia panels on the north face; no west fascia. The tower egress door (x 52.7, y 52.0-53.46) opens
+    # onto the landing, so the landing reaches the tower and the west guard rail is gone.
+    box(can, 52.6, 51.19, 3.55, 57.0, 54.0, 3.85, PRE, under(MEM, PRE))
+    paneled(can, Frame(57.0, 54.0, -1, 0), 0.0, 4.4, -0.2, 0.0, 3.1, 4.0)
     paneled(can, Frame(57.0, 51.19, 0, 1), 0.0, 2.81, -0.2, 0.0, 3.1, 4.0)
-    paneled(can, Frame(53.0, 54.0, 0, -1), 0.0, 2.81, -0.2, 0.0, 3.1, 4.0)
-    for x in (53.35, 56.65):
-        box(can, x - 0.14, 53.45, 0.61, x + 0.14, 53.73, 3.1, PRE)
-    box(site, 52.9, 51.19, 0.0, 57.4, 53.9, 0.61, CONC)
+    box(can, 56.6, 53.5, 0.0, 57.05, 53.95, 3.1, BRICK)
+    box(site, 52.7, 51.19, 0.0, 57.4, 53.9, 0.61, CONC)
     steps_down(site, 53.6, 56.8, 53.9, +1)
-    for x in (53.75, 56.65):
+    for x in (53.75, 56.45):
         rail_run(rail, (x, 53.9, 0.61), (x, 54.8, 0.15), posts=2)
-    rail_run(rail, (52.95, 51.4, 0.61), (52.95, 53.85, 0.61), posts=3)
     rail_run(rail, (57.35, 51.4, 0.61), (57.35, 53.85, 0.61), posts=3)
     for (x0, y0, x1, y1) in ((57.45, 51.19, 58.6, 54.6),):
         box(pl, x0, y0, 0.0, x1, y1, 0.15, MULCH)

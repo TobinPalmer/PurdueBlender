@@ -1,7 +1,7 @@
 """Potter Engineering second pass: facades and stair towers (exterior part A)."""
 import math
 
-from build_potter_engineering_lib import (Frame, add_poly, bucket, fbox, fprism_dz, fquad, prism, rects_minus)
+from build_potter_engineering_lib import (Frame, add_poly, box, bucket, fbox, fprism_dz, fquad, prism, rects_minus)
 
 ZB, ZM, Z1, Z2, Z3, ZR = -4.06, -1.72, 0.61, 4.88, 9.14, 13.41
 # r02: brief 1.5 below-grade ruling (2026-12-07): sp_render puts SP_Ground at the asset's lowest z, so nothing is
@@ -193,15 +193,15 @@ def build_facades():
         for za, zb in WIN_ROWS:
             ops.append((c - 0.25, c + 0.25, za, zb, "win"))
     brick_face("NW_North", F, 0.0, 9.6, ops)
-    # West brick zone x 8.7, y 42 -> 19.15: F1 windows (room 141, 146) + 3 small windows on F2/F3
+    # West brick zone x 8.7, y 42 -> 19.15. r03: two triplets of narrow windows on each of F1-F3 at y 23.63/24.55/25.48
+    # and 28.55/29.46/30.37, 0.5 m wide [M: registered 2016 plans pp. 53-55, west-wall opening scan; E: cam18 2015
+    # shows both triplets on F2/F3 and the tops of the F1 pair]. Solid wall north of y 31 on all floors (toilets F2/F3,
+    # room 146 F1). Heads match the precast window heads; ~1.05 m tall [Est: cam18 proportions, 27 px/m].
     F = Frame(8.7, 42.0, 0, -1)
-    ops = [(2.0 - 0.375, 2.0 + 0.375, 1.325, 2.075, "win")]
-    for y in (23.75, 26.25, 28.75, 31.25, 33.75, 36.25):
+    ops = []
+    for y in (23.63, 24.55, 25.48, 28.55, 29.46, 30.37):
         s = 42.0 - y
-        ops.append((s - 0.375, s + 0.375, 1.325, 2.075, "win"))
-    for y in (29.1, 30.0, 30.9):
-        s = 42.0 - y
-        for za, zb in WIN_ROWS:
+        for za, zb in ((1.1, 2.05), (5.2, 6.25), (9.45, 10.5)):
             ops.append((s - 0.25, s + 0.25, za, zb, "win"))
     brick_face("West_BrickZone", F, 0.0, 22.85, ops)
     brick_face("West_SouthEnd", Frame(8.7, -4.62, 0, -1), 0.0, 2.88)
@@ -227,7 +227,7 @@ def north_ac_units():
 # D-shaped stair towers
 # ----------------------------------------------------------------------------------------------
 
-def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg):
+def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
     cx, r = (x0 + x1) / 2, (x1 - x0) / 2
     t_out, t_in = 0.12, 0.40
     acc = bucket(f"POTR_SP_Ext_Tower_{tag}_Brick", "E")
@@ -255,6 +255,16 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg):
 
     P0, P1, P2 = path(r), path(r - t_out), path(r - t_in)
     slot_c = [Z1 + 2.135, Z2 + 2.135, Z3 + 2.135]
+    # r03: no slots on the curve. One slot stack (F2, F3) ~1.3 m from the re-entrant corner and the F1 egress door
+    # sit on the straight east wall [M: 2016 plan p.53 door openings; E: cam68 2020 + DSCF1157 slot stack]
+    holes_e = []
+    if door_y:
+        holes_e.append((door_y[0], Z1, door_y[1], Z1 + 2.25))
+    if slot_y is not None:
+        holes_e += [(slot_y - 0.1, c - 1.2, slot_y + 0.1, c + 1.2) for c in slot_c[1:]]
+
+    def uvr(p, n):
+        return (p.x, p.z) if abs(n.y) > 0.7 else uvf(p, n)
     for i in range(len(P0) - 1):
         # slot test on arc segments (angles measured CCW from +x, world convention)
         mx_, my_ = (P0[i][0] + P0[i + 1][0]) / 2 - cx, (P0[i][1] + P0[i + 1][1]) / 2 - cy
@@ -274,9 +284,17 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg):
                 add_poly(accg, [(mid[0][0], mid[0][1], c - 1.2), (mid[1][0], mid[1][1], c - 1.2), (mid[1][0], mid[1][1], c + 1.2), (mid[0][0], mid[0][1], c + 1.2)], GL)
         quad_o = [(P0[i][0], P0[i][1]), (P0[i + 1][0], P0[i + 1][1]), (P1[i + 1][0], P1[i + 1][1]), (P1[i][0], P1[i][1])]
         quad_i = [(P1[i][0], P1[i][1]), (P1[i + 1][0], P1[i + 1][1]), (P2[i + 1][0], P2[i + 1][1]), (P2[i][0], P2[i][1])]
-        for za, zb in ivs:
-            prism(acc, [(x, y, za) for x, y in quad_o], (0, 0, zb - za), BRICK, uvfn=uvf)
-            prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), WALL)
+        if i == len(P0) - 2 and holes_e:
+            ylo, yhi = sorted((P0[i][1], P0[i + 1][1]))
+            xo, xm, xi = P0[i][0], P1[i][0], P2[i][0]
+            for (ya, za, yb, zb) in rects_minus((ylo, 0.0, yhi, ZR), holes_e):
+                prism(acc, [(xo, ya, za), (xo, yb, za), (xm, yb, za), (xm, ya, za)], (0, 0, zb - za), BRICK, uvfn=uvr)
+                prism(accw, [(xm, ya, za), (xm, yb, za), (xi, yb, za), (xi, ya, za)], (0, 0, zb - za), WALL)
+            tower_openings(tag, xo, holes_e, accg)
+        else:
+            for za, zb in ivs:
+                prism(acc, [(x, y, za) for x, y in quad_o], (0, 0, zb - za), BRICK, uvfn=uvf)
+                prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), WALL)
         full = [(P0[i][0], P0[i][1]), (P0[i + 1][0], P0[i + 1][1]), (P2[i + 1][0], P2[i + 1][1]), (P2[i][0], P2[i][1])]
         prism(acc, [(x, y, ZR) for x, y in full], (0, 0, ZTOP - ZR), BRICK, uvfn=uvf)
         if ZF < -1e-6:
@@ -291,7 +309,30 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg):
     return dict(cx=cx, r=r, rin=r - t_in, cy=cy, ym=min(ym_w, ym_e) if sgn > 0 else max(ym_w, ym_e), sgn=sgn, inner=inner)
 
 
+def tower_openings(tag, xo, holes, accg):
+    """r03: east-wall openings of a stair tower (outer face x = xo, facing +x). Slots: dark frame + glass 0.1 m behind
+    the brick face. Door: dark painted hollow-metal pair in a dark frame, 0.15 m behind the face [Est: leaf type]."""
+    afr = bucket(f"POTR_SP_Ext_Tower_{tag}_Door_Frames", "E")
+    for (ya, za, yb, zb) in holes:
+        if yb - ya < 0.5:
+            xg = xo - 0.10
+            for (a, b, c, d) in ((ya, yb, za, za + 0.04), (ya, yb, zb - 0.04, zb), (ya, ya + 0.03, za, zb), (yb - 0.03, yb, za, zb)):
+                box(afr, xg - 0.03, a, c, xg + 0.03, b, d, FR)
+            add_poly(accg, [(xg, ya + 0.03, za + 0.04), (xg, yb - 0.03, za + 0.04), (xg, yb - 0.03, zb - 0.04), (xg, ya + 0.03, zb - 0.04)], GL)
+            continue
+        xd = xo - 0.15
+        for (a, b, c, d) in ((ya, yb, zb - 0.06, zb), (ya, ya + 0.06, za, zb), (yb - 0.06, yb, za, zb)):
+            box(afr, xd - 0.05, a, c, xd + 0.05, b, d, FR)
+        w = (yb - ya - 0.12 - 0.006) / 2
+        for k in range(2):
+            la = ya + 0.06 + k * (w + 0.006)
+            box(afr, xd - 0.0225, la, za, xd + 0.0225, la + w, zb - 0.06, FR)
+            hy = la + w - 0.12 if k == 0 else la + 0.12
+            box(afr, xd + 0.0225, hy - 0.015, za + 0.9, xd + 0.06, hy + 0.015, za + 1.25, "POTR_SP_Rail_Metal")
+
+
 def build_towers():
-    ne = tower("NE", 48.2, 52.7, 57.12, 51.75, 51.19, +1, [20.0, 45.0])
-    se = tower("SE", 48.3, 52.7, -3.25, 2.15, 2.67, -1, [300.0, 330.0])
+    # r03: arc slots removed (slot_deg empty); east-wall door + slot stack [M: plan p.53 door y 52.0-53.46 / 0.46-2.0]
+    ne = tower("NE", 48.2, 52.7, 57.12, 51.75, 51.19, +1, [], door_y=(52.0, 53.46), slot_y=52.5)
+    se = tower("SE", 48.3, 52.7, -3.25, 2.15, 2.67, -1, [], door_y=(0.46, 2.0), slot_y=1.3)
     return ne, se
