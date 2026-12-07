@@ -85,3 +85,51 @@ the new envelope:
 - East middle and south groups and the wing / projection / main-south bay positions have no clear photo; they follow
   the photographed groups' rhythm and the aerial bay positions (coverage_matrix.md lists the gap).
 - Blind heights are pseudo-random (stable hash), as in P1, except the closed blinds in front of the mural.
+
+## r02 (2026-12-07)
+
+- Builder: `modular/buildings/build_peirce_hall_second_pass.py` with `PEIRCE_REVISION=r02`, frozen copy
+  `modular/buildings/build_peirce_hall_second_pass_r02.py` (same bytes); input = the r00 cache copy (sha verified).
+- Output: `modular/buildings/peirce_hall.blend`, sha256 `890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639`,
+  595,310 bytes. Cache copy `cache/peirce_hall/assets/r02_890e3d134ba2.blend` (sha re-checked after the copy).
+- Reports, all run on that sha after the last save:
+  - `r02/build_report.json`: 687 objects; openings N 36, E 27, NotchN 21, WingE 3, WingS 0, WingW 2, ProjS 0,
+    ProjW 0, MainS 6, W 27; `mural_x_range` 4.5..11.7.
+  - `r02/fresh_open_r02.json`: scene, collection and root present, root identity, no linked libraries, no external
+    images, no objects without material; bounds x -19.755..19.69, y -12.75..12.77, z 0..12.84.
+  - `r02/below_grade_r02.json`: 0 objects below grade.
+  - `r02/coplanar_r02.json`: 21 exterior hits. 18 are downward faces at z 0 or on the membrane at z 10.81
+    (enclosure, unit, curb and duct bottoms). 3 are upward louvre-screen rail caps at z 2.80, 0.006-0.011 m2 each,
+    same material on both sides. None is expected to be visible; the r02 renders are the check.
+
+### Changes against the r01 review (`review_r01/result.json` findings F0-F8)
+
+| r01 finding | r02 change | evidence |
+|---|---|---|
+| F0 (gate): north face east segment, middle row blind | 6 glazed middle-row windows (east-face middle type) at x 7.96, 9.50, 11.04, 13.76, 15.30, 16.84; sill 3.85, head 6.60. The sill is 3.85 rather than 3.70 so that the lower rail sits above the 3.95 floor plate seen through the glass | E: SC-SV |
+| F1: brick reads muted | mortar Size 0.0095 -> 0.005 (the Blender joint is 2x Size: mortar area about 34% -> 19%); brick C1 (0.355, 0.090, 0.053), C2 (0.413, 0.108, 0.064); mortar darker and warmer (0.32, 0.29, 0.25), all linear. Predicted wall average linear (0.35, 0.125, 0.088) = sRGB about (160, 100, 85): an estimate until the render patch check | E: P1 colour samples (163, 97, 83) / (171, 103, 82) |
+| F2: wing south face is a party wall | WingS: plain brick, no openings, no base band | M: LiDAR, CL50 roof at 11.03 continues south of y -12.7 |
+| F3: notch / main-south bay positions | NotchN 4-bay group x 5.39, 6.93, 8.47, 10.01 (ground / blind / top); 3-bay group x 13.93, 15.47, 17.01 with glazed middle row; MainS 3 bays x -15.97, -14.37, -12.77 (pitch 1.6; blind / top) | AER (CL50 crop, lean factor about 0.24) + LiDAR edges |
+| F4: roof equipment | new south unit (x -14.1..-12.6, y 3.6..5.6, 1.4 m on a curb) and duct (x -13.75..-12.95, y 5.55..8.25) completing the N-S run along x about -13; stack replaced by a fan (curb, housing x -11.25..-10.25, y -3.1..-2.1, hood r 0.55 at (-10.75, -2.6), top roof + 2.0); pipe y -6.58..-3.15 on 2 supports; small vent at (5.25, 0.45), 0.75 m | M: LiDAR max-z cells; AER |
+| F5: projection height | projection walls to 10.85, low coping 10.85-11.00, projection roof top 10.90; main south parapet and high coping continue behind the projection along y -7 (main outline `OUTER_MAIN`) | M: LiDAR profiles (edge 10.98-11.00, inner 10.90-10.93, parapet 11.2-11.3) |
+| F6: membrane too light and cool | membrane linear (0.155, 0.150, 0.127) = sRGB about (110, 108, 100) | AER sample (107, 107, 99) |
+| F7: north door, NW corner | door 1.10 x 2.05 with a 0.10 white surround, white upper panel 0.95..1.95 with louvre strips 1.25..1.85, dark lower panel 0..0.95; NW group moved 0.15 m west (bays x -16.65, -15.15, -13.65; corner to door 3.0 m) | E: PS-SIGN crop, scale from brick courses (estimate, about +-0.1 m) |
+| F8: projection south face | ProjS and ProjW: no openings, new material `Peirce2 pale panel` (0.58, 0.56, 0.51). An inference: the aerial shows a uniform pale band without window marks on the upper face; the lower face is hidden by trees. The material (pale cladding or louvre) is unresolved | AER (inference); RESEARCH REQUEST 1 open |
+
+### Other r02 notes
+
+- Closed blinds: NotchN top-row windows that overlap the interior mural's x-range (now computed from the mural
+  object bboxes at build time, 4.5..11.7, +-0.10 m) get closed blinds. In r01 the range was fixed at 4.4..11.8.
+  Visible-defect rule: the mural panels would otherwise show through the glass.
+- LiDAR frame: the clip reads about +0.5 m east of the GIS frame (the E and WingE copings appear 0.2-1.0 m outside
+  the modelled faces). The GIS outline is kept; the heights are used as measured.
+- Interior: unchanged from r01 (3 plates reshaped, 16 mural objects +0.45 m, 12 hidden). The interior plates still
+  use the full outline.
+- Evidence questions after the split (brief 1.7): RESEARCH REQUESTs 1-8 sent to the research lead
+  (5b8a379c-8252-4d61-a570-880af650deb5); it answered RESEARCH READY bd134184 (gaps G1-G9).
+
+### Remaining uncertainties (r02)
+
+- ProjS / ProjW finish and openings; MainS middle row (aerial only).
+- East middle and south groups, north centre-west group, WingE / WingW and the notch faces: aerial or analogy only.
+- Brick wall average and membrane colour are predictions until the r02 render patch checks.

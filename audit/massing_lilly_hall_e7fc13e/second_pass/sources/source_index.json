@@ -1,0 +1,318 @@
+{
+  "building_id": "massing_lilly_hall_e7fc13e",
+  "building_name": "Lilly Hall of Life Sciences (LILY)",
+  "address": "915 Mitch Daniels Blvd (formerly 915 W. State St.), West Lafayette, IN 47907",
+  "generated_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "purdue_gis_fid_581",
+      "file": "research/second_pass/buildings/massing_lilly_hall_e7fc13e/sources/purdue_gis_fid_581_wgs84_2026-10-30.json",
+      "provider": "Purdue University GIS BuildingShapesZip4 (FeatureServer layer 0, FID 581)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D581&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "source_date": "2026-10-30",
+      "retrieved_date": "2026-10-30",
+      "facade_or_room": "Official 34-vertex building footprint polygon (7,120.6 m2) & attributes (LILY, 915 Mitch Daniels Blvd)",
+      "uncertainties": "GIS height/floor fields (G=12, M=24, F01=36, F02=48, F03=60, R=82.2) have undocumented datum/units and do not encode per-wing roof steps; roof heights resolved from orthophoto shadows and multi-angle Street View.",
+      "sha256": "30f15b514bc83137798cd89bafc36a469de66d292e8a8910fde2cd7e25bf01e5",
+      "bytes": 10116
+    },
+    {
+      "id": "esri_world_imagery_2024_ortho",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/esri_world_imagery.jpg",
+      "provider": "Esri World Imagery (high-resolution leaf-off spring orthophoto)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "source_date": "leaf-off spring high-res mosaic",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "Full roof plan, wing setbacks, shadows, EPDM/white membrane roofs, penthouses, lab fume-hood exhaust stacks, ADA ramp, south connector bridge",
+      "uncertainties": "Vertical heights inferred from shadow length ratios combined with ground-level Street View.",
+      "sha256": "7958cecf1698dd05ed18df835279383958781c6cb388e53216ce42b4264909f6",
+      "bytes": 420569
+    },
+    {
+      "id": "esri_ortho_gis_overlay",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/esri_ortho_gis_overlay.jpg",
+      "provider": "Derived GIS FID 581 polygon overlay on Esri World Imagery",
+      "url": "local derived overlay",
+      "source_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "Exact alignment of v00..v33 against every roof zone, wing, mechanical intake, and LSA separation boundary",
+      "uncertainties": "None on plan footprint alignment.",
+      "sha256": "aad2f03421fcb598bbca2885f4cfc9ca77e161020411219859c76300ab64c241",
+      "bytes": 479996
+    },
+    {
+      "id": "purdue_archives_785_786_787_2515",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_786.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (pbuildings:785, 786, 787, 791, 792, 793, 794, 2515)",
+      "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:786/full/full/0/default.jpg",
+      "source_date": "1955-1960 (historic completion)",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "North Main Entrance Pavilion (5-bay limestone portal, 4 vertical piers, 4 sconces, grand steps, cheek walls), stepped East Auditorium wing with clerestory, West Wing 3-story ribbon windows",
+      "uncertainties": "Historic photographs verified against May 2026 Street View to confirm preserved architecture vs. later additions (e.g. SW ADA ramp).",
+      "sha256": "e8dfe7025c07eb40c6bd6170860ad154f4c038461a406583270e5d89bff8ebaf",
+      "bytes": 126873
+    },
+    {
+      "id": "purdue_archives_789_lobby_mural",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_789.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (pbuildings:789)",
+      "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:789/full/full/0/default.jpg",
+      "source_date": "1957-1960",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "INTERIOR: Main Entrance Lobby \u2014 dark walnut wood feature wall with iconic brushed-aluminum Life Sciences bas-relief mural, dark veined marble planter plinth with HVAC grilles and indoor plants, square-grid cream/dark-band terrazzo floor, stepped ceiling with recessed circular downlights",
+      "uncertainties": "Black-and-white archival capture; walnut, verde-marble, aluminum, and cream terrazzo hues grounded in standard Scholer 1950s Purdue interior finishes.",
+      "sha256": "198a6a31b7c5c652704e52f3a9d64be95a92d7f49fdea6ee41d6a8f05b6b2e89",
+      "bytes": 107428
+    },
+    {
+      "id": "purdue_archives_790_main_corridor",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_790.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (pbuildings:790)",
+      "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:790/full/full/0/default.jpg",
+      "source_date": "1957-1960",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "INTERIOR: Main Concourse & Academic Corridor \u2014 row of dark veined marble structural columns, polished terrazzo floor, walnut vertical wood wainscot with marble base, flush walnut doors with kickplates, acoustic ceiling with recessed fluorescent troffer strips, wall drinking fountain",
+      "uncertainties": "Exact modern room numbers and non-lobby wing renovations synthesized from Purdue LILY room schedule (LILY 1105 lecture hall, LILY 1125 Biome Lounge, 1410/2222 conference rooms, Biology/Agronomy/Botany/Animal Science wet labs).",
+      "sha256": "49fa7742158baceabb2336bd534d36e77983426971b70f3650a4f2606f9d19d5",
+      "bytes": 87595
+    },
+    {
+      "id": "gsv_north_west_wing",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_west_wing.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=f83utQKZ0__oVr6fWdvc8g&cb_client=maps_sv.tactile&w=1024&h=640&yaw=166.0&pitch=4&thumbfov=82",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "North facade West Wing from Mitch Daniels Blvd",
+      "camera_lat_lon": [
+        40.42414743087426,
+        -86.9189731982808
+      ],
+      "yaw_deg": 166.0,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "71b3edd3fbf0a78be95a167aa51d5c8dc4651d6447c99ec227d2118e577085b1",
+      "bytes": 156040
+    },
+    {
+      "id": "gsv_north_west_mid",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_west_mid.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=KfTlTdrypMhyqDR0_G-_Yg&cb_client=maps_sv.tactile&w=1024&h=640&yaw=176.0&pitch=4&thumbfov=82",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "North facade West Wing mid from Mitch Daniels Blvd",
+      "camera_lat_lon": [
+        40.424136656284105,
+        -86.91849756429816
+      ],
+      "yaw_deg": 176.0,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "fc6199a91b085e9bc78b44ca3e0ecfda2407201be65f784836cd82bd04ee44dd",
+      "bytes": 187322
+    },
+    {
+      "id": "gsv_north_main_entrance",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_main_entrance.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=gulUwKiEuDhhrtACUfTx5A&cb_client=maps_sv.tactile&w=1024&h=640&yaw=181.5&pitch=6&thumbfov=76",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "North facade Main Entrance Pavilion from Mitch Daniels Blvd",
+      "camera_lat_lon": [
+        40.424125352365394,
+        -86.91790272851057
+      ],
+      "yaw_deg": 181.5,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "c7b50339dd512f4b46b5536b96f748563978bfb60f0873b52d612d72735bc3d4",
+      "bytes": 168027
+    },
+    {
+      "id": "gsv_north_main_oblique_w",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_main_oblique_w.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=p5g3ThgnTyHoBolY4ARIJw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=154.1&pitch=6&thumbfov=76",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "NW oblique of Main Entrance Pavilion",
+      "camera_lat_lon": [
+        40.42413218911795,
+        -86.91825932503532
+      ],
+      "yaw_deg": 154.1,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "adf08ff33673175e3721a61c2e36952c5b2d9731b6e580c91e4bcae9e7dde92b",
+      "bytes": 187623
+    },
+    {
+      "id": "gsv_north_main_oblique_e",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_main_oblique_e.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=nmQM_XhfquttgIPYr6EzEA&cb_client=maps_sv.tactile&w=1024&h=640&yaw=208.7&pitch=5&thumbfov=80",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "NE oblique of Main Entrance Pavilion & East Auditorium Wing",
+      "camera_lat_lon": [
+        40.42411453592069,
+        -86.91744321666705
+      ],
+      "yaw_deg": 208.7,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "801d7e94c2ed4e686783a99ebf11281ecf070faaf8e2fc1b26498cbaf386ff95",
+      "bytes": 183137
+    },
+    {
+      "id": "gsv_north_east_wing",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_east_wing.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Xjv3dImVcxD0aoD62hWvdg&cb_client=maps_sv.tactile&w=1024&h=640&yaw=204.7&pitch=4&thumbfov=80",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "NE corner & East Auditorium Wing",
+      "camera_lat_lon": [
+        40.424109285089635,
+        -86.91722232830172
+      ],
+      "yaw_deg": 204.7,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "99d3553f963f4f39afab896639ebdf4e13244ba8b84d1e3dd39d3a7157fa4c77",
+      "bytes": 124015
+    },
+    {
+      "id": "gsv_east_north",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_east_north.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Xjv3dImVcxD0aoD62hWvdg&cb_client=maps_sv.tactile&w=1024&h=640&yaw=204.7&pitch=5&thumbfov=82",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "East facade North / Auditorium wing",
+      "camera_lat_lon": [
+        40.424109285089635,
+        -86.91722232830172
+      ],
+      "yaw_deg": 204.7,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "6214b9eb30a5296d7f107ef12dfd2bbebee03508fe2b0a630b044bc82c7ba8b7",
+      "bytes": 128349
+    },
+    {
+      "id": "gsv_east_mid",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_east_mid.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=hOnLrc3C4zSQIWkeMMUeGg&cb_client=maps_sv.tactile&w=1024&h=640&yaw=221.5&pitch=5&thumbfov=84",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "East facade South Wing from east lot",
+      "camera_lat_lon": [
+        40.42409445783439,
+        -86.91671724020273
+      ],
+      "yaw_deg": 221.5,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "53904711e1a77a65e4858521220ac8bc33706d0fafa524919d123c2a2b1a774f",
+      "bytes": 169628
+    },
+    {
+      "id": "gsv_south_south_wing",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_south_south_wing.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=0bkTF5LLeXvA33wNkQ0BXw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=95.0&pitch=5&thumbfov=82",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "SW oblique of South Wing from service drive",
+      "camera_lat_lon": [
+        40.42298753509489,
+        -86.9195293346891
+      ],
+      "yaw_deg": 95.0,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "78d2ceb67d547ed5b5f3f19adbdddbf2d69ed27478e173764a4997cec0c62ead",
+      "bytes": 183495
+    },
+    {
+      "id": "gsv_south_service_mid",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_south_service_mid.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=0bkTF5LLeXvA33wNkQ0BXw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=79.1&pitch=6&thumbfov=84",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "West face of South Wing from service drive",
+      "camera_lat_lon": [
+        40.42298753509489,
+        -86.9195293346891
+      ],
+      "yaw_deg": 79.1,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "a217309f4bd62b1ba7a09d5bfc83feb3e99744c4763236c24bc50e78ed658bc8",
+      "bytes": 185415
+    },
+    {
+      "id": "gsv_south_west_wing",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_south_west_wing.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Iwp262zXoJ4HoZCtXghwiw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=216.5&pitch=6&thumbfov=84",
+      "source_date": "2026-05",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "South face of West Wing from service drive",
+      "camera_lat_lon": [
+        40.42412825904952,
+        -86.91802085522416
+      ],
+      "yaw_deg": 216.5,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "11149deace4e63867aae1dfd770a180a167f593490b46f1a52e2cd75993d2c4d",
+      "bytes": 209442
+    },
+    {
+      "id": "gsv_west_south",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_west_south.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=rZWlAOVF0AnXQxKzHAbtCw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=65.0&pitch=5&thumbfov=80",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "SW corner & West Wing facade from Russell St",
+      "camera_lat_lon": [
+        40.42326542347154,
+        -86.91951931909146
+      ],
+      "yaw_deg": 65.0,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "ff3e179bc5ba725042b138e35d43d94c531a11c96257668e9b02ba60b7d78631",
+      "bytes": 141969
+    },
+    {
+      "id": "gsv_west_north",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_west_north.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=ZVW48fZ6W6Bqjs4gS1NBQA&cb_client=maps_sv.tactile&w=1024&h=640&yaw=104.4&pitch=5&thumbfov=80",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "West facade & NW corner from Russell St",
+      "camera_lat_lon": [
+        40.42361967088304,
+        -86.9194598371024
+      ],
+      "yaw_deg": 104.4,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "b95a06acede23785d8c34d232f398e987957cc1f9cd93b1e01b07a6a05332dd0",
+      "bytes": 196263
+    },
+    {
+      "id": "gsv_nw_corner",
+      "file": "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_nw_corner.jpg",
+      "provider": "Google Street View",
+      "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=GtOV4LtLK3qtB2h2_DIifg&cb_client=maps_sv.tactile&w=1024&h=640&yaw=143.6&pitch=5&thumbfov=80",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "NW corner oblique from Mitch Daniels & Russell",
+      "camera_lat_lon": [
+        40.424017911416016,
+        -86.91917351210577
+      ],
+      "yaw_deg": 143.6,
+      "uncertainties": "Foliage partially obscures portions of North West Wing in May 2026; March 2026 leaf-off views (nw_corner, west_north) resolve full facade.",
+      "sha256": "a3c534491186d5839056461226a5367e335d0160266391d7ca5b217a91786fbf",
+      "bytes": 144968
+    }
+  ]
+}
