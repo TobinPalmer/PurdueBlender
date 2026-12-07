@@ -1234,14 +1234,21 @@ def axis_positions(a0, a1, half, pitch, pad=0.55):
     return [a0 + m + L * i / (n - 1) for i in range(n)]
 
 
-def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None):
+def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None):
     """furnish a room whose wall faces are x0..x1, y0..y1; side = wall for hoods (labs) or the
-    teaching wall (classrooms); zc = ceiling height for fixtures (False: none)"""
+    teaching wall (classrooms); zc = ceiling height for fixtures (False: none); ext = "e" / "w"
+    when the room's x1 / x0 side is the exterior wall (carpet then follows the wall line)"""
     z = LV[lv]
     ROOMS.append((lv + 1, kind, round(x0, 2), round(x1, 2), round(y0, 2), round(y1, 2)))
     tag = "L%d %s" % (lv + 1, kind)
     if kind in CARPETED:
-        carpet(part("Interior | carpet tile areas"), x0, x1, y0, y1, z)
+        if ext is None:
+            carpet(part("Interior | carpet tile areas"), x0, x1, y0, y1, z)
+        else:
+            q = clip_box(IN, x0=None if ext == "w" else x0, x1=None if ext == "e" else x1, y0=y0, y1=y1)
+            if q:
+                part("Interior | carpet tile areas").face([(x, y, z + 0.006) for x, y in q], MAT["carpet"],
+                                                          normal=(0, 0, 1))
     if zc is not False:
         fixtures(part("Interior | L%d light fixtures" % (lv + 1)), x0 + 0.4, x1 - 0.4, y0 + 0.4, y1 - 0.4,
                  ceil_of(lv) if zc is None else zc)
@@ -1249,44 +1256,65 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None):
     if kind in ("class", "lab", "nuclab"):
         sg = -1.0 if side == "x1" else 1.0
         xf = x1 if side == "x1" else x0          # wall face
+        off = (2.0 if x1 - x0 > 7.0 else 0.95) if kind == "class" else 1.2
         if side == "x1":
-            gx1 = x1 - (2.0 if kind == "class" else 1.2)
+            gx1 = x1 - off
         else:
-            gx0 = x0 + (2.0 if kind == "class" else 1.2)
+            gx0 = x0 + off
         rot = -math.pi / 2 if side == "x1" else math.pi / 2
         if kind == "class":
             ym = (y0 + y1) / 2
             place("display screen", "Interior | %s display screen" % tag, xf + sg * 0.045, ym, z + 1.0, rot)
-            place("teaching station", "Interior | %s teaching station" % tag, xf + sg * 1.1, ym + 1.8, z, rot)
+            place("teaching station", "Interior | %s teaching station" % tag,
+                  xf + sg * (1.1 if x1 - x0 > 7.0 else 0.62), ym + 1.8, z, rot)
             xa = xf + sg * 0.012
             part("Interior | classroom accent walls").face(
                 [(xa, y0 + 0.1, z), (xa, y1 - 0.1, z), (xa, y1 - 0.1, z + 3.0), (xa, y0 + 0.1, z + 3.0)], MAT["accent"])
         else:
             yy = y0 + 1.4
-            while yy < y1 - 1.2:
+            while yy + 0.9 < y1 - 1.6:          # keep clear of the corridor door near y1
                 place("fume hood", "Interior | %s fume hood" % tag, xf + sg * 0.47, yy, z, rot)
                 yy += 2.2
     if kind in GRID:
         pr, hx, hy, px, py = GRID[kind]
-        for cx in axis_positions(gx0, gx1, hx, px):
-            for cy in axis_positions(y0, y1, hy, py):
-                place(pr, "Interior | %s %s" % (tag, pr), cx, cy, z)
+        rot, pad = 0.0, 0.55
+        if gx1 - gx0 < 2 * (hx + pad):         # narrow room: turn the furniture 90 degrees
+            hx, hy, px, py, rot, pad = hy, hx, py, px, math.pi / 2, (0.2 if kind == "class" else 0.35)
+        for cx in axis_positions(gx0, gx1, hx, px, pad):
+            for cy in axis_positions(y0, y1, hy, py, pad):
+                place(pr, "Interior | %s %s" % (tag, pr), cx, cy, z, rot)
+    elif kind == "loading":
+        place("storage rack", "Interior | %s storage rack" % tag, x0 + 0.36, y0 + 1.5, z, math.pi / 2)
+        place("storage rack", "Interior | %s storage rack" % tag, x0 + 2.9, y0 + 0.36, z)
     elif kind == "lounge":
         for cx in axis_positions(x0, x1, 1.0, 3.4):
             for cy in axis_positions(y0, y1, 1.6, 4.4):
-                place("sofa, orange", "Interior | %s sofa" % tag, cx, cy - 1.15, z, 0.0)
-                place("sofa, blue", "Interior | %s sofa" % tag, cx, cy + 1.15, z, math.pi)
+                place("sofa, orange", "Interior | %s sofa" % tag, cx, cy - 1.15, z, math.pi)
+                place("sofa, blue", "Interior | %s sofa" % tag, cx, cy + 1.15, z, 0.0)
                 place("low table", "Interior | %s low table" % tag, cx, cy, z)
     elif kind == "conf":
         rot = 0.0 if (x1 - x0) >= (y1 - y0) else math.pi / 2
         place("conference table, 14 seats", "Interior | %s conference table" % tag, (x0 + x1) / 2, (y0 + y1) / 2, z, rot)
         place("display screen", "Interior | %s display screen" % tag, (x0 + x1) / 2, y1 - 0.045, z + 1.0, math.pi)
     elif kind == "study":
-        for cx in axis_positions(x0, x1, 1.5, 3.6):
-            for cy in axis_positions(y0, y1, 0.9, 3.0):
-                place("study bench", "Interior | fifth-floor nuclear engineering study bench", cx, cy, z)
-                for dx in (-1.05, -0.35, 0.35, 1.05):
-                    place("study seat", "Interior | fifth-floor study seat", cx + dx, cy - 0.55, z)
+        if lv == 4:
+            nb, ns = "Interior | fifth-floor nuclear engineering study bench", "Interior | fifth-floor study seat"
+        else:
+            nb, ns = "Interior | %s study bench" % tag, "Interior | %s study seat" % tag
+        if x1 - x0 >= 4.2:
+            for cx in axis_positions(x0, x1, 1.5, 3.6):
+                for cy in axis_positions(y0, y1, 0.9, 3.0):
+                    place("study bench", nb, cx, cy, z)
+                    for dx in (-1.05, -0.35, 0.35, 1.05):
+                        place("study seat", ns, cx + dx, cy - 0.55, z)
+        else:                                   # notch alcove: one bench along the slot glazing
+            xw = x1 if ext == "e" else x0
+            sg = -1.0 if ext == "e" else 1.0
+            rb = -math.pi / 2 if ext == "e" else math.pi / 2
+            for cy in axis_positions(y0, y1, 1.5, 3.6, 0.3):
+                place("study bench", nb, xw + sg * 0.40, cy, z, rb)
+                for dy in (-1.05, -0.35, 0.35, 1.05):
+                    place("study seat", ns, xw + sg * 0.95, cy + dy, z)
 
 
 def walls_x(p, ys, xa, xb, z0, z1, **kw):
@@ -1310,7 +1338,7 @@ def east_band(lv, breaks, kinds):
     pwall(pw, "y", 16.54, breaks[0], breaks[-1], z0, z1, t=0.12, doors=doors_for(breaks))
     for (a, b), k in zip(zip(breaks[:-1], breaks[1:]), kinds):
         fill(k, 16.60, xr_in(a, b)[1], a + (0.0 if a == breaks[0] else 0.07),
-             b - (0.0 if b == breaks[-1] else 0.07), lv, side="x0")
+             b - (0.0 if b == breaks[-1] else 0.07), lv, side="x0", ext="e")
 
 
 def west_zone(lv, breaks, kinds, xe=9.9):
@@ -1320,7 +1348,7 @@ def west_zone(lv, breaks, kinds, xe=9.9):
     pwall(pw, "y", xe, breaks[0], breaks[-1], z0, z1, doors=doors_for(breaks))
     for (a, b), k in zip(zip(breaks[:-1], breaks[1:]), kinds):
         fill(k, xr_in(a, b)[0], xe - 0.07, a + (0.0 if a == breaks[0] else 0.07),
-             b - (0.0 if b == breaks[-1] else 0.07), lv, side="x1")
+             b - (0.0 if b == breaks[-1] else 0.07), lv, side="x1", ext="w")
 
 
 # ---------------------------------------------------------------- L1-L2: high bay and north commons
@@ -1368,7 +1396,7 @@ def build_high_bay():
         place("machine cell", "Build@Scale | machine cell %02d" % (k + 1), 4.0, y, 0.06)
     for k, y in enumerate((-24.0, -14.0, -2.0, 10.0, 20.0)):
         place("workbench", "Build@Scale | workbench %02d" % (k + 1), 7.0, y, 0.0, math.pi / 2)
-    for k, x in enumerate((1.0, 4.0)):
+    for k, x in enumerate((2.3, 4.9)):
         place("storage rack", "Build@Scale | storage rack %02d" % (k + 1), x, -26.75, 0.0)
     pc2 = part("Interior | L1 service cores (estimate)")
     for y0, y1 in ((4.5, 8.0), (-9.0, -5.5)):
@@ -1381,7 +1409,7 @@ def build_high_bay():
     gpart(p, p, "x", 26.17, W(26.17), 9.0, 0.0, LV[2] - SLAB, step=1.55, doors=[(7.6, 8.8)])
     abox(p, MAT["frame"], "x", 26.17, W(26.17), 9.0, 4.18, 4.28, 0.08)
     p = part("Interior | high-bay south partition")
-    gpart(p, p, "x", -27.6, W(-27.6), 13.8, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-1.0, 0.8)])
+    gpart(p, p, "x", -27.6, W(-27.6), 13.8, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-1.0, 0.8), (7.0, 8.2)])
     gpart(p, p, "x", -27.6, W(-27.6), 9.0, LV[1], LV[2] - SLAB, step=1.6, base=0.0)
     p = part("Interior | high-bay east partition")
     gpart(p, p, "y", 13.8, -27.6, 26.3, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-12.0, -10.8), (12.0, 13.2)])
@@ -1415,4 +1443,418 @@ def build_l1_commons():
     fill("lab", 4.67, 10.53, YS_S, -27.65, 0, side="x1")
     fill("store", 10.67, 13.73, YS_S, -27.65, 0)
     east_band(0, [YS_S, -24.8, -18.5, -15.2, -9.7, -3.75, 2.475, 8.7, 14.15, 17.05, 23.15, 26.0],
-              ["lab", "lab", "office", "study", "shop", "store", "shop", "study", "office", "lab", "office"])
+              ["lab", "lab", "office", "study", "shop", "loading", "shop", "study", "office", "lab", "office"])
+
+
+
+# ---------------------------------------------------------------- L2-L5
+def centre_lounge(lv, cys):
+    """lounge groups in the wide L3 corridor (two sofas facing across a low table)"""
+    z = LV[lv]
+    for cy in cys:
+        place("sofa, orange", "Interior | L%d corridor lounge sofa" % (lv + 1), 10.55, cy, z, math.pi / 2)
+        place("sofa, blue", "Interior | L%d corridor lounge sofa" % (lv + 1), 12.75, cy, z, -math.pi / 2)
+        place("low table", "Interior | L%d corridor lounge table" % (lv + 1), 11.65, cy, z, math.pi / 2)
+        ROOMS.append((lv + 1, "corridor lounge", 10.13, 13.17, round(cy - 1.0, 2), round(cy + 1.0, 2)))
+
+
+def build_l2():
+    """L2: glass-fronted office strip over the high-bay catwalk, north meeting room, lounges"""
+    lv, z0, z1 = 1, LV[1], ceil_of(1)
+    pg = part("Interior | glass partitions")
+    pfr = part("Interior | partition frames and bases")
+    pw = part("Interior | L2 partitions")
+    ys = [-27.6 + 3.6 * k for k in range(16)]
+    gpart(pg, pfr, "y", 10.85, -27.6, 26.4, z0, z1, step=1.2)
+    pd = part("Interior | inferred office glass divider")
+    for y in ys[1:-1]:
+        gpart(pd, pd, "x", y, 10.92, 13.73, z0, z1, step=1.4)
+    pwall(pw, "x", -27.6, 10.85, 13.87, z0, z1)
+    pwall(pw, "x", 26.4, 10.85, 13.87, z0, z1)
+    pwall(pw, "y", 13.8, -27.6, 26.4, z0, z1, doors=[(b - 1.25, b - 0.25) for b in ys[1:]])
+    for a, b in zip(ys[:-1], ys[1:]):
+        fill("office", 10.92, 13.73, a + 0.07, b - 0.07, lv)
+    # guard rail where the L2 floor meets the high-bay void (y 26.4) and the lobby void (x 7.8)
+    pr = part("Interior | L2 overlook guard rail")
+    R = MAT["rail_white"]
+    for zz, h in ((z0 + 1.02, 0.05), (z0 + 0.06, 0.04)):
+        box(pr, R, 7.81, 26.41, zz, 9.05, 26.45, zz + h)
+        box(pr, R, 7.81, 26.45, zz, 7.85, 27.6, zz + h)
+    for px_, py_ in ((7.83, 26.43), (8.44, 26.43), (9.03, 26.43), (7.83, 27.02), (7.83, 27.58)):
+        box(pr, R, px_ - 0.025, py_ - 0.025, z0, px_ + 0.025, py_ + 0.025, z0 + 1.07)
+    G = MAT["glass_int"]
+    pg.face([(7.85, 26.43, z0 + 0.15), (9.01, 26.43, z0 + 0.15), (9.01, 26.43, z0 + 1.0), (7.85, 26.43, z0 + 1.0)], G)
+    pg.face([(7.83, 26.45, z0 + 0.15), (7.83, 27.56, z0 + 0.15), (7.83, 27.56, z0 + 1.0), (7.83, 26.45, z0 + 1.0)], G)
+    # glass meeting room over the L1 wood meeting room, looking west over the lobby void
+    yn = YS_N - 0.04
+    gpart(pg, pfr, "y", 7.86, 27.6, yn, z0, z1, step=1.2)
+    gpart(pg, pfr, "x", 27.6, 7.86, 12.4, z0, z1, step=1.2, doors=[(11.0, 12.0)])
+    pwall(pw, "y", 12.4, 27.6, yn, z0, z1, mat=MAT["wood"])
+    pwall(pw, "x", 32.40, 7.79, 8.47, z0, 7.4, t=0.12, mat=MAT["wood"])   # closure under the transfer beam
+    place("conference table, 8 seats", "Interior | L2 meeting room table", 10.1, 30.0, z0, math.pi / 2)
+    place("display screen", "Interior | L2 meeting room display screen", 12.285, 30.0, z0 + 1.0, -math.pi / 2)
+    carpet(part("Interior | carpet tile areas"), 7.9, 12.33, 27.65, yn, z0)
+    fixtures(part("Interior | L2 light fixtures"), 8.2, 12.1, 27.9, yn - 0.2, z1, dx=1.9, dy=2.0)
+    ROOMS.append((2, "meeting", 7.86, 12.4, 27.6, round(yn, 2)))
+    fill("lounge", 12.47, 16.48, 27.6, YS_N - 0.05, lv)
+    fill("lounge", xr_in(YS_S, -27.6)[0], 13.73, YS_S, -27.67, lv, ext="w")
+    east_band(lv, [YS_S, -31.2, -24.8, -18.5, -15.2, -9.7, -6.6, -0.9, 5.6, 8.7, 14.15, 17.1, 23.3, 26.0],
+              ["office"] * 4 + ["study"] + ["office"] * 4 + ["study"] + ["office"] * 3)
+
+
+def build_l3():
+    """L3: west classrooms with operable partitions, east classrooms and offices, corridor lounges"""
+    lv, z0, z1 = 2, LV[2], ceil_of(2)
+    west_zone(lv, [YS_S, -15.3, -9.7, 8.6, 14.15, YS_N], ["class"] * 5)
+    pt = part("Interior | L3 operable partition track and stack")
+    for yt in (-21.05, -3.2, 26.171):        # each track meets the west wall on a mullion or on brick
+        box(pt, MAT["dark"], W(yt) + 0.05, yt - 0.05, z1 - 0.10, 9.83, yt + 0.05, z1)
+        box(pt, MAT["wood"], 9.05, yt - 0.30, z0, 9.83, yt + 0.30, z1 - 0.10)
+    east_band(lv, [YS_S, -24.8, -15.2, -9.7, 2.475, 8.7, 14.15, 23.15, 26.0],
+              ["class", "class", "study", "class", "office", "study", "class", "office"])
+    centre_lounge(lv, [-30.0, -20.0, -8.0, 4.0, 16.0])
+    fill("lounge", 10.04, 16.47, 27.8, YS_N - 0.05, lv, zc=False)
+
+
+def build_l4():
+    """L4: west offices, conference room, labs and a classroom off a short E-W corridor"""
+    lv, z0, z1 = 3, LV[3], ceil_of(3)
+    pw = part("Interior | L4 partitions")
+    pwall(pw, "y", 9.9, YS_S, YS_N, z0, z1,
+          doors=[(-29.0, -28.0), (-26.5, -25.5), (-16.9, -15.9), (-5.6, -4.6), (0.59, 1.59), (3.0, 4.0),
+                 (6.6, 7.6), (9.4, 13.4), (15.0, 16.0), (19.5, 20.5), (24.6, 25.6), (26.17, 27.73)])
+    pwall(pw, "x", 27.73, W(27.73), 9.9, z0, z1, doors=[(-0.827, 0.173), (2.196, 3.196), (5.219, 6.219), (8.3, 9.3)])
+    pwall(pw, "x", 26.17, W(26.17), 9.9, z0, z1, doors=[(0.0, 0.9), (8.4, 9.4)])
+    walls_x(pw, [21.5, 14.15, 8.6, 2.19, -4.0, -15.3, -27.3], None, 9.9, z0, z1)
+    pwall(pw, "y", 1.3, 21.5, 26.17, z0, z1)
+    for x in (0.773, 3.796, 6.819):
+        pwall(pw, "y", x, 27.73, YS_N, z0, z1)
+    pwall(pw, "y", 4.0, YS_S, -27.3, z0, z1, doors=[(-29.0, -28.0)])
+    yn = YS_N - 0.05
+    xs = [None, 0.773, 3.796, 6.819, 9.9]
+    fill("office", xr_in(27.80, yn)[0], xs[1] - 0.07, 27.80, yn, lv, ext="w")
+    for i in (1, 2, 3):
+        fill("office", xs[i] + 0.07, xs[i + 1] - 0.07, 27.80, yn, lv)
+    fixtures(part("Interior | L4 light fixtures"), W(27.0) + 0.3, 9.6, 26.24, 27.66, z1, dy=1.4, along="x")
+    ROOMS.append((4, "corridor", round(W(27.0), 2), 9.9, 26.17, 27.73))
+    fill("office", xr_in(21.57, 26.10)[0], 1.23, 21.57, 26.10, lv, ext="w")
+    fill("conf", 1.37, 9.83, 21.57, 26.10, lv)
+    fill("open", xr_in(14.22, 21.43)[0], 9.83, 14.22, 21.43, lv, ext="w")
+    fill("lounge", xr_in(8.67, 14.08)[0], 9.83, 8.67, 14.08, lv, ext="w")
+    fill("open", xr_in(2.26, 8.53)[0], 9.83, 2.26, 8.53, lv, ext="w")
+    fill("lab", xr_in(-3.93, 2.12)[0], 9.83, -3.93, 2.12, lv, side="x1")
+    fill("lab", xr_in(-15.23, -4.07)[0], 9.83, -15.23, -4.07, lv, side="x1")
+    fill("class", xr_in(-27.23, -15.37)[0], 9.83, -27.23, -15.37, lv, ext="w")
+    fill("lab", xr_in(YS_S, -27.37)[0], 3.93, YS_S, -27.37, lv, side="x1")
+    fill("lab", 4.07, 9.83, YS_S, -27.37, lv, side="x1")
+    east_band(lv, [YS_S, -24.8, -18.5, -15.2, -9.7, -3.75, 2.475, 8.7, 14.15, 17.05, 23.15, 26.0],
+              ["lab", "lab", "office", "study", "office", "office", "office", "study", "office", "open", "office"])
+    for cy in (-30.0, -21.0, -8.0, 5.0, 18.0):
+        place("commons table", "Interior | L4 commons table", 11.65, cy, z0)
+        ROOMS.append((4, "corridor commons", 10.62, 12.68, round(cy - 1.03, 2), round(cy + 1.03, 2)))
+    fill("lounge", 10.04, 16.47, 27.8, YS_N - 0.05, lv, zc=False)
+
+
+def build_l5():
+    """L5: nuclear engineering labs, classrooms and offices; study benches along the corridor"""
+    lv, z0, z1 = 4, LV[4], ceil_of(4)
+    west_zone(lv, [YS_S, -15.3, 2.19, 8.6, 14.15, 20.5, 26.17, YS_N],
+              ["class", "class", "lab", "office", "nuclab", "nuclab", "nuclab"])
+    east_band(lv, [YS_S, -24.8, -18.5, -15.2, -9.7, 2.475, 8.7, 14.15, 17.05, 23.15, 26.0],
+              ["nuclab", "nuclab", "office", "study", "class", "office", "study", "office", "nuclab", "office"])
+    nb, ns = "Interior | fifth-floor nuclear engineering study bench", "Interior | fifth-floor study seat"
+    for cy in (-30.0, -26.5, -22.5, -12.0, -8.5, -4.5, 4.5, 10.5, 16.5, 22.5):
+        place("study bench", nb, 11.65, cy, z0)
+        for dx in (-1.05, -0.35, 0.35, 1.05):
+            place("study seat", ns, 11.65 + dx, cy - 0.55, z0)
+        ROOMS.append((5, "corridor study bench", 10.15, 13.15, round(cy - 0.75, 2), round(cy + 0.3, 2)))
+    fill("lounge", 10.04, 16.47, 27.8, YS_N - 0.05, lv, zc=False)
+
+
+# ---------------------------------------------------------------- furniture prototypes
+def chair(p, mat, cx, cy, back, h=0.45):
+    """chair geometry inside a prototype: back = +-1 puts the backrest on the +-y side, +-2 on +-x"""
+    D = MAT["dark"]
+    box(p, mat, cx - 0.21, cy - 0.21, h - 0.04, cx + 0.21, cy + 0.21, h)
+    if abs(back) == 1:
+        yb = cy + 0.19 * back
+        box(p, mat, cx - 0.20, yb - 0.02, h, cx + 0.20, yb + 0.02, h + 0.40, skip=("-z",))
+    else:
+        xb = cx + 0.19 * back / 2
+        box(p, mat, xb - 0.02, cy - 0.20, h, xb + 0.02, cy + 0.20, h + 0.40, skip=("-z",))
+    for sx in (-0.17, 0.17):
+        for sy in (-0.17, 0.17):
+            box(p, D, cx + sx - 0.015, cy + sy - 0.015, 0.0, cx + sx + 0.015, cy + sy + 0.015, h - 0.04,
+                skip=("+z",))
+
+
+def make_protos():
+    """shared meshes for repeated furniture; front faces -y, floor at z = 0"""
+    D, S = MAT["dark"], MAT["steel"]
+    p = proto("desk set")
+    box(p, MAT["table"], -0.8, -0.05, 0.71, 0.8, 0.70, 0.74)
+    box(p, D, -0.78, 0.0, 0.0, -0.74, 0.65, 0.71)
+    box(p, D, 0.74, 0.0, 0.0, 0.78, 0.65, 0.71)
+    box(p, D, -0.74, 0.60, 0.30, 0.74, 0.62, 0.71)
+    box(p, D, -0.12, 0.46, 0.74, 0.12, 0.56, 0.75)
+    box(p, D, -0.02, 0.47, 0.75, 0.02, 0.50, 1.0)
+    box(p, MAT["screen_av"], -0.3, 0.44, 0.88, 0.3, 0.47, 1.22)
+    box(p, MAT["fabric"], -0.24, -0.70, 0.43, 0.24, -0.26, 0.49)
+    box(p, MAT["fabric"], -0.22, -0.74, 0.49, 0.22, -0.68, 0.96)
+    box(p, D, -0.025, -0.505, 0.05, 0.025, -0.455, 0.43)
+    box(p, D, -0.28, -0.51, 0.0, 0.28, -0.45, 0.05)
+    box(p, D, -0.03, -0.76, 0.0, 0.03, -0.20, 0.05)
+    p = proto("class table group")
+    box(p, MAT["table"], -0.9, -0.45, 0.72, 0.9, 0.45, 0.75)
+    for sx in (-0.85, 0.85):
+        for sy in (-0.40, 0.40):
+            box(p, D, sx - 0.02, sy - 0.02, 0.0, sx + 0.02, sy + 0.02, 0.72, skip=("+z",))
+    for cx in (-0.6, 0.0, 0.6):
+        chair(p, MAT["chair_blue"], cx, -0.72, -1)
+        chair(p, MAT["chair_blue"], cx, 0.72, 1)
+    p = proto("lab bench")
+    box(p, D, -1.70, -0.62, 0.0, 1.70, 0.62, 0.10, skip=("+z",))
+    box(p, MAT["cabinet"], -1.75, -0.70, 0.10, 1.75, 0.70, 0.86, skip=("+z",))
+    box(p, MAT["epoxy"], -1.8, -0.75, 0.86, 1.8, 0.75, 0.90)
+    for x in (-1.6, 0.0, 1.6):
+        box(p, S, x - 0.03, -0.03, 0.90, x + 0.03, 0.03, 1.75)
+    for z in (1.24, 1.58):
+        box(p, MAT["cabinet"], -1.7, -0.16, z, 1.7, 0.16, z + 0.03)
+    for y in (-0.705, 0.705):
+        for x in (-0.875, 0.0, 0.875):
+            box(p, D, x - 0.006, y - 0.004, 0.16, x + 0.006, y + 0.004, 0.80)
+    p = proto("fume hood")
+    box(p, MAT["cabinet"], -0.9, -0.40, 0.0, 0.9, 0.45, 2.4)
+    box(p, D, -0.78, -0.43, 0.95, 0.78, -0.40, 1.85)
+    box(p, MAT["epoxy"], -0.82, -0.47, 0.86, 0.82, -0.40, 0.92)
+    box(p, S, -0.6, -0.47, 1.85, 0.6, -0.43, 1.90)
+    box(p, D, -0.9, -0.42, 2.15, 0.9, -0.40, 2.35)
+    for nm, mt in (("sofa, orange", MAT["orange"]), ("sofa, blue", MAT["blue_fab"])):
+        p = proto(nm)
+        box(p, D, -0.95, -0.36, 0.0, 0.95, 0.36, 0.08)
+        box(p, mt, -1.0, -0.42, 0.08, 1.0, 0.42, 0.42)
+        box(p, mt, -1.0, 0.20, 0.42, 1.0, 0.42, 0.80, skip=("-z",))
+        for sx in (-1.0, 0.85):
+            box(p, mt, sx, -0.42, 0.42, sx + 0.15, 0.20, 0.62, skip=("-z",))
+    p = proto("low table")
+    box(p, MAT["wood"], -0.6, -0.3, 0.36, 0.6, 0.3, 0.40)
+    for sx in (-0.55, 0.55):
+        for sy in (-0.25, 0.25):
+            box(p, D, sx - 0.02, sy - 0.02, 0.0, sx + 0.02, sy + 0.02, 0.36, skip=("+z",))
+    p = proto("conference table, 8 seats")
+    box(p, MAT["wood"], -1.5, -0.55, 0.72, 1.5, 0.55, 0.76)
+    for sx in (-0.85, 0.85):
+        box(p, D, sx - 0.12, -0.25, 0.0, sx + 0.12, 0.25, 0.72, skip=("+z",))
+    for cx in (-1.1, -0.37, 0.37, 1.1):
+        chair(p, MAT["fabric"], cx, -0.85, -1, h=0.46)
+        chair(p, MAT["fabric"], cx, 0.85, 1, h=0.46)
+    p = proto("conference table, 14 seats")
+    box(p, MAT["wood"], -2.7, -0.7, 0.72, 2.7, 0.7, 0.76)
+    for sx in (-1.8, 0.0, 1.8):
+        box(p, D, sx - 0.15, -0.3, 0.0, sx + 0.15, 0.3, 0.72, skip=("+z",))
+    for cx in (-2.25, -1.35, -0.45, 0.45, 1.35, 2.25):
+        chair(p, MAT["fabric"], cx, -1.0, -1, h=0.46)
+        chair(p, MAT["fabric"], cx, 1.0, 1, h=0.46)
+    chair(p, MAT["fabric"], -2.98, 0.0, -2, h=0.46)
+    chair(p, MAT["fabric"], 2.98, 0.0, 2, h=0.46)
+    p = proto("workbench")
+    box(p, MAT["wood"], -1.2, -0.45, 0.86, 1.2, 0.45, 0.92)
+    for sx in (-1.15, 1.15):
+        for sy in (-0.40, 0.40):
+            box(p, S, sx - 0.025, sy - 0.025, 0.0, sx + 0.025, sy + 0.025, 0.86, skip=("+z",))
+    box(p, S, -1.15, -0.40, 0.15, 1.15, 0.40, 0.18)
+    box(p, MAT["cabinet"], -1.2, 0.41, 0.92, 1.2, 0.45, 1.70)
+    p = proto("machine cell")
+    box(p, MAT["machine"], -1.2, -0.9, 0.0, 1.2, 0.9, 2.1, skip=("-z",))
+    box(p, MAT["screen_av"], -0.6, -0.92, 0.9, 0.6, -0.90, 1.6)
+    box(p, D, 0.75, -1.0, 1.0, 1.1, -0.9, 1.6)
+    box(p, MAT["yellow"], -1.21, -0.92, 2.0, 1.21, 0.91, 2.11)
+    p = proto("safety base")
+    box(p, MAT["yellow"], -1.8, -1.5, 0.0, 1.8, 1.5, 0.06, skip=("-z",))
+    p = proto("lobby bench")
+    box(p, D, -1.15, -0.22, 0.0, 1.15, 0.22, 0.10)
+    box(p, MAT["wood"], -1.2, -0.25, 0.10, 1.2, 0.25, 0.45)
+    p = proto("commons table")
+    box(p, MAT["table"], -0.6, -0.6, 0.72, 0.6, 0.6, 0.75)
+    box(p, D, -0.04, -0.04, 0.05, 0.04, 0.04, 0.72)
+    box(p, D, -0.3, -0.3, 0.0, 0.3, 0.3, 0.05)
+    chair(p, MAT["chair_green"], 0.0, -0.82, -1)
+    chair(p, MAT["chair_green"], 0.0, 0.82, 1)
+    chair(p, MAT["chair_green"], -0.82, 0.0, -2)
+    chair(p, MAT["chair_green"], 0.82, 0.0, 2)
+    p = proto("storage rack")
+    for sx in (-1.17, 1.17):
+        for sy in (-0.27, 0.27):
+            box(p, MAT["chair_blue"], sx - 0.03, sy - 0.03, 0.0, sx + 0.03, sy + 0.03, 2.2)
+    for zz in (0.12, 0.85, 1.55, 2.12):
+        box(p, MAT["orange"], -1.14, -0.29, zz, 1.14, -0.25, zz + 0.08)
+        box(p, MAT["orange"], -1.14, 0.25, zz, 1.14, 0.29, zz + 0.08)
+        box(p, S, -1.14, -0.25, zz + 0.05, 1.14, 0.25, zz + 0.07)
+    for bx, bz in ((-0.6, 0.19), (0.5, 0.92), (-0.3, 1.62)):
+        box(p, MAT["wood"], bx - 0.35, -0.22, bz, bx + 0.35, 0.22, bz + 0.4, skip=("-z",))
+    p = proto("study bench")
+    box(p, MAT["wood"], -1.5, -0.3, 0.97, 1.5, 0.3, 1.0)
+    for sx in (-1.45, 1.45):
+        box(p, D, sx - 0.03, -0.27, 0.0, sx + 0.03, 0.27, 0.97, skip=("+z",))
+    box(p, S, -1.42, -0.24, 0.24, 1.42, -0.20, 0.28)
+    p = proto("study seat")
+    box(p, MAT["chair_blue"], -0.18, -0.18, 0.70, 0.18, 0.18, 0.75)
+    box(p, D, -0.025, -0.025, 0.03, 0.025, 0.025, 0.70)
+    box(p, D, -0.2, -0.2, 0.0, 0.2, 0.2, 0.03)
+    p = proto("display screen")
+    box(p, MAT["screen_av"], -1.0, -0.03, 0.0, 1.0, 0.03, 1.15)
+    p = proto("teaching station")
+    box(p, MAT["cabinet"], -0.6, -0.3, 0.0, 0.6, 0.3, 0.95, skip=("+z",))
+    box(p, MAT["table"], -0.62, -0.32, 0.95, 0.62, 0.32, 0.98)
+    box(p, MAT["screen_av"], -0.25, -0.10, 0.98, 0.25, -0.07, 1.30)
+
+
+# ---------------------------------------------------------------- interior assembly
+def build_interior():
+    IN[:] = offset_in(MAIN, [T - 0.02] * len(MAIN))
+    build_slabs(IN)
+    build_projection_interior(IN)
+    build_stair()
+    build_high_bay()
+    build_l1_commons()
+    build_l2()
+    build_l3()
+    build_l4()
+    build_l5()
+    for lv in range(5):      # corridor fixtures (L1-L2 east corridor; L3-L5 wide central corridor)
+        fixtures(part("Interior | L%d light fixtures" % (lv + 1)), 13.95 if lv < 2 else 10.2, 16.4,
+                 YS_S + 0.4, (25.8, 27.4, 27.6, 27.6, 27.6)[lv], ceil_of(lv), dx=2.6, dy=3.0)
+    out_dir = os.path.join(ROOT, "audit", BUILDING_ID, "second_pass", REVISION)
+    os.makedirs(out_dir, exist_ok=True)
+    rec = {"building_id": BUILDING_ID, "revision": REVISION,
+           "note": "Room record written by the builder. Kinds and breaks follow interior_layout.md; "
+                   "x0..x1 / y0..y1 are wall faces in the asset frame (m). Layout is a labelled estimate "
+                   "except where interior_layout.md cites plan or photo evidence.",
+           "rooms": [{"level": l, "kind": k, "x0": a, "x1": b, "y0": c, "y1": d} for (l, k, a, b, c, d) in ROOMS]}
+    with open(os.path.join(out_dir, "interior_rooms.json"), "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1)
+
+
+# ---------------------------------------------------------------- mesh assembly and save
+def mesh_from_part(p, name):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(p.verts, [], p.faces)
+    for n in p.mats:
+        me.materials.append(MATS[n])
+    me.polygons.foreach_set("material_index", p.fmat)
+    try:
+        me.polygons.foreach_set("use_smooth", p.fsmooth)
+    except Exception:
+        for poly, s in zip(me.polygons, p.fsmooth):
+            poly.use_smooth = s
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    return me
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sc.name = SCENE
+    sc.unit_settings.system = "METRIC"
+    sc.unit_settings.scale_length = 1.0
+    try:
+        sc.render.engine = "CYCLES"
+        sc.cycles.device = "CPU"
+    except Exception:
+        pass
+    coll = bpy.data.collections.new(COLLECTION)
+    sc.collection.children.link(coll)
+    root = bpy.data.objects.new("AssetRoot", None)
+    root.empty_display_type = "PLAIN_AXES"
+    root.empty_display_size = 2.0
+    coll.objects.link(root)
+    root["building_id"] = BUILDING_ID
+    root["second_pass_revision"] = REVISION
+    root["builder"] = "modular/buildings/build_lambertus_hall_second_pass.py"
+    MAT.update(make_materials())
+    build_exterior()
+    build_interior()
+    make_protos()
+    nverts = 0
+    nfaces = 0
+    for name in PART_ORDER:
+        p = PARTS[name]
+        if not p.faces:
+            continue
+        me = mesh_from_part(p, name)
+        nverts += len(me.vertices)
+        nfaces += len(me.polygons)
+        ob = bpy.data.objects.new(name, me)
+        coll.objects.link(ob)
+        ob.parent = root
+    used = []
+    for pr, _n, _l, _r in INST:
+        if pr not in used:
+            used.append(pr)
+    pmesh = {}
+    for pr in used:
+        if pr not in PROTOS or not PROTOS[pr].faces:
+            raise RuntimeError("missing furniture prototype: " + pr)
+        pmesh[pr] = mesh_from_part(PROTOS[pr], "Proto | " + pr)
+        nverts += len(pmesh[pr].vertices)
+    counts = {}
+    for _pr, nm, _l, _r in INST:
+        counts[nm] = counts.get(nm, 0) + 1
+    seen = {}
+    for pr, nm, loc, rot in INST:
+        if counts[nm] > 1:
+            seen[nm] = seen.get(nm, 0) + 1
+            obn = "%s %03d" % (nm, seen[nm])
+        else:
+            obn = nm
+        ob = bpy.data.objects.new(obn, pmesh[pr])
+        ob.location = loc
+        ob.rotation_euler = (0.0, 0.0, rot)
+        coll.objects.link(ob)
+        ob.parent = root
+    build_letters(root, coll)
+    for lib in list(bpy.data.libraries):
+        bpy.data.libraries.remove(lib)
+    for br in list(bpy.data.brushes):
+        try:
+            bpy.data.brushes.remove(br)
+        except Exception:
+            pass
+    try:
+        bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    except Exception as ex:
+        print("orphans_purge skipped:", ex)
+    bpy.context.view_layer.update()
+    lo = [1e9, 1e9, 1e9]
+    hi = [-1e9, -1e9, -1e9]
+    nmesh = 0
+    for ob in coll.all_objects:
+        if ob.type != "MESH":
+            continue
+        nmesh += 1
+        for c in ob.bound_box:
+            w = ob.matrix_world @ Vector(c)
+            for k in range(3):
+                lo[k] = min(lo[k], w[k])
+                hi[k] = max(hi[k], w[k])
+    try:
+        bpy.context.preferences.filepaths.save_version = 0
+    except Exception:
+        pass
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+    print("LMBS_BUILD " + json.dumps({
+        "out": OUT, "revision": REVISION, "objects": len(coll.all_objects), "mesh_objects": nmesh,
+        "meshes": len(bpy.data.meshes), "materials": len(bpy.data.materials), "instances": len(INST),
+        "rooms": len(ROOMS), "part_verts": nverts, "part_faces": nfaces,
+        "libraries": len(bpy.data.libraries), "brushes": len(bpy.data.brushes),
+        "bounds_min": [round(v, 3) for v in lo], "bounds_max": [round(v, 3) for v in hi]}))
+
+
+if __name__ == "__main__":
+    main()
