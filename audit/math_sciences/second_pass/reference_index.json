@@ -1,0 +1,145 @@
+{
+  "building_id": "math_sciences",
+  "updated": "2026-12-07",
+  "notes": "Second-pass exterior reference index (Rossen, exterior-only mode). Local frame = asset frame (+x east, +y north, metres, origin = manifest placement origin [-181.12, -126.905]). 'measured' = taken from GIS/LiDAR geometry; 'estimated' = photo proportion or aerial reading. First-pass register: research/second_pass/buildings/math_sciences/source_register.json. Copyrighted photos are referenced by URL; the retained low-resolution copies were committed by the first pass (research/second_pass/buildings/math_sciences/sources/); second-pass crops and photo/render comparison sheets stay in the cache folder only.",
+  "references": [
+    {
+      "id": "GIS",
+      "title": "Purdue Campus Building Shapes, FeatureServer layer 0, FID 227",
+      "provider": "Purdue University campus GIS (ArcGIS FeatureServer)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D227&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "author": "Purdue University", "license": "public campus GIS layer (terms of provider)",
+      "retrieved": "2026-10-30", "capture_date": "unknown (live layer)",
+      "shows": ["footprint ring: central block, side zones, west canopy V-notch edge, SW/NW/south projections, neck, north wing"],
+      "viewpoint": "plan (nadir)",
+      "local_path": "research/second_pass/buildings/math_sciences/sources/purdue_footprint_live_2026-10-30.geojson; audit/math_sciences/second_pass/research/footprint_local.json",
+      "use": "measured footprint and canopy notch vertices"
+    },
+    {
+      "id": "LIDAR2018",
+      "title": "Indiana statewide LiDAR 2018, tile in2018_29951885_12 (COPC), clipped to the building",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP distribution",
+      "url": "https://registry.opendata.aws/in-lidar/ (tile in2018_29951885_12)",
+      "author": "State of Indiana", "license": "public domain / open data",
+      "retrieved": "2026-10-30 (clip retained by first pass); re-analysed 2026-12-07", "capture_date": "2018-04-20",
+      "shows": ["roof heights: central coping 37.1, central roof 36.48, side-zone roof ~33.0 / coping 33.3-33.4", "35.5 m side-zone element", "penthouse screen to 40.5, plant ~39.6", "east canopy extent to x 19.6", "south projection 4.4-7.6", "north wing 5.76-5.92"],
+      "viewpoint": "nadir point cloud, ~0.5 m spacing",
+      "local_path": "research/second_pass/buildings/math_sciences/data/lidar/in2018_29951885_12.math_sciences_clip.laz; audit/math_sciences/second_pass/research/lidar_heightmap.png; lidar_zones.json; lidar_edges.txt",
+      "use": "measured heights and roof zones"
+    },
+    {
+      "id": "AERIAL_Z20",
+      "title": "Esri World Imagery tiles, zoom 20 mosaic over the building",
+      "provider": "Esri World Imagery (tools/tiles.py)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "author": "Esri, Maxar, Earthstar Geographics and the GIS user community", "license": "Esri World Imagery terms (attribution)",
+      "retrieved": "2026-12-07", "capture_date": "unknown",
+      "shows": ["roof layout", "central roof cross bands", "penthouse screen and plant clusters", "35.5 m element line and rungs", "west/east canopies", "south projection roof units", "north wing roof"],
+      "viewpoint": "near-nadir; building lean ≈0.21 x height towards north",
+      "local_path": "audit/math_sciences/second_pass/sources/aerial_z20_clean.jpg; audit/math_sciences/second_pass/research/aerial_z20_overlay.jpg",
+      "use": "estimated plan positions of roof features"
+    },
+    {
+      "id": "AERIAL_FIRSTPASS",
+      "title": "Esri World Imagery export with GIS footprint overlay (first pass)",
+      "provider": "Esri World Imagery", "url": "see research/second_pass/buildings/math_sciences/sources/aerial_export.json",
+      "author": "Esri and partners", "license": "Esri World Imagery terms (attribution)",
+      "retrieved": "2026-10-30", "capture_date": "unknown",
+      "shows": ["footprint registration", "roof"], "viewpoint": "near-nadir",
+      "local_path": "research/second_pass/buildings/math_sciences/sources/aerial_world_imagery.png; aerial_footprint_overlay.png",
+      "use": "footprint registration check"
+    },
+    {
+      "id": "HIST823",
+      "title": "Purdue eArchives, Mathematical Sciences Building exterior photograph, item 823",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/823/",
+      "author": "unknown (Purdue University Libraries)", "license": "Copyright Purdue University Libraries (not redistributed beyond the first-pass retained copy)",
+      "retrieved": "2026-10-30 (first pass); re-inspected 2026-12-07", "capture_date": "undated (1960s-70s, B&W print)",
+      "shows": ["south face of central block with paired strip", "east long face: 5 pairs + singles, coping drops, feet", "side-zone setback and lower coping", "east ground storey canopy/fascia, columns, storefront", "south projection"],
+      "viewpoint": "ground level south-east of the building, approx. local (42, -72, 1.7) looking NW to (6, -6, 17), ~35 mm",
+      "local_path": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_823.jpg (first-pass copy); crops in cache only",
+      "use": "estimated rhythm, proportions, cross-ratios"
+    },
+    {
+      "id": "HIST824",
+      "title": "Purdue eArchives, Mathematical Sciences Building exterior view (design illustration), item 824",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/824/",
+      "author": "unknown (architect's illustration)", "license": "Copyright Purdue University Libraries",
+      "retrieved": "2026-10-30 (first pass); re-inspected 2026-12-07", "capture_date": "undated design illustration",
+      "shows": ["west long face elevation-like view: 5 pairs at ~6.1 m, single columns, end distances", "coping drops per strip", "louvre band in central upper wall (y ≈ -15.3..2.7)", "ground canopy and columns", "north wing"],
+      "viewpoint": "west of the building, approx. local (-110, -6, 14) looking east, long lens",
+      "local_path": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_824.jpg (first-pass copy); crops in cache only",
+      "use": "estimated rhythm and proportions (design illustration; simplified pane pattern)"
+    },
+    {
+      "id": "STATS",
+      "title": "Purdue Statistics department photo of the Math Building",
+      "provider": "Purdue Department of Statistics",
+      "url": "https://www.stat.purdue.edu/external_relations/statcom/getting_started.html",
+      "image_url": "https://www.stat.purdue.edu/images/about/Math-Bldg-.jpg",
+      "author": "unknown (Purdue Statistics)", "license": "Purdue University (small departmental image, first-pass retained copy)",
+      "retrieved": "2026-10-30 (first pass); re-inspected 2026-12-07", "capture_date": "unknown (colour, modern)",
+      "shows": ["west long face south end: brick colour, white strip frames, two panes per floor, single column south of the first pair", "fascia, columns, SW projection"],
+      "viewpoint": "ground level south-west, approx. local (-28, -44, 1.7) looking NE to (-5.5, -14, 16)",
+      "local_path": "research/second_pass/buildings/math_sciences/sources/purdue_statistics_math_building.jpg (196 x 258 px)",
+      "use": "colour/material reference; estimated cross-ratio"
+    },
+    {
+      "id": "FLICKR_4062109632",
+      "title": "John Feister, Math Building - Purdue University",
+      "provider": "Flickr", "url": "https://www.flickr.com/photos/ataindy/4062109632/",
+      "author": "John Feister", "license": "All rights reserved (not retained)",
+      "retrieved": "inspected in a prior audit session", "capture_date": "2009-09-26 (owner-stated)",
+      "shows": ["general exterior (per prior audit)"], "viewpoint": "unknown (no GPS)",
+      "local_path": null, "use": "not used for measurements in the second pass"
+    },
+    {
+      "id": "RCAC2024",
+      "title": "MATH Data Center Renovation, Purdue Board of Trustees project brief",
+      "provider": "Purdue Board of Trustees",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2024/06.%20aug/pfc/MATH%20Data%20Center.pdf",
+      "author": "Purdue University", "license": "public document", "retrieved": "2026-10-30 (first pass)", "capture_date": "2024-07-23",
+      "shows": ["scope: ground/basement data-centre expansion eastward, new east-wall glass window (planned May 2025 - Feb 2026)"],
+      "viewpoint": "n/a (text)", "local_path": null, "use": "context; recent east ground-storey change (position undocumented)"
+    },
+    {
+      "id": "RCAC2026",
+      "title": "MATH Datacenter Renovation Progress, RCAC news 7787",
+      "provider": "Purdue RCAC", "url": "https://db.rcac.purdue.edu/news/7787",
+      "image_url": "https://www.rcac.purdue.edu/files/MATH-DC-Renovation-Article/Math-DC-New.png",
+      "author": "Purdue RCAC", "license": "Purdue University", "retrieved": "2026-10-30 (first pass)", "capture_date": "2026-08",
+      "shows": ["view from inside the data centre through showcase glazing (not an exterior elevation)"],
+      "viewpoint": "interior", "local_path": "research/second_pass/buildings/math_sciences/sources/math_dc_showcase_window_progress_2026-08.png",
+      "use": "context only"
+    },
+    {
+      "id": "MATH",
+      "title": "Mathematical Sciences Building, Purdue Department of Mathematics",
+      "provider": "Purdue Department of Mathematics", "url": "https://www.math.purdue.edu/about/building",
+      "author": "Purdue University", "license": "public web page", "retrieved": "2026-10-30 (first pass)", "capture_date": null,
+      "shows": ["building use, MATH 199 West Dock address"], "viewpoint": "n/a", "local_path": null, "use": "identity"
+    },
+    {
+      "id": "ARCHITECTURE",
+      "title": "Mathematical Sciences Building corporate history, Purdue Archives",
+      "provider": "Purdue Archives", "url": "https://archives.lib.purdue.edu/agents/corporate_entities/672",
+      "author": "Purdue University Libraries", "license": "catalog text", "retrieved": "2026-10-30 (first pass, search snippet)", "capture_date": null,
+      "shows": ["described as a 10-story building"], "viewpoint": "n/a", "local_path": null, "use": "storey-count cross-check (10 storeys incl. ground; F10 only in the central block)"
+    },
+    {
+      "id": "TIMELINE",
+      "title": "Purdue Historical Timeline", "provider": "Purdue University Libraries",
+      "url": "https://collections.lib.purdue.edu/timelines/puhistorical", "author": "Purdue University Libraries", "license": "public web page",
+      "retrieved": "2026-10-30 (first pass)", "capture_date": null,
+      "shows": ["Mathematics department moved into the new Math Building in 1967"], "viewpoint": "n/a", "local_path": null, "use": "date context"
+    },
+    {
+      "id": "TOUR",
+      "title": "Purdue Admissions daily visits", "provider": "Purdue Admissions", "url": "https://ontour.admissions.purdue.edu/daily-visits/",
+      "author": "Purdue University", "license": "public web page", "retrieved": "2026-10-30 (first pass)", "capture_date": null,
+      "shows": ["mentions the passage between buildings (no dimensions)"], "viewpoint": "n/a", "local_path": null, "use": "context only"
+    }
+  ]
+}

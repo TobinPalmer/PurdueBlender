@@ -1,35 +1,42 @@
 # Math Sciences second pass - tower facades, copings, rooftop. Exec'd by build_math_sciences_second_pass.py
 # Uses globals from the lib + main: MB, Facade, rect_fill, FL, COLL, ROOT, M (material name dict)
 
-GROUPS_Y = [-16.8, -10.7, -4.55, 1.5, 7.6]
-SINGLES_Y = [-22.85, 10.8]
+import math
+
+# Pair / single positions measured from photos HIST824 (W face, 5 pairs at ~6.1 m), HIST823 and STATS
+# (cross-ratios); the GIS canopy V-notches fall on the piers BETWEEN pairs (module boundaries MODB).
+GROUPS_Y = [-19.65, -13.55, -7.45, -1.35, 4.75]
+SINGLES_Y = [-23.65, 9.3]
+MODB = [-21.65, -16.6, -10.5, -4.4, 1.7, 7.0]
 STRIP_W, STRIP_OFF, JAMB = 0.95, 0.875, 0.13
 SZ_W, SZ_E, SZ_S, SZ_N = -5.55, 17.35, -27.05, 13.35
 CB_W, CB_E, CB_S, CB_N = -2.60, 14.45, -28.40, 14.75
 SZ_COPE0, SZ_COPE1, SZ_DECK = 32.70, 33.40, 33.00
 CB_COPE0, CB_COPE1, CB_DECK = 36.40, 37.10, 36.484
-DROP = 0.60
+DROP, DROP_W, FOOT, BAR = 0.90, 0.08, 0.60, 0.08  # coping drop, drop overhang/side, white foot, half bar
 
 
 def strip(F, mb, uc, z_bot, z_top, floors, top_floor_end):
     """Full-height paired-strip slot: brick hole uc+-STRIP_W/2 from z_bot to z_top (coping bottom)."""
     u0, u1 = uc - STRIP_W / 2, uc + STRIP_W / 2
     zd = z_top - DROP
-    F.reveal(mb, M["white"], u0, u1, z_bot, zd, 0.0, 0.04, "lrb")
-    F.slab(mb, M["white"], u0, u1, zd, z_top, -0.025, 0.04)  # coping drop
+    zf = z_bot + FOOT
+    F.reveal(mb, M["white"], u0, u1, zf, zd, 0.0, 0.04, "lr")
+    F.slab(mb, M["white"], u0 - DROP_W, u1 + DROP_W, zd, z_top, -0.025, 0.04)  # coping drop (HIST824)
+    F.slab(mb, M["white"], u0 - DROP_W, u1 + DROP_W, z_bot, zf, -0.025, 0.04)  # white foot block (HIST823)
     pu0, pu1 = u0 + JAMB, u1 - JAMB
     panes = []
     for i, f in enumerate(floors):
         fn = floors[i + 1] if i + 1 < len(floors) else top_floor_end
         h = fn - f
-        lo0 = max(f + 0.06, z_bot + 0.10)
-        lo1 = f + h * 0.5 - 0.05
-        up0, up1 = f + h * 0.5 + 0.05, min(fn - 0.06, zd - 0.06)
+        lo0 = max(f + BAR, zf + 0.06)
+        lo1 = f + h * 0.5 - BAR
+        up0, up1 = f + h * 0.5 + BAR, min(fn - BAR, zd - 0.06)
         if lo1 - lo0 > 0.2:
             panes.append((pu0, pu1, lo0, lo1, "spandrel"))
         if up1 - up0 > 0.2:
             panes.append((pu0, pu1, up0, up1, "glass"))
-    F.wall(mb, M["frame"], u0, u1, z_bot, zd, [p[:4] for p in panes], depth=0.04)
+    F.wall(mb, M["frame"], u0, u1, zf, zd, [p[:4] for p in panes], depth=0.04)
     for a, b, c, d, kind in panes:
         F.reveal(mb, M["frame"], a, b, c, d, 0.04, 0.10)
         F.rect(mb, M["glass"] if kind == "glass" else M["spandrel"], a, b, c, d, depth=0.10)
@@ -105,7 +112,7 @@ def build_tower():
             F = Facade((CB_E, SZ_S), (CB_E, SZ_N)); uy = lambda y: y - SZ_S
         holes = []
         for i in range(30):
-            yc = -16.29 + 0.62 * i
+            yc = -15.12 + 0.608 * i  # band y -15.3..2.7 (HIST824 top crop)
             for zc in (34.0, 34.6, 35.2, 35.8):
                 u = uy(yc)
                 h = (u - 0.18, u + 0.18, zc - 0.18, zc + 0.18)
@@ -138,32 +145,40 @@ def build_tower():
     rf.hrect(M["membrane"], SZ_W + 0.25, CB_W, SZ_S + 0.25, SZ_N - 0.25, SZ_DECK)
     rf.hrect(M["membrane"], CB_E, SZ_E - 0.25, SZ_S + 0.25, SZ_N - 0.25, SZ_DECK)
     PX0, PX1, PY0, PY1, PTOP = 3.8, 8.1, -25.5, 8.0, 40.50
-    for yc in (5.4, -6.9, -18.8):
-        rf.box(M["curb"], CB_W + i_, PX0, yc - 0.2, yc + 0.2, CB_DECK, CB_DECK + 0.25, skip=("-z",))
-        rf.box(M["curb"], PX1, CB_E - i_, yc - 0.2, yc + 0.2, CB_DECK, CB_DECK + 0.25, skip=("-z",))
+    for yc in (5.4, -6.9, -18.8):  # light cross bands ~0.9-1.1 m wide (z20 aerial)
+        rf.box(M["curb"], CB_W + i_, PX0, yc - 0.45, yc + 0.45, CB_DECK, CB_DECK + 0.15, skip=("-z",))
+        rf.box(M["curb"], PX1, CB_E - i_, yc - 0.45, yc + 0.45, CB_DECK, CB_DECK + 0.15, skip=("-z",))
     # penthouse screen walls (ribbed light metal) + HVAC + north room
     t = 0.15
     for (x0, x1, y0, y1) in [(PX0, PX1, PY0, PY0 + t), (PX0, PX1, PY1 - t, PY1),
                              (PX0, PX0 + t, PY0 + t, PY1 - t), (PX1 - t, PX1, PY0 + t, PY1 - t)]:
         rf.box(M["screen"], x0, x1, y0, y1, CB_DECK, PTOP, skip=("-z",))
-    y = PY0 + 0.6
-    k = 0
-    while y + 2.4 < 4.3:
-        L = 2.4 if k % 3 else 3.2
-        rf.box(M["hvac"], PX0 + 0.55, PX1 - 0.55, y, y + L, CB_DECK, 39.55 - 0.3 * (k % 2), skip=("-z",))
-        rf.box(M["hvac_dark"], PX0 + 1.1, PX1 - 1.1, y + 0.3, y + L - 0.3, 39.55 - 0.3 * (k % 2), 39.60 - 0.3 * (k % 2), skip=("-z",))
-        y += L + 0.9
-        k += 1
+    # plant inside the screen (z20 aerial): north + middle clusters of small light units in two rows,
+    # a round fan and a dark box to the south (sizes estimated)
+    cols = [(PX0 + 0.45, PX0 + 1.85), (PX1 - 1.85, PX1 - 0.45)]
+    for (ya, yb) in [(-2.8, 4.3), (-13.6, -6.8)]:
+        y, k = ya, 0
+        while y + 1.3 <= yb + 1e-6:
+            for j, (a, b) in enumerate(cols):
+                top = 39.0 + 0.3 * ((k + j) % 3)
+                rf.box(M["hvac"], a, b, y, y + 1.3, CB_DECK, top, skip=("-z",))
+                rf.box(M["hvac_dark"], a + 0.25, b - 0.25, y + 0.25, y + 1.05, top, top + 0.05, skip=("-z",))
+            y += 1.75
+            k += 1
+    ring = lambda r: [(5.95 + r * math.cos(2 * math.pi * q / 16), -17.0 + r * math.sin(2 * math.pi * q / 16)) for q in range(16)]
+    rf.prism(M["hvac"], ring(1.0), CB_DECK, 38.2, bottom=False)
+    rf.prism(M["hvac_dark"], ring(0.8), 38.2, 38.25, bottom=False)
+    rf.box(M["hvac_dark"], PX0 + 0.5, PX1 - 0.5, -23.3, -20.7, CB_DECK, 38.6, skip=("-z",))
     rf.box(M["screen"], PX0 + t, PX1 - t, 4.6, 4.75, CB_DECK, PTOP - 0.1, skip=("-z",))
     rf.hrect(M["membrane"], PX0 + t, PX1 - t, 4.75, PY1 - t, PTOP - 0.1)
-    # side-zone 35.5 m element (LiDAR 2018 / aerial; nature unverified) + cross curbs
-    for (ex0, ex1, cx0, cx1) in [(-5.10, -4.35, -4.35, CB_W), (16.15, 16.90, CB_E, 16.15)]:
-        rf.box(M["metal"], ex0, ex1, SZ_S + 0.45, SZ_N - 0.45, SZ_DECK, 35.45, skip=("-z", "+z"))
-        rf.box(M["hvac_dark"], ex0 - 0.04, ex1 + 0.04, SZ_S + 0.41, SZ_N - 0.41, 35.45, 35.55, skip=("-z",))
-        yc = SZ_S + 1.6
-        while yc < SZ_N - 1.0:
-            rf.box(M["curb"], cx0, cx1, yc - 0.1, yc + 0.1, SZ_DECK, SZ_DECK + 0.45, skip=("-z",))
-            yc += 3.05
+    # side-zone 35.5 m element (LiDAR 2018: continuous, top ~35.5; z20 aerial: thin light line at x ~-4.9..-4.6)
+    # modelled as a thin light ribbed screen + low rungs to the central block at the module boundaries.
+    # Nature unverified (human-review item).
+    for (xc, cx0, cx1) in [(-4.75, -4.60, CB_W), (16.45, CB_E, 16.30)]:
+        rf.box(M["screen"], xc - 0.15, xc + 0.15, SZ_S + 0.40, SZ_N - 0.40, SZ_DECK, 35.45, skip=("-z", "+z"))
+        rf.box(M["metal"], xc - 0.18, xc + 0.18, SZ_S + 0.37, SZ_N - 0.37, 35.45, 35.52, skip=("-z",))
+        for yc in MODB:
+            rf.box(M["curb"], cx0, cx1, yc - 0.12, yc + 0.12, SZ_DECK, SZ_DECK + 0.40, skip=("-z",))
     objs = []
     for mb in (br, win, cp, rf):
         objs += mb.build(COLL, ROOT)

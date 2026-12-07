@@ -47,7 +47,7 @@ def build_ground():
     g.box(W, SZ_W - 0.25, SZ_W, 7.217, SZ_N, 2.95, 4.40)  # flush fascia band north of the half notch
     # --- east canopy (LiDAR extent, clipped to manifest bound x<=18.58) ---
     e = [(18.55, -20.2)]
-    for yc in GROUPS_Y:
+    for yc in MODB[1:5]:  # notches on the piers between pairs (mirrors the GIS west edge)
         e += [(18.55, yc - 0.875), (17.60, yc - 0.275), (17.60, yc + 0.275), (18.55, yc + 0.875)]
     e += [(18.55, 11.0)]
     epoly = _ccw(e + [(SZ_E, 11.0), (SZ_E, -20.2)])
@@ -61,9 +61,9 @@ def build_ground():
         g.box(W, SZ_E - 0.5, SZ_E, yc - 0.25, yc + 0.25, 0.0, 2.95, skip=("-z", "+z"))
     # storefronts
     Fw = Facade((-4.30, 12.40), (-4.30, -20.2))
-    storefront(Fw, g, 0.0, Fw.L, 0.0, 2.95, doors=(12.40 - (-19.0), 12.40 - (-4.55)))
+    storefront(Fw, g, 0.0, Fw.L, 0.0, 2.95, doors=(12.40 - (-16.6), 12.40 - (-4.4)))
     Fe = Facade((16.10, -20.2), (16.10, 12.0))
-    storefront(Fe, g, 0.0, Fe.L, 0.0, 2.95, doors=(-4.55 + 20.2, 1.5 + 20.2))
+    storefront(Fe, g, 0.0, Fe.L, 0.0, 2.95, doors=(-4.4 + 20.2, 1.7 + 20.2))
     # solid white end bays / ground boxes
     g.box(W, SZ_W, -4.30, -21.46, -20.2, 0.0, 2.95, skip=("-z",))
     g.box(W, SZ_W, -4.30, 12.40, SZ_N, 0.0, 2.95, skip=("-z",))
@@ -146,7 +146,7 @@ def build_support():
     side_floors = FL[:8]
     tops_side = FL[1:8] + [SZ_DECK - 0.40]
     tops_cb = FL[1:9] + [CB_DECK - 0.40]
-    parts_y = [-19.8, -13.75, -7.625, -1.525, 4.55, 9.2]
+    parts_y = list(MODB)  # partitions on the piers between window pairs
     for i, f in enumerate(side_floors):
         zc = tops_side[i] - 0.20
         if abs(f - FL[1]) < 1e-6:  # F03 library floor: keep existing interior, add plate ceiling only

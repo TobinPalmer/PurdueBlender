@@ -129,7 +129,7 @@
    "delta_m": [
     9.0,
     0.0,
-    0.0
+    -0.4
    ],
    "regex": "^MATH_175_",
    "top_level_moved": [
@@ -875,7 +875,7 @@
   "min": [
    -18.815,
    -33.995,
-   0.0
+   -0.005
   ],
   "max": [
    18.58,
@@ -891,6 +891,6 @@
  "object_count_collection": 582,
  "object_count_total": 761,
  "saved": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\math_sciences.blend",
- "sha256": "e8ecb81eeda9820f8535dea35ebe0ebfb24d670493be00a3f449af6e96e86e50",
- "bytes": 869008
+ "sha256": "ccef5dcf7875ac36a67f55287c10d99be7a7a3d860702f227a619aa10df3808e",
+ "bytes": 866578
 }
