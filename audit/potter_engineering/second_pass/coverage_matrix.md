@@ -9,7 +9,7 @@ Legend: **P** = primary evidence (dimensions or counts taken from it), **S** = s
 | Face / feature (local extent) | sv_north_entry_2017 | sv_north_panels_2017 | sv_northwest_loading_2017 | sv_southeast_entry_2017 | sv_south_distant_2017 | archives_166 | purdue_exterior | study photos (terrace, ramp, dock) | plans_2016 (wall strips) | lidar_2018 | esri_aerial / gis_footprint | Coverage verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | North precast face y 51.75, x 18.3-48.2 | S | P (module, window rows, hood, F1 brick + small windows) | S | - | - | S | - | - | P (fin ticks, F1 piers/windows) | P (parapet 14.3) | P | good |
-| NE entrance bay + canopy, x 48.2-58.3, y 51.2-54 | P (doors, canopy, fascia) | - | - | - | - | P (canopy, doors, brick bay) | - | - | P (vestibule 1H03) | P (canopy ~4.9 m) | P | good |
+| NE entrance bay + canopy, x 48.2-58.3, y 51.2-54 | P (doors, canopy, fascia) | - | - | - | - | P (canopy, doors, brick bay) | - | - | P (vestibule 1H03) | P (canopy top ~3.5-4 m; uncertain) | P | good |
 | NE "D" stair tower x 48.2-52.7, y 51.75-59.4 | P | S | - | - | - | P | - | - | P (1S02/BS02) | P (13.5 roof, 14.3 coping) | P | good |
 | East precast face x 58.3, y 2.67-51.19 | S (oblique) | - | - | S (oblique) | - | S | P (oblique, module + rows) | - | P (fin ticks: ~30 modules) | P | P | moderate (obliques only) |
 | SE entrance bay, canopy, steps, x 52.7-59, y -2..2.67 | - | - | - | P (doors, posts, steps, rails) | S | - | P | S (ramp) | P (vestibule 1H02) | P | P | good |
@@ -31,9 +31,9 @@ Legend: **P** = primary evidence (dimensions or counts taken from it), **S** = s
 
 | Space / item | plans_2016 (registered pages 51-56) | study_text | lidar_2018 / photos | Coverage verdict |
 | --- | --- | --- | --- | --- |
-| Floor levels F1 +0.61, F2 +4.88, F3 +9.14, roof +13.41, basement -4.06 | S (level count; stair flights) | S (waffle slab, floor heights via GIS levels 0/14/28/42 ft) | P (entrance steps, window rows, parapet) | good (F1 offset +/-0.15 m) |
+| Floor levels F1 +0.61, F2 +4.88, F3 +9.14, roof +13.41, basement -4.06, mezzanine -1.72 | S (level count; stair flights) | P (study p. 57 floor-to-floor: basement-F1 15'-4", basement-mezzanine 7'-8", F1-F2-F3-roof 14'-0"; waffle slab) | P (entrance steps, window rows, parapet) | good (F1 offset +/-0.15 m) |
 | Basement rooms, corridors BH01/BH02, high-bay B060/B060A, west rooms B047-B049 | P | S | - | good |
-| Mezzanine M060 + MS04/ME02 | P | - | - | good |
+| Mezzanine M060 + MS04/ME02 (steel stack deck at -1.72 inside basement room B060A) | P | P (p. 57 area 3,712 sf and 7'-8" floor-to-floor; p. 61 steel stack framing, head about 7'-5") | - | good |
 | First floor: room 141 (3,278 sf), 160 open area (7,789 sf), offices 151-158, corridor 1H01, vestibules 1H02/1H03/1H04, stairs 1S01-1S05, elevators 1E01/1E02 | P | P (141 = Siegesmund Engineering Library in 2016) | S (SMART Lab page: "POTR lab", POTR #141, 12 workstations, post-2017) | good |
 | Malott Commons | - (not labelled) | P (exists, shared common area) | - | **location estimated** (1H01 east lobby) |
 | Second floor ring corridor 2H01, labs, offices 204-228, K.S. Fu Room 234 (1,469 sf) | P | P (K.S. Fu Room seats 50) | - | good |

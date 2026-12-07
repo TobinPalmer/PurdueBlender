@@ -259,7 +259,7 @@
    "shows": [
     "basement, mezzanine, first, second, third and penthouse room plans with areas",
     "exterior wall fins/window ticks per face and floor",
-    "stairs, elevators, corridors, signature rooms (K.S. Fu Room 234, library 160, lobby)"
+    "stairs, elevators, corridors, signature rooms (K.S. Fu Room 234, room 141 = Siegesmund Engineering Library in 2016, open area 160, lobby/corridor 1H01)"
    ],
    "registration": "similarity transform x_local = tx - s*y_pdf, y_local = ty - s*x_pdf fitted to the GIS footprint (IoU 0.78-0.86; s 0.1665-0.1675 m/pt)",
    "local_path": [
@@ -335,12 +335,31 @@
    "shows": [
     "precast panels 5'-4\" module, windows 5.4 sf, 1'-4\" precast overhang, brick cavity veneer",
     "waffle slab, dropped acoustic ceilings, terrazzo first-floor corridors",
-    "K.S. Fu Room 234 seats 50; Siegesmund Library 160; Malott Commons lobby"
+    "K.S. Fu Room 234 seats 50; Siegesmund Engineering Library in room 141 (pp. 116, 140; to move to WALC); Malott Commons is a common area shared by the Potter Center; floor-to-floor heights and floor areas (p. 57); steel stack framing in the SW basement with head height about 7'-5\" (p. 61)"
    ],
    "local_path": "research/second_pass/buildings/potter_engineering/sources/potter_study.pdf"
   },
   {
-   "id": "web_facts",
+   "id": "smart_lab_facilities",
+    "type": "text (web page)",
+    "url": "https://www.smart-laboratory.org/facilities/facilities.html",
+    "provider": "SMART Laboratory (Purdue research group) facilities page",
+    "author": "SMART Laboratory",
+    "license": "web page text; short factual summary only",
+    "retrieved": "2026-12-07",
+    "capture_date": "unknown (after the library moved out in 2017)",
+    "shows": [
+     "post-2017 use of F1 room 141: 'POTR lab', a large open space and lab complex in the Potter Engineering Center with 12 workstations, a meeting table and tools; caption 'POTR Lab facility (POTR #141)'",
+     "the page's visual is a video embed; no still image was kept"
+    ],
+    "interior_spaces": [
+     "F1 room 141"
+    ],
+    "viewpoint": null,
+    "local_path": null
+   },
+   {
+    "id": "web_facts",
    "type": "text (search_web summaries)",
    "url": "search_web 2026-12-07",
    "provider": "Purdue pages / news via search",
