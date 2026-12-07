@@ -66,6 +66,14 @@ vanishing point: the lead used x -646.8, my course-period and solve checks give 
 - Course C = 0.2032/3 m; soffit 39C; band 3+6+1+6+3 courses (REF-13); brick top 58C; coping 4.0585 m.
 - Storefront rails 0.10/0.725/1.385/2.045 m; window graphic word sizes re-estimated for 1.38 m panels.
 - Downlights at u -8.2/-5.8/-3.4 (v -12.49); camera beside Pier 1 at u -9.25.
+- Band underside: dark brown painted steel, not brick. Evidence: `evidence/ref02_band_underside_4x.jpg`
+  (REF-02 native x 70-270, y 90-190): the strip below the lower soldier course is uniform dark brown
+  (mean sRGB 45/31/31) with no mortar joints, while the soldiers above show white joints.
+- Two precast concrete benches in front of the storefront, u -7.60..-6.60 and -5.65..-4.65, 1.0 x
+  0.45 m, seat top 0.55 m on a recessed 0.20 m base, back 0.19 m off the glass (estimate). Evidence:
+  `evidence/ref01_benches_3x.jpg` (REF-01 native x 930-1200, y 520-700): seats at x 957-996 and
+  1035-1077, mapped on the storefront ruler (corner column 967-982 = u -7.50..-7.13) plus a 0.2-0.3 m
+  parallax correction; REF-02 shows the same two benches.
 
 ## Decisions (unchanged unless noted in change_log.md)
 

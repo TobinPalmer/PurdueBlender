@@ -277,6 +277,8 @@ def make_materials():
     M["glass"] = mat_plain("PGSC | tinted storefront glass", (0.08, 0.10, 0.10), 0.02, 0.0,
                            Transmission_Weight=0.85, IOR=1.5)
     M["soffit"] = mat_plain("PGSC | painted arcade soffit", (0.753, 0.716, 0.610), 0.85)
+    M["lintel"] = mat_plain("PGSC | dark brown painted steel band underside", (0.12, 0.065, 0.06), 0.55)
+    M["bench"] = mat_plain("PGSC | precast concrete bench", (0.55, 0.51, 0.42), 0.85)
     M["letters"] = mat_plain("PGSC | off-white dimensional letters", (0.83, 0.83, 0.77), 0.35)
     M["roof"] = mat_plain("PGSC | tan roof membrane", (0.305, 0.262, 0.188), 0.9)
     M["lens"] = mat_plain("PGSC | recessed downlight lens", (0.9, 0.88, 0.8), 0.3, 0.0,
@@ -456,7 +458,7 @@ def build_arcade(M, coll):
     for key, z0, z1 in BAND:
         m = M[key]
         zr = z0 - C if key == "brick" else z0      # stretcher zones: no common-bond header row
-        bot = M["brick"] if z0 == BAND[0][1] else None
+        bot = M["lintel"] if z0 == BAND[0][1] else None   # REF-02: smooth dark brown, no joints
         mb.box(U_NW, U_SE, VF, VF + T_F, z0, z1, [m, m, m, m], bot=bot, zref=zr,
                skip_top=True, skip_bot=bot is None)
         mb.box(U_NW, U_NW + T_F, VF + T_F, V_G, z0, z1, [None, m, None, m], bot=bot, zref=zr,
@@ -466,7 +468,8 @@ def build_arcade(M, coll):
     emit("PGSC brick fascia band (soldier, stretcher, header, stretcher, soldier)", mb, coll,
          "exterior_band", "REF-13 course recount of REF-01: soldier 2.64-2.84, 6 stretcher courses, "
          "header course 3.25-3.32, 6 stretcher courses, soldier 3.73-3.93 (modular course counts); "
-         "returns along the NW face to the garage edge (PRIOR-SV) and closes at the SE end (v2)")
+         "returns along the NW face to the garage edge (PRIOR-SV) and closes at the SE end (v2); "
+         "underside dark brown painted steel (REF-02 4x crop: uniform, no mortar joints)")
     mb = MB()
     c = M["coping"]
     mb.box(U_NW - COP_OVER, U_SE + COP_OVER, VF - COP_OVER, VF + T_F + 0.02, Z_BRICK_TOP, Z_COPING, c)
@@ -711,6 +714,17 @@ def build_details(M, coll):
     mb.box(cu - 0.05, cu + 0.13, cv - 0.045, cv + 0.045, Z_SLAB0 - 0.20, Z_SLAB0 - 0.11, M["camera"])
     emit("PGSC security camera under the soffit", mb, coll, "exterior_fixtures",
          "REF-02 black security camera hanging from the soffit next to Pier 1 (size estimate)")
+    mb = MB()
+    for b0, b1 in BENCH_U:                 # seat block on a recessed base, 0.19 m off the glass
+        v1 = V_SF - 0.19
+        v0 = v1 - 0.45
+        mb.box(b0 + 0.10, b1 - 0.10, v0 + 0.08, v1 - 0.08, 0.0, 0.20, M["bench"],
+               skip_top=True, skip_bot=True)
+        mb.box(b0, b1, v0, v1, 0.20, 0.55, M["bench"])
+    emit("PGSC precast concrete benches at the storefront", mb, coll, "exterior_site",
+         "REF-01/REF-02: two light precast concrete block benches on recessed bases in front of "
+         "the lobby storefront; u from REF-01 against the storefront ruler with parallax, size "
+         "from REF-01 proportions (estimate)")
 
 
 def build_sign(M, coll):
@@ -724,6 +738,7 @@ def build_sign(M, coll):
 
 
 SIGN_U0, SIGN_LEN = -9.40, 5.29
+BENCH_U = [(-7.60, -6.60), (-5.65, -4.65)]   # REF-01 x 957-996 / 1035-1077 (estimate)
 SIGN_CAP = 3 * C
 SIGN_Z = 42 * C + 0.01
 
