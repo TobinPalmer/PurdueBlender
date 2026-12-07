@@ -122,10 +122,13 @@ def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
         window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
 
 
-def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.07):
-    """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with close vertical fins (~1.07 m;
-    ~25 visible on the west face) between a sill band and a plain cornice, over a dark brick base; no windows.
-    East/north faces assumed to match the west [Est]. ext_end closes the cornice at a convex corner."""
+def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.8):
+    """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with vertical fins between a sill
+    band and a plain cornice, over a dark brick base; no windows. Fin pitch 1.8 m [M/Est, 2026-12-07 ~23:26Z]:
+    cam18 autocorrelation gives a 19 px period on the west face (~10.4-11.7 px/m there -> 1.6-1.8 m) and 10-11 px
+    on the ~70 px south face (6.5-7 bays of 12.6 m); research README counts 15 W / 6 S (~2.1 m). The earlier
+    1.07 m pitch drew about twice as many fins as the photo shows. East/north faces assumed to match the west
+    [Est]. ext_end closes the cornice at a convex corner."""
     F, L = seg_frame(x0, y0, x1, y1)
     e = 0.12 if ext_end else 0.0
     if z0 < zb:

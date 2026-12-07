@@ -161,8 +161,9 @@ The r02 renders were not finalized or committed.
   named in a source, Est = estimate.
 - **Asset SHA-256:** __R03_SHA__
 - **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
-  ~23:15Z after the brick material change below, while the job was still waiting for a slot; the module sha256 values
-  are in its docstring), built from the first-pass base in one Blender session with
+  ~23:15Z after the brick material change below and again at ~23:27Z after the penthouse fin pitch change, both while
+  the job was still waiting for a slot; the module sha256 values are in its docstring and matched the live files after
+  each rewrite), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
   sections now render at 12 samples in a second details step). Queued 22:54Z.
 - **Result:** __R03_RESULT__
@@ -177,7 +178,7 @@ The r02 renders were not finalized or committed.
 | NE canopy | x 53.0-57.0 on two precast posts, west fascia, west guard rail | from the tower east wall (x 52.6, embedded 0.1 m) to one brick pier at the east end; 3 north fascia panels; no west fascia; landing reaches the tower door | E: cam68 2020 NE crop |
 | SE canopy | x 54.0-58.8 on two precast posts on the landing edge, west fascia | abuts the SE tower east wall (x 52.6-58.8); 3 south and 2 east fascia panels; no west fascia; one brick pier at the SE corner | E: DSCF1157 (RA7 f); west support unconfirmed (RR8 c) |
 | NW dock canopy | 8 north fascia panels (pitch 1.55) | 6 north panels (pitch 2.05); west return keeps 3 | E: study_2016_loading_dock (RA7 f); Est: west return (RR8 d) |
-| Penthouse walls | windowed walls (Est) | strip: cream precast band with close vertical fins (~1.07 m) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); Est: east and north faces assumed to match |
+| Penthouse walls | windowed walls (Est) | strip: cream precast band with vertical fins at a 1.8 m pitch (S/N 7 bays, E 18, W 2 + 4 + 11) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); M/Est: pitch from cam18 autocorrelation (19 px period on the west face at ~10.4-11.7 px/m, 10-11 px on the ~70 px south face); the research README counts 15 W / 6 S (~2.1 m, RR9 a); Est: east and north faces assumed to match |
 | Roof equipment | first-pass boxes, hatch and small vents | 20 lab exhaust fans on curbs with round stacks, one larger fan, 2 small fans at the north edge, 3 mushroom vents near the west edge, an expansion-joint curb at y 32.2, 3 small hatches on the penthouse | E: IndianaMap ortho 2023 (positions +/-0.7 m), cam18; Est: heights from shadow lengths |
 | West plaza | planter x 6.7-8.7, y 23.3-32.5; benches at y 27/36/40 | planter x 7.1-8.7, y 22.8-31.0 (kept raised; raised vs sunken is open, RR8 a); E-W brick curb with coping at y 26.45-26.75; three small trees in pits at (3.0, 21.3), (5.7, 22.7), (3.3, 24.9); bench moved to y 28.6 | E: civil plan p.67 "West Plaza 3-Tree Planter", ortho 2023, cam18 2015; Est: sizes, tree form |
 | Brick material (every brick face) | `POTR_SP_Brick_RedBrown`: deep red bricks, `Mortar Size` 0.012. Blender draws the mortar band on each side of a brick, so the joint was 24 mm (43 % mortar). r02 renders read mauve-grey: lit south face of the west block, mean sRGB (123,105,99), hue 13 deg, sat 0.19 | 9.6 mm joint (`Mortar Size` 0.0048 on the 203 x 67.7 mm modular grid, 19 % mortar); orange-red bricks (0.31,0.125,0.062)/(0.26,0.103,0.052); mortar (0.38,0.36,0.32). Expected lit-face hue ~20 deg, sat ~0.37 (Est: scaled from the r02 lighting ratio; to be checked in the r03 renders) | M: mean sRGB of crops of archives_166 (boxes 600,60,760,580 and 370,140,555,450: hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38) and r02 `south.png` (box 345,285,435,415); Est: standard 3/8 in joint |
@@ -213,8 +214,9 @@ __R03_QA__
 
 - RR8 (sent 22:49Z): plaza strip raised vs sunken (a), tower egress door width (b), SE canopy west support (c), dock
   west return (d), photos of room 102 / 1H01 and K. S. Fu 234 furnishings (e).
-- RR9 (sent after the r03 job was queued): penthouse fin pitch (model ~1.07 m from my cam18 pixel reading; the research
-  README counts 15 bays west / 6 south), roof equipment per-cluster counts against the 2023 ortho, and the west precast
+- RR9 (sent after the r03 job was queued): penthouse fin pitch (first r03 snapshot ~1.07 m from an earlier cam18 pixel
+  reading; changed to 1.8 m at ~23:27Z from a cam18 autocorrelation while the job was still queued; the research
+  README counts 15 bays west / 6 south, ~2.1 m), roof equipment per-cluster counts against the 2023 ortho, and the west precast
   fin line (CAD x 8.29; modelled 8.70). Discrepancy checklist items 19, 25, 26.
 - Penthouse east and north faces (no photo); roof equipment heights; room 141 layout and pool size.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.
