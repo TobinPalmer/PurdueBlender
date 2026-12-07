@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\lawson_hall.blend",
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "collection": "Asset_lawson_hall",
+  "object_count": 584,
+  "mesh_objects": 582,
+  "bounds_min": [
+    -19.600000381469727,
+    -45.08715057373047,
+    -0.3449999988079071
+  ],
+  "bounds_max": [
+    19.0,
+    44.29999923706055,
+    19.25
+  ],
+  "size_m": [
+    38.599998474121094,
+    89.38714599609375,
+    19.594999313354492
+  ],
+  "blender": "5.2.3 LTS"
+}

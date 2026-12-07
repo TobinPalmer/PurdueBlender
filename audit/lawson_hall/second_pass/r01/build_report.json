@@ -1514,7 +1514,11 @@
     0.97
    ],
    "diag": 3.32,
-   "action": "hidden"
+   "action": "moved",
+   "delta": [
+    0.55,
+    -0.3
+   ]
   },
   {
    "name": "LWSN_R3_Stair_Landing_Upper_1",
@@ -1725,18 +1729,19 @@
   "LWSN_SP_paving",
   "LWSN_SP_precast",
   "LWSN_SP_roof",
+  "LWSN_SP_sframe",
   "LWSN_SP_spandrel",
   "LWSN_SP_stone"
  ],
  "audit_summary": {
-  "moved": 77,
-  "hidden": 5,
+  "moved": 78,
+  "hidden": 4,
   "log_only": 6,
   "near_wall_kept": 2,
   "opening_overlap": 13
  },
- "object_count": 583,
- "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\lawson_hall\\assets\\wip.blend",
- "out_sha256": "0676fb1a02b85e1f56a56940f9b194f37f69e9ccbf5c48ba77724d7dabccabde",
- "out_bytes": 960802
+ "object_count": 584,
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\lawson_hall.blend",
+ "out_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+ "out_bytes": 973142
 }
