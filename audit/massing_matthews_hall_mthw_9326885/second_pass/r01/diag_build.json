@@ -1,5 +1,5 @@
 {
- "elapsed_s": 0.5,
+ "elapsed_s": 0.7,
  "objects": [
   {
    "name": "AssetRoot",
@@ -50,8 +50,8 @@
    "name": "MTHW_Main_Door",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1120,
-   "faces": 840,
+   "verts": 2344,
+   "faces": 1758,
    "mats": [
     "MTHW_SP_Door"
    ]
@@ -60,8 +60,8 @@
    "name": "MTHW_Main_Frame",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 5716,
-   "faces": 4268,
+   "verts": 9588,
+   "faces": 7172,
    "mats": [
     "MTHW_SP_Frame"
    ]
@@ -80,8 +80,8 @@
    "name": "MTHW_Main_Gold",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 80,
-   "faces": 60,
+   "verts": 160,
+   "faces": 120,
    "mats": [
     "MTHW_SP_Gold"
    ]
@@ -90,8 +90,8 @@
    "name": "MTHW_Main_Lamp",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 16,
-   "faces": 12,
+   "verts": 40,
+   "faces": 30,
    "mats": [
     "MTHW_SP_Lamp"
    ]
@@ -100,10 +100,20 @@
    "name": "MTHW_Main_Metal",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 48,
-   "faces": 36,
+   "verts": 1656,
+   "faces": 1170,
    "mats": [
     "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Relief",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 32,
+   "faces": 24,
+   "mats": [
+    "MTHW_SP_Relief"
    ]
   },
   {
@@ -118,11 +128,21 @@
    ]
   },
   {
+   "name": "MTHW_Main_Soldier",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 768,
+   "faces": 576,
+   "mats": [
+    "MTHW_SP_SoldierBrick"
+   ]
+  },
+  {
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1180,
-   "faces": 788,
+   "verts": 6032,
+   "faces": 4430,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -141,8 +161,8 @@
    "name": "MTHW_Main_White",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1164,
-   "faces": 837,
+   "verts": 2368,
+   "faces": 1682,
    "mats": [
     "MTHW_SP_White"
    ]
@@ -345,7 +365,7 @@
    "type": "MESH",
    "parent": "AssetRoot",
    "verts": 1248,
-   "faces": 793,
+   "faces": 795,
    "mats": [
     "MTHW_SP_Brick",
     "MTHW_SP_Stone"

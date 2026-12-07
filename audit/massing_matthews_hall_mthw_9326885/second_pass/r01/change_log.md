@@ -7,9 +7,11 @@
 - Evidence: dossier `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/README.md` (research lead; commits
   9d2d0c79, ad81906c = answer 1, 2213a136 = answer 2; sections cited as D<x>, answer 2 as A2), reference photos S01-S21
   in `second_pass/sources/`, GIS FID 235, and the modeler's own measurements on those photos (method below).
-- Express-lane dry run of this builder (in memory, not saved), 17:51 EST: 34 meshes, 14249 faces, 143 cutters, main wall
-  793 faces (fail-loud floor 5 x 143 = 715), 98 bracket pairs, roof top 17.911, bounds (-241.340, -334.119, 0.000)..
-  (-214.076, -255.941, 19.348); `MTHW_Main_Gold` and `MTHW_Main_White` meshes present (`r01/diag_build.json`).
+- Express-lane dry run of this builder (in memory, not saved), 18:27 EST (after the S01 detail pass below): 36 meshes,
+  24372 faces, 143 cutters, main wall 795 faces (fail-loud floor 5 x 143 = 715), 98 bracket pairs, roof top 17.911,
+  bounds (-241.340, -334.002, 0.000)..(-214.076, -255.941, 19.348) (min Y moved 0.117 because the S lanterns now hang
+  on the recessed panels, d 2.03, instead of d 2.15); new meshes `MTHW_Main_Soldier` (576 faces) and
+  `MTHW_Main_Relief` (24 faces) present (`r01/diag_build.json`). Earlier dry run (17:51): 34 meshes, 14249 faces.
 
 ## What r01 builds
 | Element | r01 | Label / source |
@@ -20,9 +22,10 @@
 | Roof | truncated hip 28.8 deg, slopes run 6.55 m to a flat membrane deck at 17.91 m; clay barrel tile, hip rolls, deck-edge metal | MEASURED(D2.2, D4, LiDAR S18); tile course 0.34 m EST |
 | Eave | fascia/gutter 13.90-14.35 at the drip line, coffered soffit, paired stepped brackets on a 1.72 m module, diamond mouldings, diagonal corner pairs | MEASURED(D4) module/projection; bracket profile EST |
 | Roof equipment | green gable penthouse (walls to 18.60, 26.9 deg), white low hip skylight (18.15, 10.3 deg), hatch, 9 deck hoods + 1 on the E slope | D4 positions/heights; hood sizes and positions EST |
-| Windows | olive-taupe sash, perimeter 0.06, mullion 0.095, bars 0.065, brick reveal 0.14; F1 2 x 2 lights, F2 and F3 2 x 3 | MEASURED(D3.1, D3.2); F1 light count s02, s06, s10 |
+| Windows | olive-taupe sash, perimeter 0.06, mullion 0.095, rails 0.065, brick reveal 0.14; F1 2 lights x 2 tiers (rail at 0.50), F2 and F3 2 lights x 3 tiers (rails at 0.38 / 0.74 of the height); a 0.032 cross muntin in every light x tier, so 4 panes across and 2 pane rows per tier | MEASURED(D3.1, D3.2) sizes; tiers / muntins MEASURED(S01 bay 1, S12); muntin size EST |
+| Brick details | soldier-brick flat arches 0.34 tall, 0.10 (bottom) to 0.17 (top) wider than the opening each side, 0.014 proud, over every F1 and F2 window (S, E, W, N returns; not over F3, not over doors); tablets now show a soldier-brick infill at the back of the 0.03 recess | MEASURED(S01, S12, S21) presence and size; joint pattern EST |
 | South face | 5 bays on a 3.99 m module centred on the face: 3.874 / 7.864 / 11.854 / 15.844 / 19.834; 1.89 m windows; F1 only at bays 1 and 5 with louvers 0.92 x 0.30 (z 0.80-1.10) and 1.15 m soldier tablets | MEASURED(S01/S06) grid; widths D3.1; louver z EST |
-| South portico | 7.544-16.164 (8.61 m) x 2.15 m: paired piers 0.62 + 0.54 at each end, wall pilasters, 2 round columns 0.46 at 10.779 / 12.929 (midway between the doors), entablature 3.65/4.08/4.46/5.23/5.73 with a 0.28 cap, frieze panels over the pier pairs; 3 double doors 1.62 x 3.72 at 9.704 / 11.854 / 14.004 with diamond-lattice transoms and grille bands; lanterns 1.85-2.50 on the inner pier of each pair (8.434 / 15.274); downspouts 5.869 / 17.839 (midway between bays 1-2 and 4-5) | MEASURED(S01/S06, S02); entablature D3.1; capitals plain (EST, see uncertainties) |
+| South portico | 7.544-16.164 (8.61 m) x 2.15 m. Each end: outer pier 0.53 (d 1.53-2.15), recessed panel 0.31 (front 2.03) with a blue-grey carved panel + rosette at 3.66-4.03, inner pier 0.51 (d 1.64-2.15), wall pilaster 0.53 behind; plinth 0-0.30, base 0.30-0.36; Corinthian capitals 3.60-4.08 on all piers, pilasters and the 2 columns (0.46 at 10.779 / 12.929, d 1.85; plinth, two tori, tapered shaft). Entablature 4.08 / 4.30 / 4.43 / 4.49 (architrave) / 5.05 (frieze) / 5.10 / 5.28 (dentil band, 66 front dentils 0.07 wide) / 5.33 / 5.52 / 5.62 / 5.73 (cap 0.28). Blue-grey frieze panels 1.0 x 0.38 over each pier group with a white oval medallion and two scrolls. Limestone back wall (z 0-4.08) with stone door reveals; over each door a dark band 3.70-4.03 with a sine vine + rosettes between stone strips; 3 soffit lights; lanterns 2.05-2.85 at 8.144 / 15.564. 3 double doors 1.62 at 9.704 / 11.854 / 14.004: leaves 0-2.65 glazed 0.17-2.45 with a diamond lattice, rail 2.65-2.78 carrying the centre-door sign (gold sheared P + white "Matthews Hall", 0.10), diamond-lattice transom 2.78-3.50 with no centre bar, frame top 3.54. Downspouts 5.869 / 17.839 | layout, ratios, door zones MEASURED(S01, method below); width / spacing MEASURED(S06); 4.08 / 5.73 / cap D3.1; ornament shapes, overhangs, plinth heights EST |
 | East face | 6 + portal + 8 bays, module 3.35, S corner 3.32 (centres 3.32..20.07), portal centre 25.16 (campus Y -306.21), N centres 30.25..53.70; windows 1.68 m; 1.05 m soldier tablets over the 13 F1 windows | MEASURED(D3.2 answer 1); FIT agrees to 0.03 m |
 | N7 door | 50.35 m: 1.68 x 3.79 recessed double glazed door, leaves 0-2.36, bar 2.36-2.48, 2-pane transom 2.48-3.79; one-line sign just above the bar: gold sheared "P" (0.19) + white "Matthews Hall" (Bfont 0.15) across both panes at z 2.60; water table stops at the opening | layout MEASURED(A2); bar MEASURED(S10, method below); letter size/font EST |
 | East portal | 7.12 m between outer pier faces (21.60-28.72), 1.10 deep, outer piers 0.57, 2 round columns 0.45 at 25.16 +- 1.10 (0.85 from the wall), 0.48 wall pilasters behind them, cornice cap 7.50 (0.19 overhang), entablature as the S portico; 3 recessed double doors 1.56 at 23.00 / 25.16 / 27.32 (midway in each opening), transom bar 2.81-2.89, transom top 3.79; 3 small frieze reliefs over the doors | MEASURED(A2); relief size, pilasters EST |
@@ -57,6 +60,21 @@
   y 747, which is on the sign lettering just above the bar (A2 also says the sign sits right above the bar).
 - **Arch window (S11, superseded by A2).** Keystone crop `cache/<id>/scratch/s11_arch_zoom.jpg` gave a keystone 0.36 m
   wide at x 462-471; r01 uses A2's heights (spring 10.68, crown 12.13, keystone top 12.72).
+- **S01 detail pass (18:00-18:25 EST).** S01 is 2048 x 1536, taken ~20 m south of the portico at ~1.6 m. Scales: portico
+  front plane 68.25 px/m (portico 8.61 m from S06), wall plane ~61.6 px/m (ratio 1.108). Heights: wall plane z = 1.6 +
+  (1132 - y) / 61.6 (horizon y ~1132), portico plane z = (1241 - y) / 68.25 (z 0 at y ~1241). Crops with source-pixel
+  rulers (`cache/<id>/scratch/crop_ruler.py`): r_s01_entab, r_s01_beltL, r_s01_bay1, r_s01_f2win, r_s01_f3win,
+  r_s12_f2heads. Results: windows 2 lights with a cross muntin in each light (4 panes across); F2 / F3 3 tiers with
+  rails at 0.38 / 0.74 of the height, F1 2 tiers; F2 2.71 tall, F3 2.32 at 10.40-12.72 (r01 keeps D2.2 10.31-12.81:
+  within the ~3 % scale uncertainty, ~0.3 m at z 12). Soldier flat arches over F1 and F2 (~0.36 tall, 0.10-0.17 wider
+  each side), also on the S12 E F2 heads and S21 W F1; none over F3. Tablet z ~4.88-5.16, ~1.35 x 0.28 (r01 keeps
+  D3.1 4.72-4.96, 1.15). Belt y 873-912 -> z ~5.17-5.80, 0.63 tall, with a running ornament in its middle ~0.34 (not
+  modelled). Portico (2x crop, ~135.7 px/m): outer pier 0.53, recess 0.31, inner pier 0.51, wall pilaster 0.53, lantern
+  centres 0.60 in from the portico ends at z 2.05-2.85 (D3.1 1.85-2.50); entablature split 25 / 34 / 41 % (architrave /
+  frieze / cornice incl. dentils), dentils ~0.07 wide at ~0.13 pitch; frieze panels at 0.18-1.18 from each end, z
+  ~4.58-4.96. Doors: leaves 0-2.65, glazing ~0.17-2.45 with diamond cells ~0.14 x 0.21, rail 2.65-2.78 with the sign on
+  the centre door, transom 2.78-3.50 (cells ~0.18 x 0.25), frame top ~3.54, door spacing ~2.21 (2.15 from S06 kept,
+  request 3), width 1.62 confirmed; porch floor flush with the plaza.
 
 ## Deviations from the dossier (with reasons)
 1. **South grid, portico and doors** (D3.1: bays 2.90 + 4.475 k, portico 10.66 m, doors 1.82 m at 2.60). S01 and S06
@@ -68,12 +86,20 @@
 4. **No east pavilion step.** Dossier answer 1 confirms the upper wall is flush; r01 has none.
 5. **West landing** shortened to the D3.5 extents (landing to -308.0, ramp to -312.0) and centred on the EST west door.
 6. **No chimney.** The 1923 photos (S04, S07) show a chimney / roof penthouse; D2/D4 say it is gone today.
+7. **S portico splits, doors, lanterns** (D3.1: capitals 3.65-4.08, architrave to 4.46, frieze to 5.23; doors 2.68 /
+   3.72 with a grille band 3.48-3.72; lanterns 1.85-2.50). S01 ratios and door zones give architrave to 4.49, frieze to
+   5.05, doors 2.65 / 3.54 (the zone above is a stone strip and a dark ornamental band 3.70-4.03) and lanterns
+   2.05-2.85 (method above). 4.08 and 5.73 stay at D3.1.
 
 ## Uncertainties (also in Unverified of the final report)
 - West face: schedule, downspouts, door and its heights are an EST mirror (A2: no modern west photo).
 - North wing: S10 suggests its water table is also ~1.4 and the F1 blind openings start ~1.9 (r01 keeps plinth 0.55,
   blind 0.55-3.10); W wall openings, NW return windows and the penthouse plan size are EST. In request 3.
-- S portico: S02 shows Corinthian capitals and a dentil cornice; r01 has plain block capitals and no dentils (EST).
+- S portico: capital, leaf, volute, medallion, scroll and rinceau shapes are EST simplifications placed at their S01
+  positions. S01 puts the portico cornice top (front plane) and the belt top (wall plane) on the same row (y 867), which
+  suggests a cornice top ~5.33-5.48 against the dossier 5.73 (kept; request 3 b/c). The belt's running ornament and
+  the 3F-band / bed-mould dentil rows seen on S01 / S12 are not modelled yet.
 - S11 seems to show brick between F2 and the belt near the portal; likely foliage / lamp occlusion (5 other photos
   agree on F2-on-belt). In request 3.
-- Roof hood count/positions, bracket profile, door leaf glazing, frieze reliefs, lettering font/size are EST.
+- Roof hood count/positions, bracket profile, E portal capitals and frieze reliefs, lettering font/size and the
+  soldier-brick joint pattern (vertical joints, no radiating skewback joints) are EST.

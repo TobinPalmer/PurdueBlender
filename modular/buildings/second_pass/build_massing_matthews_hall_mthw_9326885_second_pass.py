@@ -160,6 +160,7 @@ COL = dict(
     trim=(52, 36, 30), green=(50, 72, 56), white=(232, 232, 226), lamp=(236, 222, 180),
     infill=(150, 122, 92), concrete=(176, 172, 164), hood=(44, 44, 46), dark=(12, 12, 12),
     gold=(196, 160, 80),                                     # EST N7 sign 'P' (A2: gold tilted P)
+    relief=(78, 92, 110),                                    # EST(S01) blue-grey carved panels of the S portico
 )
 
 
@@ -237,6 +238,35 @@ def mat_brick_american(name, rgb, mortar, course=0.068, brick_w=0.203):
     return m
 
 
+def mat_soldier(name, rgb, mortar, w=0.068):
+    """Soldier course (flat arches, tablets): vertical bricks w wide along the wall, no bed joints inside."""
+    m, nt, p = _nodes(name, 0.88)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    b = nt.nodes.new('ShaderNodeTexBrick')
+    b.offset = 0.0
+    b.offset_frequency = 1
+    b.squash = 1.0
+    b.squash_frequency = 1
+    b.inputs['Scale'].default_value = 1.0
+    b.inputs['Brick Width'].default_value = w
+    b.inputs['Row Height'].default_value = 25.0
+    b.inputs['Mortar Size'].default_value = 0.0095
+    b.inputs['Mortar Smooth'].default_value = 0.15
+    b.inputs['Color1'].default_value = (*[min(1.0, x * 1.10) for x in rgb], 1)
+    b.inputs['Color2'].default_value = (*[x * 0.72 for x in rgb], 1)
+    b.inputs['Mortar'].default_value = (*mortar, 1)
+    nt.links.new(tc.outputs['UV'], b.inputs['Vector'])
+    nt.links.new(b.outputs[0], p.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.invert = True
+    bump.inputs['Strength'].default_value = 0.45
+    bump.inputs['Distance'].default_value = 0.004
+    nt.links.new(b.outputs[1], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    m.diffuse_color = (*rgb, 1)
+    return m
+
+
 def mat_barrel_tile(name, rgb, period=0.22, course=0.62):
     """Clay barrel tile on roof UVs (u along the eave, v up-slope): |sin| barrels + course steps (MEASURED D4 rib ~0.22).
     sp_kit.uv_roof scales v by 1/sin(pitch) per horizontal metre = 1.82 v-units per slope metre at 28.8 deg,
@@ -295,7 +325,8 @@ def mat_seam(name, rgb, pitch=0.45):
 def materials(A):
     P = 'MTHW_SP_'
     plain = dict(stone=0.78, frame=0.5, door=0.45, membrane=0.9, epdm=0.85, metal=0.5, coffer=0.8, trim=0.55,
-                 green=0.5, white=0.4, lamp=0.25, infill=0.8, concrete=0.9, hood=0.6, dark=0.9, gold=0.35)
+                 green=0.5, white=0.4, lamp=0.25, infill=0.8, concrete=0.9, hood=0.6, dark=0.9, gold=0.35,
+                 relief=0.55)
     metal = dict(frame=0.15, door=0.25, metal=0.6, trim=0.1, green=0.3, hood=0.5, gold=0.8)
     A.mats.clear()
     A.mats['brick'] = mat_brick_american(P + 'Brick', LC('brick'), LC('mortar'))
@@ -303,6 +334,7 @@ def materials(A):
     A.mats['tile'] = mat_barrel_tile(P + 'RoofTile', LC('tile'))
     A.mats['ridge'] = K.mat_plain(P + 'HipRoll', LC('ridge'), 0.6)
     A.mats['seam'] = mat_seam(P + 'PenthouseMetal', LC('seam'))
+    A.mats['soldier'] = mat_soldier(P + 'SoldierBrick', LC('brick'), LC('mortar'))
     for k, r in plain.items():
         A.mats[k] = K.mat_plain(P + k.capitalize(), LC(k), r, metal.get(k, 0.0))
     return A.mats
@@ -432,8 +464,14 @@ BRACKET_PROF = [(-0.02, 13.66), (0.20, 13.66), (0.20, 13.80), (0.45, 13.80), (0.
 # Openings (cutters go into Wing.cutters; one EXACT boolean per wing in Wing.build)
 # ----------------------------------------------------------------------------------------------------
 
-def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3):
-    """Recessed 2x3 window. MEASURED(D3.1) perimeter 0.06, centre mullion 0.095, bars 0.065, brick reveal 0.14."""
+TIERS = {2: (0.0, 0.50, 1.0), 3: (0.0, 0.38, 0.74, 1.0)}    # MEASURED(S01 bay 1 crops, S12 E face) rail fractions
+
+
+def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3, muntins=True):
+    """Recessed window, `cols` lights x `rows` tiers. MEASURED(D3.1) perimeter 0.06, centre mullion 0.095, rails
+    0.065, brick reveal 0.14. MEASURED(S01 bay 1 F1/F2/F3 crops r_s01_f2win / r_s01_f3win, S12 E F2): rails at 0.38 /
+    0.74 of the height (F1: 0.50) and a cross muntin in every light x tier = 4 panes across, 2 pane rows per tier;
+    muntin width 0.032 and depth EST."""
     a, t, n, L = W.edge(i)
     hw = w / 2
     W.cutters.append((a, t, n, [(u - hw, zb), (u + hw, zb), (u + hw, zt), (u - hw, zt)], depth))
@@ -443,24 +481,38 @@ def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3):
     fr = W.part('frame')
     f0, f1 = gd - 0.03, gd + 0.035
 
-    def bx(u0, u1, z0, z1):
-        K.bm_box_oriented(fr, a, t, n, u0, u1, z0, z1, f0, f1)
+    def bx(u0, u1, z0, z1, d0=f0, d1=f1):
+        K.bm_box_oriented(fr, a, t, n, u0, u1, z0, z1, d0, d1)
     bx(u - hw, u - hw + 0.06, zb, zt)
     bx(u + hw - 0.06, u + hw, zb, zt)
     bx(u - hw, u + hw, zb, zb + 0.06)
     bx(u - hw, u + hw, zt - 0.06, zt)
-    for c in range(1, cols):
-        x = u - hw + w * c / cols
+    xs = [u - hw + w * c / cols for c in range(1, cols)]
+    for x in xs:
         bx(x - 0.0475, x + 0.0475, zb, zt)
-    for r in range(1, rows):
-        z = zb + (zt - zb) * r / rows
+    fz = TIERS.get(rows, tuple(r / rows for r in range(rows + 1)))
+    zs = [zb + (zt - zb) * f for f in fz]
+    for z in zs[1:-1]:
         bx(u - hw, u + hw, z - 0.0325, z + 0.0325)
+    if muntins:                                    # one vertical bar per light, one horizontal bar per tier
+        m0, m1 = f0 + 0.008, f1 - 0.012
+        ed = [u - hw + 0.06] + [e for x in xs for e in (x - 0.0475, x + 0.0475)] + [u + hw - 0.06]
+        for k in range(cols):
+            lc = (ed[2 * k] + ed[2 * k + 1]) / 2
+            bx(lc - 0.016, lc + 0.016, zb + 0.06, zt - 0.06, m0, m1)
+        for k in range(len(zs) - 1):
+            z0 = zs[k] + (0.06 if k == 0 else 0.0325)
+            z1 = zs[k + 1] - (0.06 if k == len(zs) - 2 else 0.0325)
+            zc = (z0 + z1) / 2
+            bx(u - hw + 0.06, u + hw - 0.06, zc - 0.016, zc + 0.016, m0, m1)
     if sill:                                       # optional slip sill under the opening (not used on F2 any more)
         K.bm_box_oriented(W.part('stone'), a, t, n, u - sill / 2, u + sill / 2, zb - 0.16, zb, -0.02, 0.05)
 
 
-def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surround=False, rail=0.08):
-    """Recessed double door with glazed transom. Leaves dark (D5); half-glazed leaves EST."""
+def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surround=False, rail=0.08,
+         leaf_glass=(1.0, None), leaf_lattice=False):
+    """Recessed double door with glazed transom. Leaves dark (D5); leaf glazing z range `leaf_glass` (default
+    1.0 .. z_leaf-0.18 EST); `leaf_lattice` = diamond lattice over the leaf glass (MEASURED S01 S doors)."""
     a, t, n, L = W.edge(i)
     hw = w / 2
     W.cutters.append((a, t, n, [(u - hw, -0.10), (u + hw, -0.10), (u + hw, z_top), (u - hw, z_top)], depth))
@@ -468,28 +520,28 @@ def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surro
     dm = W.part('door'); gl = W.part('glass')
     K.bm_box_oriented(dm, a, t, n, u - hw + 0.004, u + hw - 0.004, 0.0, z_leaf, back - 0.05, back)
     lw = w / 2 - 0.26
+    g0 = leaf_glass[0]
+    g1 = z_leaf - 0.18 if leaf_glass[1] is None else leaf_glass[1]
     for s in (-1, 1):
         c = u + s * w / 4
-        K.bm_box_oriented(gl, a, t, n, c - lw / 2, c + lw / 2, 1.0, z_leaf - 0.18, back, back + 0.006)
+        K.bm_box_oriented(gl, a, t, n, c - lw / 2, c + lw / 2, g0, g1, back, back + 0.006)
+        if leaf_lattice:                           # MEASURED(S01) cells ~0.14 x 0.21; bar 0.016 EST
+            diamond(dm, a, t, n, c - lw / 2, c + lw / 2, g0, g1, 0.14, 0.21, 0.016, back + 0.006, back + 0.016)
     K.bm_box_oriented(dm, a, t, n, u - 0.025, u + 0.025, 0.0, z_leaf, back, back + 0.02)
     K.bm_box_oriented(dm, a, t, n, u - hw + 0.004, u + hw - 0.004, z_leaf, z_leaf + rail, back - 0.05, back + 0.01)
     zt0 = z_leaf + rail
     K.bm_box_oriented(gl, a, t, n, u - hw + 0.004, u + hw - 0.004, zt0, z_top - 0.004, back - 0.035, back - 0.025)
     fd0, fd1 = back - 0.04, back + 0.01
-    for (u0, u1, z0, z1) in ((u - hw, u - hw + 0.06, zt0, z_top), (u + hw - 0.06, u + hw, zt0, z_top),
-                             (u - hw, u + hw, z_top - 0.06, z_top), (u - 0.03, u + 0.03, zt0, z_top)):
+    fbars = [(u - hw, u - hw + 0.06, zt0, z_top), (u + hw - 0.06, u + hw, zt0, z_top),
+             (u - hw, u + hw, z_top - 0.06, z_top)]
+    if not lattice:                                # S01: the lattice transoms have no centre bar
+        fbars.append((u - 0.03, u + 0.03, zt0, z_top))
+    for (u0, u1, z0, z1) in fbars:
         K.bm_box_oriented(dm, a, t, n, u0, u1, z0, z1, fd0, fd1)
-    if lattice:                                    # MEASURED(D3.1) diamond-lattice transom on the S doors
+    if lattice:                                    # MEASURED(D3.1, S01) diamond-lattice transom, cells ~0.18 x 0.25
         z0, z1 = lattice
         K.bm_box_oriented(dm, a, t, n, u - hw, u + hw, z1 - 0.03, z1 + 0.03, fd0, fd1)
-        nd = 4
-        step = w / nd
-        for k in range(nd):
-            x0 = u - hw + k * step
-            bm_segment_uz(dm, a, t, n, (x0, z0), (x0 + step / 2, z1), 0.025, fd0, fd1)
-            bm_segment_uz(dm, a, t, n, (x0 + step / 2, z1), (x0 + step, z0), 0.025, fd0, fd1)
-            bm_segment_uz(dm, a, t, n, (x0, z1), (x0 + step / 2, z0), 0.025, fd0, fd1)
-            bm_segment_uz(dm, a, t, n, (x0 + step / 2, z0), (x0 + step, z1), 0.025, fd0, fd1)
+        diamond(dm, a, t, n, u - hw + 0.06, u + hw - 0.06, z0, z1 - 0.03, 0.18, 0.25, 0.022, fd0 + 0.01, fd1 - 0.01)
     if grille:                                     # MEASURED(D3.1) grille band above the transom
         z0, z1 = grille
         for k in range(1, 12):
@@ -556,8 +608,19 @@ def tablet(W, i, u, w=1.15):
     """Recessed soldier-brick tablet w x 0.24, recess 0.03 (MEASURED D3.1: 1.15 south, D3.2: 1.05 east)."""
     a, t, n, L = W.edge(i)
     h = w / 2
-    W.cutters.append((a, t, n, [(u - h, Z['tablet'][0]), (u + h, Z['tablet'][0]), (u + h, Z['tablet'][1]),
-                                (u - h, Z['tablet'][1])], 0.03))
+    z0, z1 = Z['tablet']
+    W.cutters.append((a, t, n, [(u - h, z0), (u + h, z0), (u + h, z1), (u - h, z1)], 0.03))
+    K.bm_box_oriented(W.part('soldier'), a, t, n, u - h + 0.002, u + h - 0.002, z0 + 0.002, z1 - 0.002, -0.03, -0.026)
+
+
+def jack_arch(W, i, u, zt, w, h=0.34):
+    """Soldier-brick flat arch over a window head. MEASURED(S01 bay 1 F1 + F2 crops; S12 E F2; S21 W F1): ~0.36
+    tall, 0.10-0.17 wider than the opening each side (skewbacks); none over F3. h 0.34, projection 0.014 EST."""
+    a, t, n, L = W.edge(i)
+    hw = w / 2
+    K.bm_profile_extrude(W.part('soldier'), a, t, n, [(u - hw - 0.10, zt), (u + hw + 0.10, zt),
+                                                     (u + hw + 0.17, zt + h), (u - hw - 0.17, zt + h)],
+                         0.0, 0.014, 0)
 
 
 def lettering(W, i, u, z, d, text, size, mat='white', shear=0.0):
@@ -611,6 +674,237 @@ def lantern(W, i, u, d0, z0=1.85, z1=2.50):
     K.bm_box_oriented(mt, a, t, n, u - 0.15, u + 0.15, z0 - 0.04, z0, d0 + 0.10, d0 + 0.40)
 
 
+def clip_seg(p, q, u0, u1, z0, z1):
+    """Liang-Barsky clip of the (u, z) segment p-q to the rectangle u0..u1 x z0..z1; None if nothing is left."""
+    dx, dz = q[0] - p[0], q[1] - p[1]
+    t0, t1 = 0.0, 1.0
+    for pp, qq in ((-dx, p[0] - u0), (dx, u1 - p[0]), (-dz, p[1] - z0), (dz, z1 - p[1])):
+        if abs(pp) < 1e-12:
+            if qq < 0:
+                return None
+            continue
+        r = qq / pp
+        if pp < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 >= t1 - 1e-6:
+            return None
+    return (p[0] + t0 * dx, p[1] + t0 * dz), (p[0] + t1 * dx, p[1] + t1 * dz)
+
+
+def diamond(bm, a, t, n, u0, u1, z0, z1, cw, ch, bw, d0, d1):
+    """Diamond lattice: rhombic cells cw wide x ch tall (diagonals) clipped to u0..u1 x z0..z1, bars bw wide."""
+    run = (z1 - z0) * cw / ch                      # u travel of one lattice line from z0 to z1
+    uc = (u0 + u1) / 2
+    k0 = int(math.floor((u0 - run - uc) / cw)) - 1
+    k1 = int(math.ceil((u1 + run - uc) / cw)) + 1
+    for k in range(k0, k1 + 1):
+        uk = uc + k * cw
+        for sg in (1, -1):
+            seg = clip_seg((uk, z0), (uk + sg * run, z1), u0, u1, z0, z1)
+            if seg and math.hypot(seg[1][0] - seg[0][0], seg[1][1] - seg[0][1]) > 0.02:
+                bm_segment_uz(bm, a, t, n, seg[0], seg[1], bw, d0, d1)
+
+
+LEAF = ((0.0, 1.0, 0.0), (0.35, 0.92, 0.10), (0.68, 0.62, 0.40), (0.88, 0.32, 0.78), (0.95, 0.10, 1.12))
+
+
+def leaf(bm, base, rh, eh, z0, h, wid, lean, thick=0.022):
+    """Acanthus leaf as a lofted, out-curling strip (EST shape): root centre `base` (plan x, y) on the bell or pier
+    face, `rh` outward / `eh` sideways plan unit vectors; LEAF sections = (height, width, lean) fractions."""
+    r3 = Vector((rh[0], rh[1], 0.0)); e3 = Vector((eh[0], eh[1], 0.0)); b = Vector((base[0], base[1], 0.0))
+    rows = []
+    for zf, wf, of in LEAF:
+        c = b + r3 * (lean * of) + Vector((0.0, 0.0, z0 + zf * h))
+        e = e3 * (wid / 2 * wf)
+        rows.append([bm.verts.new(c - e), bm.verts.new(c + e), bm.verts.new(c + e + r3 * thick),
+                     bm.verts.new(c - e + r3 * thick)])
+    for j in range(len(rows) - 1):
+        for k in range(4):
+            m = (k + 1) % 4
+            bm.faces.new((rows[j][k], rows[j][m], rows[j + 1][m], rows[j + 1][k]))
+    bm.faces.new(list(reversed(rows[0])))
+    bm.faces.new(rows[-1])
+
+
+def volute(bm, c, rh, z, r_in, r_out, r=0.045):
+    """Corner volute (EST): stalk from r_in to a scroll disc (radius r, 0.04 thick) ending at r_out along the plan
+    direction rh from the plan point c, plus a projecting eye of radius 0.35 r."""
+    r3 = Vector((rh[0], rh[1], 0.0)).normalized()
+    c3 = Vector((c[0], c[1], z))
+    bm_tube(bm, c3 + r3 * r_in, c3 + r3 * (r_out - 0.04), 0.02, 0.025, 8)
+    bm_tube(bm, c3 + r3 * (r_out - 0.04), c3 + r3 * r_out, r, r, 14)
+    bm_tube(bm, c3 + r3 * r_out, c3 + r3 * (r_out + 0.012), r * 0.35, r * 0.35, 8)
+
+
+CAP_Z = (3.62, 4.08)        # S portico capitals: abacus top = architrave soffit 4.08 (D3.1); 0.46 height EST (S01)
+
+
+def cap_column(bm, c, t, n, dia, r, z0=CAP_Z[0], z1=CAP_Z[1]):
+    """Corinthian column capital (S01 shows acanthus capitals on both S columns; proportions EST): astragal, bell
+    r -> 1.18 r, two rows of 8 leaves, 4 diagonal volutes, chamfered square abacus (half-width 0.64 dia)."""
+    cx, cy = c
+    zb0, zb1 = z0 + 0.04, z1 - 0.10
+    bm_tube(bm, (cx, cy, z0 - 0.02), (cx, cy, zb0), r + 0.018, r + 0.018, 24)
+    bm_tube(bm, (cx, cy, zb0), (cx, cy, zb1), r, r * 1.18, 24)
+
+    def rad(z):
+        return r + 0.18 * r * (z - zb0) / (zb1 - zb0)
+    for zl, hl, off, lean in ((zb0, 0.15, 0.0, 0.07), (z0 + 0.11, 0.16, 22.5, 0.08)):
+        for k in range(8):
+            ang = math.radians(45.0 * k + off)
+            rh = (math.cos(ang), math.sin(ang))
+            rb = rad(zl) - 0.004
+            leaf(bm, (cx + rh[0] * rb, cy + rh[1] * rb), rh, (-rh[1], rh[0]), zl, hl, 0.13, lean)
+    am, ch = dia * 0.64, 0.07
+    tv, nv = Vector((t[0], t[1])), Vector((n[0], n[1]))
+    r_out = (2 * am - ch) / math.sqrt(2) - 0.01
+    for su, sd in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+        volute(bm, c, (tv * su + nv * sd).normalized(), z1 - 0.15, rad(z1 - 0.15) - 0.01, r_out)
+    sq = [(am, -(am - ch)), (am, am - ch), (am - ch, am), (-(am - ch), am), (-am, am - ch), (-am, -(am - ch)),
+          (-(am - ch), -am), (am - ch, -am)]
+    c2 = Vector((cx, cy))
+    K.bm_prism(bm, K.ccw([tuple(c2 + tv * x + nv * y) for x, y in sq]), zb1, z1)
+
+
+def cap_pier(bm, a, t, n, pa, pb, da, db, z0=CAP_Z[0], z1=CAP_Z[1], sides=(True, True)):
+    """Corinthian pilaster capital on the rectangular pier pa..pb x da..db (S01; proportions EST): necking, bell
+    block, 3 + 2 leaves on the front face and on each exposed side face (sides = (pa side, pb side)), two front
+    corner volutes, abacus overhanging 0.06."""
+    dlo = max(-0.02, da - 0.02)
+    K.bm_box_oriented(bm, a, t, n, pa - 0.02, pb + 0.02, z0 - 0.02, z0 + 0.04, dlo, db + 0.02)
+    K.bm_box_oriented(bm, a, t, n, pa, pb, z0 + 0.04, z1 - 0.10, da, db)
+    a2, t2, n2 = Vector((a[0], a[1])), Vector((t[0], t[1])), Vector((n[0], n[1]))
+
+    def pt(u, d):
+        return a2 + t2 * u + n2 * d
+    faces = [(lambda f: pt(pa + f * (pb - pa), db + 0.002), n2, t2)]
+    if sides[0]:
+        faces.append((lambda f: pt(pa - 0.002, da + f * (db - da)), -t2, n2))
+    if sides[1]:
+        faces.append((lambda f: pt(pb + 0.002, da + f * (db - da)), t2, n2))
+    rows = (((0.18, 0.50, 0.82), z0 + 0.04, 0.15, 0.07), ((0.34, 0.66), z0 + 0.11, 0.16, 0.08))
+    for fn, out, side in faces:
+        for fs, zl, hl, lean in rows:
+            for f in fs:
+                leaf(bm, fn(f), out, side, zl, hl, 0.13, lean)
+    for uc, su in ((pa, -1), (pb, 1)):
+        volute(bm, pt(uc, db), t2 * su + n2, z1 - 0.15, -0.03, 0.05)
+    K.bm_box_oriented(bm, a, t, n, pa - 0.06, pb + 0.06, z1 - 0.10, z1, max(-0.02, da - 0.06), db + 0.06)
+
+
+# S portico entablature (z0, z1, overhang beyond the frieze plane). MEASURED(S01) ratios architrave 25 % /
+# frieze 34 % / cornice 41 % applied to the dossier 4.08-5.73 (D3.1); cap overhang 0.28 (D3.1); others EST.
+ENT_S = ((4.08, 4.30, 0.0), (4.30, 4.43, 0.015), (4.43, 4.49, 0.04),      # architrave: 2 fasciae + crown
+         (4.49, 5.05, 0.0),                                               # frieze
+         (5.05, 5.10, 0.04), (5.10, 5.28, 0.03), (5.28, 5.33, 0.12),      # bed, dentil band, ovolo
+         (5.33, 5.52, 0.24), (5.52, 5.62, 0.26), (5.62, 5.73, 0.28))      # corona, cyma, cap
+
+
+def s_portico(W, i):
+    """South portico. MEASURED(S01 2x crops, ~135.7 px/m on the front plane): paired Corinthian piers (outer 0.53,
+    recessed panel 0.31, inner 0.51) with wall pilasters behind, two Corinthian columns (dia 0.46, S06), limestone
+    back wall with a dark ornamental band over each door (3.70-4.03), dentilled cornice, blue-grey frieze panels
+    with a white medallion and scrolls (4.58-4.96), soffit lights over the doors, lanterns 2.05-2.85.
+    Moulding overhangs, plinth / base heights and ornament shapes EST."""
+    a, t, n, L = W.edge(i)
+    st, rl, wh, dm, mt = (W.part(k) for k in ('stone', 'relief', 'white', 'door', 'metal'))
+    u0, u1 = S_POR
+    D = 2.15
+    zs = CAP_Z[0] - 0.02                           # shaft top = capital necking bottom
+
+    def box(bm, ua, ub, za, zb, da, db):
+        K.bm_box_oriented(bm, a, t, n, min(ua, ub), max(ua, ub), za, zb, da, db)
+
+    def disc(bm, uc, zc, rad, da, db, k=10):
+        ring = [(uc + rad * math.cos(2 * math.pi * j / k), zc + rad * math.sin(2 * math.pi * j / k)) for j in range(k)]
+        K.bm_profile_extrude(bm, a, t, n, ring, da, db, 0)
+
+    for s in (1, -1):                              # west pier group from u0 (s = 1), east group from u1 (s = -1)
+        e = u0 if s == 1 else u1
+
+        def U(x):
+            return e + s * x
+        box(st, U(-0.04), U(1.39), 0.0, 0.30, 1.49, 2.19)                    # plinth
+        box(st, U(-0.02), U(1.37), 0.30, 0.36, 1.51, 2.17)                   # base moulding
+        box(st, U(0.0), U(0.53), 0.36, zs, 1.53, 2.15)                       # outer pier shaft
+        box(st, U(0.52), U(0.85), 0.36, 4.08, 1.53, 2.03)                    # recessed panel between the piers
+        box(st, U(0.84), U(1.35), 0.36, zs, 1.64, 2.15)                      # inner pier shaft
+        pa, pb = sorted((U(0.0), U(0.53)))
+        cap_pier(st, a, t, n, pa, pb, 1.53, 2.15, sides=(s == 1, s == -1))
+        pa, pb = sorted((U(0.84), U(1.35)))
+        cap_pier(st, a, t, n, pa, pb, 1.64, 2.15, sides=(s == -1, s == 1))
+        box(rl, U(0.56), U(0.81), 3.66, 4.03, 2.02, 2.045)                   # blue-grey carved panel (S01)
+        disc(wh, U(0.685), 3.845, 0.07, 2.045, 2.06)                          # rosette
+        box(st, U(-0.04), U(0.57), 0.0, 0.30, -0.02, 0.14)                   # wall pilaster
+        box(st, U(-0.02), U(0.55), 0.30, 0.36, -0.02, 0.12)
+        box(st, U(0.0), U(0.53), 0.36, zs, -0.02, 0.10)
+        pa, pb = sorted((U(0.0), U(0.53)))
+        cap_pier(st, a, t, n, pa, pb, -0.02, 0.10, sides=(False, False))
+        lantern(W, i, U(0.60), D - 0.12, 2.05, 2.85)
+        pa, pb = sorted((U(0.18), U(1.18)))      # frieze panel: blue-grey ground, stone border, medallion, scrolls
+        uc = (pa + pb) / 2
+        box(rl, pa, pb, 4.58, 4.96, D - 0.01, D + 0.012)
+        for (qa, qb, za, zb) in ((pa - 0.03, pa, 4.55, 4.99), (pb, pb + 0.03, 4.55, 4.99), (pa, pb, 4.55, 4.58),
+                                 (pa, pb, 4.96, 4.99)):
+            box(st, qa, qb, za, zb, D - 0.01, D + 0.022)
+        K.bm_profile_extrude(wh, a, t, n, [(uc + 0.11 * math.cos(2 * math.pi * j / 20),
+                                            4.77 + 0.15 * math.sin(2 * math.pi * j / 20)) for j in range(20)],
+                             D + 0.012, D + 0.03, 0)
+        for sg in (-1, 1):
+            cs = uc + sg * 0.29
+            pts = [(cs + sg * (0.075 - 0.063 * j / 16) * math.cos(3.2 * math.pi * j / 16),
+                    4.77 + (0.075 - 0.063 * j / 16) * math.sin(3.2 * math.pi * j / 16)) for j in range(17)]
+            for j in range(16):
+                bm_segment_uz(st, a, t, n, pts[j], pts[j + 1], 0.016, D + 0.012, D + 0.024)
+    for c_u in (S_C - S_COL_U, S_C + S_COL_U):    # columns: square plinth, two tori, tapered shaft, capital
+        c = Vector(a) + Vector(t) * c_u + Vector(n) * 1.85
+        cx, cy = c.x, c.y
+        box(st, c_u - 0.31, c_u + 0.31, 0.0, 0.12, 1.85 - 0.31, 1.85 + 0.31)
+        bm_tube(st, (cx, cy, 0.12), (cx, cy, 0.21), 0.285, 0.27, 24)
+        bm_tube(st, (cx, cy, 0.21), (cx, cy, 0.27), 0.25, 0.24, 24)
+        bm_tube(st, (cx, cy, 0.27), (cx, cy, zs), 0.23, 0.20, 24)
+        cap_column(st, (cx, cy), t, n, 0.46, 0.20)
+    xa, xb = u0 + 0.53, u1 - 0.53                 # limestone back wall between the wall pilasters (S01)
+    hw = S_DOOR_W / 2
+    for s0, s1 in cut_gaps(xa, xb, [(u - hw, u + hw) for u in S_DOORS]):
+        box(st, s0, s1, 0.0, 3.54, -0.02, 0.02)
+    box(st, xa, xb, 3.54, 4.08, -0.02, 0.02)
+    for u in S_DOORS:
+        box(st, u - hw, u - hw + 0.008, 0.0, 3.54, -0.24, 0.02)              # limestone reveal linings
+        box(st, u + hw - 0.008, u + hw, 0.0, 3.54, -0.24, 0.02)
+        box(st, u - hw, u + hw, 3.532, 3.54, -0.24, 0.02)
+        box(dm, u - 0.86, u + 0.86, 3.70, 4.03, 0.02, 0.04)                 # dark ornamental band (S01)
+        for (qa, qb, za, zb) in ((u - 0.89, u + 0.89, 3.67, 3.70), (u - 0.89, u + 0.89, 4.03, 4.06),
+                                 (u - 0.89, u - 0.86, 3.70, 4.03), (u + 0.86, u + 0.89, 3.70, 4.03)):
+            box(st, qa, qb, za, zb, 0.02, 0.045)
+        ua, ub, zc, amp, per = u - 0.83, u + 0.83, 3.865, 0.085, 0.42       # rinceau: sine vine + rosettes (EST)
+        nseg = int((ub - ua) / 0.035)
+        pts = [(ua + (ub - ua) * j / nseg, zc + amp * math.sin(2 * math.pi * (ub - ua) * j / nseg / per))
+               for j in range(nseg + 1)]
+        for j in range(nseg):
+            bm_segment_uz(mt, a, t, n, pts[j], pts[j + 1], 0.022, 0.04, 0.055)
+        m = 0
+        while ua + per * (0.25 + 0.5 * m) < ub - 0.04:
+            disc(mt, ua + per * (0.25 + 0.5 * m), zc - 0.055 if m % 2 == 0 else zc + 0.055, 0.04, 0.04, 0.06)
+            m += 1
+        box(W.part('lamp'), u - 0.11, u + 0.11, 4.05, 4.08, 0.93, 1.07)     # soffit downlight (S01)
+    for (za, zb, o) in ENT_S:
+        box(st, u0 - o, u1 + o, za, zb, -0.02, D + o)
+    nd = 66                                        # dentils 0.07 wide at ~0.13 pitch (S01)
+    pitch = (u1 - u0) / nd
+    for k in range(nd):
+        uc = u0 + pitch * (k + 0.5)
+        box(st, uc - 0.035, uc + 0.035, 5.11, 5.27, D + 0.03, D + 0.10)
+    for ue, sg in ((u0, -1), (u1, 1)):
+        box(st, ue + sg * 0.03, ue + sg * 0.10, 5.11, 5.27, D + 0.03, D + 0.10)   # corner dentil
+        dc = D - 0.065
+        while dc > 0.15:
+            box(st, ue + sg * 0.03, ue + sg * 0.10, 5.11, 5.27, dc - 0.035, dc + 0.035)
+            dc -= 0.13
+
+
 def porch(W, i, u0, u1, D, piers, cols, panels=(), cap=0.28):
     """Limestone porch / portal: piers (u_a,u_b,d_a,d_b), round columns (u,d,dia), entablature
     capitals 3.65-4.08, architrave 4.08-4.46, frieze 4.46-5.23, cornice 5.23-5.73 (MEASURED D3.1);
@@ -660,20 +954,22 @@ def main_block(A):
     for k, u in enumerate(S_BAYS):
         if k in (0, 4):
             window(W, eS, u, *Z['f1'], S_WIN_W, rows=2)
+            jack_arch(W, eS, u, Z['f1'][1], S_WIN_W)
             louver(W, eS, u)
             tablet(W, eS, u)
         window(W, eS, u, *Z['f2'], S_WIN_W)
+        jack_arch(W, eS, u, Z['f2'][1], S_WIN_W)
         window(W, eS, u, *Z['f3'], S_WIN_W)
+    # S doors MEASURED(S01): leaves 0-2.65 glazed 0.17-2.45 with a diamond lattice, sign rail 2.65-2.78, lattice
+    # transom 2.78-3.50 without a centre bar, frame top 3.54; '[gold tilted P] Matthews Hall' in ~0.10 white
+    # letters on the centre-door rail (letter face / font EST).
     for u in S_DOORS:
-        door(W, eS, u, S_DOOR_W, 2.68, 3.72, lattice=(2.76, 3.48), grille=(3.48, 3.72))
-    p0, p1 = S_POR                                 # paired piers (D3.1 widths 0.62 / 0.54), wall pilasters behind
-    porch(W, eS, p0, p1, 2.15,
-          piers=[(p0, p0 + 0.62, 1.53, 2.15), (p0 + 0.62, p0 + 1.16, 1.80, 2.15), (p1 - 1.16, p1 - 0.62, 1.80, 2.15),
-                 (p1 - 0.62, p1, 1.53, 2.15), (p0, p0 + 0.62, -0.02, 0.10), (p1 - 0.62, p1, -0.02, 0.10)],
-          cols=[(S_C - S_COL_U, 1.85, 0.46), (S_C + S_COL_U, 1.85, 0.46)],
-          panels=[(p0 + 0.10, p0 + 1.15), (p1 - 1.15, p1 - 0.10)])
-    lantern(W, eS, p0 + 0.89, 2.15)                # on the inner pier of each pair (s02, s06)
-    lantern(W, eS, p1 - 0.89, 2.15)
+        door(W, eS, u, S_DOOR_W, 2.65, 3.54, rail=0.13, lattice=(2.78, 3.50), leaf_glass=(0.17, 2.45),
+             leaf_lattice=True)
+    dS = -0.30 + 0.06 + 0.014                      # 0.004 proud of the rail face (door back + 0.01)
+    lettering(W, eS, S_C + 0.06, 2.715, dS, 'Matthews Hall', 0.10)
+    lettering(W, eS, S_C - 0.39, 2.715, dS, 'P', 0.12, mat='gold', shear=0.35)
+    s_portico(W, eS)
     # --- East: 6 + portal + 8 (MEASURED D3.2). N7 = accessible door; one-line sign '[gold tilted P] Matthews
     # Hall' just above the transom bar (MEASURED A2 layout; bar 2.36-2.48 from s10, letter size EST).
     dsign = -0.30 + 0.06 - 0.024
@@ -684,8 +980,10 @@ def main_block(A):
             lettering(W, eE, u - 0.62, 2.60, dsign, 'P', 0.19, mat='gold', shear=0.35)
         else:
             window(W, eE, u, *Z['f1'], E_WIN_W, rows=2)
+            jack_arch(W, eE, u, Z['f1'][1], E_WIN_W)
             tablet(W, eE, u, 1.05)
         window(W, eE, u, *Z['f2'], E_WIN_W)
+        jack_arch(W, eE, u, Z['f2'][1], E_WIN_W)
         window(W, eE, u, *Z['f3'], E_WIN_W)
     arch_window(W, eE, E_P)
     pdoors, side = portal_door_centres()
@@ -702,20 +1000,25 @@ def main_block(A):
     # --- West: EST mirror of the east bay grid (D3.5); centre door with flush limestone surround (D3.5)
     for u in E_S + E_N:
         window(W, eW, wu(u), *Z['f1'], E_WIN_W, rows=2)
+        jack_arch(W, eW, wu(u), Z['f1'][1], E_WIN_W)
         tablet(W, eW, wu(u), 1.05)                 # s21 shows the W F1 tablets (D3.5)
         window(W, eW, wu(u), *Z['f2'], E_WIN_W)
+        jack_arch(W, eW, wu(u), Z['f2'][1], E_WIN_W)
         window(W, eW, wu(u), *Z['f3'], E_WIN_W)
     door(W, eW, wu(E_P), 1.80, 2.81, 3.79, surround=True)
     window(W, eW, wu(E_P), *Z['f2'], E_WIN_W)
+    jack_arch(W, eW, wu(E_P), Z['f2'][1], E_WIN_W)
     window(W, eW, wu(E_P), *Z['f3'], E_WIN_W)
     # --- North returns: one 1.89 window column per floor (MEASURED D3.3 NE; NW EST)
     for u in (N_RET_E / 2, LN - N_RET_W / 2):
         window(W, eN, u, *Z['f1'], N_RET_WIN, rows=2)
+        jack_arch(W, eN, u, Z['f1'][1], N_RET_WIN)
         window(W, eN, u, *Z['f2'], N_RET_WIN)
+        jack_arch(W, eN, u, Z['f2'][1], N_RET_WIN)
         window(W, eN, u, *Z['f3'], N_RET_WIN)
-    # --- Bands (water table cut at doors and S louvers; 3F band cut by the arch window)
+    # --- Bands (water table cut at doors, S louvers and inside the S portico; 3F band cut by the arch window)
     gS = ([(u - S_DOOR_W / 2 - 0.02, u + S_DOOR_W / 2 + 0.02) for u in S_DOORS]
-          + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])])
+          + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])] + [(S_POR[0] + 0.02, S_POR[1] - 0.02)])
     gE = ([(E_N[E_DOOR] - E_WIN_W / 2 - 0.02, E_N[E_DOOR] + E_WIN_W / 2 + 0.02)]
           + [(u - PORTAL_DOOR_W / 2 - 0.02, u + PORTAL_DOOR_W / 2 + 0.02) for u in pdoors])
     band(W, eS, WT_PROF, gaps=gS)

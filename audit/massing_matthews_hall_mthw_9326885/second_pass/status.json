@@ -26,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "New r01 builder written; express-lane dry run at 14:23 passed without saving (r01/diag_build.json: 33 meshes, 116 wall cutters). Baseline (fresh-open, 13 views, cutaways) and the r01 build/fresh-open/views/cutaways are queued as one 8-step main-queue chain (baseline_next30/chain_spec.json). RESEARCH REQUEST 1 pending.",
-  "updated_at": "2026-12-07T14:25:00-05:00"
+  "notes": "r01 builder with the S01 detail pass (tiered windows + muntins, soldier flat arches, Corinthian S portico, lattice doors, sign); express-lane dry run at 18:27 passed without saving (r01/diag_build.json: 36 meshes, 24372 faces, 143 cutters). Resume chain after the 22:10Z restart is queued in the main lane (task-883, r01/chain_spec_resume.json: 11 baseline views, build, fresh-open, 13 views, close-ups, matched views). RESEARCH REQUEST 3 pending.",
+  "updated_at": "2026-12-07T18:36:00-05:00"
 }
