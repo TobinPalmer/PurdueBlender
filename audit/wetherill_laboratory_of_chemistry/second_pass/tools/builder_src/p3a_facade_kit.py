@@ -226,8 +226,9 @@ def build_face(B, fs):
     for (u0, u1, z0, z1, kind, reveal, kw) in fs.ops:
         rv = reveal or fs.matfn((u0 + u1) / 2, z0 - 0.02)
         ops.append((u0, u1, z0, z1, rv))
-    wall(acc, face, fs.u0, fs.u1, fs.z0, fs.z1, TW, ops, fs.matfn, 'plaster', sorted(fs.ucuts), sorted(fs.zcuts),
-         top=True, bottom=False)
+    wall(acc, face, fs.u0, fs.u1, fs.z0, fs.z1, getattr(fs, 'T', TW), ops, fs.matfn, getattr(fs, 'inner', 'plaster'),
+         sorted(fs.ucuts), sorted(fs.zcuts), top=getattr(fs, 'top', True), bottom=False,
+         caps=getattr(fs, 'caps', (False, False)))
     for (u0, u1, d0, d1, z0, z1, mat) in fs.boxes:
         face.box(tr, u0, u1, d0, d1, z0, z1, mat)
     for (u0, u1, z0, z1, kind, reveal, kw) in fs.ops:

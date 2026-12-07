@@ -233,7 +233,7 @@ MATDEF = {
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
     'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
     'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30)),
+    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
     'copper': lambda n: mat_stone(n, (0.13, 0.25, 0.19), (0.22, 0.36, 0.30), 0.55, 2.5, 0.05),
     'copper_dark': lambda n: mat_plain(n, (0.08, 0.14, 0.11), 0.6, 0.1),
@@ -325,9 +325,16 @@ def mesh_from_acc(name, acc, coll, root, obj=None):
         nx, ny, nz = newell(pts)
         L = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
         nx, ny, nz = nx / L, ny / L, nz / L
-        if abs(nz) > 0.7:
+        if abs(nz) > 0.995:
             for p in pts:
                 uvs.extend((p[0], p[1]))
+        elif abs(nz) > 0.7:
+            # sloped roof: u along the eave, v up the slope (tile courses follow every roof face)
+            h = math.hypot(nx, ny) or 1.0
+            tx, ty = -ny / h, nx / h
+            sx, sy, sz = -nx * nz / h, -ny * nz / h, h
+            for p in pts:
+                uvs.extend((p[0] * tx + p[1] * ty, p[0] * sx + p[1] * sy + p[2] * sz))
         else:
             h = math.hypot(nx, ny) or 1.0
             tx, ty = -ny / h, nx / h
@@ -340,6 +347,7 @@ def mesh_from_acc(name, acc, coll, root, obj=None):
         obj = bpy.data.objects.new(name, me)
         coll.objects.link(obj)
     else:
+        obj.modifiers.clear()
         old = obj.data
         obj.data = me
         if old is not None and old.users == 0:

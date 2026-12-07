@@ -95,8 +95,6 @@ def face_pavilion(B):
     tr = B('WTHR2_Portico')
     # flush materials: ashlar ground storey, limestone portico and end-bay frames, brick panels and fields
     fs.rect(-14.4, 14.4, ZB, Z_BASECORN[0], 'ashlar')
-    for s in (-1, 1):
-        lo, hi = sorted((s * 1.65, s * 1.65))
     for u in (-1.65, -4.95, 1.65, 4.95):           # recessed brick strips in the attic piers
         fs.rect(u - 0.13, u + 0.13, ATTIC_WIN[0], 13.95, 'brick')
     fs.rect(-8.7, 8.7, Z_BASECORN[0], CORN0, 'lime')
