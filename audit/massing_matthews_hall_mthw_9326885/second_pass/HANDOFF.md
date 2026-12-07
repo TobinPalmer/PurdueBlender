@@ -1,6 +1,6 @@
 # HANDOFF: Matthews Hall (MTHW), massing_matthews_hall_mthw_9326885 (rank 36)
 
-Updated 2026-12-07 18:35 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
+Updated 2026-12-07 19:12 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
 Mode: exterior-only (brief 1.6). Split research (brief 1.7): research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4
 owns `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/`, `second_pass/sources/` and
 `second_pass/reference_index.json`. Think-like-claude rules (brief 1.8) apply. Work lives on master (no per-building
@@ -22,6 +22,11 @@ branch since the 22:10Z restart).
   18:20): `tools/chain.py` + `r01/chain_spec_resume.json` = 11 baseline views, builder (reads the builder file when the
   step starts, saves the asset), fresh-open check -> `r01/fresh_open.json`, 13 standard views -> `r01/`, close-ups
   (`tools/views_rev.json`) -> `r01/closeups/`, photo-matched views (`tools/views_match.json`) -> `r01/matched/`.
+- 19:10: `tools/views_match.json` written (m_s01, m_s02, m_s04, m_s07, m_s10; EST camera fits, method and residuals in
+  `tools/match/README.md`, overlays `tools/match/o_*.jpg`). `views_rev.json` gained cu_s_doors, cu_s_capitals,
+  cu_e_portal, cu_n7. Both files are read when their chain step starts, so task-883 picks them up.
+- Camera-fit hints for REQUEST 3: at the 27 mm S01 camera the photo portico is ~8.15 m wide (model 8.61) and the
+  photo eave reaches ~0.5 m further out at each S corner than the GIS drip line (EST, not adopted).
 
 ## Next steps
 1. When task-883 finishes: read the log tail, `r01/fresh_open.json` (SHA, gates), the renders; cache copies of the
@@ -37,4 +42,5 @@ branch since the 22:10Z restart).
 - `tools/mthw_build_diag.py`: read-only dry run of the builder (never saves; express lane).
 - `tools/mthw_api_probe.py`: Blender 5.2.3 node-socket / boolean-solver probe.
 - `tools/sheet.py`, `tools/make_rev_spec.py`, `tools/views_rev.json`: comparison sheets and revision chain specs.
+- `tools/match/match_tool.py grid|fit`: photo picks -> Blender camera fit + wireframe overlay (numpy/PIL, no Blender).
 - `cache/<id>/scratch/crop_ruler.py <src> <out> x0 y0 x1 y1 scale [step]`: photo crops with source-pixel rulers.
