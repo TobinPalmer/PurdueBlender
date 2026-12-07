@@ -914,7 +914,7 @@ def bar_level(mb, z):
     zt, out, n = wall_top(z), piece(G["BAR"]), 0
     T = G["T"]
     # north offices along Stadium Ave west of the core (doors on COR_W); labs between COR_W and the glazed atrium wall
-    cuts = [-48.0] + sorted(53.0 - 3.6667 * k for k in range(14, 28) if 53.0 - 3.6667 * k > -45.0)
+    cuts = list(G.get("NORTH_CUTS_W") or [-48.0] + sorted(53.0 - 3.6667 * k for k in range(14, 28) if 53.0 - 3.6667 * k > -45.0))
     n += rooms(mb, XY, cuts, COR_W[1], 16.75, z, zt, kind="office", door_v=COR_W[1], out=out)
     iwall(mb, (-48.0, COR_W[1]), (-48.0, 16.75), z, zt)
     iwall(mb, (-48.0, COR_W[0]), (-2.5, COR_W[0]), z, zt, doors=((1.5, 1.0), (9.5, 1.0), (17.5, 1.0), (27.5, 1.8), (39.0, 1.0)))
@@ -941,7 +941,12 @@ def bar_level(mb, z):
         hole_rails(mb, h1, z, (h1[0], h1[0] + Vector((1.75, 0.0))))
         hole_rails(mb, h2, z, (h2[0], h2[0] + Vector((0.0, 1.8))))
     # connector x -2.5 .. 1.66 between COR_W, COR_E and the south corridor
-    iwall(mb, (1.66, COR_E[1]), (1.66, 16.75), z, zt, poly=out)
+    if G.get("NORTH_LOBBY"):   # r09: entrance lobby behind the north blade entry replaces the 1.66 office wall
+        lx0, lx1 = G["NORTH_LOBBY"]
+        iwall(mb, (lx0, COR_W[1]), (lx0, 16.75), z, zt, poly=out)
+        iwall(mb, (lx1, COR_E[1]), (lx1, 16.75), z, zt, poly=out)
+    else:
+        iwall(mb, (1.66, COR_E[1]), (1.66, 16.75), z, zt, poly=out)
     iwall(mb, (1.66, -2.6), (1.66, COR_E[0]), z, zt, doors=((1.9, 1.0),) if z < L3 else ())
     iwall(mb, (-22.0, -2.6), (-2.5, -2.6), z, zt, doors=((8.0, 1.0), (13.0, 1.0)))
     # south labs / classrooms on the courtyard side (doors on the south corridor)
@@ -971,7 +976,8 @@ def bar_level(mb, z):
                    door_v=COR_E[0], out=out)
     # north rooms east of the connector (doors on COR_E); index 7 = east stair enclosure
     ks = ["lab", "class", "lab", "office", "lab", "class", "office", None, "class"]
-    n += rooms(mb, XY, [1.66, 9.0, 16.33, 23.67, 31.0, 38.33, 45.67, 50.2, 58.5, ELOB_X], COR_E[1], 16.75, z, zt, kind=ks,
+    ecuts = list(G.get("NORTH_CUTS_E") or [1.66, 9.0, 16.33, 23.67, 31.0, 38.33, 45.67, 50.2, 58.5, ELOB_X])
+    n += rooms(mb, XY, ecuts, COR_E[1], 16.75, z, zt, kind=ks,
                door_v=COR_E[1], out=out)
     iwall(mb, (ELOB_X, COR_E[1]), (ELOB_X, 16.75), z, zt, poly=out)
     # east entrance lobby: lounge seating

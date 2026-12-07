@@ -460,6 +460,98 @@ def trim(mb, A, t, nn, ops, jambs=False):
 BAR_PITCH = 2.2   # punched-window spacing on the main bar's brick facades (rear photo 1)
 NORTH_ROWS = [(0.8, 3.7)] + BAR_ROWS[1:]   # taller ground-floor windows on the Stadium Ave facade (2016_01, drone photo)
 
+# ---------------------------------------------------------------- r09 north (Stadium Ave) facade
+# Photo-count ESTIMATES (kawneer_stadium_ave_hero, agm2008_north_facade_010, drone 2016_01; research README section 2
+# rows 183-184): 27 brick modules on the interior 3.667 m grid from BAR_NE westward, a ~3.7 m blank margin at the
+# curtain-wall joint, narrow and wide (two-storey, 3-pane) bays in each flank, a three-blade glazed centre entry.
+N_MOD = 11.0 / 3.0
+
+
+def nx(j):
+    """x of north module boundary j (j=0: west end of the brick modules, j=27: BAR_NE)."""
+    return BAR_NE.x - 27 * N_MOD + j * N_MOD
+
+
+N_NARROW = (0.5, 3.5, 6.5, 9.5, 14.5, 17.5, 20.5, 23.5, 25.5, 26.5)   # module-centre j of the narrow L1/L2 bays
+N_WIDE = (2.0, 5.0, 8.0, 16.0, 19.0, 22.0)                              # centre j of the two-module wide bays
+N_BLADES = (11.0, 12.5, 14.0)                                           # j of the three limestone entry blades
+N_HW_WIDE, N_HW_NARROW, N_HW_L3 = 2.25, 0.55, 0.45
+N_L1, N_SPAN, N_L2W, N_L2N, N_L3 = (0.8, 4.1), (4.1, 6.3), (6.3, 9.8), (6.5, 9.8), (13.0, 15.3)
+# interior partitions behind the piers (read by the interior module through G; harness checks them)
+NORTH_CUTS_W = [-48.0] + [nx(j) for j in (1, 3, 4, 6, 7, 9, 10, 11)]
+NORTH_CUTS_E = [nx(j) for j in (14, 15, 17, 18, 20, 21, 23)] + [50.2, 58.5, 64.0]
+NORTH_LOBBY = (nx(11), nx(14))      # entrance-lobby walls behind the two outer blades
+NORTH_WALLS = [-48.0, nx(11), nx(14)]
+
+
+def tfins(mb, A, t, nn, ops, proj=0.45):
+    """r09 north: thin horizontal sunshade fin at the transom line of each L1/L2 window (Kawneer/AGM photos)."""
+    for o in ops:
+        h = o[3] - o[2]
+        zt = o[2] + h * (0.78 if h > 3.0 else 0.72)   # same line as wall() / transoms() inner bars
+        mb.box("frame", A + t * (o[0] - 0.05) - nn * 0.17, t, nn, o[1] - o[0] + 0.1, 0.17 + proj, zt, zt + 0.06)
+
+
+def north_bands(mb, A, B, gaps=()):
+    """r09 north brick: base course (broken at the entry; gaps = (u0, u1) along A->B), double pale belt course
+    below the L3 windows, pale coping course at the wall top (README row 184)."""
+    _, t, nn, L = seg_frame(A, B)
+    u = 0.0
+    for (g0, g1) in sorted(gaps) + [(L, L)]:
+        if g0 - u > 0.05:
+            band(mb, A + t * u, A + t * g0, 0.0, 0.8, proj=0.10)
+        u = max(u, g1)
+    for (za, zb) in ((11.1, 11.3), (12.1, 12.3)):
+        band(mb, A, B, za, zb, proj=0.06, ext=0.02)
+    band(mb, A, B, 16.8, 17.0, proj=0.08, ext=0.02)
+
+
+def north_facade(mb, A, B):
+    """r09 north facade A=BAR_NE -> B=BAR_NW (t = -x): brick run with narrow and wide two-storey bays, a glazed
+    three-blade centre entry and 27 L3 windows, then the 22 m curtain wall at the west end (README rows 183-184)."""
+    _, t, nn, L = seg_frame(A, B)
+    LJ = L - NORTH_GLASS
+    J = A + t * LJ
+
+    def U(j):
+        return A.x - nx(j)      # u along A->B (the facade runs due west)
+
+    narrow = [(U(j) - N_HW_NARROW, U(j) + N_HW_NARROW) for j in N_NARROW]
+    wide = [(U(j) - N_HW_WIDE, U(j) + N_HW_WIDE) for j in N_WIDE]
+    ub = [U(j) for j in N_BLADES]
+    entry = [(ua + 0.3, ub_ - 0.3, (ua + ub_) / 2) for (ua, ub_) in ((ub[2], ub[1]), (ub[1], ub[0]))]
+    l1 = [(a, b) + N_L1 + ("win",) for (a, b) in narrow + wide]
+    l2 = [(a, b) + N_L2N + ("win",) for (a, b) in narrow] + [(a, b) + N_L2W + ("win",) for (a, b) in wide]
+    l3 = [(U(j + 0.5) - N_HW_L3, U(j + 0.5) + N_HW_L3) + N_L3 + ("win",) for j in range(27)]
+    ops = l1 + l2 + l3 + [(a, b) + N_SPAN + ("void",) for (a, b) in wide]
+    for (e0, e1, c) in entry:
+        ops += [(e0, c - 0.9, 0.0, N_L1[1], "door"), (c - 0.9, c + 0.9, 0.0, N_L1[1], "door"),
+                (c + 0.9, e1, 0.0, N_L1[1], "door"), (e0, e1) + N_SPAN + ("void",), (e0, e1) + N_L2W + ("win",)]
+    wall(mb, A, J, 0.0, BAR_H, 0.4, ops, mullions=None)
+    trim(mb, A, t, nn, [o[:4] for o in l2[:len(narrow)]])       # limestone sill + lintel, narrow L2 windows
+    for (a, b) in wide + [(e[0], e[1]) for e in entry]:
+        mb.box("lime", A + t * (a - 0.15) + nn * 0.08, t, -nn, b - a + 0.3, 0.13, N_L2W[1], N_L2W[1] + 0.4)
+        mb.box("seawolf", A + t * a - nn * 0.19, t, -nn, b - a, 0.06, N_SPAN[0], N_SPAN[1])   # dark spandrel
+    for o in l3:   # limestone sill and brick soldier head
+        mb.box("lime", A + t * (o[0] - 0.1) + nn * 0.07, t, -nn, o[1] - o[0] + 0.2, 0.12, o[2] - 0.12, o[2])
+        mb.box("brick", A + t * (o[0] - 0.12) + nn * 0.03, t, -nn, o[1] - o[0] + 0.24, 0.08, o[3], o[3] + 0.3)
+    tfins(mb, A, t, nn, [o for o in ops if o[4] == "win" and o[2] < 10.0])
+    for u in ub:
+        mb.box("lime", A + t * (u - 0.3), t, nn, 0.6, 1.2, 0.0, 11.2)            # limestone entry blades
+    for (e0, e1, c) in entry:
+        door_leaves(mb, A, t, nn, c - 0.9, c + 0.9, 2)
+        mb.box("seawolf", A + t * e0, t, nn, e1 - e0, 1.1, 3.3, 3.55)          # flat canopy between the blades
+    north_bands(mb, A, J - t * 0.5, gaps=[(ub[2] - 0.3, ub[0] + 0.3)])
+    # west 22 m curtain wall: 11 panes, precast curb, Sea Wolf top fascia, limestone blade fin two panes in
+    LG = NORTH_GLASS
+    wall(mb, J, B, 0.0, BAR_H, 0.4, [(0.05, LG - 0.05, 0.55, BAR_H - 1.1, "win")], mat="seawolf", mullions=10)
+    for (za, zb) in ((2.95, 3.03), (5.7, 6.1), (8.9, 8.98), (11.7, 12.1), (14.85, 14.93)):
+        mb.box("frame", J + nn * 0.02, t, -nn, LG, 0.12, za, zb)
+    band(mb, J, B, 0.0, 0.55, proj=0.10)
+    uf = 0.05 + 2 * (LG - 0.1) / 11
+    mb.box("lime", J + t * (uf - 0.3), t, nn, 0.6, 1.0, 0.0, 11.9)
+    mb.box("seawolf", J - t * 0.5, t, nn, 0.5, 0.12, 0.0, BAR_H)               # Sea Wolf strip at the brick edge
+
 
 def build_bar(mb):
     P = [Vector(p) for p in ccw(BAR)]
@@ -480,21 +572,11 @@ def build_bar(mb):
             for (za, zb) in ((4.0, 4.08), (5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)):
                 mb.box("frame", A + t * g0 + nn * 0.02, t, -nn, g1 - g0, 0.1, za, zb)
             mb.box("seawolf", A + t * (g0 + 0.6), t, nn, g1 - g0 - 1.2, 2.0, 3.5, 3.9)
-            bar_bands(mb, A + t * (g1 + 0.3), B)
+            north_bands(mb, A + t * (g1 + 0.3), B)   # r09: same courses as the north brick run (README row 187)
             transoms(mb, A, t, nn, ops[4:])
             continue
         if nn.y > 0.9:
-            gw = NORTH_GLASS  # full-height curtain wall from the entrance corner eastward (Kawneer/AGM photos)
-            ops = [o for o in punched(L, NORTH_ROWS) if o[1] < L - gw - 0.6]
-            trim(mb, A, t, nn, [o for o in ops if o[2] > 1.0])
-            trim(mb, A, t, nn, [o for o in ops if o[2] < 1.0], jambs=True)
-            ops.append((L - gw, L - 0.05, 0.4, BAR_H - 0.4, "win"))
-            wall(mb, A, B, 0.0, BAR_H, 0.4, ops, mullions=int(gw / 1.6))
-            bar_bands(mb, A, A + t * (L - gw), base=0.75)
-            for (za, zb) in ((2.95, 3.03), (5.7, 6.1), (8.9, 8.98), (11.7, 12.1), (14.85, 14.93)):
-                mb.box("frame", A + t * (L - gw) + nn * 0.02, t, -nn, gw, 0.12, za, zb)
-            transoms(mb, A, t, nn, [o for o in ops if len(o) == 4])
-            mb.box("lime", A + t * (L - gw - 0.8) + nn * 0.05, t, nn, 0.8, 1.2, 0.0, BAR_H - 0.5)  # pale pier at the glass end
+            north_facade(mb, A, B)   # r09: narrow/wide bays, blade entry, 27 L3 windows, 22 m curtain wall
         elif nn.y < -0.9 and abs(A.y - BAR_S_Y) < 0.1:
             # south face west->east pieces: curtain wall (separate, holds the rear entrance), blank brick return, punched
             # brick, the windowless loading-dock stretch, punched brick; above the SE wing only the top storey shows
@@ -543,8 +625,8 @@ def build_bar(mb):
     ops = [(0.05, L - 0.05, 4.4, BAR_H - 0.9, "win"), (0.05, 1.2, 0.6, 4.2, "win"), (1.2, 9.2, 0.0, 3.2, "door"),
            (1.2, 9.2, 3.4, 4.2, "win"), (9.2, L - 0.05, 0.6, 4.2, "win")]
     wall(mb, A, B, 0.0, BAR_H, 0.3, ops, mat="seawolf", mullions=None)   # r09: solid up to the wall top (was 16.4)
-    for z in [5.0 + 1.1 * k for k in range(10)]:
-        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.9, z, z + 0.06)
+    for z in [5.0 + 1.1 * k for k in range(10)]:   # r09: blades only on the western 6 bays (README row 185)
+        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), 6 * 3.0 + 0.04, 0.9, z, z + 0.06)
     for x in [CURTAIN_X[0] + k * 3.0 for k in range(7)]:
         mb.box("frame", (x - 0.04, BAR[0][1] - 1.0), (1, 0), (0, 1), 0.08, 1.0, 4.8, BAR_H - 1.0)
     for (za, zb) in ((5.7, 6.1), (11.7, 12.1)):  # floor-line transoms at the L2 / L3 slab levels (r09)
@@ -669,6 +751,14 @@ def door_leaves(mb, A, t, nn, u0, u1, n, z1=2.6):
         mb.box("frame", A + t * (u0 + k * w + 0.15) + nn * 0.08, t, -nn, w - 0.3, 0.06, 1.0, 1.06)
 
 
+def unit_trim(mb, A, t, nn, ops):
+    """r09 west wing: bold limestone lintel and sill (no jambs) round each window unit (README row 190)."""
+    for o in ops:
+        u0, u1, z0, z1 = o[:4]
+        mb.box("lime", A + t * (u0 - 0.3) + nn * 0.12, t, -nn, u1 - u0 + 0.6, 0.2, z1, z1 + 0.45)
+        mb.box("lime", A + t * (u0 - 0.15) + nn * 0.1, t, -nn, u1 - u0 + 0.3, 0.16, z0 - 0.18, z0)
+
+
 def build_sw_wing(mb):
     """West wing: a brick block turned along the red roof's west diagonal (satellite + floor plan), widened west with a
     convex curved west wall at 45 deg in plan (user review); a separate glass top floor sits ON the block (no overhang)
@@ -677,8 +767,10 @@ def build_sw_wing(mb):
     # NW face (exposed part): brick from the W corner to the entrance bay
     A, B = ENTRY_CORNER - U_DIAG * ENTRY_BAY, W_WB
     _, t, nn, L = seg_frame(A, B)
-    ops = [(L - 3.6, L - 1.6, 1.2, 7.6)]   # two-storey window by the W corner (DD_24, drone photo)
-    limestone_surrounds(mb, A, t, nn, ops)
+    ops = [(L - 5.2, L - 1.6, 1.2, 7.6), (L - 7.4, L - 6.2, 5.6, 7.4)]   # r09: 3-column two-storey bay + small window (README row 190)
+    unit_trim(mb, A, t, nn, ops)
+    tfins(mb, A, t, nn, ops[:1])
+    fins(mb, A, t, nn, ops[1:])
     wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
     wing_bands(mb, A, B)
     # SE (courtyard) face: mostly blank brick with one row of small windows under sunshade fins (rear photos)
@@ -695,7 +787,8 @@ def build_sw_wing(mb):
     L = sw_arc()[-1][0]
     c = SW_ENTRY_U
     small = [(2.6, 3.9, 6.0, 7.9), (5.9, 7.2, 6.0, 7.9)]
-    ops = [o for o in sw_units(L) if o[0] > c + 4.6] + small
+    units = [o for o in sw_units(L) if o[0] > c + 4.6 and o[3] - o[2] > 5]   # r09: no small pairs above (README row 190)
+    ops = units + small
     ops += [(c - 2.2, c + 2.2, 0.0, 3.2, "door"), (c - 1.9, c + 1.9, 4.6, 10.6, "win")]
     keep = [(c - 4.6, c + 4.6)] + [(o[0] - 0.4, o[1] + 0.4) for o in ops if abs((o[0] + o[1]) / 2 - c) > 4.6]
     cuts = []
@@ -712,9 +805,11 @@ def build_sw_wing(mb):
         A, B = sw_point(s0)[0], sw_point(s1)[0]
         _, t, nn, _ = seg_frame(A, B)
         sops = [(o[0] - s0, o[1] - s0) + tuple(o[2:]) for o in ops if s0 <= o[0] and o[1] <= s1]
-        limestone_surrounds(mb, A, t, nn, sops)
+        tall = [o for o in sops if len(o) == 4 and o[3] - o[2] > 5]
+        unit_trim(mb, A, t, nn, tall)
+        tfins(mb, A, t, nn, tall)
         fins(mb, A, t, nn, [(o[0] - s0, o[1] - s0) + o[2:] for o in small if s0 <= o[0] and o[1] <= s1])
-        wall(mb, A, B, 0.0, WING_BRICK, 0.4, sops)
+        wall(mb, A, B, 0.0, WING_BRICK, 0.4, sops, mullions=1 if s0 <= c <= s1 else None)   # r09: 2-column entrance window
         wing_bands(mb, A, B)
         if s0 <= c <= s1:   # side entrance on this piece; A + t * c lands on it
             A = A - t * s0
@@ -773,10 +868,15 @@ def build_wing(mb, poly, style="se"):
         if L < 0.5 or nn.y > 0.9:   # north side is inside the main bar
             continue
         ops = punched(L, SE_ROWS, pitch=3.4, pair=False, w=1.1)   # r09: two storeys below the glass top floor
+        if nn.x > 0.5:   # r09 SE face: 7 window bays from SE_TIP, blank brick by the east entrance (README row 188)
+            bw = L / max(1, int(L / 3.4))
+            ops = [o for o in ops if (o[0] + o[1]) / 2 < 7 * bw]
+            mb.box("lime", B - t * 0.7 + nn * 0.02, t, nn, 0.7, 0.08, 0.0, WING_BRICK)   # vertical limestone edge strip
         trim(mb, A, t, nn, ops)
         wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
         transoms(mb, A, t, nn, ops)
-        wing_bands(mb, A, B, mids=((5.85, 6.05), (10.2, 10.4)))
+        tfins(mb, A, t, nn, ops)
+        wing_bands(mb, A, B, mids=((10.8, 11.0),))   # r09: no L1/L2 belt course; double pale band under the cap
     poly_holes(mb, "roof", [(p.x, p.y) for p in P], [SE_STAIR_HOLE], WING_BRICK + 0.1)   # r09: opening for the SE stair
     top_floor(mb, inset(P, TOP_IN), holes=[SE_STAIR_HOLE])
 

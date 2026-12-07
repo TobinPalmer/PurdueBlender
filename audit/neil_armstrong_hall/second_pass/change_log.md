@@ -210,9 +210,17 @@ Builders: `build_neil_armstrong_hall_second_pass.py`, plus the new interior modu
   - The NW drone photo (`sources/user_provided_drone_NW.jpg`) shows one row of narrow windows under the soffit band, a belt course, and one row of tall windows below it. Trees hide the ground floor.
   - Windows at least 1.8 m tall get a transom bar at 72% of their height.
 - **Bands.** The bar now has a 1.1 m limestone base course, belt courses at the L2 and L3 floor lines (5.9–6.1 m and 12.0–12.2 m) and a pale coping at 16.8–17.0 m. r8 had a 15.8–16.2 m band plus bands at 4.2, 8.2 and 12.2 m.
-- **SE wing.** There are now two rows of single punched windows, at 1.0–3.2 m and 6.3–9.1 m, with limestone sills, heads and transoms. Bands run at 5.85–6.05 m and 10.2–10.4 m, under the glass top floor and its white cap. r8 had three rows.
+- **SE wing.** There are now two rows of single punched windows, at 1.0–3.2 m and 6.3–9.1 m, with limestone sills, heads, inner transoms and exterior transom fins. r8 had three rows. The SE face keeps 7 window bays from the south tip (pitch 3.74 m) and then blank brick with a vertical limestone edge strip by the east entrance; it had 10 bays. There is no L1/L2 belt course any more; a pale band at 10.8–11.0 m sits under the 11.45–11.95 m cap (research README §2 row 188).
   - Evidence: the ECN webcam frame of 2009-05-06 (cited in `reference_index.json`, viewed again 2026-12-07, not stored). It shows two rows of single windows in the brick block below a glass ribbon top floor and a white overhang.
   - The row heights are estimates.
+- **North (Stadium Avenue) facade**, rebuilt from the research README §2 rows 183–184 and my counts on `kawneer_stadium_ave_hero`, `agm2008_north_facade_010` and the 2016_01 drone photo. The module, phase and positions are photo-count **estimates**; RESEARCH REQUEST 7 asks the research lead to confirm them.
+  - Brick run: 27 modules of 3.667 m westward from the NE corner (the interior grid), with a 3.7 m blank margin at the curtain-wall joint. Each flank has narrow single bays (1.1 m, L1 0.8–4.1 m, L2 6.5–9.8 m) and three wide two-storey bays (4.5 m, three panes, a dark Sea Wolf spandrel at 4.1–6.3 m, limestone lintel). The centre entry has three limestone blades (to 11.2 m) framing two glazed bays with double doors, sidelights and a flat canopy. All 27 modules carry an L3 window (13.0–15.3 m) with a limestone sill and a brick soldier head. L1/L2 windows have exterior transom fins.
+  - Courses: base 0–0.8 m (broken at the entry), a double pale belt at 11.1–11.3 and 12.1–12.3 m, and a coping at 16.8–17.0 m. The NE face uses the same courses.
+  - West 22 m curtain wall: 11 panes, a 0.55 m limestone curb, a 1.1 m Sea Wolf top fascia, a limestone blade fin two panes in from the brick, and a Sea Wolf strip at the brick edge (it replaces r8's pale pier). r8 had punched window pairs across the whole brick run, and the curtain-wall mullion count was applied to every punched window as well.
+  - The interior north partitions now sit on the piers (`NORTH_CUTS_W/E`). An entrance lobby behind the blades (x −5.67 to 5.33) replaces the office wall at x 1.66.
+- **South curtain wall:** the horizontal blades cover only the western six 3 m bays; the eastern ~5.8 m above the rear doors has none (README row 185).
+- **West wing** (README row 190): the NW face has a three-column two-storey bay with a bold limestone lintel and sill, plus a small window with a fin just east of it. On the SW face the three two-storey units lose the small paired windows above, get a lintel, sill and transom fin instead of full surrounds, and the window over the side entrance is two columns by two tiers.
+- **Facade check tool:** `tools/facade_harness.py` runs the builder's facade functions outside Blender and draws each elevation with the interior partitions. It reports 0 window/partition conflicts on every face except the south brick run (7, pending research request 7c).
 - **Glazing.**
   - Curtain walls and glass faces now have mullion-cap transoms at the floor lines (5.7–6.1 m and 11.7–12.1 m) and thin transoms at mid-storey (2.95, 8.9 and 14.85 m). r8 had transoms at 4.2, 8.2 and 12.2 m, or every 2.2 m.
   - Each pane is now a single glass sheet with a Fresnel mix of a transparent and a reflective component, tinted from the r8 samples (DD_24 about (98, 106, 109); rear curtain wall about (41, 84, 86)). The r8 closed 4 cm glass boxes are gone, so the interior now shows through the windows.
@@ -224,3 +232,37 @@ Builders: `build_neil_armstrong_hall_second_pass.py`, plus the new interior modu
   - The wing and SE roofs have openings over the stairs to the glass top floors (`WING_STAIR_HOLE`, `SE_STAIR_HOLE`).
 - **Floors.** The r8 `relocate()` step and the floating `ARMS_SP_Floors` plates are replaced by the interior module.
 - **File.** The asset is saved compressed.
+
+### Interior
+
+The interior is new in r9. `build_neil_armstrong_hall_interior.py` runs inside the exterior builder after the shell is
+built. Its stages are Floors, Bar (L1/L2/L3), Atrium, Lobby, Wing, HighBay, SE and Finish; if any stage fails it raises,
+so nothing is saved. `interior_layout.md` (research dossier) marks each space as evidence or estimate.
+
+- **Slabs and ceilings** follow the exterior storey lines above: bar and SE wing L1 0.05 / L2 5.95 / L3 11.95 m; west
+  wing W2 8.25 and W3 11.95 m; 0.25 m slabs whose undersides (5.70 / 8.00 / 11.70 m) sit behind the floor-line transoms.
+  A built-in `window_check()` samples 0.6 m inside every glazed opening and reports any slab or ceiling across glass.
+- **Signature spaces:**
+  - south atrium, full height: glazed three-storey lab wall, curved L2 balcony, red sloped ceiling with six white trusses,
+    cream panel east wall with slot groups, polished grey stone floor, and the suspended Apollo command-module replica;
+  - NW entrance lobby with the Hall of Heroes display, gallery and feature stair;
+  - ARMS 1010 lecture hall in the west wing, with the rake rising away from the stage, aisle steps and a 7.4 m ceiling;
+  - high-bay studio behind the loading dock (x 16-21), double height, with an inspection platform.
+- **Rooms and circulation (estimates):** corridors, office and lab bands, the core (stairs, lifts, restrooms) and the
+  east lobby in the bar; room bands, two feature stairs and a W3 open office in the west wing; room bands, corridors and
+  an egress stair in the SE wing.
+- **First-pass objects** are all kept and re-placed from their stored r8 world matrices (custom property
+  `sp_r8_world`); none is deleted. Changes to them:
+  - capsule: re-finished dark matte grey (`Capsule_Grey` 0.16/0.165/0.17, roughness 0.5, metallic 0.1) with smooth
+    shading and sharp edges only above 40 degrees, where the first pass had a white cone over a gold base; the
+    "UNITED STATES" lettering and the flag are placed on the shell surface by ray cast at 56% of the shell height (an
+    earlier WIP build placed them on a straight chord and they did not show in its atrium render; the build log
+    compares that chord point with the shell radius);
+  - cables re-rigged from the hatch ring to the ceiling; the four floating RCS blocks became the spot-light cans on the
+    truss chords;
+  - box furniture (lecture chairs, lounge sofas, ARMS 1010 screens) is rebuilt in place inside each object's own
+    bounding box as seat/back/arm or frame/panel parts, keeping object names, materials and transforms;
+  - stray first-pass objects that sat outside the corrected envelope are restored hidden, as in r8.
+- **Repeated furniture** uses linked duplicates (shared meshes).
+- **Below grade:** the lower level and the partial sub-basement are documented in `interior_layout.md` ("Below grade (not
+  modelled: sp_render ground constraint)") and not modelled.
