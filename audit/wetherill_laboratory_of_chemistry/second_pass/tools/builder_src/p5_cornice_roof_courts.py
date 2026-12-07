@@ -9,6 +9,10 @@ ROOF_IN = 5.6                    # plan run of the tile band, from the wall line
 Z_RIDGE = 18.05
 Z_FLAT = 17.5
 Z_FLAT_U = 17.15                 # flat roof underside = 5th-floor ceiling
+# finished floor levels and ceilings (slab undersides), interior_layout.md "Levels"
+FFL = {1: -0.6, 2: 2.6, 3: 6.6, 4: 10.6, 5: 14.5}
+CEIL = {1: 2.25, 2: 6.25, 3: 10.25, 4: 14.15, 5: 17.15}
+FFL_2 = FFL[2]
 EAVE_D = 0.35                    # tile band starts this far outside the wall line (on the cornice top)
 # the 0.18 m jog of the east wall (P6/P7) is dropped for the large inward offsets
 RING_ROOF = RING[:6] + [(38.473, 30.865)] + RING[9:]
@@ -21,6 +25,11 @@ COURTS = [  # name, x0, y0, x1, y1, court roof (top), floors with court windows
     ('E', 15.0, -15.0, 26.0, -3.0, 3.5, (3, 4, 5)),
 ]
 COURT_ROWS = {2: (3.62, 5.70), 3: ROW_B, 4: ROW_A, 5: (15.15, 16.85)}
+# court walls start under the court roof: W and E courts at the 2nd-floor slab underside (the room
+# below gets a coffer up to the court roof), the hall well at the 1st-floor slab (WTHR 200 walls)
+COURT_WALL_Z0 = {'W': 2.25, 'H': -0.9, 'E': 2.25}
+HALL_DOORS_S = ((-5.4, -3.1), (3.3, 5.6))         # from the 2nd-floor corridor onto the top cross aisle
+HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north corridor onto the platform
 MONITOR = (18.0, -11.0, 23.0, -7.0, 3.5, 5.2)
 PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
 
@@ -103,7 +112,7 @@ def tile_roof(B):
 
 def flat_roof(B):
     acc = B('WTHR2_Roof')
-    poly = offset_pts(RING_ROOF, -ROOF_IN + 0.08)
+    poly = offset_pts(RING_ROOF, -ROOF_IN - 0.10)    # runs 2 cm under the curb face (no slot at the edge)
     slab_cells(acc, poly, court_holes(), Z_FLAT_U, Z_FLAT, 'membrane', 'ceiling', None, sides=False)
     # roof hatches and drains
     for (x, y) in ((-6.5, 14.0), (12.0, 19.0), (-30.0, 0.0), (30.0, 12.0)):
@@ -115,14 +124,29 @@ def flat_roof(B):
 def court_walls(B):
     rf = B('WTHR2_Court_Roofs')
     for (nm, x0, y0, x1, y1, zr, floors) in COURTS:
-        flat_box(rf, x0, y0, x1, y1, zr - 0.35, zr, 'gravel', 'ceiling')
+        zbot = COURT_WALL_Z0[nm]
+        zc = zr - 0.35
+        flat_box(rf, x0, y0, x1, y1, zc, zr, 'gravel', 'ceiling')
         faces = [(Face('y', y0, 1, 'C%s_S' % nm), x0, x1, True), (Face('y', y1, -1, 'C%s_N' % nm), x0, x1, True),
                  (Face('x', x0, 1, 'C%s_W' % nm), y0, y1, False), (Face('x', x1, -1, 'C%s_E' % nm), y0, y1, False)]
         for (f, a, b, ext) in faces:
             e = TW if ext else 0.0
-            fs = FaceSpec(f, a - e, b + e, zr - 0.35, Z_FLAT, base='brick_court', wall_obj='WTHR2_Court_Walls',
+            fs = FaceSpec(f, a - e, b + e, zbot, Z_FLAT, base='brick_court', wall_obj='WTHR2_Court_Walls',
                           trim_obj='WTHR2_Court_Trim')
             fs.caps = (ext, ext)
+            # below the court roof the court-side face is an interior wall (room coffer or lecture hall)
+            if nm == 'H':
+                fs.rect(a - e, b + e, zbot, 6.2 if f.name == 'CH_N' else 3.8, 'wood_panel')
+            fs.rect(a - e, b + e, zbot, zc, 'plaster')
+            if f.name == 'CH_S':
+                for (u0, u1) in HALL_DOORS_S:
+                    fs.op(u0, u1, FFL_2, FFL_2 + 2.2, 'door', None, leaves=2, mat='wood_door', sb=0.12)
+            if f.name == 'CH_N':
+                for (u0, u1) in HALL_DOORS_N:
+                    fs.op(u0, u1, -0.45, 1.75, 'door', None, leaves=1, mat='wood_door', sb=0.12)
+            if zbot > 0.0:
+                B('WTHR2_Court_Walls').poly([f.p(a - e, 0.0, zbot), f.p(b + e, 0.0, zbot), f.p(b + e, -TW, zbot),
+                                             f.p(a - e, -TW, zbot)], 'plaster', (0, 0, -1))
             L = b - a
             nb = max(1, int(round((L - 0.8) / 3.1)))
             for k in range(nb):
