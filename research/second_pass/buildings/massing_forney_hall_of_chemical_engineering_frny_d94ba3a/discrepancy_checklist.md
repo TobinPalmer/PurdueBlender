@@ -27,7 +27,7 @@
 | X12 | Addition facade openings | n/a | No ground photo of the addition faces found (gap register, README 9) | Four-row window rhythm, continued limestone bands, brick to match | estimate |
 | X13 | Head-block NW and NE faces | Generic | No photo | Same grammar as SW/SE, 5 bays | estimate |
 | X14 | NE end of the SE wing | Generic | A246, low-confidence interpretation | 5 bays | estimate (low confidence) |
-| X15 | Henson Atrium skylight | None | D07 glazed strip | Mono-pitch skylight, pitch E | resolved (location); pitch estimate |
+| X15 | Henson Atrium skylight | None | D07 glazed strip; LIDAR first returns over the strip mostly at 12–14.5 m | Near-flat glazed mono-pitch (z 14.45 on the SW-wing side to 14.70 on the addition side), mullions about every 1.5 m, copper gutter | resolved (location); form estimate |
 | X16 | Site elements | Not included | Fountain, plaza, lamps and trees are outside the boundary | Excluded | n/a |
 
 ## 2. Data conflicts
@@ -46,10 +46,13 @@
 | --- | --- | --- | --- | --- | --- |
 | I1 | Floor plates | Four schematic floor plates, not tied to the window rows | Window rows and bands (D) | Slabs at 0.15 / 3.65 / 7.75 / 11.75 behind the bands; ceilings above the heads (interior_layout 2) | resolved |
 | I2 | B level | Not modelled | CAMPUSDB B rooms | Not modelled: below grade, and the review renderer's ground plane would expose it | open (deliberate omission) |
-| I3 | Henson Atrium | A schematic box with a distillation tower | D07 location; T03 multi-level balconies; I03 display wall and benches | Full-height atrium with balconies, bridges, open stair, display wall, orange panels, clock, benches; tower kept | resolved (features); placement estimate |
+| I3 | Henson Atrium | A schematic box with a distillation tower | D07 location; T03 multi-level balconies; CAMPUSDB clock and column; the 2023 dedication (I03) was held in the atrium | Full-height atrium with balconies, bridges, open stair, the I01 wall at the NW end, the clock on the SE end wall, benches; bubble-cap column kept and rebuilt | resolved (features); placement estimate |
 | I4 | G140 auditorium | A schematic 200-seat block | T02 / DOSSIER0: 200 seats; CAMPUSDB G140 | Raked hall, 200 seats in 10 rows, stage and screen | estimate (position, orientation) |
 | I5 | Laboratories | Schematic benches and partitions | CAMPUSDB lab names | Corridors, cross walls, doors, lab benches, double-height G014 | estimate |
-| I6 | Old SE-wing courtyard wall | Absent | Phasing (the addition was built against the 1939 courtyard face) | Full-height brick wall with doors on every floor | estimate (door positions) |
+| I6 | Old SE-wing courtyard wall | Absent | Phasing (the addition was built against the 1939 courtyard face) | Full-height party wall, brick toward the addition, one connecting door per floor near the E end | estimate (door positions) |
 | I7 | Stairs | None | SE glass-block stair windows (F02/D03) | Four dog-leg stairs; the SE stair landings sit just below the glass blocks | resolved (SE); estimate (others) |
 | I8 | Signage | First-pass labels floating in space | CAMPUSDB names | The kept FONT objects become wall signs (atrium, G140, G014) | resolved |
 | I9 | Lighting and glazing | n/a | Brief 1.5 | Emissive panels kept below blow-out; glass with transmission and Fresnel reflection | resolved |
+| I10 | I03 research display | Not modelled | I03: white hexagon tiles, nine black banners with a gold band, Purdue P outline, silver title and dark subtitle (wording verified), wood benches on steel frames, ceiling about 3 m | Display on the G014 south wall facing the ceilinged G lobby that opens off the atrium; three benches in front | resolved (content); placement estimate |
+| I11 | I01 wall | Not modelled | I01: cream horizontal panels, a loose cluster of small gold and black hexagons (about 0.3–0.35 m) at 1.4–2.8 m, an orange pier | r01: cream panel wall and orange pier on the atrium NW end wall; its 3 × 4 hexagon cluster uses hexagons about 0.76 m across, larger and denser than I01's | open (hexagon size and spacing); placement estimate |
+| I12 | I02 corridor finishes | Not modelled | I02: purple lower wall, large white pinboard, acoustic ceiling | Purple wainscot to 1.0 m on corridor walls; acoustic-tile ceilings; no pinboards in r01 | resolved (wainscot, ceiling); open (pinboards) |

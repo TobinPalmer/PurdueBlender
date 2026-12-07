@@ -41,14 +41,14 @@
 | Space / element | CAMPUSDB | T02 / T03 / DOSSIER0 | I01 | I02 | I03 | D07 / LIDAR | Exterior rows | Coverage verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Floor count and levels (B, G, 1, 2, 3) | T (room numbers) | – | – | – | – | – | D (window rows and bands) | **Good:** levels derived from the facade |
-| Henson Atrium (location, height, skylight) | T | T (multi-level balconies) | – | – | P (one view) | A, M | – | **Good for existence and location**; detailed geometry estimated |
-| Atrium display wall, benches | – | – | – | – | O | – | – | **Feature evidence** (I03); placement estimated |
-| Orange hex acoustic panels | – | – | O | – | – | – | – | **Feature evidence**; location in the building estimated |
-| Atrium clock, bubble-cap column | T | – | – | – | – | – | – | **Text evidence**; positions estimated |
+| Henson Atrium (location, height, skylight) | T | T (multi-level balconies) | – | – | T (the 2023 dedication was held in the atrium) | A, M | – | **Good for existence and location**; detailed geometry and skylight form estimated |
+| G lobby research display (white hexagon tiles, nine banners, gold band, "P" outline, title and subtitle), wood benches on steel frames | – | – | – | – | O (wording verified) | – | – | **Feature evidence** (I03). Placed in the ceilinged ground-floor extension of the atrium, because I03 shows a ceiling about 3 m up (estimate) |
+| Cream panel wall with a gold and black hexagon cluster and an orange pier | – | – | O | – | – | – | – | **Feature evidence** (I01). Placed on the atrium's NW end wall (estimate) |
+| Atrium Clock (SE end wall), bubble-cap column | T | – | – | – | – | – | – | **Text evidence**; positions estimated |
 | G140 auditorium (200 seats) | T | T | – | – | – | – | – | **Programme only**; plan estimated |
 | G014 unit operations lab | T | – | – | – | – | – | – | **Name only**; form and position estimated |
 | G124 / G125 classrooms, G111 / G118 labs | T | – | – | – | – | – | – | **Name only** |
-| Corridors (finishes) | – | – | – | O | – | – | – | **Finish evidence** (purple wainscot, suspended ceiling); corridor lines estimated |
+| Corridors (finishes) | – | – | – | O | O (ceiling) | – | – | **Finish evidence** (purple lower wall, white pinboard, suspended acoustic ceiling); corridor lines estimated |
 | SE stair | – | – | – | – | – | – | D (glass-block stair windows, F02/D03) | **Position from the exterior** |
 | Other stairs | – | – | – | – | – | – | – | **None** (estimate) |
 | Level 1–3 offices, labs, conference rooms | T | – | – | – | – | – | – | **Programme only** |

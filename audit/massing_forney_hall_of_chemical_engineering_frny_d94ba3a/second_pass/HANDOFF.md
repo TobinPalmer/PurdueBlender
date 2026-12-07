@@ -1,24 +1,42 @@
-# Forney Hall (FRNY) second pass: handoff
+# HANDOFF: Forney Hall second pass (Rossen batch)
 
-- Building id: `massing_forney_hall_of_chemical_engineering_frny_d94ba3a` (rank 14, Rossen batch)
-- Agent conversation: `84b45220-dcde-41a1-b050-857cb5494761`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`
-- Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority; reread after restart)
-- Cache: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_forney_hall_of_chemical_engineering_frny_d94ba3a\`
+- **Building:** `massing_forney_hall_of_chemical_engineering_frny_d94ba3a`, rank 14, mode exterior and interior.
+- **Agent:** `84b45220-dcde-41a1-b050-857cb5494761`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
+- **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. It is the authority; reread it after any restart.
 
 ## State
 
-- Phase: **research** (baseline done).
-- Base asset (first pass, graded 8.2): SHA-256 `24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216`, 21 objects (16 mesh, 5 font), no `AssetRoot`, nothing parented, flat 13.9 m extrusion of the 22-point GIS ring, uniform 5-row window grid, schematic interior collection `FRNY_Schematic_Interior` (4 floor plates, atrium/tower block, auditorium block, lab benches, 3 floating FONT labels). Scene `render.filepath = //forney_render.png` (to clear), engine EEVEE (to set to Cycles).
-- Baseline renders: `baseline_next30/` (13 views, contact sheet, fresh-open check).
-- Rendering note: always pass ABSOLUTE output paths to `sp_render.py` (relative paths resolve against the drive root `C:\audit\...`).
+- **r01 is built.** SHA `d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e`; exact copy `cache/<id>/assets/r01_d801bd3b3941.blend`.
+  - Reopen record: `r01/fresh_open_check.json`.
+  - Build record: `r01/build_info.json`.
+  - Changes: `change_log.md`.
+- **r01 renders:** official set, extra views, comparisons and before/after sheets in `audit/<id>/second_pass/r01/`. Full-size PNGs stay in `cache/<id>/renders/r01/`.
+- **Next:** primary review r01, in the folder `audit/<id>/second_pass/review_r01/`.
 
-## Research so far (cache)
+## How to rebuild or render
 
-- GIS rings 12 (current, 85 pts) and 485 (1938-39 L, 8 pts) in campus XY: `cache/.../research/gis_rings_xy.json`.
-- Esri z19/z20 tiles + overlays; Indiana 2017 LiDAR tiles 29951885 and 30001885 clipped to `cache/.../lidar/frny_points.npz`.
-- Photos: F01 (Purdue events calendar, S corner oblique), F02 (Commons, Okla201919, CC BY-SA 4.0), P01 (Purdue ChE history page, 1939 construction photo).
+Run from the working copy:
 
-## Next steps
+```
+python audit/<id>/second_pass/tools/pipeline.py build --rev rNN
+python audit/<id>/second_pass/tools/pipeline.py qc --tag <tag> --views a,b
+python audit/<id>/second_pass/tools/pipeline.py full --rev rNN --prev <rNN-1|baseline>
+```
 
-1. Finish research: LiDAR roof profiles, facade bay counts, more photos (addition, atrium, auditorium), dossier in `research/second_pass/buildings/<id>/`.
-2. Build r01 with `modular/buildings/second_pass/build_<id>_second_pass.py`.
+- `build` runs the builder on the exact first-pass base (`cache/<id>/assets/base_24d28f56.blend`).
+  - It saves the official asset, keeps `assets/<rev>_<sha12>.blend` and runs `fresh_open_check`.
+- To restore a revision, copy its cache `.blend` back to the asset path. Don't re-run the builder.
+
+## Open items queued for r02 (plus every reviewer finding)
+
+- **I01 wall:**
+  - Make the cream wall horizontal panel strips about 0.47 m high.
+  - Replace the hex cluster with about 9 sparse hexes about 0.3-0.35 m across, at z about 1.4-2.8 m (discrepancy I11).
+- **I02:** add white pinboards above the purple wainscot in the corridors (discrepancy I12).
+- **I03 display:**
+  - Hex tiles about 0.4 m across.
+  - Banners 0.45 m wide at a 0.75 m pitch, z 1.05-2.0 m; centre poster banner z 0.85-2.0 m.
+  - Gold band at about 1.8 m.
+- **Auditorium:** tame the two bright wall-washer spots, and raise the `int_auditorium` camera.
+- **Views:** add a close I01 matched view (`int_i01_wall`) and pair I01 with it in `pipeline.py`.
+- **Eaves:** check the eave overhang (about 0.96 m perpendicular) against F01 and P02; reduce it if the photos show a shallower eave.

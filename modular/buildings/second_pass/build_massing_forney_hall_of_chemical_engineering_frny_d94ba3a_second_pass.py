@@ -312,7 +312,10 @@ base_mat('accent_orange', (0.80, 0.26, 0.04), 0.6)
 base_mat('display_white', (0.80, 0.80, 0.78), 0.4)
 base_mat('dark_panel', (0.035, 0.035, 0.04), 0.4)
 base_mat('gold', (0.70, 0.52, 0.18), 0.35, 0.8)
-base_mat('screen', (0.25, 0.26, 0.28), 0.3)
+base_mat('screen', (0.72, 0.73, 0.74), 0.6)        # auditorium projection screen (light)
+base_mat('hex_grout', (0.50, 0.51, 0.51), 0.6)     # I03 hexagon tile wall: grout
+base_mat('title_silver', (0.86, 0.87, 0.89), 0.25, 0.6)
+base_mat('poster', (0.22, 0.42, 0.52), 0.5)
 base_mat('bench_top', (0.03, 0.03, 0.035), 0.3)
 base_mat('cabinet', (0.52, 0.53, 0.50), 0.5)
 base_mat('sign_ink', (0.03, 0.03, 0.03), 0.4)
@@ -1359,19 +1362,45 @@ for rr, yy, mat in ((0.66, 16.93, 'dark_panel'), (0.6, 16.96, 'display_white')):
         a0 = 2 * math.pi * k / 24; a1 = 2 * math.pi * (k + 1) / 24
         mbHex.poly([(14.2, yy, 9.0), (14.2 + rr * math.cos(a1), yy, 9.0 + rr * math.sin(a1)), (14.2 + rr * math.cos(a0), yy, 9.0 + rr * math.sin(a0))], mat)
 mbHex.box(14.18, 14.22, 16.97, 16.99, 9.0, 9.45, 'sign_ink'); mbHex.box(14.2, 14.55, 16.97, 16.99, 8.98, 9.02, 'sign_ink')
-# I03: lobby research display on the G014 (UOL) south wall: white board, dark poster panels, gold band, Purdue P
-mbHex.box(25.8, 32.4, 43.66, 43.72, 0.15, 3.1, 'display_white')
-for i in range(5):
-    mbHex.box(26.0 + i, 26.85 + i, 43.63, 43.66, 0.85, 2.1, 'dark_panel')
-mbHex.box(25.8, 32.4, 43.62, 43.66, 2.2, 2.26, 'gold')
-mbHex.box(31.1, 32.3, 43.64, 43.66, 0.8, 2.1, 'dark_panel')
-for x0, x1, z0, z1 in ((31.2, 31.45, 0.9, 2.0), (31.2, 32.1, 1.75, 2.0), (31.85, 32.1, 1.35, 2.0), (31.2, 32.1, 1.35, 1.6)):
-    mbHex.box(x0, x1, 43.61, 43.64, z0, z1, 'gold')
+# I03: lobby research display on the G014 (UOL) south wall (I03 photo): white hexagon tile wall, nine black banners,
+# gold band, large Purdue P outline behind the banners, lettering (add_text below), long wood bench run
+LDX0, LDX1, LDY, LHR = 25.0, 32.7, 43.67, 0.155
+mbHex.box(LDX0, LDX1, LDY, 43.72, 0.15, 3.1, 'hex_grout')
+for r in range(12):
+    cz = 0.3 + r * 1.5 * LHR
+    for c in range(30):
+        cx = LDX0 + 0.15 + c * math.sqrt(3) * LHR + (math.sqrt(3) * LHR / 2 if r % 2 else 0)
+        if cx > LDX1 - 0.12:
+            break
+        mbHex.poly([(cx + 0.92 * LHR * math.cos(math.pi / 3 * k + math.pi / 6), LDY - 0.004,
+                     cz + 0.92 * LHR * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)], 'display_white')
+for i in range(9):
+    bx0 = 25.15 + 0.85 * i
+    mbHex.box(bx0, bx0 + 0.6, 43.645, 43.652, 0.95, 2.1, 'dark_panel')
+    if i == 4:
+        mbHex.box(bx0 + 0.06, bx0 + 0.54, 43.642, 43.645, 1.05, 1.95, 'poster')    # separations research poster
+mbHex.box(LDX0, LDX1, 43.656, 43.66, 1.88, 1.95, 'gold')
+
+
+def _stroke(mb, pts, w, y, mat):
+    for (x0, z0), (x1, z1) in zip(pts[:-1], pts[1:]):
+        l = math.hypot(x1 - x0, z1 - z0); ux, uz = (x1 - x0) / l * w / 2, (z1 - z0) / l * w / 2
+        x0, z0, x1, z1 = x0 - ux, z0 - uz, x1 + ux, z1 + uz
+        mb.poly([(x0 - uz, y, z0 + ux), (x1 - uz, y, z1 + ux), (x1 + uz, y, z1 - ux), (x0 + uz, y, z0 - ux)], mat)
+
+
+_P = [(27.85, 0.95), (27.85, 2.25), (29.55, 2.25)] + \
+     [(29.55 + 0.4 * math.cos(math.radians(90 - 18 * k)), 1.85 + 0.4 * math.sin(math.radians(90 - 18 * k))) for k in range(1, 11)] + \
+     [(27.85, 1.45)]
+_P = [(x + 0.15 * (z - 0.95), z) for x, z in _P]                              # slanted 'motion P' (approximate)
+_stroke(mbHex, _P, 0.2, 43.663, 'dark_panel'); _stroke(mbHex, _P, 0.06, 43.6615, 'gold')
 # atrium: emissive panels under the balcony slabs
 for zf in (3.65, 7.75, 11.75):
     for j in range(11):
         cy = 18.4 + 3.0 * j
         light_mesh.poly([(15.8, cy - 0.5, zf - 0.31), (15.8, cy + 0.5, zf - 0.31), (16.2, cy + 0.5, zf - 0.31), (16.2, cy - 0.5, zf - 0.31)], 'ceiling_light')
+    for yb in (24.4, 33.64, 43.0):                                              # under the bridges
+        light_mesh.poly([(13.2, yb - 0.3, zf - 0.31), (13.2, yb + 0.3, zf - 0.31), (14.6, yb + 0.3, zf - 0.31), (14.6, yb - 0.3, zf - 0.31)], 'ceiling_light')
 # bubble-cap distillation column display (first-pass feature kept; estimate)
 mbAt.cyl(14.6, 47.3, 0.38, 0.15, 9.2, 'glass_int', 20)
 for i in range(16):
@@ -1491,7 +1520,7 @@ for r in range(NR):
             icol.objects.link(o); o.parent = root
         o.location = W3((x0r, yc, zr)); o.rotation_euler = (0, 0, BASE_RZ)
 proto_ab = benchA.build(root, icol); proto_ab.name = 'FRNY_Atrium_Bench_000'
-BENCH_AT = [((14.0, yb, 0.15), 0.0) for yb in (26.5, 29.5, 38.0, 41.0)] + [((xb, 42.8, 0.15), 90.0) for xb in (27.6, 30.6)]
+BENCH_AT = [((14.0, yb, 0.15), 0.0) for yb in (26.5, 29.5, 38.0, 41.0)] + [((xb, 43.15, 0.15), 90.0) for xb in (26.55, 28.75, 30.95)]
 for i, (p, rz) in enumerate(BENCH_AT):
     o = proto_ab if i == 0 else bpy.data.objects.new('FRNY_Atrium_Bench_%03d' % i, proto_ab.data)
     if i:
@@ -1521,18 +1550,19 @@ for nm, (txt, p, size, rot) in SIGNS.items():
         icol.objects.link(o)
 
 # ---- I03 lobby display headline (wording as read from the I03 snapshot; see reference_index.json)
-def add_text(name, body, p, size, rot):
+def add_text(name, body, p, size, rot, mat='sign_ink', ext=0.003):
     cu = bpy.data.curves.new(name, 'FONT')
-    cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.extrude = 0.003
-    cu.materials.append(MATS['sign_ink'])
+    cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.extrude = ext
+    cu.materials.append(MATS[mat])
     o = bpy.data.objects.new(name, cu)
     icol.objects.link(o); o.parent = root
     o.location = W3(p); o.rotation_euler = (math.radians(90), 0, math.atan2(SS, CC) + math.radians(rot))
     return o
 
 
-add_text('FRNY_Lobby_Display_Title', 'CHEMICAL ENGINEERING RESEARCH', (29.1, 43.60, 2.65), 0.26, 0)
-add_text('FRNY_Lobby_Display_Subtitle', 'PUSHING THE BOUNDARIES OF KNOWLEDGE', (29.1, 43.60, 2.35), 0.16, 0)
+add_text('FRNY_Lobby_Display_Title', 'CHEMICAL ENGINEERING RESEARCH', (28.85, 43.60, 2.58), 0.31, 0, 'title_silver', 0.02)
+add_text('FRNY_Lobby_Display_Title_Shadow', 'CHEMICAL ENGINEERING RESEARCH', (28.862, 43.627, 2.568), 0.31, 0)
+add_text('FRNY_Lobby_Display_Subtitle', 'PUSHING THE BOUNDARIES OF KNOWLEDGE', (28.85, 43.60, 2.33), 0.2, 0)
 
 # ------------------------------------------------------------------ hygiene, scene, save
 for o in list(col.all_objects):

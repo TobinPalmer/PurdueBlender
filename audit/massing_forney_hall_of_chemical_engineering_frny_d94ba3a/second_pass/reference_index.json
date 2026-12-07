@@ -252,9 +252,11 @@
    "license": "Purdue University; research reference only",
    "capture_date": "unknown (recent)",
    "shows": [
-    "interior in Forney Hall: orange accent wall with hexagonal acoustic panels"
+    "interior (room not stated): cream full-height wall of horizontal panels (strips about 0.45-0.5 m high)",
+    "loose cluster of small textured-gold and black hexagons (about 0.3-0.35 m across) at about 1.4-2.8 m",
+    "square two-tone orange pier; an orange surface at the far left"
    ],
-   "viewpoint": "interior"
+   "viewpoint": "interior, eye height; dimensions approximate (estimated by scale, not measured)"
   },
   {
    "id": "I02",
@@ -277,9 +279,42 @@
    "license": "Purdue University; research reference only",
    "capture_date": "unknown (recent)",
    "shows": [
-    "interior corridor: purple wainscot/accent, bulletin boards, light walls, acoustic ceiling"
+    "interior corridor (location not stated): purple-painted lower wall",
+    "large white pinboard of photos and posters; beige far wall with framed art",
+    "dark floor, acoustic-tile ceiling"
    ],
-   "viewpoint": "interior corridor"
+   "viewpoint": "interior corridor, eye height; dimensions approximate (estimated by scale, not measured)"
+  },
+  {
+   "id": "I03",
+   "local_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+   "original_cache_file": "photos/interior/li_image_web.jpg",
+   "original_size_px": [
+    900,
+    599
+   ],
+   "original_sha256": "cc6a2c246a529379972cdb264b5e02c682b685be8e8c62f3df12df57b44fed8e",
+   "snapshot_size_px": [
+    900,
+    599
+   ],
+   "snapshot_sha256": "03c6743fbf1b5a065fe97ac82d2475ee346cc1ed1f70309ce46eade312be9ee5",
+   "retrieved": "2026-12-07",
+   "url": "https://engineering.purdue.edu/ChE/news/2023/the-davidson-school-of-chemical-engineering-establishes-its-first-named-research-area-8211-the-dr-norman-and-jane-li-chemical-engineering-separations-area-/image-web.jpg",
+   "page": "https://engineering.purdue.edu/ChE/news/2023/the-davidson-school-of-chemical-engineering-establishes-its-first-named-research-area-8211-the-dr-norman-and-jane-li-chemical-engineering-separations-area-",
+   "title": "The Davidson School of Chemical Engineering Establishes its First Named Research Area - the Dr. Norman and Jane Li Chemical Engineering Separations Area",
+   "provider": "Purdue Davidson School of Chemical Engineering (news); re-fetched 2026-12-07, byte-identical to the cached original",
+   "author": "Purdue ChE (photographer not credited)",
+   "license": "Purdue University; research reference only",
+   "capture_date": "2023-04-14 (dedication ceremony; the story places it in the Robert T. Henson Atrium)",
+   "shows": [
+    "ChE display wall at the dedication (Henson Atrium per the story): white/grey hexagonal tiles (about 0.4 m across) with a large outline motion-P (about 2.2 m wide, z about 1.3-2.25 m), cream inside",
+    "title lettering about 3.9 m long (cap about 0.28 m) with a subtitle of the same width (cap about 0.11 m)",
+    "row of narrow banners (about 0.45 m wide, pitch about 0.75 m, z about 1.05-2.0 m) with a taller centre poster banner (z about 0.85-2.0 m); gold horizontal band at about 1.8 m behind the banners",
+    "wood benches on steel frames along the full wall; light grey terrazzo floor with large tiles; acoustic-tile ceiling at about 3 m with 2x4 troffers; black text panels at both display ends",
+    "the black ribbon with gold text held at about 1 m is the temporary ceremonial ribbon, not part of the wall"
+   ],
+   "viewpoint": "interior, about 5 m from the display wall, eye height, square-on; dimensions approximate (scaled from people and benches, not measured)"
   },
   {
    "id": "D01",
@@ -525,6 +560,33 @@
    "provider": "earlier repo dossier (read-only)",
    "shows": [
     "history, F01/F02 analysis, gap register"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T01",
+   "url": "http://purduewiep.blogspot.com/2023/11/my-majors-home.html",
+   "provider": "Purdue WIEP student blog",
+   "shows": [
+    "interior colour description only (no measurements)"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T02",
+   "url": "https://engineering.purdue.edu/Engr/AboutUs/Facilities",
+   "provider": "Purdue College of Engineering, Facilities page",
+   "shows": [
+    "facility description text for Forney Hall; 44,687 assignable sq ft"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "T03",
+   "url": "https://www.purdue.edu/uns/x/2007a/070412VarmaChe.html",
+   "provider": "Purdue University News Service (2007)",
+   "shows": [
+    "Robert T. Henson Atrium with multi-level balconies; 200-seat auditorium"
    ],
    "retrieved": "2026-12-07"
   }

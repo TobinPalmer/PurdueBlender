@@ -1,22 +1,25 @@
 # Forney Hall (FRNY): interior layout, evidence and estimates
 
 - **Building id:** `massing_forney_hall_of_chemical_engineering_frny_d94ba3a`. Companion to [README.md](README.md). Source IDs refer to `audit/<id>/second_pass/reference_index.json`.
-- **Frame:** the building frame from README section 2. x′ runs along the SE (plaza) facade from the S corner; y′ runs along the SW (street) facade. All positions below are frame metres, and z is metres above grade.
+- **Model described:** second-pass builder `modular/buildings/second_pass/build_<id>_second_pass.py` (revision r01 onward; later changes are listed in `audit/<id>/second_pass/change_log.md`).
+- **Frame:** README section 2. x′ runs along the SE (plaza) facade from the S corner; y′ runs along the SW (street) facade. Positions are frame metres; z is metres above grade.
 - **Labels:** **M** = measured or observed in a source. **D** = derived from photo proportions scaled to measured heights. **E** = estimate: plausible for a 1939 laboratory building with a 2002–04 addition, consistent with the exterior, and not shown by any public plan.
 
-## 1. What public evidence exists
+## 1. Public evidence
 
 | Evidence | What it gives | Limits |
 | --- | --- | --- |
-| CAMPUSDB room list (Purdue Libraries campus buildings DB, building 253; 80 room or plaque records) | <ul><li>Levels **B, G, 1, 2, 3**.</li><li>Henson Atrium features: the Atrium Clock and a bubble-cap distillation-column display.</li><li>Named rooms: G014 Fox Unit Operations Lab, G111 Mader Fundamentals Lab, G118 A–E, G124 Lilly multimedia classroom, G125 classroom, G140 Dow multimedia auditorium, Henson Atrium, Atrium Clock (G lobby), 1060 main office, 1043 Graff classroom, 1022/1033 computer labs, 1120–1196 offices, 2107 conference, 2120–2166 offices, 2189 AFM lab, 2190 polymer testing lab, 3059 and 3062 conference rooms, B142 undergraduate lounge, B142A reading room.</li></ul> | Room numbers and names only; no plan geometry. |
-| T02 (Purdue Engineering facilities page), T03 (Purdue news, 2007), DOSSIER0 | <ul><li>The 2002–04 addition contains the 200-seat Dow multimedia auditorium (G140), classrooms and labs.</li><li>The Robert T. Henson Atrium has multi-level balconies.</li></ul> | Text only. |
-| I03 (ChE news 2023, Henson Atrium photo) | White hexagon display wall with a gold emblem, wood benches, terrazzo-like floor, tall atrium volume | One view. |
-| I01, I02 (ChE "About" page interiors) | <ul><li>I01: orange hexagonal acoustic wall panels.</li><li>I02: corridor with purple wainscot/accent band, light walls, suspended ceiling.</li></ul> | Exact location in the building is not stated. |
-| D07 (Esri aerial), LIDAR | The atrium is a glazed skylight strip between the SW wing and the addition; addition and penthouse heights | Exterior only. |
-| Exterior window rows (README section 4) | Floor count (four rows above grade: G, F1, F2, F3) and floor-to-floor heights | Derived. |
-| Public floor plans | **None found.** The kiosk floor-map page now redirects (DOSSIER0). No posted evacuation-plan photo or room-finder map was found. | Every plan position below is therefore an estimate. |
+| CAMPUSDB room list (Purdue Libraries campus buildings DB, building 253; 80 room and plaque records) | Levels **B, G, 1, 2, 3**. Henson Atrium; Atrium Clock (G); bubble-cap distillation-column display. Named rooms: G014 Fox Unit Operations Lab, G111 Mader Fundamentals Lab, G118 A–E, G124 Lilly multimedia classroom, G125 classroom, G140 Dow multimedia auditorium, 1060 main office, 1043 Graff classroom, 1022/1033 computer labs, 1120–1196 offices, 2107 conference, 2120–2166 offices, 2189 AFM lab, 2190 polymer testing lab, 3059/3062 conference rooms, B142 undergraduate lounge, B142A reading room. | Names and numbers only; no geometry. |
+| T02 (Purdue Engineering facilities page), T03 (Purdue news, 2007), DOSSIER0 | The 2002–04 addition holds the 200-seat Dow multimedia auditorium (G140), classrooms and labs. The Robert T. Henson Atrium has multi-level balconies. | Text only. |
+| **I03**: Purdue Davidson School of Chemical Engineering news photo of the 2023-04-14 dedication of the Dr. Norman and Dr. Jane Li Chemical Engineering Separations Area. The school reports that the dedication took place in the Robert T. Henson Atrium. | A display wall of white hexagon tiles. The silver italic title "CHEMICAL ENGINEERING RESEARCH" with a dark outline and the dark subtitle "PUSHING THE BOUNDARIES OF KNOWLEDGE". Nine black banners crossed by a gold band, with a large Purdue "P" outline behind them. A long run of wood benches on steel frames. A light terrazzo-like floor and a suspended acoustic-tile ceiling about 3 m up. | One view. The wall's position is not stated. The low ceiling shows that the wall is not under the atrium skylight. |
+| **I01**: ChE "About" page leadership photo | A cream full-height wall of horizontal panels (strips about 0.45–0.5 m high). A loose cluster of small hexagons, about 0.3–0.35 m across, in textured gold and black, at about 1.4–2.8 m. A square two-tone orange pier, and an orange surface at the far left. | Room not stated. |
+| **I02**: ChE "About" page photo | A corridor with a purple-painted lower wall and a large white pinboard of photos and posters. A beige far wall with framed art, a dark floor and an acoustic-tile ceiling. | Location not stated. |
+| T01 (WIEP student blog, 2023) | A student's description of Forney Hall as the department's home | Colour only; not used for any geometry. |
+| D07 (Esri aerial), LIDAR | The atrium is a glazed strip between the SW wing and the addition. LiDAR first returns over the strip lie mostly in the 12–14.5 m band, below the 15.9 m 1939 eave. Gives the addition and penthouse heights. | Exterior only. |
+| Exterior window rows (README section 4) | Four rows above grade (G, F1, F2, F3) and the floor-to-floor heights | Derived. |
+| Public floor plans | **None found.** The kiosk floor-map page now redirects (DOSSIER0). No posted evacuation plan or room-finder map was found. | Every plan position below is therefore an estimate. |
 
-## 2. Floor levels (D from the window rows, with the same levels used in the addition)
+## 2. Floor levels (D from the window rows; the addition uses the same levels)
 
 | Level (Purdue) | Slab (structure, top) | Ceiling, 1939 wings | Ceiling, addition | 1939 window row | How the slab hides behind the facade |
 | --- | --- | --- | --- | --- | --- |
@@ -26,43 +29,47 @@
 | 3 | 11.45–11.75 | 14.45 | 15.25 | F3 12.40–14.30 | Slab behind the belt, below the F3 sills |
 | Roof plate | 14.55–14.75 (1939) | – | 16.60–16.75 | – | Behind the frieze and cornice (14.35–15.40); addition roof deck at 17.0 |
 
-- **Floor-to-floor heights (1939):** G→1 3.50 m, 1→2 4.10 m, 2→3 4.00 m; F3 is the squat attic storey under the hipped roof. **D**
-- **Addition:** uses the same four levels so that the atrium balconies and bridges connect level with the 1939 corridors. **E** (this is the usual way an addition is joined to an existing building; no section drawing was found).
-- **B level:** CAMPUSDB lists B121, B137, B142 (Stenerson undergraduate lounge), B142A (reading room) and B142D–F (student organisation offices). B is entirely below grade and invisible from outside. **It is not modelled.** The project's review renderer puts its ground plane at the lowest point of the asset, so any below-grade geometry would appear above ground in every exterior view. This omission is deliberate and recorded in the discrepancy checklist.
-- **Stair landings vs the SE glass-block windows:** the SE stair's half-landings are at 5.50–5.70 and 9.55–9.75, just below the glass-block panels (6.00–7.15 and 10.10–11.30). This matches the photographed glass-block placement (F02/D03). **D**
-- **No slab or ceiling crosses a window opening** in the 1939 wings or the addition: every slab sits behind a band or spandrel, and every ceiling sits above a window head.
+- **Floor-to-floor heights (1939):** G→1 3.50 m, 1→2 4.10 m, 2→3 4.00 m. F3 is the squat attic storey under the hipped roof. **D**
+- **Addition:** same four levels, so that the atrium balconies and bridges meet the 1939 corridors level. **E** (the usual way an addition is joined to an existing building; no section drawing was found). The addition's window rows (G 1.0–3.0, F1 4.3–6.85, F2 8.35–10.85, F3 12.4–15.0) sit between these slabs and ceilings.
+- **Double-height rooms:** G140 and G014 rise through levels G and 1 to ceilings at 7.05. The level-1 slab stops at their edges (voids x′ 32.85–50.25 × y′ 34.55–54.7 and x′ 17.0–32.85 × y′ 41.9–62.1). **E**
+- **Atrium balconies and bridges:** slab tops at 3.65 / 7.75 / 11.75, level with the addition floors.
+- **B level:** CAMPUSDB lists B121, B137, B142 (Stenerson undergraduate lounge), B142A (reading room) and B142D–F (student organisation offices). B is entirely below grade and invisible from outside, so **it is not modelled**. The project's review renderer puts its ground plane at the lowest point of the asset, so below-grade geometry would appear above ground in every exterior view. This is recorded in the discrepancy checklist.
+- **SE stair landings vs the glass-block windows:** the half-landings at 5.50–5.70 and 9.55–9.75 sit just below the glass-block panels (6.00–7.15 and 10.10–11.30), matching F02/D03. **D**
+- **No slab or ceiling crosses a window opening:** every slab sits behind a band or spandrel, and every ceiling above a window head.
 
 ## 3. Plan zones and what is modelled
 
 | Zone (frame extent) | Modelled | Status |
 | --- | --- | --- |
-| **SE wing (1939),** x′ 12.15–56.6, y′ 0.3–16.4 | <ul><li>A double-loaded corridor at y′ 7.6–10.2 on G–3.</li><li>Rooms on the plaza side, with cross walls on every second pier line (about 7.1 m rooms), and rooms on the courtyard side.</li><li>Wood doors; purple wainscot (I02 colour) on the corridor walls.</li></ul> | Layout **E** (era-typical lab or office plan aligned with the 15-bay rhythm). Wainscot colour M (I02). |
-| **SE entrance hall and main stair,** bay 8, x′ 26.75–30.2 | <ul><li>A dog-leg stair rising from the SE entrance landing.</li><li>Landings behind the glass-block windows.</li></ul> | Position **M/D** (SE entrance plus glass-block stair windows in F02/D03); stair form E. |
-| **SW wing (1939),** x′ 0.3–12.15, y′ 0.3–67 | <ul><li>A corridor at x′ 6.6–9.0.</li><li>Offices along the street facade and rooms on the atrium side.</li><li>Cross walls on pier lines.</li></ul> | **E** |
-| **Main SW entrance passage,** portal bay 9, y′ 31.9–35.4 | <ul><li>A raised terrazzo passage from the arched portal straight through to the atrium, on the axis of the central atrium bridge.</li><li>This passage is the G main-corridor crossing.</li></ul> | Portal position M (F01, P01, A425); the through-passage is **E**. |
-| **Head block (1939),** y′ 51–67 | <ul><li>The corridor ends in large rooms.</li><li>The W stair is at x′ 1.0–5.4, y′ 61.0–66.7.</li></ul> | **E** |
-| **SW-wing S stair,** x′ 1.0–5.4, y′ 1.0–5.6 | A dog-leg stair at the S corner | **E** |
-| **Old SE-wing courtyard wall,** y′ 16.42–16.90, x′ 12.6–55.5 | <ul><li>The 1939 brick courtyard wall, kept as the wall between the SE wing and the addition and atrium, full height.</li><li>Door openings on every floor.</li><li>The atrium's SE end wall carries the orange hex panels.</li></ul> | The wall's existence follows from the phasing (the 2002–04 addition was built against the 1939 courtyard face). Door positions are **E**. |
-| **Robert T. Henson Atrium,** x′ 12.6–16.8, y′ 16.4–50.7 | <ul><li>Full height under the mono-pitch skylight; terrazzo floor.</li><li>Balconies on the addition side at levels 1–3 (x′ 15.2–16.8), with glass guards and steel rails.</li><li>Three bridges to the SW wing at y′ 24.4 / 33.64 / 43.0.</li><li>An open stair G→1 at the SE end.</li><li>The white hexagon display wall with gold emblem at the NW end (I03).</li><li>Orange hexagon acoustic panels on the SE end wall at levels 1–2 (I01).</li><li>The atrium clock on the addition wall at level 2 (CAMPUSDB "Atrium Clock").</li><li>Four wood benches (I03).</li><li>A bubble-cap distillation-column display (CAMPUSDB), kept and rebuilt from the first-pass tower.</li></ul> | <ul><li>Location and skylight: M (D07, LIDAR).</li><li>Balconies: M as a feature (T03); their positions are E.</li><li>Display wall and benches: M as features (I03); their placement is E.</li><li>Orange panels: M as a feature (I01); placing them in the atrium is E.</li><li>Clock and bubble-cap column: M as features (CAMPUSDB lists the Atrium Clock and a bubble-cap column display for the Henson Atrium); their positions and the column height are E.</li></ul> |
-| **G140 Dow multimedia auditorium,** x′ 33.6–53.2, y′ 31–56 | <ul><li>Stage and screen at the SW end.</li><li>10 raked rows rising NE to the level-1 slab; **200 seats** in rows of 6 + 8 + 6.</li><li>Double-height volume to 7.05; wood side walls; carpet.</li><li>The interior sign is kept from the first pass.</li></ul> | Seat count M (T02/DOSSIER0: 200 seats). Location next to the crescent foyer, orientation and rake are **E**. |
-| **Crescent (arc block)** | A single-storey foyer (4.4 m) with a terrazzo floor along the auditorium's NE side | **E** |
-| **G124 / G125 classrooms,** x′ 17.2–33.4, y′ 17.2–31 | Two classrooms off the atrium | Room names M (CAMPUSDB); position **E** |
-| **G014 Fox unit operations lab,** x′ 20.2–32.6, y′ 44–62 | <ul><li>A double-height (G + 1) high bay.</li><li>A steel mezzanine platform; vertical columns and vessels.</li></ul> | Name and 2004 date M (CAMPUSDB). Double height is the normal form of a ChE unit-operations lab. Position is **E**. |
-| **Addition levels 1–3** | <ul><li>A central corridor at y′ 39.5–42.0, with labs and offices on both sides (cross walls at x′ 24.5 / 31.8 / 39.1 / 46.4).</li><li>Lab benches as linked duplicates.</li><li>The NE stair at x′ 50.0–53.0, y′ 52.0–57.3.</li></ul> | Programme M (CAMPUSDB: 1022/1033 computer labs, 1043 classroom, 2189/2190 labs, 3059/3062 conference rooms). Layout **E** |
-| **N tip** | A single-storey service block with a service door | **E** |
-| **Penthouses, plenum** | Closed volumes (louvres) | Exterior M (LIDAR, D07); no interior |
+| **SE wing (1939),** x′ 12.15–56.6, y′ 0.3–16.4 | Double-loaded corridor at y′ 7.6–10.2 on G–3. Rooms on the plaza side and on the courtyard side, with cross walls on alternate pier lines (rooms about 7.1 m). Wood doors; purple wainscot to 1.0 m (I02). | Layout **E**, aligned with the 15-bay rhythm. Wainscot colour M (I02). |
+| **SE entrance hall and main stair,** bay 8, x′ 26.75–30.2 | Dog-leg stair from the SE entrance landing; landings behind the glass-block windows | Position **M/D** (F02/D03); stair form E |
+| **SW wing (1939),** x′ 0.3–12.15, y′ 0.3–67 | Corridor at x′ 6.6–9.0. Offices along the street facade and rooms on the atrium side, with cross walls on pier lines. Behind the portal, an entrance hall in the pavilion (y′ 28.2–39.1), with the G passage through both corridor walls at y′ 33.64, on the axis of the central atrium bridge. | Portal M (F01, P01, A425); hall and passage **E** |
+| **Head block (1939),** y′ 51–67 | Corridor ends at a cross wall (y′ 60.6); large rooms; W stair at x′ 1.0–5.4, y′ 61.0–66.7 | **E** |
+| **SW-wing S stair,** x′ 1.0–5.4, y′ 1.0–5.6 | Dog-leg stair at the S corner | **E** |
+| **Old SE-wing courtyard wall,** y′ 16.5–16.9, x′ 16.8–55.45 | The 1939 brick courtyard face, kept full height as the party wall between the SE wing and the addition: brick toward the addition, plaster toward the old rooms; one connecting door per floor near the E end (x′ 52.0) | Existence follows from the phasing (the addition was built against the 1939 courtyard face). Doors **E** |
+| **Robert T. Henson Atrium,** x′ 12.6–16.8, y′ 16.9–50.74 | Full height under a near-flat glazed mono-pitch skylight (z 14.45 at the SW-wing side to 14.70 at the addition side; mullions about every 1.5 m; copper gutter on the 1939 side); terrazzo floor. Addition-side balconies at levels 1–3 (x′ 15.2–16.8) with glass guards and steel rails; three bridges to the SW wing at y′ 24.4 / 33.64 / 43.0. Open stair G→1 at the SE end (x′ 13.0–14.6, y′ 18.0–23.6). Bubble-cap distillation-column display at (14.6, 47.3), 9.2 m tall. Atrium Clock high on the SE end wall (z 9.0). I01 wall on the NW end wall: cream horizontal panels, a gold and black hexagon cluster and an orange pier. Four wood benches at x′ 14.0. Emissive panels under the balconies and bridges. | Location M (D07, LIDAR). Skylight form **E**, consistent with the LiDAR band and D07. Balconies M as a feature (T03); their positions E. Clock and column M as features (CAMPUSDB); positions and column height E. I01 wall M as a finish (I01); its location E. |
+| **G lobby (ground-floor extension of the atrium),** x′ 17.1–32.8, y′ 29.4–43.8 | Ceiling 3.15 (suspended acoustic tile); terrazzo floor. Opens to the atrium through a 5.3 m passage (y′ 31.3–36.6) in the addition's atrium face. On its N wall (the S wall of G014, y′ 43.7, x′ 25.0–32.7) is the I03 research display: white hexagon tiles on grey grout, nine black banners with a gold band (the centre one carrying a poster), the slanted Purdue "P" outline, and the silver title and dark subtitle with the exact I03 wording. Three wood benches on steel frames stand in front (y′ 43.15). | Display content and wording M (I03). The lobby's extent and the display's position **E**: I03 shows a ceiling about 3 m up, so the display is placed in the ceilinged ground-floor space that opens off the atrium rather than under the skylight. |
+| **G124 / G125 classrooms,** x′ 17.1–25.2 and 25.2–33.4, y′ 16.9–29.4 | Doors from the lobby at x′ 22.0 and 30.0 | Names M (CAMPUSDB); positions **E** |
+| **G111 / G118 Mader labs,** x′ 33.4–44.0 and 44.0–55.5, y′ 16.9–32.2 | Door from the lobby (x′ 33.4, y′ 30.8) and doors to the corridor at y′ 32.2–34.5 (x′ 36, 46, 52) | Names M; positions **E** |
+| **G140 Dow multimedia auditorium,** x′ 32.875–50.2, y′ 34.5–52.5 | Stage at the SW end (x′ 32.875–36.275) with a light projection screen (y′ 40.2–46.8, z 1.9–5.6). 10 raked carpet rows rising NE to a rear cross-aisle at level 1 (z 3.65). **200 seats** in 10 rows of 6 + 8 + 6 with two aisles. Wood side walls; ceiling at 7.05. G doors near the stage end from the side corridors (x′ 36.9); level-1 rear door (y′ 43.5) from the crossover in the E strip. | Seat count M (T02, DOSSIER0). Position next to the crescent foyer, orientation and rake **E** |
+| **Crescent foyer and E strip (G),** x′ 50.2 to the arc | Single-storey foyer behind G140 along the curved arc wall (ceiling 3.9); terrazzo floor | **E** |
+| **G014 Fox unit operations lab,** x′ 20.15–32.8, y′ 43.8–62.05 | Double-height high bay (G + 1) to 7.05. Doors S (x′ 24.0, 1.8 m wide), E (y′ 55.0) and W (y′ 47.0). Steel platform at z 3.4–3.55 and four vertical vessels and columns. Level-1 viewing window (x′ 21.0–31.8, z 4.6–6.4, five mullions) from the gallery above the lobby display. | Name and 2004 date M (CAMPUSDB). Double height is the normal form of a ChE unit-operations lab. Position **E** |
+| **NW rooms (G),** x′ 32.8–50.2, y′ 56.8–62.05 | Three rooms off the N corridor (y′ 52.5–56.8) | **E** |
+| **Addition levels 1–3** | S labs (y′ 16.9–27.6, cross walls at x′ 24.5 / 31.8 / 39.1 / 46.4), corridor, office block (y′ 29.8–39.5, offices every 3.65 m about a spine wall at y′ 34.65), central corridor (y′ 39.5–42.0), N labs (y′ 42.0–54.6), corridor, N offices (y′ 56.8–62.05, one per NW window bay), E strip (x′ 50.2–53.1, one room per E bay). 40 lab benches as linked duplicates. NE stair at x′ 50.45–53.05, y′ 52.0–57.1. On level 1 the walls stop at the G140 and G014 voids, and the E strip is an open crossover to the auditorium's rear door. | Programme M (CAMPUSDB: 1022/1033 computer labs, 1043 classroom, 2189/2190 labs, 3059/3062 conference rooms). Layout **E** |
+| **N tip** | Single-storey service block with a service door | **E** |
+| **Penthouses and plenum** | Closed volumes with louvres | Exterior M (LIDAR, D07); no interior |
 
 ## 4. Room programme placement (all **E** unless noted)
 
 | CAMPUSDB rooms | Placed in |
 | --- | --- |
-| G111 Mader fundamentals lab, G118 A–E | 1939 wings, G level (courtyard-side rooms) |
-| G124, G125 classrooms | Addition G, off the atrium |
-| G140 auditorium | Addition G, next to the crescent |
-| G014 unit operations lab | Addition G (double height), NW part |
+| G111 Mader fundamentals lab, G118 A–E | Addition G, SE part (along the old courtyard wall) |
+| G124, G125 classrooms | Addition G, off the lobby |
+| G140 auditorium | Addition G, centre, next to the crescent |
+| G014 unit operations lab | Addition G, NW part (double height) |
 | Henson Atrium, Atrium Clock | Atrium (location M from D07) |
 | 1060 main office suite | 1939 SW wing, level 1, near the portal axis |
-| 1120–1196 faculty and graduate offices, 1142 conference | 1939 wings, level 1, office rows along the street facades |
+| 1120–1196 faculty and graduate offices, 1142 conference | 1939 wings, level 1, along the street facades |
 | 1022, 1033 computer labs, 1043 classroom (2004 plaques) | Addition, level 1 |
 | 2120–2166 offices, 2107 conference | 1939 wings, level 2 |
 | 2189, 2190 labs (2010 plaques) | Addition, level 2 (bench labs) |
@@ -73,16 +80,18 @@
 
 | Element | Model | Status |
 | --- | --- | --- |
-| Corridor walls | Light plaster, with a purple wainscot band to 1.0 m | Colour M (I02); height E |
-| Atrium | Terrazzo floor, white display wall, orange hex panels, wood benches, glass balcony guards with steel caps | M as features (I01, I03); exact finishes E |
-| Floors | VCT tile in the 1939 wings and on the addition's upper levels; terrazzo on the addition G level and in the atrium; carpet in the auditorium | E |
-| Ceilings | 0.6 m grid acoustic tile, just above the window heads | E (I02 shows a suspended ceiling) |
-| Lighting | Emissive 0.6 × 1.2 m ceiling panels on a 3.2–3.6 m grid, kept dim enough not to blow out through the glazing in daylight exterior renders | E |
-| Glazing | Exterior glass is transparent with a Fresnel-weighted reflection, so interiors read faintly; interior balcony and atrium glazing is a clearer glass | Visual match to F01/F02 daylight reflections |
+| Corridor walls | Light plaster with a purple lower wall (wainscot) to 1.0 m | Colour M (I02); height E |
+| Atrium and G lobby | Terrazzo floor; I03 display (white hexagons, black banners, gold band, "P" outline, silver title); wood benches on steel frames; I01 wall (cream panels, gold and black hexagons, orange pier); glass balcony guards with steel caps | Finishes M as features (I01, I03); placement E |
+| Auditorium | Carpet treads, wood side walls, light projection screen, plaster front and rear walls | E |
+| Floors elsewhere | VCT tile in the 1939 wings and on the addition's upper levels | E |
+| Ceilings | Suspended acoustic tile just above the window heads | I02 and I03 both show suspended acoustic-tile ceilings; heights D/E |
+| Lighting | Emissive 0.6 × 1.2 m ceiling panels on a 3.0–3.6 m grid, plus panels under the atrium balconies and bridges; dim enough not to blow out through the glazing in daylight exterior renders | E |
+| Glazing | Exterior glass with a Fresnel-weighted reflection over partial transmission, so interiors read faintly; clearer glass for interior balcony and viewing windows | Visual match to F01/F02 daylight reflections |
 
 ## 6. Known limits
 
-- No public plan exists, so every room boundary, corridor line and stair position other than the SE stair is an estimate tied to the exterior rhythm.
+- No public plan exists, so every room boundary, corridor line and stair position other than the SE stair is an estimate tied to the exterior rhythm and the CAMPUSDB programme.
 - The B level is omitted (section 2).
-- The 1939 attic space under the hips is closed by the roof plate at 14.55–14.75; its interior is not modelled.
-- Furniture is limited to lab benches, auditorium seats and atrium benches, all as linked duplicates.
+- The 1939 attic under the hips is closed by the roof plate at 14.55–14.75; its interior is not modelled.
+- The I03 and I01 finishes are each known from a single photo; their walls in the building are not documented, so their placement is an estimate.
+- Furniture is limited to lab benches, auditorium seats, atrium and lobby benches and the G014 equipment, all simple geometry, with linked duplicates where repeated.

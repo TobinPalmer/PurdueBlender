@@ -66,24 +66,24 @@
     },
     {
       "id": "I03",
-      "type": "interior photo",
-      "camera_frame": [14.4, 40.0, 1.6], "camera_campus_xy": null,
-      "aim_frame": [14.7, 50.3, 2.0], "heading_note": "inside the Henson Atrium looking NW along the atrium (+y') toward the display wall (estimate)",
-      "spaces": ["Henson Atrium: white hexagon display wall, gold emblem, wood benches, floor finish"],
-      "matched_render": "int_atrium"
+      "type": "interior photo (Purdue Davidson School of Chemical Engineering news, 2023-04-14 Li Separations Area dedication)",
+      "camera_frame": [29.1, 33.5, 1.6], "camera_campus_xy": null,
+      "aim_frame": [29.1, 43.7, 1.7], "heading_note": "in the ceilinged G lobby that opens off the Henson Atrium, looking NW (+y') at the research display on the G014 south wall (position estimate; the photo shows a suspended ceiling about 3 m up, so not under the skylight)",
+      "spaces": ["G lobby research display: white hexagon tiles, nine black banners with a gold band, Purdue P outline, silver title 'CHEMICAL ENGINEERING RESEARCH', subtitle 'PUSHING THE BOUNDARIES OF KNOWLEDGE', wood benches on steel frames, light floor, acoustic-tile ceiling"],
+      "matched_render": "int_lobby_display"
     },
     {
       "id": "I01",
       "type": "interior photo",
       "camera_frame": null, "camera_campus_xy": null,
-      "spaces": ["orange hexagon acoustic wall (location in the building not stated; placed at the atrium SE end as an estimate)"],
-      "matched_render": "int_atrium_up"
+      "spaces": ["cream full-height wall of horizontal panels with a loose cluster of small gold (textured) and black hexagons and a square two-tone orange pier (room not stated; placed on the Henson Atrium NW end wall as an estimate)"],
+      "matched_render": "int_atrium (far end of the view)"
     },
     {
       "id": "I02",
       "type": "interior photo",
       "camera_frame": null, "camera_campus_xy": null,
-      "spaces": ["corridor: purple wainscot/accent, light walls, suspended acoustic ceiling"],
+      "spaces": ["corridor (location not stated): purple-painted lower wall, large white pinboard of photos and posters, beige far wall with framed art, dark floor, suspended acoustic ceiling"],
       "matched_render": "int_corridor_sw, int_corridor_se"
     },
     {

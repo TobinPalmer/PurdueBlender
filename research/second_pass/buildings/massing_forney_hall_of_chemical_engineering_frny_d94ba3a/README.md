@@ -109,7 +109,7 @@
   - a stone coping at 17.38 m.
 - **Crescent:** a single-storey curved block (4.4 m) with a window per segment. Read as the auditorium foyer / lobby. **E.**
 - **N tip:** a 6.4 m service block with a service door. **E.**
-- **Henson Atrium:** a 4.2 m strip (x′ 12.6–16.8) between the SW wing's former courtyard wall and the addition, roofed with a mono-pitch skylight (D07). The atrium side of the addition has multi-level balcony glazing (T03 "multi-level balconies"). Balcony depth and spacing are E.
+- **Henson Atrium:** a 4.2 m strip (x′ 12.6–16.8) between the SW wing's former courtyard wall and the addition, roofed with a glazed skylight (D07). LiDAR first returns over the strip lie mostly at 12–14.5 m, below the 15.9 m eave, so the skylight is modelled as a near-flat glazed mono-pitch from z 14.45 at the SW-wing side to 14.70 at the addition side, with mullions about every 1.5 m and a copper gutter on the 1939 side (**E**, consistent with LIDAR and D07). The atrium side of the addition has multi-level balcony glazing (T03 "multi-level balconies"). Balcony depth and spacing are E.
 
 ## 6. Materials and colours
 
@@ -121,7 +121,7 @@
 | Roof (1939) | Red-brown | D07, P01 |
 | Windows | Dark bronze/black frames, mullion and transom, slightly reflective glass | F01, F02 |
 | Addition roof | White membrane; grey penthouse panels, dark louvres | D07, P02 |
-| Interior | <ul><li>Purple corridor accents / wainscot (I02).</li><li>Orange hexagonal acoustic wall (I01).</li><li>White hexagonal display wall and wood benches in the Henson Atrium (I03).</li></ul> | I01, I02, I03 |
+| Interior | <ul><li>Corridor with a purple-painted lower wall and a large white pinboard (I02).</li><li>Cream horizontal-panel wall with small gold and black hexagons and an orange pier (I01).</li><li>Research display of white hexagon tiles, black banners with a gold band, a Purdue P outline and the title "CHEMICAL ENGINEERING RESEARCH", with wood benches, under an acoustic ceiling about 3 m up (I03, at the 2023 dedication held in the Henson Atrium).</li></ul> | I01, I02, I03 |
 
 ## 7. Conflicts and interpretation notes
 
@@ -159,11 +159,11 @@ The full metadata is in reference_index.json. In summary:
   - F01 (Purdue Events), F02 (Commons, Okla201919, CC BY-SA 4.0, 2021-04-21)
   - P01 (ChE history, 1939–40), P02 (campus DB 253)
   - A425, A427, A246, A428 (Purdue e-Archives `pbuildings`)
-  - I01, I02 (ChE "About" page interiors), I03 (ChE news 2023, Henson Atrium dedication photo)
+  - I01, I02 (ChE "About" page interiors), I03 (Purdue Davidson School of ChE news photo of the 2023-04-14 Li Separations Area dedication, which the school reports was held in the Henson Atrium)
 - **Derived crops and overlays:** D01–D08.
 - **Data:** GIS485, GIS12, OSM way 117146497, LIDAR (USGS 2017), ESRI World Imagery, CAMPUSDB (collections.lib.purdue.edu/campus/buildings/253).
 - **Texts:**
-  - T01, WIEP blog "My major's home" (2023): http://purduewiep.blogspot.com/2023/11/my-majors-home.html
+  - T01, WIEP student blog "My major's home" (2023), general description only: http://purduewiep.blogspot.com/2023/11/my-majors-home.html
   - T02, Purdue Engineering facilities: https://engineering.purdue.edu/Engr/AboutUs/Facilities
   - T03, Purdue news 2007-04-12: https://www.purdue.edu/uns/x/2007a/070412VarmaChe.html
   - DOSSIER0
