@@ -231,13 +231,18 @@ def glass_material(name, tint=(0.78, 0.82, 0.82)):
 # 171/103/82): 0.81 * brick * 0.93 (tone noise) + 0.19 * mortar * 0.93 = linear (0.35, 0.125, 0.088) = sRGB (160, 100, 85)
 # r02b (P1-ORIG 1200 px, research answer 5): sunlit wall mean sRGB (161-173, 97-103, 82-88), warm sandy-tan mortar
 # (188-195, 149-169, 131-158) at ~16 %: 0.93 * (0.84 * brick + 0.16 * mortar) = linear (0.377, 0.131, 0.087) = sRGB
-# (165, 101, 83), R/G 1.63 (estimate: photo pixel values taken as albedo, checked against the p1_match render)
-BRICK_C1 = (0.355, 0.090, 0.053)
-BRICK_C2 = (0.413, 0.108, 0.064)
+# (165, 101, 83), R/G 1.63 (estimate: photo pixel values taken as albedo).
+# r02b check against a render: the r01 p1_match render (same camera and lighting) over the r01 wall albedo gives a
+# lighting factor E = (1.04, 1.053, 1.096) per channel (audit/peirce_hall/second_pass/tools/predict_p1_colours.py ->
+# r02/colour_prediction_r01_basis.json); with E the values
+# above would render at sRGB (168, 104, 87), G above the P1-ORIG range, so brick G/B were lowered ~8 %/5 %: albedo
+# linear (0.377, 0.124, 0.085), predicted render sRGB (168, 101, 85) (estimate; confirm on the r02 p1_match render)
+BRICK_C1 = (0.355, 0.082, 0.050)
+BRICK_C2 = (0.413, 0.099, 0.061)
 MORTAR = (0.52, 0.36, 0.28)
 brick_material("Peirce2 brick", BRICK_C1, BRICK_C2, MORTAR)
 principled("Peirce2 limestone", (0.59, 0.45, 0.37), rough=0.75, spec=0.35)    # P1-ORIG coping (205,185,175), sills
-principled("Peirce2 pale base", (0.62, 0.59, 0.515), rough=0.8, spec=0.3)    # P1-ORIG base band mean (206,202,190)
+principled("Peirce2 pale base", (0.60, 0.57, 0.485), rough=0.8, spec=0.3)    # P1-ORIG base band mean (206,202,190); with E -> ~(207,203,192)
 principled("Peirce2 unit light grey", (0.60, 0.61, 0.61), rough=0.4, metal=0.3)  # roof units read near-white (orthos)
 principled("Peirce2 window frame white", (0.80, 0.80, 0.78), rough=0.45)
 glass_material("Peirce2 glass")
