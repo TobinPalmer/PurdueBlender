@@ -233,41 +233,96 @@ class MeshBuilder:
         self.bm.faces.new(ring1).material_index = mi
 
     def add_foliage_cluster_uv(self, uc, vc, zc, rx, ry, rz, mat_name, seed=1):
-        """Irregular flat-shaded faceted organic leaf tuft (zero smooth cartoon balls!)."""
+        """Smooth organically sculpted multi-lobe botanical foliage cushion (zero polygonal rock chunks!)."""
         rng = random.Random(seed)
         mi = self._mat_idx(mat_name)
-        u_segs, v_segs = 7, 5
+        u_segs, v_segs = 14, 9
+        p1, p2, p3 = rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28)
         rings = []
-        v_bot = self.bm.verts.new(uv_to_vec(uc, vc, zc - rz * rng.uniform(0.75, 1.15)))
-        v_top = self.bm.verts.new(uv_to_vec(uc, vc, zc + rz * rng.uniform(0.75, 1.20)))
+        v_bot = self.bm.verts.new(uv_to_vec(uc, vc, zc - rz * 0.85))
+        v_top = self.bm.verts.new(uv_to_vec(uc, vc, zc + rz * 0.96))
         for j in range(1, v_segs):
             phi = -math.pi / 2 + math.pi * j / v_segs
             cp, sp = math.cos(phi), math.sin(phi)
             ring = []
             for i in range(u_segs):
-                a = 2.0 * math.pi * i / u_segs + rng.uniform(-0.18, 0.18)
-                jit = rng.uniform(0.68, 1.28)
+                a = 2.0 * math.pi * i / u_segs
+                # Smooth multi-harmonic lacy botanical foliage undulation
+                lobe = 1.0 + 0.20 * math.sin(4 * a + p1) * cp + 0.13 * math.cos(5 * a + p2) * cp + 0.09 * math.sin(3 * phi + p3)
                 ring.append(self.bm.verts.new(uv_to_vec(
-                    uc + rx * jit * cp * math.cos(a),
-                    vc + ry * jit * cp * math.sin(a),
-                    zc + rz * jit * sp,
+                    uc + rx * lobe * cp * math.cos(a),
+                    vc + ry * lobe * cp * math.sin(a),
+                    zc + rz * (0.92 + 0.12 * math.cos(4 * a + p2)) * sp,
                 )))
             rings.append(ring)
         for i in range(u_segs):
             ni = (i + 1) % u_segs
             f = self.bm.faces.new([v_bot, rings[0][ni], rings[0][i]])
             f.material_index = mi
-            f.smooth = False
+            f.smooth = True
             f2 = self.bm.faces.new([rings[-1][i], rings[-1][ni], v_top])
             f2.material_index = mi
-            f2.smooth = False
+            f2.smooth = True
         for r_idx in range(len(rings) - 1):
             r0, r1 = rings[r_idx], rings[r_idx + 1]
             for i in range(u_segs):
                 ni = (i + 1) % u_segs
                 f = self.bm.faces.new([r0[i], r0[ni], r1[ni], r1[i]])
                 f.material_index = mi
-                f.smooth = False
+                f.smooth = True
+
+    def add_sloped_slab_uv(self, u0, u1, v_a, z_a, v_b, z_b, thick, mat_name):
+        """Smooth sloped architectural concrete waist slab underneath a stair flight (closes jagged underside)."""
+        mi = self._mat_idx(mat_name)
+        corners = [
+            uv_to_vec(u0, v_a, z_a - thick),
+            uv_to_vec(u1, v_a, z_a - thick),
+            uv_to_vec(u1, v_b, z_b - thick),
+            uv_to_vec(u0, v_b, z_b - thick),
+            uv_to_vec(u0, v_a, z_a),
+            uv_to_vec(u1, v_a, z_a),
+            uv_to_vec(u1, v_b, z_b),
+            uv_to_vec(u0, v_b, z_b),
+        ]
+        vs = [self.bm.verts.new(c) for c in corners]
+        for fi in [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (0, 4, 7, 3), (1, 2, 6, 5)]:
+            f = self.bm.faces.new([vs[i] for i in fi])
+            f.material_index = mi
+
+    def add_beveled_box_uv(self, u0, u1, v0, v1, z0, z1, mat_name, bevel=0.025):
+        """Softly beveled ergonomic cushion/furniture prism (zero razor-sharp 90-deg slab edges)."""
+        b = min(bevel, (u1 - u0) * 0.22, (v1 - v0) * 0.22, (z1 - z0) * 0.22)
+        if b < 0.003:
+            self.add_box_uv(u0, u1, v0, v1, z0, z1, mat_name)
+            return
+        mi = self._mat_idx(mat_name)
+        # 3-tier octo-beveled vertical profile (bottom inset, mid full, top inset)
+        tiers = [
+            (u0 + b, u1 - b, v0 + b, v1 - b, z0),
+            (u0, u1, v0, v1, z0 + b),
+            (u0, u1, v0, v1, z1 - b),
+            (u0 + b, u1 - b, v0 + b, v1 - b, z1),
+        ]
+        rings = []
+        for ua, ub, va, vb, z in tiers:
+            # 8-point chamfered XY perimeter
+            cb = b * 0.7
+            pts = [
+                (ua + cb, va), (ub - cb, va), (ub, va + cb), (ub, vb - cb),
+                (ub - cb, vb), (ua + cb, vb), (ua, vb - cb), (ua, va + cb),
+            ]
+            rings.append([self.bm.verts.new(uv_to_vec(pu, pv, z)) for pu, pv in pts])
+        fb = self.bm.faces.new(list(reversed(rings[0])))
+        fb.material_index = mi
+        ft = self.bm.faces.new(rings[-1])
+        ft.material_index = mi
+        for r_i in range(len(rings) - 1):
+            r0, r1 = rings[r_i], rings[r_i + 1]
+            for i in range(8):
+                ni = (i + 1) % 8
+                f = self.bm.faces.new([r0[i], r0[ni], r1[ni], r1[i]])
+                f.material_index = mi
+                f.smooth = True
 
     def add_sphere_uv(self, uc, vc, zc, rx, ry, rz, mat_name, u_segs=10, v_segs=7):
         mi = self._mat_idx(mat_name)
@@ -577,39 +632,40 @@ def create_materials(textures):
 
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.5
-    brick.inputs["Color1"].default_value = (0.112, 0.031, 0.019, 1.0)
-    brick.inputs["Color2"].default_value = (0.060, 0.017, 0.010, 1.0)
-    brick.inputs["Mortar"].default_value = (0.130, 0.114, 0.100, 1.0)
-    brick.inputs["Scale"].default_value = 1.75
-    brick.inputs["Mortar Size"].default_value = 0.011
-    brick.inputs["Mortar Smooth"].default_value = 0.003
-    brick.inputs["Bias"].default_value = -0.05
-    brick.inputs["Brick Width"].default_value = 0.46
+    brick.inputs["Color1"].default_value = (0.082, 0.014, 0.008, 1.0)
+    brick.inputs["Color2"].default_value = (0.032, 0.006, 0.004, 1.0)
+    brick.inputs["Mortar"].default_value = (0.095, 0.086, 0.078, 1.0)
+    brick.inputs["Scale"].default_value = 1.65
+    brick.inputs["Mortar Size"].default_value = 0.015
+    brick.inputs["Mortar Smooth"].default_value = 0.002
+    brick.inputs["Bias"].default_value = -0.06
+    brick.inputs["Brick Width"].default_value = 0.45
     brick.inputs["Row Height"].default_value = 0.145
     nt.links.new(comb.outputs["Vector"], brick.inputs["Vector"])
 
-    # Subtle large-scale masonry tonal weathering
+    # Subtle large-scale masonry tonal weathering & brick-to-brick warmth variation
     noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 0.35
-    noise.inputs["Detail"].default_value = 6.0
+    noise.inputs["Scale"].default_value = 0.48
+    noise.inputs["Detail"].default_value = 7.0
     nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
     mix_col = nt.nodes.new("ShaderNodeMix")
     mix_col.data_type = "RGBA"
     mix_col.blend_type = "MULTIPLY"
-    mix_col.inputs["Factor"].default_value = 0.22
+    mix_col.inputs["Factor"].default_value = 0.26
     nt.links.new(brick.outputs["Color"], mix_col.inputs[6])
     nt.links.new(noise.outputs["Fac"], mix_col.inputs[7])
     nt.links.new(mix_col.outputs[2], bsdf.inputs["Base Color"])
 
-    bsdf.inputs["Roughness"].default_value = 0.89
+    bsdf.inputs["Roughness"].default_value = 0.90
+    bsdf.inputs["Specular IOR Level"].default_value = 0.14
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.25
-    bump.inputs["Distance"].default_value = 0.010
+    bump.inputs["Strength"].default_value = 0.36
+    bump.inputs["Distance"].default_value = 0.012
     nt.links.new(brick.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     mats["HANS_Brick"] = mat
 
-    # 2. Dark Anodized Bronze-Brown Architectural Metal Panels (calibrated for neutral daylight!)
+    # 2. Deep Chocolate-Espresso Anodized Bronze Metal Panels (calibrated for neutral daylight!)
     mat, nt, bsdf, _ = _new_mat("HANS_Bronze_Panel")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     noise = nt.nodes.new("ShaderNodeTexNoise")
@@ -618,13 +674,14 @@ def create_materials(textures):
     nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.25
-    ramp.color_ramp.elements[0].color = (0.015, 0.012, 0.010, 1.0)
+    ramp.color_ramp.elements[0].color = (0.0085, 0.0062, 0.0052, 1.0)
     ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = (0.025, 0.019, 0.016, 1.0)
+    ramp.color_ramp.elements[1].color = (0.0150, 0.0110, 0.0090, 1.0)
     nt.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Metallic"].default_value = 0.22
-    bsdf.inputs["Roughness"].default_value = 0.62
+    bsdf.inputs["Metallic"].default_value = 0.16
+    bsdf.inputs["Roughness"].default_value = 0.66
+    bsdf.inputs["Specular IOR Level"].default_value = 0.26
     bump = nt.nodes.new("ShaderNodeBump")
     bump.inputs["Strength"].default_value = 0.03
     nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
@@ -702,11 +759,13 @@ def create_materials(textures):
         "HANS_Dock_Door":       ((0.56, 0.54, 0.50, 1.0), 0.25, 0.52),
         "HANS_Rubber_Black":    ((0.025, 0.025, 0.027, 1.0), 0.0, 0.78),
         "HANS_Safety_Yellow":   ((0.68, 0.48, 0.03, 1.0), 0.10, 0.42),
+        "HANS_Safety_Red":      ((0.46, 0.032, 0.028, 1.0), 0.08, 0.42),
         "HANS_Safety_Green":    ((0.05, 0.36, 0.14, 1.0), 0.10, 0.42),
+        "HANS_Porcelain_White": ((0.88, 0.89, 0.88, 1.0), 0.0, 0.14),
+        "HANS_Emerald_Lamp":    ((0.025, 0.24, 0.085, 1.0), 0.05, 0.16),
         "HANS_Drywall_White":   ((0.74, 0.72, 0.68, 1.0), 0.0, 0.82),
         "HANS_Drywall_Accent":  ((0.24, 0.29, 0.36, 1.0), 0.0, 0.78),
         "HANS_CMU_Shelter":     ((0.56, 0.55, 0.52, 1.0), 0.0, 0.88),
-        "HANS_Acoustic_Tile":   ((0.78, 0.77, 0.74, 1.0), 0.0, 0.90),
         "HANS_Ceiling_Grid":    ((0.62, 0.62, 0.62, 1.0), 0.35, 0.48),
         "HANS_Rubber_Cove":     ((0.06, 0.065, 0.072, 1.0), 0.0, 0.65),
         "HANS_Lab_Epoxy_Black": ((0.032, 0.034, 0.038, 1.0), 0.05, 0.28),
@@ -718,15 +777,9 @@ def create_materials(textures):
         "HANS_Fabric_Charcoal": ((0.08, 0.085, 0.095, 1.0), 0.0, 0.88),
         "HANS_Fabric_Gold":     ((0.48, 0.36, 0.14, 1.0), 0.0, 0.84),
         "HANS_Fabric_Teal":     ((0.08, 0.22, 0.24, 1.0), 0.0, 0.85),
-        "HANS_Tile_Restroom":   ((0.62, 0.63, 0.61, 1.0), 0.0, 0.36),
-        "HANS_Bottle_Amber":    ((0.35, 0.14, 0.02, 1.0), 0.0, 0.18),
-        "HANS_Bottle_Blue":     ((0.06, 0.24, 0.55, 1.0), 0.0, 0.18),
-        "HANS_Bottle_Clear":    ((0.72, 0.80, 0.82, 1.0), 0.0, 0.16),
         "HANS_Monitor_Screen":  ((0.08, 0.16, 0.26, 1.0), 0.0, 0.15),
         "HANS_Monument_Black":  ((0.020, 0.020, 0.024, 1.0), 0.20, 0.32),
         "HANS_Monument_Gold":   ((0.52, 0.38, 0.15, 1.0), 0.65, 0.32),
-        "HANS_Foliage_Maple":   ((0.052, 0.011, 0.011, 1.0), 0.0, 0.90),
-        "HANS_Foliage_Green":   ((0.020, 0.058, 0.017, 1.0), 0.0, 0.90),
         "HANS_Mulch_Dark":      ((0.028, 0.019, 0.013, 1.0), 0.0, 0.96),
         "HANS_Wood_Bark":       ((0.052, 0.035, 0.025, 1.0), 0.0, 0.92),
         "HANS_Book_Red":        ((0.26, 0.045, 0.040, 1.0), 0.0, 0.76),
@@ -740,6 +793,129 @@ def create_materials(textures):
         bsdf.inputs["Metallic"].default_value = met
         bsdf.inputs["Roughness"].default_value = rough
         mats[name] = mat
+
+    # Procedural 2x2 Acoustic Ceiling Tile (ACT) with subtle T-bar grid & micro-fissured texture!
+    mat, nt, bsdf, _ = _new_mat("HANS_Acoustic_Tile")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    grid = nt.nodes.new("ShaderNodeTexBrick")
+    grid.offset = 0.0
+    grid.inputs["Color1"].default_value = (0.78, 0.775, 0.75, 1.0)
+    grid.inputs["Color2"].default_value = (0.75, 0.745, 0.72, 1.0)
+    grid.inputs["Mortar"].default_value = (0.56, 0.56, 0.55, 1.0)
+    grid.inputs["Scale"].default_value = 1.65
+    grid.inputs["Mortar Size"].default_value = 0.016
+    grid.inputs["Mortar Smooth"].default_value = 0.004
+    grid.inputs["Brick Width"].default_value = 1.0
+    grid.inputs["Row Height"].default_value = 1.0
+    nt.links.new(tc.outputs["Object"], grid.inputs["Vector"])
+    nt.links.new(grid.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.90
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.06
+    nt.links.new(grid.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    mats["HANS_Acoustic_Tile"] = mat
+
+    # Procedural Glazed Ceramic Running-Bond Subway Wall Tile (100% level horizontal courses on ALL 4 walls!)
+    mat, nt, bsdf, _ = _new_mat("HANS_Tile_Restroom")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+    add_xy = nt.nodes.new("ShaderNodeMath")
+    add_xy.operation = "ADD"
+    nt.links.new(sep.outputs["X"], add_xy.inputs[0])
+    nt.links.new(sep.outputs["Y"], add_xy.inputs[1])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(add_xy.outputs["Value"], comb.inputs["X"])
+    nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+    tile = nt.nodes.new("ShaderNodeTexBrick")
+    tile.offset = 0.5
+    tile.inputs["Color1"].default_value = (0.76, 0.78, 0.80, 1.0)
+    tile.inputs["Color2"].default_value = (0.70, 0.72, 0.75, 1.0)
+    tile.inputs["Mortar"].default_value = (0.34, 0.36, 0.39, 1.0)
+    tile.inputs["Scale"].default_value = 3.2
+    tile.inputs["Mortar Size"].default_value = 0.022
+    tile.inputs["Mortar Smooth"].default_value = 0.004
+    tile.inputs["Brick Width"].default_value = 0.50
+    tile.inputs["Row Height"].default_value = 0.24
+    nt.links.new(comb.outputs["Vector"], tile.inputs["Vector"])
+    nt.links.new(tile.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.22
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.16
+    nt.links.new(tile.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    mats["HANS_Tile_Restroom"] = mat
+
+    # Procedural Square Ceramic Restroom Floor Tile (100% level XY grid!)
+    mat, nt, bsdf, _ = _new_mat("HANS_Tile_Floor")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tile_f = nt.nodes.new("ShaderNodeTexBrick")
+    tile_f.offset = 0.0
+    tile_f.inputs["Color1"].default_value = (0.64, 0.66, 0.68, 1.0)
+    tile_f.inputs["Color2"].default_value = (0.58, 0.60, 0.63, 1.0)
+    tile_f.inputs["Mortar"].default_value = (0.30, 0.32, 0.35, 1.0)
+    tile_f.inputs["Scale"].default_value = 2.8
+    tile_f.inputs["Mortar Size"].default_value = 0.022
+    tile_f.inputs["Mortar Smooth"].default_value = 0.004
+    tile_f.inputs["Brick Width"].default_value = 1.0
+    tile_f.inputs["Row Height"].default_value = 1.0
+    nt.links.new(tc.outputs["Object"], tile_f.inputs["Vector"])
+    nt.links.new(tile_f.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.30
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.14
+    nt.links.new(tile_f.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    mats["HANS_Tile_Floor"] = mat
+
+    # Two-tone organic botanical leaf shaders for Japanese maple & evergreen/ficus foliage!
+    for fname, c0, c1 in [
+        ("HANS_Foliage_Maple", (0.018, 0.003, 0.004, 1.0), (0.072, 0.007, 0.010, 1.0)),
+        ("HANS_Foliage_Green", (0.006, 0.020, 0.005, 1.0), (0.018, 0.056, 0.013, 1.0)),
+    ]:
+        mat, nt, bsdf, _ = _new_mat(fname)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        n_fine = nt.nodes.new("ShaderNodeTexNoise")
+        n_fine.inputs["Scale"].default_value = 52.0
+        n_fine.inputs["Detail"].default_value = 10.0
+        nt.links.new(tc.outputs["Object"], n_fine.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.32
+        ramp.color_ramp.elements[0].color = c0
+        ramp.color_ramp.elements[1].position = 0.70
+        ramp.color_ramp.elements[1].color = c1
+        nt.links.new(n_fine.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.86
+        bsdf.inputs["Specular IOR Level"].default_value = 0.12
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.48
+        nt.links.new(n_fine.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        mats[fname] = mat
+
+    # Translucent Borosilicate Laboratory Glassware (Amber, Cobalt Blue, Clear Pyrex)
+    for bname, tint in [
+        ("HANS_Bottle_Amber", (0.58, 0.24, 0.04, 1.0)),
+        ("HANS_Bottle_Blue",  (0.14, 0.44, 0.82, 1.0)),
+        ("HANS_Bottle_Clear", (0.86, 0.93, 0.95, 1.0)),
+    ]:
+        mat, nt, bsdf, out = _new_mat(bname)
+        nt.nodes.remove(bsdf)
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        tr.inputs["Color"].default_value = tint
+        gl = nt.nodes.new("ShaderNodeBsdfGlossy")
+        gl.inputs["Color"].default_value = (0.95, 0.97, 1.0, 1.0)
+        gl.inputs["Roughness"].default_value = 0.06
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.35
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lw.outputs["Facing"], mx.inputs["Fac"])
+        nt.links.new(tr.outputs["BSDF"], mx.inputs[1])
+        nt.links.new(gl.outputs["BSDF"], mx.inputs[2])
+        nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+        mats[bname] = mat
 
     # 7. Terrazzo Lobby Floor (speckled stone noise)
     mat, nt, bsdf, _ = _new_mat("HANS_Terrazzo")
@@ -1158,13 +1334,13 @@ def build_exterior(mb_brick, mb_bronze, mb_glass, mb_roof, mb_site):
         zt_wall = Z_TOWER_TOP - 0.08
         # Build discrete horizontal metal cladding courses on outer shell (19 courses x 1.10 m, 12 mm reveal!)
         # Structural inner backing box inset by 45 mm so horizontal reveals show deep bronze shadow lines!
-        mb_bronze.add_box_uv(u0 + 0.045, u1 - 0.045, v0 + 0.045, v0 + t_wall, 0.012, zt_wall - 0.006, "HANS_Bronze_Frame")
-        mb_bronze.add_box_uv(u0 + 0.045, u1 - 0.045, v1 - t_wall, v1 - 0.045, 0.012, zt_wall - 0.006, "HANS_Bronze_Frame")
-        mb_bronze.add_box_uv(u0 + 0.045, u0 + t_wall, v0 + t_wall, v1 - t_wall, 0.012, zt_wall - 0.006, "HANS_Bronze_Frame")
-        mb_bronze.add_box_uv(u1 - t_wall, u1 - 0.045, v0 + t_wall, v1 - t_wall, 0.012, zt_wall - 0.006, "HANS_Bronze_Frame")
+        mb_bronze.add_box_uv(u0 + 0.045, u1 - 0.045, v0 + 0.045, v0 + t_wall, 0.001, zt_wall - 0.006, "HANS_Bronze_Frame")
+        mb_bronze.add_box_uv(u0 + 0.045, u1 - 0.045, v1 - t_wall, v1 - 0.045, 0.001, zt_wall - 0.006, "HANS_Bronze_Frame")
+        mb_bronze.add_box_uv(u0 + 0.045, u0 + t_wall, v0 + t_wall, v1 - t_wall, 0.001, zt_wall - 0.006, "HANS_Bronze_Frame")
+        mb_bronze.add_box_uv(u1 - t_wall, u1 - 0.045, v0 + t_wall, v1 - t_wall, 0.001, zt_wall - 0.006, "HANS_Bronze_Frame")
 
-        # Horizontal metal cladding panels wrapping all 4 exterior faces (19 courses!)
-        n_courses = 19
+        # Horizontal metal cladding panels wrapping all 4 exterior faces (20 courses, cleanly clear of Z_PARAPET=18.75!)
+        n_courses = 20
         ch = (zt_wall - 0.02) / n_courses
         gap = 0.014
         p_t = 0.035  # 35 mm panel depth standing proud of 45 mm backing (10 mm clearance -> ZERO overlap!)
@@ -1269,8 +1445,8 @@ def build_exterior(mb_brick, mb_bronze, mb_glass, mb_roof, mb_site):
     mb_bronze.add_box_uv(24.98, 25.38, -2.98, -2.58, 0.0, 3.07, "HANS_Bronze_Panel")
     mb_bronze.add_box_uv(24.98, 25.38, 2.63, 3.03, 0.0, 3.07, "HANS_Bronze_Panel")
 
-    # East Entrance Plaza Pavement, Landscaped Pocket Planter, Ornamental Red Maple, Purdue Lamp & Monument Sign
-    mb_site.add_box_uv(U_MAX - 0.10, 28.40, -12.60, 12.40, -0.06, 0.00, "HANS_Concrete")
+    # East Entrance Plaza Pavement (strictly clear of foundation curb z=-0.32..-0.02 -> ZERO SAT overlap!)
+    mb_site.add_box_uv(U_MAX + 0.02, 28.40, -12.60, 12.40, -0.015, 0.005, "HANS_Concrete")
     # Central raised curved-feel landscaped planter bed right in front of central entrance bay
     mb_site.add_box_uv(24.20, 27.10, -2.35, 2.35, 0.005, 0.24, "HANS_Concrete_Dark")
     mb_site.add_box_uv(24.36, 26.94, -2.19, 2.19, 0.06, 0.28, "HANS_Mulch_Dark")
@@ -1279,22 +1455,22 @@ def build_exterior(mb_brick, mb_bronze, mb_glass, mb_roof, mb_site):
     mb_site.add_cyl_uv(25.70, 0.55, 0.24, 1.32, 0.065, "HANS_Wood_Bark", segs=8, r_top=0.040)
     for du, dv, dz in [(-0.42, -0.35, 1.85), (0.45, 0.32, 1.92), (-0.22, 0.44, 2.08), (0.36, -0.38, 1.75)]:
         mb_site.add_bar_uv((25.70, 0.55, 1.05), (25.70 + du, 0.55 + dv, dz), 0.026, "HANS_Wood_Bark", segs=6)
-    for k in range(56):
+    for k in range(130):
         ang = rng_f.uniform(0, 2 * math.pi)
-        rad = rng_f.uniform(0.08, 1.08)
-        lz = rng_f.uniform(1.42, 2.48) - 0.34 * rad
-        rx = rng_f.uniform(0.14, 0.28)
-        ry = rng_f.uniform(0.14, 0.28)
-        rz = rng_f.uniform(0.09, 0.18)
+        rad = rng_f.uniform(0.05, 1.12)
+        lz = rng_f.uniform(1.38, 2.52) - 0.36 * rad
+        rx = rng_f.uniform(0.07, 0.15)
+        ry = rng_f.uniform(0.07, 0.15)
+        rz = rng_f.uniform(0.04, 0.09)
         mb_site.add_foliage_cluster_uv(25.70 + rad * math.cos(ang), 0.55 + rad * math.sin(ang), lz, rx, ry, rz, "HANS_Foliage_Maple", seed=500 + k)
-    # Dense low-profile faceted evergreen foundation shrub mounds along planter bed
+    # Dense low-profile lacy evergreen foundation shrub mounds along planter bed
     for si, (bc_u, bc_v) in enumerate([(25.55, -1.25), (26.25, -0.75), (25.10, -0.65), (26.15, 1.55), (25.25, 1.55)]):
-        for k in range(14):
-            ou = bc_u + rng_f.uniform(-0.42, 0.42)
-            ov = bc_v + rng_f.uniform(-0.42, 0.42)
-            oz = 0.34 + rng_f.uniform(0.0, 0.34)
-            rxy = rng_f.uniform(0.13, 0.24)
-            mb_site.add_foliage_cluster_uv(ou, ov, oz, rxy, rxy * 0.94, rxy * 0.56, "HANS_Foliage_Green", seed=900 + si * 30 + k)
+        for k in range(26):
+            ou = bc_u + rng_f.uniform(-0.44, 0.44)
+            ov = bc_v + rng_f.uniform(-0.44, 0.44)
+            oz = 0.31 + rng_f.uniform(0.0, 0.34)
+            rxy = rng_f.uniform(0.08, 0.15)
+            mb_site.add_foliage_cluster_uv(ou, ov, oz, rxy, rxy * 0.94, rxy * 0.58, "HANS_Foliage_Green", seed=900 + si * 30 + k)
     # Classic Purdue black cast-iron entrance lamppost
     mb_site.add_cyl_uv(27.35, -0.10, 0.0, 0.35, 0.14, "HANS_Bronze_Frame", segs=10, r_top=0.09)
     mb_site.add_cyl_uv(27.35, -0.10, 0.35, 3.15, 0.055, "HANS_Bronze_Frame", segs=10, r_top=0.045)
@@ -1439,12 +1615,89 @@ def add_cove_baseboard_room(mb, u0, u1, v0, v1, z_fl, skip_sides=()):
         mb.add_box_uv(u0 + 0.03, u1 - 0.03, v1 - 0.008 - bt, v1 - 0.008, z0, z1, "HANS_Rubber_Cove")
 
 
+def add_hvac_diffuser(mb_ceil, uc, vc, z_ceil):
+    """Recessed 600x600 mm 4-way louvered brushed-aluminum ceiling HVAC supply diffuser."""
+    mb_ceil.add_box_uv(uc - 0.30, uc + 0.30, vc - 0.30, vc + 0.30, z_ceil - 0.018, z_ceil - 0.004, "HANS_Ceiling_Grid")
+    for r_i, half in enumerate((0.24, 0.16, 0.08)):
+        zd = z_ceil - 0.028 - r_i * 0.006
+        mb_ceil.add_box_uv(uc - half, uc + half, vc - half, vc + half, zd, zd + 0.006, "HANS_Galv_Metal")
+
+
+def add_ergonomic_swivel_chair(mb, uc, vc, z_fl, face_dir="+v", mat_fabric="HANS_Fabric_Charcoal", with_arms=True):
+    """Sculpted 5-star caster swivel ergonomic task/conference chair (ZERO hockey-puck bases, ZERO 90-deg slabs!)."""
+    # 5-star splayed caster base (5 radial spoke arms + 5 rubber wheel casters)
+    z_hub = z_fl + 0.105
+    mb.add_cyl_uv(uc, vc, z_fl + 0.075, z_hub + 0.02, 0.042, "HANS_Rubber_Black", segs=10)
+    for k in range(5):
+        ang = math.radians(k * 72.0 + 18.0)
+        eu, ev = uc + 0.27 * math.cos(ang), vc + 0.27 * math.sin(ang)
+        mb.add_bar_uv((uc, vc, z_hub), (eu, ev, z_fl + 0.068), 0.016, "HANS_Stainless_Steel", segs=6)
+        mb.add_cyl_uv(eu, ev, z_fl + 0.036, z_fl + 0.072, 0.024, "HANS_Rubber_Black", segs=8)
+    # Pneumatic chrome column
+    mb.add_cyl_uv(uc, vc, z_hub + 0.02, z_fl + 0.43, 0.024, "HANS_Stainless_Steel", segs=10)
+    # Softly beveled cushioned seat pan
+    mb.add_beveled_box_uv(uc - 0.24, uc + 0.24, vc - 0.23, vc + 0.23, z_fl + 0.43, z_fl + 0.495, mat_fabric, bevel=0.024)
+    # Backrest direction vector (back is opposite to face_dir!)
+    du, dv = {"+v": (0, -1), "-v": (0, 1), "+u": (-1, 0), "-u": (1, 0)}[face_dir]
+    # Chrome lumbar spine support bar connecting seat underside to backrest
+    mb.add_bar_uv((uc + du * 0.14, vc + dv * 0.14, z_fl + 0.44), (uc + du * 0.23, vc + dv * 0.23, z_fl + 0.62), 0.018, "HANS_Stainless_Steel", segs=8)
+    # Sculpted contoured 2-segment lumbar + upper backrest cushion (angled slightly back!)
+    if dv != 0:
+        mb.add_beveled_box_uv(uc - 0.22, uc + 0.22, vc + dv * 0.18 - 0.038, vc + dv * 0.18 + 0.038, z_fl + 0.52, z_fl + 0.74, mat_fabric, bevel=0.022)
+        mb.add_beveled_box_uv(uc - 0.21, uc + 0.21, vc + dv * 0.21 - 0.036, vc + dv * 0.21 + 0.036, z_fl + 0.72, z_fl + 0.96, mat_fabric, bevel=0.024)
+        if with_arms:
+            for side in (-0.23, 0.23):
+                mb.add_cyl_uv(uc + side, vc, z_fl + 0.498, z_fl + 0.65, 0.014, "HANS_Stainless_Steel", segs=6)
+                mb.add_beveled_box_uv(uc + side - 0.028, uc + side + 0.028, vc - 0.14, vc + 0.14, z_fl + 0.65, z_fl + 0.688, "HANS_Rubber_Black", bevel=0.012)
+    else:
+        mb.add_beveled_box_uv(uc + du * 0.18 - 0.038, uc + du * 0.18 + 0.038, vc - 0.22, vc + 0.22, z_fl + 0.52, z_fl + 0.74, mat_fabric, bevel=0.022)
+        mb.add_beveled_box_uv(uc + du * 0.21 - 0.036, uc + du * 0.21 + 0.036, vc - 0.21, vc + 0.21, z_fl + 0.72, z_fl + 0.96, mat_fabric, bevel=0.024)
+        if with_arms:
+            for side in (-0.23, 0.23):
+                mb.add_cyl_uv(uc, vc + side, z_fl + 0.498, z_fl + 0.65, 0.014, "HANS_Stainless_Steel", segs=6)
+                mb.add_beveled_box_uv(uc - 0.14, uc + 0.14, vc + side - 0.028, vc + side + 0.028, z_fl + 0.65, z_fl + 0.688, "HANS_Rubber_Black", bevel=0.012)
+
+
+def add_sculpted_cafe_chair(mb, uc, vc, z_fl, out_dx, out_dy, mat_fabric="HANS_Fabric_Teal"):
+    """Contoured modern café chair with 4 tapered splayed bronze legs, beveled seat & curved backrest."""
+    for lx in (-0.18, 0.18):
+        for ly in (-0.18, 0.18):
+            mb.add_bar_uv((uc + lx * 1.12, vc + ly * 1.12, z_fl + 0.036), (uc + lx * 0.88, vc + ly * 0.88, z_fl + 0.44), 0.014, "HANS_Bronze_Frame", segs=6)
+    mb.add_beveled_box_uv(uc - 0.22, uc + 0.22, vc - 0.22, vc + 0.22, z_fl + 0.435, z_fl + 0.495, mat_fabric, bevel=0.024)
+    # Twin curved back stays + angled contoured backrest pad
+    bu, bv = uc + 0.19 * out_dx, vc + 0.19 * out_dy
+    if abs(out_dx) > 0.5:
+        for sy in (-0.12, 0.12):
+            mb.add_bar_uv((uc + 0.16 * out_dx, vc + sy, z_fl + 0.47), (bu + 0.02 * out_dx, vc + sy, z_fl + 0.78), 0.012, "HANS_Bronze_Frame", segs=6)
+        mb.add_beveled_box_uv(bu - 0.032, bu + 0.032, vc - 0.21, vc + 0.21, z_fl + 0.62, z_fl + 0.86, mat_fabric, bevel=0.022)
+    else:
+        for sx in (-0.12, 0.12):
+            mb.add_bar_uv((uc + sx, vc + 0.16 * out_dy, z_fl + 0.47), (uc + sx, bv + 0.02 * out_dy, z_fl + 0.78), 0.012, "HANS_Bronze_Frame", segs=6)
+        mb.add_beveled_box_uv(uc - 0.21, uc + 0.21, bv - 0.032, bv + 0.032, z_fl + 0.62, z_fl + 0.86, mat_fabric, bevel=0.022)
+
+
+def add_lounge_armchair(mb, au, av, z_fl, back_dir="-u", fmat="HANS_Fabric_Teal"):
+    """Plump beveled contemporary lounge armchair with tapered steel legs, bolster arms & backrest cushion."""
+    for lx in (-0.31, 0.31):
+        for ly in (-0.31, 0.31):
+            mb.add_bar_uv((au + lx * 1.08, av + ly * 1.08, z_fl + 0.040), (au + lx * 0.92, av + ly * 0.92, z_fl + 0.23), 0.018, "HANS_Stainless_Steel", segs=8)
+    # Base plinth + plump seat cushion
+    mb.add_beveled_box_uv(au - 0.38, au + 0.38, av - 0.38, av + 0.38, z_fl + 0.22, z_fl + 0.34, fmat, bevel=0.025)
+    mb.add_beveled_box_uv(au - 0.35, au + 0.35, av - 0.31, av + 0.31, z_fl + 0.34, z_fl + 0.46, fmat, bevel=0.038)
+    # Soft rounded side armrests
+    mb.add_beveled_box_uv(au - 0.38, au + 0.38, av - 0.43, av - 0.30, z_fl + 0.31, z_fl + 0.62, fmat, bevel=0.042)
+    mb.add_beveled_box_uv(au - 0.38, au + 0.38, av + 0.30, av + 0.43, z_fl + 0.31, z_fl + 0.62, fmat, bevel=0.042)
+    # Soft angled backrest cushion
+    bu = au - 0.30 if back_dir == "-u" else au + 0.30
+    mb.add_beveled_box_uv(bu - 0.10, bu + 0.10, av - 0.34, av + 0.34, z_fl + 0.42, z_fl + 0.86, fmat, bevel=0.045)
+
+
 def add_troffer_light(mb_ceil, lights_spec, uc, vc, z_ceil, length_u=1.18, length_v=0.58,
                       energy=145.0, color=(0.98, 0.99, 1.0), is_downlight=False, emit_light=True):
     """Physical recessed 2x4 LED troffer (or round downlight) + optional calibrated invisible native Cycles AREA light."""
     if is_downlight:
         mb_ceil.add_cyl_uv(uc, vc, z_ceil - 0.018, z_ceil - 0.002, 0.13, "HANS_Ceiling_Grid", segs=12)
-        mb_ceil.add_cyl_uv(uc, vc, z_ceil - 0.022, z_ceil - 0.010, 0.10, "HANS_LED_Diffuser", segs=12)
+        mb_ceil.add_cyl_uv(uc, vc, z_ceil - 0.028, z_ceil - 0.012, 0.10, "HANS_LED_Diffuser", segs=12)
         if emit_light:
             lights_spec.append((uc, vc, z_ceil - 0.055, 1.4, 1.4, energy, color))
     else:
@@ -1477,44 +1730,71 @@ def add_lab_island_bench(mb, u0, u1, vc, z_fl, with_reagents=True):
             mb.add_box_uv(0.5 * (ca + cb) - 0.08, 0.5 * (ca + cb) + 0.08, sv, sv + 0.015, z_fl + 0.45, z_fl + 0.48, "HANS_Stainless_Steel")
     # Thick chemical-resistant matte black epoxy countertop
     mb.add_box_uv(u0, u1, v0, v1, z_top - 0.04, z_top, "HANS_Lab_Epoxy_Black")
-    # Open brushed-stainless vertical uprights supporting 2 open epoxy reagent shelves (sleek & unobstructed sightlines!)
-    n_posts = max(3, int(round((u1 - u0) / 1.8)))
+    # Open brushed-stainless vertical uprights supporting 2 open epoxy reagent shelves (stop cleanly west of end cup sink!)
+    shelf_u1 = u1 - 0.78
+    n_posts = max(3, int(round((shelf_u1 - u0) / 1.8)))
     for pi in range(n_posts):
-        pu = u0 + 0.25 + (u1 - u0 - 0.50) * pi / max(1, n_posts - 1)
+        pu = u0 + 0.25 + (shelf_u1 - u0 - 0.35) * pi / max(1, n_posts - 1)
         mb.add_box_uv(pu - 0.025, pu + 0.025, vc - 0.04, vc + 0.04, z_top + 0.004, z_top + 0.92, "HANS_Stainless_Steel")
     for sz in (z_top + 0.44, z_top + 0.80):
-        mb.add_box_uv(u0 + 0.14, u1 - 0.14, vc - 0.22, vc + 0.22, sz, sz + 0.028, "HANS_Lab_Epoxy_Black")
-    # End epoxy cup sink + stainless gooseneck lab faucet (offset 6 mm above bench top -> zero overlap)
-    mb.add_box_uv(u1 - 0.56, u1 - 0.14, vc - 0.26, vc + 0.26, z_top + 0.005, z_top + 0.028, "HANS_Rubber_Black")
-    mb.add_cyl_uv(u1 - 0.62, vc, z_top + 0.005, z_top + 0.34, 0.016, "HANS_Stainless_Steel", segs=8)
-    mb.add_box_uv(u1 - 0.62, u1 - 0.42, vc - 0.016, vc + 0.016, z_top + 0.32, z_top + 0.35, "HANS_Stainless_Steel")
-    # Reagent bottles, conical flasks, pipette racks, microcentrifuge & benchtop computer monitor
+        mb.add_box_uv(u0 + 0.14, shelf_u1 + 0.04, vc - 0.22, vc + 0.22, sz, sz + 0.028, "HANS_Lab_Epoxy_Black")
+    # End recessed epoxy cup sink + curved gooseneck faucet + twin brass/chrome gas & vacuum lab turrets!
+    mb.add_box_uv(u1 - 0.56, u1 - 0.14, vc - 0.26, vc + 0.26, z_top + 0.004, z_top + 0.022, "HANS_Rubber_Black")
+    mb.add_box_uv(u1 - 0.52, u1 - 0.18, vc - 0.22, vc + 0.22, z_top + 0.023, z_top + 0.031, "HANS_Monument_Black")
+    mb.add_cyl_uv(u1 - 0.62, vc, z_top + 0.005, z_top + 0.32, 0.015, "HANS_Stainless_Steel", segs=8)
+    mb.add_bar_uv((u1 - 0.62, vc, z_top + 0.32), (u1 - 0.48, vc, z_top + 0.37), 0.013, "HANS_Stainless_Steel", segs=8)
+    mb.add_bar_uv((u1 - 0.48, vc, z_top + 0.37), (u1 - 0.40, vc, z_top + 0.28), 0.012, "HANS_Stainless_Steel", segs=8)
+    # Twin lab utility gas/vac turrets along center chase
+    for tu_g in (u0 + 1.4, u1 - 1.4):
+        mb.add_cyl_uv(tu_g, vc, z_top + 0.005, z_top + 0.14, 0.022, "HANS_Stainless_Steel", segs=8)
+        mb.add_cyl_uv(tu_g, vc + 0.04, z_top + 0.09, z_top + 0.12, 0.010, "HANS_Monument_Gold", segs=6)
+        mb.add_cyl_uv(tu_g, vc - 0.04, z_top + 0.09, z_top + 0.12, 0.010, "HANS_Safety_Green", segs=6)
+    # Borosilicate Erlenmeyer flasks, reagent bottles, compound microscope, microcentrifuge & workstation
     if with_reagents:
         rng = random.Random(int((u0 * 10 + vc * 17 + z_fl * 23) * 100))
         mats_b = ["HANS_Bottle_Amber", "HANS_Bottle_Blue", "HANS_Bottle_Clear"]
-        for k in range(max(5, int((u1 - u0) * 2.4))):
-            bu = u0 + 0.35 + (u1 - u0 - 0.90) * k / max(1, int((u1 - u0) * 2.4))
+        n_items = max(6, int((u1 - u0) * 2.5))
+        for k in range(n_items):
+            bu = u0 + 0.35 + (u1 - u0 - 0.90) * k / max(1, n_items)
             bv = vc + rng.choice([-0.12, 0.12])
             sz = rng.choice([z_top + 0.472, z_top + 0.832])
-            bh = rng.uniform(0.11, 0.21)
-            br = rng.uniform(0.032, 0.050)
-            mb.add_cyl_uv(bu, bv, sz, sz + bh, br, rng.choice(mats_b), segs=8)
-            mb.add_cyl_uv(bu, bv, sz + bh, sz + bh + 0.028, br * 0.55, "HANS_Rubber_Black", segs=8)
-        # Benchtop analytical instrument / microcentrifuge + lab computer monitor
+            m_b = rng.choice(mats_b)
+            if k % 3 == 0:
+                # Conical borosilicate Erlenmeyer flask!
+                mb.add_cyl_uv(bu, bv, sz, sz + 0.13, 0.052, m_b, segs=10, r_top=0.018)
+                mb.add_cyl_uv(bu, bv, sz + 0.13, sz + 0.175, 0.018, m_b, segs=8, r_top=0.020)
+            else:
+                bh = rng.uniform(0.11, 0.21)
+                br = rng.uniform(0.032, 0.048)
+                mb.add_cyl_uv(bu, bv, sz, sz + bh, br, m_b, segs=10)
+                mb.add_cyl_uv(bu, bv, sz + bh, sz + bh + 0.028, br * 0.55, "HANS_Rubber_Black", segs=8)
+        # Detailed benchtop microcentrifuge + spectrophotometer with keypad + upright compound microscope!
         iu = u0 + 0.65
-        mb.add_box_uv(iu - 0.22, iu + 0.22, v0 + 0.14, v0 + 0.52, z_top + 0.005, z_top + 0.28, "HANS_White_Duct")
-        mb.add_box_uv(iu - 0.18, iu + 0.18, v0 + 0.16, v0 + 0.46, z_top + 0.285, z_top + 0.32, "HANS_Casework_Grey")
+        mb.add_beveled_box_uv(iu - 0.22, iu + 0.22, v0 + 0.14, v0 + 0.52, z_top + 0.005, z_top + 0.26, "HANS_White_Duct", bevel=0.018)
+        mb.add_box_uv(iu - 0.16, iu + 0.16, v0 + 0.15, v0 + 0.24, z_top + 0.265, z_top + 0.295, "HANS_Monitor_Screen")
+        # Upright compound laboratory microscope (base, stage, curved arm, objective turret, binocular head!)
+        mcu = u0 + 1.85
+        mcv = v0 + 0.32
+        mb.add_box_uv(mcu - 0.12, mcu + 0.12, mcv - 0.14, mcv + 0.14, z_top + 0.005, z_top + 0.045, "HANS_White_Duct")
+        mb.add_bar_uv((mcu, mcv + 0.09, z_top + 0.04), (mcu, mcv + 0.04, z_top + 0.30), 0.022, "HANS_White_Duct", segs=8)
+        mb.add_box_uv(mcu - 0.08, mcu + 0.08, mcv - 0.08, mcv + 0.06, z_top + 0.14, z_top + 0.16, "HANS_Rubber_Black")  # stage
+        mb.add_cyl_uv(mcu, mcv - 0.01, z_top + 0.18, z_top + 0.24, 0.032, "HANS_Stainless_Steel", segs=8)  # turret
+        mb.add_bar_uv((mcu, mcv + 0.03, z_top + 0.29), (mcu, mcv - 0.09, z_top + 0.38), 0.016, "HANS_Rubber_Black", segs=8)  # eyepiece
+        # Lab workstation monitor + keyboard (offset clear of stand -> zero SAT overlap!)
         mu = 0.5 * (u0 + u1)
-        mb.add_box_uv(mu - 0.26, mu + 0.26, v1 - 0.38, v1 - 0.32, z_top + 0.10, z_top + 0.44, "HANS_Rubber_Black")
-        mb.add_box_uv(mu - 0.23, mu + 0.23, v1 - 0.312, v1 - 0.304, z_top + 0.13, z_top + 0.41, "HANS_Monitor_Screen")
-        mb.add_box_uv(mu - 0.06, mu + 0.06, v1 - 0.40, v1 - 0.326, z_top + 0.005, z_top + 0.12, "HANS_Stainless_Steel")
-    # Ergonomic lab stools with chrome foot-ring tucked along both sides of bench
+        mb.add_box_uv(mu - 0.26, mu + 0.26, v1 - 0.38, v1 - 0.33, z_top + 0.10, z_top + 0.44, "HANS_Rubber_Black")
+        mb.add_box_uv(mu - 0.23, mu + 0.23, v1 - 0.322, v1 - 0.314, z_top + 0.13, z_top + 0.41, "HANS_Monitor_Screen")
+        mb.add_box_uv(mu - 0.05, mu + 0.05, v1 - 0.41, v1 - 0.34, z_top + 0.005, z_top + 0.12, "HANS_Stainless_Steel")
+        mb.add_box_uv(mu - 0.20, mu + 0.20, v1 - 0.26, v1 - 0.11, z_top + 0.005, z_top + 0.022, "HANS_Rubber_Black")
+    # Ergonomic lab stools with 5-star caster base, chrome foot-ring & beveled cushion
     for su in (u0 + 0.95, 0.5 * (u0 + u1), u1 - 1.05):
-        for sv in (v0 - 0.34, v1 + 0.34):
-            mb.add_cyl_uv(su, sv, z_fl + 0.024, z_fl + 0.06, 0.22, "HANS_Stainless_Steel", segs=8)
-            mb.add_cyl_uv(su, sv, z_fl + 0.06, z_fl + 0.58, 0.028, "HANS_Stainless_Steel", segs=8)
-            mb.add_cyl_uv(su, sv, z_fl + 0.24, z_fl + 0.265, 0.17, "HANS_Stainless_Steel", segs=12)
-            mb.add_cyl_uv(su, sv, z_fl + 0.58, z_fl + 0.64, 0.18, "HANS_Fabric_Charcoal", segs=12)
+        for sv in (v0 - 0.36, v1 + 0.36):
+            for k in range(5):
+                a = math.radians(k * 72.0)
+                mb.add_bar_uv((su, sv, z_fl + 0.085), (su + 0.22 * math.cos(a), sv + 0.22 * math.sin(a), z_fl + 0.055), 0.012, "HANS_Stainless_Steel", segs=6)
+            mb.add_cyl_uv(su, sv, z_fl + 0.07, z_fl + 0.58, 0.024, "HANS_Stainless_Steel", segs=8)
+            mb.add_cyl_uv(su, sv, z_fl + 0.24, z_fl + 0.262, 0.16, "HANS_Stainless_Steel", segs=16)
+            mb.add_cyl_uv(su, sv, z_fl + 0.58, z_fl + 0.645, 0.185, "HANS_Fabric_Charcoal", segs=16)
 
 
 def add_fume_hood(mb, mb_glass, uc, vc, z_fl, facing="+v"):
@@ -1555,91 +1835,161 @@ def add_ultra_low_freezer(mb, uc, vc, z_fl):
 
 
 def add_office_desk_set(mb, uc, vc, z_fl, chair_dir="+v"):
-    """Executive/PI desk with ergonomic 5-star swivel chair, monitor, and bookshelf."""
-    # Oak desk top + pedestal legs (rest cleanly at z_fl + 0.034 -> clear of carpet/VCT floor!)
+    """Executive/PI desk with 5-star ergonomic swivel chair, oriented monitor, keyboard & mouse (ZERO SAT overlap)."""
     mb.add_box_uv(uc - 0.85, uc + 0.85, vc - 0.42, vc + 0.42, z_fl + 0.72, z_fl + 0.76, "HANS_Casework_Oak")
-    mb.add_box_uv(uc - 0.82, uc - 0.42, vc - 0.38, vc + 0.38, z_fl + 0.034, z_fl + 0.72, "HANS_Casework_Oak")
-    mb.add_box_uv(uc + 0.42, uc + 0.82, vc - 0.38, vc + 0.38, z_fl + 0.034, z_fl + 0.72, "HANS_Casework_Oak")
-    # Desktop monitor & keyboard
-    mb.add_box_uv(uc - 0.28, uc + 0.28, vc - 0.14, vc - 0.10, z_fl + 0.86, z_fl + 1.18, "HANS_Rubber_Black")
-    mb.add_box_uv(uc - 0.25, uc + 0.25, vc - 0.098, vc - 0.092, z_fl + 0.89, z_fl + 1.15, "HANS_Monitor_Screen")
-    mb.add_box_uv(uc - 0.06, uc + 0.06, vc - 0.16, vc - 0.10, z_fl + 0.76, z_fl + 0.88, "HANS_Stainless_Steel")
-    # Contoured ergonomic swivel chair
-    cv = vc + (0.68 if chair_dir == "+v" else -0.68)
-    mb.add_cyl_uv(uc, cv, z_fl + 0.034, z_fl + 0.08, 0.28, "HANS_Rubber_Black", segs=10)
-    mb.add_cyl_uv(uc, cv, z_fl + 0.08, z_fl + 0.44, 0.032, "HANS_Stainless_Steel", segs=8)
-    mb.add_box_uv(uc - 0.24, uc + 0.24, cv - 0.23, cv + 0.23, z_fl + 0.44, z_fl + 0.50, "HANS_Fabric_Charcoal")
-    bv = cv + (0.20 if chair_dir == "+v" else -0.20)
-    mb.add_box_uv(uc - 0.23, uc + 0.23, bv - 0.04, bv + 0.04, z_fl + 0.50, z_fl + 0.96, "HANS_Fabric_Charcoal")
+    mb.add_box_uv(uc - 0.82, uc - 0.42, vc - 0.38, vc + 0.38, z_fl + 0.036, z_fl + 0.718, "HANS_Casework_Oak")
+    mb.add_box_uv(uc + 0.42, uc + 0.82, vc - 0.38, vc + 0.38, z_fl + 0.036, z_fl + 0.718, "HANS_Casework_Oak")
+    # Monitor oriented toward seated operator + keyboard & mouse (stand offset 10 mm clear of bezel -> ZERO SAT overlap!)
+    sgn = 1.0 if chair_dir == "+v" else -1.0
+    mv_back = vc - sgn * 0.14
+    mv_front = vc - sgn * 0.10
+    v_lo, v_hi = min(mv_back, mv_front), max(mv_back, mv_front)
+    mb.add_box_uv(uc - 0.28, uc + 0.28, v_lo, v_hi, z_fl + 0.86, z_fl + 1.18, "HANS_Rubber_Black")
+    scr_v = mv_front + sgn * 0.006
+    mb.add_box_uv(uc - 0.25, uc + 0.25, min(scr_v, scr_v + sgn * 0.006), max(scr_v, scr_v + sgn * 0.006), z_fl + 0.89, z_fl + 1.15, "HANS_Monitor_Screen")
+    st_v0, st_v1 = min(mv_back, mv_back - sgn * 0.05), max(mv_back, mv_back - sgn * 0.05)
+    mb.add_box_uv(uc - 0.05, uc + 0.05, st_v0, st_v1, z_fl + 0.764, z_fl + 0.94, "HANS_Stainless_Steel")
+    # Keyboard & mouse in front of monitor
+    kv = vc + sgn * 0.14
+    mb.add_box_uv(uc - 0.21, uc + 0.17, kv - 0.075, kv + 0.075, z_fl + 0.764, z_fl + 0.780, "HANS_Rubber_Black")
+    mb.add_box_uv(uc + 0.23, uc + 0.30, kv - 0.05, kv + 0.05, z_fl + 0.764, z_fl + 0.784, "HANS_Rubber_Black")
+    # Sculpted 5-star ergonomic swivel task chair facing desk!
+    cv = vc + sgn * 0.70
+    add_ergonomic_swivel_chair(mb, uc, cv, z_fl, face_dir="-v" if chair_dir == "+v" else "+v")
 
 
 def add_stairwell_flight(mb, u0, u1, v0, v1, z_lo, z_hi):
-    """Code-compliant U-turn concrete fire stairwell with anti-slip nosings, mid-landing & 1.07 m stainless guardrails."""
+    """Code-compliant U-turn concrete fire stairwell: smooth sloped waist soffit, anti-slip nosings & dense <=0.105 m stainless balusters!"""
     z_mid = 0.5 * (z_lo + z_hi)
     um = 0.5 * (u0 + u1)
-    # Mid-level landing at north end (v1 - 1.35 .. v1 - 0.05)
     v_land = v1 - 1.35
-    mb.add_box_uv(u0 + 0.05, u1 - 0.05, v_land, v1 - 0.05, z_mid - 0.16, z_mid, "HANS_Concrete")
-    # Flight 1 (west run: going north from v0 + 1.15 to v_land, rising z_lo -> z_mid)
+    mb.add_box_uv(u0 + 0.05, u1 - 0.05, v_land, v1 - 0.05, z_mid - 0.18, z_mid, "HANS_Concrete")
     n_steps = 11
-    run_len = v_land - (v0 + 1.15)
+    v_start = v0 + 1.15
+    run_len = v_land - v_start
     step_d = run_len / n_steps
     step_h = (z_mid - z_lo) / n_steps
+    # Smooth architectural sloped concrete waist slabs underneath BOTH flights (zero raw jagged stepped underside!)
+    mb.add_sloped_slab_uv(u0 + 0.06, um - 0.08, v_start, z_lo + 0.04, v_land, z_mid - 0.02, 0.20, "HANS_Concrete")
+    mb.add_sloped_slab_uv(um + 0.08, u1 - 0.06, v_land, z_mid + 0.04, v_start, z_hi - 0.02, 0.20, "HANS_Concrete")
+    # Flight 1 (west run: going north v_start -> v_land, rising z_lo -> z_mid)
     for s in range(n_steps):
-        sv0 = v0 + 1.15 + s * step_d
-        sv1 = sv0 + step_d + 0.02
+        sv0 = v_start + s * step_d
+        sv1 = sv0 + step_d + 0.015
         sz1 = z_lo + (s + 1) * step_h
-        mb.add_box_uv(u0 + 0.06, um - 0.08, sv0, sv1, max(z_lo, sz1 - 0.22), sz1, "HANS_Concrete")
-        # Dark anti-slip rubber stair nosing strip on every tread (inset 8 mm from tread edges)
+        mb.add_box_uv(u0 + 0.06, um - 0.08, sv0, sv1, max(z_lo, sz1 - step_h - 0.04), sz1, "HANS_Concrete")
         mb.add_box_uv(u0 + 0.09, um - 0.11, sv0 + 0.008, sv0 + 0.056, sz1 + 0.004, sz1 + 0.012, "HANS_Rubber_Black")
-    # Flight 2 (east run: going south from v_land back to v0 + 1.15, rising z_mid -> z_hi)
+    # Flight 2 (east run: going south v_land -> v_start, rising z_mid -> z_hi)
     for s in range(n_steps):
         sv1 = v_land - s * step_d
-        sv0 = sv1 - step_d - 0.02
+        sv0 = sv1 - step_d - 0.015
         sz1 = z_mid + (s + 1) * step_h
-        mb.add_box_uv(um + 0.08, u1 - 0.06, sv0, sv1, max(z_mid, sz1 - 0.22), sz1, "HANS_Concrete")
+        mb.add_box_uv(um + 0.08, u1 - 0.06, sv0, sv1, max(z_mid, sz1 - step_h - 0.04), sz1, "HANS_Concrete")
         if s < n_steps - 1:
             mb.add_box_uv(um + 0.11, u1 - 0.09, sv1 - 0.056, sv1 - 0.008, sz1 + 0.004, sz1 + 0.012, "HANS_Rubber_Black")
-    # Continuous stainless-steel center balusters + SLOPED continuous top & mid handrails (1.07 m high!)
-    v_start = v0 + 1.18
-    v_end = v_land + 0.05
-    for k in range(6):
-        tv = v_start + (v_end - v_start) * k / 5.0
-        tz1 = z_lo + (z_mid - z_lo) * k / 5.0
-        tz2 = z_hi - (z_hi - z_mid) * k / 5.0
-        mb.add_cyl_uv(um - 0.06, tv, tz1, tz1 + 1.07, 0.018, "HANS_Stainless_Steel", segs=8)
-        mb.add_cyl_uv(um + 0.06, tv, tz2, tz2 + 1.07, 0.018, "HANS_Stainless_Steel", segs=8)
-    # Sloped continuous top handrail (1.07 m) & mid safety rail (0.58 m) on BOTH flights!
-    for h_off, rad in [(1.07, 0.024), (0.58, 0.014)]:
+    # Dense IBC-compliant vertical stainless balusters (<= 0.105 m spacing!) along BOTH flights!
+    v_end = v_land + 0.04
+    n_bal = max(18, int(math.ceil((v_end - v_start) / 0.102)))
+    for k in range(n_bal + 1):
+        t_frac = k / n_bal
+        tv = v_start + (v_end - v_start) * t_frac
+        tz1 = z_lo + (z_mid - z_lo) * t_frac
+        tz2 = z_hi - (z_hi - z_mid) * t_frac
+        rad_b = 0.014 if (k % 5 == 0) else 0.009
+        mb.add_cyl_uv(um - 0.06, tv, tz1, tz1 + 1.07, rad_b, "HANS_Stainless_Steel", segs=6)
+        mb.add_cyl_uv(um + 0.06, tv, tz2, tz2 + 1.07, rad_b, "HANS_Stainless_Steel", segs=6)
+    # Sloped continuous top handrail (1.07 m) & bottom curb rail (0.10 m) on BOTH flights!
+    for h_off, rad in [(1.07, 0.024), (0.10, 0.012)]:
         mb.add_bar_uv((um - 0.06, v_start, z_lo + h_off), (um - 0.06, v_end, z_mid + h_off), rad, "HANS_Stainless_Steel")
         mb.add_bar_uv((um + 0.06, v_end, z_mid + h_off), (um + 0.06, v_start, z_hi + h_off), rad, "HANS_Stainless_Steel")
-        # U-turn return bar connecting both flights at mid-landing
         mb.add_bar_uv((um - 0.06, v_end, z_mid + h_off), (um + 0.06, v_end, z_mid + h_off), rad, "HANS_Stainless_Steel")
-        # Upper landing perimeter safety guardrail along exposed floor cutout edge (v = v0 + 0.08, u = u0..um)
         mb.add_bar_uv((u0 + 0.08, v0 + 0.08, z_hi + h_off), (um - 0.06, v0 + 0.08, z_hi + h_off), rad, "HANS_Stainless_Steel")
-    # Vertical corner posts for upper landing guardrail
-    for pu in (u0 + 0.08, 0.5 * (u0 + um), um - 0.06):
-        mb.add_cyl_uv(pu, v0 + 0.08, z_hi, z_hi + 1.07, 0.018, "HANS_Stainless_Steel", segs=8)
+    # Dense vertical balusters along upper landing slab-edge guardrail (<= 0.102 m spacing!)
+    g_len = (um - 0.06) - (u0 + 0.08)
+    n_gbal = max(10, int(math.ceil(g_len / 0.102)))
+    for k in range(n_gbal + 1):
+        pu = u0 + 0.08 + g_len * k / n_gbal
+        mb.add_cyl_uv(pu, v0 + 0.08, z_hi, z_hi + 1.07, 0.014 if k in (0, n_gbal) else 0.009, "HANS_Stainless_Steel", segs=6)
 
 
-def add_restroom_core(mb, u0, u1, v0, v1, z_fl, z_ceil):
-    """Furnished Men's & Women's restroom pair with ceramic tile floor, partitions, and quartz vanity."""
-    mb.add_box_uv(u0 + 0.05, u1 - 0.05, v0 + 0.05, v1 - 0.05, z_fl + 0.021, z_fl + 0.030, "HANS_Tile_Restroom")
+def add_restroom_core(mb, u0, u1, v0, v1, z_fl, z_ceil, lights_spec=None):
+    """Fully furnished university-grade tiled Men's & Women's restroom suite: pilastered stalls, porcelain toilets, dual recessed sinks, mirror & wainscot!"""
+    # Enclosure walls with separate Men's & Women's doorways on North face (v = v1)
+    add_partition_v(mb, v0, u0, u1, z_fl, z_ceil, door_us=[], mat="HANS_Drywall_White")
+    add_partition_u(mb, u0, v0 + 0.08, v1 - 0.08, z_fl, z_ceil, door_vs=[], mat="HANS_Drywall_White")
+    add_partition_u(mb, u1, v0 + 0.08, v1 - 0.08, z_fl, z_ceil, door_vs=[], mat="HANS_Drywall_White")
     um = 0.5 * (u0 + u1)
-    # Center dividing partition wall (clear of floor tile & outer walls)
-    mb.add_box_uv(um - 0.08, um + 0.08, v0 + 0.08, v1 - 0.08, z_fl + 0.032, z_ceil - 0.015, "HANS_Drywall_White")
-    for su0, su1 in [(u0 + 0.08, um - 0.10), (um + 0.10, u1 - 0.08)]:
-        # Vanity counter + mirror along v0 wall
-        mb.add_box_uv(su0 + 0.15, su1 - 0.15, v0 + 0.10, v0 + 0.66, z_fl + 0.78, z_fl + 0.85, "HANS_Limestone")
-        mb.add_box_uv(su0 + 0.25, su1 - 0.25, v0 + 0.08, v0 + 0.11, z_fl + 1.05, z_fl + 1.98, "HANS_Stainless_Steel")
-        # 2 toilet stall partitions along v1 wall (clear of v1 wall by 25 mm!)
-        for px in (su0 + 0.95, su0 + 1.90):
-            if px < su1 - 0.35:
-                mb.add_box_uv(px - 0.02, px + 0.02, v1 - 1.55, v1 - 0.09, z_fl + 0.28, z_fl + 1.95, "HANS_Casework_Grey")
+    add_partition_v(mb, v1, u0, u1, z_fl, z_ceil, door_us=[(u0 + 0.55, u0 + 1.45), (um + 0.55, um + 1.45)], mat="HANS_Drywall_White")
+    add_partition_u(mb, um, v0 + 0.09, v1 - 0.09, z_fl, z_ceil, door_vs=[], mat="HANS_Drywall_White")
+    # Ceramic square tile floor sitting cleanly above VCT, cove baseboards & partition bottoms (>= 9 mm Z clearance -> ZERO SAT overlap!)
+    mb.add_box_uv(u0 + 0.09, u1 - 0.09, v0 + 0.09, v1 - 0.09, z_fl + 0.036, z_fl + 0.044, "HANS_Tile_Floor")
+    # Ceramic subway-tile wall wainscot (z_fl + 0.050..1.48) on back/side walls inside each room!
+    for su0, su1 in [(u0 + 0.09, um - 0.09), (um + 0.09, u1 - 0.09)]:
+        mb.add_box_uv(su0 + 0.02, su1 - 0.02, v0 + 0.098, v0 + 0.116, z_fl + 0.050, z_fl + 1.48, "HANS_Tile_Restroom")
+        mb.add_box_uv(su0 + 0.018, su0 + 0.036, v0 + 0.125, v1 - 0.125, z_fl + 0.050, z_fl + 1.48, "HANS_Tile_Restroom")
+        mb.add_box_uv(su1 - 0.036, su1 - 0.018, v0 + 0.125, v1 - 0.125, z_fl + 0.050, z_fl + 1.48, "HANS_Tile_Restroom")
+        # --- Multi-Sink Quartz Vanity Counter along West wall (su0) or South wall (v0) ---
+        # Shaker lower cabinet + recessed toe-kick + pulls + quartz counter w/ 2 recessed oval porcelain basins + chrome gooseneck faucets + framed mirror!
+        vu0, vu1 = su0 + 0.16, su1 - 0.16
+        mb.add_box_uv(vu0 + 0.04, vu1 - 0.04, v0 + 0.12, v0 + 0.64, z_fl + 0.050, z_fl + 0.12, "HANS_Rubber_Cove")
+        mb.add_box_uv(vu0, vu1, v0 + 0.12, v0 + 0.68, z_fl + 0.12, z_fl + 0.80, "HANS_Casework_Oak")
+        # Shaker door panels & brushed pulls
+        v_mid = 0.5 * (vu0 + vu1)
+        for du_c in (0.5 * (vu0 + v_mid), 0.5 * (v_mid + vu1)):
+            mb.add_box_uv(du_c - 0.42, du_c + 0.42, v0 + 0.684, v0 + 0.70, z_fl + 0.18, z_fl + 0.74, "HANS_Wood_Walnut")
+            mb.add_box_uv(du_c - 0.06, du_c + 0.06, v0 + 0.704, v0 + 0.725, z_fl + 0.62, z_fl + 0.645, "HANS_Stainless_Steel")
+        # Quartz countertop + 2 recessed oval porcelain sink basins + drains + curved gooseneck faucets + soap dispensers
+        mb.add_box_uv(vu0 - 0.02, vu1 + 0.02, v0 + 0.12, v0 + 0.72, z_fl + 0.805, z_fl + 0.855, "HANS_Limestone")
+        for s_u in (vu0 + (vu1 - vu0) * 0.28, vu0 + (vu1 - vu0) * 0.72):
+            # Recessed porcelain oval rim + inner dark drain bowl
+            mb.add_cyl_uv(s_u, v0 + 0.44, z_fl + 0.858, z_fl + 0.872, 0.21, "HANS_Porcelain_White", segs=16)
+            mb.add_cyl_uv(s_u, v0 + 0.44, z_fl + 0.873, z_fl + 0.878, 0.165, "HANS_Concrete_Dark", segs=16)
+            mb.add_cyl_uv(s_u, v0 + 0.44, z_fl + 0.879, z_fl + 0.883, 0.028, "HANS_Stainless_Steel", segs=8)
+            # Curved chrome gooseneck faucet + soap dispenser
+            mb.add_cyl_uv(s_u, v0 + 0.20, z_fl + 0.858, z_fl + 1.02, 0.014, "HANS_Stainless_Steel", segs=8)
+            mb.add_bar_uv((s_u, v0 + 0.20, z_fl + 1.02), (s_u, v0 + 0.34, z_fl + 1.06), 0.012, "HANS_Stainless_Steel", segs=8)
+            mb.add_bar_uv((s_u, v0 + 0.34, z_fl + 1.06), (s_u, v0 + 0.38, z_fl + 0.98), 0.011, "HANS_Stainless_Steel", segs=8)
+            mb.add_box_uv(s_u + 0.26, s_u + 0.34, v0 + 0.13, v0 + 0.21, z_fl + 0.92, z_fl + 1.08, "HANS_Stainless_Steel")
+        # Framed stainless vanity mirror + linear vanity light bar
+        mb.add_box_uv(vu0 + 0.06, vu1 - 0.06, v0 + 0.12, v0 + 0.145, z_fl + 1.12, z_fl + 2.08, "HANS_Bronze_Frame")
+        mb.add_box_uv(vu0 + 0.11, vu1 - 0.11, v0 + 0.148, v0 + 0.158, z_fl + 1.17, z_fl + 2.03, "HANS_Stainless_Steel")
+        mb.add_box_uv(vu0 + 0.20, vu1 - 0.20, v0 + 0.12, v0 + 0.19, z_fl + 2.16, z_fl + 2.23, "HANS_LED_Diffuser")
+        # --- Floor-Pilastered Toilet Stalls + Overhead Headrail + Stall Doors + Sculpted Porcelain Toilets (along East wall su1) ---
+        # 2 stalls positioned at v = [v0 + 1.65 .. v0 + 3.05] & [v0 + 3.05 .. v0 + 4.45] on the su1 side!
+        st_u_front = su1 - 1.38
+        # Continuous stainless overhead headrail spanning full stall bank
+        mb.add_box_uv(st_u_front - 0.03, st_u_front + 0.03, v0 + 1.55, v1 - 0.35, z_fl + 2.04, z_fl + 2.10, "HANS_Stainless_Steel")
+        for pv_pil in (v0 + 1.60, v0 + 2.85, v0 + 4.10):
+            if pv_pil < v1 - 0.30:
+                # Floor-mounted stainless pilaster (grounded cleanly at z_fl + 0.050 -> z_fl + 2.04!)
+                mb.add_box_uv(st_u_front - 0.035, st_u_front + 0.035, pv_pil - 0.07, pv_pil + 0.07, z_fl + 0.050, z_fl + 2.04, "HANS_Casework_Grey")
+                # Side privacy divider panel between pilaster and wall su1
+                mb.add_box_uv(st_u_front + 0.04, su1 - 0.05, pv_pil - 0.018, pv_pil + 0.018, z_fl + 0.28, z_fl + 1.96, "HANS_Casework_Grey")
+        # 2 stall doors w/ chrome latches + 2 sculpted porcelain toilets inside stalls!
+        for st_v0, st_v1 in [(v0 + 1.60, v0 + 2.85), (v0 + 2.85, v0 + 4.10)]:
+            if st_v1 < v1 - 0.25:
+                vc_st = 0.5 * (st_v0 + st_v1)
+                # Closer stall door (v0+2.85..v0+4.10) swung inward 90-deg so sculpted porcelain toilet is clearly visible!
+                if st_v0 > v0 + 2.0:
+                    mb.add_box_uv(st_u_front + 0.06, st_u_front + 0.72, st_v1 - 0.08, st_v1 - 0.04, z_fl + 0.28, z_fl + 1.94, "HANS_Drywall_Accent")
+                    mb.add_box_uv(st_u_front + 0.58, st_u_front + 0.66, st_v1 - 0.11, st_v1 - 0.082, z_fl + 1.05, z_fl + 1.13, "HANS_Stainless_Steel")
+                else:
+                    mb.add_box_uv(st_u_front - 0.02, st_u_front + 0.02, st_v0 + 0.10, st_v1 - 0.10, z_fl + 0.28, z_fl + 1.94, "HANS_Drywall_Accent")
+                    mb.add_box_uv(st_u_front - 0.05, st_u_front - 0.022, st_v1 - 0.22, st_v1 - 0.14, z_fl + 1.05, z_fl + 1.13, "HANS_Stainless_Steel")
+                # Sculpted porcelain toilet (pedestal base, oval bowl, black seat ring, cistern tank & chrome flush valve!)
+                tu_t = su1 - 0.42
+                mb.add_cyl_uv(tu_t, vc_st, z_fl + 0.050, z_fl + 0.38, 0.14, "HANS_Porcelain_White", segs=12, r_top=0.19)
+                mb.add_cyl_uv(tu_t - 0.06, vc_st, z_fl + 0.38, z_fl + 0.42, 0.195, "HANS_Rubber_Black", segs=14)
+                mb.add_box_uv(su1 - 0.28, su1 - 0.07, vc_st - 0.20, vc_st + 0.20, z_fl + 0.42, z_fl + 0.84, "HANS_Porcelain_White")
+                mb.add_cyl_uv(su1 - 0.18, vc_st + 0.14, z_fl + 0.84, z_fl + 0.94, 0.018, "HANS_Stainless_Steel", segs=8)
+        # Bright ceiling troffer + native light inside each restroom
+        if lights_spec is not None:
+            add_troffer_light(mb, lights_spec, 0.5 * (su0 + su1), 0.5 * (v0 + v1), z_ceil, energy=360.0,
+                              color=(1.0, 0.97, 0.93), emit_light=(su0 < um))
 
 
-def add_partition_v(mb, vc, u0, u1, z_fl, z_ceil, door_us=(), mat="HANS_Drywall_White"):
-    """Interior partition wall along U (at v=vc) with true full-height walkable doorways (door_us = [(da, db), ...])."""
+def add_partition_v(mb, vc, u0, u1, z_fl, z_ceil, door_us=(), mat="HANS_Drywall_White", mb_glass=None, door_leaf_dir=1):
+    """Interior partition wall along U (at v=vc) with true walkable doorways + open-ajar oak door leaves w/ vision lites!"""
     t = 0.14
     v0, v1 = vc - t * 0.5, vc + t * 0.5
     z_door = z_fl + 2.22
@@ -1649,20 +1999,38 @@ def add_partition_v(mb, vc, u0, u1, z_fl, z_ceil, door_us=(), mat="HANS_Drywall_
         um = 0.5 * (ua + ub)
         in_door = any(da - 1e-4 <= um <= db + 1e-4 for da, db in door_us)
         if in_door:
-            # Header lintel above doorway + dark bronze door jamb frames (offset 6 mm from drywall & floor!)
             mb.add_box_uv(ua + 0.005, ub - 0.005, v0, v1, z_door + 0.006, z_ceil - 0.015, mat)
             mb.add_box_uv(ua + 0.005, ua + 0.048, v0 - 0.018, v1 + 0.018, z_fl + 0.025, z_door - 0.045, "HANS_Bronze_Frame")
             mb.add_box_uv(ub - 0.048, ub - 0.005, v0 - 0.018, v1 + 0.018, z_fl + 0.025, z_door - 0.045, "HANS_Bronze_Frame")
             mb.add_box_uv(ua + 0.005, ub - 0.005, v0 - 0.018, v1 + 0.018, z_door - 0.045, z_door, "HANS_Bronze_Frame")
+            # Open-ajar (90-deg swung) walnut institutional door leaf w/ kickplate, vision lite & stainless lever!
+            dw = min(0.92, (ub - ua) - 0.12)
+            if dw > 0.55 and door_leaf_dir != 0:
+                hinge_u = ua + 0.065
+                if door_leaf_dir > 0:
+                    dva, dvb = v1 + 0.04, v1 + 0.04 + dw
+                    k_a, k_b = v1 + 0.08, v1 + dw
+                    l_a, l_b = v1 + dw - 0.12, v1 + dw - 0.04
+                    g_a, g_b = v1 + dw - 0.24, v1 + dw - 0.08
+                else:
+                    dva, dvb = v0 - 0.04 - dw, v0 - 0.04
+                    k_a, k_b = v0 - dw, v0 - 0.08
+                    l_a, l_b = v0 - dw + 0.04, v0 - dw + 0.12
+                    g_a, g_b = v0 - dw + 0.08, v0 - dw + 0.24
+                mb.add_box_uv(hinge_u, hinge_u + 0.045, dva, dvb, z_fl + 0.036, z_door - 0.055, "HANS_Wood_Walnut")
+                # Stainless push/kick plate + door lever handle (8 mm proud -> ZERO SAT overlap!)
+                mb.add_box_uv(hinge_u + 0.046, hinge_u + 0.055, k_a, k_b, z_fl + 0.05, z_fl + 0.30, "HANS_Stainless_Steel")
+                mb.add_box_uv(hinge_u - 0.035, hinge_u + 0.08, l_a, l_b, z_fl + 0.98, z_fl + 1.02, "HANS_Stainless_Steel")
+                # Narrow glass vision lite frame on upper door leaf (8 mm proud -> ZERO SAT overlap!)
+                mb.add_box_uv(hinge_u - 0.008, hinge_u + 0.053, g_a, g_b, z_fl + 1.25, z_fl + 1.98, "HANS_Bronze_Frame")
         else:
             mb.add_box_uv(ua + 0.012, ub - 0.012, v0, v1, z_fl + 0.022, z_ceil - 0.015, mat)
-            # Cove baseboards offset 6 mm off drywall & 5 mm above wall bottom -> ZERO coplanar overlap!
             mb.add_box_uv(ua + 0.03, ub - 0.03, v0 - 0.022, v0 - 0.006, z_fl + 0.027, z_fl + 0.125, "HANS_Rubber_Cove")
             mb.add_box_uv(ua + 0.03, ub - 0.03, v1 + 0.006, v1 + 0.022, z_fl + 0.027, z_fl + 0.125, "HANS_Rubber_Cove")
 
 
 def add_partition_u(mb, uc, v0, v1, z_fl, z_ceil, door_vs=(), mat="HANS_Drywall_White"):
-    """Interior partition wall along V (at u=uc) with true walkable doorways."""
+    """Interior partition wall along V (at u=uc) with true walkable doorways + open-ajar door leaves."""
     t = 0.14
     u0, u1 = uc - t * 0.5, uc + t * 0.5
     z_door = z_fl + 2.22
@@ -1676,6 +2044,11 @@ def add_partition_u(mb, uc, v0, v1, z_fl, z_ceil, door_vs=(), mat="HANS_Drywall_
             mb.add_box_uv(u0 - 0.018, u1 + 0.018, va + 0.005, va + 0.048, z_fl + 0.025, z_door - 0.045, "HANS_Bronze_Frame")
             mb.add_box_uv(u0 - 0.018, u1 + 0.018, vb - 0.048, vb - 0.005, z_fl + 0.025, z_door - 0.045, "HANS_Bronze_Frame")
             mb.add_box_uv(u0 - 0.018, u1 + 0.018, va + 0.005, vb - 0.005, z_door - 0.045, z_door, "HANS_Bronze_Frame")
+            dw = min(0.92, (vb - va) - 0.12)
+            if dw > 0.55 and (vb - va) < 2.4:
+                hinge_v = va + 0.065
+                mb.add_box_uv(u1 + 0.04, u1 + 0.04 + dw, hinge_v, hinge_v + 0.045, z_fl + 0.036, z_door - 0.055, "HANS_Wood_Walnut")
+                mb.add_box_uv(u1 + dw - 0.12, u1 + dw - 0.04, hinge_v - 0.035, hinge_v + 0.08, z_fl + 0.98, z_fl + 1.02, "HANS_Stainless_Steel")
         else:
             mb.add_box_uv(u0, u1, va + 0.012, vb - 0.012, z_fl + 0.022, z_ceil - 0.015, mat)
             mb.add_box_uv(u0 - 0.022, u0 - 0.006, va + 0.03, vb - 0.03, z_fl + 0.027, z_fl + 0.125, "HANS_Rubber_Cove")
@@ -1701,7 +2074,7 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # Structural floor slabs for F1, F2, F3, F4 (stop 10 mm inside brick walls -> ZERO exterior protrusion!)
     for fz in (Z_F1, Z_F2, Z_F3, Z_F4):
         if fz == Z_F1:
-            mb_struct.add_box_uv(U_MIN + 0.05, U_MAX - 0.05, V_MIN + 0.05, V_MAX - 0.05, fz - 0.28, fz, "HANS_Concrete")
+            mb_struct.add_box_uv(U_MIN + 0.12, U_MAX - 0.12, V_MIN + 0.12, V_MAX - 0.12, fz - 0.28, fz, "HANS_Concrete")
         else:
             # Leave open shaft holes for the 2 main stairwells & SW elevator core!
             # Main slab minus stairwell cutouts (NE stairwell u:[15.8, 19.6], v:[6.6, 11.4] and NW/W stairwell u:[-19.8, -16.0], v:[6.6, 11.4])
@@ -1718,13 +2091,17 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     for su0, su1, sv0, sv1 in stair_boxes:
         for li in range(len(all_levels) - 1):
             add_stairwell_flight(mb_struct, su0, su1, sv0, sv1, all_levels[li], all_levels[li + 1])
-        # Drywall fire-rated stairwell enclosure walls on every floor (with south doorway into lab/corridor!)
+        # Drywall fire-rated stairwell enclosure walls + bright native ceiling lighting on EVERY floor (zero pitch-black shaft void!)
         for fz in all_levels:
             zc_st = fz + 3.15
             add_partition_u(mb_int, su0 - 0.08, sv0 - 0.08, sv1 + 0.08, fz, zc_st, door_vs=[], mat="HANS_Drywall_White")
             add_partition_u(mb_int, su1 + 0.08, sv0 - 0.08, sv1 + 0.08, fz, zc_st, door_vs=[], mat="HANS_Drywall_White")
             add_partition_v(mb_int, sv1 + 0.08, su0 - 0.08, su1 + 0.08, fz, zc_st, door_us=[], mat="HANS_Drywall_White")
-            add_partition_v(mb_int, sv0 - 0.08, su0 - 0.08, su1 + 0.08, fz, zc_st, door_us=[(su0 + 0.45, su0 + 1.55)], mat="HANS_Drywall_White")
+            add_partition_v(mb_int, sv0 - 0.08, su0 - 0.08, su1 + 0.08, fz, zc_st, door_us=[(su0 + 0.45, su0 + 1.55)], mat="HANS_Drywall_White", door_leaf_dir=-1)
+            # Wall-mounted LED stairwell sconce + calibrated native area light on every floor of NE stairwell!
+            if su0 > 0:
+                mb_int.add_box_uv(su1 - 0.04, su1, sv1 - 0.90, sv1 - 0.30, fz + 2.55, fz + 2.70, "HANS_LED_Diffuser")
+                lights_spec.append((0.5 * (su0 + su1), 0.5 * (sv0 + sv1), fz + 2.95, 1.3, 1.5, 360.0, (1.0, 0.97, 0.93)))
 
     # SW Elevator Shaft Core (aligned directly beneath SW Rooftop Penthouse u ∈ [-13.2, -6.7], v ∈ [-19.6, -8.9]!)
     ev_u0, ev_u1, ev_v0, ev_v1 = -12.60, -7.20, -14.80, -9.80
@@ -1739,6 +2116,11 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         mb_int.add_box_uv(ev_u0, ev_u0 + 0.65, ev_v1 - 0.22, ev_v1, fz + 0.024, fz + 2.275, "HANS_Drywall_Accent")
         mb_int.add_box_uv(ev_u0 + 2.35, ev_u0 + 3.05, ev_v1 - 0.22, ev_v1, fz + 0.024, fz + 2.275, "HANS_Drywall_Accent")
         mb_int.add_box_uv(ev_u1 - 0.65, ev_u1, ev_v1 - 0.22, ev_v1, fz + 0.024, fz + 2.275, "HANS_Drywall_Accent")
+        # Hall call button panel centered between twin brushed-stainless elevator doors + floor indicator lanterns
+        ev_mid_u = 0.5 * (ev_u0 + ev_u1)
+        mb_furn.add_box_uv(ev_mid_u - 0.11, ev_mid_u + 0.11, ev_v1 + 0.005, ev_v1 + 0.025, fz + 0.95, fz + 1.32, "HANS_Stainless_Steel")
+        mb_furn.add_cyl_uv(ev_mid_u, ev_v1 + 0.028, fz + 1.16, fz + 1.19, 0.018, "HANS_LED_Diffuser", segs=8)
+        mb_furn.add_cyl_uv(ev_mid_u, ev_v1 + 0.028, fz + 1.08, fz + 1.11, 0.018, "HANS_LED_Diffuser", segs=8)
         for ed_u in (ev_u0 + 1.50, ev_u1 - 1.50):
             mb_furn.add_box_uv(ed_u - 0.80, ed_u - 0.01, ev_v1 - 0.14, ev_v1 - 0.04, fz + 0.024, fz + 2.24, "HANS_Stainless_Steel")
             mb_furn.add_box_uv(ed_u + 0.01, ed_u + 0.80, ev_v1 - 0.14, ev_v1 - 0.04, fz + 0.024, fz + 2.24, "HANS_Stainless_Steel")
@@ -1750,8 +2132,8 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # =========================================================================
     zb = Z_BSMT
     zbc = zb + 3.15
-    # Basement VCT / epoxy floor & acoustic ceiling slab
-    mb_int.add_box_uv(iu0, iu1, iv0, iv1, zb + 0.004, zb + 0.018, "HANS_VCT_Floor")
+    # Basement VCT / epoxy floor & acoustic ceiling slab (>= 8 mm clear of slab top -> ZERO SAT overlap!)
+    mb_int.add_box_uv(iu0, iu1, iv0, iv1, zb + 0.008, zb + 0.020, "HANS_VCT_Floor")
     mb_int.add_box_uv(iu0, iu1, iv0, 6.45, zbc, zbc + 0.08, "HANS_Acoustic_Tile")
     mb_int.add_box_uv(iu0, iu1, 11.55, iv1, zbc, zbc + 0.08, "HANS_Acoustic_Tile")
     mb_int.add_box_uv(-15.85, 15.65, 6.45, 11.55, zbc, zbc + 0.08, "HANS_Acoustic_Tile")
@@ -1768,15 +2150,31 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_partition_u(mb_int, 2.0, 2.35, iv1 - 0.20, zb + 0.008, zbc - 0.010, door_vs=[], mat="HANS_Drywall_White")
 
     # --- SE Quadrant: SUPERCONDUCTING NMR CORE FACILITY (u: 2.2..21.5, v: -19.4..-2.4) ---
-    # Tall brushed-stainless superconducting 800 MHz NMR cryostat magnet + aluminum sample-loading gantry + 5-Gauss hazard ring!
+    # Tall brushed-stainless superconducting 800 MHz NMR cryostat magnet + sample-changer carousel + cryogen turrets + gantry!
     nmr_u, nmr_v = 12.5, -10.8
     # Yellow 5-Gauss magnetic field exclusion floor ring around 800 MHz magnet
     mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 0.020, zb + 0.026, 2.35, "HANS_Safety_Yellow", segs=32)
     mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 0.027, zb + 0.032, 2.18, "HANS_VCT_Floor", segs=32)
     mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 0.033, zb + 0.28, 1.32, "HANS_Rubber_Black", segs=24)  # vibration pad
-    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 0.28, zb + 2.35, 0.92, "HANS_Stainless_Steel", segs=24)  # main cryostat
-    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 2.35, zb + 2.95, 0.36, "HANS_Stainless_Steel", segs=18)  # upper turret
-    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 2.95, zb + 3.12, 0.16, "HANS_Galv_Metal", segs=12)
+    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 0.28, zb + 2.35, 0.92, "HANS_Stainless_Steel", segs=28)  # main cryostat
+    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 2.28, zb + 2.38, 0.96, "HANS_Bronze_Frame", segs=28)  # top collar flange
+    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 2.38, zb + 2.90, 0.34, "HANS_Stainless_Steel", segs=18)  # upper turret
+    # Pneumatic autosampler carousel + top cryogen fill/vent valves & brass pressure gauges!
+    mb_furn.add_cyl_uv(nmr_u, nmr_v, zb + 2.68, zb + 2.82, 0.56, "HANS_Casework_Grey", segs=20)
+    for k in range(12):
+        a = math.radians(k * 30.0)
+        mb_furn.add_cyl_uv(nmr_u + 0.44 * math.cos(a), nmr_v + 0.44 * math.sin(a), zb + 2.82, zb + 2.94, 0.024, "HANS_Bottle_Blue" if k % 2 == 0 else "HANS_Bottle_Amber", segs=6)
+    for k in range(3):
+        a = math.radians(k * 120.0 + 40.0)
+        vu, vv = nmr_u + 0.62 * math.cos(a), nmr_v + 0.62 * math.sin(a)
+        mb_furn.add_cyl_uv(vu, vv, zb + 2.38, zb + 2.74, 0.042, "HANS_Stainless_Steel", segs=8)
+        mb_furn.add_cyl_uv(vu, vv, zb + 2.74, zb + 2.82, 0.068, "HANS_Monument_Gold", segs=10)
+    # RF & cryogenic braided cable conduit bundle from cryostat base to spectrometer racks
+    mb_furn.add_bar_uv((nmr_u - 0.90, nmr_v, zb + 0.22), (5.5, -11.4, zb + 0.14), 0.048, "HANS_Rubber_Black", segs=8)
+    mb_furn.add_bar_uv((nmr_u - 0.90, nmr_v - 0.14, zb + 0.22), (5.5, -11.6, zb + 0.14), 0.036, "HANS_Galv_Metal", segs=8)
+    # 5-Gauss magnetic field warning placard mounted on gantry rail!
+    mb_furn.add_box_uv(nmr_u - 1.85, nmr_u - 1.25, nmr_v + 0.52, nmr_v + 0.56, zb + 1.85, zb + 2.25, "HANS_Safety_Yellow")
+    mb_furn.add_box_uv(nmr_u - 1.78, nmr_u - 1.32, nmr_v + 0.562, nmr_v + 0.572, zb + 2.08, zb + 2.20, "HANS_Safety_Red")
     # Aluminum non-magnetic sample-loading access stairs WITH sloped side stringers & handrails beside 800 MHz magnet!
     mb_furn.add_box_uv(nmr_u - 2.05, nmr_u - 1.05, nmr_v - 0.55, nmr_v + 0.55, zb + 1.38, zb + 1.46, "HANS_Galv_Metal")
     for lu in (nmr_u - 2.00, nmr_u - 1.10):
@@ -1792,22 +2190,29 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     for si in range(6):
         mb_furn.add_box_uv(nmr_u - 2.00, nmr_u - 1.10, nmr_v + 0.56 + si * 0.24, nmr_v + 0.78 + si * 0.24,
                            zb + 0.08 + (5 - si) * 0.22, zb + 0.13 + (5 - si) * 0.22, "HANS_Galv_Metal")
-    # Second 500 MHz NMR magnet alongside with 5-Gauss hazard ring
+    # Second 500 MHz NMR magnet alongside with 5-Gauss hazard ring & top cryogen ports
     nmr2_u, nmr2_v = 17.6, -10.8
     mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 0.020, zb + 0.026, 1.85, "HANS_Safety_Yellow", segs=28)
     mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 0.027, zb + 0.032, 1.70, "HANS_VCT_Floor", segs=28)
     mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 0.033, zb + 0.24, 1.05, "HANS_Rubber_Black", segs=20)
-    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 0.24, zb + 2.05, 0.72, "HANS_Stainless_Steel", segs=20)
-    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 2.05, zb + 2.65, 0.28, "HANS_Stainless_Steel", segs=16)
-    # Cryogenic liquid-nitrogen dewars + transfer lines + wall-mounted NMR data display
+    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 0.24, zb + 2.05, 0.72, "HANS_Stainless_Steel", segs=24)
+    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 1.98, zb + 2.08, 0.76, "HANS_Bronze_Frame", segs=24)
+    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 2.08, zb + 2.65, 0.26, "HANS_Stainless_Steel", segs=16)
+    mb_furn.add_cyl_uv(nmr2_u, nmr2_v, zb + 2.42, zb + 2.54, 0.44, "HANS_Casework_Grey", segs=16)
+    # Cryogenic liquid-nitrogen dewars w/ top valve manifolds, pressure gauges & braided transfer hose!
     for du, dv in [(9.8, -14.8), (10.7, -14.8), (15.4, -14.8), (16.3, -14.8)]:
-        mb_furn.add_cyl_uv(du, dv, zb + 0.024, zb + 1.38, 0.32, "HANS_Stainless_Steel", segs=14)
-        mb_furn.add_cyl_uv(du, dv, zb + 1.38, zb + 1.62, 0.08, "HANS_Galv_Metal", segs=10)
+        mb_furn.add_cyl_uv(du, dv, zb + 0.024, zb + 1.36, 0.32, "HANS_Stainless_Steel", segs=16)
+        mb_furn.add_cyl_uv(du, dv, zb + 1.36, zb + 1.44, 0.28, "HANS_Bronze_Frame", segs=16)  # protective neck ring
+        mb_furn.add_cyl_uv(du, dv, zb + 1.44, zb + 1.66, 0.06, "HANS_Galv_Metal", segs=10)
+        mb_furn.add_cyl_uv(du + 0.14, dv, zb + 1.44, zb + 1.62, 0.035, "HANS_Monument_Gold", segs=8)  # gauge/valve
+        mb_furn.add_cyl_uv(du - 0.14, dv, zb + 1.44, zb + 1.56, 0.045, "HANS_Safety_Red", segs=8)    # handwheel
     mb_furn.add_box_uv(11.0, 16.5, -19.28, -19.20, zb + 1.15, zb + 2.55, "HANS_Monument_Black")
     mb_furn.add_quad_v(-19.194, 11.12, 16.38, zb + 1.22, zb + 2.48, "HANS_Projection_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
-    # NMR Operator Console Desk & Spectrometer Electronics Racks
+    # NMR Operator Console Desks (oriented cleanly toward seated 5-star chairs!) & Spectrometer Electronics Racks
     add_office_desk_set(mb_furn, 7.2, -7.2, zb, chair_dir="-v")
     add_office_desk_set(mb_furn, 7.2, -13.2, zb, chair_dir="+v")
+    add_hvac_diffuser(mb_int, 9.5, -10.8, zbc)
+    add_hvac_diffuser(mb_int, 15.0, -7.5, zbc)
     for ru in (4.0, 5.1):
         mb_furn.add_box_uv(ru - 0.38, ru + 0.38, -12.0, -10.8, zb + 0.024, zb + 2.15, "HANS_Monument_Black")
         mb_furn.add_box_uv(ru - 0.30, ru + 0.30, -10.79, -10.76, zb + 1.15, zb + 1.85, "HANS_Monitor_Screen")
@@ -1851,12 +2256,12 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     z1c = z1 + 3.15
     z1_lob_c = z1 + 3.45  # Higher 3.45 m architectural ceiling in East Main Lobby!
 
-    # Finished Floors (strictly non-overlapping zones + distinct Z offsets >= 4 mm -> ZERO coplanar overlap!)
-    mb_int.add_box_uv(7.52, U_MAX - 0.55, -7.12, 6.92, z1 + 0.008, z1 + 0.022, "HANS_Terrazzo")
-    mb_int.add_box_uv(3.04, f1_iu1, 7.04, f1_iv1, z1 + 0.016, z1 + 0.030, "HANS_Carpet_Slate")
-    mb_int.add_box_uv(3.04, f1_iu1, f1_iv0, -7.24, z1 + 0.016, z1 + 0.030, "HANS_Carpet_Slate")
-    mb_int.add_box_uv(f1_iu0, 2.98, f1_iv0, f1_iv1, z1 + 0.004, z1 + 0.018, "HANS_VCT_Floor")
-    mb_int.add_box_uv(2.98, 7.46, -7.20, 7.00, z1 + 0.004, z1 + 0.018, "HANS_VCT_Floor")
+    # Finished Floors (strictly non-overlapping zones + distinct Z offsets >= 8 mm -> ZERO coplanar overlap!)
+    mb_int.add_box_uv(7.52, U_MAX - 0.55, -7.12, 6.92, z1 + 0.009, z1 + 0.022, "HANS_Terrazzo")
+    mb_int.add_box_uv(3.04, f1_iu1, 7.04, f1_iv1, z1 + 0.014, z1 + 0.028, "HANS_Carpet_Slate")
+    mb_int.add_box_uv(3.04, f1_iu1, f1_iv0, -7.24, z1 + 0.014, z1 + 0.028, "HANS_Carpet_Slate")
+    mb_int.add_box_uv(f1_iu0, 2.98, f1_iv0, f1_iv1, z1 + 0.008, z1 + 0.020, "HANS_VCT_Floor")
+    mb_int.add_box_uv(2.98, 7.46, -7.20, 7.00, z1 + 0.008, z1 + 0.020, "HANS_VCT_Floor")
     # Loading Dock Interior Concrete Floor (u ∈ [-31.0, -22.46], v ∈ [-18.5, -12.2])
     mb_int.add_box_uv(-31.0, -22.46, -18.55, -12.20, z1 + 0.002, z1 + 0.020, "HANS_Concrete")
 
@@ -1876,8 +2281,8 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_partition_v(mb_int, -2.20, f1_iu0, 7.42, z1, z1c, door_us=[(-14.5, -12.5), (-4.0, -2.0), (2.2, 4.0)], mat="HANS_Drywall_White")
     add_partition_u(mb_int,  3.00, 7.08, f1_iv1, z1, z1c, door_vs=[], mat="HANS_Drywall_White")
     add_partition_u(mb_int,  3.00, f1_iv0, -7.28, z1, z1c, door_vs=[], mat="HANS_Drywall_White")
-    # F1 Restroom core near SW elevator lobby
-    add_restroom_core(mb_int, -6.8, -1.2, -14.8, -9.8, z1, z1c)
+    # F1 Restroom core near SW elevator lobby (fully furnished + brightly lit!)
+    add_restroom_core(mb_int, -6.8, -1.2, -14.8, -9.8, z1, z1c, lights_spec=lights_spec)
 
     # --- HERO ROOM 1: EAST MAIN LOBBY & CANCER RESEARCH ATRIUM (u: 7.6..21.6, v: -7.0..+6.9) ---
     # Warm vertical oak-slat accent panels flanking the West Lobby wall + Purdue Cancer Research Directory Plaque!
@@ -1889,43 +2294,49 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_box_uv(7.64, 7.72, -6.45, -2.35, z1 + 1.05, z1 + 2.85, "HANS_Monument_Black")
     mb_furn.add_quad_u(7.728, -6.35, -2.45, z1 + 1.12, z1 + 2.78, "HANS_SafetyPoster_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
 
-    # Reception / Security Desk (center-west of lobby facing East glass entrance!)
-    mb_furn.add_box_uv(11.6, 12.6, -2.1, 2.1, z1 + 0.024, z1 + 1.05, "HANS_Wood_Walnut")
-    mb_furn.add_box_uv(11.55, 12.72, -2.15, 2.15, z1 + 1.055, z1 + 1.11, "HANS_Limestone")
-    mb_furn.add_box_uv(11.65, 12.15, -1.9, 1.9, z1 + 0.72, z1 + 0.77, "HANS_Casework_Oak")
-    mb_furn.add_box_uv(12.05, 12.12, -0.35, 0.35, z1 + 0.85, z1 + 1.24, "HANS_Rubber_Black")
-    mb_furn.add_box_uv(12.04, 12.048, -0.32, 0.32, z1 + 0.88, z1 + 1.21, "HANS_Monitor_Screen")
-    # Lobby Lounge Seating Clusters (refined armchairs with slender steel legs, armrests, seat cushions & angled backs!)
+    # Detailed Architectural Reception / Security Desk: recessed walnut slat paneling, L-return, monitors, lamp & 5-star chair!
+    mb_furn.add_box_uv(11.65, 12.55, -2.10, 2.10, z1 + 0.024, z1 + 0.10, "HANS_Rubber_Cove")  # recessed toe-kick
+    mb_furn.add_box_uv(11.60, 12.60, -2.12, 2.12, z1 + 0.10, z1 + 1.05, "HANS_Wood_Walnut")
+    # Recessed vertical oak paneling ribs + gold reveal accent strip across East reception front!
+    for rv in [v * 0.18 for v in range(-11, 12)]:
+        mb_furn.add_box_uv(12.605, 12.645, rv - 0.04, rv + 0.04, z1 + 0.14, z1 + 0.96, "HANS_Wood_Slat")
+    mb_furn.add_box_uv(12.605, 12.655, -2.05, 2.05, z1 + 0.97, z1 + 1.02, "HANS_Monument_Gold")
+    # L-shaped limestone transaction counter + lower oak workstation return
+    mb_furn.add_box_uv(11.55, 12.74, -2.16, 2.16, z1 + 1.055, z1 + 1.12, "HANS_Limestone")
+    mb_furn.add_box_uv(10.80, 11.60, -2.12, -1.38, z1 + 0.024, z1 + 0.72, "HANS_Wood_Walnut")
+    mb_furn.add_box_uv(10.76, 12.15, -2.14, 2.05, z1 + 0.725, z1 + 0.775, "HANS_Casework_Oak")
+    # Reception dual monitors + keyboard + visitor badge stand + 5-star swivel task chair behind desk!
+    for mv_r in (-0.52, 0.45):
+        mb_furn.add_box_uv(12.06, 12.12, mv_r - 0.28, mv_r + 0.28, z1 + 0.88, z1 + 1.24, "HANS_Rubber_Black")
+        mb_furn.add_box_uv(12.046, 12.054, mv_r - 0.25, mv_r + 0.25, z1 + 0.91, z1 + 1.21, "HANS_Monitor_Screen")
+        mb_furn.add_box_uv(12.13, 12.19, mv_r - 0.05, mv_r + 0.05, z1 + 0.78, z1 + 0.98, "HANS_Stainless_Steel")
+    mb_furn.add_box_uv(11.75, 11.95, -0.25, 0.25, z1 + 0.78, z1 + 0.798, "HANS_Rubber_Black")
+    add_ergonomic_swivel_chair(mb_furn, 11.15, 0.0, z1, face_dir="+u")
+    # Lobby Lounge Seating Clusters (plump beveled armchairs w/ tapered steel legs & bolster armrests!)
     for lv_c in (-4.4, 4.4):
         mb_furn.add_box_uv(13.2, 18.4, lv_c - 1.9, lv_c + 1.9, z1 + 0.024, z1 + 0.036, "HANS_Carpet_Slate")
-        # Low walnut coffee table with decorative research magazine stack
         mb_furn.add_box_uv(15.0, 16.6, lv_c - 0.55, lv_c + 0.55, z1 + 0.38, z1 + 0.44, "HANS_Wood_Walnut")
         mb_furn.add_box_uv(15.4, 15.9, lv_c - 0.20, lv_c + 0.15, z1 + 0.444, z1 + 0.48, "HANS_Book_Ochre")
         for lu in (15.12, 16.48):
             for lv in (lv_c - 0.45, lv_c + 0.45):
                 mb_furn.add_cyl_uv(lu, lv, z1 + 0.038, z1 + 0.38, 0.024, "HANS_Stainless_Steel", segs=8)
-        # 4 modern upholstered lounge armchairs with legs, seat cushion, padded armrests & backrest!
         fmat = "HANS_Fabric_Gold" if lv_c > 0 else "HANS_Fabric_Teal"
         for au, av in [(13.9, lv_c - 0.92), (13.9, lv_c + 0.92), (17.6, lv_c - 0.92), (17.6, lv_c + 0.92)]:
-            for lx in (au - 0.32, au + 0.32):
-                for ly in (av - 0.32, av + 0.32):
-                    mb_furn.add_cyl_uv(lx, ly, z1 + 0.038, z1 + 0.24, 0.020, "HANS_Stainless_Steel", segs=8)
-            mb_furn.add_box_uv(au - 0.38, au + 0.38, av - 0.38, av + 0.38, z1 + 0.24, z1 + 0.44, fmat)
-            mb_furn.add_box_uv(au - 0.38, au + 0.38, av - 0.42, av - 0.32, z1 + 0.34, z1 + 0.62, fmat)
-            mb_furn.add_box_uv(au - 0.38, au + 0.38, av + 0.32, av + 0.42, z1 + 0.34, z1 + 0.62, fmat)
-            back_u = au - 0.31 if au < 15.8 else au + 0.31
-            mb_furn.add_box_uv(back_u - 0.08, back_u + 0.08, av - 0.36, av + 0.36, z1 + 0.44, z1 + 0.86, fmat)
-    # Potted indoor faceted organic ficus trees flanking entrance (NO smooth spheres!)
+            add_lounge_armchair(mb_furn, au, av, z1, back_dir="-u" if au < 15.8 else "+u", fmat=fmat)
+    # Potted indoor smooth multi-lobe organic ficus trees flanking entrance (ZERO jagged rocks!)
     rng_in = random.Random(77)
     for fi_i, (pu, pv) in enumerate([(19.6, -2.4), (19.6, 2.4), (9.2, -6.2), (9.2, 6.2)]):
-        mb_furn.add_cyl_uv(pu, pv, z1 + 0.024, z1 + 0.55, 0.28, "HANS_Concrete_Dark", segs=12, r_top=0.33)
-        mb_furn.add_cyl_uv(pu, pv, z1 + 0.50, z1 + 1.25, 0.040, "HANS_Wood_Bark", segs=8)
-        for k in range(16):
+        mb_furn.add_cyl_uv(pu, pv, z1 + 0.024, z1 + 0.55, 0.28, "HANS_Concrete_Dark", segs=16, r_top=0.33)
+        mb_furn.add_cyl_uv(pu, pv, z1 + 0.50, z1 + 1.25, 0.038, "HANS_Wood_Bark", segs=10)
+        for k in range(18):
             ang = rng_in.uniform(0, 2 * math.pi)
-            rad = rng_in.uniform(0.05, 0.38)
-            fz_p = z1 + rng_in.uniform(1.18, 1.82)
+            rad = rng_in.uniform(0.04, 0.36)
+            fz_p = z1 + rng_in.uniform(1.18, 1.84)
             mb_furn.add_foliage_cluster_uv(pu + rad * math.cos(ang), pv + rad * math.sin(ang), fz_p,
-                                           0.18, 0.18, 0.14, "HANS_Foliage_Green", seed=1200 + fi_i * 40 + k)
+                                           0.19, 0.19, 0.15, "HANS_Foliage_Green", seed=1200 + fi_i * 40 + k)
+    add_hvac_diffuser(mb_int, 14.8, 0.0, z1_lob_c)
+    add_hvac_diffuser(mb_int, 14.8, -4.4, z1_lob_c)
+    add_hvac_diffuser(mb_int, 14.8, 4.4, z1_lob_c)
 
     # Lobby warm recessed ceiling downlights (16 physical fixtures + 4 consolidated broad native ceiling panels!)
     for lu in (9.5, 13.0, 16.5, 19.8):
@@ -1934,22 +2345,19 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
                               is_downlight=True, emit_light=(lu in (13.0, 16.5) and lv in (-1.6, 1.6)))
 
     # --- HERO ROOM 2: HANSEN SEMINAR / CONFERENCE ROOM 105 (u: 3.2..15.5, v: 7.2..18.0) ---
-    # Long walnut boardroom/seminar table + 12 ergonomic armchairs w/ armrests + laptops + acoustic wood slats!
+    # Long walnut boardroom/seminar table + 12 sculpted 5-star ergonomic chairs + laptops + HVAC diffusers!
     mb_furn.add_box_uv(5.6, 13.2, 11.4, 13.8, z1 + 0.72, z1 + 0.78, "HANS_Wood_Walnut")
     for tu in (6.8, 9.4, 12.0):
-        mb_furn.add_box_uv(tu - 0.22, tu + 0.22, 11.9, 13.3, z1 + 0.034, z1 + 0.72, "HANS_Bronze_Frame")
-    # Table laptops & research notepads
+        mb_furn.add_box_uv(tu - 0.22, tu + 0.22, 11.9, 13.3, z1 + 0.036, z1 + 0.718, "HANS_Bronze_Frame")
     for lu_lap in (6.4, 8.6, 10.8, 12.6):
         mb_furn.add_box_uv(lu_lap - 0.18, lu_lap + 0.18, 11.75, 12.02, z1 + 0.784, z1 + 0.802, "HANS_Stainless_Steel")
-        mb_furn.add_box_uv(lu_lap - 0.18, lu_lap + 0.18, 12.00, 12.03, z1 + 0.802, z1 + 1.02, "HANS_Monument_Black")
+        mb_furn.add_box_uv(lu_lap - 0.18, lu_lap + 0.18, 12.00, 12.03, z1 + 0.804, z1 + 1.02, "HANS_Monument_Black")
+        mb_furn.add_box_uv(lu_lap - 0.16, lu_lap + 0.16, 11.992, 11.998, z1 + 0.82, z1 + 1.00, "HANS_Monitor_Screen")
     for cu in [6.2 + i * 1.12 for i in range(6)]:
-        for cv, sgn in [(10.85, -1), (14.35, 1)]:
-            mb_furn.add_cyl_uv(cu, cv, z1 + 0.034, z1 + 0.08, 0.25, "HANS_Rubber_Black", segs=8)
-            mb_furn.add_cyl_uv(cu, cv, z1 + 0.08, z1 + 0.44, 0.028, "HANS_Stainless_Steel", segs=8)
-            mb_furn.add_box_uv(cu - 0.24, cu + 0.24, cv - 0.22, cv + 0.22, z1 + 0.44, z1 + 0.50, "HANS_Fabric_Charcoal")
-            mb_furn.add_box_uv(cu - 0.24, cu - 0.19, cv - 0.16, cv + 0.16, z1 + 0.50, z1 + 0.68, "HANS_Rubber_Black")
-            mb_furn.add_box_uv(cu + 0.19, cu + 0.24, cv - 0.16, cv + 0.16, z1 + 0.50, z1 + 0.68, "HANS_Rubber_Black")
-            mb_furn.add_box_uv(cu - 0.22, cu + 0.22, cv + sgn * 0.18 - 0.04, cv + sgn * 0.18 + 0.04, z1 + 0.50, z1 + 0.96, "HANS_Fabric_Charcoal")
+        add_ergonomic_swivel_chair(mb_furn, cu, 10.82, z1, face_dir="+v")
+        add_ergonomic_swivel_chair(mb_furn, cu, 14.38, z1, face_dir="-v")
+    add_hvac_diffuser(mb_int, 7.5, 12.6, z1c)
+    add_hvac_diffuser(mb_int, 11.3, 12.6, z1c)
     # Warm acoustic wood-slat accent panel on South Seminar Wall (u = 3.6..8.2, strictly clear of u = 8.5..10.6 doorway!)
     for su in [3.6 + i * 0.26 for i in range(18)]:
         mb_furn.add_box_uv(su - 0.045, su + 0.045, 7.10, 7.16, z1 + 0.20, z1c - 0.12, "HANS_Wood_Slat")
@@ -1996,10 +2404,10 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # =========================================================================
     for lvl_idx, fz in enumerate([Z_F2, Z_F3, Z_F4], start=2):
         zc = fz + 3.15
-        # Floor VCT throughout lab wings & corridors; Slate carpet in PI office/lounge strips
-        mb_int.add_box_uv(iu0, iu1, iv0, 6.45, fz + 0.004, fz + 0.018, "HANS_VCT_Floor")
-        mb_int.add_box_uv(iu0, iu1, 11.55, iv1, fz + 0.004, fz + 0.018, "HANS_VCT_Floor")
-        mb_int.add_box_uv(-15.85, 15.65, 6.45, 11.55, fz + 0.004, fz + 0.018, "HANS_VCT_Floor")
+        # Floor VCT throughout lab wings & corridors (>= 8 mm clear of slab top -> ZERO SAT overlap!)
+        mb_int.add_box_uv(iu0, iu1, iv0, 6.45, fz + 0.008, fz + 0.020, "HANS_VCT_Floor")
+        mb_int.add_box_uv(iu0, iu1, 11.55, iv1, fz + 0.008, fz + 0.020, "HANS_VCT_Floor")
+        mb_int.add_box_uv(-15.85, 15.65, 6.45, 11.55, fz + 0.008, fz + 0.020, "HANS_VCT_Floor")
 
         # Acoustic drop ceiling slab (leaving NE & NW stairwell shafts open)
         mb_int.add_box_uv(iu0, iu1, iv0, 6.45, zc, zc + 0.08, "HANS_Acoustic_Tile")
@@ -2053,27 +2461,38 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         add_partition_u(mb_int, -13.0, 2.08, iv1 - 0.10, fz, zc, door_vs=[(4.0, 5.6)])
         add_partition_u(mb_int, -13.0, iv0 + 0.10, -2.08, fz, zc, door_vs=[(-5.6, -4.0)])
 
-        # Restroom Core on F2, F3, F4
-        add_restroom_core(mb_int, -6.8, -1.2, -14.8, -9.8, fz, zc)
+        # Restroom Core on F2, F3, F4 (fully furnished + brightly lit!)
+        add_restroom_core(mb_int, -6.8, -1.2, -14.8, -9.8, fz, zc, lights_spec=lights_spec if lvl_idx == 2 else None)
 
-        # Framed Scientific Posters along the main research corridor!
+        # Framed Scientific Posters + ceiling HVAC diffusers along the main research corridor!
         for pu in (-16.8, -7.2, 4.8, 14.0):
             mb_furn.add_box_uv(pu - 0.95, pu + 0.95, 1.90, 1.93, fz + 1.15, fz + 2.25, "HANS_Monument_Black")
             mb_furn.add_quad_v(1.894, pu - 0.88, pu + 0.88, fz + 1.21, fz + 2.19, "HANS_SafetyPoster_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
+        for du_c in (-13.0, -5.0, 3.0, 11.0):
+            add_hvac_diffuser(mb_int, du_c, 0.0, zc)
 
         # --- HERO WET LABORATORY SUITES (SE & NE & NW Quadrants!) ---
         # SE Hero Wet Lab Bay (u: 2.0..21.2, v: -19.2..-2.4)
         for bv in (-15.8, -11.4, -7.0):
             add_lab_island_bench(mb_furn, 3.8, 12.2, bv, fz, with_reagents=True)
             add_lab_island_bench(mb_furn, 13.8, 19.6, bv, fz, with_reagents=True)
+        for du_l in (8.0, 14.0):
+            for dv_l in (-13.6, -9.2):
+                add_hvac_diffuser(mb_int, du_l, dv_l, zc)
         # Row of 4 Chemical Fume Hoods along the North Lab Chase Wall (v = -2.55, facing South -v!)
         for fhu in (4.5, 7.2, 13.8, 16.5):
             add_fume_hood(mb_furn, mb_glass, fhu, -2.60, fz, facing="-v")
-        # -80C Ultra-Low Freezers, Yellow Flammable Cabinet & Green Safety Shower/Eyewash!
+        # -80C Ultra-Low Freezers, Detailed Double-Door Yellow Flammable Safety Cabinet & Green Safety Shower!
         add_ultra_low_freezer(mb_furn, 2.55, -5.0, fz)
         add_ultra_low_freezer(mb_furn, 2.55, -6.2, fz)
-        mb_furn.add_box_uv(2.15, 2.85, -9.2, -8.1, fz + 0.018, fz + 1.65, "HANS_Safety_Yellow")
-        mb_furn.add_cyl_uv(20.6, -3.2, fz + 0.018, fz + 2.55, 0.032, "HANS_Safety_Green", segs=8)
+        # Detailed Double-Door Flammable Safety Cabinet (recessed double doors, red FLAMMABLE hazard band, chrome 3-pt latch & vent bungs!)
+        mb_furn.add_box_uv(2.15, 2.82, -9.30, -8.05, fz + 0.036, fz + 1.68, "HANS_Safety_Yellow")
+        mb_furn.add_box_uv(2.824, 2.852, -9.24, -8.70, fz + 0.12, fz + 1.60, "HANS_Safety_Yellow")  # south door leaf
+        mb_furn.add_box_uv(2.824, 2.852, -8.65, -8.11, fz + 0.12, fz + 1.60, "HANS_Safety_Yellow")  # north door leaf
+        mb_furn.add_box_uv(2.854, 2.866, -9.22, -8.13, fz + 1.24, fz + 1.48, "HANS_Safety_Red")     # red FLAMMABLE band!
+        mb_furn.add_box_uv(2.856, 2.888, -8.68, -8.62, fz + 0.78, fz + 1.02, "HANS_Stainless_Steel")# chrome 3-pt latch
+        mb_furn.add_cyl_uv(2.50, -9.31, fz + 0.35, fz + 0.42, 0.032, "HANS_Bronze_Frame", segs=8)   # vent bung
+        mb_furn.add_cyl_uv(20.6, -3.2, fz + 0.036, fz + 2.55, 0.032, "HANS_Safety_Green", segs=8)
         mb_furn.add_cyl_uv(20.6, -3.2, fz + 2.38, fz + 2.48, 0.14, "HANS_Safety_Green", segs=12, r_top=0.05)
 
         # NE Suite: On F2 -> Cancer Biology Wet Lab; On F3 -> Research Break Lounge & Offices; On F4 -> Core Confocal Microscopy & Research Library!
@@ -2088,64 +2507,73 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         elif lvl_idx == 3:
             # 3F Research Break Room & Collaboration Lounge (u: 2.0..15.2, v: 2.4..19.2)
             mb_int.add_box_uv(2.04, 15.16, 2.44, 19.16, fz + 0.021, fz + 0.030, "HANS_Carpet_Slate")
-            # Kitchenette along South partition wall (v = 2.45) with recessed stainless sink, microwave & espresso station!
-            mb_furn.add_box_uv(3.0, 8.6, 2.25, 2.95, fz + 0.034, fz + 0.90, "HANS_Casework_Oak")
-            mb_furn.add_box_uv(2.95, 8.65, 2.22, 3.00, fz + 0.905, fz + 0.95, "HANS_Limestone")
-            mb_furn.add_box_uv(4.2, 4.95, 2.38, 2.84, fz + 0.954, fz + 0.97, "HANS_Stainless_Steel")  # sink rim
-            mb_furn.add_cyl_uv(4.58, 2.32, fz + 0.954, fz + 1.24, 0.016, "HANS_Stainless_Steel", segs=8)
-            mb_furn.add_box_uv(6.1, 6.75, 2.32, 2.74, fz + 0.954, fz + 1.28, "HANS_Monument_Black")  # microwave
-            mb_furn.add_box_uv(7.2, 7.65, 2.34, 2.74, fz + 0.954, fz + 1.34, "HANS_Stainless_Steel")  # espresso machine
-            mb_furn.add_box_uv(3.0, 8.6, 2.22, 2.62, fz + 1.50, fz + 2.25, "HANS_Casework_Oak")
-            mb_furn.add_box_uv(8.8, 9.7, 2.25, 3.05, fz + 0.034, fz + 1.98, "HANS_Stainless_Steel")  # fridge
-            mb_furn.add_box_uv(8.85, 8.91, 3.06, 3.12, fz + 0.95, fz + 1.65, "HANS_Bronze_Frame")
-            # Framed scientific artwork on West Lounge Wall (u = 1.66)
+            # Detailed Kitchenette along South wall (v = 2.45, strictly west of u=9.5..11.3 doorway!): shaker doors + pulls, tile backsplash, recessed sink + gooseneck faucet, microwave, espresso & double-handle fridge!
+            mb_furn.add_box_uv(2.44, 8.06, 2.25, 2.90, fz + 0.036, fz + 0.11, "HANS_Rubber_Cove")
+            mb_furn.add_box_uv(2.40, 8.10, 2.25, 2.95, fz + 0.11, fz + 0.90, "HANS_Casework_Oak")
+            # Shaker cabinet door fronts & stainless bar pulls on lower and upper cabinets
+            for ci in range(7):
+                cu0 = 2.48 + ci * 0.78
+                cu1 = cu0 + 0.72
+                mb_furn.add_box_uv(cu0, cu1, 2.954, 2.974, fz + 0.16, fz + 0.85, "HANS_Wood_Walnut")
+                mb_furn.add_box_uv(cu0 + 0.55, cu0 + 0.65, 2.978, 3.00, fz + 0.70, fz + 0.73, "HANS_Stainless_Steel")
+                mb_furn.add_box_uv(cu0, cu1, 2.624, 2.644, fz + 1.54, fz + 2.21, "HANS_Wood_Walnut")
+                mb_furn.add_box_uv(cu0 + 0.55, cu0 + 0.65, 2.648, 2.67, fz + 1.62, fz + 1.65, "HANS_Stainless_Steel")
+            # Glazed ceramic tile backsplash between counter & upper cabinets
+            mb_furn.add_box_uv(2.40, 8.10, 2.18, 2.21, fz + 0.955, fz + 1.495, "HANS_Tile_Restroom")
+            mb_furn.add_box_uv(2.35, 8.15, 2.22, 3.00, fz + 0.905, fz + 0.95, "HANS_Limestone")
+            # Recessed stainless kitchen sink + curved gooseneck faucet
+            mb_furn.add_box_uv(3.55, 4.38, 2.36, 2.86, fz + 0.954, fz + 0.968, "HANS_Stainless_Steel")
+            mb_furn.add_box_uv(3.61, 4.32, 2.41, 2.81, fz + 0.970, fz + 0.978, "HANS_Concrete_Dark")
+            mb_furn.add_cyl_uv(3.96, 2.30, fz + 0.954, fz + 1.24, 0.015, "HANS_Stainless_Steel", segs=8)
+            mb_furn.add_bar_uv((3.96, 2.30, fz + 1.24), (3.96, 2.48, fz + 1.28), 0.013, "HANS_Stainless_Steel", segs=8)
+            mb_furn.add_bar_uv((3.96, 2.48, fz + 1.28), (3.96, 2.54, fz + 1.18), 0.012, "HANS_Stainless_Steel", segs=8)
+            # Microwave w/ dark glass window & stainless espresso machine + coffee mugs
+            mb_furn.add_box_uv(5.5, 6.15, 2.32, 2.74, fz + 0.954, fz + 1.28, "HANS_Monument_Black")
+            mb_furn.add_box_uv(5.56, 5.96, 2.744, 2.752, fz + 1.00, fz + 1.22, "HANS_Monitor_Screen")
+            mb_furn.add_box_uv(6.6, 7.05, 2.34, 2.74, fz + 0.954, fz + 1.34, "HANS_Stainless_Steel")
+            mb_furn.add_cyl_uv(7.25, 2.64, fz + 0.954, fz + 1.06, 0.042, "HANS_Porcelain_White", segs=10)
+            mb_furn.add_box_uv(2.40, 8.10, 2.22, 2.62, fz + 1.50, fz + 2.25, "HANS_Casework_Oak")
+            # Brushed stainless French-door refrigerator w/ twin vertical handles & water dispenser recess (strictly clear of u=9.5..11.3 doorway!)
+            mb_furn.add_box_uv(8.25, 9.20, 2.25, 3.05, fz + 0.038, fz + 1.98, "HANS_Stainless_Steel")
+            mb_furn.add_box_uv(8.71, 8.74, 3.058, 3.070, fz + 0.65, fz + 1.94, "HANS_Bronze_Frame")  # door seam
+            mb_furn.add_box_uv(8.63, 8.68, 3.065, 3.118, fz + 0.96, fz + 1.66, "HANS_Bronze_Frame")  # left handle
+            mb_furn.add_box_uv(8.77, 8.82, 3.065, 3.118, fz + 0.96, fz + 1.66, "HANS_Bronze_Frame")  # right handle
+            mb_furn.add_box_uv(8.37, 8.59, 3.058, 3.072, fz + 1.14, fz + 1.44, "HANS_Monument_Black")# water dispenser
+            # Framed scientific artwork on West Lounge Wall (u = 1.66) + ceiling HVAC diffusers
             mb_furn.add_box_uv(1.62, 1.67, 8.2, 11.4, fz + 1.15, fz + 2.35, "HANS_Monument_Black")
             mb_furn.add_quad_u(1.678, 8.30, 11.30, fz + 1.22, fz + 2.28, "HANS_SafetyPoster_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
-            # Café tables + real 4-legged café chairs with contoured seats & backrests (NO plain cubes!)
+            add_hvac_diffuser(mb_int, 7.2, 10.5, zc)
+            add_hvac_diffuser(mb_int, 11.2, 10.5, zc)
+            # Smooth 32-segment round walnut café tables + sculpted 4-legged contoured café chairs!
             for tu in (5.0, 9.2, 13.0):
                 for tv in (7.5, 13.5):
-                    mb_furn.add_cyl_uv(tu, tv, fz + 0.034, fz + 0.74, 0.045, "HANS_Bronze_Frame", segs=10)
-                    mb_furn.add_cyl_uv(tu, tv, fz + 0.034, fz + 0.06, 0.28, "HANS_Bronze_Frame", segs=12)
-                    mb_furn.add_cyl_uv(tu, tv, fz + 0.74, fz + 0.79, 0.62, "HANS_Wood_Walnut", segs=18)
+                    mb_furn.add_cyl_uv(tu, tv, fz + 0.036, fz + 0.74, 0.045, "HANS_Bronze_Frame", segs=12)
+                    mb_furn.add_cyl_uv(tu, tv, fz + 0.036, fz + 0.06, 0.28, "HANS_Bronze_Frame", segs=20)
+                    mb_furn.add_cyl_uv(tu, tv, fz + 0.74, fz + 0.79, 0.62, "HANS_Wood_Walnut", segs=32)
                     for a_deg in (0, 90, 180, 270):
                         ar = math.radians(a_deg)
                         dx, dy = math.cos(ar), math.sin(ar)
-                        cu, cv = tu + 0.86 * dx, tv + 0.86 * dy
-                        # 4 slender bronze legs
-                        for lx in (-0.17, 0.17):
-                            for ly in (-0.17, 0.17):
-                                mb_furn.add_cyl_uv(cu + lx, cv + ly, fz + 0.034, fz + 0.44, 0.015, "HANS_Bronze_Frame", segs=6)
-                        # Seat pad
-                        mb_furn.add_box_uv(cu - 0.21, cu + 0.21, cv - 0.21, cv + 0.21, fz + 0.44, fz + 0.49, "HANS_Fabric_Teal")
-                        # Backrest on outward edge facing the table!
-                        bu, bv = cu + 0.18 * dx, cv + 0.18 * dy
-                        if abs(dx) > 0.5:
-                            mb_furn.add_box_uv(bu - 0.03, bu + 0.03, bv - 0.20, bv + 0.20, fz + 0.49, fz + 0.86, "HANS_Fabric_Teal")
-                        else:
-                            mb_furn.add_box_uv(bu - 0.20, bu + 0.20, bv - 0.03, bv + 0.03, fz + 0.49, fz + 0.86, "HANS_Fabric_Teal")
-            # Plush sofa cluster + low coffee table along North window wall
-            mb_furn.add_box_uv(5.0, 11.0, 17.6, 18.6, fz + 0.034, fz + 0.44, "HANS_Fabric_Gold")
-            mb_furn.add_box_uv(5.0, 11.0, 18.35, 18.65, fz + 0.44, fz + 0.90, "HANS_Fabric_Gold")
-            mb_furn.add_box_uv(4.85, 5.15, 17.6, 18.6, fz + 0.34, fz + 0.64, "HANS_Fabric_Gold")
-            mb_furn.add_box_uv(10.85, 11.15, 17.6, 18.6, fz + 0.34, fz + 0.64, "HANS_Fabric_Gold")
+                        add_sculpted_cafe_chair(mb_furn, tu + 0.88 * dx, tv + 0.88 * dy, fz, dx, dy, mat_fabric="HANS_Fabric_Teal")
+            # Plush beveled sofa cluster + coffee table along North window wall
+            mb_furn.add_beveled_box_uv(5.0, 11.0, 17.6, 18.6, fz + 0.06, fz + 0.44, "HANS_Fabric_Gold", bevel=0.04)
+            mb_furn.add_beveled_box_uv(5.0, 11.0, 18.30, 18.66, fz + 0.42, fz + 0.90, "HANS_Fabric_Gold", bevel=0.045)
+            mb_furn.add_beveled_box_uv(4.82, 5.16, 17.6, 18.6, fz + 0.30, fz + 0.64, "HANS_Fabric_Gold", bevel=0.04)
+            mb_furn.add_beveled_box_uv(10.84, 11.18, 17.6, 18.6, fz + 0.30, fz + 0.64, "HANS_Fabric_Gold", bevel=0.04)
             mb_furn.add_box_uv(6.8, 9.2, 16.2, 17.0, fz + 0.38, fz + 0.44, "HANS_Wood_Walnut")
             for lu in (7.0, 9.0):
                 for lv in (16.3, 16.9):
-                    mb_furn.add_cyl_uv(lu, lv, fz + 0.034, fz + 0.38, 0.022, "HANS_Bronze_Frame", segs=8)
+                    mb_furn.add_cyl_uv(lu, lv, fz + 0.036, fz + 0.38, 0.022, "HANS_Bronze_Frame", segs=8)
         else:
             # 4F Core Microscopy & Translational Oncology Research Library Lounge
             mb_int.add_box_uv(2.04, 15.16, 11.64, 19.16, fz + 0.021, fz + 0.030, "HANS_Carpet_Slate")
-            # Real OPEN-FRONT walnut bookcases facing INTO room (-v!) packed with varied colorful scientific books!
             book_mats = ["HANS_Book_Red", "HANS_Book_Navy", "HANS_Book_Green", "HANS_Book_Ochre", "HANS_Drywall_Accent"]
             rng_bk = random.Random(404)
             for bi, bu in enumerate([3.6, 6.2, 8.8]):
-                # Back panel (at north edge v = 19.04..19.10), side cheeks, and 5 horizontal walnut shelves
-                mb_furn.add_box_uv(bu - 0.95, bu + 0.95, 19.04, 19.10, fz + 0.034, fz + 2.15, "HANS_Wood_Walnut")
-                mb_furn.add_box_uv(bu - 0.95, bu - 0.89, 18.58, 19.04, fz + 0.034, fz + 2.15, "HANS_Wood_Walnut")
-                mb_furn.add_box_uv(bu + 0.89, bu + 0.95, 18.58, 19.04, fz + 0.034, fz + 2.15, "HANS_Wood_Walnut")
+                mb_furn.add_box_uv(bu - 0.95, bu + 0.95, 19.04, 19.10, fz + 0.036, fz + 2.15, "HANS_Wood_Walnut")
+                mb_furn.add_box_uv(bu - 0.95, bu - 0.89, 18.58, 19.04, fz + 0.036, fz + 2.15, "HANS_Wood_Walnut")
+                mb_furn.add_box_uv(bu + 0.89, bu + 0.95, 18.58, 19.04, fz + 0.036, fz + 2.15, "HANS_Wood_Walnut")
                 for sh_z in (fz + 0.05, fz + 0.44, fz + 0.84, fz + 1.24, fz + 1.64, fz + 2.10):
                     mb_furn.add_box_uv(bu - 0.89, bu + 0.89, 18.58, 19.04, sh_z, sh_z + 0.035, "HANS_Wood_Walnut")
-                # Varied-height slim books along each open shelf (clearly visible from -v room side!)
                 for sh_z in (fz + 0.088, fz + 0.478, fz + 0.878, fz + 1.278, fz + 1.678):
                     cur_u = bu - 0.85
                     while cur_u < bu + 0.78:
@@ -2157,30 +2585,42 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
                         bd = rng_bk.uniform(0.22, 0.30)
                         mb_furn.add_box_uv(cur_u, cur_u + bw, 19.02 - bd, 19.02, sh_z, sh_z + bh, rng_bk.choice(book_mats))
                         cur_u += bw + 0.008
-            # Collaborative study tables WITH ergonomic chairs, laptops & warm brass library lamps!
+            # Collaborative study tables WITH 5-star ergonomic swivel chairs, hinged laptops & classic stepped-brass emerald banker's lamps!
             for tu in (5.2, 10.6):
                 mb_furn.add_box_uv(tu - 1.5, tu + 1.5, 14.0, 15.6, fz + 0.72, fz + 0.77, "HANS_Casework_Oak")
-                mb_furn.add_box_uv(tu - 1.3, tu - 1.1, 14.2, 15.4, fz + 0.034, fz + 0.72, "HANS_Bronze_Frame")
-                mb_furn.add_box_uv(tu + 1.1, tu + 1.3, 14.2, 15.4, fz + 0.034, fz + 0.72, "HANS_Bronze_Frame")
-                # Brass desk lamp + open laptop on each study table
-                mb_furn.add_cyl_uv(tu, 14.8, fz + 0.774, fz + 1.12, 0.018, "HANS_Monument_Gold", segs=8)
-                mb_furn.add_box_uv(tu - 0.18, tu + 0.18, 14.70, 14.90, fz + 1.10, fz + 1.19, "HANS_Safety_Green")
-                mb_furn.add_box_uv(tu - 0.95, tu - 0.60, 14.25, 14.52, fz + 0.774, fz + 0.794, "HANS_Stainless_Steel")
-                mb_furn.add_box_uv(tu - 0.95, tu - 0.60, 14.50, 14.53, fz + 0.794, fz + 1.00, "HANS_Monitor_Screen")
-                # 6 ergonomic study chairs per table (3 south, 3 north)
+                mb_furn.add_box_uv(tu - 1.3, tu - 1.1, 14.2, 15.4, fz + 0.036, fz + 0.718, "HANS_Bronze_Frame")
+                mb_furn.add_box_uv(tu + 1.1, tu + 1.3, 14.2, 15.4, fz + 0.036, fz + 0.718, "HANS_Bronze_Frame")
+                # Classic stepped-brass & curved emerald-glass banker's lamp!
+                mb_furn.add_cyl_uv(tu, 14.8, fz + 0.774, fz + 0.802, 0.095, "HANS_Monument_Gold", segs=16)
+                mb_furn.add_cyl_uv(tu, 14.8, fz + 0.802, fz + 0.822, 0.065, "HANS_Monument_Gold", segs=16)
+                mb_furn.add_cyl_uv(tu, 14.8, fz + 0.822, fz + 1.13, 0.015, "HANS_Monument_Gold", segs=10)
+                mb_furn.add_cyl_horiz_u(tu - 0.14, tu + 0.14, 14.8, fz + 1.15, 0.068, "HANS_Emerald_Lamp", segs=14)
+                mb_furn.add_cyl_horiz_u(tu - 0.10, tu + 0.10, 14.8, fz + 1.11, 0.025, "HANS_Lantern_Glow", segs=10)
+                # Detailed hinged laptops with dark UI screens & keyboards
+                for lu_l in (tu - 0.82, tu + 0.72):
+                    mb_furn.add_box_uv(lu_l - 0.18, lu_l + 0.18, 14.25, 14.52, fz + 0.774, fz + 0.790, "HANS_Stainless_Steel")
+                    mb_furn.add_box_uv(lu_l - 0.18, lu_l + 0.18, 14.50, 14.525, fz + 0.792, fz + 1.00, "HANS_Monument_Black")
+                    mb_furn.add_box_uv(lu_l - 0.16, lu_l + 0.16, 14.492, 14.498, fz + 0.81, fz + 0.98, "HANS_Monitor_Screen")
+                # 6 sculpted 5-star ergonomic chairs per study table!
                 for cu in (tu - 0.95, tu, tu + 0.95):
-                    for cv, sgn in [(13.52, -1), (16.08, 1)]:
-                        mb_furn.add_cyl_uv(cu, cv, fz + 0.034, fz + 0.08, 0.24, "HANS_Rubber_Black", segs=8)
-                        mb_furn.add_cyl_uv(cu, cv, fz + 0.08, fz + 0.44, 0.026, "HANS_Stainless_Steel", segs=8)
-                        mb_furn.add_box_uv(cu - 0.22, cu + 0.22, cv - 0.21, cv + 0.21, fz + 0.44, fz + 0.49, "HANS_Fabric_Charcoal")
-                        mb_furn.add_box_uv(cu - 0.21, cu + 0.21, cv + sgn * 0.17 - 0.035, cv + sgn * 0.17 + 0.035, fz + 0.49, fz + 0.92, "HANS_Fabric_Charcoal")
-            # Framed molecular oncology poster on West Library Wall (u = 1.66)
+                    add_ergonomic_swivel_chair(mb_furn, cu, 13.48, fz, face_dir="+v", with_arms=False)
+                    add_ergonomic_swivel_chair(mb_furn, cu, 16.12, fz, face_dir="-v", with_arms=False)
             mb_furn.add_box_uv(1.62, 1.67, 13.6, 16.8, fz + 1.15, fz + 2.35, "HANS_Monument_Black")
             mb_furn.add_quad_u(1.678, 13.70, 16.70, fz + 1.22, fz + 2.28, "HANS_Projection_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
-            # Optical confocal tables in mid-north zone
+            add_hvac_diffuser(mb_int, 8.0, 14.8, zc)
+            # Populated 4F Core Confocal Microscopy Optical Benches (inverted laser microscopes, control racks, dual monitors & 5-star chairs!)
             for tu in (4.8, 10.4):
-                mb_furn.add_box_uv(tu - 1.25, tu + 1.25, 5.2, 6.5, fz + 0.80, fz + 0.94, "HANS_Stainless_Steel")
-                mb_furn.add_box_uv(tu - 0.35, tu + 0.35, 5.5, 6.1, fz + 0.94, fz + 1.44, "HANS_White_Duct")
+                mb_furn.add_box_uv(tu - 1.35, tu + 1.35, 5.2, 6.6, fz + 0.80, fz + 0.94, "HANS_Stainless_Steel")
+                for lu in (tu - 1.15, tu + 1.15):
+                    for lv in (5.38, 6.42):
+                        mb_furn.add_cyl_uv(lu, lv, fz + 0.036, fz + 0.80, 0.075, "HANS_Rubber_Black", segs=10)
+                mb_furn.add_beveled_box_uv(tu - 0.40, tu + 0.35, 5.55, 6.25, fz + 0.945, fz + 1.48, "HANS_White_Duct", bevel=0.02)
+                mb_furn.add_cyl_uv(tu, 5.90, fz + 1.48, fz + 1.78, 0.055, "HANS_Rubber_Black", segs=12)
+                mb_furn.add_box_uv(tu + 0.55, tu + 1.15, 5.65, 5.71, fz + 1.02, fz + 1.42, "HANS_Rubber_Black")
+                mb_furn.add_box_uv(tu + 0.58, tu + 1.12, 5.714, 5.722, fz + 1.05, fz + 1.39, "HANS_Monitor_Screen")
+                mb_furn.add_box_uv(tu - 1.30, tu - 0.65, 5.55, 6.25, fz + 0.945, fz + 1.56, "HANS_Monument_Black")  # laser controller rack
+                add_ergonomic_swivel_chair(mb_furn, tu + 0.82, 7.15, fz, face_dir="-v")
+            add_hvac_diffuser(mb_int, 7.6, 6.0, zc)
 
         # West Half Wet Labs & PI Faculty Offices on F2, F3, F4
         for bv in (14.4, 17.4):
@@ -2206,9 +2646,10 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
             add_troffer_light(mb_int, lights_spec, lu, 15.5, zc, energy=560.0, emit_light=(lu == -9.0))
         for lv in (-15.0, -7.0):
             add_troffer_light(mb_int, lights_spec, -18.0, lv, zc, energy=480.0, color=(1.0, 0.96, 0.90), emit_light=(lv == -15.0))
-        # NE Stairwell native ceiling light on each landing
-        if lvl_idx == 2:
-            lights_spec.append((17.7, 9.0, fz + 3.05, 1.2, 1.2, 380.0, (1.0, 0.97, 0.92)))
+        # Dedicated SW Elevator Lobby recessed troffer + native light (illuminates twin stainless doors, call buttons & restroom entry!)
+        add_troffer_light(mb_int, lights_spec, -9.5, -6.8, zc, energy=560.0, color=(1.0, 0.97, 0.93), emit_light=(lvl_idx == 2))
+        add_hvac_diffuser(mb_int, -9.5, -4.5, zc)
+        # (Stairwell native lights are already emitted cleanly per floor in the stairwell loop!)
 
 
 # ---------------------------------------------------------------------------

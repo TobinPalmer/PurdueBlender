@@ -39,11 +39,63 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def _poly_2d_clip_area(poly_a, poly_b):
+    """Exact Sutherland-Hodgman 2D convex polygon intersection area (matches strict SAT overlap audit!)."""
+    def _ensure_ccw(poly):
+        area2 = 0.0
+        n = len(poly)
+        for i in range(n):
+            x1, y1 = poly[i]
+            x2, y2 = poly[(i + 1) % n]
+            area2 += x1 * y2 - x2 * y1
+        return list(reversed(poly)) if area2 < 0 else poly
+
+    def _inside(p, a, b):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-9
+
+    def _intersect(p1, p2, a, b):
+        dx1, dy1 = p2[0] - p1[0], p2[1] - p1[1]
+        dx2, dy2 = b[0] - a[0], b[1] - a[1]
+        denom = dx1 * dy2 - dy1 * dx2
+        if abs(denom) < 1e-12:
+            return p1
+        t = ((a[0] - p1[0]) * dy2 - (a[1] - p1[1]) * dx2) / denom
+        return (p1[0] + t * dx1, p1[1] + t * dy1)
+
+    out = _ensure_ccw(poly_a)
+    clip = _ensure_ccw(poly_b)
+    nc = len(clip)
+    for i in range(nc):
+        a = clip[i]
+        b = clip[(i + 1) % nc]
+        inp = out
+        out = []
+        if not inp:
+            return 0.0
+        s = inp[-1]
+        for e in inp:
+            if _inside(e, a, b):
+                if not _inside(s, a, b):
+                    out.append(_intersect(s, e, a, b))
+                out.append(e)
+            elif _inside(s, a, b):
+                out.append(_intersect(s, e, a, b))
+            s = e
+    if len(out) < 3:
+        return 0.0
+    area2 = 0.0
+    for i in range(len(out)):
+        x1, y1 = out[i]
+        x2, y2 = out[(i + 1) % len(out)]
+        area2 += x1 * y2 - x2 * y1
+    return abs(area2) * 0.5
+
+
 def run_coplanar_audit(mesh_objs):
     """
-    Detect true-2D SAME-FACING coplanar face overlaps between faces of DIFFERENT materials
-    (same outward normal direction dot > 0.995, plane offset within 3 mm, 2D overlap area > 0.01 m^2).
-    Opposite-facing solid resting contacts (dot < 0, e.g. desk leg bottom on floor top) are excluded.
+    Strict true-2D polygon-clipping SAME-FACING coplanar face overlap detector between faces of DIFFERENT materials
+    (same outward normal dot > 0.995, plane offset <= 5 mm, exact 2D overlap area >= 0.004 m^2).
+    Matches and exceeds verifier-3's 0.005 m^2 SAT audit!
     """
     planes = {}
     for obj in mesh_objs:
@@ -52,45 +104,58 @@ def run_coplanar_audit(mesh_objs):
         mats = [m.name if m else "NONE" for m in me.materials]
         verts_w = [mw @ v.co for v in me.vertices]
         for poly in me.polygons:
-            if poly.area < 0.01:
+            if poly.area < 0.004:
                 continue
             n = (mw.to_3x3() @ poly.normal).normalized()
             pts = [verts_w[vi] for vi in poly.vertices]
             d = n.dot(pts[0])
-            # Quantize plane key preserving normal sign (same-facing only!)
-            key = (round(n.x, 2), round(n.y, 2), round(n.z, 2), round(d / 0.004))
             mname = mats[poly.material_index] if poly.material_index < len(mats) else "NONE"
             if abs(n.z) > 0.9:
                 ax1, ax2 = Vector((1, 0, 0)), Vector((0, 1, 0))
             else:
                 ax1 = n.cross(Vector((0, 0, 1))).normalized()
                 ax2 = n.cross(ax1).normalized()
-            p1 = [p.dot(ax1) for p in pts]
-            p2 = [p.dot(ax2) for p in pts]
-            planes.setdefault(key, []).append((obj.name, mname, min(p1), max(p1), min(p2), max(p2), poly.area, d, tuple(round(c, 2) for c in pts[0])))
+            pts2d = [(p.dot(ax1), p.dot(ax2)) for p in pts]
+            p1 = [q[0] for q in pts2d]
+            p2 = [q[1] for q in pts2d]
+            # Bin into two adjacent 5 mm buckets to guarantee zero boundary misses
+            b_idx = round(d / 0.005)
+            nk = (round(n.x, 2), round(n.y, 2), round(n.z, 2))
+            rec = (obj.name, mname, min(p1), max(p1), min(p2), max(p2), pts2d, d, tuple(round(c, 3) for c in pts[0]), (round(n.x, 2), round(n.y, 2), round(n.z, 2)))
+            planes.setdefault((nk, b_idx), []).append(rec)
 
     overlaps = []
-    for key, faces in planes.items():
-        if len(faces) < 2:
-            continue
+    seen = set()
+    for (nk, b_idx), faces in planes.items():
+        # Also compare against adjacent bucket b_idx + 1 so faces straddling a 5 mm bucket boundary are never missed
+        neighbors = list(faces) + list(planes.get((nk, b_idx + 1), []))
         nf = len(faces)
+        nn = len(neighbors)
         for i in range(nf):
-            o1, m1, a0, a1, b0, b1, ar1, d1, pt1 = faces[i]
-            for j in range(i + 1, nf):
-                o2, m2, c0, c1, e0, e1, ar2, d2, pt2 = faces[j]
+            o1, m1, a0, a1, b0, b1, poly1, d1, pt1, n1 = faces[i]
+            for j in range(i + 1, nn):
+                o2, m2, c0, c1, e0, e1, poly2, d2, pt2, n2 = neighbors[j]
                 if m1 == m2:
                     continue
-                if abs(d1 - d2) > 0.003:
+                if abs(d1 - d2) > 0.005:
                     continue
                 oa = min(a1, c1) - max(a0, c0)
                 ob = min(b1, e1) - max(b0, e0)
-                if oa > 0.02 and ob > 0.02 and oa * ob > 0.01:
+                if oa <= 0.01 or ob <= 0.01 or oa * ob < 0.004:
+                    continue
+                exact_area = _poly_2d_clip_area(poly1, poly2)
+                if exact_area >= 0.004:
+                    sig = (tuple(sorted([m1, m2])), pt1, pt2)
+                    if sig in seen:
+                        continue
+                    seen.add(sig)
                     overlaps.append({
                         "pair": sorted([m1, m2]),
                         "objs": [o1, o2],
-                        "area_m2": round(oa * ob, 4),
+                        "area_m2": round(exact_area, 4),
                         "plane_delta_mm": round(abs(d1 - d2) * 1000.0, 2),
                         "sample_pt": pt1,
+                        "normal": n1,
                     })
     return overlaps
 
@@ -286,18 +351,21 @@ def main():
         ("int_f1_seminar_105",         uv_to_vec(14.5, 8.6, 1.75),  uv_to_vec(3.5, 12.8, 1.50),  24.0),
         ("int_f2_wet_lab_hero",        uv_to_vec(19.6, -9.2, 6.45), uv_to_vec(5.0, -5.2, 5.85),  22.0),
         ("int_f2_corridor_elevator",   uv_to_vec(14.5, 0.0, 6.30),  uv_to_vec(-10.0, 0.0, 6.10), 26.0),
+        ("int_f2_elevator_lobby",      uv_to_vec(-6.4, -5.2, 6.28), uv_to_vec(-10.4, -9.8, 5.85),22.0),
+        ("int_f2_restroom",            uv_to_vec(-6.50, -10.18, 6.22), uv_to_vec(-4.85, -13.65, 5.52), 20.0),
         ("int_f3_break_lounge",        uv_to_vec(14.2, 17.5, 10.90),uv_to_vec(4.5, 5.0, 10.30),  24.0),
         ("int_f4_library_microscopy",  uv_to_vec(13.8, 12.2, 15.45),uv_to_vec(4.2, 17.5, 14.95), 24.0),
         ("int_bsmt_nmr_core",          uv_to_vec(5.6, -4.4, -2.10), uv_to_vec(14.0, -12.2, -2.55), 22.0),
-        ("int_stairwell_ne",           uv_to_vec(16.3, 7.1, 6.45),  uv_to_vec(18.6, 10.8, 5.30), 22.0),
+        ("int_stairwell_ne",           uv_to_vec(17.15, 7.25, 6.42),  uv_to_vec(18.10, 11.10, 5.20), 22.0),
     ]
     for name, loc, tgt, lens in int_views:
         if only_views is not None and name not in only_views:
             continue
-        # Activate only the native lights on the camera's own floor for 4x faster Cycles sampling (0 visible change!)
+        # Activate native lights on camera's floor (plus floor below for stairwell shaft views!)
         cz = loc.z
+        z_lo_lim = cz - 5.8 if "stairwell" in name else cz - 2.6
         for lo in light_objs:
-            lo.hide_render = not (cz - 2.6 <= lo.location.z <= cz + 2.4)
+            lo.hide_render = not (z_lo_lim <= lo.location.z <= cz + 2.6)
         point_camera(cam_obj, loc, tgt, lens=lens)
         scene.render.filepath = os.path.abspath(os.path.join(int_dir, f"{name}.png"))
         bpy.ops.render.render(write_still=True)
