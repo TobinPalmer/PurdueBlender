@@ -104,6 +104,10 @@ def build_roof():
         cyl(eq, 14.0, y, 0.75 * s, ZR + 0.9 * s, ZR + 1.15 * s, EQ, 16)
     # expansion-joint curb across the east roof (dark line at y 32.2 in the ortho)
     box(eq, 40.1, 32.0, ZR, 57.9, 32.4, ZR + 0.3, MEM)
+    # two minor vents seen in the 2023 ortho (research answer RA9 b, commit a659c95d): a small curb vent at
+    # (45.3, 8.1) and a tiny round vent at (21.0, 4.1) [Est: sizes]
+    box(eq, 44.95, 7.75, ZR, 45.65, 8.45, ZR + 0.35, FR)
+    cyl(eq, 21.0, 4.1, 0.15, ZR, ZR + 0.5, EQ, 12)
 
 
 def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
@@ -122,13 +126,15 @@ def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
         window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
 
 
-def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.8):
+def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.8, s_start=0.0, face_len=None):
     """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with vertical fins between a sill
     band and a plain cornice, over a dark brick base; no windows. Fin pitch 1.8 m [M/Est, 2026-12-07 ~23:26Z]:
     cam18 autocorrelation gives a 19 px period on the west face (~10.4-11.7 px/m there -> 1.6-1.8 m) and 10-11 px
-    on the ~70 px south face (6.5-7 bays of 12.6 m); research README counts 15 W / 6 S (~2.1 m). The earlier
-    1.07 m pitch drew about twice as many fins as the photo shows. East/north faces assumed to match the west
-    [Est]. ext_end closes the cornice at a convex corner."""
+    on the ~70 px south face (6.5-7 bays of 12.6 m). Research answer RA9 a (commit a659c95d) confirms ~1.80 m: west
+    face 18 bays / 19 fins incl. both corners (2 interior fins north of the 4S04 arm, 3-4 hidden behind it, 12 south
+    of it), south face 7 bays / 8 fins. The earlier 1.07 m pitch drew about twice as many fins as the photo shows.
+    s_start/face_len keep one fin rhythm along a face split into segments (the west face around the arm).
+    East/north faces assumed to match the west [Est]. ext_end closes the cornice at a convex corner."""
     F, L = seg_frame(x0, y0, x1, y1)
     e = 0.12 if ext_end else 0.0
     if z0 < zb:
@@ -144,10 +150,13 @@ def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, 
         if z0 < zb:
             fbox(acc, F, 0.0, L + e, 0.0, 0.12, zb, zb + 0.15, PRE)
             zf = zb + 0.15
-        nb = max(1, round(L / pitch))
-        m = L / nb
+        fl = face_len or L
+        nb = max(1, round(fl / pitch))
+        m = fl / nb
         for i in range(1, nb):
-            fbox(acc, F, m * i - 0.1, m * i + 0.1, 0.0, 0.12, zf, zc, PRE)
+            s = m * i - s_start
+            if 0.15 < s < L - 0.15:
+                fbox(acc, F, s - 0.1, s + 0.1, 0.0, 0.12, zf, zc, PRE)
 
 
 def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop):
@@ -168,18 +177,19 @@ def build_penthouse():
     ph_strip_wall(acc, sx0, sy0, sx1, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
-    ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP)
+    ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP, face_len=sy1 - sy0)
     ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
     ph_brick_wall(accb, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
     ph_brick_wall(accb, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
-    ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
-    ph_strip_wall(acc, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP)
+    ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True, s_start=sy1 - ay0, face_len=sy1 - sy0)
+    ph_strip_wall(acc, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP, s_start=sy1 - ay1, face_len=sy1 - sy0)
     box(accr, sx0 + 0.28, sy0 + 0.28, S_ROOF - 0.3, sx1 - 0.28, sy1 - 0.28, S_ROOF, MEM, under(MEM, DECK))
     box(accr, ax0 + 0.28, ay0 + 0.28, A_ROOF - 0.3, sx0 + 0.3, ay1 - 0.28, A_ROOF, MEM, under(MEM, DECK))
-    # r03: no boxes on the strip roof in the 2023 ortho; three dark ~0.9 m hatches/louvred vents on the arm and the
-    # strip roof edge [Est: ortho positions]
+    # r03: no boxes on the strip roof in the 2023 ortho; three dark ~0.9 m hatches/louvred vents at the research
+    # lead's ortho fit (RA9 b, commit a659c95d: (24.1, 36.6), (26.0, 35.5), (27.7, 36.1)); the third sits 0.4 m east
+    # of the fit (x 28.1, strip roof) so it clears the strip's west parapet at x 27.3-27.6 [Est: sizes]
     eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
-    for (x, y, z) in ((25.0, 37.8, A_ROOF), (26.6, 36.6, A_ROOF), (29.6, 37.0, S_ROOF)):
+    for (x, y, z) in ((24.1, 36.6, A_ROOF), (26.0, 35.5, A_ROOF), (28.1, 36.1, S_ROOF)):
         box(eq, x - 0.45, y - 0.45, z, x + 0.45, y + 0.45, z + 0.35, FR)
     # penthouse interior: floor finish, air handlers, ducts, lights
     ins = bucket("POTR_SP_Interior_Penthouse_Floor", "Est")

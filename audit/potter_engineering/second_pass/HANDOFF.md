@@ -3,7 +3,7 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
-## Current state (2026-12-07 ~23:05Z)
+## Current state (2026-12-07 ~23:47Z)
 - **r03 is queued** as one Blender session started from the first-pass base: `tools/plans/build_final.json rev=r03` =
   build -> reopen -> fresh_open_check (r03/fresh_open.json) -> coplanar_export (cache/diag/faces_r03.json) -> reopen ->
   13 official sp_render views (1100 px, 24 samples; cache/renders/r03/official) -> reopen -> render_details interiors,
@@ -17,7 +17,14 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   change_log.md r03) and again at ~23:27Z after one ext_b change (penthouse fin pitch 1.07 -> 1.8 m, checklist item
   25), both while the job still waited (queue position 27, then 25); all six module sha256 values and the main builder
   matched the live files after each rewrite (`tools/sha_check.py <wc> <snapshot>`), and the dry run passed again after the second
-  change (exit 0, problems 0; Penthouse_Precast 657 -> 447 faces = 35 fewer fins). pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
+  change (exit 0, problems 0; Penthouse_Precast 657 -> 447 faces = 35 fewer fins). Re-written twice more for the
+  research answers RA8/RA9 (commit a659c95d), still before a slot was free (queue position 22-24): ~23:41Z (ext_b: one
+  continuous 1.778 m fin rhythm on the west face, `ph_strip_wall` s_start/face_len; int_c + lib: room 141 Intex frame
+  pool 3.0 x 2.0 x 0.84 m beside a separate black-netted arena 3.5 x 5.0 x 2.5 m, new Pool_Liner/Pool_Frame materials,
+  Water recoloured) and ~23:44Z (ext_b: 3 hatches at the lead's ortho fit, 2 minor roof vents). After the last rewrite:
+  sha_check ALL MATCH (lib 1b3f4a7cf771, ext_a b36bd6a0358b, ext_b 7e5cf0b5fdb1, int_a 6128f96f6e7a, int_b
+  30db7cd90b80, int_c cbfe9226e21b, main e1f61dafc416); dry run exit 0, problems 0, 149 buckets, 132 objects, 180,330
+  verts, 45,858 faces, z min 0 (bucket list in the agent scratch `dryrun_r03d_buckets.txt`). pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
   render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
   step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies. (Exception
   used once: a change made while the job is still waiting for a slot is safe if the snapshot is re-written right after
@@ -35,11 +42,12 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   committed by the coordinator in 27d4dd29) built and passed the fresh-open check, but its render session stalled after
   8/13 official views (no log output after 19:49Z; stopped by the 22:10Z server restart). Superseded by r03, never
   reviewed. Its 8 official PNGs stay in cache/renders/r02/official for before/after pairs only.
-- RESEARCH REQUEST 8 to the lead (sent 22:49Z, open): plaza strip x 7.1-8.7 raised or sunken; tower egress door leaves
-  and width; SE canopy west support / SW pier; dock west-return panel count; photos or furniture plans of 102/1H01 and
-  K.S. Fu 234; whether and where the room 141 robot pool exists. RESEARCH REQUEST 9 (sent ~23:06Z, open): penthouse
-  fin pitch (cam18), roof equipment counts (ortho 2023), west precast fin line (CAD x 8.29). The next request number
-  is 10. Discrepancy checklist items 16, 19 and 21-26 record the r03 evidence conflicts.
+- RESEARCH REQUESTS 8 and 9 were answered by the lead at 23:32Z (RA8/RA9, commit a659c95d): plaza strip raised
+  (a), tower doors paired 1.48 m (b), SE canopy on the tower wall without west posts (c), dock west return no evidence
+  (d), no furniture photos for 102/1H01 or 234, room 141 pool + separate netted arena with sizes (e); fin pitch ~1.80 m
+  (RA9 a), all 26 roof units confirmed plus vents/hatches (RA9 b), west precast fins/cornice at x 8.29 and F1 piers at
+  8.50 (RA9 c, deferred to r04). The next request number is 10. Discrepancy checklist items 10, 16, 19 and 21-26 record
+  the r03 evidence conflicts and how RA8/RA9 settled them.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
   SHA, below_grade empty, z min 0, no fallback materials) and r03/fresh_open.json; confirm the new buckets
   (Tower_NE/SE_Door_Frames, Penthouse_Arm_Brick, Site_Tree_Trunks, F1_Wall_Base, F1_Room102_Carpet, F1_Room141_Carpet)

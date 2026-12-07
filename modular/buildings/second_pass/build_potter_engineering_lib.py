@@ -420,7 +420,9 @@ def make_materials():
     plain("POTR_SP_Interior_Whiteboard", (0.86, 0.86, 0.85), 0.15)
     plain("POTR_SP_Interior_Metal_Blue", (0.12, 0.20, 0.30), 0.45, 0.5)
     plain("POTR_SP_Interior_Cubicle_Fabric", (0.33, 0.33, 0.34), 0.95)
-    plain("POTR_SP_Interior_Water", (0.05, 0.16, 0.20), 0.05)
+    plain("POTR_SP_Interior_Water", (0.30, 0.50, 0.62), 0.05, 0, 0.35, 6)  # r03: clear water over the printed liner
+    plain("POTR_SP_Interior_Pool_Liner", (0.55, 0.70, 0.80), 0.5, 0, 0.45, 12)  # Intex liner print (sheet photo)
+    plain("POTR_SP_Interior_Pool_Frame", (0.74, 0.75, 0.76), 0.4)  # grey-white frame tubes, outer liner walls
     plain("POTR_SP_Interior_Net", (0.08, 0.08, 0.08), 0.8)
     plain("POTR_SP_Interior_Cabinet_RedOrange", (0.55, 0.13, 0.04), 0.5)
     plain("POTR_SP_Interior_Metal_DarkFrame", (0.06, 0.055, 0.05), 0.45, 0.6)

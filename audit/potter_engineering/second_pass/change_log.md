@@ -161,7 +161,8 @@ The r02 renders were not finalized or committed.
   named in a source, Est = estimate.
 - **Asset SHA-256:** __R03_SHA__
 - **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
-  ~23:15Z after the brick material change below and again at ~23:27Z after the penthouse fin pitch change, both while
+  ~23:15Z after the brick material change below, at ~23:27Z after the penthouse fin pitch change, at ~23:41Z after the
+  west-face fin rhythm and room 141 pool/arena changes and at ~23:44Z after the roof hatch/vent change, all while
   the job was still waiting for a slot; the module sha256 values are in its docstring and matched the live files after
   each rewrite), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
@@ -174,30 +175,31 @@ The r02 renders were not finalized or committed.
 | --- | --- | --- | --- |
 | West brick zone (x 8.7, y 19.15-42) | one F1 window at y ~40, 6 single windows on F1-F3, 3 small windows at y 29.1-30.9 | two triplets of narrow windows (0.5 m wide, ~1.05 m tall, heads at the precast heads) at y 23.63/24.55/25.48 and 28.55/29.46/30.37 on each of F1-F3; solid wall north of y 31 | M: registered 2016 plans pp. 53-55; E: cam18 2015 (both triplets on F2/F3, tops of F1); Est: heights from cam18 proportions |
 | East F1, room 102 | a small square window in every bay | bays k1-k3 are full-bay storefronts (z 0.75-2.5 above grade, mid mullion, sill); k0, k4, k13, k14 blank | E: DSCF1157 (RA7 c), plan p.53; Est: storefront heights |
-| D-tower openings | slots on the curves (NE 20/45 deg, SE 300/330 deg) | no slots on the curves; on each straight east wall one F2/F3 slot stack and the F1 egress door pair in a dark frame (NE y 52.0-53.46, SE y 0.46-2.0) | M: plan p.53 door openings; E: cam68 2020, DSCF1157; Est: leaf count and width (RR8 b) |
+| D-tower openings | slots on the curves (NE 20/45 deg, SE 300/330 deg) | no slots on the curves; on each straight east wall one F2/F3 slot stack and the F1 egress door pair in a dark frame (NE y 52.0-53.46, SE y 0.46-2.0) | M: plan p.53 door openings; E: cam68 2020, DSCF1157; E: paired leaves, 1.48 m opening, CAD p.175 (RA8 b, commit a659c95d) |
 | NE canopy | x 53.0-57.0 on two precast posts, west fascia, west guard rail | from the tower east wall (x 52.6, embedded 0.1 m) to one brick pier at the east end; 3 north fascia panels; no west fascia; landing reaches the tower door | E: cam68 2020 NE crop |
-| SE canopy | x 54.0-58.8 on two precast posts on the landing edge, west fascia | abuts the SE tower east wall (x 52.6-58.8); 3 south and 2 east fascia panels; no west fascia; one brick pier at the SE corner | E: DSCF1157 (RA7 f); west support unconfirmed (RR8 c) |
-| NW dock canopy | 8 north fascia panels (pitch 1.55) | 6 north panels (pitch 2.05); west return keeps 3 | E: study_2016_loading_dock (RA7 f); Est: west return (RR8 d) |
-| Penthouse walls | windowed walls (Est) | strip: cream precast band with vertical fins at a 1.8 m pitch (S/N 7 bays, E 18, W 2 + 4 + 11) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); M/Est: pitch from cam18 autocorrelation (19 px period on the west face at ~10.4-11.7 px/m, 10-11 px on the ~70 px south face); the research README counts 15 W / 6 S (~2.1 m, RR9 a); Est: east and north faces assumed to match |
-| Roof equipment | first-pass boxes, hatch and small vents | 20 lab exhaust fans on curbs with round stacks, one larger fan, 2 small fans at the north edge, 3 mushroom vents near the west edge, an expansion-joint curb at y 32.2, 3 small hatches on the penthouse | E: IndianaMap ortho 2023 (positions +/-0.7 m), cam18; Est: heights from shadow lengths |
-| West plaza | planter x 6.7-8.7, y 23.3-32.5; benches at y 27/36/40 | planter x 7.1-8.7, y 22.8-31.0 (kept raised; raised vs sunken is open, RR8 a); E-W brick curb with coping at y 26.45-26.75; three small trees in pits at (3.0, 21.3), (5.7, 22.7), (3.3, 24.9); bench moved to y 28.6 | E: civil plan p.67 "West Plaza 3-Tree Planter", ortho 2023, cam18 2015; Est: sizes, tree form |
+| SE canopy | x 54.0-58.8 on two precast posts on the landing edge, west fascia | abuts the SE tower east wall (x 52.6-58.8); 3 south and 2 east fascia panels; no west fascia; one brick pier at the SE corner | E: DSCF1157 (RA7 f); RA8 c (a659c95d): the canopy bears on the tower wall, no west posts or SW pier |
+| NW dock canopy | 8 north fascia panels (pitch 1.55) | 6 north panels (pitch 2.05); west return keeps 3 | E: study_2016_loading_dock (RA7 f); Est: west return (RA8 d: no evidence found) |
+| Penthouse walls | windowed walls (Est) | strip: cream precast band with vertical fins (S/N 7 bays of 1.8 m, 6 interior fins each; E and W 18 bays of 1.778 m, 17 interior fins each; on the west face one continuous rhythm across the three wall segments: 2 fins north of the arm, 4 above it, 11 south of it) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); M/Est: pitch from cam18 autocorrelation (19 px period on the west face at ~10.4-11.7 px/m, 10-11 px on the ~70 px south face); RA9 a (a659c95d): ~1.80-1.83 m, west 18 bays / 19 fins incl. corners, south 7 bays / 8 fins (supersedes the README's 15 W / 6 S); Est: east and north faces assumed to match |
+| Roof equipment | first-pass boxes, hatch and small vents | 20 lab exhaust fans on curbs with round stacks, one larger fan, 2 small fans at the north edge, 3 mushroom vents near the west edge, an expansion-joint curb at y 32.2, 3 small hatches at the research lead's ortho fit ((24.1, 36.6) and (26.0, 35.5) on the arm roof; the third at (28.1, 36.1) on the strip roof, 0.4 m east of the fit to clear the parapet), a small curb vent at (45.3, 8.1) and a tiny round vent at (21.0, 4.1) | E: IndianaMap ortho 2023 (positions +/-0.7 m), cam18; RA9 b (a659c95d): all 26 modelled units confirmed in the ortho, plus the vents and hatches; Est: heights from shadow lengths, vent and hatch sizes |
+| West plaza | planter x 6.7-8.7, y 23.3-32.5; benches at y 27/36/40 | planter x 7.1-8.7, y 22.8-31.0 (raised: RA8 a, a659c95d - basement B049 runs to the x 8.7 wall with no areaway); E-W brick curb with coping at y 26.45-26.75; three small trees in pits at (3.0, 21.3), (5.7, 22.7), (3.3, 24.9); bench moved to y 28.6 | E: civil plan p.67 "West Plaza 3-Tree Planter", ortho 2023, cam18 2015; Est: sizes, tree form |
 | Brick material (every brick face) | `POTR_SP_Brick_RedBrown`: deep red bricks, `Mortar Size` 0.012. Blender draws the mortar band on each side of a brick, so the joint was 24 mm (43 % mortar). r02 renders read mauve-grey: lit south face of the west block, mean sRGB (123,105,99), hue 13 deg, sat 0.19 | 9.6 mm joint (`Mortar Size` 0.0048 on the 203 x 67.7 mm modular grid, 19 % mortar); orange-red bricks (0.31,0.125,0.062)/(0.26,0.103,0.052); mortar (0.38,0.36,0.32). Expected lit-face hue ~20 deg, sat ~0.37 (Est: scaled from the r02 lighting ratio; to be checked in the r03 renders) | M: mean sRGB of crops of archives_166 (boxes 600,60,760,580 and 370,140,555,450: hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38) and r02 `south.png` (box 345,285,435,415); Est: standard 3/8 in joint |
 
 ### Interior changes
 
 | Space | r02 | r03 | Evidence |
 | --- | --- | --- | --- |
-| Lobby 1H01 / room 102 (COE Flex Space, Malott Commons) | slanted wall with a door between lobby and 102; one table with 2 chairs | no wall: 102 is open to the lobby; terrazzo west of the diagonal (51.5, 17.2)-(53.5, 6.0), carpet tile east of it; laptop counter along the east storefronts (x 57.1-57.65, y 6.5-15.5) with 8 stools; five 0.9 m teaming tables with 2 chairs each; lounge, donor wall and planters kept | M: plans pp. 128, 143; E: p.271 item 16 "laptop space; little tables"; Est: furniture layout (RR8 e) |
-| Room 141 (SMART lab) | 12 workstations at benches, library shelves, a tool bench | tan carpet tile; two long desks under the west window triplets (3 monitors and chairs each); 6 grey fabric cubicles (1.4 m panels); whiteboard on the south wall; 3D-printer table with 4 printers; 3 steel workbenches with pegboard uprights and bin rails on the east wall and an island workbench with stools; netted robot pool (x 21.6-25.6, y 35.0-38.2); meeting table kept | E: smartlab_potr141 sheet; Est: layout, sizes, pool position |
+| Lobby 1H01 / room 102 (COE Flex Space, Malott Commons) | slanted wall with a door between lobby and 102; one table with 2 chairs | no wall: 102 is open to the lobby; terrazzo west of the diagonal (51.5, 17.2)-(53.5, 6.0), carpet tile east of it; laptop counter along the east storefronts (x 57.1-57.65, y 6.5-15.5) with 8 stools; five 0.9 m teaming tables with 2 chairs each; lounge, donor wall and planters kept | M: plans pp. 128, 143; E: p.271 item 16 "laptop space; little tables"; Est: furniture layout (RA8 e: no photo of 102/1H01 found) |
+| Room 141 (SMART lab) | 12 workstations at benches, library shelves, a tool bench | tan carpet tile; two long desks under the west window triplets (3 monitors and chairs each); 6 grey fabric cubicles (1.4 m panels); whiteboard on the south wall; 3D-printer table with 4 printers; 3 steel workbenches with pegboard uprights and bin rails on the east wall and an island workbench with stools; an Intex frame pool 3.0 x 2.0 x 0.84 m (x 24.9-26.9, y 32.4-35.4; grey-white frame and legs, light-blue liner, water at 0.68 m) beside a separate black-netted arena 3.5 x 5.0 x 2.5 m with a netted roof against the east wall (x 27.3-30.8, y 31.4-36.4); meeting table kept | E: smartlab_potr141 sheet (pool frame and liner colours, black netting beside the pool); RA8 e (a659c95d): pool and arena sizes from the SMART Lab facilities page, both against windowless interior walls; Est: layout, positions (chosen to stay clear of the north doors at x 20.5/29.5 and the west windows in the room camera) |
 | D-tower stairwells | painted walls | exposed-aggregate walls (tower inner walls and the stair spine wall) | E: study2016 pp. 159, 188 (interior_layout.md) |
 | Doors | grey frames, dark leaves | flush medium-oak leaves in dark hollow-metal frames (F1-F3 doors, tower-mouth frames) | E: interior_layout.md |
 | F1 wall base | none | terrazzo base on the corridor faces (y 40.1, 42.6, x 47.8, 50.3), dark cove base in room 141 (south and west walls); strips stop at door frames | E: study2016 photos, smartlab sheet; Est: height 0.1 m |
 | Room 205 casework | grey | red-orange (bench helper in the room-205 spine) | E: study2016 room 205/337 photos (interior_layout.md) |
 
 New materials: Carpet_TanTile, CoveBase_Dark, Pegboard, Whiteboard, Metal_Blue, Cubicle_Fabric, Water, Net,
-Cabinet_RedOrange, Metal_DarkFrame, ExposedAggregate (`POTR_SP_Interior_*`) and `POTR_SP_Tree_Bark`; DoorWood lighter.
+Cabinet_RedOrange, Metal_DarkFrame, ExposedAggregate, Pool_Liner, Pool_Frame (`POTR_SP_Interior_*`) and
+`POTR_SP_Tree_Bark`; DoorWood lighter; Water is a blue-grey (0.30, 0.50, 0.62) with low roughness.
 Detail cameras: `int_malott_commons_F1` now looks from 1H01 across the diagonal into room 102;
-`int_room141_potr_lab_F1` looks from the NE corner of room 141 toward the cubicles, pool and west windows. Matched
+`int_room141_potr_lab_F1` looks from the NE corner of room 141 toward the cubicles, pool, netted arena and west windows. Matched
 views added: `study_ramp` (registered by the research lead), `ecn_cam18_west_2015`, `ecn_cam68_ne_2020` (pitch and FOV
 are estimates chosen to frame the saved crops).
 
@@ -212,11 +214,12 @@ __R03_QA__
 
 ### Remaining uncertainties
 
-- RR8 (sent 22:49Z): plaza strip raised vs sunken (a), tower egress door width (b), SE canopy west support (c), dock
-  west return (d), photos of room 102 / 1H01 and K. S. Fu 234 furnishings (e).
-- RR9 (sent after the r03 job was queued): penthouse fin pitch (first r03 snapshot ~1.07 m from an earlier cam18 pixel
-  reading; changed to 1.8 m at ~23:27Z from a cam18 autocorrelation while the job was still queued; the research
-  README counts 15 bays west / 6 south, ~2.1 m), roof equipment per-cluster counts against the 2023 ortho, and the west precast
-  fin line (CAD x 8.29; modelled 8.70). Discrepancy checklist items 19, 25, 26.
-- Penthouse east and north faces (no photo); roof equipment heights; room 141 layout and pool size.
+- RR8 and RR9 were answered by the research lead (RA8/RA9, commit a659c95d, 23:32Z) while the job was still queued;
+  the snapshot was re-written for RA8 e (room 141 pool and arena), RA9 a (one fin rhythm on the west face) and RA9 b
+  (hatches, vents). RA8 a-c confirmed the r03 plaza strip, tower doors and SE canopy.
+- Still open: dock west return (RA8 d: no evidence, 3 panels kept, Est); the west precast fins and cornice project
+  0.406 m to x 8.29 and the F1 brick piers to x 8.50 (RA9 c; modelled with fin faces at 8.70) - deferred to r04
+  because it moves the slab edges, room 1S05 and the plaza (checklist item 19); room 102/1H01 and K. S. Fu 234
+  furniture has no photo (RA8 e, Est).
+- Penthouse east and north faces (no photo); roof equipment heights; room 141 positions of the pool and arena.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.
