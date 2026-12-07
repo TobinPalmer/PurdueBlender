@@ -25,6 +25,11 @@ def opt(name, default):
 
 OUT = os.path.join(C, "dev", tag)
 os.makedirs(OUT, exist_ok=True)
+DEVOUT = opt("--out", None)   # build into this cache path instead of the committed asset (review running)
+if DEVOUT:
+    ASSET = DEVOUT
+    os.environ["ARB_OUT"] = DEVOUT
+    os.environ["ARB_SUMMARY"] = os.path.join(OUT, "build_summary.json")
 
 
 def run(cmd, tail=5):
@@ -46,7 +51,7 @@ if "--no-build" not in args:
         if ln.startswith("REV = "):
             rev = ln.split('"')[1]
             break
-    foc_json = os.path.join(SP, rev, "fresh_open_check.json")
+    foc_json = os.path.join(OUT, "fresh_open_check.json") if DEVOUT else os.path.join(SP, rev, "fresh_open_check.json")
     run(RB + [ASSET, "--python", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"), "--",
               "Asset_american_railway_building", "Building_american_railway_building", "AssetRoot", foc_json], tail=2)
     try:

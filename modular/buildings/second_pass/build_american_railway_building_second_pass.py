@@ -8,13 +8,15 @@
 import bpy, bmesh, math, json, hashlib, os, shutil, random
 from mathutils import Vector, Matrix
 
-REV = "r01"
+REV = "r02"
 WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
 CACHE = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\american_railway_building"
 BASE = os.path.join(CACHE, "assets", "r00_baseline_27999a009409.blend")
 BASE_SHA = "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a"
-OUT = os.path.join(WC, "modular", "buildings", "american_railway_building.blend")
-SUMMARY = os.path.join(WC, "audit", "american_railway_building", "second_pass", REV, "build_summary.json")
+# ARB_OUT / ARB_SUMMARY: dev builds into the cache (never set for a revision build), so the committed asset is
+# untouched while a review of it is running.
+OUT = os.environ.get("ARB_OUT") or os.path.join(WC, "modular", "buildings", "american_railway_building.blend")
+SUMMARY = os.environ.get("ARB_SUMMARY") or os.path.join(WC, "audit", "american_railway_building", "second_pass", REV, "build_summary.json")
 COLL = "Asset_american_railway_building"
 SCENE = "Building_american_railway_building"
 RNG = random.Random(1926)
@@ -113,9 +115,12 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         br = nt.nodes.new("ShaderNodeTexBrick")
         br.offset = 0.5
         br.offset_frequency = 2
-        _in(br, ["Color1"], (0.32, 0.095, 0.052, 1))   # S03 colour check (3 brick boxes, linear photo/render): saturated red units
-        _in(br, ["Color2"], (0.165, 0.05, 0.028, 1))   # dark purple-brown units (S03 close range); same mean albedo as r01d
-        _in(br, ["Mortar"], (0.45, 0.43, 0.40, 1))
+        # r02: the Color output carries a per-unit random value t (Color1 black, Color2 white); a ramp maps t to
+        # four unit classes seen in S03 close range (dark purple-brown ~20 %, dark red ~17 %, red ~40 %, light
+        # red-orange ~21 %), keeping the r01 mean albedo (0.2425, 0.0725, 0.04) calibrated on S03.
+        _in(br, ["Color1"], (0.0, 0.0, 0.0, 1))
+        _in(br, ["Color2"], (1.0, 1.0, 1.0, 1))
+        _in(br, ["Mortar"], (0.5, 0.5, 0.5, 1))
         _in(br, ["Scale"], 1.0)
         _in(br, ["Mortar Size"], 0.0055)   # per-edge band: ~11 mm joints (S03 close range)
         _in(br, ["Mortar Smooth"], 0.1)
@@ -123,8 +128,26 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         _in(br, ["Brick Width"], 0.2032)
         _in(br, ["Row Height"], 0.0715)
         nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
-        col_socket = br.outputs["Color"]
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        stops = [(0.0, (0.09, 0.030, 0.022)), (0.20, (0.12, 0.040, 0.028)), (0.21, (0.16, 0.052, 0.031)),
+                 (0.38, (0.19, 0.061, 0.035)), (0.39, (0.26, 0.078, 0.044)), (0.78, (0.31, 0.093, 0.051)),
+                 (0.79, (0.34, 0.108, 0.058)), (1.0, (0.38, 0.120, 0.065))]
+        els = ramp.color_ramp.elements
+        while len(els) < len(stops):
+            els.new(0.5)
+        for el, (pos, c) in zip(els, stops):
+            el.position = pos
+            el.color = (*c, 1.0)
+        nt.links.new(br.outputs["Color"], ramp.inputs["Fac"])
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        sock = lambda socks, nm: [s for s in socks if s.name == nm and s.type == "RGBA"][0]
+        sock(mx.inputs, "B").default_value = (0.45, 0.43, 0.40, 1)   # mortar (S03)
+        nt.links.new(br.outputs["Fac"], mx.inputs[0])
+        nt.links.new(ramp.outputs["Color"], sock(mx.inputs, "A"))
+        col_socket = sock(mx.outputs, "Result")
         bump = nt.nodes.new("ShaderNodeBump")
+        bump.invert = True   # r02: joints recessed (Fac = 1 in the mortar)
         _in(bump, ["Strength"], 0.35)
         _in(bump, ["Distance"], 0.004)
         nt.links.new(br.outputs["Fac"], bump.inputs["Height"])
@@ -778,8 +801,10 @@ except Exception as ex:
 os.makedirs(os.path.dirname(SUMMARY), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 digest = sha256(OUT)
-dst = os.path.join(CACHE, "assets", "%s_%s.blend" % (REV, digest[:12]))
-shutil.copy2(OUT, dst)
+dst = None
+if not os.environ.get("ARB_OUT"):
+    dst = os.path.join(CACHE, "assets", "%s_%s.blend" % (REV, digest[:12]))
+    shutil.copy2(OUT, dst)
 
 mins = Vector((1e9, 1e9, 1e9)); maxs = Vector((-1e9, -1e9, -1e9))
 for o in coll.all_objects:

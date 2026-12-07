@@ -1,0 +1,2261 @@
+{
+ "blender": "5.2.3 LTS",
+ "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\american_railway_building\\review_r01\\american_railway_building_review_copy.blend",
+ "file_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+ "scenes": [
+  "Building_american_railway_building"
+ ],
+ "libraries": [],
+ "images": [],
+ "fonts": [],
+ "linked_ids": 0,
+ "collection_found": true,
+ "scene_found": true,
+ "collection_in_scene": true,
+ "object_count": 308,
+ "types": {
+  "MESH": 307,
+  "EMPTY": 1
+ },
+ "asset_roots": [
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "identity": true,
+   "descendants": 307,
+   "parent": null
+  }
+ ],
+ "unparented_non_root": [],
+ "other_scene_objects": [
+  "RAIL Review Sun"
+ ],
+ "world_bounds": {
+  "min": [
+   -9.949,
+   -9.169,
+   0.0
+  ],
+  "max": [
+   11.447,
+   9.879,
+   9.66
+  ]
+ },
+ "objects_without_material": [],
+ "n_objects_without_material": 0,
+ "exterior_objects": [
+  {
+   "n": "RAILX_Shell_Brick",
+   "t": "MESH",
+   "v": 958,
+   "f": 510,
+   "mats": [
+    "RAIL2 | Brick running bond",
+    "RAIL2 | Plaster",
+    "RAIL2 | Roof membrane"
+   ],
+   "xb": [
+    -7.927,
+    7.927
+   ],
+   "yb": [
+    -4.141,
+    4.141
+   ],
+   "z": [
+    0.0,
+    9.54
+   ]
+  },
+  {
+   "n": "RAILX_Limestone_Trim",
+   "t": "MESH",
+   "v": 788,
+   "f": 596,
+   "mats": [
+    "RAIL2 | Limestone"
+   ],
+   "xb": [
+    -8.127,
+    8.127
+   ],
+   "yb": [
+    -4.341,
+    4.341
+   ],
+   "z": [
+    0.07,
+    9.66
+   ]
+  },
+  {
+   "n": "RAILX_Base_Strip",
+   "t": "MESH",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "RAIL2 | Concrete"
+   ],
+   "xb": [
+    -7.947,
+    7.947
+   ],
+   "yb": [
+    -4.161,
+    4.161
+   ],
+   "z": [
+    0.0,
+    0.2
+   ]
+  },
+  {
+   "n": "RAILX_SW_Stoop_Mat",
+   "t": "MESH",
+   "v": 16,
+   "f": 12,
+   "mats": [
+    "RAIL2 | Concrete",
+    "RAIL2 | Door mat"
+   ],
+   "xb": [
+    -9.427,
+    -7.927
+   ],
+   "yb": [
+    -0.78,
+    3.441
+   ],
+   "z": [
+    0.0,
+    0.09
+   ]
+  },
+  {
+   "n": "RAILX_Window_Door_Frames",
+   "t": "MESH",
+   "v": 2184,
+   "f": 2108,
+   "mats": [
+    "RAIL2 | Frame dark bronze",
+    "RAIL2 | Metal light grey",
+    "RAIL2 | Sign white"
+   ],
+   "xb": [
+    -7.887,
+    7.887
+   ],
+   "yb": [
+    -4.161,
+    4.101
+   ],
+   "z": [
+    0.0,
+    6.19
+   ]
+  },
+  {
+   "n": "RAILX_Glazing",
+   "t": "MESH",
+   "v": 1180,
+   "f": 724,
+   "mats": [
+    "RAIL2 | Glass film pale green",
+    "RAIL2 | Glass clear dark",
+    "RAIL2 | Glass frosted mint",
+    "RAIL2 | Glass clear"
+   ],
+   "xb": [
+    -7.849,
+    7.849
+   ],
+   "yb": [
+    -4.063,
+    4.063
+   ],
+   "z": [
+    0.15,
+    6.13
+   ]
+  },
+  {
+   "n": "RAILX_Soldier_Lintels",
+   "t": "MESH",
+   "v": 2856,
+   "f": 2142,
+   "mats": [
+    "RAIL2 | Mortar",
+    "RAIL2 | Brick unit A",
+    "RAIL2 | Brick unit C",
+    "RAIL2 | Brick unit B"
+   ],
+   "xb": [
+    -7.933,
+    7.933
+   ],
+   "yb": [
+    -4.147,
+    4.147
+   ],
+   "z": [
+    2.35,
+    5.62
+   ]
+  },
+  {
+   "n": "RAILX_Rowlock_Arch_Rings",
+   "t": "MESH",
+   "v": 4408,
+   "f": 2984,
+   "mats": [
+    "RAIL2 | Mortar",
+    "RAIL2 | Brick unit B",
+    "RAIL2 | Brick unit A",
+    "RAIL2 | Brick unit C"
+   ],
+   "xb": [
+    -7.933,
+    7.933
+   ],
+   "yb": [
+    -4.147,
+    4.147
+   ],
+   "z": [
+    5.43,
+    6.41
+   ]
+  },
+  {
+   "n": "RAILX_Tablet_Inscription",
+   "t": "MESH",
+   "v": 1349,
+   "f": 1307,
+   "mats": [
+    "RAIL2 | Limestone incised letter shadow"
+   ],
+   "xb": [
+    -7.949,
+    -7.949
+   ],
+   "yb": [
+    -2.6,
+    2.6
+   ],
+   "z": [
+    7.295,
+    7.525
+   ]
+  },
+  {
+   "n": "RAILX_Date_1926",
+   "t": "MESH",
+   "v": 347,
+   "f": 343,
+   "mats": [
+    "RAIL2 | Limestone incised letter shadow"
+   ],
+   "xb": [
+    -7.949,
+    -7.949
+   ],
+   "yb": [
+    -2.364,
+    -2.094
+   ],
+   "z": [
+    6.125,
+    6.265
+   ]
+  },
+  {
+   "n": "RAILX_Lights_CardReader",
+   "t": "MESH",
+   "v": 232,
+   "f": 142,
+   "mats": [
+    "RAIL2 | Frame dark bronze"
+   ],
+   "xb": [
+    -8.407,
+    1.373
+   ],
+   "yb": [
+    -4.621,
+    1.191
+   ],
+   "z": [
+    0.84,
+    2.09
+   ]
+  },
+  {
+   "n": "RAILX_SW_Arch_Curtain",
+   "t": "MESH",
+   "v": 20,
+   "f": 9,
+   "mats": [
+    "RAIL2 | Curtain sheer white"
+   ],
+   "xb": [
+    -7.782,
+    -7.732
+   ],
+   "yb": [
+    -0.73,
+    -0.3
+   ],
+   "z": [
+    3.56,
+    5.95
+   ]
+  },
+  {
+   "n": "RAILX_Roof_Membrane_Vents",
+   "t": "MESH",
+   "v": 136,
+   "f": 78,
+   "mats": [
+    "RAIL2 | Roof membrane",
+    "RAIL2 | Metal light grey"
+   ],
+   "xb": [
+    -7.532,
+    7.532
+   ],
+   "yb": [
+    -3.746,
+    3.746
+   ],
+   "z": [
+    9.05,
+    9.61
+   ]
+  },
+  {
+   "n": "RAILX_Upper_Ceiling",
+   "t": "MESH",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "RAIL2 | Plaster"
+   ],
+   "xb": [
+    -7.532,
+    7.532
+   ],
+   "yb": [
+    -3.746,
+    3.746
+   ],
+   "z": [
+    6.4,
+    6.45
+   ]
+  },
+  {
+   "n": "RAILX_Equipment_Yard_Estimate",
+   "t": "MESH",
+   "v": 984,
+   "f": 722,
+   "mats": [
+    "RAIL2 | Fence dark bronze",
+    "RAIL2 | Sign white",
+    "RAIL2 | Concrete",
+    "RAIL2 | Metal light grey",
+    "RAIL2 | Metal dark grille"
+   ],
+   "xb": [
+    7.932,
+    11.667
+   ],
+   "yb": [
+    -4.581,
+    4.091
+   ],
+   "z": [
+    0.0,
+    2.48
+   ]
+  },
+  {
+   "n": "RAILX_Pendant_Cords",
+   "t": "MESH",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "RAIL2 | Frame dark bronze"
+   ],
+   "xb": [
+    -1.019,
+    3.793
+   ],
+   "yb": [
+    -2.401,
+    2.611
+   ],
+   "z": [
+    3.025,
+    6.405
+   ]
+  }
+ ],
+ "interior_objects_compact": [
+  "RAIL_Interior_Ground_Floor|RAIL | sealed warm concrete|z0.04-0.24|xb-7.53..7.53|yb-3.75..3.75",
+  "RAIL_Interior_Second_Floor|RAIL | sealed warm concrete|z3.33-3.52|xb-7.53..7.53|yb-3.75..3.75",
+  "RAIL_Interior_Partition|RAIL | warm off-white plaster|z0.27-0.91|xb3.73..3.85|yb-2.85..3.25",
+  "RAIL_Interior_Partition.001|RAIL | warm off-white plaster|z0.27-0.91|xb-2.07..-1.95|yb-2.85..3.25",
+  "RAIL_Interior_Partition.002|RAIL | warm off-white plaster|z0.27-0.91|xb-2.21..3.79|yb2.25..2.37",
+  "RAIL_Interior_Partition.003|RAIL | warm off-white plaster|z0.27-0.91|xb-2.21..3.79|yb-1.96..-1.83",
+  "RAIL_Interior_Partition.004|RAIL | warm off-white plaster|z3.57-4.21|xb3.73..3.85|yb-2.85..3.25",
+  "RAIL_Interior_Partition.005|RAIL | warm off-white plaster|z3.57-4.21|xb-2.07..-1.95|yb-2.85..3.25",
+  "RAIL_Interior_Partition.006|RAIL | warm off-white plaster|z3.57-4.21|xb-2.21..3.79|yb2.25..2.37",
+  "RAIL_Interior_Partition.007|RAIL | warm off-white plaster|z3.57-4.21|xb-2.21..3.79|yb-1.96..-1.83",
+  "RAIL_Worktable|RAIL | white workstation laminate|z0.85-0.95|xb3.26..4.71|yb1.40..2.12",
+  "RAIL_TablePedestal|RAIL | charcoal furnishings|z0.20-0.88|xb3.94..4.04|yb1.51..2.00",
+  "RAIL_Monitor|RAIL | charcoal furnishings|z1.06-1.50|xb3.64..4.34|yb1.88..1.98",
+  "RAIL_MonitorScreen|RAIL | blue gray glazing|z1.14-1.47|xb3.69..4.29|yb1.98..1.99",
+  "RAIL_DeskChair_Seat|RAIL | light gray meeting chairs|z0.57-0.69|xb4.29..4.79|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent|RAIL | muted teal chair accent|z0.68-0.72|xb4.34..4.73|yb0.90..1.25",
+  "RAIL_DeskChair_Back|RAIL | light gray meeting chairs|z0.66-1.23|xb4.12..4.60|yb1.02..1.12",
+  "RAIL_DeskChair_Seat.001|RAIL | light gray meeting chairs|z0.57-0.69|xb3.19..3.69|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent.001|RAIL | muted teal chair accent|z0.68-0.72|xb3.24..3.63|yb0.90..1.25",
+  "RAIL_DeskChair_Back.001|RAIL | light gray meeting chairs|z0.66-1.23|xb3.02..3.50|yb1.02..1.12",
+  "RAIL_TaskLamp_Base|RAIL | dark bronze window frames|z0.97-1.03|xb4.32..4.49|yb1.83..2.00",
+  "RAIL_TaskLamp_Stem|RAIL | dark bronze window frames|z1.02-1.32|xb4.38..4.43|yb1.89..1.94",
+  "RAIL_Worktable.001|RAIL | white workstation laminate|z0.85-0.95|xb0.06..1.51|yb1.40..2.12",
+  "RAIL_TablePedestal.001|RAIL | charcoal furnishings|z0.20-0.88|xb0.74..0.84|yb1.51..2.00",
+  "RAIL_Monitor.001|RAIL | charcoal furnishings|z1.06-1.50|xb0.44..1.14|yb1.88..1.98",
+  "RAIL_MonitorScreen.001|RAIL | blue gray glazing|z1.14-1.47|xb0.49..1.09|yb1.98..1.99",
+  "RAIL_DeskChair_Seat.002|RAIL | light gray meeting chairs|z0.57-0.69|xb1.09..1.59|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent.002|RAIL | muted teal chair accent|z0.68-0.72|xb1.14..1.53|yb0.90..1.25",
+  "RAIL_DeskChair_Back.002|RAIL | light gray meeting chairs|z0.66-1.23|xb0.92..1.40|yb1.02..1.12",
+  "RAIL_DeskChair_Seat.003|RAIL | light gray meeting chairs|z0.57-0.69|xb-0.01..0.49|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent.003|RAIL | muted teal chair accent|z0.68-0.72|xb0.04..0.43|yb0.90..1.25",
+  "RAIL_DeskChair_Back.003|RAIL | light gray meeting chairs|z0.66-1.23|xb-0.18..0.30|yb1.02..1.12",
+  "RAIL_Worktable.002|RAIL | white workstation laminate|z0.85-0.95|xb-3.14..-1.69|yb1.40..2.12",
+  "RAIL_TablePedestal.002|RAIL | charcoal furnishings|z0.20-0.88|xb-2.46..-2.36|yb1.51..2.00",
+  "RAIL_Monitor.002|RAIL | charcoal furnishings|z1.06-1.50|xb-2.76..-2.06|yb1.88..1.98",
+  "RAIL_MonitorScreen.002|RAIL | blue gray glazing|z1.14-1.47|xb-2.71..-2.11|yb1.98..1.99",
+  "RAIL_DeskChair_Seat.004|RAIL | light gray meeting chairs|z0.57-0.69|xb-2.11..-1.61|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent.004|RAIL | muted teal chair accent|z0.68-0.72|xb-2.06..-1.67|yb0.90..1.25",
+  "RAIL_DeskChair_Back.004|RAIL | light gray meeting chairs|z0.66-1.23|xb-2.28..-1.80|yb1.02..1.12",
+  "RAIL_DeskChair_Seat.005|RAIL | light gray meeting chairs|z0.57-0.69|xb-3.21..-2.71|yb0.83..1.31",
+  "RAIL_DeskChair_TealAccent.005|RAIL | muted teal chair accent|z0.68-0.72|xb-3.16..-2.77|yb0.90..1.25",
+  "RAIL_DeskChair_Back.005|RAIL | light gray meeting chairs|z0.66-1.23|xb-3.38..-2.90|yb1.02..1.12",
+  "RAIL_TaskLamp_Base.001|RAIL | dark bronze window frames|z0.97-1.03|xb-2.08..-1.91|yb1.83..2.00",
+  "RAIL_TaskLamp_Stem.001|RAIL | dark bronze window frames|z1.02-1.32|xb-2.02..-1.97|yb1.89..1.94",
+  "RAIL_Worktable.003|RAIL | white workstation laminate|z0.85-0.95|xb3.26..4.71|yb-1.60..-0.89",
+  "RAIL_TablePedestal.003|RAIL | charcoal furnishings|z0.20-0.88|xb3.94..4.04|yb-1.49..-1.00",
+  "RAIL_Monitor.003|RAIL | charcoal furnishings|z1.06-1.50|xb3.64..4.34|yb-1.12..-1.02",
+  "RAIL_MonitorScreen.003|RAIL | blue gray glazing|z1.14-1.47|xb3.69..4.29|yb-1.02..-1.01",
+  "RAIL_DeskChair_Seat.006|RAIL | light gray meeting chairs|z0.57-0.69|xb4.29..4.79|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.006|RAIL | muted teal chair accent|z0.68-0.72|xb4.34..4.73|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.006|RAIL | light gray meeting chairs|z0.66-1.23|xb4.12..4.60|yb-1.98..-1.88",
+  "RAIL_DeskChair_Seat.007|RAIL | light gray meeting chairs|z0.57-0.69|xb3.19..3.69|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.007|RAIL | muted teal chair accent|z0.68-0.72|xb3.24..3.63|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.007|RAIL | light gray meeting chairs|z0.66-1.23|xb3.02..3.50|yb-1.98..-1.88",
+  "RAIL_Worktable.004|RAIL | white workstation laminate|z0.85-0.95|xb0.06..1.51|yb-1.60..-0.89",
+  "RAIL_TablePedestal.004|RAIL | charcoal furnishings|z0.20-0.88|xb0.74..0.84|yb-1.49..-1.00",
+  "RAIL_Monitor.004|RAIL | charcoal furnishings|z1.06-1.50|xb0.44..1.14|yb-1.12..-1.02",
+  "RAIL_MonitorScreen.004|RAIL | blue gray glazing|z1.14-1.47|xb0.49..1.09|yb-1.02..-1.01",
+  "RAIL_DeskChair_Seat.008|RAIL | light gray meeting chairs|z0.57-0.69|xb1.09..1.59|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.008|RAIL | muted teal chair accent|z0.68-0.72|xb1.14..1.53|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.008|RAIL | light gray meeting chairs|z0.66-1.23|xb0.92..1.40|yb-1.98..-1.88",
+  "RAIL_DeskChair_Seat.009|RAIL | light gray meeting chairs|z0.57-0.69|xb-0.01..0.49|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.009|RAIL | muted teal chair accent|z0.68-0.72|xb0.04..0.43|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.009|RAIL | light gray meeting chairs|z0.66-1.23|xb-0.18..0.30|yb-1.98..-1.88",
+  "RAIL_Worktable.005|RAIL | white workstation laminate|z0.85-0.95|xb-3.14..-1.69|yb-1.60..-0.89",
+  "RAIL_TablePedestal.005|RAIL | charcoal furnishings|z0.20-0.88|xb-2.46..-2.36|yb-1.49..-1.00",
+  "RAIL_Monitor.005|RAIL | charcoal furnishings|z1.06-1.50|xb-2.76..-2.06|yb-1.12..-1.02",
+  "RAIL_MonitorScreen.005|RAIL | blue gray glazing|z1.14-1.47|xb-2.71..-2.11|yb-1.02..-1.01",
+  "RAIL_DeskChair_Seat.010|RAIL | light gray meeting chairs|z0.57-0.69|xb-2.11..-1.61|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.010|RAIL | muted teal chair accent|z0.68-0.72|xb-2.06..-1.67|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.010|RAIL | light gray meeting chairs|z0.66-1.23|xb-2.28..-1.80|yb-1.98..-1.88",
+  "RAIL_DeskChair_Seat.011|RAIL | light gray meeting chairs|z0.57-0.69|xb-3.21..-2.71|yb-2.17..-1.69",
+  "RAIL_DeskChair_TealAccent.011|RAIL | muted teal chair accent|z0.68-0.72|xb-3.16..-2.77|yb-2.10..-1.75",
+  "RAIL_DeskChair_Back.011|RAIL | light gray meeting chairs|z0.66-1.23|xb-3.38..-2.90|yb-1.98..-1.88",
+  "RAIL_Worktable.006|RAIL | white workstation laminate|z4.15-4.25|xb5.36..6.81|yb2.40..3.12",
+  "RAIL_TablePedestal.006|RAIL | charcoal furnishings|z3.50-4.18|xb6.04..6.14|yb2.52..3.00",
+  "RAIL_Monitor.006|RAIL | charcoal furnishings|z4.37-4.79|xb5.74..6.44|yb2.88..2.98",
+  "RAIL_MonitorScreen.006|RAIL | blue gray glazing|z4.43-4.76|xb5.79..6.39|yb2.98..2.99",
+  "RAIL_DeskChair_Seat.012|RAIL | light gray meeting chairs|z3.87-3.99|xb6.39..6.89|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.012|RAIL | muted teal chair accent|z3.98-4.02|xb6.44..6.83|yb1.90..2.25",
+  "RAIL_DeskChair_Back.012|RAIL | light gray meeting chairs|z3.96-4.53|xb6.22..6.70|yb2.02..2.12",
+  "RAIL_DeskChair_Seat.013|RAIL | light gray meeting chairs|z3.87-3.99|xb5.29..5.79|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.013|RAIL | muted teal chair accent|z3.98-4.02|xb5.34..5.73|yb1.90..2.25",
+  "RAIL_DeskChair_Back.013|RAIL | light gray meeting chairs|z3.96-4.53|xb5.12..5.60|yb2.02..2.12",
+  "RAIL_TaskLamp_Base.002|RAIL | dark bronze window frames|z4.27-4.33|xb6.42..6.59|yb2.83..3.00",
+  "RAIL_TaskLamp_Stem.002|RAIL | dark bronze window frames|z4.32-4.62|xb6.49..6.53|yb2.89..2.94",
+  "RAIL_Worktable.007|RAIL | white workstation laminate|z4.15-4.25|xb2.76..4.21|yb2.40..3.12",
+  "RAIL_TablePedestal.007|RAIL | charcoal furnishings|z3.50-4.18|xb3.44..3.54|yb2.52..3.00",
+  "RAIL_Monitor.007|RAIL | charcoal furnishings|z4.37-4.79|xb3.14..3.84|yb2.88..2.98",
+  "RAIL_MonitorScreen.007|RAIL | blue gray glazing|z4.43-4.76|xb3.19..3.79|yb2.98..2.99",
+  "RAIL_DeskChair_Seat.014|RAIL | light gray meeting chairs|z3.87-3.99|xb3.79..4.29|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.014|RAIL | muted teal chair accent|z3.98-4.02|xb3.84..4.23|yb1.90..2.25",
+  "RAIL_DeskChair_Back.014|RAIL | light gray meeting chairs|z3.96-4.53|xb3.62..4.10|yb2.02..2.12",
+  "RAIL_DeskChair_Seat.015|RAIL | light gray meeting chairs|z3.87-3.99|xb2.69..3.19|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.015|RAIL | muted teal chair accent|z3.98-4.02|xb2.74..3.13|yb1.90..2.25",
+  "RAIL_DeskChair_Back.015|RAIL | light gray meeting chairs|z3.96-4.53|xb2.52..3.00|yb2.02..2.12",
+  "RAIL_Worktable.008|RAIL | white workstation laminate|z4.15-4.25|xb-2.64..-1.19|yb2.40..3.12",
+  "RAIL_TablePedestal.008|RAIL | charcoal furnishings|z3.50-4.18|xb-1.96..-1.86|yb2.52..3.00",
+  "RAIL_Monitor.008|RAIL | charcoal furnishings|z4.37-4.79|xb-2.26..-1.56|yb2.88..2.98",
+  "RAIL_MonitorScreen.008|RAIL | blue gray glazing|z4.43-4.76|xb-2.21..-1.61|yb2.98..2.99",
+  "RAIL_DeskChair_Seat.016|RAIL | light gray meeting chairs|z3.87-3.99|xb-1.61..-1.11|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.016|RAIL | muted teal chair accent|z3.98-4.02|xb-1.56..-1.17|yb1.90..2.25",
+  "RAIL_DeskChair_Back.016|RAIL | light gray meeting chairs|z3.96-4.53|xb-1.78..-1.30|yb2.02..2.12",
+  "RAIL_DeskChair_Seat.017|RAIL | light gray meeting chairs|z3.87-3.99|xb-2.71..-2.21|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.017|RAIL | muted teal chair accent|z3.98-4.02|xb-2.66..-2.27|yb1.90..2.25",
+  "RAIL_DeskChair_Back.017|RAIL | light gray meeting chairs|z3.96-4.53|xb-2.88..-2.40|yb2.02..2.12",
+  "RAIL_Worktable.009|RAIL | white workstation laminate|z4.15-4.25|xb-5.24..-3.79|yb2.40..3.12",
+  "RAIL_TablePedestal.009|RAIL | charcoal furnishings|z3.50-4.18|xb-4.56..-4.46|yb2.52..3.00",
+  "RAIL_Monitor.009|RAIL | charcoal furnishings|z4.37-4.79|xb-4.86..-4.16|yb2.88..2.98",
+  "RAIL_MonitorScreen.009|RAIL | blue gray glazing|z4.43-4.76|xb-4.81..-4.21|yb2.98..2.99",
+  "RAIL_DeskChair_Seat.018|RAIL | light gray meeting chairs|z3.87-3.99|xb-4.21..-3.71|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.018|RAIL | muted teal chair accent|z3.98-4.02|xb-4.16..-3.77|yb1.90..2.25",
+  "RAIL_DeskChair_Back.018|RAIL | light gray meeting chairs|z3.96-4.53|xb-4.38..-3.90|yb2.02..2.12",
+  "RAIL_DeskChair_Seat.019|RAIL | light gray meeting chairs|z3.87-3.99|xb-5.31..-4.81|yb1.83..2.31",
+  "RAIL_DeskChair_TealAccent.019|RAIL | muted teal chair accent|z3.98-4.02|xb-5.26..-4.87|yb1.90..2.25",
+  "RAIL_DeskChair_Back.019|RAIL | light gray meeting chairs|z3.96-4.53|xb-5.48..-5.00|yb2.02..2.12",
+  "RAIL_TaskLamp_Base.003|RAIL | dark bronze window frames|z4.27-4.33|xb-4.18..-4.01|yb2.83..3.00",
+  "RAIL_TaskLamp_Stem.003|RAIL | dark bronze window frames|z4.32-4.62|xb-4.12..-4.07|yb2.89..2.94",
+  "RAIL_Worktable.010|RAIL | white workstation laminate|z4.15-4.25|xb5.36..6.81|yb0.69..1.42",
+  "RAIL_TablePedestal.010|RAIL | charcoal furnishings|z3.50-4.18|xb6.04..6.14|yb0.81..1.29",
+  "RAIL_Monitor.010|RAIL | charcoal furnishings|z4.37-4.79|xb5.74..6.44|yb1.18..1.27",
+  "RAIL_MonitorScreen.010|RAIL | blue gray glazing|z4.43-4.76|xb5.79..6.39|yb1.28..1.29",
+  "RAIL_DeskChair_Seat.020|RAIL | light gray meeting chairs|z3.87-3.99|xb6.39..6.89|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.020|RAIL | muted teal chair accent|z3.98-4.02|xb6.44..6.83|yb0.20..0.56",
+  "RAIL_DeskChair_Back.020|RAIL | light gray meeting chairs|z3.96-4.53|xb6.22..6.70|yb0.33..0.42",
+  "RAIL_DeskChair_Seat.021|RAIL | light gray meeting chairs|z3.87-3.99|xb5.29..5.79|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.021|RAIL | muted teal chair accent|z3.98-4.02|xb5.34..5.73|yb0.20..0.56",
+  "RAIL_DeskChair_Back.021|RAIL | light gray meeting chairs|z3.96-4.53|xb5.12..5.60|yb0.33..0.42",
+  "RAIL_Worktable.011|RAIL | white workstation laminate|z4.15-4.25|xb2.76..4.21|yb0.69..1.42",
+  "RAIL_TablePedestal.011|RAIL | charcoal furnishings|z3.50-4.18|xb3.44..3.54|yb0.81..1.29",
+  "RAIL_Monitor.011|RAIL | charcoal furnishings|z4.37-4.79|xb3.14..3.84|yb1.18..1.27",
+  "RAIL_MonitorScreen.011|RAIL | blue gray glazing|z4.43-4.76|xb3.19..3.79|yb1.28..1.29",
+  "RAIL_DeskChair_Seat.022|RAIL | light gray meeting chairs|z3.87-3.99|xb3.79..4.29|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.022|RAIL | muted teal chair accent|z3.98-4.02|xb3.84..4.23|yb0.20..0.56",
+  "RAIL_DeskChair_Back.022|RAIL | light gray meeting chairs|z3.96-4.53|xb3.62..4.10|yb0.33..0.42",
+  "RAIL_DeskChair_Seat.023|RAIL | light gray meeting chairs|z3.87-3.99|xb2.69..3.19|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.023|RAIL | muted teal chair accent|z3.98-4.02|xb2.74..3.13|yb0.20..0.56",
+  "RAIL_DeskChair_Back.023|RAIL | light gray meeting chairs|z3.96-4.53|xb2.52..3.00|yb0.33..0.42",
+  "RAIL_Worktable.012|RAIL | white workstation laminate|z4.15-4.25|xb-2.64..-1.19|yb0.69..1.42",
+  "RAIL_TablePedestal.012|RAIL | charcoal furnishings|z3.50-4.18|xb-1.96..-1.86|yb0.81..1.29",
+  "RAIL_Monitor.012|RAIL | charcoal furnishings|z4.37-4.79|xb-2.26..-1.56|yb1.18..1.27",
+  "RAIL_MonitorScreen.012|RAIL | blue gray glazing|z4.43-4.76|xb-2.21..-1.61|yb1.28..1.29",
+  "RAIL_DeskChair_Seat.024|RAIL | light gray meeting chairs|z3.87-3.99|xb-1.61..-1.11|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.024|RAIL | muted teal chair accent|z3.98-4.02|xb-1.56..-1.17|yb0.20..0.56",
+  "RAIL_DeskChair_Back.024|RAIL | light gray meeting chairs|z3.96-4.53|xb-1.78..-1.30|yb0.33..0.42",
+  "RAIL_DeskChair_Seat.025|RAIL | light gray meeting chairs|z3.87-3.99|xb-2.71..-2.21|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.025|RAIL | muted teal chair accent|z3.98-4.02|xb-2.66..-2.27|yb0.20..0.56",
+  "RAIL_DeskChair_Back.025|RAIL | light gray meeting chairs|z3.96-4.53|xb-2.88..-2.40|yb0.33..0.42",
+  "RAIL_Worktable.013|RAIL | white workstation laminate|z4.15-4.25|xb-5.24..-3.79|yb0.69..1.42",
+  "RAIL_TablePedestal.013|RAIL | charcoal furnishings|z3.50-4.18|xb-4.56..-4.46|yb0.81..1.29",
+  "RAIL_Monitor.013|RAIL | charcoal furnishings|z4.37-4.79|xb-4.86..-4.16|yb1.18..1.27",
+  "RAIL_MonitorScreen.013|RAIL | blue gray glazing|z4.43-4.76|xb-4.81..-4.21|yb1.28..1.29",
+  "RAIL_DeskChair_Seat.026|RAIL | light gray meeting chairs|z3.87-3.99|xb-4.21..-3.71|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.026|RAIL | muted teal chair accent|z3.98-4.02|xb-4.16..-3.77|yb0.20..0.56",
+  "RAIL_DeskChair_Back.026|RAIL | light gray meeting chairs|z3.96-4.53|xb-4.38..-3.90|yb0.33..0.42",
+  "RAIL_DeskChair_Seat.027|RAIL | light gray meeting chairs|z3.87-3.99|xb-5.31..-4.81|yb0.14..0.61",
+  "RAIL_DeskChair_TealAccent.027|RAIL | muted teal chair accent|z3.98-4.02|xb-5.26..-4.87|yb0.20..0.56",
+  "RAIL_DeskChair_Back.027|RAIL | light gray meeting chairs|z3.96-4.53|xb-5.48..-5.00|yb0.33..0.42",
+  "RAIL_Worktable.014|RAIL | white workstation laminate|z4.15-4.25|xb5.36..6.81|yb-1.00..-0.28",
+  "RAIL_TablePedestal.014|RAIL | charcoal furnishings|z3.50-4.18|xb6.04..6.14|yb-0.89..-0.41",
+  "RAIL_Monitor.014|RAIL | charcoal furnishings|z4.37-4.79|xb5.74..6.44|yb-0.53..-0.42",
+  "RAIL_MonitorScreen.014|RAIL | blue gray glazing|z4.43-4.76|xb5.79..6.39|yb-0.42..-0.41",
+  "RAIL_DeskChair_Seat.028|RAIL | light gray meeting chairs|z3.87-3.99|xb6.39..6.89|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.028|RAIL | muted teal chair accent|z3.98-4.02|xb6.44..6.83|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.028|RAIL | light gray meeting chairs|z3.96-4.53|xb6.22..6.70|yb-1.38..-1.27",
+  "RAIL_DeskChair_Seat.029|RAIL | light gray meeting chairs|z3.87-3.99|xb5.29..5.79|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.029|RAIL | muted teal chair accent|z3.98-4.02|xb5.34..5.73|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.029|RAIL | light gray meeting chairs|z3.96-4.53|xb5.12..5.60|yb-1.38..-1.27",
+  "RAIL_Worktable.015|RAIL | white workstation laminate|z4.15-4.25|xb2.76..4.21|yb-1.00..-0.28",
+  "RAIL_TablePedestal.015|RAIL | charcoal furnishings|z3.50-4.18|xb3.44..3.54|yb-0.89..-0.41",
+  "RAIL_Monitor.015|RAIL | charcoal furnishings|z4.37-4.79|xb3.14..3.84|yb-0.53..-0.42",
+  "RAIL_MonitorScreen.015|RAIL | blue gray glazing|z4.43-4.76|xb3.19..3.79|yb-0.42..-0.41",
+  "RAIL_DeskChair_Seat.030|RAIL | light gray meeting chairs|z3.87-3.99|xb3.79..4.29|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.030|RAIL | muted teal chair accent|z3.98-4.02|xb3.84..4.23|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.030|RAIL | light gray meeting chairs|z3.96-4.53|xb3.62..4.10|yb-1.38..-1.27",
+  "RAIL_DeskChair_Seat.031|RAIL | light gray meeting chairs|z3.87-3.99|xb2.69..3.19|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.031|RAIL | muted teal chair accent|z3.98-4.02|xb2.74..3.13|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.031|RAIL | light gray meeting chairs|z3.96-4.53|xb2.52..3.00|yb-1.38..-1.27",
+  "RAIL_Worktable.016|RAIL | white workstation laminate|z4.15-4.25|xb-2.64..-1.19|yb-1.00..-0.28",
+  "RAIL_TablePedestal.016|RAIL | charcoal furnishings|z3.50-4.18|xb-1.96..-1.86|yb-0.89..-0.41",
+  "RAIL_Monitor.016|RAIL | charcoal furnishings|z4.37-4.79|xb-2.26..-1.56|yb-0.53..-0.42",
+  "RAIL_MonitorScreen.016|RAIL | blue gray glazing|z4.43-4.76|xb-2.21..-1.61|yb-0.42..-0.41",
+  "RAIL_DeskChair_Seat.032|RAIL | light gray meeting chairs|z3.87-3.99|xb-1.61..-1.11|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.032|RAIL | muted teal chair accent|z3.98-4.02|xb-1.56..-1.17|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.032|RAIL | light gray meeting chairs|z3.96-4.53|xb-1.78..-1.30|yb-1.38..-1.27",
+  "RAIL_DeskChair_Seat.033|RAIL | light gray meeting chairs|z3.87-3.99|xb-2.71..-2.21|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.033|RAIL | muted teal chair accent|z3.98-4.02|xb-2.66..-2.27|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.033|RAIL | light gray meeting chairs|z3.96-4.53|xb-2.88..-2.40|yb-1.38..-1.27",
+  "RAIL_Worktable.017|RAIL | white workstation laminate|z4.15-4.25|xb-5.24..-3.79|yb-1.00..-0.28",
+  "RAIL_TablePedestal.017|RAIL | charcoal furnishings|z3.50-4.18|xb-4.56..-4.46|yb-0.89..-0.41",
+  "RAIL_Monitor.017|RAIL | charcoal furnishings|z4.37-4.79|xb-4.86..-4.16|yb-0.53..-0.42",
+  "RAIL_MonitorScreen.017|RAIL | blue gray glazing|z4.43-4.76|xb-4.81..-4.21|yb-0.42..-0.41",
+  "RAIL_DeskChair_Seat.034|RAIL | light gray meeting chairs|z3.87-3.99|xb-4.21..-3.71|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.034|RAIL | muted teal chair accent|z3.98-4.02|xb-4.16..-3.77|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.034|RAIL | light gray meeting chairs|z3.96-4.53|xb-4.38..-3.90|yb-1.38..-1.27",
+  "RAIL_DeskChair_Seat.035|RAIL | light gray meeting chairs|z3.87-3.99|xb-5.31..-4.81|yb-1.56..-1.08",
+  "RAIL_DeskChair_TealAccent.035|RAIL | muted teal chair accent|z3.98-4.02|xb-5.26..-4.87|yb-1.50..-1.15",
+  "RAIL_DeskChair_Back.035|RAIL | light gray meeting chairs|z3.96-4.53|xb-5.48..-5.00|yb-1.38..-1.27",
+  "RAIL_Worktable.018|RAIL | white workstation laminate|z4.15-4.25|xb5.36..6.81|yb-2.71..-1.99",
+  "RAIL_TablePedestal.018|RAIL | charcoal furnishings|z3.50-4.18|xb6.04..6.14|yb-2.58..-2.10",
+  "RAIL_Monitor.018|RAIL | charcoal furnishings|z4.37-4.79|xb5.74..6.44|yb-2.23..-2.12",
+  "RAIL_MonitorScreen.018|RAIL | blue gray glazing|z4.43-4.76|xb5.79..6.39|yb-2.12..-2.11",
+  "RAIL_DeskChair_Seat.036|RAIL | light gray meeting chairs|z3.87-3.99|xb6.39..6.89|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.036|RAIL | muted teal chair accent|z3.98-4.02|xb6.44..6.83|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.036|RAIL | light gray meeting chairs|z3.96-4.53|xb6.22..6.70|yb-3.08..-2.98",
+  "RAIL_DeskChair_Seat.037|RAIL | light gray meeting chairs|z3.87-3.99|xb5.29..5.79|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.037|RAIL | muted teal chair accent|z3.98-4.02|xb5.34..5.73|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.037|RAIL | light gray meeting chairs|z3.96-4.53|xb5.12..5.60|yb-3.08..-2.98",
+  "RAIL_Worktable.019|RAIL | white workstation laminate|z4.15-4.25|xb2.76..4.21|yb-2.71..-1.99",
+  "RAIL_TablePedestal.019|RAIL | charcoal furnishings|z3.50-4.18|xb3.44..3.54|yb-2.58..-2.10",
+  "RAIL_Monitor.019|RAIL | charcoal furnishings|z4.37-4.79|xb3.14..3.84|yb-2.23..-2.12",
+  "RAIL_MonitorScreen.019|RAIL | blue gray glazing|z4.43-4.76|xb3.19..3.79|yb-2.12..-2.11",
+  "RAIL_DeskChair_Seat.038|RAIL | light gray meeting chairs|z3.87-3.99|xb3.79..4.29|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.038|RAIL | muted teal chair accent|z3.98-4.02|xb3.84..4.23|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.038|RAIL | light gray meeting chairs|z3.96-4.53|xb3.62..4.10|yb-3.08..-2.98",
+  "RAIL_DeskChair_Seat.039|RAIL | light gray meeting chairs|z3.87-3.99|xb2.69..3.19|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.039|RAIL | muted teal chair accent|z3.98-4.02|xb2.74..3.13|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.039|RAIL | light gray meeting chairs|z3.96-4.53|xb2.52..3.00|yb-3.08..-2.98",
+  "RAIL_Worktable.020|RAIL | white workstation laminate|z4.15-4.25|xb-2.64..-1.19|yb-2.71..-1.99",
+  "RAIL_TablePedestal.020|RAIL | charcoal furnishings|z3.50-4.18|xb-1.96..-1.86|yb-2.58..-2.10",
+  "RAIL_Monitor.020|RAIL | charcoal furnishings|z4.37-4.79|xb-2.26..-1.56|yb-2.23..-2.12",
+  "RAIL_MonitorScreen.020|RAIL | blue gray glazing|z4.43-4.76|xb-2.21..-1.61|yb-2.12..-2.11",
+  "RAIL_DeskChair_Seat.040|RAIL | light gray meeting chairs|z3.87-3.99|xb-1.61..-1.11|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.040|RAIL | muted teal chair accent|z3.98-4.02|xb-1.56..-1.17|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.040|RAIL | light gray meeting chairs|z3.96-4.53|xb-1.78..-1.30|yb-3.08..-2.98",
+  "RAIL_DeskChair_Seat.041|RAIL | light gray meeting chairs|z3.87-3.99|xb-2.71..-2.21|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.041|RAIL | muted teal chair accent|z3.98-4.02|xb-2.66..-2.27|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.041|RAIL | light gray meeting chairs|z3.96-4.53|xb-2.88..-2.40|yb-3.08..-2.98",
+  "RAIL_Worktable.021|RAIL | white workstation laminate|z4.15-4.25|xb-5.24..-3.79|yb-2.71..-1.99",
+  "RAIL_TablePedestal.021|RAIL | charcoal furnishings|z3.50-4.18|xb-4.56..-4.46|yb-2.58..-2.10",
+  "RAIL_Monitor.021|RAIL | charcoal furnishings|z4.37-4.79|xb-4.86..-4.16|yb-2.23..-2.12",
+  "RAIL_MonitorScreen.021|RAIL | blue gray glazing|z4.43-4.76|xb-4.81..-4.21|yb-2.12..-2.11",
+  "RAIL_DeskChair_Seat.042|RAIL | light gray meeting chairs|z3.87-3.99|xb-4.21..-3.71|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.042|RAIL | muted teal chair accent|z3.98-4.02|xb-4.16..-3.77|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.042|RAIL | light gray meeting chairs|z3.96-4.53|xb-4.38..-3.90|yb-3.08..-2.98",
+  "RAIL_DeskChair_Seat.043|RAIL | light gray meeting chairs|z3.87-3.99|xb-5.31..-4.81|yb-3.27..-2.79",
+  "RAIL_DeskChair_TealAccent.043|RAIL | muted teal chair accent|z3.98-4.02|xb-5.26..-4.87|yb-3.21..-2.85",
+  "RAIL_DeskChair_Back.043|RAIL | light gray meeting chairs|z3.96-4.53|xb-5.48..-5.00|yb-3.08..-2.98",
+  "RAIL_Cafe_Counter|RAIL | oak work surfaces|z0.92-1.08|xb3.79..5.79|yb-2.56..-1.83",
+  "RAIL_Lounge_Ottoman|RAIL | planting|z0.46-0.84|xb5.94..7.24|yb-1.87..-1.22",
+  "RAIL_Lounge_Ottoman.001|RAIL | planting|z0.46-0.84|xb4.64..5.94|yb-1.87..-1.22",
+  "RAIL_Teaming_Table_RoundTop|RAIL | oak work surfaces|z0.94-1.06|xb-5.44..-3.88|yb1.08..2.63",
+  "RAIL_Teaming_Table_Pedestal|RAIL | charcoal furnishings|z0.24-0.96|xb-4.74..-4.59|yb1.78..1.93",
+  "RAIL_Teaming_Chair_Seat|RAIL | light gray meeting chairs|z0.62-0.74|xb-6.08..-5.60|yb1.61..2.10",
+  "RAIL_Teaming_Chair_Back|RAIL | light gray meeting chairs|z0.70-1.22|xb-6.15..-6.05|yb1.61..2.10",
+  "RAIL_Teaming_Chair_TealAccent|RAIL | muted teal chair accent|z0.73-0.77|xb-6.03..-5.65|yb1.67..2.04",
+  "RAIL_Teaming_Chair_Seat.001|RAIL | light gray meeting chairs|z0.62-0.74|xb-4.90..-4.42|yb0.43..0.92",
+  "RAIL_Teaming_Chair_Back.001|RAIL | light gray meeting chairs|z0.70-1.22|xb-4.90..-4.42|yb0.36..0.47",
+  "RAIL_Teaming_Chair_TealAccent.001|RAIL | muted teal chair accent|z0.73-0.77|xb-4.85..-4.47|yb0.48..0.86",
+  "RAIL_Teaming_Chair_Seat.002|RAIL | light gray meeting chairs|z0.62-0.74|xb-3.72..-3.24|yb1.61..2.10",
+  "RAIL_Teaming_Chair_Back.002|RAIL | light gray meeting chairs|z0.70-1.22|xb-3.27..-3.17|yb1.61..2.10",
+  "RAIL_Teaming_Chair_TealAccent.002|RAIL | muted teal chair accent|z0.73-0.77|xb-3.67..-3.29|yb1.67..2.04",
+  "RAIL_Teaming_Chair_Seat.003|RAIL | light gray meeting chairs|z0.62-0.74|xb-4.90..-4.42|yb2.79..3.27",
+  "RAIL_Teaming_Chair_Back.003|RAIL | light gray meeting chairs|z0.70-1.22|xb-4.90..-4.42|yb3.25..3.35",
+  "RAIL_Teaming_Chair_TealAccent.003|RAIL | muted teal chair accent|z0.73-0.77|xb-4.85..-4.47|yb2.85..3.23",
+  "RAIL_GlassPartition_Panel|RAIL | clear interior glass|z0.26-2.58|xb1.27..2.61|yb-2.92..-2.87",
+  "RAIL_GlassPartition_Panel.001|RAIL | clear interior glass|z0.26-2.58|xb-1.03..0.31|yb-2.92..-2.87",
+  "RAIL_GlassPartition_Frame|RAIL | dark bronze window frames|z0.23-2.61|xb2.62..2.67|yb-2.94..-2.85",
+  "RAIL_GlassPartition_Frame.001|RAIL | dark bronze window frames|z0.23-2.61|xb1.21..1.26|yb-2.94..-2.85",
+  "RAIL_GlassPartition_Frame.002|RAIL | dark bronze window frames|z0.23-2.61|xb0.31..0.36|yb-2.94..-2.85",
+  "RAIL_GlassPartition_Frame.003|RAIL | dark bronze window frames|z0.23-2.61|xb-1.10..-1.05|yb-2.94..-2.85",
+  "RAIL_GlassPartition_Head|RAIL | dark bronze window frames|z2.57-2.63|xb-1.14..2.71|yb-2.94..-2.85",
+  "RAIL_FocusBooth_Back|RAIL | warm off-white plaster|z0.24-2.32|xb5.29..7.09|yb1.96..2.06",
+  "RAIL_FocusBooth_Side|RAIL | warm off-white plaster|z0.24-2.32|xb7.04..7.14|yb2.00..3.60",
+  "RAIL_FocusBooth_Side.001|RAIL | warm off-white plaster|z0.24-2.32|xb5.24..5.34|yb2.00..3.60",
+  "RAIL_FocusBooth_Table|RAIL | oak work surfaces|z0.86-0.95|xb5.81..6.56|yb2.81..3.29",
+  "RAIL_FocusBooth_Seat|RAIL | charcoal furnishings|z0.66-0.78|xb5.96..6.42|yb3.27..3.73",
+  "RAIL_Interior_Stair_Tread|RAIL | sealed warm concrete|z0.22-0.34|xb6.77..7.21|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.001|RAIL | sealed warm concrete|z0.47-0.58|xb6.47..6.91|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.002|RAIL | sealed warm concrete|z0.71-0.83|xb6.17..6.61|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.003|RAIL | sealed warm concrete|z0.95-1.07|xb5.87..6.31|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.004|RAIL | sealed warm concrete|z1.20-1.32|xb5.57..6.01|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.005|RAIL | sealed warm concrete|z1.45-1.56|xb5.27..5.71|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.006|RAIL | sealed warm concrete|z1.69-1.81|xb4.97..5.41|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.007|RAIL | sealed warm concrete|z1.94-2.06|xb4.67..5.11|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.008|RAIL | sealed warm concrete|z2.18-2.30|xb4.37..4.81|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.009|RAIL | sealed warm concrete|z2.42-2.54|xb4.07..4.51|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.010|RAIL | sealed warm concrete|z2.67-2.79|xb3.77..4.21|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.011|RAIL | sealed warm concrete|z2.92-3.04|xb3.47..3.91|yb1.23..2.78",
+  "RAIL_Interior_Stair_Tread.012|RAIL | sealed warm concrete|z3.16-3.28|xb3.17..3.61|yb1.23..2.78",
+  "RAIL_Interior_Stair_Landing|RAIL | sealed warm concrete|z3.22-3.38|xb2.21..3.46|yb1.23..2.78",
+  "RAIL_Interior_Stair_Rail|RAIL | dark bronze window frames|z0.48-3.57|xb3.27..7.05|yb2.70..2.77",
+  "RAIL_Interior_Stair_Rail.001|RAIL | dark bronze window frames|z0.48-3.57|xb3.27..7.05|yb1.24..1.31",
+  "RAIL_Interior_Pendant|RAIL | warm LED diffuser|z2.97-3.03|xb3.51..4.07|yb2.33..2.88",
+  "RAIL_Interior_Pendant.001|RAIL | warm LED diffuser|z2.97-3.03|xb3.51..4.07|yb-2.67..-2.12",
+  "RAIL_Interior_Pendant.002|RAIL | warm LED diffuser|z2.97-3.03|xb-1.29..-0.73|yb2.33..2.88",
+  "RAIL_Interior_Pendant.003|RAIL | warm LED diffuser|z2.97-3.03|xb-1.29..-0.73|yb-2.67..-2.12",
+  "RAIL_Interior_Pendant.004|RAIL | warm LED diffuser|z6.22-6.28|xb3.51..4.07|yb2.33..2.88",
+  "RAIL_Interior_Pendant.005|RAIL | warm LED diffuser|z6.22-6.28|xb3.51..4.07|yb-2.67..-2.12",
+  "RAIL_Interior_Pendant.006|RAIL | warm LED diffuser|z6.22-6.28|xb-1.29..-0.73|yb2.33..2.88",
+  "RAIL_Interior_Pendant.007|RAIL | warm LED diffuser|z6.22-6.28|xb-1.29..-0.73|yb-2.67..-2.12"
+ ],
+ "glazing_components": [
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 1.91,
+   "w": 0.78,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 4.14,
+   "w": 0.78,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 1.91,
+   "w": 0.75,
+   "z0": 3.54,
+   "z1": 4.12,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 1.91,
+   "w": 0.75,
+   "z0": 4.18,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 4.141,
+   "w": 1.38,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 4.141,
+   "w": 1.38,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 4.141,
+   "w": 1.38,
+   "z0": 5.4,
+   "z1": 6.12,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 6.37,
+   "w": 0.75,
+   "z0": 3.54,
+   "z1": 4.12,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NE",
+   "uc": 6.37,
+   "w": 0.75,
+   "z0": 4.18,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "NW",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 7.51,
+   "w": 0.73,
+   "z0": 0.15,
+   "z1": 2.23,
+   "depth": 0.15
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 8.35,
+   "w": 0.73,
+   "z0": 0.15,
+   "z1": 2.23,
+   "depth": 0.15
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 2.05,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 4.17,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 6.85,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 9.01,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 11.68,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SE",
+   "uc": 13.81,
+   "w": 1.05,
+   "z0": 5.4,
+   "z1": 6.0,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 1.91,
+   "w": 0.75,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 4.141,
+   "w": 0.654,
+   "z0": 0.3,
+   "z1": 2.2,
+   "depth": 0.15
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 6.37,
+   "w": 0.75,
+   "z0": 1.45,
+   "z1": 2.29,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 1.91,
+   "w": 0.75,
+   "z0": 3.54,
+   "z1": 4.12,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 1.91,
+   "w": 0.75,
+   "z0": 4.18,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 4.141,
+   "w": 1.4,
+   "z0": 3.54,
+   "z1": 4.09,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 4.141,
+   "w": 1.4,
+   "z0": 4.15,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 4.141,
+   "w": 1.4,
+   "z0": 5.4,
+   "z1": 6.13,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 6.37,
+   "w": 0.75,
+   "z0": 3.54,
+   "z1": 4.12,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAILX_Glazing",
+   "face": "SW",
+   "uc": 6.37,
+   "w": 0.75,
+   "z0": 4.18,
+   "z1": 5.34,
+   "depth": 0.08
+  },
+  {
+   "obj": "RAIL_MonitorScreen.002",
+   "face": "interior",
+   "uc": -2.413,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 2.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.005",
+   "face": "interior",
+   "uc": -2.413,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 3.126
+  },
+  {
+   "obj": "RAIL_GlassPartition_Panel.001",
+   "face": "interior",
+   "uc": -0.363,
+   "w": 1.34,
+   "z0": 0.26,
+   "z1": 2.58,
+   "depth": 1.246
+  },
+  {
+   "obj": "RAIL_MonitorScreen.001",
+   "face": "interior",
+   "uc": 0.787,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 2.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.004",
+   "face": "interior",
+   "uc": 0.787,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 3.126
+  },
+  {
+   "obj": "RAIL_GlassPartition_Panel",
+   "face": "interior",
+   "uc": 1.937,
+   "w": 1.34,
+   "z0": 0.26,
+   "z1": 2.58,
+   "depth": 1.246
+  },
+  {
+   "obj": "RAIL_MonitorScreen",
+   "face": "interior",
+   "uc": 3.987,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 2.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.003",
+   "face": "interior",
+   "uc": 3.987,
+   "w": 0.6,
+   "z0": 1.135,
+   "z1": 1.465,
+   "depth": 3.126
+  },
+  {
+   "obj": "RAIL_MonitorScreen.009",
+   "face": "interior",
+   "uc": -4.513,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.013",
+   "face": "interior",
+   "uc": -4.513,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.856
+  },
+  {
+   "obj": "RAIL_MonitorScreen.017",
+   "face": "interior",
+   "uc": -4.513,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 3.414
+  },
+  {
+   "obj": "RAIL_MonitorScreen.021",
+   "face": "interior",
+   "uc": -4.513,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.026
+  },
+  {
+   "obj": "RAIL_MonitorScreen.008",
+   "face": "interior",
+   "uc": -1.913,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.012",
+   "face": "interior",
+   "uc": -1.913,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.856
+  },
+  {
+   "obj": "RAIL_MonitorScreen.016",
+   "face": "interior",
+   "uc": -1.913,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 3.726
+  },
+  {
+   "obj": "RAIL_MonitorScreen.020",
+   "face": "interior",
+   "uc": -1.913,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.026
+  },
+  {
+   "obj": "RAIL_MonitorScreen.007",
+   "face": "interior",
+   "uc": 3.487,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.011",
+   "face": "interior",
+   "uc": 3.487,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.856
+  },
+  {
+   "obj": "RAIL_MonitorScreen.015",
+   "face": "interior",
+   "uc": 3.487,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 3.726
+  },
+  {
+   "obj": "RAIL_MonitorScreen.019",
+   "face": "interior",
+   "uc": 3.487,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 2.026
+  },
+  {
+   "obj": "RAIL_MonitorScreen.006",
+   "face": "interior",
+   "uc": 6.087,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.156
+  },
+  {
+   "obj": "RAIL_MonitorScreen.010",
+   "face": "interior",
+   "uc": 6.087,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.84
+  },
+  {
+   "obj": "RAIL_MonitorScreen.014",
+   "face": "interior",
+   "uc": 6.087,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.84
+  },
+  {
+   "obj": "RAIL_MonitorScreen.018",
+   "face": "interior",
+   "uc": 6.087,
+   "w": 0.6,
+   "z0": 4.435,
+   "z1": 4.765,
+   "depth": 1.84
+  }
+ ],
+ "materials": {
+  "RAIL | sealed warm concrete": {
+   "users_objs": 16,
+   "viewport": [
+    0.34,
+    0.32,
+    0.28,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "Bump",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise"
+   ],
+   "base": [
+    0.34,
+    0.32,
+    0.28
+   ],
+   "rough": 0.8,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | warm off-white plaster": {
+   "users_objs": 11,
+   "viewport": [
+    0.72,
+    0.69,
+    0.61,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "Bump",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise"
+   ],
+   "base": [
+    0.72,
+    0.69,
+    0.61
+   ],
+   "rough": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | white workstation laminate": {
+   "users_objs": 22,
+   "viewport": [
+    0.7,
+    0.7,
+    0.66,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.7,
+    0.7,
+    0.66
+   ],
+   "rough": 0.72,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | charcoal furnishings": {
+   "users_objs": 46,
+   "viewport": [
+    0.075,
+    0.08,
+    0.078,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.075,
+    0.08,
+    0.078
+   ],
+   "rough": 0.56,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | blue gray glazing": {
+   "users_objs": 22,
+   "viewport": [
+    0.045,
+    0.11,
+    0.16,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.045,
+    0.11,
+    0.16
+   ],
+   "rough": 0.22,
+   "transm": 0.18,
+   "alpha": 1.0
+  },
+  "RAIL | light gray meeting chairs": {
+   "users_objs": 96,
+   "viewport": [
+    0.48,
+    0.51,
+    0.5,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.48,
+    0.51,
+    0.5
+   ],
+   "rough": 0.78,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | muted teal chair accent": {
+   "users_objs": 48,
+   "viewport": [
+    0.08,
+    0.32,
+    0.3,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.08,
+    0.32,
+    0.3
+   ],
+   "rough": 0.68,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | dark bronze window frames": {
+   "users_objs": 15,
+   "viewport": [
+    0.1,
+    0.105,
+    0.09,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "Bump",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise"
+   ],
+   "base": [
+    0.1,
+    0.105,
+    0.09
+   ],
+   "rough": 0.35,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | oak work surfaces": {
+   "users_objs": 3,
+   "viewport": [
+    0.4,
+    0.24,
+    0.12,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.4,
+    0.24,
+    0.12
+   ],
+   "rough": 0.48,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | planting": {
+   "users_objs": 2,
+   "viewport": [
+    0.1,
+    0.23,
+    0.11,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.1,
+    0.23,
+    0.11
+   ],
+   "rough": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL | clear interior glass": {
+   "users_objs": 2,
+   "viewport": [
+    0.63,
+    0.78,
+    0.82,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.63,
+    0.78,
+    0.82
+   ],
+   "rough": 0.14,
+   "transm": 0.58,
+   "alpha": 1.0
+  },
+  "RAIL | warm LED diffuser": {
+   "users_objs": 8,
+   "viewport": [
+    0.95,
+    0.68,
+    0.32,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial",
+    "TexCoord"
+   ],
+   "base": [
+    0.95,
+    0.68,
+    0.32
+   ],
+   "rough": 0.33,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Brick running bond": {
+   "users_objs": 1,
+   "viewport": [
+    0.243,
+    0.072,
+    0.04,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "Bump",
+    "MapRange",
+    "OutputMaterial",
+    "TexBrick",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.88,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "brick": {
+    "c1": [
+     0.32,
+     0.095,
+     0.052
+    ],
+    "c2": [
+     0.165,
+     0.05,
+     0.028
+    ],
+    "mortar": [
+     0.45,
+     0.43,
+     0.4
+    ],
+    "scale": 1.0,
+    "mortar_size": 0.0055,
+    "bw": 0.203,
+    "rh": 0.072,
+    "offset": 0.5,
+    "squash": 1.0
+   }
+  },
+  "RAIL2 | Plaster": {
+   "users_objs": 2,
+   "viewport": [
+    0.8,
+    0.78,
+    0.74,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.8,
+    0.78,
+    0.74
+   ],
+   "rough": 0.92,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Roof membrane": {
+   "users_objs": 2,
+   "viewport": [
+    0.62,
+    0.62,
+    0.6,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.85,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Limestone": {
+   "users_objs": 1,
+   "viewport": [
+    0.7,
+    0.64,
+    0.53,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.75,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Concrete": {
+   "users_objs": 3,
+   "viewport": [
+    0.56,
+    0.54,
+    0.5,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.92,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Door mat": {
+   "users_objs": 1,
+   "viewport": [
+    0.04,
+    0.04,
+    0.04,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "rough": 0.95,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Frame dark bronze": {
+   "users_objs": 3,
+   "viewport": [
+    0.035,
+    0.032,
+    0.03,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.035,
+    0.032,
+    0.03
+   ],
+   "rough": 0.42,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Metal light grey": {
+   "users_objs": 3,
+   "viewport": [
+    0.55,
+    0.56,
+    0.57,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "rough": 0.4,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Sign white": {
+   "users_objs": 2,
+   "viewport": [
+    0.85,
+    0.85,
+    0.84,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.85,
+    0.85,
+    0.84
+   ],
+   "rough": 0.5,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Glass film pale green": {
+   "users_objs": 1,
+   "viewport": [
+    0.64,
+    0.81,
+    0.8,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.64,
+    0.81,
+    0.8
+   ],
+   "rough": 0.12,
+   "transm": 0.4,
+   "alpha": 1.0
+  },
+  "RAIL2 | Glass clear dark": {
+   "users_objs": 1,
+   "viewport": [
+    0.22,
+    0.25,
+    0.26,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.22,
+    0.25,
+    0.26
+   ],
+   "rough": 0.02,
+   "transm": 0.95,
+   "alpha": 1.0
+  },
+  "RAIL2 | Glass frosted mint": {
+   "users_objs": 1,
+   "viewport": [
+    0.66,
+    0.84,
+    0.78,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.66,
+    0.84,
+    0.78
+   ],
+   "rough": 0.35,
+   "transm": 0.45,
+   "alpha": 1.0
+  },
+  "RAIL2 | Glass clear": {
+   "users_objs": 1,
+   "viewport": [
+    0.82,
+    0.86,
+    0.86,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.82,
+    0.86,
+    0.86
+   ],
+   "rough": 0.02,
+   "transm": 1.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Mortar": {
+   "users_objs": 2,
+   "viewport": [
+    0.45,
+    0.43,
+    0.4,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.45,
+    0.43,
+    0.4
+   ],
+   "rough": 0.95,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Brick unit A": {
+   "users_objs": 2,
+   "viewport": [
+    0.32,
+    0.095,
+    0.052,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.85,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Brick unit C": {
+   "users_objs": 2,
+   "viewport": [
+    0.165,
+    0.05,
+    0.028,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.85,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Brick unit B": {
+   "users_objs": 2,
+   "viewport": [
+    0.243,
+    0.072,
+    0.04,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "MapRange",
+    "OutputMaterial",
+    "TexCoord",
+    "TexNoise",
+    "VectorMath"
+   ],
+   "base": "linked",
+   "rough": 0.85,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Limestone incised letter shadow": {
+   "users_objs": 2,
+   "viewport": [
+    0.42,
+    0.38,
+    0.31,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.42,
+    0.38,
+    0.31
+   ],
+   "rough": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Curtain sheer white": {
+   "users_objs": 1,
+   "viewport": [
+    0.78,
+    0.77,
+    0.74,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.78,
+    0.77,
+    0.74
+   ],
+   "rough": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Fence dark bronze": {
+   "users_objs": 1,
+   "viewport": [
+    0.075,
+    0.06,
+    0.045,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.075,
+    0.06,
+    0.045
+   ],
+   "rough": 0.5,
+   "transm": 0.0,
+   "alpha": 1.0
+  },
+  "RAIL2 | Metal dark grille": {
+   "users_objs": 1,
+   "viewport": [
+    0.06,
+    0.06,
+    0.06,
+    1.0
+   ],
+   "nodes": [
+    "BsdfPrincipled",
+    "OutputMaterial"
+   ],
+   "base": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "rough": 0.6,
+   "transm": 0.0,
+   "alpha": 1.0
+  }
+ },
+ "cameras_lights": [],
+ "custom_props_root": {}
+}
