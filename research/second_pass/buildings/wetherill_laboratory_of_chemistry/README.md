@@ -150,6 +150,78 @@ Row heights (projective fit on the north service view, ground -0.6, eave 14.9): 
 
 FFLs 1st -0.6, 2nd 2.6, 3rd 6.6, 4th 10.6, 5th (attic) 14.5, flat roof 17.5, basement ~-4.2. The main entrance landing (+1.0) is a split level between the 1st and 2nd floors. Interior layout: 2nd floor from the 2006 plan (evidence); the other floors, the WTHR 200 section and the Commons fit-out are estimates. See [interior_layout.md](interior_layout.md).
 
-### Remaining gaps
+### Remaining gaps (initial r01 pass, superseded below)
 
 East facade frontal view (count and pitch), NE block north face, court walls (seen only from above), current floor plans, interior photographs of WTHR 200, the Commons and the labs, and the cause of the west-facade asymmetry.
+
+---
+
+## Second-pass gap-closure pass (split research lead), December 7, 2026
+
+Canonical research tables in this dossier folder: [interior_layout.md](interior_layout.md), [coverage_matrix.md](coverage_matrix.md), [discrepancy_checklist.md](discrepancy_checklist.md), [viewpoint_log.json](viewpoint_log.json), and [research_report.md](research_report.md). All 41 indexed sources and SHA-256 hashes are in `audit/wetherill_laboratory_of_chemistry/second_pass/reference_index.json` (snapshots in `audit/wetherill_laboratory_of_chemistry/second_pass/sources/`).
+
+### 1. Official Purdue CAD floor plans (`wthr-b.jpg` .. `wthr-5.jpg`) and construction phases
+
+Retrieved all six official Purdue Chemistry CAD floor plans (`purdue_chem_floorplan_b` through `purdue_chem_floorplan_5`, from `https://www.chem.purdue.edu/images/building/wthr-{b,1,2,3,4,5}.jpg`, CAD base `G:\Library\BiblePlan\wthr-g.dgn`, north up) plus archival building history (`mellon_buildings_history`, `https://www.chem.purdue.edu/mellon/buildings.html`):
+
+- **Phase I (May 1929 – Sept 1930, modeled after Cornell's Baker Laboratory):** South-East wing, central pavilion, east range, and WTHR 200 lecture hall, built on a **~3.17 m** window module.
+- **Phase II (1950 – June 1955, supervised by M. G. Mellon):** Doubled the building with the South-West wing, West range, and North-West block on a wider **~4.5–4.7 m** laboratory/library bay module, dedicated in 1955 as R. B. Wetherill Laboratory of Chemistry.
+- **Cause of West-facade SW asymmetry (discrepancy #9 closed):** The southern third of the West facade (`y ~ -28.5..-8.0`, 4 monumental limestone pilasters framing 3 tall bays) houses the double-depth Phase II teaching lab `WTHR 175` (1st floor) and multi-story chemistry/library suites (`273/373/475`) flanking the SW stair (`1S06..499P`).
+
+### 2. Corrected South-facade wing counts and all 14 engraved scientist names (Gap 6 / Request 3 closed)
+
+**Critical correction to earlier r01 table:** The South-West wing (`x -38.27..-14.10`, Phase II 1955) has **5 window columns at ~4.6 m pitch**, **NOT 7**. Only the South-East wing (`x 14.47..38.66`, Phase I 1930) has **7 window columns at ~3.17 m pitch**. Confirmed independently in `purdue_front.jpg`, `oep_wthr_png`, and window ticks on `wthr_floorplan_1..4.jpg` (`sources/south_west_wing_5_names_proof.jpg`).
+
+Every spandrel panel between Rows C and B on both wings and both pavilion end bays carries an incised scientist name (14 total; **zero blank panels**), arranged in two separate alphabetical rosters corresponding to the 1930 and 1955 construction phases:
+
+| Zone | Column (W -> E) | Approx. local `x` (m) | Engraved inscription | Source proof |
+| --- | --- | ---: | --- | --- |
+| South-West wing (1955, **5 cols**, E->W alphabetical) | SW-1 (quoined SW corner bay) | -34.6 | **WILLSTATTER** | `purdue_front.jpg` 4x crop, `oep_wthr_png` |
+| South-West wing | SW-2 | -30.0 | **VAN'T HOFF** | `purdue_front.jpg`, `oep_wthr_png` |
+| South-West wing | SW-3 | -25.4 | **LEWIS** | `purdue_front.jpg`, `oep_wthr_png` |
+| South-West wing | SW-4 | -20.8 | **LAVOISIER** | `purdue_front.jpg`, `oep_wthr_png` |
+| South-West wing | SW-5 (nearest pavilion) | -16.3 | **GOMBERG** | `purdue_front.jpg`, `oep_wthr_png` |
+| South pavilion W end bay | Pav-W | -11.6 | **BOYLE** | `purdue_front.jpg` |
+| South pavilion E end bay | Pav-E | +12.7 | **BERZELIUS** | `purdue_front.jpg` |
+| South-East wing (1930, **7 cols**, W->E alphabetical) | SE-1 (nearest pavilion) | +17.0 | **BUNSEN** | `purdue_front.jpg` |
+| South-East wing | SE-2 | +20.1 | **CURIE** | `purdue_front.jpg` |
+| South-East wing | SE-3 | +23.25 | **DALTON** | `purdue_front.jpg` |
+| South-East wing | SE-4 | +26.6 | **FARADAY** | `maps_south_names_ludomir_2022.png` (minimap & SE corner match) |
+| South-East wing | SE-5 | +29.75 | **GIBBS** | `maps_south_names_ludomir_2022.png` |
+| South-East wing | SE-6 | +32.9 | **PASTEUR** | `maps_south_names_ludomir_2022.png` |
+| South-East wing | SE-7 (quoined SE corner bay) | +36.0 | **RAMSAY** | `maps_south_names_ludomir_2022.png` + `southeast_andrew_2019` |
+
+*(Note: `maps_south_names_ludomir_2022.png` shows the **East** wing cols SE-4..SE-7, not the West wing; its minimap pegman stands south of the East wing and the quoined pier + dark ground panel at bottom right is SE-7.)*
+
+### 3. Verified East, NE, NW, West, and Light-Court opening schedules (Gaps 1, 5, 7, 8 / Requests 1, 2, 4, 9)
+
+- **East facade south of Brown connector (`x ~ +38.5, y = -28.10..+3.75`, span 31.85 m):** **10 columns at ~3.17 m pitch** (`wthr_floorplan_1..4.jpg` + `maps_southeast_andrew_2019.png`, `sources/east_and_ne_facade_zoom.jpg`):
+  - **Bay E-S1 (`y ~ -25.0`, SE quoined corner bay, rooms `110B/210B/310B/410B`):** 6/6 windows in Rows C, B, A within limestone strip/quoins; **dark recessed panel** at Row D (1st floor).
+  - **Bay E-S2 (`y ~ -21.8`, rooms `110B/210B/310B/410`):** 6/6 windows in Rows C, B, A; dark window/panel at Row D.
+  - **Bay E-S3 (`y ~ -18.5`, SE stair `1S02`):** **Row D has a recessed limestone-framed exit doorway with cornice hood and two flanking warm wall lanterns** (`zoom_se_east_3x.jpg` + `wthr_floorplan_1.jpg` stair `1S02` exit); Rows C, B, A above carry standard 6/6 windows.
+  - **Bay E-S4 (`y ~ -15.3`, rooms `111/211/311/411`) & Bays E-S5..E-S10 (`y ~ -12.1..+2.0`, rooms `114/214/312-314/413`):** **7 columns** (1 + 6) with Rows D, C, B, A in limestone vertical strips matching the South-East wing.
+- **East facade at Brown connector (`x ~ +38.5, y = +3.75..+20.31`):** The Brown bridge spans **Floors 2, 3, and 4 only** over an open 1st-floor pedestrian breezeway (`brown_laboratory_of_chemistry` dossier + `wthr_floorplan_1..4.jpg`). At **Floor 1 (`FFL -0.6 m`)** under the breezeway:
+  - **`y ~ +4.2..+6.2` (aligned with corridor `1H02`):** **Accessible double entrance doors** (wheelchair entrance).
+  - **`y ~ +7.5..+19.0` (rooms `116B, 116D, 116F, 116H`):** **4 ground-floor windows** (`wthr_floorplan_1.jpg`).
+  - **Floors 2–4:** Internal bridge corridor links at `y ~ +4.0..+6.5` (`2105/3101/4101`) and `y ~ +16.5..+20.0` (`2100/3100/4100`).
+- **East facade north of Brown connector (`x ~ +38.44, y = +20.31..+31.13`, span 10.82 m):** **3 columns at ~3.2 m pitch** (`wthr_floorplan_1..4.jpg` + `streetview_northeast_connection_2017.png`): 2 brick-pier bays + 1 quoined NE corner bay; Rows C, B, A are 6/6 windows, Row D has **3 solid grey infill panels** and **zero doors**.
+- **NE block north face (`x = +17.34..+38.44, y ~ +31.0`, span 21.10 m):** **6 window columns at ~3.2 m pitch** (`wthr_floorplan_1..4.jpg` + `streetview_northeast_connection_2017.png`), confirming the NW-block mirror: 6/6 windows in Rows C, B, A, **6 solid grey panels** in Row D, **zero exterior doors**.
+- **NW block north face (`x = -38.66..-17.67, y ~ +30.6`) & West facade updates (`sergeev_1999_june_nw_west.jpg` + `oep_west_facade_zoom.jpg` + `wthr_floorplan_1.jpg`):**
+  - **NW block north face:** 6 recessed vertical brick bays between 7 brick pilasters (no limestone window surrounds), with **small dark rectangular brick vents centered under every Row A window and between Row C and Row B in all 6 columns** (`sergeev_1999_june_nw_west.jpg`).
+  - **West facade SW stair bay (`s ~ 8.9 m` from SW corner, `y ~ -19.5`, southernmost of the 3 pilastered bays):** `oep_west_facade_zoom.jpg` confirms **clear 6/6 windows in Rows C, B, and A** (no opaque spandrel infill behind the glass) and a **solid grey panel at Row D** (`wthr_floorplan_1.jpg` shows no 1st-floor window in `1S06`). Meanwhile, the **northernmost pilastered bay (`s ~ 18.1 m, y ~ -10.4`)** has a **louver in the upper sash of Row B** (`oep_west_facade_zoom.jpg`).
+  - **West facade ground entrance (`y ~ +6.0..+8.5`, stair `1S05`):** `wthr_floorplan_1.jpg` and `sergeev_1999_june_nw_west.jpg` show a **grade-level west exit doorway** at Stair `1S05` (`s ~ 35.5 m` from SW corner).
+- **Light courts and WTHR 200 well (`wthr_floorplan_2..5.jpg` + `aerial_esri_z20_plain.jpg` + `jwmcq_wthr104_wthr320_sheet.jpg`):**
+  - **West court (`x -26.5..-14.0, y -17.0..-3.3`, roof `3.3 m` over `WTHR 160 & 172`):** Pale buff court brick; **North wall = 4 windows/floor (Floors 2–5)**; **West wall = 4 windows/floor (Floors 2–5)**; **South wall = 4 windows/floor (Floors 2–5)**; **East wall = 1 window/floor at Stair `S2` (`y ~ -14.5`, Floors 2–5)** and blank along shaft `262B`.
+  - **East court (`x +14.0..+26.6, y -17.0..-3.3`, roof `3.5 m` over `WTHR 104`):** Pale buff court brick; **North wall = 6 windows/floor on Floors 2–4** (`WTHR 221/320/420`, confirmed by 6/6 court windows in `jwmcq_wthr104_wthr320_sheet.jpg`) and **0 on Floor 5**; **East wall = 4 windows/floor on Floors 2–4, 2 on Floor 5**; **South wall = 4 windows/floor on Floors 2–5**; **West wall = 0 windows (blank)**.
+  - **East court raised monitor (`x ~ 18.5..22.5, y ~ -11.0..-7.5, z = 3.5..5.2 m`):** **Opaque membrane/sheet-metal curbed plenum box (NOT a glass laylight/skylight)**. `wthr_floorplan_1.jpg` shows tornado-shelter lecture room **`WTHR 104`** directly below, and J.W. McQuiston's 2015 renovation photos/section (`jwmcq_wthr104_wthr320_sheet.jpg`) show a **solid stepped acoustic-tile ceiling cloud with linear LED fixtures** inside that raised volume and zero daylight openings.
+  - **WTHR 200 central well (`x -9.5..+9.5, y -16.6..+5.3`, above `11.3 m` hall roof, Floors 4 & 5 only):** **Floor 4:** 5 north, 5 south, 2 west (`y ~ -1..+4`), 2 east (`y ~ -1..+4`) windows. **Floor 5:** 3 north, 5 south (rooms `501..505`), 0 west, 0 east windows.
+  - **Roof penthouses & exhaust stacks:** LiDAR + Esri z20 show the main NE mechanical penthouse (`x 13..18, y 12..16, z ~ 22.0 m`), two stair/elevator overruns flanking the south end of WTHR 200 (`x -14..-9.5` and `x 9.5..14.5, y -16.6..-11, z ~ 20–21 m`), and linear silver exhaust-stack clusters over the north (`y 18..25`) and south (`y -20..-17`) lab ranges (`sergeev_1999_june_nw_west.jpg`).
+
+### 4. Daylight material and colour calibration (Gap 10 / Request 7)
+
+Sampled across four daylight sources (`sources/color_calibration_samples.jpg`; uncalibrated photographic sRGB medians, not spectrophotometer measurements):
+
+- **Red-brown brick:** In neutral frontal September 2022 daylight (`maps_south_names_ludomir_2022.png`) and OEP daylight (`oep_wthr_png`), composite pier median (including pale mortar) is `sRGB (139–144, 109–113, 95–98)` (`linear ~0.27, 0.16, 0.12`), and mortar-excluded brick faces sit around `sRGB (135–145, 95–106, 82–92)` (`purdue_front.jpg` is stop-down underexposed to protect bright clouds, giving `sRGB 91, 60, 56`). A procedural base brick around **`sRGB (125–138, 72–88, 60–74)`** (`slightly warmer/brighter than (115, 45, 35)`) with darker header bricks and pale buff mortar reproduces neutral daylight renders without turning dark maroon in shade.
+- **Indiana limestone:** Neutral/sunlit `sRGB (194–231, 189–223, 183–203)` (`warm cream-buff`).
+- **Perimeter clay roof tile:** Sunlit terracotta red-orange `sRGB (178–215, 115–145, 95–122)` (`sergeev_1999_june_nw_west.jpg`, `oep_wthr_png`).
+- **Cornice material & colour:** Confirmed **patinated sheet copper (verdigris)** with dentil course over the limestone frieze (`purdue_front.jpg`, `optics_exterior`, `sergeev_1999_june_nw_west.jpg`): mottled blue-green copper carbonate patina `sRGB (60–99, 78–128, 74–127)` over dark oxidized bronze-brown copper recesses `sRGB (48–66, 55–70, 52–65)`, **not** uniform flat paint.

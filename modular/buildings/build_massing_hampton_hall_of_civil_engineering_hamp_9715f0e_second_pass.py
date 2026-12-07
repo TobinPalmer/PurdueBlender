@@ -341,11 +341,45 @@ def build_materials():
     quick_pbr("chalkboard", "HAMP_Int_Chalkboard", (0.08, 0.15, 0.11, 1.0), 0.62, 0.0)
     quick_pbr("whiteboard", "HAMP_Int_Whiteboard", (0.91, 0.92, 0.92, 1.0), 0.14, 0.0)
     quick_pbr("screen_dark", "HAMP_Int_Monitor_Dark", (0.05, 0.07, 0.10, 1.0), 0.12, 0.10)
-    quick_pbr("sedum_green", "HAMP_GreenRoof_Sedum", (0.15, 0.31, 0.11, 1.0), 0.88, 0.0, 14.0, 0.22)
-    quick_pbr("sedum_olive", "HAMP_GreenRoof_MossOlive", (0.25, 0.33, 0.13, 1.0), 0.88, 0.0, 16.0, 0.20)
-    quick_pbr("sedum_sage", "HAMP_GreenRoof_SageGrass", (0.29, 0.36, 0.22, 1.0), 0.86, 0.0, 18.0, 0.18)
-    quick_pbr("soil_bed", "HAMP_GreenRoof_Soil", (0.19, 0.14, 0.10, 1.0), 0.92, 0.0, 10.0, 0.20)
+    # Upgraded EXT-R04-1: Multi-scale Organic Botanical Sedum & Humus Mulch PBR Materials (100% Portable Procedural)
+    def botanical_pbr(key, name, c_dark, c_light, rough=0.88, scale_macro=2.8, scale_micro=22.0, bump_str=0.35):
+        m, nt, bsdf, _ = new_mat(name)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        ns_m = nt.nodes.new("ShaderNodeTexNoise")
+        ns_m.inputs["Scale"].default_value = scale_macro
+        ns_m.inputs["Detail"].default_value = 6.0
+        ns_m.inputs["Roughness"].default_value = 0.68
+        nt.links.new(tc.outputs["Object"], ns_m.inputs["Vector"])
+        ns_f = nt.nodes.new("ShaderNodeTexNoise")
+        ns_f.inputs["Scale"].default_value = scale_micro
+        ns_f.inputs["Detail"].default_value = 9.0
+        ns_f.inputs["Roughness"].default_value = 0.78
+        nt.links.new(tc.outputs["Object"], ns_f.inputs["Vector"])
+        mx_f = nt.nodes.new("ShaderNodeMath"); mx_f.operation = 'MULTIPLY_ADD'
+        mx_f.inputs[1].default_value = 0.55
+        nt.links.new(ns_m.outputs["Fac"], mx_f.inputs[0])
+        nt.links.new(ns_f.outputs["Fac"], mx_f.inputs[2])
+        cr = nt.nodes.new("ShaderNodeValToRGB")
+        cr.color_ramp.elements[0].position = 0.42; cr.color_ramp.elements[0].color = c_dark
+        cr.color_ramp.elements[1].position = 0.92; cr.color_ramp.elements[1].color = c_light
+        nt.links.new(mx_f.outputs["Value"], cr.inputs["Fac"])
+        nt.links.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = rough
+        bmp = nt.nodes.new("ShaderNodeBump")
+        bmp.inputs["Strength"].default_value = bump_str
+        bmp.inputs["Distance"].default_value = 0.018
+        nt.links.new(ns_f.outputs["Fac"], bmp.inputs["Height"])
+        nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+        MATS[key] = m
+
+    botanical_pbr("sedum_green", "HAMP_GreenRoof_Sedum", (0.06, 0.16, 0.045, 1.0), (0.15, 0.28, 0.09, 1.0), 0.90, 2.2, 24.0, 0.40)
+    botanical_pbr("sedum_olive", "HAMP_GreenRoof_MossOlive", (0.11, 0.19, 0.065, 1.0), (0.22, 0.29, 0.11, 1.0), 0.90, 2.5, 22.0, 0.38)
+    botanical_pbr("sedum_sage", "HAMP_GreenRoof_SageGrass", (0.14, 0.22, 0.11, 1.0), (0.26, 0.33, 0.18, 1.0), 0.88, 2.8, 26.0, 0.36)
+    botanical_pbr("sedum_russet", "HAMP_GreenRoof_RussetSedum", (0.15, 0.11, 0.055, 1.0), (0.25, 0.18, 0.085, 1.0), 0.90, 2.6, 24.0, 0.36)
+    botanical_pbr("soil_bed", "HAMP_GreenRoof_Soil", (0.06, 0.045, 0.032, 1.0), (0.15, 0.105, 0.072, 1.0), 0.94, 4.5, 28.0, 0.48)
     quick_pbr("paver_tan", "HAMP_GreenRoof_Paver", (0.60, 0.57, 0.51, 1.0), 0.78, 0.0, 8.0, 0.08)
+    # Woven warm charcoal-sage architectural lounge area rug (F2 Green Roof Study Lounge!)
+    botanical_pbr("lounge_rug", "HAMP_Int_Lounge_AreaRug", (0.14, 0.16, 0.15, 1.0), (0.22, 0.25, 0.23, 1.0), 0.92, 6.0, 42.0, 0.22)
 
     # Upgraded INT-5: Linear Striated Architectural Carpet Tile (MSKTD Pages 1-3!)
     m, nt, bsdf, _ = new_mat("HAMP_Int_Carpet_Slate")
@@ -551,6 +585,21 @@ def build_materials():
     )
     sign_mat("sign_lecture", "HAMP_Sign_LectureScreen", img_slide, 0.22, 0.18)
     sign_mat("sign_pc", "HAMP_Sign_PCWorkstation", img_pc, 0.18, 0.45)
+
+    img_gr_sign = make_sign_image(
+        "HAMP_GreenRoofSign_Tex", 512, 384, (24, 42, 34),
+        [
+            ("M. KATHERINE BANKS", 24, 2, (226, 190, 96), 'center'),
+            ("GREEN ROOF LABORATORY", 56, 2, (242, 246, 240), 'center'),
+            ("STORMWATER RETENTION: 68%", 116, 2, (162, 224, 152), 'left'),
+            ("ROOF SURFACE COOLING: -18 C", 156, 2, (162, 224, 152), 'left'),
+            ("EXTENSIVE SEDUM & PRAIRIE", 196, 2, (230, 236, 232), 'left'),
+            ("LIVE FLUX & RUNOFF SENSORS", 236, 2, (230, 236, 232), 'left'),
+            ("PURDUE LYLES SCHOOL OF CCE", 326, 2, (216, 180, 92), 'center'),
+        ],
+        border_rgb=(196, 162, 82), accent_bar=(88, 92, (124, 182, 108))
+    )
+    sign_mat("sign_greenroof", "HAMP_Sign_GreenRoofLab", img_gr_sign, 0.26, 0.22)
 
 # ---------------------------------------------------------------------------
 # Fast, Clean Mesh Batcher (per-material bmesh -> single crisp object per group)
@@ -1394,11 +1443,13 @@ def build_exterior(coll):
                            [(-20.4, -18.0, 1.0, 3.0), (-20.4, -18.0, 5.0, 7.0)], inward_sign=-1)
     add_window_unit(mb, 'u', 24.14, -1, -20.4, -18.0, 1.0, 3.0, "alum_white", 2, 2)
     add_window_unit(mb, 'u', 24.14, -1, -20.4, -18.0, 5.0, 7.0, "alum_white", 2, 2)
-    # Small v06->v07->v08 jog connecting Zone F to Zone G (u=23.02..24.14, v=-0.34..+2.28)
-    mb.box("brick", 23.02, 24.14, 1.88, 2.28, 0.00, 9.10)
-    mb.box("brick", 23.74, 24.14, -0.34, 2.28, 0.00, 9.10)
-    # Coping around NE Zone G parapet (sealed watertight at ALL corners!)
-    mb.box("limestone", 24.10, 34.86, -0.40, 0.10, 9.11, 9.28)
+    # Small v06->v07->v08 jog connecting Zone F to Zone G (u=23.02..24.14, v=-0.34..+2.28), cleanly separated & capped!
+    mb.box("brick", 23.03, 23.73, 1.88, 2.27, 0.00, 9.10)
+    mb.box("brick", 23.74, 24.14, -0.34, 2.27, 0.00, 9.10)
+    # Coping around NE Zone G parapet (sealed watertight at ALL corners, incl. far-right Zone F/G parapet jog!)
+    mb.box("limestone", 24.16, 34.86, -0.40, 0.10, 9.11, 9.28)
+    mb.box("limestone", 23.66, 24.15, -0.40, 2.27, 9.11, 9.28)
+    mb.box("limestone", 23.04, 23.65, 1.82, 2.27, 9.11, 9.28)
     mb.box("limestone", 34.34, 34.86, -16.24, -0.41, 9.11, 9.28)
     mb.box("limestone", 24.22, 34.33, -16.24, -15.72, 9.11, 9.28)
     mb.box("limestone", 23.70, 24.22, -21.77, -15.72, 9.11, 9.28)
@@ -1581,30 +1632,109 @@ def build_exterior(coll):
         (24.8, 33.8, -6.5, -1.0, "sedum_green"),
         (24.8, 33.8, -15.4, -10.2, "sedum_olive"),
     ]
+    # EXT-R04-1: Dense Low-Profile Organic Sedum & Prairie-Grass Groundcover Mats over Dark Humus Soil Beds!
+    def add_sedum_cushion(mkey, uc, vc, z0, rad_u, rad_v, ht, rot_ang):
+        """Smooth-shaded low-profile organic rounded sedum/moss cushion mound (zero sharp cones!)."""
+        bm_c = mb._bm(mkey)
+        segs = 8
+        ca, sa = math.cos(rot_ang), math.sin(rot_ang)
+        def pt(ru, rv, z):
+            return bm_c.verts.new(to_world(uc + ru * ca - rv * sa, vc + ru * sa + rv * ca, z))
+        r_bot, r_mid, r_top = [], [], []
+        for k in range(segs):
+            a = 2.0 * math.pi * k / segs
+            wob = 0.88 + 0.22 * math.sin(k * 2.7 + rot_ang * 3.1)
+            ux, vy = math.cos(a) * rad_u * wob, math.sin(a) * rad_v * wob
+            r_bot.append(pt(ux, vy, z0))
+            r_mid.append(pt(ux * 0.72, vy * 0.72, z0 + ht * 0.68))
+            r_top.append(pt(ux * 0.28, vy * 0.28, z0 + ht))
+        for k in range(segs):
+            kn = (k + 1) % segs
+            f1 = bm_c.faces.new([r_bot[k], r_bot[kn], r_mid[kn], r_mid[k]]); f1.smooth = True
+            f2 = bm_c.faces.new([r_mid[k], r_mid[kn], r_top[kn], r_top[k]]); f2.smooth = True
+        ft = bm_c.faces.new(r_top); ft.smooth = True
+
+    def add_prairie_tuft(mkey, uc, vc, z0, ht, spread, seed):
+        """Slender arching multi-blade prairie-grass / sedum foliage rosette cluster."""
+        n_blades = 5
+        for k in range(n_blades):
+            ang = seed * 3.7 + k * 2.399963
+            ca, sa = math.cos(ang), math.sin(ang)
+            tx, ty = -sa, ca
+            bh = ht * (0.78 + 0.32 * abs(math.sin(seed * 7.1 + k * 1.9)))
+            bs = spread * (0.75 + 0.35 * abs(math.cos(seed * 5.3 + k * 2.3)))
+            bw = 0.024
+            p0 = (uc - tx * bw, vc - ty * bw, z0)
+            p1 = (uc + tx * bw, vc + ty * bw, z0)
+            pm1 = (uc + ca * bs * 0.45 + tx * bw * 0.7, vc + sa * bs * 0.45 + ty * bw * 0.7, z0 + bh * 0.72)
+            pm0 = (uc + ca * bs * 0.45 - tx * bw * 0.7, vc + sa * bs * 0.45 - ty * bw * 0.7, z0 + bh * 0.72)
+            ptip = (uc + ca * bs, vc + sa * bs, z0 + bh * 0.88)
+            mb.quad_3d(mkey, p0, p1, pm1, pm0)
+            mb.quad_3d(mkey, pm0, pm1, ptip, (ptip[0] + tx * 0.004, ptip[1] + ty * 0.004, ptip[2] - 0.004))
+
+    plant_palette = ("sedum_green", "sedum_olive", "sedum_sage", "sedum_russet")
     for bi, (bu0, bu1, bv0, bv1, smat) in enumerate(green_beds):
-        mb.box("alum_bronze", bu0, bu1, bv0, bv1, 8.020, 8.24)
-        mb.box("soil_bed", bu0 + 0.08, bu1 - 0.08, bv0 + 0.08, bv1 - 0.08, 8.245, 8.33)
-        mb.box(smat, bu0 + 0.14, bu1 - 0.14, bv0 + 0.14, bv1 - 0.14, 8.335, 8.48)
-        # Organic varied sedum & native prairie grass tuft clusters (deterministic pseudo-random jitter, varied heights & species!)
-        cols_p = max(3, int((bu1 - bu0) / 1.45))
-        rows_p = max(2, int((bv1 - bv0) / 1.45))
-        plant_mats = ("sedum_green", "sedum_olive", "sedum_sage")
-        for ci in range(cols_p):
-            for ri in range(rows_p):
-                h_seed = math.sin((bi * 31 + ci * 17 + ri * 43) * 1.618)
-                h_seed2 = math.cos((bi * 19 + ci * 29 + ri * 13) * 2.17)
-                pu = bu0 + 0.55 + ci * (bu1 - bu0 - 1.10) / max(1, cols_p - 1) + 0.22 * h_seed
-                pv = bv0 + 0.55 + ri * (bv1 - bv0 - 1.10) / max(1, rows_p - 1) + 0.22 * h_seed2
-                pu = max(bu0 + 0.42, min(bu1 - 0.42, pu))
-                pv = max(bv0 + 0.42, min(bv1 - 0.42, pv))
-                rad = 0.22 + 0.20 * abs(h_seed)
-                ht = 0.22 + 0.34 * abs(h_seed2)
-                pm = plant_mats[(bi + ci + ri) % 3]
-                # Tapered organic tuft pyramid/cone rather than flat cylinder button!
-                n_tuft = 6
-                base_t = [(pu + rad * math.cos(2 * math.pi * k / n_tuft + h_seed),
-                           pv + rad * math.sin(2 * math.pi * k / n_tuft + h_seed)) for k in range(n_tuft)]
-                mb.pyramid_uv(pm, base_t, (pu + 0.05 * h_seed2, pv + 0.05 * h_seed), 8.46, 8.48 + ht)
+        mb.box("alum_bronze", bu0, bu1, bv0, bv1, 8.020, 8.30)
+        mb.box("soil_bed", bu0 + 0.08, bu1 - 0.08, bv0 + 0.08, bv1 - 0.08, 8.305, 8.37)
+        # 1) Undulating organic living sedum groundcover carpet (inset inside dark mulch rim, smooth-shaded, z >= 8.378 -> 0 soil coplanar!)
+        mu0, mu1 = bu0 + 0.16, bu1 - 0.16
+        mv0, mv1 = bv0 + 0.16, bv1 - 0.16
+        nu = max(6, int((mu1 - mu0) / 0.55))
+        nv = max(5, int((mv1 - mv0) / 0.55))
+        bm_mat = mb._bm(smat)
+        grid_v = []
+        for iu in range(nu + 1):
+            fu = iu / nu
+            uu = mu0 + fu * (mu1 - mu0)
+            edge_u = min(fu, 1.0 - fu) * 4.5
+            row_v = []
+            for iv in range(nv + 1):
+                fv = iv / nv
+                vv = mv0 + fv * (mv1 - mv0)
+                edge_v = min(fv, 1.0 - fv) * 4.5
+                taper = min(1.0, edge_u, edge_v)
+                undul = 0.032 * math.sin(uu * 1.15 + bi * 1.7) * math.cos(vv * 1.05 - bi * 0.9) + 0.018 * math.sin((uu + vv) * 2.1 + bi)
+                zz = 8.378 + taper * (0.068 + undul)
+                row_v.append(bm_mat.verts.new(to_world(uu, vv, zz)))
+            grid_v.append(row_v)
+        for iu in range(nu):
+            for iv in range(nv):
+                f = bm_mat.faces.new([grid_v[iu][iv], grid_v[iu + 1][iv], grid_v[iu + 1][iv + 1], grid_v[iu][iv + 1]])
+                f.smooth = True
+        # 2) Dense non-grid organic sedum cushion mounds in natural flowing multi-species botanical drifts (Halton-like hash scatter -> ZERO rows!)
+        area_bed = (mu1 - mu0) * (mv1 - mv0)
+        n_mounds = max(24, int(area_bed * 2.4))
+        for mi in range(n_mounds):
+            # Deterministic low-discrepancy R2 quasi-random sequence (completely eliminates grid/row alignment!)
+            fx = ((mi + 1 + bi * 137) * 0.7548776662466927) % 1.0
+            fy = ((mi + 1 + bi * 137) * 0.5698402909980532) % 1.0
+            s1 = math.sin((bi * 41 + mi * 17.31) * 1.618)
+            s2 = math.cos((bi * 29 + mi * 23.17) * 2.17)
+            pu = mu0 + 0.26 + fx * max(0.2, (mu1 - mu0 - 0.52))
+            pv = mv0 + 0.26 + fy * max(0.2, (mv1 - mv0 - 0.52))
+            # Flowing organic drift wave blends moss green, olive, sage & subtle russet accents naturally
+            drift = math.sin(pu * 0.38 + pv * 0.22 + bi * 1.3) + math.cos(pv * 0.44 - pu * 0.18 - bi * 0.8) + 0.30 * s1
+            if drift < -0.35:
+                pm = "sedum_green"
+            elif drift < 0.45:
+                pm = "sedum_olive"
+            elif drift < 1.15:
+                pm = "sedum_sage"
+            else:
+                pm = "sedum_russet"
+            rad_u = 0.28 + 0.18 * abs(s1)
+            rad_v = 0.24 + 0.16 * abs(s2)
+            # Clamp radii softly near bed edges so cushions stay neatly inside the bronze edging tray
+            max_ru = max(0.14, min(pu - mu0, mu1 - pu) * 0.92)
+            max_rv = max(0.14, min(pv - mv0, mv1 - pv) * 0.92)
+            rad_u = min(rad_u, max_ru)
+            rad_v = min(rad_v, max_rv)
+            ht = 0.065 + 0.070 * abs(math.sin(s1 * 3.1 + s2 * 2.3))
+            add_sedum_cushion(pm, pu, pv, 8.382, rad_u, rad_v, ht, s1 * 3.14)
+            # 3) Delicate arching multi-blade prairie grass tufts scattered organically in natural drifts
+            if mi % 3 == 0 and s2 > -0.25:
+                tmat = plant_palette[(bi + mi) % 4]
+                add_prairie_tuft(tmat, pu + 0.06 * s2, pv - 0.06 * s1, 8.395, 0.15 + 0.09 * abs(s1), 0.15 + 0.08 * abs(s2), bi * 11 + mi)
 
     # Outdoor Patio Study Benches & Tables on Banks Green Roof Terrace
     for (tu, tv) in ((2.8, -1.2), (9.2, -1.2), (10.2, -10.3), (18.5, -10.3)):
@@ -1629,8 +1759,10 @@ def build_exterior(coll):
         ((3.30, -22.02), (23.95, -22.02)),
         ((23.95, -22.02), (23.95, -15.98)),
         ((23.95, -15.98), (34.58, -15.98)),
-        ((34.58, -15.98), (34.58, -0.52)),
-        ((34.58, -0.52), (23.95, -0.52)),
+        ((34.58, -15.98), (34.58, -0.15)),
+        ((34.58, -0.15), (23.90, -0.15)),
+        ((23.90, -0.15), (23.90, 2.05)),
+        ((23.90, 2.05), (23.08, 2.05)),
         ((-4.50, -15.80), (3.30, -15.80)),
         ((3.30, -15.80), (3.30, -22.02)),
     ]
@@ -1974,6 +2106,14 @@ def build_interior(coll):
                 for i in range(n):
                     j = (i + 1) % n
                     bm.faces.new([v_b[i], v_b[j], v_a[j], v_a[i]])
+            # INT-R04-2: Contrasting dark charcoal anti-slip rubber stair nosings on every concrete tread (4mm above tread -> 0 coplanar!)
+            for k in range(n_st):
+                zt_step = za + (k + 1) * dz
+                vf_step = va + k * dv
+                if dv > 0:
+                    mb.box("baseboard", ua + 0.025, ub - 0.025, vf_step + 0.010, vf_step + 0.062, zt_step + 0.004, zt_step + 0.012)
+                else:
+                    mb.box("baseboard", ua + 0.025, ub - 0.025, vf_step - 0.062, vf_step - 0.010, zt_step + 0.004, zt_step + 0.012)
         for fl in range(n_floors):
             zf = FL_Z[fl] + (0.048 if fl == 0 else 0.008)
             zm = FL_Z[fl] + 2.00
@@ -1982,6 +2122,9 @@ def build_interior(coll):
             # Mid-landing slab + structural concrete supporting edge beam tying both flights solidly into walls!
             mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v1 - 1.45, v1 - 0.12, zm - 0.26, zm)
             mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v1 - 1.56, v1 - 1.45, zm - 0.44, zm - 0.22)
+            # Mid-landing & floor-landing dark anti-slip nosing strips at stair flight departures
+            mb.box("baseboard", uc + 0.12, u1 - 0.16, v1 - 1.44, v1 - 1.388, zm + 0.004, zm + 0.012)
+            mb.box("baseboard", u0 + 0.16, uc - 0.12, v0 + 1.388, v0 + 1.44, zf + 0.004, zf + 0.012)
             monolithic_flight(uc + 0.10, u1 - 0.14, v1 - 1.45, v0 + 1.45, zm, znext, 10)
             # Floor landing structural slab + finish terrazzo cleanly separated
             mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v0 + 0.12, v0 + 1.45, max(0.01, FL_Z[fl] - 0.26), max(0.03, FL_Z[fl] - 0.018))
@@ -2006,9 +2149,32 @@ def build_interior(coll):
             mb.box("stainless", uc - 0.095, uc + 0.095, v1 - 1.47, v1 - 1.43, zm + 0.46, zm + 0.50)
             # Clean overhead landing ceiling LED luminaire (replaces floating low light strip!)
             mb.box("led_linear", u0 + 0.45, u1 - 0.45, v0 + 0.65, v0 + 0.85, zf + 3.55, zf + 3.62)
+        # INT-R04-2: Continuous code-compliant stainless safety guardrails along exposed upper-floor horizontal corridor/landing slab edges overlooking shaft!
+        for fl_g in range(1, n_floors + 1):
+            zg = FL_Z[fl_g]
+            # North slab edge overlooking stairwell shaft (v = v1 + 0.14, spanning u = u0 - 0.12 .. u1 - 0.08)
+            n_bu = max(8, int(((u1 - 0.08) - (u0 - 0.12)) / 0.34))
+            for kb in range(n_bu + 1):
+                bu = (u0 - 0.12) + kb * ((u1 - 0.08) - (u0 - 0.12)) / n_bu
+                mb.cyl_z("stainless", bu, v1 + 0.14, 0.015, zg + 0.014, zg + 1.04, segs=6)
+            for rz0, rz1 in ((0.022, 0.076), (0.36, 0.395), (0.69, 0.725), (1.02, 1.065)):
+                mb.box("stainless", u0 - 0.135, u1 - 0.065, v1 + 0.12, v1 + 0.16, zg + rz0, zg + rz1)
+            # West slab edge overlooking stairwell shaft (u = u0 - 0.12, spanning v = v0 + 1.45 .. v1 + 0.14)
+            n_bv = max(6, int(((v1 + 0.14) - (v0 + 1.45)) / 0.34))
+            for kb in range(n_bv + 1):
+                bv = (v0 + 1.45) + kb * ((v1 + 0.14) - (v0 + 1.45)) / n_bv
+                mb.cyl_z("stainless", u0 - 0.12, bv, 0.015, zg + 0.022, zg + 1.04, segs=6)
+            for rz0, rz1 in ((0.022, 0.076), (0.36, 0.395), (0.69, 0.725), (1.02, 1.065)):
+                mb.box("stainless", u0 - 0.14, u0 - 0.10, v0 + 1.43, v1 + 0.11, zg + rz0, zg + rz1)
         zf_top = FL_Z[n_floors]
         mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v0 + 0.12, v0 + 1.45, zf_top - 0.26, zf_top - 0.018)
         mb.box("terrazzo", u0 + 0.16, u1 - 0.16, v0 + 0.14, v0 + 1.43, zf_top - 0.012, zf_top + 0.008)
+        # Top-floor guardrail closing unused flight opening edge (v = v0 + 1.45, u = u0 - 0.12 .. uc - 0.08)
+        for kb in range(8):
+            bu = (u0 - 0.12) + kb * ((uc - 0.08) - (u0 - 0.12)) / 7.0
+            mb.cyl_z("stainless", bu, v0 + 1.43, 0.015, zf_top + 0.014, zf_top + 1.04, segs=6)
+        for rz0, rz1 in ((0.36, 0.395), (0.69, 0.725), (1.02, 1.065)):
+            mb.box("stainless", u0 - 0.12, uc - 0.06, v0 + 1.41, v0 + 1.45, zf_top + rz0, zf_top + rz1)
         mb.box("led_linear", u0 + 0.45, u1 - 0.45, v0 + 0.65, v0 + 0.85, zf_top + 3.45, zf_top + 3.52)
 
     # =====================================================================
@@ -2144,12 +2310,13 @@ def build_interior(coll):
     # Structural limestone/oak columns supporting Floor 1 mezzanine edge at u = -11.0 (wide clear span framing Wood Commons plaque!)
     for cv in (-13.2, -9.2, -1.2, 1.6):
         mb.box("oak_wood", -11.25, -10.75, cv - 0.25, cv + 0.25, 0.048, 7.40)
-    # Wrap interior faces of BOTH NW (+v) and SW (-v) portal return piers in smooth plaster (eliminates ALL raw interior brick strips!)
-    mb.box("plaster_wall", -27.24, -25.98, 1.78, 1.84, 0.05, 7.42)
-    mb.box("plaster_wall", -26.44, -25.96, 2.26, 2.33, 0.05, 7.42)
-    mb.box("plaster_wall", -26.02, -25.96, 1.84, 2.26, 0.05, 7.42)
-    mb.box("plaster_wall", -27.24, -25.98, -15.66, -15.60, 0.05, 7.42)
-    mb.box("plaster_wall", -26.02, -25.96, -16.06, -15.66, 0.05, 7.42)
+    # Wrap interior faces of BOTH NW (+v) and SW (-v) portal return piers AND Zone B/D corner jambs in smooth plaster (INT-R04-2: eliminates ALL vertical brick slivers!)
+    mb.box("plaster_wall", -27.24, -26.012, 1.78, 1.84, 0.05, 7.42)
+    mb.box("plaster_wall", -26.44, -26.012, 2.26, 2.33, 0.05, 7.42)
+    mb.box("plaster_wall", -26.008, -25.972, 1.84, 2.685, 0.05, 7.42)
+    mb.box("plaster_wall", -26.008, -25.972, 2.26, 2.685, 7.46, 15.94)
+    mb.box("plaster_wall", -27.24, -26.032, -15.66, -15.60, 0.05, 7.42)
+    mb.box("plaster_wall", -26.028, -25.972, -16.505, -15.66, 0.05, 7.42)
     # Floor 1 Mezzanine glass & oak balustrade overlooking Wood Commons (east edge u=-11.0 AND north edge v=+2.15!)
     mb.box("oak_wood", -11.12, -10.94, -13.6, 2.0, 5.02, 5.10)
     mb.box("glass", -11.05, -11.01, -13.5, 1.9, 4.08, 5.00)
@@ -2626,29 +2793,75 @@ def build_interior(coll):
                 led_bar(lu - 2.4, lu + 2.4, lv - 0.10, lv + 0.10, zc)
         elif fl == 2:
             # 2nd-Floor Student Study Lounge opening directly onto M. Katherine Banks Green Roof (v = +2.28)!
-            # Densely furnished w/ linear carpet tile, 8 smooth green armchairs, coffee tables, study tables w/ laptops & greenery!
-            mb.box("carpet_gray", -4.4, 12.6, 2.7, 13.0, zf + 0.008, zf + 0.024)
+            # INT-R04-1: Continuous dark rubber cove baseboard sealing the exterior window wall seam + dense lounge/study furnishing + sustainability display board!
+            mb.box("carpet_gray", -4.4, 12.6, 2.695, 13.0, zf + 0.008, zf + 0.024)
+            # Continuous dark charcoal rubber cove baseboard + door threshold along entire F2 exterior Green Roof window wall (0 brick peeking & 0 coplanar!)
+            mb.box("baseboard", -4.55, 4.56, 2.712, 2.734, zf + 0.028, zf + 0.145)
+            mb.box("baseboard", 6.84, 22.50, 2.712, 2.734, zf + 0.028, zf + 0.145)
+            mb.box("baseboard", -4.55, 4.56, 2.692, 2.708, zf + 0.028, zf + 0.051)
+            mb.box("baseboard", 6.84, 22.50, 2.692, 2.708, zf + 0.028, zf + 0.051)
+            mb.box("alum_bronze", 4.62, 6.78, 2.66, 2.734, zf + 0.028, zf + 0.044)
+            # Framed M. Katherine Banks Green Roof Laboratory Sustainability Display Board on right wall pier (u=7.25..8.85) + walnut slat feature on left pier!
+            mb.box("alum_bronze", 7.20, 8.90, 2.714, 2.748, zf + 1.12, zf + 2.34)
+            mb.sign_panel("sign_greenroof", 7.26, 8.84, 2.754, 2.754, zf + 1.18, zf + 2.28, '+v')
+            mb.box("oak_wood", 7.15, 8.95, 2.714, 2.94, zf + 0.88, zf + 0.93)
+            # Left wall pier warm oak vertical acoustic slat accent + Purdue sustainability sign
+            for su_sl in range(9):
+                slu = 2.42 + su_sl * 0.15
+                mb.box("oak_wood", slu, slu + 0.075, 2.714, 2.745, zf + 0.155, zf + 3.16)
+            # 1) Left-Center Foreground Lounge Seating Cluster (warm woven area rug, 2-seat sculpted green sofa, 2 Swanlund armchairs, oak coffee table w/ laptop & binders!)
+            mb.box("lounge_rug", 1.15, 4.55, 4.75, 8.15, zf + 0.029, zf + 0.037)
+            # 2-Seat Modern Green Upholstered Lounge Sofa at (u=1.82, v=6.45) facing +u
+            zb_s = zf + 0.039
+            for (lsu, lsv) in ((1.52, 5.65), (2.12, 5.65), (1.52, 7.25), (2.12, 7.25)):
+                mb.cyl_z("oak_wood", lsu, lsv, 0.026, zb_s + 0.004, zb_s + 0.16, segs=10)
+            mb.box("chair_green", 1.44, 2.20, 5.56, 7.34, zb_s + 0.165, zb_s + 0.44)   # sofa seat cushion base
+            mb.box("chair_green", 1.44, 1.66, 5.56, 7.34, zb_s + 0.445, zb_s + 0.84)   # sofa backrest
+            mb.box("chair_green", 1.44, 2.20, 5.44, 5.555, zb_s + 0.165, zb_s + 0.64)  # south armrest
+            mb.box("chair_green", 1.44, 2.20, 7.345, 7.46, zb_s + 0.165, zb_s + 0.64)  # north armrest
+            # 2 Sculpted Curved Green Armchairs completing the central conversation cluster
+            add_tub_armchair(3.75, 5.30, zf + 0.037, face_ang=2.55)
+            add_tub_armchair(3.75, 7.55, zf + 0.037, face_ang=-2.55)
+            # Low Warm Oak & Dark-Steel Coffee Table on the area rug w/ open laptop & architectural binders
+            mb.box("oak_wood", 2.52, 3.24, 5.88, 7.02, zb_s + 0.42, zb_s + 0.46)
+            for (cu_l, cv_l) in ((2.60, 5.96), (3.16, 5.96), (2.60, 6.94), (3.16, 6.94)):
+                mb.box("steel_dark", cu_l - 0.022, cu_l + 0.022, cv_l - 0.022, cv_l + 0.022, zb_s + 0.004, zb_s + 0.416)
+            mb.box("steel_dark", 2.74, 3.04, 6.12, 6.38, zb_s + 0.465, zb_s + 0.482)
+            mb.box("screen_dark", 2.74, 2.78, 6.12, 6.38, zb_s + 0.484, zb_s + 0.67)
+            mb.box("accent_teal", 2.76, 3.04, 6.56, 6.84, zb_s + 0.465, zb_s + 0.495)
+            mb.box("laminate_white", 2.79, 3.01, 6.59, 6.81, zb_s + 0.499, zb_s + 0.518)
+            # 2) Right-Center Collaborative Oak Study Table (u=6.7..9.1, v=4.9..6.0) + 6 Contoured Ergo Chairs + 2 Laptops!
+            tu_c, tv_c = 7.90, 5.45
+            mb.box("oak_wood", tu_c - 1.20, tu_c + 1.20, tv_c - 0.58, tv_c + 0.58, zf + 0.72, zf + 0.77)
+            mb.box("steel_dark", tu_c - 1.02, tu_c - 0.94, tv_c - 0.46, tv_c + 0.46, zf + 0.028, zf + 0.715)
+            mb.box("steel_dark", tu_c + 0.94, tu_c + 1.02, tv_c - 0.46, tv_c + 0.46, zf + 0.028, zf + 0.715)
+            mb.box("alum_bronze", tu_c - 0.32, tu_c + 0.32, tv_c - 0.04, tv_c + 0.04, zf + 0.774, zf + 0.792)  # power/data grommet strip
+            for lap_u in (tu_c - 0.72, tu_c + 0.68):
+                mb.box("steel_dark", lap_u - 0.17, lap_u + 0.17, tv_c - 0.38, tv_c - 0.12, zf + 0.775, zf + 0.795)
+                mb.box("screen_dark", lap_u - 0.17, lap_u + 0.17, tv_c - 0.12, tv_c - 0.08, zf + 0.796, zf + 1.02)
+            for cu_c in (tu_c - 0.75, tu_c, tu_c + 0.75):
+                add_ergo_chair(cu_c, tv_c - 0.86, zf + 0.02, face_dir='+v', seat_mat="chair_black")
+                add_ergo_chair(cu_c, tv_c + 0.86, zf + 0.02, face_dir='-v', seat_mat="chair_black")
+            # Additional perimeter armchair clusters (far-left & far-right wings for full cutaway density)
             for (lu, lv, ang) in ((-2.4, 5.2, 0.8), (-0.4, 5.2, 2.3), (-2.4, 7.8, -0.8), (-0.4, 7.8, -2.3),
-                                  (8.2, 5.2, 0.8), (10.4, 5.2, 2.3), (8.2, 7.8, -0.8), (10.4, 7.8, -2.3)):
+                                  (10.6, 5.2, 2.3), (10.6, 7.8, -2.3)):
                 add_tub_armchair(lu, lv, zf + 0.024, face_ang=ang)
-            for (tu, tv) in ((-1.4, 6.5), (9.3, 6.5)):
-                mb.cyl_z("laminate_white", tu, tv, 0.56, zf + 0.44, zf + 0.48, segs=24)
-                mb.cyl_z("steel_dark", tu, tv, 0.04, zf + 0.06, zf + 0.44, segs=10)
-                mb.cyl_z("steel_dark", tu, tv, 0.24, zf + 0.028, zf + 0.06, segs=16)
-            for (tu, tv) in ((2.0, 10.4), (5.8, 10.4), (9.6, 10.4)):
+            mb.cyl_z("laminate_white", -1.4, 6.5, 0.56, zf + 0.44, zf + 0.48, segs=24)
+            mb.cyl_z("steel_dark", -1.4, 6.5, 0.04, zf + 0.06, zf + 0.44, segs=10)
+            mb.cyl_z("steel_dark", -1.4, 6.5, 0.24, zf + 0.028, zf + 0.06, segs=16)
+            for (tu, tv) in ((0.2, 10.7), (6.8, 10.6), (10.2, 10.6)):
                 mb.box("oak_wood", tu - 1.15, tu + 1.15, tv - 0.58, tv + 0.58, zf + 0.72, zf + 0.77)
                 mb.box("steel_dark", tu - 0.96, tu - 0.88, tv - 0.46, tv + 0.46, zf + 0.028, zf + 0.715)
                 mb.box("steel_dark", tu + 0.88, tu + 0.96, tv - 0.46, tv + 0.46, zf + 0.028, zf + 0.715)
-                # Open laptops on study tables
                 mb.box("steel_dark", tu - 0.45, tu - 0.10, tv - 0.14, tv + 0.12, zf + 0.775, zf + 0.795)
-                mb.box("screen_dark", tu - 0.45, tu - 0.10, tv + 0.10, tv + 0.14, zf + 0.795, zf + 1.02)
+                mb.box("screen_dark", tu - 0.45, tu - 0.10, tv + 0.10, tv + 0.14, zf + 0.796, zf + 1.02)
                 add_ergo_chair(tu - 0.50, tv - 0.86, zf + 0.02, face_dir='+v', seat_mat="chair_black")
                 add_ergo_chair(tu + 0.50, tv - 0.86, zf + 0.02, face_dir='+v', seat_mat="chair_black")
                 add_ergo_chair(tu - 0.50, tv + 0.86, zf + 0.02, face_dir='-v', seat_mat="chair_black")
                 add_ergo_chair(tu + 0.50, tv + 0.86, zf + 0.02, face_dir='-v', seat_mat="chair_black")
-            # Lush sculpted indoor ficus plants flanking the Green Roof terrace doors
-            for pu in (3.6, 7.6):
-                add_indoor_ficus(pu, 3.25, zf + 0.024)
+            # Lush sculpted indoor ficus plants flanking the Green Roof terrace doors & sustainability display board
+            for pu in (4.05, 9.15):
+                add_indoor_ficus(pu, 3.22, zf + 0.024)
             led_bar(-3.5, 11.5, 5.8, 6.0, zc)
             led_bar(-3.5, 11.5, 9.8, 10.0, zc)
             hvac_diffuser(0.5, 7.5, zc); hvac_diffuser(8.5, 7.5, zc)
