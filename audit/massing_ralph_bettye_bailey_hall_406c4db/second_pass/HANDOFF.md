@@ -9,7 +9,8 @@ Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lea
 - Brief section 4 current-load note (14:15 EST): main-lane jobs now take 1-2 h, so the work is split into two queued jobs (at most 2 per building):
   - Job 1 (background task-95, queue position 2, default 3600 s timeout) runs `baseline_next30/driver_spec.json` (restructured 19:25Z while still queued): r01 build -> fresh-open -> inspect -> iteration renders (roof, northwest, southeast at 700 px / 8 samples) into `r01/iter/` -> r01 matched views at iteration quality (`r01/cams_iter.json`) into `r01/matched/` -> baseline iteration renders into `baseline_next30/iter/`.
   - Job 2 (background task-530, queued last, `--timeout 14400 --wait 36000`) runs `jobs/job2_spec.json` when it gets a slot: a SHA guard (`tools/guard_sha.py`, placeholder value that always fails until I set it), then the official 13-view set of the revision, the official baseline set, and the cutaways. Edit the spec after job 1: either guard = r01 SHA, or an r02 build + checks + official set.
-- Research: RESEARCH READY 818d30ec, ANSWER 1, ANSWER 2 (8b55b8d0, homography-rectified schedules). No open requests. Next request number: 3.
+- Research: RESEARCH READY 818d30ec, ANSWER 1, ANSWER 2 (8b55b8d0, homography-rectified schedules). RESEARCH REQUEST 3 sent ~19:45Z (west planter curbs + ADA ramp + step/handrail details, which r01 lacks; optional roof crickets and south Floor 2 evidence); 45-min silence timer set. Next request number: 4.
+- Reviewer prompt template (brief section 10 fields, rule 1 skill line): `cache/<id>/tmp/reviewer_prompt_template.md` (fill REV, SHA, TYPE, FOLDER, CACHE).
 - No reviews yet.
 
 ## r01 model (details and estimates in change_log.md)
