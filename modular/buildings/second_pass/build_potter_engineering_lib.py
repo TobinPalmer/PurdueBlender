@@ -379,6 +379,8 @@ def make_materials():
     plain("POTR_SP_Bollard_Yellow", (0.80, 0.55, 0.02), 0.45)
     plain("POTR_SP_Rail_Metal", (0.10, 0.10, 0.11), 0.4, 0.8)
     plain("POTR_SP_Equipment", (0.50, 0.52, 0.53), 0.5, 0.4)
+    plain("POTR_SP_AC_Unit_White", (0.72, 0.72, 0.69), 0.45, 0.1)  # r02: north-face window AC units (2017 photos)
+    plain("POTR_SP_AC_Unit_Grille", (0.36, 0.37, 0.37), 0.6, 0.3)
     plain("POTR_SP_Planting", (0.05, 0.10, 0.035), 0.9, 0, 0.5, 6)
     plain("POTR_SP_Mulch", (0.07, 0.045, 0.03), 1.0)
     plain("POTR_SP_Interior_Wall", (0.66, 0.64, 0.58), 0.9)

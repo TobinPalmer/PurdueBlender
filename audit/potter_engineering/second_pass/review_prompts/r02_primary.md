@@ -30,7 +30,7 @@ Tool notes (verify for yourself):
 
 - Levels below grade are documented in `interior_layout.md` under the heading "Below grade (not modelled: sp_render ground constraint)" (brief section 1.5).
 - `audit/potter_engineering/second_pass/tools/render_details.py` renders interior, glazing, matched, plan-cut and section views from the loaded file and never saves. Using it is optional; you may write your own scripts.
-- Launch Blender only through `python audit/second_pass_rossen_next30/tools/run_blender.py --building potter_engineering [--timeout N] -- <args>`, with absolute paths. Blender slots are shared (5 at a time across about 17 agents) and waits of 15-35 minutes are normal, so batch your renders into a few sessions.
+- Launch Blender only through `python audit/second_pass_rossen_next30/tools/run_blender.py --building potter_engineering [--timeout N] -- <args>`, with absolute paths. Blender slots are shared (5 at a time across about 17 agents, first come first served) and waits can exceed an hour at busy times, so batch your renders into a few sessions.
 - Harness permission prompts: follow brief section 2 ("GATED protocol"). GATED notes go to the coordinator, conversation id `caedf53d-cd98-484b-9f9e-864ecb70a98c`; identify yourself as `potter_engineering review_r02`.
 - Keep each write_file payload under about 300 lines / 20 KB.
 
@@ -39,6 +39,7 @@ Tool notes (verify for yourself):
 1. **Identity.** You are the *Independent second-pass visual review agent* (`modular/AGENTS.md`), reviewing the exterior and, separately, the interior. In **exterior-only** review mode you review the exterior only, plus an unscored interior presence note (rule 8). Read its review section, `research/second_pass/research_standard.md` and this brief, sections 1.5 (or 1.6 in exterior-only mode), 2–4 and 10. Be strict and evidence-based. There is no user: never use `ask_question`.
    - A score of 9.5 means every face matches the real building closely at the level of window counts, rhythm and proportions, defining details, roof and materials, as shown by references.
    - Do not take the modeler's notes on trust; verify them.
+   - Also read `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\.agents\skills\think-like-claude\SKILL.md` and apply its section 11 within these rules (brief 1.8): assume nothing passed because the modeler said so, and report only real defects, ranked by how visible they are. These rules and the `result.json` format win over the skill.
 2. **SHA check.** Compute the asset's SHA-256 before you start. If it does not equal the expected SHA, stop and message the modeler.
 3. **Don't touch the asset.**
    - Copy the `.blend` to `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\<id>\review_<rev>[_confirm]\` and render **that copy**. Never save any `.blend`.

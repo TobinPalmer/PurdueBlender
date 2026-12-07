@@ -21,6 +21,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Paused ~15:12Z for the laptop restart (coordinator request). r01 built, never reviewed, superseded by brief 1.5. Next: build r02 (rev=r02 build_check.json), renders, primary review r02. See HANDOFF.md.",
-  "updated_at": "2026-12-07T15:12:00Z"
+  "notes": "r02 build + review render set queued in one Blender session (tools/plans/build_final.json, FIFO slot queue). r02 = brief 1.5 below-grade removal + north-face window AC units (item 20) + room 141 bench/camera. r01 built, never reviewed, superseded. Split research mode (brief 1.7) from 17:37Z: research lead 1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35, RESEARCH REQUESTs 1-6 sent. Item 19 re-checked with a tower-calibrated LiDAR edge fit (8f2946d5). Next: verify r02 outputs, commit, primary review r02. See HANDOFF.md.",
+  "updated_at": "2026-12-07T17:50:00Z"
 }

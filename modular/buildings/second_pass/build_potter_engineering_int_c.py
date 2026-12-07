@@ -212,7 +212,9 @@ def room_141_lab():
         box(a, x, 22.68, z, x + 2.4, 23.08, z + 1.2, SHELF)
         for zs in (z + 0.3, z + 0.75):
             box(a, x + 0.05, 22.7, zs, x + 2.35, 23.0, zs + 0.3, BOOKS)
-    box(a, 23.0, 30.5, z, 25.0, 32.0, z + 1.4, EQUIP)  # test rig / cabinet
+    bench(a, 22.6, 30.6, 25.6, 31.5, z, shelf=True)  # r02: tool bench (was a plain 1.4 m equipment block)
+    for x in (23.2, 24.1, 25.0):
+        stool(a, x, 30.05, z)
 
 
 def room_205_spine():
