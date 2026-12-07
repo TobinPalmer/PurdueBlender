@@ -1,0 +1,25 @@
+{
+  "building_id": "potter_engineering",
+  "rank": 8,
+  "agent_conversation_id": "1463f8f8-c3e0-48b5-8ca0-fa6236444b1b",
+  "mode": "exterior_and_interior",
+  "interior_status": {
+    "level": "complete",
+    "summary": "r01 rebuilds the interior from the registered 2016 plans: basement, mezzanine M060, F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors, stairs in both D towers and shafts 1S03/1S04/1S05/4S04, elevators, furnished signature spaces (K.S. Fu Room 234, Malott Commons, room 141 POTR lab, room-205 vignette kept). Partitions +/-0.5 m; furnishing and door positions are estimates.",
+    "evidence": ["plans_2016", "study_text", "smart_lab_facilities", "lidar_2018"],
+    "checked_revision": null
+  },
+  "phase": "building",
+  "current_revision": "r01",
+  "current_asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T12:38:00Z"
+}

@@ -1,0 +1,319 @@
+"""Potter Engineering second pass: roof, penthouse, entrances, dock, lean-to, plaza deck, 1S05 (exterior part B)."""
+import math
+
+from mathutils import Vector
+
+from build_potter_engineering_lib import (SMOOTH, Frame, add_poly, box, bucket, fbox, prism, quad_up, rects_minus, seg_frame, shrub)
+from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, ZR, holes_wall, window_unit, door_unit)
+
+MEM, EQ, RAIL = "POTR_SP_Roof_Membrane", "POTR_SP_Equipment", "POTR_SP_Rail_Metal"
+RED, PLANT, MULCH, BOLL = "POTR_SP_RedMetal_StandingSeam", "POTR_SP_Planting", "POTR_SP_Mulch", "POTR_SP_Bollard_Yellow"
+AHU, LIGHT, DECK = "POTR_SP_Interior_AHU", "POTR_SP_Interior_LightPanel", "POTR_SP_Interior_SteelDeck"
+
+# Plan rectangles of the full-height block (x0, y0, x1, y1, exterior flags W, S, E, N)
+RECTS = [
+    (8.7, -7.5, 18.3, 42.0, (1, 1, 0, 1)),
+    (18.3, -7.5, 25.4, 2.15, (0, 1, 1, 0)),
+    (18.3, 2.15, 25.4, 42.0, (0, 0, 0, 0)),
+    (18.3, 42.0, 25.4, 51.75, (1, 0, 0, 1)),
+    (25.4, 2.15, 48.3, 51.75, (0, 1, 0, 1)),
+    (48.3, 2.15, 52.7, 51.75, (0, 0, 0, 0)),
+    (52.7, 2.67, 58.3, 51.19, (0, 1, 1, 1)),
+]
+ROOF_HOLES = [(15.5, 33.6, 18.3, 37.9)]  # 4S04 stair to the penthouse arm
+PH_STRIP = (27.3, 11.0, 39.9, 43.0)
+PH_ARM = (15.0, 31.0, 27.3, 39.0)
+
+
+def plate_rects(inset):
+    return [(x0 + w * inset, y0 + s * inset, x1 - e * inset, y1 - n * inset) for x0, y0, x1, y1, (w, s, e, n) in RECTS]
+
+
+def under(mat_top, mat_bot):
+    return lambda nn: mat_bot if nn.z < -0.9 else (mat_top if nn.z > 0.9 else None)
+
+
+def cyl(acc, cx, cy, r, z0, z1, mat, n=16):
+    prism(acc, [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n), z0) for k in range(n)], (0, 0, z1 - z0), mat)
+
+
+def rail_run(acc, p0, p1, h=0.92, posts=2):
+    p0, p1 = Vector(p0), Vector(p1)
+    for k in range(posts):
+        q = p0.lerp(p1, k / max(1, posts - 1))
+        box(acc, q.x - 0.025, q.y - 0.025, q.z, q.x + 0.025, q.y + 0.025, q.z + h, RAIL)
+    a = p0 + Vector((0, 0, h))
+    d = p1 - p0
+    side = Vector((-d.y, d.x, 0)).normalized() * 0.025
+    up = Vector((0, 0, 0.025))
+    prism(acc, [a - side - up, a + side - up, a + side + up, a - side + up], d, RAIL)
+
+
+def paneled(acc, F, s0, s1, d0, d1, z0, z1, pitch=1.5):
+    fbox(acc, F, s0, s1, d0, d1, z0, z1, PRE)
+    n = max(1, round((s1 - s0) / pitch))
+    for k in range(1, n):
+        s = s0 + (s1 - s0) * k / n
+        fbox(acc, F, s - 0.008, s + 0.008, d1, d1 + 0.004, z0 + 0.01, z1 - 0.01, FR)
+
+
+def steps_down(acc, x0, x1, y_edge, direction, top=0.61, n=4, g=0.3, along="y"):
+    """Concrete steps from a landing edge down to grade 0 (n risers, n-1 step blocks)."""
+    h = top / n
+    for i in range(n - 1):
+        a, b = y_edge + direction * i * g, y_edge + direction * (i + 1) * g
+        z = top - (i + 1) * h
+        if along == "y":
+            box(acc, x0, a, 0.0, x1, b, z, CONC)
+        else:
+            box(acc, a, x0, 0.0, b, x1, z, CONC)
+
+
+def build_roof():
+    acc = bucket("POTR_SP_Ext_Roof_Membrane", "E")
+    for r in plate_rects(0.3):
+        for (x0, y0, x1, y1) in rects_minus(r, ROOF_HOLES):
+            box(acc, x0, y0, 13.06, x1, y1, ZR, MEM, under(MEM, CONC))
+    eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
+    # grouped equipment / vents seen in the overhead and LiDAR (positions approximate)
+    box(eq, 40.0, 32.0, ZR, 46.0, 37.0, 15.0, EQ)
+    box(eq, 40.3, 32.3, 15.0, 45.7, 36.7, 15.2, EQ)
+    for x in (41.5, 43.0, 44.5):
+        cyl(eq, x, 34.5, 0.55, 15.2, 15.55, EQ)
+    box(eq, 41.0, 20.0, ZR, 46.0, 22.0, 14.6, EQ)
+    box(eq, 12.0, 23.0, ZR, 13.0, 27.0, 14.3, EQ)
+    for (x, y) in ((26.5, 44.0), (37.0, 44.0), (30.0, 46.5), (44.0, 46.0)):
+        cyl(eq, x, y, 0.3, ZR, 14.2, EQ, 12)
+        cyl(eq, x, y, 0.42, 14.2, 14.35, EQ, 12)
+    # roof hatch + drains
+    box(eq, 47.0, 26.0, ZR, 47.9, 27.0, 14.0, EQ)
+
+
+def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
+    F, L = seg_frame(x0, y0, x1, y1)
+    nb = max(1, round(L / 3.25))
+    m = L / nb
+    holes = []
+    if windows and z0 < 15.3:
+        holes = [(m * (i + 0.5) - 0.3, m * (i + 0.5) + 0.3, 15.3, 15.9) for i in range(nb)]
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, holes, PRE, mat_in=WALL)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, zroof, ztop, [], PRE)
+    fbox(acc, F, -0.02, L + 0.02, -0.34, 0.06, ztop, ztop + 0.08, COP)
+    for i in range(1, nb):
+        fbox(acc, F, m * i - 0.1, m * i + 0.1, 0.0, 0.12, z0, ztop, PRE)
+    for (a, b, za, zb) in holes:
+        window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
+
+
+def build_penthouse():
+    acc = bucket("POTR_SP_Ext_Penthouse_Precast", "E")
+    accg = bucket("POTR_SP_Ext_Penthouse_Window_Glass", "Est")
+    accfr = bucket("POTR_SP_Ext_Penthouse_Window_Frames", "Est")
+    accr = bucket("POTR_SP_Ext_Penthouse_Roof", "E")
+    sx0, sy0, sx1, sy1 = PH_STRIP
+    ax0, ay0, ax1, ay1 = PH_ARM
+    S_TOP, S_ROOF, A_TOP, A_ROOF = 18.9, 18.3, 18.0, 17.2
+    ph_wall(acc, accg, accfr, sx0, sy0, sx1, sy0, ZR, S_ROOF - 0.3, S_TOP)
+    ph_wall(acc, accg, accfr, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP)
+    ph_wall(acc, accg, accfr, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP)
+    ph_wall(acc, accg, accfr, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP)
+    ph_wall(acc, accg, accfr, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
+    ph_wall(acc, accg, accfr, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
+    ph_wall(acc, accg, accfr, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
+    ph_wall(acc, accg, accfr, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP)
+    ph_wall(acc, accg, accfr, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP, windows=False)
+    box(accr, sx0 + 0.28, sy0 + 0.28, S_ROOF - 0.3, sx1 - 0.28, sy1 - 0.28, S_ROOF, MEM, under(MEM, DECK))
+    box(accr, ax0 + 0.28, ay0 + 0.28, A_ROOF - 0.3, sx0 + 0.3, ay1 - 0.28, A_ROOF, MEM, under(MEM, DECK))
+    # roof-top items on the penthouse
+    eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
+    for (x, y) in ((31.0, 18.0), (36.0, 18.0), (33.5, 30.0), (31.0, 38.0)):
+        box(eq, x - 0.8, y - 0.8, S_ROOF, x + 0.8, y + 0.8, S_ROOF + 0.9, EQ)
+        cyl(eq, x, y, 0.5, S_ROOF + 0.9, S_ROOF + 1.1, EQ)
+    # penthouse interior: floor finish, air handlers, ducts, lights
+    ins = bucket("POTR_SP_Interior_Penthouse_Floor", "Est")
+    for r in ((sx0 + 0.3, sy0 + 0.3, sx1 - 0.3, sy1 - 0.3), (ax0 + 0.3, ay0 + 0.3, sx0 + 0.3, ay1 - 0.3)):
+        for (x0, y0, x1, y1) in rects_minus(r, ROOF_HOLES):
+            quad_up(ins, x0, y0, x1, y1, ZR + 0.004, CONC)
+    ah = bucket("POTR_SP_Interior_Penthouse_AHUs", "Est")
+    for (x0, y0, x1, y1, h) in ((29.0, 13.5, 37.6, 19.5, 2.7), (29.0, 22.0, 37.6, 28.0, 2.7), (29.4, 32.5, 37.6, 40.6, 2.9),
+                                (19.6, 32.0, 26.2, 34.9, 2.0), (19.6, 35.8, 26.2, 38.3, 2.0)):
+        box(ah, x0, y0, ZR + 0.15, x1, y1, ZR + 0.15 + h, AHU)
+        box(ah, x0 - 0.1, y0 - 0.1, ZR, x1 + 0.1, y1 + 0.1, ZR + 0.15, CONC)
+        for k in range(1, int((x1 - x0) / 1.6)):
+            x = x0 + k * 1.6
+            box(ah, x - 0.02, y0 - 0.03, ZR + 0.3, x + 0.02, y0, ZR + h, FR)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        top = (S_ROOF if x0 >= sx0 else A_ROOF) - 0.3
+        box(ah, cx - 0.7, cy - 0.6, ZR + 0.15 + h, cx + 0.7, cy + 0.6, top, EQ)
+    for (x0, x1, y, z) in ((28.5, 38.5, 21.0, S_ROOF - 0.35), (28.5, 38.5, 30.5, S_ROOF - 0.35), (16.5, 26.5, 35.4, A_ROOF - 0.35)):
+        box(ah, x0, y - 0.6, z - 0.9, x1, y + 0.6, z, EQ)
+    lt = bucket("POTR_SP_Interior_Penthouse_Lights", "Est")
+    for y in (14.0, 20.5, 26.5, 31.0, 36.5, 41.5):
+        for x in (29.0, 33.6, 38.2):
+            box(lt, x - 0.6, y - 0.08, S_ROOF - 0.42, x + 0.6, y + 0.08, S_ROOF - 0.36, LIGHT)
+    for x in (17.0, 21.5, 25.5):
+        box(lt, x - 0.6, 31.6, A_ROOF - 0.42, x + 0.6, 31.76, A_ROOF - 0.36, LIGHT)
+
+
+def build_entrances():
+    can = bucket("POTR_SP_Ext_Entrance_Canopies", "E")
+    site = bucket("POTR_SP_Ext_Entrance_Steps_Landings", "E")
+    rail = bucket("POTR_SP_Ext_Entrance_Rails", "Est")
+    pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
+    # --- NE corner entrance (doors in the NE bay, y 51.19) ---
+    box(can, 53.0, 51.19, 3.55, 57.0, 54.0, 3.85, PRE, under(MEM, PRE))
+    paneled(can, Frame(57.0, 54.0, -1, 0), 0.0, 4.0, -0.2, 0.0, 3.1, 4.0)
+    paneled(can, Frame(57.0, 51.19, 0, 1), 0.0, 2.81, -0.2, 0.0, 3.1, 4.0)
+    paneled(can, Frame(53.0, 54.0, 0, -1), 0.0, 2.81, -0.2, 0.0, 3.1, 4.0)
+    for x in (53.35, 56.65):
+        box(can, x - 0.14, 53.45, 0.61, x + 0.14, 53.73, 3.1, PRE)
+    box(site, 52.9, 51.19, 0.0, 57.4, 53.9, 0.61, CONC)
+    steps_down(site, 53.6, 56.8, 53.9, +1)
+    for x in (53.75, 56.65):
+        rail_run(rail, (x, 53.9, 0.61), (x, 54.8, 0.15), posts=2)
+    rail_run(rail, (52.95, 51.4, 0.61), (52.95, 53.85, 0.61), posts=3)
+    rail_run(rail, (57.35, 51.4, 0.61), (57.35, 53.85, 0.61), posts=3)
+    for (x0, y0, x1, y1) in ((57.45, 51.19, 58.6, 54.6),):
+        box(pl, x0, y0, 0.0, x1, y1, 0.15, MULCH)
+        for k in range(int((x1 - x0) / 0.55) + 1):
+            for j in range(int((y1 - y0) / 0.55) + 1):
+                cx, cy = x0 + 0.27 + k * 0.55 + 0.05 * math.sin(3.1 * j + k), y0 + 0.27 + j * 0.55
+                if cx < x1 - 0.1 and cy < y1 - 0.1:
+                    shrub(pl, cx, cy, 0.12, 0.30 + 0.04 * ((k + 2 * j) % 3), 0.42 + 0.08 * ((k + j) % 3), PLANT, seed=k * 7 + j)
+    # --- SE corner entrance (doors in the SE bay, y 2.67) ---
+    box(can, 54.0, -2.0, 3.55, 58.8, 2.67, 3.85, PRE, under(MEM, PRE))
+    paneled(can, Frame(54.0, -2.0, 1, 0), 0.0, 4.8, -0.2, 0.0, 3.1, 4.0)
+    paneled(can, Frame(58.8, -2.0, 0, 1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0)
+    paneled(can, Frame(54.0, 2.67, 0, -1), 0.0, 4.67, -0.2, 0.0, 3.1, 4.0)
+    for x in (54.35, 58.45):
+        box(can, x - 0.15, -1.85, 0.61, x + 0.15, -1.55, 3.1, PRE)
+    box(site, 52.7, -0.6, 0.0, 58.8, 2.67, 0.61, CONC)
+    steps_down(site, 52.7, 58.8, -0.6, -1, n=4)
+    for x in (53.2, 55.75, 58.3):
+        rail_run(rail, (x, -0.6, 0.61), (x, -1.5, 0.15), posts=2)
+    rail_run(rail, (58.75, -0.5, 0.61), (58.75, 2.5, 0.61), posts=3)
+
+
+def build_dock():
+    acc = bucket("POTR_SP_Ext_Dock_Canopy", "E")
+    plat = bucket("POTR_SP_Ext_Dock_Platform", "Est")
+    box(acc, 6.0, 42.0, 4.5, 18.3, 46.5, 4.9, CONC, under(MEM, CONC))
+    paneled(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.25, 0.0, 4.1, 5.3, 1.55)
+    paneled(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.25, 0.0, 4.1, 5.3, 1.5)
+    fbox(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.28, 0.03, 5.3, 5.38, COP)
+    fbox(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.28, 0.03, 5.3, 5.38, COP)
+    for (x, y) in ((6.35, 46.1), (10.3, 46.1), (14.3, 46.1), (6.35, 42.4)):
+        box(acc, x - 0.2, y - 0.2, 0.0, x + 0.2, y + 0.2, 4.5, CONC)
+    box(plat, 8.7, 42.0, 0.0, 18.3, 44.5, 0.61, CONC)
+    for x in (9.5, 11.5, 13.5, 15.5, 17.3):
+        box(plat, x - 0.25, 44.5, 0.12, x + 0.25, 44.62, 0.55, "POTR_SP_Interior_Furniture_Dark")
+    rail_run(bucket("POTR_SP_Ext_Entrance_Rails", "Est"), (8.9, 42.2, 0.61), (8.9, 44.3, 0.61), posts=3)
+    for (x, y) in ((8.45, 44.8), (12.0, 44.9), (15.0, 44.9), (18.0, 44.8)):
+        cyl(bucket("POTR_SP_Ext_Dock_Bollards", "E"), x, y, 0.14, 0.0, 1.1, BOLL, 12)
+
+
+def red_uv(p, n):
+    if abs(n.x) > 0.7:
+        return (p.z, p.y)
+    return (p.y if abs(n.z) > 0.3 else p.z, p.x)
+
+
+def build_leanto():
+    acc = bucket("POTR_SP_Ext_NW_RedMetal_LeanTo", "E")
+    x0, x1, y0, y1, zh, zl = 18.5, 22.5, 51.75, 55.1, 2.4, 1.2
+    prism(acc, [(x0 - 0.05, y0, zh), (x1 + 0.05, y0, zh), (x1 + 0.05, y1 + 0.08, zl - 0.03), (x0 - 0.05, y1 + 0.08, zl - 0.03)], (0, 0, 0.05), RED, uvfn=red_uv)
+    k = 0
+    while x0 + k * 0.4 <= x1:
+        x = x0 + k * 0.4
+        prism(acc, [(x, y0, zh + 0.05), (x, y1 + 0.08, zl + 0.02), (x, y1 + 0.08, zl + 0.06), (x, y0, zh + 0.09)], (0.025, 0, 0), RED, uvfn=red_uv)
+        k += 1
+    for x in (x0, x1 - 0.05):
+        prism(acc, [(x, y0, 0.0), (x, y1, 0.0), (x, y1, zl), (x, y0, zh)], (0.05, 0, 0), RED, uvfn=red_uv)
+    # north wall sits BETWEEN the side walls (its end caps were coplanar with the side walls' outer faces)
+    prism(acc, [(x0 + 0.05, y1 - 0.05, 0.0), (x1 - 0.05, y1 - 0.05, 0.0), (x1 - 0.05, y1 - 0.05, zl), (x0 + 0.05, y1 - 0.05, zl)], (0, 0.05, 0), RED, uvfn=red_uv)
+    box(acc, x0 - 0.05, y0, 0.0, x1 + 0.05, y1 + 0.05, 0.12, CONC)
+
+
+def build_plaza():
+    acc = bucket("POTR_SP_Ext_Plaza_Deck", "E")
+    par = bucket("POTR_SP_Ext_Plaza_Parapet", "E")
+    box(acc, 0.42, 19.3, 0.25, 8.7, 45.4, 0.6, CONC)
+    # brick parapet (rail wall) on the outer edges, gap for the south steps
+    box(par, 0.42, 19.3, 0.6, 0.72, 45.4, 1.6, BRICK)
+    box(par, 0.72, 45.1, 0.6, 8.7, 45.4, 1.6, BRICK)
+    box(par, 0.72, 19.3, 0.6, 1.6, 19.6, 1.6, BRICK)
+    box(par, 5.4, 19.3, 0.6, 8.7, 19.6, 1.6, BRICK)
+    for (x0, y0, x1, y1) in ((0.36, 19.24, 0.78, 45.46), (0.72, 45.04, 8.7, 45.46), (0.72, 19.24, 1.66, 19.66), (5.34, 19.24, 8.7, 19.66)):
+        box(par, x0, y0, 1.6, x1, y1, 1.68, COP)
+    steps_down(acc, 1.6, 5.4, 19.3, -1, top=0.6, n=4)
+    for x in (1.75, 5.25):
+        rail_run(bucket("POTR_SP_Ext_Entrance_Rails", "Est"), (x, 19.3, 0.6), (x, 18.4, 0.15), posts=2)
+    # raised planter along the building
+    box(par, 6.7, 23.3, 0.6, 8.7, 32.5, 1.05, BRICK)
+    box(par, 6.75, 23.35, 1.05, 8.65, 32.45, 1.06, MULCH)
+    pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
+    for k in range(16):
+        y = 23.8 + k * 0.55
+        shrub(pl, 7.55 + 0.1 * math.sin(1.3 * k), y, 1.03, 0.36 + 0.04 * (k % 3), 0.42 + 0.07 * ((k * 2) % 3), PLANT, seed=40 + k)
+        if k % 2 == 0:
+            shrub(pl, 8.15, y + 0.27, 1.03, 0.3, 0.36 + 0.05 * (k % 3), PLANT, seed=80 + k)
+    # benches on the deck
+    for y in (27.0, 36.0, 40.0):
+        box(acc, 2.2, y - 0.9, 0.6, 2.7, y + 0.9, 1.05, CONC)
+    # basement walls under the deck (rooms B047-B049)
+    fd = bucket("POTR_SP_Ext_Foundation_Walls", "Est")
+    box(fd, 0.42, 19.3, -4.2, 0.82, 45.4, 0.25, FOUND)
+    box(fd, 0.82, 19.3, -4.2, 8.7, 19.7, 0.25, FOUND)
+    box(fd, 0.82, 45.0, -4.2, 8.7, 45.4, 0.25, FOUND)
+
+
+def build_1s05():
+    acc = bucket("POTR_SP_Ext_SW_Stair_1S05_Brick", "E")
+    cxy, r, t = (5.0, 1.0), 1.6, 0.3
+
+    def outline(rr):
+        pts = [(8.95, cxy[1] - rr)]
+        for k in range(0, 25):
+            a = -math.pi / 2 - math.pi * k / 24
+            pts.append((cxy[0] + rr * math.cos(a), cxy[1] + rr * math.sin(a)))
+        pts.append((8.95, cxy[1] + rr))
+        return pts
+
+    O, I = outline(r), outline(r - t)
+    for i in range(len(O) - 1):
+        quad = [(O[i][0], O[i][1], 0.0), (O[i + 1][0], O[i + 1][1], 0.0), (I[i + 1][0], I[i + 1][1], 0.0), (I[i][0], I[i][1], 0.0)]
+        za = 2.2 if i == 0 else 0.0
+        prism(acc, [(x, y, za) for x, y, _ in quad], (0, 0, 3.5 - za), BRICK)
+        prism(acc, [(x, y, 3.5) for x, y, _ in quad], (0, 0, 0.1), COP)
+        prism(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), [(x, y, -4.2) for x, y, _ in quad], (0, 0, 4.2), FOUND)
+    prism(acc, [(x, y, 3.1) for x, y in I], (0, 0, 0.3), MEM)
+    # single door in the straight south wall (x 7.0-8.0); the wall below 2.2 is rebuilt around it
+    F = Frame(5.0, -0.6, 1, 0)
+    fbox(acc, F, 0.0, 2.0, -0.3, 0.0, 0.0, 2.2, BRICK)
+    fbox(acc, F, 3.0, 3.95, -0.3, 0.0, 0.0, 2.2, BRICK)
+    dacc = bucket("POTR_SP_Ext_SW_Stair_1S05_Door", "Est")
+    door_unit(dacc, dacc, F, 2.0, 3.0, 0.0, 2.2, -0.15, leaves=1)
+
+
+def build_foundation_extras():
+    fd = bucket("POTR_SP_Ext_Foundation_Walls", "Est")
+    # B044 under the dock
+    box(fd, 13.5, 42.0, -4.2, 13.9, 46.5, 0.0, FOUND)
+    box(fd, 13.9, 46.1, -4.2, 18.3, 46.5, 0.0, FOUND)
+    box(bucket("POTR_SP_Ext_Dock_Platform", "Est"), 13.5, 44.5, -0.3, 18.3, 46.5, 0.0, CONC)
+    # areaway B038A below the red lean-to
+    box(fd, 18.3, 51.75, -4.2, 18.6, 55.5, 0.0, FOUND)
+    box(fd, 18.6, 55.2, -4.2, 21.5, 55.5, 0.0, FOUND)
+    box(fd, 21.2, 51.75, -4.2, 21.5, 55.2, 0.0, FOUND)
+
+
+def build_ext_b():
+    SMOOTH.add("POTR_SP_Ext_Site_Planting")
+    build_roof()
+    build_penthouse()
+    build_entrances()
+    build_dock()
+    build_leanto()
+    build_plaza()
+    build_1s05()
+    build_foundation_extras()

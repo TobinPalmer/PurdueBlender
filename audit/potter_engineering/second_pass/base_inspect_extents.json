@@ -1,0 +1,1758 @@
+{
+ "children": [
+  "POTR_Historic2016_Room205_Detail",
+  "POTR_Historic2016_StairRails_Estimate",
+  "POTR_Historic2016_4S04_Enclosure_Estimate",
+  "POTR_Historic2016_Room401A_Estimate"
+ ],
+ "extreme": [
+  {
+   "name": "POTR_Official_864_Structural_Envelope",
+   "min": [
+    0.42,
+    -8.037,
+    -0.0
+   ],
+   "max": [
+    58.872,
+    59.395,
+    13.411
+   ]
+  },
+  {
+   "name": "POTR_Official_864_Roof",
+   "min": [
+    0.42,
+    -8.037,
+    13.411
+   ],
+   "max": [
+    58.872,
+    59.395,
+    13.661
+   ]
+  },
+  {
+   "name": "POTR_Interior_Slab_Level_0_EstimatedElevation",
+   "min": [
+    0.42,
+    -8.037,
+    -4.064
+   ],
+   "max": [
+    58.872,
+    59.395,
+    -3.914
+   ]
+  },
+  {
+   "name": "POTR_Interior_Slab_Level_1_EstimatedElevation",
+   "min": [
+    0.42,
+    -8.037,
+    0.61
+   ],
+   "max": [
+    58.872,
+    59.395,
+    0.76
+   ]
+  },
+  {
+   "name": "POTR_Interior_Slab_Level_2_EstimatedElevation",
+   "min": [
+    0.42,
+    -8.037,
+    4.877
+   ],
+   "max": [
+    58.872,
+    59.395,
+    5.027
+   ]
+  },
+  {
+   "name": "POTR_Interior_Slab_Level_3_EstimatedElevation",
+   "min": [
+    0.42,
+    -8.037,
+    9.144
+   ],
+   "max": [
+    58.872,
+    59.395,
+    9.294
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.046",
+   "min": [
+    57.483,
+    51.711,
+    6.473
+   ],
+   "max": [
+    58.434,
+    52.119,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.047",
+   "min": [
+    57.483,
+    51.711,
+    10.741
+   ],
+   "max": [
+    58.434,
+    52.119,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.048",
+   "min": [
+    58.359,
+    49.216,
+    6.473
+   ],
+   "max": [
+    58.768,
+    50.167,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.049",
+   "min": [
+    58.359,
+    49.216,
+    10.741
+   ],
+   "max": [
+    58.768,
+    50.167,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.050",
+   "min": [
+    58.353,
+    45.952,
+    6.473
+   ],
+   "max": [
+    58.761,
+    46.903,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.051",
+   "min": [
+    58.353,
+    45.952,
+    10.741
+   ],
+   "max": [
+    58.761,
+    46.903,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.052",
+   "min": [
+    58.347,
+    42.701,
+    6.473
+   ],
+   "max": [
+    58.755,
+    43.652,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.053",
+   "min": [
+    58.347,
+    42.701,
+    10.741
+   ],
+   "max": [
+    58.755,
+    43.652,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.054",
+   "min": [
+    58.34,
+    39.45,
+    6.473
+   ],
+   "max": [
+    58.749,
+    40.401,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.055",
+   "min": [
+    58.34,
+    39.45,
+    10.741
+   ],
+   "max": [
+    58.749,
+    40.401,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.056",
+   "min": [
+    58.334,
+    36.199,
+    6.473
+   ],
+   "max": [
+    58.742,
+    37.149,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.057",
+   "min": [
+    58.334,
+    36.199,
+    10.741
+   ],
+   "max": [
+    58.742,
+    37.149,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.058",
+   "min": [
+    58.328,
+    32.947,
+    6.473
+   ],
+   "max": [
+    58.736,
+    33.898,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.059",
+   "min": [
+    58.328,
+    32.947,
+    10.741
+   ],
+   "max": [
+    58.736,
+    33.898,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.060",
+   "min": [
+    58.322,
+    29.696,
+    6.473
+   ],
+   "max": [
+    58.73,
+    30.647,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.061",
+   "min": [
+    58.322,
+    29.696,
+    10.741
+   ],
+   "max": [
+    58.73,
+    30.647,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.062",
+   "min": [
+    58.315,
+    26.445,
+    6.473
+   ],
+   "max": [
+    58.723,
+    27.396,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.063",
+   "min": [
+    58.315,
+    26.445,
+    10.741
+   ],
+   "max": [
+    58.723,
+    27.396,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.064",
+   "min": [
+    58.309,
+    23.194,
+    6.473
+   ],
+   "max": [
+    58.717,
+    24.145,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.065",
+   "min": [
+    58.309,
+    23.194,
+    10.741
+   ],
+   "max": [
+    58.717,
+    24.145,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.066",
+   "min": [
+    58.303,
+    19.942,
+    6.473
+   ],
+   "max": [
+    58.711,
+    20.893,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.067",
+   "min": [
+    58.303,
+    19.942,
+    10.741
+   ],
+   "max": [
+    58.711,
+    20.893,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.068",
+   "min": [
+    58.296,
+    16.691,
+    6.473
+   ],
+   "max": [
+    58.705,
+    17.642,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.069",
+   "min": [
+    58.296,
+    16.691,
+    10.741
+   ],
+   "max": [
+    58.705,
+    17.642,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.070",
+   "min": [
+    58.29,
+    13.44,
+    6.473
+   ],
+   "max": [
+    58.698,
+    14.391,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.071",
+   "min": [
+    58.29,
+    13.44,
+    10.741
+   ],
+   "max": [
+    58.698,
+    14.391,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.072",
+   "min": [
+    58.284,
+    10.189,
+    6.473
+   ],
+   "max": [
+    58.692,
+    11.14,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.073",
+   "min": [
+    58.284,
+    10.189,
+    10.741
+   ],
+   "max": [
+    58.692,
+    11.14,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.074",
+   "min": [
+    58.277,
+    6.938,
+    6.473
+   ],
+   "max": [
+    58.686,
+    7.888,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.075",
+   "min": [
+    58.277,
+    6.938,
+    10.741
+   ],
+   "max": [
+    58.686,
+    7.888,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.076",
+   "min": [
+    58.271,
+    3.674,
+    6.473
+   ],
+   "max": [
+    58.679,
+    4.625,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.077",
+   "min": [
+    58.271,
+    3.674,
+    10.741
+   ],
+   "max": [
+    58.679,
+    4.625,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.110",
+   "min": [
+    23.451,
+    -7.939,
+    6.473
+   ],
+   "max": [
+    24.402,
+    -7.531,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.111",
+   "min": [
+    23.451,
+    -7.939,
+    10.741
+   ],
+   "max": [
+    24.402,
+    -7.531,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.112",
+   "min": [
+    19.999,
+    -7.932,
+    6.473
+   ],
+   "max": [
+    20.95,
+    -7.524,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.113",
+   "min": [
+    19.999,
+    -7.932,
+    10.741
+   ],
+   "max": [
+    20.95,
+    -7.524,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.114",
+   "min": [
+    16.993,
+    -7.926,
+    6.473
+   ],
+   "max": [
+    17.944,
+    -7.518,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.115",
+   "min": [
+    16.993,
+    -7.926,
+    10.741
+   ],
+   "max": [
+    17.944,
+    -7.518,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.116",
+   "min": [
+    15.043,
+    -7.923,
+    6.473
+   ],
+   "max": [
+    15.994,
+    -7.514,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.117",
+   "min": [
+    15.043,
+    -7.923,
+    10.741
+   ],
+   "max": [
+    15.994,
+    -7.514,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.118",
+   "min": [
+    13.094,
+    -7.919,
+    6.473
+   ],
+   "max": [
+    14.045,
+    -7.511,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.119",
+   "min": [
+    13.094,
+    -7.919,
+    10.741
+   ],
+   "max": [
+    14.045,
+    -7.511,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.120",
+   "min": [
+    11.144,
+    -7.915,
+    6.473
+   ],
+   "max": [
+    12.095,
+    -7.507,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.121",
+   "min": [
+    11.144,
+    -7.915,
+    10.741
+   ],
+   "max": [
+    12.095,
+    -7.507,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.122",
+   "min": [
+    9.194,
+    -7.911,
+    6.473
+   ],
+   "max": [
+    10.145,
+    -7.503,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.123",
+   "min": [
+    9.194,
+    -7.911,
+    10.741
+   ],
+   "max": [
+    10.145,
+    -7.503,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.156",
+   "min": [
+    0.015,
+    19.651,
+    6.473
+   ],
+   "max": [
+    0.423,
+    20.601,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.157",
+   "min": [
+    0.015,
+    19.651,
+    10.741
+   ],
+   "max": [
+    0.423,
+    20.601,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.158",
+   "min": [
+    0.018,
+    21.279,
+    6.473
+   ],
+   "max": [
+    0.426,
+    22.23,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.159",
+   "min": [
+    0.018,
+    21.279,
+    10.741
+   ],
+   "max": [
+    0.426,
+    22.23,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.160",
+   "min": [
+    0.021,
+    22.908,
+    6.473
+   ],
+   "max": [
+    0.429,
+    23.859,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.161",
+   "min": [
+    0.021,
+    22.908,
+    10.741
+   ],
+   "max": [
+    0.429,
+    23.859,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.162",
+   "min": [
+    0.024,
+    24.537,
+    6.473
+   ],
+   "max": [
+    0.432,
+    25.488,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.163",
+   "min": [
+    0.024,
+    24.537,
+    10.741
+   ],
+   "max": [
+    0.432,
+    25.488,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.164",
+   "min": [
+    0.027,
+    26.166,
+    6.473
+   ],
+   "max": [
+    0.435,
+    27.116,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.165",
+   "min": [
+    0.027,
+    26.166,
+    10.741
+   ],
+   "max": [
+    0.435,
+    27.116,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.166",
+   "min": [
+    0.03,
+    27.794,
+    6.473
+   ],
+   "max": [
+    0.439,
+    28.745,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.167",
+   "min": [
+    0.03,
+    27.794,
+    10.741
+   ],
+   "max": [
+    0.439,
+    28.745,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.168",
+   "min": [
+    0.033,
+    29.423,
+    6.473
+   ],
+   "max": [
+    0.442,
+    30.374,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.169",
+   "min": [
+    0.033,
+    29.423,
+    10.741
+   ],
+   "max": [
+    0.442,
+    30.374,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.170",
+   "min": [
+    0.037,
+    31.052,
+    6.473
+   ],
+   "max": [
+    0.445,
+    32.003,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.171",
+   "min": [
+    0.037,
+    31.052,
+    10.741
+   ],
+   "max": [
+    0.445,
+    32.003,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.172",
+   "min": [
+    0.04,
+    32.681,
+    6.473
+   ],
+   "max": [
+    0.448,
+    33.632,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.173",
+   "min": [
+    0.04,
+    32.681,
+    10.741
+   ],
+   "max": [
+    0.448,
+    33.632,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.174",
+   "min": [
+    0.043,
+    34.31,
+    6.473
+   ],
+   "max": [
+    0.451,
+    35.26,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.175",
+   "min": [
+    0.043,
+    34.31,
+    10.741
+   ],
+   "max": [
+    0.451,
+    35.26,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.176",
+   "min": [
+    0.046,
+    35.938,
+    6.473
+   ],
+   "max": [
+    0.454,
+    36.889,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.177",
+   "min": [
+    0.046,
+    35.938,
+    10.741
+   ],
+   "max": [
+    0.454,
+    36.889,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.178",
+   "min": [
+    0.049,
+    37.567,
+    6.473
+   ],
+   "max": [
+    0.457,
+    38.518,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.179",
+   "min": [
+    0.049,
+    37.567,
+    10.741
+   ],
+   "max": [
+    0.457,
+    38.518,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.180",
+   "min": [
+    0.052,
+    39.196,
+    6.473
+   ],
+   "max": [
+    0.461,
+    40.147,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.181",
+   "min": [
+    0.052,
+    39.196,
+    10.741
+   ],
+   "max": [
+    0.461,
+    40.147,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.182",
+   "min": [
+    0.055,
+    40.825,
+    6.473
+   ],
+   "max": [
+    0.464,
+    41.775,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.183",
+   "min": [
+    0.055,
+    40.825,
+    10.741
+   ],
+   "max": [
+    0.464,
+    41.775,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.184",
+   "min": [
+    0.059,
+    42.453,
+    6.473
+   ],
+   "max": [
+    0.467,
+    43.404,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.185",
+   "min": [
+    0.059,
+    42.453,
+    10.741
+   ],
+   "max": [
+    0.467,
+    43.404,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.186",
+   "min": [
+    0.062,
+    44.082,
+    6.473
+   ],
+   "max": [
+    0.47,
+    45.033,
+    6.633
+   ]
+  },
+  {
+   "name": "POTR_Precast_406mm_Overhang.187",
+   "min": [
+    0.062,
+    44.082,
+    10.741
+   ],
+   "max": [
+    0.47,
+    45.033,
+    10.901
+   ]
+  },
+  {
+   "name": "POTR_Full_Basement_Walls",
+   "min": [
+    0.42,
+    -8.037,
+    -4.064
+   ],
+   "max": [
+    58.872,
+    59.395,
+    0.61
+   ]
+  },
+  {
+   "name": "POTR_All_Window_Frames_Batch4",
+   "min": [
+    0.117,
+    -7.47,
+    5.684
+   ],
+   "max": [
+    58.665,
+    56.647,
+    10.783
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Room401_Penthouse_Massing",
+   "min": [
+    16.505,
+    12.921,
+    13.411
+   ],
+   "max": [
+    35.399,
+    39.902,
+    15.5
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Room401_Penthouse_Roof",
+   "min": [
+    16.605,
+    13.021,
+    15.35
+   ],
+   "max": [
+    35.299,
+    39.802,
+    15.5
+   ]
+  },
+  {
+   "name": "POTR_4S04_Enclosure_Walls_183sf_Estimate",
+   "min": [
+    9.2,
+    32.8,
+    13.411
+   ],
+   "max": [
+    13.1,
+    37.6,
+    15.5
+   ]
+  },
+  {
+   "name": "POTR_2016_Room401A_100sf_Intervening_Room_Estimate",
+   "min": [
+    13.0,
+    33.812,
+    13.411
+   ],
+   "max": [
+    16.605,
+    36.588,
+    15.5
+   ]
+  }
+ ],
+ "footprint_like": [],
+ "vignette": [
+  {
+   "name": "POTR_Historic2016_Lab205_BaseCabinet",
+   "min": [
+    42.391,
+    9.497,
+    4.877
+   ],
+   "max": [
+    43.011,
+    10.147,
+    5.717
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_Handle",
+   "min": [
+    42.581,
+    9.472,
+    5.544
+   ],
+   "max": [
+    42.821,
+    9.497,
+    5.569
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Metal_DrawerHandles"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_BaseCabinet.001",
+   "min": [
+    43.041,
+    9.497,
+    4.877
+   ],
+   "max": [
+    43.661,
+    10.147,
+    5.717
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_Handle.001",
+   "min": [
+    43.231,
+    9.472,
+    5.544
+   ],
+   "max": [
+    43.471,
+    9.497,
+    5.569
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Metal_DrawerHandles"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_BaseCabinet.002",
+   "min": [
+    43.691,
+    9.497,
+    4.877
+   ],
+   "max": [
+    44.311,
+    10.147,
+    5.717
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_Handle.002",
+   "min": [
+    43.881,
+    9.472,
+    5.544
+   ],
+   "max": [
+    44.121,
+    9.497,
+    5.569
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Metal_DrawerHandles"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_BenchTop",
+   "min": [
+    42.326,
+    9.462,
+    5.717
+   ],
+   "max": [
+    44.376,
+    10.182,
+    5.777
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Dark_Worktop"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_UpperCabinet",
+   "min": [
+    42.391,
+    9.847,
+    6.452
+   ],
+   "max": [
+    43.011,
+    10.197,
+    7.102
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_UpperCabinet.001",
+   "min": [
+    43.041,
+    9.847,
+    6.452
+   ],
+   "max": [
+    43.661,
+    10.197,
+    7.102
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_Historic2016_Lab205_UpperCabinet.002",
+   "min": [
+    43.691,
+    9.847,
+    6.452
+   ],
+   "max": [
+    44.311,
+    10.197,
+    7.102
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_R205_Sink_Rim",
+   "min": [
+    42.36,
+    9.6,
+    5.778
+   ],
+   "max": [
+    42.94,
+    10.0,
+    5.823
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Sink_Basin",
+   "min": [
+    42.41,
+    9.65,
+    5.737
+   ],
+   "max": [
+    42.89,
+    9.95,
+    5.793
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Dark_Worktop"
+   ]
+  },
+  {
+   "name": "POTR_R205_Gooseneck_Lab_Faucet",
+   "min": [
+    42.65,
+    9.677,
+    5.82
+   ],
+   "max": [
+    42.97,
+    9.723,
+    6.165
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Faucet_Handle_0",
+   "min": [
+    42.462,
+    9.68,
+    5.81
+   ],
+   "max": [
+    42.498,
+    9.72,
+    5.91
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Faucet_Handle_1",
+   "min": [
+    42.802,
+    9.68,
+    5.81
+   ],
+   "max": [
+    42.838,
+    9.72,
+    5.91
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Bench_Meter_Base",
+   "min": [
+    43.34,
+    9.62,
+    5.79
+   ],
+   "max": [
+    43.76,
+    9.92,
+    6.09
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Bench_Meter_Display",
+   "min": [
+    43.425,
+    9.597,
+    5.93
+   ],
+   "max": [
+    43.675,
+    9.611,
+    6.03
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Dark_Worktop"
+   ]
+  },
+  {
+   "name": "POTR_R205_UpperCabinet_Handle_0",
+   "min": [
+    42.507,
+    9.812,
+    6.715
+   ],
+   "max": [
+    42.533,
+    9.847,
+    6.885
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_UpperCabinet_Handle_1",
+   "min": [
+    43.157,
+    9.812,
+    6.715
+   ],
+   "max": [
+    43.182,
+    9.847,
+    6.885
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_UpperCabinet_Handle_2",
+   "min": [
+    43.807,
+    9.812,
+    6.715
+   ],
+   "max": [
+    43.833,
+    9.847,
+    6.885
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_0_Leg_0",
+   "min": [
+    42.802,
+    8.682,
+    4.9
+   ],
+   "max": [
+    42.838,
+    8.717,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_0_Leg_1",
+   "min": [
+    43.162,
+    8.682,
+    4.9
+   ],
+   "max": [
+    43.198,
+    8.717,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_0_Leg_2",
+   "min": [
+    43.162,
+    8.983,
+    4.9
+   ],
+   "max": [
+    43.198,
+    9.017,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_0_Leg_3",
+   "min": [
+    42.802,
+    8.983,
+    4.9
+   ],
+   "max": [
+    42.838,
+    9.017,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_0_Seat",
+   "min": [
+    42.76,
+    8.64,
+    5.41
+   ],
+   "max": [
+    43.24,
+    9.06,
+    5.49
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_1_Leg_0",
+   "min": [
+    43.802,
+    8.682,
+    4.9
+   ],
+   "max": [
+    43.838,
+    8.717,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_1_Leg_1",
+   "min": [
+    44.162,
+    8.682,
+    4.9
+   ],
+   "max": [
+    44.198,
+    8.717,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_1_Leg_2",
+   "min": [
+    44.162,
+    8.983,
+    4.9
+   ],
+   "max": [
+    44.198,
+    9.017,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_1_Leg_3",
+   "min": [
+    43.802,
+    8.983,
+    4.9
+   ],
+   "max": [
+    43.838,
+    9.017,
+    5.44
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Stainless"
+   ]
+  },
+  {
+   "name": "POTR_R205_Stool_1_Seat",
+   "min": [
+    43.76,
+    8.64,
+    5.41
+   ],
+   "max": [
+    44.24,
+    9.06,
+    5.49
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_RedOrange_Cabinets"
+   ]
+  },
+  {
+   "name": "POTR_R205_Undercabinet_Light_0",
+   "min": [
+    42.46,
+    9.66,
+    6.392
+   ],
+   "max": [
+    42.94,
+    9.86,
+    6.427
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Enamel"
+   ]
+  },
+  {
+   "name": "POTR_R205_Undercabinet_Light_1",
+   "min": [
+    43.11,
+    9.66,
+    6.392
+   ],
+   "max": [
+    43.59,
+    9.86,
+    6.427
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Enamel"
+   ]
+  },
+  {
+   "name": "POTR_R205_Undercabinet_Light_2",
+   "min": [
+    43.76,
+    9.66,
+    6.392
+   ],
+   "max": [
+    44.24,
+    9.86,
+    6.427
+   ],
+   "parent": null,
+   "materials": [
+    "POTR_2016_Lab205_Enamel"
+   ]
+  }
+ ],
+ "root": {
+  "type": "EMPTY",
+  "props": {},
+  "parent": null,
+  "users_collection": [
+   "Asset_potter_engineering"
+  ]
+ },
+ "scenes": {
+  "Building_potter_engineering": [
+   "Asset_potter_engineering"
+  ]
+ },
+ "n_vignette": 33
+}
