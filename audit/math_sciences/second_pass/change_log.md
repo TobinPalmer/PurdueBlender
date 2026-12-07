@@ -83,3 +83,63 @@ the AssetRoot with their world transform kept.
 North faces and the NW vestibule have no photo; nature of the 35.5 m element; east canopy depth (clipped at the
 footprint bound); louvre band extent; pane pattern (STATS vs HIST824); exact single-window positions (±0.4 m);
 south projection unit sizes; the 2025–26 RCAC east showcase window (position undocumented).
+
+## r02 — response to review_r01 (6.5, not accepted)
+
+Asset: ASSET_LINE_R02 (filled from `r02/build_report.json` after the build). Builders now also include
+`build_math_sciences_sp_roof.py` (roofs, crown screen, penthouse) and `build_math_sciences_sp_wings.py` (low wings,
+glazing support). Evidence ids are from `reference_index.json`; review_r01 deductions are given in brackets.
+
+### Ground storey [W −0.70, Sig −0.40, Mat −0.05]
+
+- Open breezeway at y −21.46..−4.59 under the tower: square precast columns with joint rings, a soffit with
+  downlights, and paving. The enclosed storefront is gone from that stretch (PURDUE_EVENTS_EAST, PURDUE_ALUMNUS_2019,
+  OEP_MATH, BOT2022_EXB).
+- Precast south core (y −27.05..−21.46) and north lobby (y −4.59..7.2): white walls with punched silver doors.
+- NW vestibule: white north wall with a slot window and a sconce, storefronts on W and S (RCAC2024_NEWS).
+- Lecture hall 175 set hidden, lights included; it stood in the breezeway. The object count is logged in
+  `build_report.json` "hidden".
+
+### Strips and singles [W −0.30, −0.10]
+
+- Per storey, above each floor level: white sill frame 1.00–1.16, dark hopper 1.16–1.45, white rail 1.45–1.61, light
+  vision pane 1.61–2.71, white head frame 2.71–2.91, black-glass spandrel above. Estimate from my FLICKR_4062109632 1:1
+  row-luminance profile (171 px = one 3.444 m storey); PURDUE_EVENTS_EAST shows the same per-storey split.
+- Pairs re-fitted to the BOT2022_EXB F3 plan: centres at y −19.90, −13.83, −7.74, −1.66 and 4.45. Singles at −24.47
+  (1.02 m wide) and 9.00 (0.96 m). Strips are 0.99 m wide with 0.15 m jambs.
+
+### Crown and roof [Sig −0.60, Prop −0.15/−0.10/−0.05, Mat −0.10]
+
+- Side-zone cornice band 32.31–32.96, deck 32.62. That leaves a 0.69 m gap from the top window head to the cornice
+  (estimate, FLICKR profile; review: about 0.7–0.8 m).
+- Solid ribbed light-grey metal screen from the deck to 35.47, with a metal cap to 35.55, a trim line at 35.17–35.27,
+  raised pilaster panels over each strip, tie-backs to the central block, and two west exhaust hoods (FLICKR_4062109632,
+  PURDUE_EVENTS_EAST, BRNG_DJI_0527, AERIAL_Z20, LIDAR2018). The open rail and the louvre grid (HIST824 design drawing,
+  not visible in any modern photo) are removed.
+- Brick penthouse at x 3.8–8.1, y −25.5..8.0, with pilasters, metal coping to 40.50 and braced steel end frames; plant
+  inside. The plant strip continues north to y ≈11.8 and ends in a dark box (GIO_ORTHO_2023; heights estimated).
+- Precast details: a 0.35 m base belt at 4.40–4.75 links the strip feet (top 5.60); longer drops; relief blocks on the
+  cornice over the pairs.
+
+### Low wings [Sig −0.15/−0.10, Prop −0.05, Mat −0.10]
+
+- SW block: raised roof box, steel stair with a landing on the south side, gravel stop flush with the GIS walls.
+- South projection: low west bay (roof 4.45) and east plant bay (deck 5.05, 2.55 m parapet) with two large white units
+  with dark tops (GIO_ORTHO_2023). East steel stair to a landing and upper door, louvred ground door; west platform,
+  short stair and upper door.
+- North wing: brick frieze between a pale coping and a pale trim band (the dark band is gone); pilasters about 3 m
+  apart. The north edge is inset 0.12 m so the band, pilasters and coping stay inside the manifest y bound.
+
+### Materials and lights
+
+- Precast warmed to base colour (0.66, 0.625, 0.58); review_r01 measured about sRGB 187/180/173 in the photos.
+- The nine first-pass library ceiling point lights `MATH_Lib_Ceiling_*` are hidden. Each is 700 W, sits 0.39 m below
+  the F03 ceiling, and blew the ceiling out (the review_r01 hot spot at y 5.8, z 10.7 through the W strip). The
+  bankers lamps and the F10 lights are kept. Logged in `build_report.json` "hidden".
+
+### Pre-build check
+
+- `tools/dry_run_builder.py` runs the builder code with stub bpy/bmesh/mathutils in plain Python: 0 errors, 54
+  objects, 0 degenerate faces, 0 same-normal coincident face pairs, nothing outside the manifest bounds. It found and
+  fixed the north-wing and SW gravel-stop bound overruns, stair stringers 0.022 m below grade, and storefront corner
+  overlaps.

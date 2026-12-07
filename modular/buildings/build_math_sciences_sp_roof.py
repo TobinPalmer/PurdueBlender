@@ -71,6 +71,10 @@ def build_roof():
     rf.prism(M["hvac"], ring(1.0), CB_DECK, 38.2, bottom=False)
     rf.prism(M["hvac_dark"], ring(0.8), 38.2, 38.25, bottom=False)
     rf.box(M["hvac_dark"], PX0 + 0.5, PX1 - 0.5, -23.3, -20.7, CB_DECK, 38.6, skip=("-z",))
+    # r02 (review_r01 item 11, GIO_ORTHO_2023): the plant strip runs ~3.8 m north of the penthouse and ends in a dark
+    # box (plan extent from the ortho; heights estimated)
+    rf.box(M["hvac"], PX0 + 0.45, PX1 - 0.45, PY1 + 0.40, PY1 + 2.20, CB_DECK, 37.70, skip=("-z",))
+    rf.box(M["hvac_dark"], PX0 + 0.30, PX1 - 0.30, PY1 + 2.50, PY1 + 3.80, CB_DECK, 38.10, skip=("-z",))
     objs = []
     for mb in (rf, sc, ph):
         objs += mb.build(COLL, ROOT)
