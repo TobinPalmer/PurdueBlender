@@ -3,29 +3,37 @@
 - **Agent:** Rossen second-pass agent, conversation `fb59ef2e-8bc2-491e-aef0-28f4f892c1a6`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (exterior-only mode, section 1.6). Rank 26.
 - **Asset:** `modular/buildings/lawson_hall.blend`, collection `Asset_lawson_hall`, scene `Building_lawson_hall`, root `AssetRoot_lawson_hall`.
-  - The asset on disk is still the **base** (SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`). No r01 has been saved yet.
-  - The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
+  - **r01 is saved** (built 14:57Z):
+    - SHA `d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e`, 973,142 bytes, 584 objects (582 meshes);
+    - no libraries and no external images; root at identity;
+    - fresh-open record: `r01/fresh_open_r01.json`;
+    - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
+  - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
 ## Paused 2026-12-07 15:11Z (laptop restart, coordinator request)
 
-- **Last commit:** 5238267 (builder parts and tools, WIP). Nothing is uncommitted except this file.
-- **Partial outputs:** none to trust. `audit/lawson_hall/second_pass/r01/build_report.json` is from an earlier test build (wip2); the r01 build will overwrite it.
-- The r01 chain was killed twice: once in the 13:07Z force-cancel and once now at 15:10Z, while it was still waiting for a Blender slot. It never ran, so the asset is unchanged.
+- **Commits:** 5238267 (builder parts and tools), then ca949eb (the r01 asset, `r01/build_report.json`, `r01/fresh_open_r01.json`, 12 official renders).
+- The 14:51Z chain did run (build 14:57Z, renders until 15:09Z) and was killed at 15:10Z while rendering `eye_west`.
+- **Partial outputs:**
+  - the official set in `r01/renders/` has 12 of 13 views (`eye_west` is missing);
+  - the matched and close-up views were not rendered;
+  - `post_r.py` was not run.
 - **No reviewer subagent exists yet.**
-- **Re-run first:** the r01 chain (one Blender session), then the post-processing:
+- **Re-run first** (no rebuild; the asset is r01): render eye_west plus the matched views from the saved asset, then post-process:
 
 ```
 $wc='C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30'; Set-Location $wc; $sp="$wc\audit\lawson_hall\second_pass"
-python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall --timeout 4800 -- --python "$sp\tools\build_render.py" -- "$sp\r01\renders" --build --fresh "$sp\r01\fresh_open_r01.json" --keep r01 --res 1100 --samples 24 --match --mscale 1.0
+python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall --timeout 4800 -- --python "$sp\tools\build_render.py" -- "$sp\r01\renders" --views eye_west --res 1100 --samples 24 --match --mscale 1.0
 python "$sp\tools\post_r.py" r01
 ```
+
+- First check that the asset SHA is still `d403c2ca0d69...`.
 
 ## Then (r01 finish steps)
 
 1. Check the outputs:
-   - `r01/fresh_open_r01.json`: SHA, no libraries, no external images, root identity, bounds;
-   - the KEPT line (cache copy `cache/lawson_hall/assets/r01_<sha12>.blend`);
    - `r01/build_report.json` audit summary;
+   - world bounds z min −0.345: find which object goes below grade;
    - the comparison sheets in `r01/comparisons/`.
 2. Run `python audit/lawson_hall/second_pass/tools/snapshot.py r01` to freeze the `_r01.py` builder copies.
 3. Write `change_log.md`. Include:
