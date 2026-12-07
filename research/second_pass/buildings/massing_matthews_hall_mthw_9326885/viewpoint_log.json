@@ -1,0 +1,202 @@
+{
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "building_name": "Matthews Hall (MTHW)",
+  "updated_at": "2026-12-07T17:52:00Z",
+  "frame": "Campus metres (+X east, +Y north, +Z up above South/East reference grade 190.25 m NAVD88). Headings in degrees clockwise from +Y north (0=N, 90=E, 180=S, 270=W).",
+  "viewpoints": [
+    {
+      "id": "S01",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s01_purdue_hhs_south_frontal_2022.jpg",
+      "faces": ["south (frontal, all 5 bays, portico, water table, cornices)", "west (SW corner return sliver)"],
+      "position_campus_m": [-227.5, -355.0, 1.6],
+      "heading_deg": 0,
+      "pitch_deg": 14,
+      "distance_m": 22.4,
+      "elevation_type": "eye_level",
+      "perspective": "frontal (perspective-rectified in post-processing; ~1.10x vertical stretch verified against LiDAR)",
+      "capture_date": "2022-03",
+      "limitations": "Small bare ornamental sapling in front of Bay 1; extreme SE corner base partially framed by bare deciduous tree; vertical keystone correction applied by publisher."
+    },
+    {
+      "id": "S02",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s02_purdue_events_south_oblique.jpg",
+      "faces": ["south (all 5 bays, portico, eave soffit coffers)", "west (SW corner return)"],
+      "position_campus_m": [-236.0, -354.0, 1.5],
+      "heading_deg": 22,
+      "pitch_deg": 12,
+      "distance_m": 23.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "c. 2022-06",
+      "limitations": "Foreground pine trunk/foliage masks upper-left SW corner of Bay 1; crabapple tree masks lower SE corner of Bay 5."
+    },
+    {
+      "id": "S03",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s03_commons_tichnor_se_postcard.jpg",
+      "faces": ["south (portico oblique)", "east (13-bay main block, central portico, 2-story arched window)", "north_wing_east"],
+      "position_campus_m": [-185.0, -345.0, 1.7],
+      "heading_deg": 320,
+      "pitch_deg": 4,
+      "distance_m": 45.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "c. 1930-1945",
+      "limitations": "Colorized linen postcard; historic pre-renovation wood sash and historic brick chimney (later removed); tree branches partially cross upper south/center bays."
+    },
+    {
+      "id": "S04",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s04_purdue_archives_msp43_se_1923.jpg",
+      "faces": ["south (all 5 bays + portico)", "east (all 13 bays unobstructed)", "north_wing_east (2-story wing + 1-story NE projection + junction penthouse)"],
+      "position_campus_m": [-196.0, -348.0, 1.7],
+      "heading_deg": 328,
+      "pitch_deg": 5,
+      "distance_m": 35.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "c. 1923-1928",
+      "limitations": "Historic monochrome photograph; shows original light wood multi-pane sash, original brick chimney at Bay 4, and open 2nd-floor windows on North Wing (later brick-infilled)."
+    },
+    {
+      "id": "S05",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s05_earchives_583_south_portico_hist.jpg",
+      "faces": ["south (portico close-up)"],
+      "position_campus_m": [-222.0, -346.0, 1.6],
+      "heading_deg": 340,
+      "pitch_deg": 8,
+      "distance_m": 13.5,
+      "elevation_type": "eye_level",
+      "perspective": "close_oblique",
+      "capture_date": "c. 1923-1940",
+      "limitations": "Historic pre-1976 condition showing carved 'HOME ECONOMICS BVILDING' frieze (now covered by smooth ashlar panels) and 3 stone steps (now flush grade plaza)."
+    },
+    {
+      "id": "S06",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s06_earchives_584_south_frontal_hist.jpg",
+      "faces": ["south (frontal 5 bays + hip slope)"],
+      "position_campus_m": [-227.2, -365.0, 1.6],
+      "heading_deg": 0,
+      "pitch_deg": 6,
+      "distance_m": 32.5,
+      "elevation_type": "eye_level",
+      "perspective": "frontal",
+      "capture_date": "c. 1925-1940",
+      "limitations": "Historic monochrome; bare tree branches across outer bays."
+    },
+    {
+      "id": "S07",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s07_earchives_586_east_broadside_hist.jpg",
+      "faces": ["east (frontal 13 bays + central portico + arched stair window)", "north_wing_east"],
+      "position_campus_m": [-155.0, -308.0, 1.6],
+      "heading_deg": 275,
+      "pitch_deg": 3,
+      "distance_m": 60.0,
+      "elevation_type": "eye_level",
+      "perspective": "frontal",
+      "capture_date": "c. 1930s",
+      "limitations": "Historic monochrome; summer foliage partially screens Bays 5-6 and Bays 10-12."
+    },
+    {
+      "id": "S10",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s10_flickr_4176959774_east_northwing_leafoff.jpg",
+      "faces": ["east (Bays 10-13 + Bay 12 doorway)", "main_north_return (V10->V9 1-bay window column)", "north_wing_east (full 2-story wall + blind recesses + black penthouse + NE 1-story projection)"],
+      "position_campus_m": [-160.0, -271.0, 1.6],
+      "heading_deg": 270,
+      "pitch_deg": 2,
+      "distance_m": 55.0,
+      "elevation_type": "eye_level",
+      "perspective": "frontal",
+      "capture_date": "2009-12",
+      "limitations": "Cuts off south of Bay 10; Loeb Fountain pedestal and light bare branches partially overlap lower North Wing and NE projection."
+    },
+    {
+      "id": "S11",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s11_flickr_13189932723_east_center_arch.jpg",
+      "faces": ["east (Bays 5-13, central limestone portico columns, keystone round-arch window, clay-tile hip roof)"],
+      "position_campus_m": [-162.0, -282.0, 1.6],
+      "heading_deg": 255,
+      "pitch_deg": 5,
+      "distance_m": 54.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "2013-08-04",
+      "limitations": "Summer trees and fountain spray partially screen Floor 1 of Bays 1-6 and 8-11, though Bay 7 portico columns and keystone arch are clearly visible."
+    },
+    {
+      "id": "S12",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s12_flickr_52960416347_east_ne_2023.jpg",
+      "faces": ["east (Bays 8-13, Bay 12 doorway, modern window frames, eave brackets, clay-tile hip roof)"],
+      "position_campus_m": [-158.0, -278.0, 1.6],
+      "heading_deg": 265,
+      "pitch_deg": 5,
+      "distance_m": 56.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "2023-05-29",
+      "limitations": "Fountain jet and summer trees screen Bays 1-7 and North Wing."
+    },
+    {
+      "id": "S13",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s13_flickr_3608655909_east_hip_roof.jpg",
+      "faces": ["east (upper stories & full hip roof)", "main_north_return (hip corner)"],
+      "position_campus_m": [-160.0, -270.0, 1.6],
+      "heading_deg": 248,
+      "pitch_deg": 6,
+      "distance_m": 58.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "2008-08-10",
+      "limitations": "Fountain spray and trees screen lower floor."
+    },
+    {
+      "id": "S15",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s15_indiana_2023_leafoff_ortho_mthw.jpg",
+      "faces": ["roof (all roof planes, flat deck, skylight/penthouse, exhaust vents, North Wing roof & parapet, junction box, NE projection roof, South portico roof, West central steps/ramp, East entry walks)"],
+      "position_campus_m": [-227.3, -294.4, 800.0],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 800.0,
+      "elevation_type": "nadir_aerial",
+      "perspective": "orthophoto",
+      "capture_date": "2023-03/04",
+      "limitations": "Nadir orthophoto (~0.8 m northward relief displacement on roof); does not resolve vertical wall fenestration on West or North Wing north wall."
+    },
+    {
+      "id": "S18",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s18_usgs_3dep_2017_lidar_sections.jpg",
+      "faces": ["roof", "all_wing_heights", "perimeter_grade"],
+      "position_campus_m": [-227.3, -294.4, 800.0],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 800.0,
+      "elevation_type": "airborne_lidar",
+      "perspective": "3d_point_cloud",
+      "capture_date": "2017-2018",
+      "limitations": "Airborne point spacing ~0.35-0.5 m; measures roof planes, parapets, ledges, and ground to +-0.08 m, not vertical window mullions."
+    },
+    {
+      "id": "S19",
+      "file": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s19_earchives_2176_nw_aerial_1961.jpg",
+      "faces": ["north_wing_north (distant massing)", "west (distant upper facade & hip roof)"],
+      "position_campus_m": [-480.0, -180.0, 140.0],
+      "heading_deg": 115,
+      "pitch_deg": -22,
+      "distance_m": 285.0,
+      "elevation_type": "aerial_oblique",
+      "perspective": "oblique",
+      "capture_date": "1961-1962",
+      "limitations": "Distant 1961-62 aerial crop; confirms 3-story West wall under hipped roof and 2-story North Wing massing, but resolution cannot count individual West/North windows."
+    }
+  ],
+  "missing_viewpoints": [
+    {
+      "face": "west (Main Block V12->V01 along S. Russell St & North Wing West wall V02->V03)",
+      "reason": "No close-up public ground-level photograph along the 100-200 S. Russell St block was found on Wikimedia Commons, Flickr, Purdue websites, or Purdue e-Archives (Purdue Exponent returned HTTP 429; unofficial Street View endpoints are prohibited by brief section 6).",
+      "partial_evidence": "S01 & S02 show SW corner brick/water-table/belt-course/cornice wrap onto the West face; S15 & S17 (2023 leaf-off orthophotos) show the unbroken West clay-tile hip eave and a central concrete entrance landing + south-running ADA ramp at Y=-301.5..-311.5 m (opposite East central Bay 7); S18 (LiDAR) measures West grade (-0.75 m along Russell St sidewalk) and exact West hip slope (28.5 deg); S19 confirms 3-story West brick facade under hip roof."
+    },
+    {
+      "face": "north_wing_north (V03->V04 facing W. Third St / Duhme Hall)",
+      "reason": "No close-up ground-level photograph looking south from Duhme Hall / W. Third St at the 16.39 m North Wing end wall was found in allowed public repositories.",
+      "partial_evidence": "S15 & S17 (leaf-off orthos) show the continuous pale limestone parapet coping along V03->V04 with no north porch/steps or sidewalk door branch; S18 (LiDAR) measures the North parapet coping at Z=10.24-10.34 m and detects the projecting 1F/2F limestone belt course across V03->V04 at Z=5.50 m."
+    }
+  ]
+}
