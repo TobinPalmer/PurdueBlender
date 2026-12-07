@@ -392,6 +392,7 @@ def WL(a, b):
 
 
 WING_STAIR_HOLE = [WL(-0.2, 24.2), WL(3.5, 24.2), WL(3.5, 30.9), WL(-0.2, 30.9)]   # roof / W3 opening over the wing stair
+SE_STAIR_HOLE = [Vector((52.5, -17.6)), Vector((58.78, -17.6)), Vector((58.78, -14.4)), Vector((52.5, -14.4))]   # SE wing stair to W3
 
 
 def ccw(poly):
@@ -776,8 +777,8 @@ def build_wing(mb, poly, style="se"):
         wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
         transoms(mb, A, t, nn, ops)
         wing_bands(mb, A, B, mids=((5.85, 6.05), (10.2, 10.4)))
-    flat_poly(mb, "roof", [(p.x, p.y) for p in P], WING_BRICK + 0.1)
-    top_floor(mb, inset(P, TOP_IN))
+    poly_holes(mb, "roof", [(p.x, p.y) for p in P], [SE_STAIR_HOLE], WING_BRICK + 0.1)   # r09: opening for the SE stair
+    top_floor(mb, inset(P, TOP_IN), holes=[SE_STAIR_HOLE])
 
 
 RED_OVER = 2.0         # band edge beyond the north, south and east walls ("it just sticks out a bit")
