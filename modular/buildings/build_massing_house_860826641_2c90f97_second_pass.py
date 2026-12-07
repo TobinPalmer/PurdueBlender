@@ -219,7 +219,7 @@ def make_shingle_mat(name, col1, col2, mortar, roughness=0.86):
 
 
 def make_tile_mat(name, col1, col2, grout, tile_w=0.45, tile_h=0.45,
-                  roughness=0.30, bump=0.05, coat=0.12):
+                  roughness=0.30, bump=0.05, coat=0.12, use_uv=False, offset=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -228,20 +228,23 @@ def make_tile_mat(name, col1, col2, grout, tile_w=0.45, tile_h=0.45,
     if "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = coat
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Rotation"].default_value = (0.0, 0.0, -THETA)
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     bt = nt.nodes.new("ShaderNodeTexBrick")
-    bt.offset = 0.0
+    bt.offset = offset
     bt.inputs["Scale"].default_value = 1.0
-    bt.inputs["Mortar Size"].default_value = 0.008
+    bt.inputs["Mortar Size"].default_value = 0.004 if use_uv else 0.008
     bt.inputs["Mortar Smooth"].default_value = 0.12
     bt.inputs["Brick Width"].default_value = tile_w
     bt.inputs["Row Height"].default_value = tile_h
     bt.inputs["Color1"].default_value = (*col1, 1.0)
     bt.inputs["Color2"].default_value = (*col2, 1.0)
     bt.inputs["Mortar"].default_value = (*grout, 1.0)
-    nt.links.new(mp.outputs["Vector"], bt.inputs["Vector"])
+    if use_uv:
+        nt.links.new(tc.outputs["UV"], bt.inputs["Vector"])
+    else:
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Rotation"].default_value = (0.0, 0.0, -THETA)
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], bt.inputs["Vector"])
     nt.links.new(bt.outputs["Color"], bsdf.inputs["Base Color"])
     bmp = nt.nodes.new("ShaderNodeBump")
     bmp.inputs["Strength"].default_value = bump
@@ -554,6 +557,7 @@ def init_materials():
     make_tile_mat("DSP_Ceiling_ACT", (0.84, 0.84, 0.81), (0.80, 0.80, 0.78),
                   (0.64, 0.64, 0.62), tile_w=0.61, tile_h=1.22, roughness=0.82, bump=0.04)
     make_wood_mat("DSP_Oak_Dark", (0.14, 0.075, 0.036), (0.23, 0.130, 0.064), scale=3.2, roughness=0.34)
+    make_wood_mat("DSP_Tudor_Door_Wood", (0.045, 0.022, 0.010), (0.082, 0.042, 0.019), scale=3.5, roughness=0.32)
     make_wood_mat("DSP_Oak_Floor", (0.31, 0.175, 0.078), (0.42, 0.245, 0.112), scale=3.6, roughness=0.28, plank_floor=True)
     make_wood_mat("DSP_Walnut", (0.16, 0.085, 0.042), (0.25, 0.140, 0.070), scale=3.4, roughness=0.30)
     make_wood_mat("DSP_Pine_Bunk", (0.52, 0.35, 0.17), (0.42, 0.27, 0.13), scale=3.2, roughness=0.40)
@@ -562,6 +566,9 @@ def init_materials():
                   (0.40, 0.40, 0.38), tile_w=0.50, tile_h=0.50, roughness=0.20, coat=0.28)
     make_tile_mat("DSP_Tile_Kitchen", (0.28, 0.12, 0.08), (0.32, 0.14, 0.09),
                   (0.18, 0.16, 0.15), tile_w=0.22, tile_h=0.22, roughness=0.52, bump=0.08)
+    make_tile_mat("DSP_Tile_Subway", (0.86, 0.87, 0.85), (0.82, 0.83, 0.81),
+                  (0.56, 0.57, 0.56), tile_w=0.20, tile_h=0.10, roughness=0.18, bump=0.05, coat=0.45,
+                  use_uv=True, offset=0.5)
     make_tile_mat("DSP_Tile_Bath", (0.68, 0.69, 0.67), (0.62, 0.63, 0.61),
                   (0.46, 0.46, 0.45), tile_w=0.30, tile_h=0.30, roughness=0.28, bump=0.05)
     make_tile_mat("DSP_Gym_Rubber", (0.07, 0.072, 0.075), (0.09, 0.092, 0.095),
@@ -587,6 +594,8 @@ def init_materials():
     make_mat("DSP_Whiteboard", (0.90, 0.91, 0.90), roughness=0.20, coat=0.35)
     make_mat("DSP_Mirror", (0.88, 0.90, 0.92), roughness=0.02, metallic=0.98)
     make_mat("DSP_Plant_Leaf", (0.09, 0.26, 0.07), roughness=0.64, noise_scale=14.0, bump_strength=0.08)
+    make_mat("DSP_Plant_Leaf_Dark", (0.055, 0.19, 0.045), roughness=0.66, noise_scale=16.0, bump_strength=0.09)
+    make_mat("DSP_Copper", (0.76, 0.36, 0.18), roughness=0.26, metallic=0.92)
     make_mat("DSP_Lamp_Glow", (0.99, 0.94, 0.82), roughness=0.25,
              emission=(1.0, 0.93, 0.78), emission_strength=5.2)
     make_mat("DSP_Fire_Glow", (1.0, 0.48, 0.10), roughness=0.40,
@@ -693,6 +702,39 @@ class MeshBuilder:
         self.faces.append(tuple(k + segs + i for i in range(segs)))
         self.f_mats.append(mi)
 
+    def sphere(self, uc, vc, zc, r, mat_name, segs=14, rings=8, rz_scale=1.0):
+        """Smooth UV-sphere (for true billiard balls, organic botanical foliage clusters & finials!)."""
+        mi = self._mid(mat_name)
+        k_bot = len(self.verts)
+        self.verts.append(uvz(uc, vc, zc - r * rz_scale))
+        ring_starts = []
+        for ri in range(1, rings):
+            phi = -0.5 * math.pi + math.pi * ri / rings
+            cp, sp = math.cos(phi), math.sin(phi)
+            rs = len(self.verts)
+            ring_starts.append(rs)
+            for si in range(segs):
+                a = 2.0 * math.pi * si / segs
+                self.verts.append(uvz(uc + r * cp * math.cos(a), vc + r * cp * math.sin(a), zc + r * rz_scale * sp))
+        k_top = len(self.verts)
+        self.verts.append(uvz(uc, vc, zc + r * rz_scale))
+        r0 = ring_starts[0]
+        for si in range(segs):
+            ns = (si + 1) % segs
+            self.faces.append((k_bot, r0 + ns, r0 + si))
+            self.f_mats.append(mi)
+        for ri in range(len(ring_starts) - 1):
+            ra, rb = ring_starts[ri], ring_starts[ri + 1]
+            for si in range(segs):
+                ns = (si + 1) % segs
+                self.faces.append((ra + si, ra + ns, rb + ns, rb + si))
+                self.f_mats.append(mi)
+        rl = ring_starts[-1]
+        for si in range(segs):
+            ns = (si + 1) % segs
+            self.faces.append((rl + si, rl + ns, k_top))
+            self.f_mats.append(mi)
+
     def strut(self, p0, p1, r, mat_name, segs=8):
         v0 = Vector(p0); v1 = Vector(p1)
         axis = v1 - v0
@@ -777,8 +819,10 @@ class MeshBuilder:
                 self.box(u0, u1, a, b, cur, z1, mat_name)
 
     def window_u(self, u0, u1, v_mid, z0, z1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim",
-                 sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=-1, depth=0.14):
-        """Recessed punched transparent window running along U (inset 10 mm inside opening -> 0 coplanar!)."""
+                 sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=-1, depth=0.14,
+                 interior_wrap=True):
+        """Recessed punched transparent window running along U + full interior plaster reveal & oak trim (0 raw brick!)."""
+        u0_o, u1_o, z0_o, z1_o = u0, u1, z0, z1
         u0 += 0.010; u1 -= 0.010; z0 += 0.010; z1 -= 0.010
         ft = 0.048
         hd = depth * 0.5
@@ -795,17 +839,40 @@ class MeshBuilder:
             self.box(u0 + ft + 0.002, u1 - ft - 0.002, v0 + 0.018, v1 - 0.018, mz - 0.016, mz + 0.016, frame_mat)
         self.box(u0 + ft + 0.004, u1 - ft - 0.004, v_mid - 0.007, v_mid + 0.007, z0 + ft + 0.004, z1 - ft - 0.004, "DSP_Glass_Clear")
         if sill_mat:
-            sv0 = v_mid + outward * 0.19 if outward < 0 else v_mid + 0.19
-            sv1 = v_mid + outward * 0.31 if outward < 0 else v_mid + 0.31
+            sv0 = v_mid + outward * 0.19
+            sv1 = v_mid + outward * 0.31
             self.box(u0 - 0.09, u1 + 0.09, min(sv0, sv1), max(sv0, sv1), z0 - 0.14, z0 - 0.020, sill_mat)
         if lintel_mat:
-            lv0 = v_mid + outward * 0.19 if outward < 0 else v_mid + 0.19
-            lv1 = v_mid + outward * 0.29 if outward < 0 else v_mid + 0.29
+            lv0 = v_mid + outward * 0.19
+            lv1 = v_mid + outward * 0.29
             self.box(u0 - 0.10, u1 + 0.10, min(lv0, lv1), max(lv0, lv1), z1 + 0.020, z1 + 0.17, lintel_mat)
+        if interior_wrap:
+            # Finished interior plaster reveal jambs/head + oak sill board + interior oak casing (ZERO raw brick indoors!)
+            inw = -outward
+            iv0 = v_mid + inw * (hd + 0.004)
+            iv1 = v_mid + inw * 0.268
+            iva, ivb = min(iv0, iv1), max(iv0, iv1)
+            # Plaster side & top reveal liners inset 6mm inside masonry opening (0 coplanar!)
+            self.box(u0_o + 0.006, u0_o + 0.036, iva, ivb, z0_o + 0.036, z1_o - 0.036, "DSP_Plaster_White")
+            self.box(u1_o - 0.036, u1_o - 0.006, iva, ivb, z0_o + 0.036, z1_o - 0.036, "DSP_Plaster_White")
+            self.box(u0_o + 0.006, u1_o - 0.006, iva, ivb, z1_o - 0.034, z1_o - 0.006, "DSP_Plaster_White")
+            # Warm oak interior sill stool (if above floor)
+            if z0_o > 1.0:
+                sv_in = v_mid + inw * 0.306
+                self.box(u0_o - 0.06, u1_o + 0.06, min(iv0, sv_in), max(iv0, sv_in), z0_o + 0.006, z0_o + 0.034, "DSP_Oak_Dark")
+            # Interior dark-oak trim casing strictly proud of inward plaster face (0 coplanar at z1_o!)
+            cv0 = v_mid + inw * 0.272
+            cv1 = v_mid + inw * 0.296
+            cva, cvb = min(cv0, cv1), max(cv0, cv1)
+            self.box(u0_o - 0.055, u0_o + 0.020, cva, cvb, z0_o + 0.036, z1_o - 0.038, "DSP_Oak_Dark")
+            self.box(u1_o - 0.020, u1_o + 0.055, cva, cvb, z0_o + 0.036, z1_o - 0.038, "DSP_Oak_Dark")
+            self.box(u0_o - 0.055, u1_o + 0.055, cva, cvb, z1_o - 0.034, z1_o + 0.065, "DSP_Oak_Dark")
 
     def window_v(self, u_mid, v0, v1, z0, z1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim",
-                 sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=1, depth=0.14):
-        """Recessed punched transparent window running along V (inset 10 mm inside opening -> 0 coplanar!)."""
+                 sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=1, depth=0.14,
+                 interior_wrap=True, wrap_depth=0.268):
+        """Recessed punched transparent window running along V + full interior plaster reveal & oak trim (0 raw brick!)."""
+        v0_o, v1_o, z0_o, z1_o = v0, v1, z0, z1
         v0 += 0.010; v1 -= 0.010; z0 += 0.010; z1 -= 0.010
         ft = 0.048
         hd = depth * 0.5
@@ -822,13 +889,30 @@ class MeshBuilder:
             self.box(u0 + 0.018, u1 - 0.018, v0 + ft + 0.002, v1 - ft - 0.002, mz - 0.016, mz + 0.016, frame_mat)
         self.box(u_mid - 0.007, u_mid + 0.007, v0 + ft + 0.004, v1 - ft - 0.004, z0 + ft + 0.004, z1 - ft - 0.004, "DSP_Glass_Clear")
         if sill_mat:
-            su0 = u_mid + outward * 0.19 if outward < 0 else u_mid + 0.19
-            su1 = u_mid + outward * 0.31 if outward < 0 else u_mid + 0.31
+            su0 = u_mid + outward * 0.19
+            su1 = u_mid + outward * 0.31
             self.box(min(su0, su1), max(su0, su1), v0 - 0.09, v1 + 0.09, z0 - 0.14, z0 - 0.020, sill_mat)
         if lintel_mat:
-            lu0 = u_mid + outward * 0.19 if outward < 0 else u_mid + 0.19
-            lu1 = u_mid + outward * 0.29 if outward < 0 else u_mid + 0.29
+            lu0 = u_mid + outward * 0.19
+            lu1 = u_mid + outward * 0.29
             self.box(min(lu0, lu1), max(lu0, lu1), v0 - 0.10, v1 + 0.10, z1 + 0.020, z1 + 0.17, lintel_mat)
+        if interior_wrap:
+            inw = -outward
+            iu0 = u_mid + inw * (hd + 0.004)
+            iu1 = u_mid + inw * wrap_depth
+            iua, iub = min(iu0, iu1), max(iu0, iu1)
+            self.box(iua, iub, v0_o + 0.006, v0_o + 0.036, z0_o + 0.036, z1_o - 0.036, "DSP_Plaster_White")
+            self.box(iua, iub, v1_o - 0.036, v1_o - 0.006, z0_o + 0.036, z1_o - 0.036, "DSP_Plaster_White")
+            self.box(iua, iub, v0_o + 0.006, v1_o - 0.006, z1_o - 0.034, z1_o - 0.006, "DSP_Plaster_White")
+            if z0_o > 1.0:
+                su_in = u_mid + inw * (wrap_depth + 0.035)
+                self.box(min(iu0, su_in), max(iu0, su_in), v0_o - 0.06, v1_o + 0.06, z0_o + 0.006, z0_o + 0.034, "DSP_Oak_Dark")
+            cu0 = u_mid + inw * (wrap_depth + 0.004)
+            cu1 = u_mid + inw * (wrap_depth + 0.028)
+            cua, cub = min(cu0, cu1), max(cu0, cu1)
+            self.box(cua, cub, v0_o - 0.055, v0_o + 0.020, z0_o + 0.036, z1_o - 0.038, "DSP_Oak_Dark")
+            self.box(cua, cub, v1_o - 0.020, v1_o + 0.055, z0_o + 0.036, z1_o - 0.038, "DSP_Oak_Dark")
+            self.box(cua, cub, v0_o - 0.055, v1_o + 0.055, z1_o - 0.034, z1_o + 0.065, "DSP_Oak_Dark")
 
     def build_object(self, col, root):
         mesh = bpy.data.meshes.new(self.name + "_mesh")
@@ -948,56 +1032,70 @@ def add_sofa(mb, uc, vc, z, length=2.15, yaw_deg=0.0, mat="DSP_Leather_Cognac"):
         cu1 = cu0 + cw - 0.024
         mb.rot_box(uc, vc, cu0, cu1, -0.20, 0.40, z + 0.266, z + 0.43, yaw_deg, mat, taper_u=0.012)
         mb.rot_box(uc, vc, cu0 + 0.01, cu1 - 0.01, -0.38, -0.215, z + 0.272, z + 0.78, yaw_deg, mat, tilt_dv=-0.08, taper_u=0.015)
-    # Rolled outer armrests
+    # Soft rolled Chesterfield outer armrests (smooth cylindrical leather bolster caps -> zero blocky corners!)
     for side in (-1, 1):
-        au0 = side * (hl - 0.085) - 0.082
-        au1 = side * (hl - 0.085) + 0.082
-        mb.rot_box(uc, vc, au0, au1, -0.40, 0.40, z + 0.268, z + 0.64, yaw_deg, mat)
-        mb.rot_box(uc, vc, au0 + 0.015, au1 - 0.015, -0.40, 0.40, z + 0.644, z + 0.71, yaw_deg, mat, taper_u=0.02)
+        ac_u = side * (hl - 0.095)
+        mb.rot_box(uc, vc, ac_u - 0.078, ac_u + 0.078, -0.39, 0.38, z + 0.268, z + 0.58, yaw_deg, mat)
+        p_arm0 = (*_loc_uv(uc, vc, ac_u, -0.408, yaw_deg), z + 0.60)
+        p_arm1 = (*_loc_uv(uc, vc, ac_u, 0.408, yaw_deg), z + 0.60)
+        mb.strut(p_arm0, p_arm1, 0.098, mat, segs=12)
+    # Soft rounded backrest top bolster
+    p_bk0 = (*_loc_uv(uc, vc, -inner * 0.48, -0.33, yaw_deg), z + 0.77)
+    p_bk1 = (*_loc_uv(uc, vc, inner * 0.48, -0.33, yaw_deg), z + 0.77)
+    mb.strut(p_bk0, p_bk1, 0.072, mat, segs=10)
 
 
 def add_potted_plant(mb, uc, vc, z, scale=1.0):
-    """Sculpted ceramic planter w/ multi-branch ficus & lush layered organic foliage clusters."""
-    r = 0.23 * scale; h = 0.44 * scale
+    """Sculpted ceramic planter w/ multi-branch ficus & smooth lush organic spherical foliage crown!"""
+    r = 0.22 * scale; h = 0.44 * scale
     mb.frustum(uc, vc, z + 0.004, z + h, r * 0.74, r, "DSP_Porcelain", segs=16)
     mb.cylinder(uc, vc, z + h - 0.03, z + h + 0.005, r * 0.85, "DSP_Oak_Dark", segs=12)
     branches = (
-        (0.00, 0.00, 1.30), (-0.11, 0.09, 1.15), (0.12, -0.08, 1.18),
-        (-0.08, -0.12, 1.06), (0.10, 0.11, 1.08),
+        (0.00, 0.00, 1.24), (-0.11, 0.09, 1.12), (0.12, -0.08, 1.15),
+        (-0.08, -0.12, 1.04), (0.10, 0.11, 1.06),
     )
     for du, dv, ht in branches:
-        mb.strut((uc, vc, z + h), (uc + du * scale, vc + dv * scale, z + ht * scale), 0.013 * scale, "DSP_Oak_Dark", segs=6)
+        mb.strut((uc, vc, z + h), (uc + du * scale, vc + dv * scale, z + ht * scale), 0.012 * scale, "DSP_Oak_Dark", segs=6)
+    # Overlapping smooth organic sphere clusters in two rich botanical green shades (ZERO blocky diamond chunks!)
     clusters = [
-        (0.00, 0.00, 1.38, 0.16), (-0.12, 0.08, 1.26, 0.14), (0.13, -0.07, 1.28, 0.14),
-        (-0.09, -0.11, 1.16, 0.13), (0.11, 0.12, 1.18, 0.13), (-0.18, -0.02, 1.14, 0.12),
-        (0.18, 0.03, 1.15, 0.12), (0.02, 0.18, 1.20, 0.12), (-0.02, -0.18, 1.10, 0.12),
-        (0.06, -0.04, 1.44, 0.11), (-0.06, 0.04, 1.34, 0.12),
+        (0.00, 0.00, 1.38, 0.16, "DSP_Plant_Leaf"), (-0.13, 0.08, 1.26, 0.14, "DSP_Plant_Leaf_Dark"),
+        (0.13, -0.07, 1.28, 0.14, "DSP_Plant_Leaf"), (-0.10, -0.11, 1.14, 0.13, "DSP_Plant_Leaf_Dark"),
+        (0.11, 0.12, 1.16, 0.13, "DSP_Plant_Leaf"), (-0.19, -0.02, 1.12, 0.11, "DSP_Plant_Leaf"),
+        (0.19, 0.03, 1.14, 0.11, "DSP_Plant_Leaf_Dark"), (0.02, 0.18, 1.20, 0.12, "DSP_Plant_Leaf"),
+        (-0.02, -0.18, 1.08, 0.12, "DSP_Plant_Leaf_Dark"), (0.06, -0.04, 1.46, 0.11, "DSP_Plant_Leaf"),
+        (-0.07, 0.05, 1.36, 0.12, "DSP_Plant_Leaf_Dark"), (0.00, 0.00, 1.18, 0.14, "DSP_Plant_Leaf_Dark"),
+        (0.12, 0.05, 1.35, 0.10, "DSP_Plant_Leaf"), (-0.11, -0.06, 1.28, 0.10, "DSP_Plant_Leaf"),
     ]
-    for idx_c, (du, dv, lz, rad) in enumerate(clusters):
-        c_u, c_v = uc + du * scale, vc + dv * scale
-        rs = rad * scale
-        z_jit = idx_c * 0.0073
-        mb.frustum(c_u, c_v, z + lz * scale - rs * 0.65 + z_jit, z + lz * scale + z_jit, rs * 0.55, rs, "DSP_Plant_Leaf", segs=10)
-        mb.frustum(c_u, c_v, z + lz * scale + 0.004 + z_jit, z + lz * scale + rs * 0.65 + z_jit, rs, rs * 0.35, "DSP_Plant_Leaf", segs=10)
+    for du, dv, lz, rad, mat_l in clusters:
+        mb.sphere(uc + du * scale, vc + dv * scale, z + lz * scale, rad * scale, mat_l, segs=12, rings=7, rz_scale=0.82)
+
+
+def add_pillow(mb, uc, vc, z, du_c, dv_c, yaw_deg, width=0.62, depth=0.32, thick=0.11):
+    """Soft contoured plump pillow using tapered center cushion + rounded side bolsters (zero hard brick edges!)."""
+    pu, pv = _loc_uv(uc, vc, du_c, dv_c, yaw_deg)
+    hw, hd = width * 0.5, depth * 0.5
+    mb.rot_box(pu, pv, -hw + 0.04, hw - 0.04, -hd + 0.04, hd - 0.04, z, z + thick, yaw_deg, "DSP_Porcelain", taper_u=0.05)
+    for sv in (-hd + 0.05, hd - 0.05):
+        p0 = (*_loc_uv(pu, pv, -hw + 0.06, sv, yaw_deg), z + thick * 0.48)
+        p1 = (*_loc_uv(pu, pv, hw - 0.06, sv, yaw_deg), z + thick * 0.48)
+        mb.strut(p0, p1, thick * 0.46, "DSP_Porcelain", segs=10)
 
 
 def add_bed(mb, uc, vc, z, yaw_deg=0.0, blanket_mat="DSP_Nile_Green"):
-    """Collegiate twin-XL oak chapter bedroom bed w/ headboard, mattress, blanket & pillow."""
+    """Collegiate twin-XL oak chapter bedroom bed w/ headboard, mattress, folded blanket & soft sculpted pillow."""
     for su in (-0.48, 0.48):
         for sv in (-0.98, 0.98):
             pu, pv = _loc_uv(uc, vc, su, sv, yaw_deg)
             mb.box(pu - 0.03, pu + 0.03, pv - 0.03, pv + 0.03, z + 0.004, z + (1.02 if sv < 0 else 0.52), "DSP_Oak_Dark")
-    # Headboard panel + frame rails
     mb.rot_box(uc, vc, -0.45, 0.45, -1.00, -0.95, z + 0.42, z + 0.98, yaw_deg, "DSP_Oak_Dark")
     mb.rot_box(uc, vc, -0.50, 0.50, -0.94, 0.94, z + 0.26, z + 0.38, yaw_deg, "DSP_Oak_Dark")
-    # Mattress, folded blanket & pillow
     mb.rot_box(uc, vc, -0.48, 0.48, -0.92, 0.92, z + 0.384, z + 0.55, yaw_deg, "DSP_Fabric_Cream")
     mb.rot_box(uc, vc, -0.49, 0.49, -0.35, 0.93, z + 0.554, z + 0.61, yaw_deg, blanket_mat)
-    mb.rot_box(uc, vc, -0.34, 0.34, -0.84, -0.50, z + 0.554, z + 0.66, yaw_deg, "DSP_Porcelain", taper_u=0.03)
+    add_pillow(mb, uc, vc, z + 0.554, 0.0, -0.68, yaw_deg, width=0.64, depth=0.34, thick=0.11)
 
 
 def add_bunk_bed(mb, uc, vc, z, yaw_deg=0.0, blanket_mat="DSP_Nile_Green"):
-    """Classic Purdue fraternity cold-air sleeping dormitory double-deck wooden bunk bed + ladder."""
+    """Classic Purdue fraternity cold-air sleeping dormitory double-deck wooden bunk bed + FULL framed 2-rail ladder!"""
     for su in (-0.48, 0.48):
         for sv in (-0.98, 0.98):
             pu, pv = _loc_uv(uc, vc, su, sv, yaw_deg)
@@ -1006,12 +1104,15 @@ def add_bunk_bed(mb, uc, vc, z, yaw_deg=0.0, blanket_mat="DSP_Nile_Green"):
         mb.rot_box(uc, vc, -0.46, 0.46, -0.94, 0.94, bz, bz + 0.10, yaw_deg, "DSP_Pine_Bunk")
         mb.rot_box(uc, vc, -0.45, 0.45, -0.91, 0.91, bz + 0.104, bz + 0.25, yaw_deg, "DSP_Fabric_Cream")
         mb.rot_box(uc, vc, -0.46, 0.46, -0.32, 0.92, bz + 0.254, bz + 0.30, yaw_deg, blanket_mat)
-        mb.rot_box(uc, vc, -0.30, 0.30, -0.82, -0.52, bz + 0.254, bz + 0.35, yaw_deg, "DSP_Porcelain", taper_u=0.025)
-    # Upper safety guardrail + ladder rungs
+        add_pillow(mb, uc, vc, bz + 0.254, 0.0, -0.68, yaw_deg, width=0.58, depth=0.30, thick=0.10)
+    # Upper safety guardrails
     mb.rot_box(uc, vc, -0.50, -0.46, -0.60, 0.60, z + 1.62, z + 1.72, yaw_deg, "DSP_Pine_Bunk")
     mb.rot_box(uc, vc, 0.46, 0.50, -0.60, 0.60, z + 1.62, z + 1.72, yaw_deg, "DSP_Pine_Bunk")
-    for rz in (z + 0.52, z + 0.82, z + 1.12, z + 1.42):
-        mb.rot_box(uc, vc, -0.44, -0.10, 0.96, 1.01, rz, rz + 0.035, yaw_deg, "DSP_Pine_Bunk")
+    # Complete framed vertical ladder w/ BOTH outer vertical side rails + anchored rungs (ZERO cantilevered floating rungs!)
+    for lu_rail in (-0.45, -0.09):
+        mb.rot_box(uc, vc, lu_rail - 0.022, lu_rail + 0.022, 0.96, 1.015, z + 0.006, z + 1.72, yaw_deg, "DSP_Pine_Bunk")
+    for rz in (z + 0.36, z + 0.66, z + 0.96, z + 1.26, z + 1.54):
+        mb.rot_box(uc, vc, -0.424, -0.116, 0.966, 1.010, rz, rz + 0.036, yaw_deg, "DSP_Pine_Bunk")
 
 
 # ---------------------------------------------------------------------------
@@ -1171,7 +1272,8 @@ def add_dormer_u(ext, glz, roof, uc, v_front, z_base, w=2.05, depth=2.15, wall_h
     ext.box(u0 + 0.004, u0 + 0.20, ca, cb, z_base, z_base + wall_h, "DSP_Buff_Brick")
     ext.box(u1 - 0.20, u1 - 0.004, ca, cb, z_base, z_base + wall_h, "DSP_Buff_Brick")
     glz.window_u(wu0, wu1, 0.5 * (va + vb), wz0, wz1, cols=2, rows=2,
-                 frame_mat="DSP_Bronze_Trim", sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=outward, depth=0.12)
+                 frame_mat="DSP_Bronze_Trim", sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone",
+                 outward=outward, depth=0.12, interior_wrap=False)
     z_top = z_base + wall_h
     z_pk = z_top + roof_rise
     if outward < 0:
@@ -1204,7 +1306,8 @@ def add_dormer_v(ext, glz, roof, vc, u_front, z_base, w=2.05, depth=2.15, wall_h
     ext.box(ca, cb, v0 + 0.004, v0 + 0.20, z_base, z_base + wall_h, "DSP_Buff_Brick")
     ext.box(ca, cb, v1 - 0.20, v1 - 0.004, z_base, z_base + wall_h, "DSP_Buff_Brick")
     glz.window_v(0.5 * (ua + ub), wv0, wv1, wz0, wz1, cols=2, rows=2,
-                 frame_mat="DSP_Bronze_Trim", sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone", outward=outward, depth=0.12)
+                 frame_mat="DSP_Bronze_Trim", sill_mat="DSP_Limestone", lintel_mat="DSP_Limestone",
+                 outward=outward, depth=0.12, interior_wrap=False)
     z_top = z_base + wall_h
     z_pk = z_top + roof_rise
     if outward > 0:
@@ -1257,8 +1360,8 @@ def build_exterior(col, root):
     # Authentic tall triple stone-trimmed collegiate windows on 1F & 2F matching V1!
     cg_1f_ops = [(2.40, 5.88, 1.25, 3.48)]
     cg_2f_ops = [(2.40, 5.88, 4.62, 6.42)]
-    ext.box(0.80, 7.48, -9.55, -9.18, 0.00, 0.78, "DSP_Buff_Brick")
-    trim.box(0.80, 7.48, -9.60, -9.184, 0.784, 0.96, "DSP_Limestone")
+    ext.box(0.80, 7.48, -9.55, -9.18, 0.00, 0.960, "DSP_Buff_Brick")
+    trim.box(0.80, 7.48, -9.60, -9.554, 0.788, 0.952, "DSP_Limestone")
     ext.wall_u(0.80, 7.48, -9.55, -9.18, 0.964, Z_EAVE, "DSP_Buff_Brick", openings=cg_1f_ops + cg_2f_ops)
     # Tall triple casement/double-hung windows + carved limestone jambs, vertical mullions, sill & hood lintel (V1!)
     for oz0, oz1 in ((1.25, 3.48), (4.62, 6.42)):
@@ -1290,7 +1393,7 @@ def build_exterior(col, root):
     # Crisp dark/limestone gable rake trim molding framing the front cross-gable peak (V1!)
     trim.strut((0.68, -9.62, Z_EAVE - 0.04), (cg_uc, -9.62, cg_pk + 0.04), 0.065, "DSP_Limestone", segs=8)
     trim.strut((7.60, -9.62, Z_EAVE - 0.04), (cg_uc, -9.62, cg_pk + 0.04), 0.065, "DSP_Limestone", segs=8)
-    glz.window_u(3.55, 4.73, -9.36, 8.35, 9.48, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=-1)
+    glz.window_u(3.55, 4.73, -9.36, 8.35, 9.48, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=-1, interior_wrap=False)
     # Steep sloped shingle cross-gable roof planes terminating cleanly at flat deck edge v=-6.96 (matches A1!)
     for dz in (0.0, 0.08):
         roof.quad((0.55, -9.85, Z_EAVE - 0.14 + dz), (0.55, -6.96, Z_EAVE - 0.14 + dz),
@@ -1316,8 +1419,8 @@ def build_exterior(col, root):
         trim.box(u_start, 5.85, -11.77, -11.73, sz, sz + 0.074, "DSP_Flag_Red" if si % 2 == 0 else "DSP_Porcelain")
 
     # C. Main Front Entrance Portal & Mid-Front Run (u=-12.38..+0.78, v=-9.15..-8.80, recessed 0.40 m per FID 798!)
-    ext.box(-1.246, 0.78, -9.55, -9.18, 0.00, 0.78, "DSP_Buff_Brick")
-    trim.box(-1.246, 0.78, -9.60, -9.184, 0.784, 0.96, "DSP_Limestone")
+    ext.box(-1.246, 0.78, -9.55, -9.18, 0.00, 0.960, "DSP_Buff_Brick")
+    trim.box(-1.246, 0.78, -9.60, -9.554, 0.788, 0.952, "DSP_Limestone")
     ext.box(-1.246, 0.78, -9.55, -9.18, 0.964, Z_EAVE, "DSP_Buff_Brick")
     # Side return cheeks of V09/V10 & V11/V12 (strictly disjoint from main walls!)
     ext.box(-1.246, -0.88, -9.176, -8.80, 0.00, Z_EAVE, "DSP_Buff_Brick")
@@ -1336,19 +1439,29 @@ def build_exterior(col, root):
     for (ou0, ou1, oz0, oz1) in mid_2f_ops:
         glz.window_u(ou0, ou1, -8.98, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=-1)
 
-    # Carved Dark-Oak Main Entry Door (TRUE punched glass window + recessed lower wood panels!), Limestone Surround & Gable!
+    # Rich Carved Espresso-Walnut Tudor Oak Main Entry Door w/ recessed beveled lower panels, dark grille & brass hardware (V1/V2!)
     du = -2.50
     trim.box(du - 0.92, du - 0.754, -9.28, -9.160, Z_F1, 3.22, "DSP_Limestone")
     trim.box(du + 0.754, du + 0.92, -9.28, -9.160, Z_F1, 3.22, "DSP_Limestone")
     trim.box(du - 0.96, du + 0.96, -9.32, -9.160, 3.224, 3.44, "DSP_Limestone")
-    # Punched 4-piece carved oak entry door leaf around clear glazing (zero milky wood/glass overlap!)
-    trim.wall_u(du - 0.74, du + 0.74, -9.04, -8.94, Z_F1 + 0.01, 2.98, "DSP_Oak_Dark",
-                openings=[(du - 0.42, du + 0.42, 1.95, 2.74)])
-    glz.box(du - 0.414, du + 0.414, -9.00, -8.98, 1.956, 2.734, "DSP_Glass_Clear")
-    trim.box(du - 0.42, du + 0.42, -9.03, -8.95, 2.33, 2.36, "DSP_Oak_Dark")
-    trim.box(du - 0.018, du + 0.018, -9.024, -8.956, 1.956, 2.734, "DSP_Oak_Dark")
-    trim.box(du - 0.65, du + 0.65, -9.07, -9.044, Z_F1 + 0.02, Z_F1 + 0.22, "DSP_Brass")
-    trim.box(du + 0.48, du + 0.56, -9.12, -9.044, 1.55, 1.85, "DSP_Brass")
+    # Dark espresso Tudor oak door frame + recessed beveled lower wood panels + 4-lite bronze-mullioned glazing (0 top gap!)
+    trim.wall_u(du - 0.74, du + 0.74, -9.04, -8.94, Z_F1 + 0.01, 3.116, "DSP_Tudor_Door_Wood",
+                openings=[(du - 0.34, du + 0.34, 2.04, 2.74)])
+    # Raised Tudor oak panel stiles/rails framing two recessed carved lower panels on exterior face
+    for pu0, pu1 in ((du - 0.56, du - 0.06), (du + 0.06, du + 0.56)):
+        trim.box(pu0, pu1, -9.062, -9.042, Z_F1 + 0.28, 1.88, "DSP_Oak_Dark")
+        trim.box(pu0 + 0.05, pu1 - 0.05, -9.076, -9.064, Z_F1 + 0.33, 1.83, "DSP_Tudor_Door_Wood")
+    # Recessed bronze-framed 4-lite door glazing w/ wrought-iron Tudor cross muntins
+    glz.box(du - 0.334, du + 0.334, -8.995, -8.985, 2.046, 2.734, "DSP_Glass_Clear")
+    trim.box(du - 0.336, du + 0.336, -9.035, -8.945, 2.37, 2.41, "DSP_Wrought_Iron")
+    trim.box(du - 0.020, du + 0.020, -9.030, -8.950, 2.046, 2.734, "DSP_Wrought_Iron")
+    trim.box(du - 0.65, du + 0.65, -9.064, -9.044, Z_F1 + 0.02, Z_F1 + 0.22, "DSP_Brass")
+    trim.box(du + 0.48, du + 0.58, -9.068, -9.044, 1.48, 1.92, "DSP_Brass")
+    trim.box(du + 0.50, du + 0.56, -9.124, -9.070, 1.56, 1.84, "DSP_Brass")
+    # Interior oak door casing framing main front entrance inside Entry Foyer (ZERO raw brick, 0 coplanar!)
+    trim.box(du - 0.80, du - 0.72, -8.714, -8.686, Z_F1 + 0.01, 3.086, "DSP_Oak_Dark")
+    trim.box(du + 0.72, du + 0.80, -8.714, -8.686, Z_F1 + 0.01, 3.086, "DSP_Oak_Dark")
+    trim.box(du - 0.80, du + 0.80, -8.714, -8.686, 3.090, 3.20, "DSP_Oak_Dark")
     for lu in (du - 1.15, du + 1.15):
         trim.box(lu - 0.09, lu + 0.09, -9.34, -9.16, 2.25, 2.65, "DSP_Wrought_Iron")
         trim.box(lu - 0.06, lu + 0.06, -9.31, -9.19, 2.30, 2.60, "DSP_Lamp_Glow")
@@ -1398,7 +1511,7 @@ def build_exterior(col, root):
     trim.box(-19.70, -19.668, -9.55, 0.89, 0.788, 0.956, "DSP_Limestone")
     ext.wall_v(-19.66, -19.28, -9.176, 0.89, 0.00, Z_EAVE, "DSP_Buff_Brick", openings=se_end_1f_ops + se_end_2f_ops)
     for (ov0, ov1, oz0, oz1) in se_end_1f_ops + se_end_2f_ops:
-        glz.window_v(-19.48, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=-1)
+        glz.window_v(-19.48, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=-1, wrap_depth=0.288)
     ext.quad((-19.66, -9.55, Z_EAVE + 0.004), (-19.66, 0.89, Z_EAVE + 0.004),
              (-19.66, -1.70, Z_DECK), (-19.66, -6.96, Z_DECK), "DSP_Buff_Brick")
     ext.quad((-19.28, 0.89, Z_EAVE + 0.004), (-19.28, -9.55, Z_EAVE + 0.004),
@@ -1420,7 +1533,7 @@ def build_exterior(col, root):
     # Segment A: NW Corner above loggia (v=-9.176..-7.346, z=3.886..Z_EAVE) + solid return v=-7.346..-5.724
     ext.box(12.00, 12.36, -9.176, -7.350, 3.886, Z_EAVE, "DSP_Buff_Brick")
     ext.box(12.00, 12.36, -7.346, -5.724, 0.00, 1.110, "DSP_Buff_Brick")
-    trim.box(12.364, 12.40, -7.346, -5.724, 1.120, 1.310, "DSP_Limestone")
+    trim.box(12.364, 12.40, -7.346, -5.760, 1.120, 1.310, "DSP_Limestone")
     ext.box(12.00, 12.36, -7.346, -5.724, 1.320, Z_EAVE, "DSP_Buff_Brick")
 
     # Segment B: Projecting GIS Bay V05..V06 (v=-5.72..+0.66, outer wall at u=12.46..12.82!)
@@ -1429,22 +1542,27 @@ def build_exterior(col, root):
     ext.box(12.46, 12.82, -5.72, 0.66, 0.00, 1.110, "DSP_Buff_Brick")
     trim.box(12.824, 12.86, -5.72, 0.66, 1.120, 1.310, "DSP_Limestone")
     ext.wall_v(12.46, 12.82, -5.72, 0.66, 1.320, Z_EAVE, "DSP_Buff_Brick", openings=b1_ops)
-    # Side cheeks connecting bay back to u=12.00 (strictly disjoint!)
+    # Side cheeks connecting bay back to u=12.00 + continuous limestone water-table return strips (ZERO corner notch!)
     ext.box(12.00, 12.456, -5.72, -5.36, 0.00, Z_EAVE, "DSP_Buff_Brick")
     ext.box(12.00, 12.456, 0.30, 0.66, 0.00, Z_EAVE, "DSP_Buff_Brick")
+    trim.box(12.364, 12.86, -5.756, -5.724, 1.120, 1.310, "DSP_Limestone")
+    trim.box(12.364, 12.86, 0.664, 0.696, 1.120, 1.310, "DSP_Limestone")
     for (ov0, ov1, oz0, oz1) in b1_ops:
-        glz.window_v(12.64, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1)
+        glz.window_v(12.64, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1, wrap_depth=0.728)
 
     # Segment C: Recessed mid-walkway run V04..V03 (v=+0.664..+8.320, u=12.00..12.36, side walkway door + windows!)
     nw_mid_ops = [(3.10, 4.35, 1.55, 3.25), (6.45, 7.55, 0.08, 2.35),
                   (3.10, 4.35, 4.78, 6.28), (6.35, 7.55, 4.78, 6.28)]
     ext.wall_v(12.00, 12.36, 0.664, 8.320, 0.00, 1.110, "DSP_Buff_Brick", openings=[(6.45, 7.55, 0.08, 1.110)])
-    trim.wall_v(12.364, 12.40, 0.664, 8.320, 1.120, 1.310, "DSP_Limestone", openings=[(6.45, 7.55, 1.120, 1.310)])
+    trim.wall_v(12.364, 12.40, 0.700, 8.280, 1.120, 1.310, "DSP_Limestone", openings=[(6.45, 7.55, 1.120, 1.310)])
     ext.wall_v(12.00, 12.36, 0.664, 8.320, 1.320, Z_EAVE, "DSP_Buff_Brick", openings=nw_mid_ops)
     for (ov0, ov1, oz0, oz1) in nw_mid_ops:
         if oz0 < 0.5:
-            trim.box(12.08, 12.22, ov0 + 0.02, ov1 - 0.02, 0.08, 2.32, "DSP_Oak_Dark")
-            glz.box(12.06, 12.24, ov0 + 0.25, ov1 - 0.25, 1.35, 2.10, "DSP_Glass_Clear")
+            # Deep espresso Tudor oak NW walkway side door w/ recessed upper vision lite & brass lever
+            trim.wall_v(12.08, 12.22, ov0 + 0.02, ov1 - 0.02, 0.08, 2.32, "DSP_Tudor_Door_Wood",
+                        openings=[(ov0 + 0.24, ov1 - 0.24, 1.35, 2.08)])
+            glz.box(12.14, 12.16, ov0 + 0.246, ov1 - 0.246, 1.356, 2.074, "DSP_Glass_Clear")
+            trim.box(12.224, 12.27, ov1 - 0.22, ov1 - 0.14, 1.02, 1.24, "DSP_Brass")
         else:
             glz.window_v(12.18, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1)
 
@@ -1455,26 +1573,35 @@ def build_exterior(col, root):
     ext.wall_v(12.46, 12.82, 8.324, 11.280, 1.320, Z_EAVE, "DSP_Buff_Brick", openings=b2_ops)
     ext.box(12.00, 12.456, 8.324, 8.68, 0.00, Z_EAVE, "DSP_Buff_Brick")
     ext.box(12.00, 12.456, 10.92, 11.280, 0.00, Z_EAVE, "DSP_Buff_Brick")
+    # Continuous limestone water-table return strips closing V01/V02 step notches completely (EXT-2!)
+    trim.box(12.364, 12.86, 8.288, 8.320, 1.120, 1.310, "DSP_Limestone")
+    trim.box(12.364, 12.86, 11.284, 11.316, 1.120, 1.310, "DSP_Limestone")
     for (ov0, ov1, oz0, oz1) in b2_ops:
-        glz.window_v(12.64, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1)
+        glz.window_v(12.64, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1, wrap_depth=0.728)
 
     # Segment E: SW Corner Setback V00..V21 (v=+11.284..+14.656, u=12.00..12.36, AC units pad + corner window, V3!)
     nw_end_ops = [(12.70, 13.85, 1.55, 3.15), (12.70, 13.85, 4.78, 6.28)]
     ext.box(12.00, 12.36, 11.284, 14.656, 0.00, 1.110, "DSP_Buff_Brick")
-    trim.box(12.364, 12.40, 11.284, 14.656, 1.120, 1.310, "DSP_Limestone")
+    trim.box(12.364, 12.40, 11.320, 14.656, 1.120, 1.310, "DSP_Limestone")
     ext.wall_v(12.00, 12.36, 11.284, 14.656, 1.320, Z_EAVE, "DSP_Buff_Brick", openings=nw_end_ops)
     for (ov0, ov1, oz0, oz1) in nw_end_ops:
         glz.window_v(12.18, ov0, ov1, oz0, oz1, cols=2, rows=2, frame_mat="DSP_Bronze_Trim", outward=1)
 
-    # NW Walkway Mechanical & Service Props (exact match to V3!): 2 mini-split AC units on pad + basement stair rail!
+    # NW Walkway Mechanical & Service Props (exact match to V3!): 2 mini-split AC units on pad + full iron stairwell rail!
     ext.box(12.37, 13.06, 11.40, 13.95, 0.00, 0.14, "DSP_Concrete")
     for av in (11.95, 13.10):
         trim.box(12.42, 12.96, av - 0.36, av + 0.36, 0.144, 0.78, "DSP_HVAC_Metal")
         trim.strut((12.964, av, 0.46), (13.00, av, 0.46), 0.22, "DSP_Wrought_Iron", segs=14)
-    # Black iron basement stairwell guardrail along walkway (V3 left!)
-    for rv in (4.8, 5.4, 6.0):
-        trim.box(12.92, 12.96, rv - 0.015, rv + 0.015, 0.00, 0.96, "DSP_Wrought_Iron")
-    trim.box(12.91, 12.97, 4.78, 6.04, 0.94, 0.98, "DSP_Wrought_Iron")
+    # Complete framed black iron basement stairwell guardrail w/ top/mid/bottom rails & wall returns (EXT-2, 0 overlaps!)
+    for rv in (4.80, 5.40, 6.00):
+        trim.box(12.92, 12.96, rv - 0.016, rv + 0.016, 0.00, 0.94, "DSP_Wrought_Iron")
+    trim.box(12.91, 12.97, 4.78, 6.02, 0.944, 0.985, "DSP_Wrought_Iron")    # Top rail
+    for sv0, sv1 in ((4.82, 5.38), (5.42, 5.98)):
+        trim.box(12.926, 12.954, sv0, sv1, 0.50, 0.535, "DSP_Wrought_Iron") # Mid rail
+        trim.box(12.926, 12.954, sv0, sv1, 0.14, 0.175, "DSP_Wrought_Iron") # Bottom rail
+    for rv_end in (4.80, 6.00):
+        trim.box(12.37, 12.906, rv_end - 0.016, rv_end + 0.016, 0.944, 0.985, "DSP_Wrought_Iron")
+        trim.box(12.37, 12.916, rv_end - 0.014, rv_end + 0.014, 0.50, 0.535, "DSP_Wrought_Iron")
 
     # =========================================================================
     # 4. SW ARM-2 GABLE END & 2-BAY ARCHED LOGGIA PORCH (u=+1.45..+12.36, v=+14.66..+16.71, V3/V4!)
@@ -1567,13 +1694,17 @@ def build_exterior(col, root):
     add_arched_arcade_seg(ext, trim, p_a1, p_a0, z_cy_fl, z_cy_top, bays=2, depth=0.38, open_bays=(), skip_first_pier=True)
     add_arched_arcade_seg(ext, trim, p_b0, p_a1, z_cy_fl, z_cy_top, bays=2, depth=0.38, open_bays=(0,))
     add_arched_arcade_seg(ext, trim, p_b1, p_b0, z_cy_fl, z_cy_top, bays=2, depth=0.38, open_bays=(), skip_last_pier=True)
-    # Sloped shingle porch skirt roof wrapping all 3 faces smoothly (matching A1!)
+    # 100% WATERTIGHT Sloped Shingle Porch Skirt Roof wrapping all 3 faces right into inner corner V15=(1.42,0.90) (EXT-1!)
     z_sk0, z_sk1 = z_cy_top - 0.06, 4.32
     for dz in (0.0, 0.06):
+        # Arm-1 wing skirt
         roof.quad((-6.32, 2.94, z_sk0 + dz), (-2.66, 2.94, z_sk0 + dz),
                   (-2.60, 0.90, z_sk1 + dz), (-6.32, 0.90, z_sk1 + dz), "DSP_Roof_Shingle")
-        roof.quad((-2.66, 2.94, z_sk0 + dz), (-0.64, 4.96, z_sk0 + dz),
-                  (1.42, 4.90, z_sk1 + dz), (-2.60, 0.90, z_sk1 + dz), "DSP_Roof_Shingle")
+        # 3 seamless mitered triangles meeting flush at V15=(1.42, 0.90, z_sk1) -> ZERO open triangular hole to sky!
+        roof.tri((-2.66, 2.94, z_sk0 + dz), (1.42, 0.90, z_sk1 + dz), (-2.60, 0.90, z_sk1 + dz), "DSP_Roof_Shingle")
+        roof.tri((-2.66, 2.94, z_sk0 + dz), (-0.64, 4.96, z_sk0 + dz), (1.42, 0.90, z_sk1 + dz), "DSP_Roof_Shingle")
+        roof.tri((-0.64, 4.96, z_sk0 + dz), (1.42, 4.90, z_sk1 + dz), (1.42, 0.90, z_sk1 + dz), "DSP_Roof_Shingle")
+        # Arm-2 wing skirt
         roof.quad((-0.64, 4.96, z_sk0 + dz), (-0.64, 8.32, z_sk0 + dz),
                   (1.42, 8.32, z_sk1 + dz), (1.42, 4.90, z_sk1 + dz), "DSP_Roof_Shingle")
     # 45-deg diagonal courtyard concrete steps (strictly outside deck edge & distinct top/bottom Z -> 0 overlap!)
@@ -1686,6 +1817,18 @@ def add_door_casing_u(mb, u0, u1, v0, v1, z0, z1, mat="DSP_Oak_Dark", t=0.06):
     mb.box(u0 + 0.004, u1 - 0.004, v0 - 0.025, v1 + 0.025, z1 - t, z1 - 0.004, mat)
 
 
+def add_ceiling_drum(mb, uc, vc, z_ceil, r=0.22):
+    """Physical brass-and-opal semi-flush ceiling luminaire anchored cleanly to ceiling slab."""
+    mb.cylinder(uc, vc, z_ceil - 0.036, z_ceil - 0.006, r + 0.02, "DSP_Brass", segs=14)
+    mb.cylinder(uc, vc, z_ceil - 0.115, z_ceil - 0.038, r, "DSP_Lamp_Glow", segs=14)
+
+
+def add_ceiling_troffer(mb, uc, vc, z_ceil, su=0.58, sv=1.18):
+    """Physical recessed stainless-framed LED ceiling troffer anchored flush to ceiling slab."""
+    mb.box(uc - su * 0.5, uc + su * 0.5, vc - sv * 0.5, vc + sv * 0.5, z_ceil - 0.032, z_ceil - 0.006, "DSP_Stainless")
+    mb.box(uc - su * 0.44, uc + su * 0.44, vc - sv * 0.46, vc + sv * 0.46, z_ceil - 0.038, z_ceil - 0.033, "DSP_Lamp_Glow")
+
+
 def build_interior_ground_and_f1(col, root):
     st = MeshBuilder("DSP_Interior_Structure")
     f1 = MeshBuilder("DSP_Interior_F1_Social")
@@ -1694,12 +1837,13 @@ def build_interior_ground_and_f1(col, root):
     # =========================================================================
     # 1. FLOOR SLABS & INTERIOR PLASTER LININGS (Strictly inside brick walls, ZERO coplanar!)
     # =========================================================================
-    # Arm 1 Main Floor 1 slabs (Z = 0.50 .. Z_F1=0.68, strictly disjoint from NW loggia deck!)
-    st.box(-19.26, -11.42, -9.16, 0.50, 0.50, Z_F1, "DSP_Oak_Floor")          # Dining Hall
+    # Arm 1 Main Floor 1 slabs (Z = 0.50 .. Z_F1=0.68, split cleanly at u=-12.39 & seamless at v=-6.994!)
+    st.box(-19.26, -12.39, -9.16, 0.50, 0.50, Z_F1, "DSP_Oak_Floor")          # Dining Hall west (projecting wing)
+    st.box(-12.38, -11.42, -8.78, 0.50, 0.50, Z_F1, "DSP_Oak_Floor")          # Dining Hall east (recessed mid-front)
     st.box(-11.41, -4.22, -8.78, -3.38, 0.50, Z_F1, "DSP_Oak_Floor")          # War Room Study/Library
     st.box(-11.41, -4.22, -3.37, 0.50, 0.50, Z_F1, "DSP_Tile_Kitchen")        # Commercial Kitchen
     st.box(-4.21, 0.82, -8.78, 0.50, 0.50, Z_F1, "DSP_Tile_Foyer")            # Grand Entry Foyer
-    st.box(0.83, 7.48, -9.16, -7.01, 0.50, Z_F1, "DSP_Oak_Floor")             # Living Parlor cross-gable bay ONLY!
+    st.box(0.83, 7.48, -9.16, -6.994, 0.50, Z_F1, "DSP_Oak_Floor")            # Living Parlor cross-gable bay ONLY!
     st.box(0.83, 11.98, -6.99, 0.50, 0.50, Z_F1, "DSP_Oak_Floor")             # Living Parlor main
     # Arm 2 Walk-Out Ground / Rec / Gym / Laundry slabs (Z = 0.004 .. Z_REC=0.06)
     st.box(1.82, 11.98, 0.52, 8.62, 0.004, Z_REC, "DSP_Oak_Floor")            # Rec / Game Lounge
@@ -1718,7 +1862,7 @@ def build_interior_ground_and_f1(col, root):
     # Split cleanly at u=-12.38 so slabs NEVER poke outside the recessed NE mid-front wall (v=-9.15..-8.80)!
     add_slab_f2(-19.26, -12.39, -9.16, 0.50, "DSP_Carpet_Bedroom")
     add_slab_f2(-12.38, -3.98, -8.78, 0.50, "DSP_Carpet_Bedroom")
-    add_slab_f2(-3.97, -0.43, -8.78, -4.62, "DSP_Carpet_Hall")
+    add_slab_f2(-3.97, -0.43, -8.78, -4.32, "DSP_Carpet_Hall")       # Cleanly supports top of Flight 2 & 2F->3F newel!
     add_slab_f2(-0.42, 11.98, -9.16, 0.50, "DSP_Carpet_Hall")
     add_slab_f2(1.82, 11.98, 0.52, 14.64, "DSP_Carpet_Hall", "DSP_Ceiling_ACT")
     add_slab_f2(3.94, 9.71, 14.65, 16.32, "DSP_Carpet_Bedroom")
@@ -1731,7 +1875,7 @@ def build_interior_ground_and_f1(col, root):
 
     add_slab_f3(-19.26, -12.39, -9.16, 0.50, "DSP_Carpet_Bedroom")
     add_slab_f3(-12.38, -3.98, -8.78, 0.50, "DSP_Carpet_Bedroom")
-    add_slab_f3(-3.97, -0.43, -8.78, -4.62, "DSP_Carpet_Hall")
+    add_slab_f3(-3.97, -0.43, -8.78, -4.32, "DSP_Carpet_Hall")
     add_slab_f3(-0.42, 11.98, -9.16, 0.50, "DSP_Carpet_Bedroom")
     add_slab_f3(1.82, 11.98, 0.52, 14.64, "DSP_Oak_Floor")
     # Floor 3 Ceiling directly under flat membrane roof decks (strictly inset inside mansard slopes -> 0 roof clip!)
@@ -1742,8 +1886,8 @@ def build_interior_ground_and_f1(col, root):
     # Arm 1 NE Street wall linings (1F + 2F)
     st.wall_u(7.50, 11.91, -6.99, -6.92, Z_F1 + 0.006, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream",
               openings=[(8.25, 9.75, Z_F1 + 0.02, 3.10), (10.35, 11.75, Z_F1 + 0.02, 3.10)])
-    # Interior plaster lining sealing NW loggia side-return wall inside Living Parlor (ZERO black void!)
-    st.box(7.41, 7.48, -9.09, -6.996, Z_F1 + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream")
+    # Interior plaster lining sealing NW loggia side-return wall inside Living Parlor (ZERO corner seam!)
+    st.box(7.41, 7.48, -9.09, -6.916, Z_F1 + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream")
     st.wall_u(7.50, 11.91, -9.17, -9.10, Z_F2 + 0.006, Z_F2_CEIL - 0.006, "DSP_Plaster_White",
               openings=[(8.35, 9.55, 4.78, 6.28), (10.50, 11.70, 4.78, 6.28)])
     st.wall_u(0.81, 7.40, -9.17, -9.10, Z_F1 + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream",
@@ -1772,7 +1916,7 @@ def build_interior_ground_and_f1(col, root):
     nw_lin_2f = [(-5.10, -3.85, 4.78, 6.28), (-1.40, -0.15, 4.78, 6.28),
                  (3.10, 4.35, 4.78, 6.28), (6.35, 7.55, 4.78, 6.28),
                  (9.20, 10.40, 4.78, 6.28), (12.70, 13.85, 4.78, 6.28)]
-    st.wall_v(11.92, 11.99, -6.91, 14.57, Z_REC + 0.006, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream", openings=nw_lin_1f)
+    st.wall_v(11.92, 11.99, -6.91, 14.57, Z_REC + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream", openings=nw_lin_1f)
     st.wall_v(11.92, 11.99, -9.09, 14.57, Z_F2 + 0.006, Z_F2_CEIL - 0.006, "DSP_Plaster_White", openings=nw_lin_2f)
     # Arm 1 SW Courtyard + Arm 2 SE Courtyard + SW End wall linings (1F + 2F)
     st.wall_u(-19.19, 1.80, 0.44, 0.51, Z_F1 + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream",
@@ -1783,13 +1927,13 @@ def build_interior_ground_and_f1(col, root):
                         (-9.50, -8.10, 4.78, 6.28), (-5.50, -4.20, 4.78, 6.28), (-2.30, -0.90, 4.78, 6.28)])
     # Seamless stairwell plaster band bridging Z_F1_CEIL..Z_F2 on courtyard wall (ZERO raw brick sliver in foyer!)
     st.box(-4.00, -0.40, 0.44, 0.51, Z_F1_CEIL - 0.004, Z_F2 + 0.004, "DSP_Plaster_Cream")
-    st.wall_v(1.81, 1.88, 0.52, 14.57, Z_REC + 0.006, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream",
+    st.wall_v(1.81, 1.88, 0.52, 14.57, Z_REC + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_Cream",
               openings=[(2.60, 4.30, 0.72, 3.05), (5.80, 7.50, 0.72, 3.05),
                         (9.20, 10.70, 1.35, 3.15), (12.20, 13.70, 1.35, 3.15)])
     st.wall_v(1.81, 1.88, 0.52, 14.57, Z_F2 + 0.006, Z_F2_CEIL - 0.006, "DSP_Plaster_White",
               openings=[(2.70, 4.10, 4.78, 6.28), (5.90, 7.30, 4.78, 6.28),
                         (9.25, 10.65, 4.78, 6.28), (12.25, 13.65, 4.78, 6.28)])
-    st.wall_u(1.89, 11.91, 14.58, 14.65, Z_REC + 0.006, Z_F1_CEIL - 0.006, "DSP_Plaster_White",
+    st.wall_u(1.89, 11.91, 14.58, 14.65, Z_REC + 0.012, Z_F1_CEIL - 0.006, "DSP_Plaster_White",
               openings=[(4.40, 6.30, 0.72, 3.05), (7.35, 9.25, 0.72, 3.05), (10.65, 11.75, 1.55, 2.85)])
 
     # =========================================================================
@@ -1800,8 +1944,8 @@ def build_interior_ground_and_f1(col, root):
               openings=[(-7.20, -4.40, Z_F1 + 0.010, 3.15)])  # Grand cased archway into Living Parlor!
     st.wall_v(-4.30, -4.14, -8.70, 0.43, Z_F1 + 0.010, Z_F1_CEIL - 0.010, "DSP_Plaster_Cream",
               openings=[(-7.10, -5.20, Z_F1 + 0.010, 2.65), (-2.60, -1.40, Z_F1 + 0.010, 2.35)])
-    st.wall_u(-11.33, -4.31, -3.45, -3.29, Z_F1 + 0.010, Z_F1_CEIL - 0.010, "DSP_Plaster_Cream",
-              openings=[(-8.50, -7.20, Z_F1 + 0.010, 2.35)])
+    # 100% SOLID War Room / Kitchen divider wall behind the 6-burner commercial range (INT-1: ZERO blocked doorway!)
+    st.box(-11.33, -4.31, -3.45, -3.29, Z_F1 + 0.010, Z_F1_CEIL - 0.010, "DSP_Plaster_Cream")
     # War Room / Dining Hall partition: Dining archway at v=-5.35..-3.65, SOLID wall at v=-8.70..-5.35 for Whiteboard!
     st.wall_v(-11.50, -11.34, -8.70, 0.43, Z_F1 + 0.010, Z_F1_CEIL - 0.010, "DSP_Plaster_Cream",
               openings=[(-5.35, -3.65, Z_F1 + 0.010, 2.85), (-2.40, -0.60, 1.05, 2.25)])
@@ -1810,7 +1954,6 @@ def build_interior_ground_and_f1(col, root):
     add_door_casing_v(f1, 0.76, 0.92, -7.20, -4.40, Z_F1 + 0.010, 3.15, "DSP_Oak_Dark", t=0.10)
     add_door_casing_v(f1, -4.30, -4.14, -7.10, -5.20, Z_F1 + 0.010, 2.65, "DSP_Oak_Dark", t=0.07)
     add_door_casing_v(f1, -4.30, -4.14, -2.60, -1.40, Z_F1 + 0.010, 2.35, "DSP_Oak_Dark", t=0.07)
-    add_door_casing_u(f1, -8.50, -7.20, -3.45, -3.29, Z_F1 + 0.010, 2.35, "DSP_Oak_Dark", t=0.07)
     add_door_casing_v(f1, -11.50, -11.34, -5.35, -3.65, Z_F1 + 0.010, 2.85, "DSP_Oak_Dark", t=0.08)
     # Kitchen pass-through oak counter sill & casing
     f1.box(-11.56, -11.28, -2.42, -0.58, 1.04, 1.10, "DSP_Oak_Dark")
@@ -1818,14 +1961,32 @@ def build_interior_ground_and_f1(col, root):
     f1.box(-11.52, -11.32, -0.65, -0.58, 1.104, 2.24, "DSP_Oak_Dark")
     f1.box(-11.52, -11.32, -2.42, -0.58, 2.244, 2.30, "DSP_Oak_Dark")
 
-    # Continuous dark-oak baseboards & collegiate chair rails (strictly offset from plaster linings -> 0 coplanar!)
+    # Continuous baseboards & collegiate chair rails across ALL Floor 1 rooms (INT-2!)
+    # Foyer & Parlor baseboards
     f1.box(0.71, 0.746, -4.38, 0.42, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
     f1.box(0.71, 0.746, -4.38, 0.42, Z_F1 + 1.02, Z_F1 + 1.08, "DSP_Oak_Dark")
     f1.box(0.934, 0.97, -4.38, 0.42, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(0.934, 0.97, -9.08, -7.22, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
     f1.box(7.36, 7.396, -9.08, -7.01, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(0.98, 7.35, -9.086, -9.05, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(11.88, 11.912, -6.90, -3.86, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(11.88, 11.912, -1.54, 0.42, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    # War Room oak baseboards
+    f1.box(-11.33, -4.31, -8.706, -8.67, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(-11.334, -11.30, -8.66, -5.36, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(-4.34, -4.306, -8.66, -7.12, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(-4.34, -4.306, -5.18, -3.46, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    # Dining Hall oak baseboards & chair rail
     f1.box(-19.19, -11.51, -9.086, -9.05, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
     f1.box(-19.19, -11.51, 0.39, 0.426, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
     f1.box(-19.19, -11.51, -9.086, -9.05, Z_F1 + 1.02, Z_F1 + 1.08, "DSP_Oak_Dark")
+    f1.box(-19.19, -19.156, -9.04, -5.52, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    f1.box(-19.19, -19.156, -3.18, 0.38, Z_F1 + 0.002, Z_F1 + 0.16, "DSP_Oak_Dark")
+    # Commercial Kitchen sanitary rubber cove base
+    f1.box(-11.32, -4.32, 0.39, 0.426, Z_F1 + 0.002, Z_F1 + 0.14, "DSP_Black_Metal")
+    f1.box(-11.33, -11.296, -3.28, 0.38, Z_F1 + 0.002, Z_F1 + 0.14, "DSP_Black_Metal")
+    # Physical semi-flush ceiling drum in Entry Foyer
+    add_ceiling_drum(f1, -1.80, -6.50, Z_F1_CEIL, r=0.24)
 
     # Framed UV-mapped Delta Sigma Phi Crest Plaque in Entry Foyer
     f1.box(0.68, 0.75, -3.40, -2.00, 1.75, 2.95, "DSP_Oak_Dark")
@@ -1886,18 +2047,26 @@ def build_interior_ground_and_f1(col, root):
     # =========================================================================
     # 3. GREAT CHAPTER LIVING PARLOR (u=+0.95..+11.90, v=-9.08..+0.42)
     # =========================================================================
-    # Coffered dark-oak ceiling beams + brass chandelier
-    for bu in (3.2, 6.2, 9.2):
-        f1.box(bu - 0.12, bu + 0.12, -6.90, 0.40, Z_F1_CEIL - 0.24, Z_F1_CEIL - 0.006, "DSP_Oak_Dark")
-    for bv in (-4.8, -2.0):
-        f1.box(0.96, 11.88, bv - 0.12, bv + 0.12, Z_F1_CEIL - 0.236, Z_F1_CEIL - 0.010, "DSP_Oak_Dark")
-    # Brass 8-arm ring chandelier centered in Great Living Parlor
-    f1.cylinder(6.2, -3.4, Z_F1_CEIL - 0.95, Z_F1_CEIL - 0.01, 0.018, "DSP_Brass", segs=8)
+    # Framed Wall-to-Wall Coffered Dark-Oak Ceiling Grid (ZERO cantilevered floating beam ends! INT-2!)
+    # Full perimeter wall-to-wall girders along v=-6.92..-6.70 and v=+0.26..+0.48 + wall ledgers (0 coplanar w/ plaster/fireplace!)
+    f1.box(0.94, 11.896, -6.91, -6.69, Z_F1_CEIL - 0.24, Z_F1_CEIL - 0.016, "DSP_Oak_Dark")
+    f1.box(0.94, 11.896, 0.26, 0.436, Z_F1_CEIL - 0.24, Z_F1_CEIL - 0.016, "DSP_Oak_Dark")
+    f1.box(0.94, 1.14, -6.686, 0.256, Z_F1_CEIL - 0.236, Z_F1_CEIL - 0.020, "DSP_Oak_Dark")
+    f1.box(11.70, 11.896, -6.686, -3.86, Z_F1_CEIL - 0.236, Z_F1_CEIL - 0.020, "DSP_Oak_Dark")
+    f1.box(11.70, 11.896, -1.54, 0.256, Z_F1_CEIL - 0.236, Z_F1_CEIL - 0.020, "DSP_Oak_Dark")
+    # Interior coffer beams strictly terminating INTO perimeter girders (ZERO floating ends!)
+    for bu in (3.60, 6.40, 9.20):
+        f1.box(bu - 0.11, bu + 0.11, -6.686, 0.256, Z_F1_CEIL - 0.236, Z_F1_CEIL - 0.020, "DSP_Oak_Dark")
+    for bv in (-4.40, -2.05):
+        f1.box(1.144, 11.696, bv - 0.11, bv + 0.11, Z_F1_CEIL - 0.232, Z_F1_CEIL - 0.024, "DSP_Oak_Dark")
+    # Brass 8-arm ring chandelier centered cleanly in central coffer + ceiling drum in front cross-gable bay
+    f1.cylinder(6.40, -3.22, Z_F1_CEIL - 0.95, Z_F1_CEIL - 0.01, 0.018, "DSP_Brass", segs=8)
     for ci in range(8):
         ang = 2.0 * math.pi * ci / 8.0
-        lx, ly = 6.2 + 0.62 * math.cos(ang), -3.4 + 0.62 * math.sin(ang)
-        f1.strut((6.2, -3.4, Z_F1_CEIL - 0.95), (lx, ly, Z_F1_CEIL - 0.92), 0.012, "DSP_Brass", segs=6)
+        lx, ly = 6.40 + 0.62 * math.cos(ang), -3.22 + 0.62 * math.sin(ang)
+        f1.strut((6.40, -3.22, Z_F1_CEIL - 0.95), (lx, ly, Z_F1_CEIL - 0.92), 0.012, "DSP_Brass", segs=6)
         f1.cylinder(lx, ly, Z_F1_CEIL - 0.91, Z_F1_CEIL - 0.72, 0.048, "DSP_Lamp_Glow", segs=10)
+    add_ceiling_drum(f1, 3.60, -7.85, Z_F1_CEIL, r=0.20)
     # Carved Indiana Limestone Fireplace Mantel on NW wall (0 coplanar: hearth strictly outside firebox!)
     f1.box(11.15, 11.90, -3.85, -1.55, Z_F1 + 0.006, Z_F1_CEIL - 0.006, "DSP_Limestone")
     f1.box(10.75, 11.052, -4.05, -1.35, Z_F1 + 0.004, Z_F1 + 0.08, "DSP_Limestone")     # Raised limestone hearth
@@ -1945,10 +2114,9 @@ def build_interior_ground_and_f1(col, root):
     # =========================================================================
     # 4. THE "WAR ROOM" ACADEMIC STUDY & LIBRARY (u=-11.30..-4.32, v=-8.70..-3.48)
     # =========================================================================
-    # REAL Recessed Floor-to-Ceiling Oak Bookshelves w/ side stiles, shelves, crown & stocked books!
+    # Grand 3-Unit Recessed Floor-to-Ceiling Oak Library Bookcases along 100% SOLID south wall (INT-1!)
     book_mats = ("DSP_Nile_Green", "DSP_Book_Red", "DSP_Fabric_Navy", "DSP_Book_Gold", "DSP_Leather_Cognac")
-    for (su0, su1) in ((-11.10, -8.65), (-7.05, -4.55)):
-        # Back panel, left/right/mid vertical stiles, plinth base, crown cap, and 5 real oak shelves!
+    for (su0, su1) in ((-11.10, -9.00), (-8.90, -6.75), (-6.65, -4.55)):
         f1.box(su0, su1, -3.54, -3.48, Z_F1 + 0.002, Z_F1 + 2.40, "DSP_Oak_Dark")
         f1.box(su0, su0 + 0.06, -3.90, -3.544, Z_F1 + 0.002, Z_F1 + 2.40, "DSP_Oak_Dark")
         f1.box(su1 - 0.06, su1, -3.90, -3.544, Z_F1 + 0.002, Z_F1 + 2.40, "DSP_Oak_Dark")
@@ -1959,13 +2127,17 @@ def build_interior_ground_and_f1(col, root):
         for shz in (Z_F1 + 0.45, Z_F1 + 0.90, Z_F1 + 1.35, Z_F1 + 1.80):
             f1.box(su0 + 0.064, sm - 0.034, -3.88, -3.546, shz - 0.035, shz, "DSP_Oak_Dark")
             f1.box(sm + 0.034, su1 - 0.064, -3.88, -3.546, shz - 0.035, shz, "DSP_Oak_Dark")
-            # Stock books resting cleanly ON each shelf!
             for (bay0, bay1) in ((su0 + 0.10, sm - 0.08), (sm + 0.08, su1 - 0.10)):
                 n_bk = int((bay1 - bay0) / 0.085)
                 for bi in range(n_bk):
+                    if (bi + int(shz * 5)) % 7 == 0:
+                        continue  # Natural varied shelf gaps!
                     bx = bay0 + bi * 0.085
-                    bh = 0.24 + ((bi * 7 + int(shz * 10)) % 4) * 0.035
-                    f1.box(bx, bx + 0.062, -3.84, -3.58, shz + 0.004, shz + bh, book_mats[(bi + int(shz * 3)) % 5])
+                    bh = 0.22 + ((bi * 7 + int(shz * 10)) % 4) * 0.042
+                    f1.box(bx, bx + 0.058, -3.84, -3.58, shz + 0.004, shz + bh, book_mats[(bi + int(shz * 3)) % 5])
+    # Physical brass-and-opal semi-flush ceiling luminaires in War Room Library (INT-2!)
+    add_ceiling_drum(f1, -9.20, -6.20, Z_F1_CEIL, r=0.22)
+    add_ceiling_drum(f1, -6.40, -6.20, Z_F1_CEIL, r=0.22)
     # Framed Whiteboard mounted cleanly on 100% SOLID wall (v=-8.40..-5.65, ZERO doorway behind it!)
     f1.box(-11.33, -11.27, -8.40, -5.65, Z_F1 + 1.05, Z_F1 + 2.35, "DSP_Oak_Dark")
     f1.box(-11.268, -11.25, -8.32, -5.73, Z_F1 + 1.12, Z_F1 + 2.28, "DSP_Whiteboard")
@@ -1998,14 +2170,15 @@ def build_interior_ground_and_f1(col, root):
     f1.quad((-18.374, -5.04, Z_F1 + 1.94), (-18.374, -3.66, Z_F1 + 1.94),
             (-18.374, -3.66, Z_F1 + 2.80), (-18.374, -5.04, Z_F1 + 2.80),
             "DSP_Composite_Mat", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
-    for tu in (-16.20, -13.60):
-        f1.box(tu - 0.62, tu + 0.62, -7.40, -1.60, Z_F1 + 0.72, Z_F1 + 0.77, "DSP_Walnut")
+    # Two walnut chapter banquet tables shifted cleanly clear of SE fireplace hearth (INT-1: 1.3 m hearth clearance!)
+    for tu in (-15.65, -13.25):
+        f1.box(tu - 0.56, tu + 0.56, -7.40, -1.60, Z_F1 + 0.72, Z_F1 + 0.77, "DSP_Walnut")
         for lv in (-7.00, -4.50, -2.00):
             f1.cylinder(tu, lv, Z_F1 + 0.006, Z_F1 + 0.718, 0.048, "DSP_Oak_Dark", segs=10)
         for pv in (-6.70, -5.60, -4.50, -3.40, -2.30):
-            add_wood_chair(f1, tu - 0.88, pv, Z_F1, -90.0, "DSP_Oak_Dark", "DSP_Leather_Green")
-            add_wood_chair(f1, tu + 0.88, pv, Z_F1, 90.0, "DSP_Oak_Dark", "DSP_Leather_Green")
-            for pu in (tu - 0.34, tu + 0.34):
+            add_wood_chair(f1, tu - 0.82, pv, Z_F1, -90.0, "DSP_Oak_Dark", "DSP_Leather_Green")
+            add_wood_chair(f1, tu + 0.82, pv, Z_F1, 90.0, "DSP_Oak_Dark", "DSP_Leather_Green")
+            for pu in (tu - 0.30, tu + 0.30):
                 f1.cylinder(pu, pv, Z_F1 + 0.774, Z_F1 + 0.790, 0.11, "DSP_Porcelain", segs=12)
                 f1.box(pu - 0.05, pu + 0.05, pv - 0.04, pv + 0.04, Z_F1 + 0.792, Z_F1 + 0.812, "DSP_Nile_Green")
         f1.cylinder(tu, -4.50, Z_F1_CEIL - 0.90, Z_F1_CEIL - 0.01, 0.016, "DSP_Brass", segs=8)
@@ -2020,38 +2193,59 @@ def build_interior_ground_and_f1(col, root):
     # =========================================================================
     # 6. COMMERCIAL FRATERNITY KITCHEN (u=-11.30..-4.32, v=-3.28..+0.42)
     # =========================================================================
+    # Glazed white ceramic subway-tile backsplash behind 6-burner range on 100% SOLID south wall (INT-1 + INT-3!)
+    f1.box(-9.65, -6.35, -3.284, -3.254, Z_F1 + 0.88, Z_F1 + 2.18, "DSP_Tile_Subway")
+    # Recessed LED ceiling troffers in Commercial Kitchen (INT-2!)
+    add_ceiling_troffer(f1, -9.20, -1.55, Z_F1_CEIL, su=0.58, sv=1.18)
+    add_ceiling_troffer(f1, -6.20, -1.55, Z_F1_CEIL, su=0.58, sv=1.18)
+    # Stainless central prep island w/ butcher block + under-shelf
     f1.box(-9.20, -6.20, -2.05, -0.95, Z_F1 + 0.86, Z_F1 + 0.91, "DSP_Stainless")
     f1.box(-9.12, -6.28, -1.97, -1.03, Z_F1 + 0.24, Z_F1 + 0.28, "DSP_Stainless")
     for lu in (-9.12, -6.28):
         for lv in (-1.97, -1.03):
             f1.cylinder(lu, lv, Z_F1 + 0.006, Z_F1 + 0.858, 0.022, "DSP_Chrome", segs=8)
     f1.box(-8.50, -7.20, -1.75, -1.25, Z_F1 + 0.914, Z_F1 + 0.95, "DSP_Pine_Bunk")
-    # Commercial 6-burner stainless range w/ individual cast-iron grates, control knobs, twin ovens & ducted hood!
+    # Commercial 6-burner range w/ cast-iron cross grates, burner rings, chrome knobs, stockpot & copper skillet!
     f1.box(-9.40, -6.60, -3.24, -2.38, Z_F1 + 0.006, Z_F1 + 0.88, "DSP_Stainless")
     for bi in range(6):
         bu = -9.16 + bi * 0.44
         for bv in (-2.98, -2.62):
-            f1.box(bu - 0.16, bu + 0.16, bv - 0.14, bv + 0.14, Z_F1 + 0.884, Z_F1 + 0.915, "DSP_Black_Metal")
-            f1.cylinder(bu, bv, Z_F1 + 0.916, Z_F1 + 0.928, 0.08, "DSP_Wrought_Iron", segs=10)
-        f1.cylinder(bu, -2.36, Z_F1 + 0.78, Z_F1 + 0.82, 0.024, "DSP_Black_Metal", segs=8)
+            f1.box(bu - 0.16, bu + 0.16, bv - 0.14, bv + 0.14, Z_F1 + 0.884, Z_F1 + 0.902, "DSP_Black_Metal")
+            f1.cylinder(bu, bv, Z_F1 + 0.904, Z_F1 + 0.916, 0.052, "DSP_Black_Metal", segs=10)
+            f1.box(bu - 0.15, bu - 0.058, bv - 0.014, bv + 0.014, Z_F1 + 0.906, Z_F1 + 0.924, "DSP_Wrought_Iron")
+            f1.box(bu + 0.058, bu + 0.15, bv - 0.014, bv + 0.014, Z_F1 + 0.906, Z_F1 + 0.924, "DSP_Wrought_Iron")
+            f1.box(bu - 0.014, bu + 0.014, bv - 0.13, bv - 0.058, Z_F1 + 0.906, Z_F1 + 0.924, "DSP_Wrought_Iron")
+            f1.box(bu - 0.014, bu + 0.014, bv + 0.058, bv + 0.13, Z_F1 + 0.906, Z_F1 + 0.924, "DSP_Wrought_Iron")
+        f1.strut((bu, -2.376, Z_F1 + 0.80), (bu, -2.33, Z_F1 + 0.80), 0.022, "DSP_Chrome", segs=8)
+    # Stainless commercial stockpot & copper saute skillet resting on stove grates (INT-3!)
+    f1.cylinder(-8.72, -2.98, Z_F1 + 0.926, Z_F1 + 1.18, 0.15, "DSP_Chrome", segs=16)
+    f1.cylinder(-8.72, -2.98, Z_F1 + 1.184, Z_F1 + 1.205, 0.155, "DSP_Stainless", segs=16)
+    f1.cylinder(-7.40, -2.62, Z_F1 + 0.926, Z_F1 + 0.985, 0.14, "DSP_Copper", segs=16)
+    f1.strut((-7.40, -2.48, Z_F1 + 0.96), (-7.40, -2.26, Z_F1 + 1.01), 0.012, "DSP_Black_Metal", segs=6)
     for ou0, ou1 in ((-9.25, -8.10), (-7.90, -6.75)):
         f1.box(ou0, ou1, -2.376, -2.34, Z_F1 + 0.16, Z_F1 + 0.70, "DSP_Chrome")
         f1.box(ou0 + 0.14, ou1 - 0.14, -2.336, -2.29, Z_F1 + 0.62, Z_F1 + 0.66, "DSP_Chrome")
-    # Stainless commercial range hood + ceiling exhaust duct riser!
     f1.box(-9.50, -6.50, -3.24, -2.28, Z_F1 + 2.18, Z_F1 + 2.72, "DSP_Stainless")
     f1.box(-8.45, -7.55, -3.24, -2.65, Z_F1 + 2.724, Z_F1_CEIL - 0.008, "DSP_Stainless")
-    # Commercial double-door fridge + recessed stainless prep sink + wall shelves w/ stockpots
+    # Commercial double-door fridge + TRUE recessed stainless double sink basin + stocked wall shelf (INT-3!)
     f1.box(-6.10, -4.45, -3.24, -2.42, Z_F1 + 0.006, Z_F1 + 2.15, "DSP_Stainless")
     f1.box(-5.34, -5.30, -2.416, -2.37, Z_F1 + 0.95, Z_F1 + 1.55, "DSP_Chrome")
     f1.box(-5.24, -5.20, -2.416, -2.37, Z_F1 + 0.95, Z_F1 + 1.55, "DSP_Chrome")
-    f1.box(-11.24, -9.80, -0.35, 0.38, Z_F1 + 0.006, Z_F1 + 0.86, "DSP_Stainless")
-    f1.box(-11.12, -9.92, -0.25, 0.28, Z_F1 + 0.862, Z_F1 + 0.878, "DSP_Black_Metal")   # Recessed sink basin
+    # Recessed commercial double stainless sink (lower body + 4 perimeter counter rims + 2 dark recessed bowls & drains!)
+    f1.box(-11.24, -9.80, -0.35, 0.38, Z_F1 + 0.006, Z_F1 + 0.68, "DSP_Stainless")
+    f1.box(-11.24, -9.80, -0.35, -0.25, Z_F1 + 0.684, Z_F1 + 0.88, "DSP_Stainless")
+    f1.box(-11.24, -9.80, 0.25, 0.38, Z_F1 + 0.684, Z_F1 + 0.88, "DSP_Stainless")
+    f1.box(-11.24, -11.12, -0.246, 0.246, Z_F1 + 0.684, Z_F1 + 0.88, "DSP_Stainless")
+    f1.box(-9.92, -9.80, -0.246, 0.246, Z_F1 + 0.684, Z_F1 + 0.88, "DSP_Stainless")
+    f1.box(-10.56, -10.48, -0.246, 0.246, Z_F1 + 0.684, Z_F1 + 0.88, "DSP_Stainless")  # Center divider
+    f1.cylinder(-10.84, 0.00, Z_F1 + 0.684, Z_F1 + 0.696, 0.045, "DSP_Black_Metal", segs=10)
+    f1.cylinder(-10.20, 0.00, Z_F1 + 0.684, Z_F1 + 0.696, 0.045, "DSP_Black_Metal", segs=10)
+    f1.box(-11.24, -9.80, 0.34, 0.38, Z_F1 + 0.884, Z_F1 + 1.06, "DSP_Stainless")      # Sink backsplash
     f1.strut((-10.52, 0.30, Z_F1 + 0.88), (-10.52, 0.30, Z_F1 + 1.32), 0.014, "DSP_Chrome", segs=8)
     f1.strut((-10.52, 0.30, Z_F1 + 1.32), (-10.52, 0.02, Z_F1 + 1.36), 0.013, "DSP_Chrome", segs=8)
-    # Stainless wall shelf w/ stockpots along west wall (v=-0.3..+0.3)
-    f1.box(-11.24, -9.80, 0.04, 0.40, Z_F1 + 1.58, Z_F1 + 1.62, "DSP_Stainless")
-    for su_p in (-10.90, -10.50, -10.10):
-        f1.cylinder(su_p, 0.22, Z_F1 + 1.624, Z_F1 + 1.84, 0.12, "DSP_Chrome", segs=12)
+    f1.box(-11.24, -9.80, 0.04, 0.38, Z_F1 + 1.58, Z_F1 + 1.62, "DSP_Stainless")
+    for su_p, rad_p, mat_p in ((-10.92, 0.12, "DSP_Chrome"), (-10.52, 0.11, "DSP_Copper"), (-10.12, 0.12, "DSP_Porcelain")):
+        f1.cylinder(su_p, 0.21, Z_F1 + 1.624, Z_F1 + 1.82, rad_p, mat_p, segs=14)
 
     # =========================================================================
     # 7. ARM 2 WALK-OUT BROTHERHOOD REC LOUNGE, CHAPTER GYM & LAUNDRY (Z_REC=0.06)
@@ -2075,23 +2269,33 @@ def build_interior_ground_and_f1(col, root):
     for pku in (3.99, 5.00, 6.01):
         for pkv in (3.93, 4.87):
             rec.cylinder(pku, pkv, Z_REC + 0.850, Z_REC + 0.898, 0.055, "DSP_Black_Metal", segs=10)
-    # Racked billiard balls + cue ball + resting pool cue
+    # Racked TRUE SPHERICAL billiard balls + cue ball + resting pool cue (INT-3!)
     ball_mats = ("DSP_Book_Gold", "DSP_Book_Red", "DSP_Fabric_Navy", "DSP_Black_Metal", "DSP_Nile_Green")
     for row in range(4):
         for col_b in range(row + 1):
             bu = 5.45 + row * 0.062
             bv = 4.40 + (col_b - row * 0.5) * 0.064
-            rec.cylinder(bu, bv, Z_REC + 0.850, Z_REC + 0.905, 0.028, ball_mats[(row + col_b) % 5], segs=8)
-    rec.cylinder(4.42, 4.40, Z_REC + 0.850, Z_REC + 0.905, 0.028, "DSP_Porcelain", segs=8)
+            rec.sphere(bu, bv, Z_REC + 0.876, 0.028, ball_mats[(row + col_b) % 5], segs=12, rings=8)
+    rec.sphere(4.42, 4.40, Z_REC + 0.876, 0.028, "DSP_Porcelain", segs=12, rings=8)
     rec.strut((3.88, 3.86, Z_REC + 0.91), (5.35, 3.86, Z_REC + 0.91), 0.011, "DSP_Pine_Bunk", segs=6)
     for lu in (4.05, 5.95):
         for lv in (3.95, 4.85):
             rec.cylinder(lu, lv, Z_REC + 0.006, Z_REC + 0.698, 0.055, "DSP_Oak_Dark", segs=10)
-    # Billiard pendant lamp bar suspended over pool table
+    # Billiard pendant lamp bar ANCHORED to ceiling w/ twin brass suspension rods & canopy plates (INT-2!)
     rec.box(4.20, 5.80, 4.35, 4.45, Z_REC + 2.38, Z_REC + 2.44, "DSP_Brass")
+    for ru_rod in (4.42, 5.58):
+        rec.cylinder(ru_rod, 4.40, Z_REC + 2.444, Z_F1_CEIL - 0.036, 0.014, "DSP_Brass", segs=10)
+        rec.cylinder(ru_rod, 4.40, Z_F1_CEIL - 0.034, Z_F1_CEIL - 0.006, 0.075, "DSP_Brass", segs=12)
     for pu in (4.40, 5.00, 5.60):
         rec.frustum(pu, 4.40, Z_REC + 2.16, Z_REC + 2.38, 0.17, 0.06, "DSP_Nile_Green", segs=12)
         rec.cylinder(pu, 4.40, Z_REC + 2.13, Z_REC + 2.18, 0.06, "DSP_Lamp_Glow", segs=10)
+    # Rec Lounge & Laundry oak baseboards + physical ceiling luminaires (INT-2!)
+    rec.box(1.90, 4.38, 8.51, 8.55, Z_REC + 0.004, Z_REC + 0.14, "DSP_Oak_Dark")
+    rec.box(5.82, 11.90, 8.51, 8.55, Z_REC + 0.004, Z_REC + 0.14, "DSP_Oak_Dark")
+    rec.box(8.41, 8.444, 0.54, 2.18, Z_REC + 0.004, Z_REC + 0.14, "DSP_Oak_Dark")
+    rec.box(8.41, 8.444, 3.32, 5.14, Z_REC + 0.004, Z_REC + 0.14, "DSP_Oak_Dark")
+    add_ceiling_drum(rec, 9.80, 6.90, Z_F1_CEIL, r=0.22)
+    add_ceiling_drum(rec, 10.20, 2.60, Z_F1_CEIL, r=0.20)
     # Ping-Pong table at (u=9.8, v=6.9)
     rec.box(8.55, 11.15, 6.20, 7.60, Z_REC + 0.74, Z_REC + 0.78, "DSP_PingPong_Blue")
     rec.box(9.83, 9.87, 6.18, 7.62, Z_REC + 0.784, Z_REC + 0.94, "DSP_Porcelain")
@@ -2109,6 +2313,14 @@ def build_interior_ground_and_f1(col, root):
     rec.box(8.80, 9.55, 3.40, 4.85, Z_REC + 0.86, Z_REC + 0.91, "DSP_Quartz_White")
 
     # Delta Sig Chapter Gym / Weight Room (u=+1.88..+11.90, v=+8.75..+14.55)
+    # Continuous black rubber cove baseboard + 4 recessed LED ceiling troffers (INT-2!)
+    rec.box(1.90, 4.38, 8.726, 8.756, Z_REC + 0.004, Z_REC + 0.14, "DSP_Black_Metal")
+    rec.box(5.82, 11.90, 8.726, 8.756, Z_REC + 0.004, Z_REC + 0.14, "DSP_Black_Metal")
+    rec.box(11.88, 11.912, 8.76, 14.55, Z_REC + 0.004, Z_REC + 0.14, "DSP_Black_Metal")
+    rec.box(1.888, 1.920, 8.76, 14.55, Z_REC + 0.004, Z_REC + 0.14, "DSP_Black_Metal")
+    for tu_g in (4.60, 8.90):
+        for tv_g in (10.50, 12.90):
+            add_ceiling_troffer(rec, tu_g, tv_g, Z_F1_CEIL, su=0.58, sv=1.18)
     rec.box(6.40, 11.40, 8.73, 8.77, Z_REC + 0.65, Z_REC + 2.45, "DSP_Mirror")
     # Steel Power Squat Rack (strictly disjoint crossbars between uprights -> 0 coplanar!)
     for ru in (8.90, 10.30):
@@ -2158,13 +2370,28 @@ def build_interior_f2_f3(col, root):
     # =========================================================================
     # 1. FLOOR 2 — FULL L-SHAPED RESIDENTIAL CORRIDOR, 10 SUITES, CORNER LOUNGE & GANG BATHROOM
     # =========================================================================
-    # 2F Stairwell safety guardrail around stair opening (u=-3.95..-0.45, v=-4.60..+0.42)
-    f2.box(-3.98, -0.42, -4.64, -4.56, Z_F2 + 0.98, Z_F2 + 1.04, "DSP_Oak_Dark")
-    for gu in (-3.92, -3.10, -2.25, -1.40, -0.48):
-        f2.box(gu - 0.025, gu + 0.025, -4.63, -4.57, Z_F2 + 0.006, Z_F2 + 0.98, "DSP_Oak_Dark")
-    f2.box(-0.48, -0.42, -4.56, 0.42, Z_F2 + 0.98, Z_F2 + 1.04, "DSP_Oak_Dark")
-    for gv in (-3.40, -2.20, -1.00, 0.35):
-        f2.box(-0.48, -0.42, gv - 0.025, gv + 0.025, Z_F2 + 0.006, Z_F2 + 0.98, "DSP_Oak_Dark")
+    # Dark-oak fascia skirt wrapping exposed 2F stairwell floor slab edges (Z_F1_CEIL..Z_F2, 0 coplanar!)
+    f2.box(-3.97, -0.43, -4.310, -4.28, Z_F1_CEIL + 0.004, Z_F2 - 0.004, "DSP_Oak_Dark")
+    f2.box(-0.456, -0.424, -4.276, 0.42, Z_F1_CEIL + 0.004, Z_F2 - 0.004, "DSP_Oak_Dark")
+    # Code-compliant 2F Stairwell Safety Balcony Guardrail w/ oak newels, top/shoe rails & wrought-iron balusters every 0.14 m!
+    # East edge along u=-0.45 (v=-4.36..+0.42)
+    f2.box(-0.48, -0.41, -4.36, 0.42, Z_F2 + 0.98, Z_F2 + 1.04, "DSP_Oak_Dark")
+    f2.box(-0.47, -0.42, -4.34, 0.40, Z_F2 + 0.006, Z_F2 + 0.055, "DSP_Oak_Dark")
+    for gv_p in (-4.34, -2.00, 0.36):
+        f2.box(-0.49, -0.40, gv_p - 0.04, gv_p + 0.04, Z_F2 + 0.058, Z_F2 + 0.976, "DSP_Oak_Dark")
+    for bi in range(1, 33):
+        bv = -4.26 + bi * 0.142
+        if abs(bv - (-2.00)) < 0.06:
+            continue
+        f2.box(-0.455, -0.435, bv - 0.010, bv + 0.010, Z_F2 + 0.058, Z_F2 + 0.976, "DSP_Wrought_Iron")
+    # Short north guard return along v=-4.36 on left side of stair landing (u=-3.96..-2.24; right side open for 2F->3F steps!)
+    f2.box(-3.98, -2.24, -4.40, -4.33, Z_F2 + 0.98, Z_F2 + 1.04, "DSP_Oak_Dark")
+    f2.box(-3.96, -2.26, -4.39, -4.34, Z_F2 + 0.006, Z_F2 + 0.055, "DSP_Oak_Dark")
+    for gu_p in (-3.94, -2.28):
+        f2.box(gu_p - 0.04, gu_p + 0.04, -4.41, -4.32, Z_F2 + 0.058, Z_F2 + 0.976, "DSP_Oak_Dark")
+    for bi in range(1, 11):
+        bu = -3.86 + bi * 0.145
+        f2.box(bu - 0.010, bu + 0.010, -4.375, -4.355, Z_F2 + 0.058, Z_F2 + 0.976, "DSP_Wrought_Iron")
 
     # Arm 1 Double-Loaded Corridor walls + oak door casings (strictly inset inside linings -> 0 coplanar!)
     f2.wall_u(-19.18, -4.00, -5.28, -5.14, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White",
@@ -2177,53 +2404,95 @@ def build_interior_f2_f3(col, root):
                         (-8.2, -7.2, Z_F2 + 0.010, Z_F2 + 2.25)])
     for (du0, du1) in ((-17.2, -16.2), (-12.8, -11.8), (-8.2, -7.2)):
         add_door_casing_u(f2, du0, du1, -3.66, -3.52, Z_F2 + 0.010, Z_F2 + 2.25, "DSP_Oak_Dark", t=0.055)
-    for du_div in (-14.8, -10.2):
+    for du_div in (-14.8, -10.02):
         v_lo = -9.08 if du_div < -12.5 else -8.70
         f2.box(du_div - 0.07, du_div + 0.07, v_lo, -5.29, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
         f2.box(du_div - 0.07, du_div + 0.07, -3.51, 0.43, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
     f2.box(-4.08, -3.94, -8.70, -5.29, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
 
     def furnish_bedroom_f2(u0, u1, v0, v1, bed_yaw, bmat="DSP_Nile_Green"):
-        vm = 0.5 * (v0 + v1)
-        # Twin-XL oak bed + study desk w/ monitor, brass desk lamp, swivel chair & wardrobe dresser!
+        um = 0.5 * (u0 + u1); vm = 0.5 * (v0 + v1)
+        # Physical brass-and-opal semi-flush ceiling luminaire + continuous oak baseboards (INT-2!)
+        add_ceiling_drum(f2, um, vm, Z_F2_CEIL, r=0.20)
+        f2.box(u0 + 0.02, u1 - 0.02, v0 + 0.01, v0 + 0.04, Z_F2 + 0.004, Z_F2 + 0.12, "DSP_Oak_Dark")
+        f2.box(u0 + 0.01, u0 + 0.04, v0 + 0.05, v1 - 0.05, Z_F2 + 0.004, Z_F2 + 0.12, "DSP_Oak_Dark")
+        # Twin-XL oak bed w/ soft pillow + study desk w/ monitor, keyboard, brass lamp & swivel chair!
         add_bed(f2, u0 + 0.95, vm, Z_F2, bed_yaw, bmat)
+        # Framed Delta Sigma Phi wall crest mounted strictly on SOLID interior corridor/divider wall (0 window overlap!)
+        art_u0, art_u1 = u0 + 0.45, u0 + 1.25
+        if bed_yaw == 0.0:
+            art_v = v1 - 0.015
+            f2.box(art_u0, art_u1, art_v - 0.035, art_v, Z_F2 + 1.48, Z_F2 + 2.18, "DSP_Oak_Dark")
+            f2.quad((art_u0 + 0.05, art_v - 0.038, Z_F2 + 1.53), (art_u1 - 0.05, art_v - 0.038, Z_F2 + 1.53),
+                    (art_u1 - 0.05, art_v - 0.038, Z_F2 + 2.13), (art_u0 + 0.05, art_v - 0.038, Z_F2 + 2.13),
+                    "DSP_Crest_Art_Mat", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        else:
+            art_v = v0 + 0.015
+            f2.box(art_u0, art_u1, art_v, art_v + 0.035, Z_F2 + 1.48, Z_F2 + 2.18, "DSP_Oak_Dark")
+            f2.quad((art_u1 - 0.05, art_v + 0.038, Z_F2 + 1.53), (art_u0 + 0.05, art_v + 0.038, Z_F2 + 1.53),
+                    (art_u0 + 0.05, art_v + 0.038, Z_F2 + 2.13), (art_u1 - 0.05, art_v + 0.038, Z_F2 + 2.13),
+                    "DSP_Crest_Art_Mat", uvs=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        # Study desk w/ drawer pedestal pulls, glowing monitor screen, keyboard & brass desk lamp
         f2.box(u1 - 1.55, u1 - 0.25, vm - 0.38, vm + 0.38, Z_F2 + 0.72, Z_F2 + 0.77, "DSP_Oak_Dark")
         f2.box(u1 - 1.52, u1 - 1.15, vm - 0.35, vm + 0.35, Z_F2 + 0.006, Z_F2 + 0.718, "DSP_Oak_Dark")
         f2.box(u1 - 0.62, u1 - 0.28, vm - 0.35, vm + 0.35, Z_F2 + 0.006, Z_F2 + 0.718, "DSP_Oak_Dark")
-        f2.box(u1 - 1.15, u1 - 0.65, vm - 0.04, vm + 0.04, Z_F2 + 0.80, Z_F2 + 1.16, "DSP_Screen_Dark")
-        # Brass desk lamp
+        f2.box(u1 - 1.15, u1 - 0.65, vm - 0.04, vm + 0.04, Z_F2 + 0.80, Z_F2 + 1.16, "DSP_Black_Metal")
+        f2.box(u1 - 1.12, u1 - 0.68, vm - 0.044, vm + 0.044, Z_F2 + 0.83, Z_F2 + 1.13, "DSP_Screen_Dark")
+        f2.box(u1 - 1.08, u1 - 0.72, vm + (0.14 if bed_yaw == 0.0 else -0.28), vm + (0.28 if bed_yaw == 0.0 else -0.14),
+               Z_F2 + 0.774, Z_F2 + 0.794, "DSP_Black_Metal")  # Keyboard
         f2.cylinder(u1 - 0.42, vm, Z_F2 + 0.774, Z_F2 + 0.80, 0.06, "DSP_Brass", segs=8)
-        f2.cylinder(u1 - 0.42, vm, Z_F2 + 0.804, Z_F2 + 1.06, 0.01, "DSP_Brass", segs=6)
-        f2.frustum(u1 - 0.42, vm, Z_F2 + 1.04, Z_F2 + 1.16, 0.11, 0.05, "DSP_Lamp_Glow", segs=10)
-        # Oak chest of drawers / wardrobe on opposite end of room
+        f2.cylinder(u1 - 0.42, vm, Z_F2 + 0.804, Z_F2 + 1.08, 0.011, "DSP_Brass", segs=6)
+        f2.frustum(u1 - 0.42, vm, Z_F2 + 1.06, Z_F2 + 1.20, 0.12, 0.055, "DSP_Nile_Green", segs=10)
+        f2.cylinder(u1 - 0.42, vm, Z_F2 + 1.03, Z_F2 + 1.07, 0.045, "DSP_Lamp_Glow", segs=8)
+        # Articulated 4-drawer oak dresser against solid corridor wall w/ drawer fronts & brass pulls facing INTO room!
         if u1 - u0 > 3.6:
-            f2.box(u0 + 2.05, u0 + 2.95, vm - 1.50, vm - 1.02, Z_F2 + 0.006, Z_F2 + 1.12, "DSP_Oak_Dark")
+            du_dr0, du_dr1 = u0 + 0.40, u0 + 1.30
+            if bed_yaw == 0.0:
+                dv_dr0, dv_dr1 = v1 - 0.48, v1 - 0.02
+                f2.box(du_dr0, du_dr1, dv_dr0, dv_dr1, Z_F2 + 0.006, Z_F2 + 1.12, "DSP_Oak_Dark")
+                for dzi in range(4):
+                    dz0 = Z_F2 + 0.12 + dzi * 0.24
+                    f2.box(du_dr0 + 0.05, du_dr1 - 0.05, dv_dr0 - 0.022, dv_dr0 - 0.002, dz0, dz0 + 0.20, "DSP_Walnut")
+                    for pu_h in (du_dr0 + 0.28, du_dr1 - 0.28):
+                        f2.box(pu_h - 0.05, pu_h + 0.05, dv_dr0 - 0.046, dv_dr0 - 0.024, dz0 + 0.09, dz0 + 0.115, "DSP_Brass")
+            else:
+                dv_dr0, dv_dr1 = v0 + 0.02, v0 + 0.48
+                f2.box(du_dr0, du_dr1, dv_dr0, dv_dr1, Z_F2 + 0.006, Z_F2 + 1.12, "DSP_Oak_Dark")
+                for dzi in range(4):
+                    dz0 = Z_F2 + 0.12 + dzi * 0.24
+                    f2.box(du_dr0 + 0.05, du_dr1 - 0.05, dv_dr1 + 0.002, dv_dr1 + 0.022, dz0, dz0 + 0.20, "DSP_Walnut")
+                    for pu_h in (du_dr0 + 0.28, du_dr1 - 0.28):
+                        f2.box(pu_h - 0.05, pu_h + 0.05, dv_dr1 + 0.024, dv_dr1 + 0.046, dz0 + 0.09, dz0 + 0.115, "DSP_Brass")
         add_swivel_chair(f2, u1 - 0.90, vm + (0.68 if bed_yaw == 0.0 else -0.68), Z_F2,
                          180.0 if bed_yaw == 0.0 else 0.0, "DSP_Leather_Charcoal")
 
-    for idx_b, (u0, u1) in enumerate(((-19.1, -14.9), (-14.7, -10.3), (-10.1, -4.1))):
+    for idx_b, (u0, u1) in enumerate(((-19.1, -14.9), (-14.7, -10.12), (-9.92, -4.1))):
         bm = "DSP_Nile_Green" if idx_b % 2 == 0 else "DSP_Fabric_Navy"
         furnish_bedroom_f2(u0, u1, -9.00, -5.35, 0.0, bm)
         furnish_bedroom_f2(u0, u1, -3.45, 0.38, 180.0, "DSP_Fabric_Navy" if idx_b % 2 == 0 else "DSP_Nile_Green")
 
-    # Arm 2 Double-Loaded Corridor (u=6.0..7.6) serving 4 Arm-2 Suites + 2F Gang Bathroom + NW Parlor Suite!
+    # Arm 2 Double-Loaded Corridor (u=6.0..7.6): 2F Bathroom doorway moved to v=1.55..2.50 -> 100% SOLID vanity wall v=2.70..5.85!
     f2.wall_v(5.86, 6.00, 1.40, 14.55, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White",
               openings=[(3.4, 4.4, Z_F2 + 0.010, Z_F2 + 2.25), (8.2, 9.2, Z_F2 + 0.010, Z_F2 + 2.25),
                         (12.2, 13.2, Z_F2 + 0.010, Z_F2 + 2.25)])
     f2.wall_v(7.54, 7.68, 1.40, 14.55, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White",
-              openings=[(3.2, 4.2, Z_F2 + 0.010, Z_F2 + 2.25), (8.2, 9.2, Z_F2 + 0.010, Z_F2 + 2.25),
+              openings=[(1.55, 2.50, Z_F2 + 0.010, Z_F2 + 2.25), (8.2, 9.2, Z_F2 + 0.010, Z_F2 + 2.25),
                         (12.2, 13.2, Z_F2 + 0.010, Z_F2 + 2.25)])
+    add_door_casing_v(f2, 7.54, 7.68, 1.55, 2.50, Z_F2 + 0.010, Z_F2 + 2.25, "DSP_Oak_Dark", t=0.055)
+    # Physical corridor & corner lounge ceiling drums (INT-2!)
+    for cu_c, cv_c in ((-14.5, -4.4), (-8.5, -4.4), (6.77, 4.0), (6.77, 10.5), (3.10, -5.60)):
+        add_ceiling_drum(f2, cu_c, cv_c, Z_F2_CEIL, r=0.20)
     for dv_d in (6.00, 10.60):
         f2.box(1.90, 5.85, dv_d - 0.07, dv_d + 0.07, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
         f2.box(7.69, 11.90, dv_d - 0.07, dv_d + 0.07, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
     for idx_b, (v0, v1) in enumerate(((6.10, 10.50), (10.70, 14.45))):
         furnish_bedroom_f2(2.00, 5.80, v0, v1, 0.0, "DSP_Nile_Green" if idx_b == 0 else "DSP_Fabric_Navy")
         furnish_bedroom_f2(7.75, 11.85, v0, v1, 180.0, "DSP_Fabric_Navy" if idx_b == 0 else "DSP_Nile_Green")
-    # 2F Front-NW Master/President Suite
-    f2.wall_v(5.86, 6.00, -9.08, -3.50, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White",
+    # 2F Front-NW Master/President Suite (wall at u=6.00..6.14 cleanly clears front cross-gable 2F window casing!)
+    f2.wall_v(6.00, 6.14, -9.08, -3.50, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White",
               openings=[(-5.5, -4.5, Z_F2 + 0.010, Z_F2 + 2.25)])
-    f2.box(6.01, 11.90, -3.64, -3.50, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
-    furnish_bedroom_f2(6.10, 11.80, -8.90, -3.75, 0.0, "DSP_Nile_Green")
+    f2.box(6.15, 11.90, -3.64, -3.50, Z_F2 + 0.010, Z_F2_CEIL - 0.010, "DSP_Plaster_White")
+    furnish_bedroom_f2(6.22, 11.80, -8.90, -3.75, 0.0, "DSP_Nile_Green")
 
     # 2F Central L-Corner Brotherhood Study & TV Lounge w/ Bordered Oriental Rug!
     f2.box(1.10, 5.10, -7.80, -3.40, Z_F2 + 0.004, Z_F2 + 0.014, "DSP_Leather_Cognac")
@@ -2237,18 +2506,51 @@ def build_interior_f2_f3(col, root):
             f2.cylinder(lu, lv, Z_F2 + 0.018, Z_F2 + 0.418, 0.022, "DSP_Walnut", segs=8)
     add_potted_plant(f2, 0.90, -8.20, Z_F2, scale=0.90)
 
-    # 2F Fraternity Gang Bathroom & Shower Suite (u=+7.70..+11.90, v=+1.45..+5.90, slate tile floor!)
+    # 2F Fraternity Gang Bathroom & Shower Suite (u=+7.70..+11.90, v=+1.45..+5.90, slate tile floor + glazed subway wainscot!)
     f2.box(7.70, 11.90, 1.45, 5.90, Z_F2 + 0.004, Z_F2 + 0.024, "DSP_Tile_Bath")
-    # 4-basin oak vanity cabinet + quartz countertop + framed mirror + warm vanity sconces!
-    f2.box(7.74, 8.32, 1.65, 5.65, Z_F2 + 0.026, Z_F2 + 0.796, "DSP_Oak_Dark")
-    f2.box(7.74, 8.36, 1.63, 5.67, Z_F2 + 0.80, Z_F2 + 0.88, "DSP_Quartz_White")
-    f2.box(7.695, 7.725, 1.65, 5.65, Z_F2 + 1.02, Z_F2 + 2.06, "DSP_Oak_Dark")
-    f2.box(7.728, 7.752, 1.71, 5.59, Z_F2 + 1.07, Z_F2 + 2.01, "DSP_Mirror")
-    for skv in (2.25, 3.15, 4.15, 5.05):
-        f2.cylinder(8.04, skv, Z_F2 + 0.87, Z_F2 + 0.90, 0.18, "DSP_Porcelain", segs=12)
-        f2.strut((7.82, skv, Z_F2 + 0.882), (7.86, skv, Z_F2 + 1.02), 0.011, "DSP_Chrome", segs=6)
-        f2.strut((7.86, skv, Z_F2 + 1.02), (7.98, skv, Z_F2 + 0.98), 0.010, "DSP_Chrome", segs=6)
-        f2.cylinder(7.76, skv, Z_F2 + 2.10, Z_F2 + 2.24, 0.048, "DSP_Lamp_Glow", segs=10)
+    # Glazed white ceramic subway-tile wall wainscot wrapping 100% solid walls (punched cleanly at 2F NW window!)
+    f2.box(7.69, 7.72, 2.55, 5.90, Z_F2 + 0.028, Z_F2 + 1.34, "DSP_Tile_Subway")
+    f2.box(7.73, 11.90, 5.89, 5.92, Z_F2 + 0.028, Z_F2 + 1.34, "DSP_Tile_Subway")
+    f2.wall_v(11.88, 11.91, 1.48, 5.88, Z_F2 + 0.028, Z_F2 + 1.34, "DSP_Tile_Subway",
+              openings=[(3.02, 4.44, 4.74, 5.60)])
+    # Physical bathroom ceiling drum luminaires (INT-2!)
+    add_ceiling_drum(f2, 9.45, 2.60, Z_F2_CEIL, r=0.20)
+    add_ceiling_drum(f2, 9.45, 4.80, Z_F2_CEIL, r=0.20)
+    # 3-Basin Recessed-Basin Oak & Quartz Vanity + Shaker Cabinet Doors/Pulls/Toe-Kick + Framed Mirror on 100% SOLID wall v=2.70..5.75!
+    f2.box(7.74, 8.24, 2.74, 5.72, Z_F2 + 0.026, Z_F2 + 0.12, "DSP_Black_Metal")         # Recessed dark toe-kick
+    f2.box(7.74, 8.32, 2.70, 5.76, Z_F2 + 0.124, Z_F2 + 0.716, "DSP_Oak_Dark")           # Lower vanity carcass (strictly BELOW porcelain basins!)
+    f2.box(8.26, 8.32, 2.70, 5.76, Z_F2 + 0.718, Z_F2 + 0.796, "DSP_Oak_Dark")           # Upper front apron rail
+    f2.box(7.74, 8.256, 2.70, 2.76, Z_F2 + 0.718, Z_F2 + 0.796, "DSP_Oak_Dark")          # Left end apron
+    f2.box(7.74, 8.256, 5.70, 5.76, Z_F2 + 0.718, Z_F2 + 0.796, "DSP_Oak_Dark")          # Right end apron
+    # 6 Shaker oak cabinet doors + brushed chrome vertical pulls along vanity front
+    for di in range(6):
+        dv0 = 2.76 + di * 0.49
+        dv1 = dv0 + 0.44
+        f2.box(8.324, 8.348, dv0, dv1, Z_F2 + 0.16, Z_F2 + 0.76, "DSP_Walnut")
+        pv_h = dv1 - 0.06 if di % 2 == 0 else dv0 + 0.06
+        f2.box(8.350, 8.374, pv_h - 0.012, pv_h + 0.012, Z_F2 + 0.52, Z_F2 + 0.66, "DSP_Chrome")
+    # True punched quartz vanity countertop with 3 RECESSED oval porcelain sink basins + chrome drains & faucets (INT-3!)
+    f2.box(7.73, 7.86, 2.68, 5.78, Z_F2 + 0.80, Z_F2 + 0.88, "DSP_Quartz_White")          # Back deck
+    f2.box(8.26, 8.38, 2.68, 5.78, Z_F2 + 0.80, Z_F2 + 0.88, "DSP_Quartz_White")          # Front deck
+    sink_vs = (3.22, 4.23, 5.24)
+    span_vs = [2.68] + [x for sv in sink_vs for x in (sv - 0.24, sv + 0.24)] + [5.78]
+    for si in range(0, len(span_vs), 2):
+        f2.box(7.864, 8.256, span_vs[si], span_vs[si + 1], Z_F2 + 0.80, Z_F2 + 0.88, "DSP_Quartz_White")
+    for skv in sink_vs:
+        # Recessed oval bowl cavity (4 angled/stepped porcelain basin walls + sunken floor + chrome drain!)
+        f2.box(7.87, 8.25, skv - 0.236, skv + 0.236, Z_F2 + 0.72, Z_F2 + 0.75, "DSP_Porcelain")
+        f2.box(7.87, 7.91, skv - 0.236, skv + 0.236, Z_F2 + 0.754, Z_F2 + 0.885, "DSP_Porcelain")
+        f2.box(8.21, 8.25, skv - 0.236, skv + 0.236, Z_F2 + 0.754, Z_F2 + 0.885, "DSP_Porcelain")
+        f2.box(7.914, 8.206, skv - 0.236, skv - 0.196, Z_F2 + 0.754, Z_F2 + 0.885, "DSP_Porcelain")
+        f2.box(7.914, 8.206, skv + 0.196, skv + 0.236, Z_F2 + 0.754, Z_F2 + 0.885, "DSP_Porcelain")
+        f2.cylinder(8.06, skv, Z_F2 + 0.752, Z_F2 + 0.762, 0.036, "DSP_Black_Metal", segs=10)   # Recessed drain
+        f2.cylinder(7.80, skv, Z_F2 + 0.882, Z_F2 + 0.905, 0.032, "DSP_Chrome", segs=10)        # Faucet escutcheon
+        f2.strut((7.80, skv, Z_F2 + 0.90), (7.84, skv, Z_F2 + 1.06), 0.012, "DSP_Chrome", segs=8)
+        f2.strut((7.84, skv, Z_F2 + 1.06), (7.98, skv, Z_F2 + 1.01), 0.011, "DSP_Chrome", segs=8)
+        f2.cylinder(7.77, skv, Z_F2 + 2.12, Z_F2 + 2.26, 0.052, "DSP_Lamp_Glow", segs=10)       # Vanity sconce
+    # Oak-framed full-width mirror mounted strictly on SOLID wall v=2.72..5.74 (ZERO opening behind mirror! INT-1!)
+    f2.box(7.724, 7.752, 2.72, 5.74, Z_F2 + 1.02, Z_F2 + 2.06, "DSP_Oak_Dark")
+    f2.box(7.754, 7.776, 2.78, 5.68, Z_F2 + 1.08, Z_F2 + 2.00, "DSP_Mirror")
     # 3 Privacy Toilet Stalls w/ contrasting sage-slate partitions, chrome hardware & 1 ajar door showing porcelain toilet!
     for sv in (2.90, 4.30):
         f2.box(10.10, 11.88, sv - 0.025, sv + 0.025, Z_F2 + 0.30, Z_F2 + 2.00, "DSP_Sage_Accent")
@@ -2289,11 +2591,15 @@ def build_interior_f2_f3(col, root):
         f3.wall_v(du_div - 0.06, du_div + 0.06, -6.77, -1.93, Z_F3 + 0.010, Z_F3_CEIL - 0.010, "DSP_Plaster_White",
                   openings=[(-4.80, -3.80, Z_F3 + 0.010, Z_F3 + 2.20)])
     for idx_s, su in enumerate((-16.6, -11.6, -6.7, 2.0, 7.0)):
+        add_ceiling_drum(f3, su, -4.40, Z_F3_CEIL, r=0.20)
         add_bed(f3, su - 1.1, -5.2, Z_F3, 0.0, "DSP_Nile_Green" if idx_s % 2 == 0 else "DSP_Fabric_Navy")
         f3.box(su + 0.4, su + 1.6, -5.8, -5.1, Z_F3 + 0.72, Z_F3 + 0.77, "DSP_Oak_Dark")
         f3.box(su + 0.44, su + 0.78, -5.76, -5.14, Z_F3 + 0.006, Z_F3 + 0.718, "DSP_Oak_Dark")
         add_swivel_chair(f3, su + 1.0, -4.5, Z_F3, 180.0, "DSP_Leather_Charcoal")
-    # 3F Arm 2 Classic Purdue Fraternity Cold-Air Sleeping Dormitory (10 pine double-deck bunks + oak collar beams + pendants!)
+    # 3F Arm 2 Classic Purdue Fraternity Cold-Air Sleeping Dormitory (10 pine double-deck bunks + oak collar beams + baseboards!)
+    f3.box(4.304, 4.336, 1.66, 14.55, Z_F3 + 0.004, Z_F3 + 0.13, "DSP_Oak_Dark")
+    f3.box(9.424, 9.456, 1.66, 14.55, Z_F3 + 0.004, Z_F3 + 0.13, "DSP_Oak_Dark")
+    f3.box(4.34, 9.42, 14.534, 14.566, Z_F3 + 0.004, Z_F3 + 0.13, "DSP_Oak_Dark")
     f3.wall_u(4.31, 9.45, 1.50, 1.64, Z_F3 + 0.010, Z_F3_CEIL - 0.010, "DSP_Plaster_White",
               openings=[(6.30, 7.50, Z_F3 + 0.010, Z_F3 + 2.25)])
     add_door_casing_u(f3, 6.30, 7.50, 1.50, 1.64, Z_F3 + 0.010, Z_F3 + 2.25, "DSP_Oak_Dark", t=0.07)
@@ -2342,14 +2648,15 @@ def build_native_lighting(col, root):
     crisp = (0.96, 0.98, 1.0)
     fire = (1.0, 0.56, 0.20)
 
-    # F1 Grand Social Level (Living Parlor, Entry Foyer, War Room, Dining Hall, Commercial Kitchen)
-    for i, (u, v, e, c) in enumerate([
-        (6.2, -3.4, 340.0, warm), (3.5, -7.2, 180.0, warm), (9.5, -3.4, 180.0, warm),
-        (-1.8, -6.5, 220.0, warm), (-2.2, -2.5, 220.0, neutral),
-        (-7.8, -6.2, 260.0, warm), (-7.8, -1.5, 260.0, crisp),
-        (-16.2, -4.5, 280.0, warm), (-13.6, -4.5, 280.0, warm),
+    # F1 Grand Social Level (Parlor lights lowered below 0.24 m oak coffered beams -> ZERO beam clipping!)
+    for i, (u, v, e, c, z_l, s_l) in enumerate([
+        (6.4, -3.2, 340.0, warm, Z_F1_CEIL - 0.34, 1.8), (3.6, -7.8, 180.0, warm, Z_F1_CEIL - 0.16, 1.8),
+        (9.6, -3.2, 180.0, warm, Z_F1_CEIL - 0.34, 1.6),
+        (-1.8, -6.5, 220.0, warm, Z_F1_CEIL - 0.16, 2.0), (-2.2, -2.5, 220.0, neutral, Z_F1_CEIL - 0.16, 2.0),
+        (-7.8, -6.2, 260.0, warm, Z_F1_CEIL - 0.16, 2.2), (-7.8, -1.5, 260.0, crisp, Z_F1_CEIL - 0.16, 2.2),
+        (-15.6, -4.5, 280.0, warm, Z_F1_CEIL - 0.16, 2.2), (-13.2, -4.5, 280.0, warm, Z_F1_CEIL - 0.16, 2.2),
     ]):
-        add_area_light(col, root, f"DSP_Light_F1_{i+1}", u, v, Z_F1_CEIL - 0.14, e, c, 2.4, 2.4)
+        add_area_light(col, root, f"DSP_Light_F1_{i+1}", u, v, z_l, e, c, s_l, s_l)
     add_area_light(col, root, "DSP_Light_Fire_Parlor", 10.6, -2.7, Z_F1 + 0.75, 75.0, fire, 0.6, 0.8)
     add_area_light(col, root, "DSP_Light_Fire_Dining", -17.9, -4.35, Z_F1 + 0.75, 75.0, fire, 0.6, 0.8)
 
@@ -2358,22 +2665,22 @@ def build_native_lighting(col, root):
         (5.0, 4.4, 280.0, warm), (9.8, 6.9, 220.0, neutral), (3.2, 6.8, 180.0, warm),
         (5.5, 11.6, 300.0, crisp), (9.6, 11.6, 300.0, crisp), (10.2, 2.6, 140.0, crisp),
     ]):
-        add_area_light(col, root, f"DSP_Light_Rec_{i+1}", u, v, Z_F1_CEIL - 0.16, e, c, 2.4, 2.4)
+        add_area_light(col, root, f"DSP_Light_Rec_{i+1}", u, v, Z_F1_CEIL - 0.16, e, c, 2.2, 2.2)
 
     # Floor 2 Residential Suites, Corner Lounge & Gang Bathroom
     for i, (u, v) in enumerate([
         (-17.0, -7.2), (-12.5, -7.2), (-7.2, -7.2), (-17.0, -1.5), (-12.5, -1.5), (-7.2, -1.5),
-        (3.2, -5.6), (9.0, -6.2), (9.8, 3.6), (3.8, 8.3), (9.8, 8.3), (3.8, 12.6), (9.8, 12.6),
+        (3.2, -5.6), (9.0, -6.2), (9.6, 3.8), (3.8, 8.3), (9.8, 8.3), (3.8, 12.6), (9.8, 12.6),
         (-11.5, -4.4), (6.8, 7.8),
     ]):
-        add_area_light(col, root, f"DSP_Light_F2_{i+1}", u, v, Z_F2_CEIL - 0.12, 180.0, neutral, 2.0, 2.0)
+        add_area_light(col, root, f"DSP_Light_F2_{i+1}", u, v, Z_F2_CEIL - 0.14, 180.0, neutral, 1.8, 1.8)
 
     # Floor 3 Mansard Dormer Suites & Cold-Air Sleeping Dormitory
-    for i, (u, v) in enumerate([
-        (-16.6, -4.4), (-11.6, -4.4), (-6.7, -4.4), (2.0, -4.4), (7.0, -4.4),
-        (6.9, 4.5), (6.9, 8.2), (6.9, 11.8),
-    ]):
-        add_area_light(col, root, f"DSP_Light_F3_{i+1}", u, v, Z_F3_CEIL - 0.12, 190.0, warm, 2.2, 2.2)
+    # Dormitory lights positioned strictly BELOW the 0.18 m dark-oak collar beams (Z_F3_CEIL - 0.42 -> ZERO beam light-bleed! INT-3!)
+    for i, (u, v) in enumerate([(-16.6, -4.4), (-11.6, -4.4), (-6.7, -4.4), (2.0, -4.4), (7.0, -4.4)]):
+        add_area_light(col, root, f"DSP_Light_F3_{i+1}", u, v, Z_F3_CEIL - 0.14, 190.0, warm, 1.8, 1.8)
+    for i, (u, v) in enumerate([(6.9, 4.5), (6.9, 8.2), (6.9, 11.8)]):
+        add_area_light(col, root, f"DSP_Light_F3_Dorm_{i+1}", u, v, Z_F3_CEIL - 0.42, 185.0, warm, 1.2, 1.2)
 
 
 def main():
