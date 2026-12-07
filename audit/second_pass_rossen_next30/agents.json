@@ -1,7 +1,7 @@
 {
   "coordinator": "caedf53d-cd98-484b-9f9e-864ecb70a98c",
   "model": "Antigravity Opus 5.5 (inherit), TypeName self",
-  "updated_at": "2026-12-07T06:24:28+00:00",
+  "updated_at": "2026-12-07T17:10:14+00:00",
   "agents": [
     {
       "building_id": "mechanical_engineering",
@@ -145,6 +145,51 @@
       "launched_at": "2026-12-07T06:24:28+00:00",
       "state": "running",
       "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+    },
+    {
+      "building_id": "massing_matthews_hall_mthw_9326885",
+      "rank": 36,
+      "wave": 3,
+      "conversation_id": "7eb161cc-f77a-4086-83cd-81453318ca39",
+      "launched_at": "2026-12-07T17:07:57+00:00",
+      "state": "running",
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4"
+    },
+    {
+      "building_id": "agricultural_administration_building",
+      "rank": 38,
+      "wave": 3,
+      "conversation_id": "85b3a03a-9f27-45d9-a166-f246bcd8ec4b",
+      "launched_at": "2026-12-07T17:07:58+00:00",
+      "state": "running",
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 98fcd542-4240-4195-8003-82eea6ad5c86"
+    },
+    {
+      "building_id": "massing_yue_kong_pao_hall_a3cb766",
+      "rank": 40,
+      "wave": 3,
+      "conversation_id": "84a9606f-6b7f-4dad-9dd0-395bbd8b1654",
+      "launched_at": "2026-12-07T17:09:07+00:00",
+      "state": "running",
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead ac0f522a-1295-4fe3-862f-57052d10ef7d"
+    },
+    {
+      "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+      "rank": 42,
+      "wave": 3,
+      "conversation_id": "7e5fb402-7a31-4153-a328-aa02751863af",
+      "launched_at": "2026-12-07T17:09:08+00:00",
+      "state": "running",
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 138fff30-2476-4c49-8c87-9969b5edd67b"
+    },
+    {
+      "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+      "rank": 44,
+      "wave": 3,
+      "conversation_id": "3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c",
+      "launched_at": "2026-12-07T17:10:14+00:00",
+      "state": "running",
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 15f2a75e-8e91-46b0-b386-3a4658a7bc2c"
     }
   ]
 }

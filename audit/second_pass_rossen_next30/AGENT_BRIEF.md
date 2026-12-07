@@ -121,6 +121,38 @@ In exterior-only mode these rules replace the interior parts of sections 1–11:
 - **status.json reviews:** set `interior_score`, `interior_accepted` and `best_interior_score` to `null`.
 - **Finish message** (replaces section 11 step 6): `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext> confirm <ext> interior <level> commit <short hash>`.
 
+### 1.7 Split research mode (user instruction of 2026-12-07, 11:58 EST)
+
+The user: *"spin up 5 more subagents. have different subagents do the research than building, use the best Gemini models that are fast and also more powerful for the research, then use antigravity opus 5.5 max to do the modeling"*
+
+**Applies to** buildings whose launch prompts say **Split research mode (brief 1.7)**. Each such building has two partner agents, and each knows the other's conversation id:
+
+- **Research lead:** Gemini Pro (launched with Model `"pro"`). It owns the evidence (section 6) and the dossier.
+  - It may run up to 3 helpers at a time with invoke_subagent (TypeName `"self"`, Model `"flash"`) for parallel photo and source hunting. This is an exception to the section 2 rule "spawn no subagents other than your reviewers". Helpers only search, download into the cache folder and report back. They never edit repo files, commit or start Blender.
+  - It never edits the asset or builders, never starts Blender and never spawns reviewers.
+- **Modeler:** Antigravity Opus 5.5 Max (Model `"inherit"`). It owns everything else: baseline, builders, asset, renders, revisions, `status.json`, `HANDOFF.md`, reviews and finishing (sections 7–11).
+  - It does no primary web research. When it needs evidence, it sends the research lead a request.
+  - Reviewers stay Opus (`"inherit"`), fresh and independent, exactly as in section 10.
+- This model split is the user's explicit instruction. For the research roles only, it overrides the upstream AGENT.md rule that subagents run the orchestrating model.
+
+**Write sets.**
+
+- **Research lead:** `research/second_pass/buildings/<id>/` (README.md, coverage_matrix.md, viewpoint_log.json, discrepancy_checklist.md and notes), `audit/<id>/second_pass/sources/` and `audit/<id>/second_pass/reference_index.json`. Raw downloads go to the cache folder `<cache>\<id>\refs\`.
+- **Modeler:** everything else in the building's write set. It doesn't edit the research lead's files.
+- **Commits:** both commit only through `git_sync.py --building <id> --paths <only your own files> -m "<id> <research|rNN>: ..."`. Always pass `--paths`, so you never commit your partner's half-written work.
+
+**Protocol.**
+
+1. Both start at once.
+   - The research lead does section 6 for the exterior. The interior is out of scope in exterior-only mode; only note which interior evidence exists. Priority: first what the current asset gets most visibly wrong, then the per-face opening schedules, then roof, materials and site context.
+   - Meanwhile the modeler does section 7 steps 0–2 (read, baseline inspection, fresh-open check, baseline renders, provisional `interior_status`). It then sends the research lead a short list of the asset's visible problems and the questions it needs answered.
+2. Within about 60–90 minutes the research lead commits a first usable dossier. It then sends the modeler and the coordinator `<id> RESEARCH READY <commit> <one-line summary>`.
+3. The research lead keeps going after that (coverage gaps, discrepancies). For each substantial addition it commits and sends the modeler `<id> RESEARCH UPDATE <commit> <what changed>`.
+4. **Requests:** the modeler sends `<id> RESEARCH REQUEST <n>: <question, face or feature>`. The research lead answers `<id> RESEARCH ANSWER <n> <commit>: <answer and files>`, or `unobtainable` plus what it tried. Reviewer findings about missing evidence become requests.
+5. **Finish:** when the modeler sends DONE to the coordinator, it also sends the research lead `<id> FINISHED`. The research lead then commits its last files, sends the coordinator `<id> RESEARCH DONE <commit>` and stops.
+6. **Waiting:** after sending a message, keep working on your own part or end your turn. Never poll or sleep. If a partner hasn't answered within 45 minutes, set a `schedule` timer (TimerCondition `"never"`), resend once, and tell the coordinator if the partner still seems gone.
+7. RESEARCH READY and RESEARCH DONE are allowed coordinator messages in addition to section 9.
+
 ## 2. Environment
 
 - **Shell:** Windows PowerShell 5.1.
