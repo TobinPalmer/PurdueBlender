@@ -26,7 +26,9 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   reviewed. Its 8 official PNGs stay in cache/renders/r02/official for before/after pairs only.
 - RESEARCH REQUEST 8 to the lead (sent 22:49Z, open): plaza strip x 7.1-8.7 raised or sunken; tower egress door leaves
   and width; SE canopy west support / SW pier; dock west-return panel count; photos or furniture plans of 102/1H01 and
-  K.S. Fu 234; whether and where the room 141 robot pool exists. The next request number is 9.
+  K.S. Fu 234; whether and where the room 141 robot pool exists. RESEARCH REQUEST 9 (sent ~23:20Z, open): penthouse
+  fin pitch (cam18), roof equipment counts (ortho 2023), west precast fin line (CAD x 8.29). The next request number
+  is 10. Discrepancy checklist items 16, 19 and 21-26 record the r03 evidence conflicts.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
   SHA, below_grade empty, z min 0, no fallback materials) and r03/fresh_open.json; confirm the new buckets
   (Tower_NE/SE_Door_Frames, Penthouse_Arm_Brick, Site_Tree_Trunks, F1_Wall_Base, F1_Room102_Carpet, F1_Room141_Carpet)

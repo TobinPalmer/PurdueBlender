@@ -211,5 +211,8 @@ __R03_QA__
 
 - RR8 (sent 22:49Z): plaza strip raised vs sunken (a), tower egress door width (b), SE canopy west support (c), dock
   west return (d), photos of room 102 / 1H01 and K. S. Fu 234 furnishings (e).
+- RR9 (sent after the r03 job was queued): penthouse fin pitch (model ~1.07 m from my cam18 pixel reading; the research
+  README counts 15 bays west / 6 south), roof equipment per-cluster counts against the 2023 ortho, and the west precast
+  fin line (CAD x 8.29; modelled 8.70). Discrepancy checklist items 19, 25, 26.
 - Penthouse east and north faces (no photo); roof equipment heights; room 141 layout and pool size.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.
