@@ -2,10 +2,11 @@
 # run: python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_yue_kong_pao_hall_a3cb766 -- \
 #        <ABS asset.blend> --python <ABS this file> -- <ABS out_dir> [--views a,b] [--scale 1.0] [--samples 16]
 #   or: -- --python <ABS this file> -- <ABS out_dir> --blend <ABS asset.blend>   (opens the asset itself)
-# Photo-matched cameras: positions/headings are my estimates from the photos + GIS (modeler_measurements.md);
-# lens values are estimates; renders are framed a little wider than the photos and cropped in the pair sheets.
+# Photo-matched cameras: m_p1 is fitted to hand-picked photo points by tools/cam_fit.py (camera_fit/camera_fit.json);
+# the other positions/headings/lenses are my estimates from the photos + GIS (modeler_measurements.md);
+# estimated renders are framed a little wider than the photos and cropped in the pair sheets.
 import bpy, sys, os, json, math
-from mathutils import Vector, Euler
+from mathutils import Vector, Euler, Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = os.path.abspath(argv[0])
@@ -90,10 +91,13 @@ def setup(res, lens):
     cam_d.clip_end = 800.0
 
 
-def heading(loc, hdg, pitch):
-    """Camera at loc looking along compass heading hdg (deg, 0 = north), pitched up by pitch (deg)."""
+def heading(loc, hdg, pitch, roll=0.0):
+    """Camera at loc looking along compass heading hdg (deg, 0 = north), pitched up by pitch, rolled by roll (deg).
+    Same convention as tools/cam_fit.py: R = Rz(-hdg) Rx(90 + pitch) Rz(roll)."""
     cam.location = loc
-    cam.rotation_euler = Euler((math.radians(90 + pitch), 0.0, math.radians(-hdg)), "XYZ")
+    R = (Matrix.Rotation(math.radians(-hdg), 4, "Z") @ Matrix.Rotation(math.radians(90 + pitch), 4, "X")
+         @ Matrix.Rotation(math.radians(roll), 4, "Z"))
+    cam.rotation_euler = R.to_euler("XYZ")
 
 
 def look(loc, target):
@@ -104,11 +108,13 @@ def look(loc, target):
 VIEWS = {
     # photo-matched (estimates): name: (res, lens, loc, heading, pitch, sun az, sun el, reference photo)
     "m_rea01": ((1380, 900), 24.0, Vector((53.0, -592.0, 1.6)), 14.0, 9.0, 200, 50, "rea_gallery1"),
-    "m_p1": ((1600, 1064), 24.0, Vector((31.0, -581.5, 1.6)), 62.0, 8.0, 215, 45, "P1_south_plaza"),
+    "m_p1": ((1600, 1064), 14.38, Vector((41.148, -582.066, 2.193)), 38.705, 9.21, 215, 45, "P1_south_plaza"),
     "m_frp01": ((1200, 939), 22.0, Vector((1.0, -564.0, 1.6)), 48.0, 10.0, 230, 40, "frp_cpa_vpac_01"),
     "m_ptf01": ((1600, 833), 24.0, Vector((-6.0, -562.0, 1.6)), 56.0, 7.0, 250, 25, "PTF_p01_cover"),
     "m_p3": ((1600, 821), 20.0, Vector((114.0, -581.0, 1.6)), 325.0, 7.0, 160, 40, "P3_commons_pano"),
 }
+ROLL = {"m_p1": 1.408}          # fitted views only (deg)
+FITTED = {"m_p1": "camera_fit/camera_fit.json, rms 1.8 px on 20 bay points"}
 CLOSE = {
     # name: (res, lens, camera loc, target, sun az, sun el)
     "c_plaza_bays": ((1500, 1000), 30.0, UV(45.7, -16.0, 1.6), UV(45.7, 5.5, 5.5), 200, 50),
@@ -124,12 +130,12 @@ CLOSE = {
 }
 names = list(VIEWS) + list(CLOSE) if opts["--views"] == "all" else opts["--views"].split(",")
 meta = {"engine": "CYCLES", "device": "CPU", "samples": SAMPLES, "scale": SCALE,
-        "note": "photo-matched camera poses and lenses are estimates", "views": {}}
+        "note": "photo-matched camera poses: see each view's 'camera' field (fitted or estimate)", "views": {}}
 for nm in names:
     if nm in VIEWS:
         res, lens, loc, hdg, pitch, saz, sel, ref = VIEWS[nm]
         setup(res, lens)
-        heading(loc, hdg, pitch)
+        heading(loc, hdg, pitch, ROLL.get(nm, 0.0))
     else:
         res, lens, loc, tgt, saz, sel = CLOSE[nm]
         ref = None
@@ -140,7 +146,8 @@ for nm in names:
     bpy.ops.render.render(write_still=True)
     meta["views"][nm] = {"reference": ref, "location": [round(c, 3) for c in cam.location],
                          "rotation_euler_deg": [round(math.degrees(a), 3) for a in cam.rotation_euler],
-                         "lens_mm": lens, "sensor_mm": 36.0, "resolution": list(res), "sun_az_el": [saz, sel]}
+                         "lens_mm": lens, "sensor_mm": 36.0, "resolution": list(res), "sun_az_el": [saz, sel],
+                         "camera": ("fitted: " + FITTED[nm]) if nm in FITTED else ("estimate" if ref else "close-up")}
     print("RENDERED", nm)
 with open(os.path.join(OUT, "matched_render_meta.json"), "w") as f:
     json.dump(meta, f, indent=1)

@@ -74,8 +74,8 @@ ARC = [(u, v_arc(u)) for u in BREAKS]
 SOUTH = ARC + [(88.588, 24.4), (3.350, 24.4)]          # arc edges 0..18, SE wall 19, north 20, SW wall 21
 MAIN = [(3.350, 24.4), (88.588, 24.4), (89.141, 27.534), (87.55, 27.534), (87.55, 39.0), (92.71, 39.0),
         (92.70, 50.95), (-0.932, 50.95), (-0.935, 39.25), (4.166, 39.25), (4.166, 27.5), (2.784, 27.618)]
-# r02: box A north face 37.45, fly tower east 85.65 / north 37.6, box C south 6.65 (0.5 m LiDAR edge grids,
-# modeler_measurements.md section 7; r01 had 37.9 / 86.1 / 37.9 / 7.0)
+# r01: box A north face 37.45, fly tower east 85.65 / north 37.6, box C south 6.65 (0.5 m LiDAR edge grids,
+# modeler_measurements.md section 7; builder 4c6d5fc6 had 37.9 / 86.1 / 37.9 / 7.0)
 BOXA = [(16.25, 24.38), (59.7, 24.38), (59.7, 37.45), (32.0, 37.45), (32.0, 41.0), (16.25, 41.0)]
 FLY = [(59.5, 24.38), (85.65, 24.38), (85.65, 37.6), (59.5, 37.6)]
 BOXC = [(62.0, 6.65), (85.0, 6.65), (85.0, 24.6), (62.0, 24.6)]

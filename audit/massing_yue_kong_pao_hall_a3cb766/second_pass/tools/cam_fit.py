@@ -6,7 +6,8 @@ points.json: {"views": {name: {"image": ABS path, "size": [W, H], "init": [x, y,
   u, v, z = building grid frame (builder / render_matched UV()); v = "arc" -> on the south arc at u;
   px, py = pixels in the image at `size`.
 Camera: location (x, y, z) campus local; rotation = Rz(-hdg) Rx(90 + pitch) Rz(roll) (deg; hdg 0 = +y, 90 = +x);
-sensor fit horizontal, 36 mm; no lens shift. Fit = Levenberg-Marquardt on pixel residuals (numeric Jacobian).
+sensor fit horizontal, 36 mm; optional lens shift sx, sy (Blender shift_x / shift_y, fitted only when `init` has
+9 values). Fit = Levenberg-Marquardt on pixel residuals (numeric Jacobian).
 Writes <out_dir>/<view>_overlay.jpg (photo + projected model lines; red = picked, green = projected points)
 and <out_dir>/camera_fit.json (parameters, rms and per-point residuals). Read-only on the photos.
 """
@@ -21,7 +22,7 @@ from PIL import Image, ImageDraw
 T = math.radians(-1.968)
 CT, ST = math.cos(T), math.sin(T)
 CEN, RAD = (45.675, -267.390), 273.434
-NAMES = ['x', 'y', 'z', 'hdg', 'pitch', 'roll', 'lens']
+NAMES = ['x', 'y', 'z', 'hdg', 'pitch', 'roll', 'lens', 'sx', 'sy']
 
 
 def UV(u, v, z):
@@ -47,13 +48,15 @@ def project(prm, P, W, H):
     pc = (np.asarray(P) - prm[:3]) @ R          # rows: R^T (P - C)
     f = prm[6] / 36.0 * W
     d = -pc[:, 2]
-    out = np.stack([W / 2 + f * pc[:, 0] / d, H / 2 - f * pc[:, 1] / d], axis=1)
+    sx, sy = (prm[7], prm[8]) if len(prm) > 8 else (0.0, 0.0)
+    out = np.stack([W / 2 + f * pc[:, 0] / d - sx * W, H / 2 - f * pc[:, 1] / d + sy * W], axis=1)
     out[d <= 0.1] = np.nan
     return out
 
 
 def fit(init, fixed, P, obs, W, H, iters=200):
-    p = np.array(init, float)
+    p = np.array(list(init) + [0.0] * (len(NAMES) - len(init)), float)
+    fixed = list(fixed) + [n for n in ('sx', 'sy') if len(init) <= NAMES.index(n)]
     free = [i for i, n in enumerate(NAMES) if n not in fixed]
     lam = 1e-3
 
