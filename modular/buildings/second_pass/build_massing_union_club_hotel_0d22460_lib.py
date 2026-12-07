@@ -122,6 +122,8 @@ def edge_for(W, x, y):
             best = (dist, i, u)
     if best is None:
         raise ValueError(f'no edge near {x},{y} on {W.name}')
+    if best[0] > 0.15:   # diagnostic only: a point this far off its face is probably a typo
+        print(f'EDGE_FAR {W.name} ({x:.2f}, {y:.2f}) edge {best[1]} dist {best[0]:.2f} u {best[2]:.2f}')
     return best[1], best[2]
 
 

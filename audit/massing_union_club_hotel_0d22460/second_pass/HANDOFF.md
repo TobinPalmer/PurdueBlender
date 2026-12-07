@@ -58,7 +58,7 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
 - Re-run first: resume the r01 reviewer. Then apply the pending r02 edits (limp flags, lettering and lantern sizes, vestibule entrance, EPart windows, D-bay kneelers and dentils), rebuild to a cache wip, match_render, then build r02.
 
 
-## State 2026-12-07T20:05Z (split research mode; r02 code complete, job queued)
+## State 2026-12-07T19:35Z (split research mode; r02 code complete, job queued)
 
 - r01 (SHA 38af9560ffef..., reviewed 6.55) is still on the asset path. Research answers (research
   commit 9d4b8125) are folded into the builder for r02: partA (curtain wall, S_body window axes,
