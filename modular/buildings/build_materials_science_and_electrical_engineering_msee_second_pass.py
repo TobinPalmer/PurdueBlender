@@ -268,10 +268,49 @@ def mat_glass(name, tint=0.42, refl_lo=0.16, refl_hi=0.85, col=(0.36, 0.41, 0.47
     return m
 
 
+def emit_strength(nt, strength, through_glass=0.2):
+    """r02: emission strength socket.  Rays that already crossed a glazing pane (Light Path 'Transparent Depth'
+    >= 1; the glass is a Transparent/mirror mix) get `through_glass` x the strength.  This approximates the
+    exposure gap between daylight exterior photos (lit fixtures read only faintly through the windows) and
+    interior photos, so fixtures neither glare through the facade nor leave interior views dark."""
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'; mn.inputs[1].default_value = 1.0
+    nt.links.new(lp.outputs['Transparent Depth'], mn.inputs[0])
+    ma = nt.nodes.new('ShaderNodeMath'); ma.operation = 'MULTIPLY_ADD'
+    nt.links.new(mn.outputs[0], ma.inputs[0])
+    ma.inputs[1].default_value = strength * (through_glass - 1.0)
+    ma.inputs[2].default_value = strength
+    return ma.outputs[0]
+
+
 def mat_emit(name, rgb, strength):
     m, nt, out = new_mat(name)
     e = nt.nodes.new('ShaderNodeEmission')
-    e.inputs['Color'].default_value = srgb(rgb); e.inputs['Strength'].default_value = strength
+    e.inputs['Color'].default_value = srgb(rgb)
+    nt.links.new(emit_strength(nt, strength), e.inputs['Strength'])
+    nt.links.new(e.outputs[0], out.inputs['Surface'])
+    return m
+
+
+def mat_screen(name, bg, fg, strength, row=0.065, word=0.30, gap=0.026):
+    """r02: lit display with procedural text rows (Brick texture: rows = lines, bricks = words of varying
+    emphasis, mortar = background); used for the lobby directory and the Rice studio display."""
+    m, nt, out = new_mat(name)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.37; br.offset_frequency = 1
+    br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar Size'].default_value = gap
+    br.inputs['Mortar Smooth'].default_value = 0.0
+    br.inputs['Bias'].default_value = -0.2
+    br.inputs['Brick Width'].default_value = word
+    br.inputs['Row Height'].default_value = row
+    br.inputs['Color1'].default_value = srgb(fg)
+    br.inputs['Color2'].default_value = srgb(bg)
+    br.inputs['Mortar'].default_value = srgb(bg)
+    nt.links.new(uvnode(nt), br.inputs['Vector'])
+    e = nt.nodes.new('ShaderNodeEmission')
+    nt.links.new(br.outputs['Color'], e.inputs['Color'])
+    nt.links.new(emit_strength(nt, strength), e.inputs['Strength'])
     nt.links.new(e.outputs[0], out.inputs['Surface'])
     return m
 
@@ -350,6 +389,8 @@ def build_materials():
     mat_emit('troffer', (255, 250, 238), 2.0)                                  # r02: 1.2 -> 2.0 (interiors read too dark)
     mat_emit('led_strip', (255, 248, 236), 3.0)
     mat_emit('screen_lit', (205, 220, 255), 0.6)
+    mat_screen('screen_dir', (14, 28, 60), (222, 228, 238), 0.7)                 # r02: lobby directory (dark board)
+    mat_screen('screen_slide', (226, 232, 244), (46, 66, 112), 0.6, row=0.09, word=0.45, gap=0.04)
 
 
 # ---------------------------------------------------------------- mesh builder (F'' coordinates in, local out)
@@ -1693,7 +1734,7 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         for xx in (16.6, 17.6, 25.6, 26.6):
             inst('lounge', xx, -14.6, z0, yaw_face(0, 1))
         wb = x1 - TH / 2 - 0.012
-        mx.face([(wb, -11.6, z0 + 0.9), (wb, -6.4, z0 + 0.9), (wb, -6.4, z0 + 2.45), (wb, -11.6, z0 + 2.45)], 'screen_lit',
+        mx.face([(wb, -11.6, z0 + 0.9), (wb, -6.4, z0 + 0.9), (wb, -6.4, z0 + 2.45), (wb, -11.6, z0 + 2.45)], 'screen_slide',
                 nrm=(-1, 0, 0))
     elif kind == 'cafe':
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, CW + TH / 2, IN_Y, z0, 'wood_warm')
@@ -1720,7 +1761,7 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         xd = x0 + TH / 2
         mx.box(xd, xd + 0.04, 5.9, 8.1, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
         mx.face([(xd + 0.045, 6.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 2.3), (xd + 0.045, 6.0, z0 + 2.3)],
-                'screen_lit', nrm=(1, 0, 0))
+                'screen_dir', nrm=(1, 0, 0))
         for yy in (5.2, 6.4, 9.6, 10.8):
             inst('lounge', x1 - TH / 2 - 0.55, yy, z0, yaw_face(-1, 0))
         inst('cafe_table', x1 - TH / 2 - 0.55, 8.0, z0, 0.0)

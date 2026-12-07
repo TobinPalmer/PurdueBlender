@@ -1,0 +1,101 @@
+{
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "revision": "r01",
+  "reviewer": "Independent second-pass visual review agent (MSEE Independent Reviewer r01, primary)",
+  "generated_at": "2026-12-07T11:50:00Z",
+  "frame": "F'': X'' along the long axis (+X'' = SE, toward Electrical Engineering), Y' across (+Y' = NE, Northwestern Ave), z = 0 at the 1st floor / SW terrace. Bay k centre X'' = (k - 9.5) * 3.71 m, bays 1..18 numbered from the NW end.",
+  "licence_handling": "Licensed references (M01, DD19, Esri z20 reference use, GIS, LiDAR) appear in sheets in this folder. Cache-only references (M04, M05, ECE2019_BROWN, ECE2019_RICE, ECN_HALL, EE_SV2025, CAMPUS_MAP_PHOTO) were opened from the cache only and their comparison sheets live in C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/materials_science_and_electrical_engineering_msee/review_r01/comparisons_cacheonly/.",
+  "faces": {
+    "SW_mall_face": {
+      "references": ["M01 (frontal, full width)", "M05 (oblique from the NW end, cache only)", "DD19 (frontal behind the fountain)", "M04 (arch/entrance close-up, cache only)", "CAMPUS_MAP_PHOTO (centre, cache only)", "ECN_EXT (200x150 corroboration)"],
+      "coverage": "good: two independent full-width views plus an entrance close-up; 1st-floor openings are partly hidden by trees in M01/M05",
+      "reviewer_checks": ["18 bays counted on 3F and 2F in M01 and M05", "arch fanlight muntins, tall bays 8/11 and the three openings under the arch against M04", "end piece ~5.8-6.0 m against M05", "bands, ears, cornice against M01/DD19"],
+      "matched_renders": ["m_M01", "m_M05", "m_DD19", "m_M04", "o_S", "e_SW", "x_arch_detail", "x_sw_upper_glazing", "x_sw_gf_glazing", "x_sw_bay8", "x_eave_corner_w"],
+      "sheets": ["cmp_M01_vs_m_M01.jpg", "cmp_DD19_vs_m_DD19.jpg", "cache: comparisons_cacheonly/cmp_M04_vs_m_M04.jpg", "cache: comparisons_cacheonly/cmp_M05_vs_m_M05.jpg"],
+      "point_effect": "none for coverage; 1F opening schedule only partly visible (small uncertainty)"
+    },
+    "NE_northwestern_ave_face": {
+      "references": ["EE_SV2025 (Street View 2025, cache only): only the NE corner band and deep eave at the right edge", "GIS_ACCESSIBLE_ENTRIES: entrance MSEE2 at about bay 8 (X'' ~ -5.0, +/-2 m)"],
+      "coverage": "NONE for the window schedule, door surround, ground-floor treatment and any NE-side features; the 18/18/11 schedule is a mirror of the SW face (labelled estimate)",
+      "matched_renders": ["e_NE", "o_N", "o_E", "x_ne_upper_glazing", "x_ne_entrance"],
+      "sheets": ["cache: comparisons_cacheonly/cmp_EE_SV2025_vs_o_E.jpg"],
+      "point_effect": "unverified elevation: deductions in windows (-0.25), signature (-0.1), consistency (-0.1); reference_coverage gate fails"
+    },
+    "SE_end_EE": {
+      "references": ["GIS_ACCESSIBLE_ENTRIES: MSEE4 at the end-wall centre", "LIDAR2018 / ESRI: skybridge landing position (+/-1 m)", "ARCHIVE_RECORD: skyway to Electrical Engineering exists"],
+      "coverage": "NONE photographic; 1F 5 / 2F 5 + portal / 3F 7 schedule is an estimate",
+      "matched_renders": ["e_SE", "o_E", "x_se_end", "x_portal_se"],
+      "point_effect": "unverified elevation: deductions in windows (-0.15), signature (-0.1); reference_coverage gate fails"
+    },
+    "NW_end_Physics": {
+      "references": ["GIS_ACCESSIBLE_ENTRIES: MSEE1 at the end-wall centre, MSEE5 near the bridge", "LIDAR2018 / ESRI: skybridge landing position (+/-1 m)", "M05: NW corner and roof hip only, no end-wall windows readable", "DD19: hip ends only"],
+      "coverage": "NONE for the end-wall window schedule; 1F 5 / 2F 6 + portal / 3F 7 is an estimate",
+      "matched_renders": ["e_NW", "o_W", "x_nw_end", "x_portal_nw"],
+      "point_effect": "unverified elevation: deductions in windows (-0.1, shared with SE), signature (shared); reference_coverage gate fails"
+    },
+    "roof": {
+      "references": ["LIDAR2018 (roof_spec.json: hip ring, eave, ridge, deck, penthouses)", "ESRI_Z18_Z20 orthophoto", "DD19 and M01 (hip band and eave from the Mall)", "M05 (NW hip)"],
+      "coverage": "good",
+      "reviewer_checks": ["hip ring inner edges measured on p_roof: Y' +11.1/-10.76, X'' +/-30.98 vs LiDAR +/-10.75 and ~30.25-30.75 (within 0.3-0.7 m)", "eave +/-38.34 x +/-18.175 vs LiDAR ~38 x ~18", "ridge 18.69 / deck 15.42 / slope ~24.7 deg match", "PH1 Y' -3.0..+9.2 vs LiDAR -3.0..+6.5 (2.7 m too far NE)", "PH2 matches", "rooftop units sparse vs the cluttered NW half of the deck in Esri"],
+      "matched_renders": ["p_roof", "x_roof_oblique", "x_roof_oblique_e", "roof (official)"],
+      "sheets": ["cmp_ESRI_aerial_vs_p_roof.jpg"],
+      "point_effect": "PH1 overextension -0.1; tile colour see materials"
+    }
+  },
+  "interior_spaces": {
+    "brown_atrium": {
+      "references": ["ECE2019_BROWN (cache only): blue-grey wall with large brushed-metal letters, pale stone wainscot, pale stone band just above the letters, dark ceiling with linear LED slots, stone stair parapet with stainless rail, glass-fronted wood-lined cafe at the left", "IMPRINTS2018 text: large open atrium with views toward the Mall", "ARCHIVE_RECORD: two-story glass atrium", "ECE2019_TEXT: renovated Aug-Nov 2019"],
+      "coverage": "one photograph of one wall; position (behind the arch) and height (two storeys) from text",
+      "matched_renders": ["i_letter_b", "i_atrium_arch", "i_atrium_ne", "c_cross_atrium", "c_long_mid", "p_1F"],
+      "sheets": ["cache: comparisons_cacheonly/cmp_BROWN_vs_i_letter_b.jpg", "cache: comparisons_cacheonly/cmp_BROWN_vs_i_atrium_se.jpg"]
+    },
+    "rice_design_studio": {
+      "references": ["ECE2019_RICE (cache only): maroon/plum upper band with white letters, charcoal walls, honey-wood double door, white tables in rows, grey chairs with blue seats, red tablet chairs, grey patterned carpet, dark ceiling with downlights", "ECE2019_TEXT: MSEE 190, converted 1st-floor computer lab near the atrium"],
+      "coverage": "one photograph; room position is an estimate (no plan)",
+      "matched_renders": ["i_rice", "i_rice_back", "c_cross_rice", "p_1F"],
+      "sheets": ["cache: comparisons_cacheonly/cmp_RICE_vs_i_rice.jpg", "cache: comparisons_cacheonly/cmp_RICE_vs_i_rice_back.jpg"]
+    },
+    "cafe": {
+      "references": ["ECE2019_BROWN: glass storefront with wood-lined interior at the left edge"],
+      "coverage": "partial view only",
+      "matched_renders": ["i_cafe", "i_atrium_ne", "p_1F"]
+    },
+    "corridors_offices": {
+      "references": ["ECN_HALL (cache only): cream walls, glossy light resilient floor, 2x4 lay-in troffers, wood doors in steel frames", "ECN_TEXT: 1st-floor 104 and 150 hallways"],
+      "coverage": "one photograph of a typical corridor",
+      "matched_renders": ["i_corridor_1F", "i_corridor_3F", "i_office_2F"],
+      "sheets": ["cache: comparisons_cacheonly/cmp_ECNHALL_vs_i_corridor_1F.jpg"]
+    },
+    "lecture_hall_B012": {
+      "references": ["REGISTRAR_B012 (search summary, re-confirmed by my own search 2026-12-07): tiered floor, fixed seating with fixed tables/stations, 96 stations, exam capacity 53"],
+      "coverage": "text only; no photo or plan",
+      "matched_renders": ["i_lecture_B", "c_cross_lecture", "p_B"]
+    },
+    "floor_levels": {
+      "references": ["GIS_FID646 floor heights F02 +6.31, F03 +10.79, R +15.27", "M01 sill/head and band heights", "LiDAR eave and deck"],
+      "coverage": "good for the above-grade levels; basement and sub-basement depths are estimates",
+      "reviewer_checks": ["slab top faces at 0.0, 6.31, 10.79, 15.27, -4.85, -11.7 (bounds_r01.json)", "ceilings at 3.6, 9.31, 13.64, -1.55 all above the window heads 2.75, 8.79, 12.93", "2F slab omitted over the atrium bays 8-11 for Y' < -1.25 (probes)"]
+    },
+    "floor_plans": {
+      "references": [],
+      "coverage": "NONE: the BEP Attachment 2 plans are missing (negative result); the whole room layout is a labelled estimate"
+    }
+  },
+  "gaps_reducing_points": [
+    {"gap": "No photograph of the NE (Northwestern Ave) face", "criteria": ["windows_openings", "signature_architecture", "consistency_across_views"], "points": 0.45},
+    {"gap": "No photograph of either end wall (SE/EE and NW/Physics) or of the skybridge portals on the MSEE side", "criteria": ["windows_openings", "signature_architecture", "proportions_massing_roof"], "points": 0.4},
+    {"gap": "1F SW openings partly hidden by trees", "criteria": ["windows_openings"], "points": 0.0, "note": "M04/M05 corroborate the visible ones"},
+    {"gap": "No floor plans; one photo per signature space", "criteria": ["interior.layout_follows_evidence"], "points": "see interior deductions"}
+  ],
+  "reviewer_searches": [
+    {"query": "Purdue MSEE building Northwestern Avenue photo \"Materials and Electrical Engineering\" building exterior", "result": "negative: no NE-face or end-wall photo"},
+    {"query": "\"MSEE\" Purdue \"Brown Atrium\" OR \"Rice Design Studio\" OR \"MSEE atrium\" photo", "result": "only the ECE 2019 news photos already indexed"},
+    {"query": "\"MSEE building opens two new spaces for students\" Purdue ECE 2019 (engineering.purdue.edu)", "result": "same article (ECE2019_*), no further views"},
+    {"query": "Material Science and Electrical Engineering Building Purdue University category (commons)", "result": "Commons files already indexed (M01, DD19 etc.); no NE/end views"},
+    {"query": "MSEE Purdue history building ... Northwestern Avenue skybridge physics (commons.wikimedia.org)", "result": "negative"},
+    {"query": "Purdue MSEE building (flickr.com)", "result": "negative: no usable NE/end-wall image found"},
+    {"query": "Purdue MSEE building Northwestern Avenue side skywalk Electrical Engineering photo brick 1988", "result": "negative (empty summary)"},
+    {"query": "\"MSEE\" Purdue \"B012\" lecture hall OR classroom seats tiered", "result": "positive text: Registrar room spec - tiered floor, fixed seating with fixed tables/stations, 96 stations, exam capacity 53"}
+  ],
+  "references_opened_by_reviewer": ["M01", "M04", "M05", "DD19", "ESRI z20 (rotated)", "EE_SV2025", "ECE2019_BROWN", "ECE2019_RICE", "ECN_HALL", "LiDAR roof_spec.json", "GIS entries (reference_index.json)"]
+}
