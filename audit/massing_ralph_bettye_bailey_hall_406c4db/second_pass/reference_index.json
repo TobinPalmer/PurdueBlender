@@ -1,0 +1,511 @@
+{
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "building_name": "Ralph & Bettye Bailey Hall (BALY)",
+  "address": "359 Northwestern Avenue, West Lafayette, IN 47906",
+  "updated_at": "2026-12-07",
+  "additional_data_sources": [
+    {
+      "id": "G2",
+      "kind": "gis_polygon",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D411&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
+      "provider": "Purdue University BuildingShapesZip4 FeatureServer (FID 411)",
+      "local_path": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_arcgis_fid411_wgs84_2026-10-30.json",
+      "retrieval_date": "2026-10-30",
+      "notes": "22-vertex closed footprint; local area 842.124 m2, envelope 26.323 m E-W x 35.642 m N-S"
+    },
+    {
+      "id": "L4",
+      "kind": "lidar_las",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/tippecanoe/las/in2018_30001885_12.las",
+      "provider": "Purdue iDiF / USGS 3DEP Indiana QL2 LiDAR (2018-04-20)",
+      "local_path": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_lidar_2018_fid411plus5m_crop.las",
+      "retrieval_date": "2026-10-30",
+      "notes": "3,458-point lossless 5m buffer crop in EPSG:2968 / NAVD88 Geoid12B (ftUS)"
+    },
+    {
+      "id": "OSM1",
+      "kind": "osm_vector",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-86.9112,40.4262,-86.9090,40.4278",
+      "provider": "OpenStreetMap Contributors (ODbL)",
+      "local_path": "cache_only: refs/commons_flickr_mapillary/osm_map_bailey_and_south.xml",
+      "retrieval_date": "2026-12-07",
+      "notes": "WAY 332361174 (Ralph & Bettye Bailey Hall, 359 Northwestern Ave), WAY 1088705265 (covered=yes sidewalk under BALY south canopy), WAY 860826643 (southern neighbor Pi Kappa Phi across parking lot WAY 1097616388)"
+    },
+    {
+      "id": "H4",
+      "kind": "purdue_news_and_db",
+      "url": "https://www.purdue.edu/newsroom/releases/2014/Q4/purdue-dedicates-pmos-new-home--bailey-hall--with-oct.-11-open-house.html",
+      "provider": "Purdue News Service (2013 & 2014) & Purdue Libraries Campus Buildings DB #304",
+      "local_path": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_archives_article_2016-12-01.html",
+      "retrieval_date": "2026-12-07",
+      "notes": "Confirms 15,300 GSF, Architect Schmidt Associates, Structural Engineer LHB, Contractor Kettelhut Construction ($4.04M contract, $7.6M-$8.18M project), 15 Floor 1 rooms + 23 Floor 2 rooms (no basement), and ground-floor motorized garage door + outdoor loading canopy"
+    }
+  ],
+  "references": [
+    {
+      "id": "P1",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+        "bytes": 878157,
+        "width_px": 1920,
+        "height_px": 1440,
+        "original_width_px": 1920,
+        "original_height_px": 1440,
+        "sha256": "8f6a70f8b40955408cb1908008b4f66fb7a4ed5e4bb53e9b1c926c6732acd247"
+      },
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/BALY-Ralph-Bettye-Bailey-Hall-PMO-1.jpg",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/baly/",
+      "provider": "Purdue University Office of Emergency Preparedness (OEP)",
+      "author_license": "Purdue University official campus safety page photograph; retained for academic reference",
+      "retrieval_date": "2026-10-30 (verified 2026-12-07)",
+      "capture_date": "2026-04-02 15:05:11 (EXIF Samsung SM-S901U)",
+      "faces_shown": [
+        "west",
+        "south (SW oblique return + loading canopy)"
+      ],
+      "features_shown": [
+        "West North (Lounge) wing 3x2 window bays (F1 & F2)",
+        "West recessed buff-brick entrance bay, curved white canopy, 4-bay storefront double doors, 3D eighth-note sculpture, RALPH & BETTYE BAILEY HALL lettering",
+        "West South wing 6x2 punched window bays (3 pairs per floor), twin cast-stone frieze bands, buff-brick watertable",
+        "West concrete entry steps (5 risers), retaining planter curb, ADA ramp with handrails, campus lampposts",
+        "South face SW return (4 narrow windows per floor on SR1 wing) and white 2-column loading porte-cochere canopy"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -36.0,
+          -8.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 62.0,
+        "perspective": "medium oblique across Grant Street looking ENE",
+        "basis": "estimated from Grant Street median/Dudley lawn perspective lines and lamppost alignments"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P2",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P2_archives_nw_oblique_2016.jpg",
+        "bytes": 142120,
+        "width_px": 1007,
+        "height_px": 558,
+        "original_width_px": 1007,
+        "original_height_px": 558,
+        "sha256": "06c9ccd0ae79fc4775d85a80e694600c1bb9a6a5cebde93e14c1f47dc2ecc500"
+      },
+      "url": "https://blogs.lib.purdue.edu/asc/files/2016/10/Bailey-Hall-Outside.jpg",
+      "page_url": "https://blogs.lib.purdue.edu/asc/2016/12/01/bailey-hall-and-purdues-musical-myth/",
+      "provider": "Purdue University Archives and Special Collections",
+      "author_license": "Purdue University Archives blog photograph; photographer uncredited; academic reference",
+      "retrieval_date": "2026-10-30 (verified 2026-12-07)",
+      "capture_date": "2014\u20132016 (uploaded 2016-10, published 2016-12-01)",
+      "faces_shown": [
+        "west",
+        "north"
+      ],
+      "features_shown": [
+        "NW corner two-face view linking North Lounge 2-window bays and West Lounge 3-window bays",
+        "North recessed 2-story curtain wall and NE buff-brick logo block",
+        "West recessed entrance bay, curved canopy, steps, ramp, and full 6-bay South wing",
+        "Grant Street roadway/curb and southern neighbors (Pi Kappa Phi house and University Church spire)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -30.0,
+          28.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 138.0,
+        "perspective": "three-quarter NW corner oblique looking SE across Grant Street",
+        "basis": "estimated from Grant Street lane markings and NW corner vanishing points"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P3",
+      "kind": "plan",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P3_oep_first_floor_plan_northup.jpg",
+        "bytes": 263017,
+        "width_px": 1275,
+        "height_px": 1650,
+        "original_width_px": 1275,
+        "original_height_px": 1650,
+        "sha256": "9f138d4700f9dd327b3ef4ec9710ddaab48cdee934a4ba126cbbedc232c4f795"
+      },
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/BALY-First-Floor.jpg",
+      "page_url": "https://www.purdue.edu/operations/emergency-preparedness/baly/",
+      "provider": "Purdue University OEP / Schmidt Associates (SAI Project 2010-050.BHR, 02.21.2013)",
+      "author_license": "Schmidt Associates / Purdue University official posted building floor plan",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Drawing date 2013-02-21; posted 2026-03",
+      "faces_shown": [
+        "west (Floor 1)",
+        "north (Floor 1)",
+        "east (Floor 1)",
+        "south (Floor 1 + canopy)"
+      ],
+      "features_shown": [
+        "North-up First Floor Plan matching FID 411 22-vertex wall perimeter (~0.035 m/px)",
+        "Exact Floor 1 window positions on West, North, East (4 windows in LR1), and South (4 windows in SR1)",
+        "West Vestibule (144 SF), South Vestibule (102 SF), Storage (381 SF) motorized overhead door, and 2 East egress/service doors",
+        "Dashed outline and 2 square pier columns of BALY's South outdoor loading canopy"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic north-up first-floor plan",
+        "basis": "verified against FID 411 22-vertex GIS polygon"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P4",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+        "bytes": 234797,
+        "width_px": 1400,
+        "height_px": 807,
+        "original_width_px": 1400,
+        "original_height_px": 807,
+        "sha256": "e385b4f6951e50c6787cbf2022e61f94e154c75901c05cdd8f86b0fe7576eecb"
+      },
+      "url": "https://collections.lib.purdue.edu/campus/images/buildings/304-bailey-hall.jpeg",
+      "page_url": "https://collections.lib.purdue.edu/campus/buildings/304",
+      "provider": "Purdue University Libraries \u2014 Campus Facilities & Buildings Historic Database (Building #304)",
+      "author_license": "Purdue University Libraries archival photograph; academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "ca. 2014\u20132018 (post-completion summer)",
+      "faces_shown": [
+        "north"
+      ],
+      "features_shown": [
+        "Near-orthogonal frontal elevation of entire North face",
+        "NE logo block: buff-brick panel in cast-stone border, 3D black/white eighth-note sculpture, RALPH & BETTYE BAILEY HALL dimensional letters",
+        "North recessed 7-column x 6-row clear-anodized silver aluminum curtain wall on low buff-brick curb, buff-brick spandrel above",
+        "NW Lounge wing: 2 wide 3-column windows per floor (F1 3x3 sitting on watertable, F2 3x2), twin cast-stone frieze bands, coping"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -2.4,
+          38.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 180.0,
+        "perspective": "frontal elevation of North face from north lawn looking due South",
+        "basis": "centered on curtain wall col 4 (local x ~ -1.4 to -2.4 m), ~19 m north of y=18.9 m wall"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P5",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P5_purdue_news_2014_ne_oblique.jpg",
+        "bytes": 757520,
+        "width_px": 1920,
+        "height_px": 1278,
+        "original_width_px": 2580,
+        "original_height_px": 1717,
+        "sha256": "c9ab9aba7df9906eb7c4e6cbc24c1e51cdc623fe243f2acf12efd773560bac25"
+      },
+      "url": "https://www.purdue.edu/uns/images/2014/griffel-bailey.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/releases/2014/Q4/purdue-dedicates-pmos-new-home--bailey-hall--with-oct.-11-open-house.html",
+      "provider": "Purdue University News Service",
+      "author_license": "Purdue University photo / John Underwood (2014 dedication release); academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2014-10 (dedication release Oct 10, 2014)",
+      "faces_shown": [
+        "north",
+        "east (recessed NE 2-story brick wall + North face of 1-story East wing)"
+      ],
+      "features_shown": [
+        "Sharp NE corner oblique showing North face + recessed East-facing 2-story wall (v2..v3, windowless red brick with continuous twin frieze bands and buff-brick watertable)",
+        "North wall of 1-story East wing (v3..v4, LR1) confirming matching red brick, twin cast-stone frieze bands, and cast-stone parapet coping at the lower ~8.25 m roofline",
+        "Close oblique depth profile of the 3D eighth-note sculpture and pin-mounted lettering"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          14.0,
+          27.0
+        ],
+        "camera_height_m": 1.55,
+        "heading_deg": 225.0,
+        "perspective": "close NE corner upward oblique looking SW from Northwestern Ave sidewalk",
+        "basis": "estimated from v2 corner angle and visibility of v3..v4 1-story north return"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P6",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P6_lhb_structural_west_nw.jpg",
+        "bytes": 208711,
+        "width_px": 1315,
+        "height_px": 500,
+        "original_width_px": 1315,
+        "original_height_px": 500,
+        "sha256": "a8bf3b13957c47434e637c53168a1fa603b433a07271c1f16f95fa83779598ea"
+      },
+      "url": "https://www.lhb-eng.com/uploads/portfolio/structural-engineers-university-buildings-purdue-university-ralph-bettye-bailey-hall.jpg",
+      "page_url": "https://www.lhb-eng.com/structural-engineers-university-buildings.php",
+      "provider": "Lynch, Harrison & Brumleve, Inc. (LHB Structural Engineers)",
+      "author_license": "LHB portfolio photograph; academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "post-2014 completion",
+      "faces_shown": [
+        "west",
+        "north"
+      ],
+      "features_shown": [
+        "Panoramic sunny NW corner oblique across Grant Street",
+        "Confirms LHB as Structural Engineer alongside Schmidt Associates"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -30.0,
+          28.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 138.0,
+        "perspective": "wide crop of same NW corner vantage as P2",
+        "basis": "identical vehicle/shadow alignment to P2; retained for wider horizontal crop and structural engineering attribution"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P7",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
+        "bytes": 405925,
+        "width_px": 1920,
+        "height_px": 1210,
+        "original_width_px": 3924,
+        "original_height_px": 2472,
+        "sha256": "e13d517d337f3b01d73d33e837a3dfe0e8e6fcedbff095576af3e7c4e536575e"
+      },
+      "url": "https://www.purdue.edu/pmo/images/_banners/pmo-staff-march-2026.jpg",
+      "page_url": "https://www.purdue.edu/pmo/about/staff.php",
+      "provider": "Purdue Musical Organizations (PMO)",
+      "author_license": "Purdue Musical Organizations official website banner; academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "west (entrance bay close-up) or north (logo panel close-up)"
+      ],
+      "features_shown": [
+        "Close-up material proof that the cream/pale accent panels are smooth buff/tan running-bond modular brick (not monolithic stone slabs), framed by variegated red brick and mortar",
+        "Close-up of dark charcoal/matte-black dimensional pin-mounted BAILEY HALL sans-serif capital letters"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -15.0,
+          8.0
+        ],
+        "camera_height_m": 1.6,
+        "heading_deg": 90.0,
+        "perspective": "close-up detail (~3.5 m distance)",
+        "basis": "close portrait in front of BAILEY HALL lettering"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P8",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P8_purdue_news_2014_dedication_detail.jpg",
+        "bytes": 407717,
+        "width_px": 1920,
+        "height_px": 1521,
+        "original_width_px": 2580,
+        "original_height_px": 2044,
+        "sha256": "4ec0f5d98f9c643d393d16d44127f71e935017ee82f600bb9cb4eb465d2a8775"
+      },
+      "url": "https://www.purdue.edu/uns/images/2014/bailey-dedication02.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/releases/2014/Q4/purdue-dedicates-pmos-new-home--bailey-hall--with-oct.-11-open-house.html",
+      "provider": "Purdue University News Service",
+      "author_license": "Purdue University photo / John Underwood; academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2014-10-10",
+      "faces_shown": [
+        "west (brick pier detail)"
+      ],
+      "features_shown": [
+        "Close-up of variegated red-brown modular brick texture, light grey-buff concave mortar joints, and vertical brick coursing"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -16.0,
+          9.0
+        ],
+        "camera_height_m": 1.5,
+        "heading_deg": 75.0,
+        "perspective": "upward close-up at dedication podium",
+        "basis": "taken at Oct 10, 2014 dedication ceremony outside West entrance"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "R1",
+      "kind": "rendering",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/R1_purdue_2013_schmidt_rendering_design_intent.jpg",
+        "bytes": 530644,
+        "width_px": 1600,
+        "height_px": 1200,
+        "original_width_px": 1600,
+        "original_height_px": 1200,
+        "sha256": "dbb05deacead3ede833d36e8cb5652c8476b8b2ab70c46dcafaf359cf280e90a"
+      },
+      "url": "https://www.purdue.edu/uns/images/2013/pmo-baileyhall.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/releases/2013/Q3/pmo-director-sings-praises-of-bailey-hall-under-construction.html",
+      "provider": "Purdue University News Service / Schmidt Associates",
+      "author_license": "Purdue Musical Organizations / Schmidt Associates architectural rendering; academic reference",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2013 (pre-completion design rendering)",
+      "faces_shown": [
+        "north (design intent)",
+        "west (design intent)"
+      ],
+      "features_shown": [
+        "Pre-construction architectural rendering confirming design intent; note built building has 6 curtain-wall rows (vs 5 in rendering) and 2 NW North windows aligned with right bays \u2014 always prefer built photos P1, P2, P4, P5!"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -18.0,
+          34.0
+        ],
+        "camera_height_m": 1.7,
+        "heading_deg": 155.0,
+        "perspective": "architectural rendering from NNW corner",
+        "basis": "synthetic design rendering; flagged design_intent_only=true"
+      },
+      "design_intent_only": true
+    },
+    {
+      "id": "A1",
+      "kind": "orthophoto",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/A1_igio_2023_aerial_6in.jpg",
+        "bytes": 170626,
+        "width_px": 1600,
+        "height_px": 1000,
+        "original_width_px": 1600,
+        "original_height_px": 1000,
+        "sha256": "53f93f44449d87e5d1d6d3a25f476bab63964ad70ebbf67688ebb456fd057616"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-86.91090%2C40.42670%2C-86.90920%2C40.42775&bboxSR=4326&size=1600%2C1000&imageSR=4326&format=jpg&f=image",
+      "page_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Indiana 2023 6-inch Orthophoto",
+      "author_license": "Public domain / IndianaMap state orthophotography",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "Spring 2023",
+      "faces_shown": [
+        "roof",
+        "site context"
+      ],
+      "features_shown": [
+        "Bright white TPO roof membrane on C-shaped 2-story main block with tapered-insulation drainage crickets to 2 roof drains",
+        "Stepped-down 1-story white TPO roof over LR1 (east-middle) receiving shadow from surrounding 2-story C-walls",
+        "Recessed SE rooftop mechanical well containing 2 grey rectangular packaged HVAC RTUs behind continuous outer brick screen parapet",
+        "White rectangular South loading canopy projecting over South driveway loop",
+        "Grant Street (4 lanes/turn lanes) on West, Northwestern Ave on NE, parking lot & Pi Kappa Phi / University Church to South"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": 1500.0,
+        "heading_deg": 0.0,
+        "perspective": "nadir orthophoto (north-up)",
+        "basis": "EPSG:4326 export from IGIO ImageServer"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "A2",
+      "kind": "orthophoto",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/A2_esri_world_imagery_z20_mosaic.jpg",
+        "bytes": 151670,
+        "width_px": 1024,
+        "height_px": 768,
+        "original_width_px": 1024,
+        "original_height_px": 768,
+        "sha256": "7ecd4220e0d82ddc3311af6ff1443da83814c98f2268113c57dacde01146febe"
+      },
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "page_url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics)",
+      "author_license": "Esri World Imagery terms of use; academic verification mosaic via tools/tiles.py",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "ca. 2022\u20132024",
+      "faces_shown": [
+        "roof",
+        "site context"
+      ],
+      "features_shown": [
+        "Independent overhead verification of white TPO roof levels, 2 roof drains, SE mechanical well RTUs, and South loading canopy"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": 1500.0,
+        "heading_deg": 0.0,
+        "perspective": "nadir tile mosaic (zoom 20, north-up)",
+        "basis": "reprojected via repo tools/tiles.py"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D1",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D1_lidar_2018_zones_and_plan_registration.jpg",
+        "bytes": 486201,
+        "width_px": 1500,
+        "height_px": 1100,
+        "original_width_px": 1500,
+        "original_height_px": 1100,
+        "sha256": "b99747ef1e47e6cbed09ca4f0a1c4316cf898ebbf28ed03ad3caa3ed73e93800"
+      },
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/tippecanoe/las/in2018_30001885_12.las",
+      "page_url": "https://lidar.digitalforestry.org/",
+      "provider": "Derived from Indiana 2018 3DEP QL2 LiDAR (iDiF) + Purdue GIS FID 411 + Purdue OEP First Floor Plan",
+      "author_license": "Public domain LiDAR & official plan overlay generated by research lead",
+      "retrieval_date": "2026-12-07 (LAS retrieved 2026-10-30)",
+      "capture_date": "LiDAR acquired 2018-04-20 22:01:52 UTC",
+      "faces_shown": [
+        "roof",
+        "footprint",
+        "south canopy"
+      ],
+      "features_shown": [
+        "Spatial segmentation of 3,458 LiDAR returns proving C-shaped 2-story block (~10.4 m roof / 10.89 m parapet), stepped-down LR1 roof (~7.78 m roof / 8.25 m parapet), sunken SE mechanical roof well (~5.70 m deck / 8.58 m RTUs / 8.25 m outer parapet), and South loading canopy (~5.0 m above south drive)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic plan & elevation scatter",
+        "basis": "EPSG:2968/6360 transformed to project local XY (m)"
+      },
+      "design_intent_only": false
+    }
+  ]
+}
