@@ -1,0 +1,45 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_student_health_center_push_1200c3b.blend",
+  "asset_sha256": "5fc6f6610bf93ba21a5e6dc569897d4db22e67724f4e675adee8168d35bbc15a",
+  "expected_collection": "Asset_massing_student_health_center_push_1200c3b",
+  "collection_found": true,
+  "object_count": 67,
+  "mesh_count": 3,
+  "light_count": 63,
+  "other_types": [
+    "AssetRoot_massing_student_health_center_push_1200c3b:EMPTY"
+  ],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 85998,
+  "total_faces": 63019,
+  "bounds_min": [
+    -229.5036,
+    294.0197,
+    0.0
+  ],
+  "bounds_max": [
+    -172.6153,
+    365.219,
+    17.44
+  ],
+  "size_m": [
+    56.8883,
+    71.1993,
+    17.44
+  ],
+  "packed_images": [
+    "PUSH_Art_CAPS_1_Img",
+    "PUSH_Art_CAPS_2_Img",
+    "PUSH_Art_CAPS_3_Img",
+    "PUSH_Chart_Exam_Img",
+    "PUSH_Sign_Lobby_Img",
+    "PUSH_Sign_Pharmacy_Img",
+    "PUSH_Sign_Rear_Img"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": []
+}
