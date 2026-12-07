@@ -18,11 +18,12 @@ Changed:
 - audit/knoy_hall/second_pass/viewpoint_log.json: added 5 calibrated exterior viewpoints
 - audit/knoy_hall/second_pass/coverage_matrix.md: updated all exterior faces and interior spaces to Round 3 evidence
 - audit/knoy_hall/second_pass/discrepancy_checklist.md: updated items #5, #10, #11, #13, #15, #16 with Round 3 measurements for r02
-- research/second_pass/buildings/knoy_hall/README.md: appended Round 3 schedule, universal 0.914 m / 66-course brick rules, ENT porch details and snow-calibrated colours
+- research/second_pass/buildings/knoy_hall/README.md: appended Round 3 + 3b schedule, LiDAR D-riser & West-step verification, PH_S equipment, ENT porch details and snow-calibrated colours
 - research/second_pass/buildings/knoy_hall/interior_layout.md: updated below-grade B038/B028/G001/G007 proof, ENT lobby/vestibule, elevators 2E01/2E02 and L1-L4 labs
-- research/second_pass/buildings/knoy_hall/research_report.md: updated status and gap resolutions after closing Gaps 1-8 and answering Requests 1-8
+- research/second_pass/buildings/knoy_hall/research_report.md: updated status and gap resolutions after closing Gaps 1-9 and answering Requests 1-9
 
 Verified:
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\verify_lidar_risers_and_ent_z.py` -> verified LiDAR D-face risers (`S1 x=+4.55`, `T32 x=-1.95`, `T43 x=-8.35`), Penthouse bounds (`x -16.80..-1.52, y -3.87..+4.56`), and West 4-storey wall step (`y=4.65-5.0 m`)
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\measure_p24_openings.py` -> similarity fit `scale = 0.200980 m/pt (4.9756 pt/m)`, corner residuals `0.180-0.224 m`, `0.914 m` (`3'-0"`) mullion pitch across all faces
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\measure_ent_and_snow_wb.py` -> snow-calibrated sRGB/linear/HSV material swatches (`wb_boxes_flickr3609.jpg` visually checked) and 2x zooms (`zoom_soldier_band_6908.jpg`, `zoom_letters_and_cha_3609.jpg`, `zoom_ent_sed_corner_3608.jpg`, `zoom_sed_1125.jpg`)
 - Direct native-pixel pane counts on `3840x2160` ECN `cam67` frames (`native_cam67_west_half.jpg`, `native_cam67_south_half.jpg`, `native_cam67_2021_03_repair.jpg`) cross-checked 1-to-1 with `gateway2018_p24` vector ticks
