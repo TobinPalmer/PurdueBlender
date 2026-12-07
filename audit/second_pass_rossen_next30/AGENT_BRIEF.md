@@ -259,9 +259,9 @@ Write clear messages that start with your building id.
 
 **Never run:** `add`, `commit`, `fetch`, `pull`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `restore`, `stash`, `clean`, `rm`, `mv`, `lfs`, `push`, `sparse-checkout`, `config`, `gc`, `worktree`, `branch`, `tag`.
 
-**Pushing:** agents never push. Nothing goes to master.
-- **Periodic WIP snapshots (user request, 2026-12-07 14:46Z):** about every 30 minutes the coordinator runs `tools/snapshot_branches.py`. It pushes your building's **committed** write-set paths to the building's own branch `rossen/second-pass-<id>`, as a fast-forward "WIP snapshot" commit. Uncommitted files are not included, so commit valid WIP through git_sync often: at least after every build, render set or review, and never less than once an hour while you are working.
-- **Final:** when your building is finished, the coordinator pushes the accepted state as the last commit on that same branch (`make_branch.py`, subject "(FINAL)").
+**Pushing:** agents never push. The coordinator pushes.
+- **No per-building branches (user request, 2026-12-07 22:10Z).** The old `rossen/second-pass-<id>` branches were merged into master. From now on, the coordinator pushes this working branch to `origin/master` (fast-forward only, `tools/push_master.py`) about every 30 minutes and after every finished building. Only **committed** work is pushed, so commit valid WIP through git_sync often: at least after every build, render set or review, and never less than once an hour while you are working.
+- **Final:** when your building is finished, the coordinator verifies it and pushes it to master.
 
 **Write set:** you may modify **only** the paths printed by `--show-paths`:
 
@@ -567,7 +567,7 @@ When section 1.2 (accepted) or 1.3 (best achievable) is complete:
    - manifest updates (object count, bounds, accuracy_status)
    - an interior summary: what is evidence-based and what is estimated, or in exterior-only mode the section 1.6 interior status line
    - anything needing human review
-   - the branch name `rossen/second-pass-<id>`
+   - where it lives: master (pushed by the coordinator; no per-building branch)
 4. **Finished gallery (accepted buildings only; `AGENT.md`, Tobin).** Create `finished_buildings/<id>/` at the repository root with a curated set **copied byte-for-byte from the final SHA's official review renders** (never re-render, edit or retouch for the gallery):
    - `01_ext_<view>_hero.png`: the best hero oblique
    - `02_ext_<facade>_entrance_closeup.png`: the principal facade or main entrance
@@ -580,4 +580,4 @@ When section 1.2 (accepted) or 1.3 (best achievable) is complete:
 5. Set `status.json`: `phase: done`, `final_status` (`accepted` or `best_achievable`), `final_revision`, `final_asset_sha256`, `accepted`, `confirmed`.
 6. Commit through git_sync (include `finished_buildings/<id>` in `--paths` when step 4 applies).
 7. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`. In exterior-only mode, use the section 1.6 format instead.
-8. End your turn. The coordinator verifies your files and pushes your building to branch `rossen/second-pass-<id>`. If it messages you about a problem, fix it and report again.
+8. End your turn. The coordinator verifies your files and pushes your building to master. If it messages you about a problem, fix it and report again.
