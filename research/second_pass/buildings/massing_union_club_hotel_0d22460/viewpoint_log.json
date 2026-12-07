@@ -1,0 +1,18 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "frame": "research-local metres (campus = 235.802 + x, -284.826 + y); heading in degrees clockwise from north",
+  "viewpoints": [
+    {"ref": "CDG-EXT-01", "position": [71.91, -0.89], "height_m": 4.30, "heading_deg": 291.68, "pitch_deg": 4.21, "roll_deg": -0.77, "hfov_deg": 47.7, "faces": "east face y -4..45 incl. Block A, C link, D bay, E_part, porte-cochere, S_body E, F bay, MidBlock S, Tower S", "confidence": "high (7-DOF solve anchored on Porte, Block A, and Tower SW, RMS 5.3 px)"},
+    {"ref": "MARR-EXT-02", "position": [65.3, 2.14], "height_m": 4.05, "heading_deg": 291.1, "hfov_deg": 55.5, "faces": "east face y -2..39 (dusk counterpart to CDG)", "confidence": "high"},
+    {"ref": "MARR-EXT-01", "position": [52.69, -2.01], "height_m": 2.38, "heading_deg": 330.39, "hfov_deg": 57.9, "faces": "porte-cochere S + E, Tower S + E + Oriel, StairTower E crown at y 76.7-82.6, Middle E (4 pairs + 2 dormers + NE bay), 1955 North Block N_cross S courtyard face + NCrossBay (x 27.9-32.3) + N_proj coped end", "confidence": "high (RMS 10 px)"},
+    {"ref": "PFL-PATIO-360", "position": [3.8, 15.8], "height_m": 1.60, "heading_deg": null, "hfov_deg": 360.0, "faces": "360-deg cubemap on west patio: S_body W 2-storey 8Eleven glazed screen (r/u), S_body W north pairs + F1 blind brick pair + WBay + StairTower S/W + 1955 North Block W (f), S_body W south single + SouthEnd W + 3-storey limestone CantedBay (b), PMU courtyard context (l)", "confidence": "high (official Purdue 2020 360 tour)"},
+    {"ref": "SHIEL-EXT", "position": [40.79, -5.33], "height_m": 2.13, "heading_deg": 335.62, "hfov_deg": 72.2, "faces": "porte-cochere S face, lettering, lanterns, vestibule S doors, E_part S gable", "confidence": "high (RMS 16.5 px)"},
+    {"ref": "SHIEL-EXT-2", "position": [38.35, -9.82], "height_m": 1.14, "heading_deg": 344.69, "hfov_deg": 77.7, "faces": "porte-cochere S face close, E_part S gable, PMU Block A Tudor bay", "confidence": "high (RMS 5.6 px)"},
+    {"ref": "FLICKR-52518027190", "position": [56.0, 0.0], "height_m": 1.7, "heading_deg": 335.0, "hfov_deg": 55.0, "faces": "post-2020 daylight Grant St view: porte-cochere, Tower, StairTower parallax, Middle E, 1955 North Block red-orange brick, NCrossBay gable, N_proj", "confidence": "medium-high (2022-11-04)"},
+    {"ref": "FLICKR-3667506224", "position": [68.0, 8.0], "height_m": 16.0, "heading_deg": 320.0, "hfov_deg": 60.0, "faces": "pre-2020 elevated Grant St Garage view: porte N slope, E_part glowing 6-pane skylight, S_body E + F_bay, Tower, Middle E, N courtyard", "confidence": "medium-high (2009-06-19)"},
+    {"ref": "FLICKR-4176911402", "position": [54.0, -2.0], "height_m": 1.7, "heading_deg": 310.0, "hfov_deg": 55.0, "faces": "pre-2020 leaf-off March view: E_part E & N windows, S_body E F1-F3 courtyard notch", "confidence": "medium (2009-03-18)"},
+    {"ref": "FLICKR-143788689", "position": [62.0, -4.0], "height_m": 5.0, "heading_deg": 300.0, "hfov_deg": 45.0, "faces": "pre-2020 winter leaf-off view: porte-cochere, vestibule & E_part E windows, S_body E", "confidence": "medium (2006-02-07)"},
+    {"ref": "COMMONS-DD33", "position": [58.0, 15.06], "height_m": 2.94, "heading_deg": 267.53, "hfov_deg": 49.1, "faces": "pre-2020 porte-cochere E gable, E_part 6-pane skylight, S_body E", "confidence": "high (RMS 7.3 px)"},
+    {"ref": "ESRI-Z20", "position": null, "height_m": null, "heading_deg": null, "hfov_deg": null, "faces": "post-2020 leaf-off roof plan + sunlit W and S facades (1955 North Block W 5-storey face, N_cross S 5-storey face, 2 N cross gables, Middle W face, all 8 dormers)", "confidence": "high"}
+  ]
+}
