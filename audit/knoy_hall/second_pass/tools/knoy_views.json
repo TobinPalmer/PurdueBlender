@@ -21,6 +21,8 @@
   "close_north": {"group": "close", "loc": [-20.0, 56.0, 4.0], "target": [-2.3, 38.8, 8.0], "lens": 28},
   "close_south": {"group": "close", "loc": [0.0, -72.0, 4.0], "target": [0.0, -46.5, 7.0], "lens": 28},
   "close_se_corner": {"group": "close", "loc": [35.0, -60.0, 4.0], "target": [16.9, -46.0, 7.0], "lens": 28},
+  "close_ph_south": {"group": "close", "loc": [-2.0, -24.0, 26.0], "target": [-9.0, -4.0, 20.0], "lens": 35, "note": "r02: PH_S door, louver and caged ladder, R4_south exhaust hood"},
+  "close_r3_strip": {"group": "close", "loc": [-30.0, -50.0, 22.0], "target": [-11.0, -32.0, 14.5], "lens": 35, "note": "r02: R3 strip with the RS4S_e door, exhaust duct and white curbs"},
 
   "glaze_ent_porch": {"group": "glaze", "loc": [12.98, -11.67, 2.0], "target": [7.4, -10.6, 1.7], "lens": 24},
   "glaze_sb_e_L2": {"group": "glaze", "loc": [24.0, -37.0, 6.6], "target": [13.0, -33.0, 6.6], "lens": 35},
