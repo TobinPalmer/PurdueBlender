@@ -46,10 +46,12 @@ def flight(st, b, lane, v0, dirn, z0, n, rise, tread, rail_side=None):
     for k in range(n - 1):
         va, vb = sorted((v0 + dirn * k * tread, v0 + dirn * (k + 1) * tread))
         zt = z0 + (k + 1) * rise
-        box(st, u0, u1, va, vb, zt - rise - 0.06, zt, {"Z": "terrazzo", "*": "step"}, "z")
+        box(st, u0, u1, va, vb, z0 if k == 0 else zt - rise - 0.06, zt, {"Z": "terrazzo", "*": "step"}, "z")
     v1 = v0 + dirn * (n - 1) * tread
     um = (u0 + u1) / 2
-    beam(st, (um, v0, z0), (um, v1, z0 + (n - 1) * rise), u1 - u0, 0.22, "plaster", lift=-0.28)
+    slope = rise / tread
+    t = max(0.0, (0.29 - z0) / slope)  # start the soffit where it clears grade (G flight)
+    beam(st, (um, v0 + dirn * t, z0 + t * slope), (um, v1, z0 + (n - 1) * rise), u1 - u0, 0.22, "plaster", lift=-0.28)
     if rail_side is not None:
         ur = u1 - 0.05 if rail_side > 0 else u0 + 0.05
         beam(b, (ur, v0, z0 + rise), (ur, v1, z0 + n * rise), 0.06, 0.05, "wood_dark", lift=0.9)
