@@ -13,12 +13,12 @@ Legend:
 | Face / Architectural Feature | `P1` (2026 OEP W+SW) | `P2` / `P6` (NW Oblique) | `P4` (Lib 304 N Frontal) | `P5` (2014 NE Oblique) | `P7` / `P8` (Close-ups) | `P3` (1st Fl Plan) | `A1` / `A2` (Aerials) | `L4` / `G2` (LiDAR+GIS) | Overall Evidence Status |
 |---|---|---|---|---|---|---|---|---|---|
 | **Footprint & Site Orientation (22 vertices)** | OBS-O | OBS-O | OBS-F | OBS-O | — | PLAN | AER | **MEAS** | **Verified** (`842.12 m²`, North-Up registered) |
-| **West — North Lounge Wing (`e18`, 3×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | — | **PLAN** (F1) | AER | MEAS (rim) | **Verified** (F1 `3×3/1×3/3×3` on watertable; F2 `3×2/1×2/3×2`) |
+| **West — North Lounge Wing (`e18`, 3×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | — | **PLAN** (F1) | AER | MEAS (rim) | **Verified (`D2` homography)** (F1 `Z=+1.28..+3.90` & F2 `Z=+5.90..+7.96`, `3×3/1×3/3×3`) |
 | **West — Recessed Entrance Bay (`e15–17`), Canopy, Doors** | **OBS-F/O** | **OBS-O** | — | — | **OBS-F** (`P7`) | **PLAN** | AER | **MEAS** (`+10.19 m`) | **Verified** (`1.10 m` recess, curved canopy, 4-bay storefront, sculpture, letters) |
-| **West — South Rehearsal Wing (`e14`, 6×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | **OBS-O** (`P8`) | **PLAN** (F1) | AER | **MEAS** (`+10.64 m`) | **Verified** (3 pairs/floor, `1×2` mullions, F1 `+0.75 m` above watertable) |
+| **West — South Rehearsal Wing (`e14`, 6×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | **OBS-O** (`P8`) | **PLAN** (F1) | AER | **MEAS** (`+10.64 m`) | **Verified (`D2` homography)** (3 pairs/fl, `1.18×1.44 m`, `1×2` mullions, F1 `Z=+2.31..+3.75`, F2 `Z=+6.36..+7.80`) |
 | **West — Steps, Planter Curb & ADA Ramp** | **OBS-F/O** | **OBS-O** | — | — | — | **PLAN** | AER | MEAS (grade) | **Verified** (5 risers / 4 treads to `Z=+0.62 m`, ramp south to north) |
-| **North — NW Lounge Wing (`e19`, 2×2 bays)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** (F1) | AER | MEAS | **Verified** (2 wide `1.96 m` bays/floor, `3×3` F1 on watertable, `3×2` F2) |
-| **North — Recessed Curtain Wall (`e21`, 7×6 grid)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** | AER | **MEAS** (`+10.19 m`) | **Verified** (`6.68×7.52 m`, `7 cols × 6 rows` silver aluminum on `0.57 m` curb) |
+| **North — NW Lounge Wing (`e19`, 2×2 bays)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** (F1) | AER | MEAS | **Verified (`D2` homography)** (`[-11.31,-9.35]` & `[-7.52,-5.56]`, `3×3` on both F1 & F2) |
+| **North — Recessed Curtain Wall (`e21`, 9×7 grid)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** | AER | **MEAS** (`+10.19 m`) | **Verified (`D2` homography)** (`6.68×7.39 m`, `9 cols (N/W) × 7 rows` silver aluminum, `Z=+0.62..+8.01 m`) |
 | **North — NE Buff-Brick Logo Block (`e1`) & Sculpture** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** | AER | MEAS | **Verified** (`4.38×7.09 m` cast-stone framed buff-brick panel, 3D note + 2-line text) |
 | **East — Recessed NE 2-Story Wall (`e2`)** | — | — | — | **OBS-O** (N half) | — | **PLAN** (F1) | AER | MEAS (`+10.64 m`) | **Substantially Verified** (F1 0 openings; F2 N half 0 openings; S half F2 tree-obscured) |
 | **East — North Return of 1-Story Wing (`e3`)** | — | — | — | **OBS-O** | — | **PLAN** | AER | **MEAS** (`+8.00 m`) | **Verified** (0 openings, red brick + twin frieze bands + coping at `Z=+8.00 m`) |

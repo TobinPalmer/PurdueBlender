@@ -506,6 +506,45 @@
         "basis": "EPSG:2968/6360 transformed to project local XY (m)"
       },
       "design_intent_only": false
+    },
+    {
+      "id": "D2",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
+        "bytes": 766313,
+        "width_px": 1600,
+        "height_px": 1408,
+        "original_width_px": 1600,
+        "original_height_px": 1408,
+        "sha256": "60f2750f80f96a9079bc5842742f19678357943d042fec1afbcc43b206c14ae0"
+      },
+      "url": "Derived via 4-corner planar projective homography from P4 (Purdue Libraries #304) and P1 (Purdue OEP 2026-04-02), anchored to FID 411 and 2018 3DEP LiDAR",
+      "page_url": null,
+      "provider": "Derived photogrammetric rectification by research lead",
+      "author_license": "Derived academic measurement overlay",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Computed 2026-12-07",
+      "faces_shown": [
+        "north (orthographic rectified)",
+        "west (orthographic rectified)"
+      ],
+      "features_shown": [
+        "Exact 9x7 North curtain wall grid (5 narrow 0.50m + 4 wide 1.05m cols; 7 rows Z=+0.62..+8.01m)",
+        "Exact North NW wing 2x2 windows (3x3 F1 Z=+1.28..+3.90m, 3x3 F2 Z=+5.90..+7.96m)",
+        "Exact West Lounge wing 3x2 windows and West South wing 6x2 punched windows (1.18x1.44m, F1 Z=+2.31..+3.75m, F2 Z=+6.36..+7.80m)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": null,
+        "perspective": "perspective-rectified orthographic elevations with 0.5m local coordinate grids",
+        "basis": "exact 4-point planar homography per wall segment"
+      },
+      "design_intent_only": false
     }
   ]
 }
