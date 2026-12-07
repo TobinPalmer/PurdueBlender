@@ -1,0 +1,26 @@
+# Coverage Matrix — Purdue Graduate Student Center (`massing_purdue_graduate_student_center_af9c5c7`)
+
+Mode: `exterior_only` (`AGENT_BRIEF.md` §1.6). Source IDs correspond to `audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json`.
+
+## 1. Exterior Faces & Architectural Features × Sources
+
+| Face / Architectural Feature | Primary Visual / Measured Sources | Secondary / Context Cross-Checks | Coverage Level | Notes & Remaining Limits |
+|---|---|---|---|---|
+| **Footprint & 9-Vertex Enclosed Ring (`FID 526`)** | `GIS-01`, `REF-06`, `REF-07`, `REF-09` | `GIS-02`, `REF-08`, `REF-10` | **High (Measured)** | `FID 526` matches enclosed conditioned wall (`v5-v4` recessed storefront + `v3-v2` window wall); uniform `+1.50 m E, -1.35 m S` GIS datum shift relative to WGS84 LiDAR/ortho quantified. |
+| **Collinear Outer Brick Arcade (`Piers 1–3` & Fascia)** | `REF-01`, `REF-02`, `REF-06`, `REF-09`, `REF-11` | `REF-03`, `REF-07`, `PRIOR-SV` | **High (Measured)** | Strictly collinear (no `v4-v3` fascia jog); `0.813 m × 0.813 m` (`4×4` brick) square piers; `54` courses (`36` pier + `18` fascia) + `0.14 m` metal coping = `4.32 m` top height (`REF-09`). |
+| **SW Frontage — `Bay 1` Storefront, Doors & Signage** | `REF-01`, `REF-02`, `REF-11` | `REF-03`, `PRIOR-SV` | **High (Measured / Sourced)** | Open left third (`~1.19 m` walk-through to NW portal) + `~3.85 m` dark-bronze storefront (`2×4` window grid + paired `2.13 m` doors w/ single transom + `1×4` sidelight) recessed `~2.00 m` under white soffit; `PURDUE GRADUATE STUDENT CENTER` (`0.31 m` tall) centered above. |
+| **SW Frontage — `Bay 2` Recessed Brick Wall & 2 Windows** | `REF-01`, `REF-11` | `REF-02`, `REF-03`, `PRIOR-SV` | **High (Measured)** | Common-bond (`7:1`) mottled red/ironspot brick recessed `~0.55 m`; **2** narrow dark-bronze windows (`0.61 m × 1.24 m`, sill `0.85 m`, head `2.09 m`), each with **3 stacked soldier courses above** and **2 stacked soldier courses below**. |
+| **NW Return (`v5-v6`, facing Garage Vehicle Entry)** | `REF-01`, `REF-02`, `REF-06`, `REF-09` | `PRIOR-SV` | **Medium-High** | `~6.99 m` return fascia + coping (`z = 2.75 .. 4.32 m`) back to concrete garage column; open `~2.0 m` walk-through portal at SW corner (`Pier 1`), `~1.55 m` return storefront glazing (`REF-02`), inner brick wall to `v6` (`estimated transition`). |
+| **SE Freestanding Plaza Arcade (`Piers 4–6`, `Bays 3–5`)** | `REF-02`, `REF-03`, `REF-04`, `REF-06`, `REF-07`, `REF-09` | `PRIOR-SV` | **High (Measured; Outside `FID 526`)** | Continues `20.5–21.4 m` SE of `v2` (`Pier 3` to `Pier 6` at `(7.3, -29.2)`), `z = 4.32 m` top, open plaza behind. Outside `FID 526` and `FID 550`; excluded from asset to preserve `no_footprint_regression`. |
+| **South Elevation (`v2-v1`, `21.14 m` under Garage Return)** | `REF-04`, `REF-06`, `REF-09` | `GIS-01`, `GIS-02`, `REF-10` | **Low-Medium (Aerial Oblique Only)** | `REF-04` (2007 oblique aerial) shows dark red-brown brick infill under 2 concrete garage bays west of stair tower (`v1`), partly tree-occluded; no ground-level close-up exists (`openings unverified; model clean brick`). |
+| **Projecting 1-Story Flat Roof & Parapet Kerb** | `REF-04`, `REF-06`, `REF-08`, `REF-09` | `REF-07` | **High (Measured)** | Nadir LiDAR (`REF-09`, `n = 144`) measures flat roof sloping SW from `z = +4.18 m` (at garage wall) to `z = +3.92 m` (behind `z = +4.32 m` parapet coping -> `0.31–0.40 m` interior parapet wall); tan membrane (`REF-06`). |
+| **Interior-of-Garage Partitions (`v1-v0-v8-v7-v6`)** | `GIS-01`, `GIS-02`, `REF-10` | `ENG-01` | **Plan Only (Unobservable Exterior)** | Enclosed inside `PGNW` ground parking deck; no public photos inside garage show PGSC partition walls (`finish cleanly in matching brick + coping for standalone review renders`). |
+| **Materials, Bond Pattern & Soldier Trim** | `REF-01`, `REF-02`, `REF-11` | `REF-03`, `REF-06` | **High** | Direct-sun (`REF-01`, `REF-02`) vs. diffuse (`PRIOR-SV`) cross-check confirms `7:1` common bond mottled terracotta/maroon/ironspot brick, cream mortar, top+bottom fascia soldier bands, central header stripe, dark bronze frames, matte bronze-gray metal coping. |
+
+## 2. Interior Spaces (Out of Scope — Presence / Evidence Log Only per `AGENT_BRIEF.md` §1.6)
+
+| Interior Space | Public Evidence Retained in Cache / HTML | Exterior Glazing Relevance |
+|---|---|---|
+| **Lobby / Information Desk** | `P1` text, `REF-01`, `REF-02` | Directly behind `Bay 1` dark-bronze storefront & paired glass entry doors (`ensure floor, ceiling at z≈2.8m, and clean interior wall/desk show naturally without black voids or clipping`). |
+| **The Lounge, Room 105 A&B, Kitchen, Rooms 108 & 112** | `P1` HTML + OGSPS WP photos (`the-lounge-1/2.jpg`, `room-105-a-and-b-1/2.jpg`, etc.) | Lounge & 105 A&B photos show windowless interior partitions; `Bay 2` narrow windows (`Windows 1–2`) require clean interior backing/partition depth so no slabs or furniture clip across `z = 0.85 .. 2.09 m`. |
+| **Basement Study Area** | `P1` text + `basement-study-area-1/2.jpg`, `GIS-01` (`NUM_LEVELS=2`) | Fully below grade (`no exterior windows/areaways`); **do not model below `z = 0.00 m`** (`sp_render.py` ground constraint). |
