@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:43:45+00:00",
+  "generated_at": "2026-12-07T19:40:33+00:00",
   "rows": [
     {
       "rank": 2,
@@ -42,7 +42,7 @@
       "building_id": "hovde_hall",
       "name": "Hovde Hall",
       "mode": "exterior_and_interior",
-      "phase": "building",
+      "phase": "in_review",
       "final_status": null,
       "level": "complete",
       "source": "inspected (provisional)",
@@ -90,7 +90,7 @@
       "final_status": null,
       "level": "complete",
       "source": "inspected (provisional)",
-      "summary": "r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; revi",
+      "summary": "r02 built (153 room records): research-answer batch (2042dca8), L1 cores and small offices, NANO-BIO / LASER ADDITIVE labs, double-height notch alcoves with teal wall + banquette, L2 voids, L4 west teaching labs with butcher-block benches, door-aware furniture (dry run: 444 instances, 0 wall/door/ov",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "73 of 102 objects have interior names (interior 73, office 4, partition 2)",
@@ -98,7 +98,8 @@
       "evidence": [
         "BSA project-story plans A-F",
         "Ennead and BSA interior photos",
-        "BEP page"
+        "BEP page",
+        "research answers 2042dca8"
       ],
       "checked_revision": null
     },
@@ -155,16 +156,20 @@
       "building_id": "stewart_center",
       "name": "Stewart Center",
       "mode": "exterior_and_interior",
-      "phase": "building",
+      "phase": "in_review",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "20 of 2764 objects have interior names (ceiling 8, interior 8, desk 4, carpet 1); 617 ambiguous (seat 504, chair 96, stair 8)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre, upper-floor meeting rooms, Trustees Room. B",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "20 of 2764 objects have interior names (ceiling 8, interior 8, desk 4, carpet 1); 617 ambiguous (seat 504, chair 96, stair 8)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "research/second_pass/buildings/stewart_center/interior_layout.md",
+        "audit/stewart_center/second_pass/r01/build_report.json"
+      ],
+      "checked_revision": "r01"
     },
     {
       "rank": 18,
@@ -393,7 +398,7 @@
       "building_id": "massing_yue_kong_pao_hall_a3cb766",
       "name": "Yue-Kong Pao Hall",
       "mode": "exterior_only",
-      "phase": "research",
+      "phase": "building",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",

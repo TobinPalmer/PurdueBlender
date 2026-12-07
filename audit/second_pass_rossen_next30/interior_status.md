@@ -1,6 +1,6 @@
 # Interior status: Rossen second-pass batch
 
-Generated 2026-12-07T18:43:45+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
+Generated 2026-12-07T19:40:33+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
 
 **Rule (user, 2026-12-07 01:15 EST):** every agent launched after wave 1 works only on the exterior ([AGENT_BRIEF.md](AGENT_BRIEF.md) section 1.6) and records which interior the building has. The ten wave-1 buildings started with interior scope (section 1.5) and are scored on it. Exterior-only buildings keep whatever interior objects they already had; nobody reviews or improves them.
 
@@ -11,9 +11,9 @@ Generated 2026-12-07T18:43:45+00:00 by [tools/interior_report.py](tools/interior
 ## Summary
 
 - Buildings listed: 115 (including 4 blocked).
-- Sources: inspected 17, reviewed 1, estimate only 93.
-- Levels: none 17, placeholder 19, partial 36, complete 6, scored 1, unknown 36.
-- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 6. **Every other building below does not have a finished interior.**
+- Sources: inspected 18, reviewed 1, estimate only 92.
+- Levels: none 17, placeholder 19, partial 35, complete 7, scored 1, unknown 36.
+- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 7. **Every other building below does not have a finished interior.**
 
 ## All buildings
 
@@ -23,10 +23,10 @@ Generated 2026-12-07T18:43:45+00:00 by [tools/interior_report.py](tools/interior
 | 4 | R. B. Wetherill Laboratory of Chemistry | exterior + interior | **complete** | inspected (provisional) | All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan; in builder_src, not built yet) + elevator, split-level entrance lobby (being r |
 | 6 | Hovde Hall | exterior + interior | **complete** | inspected (provisional) | Every above-grade floor (G, F01, F02, F03) has double-loaded corridors, offices with furniture and ceiling lights, and the secondary stairs. The signature spaces are the F01 coffered lobby, the imperial main stair in the rear projection, the F02 President's office suite and the F02 Trustees' Room. O |
 | 8 | Potter Engineering | exterior + interior | **complete** | inspected (provisional) | r01 rebuilt the interior from the registered 2016 plans. r02 (builder ready, not built yet) follows brief 1.5: the fully below-grade basement and mezzanine M060 are documented in interior_layout.md ('Below grade (not modelled: sp_render ground constraint)') and removed from the model; F1-F3 and pent |
-| 10 | Lambertus Hall | exterior + interior | **complete** | inspected (provisional) | r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; revi |
+| 10 | Lambertus Hall | exterior + interior | **complete** | inspected (provisional) | r02 built (153 room records): research-answer batch (2042dca8), L1 cores and small offices, NANO-BIO / LASER ADDITIVE labs, double-height notch alcoves with teal wall + banquette, L2 voids, L4 west teaching labs with butcher-block benches, door-aware furniture (dry run: 444 instances, 0 wall/door/ov |
 | 12 | Materials Science and Electrical Engineering | exterior + interior | **complete** | inspected (provisional) | Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos). |
 | 14 | Forney Hall of Chemical Engineering | exterior + interior | scored | reviewed | interior best 8.75/10 (last 8.75 on r01, 1 reviews) |
-| 16 | Stewart Center | exterior + interior | partial | estimate | 20 of 2764 objects have interior names (ceiling 8, interior 8, desk 4, carpet 1); 617 ambiguous (seat 504, chair 96, stair 8) |
+| 16 | Stewart Center | exterior + interior | **complete** | inspected (provisional) | All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre, upper-floor meeting rooms, Trustees Room. B |
 | 18 | Neil Armstrong Hall | exterior + interior | **complete** | inspected (provisional) | r09 interior module (build_neil_armstrong_hall_interior.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby, ARMS 1010, high bay, corridors/rooms (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet review |
 | 20 | Knoy Hall | exterior + interior | partial | estimate | 48 of 158 objects have interior names (partition 45, interior 3, partitions 3); 13 ambiguous (slab 7, stair 6) |
 | 22 | American Railway Building | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (r00 baseline): two floor slabs, a 13-tread interior stair with landing and rails, open-plan worktables with chairs and monitors on both floors, low partitions, a cafe counter, lounge ottomans, a teaming table, a glass partition, a focus booth and pendant light |
