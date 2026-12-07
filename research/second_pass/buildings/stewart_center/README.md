@@ -116,8 +116,11 @@ All main-block floors are 3.8–4.1 m apart (section ea_1946 shows roughly equal
 ### 4.3 West face (pced_stew_clean drone photo; ea_2770_aerial_2005; pmu_plan_third; ea_1323–1338)
 
 1. **Loeb block west face**, X −74.15, Y 6.8..37.24. Brick to 13.0.
-   - Limestone string course at ~8.0; **six small square windows (~0.9 m) at 10.6–11.5**, centred at ~3.0 m centres; cornice band 12.6–13.0, tile hip band above.
-   - At grade: wide glazed lobby entrance in a limestone frame (~7 lights, ~10 m wide, 1.1–4.0, centred at Y ≈ 22) with canopy line (`ea_1336`, `ea_1323`, `pced_stew_clean`).
+   - Limestone string course at ~8.0; **six small square windows (~0.9 m) at 10.6–11.5**, centred at ~3.0 m centres (lighting the +9.0 3F projection/mech strip); cornice band 12.6–13.0, tile hip band above.
+   - At grade (`z 1.1–4.0`): a shared **~15.0 m wide Bedford limestone surround (`Y ≈ 14.8..29.8`)** divided into **5 structural bays** (`ea_1336`, `ea_1323`, `pced_stew_clean`, `pmu_plan_first`):
+     - **South end bay (`1H06`, `Y ≈ 15.0..17.0`):** out-swinging **glazed metal double doors (`1.1–3.1`) with transom (`3.1–4.0`)**, approached by a 6-riser exterior limestone stair with metal handrails.
+     - **Three central bays (`Y ≈ 17.2..27.4`):** 2-light glazed windows over opaque lower sill/spandrel panels behind a low exterior planter/cheek wall.
+     - **North end bay (`1H07`, `Y ≈ 27.6..29.6`):** matching out-swinging **glazed metal double doors (`1.1–3.1`) with transom (`3.1–4.0`)** and 6-riser exterior limestone stair.
 2. **Main entrance projection (West Foyer)**, Y −12.42..6.79. End piers at X −73.1; central recess at X −72.1 (Y −7.74..2.7). Flat roof at 9.5 with deep limestone coping.
    - **Three very tall limestone-framed bays** (3.0 m outer width, 0.7 m gaps, centres Y −6.1, −2.5, 1.1; frames 0.4 m wide × 0.3 m deep, z 1.1–7.7), each holding a `4×3` upper glazing grid (4.4–7.3), decorative metal grille band (3.7–4.4) and double doors with sidelights (1.1–3.7).
    - Six-riser limestone stair across the recess to +1.1 with metal handrails and cheek walls carrying lamp pylons (`ea_1331`); small windows in end piers (**3 in south pier, 2 in north pier**).
