@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_hillel_36d2ba1.blend",
+  "asset_sha256": "4c3627367a38d6b267cbc5b1f468a562e0bd1f4d64fbcb69cbcd260e71af84a1",
+  "collection": "Asset_massing_hillel_36d2ba1",
+  "object_count": 4,
+  "mesh_objects": 4,
+  "bounds_min": [
+    -338.00897216796875,
+    -342.0506591796875,
+    0.0
+  ],
+  "bounds_max": [
+    -305.1978759765625,
+    -315.3177795410156,
+    3.7576000690460205
+  ],
+  "size_m": [
+    32.81109619140625,
+    26.732879638671875,
+    3.7576000690460205
+  ],
+  "blender": "5.3.0"
+}
