@@ -1,6 +1,6 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-07T11:30:00Z",
+  "updated_at": "2026-12-07T18:32:00Z",
   "frame_note": "Local asset frame: metres, +X east, +Y north, origin = manifest placement origin (campus 88.25, -317.24). The Purdue GIS FID 197 ring is already in this frame (it is the berm-toe outline with four mid-side notches) and is rotated about 0.35-0.4 deg counter-clockwise relative to the axes.",
   "references": [
     {
@@ -12,34 +12,343 @@
       "author": "not stated",
       "license": "Copyright Purdue University; used here as review reference only",
       "retrieved": "first-pass audit (file retained in audit/batch2_hicks); re-inspected 2026-12-07",
-      "capture_date": "unknown (published 2023; full summer foliage)",
-      "size_px": [616, 409],
+      "capture_date": "2015-06-03 per EXIF DateTimeOriginal of the 1920x1278 original (WILCOX15_NE); republished at 616x409 by Purdue Physics in Winter 2023",
+      "size_px": [
+        616,
+        409
+      ],
       "shows": [
-        "NE corner berm: both sloped planes faced with light salmon brick pavers in running bond with the courses along the fall line (r01 correction of the earlier 'diagonal herringbone' reading, see discrepancy D13), hip bands of pavers laid across the hip, a paver toe band with a ~0.1 m curb, and a small light stone cap (~0.2 m per edge, ridged top ~0.1 m) at the hip toe",
-        "EAST face (left in the image): NE berm meeting the box over ~1.5 m, the east recess with dark glazing and bronze mullions; at the recess head a thin dark fascia band (~0.1 m) above a light soffit band (5x zoom, ~3 px predicted vs 2-3 px observed for a 1.6 m deep soffit at 2.40 m); a brick end pier at the south end of the recess, the north cheek wall of the SE berm and a small dark recessed opening above it",
-        "NORTH face (right in the image): NE berm (~4.6 m along the face), the 17.2 m north recess with dark glazing divided by brick piers, the NW berm and its east cheek wall",
-        "box: dark red-brown brick in running bond, sharp top edge with no visible light coping, plain walls without openings above the recesses",
-        "site: lawn up to the berm toes, paved walks at the far left (east walk) and far right"
+        "NE corner berm: both sloped planes faced with variegated buff/orange-brown brick-on-edge pavers in running bond down the fall line, hip chevron bands, toe band with ~0.08-0.10 m curb, and small light stone cap (~0.2 m) at the hip toe",
+        "EAST face (left): NE berm meeting the box over ~1.5 m, east recess (~0.73-0.80 m deep) with dark bronze double door pair at the south jamb (yellow sign + 'Hicks Undergraduate Library' lettering) and fixed bays north of it, projecting soldier-course lintel head over thin dark fascia and light soffit, vertical control joint at y ~ -2.72 m, and recessed slot window over the SE berm (y -5.95..-3.61) with sloped berm pavers continuing up into the slot embrasure",
+        "NORTH face (right): NE berm (~4.6 m), 17.1 m north recess divided by two 1.42 m (7-brick) full-depth brick piers into 3 fixed window groups on a brick knee wall (no door, continuous green lawn in front), NW berm and unbroken NW upper brick wall (no NW slot)",
+        "box: dark purple-brown variegated brick in running bond, thin light grey/mill-aluminum sheet-metal gravel-stop coping (~0.06 m face height) along z = 4.74..4.80 m (withdrawing the earlier r01 'no visible light coping' reading)",
+        "site: lawn up to berm toes and across the north recess front; 2015 narrower east lawn edge prior to 2015-2023 east walk widening (D12)"
       ],
       "viewpoint": "On the NE diagonal, roughly 6-8 m from the NE box corner, camera low (about 0.3-1.2 m), heading about 225 deg (looking SW), very wide lens (~86 deg horizontal). Orientation solved from the face lengths: left face = east (1.5 m berm contact, 7.2 m recess, long far berm), right face = north (4.6 m berm contact, 17.2 m recess). Exact pose is fitted in the r01 matched view.",
       "local_path": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg",
       "source_copy": "audit/hicks_library/second_pass/sources/phys23_ne_corner_616x409.jpg",
-      "used_for": ["massing", "berm form and brick", "recess/soffit/glazing family", "brick colour", "matched view"]
+      "used_for": [
+        "massing",
+        "berm form and brick",
+        "recess/soffit/glazing family",
+        "brick colour",
+        "matched view"
+      ],
+      "original": "WILCOX15_NE (audit/hicks_library/second_pass/sources/wilcox15_ne_1920x1278.jpg) is the full-resolution 1920x1278 original",
+      "corrections": [
+        "r02: capture date is 2015-06-03 (EXIF of WILCOX15_NE), not 2023; 'no visible light coping' withdrawn (thin light metal cap visible at 1920 px and in LIB17_WEST / EA150_S_AERIAL); E door is at the S jamb and E recess depth is ~0.75-0.80 m"
+      ]
+    },
+    {
+      "id": "WILCOX15_NE",
+      "type": "photo",
+      "title": "Hicks Undergraduate Library exterior from the NE (full-resolution 1920x1278 original of PHYS23_NE)",
+      "url": "https://www.purdue.edu/operations/wp-content/uploads/2026/04/Hicks-Undergraduate-Library.jpg",
+      "provider": "Purdue University Administrative Operations",
+      "author": "Rebecca Wilcox / Purdue University (EXIF Artist; Nikon D700, 17-35mm f/2.8 at 17 mm)",
+      "license": "Copyright Purdue University; reference use only",
+      "retrieved": "2026-12-07",
+      "capture_date": "2015-06-03 (EXIF DateTimeOriginal 2015:06:03 13:21:03; DateTime 2015:06:04 13:06:34)",
+      "size_px": [
+        1920,
+        1278
+      ],
+      "bytes": 693288,
+      "sha256": "b9127cf9a1ba5f2a3894f5dce7769aedf0d4e337214923cca0be3320d19cdef8",
+      "shows": [
+        "3.1x linear resolution original of PHYS23_NE: resolves E recess S return depth (~0.73-0.80 m), E double door pair at S jamb (y ~ -2.42..-0.50) with yellow sign and fixed bays N of it, E slot window (y -5.95..-3.61, head z 2.48, sloped paver sill rising from z ~ 1.87 at outer wall to ~2.10 at glass), vertical control joints on E and N faces, soldier-course lintels, thin ~0.06 m light grey sheet-metal coping, dark purple-brown variegated wall brick with dark headers, buff-to-orange-brown pavers with dark recessed joints, and N recess 2x 1.42 m piers + knee wall + unbroken north lawn"
+      ],
+      "viewpoint": "NE corner diagonal, local (16.68, 9.91, 0.78 m), heading 225.1 deg, pitch +7.0 deg, f = 790.04 px on 1920x1278, radial k1 = 0.219 (Cam_HIKS_08_PHYS23_NE_Match)",
+      "local_path": "cache/hicks_library/review_r01/refs/Hicks-Undergraduate-Library.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/wilcox15_ne_1920x1278.jpg",
+      "used_for": [
+        "matched view",
+        "E recess depth and door/bay schedule",
+        "E slot section",
+        "N pier positions and depth",
+        "wall brick, paver and coping materials/colours",
+        "control joints"
+      ]
     },
     {
       "id": "LIB17_WEST",
       "type": "photo",
       "title": "West entrance to Hicks Undergraduate Library (Purdue Libraries news, 2017-10-13)",
       "url": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/",
-      "provider": "Purdue Libraries",
-      "author": "not stated",
-      "license": "Copyright Purdue University (not duplicated)",
-      "retrieved": "inspected by the first-pass dossier (H17-WEST-ENTRY); second-pass attempts on 2026-12-07 returned HTTP 502 (182-byte error body), so it could not be re-inspected",
-      "capture_date": "unknown (published 2017-10-13)",
-      "shows": ["west recess: broad dark recessed glazing with a door zone, red-brown brick enclosure, sloped brick surfaces (per the dossier description)"],
-      "viewpoint": "west side, eye level (per caption); exact pose unknown",
-      "local_path": null,
-      "used_for": ["confirms an entrance in the west recess"]
+      "image_url": "https://blogs.lib.purdue.edu/news/files/2017/10/IMG_2087.jpg",
+      "provider": "Purdue University Libraries News",
+      "author": "not stated (EXIF: Apple iPhone 7 Plus, Adobe Photoshop CC 2017, 2017:10:13 09:34:23)",
+      "license": "Copyright Purdue University; reduced quality-90 reference copy retained",
+      "retrieved": "2026-12-07 (live image URL recovered after earlier post-URL HTTP 502)",
+      "capture_date": "2017-10-13 or spring 2017 (flowering crabapple foliage; EXIF export 2017-10-13)",
+      "size_px": [
+        1200,
+        1200
+      ],
+      "bytes": 1806028,
+      "sha256": "2f1c4a8e9eeb17c69b1bae9a428c3bfd5eb1c1b6b40dda1cf9ca7ee11bd19c5c",
+      "shows": [
+        "Near-frontal modern (post-2013 renovation) elevation of the entire WEST face: confirms survival of the W slot window above the SW berm (y ~ -5.81..-3.03, head z 2.48, with sloped berm pavers continuing upward into the slot embrasure to ~2.12 m against the recessed glass), W recess (~0.75 m / 3.75-brick return depth) with S-end double door pair (y ~ -2.41..-0.49, 'Hicks Undergraduate Library' + ADA decal on S leaf) and 4 equal fixed bays (~1.17 m each) north of the door sitting on a ~0.66 m wall-brick knee wall (7 running courses + 1 vertical soldier-course brick sill cap, NOT light concrete), soldier-course lintels at z 2.48..2.68 over both recess and slot, full-height vertical control joints at W slot S jamb (y ~ -5.81) and W recess N jamb (y ~ +4.68), and thin ~0.06 m light grey sheet-metal parapet coping with ~3.0 m lap seams"
+      ],
+      "viewpoint": "West walk on Centennial Mall, ~14 m WSW of W face looking ENE, eye level (~1.5 m), horizontal vanishing point u_vp = -4533 px",
+      "local_path": "cache/hicks_library/refs/hunt/LIB17_WEST_IMG_2087.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/lib17_west_1200x1200.jpg",
+      "note": "Has a warm/greenish mobile filter; use for post-2013 W-face geometry, brick course counts (70 courses + 0.06 m coping = 4.80 m; 67.7 mm/course), knee-wall brick construction, coping seams and control joints, not for raw RGB calibration.",
+      "used_for": [
+        "post-2013 W slot and W recess verification",
+        "brick course calibration",
+        "W knee-wall brick + soldier sill",
+        "slot sloped-paver embrasure detail",
+        "thin sheet-metal coping and lap seams",
+        "W control joints"
+      ]
+    },
+    {
+      "id": "EA150_S_AERIAL",
+      "type": "photo",
+      "title": "Aerial view of State Street, Hicks Undergraduate Library, and Stewart Center",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/150",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/150/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 150)",
+      "author": "Photograph of Undergraduate Library",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982- (1982 opening/dedication era)",
+      "size_px": [
+        1800,
+        1311
+      ],
+      "bytes": 284623,
+      "sha256": "6bc88e809ddaafbe76b402784646dbfc92cc99da40f14348f8205f3ae3f38153",
+      "shows": [
+        "1982 elevated near-frontal view from across State Street looking north: full 26.21 m SOUTH face with two symmetric slot windows over the SW and SE berms (x ~ -11.19..-5.84 and +5.56..+11.11, head z 2.48), central 7.10 m south recess (x -3.72..+3.38) containing 2 equal fixed bays | central double door pair with transom (x ~ -0.96..+0.96) | 2 equal fixed bays, thin light coping line, flat roof with no skylights, oval planting island on south walk, and State Street sunken court with semicircular brick stair drum south of y ~ -22.5 m"
+      ],
+      "viewpoint": "elevated (~upper floor south of State Street), looking north (heading ~0 deg)",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_150.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_150.jpg",
+      "used_for": [
+        "S face slot windows",
+        "S recess central double door and 2+door+2 bay schedule",
+        "light coping",
+        "south oval island and State St sunken court context"
+      ]
+    },
+    {
+      "id": "EA198_SE",
+      "type": "photo",
+      "title": "Exterior view of John W. Hicks Undergraduate Library",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/198",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/198/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 198)",
+      "author": "Gift D.F. Moses.",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982 (1982 opening/dedication era)",
+      "size_px": [
+        1799,
+        1248
+      ],
+      "bytes": 299987,
+      "sha256": "8618c794204aa8aa449335f73be718a657134ede0e3698c62b65758f048a2f2b",
+      "shows": [
+        "1982 sharp B&W eye-level SSE oblique (gift of D.F. Moses) showing the full SOUTH face and south end of EAST face: SW slot, S central recess (confirming 2 fixed bays + central double door pair with push bars and transom + 2 fixed bays), SE slot, E slot, projecting brick soldier-course lintels over every recess and slot, continuous sloped berm pavers rising into the slot embrasures, and full-height vertical brick control joints ~0.20-0.30 m outside lintel ends (e.g. x ~ +5.25 and +11.35 on S)"
+      ],
+      "viewpoint": "eye level SSE of the SE corner, looking NNW",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_198.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_198.jpg",
+      "used_for": [
+        "S recess central double door and mullions",
+        "S and E slot family",
+        "soldier-course lintels",
+        "S face vertical control joints"
+      ]
+    },
+    {
+      "id": "EA146_S_STATE",
+      "type": "photo",
+      "title": "Hicks Undergraduate Library from State Street",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/146",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/146/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 146)",
+      "author": "Photograph of Undergraduate Library",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982- (1982 opening/dedication era)",
+      "size_px": [
+        1800,
+        1248
+      ],
+      "bytes": 243171,
+      "sha256": "d9a6f0be89f39832fdab24782cb972c078ed845e590db64073035939a2b8d3d7",
+      "shows": [
+        "1982 eye-level colour view from State Street (SSW oblique): confirms dark purple-red-brown box brick vs lighter buff/salmon sloped berms, S central recess, SW and SE slot windows, and State Street sunken court wall/railings in foreground"
+      ],
+      "viewpoint": "eye level south side of State Street, looking NNE",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_146.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_146.jpg",
+      "used_for": [
+        "S face slot windows and recess",
+        "1982 colour contrast wall vs berms"
+      ]
+    },
+    {
+      "id": "EA151_W",
+      "type": "photo",
+      "title": "Exterior view of Hicks Undergraduate Library",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/151",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/151/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 151)",
+      "author": "Photograph of Undergraduate Library",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982- (1982 opening/dedication era)",
+      "size_px": [
+        1799,
+        1291
+      ],
+      "bytes": 274105,
+      "sha256": "165a320a9f8e9e61d2d3c50fedcd41774777fb1a1943f027c3ce7f0142ea705c",
+      "shows": [
+        "1982 eye-level WSW view of the full WEST face (and raking S face at right): W recess with S-end double door pair and 4 equal fixed bays on ~0.66 m knee wall north of the door, W slot above SW berm, no slot above NW berm (colour print faded tan)"
+      ],
+      "viewpoint": "eye level on Centennial Mall lawn ~50 m WSW of W face, looking ENE",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_151.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_151.jpg",
+      "used_for": [
+        "W face 1982 baseline",
+        "confirms absence of NW slot"
+      ]
+    },
+    {
+      "id": "EA205_N",
+      "type": "photo",
+      "title": "Exterior of John W. Hicks Undergraduate Library",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/205",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/205/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 205)",
+      "author": "Exterior, Building in background Stone Hall.",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982- (1982 opening/dedication era)",
+      "size_px": [
+        1800,
+        1219
+      ],
+      "bytes": 229300,
+      "sha256": "eafea3b56037ed5e0e0d0641bc13e8938bb7bae0ba2b937d7e867eaaaaf30124",
+      "shows": [
+        "1982 eye-level NNE oblique of the NORTH face looking WSW along the Stewart Center plaza walk with Stone Hall in background (previously unoriented in review_r01): proves the 17.1 m N recess has NO door and NO paved notch walk, and is divided by two 7-brick (1.42 m wide, x ~ -4.48..-3.06 and +2.99..+4.41) full-depth (~0.75-0.80 m) brick piers into 3 fixed window openings (3 bays E | 4 bays centre | 3 bays W) over an ~8-course (~0.66 m) brick knee wall with sill cap; also confirms unbroken NW upper brick wall with zero N-face slot windows and vertical control joints at x ~ +8.50 and -8.57"
+      ],
+      "viewpoint": "eye level on Stewart Center / North plaza walk ~6 m NNE of NE berm, looking WSW toward Stone Hall",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_205.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_205.jpg",
+      "used_for": [
+        "N face pier widths (1.42 m) and full-depth returns",
+        "N face 3|4|3 fixed window schedule on knee wall (no door)",
+        "absence of NW slot",
+        "N control joints"
+      ]
+    },
+    {
+      "id": "EA203_PLAZA",
+      "type": "photo",
+      "title": "Exterior view of John W. Hicks Undergraduate Library",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/203",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/203/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 203)",
+      "author": "Exterior, July 5, 1982.",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982-07-05 (1982 opening/dedication era)",
+      "size_px": [
+        1799,
+        1234
+      ],
+      "bytes": 269271,
+      "sha256": "fb11f79addb4cb02637d8a3feb91394572d99392df7e0deeb4122d491cdd793c",
+      "shows": [
+        "1982 eye-level ENE view across Centennial Mall brick seat-wall plaza toward the W face (W slot and W recess behind trellis) and S face, with Stewart Center hipped roof behind; faded print"
+      ],
+      "viewpoint": "eye level SW of Centennial Mall plaza looking ENE",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_203.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_203.jpg",
+      "used_for": [
+        "context and W/SW massing"
+      ]
+    },
+    {
+      "id": "EA206_SKETCH",
+      "type": "drawing",
+      "title": "John W. Hicks Undergraduate Library with Stewart Center in the background",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/206",
+      "iiif_url": "https://earchives.lib.purdue.edu/digital/iiif/pulibraries/206/full/1800,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, item 206)",
+      "author": "Sketch - Walter Schuler and Associates.",
+      "license": "Copyright Purdue University Libraries. All rights reserved. Credit: Courtesy Purdue University Libraries, Archives and Special Collections. Reduced derivative for review reference.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1980- (1982 opening/dedication era)",
+      "size_px": [
+        1799,
+        1312
+      ],
+      "bytes": 284287,
+      "sha256": "0762235bf616850d1d9247c84d6d12ff0a258ccd8d62edcff8436847ac1ed729",
+      "shows": [
+        "1980 architectural presentation rendering by Walter Scholer and Associates looking NNW with Stewart Center behind (design intent only, not used for measurements)"
+      ],
+      "viewpoint": "perspective rendering from SSE",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_206.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_206.jpg",
+      "used_for": [
+        "architect attribution (Walter Scholer and Associates) and design intent context"
+      ]
+    },
+    {
+      "id": "EA147_149_FOYER",
+      "type": "photo",
+      "title": "Ground level (at-grade entrance pavilion foyer) of Hicks Undergraduate Library looking West (147) and East (149)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/147",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/149",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives pulibraries, items 147 and 149)",
+      "license": "Copyright Purdue University Libraries. Credit: Courtesy Purdue University Libraries, Archives and Special Collections.",
+      "retrieved": "2026-12-07",
+      "capture_date": "1982-",
+      "size_px": [
+        1590,
+        602
+      ],
+      "sha256": "814830bb45455a15d0d6a2130fecde691f93dbe7475c7a0d550be30fa38e5b94",
+      "shows": [
+        "Interior of the above-grade pavilion looking W (147) and E (149) along the S-side corridor: confirms equal double door pairs at the S ends of both W and E recesses, and confirms the N wall overlooks two open wood-railed stairwells via 3-bay end windows over a brick knee wall (corroborating EA205_N that there is no N exterior door)"
+      ],
+      "viewpoint": "interior pavilion corridor looking W (147) and E (149)",
+      "local_path": "cache/hicks_library/review_r01/refs/earchives/pulibraries_147.jpg ; pulibraries_149.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/earchives_pulibraries_147_149_foyer.jpg",
+      "used_for": [
+        "corroborates E and W S-end double door pairs and N 3-bay stairwell windows on knee wall"
+      ]
+    },
+    {
+      "id": "EVIDENCE_ZOOMS",
+      "type": "derived_sheet",
+      "title": "Shadow-lifted 4x detail comparison across N, S and W faces (derived from EA205_N, WILCOX15_NE, EA150_S_AERIAL, EA198_SE, LIB17_WEST)",
+      "url": "local derived verification sheet",
+      "provider": "Derived from Purdue University / Purdue Libraries ASC sources above",
+      "retrieved": "2026-12-07",
+      "size_px": [
+        1590,
+        1044
+      ],
+      "sha256": "70812910451815c7331de0bb8d27878300488b5cd7800db66e3152fe712e8a2a",
+      "shows": [
+        "Direct visual proof of (1) N face 3|4|3 fixed windows on brick knee wall, 2x 1.42 m full-depth piers and continuous lawn (no door), (2) S recess 2 fixed bays + central double door pair with transom + 2 fixed bays, and (3) W face 4 fixed bays on 0.66 m brick/soldier knee wall + S-end double door pair and sloped berm pavers continuing into the W slot embrasure"
+      ],
+      "viewpoint": "composite detail sheet",
+      "local_path": "audit/hicks_library/second_pass/sources/evidence_zooms_all_faces.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/evidence_zooms_all_faces.jpg",
+      "used_for": [
+        "visual verification of N, S and W opening schedules and slot sill geometry"
+      ]
     },
     {
       "id": "ESRI_Z20_Z21",
@@ -51,17 +360,21 @@
       "retrieved": "2026-12-07",
       "capture_date": "2023-02-11 (leaf-off)",
       "shows": [
-        "pale rectangular roof (white membrane) ~26 x 14 m inside the GIS ring",
-        "darker sloped corner berms between the roof edge and the ring",
-        "paved walks into all four notches; paved plaza between Hicks and Stewart Center to the north; four D-shaped lawns beyond the corners",
-        "no skylights, pyramids, canopy or lightwells",
-        "east walk paved from y -2.5 to 4.9 between the NE and SE D-lawns; west walk at y about -2.3 to -0.6 (1 m grid zooms research/aerial/az_east.jpg and az_west.jpg, ~22 px/m upsampled from z20)",
-        "zoom 21 returns 'Map data not yet available' here (2026-12-07), so z20 (~8.8 px/m over +-30 m) is the finest usable level"
+        "pale rectangular roof (white membrane to thin light edge) ~26 x 14 m inside the GIS ring; no skylights, pyramids, canopy or lightwells",
+        "darker sloped corner berms between the roof edge and the GIS ring",
+        "paved concrete walks into the EAST, WEST and SOUTH notches only; the dark rectangle north of the north recess (y +6.35..+10.2) is the February sun's north building shadow cast across an unbroken turf strip (confirmed as green grass in WILCOX15_NE), with the E-W Stewart Center plaza walk north of y ~ +10.2",
+        "east walk paved from y -2.5 to 4.9 between NE and SE D-lawns; west walk at y -2.3 to -0.6; south walk split around an oval planting island (x ~ -2.9..+3.4, y ~ -13.0..-14.9)",
+        "State Street sunken court retaining wall at y ~ -22.5 m and semicircular stair drum at y ~ -26.5..-31.0 m (entirely south of the y = -14.76 m asset boundary)"
       ],
       "viewpoint": "nadir",
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/scratch/aerial_z20.jpg (raw tiles in cache)",
       "source_copy": "audit/hicks_library/second_pass/sources/esri_aerial_crop_z20.jpg",
-      "used_for": ["roof plan", "site layout", "absence of skylights/canopy"]
+      "used_for": [
+        "roof plan",
+        "site layout",
+        "absence of skylights/canopy"
+      ],
+      "source_copy_note": "The committed source copy (600x600 px) covers ~110 m across (wide context including State St sunken court at y ~ -22.5..-31 m), NOT +-30 m; the +-30 m z20 mosaic (~8.8 px/m) used for plan overlays is cache/hicks_library/scratch/aerial_z20_raw.jpg."
     },
     {
       "id": "LIDAR18",
@@ -81,7 +394,12 @@
       ],
       "viewpoint": "airborne",
       "local_path": "audit/hicks_library/second_pass/research/lidar/ (lidar_analysis.json, lidar_refine.json, heightmap.png, sections.png); tools lidar_hicks.py, lidar_refine.py",
-      "used_for": ["heights", "roof edges", "berm slopes", "recess depth lower bound"]
+      "used_for": [
+        "heights",
+        "roof edges",
+        "berm slopes",
+        "recess depth lower bound"
+      ]
     },
     {
       "id": "GIS_FID197",
@@ -91,9 +409,41 @@
       "provider": "Purdue University GIS",
       "license": "public web service",
       "retrieved": "2026-10-30 (first pass); geometry reused",
-      "shows": ["20-vertex ring = berm toe outline with notches; notch lines lie 0.13-0.31 m inside the roof edge"],
+      "shows": [
+        "20-vertex ring = berm toe outline with notches; notch lines lie 0.13-0.31 m inside the roof edge"
+      ],
       "local_path": "research/second_pass/buildings/hicks_library/sources/",
-      "used_for": ["footprint", "berm toe line", "cheek positions"]
+      "used_for": [
+        "footprint",
+        "berm toe line",
+        "cheek positions"
+      ]
+    },
+    {
+      "id": "HIKS_EES_2026",
+      "type": "drawing",
+      "title": "HIKS Building Emergency Plan (revised 2026-04-07) and Ground Emergency Exit Stairwells plan (2026-03)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/hiks/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/HIKS-G-EES-scaled.png",
+      "provider": "Purdue University Office of Emergency Preparedness",
+      "license": "Public campus safety document (reference use)",
+      "retrieved": "2026-12-07",
+      "capture_date": "2026-03 / revised 2026-04-07",
+      "size_px": [
+        2560,
+        1383
+      ],
+      "sha256": "4e016323f17431f259d0b59edd85ac086d18e2a385f26daa6602509012f63461",
+      "shows": [
+        "2026 architectural plan of the underground Ground floor: confirms the two symmetrical north-centre UP stairs into the pavilion foyer and confirms the middle-south semicircular emergency exit stair drum along Mitch Daniels Blvd (State St) still exists south of y ~ -22.5 m (well outside the y = -14.76 m asset boundary)"
+      ],
+      "viewpoint": "plan",
+      "local_path": "cache/hicks_library/refs/ees/HIKS-G-EES-scaled.png",
+      "source_copy": "audit/hicks_library/second_pass/sources/purdue_hiks_g_ees_2026.jpg",
+      "used_for": [
+        "confirms State St semicircular stair drum survives south of y = -22.5 m (outside asset bounds)",
+        "pavilion stair-core geometry"
+      ]
     },
     {
       "id": "MASTERPLAN23",
@@ -103,10 +453,14 @@
       "provider": "Purdue Libraries",
       "license": "public document",
       "retrieved": "first-pass audit PDF (audit/batch2_hicks); images extracted 2026-12-07",
-      "shows": ["underground ground floor plan with two stairs marked UP and elevators near the north-centre, leading to the at-grade entrance pavilion (interior; used only to locate the pavilion stair core)"],
+      "shows": [
+        "underground ground floor plan with two stairs marked UP and elevators near the north-centre, leading to the at-grade entrance pavilion (interior; used only to locate the pavilion stair core)"
+      ],
       "local_path": "cache/hicks_library/photos/masterplan/obj00349.jpg",
       "source_copy": "audit/hicks_library/second_pass/sources/masterplan_hiks_ground_plan.jpg",
-      "used_for": ["context only"]
+      "used_for": [
+        "context only"
+      ]
     },
     {
       "id": "BOT_CHE_2025",
@@ -116,9 +470,19 @@
       "provider": "Purdue University / Indiana CHE",
       "license": "public documents",
       "retrieved": "first-pass audit (audit/batch2_hicks)",
-      "shows": ["four sloped masonry walls (the corner berms); planned mortar/sealant work and metal coverings, construction May-Aug 2026 (completion not verified)"],
+      "shows": [
+        "Aug/Sep 2025 BOT/CHE approval for HIKS masonry repair + metal coverings on four sloped masonry walls (planned May-Aug 2026)",
+        "2026-04-30 and 2026-05-18 Purdue Operations notices confirm phased sidewalk/entrance closures ran through scheduled Aug 7, 2026 ('two entrances always remaining open' out of the 3 exterior entrances E, W, S), and Nov 2026 current-construction page no longer lists HIKS masonry as active; however, no post-Aug-2026 exterior photo or public bid/as-built drawing exists to verify whether metal coverings were installed or what finish was used"
+      ],
       "local_path": "audit/batch2_hicks/",
-      "used_for": ["confirms four sloped brick berms; post-2026 metal covers not modelled (unverified)"]
+      "used_for": [
+        "confirms four sloped brick berms; post-2026 metal covers not modelled (unverified)"
+      ],
+      "secondary_urls": [
+        "https://www.purdue.edu/operations/blog/2026/04/30/sidewalk-closures-near-hicks-undergraduate-library-scheduled-over-summer/",
+        "https://www.purdue.edu/newsroom/purduetoday/2026/Q2/travel-and-parking-impacts-expected-as-summer-construction-gets-underway/",
+        "https://www.purdue.edu/operations/capital-asset-management/current-construction/"
+      ]
     },
     {
       "id": "REN13",
@@ -126,20 +490,27 @@
       "title": "Hicks 2013 renovation (Purdue news)",
       "url": "https://www.purdue.edu/newsroom/archive/releases/2013/Q3/purdue-libraries-celebrates-hicks-undergraduate-library-renovation-with-sept.-13-event.html",
       "provider": "Purdue University News",
-      "shows": ["interior of the underground study floor only"],
+      "shows": [
+        "interior of the underground study floor only"
+      ],
       "local_path": "audit/batch2_hicks/purdue_2013_hicks_renovation.jpg",
-      "used_for": ["not used for the exterior"]
+      "used_for": [
+        "not used for the exterior"
+      ]
     },
     {
       "id": "BATCH2_RENDERS",
       "type": "non-evidence",
       "title": "First-pass batch renders",
       "local_path": "audit/batch2_hicks/*.png",
-      "used_for": ["not evidence (renders of the old asset)"]
+      "used_for": [
+        "not evidence (renders of the old asset)"
+      ]
     }
   ],
   "searches_without_result": [
-    "Wikimedia Commons API file search 'Hicks Undergraduate Library', 'Hicks Library Purdue', 'John W. Hicks Undergraduate Library', 'Purdue Hicks library' (2026-12-07): no Hicks photos",
-    "Purdue Libraries 2017 news post: HTTP 502 on 2026-12-07"
+    "Wikimedia Commons API file and category searches ('Hicks Undergraduate Library', 'Stewart_Center', 'Purdue_Mall', 'Centennial_Mall_(Purdue_University)', 'State_Street_(West_Lafayette,_Indiana)'): 0 exterior photos of Hicks",
+    "Purdue e-Archives CONTENTdm API across all collections ('Hicks', 'Undergraduate Library', 'HIKS'): no post-1982 exterior photos beyond the 1980-1982 pulibraries items",
+    "Post-1982 South-face (Mitch Daniels Blvd) exterior photo and post-August-2026 masonry closeout photo/drawings: none found on open Purdue, Flickr, or architect (GMB / Scholer) pages; purdueexponent.org returned HTTP 429; scholer.com failed SSL verification; Mapillary v4 requires auth token"
   ]
 }
