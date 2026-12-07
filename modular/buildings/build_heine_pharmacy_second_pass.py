@@ -1751,13 +1751,13 @@ def add_bookcase_diag(mb, s, n, z, along_nw=False):
                 sb = s - 0.46 + k * 0.22
                 mb.obb(diag_pt(sb - 0.08, n + 0.12), diag_pt(sb + 0.08, n + 0.12), 0.16, zs, zs + 0.26, bm, side=0.0)
     else:
-        mb.obb(diag_pt(s, n - 0.60), diag_pt(s, n + 0.60), 0.34, z + 0.003, z + 1.88, "oak_warm", side=0.0)
+        mb.obb(diag_pt(s, n - 0.60), diag_pt(s, n + 0.60), 0.34, z + 0.002, z + 1.88, "oak_warm", side=0.0)
         for sh in range(4):
             zs = z + 0.34 + sh * 0.38
             for k in range(5):
                 bm = ("book_navy", "book_burgundy", "dc_teal_chair", "dc_white_furn", "book_navy")[(k + sh) % 5]
                 nb = n - 0.46 + k * 0.22
-                mb.obb(diag_pt(s + 0.12, nb - 0.08), diag_pt(s + 0.12, nb + 0.08), 0.16, zs, zs + 0.26, bm, side=0.0)
+                mb.obb(diag_pt(s - 0.14, nb - 0.08), diag_pt(s - 0.14, nb + 0.08), 0.16, zs, zs + 0.26, bm, side=0.0)
 
 
 def add_office_suite_diag(mb, s, n, z, zc, desk_m="oak_light", chair_m="dc_teal_chair"):
@@ -1779,7 +1779,9 @@ def add_office_suite_diag(mb, s, n, z, zc, desk_m="oak_light", chair_m="dc_teal_
         gp = diag_pt(s + dg, n - 0.86)
         add_eames_shell_chair(mb, gp[0], gp[1], z, yaw_sw + math.pi, mat_shell="dc_grey_chair")
     mb.obb(diag_pt(s - 1.48, n + 0.85), diag_pt(s - 1.00, n + 0.85), 0.56, z + 0.006, z + 1.04, "dc_charcoal", side=0.0)
-    add_bookcase_diag(mb, s + 1.45, n - 0.55, z, along_nw=True)
+    for zd_f in (0.28, 0.58, 0.88):
+        mb.obb(diag_pt(s - 1.36, n + 0.56), diag_pt(s - 1.12, n + 0.56), 0.02, z + zd_f, z + zd_f + 0.025, "steel", side=0.0)
+    add_bookcase_diag(mb, s + 1.38, n - 0.55, z, along_nw=True)
     add_ceiling_troffer_diag(mb, s, n + 0.2, zc)
     add_hvac_diffuser_diag(mb, s + 1.2, n + 0.6, zc)
 
@@ -1819,14 +1821,15 @@ def add_office_suite_xy(mb, cx, cy, z, zc, yaw=0.0, desk_m="oak_light", chair_m=
 
 
 def add_restroom_suite_diag(mb, s0, s1, n0, n1, zf, zc):
-    """Fully furnished ADA tiled restroom: vanity, 3 sinks + faucets, wall mirror, 3 raised stalls & white toilets (INT-5)."""
+    """Fully furnished ADA tiled restroom: vanity (clear of entry door!), 3 sinks + faucets, wall mirror, 3 raised stalls & white toilets (INT-5)."""
     mb.prism_poly(rect_poly_diag(s0 + 0.10, s1 - 0.10, n0 + 0.10, n1 - 0.10), zf + 0.004, zf + 0.018, "tile_rest")
-    mb.obb(diag_pt(s0 + 0.65, n0 + 0.45), diag_pt(s1 - 0.65, n0 + 0.45), 0.58, zf + 0.78, zf + 0.85, "precast", side=0.0)
-    mb.obb(diag_pt(s0 + 0.70, n0 + 0.42), diag_pt(s1 - 0.70, n0 + 0.42), 0.50, zf + 0.58, zf + 0.78, "dc_white_furn", side=0.0)
-    mb.obb(diag_pt(s0 + 0.70, n0 + 0.14), diag_pt(s1 - 0.70, n0 + 0.14), 0.04, zf + 1.04, zf + 2.04, "steel", side=0.0)
-    mb.obb(diag_pt(s0 + 0.75, n0 + 0.17), diag_pt(s1 - 0.75, n0 + 0.17), 0.02, zf + 1.08, zf + 2.00, "mirror", side=0.0)
+    va0 = s0 + 0.45; va1 = min(s1 - 1.85, s0 + 4.10)  # cleanly 1.2m clear of corridor entry door!
+    mb.obb(diag_pt(va0, n0 + 0.45), diag_pt(va1, n0 + 0.45), 0.58, zf + 0.78, zf + 0.85, "precast", side=0.0)
+    mb.obb(diag_pt(va0 + 0.05, n0 + 0.42), diag_pt(va1 - 0.05, n0 + 0.42), 0.50, zf + 0.58, zf + 0.78, "dc_white_furn", side=0.0)
+    mb.obb(diag_pt(va0 + 0.05, n0 + 0.14), diag_pt(va1 - 0.05, n0 + 0.14), 0.04, zf + 1.04, zf + 2.04, "steel", side=0.0)
+    mb.obb(diag_pt(va0 + 0.10, n0 + 0.17), diag_pt(va1 - 0.10, n0 + 0.17), 0.02, zf + 1.08, zf + 2.00, "mirror", side=0.0)
     for k in range(3):
-        ss = s0 + 1.45 + k * ((s1 - s0 - 2.90) / 2.0)
+        ss = va0 + 0.60 + k * ((va1 - va0 - 1.20) / 2.0)
         ps = diag_pt(ss, n0 + 0.46)
         mb.cyl(ps[0], ps[1], zf + 0.84, zf + 0.86, 0.18, "dc_white_furn", segs=14)
         mb.cyl(ps[0], ps[1], zf + 0.85, zf + 0.865, 0.14, "dark_steel", segs=12)
@@ -2151,7 +2154,7 @@ def build_floor1_interior(mats, col, root):
     # NW Perimeter Offices (124/126/128, s_nw=26.2..32.5)
     for sp in (13.5, 19.5, 25.5):
         add_diag_wall(mb, sp, 26.20, sp, 32.45, z0, z_ceil)
-    for sc_o in (10.5, 16.5, 22.5, 28.2):
+    for sc_o in (10.5, 16.5, 22.5, 27.4):
         add_office_suite_diag(mb, sc_o, 29.2, z0, z_ceil)
 
     # Corridor LED lighting + HVAC diffusers along entire 1H01 racetrack
@@ -2523,6 +2526,9 @@ def build_floors2_3_interior(mats, col, root):
                 mb.obb(diag_pt(ss_row - 0.40, sn_col - 1.20), diag_pt(ss_row - 0.40, sn_col - 1.14), 0.62, zf + 0.003, zf + 0.70, "dark_steel", side=0.0)
                 mb.obb(diag_pt(ss_row - 0.40, sn_col + 1.14), diag_pt(ss_row - 0.40, sn_col + 1.20), 0.62, zf + 0.003, zf + 0.70, "dark_steel", side=0.0)
                 for dn_ws in (-0.70, +0.70):
+                    p_ms = diag_pt(ss_row - 0.52, sn_col + dn_ws)
+                    mb.cyl(p_ms[0], p_ms[1], zf + 0.74, zf + 0.86, 0.024, "dark_steel", segs=8)
+                    mb.cyl(p_ms[0], p_ms[1], zf + 0.74, zf + 0.755, 0.09, "dark_steel", segs=10)
                     mb.obb(diag_pt(ss_row - 0.52, sn_col + dn_ws - 0.24), diag_pt(ss_row - 0.52, sn_col + dn_ws + 0.24), 0.04, zf + 0.84, zf + 1.14, "tv_screen", side=0.0)
                     pc_w = diag_pt(ss_row + 0.36, sn_col + dn_ws)
                     add_wheeled_task_chair(mb, pc_w[0], pc_w[1], zf, yaw=yaw_sw + 0.5 * math.pi, mat_shell="dc_grey_chair")
@@ -2573,7 +2579,7 @@ def build_floors2_3_interior(mats, col, root):
         # NW Perimeter Offices & Seminar Rooms (s_nw=26.2..32.5)
         for sp in (13.5, 19.5, 25.5):
             add_diag_wall(mb, sp, 26.20, sp, 32.45, zf, zc)
-        for sc_o in (10.5, 16.5, 22.5, 28.2):
+        for sc_o in (10.5, 16.5, 22.5, 27.4):
             add_office_suite_diag(mb, sc_o, 29.2, zf, zc)
 
         # Corridor LEDs & HVAC diffusers
