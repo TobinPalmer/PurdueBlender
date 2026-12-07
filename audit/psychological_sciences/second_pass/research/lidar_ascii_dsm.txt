@@ -1,0 +1,35 @@
+ASCII DSM, 2 m cells, max height above z0=189.80 m; rows north->south y=32..-32, cols west->east x=-46..44
+legend: ' ' no data, '.' <2, 'a' 2-4, 'b' 4-6, 'c' 6-8, 'd' 8-10, 'e' 10-12, 'f' 12-14, 'g' 14-16, 'h' 16-18, 'i' 18-20, 'j' 20-22, 'k' >22 ; '#' marks ring vertices nearby not drawn
+  32.0 |........bdefgghheebbegghhhgg..hhhhgggfjjji....|
+  30.0 |.acca...beefhhhhheee.ggghhhhghhhhhfgffgiiff...|
+  28.0 |.deed...beffhhgghdec...ggghhhfgfgffgfeegbbba..|
+  26.0 |.deedb...cdfghhhge......gghhhefgfffaabbdccca..|
+  24.0 |.ceddb....dfggeheffffffffghhhhffffffffffbcba..|
+  22.0 |.bbbb...bbceffeehhhhhhffffghigffffffffhhhhh...|
+  20.0 |...bbbbbbbbbdeeeihhhhhhhhhhhihhhhhhhhhhhhhh...|
+  18.0 |...bbbbbbbbbbbbbihhhhhhhhhhhhhhhhhhhhhhhhhh...|
+  16.0 |....bbbbbbbbbbbbghhhhhhhhhhhhhhhhhhhhhffff....|
+  14.0 |.....bbbbbbbbbbbhihhhhhhhhhhhhhhhhhhhhffff..c.|
+  12.0 |.....bbbbbbbbbbbihhhhhhhhhhhhhhhhhhhhhffff.bcc|
+  10.0 |.....bbbbbbbbbbbhhhhhhhhhhihhhhhhhhhhhffff..cc|
+   8.0 |.....bbbbbbbbbbbfhhjjjhhhhihhhhhhhhhhhffff..c.|
+   6.0 |.....bbbbbbbbbbbfhhjjjhhhhhhhhhhhhhhhhffff.bdc|
+   4.0 |.....bbbbbbbbbbbfhijjjhhhhhhhhhhhhhhhhffff.ddd|
+   2.0 |d.a..bbbbbbbbbbbfiijjjhhhhhhhhhhhhhhhhffff.ddc|
+   0.0 |...bbbbbbbbbbbbbfihjjjhfffgfffffffffffffffbbb.|
+  -2.0 |...bdcbbbbbbbbbbhhhhhiffffffffffffffffffffbbb.|
+  -4.0 |...dddcbbbbbbbbbhhhhhhffffffffffff............|
+  -6.0 |..deeedbdcbbbbbbhhhhhi........................|
+  -8.0 |.bdeeedccdca....ffhhff........................|
+ -10.0 |..cdeedcddc.....ffffff....a...................|
+ -12.0 |...bcbbcccc.....ffffffaaaaaa...a..............|
+ -14.0 |..ab.a.bb......affffffaaaaaa...aa.............|
+ -16.0 |...............affffffaa......................|
+ -18.0 |..aa...........affffffaa......................|
+ -20.0 |..ba......aa..baffffffabb.....................|
+ -22.0 |..........bb.abaffffffabba........eeeeeeeeeeee|
+ -24.0 |.........eeeeeeeffffffeeeeeeee....efffffffffff|
+ -26.0 |..a......eeeeeeeeeeeeeeeeeeeee....efffffffffff|
+ -28.0 |.........eeefeeeeeeeeeeeeeeeee....effffffeeeee|
+ -30.0 |..a......eeefeeeeeeeeeeeeeeeee....efffeeeeeeee|
+ -32.0 |.........eeefeeeeeeeeeeeeeeeee....efffeeeeeeee|
