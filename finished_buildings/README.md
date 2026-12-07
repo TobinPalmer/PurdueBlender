@@ -19,3 +19,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Physics Building (PHYS) | `physics_building` | `revision_r04` | 8 |
 | Seng-Liang Wang Hall (WANG) | `massing_wang_hall_wang_0dac5ab` | `revision_r02` | 8 |
 | Grissom Hall (GRIS) | `massing_grissom_hall_01fd0e0` | `revision_r05` | 8 |
+| Marriott Hall (MRRT) | `massing_marriot_hall_7cd3eb5` | `revision_r04` | 8 |
