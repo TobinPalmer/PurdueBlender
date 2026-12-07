@@ -153,6 +153,23 @@ The user: *"spin up 5 more subagents. have different subagents do the research t
 6. **Waiting:** after sending a message, keep working on your own part or end your turn. Never poll or sleep. If a partner hasn't answered within 45 minutes, set a `schedule` timer (TimerCondition `"never"`), resend once, and tell the coordinator if the partner still seems gone.
 7. RESEARCH READY and RESEARCH DONE are allowed coordinator messages in addition to section 9.
 
+**Joining a building already in progress** (user instruction of 2026-12-07, 12:30 EST). Asked whether the 17 buildings launched before this section should split too, the user said: *"They should split, but the research should be done atp"* ("at this point").
+
+- **Applies to** the wave 1–2 buildings (ranks 2–34). Their modelers keep running with all their work, and a Gemini Pro research lead joins each one. Its launch prompt says **joining a running building**.
+- **Their research counts as done.** The research lead doesn't restart it, re-source facts that already have sources, or rewrite the dossier. Its job is the remaining gaps:
+  - reviewer findings about missing, wrong or doubtful evidence (`audit/<id>/second_pass/review_r*/` and any review files `HANDOFF.md` points to);
+  - faces, features or numbers marked unobtainable, estimated or low-confidence in the dossier, `status.json` or `HANDOFF.md`;
+  - open items in `discrepancy_checklist.md`;
+  - in exterior-and-interior mode (section 1.5), the same for the interior evidence.
+- **First 30 minutes:** read those files, then write `research_report.md` (section 1.8 format) with a ranked gap list, highest visual or score impact first. Commit it and send the modeler and the coordinator `<id> RESEARCH READY <commit> <number of gaps; top gap>`. Then work down the list and answer requests as in steps 3–6.
+- **Helpers:** at most 1 Flash helper at a time.
+- **Handover of the research files.** When the modeler gets the coordinator's split message, it first finishes its current step. Then it commits any pending edits to the research lead's write set (above) with `git_sync --paths`; from then on it doesn't edit those files. From then on it also:
+  - does no more primary web research, and sends evidence questions as RESEARCH REQUESTs;
+  - always commits with `--paths`;
+  - sends FINISHED along with its DONE.
+
+  Work already underway (renders, reviews, revisions) continues unchanged.
+
 ### 1.8 Worker mindset: the think-like-claude skill (user instruction of 2026-12-07, 12:01 EST)
 
 The user: *"use the new think-like claude skill"*. Every agent in this batch (modelers, research leads and their helpers, reviewers) reads `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\.agents\skills\think-like-claude\SKILL.md` once and follows it. It is a verbatim copy of the user's `L:\AI-OS\.claude\skills\think-like-claude\SKILL.md`.
