@@ -292,17 +292,25 @@ def slab(mb, outer, holes, ztop, top="terrazzo", th=0.3, under="plaster", edge="
     SLABS.append((O, H, ztop, th, label))
 
 
-def ceiling(mb, outer, holes, z, ax=(1.0, 0.0), pitch=(3.0, 2.4), lamps=True, mat="ceiling", label=""):
-    """Lay-in ceiling (faces down) with 1.2 x 0.6 m emissive panels on a grid inside the outline."""
+def ceiling(mb, outer, holes, z, ax=(1.0, 0.0), pitch=(3.0, 2.4), lamps=True, mat="ceiling", label="", top=None):
+    """Lay-in ceiling (faces down) with 1.2 x 0.6 m emissive panels on a grid inside the outline. mat=None: lamps only
+    (on a slab soffit at z). top: underside of the slab above, for bulkheads round the holes (stair openings)."""
     if not outer or len(outer) < 3:
         return
     O = [V2(p) for p in G["ccw"]([tuple(p) for p in outer])]
     H = [[V2(p) for p in h] for h in holes]
-    tmp = G["MB"]()
-    G["poly_holes"](tmp, mat, [tuple(p) for p in O], [[tuple(p) for p in h] for h in H], z)
-    for q in tmp.parts.get(mat, []):
-        mb.quad(mat, q[::-1])
-    SLABS.append((O, H, z + 0.02, 0.0, label + "_ceiling"))
+    if mat:
+        tmp = G["MB"]()
+        G["poly_holes"](tmp, mat, [tuple(p) for p in O], [[tuple(p) for p in h] for h in H], z)
+        for q in tmp.parts.get(mat, []):
+            mb.quad(mat, q[::-1])
+        SLABS.append((O, H, z + 0.02, 0.0, label + "_ceiling"))
+        if top is not None and top - z > 0.05:
+            for h in H:
+                for k in range(len(h)):
+                    a, b = h[k - 1], h[k]
+                    mb.quad("whitepanel", [Vector((a.x, a.y, z)), Vector((b.x, b.y, z)), Vector((b.x, b.y, top)),
+                                           Vector((a.x, a.y, top))])
     if not lamps:
         return
     ux = V2(ax).normalized()
@@ -326,7 +334,7 @@ def sloped_quad(mb, mat, p0, p1, z0, z1, h):
 
 
 def stair(mb, o, ax, ay, z0, z1, w=1.5, gap=0.2, tread=0.28, land=1.8, mat="terrazzo", core="cmu", rail="steel",
-          arrive=True):
+          arrive=False, half=True, core_top=None):
     """Two-flight switchback stair for one storey: flight 1 along +ax in lane 0 (ay 0..w), half landing at the far
     end, flight 2 back along -ax in lane 1 (ay w+gap..2w+gap); a solid core wall fills the gap (enclosed egress stair)
     unless core is None, in which case glass balustrades run along both flights (feature stair)."""
@@ -346,11 +354,12 @@ def stair(mb, o, ax, ay, z0, z1, w=1.5, gap=0.2, tread=0.28, land=1.8, mat="terr
                 p = o + ax * (Lf - (i + 1) * tread) + ay * (w + gap)
                 mb.box(mat, p, ax, ay, tread, w, max(z0 - 0.02, zt - r - 0.14), zt)
     zl = z0 + m * r
-    mb.box(mat, o + ax * Lf, ax, ay, land, 2 * w + gap, zl - 0.25, zl)   # half landing
+    if half:
+        mb.box(mat, o + ax * Lf, ax, ay, land, 2 * w + gap, zl - 0.25, zl)   # half landing
     if arrive:
         mb.box(mat, o - ax * land, ax, ay, land, 2 * w + gap, z1 - 0.25, z1)   # floor landing at the top
     if core:
-        mb.box(core, o + ay * w, ax, ay, Lf, gap, z0, z1 + 0.9)
+        mb.box(core, o + ay * w, ax, ay, Lf, gap, z0, z1 + 0.9 if core_top is None else core_top)
     else:
         for f, (yo, za, zb) in enumerate(((w + gap / 2, z0, zl), (w + gap / 2, zl, z1))):
             p0, p1 = (o, o + ax * Lf) if f == 0 else (o + ax * Lf, o)
@@ -361,6 +370,9 @@ def stair(mb, o, ax, ay, z0, z1, w=1.5, gap=0.2, tread=0.28, land=1.8, mat="terr
                 p0, p1 = (o, o + ax * Lf) if f == 0 else (o + ax * Lf, o)
                 if (f == 0 and yo == 0.0) or (f == 1 and yo > 0):
                     sloped_quad(mb, "intglass", p0 + ay * yo, p1 + ay * yo, za, zb, 1.0)
+        e = [o + ax * Lf, o + ax * (Lf + land), o + ax * (Lf + land) + ay * (2 * w + gap), o + ax * Lf + ay * (2 * w + gap)]
+        for a, b in zip(e, e[1:]):   # guards round the open half landing
+            sloped_quad(mb, "intglass", a, b, zl, zl, 1.0)
     return Lf
 
 
