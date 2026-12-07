@@ -302,6 +302,305 @@ def presidents(coll, g, log):
     place([ct], [ct], 19.48, 3.0, sxy=s)
     shift([ct], 0.0, 0.0, F2 - ext([ct])[4])  # the first-pass table floated 0.025 above its floor
     log["coffee_table_scale"] = round(s, 3)
+    pres_furniture(coll, g, log)
+
+
+# ---------------------------------------------------------------- President's office furniture (r02)
+# The first pass furnished the office with boxes (slab sofa, chairs and flags, a drum table, a 0.64 m brass drum under
+# the desk chair, a 2.0 m limestone block for the fireplace). Each part is remeshed in place; forms and sizes are
+# estimates. puhistphot 422 (colour, 1960s) shows light sage-green upholstered chairs and a fringed black-and-gold
+# Purdue flag on a pole (576 and 784: the same room in black and white).
+
+def fr(cu, cv, f, geo):
+    """Map geometry authored in a furniture frame (a lateral, b towards the front f, z) into the building frame."""
+    r = (f[1], -f[0])
+    return ([(cu + a * r[0] + b * f[0], cv + a * r[1] + b * f[1], z) for (a, b, z) in geo[0]],) + tuple(geo[1:])
+
+
+def pbox(a0, a1, b0, b1, z0, z1, c=0.03):
+    """Box with chamfered top edges (cushions, upholstered arms)."""
+    q = ((a0, b0), (a1, b0), (a1, b1), (a0, b1))
+    qi = ((a0 + c, b0 + c), (a1 - c, b0 + c), (a1 - c, b1 - c), (a0 + c, b1 - c))
+    pts = [(a, b, z0) for a, b in q] + [(a, b, z1 - c) for a, b in q] + [(a, b, z1) for a, b in qi]
+    faces = [(3, 2, 1, 0), (8, 9, 10, 11)]
+    for i in range(4):
+        j = (i + 1) % 4
+        faces += [(i, j, 4 + j, 4 + i), (4 + i, 4 + j, 8 + j, 8 + i)]
+    return pts, faces
+
+
+def tleg(cu, cv, z0, z1, rb, rt):
+    """Square tapered leg, half widths rb at the foot and rt at the top."""
+    sq = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    pts = [(cu + sx * r, cv + sy * r, z) for (z, r) in ((z0, rb), (z1, rt)) for (sx, sy) in sq]
+    return pts, [(3, 2, 1, 0), (4, 5, 6, 7)] + [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)]
+
+
+def sphere_geo(cu, cv, cz, r, n=16, m=8):
+    def ring(i):
+        s, c = math.sin(math.pi * i / m), math.cos(math.pi * i / m)
+        return [(cu + r * s * math.cos(2 * math.pi * j / n), cv + r * s * math.sin(2 * math.pi * j / n), cz - r * c)
+                for j in range(n)]
+    pts = [(cu, cv, cz - r)] + [p for i in range(1, m) for p in ring(i)] + [(cu, cv, cz + r)]
+    top, a = len(pts) - 1, 1 + (m - 2) * n
+    faces = [(0, 1 + (j + 1) % n, 1 + j) for j in range(n)]
+    for i in range(m - 2):
+        b0, b1 = 1 + i * n, 1 + (i + 1) * n
+        faces += [(b0 + j, b0 + (j + 1) % n, b1 + (j + 1) % n, b1 + j) for j in range(n)]
+    faces += [(a + j, a + (j + 1) % n, top) for j in range(n)]
+    return pts, faces
+
+
+def cone_geo(cu, cv, z0, z1, r, n=12):
+    pts = [(cu + r * math.cos(2 * math.pi * j / n), cv + r * math.sin(2 * math.pi * j / n), z0) for j in range(n)]
+    return pts + [(cu, cv, z1)], [tuple(range(n - 1, -1, -1))] + [(j, (j + 1) % n, n) for j in range(n)]
+
+
+def jm(*parts):
+    """join() for (geometry, material index) pairs -> (points, faces, per-face material indices)."""
+    pts, faces, mi = [], [], []
+    for geo, k in parts:
+        b = len(pts)
+        pts += list(geo[0])
+        faces += [tuple(b + i for i in q) for q in geo[1]]
+        mi += [k] * len(geo[1])
+    return pts, faces, mi
+
+
+def sofa_geos(cu, cv, f, L, D, n):
+    """Upholstered sofa or lounge chair facing f: tapered walnut legs, an upholstered base, square arms, n seat and
+    n back cushions (seat 0.45, arms 0.62, back 0.78). Returns (seat-object, back-object) geometry; index 0 is the
+    upholstery, 1 the walnut."""
+    a, b, z = L / 2, D / 2, F2
+    parts = [(tleg(sa * (a - 0.07), sb * (b - 0.07), z, z + 0.12, 0.014, 0.022), 1) for sa in (-1, 1) for sb in (-1, 1)]
+    parts += [(box_geo(-a, a, -b, b, z + 0.12, z + 0.30), 0)]
+    parts += [(pbox(s0, s1, -b, b, z + 0.30, z + 0.62, 0.035), 0) for (s0, s1) in ((-a, -a + 0.15), (a - 0.15, a))]
+    w = (L - 0.30) / n
+    cush = [(-a + 0.15 + k * w + 0.004, -a + 0.15 + (k + 1) * w - 0.004) for k in range(n)]
+    parts += [(pbox(s0, s1, -b + 0.34, b, z + 0.30, z + 0.45, 0.03), 0) for (s0, s1) in cush]
+    back = [(pbox(-a, a, -b, -b + 0.18, z + 0.30, z + 0.78, 0.04), 0)]
+    back += [(pbox(s0, s1, -b + 0.17, -b + 0.34, z + 0.45, z + 0.75, 0.04), 0) for (s0, s1) in cush]
+    return fr(cu, cv, f, jm(*parts)), fr(cu, cv, f, jm(*back))
+
+
+def coffee_geo(cu, cv):
+    """Round walnut coffee table: 0.96 m top, apron ring, four tapered legs."""
+    parts = [ring_geo(cu, cv, F2 + 0.385, F2 + 0.42, 0.48, n=40),
+             ring_geo(cu, cv, F2 + 0.32, F2 + 0.385, 0.42, 0.39, n=40)]
+    for k in range(4):
+        t = math.pi / 4 + k * math.pi / 2
+        parts.append(tleg(cu + 0.34 * math.cos(t), cv + 0.34 * math.sin(t), F2, F2 + 0.385, 0.013, 0.022))
+    return join(*parts)
+
+
+def flag_geo(pu, pv, zt, eu, ev, design, ns=22, nt=26):
+    """Flag hanging limp from a pole at (pu, pv): the hoist runs 1.30 m down the pole from zt, the cloth falls in
+    three folds to about 0.5 m out from the pole along (eu, ev) and the fly corner hangs 0.45 m below the hoist
+    foot; the last row and column are the fringe. design(s, t) gives the material index at flag coordinates s
+    (hoist to fly) and t (top to bottom), the fringe beyond 1."""
+    nu, nv = -ev, eu
+    S = [1.06 * i / ns for i in range(ns + 1)]
+    T = [1.04 * j / nt for j in range(nt + 1)]
+
+    def P(s, t):
+        sc, tc = min(s, 1.0), min(t, 1.0)
+        a = 0.02 + s * (0.52 - 0.22 * tc)
+        off = 0.045 * math.sin(3 * math.pi * sc + 0.6) * (0.3 + 0.7 * tc) * min(1.0, 4 * sc)
+        return (pu + eu * a + nu * off, pv + ev * a + nv * off, zt - t * (1.30 + 0.45 * sc))
+    pts = [P(s, t) for t in T for s in S]
+    faces, mi = [], []
+    for j in range(nt):
+        for i in range(ns):
+            k = j * (ns + 1) + i
+            faces.append((k, k + 1, k + ns + 2, k + ns + 1))
+            mi.append(design((S[i] + S[i + 1]) / 2, (T[j] + T[j + 1]) / 2))
+    return pts, faces, mi
+
+
+def us_design(s, t):
+    if s > 1.0 or t > 1.0:
+        return 3
+    if s < 0.40 and t < 7 / 13:
+        return 2
+    return int(t * 13) % 2
+
+
+def purdue_design(s, t):
+    if s > 1.0 or t > 1.0:
+        return 1
+    r = math.hypot((s - 0.5) / 0.19, (t - 0.5) / 0.24)
+    return 1 if r < 0.72 or 0.84 < r < 1.0 else 0
+
+
+def pole_geo(pu, pv, zt):
+    """Brass indoor flag pole: weighted disc stand, collar, pole, ball and spear finial."""
+    return join(ring_geo(pu, pv, F2, F2 + 0.035, 0.20, n=32), ring_geo(pu, pv, F2 + 0.035, F2 + 0.11, 0.045, n=16),
+                ring_geo(pu, pv, F2 + 0.11, zt + 0.10, 0.016, n=12), sphere_geo(pu, pv, zt + 0.135, 0.035, 12, 6),
+                cone_geo(pu, pv, zt + 0.165, zt + 0.32, 0.03, 12))
+
+
+def star_base(cu, cv):
+    """Swivel-chair column on a five-arm base with ball casters (replaces the first-pass 0.64 m brass drum)."""
+    parts = [ring_geo(cu, cv, F2 + 0.10, F2 + 0.42, 0.028, n=16), ring_geo(cu, cv, F2 + 0.07, F2 + 0.13, 0.06, n=20)]
+    for k in range(5):
+        t = 2 * math.pi * k / 5 + 0.3
+        f = (math.cos(t), math.sin(t))
+        parts.append(cbox(cu, cv, f, -0.022, 0.022, 0.04, 0.32, F2 + 0.07, F2 + 0.11))
+        parts.append(sphere_geo(cu + 0.31 * f[0], cv + 0.31 * f[1], F2 + 0.032, 0.03, 10, 6))
+    return join(*parts)
+
+
+def sv(a, b):
+    return tuple(sorted((a, b)))
+
+
+def desk(g, wood, brass, lea, green, sage, log):
+    """Pedestal desk (first pass: a 0.10 m slab on two plain boxes): a 45 mm walnut top, pedestals on recessed
+    plinths with three drawers and brass pulls on the President's side, a centre drawer and a modesty panel; the
+    President's chair gets a leather seat and raked back, walnut arms and a five-arm swivel base; the guest chairs
+    become sage-upholstered walnut armchairs (puhistphot 422). Sizes estimated."""
+    top = g("HOVD_Pres_Desk_Top")
+    e = ext([top])
+    zt = e[5]
+    zu = zt - 0.045
+    peds = sorted([g("HOVD_Pres_Desk_Ped_L"), g("HOVD_Pres_Desk_Ped_R")], key=lambda o: ctr([o])[0])
+    pe = [ext([o]) for o in peds]
+    seat = g("HOVD_Pres_Chair_Seat")
+    cu, cv = ctr([seat])[:2]
+    side = 1.0 if cv > (e[2] + e[3]) / 2 else -1.0
+    pres = lambda q: q[3] if side > 0 else q[2]  # pedestal face toward the President
+    vis = lambda q: q[2] if side > 0 else q[3]  # and toward the visitors
+    remesh(top, box_geo(e[0], e[1], e[2], e[3], zu, zt), wood)
+    k0, k1 = pe[0][1], pe[1][0]  # knee space
+    extra = []
+    if k1 - k0 > 0.2:
+        bv = (vis(pe[0]) + vis(pe[1])) / 2
+        fv = (pres(pe[0]) + pres(pe[1])) / 2
+        km = (k0 + k1) / 2
+        extra = [(box_geo(k0, k1, *sv(bv + side * 0.03, bv + side * 0.05), F2 + 0.22, zu), 0),
+                 (box_geo(k0, k1, *sv(fv - side * 0.03, fv), zu - 0.075, zu), 0),
+                 (box_geo(km - 0.06, km + 0.06, *sv(fv, fv + side * 0.018), zu - 0.045, zu - 0.03), 1)]
+    for i, (o, q) in enumerate(zip(peds, pe)):
+        u0, u1, v0, v1 = q[:4]
+        fv, uc = pres(q), (u0 + u1) / 2
+        parts = [(box_geo(u0, u1, v0, v1, F2 + 0.06, zu), 0),
+                 (box_geo(u0 + 0.03, u1 - 0.03, v0 + 0.03, v1 - 0.03, F2, F2 + 0.06), 0)]
+        for (d0, d1) in ((0.07, 0.27), (0.29, 0.49), (0.51, zu - F2 - 0.015)):
+            zc = F2 + (d0 + d1) / 2
+            parts.append((box_geo(u0 + 0.02, u1 - 0.02, *sv(fv, fv + side * 0.012), F2 + d0, F2 + d1), 0))
+            parts.append((box_geo(uc - 0.05, uc + 0.05, *sv(fv + side * 0.012, fv + side * 0.03), zc - 0.01,
+                                  zc + 0.01), 1))
+        remesh(o, jm(*(parts + (extra if i == 0 else []))), [wood, brass])
+    restyle([g("HOVD_Pres_Desk_Blotter")], green)
+    se = g("HOVD_Pres_Desk_Seal")
+    q = ext([se])
+    remesh(se, ring_geo((q[0] + q[1]) / 2, (q[2] + q[3]) / 2, q[4], q[4] + 0.012, 0.06, n=24), brass)
+    f = (0.0, -side)
+    remesh(seat, fr(cu, cv, f, pbox(-0.27, 0.27, -0.24, 0.27, F2 + 0.42, F2 + 0.53, 0.035)), lea)
+    remesh(g("HOVD_Pres_Chair_Back"), join(cbox(cu, cv, f, -0.26, 0.26, -0.34, -0.22, F2 + 0.53, F2 + 1.16, 0.08),
+                                           cbox(cu, cv, f, -0.25, 0.25, -0.43, -0.29, F2 + 1.12, F2 + 1.21)), lea)
+    for nm, sa in (("L", -1.0), ("R", 1.0)):
+        a0, a1 = sv(sa * 0.255, sa * 0.335)
+        p0, p1 = sv(sa * 0.26, sa * 0.31)
+        remesh(g("HOVD_Pres_Chair_Arm_" + nm), join(cbox(cu, cv, f, a0, a1, -0.20, 0.22, F2 + 0.64, F2 + 0.675),
+                                                    cbox(cu, cv, f, p0, p1, 0.13, 0.17, F2 + 0.46, F2 + 0.64),
+                                                    cbox(cu, cv, f, p0, p1, -0.17, -0.13, F2 + 0.46, F2 + 0.64)), wood)
+    remesh(g("HOVD_Pres_Chair_Base"), star_base(cu, cv), brass)
+    for sd in ("L", "R"):
+        st = g("HOVD_Pres_Guest_Seat_" + sd)
+        c = ctr([st])
+        p = chair_parts(c[0], c[1], (0.0, side), 0.58, 0.90)
+        remesh(g("HOVD_Pres_Guest_Legs_" + sd), join(p["frame"], p["arm_l"], p["arm_r"]), wood)
+        remesh(st, p["seat"], sage)
+        remesh(g("HOVD_Pres_Guest_Back_" + sd), p["back"], sage)
+    log["desk"] = {"top": [round(x, 3) for x in e], "peds": [[round(x, 3) for x in q[:4]] for q in pe],
+                   "knee": [round(k0, 3), round(k1, 3)], "side": side, "chair": [round(cu, 3), round(cv, 3)]}
+
+
+def fireplace(g, stone, soot, log):
+    """Limestone chimney-piece in place of the first-pass 2.0 m block: a breast at least 0.36 m deep, pilasters with
+    plinths and capitals, an architrave round a 0.90 x 0.78 m opening, a frieze tablet, a moulded shelf at 1.17 m, a
+    raised overmantel panel and a hearth slab; a sooted firebox and a low bed of coals. No photograph of this
+    fireplace has been found: form and sizes are estimates."""
+    m = g("HOVD_Pres_Fireplace_Mantel")
+    u0, u1, v0, v1, _, z1 = ext([m])
+    cu, vf = (u0 + u1) / 2, v0 + max(v1 - v0, 0.36)
+    ow, oh, zs = min(0.90, u1 - u0 - 0.70), 0.78, F2 + 1.17
+    o0, o1, zo, zh = cu - ow / 2, cu + ow / 2, F2 + oh, F2 + 0.03
+    P = [box_geo(u0 - 0.10, u1 + 0.10, v0, vf + 0.40, F2, zh),  # hearth
+         box_geo(u0 + 0.02, o0, v0, vf, zh, zs - 0.09), box_geo(o1, u1 - 0.02, v0, vf, zh, zs - 0.09),
+         box_geo(o0, o1, v0, vf, zo, zs - 0.09),  # breast and frieze
+         box_geo(o0 - 0.06, o0, vf, vf + 0.015, zh, zo), box_geo(o1, o1 + 0.06, vf, vf + 0.015, zh, zo),
+         box_geo(o0 - 0.06, o1 + 0.06, vf, vf + 0.015, zo, zo + 0.06),  # architrave
+         box_geo(cu - 0.28, cu + 0.28, vf, vf + 0.015, zo + 0.10, zs - 0.13),  # frieze tablet
+         box_geo(u0 - 0.03, u1 + 0.03, v0, vf + 0.07, zs - 0.09, zs - 0.05),  # bed mould
+         box_geo(u0 - 0.06, u1 + 0.06, v0, vf + 0.10, zs - 0.05, zs)]  # shelf
+    for (a0, a1) in ((u0, u0 + 0.20), (u1 - 0.20, u1)):
+        P += [box_geo(a0, a1, vf, vf + 0.035, zh + 0.10, zs - 0.21),
+              box_geo(a0 - 0.012, a1 + 0.012, vf, vf + 0.05, zh, zh + 0.10),
+              box_geo(a0 - 0.012, a1 + 0.012, vf, vf + 0.05, zs - 0.21, zs - 0.15)]
+    over = z1 > zs + 0.30
+    if over:
+        P += [box_geo(u0 + 0.08, u1 - 0.08, v0, v0 + 0.10, zs, z1 - 0.05),
+              box_geo(u0 + 0.22, u1 - 0.22, v0 + 0.10, v0 + 0.125, zs + 0.14, z1 - 0.19),
+              box_geo(u0 + 0.05, u1 - 0.05, v0, v0 + 0.14, z1 - 0.05, z1)]
+    remesh(m, join(*P), stone)
+    vb = v0 + 0.06
+    remesh(g("HOVD_Pres_Firebox"), join(box_geo(o0, o1, v0 + 0.03, vb, zh, zo), box_geo(o0, o0 + 0.03, vb, vf, zh, zo),
+                                        box_geo(o1 - 0.03, o1, vb, vf, zh, zo), box_geo(o0, o1, vb, vf, zo - 0.03, zo),
+                                        box_geo(o0 + 0.03, o1 - 0.03, vb, vf, zh, zh + 0.015)), soot)
+    em = g("HOVD_Pres_Embers")
+    glow = em.material_slots[0].material if em.material_slots and em.material_slots[0].material else soot
+    w, d = (ow - 0.30) / 6, (vf - vb - 0.16) / 3
+    remesh(em, join(*[box_geo(o0 + 0.15 + i * w, o0 + 0.15 + (i + 0.8) * w, vb + 0.08 + j * d, vb + 0.08 + (j + 0.8) * d,
+                              zh + 0.015, zh + 0.03 + 0.012 * ((3 * i + 5 * j) % 4)) for i in range(6) for j in range(3)]),
+           glow)
+    ck = g("HOVD_Pres_Mantel_Clock")
+    q = ext([ck])
+    dk = q[3] - q[2]
+    vc = min(v0 + 0.115 + dk / 2, vf + 0.09 - dk / 2) if over else (v0 + vf + 0.10) / 2
+    shift([ck], cu - (q[0] + q[1]) / 2, vc - (q[2] + q[3]) / 2, zs - q[4])
+    log["fireplace"] = {"mantel_fp": [round(x, 3) for x in (u0, u1, v0, v1, z1)], "front_v": round(vf, 3),
+                        "opening": [round(o0, 3), round(o1, 3), round(zo, 3)], "shelf_z": round(zs, 3),
+                        "overmantel": over}
+
+
+def pres_furniture(coll, g, log):
+    """r02 President's office furniture (see the section note above): each first-pass part remeshed in place."""
+    wood = mat_noise("HOVD2_Pres_Walnut", (0.12, 0.06, 0.032), 0.35, 25.0, 0.2)
+    sage = mat_noise("HOVD2_Upholstery_Sage", (0.30, 0.36, 0.26), 0.85, 30.0, 0.12)
+    lea = mat_noise("HOVD2_Pres_Leather", (0.06, 0.035, 0.025), 0.4, 14.0, 0.15)
+    brass = new_mat("HOVD2_Pres_Brass", (0.62, 0.45, 0.20), 0.32, 1.0)[0]
+    green = mat_noise("HOVD2_Desk_Blotter", (0.03, 0.08, 0.05), 0.6, 12.0, 0.1)
+    soot = new_mat("HOVD2_Firebox_Soot", (0.02, 0.018, 0.016), 0.9)[0]
+    fab = {k: new_mat("HOVD2_Flag_" + k, c, r, mt)[0] for (k, c, r, mt) in (
+        ("Red", (0.42, 0.035, 0.045), 0.7, 0.0), ("White", (0.74, 0.73, 0.69), 0.7, 0.0),
+        ("Navy", (0.025, 0.04, 0.14), 0.7, 0.0), ("Gold", (0.62, 0.45, 0.16), 0.45, 0.35),
+        ("Black", (0.018, 0.018, 0.02), 0.6, 0.0))}
+    s, b = sofa_geos(19.48, 4.55, (0.0, -1.0), 2.10, 0.88, 2)
+    remesh(g("HOVD_Chesterfield_Sofa_Seat"), s, [sage, wood])
+    remesh(g("HOVD_Chesterfield_Sofa_Back"), b, [sage])
+    s, b = sofa_geos(17.80, 2.95, (1.0, 0.0), 0.84, 0.84, 1)
+    remesh(g("HOVD_Chesterfield_Chair_Seat"), s, [sage, wood])
+    remesh(g("HOVD_Chesterfield_Chair_Back"), b, [sage])
+    remesh(g("HOVD_Coffee_Table"), coffee_geo(19.48, 3.0), wood)
+    desk(g, wood, brass, lea, green, sage, log)
+    mt = g("HOVD_Pres_Fireplace_Mantel")
+    stone = mt.material_slots[0].material if mt.material_slots else None
+    if stone is None:
+        stone = mat_noise("HOVD2_Mantel_Limestone", (0.62, 0.58, 0.50), 0.7, 8.0, 0.15)
+    fireplace(g, stone, soot, log)
+    k = math.hypot(1.0, 0.36)
+    flags = []
+    for old, new, tu, eu, design, mats in (("US", "US", 20.78, 1.0, us_design, ("Red", "White", "Navy", "Gold")),
+                                          ("IN", "Purdue", 18.18, -1.0, purdue_design, ("Black", "Gold"))):
+        pole, ban = g("HOVD_Flag_%s_Pole" % old), g("HOVD_Flag_%s_Banner" % old)
+        remesh(pole, pole_geo(tu, 10.1, F2 + 2.40), brass)
+        remesh(ban, flag_geo(tu, 10.1, F2 + 2.40, eu / k, -0.36 / k, design), [fab[n] for n in mats], True)
+        pole.name, ban.name = "HOVD_Flag_%s_Pole" % new, "HOVD_Flag_%s_Banner" % new
+        flags.append(ban.name)
+    log["pres_furniture"] = {"sofa": [19.48, 4.55, 2.10, 0.88], "lounge_chair": [17.80, 2.95, 0.84],
+                             "coffee_table": [19.48, 3.0, 0.96], "flags": flags}
 
 
 def restyle(obs, mat):
@@ -327,17 +626,27 @@ def join(*parts):
 
 
 def remesh(o, geo, mat, smooth=False):
-    """Replace the mesh of o by geo = ((u, v, z) points, faces), stored in o's local frame, with the material mat."""
-    pts, faces = geo
+    """Replace the mesh of o by geo = ((u, v, z) points, faces[, per-face material indices]), stored in o's local
+    frame, with the material mat (or a list of materials indexed by geo[2]); face normals recalculated."""
+    pts, faces = geo[0], geo[1]
+    mats = list(mat) if isinstance(mat, (list, tuple)) else [mat]
     inv = o.matrix_world.inverted()
     me = bpy.data.meshes.new(o.name + "_SP2")
     me.from_pydata([inv @ Vector(W(*p)) for p in pts], [], faces)
-    me.materials.append(mat)
+    for m in mats:
+        me.materials.append(m)
+    if len(geo) > 2:
+        me.polygons.foreach_set("material_index", [int(k) for k in geo[2]])
     me.polygons.foreach_set("use_smooth", [smooth] * len(me.polygons))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
     me.update()
     o.data = me
-    for sl in o.material_slots:
-        sl.material = mat
+    for i, sl in enumerate(o.material_slots):
+        sl.material = mats[min(i, len(mats) - 1)]
 
 
 def ring_geo(cu, cv, z0, z1, r1, r0=0.0, n=48):

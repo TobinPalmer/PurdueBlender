@@ -7,7 +7,7 @@ measured window bands (G 0.02, F01 3.99, F02 7.97, F03 11.60, F03 ceiling 13.75)
 """
 import math
 import bpy
-from build_hovde_hall_sp_lib import MB, box, Plane, lbox, wall, lathe, W
+from build_hovde_hall_sp_lib import MB, box, Plane, lbox, wall, lathe, W, new_mat
 from build_hovde_hall_sp_ext_a import Mirror, MC, BW, beam
 from build_hovde_hall_sp_place import ext as fp_ext
 
@@ -464,6 +464,43 @@ def bookcase(t, u0, u1, v0, v1, z0, h, inward):
             i += 1
 
 
+def fluted_strip(m, pl, a, z0, z1, w=0.40, n=8):
+    """Fluted pilaster strip on the walnut panelling (puhistphot 784, 576, 422: the President's office in the
+    1960s): a plinth on the skirting, a dark backing board and n reeds running up to the panelling ledge."""
+    lbox(m, pl, a - w / 2 - 0.015, a + w / 2 + 0.015, 0.0, 0.07, z0, z0 + 0.18, "wood_dark", "b")
+    lbox(m, pl, a - w / 2, a + w / 2, 0.03, 0.042, z0 + 0.18, z1, "wood_dark", "b")
+    p = (w - 0.02) / n
+    for k in range(n):
+        f0 = a - w / 2 + 0.01 + k * p
+        lbox(m, pl, f0 + 0.2 * p, f0 + 0.8 * p, 0.042, 0.06, z0 + 0.18, z1, "panel", "b")
+
+
+# generic flat paint shapes for the office painting, (material, depth, polygon in canvas fractions)
+PAINT = [("paint_umber", 0.051, [(0.0, 0.0), (1.0, 0.0), (1.0, 0.14), (0.0, 0.10)]),
+         ("paint_slate", 0.052, [(0.0, 0.10), (1.0, 0.14), (1.0, 0.36), (0.80, 0.52), (0.60, 0.60), (0.42, 0.57),
+                                  (0.20, 0.44), (0.0, 0.28)]),
+         ("paint_sun", 0.052, [(0.22 + 0.07 * math.cos(2 * math.pi * k / 16), 0.76 + 0.11 * math.sin(2 * math.pi * k / 16))
+                                for k in range(16)])]
+for (_x0, _x1, _y0, _y1, _pt) in ((0.55, 0.585, 0.48, 0.78, True), (0.595, 0.625, 0.47, 0.88, True),
+                                  (0.635, 0.675, 0.46, 0.74, False), (0.685, 0.715, 0.44, 0.83, True),
+                                  (0.725, 0.765, 0.42, 0.68, False), (0.775, 0.80, 0.40, 0.62, False)):
+    PAINT.append(("paint_cream", 0.053, [(_x0, _y0), (_x1, _y0), (_x1, _y1)] + ([((_x0 + _x1) / 2, _y1 + 0.05)] if _pt else [])
+                  + [(_x0, _y1)]))
+
+
+def painting(t, pl, ac, zb, cw=1.60, ch=1.00, fw=0.09, d0=0.03):
+    """Large framed modern painting (puhistphot 576 and 422, the President's office in the 1960s: a landscape with
+    a cluster of pale towers on a dark hill against an ochre ground, in a wide light frame). Generic flat paint
+    shapes; the painting is not identified; size and position estimated."""
+    a0 = ac - cw / 2
+    for (b0, b1, z0, z1) in ((a0 - fw, a0 + cw + fw, zb - fw, zb), (a0 - fw, a0 + cw + fw, zb + ch, zb + ch + fw),
+                             (a0 - fw, a0, zb, zb + ch), (a0 + cw, a0 + cw + fw, zb, zb + ch)):
+        lbox(t, pl, b0, b1, d0, d0 + 0.05, z0, z1, "frame_pale", "b")
+    lbox(t, pl, a0, a0 + cw, d0 + 0.01, d0 + 0.02, zb, zb + ch, "paint_ochre", "blrzZ")
+    for mat, d, poly in PAINT:
+        t.face([pl.P(a0 + x * cw, d, zb + y * ch) for (x, y) in poly], mat, pl.nd(1))
+
+
 def presidents(t, pan, rad):
     z0, zp = 7.97, 10.40
     panelling(pan, [("v", 1.2, 1, 15.6, 23.4)], z0, zp)
@@ -480,6 +517,30 @@ def presidents(t, pan, rad):
     lathe(t, 19.48, 5.95, [(0.05, 10.95), (0.45, 11.0), (0.52, 11.12), (0.10, 11.20)], 20, "brass", True, False,
           True)
     box(t, 19.47, 19.49, 5.94, 5.96, 11.20, 11.30, "brass", "z")
+    # r02: fluted pilaster strips and the large painting (puhistphot 784, 576, 422); positions estimated, kept
+    # clear of the first-pass furniture already placed by build_hovde_hall_sp_place
+
+    def fx(name, default):
+        o = bpy.data.objects.get(name)
+        return fp_ext([o]) if o is not None and o.type == "MESH" else default
+    mu0, mu1 = fx("HOVD_Pres_Fireplace_Mantel", (18.5, 20.5))[:2]
+    cr = fx("HOVD_Pres_Interpretive_Records_Credenza", (15.6, 16.1, 7.3, 9.7, z0, z0 + 0.9))
+    ib = fx("HOVD_Pres_Interpretive_Bookcase_Carcass", (22.9, 23.4, 4.6, 7.3, z0, z0 + 2.1))
+    pc, pw, pu15, pu23 = Plane("v", 1.2, 1), Plane("v", 10.7, -1), Plane("u", 15.6, 1), Plane("u", 23.4, -1)
+    strips = [(pc, max(15.9, mu0 - 0.45)), (pc, min(23.1, mu1 + 0.45)), (pw, 18.18), (pw, 20.78)]
+    if cr[2] - 5.0 > 0.6:
+        strips.append((pu15, (5.0 + cr[2]) / 2))
+    if cr[3] < 10.1:
+        strips.append((pu15, 10.38))
+    if ib[2] - 2.73 > 0.6:
+        strips.append((pu23, (2.73 + ib[2]) / 2))
+    if 8.3 - ib[3] > 0.5:
+        strips.append((pu23, (ib[3] + 8.3) / 2))
+    for pl, a in strips:
+        fluted_strip(pan, pl, a, z0, zp)
+    painting(t, pu15, (cr[2] + cr[3]) / 2, min(cr[5] + 0.28, zp - 0.10 - 0.09 - 1.00))
+    return {"strips": [round(a, 2) for _, a in strips], "credenza": [round(x, 2) for x in cr],
+            "bookcase": [round(x, 2) for x in ib], "mantel_u": [round(mu0, 2), round(mu1, 2)]}
 
 
 # ---------------------------------------------------------------- furniture (linked duplicates)
@@ -575,6 +636,11 @@ def build_interior(M, coll, parent, build):
     mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
     mb["rad"].name, mb["art"].name = "HOVD2_Radiators", "HOVD2_Lobby_Portrait_Canvases"
     mb["pf"].name = "HOVD2_Portraits_And_Plaque"
+    for k, c, r, mt in (("frame_pale", (0.60, 0.60, 0.56), 0.35, 0.3), ("paint_ochre", (0.50, 0.33, 0.13), 0.6, 0.0),
+                        ("paint_slate", (0.09, 0.11, 0.15), 0.6, 0.0), ("paint_sun", (0.80, 0.66, 0.34), 0.6, 0.0),
+                        ("paint_cream", (0.78, 0.74, 0.62), 0.6, 0.0), ("paint_umber", (0.26, 0.17, 0.08), 0.6, 0.0)):
+        if k not in M:
+            M[k] = new_mat("HOVD2_Office_" + k.title().replace("_", ""), c, r, mt)[0]
     for nw in (False, True):
         g = (lambda k: Mirror(mb[k])) if nw else (lambda k: mb[k])
         wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw)

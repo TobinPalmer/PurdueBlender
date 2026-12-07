@@ -97,6 +97,8 @@ VIEWS = [
          mode="int", note="President's office from the anteroom door: desk, flags, bookcase, sofa"),
     look("i_presidents_rev", "interior", W(22.9, 10.2, F[2] + 1.6), W(17.0, 1.4, F[2] + 1.0), ("h", 84.0),
          mode="int", note="President's office toward the fireplace wall"),
+    look("i_presidents_w", "interior", W(23.0, 3.2, F[2] + 1.6), W(15.6, 8.6, F[2] + 1.3), ("h", 80.0),
+         mode="int", note="President's office toward the SE side wall: credenza, painting, desk, Purdue flag"),
     look("i_trustees", "interior", W(38.4, 4.89, F[2] + 1.6), W(26.0, 4.89, F[2] + 1.0), ("h", 72.0),
          mode="int", note="Trustees' Room along the table (cf. e-Archives pada/197)"),
     look("i_trustees_rev", "interior", W(26.5, 1.8, F[2] + 1.6), W(38.0, 7.6, F[2] + 1.0), ("h", 84.0),
