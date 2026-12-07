@@ -1260,21 +1260,6 @@
    "local_path": "audit/stewart_center/second_pass/sources/indiana_ortho_2018_leafoff.jpg"
   },
   {
-   "id": "academy_park_north_2017",
-   "url": "https://www.google.com/maps/@40.4254,-86.9122,3a,75y,220h,90t",
-   "page": "research/second_pass/buildings/purdue_memorial_union/sources/maps_northwest_2017.png",
-   "provider": "PurdueBlender PMU repository source (Google Maps contributor Frank Salek, Oct 2017)",
-   "author": "Frank Salek (retained from PMU dossier)",
-   "license": "reference only",
-   "retrieved": "2026-12-07",
-   "captured": "2017-10",
-   "shows": [
-    "exterior: ground-level view from Academy Park Clapping Circle looking SSW at Stewart Center NE block north end: added 1H08 north vestibule with curved red fabric awning, concrete ADA ramp & metal railings, NE wing north/east brick walls with pale limestone base/belt and multi-pane white-sash windows, fly tower behind"
-   ],
-   "viewpoint": "ground, Academy Park Clapping Circle (NE of NE block), eye level, looking SSW (~220 deg)",
-   "local_path": "audit/stewart_center/second_pass/sources/academy_park_north_2017.jpg"
-  },
-  {
    "id": "wm_hawkins_se_oblique",
    "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
@@ -1453,6 +1438,36 @@
    ],
    "viewpoint": "interior, eye level",
    "local_path": "audit/stewart_center/second_pass/sources/wa_studorgs_lgbtq_sheet.jpg"
+  },
+  {
+   "id": "pulibraries_150_pavilions_crop",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/150",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/150",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pulibraries)",
+   "author": "Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "1982",
+   "shows": [
+    "exterior detail (1:1 crop from 4114x2958 master): SW pavilion 1H17 (left) and Main Bay 8 + SE pavilion 1H16 (right), proving both pavilions have 2-2-2 3F windows, light-grey vertically ribbed spandrels (~4.1-6.0 m) hiding the +5.2 2F slab, 2-light transoms (~3.2-4.1 m), glazed double doors (~1.1-3.1 m), and 2-light upper glazing (~6.0-8.1 m) with interior shades"
+   ],
+   "viewpoint": "elevated south across State Street, 1:1 crop of SW and SE pavilions, looking north",
+   "local_path": "audit/stewart_center/second_pass/sources/pulibraries_150_pavilions_crop.jpg"
+  },
+  {
+   "id": "pced_academy_park_stew_ne",
+   "url": "https://www.purdue.edu/operations/pced/wp-content/uploads/sites/18/2026/03/Academy-Park-GG.jpg",
+   "page": "https://www.purdue.edu/operations/pced/venue/academy-park/",
+   "provider": "Purdue Conferences and Event Development (PCED)",
+   "author": "Purdue University",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "unknown (modern, post-2017)",
+   "shows": [
+    "exterior: ground-level view from Academy Park Clapping Circle looking SSW: PMU NW wing on far left (with red awning); Stewart Center Loeb fly tower in center background; Stewart Center NE block north end on right (two red clay-tile hipped wings, pale limestone ground-storey facade at Y=30.23 with two pairs of white-framed glazed double doors & transom — no protruding porch block and no red awning — plus north concrete steps, railings, and ramp)"
+   ],
+   "viewpoint": "ground, north spoke of Academy Park Clapping Circle (~X=61, Y=74), eye level, looking SSW (~195-215 deg)",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_academy_park_stew_ne.jpg"
   }
  ]
 }

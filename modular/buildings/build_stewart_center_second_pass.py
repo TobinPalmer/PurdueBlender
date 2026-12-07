@@ -1877,15 +1877,85 @@ box('TeamStore', 'Shelf', 24.5, 25.1, -45.8, -37.0, Z1, Z1 + 2.4)
 box('TeamStore', 'Shelf', 11.25, 11.8, -45.8, -37.0, Z1, Z1 + 2.4)
 box('TeamStore', 'WoodPanel', 21.0, 24.2, -35.3, -34.6, Z1, Z1 + 1.0)
 box('TeamStore', 'TableTop', 20.95, 24.25, -35.35, -34.55, Z1 + 1.0, Z1 + 1.04)
-box('TeamStore', 'BlackMatte', 11.2, 25.0, -33.2, -33.15, 3.7, 4.3)
-troffers(11.3, 24.9, -45.9, -33.4, Z_C1, sx=3.4, sy=2.6)
-# South entrance lobby (X 25.55..39.7): benches, planters (E)
+# STEW 110 (interior_layout.md section 2, PLAN oep_stew_1f_se_aed_plan, PHOTO pmu_workshop_20): full-height
+# dark-framed clear-glass corridor storefront with a black / gold "OFFICIAL STORE" header and black kick band,
+# NW storage room 110A, recessed linear / can lights; rack and mannequin layout estimated
+for u0, u1 in ((14.8, 18.8), (20.8, 24.8)):                                        # storefront, centre doorway
+    glazing('S', -33.15, u0, u1, Z1, 3.1, ncol=2, fmat='SteelBlack', group='TeamStore')
+    box('TeamStore', 'BlackMatte', u0, u1, -33.00, -32.86, Z1, Z1 + 0.30)            # kick band
+for u0, u1 in ((14.62, 14.8), (18.8, 18.98), (20.62, 20.8), (24.8, 24.98)):          # black jamb casings
+    box('TeamStore', 'SteelBlack', u0, u1, -33.17, -32.64, Z1, 3.1)
+box('TeamStore', 'BlackMatte', 14.62, 24.98, -33.17, -32.62, 3.1, 4.0)               # header band
+box('TeamStore', 'GoldWall', 15.4, 24.2, -32.62, -32.605, 3.25, 3.6)                # gold lettering band
+ptn('X', -36.9, 11.1, 13.6, Z1, Z_C1, [(12.0, 13.0, Z1, Z1 + 2.2)], mat='PlasterWhite', group='TeamStore')
+ptn('Y', 13.6, -36.9, -33.15, Z1, Z_C1, mat='PlasterWhite', group='TeamStore')      # 110A storage
+mat_plain('ApparelGold', (0.55, 0.42, 0.17), rough=0.9)
+mat_plain('ApparelBlack', (0.025, 0.025, 0.028), rough=0.9)
+mat_plain('ApparelGrey', (0.32, 0.32, 0.33), rough=0.9)
+APPAREL = ('ApparelBlack', 'ApparelGold', 'ApparelGrey')
+for k, (cx, cy) in enumerate(((15.9, -42.3), (19.3, -42.3), (22.9, -42.3))):       # round apparel racks
+    cyl('TeamStore', 'FrameSilver', cx, cy, 0.30, 0.30, Z1, Z1 + 0.03, seg=16)
+    cyl('TeamStore', 'FrameSilver', cx, cy, 0.025, 0.025, Z1 + 0.03, Z1 + 1.28, seg=8)
+    ring('TeamStore', 'FrameSilver', cx, cy, 0.56, 0.56, 0.025, Z1 + 1.25, Z1 + 1.28, seg=20)
+    for i in range(16):
+        a = 2 * PI * i / 16
+        obox('TeamStore', APPAREL[(i + k) % 3], cx + 0.50 * math.cos(a), cy + 0.50 * math.sin(a),
+             Z1 + 0.50, Z1 + 1.24, 0.22, 0.025, a)
+for cx, m in ((15.7, 'ApparelBlack'), (23.9, 'ApparelGold')):                       # window mannequins
+    cy = -33.75
+    cyl('TeamStore', 'SteelBlack', cx, cy, 0.18, 0.18, Z1, Z1 + 0.03, seg=16)
+    cyl('TeamStore', 'FrameSilver', cx, cy, 0.015, 0.015, Z1 + 0.03, Z1 + 0.85, seg=8)
+    cyl('TeamStore', 'PlasterWhite', cx, cy, 0.15, 0.10, Z1 + 0.85, Z1 + 1.05, seg=16)
+    cyl('TeamStore', m, cx, cy, 0.19, 0.12, Z1 + 1.05, Z1 + 1.55, seg=16)
+    cyl('TeamStore', 'PlasterWhite', cx, cy, 0.05, 0.05, Z1 + 1.55, Z1 + 1.63, seg=8)
+    cyl('TeamStore', 'PlasterWhite', cx, cy, 0.08, 0.11, Z1 + 1.63, Z1 + 1.85, seg=12)
+    for sx in (-1, 1):
+        box('TeamStore', m, cx + sx * 0.215 - 0.035, cx + sx * 0.215 + 0.035, cy - 0.04, cy + 0.04,
+            Z1 + 1.0, Z1 + 1.52)
+for k in range(5):                                                                 # recessed linear lights
+    yy = -45.0 + 2.4 * k
+    box('Lights', 'LightPanel', 13.9, 24.7, yy - 0.05, yy + 0.05, Z_C1 - 0.015, Z_C1)
+for i in range(9):                                                                 # cans along the storefront
+    cyl('Lights', 'Downlight', 14.5 + 1.25 * i, -34.2, 0.09, 0.09, Z_C1 - 0.01, Z_C1, seg=12)
+box('Lights', 'LightPanel', 12.05, 12.65, -35.6, -34.4, Z_C1 - 0.02, Z_C1)           # 110A
+# South entrance lobby 1H21 (X 25.55..40.15; interior_layout.md section 2, PLAN oep_stew_1f_se_aed_plan, PHOTO
+# pmu_workshop_20): four free-standing square columns in warm beige veined marble on dark red-brown marble
+# bases, cream terrazzo with dark green-grey grid strips and terracotta accent bands, red-brown marble portal at
+# the corridor opening, white acoustic ceiling with flush linear LEDs; benches and planters (E)
+mat_noise('MarbleBeige', (0.72, 0.62, 0.48), (0.56, 0.45, 0.33), scale=3.0, rough=0.25)
+mat_noise('MarbleRed', (0.24, 0.10, 0.07), (0.14, 0.06, 0.04), scale=4.0, rough=0.25)
+mat_noise('TerrazzoCream', (0.80, 0.76, 0.66), (0.70, 0.66, 0.57), scale=40.0, rough=0.3)
+mat_plain('InlayGrid', (0.20, 0.24, 0.22), rough=0.35)
+mat_plain('InlayTerra', (0.52, 0.20, 0.11), rough=0.35)
+for x0, x1, y0, y1 in ((25.55, 39.7, -49.15, -46.3), (25.55, 40.15, -46.3, -33.15)):
+    box('SouthLobby', 'TerrazzoCream', x0, x1, y0, y1, Z1, Z1 + 0.003)
+for k in range(10):                                                                # grid strips N-S
+    xx = 26.3 + 1.5 * k
+    box('SouthLobby', 'InlayGrid', xx - 0.03, xx + 0.03, -49.15 if xx < 39.7 else -46.3, -33.15, Z1 + 0.001,
+        Z1 + 0.005)
+for k in range(11):                                                                # grid strips E-W
+    yy = -48.4 + 1.5 * k
+    box('SouthLobby', 'InlayGrid', 25.55, 39.7 if yy < -46.3 else 40.15, yy - 0.03, yy + 0.03, Z1 + 0.001,
+        Z1 + 0.005)
+for yy in (-46.0, -34.2):                                                          # terracotta accent bands
+    box('SouthLobby', 'InlayTerra', 25.55, 40.15, yy - 0.15, yy + 0.15, Z1 + 0.002, Z1 + 0.006)
+for cx in (30.8, 39.2):                                                            # four marble columns
+    for cy in (-44.2, -35.2):
+        box('SouthLobby', 'MarbleRed', cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, Z1, Z1 + 0.22)
+        box('SouthLobby', 'MarbleBeige', cx - 0.36, cx + 0.36, cy - 0.36, cy + 0.36, Z1 + 0.22, Z_C1)
+for u0, u1 in ((29.7, 30.0), (35.6, 35.9)):                                        # red-brown marble portal
+    box('SouthLobby', 'MarbleRed', u0, u1, -33.23, -33.15, Z1, 3.9)
+box('SouthLobby', 'MarbleRed', 30.0, 35.6, -33.23, -33.15, 3.6, 3.9)
 for xx in (27.6, 32.6):
     box('SouthLobby', 'WoodPanel', xx, xx + 2.4, -36.9, -36.45, Z1, Z1 + 0.45)
 for xx, yy in ((37.4, -39.7), (27.4, -42.6)):
     box('SouthLobby', 'Concrete', xx - 0.8, xx + 0.8, yy - 0.8, yy + 0.8, Z1, Z1 + 0.6)
     box('SouthLobby', 'Foliage', xx - 0.7, xx + 0.7, yy - 0.7, yy + 0.7, Z1 + 0.6, Z1 + 1.4)
-troffers(25.6, 39.6, -45.0, -33.4, Z_C1, sx=3.5, sy=2.8)
+for k in range(7):                                                                 # flush linear LEDs
+    yy = -48.0 + 2.2 * k
+    box('Lights', 'LightPanel', 26.0, 39.3 if yy < -46.3 else 39.8, yy - 0.05, yy + 0.05, Z_C1 - 0.015, Z_C1)
+# SW lobby under the 226 Work Room slab (+5.2, PLAN pmu_plan_second): 2x4 troffers in the 4.49 ceiling (E)
+troffers(-42.7, -29.2, -49.3, -33.4, Z_C1, sx=3.4, sy=2.8)
 
 # ----------------------------------------------------------------------------
 # 22. Boilermaker Station Welcome Center (X 40.15..59.95, Y -45.85..-33.15): first-pass desk, chairs and screen
@@ -1901,6 +1971,26 @@ for ob in fam('STEW_Welcome_'):
         fit(ob, 47.5, 53.5, -39.0, -38.0, Z1, Z1 + 1.05)                             # Boilermaker Station desk
 for i, ob in enumerate(fam('STEW_Desk_')):
     fit(ob, 49.0 + 2.6 * i, 49.6 + 2.6 * i, -37.6, -37.0, Z1, Z1 + 0.95)
+# first-pass emitters were far too hot (the touchscreen wall read as a blown-white patch through the r01 south
+# windows): bring them to the second-pass screen / lamp levels
+for _mn, _s in (('Stewart_Screen_Emissive', 0.8), ('Stewart_Warm_Lamp_Glow', 1.5),
+                ('Stewart_Bankers_Green_Glass', 1.2)):
+    _m = bpy.data.materials.get(_mn)
+    if _m is not None and _m.use_nodes:
+        for _n in _m.node_tree.nodes:
+            if _n.type == 'EMISSION':
+                _n.inputs['Strength'].default_value = min(_n.inputs['Strength'].default_value, _s)
+            elif _n.type == 'BSDF_PRINCIPLED' and 'Emission Strength' in _n.inputs:
+                _n.inputs['Emission Strength'].default_value = min(_n.inputs['Emission Strength'].default_value, _s)
+# Boilermaker Station desk: light maple body with a white top (PHOTO pt_welcome_5114)
+mat_plain('Maple', (0.62, 0.45, 0.27), rough=0.45)
+mat_plain('DeskWhite', (0.86, 0.86, 0.84), rough=0.35)
+for ob in fam('STEW_Welcome_'):
+    if ob.type != 'MESH' or 'Screen' in ob.name:
+        continue
+    ob.data = ob.data.copy()
+    ob.data.materials.clear()
+    ob.data.materials.append(MATS['DeskWhite' if 'Top' in ob.name else 'Maple'])
 box('Welcome', 'WoodSlat', 40.30, 40.33, -45.5, -33.5, Z1, 4.45)
 box('Welcome', 'GoldWall', 45.6, 58.6, -33.18, -33.15, Z1, 4.45)
 for x0 in (46.0, 55.6):
@@ -2191,6 +2281,33 @@ for x0, x1, y0, y1 in NE_ROOMS:
 for xc, yc in ((22.0, 2.5), (32.0, 2.5), (42.0, 2.5), (40.0, -12.0)):
     table_set(xc, yc, Z1, 'x', n=3, l=3.0, w=1.2)
     table_set(xc, yc, Z2, 'x', n=3, l=3.0, w=1.2, group='Upper')
+
+# ----------------------------------------------------------------------------
+# 26. Attic (+12.6): STEW 462 Virginia Kelly Karnes Archives and Special Collections in the central HSSE zone
+#     (interior_layout.md section 3, hsse_3d_map_2021, PHOTO libblog_hsse_asc_sheet): striped olive / grey carpet,
+#     dark wood display cases, cream walls, 2x2 acoustic ceiling with recessed troffers; mechanical attic around
+#     it under the hip roof (ea_1945). Room extent, case layout and ceiling height are estimates.
+# ----------------------------------------------------------------------------
+mat_wave('CarpetStripe', (0.33, 0.33, 0.24), (0.23, 0.24, 0.21), scale=1.05, axis='y', rough=0.95, bump=0.1)
+mat_plain('WoodDark', (0.12, 0.07, 0.04), rough=0.45)
+AX0, AX1, AY0, AY1, AZC = -40.0, -14.0, -18.5, -1.0, 15.3
+box('Attic', 'CarpetStripe', AX0, AX1, AY0, AY1, ZA - 0.03, ZA + 0.006)
+for o, f, u0, u1, ops in (('S', AY0, AX0, AX1, [(-28.0, -26.0, ZA, ZA + 2.2)]), ('N', AY1, AX0, AX1, []),
+                          ('W', AX0, AY0, AY1, []), ('E', AX1, AY0, AY1, [(-10.5, -9.0, ZA, ZA + 2.2)])):
+    wall(o, f, u0, u1, ZA - 0.03, AZC + 0.03, ops, t=0.15, group='Attic', mat='PlasterCream')
+box('Attic', 'Acoustic', AX0, AX1, AY0, AY1, AZC, AZC + 0.03)
+troffers(AX0 + 0.6, AX1 - 0.6, AY0 + 0.6, AY1 - 0.6, AZC, sx=3.2, sy=2.4)
+for i in range(4):                                                                 # glass-topped display cases
+    for j in range(2):
+        cx, cy = -35.5 + 4.6 * i, -13.0 + 6.0 * j
+        box('Attic', 'WoodDark', cx - 1.0, cx + 1.0, cy - 0.45, cy + 0.45, ZA, ZA + 0.9)
+        box('Attic', 'Glass', cx - 0.97, cx + 0.97, cy - 0.42, cy + 0.42, ZA + 0.9, ZA + 1.18)
+for y0 in (-16.0, -11.0, -6.0):                                                    # wall cases (west)
+    box('Attic', 'WoodDark', -39.85, -39.25, y0, y0 + 2.4, ZA, ZA + 0.9)
+    box('Attic', 'Glass', -39.82, -39.28, y0 + 0.05, y0 + 2.35, ZA + 0.9, ZA + 2.0)
+    box('Attic', 'WoodDark', -39.85, -39.25, y0, y0 + 2.4, ZA + 2.0, ZA + 2.12)
+box('Attic', 'Shelf', -38.0, -16.0, -1.6, -1.15, ZA, ZA + 2.2)                      # archive shelving (north)
+table_set(-17.2, -9.5, ZA, 'y', n=4, l=3.6, w=1.2, group='Attic')                    # reading table
 
 
 # ----------------------------------------------------------------------------

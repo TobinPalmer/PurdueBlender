@@ -991,25 +991,6 @@
    "approx_camera_local": null
   },
   {
-   "id": "academy_park_north_2017",
-   "kind": "exterior_photo",
-   "viewpoint_text": "ground, Academy Park Clapping Circle (NE of NE block), eye level, looking SSW (~220 deg)",
-   "shows": [
-    "exterior: ground-level view from Academy Park Clapping Circle looking SSW at Stewart Center NE block north end: added 1H08 north vestibule with curved red fabric awning, concrete ADA ramp & metal railings, NE wing north/east brick walls with pale limestone base/belt and multi-pane white-sash windows, fly tower behind"
-   ],
-   "captured": "2017-10",
-   "local_path": "audit/stewart_center/second_pass/sources/academy_park_north_2017.jpg",
-   "approx_camera_local": {
-    "x": 52,
-    "y": 68,
-    "z_eye": 1.6,
-    "heading_deg": 215,
-    "hfov_deg": 75,
-    "confidence": "medium",
-    "note": "Academy Park Clapping Circle looking SSW at 1H08 north vestibule & NE wings"
-   }
-  },
-  {
    "id": "wm_hawkins_se_oblique",
    "kind": "exterior_photo",
    "viewpoint_text": "high elevated oblique from Hawkins Hall (~40 m high, ~250 m SE), looking NW",
@@ -1148,6 +1129,38 @@
    "captured": "2023-04-25",
    "local_path": "audit/stewart_center/second_pass/sources/wa_studorgs_lgbtq_sheet.jpg",
    "approx_camera_local": null
+  },
+  {
+   "id": "pulibraries_150_pavilions_crop",
+   "kind": "exterior_photo",
+   "viewpoint_text": "elevated south across State Street, 1:1 crop of SW and SE pavilions, looking north",
+   "shows": [
+    "SW pavilion 1H17 and SE pavilion 1H16 2-2-2 3F windows, ~4.1-6.0 m light-grey ribbed spandrels, 2-light transoms, double doors, and Main Bay 8 comparison"
+   ],
+   "captured": "1982",
+   "local_path": "audit/stewart_center/second_pass/sources/pulibraries_150_pavilions_crop.jpg",
+   "approx_camera_local_m": [
+    -5.0,
+    -115.0,
+    12.0
+   ],
+   "approx_heading_deg": 0
+  },
+  {
+   "id": "pced_academy_park_stew_ne",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, north spoke of Academy Park Clapping Circle, eye level, looking SSW (~205 deg)",
+   "shows": [
+    "Stewart Center NE block north end (right half, with 1:1 inset below): two red clay-tile hipped wings, pale limestone ground-storey facade at Y=30.23 with two pairs of white-framed double doors & transom, open concrete steps, pipe railings & ramp; Loeb fly tower in center background"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_academy_park_stew_ne.jpg",
+   "approx_camera_local_m": [
+    61.0,
+    78.0,
+    1.6
+   ],
+   "approx_heading_deg": 205
   }
  ]
 }

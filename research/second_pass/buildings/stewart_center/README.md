@@ -4,16 +4,16 @@
 
 **Second-pass research (Rossen next30 batch, 2026-12-07).** This section supersedes the 2026-10-30 pass (kept below as "Earlier research pass") wherever they conflict. The earlier pass had no oriented south, north or east views, no roof data and an unregistered portico photo. This pass adds:
 
-- **Archival photographs (1955–1982, Purdue e-Archives).** A near-orthographic south elevation (ea_1332), an aerial of the south and SE faces (ea_1348), close views of the south face (ea_1328, ea_1321, ea_1339), an elevated 1982 south view across State Street showing the SW/SE pavilions and penthouse (pulibraries_150_south_1982), and a 2005 SW aerial oblique (ea_2770_aerial_2005).
+- **Archival photographs (1955–1982, Purdue e-Archives).** A near-orthographic south elevation (ea_1332), an aerial of the south and SE faces (ea_1348), close views of the south face (ea_1328, ea_1321, ea_1339), an elevated 1982 south view across State Street showing the SW/SE pavilions and penthouse (pulibraries_150_south_1982, plus 1:1 crop pulibraries_150_pavilions_crop), and a 2005 SW aerial oblique (ea_2770_aerial_2005).
 - **West-face photographs.** Eleven archival views of the west face and entrance (ea_1323–1338) and a recent drone photograph of the NW/west faces (pced_stew_clean).
-- **Modern south, north-east and roof views.** A 2020s SE drone oblique showing present-day south mullions, spandrels and SE pavilion doors/ramp (pmu_stewart_1_se_drone), an October 2017 ground photo of the NE block north entrance from Academy Park (academy_park_north_2017), a 2019 SE oblique from Hawkins Hall (wm_hawkins_se_oblique), and 2018 & 2023 3-inch leaf-off IndianaMap orthophotos (indiana_ortho_2018_leafoff, indiana_ortho_2023_leafoff).
+- **Modern south, north-east and roof views.** A 2020s SE drone oblique showing present-day south mullions, reddish-brown and light-grey ribbed spandrels, and SE pavilion doors/ramp (pmu_stewart_1_se_drone), a modern color ground photo from Academy Park Clapping Circle showing the NE block north entrance, pale limestone ground storey, white double doors and steps/ramp (pced_academy_park_stew_ne), a 2019 SE oblique from Hawkins Hall (wm_hawkins_se_oblique), and 2018 & 2023 3-inch leaf-off IndianaMap orthophotos (indiana_ortho_2018_leafoff, indiana_ortho_2023_leafoff).
 - **1958 & 2008 drawings.** Attic plan, second-floor plan and longitudinal section (ea_1945–1947), plus Loeb main/balcony plans (ea_2806_2807_loeb_plans).
 - **The 1913 University Library & 1933 stacks.** Ten archival photos and plans (ea_lib_*); it survives as the NE block.
 - **Measured roof and heights.** 2017 Indiana statewide LiDAR (USGS 3DEP EPT).
 - **Floor plans.** The five posted 02/2023 Purdue Memorial Union CAD floor plans (basement to third floor) plus two 2026 vector CAD AED plans of the SW and SE wings (oep_stew_130a_aed_plan, oep_stew_1f_se_aed_plan).
 - **Interior photographs & 3D library map.** Loeb Playhouse, Fowler Hall, West Foyer mural, corridors and lounges, Welcome Center, Admissions, renovated 1F Theatre, Ringel Gallery (ringel_gallery_pyp6), HSSE Library & 4F Archives (hsse_3d_map_2021, libblog_hsse_asc_sheet), and Trustees Room STEW 326 (bot_stew326_trustees_2024).
 
-Every source is listed in `audit/stewart_center/second_pass/reference_index.json` (88 entries), with snapshots in `audit/stewart_center/second_pass/sources/`. The interior is covered in `interior_layout.md` in this folder. Coverage is in `coverage_matrix.md`, viewpoints in `viewpoint_log.json`, conflicts with the first-pass asset in `discrepancy_checklist.md`, and gap-closing status in `research_report.md`.
+Every source is listed in `audit/stewart_center/second_pass/reference_index.json` (89 entries), with snapshots in `audit/stewart_center/second_pass/sources/`. The interior is covered in `interior_layout.md` in this folder. Coverage is in `coverage_matrix.md`, viewpoints in `viewpoint_log.json`, conflicts with the first-pass asset in `discrepancy_checklist.md`, and gap-closing status in `research_report.md`.
 
 Values marked **(M)** are measured: LiDAR, footprint, leaf-off orthophotos, or a CAD plan registered to the footprint (`PLAN`). Values marked **(P)** are read from photographs by proportion against measured spans (about ±0.3 m on the south face, ±0.5–1 m elsewhere). Values marked **(E)** are estimates.
 
@@ -57,7 +57,7 @@ The fly tower top (23.3–23.6 m) exceeds the manifest Z max of 22.5 m. The mani
 | Basement (PMU "basement") | −7.0 | E; 1958 section shows two levels below the main floor |
 | Ground (PMU "ground") | −3.0 | E; fully below grade on all faces (LiDAR ground is flat ±0.5 m; south street side +0.9) |
 | First / main (PMU "first") | +1.1 | P; about 6–7 risers up from the west plaza at the entrance (pced_stew_clean, ea_1324, ea_1326); first-floor sills 1.7 on the south face |
-| Second | +5.2 | P; hidden behind the dark spandrel band (4.1–6.0) of the tall south bays |
+| Second | +5.2 | P; hidden behind the vertically ribbed spandrel band (~4.1–6.0 on the tall south/east bays; ~4.4–6.0 on the SW/SE pavilion portals) |
 | Third | +9.0 | P; behind the limestone belt course (9.3–9.8); third-floor windows 9.8–11.6 |
 | Attic / roof space | +12.6 | P; behind the cornice band; ea_1946 shows the attic under the roof |
 | Eave / deck | 13.0 / 16.0 | M |
@@ -75,27 +75,30 @@ All main-block floors are 3.8–4.1 m apart (section ea_1946 shows roughly equal
    - Limestone coping 8.9–9.5, limestone base course 0–0.6.
    - **Out-swinging double service door** (`130C`, 2 leaves, ~1.8 × 2.4 m) near the west end at **X ≈ −67.5** (`oep_stew_130a_aed_plan`, `PLAN`).
    - **No windows.**
-2. **SW pavilion**, X −43.4..−28.5, projecting to Y −49.96. Eave 13.0, own hip roof.
-   - Limestone cornice band 12.6–13.0; third-floor group of **three 3-light windows (`3–3–3`)** (each ~2.2 m wide, 9.8–11.6 m) at X ≈ −39.0, −36.0, −33.0 (`pulibraries_150_south_1982`, `ea_1332`).
+2. **SW pavilion**, X −43.4..−28.5, projecting to Y −49.96. Eave 13.0, own hip roof (`pulibraries_150_pavilions_crop`, `ea_1328`, `ea_1332`, `oep_stew_130a_aed_plan`).
+   - Limestone cornice band 12.6–13.0; third-floor group of **three equal 2-light windows (`2–2–2`)** (each ~2.2 m wide, 9.8–11.6 m, aligned over the 2-column portal bays) at X ≈ −39.0, −36.0, −33.0 (`pulibraries_150_pavilions_crop`, `ea_1328`).
    - Belt course 9.3–9.8.
-   - **Three tall limestone-framed entrance bays (`1H17`)** in a shared surround, X −40.5..−31.4:
-     - Each bay is ~2.6 m wide with a 0.45 m stone frame; upper glazing 4.6–8.1 (`2 columns × 3 rows` per bay), pale stone spandrel 4.0–4.6, and **one pair of out-swinging dark-framed double doors per bay (3 pairs = 6 leaves total)** with transoms at 1.1–4.0 (`oep_stew_130a_aed_plan`, `pulibraries_150_south_1982`).
+   - **Three tall limestone-framed entrance bays (`1H17`)** in a shared surround, X −40.5..−31.4 (each ~2.6 m wide with 0.45 m stone piers; all metalwork in light-grey/off-white frames):
+     - Glazed out-swinging **double doors (1 pair/bay = 6 leaves total)** at **1.1–3.1** (`oep_stew_130a_aed_plan`, `pulibraries_150_pavilions_crop`).
+     - **2-light glazed transom** at **3.2–4.4** (approx. 3.15–4.1/4.4).
+     - **Full-bay-width light-grey vertically ribbed spandrel panel** at **~4.4–6.0** (top flush with the 6.0 m main-bay spandrel top; central vertical mullion stops at the spandrel bars), completely hiding the +5.2 second-floor slab of `Room 226`.
+     - **2-light upper glazing (`2 columns × 1 row`, no transom bar)** at **6.0–8.1**, with interior white roller shades/blinds partially drawn (`pulibraries_150_pavilions_crop`).
      - Limestone steps across the front up to the +1.1 landing.
 3. **Main section**, X −28.5..25.1, wall at Y −46.6. **Eight bays at 6.65 m centres:** X −24.8, −18.15, −11.5, −4.85, 1.8, 8.45, 15.1, 21.75 (`ea_1348`, `pulibraries_150_south_1982`).
-   - **Tall window per bay (`pmu_stewart_1_se_drone` confirms 1958 rhythm intact today):** 4.4 m wide, **four vertical columns** in **light silver-grey / off-white painted/anodised metal frames**, limestone surround 0.35 m, overall 1.7–8.1:
-     - First-floor glazing 1.7–4.1: 4 tall lights with an upper horizontal transom bar (~0.55 m below the spandrel).
-     - **Dark charcoal vertically ribbed 4-panel metal spandrel** at 4.1–6.0 (concealing the +5.2 second-floor slab).
-     - Second-floor glazing 6.0–8.1: 4 tall lights with an upper horizontal transom bar (~0.50 m below the head); white horizontal blinds visible inside.
+   - **Tall window per bay (`pmu_stewart_1_se_drone` + `pulibraries_150_pavilions_crop`):** 4.4 m wide, **four vertical columns** framed by **continuous off-white / light silver-grey vertical mullions running unbroken from 1.7 to 8.1**, limestone surround 0.35 m:
+     - First-floor glazing **1.7–4.1**: 4 tall undivided vertical lights (`4 columns × 1 row`).
+     - **Warm reddish-brown / terra-cotta vertically ribbed metal spandrel panels** (`RGB ≈ 166,118,92` in sun / `144,102,77` angled, closely matching the brick colour; split into 4 panels by the continuous off-white vertical mullions) at **4.1–6.0**, concealing the +5.2 second-floor slab (`pmu_stewart_1_se_drone`). (In 1958/1982 B&W photos they register the same medium-dark grey as the red brick.)
+     - Second-floor glazing **6.0–8.1**: 4 tall undivided vertical lights (`4 columns × 1 row`, no exterior transom bar; partially drawn white interior shades/blinds create horizontal lines inside each pane).
      - Limestone sill.
-   - **Third-floor window per bay:** 3.2 m wide, **three vertical lights** (no transom) in silver-grey frames, 9.8–11.6, limestone surround, aligned over each bay (`pmu_stewart_1_se_drone`).
+   - **Third-floor window per bay:** 3.2 m wide, **three vertical lights** in off-white/silver-grey frames, 9.8–11.6, limestone surround, aligned over each bay (`pmu_stewart_1_se_drone`).
    - Belt course 9.3–9.8, cornice band 12.6–13.0, limestone base course 0–0.7; brick between the bays.
-4. **SE pavilion**, X 25.1..40.15, projecting to Y −49.6. Eave 13.0, own hip (`pmu_stewart_1_se_drone`, `oep_stew_1f_se_aed_plan`).
-   - **Third-floor windows are `2-light, 3-light, 2-light` (`2–3–2`)** — the two outer 3F windows are narrower 2-light units flanking a central 3-light unit (`pmu_stewart_1_se_drone`).
-   - **Three tall entrance bays (`1H16`)** in a shared limestone surround, X ≈ 28.5..37.1: `2×3` upper glazing (4.6–8.1), pale stone spandrel (4.0–4.6), and **three pairs of out-swinging dark bronze/black double doors (6 leaves total, 1 pair per bay)** with transoms, wide front steps to the walk, plus an **east-side L-shaped concrete/brick ADA ramp** with handrails (`pmu_stewart_1_se_drone`, `oep_stew_1f_se_aed_plan`).
+4. **SE pavilion**, X 25.1..40.15, projecting to Y −49.6. Eave 13.0, own hip — **identical architectural twin of the SW pavilion** (`pmu_stewart_1_se_drone`, `pulibraries_150_pavilions_crop`, `oep_stew_1f_se_aed_plan`).
+   - **Third-floor windows are three equal 2-light units (`2–2–2`)** at 9.8–11.6 (`pmu_stewart_1_se_drone`, `pulibraries_150_pavilions_crop`; a bare tree branch across the middle window in `pmu_stewart_1_se_drone` mimicked a third mullion at low resolution).
+   - **Three tall entrance bays (`1H16`)** in a shared limestone surround, X ≈ 28.5..37.1, identical bottom-to-top to `1H17`: off-white/light-grey framed glazed **double doors (3 pairs = 6 leaves)** at **1.1–3.1**, **2-light glazed transom** at **3.2–4.4**, **light-grey vertically ribbed spandrel panel** at **~4.4–6.0** (hiding the +5.2 slab of `Room 206`), and **2-light upper glazing** at **6.0–8.1** with white interior blinds; wide front steps to the walk plus an **east-side L-shaped concrete/brick ADA ramp** with handrails.
 5. **East section**, X 40.15..60.4, wall at Y −46.3.
-   - Three tall 4-light bays (same silver-grey frames, upper transoms and charcoal ribbed spandrels as the main section) at X ≈ 43.4, 50.0, 56.6, with three 3-light third-floor windows above (`pmu_stewart_1_se_drone`, `ea_1348`).
+   - Three tall 4-column bays (identical off-white continuous mullions and reddish-brown vertically ribbed 4.1–6.0 spandrels as the main section) at X ≈ 43.4, 50.0, 56.6, with three 3-light third-floor windows above (`pmu_stewart_1_se_drone`, `ea_1348`).
 
-### 4.2 East face (ea_1348, oep_stew_1f_se_aed_plan, pmu_plan_first/second/third, ea_lib_777/774/776/780/1902/1932)
+### 4.2 East face (ea_1348, oep_stew_1f_se_aed_plan, pmu_plan_first/second/third, ea_lib_777/774/776/780/1902/1904/1932)
 
 1. **South wing east face**, X 60.4, Y −46.24..−34.18.
    - Three tall bays (3 lights, ~2.8 m wide, 1.7–8.1, same spandrel band) at Y ≈ −43.6, −39.9, −36.2, with three third-floor 3-light windows above (`ea_1348`). Belt course and cornice continue around the corner.
@@ -103,12 +106,12 @@ All main-block floors are 3.8–4.1 m apart (section ea_1946 shows roughly equal
    - **Two pairs of out-swinging double doors (4 leaves total)** centred at **Y ≈ −29.2** opening onto the at-grade concrete landing/steps inside the GIS bump (X 60.1..64.3; nothing above 1.5 m in LiDAR). Immediately north (`Y −27.5..−24.3`, stair `1S01`) the east wall is solid brick (`PLAN`).
 3. **South wing north-east end**, X 60.4, Y −24.3..−19.1.
    - Room `101` storage has **one tall east window bay at Y ≈ −21.7** (`oep_stew_1f_se_aed_plan`, `pmu_plan_second/third`), continuing the 2F/3F bay rhythm above.
-4. **NE block east face** (1913 University Library), X ≈ 49.6..51.66, Y −19.04..31.78 (`pmu_plan_first/second/third`, `ea_lib_780_plan_1913`, `ea_lib_1902_stacks_1933`, `ea_lib_1932`).
-   - 1913 style: red brick, high pale limestone base, limestone belt course and sills, white-painted multi-pane sashes (`academy_park_north_2017`), hipped red clay-tile roof with dormers (`indiana_ortho_2023_leafoff`).
-   - **Ten window bays per storey across three plan segments (`PLAN`):**
+4. **NE block east face** (1913 University Library), X ≈ 49.6..51.66, Y −19.04..31.78 (`pmu_plan_first/second/third`, `ea_lib_780_plan_1913`, `ea_lib_1904`, `pced_academy_park_stew_ne`).
+   - 1913 style: red brick, high pale limestone base, limestone belt course and sills, white-painted multi-pane sashes (`pced_academy_park_stew_ne`), hipped red clay-tile roof with dormers (`indiana_ortho_2023_leafoff`).
+   - **Window bays across three plan segments (`PLAN` + `ea_lib_780_plan_1913` + `ea_lib_1904` symmetry):**
      - *North wing east wall* (`X = 51.0, Y 9.44..31.76`): **5 window bays** (`Y ≈ 12.0, 16.2, 20.5, 24.8, 29.0`) on two main storeys.
-     - *Recessed neck* (`X = 49.6, Y −2.64..9.45`): **2 window bays** (`Y ≈ +0.8, +5.8`) on two storeys, no exterior door.
-     - *South 1913 front* (`X = 51.1..51.66, Y −19.04..−2.64`, `Bursar` 1F + double-height `Meeting Room 279` 2F/3F): **3 bays** (`Y ≈ −4.2, −10.2, −16.2`); the historic central arched doorway at `Y ≈ −10.2` (`ea_lib_1932`) is closed/infilled as a window bay today (`Bursar` offices occupy the interior behind it; active east entry is `1H15`).
+     - *Recessed neck* (`X = 49.6, Y −2.64..9.45`): **2–3 window bays** (`Y ≈ +0.8, +5.8`) on two storeys, no exterior door.
+     - *South 1913 east end pavilion* (`X = 51.1..51.66, Y −19.04..−2.64`, `Bursar` 1F + double-height `Meeting Room 279` 2F/3F): mirror twin of the 1913 west gable pavilion (`ea_lib_1904`, `ea_lib_780_plan_1913`), with classical limestone gable trim at `Y −14.6..−5.8`, wide multi-pane 1F window group below the belt course and tall arched/multi-pane 2F/3F window above (`PLAN` shows 3 window openings across `Y ≈ −4.2, −10.2, −16.2` and no exterior door).
 
 ### 4.3 West face (pced_stew_clean drone photo; ea_2770_aerial_2005; pmu_plan_third; ea_1323–1338)
 
@@ -121,30 +124,34 @@ All main-block floors are 3.8–4.1 m apart (section ea_1946 shows roughly equal
 3. **West wing**, X −70.6, Y −48.36..−12.27.
    - Long blank brick wall, 9.5 m high, deep limestone coping (8.9–9.5) and base course; **no windows**.
    - **One carved limestone relief panel** ~3.0 m wide × 4.2 m tall, centred at **Y ≈ −37.5 (±1.0 m)**, z 2.7–6.9 (`ea_2770_aerial_2005`, `ea_1327`, `ea_1338`).
-4. **Main block west wall** above the foyer and west wing, set back at X −57.5 (`pced_stew_clean`, `pmu_plan_third`, `ea_1335`).
-   - **Five 3-light third-floor windows (z 9.8–11.4) in an asymmetric `1 + blank gap + 4` layout:** **1 window** near the north/Loeb corner at **Y ≈ +4.0**, a **~12.2 m blank brick stretch** (`Y ≈ +2.4..−9.8`, behind the 3F stair/restroom core), then **4 evenly spaced 3-light windows** at **Y ≈ −11.4, −17.0, −22.6, −28.2** (~5.6 m HSSE column module). Cornice and tile hip band above.
+4. **Main block and south-wing west setback walls** above the 9.5 m West Foyer, West Wing and Fowler roofs (`pced_stew_clean`, `pmu_plan_third`, `ea_1335`, `lidar2017`):
+   - **Main block west wall at `X = −57.5`, `Y = +7.2..−27.2`:** **Exactly THREE 3-light third-floor windows (`z 9.8–11.4`, ~3.2 m wide, off-white frames in limestone surrounds)** centred at **`Y ≈ −2.6, −9.8, −17.2`** (each ~7.3 m centre-to-centre, lighting the HSSE 3F reading room; `Y +7.2..+0.4` at the north stair/restroom core and `Y −19.8..−27.2` at the SW stair/restroom core are solid blank brick). At `Y ≈ −27.2..−28.0` (`lidar2017` `M`), the 3F wall and clay-tile hip step 14.1 m east to `X = −43.4`.
+   - **South-wing west wall at `X = −43.4`, `Y = −27.2..−48.3` (above Fowler Hall's 9.5 m roof):** **ONE 3-light third-floor window (`z 9.8–11.4`)** centred at **`Y ≈ −29.8`** (west end of the 3F main corridor `3H01`, visible on the right in `ea_1335`); south of `Y = −31.8` (`stair 3S04` and `STEW 326`) is solid blank brick.
 5. **Fly tower west face** above the Loeb deck. Plain brick, vent pipe, parapet coping (`pced_stew_clean`, `ea_1335`).
 
-### 4.4 North face (pmu_plan_first/second/third, indiana_ortho_2023_leafoff, indiana_ortho_2018_leafoff, lidar2017, academy_park_north_2017)
+### 4.4 North face (pmu_plan_first/second/third, indiana_ortho_2023_leafoff, indiana_ortho_2018_leafoff, lidar2017, pced_academy_park_stew_ne)
 
-No frontal ground/drone photograph exists for the western/central north service yard (`X −74..+12`), but registered 02/2023 CAD floor plans (`PLAN`), 3-inch leaf-off orthophotos (`M`) and LiDAR (`M`) fix all door/window plan positions (service door/window head heights remain `E` from floor levels):
+No frontal ground/drone photograph exists for the western/central north service yard (`X −74..+12`), while `pced_academy_park_stew_ne` shows the NE block north end directly from Academy Park (`PLAN` + 3-inch leaf-off orthophotos `M` + LiDAR `M` fix all door/window plan positions):
 
 1. **Loeb block north wall**, X −74.15..−38.82, Y = 37.25 (brick to 13.0 `M`, cornice and tile hip band).
    - **Zero windows** on 1F, 2F and 3F (`PLAN`).
    - **Three out-swinging 1F double egress doors** (~1.8 m wide, ~2.3 m high `E`, with concrete exterior pads/steps visible on `indiana_ortho_2023_leafoff`): a pair at **X ≈ −63.2** and **X ≈ −59.5** (NW house/corridor exits) and one at **X ≈ −41.5** (side-stage exit).
-2. **Fly tower north wall** (`X −38.83..−24.46, Y = 42.06`, 23.3–23.6 m `M`) **and E/W returns** (`Y 37.2..42.06`).
-   - **Completely blank brick — zero doors and zero windows** (`pmu_plan_first/second/third` show solid walls; `indiana_ortho_2018_leafoff` & `2023` show turf lawn and trees right up to `Y = 42.06` with no drive or apron, disproving the earlier estimated loading door).
-3. **Scene shop north wall** (`X −24.45..−14.10, Y = 37.20`, flat roof 9.5 m `M`) **and east wall** (`X = −14.10, Y 20.6..37.2`).
-   - North wall (`Y = 37.20`): **one out-swinging double egress door at X ≈ −17.8** (from stair `1S08` onto concrete walk) and **no scenery door or windows** (`PLAN`, `indiana_ortho_2023_leafoff`).
+2. **Fly tower** (`X −38.83..−24.46, Y = 7.2..42.06`, 23.3–23.6 m `M`).
+   - Footprint reaches south to `Y ≈ 7.2` (`lidar2017` `M` + `indiana_ortho_2023_leafoff`, interrupting the main-block north clay-tile hip band across `X −38.83..−24.46`). North wall (`Y = 42.06`) and E/W returns (`Y 37.2..42.06`) are **completely blank brick — zero doors and zero windows** (`PLAN`, `indiana_ortho_2018_leafoff`).
+3. **Scene shop** (`X −24.45..−14.10, Y = 7.5..37.20`, flat roof 9.5 m `M`) **and main-block wall above it (`Y ≈ 7.5`)**.
+   - North wall (`Y = 37.20`): **one out-swinging double egress door at X ≈ −17.8** (stair `1S08`) and **no scenery door or windows** (`PLAN`, `indiana_ortho_2023_leafoff`).
    - East wall (`X = −14.10`, facing the asphalt loading apron): blank brick from `Y 25..37.2`, with the **wide scene-shop/shipping loading bay opening at Y ≈ 21.0..24.5** (`PLAN`).
-4. **North strip, loading dock and main-block north walls** (`X −14.10..+12.33`).
+   - Main-block 3F north wall above the 9.5 m scene-shop roof (`X −24.46..−14.10, Y ≈ 7.5`, under the 13.0 m tile hip eave): **solid blank brick — zero windows** (`pmu_plan_third` 3× zoom confirms the marks along `Y ≈ 7.5` are structural column squares on the 5.6 m grid, not windows).
+4. **North strip, loading dock and main-block north wall** (`X −14.10..+12.33`).
    - Enclosed 3-storey main north wall runs along **Y ≈ 14.2** (`X −14.1..+12.3`). Projecting north of it (`Y 14.2..20.5, X −14.1..+8.5`) is the **5.1 m high** (`lidar2017` `M`) covered dock/platform structure; north of `Y = 20.5` is open at-grade asphalt truck court (`lidar2017` median −0.04 m; three box trucks backed into `X −14..0` in `indiana_ortho_2018_leafoff`).
-   - Along `Y = 14.2`: 1F has a receiving door (`X ≈ −11.5`), freight-elevator/dock doors (`X ≈ −5.5..−3.0`), and east link `RAMP UP` (`X +5.0..+12.3`, exit door near `X ≈ +7.5`); above the 5.1 m dock roof, **2F (`z +5.2`) has 6 windows** (`X ≈ −12.5, −8.5` and `−0.5, +2.8, +6.2, +9.5`) and **3F (`z +9.0`) has 4 windows** (`X ≈ −11.0` and `−0.5, +2.8, +6.2`) (`PLAN`).
-   - Behind the 9.5 m scene-shop roof along **Y ≈ 8.2** (`X −38.8..−14.1`), **main-block 3F (`z 9.8–11.6`) has 7 small windows** at **X ≈ −37.0, −33.5, −30.0, −26.5, −23.0, −19.5, −16.5** (`pmu_plan_third`).
-5. **NE block north end**, X 12.75..51.0, Y 30.2..36.4 (`academy_park_north_2017`, `pmu_plan_first/second/third`, `indiana_ortho_2023_leafoff`, `ea_lib_1904/1908`).
-   - **Added north entrance vestibule (`1H08`)** in the central recess (`X ≈ 33.5, Y ≈ 30.25`) with a **curved red fabric bullnose awning** (`z ≈ 1.8–3.0 m`), concrete steps and an **exterior concrete ADA ramp (`X 30.1..41.8, Y 31.7..36.4`, deck `0.2–0.85 m` `M`) with dark metal pipe handrails/fencing** (`academy_park_north_2017`), flanked by recess windows at `X ≈ 28.5, 35.5`.
-   - **NE wing north end** (`X 36.8..51.0, Y = 31.78`): **3 window bays per storey on two main storeys** (`X ≈ 39.2, 44.0, 48.5`), white multi-pane sashes, high limestone base and belt course (`academy_park_north_2017`, `PLAN`).
-   - **NW stacks wing north end** (`X 12.75..26.9, Y = 31.68`): **3 window bays** (`X ≈ 15.5, 20.0, 24.5`) across stack tiers (`PLAN`, `ea_lib_1904`).
+   - Along `Y = 14.2`: 1F has a receiving door (`X ≈ −11.5`), freight-elevator/dock doors (`X ≈ −5.5..−3.0`), and east link `RAMP UP` (`X +5.0..+12.3`, exit door near `X ≈ +7.5`); above the 5.1 m dock roof, **both 2F (`z +5.2`) and 3F (`z +9.0`) have 6 windows** (`2` west of the elevator core at `X ≈ −12.5, −8.5`, and `4` east of the core at `X ≈ −0.5, +2.8, +6.2, +9.5`) (`pmu_plan_second`, `pmu_plan_third`).
+5. **NE block north end**, X 12.75..51.0, Y 30.23..36.35 (`pced_academy_park_stew_ne`, `pmu_plan_first`, `indiana_ortho_2018_leafoff`, `indiana_ortho_2023_leafoff`, `lidar2017`, `ea_lib_1904`).
+   - **No protruding porch block or awning (`lidar2017` max height across the entire GIS L-bump `X 30.14..41.83, Y 30.5..36.35` is `≤ 1.2 m` `M`):** the GIS L-polygon is the **open exterior concrete landing + north steps + east-west ADA ramp**:
+     - Recessed north wall at **`Y = 30.23` (`X 26.9..36.8`, flat roof `11.5–12.1 m` `M`):** pale Bedford limestone ground-storey facade (`z ≈ 0.0–4.0 m`) under red-brick upper stack walls, holding **two pairs of white-framed glazed double doors (4 leaves total) with a white-mullioned multi-light transom** at **`X ≈ 30.5..34.2`** (`doors z ≈ +1.1–3.1, transom ~3.1–3.8`), flanked by narrow 1F windows at `X ≈ 28.5, 35.5` (`pced_academy_park_stew_ne`, `pmu_plan_first`).
+     - **Entrance landing & north steps:** concrete landing at `z = +1.1 m` (`X ≈ 30.14..34.95, Y ≈ 30.23..33.0`), with **concrete steps descending north** (`X ≈ 30.14..34.27, Y ≈ 33.0..34.37`, `z = +1.1 → 0.0 m`) and black metal pipe handrails (`pced_academy_park_stew_ne`, `lidar2017`).
+     - **Concrete ADA ramp (`X ≈ 34.27..41.83, Y ≈ 33.86..36.35`):** starts at grade at the **east end (`X = 41.83, z ≈ 0.1 m`)** and **climbs west (`−X`, ~7.6 m run)** to a turning platform (`X ≈ 34.27..35.01, z = +1.1 m`) that joins the entrance landing, bounded by dark metal pipe rails (`indiana_ortho_2018_leafoff`, `indiana_ortho_2023_leafoff`, `pced_academy_park_stew_ne`, GIS ring).
+   - **NE wing north end** (`X 36.8..51.0, Y = 31.78`): **3 window bays per storey on two main storeys** (`X ≈ 39.2, 44.0, 48.5`), white multi-pane sashes, high pale limestone base (`z 0–4.0`) and belt course (`pced_academy_park_stew_ne`, `PLAN`).
+   - **NW stacks wing north end** (`X 12.75..26.9, Y = 31.68`): **3 stack window bays** (`X ≈ 15.5, 20.0, 24.5`) across stack tiers, pale limestone belt course (`pced_academy_park_stew_ne`, `PLAN`, `ea_lib_1904`).
 
 ## 5. Roof (M: LiDAR, indiana_ortho_2023_leafoff, Esri; P: ea_1348, pulibraries_150_south_1982, wm_hawkins_se_oblique)
 
@@ -154,32 +161,32 @@ No frontal ground/drone photograph exists for the western/central north service 
 - **Flat roofs & light slot:** West Foyer, west wing, Fowler block and scene shop (9.5 `M`) and north dock roof (5.1 `M`) have flat membranes and limestone coping. Between the main block (`X ≈ 12.5`) and NE block (`X ≈ 14.5`) runs a narrow N–S roof valley/slot (`indiana_ortho_2023_leafoff`).
 - **NE block:** red clay-tile hipped roofs with **13 small hipped dormers confirmed present today** (`indiana_ortho_2023_leafoff`, `wm_hawkins_se_oblique`: east N–S wing has 1 north, 2 east, 2 west-court; west N–S wing has 1 north, 2 east-court; south range has 3 south, 2 east); flat roof at 11.3–11.5 `M` over the central 1933 stacks with 4 small RTUs/skylights.
 
-## 6. Materials and colours (P from modern colour photos pmu_stewart_1_se_drone, pced_stew_clean, academy_park_north_2017)
+## 6. Materials and colours (P from modern colour photos pmu_stewart_1_se_drone, pced_stew_clean, pced_academy_park_stew_ne)
 
 - **Walls:** red-brown face brick in running bond; 1958 brick closely matches the 1913 library brick.
-- **Trim:** warm pale-grey Bedford limestone (base course, belt course, cornice band, copings, pilasters, window/door surrounds, west relief panel, steps and cheek walls).
+- **Trim:** warm pale-grey Bedford limestone (base course, belt course, cornice band, copings, pilasters, window/door surrounds, NE `Y = 30.23` ground-storey facade, west relief panel, steps and cheek walls).
 - **Roofs:** red-orange clay tile on all hip bands and 1913 wings; light grey/white membrane on flat decks (darker grey ballast on Loeb deck).
-- **Windows & spandrels:** **light silver-grey / off-white painted/anodised metal window frames** on the south 1F/2F/3F bays (`pmu_stewart_1_se_drone`), **white multi-pane sashes** on the 1913 NE block (`academy_park_north_2017`), and **dark bronze/anodised frames** on entrance doors/storefronts; **dark charcoal vertically ribbed 4-panel metal spandrels** in the tall south/east bays.
-- **Entrances & awnings:** dark bronze/black glazed double doors; decorative light metal grille band on West Foyer; **curved red fabric bullnose awning** on north entrance `1H08` (`academy_park_north_2017`).
-- **Plaza & ramps:** concrete paving panels, limestone steps, and concrete/brick ADA ramps with dark metal pipe rails at SE (`1H16`) and north (`1H08`) entrances.
+- **Windows & spandrels:** **off-white / light silver-grey painted/anodised metal window and south-portal frames** (`pmu_stewart_1_se_drone`, `pced_stew_clean`), **white multi-pane sashes and white north-entrance double doors** on the 1913 NE block (`pced_academy_park_stew_ne`); **warm reddish-brown vertically ribbed 4-panel metal spandrels** (`RGB ≈ 166,118,92` sunlit / `144,102,77` angled, matching the brick tone, with continuous off-white vertical mullions running through) in the tall south/east main bays (`4.1–6.0`), and **light-grey vertically ribbed spandrels** (`~4.4–6.0`) in the SW and SE pavilion portals (`pmu_stewart_1_se_drone`, `pulibraries_150_pavilions_crop`).
+- **West entrance:** dark/anodised doors with decorative light metal grille band on West Foyer.
+- **Plaza & ramps:** concrete paving panels, limestone steps, and concrete/brick ADA ramps with dark metal pipe rails at the SE (`1H16`) and NE north (`Y = 30.23`) entrances.
 
 ## 7. Measured vs estimated summary
 
 - **Measured (M / PLAN):**
-  - footprint, all roof/eave/dock heights (`lidar2017`), leaf-off roof features/ramps/walks (`indiana_ortho_2023_leafoff`)
-  - CAD floor-plan registrations (`pmu_plan_first/second/third`, `oep_stew_*_aed_plan`, ±0.5–1 m), fixing door/window X/Y positions on all four faces including the north service wall and NE block
+  - footprint, all roof/eave/dock/ramp heights (`lidar2017`), leaf-off roof features/ramps/walks (`indiana_ortho_2023_leafoff`)
+  - CAD floor-plan registrations (`pmu_plan_first/second/third`, `oep_stew_*_aed_plan`, ±0.5–1 m), fixing door/window X/Y positions on all four faces including the north service wall, west setback walls (`3` on `X = −57.5`, `1` on `X = −43.4`), and NE block
   - south-face bay rhythm (8 + 3 + 3 + 3 bays)
 - **Photo proportion (P):**
-  - window/door heights, mullion subdivisions (`4-col` 1F/2F with upper transoms; `2–3–2` SE vs `3–3–3` SW 3F windows) and frame colours on S, W, N-NE faces (`pmu_stewart_1_se_drone`, `pulibraries_150_south_1982`, `pced_stew_clean`, `academy_park_north_2017`)
-  - West Foyer portal, Loeb west window row, West-wing relief panel (`Y ≈ −37.5 ± 1 m`), and `X = −57.5` west setback 5-window layout
+  - window/door heights, mullion subdivisions (`4-col` undivided 1F/2F lights with continuous off-white mullions through reddish-brown ribbed spandrels; `2–2–2` 3F windows and `~4.4–6.0` light-grey ribbed spandrels on both SW and SE pavilions) (`pmu_stewart_1_se_drone`, `pulibraries_150_pavilions_crop`, `pced_stew_clean`, `pced_academy_park_stew_ne`)
+  - West Foyer portal, Loeb west window row, West-wing relief panel (`Y ≈ −37.5 ± 1 m`), and `X = −57.5` / `X = −43.4` west setback windows
 - **Estimated (E):**
   - sill/head heights of doors and windows on the unphotographed western/central north service walls (`X −74..+12`) and tree-screened lower Grant St east bays
   - below-grade floor elevations (`−3.0`, `−7.0`, not modelled)
 
 ## 8. Remaining uncertainties
 
-- **North service yard frontal elevation (`X −74..+12`):** plan X/Y positions and counts are fixed by CAD plans and leaf-off orthos (`§4.4`), but no public ground/drone photo shows that service yard, so north door/window vertical dimensions remain `(E)`.
-- **NE block Grant Street lower elevation:** bay positions (`5 + 2 + 3 = 10` east bays) and 1913 trim/sash style are fixed by `PLAN` + `ea_lib_*` + `academy_park_north_2017`, though summer foliage screens a modern frontal east ground shot.
+- **North service yard frontal elevation (`X −74..+12`):** plan X/Y positions and counts are fixed by CAD plans and leaf-off orthos (`§4.4`), while `pced_academy_park_stew_ne` covers `X 12.75..51.0`; north service door/window vertical dimensions on `X −74..+12` remain `(E)`.
+- **NE block Grant Street lower elevation:** bay positions (`5 + 2–3 + 1913 east gable`) and 1913 trim/sash style are fixed by `PLAN` + `ea_lib_780_plan_1913` + `ea_lib_1904` + `pced_academy_park_stew_ne`, though trees screen a modern frontal Grant St ground shot.
 - **Below-grade levels & full auditorium rakes:** documented from plans/sections in `interior_layout.md` §4 but omitted below `z = 0` per the render-harness ground constraint.
 
 ## Earlier research pass (2026-10-30; superseded where it conflicts with the sections above)
