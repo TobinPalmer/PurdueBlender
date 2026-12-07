@@ -1,7 +1,7 @@
 {
   "coordinator": "caedf53d-cd98-484b-9f9e-864ecb70a98c",
   "model": "Antigravity Opus 5.5 (inherit), TypeName self",
-  "updated_at": "2026-12-07T17:10:14+00:00",
+  "updated_at": "2026-12-07T17:41:49+00:00",
   "agents": [
     {
       "building_id": "mechanical_engineering",
@@ -9,7 +9,11 @@
       "wave": 1,
       "conversation_id": "39cc46f6-be52-46b7-8f55-e8f13170cd6d",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "c72e1e2a-8577-4580-a4d6-243c757a51f3",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:30+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "wetherill_laboratory_of_chemistry",
@@ -17,7 +21,11 @@
       "wave": 1,
       "conversation_id": "7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "c89286f2-b2f6-4067-95d4-93a61be95db4",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:31+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "hovde_hall",
@@ -25,7 +33,11 @@
       "wave": 1,
       "conversation_id": "1f9e9364-78d5-48ad-881c-9193dc53cfe6",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:32+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "potter_engineering",
@@ -33,7 +45,11 @@
       "wave": 1,
       "conversation_id": "1463f8f8-c3e0-48b5-8ca0-fa6236444b1b",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:33+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "lambertus_hall",
@@ -41,7 +57,11 @@
       "wave": 1,
       "conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "6a6d8bec-1dfa-48ad-89c6-3ddfca945152",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:34+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "materials_science_and_electrical_engineering_msee",
@@ -49,7 +69,11 @@
       "wave": 1,
       "conversation_id": "6176010b-89b2-4773-ad59-77df84da53b4",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "f09f9720-cbd0-4b52-9ea3-d41359eaf0cb",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:35+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
@@ -57,7 +81,11 @@
       "wave": 1,
       "conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "6494d931-6f04-437f-84f7-c1854b6700cf",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:36+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "stewart_center",
@@ -65,7 +93,11 @@
       "wave": 1,
       "conversation_id": "19ed0924-9357-433e-8825-73d38311f26b",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "aa2fc6d8-9b1d-4279-b18b-e5bac962b13c",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:36+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "neil_armstrong_hall",
@@ -73,7 +105,11 @@
       "wave": 1,
       "conversation_id": "3aa93f82-3c80-43b6-87fb-0f8776d06b37",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "2c73419b-d280-43c9-b352-95015faa4590",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:37+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "knoy_hall",
@@ -81,7 +117,11 @@
       "wave": 1,
       "conversation_id": "a13ac93f-37d1-4e5b-b2b7-fd857a1ca218",
       "launched_at": "2026-12-07T05:18:35+00:00",
-      "state": "running"
+      "state": "running",
+      "research_lead": "16d77049-5e1c-4132-8cf5-bcf1bada17ee",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:38+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "american_railway_building",
@@ -90,7 +130,11 @@
       "conversation_id": "44c39c05-3820-4f09-9eac-e5ec8c66843b",
       "launched_at": "2026-12-07T06:24:24+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "89c4112d-78de-450c-ba65-871ecf261f99",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:39+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "psychological_sciences",
@@ -99,7 +143,11 @@
       "conversation_id": "0873d7ff-89d4-4212-823e-213a9930e5b8",
       "launched_at": "2026-12-07T06:24:25+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "c9682f05-3ba2-43a1-97ac-33c4e6c784e1",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:40+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "lawson_hall",
@@ -108,7 +156,11 @@
       "conversation_id": "fb59ef2e-8bc2-491e-aef0-28f4f892c1a6",
       "launched_at": "2026-12-07T06:24:25+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "2c681fc3-bdbb-4c65-9d2b-57bbc6b138dc",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:40+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "hicks_library",
@@ -117,7 +169,11 @@
       "conversation_id": "d8b4514a-82ae-4a9d-92ce-05257cd3e087",
       "launched_at": "2026-12-07T06:24:26+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "4dc2605b-1115-485e-872e-c3c9b9a65824",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:41+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "math_sciences",
@@ -126,7 +182,11 @@
       "conversation_id": "77675a53-9589-46d1-9714-53e7b87e4bd9",
       "launched_at": "2026-12-07T06:24:26+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "6875de2c-71d0-455b-9064-a95eafdaf15b",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:42+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "massing_union_club_hotel_0d22460",
@@ -135,7 +195,11 @@
       "conversation_id": "f249dab7-dc22-4cc3-a416-538fe7c9338c",
       "launched_at": "2026-12-07T06:24:27+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "6aed8bfb-6174-44c4-9300-40451e76248b",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:43+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "peirce_hall",
@@ -144,7 +208,11 @@
       "conversation_id": "f05851aa-65bf-4ccf-b2d4-6438faf01e90",
       "launched_at": "2026-12-07T06:24:28+00:00",
       "state": "running",
-      "note": "exterior-only (user rule 2026-12-07 01:15 EST)"
+      "note": "exterior-only (user rule 2026-12-07 01:15 EST)",
+      "research_lead": "5b8a379c-8252-4d61-a570-880af650deb5",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:45+00:00",
+      "research_note": "joined a running building (brief 1.7 joining, user 12:30 EST: research counts as done; gaps and requests only)"
     },
     {
       "building_id": "massing_matthews_hall_mthw_9326885",
@@ -153,7 +221,11 @@
       "conversation_id": "7eb161cc-f77a-4086-83cd-81453318ca39",
       "launched_at": "2026-12-07T17:07:57+00:00",
       "state": "running",
-      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4"
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4",
+      "research_lead": "9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:48+00:00",
+      "research_note": "split from launch (brief 1.7, user 11:58 EST)"
     },
     {
       "building_id": "agricultural_administration_building",
@@ -162,7 +234,11 @@
       "conversation_id": "85b3a03a-9f27-45d9-a166-f246bcd8ec4b",
       "launched_at": "2026-12-07T17:07:58+00:00",
       "state": "running",
-      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 98fcd542-4240-4195-8003-82eea6ad5c86"
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 98fcd542-4240-4195-8003-82eea6ad5c86",
+      "research_lead": "98fcd542-4240-4195-8003-82eea6ad5c86",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:47+00:00",
+      "research_note": "split from launch (brief 1.7, user 11:58 EST)"
     },
     {
       "building_id": "massing_yue_kong_pao_hall_a3cb766",
@@ -171,7 +247,11 @@
       "conversation_id": "84a9606f-6b7f-4dad-9dd0-395bbd8b1654",
       "launched_at": "2026-12-07T17:09:07+00:00",
       "state": "running",
-      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead ac0f522a-1295-4fe3-862f-57052d10ef7d"
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead ac0f522a-1295-4fe3-862f-57052d10ef7d",
+      "research_lead": "ac0f522a-1295-4fe3-862f-57052d10ef7d",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:49+00:00",
+      "research_note": "split from launch (brief 1.7, user 11:58 EST)"
     },
     {
       "building_id": "massing_purdue_graduate_student_center_af9c5c7",
@@ -180,7 +260,11 @@
       "conversation_id": "7e5fb402-7a31-4153-a328-aa02751863af",
       "launched_at": "2026-12-07T17:09:08+00:00",
       "state": "running",
-      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 138fff30-2476-4c49-8c87-9969b5edd67b"
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 138fff30-2476-4c49-8c87-9969b5edd67b",
+      "research_lead": "138fff30-2476-4c49-8c87-9969b5edd67b",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:45+00:00",
+      "research_note": "split from launch (brief 1.7, user 11:58 EST)"
     },
     {
       "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
@@ -189,7 +273,11 @@
       "conversation_id": "3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c",
       "launched_at": "2026-12-07T17:10:14+00:00",
       "state": "running",
-      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 15f2a75e-8e91-46b0-b386-3a4658a7bc2c"
+      "note": "split research (brief 1.7): Opus modeler; Gemini pro research lead 15f2a75e-8e91-46b0-b386-3a4658a7bc2c",
+      "research_lead": "15f2a75e-8e91-46b0-b386-3a4658a7bc2c",
+      "research_lead_model": "gemini pro (Model pro)",
+      "research_lead_at": "2026-12-07T17:41:46+00:00",
+      "research_note": "split from launch (brief 1.7, user 11:58 EST)"
     }
   ]
 }
