@@ -1,0 +1,37 @@
+{
+  "asset_path": "modular/buildings/massing_hillel_36d2ba1.blend",
+  "asset_sha256": "abd5d33bbddf1c4d89046b41529ae94823e67687d75e8b876bb1564b2be4450b",
+  "scene_name": "Building_massing_hillel_36d2ba1",
+  "collection_name": "Asset_massing_hillel_36d2ba1",
+  "objects_in_collection": 84,
+  "mesh_objects": 25,
+  "light_objects": 58,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "external_images": [],
+  "libraries": 0,
+  "total_verts": 85644,
+  "total_faces": 68439,
+  "bounds_world_m": {
+    "x": [
+      -338.037,
+      -305.16
+    ],
+    "y": [
+      -342.591,
+      -315.488
+    ],
+    "z": [
+      -3.12,
+      5.42
+    ]
+  },
+  "same_facing_zfighting_total": 0,
+  "true_2d_diff_mat_sat_total": 0,
+  "true_2d_diff_mat_sat_samples": [],
+  "glass_faces_checked": 101,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": [],
+  "zfighting_samples": []
+}
