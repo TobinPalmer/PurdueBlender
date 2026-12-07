@@ -7,13 +7,13 @@
   "split_research_mode": true,
   "interior_status": {
     "level": "placeholder",
-    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued (job 2) and will replace this provisional note.",
+    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued (job B) and will replace this provisional note.",
     "evidence": [],
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "r01 (build queued)",
-  "current_asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+  "current_revision": "r01 (built; official set queued as job A)",
+  "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -24,9 +24,10 @@
   "final_asset_sha256": null,
   "blockers": [],
   "notes": [
-    "Brief section 4 load note (14:15 EST): work split into two queued main-lane jobs. Job 1 (task-95, baseline_next30/driver_spec.json, restructured 19:25Z while queued): r01 build, fresh-open, inspect, iteration renders (700 px, 8 samples), r01 matched views, baseline iteration renders. Job 2 (task-530, jobs/job2_spec.json, timeout 14400 s): SHA-guarded official 13-view set, official baseline set, cutaways; spec to be set after job 1.",
+    "r01 built 19:30Z by job 1: sha 852e1b35d5f0, 447222 bytes, 37 objects, bounds x -14.95..14.89 y -21.30..19.245 z 0..10.64; fresh-open clean (r01/fresh_open_r01.json). Job 1 was cancelled by the 22:10Z server restart after the iteration renders and 5 of 11 matched views.",
+    "Re-queued 22:41Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json (r01 SHA guard, official 13-view r01 set, 6 missing matched views, r01 cutaways); job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways). Job A may be switched to an r02 build if r02 is verified before it starts.",
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
-    "Research lead dossier: RESEARCH READY 818d30ec, RESEARCH ANSWER 1 818d30ec, RESEARCH ANSWER 2 8b55b8d0."
+    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z."
   ],
-  "updated_at": "2026-12-07T19:35:00Z"
+  "updated_at": "2026-12-07T22:55:00Z"
 }

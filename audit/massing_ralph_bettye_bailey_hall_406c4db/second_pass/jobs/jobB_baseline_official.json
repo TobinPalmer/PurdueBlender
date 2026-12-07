@@ -1,0 +1,24 @@
+{
+ "_note": "Job B (main queue, --timeout 14400), queued 2026-12-07 22:40Z: official 13-view baseline set (brief section 7 step 2) from the byte copy of the first-pass asset (sha 99e0f25c9028), then baseline cutaways (untested tool, last).",
+ "steps": [
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/baseline_next30",
+    "--collection",
+    "Asset_massing_ralph_bettye_bailey_hall_406c4db"
+   ]
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/cutaways.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/interior_status",
+    "baseline",
+    "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+    "1.2,5.5"
+   ]
+  }
+ ]
+}
