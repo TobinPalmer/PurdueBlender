@@ -3,7 +3,7 @@
   "rank": 14,
   "agent_conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
   "mode": "exterior_and_interior",
-  "phase": "fixing",
+  "phase": "building",
   "current_revision": "r01",
   "current_asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
   "reviews": [
@@ -31,5 +31,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T14:45:00Z"
+  "updated_at": "2026-12-07T18:10:00Z"
 }
