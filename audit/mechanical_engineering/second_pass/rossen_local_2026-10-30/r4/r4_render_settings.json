@@ -1,0 +1,207 @@
+{
+ "engine": "BLENDER_EEVEE",
+ "sun_rotation_deg": [
+  42,
+  0,
+  215
+ ],
+ "sun_energy": 2.6,
+ "world": [
+  0.55,
+  0.66,
+  0.85,
+  0.7
+ ],
+ "views": {
+  "mall_nw_elev": {
+   "eye_local": [
+    -66.82530212402344,
+    109.34652709960938,
+    9.0
+   ],
+   "target_local": [
+    -0.25716447830200195,
+    28.145021438598633,
+    9.0
+   ],
+   "lens_mm": 30,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1800,
+    900
+   ],
+   "reference": "NW (mall) elevation, 1932 bar + Gatewood mall wing"
+  },
+  "ne_corner_2015": {
+   "eye_local": [
+    21.15332794189453,
+    79.31718444824219,
+    1.7000000476837158
+   ],
+   "target_local": [
+    -1.4622849225997925,
+    37.501712799072266,
+    8.0
+   ],
+   "lens_mm": 24,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1500,
+    900
+   ],
+   "reference": "MSKTD 2015 study, ME Building NE corner (north wing)"
+  },
+  "old_portal_m01": {
+   "eye_local": [
+    -0.7722949981689453,
+    51.64469528198242,
+    1.399999976158142
+   ],
+   "target_local": [
+    8.483291625976562,
+    48.24114990234375,
+    8.0
+   ],
+   "lens_mm": 18,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1350,
+    900
+   ],
+   "reference": "M01 Purdue 2025 current entrance"
+  },
+  "old_portal_m11": {
+   "eye_local": [
+    -0.005786895751953125,
+    59.385005950927734,
+    1.7000000476837158
+   ],
+   "target_local": [
+    8.09661865234375,
+    47.92416000366211,
+    3.4000000953674316
+   ],
+   "lens_mm": 22,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1600,
+    800
+   ],
+   "reference": "M11 Pepper completed exterior"
+  },
+  "gatewood_m02": {
+   "eye_local": [
+    -63.62249755859375,
+    -1.818861961364746,
+    1.5
+   ],
+   "target_local": [
+    -39.93946838378906,
+    5.570596694946289,
+    8.5
+   ],
+   "lens_mm": 20,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "reference": "M02 Commons 2024 / M12 Purdue tour"
+  },
+  "aerial_m13": {
+   "eye_local": [
+    -35.85036849975586,
+    92.06781768798828,
+    78.0
+   ],
+   "target_local": [
+    6.019811630249023,
+    12.601545333862305,
+    0.0
+   ],
+   "lens_mm": 30,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "reference": "M13 Purdue five-wing aerial diagram"
+  },
+  "south_se": {
+   "eye_local": [
+    34.297637939453125,
+    -53.4390869140625,
+    30.0
+   ],
+   "target_local": [
+    -10.777950286865234,
+    -6.341398239135742,
+    8.0
+   ],
+   "lens_mm": 30,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "reference": "SE/S faces: Gatewood south, 1929 and 1942 ends (no current photo)"
+  },
+  "east_ne": {
+   "eye_local": [
+    83.80001831054688,
+    51.79643249511719,
+    22.0
+   ],
+   "target_local": [
+    34.22925567626953,
+    17.624235153198242,
+    6.0
+   ],
+   "lens_mm": 30,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "reference": "1942/1948 NE face and 1932 NE end (2015 study only)"
+  },
+  "west_sw": {
+   "eye_local": [
+    -56.09938049316406,
+    -69.35702514648438,
+    20.0
+   ],
+   "target_local": [
+    -30.11164093017578,
+    -22.190954208374023,
+    8.0
+   ],
+   "lens_mm": 30,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "reference": "Gatewood west and south faces (aerial only)"
+  },
+  "top": {
+   "eye_local": [
+    0.822265625,
+    3.1683349609375,
+    260.0
+   ],
+   "target_local": [
+    0.822265625,
+    3.1683349609375,
+    0.0
+   ],
+   "lens_mm": 35,
+   "sensor_mm": 36.0,
+   "resolution": [
+    1400,
+    1100
+   ],
+   "reference": "M10 Esri orthophoto / LiDAR"
+  }
+ }
+}
