@@ -132,28 +132,28 @@ def main():
     ext_dir = f"{BASE_DIR}/revision_{args.rev}/renders"
     int_dir = f"{BASE_DIR}/revision_{args.rev}/renders_interior"
 
-    # A. Matched-Angle Exterior Hero Views
+    # A. Matched-Angle Exterior Hero Views (neutral physical daylight sky: strength=0.16, exposure=0.0!)
     if args.mode in ("all", "heroes"):
         setup_cycles(scene, 1100, 750, args.samples)
-        setup_world_daylight(scene, strength=0.13, sun_elev_deg=34.0, sun_azim_deg=235.0)
-        scene.view_settings.exposure = -0.35
+        setup_world_daylight(scene, strength=0.16, sun_elev_deg=34.0, sun_azim_deg=235.0)
+        scene.view_settings.exposure = 0.0
 
         # 1. Northwestern Ave Oblique Hero matching ulu_full_building.jpg!
         aim_cam(cam_obj, uvz(-22.0, -34.0, 4.2), uvz(-0.5, -5.0, 6.2), lens=34.0)
         render_to(scene, f"{ext_dir}/hero_northwestern_match.png")
 
         # 2. North Parking Lot Portico & Recessed Office Entry matching fuelwest_entrance.jpg!
-        setup_world_daylight(scene, strength=0.14, sun_elev_deg=32.0, sun_azim_deg=315.0)
+        setup_world_daylight(scene, strength=0.16, sun_elev_deg=32.0, sun_azim_deg=315.0)
         aim_cam(cam_obj, uvz(-26.5, 5.5, 2.2), uvz(-13.8, 5.2, 2.4), lens=32.0)
         render_to(scene, f"{ext_dir}/hero_north_portico_match.png")
 
         # 3. South-West Stepped Bays & Fuel Coffee Corner
-        setup_world_daylight(scene, strength=0.13, sun_elev_deg=34.0, sun_azim_deg=210.0)
+        setup_world_daylight(scene, strength=0.16, sun_elev_deg=34.0, sun_azim_deg=210.0)
         aim_cam(cam_obj, uvz(22.0, -28.0, 5.5), uvz(1.0, -4.0, 6.0), lens=34.0)
         render_to(scene, f"{ext_dir}/hero_sw_oblique.png")
 
         # 4. East Rear Lawn & Pitched Gable Roof Aerial Oblique
-        setup_world_daylight(scene, strength=0.13, sun_elev_deg=38.0, sun_azim_deg=110.0)
+        setup_world_daylight(scene, strength=0.16, sun_elev_deg=38.0, sun_azim_deg=110.0)
         aim_cam(cam_obj, uvz(18.0, 32.0, 14.0), uvz(0.0, 2.0, 6.0), lens=34.0)
         render_to(scene, f"{ext_dir}/hero_east_rear_oblique.png")
 
