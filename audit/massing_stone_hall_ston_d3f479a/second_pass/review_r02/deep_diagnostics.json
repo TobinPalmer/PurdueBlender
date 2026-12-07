@@ -1,0 +1,558 @@
+{
+  "sha256": "042df5d538cc10c26935f1383184a979039b4d6b0d3460f1c91d96fdc9686c96",
+  "gis_all_z_vertex_errors": [
+    {
+      "vertex": 0,
+      "gis_xy": [
+        -147.813,
+        -313.627
+      ],
+      "nearest_masonry_m": 0.0021
+    },
+    {
+      "vertex": 1,
+      "gis_xy": [
+        -147.939,
+        -307.719
+      ],
+      "nearest_masonry_m": 0.0025
+    },
+    {
+      "vertex": 2,
+      "gis_xy": [
+        -147.348,
+        -307.708
+      ],
+      "nearest_masonry_m": 0.005
+    },
+    {
+      "vertex": 3,
+      "gis_xy": [
+        -147.389,
+        -305.446
+      ],
+      "nearest_masonry_m": 0.0077
+    },
+    {
+      "vertex": 4,
+      "gis_xy": [
+        -145.683,
+        -305.416
+      ],
+      "nearest_masonry_m": 0.0625
+    },
+    {
+      "vertex": 5,
+      "gis_xy": [
+        -146.236,
+        -274.1
+      ],
+      "nearest_masonry_m": 0.0706
+    },
+    {
+      "vertex": 6,
+      "gis_xy": [
+        -133.496,
+        -273.877
+      ],
+      "nearest_masonry_m": 0.0307
+    },
+    {
+      "vertex": 7,
+      "gis_xy": [
+        -133.447,
+        -276.718
+      ],
+      "nearest_masonry_m": 0.0234
+    },
+    {
+      "vertex": 8,
+      "gis_xy": [
+        -115.631,
+        -276.307
+      ],
+      "nearest_masonry_m": 0.0004
+    },
+    {
+      "vertex": 9,
+      "gis_xy": [
+        -114.43,
+        -331.588
+      ],
+      "nearest_masonry_m": 0.0004
+    },
+    {
+      "vertex": 10,
+      "gis_xy": [
+        -170.251,
+        -332.802
+      ],
+      "nearest_masonry_m": 0.0
+    },
+    {
+      "vertex": 11,
+      "gis_xy": [
+        -170.654,
+        -314.12
+      ],
+      "nearest_masonry_m": 0.0033
+    }
+  ],
+  "max_gis_all_z_error_m": 0.0706,
+  "roof_z_min": 8.15,
+  "roof_z_max": 13.816,
+  "same_normal_coplanar_pair_counts": {
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Ceilings_Lights:STON_Int_Ceiling": 440,
+    "STON_Interior_Slabs_Walls:STON_Int_VCT vs STON_Interior_Slabs_Walls:STON_Int_VCT": 318,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Slabs_Walls:STON_Int_VCT": 269,
+    "STON_Exterior_Windows_Frames:STON_Aluminum vs STON_Exterior_Windows_Frames:STON_Aluminum": 161,
+    "STON_Interior_Slabs_Walls:STON_Int_Plaster vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 161,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Slabs_Walls:STON_Concrete": 143,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 138,
+    "STON_Interior_Slabs_Walls:STON_Int_Terrazzo vs STON_Interior_Slabs_Walls:STON_Int_Terrazzo": 129,
+    "STON_Interior_Slabs_Walls:STON_Concrete vs STON_Interior_Slabs_Walls:STON_Concrete": 129,
+    "STON_Interior_Slabs_Walls:STON_DarkMetal vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 120,
+    "STON_Interior_Doors_Frames:STON_Aluminum vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 116,
+    "STON_Exterior_Limestone_Trim:STON_Limestone vs STON_Exterior_Masonry:STON_Brick_Main": 113,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Exterior_Masonry:STON_Brick_Main": 110,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Interior_Ceilings_Lights:STON_Int_Ceiling": 84,
+    "STON_Exterior_Masonry:STON_Int_Plaster vs STON_Interior_Ceilings_Lights:STON_Int_Ceiling": 79,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Exterior_Windows_Frames:STON_Aluminum": 78,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Interior_Slabs_Walls:STON_Int_VCT": 74,
+    "STON_Exterior_Masonry:STON_Int_Plaster vs STON_Interior_Slabs_Walls:STON_Int_VCT": 68,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Exterior_Masonry:STON_Int_Plaster": 53,
+    "STON_Exterior_Limestone_Trim:STON_Limestone vs STON_Exterior_Limestone_Trim:STON_Limestone": 52,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Interior_Slabs_Walls:STON_Concrete": 48,
+    "STON_South_Main_Portal:STON_Limestone vs STON_South_Main_Portal:STON_Limestone": 44,
+    "STON_Interior_Slabs_Walls:STON_Int_Plaster vs STON_Interior_Slabs_Walls:STON_Int_VCT": 43,
+    "STON_Exterior_Limestone_Trim:STON_Limestone vs STON_Exterior_Windows_Frames:STON_Aluminum": 35,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Roof_Mansard_And_Decks:STON_Brick_Main": 33,
+    "STON_Interior_Slabs_Walls:STON_Int_Plaster vs STON_Interior_Slabs_Walls:STON_Int_Terrazzo": 32,
+    "STON_Interior_Furniture_Labs:STON_Int_Birch vs STON_Interior_Furniture_Labs:STON_Int_Birch": 31,
+    "STON_Interior_Stairs_Elevator:STON_Int_Terrazzo vs STON_Interior_Stairs_Elevator:STON_Int_Terrazzo": 25,
+    "STON_Roof_Mechanical_Equipment:STON_DarkMetal vs STON_Roof_Mechanical_Equipment:STON_GalvSteel": 23,
+    "STON_Exterior_Limestone_Trim:STON_Limestone vs STON_Exterior_Masonry:STON_Brick_Spandrel": 21
+  },
+  "diff_material_zfight_samples": [
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 3e-05,
+      "overlap": [
+        2.119,
+        0.25
+      ],
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        2.119,
+        0.06
+      ],
+      "center_a": [
+        -168.781,
+        -332.35,
+        6.126
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Masonry:STON_Brick_Spandrel",
+      "plane_dist": 1e-05,
+      "overlap": [
+        1.36,
+        0.32
+      ],
+      "center_a": [
+        -170.099,
+        -330.158,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Windows_Frames:STON_Aluminum",
+      "plane_dist": 2e-05,
+      "overlap": [
+        2.2,
+        0.08
+      ],
+      "center_a": [
+        -170.099,
+        -330.158,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Windows_Frames:STON_Aluminum",
+      "plane_dist": 2e-05,
+      "overlap": [
+        2.2,
+        0.08
+      ],
+      "center_a": [
+        -170.099,
+        -330.158,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        9.948,
+        2.219
+      ],
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.219,
+        0.25
+      ],
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.219,
+        0.25
+      ],
+      "center_a": [
+        -169.865,
+        -331.263,
+        6.126
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Spandrel",
+      "b": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.722,
+        0.137
+      ],
+      "center_a": [
+        -170.067,
+        -329.297,
+        5.41
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Spandrel",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        1.72,
+        0.06
+      ],
+      "center_a": [
+        -169.907,
+        -329.293,
+        4.73
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 1e-05,
+      "overlap": [
+        1.72,
+        0.25
+      ],
+      "center_a": [
+        -169.907,
+        -329.293,
+        4.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "b": "STON_Exterior_Windows_Frames:STON_Aluminum",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.721,
+        0.097
+      ],
+      "center_a": [
+        -170.237,
+        -329.301,
+        5.5
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 3e-05,
+      "overlap": [
+        2.119,
+        0.25
+      ],
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        2.119,
+        0.06
+      ],
+      "center_a": [
+        -168.781,
+        -332.35,
+        6.126
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.219,
+        0.25
+      ],
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.64,
+        1.58
+      ],
+      "center_a": [
+        -169.907,
+        -329.293,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        1.64,
+        0.06
+      ],
+      "center_a": [
+        -169.907,
+        -329.293,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.219,
+        0.25
+      ],
+      "center_a": [
+        -169.865,
+        -331.263,
+        6.126
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        1.64,
+        0.06
+      ],
+      "center_a": [
+        -169.907,
+        -329.293,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "b": "STON_Exterior_Windows_Frames:STON_Aluminum",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.721,
+        0.101
+      ],
+      "center_a": [
+        -170.267,
+        -329.301,
+        7.7
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "plane_dist": 3e-05,
+      "overlap": [
+        9.948,
+        1.38
+      ],
+      "center_a": [
+        -165.312,
+        -332.274,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 7e-05,
+      "overlap": [
+        1.24,
+        0.06
+      ],
+      "center_a": [
+        -165.312,
+        -332.274,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.15,
+        0.18
+      ],
+      "center_a": [
+        -164.617,
+        -332.469,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Windows_Frames:STON_Aluminum",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.2,
+        0.08
+      ],
+      "center_a": [
+        -164.617,
+        -332.469,
+        5.775
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.15
+      ],
+      "center_a": [
+        -164.617,
+        -332.469,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.649,
+        0.24
+      ],
+      "center_a": [
+        -163.757,
+        -332.451,
+        7.7
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.64,
+        1.58
+      ],
+      "center_a": [
+        -163.762,
+        -332.241,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "plane_dist": 2e-05,
+      "overlap": [
+        1.64,
+        0.25
+      ],
+      "center_a": [
+        -163.762,
+        -332.241,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Exterior_Limestone_Trim:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.15
+      ],
+      "center_a": [
+        -162.898,
+        -332.432,
+        8.49
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 6e-05,
+      "overlap": [
+        1.38,
+        0.06
+      ],
+      "center_a": [
+        -162.212,
+        -332.207,
+        5.775
+      ]
+    }
+  ]
+}

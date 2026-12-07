@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "042df5d538cc10c26935f1383184a979039b4d6b0d3460f1c91d96fdc9686c96",
+  "collection": "Asset_massing_stone_hall_ston_d3f479a",
+  "object_count": 13,
+  "mesh_objects": 13,
+  "bounds_min": [
+    -171.84506225585938,
+    -339.318359375,
+    0.0
+  ],
+  "bounds_max": [
+    -113.26715087890625,
+    -273.7178955078125,
+    14.510000228881836
+  ],
+  "size_m": [
+    58.577911376953125,
+    65.6004638671875,
+    14.510000228881836
+  ],
+  "blender": "5.3.0"
+}
