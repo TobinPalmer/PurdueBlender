@@ -72,7 +72,9 @@
       "retrieved": "2026-12-07",
       "source_date": "2018 statewide leaf-off 6-inch (0.1524 m/px) true-nadir orthophotography",
       "format": "JPEG, 1250x850",
-      "sha256": "d791af179f4febb71bc123cce250c53894092eacb66111a18bfbd51eaa119d6d"
+      "sha256": "d791af179f4febb71bc123cce250c53894092eacb66111a18bfbd51eaa119d6d",
+      "annotated_roof_sheet": "audit/peirce_hall/second_pass/sources/evidence_roof_units_2018_2013_registered.jpg",
+      "annotated_roof_sheet_sha256": "949e929fc9292b608d47850b6929b1da4794e960882d123b28ee62005419b7b4"
     },
     {
       "id": "ORTHO-2023",
