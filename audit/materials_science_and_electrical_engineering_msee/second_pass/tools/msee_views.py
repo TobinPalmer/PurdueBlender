@@ -223,16 +223,21 @@ VIEWS = {
     'p_3F': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', 12.2), sun=(230, 65), exp=-0.4),
     # interior eye-level cameras (signature spaces, ECE2019 / ECN photo viewpoints where known)
     'i_atrium_ne': dict(cam=(3.0, -15.0, 1.6), tgt=(-1.0, 1.5, 2.6), lens=20, sun=SW_SUN, exp=1.0, interior=True),
-    'i_atrium_arch': dict(cam=(0.5, -3.0, 1.6), tgt=(0.5, -D, 5.2), lens=18, sun=SW_SUN, exp=0.8, interior=True),
-    'i_atrium_gallery': dict(cam=(-6.4, -6.0, 7.91), tgt=(5.0, -12.0, 4.0), lens=20, sun=SW_SUN, exp=1.0, interior=True),
+    'i_atrium_arch': dict(cam=(0.5, -4.6, 1.6), tgt=(0.5, -D, 5.2), lens=18, sun=SW_SUN, exp=0.8, interior=True),
+    'i_atrium_gallery': dict(cam=(-6.4, -0.8, 7.91), tgt=(5.0, -12.0, 4.0), lens=20, sun=SW_SUN, exp=1.0, interior=True),
     'i_rice': dict(cam=(15.6, -2.3, 1.6), tgt=(28.0, -15.0, 1.0), lens=20, sun=SW_SUN, exp=1.4, interior=True),
     'i_cafe': dict(cam=(1.0, -4.6, 1.6), tgt=(12.5, -3.4, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_brown': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.42, -8.5, 2.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
-    'i_lobby': dict(cam=(0.0, 2.0, 1.6), tgt=(0.0, 16.0, 2.5), lens=20, sun=SW_SUN, exp=1.4, interior=True),
+    'i_lobby': dict(cam=(0.0, 5.3, 1.6), tgt=(0.0, 16.0, 2.5), lens=20, sun=SW_SUN, exp=1.4, interior=True),
     'i_lobby_axis': dict(cam=(0.0, 14.0, 1.6), tgt=(0.0, -12.0, 2.5), lens=20, sun=SW_SUN, exp=1.2, interior=True),
     'i_corridor_1F': dict(cam=(10.0, 0.0, 1.6), tgt=(36.0, 0.0, 1.4), lens=24, sun=SW_SUN, exp=1.6, interior=True),
     'i_corridor_3F': dict(cam=(-20.0, 0.0, 12.39), tgt=(30.0, 0.0, 12.0), lens=24, sun=SW_SUN, exp=1.6, interior=True),
     'i_rice_band': dict(cam=(22.3, -15.6, 1.6), tgt=(22.3, -1.4, 2.7), lens=20, sun=SW_SUN, exp=1.4, interior=True),
+    # r02 (BEP 1F plan E1): NE vestibule, stair 1S04 guard, SW vestibules; ECE2019_BROWN viewpoint estimate (cache-only photo)
+    'i_ne_vestibule': dict(cam=(-1.5, 10.5, 1.6), tgt=(5.8, 15.5, 2.2), lens=22, sun=SW_SUN, exp=1.4, interior=True),
+    'i_stair_1s04': dict(cam=(-5.5, -4.5, 1.7), tgt=(0.0, 0.5, 0.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
+    'i_sw_vestibules': dict(cam=(0.0, -6.0, 1.6), tgt=(0.0, -D, 2.0), lens=18, sun=SW_SUN, exp=0.8, interior=True),
+    'm_ECE2019_BROWN': dict(cam=(-3.0, -5.0, 1.6), tgt=(7.42, -9.5, 2.3), lens=24, sun=SW_SUN, exp=1.0, interior=True),
 }
 
 

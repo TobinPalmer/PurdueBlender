@@ -790,6 +790,31 @@ def fanlight(mf, mg, f, sc, zspr, zc, r, sb=SET, n=32):
     fbox(mf, f, sc - 0.12, sc + 0.12, d0, d1 + 0.01, zc, zc + 0.16, fm)
 
 
+def ne_bow(mf, mg, f, s0, s1, z0, z1, n=8, bow=0.25):
+    """r02 (BEP 1F plan E1): fixed glazed wall across the NE portal front, slightly convex in plan.  Scaled from
+    the plan (estimate): ends ~0.8 m, centre ~1.05 m beyond the wall face.  Bronze base / transom / head rails and
+    a mullion at every facet joint."""
+    dc = PORT_DC - 0.30
+    c, h = (s0 + s1) / 2, (s1 - s0) / 2
+    ss = [s0 + (s1 - s0) * i / n for i in range(n + 1)]
+    dd = [dc + bow * (1 - ((s - c) / h) ** 2) for s in ss]
+    nf = FN(f)
+    ni = (-nf[0], -nf[1], 0.0)
+    for i in range(n):
+        sa, sb, da, db = ss[i], ss[i + 1], dd[i], dd[i + 1]
+        mg.face([FP(f, sa, da, z0), FP(f, sb, db, z0), FP(f, sb, db, z1), FP(f, sa, da, z1)], 'glass_door', nrm=nf)
+        for za, zb in ((z0, z0 + 0.12), (2.60, 2.70), (z1 - 0.10, z1)):
+            for e, nn in ((0.035, nf), (-0.035, ni)):
+                mf.face([FP(f, sa, da + e, za), FP(f, sb, db + e, za), FP(f, sb, db + e, zb), FP(f, sa, da + e, zb)],
+                        'bronze', nrm=nn)
+            for zz, nz in ((za, -1.0), (zb, 1.0)):
+                mf.face([FP(f, sa, da - 0.035, zz), FP(f, sb, db - 0.035, zz), FP(f, sb, db + 0.035, zz),
+                         FP(f, sa, da + 0.035, zz)], 'bronze', nrm=(0.0, 0.0, nz))
+    for s, d in zip(ss, dd):
+        fbox(mf, f, s - 0.05, s + 0.05, d - 0.06, d + 0.06, z0, z1, 'bronze')
+    LOG['ne_bow'] = {'facets': n, 'd_ends': round(dc, 3), 'd_centre': round(dc + bow, 3), 'source': 'BEP 1F plan E1 (scaled)'}
+
+
 def build_unit(mf, mg, f, o):
     t, s0, s1, z0, z1 = o['type'], o['s0'], o['s1'], o['z0'], o['z1']
     if t == 'win3' or t == 'win2':
@@ -813,12 +838,9 @@ def build_unit(mf, mg, f, o):
     elif t in ('door_end', 'ne_wing'):     # ne_wing: portal wing doors, glazed transom to the wing lintel
         door_pair(mf, mg, f, s0, s1, z0, 2.58, z1)
     elif t == 'ne_main':
-        # NE portal centre (pb315): sidelights, two double doors about a centre post, transom bar, clerestory
-        sb = SET + 0.06
-        unit(mf, mg, f, s0, s1, z0, z1, mull=(-1.9, 0.0, 1.9), trans=((2.60, 2.70),), fw=0.10, sb=sb,
-             gmat='glass_door', mw=0.10)
-        for a, b in ((-1.9, 0.0), (0.0, 1.9)):
-            door_leaves(mf, f, a, b, z0, 2.60, sb)
+        # r02 (BEP 1F plan E1): fixed, slightly convex glazed wall at the portal front with no doors; the entrances
+        # are the corner vestibules behind the wing doors.  Supersedes the r01 pb315 reading of centre doors.
+        ne_bow(mf, mg, f, s0, s1, z0, z1)
     elif t == 'portal':
         door_pair(mf, mg, f, s0 + 0.15, s1 - 0.15, z0, z0 + 2.40, z1, sb=0.30)
         fbox(mf, f, s0, s0 + 0.15, -0.36, -0.26, z0, z1, 'bronze')
@@ -902,7 +924,7 @@ def facade_trim(mt, f, ops, half):
     xs.append((cur, ext))
     for a, b in xs:
         if b - a > 1e-3:
-            fbox(mt, f, a, b, -0.02, 0.06, -0.15, 0.70, 'stone')
+            fbox(mt, f, a, b, -0.02, 0.06, GRADE - 0.02, 0.70, 'stone')   # r02: stops at the 1F plate underside
     # stepped brick corbel under the frieze
     for i, (z0, z1) in enumerate(((14.00, 14.11), (14.11, 14.22), (14.22, 14.32))):
         pp = 0.03 * (i + 1)
@@ -941,7 +963,8 @@ def ne_portal(mt):
         fbox(mt, f, *S(PORT_WI, PORT_WO), d0, PORT_DW, 0.0, 0.02, 'concrete')                 # wing thresholds
     fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, PORT_CH, PORT_TC, 'stone')                      # centre lintel
     fbox(mt, f, -PORT_HC - 0.10, PORT_HC + 0.10, d0, PORT_DC + 0.08, PORT_TC, PORT_TC + 0.12, 'stone')  # coping
-    fbox(mt, f, -PORT_C, PORT_C, d0, PORT_DC, 0.0, 0.02, 'concrete')                          # threshold
+    fbox(mt, f, -PORT_C, PORT_C, -T - 0.02, PORT_DC - 0.30, 0.0, 0.006, 'terrazzo')            # r02: floor inside the bow
+    fbox(mt, f, -PORT_C, PORT_C, PORT_DC - 0.30, PORT_DC, 0.0, 0.02, 'concrete')               # threshold
 
 
 def ring(mb, f, sc, zc, r0, r1, dp, n=36):
@@ -1148,7 +1171,7 @@ TH = 0.15                                   # partition thickness
 CW = CY + TH / 2                            # corridor wall centre line |Y'|
 EMB = 0.05                                  # slabs / ceilings embedded into the exterior walls
 FX, FY = IN_X + EMB, IN_Y + EMB
-ATRIUM = [(-5.52, 7.42, -FY, -CY), (-7.42, -5.52, -FY, -3.25)]    # 2F slab omitted; gallery landing kept
+ATRIUM = [(-7.42, 7.42, -FY, -CY)]          # 2F slab omitted over the atrium (r02: no up-stair / landing, BEP plan E1)
 STAIRS = {'SE': (22.26, 29.68, 1, CY, 5.0), 'NW': (-22.26, -29.68, -1, CY, 5.0),
           'SB': (14.84, 22.26, 1, 6.0, 10.0)}          # near wall X'', far wall X'', direction, Y' range
 ST_Y = (CY + TH, STAIRS['SE'][4] - TH / 2)             # clear Y' inside the end-stair enclosures
@@ -1806,6 +1829,38 @@ def clad(mx, axis, c, nside, a0, a1, z0, z1, mat, off=0.006):
         mx.face([(w, a0, z0), (w, a1, z0), (w, a1, z1), (w, a0, z1)], mat, nrm=(nside, 0, 0))
 
 
+def vestibule(mx, sg, xi, xo, yi, ye, xd, z0, zv, ztop=None, dw=1.8):
+    """r02 (BEP 1F plan E1): glazed entrance vestibule in a corner of the lobby / atrium.  xi: glazed side line
+    (X''), xo: zone wall face, yi: inner door line (Y'), ye: facade inner face, xd: inner door-pair centre, zv:
+    glazing head, ztop: closure up to a higher ceiling.  Positions scaled from the plan (estimates)."""
+    ns = 1 if ye > yi else -1
+    mx.box(xi - 0.3, xi + 0.3, yi + ns * 0.15, yi - ns * 0.75, z0, ztop or zv + 0.08, 'stone_int')   # corner post
+    ga, gb = sorted((xi + sg * 0.3, xo))
+    ha, hb = sorted((yi + ns * 0.15, ye))
+    mx.face([(ga, yi, z0), (gb, yi, z0), (gb, yi, zv), (ga, yi, zv)], 'glass_door', nrm=(0, -ns, 0))
+    mx.face([(xi, ha, z0), (xi, hb, z0), (xi, hb, zv), (xi, ha, zv)], 'glass_door', nrm=(-sg, 0, 0))
+    for za, zb in ((z0, z0 + 0.10), (zv - 0.08, zv)):                          # sills and heads
+        mx.box(ga, gb, yi - 0.04, yi + 0.04, za, zb, 'brushed_metal')
+        mx.box(xi - 0.04, xi + 0.04, ha, hb, za, zb, 'brushed_metal')
+    for yy in (ha, (ha + hb) / 2, hb):
+        mx.box(xi - 0.04, xi + 0.04, yy - 0.04, yy + 0.04, z0, zv, 'brushed_metal')
+    d0, d1 = xd - dw / 2, xd + dw / 2
+    for xx in (ga, d0, xd, d1, gb):
+        mx.box(xx - 0.04, xx + 0.04, yi - 0.04, yi + 0.04, z0, zv, 'brushed_metal')
+    mx.box(d0, d1, yi - 0.04, yi + 0.04, z0 + 2.22, z0 + 2.30, 'brushed_metal')     # door head
+    for xh in (xd - 0.12, xd + 0.12):                                              # pull handles
+        mx.box(xh - 0.015, xh + 0.015, yi - 0.10, yi + 0.10, z0 + 0.85, z0 + 1.35, 'steel')
+    mx.box(xi, xo, yi, ye, zv, zv + 0.08, 'paint_white')                            # vestibule ceiling
+    if ztop:
+        mx.face([(ga, yi, zv + 0.08), (gb, yi, zv + 0.08), (gb, yi, ztop), (ga, yi, ztop)], 'paint_cream', nrm=(0, -ns, 0))
+        mx.face([(xi, ha, zv + 0.08), (xi, hb, zv + 0.08), (xi, hb, ztop), (xi, ha, ztop)], 'paint_cream', nrm=(-sg, 0, 0))
+    xa, xb = sorted((xi, xo))
+    ya, yb = sorted((yi, ye))
+    mx.face([(xa + 0.1, ya + 0.1, z0 + 0.008), (xb - 0.1, ya + 0.1, z0 + 0.008), (xb - 0.1, yb - 0.1, z0 + 0.008),
+             (xa + 0.1, yb - 0.1, z0 + 0.008)], 'carpet_grey', nrm=(0, 0, 1))       # entrance mat
+    STATS['vestibules'] = STATS.get('vestibules', 0) + 1
+
+
 def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
     z0 = LV[lv]
     aY = lambda v: sd * v
@@ -1878,32 +1933,21 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
                 nrm=(-1, 0, 0))
     elif kind == 'lobby':                    # NE entrance lobby behind the portal (pb315 + LiDAR; layout estimate)
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, CY, IN_Y, z0, 'terrazzo')
-        yv = IN_Y - 2.4                                             # r02: full-width glazed inner vestibule screen
-        ed = [x0 + TH / 2, -6.6, -5.1, -2.6, -1.1, 1.1, 2.6, 5.1, 6.6, x1 - TH / 2]
-        for a, b in zip(ed[:-1], ed[1:]):
-            mx.face([(a, yv, z0), (b, yv, z0), (b, yv, z0 + 3.0), (a, yv, z0 + 3.0)], 'glass_door', nrm=(0, -1, 0))
-        for xx in ed:
-            mx.box(xx - 0.04, xx + 0.04, yv - 0.05, yv + 0.05, z0, LOBBY_CEIL, 'brushed_metal')
-        for a, b in ((-6.6, -5.1), (-2.6, -1.1), (1.1, 2.6), (5.1, 6.6)):    # glass door pairs, offset from the outer doors
-            m_ = (a + b) / 2
-            mx.box(a, b, yv - 0.05, yv + 0.05, z0 + 2.22, z0 + 2.28, 'brushed_metal')
-            mx.box(m_ - 0.015, m_ + 0.015, yv - 0.05, yv + 0.05, z0, z0 + 2.22, 'brushed_metal')
-            for xh in (m_ - 0.12, m_ + 0.12):
-                mx.box(xh - 0.015, xh + 0.015, yv - 0.10, yv + 0.10, z0 + 0.85, z0 + 1.35, 'steel')
-        mx.box(x0 + TH / 2, x1 - TH / 2, yv - 0.05, yv + 0.05, z0 + 3.0, z0 + 3.12, 'brushed_metal')
-        mx.face([(x0 + TH / 2, yv, z0 + 3.12), (x1 - TH / 2, yv, z0 + 3.12), (x1 - TH / 2, yv, LOBBY_CEIL),
-                 (x0 + TH / 2, yv, LOBBY_CEIL)], 'glass_door', nrm=(0, -1, 0))
-        # r02: building directory screen on the NW wall + seating along the SE wall, clear of the entry axis (estimate)
+        for sg in (-1, 1):       # r02 (BEP 1F plan E1): vestibules 1H07 / 1H06 behind the wing doors (scaled estimate)
+            vestibule(mx, sg, sg * 4.2, sg * (7.42 - TH / 2), 14.1, IN_Y, sg * (PORT_WI + PORT_WO) / 2, z0,
+                      PORT_WH + 0.05, LOBBY_CEIL)
+        # r02: building directory screen on the NW wall, clear of the plan's NW door pair at Y' 5.9-8.0, + seating
+        # along both side walls, clear of the entry axis (estimate)
         xd = x0 + TH / 2
-        mx.box(xd, xd + 0.04, 5.9, 8.1, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
-        mx.face([(xd + 0.045, 6.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 2.3), (xd + 0.045, 6.0, z0 + 2.3)],
+        mx.box(xd, xd + 0.04, 8.15, 9.85, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
+        mx.face([(xd + 0.045, 8.25, z0 + 0.9), (xd + 0.045, 9.75, z0 + 0.9), (xd + 0.045, 9.75, z0 + 2.3), (xd + 0.045, 8.25, z0 + 2.3)],
                 'screen_dir', nrm=(1, 0, 0))
         for yy in (5.2, 6.4, 9.6, 10.8):
             inst('lounge', x1 - TH / 2 - 0.55, yy, z0, yaw_face(-1, 0))
         inst('cafe_table', x1 - TH / 2 - 0.55, 8.0, z0, 0.0)
         for (c, ns) in ((x0, 1), (x1, -1)):                           # r02: 1.0 m limestone wainscot
             clad(mx, 'y', c, ns, CW + TH / 2, IN_Y, z0, z0 + 1.0, 'stone_int')
-        for yy in (10.0, 11.2):
+        for yy in (10.8, 12.0):
             inst('lounge', x0 + TH / 2 + 0.55, yy, z0, yaw_face(1, 0))
     elif kind == 'lecture':
         # r02: MSEE B012 after the public Purdue Registrar seating chart (seating-charts/msee-b012): 96 stations
@@ -2029,6 +2073,19 @@ def lettering(text, size, x, y, z, n, mat, depth=0.012, oname='atrium_lettering'
     return o
 
 
+def arc_wall(mb, cx, cy, r0, r1, z0, z1, mat, a0=0.0, a1=math.pi, n=16):
+    """Curved wall / guard between radii r0 < r1 about (cx, cy): top face plus inner and outer faces."""
+    for i in range(n):
+        ta, tb = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+        ca, sa, cb, sb = math.cos(ta), math.sin(ta), math.cos(tb), math.sin(tb)
+        rn = (math.cos((ta + tb) / 2), math.sin((ta + tb) / 2), 0.0)
+        mb.face([(cx + r0 * ca, cy + r0 * sa, z1), (cx + r1 * ca, cy + r1 * sa, z1), (cx + r1 * cb, cy + r1 * sb, z1),
+                 (cx + r0 * cb, cy + r0 * sb, z1)], mat, nrm=(0, 0, 1))
+        for r, sgn in ((r1, 1.0), (r0, -1.0)):
+            mb.face([(cx + r * ca, cy + r * sa, z0), (cx + r * cb, cy + r * sb, z0), (cx + r * cb, cy + r * sb, z1),
+                     (cx + r * ca, cy + r * sa, z1)], mat, nrm=(sgn * rn[0], sgn * rn[1], 0.0))
+
+
 def build_atrium():
     ma = MB('atrium', 'interior')
     z0, zt = LV['1F'], LV['3F'] - SLAB
@@ -2059,34 +2116,41 @@ def build_atrium():
     for yy in (-3.6, -6.2, -8.8, -11.4, -14.0, -16.2):         # linear LED strips on the dark ceiling
         ma.face([(-7.0, yy - 0.04, zt - 0.004), (7.0, yy - 0.04, zt - 0.004), (7.0, yy + 0.04, zt - 0.004),
                  (-7.0, yy + 0.04, zt - 0.004)], 'led_strip', nrm=(0, 0, -1))
-    # 2F gallery balustrade (limestone, stainless rail) along the corridor edge and the landing
+    # r02: 2F gallery balustrade (limestone, stainless rail) along the whole corridor edge; the r01 up-stair and its
+    # landing are removed (the BEP 1F plan E1 shows no stair up from the atrium)
     z2 = LV['2F']
-    for (x0, x1, y0, y1) in ((-5.52, 7.42 - TH / 2, -CY, -CY + 0.2), (-7.42 + TH / 2, -5.52, -3.25, -3.05)):
-        ma.box(x0, x1, y0, y1, z2, z2 + 1.02, 'stone_int')
-        ma.box(x0, x1, y0 + 0.06, y1 - 0.06, z2 + 1.02, z2 + 1.07, 'steel')
-    # main stair: two flights along the corridor edge, mid landing (estimate from ECE 2019 photos)
-    rh, tr = (LV['2F'] - z0) / 36, 0.28
-    y0, y1 = -3.25, -1.45
-    xe = flight(ma, 5.8, -1, y0, y1, z0, 18, rh, tr)
-    zm = z0 + 18 * rh
-    ma.box(xe - 1.8, xe, y0, y1, zm - 0.26, zm, 'stone_int')
-    xe2 = flight(ma, xe - 1.8, -1, y0, y1, zm, 18, rh, tr)
-    for (xa, za, n) in ((5.8, z0, 18), (xe - 1.8, zm, 18)):
-        for i in range(n - 1):
-            x = xa - i * tr
-            zz = za + (i + 1) * rh
-            ma.box(x - tr, x, y0, y0 + 0.12, max(zz - rh - 0.26, GRADE), zz + 0.9, 'stone_int')
-        rail(ma, (xa, y0 + 0.06, za + rh + 0.95), (xa - (n - 1) * tr, y0 + 0.06, za + n * rh + 0.95))
-    ma.box(xe - 1.8, xe, y0, y0 + 0.12, zm - 0.26, zm + 0.9, 'stone_int')
-    LOG['atrium_stair_top_x'] = xe2
+    ma.box(-7.42 + TH / 2, 7.42 - TH / 2, -CY, -CY + 0.2, z2, z2 + 1.02, 'stone_int')
+    ma.box(-7.42 + TH / 2, 7.42 - TH / 2, -CY + 0.06, -CY + 0.14, z2 + 1.02, z2 + 1.07, 'steel')
+    # r02: stair 1S04 (BEP plan E1, DN only): straight well with a semicircular NE end; limestone guard with a flat
+    # stainless rail (ECE2019_BROWN photo).  Scaled positions (estimate).  The basement is not modelled (brief 1.5:
+    # sp_render grounds the asset at its lowest z), so the well is closed at grade with a dark finish.
+    gx, gy0, gyc, t = 1.33, -4.11, 3.10, 0.22
+    zg = z0 + 1.0
+    for sg in (-1, 1):
+        ma.box(sg * gx, sg * (gx + t), gy0, gyc, z0, zg, 'stone_int')
+        ma.box(sg * (gx + 0.06), sg * (gx + t - 0.06), gy0, gyc, zg, zg + 0.05, 'steel')
+    arc_wall(ma, 0.0, gyc, gx, gx + t, z0, zg, 'stone_int')
+    arc_wall(ma, 0.0, gyc, gx + 0.06, gx + t - 0.06, zg, zg + 0.05, 'steel')
+    well = [(-gx, gy0), (gx, gy0)] + [(gx * math.cos(math.pi * i / 16), gyc + gx * math.sin(math.pi * i / 16))
+                                      for i in range(17)]
+    ma.face([(x, y, z0 + 0.008) for (x, y) in well], 'paint_charcoal', nrm=(0, 0, 1))
+    LOG['stair_1s04'] = {'well_half_width': gx, 'entry_y': gy0, 'arc_centre_y': gyc, 'guard_h': 1.0,
+                         'below_grade': 'not modelled (brief 1.5); well closed at grade with a dark finish'}
+    for sg in (-1, 1):                          # r02: round spine columns, ~0.9 m (BEP plan E1); finish an estimate
+        ma.cyl(sg * BAY, 5.37, 0.45, z0, LOBBY_CEIL, 'paint_cream', seg=24)
+        ma.cyl(sg * BAY, -5.92, 0.45, z0, zt - 0.01, 'paint_cream', seg=24)
+    STATS['spine_columns'] = 4
+    for sg in (-1, 1):                          # r02: SW corner vestibules (BEP plan E1; scaled estimate)
+        xo = sg * (7.42 - TH / 2) - (0.30 if sg > 0 else 0.0)      # SE side stops at the feature wall face
+        vestibule(ma, sg, sg * 4.2, xo, -13.6, -IN_Y, sg * (ENT_IN + ENT_OUT) / 2, z0, DOOR_H + 0.05)
     # seating groups on the terrazzo, clear of the entrance axis
     for (xx, yy, fx) in ((-4.6, -8.0, 1), (-4.6, -9.2, 1), (-4.6, -10.4, 1), (4.6, -8.0, -1), (4.6, -9.2, -1), (4.6, -10.4, -1)):
         inst('lounge', xx, yy, z0, yaw_face(fx, 0))
     for xx in (-3.4, 3.4):
         inst('cafe_table', xx, -9.2, z0, 0.0)
     ma.build()
-    # r02: larger, deeper raised metal letters (ECE2019_BROWN photo: large raised letters on the light feature wall)
-    lettering('Max W. Brown Atrium', 0.55, 7.42 - TH / 2 - 0.33, -11.0, 2.62, (-1.0, 0.0), 'brushed_metal', depth=0.03)
+    # r02: larger, deeper raised metal letters (ECE2019_BROWN photo); centre moved to Y' -10.0 to clear the SW vestibule
+    lettering('Max W. Brown Atrium', 0.55, 7.42 - TH / 2 - 0.33, -10.0, 2.62, (-1.0, 0.0), 'brushed_metal', depth=0.03)
 
 
 def build_stairs():
