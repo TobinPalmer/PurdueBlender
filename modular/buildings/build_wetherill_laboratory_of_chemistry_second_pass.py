@@ -751,10 +751,12 @@ MATDEF = {
     # interior
     'terrazzo': lambda n: mat_stone(n, (0.50, 0.46, 0.40), (0.62, 0.58, 0.51), 0.3, 25.0, 0.01),
     'vinyl': lambda n: mat_plain(n, (0.46, 0.45, 0.42), 0.5, noise=0.05),
-    'plaster': lambda n: mat_plain(n, (0.62, 0.60, 0.56), 0.9),
-    'ceiling': lambda n: mat_plain(n, (0.70, 0.70, 0.68), 0.9),
-    'partition': lambda n: mat_plain(n, (0.58, 0.57, 0.52), 0.85),
+    'plaster': lambda n: mat_plain(n, (0.72, 0.70, 0.65), 0.9),
+    'ceiling': lambda n: mat_plain(n, (0.80, 0.80, 0.78), 0.9),
+    'partition': lambda n: mat_plain(n, (0.68, 0.67, 0.62), 0.85),
     'light_panel': lambda n: mat_emit(n, (1.0, 0.96, 0.88), 1.6),
+    'lobby_light': lambda n: mat_emit(n, (1.0, 0.93, 0.82), 4.0),
+    'plaster_warm': lambda n: mat_plain(n, (0.80, 0.76, 0.68), 0.85),
     'casework': lambda n: mat_plain(n, (0.42, 0.40, 0.35), 0.6),
     'phenolic': lambda n: mat_plain(n, (0.03, 0.03, 0.03), 0.35),
     'hood': lambda n: mat_plain(n, (0.66, 0.66, 0.62), 0.45),
@@ -1392,16 +1394,22 @@ def face_north(B):
         if k == 9:
             lv = ('C',)
         brick_column(fs, c, 1.45, louvers=lv, ac=(('A',) if k in (3, 7) else ()))
-    # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (5-9), tall door (10)
+    # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (3, 5-9), tall door (10)
     fs.op(DOCK_X[0], DOCK_X[1], -0.60, 2.90, 'open', 'brick')
     fs.box(DOCK_X[0] - 0.2, DOCK_X[1] + 0.2, 0.0, 0.06, 2.90, 3.12, 'lime')
     for k in (2, 4):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'w66', 'brick', ac=True, lites=(2, 2))
         fs.box(c - 0.78, c + 0.78, 0.0, 0.08, ROW_D_NE[0] - 0.10, ROW_D_NE[0], 'lime')
-    for k in range(5, 10):
+    for k in (3, 5, 6, 7, 8, 9):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+    # small louvered brick vents in the spandrels (north service street view): under row C at cols 2-3,
+    # under row B at cols 0-3, under row A at col 3 (cols 0-2 of the top band are hidden in the photo)
+    for (zc, ks) in ((2.55, (2, 3)), (6.6, (0, 1, 2, 3)), (10.9, (3,))):
+        for k in ks:
+            c = REC_COLS[k]
+            fs.op(c - 0.4, c + 0.4, zc - 0.15, zc + 0.15, 'louver', 'brick')
     c = REC_COLS[10]
     fs.op(c - 0.6, c + 0.6, -0.50, 2.35, 'door', 'brick', leaves=1, transom=0.5, mat='panel_grey')
     build_face(B, fs)
@@ -1787,6 +1795,7 @@ COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
 HALL_DOORS_S = ((-5.4, -3.1), (3.3, 5.6))         # from the 2nd-floor corridor onto the top cross aisle
 HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north corridor onto the platform
 MONITOR = (18.0, -11.0, 23.0, -7.0, 3.5, 5.2)
+MATDEF['laylight'] = lambda n: mat_plain(n, (0.78, 0.80, 0.79), 0.35)
 PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
 
 
@@ -1930,8 +1939,14 @@ def monitor(B):
     flat_box(acc, x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, zt - 0.22, zt, 'copper', 'ceiling', 'copper_dark')
     for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
         acc.box(x - 0.08, y - 0.08, zb + 0.30, x + 0.08, y + 0.08, zt - 0.22, 'frame')
-    acc.poly([(x0, y0, zb + 0.30), (x1, y0, zb + 0.30), (x1, y1, zb + 0.30), (x0, y1, zb + 0.30)], 'black_mat',
+    acc.poly([(x0, y0, zb + 0.30), (x1, y0, zb + 0.30), (x1, y1, zb + 0.30), (x0, y1, zb + 0.30)], 'laylight',
              (0, 0, 1))
+    for k in range(1, 5):          # laylight glazing bars over WTHR 120
+        xg = x0 + (x1 - x0) * k / 5.0
+        acc.box(xg - 0.03, y0, zb + 0.30, xg + 0.03, y1, zb + 0.33, 'frame')
+    for k in range(1, 4):
+        yg = y0 + (y1 - y0) * k / 4.0
+        acc.box(x0, yg - 0.03, zb + 0.30, x1, yg + 0.03, zb + 0.33, 'frame')
     for f, a, b in ((Face('y', y0, -1, 'MON_S'), x0, x1), (Face('y', y1, 1, 'MON_N'), x0, x1),
                     (Face('x', x0, -1, 'MON_W'), y0, y1), (Face('x', x1, 1, 'MON_E'), y0, y1)):
         multipane(B, f, a + 0.08, b - 0.08, zb + 0.30, zt - 0.22, nc=max(2, int((b - a) / 0.9)), nr=1, sb=0.02)
@@ -2472,7 +2487,7 @@ def build_lobby(B):
         ents = [D(-22.5)]
         if s > 0:
             ents = [G(-26.5, -24.0, 0.9, 3.0)] + ents         # Commons window onto the lobby
-        thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster',
+        thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
         x0 = s * W
         lb.box(x0, y_in, FFL[1], x0 - s * 0.02, -20.075, 2.3, 'wood_panel')
@@ -2487,13 +2502,13 @@ def build_lobby(B):
         for y in (-29.3, -25.9, -22.5):
             lt.box(x - 0.5, y - 0.5, zc - 0.03, x + 0.5, y + 0.5, zc, 'frame')
             lt.poly([(x - 0.45, y - 0.45, zc - 0.035), (x + 0.45, y - 0.45, zc - 0.035), (x + 0.45, y + 0.45, zc - 0.035),
-                     (x - 0.45, y + 0.45, zc - 0.035)], 'light_panel', (0, 0, -1))
+                     (x - 0.45, y + 0.45, zc - 0.035)], 'lobby_light', (0, 0, -1))
     # bronze wall sconces on the side walls above the oak wainscot (warm uplight)
     for s in (-1, 1):
         for y in (-29.0, -25.2):
             xw = s * W
             lt.box(min(xw, xw - s * 0.14), y - 0.16, 3.2, max(xw, xw - s * 0.14), y + 0.16, 3.26, 'bronze')
-            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'light_panel')
+            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'lobby_light')
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
@@ -2713,8 +2728,8 @@ def hang_sculpture():
             for nd in m.node_tree.nodes:
                 for nm in ('Emission Strength', 'Strength'):
                     s = nd.inputs.get(nm)
-                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 2.0:
-                        s.default_value = 2.0
+                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 1.0:
+                        s.default_value = 1.0
     log('sculpture objects re-hung:', n)
 
 

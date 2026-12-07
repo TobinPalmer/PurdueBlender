@@ -80,13 +80,14 @@ def match(ref, pos, hdg, h, lens, res, pitch=0.0, sun=(200, 40)):
 # rough matches of the key reference photos (positions from viewpoint_log.json; lens/pitch estimated from the photos)
 VIEWS['m_southwest'] = match('oep_wthr_southwest_view.jpg', (-75.0, -60.0), 50, 4.0, 24, (1600, 757), pitch=4)
 VIEWS['m_southeast'] = match('southeast_andrew_2019_crop.jpg', (52.7, -38.9), 315, 2.5, 22, (1272, 945), pitch=6)
-# north views re-estimated from the street-view frames (r01 quick check: the old positions were far too close)
-VIEWS['m_north_service'] = match('streetview_north_service_2017.png', (-1.6, 47.3), 180, 2.5, 18, (1280, 720),
-                                 pitch=6, sun=(320, 35))
-VIEWS['m_northwest'] = match('streetview_northwest_2017.png', (-45.1, 43.2), 135, 2.5, 12.6, (1280, 720), pitch=7,
-                             sun=(300, 35))
-VIEWS['m_northeast'] = match('streetview_northeast_connection_2017.png', (74.9, 60.8), 225, 2.5, 18, (1280, 720),
-                             pitch=5, sun=(60, 35))
+# north views: camera solved from the street-view frames (vanishing points, column pitch per row, corner height):
+# all three Street View frames share f ~395 px at 1280 px width (HFOV ~117 deg, lens ~11.1 mm on 36 mm)
+VIEWS['m_north_service'] = match('streetview_north_service_2017.png', (-0.9, 39.7), 180, 2.5, 11.1, (1280, 720),
+                                 pitch=10.8, sun=(320, 35))
+VIEWS['m_northwest'] = match('streetview_northwest_2017.png', (-43.9, 43.0), 135.8, 2.5, 11.1, (1280, 720),
+                             pitch=8.4, sun=(300, 35))
+VIEWS['m_northeast'] = match('streetview_northeast_connection_2017.png', (66.6, 42.9), 226, 2.5, 11.1, (1280, 720),
+                             pitch=8.0, sun=(60, 35))
 VIEWS['m_far_south'] = match('maps_far_front_georgeon_2017.png', (10.0, -125.0), 352, 1.6, 30, (1280, 720), pitch=4)
 
 
