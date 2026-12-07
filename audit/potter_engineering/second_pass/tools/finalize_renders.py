@@ -29,8 +29,6 @@ SP = os.path.join(WC, "audit", "potter_engineering", "second_pass")
 ASSET = os.path.join(WC, "modular", "buildings", "potter_engineering.blend")
 SRC = "audit/potter_engineering/second_pass/sources/"
 PLAN_PAIRS = [  # (label, registered 2016 plan image, plan-cut render name)
-    ("basement", SRC + "plan2016_basement_registered_local.jpg", "plan_B_mezzanine_cut_m0p25"),
-    ("mezzanine", SRC + "plan2016_mezzanine_registered_local.jpg", "plan_B_mezzanine_cut_m0p25"),
     ("first", SRC + "plan2016_first_registered_local.jpg", "plan_F1_cut_2p0"),
     ("second", SRC + "plan2016_second_registered_local.jpg", "plan_F2_cut_6p3"),
     ("third", SRC + "plan2016_third_registered_local.jpg", "plan_F3_cut_10p6"),
@@ -121,6 +119,8 @@ def main():
     warn = []
     # official + grade
     for grp, sub in (("official", ""), ("grade", "grade")):
+        if grp == "grade" and not os.path.isdir(os.path.join(src, grp)):
+            continue  # r02+: no grade set (asset min z = grade, so the official ground is already at grade)
         os.makedirs(os.path.join(dst, sub), exist_ok=True)
         for v in OFFICIAL:
             p = os.path.join(src, grp, v + ".png")
@@ -185,8 +185,8 @@ def main():
         "details_views": dmeta.get("views", {}),
         "jpeg_quality": q, "source_pngs": f"cache/potter_engineering/renders/{a.rev}/ (not committed)",
         "notes": [
-            "official views: scripts/second_pass/sp_render.py unchanged (ground plane at asset min z - 0.02 = basement floor; item 17)",
-            "grade/: tools/sp_render_grade.py, identical cameras/lights except ground plane and framing at real grade z=0",
+            "official views: scripts/second_pass/sp_render.py unchanged (ground plane at asset min z - 0.02; from r02 the asset has nothing below grade z 0, brief 1.5)",
+            "grade/ (r01 only): tools/sp_render_grade.py, identical cameras/lights except ground plane and framing at real grade z=0",
             "details: tools/render_details.py; interiors use exposure +2.0 (dark interiors under the sp_render daylight rig); cutaways/plans/sections remove geometry in memory only",
             "matched cameras use viewpoint_log.json registrations (estimates); comparisons are for proportion/feature checks, not pixel overlays",
         ],

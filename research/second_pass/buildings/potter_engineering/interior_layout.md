@@ -24,8 +24,8 @@ No public interior photographs of the commons, corridors, the library/lab or the
 
 | Level | Finished floor | Ceiling | Evidence |
 | --- | --- | --- | --- |
-| Basement | -4.06 | -1.31 (dropped) | [E] p. 57 (15'-4" below F1); [M] F1 level |
-| Mezzanine M060 (inside basement room B060A only) | -1.72 (steel deck) | open to the F1 structure | [E] p. 57 (7'-8" above the basement), p. 61 (steel stack framing) |
+| Basement (documented, **not modelled**; see "Below grade") | -4.06 | - | [E] p. 57 (15'-4" below F1); [M] F1 level |
+| Mezzanine M060 inside basement room B060A (documented, **not modelled**; see "Below grade") | -1.72 (steel deck) | - | [E] p. 57 (7'-8" above the basement), p. 61 (steel stack framing) |
 | First (F1) | +0.61 | +3.36 | [E] entrance steps, GIS F01; [M] |
 | Second (F2) | +4.88 | +7.63 | [E] p. 57 (14'-0"); [M] window sill 5.65 |
 | Third (F3) | +9.14 | +11.89 | [E] p. 57; [M] window sill 9.90 |
@@ -35,20 +35,30 @@ No public interior photographs of the commons, corridors, the library/lab or the
 - Floor-to-floor F1-F2-F3-roof is 4.27 m (14'-0") **[E]**.
 - Ceilings are 2.75 m above each floor **[Est]**. This keeps every window (F2 sill 5.65 / head 6.25, F3 sill 9.90 / head 10.50, F1 windows 1.33-2.08, south storefront head 3.30) clear of slabs and ceilings. The plenum (waffle slab and ducts) sits behind the solid precast panel between the window rows.
 
-## Basement (page 51) [E]
+## Below grade (not modelled: sp_render ground constraint)
+
+The building has one full basement and a partial mezzanine, both entirely below grade. They are **documented here and not modelled** (brief section 1.5): `scripts/second_pass/sp_render.py` places `SP_Ground` at the lowest z of the asset collection, so any geometry below grade drops the ground and shows a plinth in every official exterior view. Revision r01 modelled both levels; r02 removed them, together with all foundation walls below z = 0. This pass identified no basement windows, light wells or walk-out openings in the street-view photos it used (`audit/potter_engineering/second_pass/viewpoint_log.json`); stair 1S05 rises from the basement to grade [E plan], and its above-grade enclosure is modelled.
+
+- **Depth:** basement finished floor -4.06 m (4.06 m below grade, 15'-4" below F1 at +0.61) [E p. 57][M]; mezzanine M060 steel deck -1.72 m (7'-8" above the basement and 7'-8" below F1) [E p. 57].
+- **Evidence:** 2016 existing-condition plans, 0-based PDF pages 51 (basement) and 52 (mezzanine), registered as described in Sources; study p. 57 (storey count, areas basement 30,629 sf and mezzanine 3,712 sf, floor-to-floor heights) and p. 61 (steel stack framing in the south-west corner of the basement, head height about 7'-5").
+- **Vertical circulation that serves only the levels below grade** (not modelled):
+  - stair 1S04 (x 20-23.5, y 16-21), basement to F1: its F1 floor opening is closed in the model and the enclosure at F1 is kept as a closed room;
+  - stair MS04, basement to mezzanine;
+  - the basement flights of stair 1S05 (the rounded south-west stair); its above-grade enclosure is modelled from grade up;
+  - the basement-to-F1 flights of the D-tower stairs 1S01/1S02; the towers are modelled with a floor at F1 and flights F1-F2-F3;
+  - elevator stops below F1: 1E01 serves B-F3 [E plan] and is modelled with stops F1-F3; 1E02/ME02 serves B-M-F1 [E plan] and is modelled with its F1 stop only.
+- **Site detail at grade, also not modelled for the same reason:** the dock apron depression in front of the north-west loading dock (about 0.3 m deep **[Est]**); the dock platform is modelled on grade (0 to +0.61).
+- **Basement rooms (page 51) [E]:**
 
 - **Corridors:** BH02 east-west at y 40.1-42.6 (x 13.5-52.3); BH01 north-south at x 49.5-52.3 (y 2.67-42.6).
 - **North rooms** (y 42.6-51.75): B038 x 18.3-28, B036 x 28-38, B034 x 38-47.5. B044 x 13.5-18.3, y 42.6-46.5 (below the dock). Areaway B038A x 18.3-21.5, y 51.75-55.5 lies under the red sloped enclosure.
 - **East rooms** (x 52.3-58.3): cross walls at y 44.5, 34.0, 25.0, 20.0, 15.0, 12.5.
 - **Central:** B046 x 8.7-28, y 22.5-36; walls at x 28 and x 36 (B035/B035A, cross wall y 34.3) and x 43; wall along y 22.5 (x 8.7-49.5).
 - **West rooms** B047-B049 under the plaza deck (x 0.42-8.7, y 19.3-45.4), cross walls at y 37.5 and 30.5.
-- **B060A** (x 8.7-18.4, y -7.5..22.5): the double-height stack room that holds mezzanine M060.
+- **B060A** (x 8.7-18.4, y -7.5..22.5): the double-height stack room that holds mezzanine M060 (stack framing, p. 61).
 - **B060** x 18.4-47.5, y 6-22.5; B050 x 18.3-25.4, y -7.5..5.5; small rooms B051-B059 along y 2.67-6.0 with dividers about every 2.4 m east of x 25.4; core x 18.4-33, y 15-22.5; B070 x 31-38, y 17-22.5.
-- Furnishing: none modelled except the mezzanine stack shelving **[Est]**.
-
-## Mezzanine (page 52) [E]
-
-M060 (2,966 sf label; 3,712 sf gross in the p. 57 table) is a steel stack deck at **-1.72** inside B060A, reached by stair MS04 and elevator ME02 (labels near x 17.4, y 19-22). The mezzanine page registration is uncertain by 3-4 m, so the deck is fitted to B060A **[M, extent +/-1 m]**. It carries steel shelving ranges (the stack framing of p. 61) **[Est shelving count]**.
+- Areaway B038A lies under the red sloped lean-to on the north face. The lean-to is above grade and is modelled; it encloses the areaway, so the areaway itself is not visible from outside.
+- **Mezzanine (page 52) [E]:** M060 (2,966 sf label; 3,712 sf gross in the p. 57 table) is a steel stack deck at -1.72 inside B060A, reached by stair MS04 and elevator ME02 (labels near x 17.4, y 19-22). The mezzanine page registration is uncertain by 3-4 m; its extent matches B060A to about +/-1 m [M].
 
 ## First floor (page 53) [E]
 
@@ -97,11 +107,11 @@ Room 401 (mechanical, 3,547 sf), 401A and stair 4S04. The massing comes from LiD
 
 ## Stairs and elevators [E plan; flights Est]
 
-- Switchback stairs in the D towers: 1S02 (NE) and 1S01 (SE), basement to roof.
+- Switchback stairs in the D towers: 1S02 (NE) and 1S01 (SE), basement to roof [E]; modelled from the F1 floor to the roof (the basement flights are below grade, see above).
 - 1S03/2S03 (x 15.5-18.3, y 33.5-40.6), F1-F3, continuing to the penthouse stair 4S04.
-- 1S04 (x 20-23.5, y 16-21), basement to F1.
-- 1S05, the rounded south-west stair (x 3.4-8.7, y -0.6..2.6), basement to grade.
-- Elevators at x 13.4-15.5, y 36.5-40 (1E01/2E01) and x 18.3-20, y 20.5-22.5 (1E02/ME02).
+- 1S04 (x 20-23.5, y 16-21), basement to F1 [E]: below grade only, not modelled; its F1 floor is closed.
+- 1S05, the rounded south-west stair (x 3.4-8.7, y -0.6..2.6), basement to grade [E]: its above-grade enclosure is modelled; the flights are below grade and not modelled.
+- Elevators at x 13.4-15.5, y 36.5-40 (1E01/2E01) and x 18.3-20, y 20.5-22.5 (1E02/ME02); shafts modelled from grade, stops F1 and above only.
 
 ## Signature interior spaces
 
@@ -110,7 +120,8 @@ Room 401 (mechanical, 3,547 sf), 401A and stair 4S04. The massing comes from LiD
 3. **Terrazzo first-floor corridors and lobby** (1H01, north and east corridors) [E].
 4. **D-shaped brick stair towers** 1S01/1S02 with switchback stairs [E plan; flights Est].
 5. **Room 141**: Siegesmund Engineering Library until 2017, later the open "POTR lab" [E].
-6. **Mezzanine M060**: steel stack deck in the double-height basement room B060A [E].
+
+The mezzanine M060 stack deck in basement room B060A [E] is also a notable space, but it is below grade and is documented, not modelled (see "Below grade").
 
 ## Materials and lighting [Est unless stated]
 

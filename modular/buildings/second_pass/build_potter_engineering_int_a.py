@@ -11,6 +11,11 @@ ELEV, SHELF, BOOKS = "POTR_SP_Interior_ElevatorSteel", "POTR_SP_Interior_Shelvin
 LIGHT, MGREY = "POTR_SP_Interior_LightPanel", "POTR_SP_Interior_Metal_Grey"
 
 LEVELS = {"B": ZB, "F1": Z1, "F2": Z2, "F3": Z3}
+# r02: brief 1.5 below-grade ruling (2026-12-07). The basement (ZB) and mezzanine M060 (ZM) are fully below grade and are
+# documented in interior_layout.md ("Below grade (not modelled: sp_render ground constraint)"), not modelled.
+BELOW_GRADE = False
+if not BELOW_GRADE:
+    LEVELS = {"F1": Z1, "F2": Z2, "F3": Z3}
 CEIL_H = 2.75
 S1S03 = (15.5, 33.6, 18.3, 40.1)
 S1S04 = (20.0, 16.0, 23.5, 21.0)
@@ -18,7 +23,7 @@ E1E01 = (13.4, 36.5, 15.5, 40.1)
 E1E02 = (18.3, 20.5, 20.0, 22.5)
 B060A = (8.7, -7.5, 18.4, 22.5)
 MS04 = (16.4, 16.5, 17.4, 19.9)
-HOLES = {"B": [], "F1": [S1S04, E1E02, E1E01], "F2": [S1S03, E1E01], "F3": [S1S03, E1E01]}
+HOLES = {"B": [], "F1": ([S1S04] if BELOW_GRADE else []) + [E1E02, E1E01], "F2": [S1S03, E1E01], "F3": [S1S03, E1E01]}
 CEIL_HOLES = {"B": [S1S04, E1E01, E1E02, B060A], "F1": [S1S03, E1E01], "F2": [S1S03, E1E01], "F3": [S1S03, E1E01]}
 # basement-only plates: rooms B047-B049 under the plaza deck, B044 under the dock, areaway B038A
 EXTRA_PLATES_B = [(0.82, 19.7, 8.7, 45.0), (13.9, 42.0, 18.3, 46.1), (18.6, 51.75, 21.2, 55.2)]
@@ -39,6 +44,8 @@ def build_slabs():
         for r in plates(lv, 0.48):
             for (x0, y0, x1, y1) in rects_minus(r, HOLES[lv]):
                 box(acc, x0, y0, z - th, x1, y1, z, CONC, top_vct)
+    if not BELOW_GRADE:
+        return
     # mezzanine M060: steel stack deck inside B060A, with the MS04 opening and guard rails
     acc = bucket("POTR_SP_Interior_Mezzanine_M060_Deck", "E")
     for (x0, y0, x1, y1) in rects_minus((9.2, -7.0, 18.2, 22.3), [MS04]):
@@ -97,9 +104,13 @@ def tower_stairs(tag, tw, y_mouth):
     F = Frame(cx, y_mouth, 0, sgn)
     hw = rin
     dpoly = [(cx - rin, y_mouth)] + inner[1:-1] + [(cx + rin, y_mouth)]
-    prism(acc, [(x, y, ZB - 0.3) for x, y in dpoly], (0, 0, 0.3), STAIR)
+    if BELOW_GRADE:
+        prism(acc, [(x, y, ZB - 0.3) for x, y in dpoly], (0, 0, 0.3), STAIR)
+    else:  # tower floor at the first-floor landing; the flight down to the basement is not modelled (below grade)
+        prism(acc, [(x, y, Z1 - 0.25) for x, y in dpoly], (0, 0, 0.25), STAIR)
     g = 0.28
-    for (za, zb, n) in ((ZB, Z1, 13), (Z1, Z2, 12), (Z2, Z3, 12)):
+    pairs = ((ZB, Z1, 13), (Z1, Z2, 12), (Z2, Z3, 12)) if BELOW_GRADE else ((Z1, Z2, 12), (Z2, Z3, 12))
+    for (za, zb, n) in pairs:
         half = (zb - za) / 2
         run = (n - 1) * g
         s_end = 1.4 + run
@@ -117,14 +128,15 @@ def tower_stairs(tag, tw, y_mouth):
         rail_run(rails, FB.P(0.0, -0.16, zl), FB.P(run, -0.16, zb), h=0.9)
         ya, yb = cy + sgn * 1.32, cy + sgn * 1.58  # landing light (1.2 x 0.26 m) under the next landing
         box(lights, cx - 0.6, min(ya, yb), zl + 2.0, cx + 0.6, max(ya, yb), zl + 2.06, LIGHT)
-    fbox(walls, F, 1.4, 4.76, -0.1, 0.1, ZB, Z1, WALL)
+    if BELOW_GRADE:
+        fbox(walls, F, 1.4, 4.76, -0.1, 0.1, ZB, Z1, WALL)
     fbox(walls, F, 1.4, 4.48, -0.1, 0.1, Z1, Z3 + 2.9, WALL)
     rail_run(rails, F.P(1.4, -hw + 0.05, Z3), F.P(1.4, -0.1, Z3), posts=2)
     # partition with a door across the tower mouth on every floor
     M = Frame(cx - rin - 0.05, y_mouth, 1, 0)
     d0, d1 = (0.0, 0.15) if sgn > 0 else (-0.15, 0.0)
     L = 2 * rin + 0.1
-    for z in (ZB, Z1, Z2, Z3):
+    for z in ((ZB,) if BELOW_GRADE else ()) + (Z1, Z2, Z3):
         top = (Z1 - 0.4) if z == ZB else z + 3.87
         holes_wall(walls, M, 0.0, L, d0, d1, z, top, [(L / 2 - 0.5, L / 2 + 0.5, z, z + 2.1)], WALL)
         fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
@@ -165,6 +177,8 @@ def build_stairs(towers):
     rail_run(rails, (15.45, 33.55, ZR), (15.45, 37.9, ZR), posts=3)
     rail_run(rails, (18.35, 33.55, ZR), (18.35, 37.9, ZR), posts=3)
     rail_run(rails, (16.9, 37.95, ZR), (18.35, 37.95, ZR), posts=2)
+    if not BELOW_GRADE:  # 1S04 (B-F1), MS04 (B-M) and the 1S05 flights run below grade: documented, not modelled
+        return
     # 1S04 basement - first floor in the core
     core_switchback("1S04", Frame(21.75, 20.0, 0, -1), 1.75, 13, 0.25, [(ZB, Z1)], 1.0, floor_land=1.0)
     # MS04 straight flight basement - mezzanine
@@ -203,13 +217,18 @@ def elevator(tag, rect, z0, z1, doors):
 
 
 def build_elevators():
-    elevator("1E01", E1E01, ZB - 0.3, 13.06, [("N", ZB), ("N", Z1), ("N", Z2), ("N", Z3)])
-    elevator("1E02", E1E02, ZB - 0.3, Z1 + 3.0, [("E", ZB), ("W", ZM), ("E", Z1)])
+    z0 = ZB - 0.3 if BELOW_GRADE else 0.0  # shafts start at grade; basement/mezzanine stops are documented only
+
+    def stops(ds):
+        return ds if BELOW_GRADE else [d for d in ds if d[1] >= Z1 - 1e-6]
+    elevator("1E01", E1E01, z0, 13.06, stops([("N", ZB), ("N", Z1), ("N", Z2), ("N", Z3)]))
+    elevator("1E02", E1E02, z0, Z1 + 3.0, stops([("E", ZB), ("W", ZM), ("E", Z1)]))
 
 
 def build_int_a(towers):
     build_slabs()
     build_ceilings()
-    build_mezzanine_shelving()
+    if BELOW_GRADE:
+        build_mezzanine_shelving()
     build_stairs(towers)
     build_elevators()

@@ -721,7 +721,67 @@ def _compact(acc):
     return verts, faces, fmat, uvs
 
 
+GRADE_STATS = {}
+
+
+def clip_below_grade(zg=0.0, eps=1e-4):
+    """Brief 1.5 below-grade ruling (r02): nothing may sit below grade, because sp_render puts SP_Ground at the asset's
+    lowest z. Safety net after the builders (which no longer emit below-grade parts): faces that lie entirely below zg
+    are dropped, faces that cross zg are clipped to z >= zg (UVs interpolated). Counts go to the build report."""
+    st = {"grade_z": zg, "faces_dropped": {}, "faces_clipped": {}}
+    for name, acc in BUCKETS.items():
+        nd = nc = 0
+        for fi, f in enumerate(acc.faces):
+            if f is None:
+                continue
+            pts = [acc.verts[v] for v in f]
+            zs = [p[2] for p in pts]
+            if min(zs) >= zg - eps:
+                continue
+            if max(zs) <= zg + eps:
+                acc.faces[fi] = None
+                nd += 1
+                continue
+            uvs = acc.uvs[fi]
+            op, ou = [], []
+            n = len(pts)
+            for i in range(n):
+                p, q, a, b = pts[i], pts[(i + 1) % n], uvs[i], uvs[(i + 1) % n]
+                pin, qin = p[2] >= zg - eps, q[2] >= zg - eps
+                if pin:
+                    op.append((p[0], p[1], max(p[2], zg)))
+                    ou.append(tuple(a))
+                if pin != qin:
+                    t = (zg - p[2]) / (q[2] - p[2])
+                    op.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]), zg))
+                    ou.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+            keep_p, keep_u = [], []
+            for p, u in zip(op, ou):
+                if not keep_p or (Vector(p) - Vector(keep_p[-1])).length > 1e-7:
+                    keep_p.append(p)
+                    keep_u.append(u)
+            if len(keep_p) > 1 and (Vector(keep_p[0]) - Vector(keep_p[-1])).length <= 1e-7:
+                keep_p.pop()
+                keep_u.pop()
+            if len(keep_p) < 3 or newell([Vector(p) for p in keep_p]).length < 1e-10:
+                acc.faces[fi] = None
+                nd += 1
+                continue
+            base = len(acc.verts)
+            acc.verts.extend(keep_p)
+            acc.faces[fi] = tuple(range(base, base + len(keep_p)))
+            acc.uvs[fi] = keep_u
+            nc += 1
+        if nd:
+            st["faces_dropped"][name] = nd
+        if nc:
+            st["faces_clipped"][name] = nc
+    GRADE_STATS.update(st)
+    return st
+
+
 def finalize(coll, root):
+    clip_below_grade()
     resolve_coplanar()
     made = []
     for name, acc in BUCKETS.items():

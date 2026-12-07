@@ -142,11 +142,11 @@ Builder: `modular/buildings/build_potter_engineering_second_pass.py` + `modular/
 
 ### Levels (asset z above grade)
 
-Basement -4.06, mezzanine M060 -1.72 (inside B060A only), F1 +0.61, F2 +4.88, F3 +9.14, roof membrane +13.41,
+F1 +0.61, F2 +4.88, F3 +9.14, roof membrane +13.41 (basement -4.06 and mezzanine M060 -1.72 are below grade: documented, not modelled from r02),
 parapet coping +14.3, penthouse roofs 18.3 / 17.2. F1-F2-F3-roof 4.27 m (14'-0", study p. 57) [E]; F1 offset from
 the entrance steps (+/-0.15 m) [M]; ceilings 2.75 m above each floor [Est], clear of every window.
 
-### Opening schedule (r01 model; counts from plan fin ticks / F1 piers, heights from photos)
+### Opening schedule (r01/r02 model; counts from plan fin ticks / F1 piers, heights from photos)
 
 | Face (local) | Modules / bays | F2 + F3 windows (per row) | F1 | Evidence |
 | --- | --- | --- | --- | --- |
@@ -167,10 +167,10 @@ Upper windows 0.85 W x 0.60 H (5.5 sf, study 5.4 sf), sills 5.65 / 9.90, heads 6
 
 ### Interior (summary; details in interior_layout.md)
 
-Six levels from the registered plans. Signature spaces: room 141 as the post-2017 POTR open lab (12 workstations,
+F1-F3 and the penthouse are modelled from the registered plans; the basement and mezzanine M060 are below grade and are documented in interior_layout.md ("Below grade"), not modelled (brief section 1.5, from r02). Signature spaces: room 141 as the post-2017 POTR open lab (12 workstations,
 meeting table) [E use, Est furnishing]; K.S. Fu Room 234 with 50 seats [E seats, Est arrangement]; Malott Commons in
-lobby 1H01 [Est location]; mezzanine M060 steel stack deck with shelving [E, Est shelving]; the two D-tower stairs
-and plan stair shafts 1S03/1S04/1S05; penthouse 401 mechanical room with air handlers [E room, Est equipment].
+lobby 1H01 [Est location]; the two D-tower stairs
+(F1 to roof), stair 1S03 and the 1S05 enclosure; penthouse 401 mechanical room with air handlers [E room, Est equipment].
 Terrazzo F1 corridors and acoustic ceilings follow the study text; colours and furniture are estimates.
 
 ### Open items

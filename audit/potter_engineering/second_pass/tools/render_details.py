@@ -28,8 +28,7 @@ SECTIONS = {
     "section_x13_look_east": ("x", 13.0, +1, (-40.0, 25.6, 6.0), (1, 0, 0), 72.0),
     "section_x49_look_east": ("x", 49.0, +1, (-40.0, 25.6, 6.0), (1, 0, 0), 72.0),
 }
-PLANS = {
-    "plan_B_mezzanine_cut_m0p25": -0.25,
+PLANS = {  # r02: no basement/mezzanine cut (below grade, documented not modelled)
     "plan_F1_cut_2p0": Z1 + 1.4,
     "plan_F2_cut_6p3": Z2 + 1.4,
     "plan_F3_cut_10p6": Z3 + 1.45,
@@ -41,7 +40,7 @@ INTERIORS = {  # loc, target, lens (mm)
     "int_corridor_F1_east": ((49.05, 17.8, Z1 + 1.65), (49.05, 40.0, Z1 + 1.3), 20),
     "int_corridor_F1_north": ((47.2, 41.35, Z1 + 1.65), (19.0, 41.35, Z1 + 1.3), 20),
     "int_tower_SE_stair": ((51.2, 1.9, Z1 + 1.6), (51.2, -2.5, Z1 + 3.2), 14, 3.0),  # optional 4th item: exposure
-    "int_mezzanine_M060": ((13.575, 21.0, ZM + 1.55), (13.575, -5.0, ZM + 0.6), 16),
+    "int_area160_workshop_F1": ((45.5, 3.6, Z1 + 1.65), (27.0, 9.5, Z1 + 1.0), 16),
     "int_room205_vignette_F2": ((47.5, 11.4, Z2 + 1.7), (41.0, 7.5, Z2 + 0.6), 16),
 }
 GLAZING = {  # loc, target, lens (mm)

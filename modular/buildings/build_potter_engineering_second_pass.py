@@ -12,6 +12,10 @@ Kept from the base: scene Building_potter_engineering, collection Asset_potter_e
 raised 3 mm onto the second-pass level-2 slab). Every other first-pass object is REPLACED (not simplified) by the
 second-pass geometry built by modular/buildings/second_pass/build_potter_engineering_*.py
 (lib, ext_a, ext_b, int_a, int_b, int_c). Evidence labels per object: custom property rossen_sp_evidence.
+
+r02: brief 1.5 below-grade ruling (2026-12-07): no geometry below grade (z 0). The basement and mezzanine M060 are
+documented in research/second_pass/buildings/potter_engineering/interior_layout.md, not modelled; lib.clip_below_grade()
+is a safety net whose counts are written to the build report (below_grade).
 """
 import hashlib
 import json
@@ -23,7 +27,7 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix
 
-REVISION = "r01"
+REVISION = "r02"
 BUILDING = "potter_engineering"
 SCENE, COLL, ROOT = "Building_potter_engineering", "Asset_potter_engineering", "AssetRoot_potter_engineering"
 KEEP_PREFIXES = ("POTR_Historic2016_Lab205_", "POTR_R205_")
@@ -163,6 +167,7 @@ def main():
         "second_pass_objects": len(made), "object_count": len(all_objs(coll)),
         "mesh_vertices": verts, "mesh_faces": faces,
         "coplanar_resolver": dict(lib.RESOLVE_STATS),
+        "below_grade": dict(lib.GRADE_STATS),
         "world_bounds": [[round(mins[i], 3), round(maxs[i], 3)] for i in range(3)],
         "materials": sorted(m.name for m in bpy.data.materials),
         "objects": per_obj, "build_seconds": round(time.time() - t0, 1),
