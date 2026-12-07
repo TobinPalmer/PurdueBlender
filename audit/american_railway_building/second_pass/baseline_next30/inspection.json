@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/american_railway_building.blend",
+  "asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+  "collection": "Asset_american_railway_building",
+  "object_count": 693,
+  "mesh_objects": 687,
+  "bounds_min": [
+    -9.42767333984375,
+    -9.08520793914795,
+    0.0
+  ],
+  "bounds_max": [
+    8.471390724182129,
+    10.051583290100098,
+    7.970000267028809
+  ],
+  "size_m": [
+    17.899063110351562,
+    19.136791229248047,
+    7.970000267028809
+  ],
+  "blender": "5.2.3 LTS"
+}

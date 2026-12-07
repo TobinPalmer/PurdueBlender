@@ -1,0 +1,378 @@
+{
+ "image": [
+  2096,
+  1034
+ ],
+ "view_scale": 1.31,
+ "se_glass_runs": [
+  [
+   345.0,
+   372.5
+  ],
+  [
+   420.6,
+   455.7
+  ],
+  [
+   529.8,
+   574.8
+  ],
+  [
+   631.3,
+   683.2
+  ],
+  [
+   783.3,
+   845.9
+  ],
+  [
+   924.5,
+   999.3
+  ]
+ ],
+ "coping_sky_edge": [
+  [
+   292,
+   190.1
+  ],
+  [
+   322,
+   177.9
+  ],
+  [
+   352,
+   166.4
+  ],
+  [
+   382,
+   155.0
+  ],
+  [
+   412,
+   142.7
+  ],
+  [
+   442,
+   130.5
+  ],
+  [
+   472,
+   118.3
+  ],
+  [
+   502,
+   106.9
+  ],
+  [
+   532,
+   95.4
+  ],
+  [
+   562,
+   83.2
+  ],
+  [
+   592,
+   71.0
+  ],
+  [
+   622,
+   59.5
+  ],
+  [
+   652,
+   47.3
+  ],
+  [
+   682,
+   36.6
+  ],
+  [
+   712,
+   24.4
+  ],
+  [
+   742,
+   13.0
+  ]
+ ],
+ "camera": {
+  "location_local_m": [
+   30.829,
+   -5.503,
+   1.152
+  ],
+  "distance_to_SE_face_m": 19.46,
+  "heading_deg_math": 193.37,
+  "blender_rotation_deg": [
+   90.0,
+   0.0,
+   103.37
+  ],
+  "focal_px_view": 1920.19,
+  "focal_mm_36mm_sensor_horizontal_fit": 43.204,
+  "principal_px_view": [
+   28.0,
+   661.2
+  ],
+  "shift_x": 0.4825,
+  "shift_y": 0.1666,
+  "render_size": [
+   1600,
+   789
+  ],
+  "cost": 73.67,
+  "horizontal_residuals_px": [
+   0.04,
+   -1.2,
+   -1.58,
+   0.15,
+   -1.5,
+   -0.63,
+   5.42,
+   4.21
+  ],
+  "vertical_residuals_px": [
+   [
+    "coping",
+    292.0,
+    -0.56
+   ],
+   [
+    "coping",
+    322.0,
+    -0.13
+   ],
+   [
+    "coping",
+    352.0,
+    -0.47
+   ],
+   [
+    "coping",
+    382.0,
+    -0.8
+   ],
+   [
+    "coping",
+    412.0,
+    -0.37
+   ],
+   [
+    "coping",
+    442.0,
+    0.05
+   ],
+   [
+    "coping",
+    472.0,
+    0.48
+   ],
+   [
+    "coping",
+    502.0,
+    0.15
+   ],
+   [
+    "coping",
+    532.0,
+    -0.19
+   ],
+   [
+    "coping",
+    562.0,
+    0.24
+   ],
+   [
+    "coping",
+    592.0,
+    0.67
+   ],
+   [
+    "coping",
+    622.0,
+    0.33
+   ],
+   [
+    "coping",
+    652.0,
+    0.76
+   ],
+   [
+    "coping",
+    682.0,
+    -0.34
+   ],
+   [
+    "coping",
+    712.0,
+    0.09
+   ],
+   [
+    "coping",
+    742.0,
+    -0.24
+   ],
+   [
+    "threshold",
+    7.93,
+    0.0
+   ],
+   [
+    "sill_top",
+    2.05,
+    2.65
+   ],
+   [
+    "sill_top",
+    4.17,
+    -1.93
+   ],
+   [
+    "sill_top",
+    6.85,
+    -1.15
+   ],
+   [
+    "sill_top",
+    13.81,
+    0.49
+   ],
+   [
+    "crown",
+    2.05,
+    0.04
+   ],
+   [
+    "crown",
+    4.17,
+    0.02
+   ],
+   [
+    "crown",
+    6.85,
+    -1.48
+   ],
+   [
+    "crown",
+    13.81,
+    1.11
+   ],
+   [
+    "spring",
+    2.05,
+    1.38
+   ],
+   [
+    "spring",
+    13.81,
+    -0.94
+   ],
+   [
+    "lower_bar",
+    2.05,
+    1.52
+   ],
+   [
+    "lower_bar",
+    13.81,
+    -1.03
+   ],
+   [
+    "keystone_top",
+    2.05,
+    -2.9
+   ],
+   [
+    "keystone_top",
+    4.17,
+    -1.32
+   ],
+   [
+    "keystone_top",
+    6.85,
+    1.78
+   ],
+   [
+    "keystone_top",
+    13.81,
+    1.53
+   ],
+   [
+    "ground_head",
+    2.05,
+    0.17
+   ],
+   [
+    "ground_head",
+    13.81,
+    -0.12
+   ],
+   [
+    "ground_bottom",
+    2.05,
+    1.5
+   ],
+   [
+    "ground_bottom",
+    13.81,
+    -1.02
+   ]
+  ],
+  "group_heights_m": {
+   "sill_top": 3.477,
+   "crown": 6.064,
+   "spring": 5.37,
+   "lower_bar": 4.12,
+   "keystone_top": 6.673,
+   "ground_head": 2.349,
+   "ground_bottom": 1.387
+  }
+ },
+ "feature_heights_m": {
+  "w1 keystone top": 6.623,
+  "w1 crown": 6.065,
+  "w1 spring/transom": 5.393,
+  "w1 lower bar": 4.146,
+  "w1 sill top": 3.522,
+  "w1 sill bottom": 3.36,
+  "g1 lintel top": 2.583,
+  "g1 head": 2.352,
+  "g1 bottom": 1.412,
+  "w2 keystone top": 6.652,
+  "w2 crown": 6.064,
+  "w2 sill top": 3.446,
+  "w3 keystone top": 6.699,
+  "w3 crown": 6.042,
+  "w3 sill top": 3.46,
+  "w6 keystone top": 6.691,
+  "w6 crown": 6.077,
+  "w6 spring/transom": 5.359,
+  "w6 lower bar": 4.108,
+  "w6 sill top": 3.483,
+  "w6 sill bottom": 3.286,
+  "g6 lintel top": 2.568,
+  "g6 head": 2.348,
+  "g6 bottom": 1.375,
+  "g6 sill bottom": 1.213,
+  "door head": 2.352,
+  "door threshold": 0.0,
+  "barn light top": 2.012,
+  "barn light bottom": 1.607,
+  "C cornice top (grid)": 8.311,
+  "C cornice bottom (grid)": 7.833,
+  "C corner block top (grid)": 7.183,
+  "C corner block bottom (grid)": 6.768,
+  "C coping top (grid)": 9.827,
+  "C coping top (sky edge x=292)": 9.654
+ },
+ "plan_u_used": [
+  2.05,
+  4.17,
+  6.85,
+  9.01,
+  11.68,
+  13.81
+ ],
+ "method": "Fit a pinhole camera to the Structurepoint 2017 photo (spoint_02, SE + NE faces) and measure SE-face heights.\n\nJoint fit. Camera level, verticals vertical (true for this architectural photo). Unknowns: camera X, Y (local\nframe) and heading (grid search + refinement); focal f and principal x (linear, horizontal); principal y, camera\nheight h and the common heights of each horizontal feature group (linear, vertical).\n- Horizontal observations: SE window centres (pale-glass runs on a scanline through the tall panes) at the window\n  centre positions measured on the 2015 MSKTD study plans (idx105/106/109-112, symmetrised), and the two corners.\n- Vertical observations: coping top = 9.66 m (Indiana 2017-18 LiDAR edge band p95) along the sky edge (automatic,\n  visible for u ~0-6.5 m); SE storefront door threshold = 0.0 m; and, with unknown common heights, the upper sill\n  tops, upper crowns, transoms, lower bars, keystone tops, ground-window heads and bottoms of several windows\n  (rows read from 10-px grid crops zoom_sp02_*.jpg, about +-2 view px).\nEvery feature height then follows from its image row and its depth.\nCoordinates: 1600-px-wide view of the 2096 x 1034 original (scale 1.31).\nWrites second_pass/research_spoint02_fit.json."
+}

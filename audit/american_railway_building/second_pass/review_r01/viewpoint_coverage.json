@@ -1,0 +1,32 @@
+{
+ "building_id": "american_railway_building",
+ "revision": "r01",
+ "review_type": "primary",
+ "review_mode": "exterior-only (brief 1.6)",
+ "reviewer": "Independent second-pass visual review agent (fresh context, review_r01)",
+ "face_frame": "GIS FID 107 rectangle 15.855 x 8.282 m, long axis 39.37 deg; corners C=south, B=east, A=north, D=west. SE = C->B (long, side storefront door), NW = A->D (long, alley), SW = D->C (entrance, tablet), NE = B->A (short, toward ME building, equipment yard FID 110 beyond).",
+ "sources_inspected_by_reviewer": [
+  {"id": "S01", "what": "1926 photograph (purdue_rail_history_1926.jpg, 283x214), from the south: SW face left, SE face right", "state": "historic (pre-renovation: SE door in 4th bay with steps, exposed basement)", "used_for": "frieze soldier belts, tablet, corner blocks, arch/keystone pattern, 6 SE arches; NOT used for the current SE ground floor"},
+  {"id": "S02-plans", "what": "2015 renovation plans (study pp.105/106, 109-112, per dossier/reference_index)", "state": "design documents for the 2015-2017 renovation", "used_for": "opening counts and centres on all four faces, both floors"},
+  {"id": "S02-p104", "what": "pre-2015 photo, study p.104 (660x758): SW near-frontal + NW face in steep oblique", "state": "pre-renovation (window AC units)", "used_for": "SW pattern, NW opening count and arch/keystone/impost treatment, frieze belts"},
+  {"id": "S03", "what": "Emergency-management photo emerg_Rail-Building-1.jpg (1396x930), current, from SW-S: SW full + SE oblique", "state": "current", "used_for": "SW face (tablet lettering, 1926 block position, entrance surround, lights, card reader), SE upper storey, frieze belts, brick colour; camera fit checked by edge overlay"},
+  {"id": "S05", "what": "Structurepoint 2017 photo (2096x1034), current, from E: SE full oblique + NE foreshortened + yard fence", "state": "current (post-renovation)", "used_for": "SE storefront door, SE datums, corner-B frieze belts and corner block, NE upper storey, fence colour and height; camera fit checked by edge overlay"},
+  {"id": "S06/S07/S08", "what": "Esri aerial, 2018 LiDAR, GIS footprint (per reference_index; values cross-checked against the model)", "state": "current", "used_for": "roof membrane and vents (approx.), coping 9.66 m, yard returns 2.0-2.7 m, footprint"}
+ ],
+ "own_searches": [
+  {"query": "Purdue \"American Railway Building\" photo renovation", "result": "identity facts only (1926, American Railway Association draft-gear testing machine by Tinius Olsen, 2017 renovation into ME graduate workspace); no new imagery of NW or NE faces"},
+  {"query": "\"American Railway Association Building\" Purdue 1926 brick limestone", "result": "identity facts only; no new imagery"}
+ ],
+ "faces": {
+  "SW_entrance": {"references": ["S03 (current, full, native res)", "S02-p104 (pre-2015, near-frontal)", "S01 (1926)", "S02 plans"], "coverage": "full", "gaps": "none material", "supported_points_reduced": 0.0},
+  "SE_long": {"references": ["S05 (current, full oblique, fitted)", "S03 (current oblique)", "S01 (1926)", "S02 plans"], "coverage": "full", "gaps": "ground floor partly hidden by shrubs; storefront detail only at about 80 px/m in S05", "supported_points_reduced": 0.0},
+  "NE_short": {"references": ["S05 (current, strongly foreshortened: upper storey, frieze, tops of two ground windows above fence)", "S02 plans"], "coverage": "partial", "gaps": "lower wall behind the yard fence unphotographed; detail treatment of the upper storey seen only foreshortened", "supported_points_reduced": 0.05},
+  "NW_alley": {"references": ["S02-p104 (pre-2015 steep oblique, low resolution)", "S02 plans"], "coverage": "partial", "gaps": "no current photograph; post-2015 glazing/film and sill/lintel treatment inferred by symmetry with SE (modeler's coverage note 'no photograph of the NW face' is inaccurate: p.104 shows it obliquely)", "supported_points_reduced": 0.1},
+  "frieze_cornice_parapet": {"references": ["S03", "S05", "S02-p104", "S01"], "coverage": "full on SW, SE and the NE end; NW by p.104 oblique", "gaps": "none material", "supported_points_reduced": 0.0},
+  "roof": {"references": ["S06 aerial (approx. 0.15-0.3 m/px)", "S07 LiDAR"], "coverage": "heights measured; equipment approximate", "gaps": "vent/hatch count and positions approximate", "supported_points_reduced": 0.05},
+  "equipment_yard": {"references": ["S05 (SE fence + gate)", "S03 (fence beyond corner B)", "S07 LiDAR", "S08 FID 110"], "coverage": "partial", "gaps": "yard interior and NW/NE fences not visible in any source", "supported_points_reduced": 0.0}
+ },
+ "interior_spaces": {"note": "exterior-only mode: interior not researched or scored; only what shows through glazing is judged (S03 shows a pendant/ceiling faintly through the SW arch; S05 shows pale-green film glass)."},
+ "total_supported_points_reduced": 0.2,
+ "how_applied": "coverage reductions are booked as explicit deductions in result.json (windows/openings 0.1 for NW+NE inferred treatments, signature 0.05 for NE/NW detail by symmetry, proportions/roof 0.05 for approximate roof equipment)"
+}

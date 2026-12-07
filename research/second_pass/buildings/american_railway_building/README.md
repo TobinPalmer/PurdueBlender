@@ -64,3 +64,47 @@ Visible sources support a red/brown brick exterior with light-colored horizontal
 ## Research-only disposition
 
 Focused pass complete with gaps. No building geometry, master Blender file, placement, owner assignment, or grade was changed. The existing audit discrepancy and estimated heights remain unresolved; this dossier is not a modeling approval.
+
+
+---
+
+## Second-pass addendum (Rossen second pass, 2026-12-07, exterior-only mode)
+
+Full source register: `audit/american_railway_building/second_pass/reference_index.json`. Coverage: `coverage_matrix.md`; viewpoints: `viewpoint_log.json`; discrepancies: `discrepancy_checklist.md` (same folder).
+New sources since the first pass: the current Purdue Emergency Preparedness photo (S03), the 2017 American Structurepoint exterior photo (S05, EXIF 2017-08-17), the six 2015 MSKTD plan sheets with wall openings (S02 pp.105/106/109-112), Indiana 2018 LiDAR (S07) and Esri imagery (S06).
+
+### Frame and footprint (resolved)
+
+- GIS FID 107 is a rectangle 15.855 m x 8.282 m (true area 131.3 m2; the GIS shape area 226.99 is Web-Mercator m2, factor 1.725). Long axis rotated 39.37 deg from east (ex = (0.7731, 0.6343), pointing NE). Corners in the local frame: A (3.0249, 7.5735) N, B (8.2753, 1.1682) E, C (-3.9811, -8.8892) S, D (-9.2315, -2.4840) W.
+- Faces: **SW** entrance face D->C (8.28 m), **SE** long face C->B with the side door, **NE** short face B->A toward the ME building (about 3.8 m away), **NW** long face A->D.
+- GIS FID 110 ('Building Equipment', unoccupied) is a fenced equipment yard against the north half of the NE face, in line with the NW face, projecting 3.67 m; LiDAR returns there are 2.0-2.7 m. It is not a wing.
+
+### Measured opening schedule (2015 plans at 76.7 px/m; centres u in m from the left corner seen from outside)
+
+| Face (left corner) | Upper floor | Ground floor |
+| --- | --- | --- |
+| SE (C) | 6 round-arched windows, 1.17 m wide, at u 2.05, 4.17, 6.85, 9.01, 11.68, 13.81 (pairs; piers 0.99 within a pair, 1.50 between pairs) | 4 windows 1.17 m at u 2.05, 4.17, 11.68, 13.81; black aluminium double full-glass storefront door at grade, about 1.78 m, centred u 7.93 (2017 and current photos; the 2015 plan shows a single door) |
+| NW (A) | 6 round-arched windows at the same u as SE | 6 windows 1.17 m at the same u; no door |
+| SW (D) | rect windows 0.87 m at u 1.91 and 6.37; centre round arch 1.52 m at u 4.14 | windows 0.87 m at u 1.91 and 6.37; entrance door at u 4.14 (plan 0.89 m; photo opening about 1.0 m inside a limestone surround) |
+| NE (B) | rect 0.87 m at u 1.91, centre arch 1.50 m at u 4.14, rect 0.87 m at u 6.37 | only 2 windows (about 0.9 m) at u 1.89 and 4.18; the north end (u > 5) is blank behind the equipment yard |
+
+### Vertical datums (m above grade)
+
+Measured from the fitted 2017 photo (S05, anchored to LiDAR coping 9.66 m and the door threshold): upper sill top 3.48 (stone sill about 3.30-3.48); lower glazing bar 4.12; transom/spring 5.37; arch crown 6.06 (1.17 m arches); keystone top 6.67; ground windows 1.39-2.35 with stone sills (bottom about 1.21) and brick soldier-course lintels to 2.57; SE door head 2.35; corner blocks 6.77-7.18; cornice band 7.83-8.31 (projection about 0.20); brick parapet; coping top 9.66 (LiDAR) with roof membrane at 9.25 (LiDAR).
+SW/NE faces (estimate, checked against the current photo by matched render): the same sill, lintel, corner-block and cornice lines; the wider centre arch springs at the same line; the SW tablet sits between the corner-block line and the cornice (about 7.2-7.7 m).
+
+### Signature details (photos S01, S02 p.104, S03, S05)
+
+- Incised limestone tablet **AMERICAN RAILWAY ASSOCIATION BUILDING** centred over the SW arch, directly under the cornice; '1926' block over the right upper SW window, a plain block over the left one; keystone on the SW arch.
+- Long faces: tapered limestone keystones over every arch, brick rowlock arch rings, limestone sills, soldier-course lintels over the ground windows, limestone corner blocks under the cornice at each corner.
+- Windows: black/dark-bronze frames; arched windows have a dark fanlight over a transom, a tall pale-green pane and a short bottom pane; rect windows have one horizontal bar at the lower-bar line; ground windows single light green/frosted panes.
+- SW entrance: full-lite black aluminium door in a limestone surround, card reader on the left, two black gooseneck lights at about 2.0 m, concrete stoop with one step and a doormat. SE door: two barn lights at about 1.6-2.0 m.
+- Roof: light grey membrane, 2-3 small vents/hatches, nothing visible above the parapet from the ground.
+
+### Materials
+
+Red-brown brick with colour variation and light mortar (course about 70-73 mm); light buff limestone for tablet, keystones, sills, corner blocks, cornice and coping; black/dark-bronze aluminium frames and doors; pale green film glazing on the main panes, clear dark fanlights; bronze vertical-slat fence at the equipment yard.
+
+### Remaining gaps
+
+No NW-face photo (details mirrored from SE); NE face below the fence unphotographed; no as-built elevations (heights are photogrammetric); yard equipment and roof vents are estimates; the 1997 footprint phase in the Purdue historic database is unregistered. Interior: out of scope in this pass (exterior-only rule of 2026-12-07); the first-pass interior is kept.
