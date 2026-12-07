@@ -13,9 +13,10 @@
       "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
       "capture_date": "2018-2025 (uploaded 2025-09-04)",
       "camera_station_type": "ground_perspective",
-      "position_local_xy_m_estimated": [-38.0, -14.0],
-      "height_m_estimated": 1.6,
-      "heading_deg_estimated": 58,
+      "position_local_xy_m_estimated": [-26.16, -13.99],
+      "height_m_estimated": 1.43,
+      "heading_deg_estimated": 43.6,
+      "solved_lens_36mm_mm": 17.6,
       "faces_resolved": ["SW frontage (Piers 1-3, Bay 1 storefront/sign, Bay 2 brick wall + Windows 1-2)", "NW return fascia & open walk-through portal", "Host garage SW spandrels"],
       "limitations": "No EXIF GPS; black crosswalk signal pole partially overlaps left edge of Pier 2 (resolved by Pier 1 and REF-02); crops right at Pier 3."
     },
@@ -27,9 +28,10 @@
       "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/08/pgsc.jpg",
       "capture_date": "2014-2025 (uploaded 2025-08-11)",
       "camera_station_type": "close_ground_oblique",
-      "position_local_xy_m_estimated": [-18.5, -1.5],
-      "height_m_estimated": 1.65,
-      "heading_deg_estimated": 122,
+      "position_local_xy_m_estimated": [-18.88, -2.73],
+      "height_m_estimated": 2.0,
+      "heading_deg_estimated": 100.2,
+      "solved_lens_36mm_mm": 21.1,
       "faces_resolved": ["Bay 1 recessed storefront (2x4 left grid, paired doors + wide transom, 1x4 right sidelight, NW glazed return)", "Bay 1 soffit lights & brick return wall to Pier 2", "Raised lettering relief", "Bay 2 recessed brick wall", "SE freestanding arcade Piers 3-6"],
       "limitations": "Steep SE foreshortening on Bay 2 (Window 2 partly hidden behind Pier 2/planter; resolved by REF-01); REF-03 (560x324 WebP on PGSG) is a slightly wider right crop from the same camera frame, not a separate station."
     },
@@ -116,6 +118,20 @@
       "heading_deg_measured": 84.93,
       "faces_resolved": ["Distant wide context of NW garage portal, SW PGSC frontage, and SE 3-bay freestanding arcade"],
       "limitations": "Single camera center (SV60/90/120 are projections of the same pano, not extra stations); retained from prior git history only, not re-queried in second pass."
+    },
+    {
+      "view_id": "REF-12",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref12_cso_siteplan_pgsc_garage_ground_cad.jpg",
+      "raw_resolution": "1468x954 crop from Wang_plans2.jpg",
+      "provider": "CSO Architects (Wang Hall site plan in repo audit/wang_hall/sources/Wang_plans2.jpg)",
+      "url": "https://www.csoarchitects.com/projects/wang-hall-purdue-university",
+      "capture_date": "2013-2014 site plan",
+      "camera_station_type": "architectural_cad_ground_plan",
+      "position_local_xy_m_measured": [30.0, -5.0],
+      "height_m_measured": 0.0,
+      "heading_deg_measured": 0,
+      "faces_resolved": ["Exact 9-vertex ground-floor enclosed wall plan of PGSC", "Collinear colonnade dashed line & 6 square pier symbols (Piers 1-6)", "60-deg parking stalls directly abutting v7-v6 & v8-v7, drive aisle east of v1-v0, and elevator/stair core at v1"],
+      "limitations": "2D ground plan without elevation heights or window mullions."
     }
   ]
 }

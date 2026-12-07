@@ -1,33 +1,23 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: replaced provisional dossier with full second-pass exterior brief, resolved chronology (1973 garage, 1985-86 VIC, 2014 PGSC), FID526-vs-LiDAR alignment, 54-course vertical schedule, per-face opening schedule, and material/gap tables
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/coverage_matrix.md: added faces and features x sources coverage matrix plus exterior-only interior presence table
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/viewpoint_log.json: logged 8 inspected reference viewpoints with local XY coordinates, headings, heights, dates, and limitations
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/discrepancy_checklist.md: ranked 6 concrete asset discrepancies against SHA f3133fc447a1... with measured target geometry
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded verified commands, unverified surfaces, skipped items, and boundary concerns
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json: indexed 16 public visual, LiDAR, ortho, GIS, and archival sources with provenance and SHA-256 hashes
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref01_purdue_ogsps_pgsc_main_wide.jpg: downscaled 1600x900 snapshot of official 1920x1080 wide front photo (Purdue OGSPS)
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref02_purdue_ogsps_pgsc_close_oblique.jpg: 900x523 close oblique snapshot of storefront, soffit, sign, and SE arcade piers (Purdue OGSPS)
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref03_pgsg_pgsc_colonnade_wide_crop.jpg: 560x324 wider right-side crop showing full 6-pier colonnade and SE garage ramp (PGSG)
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref04_purdue_earchives_2007_oblique_aerial.jpg: 1560x900 crop of 2007 Purdue e-Archives oblique aerial showing 1-story roof, 3-bay SE arcade, and S brick face
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref05_wikimedia_hawkins_elevated_south_view.jpg: 1600x473 crop of Wikimedia Commons elevated view from Hawkins Hall showing host garage upper deck and stair tower
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref06_indianamap_leafoff_ortho_closeup.jpg: 1600x1600 IndianaMap ~0.08m/px leaf-off orthophoto showing collinear roof coping and SE arcade pier shadows
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref07_indianamap_osm_local_xy_overlay.jpg: 1100x1100 local-XY metric grid overlay with OpenStreetMap way/1103303762
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref08_esri_world_imagery_z20_mosaic.jpg: 1536x1024 Esri World Imagery zoom-20 tile mosaic
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref09_usgs_3dep_indiana_2017_lidar_section.jpg: 1500x750 plan and SW-to-NE cross-section from 74,562 USGS 3DEP / Indiana 2017 QL2 LiDAR points
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref10_purdue_official_campus_map_2026_h5.jpg: 1085x1169 crop of 2026 Purdue Campus Map grid H5 showing PGSC/PGNW boundary split
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref11_pgsc_brick_course_and_window_detail.jpg: 740x1048 4x detail crop from REF-01 verifying 54 brick courses, 4-brick pier width, and soldier-course spandrels
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: updated vertical schedule to 58 standard modular courses (39 pier + 19 fascia = 3.94 m + 0.13 m coping = 4.07 m, 0.203 m soldier bands), refined NW return (5.12 m portal + 1.06 m brick jamb pier + u_SE=-8.69 m lobby NW wall), verified u_SE=-8.69..-8.44 m lobby corner pier, added REF-12 CAD ground-plan proof and solved REF-01/REF-02 cameras
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/coverage_matrix.md: updated coverage rows with REF-12 CSO CAD ground-floor plan and REF-13 58-course modular brick recount
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/viewpoint_log.json: updated solved eye-level camera positions/lenses for REF-01 and REF-02 and added REF-12 CAD ground plan
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/discrepancy_checklist.md: updated target heights and soldier-band heights to the 58-course modular brick recount (4.07 m coping top, 0.203 m soldier bands) and refined Bay 1/NW return spans
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded RESEARCH REQUEST 2 verification runs and REF-12/REF-13 additions
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json: added REF-12 (CSO Architects ground-floor CAD plan crop) and REF-13 (7x modular brick course recount), totaling 18 indexed sources
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref12_cso_siteplan_pgsc_garage_ground_cad.jpg: 1468x954 crop from CSO Architects Wang Hall site plan showing exact PGSC 9-vertex perimeter, 6-pier colonnade, abutting parking stalls, and v1 stair/elevator core
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref13_pgsc_7x_modular_course_recount.jpg: 1300x1020 7x pixel-ruler recount proving 4.170 px/course (39 pier courses in 8:1 common bond + 19 fascia courses)
 
 Verified:
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\local_courses_and_ept_lidar.py` -> `Saved 74562 LiDAR points for IN_Statewide_Opt2_B2_2017! Z min/max: 187.67 219.76`
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\analyze_lidar_cloud.py` -> `SW_sidewalk_front_of_PGSC_cls2 median: 190.18 m`, `PGSC_1story_projecting_roof_all median: 194.19 m (+4.01 m)`, `PGSC_SW_parapet_coping_edge p75: 194.50 m (+4.32 m)`, `SE_freestanding_arcade_beam_top p75: 194.50 m (+4.32 m)`
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\build_audit_sources.py` -> `Wrote reference_index.json with 16 sources.`
-- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified only research write-set paths are modified
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\verify_q1_q2_q3.py` -> `Q3 Exact DFT brick course period on Pier 2 (1920x1080): 4.1700 px/course -> 163px / 4.170 = 39.09 courses!` (lag-4 autocorrelation = `0.840`)
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\add_ref12_and_cameras.py` -> `Saved REF-12: ref12_cso_siteplan_pgsc_garage_ground_cad.jpg (1468, 954)` and solved eye-level matched cameras (`REF-01 RMSE 20.43 px`, `REF-02 RMSE 20.10 px`)
+- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified exact 8 modified/added research files match `Changed:` above
 
 Unverified:
-- Close-up ground-level opening details on the 21.14 m South face (`v2-v1`) - occluded by courtyard trees in aerials (`REF-04`, `REF-06`) and zero ground-level public photos exist across Purdue, e-Archives, Commons, Flickr, or KartaView
-- Interior-of-garage partition walls (`v1-v0`, `v0-v8`, `v8-v7`, `v7-v6`) and exact NW inner transition (`v_NE = -10.2 .. -6.8 m`) - enclosed inside host `PGNW` ground parking deck with no public interior garage photos; internal Purdue GIS floorplan path (`G:\GIS\web_pages\html_pages\VIC.html`) and Archives `UA62` PDFs (HTTP 403) are not publicly accessible
+- Close-up ground-level opening details on the 21.14 m South face (`v2-v1`) - occluded by courtyard trees in aerials (`REF-04`, `REF-06`) and zero ground-level public photos exist across Purdue, e-Archives, Commons, Flickr, or KartaView (`REF-12` CAD plan shows continuous exterior wall line ending at `v1` stair/elevator core)
+- Surface finish of interior-of-garage partition walls (`v1-v0`, `v0-v8`, `v8-v7`, `v7-v6`) and exact NW inner glazing-to-brick transition (`v_NE = -9.75 m ± 0.35 m` along `u_SE = -8.69 m`) - `REF-12` CAD plan proves `60°` parking stalls and drive aisles directly abut the interior garage walls (confirming windowless fire-separation walls), but zero public interior garage photos show surface finish; Mapillary v4 API requires OAuth token (not allowed) and KartaView returned 0 photos
 - Original 1973/1985/2014 architect and contractor names - not published in public Purdue Board of Trustees, Physical Facilities, or firm portfolio pages (only CE Solutions 2007 garage structural repair documented)
 
 Skipped (out of scope):
