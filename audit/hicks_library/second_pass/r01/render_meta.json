@@ -1,0 +1,55 @@
+{
+  "building_id": "hicks_library",
+  "revision": "r01",
+  "asset": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "blender": "5.2.3 LTS (Cycles, CPU, OpenImageDenoise)",
+  "produced_by": "ONE Blender session: tools/pipeline.py with tools/jobs/job_r01.json, launched by audit/second_pass_rossen_next30/tools/run_blender.py --building hicks_library (log .git/next30/logs/blender_hicks_library_20261207_065132_280464.log, exit 0, PIPE_DONE ALL_OK), 2026-12-07 about 12:02-12:33Z",
+  "pipeline_steps": [
+    {"name": "build", "what": "open the base copy (SHA 3fc4a157...) and run build_hicks_library_second_pass.py, which saves modular/buildings/hicks_library.blend and writes build_log.json"},
+    {"name": "fresh_open", "what": "re-open the saved asset fresh (open_mainfile) and run audit/second_pass_rossen_next30/tools/fresh_open_check.py -> fresh_open.json. The check only reads bpy.data, so running it inside the pipeline right after a fresh open is equivalent to a separate Blender run."},
+    {"name": "mr_closeups", "what": "tools/match_render.py -> closeups/ (samples 32)"},
+    {"name": "mr_compare", "what": "tools/match_render.py -> comparisons/phys23.jpg and comparisons/plan.jpg (samples 32)"},
+    {"name": "mr_cuts", "what": "tools/match_render.py cut_x/cut_y/cut_z (samples 24) -> copied to interior_cuts/"},
+    {"name": "sp_grade", "what": "scripts/second_pass/sp_render.py --res 1100 --samples 24 --collection HIKS_SP_Exterior -> renders_grade/"},
+    {"name": "sp_default", "what": "scripts/second_pass/sp_render.py --res 1100 --samples 24 (default collection) -> renders/"}
+  ],
+  "sets": {
+    "renders_grade": {
+      "role": "PRIMARY grading set: the 13 standard sp_render views (north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_north, eye_south, eye_east, eye_west)",
+      "framing": "framed on the bounds of collection HIKS_SP_Exterior (box, berms, recess fronts, site lawn and paving, x +-20.3 m, y -14.8..15.0 m)",
+      "lighting": "as in render_settings.json: sun from the SE (az 145, el 40), world (0.62, 0.72, 0.85) x 0.6, exposure -0.4, Standard view transform",
+      "notes": "sp_render is a shared script (not editable). Its own ground plane SP_Ground (grey 0.32) shows a glossy sky streak in some views (eye_west, north, northwest) and it frames the site from far away, so the building is small in the frame; closeups/ gives the near views."
+    },
+    "renders": {
+      "role": "the same 13 views with the default collection (first Asset_* collection), kept for the before/after against baseline_next30/renders",
+      "framing": "the Asset collection bounds include the 10 m deep soil plinth around the kept underground floor (z -10.05..0), so the default cameras sit low and aim below grade"
+    },
+    "closeups": {
+      "tool": "tools/match_render.py (works on the opened file, never saves it)",
+      "lighting": "sun az 145 / el 40 (same as sp_render), world (0.62, 0.72, 0.85) x 0.6, exposure -0.4, Standard, 1100 x 733 px",
+      "ground": "a temporary matte plane MR_Ground at z -0.02 (grey 0.24, roughness 1.0, low specular) so views from outside the 40 m site do not see the soil plinth sides; it is never saved",
+      "views_loc_target_lens_mm": {
+        "ne_eye": [[24, 18, 1.6], [6, 1, 2.0], 22], "sw_eye": [[-24, -18, 1.6], [-6, -2, 2.0], 22],
+        "nw_eye": [[-24, 18, 1.6], [-6, 1, 2.0], 22], "se_eye": [[24, -18, 1.6], [6, -2, 2.0], 22],
+        "c_nrecess": [[0, 16, 1.7], [0, 5, 1.6], 28], "c_erecess": [[24, 1.2, 1.7], [12, 1.2, 1.6], 28],
+        "c_hiptoe": [[17.5, 12.5, 1.2], [14.5, 8.5, 0.5], 35], "c_coping": [[16, 10, 6.5], [13.1, 6.35, 4.7], 35],
+        "c_herring": [[15.5, 10, 2.2], [14.2, 7.5, 0.9], 50], "c_door_n": [[0.5, 9.5, 1.5], [0, 4.75, 1.2], 35]
+      },
+      "view_notes": "asset-local metres, z up, +y north. c_herring is a legacy name: the berm field is running bond along the fall line (herringbone was withdrawn after the PHYS23 zoom); the view shows the NE berm field, hip band and hip line."
+    },
+    "comparisons": {
+      "phys23.jpg": "camera Cam_HIKS_08_PHYS23_NE_Match (pose fitted to PHYS23 by tools/cam_fit.py, research/cam_fit_phys23_v2.json: local (16.681, 9.908, 0.777), heading 225.1, pitch 7.0, lens 14.813 mm), 1232 x 818 px (2x the 616 x 409 photo), sun az 150 / el 60 (estimate from the photo's shadows), exposure -0.1",
+      "cmp_phys23.jpg": "tools/compare.py: photo | render warped into the photo's radial lens (k1 0.219, f 253.47 px) | 50 % blend | render edges over the photo; COMPARE_STATS photo/render mean sRGB: wall_left (100,86,85)/(103,90,88), wall_right (116,112,111)/(112,110,115), berm_left (221,195,183)/(206,168,147), berm_right (207,151,120)/(170,139,123), lawn (78,84,12)/(78,87,25)",
+      "plan.jpg": "orthographic top view, 60 m square centred on the local origin (north up), 1060 px, sun az 175 / el 33 (orthophoto 2023-02-11 near midday)",
+      "cmp_plan_orthophoto.jpg": "tools/plan_compare.py: ESRI z20 orthophoto (2023-02-11, +-30 m) | plan render | 50 % blend, 10 m grid",
+      "before_after/": "tools/before_after.py: baseline_next30/renders (left) vs r01 renders/ (right), 13 views"
+    },
+    "interior_cuts": {
+      "views": "cut_x: section plane x = 0, camera on +x looking west, ortho 34 m, centre z -4.5; cut_y: section plane y = 0, camera on +y looking south, ortho 44 m, centre z -4.5; cut_z: plan cut at z -3.6 m (camera at z 60, clip_start 63.6) looking down on the underground floor, ortho 44 m",
+      "settings": "orthographic, camera clip_start at the section plane, soil plinth, plinth ground and MR_Ground hidden, shadows off, sun az 145 / el 40, samples 24",
+      "purpose": "interior presence record only (exterior-only mode; interior not scored)"
+    },
+    "contact_sheets": "contact_renders_grade_01.jpg, contact_renders_01.jpg, contact_closeups_01.jpg (tools/sheet_dir.py, 4 columns x 400 px)"
+  }
+}

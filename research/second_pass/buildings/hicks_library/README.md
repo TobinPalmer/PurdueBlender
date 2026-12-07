@@ -95,3 +95,44 @@ The prior asset’s upper perimeter matches the GIS outline closely, and its R2 
 - Purdue Archives: [MSP 215 construction-photo collection](https://archives.lib.purdue.edu/repositories/2/resources/589), [UA62 finding aid](https://archives.lib.purdue.edu/fa/UA62_Series3.pdf), and [Hicks authority record](https://archives.lib.purdue.edu/agents/corporate_entities/463).
 - [Purdue Libraries 2013 renovation release](https://www.purdue.edu/newsroom/archive/releases/2013/Q3/purdue-libraries-celebrates-hicks-undergraduate-library-renovation-with-sept.-13-event.html), [Purdue Libraries 2017 basement notice](https://blogs.lib.purdue.edu/news/author/tkoltzen/page/18/), and [Purdue Libraries Master Plan, Vol. 2](https://lib.purdue.edu/wp-content/uploads/2024/03/Purdue_Libraries_Master_Plan_Vol2_Full_Doc_2023.09.29_Redacted_sm.pdf).
 - [Indiana 3DEP COPC tile](https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz), [tile index](https://gisdata.in.gov/server/rest/services/Indiana_Statewide_3DEP_Lidar_Dates/MapServer/4), and [Esri World Imagery citation layer](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4).
+
+
+## 9. Second-pass additions (Rossen batch, 2026-12-07, exterior-only)
+
+Added by the second-pass agent. Source ids refer to `audit/hicks_library/second_pass/reference_index.json`; see also `coverage_matrix.md`, `viewpoint_log.json` and `discrepancy_checklist.md` in this folder.
+
+### 9.1 Corrected reading of the building
+
+- **Form.** A plain brick entrance pavilion (box) about 26.2 × 13.9 m and 4.80 m tall, standing on grade over the underground library. Each side has a **mid-side notch**: the brick box overhangs a recessed, dark glazed band at grade. The four **corners** carry hipped brick **berms** (the "four sloped masonry walls" of the 2025 project) that rise from the lawn to about 1.55-1.76 m on the box faces (LiDAR 1.47-1.69 m, PHYS23 camera fit 1.76 m; 1.75 m modelled, D17). There is **no** sloped apron running all the way around, no skylight, no canopy and no lightwell.
+- **Orientation of `PHYS23_NE`.** The photo is taken from the **NE corner** looking SW. The left face is the **east** face (berm contact ~1.5 m, recess 7.2 m, long SE berm beyond); the right face is the **north** face (berm contact ~4.6 m, 17.2 m recess, NW berm beyond). This registers the photo that the first-pass dossier could not orient.
+- **Roof.** Flat white membrane (aerial, leaf-off 2023) inside a brick parapet with a sharp top edge; no skylights or mechanical units resolved.
+
+### 9.2 Measured values (LiDAR 2018, GIS FID 197; ring frame = local asset frame)
+
+| Item | Value | Source |
+| --- | --- | --- |
+| Roof field height above local grade | 4.25 m | LIDAR18 |
+| Parapet top | 4.80 m (profile 4.795 at 0.1 m from the edge, 4.63 at 0.5 m, 4.28 at 0.9 m) | LIDAR18 |
+| Roof outer edges (median of bins) | W -12.996, E 13.047, S -7.473, N 6.274 | LIDAR18 |
+| Notch widths (cheek to cheek, ring) | N 17.17 m (x -8.672 to 8.500), S 7.09 m (x -3.595 to 3.497), E 7.18 m (y -2.327 to 4.849), W 7.08 m (y -2.498 to 4.577) | GIS_FID197 |
+| Berm toe outline | GIS ring (20 vertices), rotated ~0.38° CCW | GIS_FID197 |
+| Berm height at the box face | 1.47-1.69 m (typical 1.55) | LIDAR18 |
+| Berm slope / toe distance from face | 30-35°, 2.1-2.7 m | LIDAR18 |
+| Notch floors | at grade (h p50 ≈ 0) | LIDAR18 |
+| Recess depth, lower bound | ≥ 1.12 m behind the north roof edge | LIDAR18 |
+
+### 9.3 Estimated values (labelled estimates, used in the model)
+
+| Item | Estimate | Basis |
+| --- | --- | --- |
+| Wall faces | about 0.08 m outside the LiDAR roof edges (W -13.08, E 13.13, S -7.55, N 6.35) | LiDAR edge blur |
+| Soffit height | 2.40 m (storefront head 2.34 m; thin dark fascia band 2.40-2.50 m at the lintel edge) | PHYS23_NE perspective (2.2-2.45 m) and 5x zoom of the east recess head (D3, D4) |
+| Recess depth | 1.6 m | PHYS23_NE perspective, LiDAR lower bound |
+| Storefront | dark bronze frames, ~1.5 m module, door pairs in each recess | PHYS23_NE (mullions visible), LIB17_WEST (west door zone) |
+| North recess piers | brick piers within the glazing line, positions from the matched-view fit | PHYS23_NE |
+| Brick | wall: dark red-brown, running bond; berms: light salmon brick-on-edge pavers in running bond with their length down the fall line, a band of pavers laid across each hip, a toe band with a ~0.1 m curb and a small light stone cap (~0.2 m) at each hip toe (D11, D13; the earlier "45° herringbone" reading is withdrawn) | PHYS23_NE (4x zoom) |
+| Coping | thin dark metal cap (no light coping visible) | PHYS23_NE |
+
+### 9.4 Still unknown
+
+South and west faces have no usable photo (west only as a caption). Exact mullion spacing, door leaves, door hardware and the soffit material are not measurable. The post-2026 berm finish (planned metal coverings) is unverified.
