@@ -1,0 +1,82 @@
+{
+  "asset_path": "modular/buildings/class_of_1950.blend",
+  "asset_sha256": "fb4b3b07e037d2797eb3ae1ee4d5e8e0f109f1b9bcf1a291758188c7a1d7edb0",
+  "scenes": [
+    "Building_class_of_1950"
+  ],
+  "active_scene": "Building_class_of_1950",
+  "collections": [
+    "Asset_class_of_1950"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_class_of_1950",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 72,
+  "mesh_object_count": 65,
+  "font_object_count": 6,
+  "cameras_or_lights_in_asset": [],
+  "total_verts": 44654,
+  "total_faces": 31498,
+  "bounds_min": [
+    -30.5225,
+    -18.375,
+    0.0
+  ],
+  "bounds_max": [
+    13.2025,
+    19.03,
+    10.96
+  ],
+  "size_m": [
+    43.7251,
+    37.405,
+    10.96
+  ],
+  "manifest_local_bounds": [
+    [
+      -30.941999435424805,
+      13.524999618530273
+    ],
+    [
+      -18.920000076293945,
+      18.9752197265625
+    ],
+    [
+      0.0,
+      18.899999618530273
+    ]
+  ],
+  "gis_fid230_bounds": [
+    [
+      -30.31,
+      12.991
+    ],
+    [
+      -18.351,
+      18.975
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 32
+}

@@ -89,3 +89,19 @@ The first-pass asset and audit evidence should be revisited against these findin
 | Monument, planting, and retaining edges | Photos show freestanding chapter monument, planted beds, lower landscape/stone edges and utility items. Their building/site ownership and permanent status are unclear. | Site plan or photographed removal/installation history and asset-scope clarification. | Prevents mistakenly joining movable sign/landscape elements to the building envelope. |
 
 **Sources and package:** [source register with URLs, capture/retrieval notes and SHA-256 hashes](source_register.json); new retained images and fresh GIS query in `sources/`; previous source package and lifecycle/grade evidence under `../../../../audit/pi_kappa_phi/`. The last independent asset grade is 8.4/10; it is not a research-readiness finding and does not close the facade-depth, height, or face-coverage gaps described above.
+
+
+---
+
+## Second-Pass Research Resolution (2026-12-07)
+
+Additional verification conducted for the second-pass exterior + interior upgrade (`massing_pi_kappa_phi_50e4645`):
+
+1. **Overhead Roof & East Wing Resolution (`A1`: `esri_aerial_z19_330_n_grant.jpg`):**
+   - Directly confirms the exact 9-vertex stepped GIS FID 799 plan (`10.755 × 23.103 m` front Tudor block + `5.544 × 16.866 m` stepped East residential wing inset `3.12 m` on both North and South ends, rotated `+0.553° CCW`).
+   - Resolves the complete roof silhouette: a main North–South shingle ridge running along the West-center of the front block (`U ≈ 5.4 m`), intersected on the West by twin steep front gables (`6.65 m` wide each) and three central barrel-topped dormers above the projecting stone entry parapet, intersected on the North and South by centered cross-gables, and transitioning on the East half (`U ≈ 8.4 .. 16.3 m`) to a flat light-gray EPDM membrane roof deck behind stone-coped parapets housing twin dark rooftop HVAC units and white exhaust vent stacks.
+2. **South Flank Registration (`V4`: `recruitment_wide_view_2023.jpg`):**
+   - Grant Street on the far left and the adjacent brick structure beyond the North side confirm `V4` shows the **South elevation** (looking NE from the SW corner), documenting the projecting South cross-gable with twin tall vertical 3rd-floor attic windows, a large 2nd-floor double window below, and stone cladding wrapping continuously around the flank.
+3. **Residential Fraternity Program (`B1` BZA-2225 Staff Report p. 9 + `purduepikapps.com`):**
+   - Existing chapter house occupancy limit is **68 persons** across four walkable levels: **Basement / Lower Level** (Chapter Dining Room, Commercial Kitchen, Basement Rec Room / Pool & TV Lounge, laundry/mechanical, restroom), **Level 1** (3-arch stone porch, Grand Entry Foyer & open oak staircase, South Formal Chapter / Great Room w/ Indiana limestone fireplace & Pi Kappa Phi crest, North Study / Library Lounge w/ built-in walnut bookcases, House Director / Officer Suite, powder room, rear entry), **Level 2** (double-loaded corridor, 8 pier-aligned 2/3-bed brothers' dorm suites, front study alcove, shared multi-fixture tiled gang bathroom), and **Level 3 / Attic Floor** (3 front barrel-dormer suites, North/South gable bedrooms, East flat-roof wing dorm suites, shared bathroom).
+   - Full source index saved in `audit/massing_pi_kappa_phi_50e4645/second_pass/sources/source_index.json`.

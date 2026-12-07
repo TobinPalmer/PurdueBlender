@@ -1,0 +1,132 @@
+{
+  "building_id": "heine_pharmacy",
+  "revision": "r04",
+  "asset_path": "modular/buildings/heine_pharmacy.blend",
+  "asset_sha256": "c6b01d86a3dd4e8e34ee4077b7aeb86b7833981b15b776c8926c3a7368fdc15b",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T05:18:00-08:00",
+  "exterior_score": 8.6,
+  "interior_score": 6.15,
+  "score": 6.15,
+  "max_score": 10.0,
+  "exterior_criteria": {
+    "windows_and_openings": {
+      "score": 2.7,
+      "max": 3.0,
+      "notes": "6-stack NE, 10-stack SE, curved Commons drum, 3-story West wing, and SW clerestory openings match layout well; deducted for solid light-grey interior shaft panels blocking the leftmost SE vertical window stack across all 4 stories (ext_se_mall.png) and plain brown rectangular opening on RHPH 164 south wall instead of a recessed egress alcove/doorway (ext_sw_auditorium.png vs aerial_zoom_se_sw.png)."
+    },
+    "signature_architecture": {
+      "score": 2.15,
+      "max": 2.5,
+      "notes": "Both 5-bay round-arch precast arcades, curved SW auditorium/Commons drum, and rooftop mechanicals read strongly; deducted for unverified 3D text ('ROBERT E. HEINE PHARMACY BUILDING' / 'HEINE PHARMACY BUILDING') placed on NE & SE precast arcade entablatures (real purdue_events_heine.jpg, heine_exterior_2023.jpg, and aerial_zoom_se_sw.png all show 100% blank precast concrete fascias) and floating double-sphere sconces hovering visually across NE arcade piers."
+    },
+    "proportions_wings_roof_silhouette": {
+      "score": 1.8,
+      "max": 2.0,
+      "notes": "Accurate 3-tier GIS FID 606 footprint (72.69 x 67.89 x 23.60 m) and rooftop exhaust/duct massing; deducted for visible pitch-black square corner gaps at every outer corner of the white parapet coping (ext_sw_auditorium.png, ext_roof_full.png)."
+    },
+    "material_color_trim_depth": {
+      "score": 1.05,
+      "max": 1.5,
+      "notes": "Clean limestone fins and horizontal bands; deducted for overly pale pinkish-salmon exterior brick under neutral daylight (vs warm terracotta/reddish-brown Purdue brick in purdue_events_heine.jpg & heine_exterior_2023.jpg) and medium light-grey main/auditorium roof instead of dark charcoal/near-black EPDM (aerial_esri_rhph_clean.png, aerial_zoom_se_sw.png)."
+    },
+    "whole_building_consistency": {
+      "score": 0.9,
+      "max": 1.0,
+      "notes": "Consistent across all 4 sides; deducted for 741 above-ground coplanar overlaps (dist=0.0000 m) between RHPH_Exterior_Shell[RHPH_Brick_Exterior] and RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall]."
+    }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": {
+      "score": 2.3,
+      "max": 3.0,
+      "notes": "Good 5-story + 2-story curved Commons atrium structure and Floor 1 OEP plan alignment; deducted for RHPH 164 front whiteboard/podium blocking a pitch-black rectangular south exterior opening with raw red brick visible directly above the whiteboard (probe_06_f1_lecture_164.png), 741 above-ground shell/lining coplanar overlaps, and SE stack 1 blocked windows."
+    },
+    "architectural_structure": {
+      "score": 1.55,
+      "max": 2.5,
+      "notes": "Deducted for Collaboration Commons floating stair handrail overshooting ~1.2 m into empty air past the mezzanine glass corner post (probe_01_commons_atrium.png) plus stray wood disk protruding from banquette (int_02), bare smooth ceilings/walls lacking 2x2 acoustic ceiling grids, Commons white waffle ceiling grilles (dc_interior_03/04.jpg), HVAC diffusers & rubber cove baseboards, jagged stepped underside in stairwell 1S03 (int_11), and RHPH 172 oak tier curbs sticking up like brown fences in front of seating (probe_05)."
+    },
+    "signature_spaces_and_furnishings": {
+      "score": 0.95,
+      "max": 2.0,
+      "notes": "Deducted for rigid 90-degree flat-slab single-peg lollipop chairs used everywhere (vs curved Eames wireframe chairs, 4-leg wheeled perforated teal classroom chairs, yellow/wood lounge armchairs, and contoured theater seats in dc_interior_00/01/03/04.jpg), boxy 4-cube Minecraft armchairs & single-stick side table in branding lounge (probe_02 vs dc_interior_05/06.jpg), primitive lab/pharmacy/auditorium props (opaque 6-sided hexagonal blocks for glassware, solid yellow cube safety cabinet, featureless bench fronts with zero doors/drawers/sinks/faucets in probe_07; bare Pharmacy 118 L-counter & flat shelf slab in int_06; cube podiums & floating black screen slabs in RHPH 172), and sterile empty Main Lobby (probe_03)."
+    },
+    "interior_materials_lighting_realism": {
+      "score": 0.95,
+      "max": 1.5,
+      "notes": "Good native illumination from ring chandeliers, LED troffers, and curved atrium windows; deducted for flat monotone finishes lacking gold-dash carpet pattern (dc_interior_00/03/04.jpg), transparent glass labware, metallic lab fixtures, chevron/molecular branding graphics, lobby directory text, window shades, wall outlets, and potted Commons plants."
+    },
+    "whole_interior_completeness_walkthrough": {
+      "score": 0.4,
+      "max": 1.0,
+      "notes": "Large empty bare floor expanses across Floors 1-5 (cutaway_floor1..4 & probe_04): Floor 1 central-south block (103/105A/105B/107) completely bare, Floors 2-3 ~200 m2 central core between racetrack corridors left as two giant empty white rooms, West Wing and NE offices mostly bare with one tiny desk each, Floor 4-5 central-east bay empty, and all restrooms completely unfurnished (zero stalls, toilets, vanities, mirrors)."
+    }
+  },
+  "evidence": [
+    "research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg",
+    "audit/heine_pharmacy/heine_exterior_2023.jpg",
+    "audit/heine_pharmacy/second_pass/sources/aerial_esri_rhph_clean.png",
+    "audit/heine_pharmacy/second_pass/sources/aerial_zoom_se_sw.png",
+    "audit/heine_pharmacy/second_pass/sources/oep_floor1_aed_full.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_01.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_02.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_03.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_04.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg",
+    "audit/heine_pharmacy/second_pass/sources/dc_interior_07.jpg",
+    "audit/heine_pharmacy/second_pass/review_r04/geometry_audit.json",
+    "audit/heine_pharmacy/second_pass/review_r04/overlap_breakdown.json"
+  ],
+  "reviewed_views": [
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_ne_facade.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_ne_arcade_closeup.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_se_mall.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_sw_auditorium.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_west_wing.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/ext_roof_full.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_01_commons_atrium.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_02_commons_branding.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_03_f1_lobby.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_04_f1_pharmacy_118.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_05_f1_auditorium_172.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_06_f1_lecture_164.png",
+    "audit/heine_pharmacy/second_pass/review_r04/renders/probe_07_f4_chem_lab.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/cutaway_floor1_plan.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/cutaway_floor2_commons_plan.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/cutaway_floor3_mezzanine_plan.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/cutaway_floor4_labs_plan.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/int_06_f1_purdue_pharmacy_118.png",
+    "audit/heine_pharmacy/second_pass/revision_r04/renders_interior/int_11_stairwell_1s03.png"
+  ],
+  "findings": [
+    "EXT-1: Remove unverified 3D text ('ROBERT E. HEINE PHARMACY BUILDING' / 'HEINE PHARMACY BUILDING') from BOTH the NE and SE precast round-arch arcade entablatures (purdue_events_heine.jpg, heine_exterior_2023.jpg, and aerial_zoom_se_sw.png all prove both precast arcade fascias are 100% blank concrete) and fix NE arcade globe sconces so they mount cleanly to the recessed brick entry wall without floating across the piers.",
+    "EXT-2: Calibrate exterior brick and roof materials under neutral daylight — deepen RHPH_Brick_Exterior from pale pinkish-salmon to warm rich terracotta/reddish-brown Purdue brick (matching purdue_events_heine.jpg & heine_exterior_2023.jpg) and darken RHPH_Roof_EPDM_Charcoal on the main 5-story & SW auditorium roofs to authentic dark charcoal/near-black EPDM (contrasting crisply with the white TPO West wing roof per aerial_esri_rhph_clean.png & aerial_zoom_se_sw.png).",
+    "EXT-3: Seal all pitch-black square corner gaps at every outer corner of the white parapet coping (ext_sw_auditorium.png, ext_roof_full.png) by mitering/extending parapet corners cleanly; clear the solid grey shaft panels blocking the leftmost SE vertical window stack across all 4 stories (ext_se_mall.png); and replace the featureless brown rectangular cutout on the RHPH 164 south exterior wall with a recessed south egress vestibule/doorway matching aerial_zoom_se_sw.png & oep_floor1_aed_full.jpg.",
+    "GEO-1: Resolve all 832 coplanar Z-fighting overlaps (741 above-ground + 91 at Z=0.00, dist=0.0000 m) between RHPH_Exterior_Shell[RHPH_Brick_Exterior] and RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] (offset interior lining cleanly inward by >= 15 mm and clip its top/bottom edges below roof/above Z=0).",
+    "INT-1: Fix RHPH 164 Lecture Hall front wall (probe_06_f1_lecture_164.png) — eliminate the pitch-black rectangular exterior wall opening directly behind the podium & whiteboard and cover the exposed raw brick band peeking above the whiteboard with clean continuous interior plaster, plus separate the south egress doorway into its own enclosed alcove/vestibule.",
+    "INT-2: Fix Collaboration Commons floating stair handrail overshoot (~1.2 m past the mezzanine corner glass post in probe_01_commons_atrium.png) so it terminates cleanly into the corner glass post, remove the stray floating wood disk protruding from the left side of the curved banquette (int_02), and add 2x2 acoustic ceiling tile grids, white recessed square waffle/egg-crate grilles above the ring chandeliers (dc_interior_03/04.jpg), HVAC diffusers, and dark rubber cove baseboards throughout.",
+    "INT-3: Replace ALL single-peg flat-slab lollipop chairs and Minecraft-cube armchairs across the building with realistic multi-part seating matching dc_interior_00..07.jpg: curved molded white/teal Eames bucket shells on 4 splayed wireframe legs & yellow/wood lounge armchairs on 4 splayed chrome legs + tri-color modular sofa bench in Collaboration Commons; 4-leg wheeled perforated teal ergonomic chairs in F2 classrooms; sleek curved-wing teal-over-charcoal armchairs on 4 wood feet + 3-leg side table + angled chevron/molecular branding wall graphics in the Welcome Lounge (probe_02 vs dc_interior_05/06.jpg); and contoured auditorium theater chairs with armrests/tablet arms in RHPH 172 & 164 (also lower/recess RHPH 172 oak tier curbs so they don't stick up like fences, upgrade wooden-cube podiums to sloped AV lecterns, and mount framed white projection screens cleanly against the front wall).",
+    "INT-4: Upgrade Pharmacy 118, research/dispensing labs, Main Lobby, and Stairwell 1S03: furnish Pharmacy 118's L-counter with POS terminals/monitors, consultation partition, and recessed shelving with real cylindrical amber/white Rx bottles (int_06); upgrade F1 Dispensing & F4-5 Chemistry Labs (probe_07, int_09) with cabinet doors/drawers/pulls, bench sinks & gooseneck faucets, transparent glass Erlenmeyer flasks/beakers/reagent bottles (replacing opaque 6-sided hexagonal blocks), detailed sash/baffle fume hoods, detailed double-door flammable safety cabinets with handles/warning signage, and 5-star caster lab stools; enrich Main Lobby (probe_03) with readable directory graphics, waiting benches, potted plants, and vestibule details; and give Stairwell 1S03 (int_11) a smooth monolithic sloped concrete soffit without jagged stepped undersides or dark void.",
+    "INT-5: Populate ALL empty/under-furnished floor zones & restrooms across Floors 1-5 (cutaway_floor1..4 & probe_04): partition and furnish Floor 1 central-south suite (103/105A/105B/107), Floors 2-3 massive ~200 m2 central core (offices, huddle/seminar rooms, study lounges), Floor 4-5 central-east & West Wing lab/office bays, enrich West Wing & NE corner offices (bookshelves, guest chairs, filing cabinets, computers, rugs instead of 1 lone desk in a giant bare room), and furnish every restroom with stalls, toilets, vanities, sinks, and mirrors."
+  ],
+  "uncertainties": [
+    "Upper-floor (Floors 4-5) interior room partitions are inferred from Purdue College of Pharmacy MCMP/IPPH departmental wet-lab/office program and exterior window rhythm, as public floor plans are only published for Floor 1 (OEP) and Floors 2-3 (Collaboration Commons photos)."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "FAIL",
+    "no_material_interior_discrepancies": "FAIL",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "FAIL"
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

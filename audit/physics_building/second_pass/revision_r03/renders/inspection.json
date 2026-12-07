@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/physics_building_phys_3bf42f3.blend",
+  "asset_sha256": "5cbc704d0dd7eb82d9208963659f312e56fed5ba074ba6f2d890bbf9a1aa48f7",
+  "collection": "Asset_physics_building",
+  "object_count": 404,
+  "mesh_objects": 403,
+  "bounds_min": [
+    -54.21244812011719,
+    -61.14181137084961,
+    -0.18000000715255737
+  ],
+  "bounds_max": [
+    54.174156188964844,
+    61.21153259277344,
+    19.90999984741211
+  ],
+  "size_m": [
+    108.38660430908203,
+    122.35334777832031,
+    20.09000015258789
+  ],
+  "blender": "5.3.0"
+}

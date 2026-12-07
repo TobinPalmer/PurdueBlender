@@ -5,10 +5,10 @@ First-pass base: SHA-256 `2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf
 
 ## r01 (2026-12-07)
 
-- **SHA-256:** `@SHA@`
-- **Size / counts:** @SIZE@ bytes (ZSTD); @COUNTS@
+- **SHA-256:** `8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820`
+- **Size / counts:** 586,868 bytes (ZSTD). 506 objects in `Asset_lambertus_hall` (505 meshes plus `AssetRoot`), 80 mesh datablocks, 40 procedural materials, 444 furniture instances of shared prototype meshes, 143 room records, 24,279 vertices / 17,203 faces in the part meshes. World bounds x −4.371..24.6, y −34.197..35.736, z 0..23.5 (`r01/fresh_open_r01.json`).
 - **Builder:** `modular/buildings/build_lambertus_hall_second_pass.py` (REVISION "r01"); exact copy `modular/buildings/build_lambertus_hall_second_pass_r01.py`. The build is deterministic and starts from factory settings with an empty file, so the base file is not reused (full rebuild).
-- **Cache copy:** `cache/lambertus_hall/assets/r01_@SHA12@.blend`
+- **Cache copy:** `cache/lambertus_hall/assets/r01_8719cf4c06ec.blend`
 - **Renders:** `r01/renders` (official `sp_render.py` set), `r01/extra` (close-ups, glazing, interiors, matched views, cutaways; `render_meta.json`), `r01/comparisons`, `r01/before_after` (against `baseline_next30`). Room record: `r01/interior_rooms.json`.
 
 ### Brush-library purge (portability gate)
@@ -16,7 +16,7 @@ First-pass base: SHA-256 `2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf
 The first-pass file linked Blender's bundled brush asset `essentials_brushes-gp_draw.blend` through a machine-specific `C:\Program Files\...` path. That link came from the factory scene's grease-pencil tool settings.
 
 - **Method:** `main()` calls `read_factory_settings(use_empty=True)`, then `fresh_scene()` replaces the factory scene with a newly created scene and deletes the old one. Before the save it removes every `bpy.data.libraries` entry and every brush, then runs a recursive orphan purge.
-- **Verification:** the build log reports `libraries 0, brushes 0`. `r01/fresh_open_r01.json` lists no linked libraries and no external images. The raw string scan `r01/brush_scan_r01.txt` (decompressed file, patterns `Program Files` and `essentials_brushes-gp_draw`) finds @SCAN@.
+- **Verification:** the build log reports `libraries 0, brushes 0`. `r01/fresh_open_r01.json` lists no linked libraries and no external images. The raw string scan `r01/brush_scan_r01.txt` (decompressed file, patterns `Program Files` and `essentials_brushes-gp_draw`) finds no match for either pattern.
 
 ### Exterior (all faces rebuilt)
 
