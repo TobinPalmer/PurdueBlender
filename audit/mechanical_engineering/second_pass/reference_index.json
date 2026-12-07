@@ -1,7 +1,7 @@
 {
  "building_id": "mechanical_engineering",
  "revision": "r03",
- "retrieved": "exterior 2026-10-28/30; interior & plans 2026-12-07; split-research expansion (M16-M26, I22-I41, T05-T07) 2026-12-07",
+ "retrieved": "exterior 2026-10-28/30; interior & plans 2026-12-07; split-research expansion (M16-M26, I22-I44, T05-T07) 2026-12-07",
  "dossier": "research/second_pass/buildings/mechanical_engineering/README.md",
  "interior_layout": "research/second_pass/buildings/mechanical_engineering/interior_layout.md",
  "snapshot_index": "audit/mechanical_engineering/second_pass/sources/snapshot_index_r03.json",
@@ -864,6 +864,45 @@
    "viewpoint": "elevated interior oblique",
    "used_for": "confirms 8-bay steel multi-light industrial window rhythm and structural pier spacing of the 1929 wing",
    "licence": "Purdue rights; historical context"
+  },
+  {
+   "id": "I42",
+   "file": "audit/mechanical_engineering/second_pass/sources/interior/gallery_26.jpg",
+   "sha256": "7e4ea34b201e8829b8d0d8503f10d0bab8f1931513242e9711499652f971503a",
+   "url": "https://engineering.purdue.edu/ME/News/2025/me-building-grand-reopening-october-24 (gallery photo)",
+   "provider": "Purdue ME",
+   "source_date": "2025-10-24",
+   "retrieved": "2026-12-07",
+   "face": "interior: 1932 bar F1 green collaboration room 1057 (NE of Stair 1S04)",
+   "viewpoint": "eye-level wide view toward NW narrow pavilion window",
+   "used_for": "confirms green collaboration room 1057 finishes, whiteboards, carpet, and narrow pavilion window at regular F1 floor height",
+   "licence": "Purdue rights; reference only"
+  },
+  {
+   "id": "I43",
+   "file": "audit/mechanical_engineering/second_pass/sources/interior/gallery_27.jpg",
+   "sha256": "80e9786a154007368853df3ddea5d775c02f5f6a3ba390a97254a490c39e9a32",
+   "url": "https://engineering.purdue.edu/ME/News/2025/me-building-grand-reopening-october-24 (gallery photo)",
+   "provider": "Purdue ME",
+   "source_date": "2025-10-24",
+   "retrieved": "2026-12-07",
+   "face": "interior: 1929 central wing ground-floor corridor looking NW toward 1932 bar T-junction",
+   "viewpoint": "eye-level corridor view looking -v (NW)",
+   "used_for": "proves red sprinkler pipe and dropped white ducts sit on SW wall (u~36.2) and confirms glossy buff/ochre glazed brick at 1932 ground T-junction",
+   "licence": "Purdue rights; reference only"
+  },
+  {
+   "id": "I44",
+   "file": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p81_mech_third.jpg",
+   "sha256": "756f6b5d18d6a05bcc8681aae433bc843263b65c1d84dada1f2973335350770f",
+   "url": "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/ME-RAIL-HAMP%20Study.pdf (PDF page 81)",
+   "provider": "Loftus Engineering / MSKTD & Associates / Purdue",
+   "source_date": "2015-06-30",
+   "retrieved": "2026-12-07",
+   "face": "plan: existing third floor mechanical plan + Gatewood low-connector skylights",
+   "viewpoint": "orthographic CAD plan, to scale",
+   "used_for": "independent verification of the 5 diagonal square skylights along g3 NE wall and North-Wing ACA-5 / ACA-6 HVAC service zones",
+   "licence": "MSKTD/Purdue rights; reference only"
   }
  ],
  "text_sources": [

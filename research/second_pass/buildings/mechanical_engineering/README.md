@@ -151,20 +151,27 @@ indexed with SHA-256 hashes in `audit/mechanical_engineering/second_pass/referen
   - **Gatewood Wing:** Complete NW Mall frontage (`corner stub + portal bay with 2 F2/F3 windows + solid pier + 4 bays`);
     West Wing (`g2`, `3` rows): `5` W columns + `3` S columns; Courtyard Block (`g3`, `4` rows verified by `M17`/`M18`,
     with `12.95-13.25 m` stone stringcourse continuous with `g2` + `16.45-16.70 m` upper stringcourse): `6` S columns in
-    **3 paired groups (`2+2+2`)** over recessed S entrance, `5` N Row-3 windows over `4` connector skylights, and **pale
-    buff/limestone 4-bay inner walls** inside the Courtyard light well (`M16, M17, M19`); East Service Block (`gw_east`)
+    **3 paired groups (`2+2+2`)** over recessed S entrance, `5` NE Row-4 (`3H10`) windows aligned 1-for-1 over **`5` square
+    pyramidal connector skylights (`2.80 x 2.80 m` in `GF`, `z_max = 13.78 m`)** (`M16, M17, LIDAR, I05, I14, I44`; note the
+    `12.9 x 5.8 m` gable box on `gw_low` is an opaque standing-seam metal mechanical enclosure over enclosed F2 rooms
+    `2125-2129 / 2137`), and **pale buff/limestone 4-bay inner walls** inside the Courtyard light well (`M16, M17, M19`); East Service Block (`gw_east`)
     has **blank brick along `u = 9.4..21.5, v = 54`** (restrooms `1195/1197`) + `1` stair window bay at `u ~ 22..25`.
-- **1932 Portal close-ups (`M20-M23`, `M26`):** `11` alternating smooth/carved radial voussoirs (`5` per side + carved
-  keystone) over carved acanthus spring blocks, continuous carved inner rosette band, smooth stone intrados, V-incised
-  two-line `MECHANICAL / ENGINEERING` lintel, `10x5` fanlight muntin grid with central scroll, single-pane rectangular
-  transom, `~1.8:1` horizontally elongated octagonal relief crest, and pale stone mullions dividing the triple F3 windows.
+- **1932 Portal & Pavilion calibrations (`M20-M23`, `M26`, `75.39 px/m` on frontal `M23`):** Outer stone arch (`R = 1.54-2.02 m`,
+  `2.15 m` at keystone) has **4 long smooth curved arch stones separated by 3 carved radial blocks at `45° / 90° / 135°`**
+  springing from **2 horizontal carved acanthus imposts (`0° / 180°`, `z ~ 5.03 m` above threshold)**, a **continuous** carved
+  8-petal floral rosette band (`R = 1.31-1.54 m`), smooth inner stone ring (`R = 0.92-1.31 m`), `R = 0.92 m` `10x5` gridded
+  fanlight, V-incised `MECHANICAL / ENGINEERING` lintel, `2.10 m` wide bronze door/transom frame, **`1.46 x 0.80 m` elongated
+  octagonal relief crest centered at `z ~ 9.5-9.6 m`**, pale stone mullions dividing the triple F3 windows, flush brick wall
+  (no pavilion pilasters), narrow `0.53 m` flanking windows at `s_pc +- 3.63 m` **at regular `F1/F2/F3` sill/head heights**,
+  symmetric copper downpipes at `s_pc +- 4.85 m`, and adjacent regular bays (`14` SW, `3` NE) at `s_pc +- 6.45 m` (`3.515 m` pitch).
 - **Neutral colour & post-2023 roofs (`M25`, `M17`, `T05`):** Overcast single-frame photo `M25` compares 1932 brick +
   verdigris copper gutter directly against Gatewood russet brick + dark-bronze eave. `M17` (2023) and `T05` (2026)
   confirm the 2023-2025 renovation added no new exterior wing footprints or 1932/1942 roof penthouses (North-Wing VAV
   units sit inside the 4th-floor attic), and identify the `9.8 m` light-court link as an insulated sheet-metal HVAC duct.
-- **Measured sections, post-2025 interiors & Heavilon clock (`I22-I41`, `T05-T07`):** `I22` gives exact Imperial
+- **Measured sections, post-2025 interiors & Heavilon clock (`I22-I44`, `T05-T07`):** `I22` gives exact Imperial
   floor-to-floor dimensions (`+3'-8" / 1.118 m` step from Bar G to Gatewood F1; flush F2 at `27'-8" / 8.433 m`);
-  `I27-I40` provide post-2025 photos of the portal stair (`I27`), bar corridors (`I28, I40`), labs/classrooms (`I29-I33`),
-  1929 machine shop (`I34-I35`), History Wall (`I38`), and sloped connector ramp (`I39`); `I25-I26` calibrate the 1895
+  `I27-I43` provide post-2025 photos of the portal stair (`I27`), `1932` F1 donor/restroom corridor (`I40`), `1929` F1
+  NE light-court corridor (`I28`, `1042/1044/1048`), labs/classrooms (`I29-I33, I42`), `1929` machine shop corridor (`I34-I35, I43`),
+  `1932` G SE glazed-brick History Wall (`I38`), and sloped connector ramp (`I39`); `I25-I26` calibrate the 1895
   Heavilon clock (`1.88 m` translucent white `IIII` annulus dial, `2.15 x 2.55 m` double-tube bronze arch frame, green
   cast-iron movement table, and `1.05 m` below-soffit glass pendulum vitrine).
