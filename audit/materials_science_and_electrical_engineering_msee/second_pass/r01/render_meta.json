@@ -1,0 +1,96 @@
+{
+ "revision": "r01",
+ "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+ "asset_path": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+ "official_set": {
+  "script": "audit/materials_science_and_electrical_engineering_msee/second_pass/tools/sp_render_grade.py (exact copy of scripts/second_pass/sp_render.py plus --ground-z)",
+  "args": "--res 1100 --samples 24 --collection Asset_materials_science_and_electrical_engineering_msee --ground-z 0",
+  "why_ground_z": "basement and sub-basement put the true z-min at -12.0 m; ground plane and framing use z 0 (SW terrace / 1st floor)",
+  "engine": "Cycles CPU (OpenImageDenoise)",
+  "views": [
+   "north",
+   "south",
+   "east",
+   "west",
+   "northeast",
+   "northwest",
+   "southeast",
+   "southwest",
+   "roof",
+   "eye_south",
+   "eye_north",
+   "eye_east",
+   "eye_west"
+  ],
+  "out": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/",
+  "inspection": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/inspection.json",
+  "render_settings": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/render_settings.json",
+  "duration_s": 683
+ },
+ "extra_views": {
+  "script": "audit/materials_science_and_electrical_engineering_msee/second_pass/tools/msee_views.py",
+  "args": "--res 1000 --samples 16 --int-samples 24",
+  "out": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/",
+  "camera_meta": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/views_meta.json (if present)",
+  "views": [
+   "c_cross_atrium",
+   "c_cross_lecture",
+   "c_long_mid",
+   "c_long_sw",
+   "c_stair_se",
+   "e_NE",
+   "e_NW",
+   "e_SE",
+   "e_SW",
+   "i_atrium_arch",
+   "i_atrium_gallery",
+   "i_atrium_ne",
+   "i_cafe",
+   "i_corridor_1F",
+   "i_corridor_3F",
+   "i_lecture_B",
+   "i_lobby",
+   "i_rice",
+   "i_sb",
+   "m_DD19",
+   "m_M01",
+   "m_M04",
+   "m_M05",
+   "p_1F",
+   "p_2F",
+   "p_3F",
+   "p_B",
+   "p_SB",
+   "x_arch_detail",
+   "x_eave_corner_w",
+   "x_ne_entrance",
+   "x_portal_nw",
+   "x_portal_se",
+   "x_roof_oblique",
+   "x_sw_gf_glazing",
+   "x_sw_upper_glazing"
+  ],
+  "count": 36,
+  "runs": [
+   {
+    "views": "first 29 views (matched, elevations, close-ups, cutaways, plans, first atrium views); the wrapper timed out at 3600 s after i_atrium_gallery",
+    "log": ".git/next30/logs/blender_materials_science_and_electrical_engineering_msee_20261207_034844_255436.log"
+   },
+   {
+    "views": "i_rice,i_cafe,i_lobby,i_corridor_1F,i_corridor_3F,i_lecture_B,i_sb",
+    "duration_s": 1217,
+    "log": ".git/next30/logs/blender_materials_science_and_electrical_engineering_msee_20261207_050105_6912.log"
+   }
+  ]
+ },
+ "comparisons": {
+  "index": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/comparisons_index.json",
+  "committed": "M01 and DD19 (CC BY-SA 3.0) matched sheets; before/after sheets against baseline_next30",
+  "cache_only": "cache/materials_science_and_electrical_engineering_msee/r01_comparisons_cacheonly/ (M04, M05, ECE2019_BROWN, ECE2019_RICE, ECN_HALL; licence not stated)"
+ },
+ "contact_sheets": [
+  "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/contact_sheet.jpg",
+  "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/contact_<group>.jpg"
+ ],
+ "written": "2026-12-07T10:23:29Z"
+}

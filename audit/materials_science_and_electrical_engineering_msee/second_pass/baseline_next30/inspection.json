@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
+  "collection": "Asset_materials_science_and_electrical_engineering_msee",
+  "object_count": 1200,
+  "mesh_objects": 1193,
+  "bounds_min": [
+    -37.217369079589844,
+    -40.19066619873047,
+    0.020000003278255463
+  ],
+  "bounds_max": [
+    37.212093353271484,
+    40.18327713012695,
+    16.575000762939453
+  ],
+  "size_m": [
+    74.42945861816406,
+    80.37394714355469,
+    16.55500030517578
+  ],
+  "blender": "5.2.3 LTS"
+}

@@ -1,0 +1,124 @@
+{
+ "objectIdFieldName": "FID",
+ "uniqueIdField": {
+  "name": "FID",
+  "isSystemMaintained": true
+ },
+ "globalIdFieldName": "",
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "fields": [
+  {
+   "name": "FID",
+   "type": "esriFieldTypeOID",
+   "alias": "FID",
+   "sqlType": "sqlTypeInteger",
+   "domain": null,
+   "defaultValue": null
+  },
+  {
+   "name": "Join_",
+   "type": "esriFieldTypeString",
+   "alias": "Join_",
+   "sqlType": "sqlTypeNVarchar",
+   "length": 50,
+   "domain": null,
+   "defaultValue": null
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "FID": 138,
+    "Join_": "EE3"
+   },
+   "geometry": {
+    "x": -86.91216343066448,
+    "y": 40.42901438269619
+   }
+  },
+  {
+   "attributes": {
+    "FID": 146,
+    "Join_": "FRNY7"
+   },
+   "geometry": {
+    "x": -86.91368533988056,
+    "y": 40.429605351231615
+   }
+  },
+  {
+   "attributes": {
+    "FID": 35,
+    "Join_": "MSEE4"
+   },
+   "geometry": {
+    "x": -86.91240179298654,
+    "y": 40.42909085914636
+   }
+  },
+  {
+   "attributes": {
+    "FID": 135,
+    "Join_": "PHYS1"
+   },
+   "geometry": {
+    "x": -86.91301754944521,
+    "y": 40.429767061113466
+   }
+  },
+  {
+   "attributes": {
+    "FID": 147,
+    "Join_": "EE7"
+   },
+   "geometry": {
+    "x": -86.91245603543973,
+    "y": 40.42875209887513
+   }
+  },
+  {
+   "attributes": {
+    "FID": 136,
+    "Join_": "MSEE5"
+   },
+   "geometry": {
+    "x": -86.91287902782354,
+    "y": 40.429637221976904
+   }
+  },
+  {
+   "attributes": {
+    "FID": 33,
+    "Join_": "MSEE1"
+   },
+   "geometry": {
+    "x": -86.91293599073069,
+    "y": 40.4295895301475
+   }
+  },
+  {
+   "attributes": {
+    "FID": 34,
+    "Join_": "MSEE2"
+   },
+   "geometry": {
+    "x": -86.91256137618134,
+    "y": 40.4294714802152
+   }
+  },
+  {
+   "attributes": {
+    "FID": 137,
+    "Join_": "MSEE6"
+   },
+   "geometry": {
+    "x": -86.91230708515377,
+    "y": 40.429138076036644
+   }
+  }
+ ]
+}

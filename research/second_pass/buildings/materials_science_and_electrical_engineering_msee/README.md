@@ -63,3 +63,98 @@ No geometry, building library, placement or master asset was edited for this res
 7. **Archive summary access:** the Purdue Archives corporate-entity page and container record were discoverable through search but direct access returned HTTP403 here. Their summaries establish source leads; obtain the actual photographs/drawings before promoting any unviewed detail to evidence.
 
 Pass boundary: the strongest available Mall facade evidence now includes a full-size 2007 view and a separately captured, 2013 oblique image, plus an independently hosted entrance image; the opposite, end and service faces, roof plan, skyway joints and measured elevations remain unsupported. The 1988/1989 milestone discrepancy and the GIS ring-versus-area/perimeter conflict also remain open. This “prepared with gaps” status is only a bounded research pass; it is not research readiness, modeling approval or a new visual score.
+
+
+## Second pass (Rossen next30, 2026-12-07)
+
+Second-pass agent conversation `6176010b-89b2-4773-ad59-77df84da53b4`. Builder: `modular/buildings/build_materials_science_and_electrical_engineering_msee_second_pass.py` (per-revision copies `_rNN.py`). Source ids below refer to `audit/materials_science_and_electrical_engineering_msee/second_pass/reference_index.json` (first-pass ids map as: P01/P02 = `BEP`, D01 = `ECN_TEXT`, D02 = `ECE2019_TEXT`, D03 = `IMPRINTS2018`, G01 = `GIS_FID646`, M02 = `ECN_EXT`). Interior evidence and estimates are in `interior_layout.md` (this folder). Coverage: `coverage_matrix.md`; viewpoints: `viewpoint_log.json`; open conflicts: `discrepancy_checklist.md`.
+
+### Compass registration (measured, GIS + LiDAR)
+
+- The GIS footprint (BuildingShapesZip4, `BLDG_ABBR='MSEE'`) is a 75.0 x 34.67 m rectangle. The long facade with the half-round arch faces the Engineering Mall and fountain to the **SW** (face-normal bearing 230.6 deg true), not "south".
+- NE long face: Northwestern Avenue (50.6 deg). SE end: toward Electrical Engineering, 2nd-floor skybridge (140.8 deg). NW end: toward Physics, 2nd-floor skybridge (320.8 deg).
+- Consequence for the official render set: `southwest` is the near-frontal Mall view, `northeast` the near-frontal Northwestern Avenue view, `southeast` / `northwest` the end walls; north/south/east/west are all obliques.
+- Modelling frame F'': X'' along the long axis (+ toward the SE end), Y' across (+ toward the NE face); bay k (1..18 from the NW end) has its centre at X'' = (k - 9.5) x 3.71 m.
+
+### Bay count: 18, not 16 (supersedes the first-pass note)
+
+- The first-pass note "M05 shows 16 upper openings" is wrong. The second pass recounted **18 bays** on the SW face in M01 (frontal, 2007; ruler crops `M01_center_ruler_measure.jpg`, `M01_right_ruler_measure.jpg`), in DD19 (2012, oblique from the S) and in M05 (2013, oblique from the W).
+- 3rd floor: 18 windows. 2nd floor: 14 regular windows (bays 1-7 and 12-18) plus the two tall glazed bays 8 and 11; bays 9-10 are taken by the arch. Why the first pass counted 16 is not recorded; at M05's oblique angle the windows toward the far (SE) end are strongly foreshortened, and both near-frontal views (M01 with ruler crops, DD19) show 18 windows in the 3F row.
+- Bay pitch 3.71 m and end pieces 4.11 m (measured on M01 at 14.66 px/m horizontal, anchored to the 75.0 m GIS facade length; uncertainty about +-0.05 m per bay).
+
+### Opening schedule per face and floor
+
+**SW, Engineering Mall (measured: M01, DD19, M04, M05)**
+
+| Floor | Openings | Width (m) | Sill / head z (m) | Notes |
+| --- | --- | ---: | --- | --- |
+| 3F | 18, one per bay | 1.19 | 11.39 / 12.93 | stone sill band 11.22-11.61 notched to the sills; stone ears 12.88-13.16 |
+| 2F | 14 (bays 1-7, 12-18) | 1.60 | 7.02 / 8.79 | band 6.58-7.13; ears 8.75-9.08 |
+| 2F+1F | tall glazed bays 8 and 11 | 2.32 (abs X'' 4.42-6.74) | 4.48 / 9.01 | two transoms (6.55-6.65, 7.05-7.15) with a dark spandrel between; door-height glazing below (0-3.74) |
+| 1F+2F | half-round arch over bays 9-10 | R 3.67 | springing 4.48, crown 8.22 | soldier-brick ring to R 3.86; fanlight with transom, centre bar, two radials, rings at 0.43R and 0.30R; door opening abs(s) <= 1.025, h 3.74; side lights 1.565-3.65 |
+| 1F | bays 1 and 18: single windows; bay pairs 2/3, 4/5, 6/7, 12/13, 14/15, 16/17: 4-light windows 4.4 m wide | - | 0.85 / 2.75 | lintel band 3.10-3.77 with dropped ears 2.80-3.10; stone sills 0.70-0.85; plinth -0.15-0.70; soldier band 3.74-4.48 and impost blocks 3.70-4.31 across the entrance zone (abs X'' <= 6.74) |
+
+**NE, Northwestern Avenue (estimated; no public photo of this face was found)**
+
+- 3F 18 and 2F 18 windows (no arch; same sizes and lines as SW, because the LiDAR eave and the aerials show the same cornice and band lines all round).
+- 1F: single windows at bays 1, 11 and 18; 4-light windows at the six bay pairs and at bays 9/10; entrance door at bay 8 (X'' -5.565, 2.3 m wide, 2.95 m high).
+- The door position is **supported** by the Purdue GIS accessible-entry point MSEE2 (BldgAccessibleEntry_view), which falls at X'' ~ -5.0, Y' ~ +15.9, i.e. on the NE wall line at bay 8 within the layer's ~2 m precision.
+
+**SE end, toward EE (estimated, partly constrained)**
+
+- 3F: 7 windows at Y' 0, +-3.71, +-7.42, +-11.13. 2F: 5 windows; Y' 7.42 and 11.13 are omitted for the skybridge portal (Y' 8.4-11.6 from LiDAR +-1 m, z 6.31-9.10, stone surround). 1F: centre door 2.3 m (GIS accessible entry MSEE4 at Y' ~ -0.2), 4-light windows at Y' +-5.565, single windows at +-11.13.
+- EE Street View 2025 (EE dossier) shows the SE skybridge but no usable view of the MSEE 2F end windows.
+
+**NW end, toward Physics (estimated, partly constrained)**
+
+- As SE, but the Physics skybridge portal is at Y' 5.62-9.22 (LiDAR) and only the 2F window at Y' 7.42 is omitted. Centre door supported by GIS accessible entry MSEE1 (Y' ~ -0.4). M05 shows the NW corner obliquely.
+- GIS accessible entries MSEE5 (NW wall, Y' ~ 6.6) and MSEE6 (SE wall, Y' ~ 9.3) lie on the two skybridge lines, matching PHYS1 (Y' 6.6) and EE3 (Y' 10.1) at the far ends of the bridges. They mark the bridge connections or doors beneath the bridges; which of the two is unresolved.
+
+### Vertical schedule (z above the SW terrace = 1st floor; measured on M01 at 15.07 px/m vertical unless noted)
+
+| Element | z (m) |
+| --- | --- |
+| plinth | -0.15 to 0.70 |
+| 1F window sill / head | 0.85 / 2.75 |
+| 1F lintel band (dropped ears 2.80-3.10) | 3.10 to 3.77 |
+| 2F floor (GIS F02) | 6.31 |
+| 2F band / sill / head / ears | 6.58-7.13 / 7.02 / 8.79 / 8.75-9.08 |
+| 3F floor (GIS F03) | 10.79 |
+| 3F band / sill / head / ears | 11.22-11.61 / 11.39 / 12.93 / 12.88-13.16 |
+| brick corbel | 14.00 to 14.32 |
+| modillions (0.62 m pitch) | 14.78 to 14.91 |
+| soffit / fascia / gutter | 14.91 / 14.91-15.26 / 15.26-15.45 |
+| roof slab (GIS R) / membrane deck (LiDAR) | 15.27 / 15.42 |
+| top of the hipped tile band (LiDAR) | 18.69 |
+| penthouse tops (LiDAR) | 19.68 |
+
+### Roof (measured from LiDAR; `audit/<id>/second_pass/roof_spec.json`)
+
+- A red barrel-tile hipped band rises about 24 deg from the gutter to a flat ring at z 18.69 (ring at X'' +-31.0, Y' +-10.75). Inside the ring the roof is a recessed flat membrane well (deck 15.42) with metal-panel inner walls from 15.27 to 18.69.
+- Two mechanical penthouses (tops 19.68): B at X'' 6-15.5, Y' -3 to 6.5; A at X'' 20.5-30.5, Y' 0.5-7.5 (it houses the SE stair head). Rooftop units sit on the deck.
+- No downspouts are visible on the SW face in M01, M04 or DD19 (internal drainage assumed).
+
+### Materials and colour (photo comparison, M01, DD19, M04, M05)
+
+- Wall: red-brown brick in running bond, with soldier courses at the arch ring and the entrance band.
+- Trim: pale limestone or precast for the bands, sills, ears, imposts, modillions and corbel caps.
+- Roof: terracotta barrel tile, warm orange-red, with hip caps.
+- Windows: dark bronze frames, dark grey glass (low daytime transmission). Fascia is dark bronze and the gutter grey-green.
+- Modelled sRGB values are in the builder (`build_materials`); the matched comparisons in `audit/<id>/second_pass/rNN/comparisons/` show the colour check.
+
+### Datum
+
+- LiDAR: Indiana statewide point cloud (NAD83(HARN) Indiana West, US survey feet, NAVD88 Geoid12B), converted with x 0.3048006 and registered to the GIS footprint with a shift of x -0.76 m, y +1.25 m.
+- The eave (gutter top) is about 15.45 m above the SW terrace. The GIS Elevation attribute (624.8 ft) suggests the NE grade is about 0.7 m lower than the SW terrace; this is unverified, so the model keeps one grade line at z 0.
+
+### Interior (summary; details in `interior_layout.md`)
+
+- Levels: SB -11.70 and B -4.85 (existence from the 2013 Building Emergency Plan, depths estimated), 1F 0.00, 2F 6.31 and 3F 10.79 (GIS floor attributes), roof slab 15.27.
+- Evidence-based spaces: the two-storey Max W. Brown Atrium behind the arch (ECE 2019 photos, IMPRINTS 2018, archive "two-story glass atrium"), the Bill and Shirley Rice Design Studio (MSEE 190), the café at the atrium edge and the 1F ECN corridor finishes. Everything else (corridor position, room modules, stairs, elevator core, labs, offices, lecture hall) is an estimate consistent with the exterior.
+
+### Gaps after the second-pass research
+
+1. No licensed or public photo of the NE face or of either end wall at close range; those schedules are estimates constrained by LiDAR, the aerials, GIS entry points and the M05 oblique.
+2. M04 and M05 (and the ECE 2019 interior photos) have no reuse licence; they are cache-only and are not committed.
+3. No public floor plan of any level.
+4. Opening date: sources give both 1988 and 1989 (see `discrepancy_checklist.md`); GIS NUM_LEVELS = 4 while the emergency plan lists five levels including the sub-basement.

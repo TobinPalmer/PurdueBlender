@@ -1,0 +1,29 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "collection": "Asset_materials_science_and_electrical_engineering_msee",
+  "object_count": 917,
+  "mesh_objects": 916,
+  "bounds_min": [
+    -38.27004623413086,
+    -41.246822357177734,
+    -12.0
+  ],
+  "bounds_max": [
+    38.2708854675293,
+    41.24844741821289,
+    19.68000030517578
+  ],
+  "size_m": [
+    76.54093170166016,
+    82.49526977539062,
+    31.68000030517578
+  ],
+  "blender": "5.2.3 LTS",
+  "render_ground_z": 0.0,
+  "render_bounds_min": [
+    -38.27004623413086,
+    -41.246822357177734,
+    0.0
+  ]
+}

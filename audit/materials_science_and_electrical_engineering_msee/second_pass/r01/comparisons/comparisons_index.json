@@ -1,0 +1,256 @@
+{
+ "revision": "r01",
+ "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+ "previous": "baseline_next30",
+ "previous_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
+ "sheets": [
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/M01_vs_m_M01.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 179033,
+   "reference": "M01",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\research\\second_pass\\buildings\\materials_science_and_electrical_engineering_msee\\sources\\MSEE_jainrajat11_2007.jpg",
+   "view": "m_M01",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\m_M01.jpg",
+   "licence": "CC BY-SA 3.0",
+   "committed": true,
+   "overlay": false
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/DD19_vs_m_DD19.jpg",
+   "size": [
+    1599,
+    377
+   ],
+   "bytes": 119219,
+   "reference": "DD19",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\sources\\DD19_DiegoDelso_2012-10-15_1600.jpg",
+   "view": "m_DD19",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\m_DD19.jpg",
+   "licence": "CC BY-SA 3.0",
+   "committed": true,
+   "overlay": true
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\r01_comparisons_cacheonly\\M04_vs_m_M04.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 200225,
+   "reference": "M04",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\M04_VIPER_msee_rear.jpg",
+   "view": "m_M04",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\m_M04.jpg",
+   "licence": "not stated",
+   "committed": false,
+   "overlay": false
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\r01_comparisons_cacheonly\\M05_vs_m_M05.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 169240,
+   "reference": "M05",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_DanielKlass_2013_DSC0214_1600.jpg",
+   "view": "m_M05",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\m_M05.jpg",
+   "licence": "not stated",
+   "committed": false,
+   "overlay": false
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\r01_comparisons_cacheonly\\ECE2019_BROWN_vs_i_atrium_ne.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 112795,
+   "reference": "ECE2019_BROWN",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_brown_atrium_1600.jpg",
+   "view": "i_atrium_ne",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\i_atrium_ne.jpg",
+   "licence": "not stated",
+   "committed": false,
+   "overlay": false
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\r01_comparisons_cacheonly\\ECE2019_RICE_vs_i_rice.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 131927,
+   "reference": "ECE2019_RICE",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_rice_studio_1600.jpg",
+   "view": "i_rice",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\i_rice.jpg",
+   "licence": "not stated",
+   "committed": false,
+   "overlay": false
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\r01_comparisons_cacheonly\\ECN_HALL_vs_i_corridor_1F.jpg",
+   "size": [
+    1600,
+    589
+   ],
+   "bytes": 79542,
+   "reference": "ECN_HALL",
+   "reference_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECN_mseeHall.jpg",
+   "view": "i_corridor_1F",
+   "view_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\i_corridor_1F.jpg",
+   "licence": "not stated",
+   "committed": false,
+   "overlay": false
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_southwest.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 51289,
+   "before_after": "southwest",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\southwest.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\southwest.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_northeast.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 51197,
+   "before_after": "northeast",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\northeast.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\northeast.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_southeast.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 46116,
+   "before_after": "southeast",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\southeast.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\southeast.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_northwest.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 47767,
+   "before_after": "northwest",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\northwest.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\northwest.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_eye_south.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 62838,
+   "before_after": "eye_south",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\eye_south.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\eye_south.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_eye_north.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 64361,
+   "before_after": "eye_north",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\eye_north.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\eye_north.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/comparisons/before_after_roof.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 72121,
+   "before_after": "roof",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\baseline_next30\\roof.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\roof.png",
+   "committed": true
+  }
+ ],
+ "missing": [],
+ "contact_sheet": {
+  "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\contact_sheet.jpg",
+  "size": [
+   1600,
+   1100
+  ],
+  "bytes": 110767
+ },
+ "view_contacts": [
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_matched.jpg",
+   "size": [
+    1600,
+    296
+   ],
+   "bytes": 56974
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_elevations.jpg",
+   "size": [
+    1590,
+    726
+   ],
+   "bytes": 93963
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_closeups.jpg",
+   "size": [
+    1600,
+    564
+   ],
+   "bytes": 176926
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_cutaways.jpg",
+   "size": [
+    1600,
+    868
+   ],
+   "bytes": 100579
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_plans.jpg",
+   "size": [
+    1590,
+    726
+   ],
+   "bytes": 152948
+  },
+  {
+   "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\materials_science_and_electrical_engineering_msee\\second_pass\\r01\\views\\contact_interiors.jpg",
+   "size": [
+    1600,
+    832
+   ],
+   "bytes": 129166
+  }
+ ]
+}
