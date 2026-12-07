@@ -1,0 +1,190 @@
+{
+ "building_id": "mechanical_engineering",
+ "retrieved": "2026-10-28/29 (research dossier); re-inspected 2026-10-30",
+ "dossier": "research/second_pass/buildings/mechanical_engineering/README.md",
+ "sources": [
+  {
+   "id": "M01",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_2025_current.jpg",
+   "sha256": "09ae7a2e95f6ffb134a3f68d102b44b795fc20461385f2fb8f3d57d7ebc37cce",
+   "url": "https://engineering.purdue.edu/ME/News/2025/purdues-mechanical-engineering-building-represents-more-than-a-century-of-history",
+   "provider": "Purdue ME",
+   "source_date": "capture date unspecified (2025 article)",
+   "face": "1932 NW face, historic portal",
+   "viewpoint": "close ground-level upward oblique from SW of portal",
+   "used_for": "portal surround, crest, name panel, fanlight, flank windows, basement windows, downpipe",
+   "licence": "Purdue rights; reference only"
+  },
+  {
+   "id": "M02",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/commons_2024.jpg",
+   "sha256": "0488a6fd5da6c172e1a8aba76cbb6db90b38414601290a4b9f588e8ebc9f53d8",
+   "url": "https://commons.wikimedia.org/wiki/File:Purdue_Mechanical_Engineering_Building.jpg",
+   "provider": "Alh225 / Wikimedia Commons",
+   "source_date": "2024-06-20",
+   "face": "Gatewood mall face + 1932 SW end",
+   "viewpoint": "ground-level oblique looking NE along the mall face",
+   "used_for": "Gatewood portal, pilaster bays, 3 window rows, cornice, 2011 stone",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "id": "M03",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_2026_gatewood.jpg",
+   "sha256": "a66749ef3ee7f4b4e435fc1c35d234090c155eb00048dad4d14532597558b770",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/me/",
+   "provider": "Purdue Operations",
+   "source_date": "page 2026-03-27, photo date unknown",
+   "face": "Gatewood mall face",
+   "viewpoint": "ground-level medium oblique looking east",
+   "used_for": "junction old/new, portal",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "M04",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/gatewood_history.jpg",
+   "sha256": "39de7cf23e027d59903b6f10d36d68b631e014504090e6e91ef339d446e818f0",
+   "url": "https://engineering.purdue.edu/ME/AboutUs/History",
+   "provider": "Purdue ME",
+   "source_date": "undated evening",
+   "face": "Gatewood mall face",
+   "viewpoint": "far ground oblique",
+   "used_for": "portal depth, rhythm",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "M05-M07",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/study_2015_pdf_page_65.png",
+   "sha256": "193981b4824464a108cf0f51f9463befe8cbe5080a9f391c2013af348a58a5a4",
+   "url": "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/ME-RAIL-HAMP%20Study.pdf",
+   "provider": "MSKTD & Associates",
+   "source_date": "2015 study",
+   "face": "1932 NE corner (NW + NE faces); north and east entrances",
+   "viewpoint": "ground oblique from NE; close entrance views",
+   "used_for": "basement + water table + 3 floors, herringbone spandrels, pavilion windows, glass-block east entrance",
+   "licence": "MSKTD/Purdue rights"
+  },
+  {
+   "id": "M08",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/gatewood_webcam_last.jpg",
+   "sha256": "d6c1d8feff99f175ffc2cab5209f5cdc2b73bc2e162d7c40777f5e97648d37b5",
+   "url": "https://engineering.purdue.edu/ECN/WebCam/cam14",
+   "provider": "Purdue ECN",
+   "source_date": "2011-02-05",
+   "face": "Gatewood under construction",
+   "viewpoint": "elevated close",
+   "used_for": "wall depth only",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "M09",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/engineering_mall_webcam_last.jpg",
+   "sha256": "9885778c51efe94b57c8678ea189c84b77e89eda589967eaf7bff03cbad03a05",
+   "url": "https://engineering.purdue.edu/ECN/WebCam/cam05",
+   "provider": "Purdue ECN",
+   "source_date": "2023-06-17",
+   "face": "mall-side roofs",
+   "viewpoint": "elevated far",
+   "used_for": "roof context (foliage)",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "M10",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/aerial_world_imagery.png",
+   "sha256": "33756c9887ff08b6ef1410cc68927b734bb1ed502473fb9bbb9a17a97a392aaf",
+   "url": "https://server.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer",
+   "provider": "Esri World Imagery",
+   "source_date": "acquisition unspecified",
+   "face": "roof plan",
+   "viewpoint": "near-vertical with ~5-10 m northward relief lean",
+   "used_for": "roof zones, ring roofs, light well, penthouses, metal box",
+   "licence": "Esri terms; reference only"
+  },
+  {
+   "id": "M11",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/pepper_completed_exterior.jpg",
+   "sha256": "e9661dd438dc5f7f573485923114de67a51491dc66c4f8dca472b843de35e9bc",
+   "url": "https://www.pepperconstruction.com/project/purdue-university-mechanical-engineering-renovation?project_type=15",
+   "provider": "Pepper Construction",
+   "source_date": "post-2025 renovation (exact date unverified)",
+   "face": "1932 NW face, historic portal",
+   "viewpoint": "wide ground view across the walk",
+   "used_for": "portal, water table, flanking ledges, ramps",
+   "licence": "Pepper/MSKTD rights"
+  },
+  {
+   "id": "M12",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_tour_exterior.jpg",
+   "sha256": "c55bd328f641bacec11fa26129985f099b4b985c6729004b681224644d40ba01",
+   "url": "https://engineering.purdue.edu/ME/tour",
+   "provider": "Purdue ME",
+   "source_date": "undated evening",
+   "face": "Gatewood mall face",
+   "viewpoint": "ground oblique looking NE",
+   "used_for": "bay count (4 lower bays before the portal), rows, cornice",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "M13",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_five_wings_diagram.jpg",
+   "sha256": "57b479d29426cd2317382395bf5ca2dcc67e9a4fbef60929a048414665f5b539",
+   "url": "https://engineering.purdue.edu/ME/Giving/Giving/Renovation",
+   "provider": "Purdue ME (3D aerial basemap with overlay)",
+   "source_date": "unknown",
+   "face": "whole complex from NNW",
+   "viewpoint": "elevated oblique",
+   "used_for": "wing identities, roof forms, 1932 portal position, 1942/48 parapets and penthouse",
+   "licence": "Purdue rights; editorial overlay"
+  },
+  {
+   "id": "M14",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_renovation_2022_plans.pdf",
+   "sha256": "450ae3fc02b88fe2d170995296d2335e006dd955d6dabff1a35c1b4493063da2",
+   "url": "https://engineering.purdue.edu/ME/Giving/Giving/Renovation/ME-Building-Renovation-2022.pdf",
+   "provider": "Purdue ME",
+   "source_date": "2022 proposal",
+   "face": "plans",
+   "viewpoint": "n/a",
+   "used_for": "floor-level differences (not exterior proof)",
+   "licence": "Purdue rights"
+  },
+  {
+   "id": "GIS",
+   "file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_footprint.json",
+   "sha256": "64fcf272286745cbbd5da79e2fdb7b22177339aca872921559c7057fd61239ae",
+   "url": "Purdue University GIS campus map (FID857 primary, FID108 equipment)",
+   "crs": "EPSG4326 converted with the project local conversion, manifest origin (66.300, 86.5)",
+   "used_for": "outer walls except where LiDAR disagrees (see lidar_profiles.md)"
+  },
+  {
+   "id": "LIDAR",
+   "file": "research/second_pass/buildings/mechanical_engineering/data/lidar/in2018_30001885_12.mechanical_engineering_clip.laz",
+   "sha256": "6d66ee489817f79c922d37a3c9791b13c17e2b96bdebe7ce6512f8a0eaf3ddd3",
+   "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+   "acquisition": "2018-04-20",
+   "crs": "NAD83(HARN) / Indiana West (ftUS) EPSG2968 + NAVD88 ftUS; converted to local metres via pyproj -> WGS84 -> project conversion",
+   "licence": "CC0 (Indiana 3DEP archive)",
+   "used_for": "wing heights, roof breaklines, penthouse/box positions, wall corrections"
+  },
+  {
+   "id": "RAIL_EXPONENT_2025",
+   "file": null,
+   "sha256": null,
+   "url": "https://www.purdueexponent.org/campus/features/railway-purdue-building-history/article_7fb6487a-9873-4a6b-9bce-0c113bace535.html",
+   "provider": "Purdue Exponent (CJ Acevedo, Quint Holguin)",
+   "date": "2025-05-22",
+   "retrieved": "2026-10-30",
+   "face": "detached block (RAIL), entrance bay",
+   "viewpoint": "eye level, frontal, a few metres from the doors",
+   "licence": "news photograph; not saved, citation only",
+   "used_for": "entrance composition: dark-framed glass storefront with transom between red-brick piers on limestone bases with limestone cap blocks; door lettering reads Mechanical Engineering Building"
+  },
+  {
+   "id": "GIS_FID107",
+   "file": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json",
+   "sha256": null,
+   "provider": "Purdue official building footprints (snapshot)",
+   "feature": "FID 107, RAIL, American Railway Building, NUM_LEVELS 2",
+   "used_for": "detached block footprint uv(4.81-20.67, 59.06-67.35)"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "building_id": "mechanical_engineering",
+  "rank": 2,
+  "agent_conversation_id": "39cc46f6-be52-46b7-8f55-e8f13170cd6d",
+  "phase": "research",
+  "current_revision": null,
+  "current_asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
+  "reviews": [],
+  "prior_reviews_not_this_batch": [
+    {"review": "review_baseline_2026-11-03", "asset_sha256": "06dd926bcd5c71edcb54a9f7a2073f88048b31664e7e423b9b64bcfed54d561b", "score": 2.45, "line": "Tobin master run"},
+    {"review": "review_r01_2026-11-03", "asset_sha256": "5249198727edf3220ffc791233a2bfd2c58a40f78853feacc3513260e3277272", "score": 3.05, "line": "Tobin master run"},
+    {"review": "review_r02_2026-11-03", "asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9", "score": 2.8, "line": "Tobin master run"},
+    {"review": "rossen_local_2026-10-30/review_r01", "asset_sha256": "78ad49c8ba0d34ae346430ee037d0807dd3316706f4c64466d1d63f4a55185f7", "score": 5.9, "line": "Rossen local (uncommitted) r1"}
+  ],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": "Rossen local r1-r5 imported as reference (commit 25f1120). Next: compare lines, baseline inspection, research, then r03.",
+  "updated_at": "2026-12-07T00:25:00-05:00"
+}

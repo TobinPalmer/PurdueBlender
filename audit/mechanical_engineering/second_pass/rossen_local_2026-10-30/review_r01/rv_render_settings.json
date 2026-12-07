@@ -1,0 +1,406 @@
+{
+ "engine": "BLENDER_EEVEE",
+ "sun_rotation_deg": [
+  42,
+  0,
+  215
+ ],
+ "views": {
+  "ortho_nw_mall_full": {
+   "eye_uvz": [
+    20,
+    -200,
+    9
+   ],
+   "target_uvz": [
+    20,
+    0,
+    9
+   ],
+   "lens": [
+    "ortho",
+    104
+   ],
+   "resolution": [
+    2400,
+    520
+   ],
+   "note": "NW mall elevation 1932 + Gatewood mall wing"
+  },
+  "ortho_nw_1932": {
+   "eye_uvz": [
+    35,
+    -200,
+    9
+   ],
+   "target_uvz": [
+    35,
+    0,
+    9
+   ],
+   "lens": [
+    "ortho",
+    72
+   ],
+   "resolution": [
+    2400,
+    640
+   ],
+   "note": "NW elevation 1932 bar only"
+  },
+  "ortho_nw_gatewood": {
+   "eye_uvz": [
+    -16,
+    -200,
+    9
+   ],
+   "target_uvz": [
+    -16,
+    0,
+    9
+   ],
+   "lens": [
+    "ortho",
+    30
+   ],
+   "resolution": [
+    1800,
+    1000
+   ],
+   "note": "NW elevation Gatewood mall wing"
+  },
+  "ortho_ne_end": {
+   "eye_uvz": [
+    220,
+    33,
+    9
+   ],
+   "target_uvz": [
+    0,
+    33,
+    9
+   ],
+   "lens": [
+    "ortho",
+    72
+   ],
+   "resolution": [
+    2400,
+    700
+   ],
+   "note": "NE elevation: 1932 NE end + 1942/1948 east face"
+  },
+  "ortho_se_rear": {
+   "eye_uvz": [
+    10,
+    250,
+    10
+   ],
+   "target_uvz": [
+    10,
+    0,
+    10
+   ],
+   "lens": [
+    "ortho",
+    100
+   ],
+   "resolution": [
+    2400,
+    560
+   ],
+   "note": "SE rear elevation (1929/1942 ends, gw_east)"
+  },
+  "close_old_portal": {
+   "eye_uvz": [
+    54.07,
+    -16,
+    5.0
+   ],
+   "target_uvz": [
+    54.07,
+    0,
+    6.0
+   ],
+   "lens": 35,
+   "resolution": [
+    1400,
+    1100
+   ],
+   "note": "historic portal straight-on"
+  },
+  "close_old_portal_m01": {
+   "eye_uvz": [
+    49.0,
+    -8.0,
+    1.4
+   ],
+   "target_uvz": [
+    54.5,
+    0,
+    8.5
+   ],
+   "lens": 18,
+   "resolution": [
+    1350,
+    900
+   ],
+   "note": "M01-like upward oblique"
+  },
+  "close_gw_portal": {
+   "eye_uvz": [
+    -23.4,
+    -14,
+    3.0
+   ],
+   "target_uvz": [
+    -23.4,
+    2.3,
+    7.5
+   ],
+   "lens": 30,
+   "resolution": [
+    1200,
+    1300
+   ],
+   "note": "Gatewood portal bay straight-on"
+  },
+  "close_gw_m02": {
+   "eye_uvz": [
+    -34.0,
+    -6.0,
+    1.6
+   ],
+   "target_uvz": [
+    -12.0,
+    2.3,
+    8.0
+   ],
+   "lens": 22,
+   "resolution": [
+    1500,
+    1000
+   ],
+   "note": "M02/M12-like oblique of Gatewood frontage"
+  },
+  "close_ne_corner_2015": {
+   "eye_uvz": [
+    86,
+    -18,
+    1.7
+   ],
+   "target_uvz": [
+    45,
+    2,
+    8
+   ],
+   "lens": 24,
+   "resolution": [
+    1500,
+    900
+   ],
+   "note": "2015 NE corner photo match"
+  },
+  "close_1942_entry": {
+   "eye_uvz": [
+    84,
+    58,
+    2.0
+   ],
+   "target_uvz": [
+    69.4,
+    52,
+    3.5
+   ],
+   "lens": 30,
+   "resolution": [
+    1300,
+    1000
+   ],
+   "note": "1942 east entry / glass block"
+  },
+  "close_1932_ne_bays": {
+   "eye_uvz": [
+    62,
+    -10,
+    9
+   ],
+   "target_uvz": [
+    66,
+    0,
+    9
+   ],
+   "lens": 28,
+   "resolution": [
+    1300,
+    1000
+   ],
+   "note": "1932 NE bays near corner"
+  },
+  "obl_north_aerial": {
+   "eye_uvz": [
+    48,
+    -62,
+    78
+   ],
+   "target_uvz": [
+    30,
+    26,
+    0
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "M13-like aerial from N/NW"
+  },
+  "obl_west_aerial": {
+   "eye_uvz": [
+    -90,
+    10,
+    55
+   ],
+   "target_uvz": [
+    0,
+    30,
+    5
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "aerial from W over Gatewood"
+  },
+  "obl_south_aerial": {
+   "eye_uvz": [
+    10,
+    120,
+    60
+   ],
+   "target_uvz": [
+    5,
+    30,
+    5
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "aerial from S/SE"
+  },
+  "obl_east_aerial": {
+   "eye_uvz": [
+    130,
+    30,
+    60
+   ],
+   "target_uvz": [
+    30,
+    35,
+    5
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "aerial from E/NE"
+  },
+  "obl_sw_ground": {
+   "eye_uvz": [
+    -60,
+    60,
+    2.0
+   ],
+   "target_uvz": [
+    -20,
+    30,
+    9
+   ],
+   "lens": 28,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "note": "Gatewood west/south faces, eye level"
+  },
+  "obl_s_ground": {
+   "eye_uvz": [
+    20,
+    95,
+    2.0
+   ],
+   "target_uvz": [
+    10,
+    50,
+    8
+   ],
+   "lens": 28,
+   "resolution": [
+    1600,
+    1000
+   ],
+   "note": "SE rear at eye level"
+  },
+  "roof_gw_court": {
+   "eye_uvz": [
+    -40,
+    0,
+    45
+   ],
+   "target_uvz": [
+    -12,
+    33,
+    18
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "Gatewood ring roof + light well"
+  },
+  "roof_junction": {
+   "eye_uvz": [
+    30,
+    -5,
+    40
+   ],
+   "target_uvz": [
+    35,
+    30,
+    14
+   ],
+   "lens": 30,
+   "resolution": [
+    1600,
+    1100
+   ],
+   "note": "1932/1929/1942 roof junctions"
+  },
+  "top_ortho": {
+   "eye_uvz": [
+    15,
+    28,
+    300
+   ],
+   "target_uvz": [
+    15,
+    28,
+    0
+   ],
+   "lens": [
+    "ortho",
+    125
+   ],
+   "resolution": [
+    1400,
+    1400
+   ],
+   "note": "top orthographic (compare M10)"
+  }
+ }
+}

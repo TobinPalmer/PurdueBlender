@@ -1,0 +1,103 @@
+# Mechanical Engineering: interior layout (second pass, r03)
+
+Agent: Rossen second-pass agent (conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d), 2026-12-07.
+Builder: `modular/buildings/build_mechanical_engineering_second_pass_r03.py` (assembled from
+`audit/mechanical_engineering/second_pass/tools/r03_parts/`). Source ids (I01-I21, M01-...) refer to
+`audit/mechanical_engineering/second_pass/reference_index.json`.
+
+## Frame used in this note
+
+Plan positions are given in the builder's plan frame (metres): origin O = (-33.664, 13.689) in asset-local XY,
+`u` along U = (0.7733, 0.6340) (the long axis of the 1932 bar), `v` along V = (0.6340, -0.7733) (across the bar,
+from its portal/mall face at v ~ 0.35 toward the 1929 wing, which ends at v 67.03). The Gatewood courtyard block is
+rotated 45 degrees; it uses a second frame `gf(a, b)` (a = (U+V)/sqrt2, b = (V-U)/sqrt2, origin uv(-17.36, 13.47)).
+
+## Evidence
+
+| Evidence | What it gives | Scale |
+| --- | --- | --- |
+| I01-I06 MSKTD 2015 study, existing plans p42-p47 (basement to fourth floor) | pre-renovation rooms, corridors, stairs, Gatewood room numbers, atrium voids | to scale (measured by overlay, `tools/plan_overlay.py`) |
+| I10-I13 Purdue ME evacuation plans 2025, p12-p15 | post-renovation corridors, portal stair, elevator beside it on every floor, 1929 rooms, exits | schematic, not to scale |
+| I14-I16 Scholer portfolio (atrium, tiered classroom, lab) | atrium voids, balcony rails, finishes; classroom 1130; lab benches | photos |
+| I18 Purdue ME 2025 article (atrium photo) | the Heavilon Hall clock on the atrium floor-2 balcony, pendulum and weights | photo |
+| Exterior window rows (r03 facades) | every slab level (slab bottom above window heads, floor top at least 0.35 below sills) | measured on the model |
+
+Where plans and model disagree, the **model envelope wins** (the exterior is the reviewed geometry) and the plan
+topology is fitted into it. Known fits:
+
+- The 2025 floor-2 plan (p14) draws the Gatewood/east-wing party line at about v 43.7; the to-scale 2015 plan (p45)
+  places rooms 2121/2122 at about v 41; the model's party line is at v 39.45-39.8. Rooms are fitted to v 39.6.
+- Atrium void A's east edge is about 0.9 m further east on the plans than in the model; kept at the model's edge.
+- The 2015 kitchen 1138 / IDF block reaches v ~39; the model keeps it at v 22-32 (estimate, small).
+
+## Levels (all slabs agree with the window rows)
+
+| Wing | Floors (top of slab, m) | Ceilings / soffits | Floor count evidence |
+| --- | --- | --- | --- |
+| 1932 bar | G 0.05, F1 3.45, F2 7.9, F3 12.45, attic 15.75 | 3.0, 7.25, 11.5, 15.1 | basement windows + 3 rows + attic (exterior); plans p43-p47 |
+| Gatewood (2011) | F1 0.15 (double height), F2 7.9, F3 12.5 | soffits 7.3 / 11.75; 15.45 W block and east wing; 19.4 / 17.5 courtyard block; atrium roof 11.9 | 3 window rows with a tall blank band (double-height floor 1, M02); plans p44-p46 |
+| 1929 wing | G 1.2 (raised over a crawl space), F1 5.0, F2 8.5 | 11.35 under the 11.7 roof | 3 window rows; plans p12-p14 |
+| 1942/1948 wing | 1.3, 4.5 | 7.25 | 2 window rows |
+
+Gatewood floor 2 (7.9) equals bar F2 (7.9): the direct floor-2 connection mentioned in the 2025 reopening news (T02).
+The 1929 levels differ from the bar's; where the 1929 F2 cross corridor meets the Gatewood east wing the doors are
+shown closed (the ramp/steps between the levels are not modelled).
+
+## Signature spaces
+
+1. **Hollander Atrium (Gatewood)** - evidence I03, I04, I12, I14, I18.
+   - Floor 1 at 0.15 under the 11.9 atrium roof with skylights; two openings through floor 2:
+     void A uv(-11.7..-1.2, 18.6..23.4) and void B (legs along the floor-2 corridor v 27.43 and the void-edge
+     corridor u 9.2, far edge in front of the clock landing). Glass balcony rails on every void edge.
+   - Floor 2 around the voids per p45/p14: class row 2142/2138/2134 and computer lab 2130 (u 0-26.8,
+     v 19.55-25.3), corridor v 25.3-27.43, void-edge corridor u 9.2-10.6, lounge 2137 with an interior window,
+     Railside open lounge 2108 with counters, offices 2129-2121 and 2128-2122 on both sides of the corridor
+     u 21.0-22.6 that continues to the party wall.
+   - Tiered classroom 1130 on floor 1 (I15): stepped rows facing the front wall.
+2. **Heavilon Hall clock** (I18) - a standing clock case on the floor-2 landing at the far edge of void B
+   (about uv(7.1, 35.8)), dial radius 0.9 at about 10.05 m facing across the void, 12 numerals, pendulum and weights
+   hanging into the double-height space below (5.4-7.3 m). Proportions are estimated from the photo.
+3. **Portal hall and stair (1932 bar)** - evidence I10-I13 (switch-back stair behind the historic portal and
+   "Elev." beside it on every floor); positions fitted to the portal bay u 52.2-55.9.
+   - G: vestibule screen at v 1.9 with doors at u 53.2 and 54.9 (behind the portal doors); H1 flight on the west
+     half (u 52.275-54.0) from G to F1 with a half landing; a passage on the east half to the corridor.
+   - F1-F3: switch-back flights (H1/H2) with a divider wall, landings open to the corridor, rails and lights.
+   - Elevator shaft u 46.3-49.6 (back wall v 3.6, doors on the corridor) on G-F3.
+4. **1929 Project Machine Shop (G029/G039)** - u 38.675-47.75, v 25.525-56.97: machines on a grid, overhead
+   lights; receiving/dock room behind the SW overhead door (v 57.4-60.6; plan "Ramp up" G044; the ramp is shown
+   flat).
+5. **Research Lab 1164 (Gatewood W block)** - high bay u -20.91..-4.11, v 2.85..8.525, double height to 7.3,
+   machines, bridge-crane runway beams with a bridge and hoist (estimate of equipment; the room and its height
+   follow p44 and the exterior).
+
+## Layout by wing (evidence vs estimate)
+
+- **1932 bar** - double-loaded corridor v 8.975-11.325 on every floor (I10-I13, p43-p46). Mall-side rooms
+  v 0.35-8.825, court-side rooms v 11.475-19.2, partitions on the 3.4911 m bay piers so no wall meets a window.
+  Stairs at u 12.3-15.55 (G to attic) and u 43.7-47.0 (G-F3) on the court side; restrooms beside the second stair;
+  the NE end rooms (u > 64.54) run the full depth. **Room uses** (labs on G, classrooms/offices above, a computer
+  lab on F3) follow the plans only in outline: **estimate**.
+- **Gatewood W block** - lobby with reception desk behind the west portal (vestibule 1H12, glass screen), Research
+  Lab 1164, corridor v 8.6-10.6 with a 4.0 drop ceiling, row of restrooms / open study / office (v 10.675-13.95),
+  switch-back stair; floors 2-3 open offices and labs (**estimate** from p44-p46).
+- **Gatewood courtyard block** - floor 1 learning lab/commons, stair, floor 2-3 labs and offices under the hip
+  (layout from p44-p46 in outline; furniture **estimate**).
+- **Gatewood east wing** - floor 1 machine lab, floors 2-3 benches/desks; east stair u 23.0-26.3; small lobby at
+  the NE entrance (**estimate** from p44-p46).
+- **1929 wing** - G: corridor under the ridge (u 36.2-38.6), rooms G026-G044B on the SW side, machine shop on the
+  NE side, elevator lobby G025A/G025/G027, loading hall, SE stair u 41.5-45.475 (from v 60.43) and G047.
+  F1/F2: corridor along the NE wall, cross corridor at the elevator, small-room band (1028-1044 / 2034-2048) and big
+  labs (1026-1048 / 2024-2046); F2 cross corridor v 41.8-43.6 toward Gatewood (I10-I12, fitted to the window piers).
+- **1942/1948 wing** - double-loaded office corridor u 60.8-62.8, research lab across the SE end, NE entrance hall
+  with the glass-block stair light (**estimate**; no plan detail beyond the outline on p43-p44).
+
+## Uncertainties and things not modelled
+
+- **Basement** (p42) not modelled; the bar's basement windows are backed by a dark plenum.
+- **1929 elevator penthouse**: the plans show the elevator at F3, but no penthouse is visible on the exterior
+  references, so the shaft stops under the 1929 roof. The shaft is shortened to v 19.55-21.75 to clear the first NE
+  window.
+- **Level changes** between the 1929 wing (1.2/5.0/8.5) and Gatewood/the bar are not modelled (closed doors).
+- **Furniture and equipment** everywhere are generic, linked duplicates; counts and positions are estimates.
+- **First-pass interior**: kept, hidden, in `ME_FirstPass_Interior_Superseded_r03` (parented to the root); 37 of its
+  partitions sat 1.9 m below ground in the base asset and were raised back to z >= 0.

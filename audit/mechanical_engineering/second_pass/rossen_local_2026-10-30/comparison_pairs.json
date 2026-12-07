@@ -1,0 +1,8 @@
+{
+ "gatewood_m02": {"file": "commons_2024.jpg", "label": "M02 Alh225 2024-06-20, CC BY-SA 4.0"},
+ "old_portal_m01": {"file": "purdue_2025_current.jpg", "label": "M01 Purdue ME 2025"},
+ "old_portal_m11": {"file": "pepper_completed_exterior.jpg", "label": "M11 Pepper completed renovation"},
+ "ne_corner_2015": {"file": "study_2015_pdf_page_65.png", "label": "MSKTD 2015 NE corner", "crop": [148, 406, 851, 800]},
+ "aerial_m13": {"file": "purdue_five_wings_diagram.jpg", "label": "M13 Purdue five-wing aerial (editorial overlay)"},
+ "top": {"file": "aerial_world_imagery.png", "label": "M10 Esri World Imagery (north up, not to model scale)"}
+}

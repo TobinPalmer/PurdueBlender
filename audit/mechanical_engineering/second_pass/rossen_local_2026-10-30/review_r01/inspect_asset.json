@@ -1,0 +1,9435 @@
+{
+ "collections": {
+  "Asset_mechanical_engineering": {
+   "n": 38,
+   "hide_render": false,
+   "in_scene": true
+  },
+  "ME_Previous_Solid_Reference": {
+   "n": 2,
+   "hide_render": true,
+   "in_scene": true
+  },
+  "ME_R2_Archive_Unverified_FID108_Upper_Floors": {
+   "n": 3,
+   "hide_render": true,
+   "in_scene": true
+  },
+  "ME_Unregistered_Plan_Study": {
+   "n": 36,
+   "hide_render": true,
+   "in_scene": true
+  }
+ },
+ "scene_collections": [
+  "Asset_mechanical_engineering",
+  "ME_Previous_Solid_Reference",
+  "ME_Unregistered_Plan_Study",
+  "ME_R2_Archive_Unverified_FID108_Upper_Floors"
+ ],
+ "objects": [
+  {
+   "name": "AssetRoot_mechanical_engineering",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_brick_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 1969,
+   "faces": 1673,
+   "mats": [
+    "ME_SP_Brick_1930s_RedBrown"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 992,
+   "faces": 744,
+   "mats": [
+    "ME_SP_Glass_BlueGray"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_frame",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 5432,
+   "faces": 4836,
+   "mats": [
+    "ME_SP_Window_Frame_DarkBronze"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_stone",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 1430,
+   "faces": 1082,
+   "mats": [
+    "ME_SP_Limestone_Smooth"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_stone_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 142,
+   "faces": 131,
+   "mats": [
+    "ME_SP_Limestone_Weathered_Carved"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_door_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 39,
+   "faces": 19,
+   "mats": [
+    "ME_SP_Entry_Glass_Warm"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_brick_pat",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 168,
+   "faces": 126,
+   "mats": [
+    "ME_SP_Brick_Patterned_Panel"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_copper",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 32,
+   "faces": 24,
+   "mats": [
+    "ME_SP_Copper_Downpipe_Gutter"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_tile_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 8,
+   "faces": 4,
+   "mats": [
+    "ME_SP_Roof_Tile_1932"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_metal_dark",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 12,
+   "faces": 8,
+   "mats": [
+    "ME_SP_Eave_Gutter_Dark"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_memb_dark",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 12,
+   "faces": 3,
+   "mats": [
+    "ME_SP_Roof_Membrane_Dark"
+   ]
+  },
+  {
+   "name": "ME_SP_1932_North_Wing_vent",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 280,
+   "faces": 150,
+   "mats": [
+    "ME_SP_Roof_Vent_Terracotta"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_brick_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 775,
+   "faces": 665,
+   "mats": [
+    "ME_SP_Brick_1930s_RedBrown"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 512,
+   "faces": 384,
+   "mats": [
+    "ME_SP_Glass_BlueGray"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_frame",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 3328,
+   "faces": 2880,
+   "mats": [
+    "ME_SP_Window_Frame_DarkBronze"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_stone",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 564,
+   "faces": 426,
+   "mats": [
+    "ME_SP_Limestone_Smooth"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_memb_gray",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 4,
+   "faces": 1,
+   "mats": [
+    "ME_SP_Roof_Membrane_Gray"
+   ]
+  },
+  {
+   "name": "ME_SP_1929_Central_Lab_tile_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 6,
+   "faces": 3,
+   "mats": [
+    "ME_SP_Roof_Tile_1932"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_brick_old",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 1354,
+   "faces": 1216,
+   "mats": [
+    "ME_SP_Brick_1930s_RedBrown"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 696,
+   "faces": 522,
+   "mats": [
+    "ME_SP_Glass_BlueGray"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_frame",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 3376,
+   "faces": 3066,
+   "mats": [
+    "ME_SP_Window_Frame_DarkBronze"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_stone",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 844,
+   "faces": 636,
+   "mats": [
+    "ME_SP_Limestone_Smooth"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_door_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "ME_SP_Entry_Glass_Warm"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_glassblock",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "ME_SP_Glass_Block"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_memb_gray",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 16,
+   "faces": 4,
+   "mats": [
+    "ME_SP_Roof_Membrane_Gray"
+   ]
+  },
+  {
+   "name": "ME_SP_1942_1948_East_Wing_metal_panel",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 32,
+   "faces": 24,
+   "mats": [
+    "ME_SP_Rooftop_Metal_Panel"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_brick_gw",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 2984,
+   "faces": 2953,
+   "mats": [
+    "ME_SP_Brick_Gatewood_Red"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 1304,
+   "faces": 978,
+   "mats": [
+    "ME_SP_Glass_BlueGray"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_frame",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 5992,
+   "faces": 5484,
+   "mats": [
+    "ME_SP_Window_Frame_DarkBronze"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_stone",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 2688,
+   "faces": 2162,
+   "mats": [
+    "ME_SP_Limestone_Smooth"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_door_glass",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 16,
+   "faces": 12,
+   "mats": [
+    "ME_SP_Entry_Glass_Warm"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_tile_gw",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 26,
+   "faces": 16,
+   "mats": [
+    "ME_SP_Roof_Tile_Gatewood"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_metal_dark",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 212,
+   "faces": 156,
+   "mats": [
+    "ME_SP_Eave_Gutter_Dark"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_memb_white",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 46,
+   "faces": 6,
+   "mats": [
+    "ME_SP_Roof_Membrane_White"
+   ]
+  },
+  {
+   "name": "ME_SP_Gatewood_metal_panel",
+   "type": "MESH",
+   "parent": "AssetRoot_mechanical_engineering",
+   "verts": 82,
+   "faces": 58,
+   "mats": [
+    "ME_SP_Rooftop_Metal_Panel"
+   ]
+  },
+  {
+   "name": "ME_SP_Entrance_Name_0",
+   "type": "FONT",
+   "parent": "AssetRoot_mechanical_engineering"
+  },
+  {
+   "name": "ME_SP_Entrance_Name_1",
+   "type": "FONT",
+   "parent": "AssetRoot_mechanical_engineering"
+  }
+ ],
+ "degenerate": [],
+ "zfight": [
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 86.526,
+   "at_uvz": [
+    62.85,
+    0.07,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 2.275,
+   "at_uvz": [
+    66.33,
+    4.87,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 2.066,
+   "at_uvz": [
+    66.18,
+    4.98,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 187.39,
+   "at_uvz": [
+    69.66,
+    9.78,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 4.586,
+   "at_uvz": [
+    66.08,
+    4.98,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.418,
+   "at_uvz": [
+    59.48,
+    -0.07,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.715,
+   "at_uvz": [
+    59.25,
+    -0.05,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.059,
+   "at_uvz": [
+    59.01,
+    0.2,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.275,
+   "at_uvz": [
+    56.13,
+    -0.3,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.096,
+   "at_uvz": [
+    54.66,
+    0.49,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 1.009,
+   "at_uvz": [
+    54.33,
+    0.51,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 1.009,
+   "at_uvz": [
+    53.81,
+    0.51,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.095,
+   "at_uvz": [
+    53.48,
+    0.5,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.079,
+   "at_uvz": [
+    54.07,
+    0.54,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.278,
+   "at_uvz": [
+    52.02,
+    -0.3,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.618,
+   "at_uvz": [
+    39.29,
+    -0.05,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.058,
+   "at_uvz": [
+    39.53,
+    0.2,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.402,
+   "at_uvz": [
+    39.06,
+    -0.07,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 1310.822,
+   "at_uvz": [
+    26.09,
+    0.07,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.542,
+   "at_uvz": [
+    13.26,
+    1.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.774,
+   "at_uvz": [
+    13.15,
+    1.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.695,
+   "at_uvz": [
+    13.01,
+    1.11,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 528.896,
+   "at_uvz": [
+    61.81,
+    43.44,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 333.697,
+   "at_uvz": [
+    58.59,
+    43.45,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 4.076,
+   "at_uvz": [
+    69.38,
+    43.44,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 5.907,
+   "at_uvz": [
+    65.53,
+    55.3,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 22.814,
+   "at_uvz": [
+    51.16,
+    19.48,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.238,
+   "at_uvz": [
+    52.77,
+    31.41,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.171,
+   "at_uvz": [
+    49.54,
+    31.42,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.417,
+   "at_uvz": [
+    52.77,
+    31.51,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.426,
+   "at_uvz": [
+    49.54,
+    31.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 847.128,
+   "at_uvz": [
+    51.15,
+    43.45,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 4.076,
+   "at_uvz": [
+    61.94,
+    43.44,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 4.886,
+   "at_uvz": [
+    58.09,
+    55.3,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 8.223,
+   "at_uvz": [
+    42.69,
+    55.33,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 9.979,
+   "at_uvz": [
+    0.07,
+    2.26,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 6.784,
+   "at_uvz": [
+    -1.88,
+    4.87,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 6.248,
+   "at_uvz": [
+    -2.73,
+    6.54,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 5.602,
+   "at_uvz": [
+    -2.83,
+    6.54,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 7.481,
+   "at_uvz": [
+    -2.73,
+    6.64,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 6.794,
+   "at_uvz": [
+    -2.83,
+    6.64,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.416,
+   "at_uvz": [
+    -4.3,
+    5.39,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 70.602,
+   "at_uvz": [
+    -3.69,
+    8.3,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 3.138,
+   "at_uvz": [
+    -5.02,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.074,
+   "at_uvz": [
+    -4.41,
+    5.29,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.503,
+   "at_uvz": [
+    -4.41,
+    5.39,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 2.46,
+   "at_uvz": [
+    -7.41,
+    2.57,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.5,
+   "at_uvz": [
+    -9.03,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 2.438,
+   "at_uvz": [
+    -10.66,
+    2.57,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.51,
+   "at_uvz": [
+    -12.28,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 2.438,
+   "at_uvz": [
+    -13.9,
+    2.57,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.51,
+   "at_uvz": [
+    -15.53,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 2.438,
+   "at_uvz": [
+    -17.16,
+    2.57,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 2.919,
+   "at_uvz": [
+    -19.49,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.116,
+   "at_uvz": [
+    -20.2,
+    2.77,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.876,
+   "at_uvz": [
+    -21.3,
+    2.0,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.876,
+   "at_uvz": [
+    -25.48,
+    2.01,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.054,
+   "at_uvz": [
+    -26.61,
+    2.77,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 3.114,
+   "at_uvz": [
+    -27.35,
+    2.37,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.166,
+   "at_uvz": [
+    -27.89,
+    2.47,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.368,
+   "at_uvz": [
+    -27.89,
+    2.58,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.146,
+   "at_uvz": [
+    -30.95,
+    6.21,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.22,
+   "at_uvz": [
+    -27.88,
+    2.58,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.129,
+   "at_uvz": [
+    -27.99,
+    2.58,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.307,
+   "at_uvz": [
+    -31.49,
+    6.31,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.261,
+   "at_uvz": [
+    -28.42,
+    2.68,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.101,
+   "at_uvz": [
+    -31.57,
+    6.25,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.276,
+   "at_uvz": [
+    -28.54,
+    2.68,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.182,
+   "at_uvz": [
+    -31.48,
+    6.32,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 3.295,
+   "at_uvz": [
+    -34.62,
+    9.89,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.293,
+   "at_uvz": [
+    -31.59,
+    6.31,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.122,
+   "at_uvz": [
+    -34.94,
+    15.91,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.059,
+   "at_uvz": [
+    -31.56,
+    6.25,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.162,
+   "at_uvz": [
+    -28.52,
+    2.68,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.135,
+   "at_uvz": [
+    -31.67,
+    6.25,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 5.026,
+   "at_uvz": [
+    32.21,
+    64.07,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.452,
+   "at_uvz": [
+    25.8,
+    57.74,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.524,
+   "at_uvz": [
+    25.8,
+    57.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 9.028,
+   "at_uvz": [
+    24.63,
+    54.66,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.714,
+   "at_uvz": [
+    23.65,
+    54.25,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.272,
+   "at_uvz": [
+    23.55,
+    54.25,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.392,
+   "at_uvz": [
+    23.65,
+    54.35,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.059,
+   "at_uvz": [
+    21.55,
+    53.46,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 6.73,
+   "at_uvz": [
+    20.64,
+    53.08,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.068,
+   "at_uvz": [
+    19.73,
+    53.75,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 1.233,
+   "at_uvz": [
+    22.56,
+    53.94,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.107,
+   "at_uvz": [
+    21.55,
+    53.56,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.151,
+   "at_uvz": [
+    19.73,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.081,
+   "at_uvz": [
+    19.62,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 3.682,
+   "at_uvz": [
+    18.71,
+    54.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.47,
+   "at_uvz": [
+    18.04,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.989,
+   "at_uvz": [
+    17.94,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.445,
+   "at_uvz": [
+    17.94,
+    55.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 5.754,
+   "at_uvz": [
+    14.03,
+    53.08,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.1,
+   "at_uvz": [
+    14.87,
+    53.75,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.068,
+   "at_uvz": [
+    13.19,
+    53.75,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 1.084,
+   "at_uvz": [
+    16.59,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.081,
+   "at_uvz": [
+    14.97,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 3.682,
+   "at_uvz": [
+    15.81,
+    54.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.523,
+   "at_uvz": [
+    16.59,
+    55.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.47,
+   "at_uvz": [
+    16.49,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 4.545,
+   "at_uvz": [
+    17.26,
+    55.82,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.182,
+   "at_uvz": [
+    14.87,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.151,
+   "at_uvz": [
+    13.19,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.081,
+   "at_uvz": [
+    13.08,
+    53.85,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 3.682,
+   "at_uvz": [
+    12.24,
+    54.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.47,
+   "at_uvz": [
+    11.57,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.989,
+   "at_uvz": [
+    11.47,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.445,
+   "at_uvz": [
+    11.47,
+    55.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 1.084,
+   "at_uvz": [
+    10.12,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 3.68,
+   "at_uvz": [
+    9.34,
+    54.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.523,
+   "at_uvz": [
+    10.12,
+    55.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.47,
+   "at_uvz": [
+    10.02,
+    55.12,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 4.545,
+   "at_uvz": [
+    10.79,
+    55.82,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.682,
+   "at_uvz": [
+    7.55,
+    54.42,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.205,
+   "at_uvz": [
+    6.82,
+    54.68,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.188,
+   "at_uvz": [
+    6.73,
+    54.87,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 3.834,
+   "at_uvz": [
+    4.95,
+    52.67,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.212,
+   "at_uvz": [
+    2.87,
+    51.23,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.379,
+   "at_uvz": [
+    2.13,
+    50.68,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.205,
+   "at_uvz": [
+    2.05,
+    50.75,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.061,
+   "at_uvz": [
+    3.91,
+    52.02,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.055,
+   "at_uvz": [
+    2.2,
+    50.76,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.061,
+   "at_uvz": [
+    1.39,
+    50.27,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 5.177,
+   "at_uvz": [
+    -1.98,
+    50.77,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.121,
+   "at_uvz": [
+    -3.63,
+    51.09,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.206,
+   "at_uvz": [
+    6.08,
+    54.94,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.065,
+   "at_uvz": [
+    6.0,
+    55.14,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.215,
+   "at_uvz": [
+    6.07,
+    55.21,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.084,
+   "at_uvz": [
+    5.9,
+    55.47,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.227,
+   "at_uvz": [
+    -30.45,
+    26.62,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 5.624,
+   "at_uvz": [
+    -35.4,
+    21.95,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.052,
+   "at_uvz": [
+    -30.53,
+    26.69,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.23,
+   "at_uvz": [
+    -30.52,
+    26.7,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 29.927,
+   "at_uvz": [
+    -25.65,
+    31.45,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.624,
+   "at_uvz": [
+    -23.03,
+    33.76,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.079,
+   "at_uvz": [
+    -22.96,
+    33.84,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.081,
+   "at_uvz": [
+    -30.6,
+    26.77,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.541,
+   "at_uvz": [
+    -23.11,
+    33.83,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_door_glass",
+    "ME_SP_Entry_Glass_Warm"
+   ],
+   "b": [
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 6.814,
+   "at_uvz": [
+    -17.22,
+    38.44,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_door_glass",
+    "ME_SP_Entry_Glass_Warm"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 6.109,
+   "at_uvz": [
+    -17.29,
+    38.5,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 6.486,
+   "at_uvz": [
+    -17.31,
+    38.52,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.393,
+   "at_uvz": [
+    -20.42,
+    36.22,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.091,
+   "at_uvz": [
+    -18.87,
+    37.44,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.215,
+   "at_uvz": [
+    -16.18,
+    39.82,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.34,
+   "at_uvz": [
+    -15.42,
+    41.87,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.087,
+   "at_uvz": [
+    -13.58,
+    44.28,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.243,
+   "at_uvz": [
+    -13.52,
+    44.36,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 23.076,
+   "at_uvz": [
+    -11.76,
+    46.84,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.63,
+   "at_uvz": [
+    -9.44,
+    48.83,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.08,
+   "at_uvz": [
+    -9.37,
+    48.9,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "area": 0.547,
+   "at_uvz": [
+    -9.51,
+    48.89,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.318,
+   "at_uvz": [
+    -7.12,
+    50.95,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.959,
+   "at_uvz": [
+    68.98,
+    0.82,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    66.28,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    3.72,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    62.79,
+    0.2,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    7.76,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    59.3,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    56.92,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    11.79,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    51.22,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    15.83,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    48.83,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    45.34,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    41.85,
+    0.2,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    38.36,
+    0.2,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    34.86,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    31.37,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    52.32,
+    19.36,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    27.88,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    48.83,
+    19.36,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    24.39,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    20.9,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    17.41,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    13.92,
+    0.2,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    10.43,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    6.94,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    3.45,
+    0.19,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    14.89,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    16.64,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    18.38,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    20.13,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    21.87,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    23.62,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    25.36,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    27.11,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    28.85,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    30.6,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    32.35,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    34.09,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    35.84,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    37.58,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.62,
+   "at_uvz": [
+    38.78,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    49.99,
+    19.42,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    51.74,
+    19.42,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    69.6,
+    12.8,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    69.6,
+    10.78,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 4.586,
+   "at_uvz": [
+    66.08,
+    4.97,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    69.6,
+    8.77,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    69.6,
+    6.75,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.62,
+   "at_uvz": [
+    59.76,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    60.95,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    62.7,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.091,
+   "at_uvz": [
+    64.44,
+    0.13,
+    0.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 3.38,
+   "at_uvz": [
+    57.25,
+    0.0,
+    9.38
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.103,
+   "at_uvz": [
+    56.42,
+    0.0,
+    6.03
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.135,
+   "at_uvz": [
+    56.13,
+    0.0,
+    1.56
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.523,
+   "at_uvz": [
+    55.88,
+    -0.0,
+    3.88
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.522,
+   "at_uvz": [
+    52.26,
+    0.0,
+    3.88
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "area": 0.135,
+   "at_uvz": [
+    52.02,
+    -0.0,
+    1.56
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.102,
+   "at_uvz": [
+    51.72,
+    -0.0,
+    6.03
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 3.278,
+   "at_uvz": [
+    50.89,
+    0.0,
+    9.38
+   ],
+   "normal": [
+    0.63,
+    -0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    0.76,
+    0.0,
+    11.19
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.157,
+   "at_uvz": [
+    13.26,
+    0.0,
+    4.16
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.787,
+   "at_uvz": [
+    13.26,
+    0.0,
+    5.71
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.28,
+   "at_uvz": [
+    0.73,
+    -0.0,
+    7.62
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.542,
+   "at_uvz": [
+    17.52,
+    0.0,
+    8.21
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.49,
+   "at_uvz": [
+    17.52,
+    0.0,
+    10.43
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    17.52,
+    0.0,
+    11.88
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.032,
+   "at_uvz": [
+    0.73,
+    -0.0,
+    9.34
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.805,
+   "at_uvz": [
+    0.73,
+    -0.0,
+    6.85
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.612,
+   "at_uvz": [
+    0.75,
+    -0.0,
+    4.71
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.542,
+   "at_uvz": [
+    52.21,
+    0.0,
+    8.33
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.49,
+   "at_uvz": [
+    52.21,
+    0.0,
+    12.75
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    52.21,
+    0.0,
+    15.65
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.157,
+   "at_uvz": [
+    66.08,
+    -0.0,
+    0.22
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    -0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.787,
+   "at_uvz": [
+    66.08,
+    0.0,
+    3.33
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    68.97,
+    0.0,
+    14.27
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.612,
+   "at_uvz": [
+    68.98,
+    -0.0,
+    1.33
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.28,
+   "at_uvz": [
+    69.0,
+    0.0,
+    6.57
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.805,
+   "at_uvz": [
+    69.0,
+    0.0,
+    5.8
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.032,
+   "at_uvz": [
+    69.0,
+    0.0,
+    10.57
+   ],
+   "normal": [
+    -0.63,
+    0.77,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.612,
+   "at_uvz": [
+    69.73,
+    0.82,
+    1.33
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.787,
+   "at_uvz": [
+    69.73,
+    4.97,
+    3.33
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.157,
+   "at_uvz": [
+    69.73,
+    4.97,
+    0.22
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    -0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.805,
+   "at_uvz": [
+    69.73,
+    0.8,
+    5.8
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.542,
+   "at_uvz": [
+    69.73,
+    4.98,
+    8.33
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.49,
+   "at_uvz": [
+    69.73,
+    4.98,
+    12.75
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    69.73,
+    0.83,
+    14.27
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.28,
+   "at_uvz": [
+    69.73,
+    0.8,
+    6.57
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.032,
+   "at_uvz": [
+    69.73,
+    0.8,
+    10.57
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    69.73,
+    4.98,
+    15.65
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.245,
+   "at_uvz": [
+    69.73,
+    14.58,
+    8.54
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.49,
+   "at_uvz": [
+    69.73,
+    14.58,
+    12.75
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    69.73,
+    14.58,
+    15.65
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    69.73,
+    18.72,
+    14.27
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.032,
+   "at_uvz": [
+    69.73,
+    18.75,
+    10.57
+   ],
+   "normal": [
+    0.77,
+    0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    0.0,
+    15.7,
+    14.51
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    0.0,
+    15.7,
+    15.2
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.052,
+   "at_uvz": [
+    0.0,
+    15.7,
+    14.06
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    -0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.157,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    4.16
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.385,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    11.88
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.612,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    4.71
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.577,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    11.19
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.49,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    10.43
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.28,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    7.62
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.032,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    9.34
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.542,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    8.21
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.787,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    5.71
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.805,
+   "at_uvz": [
+    -0.0,
+    1.22,
+    6.85
+   ],
+   "normal": [
+    -0.77,
+    -0.63,
+    0.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 4.586,
+   "at_uvz": [
+    66.08,
+    4.98,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    3.45,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    6.94,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    10.43,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    13.92,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    17.41,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    20.9,
+    0.2,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    24.39,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    48.83,
+    19.36,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    27.88,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    52.32,
+    19.36,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    31.37,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    34.86,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    38.36,
+    0.2,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    41.85,
+    0.2,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    45.34,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    48.83,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    15.83,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    51.22,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    11.79,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    56.92,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    59.3,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    7.76,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    62.79,
+    0.2,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    69.54,
+    3.72,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.255,
+   "at_uvz": [
+    66.28,
+    0.19,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.959,
+   "at_uvz": [
+    68.98,
+    0.82,
+    2.2
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.936,
+   "at_uvz": [
+    69.0,
+    0.8,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    66.28,
+    0.2,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    3.72,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    62.79,
+    0.2,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    7.76,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    59.3,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    56.92,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    11.79,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    51.22,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    15.83,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    45.34,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    41.85,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    38.36,
+    0.2,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    34.87,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    31.37,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    52.32,
+    19.36,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    27.88,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    19.36,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    24.39,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    20.9,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    17.41,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    13.92,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    10.43,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    6.94,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    3.45,
+    0.19,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.194,
+   "at_uvz": [
+    -22.35,
+    2.02,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "b": [
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.197,
+   "at_uvz": [
+    -24.43,
+    2.02,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    14.89,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    16.64,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    18.38,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    20.13,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    21.87,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    23.62,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    25.36,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    27.11,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    28.85,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    30.6,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    32.35,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    34.09,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    35.84,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    37.58,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.62,
+   "at_uvz": [
+    38.78,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    49.99,
+    19.42,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    51.74,
+    19.42,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    69.6,
+    12.8,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    69.6,
+    10.78,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 4.586,
+   "at_uvz": [
+    66.08,
+    4.98,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    69.6,
+    8.77,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    69.6,
+    6.75,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_door_glass",
+    "ME_SP_Entry_Glass_Warm"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.961,
+   "at_uvz": [
+    54.07,
+    0.44,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 0.62,
+   "at_uvz": [
+    59.76,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    60.95,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    62.7,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   "area": 2.406,
+   "at_uvz": [
+    64.44,
+    0.13,
+    4.45
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 7.556,
+   "at_uvz": [
+    52.21,
+    4.98,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 23.196,
+   "at_uvz": [
+    43.01,
+    9.78,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    3.45,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    6.94,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    10.43,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    13.92,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    17.41,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    20.9,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    24.39,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    19.36,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    27.88,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    52.32,
+    19.36,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    31.37,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    34.87,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    38.36,
+    0.2,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    41.85,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    45.34,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    15.83,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    51.22,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    11.79,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    56.92,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    59.3,
+    0.19,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    7.76,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    62.79,
+    0.2,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    3.72,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    66.28,
+    0.2,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.936,
+   "at_uvz": [
+    69.0,
+    0.8,
+    7.55
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.936,
+   "at_uvz": [
+    69.0,
+    0.8,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    66.28,
+    0.2,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    3.72,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    62.79,
+    0.2,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    7.76,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    59.3,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    56.92,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    11.79,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 0.214,
+   "at_uvz": [
+    51.22,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    69.54,
+    15.83,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 1.021,
+   "at_uvz": [
+    69.0,
+    18.75,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    45.34,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    66.28,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    41.85,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    62.79,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    38.36,
+    0.2,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    59.3,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    34.87,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    55.81,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    31.37,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   "area": 0.06,
+   "at_uvz": [
+    54.32,
+    19.38,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    52.32,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    27.88,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    48.83,
+    19.36,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    24.39,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    20.9,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    17.41,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "a": [
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   "b": [
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   "area": 1.502,
+   "at_uvz": [
+    13.92,
+    0.19,
+    9.1
+   ],
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "below_ground": [
+  [
+   "ME_SP_Gatewood_stone",
+   [
+    -17.3,
+    38.51,
+    -0.12
+   ],
+   1.968
+  ],
+  [
+   "ME_SP_Gatewood_stone",
+   [
+    -17.41,
+    38.61,
+    -0.06
+   ],
+   0.787
+  ],
+  [
+   "ME_SP_Gatewood_stone",
+   [
+    -15.15,
+    40.98,
+    -0.06
+   ],
+   0.036
+  ],
+  [
+   "ME_SP_Gatewood_stone",
+   [
+    -17.18,
+    38.41,
+    -0.06
+   ],
+   0.787
+  ],
+  [
+   "ME_SP_Gatewood_stone",
+   [
+    -19.45,
+    36.03,
+    -0.06
+   ],
+   0.036
+  ]
+ ],
+ "zfight_totals": [
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   4485.7
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   3050.88
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   2939.91
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Limestone_Smooth"
+   ],
+   2426.84
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   1823.09
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   1776.88
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   1405.83
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1932_North_Wing_metal_dark",
+    "ME_SP_Eave_Gutter_Dark",
+    "ME_SP_Eave_Gutter_Dark"
+   ],
+   1216.18
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   1193.48
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   1180.83
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   1067.88
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1929_Central_Lab_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Limestone_Smooth"
+   ],
+   763.24
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   753.21
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Limestone_Smooth"
+   ],
+   636.66
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   408.48
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   310.86
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1929_Central_Lab_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   297.21
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Limestone_Smooth"
+   ],
+   266.67
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_glass",
+    "ME_SP_Glass_BlueGray",
+    "ME_SP_1929_Central_Lab_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   203.95
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_1929_Central_Lab_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   200.89
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   164.91
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_glass",
+    "ME_SP_Glass_BlueGray",
+    "ME_SP_1942_1948_East_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   157.23
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_1942_1948_East_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   155.26
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray",
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   153.39
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   150.58
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_memb_gray",
+    "ME_SP_Roof_Membrane_Gray",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   104.8
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_glass",
+    "ME_SP_Glass_BlueGray",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   94.69
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Gatewood_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   91.96
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_Gatewood_metal_dark",
+    "ME_SP_Eave_Gutter_Dark",
+    "ME_SP_Eave_Gutter_Dark"
+   ],
+   89.15
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red",
+    "ME_SP_Gatewood_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   86.72
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_memb_gray",
+    "ME_SP_Roof_Membrane_Gray"
+   ],
+   44.68
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_Gatewood_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   37.42
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_Gatewood_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   32.26
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1929_Central_Lab_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   31.43
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   28.04
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   26.05
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   20.83
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   20.23
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_door_glass",
+    "ME_SP_Entry_Glass_Warm",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   17.12
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Gatewood_door_glass",
+    "ME_SP_Entry_Glass_Warm"
+   ],
+   17.01
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1929_Central_Lab_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   13.32
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   13.21
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1942_1948_East_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   12.63
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   12.25
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_1942_1948_East_Wing_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   11.23
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   11.23
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   9.26
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   8.66
+  ],
+  [
+   [
+    "same_mat",
+    "ME_SP_1932_North_Wing_stone_old",
+    "ME_SP_Limestone_Weathered_Carved",
+    "ME_SP_Limestone_Weathered_Carved"
+   ],
+   8.43
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   7.31
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1942_1948_East_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   6.66
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   6.57
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   6.49
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1942_1948_East_Wing_memb_gray",
+    "ME_SP_Roof_Membrane_Gray",
+    "ME_SP_1942_1948_East_Wing_metal_panel",
+    "ME_SP_Rooftop_Metal_Panel"
+   ],
+   6.42
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_Gatewood_door_glass",
+    "ME_SP_Entry_Glass_Warm",
+    "ME_SP_Gatewood_stone",
+    "ME_SP_Limestone_Smooth"
+   ],
+   6.11
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_stone",
+    "ME_SP_Limestone_Smooth",
+    "ME_SP_Gatewood_brick_gw",
+    "ME_SP_Brick_Gatewood_Red"
+   ],
+   5.37
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_frame",
+    "ME_SP_Window_Frame_DarkBronze",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   5.11
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1929_Central_Lab_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1929_Central_Lab_frame",
+    "ME_SP_Window_Frame_DarkBronze"
+   ],
+   4.78
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown",
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray"
+   ],
+   4.38
+  ],
+  [
+   [
+    "diff",
+    "ME_SP_1932_North_Wing_glass",
+    "ME_SP_Glass_BlueGray",
+    "ME_SP_1932_North_Wing_brick_old",
+    "ME_SP_Brick_1930s_RedBrown"
+   ],
+   4.38
+  ]
+ ],
+ "degenerate_n": 0,
+ "below_ground_n": 5
+}
