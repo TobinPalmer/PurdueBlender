@@ -392,7 +392,7 @@ def WL(a, b):
 
 
 WING_STAIR_HOLE = [WL(-0.2, 24.2), WL(3.5, 24.2), WL(3.5, 30.9), WL(-0.2, 30.9)]   # roof / W3 opening over the wing stair
-SE_STAIR_HOLE = [Vector((52.5, -17.6)), Vector((58.78, -17.6)), Vector((58.78, -14.4)), Vector((52.5, -14.4))]   # SE wing stair to W3
+SE_STAIR_HOLE = [Vector((54.0, -17.6)), Vector((60.28, -17.6)), Vector((60.28, -14.4)), Vector((54.0, -14.4))]   # SE wing stair to W3 (landing clear of the corridor)
 
 
 def ccw(poly):

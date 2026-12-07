@@ -659,3 +659,749 @@ def straight_stair(mb, p0, d, w, z0, z1, n1, tread=0.28, land=2.0, mat="terrazzo
     for side in (0.0, w):
         sloped_quad(mb, "intglass", p0 + d * Lf + nl * side, p0 + d * (Lf + land) + nl * side, zl, zl, 1.0)
     return 2 * Lf + land
+
+
+
+# ================================================================ r09 helpers: members, convex clip, room rows
+def beam(mb, mat, p, q, w=0.12, h=None):
+    """Rectangular member between 3D points p and q (truss chords and webs, hangers)."""
+    p, q = Vector(p), Vector(q)
+    d = q - p
+    if d.length < 1e-4:
+        return
+    t = d.normalized()
+    s = t.cross(Vector((0, 0, 1)) if abs(t.z) < 0.95 else Vector((1, 0, 0))).normalized()
+    u = s.cross(t).normalized()
+    c = [p + s * (a * w / 2) + u * (b * (h or w) / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    e = [x + d for x in c]
+    for k in range(4):
+        mb.quad(mat, [c[k], c[k - 3], e[k - 3], e[k]])
+    mb.quad(mat, c[::-1])
+    mb.quad(mat, e)
+
+
+def cclip(poly, cv):
+    """Clip poly to the convex polygon cv."""
+    C = [V2(p) for p in G["ccw"]([tuple(V2(p)) for p in cv])]
+    P = [V2(p) for p in poly]
+    for k in range(len(C)):
+        if not P:
+            break
+        t = (C[k] - C[k - 1]).normalized()
+        nn = Vector((-t.y, t.x))
+        P = clip(P, nn, nn.dot(C[k - 1]))
+    return P
+
+
+def frame(o, U):
+    o, U = V2(o), V2(U).normalized()
+    V = Vector((-U.y, U.x))
+    return lambda u, v: o + U * u + V * v
+
+
+XY = frame((0.0, 0.0), (1.0, 0.0))
+
+
+def rooms(mb, P, cuts, v0, v1, z, zt, kind=None, door_v=None, out=None, door_at=1.0, dw=1.0, nodoor=(), cv=None):
+    """Row of rooms between consecutive u-cuts across v0..v1 in frame P(u, v): cross walls at the inner cuts, the
+    corridor wall along v = door_v with one door per room (door_at from the room's low-u wall), furniture of `kind`
+    (a name, or a list cycled per room where None leaves the room empty). out: wall clip; cv: convex furniture clip."""
+    for u in cuts[1:-1]:
+        iwall(mb, P(u, v0), P(u, v1), z, zt, poly=out)
+    if door_v is not None:
+        ds = [(u - cuts[0] + door_at, dw) for k, u in enumerate(cuts[:-1]) if k not in nodoor]
+        iwall(mb, P(cuts[0], door_v), P(cuts[-1], door_v), z, zt, doors=ds, poly=out)
+    n = 0
+    if kind:
+        U = P(1.0, 0.0) - P(0.0, 0.0)
+        for k, (u0, u1) in enumerate(zip(cuts, cuts[1:])):
+            kd = kind if isinstance(kind, str) else kind[k % len(kind)]
+            r = [P(u0 + 0.08, v0), P(u1 - 0.08, v0), P(u1 - 0.08, v1), P(u0 + 0.08, v1)]
+            c = cv or out
+            r = cclip(r, c) if c else r
+            if r and kd:
+                n += furnish(G["T"], kd, r, z, ax=U)
+    return n
+
+
+# ---------------------------------------------------------------- first-pass objects: kept, re-placed from r8 pose
+def fp(*prefixes):
+    return [ob for ob in bpy.data.objects if FP_TAG in ob and ob.name.startswith(prefixes)]
+
+
+def r8box(obs):
+    lo, hi = [1e9] * 3, [-1e9] * 3
+    for ob in obs:
+        m = r8m(ob)
+        pts = [m @ Vector(c) for c in ob.bound_box] if ob.type == "MESH" else [m.translation]
+        for p in pts:
+            lo = [min(a, b) for a, b in zip(lo, p)]
+            hi = [max(a, b) for a, b in zip(hi, p)]
+    return Vector(lo), Vector(hi)
+
+
+def xform(target, anchor, rot=0.0, s=(1.0, 1.0, 1.0)):
+    return (Matrix.Translation(Vector(target)) @ Matrix.Rotation(rot, 4, "Z") @
+            Matrix.Diagonal(Vector((s[0], s[1], s[2], 1.0))) @ Matrix.Translation(-Vector(anchor)))
+
+
+def place(obs, target, z0=None, rot=0.0, s=(1.0, 1.0, 1.0), anchor=None, pre=None, tag=""):
+    """Move a first-pass group from its r8 pose: anchor (default: r8 box centre at its base) -> (x, y, z0)."""
+    if not obs:
+        LOG.append("place %s: no objects" % tag)
+        return None
+    lo, hi = r8box(obs)
+    a = Vector(anchor) if anchor else Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    X = xform((target[0], target[1], a.z if z0 is None else z0), a, rot, s)
+    for ob in obs:
+        ob.matrix_world = X @ (pre(ob) if pre else Matrix()) @ r8m(ob)
+    LOG.append("place %-14s %3d obj  r8 (%.1f,%.1f)-(%.1f,%.1f) -> (%.1f,%.1f,%.2f) rot %d" % (
+        tag, len(obs), lo.x, lo.y, hi.x, hi.y, target[0], target[1], a.z if z0 is None else z0, round(math.degrees(rot))))
+    return X
+
+
+def clusters(obs, gap=1.5):
+    """Split a first-pass group into clusters along r8 x (study tables, display cases)."""
+    cs = []
+    for ob in sorted(obs, key=lambda o: sum(r8box([o])[i].x for i in (0, 1))):
+        lo, hi = r8box([ob])
+        if cs and lo.x - cs[-1][1] < gap:
+            cs[-1][0].append(ob)
+            cs[-1][1] = max(cs[-1][1], hi.x)
+        else:
+            cs.append([[ob], hi.x])
+    return [c[0] for c in cs]
+
+
+def place_aud1010():
+    """ARMS 1010 (first-pass hall) into the west wing: rigid r8 -> wing-frame move (a = x - 21, b = y + 13.615), seating
+    rows re-ordered so the rake rises away from the stage (the first pass had its highest riser at the stage) and moved
+    1 m back from the dais, risers closed up, chairs and desks lifted out of the risers, partitions up to the W2 soffit."""
+    U = G["U_W"]
+    o = V2(wpt(-21.0, 13.615))
+    X = Matrix.Translation((o.x, o.y, 0.0)) @ Matrix.Rotation(math.atan2(U.y, U.x), 4, "Z")
+    n = 0
+    for ob in fp("ARMS_Aud1010_", "ARMS_Light_Aud1010_"):
+        nm, P = ob.name, Matrix()
+        for key in ("_Riser_", "_Desk_", "_Chair_"):
+            if key in nm:
+                k = int(nm.split(key)[1].split("_")[0])
+                P = Matrix.Translation((0.0, 7.0 - 4.0 * k, 0.0 if key == "_Riser_" else 0.16))
+                if key == "_Riser_":
+                    lo, hi = r8box([ob])
+                    cy = (lo.y + hi.y) / 2
+                    P = P @ Matrix.Translation((0.0, cy, 0.0)) @ Matrix.Diagonal(Vector((1.0, 2.0 / 1.9, 1.0, 1.0))) \
+                        @ Matrix.Translation((0.0, -cy, 0.0))
+        if "_Partition_" in nm:
+            P = Matrix.Diagonal(Vector((1.0, 1.0, 1.6, 1.0)))
+        elif "CeilingLight" in nm or nm.startswith("ARMS_Light_"):
+            P = Matrix.Translation((0.0, 0.0, 2.56))
+        ob.matrix_world = X @ P @ r8m(ob)
+        n += 1
+    LOG.append("ARMS 1010: %d first-pass objects moved into the west wing; rake re-ordered" % n)
+
+
+def arms1010_room(mb):
+    """Walls, rear cross-aisle platform, side-aisle steps and ceiling round the first-pass ARMS 1010 objects."""
+    mt = "fpterr"
+    wbx(mb, mt, 6.3, 3.725, 26.0, 4.925, 0.0, 1.88)                       # rear cross aisle on top of the rake
+    for s in range(5):                                                     # side aisles: two steps per seating row
+        h = 1.88 - 0.42 * s
+        for a0, a1 in ((6.3, 8.0), (24.0, 26.0)):
+            for j in range(2):
+                zt = h - 0.21 * j
+                if zt > 0.17:
+                    b0 = 4.925 + 2.0 * s + 1.0 * j
+                    wbx(mb, mt, a0, b0, a1, b0 + 1.0, 0.0, zt)
+    for a0, a1 in ((6.3, 8.0), (24.0, 26.0)):                              # aisle hand rails along the rake
+        A, B = wpt(a0 + 0.05 if a0 < 10 else a1 - 0.05, 4.925), wpt(a0 + 0.05 if a0 < 10 else a1 - 0.05, 14.9)
+        sloped_quad(mb, "stainless", V2(A), V2(B), 2.78, 0.95, 0.05)
+    iwall(mb, wpt(5.925, 3.3), wpt(5.925, 19.5), L1, W2 - 0.25, doors=((14.2, 1.8),))
+    iwall(mb, wpt(26.075, 3.3), wpt(26.075, 19.5), L1, W2 - 0.25, doors=((14.2, 1.8),))
+    iwall(mb, wpt(-3.0, 19.5), wpt(31.5, 19.5), L1, W2 - 0.25, doors=((5.0, 1.8), (31.0, 1.8)), poly=wing_out())
+    iwall(mb, wpt(5.925, 3.35), wpt(26.075, 3.35), L1, W2 - 0.25)
+    ceiling(mb, wrect(5.925, 3.425, 26.075, 19.425), [], 7.4, ax=G["U_W"], lamps=False, label="arms1010")
+
+
+def wing_out():
+    """West wing inner wall line (0.25 m in from the brick; exact on the bar line B0-B6-B5, which has no wall at L1)."""
+    return [V2(wpt(0.23, 0.25)), V2(wpt(30.19, 0.25)), V2(wpt(32.23, 11.25)), V2(wpt(31.08, 23.66)),
+            V2(wpt(31.77, 41.45)), V2(wpt(-2.83, 41.45))]
+
+
+def wing_cv():
+    """Convex version of wing_out() for furniture clipping (drops the slight B6 kink)."""
+    w = wing_out()
+    return w[:3] + w[4:]
+
+
+
+# ================================================================ r09 bar storeys (x -48 .. 64; atrium and lobbies built separately)
+ESX = (46.6, 49.2)            # N-S corridor from COR_E to the SE wing (lines up with the wing's SW corridor)
+
+
+def wall_top(z):
+    return {L1: L2 - TH, L2: L3 - TH, L3: ROOF_IN}[z]
+
+
+def hole_rails(mb, h, z, open_side):
+    """Guards round a stair opening at the top storey; open_side = (p, q) part of an edge left open (arrival)."""
+    H = [V2(p) for p in h] + [V2(h[0])]
+    for a, b in zip(H, H[1:]):
+        segs = [(a, b)]
+        if open_side:
+            p, q = V2(open_side[0]), V2(open_side[1])
+            if _dseg(p, a, b) < 1e-3 and _dseg(q, a, b) < 1e-3:
+                t = (b - a).normalized()
+                s0, s1 = sorted(((p - a).dot(t), (q - a).dot(t)))
+                segs = [(a, a + t * s0), (a + t * s1, b)]
+        for p0, p1 in segs:
+            if (p1 - p0).length > 0.05:
+                rail(mb, [p0, p1], z)
+
+
+def bar_level(mb, z):
+    zt, out, n = wall_top(z), piece(G["BAR"]), 0
+    T = G["T"]
+    # north offices along Stadium Ave west of the core (doors on COR_W); labs between COR_W and the glazed atrium wall
+    cuts = [-48.0] + sorted(53.0 - 3.6667 * k for k in range(14, 28) if 53.0 - 3.6667 * k > -45.0)
+    n += rooms(mb, XY, cuts, COR_W[1], 16.75, z, zt, kind="office", door_v=COR_W[1], out=out)
+    iwall(mb, (-48.0, COR_W[1]), (-48.0, 16.75), z, zt)
+    iwall(mb, (-48.0, COR_W[0]), (-2.5, COR_W[0]), z, zt, doors=((1.5, 1.0), (9.5, 1.0), (17.5, 1.0), (27.5, 1.8), (39.0, 1.0)))
+    for x in (-48.0, -40.0, -32.0, -22.0):
+        iwall(mb, (x, ATR_N), (x, COR_W[0]), z, zt)
+    for x0, x1, y0 in ((-48.0, -40.0, ATR_N), (-40.0, -32.0, ATR_N), (-32.0, -22.0, ATR_N), (-22.0, -12.0, -2.6)):
+        n += furnish(T, "lab", rect(x0 + 0.1, y0 + 0.1, x1 - 0.1, COR_W[0] - 0.1), z)
+    # core: restrooms, egress stair, elevators (painted CMU)
+    for x in (-12.0, -6.2):
+        iwall(mb, (x, -2.6), (x, COR_W[0]), z, zt, t=0.2, mat="cmu")
+    iwall(mb, (-12.0, 4.0), (-6.2, 4.0), z, zt, mat="tile")
+    iwall(mb, (-6.2, 5.5), (-2.5, 5.5), z, zt, t=0.2, mat="cmu")
+    iwall(mb, (-2.5, -2.6), (-2.5, 5.5), z, zt, doors=((0.8, 1.0),), t=0.2, mat="cmu")
+    iwall(mb, (-2.5, 5.5), (-2.5, COR_W[0]), z, zt, doors=((0.9, 1.1), (2.6, 1.1)), t=0.2, mat="cmu", leaf="stainless")
+    for (y0, y1) in ((-2.6, 4.0), (4.0, COR_W[0])):
+        for i in range(int((y1 - y0 - 1.2) / 0.9)):
+            inst(T["stall"], "wc", (-7.05, y0 + 0.55 + 0.9 * i), -math.pi / 2, z)
+        inst(T["sink"], "wc", (-11.6, (y0 + y1) / 2), math.pi / 2, z)
+    if z < L3:
+        stair(mb, CST, (0.0, 1.0), (1.0, 0.0), z, L2 if z == L1 else L3)
+        stair(mb, EST, (1.0, 0.0), (0.0, 1.0), z, L2 if z == L1 else L3)
+    else:
+        h1, h2 = stair_holes()
+        hole_rails(mb, h1, z, (h1[0], h1[0] + Vector((1.75, 0.0))))
+        hole_rails(mb, h2, z, (h2[0], h2[0] + Vector((0.0, 1.8))))
+    # connector x -2.5 .. 1.66 between COR_W, COR_E and the south corridor
+    iwall(mb, (1.66, COR_E[1]), (1.66, 16.75), z, zt, poly=out)
+    iwall(mb, (1.66, -2.6), (1.66, COR_E[0]), z, zt, doors=((1.9, 1.0),) if z < L3 else ())
+    iwall(mb, (-22.0, -2.6), (-2.5, -2.6), z, zt, doors=((8.0, 1.0), (13.0, 1.0)))
+    # south labs / classrooms on the courtyard side (doors on the south corridor)
+    scuts = [-22.0, -15.0, -8.18, -1.36, 5.45] + ([HB_X[0]] if z < L3 else [12.27, 19.09, 25.91, 32.73, 40.5])
+    n += rooms(mb, XY, scuts, -12.25, -4.6, z, zt, kind=("lab", "class"), door_v=-4.6, out=out)
+    if z < L3:
+        iwall(mb, (1.66, -2.6), (HB_X[0], -2.6), z, zt)
+        iwall(mb, (1.66, COR_E[0]), (HB_X[0], COR_E[0]), z, zt)
+        n += furnish(T, "office", rect(1.8, -2.5, 7.9, 1.2), z)
+        n += rooms(mb, XY, [HB_X[1], 35.25, 40.5], -12.25, COR_E[0], z, zt, kind=("lab", "class"), door_v=COR_E[0], out=out)
+        n += rooms(mb, XY, [40.5, ESX[0]], -12.5, COR_E[0], z, zt, kind="office", door_v=COR_E[0], out=out)
+        n += rooms(mb, XY, [ESX[1], 54.0, 59.0, ELOB_X], -12.5, COR_E[0], z, zt, kind=("office", "class", "office"),
+                   door_v=COR_E[0], out=out)
+        for x in (40.5, ESX[0], ESX[1], ELOB_X):
+            iwall(mb, (x, -12.5), (x, COR_E[0]), z, zt)
+        iwall(mb, (40.5, -12.5), (ESX[0], -12.5), z, zt)
+        iwall(mb, (ESX[1], -12.5), (ELOB_X, -12.5), z, zt)
+        iwall(mb, (ELOB_X, -12.5), (72.0, -12.5), z, zt, doors=((4.85, 3.5, 3.0),), leaf=None)   # SE corridor
+        iwall(mb, (72.0, -12.5), (G["BAR"][1][0] + 0.3, -12.5), z, zt, doors=((3.0, 1.0),))      # SE corner room
+    else:
+        iwall(mb, (1.66, -2.6), (40.5, -2.6), z, zt)
+        iwall(mb, (40.5, -12.25), (40.5, COR_E[0]), z, zt)
+        iwall(mb, (ELOB_X, -12.25), (ELOB_X, COR_E[0]), z, zt)
+        n += rooms(mb, XY, [1.66, 8.0, 14.5, 21.0, 27.5, 34.0, 40.5], -2.6, COR_E[0], z, zt, kind="office",
+                   door_v=COR_E[0], out=out)
+        n += rooms(mb, XY, [40.5, 47.0, 53.5, 59.0, ELOB_X], -12.25, COR_E[0], z, zt, kind=("lab", "office", "class", "office"),
+                   door_v=COR_E[0], out=out)
+    # north rooms east of the connector (doors on COR_E); index 7 = east stair enclosure
+    ks = ["lab", "class", "lab", "office", "lab", "class", "office", None, "class"]
+    n += rooms(mb, XY, [1.66, 9.0, 16.33, 23.67, 31.0, 38.33, 45.67, 50.2, 58.5, ELOB_X], COR_E[1], 16.75, z, zt, kind=ks,
+               door_v=COR_E[1], out=out)
+    iwall(mb, (ELOB_X, COR_E[1]), (ELOB_X, 16.75), z, zt, poly=out)
+    # east entrance lobby: lounge seating
+    for x in (68.0, 73.0):
+        inst(T["sofa"], "lounge", (x, -9.0), 0.0, z)
+        inst(T["sofa"], "lounge", (x, -5.4), math.pi, z)
+        inst(T["table"], "lounge", (x, -7.2), 0.0, z)
+    LOG.append("bar level %.2f: %d furniture sets" % (z, n))
+
+
+def _hb_split(p):
+    if min(v.x for v in p) < HB_X[0] - 1.0 and max(v.x for v in p) > HB_X[1] + 1.0:
+        return [q for q in (xyclip(p, x1=HB_X[0]), xyclip(p, x0=HB_X[0], x1=HB_X[1], y0=COR_E[0]), xyclip(p, x0=HB_X[1])) if q]
+    return [p]
+
+
+def bar_ceilings(mb, z):
+    """Lay-in ceilings (x -48 .. 64) under the slab above, with bulkheads round the stair openings; lamps-only soffits
+    in the lobbies and under the atrium balcony; the high bay (L1 + L2) stays open to its own soffit."""
+    bp = balcony_poly()
+    if z == L3:
+        pcs, top, soff = bar_pieces(L3), None, ROOF_IN - 0.005
+    else:
+        nz = L2 if z == L1 else L3
+        pcs, top, soff = bar_pieces(nz), nz - TH, nz - TH - 0.005
+        if z == L2:
+            pcs = [q for p in pcs for q in _hb_split(p)]
+    for p in pcs:
+        if len(p) == len(bp) and (cen(p) - cen(bp)).length < 1e-6:
+            ceiling(mb, p, [], soff, mat=None)
+            continue
+        c = xyclip(p, x0=-48.0, x1=ELOB_X)
+        if c:
+            hs = [h for h in stair_holes() if inpoly(cen(h), c)] if z < L3 else []
+            ceiling(mb, c, hs, CEIL[z], top=top, label="bar_%d" % int(z))
+        for q in (xyclip(p, x1=-48.0), xyclip(p, x0=ELOB_X)):
+            if q:
+                ceiling(mb, q, [], soff, mat=None)
+
+
+
+# ================================================================ r09 south atrium and NW entrance lobby
+def zred(y):
+    """Red sloped atrium ceiling: 16.1 at the glazed lab wall, falling toward the sunshade curtain wall."""
+    return 16.1 + (y - ATR_N) * 0.143
+
+
+def atrium(mb):
+    T = G["T"]
+    B = G["BAR"]
+    # glazed lab wall (three storeys of lab glass between white floor bands) and the full-height east wall
+    for za, zb in ((L1, CEIL[L1]), (L2 + 0.3, CEIL[L2]), (L3 + 0.3, CEIL[L3])):
+        glasswall(mb, (-48.0, ATR_N), (ATR_X[1], ATR_N), za, zb, pitch=2.0)
+    for za, zb in ((CEIL[L1], L2 + 0.3), (CEIL[L2], L3 + 0.3), (CEIL[L3], ROOF_IN)):
+        bx(mb, "whitepanel", -48.0, ATR_N - 0.08, ATR_X[1], ATR_N + 0.08, za, zb)
+    iwall(mb, (ATR_X[1], -12.25), (ATR_X[1], ATR_N), L1, ROOF_IN, doors=((8.65, 1.8),))
+    # red sloped ceiling, dark shadow box above it behind the curtain glass, white N-S trusses under it
+    poly = G["ccw"]([tuple(p) for p in xyclip(B, x1=ATR_X[1], y1=ATR_N)])
+    poly = [V2(p) for p in offs(poly, [0.15] * len(poly))]
+    mb.quad("red", [Vector((p.x, p.y, zred(p.y))) for p in poly][::-1])
+    ys = -12.3
+    cx = G["CURTAIN_X"]
+    mb.quad("spandrel", [Vector((cx[0], ys, zred(ys) - 0.08)), Vector((cx[1], ys, zred(ys) - 0.08)),
+                         Vector((cx[1], ys, ROOF_IN)), Vector((cx[0], ys, ROOF_IN))])
+    for x in (-44.0, -40.0, -36.0, -32.0, -28.0, -24.0):
+        y0, y1, dz = -12.0, ATR_N - 0.2, 0.9
+        top = lambda y: zred(y) - 0.12
+        beam(mb, "whitesteel", (x, y0, top(y0)), (x, y1, top(y1)), w=0.12)
+        beam(mb, "whitesteel", (x, y0, top(y0) - dz), (x, y1, top(y1) - dz), w=0.12)
+        k, y = 0, y0
+        while y < y1 - 0.01:
+            yn = min(y1, y + 1.5)
+            beam(mb, "whitesteel", (x, y, top(y) - dz), (x, y, top(y)), w=0.08)
+            a, b = (y, yn) if k % 2 == 0 else (yn, y)
+            beam(mb, "whitesteel", (x, a, top(a) - dz), (x, b, top(b)), w=0.07)
+            y, k = yn, k + 1
+        beam(mb, "whitesteel", (x, y1, top(y1) - dz), (x, y1, top(y1)), w=0.08)
+    # curved L2 balcony and L3 edge guards
+    rail(mb, G["bezier"](BALC[2], BALC[1], BALC[0], 14), L2)
+    rail(mb, [(bar_line_x(ATR_N) + 0.3, ATR_N), (-48.0, ATR_N)], L3)
+    # grey vestibule inside the rear doors (Commons 2025 photo), glass door pairs on its north side
+    iwall(mb, (-31.4, -12.25), (-31.4, -8.3), L1, 3.6, t=0.2, mat="seawolf")
+    iwall(mb, (-31.4, -8.3), (ATR_X[1], -8.3), L1, 3.6, t=0.2, mat="seawolf", doors=((2.8, 2.0, 2.6), (6.6, 2.0, 2.6)),
+          leaf="intglass")
+    bx(mb, "seawolf", -31.5, -12.25, ATR_X[1] - 0.08, -8.2, 3.6, 3.75)
+    # benches along the lab wall and by the curtain wall
+    for (x, y) in ((-46.0, -1.4), (-30.0, -1.4), (-26.0, -1.4), (-44.0, -11.3), (-40.5, -11.3)):
+        bx(mb, "oak", x, y, x + 2.4, y + 0.5, L1 + 0.40, L1 + 0.46)
+        for dx in (0.15, 2.15):
+            bx(mb, "stainless", x + dx, y + 0.05, x + dx + 0.1, y + 0.45, L1, L1 + 0.40)
+
+
+def place_atrium_fp():
+    """First-pass atrium program re-fitted: compass inlay, suspended Apollo capsule (cables up to the red ceiling),
+    its spot lights, one lounge group."""
+    C = Vector((-35.5, -5.8))
+    place(fp("ARMS_Terrazzo_Inlay_Ring_", "ARMS_Compass_Radial_"), C, z0=L1 + 0.002, s=(0.4, 0.4, 1.0), tag="inlay")
+    cap = fp("ARMS_Apollo_")
+    if cap:
+        lo, hi = r8box(cap)
+        a = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+        place(cap, C, z0=7.6, anchor=a, tag="capsule")
+        place(fp("ARMS_Suspension_Cable_"), C, z0=7.6 + (13.69 - a.z), s=(1.0, 1.0, 1.73), anchor=(a.x, a.y, 13.69),
+              tag="cables")
+        for ob in fp("ARMS_Light_Spacecraft_Spot_"):
+            p0 = r8m(ob).translation
+            p = Vector((C.x + 0.5 * (p0.x - a.x), C.y + 0.5 * (p0.y - a.y), 14.2))
+            q = (Vector((C.x, C.y, 9.0)) - p).to_track_quat("-Z", "Y")
+            ob.matrix_world = Matrix.Translation(p) @ q.to_matrix().to_4x4()
+    place(fp("ARMS_Lounge_Sofa_1", "ARMS_Coffee_Table_1"), (-38.0, -10.5), z0=L1, tag="lounge1")
+
+
+def nw_lobby(mb):
+    """NW entrance lobby: three-storey void behind the glazed west end, feature stair up to the gallery along the north
+    glass, void guards (2016_01/04 photos, purdue2007)."""
+    B = G["BAR"]
+    straight_stair(mb, (LOB_X - 0.2, LOB_Y[0] - 0.4), (0.0, 1.0), 2.0, L1, L2, 17)
+    for z in (L2, L3):
+        fill = piece(xyclip(B, x1=GAL_X[0], y0=LOB_Y[1]), [XL(GAL_X[0]), YL(LOB_Y[1])] + sw_cuts())
+        slab(mb, fill, [], z, top="polished", th=TH, edge="column", label="lobby_fill")
+        rail(mb, [(bar_line_x(LOB_Y[0]) + 0.3, LOB_Y[0]), (LOB_X, LOB_Y[0]), (LOB_X, LOB_Y[1])], z)
+        if z == L3:
+            rail(mb, [(GAL_X[1], LOB_Y[1]), (LOB_X, LOB_Y[1])], z)
+
+
+def place_lobby_fp():
+    """First-pass lobby program: balconies -> gallery along the north glass, Hall of Heroes (honor wall, floor, cases),
+    study tables (lobby + balcony), lounge group; the r8 stair pieces go to the high bay (high_bay)."""
+    def pre(ob):
+        if "GlassRail" in ob.name or "Handrail" in ob.name:   # leave the feature stair's arrival open
+            return Matrix.Translation((20.5, 0, 0)) @ Matrix.Diagonal(Vector((0.84, 1.0, 1.0, 1.0))) @ Matrix.Translation((-20.5, 0, 0))
+        return Matrix()
+    g = ((GAL_X[0] + GAL_X[1]) / 2, (LOB_Y[1] + 16.75) / 2)
+    place(fp("ARMS_Balcony_Level2_"), g, z0=L2 - 0.4, rot=math.pi, s=(0.1923, 0.7, 1.0), pre=pre, tag="gallery_L2")
+    place(fp("ARMS_Balcony_Level3_"), g, z0=L3 - 0.4, rot=math.pi, s=(0.1923, 0.7, 1.0), tag="gallery_L3")
+    place(fp("ARMS_Astronaut_Honor_"), (-48.175, 4.25), z0=0.06, rot=math.pi / 2, s=(0.5625, 1.0, 1.0), tag="honor_wall")
+    place(fp("ARMS_HallOfHeroes_Floor"), (-52.0, 4.45), z0=0.0, rot=math.pi / 2, s=(0.528, 0.571, 0.4), tag="hoh_floor")
+    for k, y in enumerate((1.4, 3.6, 5.8, 8.0)):
+        grp = fp(*["ARMS_Display_%s_%d" % (s, k) for s in ("Pedestal", "GlassCase", "Artifact", "GoldPlaque")] +
+                 ["ARMS_Light_Case_%d" % k])
+        place(grp, (-52.6, y), z0=0.064, rot=math.pi / 2, tag="display_%d" % k)
+    cl = clusters(fp("ARMS_Study_Table_", "ARMS_Table_Leg_", "ARMS_Chair_N_", "ARMS_Chair_S_", "ARMS_Table_Lamp_"))
+    LOG.append("study table clusters: %d" % len(cl))
+    spots = (((-65.0, 15.0), 0.0, L1), ((-54.0, 15.0), 0.0, L1), ((-48.5, -5.0), math.pi / 2, L2), ((-45.0, -8.0), math.pi / 2, L2))
+    for c, (p, r, z) in zip(cl, spots):
+        place(c, p, z0=z, rot=r, tag="study")
+    place(fp("ARMS_Lounge_Sofa_0", "ARMS_Coffee_Table_0"), (-61.8, 8.5), z0=L1, tag="lounge0")
+
+
+
+# ================================================================ r09 west wing (ARMS 1010 block, W2, glass top floor W3)
+def wing_cell(a0, b0, a1, b1):
+    return cclip(wrect(a0, b0, a1, b1), wing_out())
+
+
+def west_wing(mb):
+    T, U, V = G["T"], G["U_W"], G["V_W"]
+    phi = math.atan2(U.y, U.x)
+    wo = wing_out()
+    PW = frame(G["W_SB"], U)
+    zt1, zt2 = W2 - TH, 11.85
+    n = 0
+    # ---- L1: ARMS 1010 with the lounge strip, SE passage and east foyer round it (double height to the W2 slab)
+    place_aud1010()
+    arms1010_room(mb)
+    for b in (6.0, 10.0, 14.0, 17.5):
+        inst(T["sofa"], "lounge", wpt(0.9, b), phi + math.pi / 2, L1)
+        inst(T["table"], "lounge", wpt(2.4, b), phi + math.pi / 2, L1)
+    for a in (9.0, 12.2, 15.4, 18.6, 21.8):
+        inst(T["locker"], "locker", wpt(a, 3.0), phi, L1)
+    n += furnish(T, "class", wing_cell(26.3, 4.0, 31.0, 11.0), L1, ax=U)
+    # stair hall (feature stair 1 up to W2), WH2 classroom, restrooms, study room by the NW window
+    stair(mb, wpt(-1.2, WST_B[0]), V, U, L1, W2, w=2.0, gap=0.2, core=None)
+    iwall(mb, wpt(WST_A, WST_B[0]), wpt(WST_A, 41.45), L1, zt1, doors=((1.5, 1.0),))
+    iwall(mb, wpt(WLOB_A, WST_B[0]), wpt(WLOB_A, 41.45), L1, zt1, doors=((14.0, 1.8),))
+    iwall(mb, wpt(WST_A, WST_B[0]), wpt(31.6, WST_B[0]), L1, zt1, doors=((1.7, 1.8), (16.7, 1.8), (19.7, 1.0), (26.2, 1.0)), poly=wo)
+    ceiling(mb, wrect(WST_A + 0.08, WST_B[0] + 0.08, WLOB_A - 0.08, 41.4), [], 7.4, ax=U, label="wh2")
+    wbx(mb, "board", 8.0, 41.25, 17.0, 41.4, L1 + 0.95, L1 + 2.35)
+    n += furnish(T, "class", wrect(WST_A + 0.2, 23.0, WLOB_A - 0.2, 39.6), L1, ax=U)
+    iwall(mb, wpt(26.6, WST_B[0]), wpt(26.6, WLOB_B), L1, zt1, mat="tile")
+    iwall(mb, wpt(31.03, WST_B[0]), wpt(31.42, WLOB_B), L1, zt1, t=0.2, mat="cmu")
+    iwall(mb, wpt(WLOB_A, WLOB_B), wpt(31.42, WLOB_B), L1, zt1, t=0.2, mat="cmu")
+    ceiling(mb, wing_cell(WLOB_A + 0.08, WST_B[0] + 0.08, 31.3, WLOB_B - 0.08), [], 3.0, ax=U, label="wing_wc")
+    for a0 in (22.4, 27.1):
+        for i in range(5):
+            inst(T["stall"], "wc", wpt(a0 + 0.9 * i, WLOB_B - 0.85), phi, L1)
+    for a in (22.18, 26.98):
+        inst(T["sink"], "wc", wpt(a, 26.3), phi + math.pi / 2, L1)
+    iwall(mb, wpt(-2.6, WLOB_B), wpt(WST_A, WLOB_B), L1, zt1, doors=((4.1, 1.0),))
+    n += furnish(T, "class", wing_cell(-2.0, 33.2, 3.1, 41.2), L1, ax=U)
+    for r in (wrect(-1.5, 0.25, 32.5, 3.35), wrect(-1.5, 3.35, 5.925, WCOR_B[0]), wrect(26.075, 3.35, 33.0, WCOR_B[0]),
+              wrect(-2.5, WCOR_B[0], 32.5, WCOR_B[1]), wrect(-3.0, WLOB_B, WST_A, 41.45)):
+        ceiling(mb, cclip(r, wo), [], zt1 - 0.005, ax=U, mat=None)
+    # ---- W2 (8.25): corridor A, two room bands with a cross corridor, rooms by the stair hall and along the NW face
+    iwall(mb, wpt(2.2, 11.0), wpt(2.2, WCOR_B[0]), W2, zt2)
+    iwall(mb, wpt(2.2, 11.0), wpt(33.0, 11.0), W2, zt2, poly=wo)
+    n += rooms(mb, PW, [2.2, 8.6, 15.0, 21.4, 27.8, 33.0], 11.0, WCOR_B[0], W2, zt2, kind=("office", "class"),
+               door_v=WCOR_B[0], out=wo)
+    n += rooms(mb, PW, [-0.5, 6.4, 12.8, 19.2, 25.6, 33.0], 0.25, 8.6, W2, zt2, kind=("class", "office"), door_v=8.6, out=wo)
+    iwall(mb, wpt(WST_A, WST_B[0]), wpt(WST_A, WLOB_B), W2, zt2)
+    iwall(mb, wpt(WST_A, WLOB_B), wpt(WLOB_A, WLOB_B), W2, zt2)
+    glasswall(mb, wpt(WLOB_A, WLOB_B), wpt(31.42, WLOB_B), W2, 11.45, sill=0.9)
+    n += rooms(mb, PW, [WST_A, 9.5, 15.6, WLOB_A, 31.6], WST_B[0], WLOB_B, W2, zt2, kind=("class", "office", "office", "class"),
+               door_v=WST_B[0], out=wo)
+    n += rooms(mb, PW, [-3.0, 4.0, 10.0, 16.0, WLOB_A], 34.7, 41.45, W2, zt2, kind="office", door_v=34.7, out=wo)
+    glasswall(mb, wpt(WLOB_A, 34.7), wpt(WLOB_A, 41.45), W2, 11.45, sill=0.9)
+    rail(mb, [wpt(WLOB_A, WLOB_B), wpt(WLOB_A, 34.7)], W2)
+    jp = [V2(wpt(31.42, WLOB_B)), V2(G["BAR"][6]), V2(G["BAR"][0])]
+    for A, B in zip(jp, jp[1:]):
+        iwall(mb, A, B, L2 - TH, zt2, t=0.2)
+    # stair 2 up to the glass top floor through the roof opening; W2 landing and guards round the stair hall
+    stair(mb, wpt(-0.2, 30.9), -V, U, W2, L3, w=1.65, gap=0.2, core=None)
+    wbx(mb, "carpet", -2.3, 30.9, WST_A, WLOB_B, W2 - TH, W2)
+    rail(mb, [wpt(-1.45, WST_B[0]), wpt(1.0, WST_B[0])], W2)
+    rail(mb, [wpt(-2.0, 30.9), wpt(-0.2, 30.9)], W2)
+    rail(mb, [wpt(1.45, 30.9), wpt(WST_A, 30.9)], W2)
+    for p in wing_w2_pieces():
+        ceiling(mb, p, [], 11.45, ax=U, label="wing_W2")
+    ceiling(mb, wing_cell(-3.0, WST_B[0], WST_A, WLOB_B), [[V2(q) for q in G["WING_STAIR_HOLE"]]], 11.85, ax=U,
+            mat="plaster", label="wing_hall")
+    ceiling(mb, wing_cell(WLOB_A, WLOB_B, 33.0, 41.45), [], 11.85, ax=U, mat="plaster", label="wing_lobby")
+    # ---- W3: glass top floor - open office under a lay-in ceiling, guards round the stair opening
+    if G["TOP_FLOORS"]:
+        o, hs = G["TOP_FLOORS"][0]
+        H = [[V2(q) for q in h] for h in hs]
+        ceiling(mb, o, [], 14.55, ax=U, label="wing_W3")
+        n += furnish(T, "office", o, L3, ax=U, holes=H, margin=0.8)
+        h = G["WING_STAIR_HOLE"]
+        hole_rails(mb, h, L3, (wpt(1.65, 30.9), wpt(3.5, 30.9)))
+    LOG.append("west wing: %d furniture sets" % n)
+
+
+
+# ================================================================ r09 high-bay studio (behind the loading dock)
+def pipe_rail(mb, pts, z, h=1.07, step=1.6):
+    """Industrial guard: steel posts with a top and a mid rail along a polyline at floor height z."""
+    P = [V2(p) for p in pts]
+    for a, b in zip(P, P[1:]):
+        L = (b - a).length
+        if L < 0.05:
+            continue
+        k = max(1, int(math.ceil(L / step)))
+        for i in range(k + 1):
+            p = a + (b - a) * (i / k)
+            beam(mb, "steel", (p.x, p.y, z), (p.x, p.y, z + h), w=0.05)
+        for zz in (z + 0.53, z + h):
+            beam(mb, "steel", (a.x, a.y, zz), (b.x, b.y, zz), w=0.05)
+
+
+def high_bay(mb):
+    """High-bay studio x 8 .. 30 (L1 + L2 double height to the L3 slab): painted CMU walls, observation glass from the
+    L2 corridor, dock platform at truck-bed height inside the overhead door (exterior: door sill 1.0 m), studio benches,
+    steel joists; the first-pass high-bay luminaires re-hung under the slab and the r8 stair pieces re-used as the stair
+    to an inspection platform (the first pass modelled that flight flat at mid-height; it is sloped up here)."""
+    T = G["T"]
+    x0, x1, y0, y1 = HB_X[0], HB_X[1], -12.25, COR_E[0]
+    zt = L3 - TH
+    iwall(mb, (x0, y0), (x0, y1), L1, zt, doors=((-3.6 - y0, 1.8),), t=0.2, mat="cmu")
+    iwall(mb, (x1, y0), (x1, y1), L1, zt, t=0.2, mat="cmu")
+    iwall(mb, (x0, y1), (x1, y1), L1, L2 + 1.0, doors=((4.0, 1.8),), t=0.2, mat="cmu")
+    glasswall(mb, (x0 + 0.1, y1), (x1 - 0.1, y1), L2 + 1.0, L2 + 3.25, pitch=2.0)
+    iwall(mb, (x0, y1), (x1, y1), L2 + 3.25, zt, t=0.2, mat="cmu")
+    rug(mb, rect(x0 + 0.1, -12.1, x1 - 0.1, y1 - 0.1), L1, mat="polished")
+    for x in (12.75, 17.25, 21.75, 26.25):                       # steel joists under the L3 slab
+        bx(mb, "steel", x - 0.1, -12.1, x + 0.1, y1 - 0.1, zt - 0.5, zt)
+    # dock platform inside the overhead door and the man door, steps at its west end, leveler plate, guards
+    dx0, dx1 = G["LOADING_DOCK_X"][0] - 0.5, G["LOADING_DOCK_X"][1] + 2.8
+    bx(mb, "dock", dx0, -12.1, dx1, -8.0, L1, 1.0)
+    for k in range(2):
+        bx(mb, "dock", dx0 - 0.32 * (k + 1), -10.4, dx0 - 0.32 * k, -8.6, L1, 1.0 - 0.95 / 3 * (k + 1))
+    bx(mb, "steel", G["LOADING_DOCK_X"][0], -12.1, G["LOADING_DOCK_X"][1], -10.3, 1.0, 1.015)
+    pipe_rail(mb, [(dx0, -8.6), (dx0, -8.0), (dx1, -8.0), (dx1, -12.05)], 1.0)
+    pipe_rail(mb, [(dx0, -12.05), (dx0, -10.4)], 1.0)
+    n = furnish(T, "studio", rect(x0 + 0.4, -7.4, x1 - 0.4, y1 - 0.4), L1, holes=[rect(24.9, -10.6, x1, -1.5)])
+    for y in (-11.2, -9.0, -6.8):
+        inst(T["shelf"], "hb", (x0 + 0.45, y), math.pi / 2, L1)
+    # first-pass luminaires (5 clusters x 2) and their lights: r8 x -25 .. 7 step 8 -> 5 bays, y 0 / 12 -> -9.5 / -1.5
+    xs = (10.5, 15.0, 19.5, 24.0, 28.5)
+    k = 0
+    for ob in fp("ARMS_HighBay_Luminaire_", "ARMS_Light_HighBay_"):
+        m = r8m(ob)
+        if ob.type == "MESH":
+            lo, hi = r8box([ob])
+            c = (lo + hi) / 2
+        else:
+            c = m.translation
+        i = max(0, min(4, int(round((c.x + 25.0) / 8.0))))
+        ob.matrix_world = Matrix.Translation((xs[i] - c.x, (-9.5 if c.y < 6.0 else -1.5) - c.y, -3.65)) @ m
+        k += 1
+    LOG.append("high bay: %d first-pass luminaires / lights re-hung" % k)
+    # r8 stair pieces: flight + rail sheared up to the landing (z' = z + 0.436 (-2.94 - y), r8 frame), landing ->
+    # inspection platform at 2.75 m on four posts
+    def shear(ob):
+        if "Landing" in ob.name:
+            return Matrix()
+        S = Matrix.Identity(4)
+        S[2][1], S[2][3] = -0.436, 0.436 * -2.94
+        return S
+    grp = fp("ARMS_Stair_Flight", "ARMS_Stair_Landing", "ARMS_Stair_Railing")
+    X = place(grp, (27.5, -6.0), z0=L1, pre=shear, tag="hb_platform")
+    if X is not None:
+        fx0, fx1 = 25.83, 29.03
+        yb, yt, ntr = -2.275, -7.775, 14
+        g, r = (yb - yt) / ntr, 2.4 / ntr
+        for i in range(ntr - 1):                                  # treads on the sloped flight
+            ztop = 0.35 + (i + 1) * r
+            bx(mb, "steel", fx0, yb - (i + 1) * g, fx1, yb - i * g, ztop - 0.12, ztop)
+        for (x, y) in ((25.95, -9.6), (28.95, -9.6), (25.95, -7.45), (28.95, -7.45)):
+            beam(mb, "steel", (x, y, L1), (x, y, 2.45), w=0.15)
+        pipe_rail(mb, [(fx0, -7.4), (fx0, -9.7), (fx1, -9.7)], 2.75)
+        sloped_quad(mb, "steel", Vector((fx0, yb)), Vector((fx0, yt)), 0.35 + 0.95, 2.75 + 0.95, 0.05)
+        for f in (0.0, 0.33, 0.66):
+            yy = yb + (yt - yb) * f
+            zz = 0.35 + 2.4 * f
+            beam(mb, "steel", (fx0, yy, zz), (fx0, yy, zz + 0.98), w=0.05)
+    LOG.append("high bay: %d studio bench sets" % n)
+
+
+# ================================================================ r09 SE wing (L1, L2; the glass top floor W3 above)
+def se_frames():
+    W, Tp, Es = V2(G["SE_W"]), V2(G["SE_TIP"]), V2(G["E_SOUTH"])
+    U1, U2 = (Tp - W).normalized(), (Es - Tp).normalized()
+    return U1, U2, frame(W, U1), frame(Tp, U2)
+
+
+def _lx(p, d, q, e):
+    return V2(G["isect"](V2(p), V2(d), V2(q), V2(e)))
+
+
+def _ul(A, B, y):
+    """Distance along A-B to where it reaches height y in plan."""
+    return (B - A).length * (A.y - y) / (A.y - B.y)
+
+
+def se_wing(mb):
+    """SE wing L1 / L2 (estimate after the Sensors 2020 fig. 4b plan and the facade rhythm): a room band along each
+    exterior face (cross walls on the window piers), a corridor parallel to each face - they cross near the tip and meet
+    the bar at the ESX corridor and the east lobby - the enclosed stair up to the glass top floor and two store rooms in
+    the inner triangle; W3: open office round the stair opening."""
+    T = G["T"]
+    U1, U2, PSW, PSE = se_frames()
+    sp = se_piece()
+    X, yS, big = Vector((1.0, 0.0)), Vector((0.0, -12.5)), 200.0
+    seo = cclip(sp, [PSW(-big, 7.45), PSW(big, 7.45), PSW(big, big), PSW(-big, big)])
+    K1 = _lx(PSW(0, 7.45), U1, yS, X)
+    K2 = _lx(PSE(0, 8.95), U2, yS, X)
+    K3 = _lx(PSW(0, 7.45), U1, PSE(0, 8.95), U2)
+    K4 = _lx(PSW(0, 7.45), U1, PSE(0, 6.75), U2)
+    st = [V2(q) for q in G["SE_STAIR_HOLE"]]
+    sx0, sy0, sx1, sy1 = st[0].x, st[0].y, st[2].x, st[2].y
+    ew, pw = sx1 + 0.2, sy0 - 0.2
+    xl = lambda y: K1.x + (K3.x - K1.x) * (K1.y - y) / (K1.y - K3.y)
+    inner = [K1, K3, K2]
+    room_a = cclip(rect(ew, -40.0, 100.0, -12.5), inner)
+    room_b = cclip(rect(0.0, -40.0, 100.0, pw), inner)
+    n = 0
+    for z, zt, cz, top in ((L1, L2 - TH, CEIL[L1], L2 - TH), (L2, 11.85, CEIL[L2], 11.9)):
+        n += rooms(mb, PSW, [3.3, 7.37, 11.06, 14.75, 18.44, 22.12, 26.5], 0.25, 5.25, z, zt, kind="office",
+                   door_v=5.25, out=sp)
+        n += rooms(mb, PSE, [7.48, 14.95, 22.43, 26.17, 36.0], 0.25, 6.75, z, zt, kind=("lab", "class", "office", "class"),
+                   door_v=6.75, out=seo, door_at=2.0)
+        iwall(mb, K1, K3, z, zt, doors=((_ul(K1, K3, (sy0 + sy1) / 2), 1.0),))
+        iwall(mb, K4, PSW(27.0, 7.45), z, zt, poly=sp)
+        iwall(mb, K3, K2, z, zt, doors=((_ul(K3, K2, -19.6), 1.0), (_ul(K3, K2, -15.2), 1.0)))
+        iwall(mb, (xl(pw), pw), (ew, pw), z, zt, t=0.2, mat="cmu")
+        iwall(mb, (ew, pw), (ew, -12.5), z, zt, t=0.2, mat="cmu")
+        stair(mb, st[0], (1.0, 0.0), (0.0, 1.0), z, L2 if z == L1 else L3)
+        if room_a:
+            for y in (-13.8, -15.8):
+                inst(T["shelf"], "store", (ew + 0.45, y), math.pi / 2, z)
+        if room_b:
+            for x in (55.5, 57.6):
+                inst(T["shelf"], "store", (x, pw - 0.45), 0.0, z)
+        ceiling(mb, sp, [st], cz, ax=U1, top=top, label="se_%d" % int(z))
+    if len(G["TOP_FLOORS"]) > 1:
+        o, hs = G["TOP_FLOORS"][1]
+        ceiling(mb, o, [], 14.55, ax=U2, label="se_W3")
+        n += furnish(T, "office", o, L3, ax=U2, holes=[rect(sx0 - 1.2, sy0 - 1.2, sx1 + 1.2, sy1 + 1.2)], margin=0.8)
+        hole_rails(mb, st, L3, (Vector((sx0, sy0 + 1.7)), Vector((sx0, sy1))))
+    LOG.append("SE wing: %d furniture sets; inner triangle K1 (%.2f,%.2f) K3 (%.2f,%.2f) K2 (%.2f,%.2f)" % (
+        n, K1.x, K1.y, K3.x, K3.y, K2.x, K2.y))
+
+
+
+# ================================================================ r09 finish: roof soffit, blinds, fill lights; checks; entry point
+def finish(mb):
+    """Plaster soffit under the bar roof deck; window blinds (estimate: closed along the ARMS 1010 lounge strip, which
+    is kept dark for projection; deterministic partial blinds on ~40 % of the bar's top-row windows); soft area fill
+    in the atrium, NW lobby and high bay."""
+    ceiling(mb, piece(G["BAR"]), [], ROOF_IN, mat="plaster", lamps=False, label="deck")
+    U, V, O = G["U_W"], G["V_W"], V2(G["W_SB"])
+    wo = wing_out()
+    nc = npart = 0
+    for k, (A, t, inw, u0, u1, za, zb, kind, ins) in enumerate(G["WINDOWS"]):
+        if kind != "win":
+            continue
+        A2, t2, n2 = V2(A), V2(t), V2(inw)
+        mid = A2 + t2 * ((u0 + u1) / 2) + n2 * (ins + 0.6)
+        a, b = (mid - O).dot(U), (mid - O).dot(V)
+        closed = 5.0 < a < 27.0 and b < 3.6 and inpoly(mid, wo)
+        part = (not closed and 12.5 < za < 14.0 and zb - za < 3.6 and u1 - u0 < 4.0 and (k * 7 + 3) % 5 < 2
+                and inpoly(mid, [V2(p) for p in G["BAR"]]))
+        if not (closed or part):
+            continue
+        drop = (zb - za - 0.04) if closed else (zb - za) * (0.35 if k % 2 else 0.6)
+        q0 = A2 + t2 * (u0 + 0.02) + n2 * (ins + 0.16)
+        q1 = A2 + t2 * (u1 - 0.02) + n2 * (ins + 0.16)
+        zl, zh = zb - 0.02 - drop, zb - 0.02
+        mb.quad("blind", [Vector((q0.x, q0.y, zl)), Vector((q1.x, q1.y, zl)), Vector((q1.x, q1.y, zh)), Vector((q0.x, q0.y, zh))])
+        mb.box("whitepanel", q0 - n2 * 0.03, t2, n2, u1 - u0 - 0.04, 0.06, zh - 0.05, zh)
+        nc, npart = nc + closed, npart + part
+    LOG.append("blinds: %d closed, %d part-lowered" % (nc, npart))
+    fills = (((-40.0, -6.0, 13.2), 6.0, 1500.0), ((-33.0, -6.0, 13.2), 6.0, 1500.0), ((-26.5, -6.0, 13.2), 6.0, 1500.0),
+             ((-62.5, 11.0, 13.5), 4.0, 900.0), ((-61.0, 6.0, 13.5), 4.0, 900.0), ((19.0, -5.5, 10.6), 8.0, 1200.0))
+    for k, (p, size, w) in enumerate(fills):
+        ld = bpy.data.lights.new("ARMS_SP_Int_Fill_%d" % k, "AREA")
+        ld.energy, ld.size, ld.color = w, size, (1.0, 0.96, 0.9)
+        ob = bpy.data.objects.new("ARMS_SP_Int_Fill_%d" % k, ld)
+        ob.location = p
+        bpy.data.collections[G["COLL"]].objects.link(ob)
+        ob.parent = ROOT
+
+
+def window_check():
+    """No floor slab or ceiling may cross a glazed opening: sample 0.6 m inside each window at five points along it."""
+    bad = []
+    for (A, t, inw, u0, u1, za, zb, kind, ins) in G["WINDOWS"]:
+        if kind != "win":
+            continue
+        A2, t2, n2 = V2(A), V2(t), V2(inw)
+        for (O, H, zs, th, lab) in SLABS:
+            if lab.startswith("deck") or zs < za + 0.05 or zs - th > zb - 0.05:
+                continue
+            for f in (0.1, 0.3, 0.5, 0.7, 0.9):
+                p = A2 + t2 * (u0 + (u1 - u0) * f) + n2 * (ins + 0.6)
+                if inpoly(p, O, H):
+                    bad.append("%s z %.2f / window z %.2f-%.2f at (%.1f, %.1f)" % (lab, zs, za, zb, p.x, p.y))
+                    break
+    LOG.append("window check: %d slab or ceiling crossings" % len(bad))
+    LOG.extend("  " + s for s in bad[:15])
+    return bad
+
+
+def run(G_in, MM, root, mb):
+    """Build the whole interior into the shared MB, one object per material and stage; first-pass objects re-placed."""
+    global ROOT, M
+    import traceback
+    G.update(G_in)
+    ROOT, M = root, MM
+    M["fpterr"] = bpy.data.materials.get("ARMS_Terrazzo_Cream") or M["terrazzo"]
+    M["spandrel"] = _mat("ARMS_SP_Int_Spandrel", (0.08, 0.08, 0.09), 0.5)[0]
+    G["T"] = make_templates()
+    del SLABS[:], INST[:], LOG[:]
+    errs = []
+
+    def stage(name, *fns):
+        for f in fns:
+            try:
+                f()
+            except Exception:
+                errs.append(name)
+                print("ARMS_INT_ERROR", name)
+                traceback.print_exc()
+        mb.build(name, M, root)
+
+    stage("ARMS_SP_Int_Floors", lambda: floors(mb))
+    stage("ARMS_SP_Int_Bar", *[(lambda z=z: (bar_level(mb, z), bar_ceilings(mb, z))) for z in (L1, L2, L3)])
+    stage("ARMS_SP_Int_Atrium", lambda: atrium(mb), place_atrium_fp)
+    stage("ARMS_SP_Int_Lobby", lambda: nw_lobby(mb), place_lobby_fp)
+    stage("ARMS_SP_Int_Wing", lambda: west_wing(mb))
+    stage("ARMS_SP_Int_HighBay", lambda: high_bay(mb))
+    stage("ARMS_SP_Int_SE", lambda: se_wing(mb))
+    stage("ARMS_SP_Int_Finish", lambda: finish(mb))
+    try:
+        window_check()
+    except Exception:
+        errs.append("window_check")
+        traceback.print_exc()
+    LOG.append("furniture instances: %d; slabs/ceilings checked: %d" % (len(INST), len(SLABS)))
+    for s in LOG:
+        print("ARMS_INT", s)
+    if errs:
+        raise RuntimeError("ARMS interior stages failed: %s" % ", ".join(errs))
