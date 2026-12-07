@@ -2,9 +2,11 @@
   "building_id": "neil_armstrong_hall",
   "rank": 18,
   "agent_conversation_id": "3aa93f82-3c80-43b6-87fb-0f8776d06b37",
-  "phase": "research",
-  "current_revision": "r08",
-  "current_asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "mode": "exterior_and_interior",
+  "interior_status": {"level": "complete", "summary": "r09 interior module (build_neil_armstrong_hall_interior.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby, ARMS 1010, high bay, corridors/rooms (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet reviewed.", "evidence": ["research/second_pass/buildings/neil_armstrong_hall/interior_layout.md"], "checked_revision": "r09 (WIP)"},
+  "phase": "building",
+  "current_revision": "r09",
+  "current_asset_sha256": null,
   "reviews": [
     {
       "review": "review_r02",
@@ -28,6 +30,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "next30 batch resumes from imported r8 (user-directed r3-r8). Baseline fresh-open + 13-view render in baseline_next30/. Interior research in progress; r09 will add the interior.",
-  "updated_at": "2026-12-07T05:50:00Z"
+  "notes": "Split research mode since 17:38Z (research lead 2c73419b-d280-43c9-b352-95015faa4590; research files handed over at 260e9875). r09 = r08 exterior (user decisions r3-r8 kept) + exterior detail pass + new interior. The r09 build + full evidence pass (tools/final_pass.py: quick check views, fresh-open check, interior, plans, 17 matched, 13 official views) is ONE run_blender job, queued 17:50Z (slot queue ~23 deep); the last committed asset is r08 e899a287 (the working-copy asset is an uncommitted r09 WIP build). Next: verify the build log and check views, comparison sheets, docs, commit, then primary review_r03.",
+  "updated_at": "2026-12-07T17:55:00Z"
 }

@@ -43,3 +43,24 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - Then: inspect views, fix defects, rebuild, per-revision copies, cache copy, fresh-open check, final r09 renders,
   docs, commit, primary review r03. No reviewer subagent is running.
 - interior_layout.md now has the brief section 1.5 "Below grade (not modelled: sp_render ground constraint)" section.
+
+## State 2026-12-07T17:55Z (supersedes "State" and "Paused" above)
+
+- **Split research mode** (brief 1.7, joined 17:38Z). Research lead: Gemini Pro `2c73419b-d280-43c9-b352-95015faa4590`.
+  Research files handed over at commit 260e9875: `research/second_pass/buildings/neil_armstrong_hall/*`, `sources/`,
+  `reference_index.json`, and (they live in audit/ here) `coverage_matrix.md` + `discrepancy_checklist.md`. The modeler
+  no longer edits them. RESEARCH REQUESTs 1-6 sent 17:50Z (east end/SE wing photo, bar opening schedules, storey heights,
+  interior signature spaces, floor plans, materials). Send `neil_armstrong_hall FINISHED` to it with the DONE.
+- Interior module edits since int2 (committed 260e9875, build pending): capsule darker/less metallic + smooth shading with
+  sharp edges > 40 deg; "UNITED STATES" text and flag placed on the capsule shell by BVH ray cast (int2 marks were
+  probably inside the bulging shell; the log line `capsule marks: ... chord point r X vs shell r Y` tests that);
+  `reshape_fp()` rebuilds the first-pass box chairs/sofas/screens in place (names, materials, bbox kept).
+- Running (queued 17:50Z, ~23 deep): ONE run_blender job = r09 build, then `tools/final_pass.py` with
+  `--sets check,fresh,interior,plans,matched,views --res 1000 --samples 24` (timeout 8 h). `check` = 12 quick views
+  (`r09/wip/cams_check.json` -> `r09/wip/check/`, WIP, never commit) to look at first; kill the job early if they show
+  a defect. Asset on disk = int2 WIP build 148cd86c... (uncommitted; replaced by that build).
+- New tools: `tools/final_pass.py` (one Blender session on the saved asset: fresh-open check, matched, interior, plans,
+  13 official views; never saves) and `tools/sheets.py` (reference | before | after sheets from a pairs JSON).
+- Next: check the build log (ARMS_INT_ERROR, window check 0, capsule/reshape lines) and the check PNGs; if a defect
+  shows, kill, fix, and re-queue build + final_pass; else let it finish; r09 builder copies + cache copy; sheets;
+  change_log r9 Interior subsection + final SHA; commit; primary review_r03 (include brief 10 rule 1 skill line).
