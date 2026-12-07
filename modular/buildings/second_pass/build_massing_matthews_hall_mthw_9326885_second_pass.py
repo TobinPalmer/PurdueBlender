@@ -15,6 +15,14 @@ Value labels:
   MEASURED(FIT)    modeler 1-D projective fit of 17 east-facade bay-centre / corner points on s04 (rms 0.60 px),
                    cross-checked on s07 and s10 (see audit/<id>/second_pass/r01/change_log.md)
   MEASURED(S11)    modeler pixel ratios on the s11 arch zoom (F3 head line and 3F band as the scale)
+  MEASURED(A2)     research answer 2 (commit 2213a136): east portal 7.12 piers / 7.50 cap, piers 0.57, columns 0.45
+                   at +-1.10, projection 1.05-1.15, doors 1.56, transom bar 2.85, arch spring 10.68 / crown 12.13 /
+                   keystone 12.22-12.72, sill 6.65, N7 one-line lettering with a gold P
+  MEASURED(S01/S06) modeler: south face bay grid (s01 1-D projective fit of the F3 row; s06 frontal ratios,
+                   corners and window centres), south portico width / doors / columns (s06 frontal, s01)
+  MEASURED(STACK)  modeler vertical stacks on s01, s02, s06, s07, s10, s12: the F2 windows sit directly on the
+                   belt course (all six photos) and the water table / F1 sill is ~1.40 above grade (s01 1.40-1.46,
+                   s10 1.34-1.43 with the dossier belt/3F-band levels as the scale); details in r01/change_log.md
   MEASURED(GIS)    Purdue GIS footprint FID 235
   EST              estimate (no direct measurement)
 """
@@ -90,12 +98,12 @@ PROJ = K.ccw([(-219.40, -263.446), vt(8), vt(7), (-219.40, -257.218)])
 # Levels, m above grade. MEASURED(D2.2) unless marked.
 # ----------------------------------------------------------------------------------------------------
 Z = dict(
-    wt=0.95,                    # limestone water table top (bevel 0.77-0.95, projection 0.08)
-    f1=(0.95, 3.79),            # floor-1 windows
+    wt=1.40,                    # MEASURED(STACK) water table top = F1 sill (dossier 0.95); bevel 1.22-1.40
+    f1=(1.40, 3.79),            # floor-1 windows, 2 x 2 lights (s02, s10); head MEASURED(D2.2, A2)
     tablet=(4.72, 4.96),        # soldier-brick tablets above S F1 windows (MEASURED D3.1)
-    belt=(5.23, 5.73),          # 1F/2F limestone belt course, projection 0.18
-    f2sill=(6.49, 6.65),        # floor-2 slip sills, projection 0.05
-    f2=(6.65, 9.24),
+    belt=(5.13, 5.73),          # belt course; top D2.2, thickness MEASURED(STACK) 0.59-0.63 (s01, s10)
+    f2=(5.73, 8.40),            # MEASURED(STACK): sill ON the belt; head 8.05-8.66 on 5 photos (dossier 6.65-9.24)
+    arch_sill=6.65,             # MEASURED(A2) east stair-hall arch window sill (s07: ~1 m above the F2 sills)
     band3=(10.08, 10.31),       # 3F continuous sill band, projection 0.08
     f3=(10.31, 12.81),
     bed=(13.42, 13.66),         # bed mould, projection 0.10; brick frieze 13.66-14.17
@@ -110,10 +118,16 @@ ROOF_RUN = 6.55                 # MEASURED(D2.2) horizontal run of the slopes to
 # ----------------------------------------------------------------------------------------------------
 # Facade schedules (u = metres along the brick face from the face's start corner).
 # ----------------------------------------------------------------------------------------------------
-S_BAYS = [2.90, 7.38, 11.85, 16.32, 20.80]      # MEASURED(D3.1) from the SW brick corner
-S_WIN_W = 1.89                                  # MEASURED(D3.1, S01)
-S_DOORS = [9.25, 11.85, 14.45]                  # MEASURED(D3.1) portico double doors, 1.82 wide
-S_DSP = [5.14, 18.56]                           # MEASURED(D3.1) downspouts
+# South, u from the SW brick corner. MEASURED(S01/S06): module ~3.99, bay 1 at 3.87 (s01 fit 3.81/7.91/11.85/
+# 15.86/19.85; s06 3.99-4.08 / module 3.89-3.93); dossier D3.1 2.90 + 4.475 k is not supported by either photo.
+S_C = 11.854                                    # face centre (W 23.708)
+S_BAYS = [S_C - 7.98, S_C - 3.99, S_C, S_C + 3.99, S_C + 7.98]
+S_WIN_W = 1.89                                  # MEASURED(D3.1); s01 1.93-1.96, s06 1.80-1.82
+S_DOORS = [S_C - 2.15, S_C, S_C + 2.15]         # MEASURED(S01/S06) spacing 2.11 / 2.18 (dossier 2.60)
+S_DOOR_W = 1.62                                 # MEASURED(S01/S06) 1.58 / 1.73 incl. frame (dossier 1.82)
+S_POR = (S_C - 4.31, S_C + 4.31)                # MEASURED(S06) frieze / outer pier faces 8.61 (s01 8.2-9.0; D3.1 10.66)
+S_COL_U = 1.075                                 # columns midway between the doors (s06 +-1.0 at the column plane)
+S_DSP = [S_C - 5.985, S_C + 5.985]              # MEASURED(S02/S06) leaders midway between bays 1-2 and 4-5
 # East face, u from the SE brick corner northward. MEASURED(D3.2, answer 1; agrees with FIT to 0.03 m):
 # corner cs 3.32, module s 3.35, portal offset d 5.09, 6 bays south of the portal P and 8 north (N7 = door).
 E_S = [3.32 + 3.35 * k for k in range(6)]
@@ -122,10 +136,14 @@ E_N = [30.25 + 3.35 * k for k in range(8)]
 E_DOOR = 6                                      # index into E_N: door bay, 2nd from the NE corner (D3.2, s10/s12)
 E_WIN_W = 1.68                                  # MEASURED(D3.2); FIT back-projection 1.60-1.78
 E_DSP = [5.00, 18.40, 31.92, 45.32]             # MEASURED(D3.2 answer 1; FIT back-projection 4.92 / 31.93)
-PORTAL_W = 7.00                                 # EST: s07 ratio 6.97, s04 FIT 7.21; dossier 6.02 (request 2)
-PORTAL_D = 0.60                                 # EST (D3.2 ~0.55)
+PORTAL_W = 7.12                                 # MEASURED(A2) outer pier faces (s07 10.46 px/m; s04 FIT 7.21)
+PORTAL_CAP = 0.19                               # MEASURED(A2) cornice cap 7.50 wide -> 0.19 overhang each side
+PORTAL_D = 1.10                                 # MEASURED(A2) 1.05-1.15 wall -> outer pier face
+PORTAL_PIER = 0.57                              # MEASURED(A2) square outer piers
+PORTAL_COL = (1.10, 0.45, 0.85)                 # MEASURED(A2) column centres E_P +-1.10, dia 0.45; depth 0.85 (A2 s11 shift)
+PORTAL_DOOR_W = 1.56                            # MEASURED(A2) three recessed double doors
 ARCH_W = 2.90                                   # MEASURED(D3.2) 2.90 (s07 29.0 px vs 33.3 px bay)
-ARCH_SPRING = 10.65                             # MEASURED(S11): glazed crown ~12.10 (dossier 12.81, request 2)
+ARCH_SPRING = 10.68                             # MEASURED(A2) spring / transom bar; glazed crown 12.13
 # West face: EST mirror of the east schedule (D3.5; s21 shows only the SW bays); centre door at E_P.
 N_RET_E = 3.66                                  # MEASURED(D3.3) NE return width
 N_RET_W = 3.79                                  # EST(D3.3) NW return width
@@ -141,6 +159,7 @@ COL = dict(
     epdm=(55, 58, 60), seam=(48, 50, 52), metal=(40, 40, 42), coffer=(168, 138, 82),
     trim=(52, 36, 30), green=(50, 72, 56), white=(232, 232, 226), lamp=(236, 222, 180),
     infill=(150, 122, 92), concrete=(176, 172, 164), hood=(44, 44, 46), dark=(12, 12, 12),
+    gold=(196, 160, 80),                                     # EST N7 sign 'P' (A2: gold tilted P)
 )
 
 
@@ -276,8 +295,8 @@ def mat_seam(name, rgb, pitch=0.45):
 def materials(A):
     P = 'MTHW_SP_'
     plain = dict(stone=0.78, frame=0.5, door=0.45, membrane=0.9, epdm=0.85, metal=0.5, coffer=0.8, trim=0.55,
-                 green=0.5, white=0.4, lamp=0.25, infill=0.8, concrete=0.9, hood=0.6, dark=0.9)
-    metal = dict(frame=0.15, door=0.25, metal=0.6, trim=0.1, green=0.3, hood=0.5)
+                 green=0.5, white=0.4, lamp=0.25, infill=0.8, concrete=0.9, hood=0.6, dark=0.9, gold=0.35)
+    metal = dict(frame=0.15, door=0.25, metal=0.6, trim=0.1, green=0.3, hood=0.5, gold=0.8)
     A.mats.clear()
     A.mats['brick'] = mat_brick_american(P + 'Brick', LC('brick'), LC('mortar'))
     A.mats['glass'] = K.mat_glass(P + 'Glass', LC('glass'), 0.04)
@@ -401,8 +420,8 @@ def band(W, i, prof, lo=None, hi=None, gaps=(), mat='stone'):
 
 
 # Band sections (d, z). MEASURED(D2.2) heights / projections; moulding shapes EST.
-WT_PROF = [(-0.02, 0.0), (0.08, 0.0), (0.08, 0.77), (0.0, 0.95), (-0.02, 0.95)]
-BELT_PROF = [(-0.02, 5.23), (0.10, 5.23), (0.10, 5.33), (0.18, 5.41), (0.18, 5.62), (0.12, 5.73), (-0.02, 5.73)]
+WT_PROF = [(-0.02, 0.0), (0.08, 0.0), (0.08, 1.22), (0.0, 1.40), (-0.02, 1.40)]
+BELT_PROF = [(-0.02, 5.13), (0.10, 5.13), (0.10, 5.30), (0.18, 5.40), (0.18, 5.62), (0.12, 5.73), (-0.02, 5.73)]
 BAND3_PROF = [(-0.02, 10.08), (0.08, 10.08), (0.08, 10.31), (-0.02, 10.31)]
 BED_PROF = [(-0.02, 13.42), (0.04, 13.42), (0.10, 13.52), (0.10, 13.66), (-0.02, 13.66)]
 BRACKET_PROF = [(-0.02, 13.66), (0.20, 13.66), (0.20, 13.80), (0.45, 13.80), (0.45, 13.96), (0.85, 13.96),
@@ -436,9 +455,8 @@ def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3):
     for r in range(1, rows):
         z = zb + (zt - zb) * r / rows
         bx(u - hw, u + hw, z - 0.0325, z + 0.0325)
-    if sill:
-        K.bm_box_oriented(W.part('stone'), a, t, n, u - sill / 2, u + sill / 2, Z['f2sill'][0], Z['f2sill'][1],
-                          -0.02, 0.05)
+    if sill:                                       # optional slip sill under the opening (not used on F2 any more)
+        K.bm_box_oriented(W.part('stone'), a, t, n, u - sill / 2, u + sill / 2, zb - 0.16, zb, -0.02, 0.05)
 
 
 def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surround=False, rail=0.08):
@@ -485,10 +503,10 @@ def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surro
 
 
 def arch_window(W, i, u):
-    """East stair-hall window: round head, 3 columns x 4 tiers + fanlight (D3.2); width/crown EST (see header)."""
+    """East stair-hall window: round head, 3 columns x 4 tiers + fanlight (D3.2); levels MEASURED(A2)."""
     a, t, n, L = W.edge(i)
     R = ARCH_W / 2
-    zb, zs = Z['f2'][0], ARCH_SPRING
+    zb, zs = Z['arch_sill'], ARCH_SPRING
     segs = 20
     arc = [(u + R * math.cos(math.pi * k / segs), zs + R * math.sin(math.pi * k / segs)) for k in range(segs + 1)]
     prof = [(u - R, zb), (u + R, zb)] + arc
@@ -513,24 +531,25 @@ def arch_window(W, i, u):
         c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
         bm_segment_uz(fr, a, t, n, (u + 0.12 * c, zs + 0.12 * s_), (u + (R - 0.05) * c, zs + (R - 0.05) * s_), 0.05, f0, f1)
     st = W.part('stone')
-    kw = 0.36                                      # MEASURED(S11) keystone 0.36 wide, 12.12-12.64 (EST top flare)
-    K.bm_profile_extrude(st, a, t, n, [(u - kw / 2, zs + R - 0.03), (u + kw / 2, zs + R - 0.03),
-                                       (u + kw * 0.68, zs + R + 0.52), (u - kw * 0.68, zs + R + 0.52)], -0.02, 0.10, 0)
+    kw = 0.36                                      # MEASURED(S11) keystone 0.36 wide; MEASURED(A2) top 12.72 (EST flare)
+    K.bm_profile_extrude(st, a, t, n, [(u - kw / 2, zs + R - 0.02), (u + kw / 2, zs + R - 0.02),
+                                       (u + kw * 0.68, 12.72), (u - kw * 0.68, 12.72)], -0.02, 0.10, 0)
     K.bm_box_oriented(st, a, t, n, u - R - 0.12, u + R + 0.12, zb - 0.16, zb, -0.02, 0.07)
 
 
 def louver(W, i, u):
-    """White louver 0.92 x 0.30 in the water table below S F1 windows (MEASURED D3.1)."""
+    """White louver 0.92 x 0.30 in the water table below S F1 windows (MEASURED D3.1 size; z EST from s02)."""
     a, t, n, L = W.edge(i)
-    W.cutters.append((a, t, n, [(u - 0.46, 0.42), (u + 0.46, 0.42), (u + 0.46, 0.72), (u - 0.46, 0.72)], 0.10))
+    z0, z1 = 0.80, 1.10
+    W.cutters.append((a, t, n, [(u - 0.46, z0), (u + 0.46, z0), (u + 0.46, z1), (u - 0.46, z1)], 0.10))
     wh = W.part('white')
     for k in range(5):
-        z = 0.45 + k * 0.055
+        z = z0 + 0.03 + k * 0.055
         K.bm_box_oriented(wh, a, t, n, u - 0.45, u + 0.45, z, z + 0.03, -0.08, -0.03)
     st = W.part('stone')
-    K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, 0.0, 0.42, -0.02, 0.08)
-    K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, 0.72, 0.77, -0.02, 0.08)
-    bm_side(st, a, t, n, [(-0.02, 0.77), (0.08, 0.77), (0.0, 0.95), (-0.02, 0.95)], u - 0.48, u + 0.48)
+    K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, 0.0, z0, -0.02, 0.08)
+    K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, z1, 1.22, -0.02, 0.08)
+    bm_side(st, a, t, n, [(-0.02, 1.22), (0.08, 1.22), (0.0, 1.40), (-0.02, 1.40)], u - 0.48, u + 0.48)
 
 
 def tablet(W, i, u, w=1.15):
@@ -541,12 +560,13 @@ def tablet(W, i, u, w=1.15):
                                 (u - h, Z['tablet'][1])], 0.03))
 
 
-def lettering(W, i, u, z, d, text, size, mat='white'):
+def lettering(W, i, u, z, d, text, size, mat='white', shear=0.0):
     """Flat extruded text centred at (u, z), front face at depth d (Blender FONT curve -> mesh, Bfont)."""
     a, t, n, L = W.edge(i)
     cu = bpy.data.curves.new(name='_mthw_txt', type='FONT')
     cu.body = text
     cu.size = size
+    cu.shear = shear
     cu.align_x = 'CENTER'
     cu.align_y = 'CENTER'
     cu.extrude = 0.003
@@ -591,9 +611,10 @@ def lantern(W, i, u, d0, z0=1.85, z1=2.50):
     K.bm_box_oriented(mt, a, t, n, u - 0.15, u + 0.15, z0 - 0.04, z0, d0 + 0.10, d0 + 0.40)
 
 
-def porch(W, i, u0, u1, D, piers, cols, panels=()):
+def porch(W, i, u0, u1, D, piers, cols, panels=(), cap=0.28):
     """Limestone porch / portal: piers (u_a,u_b,d_a,d_b), round columns (u,d,dia), entablature
-    capitals 3.65-4.08, architrave 4.08-4.46, frieze 4.46-5.23, cornice 5.23-5.73 (MEASURED D3.1)."""
+    capitals 3.65-4.08, architrave 4.08-4.46, frieze 4.46-5.23, cornice 5.23-5.73 (MEASURED D3.1);
+    `cap` = cornice-cap overhang beyond the frieze (S 0.28 D3.1, E 0.19 A2)."""
     a, t, n, L = W.edge(i)
     st = W.part('stone')
     for (pa, pb, da, db) in piers:
@@ -609,16 +630,17 @@ def porch(W, i, u0, u1, D, piers, cols, panels=()):
     K.bm_box_oriented(st, a, t, n, u0, u1, 4.08, 4.46, -0.02, D)
     K.bm_box_oriented(st, a, t, n, u0 + 0.03, u1 - 0.03, 4.46, 5.23, -0.02, D - 0.03)
     K.bm_box_oriented(st, a, t, n, u0 - 0.10, u1 + 0.10, 5.23, 5.40, -0.02, D + 0.10)
-    K.bm_box_oriented(st, a, t, n, u0 - 0.28, u1 + 0.28, 5.40, 5.73, -0.02, D + 0.28)
+    K.bm_box_oriented(st, a, t, n, u0 - cap, u1 + cap, 5.40, 5.73, -0.02, D + cap)
     for (p0, p1) in panels:
         K.bm_box_oriented(st, a, t, n, p0, p1, 4.585, 5.105, D - 0.05, D + 0.01)
 
 
 def portal_door_centres():
-    pier, col = 0.60, 0.42                         # EST member sizes (D3.2: 2 square piers + 2 round columns)
-    op = (PORTAL_W - 2 * pier - 2 * col) / 3
-    step = op + col
-    return [E_P - step, E_P, E_P + step], step
+    """Door centres midway in each intercolumniation (MEASURED A2: 1.56 doors in 1.66-1.75 m openings)."""
+    cu, dia, _ = PORTAL_COL
+    inner = PORTAL_W / 2 - PORTAL_PIER                # pier inner face from E_P
+    side = (cu + dia / 2 + inner) / 2
+    return [E_P - side, E_P, E_P + side], side
 
 
 # ----------------------------------------------------------------------------------------------------
@@ -633,60 +655,69 @@ def main_block(A):
     def wu(u):                                     # west schedule is given from the SW corner northward
         return LW - u
 
-    f2sill = lambda w: w + 0.08                    # MEASURED(D3.1) 1.97 sill for a 1.89 window
-    # --- South: 5 bays, F1 only at bays 1 and 5, portico doors (MEASURED D3.1)
+    # --- South: 5 bays on the 3.99 module (MEASURED S01/S06). F1 only at bays 1 and 5 (2 x 2 lights, s02/s06);
+    # F2 sits on the belt with no slip sill (MEASURED STACK); portico, doors, columns MEASURED(S01/S06).
     for k, u in enumerate(S_BAYS):
         if k in (0, 4):
-            window(W, eS, u, *Z['f1'], S_WIN_W)
+            window(W, eS, u, *Z['f1'], S_WIN_W, rows=2)
             louver(W, eS, u)
             tablet(W, eS, u)
-        window(W, eS, u, *Z['f2'], S_WIN_W, sill=f2sill(S_WIN_W))
+        window(W, eS, u, *Z['f2'], S_WIN_W)
         window(W, eS, u, *Z['f3'], S_WIN_W)
     for u in S_DOORS:
-        door(W, eS, u, 1.82, 2.68, 3.72, lattice=(2.76, 3.48), grille=(3.48, 3.72))
-    porch(W, eS, 6.52, 17.18, 2.15,
-          piers=[(6.52, 7.14, 1.53, 2.15), (7.14, 7.66, 1.80, 2.15), (16.04, 16.56, 1.80, 2.15),
-                 (16.56, 17.18, 1.53, 2.15), (6.52, 7.14, -0.02, 0.10), (16.56, 17.18, -0.02, 0.10)],
-          cols=[(10.377, 1.85, 0.46), (13.323, 1.85, 0.46)],
-          panels=[(6.62, 7.67), (16.03, 17.08)])
-    lantern(W, eS, 6.83, 2.15)
-    lantern(W, eS, 16.87, 2.15)
-    # --- East: 6 + portal + 8 (MEASURED D3.2), N7 = accessible door with 'Matthews Hall' on the transom (D3.2)
+        door(W, eS, u, S_DOOR_W, 2.68, 3.72, lattice=(2.76, 3.48), grille=(3.48, 3.72))
+    p0, p1 = S_POR                                 # paired piers (D3.1 widths 0.62 / 0.54), wall pilasters behind
+    porch(W, eS, p0, p1, 2.15,
+          piers=[(p0, p0 + 0.62, 1.53, 2.15), (p0 + 0.62, p0 + 1.16, 1.80, 2.15), (p1 - 1.16, p1 - 0.62, 1.80, 2.15),
+                 (p1 - 0.62, p1, 1.53, 2.15), (p0, p0 + 0.62, -0.02, 0.10), (p1 - 0.62, p1, -0.02, 0.10)],
+          cols=[(S_C - S_COL_U, 1.85, 0.46), (S_C + S_COL_U, 1.85, 0.46)],
+          panels=[(p0 + 0.10, p0 + 1.15), (p1 - 1.15, p1 - 0.10)])
+    lantern(W, eS, p0 + 0.89, 2.15)                # on the inner pier of each pair (s02, s06)
+    lantern(W, eS, p1 - 0.89, 2.15)
+    # --- East: 6 + portal + 8 (MEASURED D3.2). N7 = accessible door; one-line sign '[gold tilted P] Matthews
+    # Hall' just above the transom bar (MEASURED A2 layout; bar 2.36-2.48 from s10, letter size EST).
+    dsign = -0.30 + 0.06 - 0.024
     for k, u in enumerate(E_S + E_N):
         if u == E_N[E_DOOR]:
-            door(W, eE, u, E_WIN_W, 2.35, 3.79, rail=0.10)
-            lettering(W, eE, u, 3.12, -0.30 + 0.06 - 0.024, 'Matthews Hall', 0.17)
+            door(W, eE, u, E_WIN_W, 2.36, 3.79, rail=0.12)
+            lettering(W, eE, u + 0.10, 2.60, dsign, 'Matthews Hall', 0.15)
+            lettering(W, eE, u - 0.62, 2.60, dsign, 'P', 0.19, mat='gold', shear=0.35)
         else:
-            window(W, eE, u, *Z['f1'], E_WIN_W)
+            window(W, eE, u, *Z['f1'], E_WIN_W, rows=2)
             tablet(W, eE, u, 1.05)
-        window(W, eE, u, *Z['f2'], E_WIN_W, sill=f2sill(E_WIN_W))
+        window(W, eE, u, *Z['f2'], E_WIN_W)
         window(W, eE, u, *Z['f3'], E_WIN_W)
     arch_window(W, eE, E_P)
-    pdoors, step = portal_door_centres()
-    for u in pdoors:
-        door(W, eE, u, 1.45, 2.45, 3.40)
+    pdoors, side = portal_door_centres()
+    for u in pdoors:                               # MEASURED(A2) 1.56 doors, transom bar 2.85, transom top 3.79
+        door(W, eE, u, PORTAL_DOOR_W, 2.81, 3.79)
     hw = PORTAL_W / 2
+    cu, dia, cd = PORTAL_COL
     porch(W, eE, E_P - hw, E_P + hw, PORTAL_D,
-          piers=[(E_P - hw, E_P - hw + 0.60, -0.02, PORTAL_D), (E_P + hw - 0.60, E_P + hw, -0.02, PORTAL_D)],
-          cols=[(E_P - step / 2, PORTAL_D - 0.30, 0.42), (E_P + step / 2, PORTAL_D - 0.30, 0.42)],
-          panels=[(u - 0.30, u + 0.30) for u in pdoors])   # D3.2: 3 small frieze reliefs (size EST)
+          piers=[(E_P - hw, E_P - hw + PORTAL_PIER, -0.02, PORTAL_D), (E_P + hw - PORTAL_PIER, E_P + hw, -0.02, PORTAL_D),
+                 (E_P - cu - 0.24, E_P - cu + 0.24, -0.02, 0.08), (E_P + cu - 0.24, E_P + cu + 0.24, -0.02, 0.08)],
+          cols=[(E_P - cu, cd, dia), (E_P + cu, cd, dia)],
+          panels=[(u - 0.30, u + 0.30) for u in pdoors],   # D3.2: 3 small frieze reliefs (size EST)
+          cap=PORTAL_CAP)
     # --- West: EST mirror of the east bay grid (D3.5); centre door with flush limestone surround (D3.5)
     for u in E_S + E_N:
-        window(W, eW, wu(u), *Z['f1'], E_WIN_W)
+        window(W, eW, wu(u), *Z['f1'], E_WIN_W, rows=2)
         tablet(W, eW, wu(u), 1.05)                 # s21 shows the W F1 tablets (D3.5)
-        window(W, eW, wu(u), *Z['f2'], E_WIN_W, sill=f2sill(E_WIN_W))
+        window(W, eW, wu(u), *Z['f2'], E_WIN_W)
         window(W, eW, wu(u), *Z['f3'], E_WIN_W)
-    door(W, eW, wu(E_P), 1.80, 2.45, 3.40, surround=True)
-    window(W, eW, wu(E_P), *Z['f2'], E_WIN_W, sill=f2sill(E_WIN_W))
+    door(W, eW, wu(E_P), 1.80, 2.81, 3.79, surround=True)
+    window(W, eW, wu(E_P), *Z['f2'], E_WIN_W)
     window(W, eW, wu(E_P), *Z['f3'], E_WIN_W)
     # --- North returns: one 1.89 window column per floor (MEASURED D3.3 NE; NW EST)
     for u in (N_RET_E / 2, LN - N_RET_W / 2):
-        window(W, eN, u, *Z['f1'], N_RET_WIN)
-        window(W, eN, u, *Z['f2'], N_RET_WIN, sill=f2sill(N_RET_WIN))
+        window(W, eN, u, *Z['f1'], N_RET_WIN, rows=2)
+        window(W, eN, u, *Z['f2'], N_RET_WIN)
         window(W, eN, u, *Z['f3'], N_RET_WIN)
-    # --- Bands (water table cut at doors; 3F band cut by the arch window)
-    gS = [(u - 0.93, u + 0.93) for u in S_DOORS] + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])]
-    gE = [(E_N[E_DOOR] - E_WIN_W / 2 - 0.02, E_N[E_DOOR] + E_WIN_W / 2 + 0.02)] + [(u - 0.745, u + 0.745) for u in pdoors]
+    # --- Bands (water table cut at doors and S louvers; 3F band cut by the arch window)
+    gS = ([(u - S_DOOR_W / 2 - 0.02, u + S_DOOR_W / 2 + 0.02) for u in S_DOORS]
+          + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])])
+    gE = ([(E_N[E_DOOR] - E_WIN_W / 2 - 0.02, E_N[E_DOOR] + E_WIN_W / 2 + 0.02)]
+          + [(u - PORTAL_DOOR_W / 2 - 0.02, u + PORTAL_DOOR_W / 2 + 0.02) for u in pdoors])
     band(W, eS, WT_PROF, gaps=gS)
     band(W, eE, WT_PROF, gaps=gE)
     band(W, eW, WT_PROF, gaps=[(wu(E_P) - 1.16, wu(E_P) + 1.16)])

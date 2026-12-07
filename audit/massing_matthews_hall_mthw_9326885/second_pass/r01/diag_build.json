@@ -1,5 +1,5 @@
 {
- "elapsed_s": 1.8,
+ "elapsed_s": 0.5,
  "objects": [
   {
    "name": "AssetRoot",
@@ -60,8 +60,8 @@
    "name": "MTHW_Main_Frame",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 5964,
-   "faces": 4454,
+   "verts": 5716,
+   "faces": 4268,
    "mats": [
     "MTHW_SP_Frame"
    ]
@@ -74,6 +74,16 @@
    "faces": 787,
    "mats": [
     "MTHW_SP_Glass"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Gold",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 80,
+   "faces": 60,
+   "mats": [
+    "MTHW_SP_Gold"
    ]
   },
   {
@@ -111,8 +121,8 @@
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1420,
-   "faces": 968,
+   "verts": 1180,
+   "faces": 788,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -334,8 +344,8 @@
    "name": "Matthews Hall (MTHW)",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1228,
-   "faces": 786,
+   "verts": 1248,
+   "faces": 793,
    "mats": [
     "MTHW_SP_Brick",
     "MTHW_SP_Stone"
