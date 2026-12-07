@@ -248,7 +248,7 @@ def mat_brick(name="KNOY2_Brick_RedBrown"):
     # r02: warmer, more saturated red-brown (r01 rendered at HSV sat ~0.24 vs ~0.40 in the photos)
     br.inputs["Color1"].default_value = (0.32, 0.078, 0.030, 1)
     br.inputs["Color2"].default_value = (0.26, 0.063, 0.025, 1)
-    br.inputs["Mortar"].default_value = (0.28, 0.25, 0.22, 1)
+    br.inputs["Mortar"].default_value = (0.45, 0.40, 0.36, 1)   # r02: light grey mortar (close-ups)
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Mortar Size"].default_value = 0.0095
     br.inputs["Mortar Smooth"].default_value = 0.1
@@ -364,6 +364,42 @@ def mat_louver(name="KNOY2_Band_LightVerticalStripes"):
     return m
 
 
+def mat_soldier(name="KNOY2_Brick_SoldierCourse"):
+    """r02: soldier course (bricks on end) for the strip-window aprons: same brick colours as
+    mat_brick, vertical joints every 0.0677 m and no bed joints inside the band."""
+    m, nt, out = _new_mat(name)
+    L = nt.links
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    b.inputs["Roughness"].default_value = 0.88
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    br.offset = 0.0
+    br.squash = 1.0
+    br.inputs["Color1"].default_value = (0.32, 0.078, 0.030, 1)
+    br.inputs["Color2"].default_value = (0.26, 0.063, 0.025, 1)
+    br.inputs["Mortar"].default_value = (0.45, 0.40, 0.36, 1)
+    br.inputs["Scale"].default_value = 1.0
+    br.inputs["Mortar Size"].default_value = 0.0095
+    br.inputs["Mortar Smooth"].default_value = 0.1
+    br.inputs["Bias"].default_value = 0.0
+    br.inputs["Brick Width"].default_value = 0.0677
+    br.inputs["Row Height"].default_value = 10.0
+    L.new(uv_node(nt), br.inputs["Vector"])
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 0.35
+    noise.inputs["Detail"].default_value = 3.0
+    L.new(uv_node(nt), noise.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs[0].default_value = 0.25
+    L.new(br.outputs["Color"], mix.inputs[6])
+    L.new(noise.outputs["Color"], mix.inputs[7])
+    L.new(mix.outputs[2], b.inputs["Base Color"])
+    L.new(b.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.29, 0.070, 0.028, 1)
+    return m
+
+
 def mat_grid_ceiling(name="KNOY2_Ceiling_AcousticGrid"):
     m, nt, out = _new_mat(name)
     L = nt.links
@@ -436,9 +472,15 @@ def make_materials():
     M = MATS
     M["brick"] = mat_brick()
     M["coping"] = principled("KNOY2_Coping_PaleCream", (0.62, 0.56, 0.44), 0.7)
-    M["bronze"] = principled("KNOY2_Metal_DarkBronze", (0.05, 0.035, 0.025), 0.4, 0.6)
+    # r02: near-black bronze anodised frames (close-ups); r01 (0.05, 0.035, 0.025)
+    M["bronze"] = principled("KNOY2_Metal_DarkBronze", (0.023, 0.018, 0.016), 0.35, 0.6)
     M["glass"] = mat_glass()
     M["louver"] = mat_louver()
+    M["soldier"] = mat_soldier()
+    M["cap_dark"] = principled("KNOY2_Coping_DarkMetal", (0.04, 0.03, 0.025), 0.45, 0.6)
+    M["door_tan"] = principled("KNOY2_Door_Tan_Painted", (0.45, 0.36, 0.24), 0.6, 0.1)
+    M["ada_blue"] = principled("KNOY2_Sign_Accessible_Blue", (0.02, 0.10, 0.45), 0.5)
+    M["walk"] = principled("KNOY2_Walk_Concrete", (0.33, 0.31, 0.27), 0.9)
     M["membrane"] = principled("KNOY2_Roof_Membrane_LightGrey", (0.55, 0.55, 0.53), 0.9)
     M["paint"] = principled("KNOY2_Interior_Paint_Warm", (0.70, 0.68, 0.62), 0.85)
     M["vct"] = mat_checker("KNOY2_Floor_VCT", (0.56, 0.54, 0.49), (0.44, 0.42, 0.38), 1 / 0.305, 0.45)
@@ -455,8 +497,9 @@ def make_materials():
     M["paver"] = principled("KNOY2_Roof_Pavers", (0.5, 0.48, 0.45), 0.85)
     M["rail"] = principled("KNOY2_Rail_Black", (0.02, 0.02, 0.02), 0.45, 0.5)
     M["letters"] = principled("KNOY2_Letters_BrushedAluminium", (0.8, 0.8, 0.82), 0.28, 1.0)
-    M["limestone"] = principled("KNOY2_Limestone_Cap", (0.6, 0.56, 0.48), 0.75)
-    M["soffit"] = principled("KNOY2_Soffit_DarkGrey", (0.13, 0.12, 0.11), 0.8)
+    M["limestone"] = principled("KNOY2_Limestone_Cap", (0.53, 0.52, 0.54), 0.75)
+    # r02: pale porch / recess soffit (p38, featured); r01 had a dark grey soffit
+    M["soffit"] = principled("KNOY2_Soffit_Pale", (0.55, 0.54, 0.52), 0.8)
     M["locker"] = principled("KNOY2_Locker_Blue", (0.04, 0.10, 0.32), 0.45, 0.3)
     M["bench_top"] = principled("KNOY2_LabBench_EpoxyTop", (0.025, 0.025, 0.025), 0.35)
     M["cabinet"] = principled("KNOY2_LabCabinet_Beige", (0.55, 0.5, 0.42), 0.6)
@@ -537,8 +580,8 @@ def build_walls(coll, root):
             u0, u1 = pan["u0"], pan["u1"]
         ui0 = u0 + G.dot(G.sub(pi, p), d)
         ui1 = u0 + G.dot(G.sub(qi, p), d)
-        holes = G.holes_for_panel(pan, ops)
-        nholes += len(holes)
+        holes = [h for h in G.holes_for_panel(pan, ops) if not h.get("inset")]  # r02: inset
+        nholes += len(holes)                       # strips sit in the recessed wall (build_recess)
 
         def outer(u, z, p=p, d=d, u0=u0):
             return (p[0] + d[0] * (u - u0), p[1] + d[1] * (u - u0), z)
@@ -575,6 +618,8 @@ def build_walls(coll, root):
         for h in holes:
             if h["kind"] == "overhead" and h["z0"] <= zb + 1e-3:
                 pass
+            if h["kind"] == "recess":      # r02: build_recess makes the recess soffit and returns
+                continue
             ua, ub = h["u0"], h["u1"]
             uia = ui0 if h["clip_start"] else ua
             uib = ui1 if h["clip_end"] else ub
@@ -591,16 +636,19 @@ def build_walls(coll, root):
                         M["brick"], normal=(-d[0], -d[1], 0))
         # coping on free tops
         if not pan["above"]:
-            # r02: thin metal coping on the 1-storey block (estimate: front face ~0.08-0.23 m in
-            # p38 / hist152 / featured; r01 had 0.42 m)
-            hc = 0.13 if pan["k"] == 1 else 0.30
+            # r02 (research section 4): pale painted-metal coping ~0.17 m high on the 1-3 storey
+            # east / NE terraces; dark bronze sheet-metal cap elsewhere (L4, R3_strip, penthouse,
+            # tower; height 0.09 m and overhang are estimates)
+            rin = G.roof_at(G.add(G.mul(G.add(p, q), 0.5), G.mul(ni, 0.3)))
+            pale = rin is not None and rin[0] in ("R1_NE", "R2_terr", "R3_terrNE")
+            hc, ov = (0.17, 0.04) if pale else (0.09, 0.01)
 
             def isect(base, e0, e1, d=d):
                 x = G.line_intersect(base, d, e0, G.sub(e1, e0))
                 return x if x is not None else base
-            c = [isect(G.add(p, G.mul(no, 0.04)), p, pi), isect(G.add(q, G.mul(no, 0.04)), q, qi),
-                 isect(G.add(qi, G.mul(ni, 0.04)), q, qi), isect(G.add(pi, G.mul(ni, 0.04)), p, pi)]
-            cop.prism(c, zt - hc, zt + 0.02, M["coping"])
+            c = [isect(G.add(p, G.mul(no, ov)), p, pi), isect(G.add(q, G.mul(no, ov)), q, qi),
+                 isect(G.add(qi, G.mul(ni, ov)), q, qi), isect(G.add(pi, G.mul(ni, ov)), p, pi)]
+            cop.prism(c, zt - hc, zt + 0.02, M["coping"] if pale else M["cap_dark"])
     log("walls: %d panels, %d holes" % (len(pans), nholes))
     return [mb.build(coll, root), cop.build(coll, root)]
 
@@ -1301,9 +1349,34 @@ _INSET_CACHE = {}
 
 
 def inset_polys(k, dist):
+    """Region k polygons offset inward by dist.  r02: on k = 1 the recessed edges
+    (G.RECESSED_EDGES: ENT/SED recess, W_N alcove) get their depth added, with two vertices
+    where collinear neighbours have different offsets (else G.offset_polygon semantics)."""
     key = (k, round(dist, 4))
     if key not in _INSET_CACHE:
-        _INSET_CACHE[key] = [G.offset_polygon(p, [-dist] * len(p)) for p in G.region_polys(k)]
+        out = []
+        for names in G.REGIONS.get(k, []):
+            n = len(names)
+            poly = G.pts(names)
+            offs = [dist + (G.RECESSED_EDGES.get((names[i], names[(i + 1) % n]), 0.0)
+                            if k == 1 else 0.0) for i in range(n)]
+            res = []
+            for i in range(n):
+                a, b, c = poly[i - 1], poly[i], poly[(i + 1) % n]
+                d1, d2 = G.unit(G.sub(b, a)), G.unit(G.sub(c, b))
+                o1, o2 = offs[i - 1], offs[i]
+                p1 = G.add(a, G.mul(G.n_in(d1), o1))
+                p2 = G.add(b, G.mul(G.n_in(d2), o2))
+                x = G.line_intersect(p1, d1, p2, d2)
+                if x is not None and G.length(G.sub(x, p2)) <= 5.0:
+                    res.append(x)
+                elif abs(o1 - o2) > 1e-9:   # collinear neighbours with a recess step
+                    res.append(G.add(b, G.mul(G.n_in(d1), o1)))
+                    res.append(p2)
+                else:
+                    res.append(p2)
+            out.append(res)
+        _INSET_CACHE[key] = out
     return _INSET_CACHE[key]
 
 

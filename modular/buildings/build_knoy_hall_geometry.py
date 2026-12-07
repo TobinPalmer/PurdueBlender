@@ -33,18 +33,21 @@ P = {"v%d" % i: xy for i, xy in enumerate(RING)}
 P.update({
     "P_w": (-16.95, 11.985),      # on v7->v8 (r01 west wall point; unused since r02)
     # r02 west wall after the 2020 demolition of the west bump (cam67 timeline, research
-    # Round 3): the wall steps out 1.29 m at y 6.67 (W_s1 on v4->P_w, v8 on W_s2->v9).
-    "W_s1": (-16.982, 6.67),
-    "W_s2": (-15.692, 6.67),
-    # r02 risers on D (estimate): L2/L3/L4 D strips have 10/19/28 panes (each storey adds
-    # 9 PITCH panes, ~0.30 m brick at the riser end); the Gateway p24 photo puts the L2
-    # riser near x 3.4.  The 45-degree NE riser lines through N1 / N3a are kept.
-    "S1": (3.42, -7.948),         # on D
-    "T32": (-2.40, -2.128),       # on D
-    "T43": (-8.2, 3.672),         # on D
-    "B21": (3.42, 2.97),
-    "B32": (-2.40, 10.0),
-    "B43": (-8.2, 17.0),
+    # Round 3).  It steps out 1.31 m at y 4.85 (research Round 3b / ANSWER 9 (b), commit
+    # 10d183b6: 2018 QL2 LiDAR wall step at y 4.65-5.0, p24 CAD Stair 2S02 north face y
+    # 5.0-5.3; y 6.67 was a vertex of the demolished bump).  W_s1 on v4->P_w, W_s2 on the
+    # v8->v9 line.
+    "W_s1": (-16.9924, 4.85),
+    "W_s2": (-15.6814, 4.85),
+    # r02 risers on D at the 2018 QL2 LiDAR parapet cliffs (ANSWER 9 (a), +-0.15 m): x 4.55,
+    # -1.95, -8.35 = 10-pane (30 ft) steps.  B points due north of them; the 45-degree NE
+    # riser lines to N1 / N3a / N4a are kept.
+    "S1": (4.55, -9.078),         # on D
+    "T32": (-1.95, -2.578),       # on D
+    "T43": (-8.35, 3.822),        # on D
+    "B21": (4.55, 4.100),
+    "B32": (-1.95, 10.450),
+    "B43": (-8.35, 16.8499),
     "N1": (16.859, 16.409),       # on v20->v21
     "N3a": (12.596, 24.996),      # on v18->v19
     "N4a": (8.3857, 33.5856),     # on v16->v17
@@ -52,8 +55,10 @@ P.update({
     "S4b": (-8.8, -16.0),
     "S4c": (-15.5042, -16.0),     # on v1->v2
     "PH_sw": (-16.9515, -3.75),   # on v3->v4
-    "PH_nw": (-16.9935, 4.65),    # on v4->P_w
-    "PH_n": (-9.178, 4.65),       # on D
+    # penthouse north wall flush with the west step (ANSWER 9 (b)/(d): PH_N at y ~4.85; cam67 /
+    # cam68 show W_3_4 rising unbroken into the penthouse NW corner): PH_nw = W_s1
+    "PH_nw": (-16.9924, 4.85),
+    "PH_n": (-9.378, 4.85),       # on D
     "PH_se": (-0.778, -3.75),     # on D
     "T_ne": (-5.1879, 26.6122),
     "T_sw": (-7.4901, 24.3098),
@@ -77,7 +82,7 @@ def _vs(a, b):
 _WEST = ["v2", "v3", "v4", "W_s1", "W_s2"]   # r02: no west bumps (v27/v1 lie on v26->v2)
 
 REGIONS = {
-    1: [["v26"] + _WEST + _vs(9, 21) + ["SEDr", "v22", "ENTr", "v23", "v24", "v25"]],
+    1: [["v26"] + _WEST + ["WA0", "WA1"] + _vs(9, 21) + ["SEDr", "v22", "ENTr", "v23", "v24", "v25"]],
     2: [["v26"] + _WEST + _vs(9, 20) + ["N1", "B21", "S1", "v23", "v24", "v25"]],
     3: [["v26"] + _WEST + _vs(9, 18) + ["N3a", "B32", "T32", "v23", "v24", "v25"]],
     4: [["S4a", "S4b", "S4c"] + _WEST + _vs(9, 16)
@@ -92,8 +97,8 @@ ROOFS = [  # name, storey whose roof it is, polygon, roof key
     ("R3_terrNE", 3, ["N4a", "v17", "v18", "N3a", "B32", "T32", "T43", "B43"], 3),
     ("R3_strip", 3, ["v26", "S4c", "S4b", "S4a"], 3),
     ("R4_south", 4, ["S4a", "S4b", "S4c", "v2", "v3", "PH_sw", "PH_se", "v23", "v24", "v25"], 4),
-    ("R4_north", 4, ["PH_nw", "W_s1", "W_s2", "v9", "v10", "T_sw", "T_ne", "v13", "v14", "v15",
-                     "v16", "N4a", "B43", "T43", "PH_n"], 4),
+    ("R4_north", 4, ["W_s2", "v9", "v10", "T_sw", "T_ne", "v13", "v14", "v15", "v16", "N4a",
+                     "B43", "T43", "PH_n"], 4),
     ("R5_PH", 5, ["PH_sw", "v4", "PH_nw", "PH_n", "PH_se"], 5),
     ("R5_T", 5, ["v10", "v11", "v12", "v13", "T_ne", "T_sw"], 5),
 ]
@@ -219,13 +224,30 @@ def region_polys(k):
     return [pts(r) for r in REGIONS.get(k, [])]
 
 
-# r02 ENT/SED L1 recess (0.50 m behind the fascia): its ends split R1 so that slabs and
-# interiors can stay behind the recessed wall (builder inset_polys uses RECESSED_EDGES).
+# r02 ENT/SED L1 recess (0.50 m behind the fascia) and the W_N west entrance alcove: their
+# ends split R1 so that slabs and interiors stay behind them (builder inset_polys adds the
+# RECESSED_EDGES depth to its inset on those R1 edges).
+RECESS_DEP = 0.50       # ENT/SED L1 recess depth
 RECESS_SED_U0 = 2.85    # SED: brick pier from v21 to here, recess from here to v22
 RECESS_ENT_U1 = 3.83    # ENT: recess from v22 to here, brick pier from here to the porch
 P["SEDr"] = add(P["v21"], mul(unit(sub(P["v22"], P["v21"])), RECESS_SED_U0))
 P["ENTr"] = add(P["v22"], mul(unit(sub(P["v23"], P["v22"])), RECESS_ENT_U1))
-RECESSED_EDGES = {("SEDr", "v22"), ("v22", "ENTr")}
+# W_N entrance alcove (ANSWER 9 (d): flickr_69087768, cam67): y 12.5..16.2, recessed about
+# 1.2-1.5 m (mid value used), brick lintel head z 2.65-2.75, 4 leaves, no transom.
+ALCOVE_Y = (12.5, 16.2)
+ALCOVE_DEP = 1.35
+ALCOVE_HEAD_Z = 2.70
+
+
+def _on_wn(y):
+    a, b = P["W_s2"], P["v9"]
+    return add(a, mul(sub(b, a), (y - a[1]) / (b[1] - a[1])))
+
+
+P["WA0"] = _on_wn(ALCOVE_Y[0])
+P["WA1"] = _on_wn(ALCOVE_Y[1])
+RECESSED_EDGES = {("SEDr", "v22"): RECESS_DEP, ("v22", "ENTr"): RECESS_DEP,
+                  ("WA0", "WA1"): ALCOVE_DEP}
 
 
 def roof_polys():
@@ -298,7 +320,6 @@ PORCH_U0 = 5.73
 STORE_DEP = 2.80        # storefront plane, depth behind the ENT face
 DIAG_END = (7.30, -12.25)
 FASCIA_Z = (3.38, 6.27)  # fascia band over porch and recess: bottom z, coping top z
-RECESS_DEP = 0.50       # ENT/SED L1 recess depth
 
 
 def ramp_u():
@@ -313,8 +334,9 @@ def porch_u():
 
 
 def openings():
-    """r02 schedule: pane counts on the PITCH module from research Round 3 (dossier README);
-    estimate=True marks positions or sizes the photos do not resolve."""
+    """r02 schedule: pane counts on the PITCH module from research Round 3 and Round 3b
+    (dossier README sections 3 and 5); estimate=True marks positions or sizes the photos do
+    not resolve."""
     o = []
     L = face_len
     for k in (1, 2, 3, 4):                       # SB_E: 24-pane strips
@@ -322,7 +344,7 @@ def openings():
     o.append(centred("CH_A", 1, 6))
     for k in (2, 3, 4):                          # chamfer: wraps from D at v23
         o.append(strip("CH_A", k, 0.0, 7.85, 8, corner_start="D"))
-    for k, n in ((2, 10), (3, 19), (4, 28)):     # D: each storey adds 9 panes
+    for k, n in ((2, 8), (3, 18), (4, 28)):      # D: 10-pane steps, ~0.5 m jamb at the riser
         o.append(strip("D", k, L("D") - n * PITCH, L("D"), n, corner_end="CH_A"))
     # ENT/SED L1: recessed band under the fascia.  Dark glass z 2.50-3.29 (mean of three
     # photo readings, featured / p38 / hist152; research gives 2.40-3.35) with the brick
@@ -352,11 +374,12 @@ def openings():
     o.append(strip("NW_13_14", 1, 4.25, 17.97, 15))
     for k in (2, 3, 4):
         o.append(strip("NW_13_14", k, 0.60, 17.97, 19))
-    # west entrance on the post-2020 wall (leaf count and height are estimates)
-    o.append(_opening("W_N", 1, 7.83, 11.83, FFL[1], FFL[1] + 2.70, 4, "entrance",
-                      estimate=True))
-    for k in (2, 3, 4):
-        o.append(strip("W_N", k, 0.83, 17.33, 18))
+    # west entrance alcove on the post-2020 wall (ANSWER 9 (d); alcove depth is an estimate)
+    o.append(_opening("W_N", 1, length(sub(P["WA0"], P["W_s2"])),
+                      length(sub(P["WA1"], P["W_s2"])), FFL[1], ALCOVE_HEAD_Z, 4, "entrance",
+                      alcove=ALCOVE_DEP, estimate=True))
+    for k in (2, 3, 4):                          # 18 panes, ~1.76 m piers at both ends
+        o.append(centred("W_N", k, 18))
     o.append(_opening("S", 1, 1.4, 3.2, FFL[1], FFL[1] + 2.25, 2, "door", estimate=True))
     for k in (1, 2, 3):
         o.append(strip("S", k, 6.91, 31.60, 27))
@@ -369,11 +392,12 @@ def openings():
     o.append(_opening("W3", 1, 13.8, 15.8, FFL[1], FFL[1] + 2.40, 2, "door", estimate=True))
     o.append(strip("W3", 1, 18.2, 31.0, 14))
     o.append(strip("W3", 3, 5.6, 31.2, 28))
-    # roof-access doors and the penthouse louver (positions are estimates)
-    o.append(_opening("PH_N", 5, 1.2, 2.15, ROOF_Z[4] + 0.2, ROOF_Z[4] + 2.3, 1, "door",
-                      tan=True, estimate=True))
-    o.append(_opening("PH_N", 5, 3.0, 4.2, ROOF_Z[4] + 0.9, ROOF_Z[4] + 1.8, 1, "louver",
-                      estimate=True))
+    # penthouse door and louver are on PH_S facing R4_south; PH_N is blank brick (ANSWER 9
+    # (d): cam67 / cam68).  PH_S runs west from PH_se, so u = PH_se.x - x.
+    phx = P["PH_se"][0]
+    o.append(_opening("PH_S", 5, phx + 10.85, phx + 11.80, ROOF_Z[4], ROOF_Z[4] + 2.10, 1,
+                      "door", tan=True))
+    o.append(_opening("PH_S", 5, phx + 8.35, phx + 9.00, 20.60, 21.25, 1, "louver"))
     tw = L("TW_ne_sw")
     o.append(_opening("TW_ne_sw", 5, (tw - 0.95) / 2, (tw + 0.95) / 2, ROOF_Z[4] + 0.2,
                       ROOF_Z[4] + 2.3, 1, "door", tan=True, estimate=True))
@@ -585,8 +609,12 @@ def selftest():
         sp.sort()
         check(all(sp[i][1] <= sp[i + 1][0] + 1e-6 for i in range(len(sp) - 1)),
               "%s k%d openings do not overlap" % (f, k))
+    check(length(sub(P["PH_nw"], P["W_s1"])) < 1e-6, "PH_nw flush with the west step W_s1")
+    check(P["PH_n"][0] < P["T43"][0] < P["T32"][0] < P["PH_se"][0] < P["S1"][0],
+          "D order PH_n, T43, T32, PH_se, S1")
     for nm, a, b in (("W_s1", "v4", "P_w"), ("v8", "W_s2", "v9"), ("v27", "v26", "v2"),
-                     ("v1", "v26", "v2"), ("S4c", "v26", "v2"), ("PH_nw", "v4", "W_s1")):
+                     ("v1", "v26", "v2"), ("S4c", "v26", "v2"), ("WA0", "W_s2", "v9"),
+                     ("WA1", "W_s2", "v9")):
         t, dist = seg_param(P[nm], P[a], P[b])
         check(dist < 0.01 and 0.0 < t < 1.0, "%s on %s->%s (off %.4f m)" % (nm, a, b, dist))
     for lo, hi in (("S1", "B21"), ("T32", "B32"), ("T43", "B43")):

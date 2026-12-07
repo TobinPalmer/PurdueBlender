@@ -1,0 +1,7578 @@
+{
+"blend": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\knoy_hall\\review_r01\\knoy_hall_r01_copy.blend",
+"scenes": [
+"Building_knoy_hall"
+],
+"collections": {
+"00_Inspection_Cameras": 6,
+"Asset_knoy_hall": 228,
+"KNOY_TypicalPlan_Doors_L2-L4": 37,
+"KNOY_TypicalPlan_StairRuns_L2-L4": 9,
+"KNOY_TypicalPlan_WashroomFixtures_L2-L4": 39,
+"KNOY_UpperLevel_TypicalPartitions_L2-L4": 3
+},
+"objects": [
+{
+"name": "KNOY_Footprint_Reference_Wire",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Footprint_Reference_Wire",
+"bmin": [
+-22.462,
+-46.581,
+0.15
+],
+"bmax": [
+22.463,
+46.581,
+0.15
+],
+"mats": [
+"KNOY_Footprint_Reference_Wire_Mat"
+],
+"verts": 30,
+"polys": 0,
+"modifiers": []
+},
+{
+"name": "KNOY_Structural_Columns_And_Core",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Structural_Columns_And_Core",
+"bmin": [
+-11.639,
+-40.37,
+0.15
+],
+"bmax": [
+9.861,
+32.13,
+22.05
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 288,
+"polys": 144,
+"modifiers": []
+},
+{
+"name": "KNOY_Plaza_Paving_And_Site",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Plaza_Paving_And_Site",
+"bmin": [
+-28.462,
+-52.581,
+-0.05
+],
+"bmax": [
+28.463,
+52.581,
+-0.05
+],
+"mats": [
+"KNOY2_Plaza_Concrete_MidGrey"
+],
+"verts": 4,
+"polys": 2,
+"modifiers": []
+},
+{
+"name": "AssetRoot_knoy_hall",
+"type": "EMPTY",
+"parent": null,
+"hide_render": false,
+"data": null,
+"props": {
+"evidence_primary_plan_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"evidence_primary_plan_date": "2018-05-31; source retrieved 2026-10-24",
+"evidence_primary_plan_sheet": "PDF page 24; Typical Plan Levels 2-4; adjacent Existing Knoy Elevations",
+"evidence_vertical_levels": "Purdue planning study labels existing Knoy Levels 1-4 at 14 ft 8 in floor-to-floor (4.4704 m). This is planning-study evidence, not as-built survey.",
+"evidence_vertical_uncertainty": "Current model has an additional slab named L5 and separate roof deck; this conflicts with the four numbered levels shown on the 2018 source. Do not treat the st",
+"evidence_plan_registration": "Plan crop manually matched to official Purdue GIS footprint using three perimeter controls; approx. +/-1 m; no printed plan scale or north arrow.",
+"evidence_plan_trace_status": "Typical upper-floor source is preserved in audit/complete_knoy/knoy_typical_plan_crop.png. Hand-registered approximate trace meshes for the Purdue 2018 Typical ",
+"evidence_source_file": "audit/complete_knoy/2018-05-31_knoy_massing_studies.pdf",
+"typical_upper_plan_modeled": "PDF page 24 typical Levels 2-4 raster trace; 179 retained segments per level, local GIS registration +/-1m.",
+"typical_upper_plan_model_collection": "KNOY_UpperLevel_TypicalPartitions_L2-L4",
+"typical_upper_plan_partition_height": "2.8m illustrative estimate; only plan location is source-derived, height is not shown.",
+"evidence_basement_status": "Purdue Polytechnic Building Emergency Plan identifies LOWER BASEMENT and UPPER BASEMENT zones in the building. This confirms two basement-level zones are in use",
+"evidence_elevator_status": "Purdue IT printer locator entry knoy1h01-1 says the first-floor printer is near the back entrance next to LMBS and near elevators. This confirms first-floor ele",
+"evidence_interior_source_urls_r14": "https://old.polytechnic.purdue.edu/schools/engineering-technology/safety-training/building-emergency-plan; https://service.purdue.edu/TDClient/32/Purdue/KB/Prin",
+"evidence_r14_retrieval_date": "2026-10-24"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_00",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_00",
+"bmin": [
+-7.692,
+-41.385,
+0.45
+],
+"bmax": [
+9.948,
+-41.255,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_01",
+"bmin": [
+-9.647,
+-38.98,
+0.45
+],
+"bmax": [
+-9.517,
+8.73,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_02",
+"bmin": [
+12.781,
+-38.98,
+0.45
+],
+"bmax": [
+12.911,
+-24.68,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_03",
+"bmin": [
+9.379,
+-22.34,
+0.45
+],
+"bmax": [
+9.509,
+-15.06,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_04",
+"bmin": [
+0.703,
+-6.58,
+0.45
+],
+"bmax": [
+1.48,
+-5.785,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_05",
+"bmin": [
+1.333,
+-1.585,
+0.45
+],
+"bmax": [
+13.649,
+11.375,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_06",
+"bmin": [
+-1.061,
+13.755,
+0.45
+],
+"bmax": [
+11.885,
+27.235,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_07",
+"bmin": [
+1.081,
+29.485,
+0.45
+],
+"bmax": [
+8.987,
+37.765,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_08",
+"bmin": [
+-6.81,
+-35.795,
+0.45
+],
+"bmax": [
+0.54,
+-35.665,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_09",
+"bmin": [
+-6.81,
+-27.995,
+0.45
+],
+"bmax": [
+0.54,
+-27.865,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_10",
+"bmin": [
+-6.81,
+-16.165,
+0.45
+],
+"bmax": [
+-4.437,
+-16.035,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_11",
+"bmin": [
+0.685,
+-27.93,
+0.45
+],
+"bmax": [
+0.815,
+-23.255,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_12",
+"bmin": [
+5.095,
+-27.93,
+0.45
+],
+"bmax": [
+5.225,
+-23.255,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_13",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_13",
+"bmin": [
+3.396,
+-25.135,
+0.45
+],
+"bmax": [
+5.139,
+-25.005,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_14",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_14",
+"bmin": [
+-6.81,
+-10.055,
+0.45
+],
+"bmax": [
+-4.5,
+-9.925,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_15",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_15",
+"bmin": [
+-6.81,
+-5.245,
+0.45
+],
+"bmax": [
+-4.626,
+-5.115,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_16",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_16",
+"bmin": [
+-6.81,
+-0.565,
+0.45
+],
+"bmax": [
+-4.92,
+-0.435,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_17",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_17",
+"bmin": [
+2.971,
+0.235,
+0.45
+],
+"bmax": [
+7.928,
+5.343,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_18",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_18",
+"bmin": [
+0.199,
+3.225,
+0.45
+],
+"bmax": [
+5.156,
+8.333,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_19",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_19",
+"bmin": [
+-2.699,
+6.475,
+0.45
+],
+"bmax": [
+2.261,
+11.646,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_20",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_20",
+"bmin": [
+-5.597,
+9.465,
+0.45
+],
+"bmax": [
+-0.637,
+14.636,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_21",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_21",
+"bmin": [
+-8.494,
+12.974,
+0.45
+],
+"bmax": [
+-3.54,
+18.021,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_22",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_22",
+"bmin": [
+-0.632,
+2.575,
+0.45
+],
+"bmax": [
+5.459,
+8.853,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_23",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_23",
+"bmin": [
+2.329,
+5.435,
+0.45
+],
+"bmax": [
+8.357,
+11.648,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_24",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_24",
+"bmin": [
+5.29,
+8.425,
+0.45
+],
+"bmax": [
+11.381,
+14.703,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_25",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_25",
+"bmin": [
+3.778,
+16.745,
+0.45
+],
+"bmax": [
+8.357,
+21.463,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_26",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_26",
+"bmin": [
+6.679,
+19.865,
+0.45
+],
+"bmax": [
+11.254,
+24.521,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_08_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_08_AccessSide",
+"bmin": [
+1.59,
+-35.795,
+0.45
+],
+"bmax": [
+8.94,
+-35.665,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_09_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_09_AccessSide",
+"bmin": [
+1.59,
+-27.995,
+0.45
+],
+"bmax": [
+8.94,
+-27.865,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_10_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_10_AccessSide",
+"bmin": [
+-3.387,
+-16.165,
+0.45
+],
+"bmax": [
+-1.014,
+-16.035,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_11_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_11_AccessSide",
+"bmin": [
+0.685,
+-22.205,
+0.45
+],
+"bmax": [
+0.815,
+-17.53,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_12_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_12_AccessSide",
+"bmin": [
+5.095,
+-22.205,
+0.45
+],
+"bmax": [
+5.225,
+-17.53,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_13_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_13_AccessSide",
+"bmin": [
+6.189,
+-25.135,
+0.45
+],
+"bmax": [
+7.932,
+-25.005,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_14_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_14_AccessSide",
+"bmin": [
+-3.45,
+-10.055,
+0.45
+],
+"bmax": [
+-1.14,
+-9.925,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_15_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_15_AccessSide",
+"bmin": [
+-3.576,
+-5.245,
+0.45
+],
+"bmax": [
+-1.392,
+-5.115,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_17_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_17_AccessSide",
+"bmin": [
+8.566,
+6.007,
+0.45
+],
+"bmax": [
+13.523,
+11.115,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_18_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_18_AccessSide",
+"bmin": [
+5.794,
+8.997,
+0.45
+],
+"bmax": [
+10.751,
+14.105,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_19_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_19_AccessSide",
+"bmin": [
+2.893,
+12.314,
+0.45
+],
+"bmax": [
+7.853,
+17.485,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_20_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_20_AccessSide",
+"bmin": [
+-0.005,
+15.304,
+0.45
+],
+"bmax": [
+4.955,
+20.475,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_21_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_21_AccessSide",
+"bmin": [
+-2.898,
+18.679,
+0.45
+],
+"bmax": [
+2.056,
+23.726,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_22_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_22_AccessSide",
+"bmin": [
+-7.361,
+9.517,
+0.45
+],
+"bmax": [
+-1.27,
+15.795,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_23_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_23_AccessSide",
+"bmin": [
+-4.337,
+12.312,
+0.45
+],
+"bmax": [
+1.691,
+18.525,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_24_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_24_AccessSide",
+"bmin": [
+-1.439,
+15.367,
+0.45
+],
+"bmax": [
+4.652,
+21.645,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_25_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_25_AccessSide",
+"bmin": [
+-1.439,
+22.127,
+0.45
+],
+"bmax": [
+3.14,
+26.845,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY_Ground_TracePartition_26_AccessSide",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Ground_TracePartition_26_AccessSide",
+"bmin": [
+1.46,
+25.179,
+0.45
+],
+"bmax": [
+6.036,
+29.836,
+3.47
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"evidence": "Liu dissertation Fig3.19d manual raster trace",
+"uncertainty_m": 1.5,
+"access_opening_status": "Provisional1.05m central access gap; exact door location unverified"
+}
+},
+{
+"name": "KNOY2_Exterior_Brick_Walls",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Exterior_Brick_Walls",
+"bmin": [
+-22.462,
+-46.581,
+-0.15
+],
+"bmax": [
+22.463,
+46.581,
+23.45
+],
+"mats": [
+"KNOY2_Brick_RedBrown",
+"KNOY2_Interior_Paint_Warm"
+],
+"verts": 1914,
+"polys": 1565,
+"modifiers": []
+},
+{
+"name": "KNOY2_Parapet_Copings",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Parapet_Copings",
+"bmin": [
+-22.503,
+-46.622,
+4.8
+],
+"bmax": [
+22.521,
+46.638,
+23.47
+],
+"mats": [
+"KNOY2_Coping_PaleCream"
+],
+"verts": 260,
+"polys": 286,
+"modifiers": []
+},
+{
+"name": "KNOY2_Glazing_Glass",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Glazing_Glass",
+"bmin": [
+-21.919,
+-46.413,
+1.4
+],
+"bmax": [
+21.031,
+45.758,
+16.16
+],
+"mats": [
+"KNOY2_Glass_BronzeTint"
+],
+"verts": 222,
+"polys": 57,
+"modifiers": []
+},
+{
+"name": "KNOY2_Glazing_Bronze_Frames",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Glazing_Bronze_Frames",
+"bmin": [
+-21.96,
+-46.598,
+0.0
+],
+"bmax": [
+21.153,
+45.886,
+16.16
+],
+"mats": [
+"KNOY2_Metal_DarkBronze"
+],
+"verts": 4928,
+"polys": 3996,
+"modifiers": []
+},
+{
+"name": "KNOY2_Doors_Exterior",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Doors_Exterior",
+"bmin": [
+-21.92,
+-29.537,
+0.0
+],
+"bmax": [
+17.411,
+33.293,
+3.6
+],
+"mats": [
+"KNOY2_Door_HollowMetal_Bronze",
+"KNOY2_OverheadDoor_Grey"
+],
+"verts": 88,
+"polys": 66,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Porch",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Porch",
+"bmin": [
+5.294,
+-13.224,
+0.0
+],
+"bmax": [
+10.103,
+-8.003,
+3.45
+],
+"mats": [
+"KNOY2_Roof_Pavers",
+"KNOY2_Brick_RedBrown",
+"KNOY2_Soffit_DarkGrey",
+"KNOY2_Coping_PaleCream",
+"KNOY2_Metal_DarkBronze",
+"KNOY2_Interior_Paint_Warm"
+],
+"verts": 82,
+"polys": 66,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Storefront_Glass",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Storefront_Glass",
+"bmin": [
+5.495,
+-12.739,
+0.455
+],
+"bmax": [
+7.431,
+-8.523,
+3.28
+],
+"mats": [
+"KNOY2_Glass_BronzeTint"
+],
+"verts": 8,
+"polys": 2,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Storefront_Frames",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Storefront_Frames",
+"bmin": [
+5.455,
+-12.74,
+0.455
+],
+"bmax": [
+7.519,
+-8.523,
+3.28
+],
+"mats": [
+"KNOY2_Metal_DarkBronze",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 176,
+"polys": 144,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Letters",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Letters",
+"bmin": [
+10.051,
+-14.3,
+4.325
+],
+"bmax": [
+10.145,
+-6.9,
+4.775
+],
+"mats": [
+"KNOY2_Letters_BrushedAluminium"
+],
+"verts": 16976,
+"polys": 12672,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Ramp_And_Walls",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Ramp_And_Walls",
+"bmin": [
+-24.158,
+-29.31,
+-0.05
+],
+"bmax": [
+21.678,
+35.203,
+3.15
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Brick_RedBrown",
+"KNOY2_Limestone_Cap",
+"KNOY2_Planter_Soil",
+"KNOY2_Planter_Pot",
+"KNOY2_Metal_DarkBronze"
+],
+"verts": 276,
+"polys": 232,
+"modifiers": []
+},
+{
+"name": "KNOY2_Entrance_Pipe_Rails",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Entrance_Pipe_Rails",
+"bmin": [
+10.223,
+-19.467,
+0.565
+],
+"bmax": [
+21.435,
+-8.08,
+1.45
+],
+"mats": [
+"KNOY2_Rail_Black"
+],
+"verts": 192,
+"polys": 152,
+"modifiers": []
+},
+{
+"name": "KNOY2_Roof_Slabs_Membrane",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Roof_Slabs_Membrane",
+"bmin": [
+-22.259,
+-46.377,
+4.1
+],
+"bmax": [
+22.172,
+46.297,
+22.4
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Roof_Membrane_LightGrey"
+],
+"verts": 146,
+"polys": 93,
+"modifiers": []
+},
+{
+"name": "KNOY2_Roof_PV_28_Modules",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Roof_PV_28_Modules",
+"bmin": [
+-5.79,
+-41.99,
+19.198
+],
+"bmax": [
+8.19,
+-39.889,
+21.75
+],
+"mats": [
+"KNOY2_PV_Module",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 224,
+"polys": 168,
+"modifiers": []
+},
+{
+"name": "KNOY2_Roof_PV_AFrame_Racking",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Roof_PV_AFrame_Racking",
+"bmin": [
+-5.8,
+-42.2,
+18.73
+],
+"bmax": [
+8.2,
+-39.679,
+21.748
+],
+"mats": [
+"KNOY2_Aluminium_Silver"
+],
+"verts": 336,
+"polys": 252,
+"modifiers": []
+},
+{
+"name": "KNOY2_Roof_SolarThermal_And_Pavers",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Roof_SolarThermal_And_Pavers",
+"bmin": [
+-5.0,
+-39.4,
+18.73
+],
+"bmax": [
+8.6,
+-35.6,
+20.457
+],
+"mats": [
+"KNOY2_Roof_Pavers",
+"KNOY2_SolarThermal_Collector",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 328,
+"polys": 246,
+"modifiers": []
+},
+{
+"name": "KNOY2_Roof_Mechanical_Units",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Roof_Mechanical_Units",
+"bmin": [
+-13.65,
+-25.4,
+5.32
+],
+"bmax": [
+8.2,
+25.83,
+28.56
+],
+"mats": [
+"KNOY2_RTU_Metal",
+"KNOY2_Rooftop_Unit_White",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 84,
+"polys": 60,
+"modifiers": []
+},
+{
+"name": "KNOY2_Flags_US_Indiana",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Flags_US_Indiana",
+"bmin": [
+-6.69,
+25.7,
+26.17
+],
+"bmax": [
+-5.19,
+25.75,
+28.15
+],
+"mats": [
+"KNOY2_Flag_US",
+"KNOY2_Flag_Indiana"
+],
+"verts": 8,
+"polys": 2,
+"modifiers": []
+},
+{
+"name": "KNOY_FloorSlab_L1_Ground",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_FloorSlab_L1_Ground",
+"bmin": [
+-22.259,
+-46.377,
+0.15
+],
+"bmax": [
+22.172,
+46.297,
+0.45
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Floor_VCT"
+],
+"verts": 58,
+"polys": 31,
+"modifiers": []
+},
+{
+"name": "KNOY_FloorSlab_L2",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_FloorSlab_L2",
+"bmin": [
+-16.805,
+-46.377,
+4.62
+],
+"bmax": [
+17.879,
+46.297,
+4.92
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Floor_VCT"
+],
+"verts": 76,
+"polys": 122,
+"modifiers": []
+},
+{
+"name": "KNOY_FloorSlab_L3",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_FloorSlab_L3",
+"bmin": [
+-16.805,
+-46.377,
+9.09
+],
+"bmax": [
+16.726,
+46.297,
+9.39
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Floor_VCT"
+],
+"verts": 74,
+"polys": 116,
+"modifiers": []
+},
+{
+"name": "KNOY_FloorSlab_L4",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_FloorSlab_L4",
+"bmin": [
+-16.805,
+-46.258,
+13.56
+],
+"bmax": [
+16.726,
+46.297,
+13.86
+],
+"mats": [
+"KNOY2_Concrete",
+"KNOY2_Floor_VCT"
+],
+"verts": 68,
+"polys": 110,
+"modifiers": []
+},
+{
+"name": "KNOY_FloorSlab_L5_Penthouse_Tower",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_FloorSlab_L5_Penthouse_Tower",
+"bmin": [
+-16.805,
+-3.55,
+18.03
+],
+"bmax": [
+-1.261,
+33.134,
+18.33
+],
+"mats": [
+"KNOY2_Concrete"
+],
+"verts": 22,
+"polys": 15,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_L1",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_L1",
+"bmin": [
+-22.056,
+-46.174,
+3.45
+],
+"bmax": [
+21.882,
+46.013,
+3.45
+],
+"mats": [
+"KNOY2_Ceiling_AcousticGrid"
+],
+"verts": 41,
+"polys": 45,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_Troffers_L1",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_Troffers_L1",
+"bmin": [
+-20.6,
+-42.662,
+3.44
+],
+"bmax": [
+18.278,
+40.224,
+3.44
+],
+"mats": [
+"KNOY2_Light_Troffer"
+],
+"verts": 896,
+"polys": 224,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_L2",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_L2",
+"bmin": [
+-16.605,
+-46.174,
+7.92
+],
+"bmax": [
+17.59,
+46.013,
+7.92
+],
+"mats": [
+"KNOY2_Ceiling_AcousticGrid"
+],
+"verts": 38,
+"polys": 42,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_Troffers_L2",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_Troffers_L2",
+"bmin": [
+-15.6,
+-45.095,
+7.91
+],
+"bmax": [
+15.6,
+40.224,
+7.91
+],
+"mats": [
+"KNOY2_Light_Troffer"
+],
+"verts": 788,
+"polys": 197,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_L3",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_L3",
+"bmin": [
+-16.605,
+-46.174,
+12.39
+],
+"bmax": [
+16.523,
+46.013,
+12.39
+],
+"mats": [
+"KNOY2_Ceiling_AcousticGrid"
+],
+"verts": 36,
+"polys": 40,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_Troffers_L3",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_Troffers_L3",
+"bmin": [
+-15.6,
+-45.095,
+12.38
+],
+"bmax": [
+15.6,
+40.224,
+12.38
+],
+"mats": [
+"KNOY2_Light_Troffer"
+],
+"verts": 696,
+"polys": 174,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_L4",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_L4",
+"bmin": [
+-16.605,
+-46.054,
+16.86
+],
+"bmax": [
+16.523,
+46.013,
+16.86
+],
+"mats": [
+"KNOY2_Ceiling_AcousticGrid"
+],
+"verts": 22,
+"polys": 1,
+"modifiers": []
+},
+{
+"name": "KNOY2_Ceiling_Troffers_L4",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Ceiling_Troffers_L4",
+"bmin": [
+-15.6,
+-44.8,
+16.85
+],
+"bmax": [
+15.6,
+40.224,
+16.85
+],
+"mats": [
+"KNOY2_Light_Troffer"
+],
+"verts": 504,
+"polys": 126,
+"modifiers": []
+},
+{
+"name": "KNOY2_Elevator_Shaft_CMU",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Elevator_Shaft_CMU",
+"bmin": [
+-9.5,
+-5.8,
+0.45
+],
+"bmax": [
+-7.7,
+-3.6,
+17.4
+],
+"mats": [
+"KNOY2_CMU_Painted",
+"KNOY2_Concrete"
+],
+"verts": 64,
+"polys": 60,
+"modifiers": []
+},
+{
+"name": "KNOY2_Elevator_Doors",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Elevator_Doors",
+"bmin": [
+-7.78,
+-5.33,
+0.45
+],
+"bmax": [
+-7.68,
+-4.07,
+16.07
+],
+"mats": [
+"KNOY2_Aluminium_Silver"
+],
+"verts": 144,
+"polys": 120,
+"modifiers": []
+},
+{
+"name": "KNOY2_Lobby_Terrazzo_Floor",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Lobby_Terrazzo_Floor",
+"bmin": [
+1.032,
+-14.304,
+0.456
+],
+"bmax": [
+9.645,
+-6.904,
+0.456
+],
+"mats": [
+"KNOY2_Floor_Terrazzo"
+],
+"verts": 10,
+"polys": 3,
+"modifiers": []
+},
+{
+"name": "KNOY2_Lobby_Brick_Walls_And_Piers",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Lobby_Brick_Walls_And_Piers",
+"bmin": [
+1.029,
+-14.604,
+0.45
+],
+"bmax": [
+9.697,
+-6.603,
+3.45
+],
+"mats": [
+"KNOY2_Brick_RedBrown",
+"KNOY2_Interior_Paint_Warm"
+],
+"verts": 40,
+"polys": 30,
+"modifiers": []
+},
+{
+"name": "KNOY2_Lobby_Lockers_Blue",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Lobby_Lockers_Blue",
+"bmin": [
+3.491,
+-14.283,
+0.45
+],
+"bmax": [
+7.097,
+-13.797,
+2.28
+],
+"mats": [
+"KNOY2_Locker_Blue",
+"KNOY2_Rail_Black"
+],
+"verts": 112,
+"polys": 84,
+"modifiers": []
+},
+{
+"name": "KNOY2_Lobby_Rail_Blue",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Lobby_Rail_Blue",
+"bmin": [
+1.244,
+-14.282,
+0.45
+],
+"bmax": [
+3.117,
+-11.021,
+1.455
+],
+"mats": [
+"KNOY2_Rail_Blue"
+],
+"verts": 120,
+"polys": 90,
+"modifiers": []
+},
+{
+"name": "KNOY2_Lobby_Furniture",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Lobby_Furniture",
+"bmin": [
+1.232,
+-13.999,
+0.45
+],
+"bmax": [
+3.036,
+-6.99,
+1.33
+],
+"mats": [
+"KNOY2_Bench_Wood",
+"KNOY2_Rail_Black"
+],
+"verts": 472,
+"polys": 326,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-40.64,
+0.45
+],
+"bmax": [
+-5.68,
+-39.3,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-38.04,
+0.45
+],
+"bmax": [
+-5.68,
+-36.7,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-35.44,
+0.45
+],
+"bmax": [
+-5.68,
+-34.1,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-32.84,
+0.45
+],
+"bmax": [
+-5.68,
+-31.5,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-30.24,
+0.45
+],
+"bmax": [
+-5.68,
+-28.9,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-38.04,
+0.45
+],
+"bmax": [
+-1.68,
+-36.7,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-35.44,
+0.45
+],
+"bmax": [
+-1.68,
+-34.1,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-30.24,
+0.45
+],
+"bmax": [
+-1.68,
+-28.9,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-0.72,
+-38.04,
+0.45
+],
+"bmax": [
+2.32,
+-36.7,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-0.72,
+-35.44,
+0.45
+],
+"bmax": [
+2.32,
+-34.1,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-0.72,
+-30.24,
+0.45
+],
+"bmax": [
+2.32,
+-28.9,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-40.64,
+0.45
+],
+"bmax": [
+6.32,
+-39.3,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_13",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-38.04,
+0.45
+],
+"bmax": [
+6.32,
+-36.7,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_14",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-35.44,
+0.45
+],
+"bmax": [
+6.32,
+-34.1,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_15",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-32.84,
+0.45
+],
+"bmax": [
+6.32,
+-31.5,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_16",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-30.24,
+0.45
+],
+"bmax": [
+6.32,
+-28.9,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_17",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-38.04,
+0.45
+],
+"bmax": [
+10.32,
+-36.7,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_18",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-35.44,
+0.45
+],
+"bmax": [
+10.32,
+-34.1,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L1_19",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-30.24,
+0.45
+],
+"bmax": [
+10.32,
+-28.9,
+1.35
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-40.64,
+4.92
+],
+"bmax": [
+-5.68,
+-39.3,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-38.04,
+4.92
+],
+"bmax": [
+-5.68,
+-36.7,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-35.44,
+4.92
+],
+"bmax": [
+-5.68,
+-34.1,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-32.84,
+4.92
+],
+"bmax": [
+-5.68,
+-31.5,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-30.24,
+4.92
+],
+"bmax": [
+-5.68,
+-28.9,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-38.04,
+4.92
+],
+"bmax": [
+-1.68,
+-36.7,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-35.44,
+4.92
+],
+"bmax": [
+-1.68,
+-34.1,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-30.24,
+4.92
+],
+"bmax": [
+-1.68,
+-28.9,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-40.64,
+4.92
+],
+"bmax": [
+6.32,
+-39.3,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-38.04,
+4.92
+],
+"bmax": [
+6.32,
+-36.7,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-35.44,
+4.92
+],
+"bmax": [
+6.32,
+-34.1,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-32.84,
+4.92
+],
+"bmax": [
+6.32,
+-31.5,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L2_13",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-38.04,
+4.92
+],
+"bmax": [
+10.32,
+-36.7,
+5.82
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-40.64,
+9.39
+],
+"bmax": [
+-5.68,
+-39.3,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-38.04,
+9.39
+],
+"bmax": [
+-5.68,
+-36.7,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-35.44,
+9.39
+],
+"bmax": [
+-5.68,
+-34.1,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-32.84,
+9.39
+],
+"bmax": [
+-5.68,
+-31.5,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-8.72,
+-30.24,
+9.39
+],
+"bmax": [
+-5.68,
+-28.9,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-38.04,
+9.39
+],
+"bmax": [
+-1.68,
+-36.7,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-35.44,
+9.39
+],
+"bmax": [
+-1.68,
+-34.1,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-30.24,
+9.39
+],
+"bmax": [
+-1.68,
+-28.9,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-40.64,
+9.39
+],
+"bmax": [
+6.32,
+-39.3,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-38.04,
+9.39
+],
+"bmax": [
+6.32,
+-36.7,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-35.44,
+9.39
+],
+"bmax": [
+6.32,
+-34.1,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-32.84,
+9.39
+],
+"bmax": [
+6.32,
+-31.5,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L3_13",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-38.04,
+9.39
+],
+"bmax": [
+10.32,
+-36.7,
+10.29
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-38.04,
+13.86
+],
+"bmax": [
+-1.68,
+-36.7,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-35.44,
+13.86
+],
+"bmax": [
+-1.68,
+-34.1,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+-4.72,
+-30.24,
+13.86
+],
+"bmax": [
+-1.68,
+-28.9,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-40.64,
+13.86
+],
+"bmax": [
+6.32,
+-39.3,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-38.04,
+13.86
+],
+"bmax": [
+6.32,
+-36.7,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-35.44,
+13.86
+],
+"bmax": [
+6.32,
+-34.1,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+3.28,
+-32.84,
+13.86
+],
+"bmax": [
+6.32,
+-31.5,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_LabBench_L4_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_LabBench_Unit",
+"bmin": [
+7.28,
+-38.04,
+13.86
+],
+"bmax": [
+10.32,
+-36.7,
+14.76
+],
+"mats": [
+"KNOY2_LabCabinet_Beige",
+"KNOY2_LabBench_EpoxyTop",
+"KNOY2_Stool_Black",
+"KNOY2_Aluminium_Silver"
+],
+"verts": 128,
+"polys": 80,
+"modifiers": []
+},
+{
+"name": "KNOY2_Penthouse_AirHandlers",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY2_Penthouse_AirHandlers",
+"bmin": [
+-15.5,
+-3.0,
+18.33
+],
+"bmax": [
+-5.0,
+3.6,
+21.53
+],
+"mats": [
+"KNOY2_AHU_Galvanized"
+],
+"verts": 48,
+"polys": 36,
+"modifiers": []
+},
+{
+"name": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"bmin": [
+-16.622,
+-44.215,
+4.92
+],
+"bmax": [
+16.462,
+43.041,
+7.94
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 1408,
+"polys": 1056,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study; PDF page 24, Typical Plan Levels 2-4, review 2018-05-31.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_crop": "audit/complete_knoy/knoy_typical_plan_crop.png",
+"source_trace_json": "audit/complete_knoy/upper_plan_wall_trace.json",
+"trace_method": "Automated raster line extraction on the preserved plan crop: luminance <0.8 and chroma <0.16; straight runs along 0/45/90/135-degree axes, consolidated within 2",
+"trace_segment_count": 179,
+"source_registration": "Manual three-control affine registration to official GIS, approximately +/-1m; no printed scale/north arrow.",
+"partition_height_m": 2.8,
+"partition_height_status": "Estimated from existing L1 trace-wall convention; source plan does not state internal partition height.",
+"source_level": "L2",
+"floor_base_z_m": 4.481,
+"level_height_reference_m": 4.4704,
+"uncertainty": "Planning study is not an as-built drawing. Raster linework includes ambiguous short fixture/service-area marks; segments below 1.25m are omitted. Door openings "
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"bmin": [
+-16.622,
+-44.215,
+9.39
+],
+"bmax": [
+16.462,
+43.041,
+12.41
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 1248,
+"polys": 936,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study; PDF page 24, Typical Plan Levels 2-4, review 2018-05-31.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_crop": "audit/complete_knoy/knoy_typical_plan_crop.png",
+"source_trace_json": "audit/complete_knoy/upper_plan_wall_trace.json",
+"trace_method": "Automated raster line extraction on the preserved plan crop: luminance <0.8 and chroma <0.16; straight runs along 0/45/90/135-degree axes, consolidated within 2",
+"trace_segment_count": 179,
+"source_registration": "Manual three-control affine registration to official GIS, approximately +/-1m; no printed scale/north arrow.",
+"partition_height_m": 2.8,
+"partition_height_status": "Estimated from existing L1 trace-wall convention; source plan does not state internal partition height.",
+"source_level": "L3",
+"floor_base_z_m": 8.961,
+"level_height_reference_m": 4.4704,
+"uncertainty": "Planning study is not an as-built drawing. Raster linework includes ambiguous short fixture/service-area marks; segments below 1.25m are omitted. Door openings "
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"bmin": [
+-16.622,
+-43.292,
+13.86
+],
+"bmax": [
+16.462,
+43.041,
+16.88
+],
+"mats": [
+"KNOY_Ground_Painted_Partitions"
+],
+"verts": 1024,
+"polys": 768,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study; PDF page 24, Typical Plan Levels 2-4, review 2018-05-31.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_crop": "audit/complete_knoy/knoy_typical_plan_crop.png",
+"source_trace_json": "audit/complete_knoy/upper_plan_wall_trace.json",
+"trace_method": "Automated raster line extraction on the preserved plan crop: luminance <0.8 and chroma <0.16; straight runs along 0/45/90/135-degree axes, consolidated within 2",
+"trace_segment_count": 179,
+"source_registration": "Manual three-control affine registration to official GIS, approximately +/-1m; no printed scale/north arrow.",
+"partition_height_m": 2.8,
+"partition_height_status": "Estimated from existing L1 trace-wall convention; source plan does not state internal partition height.",
+"source_level": "L4",
+"floor_base_z_m": 13.442,
+"level_height_reference_m": 4.4704,
+"uncertainty": "Planning study is not an as-built drawing. Raster linework includes ambiguous short fixture/service-area marks; segments below 1.25m are omitted. Door openings "
+}
+},
+{
+"name": "KNOY_Stair_L2_L3_Core_A",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_A_Mesh",
+"bmin": [
+4.283,
+39.682,
+4.92
+],
+"bmax": [
+6.823,
+44.162,
+9.39
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L2_L3_Core_B",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_B_Mesh",
+"bmin": [
+-14.349,
+-5.841,
+4.92
+],
+"bmax": [
+-11.809,
+-1.361,
+9.39
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L2_L3_Core_C",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_C_Mesh",
+"bmin": [
+13.041,
+-45.378,
+4.92
+],
+"bmax": [
+15.581,
+-40.898,
+9.39
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L3_L4_Core_A",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L3_L4_Core_A_Mesh",
+"bmin": [
+4.283,
+39.682,
+9.39
+],
+"bmax": [
+6.823,
+44.162,
+13.86
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L3 to L4",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.481,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L3_L4_Core_B",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L3_L4_Core_B_Mesh",
+"bmin": [
+-14.349,
+-5.841,
+9.39
+],
+"bmax": [
+-11.809,
+-1.361,
+13.86
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L3 to L4",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.481,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L3_L4_Core_C",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L3_L4_Core_C_Mesh",
+"bmin": [
+13.041,
+-45.378,
+9.39
+],
+"bmax": [
+15.581,
+-40.898,
+13.86
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L3 to L4",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.481,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L1_L2_Core_A",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_A_Mesh",
+"bmin": [
+4.283,
+39.682,
+0.45
+],
+"bmax": [
+6.823,
+44.162,
+4.92
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L1_L2_Core_B",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_B_Mesh",
+"bmin": [
+-14.349,
+-5.841,
+0.45
+],
+"bmax": [
+-11.809,
+-1.361,
+4.92
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_Stair_L1_L2_Core_C",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_Stair_L2_L3_Core_C_Mesh",
+"bmin": [
+13.041,
+-45.378,
+0.45
+],
+"bmax": [
+15.581,
+-40.898,
+4.92
+],
+"mats": [
+"KNOY_Precast_Concrete"
+],
+"verts": 232,
+"polys": 174,
+"modifiers": [],
+"props": {
+"source": "Purdue College of Engineering Gateway Formation Study, 2018-05-31, PDF page 24, Typical Plan Levels 2-4.",
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_stair_core_pixel_box": "<bpy id property array [4]>",
+"source_stair_core_local_xy_center_m": "<bpy id property array [2]>",
+"source_stair_core_local_xy_box_size_m": "<bpy id property array [2]>",
+"levels_connected": "L2 to L3",
+"flight_count": 2,
+"risers_per_flight": 13,
+"floor_to_floor_height_m": 4.48,
+"geometry_status": "Illustrative switchback flights positioned in stair symbols visible on the typical plan. Exact riser/tread dimensions and finish are not dimensioned by the sour",
+"registration_uncertainty": "The three-control affine plan registration is approximate +/-1m; source drawing has no printed scale or north arrow."
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_1_Mesh",
+"bmin": [
+3.794,
+27.856,
+4.92
+],
+"bmax": [
+4.524,
+28.583,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 1,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.985,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_2_Mesh",
+"bmin": [
+-7.458,
+22.867,
+4.92
+],
+"bmax": [
+-6.786,
+23.535,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 2,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_3_Mesh",
+"bmin": [
+-5.084,
+11.913,
+4.92
+],
+"bmax": [
+-4.355,
+12.638,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 3,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.982,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_4_Mesh",
+"bmin": [
+-9.157,
+16.017,
+4.92
+],
+"bmax": [
+-8.483,
+16.687,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 4,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.905,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_5_Mesh",
+"bmin": [
+5.6,
+-17.405,
+4.92
+],
+"bmax": [
+6.273,
+-16.736,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 5,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_6_Mesh",
+"bmin": [
+3.01,
+-18.245,
+4.92
+],
+"bmax": [
+3.799,
+-17.46,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 6,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 1.067,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_7_Mesh",
+"bmin": [
+10.671,
+-25.287,
+4.92
+],
+"bmax": [
+10.731,
+-24.37,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 7,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_8_Mesh",
+"bmin": [
+-0.19,
+-7.491,
+4.92
+],
+"bmax": [
+-0.129,
+-6.574,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 8,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_9_Mesh",
+"bmin": [
+-9.941,
+4.661,
+4.92
+],
+"bmax": [
+-9.882,
+5.494,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 9,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.833,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_10_Mesh",
+"bmin": [
+-9.404,
+-24.482,
+4.92
+],
+"bmax": [
+-9.342,
+-23.483,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 10,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.999,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_11_Mesh",
+"bmin": [
+-12.534,
+23.605,
+4.92
+],
+"bmax": [
+-12.472,
+24.605,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 11,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.999,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_12_Mesh",
+"bmin": [
+-11.679,
+-26.19,
+4.92
+],
+"bmax": [
+-11.618,
+-25.273,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 12,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_13",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_13_Mesh",
+"bmin": [
+4.995,
+11.036,
+4.92
+],
+"bmax": [
+5.645,
+11.726,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 13,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_14",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_14_Mesh",
+"bmin": [
+1.625,
+7.442,
+4.92
+],
+"bmax": [
+2.331,
+8.191,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 14,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.985,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_TypicalPlan_Door_15",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanDoor_15_Mesh",
+"bmin": [
+3.136,
+35.224,
+4.92
+],
+"bmax": [
+3.73,
+35.854,
+7.02
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 15,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L2",
+"source_gap_width_estimate_m": 0.821,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_1_Mesh",
+"bmin": [
+3.794,
+27.856,
+9.39
+],
+"bmax": [
+4.524,
+28.583,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 1,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.985,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_2_Mesh",
+"bmin": [
+-7.458,
+22.867,
+9.39
+],
+"bmax": [
+-6.786,
+23.535,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 2,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_3_Mesh",
+"bmin": [
+-5.084,
+11.913,
+9.39
+],
+"bmax": [
+-4.355,
+12.638,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 3,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.982,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_4_Mesh",
+"bmin": [
+-9.157,
+16.017,
+9.39
+],
+"bmax": [
+-8.483,
+16.687,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 4,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.905,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_5_Mesh",
+"bmin": [
+5.6,
+-17.405,
+9.39
+],
+"bmax": [
+6.273,
+-16.736,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 5,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_6_Mesh",
+"bmin": [
+3.01,
+-18.245,
+9.39
+],
+"bmax": [
+3.799,
+-17.46,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 6,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 1.067,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_7_Mesh",
+"bmin": [
+10.671,
+-25.287,
+9.39
+],
+"bmax": [
+10.731,
+-24.37,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 7,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_8_Mesh",
+"bmin": [
+-0.19,
+-7.491,
+9.39
+],
+"bmax": [
+-0.129,
+-6.574,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 8,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_9_Mesh",
+"bmin": [
+-9.941,
+4.661,
+9.39
+],
+"bmax": [
+-9.882,
+5.494,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 9,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.833,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_10",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_10_Mesh",
+"bmin": [
+-9.404,
+-24.482,
+9.39
+],
+"bmax": [
+-9.342,
+-23.483,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 10,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.999,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_11_Mesh",
+"bmin": [
+-12.534,
+23.605,
+9.39
+],
+"bmax": [
+-12.472,
+24.605,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 11,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.999,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_12",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_12_Mesh",
+"bmin": [
+-11.679,
+-26.19,
+9.39
+],
+"bmax": [
+-11.618,
+-25.273,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 12,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L3_TypicalPlan_Door_15",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanDoor_15_Mesh",
+"bmin": [
+3.136,
+35.224,
+9.39
+],
+"bmax": [
+3.73,
+35.854,
+11.49
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 15,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L3",
+"source_gap_width_estimate_m": 0.821,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_2_Mesh",
+"bmin": [
+-7.458,
+22.867,
+13.86
+],
+"bmax": [
+-6.786,
+23.535,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 2,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_4_Mesh",
+"bmin": [
+-9.157,
+16.017,
+13.86
+],
+"bmax": [
+-8.483,
+16.687,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 4,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.905,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_5_Mesh",
+"bmin": [
+5.6,
+-17.405,
+13.86
+],
+"bmax": [
+6.273,
+-16.736,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 5,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.903,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_6_Mesh",
+"bmin": [
+3.01,
+-18.245,
+13.86
+],
+"bmax": [
+3.799,
+-17.46,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 6,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 1.067,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_7_Mesh",
+"bmin": [
+10.671,
+-25.287,
+13.86
+],
+"bmax": [
+10.731,
+-24.37,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 7,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_8_Mesh",
+"bmin": [
+-0.19,
+-7.491,
+13.86
+],
+"bmax": [
+-0.129,
+-6.574,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 8,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.916,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_09",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_9_Mesh",
+"bmin": [
+-9.941,
+4.661,
+13.86
+],
+"bmax": [
+-9.882,
+5.494,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 9,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.833,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_11",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_11_Mesh",
+"bmin": [
+-12.534,
+23.605,
+13.86
+],
+"bmax": [
+-12.472,
+24.605,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 11,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.999,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L4_TypicalPlan_Door_15",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanDoor_15_Mesh",
+"bmin": [
+3.136,
+35.224,
+13.86
+],
+"bmax": [
+3.73,
+35.854,
+15.96
+],
+"mats": [
+"KNOY_Interior_Door_Neutral_Estimate"
+],
+"verts": 8,
+"polys": 6,
+"modifiers": [],
+"props": {
+"source": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_page": 24,
+"source_plan_label": "Typical Plan Levels 2-4",
+"source_door_id": 15,
+"source_pixel_center": "<bpy id property array [2]>",
+"source_level": "L4",
+"source_gap_width_estimate_m": 0.821,
+"modeled_panel_height_estimate_m": 2.1,
+"modeled_panel_thickness_estimate_m": 0.045,
+"door_position_status": "Door opening/swing symbol located on source typical plan; panel shown in closed position for interior readability. Exact leaf swing and vertical dimensions are ",
+"material_status": "Render-only neutral placeholder; actual finish unknown.",
+"registration_uncertainty": "3 manually selected outline controls to official Purdue GIS; hand-affine fit, approximately +/-1m, not survey"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_A01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_A01_Mesh",
+"bmin": [
+-15.954,
+-5.357,
+5.69
+],
+"bmax": [
+-15.454,
+-4.857,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_A02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_A02_Mesh",
+"bmin": [
+-15.935,
+-6.44,
+5.69
+],
+"bmax": [
+-15.435,
+-5.94,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_A03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_A03_Mesh",
+"bmin": [
+-15.916,
+-7.522,
+5.69
+],
+"bmax": [
+-15.416,
+-7.022,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_A04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_A04_Mesh",
+"bmin": [
+-15.898,
+-8.605,
+5.69
+],
+"bmax": [
+-15.398,
+-8.105,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_A05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_A05_Mesh",
+"bmin": [
+-13.504,
+-5.433,
+5.13
+],
+"bmax": [
+-12.754,
+-4.853,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_A06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_A06_Mesh",
+"bmin": [
+-13.566,
+-6.517,
+5.13
+],
+"bmax": [
+-12.816,
+-5.937,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A06",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_A07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_A07_Mesh",
+"bmin": [
+-13.548,
+-7.599,
+5.13
+],
+"bmax": [
+-12.798,
+-7.019,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A07",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_A08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_A08_Mesh",
+"bmin": [
+-13.529,
+-8.682,
+5.13
+],
+"bmax": [
+-12.779,
+-8.102,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A08",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_B01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_B01_Mesh",
+"bmin": [
+-14.283,
+-13.157,
+5.69
+],
+"bmax": [
+-13.783,
+-12.657,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_B02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_B02_Mesh",
+"bmin": [
+-13.717,
+-13.147,
+5.69
+],
+"bmax": [
+-13.217,
+-12.647,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_Basin_B03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_Basin_B03_Mesh",
+"bmin": [
+-13.151,
+-13.137,
+5.69
+],
+"bmax": [
+-12.651,
+-12.637,
+5.91
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_B04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_B04_Mesh",
+"bmin": [
+-13.192,
+-14.173,
+5.13
+],
+"bmax": [
+-12.442,
+-13.593,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L2_PlanFixture_WC_B05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L2_PlanFixture_WC_B05_Mesh",
+"bmin": [
+-13.172,
+-15.339,
+5.13
+],
+"bmax": [
+-12.422,
+-14.759,
+5.79
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_A01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_A01_Mesh",
+"bmin": [
+-15.954,
+-5.357,
+10.16
+],
+"bmax": [
+-15.454,
+-4.857,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_A02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_A02_Mesh",
+"bmin": [
+-15.935,
+-6.44,
+10.16
+],
+"bmax": [
+-15.435,
+-5.94,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_A03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_A03_Mesh",
+"bmin": [
+-15.916,
+-7.522,
+10.16
+],
+"bmax": [
+-15.416,
+-7.022,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_A04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_A04_Mesh",
+"bmin": [
+-15.898,
+-8.605,
+10.16
+],
+"bmax": [
+-15.398,
+-8.105,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_A05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_A05_Mesh",
+"bmin": [
+-13.504,
+-5.433,
+9.6
+],
+"bmax": [
+-12.754,
+-4.853,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_A06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_A06_Mesh",
+"bmin": [
+-13.566,
+-6.517,
+9.6
+],
+"bmax": [
+-12.816,
+-5.937,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A06",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_A07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_A07_Mesh",
+"bmin": [
+-13.548,
+-7.599,
+9.6
+],
+"bmax": [
+-12.798,
+-7.019,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A07",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_A08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_A08_Mesh",
+"bmin": [
+-13.529,
+-8.682,
+9.6
+],
+"bmax": [
+-12.779,
+-8.102,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A08",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_B01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_B01_Mesh",
+"bmin": [
+-14.283,
+-13.157,
+10.16
+],
+"bmax": [
+-13.783,
+-12.657,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_B02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_B02_Mesh",
+"bmin": [
+-13.717,
+-13.147,
+10.16
+],
+"bmax": [
+-13.217,
+-12.647,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_Basin_B03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_Basin_B03_Mesh",
+"bmin": [
+-13.151,
+-13.137,
+10.16
+],
+"bmax": [
+-12.651,
+-12.637,
+10.38
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_B04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_B04_Mesh",
+"bmin": [
+-13.192,
+-14.173,
+9.6
+],
+"bmax": [
+-12.442,
+-13.593,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L3_PlanFixture_WC_B05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L3_PlanFixture_WC_B05_Mesh",
+"bmin": [
+-13.172,
+-15.339,
+9.6
+],
+"bmax": [
+-12.422,
+-14.759,
+10.26
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_A01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_A01_Mesh",
+"bmin": [
+-15.954,
+-5.357,
+14.63
+],
+"bmax": [
+-15.454,
+-4.857,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_A02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_A02_Mesh",
+"bmin": [
+-15.935,
+-6.44,
+14.63
+],
+"bmax": [
+-15.435,
+-5.94,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_A03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_A03_Mesh",
+"bmin": [
+-15.916,
+-7.522,
+14.63
+],
+"bmax": [
+-15.416,
+-7.022,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_A04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_A04_Mesh",
+"bmin": [
+-15.898,
+-8.605,
+14.63
+],
+"bmax": [
+-15.398,
+-8.105,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_A05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_A05_Mesh",
+"bmin": [
+-13.504,
+-5.433,
+14.07
+],
+"bmax": [
+-12.754,
+-4.853,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_A06",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_A06_Mesh",
+"bmin": [
+-13.566,
+-6.517,
+14.07
+],
+"bmax": [
+-12.816,
+-5.937,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A06",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_A07",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_A07_Mesh",
+"bmin": [
+-13.548,
+-7.599,
+14.07
+],
+"bmax": [
+-12.798,
+-7.019,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A07",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_A08",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_A08_Mesh",
+"bmin": [
+-13.529,
+-8.682,
+14.07
+],
+"bmax": [
+-12.779,
+-8.102,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "A08",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_B01",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_B01_Mesh",
+"bmin": [
+-14.283,
+-13.157,
+14.63
+],
+"bmax": [
+-13.783,
+-12.657,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B01",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_B02",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_B02_Mesh",
+"bmin": [
+-13.717,
+-13.147,
+14.63
+],
+"bmax": [
+-13.217,
+-12.647,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B02",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_Basin_B03",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_Basin_B03_Mesh",
+"bmin": [
+-13.151,
+-13.137,
+14.63
+],
+"bmax": [
+-12.651,
+-12.637,
+14.85
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 108,
+"polys": 118,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B03",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "basin",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_B04",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_B04_Mesh",
+"bmin": [
+-13.192,
+-14.173,
+14.07
+],
+"bmax": [
+-12.442,
+-13.593,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B04",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+},
+{
+"name": "KNOY_L4_PlanFixture_WC_B05",
+"type": "MESH",
+"parent": "AssetRoot_knoy_hall",
+"hide_render": false,
+"data": "KNOY_L4_PlanFixture_WC_B05_Mesh",
+"bmin": [
+-13.172,
+-15.339,
+14.07
+],
+"bmax": [
+-12.422,
+-14.759,
+14.73
+],
+"mats": [
+"KNOY_Washroom_Fixture_Neutral_Estimate"
+],
+"verts": 154,
+"polys": 166,
+"modifiers": [],
+"props": {
+"source_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+"source_plan_page": 24,
+"source_level_basis": "Typical Plan Levels 2-4; repeated on modeled Levels 2, 3, and 4.",
+"source_feature_id": "B05",
+"source_feature_pixel_center": "<bpy id property array [2]>",
+"interpreted_fixture_type": "toilet",
+"registration_uncertainty": "Manual three-control affine registration to official GIS, approximately +/-1 m; not surveyed.",
+"estimated_model_size_m": "<bpy id property array [3]>",
+"geometry_status": "Simplified 3D stand-in for a plan symbol. Fixture type/count interpretation is moderate confidence; exact size, height, plumbing, material, and current conditio"
+}
+}
+],
+"materials": {
+"KNOY2_AHU_Galvanized": {
+"users": 1,
+"base": [
+0.5,
+0.52,
+0.53,
+1.0
+],
+"rough": 0.45,
+"metal": 0.6,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Aluminium_Silver": {
+"users": 7,
+"base": [
+0.72,
+0.72,
+0.74,
+1.0
+],
+"rough": 0.35,
+"metal": 1.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Bench_Wood": {
+"users": 1,
+"base": [
+0.32,
+0.2,
+0.1,
+1.0
+],
+"rough": 0.6,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Brick_RedBrown": {
+"users": 4,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.88,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"BUMP",
+"MIX",
+"OUTPUT_MATERIAL",
+"TEX_BRICK",
+"TEX_COORD",
+"TEX_NOISE"
+]
+},
+"KNOY2_Ceiling_AcousticGrid": {
+"users": 4,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.95,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL",
+"TEX_BRICK",
+"TEX_COORD"
+]
+},
+"KNOY2_CMU_Painted": {
+"users": 1,
+"base": [
+0.62,
+0.6,
+0.55,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Concrete": {
+"users": 8,
+"base": [
+0.46,
+0.45,
+0.42,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Coping_PaleCream": {
+"users": 2,
+"base": [
+0.62,
+0.56,
+0.44,
+1.0
+],
+"rough": 0.7,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Door_HollowMetal_Bronze": {
+"users": 1,
+"base": [
+0.06,
+0.045,
+0.03,
+1.0
+],
+"rough": 0.5,
+"metal": 0.4,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Flag_Indiana": {
+"users": 1,
+"base": [
+0.03,
+0.05,
+0.22,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Flag_US": {
+"users": 1,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"MATH",
+"MIX",
+"OUTPUT_MATERIAL",
+"SEPXYZ",
+"TEX_COORD"
+]
+},
+"KNOY2_Floor_Terrazzo": {
+"users": 1,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.3,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL",
+"TEX_COORD",
+"TEX_VORONOI",
+"VALTORGB"
+]
+},
+"KNOY2_Floor_VCT": {
+"users": 4,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.45,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL",
+"TEX_CHECKER",
+"TEX_COORD"
+]
+},
+"KNOY2_Glass_BronzeTint": {
+"users": 2,
+"node_types": [
+"BSDF_GLOSSY",
+"BSDF_TRANSPARENT",
+"LAYER_WEIGHT",
+"MATH",
+"MIX_SHADER",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Interior_Paint_Warm": {
+"users": 3,
+"base": [
+0.7,
+0.68,
+0.62,
+1.0
+],
+"rough": 0.85,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_LabBench_EpoxyTop": {
+"users": 1,
+"base": [
+0.025,
+0.025,
+0.025,
+1.0
+],
+"rough": 0.35,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_LabCabinet_Beige": {
+"users": 1,
+"base": [
+0.55,
+0.5,
+0.42,
+1.0
+],
+"rough": 0.6,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Letters_BrushedAluminium": {
+"users": 1,
+"base": [
+0.8,
+0.8,
+0.82,
+1.0
+],
+"rough": 0.28,
+"metal": 1.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Light_Troffer": {
+"users": 4,
+"base": [
+0.9,
+0.9,
+0.88,
+1.0
+],
+"rough": 0.4,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 1.6,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Limestone_Cap": {
+"users": 1,
+"base": [
+0.6,
+0.56,
+0.48,
+1.0
+],
+"rough": 0.75,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Locker_Blue": {
+"users": 1,
+"base": [
+0.04,
+0.1,
+0.32,
+1.0
+],
+"rough": 0.45,
+"metal": 0.3,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Metal_DarkBronze": {
+"users": 4,
+"base": [
+0.05,
+0.035,
+0.025,
+1.0
+],
+"rough": 0.4,
+"metal": 0.6,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_OverheadDoor_Grey": {
+"users": 1,
+"base": [
+0.55,
+0.55,
+0.53,
+1.0
+],
+"rough": 0.6,
+"metal": 0.3,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Planter_Pot": {
+"users": 1,
+"base": [
+0.42,
+0.38,
+0.32,
+1.0
+],
+"rough": 0.8,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Planter_Soil": {
+"users": 1,
+"base": [
+0.06,
+0.045,
+0.03,
+1.0
+],
+"rough": 1.0,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Plaza_Concrete_MidGrey": {
+"users": 1,
+"base": [
+0.3,
+0.295,
+0.28,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_PV_Module": {
+"users": 1,
+"base": [
+0.018,
+0.025,
+0.05,
+1.0
+],
+"rough": 0.15,
+"metal": 0.2,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Rail_Black": {
+"users": 3,
+"base": [
+0.02,
+0.02,
+0.02,
+1.0
+],
+"rough": 0.45,
+"metal": 0.5,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Rail_Blue": {
+"users": 1,
+"base": [
+0.03,
+0.12,
+0.45,
+1.0
+],
+"rough": 0.4,
+"metal": 0.3,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Roof_Membrane_LightGrey": {
+"users": 1,
+"base": [
+0.55,
+0.55,
+0.53,
+1.0
+],
+"rough": 0.9,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Roof_Pavers": {
+"users": 2,
+"base": [
+0.5,
+0.48,
+0.45,
+1.0
+],
+"rough": 0.85,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Rooftop_Unit_White": {
+"users": 1,
+"base": [
+0.8,
+0.8,
+0.78,
+1.0
+],
+"rough": 0.5,
+"metal": 0.1,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_RTU_Metal": {
+"users": 1,
+"base": [
+0.62,
+0.62,
+0.6,
+1.0
+],
+"rough": 0.5,
+"metal": 0.4,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Soffit_DarkGrey": {
+"users": 1,
+"base": [
+0.13,
+0.12,
+0.11,
+1.0
+],
+"rough": 0.8,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_SolarThermal_Collector": {
+"users": 1,
+"base": [
+0.03,
+0.03,
+0.035,
+1.0
+],
+"rough": 0.25,
+"metal": 0.3,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY2_Stool_Black": {
+"users": 1,
+"base": [
+0.03,
+0.03,
+0.03,
+1.0
+],
+"rough": 0.5,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY_Footprint_Reference_Wire_Mat": {
+"users": 1,
+"node_types": [
+"EMISSION",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY_Ground_Painted_Partitions": {
+"users": 48,
+"base": [
+0.8,
+0.8,
+0.8,
+1.0
+],
+"rough": 0.78,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"BUMP",
+"OUTPUT_MATERIAL",
+"TEX_COORD",
+"TEX_NOISE"
+]
+},
+"KNOY_Illustrative_Door_Leaf_Estimate": {
+"users": 12,
+"base": [
+0.38,
+0.34,
+0.28,
+1.0
+],
+"rough": 0.78,
+"metal": 0.05,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY_Interior_Door_Neutral_Estimate": {
+"users": 37,
+"base": [
+0.28,
+0.32,
+0.34,
+1.0
+],
+"rough": 0.65,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+},
+"KNOY_Precast_Concrete": {
+"users": 7,
+"base": [
+0.58,
+0.57,
+0.55,
+1.0
+],
+"rough": 0.82,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": true,
+"node_types": [
+"BSDF_PRINCIPLED",
+"BUMP",
+"MIX",
+"OUTPUT_MATERIAL",
+"TEX_COORD",
+"TEX_NOISE"
+]
+},
+"KNOY_Washroom_Fixture_Neutral_Estimate": {
+"users": 39,
+"base": [
+0.78,
+0.8,
+0.79,
+1.0
+],
+"rough": 0.42,
+"metal": 0.0,
+"transmission": 0.0,
+"alpha": 1.0,
+"emit_strength": 0.0,
+"base_linked": false,
+"node_types": [
+"BSDF_PRINCIPLED",
+"OUTPUT_MATERIAL"
+]
+}
+},
+"images": [],
+"libraries": []
+}
