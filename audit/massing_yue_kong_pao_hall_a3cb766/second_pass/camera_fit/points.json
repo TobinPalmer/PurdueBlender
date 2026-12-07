@@ -1,0 +1,29 @@
+{
+ "note": "Hand-picked correspondences (px_grid.py crops, +-2 px). Bay edges: centres u = 32.974 + 4.256 k, width 2.84, glazing z 0.15-10.20, door-head band top z 2.60 (modeler_measurements.md section 6).",
+ "views": {
+  "m_p1": {
+   "image": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_yue_kong_pao_hall_a3cb766/refs/sheets/P1_south_plaza_1600.jpg",
+   "size": [1600, 1064],
+   "init": [31.0, -581.5, 1.6, 52.0, 8.0, 0.0, 24.0],
+   "fixed": [],
+   "points": [
+    ["B1L_top", 31.554, "arc", 10.2, 546.5, 325.2], ["B1R_top", 34.394, "arc", 10.2, 647.7, 354.5],
+    ["B2L_top", 35.810, "arc", 10.2, 686.0, 368.2], ["B2R_top", 38.650, "arc", 10.2, 763.2, 390.5],
+    ["B3L_top", 40.066, "arc", 10.2, 795.0, 402.3], ["B3R_top", 42.906, "arc", 10.2, 858.0, 418.2],
+    ["B4L_top", 44.322, "arc", 10.2, 883.5, 428.1], ["B4R_top", 47.162, "arc", 10.2, 935.5, 442.1],
+    ["B5L_top", 48.578, "arc", 10.2, 957.0, 450.3], ["B5R_top", 51.418, "arc", 10.2, 999.2, 461.5],
+    ["B6L_top", 52.834, "arc", 10.2, 1018.0, 467.2], ["B6R_top", 55.674, "arc", 10.2, 1055.8, 476.6],
+    ["B7L_top", 57.090, "arc", 10.2, 1070.3, 482.3], ["B7R_top", 59.930, "arc", 10.2, 1102.7, 490.3],
+    ["B3L_band", 40.066, "arc", 2.6, 794.5, 622.5], ["B5L_band", 48.578, "arc", 2.6, 960.0, 627.5],
+    ["B6L_band", 52.834, "arc", 2.6, 1022.0, 631.0],
+    ["B4L_bot", 44.322, "arc", 0.15, 885.0, 696.0], ["B5L_bot", 48.578, "arc", 0.15, 960.0, 691.0],
+    ["B6L_bot", 52.834, "arc", 0.15, 1022.0, 689.0]
+   ],
+   "checks": [
+    ["W3_TL_lead", 20.67, "arc", 5.6, 73.8, 450.0], ["W3_TR_lead", 24.47, "arc", 5.6, 279.2, 478.1],
+    ["parapet_B1L", 31.554, "arc", 12.55, null, null], ["parapet_B7R", 59.93, "arc", 12.55, null, null],
+    ["SE_arc_corner_top", 84.849, "arc", 12.55, null, null], ["SW_arc_corner_top", 7.062, "arc", 12.55, null, null]
+   ]
+  }
+ }
+}
