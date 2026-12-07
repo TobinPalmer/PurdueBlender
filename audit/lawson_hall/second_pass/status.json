@@ -5,15 +5,16 @@
   "mode": "exterior_only",
   "interior_status": {
     "level": "partial",
-    "summary": "Provisional (baseline, first-pass asset; object inventory only, no cutaway yet): floors 1-3 have slabs, plan-derived partitions (59 L1 partition boxes plus merged L2/L3 partition meshes), the tiered 1142 lecture hall with 63 seats, the two-storey Commons with the Harris video wall and Kurz display case, 57 stair flights and some office and commons furniture. There are only two door leaves, no ceilings and no full room fit-out.",
+    "summary": "Provisional (baseline, first-pass asset; object inventory only, no cutaway yet): floors 1-3 have slabs, plan-derived partitions (59 L1 partition boxes plus merged L2/L3 partition meshes), the tiered 1142 lecture hall with 63 seats, the two-storey Commons with the Harris video wall and Kurz display case, 57 stair flights and some office and commons furniture. There are only two door leaves, no ceilings and no full room fit-out. r01 keeps every interior object (z-shifted to the photographed floor lines; 78 moved clear of the facade, 4 small items outside the ring hidden).",
     "evidence": [
-      "audit/lawson_hall/second_pass/baseline_next30/fresh_open_baseline.json"
+      "audit/lawson_hall/second_pass/baseline_next30/fresh_open_baseline.json",
+      "audit/lawson_hall/second_pass/r01/build_report.json"
     ],
     "checked_revision": "baseline"
   },
-  "phase": "building",
-  "current_revision": "baseline_firstpass",
-  "current_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": null,
@@ -25,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Research committed (f3ff326). r01 builder written in parts (build_lawson_hall_second_pass.py + second_pass/build_lawson_hall_lib.py, _p1_walls, _p2_se, _p3_misc); first test build OK (wip, not yet saved to the asset path). Iterating on test renders before saving r01 and requesting the primary review.",
-  "updated_at": "2026-12-07T12:20:00Z"
+  "notes": "r01 saved 14:57Z (584 objects, fresh-open clean, cache copy r01_d403c2ca0d69.blend); official set + matched/close-up comparisons in r01/. r01 committed bc77025d. Primary review r01 running: reviewer conversation 11ecfda2-0ddb-477c-95cf-460027ad825c (spawned 16:42Z), folder review_r01/.",
+  "updated_at": "2026-12-07T16:43:00Z"
 }

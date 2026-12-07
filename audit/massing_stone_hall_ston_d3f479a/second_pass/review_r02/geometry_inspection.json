@@ -1,0 +1,2500 @@
+{
+  "asset_path": "modular/buildings/massing_stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "042df5d538cc10c26935f1383184a979039b4d6b0d3460f1c91d96fdc9686c96",
+  "expected_collection": "Asset_massing_stone_hall_ston_d3f479a",
+  "collection_found": true,
+  "all_collections": [
+    "Asset_massing_stone_hall_ston_d3f479a"
+  ],
+  "object_count": 13,
+  "total_verts": 193448,
+  "total_faces": 48362,
+  "bounds_min": [
+    -171.8451,
+    -339.3184,
+    0.0
+  ],
+  "bounds_max": [
+    -113.2672,
+    -273.7179,
+    14.51
+  ],
+  "size_m": [
+    58.5779,
+    65.6005,
+    14.51
+  ],
+  "gis_bbox": {
+    "x": [
+      -170.654,
+      -114.43
+    ],
+    "y": [
+      -332.802,
+      -273.877
+    ]
+  },
+  "gis_vertex_errors": [
+    {
+      "vertex": 0,
+      "gis_xy": [
+        -147.813,
+        -313.627
+      ],
+      "nearest_wall_m": 0.0021
+    },
+    {
+      "vertex": 1,
+      "gis_xy": [
+        -147.939,
+        -307.719
+      ],
+      "nearest_wall_m": 0.0025
+    },
+    {
+      "vertex": 2,
+      "gis_xy": [
+        -147.348,
+        -307.708
+      ],
+      "nearest_wall_m": 0.005
+    },
+    {
+      "vertex": 3,
+      "gis_xy": [
+        -147.389,
+        -305.446
+      ],
+      "nearest_wall_m": 0.0077
+    },
+    {
+      "vertex": 4,
+      "gis_xy": [
+        -145.683,
+        -305.416
+      ],
+      "nearest_wall_m": 0.0625
+    },
+    {
+      "vertex": 5,
+      "gis_xy": [
+        -146.236,
+        -274.1
+      ],
+      "nearest_wall_m": 0.5699
+    },
+    {
+      "vertex": 6,
+      "gis_xy": [
+        -133.496,
+        -273.877
+      ],
+      "nearest_wall_m": 0.3921
+    },
+    {
+      "vertex": 7,
+      "gis_xy": [
+        -133.447,
+        -276.718
+      ],
+      "nearest_wall_m": 0.5778
+    },
+    {
+      "vertex": 8,
+      "gis_xy": [
+        -115.631,
+        -276.307
+      ],
+      "nearest_wall_m": 0.5942
+    },
+    {
+      "vertex": 9,
+      "gis_xy": [
+        -114.43,
+        -331.588
+      ],
+      "nearest_wall_m": 0.5937
+    },
+    {
+      "vertex": 10,
+      "gis_xy": [
+        -170.251,
+        -332.802
+      ],
+      "nearest_wall_m": 0.594
+    },
+    {
+      "vertex": 11,
+      "gis_xy": [
+        -170.654,
+        -314.12
+      ],
+      "nearest_wall_m": 0.5929
+    }
+  ],
+  "max_gis_vertex_error_m": 0.5942,
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "embedded_texts": [],
+  "slab_levels_z_and_area_m2": [
+    [
+      0.0,
+      1992.68
+    ],
+    [
+      0.12,
+      1992.68
+    ],
+    [
+      0.902,
+      2080.3
+    ],
+    [
+      1.152,
+      2155.31
+    ],
+    [
+      1.272,
+      33.02
+    ],
+    [
+      4.25,
+      41.99
+    ],
+    [
+      4.56,
+      2080.3
+    ],
+    [
+      4.81,
+      2156.64
+    ],
+    [
+      4.93,
+      36.67
+    ],
+    [
+      7.9,
+      39.68
+    ],
+    [
+      8.217,
+      1945.66
+    ],
+    [
+      8.467,
+      2025.92
+    ],
+    [
+      8.587,
+      36.67
+    ],
+    [
+      11.05,
+      43.59
+    ],
+    [
+      11.265,
+      1555.99
+    ],
+    [
+      11.515,
+      1555.99
+    ]
+  ],
+  "zfight_candidate_count": 9012,
+  "zfight_sample": [
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 0,
+      "area_a": 1.067,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 5448,
+      "area_b": 0.932,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -168.986,
+        -332.564,
+        0.0
+      ],
+      "center_b": [
+        -170.075,
+        -331.268,
+        0.0
+      ],
+      "overlap_dims": [
+        0.42,
+        0.055
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 3,
+      "area_a": 29.337,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 2,
+      "area_b": 6.599,
+      "dot": 1.0,
+      "plane_dist_m": 2e-05,
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ],
+      "center_b": [
+        -142.35,
+        -331.775,
+        0.06
+      ],
+      "overlap_dims": [
+        2.119,
+        0.12
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 3,
+      "area_a": 29.337,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 20,
+      "area_b": 0.995,
+      "dot": 1.0,
+      "plane_dist_m": 3e-05,
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        1.027
+      ],
+      "overlap_dims": [
+        2.119,
+        0.25
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5453,
+      "area_a": 25.641,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 5770,
+      "area_b": 22.084,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ],
+      "center_b": [
+        -169.865,
+        -331.263,
+        6.126
+      ],
+      "overlap_dims": [
+        9.948,
+        2.219
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5453,
+      "area_a": 25.641,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 4,
+      "area_b": 2.141,
+      "dot": -1.0,
+      "plane_dist_m": 2e-05,
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ],
+      "center_b": [
+        -170.034,
+        -323.452,
+        0.06
+      ],
+      "overlap_dims": [
+        2.219,
+        0.12
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5453,
+      "area_a": 25.641,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 22,
+      "area_b": 1.983,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ],
+      "center_b": [
+        -169.927,
+        -328.409,
+        1.027
+      ],
+      "overlap_dims": [
+        2.219,
+        0.25
+      ]
+    },
+    {
+      "obj_a": "STON_Interior_Slabs_Walls",
+      "face_a": 2,
+      "area_a": 6.599,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 20,
+      "area_b": 0.995,
+      "dot": 1.0,
+      "plane_dist_m": 1e-05,
+      "center_a": [
+        -142.35,
+        -331.775,
+        0.06
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        1.027
+      ],
+      "overlap_dims": [
+        3.979,
+        0.086
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 24,
+      "area_a": 7.844,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2178,
+      "area_b": 2.644,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.339,
+        -332.245,
+        11.08
+      ],
+      "center_b": [
+        -170.504,
+        -323.463,
+        11.08
+      ],
+      "overlap_dims": [
+        1.338,
+        0.123
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 25,
+      "area_a": 7.844,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 30,
+      "area_b": 14.607,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.339,
+        -332.245,
+        11.2
+      ],
+      "center_b": [
+        -142.338,
+        -332.305,
+        11.2
+      ],
+      "overlap_dims": [
+        56.025,
+        1.358
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 25,
+      "area_a": 7.844,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2179,
+      "area_b": 2.644,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.339,
+        -332.245,
+        11.2
+      ],
+      "center_b": [
+        -170.504,
+        -323.463,
+        11.2
+      ],
+      "overlap_dims": [
+        1.338,
+        0.123
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 27,
+      "area_a": 6.724,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 39,
+      "area_b": 10.151,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.341,
+        -332.175,
+        11.14
+      ],
+      "center_b": [
+        -142.341,
+        -332.175,
+        11.47
+      ],
+      "overlap_dims": [
+        56.022,
+        1.218
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 30,
+      "area_a": 14.607,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2179,
+      "area_b": 2.644,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.338,
+        -332.305,
+        11.2
+      ],
+      "center_b": [
+        -170.504,
+        -323.463,
+        11.2
+      ],
+      "overlap_dims": [
+        1.34,
+        0.203
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 31,
+      "area_a": 14.607,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2185,
+      "area_b": 4.952,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.338,
+        -332.305,
+        11.38
+      ],
+      "center_b": [
+        -170.564,
+        -323.464,
+        11.38
+      ],
+      "overlap_dims": [
+        1.423,
+        0.204
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 31,
+      "area_a": 14.607,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2190,
+      "area_b": 7.313,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -142.338,
+        -332.305,
+        11.38
+      ],
+      "center_b": [
+        -170.624,
+        -323.465,
+        11.38
+      ],
+      "overlap_dims": [
+        1.481,
+        0.206
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 40,
+      "area_a": 0.068,
+      "obj_b": "STON_Roof_Mansard_And_Decks",
+      "face_b": 46,
+      "area_b": 1.54,
+      "dot": -1.0,
+      "plane_dist_m": 0.00011,
+      "center_a": [
+        -170.528,
+        -332.978,
+        11.47
+      ],
+      "center_b": [
+        -170.734,
+        -323.468,
+        11.52
+      ],
+      "overlap_dims": [
+        0.3,
+        0.08
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 2183,
+      "area_a": 2.266,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2189,
+      "area_b": 3.428,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -170.434,
+        -323.461,
+        11.14
+      ],
+      "center_b": [
+        -170.434,
+        -323.461,
+        11.29
+      ],
+      "overlap_dims": [
+        18.881,
+        0.41
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 2185,
+      "area_a": 4.952,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 2190,
+      "area_b": 7.313,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -170.564,
+        -323.464,
+        11.38
+      ],
+      "center_b": [
+        -170.624,
+        -323.465,
+        11.38
+      ],
+      "overlap_dims": [
+        19.046,
+        0.674
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Limestone_Trim",
+      "face_a": 2192,
+      "area_a": 0.068,
+      "obj_b": "STON_Roof_Mansard_And_Decks",
+      "face_b": 44,
+      "area_b": 4.512,
+      "dot": 1.0,
+      "plane_dist_m": 0.00081,
+      "center_a": [
+        -170.415,
+        -333.085,
+        11.47
+      ],
+      "center_b": [
+        -142.334,
+        -332.475,
+        11.52
+      ],
+      "overlap_dims": [
+        0.3,
+        0.08
+      ]
+    },
+    {
+      "obj_a": "STON_Interior_Slabs_Walls",
+      "face_a": 1126,
+      "area_a": 1.983,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1552,
+      "area_b": 0.476,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.927,
+        -328.409,
+        11.39
+      ],
+      "center_b": [
+        -169.927,
+        -328.409,
+        11.08
+      ],
+      "overlap_dims": [
+        7.928,
+        0.172
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 3,
+      "area_a": 29.337,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 1124,
+      "area_b": 0.995,
+      "dot": 1.0,
+      "plane_dist_m": 3e-05,
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.39
+      ],
+      "overlap_dims": [
+        2.119,
+        0.25
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 3,
+      "area_a": 29.337,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1550,
+      "area_b": 0.239,
+      "dot": 1.0,
+      "plane_dist_m": 3e-05,
+      "center_a": [
+        -168.991,
+        -332.354,
+        5.775
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.08
+      ],
+      "overlap_dims": [
+        2.119,
+        0.06
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 944,
+      "area_a": 21.09,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1550,
+      "area_b": 0.239,
+      "dot": -1.0,
+      "plane_dist_m": 1e-05,
+      "center_a": [
+        -168.781,
+        -332.35,
+        6.126
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.08
+      ],
+      "overlap_dims": [
+        2.119,
+        0.05
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5453,
+      "area_a": 25.641,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 1126,
+      "area_b": 1.983,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ],
+      "center_b": [
+        -169.927,
+        -328.409,
+        11.39
+      ],
+      "overlap_dims": [
+        2.219,
+        0.25
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5453,
+      "area_a": 25.641,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1552,
+      "area_b": 0.476,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.865,
+        -331.263,
+        5.775
+      ],
+      "center_b": [
+        -169.927,
+        -328.409,
+        11.08
+      ],
+      "overlap_dims": [
+        2.219,
+        0.06
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5770,
+      "area_a": 22.084,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1552,
+      "area_b": 0.476,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -169.865,
+        -331.263,
+        6.126
+      ],
+      "center_b": [
+        -169.927,
+        -328.409,
+        11.08
+      ],
+      "overlap_dims": [
+        2.219,
+        0.05
+      ]
+    },
+    {
+      "obj_a": "STON_Interior_Slabs_Walls",
+      "face_a": 1124,
+      "area_a": 0.995,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1550,
+      "area_b": 0.239,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.851,
+        -332.329,
+        11.39
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.08
+      ],
+      "overlap_dims": [
+        3.979,
+        0.086
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5,
+      "area_a": 4.851,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 22,
+      "area_b": 0.349,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.716,
+        -332.537,
+        5.775
+      ],
+      "center_b": [
+        -167.716,
+        -332.537,
+        11.135
+      ],
+      "overlap_dims": [
+        0.83,
+        0.42
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5,
+      "area_a": 4.851,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 83,
+      "area_b": 0.43,
+      "dot": -1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.716,
+        -332.537,
+        5.775
+      ],
+      "center_b": [
+        -167.713,
+        -332.692,
+        10.0
+      ],
+      "overlap_dims": [
+        1.72,
+        0.18
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 5,
+      "area_a": 4.851,
+      "obj_b": "STON_Exterior_Windows_Frames",
+      "face_b": 166,
+      "area_b": 0.115,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.716,
+        -332.537,
+        5.775
+      ],
+      "center_b": [
+        -167.716,
+        -332.567,
+        10.0
+      ],
+      "overlap_dims": [
+        1.44,
+        0.08
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 22,
+      "area_a": 0.349,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 83,
+      "area_b": 0.43,
+      "dot": -1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.716,
+        -332.537,
+        11.135
+      ],
+      "center_b": [
+        -167.713,
+        -332.692,
+        10.0
+      ],
+      "overlap_dims": [
+        0.18,
+        0.14
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 23,
+      "area_a": 0.349,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 46,
+      "area_b": 0.349,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -167.676,
+        -332.536,
+        11.135
+      ],
+      "center_b": [
+        -167.676,
+        -332.536,
+        11.135
+      ],
+      "overlap_dims": [
+        0.83,
+        0.42
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 42,
+      "area_a": 0.689,
+      "obj_b": "STON_Exterior_Limestone_Trim",
+      "face_b": 96,
+      "area_b": 0.566,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.857,
+        -332.518,
+        10.72
+      ],
+      "center_b": [
+        -166.853,
+        -332.668,
+        10.72
+      ],
+      "overlap_dims": [
+        1.649,
+        0.24
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 42,
+      "area_a": 0.689,
+      "obj_b": "STON_Exterior_Windows_Frames",
+      "face_b": 181,
+      "area_b": 0.138,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.857,
+        -332.518,
+        10.72
+      ],
+      "center_b": [
+        -166.856,
+        -332.548,
+        10.72
+      ],
+      "overlap_dims": [
+        1.649,
+        0.117
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 45,
+      "area_a": 1.361,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 980,
+      "area_b": 0.623,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.861,
+        -332.308,
+        11.135
+      ],
+      "center_b": [
+        -166.861,
+        -332.308,
+        10.91
+      ],
+      "overlap_dims": [
+        1.64,
+        0.38
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 45,
+      "area_a": 1.361,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 1124,
+      "area_b": 0.995,
+      "dot": -1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.861,
+        -332.308,
+        11.135
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.39
+      ],
+      "overlap_dims": [
+        1.64,
+        0.25
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 45,
+      "area_a": 1.361,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1550,
+      "area_b": 0.239,
+      "dot": -1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.861,
+        -332.308,
+        11.135
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.08
+      ],
+      "overlap_dims": [
+        1.64,
+        0.06
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 47,
+      "area_a": 0.349,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 64,
+      "area_b": 0.349,
+      "dot": 1.0,
+      "plane_dist_m": 0.0,
+      "center_a": [
+        -166.037,
+        -332.5,
+        11.135
+      ],
+      "center_b": [
+        -166.037,
+        -332.5,
+        11.135
+      ],
+      "overlap_dims": [
+        0.83,
+        0.42
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 69,
+      "area_a": 15.939,
+      "obj_b": "STON_Exterior_Masonry",
+      "face_b": 1004,
+      "area_b": 13.728,
+      "dot": 1.0,
+      "plane_dist_m": 3e-05,
+      "center_a": [
+        -165.312,
+        -332.274,
+        5.775
+      ],
+      "center_b": [
+        -165.312,
+        -332.274,
+        6.126
+      ],
+      "overlap_dims": [
+        9.948,
+        1.38
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 69,
+      "area_a": 15.939,
+      "obj_b": "STON_Interior_Slabs_Walls",
+      "face_b": 1124,
+      "area_b": 0.995,
+      "dot": -1.0,
+      "plane_dist_m": 2e-05,
+      "center_a": [
+        -165.312,
+        -332.274,
+        5.775
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.39
+      ],
+      "overlap_dims": [
+        0.25,
+        0.14
+      ]
+    },
+    {
+      "obj_a": "STON_Exterior_Masonry",
+      "face_a": 69,
+      "area_a": 15.939,
+      "obj_b": "STON_Interior_Ceilings_Lights",
+      "face_b": 1550,
+      "area_b": 0.239,
+      "dot": -1.0,
+      "plane_dist_m": 2e-05,
+      "center_a": [
+        -165.312,
+        -332.274,
+        5.775
+      ],
+      "center_b": [
+        -167.851,
+        -332.329,
+        11.08
+      ],
+      "overlap_dims": [
+        0.14,
+        0.06
+      ]
+    }
+  ],
+  "glazing_checked": 468,
+  "blocked_glazing_count": 21,
+  "blocked_glazing_sample": [
+    {
+      "glaz_face": 704,
+      "glaz_center": [
+        -114.85,
+        -322.355,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -114.849,
+        -322.425,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 704,
+      "glaz_center": [
+        -114.85,
+        -322.355,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -114.849,
+        -322.425,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 705,
+      "glaz_center": [
+        -114.89,
+        -320.535,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -114.891,
+        -320.466,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 705,
+      "glaz_center": [
+        -114.89,
+        -320.535,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -114.891,
+        -320.465,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 814,
+      "glaz_center": [
+        -125.569,
+        -276.743,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -125.639,
+        -276.745,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 814,
+      "glaz_center": [
+        -125.569,
+        -276.743,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -125.639,
+        -276.745,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 815,
+      "glaz_center": [
+        -123.75,
+        -276.704,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -123.68,
+        -276.702,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 815,
+      "glaz_center": [
+        -123.75,
+        -276.704,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -123.68,
+        -276.702,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 920,
+      "glaz_center": [
+        -170.222,
+        -324.009,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -170.221,
+        -324.079,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 920,
+      "glaz_center": [
+        -170.222,
+        -324.009,
+        3.99
+      ],
+      "glaz_area": 0.148,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -170.221,
+        -324.079,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 921,
+      "glaz_center": [
+        -170.262,
+        -322.189,
+        3.99
+      ],
+      "glaz_area": 0.147,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -170.263,
+        -322.119,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 921,
+      "glaz_center": [
+        -170.262,
+        -322.189,
+        3.99
+      ],
+      "glaz_area": 0.147,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Limestone_Trim",
+      "hit_dist_m": 0.05,
+      "hit_loc": [
+        -170.263,
+        -322.119,
+        3.99
+      ]
+    },
+    {
+      "glaz_face": 1310,
+      "glaz_center": [
+        -135.469,
+        -331.625,
+        2.751
+      ],
+      "glaz_area": 0.116,
+      "dir_sign": -1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.0,
+      "hit_loc": [
+        -135.469,
+        -331.605,
+        2.751
+      ]
+    },
+    {
+      "glaz_face": 1316,
+      "glaz_center": [
+        -132.669,
+        -331.565,
+        2.751
+      ],
+      "glaz_area": 0.116,
+      "dir_sign": 1.0,
+      "blocker": "STON_Exterior_Masonry",
+      "hit_dist_m": 0.0,
+      "hit_loc": [
+        -132.67,
+        -331.545,
+        2.751
+      ]
+    },
+    {
+      "glaz_face": 1324,
+      "glaz_center": [
+        -139.88,
+        -325.64,
+        2.627
+      ],
+      "glaz_area": 2.97,
+      "dir_sign": 1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.15,
+      "hit_loc": [
+        -140.05,
+        -325.644,
+        2.627
+      ]
+    },
+    {
+      "glaz_face": 1352,
+      "glaz_center": [
+        -158.496,
+        -321.424,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": -1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.18,
+      "hit_loc": [
+        -158.5,
+        -321.224,
+        6.41
+      ]
+    },
+    {
+      "glaz_face": 1353,
+      "glaz_center": [
+        -158.496,
+        -321.404,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": -1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.16,
+      "hit_loc": [
+        -158.5,
+        -321.224,
+        6.41
+      ]
+    },
+    {
+      "glaz_face": 1358,
+      "glaz_center": [
+        -149.998,
+        -321.239,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": 1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.18,
+      "hit_loc": [
+        -150.002,
+        -321.039,
+        6.41
+      ]
+    },
+    {
+      "glaz_face": 1359,
+      "glaz_center": [
+        -149.998,
+        -321.219,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": -1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.16,
+      "hit_loc": [
+        -150.002,
+        -321.039,
+        6.41
+      ]
+    },
+    {
+      "glaz_face": 1364,
+      "glaz_center": [
+        -141.5,
+        -321.054,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": -1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.18,
+      "hit_loc": [
+        -141.504,
+        -320.854,
+        6.41
+      ]
+    },
+    {
+      "glaz_face": 1365,
+      "glaz_center": [
+        -141.5,
+        -321.034,
+        6.41
+      ],
+      "glaz_area": 2.784,
+      "dir_sign": -1.0,
+      "blocker": "STON_Interior_Slabs_Walls",
+      "hit_dist_m": 0.16,
+      "hit_loc": [
+        -141.504,
+        -320.854,
+        6.41
+      ]
+    }
+  ],
+  "objects": {
+    "STON_Exterior_Masonry": {
+      "type": "MESH",
+      "verts": 32496,
+      "faces": 8124,
+      "bounds_min": [
+        -170.6574,
+        -332.8017,
+        0.0
+      ],
+      "bounds_max": [
+        -114.4295,
+        -273.8492,
+        11.55
+      ],
+      "size": [
+        56.228,
+        58.9526,
+        11.55
+      ],
+      "materials": [
+        "STON_Brick_Main",
+        "STON_Int_Plaster",
+        "STON_Concrete",
+        "STON_Brick_Spandrel"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Exterior_Limestone_Trim": {
+      "type": "MESH",
+      "verts": 14352,
+      "faces": 3588,
+      "bounds_min": [
+        -171.8451,
+        -333.1677,
+        0.0
+      ],
+      "bounds_max": [
+        -113.2672,
+        -273.7179,
+        11.56
+      ],
+      "size": [
+        58.5779,
+        59.4498,
+        11.56
+      ],
+      "materials": [
+        "STON_Limestone",
+        "STON_Concrete"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Exterior_Windows_Frames": {
+      "type": "MESH",
+      "verts": 45624,
+      "faces": 11406,
+      "bounds_min": [
+        -170.646,
+        -339.3004,
+        0.0
+      ],
+      "bounds_max": [
+        -114.4662,
+        -273.9199,
+        10.72
+      ],
+      "size": [
+        56.1798,
+        65.3806,
+        10.72
+      ],
+      "materials": [
+        "STON_Aluminum",
+        "STON_DarkMetal",
+        "STON_Limestone",
+        "STON_Blinds",
+        "STON_Int_Stainless",
+        "STON_Bronze",
+        "STON_Int_Light",
+        "STON_GalvSteel",
+        "STON_SafetyYellow"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Windows_Glazing": {
+      "type": "MESH",
+      "verts": 5472,
+      "faces": 1368,
+      "bounds_min": [
+        -170.4424,
+        -332.5734,
+        0.255
+      ],
+      "bounds_max": [
+        -114.672,
+        -274.0735,
+        10.665
+      ],
+      "size": [
+        55.7705,
+        58.4999,
+        10.41
+      ],
+      "materials": [
+        "STON_Glass"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_South_Main_Portal": {
+      "type": "MESH",
+      "verts": 3248,
+      "faces": 812,
+      "bounds_min": [
+        -139.4586,
+        -339.3184,
+        0.0
+      ],
+      "bounds_max": [
+        -125.5401,
+        -331.5085,
+        8.05
+      ],
+      "size": [
+        13.9185,
+        7.8099,
+        8.05
+      ],
+      "materials": [
+        "STON_Limestone",
+        "STON_Bronze",
+        "STON_Concrete",
+        "STON_Brick_Main",
+        "STON_Int_SignBlack",
+        "STON_Int_PurdueGold"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Roof_Mansard_And_Decks": {
+      "type": "MESH",
+      "verts": 480,
+      "faces": 120,
+      "bounds_min": [
+        -171.0195,
+        -333.1638,
+        8.15
+      ],
+      "bounds_max": [
+        -114.0674,
+        -273.8492,
+        13.816
+      ],
+      "size": [
+        56.9521,
+        59.3147,
+        5.666
+      ],
+      "materials": [
+        "STON_Roof_ClayTile",
+        "STON_GalvSteel",
+        "STON_Roof_Membrane",
+        "STON_Limestone",
+        "STON_Brick_Main",
+        "STON_Roof_Charcoal"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Roof_Mechanical_Equipment": {
+      "type": "MESH",
+      "verts": 1776,
+      "faces": 444,
+      "bounds_min": [
+        -162.6379,
+        -325.6056,
+        8.31
+      ],
+      "bounds_max": [
+        -120.5935,
+        -277.5821,
+        14.51
+      ],
+      "size": [
+        42.0444,
+        48.0235,
+        6.2
+      ],
+      "materials": [
+        "STON_GalvSteel",
+        "STON_DarkMetal"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Slabs_Walls": {
+      "type": "MESH",
+      "verts": 12072,
+      "faces": 3018,
+      "bounds_min": [
+        -170.2284,
+        -332.3727,
+        0.0
+      ],
+      "bounds_max": [
+        -114.8585,
+        -274.2599,
+        11.515
+      ],
+      "size": [
+        55.3699,
+        58.1128,
+        11.515
+      ],
+      "materials": [
+        "STON_Concrete",
+        "STON_Int_Terrazzo",
+        "STON_Int_VCT",
+        "STON_Int_Plaster",
+        "STON_Limestone",
+        "STON_DarkMetal"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Stairs_Elevator": {
+      "type": "MESH",
+      "verts": 12144,
+      "faces": 3036,
+      "bounds_min": [
+        -170.0803,
+        -324.4445,
+        0.0
+      ],
+      "bounds_max": [
+        -115.0359,
+        -276.8937,
+        12.6
+      ],
+      "size": [
+        55.0444,
+        47.5508,
+        12.6
+      ],
+      "materials": [
+        "STON_Int_Terrazzo",
+        "STON_Int_Stainless",
+        "STON_Int_Plaster",
+        "STON_Int_Walnut",
+        "STON_Limestone",
+        "STON_Int_SignBlack"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Doors_Frames": {
+      "type": "MESH",
+      "verts": 11592,
+      "faces": 2898,
+      "bounds_min": [
+        -164.5276,
+        -329.5324,
+        1.152
+      ],
+      "bounds_max": [
+        -120.5824,
+        -282.4592,
+        10.667
+      ],
+      "size": [
+        43.9453,
+        47.0732,
+        9.515
+      ],
+      "materials": [
+        "STON_Aluminum",
+        "STON_Int_Birch",
+        "STON_Int_Stainless",
+        "STON_Int_SignBlack"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Ceilings_Lights": {
+      "type": "MESH",
+      "verts": 9264,
+      "faces": 2316,
+      "bounds_min": [
+        -170.2284,
+        -332.3727,
+        4.23
+      ],
+      "bounds_max": [
+        -114.8585,
+        -274.2599,
+        11.11
+      ],
+      "size": [
+        55.3699,
+        58.1128,
+        6.88
+      ],
+      "materials": [
+        "STON_Int_Ceiling",
+        "STON_Int_Light"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Furniture_Labs": {
+      "type": "MESH",
+      "verts": 42480,
+      "faces": 10620,
+      "bounds_min": [
+        -169.7668,
+        -332.1942,
+        1.152
+      ],
+      "bounds_max": [
+        -114.9752,
+        -276.7351,
+        13.065
+      ],
+      "size": [
+        54.7916,
+        55.4591,
+        11.913
+      ],
+      "materials": [
+        "STON_Int_Carpet",
+        "STON_Int_Walnut",
+        "STON_Int_Foliage",
+        "STON_DarkMetal",
+        "STON_Int_Birch",
+        "STON_Int_Books",
+        "STON_Int_FabricGold",
+        "STON_Int_FabricTeal",
+        "STON_Int_SignBlack",
+        "STON_Int_Stainless",
+        "STON_Int_Epoxy",
+        "STON_GalvSteel",
+        "STON_Aluminum"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "STON_Interior_Exhibits_Signage": {
+      "type": "MESH",
+      "verts": 2448,
+      "faces": 612,
+      "bounds_min": [
+        -165.3459,
+        -330.6924,
+        1.152
+      ],
+      "bounds_max": [
+        -125.0503,
+        -295.2705,
+        10.487
+      ],
+      "size": [
+        40.2957,
+        35.4219,
+        9.335
+      ],
+      "materials": [
+        "STON_Int_Walnut",
+        "STON_Int_PurdueGold",
+        "STON_Int_SignBlack",
+        "STON_Limestone",
+        "STON_Int_Whiteboard",
+        "STON_DarkMetal",
+        "STON_Int_ExhibitArt",
+        "STON_Roof_ClayTile",
+        "STON_Int_Light"
+      ],
+      "modifiers": [],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "materials": {
+    "STON_Aluminum": {
+      "use_nodes": true,
+      "users": 3,
+      "base_color": [
+        0.72,
+        0.74,
+        0.76,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.86,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Blinds": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.78,
+        0.76,
+        0.72,
+        1.0
+      ],
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Brick_Main": {
+      "use_nodes": true,
+      "users": 3,
+      "base_color": "linked_procedural",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Brick_Spandrel": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": "linked_procedural",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Bronze": {
+      "use_nodes": true,
+      "users": 2,
+      "base_color": [
+        0.26,
+        0.21,
+        0.14,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.82,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Concrete": {
+      "use_nodes": true,
+      "users": 4,
+      "base_color": [
+        0.64,
+        0.62,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_DarkMetal": {
+      "use_nodes": true,
+      "users": 5,
+      "base_color": [
+        0.1,
+        0.105,
+        0.115,
+        1.0
+      ],
+      "roughness": 0.45,
+      "metallic": 0.7,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_GalvSteel": {
+      "use_nodes": true,
+      "users": 4,
+      "base_color": [
+        0.58,
+        0.6,
+        0.62,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.76,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Glass": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.86,
+        0.92,
+        0.94,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0,
+      "alpha": 0.36,
+      "transmission": 0.85
+    },
+    "STON_Int_Birch": {
+      "use_nodes": true,
+      "users": 2,
+      "base_color": [
+        0.62,
+        0.46,
+        0.27,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Books": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.34,
+        0.18,
+        0.14,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Carpet": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.18,
+        0.21,
+        0.26,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Ceiling": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": "linked_procedural",
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Epoxy": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.06,
+        0.065,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.26,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_ExhibitArt": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": "linked_procedural",
+      "roughness": 0.45,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_FabricGold": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.64,
+        0.47,
+        0.16,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_FabricTeal": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.16,
+        0.34,
+        0.38,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Foliage": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.14,
+        0.3,
+        0.12,
+        1.0
+      ],
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Light": {
+      "use_nodes": true,
+      "users": 3,
+      "base_color": [
+        1.0,
+        0.97,
+        0.91,
+        1.0
+      ],
+      "roughness": 0.2,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Plaster": {
+      "use_nodes": true,
+      "users": 3,
+      "base_color": [
+        0.86,
+        0.84,
+        0.79,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_PurdueGold": {
+      "use_nodes": true,
+      "users": 2,
+      "base_color": [
+        0.78,
+        0.62,
+        0.22,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.75,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_SignBlack": {
+      "use_nodes": true,
+      "users": 5,
+      "base_color": [
+        0.07,
+        0.07,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Stainless": {
+      "use_nodes": true,
+      "users": 4,
+      "base_color": [
+        0.76,
+        0.78,
+        0.8,
+        1.0
+      ],
+      "roughness": 0.24,
+      "metallic": 0.92,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Terrazzo": {
+      "use_nodes": true,
+      "users": 2,
+      "base_color": "linked_procedural",
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_VCT": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": "linked_procedural",
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Walnut": {
+      "use_nodes": true,
+      "users": 3,
+      "base_color": [
+        0.24,
+        0.14,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Int_Whiteboard": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.95,
+        0.96,
+        0.97,
+        1.0
+      ],
+      "roughness": 0.12,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Limestone": {
+      "use_nodes": true,
+      "users": 7,
+      "base_color": "linked_procedural",
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Roof_Charcoal": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.13,
+        0.15,
+        0.18,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Roof_ClayTile": {
+      "use_nodes": true,
+      "users": 2,
+      "base_color": "linked_procedural",
+      "roughness": 0.64,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_Roof_Membrane": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": "linked_procedural",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    },
+    "STON_SafetyYellow": {
+      "use_nodes": true,
+      "users": 1,
+      "base_color": [
+        0.82,
+        0.62,
+        0.05,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "transmission": 0.0
+    }
+  }
+}

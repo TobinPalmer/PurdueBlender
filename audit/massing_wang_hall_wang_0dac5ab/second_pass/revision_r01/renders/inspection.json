@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_wang_hall_wang_0dac5ab.blend",
+  "asset_sha256": "dfa9e6a8e7b4b35fb3a251aafa844dea2cf76a4d81c72cda08e9a869ed376021",
+  "collection": "Asset_massing_wang_hall_wang_0dac5ab",
+  "object_count": 106,
+  "mesh_objects": 85,
+  "bounds_min": [
+    -46.68334197998047,
+    -49.96158981323242,
+    0.0
+  ],
+  "bounds_max": [
+    46.78672790527344,
+    50.02874755859375,
+    25.229999542236328
+  ],
+  "size_m": [
+    93.4700698852539,
+    99.99034118652344,
+    25.229999542236328
+  ],
+  "blender": "5.3.0"
+}

@@ -1,0 +1,68 @@
+{
+  "asset_path": "modular/buildings/university_hall.blend",
+  "asset_sha256": "bafb27ff805809caf4eb288acdb509c15c9a5326dc47b13bcc4d9ba37761e02e",
+  "scenes": [
+    "Building_university_hall"
+  ],
+  "active_scene": "Building_university_hall",
+  "collections": [
+    "Asset_university_hall"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_university_hall",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 95,
+  "mesh_object_count": 54,
+  "native_light_count": 40,
+  "camera_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 203083,
+  "total_faces": 95280,
+  "bounds_min": [
+    -19.5254,
+    -22.2273,
+    -0.0039
+  ],
+  "bounds_max": [
+    9.9039,
+    23.0073,
+    30.45
+  ],
+  "size_m": [
+    29.4293,
+    45.2345,
+    30.4539
+  ],
+  "plinth_bounds_xy": [
+    [
+      -18.7099,
+      3.6499
+    ],
+    [
+      -21.4118,
+      22.1918
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 39
+}

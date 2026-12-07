@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:/Users/Tobin/Documents/Blender/PurdueMap/modular/buildings/massing_grissom_hall_01fd0e0.blend",
+  "asset_sha256": "45f03ad6783cdeadcc6f8ed73f6214129adedd34bfa5d4200986cae0ce8b6a0a",
+  "collection": "Asset_massing_grissom_hall_01fd0e0",
+  "object_count": 129,
+  "mesh_objects": 63,
+  "bounds_min": [
+    212.7835693359375,
+    -140.34117126464844,
+    -0.07000000029802322
+  ],
+  "bounds_max": [
+    258.32574462890625,
+    -74.42980194091797,
+    20.600000381469727
+  ],
+  "size_m": [
+    45.54217529296875,
+    65.91136932373047,
+    20.670000076293945
+  ],
+  "blender": "5.3.0"
+}

@@ -1,0 +1,29 @@
+{
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+  "scene_name": "Building_beering_hall",
+  "collection_name": "Asset_beering_hall",
+  "total_scene_objects": 19,
+  "objects_in_collection": 19,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [],
+  "total_verts": 333740,
+  "total_faces": 198471,
+  "bounds_min": [
+    -37.4641,
+    -35.0206,
+    -0.25
+  ],
+  "bounds_max": [
+    38.8048,
+    42.5584,
+    36.15
+  ],
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "ext_glass_checked": 510,
+  "blocked_ext_glass_count": 0,
+  "blocked_samples": []
+}

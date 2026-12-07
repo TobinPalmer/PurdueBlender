@@ -1,0 +1,146 @@
+{
+  "building_id": "massing_university_lutheran_church_20903f1",
+  "name": "University Lutheran Church (ULu)",
+  "address": "460 Northwestern Avenue, West Lafayette, IN 47906",
+  "queue_rank": 39,
+  "placement_origin_xy_m": [223.3721466064453, 170.30205535888672],
+  "local_coordinates": true,
+  "retrieval_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "ULU-EXT-01",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/5c65c293e5f7d1474ba437c3/1569545509972-Y7MC812HM12WIXUQUGTI/ULu%2BFull%2BBuilding.jpg",
+      "provider": "University Lutheran Church (ulupurdue.org)",
+      "source_date": "2019-09 (upload)",
+      "retrieval_date": "2026-10-30 / 2026-12-07",
+      "facade_or_room": "West / Northwestern Avenue full stepped facade & pitched charcoal shingle roof",
+      "details": "Confirms 3 stepped echelon brick bays (6-pane North bay w/ 5-pipe logo + UNIVERSITY LUTHERAN sign, 5-pane Center bay w/ Fuel cafe & monument sign, 4-pane South bay w/ Fuel vertical sign), upper horizontal transom bars on all upper windows, pale limestone lintels/sills & end-pier belt courses, twin sloped ribbed silver canopies w/ diagonal tie-rods over all 3 ground bays, 1-story NW corner brick wing, and stepped pitched charcoal-shingle gable roof."
+    },
+    {
+      "id": "ULU-EXT-02",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+      "url": "https://www.fuellafayette.com/ / ULu visitor entry reference",
+      "provider": "Fuel Coffee West / University Lutheran Church",
+      "source_date": "post-2017",
+      "retrieval_date": "2026-10-30 / 2026-12-07",
+      "facade_or_room": "North Parking-Lot 1-story brick entrance portico & recessed office/worship entry vestibule",
+      "details": "Confirms 1-story flat-roofed brick portico w/ pale concrete coping, UNIVERSITY LUTHERAN + 5-pipe logo on fascia, flat pale soffit, recessed glazed entry door, adjacent recessed brick vestibule under pale limestone lintel w/ dark door, directory transom, ULu OFFICE & The EXPONENT plaques, and exterior downspout."
+    },
+    {
+      "id": "ULU-EXT-03",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/5c65c293e5f7d1474ba437c3/1569353407686-AFUDGUPU4WWB3I12L7DO/website%25252Bvisit%25252Bpage-5.jpg",
+      "provider": "University Lutheran Church (ulupurdue.org/visit)",
+      "source_date": "2019-09",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "West Bay 1 & Bay 2 signage, canopies, and 460 entry detail",
+      "details": "Close view of 5-pipe organ/arch logo + UNIVERSITY LUTHERAN white raised lettering on brick spandrel, 460 entry transom, twin sloped ribbed canopies on diagonal tie-rods, and 6-pane/5-pane dark-bronze upper windows."
+    },
+    {
+      "id": "ULU-AER-01",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2019_clean.jpg",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/ (Wayback 2019-06-05, z19)",
+      "provider": "Esri World Imagery Wayback (2019-06-05)",
+      "source_date": "2019-06-05",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "Roof & site plan aerial (also saved with OSM overlay & 2021/2022 releases)",
+      "details": "Confirms continuous NNW-SSE pitched charcoal-shingle gable roof over all 3 stepped Northwestern Ave bays, North parking lot (u < -14.1) & 1-story entry portico, East rear lawn w/ ground-level AC units, and exact match to OSM way 301932784."
+    },
+    {
+      "id": "ULU-AER-02",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/aerial_esri_z19_osm_overlay.jpg",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/",
+      "provider": "Esri World Imagery (current)",
+      "source_date": "2025/2026",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "Site context & OSM way 301932784 registration along Northwestern Ave across from EE",
+      "details": "Documents current site clearance for the ULu 80th Anniversary Student Center campaign while registering OSM way 301932784 directly against Northwestern Ave."
+    },
+    {
+      "id": "ULU-GEO-01",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/osm_way_301932784_full_2026-10-30.json",
+      "url": "https://www.openstreetmap.org/way/301932784",
+      "provider": "OpenStreetMap",
+      "source_date": "2026-10-30",
+      "retrieval_date": "2026-10-30 / 2026-12-07",
+      "facade_or_room": "17-vertex orthogonal footprint polygon aligned at -70.60 deg (SSE along Northwestern Ave)",
+      "details": "Defines exact stepped echelon plan (u in [-14.10, +14.42] m, v in [-11.08, +11.48] m) centered at manifest placement_origin_xy_m [223.3721, 170.3021]."
+    },
+    {
+      "id": "ULU-INT-01",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+      "url": "https://www.cordoganclark.com/portfolio/tiles/civic/Lutheran%20Chapel/1.jpg",
+      "provider": "Cordogan, Clark & Associates / Keystone Architecture",
+      "source_date": "post-2017 renovation",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "3rd Floor Vaulted Sanctuary looking SSE toward curved ledgestone apse & stepped Northwestern Ave windows",
+      "details": "Shows curved natural ledgestone apse wall, soaring suspended oak cross, curved dark-wood slatted barrel-vault ceiling canopy w/ vertical glowing white tube pendants, sloped vaulted nave ceiling over 3 stepped Northwestern Ave bays (+ narrow step-return windows!), square cream columns, backlit stained-glass art mural on left, octagonal carved limestone baptismal font (IHS) on right, and angled rows of dark-wood linking sanctuary chairs."
+    },
+    {
+      "id": "ULU-INT-02",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_2.jpg",
+      "url": "https://www.cordoganclark.com/portfolio/tiles/civic/Lutheran%20Chapel/2.jpg",
+      "provider": "Cordogan, Clark & Associates / Keystone Architecture",
+      "source_date": "post-2017 renovation",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "3rd Floor Sanctuary looking SE toward curved stone apse, East wall plaques & organ console",
+      "details": "Shows 3 spotlit carved wood relief plaques along the East nave wall, dark-walnut organ/choir console at far left, octagonal limestone baptismal font in foreground, backlit stained-glass mural, split dark-walnut communion rails, oak altar & pulpit."
+    },
+    {
+      "id": "ULU-INT-03",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_5.jpg",
+      "url": "https://www.cordoganclark.com/portfolio/tiles/civic/Lutheran%20Chapel/5.jpg",
+      "provider": "Cordogan, Clark & Associates / Keystone Architecture",
+      "source_date": "post-2017 renovation",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "3rd Floor Sanctuary Chancel close-up",
+      "details": "Confirms curved raised chancel dais, split curved dark-walnut communion rails w/ grey padded kneelers, sculpted trapezoidal honey-oak altar, pulpit w/ dark cross & green paraments, twin tapered oak candlesticks, suspended oak cross, curved ledgestone wall sweeping upward right, and vaulted white archway on far right."
+    },
+    {
+      "id": "ULU-INT-04",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+      "url": "https://images.squarespace-cdn.com/content/v1/5c65c293e5f7d1474ba437c3/1569533677161-SGAUZ1B8RVMVKE8W5I7L/ULu+Communion.jpg",
+      "provider": "University Lutheran Church (ulupurdue.org)",
+      "source_date": "2019-09",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "3rd Floor Chancel altar, pulpit, candlesticks & curved window return close-up",
+      "details": "Close-up of carved honey-oak trapezoidal altar, pulpit w/ dark cross & red stoles, tapered oak floor candlesticks, natural ledgestone apse, oak communion rail, grey-blue carpet, curved white plaster arch & green EXIT sign over stepped West window."
+    },
+    {
+      "id": "ULU-INT-05",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+      "url": "https://www.cordoganclark.com/portfolio/tiles/civic/Lutheran%20Chapel/3.jpg",
+      "provider": "Cordogan, Clark & Associates / Keystone Architecture",
+      "source_date": "post-2017 renovation",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "1st Floor Fuel Coffee Shop & Student Commons looking West/NW along stepped windows",
+      "details": "Confirms rich dark walnut hardwood plank floor, signature embossed silver-tin ceiling tile inlay bands inside white acoustic ceiling grid w/ glowing conical white pendant shades, continuous blonde-maple window bar counters w/ black bar stools across all 3 stepped bays (+ narrow step-return windows!), mustard-yellow & cream modern lounge sofas/chairs w/ dark patterned backrests & black steel armrests, square blonde-maple coffee & cube end tables, round white bistro/high-top tables, and glass entrance vestibule."
+    },
+    {
+      "id": "ULU-INT-06",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+      "url": "https://www.cordoganclark.com/portfolio/tiles/civic/Lutheran%20Chapel/4.jpg",
+      "provider": "Cordogan, Clark & Associates / Keystone Architecture",
+      "source_date": "post-2017 renovation",
+      "retrieval_date": "2026-12-07",
+      "facade_or_room": "1st Floor Fuel Coffee Shop looking East/NE toward stone fireplace, coffee bar & vestibule",
+      "details": "Confirms embossed metallic silver-tin ceiling tile grid w/ white conical pendants, modern linear stone fireplace w/ blonde wood mantel & colorful floral canvas art, maple interior door, Fuel coffee service counter w/ blonde-wood cabinetry & black overhead beam valance w/ small cylindrical pendants, round white high-top tables w/ black-and-yellow stools, and wood-framed glass entry doors on left."
+    },
+    {
+      "id": "ULU-INT-07",
+      "file": "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_gallery_img_7629.jpg",
+      "url": "ulupurdue.org (retained in dossier)",
+      "provider": "University Lutheran Church",
+      "source_date": "post-2017",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Salvaged traditional stained-glass window panel (cross medallion, baptism shell, communion chalice)",
+      "details": "Documents traditional Lutheran stained-glass iconography (gold-rimmed cross medallion, baptismal scallop shell, communion chalice) preserved inside University Lutheran Church."
+    }
+  ],
+  "uncertainties": [
+    "East rear lawn elevation (v = +11.48) and South gable wall (u = +14.41) lack direct street-level photographs; modeled consistently with the documented brick/limestone stringcourse vocabulary, roof pitch, and interior room window requirements confirmed by aerial_wayback_2019..2022.",
+    "Exact surveyed roof ridge elevation was not published in APC minutes; anchored cleanly to the verified manifest envelope peak Z = 13.94 m (matching a ~21 deg pitched gable roof above the 3rd-floor vaulted sanctuary ceiling visible in cc_lutheran_1..5.jpg).",
+    "2nd Floor offices/student lounge and Basement Fellowship Hall lack direct architectural photography; designed faithfully per ULu official program descriptions (offices, study/Bible study rooms, basement fellowship dining hall & kitchen, elevator & stair cores) matching the verified 1st & 3rd floor material palette."
+  ]
+}

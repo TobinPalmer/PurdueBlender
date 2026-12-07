@@ -14,7 +14,7 @@ LIB = os.environ.get("LWSN_LIB", "build_lawson_hall_lib")
 BASE = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\lawson_hall\assets\base_7a190341cef8.blend"
 BASE_SHA = "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb"
 OUT = os.environ.get("LWSN_OUT", os.path.join(WC, "modular", "buildings", "lawson_hall.blend"))
-REPORT = os.path.join(WC, "audit", "lawson_hall", "second_pass", REV, "build_report.json")
+REPORT = os.environ.get("LWSN_REPORT", os.path.join(WC, "audit", "lawson_hall", "second_pass", REV, "build_report.json"))
 
 L = importlib.import_module(LIB)
 import build_lawson_hall_p1_walls as P1
@@ -120,6 +120,8 @@ for o in coll.all_objects:
         o.parent = root
 assert tuple(root.matrix_world.translation) == (0.0, 0.0, 0.0)
 REP["object_count"] = len(coll.all_objects)
+low = sorted(((wbb(o)[4], o.name) for o in coll.all_objects if o.type == "MESH" and not o.hide_render))[:12]
+REP["lowest_objects"] = [[n, round(z, 3)] for z, n in low]
 os.makedirs(os.path.dirname(REPORT), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 REP["out"] = OUT

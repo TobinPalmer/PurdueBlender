@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_st_thomas_aquinas_5535390.blend",
+  "asset_sha256": "0bfa44494773a077d6e66222cdaf0aba3e9aa9178d0bd1ceddd7d7627c6fd8ff",
+  "collection": "Asset_massing_st_thomas_aquinas_5535390",
+  "object_count": 55,
+  "mesh_objects": 52,
+  "bounds_min": [
+    -19.84000015258789,
+    -34.82500076293945,
+    0.0
+  ],
+  "bounds_max": [
+    23.091154098510742,
+    31.58270835876465,
+    20.100000381469727
+  ],
+  "size_m": [
+    42.93115234375,
+    66.40770721435547,
+    20.100000381469727
+  ],
+  "blender": "5.3.0"
+}
