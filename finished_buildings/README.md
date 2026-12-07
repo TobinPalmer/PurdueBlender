@@ -33,3 +33,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Lilly Hall of Life Sciences (LILY) | `massing_lilly_hall_e7fc13e` | `revision_r02` | 8 |
 | George A. Hawkins Hall (HAWK) | `massing_hawkins_hall_282335f` | `revision_r02` | 8 |
 | Telecommunications Building (TEL) | `massing_telecommunications_building_tel_8dfaccf` | `revision_r02` | 8 |
+| Shoemaker Cooperative House (SOSH) | `massing_shoemaker_cooperative_2159ea4` | `revision_r02` | 8 |

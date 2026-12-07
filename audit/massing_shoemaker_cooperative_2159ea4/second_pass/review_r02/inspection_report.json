@@ -1,0 +1,58 @@
+{
+  "asset_path": "modular/buildings/massing_shoemaker_cooperative_2159ea4.blend",
+  "asset_sha256": "20cb5684390605fffc98e29108122d779d7ceefb082f969404bab4cbf390aafb",
+  "active_scene": "Building_massing_shoemaker_cooperative_2159ea4",
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_shoemaker_cooperative_2159ea4",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 47,
+  "mesh_object_count": 13,
+  "light_count": 33,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 129297,
+  "total_faces": 103982,
+  "bounds_min": [
+    333.7766,
+    -60.6477,
+    -2.34
+  ],
+  "bounds_max": [
+    358.4864,
+    -32.5209,
+    11.42
+  ],
+  "size_m": [
+    24.7098,
+    28.1267,
+    13.76
+  ],
+  "packed_images": [
+    "SOSH_Composite_Tex",
+    "SOSH_Monogram_S_Tex",
+    "SOSH_Sign_Monument_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "materials_count": 59,
+  "non_ground_diff_mat_coplanar_overlaps": 0
+}
