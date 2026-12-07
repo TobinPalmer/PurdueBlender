@@ -67,6 +67,11 @@ The user's 2026-12-07 instruction includes the interior. For the wave-1 building
   - Put slabs at levels that agree with the exterior sill and head lines and with the floor count in the evidence.
   - No slab or wall may cut across a window opening unless the real building does that (for example a mezzanine behind a tall window).
   - No floating or missing floors.
+- **Below grade** (coordinator ruling, 2026-12-07, answering Forney's section 9 request): `scripts/second_pass/sp_render.py` is a shared file this batch may not change. Its `add_ground()` puts `SP_Ground` at the lowest z of everything in `Asset_<id>`. Any geometry below the surrounding grade therefore drops the ground and shows a plinth in every official exterior view.
+  - **Don't model fully below-grade levels** (basements, sub-basements, tunnels). Document them in `interior_layout.md` under a heading "Below grade (not modelled: sp_render ground constraint)". Give the levels, rooms (for example CAMPUSDB room numbers), depth and evidence.
+  - **Lower levels visible above grade stay in scope** as exterior evidence: walk-out or garden levels, areaways, light wells and windows shown in photos.
+  - **Existing geometry:** if geometry from an earlier revision sits below grade and drops `SP_Ground` in the official renders, fix it, because that is an exterior defect. If it doesn't affect the official renders, leave it.
+  - **No workarounds:** don't hide geometry from the ground calculation with separate collections, non-mesh object types or similar tricks.
 - **Layout:** follow public evidence:
   - Purdue floor plans or room-finder maps where they are publicly posted
   - photos of evacuation plans
@@ -438,6 +443,10 @@ Send no progress chatter; the coordinator reads `status.json`.
    - Render at least: one cutaway per main axis, one view inside each signature space, and two exterior close-ups that look through glazing.
    - Where public plans or photos exist, compare against them. Where none exist, judge plausibility for the building's type and era and consistency with the exterior. A layout that is plausible, consistent and labelled as an estimate can earn full layout marks; contradicting evidence, implausibility or unlabelled guesses cost points.
    - Record the same per-criterion structure as for the exterior.
+   - **Below-grade levels** (section 1.5):
+     - Don't deduct for a fully below-grade level that `interior_layout.md` documents as "not modelled: sp_render ground constraint". It is outside the interior score.
+     - List such levels under `interior.scope_exclusions` in `result.json`.
+     - Undocumented omissions, and above-grade spaces that are missing, still cost points.
 9. **Gates** (each `pass` or `fail`, with evidence):
    - `identity`
    - `reference_coverage`
