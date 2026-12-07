@@ -1423,10 +1423,18 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "3b9def9226cf20e461cadad332303b066e14adf6297702d17d4c6d9b9777c11d",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_the_moosehead_lounge_f81529e/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_the_moosehead_lounge_f81529e"
+      "branch": "rossen/second-pass-massing_the_moosehead_lounge_f81529e",
+      "prepared": true,
+      "prepared_asset_sha256": "3b9def9226cf20e461cadad332303b066e14adf6297702d17d4c6d9b9777c11d",
+      "prepared_asset_size": 499763,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 68,
@@ -1463,10 +1471,22 @@
         ]
       ],
       "manifest_object_count": 538,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "3d28146e3ec9db8bdb2d01f20dbfba918c7497cbc10a0581dcaf48b8e2462730",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_university_book_store_717bf2c/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_university_book_store_717bf2c"
+      "branch": "rossen/second-pass-massing_university_book_store_717bf2c",
+      "prepared": true,
+      "prepared_asset_sha256": "3d28146e3ec9db8bdb2d01f20dbfba918c7497cbc10a0581dcaf48b8e2462730",
+      "prepared_asset_size": 338391,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\purdue_university_book_store\\preview_roof_plan.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/purdue_university_book_store"
+      ]
     },
     {
       "rank": 70,
@@ -1487,10 +1507,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "5639edb7ce7781bb709a8abb8b6bece54d660f839346af50afddc5b220ed5782",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_smith_hall_4c2018f/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_smith_hall_4c2018f"
+      "branch": "rossen/second-pass-massing_smith_hall_4c2018f",
+      "prepared": true,
+      "prepared_asset_sha256": "5639edb7ce7781bb709a8abb8b6bece54d660f839346af50afddc5b220ed5782",
+      "prepared_asset_size": 256047,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/smith_hall"
+      ]
     },
     {
       "rank": 72,
@@ -1524,10 +1554,23 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "6b153f748658ff300e7f298b1ae700c9e8b008d25759d986567ee16121b95c57",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_kappa_sigma_c1b36ec/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_kappa_sigma_c1b36ec"
+      "branch": "rossen/second-pass-massing_kappa_sigma_c1b36ec",
+      "prepared": true,
+      "prepared_asset_sha256": "6b153f748658ff300e7f298b1ae700c9e8b008d25759d986567ee16121b95c57",
+      "prepared_asset_size": 744116,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_kappa_sigma_c1b36ec\\kappa_sigma_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 74,
@@ -1559,10 +1602,26 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "9b8c833e108b55f323974772a819f9cdc20117968436d58e8d8a28f8eee02214",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_alpha_kappa_lambda_88dda6c"
+      "branch": "rossen/second-pass-massing_alpha_kappa_lambda_88dda6c",
+      "prepared": true,
+      "prepared_asset_sha256": "9b8c833e108b55f323974772a819f9cdc20117968436d58e8d8a28f8eee02214",
+      "prepared_asset_size": 588452,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\alpha_kappa_lambda\\alpha_kappa_lambda_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3"
+      ]
     },
     {
       "rank": 76,
@@ -1594,10 +1653,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "3db02b872bef6649f6cb1488782222f6fcd260bf0b7c0c65dd1e01e3ea40c37d",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840872_582df9d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301840872_582df9d"
+      "branch": "rossen/second-pass-massing_house_301840872_582df9d",
+      "prepared": true,
+      "prepared_asset_sha256": "3db02b872bef6649f6cb1488782222f6fcd260bf0b7c0c65dd1e01e3ea40c37d",
+      "prepared_asset_size": 139196,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/delta_gamma_fid783"
+      ]
     },
     {
       "rank": 78,
@@ -1634,10 +1703,24 @@
         ]
       ],
       "manifest_object_count": 791,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "ce3c33048ac70467c25317192839ad4b6290542f23024f909351ec05f84115dd",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_whistler_hall_6f6bf8d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_whistler_hall_6f6bf8d"
+      "branch": "rossen/second-pass-massing_whistler_hall_6f6bf8d",
+      "prepared": true,
+      "prepared_asset_sha256": "ce3c33048ac70467c25317192839ad4b6290542f23024f909351ec05f84115dd",
+      "prepared_asset_size": 371452,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\..\\..\\..\\..\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\whistler_hall\\whistler_topdown.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/whistler_hall"
+      ]
     },
     {
       "rank": 80,
@@ -1675,10 +1758,30 @@
         ]
       ],
       "manifest_object_count": 956,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "9f5cbda53608e881803c8f2e101c59f99b4a0bf8d67979501455b5dd2964ce38",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/agricultural_and_biological_engineering_abe/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-agricultural_and_biological_engineering_abe"
+      "branch": "rossen/second-pass-agricultural_and_biological_engineering_abe",
+      "reference_dirs": [
+        "audit/abe"
+      ],
+      "prepared": true,
+      "prepared_asset_sha256": "9f5cbda53608e881803c8f2e101c59f99b4a0bf8d67979501455b5dd2964ce38",
+      "prepared_asset_size": 5769622,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\abe\\evidence\\abe_exterior_overview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/abe",
+        "audit/agricultural_and_biological_engineering_abe_independent_grade",
+        "audit/agricultural_and_biological_engineering_abe_independent_grade_r2"
+      ]
     },
     {
       "rank": 82,
@@ -1717,10 +1820,25 @@
         ]
       ],
       "manifest_object_count": 2049,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "dec85d7132a459aec02d2db49a322d6f18df16a1498248f0b38266901ae4098f",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/biochemistry_building/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-biochemistry_building"
+      "branch": "rossen/second-pass-biochemistry_building",
+      "prepared": true,
+      "prepared_asset_sha256": "dec85d7132a459aec02d2db49a322d6f18df16a1498248f0b38266901ae4098f",
+      "prepared_asset_size": 12259966,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\biochemistry_building\\biochemistry_building_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/biochemistry_building_independent_grade"
+      ]
     },
     {
       "rank": 84,
@@ -1759,10 +1877,25 @@
         ]
       ],
       "manifest_object_count": 276,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "4ead7f6e8009459e4060ae1878d54d643eb0cbac6d9a1dc2ddf5e456208532d8",
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/bechtel_innovation_design_center_bidc/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-bechtel_innovation_design_center_bidc"
+      "branch": "rossen/second-pass-bechtel_innovation_design_center_bidc",
+      "prepared": true,
+      "prepared_asset_sha256": "4ead7f6e8009459e4060ae1878d54d643eb0cbac6d9a1dc2ddf5e456208532d8",
+      "prepared_asset_size": 2056672,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\bechtel_innovation_design_center_bidc\\plan.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/bechtel_innovation_design_center_bidc_independent_grade"
+      ]
     },
     {
       "rank": 86,

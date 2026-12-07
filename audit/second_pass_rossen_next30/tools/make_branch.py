@@ -65,6 +65,27 @@ def lfs_oid(root, rev, path):
     return None
 
 
+def new_lfs_oids(root, shas):
+    """LFS oids referenced by the given (new, hence local) blobs. One batch-check + one batch read."""
+    shas = sorted(set(shas))
+    if not shas:
+        return []
+    chk = git(["cat-file", "--batch-check"], root, input_text="\n".join(shas) + "\n").stdout.splitlines()
+    small = []
+    for line in chk:
+        parts = line.split()
+        if len(parts) == 3 and parts[1] == "blob" and int(parts[2]) < 1024:
+            small.append(parts[0])
+    oids = []
+    for sha in small:
+        txt = git(["cat-file", "-p", sha], root).stdout
+        if txt.startswith("version https://git-lfs.github.com/spec/v1"):
+            for ln in txt.splitlines():
+                if ln.startswith("oid sha256:"):
+                    oids.append(ln.split(":", 1)[1].strip())
+    return sorted(set(oids))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--building", required=True)
@@ -181,6 +202,11 @@ def main():
         print("make_branch: built %s (tree %s, parents %s): %s; +%d new, ~%d modified, -%d removed"
               % (commit[:10], tree[:10], ",".join(x[:10] for x in parents), stat, len(added), len(modified), len(removed)))
         if a.dry_run:
+            new_blobs = [mine_h[p][2] for p in added + modified if mine_h[p][1] == "blob"]
+            oids = new_lfs_oids(root, new_blobs)
+            print("make_branch: new LFS objects in the commit: %s" % [
+                "%s(%s)" % (o[:12], "local" if os.path.exists(os.path.join(gdir, "lfs", "objects", o[:2], o[2:4], o)) else "MISSING")
+                for o in oids])
             print("make_branch: dry run - not pushing, no ref created")
             return 0
 
@@ -191,8 +217,25 @@ def main():
         if cur:
             git(["config", "--unset-all", "remote.origin.pushurl"], root)
             pushurl_changed = True
-        push = git(["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
-                    "push", "origin", "%s:refs/heads/%s" % (commit, branch)], root, check=False)
+        cred = ["-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential"]
+        push = git(cred + ["push", "origin", "%s:refs/heads/%s" % (commit, branch)], root, check=False)
+        if push.returncode != 0 and "rejected" not in (push.stdout + push.stderr):
+            # The git-lfs pre-push hook can fail in this partial clone (it may try to read blobs that are
+            # not downloaded). Documented fallback: upload the new LFS objects explicitly with
+            # `git lfs push --object-id`, then push the commit without re-running the hook.
+            print((push.stdout + push.stderr).strip()[-1500:])
+            new_blobs = [mine_h[p][2] for p in added + modified if mine_h[p][1] == "blob"]
+            oids = new_lfs_oids(root, new_blobs)
+            missing = [o for o in oids if not os.path.exists(os.path.join(gdir, "lfs", "objects", o[:2], o[2:4], o))]
+            if missing:
+                print("make_branch: cannot use the LFS fallback; objects missing locally: %s" % [m[:12] for m in missing])
+            else:
+                print("make_branch: hook push failed; uploading %d LFS object(s) with git lfs push --object-id" % len(oids))
+                lp = git(cred + ["lfs", "push", "--object-id", "origin"] + oids, root, check=False) if oids else None
+                if lp is not None:
+                    print((lp.stdout + lp.stderr).strip()[-1500:])
+                if lp is None or lp.returncode == 0:
+                    push = git(cred + ["push", "--no-verify", "origin", "%s:refs/heads/%s" % (commit, branch)], root, check=False)
         if pushurl_changed:
             git(["config", "remote.origin.pushurl", DISABLED], root)
             pushurl_changed = False
