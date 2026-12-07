@@ -128,3 +128,25 @@ Light membrane roofs on every terrace. The 2017 PV array (28 modules on tall sil
 ### Gaps still open
 
 No registered photo of the south, west or north-west faces; opening counts there are estimates that continue the documented vocabulary. No public basement plan. Registration of the traced plans is about +/-1 m.
+
+
+## Research round 2 (2026-12-07): site context
+
+Sources: `rea_gateway_site_plan`, `polytechnic_gateway_dedication_2023`, `ie_mgl_history_2019`, `bsa_dudley_highbay_44`, `purdue_today_2022q3_construction`, `bsa_brickworks_gateway_context` (see `audit/knoy_hall/second_pass/reference_index.json`).
+
+- **History.** Michael Golden Hall (the eastern part of Michael Golden Laboratories) was removed in 1982 and Knoy Hall replaced it. MGL and the Nuclear Engineering Building were demolished from 2020 for the Gateway Complex (Dudley + Lambertus halls, dedicated 2023-04-14).
+- **Neighbours (REA landscape site plan, labelled "KNOY HALL (BUILDING INDEX #T-5)").**
+  - West: the Gateway N-S wing (Dudley), about 10-12 m away across "06 Bike/Ped/Service Drive" and "07 Service Area".
+  - South: the Gateway E-W wing (Lambertus), about 12 m away across "09 Outdoor Working Area".
+  - Further out: Potter Engineering Center to the west, Electrical Engineering to the north, Brown Laboratory of Chemistry to the south.
+- **Doors.** "02 KNOY Access" markers on the site plan:
+  - on the west face near the NW end (local y about +25..+28, by the NW tower);
+  - on the west face near the SW end (local y about -29);
+  - at the east ENT notch (the main entrance).
+  The positions are scaled from the plan (about +/-1.5 m).
+- **Plan shape.** The site plan agrees with the verified ring on the west-face length (about 72 m vs 71.4 m), the NW tower bump, the NE terrace notch, the ENT notch and the flat south face. It draws the west face **straight**, and current Esri imagery shows paving where the ring has two 1-storey bumps (v4-v8 and v27-v1). Those bumps are probably former MGL connectors. They are **kept** because they are part of the verified footprint (no-footprint-regression rule); this is recorded as an uncertainty (discrepancy #15).
+- **West-face windows (weak).** A BSA photo from inside Dudley's high bay shows a red-brown brick neighbour about 10-15 m away with continuous ribbon windows (operable hopper sashes) and deep brick spandrels. Its position fits Knoy's west face, but the source does not name the building, so it is treated as unconfirmed support for the estimated west-face ribbon windows.
+- **Not Knoy.** These belong to the Gateway buildings and are not evidence for Knoy:
+  - the cylindrical brick tower seen in several Gateway photos;
+  - the long ribbon-window brick building in the BSA "Sutherland banner" photo.
+- **Coverage gap unchanged.** After 72 more candidate images, there are still no photos of Knoy's S, W, N or NW faces. Those faces remain estimates.
