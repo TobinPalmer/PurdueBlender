@@ -178,5 +178,58 @@
       "path": "sources/aerial_footprint_overlay.png",
       "basis": "Purdue FID 227 live geometry transformed from EPSG:4326 to EPSG:3857 and drawn over the retained 1200x1200 World Imagery export extent; north-up. Not a source image or survey."
     }
+  ],
+  "second_pass_split_research_2026_12_07": [
+    {
+      "id": "PURDUE_EVENTS_EAST",
+      "url": "https://events.purdue.edu/mathematical_sciences_building",
+      "image_url": "https://localist-images.azureedge.net/photos/40247365225046/original/06d40e445bf05d08458516455fa9c1ba03c7129b.jpg",
+      "retained_path": "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+      "bytes": 257236,
+      "sha256": "3b39e9fef58d93477b03304334a6384a83b08161ccd7989fdf91475ea7f465f0"
+    },
+    {
+      "id": "GIO_ORTHO_2023",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "tile": "in2023_29971885_06 (Tippecanoe County, 2023, 6-inch leaf-off)",
+      "retained_path": "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+      "bytes": 116018,
+      "sha256": "f1c52ce70b639b9e6b9e6c50b6728aeb786634909a3281a987f010a8e28871f9"
+    },
+    {
+      "id": "BOT2022_EXB",
+      "url": "audit/batch3_math/board_floorplans.pdf (Exhibit B, p. 5, 2022-09-28)",
+      "retained_path": "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+      "bytes": 118601,
+      "sha256": "3304fb37c02da07fb15537fffb39d9b7737662ba6fb52a1eb0c793017726c757"
+    },
+    {
+      "id": "RCAC2024_NEWS",
+      "url": "https://www.rcac.purdue.edu/news/6807",
+      "image_url": "https://www.rcac.purdue.edu/files/MATH-DC-Renovation-Article/Screenshot%202024-08-08%20at%209.31.22%E2%80%AFAM.png",
+      "retained_path": "audit/math_sciences/second_pass/sources/rcac_6807_ground_plan_2024.jpg",
+      "bytes": 72110,
+      "sha256": "0a102888ca8caf97cba06b1f7ec5863a8608dc517741734ff75e0406e2bca5e6"
+    },
+    {
+      "id": "BRNG_DJI_0529",
+      "url": "origin/master:research/second_pass/buildings/beering_hall/sources/DJI_0529-scaled.jpg",
+      "retained_path": "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg",
+      "bytes": 152625,
+      "sha256": "82c9e78e8567cf6f579f075997ed092187db55da01ec271c9d08008abf3879a1"
+    },
+    {
+      "id": "OEP_MATH",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/math/",
+      "retained_path": null,
+      "note": "Official Purdue Building Emergency Plan confirming 10 stories above grade + 2 below grade (Ground and Basement underground)."
+    },
+    {
+      "id": "PURDUE_ALUMNUS_2019",
+      "url": "https://purduealumnus.org/150-things-to-love-about-purdue/features/5/",
+      "image_url": "https://purduealumnus.org/wp-content/uploads/150_FA19_Hate_MATH.jpg",
+      "retained_path": null,
+      "note": "Copyright Purdue Alumni Association; inspected in cache only."
+    }
   ]
 }
