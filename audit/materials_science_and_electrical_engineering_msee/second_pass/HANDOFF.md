@@ -5,9 +5,9 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
-## State (2026-12-07 ~09:25Z)
+## State (2026-12-07 ~10:30Z)
 
-- Phase: building r01 (render job running: 36 extra views into `r01/views/`, then the official 13-view set into `r01/`). No review yet.
+- Phase: **in_review r01** (primary review folder `review_r01/`). r01 renders complete: official 13 views in `r01/` (sp_render_grade --ground-z 0), 36 extra views in `r01/views/`, contact sheets, comparisons (`r01/comparisons/`, cache-only in `cache/<id>/r01_comparisons_cacheonly/`), `r01/render_meta.json`. While the review runs: r02 builder WIP only (test builds to the cache), never touch the asset or r01 renders.
 - r01 asset: SHA-256 `3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6`, 1,462,969 bytes, 917 objects, 48 materials, 31,613 faces, 889 furniture instances of 12 library meshes; cache copy `cache/<id>/assets/r01_3dbb22bfffbe.blend`; fresh-open PASS (`r01/fresh_open_check.json`), builder log `r01/builder_log.json`. Bounds x[-38.27, 38.271], y[-41.247, 41.248], z[-12.0, 19.68].
 - Builder: `modular/buildings/build_materials_science_and_electrical_engineering_msee_second_pass.py` (+ `_r01.py` copy). It opens the r00 asset, deletes every first-pass object except the hidden GIS shell, **creates** `AssetRoot` at identity (the baseline had none), parents the GIS shell and all new objects to it, and rebuilds exterior + roof + full interior (levels SB/B/1F/2F/3F) procedurally in sub-collections MSEE2_Exterior / MSEE2_Roof / MSEE2_Interior / MSEE2_Furniture. Run it from the r00 cache copy.
 - Render tools (my copies, not shared files):
@@ -25,10 +25,10 @@
 
 ## Next steps
 
-1. When the render job finishes: run `tools/reference_index_additions.py` and `tools/compare_sheets.py r01 --sha 3dbb22bf... --prev-sha c43c7459...` in one shell call; inspect contact sheets; fix bad views (`msee_views.py --only`); if builder defects show, build r02 before any review.
-2. Write `r01/render_meta.json`, `status.json` (phase in_review), commit via git_sync (one call).
-3. Primary review r01: fresh reviewer, prompt from `review_prompt_template.md` (REV r01, SHA, primary, folder review_r01).
-4. On result: verify result.json sums/SHA, commit, fix findings, next revision. Confirmation when a primary meets 1.1 items 1-2.
+1. Wait for the r01 primary review message; verify result.json (SHA, sums, fields), commit the folder, add it to status.json reviews.
+2. r02 (self-found, from r01 comparisons): fanlight bars pale metal (M01/M04); glazing more reflective so troffers do not glare through windows (M04); brick and roof tile colour toward M01; atrium feature wall light blue-grey with raised metal lettering and pale stone stair balustrade (ECE2019_BROWN); corridors cream walls, wood doors with white frames and vision lites, framed posters, linear fixtures, glossy floor (ECN_HALL); Rice studio wide maroon band with lettering (ECE2019_RICE); lecture hall tiers; brighter interior light. Plus every supported reviewer finding.
+3. Build r02 from the r00 cache copy, cache copy, fresh-open, official set + views (split runs, --timeout), compare_sheets r02 --prev r01, change_log, status, commit, new primary review.
+4. Confirmation when a primary meets 1.1 items 1-2.
 
 ## Open questions / risks
 

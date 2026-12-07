@@ -550,6 +550,240 @@
      "bytes": 286900
     }
    ]
+  },
+  {
+   "id": "GIS_ACCESSIBLE_ENTRIES",
+   "kind": "GIS",
+   "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0 (query: envelope around MSEE, outSR 4326)",
+   "provider": "Purdue GIS (public ArcGIS Online service)",
+   "author": "Purdue University",
+   "license": "public service",
+   "capture_date": "service snapshot 2026-12-07",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "accessible entrance points with building codes; positions converted to F'' with the GIS ring-centre tangent frame (layer precision ~2 m)",
+    "MSEE1 NW end wall centre; MSEE4 SE end wall centre; MSEE2 NE face at bay 8 (X'' ~ -5.0)",
+    "MSEE5 (NW wall, Y' ~ 6.6) and MSEE6 (SE wall, Y' ~ 9.3) on the skybridge lines, matching PHYS1 and EE3 at the far bridge ends",
+    "no MSEE point at the SW arch entrance in this layer"
+   ],
+   "points_Fpp": [
+    {
+     "name": "EE3",
+     "lon": -86.9121634,
+     "lat": 40.4290144,
+     "Xpp": 55.4,
+     "Yp": 9.9
+    },
+    {
+     "name": "EE7",
+     "lon": -86.912456,
+     "lat": 40.4287521,
+     "Xpp": 62.2,
+     "Yp": -27.7
+    },
+    {
+     "name": "FRNY7",
+     "lon": -86.9136853,
+     "lat": 40.4296054,
+     "Xpp": -76.7,
+     "Yp": -48.2
+    },
+    {
+     "name": "MSEE1",
+     "lon": -86.912936,
+     "lat": 40.4295895,
+     "Xpp": -35.2,
+     "Yp": -0.3
+    },
+    {
+     "name": "MSEE2",
+     "lon": -86.9125614,
+     "lat": 40.4294715,
+     "Xpp": -5.0,
+     "Yp": 15.9
+    },
+    {
+     "name": "MSEE4",
+     "lon": -86.9124018,
+     "lat": 40.4290909,
+     "Xpp": 36.1,
+     "Yp": -0.4
+    },
+    {
+     "name": "MSEE5",
+     "lon": -86.912879,
+     "lat": 40.4296372,
+     "Xpp": -36.3,
+     "Yp": 6.8
+    },
+    {
+     "name": "MSEE6",
+     "lon": -86.9123071,
+     "lat": 40.4291381,
+     "Xpp": 37.1,
+     "Yp": 9.2
+    },
+    {
+     "name": "PHYS1",
+     "lon": -86.9130175,
+     "lat": 40.4297671,
+     "Xpp": -54.8,
+     "Yp": 6.8
+    }
+   ],
+   "viewpoint": "plan",
+   "local_paths": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/gis_accessible_entries_near_MSEE_2026-12-07.json"
+   ],
+   "use": "Supports the NE door position (bay 8), the end-wall centre doors and the skybridge Y' positions.",
+   "files": [
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/gis_accessible_entries_near_MSEE_2026-12-07.json",
+     "sha256": "b6d0a8e1e4b1ed4d485d46384be71eb94c72d26ffef4edc5fe8055d290e25899",
+     "bytes": 2051
+    }
+   ]
+  },
+  {
+   "id": "GIS_BUILDINGSHAPES_2026_12_07",
+   "kind": "GIS",
+   "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR='MSEE'",
+   "provider": "Purdue GIS",
+   "author": "Purdue University",
+   "license": "public service",
+   "capture_date": "service snapshot 2026-12-07",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "current MSEE footprint record (FIDs are not stable; query by BLDG_ABBR)",
+    "same 4-vertex ring as GIS_FID646"
+   ],
+   "viewpoint": "plan",
+   "local_paths": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/gis_buildingshapes_MSEE_2026-12-07.json"
+   ],
+   "use": "Re-check of the footprint and floor attributes used by the frame fit.",
+   "files": [
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/gis_buildingshapes_MSEE_2026-12-07.json",
+     "sha256": "fe94eb806bf0f4fb98abfecf18929c60ddbe631ca4c99e871d2366864822c7b7",
+     "bytes": 12451
+    }
+   ]
+  },
+  {
+   "id": "EE_SV2025",
+   "kind": "Street View screenshot (cache-only licence status; file lives in the EE dossier, not copied)",
+   "url": "Google Maps Street View, 499 Northwestern Ave, image capture Aug 2025 (screenshot in the Electrical Engineering dossier)",
+   "provider": "Google Street View (via the public Maps interface)",
+   "author": "Google",
+   "license": "Google terms; not reusable, not copied into this building's folders",
+   "capture_date": "2025-08",
+   "retrieved": "2026-12-07 (read from the EE dossier)",
+   "shows": [
+    "EE-MSEE skybridge: glazed sides, dark frame, sloped metal roof, at 2F level",
+    "MSEE NE corner region at the right edge: brick, pale stone band, deep dark eave",
+    "no MSEE end-wall windows visible"
+   ],
+   "viewpoint": "Northwestern Ave, camera 40.4293465, -86.9120099 (F'' ~ 35.2, 43.4), height ~2.5 m, heading ~190 deg",
+   "local_paths": [
+    "research/second_pass/buildings/electrical_engineering/sources/streetview_northwest_corner_2025.png"
+   ],
+   "use": "Skybridge type and level (site object); corroborates the eave and band treatment continuing onto the NE side.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/electrical_engineering/sources/streetview_northwest_corner_2025.png",
+     "sha256": "71784dc3b075a47ae03c39954d19aa08280fff2fca66515af479c1cedc362c3c",
+     "bytes": 136447
+    }
+   ]
+  },
+  {
+   "id": "PHYS_P2_2022",
+   "kind": "photo (Physics dossier)",
+   "url": "see the Physics building dossier (research/second_pass/buildings/physics_building/) for provenance",
+   "provider": "Purdue (per the Physics dossier)",
+   "author": "per the Physics dossier",
+   "license": "per the Physics dossier; not copied",
+   "capture_date": "2022 (file name)",
+   "retrieved": "2026-12-07 (read from the Physics dossier)",
+   "shows": [
+    "Physics building along Northwestern Ave; at the left edge the Physics end of the Physics-MSEE skybridge (glazed, dark frame, on a pale stone pier)",
+    "MSEE itself is not in frame"
+   ],
+   "viewpoint": "Northwestern Ave near Physics; not registered",
+   "local_paths": [
+    "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg"
+   ],
+   "use": "Bridge type only (site object).",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg",
+     "sha256": "6accf51a41c4ed994359a73e25bba6f35e819d63d6e361caa0d2c496681475ba",
+     "bytes": 260345
+    }
+   ]
+  },
+  {
+   "id": "CAMPUS_MAP_PHOTO",
+   "kind": "photo (cache only)",
+   "url": "https://www.purdue.edu/campus-map/campus-buildings/MSEE.jpg",
+   "provider": "Purdue campus map",
+   "author": "Purdue University",
+   "license": "not stated (cache only, not committed)",
+   "capture_date": "unknown (leaf-on spring)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW face centre from the Mall walkway: arch, fanlight, central bays, planters with stone piers; trees hide most bays",
+    "350x225 px"
+   ],
+   "viewpoint": "Mall walkway ~100-120 m SW of the facade centre, eye height, heading ~51 deg",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\gis\\campus_map_MSEE.jpg"
+   ],
+   "use": "Corroboration of the arch and entrance composition only.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\gis\\campus_map_MSEE.jpg",
+     "sha256": "36938fb3e75fbec7e3c71630811f4974fe4aeda7630ad85c2c5bc30a9fb8c5c8",
+     "bytes": 140673
+    }
+   ]
+  },
+  {
+   "id": "ARCHIVE_RECORD",
+   "kind": "text",
+   "url": "Purdue Archives historic-building record for MSEE (cited in the first-pass dossier; direct access returned HTTP 403 in this pass)",
+   "provider": "Purdue University Archives and Special Collections",
+   "author": "Purdue",
+   "license": "n/a",
+   "capture_date": "unknown",
+   "retrieved": "2026-10-29 (first pass, via search summary)",
+   "shows": [
+    "built/opened 1988",
+    "two-story glass atrium",
+    "two pedestrian skyways toward Electrical Engineering and Physics"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [],
+   "use": "Atrium height and the two skybridges (existence).",
+   "files": []
+  },
+  {
+   "id": "EE_MSEE_STUDY_2014",
+   "kind": "document (negative result)",
+   "url": "2014 'EE-MSEE Study' (indexed in the Electrical Engineering dossier)",
+   "provider": "Purdue",
+   "author": "Purdue",
+   "license": "n/a",
+   "capture_date": "2014",
+   "retrieved": "2026-10-29 (first pass)",
+   "shows": [
+    "interior renovation study inside the older Electrical Engineering building; no MSEE plans or elevations"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [],
+   "use": "Excluded as MSEE evidence.",
+   "files": []
   }
  ]
 }
