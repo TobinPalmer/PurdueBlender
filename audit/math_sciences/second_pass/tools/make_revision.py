@@ -38,6 +38,7 @@ ap.add_argument("--skip-render", action="store_true")
 ap.add_argument("--skip-closeups", action="store_true")
 ap.add_argument("--no-multi", action="store_true", help="one run_blender call per step (old behaviour)")
 ap.add_argument("--coplanar", default="", help="ABS json path: also run coplanar_audit.py (min area 0.002)")
+ap.add_argument("--cutaways", action="store_true", help="also render the interior-status cutaways into <tag>/cutaways/")
 a = ap.parse_args()
 os.chdir(WC)
 T0 = datetime.datetime.now(datetime.timezone.utc)
@@ -134,6 +135,8 @@ if not a.skip_closeups:
     steps.append(("closeups", os.path.join(SP, "tools", "closeups.py"), [A, cuc, str(a.res), str(a.samples)], True))
 if a.coplanar:
     steps.append(("coplanar", os.path.join(SP, "tools", "coplanar_audit.py"), ["0.002", a.coplanar], True))
+if a.cutaways:  # last: cutaways.py re-opens the file per cut and deletes faces in memory (never saved)
+    steps.append(("cutaways", os.path.join(SP, "tools", "cutaways.py"), [A, os.path.join(out, "cutaways"), "1400", "16"], True))
 if a.no_multi:
     for nm, scr, argv, _ in steps:
         run([A, "--python", scr, "--"] + argv, "%s_%s.log" % (nm, a.tag))
