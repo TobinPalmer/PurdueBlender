@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 21,
+ "mesh_count": 16,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -69.503,
+   17.328
+  ],
+  [
+   193.073,
+   279.181
+  ],
+  [
+   -0.11,
+   15.43
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

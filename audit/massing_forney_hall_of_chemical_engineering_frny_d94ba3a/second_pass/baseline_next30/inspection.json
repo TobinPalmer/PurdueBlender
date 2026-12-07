@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+  "asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+  "collection": "Asset_massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "object_count": 21,
+  "mesh_objects": 16,
+  "bounds_min": [
+    -69.50260925292969,
+    193.07315063476562,
+    -0.10999999940395355
+  ],
+  "bounds_max": [
+    17.32846450805664,
+    279.1806335449219,
+    15.430000305175781
+  ],
+  "size_m": [
+    86.83106994628906,
+    86.10748291015625,
+    15.539999961853027
+  ],
+  "blender": "5.2.3 LTS"
+}
