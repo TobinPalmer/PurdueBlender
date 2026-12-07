@@ -1756,10 +1756,27 @@ def mesh_from_part(p, name):
     return me
 
 
+def fresh_scene():
+    """Replace the factory scene with a newly created one. The factory scene's tool settings keep a
+    grease-pencil brush asset reference ('brushes/essentials_brushes-gp_draw.blend/Brush/Pencil')
+    that would otherwise be written into the asset (the first-pass file even linked that library)."""
+    old = bpy.context.scene
+    old.name = "factory scene (removed)"
+    sc = bpy.data.scenes.new(SCENE)
+    wm = bpy.context.window_manager
+    if wm is not None:
+        for win in wm.windows:
+            win.scene = sc
+    try:
+        bpy.data.scenes.remove(old)
+    except Exception as ex:
+        print("factory scene kept:", ex)
+    return sc
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sc = bpy.context.scene
-    sc.name = SCENE
+    sc = fresh_scene()
     sc.unit_settings.system = "METRIC"
     sc.unit_settings.scale_length = 1.0
     try:
@@ -1829,7 +1846,7 @@ def main():
         bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     except Exception as ex:
         print("orphans_purge skipped:", ex)
-    bpy.context.view_layer.update()
+    sc.view_layers[0].update()
     lo = [1e9, 1e9, 1e9]
     hi = [-1e9, -1e9, -1e9]
     nmesh = 0
@@ -1853,6 +1870,7 @@ def main():
         "meshes": len(bpy.data.meshes), "materials": len(bpy.data.materials), "instances": len(INST),
         "rooms": len(ROOMS), "part_verts": nverts, "part_faces": nfaces,
         "libraries": len(bpy.data.libraries), "brushes": len(bpy.data.brushes),
+        "scenes": [s.name for s in bpy.data.scenes],
         "bounds_min": [round(v, 3) for v in lo], "bounds_max": [round(v, 3) for v in hi]}))
 
 
