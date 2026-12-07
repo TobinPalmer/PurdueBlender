@@ -245,9 +245,10 @@ def mat_brick(name="KNOY2_Brick_RedBrown"):
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
     br.squash = 1.0
-    br.inputs["Color1"].default_value = (0.25, 0.085, 0.055, 1)
-    br.inputs["Color2"].default_value = (0.205, 0.068, 0.045, 1)
-    br.inputs["Mortar"].default_value = (0.35, 0.32, 0.29, 1)
+    # r02: warmer, more saturated red-brown (r01 rendered at HSV sat ~0.24 vs ~0.40 in the photos)
+    br.inputs["Color1"].default_value = (0.32, 0.078, 0.030, 1)
+    br.inputs["Color2"].default_value = (0.26, 0.063, 0.025, 1)
+    br.inputs["Mortar"].default_value = (0.28, 0.25, 0.22, 1)
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Mortar Size"].default_value = 0.0095
     br.inputs["Mortar Smooth"].default_value = 0.1
@@ -272,7 +273,7 @@ def mat_brick(name="KNOY2_Brick_RedBrown"):
     L.new(br.outputs["Fac"], bump.inputs["Height"])
     L.new(bump.outputs["Normal"], b.inputs["Normal"])
     L.new(b.outputs[0], out.inputs[0])
-    m.diffuse_color = (0.25, 0.085, 0.055, 1)
+    m.diffuse_color = (0.29, 0.070, 0.028, 1)
     return m
 
 
@@ -416,7 +417,7 @@ def make_materials():
     M["terrazzo"] = mat_speckle("KNOY2_Floor_Terrazzo", (0.60, 0.57, 0.52), (0.25, 0.22, 0.2), 60.0, 0.3)
     M["ceiling"] = mat_grid_ceiling()
     M["troffer"] = principled("KNOY2_Light_Troffer", (0.9, 0.9, 0.88), 0.4, 0.0,
-                              emit=(1.0, 0.97, 0.9), emit_strength=0.9)
+                              emit=(1.0, 0.97, 0.9), emit_strength=1.6)
     M["concrete"] = principled("KNOY2_Concrete", (0.46, 0.45, 0.42), 0.9)
     M["pv"] = principled("KNOY2_PV_Module", (0.018, 0.025, 0.05), 0.15, 0.2)
     M["alu"] = principled("KNOY2_Aluminium_Silver", (0.72, 0.72, 0.74), 0.35, 1.0)
@@ -427,7 +428,7 @@ def make_materials():
     M["rail"] = principled("KNOY2_Rail_Black", (0.02, 0.02, 0.02), 0.45, 0.5)
     M["letters"] = principled("KNOY2_Letters_BrushedAluminium", (0.8, 0.8, 0.82), 0.28, 1.0)
     M["limestone"] = principled("KNOY2_Limestone_Cap", (0.6, 0.56, 0.48), 0.75)
-    M["soffit"] = principled("KNOY2_Soffit_Pale", (0.72, 0.69, 0.62), 0.8)
+    M["soffit"] = principled("KNOY2_Soffit_DarkGrey", (0.13, 0.12, 0.11), 0.8)
     M["locker"] = principled("KNOY2_Locker_Blue", (0.04, 0.10, 0.32), 0.45, 0.3)
     M["bench_top"] = principled("KNOY2_LabBench_EpoxyTop", (0.025, 0.025, 0.025), 0.35)
     M["cabinet"] = principled("KNOY2_LabCabinet_Beige", (0.55, 0.5, 0.42), 0.6)
@@ -716,7 +717,7 @@ def build_entrance(coll, root):
     M = MATS
     A, d, ni, no = face_axes("ENT")
     L = G.face_len("ENT")
-    pu0, pu1 = 5.716, L - 0.40
+    pu0, pu1 = G.porch_u()
     ex = MB("KNOY2_Entrance_Porch")
     gl = MB("KNOY2_Entrance_Storefront_Glass")
     fr = MB("KNOY2_Entrance_Storefront_Frames")
@@ -724,22 +725,19 @@ def build_entrance(coll, root):
     slab2d(ex, A, d, ni, pu0, pu1, -0.01, 2.5, 0.0, f1 + 0.005, M["paver"])
     for (a, b) in ((pu0 - 0.3, pu0), (pu1, pu1 + 0.3)):          # brick returns
         slab2d(ex, A, d, ni, a, b, 0.4, 2.8, f1, 3.45, M["brick"])
-    slab2d(ex, A, d, ni, pu0, pu1, 0.005, 2.5, 3.395, 3.45, M["soffit"])  # pale soffit band
-    sf0, sf1 = 5.9, 9.6
+    slab2d(ex, A, d, ni, pu0, pu1, 0.005, 2.5, 3.395, 3.45, M["soffit"])  # dark porch soffit
+    slab2d(ex, A, d, ni, pu0 - 0.02, pu1 + 0.02, -0.02, 0.10, 3.28, 3.40, M["coping"])  # pale edge trim
+    sf0, sf1 = pu0 + 0.2, pu1 - 0.2
     slab2d(ex, A, d, ni, pu0, sf0, 2.5, 2.8, f1, 3.40, M["brick"])       # back wall
     slab2d(ex, A, d, ni, sf1, pu1, 2.5, 2.8, f1, 3.40, M["brick"])
-    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 2.65, f1 + 0.005, 3.395, 4)
+    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 2.65, f1 + 0.005, 3.28, 4)
+    slab2d(ex, A, d, ni, sf0, sf1, 2.55, 2.75, 3.28, 3.40, M["bronze"])           # storefront head
     storefront(gl, fr, fr, A, d, ni, sf0, sf1, 4.55, f1 + 0.005, 3.0, 4)  # inner vestibule doors
     slab2d(ex, A, d, ni, sf0, sf1, 4.55, 4.75, 3.0, 3.44, M["paint"])
     for (a, b) in ((sf0 - 0.15, sf0), (sf1, sf1 + 0.15)):        # vestibule side walls
         slab2d(ex, A, d, ni, a, b, 2.8, 4.75, f1, 3.44, M["paint"])
-    # steps in front of the porch (outside the ramp landing), 3 risers of 0.15
-    yl0, yl1 = -12.6, -8.6
-    for (ya, yb) in ((-14.25, yl0), (yl1, -6.85)):
-        for i in range(3):
-            x1 = 10.15 + 0.35 * (3 - i)
-            ex.box((9.95, ya, -0.05), (x1, yb, 0.15 * (i + 1)), M["concrete"])
-    log("entrance: porch u %.2f..%.2f, storefront %.1f..%.1f" % (pu0, pu1, sf0, sf1))
+    # no side steps: the approach-walk landing (see build_site) meets the porch
+    log("entrance: porch u %.2f..%.2f, storefront %.2f..%.2f" % (pu0, pu1, sf0, sf1))
     return [ex.build(coll, root), gl.build(coll, root), fr.build(coll, root)]
 
 
@@ -769,14 +767,15 @@ def build_letters(coll, root):
     cx, cy = 0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys))
     s = 0.45 / (max(ys) - min(ys))
     w = (max(xs) - min(xs)) * s
-    sx = s * min(1.0, 8.0 / w)
+    sx = s * min(1.0, 7.4 / w)
     A, d, ni, no = face_axes("ENT")
-    c = fpt(A, d, ni, 7.0, -(0.02 + 0.015))
+    pu0, pu1 = G.porch_u()
+    c = fpt(A, d, ni, 0.5 * (pu0 + pu1), -(0.02 + 0.015))
     xa = Vector((-d[0], -d[1], 0.0))
     ya = Vector((0.0, 0.0, 1.0))
     za = Vector((no[0], no[1], 0.0))
     Mx = Matrix(((xa.x * sx, ya.x * s, za.x, c[0]), (xa.y * sx, ya.y * s, za.y, c[1]),
-                 (xa.z * sx, ya.z * s, za.z, 4.70), (0, 0, 0, 1)))
+                 (xa.z * sx, ya.z * s, za.z, 4.55), (0, 0, 0, 1)))
     me.transform(Mx @ Matrix.Translation((-cx, -cy, 0.0)))
     me.materials.clear()
     me.materials.append(MATS["letters"])
@@ -785,57 +784,89 @@ def build_letters(coll, root):
     coll.objects.link(o)
     o.parent = root
     log("letters: font %s, width %.2f m (x-scale %.3f), cap 0.45 m" %
-        ("times.ttf" if font is not None else "Bfont", min(w, 8.0), min(1.0, 8.0 / w)))
+        ("times.ttf" if font is not None else "Bfont", min(w, 7.4), min(1.0, 7.4 / w)))
     return [o]
 
 
+RAMP_BEARING = 35.0     # approach walk heads SE from the porch, deg south of east (p38, HIST152, REA plan)
+
+
+def hexa(m, pts, bots, tops, mat_side, mat_top):
+    """Solid over a convex plan polygon with per-vertex bottom and top heights."""
+    bot = [(p[0], p[1], z) for p, z in zip(pts, bots)]
+    tp = [(p[0], p[1], z) for p, z in zip(pts, tops)]
+    m.face(tp, mat_top, normal=(0, 0, 1))
+    m.face(bot[::-1], mat_side, normal=(0, 0, -1))
+    cx = sum(p[0] for p in pts) / len(pts)
+    cy = sum(p[1] for p in pts) / len(pts)
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        m.face([bot[i], bot[j], tp[j], tp[i]], mat_side,
+               normal=((pts[i][0] + pts[j][0]) / 2 - cx, (pts[i][1] + pts[j][1]) / 2 - cy, 0))
+
+
 def build_site(coll, root):
-    """Ramp, landing, side walls, rails, planter, pot, stoops, canopy."""
+    """Approach walk (landing + gentle ramp) running SE from the porch, low brick walls with
+    limestone caps and black pipe rails, planter, pot, stoops, canopy."""
     M = MATS
     mb = MB("KNOY2_Entrance_Ramp_And_Walls")
     rl = MB("KNOY2_Entrance_Pipe_Rails")
     f1 = G.FFL[1]
-    xl, xr = 12.5, 19.0                       # landing edge, ramp foot
-    ya, yb = -12.6, -8.6
+    A, d, ni, no = face_axes("ENT")
+    pu0, pu1 = G.porch_u()
+    P0 = fpt(A, d, ni, 0.5 * (pu0 + pu1), 0.0)
+    th = math.radians(RAMP_BEARING)
+    ax, ay = math.cos(th), -math.sin(th)           # along the walk, away from the porch
+    bx, by = math.sin(th), math.cos(th)            # across it (+ = north-east side)
+    an = ax * no[0] + ay * no[1]
+    bn = bx * no[0] + by * no[1]
 
-    def surf(x):
-        return f1 if x <= xl else max(0.0, f1 * (xr - x) / (xr - xl))
-    mb.box((9.95, ya + 0.3, -0.05), (xl, yb - 0.3, f1), M["concrete"])
-    lo = [(xl, ya + 0.3, -0.05), (xr, ya + 0.3, -0.05), (xr, yb - 0.3, -0.05), (xl, yb - 0.3, -0.05)]
-    top = [(xl, ya + 0.3, f1), (xr, ya + 0.3, 0.0), (xr, yb - 0.3, 0.0), (xl, yb - 0.3, f1)]
-    mb.face(top, M["concrete"], normal=(f1, 0, xr - xl))
-    mb.face([lo[0], lo[1], top[1], top[0]], M["concrete"], normal=(0, -1, 0))
-    mb.face([lo[3], lo[2], top[2], top[3]], M["concrete"], normal=(0, 1, 0))
-    mb.face([lo[1], lo[2], top[2], top[1]], M["concrete"], normal=(1, 0, 0))
-    # side walls: top 0.9 above the walking surface, limestone cap, black pipe rail
-    for (w0, w1, ry) in ((ya, ya + 0.3, ya + 0.36), (yb - 0.3, yb, yb - 0.36)):
-        xs = [10.1, xl, xr]
-        for i in range(2):
-            xa, xb = xs[i], xs[i + 1]
-            za, zb = surf(xa) + 0.9, surf(xb) + 0.9
-            pts4 = [(xa, w0), (xb, w0), (xb, w1), (xa, w1)]
-            # sloped-top prism (manual faces)
-            bot = [(x, y, -0.05) for x, y in pts4]
-            tp = [(xa, w0, za), (xb, w0, zb), (xb, w1, zb), (xa, w1, za)]
-            mb.face(tp, M["limestone"], normal=(0, 0, 1))
-            mb.face([bot[0], bot[1], tp[1], tp[0]], M["brick"], normal=(0, -1, 0))
-            mb.face([bot[3], bot[2], tp[2], tp[3]], M["brick"], normal=(0, 1, 0))
-            if i == 1:
-                mb.face([bot[1], bot[2], tp[2], tp[1]], M["brick"], normal=(1, 0, 0))
-            bar3(mb, (xa, w0 - 0.03, za), (xb, w0 - 0.03, zb), 0.001, 0.06, M["limestone"])
-            bar3(mb, (xa, w1 + 0.03, za), (xb, w1 + 0.03, zb), 0.001, 0.06, M["limestone"])
-            mb.box((xa, w0 - 0.03, za - 0.001), (xb, w1 + 0.03, za + 0.001), M["limestone"]) if i == 0 else None
-            bar3(rl, (xa, ry, surf(xa) + 0.86), (xb, ry, surf(xb) + 0.86), 0.045, 0.045, M["rail"])
-        n = int((xr - 10.4) / 1.6)
+    def W(s, t):
+        return (P0[0] + s * ax + t * bx, P0[1] + s * ay + t * by)
+
+    def sf(t):                                      # s where the line t = const meets the ENT face
+        return -t * bn / an
+    hw, tw = 2.0, 0.30
+    sl, sr, se = 3.0, 12.0, 12.5                   # landing end, ramp foot (1:20), wall end
+    zf = 0.015
+
+    def surf(s):
+        return f1 if s <= sl else max(zf, f1 + (zf - f1) * (s - sl) / (sr - sl))
+
+    def band(m, t0, t1, dz0, dz1, mat_side, mat_top, ground=False, s_end=se, eps=0.12):
+        for sa, sb in ((None, sl), (sl, sr), (sr, s_end)):
+            if sb <= (sa if sa is not None else -99.0):
+                continue
+            a0, a1 = (sf(t0) - eps / an, sf(t1) - eps / an) if sa is None else (sa, sa)
+            pts = [W(a0, t0), W(sb, t0), W(sb, t1), W(a1, t1)]
+            ss = [a0, sb, sb, a1]
+            bots = [-0.05] * 4 if ground else [surf(s) + dz0 for s in ss]
+            hexa(m, pts, bots, [surf(s) + dz1 for s in ss], mat_side, mat_top)
+    band(mb, -hw, hw, 0.0, 0.0, M["concrete"], M["concrete"], ground=True)          # walk slab
+    for (t0, t1) in ((hw, hw + tw), (-hw - tw, -hw)):
+        band(mb, t0, t1, 0.0, 0.47, M["brick"], M["brick"], ground=True)             # low brick wall
+        band(mb, t0 - 0.04, t1 + 0.04, 0.47, 0.55, M["limestone"], M["limestone"],
+             s_end=se + 0.04)                                                          # limestone cap
+        tc = 0.5 * (t0 + t1)
+        s0, s1 = sf(tc) + 0.25, se - 0.15
+        for sa, sb in ((s0, sl), (sl, sr), (sr, s1)):
+            pa, pb = W(sa, tc), W(sb, tc)
+            bar3(rl, (pa[0], pa[1], surf(sa) + 0.955), (pb[0], pb[1], surf(sb) + 0.955), 0.045, 0.045,
+                 M["rail"])
+        n = max(1, int(math.ceil((s1 - s0) / 1.5)))
         for k in range(n + 1):
-            x = 10.4 + (xr - 10.6) * k / max(1, n)
-            post(rl, x, ry, surf(x), surf(x) + 0.88, 0.04, M["rail"])
-    # brick planter and pot
+            s = s0 + (s1 - s0) * k / n
+            p = W(s, tc)
+            post(rl, p[0], p[1], surf(s) + 0.55, surf(s) + 1.0, 0.045, M["rail"])
+    log("site: walk bearing %.0f deg, porch centre (%.2f, %.2f), walls end at (%.2f, %.2f) / (%.2f, %.2f)" %
+        ((RAMP_BEARING,) + tuple(P0) + W(se, hw + tw) + W(se, -hw - tw)))
+    # brick planter, and the round concrete pot beside the walk near the porch (p38)
     mb.prism([(13.0, -7.5), (15.5, -7.5), (15.5, -5.5), (13.0, -5.5)], -0.05, 0.6, M["brick"],
              mat_top=M["limestone"])
     mb.box((13.2, -7.3, 0.6), (15.3, -5.7, 0.62), M["soil"])
-    mb.cylinder((12.0, -13.5), 0.45, -0.05, 0.8, M["pot"], seg=16)
-    mb.cylinder((12.0, -13.5), 0.40, 0.8, 0.81, M["soil"], seg=16)
+    pc = W(1.0, hw + tw + 0.75)
+    mb.cylinder(pc, 0.6, -0.05, 0.62, M["pot"], seg=20)
+    mb.cylinder(pc, 0.54, 0.60, 0.63, M["soil"], seg=20)
     # stoops at secondary doors, canopy at the NW door
     for o in G.openings():
         if o["kind"] != "door":
@@ -941,7 +972,7 @@ DELETE_PATTERNS = [r"^KNOY_FloorSlab_"]
 KEEP_NAMES = ["KNOY_Footprint_Reference_Wire", "KNOY_Plaza_Paving_And_Site"]
 LOBBY_RECT = (1.0, -14.3, 10.1, -6.6)      # porch, vestibule and lobby (x0, y0, x1, y1)
 ELEV_RECT = (-9.5, -5.8, -7.7, -3.6)       # elevator shaft (estimate)
-PORCH_RECT = (7.0, -14.3, 10.3, -6.6)      # open porch under the L1 ceiling plane
+PORCH_RECT = (7.2, -12.95, 10.3, -8.25)     # open porch under the L1 ceiling plane (G.porch_u)
 INSET_PART = 0.38
 STAIR_HOLES = True
 ROOT_OB = None
@@ -1618,20 +1649,28 @@ def rebuild_columns():
     for comp in comps:
         P_ = W[comp]
         c = (float(P_[:, 0].mean()), float(P_[:, 1].mean()))
+        bbx = (float(P_[:, 0].min()), float(P_[:, 1].min()), float(P_[:, 0].max()), float(P_[:, 1].max()))
         r = G.roof_at(c)
         reason = None
         if r is None or not G.point_in_poly(c, G.RING):
             reason = "outside the footprint"
         elif min(dist_to_ring((float(x), float(y))) for x, y in P_[:, :2]) < 0.6:
             reason = "within 0.6 m of the facade (would show in the glazing)"
-        elif in_rect(c, LOBBY_RECT) or in_rect(c, ELEV_RECT):
-            reason = "inside the porch/lobby or the elevator shaft"
+        elif aabb_overlap(bbx, LOBBY_RECT) or aabb_overlap(bbx, ELEV_RECT):
+            reason = "overlaps the porch/lobby or the elevator shaft"
         if reason:
             drop.extend(comp)
             INFO["dropped"].append({"object": nm, "centre": [round(c[0], 2), round(c[1], 2)], "reason": reason})
             continue
         zmn, zmx = float(P_[:, 2].min()), float(P_[:, 2].max())
-        ztop = roof_bottom(r[0]) + 0.10
+        # clip to the LOWEST roof over the component's plan, so that a core spanning a terrace
+        # riser never rises through the lower roof (r01a white box above the entrance block)
+        bots = []
+        for x, y in P_[:, :2]:
+            rr = G.roof_at((c[0] + 0.98 * (float(x) - c[0]), c[1] + 0.98 * (float(y) - c[1])))
+            if rr is not None:
+                bots.append(roof_bottom(rr[0]))
+        ztop = (min(bots) if bots else roof_bottom(r[0])) + 0.10
         for i in comp:
             t = (float(W[i, 2]) - zmn) / (zmx - zmn) if zmx - zmn > 1e-6 else 0.0
             newco[i] = (float(W[i, 0]), float(W[i, 1]), 0.15 + t * (ztop - 0.15))
@@ -1761,25 +1800,72 @@ def build_ceilings(coll, root):
         if k == 1:
             skip.append(PORCH_RECT)
         parts = [(poly_aabb(r), r) for r in PART_RECTS.get(k, [])]
+        R = 2.7                                       # min centre spacing for gap-filler fixtures
+        cells = {}
+
+        def ok(x, y, hx, hy):
+            q = (x - hx, y - hy, x + hx, y + hy)
+            if not all(in_polys(p, polys) for p in rect4(q)):
+                return False
+            if any(aabb_overlap(q, s) for s in skip):
+                return False
+            qa = grow_rect(q, 0.05)
+            return not any(aabb_overlap(qa, bb) and convex_overlap(rect4(qa), r) for bb, r in parts)
+
+        def near(x, y):
+            gx, gy = int(math.floor(x / R)), int(math.floor(y / R))
+            for ix in (gx - 1, gx, gx + 1):
+                for iy in (gy - 1, gy, gy + 1):
+                    for (px, py) in cells.get((ix, iy), ()):
+                        if abs(px - x) < R and abs(py - y) < R:
+                            return True
+            return False
+
+        def place(x, y, hx, hy):
+            q = (x - hx, y - hy, x + hx, y + hy)
+            tr.face([(c[0], c[1], z - 0.01) for c in rect4(q)], M["troffer"], normal=(0, 0, -1))
+            cells.setdefault((int(math.floor(x / R)), int(math.floor(y / R))), []).append((x, y))
         n = 0
         for i in range(-10, 10):
             x = tw / 2 + 2 * tw * i
             for j in range(-16, 16):
                 y = td / 2 + 5 * td * j
-                q = (x - 0.60, y - 0.295, x + 0.60, y + 0.295)
-                corners = rect4(q)
-                if not all(in_polys(p, polys) for p in corners):
+                if ok(x, y, 0.60, 0.295):
+                    place(x, y, 0.60, 0.295)
+                    n += 1
+        # gap filler: corridors and narrow rooms the 2.44 x 3.05 m grid misses (centred in the gap)
+        nf = 0
+        boxes = [poly_aabb(p) for p in polys]
+        for i in range(-48, 49):
+            x = 0.6 * i
+            for j in range(-88, 89):
+                y = 0.6 * j
+                if near(x, y) or not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes):
                     continue
-                if any(aabb_overlap(q, s) for s in skip):
-                    continue
-                qa = grow_rect(q, 0.05)
-                if any(aabb_overlap(qa, bb) and convex_overlap(rect4(qa), r) for bb, r in parts):
-                    continue
-                tr.face([(c[0], c[1], z - 0.01) for c in corners], M["troffer"], normal=(0, 0, -1))
-                n += 1
+                for (hx, hy) in ((0.295, 0.60), (0.60, 0.295)):
+                    if not ok(x, y, hx, hy):
+                        continue
+                    xs, ys = [x, x], [y, y]
+                    while ok(xs[0] - 0.1, y, hx, hy) and x - xs[0] < 1.0:
+                        xs[0] -= 0.1
+                    while ok(xs[1] + 0.1, y, hx, hy) and xs[1] - x < 1.0:
+                        xs[1] += 0.1
+                    xc = 0.5 * (xs[0] + xs[1])
+                    while ok(xc, ys[0] - 0.1, hx, hy) and y - ys[0] < 1.0:
+                        ys[0] -= 0.1
+                    while ok(xc, ys[1] + 0.1, hx, hy) and ys[1] - y < 1.0:
+                        ys[1] += 0.1
+                    yc = 0.5 * (ys[0] + ys[1])
+                    if not (ok(xc, yc, hx, hy) and not near(xc, yc)):
+                        xc, yc = x, y
+                    place(xc, yc, hx, hy)
+                    n += 1
+                    nf += 1
+                    break
         if n:
             obs.append(tr.build(coll, root))
-        log("ceiling L%d: %d troffers" % (k, n))
+        INFO.setdefault("troffers", {})["L%d" % k] = {"total": n, "gap_filler": nf}
+        log("ceiling L%d: %d troffers (%d gap-filler)" % (k, n, nf))
     return obs
 
 
@@ -1819,7 +1905,8 @@ def build_lobby(coll, root):
         M["rail_blue"] = principled("KNOY2_Rail_Blue", (0.03, 0.12, 0.45), 0.4, 0.3)
     A, d, ni, no = face_axes("ENT")
     L = G.face_len("ENT")
-    pu0, pu1 = 5.716, L - 0.40
+    pu0, pu1 = 5.716, L - 0.40          # lobby extent along ENT (wider than the porch)
+    po0, po1 = G.porch_u()
     f1 = G.FFL[1]
     zc = f1 + G.CEIL_H
 
@@ -1830,11 +1917,13 @@ def build_lobby(coll, root):
         p = fpt(A, d, ni, u, dep)
         return (p[0], p[1], z)
     fl = MB("KNOY2_Lobby_Terrazzo_Floor")
-    fl.face([q3(pu0, 2.5, f1 + 0.006), q3(pu1, 2.5, f1 + 0.006), q3(pu1, 9.0, f1 + 0.006),
-             q3(pu0, 9.0, f1 + 0.006)], M["terrazzo"], normal=(0, 0, 1))
+    for (ua, ub, da) in ((pu0, po0 - 0.3, 0.45), (po0 - 0.3, po1 + 0.3, 2.8), (po1 + 0.3, pu1, 0.45)):
+        if ub - ua > 0.05:
+            fl.face([q3(ua, da, f1 + 0.006), q3(ub, da, f1 + 0.006), q3(ub, 9.0, f1 + 0.006),
+                     q3(ua, 9.0, f1 + 0.006)], M["terrazzo"], normal=(0, 0, 1))
     wb = MB("KNOY2_Lobby_Brick_Walls_And_Piers")
-    slab2d(wb, A, d, ni, pu0 - 0.3, pu0, 2.8, 9.0, f1, zc, M["brick"])
-    slab2d(wb, A, d, ni, pu1, pu1 + 0.3, 2.8, 9.0, f1, zc, M["brick"])
+    slab2d(wb, A, d, ni, pu0 - 0.3, pu0, 0.4, 9.0, f1, zc, M["brick"])
+    slab2d(wb, A, d, ni, pu1, pu1 + 0.3, 0.4, 9.0, f1, zc, M["brick"])
     for u in (6.4, 10.7):
         slab2d(wb, A, d, ni, u - 0.3, u + 0.3, 6.1, 6.7, f1, zc, M["brick"])
     slab2d(wb, A, d, ni, pu1 - 0.9, pu1, 3.0, 6.6, zc - 0.45, zc, M["paint"])      # bulkhead
@@ -2044,6 +2133,12 @@ def main():
     for nm in KEEP_NAMES:
         if bpy.data.objects.get(nm) is not None:
             HANDLED.add(nm)
+    pz = bpy.data.objects.get("KNOY_Plaza_Paving_And_Site")
+    if pz is not None and pz.type == "MESH":      # tone the plaza down so it no longer reads as a plinth
+        MATS["plaza"] = principled("KNOY2_Plaza_Concrete_MidGrey", (0.30, 0.295, 0.28), 0.9)
+        pz.data.materials.clear()
+        pz.data.materials.append(MATS["plaza"])
+        log("plaza: material -> KNOY2_Plaza_Concrete_MidGrey")
     relevel_stairs(coll, root, old)
     process_partitions(coll, root)
     relevel_doors_fixtures(coll, root, old)
