@@ -26,10 +26,11 @@ Slabs: each storey's slab covers that storey's footprint (region Rk inset 0.2 m)
 
 This follows the brief section 1.5 "Below grade" ruling (2026-12-07): fully below-grade levels are documented here, not modelled.
 
-- **Levels:** **Upper basement** and **lower basement** (both named on the Knoy Building Emergency Plan page). Neither has any opening above grade: all public photos of the E/SE/NE sides show the brick base meeting the walk, and the LiDAR/ortho show no areaways or light wells.
-- **Rooms known:** B029 (provost space file, now HTTP 404) and G007 (2024 lab refresh listing). The high-bay lab with polar crane and mezzanine (eArchives pbuildings 4) is windowless and probably below grade (location unknown).
-- **Depth:** not documented. The first-pass asset estimated a basement slab at -6.71 m (registry bounds z min -6.706), which is not evidence.
-- **Evidence:** the Knoy Building Emergency Plan page names an **UPPER BASEMENT** and a **LOWER BASEMENT**. Room numbers B029 (provost space file, now HTTP 404) and G007 (2024 lab refresh listing) also exist. No public basement plan, section or floor datum was found.
+- **Levels:** **Upper basement** and **lower basement** (both named on the Knoy Building Emergency Plan p. 4 tornado-shelter table: Upper Basement shelters CGT, CIT and SOET; Lower Basement shelters Administration, Business Office, CMT and ECN). Neither has any opening above grade: all public photos of the E/SE/NE sides (`featured`, `p38`, `1125`, `1126`) and the 2020 4K ECN webcams (`cam67`, `cam68`) of the exposed S and W sides show the brick base meeting grade with no basement windows, light wells or walk-outs.
+- **Rooms and depth (resolved from Purdue Polytechnic facility pages, 2026-12-07):**
+  - **Two-storey basement high-bay (`KNOY B038`, D. Dorsey Moss Construction Lab):** `polytechnic_knoy_labs_2025` (`polytechnic_knoy_interior_labs_sheet.jpg` tile 1, plus 2013 Purdue Today photo) shows a double-height windowless structural/construction testing lab with a steel mezzanine gallery at Upper Basement level (blue corridor lockers and pipe guardrails overlooking a Lower Basement test floor, connected by yellow steel stairs). **This positively identifies `earchives_pbuildings_4`** (the c. 1983–84 construction photo with polar monorail crane, soil pit and steel mezzanine) as the `B038` / `B028` basement high-bay zone!
+  - **Other documented below-grade rooms:** `KNOY B028` (Soils Lab: painted CMU walls, wood/steel lab tables, suspended strip fluorescents below exposed concrete beams/pipes), `KNOY B029` (former provost classroom record), `KNOY G001` (Caterpillar Simulator Lab), and `KNOY G007` (Design and Construction Integration [DCI] Lab: modular collaboration tables, wall monitors, exposed round spiral ducts and dark ceiling).
+  - **Estimated total depth:** two below-grade storeys (`Upper Basement` at roughly `-4.0` to `-4.5 m`, `Lower Basement` floor at roughly `-8.0` to `-9.0 m` below plaza datum), consistent with the double-height `B038` mezzanine + pit shown in `polytechnic_knoy_labs_2025` and `pbuildings:4`, and with the deep concrete sub-grade wall exposed briefly during the 2020 MGL excavation (`ecn_cam67_2020_06_01_knoy_south_west_crop.jpg`).
 - **Decision:** below-grade levels are **not modelled**.
   1. Their extent and depth would be invented.
   2. The shared review harness (`scripts/second_pass/sp_render.py`) puts its ground plane and its eye-level cameras at the asset's lowest point. Any below-grade geometry would put the review cameras underground; the first-pass basement slab at -6.71 m did exactly that.
@@ -44,17 +45,25 @@ This follows the brief section 1.5 "Below grade" ruling (2026-12-07): fully belo
   - perimeter rooms along the south, east and west walls;
   - a zig-zag corridor through the diagonal NE wing, lined with rooms.
 - **Kept:** all 48 first-pass trace partitions, rebuilt to the new FFL (0.45 to 3.45 m) and clipped to the 1-storey footprint inset 0.4 m. Pieces that fall inside the porch, vestibule or lobby are removed (logged in `change_log.md`).
-- **Signature: main entrance (evidence + estimate).**
-  - **Evidence** (featured, HIST152 and p38 photos): a recessed porch on the east face (ENT), about 4.5 m wide and centred on the approach walk and ramp, with about 3 m of brick between it and the north ENT strip window; a thin pale trim along the bottom edge of the brick fascia and a dark porch ceiling; a recessed bronze storefront (four leaves, about 4.2 m) and silver serif letters (about 7.4 m long, cap about 0.45 m) centred on the fascia above. Modelled: porch u 7.12..11.72 on ENT (y about -8.3..-12.9), storefront 4.2 m at 2.65 m depth, letters centred at z 4.55.
-  - **Evidence** for the approach walk (p38 and HIST152 are taken standing on the walk; the walk's low brick walls converge symmetrically on the porch while the ENT face recedes to the right and the 4-storey diagonal face is close on the left; the REA site plan shows a rotated paved strip at about (16.9, -13.6)): the walk runs **south-east** from the porch, roughly parallel to the diagonal face. Modelled (estimate for the exact bearing and length): axis 35 deg south of east from the porch centre (10.06, -10.60); 4.0 m clear between low brick walls (0.3 m thick, limestone caps at 0.55 m above the walk) with black pipe rails at 1.0 m; level landing 3 m, then a 1:20 slope to grade, walls ending 12.5 m from the face; round concrete planter on the north-east side near the porch.
-  - **Evidence** for the finishes (psd 4198, 2009): terrazzo floor, exposed red brick piers and walls, 2x4 acoustic ceiling with fluorescent troffers, blue lockers and a blue handrail.
-  - **Estimate:** porch about 2.5 m deep; vestibule with outer and inner bronze door sets about 2 m apart; lobby/corridor running west from the vestibule. In the lobby: terrazzo floor patch, brick piers, blue lockers, benches and troffers.
-- **Signature: central teaching labs (evidence for location, estimate for furniture).** The two large rooms between the south offices and the corridor loop (about x -9.6..12.8, y -41.3..-27.9) hold lab benches and stools (linked duplicates).
-- **Stairs:** first-pass cores A (NE end), B (west bar) and C (SE corner), from the Gateway plan. Core C is moved 1.2 m north so that it stays inside the south wall. L1-L2 flights are added as linked duplicates of the L2-L3 flights.
-- **Elevator (estimate):**
-  - Purdue IT KB 2428 places the 1st-floor elevators near the back entrance next to Lambertus Hall (LMBS).
-  - The Gateway plan shows a small shaft symbol east of the west corridor beside stair B.
-  - Modelled as a CMU shaft at about x -9.5..-7.7, y -5.8..-3.6, from L1 to the L4 ceiling, with bronze doors at each level.
+- **Signature: main entrance (`ENT` cantilevered porch, storefront, vestibule & lobby — updated Round 3):**
+  - **Evidence** (`flickr_3609465860_east_porch`, `flickr_3608675023_east_sed_wrap`, `featured`, `HIST152`, `p38`, `gateway2018_p24_vector_cal`, `liu_dissertation_fig3_19d`):
+    - On `ENT` (`v22` north `u = 0` -> `v23` south `u = 13.443 m`), the upper brick fascia (`z ≈ 3.38..6.10 m`, plus `0.17 m` pale painted-metal coping to `6.27 m`) overhangs the lower `ENT`/`SED` wall by ~`0.45–0.60 m` and **cantilevers freely over the open entrance porch from `u ≈ 5.73 m` (projective cross-ratio 5.71–5.75) all the way to `v23` (`u = 13.443 m`) with NO corner pier at `v23`**.
+    - Under the porch: a perpendicular north brick cheek wall sits at `u ≈ 5.73 m` (`~2.80 m` deep); on the south, the `CH_A` diagonal brick wall (`v24 -> v23`) continues straight NW past `v23` under the cantilevered fascia to `(7.30, -12.25)` (`u ≈ 11.07 m`), fronted by 4 square precast limestone/concrete bollard-seats; the flat soffit ceiling at `z ≈ 3.38 m` is pale warm grey/off-white plaster/panel (`~#c8c4c0` albedo).
+    - Recessed ~`2.80 m` behind `ENT` (`u ≈ 5.73..11.07 m`, width `5.34 m` = **6 bays × `0.89 m`**) is the dark-bronze storefront: `[0.89 m sidelite | 1.78 m double door | 1.78 m double door | 0.89 m sidelite]` (`z = 0.45..2.60 m`) with a 6-lite transom (`z = 2.60..3.38 m`). Inside, the vestibule (~`4.2–5.3 m` wide centred on `u ≈ 8.4–9.4 m`, inner doors ~`4.5 m` behind `ENT`) opens into the lobby along `ENT` (`u ≈ 5.0..13.09 m`).
+    - Cast brushed-aluminum **flared-serif** letters `"KNOY HALL OF TECHNOLOGY"` (`0.33–0.37 m` cap height, projective span `u ≈ 1.77..11.39 m` [`9.62 m`, modeler homography estimate], centred at `z ≈ 4.43 m`).
+    - North of the porch on `ENT`: `~1.90 m` brick pier (`u ≈ 3.83..5.73 m`), then a **4–5-pane strip window** (`u = 0.0..3.83 m`, `z ≈ 2.40..3.35 m`, `0.54–0.61 m` double-soldier-brick apron below) wrapping re-entrant corner `v22` into a **15–16-pane strip** along `SED`.
+  - **Evidence** for the approach walk (`p38`, `HIST152`, `purdue_shorthand_1980s_east`, `flickr_3608675023`, `rea_gateway_site_plan` CAD base): runs south-east from the porch (~35 deg S of E), ~4.0 m clear width between low red-brown brick walls with cut Indiana limestone caps (`#c0bfc2`) and black pipe rails, round concrete planter pot near the north-east corner of the porch.
+  - **Evidence** for lobby finishes (`psd 4198`, 2009): terrazzo floor, exposed red brick piers and walls, 2x4 acoustic ceiling with fluorescent troffers, blue lockers and a blue handrail.
+  - **Estimate:** inner vestibule bronze door set ~`4.5 m` behind `ENT` outer line (about `1.7–2.0 m` behind outer storefront), lobby furniture.
+- **Signature: L1–L4 teaching & research laboratories (updated Round 3 from `polytechnic_knoy_labs_2025`):**
+  - **L1 labs (`KNOY 106` Experimental Mechanics, `KNOY 114` Fluid Power, `KNOY 155` Boilermaker Lab):** wood-top/steel-frame or laminate lab benches, 2x4 acoustic lay-in ceilings (`FFL + 3.0 m`) with 2x4 fluorescent/LED troffers, painted off-white partitions, VCT tile floors.
+  - **L2 central & perimeter labs (`KNOY 206` Network Infrastructure, `KNOY 228` Cybersecurity Forensics, `KNOY 238` Network Admin — matching exact room numbers `206`, `228`, `238` on `gateway2018_p24`!):** rows of computer/electronics benches with overhead equipment shelves, carpet tile or VCT floors, 2x4 acoustic ceilings with troffers.
+  - **L3 labs (`KNOY 304` Games Innovation above `204`, `KNOY 346` Visual Effects Lab with green cyclorama, `KNOY 374` NIPA Capstone & `KNOY 376` Wireless Network Lab in NE diagonal wing):** `374` and `376` directly show the interior of the `NW_13_14` ribbon windows (sill ~`1.20 m` above FFL, dark-bronze frames at `0.914 m` module, horizontal mini-blinds, painted drywall, 2x4 acoustic ceiling right above window head).
+  - **L4 lab (`KNOY 425` Applied Energy Lab above `225` on `SB_E`):** HVAC/hydronic test rigs, VCT floor, 2x4 acoustic ceiling.
+- **Stairs:** cores A (`2S03` NE end, discharging via L1 double door on `J15`), B (`2S02` west bar `y = +2.7..+6.67 m`), and C (`2S01` SE corner, discharging via L1 double door at east end of `S`, `u ≈ 1.4..3.2 m`).
+- **Elevators (resolved from `gateway2018_p24_vector_cal`):**
+  - **Central passenger elevator (`2E01`):** shaft east of the west corridor beside utility room `2U02` and Stair B (`x ≈ -9.5..-7.5, y ≈ -1.5..+1.5` on `p24_gis_overlay.jpg`), serving basement through L4.
+  - **NW freight/service elevator (`2E02`):** the projecting NW 5-storey brick tower (`v10–v11–v12–v13`, polygon `T`), explicitly labelled `2E02` with an elevator hoistway `X` on `gateway2018_p24` (`x ≈ -14.6..-9.8, y ≈ +28.7..+33.4`), rising to `22.40 m` with an L5 roof-access door onto `R4_north`.
 - **Washrooms:** the Gateway L2-L4 fixture stack on the west bar is assumed to repeat on L1 (estimate). No L1 fixtures are added.
 
 ### L2-L4 (FFL 4.92 / 9.39 / 13.86): evidence
@@ -85,12 +94,11 @@ This follows the brief section 1.5 "Below grade" ruling (2026-12-07): fully belo
 | Item | Evidence | Estimate |
 | --- | --- | --- |
 | Floor-to-floor, FFLs, floors per zone | Gateway p24, LiDAR | L1 landing height (0.45) |
-| L1 room/corridor layout | Liu Fig. 3.19(d), CERIAS | registration +/-1 m |
-| L2-L4 room layout | Gateway p24 | registration +/-1 m; L3/L4 clipped to setbacks |
-| Stairs A/B/C | Gateway p24 | flight geometry |
-| Elevator | IT KB 2428 (presence), Gateway symbol | exact shaft position/size |
-| Entrance porch, letters, finishes | photos, psd 4198 | vestibule depth, lobby furniture |
-| Central labs | Liu, Gateway | benches |
-| High-bay lab (polar crane, mezzanine) | pbuildings 4 photo (exists, windowless) | location (probably basement) - not modelled |
-| Basement | BEP labels, room numbers | not modelled (section 2) |
-| Penthouse/tower contents | - | all |
+| L1 room/corridor layout | Liu Fig. 3.19(d), CERIAS | registration +/-0.8 m |
+| L2-L4 room layout | Gateway p24 vector calibration (`gateway2018_p24_vector_cal`) | registration +/-0.22 m; L3/L4 clipped to setbacks |
+| Stairs A/B/C | Gateway p24 (`2S03`, `2S02`, `2S01`) + `cam67`/`Liu` L1 exit doors | internal flight riser geometry |
+| Elevators (`2E01` passenger, `2E02` NW freight tower) | Gateway p24 vector labels (`2E01`, `2E02`), IT KB 2428 | cab interior |
+| Entrance cantilevered porch, 6-bay storefront, flared-serif letters, finishes | `flickr_3609465860`, `flickr_3608675023`, `featured`, `p38`, `psd 4198` | inner vestibule door depth (~4.5 m), lobby seating |
+| Teaching & research labs (`106`, `114`, `155`, `206`, `228`, `238`, `304`, `346`, `374`, `376`, `425`) | `polytechnic_knoy_labs_2025` (11 above-grade lab photos + room numbers matching `p24`) | simplified repeatable bench layout |
+| High-bay lab (`KNOY B038` Moss Construction Lab = `pbuildings:4`) & Basement (`B028`, `G001`, `G007`) | `polytechnic_knoy_labs_2025` (`B038` 2-storey below-grade high bay), `pbuildings:4`, BEP p. 4 | exact slab elevations (~`-4.2 m` / `-8.5 m`) — **not modelled** (section 2 below-grade rule) |
+| Penthouse/tower contents | `gateway2018_p24` (`2E02` hoistway in tower), `cam67` L5 access doors | mechanical equipment boxes inside penthouse |

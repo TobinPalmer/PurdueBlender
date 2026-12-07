@@ -2,7 +2,7 @@
   "building_id": "knoy_hall",
   "building_name": "Maurice G. Knoy Hall of Technology (Purdue bldg 75, KNOY)",
   "frame": "asset-local metres: +X east, +Y north, origin at manifest placement origin (campus 218.3895, 44.1200); headings are degrees clockwise from north",
-  "compiled": "2026-12-07 (round 2 added)",
+  "compiled": "2026-12-07 (round 3 Split research lead added)",
   "compiled_by": "Rossen second-pass agent (knoy_hall)",
   "note": "All images are public Purdue/agency sources viewed through ordinary public pages. Snapshots are downscaled reference copies for review; full-size originals stay in the cache folder. No site visit; no Street View/Maps image endpoints; no AI images.",
   "sources": [
@@ -357,7 +357,7 @@
       "shows": [
         "Knoy plan outline in context: straight west face with the small rotated NW tower bump, NE notch/terrace, east ENT notch with main entrance, flat south face",
         "'02 KNOY Access' door markers on the west face near the NW end (local y about +25..+28), on the west face near the SW end (local y about -29) and at the east ENT notch (main entrance)",
-        "Gateway N-S wing (Dudley) west of Knoy across '06 Bike/Ped/Service Drive' and '07 Service Area' (about 10-12 m); Gateway E-W wing (Lambertus) south of Knoy across '09 Outdoor Working Area' (about 12 m); Potter further west, Electrical Engineering north, Brown Lab south"
+        "Gateway N-S wing (Lambertus Hall, FID 433) west of Knoy across '06 Bike/Ped/Service Drive' and '07 Service Area' (about 7-13 m); Gateway E-W wing (Dudley Hall, FID 432) south of Knoy across '09 Outdoor Working Area' (about 12 m); Potter further west, Electrical Engineering north, Brown Lab south"
       ],
       "viewpoint": {
         "type": "plan",
@@ -407,13 +407,20 @@
       "retrieval_date": "2026-12-07",
       "capture_date": "2022",
       "shows": [
-        "through a Dudley window: a red-brown brick building about 10-15 m away with two continuous ribbon windows (light/bronze frames, one open hopper sash) and deep brick spandrels; position and distance are consistent with Knoy's west face across the service drive, but the building is NOT identified in the source"
+        "PROVEN view of Knoy Hall SOUTH face (S, v25-v26) through two North L2 catwalk windows of Dudley Hall's E-W Build@Scale High-Bay Lab (orientation proven by factory-painted N/S/E/W compass arrows on yellow CraneWerks bridge crane beam + BSA calibrated Level 1/2 plans; corroborated by opposite-angle photo bsa_n266)",
+        "Knoy South face L2 and L3 continuous ribbon windows (0.914 m / 3'-0\" mullion pitch, dark bronze frames, operable bottom hopper sashes), 9-course double-soldier-brick sill apron, red-brown running-bond brick spandrels, and SW corner v26 at left window"
       ],
       "viewpoint": {
-        "note": "from inside the Gateway N-S wing looking east (inferred, unconfirmed)"
+        "position_local_m": [
+          2,
+          -59
+        ],
+        "height_m": 6.0,
+        "heading_deg": 335,
+        "note": "inside Dudley Hall E-W high-bay L2 catwalk looking NW/N through North windows at Knoy South face ~12.5 m away"
       },
-      "local_path": "audit/knoy_hall/second_pass/sources/bsa_dudley_highbay_window_view_brick_neighbour.jpg",
-      "measured_or_estimated": "UNCONFIRMED identity; used only as weak support for ribbon windows with operable hopper sashes on the west face"
+      "local_path": "audit/knoy_hall/second_pass/sources/bsa_dudley_highbay_window_view_brick_neighbour.jpg; audit/knoy_hall/second_pass/sources/bsa_dudley_highbay_north_windows_knoy_south_proof.jpg",
+      "measured_or_estimated": "PROVEN identity (compass rose + plan registration); qualitative window/apron/material check"
     },
     {
       "id": "purdue_today_2022q3_construction",
@@ -442,6 +449,212 @@
       "viewpoint": null,
       "local_path": "cache only (research2/full, research2/sheet_00..05.jpg)",
       "measured_or_estimated": "context only"
+    },
+    {
+      "id": "ecn_cam67_2020_south_west",
+      "title": "Purdue ECN WebCam cam67 (4K 3840x2160 archive, Brown Lab roof looking NNE): Knoy Hall South and West faces completely exposed after MGL demolition",
+      "provider": "Purdue University College of Engineering (ECN Engineering Webcams Archive)",
+      "page_url": "https://engineering.purdue.edu/ECN/WebCam/cam67",
+      "image_url": "https://engineering.purdue.edu/ECN/WebCam/cam67/2020_06_01_15_10.jpg; https://engineering.purdue.edu/ECN/WebCam/cam67/2020_08_04_13_00.jpg",
+      "author_license": "Purdue University College of Engineering; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2020-06-01 and 2020-08-04",
+      "shows": [
+        "Full unobstructed South face (S): L1-L3 27-pane ribbon strips (u 6.91..31.60 m), L4 19-pane strip east of S4a (u 6.91..24.28 m), solid 6.91 m east brick pier for Stair 2S01 with L1 double egress door + sconce + retaining wall/rail",
+        "4th-storey setback west-facing wall RS4S_e (S4a-S4b): NOT blank - carries a 22-pane L4 ribbon window + tan roof-access door/panel + 6-pane south strip, with exhaust duct and 4 curb units on R3_strip roof",
+        "West faces: W3 (L3 28-pane ribbon strip, L2 completely blank brick, L1 6-pane strip south of MGL scar + 14-pane strip north of MGL scar); W_3_4 + south W_4_Pw + Penthouse completely solid blank brick; northern west wall (y +6.67..+24.83, rooms 297-287) with 18-pane L2/L3/L4 ribbon strips and recessed L1 entrance; NW Tower (TW) completely blank brick with L5 roof-access door, ladder and flagpole",
+        "Thin flush dark metal parapet cap on all 4-storey roofs, R3_strip, Penthouse and Tower (NO pale limestone coping there), plus 28-panel PV array + solar-thermal rack on R4_south"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -62,
+          -135
+        ],
+        "height_m": 24.0,
+        "heading_deg": 25,
+        "note": "elevated 4K fixed webcam on roof of Brown Laboratory of Chemistry looking NNE across open Gateway excavation"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_overview.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_knoy_south_west_crop.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+      "measured_or_estimated": "pane counts MEASURED directly on 3840x2160 frames and cross-checked with p24 vector CAD ticks"
+    },
+    {
+      "id": "ecn_cam67_mgl_bumps_timeline",
+      "title": "Purdue ECN WebCam cam67 pre-demolition (2019-12-21) and post-repair (2021-03-17): removal of the two 1-storey West MGL connector bumps",
+      "provider": "Purdue University College of Engineering (ECN Engineering Webcams Archive)",
+      "page_url": "https://engineering.purdue.edu/ECN/WebCam/cam67",
+      "image_url": "https://engineering.purdue.edu/ECN/WebCam/cam67/2019_12_21_16.jpg; https://engineering.purdue.edu/ECN/WebCam/cam67/2021_03_17_13_00.jpg",
+      "author_license": "Purdue University College of Engineering; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2019-12-21 and 2021-03-17",
+      "shows": [
+        "2019-12-21: 1-storey Michael Golden Laboratories (MGL) connecting into Knoy's West wall at GIS bumps v4-v7 and v27-v1",
+        "2021-03-17: both 1-storey West connector bumps demolished below grade and scars infilled flush in matching red-brown brick; US flag over Indiana flag flying on NW tower"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -62,
+          -135
+        ],
+        "height_m": 24.0,
+        "heading_deg": 25
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam67_2019_12_21_pre_demo_mgl_connectors.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2021_03_17_west_wall_repaired.jpg",
+      "measured_or_estimated": "chronological proof resolving discrepancy #15"
+    },
+    {
+      "id": "ecn_cam68_2020_nw_west",
+      "title": "Purdue ECN WebCam cam68 (4K archive, MSEE/EE roof looking SSE): Knoy Hall NW/West wing and SW setback",
+      "provider": "Purdue University College of Engineering (ECN Engineering Webcams Archive)",
+      "page_url": "https://engineering.purdue.edu/ECN/WebCam/cam68",
+      "image_url": "https://engineering.purdue.edu/ECN/WebCam/cam68/2020_08_25_13_00.jpg",
+      "author_license": "Purdue University College of Engineering; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2020-08-25",
+      "shows": [
+        "Oblique view from NNW across Gateway excavation showing Knoy W_8_9, Penthouse, W_3_4, W3, RS4S_e and PV array back structure"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -95,
+          130
+        ],
+        "height_m": 22.0,
+        "heading_deg": 155
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
+      "measured_or_estimated": "corroborating oblique"
+    },
+    {
+      "id": "flickr_69087768_west_nw",
+      "title": "Knoy Hall West/NW entrance close-up (faces W_8_9 and NW_9_10 before MGL demolition)",
+      "provider": "Flickr (public photo page)",
+      "page_url": "https://www.flickr.com/photos/46322885@N00/69087768/",
+      "image_url": "https://live.staticflickr.com/20/69087768_cefb1fb78f_b.jpg",
+      "author_license": "Flickr user 46322885@N00; all rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2000s (pre-2020)",
+      "shows": [
+        "Close daylight view of W_8_9 (right) and NW_9_10 (left, angling 45 deg NE at v9): recessed 4-leaf dark-bronze West entrance on W_8_9 L1, wall sconces, concrete ramp with pipe rail, square precast bollard-seats",
+        "Exact brick masonry detail: 66 brick courses per 4.47 m storey = 16-course (1.10 m) bronze ribbon window + 8-course (0.54 m) double-soldier-brick sill apron (two 8-inch vertical soldier bands separated by 2 stretcher courses) + 42-course (2.83 m) running-bond spandrel"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -28,
+          24
+        ],
+        "height_m": 1.6,
+        "heading_deg": 105,
+        "note": "NW of v9 looking ESE at NW_9_10 and W_8_9"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+      "measured_or_estimated": "brick-course counts MEASURED directly"
+    },
+    {
+      "id": "flickr_3609465860_east_porch",
+      "title": "Knoy Hall of Technology East entrance porch and fascia lettering in snow (overcast neutral white-balance reference)",
+      "provider": "Flickr (user boilermakerwes)",
+      "page_url": "https://www.flickr.com/photos/boilermakerwes/3609465860/",
+      "image_url": "https://live.staticflickr.com/3639/3609465860_bd30c06ccd_b.jpg",
+      "author_license": "boilermakerwes (Flickr); all rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "c. 2009 (winter)",
+      "shows": [
+        "Close view of ENT cantilevered brick fascia: NO corner pier at v23 (open cantilevered corner); CH_A brick wall continues straight NW under fascia to meet 6-bay dark-bronze storefront (sidelite + 2 double-door pairs + sidelite, 5.52 m wide, recessed ~2.80 m) with 6-lite transom",
+        "Pin-mounted cast brushed-aluminum flared-serif letters 'KNOY HALL OF TECHNOLOGY' (5.5 brick courses = 0.37 m cap height, ~7.1 m span from u~11.0 to u~3.9), pale soffit underside, thin (~0.17 m) pale painted-metal coping on ENT/R1, fresh snow for white-balance calibration"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          21,
+          -18
+        ],
+        "height_m": 1.6,
+        "heading_deg": 315
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+      "measured_or_estimated": "brick-course and snow-calibrated colour MEASURED"
+    },
+    {
+      "id": "flickr_3608675023_east_sed_wrap",
+      "title": "Knoy Hall East approach walk, porch, and ENT-to-SED re-entrant corner window wrap",
+      "provider": "Flickr (user boilermakerwes)",
+      "page_url": "https://www.flickr.com/photos/boilermakerwes/3608675023/",
+      "image_url": "https://live.staticflickr.com/3568/3608675023_9c8294bdaf_b.jpg",
+      "author_license": "boilermakerwes (Flickr); all rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "c. 2009 (spring)",
+      "shows": [
+        "SE ramp with brick side walls, cut Indiana limestone caps and black pipe rails",
+        "ENT north-of-porch 5-pane L1 strip window + 0.95 m brick pier next to porch; strip window wraps re-entrant corner v22 into SED under overhanging brick fascia, with continuous double-soldier-brick sill apron below"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          28,
+          -23
+        ],
+        "height_m": 1.6,
+        "heading_deg": 310
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/flickr_3608675023_knoy_east_sed_corner_wrap.jpg",
+      "measured_or_estimated": "pane count and corner wrap MEASURED"
+    },
+    {
+      "id": "purdue_shorthand_1980s_east",
+      "title": "Knoy Hall 1980s newly completed East/SE plaza view before mature tree growth ('The Eighties', Purdue for Life)",
+      "provider": "Purdue for Life Foundation (Shorthand story)",
+      "page_url": "https://purdueforlife.shorthandstories.com/the-eighties-wi23/index.html",
+      "image_url": "https://purdueforlife.shorthandstories.com/the-eighties-wi23/assets/IyTwmslP3B/knoy_shorthand-750x502.jpg",
+      "author_license": "Purdue University / Purdue for Life; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "c. 1984-1986",
+      "shows": [
+        "Unobstructed view of CH_A, D, SB_E, ENT, SED, stepped NE terraces and SE approach ramp/retaining walls before trees obscured CH_A",
+        "Confirms pale coping ONLY on L1-L3 stepped NE/ENT/SED parapets; 4-storey main roof and Penthouse/Tower parapets have NO pale coping band"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          34,
+          -31
+        ],
+        "height_m": 1.6,
+        "heading_deg": 318
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/purdue_shorthand_1980s_knoy_east_plaza.jpg",
+      "measured_or_estimated": "qualitative massing, coping rule and CH_A/D pane check"
+    },
+    {
+      "id": "gateway2018_p24_vector_cal",
+      "title": "Vector-calibrated overlay of Gateway 2018 p. 24 Typical Plan Levels 2-4 (6,253 CAD segments) onto verified GIS ring v0..v28",
+      "provider": "Derived from gateway2018_p24 + gis_footprint (PyMuPDF vector extraction)",
+      "page_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+      "author_license": "Purdue University; derived calibration overlay",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018-05-31",
+      "shows": [
+        "Least-squares similarity fit (4.9756 pt/m, 0.861 deg rotation, 0.18-0.22 m corner residual)",
+        "Proves exact 3'-0\" (0.9144 m) mullion pitch and exact window vs solid-brick spans on S, SB_E, CH_A, D, W3, W_3_4, W_4_Pw, W_8_9, NW_9_10, NW_13_14 (19 panes u 0.60..17.97 m; solid behind Stair 2S03), NE14 (0 windows, solid behind Stair 2S03), NE16/NE18/NE20, and freight elevator tower 2E02 vs central passenger elevator 2E01"
+      ],
+      "viewpoint": {
+        "type": "plan"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p24_vector_gis_overlay.jpg",
+      "measured_or_estimated": "MEASURED (+/-0.22 m registration)"
+    },
+    {
+      "id": "polytechnic_knoy_labs_2025",
+      "title": "Purdue Polytechnic Institute Facilities: 15 KNOY laboratory interior pages (rooms B038, B028, G001, G007, 106, 114, 155, 206, 228, 238, 304, 346, 374, 376, 425)",
+      "provider": "Purdue Polytechnic Institute",
+      "page_url": "https://polytechnic.purdue.edu/facilities/d-dorsey-moss-construction-lab; https://polytechnic.purdue.edu/facilities/nipa-capstone-lab; https://polytechnic.purdue.edu/facilities/wireless-network-applied-research-lab",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2015-2024",
+      "shows": [
+        "KNOY B038 (D. Dorsey Moss Construction Lab): 2-storey below-grade high-bay lab with steel mezzanine, yellow stairs, blue upper-basement lockers and structural test frame (identifies eArchives pbuildings:4!)",
+        "KNOY B028 (Soils Lab), G001 (CAT Simulator), G007 (DCI Lab): painted CMU/drywall, exposed ducts/pipes or 2x4 acoustic tile ceilings",
+        "KNOY 106, 114, 155 (L1 labs), 206, 228, 238 (L2 central labs), 304, 346 (L3 central labs), 374 & 376 (L3 NE-wing perimeter labs showing NW_13_14 dark-bronze ribbon windows, operable hoppers and horizontal mini-blinds), 425 (L4\u6771/SB_E lab)"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg",
+      "measured_or_estimated": "qualitative interior finishes, furniture, ceiling grids and NW_13_14 window confirmation"
     }
   ],
   "searches_without_usable_results": [
@@ -486,5 +699,5 @@
       "result": "site plan and history found; no photo of Knoy's S, W, N or NW faces (only the Gateway neighbours)"
     }
   ],
-  "coverage_gap": "No public photos of the south (S), west (W3, W_3_4, W_8_9), north-west (NW_13_14, tower) or north faces were found after two research rounds (72 more candidates reviewed 2026-12-07); those opening schedules are estimates continuing the documented east-side ribbon-window system, constrained by plan room widths (Gateway p24), LiDAR/ortho massing, the REA site plan door markers and one unconfirmed window view (bsa_dudley_highbay_44)."
+  "coverage_gap": "RESOLVED in round 3 (2026-12-07): South (S) and West (W3, RS4S_e, W_3_4, W_4_Pw, W_8_9, NW_9_10, TW) faces are now directly documented by 4K Purdue ECN WebCams cam67 & cam68 (2019-2021 MGL demolition window), Dudley Hall North high-bay window photos (bsa_n248/n266), and Flickr close-up 69087768. Remaining minor gap: NW_13_14 and NE stepped ends NE16/NE18/NE20 have no close exterior ground photo (partially tree-occluded from Northwestern Ave), so their opening spans are taken from the vector-calibrated Gateway p. 24 CAD plan (+/-0.22 m), Liu L1 CAD plan, Street View pano 37BzxutMJc4KJ68n5M55xw qualitative notes, and interior window views in KNOY 374/376."
 }
