@@ -337,6 +337,33 @@ def mat_speckle(name, base, speck, scale, rough=0.35):
     return m
 
 
+def mat_louver(name="KNOY2_Band_LightVerticalStripes"):
+    """r02: light band with dark vertical joints every 0.11 m (the striped band under the
+    ENT/SED L1 glass in p38 / featured / hist152; louvres or blinds, not identified).
+    Brick texture with offset 0 and 10 m rows, so only the vertical joints show."""
+    m, nt, out = _new_mat(name)
+    L = nt.links
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    b.inputs["Roughness"].default_value = 0.6
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    br.offset = 0.0
+    br.squash = 1.0
+    br.inputs["Color1"].default_value = (0.52, 0.48, 0.43, 1)
+    br.inputs["Color2"].default_value = (0.48, 0.44, 0.40, 1)
+    br.inputs["Mortar"].default_value = (0.16, 0.08, 0.05, 1)
+    br.inputs["Scale"].default_value = 1.0
+    br.inputs["Mortar Size"].default_value = 0.03
+    br.inputs["Mortar Smooth"].default_value = 0.1
+    br.inputs["Bias"].default_value = 0.0
+    br.inputs["Brick Width"].default_value = 0.11
+    br.inputs["Row Height"].default_value = 10.0
+    L.new(uv_node(nt), br.inputs["Vector"])
+    L.new(br.outputs["Color"], b.inputs["Base Color"])
+    L.new(b.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.45, 0.41, 0.37, 1)
+    return m
+
+
 def mat_grid_ceiling(name="KNOY2_Ceiling_AcousticGrid"):
     m, nt, out = _new_mat(name)
     L = nt.links
@@ -411,6 +438,7 @@ def make_materials():
     M["coping"] = principled("KNOY2_Coping_PaleCream", (0.62, 0.56, 0.44), 0.7)
     M["bronze"] = principled("KNOY2_Metal_DarkBronze", (0.05, 0.035, 0.025), 0.4, 0.6)
     M["glass"] = mat_glass()
+    M["louver"] = mat_louver()
     M["membrane"] = principled("KNOY2_Roof_Membrane_LightGrey", (0.55, 0.55, 0.53), 0.9)
     M["paint"] = principled("KNOY2_Interior_Paint_Warm", (0.70, 0.68, 0.62), 0.85)
     M["vct"] = mat_checker("KNOY2_Floor_VCT", (0.56, 0.54, 0.49), (0.44, 0.42, 0.38), 1 / 0.305, 0.45)
@@ -636,9 +664,15 @@ def build_windows(coll, root):
         if o.get("corner_end"):
             gb = corner_point(o["face"], o["corner_end"], GS) or gb
         ua_g, ub_g = u_of(o["face"], ga), u_of(o["face"], gb)
-        glass.face([p3(ga, z0), p3(gb, z0), p3(gb, z1), p3(ga, z1)], M["glass"],
-                   uvs=[(ua_g, z0), (ub_g, z0), (ub_g, z1), (ua_g, z1)], normal=(no[0], no[1], 0))
+        zg = o.get("lower_panel", z0)     # r02: ENT/SED L1 glass above a light striped band
+        glass.face([p3(ga, zg), p3(gb, zg), p3(gb, z1), p3(ga, z1)], M["glass"],
+                   uvs=[(ua_g, zg), (ub_g, zg), (ub_g, z1), (ua_g, z1)], normal=(no[0], no[1], 0))
         fw, md = 0.07, 0.05
+        if zg > z0:
+            frame.face([p3(ga, z0), p3(gb, z0), p3(gb, zg), p3(ga, zg)], M["louver"],
+                       uvs=[(ua_g, z0), (ub_g, z0), (ub_g, zg), (ua_g, zg)], normal=(no[0], no[1], 0))
+            slab2d(frame, A, d, ni, ua_g, ub_g, GS - md, GS + md, zg - 0.5 * fw, zg + 0.5 * fw,
+                   M["bronze"])                                                  # transom
         slab2d(frame, A, d, ni, ua_g, ub_g, GS - md, GS + md, z1 - fw, z1, M["bronze"])
         slab2d(frame, A, d, ni, ua_g, ub_g, GS - md, GS + md, z0, z0 + fw, M["bronze"])
         if not o.get("corner_start"):
@@ -652,7 +686,7 @@ def build_windows(coll, root):
         n = max(1, o["n"])
         for k in range(1, n):
             um = u0 + (u1 - u0) * k / n
-            slab2d(frame, A, d, ni, um - 0.03, um + 0.03, GS - md, GS + md, z0, z1, M["bronze"])
+            slab2d(frame, A, d, ni, um - 0.03, um + 0.03, GS - md, GS + md, zg, z1, M["bronze"])
         n_panes += n
         # sill flashing: slight projection beyond the brick face
         slab2d(frame, A, d, ni, u0, u1, -0.035, GS - md, z0 - 0.02, z0 + 0.005, M["bronze"])
@@ -737,7 +771,7 @@ def build_entrance(coll, root):
     sf0, sf1 = pu0 + 0.2, pu1 - 0.2
     slab2d(ex, A, d, ni, pu0, sf0, 2.5, 2.8, f1, 3.40, M["brick"])       # back-wall piers
     slab2d(ex, A, d, ni, sf1, pu1, 2.5, 2.8, f1, 3.40, M["brick"])
-    # r02 (estimate, p38 / hist152): ~1 m bays across the whole porch; four door leaves open
+    # r02 (estimate, p38 / hist152): 8 bays of ~0.87 m across the whole porch; four door leaves open
     # into a vestibule near the walk axis, fixed lites either side look into the lobby
     nb, dk = 8, (2, 3, 4, 5)
     bw = (sf1 - sf0) / nb
@@ -754,13 +788,15 @@ def build_entrance(coll, root):
     return [ex.build(coll, root), gl.build(coll, root), fr.build(coll, root)]
 
 
-# r02 sign layout (estimates from pixel reading of p38 / featured, not measured): cap/fascia
-# 20/182 px on the 2.87 m fascia, letter centre ~0.385 of the fascia above the soffit, the K
-# above u ~10.6 and the Y above u ~1.6.  r01 had 0.45 m caps squeezed to 7.4 m over the porch.
-LETTER_CAP = 0.33        # cap height, m
-LETTER_LEN = 9.0         # sign length, m (tracking solved with TextCurve.space_character)
-LETTER_U_K = 10.6        # u of the K's left (south) edge on ENT
-LETTER_Z = 4.45          # z of the letter centre
+# r02 sign layout, photo measurement (pixel reading of p38 through the projective map in
+# build_knoy_hall_geometry.py at PORCH_U0; not a survey, about +-0.2 m): K left edge x 287.5
+# -> u 11.39, Y right edge x 592.5 -> u 1.77 (length 9.62 m); caps 19 px of a 180.5 px
+# fascia at the K (0.30 m) and 16 of 130.1 px at the Y (0.35 m); letter centres z 4.41 / 4.45
+# on the 2.87 m fascia (z 3.40-6.27). r01 had 0.45 m caps squeezed to 7.4 m over the porch.
+LETTER_CAP = 0.33        # cap height, m (mean of the two readings)
+LETTER_LEN = 9.62        # sign length, m (tracking solved with TextCurve.space_character)
+LETTER_U_K = 11.39       # u of the K's left (south) edge on ENT
+LETTER_Z = 4.43          # z of the letter centre (mean of the two readings)
 
 
 def _text_mesh(coll, text, font, spacing):
@@ -2045,6 +2081,7 @@ def build_lab_benches(coll, root):
         obst += [(s["rect"], rect4(s["rect"])) for s in STAIR_RECTS if k in (s["k0"], s["k1"])]
         obst.append((ELEV_RECT, rect4(ELEV_RECT)))
         n = skipped = 0
+        xy = []
         for x in (-7.2, -3.2, 0.8, 4.8, 8.8):
             for y in (-39.7, -37.1, -34.5, -31.9, -29.3):
                 fpr = (x - 1.6, y - 1.0, x + 1.6, y + 0.45)
@@ -2061,7 +2098,8 @@ def build_lab_benches(coll, root):
                 ob.parent = root
                 ob.location = (x, y, G.FFL[k])
                 obs.append(ob)
-        stats["L%d" % k] = {"placed": n, "skipped": skipped}
+                xy.append([x, y])
+        stats["L%d" % k] = {"placed": n, "skipped": skipped, "xy": xy}
     INFO["lab_benches"] = stats
     log("lab benches:", stats)
     return obs
