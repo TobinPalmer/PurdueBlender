@@ -1,0 +1,86 @@
+{
+  "building_id": "massing_house_860826641_2c90f97",
+  "name": "Delta Sigma Phi (Delta Delta Chapter House)",
+  "address": "341 Northwestern Avenue, West Lafayette, IN 47906",
+  "rank": 57,
+  "gis_fid": 798,
+  "compiled_date": "2026-12-07",
+  "placement_origin_xy_m": [357.7400581596961, -73.82974158000164],
+  "local_coordinates": true,
+  "theta_deg": 129.44405524991802,
+  "sources": [
+    {
+      "id": "A1",
+      "file": "esri_aerial_clean.png",
+      "zoom_file": "zoom_esri_aerial_clean.png",
+      "overlay_file": "zoom_esri_aerial_overlay.png",
+      "provider": "Esri World Imagery MapServer",
+      "url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/export",
+      "source_date": "Current Esri high-res leaf-off orthophoto",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Complete overhead roof plan, exact FID 798 L-shaped footprint registration, flat light-gray central membrane roof decks surrounded by steep brown-shingle mansard slopes, all 13 gabled dormers, tall NE front cross-gable, SE external brick/limestone fireplace chimney, chamfered 45-degree inner-L courtyard gable & arched porch skirt roof, and crisp separation from the adjacent white 359 Northwestern annex."
+    },
+    {
+      "id": "G1",
+      "file": "purdue_gis_fid798_2026-10-30_wgs84.json",
+      "provider": "Purdue University Campus Map ArcGIS BuildingShapesZip4",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D798&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "source_date": "2026-10-30",
+      "retrieved_date": "2026-10-30 (verified 2026-12-07)",
+      "coverage": "Official 22-vertex L-shaped footprint polygon (area 498.11 m2, perimeter 119.34 m, centroid [357.740, -73.830] m, rotation 129.444 deg CCW)."
+    },
+    {
+      "id": "V1",
+      "file": "streetview_2026-03_front.jpg",
+      "provider": "Google Maps Street View",
+      "url": "https://www.google.com/maps/@40.4268731,-86.9091972,189a,75y,278.61h,90t",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-10-26",
+      "coverage": "NE Northwestern Ave street facade: variegated buff/tan-brown brick, tall front cross-gable with attic window & stone-trimmed 2F/1F windows, flagpole & terrace rail, dark-oak front door & steps, NW 2-bay segmental-arched covered loggia porch with pale cream-brick quoined piers, upper rectangular windows, brick gabled dormer & chimney, clearly distinct from adjacent white annex on right."
+    },
+    {
+      "id": "V2",
+      "file": "streetview_2009-06_oblique.jpg",
+      "provider": "Google Maps Street View",
+      "url": "https://www.google.com/maps/@40.4268911,-86.9091843,189a,75y,278.61h,90t",
+      "source_date": "2009-06",
+      "retrieved_date": "2026-10-26",
+      "coverage": "Confirms 1-story pointed brick entry gable directly over dark-oak main entrance door, brick flanking cheek walls, concrete entry steps, roof dormer above entry, and tall adjacent front cross-gable."
+    },
+    {
+      "id": "V3",
+      "file": "streetview_xQ3ZnmTiKZ6xGdJR3oMsiw_yaw90.jpg",
+      "provider": "Google Maps Street View",
+      "url": "https://www.google.com/maps/@40.4267152,-86.9097911,189a,90y,90t",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-10-30",
+      "coverage": "NW walkway facade & SW Arm-2 gable end: mottled buff/terracotta brick texture, continuous pale limestone water-table band, 2-bay segmental-arched SW covered porch loggia w/ pale cream-brick piers & wrought-iron railing, NW side walkway door + basement rail, 2 ground mini-split AC units, round exhaust louver housing, and separation from white annex across concrete walk."
+    },
+    {
+      "id": "V4",
+      "file": "streetview_lFa97qoQpoxrDVB44NoUcQ_yaw90.jpg",
+      "provider": "Google Maps Street View",
+      "url": "https://www.google.com/maps/@40.4266266,-86.9097907,189a,90y,90t",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-10-30",
+      "coverage": "SW Grant-side parking courtyard oblique: SW Arm-2 2-bay arched porch loggia foreground and inner L-corner multi-bay pale cream-brick segmental-arched courtyard terrace arcade w/ black iron railings & upper brick windows."
+    },
+    {
+      "id": "V5",
+      "file": "streetview_xQ3ZnmTiKZ6xGdJR3oMsiw_yaw0.jpg",
+      "provider": "Google Maps Street View",
+      "url": "https://www.google.com/maps/@40.4267152,-86.9097911,189a,90y,0t",
+      "source_date": "2026-03",
+      "retrieved_date": "2026-10-30",
+      "coverage": "Confirms the white painted building with exterior wood stair tower is a separate adjacent annex (outside FID 798)."
+    },
+    {
+      "id": "I1",
+      "provider": "Purdue Delta Sigma Phi (Delta Delta Chapter) public records & Purdue FSCL",
+      "url": "https://www.instagram.com/purduedeltasig/",
+      "source_date": "2020-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior program grounded in Purdue Delta Sigma Phi chapter house records & Collegiate Gothic Purdue fraternity house typology: grand entry foyer & oak stair, chapter living parlor w/ fireplace, 'War Room' academic study/library, formal dining hall & commercial kitchen, walk-out chapter gym/weight room & brotherhood rec/game lounge, 2F residential study-bedrooms & gang bathroom, and 3F mansard dormer suites + cold-air sleeping dormitory."
+    }
+  ]
+}
