@@ -1,0 +1,43 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hawkins_hall_282335f.blend",
+  "asset_sha256": "599b503fe9182819a5e9c510443a41724c32e53f5e55ef5f934682745b83f5f8",
+  "expected_collection": "Asset_massing_hawkins_hall_282335f",
+  "collection_found": true,
+  "object_count": 79,
+  "mesh_count": 55,
+  "light_count": 24,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 224570,
+  "total_faces": 164130,
+  "bounds_min": [
+    150.1855,
+    -557.4219,
+    0.0
+  ],
+  "bounds_max": [
+    200.9822,
+    -461.2015,
+    42.72
+  ],
+  "size_m": [
+    50.7967,
+    96.2204,
+    42.72
+  ],
+  "packed_images": [
+    "HAWK_MailSign_Tex",
+    "HAWK_PCScreen_Tex",
+    "HAWK_SkyLounge_Tex",
+    "HAWK_WelcomeDir_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 4072,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
