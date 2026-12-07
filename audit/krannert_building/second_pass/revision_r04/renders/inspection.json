@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/krannert_building.blend",
+  "asset_sha256": "cc60d21db8cae5ee882412a2eeed33a37f343952862a2c82494437a8f96d2473",
+  "collection": "Asset_krannert_building",
+  "object_count": 523,
+  "mesh_objects": 522,
+  "bounds_min": [
+    -38.529998779296875,
+    -25.399999618530273,
+    -0.20000000298023224
+  ],
+  "bounds_max": [
+    40.939998626708984,
+    24.399999618530273,
+    37.0
+  ],
+  "size_m": [
+    79.47000122070312,
+    49.79999923706055,
+    37.20000076293945
+  ],
+  "blender": "5.3.0"
+}

@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_university_lutheran_church_20903f1.blend",
+  "asset_sha256": "8c1117a3c353ba2544f7d4e78aa1f317ccc15609769fb548b5ecbe2d3573c88e",
+  "collection": "Asset_massing_university_lutheran_church_20903f1",
+  "object_count": 39,
+  "mesh_objects": 19,
+  "bounds_min": [
+    -15.194305419921875,
+    -15.143157005310059,
+    -2.8399999141693115
+  ],
+  "bounds_max": [
+    14.871430397033691,
+    15.465961456298828,
+    13.9399995803833
+  ],
+  "size_m": [
+    30.06573486328125,
+    30.609119415283203,
+    16.779998779296875
+  ],
+  "blender": "5.3.0"
+}

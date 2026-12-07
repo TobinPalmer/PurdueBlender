@@ -1,0 +1,25 @@
+{
+  "asset_path": "modular/buildings/electrical_engineering.blend",
+  "asset_sha256": "e636fa078705a7e19abd303936321691ef8fd666357a212025b3082bfc2d7ae4",
+  "scene": "Building_electrical_engineering",
+  "collection": "Asset_electrical_engineering",
+  "total_objects": 364,
+  "mesh_objects": 363,
+  "bounds_min": [
+    -44.306,
+    -51.989,
+    -0.14
+  ],
+  "bounds_max": [
+    52.519,
+    56.868,
+    19.15
+  ],
+  "size_m": [
+    96.825,
+    108.857,
+    19.29
+  ],
+  "unpacked_external_images": [],
+  "blender": "5.3.0"
+}

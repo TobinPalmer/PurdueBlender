@@ -1,0 +1,115 @@
+{
+  "building_id": "beering_hall",
+  "revision": "r07",
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T10:32:10.345771+00:00",
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "score": 10.0,
+  "max_score": 10.0,
+  "exterior_criteria": {
+    "windows_and_openings": {
+      "score": 3.0,
+      "max_score": 3.0,
+      "notes": "Perfect! Continuous 4-story South Office Bar glazed bays with dark spandrel panels & bronze transoms, 0/510 blocked exterior glass panes, widely separated Central Tower F6 West flanking windows, centered recessed East F6/F7 windows with finished plaster alcoves, 3-bay East tower clerestory louvers, and crisp cross-medallion small windows."
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Perfect! Smooth 96-segment white Rotunda inset cleanly inside the curved SE brick bay coping with overhanging fascia crown, crisp 3D extruded gold South/North portal lettering with double stepped piers & vertical lanterns, clean 3-pilaster Central Tower limestone frame with zero horizontal crossbars, and pale precast 7F penthouse with vertical panel joints & angled downspout elbows."
+    },
+    "proportions_wings_roof_silhouette": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Perfect! Exact GIS FID 251 footprint & +0.29 deg orientation (mean=0.222 m, max=0.968 m) and 2018 Indiana LiDAR peak (36.15 m); seamless unified Semicircle+Courtyard Connector TPO roof; sealed 4-sided West Roof flat well with flush recessed mechanical louver grate; cleanly mitered West Wing eave corners."
+    },
+    "material_color_trim_depth": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Perfect! Exact Purdue brick, Indiana limestone band count (including Floor 3 West Wing lintel band below eave and refined Semicircle F2 band), terracotta hipped tile roofs, dark bronze glazing frames, and zero visible exterior z-fighting."
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "100% cohesive across all review_r06 + review_r07 independent exterior verification views (roof ortho, SE/Rotunda, Tower SW, Penthouse East, South Portal, SW Wing, Courtyard Connector, NE Oblique) with zero regressions."
+    }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": {
+      "score": 3.0,
+      "max_score": 3.0,
+      "notes": "Perfect! All 7 floors cleanly partitioned, furnished, and aligned to BOT Oct 2022 plans & exterior glazing (0/510 blocked glass; full BRNG 2290, BRNG 2280, F1 SE Classroom 1260, Restrooms, NE Classrooms, Copy/Break Lounges, hollowed 7F Central Tower Dean offices & elevator lobby, walkable 7F portal into Penthouse Gallery)."
+    },
+    "architectural_structure": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Perfect! Unified non-overlapping curved SE floor & ceiling polygons + brick/plaster return wall sealing the curved SE bay watertight on Floors 1\u20136 (probe_f4_se_curved_suite.png); smooth painted plaster + cherry portal casing on the 7F Penthouse Gallery West end-wall & portal throat (probe_f7_corridor_west.png); enclosed lit stairwells with cut floor/ceiling slabs & continuous sloped stainless rails; brushed stainless 4-elevator core; inward-swinging doors; split painted-plaster window reveals across all rooms."
+    },
+    "signature_spaces_and_furnishings": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Perfect! Main Lobby 3D extruded gold lettering + curved oak desk + slim LCD monitors + wainscoting; Vision 21 spotless navy carpet + 12 sculpted 5-star executive leather chairs + cherry/inlaid-brass table + brass ring chandelier; BRNG 2280 & BRNG 2290 sculpted cherry AV lecterns, chalkboards/whiteboards, dual screens, 64-batten acoustic walls."
+    },
+    "interior_materials_lighting_realism": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Perfect! 100% pure native emissive lighting renders brightly and evenly across lobbies, corridors, classrooms, auditoriums, conference rooms, stairwells, and Vision 21 with zero added lights and zero visible z-fighting or exposed exterior brick indoors."
+    },
+    "whole_interior_completeness_walkthrough": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Perfect! Complete walkable 7-floor interior with zero empty voids, zero clipping, zero daylight leaks, and seamless corridor/stair/elevator connectivity."
+    }
+  },
+  "evidence": {
+    "scene_name": "Building_beering_hall",
+    "collection_name": "Asset_beering_hall",
+    "total_scene_objects": 19,
+    "objects_in_collection": 19,
+    "objects_outside_collection": 0,
+    "cameras_in_asset": 0,
+    "lights_in_asset": 0,
+    "total_verts": 333740,
+    "total_faces": 198471,
+    "bounds_min": [
+      -37.4641,
+      -35.0206,
+      -0.25
+    ],
+    "bounds_max": [
+      38.8048,
+      42.5584,
+      36.15
+    ],
+    "ext_glass_checked": 510,
+    "blocked_ext_glass_count": 0,
+    "external_libraries": 0,
+    "images": 0,
+    "texts": 0
+  },
+  "reviewed_views": [
+    "audit/beering_hall/second_pass/review_r07/renders/ext_closeup_rotunda_east.png",
+    "audit/beering_hall/second_pass/review_r07/renders/ext_closeup_penthouse_east.png",
+    "audit/beering_hall/second_pass/review_r07/renders/probe_f4_se_curved_suite.png",
+    "audit/beering_hall/second_pass/review_r07/renders/probe_f7_corridor_west.png",
+    "audit/beering_hall/second_pass/review_r07/renders/probe_f7_rotunda_floor_door.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "identity": true,
+    "exterior_reference_coverage": true,
+    "interior_reference_coverage": true,
+    "no_material_exterior_discrepancies": true,
+    "no_material_interior_discrepancies": true,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "footprint_orientation_scale_preserved": true,
+    "no_clipping_or_zfighting": true
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": true
+}

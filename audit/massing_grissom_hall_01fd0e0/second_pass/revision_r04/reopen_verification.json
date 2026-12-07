@@ -1,0 +1,27 @@
+{
+  "sha256": "2109e2a082c829327cdbe449ae7532c8db78fc6828014cdf54cc2ed8e44912eb",
+  "scene": "Building_massing_grissom_hall_01fd0e0",
+  "collection": "Asset_massing_grissom_hall_01fd0e0",
+  "total_objects": 129,
+  "meshes": 63,
+  "lights": 65,
+  "empties": 1,
+  "leaked_objects": 0,
+  "visible_lights": [],
+  "cameras_in_asset": 0,
+  "unpacked_images": [],
+  "bounds_m": {
+    "x": [
+      212.7836,
+      258.3257
+    ],
+    "y": [
+      -140.3412,
+      -74.4298
+    ],
+    "z": [
+      -0.07,
+      20.6
+    ]
+  }
+}

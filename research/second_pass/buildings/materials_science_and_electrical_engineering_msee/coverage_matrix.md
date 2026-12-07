@@ -22,6 +22,16 @@ Legend: **P** = primary or measured source for that feature; **s** = supporting 
 | Footprint, orientation, scale | | | | | | s | s | P | | | |
 | Floor levels (2F, 3F, roof slab) | s (band lines) | | | | | s (terrace, eave) | | P (F02, F03, R) | | | |
 
+### r02 additions (exterior)
+
+| Face / feature | EARCHIVES_PB315 (C, design 1987) | LIDAR_NE_PORTAL | EARCHIVES_PB1137 (C) |
+| --- | --- | --- | --- |
+| NE face opening schedule (counts, rhythm per floor) | P (design stage) | | |
+| NE entrance portal (centre + wings, doors, clerestory) | P (composition, scaled heights) | P (position, widths, projections) | |
+| NE face eave, roof band, skybridges at both ends | s | | |
+| SW arch and fanlight tracery | s (elevation) | | P (fanlight from inside) |
+| SE / NW end walls | | | |
+
 ## Interior
 
 | Space / feature | ECE2019_BROWN (C) | ECE2019_RICE (C) | ECE2019_TEXT | IMPRINTS2018 | ECN_HALL (C) | ECN_TEXT | BEP | REGISTRAR_B012 | GIS_FID646 | LIDAR2018 | Archive record (first-pass dossier) |
@@ -33,8 +43,10 @@ Legend: **P** = primary or measured source for that feature; **s** = supporting 
 | 1F corridor finishes, doors, ceilings | | | | | P | s (104 / 150 hallways) | | | | | |
 | ECE advising and offices on 1F | | | | P (text) | | | | | | | |
 | ECN staff suites on 1F | | | | | | P (text) | | | | | |
-| Basement lecture hall | | | | | | | | s (lead, page not opened) | | | |
-| Basement and sub-basement existence | | | | | | | P | | | | |
+| Basement lecture hall B012 (documented, not modelled: below grade) | | | | | | | | P (room page + seating chart) | | | |
+| Basement and sub-basement existence (documented, not modelled) | | | | | | | P | | | | |
+| Atrium height behind the fanlight (EARCHIVES_PB1137, C) | | | | | | | | | | | s |
+| NE entrance lobby behind the portal (EARCHIVES_PB315, LIDAR_NE_PORTAL: exterior only) | | | | | | | | | | | |
 | Floor-to-floor heights 1F-2F-3F-roof | | | | | | | | | P | s | |
 | Stairs, elevator core, restrooms | | | | | | | | | | s (SE stair head in penthouse A) | |
 | 2F / 3F labs and offices | | | | | | | | | | | |
@@ -43,7 +55,7 @@ Legend: **P** = primary or measured source for that feature; **s** = supporting 
 
 ## Gaps that limit the supported points
 
-1. **NE face:** no photo of any kind; only the GIS wall line, the LiDAR eave and the GIS entry point MSEE2 (door at bay 8). The opening schedule is an estimate mirrored from the SW face without the arch.
-2. **End walls:** no close photo of either end wall; window positions near the skybridge portals are estimates (LiDAR +-1 m).
+1. **NE face:** still no photograph. r02 uses the 1987 design elevation EARCHIVES_PB315 (cache-only, 386 x 510 px) for the opening schedule and the portal composition, LIDAR_NE_PORTAL for the as-built portal position and projection, the GIS wall line, the LiDAR eave and the GIS entry point MSEE2. Design-stage evidence may differ from the as-built face in detail.
+2. **End walls:** no photo or drawing of either end wall; window positions near the skybridge portals are estimates (LiDAR +-1 m). Searches in r02 (Commons, Purdue news, e-Archives, web) found none (see `discrepancy_checklist.md`, negative searches).
 3. **Floor plans:** none public for any level; all room positions except the atrium, café, Rice studio and the 1F corridor type are estimates.
 4. **Licensing:** M04, M05 and all interior photos are cache-only; reviewers can open them from the cache paths in `reference_index.json`.

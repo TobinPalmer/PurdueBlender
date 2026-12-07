@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:/Users/Tobin/Documents/Blender/PurdueMap/audit/massing_delta_tau_delta_e06b0b5/second_pass/baseline/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "2e6be593d42546cdbbba5ac469bc2ccaaf6b641598fd0b378c6fcd4fe563b0b3",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "object_count": 85,
+  "mesh_objects": 85,
+  "bounds_min": [
+    310.6398010253906,
+    60.26517868041992,
+    0.0
+  ],
+  "bounds_max": [
+    336.5238952636719,
+    104.30464935302734,
+    17.399999618530273
+  ],
+  "size_m": [
+    25.88409423828125,
+    44.03947067260742,
+    17.399999618530273
+  ],
+  "blender": "5.3.0"
+}

@@ -1796,47 +1796,85 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         corr[sd].append(dop(x, z0, w))
         door(md, 'x', sd * CW, x, z0, w, side=sd, leaf=leaf)
     if kind == 'rice':                       # Rice Design Studio (MSEE 190) - ECE 2019 photos (cache only)
-        cdoor((x0 + x1) / 2, 1.8, 'wood_warm')
+        cdoor(16.7, 1.8, 'wood_warm')        # r02: wood double door to the left of the lettering (ECE2019_RICE)
         for (ax, c, ns, a0, a1) in (('y', x0, 1, -IN_Y, -CW - TH / 2), ('y', x1, -1, -IN_Y, -CW - TH / 2),
                                     ('x', -CW, -1, x0 + TH / 2, x1 - TH / 2)):
             clad(mx, ax, c, ns, a0, a1, z0, z0 + 2.65, 'paint_charcoal')
-            clad(mx, ax, c, ns, a0, a1, z0 + 2.65, CEIL[lv], 'paint_maroon')
-        # r02: white lettering on the raspberry band above the corridor door (ECE2019_RICE photo)
-        lettering('Bill and Shirley Rice Design Studio', 0.28, (x0 + x1) / 2, -CW - TH / 2 - 0.018, z0 + 2.98,
-                  (0.0, -1.0), 'paint_white', depth=0.008, oname='rice_lettering')
+            clad(mx, ax, c, ns, a0, a1, z0 + 2.65, CEIL[lv], 'paint_plum')
+        # r02: title-case brushed-metal letters (~0.33 m caps) centred on the plum band, facing the tables (ECE2019_RICE)
+        lettering('Bill and Shirley Rice Design Studio', 0.46, 22.26, -CW - TH / 2 - 0.02, z0 + 2.98,
+                  (0.0, -1.0), 'brushed_metal', depth=0.02, oname='rice_lettering')
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_grey')
-        for xx in (17.3, 20.6, 23.9, 27.2):
-            for yy in (-5.2, -9.6):
+        for xx in (16.6, 18.45, 20.3, 24.2, 26.05, 27.9):             # rows of 2-seat tables facing the lettering wall
+            for yy in (-4.4, -6.8, -9.2, -11.6):
                 inst('table', xx, yy, z0, 0.0)
                 for dx in (-0.45, 0.45):
                     inst('chair', xx + dx, yy - 0.8, z0, yaw_face(0, 1))
-                    inst('chair', xx + dx, yy + 0.8, z0, yaw_face(0, -1))
+        for i in range(6):                                            # maroon tablet-arm chairs along the wall
+            inst('tchair', 26.5 + i * 0.5, -2.6 - (i % 2) * 0.8, z0, yaw_face(0, 1))
         for xx in (16.6, 17.6, 25.6, 26.6):
             inst('lounge', xx, -14.6, z0, yaw_face(0, 1))
         wb = x1 - TH / 2 - 0.012
         mx.face([(wb, -11.6, z0 + 0.9), (wb, -6.4, z0 + 0.9), (wb, -6.4, z0 + 2.45), (wb, -11.6, z0 + 2.45)], 'screen_slide',
                 nrm=(-1, 0, 0))
-    elif kind == 'cafe':
-        floor_fin(mx, x0 + TH / 2, x1 - TH / 2, CW + TH / 2, IN_Y, z0, 'wood_warm')
-        mx.box(x0 + TH / 2 + 0.6, x0 + TH / 2 + 1.25, 3.2, 10.4, z0, z0 + 1.0, 'wood_warm')
-        mx.box(x0 + TH / 2 + 0.55, x0 + TH / 2 + 1.30, 3.15, 10.45, z0 + 1.0, z0 + 1.05, 'stone_int')
-        mx.box(x0 + TH / 2, x0 + TH / 2 + 0.45, 3.2, 10.4, z0, z0 + 0.9, 'paint_white')
+    elif kind == 'cafe':                     # r02: cafe beside the Brown atrium (ECE2019_BROWN: glass storefront at the
+        # NE end of the feature wall) with a conference room behind it; layout and fit-out are estimates
+        ze = CEIL[lv] + 0.05
+        iwall(mw, lv, 'x', CAFE_Y, x0, x1, z0, ze, [dop(14.2, z0, 0.9)])
+        door(md, 'x', CAFE_Y, 14.2, z0, 0.9, side=-1)
+        iwall(mw, lv, 'y', CAFE_XP, -CW, CAFE_Y, z0, ze)
+        cdoor(14.2, 0.9)                                            # passage from the corridor to the conference room
+        xs, ya, yb = CAFE_XS, -CW - TH / 2, CAFE_Y + TH / 2
+        g0 = ya - 1.8                                               # open doorway at the corridor end of the glass front
+        mx.face([(xs, yb, z0 + 0.05), (xs, g0, z0 + 0.05), (xs, g0, z0 + 3.0), (xs, yb, z0 + 3.0)], 'glass_door', nrm=(-1, 0, 0))
+        mx.face([(xs, g0, z0 + 2.36), (xs, ya, z0 + 2.36), (xs, ya, z0 + 3.0), (xs, g0, z0 + 3.0)], 'glass_door', nrm=(-1, 0, 0))
+        for i in range(4):
+            y = g0 + (yb - g0) * i / 3
+            mx.box(xs - 0.05, xs + 0.05, y - 0.03, y + 0.03, z0 + 0.05, z0 + 3.0, 'brushed_metal')
+        mx.box(xs - 0.05, xs + 0.05, ya - 0.06, ya, z0, z0 + 3.0, 'brushed_metal')
+        mx.box(xs - 0.05, xs + 0.05, yb, ya, z0 + 2.30, z0 + 2.36, 'brushed_metal')
+        mx.box(xs - 0.05, xs + 0.05, yb, g0, z0 + 0.05, z0 + 0.15, 'brushed_metal')
+        mx.box(xs - 0.05, xs + 0.05, yb, ya, z0 + 3.0, ze, 'paint_white')
+        floor_fin(mx, x0 + TH / 2, xs, yb, ya, z0, 'terrazzo')
+        floor_fin(mx, xs, CAFE_XP - TH / 2, yb, ya, z0, 'wood_warm')
+        floor_fin(mx, x0 + TH / 2, x1 - TH / 2, -IN_Y, CAFE_Y - TH / 2, z0, 'carpet_grey')
+        xb = CAFE_XP - TH / 2                                       # serving counter + back bar along the passage wall
+        mx.box(xb - 1.25, xb - 0.6, -5.0, -2.0, z0, z0 + 1.0, 'wood_warm')
+        mx.box(xb - 1.30, xb - 0.55, -5.05, -1.95, z0 + 1.0, z0 + 1.05, 'stone_int')
+        mx.box(xb - 0.45, xb, -5.3, -1.7, z0, z0 + 0.9, 'paint_white')
         for zz in (1.5, 1.9):
-            mx.box(x0 + TH / 2, x0 + TH / 2 + 0.3, 3.4, 10.2, z0 + zz, z0 + zz + 0.03, 'wood_warm')
-        clad(mx, 'y', x1, -1, CW + TH / 2, IN_Y, z0, z0 + 2.4, 'wood_warm')
-        for xx in (-0.9, 1.4):
-            for yy in (4.0, 6.6, 9.2, 11.8, 14.4):
+            mx.box(xb - 0.3, xb, -4.8, -2.2, z0 + zz, z0 + zz + 0.03, 'wood_warm')
+        clad(mx, 'y', CAFE_XP, -1, yb, ya, z0, z0 + 2.4, 'wood_warm')
+        for xx in (9.3, 10.9):
+            for yy in (-2.5, -4.4):
                 inst('cafe_table', xx, yy, z0, 0.0)
                 inst('stool', xx - 0.55, yy, z0, 0.0)
                 inst('stool', xx + 0.55, yy, z0, 0.0)
-    elif kind == 'lobby':                    # NE entrance lobby with a glazed vestibule (estimate)
+        for (px, py) in ((9.3, -2.5), (9.3, -4.4), (10.9, -2.5), (10.9, -4.4), (12.6, -2.8), (12.6, -4.2)):
+            mx.cyl(px, py, 0.17, z0 + 2.58, z0 + 2.78, 'black_plastic', seg=12)       # pendant shade
+            mx.cyl(px, py, 0.15, z0 + 2.57, z0 + 2.58, 'pendant', seg=12)             # lit diffuser
+            mx.box(px - 0.006, px + 0.006, py - 0.006, py + 0.006, z0 + 2.78, CEIL[lv], 'black_plastic')
+        conf_set(z0, 11.13, -11.0, 3)                               # conference room on the SW facade (estimate)
+        wb = x1 - TH / 2 - 0.01
+        mx.face([(wb, -13.0, z0 + 0.9), (wb, -9.0, z0 + 0.9), (wb, -9.0, z0 + 2.1), (wb, -13.0, z0 + 2.1)], 'screen_lit',
+                nrm=(-1, 0, 0))
+    elif kind == 'lobby':                    # NE entrance lobby behind the portal (pb315 + LiDAR; layout estimate)
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, CY, IN_Y, z0, 'terrazzo')
-        yv = IN_Y - 2.6
-        for a, b in ((x0 + TH / 2, -6.2), (-4.9, x1 - TH / 2)):
-            mx.face([(a, yv, z0), (b, yv, z0), (b, yv, z0 + 2.9), (a, yv, z0 + 2.9)], 'glass_door', nrm=(0, -1, 0))
-            for xx in (a, b):
-                mx.box(xx - 0.03, xx + 0.03, yv - 0.04, yv + 0.04, z0, z0 + 2.9, 'brushed_metal')
-        mx.box(x0 + TH / 2, x1 - TH / 2, yv - 0.04, yv + 0.04, z0 + 2.9, z0 + 3.05, 'brushed_metal')
+        yv = IN_Y - 2.4                                             # r02: full-width glazed inner vestibule screen
+        ed = [x0 + TH / 2, -6.6, -5.1, -2.6, -1.1, 1.1, 2.6, 5.1, 6.6, x1 - TH / 2]
+        for a, b in zip(ed[:-1], ed[1:]):
+            mx.face([(a, yv, z0), (b, yv, z0), (b, yv, z0 + 3.0), (a, yv, z0 + 3.0)], 'glass_door', nrm=(0, -1, 0))
+        for xx in ed:
+            mx.box(xx - 0.04, xx + 0.04, yv - 0.05, yv + 0.05, z0, LOBBY_CEIL, 'brushed_metal')
+        for a, b in ((-6.6, -5.1), (-2.6, -1.1), (1.1, 2.6), (5.1, 6.6)):    # glass door pairs, offset from the outer doors
+            m_ = (a + b) / 2
+            mx.box(a, b, yv - 0.05, yv + 0.05, z0 + 2.22, z0 + 2.28, 'brushed_metal')
+            mx.box(m_ - 0.015, m_ + 0.015, yv - 0.05, yv + 0.05, z0, z0 + 2.22, 'brushed_metal')
+            for xh in (m_ - 0.12, m_ + 0.12):
+                mx.box(xh - 0.015, xh + 0.015, yv - 0.10, yv + 0.10, z0 + 0.85, z0 + 1.35, 'steel')
+        mx.box(x0 + TH / 2, x1 - TH / 2, yv - 0.05, yv + 0.05, z0 + 3.0, z0 + 3.12, 'brushed_metal')
+        mx.face([(x0 + TH / 2, yv, z0 + 3.12), (x1 - TH / 2, yv, z0 + 3.12), (x1 - TH / 2, yv, LOBBY_CEIL),
+                 (x0 + TH / 2, yv, LOBBY_CEIL)], 'glass_door', nrm=(0, -1, 0))
         # r02: building directory screen on the NW wall + seating along the SE wall, clear of the entry axis (estimate)
         xd = x0 + TH / 2
         mx.box(xd, xd + 0.04, 5.9, 8.1, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
@@ -1845,6 +1883,10 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         for yy in (5.2, 6.4, 9.6, 10.8):
             inst('lounge', x1 - TH / 2 - 0.55, yy, z0, yaw_face(-1, 0))
         inst('cafe_table', x1 - TH / 2 - 0.55, 8.0, z0, 0.0)
+        for (c, ns) in ((x0, 1), (x1, -1)):                           # r02: 1.0 m limestone wainscot
+            clad(mx, 'y', c, ns, CW + TH / 2, IN_Y, z0, z0 + 1.0, 'stone_int')
+        for yy in (10.0, 11.2):
+            inst('lounge', x0 + TH / 2 + 0.55, yy, z0, yaw_face(1, 0))
     elif kind == 'lecture':
         # r02: MSEE B012 after the public Purdue Registrar seating chart (seating-charts/msee-b012): 96 stations
         # (9 left-handed), rows A-J, middle aisle, a 6-seat block and an up-to-5-seat block; fixed seating, tiered
@@ -1917,7 +1959,20 @@ def build_ceilings():
     st = [stair_rect('SE'), stair_rect('NW')]
     el = [(7.42, 12.42, CY, 3.85)]
     atr = [(-7.42, 7.42, -IN_Y - 0.1, -CY)]
-    ceiling(mc, '1F', CEIL['1F'], st + el + atr)
+    lob = [(-7.42, 7.42, CW, IN_Y + 0.05)]                     # r02: NE lobby ceiling raised to LOBBY_CEIL
+    rice = [(14.84, 29.68, -IN_Y - 0.1, -CW)]                  # r02: Rice studio downlights instead of troffers
+    ceiling(mc, '1F', CEIL['1F'], st + el + atr + lob + rice)
+    ceiling(mc, '1F', LOBBY_CEIL, [], ext=(-7.42, 7.42, CW, IN_Y + 0.02))
+    mc.face([(-7.42, CW, CEIL['1F']), (7.42, CW, CEIL['1F']), (7.42, CW, LOBBY_CEIL), (-7.42, CW, LOBBY_CEIL)],
+            'paint_white', nrm=(0, 1, 0))                           # bulkhead between corridor and lobby ceilings
+    ceiling(mc, '1F', CEIL['1F'], [], ext=(14.84, 29.68, -IN_Y - 0.02, -CW), lights=False)
+    zt = CEIL['1F'] - 0.006
+    for i in range(9):
+        for yy in (-2.6, -5.0, -7.4, -9.8, -12.2, -14.6):
+            xx = 15.9 + i * 1.6
+            mc.face([(xx - 0.12, yy - 0.12, zt), (xx + 0.12, yy - 0.12, zt), (xx + 0.12, yy + 0.12, zt),
+                     (xx - 0.12, yy + 0.12, zt)], 'pendant', nrm=(0, 0, -1))
+    STATS['rice_downlights'] = 54
     ceiling(mc, '2F', CEIL['2F'], st + el + atr)
     ceiling(mc, '3F', CEIL['3F'], st + el)
     mc.build()
@@ -1938,6 +1993,8 @@ def lettering(text, size, x, y, z, n, mat, depth=0.012, oname='atrium_lettering'
     bpy.data.objects.remove(ob, do_unlink=True)
     bpy.data.curves.remove(cu)
     me.name = PFX + oname
+    xs_ = [v.co.x for v in me.vertices]
+    LOG.setdefault('lettering_width_m', {})[oname] = round(max(xs_) - min(xs_), 3) if xs_ else 0.0
     me.materials.clear()
     me.materials.append(MATS[mat])
     a = Vector((FR['a'][0], FR['a'][1], 0)).normalized()
@@ -1958,14 +2015,23 @@ def build_atrium():
     ma = MB('atrium', 'interior')
     z0, zt = LV['1F'], LV['3F'] - SLAB
     for c, ns in ((-7.42, 1), (7.42, -1)):
-        dx = c + ns * (TH / 2 + 0.8) * 0
-        iwall(ma, '1F', 'y', c, -IN_Y, -CW + TH / 2, z0, zt, [(-3.6, -2.6, z0, z0 + 2.13)],
-              mA='paint_bluegrey' if ns < 0 else 'paint_cream', mB='paint_bluegrey' if ns > 0 else 'paint_cream')
         PARTS.append(('2F', 'y', c, -IN_Y, -CW + TH / 2, TH))
-        door(ma, 'y', c, -3.1, z0, side=-ns)
         w = c + ns * (TH / 2)
-        for (a0, a1) in ((-IN_Y, -3.62), (-2.58, -CW + TH / 2)):
-            ma.box(min(w, w + ns * 0.025), max(w, w + ns * 0.025), a0, a1, z0, z0 + 1.0, 'stone_int')
+        if ns > 0:                           # NW wall: door to the reception suite, 1.0 m limestone base
+            iwall(ma, '1F', 'y', c, -IN_Y, -CW + TH / 2, z0, zt, [(-3.6, -2.6, z0, z0 + 2.13)],
+                  mA='paint_cream', mB='paint_bluegrey')
+            door(ma, 'y', c, -3.1, z0, side=-ns)
+            for (a0, a1) in ((-IN_Y, -3.62), (-2.58, -CW + TH / 2)):
+                ma.box(w, w + 0.025, a0, a1, z0, z0 + 1.0, 'stone_int')
+        else:                                # r02 SE wall (ECE2019_BROWN): one-storey light blue-grey feature wall with the
+            ya0 = CAFE_Y + TH / 2            # raised lettering under a beige stone band (3.30-3.75 m); cafe alcove at its NE end
+            iwall(ma, '1F', 'y', c, -IN_Y, -CW + TH / 2, z0, zt, [(ya0, -CW - TH / 2, z0, z0 + 3.30)],
+                  mA='paint_cream', mB='paint_cream')
+            fw0 = w - 0.30
+            ma.box(fw0, w, -IN_Y + 0.4, ya0, z0, z0 + 3.30, 'paint_bluegrey')
+            ma.box(fw0 - 0.02, fw0, -IN_Y + 0.4, ya0, z0, z0 + 0.5, 'stone_int')
+            clad(ma, 'y', c, -1, -IN_Y, -IN_Y + 0.4, z0, z0 + 3.30, 'paint_charcoal')
+            ma.box(w - 0.36, w, -IN_Y, -CW - TH / 2, z0 + 3.30, z0 + 3.75, 'stone_beige')
         ma.box(min(w, w + ns * 0.02), max(w, w + ns * 0.02), -IN_Y, -CW + TH / 2, zt - 0.5, zt, 'stone_int')
         ma.box(min(w, w + ns * 0.03), max(w, w + ns * 0.03), -IN_Y, -CW + TH / 2, LV['2F'] - 0.3, LV['2F'], 'stone_int')
     floor_fin(ma, -7.42 + TH / 2, 7.42 - TH / 2, -IN_Y, CY, z0, 'terrazzo')
@@ -2002,7 +2068,7 @@ def build_atrium():
         inst('cafe_table', xx, -9.2, z0, 0.0)
     ma.build()
     # r02: larger, deeper raised metal letters (ECE2019_BROWN photo: large raised letters on the light feature wall)
-    lettering('MAX W. BROWN ATRIUM', 0.42, 7.42 - TH / 2 - 0.02, -9.1, 2.25, (-1.0, 0.0), 'brushed_metal', depth=0.03)
+    lettering('Max W. Brown Atrium', 0.55, 7.42 - TH / 2 - 0.33, -11.0, 2.62, (-1.0, 0.0), 'brushed_metal', depth=0.03)
 
 
 def build_stairs():

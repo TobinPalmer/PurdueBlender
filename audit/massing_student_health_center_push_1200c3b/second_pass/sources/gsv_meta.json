@@ -1,0 +1,95 @@
+{
+  "gsv_ne_se_entrance": {
+    "panoid": "CIHM0ogKEICAgIC6h6PzFQ",
+    "lat": 40.430830050050716,
+    "lon": -86.91573755607075,
+    "date": [
+      2021,
+      9,
+      14
+    ],
+    "yaw": 192.8,
+    "fov": 82,
+    "bytes": 2720,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=CIHM0ogKEICAgIC6h6PzFQ&cb_client=maps_sv.tactile&w=1024&h=640&yaw=192.8&pitch=-4.0&thumbfov=82"
+  },
+  "gsv_ne_mid_facade": {
+    "panoid": "CIHM0ogKEICAgID055mnZQ",
+    "lat": 40.42873893620646,
+    "lon": -86.91389442981954,
+    "date": [
+      2019,
+      4,
+      21
+    ],
+    "yaw": 314.1,
+    "fov": 82,
+    "bytes": 2720,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=CIHM0ogKEICAgID055mnZQ&cb_client=maps_sv.tactile&w=1024&h=640&yaw=314.1&pitch=-5.0&thumbfov=82"
+  },
+  "gsv_ne_nw_end": {
+    "panoid": "Pvqv5_9PJCqtOP60tB4_rA",
+    "lat": 40.43066333378435,
+    "lon": -86.91667901049166,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 116.6,
+    "fov": 82,
+    "bytes": 225153,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=Pvqv5_9PJCqtOP60tB4_rA&cb_client=maps_sv.tactile&w=1024&h=640&yaw=116.6&pitch=-4.0&thumbfov=82"
+  },
+  "gsv_nw_stadium_ave": {
+    "panoid": "W9aqNVVq4cZy-ywme_PFRQ",
+    "lat": 40.43039101249835,
+    "lon": -86.91666922368076,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 74.4,
+    "fov": 68,
+    "bytes": 152623,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=W9aqNVVq4cZy-ywme_PFRQ&cb_client=maps_sv.tactile&w=1024&h=640&yaw=74.4&pitch=-3.0&thumbfov=68"
+  },
+  "gsv_sw_univ_north": {
+    "panoid": "-avHMIXodB5QQk6_-2Osbw",
+    "lat": 40.43113983451812,
+    "lon": -86.91665377886578,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 155.7,
+    "fov": 62,
+    "bytes": 188284,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=-avHMIXodB5QQk6_-2Osbw&cb_client=maps_sv.tactile&w=1024&h=640&yaw=155.7&pitch=-4.0&thumbfov=62"
+  },
+  "gsv_sw_univ_mid": {
+    "panoid": "0Esof4OiRzfnhi2feGdw6w",
+    "lat": 40.43028273908619,
+    "lon": -86.91797184605318,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 90.1,
+    "fov": 68,
+    "bytes": 139802,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=0Esof4OiRzfnhi2feGdw6w&cb_client=maps_sv.tactile&w=1024&h=640&yaw=90.1&pitch=-4.0&thumbfov=68"
+  },
+  "gsv_sw_univ_south": {
+    "panoid": "V89yKMuThagHUeg6pCnd_g",
+    "lat": 40.4302365896267,
+    "lon": -86.91721162409773,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 93.4,
+    "fov": 68,
+    "bytes": 98138,
+    "url": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=V89yKMuThagHUeg6pCnd_g&cb_client=maps_sv.tactile&w=1024&h=640&yaw=93.4&pitch=-4.0&thumbfov=68"
+  }
+}

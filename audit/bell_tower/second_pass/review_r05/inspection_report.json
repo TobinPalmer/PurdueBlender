@@ -1,0 +1,56 @@
+{
+  "asset_path": "modular/buildings/bell_tower.blend",
+  "asset_sha256": "c663fd9c3c80b19122e55aadd3439b945166cc79b82b4f1b754e7b53627691c1",
+  "scenes": [
+    "Building_bell_tower"
+  ],
+  "active_scene": "Building_bell_tower",
+  "collections": [
+    "Asset_bell_tower"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_bell_tower",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 1188,
+  "mesh_object_count": 1176,
+  "cameras_or_lights_in_asset": [],
+  "total_verts": 39858,
+  "total_faces": 32397,
+  "bounds_min": [
+    -4.2547,
+    -4.2547,
+    0.0
+  ],
+  "bounds_max": [
+    4.2547,
+    4.2547,
+    48.768
+  ],
+  "size_m": [
+    8.5094,
+    8.5094,
+    48.768
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 26
+}

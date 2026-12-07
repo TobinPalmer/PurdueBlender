@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/armory.blend",
+  "asset_sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+  "collection": "Asset_armory",
+  "object_count": 30,
+  "mesh_objects": 4,
+  "bounds_min": [
+    -36.68513870239258,
+    -44.88726043701172,
+    0.0
+  ],
+  "bounds_max": [
+    15.998791694641113,
+    44.759986877441406,
+    18.739999771118164
+  ],
+  "size_m": [
+    52.683929443359375,
+    89.64724731445312,
+    18.739999771118164
+  ],
+  "blender": "5.3.0"
+}
