@@ -50,7 +50,7 @@
     "height_m": "2-6",
     "note": "estimated from the projective fit; WSW of the SW corner"
    },
-   "sha256": "bd864c08fa70b41d7f8505400f1f4df70a0bffa85f2a03b19ba21e65964b11cf",
+   "sha256": "49a30c3f7bc650935109abba826bdd66b6abd9c7f8a8cd09ebde79e528b5d4ed",
    "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_wthr_southwest_view.jpg",
    "analysis": [
     "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_west_facade_crop.jpg",
@@ -78,7 +78,7 @@
    "viewpoint": {
     "type": "vertical"
    },
-   "sha256": "2ccc43552fc43e4b517a4fa836067a145d44f89b1cbbfafe03810815b0dd6f1d",
+   "sha256": "2d1c1cbcb804377689f2478747768bde52ad451d4304323679d2fca581ad5e54",
    "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_bep_assembly_map_crop.jpg",
    "retrieved": "2026-12-07"
   },
@@ -102,7 +102,7 @@
    "viewpoint": {
     "type": "plan"
    },
-   "sha256": "7b360b1ad444f911008295f940a18b6f2da4cabbb6b676d27dd1be063bd6d5aa",
+   "sha256": "0f3d965de6aa04d14046be045d9f25a76dee30b0b97511a3cacc9339e4a25e86",
    "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_aed_brown_2nd_floor_to_wthr.jpg",
    "retrieved": "2026-12-07"
   },
@@ -1015,13 +1015,134 @@
     "Mellon Library"
    ],
    "viewpoint": null,
-   "sha256": "ea19c53379a1f383eea8bfc98d55d235aea7f7843b99caacfed9318a78f915e9",
+   "sha256": "b5a596c180552c8e278413f0f969a1b1b8870d81bc7473e0cdd088c0be608013",
    "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/south_west_wing_5_names_proof.jpg",
    "retrieved": "2026-12-07",
    "analysis": [
     "audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_and_ne_facade_zoom.jpg",
     "audit/wetherill_laboratory_of_chemistry/second_pass/sources/color_calibration_samples.jpg"
    ]
+  },
+  {
+   "id": "earchives_pbuildings_1170",
+   "kind": "archival photo",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (Purdue Buildings and Campus Scenes, pbuildings:1170, PPBUC01831)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1170",
+   "iiif_url": "https://cdm16678.contentdm.oclc.org/digital/iiif/pbuildings/1170/full/full/0/default.jpg",
+   "author": "Purdue University News Service",
+   "license": "Purdue University Libraries archival reference use",
+   "capture_date": "c. 1962 (post-1955 completion, 1961-62 cars in foreground)",
+   "shows": [
+    "tree-free SW oblique of full 14-column West facade (1 NW quoined + 8 brick-pier + 4 pilastered [5 pilasters] + 1 SW quoined; double-leaf doors with central overdoor lanterns at Col 4 [1S05] and Col 12 [1S06]), 7-column South-West wing, central pavilion, and South-East wing"
+   ],
+   "faces": [
+    "west",
+    "south (west wing)",
+    "south (pavilion)",
+    "roof"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     -72,
+     -62
+    ],
+    "heading_deg": 48,
+    "height_m": 2.0
+   },
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/earchives_pbuildings_1170_west_14cols.jpg",
+   "sha256": "58f8705679d4543d0b7c6299a21b8fb4214bf1c93c0ad2f4a77e463ec99279b3",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "earchives_pbuildings_exteriors_1403_1408_1411_1412",
+   "kind": "archival photo set",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (pbuildings:1403 PPBUC01265, 1408 PPBUC01270, 1411 PPBUC01273, 1412 PPBUC01274)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1411",
+   "author": "Purdue University",
+   "license": "Purdue University Libraries archival reference use",
+   "capture_date": "1930s-1955 (1403: 1954-12-16; 1408: 1955-01-25; 1411 & 1412: pre-1970 Brown Lab)",
+   "shows": [
+    "1403: NE oblique showing 6-column North face of NE block + 11-column North recess; 1408: winter unobstructed view of all 7 South-West wing columns + South pavilion; 1411 & 1412: unobstructed SE/East views proving 17 East-facade columns (1 SE quoin + 4 Ionic-pilastered [with Stair 1S02 double-leaf lantern door at Col E-3] + 11 brick bays + 1 NE quoin)"
+   ],
+   "faces": [
+    "east",
+    "north (NE block)",
+    "north (recess)",
+    "south (west wing)",
+    "south (pavilion)",
+    "south (east wing)"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     62,
+     -48
+    ],
+    "heading_deg": 320,
+    "height_m": 2.0
+   },
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/earchives_wthr_exteriors_sheet.jpg",
+   "extra_sheets": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_door_1s02_and_east_facade_1411.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/south_west_wing_7_cols_proof.jpg"
+   ],
+   "sha256": "928603553925dea5c1bcb987a8ed6dfc021fb71423636e692d375753370461b7",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "earchives_pbuildings_interiors_lobby_and_library",
+   "kind": "archival interior photo set",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (pbuildings:1404 PPBUC01266, 1405 PPBUC01267, 1406 PPBUC01268, 1410 PPBUC01272, 2368 PPBUC02086C1)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1405",
+   "author": "Purdue University",
+   "license": "Purdue University Libraries archival reference use",
+   "capture_date": "c. 1930-1955",
+   "shows": [
+    "1405, 1406, 1410: Main Entrance Split-Level Stair Hall (1S01/2S01) with two side terrazzo flights UP, center flight DOWN between polished dark-veined marble cheek balustrades, 8-pointed interlocking star terrazzo floor medallion, 3 marble-pier upper openings, coved plaster ceiling & globe pendants; 1404: 2nd-floor corridor 2H01 with wall display cases; 2368: M. G. Mellon Chemistry Library (Room 301) with full-height glazed wood bookcases, rolling ladder, coffered ceiling, and reading tables"
+   ],
+   "faces": [],
+   "interior": [
+    "main entrance lobby 1S01/2S01",
+    "2nd-floor corridor 2H01",
+    "Mellon Chemistry Library 301"
+   ],
+   "viewpoint": null,
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/earchives_wthr_interiors_sheet.jpg",
+   "sha256": "f16d9131ac517e782ab6c42c17f44c59f2ef1071a2c232fae68d8056e89ef2ff",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "wthr_calibrated_grid_crops_rr11",
+   "kind": "georeferenced CAD & photo verification sheets",
+   "provider": "Derived from Purdue Chemistry BiblePlan CAD wthr-1..4.jpg & Leighty Commons photos",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-1.jpg",
+   "author": "Purdue University Facilities (annotated local-metre grid)",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "CAD plans current 2026",
+   "shows": [
+    "exact asset-local metre grids on WTHR 200 (Floors 1-3 + Balcony 300 front edge y=-10.8..-12.4 m), Floor 1 lecture rooms WTHR 104, 172, 160, Floor 2 Room 281 West Study Lounge, and Floors 3-4 Mellon Chemistry Library 301/301D/482/401"
+   ],
+   "faces": [
+    "south (west wing)",
+    "south (pavilion)"
+   ],
+   "interior": [
+    "WTHR 200",
+    "Balcony 300",
+    "WTHR 104",
+    "WTHR 160",
+    "WTHR 172",
+    "Leighty Commons 281",
+    "Mellon Library 301/301D/482/401"
+   ],
+   "viewpoint": null,
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_200_and_court_rooms_grid.jpg",
+   "extra_sheets": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_281_and_mellon_library_grid.jpg"
+   ],
+   "sha256": "8a773327b08b4a28678f55b917afc9f087c23a0fde7f26507fc5e34332dbb95c",
+   "retrieved": "2026-12-07"
   }
  ]
 }

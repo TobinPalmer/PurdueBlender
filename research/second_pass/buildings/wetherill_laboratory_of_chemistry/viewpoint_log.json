@@ -140,6 +140,61 @@
   {
    "ref": "purdue_chem_floorplan_b..5",
    "type": "CAD plans (Basement and Floors 1-5, north up)"
+  },
+  {
+   "ref": "earchives_pbuildings_1170",
+   "local_xy": [
+    -72,
+    -62
+   ],
+   "heading_deg": 48,
+   "height_m": 2.0,
+   "focal_note": "tree-free SW oblique of full 14-col W facade + 7-col SW wing + pavilion",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "earchives_pbuildings_1411",
+   "local_xy": [
+    62,
+    -48
+   ],
+   "heading_deg": 325,
+   "height_m": 2.0,
+   "focal_note": "pre-1970 unobstructed SE oblique of full 17-col E facade + Stair 1S02 double door",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "earchives_pbuildings_1408",
+   "local_xy": [
+    -48,
+    -46
+   ],
+   "heading_deg": 62,
+   "height_m": 1.8,
+   "focal_note": "1955-01-25 winter view of all 7 SW-wing columns + south pavilion",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "earchives_pbuildings_1403",
+   "local_xy": [
+    60,
+    56
+   ],
+   "heading_deg": 225,
+   "height_m": 1.8,
+   "focal_note": "1954-12-16 NE oblique of 6-col NE block north face + 11-col north recess",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "earchives_pbuildings_1405_1410",
+   "local_xy": [
+    0.0,
+    -28.5
+   ],
+   "heading_deg": 0,
+   "height_m": 2.5,
+   "focal_note": "interior main entrance vestibule landing looking north across center down-flight & side up-flights",
+   "confidence": "plan-matched"
   }
  ]
 }
