@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "996e52796e1e40963005ed373743f1caecc8cf6e95adf0a5801161b3680e09a8",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "object_count": 89,
+  "mesh_objects": 40,
+  "bounds_min": [
+    312.4200134277344,
+    61.060001373291016,
+    0.0
+  ],
+  "bounds_max": [
+    336.20001220703125,
+    104.26000213623047,
+    17.389999389648438
+  ],
+  "size_m": [
+    23.779998779296875,
+    43.20000076293945,
+    17.389999389648438
+  ],
+  "blender": "5.3.0"
+}

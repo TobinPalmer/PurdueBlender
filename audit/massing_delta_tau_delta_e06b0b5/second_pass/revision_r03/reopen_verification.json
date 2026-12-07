@@ -1,0 +1,47 @@
+{
+  "sha256": "1c1a99cd7adff4b80d3048994f4abacb0218d820f4ddcf4ec5fe98c67ec59634",
+  "scene": "Building_massing_delta_tau_delta_e06b0b5",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "total_objects": 87,
+  "meshes": 38,
+  "lights": 48,
+  "empties": 1,
+  "verts": 65838,
+  "polys": 41493,
+  "packed_images": [
+    "DTD_Delt_Crest_Img",
+    "DTD_Persian_Rug_Img"
+  ],
+  "leaked_objects": 0,
+  "visible_lights": [],
+  "cameras_in_asset": 0,
+  "unpacked_images": [],
+  "bounds_m": {
+    "x": [
+      312.42,
+      336.2
+    ],
+    "y": [
+      61.06,
+      104.26
+    ],
+    "z": [
+      0.0,
+      17.39
+    ]
+  },
+  "manifest_bounds_m": {
+    "x": [
+      310.6398,
+      336.5239
+    ],
+    "y": [
+      60.2652,
+      104.3046
+    ],
+    "z": [
+      0.0,
+      17.4
+    ]
+  }
+}
