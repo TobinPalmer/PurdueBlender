@@ -1,0 +1,143 @@
+{
+  "building_id": "american_railway_building",
+  "compiled": "2026-12-07",
+  "compiled_by": "Rossen second-pass agent (exterior-only mode, brief 1.6)",
+  "local_frame": "metres, +X east, +Y north, origin campus XY (83.03792572, 60.04324341). Faces of the GIS FID 107 rectangle: SW = entrance face (D->C, 8.282 m), SE = long face with the storefront door (C->B, 15.855 m), NE = short face toward the ME building (B->A), NW = long face toward the alley (A->D). Building axis rotated 39.37 deg (ex = NE).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue ME History page, image captioned 'American Railway Association building 1926'",
+      "url": "https://engineering.purdue.edu/ME/AboutUs/History",
+      "image_url": "https://engineering.purdue.edu/ME/AboutUs/History/railbldgext2.jpg",
+      "provider": "Purdue University School of Mechanical Engineering",
+      "author_license": "Purdue University; copyright reserved; used as a visual reference only",
+      "retrieved": "2026-10-30 (first pass); page re-fetched 2026-12-07 (the image URL then returned HTML, so the first-pass copy is used)",
+      "capture_date": "1926 (caption)",
+      "faces": ["SW (entrance face, left)", "SE (long face, right)"],
+      "features": "Original 1926 pattern: SW upper rect-arch-rect over ground rect-door-rect, blank stone tablet zone under the cornice; SE six round-arched upper windows in three pairs, four ground windows plus a centre door reached by steps; stone cornice band, brick parapet and coping, stone corner blocks, stone sill course, concrete base.",
+      "viewpoint": "Ground level, about 1.5 m, south of the south corner C, looking north between the SW and SE face normals; distance roughly 20-25 m (not fitted).",
+      "local_path": "audit/american_railway/purdue_rail_history_1926.jpg"
+    },
+    {
+      "id": "S02",
+      "title": "Purdue ME / RAIL / HAMP Study, Purdue Project 14607, MSKTD Project 6682, dated 2015-06-30",
+      "url": "https://engineering.purdue.edu/~frosch/Renderings/Masterplans/ME-RAIL-HAMP%20Study.pdf",
+      "provider": "MSKTD & Associates for Purdue University (posted on engineering.purdue.edu)",
+      "author_license": "MSKTD & Associates / Purdue University; copyright reserved; reference only",
+      "retrieved": "2026-12-07 (PDF sha256 df6d60b8cc60e9ff66706ba1e443d0d1bbc25086f85563e9061207d03bb993f3, 97.1 MB, cached only)",
+      "capture_date": "2015 (study); photo on p.104 taken before 2015-06",
+      "faces": ["SW (photo p.104)", "all four faces in plan (wall openings on pp.105, 106, 109-112)"],
+      "features": "p.104: photo of the SW ('west') entrance face (upper rect-arch-rect, ground rect-door-rect, tablet, '1926' block, cornice, parapet, two window AC units since removed). pp.105/106 proposed first/second floor plans and pp.109/110 existing / pp.111/112 proposed mechanical plans: all six drawings are at one scale, 76.7 px/m on both axes after cropping, matching the GIS 15.855 x 8.282 m rectangle; window and door openings in the wall bands were measured from them (see research_plan_opening_schedule in the dossier addendum).",
+      "viewpoint": "p.104 photo: ground level west of the SW face, about 1.5 m high, looking ENE; matched camera local (-21.09, -9.25, 1.48), compass bearing 69.8 deg (math heading 20.2 deg from +X), Blender rotation (90, 0, -69.8) deg; see viewpoint_log.json V02. Plans: orthographic.",
+      "local_path": [
+        "audit/american_railway/study_page104_architecture_narrative.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx105_first_floor_proposed.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx106_second_floor_proposed.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx109_first_floor_existing_mech.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx110_second_floor_existing_mech.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx111_first_floor_proposed_mech.jpg",
+        "audit/american_railway_building/second_pass/sources/study_plan_idx112_second_floor_proposed_mech.jpg"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Purdue Office of Emergency Preparedness, RAIL building page, photo 'Rail-Building-1.jpg'",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/rail/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/Rail-Building-1.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness",
+      "author_license": "Purdue University; copyright reserved; reference only",
+      "retrieved": "2026-12-07 (1396 x 930, sha256 82f2010dd96aa96508a265fa7511eb0ce5f9b3b90c1bb9a9e4b7176659fadee1)",
+      "capture_date": "unknown; uploaded 2026-03; shows the current (post-2017) state: leafy summer, current black aluminium entrance door",
+      "faces": ["SW (full, entrance face)", "SE (oblique, receding to the east corner B)"],
+      "features": "Current condition: incised limestone tablet 'AMERICAN RAILWAY ASSOCIATION BUILDING' under the cornice centred over the SW arch; '1926' stone block over the right upper SW window, plain block over the left; stone corner blocks under the cornice at both SW corners; centre arch with keystone; soldier-course brick lintels and stone sills; full-lite black aluminium door in a limestone surround, card reader, two black gooseneck lights, concrete stoop and doormat; SE face: six round-arched upper windows with tall stone keystones, ground windows partly hidden by shrubs; bronze slat fence and gate beyond the east corner; brick parapet with stone coping above the cornice; pale green-tinted glazing.",
+      "viewpoint": "Ground level about 1.6 m, roughly 9-12 m southwest of the south corner C, looking NE at the corner (not yet fitted; matched view planned).",
+      "local_path": "audit/american_railway_building/second_pass/sources/photo_purdue_emergency_rail_building_1.jpg"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue Emergency Preparedness RAIL emergency assembly area map 'RAIL-EAA-1.jpg'",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/RAIL-EAA-1.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness",
+      "author_license": "Purdue University; reference only",
+      "retrieved": "2026-12-07",
+      "capture_date": "2026-03 (upload)",
+      "faces": ["site plan / exits"],
+      "features": "Exit locations (SW entrance and SE side door) and the building's position next to the ME building.",
+      "viewpoint": "map",
+      "local_path": "audit/american_railway_building/second_pass/sources/map_purdue_emergency_rail_eaa.jpg"
+    },
+    {
+      "id": "S05",
+      "title": "American Structurepoint project page 'Purdue University American Railway Building Renovations', exterior photo 8ec4b1_ef4e9508884c44678387f12200a29f47~mv2.jpg",
+      "url": "https://www.structurepoint.com/product-page/purdue-university-american-railway-building-renovations",
+      "image_url": "https://static.wixstatic.com/media/8ec4b1_ef4e9508884c44678387f12200a29f47~mv2.jpg",
+      "provider": "American Structurepoint (architect/engineer portfolio)",
+      "author_license": "American Structurepoint; copyright reserved; reference only",
+      "retrieved": "2026-12-07 (2096 x 1034, sha256 0f2734a8bc62e68a5b561fe1c81f2a27147076e32976445fa2a53224b50c5f8b)",
+      "capture_date": "2017-08-17 (EXIF, Canon EOS 5DS)",
+      "faces": ["SE (full length, oblique)", "NE (partial, steeply foreshortened)", "equipment yard fence and gate at the east corner"],
+      "features": "Six arched upper windows in three pairs (dark fanlight, transom, tall pale-green pane, lower bar, short bottom pane, black/dark-bronze frames), tapered stone keystones, brick rowlock arch rings, stone sill course; four ground windows with soldier lintels and stone sills; black aluminium double full-glass storefront door centred about 7.93 m from C, with two barn lights; cornice band, brick parapet, stone coping; stone corner blocks; bronze vertical-slat fence with double gate and 'NO PARKING TOW AWAY ZONE' sign starting at the east corner B; small bronze canopy at far right; ME building beyond.",
+      "viewpoint": "Fitted pinhole camera (research_spoint02_fit.json): local (30.83, -5.50, 1.15) m, heading 193.37 deg (math, from +X), Blender rotation (90, 0, 103.37) deg, 43.2 mm on 36 mm sensor, shift_x 0.4825, shift_y 0.1666, 1600 x 789. 19.5 m from the SE face plane.",
+      "local_path": "audit/american_railway_building/second_pass/sources/photo_structurepoint_02_exterior.jpg",
+      "other_images_on_page": "spoint_00, 01, 03, 04 are interior renovation photos (cached only; interior out of scope)."
+    },
+    {
+      "id": "S06",
+      "title": "Esri World Imagery tiles z19 and z20 around the building, with GIS outline overlay",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "provider": "Esri World Imagery",
+      "author_license": "Esri, Maxar, Earthstar Geographics, and the GIS User Community; reference only",
+      "retrieved": "2026-12-07",
+      "capture_date": "unknown (current Esri mosaic)",
+      "faces": ["roof", "footprint", "FID 110 equipment yard", "context"],
+      "features": "Light grey membrane roof with 2-3 small dark vents/hatches, parapet outline; equipment yard against the NE end; ME building about 3.8 m beyond the NE face.",
+      "viewpoint": "orthophoto",
+      "local_path": [
+        "audit/american_railway_building/second_pass/sources/aerial_esri_z20.jpg",
+        "audit/american_railway_building/second_pass/sources/aerial_esri_z20_overlay.jpg",
+        "audit/american_railway_building/second_pass/sources/aerial_esri_z19.jpg",
+        "audit/american_railway_building/second_pass/sources/aerial_esri_z19_overlay.jpg"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Indiana statewide LiDAR 2017-2018 QL2, COPC tile in2018_30001885_12",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+      "provider": "Indiana Office of Technology / IndianaMap statewide elevation program",
+      "author_license": "public data",
+      "retrieved": "2026-12-07",
+      "capture_date": "2017-2018 leaf-off campaign",
+      "faces": ["roof", "parapet height", "equipment yard height"],
+      "features": "Ground median 189.668 m (flat); roof membrane about 9.25 m above ground; parapet/coping top 9.66 m (p95 9.67); FID 110 zone returns 2.0-2.7 m (p50 2.49) = fence/equipment, not a two-storey wing.",
+      "viewpoint": "airborne point cloud",
+      "local_path": ["audit/american_railway_building/second_pass/lidar_stats.json", "audit/american_railway_building/second_pass/sources/lidar_dsm_local.jpg"]
+    },
+    {
+      "id": "S08",
+      "title": "Purdue campus GIS building polygons (cached snapshot)",
+      "url": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json (repo)",
+      "provider": "Purdue University campus GIS",
+      "author_license": "Purdue University",
+      "retrieved": "repo snapshot",
+      "faces": ["footprint"],
+      "features": "FID 107 'BLDG Building Primary', 2 levels: 15.855 x 8.282 m rectangle (131.3 m2 true area). FID 110 'BLDG Building Equipment', not occupied: yard against the NE end, in line with the NW face, projecting 3.67 m.",
+      "viewpoint": "plan",
+      "local_path": "research/second_pass/shared/official_purdue_buildings_wgs84_snapshot.json"
+    },
+    {
+      "id": "S09",
+      "title": "Searches that returned nothing usable (recorded as gaps)",
+      "url": [
+        "https://collections.lib.purdue.edu/campus/buildings (Purdue Historic Campus Facilities DB; timed out 2026-12-07, first pass read it 2026-10-30)",
+        "https://earchives.lib.purdue.edu (CONTENTdm searches 'american railway', 'railway building', 'draft gear': no exterior photos of this building)",
+        "https://commons.wikimedia.org/w/api.php (rate-limited 429, then 'Purdue railway' search: unrelated hits only)",
+        "https://overpass-api.de/api/interpreter (HTTP 502)"
+      ],
+      "provider": "various",
+      "retrieved": "2026-12-07",
+      "faces": [],
+      "features": "No NW-face or roof-level photo found. NW and NE elevations rely on the 2015 plans plus symmetry with the photographed faces.",
+      "local_path": "cache only (fetch_log.json)"
+    }
+  ]
+}

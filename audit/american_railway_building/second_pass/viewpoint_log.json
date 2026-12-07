@@ -1,0 +1,61 @@
+{
+  "building_id": "american_railway_building",
+  "frame": "local metres, +X east, +Y north, origin campus XY (83.03792572, 60.04324341); ground = z 0 (LiDAR ground median 189.668 m)",
+  "conventions": "math heading = direction of view measured counter-clockwise from +X; compass bearing = clockwise from north; Blender camera rotation_euler (deg) = (90 - pitch, 0, math_heading - 90).",
+  "viewpoints": [
+    {
+      "id": "V01",
+      "source": "S01 (1926 photo)",
+      "faces": ["SW", "SE"],
+      "status": "approximate (not fitted)",
+      "camera": {"location_local_m": "about 15-20 m south of the south corner C, eye height about 1.5 m", "view": "toward the corner C, SW face on the left, SE face on the right"},
+      "use": "historic pattern only (centre door on SE has since become a storefront double door)"
+    },
+    {
+      "id": "V02",
+      "source": "S02 p.104 photo (pre-2015, SW entrance face)",
+      "faces": ["SW"],
+      "status": "fitted in an earlier context (vanishing lines + plan widths); heights from this fit are older and may carry a systematic offset (see discrepancy_checklist.md D07)",
+      "camera": {
+        "location_local_m": [-21.09, -9.25, 1.48],
+        "compass_bearing_deg": 69.8,
+        "math_heading_deg": 20.2,
+        "blender_rotation_deg": [90.0, 0.0, -69.8],
+        "focal_mm_36mm_sensor": 43.86,
+        "shift_y": 0.239,
+        "render_size": [744, 852]
+      }
+    },
+    {
+      "id": "V03",
+      "source": "S03 Emergency Preparedness photo (current)",
+      "faces": ["SW", "SE"],
+      "status": "approximate; refine by matching renders",
+      "camera": {"location_local_m": "about 9-12 m southwest of corner C (roughly local (-14, -14)), height about 1.6 m", "view": "toward corner C; SW face fills the left half, SE face recedes to the east corner on the right; 3:2 frame"}
+    },
+    {
+      "id": "V04",
+      "source": "S05 Structurepoint photo spoint_02 (2017-08-17)",
+      "faces": ["SE", "NE (foreshortened)", "yard fence"],
+      "status": "fitted (research_spoint02_fit.json): horizontal residuals <= 1.6 px at the window centres, vertical rms 1.09 px",
+      "camera": {
+        "location_local_m": [30.829, -5.503, 1.152],
+        "distance_to_SE_face_m": 19.46,
+        "math_heading_deg": 193.37,
+        "blender_rotation_deg": [90.0, 0.0, 103.37],
+        "focal_mm_36mm_sensor": 43.204,
+        "shift_x": 0.4825,
+        "shift_y": 0.1666,
+        "render_size": [1600, 789]
+      }
+    },
+    {
+      "id": "V05",
+      "source": "S06 Esri World Imagery z20 / S07 LiDAR DSM",
+      "faces": ["roof", "footprint", "yard"],
+      "status": "orthographic, georeferenced",
+      "camera": {"type": "orthographic top view"}
+    }
+  ],
+  "official_render_views": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west"
+}
