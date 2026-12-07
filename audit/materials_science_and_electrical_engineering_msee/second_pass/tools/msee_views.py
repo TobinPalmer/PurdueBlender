@@ -242,7 +242,11 @@ VIEWS = {
 
 
 def main():
-    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    env_args = os.environ.get('MSEE_VIEWS_ARGS')
+    if env_args:  # chained after sp_render.py in one job (see msee_ensure_build.py): own args, '|'-separated
+        argv = env_args.split('|')
+    else:
+        argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
     ap = argparse.ArgumentParser()
     ap.add_argument('blend'); ap.add_argument('out')
     ap.add_argument('--only', default='')
@@ -279,7 +283,14 @@ def main():
                 meta['views'] = old.get('views', {})
         except Exception:
             pass
+    skip_done = os.environ.get('MSEE_VIEWS_SKIP_DONE') == '1'
     for nm in sel:
+        if nm not in VIEWS:
+            print('unknown view, skipped:', nm, flush=True)
+            continue
+        if skip_done and nm in meta['views'] and os.path.exists(os.path.join(out, nm + '.jpg')):
+            print('already rendered for this SHA, skipped:', nm, flush=True)
+            continue
         v = VIEWS[nm]
         t0 = time.time()
         make_cam(sc, v)

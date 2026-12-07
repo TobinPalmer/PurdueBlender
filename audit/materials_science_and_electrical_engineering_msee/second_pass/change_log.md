@@ -56,3 +56,68 @@ M01, DD19, M04 (cache), M05 (cache), ECN_EXT, LIDAR2018, ESRI_Z18_Z20, GIS_FID64
 - Whether GIS entries MSEE5 / MSEE6 are bridge connections or 1F doors beneath the bridges.
 - Interior layout outside the atrium, café and Rice studio; basement and sub-basement depths.
 - NE grade possibly ~0.7 m lower than the SW terrace (single grade line kept).
+
+## r02 (2026-12-07)
+
+- **SHA-256 `TBD`**, TBD bytes. Exact copy: `cache/<id>/assets/r02_TBD.blend`.
+- Builder: same script (r02 content committed in 19478c68), revision copy `build_materials_science_and_electrical_engineering_msee_second_pass_r02.py`. Built headless from the r00 cache copy through `tools/msee_build_views.py`: it runs the builder, then renders the inspection views from the saved file, and stops before rendering if anything lies below z -0.021. Log: `r02/builder_log.json`. Fresh-open check: `r02/fresh_open_check.json` (TBD).
+- Counts (builder log): TBD.
+- World bounds: TBD. z-min should be -0.02, the 1F finish plate at grade (r01: -12.0, the sub-basement).
+- Official set: stock `scripts/second_pass/sp_render.py`. r01's `tools/sp_render_grade.py --ground-z 0` is no longer needed and is kept only as the r01 record.
+
+### Below grade (brief 1.5)
+
+- Removed the basement (-4.85) and sub-basement (-11.70): slabs, walls, ceilings, end-stair flights, the B012 lecture hall and the SB plant. Both levels are documented in `interior_layout.md`, section "Below grade (not modelled: sp_render ground constraint)".
+- The 1F floor is a 20 mm plate on grade out to the wall faces. The stair stringers and the elevator shaft start at 1F, and the plinth stops at GRADE - 0.02. The builder logs `z_min` and the lowest objects, and warns if anything lies lower.
+
+### 1st-floor plan (E1 BEP_MSEE_PLAN_1F, a photo of the posted 1F plan; positions scaled, dimensions are estimates)
+
+- NE portal front: a fixed, slightly convex glazed wall with 8 facets, bronze base/transom/head rails and mullions at the joints. It stands 0.80 m beyond the wall face at its ends and 1.05 m at the centre, with terrazzo inside. No centre doors; this supersedes the r01 reading of pb315.
+- Four glazed corner vestibules:
+  - NE 1H07/1H06, behind the portal wing doors: inner door line Y' 14.1, glazing head 4.10, cream closure up to the 5.30 lobby ceiling.
+  - SW 1H05/1H04, behind the arch side doors: inner door line Y' -13.6, head 3.79.
+  - All four have brushed-metal frames, inner door pairs, pull handles and entrance mats.
+- Stair 1S04 (marked DN only): well X'' -1.33..1.33, from Y' -4.11 to a semicircular NE end. Limestone guard 1.0 m high with a flat stainless rail; the finish follows ECE2019_BROWN. The stair runs below grade, so the well is closed at grade with a dark finish.
+- Four round spine columns, 0.9 m diameter, at X'' +-3.71, Y' +5.37 (lobby) and -5.92 (atrium).
+- Removed the atrium up-stair and its 2F landing (E1 shows no stair up). The 2F gallery has a limestone balustrade with a stainless rail along the whole corridor edge.
+
+### Interior zones and finishes
+
+- NE entrance lobby (X'' -7.42..7.42): terrazzo, 5.30 m ceiling with a bulkhead at the corridor, 1.0 m limestone wainscot, directory screen on the NW wall, lounge seating (estimate). On 2F above it: two windowless service rooms and an office, because pb315 shows no 2F windows in bays 8-11.
+- Cafe moved to the SW side (X'' 7.42..14.84): glass front facing the atrium alcove, wood floor and cladding, counter and back bar, pendants and tables. A conference room sits behind it on the window side. The layout is an estimate.
+- Max W. Brown atrium SE wall (ECE2019_BROWN): a one-storey light blue-grey feature wall to 3.30 m under a beige stone band (3.30-3.75 m). Larger, deeper brushed-metal lettering, centred at Y' -10.0. The cafe alcove opens at the wall's NE end.
+- Rice Design Studio (ECE2019_RICE):
+  - charcoal dado with a plum band from 2.65 m;
+  - title-case brushed-metal lettering centred at X'' 22.26, facing the table rows, with a wood double door to its left;
+  - 24 two-seat tables in rows, light-grey chairs and maroon tablet-arm chairs;
+  - 54 square downlights instead of troffers.
+- Corridors (ECN_HALL): glossy VCT and fixtures about every 1.86 m. White door frames with honey-wood leaves and narrow vision lites; about half the doors are closed. Framed posters. Troffer emission raised from 1.2 to 2.0; it is dimmed for rays that have crossed a glazing pane, so nothing blows out in exterior views.
+
+### Exterior
+
+- NE entrance portal (EARCHIVES_PB315 1987 design elevation, scaled; LiDAR): a projecting, raised centre bay between lower wings with door pairs. The NE 2F windows are omitted in bays 8-11, and the portal replaces the plinth across its width.
+- Materials:
+  - brick: a less saturated red-brown; roof tile: a muted terracotta (both sampled from M01/DD19);
+  - fanlight bars painted white (M01/M04);
+  - glazing: tinted transmission mixed with a near-mirror, reflection 0.16-0.85 depending on angle.
+- Roof equipment (LiDAR plus the Esri z20 orthophoto; heights are estimates), 23 units in total:
+  - PH3 as a domed round tank on a curb;
+  - a fan unit with an exhaust stack in place of the solid block;
+  - smaller units and exhaust stacks.
+- PH1 is left at its LiDAR extent. My reading, not checked by a reviewer: the shorter extent cited in the r01 review matches the penthouse's shadow in the orthophoto, not the LiDAR returns.
+
+### Evidence used (new or newly applied in r02)
+
+E1 BEP_MSEE_PLAN_1F (cache only; handed to the research lead for indexing), EARCHIVES_PB315, EARCHIVES_PB1137, LIDAR_NE_PORTAL, ESRI_Z18_Z20, M01/DD19/M04 colour samples, ECE2019_BROWN, ECE2019_RICE, ECN_HALL. REGISTRAR_B012 now supports documentation only, because that level is not modelled.
+
+### Before/after proof
+
+TBD (official r01 vs r02 pairs in `r02/comparisons/`, inspection views in `r02/views/`).
+
+### Remaining uncertainties
+
+- The NE face and both end walls still have no ground-level photos. The r01 review failed the reference_coverage gate on this; request RQ1 to the research lead is open.
+- Cafe and Brown wall position: E1 shows an egress stair (DN/UP) at X'' +7.4..+9, Y' -2.7..+1.3 and possible restrooms near the SW face. The model has neither; the cafe stays an estimate.
+- Not modelled: E1's NW lobby door pair (Y' 5.9-8.0), its column at X'' +7.7, Y' +5.4, and the thin outer arc (r about 2.04 m) around the stair end.
+- The SW centre door between the arch side doors is kept from M01.
+- Still unresolved: whether GIS entries MSEE5/MSEE6 are bridge connections or 1F doors, and whether the NE grade is about 0.7 m lower than the SW terrace.
