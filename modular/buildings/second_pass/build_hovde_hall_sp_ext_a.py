@@ -407,6 +407,9 @@ def central(c):
 def fillers(c):
     box(c.wall, -3.98, -3.38, 8.58, 9.18, 0.0, 14.67, "plaster", "UVzZ")
     box(c.wall, -3.98, -3.38, -10.03, -9.43, 0.0, 14.67, "plaster", "UvzZ")
+    # wing wall / central side wall corners (the central side wall is only built at the portico)
+    box(c.wall, 12.68, 13.28, 8.58, 9.18, 0.0, 13.75, "plaster", "uVzZ")
+    box(c.wall, 12.68, 13.28, -10.03, -9.43, 0.0, 13.75, "plaster", "uvUzZ")
 
 
 def antefixes(m, p0, p1, out, pitch=1.5):

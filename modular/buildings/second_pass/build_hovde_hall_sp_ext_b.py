@@ -182,7 +182,8 @@ def stair(s, r):
                 zt = interp(CHEEK, vv)
                 box(rm, 12.865, 12.895, vv - 0.015, vv + 0.015, zt, zt + 0.55, "rail_white", "z")
             vv += 0.15
-        for (a, za), (b, zb) in zip(CHEEK[1:-1], CHEEK[2:]):
+        rp = [(PEDS[0][1], CHEEK[1][1])] + CHEEK[1:-1]  # top rail from the first to the last pedestal
+        for (a, za), (b, zb) in zip(rp, rp[1:]):
             beam(rm, (12.88, a, za), (12.88, b, zb), 0.07, 0.05, "rail_white", lift=0.55)
     for u in (18.13, 20.83):
         for (a, za), (b, zb) in zip(HR, HR[1:]):
@@ -238,8 +239,8 @@ def build_exterior_b(M, coll, parent, build):
     stair(st, rl)
     for mirror in (False, True):
         wing_roof(Mirror(roof) if mirror else roof, Mirror(deck) if mirror else deck, Mirror(rid) if mirror else rid)
-        for (cu, cv) in ((-5.0, -2.5), (9.0, -2.5)):
-            rooftop_unit(Mirror(un) if mirror else un, cu, cv)
+    for cu in (-5.0, 10.0, 40.0, 45.0):  # not mirrored: the deck units are not symmetric
+        rooftop_unit(un, cu, -2.5)
     gable(roof, rid)
     out = []
     for mb, mg in ((ent, True), (col, False), (st, True), (rl, True), (roof, True), (deck, False), (rid, True),
