@@ -99,9 +99,13 @@ def build_south(A, L, K):
     # ---- S_body: three-storey brick range, east (courtyard) and west faces -------------------
     W = K.Wing(A, 'SBody', S_BODY, 0, EAVE)
     trim3(L, W, edges=live_edges(W))
-    pairs(L, W, [(21.35, y) for y in (14.0, 17.2, 20.4, 23.6)], floors=(F2, F3))   # above E_part
-    pairs(L, W, [(21.35, 28.8), (21.35, 32.4)])
-    pairs(L, W, [(5.23, y) for y in (11.5, 16.7, 21.9, 27.1, 32.3, 37.5)])        # west (est.)
+    # r02 rhythm (MARR-EXT-02 / SHIEL through the fitted reviewer cameras, LiDAR window-head ticks):
+    # pairs at 15.6 / 21.6 (above E_part, upper floors only), 27.6 and 33.7 on all floors
+    pairs(L, W, [(21.35, y) for y in (15.6, 21.6)], floors=(F2, F3))   # above E_part
+    pairs(L, W, [(21.35, 27.6), (21.35, 33.7)])
+    # west (unphotographed; BOT 2019 plan reading shifted -1 m to the LiDAR frame, est.)
+    singles(L, W, [(5.23, 10.0)])
+    pairs(L, W, [(5.23, y) for y in (15.6, 21.6, 27.6, 33.7)])
     pairs(L, W, [(7.05, 41.56), (11.5, 44.16)])
     W.build()
 
@@ -126,7 +130,7 @@ def build_south(A, L, K):
     L.string_course(W, EAVE - 0.35, 0.35, proj=0.10, edges=ed)
     for zb, h, trn in ((0.5, 1.8, None), (3.4, 2.5, 1.7), (7.4, 2.2, None)):
         L.pair(W, 25.105, 1.68, zb, h, lw=0.62, gap=0.18, sw=0.12, mull=(2, 3), transom=trn)
-    quoins(W, 25.24, 3.78, 0.45, 9.75)
+    # (r01 quoins removed: MARR-EXT-01/02 show plain brick corners on block A)
     W.build()
     L.gable_roof(A, 'BlockA', (19.85, 0.43), (19.85, 4.70), 5.6, EAVE, 14.0, ov_side=0.12)
     L.gable_wall(A, 'BlockAN', (25.24, 4.70), (14.5, 4.70), 9.9, EAVE, 14.35, thick=0.45)
@@ -161,12 +165,21 @@ def build_south(A, L, K):
     K.box(A, 'DBaySpringBand', rectp(21.70 - 0.42, 8.56, 21.70 + 0.07, 12.62), 10.68, 10.92, 'stone')
 
     # ---- F bay (shallow gabled projection at the north end of the courtyard face) -------------
-    W = K.Wing(A, 'FBay', rectp(21.33, 34.1, 21.65, 37.9), 0, EAVE)
+    # r02: centred at y 38.0 (MARR-EXT-02 fitted camera less the ~1 m plan-frame bias; r01 36.0)
+    W = K.Wing(A, 'FBay', rectp(21.33, 35.9, 21.65, 40.1), 0, EAVE)
     trim3(L, W, edges=live_edges(W))
-    pairs(L, W, [(21.65, 36.0)], lw=0.66, gap=0.18)
+    pairs(L, W, [(21.65, 38.0)], lw=0.66, gap=0.18)
     W.build()
-    L.gable_roof(A, 'FBay', (21.5, 36.0), (18.6, 36.0), 1.9, EAVE, 12.35, ov_side=0.1)
-    L.gable_wall(A, 'FBayE', (21.65, 34.1), (21.65, 37.9), 9.9, EAVE, 12.65, thick=0.35)
+    L.gable_roof(A, 'FBay', (21.5, 38.0), (18.6, 38.0), 2.1, EAVE, 12.35, ov_side=0.1)
+    L.gable_wall(A, 'FBayE', (21.65, 35.9), (21.65, 40.1), 9.9, EAVE, 12.65, thick=0.35)
+    # ---- W bay: matching gabled step-out on the west face (BOT 2019 plan step + LiDAR west-slope
+    # ridge bump at y ~38; the west face is unphotographed, so its detail mirrors the F bay - est.)
+    W = K.Wing(A, 'WBay', rectp(4.89, 35.9, 5.26, 40.1), 0, EAVE)
+    trim3(L, W, edges=live_edges(W))
+    pairs(L, W, [(4.89, 38.0)], lw=0.66, gap=0.18)
+    W.build()
+    L.gable_roof(A, 'WBay', (5.06, 38.0), (7.95, 38.0), 2.1, EAVE, 12.35, ov_side=0.1)
+    L.gable_wall(A, 'WBayW', (4.89, 40.1), (4.89, 35.9), 9.9, EAVE, 12.65, thick=0.35)
 
 
 def build_east(A, L, K):
@@ -188,22 +201,29 @@ def build_east(A, L, K):
     L.gable_wall(A, 'EPartS', (23.45, 8.85), (30.25, 8.85), 3.6, 3.8, 7.45, thick=0.4,
                  bands=((4.4, 0.15), (5.3, 0.15)))
     L.gable_wall(A, 'EPartN', (30.25, 26.2), (23.45, 26.2), 3.6, 3.8, 7.45, thick=0.4)
-    # skylight on the east slope
+    # skylight on the east slope near the ridge (r02: r01's 1.8 x 5.5 m slab was oversized and
+    # flat; MARR-EXT-02 reads a ~2 m (on slope) x 4 m panel with five glazing bars - est.)
     k = (7.2 - 3.8) / 3.45
 
     def zr(x):
         return 7.2 - k * (x - 26.85)
+
+    def slab(bm, xa, xb, za, zb, ya, yb):
+        K.bm_profile_extrude(bm, (0, 0), (1, 0), (0, 1), [(xa, zr(xa) + za), (xb, zr(xb) + za),
+                                                          (xb, zr(xb) + zb), (xa, zr(xa) + zb)], ya, yb, 0)
     cb = bmesh.new()
     gl = bmesh.new()
-    x0, x1 = 27.5, 29.3
-    K.bm_profile_extrude(cb, (0, 0), (1, 0), (0, 1), [(x0, zr(x0)), (x1, zr(x1)), (x1, zr(x1) + 0.14),
-                                                      (x0, zr(x0) + 0.14)], 18.5, 24.0, 0)
-    K.bm_profile_extrude(gl, (0, 0), (1, 0), (0, 1), [(x0 + 0.06, zr(x0 + 0.06) + 0.14),
-                                                      (x1 - 0.06, zr(x1 - 0.06) + 0.14),
-                                                      (x1 - 0.06, zr(x1 - 0.06) + 0.16),
-                                                      (x0 + 0.06, zr(x0 + 0.06) + 0.16)], 18.56, 23.94, 0)
+    x0, x1, y0, y1 = 26.98, 28.4, 19.0, 23.0
+    slab(cb, x0, x0 + 0.07, -0.03, 0.16, y0, y1)
+    slab(cb, x1 - 0.07, x1, -0.03, 0.16, y0, y1)
+    slab(cb, x0, x1, -0.03, 0.165, y0, y0 + 0.07)
+    slab(cb, x0, x1, -0.03, 0.165, y1 - 0.07, y1)
+    for j in range(1, 6):
+        yc = y0 + j * (y1 - y0) / 6
+        slab(cb, x0 + 0.05, x1 - 0.05, -0.03, 0.155, yc - 0.03, yc + 0.03)
+    slab(gl, x0 + 0.05, x1 - 0.05, 0.10, 0.12, y0 + 0.05, y1 - 0.05)
     L.add(A, 'EPartSkylightCurb', cb, 'metal')
-    L.add(A, 'EPartSkylightGlass', gl, 'glass')
+    L.add(A, 'EPartSkylightGlass', gl, 'skyglass')
 
     # ---- Entrance vestibule under the porte-cochere ------------------------------------------
     vp = rectp(30.0, 11.05, 33.0, 17.71)
