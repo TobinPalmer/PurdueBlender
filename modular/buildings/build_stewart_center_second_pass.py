@@ -879,7 +879,7 @@ box('Roof', 'Membrane', -71.65, -70.15, -11.97, 6.79, 8.8, 9.1)   # foyer projec
 box('Roof', 'Membrane', -72.65, -71.65, -11.97, -7.74, 8.8, 9.1)
 box('Roof', 'Membrane', -72.65, -71.65, 2.7, 6.79, 8.8, 9.1)
 box('Roof', 'Membrane', -57.5, -43.4, -47.91, -28.0, 8.8, 9.1)    # Fowler
-box('Roof', 'Membrane', -24.01, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop
+box('Roof', 'Membrane', -24.46, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop (from the fly-tower wall)
 box('Roof', 'Membrane', -13.65, 12.3, 15.3, 20.05, 4.4, 4.6)      # north strip
 box('Roof', 'Membrane', 26.9, 36.8, 9.5, 29.8, 11.1, 11.3)        # stacks
 box('Roof', 'Membrane', -38.37, -24.91, 7.95, 41.61, 22.8, 23.1)  # stage house
@@ -1193,3 +1193,380 @@ for xc in (29.65, 32.15, 34.65):                                              # 
     for zl in (1.1, 3.6, 6.4, 9.0):
         for y0, y1 in ((10.6, 19.0), (20.4, 29.2)):
             box('Stacks', 'Shelf', xc - 0.3, xc + 0.3, y0, y1, zl, zl + (1.7 if zl == 9.0 else 2.3))
+
+
+# ----------------------------------------------------------------------------
+# 15. First-pass interior objects: move / refit helpers (objects are kept, never deleted)
+# ----------------------------------------------------------------------------
+def fam(prefix):
+    return sorted((o for o in COL.all_objects if o.name.startswith(prefix)), key=lambda o: o.name)
+
+
+def wbb(ob):
+    vs = [ob.matrix_world @ v.co for v in ob.data.vertices]
+    return [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]
+
+
+def note_move(ob):
+    k = '_'.join(ob.name.split('_')[:2])
+    REP['moved'][k] = REP['moved'].get(k, 0) + 1
+
+
+def fit(name_or_ob, x0, x1, y0, y1, z0, z1):
+    """Scale + translate an axis-aligned first-pass box so that its world bounds become the target box."""
+    ob = bpy.data.objects.get(name_or_ob) if isinstance(name_or_ob, str) else name_or_ob
+    if ob is None:
+        REP['notes'].append('fit: missing ' + str(name_or_ob))
+        return
+    lo, hi = wbb(ob)
+    s = [(b - a) / max(h - l, 1e-6) for a, b, l, h in ((x0, x1, lo[0], hi[0]), (y0, y1, lo[1], hi[1]),
+                                                       (z0, z1, lo[2], hi[2]))]
+    t = [a - si * l for a, si, l in zip((x0, y0, z0), s, lo)]
+    M = Matrix(((s[0], 0, 0, t[0]), (0, s[1], 0, t[1]), (0, 0, s[2], t[2]), (0, 0, 0, 1)))
+    ob.matrix_world = M @ ob.matrix_world
+    note_move(ob)
+
+
+def rigid(ob, M):
+    ob.matrix_world = M @ ob.matrix_world
+    note_move(ob)
+
+
+def place_light(name, x, y, z, energy=None):
+    ob = bpy.data.objects.get(name)
+    if ob is None:
+        REP['notes'].append('light missing ' + name)
+        return
+    ob.matrix_world = Matrix.Translation((x, y, z)) @ ob.matrix_world.to_3x3().to_4x4()
+    if energy is not None and ob.type == 'LIGHT':
+        ob.data.energy = energy
+    note_move(ob)
+
+
+SEAT_PITCH = 0.58
+
+
+def seat_row(cx, cy, r, z, ylim, xmax, aisles, aisle_half=0.75):
+    """Seat positions on the arc of radius r about (cx, cy) on its west side, facing the centre."""
+    out = []
+    n = int(math.pi * r / SEAT_PITCH)
+    for i in range(-n, n + 1):
+        phi = (i + 0.5 * (r % 2 > 1)) * SEAT_PITCH / r       # stagger alternate rows
+        if abs(phi) > math.pi / 2:
+            continue
+        x, y = cx - r * math.cos(phi), cy + r * math.sin(phi)
+        if not (ylim[0] <= y <= ylim[1]) or x > xmax or any(abs(y - a) < aisle_half for a in aisles):
+            continue
+        out.append((x, y, z, math.atan2(cy - y, cx - x)))
+    return out
+
+
+def seat_geo(x, y, z, ang, group):
+    c, s = math.cos(ang), math.sin(ang)
+    obox(group, 'SteelBlack', x, y, z, z + 0.40, 0.20, 0.22, ang)
+    obox(group, 'SeatBurgundy', x, y, z + 0.40, z + 0.48, 0.24, 0.25, ang)
+    obox(group, 'SeatBurgundy', x - 0.24 * c, y - 0.24 * s, z + 0.40, z + 0.98, 0.05, 0.25, ang)
+
+
+# ----------------------------------------------------------------------------
+# 16. Loeb Playhouse (house X -66.0..-40.1, Y 7.24..36.79; stage house X -38.37..-24.91)
+#     PLAN pmu_plan_first/second, MAP conv_loeb_seating_map, PHOTO ea_1355..ea_1359, pced_loeb_IMG_9719
+# ----------------------------------------------------------------------------
+LC = (-36.0, 22.0)                       # centre of the row arcs (stage centre line)
+HOUSE = (-66.0, -40.1, 7.24, 36.79)
+ROWS = [(7.0 + 0.92 * k, 0.15 + 0.95 * k / 24) for k in range(25)]          # 25 rows A-Z (no I)
+BAL = [(20.0 + 0.73 * k, 5.8 + 0.30 * k) for k in range(13)]                # 13 rows AA-NN (no II)
+PI = math.pi
+for r, z in ROWS:                                                           # raked orchestra treads
+    band_slices('LoebHouse', 'CarpetRed', LC[0], LC[1], r - 0.46, r + 0.46, PI, PI / 2, 0.0, z, [HOUSE], nseg=40)
+band_slices('LoebHouse', 'CarpetRed', LC[0], LC[1], ROWS[-1][0] + 0.46, 40.0, PI, PI / 2, 0.0, Z1, [HOUSE], nseg=40)
+fit('Loeb_Interior_Floor_Base', -44.0, -40.1, 7.44, 36.59, 0.0, 0.10)      # front cross-aisle
+fit('Loeb_Aisle_Carpet', -66.0, -63.5, 9.0, 35.0, Z1, Z1 + 0.02)            # rear cross-aisle runner
+for r, z in BAL:                                                            # balcony treads (stepped soffit)
+    band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, z - 0.45, z - 0.03,
+                [HOUSE], nseg=40)
+    band_slices('LoebBalcony', 'CarpetRed', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, z - 0.03, z, [HOUSE],
+                nseg=40)
+RB = BAL[-1][0] + 0.365
+band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], RB, 40.0, PI, PI / 2, 9.15, 9.57, [HOUSE], nseg=40)
+band_slices('LoebBalcony', 'CarpetRed', LC[0], LC[1], RB, 40.0, PI, PI / 2, 9.57, 9.6, [HOUSE], nseg=40)
+band_slices('LoebBalcony', 'WoodPanel', LC[0], LC[1], 19.45, 19.635, PI, PI / 2, 5.0, 6.75, [HOUSE], nseg=64)
+band_slices('LoebBalcony', 'CoveGlow', LC[0], LC[1], 19.40, 19.45, PI, PI / 2, 5.05, 5.12, [HOUSE], nseg=64)
+fit('Loeb_Balcony_Floor', -66.0, -65.3, 9.0, 35.0, 9.2, 9.62)
+fit('Loeb_Balcony_Rail', -65.35, -65.3, 9.0, 35.0, 9.62, 10.45)
+
+# seats: the 168 first-pass seats (Base/Cushion/Back objects) take the first positions, the rest are generated
+ORCH = []
+for r, z in ROWS:
+    ORCH += seat_row(LC[0], LC[1], r, z, (8.4, 35.6), -42.3, (15.5, 28.5))
+BALS = []
+for r, z in BAL:
+    BALS += seat_row(LC[0], LC[1], r, z, (12.4, 31.6), -40.0, (18.0, 26.0))
+old = {}
+for ob in fam('Loeb_Seat_'):
+    tok = ob.name.split('_')
+    old.setdefault('_'.join(tok[3:]), {})[tok[2]] = ob
+for (x, y, z, ang), key in zip(ORCH, sorted(old)):
+    parts = old[key]
+    lo, hi = wbb(parts['Base'])
+    M = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(ang - PI / 2, 4, 'Z') @
+         Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])))
+    for ob in parts.values():
+        rigid(ob, M)
+for x, y, z, ang in ORCH[len(old):]:
+    seat_geo(x, y, z, ang, 'LoebSeats')
+for x, y, z, ang in BALS:
+    seat_geo(x, y, z, ang, 'LoebSeats')
+REP['loeb_seats'] = {'orchestra': len(ORCH), 'balcony': len(BALS), 'total': len(ORCH) + len(BALS),
+                     'first_pass_seats_reused': min(len(old), len(ORCH))}
+for k in range(1, 13):                                                      # balcony aisle runners (terraces)
+    r, z = BAL[k]
+    for side, ya in (('L', 18.0), ('R', 26.0)):
+        dy = abs(ya - LC[1])
+        xa = LC[0] - math.sqrt((r + 0.365) ** 2 - dy ** 2)
+        xb = LC[0] - math.sqrt((r - 0.365) ** 2 - dy ** 2)
+        fit('Loeb_Terrace_%s_%d' % (side, k), xa, xb, ya - 0.55, ya + 0.55, z - 0.01, z + 0.02)
+
+# rear wall (house | lobby) with house doors; linings (first-pass Loeb_Interior walls), coves, ceiling
+wall('W', -66.45, 7.24, 36.79, 0.0, 12.4, [(14.0, 16.4, 1.1, 3.4), (27.6, 30.0, 1.1, 3.4)],
+     group='IntWalls', mat='PlasterCream')
+fit('Loeb_Interior_Wall_North', -66.0, -40.1, 36.59, 36.79, 0.1, 12.3)
+fit('Loeb_Interior_Wall_South', -66.0, -40.1, 7.24, 7.44, 0.1, 12.3)
+fit('Loeb_Interior_Wall_West', -66.0, -65.8, 7.44, 36.59, 3.6, 12.3)
+fit('Loeb_Interior_Wall_East', -40.3, -40.1, 7.44, 36.59, 11.4, 12.3)
+fit('Loeb_Interior_Ceiling', -66.0, -40.1, 7.24, 36.79, 12.3, 12.4)
+for i, xc in enumerate((-47.5, -55.0, -62.5)):
+    box('LoebHouse', 'PlasterCream', xc - 0.12, xc + 0.12, 7.44, 36.59, 11.55, 12.3)
+    box('LoebHouse', 'CoveGlow', xc + 0.12, xc + 0.20, 7.44, 36.59, 12.2, 12.28)
+    fit('Loeb_Ceiling_Cloud_%d' % (i + 1), xc + 0.6, xc + 6.9, 9.0, 35.0, 11.2, 11.42)
+    for j, yc in enumerate((12.0, 17.0, 22.0, 27.0, 32.0)):
+        fit('Loeb_Spot_%d_%s' % (i + 1, ('42.0', '48.0', '52.0', '56.0', '62.0')[j]),
+            xc + 0.12, xc + 0.42, yc - 0.25, yc + 0.25, 11.5, 11.6)
+box('LoebHouse', 'SteelBlack', -64.2, -62.7, 9.0, 35.0, 11.85, 12.0)          # cove / lighting bridge
+box('LoebHouse', 'Rail', -62.75, -62.7, 9.0, 35.0, 12.0, 12.25)
+for y0, y1 in ((7.44, 7.58), (36.45, 36.59)):                                  # side grilles at the stage end
+    box('LoebHouse', 'Grille', -45.0, -40.6, y0, y1, 2.4, 9.2)
+box('LoebHouse', 'Grille', -40.3, -40.1, 15.1, 30.1, 9.7, 11.35)               # grille over the proscenium
+for y0, y1 in ((7.24, 13.6), (31.6, 36.79)):                                   # house face of the proscenium wall
+    box('LoebHouse', 'PlasterCream', -39.02, -38.82, y0, y1, 0.1, 12.3)
+box('LoebHouse', 'PlasterCream', -39.02, -38.82, 13.6, 31.6, 9.7, 12.3)
+# proscenium, curtain, footlights, stage and apron (first-pass objects refitted)
+fit('Loeb_Proscenium_Jamb_L', -40.1, -38.82, 13.6, 15.1, 1.1, 8.6)
+fit('Loeb_Proscenium_Jamb_R', -40.1, -38.82, 30.1, 31.6, 1.1, 8.6)
+fit('Loeb_Proscenium_Header', -40.1, -38.82, 13.6, 31.6, 8.6, 9.7)
+fit('Loeb_Proscenium_Gold_Trim', -40.16, -40.1, 13.5, 31.7, 9.52, 9.7)
+fit('Loeb_Proscenium_Seal', -40.19, -40.16, 21.4, 22.6, 8.7, 9.48)
+fit('Loeb_Curtain_Main', -38.62, -38.5, 16.9, 28.3, 1.1, 8.5)
+fit('Loeb_Curtain_Valance', -38.76, -38.62, 15.1, 30.1, 7.7, 8.6)
+fit('Loeb_Curtain_Swag_L', -38.8, -38.62, 15.1, 16.9, 1.1, 8.5)
+fit('Loeb_Curtain_Swag_R', -38.8, -38.62, 28.3, 30.1, 1.1, 8.5)
+fit('Loeb_Curtain_Tassel_L', -38.86, -38.8, 16.8, 17.0, 3.6, 4.4)
+fit('Loeb_Curtain_Tassel_R', -38.86, -38.8, 28.2, 28.4, 3.6, 4.4)
+fit('Loeb_Stage_Deck', -38.37, -24.91, 7.95, 41.61, 0.0, Z1)
+fit('Loeb_Stage_Apron_Edge', -41.6, -38.82, 14.6, 30.6, 0.0, Z1)
+for i, ob in enumerate(fam('Loeb_Footlight_')):
+    yc = 16.0 + i * 1.3
+    fit(ob, -41.58, -41.5, yc - 0.2, yc + 0.2, Z1, Z1 + 0.05)
+place_light('Loeb_House_Wash', -53.0, 22.0, 11.0)
+place_light('Loeb_Stage_Key', -32.0, 22.0, 12.0)
+# stage house: fly galleries, grid, borders, legs, cyclorama (E; PHOTO ea_1356 shows brick walls and a gallery)
+for y0, y1 in ((7.95, 9.3), (40.26, 41.61)):
+    box('StageHouse', 'SteelBlack', -38.37, -24.91, y0, y1, 9.5, 9.7)
+    yr = y1 if y0 < 10 else y0
+    box('StageHouse', 'Rail', -38.37, -24.91, yr - 0.03, yr + 0.03, 9.7, 10.75)
+for i in range(22):
+    xg = -38.0 + i * 0.6
+    box('StageHouse', 'SteelBlack', xg, xg + 0.12, 7.95, 41.61, 20.8, 21.1)
+for xb in (-36.8, -34.0, -31.2, -28.4):
+    box('StageHouse', 'BlackMatte', xb, xb + 0.06, 12.0, 32.0, 8.0, 10.2)       # borders
+    for y0, y1 in ((12.0, 14.6), (29.4, 32.0)):
+        box('StageHouse', 'BlackMatte', xb + 0.2, xb + 0.26, y0, y1, Z1, 8.2)  # legs
+box('StageHouse', 'PlasterWhite', -26.2, -26.1, 11.0, 33.0, 1.6, 13.0)          # cyclorama
+box('StageHouse', 'SteelBlack', -26.3, -26.0, 11.0, 33.0, 13.0, 13.2)
+box('StageHouse', 'Lamp', -37.6, -37.4, 15.5, 28.5, 8.3, 8.45)                  # first electric
+# lobby: wood-panelled house wall, clock, "LOEB PLAYHOUSE" canopy, benches, corner stairs (PHOTO ea_1355; PLAN)
+for y0, y1 in ((7.24, 14.0), (16.4, 27.6), (30.0, 36.79)):
+    lining('Y', -66.45, -1, y0, y1, Z1, 7.0, 'WoodPanel')
+for y0, y1 in ((14.0, 16.4), (27.6, 30.0)):
+    lining('Y', -66.45, -1, y0, y1, 3.4, 7.0, 'WoodPanel')
+box('LoebLobby', 'Bronze', -67.7, -66.47, 13.4, 31.0, 3.7, 3.85)
+box('LoebLobby', 'GoldWall', -67.73, -67.7, 18.0, 26.0, 3.71, 3.84)
+box('LoebLobby', 'Bronze', -66.56, -66.47, 21.5, 22.5, 5.6, 6.6)
+box('LoebLobby', 'PlasterWhite', -66.58, -66.56, 21.6, 22.4, 5.7, 6.5)
+fit('Loeb_Balcony_Seats_1', -67.25, -66.6, 8.6, 12.6, Z1, Z1 + 0.45)
+fit('Loeb_Balcony_Seats_2', -67.25, -66.6, 18.0, 26.0, Z1, Z1 + 0.45)
+fit('Loeb_Balcony_Seats_3', -67.25, -66.6, 31.4, 35.4, Z1, Z1 + 0.45)
+box('LoebLobby', 'PlasterWhite', -73.7, -66.45, 7.24, 36.79, 12.3, 12.4)
+troffers(-73.2, -67.0, 8.0, 36.0, 12.3, sx=2.4, sy=3.4)
+for ya, yb, sgn in ((7.3, 10.45, 1), (33.58, 36.73, -1)):                      # NW / SW stairs to the gallery
+    w1 = (ya, ya + 1.5) if sgn > 0 else (yb - 1.5, yb)
+    w2 = (ya + 1.65, yb) if sgn > 0 else (ya, yb - 1.65)
+    stair('LoebLobby', 'Terrazzo', -72.4, -69.0, w1[0], w1[1], Z1, 3.25, '-x', 12)
+    box('LoebLobby', 'Terrazzo', -73.7, -72.4, ya, yb, 0.0, 3.25)
+    stair('LoebLobby', 'Terrazzo', -72.4, -69.0, w2[0], w2[1], 3.25, 5.35, '+x', 12, solid=False)
+    box('LoebLobby', 'Rail', -72.4, -69.0, (w1[1] if sgn > 0 else w1[0]) - 0.04, (w1[1] if sgn > 0 else w1[0]) + 0.04,
+        3.3, 4.3)
+slab([(-69.0, -66.45, 7.24, 36.79)], 5.35, fmat='CarpetRed', cmat='PlasterWhite')  # lobby gallery to the balcony
+box('LoebLobby', 'Rail', -69.05, -69.0, 10.5, 33.5, 5.35, 6.4)
+box('LoebLobby', 'WoodPanel', -69.07, -69.0, 10.5, 33.5, 5.05, 5.35)
+
+
+# ----------------------------------------------------------------------------
+# 17. Fowler Hall (stage X -70.15..-64.5, house X -64.2..-43.4, Y -47.91..-33.15; 388 seats, 20 rows, centre aisle)
+#     MAP conv_fowler_seating_map; PHOTO pced_fowler_IMG_0953 (black proscenium, pink walls, maroon ceiling)
+# ----------------------------------------------------------------------------
+FY0, FY1 = -47.91, -33.15
+box('Fowler', 'StageWood', -70.15, -64.5, FY0, FY1, 0.0, Z1)
+box('Fowler', 'BlackMatte', -69.95, -69.85, -46.0, -35.1, Z1, 7.2)                 # rear stage drape
+for y0, y1, z0, z1 in ((FY0, -45.5, 0.0, 8.77), (-35.5, FY1, 0.0, 8.77), (-45.5, -35.5, 6.5, 8.77)):
+    box('Fowler', 'BlackMatte', -64.5, -64.2, y0, y1, z0, z1)                     # black proscenium wall
+box('Fowler', 'BlackMatte', -70.15, -64.5, FY0, FY1, 8.6, 8.77)
+box('Fowler', 'Concrete', -64.2, -63.06, FY0, FY1, 0.0, 0.07)
+box('Fowler', 'CarpetRed', -64.2, -63.06, FY0, FY1, 0.07, 0.10)
+FROWS = [(-62.6 + 0.92 * k, 0.15 + 0.95 * k / 19) for k in range(20)]              # 20 rows A-U (no I)
+for xr, z in FROWS:
+    box('Fowler', 'CarpetRed', xr - 0.46, xr + 0.46, FY0, FY1, 0.0, z)
+box('Fowler', 'CarpetRed', FROWS[-1][0] + 0.46, -43.4, FY0, FY1, 0.0, Z1)
+nf = 0
+for k, (xr, z) in enumerate(FROWS):
+    per = 9 if k < 6 else 10
+    for j in range(per):
+        for yy in (-41.41 - j * 0.56, -39.65 + j * 0.56):
+            seat_geo(xr + 0.1, yy, z, PI, 'FowlerSeats')
+            nf += 1
+REP['fowler_seats'] = nf
+HOLES_W8 = [(-68.5, -67.0, 1.1, 3.4), (-47.4, -44.4, 1.1, 3.4), (-53.0, -51.8, 6.2, 7.0), (-49.6, -48.4, 6.2, 7.0)]
+wall('S', -33.17, -64.2, -43.4, 0.1, 8.6, HOLES_W8, t=0.02, group='Linings', mat='PlasterPink')
+wall('S', -33.20, -64.2, -43.4, 0.1, 2.3, HOLES_W8, t=0.03, group='Linings', mat='WoodSlat')
+wall('S', FY0, -64.2, -43.4, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink')
+wall('S', FY0 + 0.02, -64.2, -43.4, 0.1, 2.3, t=0.03, group='Linings', mat='WoodSlat')
+wall('W', -43.42, FY0, FY1, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink')
+box('Fowler', 'CeilingMaroon', -64.2, -43.42, FY0, FY1, 8.6, 8.77)
+for i in range(5):
+    for j in range(3):
+        cyl('Fowler', 'LightPanel', -60.5 + i * 4.0, -45.0 + j * 4.9, 0.32, 0.32, 8.58, 8.6, seg=16)
+box('Fowler', 'Lamp', -64.15, -64.05, -45.3, -35.7, 6.2, 6.35)                    # proscenium light bar
+
+# ----------------------------------------------------------------------------
+# 18. West Foyer (X -72.65..-57.5, Y -32.7..6.79): ticket booths, Savage mural over a marble lower wall,
+#     stepped ceiling with square downlights (PLAN; PHOTO ea_1350, ea_1352)
+# ----------------------------------------------------------------------------
+for ya, yb, yh in ((-11.97, -8.3, -8.3), (3.0, 6.79, 3.0)):                         # booths behind the pier windows
+    ptn('X', yh, -72.65, -70.2, Z1, 3.6, mat='WoodPanel', group='Foyer')
+    ptn('Y', -70.2, ya, yb, Z1, 3.6, [(ya + 0.4, yb - 0.4, 2.1, 3.0)], mat='WoodPanel', group='Foyer')
+    box('Foyer', 'Glass', -70.24, -70.16, ya + 0.4, yb - 0.4, 2.1, 3.0)
+    box('Foyer', 'Marble', -70.6, -70.1, ya + 0.3, yb - 0.3, 2.05, 2.1)
+    box('Foyer', 'PlasterWhite', -72.65, -70.13, ya, yb, 3.6, 3.7)
+    box('Foyer', 'LightPanel', -71.8, -71.0, ya + 1.0, yb - 1.0, 3.58, 3.6)
+wall('W', -57.53, -27.55, 6.79, Z1, 4.1, [(2.0, 4.0, 1.1, 3.4)], t=0.03, group='Linings', mat='Marble')
+box('Foyer', 'Mural', -57.54, -57.5, -26.0, -8.3, 4.2, 8.3)                         # Land Grant mural (17.7 m)
+box('Foyer', 'Bronze', -57.56, -57.5, -26.1, -8.2, 4.1, 4.2)
+box('Foyer', 'Bronze', -57.56, -57.5, -26.1, -8.2, 8.3, 8.4)
+box('Foyer', 'PlasterWhite', -70.15, -57.5, -32.7, 6.79, 8.45, 8.55)               # upper ceiling field
+for x0, x1, y0, y1 in ((-70.15, -57.5, -32.7, -31.5), (-70.15, -57.5, 5.6, 6.79), (-70.15, -68.9, -32.7, 6.79),
+                       (-58.7, -57.5, -32.7, 6.79)):
+    box('Foyer', 'PlasterWhite', x0, x1, y0, y1, 7.9, 8.45)                          # lower border step
+for i in range(4):
+    for j in range(12):
+        xc, yc = -66.6 + i * 2.4, -29.6 + j * 3.0
+        box('Foyer', 'LightPanel', xc - 0.25, xc + 0.25, yc - 0.25, yc + 0.25, 8.43, 8.45)
+box('Foyer', 'Partition', -71.65, -71.6, -7.74, 2.7, 7.3, 8.45)                    # head above the west bays
+box('Foyer', 'Partition', -72.65, -72.6, -11.97, -7.74, 3.1, 7.9)
+box('Foyer', 'Partition', -72.65, -72.6, 2.7, 6.79, 3.1, 7.9)
+
+# ----------------------------------------------------------------------------
+# 19. Main E-W corridor (X -57.05..59.95, Y -32.7..-28.0): terrazzo, marble wainscot, acoustic ceiling, troffers
+# ----------------------------------------------------------------------------
+fit('STEW_Concourse_Floor', -57.05, 59.95, -32.7, -28.0, Z1 - 0.03, Z1)
+fit('STEW_Concourse_Ceiling', -57.05, 59.95, -32.7, -28.0, 3.80, 3.85)
+wall('S', -28.03, -57.05, -42.95, Z1, 2.3, [(-52.0, -50.4, 1.1, 3.4)], t=0.03, group='Linings', mat='Marble')
+wall('S', -28.03, -42.95, 59.95, Z1, 2.3, OPS_W6, t=0.03, group='Linings', mat='Marble')
+wall('S', -32.70, -57.05, -43.4, Z1, 2.3, [(-47.4, -44.4, 1.1, 3.4)], t=0.03, group='Linings', mat='Marble')
+wall('S', -32.70, -42.95, 59.95, Z1, 2.3, OPS_S, t=0.03, group='Linings', mat='Marble')
+troffers(-57.0, 59.9, -31.6, -29.1, 3.80, sx=3.0, sy=2.5)
+for i, ob in enumerate(fam('STEW_Lantern_')):
+    place_light(ob.name, (-20.0, 10.0, 45.0)[i % 3], -30.35, 3.6)
+fit('STEW_Directional_Sign_Bar', -50.0, -44.0, -28.21, -28.03, 2.85, 3.45)
+fit('STEW_Directional_Sign_Face', -49.9, -44.1, -28.24, -28.21, 2.9, 3.4)
+fit('Ringel_Title_Board', -42.6, -39.0, -28.10, -28.03, 2.5, 3.4)
+fit('Ringel_Title_Gold', -42.4, -39.2, -28.13, -28.10, 2.6, 3.3)
+
+# ----------------------------------------------------------------------------
+# 20. HSSE Library (X -57.05..4.0, Y -27.55..6.79): rotunda, reading room west, stacks east (PLAN; PHOTO ea_1340)
+# ----------------------------------------------------------------------------
+fit('HSSE_Floor_Parquet', -57.05, 4.0, -27.55, 6.79, Z1 - 0.03, Z1)
+fit('HSSE_Ceiling', -57.05, 4.0, -27.55, 6.79, 4.5, 4.6)
+box('Slabs', 'Acoustic', 4.0, 11.9, -27.55, 6.79, 4.5, 4.53)                       # offices ceiling
+fit('HSSE_Interior_Wall_West', -57.05, -56.87, -27.55, 1.8, Z1, 4.5)               # wood panelling
+fit('HSSE_Interior_Wall_South', -57.05, -2.2, 6.59, 6.79, Z1, 4.5)
+fit('HSSE_Rug_West', -56.0, -34.0, -18.0, 5.0, Z1, Z1 + 0.02)
+T_FURN = Matrix.Translation((-10.0, 0.0, 0.65))
+for pre in ('HSSE_Table_', 'HSSE_Chair_', 'HSSE_Lamp_', 'HSSE_Laptop_', 'HSSE_Leg_', 'HSSE_OpenBook_'):
+    for ob in fam(pre):
+        rigid(ob, T_FURN)
+T_STACK = Matrix.Translation((-9.13, 0.0, 0.6))
+for pre in ('HSSE_BookStack_', 'HSSE_Books_', 'HSSE_Stack_'):
+    for ob in fam(pre):
+        rigid(ob, T_STACK)
+for ob in fam('HSSE_Wall_Sconce_'):
+    rigid(ob, Matrix.Translation((-10.0, -4.32, 0.4)))
+place_light('HSSE_Main_Light', -27.4, -10.5, 4.2)
+RCX, RCY = -27.4, -10.5                                                             # rotunda
+for i in range(12):
+    a = 2 * PI * (i + 0.5) / 12
+    cyl('HSSE', 'Marble', RCX + 5.1 * math.cos(a), RCY + 5.1 * math.sin(a), 0.3, 0.3, Z1, 4.5, seg=12)
+ring('HSSE', 'PlasterCream', RCX, RCY, 5.5, 5.5, 0.8, 4.2, 4.5, seg=40)
+cyl('HSSE', 'LightPanel', RCX, RCY, 4.2, 4.2, 4.48, 4.5, seg=40)
+ring('HSSE', 'WoodPanel', RCX, RCY, 2.0, 2.0, 0.6, Z1, 2.15, seg=32, gaps=((250, 290),))
+ring('HSSE', 'TableTop', RCX, RCY, 2.05, 2.05, 0.7, 2.15, 2.2, seg=32, gaps=((250, 290),))
+cyl('HSSE', 'StoneHerring', RCX, RCY, 5.1, 5.1, Z1, Z1 + 0.01, seg=40)
+
+# Ringel Gallery: diamond off the corridor (S vertex at the corridor door X -36.6), first-pass gallery objects
+RG = [(-36.6, -27.55), (-29.5, -22.975), (-36.6, -18.4), (-43.7, -22.975)]
+
+
+def fit_rot(name, cx, cy, z0, z1, L, T, ang):
+    """Fit a first-pass box to an L x T footprint centred at the origin, then rotate by ang and move to (cx, cy)."""
+    fit(name, -L / 2, L / 2, -T / 2, T / 2, z0, z1)
+    ob = bpy.data.objects.get(name)
+    if ob is not None:
+        ob.matrix_world = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(ang, 4, 'Z') @ ob.matrix_world
+
+
+RW = []
+for i in range(4):
+    (xa, ya), (xb, yb) = RG[i], RG[(i + 1) % 4]
+    L = math.hypot(xb - xa, yb - ya)
+    ang = math.atan2(yb - ya, xb - xa)
+    gap0 = 2.2 if i == 0 else 0.0          # entrance gap at the S vertex
+    gap1 = 2.2 if i == 3 else 0.0
+    l0, l1 = gap0, L - gap1
+    m = 0.5 * (l0 + l1)
+    obox('Ringel', 'PlasterWhite', xa + m * math.cos(ang), ya + m * math.sin(ang), Z1, 4.5, 0.5 * (l1 - l0), 0.08, ang)
+    RW.append((xa, ya, L, ang))
+fit_rot('Ringel_Wall_South', *[(RW[0][0] + 5.0 * math.cos(RW[0][3])), (RW[0][1] + 5.0 * math.sin(RW[0][3]))],
+        Z1, 1.25, 2.2, 0.06, RW[0][3])                                               # plinth bench on the SE wall
+pts = []
+for (xa, ya, L, ang), dl in ((RW[1], 0.35), (RW[2], 0.35), (RW[1], 0.65), (RW[2], 0.65), (RW[0], 0.6), (RW[3], 0.4)):
+    nx_, ny_ = -math.sin(ang), math.cos(ang)            # inward normal (walls run CCW)
+    pts.append((xa + dl * L * math.cos(ang) + 0.11 * nx_, ya + dl * L * math.sin(ang) + 0.11 * ny_, ang))
+for k, (nm, (px, py, ang)) in enumerate(zip(('S1', 'S2', 'S3', 'N1', 'N2', 'N3'), pts)):
+    fit_rot('Ringel_Painting_' + nm, px, py, 1.6, 3.2, 2.4, 0.04, ang)
+    fit_rot('Ringel_Painting_%s_Light' % nm, px - 0.12 * math.sin(ang), py + 0.12 * math.cos(ang), 3.45, 3.53,
+            1.2, 0.18, ang)
+fit('Ringel_Wall_North', -40.15, -33.05, -20.75, -20.65, Z1, 1.9)                 # low display wall in the centre
+fit('Ringel_Wall_East', -36.65, -36.55, -25.0, -21.0, Z1, 1.9)
+fit('Ringel_Floor_Terrazzo', -40.15, -33.05, -25.26, -20.69, Z1, Z1 + 0.01)
+fit('Ringel_Ceiling', -40.15, -33.05, -25.26, -20.69, 4.40, 4.45)
+for i, (px, py) in enumerate(((-39.6, -22.9), (-33.6, -22.9), (-36.6, -19.9), (-38.6, -25.3))):
+    ped = bpy.data.objects.get('Ringel_Pedestal_%d' % (i + 1))
+    if ped is None:
+        continue
+    lo, hi = wbb(ped)
+    M = Matrix.Translation((px - (lo[0] + hi[0]) / 2, py - (lo[1] + hi[1]) / 2, Z1 - lo[2]))
+    rigid(ped, M)
+    sc = bpy.data.objects.get('Ringel_Sculpture_%d' % (i + 1))
+    if sc is not None:
+        rigid(sc, M)
+for i, (px, py) in enumerate(((-39.0, -22.97), (-34.2, -22.97), (-36.6, -20.5), (-36.6, -25.4))):
+    place_light('Ringel_Light_%d' % (i + 1), px, py, 4.2)
