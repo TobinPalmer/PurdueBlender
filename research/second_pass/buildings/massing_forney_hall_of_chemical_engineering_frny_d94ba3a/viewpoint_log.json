@@ -57,12 +57,79 @@
     },
     {
       "id": "A246",
-      "type": "ground archive photo (interpretation, low confidence)",
+      "type": "ground archive photo (DISQUALIFIED)",
       "camera_frame": null, "camera_campus_xy": null,
-      "aim_frame": null, "heading_deg": 180, "lens_mm_35eq": null, "aspect": "639x468",
-      "faces": ["pre-2002 courtyard face of the SE wing and the 5-bay NE end (interpretation)"],
+      "aim_frame": null, "heading_deg": null, "lens_mm_35eq": null, "aspect": "639x468",
+      "faces": [],
       "matched_render": null,
-      "note": "Configuration does not match the street facades; viewpoint is only an interpretation (north of the SE wing, heading about S). Used only for the 5-bay NE end."
+      "note": "Disqualified: ~20-bay facade with off-centre arched door matches neither street facade (17/15 bays) nor the 12-bay pre-2002 courtyard facade verified by W03."
+    },
+    {
+      "id": "P03",
+      "type": "ground photo (Summer 2005 ChE Newsletter / Purdue Engineering Facilities)",
+      "camera_frame": [78.0, 26.0, 1.6], "camera_campus_xy": [49.9, 270.0],
+      "aim_frame": [52.0, 41.0, 8.0], "heading_deg": 292, "lens_mm_35eq": 32, "aspect": "1103x581",
+      "faces": ["2002-04 addition NE facade (4-col curtain wall + 1 wide louvre/window bay + 8 single bays)", "1-storey brick East storefront vestibule", "1-storey windowless buff-limestone curved crescent drum", "1939 SE-wing NE corner water table", "N tip brick wall edge"],
+      "matched_render": "east / northeast / c_add_east"
+    },
+    {
+      "id": "W01",
+      "type": "elevated webcam frame (Purdue ECN cam04, 2004-01-25)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [38.0, 62.35, 8.0], "heading_deg": 144, "lens_mm_35eq": 38, "aspect": "4:3",
+      "faces": ["2002-04 addition NW face (3-bay blind brick east + 4-lite full-height stair/high-bay curtain wall west)", "1-storey windowless brick N tip service block with white roof and stone bands", "light-well notch edge"],
+      "matched_render": "north / northwest / c_add_north"
+    },
+    {
+      "id": "W02",
+      "type": "elevated webcam frame (Purdue ECN cam04 panned east, 2004-03-25)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [48.0, 60.0, 7.0], "heading_deg": 130, "lens_mm_35eq": 38, "aspect": "4:3",
+      "faces": ["north return of 1-storey crescent arc (y'=57.52)", "addition NE north bays (y'=57.53..62.35) over enclosed ground wall", "N tip service block and blind east part of addition NW face"],
+      "matched_render": "north / northeast / c_add_north"
+    },
+    {
+      "id": "W03",
+      "type": "elevated pre-addition webcam frame (Purdue ECN cam04, 2003-02-15)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [25.0, 28.0, 7.0], "heading_deg": 155, "lens_mm_35eq": 35, "aspect": "4:3",
+      "faces": ["1939 SW-wing courtyard face (9 bays, now inside Henson Atrium)", "pre-2002 1939 SE-wing courtyard face (12 bays)", "1939 head-block NE light-well notch face"],
+      "matched_render": null
+    },
+    {
+      "id": "I04",
+      "type": "interior photo (Purdue ChE Impact Winter 2007, p. 4, 'Robert T. Henson Atrium')",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["Robert T. Henson Atrium: 1939 brick courtyard wall & multi-pane windows on left, cantilevered white balconies/bridges with cable/glass/wood guardrails, 4 coffered skylight wells overhead"],
+      "matched_render": "int_atrium"
+    },
+    {
+      "id": "I05",
+      "type": "interior photo (Purdue ChE 2010-11 Year in Pictures, p. 58)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["Henson Atrium ground lobby: glass display cases, bright orange accent pier & cream horizontal-panel wall (I01 finish), large-grid terrazzo floor, open stair in background"],
+      "matched_render": "int_atrium"
+    },
+    {
+      "id": "I06",
+      "type": "interior photo (Purdue ChE 2012-13 Year in Pictures, p. 50, G014 Sept 2013 inauguration)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G014 Alan H. Fox Unit Operations Lab: straight open grey steel stair to level-1 gallery, vertical-baluster steel guardrails, cream walls, grey floor, black 3D Unistrut cages & distillation columns"],
+      "matched_render": "int_unitops"
+    },
+    {
+      "id": "I07",
+      "type": "interior photo (Purdue ChE 2011-12 Year in Pictures, p. 95, G014 high bay)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G014 Unit Operations Lab looking upward through black modular steel Unistrut cage grid, stainless/glass columns, and tall multi-lite NW curtain wall"],
+      "matched_render": "int_unitops"
+    },
+    {
+      "id": "I08",
+      "type": "interior photo (Purdue ChE Fall 2019 Newsletter, p. 28, Oct 22, 2004 Forney Hall dedication)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G140 Dow Multimedia Auditorium (200 seats): curved raked seating tiers, continuous white fixed writing desks, dark upholstered chairs, 2 radial aisles, wood upper rear acoustic panels, stepped white ceiling"],
+      "matched_render": "int_auditorium"
     },
     {
       "id": "I03",
