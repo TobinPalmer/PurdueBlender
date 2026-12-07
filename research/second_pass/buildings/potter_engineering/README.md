@@ -127,53 +127,45 @@ Builder: `modular/buildings/build_potter_engineering_second_pass.py` + `modular/
 
 ### Evidence added by the second pass
 
-- **2016 existing-condition floor plans** (study PDF, 0-based pages 51-56: basement, mezzanine, F1, F2, F3, penthouse),
-  registered to the asset frame with a similarity transform fitted to the GIS footprint (FID 864). Precast fin ticks
-  on the plans give the module **counts** per face; wall lines were hand-traced (+/-0.5 m). [E][M]
-- **LiDAR 2018** (local LAZ above): membrane 13.41 m, parapet coping 14.3 m, D-tower roofs 13.5 m, penthouse T
-  (strip roof 18.3 / parapet 18.9, west arm 17.2 / 18.0), dock canopy roof 4.8-4.9 / parapet 5.3, red lean-to
-  2.4 m falling to 1.2 m, plaza deck +0.5-1.0 m with a 1.6 m parapet. [M]
-- **Street views (Aug/Sep 2017), study photos, Purdue facility photo, e-Archives photo**: window rows, hoods,
-  entrances, canopies, slots, materials (viewpoints in viewpoint_log.json). Window heights measured from obliques
-  (+/-0.3 m) and constrained by the study text (5.4 sf windows, 1'-4" precast overhang).
-- **Study text** p. 57 (floor-to-floor heights, areas), p. 61 (precast module, windows, overhang, mezzanine stack framing),
-  pp. 48/116/140 (finishes, K.S. Fu Room 234, Malott Commons, room 141 library); **SMART Lab page** (room 141 "POTR lab"
-  after 2017). [E]
+- **2016 existing-condition floor plans & larger-scale CAD base plans** (`potter_study.pdf` 0-based pages 51–56 existing space plans, p. 66/67 civil/landscape site plan, and pp. 120, 132, 176, 178 high-DPI architectural CAD base plans), registered to the asset frame with a similarity transform fitted to the GIS footprint (FID 864) and cross-calibrated against the exact `30 * 5'-4" = 160'-0" = 48.768 m` East precast span (`51.267 px/m` at 432 DPI). [E][M]
+- **Unobstructed archive webcams & high-resolution orthophoto**:
+  - **ECN `cam18` (2015-01-15 / 2015-03-15, pre-WALC)** (`audit/potter_engineering/second_pass/sources/ecn_cam18_2015_potter_west_full.jpg`): first elevated colour photo of Potter's **entire west and south-west facades**, proving the West Brick Wing (`y = 19.15..42`) has **two triplets of 3 windows per upper floor (`[3]+[3] = 6` at F2 and `6` at F3)**, the West Plaza Deck has a **red-brown brick perimeter parapet with pale precast coping**, the tall N-S Penthouse (`401`) is **cream/buff ribbed precast concrete with continuous vertical fins (`15` bays W, `6` bays S) and upper cornice**, and the lower West Penthouse Arm (`4S04`) is **windowless red-brown brick**. [E][M]
+  - **ECN `cam68` (2020-04-04 4K leaf-off)** (`ecn_cam68_2020_potter_ne_tower_4kcrop.jpg`) + **full-res `POTR-DSCF1157.jpg` (1000x484)** (`purdue_exterior_full_potr_dscf1157.jpg`): prove **both** NE (`1S02`) and SE (`1S01`) rounded D-towers have **zero slots on their curved noses** and **one single vertical stack of narrow slot windows (1 at F2, 1 at F3) on their straight east wall (`x = 52.7`, facing `+X` east)** ~1.3 m from the re-entrant corner above the F1 egress door; also verify the NE 3-panel (`1H03`) and SE 4-panel (`1H02`) precast canopies on square red-brick corner piers. [E][M]
+  - **IndianaMap 3-inch leaf-off orthophoto (2022–2025)** (`indianamap_ortho_potter_2023.jpg`): resolves exact rooftop laboratory exhaust fan/stack clusters (`8` stacks at `x = 40..48, y = 34..42`; `2` at `x = 41..45, y = 21..26`; `3` at `x = 13..16, y = 28..35`; `3` at `x = 21..25, y = 0..8`; `2` at `x = 27..30, y = 44..47`) and West Plaza Deck layout (`3` deciduous trees in south planter `y = 19.3..30.5`, dividing curb `y ~ 30.5`, single white skylight/curb `x ~ 4.5, y ~ 33`, sunken lightwell curb `x = 7.1..8.7, y = 22.8..30.6`). [E][M]
+- **LiDAR 2018** (local LAZ above): membrane `13.41 m`, parapet coping `14.3 m`, D-tower roofs `13.5 m`, penthouse T (strip roof `18.3` / parapet `18.9`, west arm `17.2` / `18.0`), dock canopy roof `4.8–4.9` / parapet `5.3`, red lean-to `2.4 m` falling to `1.2 m`, plaza deck `+0.5–1.0 m` with brick parapet to `~1.6–1.8 m`. [M]
+- **CAD resolution of East face line (Discrepancy Item 19)**: CAD width from West Brick outer face (`x = 8.70 m`) to East Precast Fin / Corner Brick outer face is **`49.68 m` (`x = 58.38 m`)**, matching Purdue GIS (`58.30 - 8.70 = 49.60 m`) to **`0.08 m`**! On West (`y = -4.62..19.15`), the `1'-4"` (`0.406 m`) precast fins/cornice project westward past `x = 8.70` to `x = 8.29 m` (matching LiDAR `8.32 m`). On East (`y = 2.67..51.19`), the F2–F3 precast cornice & fin tips sit flush with the `x = 58.30..58.38 m` NE/SE corner brick bays, while the F1 brick piers (`x ~ 58.12 m`) and F1 brick window wall (`x ~ 57.92 m`) step inward beneath the F2 spandrel (`POTR-DSCF1157.jpg`, `study2016_cad_evidence_sheet.jpg`). Apparent LiDAR returns out to `x ~ 59.1 m` (`p90`) are unclassified class-1 tree canopy branches overhanging the east parapet (`p50` median was `+0.33 m`). [E][M]
+- **South ramp & compass typo resolved**: `potter_study.pdf` pp. 60, 64 (*"closest building ramp is 106 feet from the entrance"*) and civil plan p. 67 (`study2016_p067_civil_and_p271_minutes.jpg`) register `study_2016_ramp.jpeg` to `[22, -13] m`, heading `65 deg` on the south terrace west of SE entrance `1H02`, confirming p. 60's *"southwest"* is a text typo for *"southeast"*. [E][M]
+- **Study text & interior photos**: wall assemblies (`p. 58`: `3-5/8"` brick cavity veneer on CMU vs `6"–8"` architectural precast concrete panels); **SMART Lab `POTR #141` interior photos** (`smartlab_potr141_interior_sheet.jpg`) and **30+ POTR lab/elevator interior photos** (`potter_study.pdf` p. 59 & Appendix A pp. 220–253, `study2016_potr_labs_interior_sheet.jpg`); **Malott Commons** proven to be open space `102` (`732 SF`, former OPP room `110` in 2011 directory) + `1H01` (`2,303 SF`) (`study2016_cad_evidence_sheet.jpg`, `p. 271` minutes). [E][M]
 
 ### Levels (asset z above grade)
 
-F1 +0.61, F2 +4.88, F3 +9.14, roof membrane +13.41 (basement -4.06 and mezzanine M060 -1.72 are below grade: documented, not modelled from r02),
-parapet coping +14.3, penthouse roofs 18.3 / 17.2. F1-F2-F3-roof 4.27 m (14'-0", study p. 57) [E]; F1 offset from
-the entrance steps (+/-0.15 m) [M]; ceilings 2.75 m above each floor [Est], clear of every window.
+F1 `+0.61`, F2 `+4.88`, F3 `+9.14`, roof membrane `+13.41` (basement `-4.06` and mezzanine `M060` `-1.72` are below grade: documented, not modelled from `r02`), parapet coping `+14.3`, penthouse roofs `18.3` / `17.2`. F1–F2–F3–roof `4.27 m` (`14'-0"`, study p. 57) [E]; F1 offset from entrance steps (`+/-0.15 m`) [M]; ceilings `2.75 m` above each floor [Est] (`2x4` acoustic grid + troffers in typical rooms, exposed concrete waffle slab in labs `254, 256, 337` [E]).
 
-### Opening schedule (r01/r02 model; counts from plan fin ticks / F1 piers, heights from photos)
+### Verified opening schedule (updated with 2015/2020 webcam, full-res Purdue photo, and CAD measurements)
 
 | Face (local) | Modules / bays | F2 + F3 windows (per row) | F1 | Evidence |
 | --- | --- | --- | --- | --- |
-| North y 51.75, x 18.3-48.2 | 18 modules (1.65 m), 9 F1 pier bays | 18 + 18 | brick, 7 small windows (0.75 x 0.75, 1.33-2.08); 2 bays blank behind the red lean-to | sv_north_panels, plans |
-| East x 58.3, y 2.67-51.19 | 30 modules (1.62 m), 15 F1 bays | 30 + 30 | brick, 15 small windows | plans (31 fin ticks), obliques |
-| South y 2.15, x 25.4-48.3 | 14 modules, 7 storefront bays | 14 + 14 | 7 storefront bays (study: "seven large windows"), 3 lights + transom | sv_south_distant, terrace photo, plans |
-| West precast x 8.7, y -4.62..19.15 | 14 modules, 7 F1 bays | 14 + 14 | brick, 6 small windows (1 bay blank) | plans only (no photo) |
-| West brick x 8.7, y 19.15-42 | - | 3 + 3 small (0.5 m) at y 29.1-30.9 | 7 small windows (6 for room 141, study text) | plans + study text |
-| NW north wall y 42, x 8.7-18.3 | - | 3 + 3 small | dock door 1H04 | sv_northwest_loading, dock photo |
-| South projection strip x 18.44-22.5 | 2 modules (projects 0.53 m) | 2 + 2 | one large window | sv_south_distant, plans, GIS |
-| South projection S / E brick | - | blank | blank | sv_south_distant |
-| SE bay y 2.67 / NE bay y 51.19 | precast return 1 module each | - | storefront door pair (SE), two door pairs (NE) | sv_southeast_entry, sv_north_entry |
-| D towers NE / SE | brick, 48-segment curve | 2 slots per floor (NE east curve, SE south curve), F1-F3 | - | sv_north_entry, sv_southeast_entry |
+| North `y = 51.75`, `x = 18.3..48.2` | 18 modules (`1.65 m`), 9 F1 pier bays | `18 + 18` (F3 AC units at modules 1 & ~6 from W) | brick, 7 small windows (`0.75 x 0.75`, `1.33–2.08`); 2 bays blank behind red lean-to | `sv_north_panels`, plans |
+| East `x = 58.3`, `y = 2.67..51.19` | **30 modules** (`1.6256 m`), 15 F1 pier bays | `30 + 30` (fins flush w/ `58.3` corner brick) | recessed brick (`~57.92 m`), **13 small windows** (`y ~ 7.6..43.3` in bays 2–13 + `y ~ 49.7` in bay 15; **bays 1 & 14 blank**) | `purdue_exterior_full`, `ecn_cam68_ne_2020`, `study2016_cad_evidence_sheet` |
+| South `y = 2.15`, `x = 25.4..48.3` | 14 modules, 7 storefront bays | `14 + 14` | 7 dark storefront bays (`S-G1..G7`, 3 lights + transom); plus **3 small windows on `1H01` west wall (`x = 48.2, y = 2.7..6.0`)** | `sv_south_distant`, `study_terrace_panels`, plans |
+| West precast `x = 8.7`, `y = -4.62..19.15` | **14 modules** (fins project to `x = 8.29`), 7 F1 bays | `14 + 14` | brick, **5 small windows (`y ~ 6.2, 9.5, 12.7, 15.8, 18.2`)**; blank at `y = -7.5..-0.6` and `2.6..5.2`; 1-storey `1S05` (`y = -0.6..2.6`, **0 exterior doors/windows**) | `ecn_cam18_west_2015`, `study2016_cad_evidence_sheet` |
+| West brick `x = 8.7`, `y = 19.15..42` | full-height brick | **two triplets `[3]+[3] = 6` per row** (`y ~ 29.6, 30.9, 32.2` & `y ~ 35.8, 37.1, 38.4`) | **3 small windows (`y ~ 24.2, 26.8, 29.3`)** behind `1.6 m` sunken lightwell curb onRm 141; blank north of `30.6` | `ecn_cam18_west_2015`, `indianamap_ortho_2023`, plans |
+| NW north wall `y = 42`, `x = 8.7..18.3` | brick + dock canopy | `3 + 3` small | dock recess & doors `1H04`; canopy on square brick piers | `sv_northwest_loading`, `study_loading_dock`, `ecn_cam18_west_2015` |
+| South projection `y = -7.5`, `x = 8.7..25.4` | 2 precast modules (`x = 18.44..22.5`, projects `0.53 m`) + brick | `2 + 2` in precast strip; brick blank | 1 large window in strip; brick S/E/W faces blank | `sv_south_distant`, `ecn_cam18_west_2015`, plans |
+| SE bay `y = 2.67` / NE bay `y = 51.19` | precast return 1 module each; canopies (`4` panels SE, `3` panels NE) on brick corner pier | - | storefront door pair (SE `1H02`), two door pairs (NE `1H03`) | `purdue_exterior_full`, `ecn_cam68_ne_2020`, `archives_166` |
+| D towers NE (`1S02`) / SE (`1S01`) | semicircular brick (`0` openings on curves or west wall) | **1 narrow vertical slot per floor (F2, F3) on straight east wall (`x = 52.7`)** (`y ~ 52.5` NE, `y ~ 1.2` SE) | **1 exterior egress door on straight east wall (`x = 52.7`)** (`y ~ 52.6` NE, `y ~ 1.2` SE) | `purdue_exterior_full`, `ecn_cam68_ne_2020`, `study2016_cad_evidence_sheet` |
+| Penthouse T (`z = 13.41..18.9`) | N-S strip (`x = 27.3..39.9, y = 11..43`): **ribbed cream precast fins (`15` W, `6` S)**; W arm (`x = 15..27.3, y = 31..39`): **solid brick** | recessed precast panels / louvers on N-S strip; W arm windowless | - | `ecn_cam18_west_2015`, `lidar_2018`, `indianamap_ortho_2023` |
 
-Upper windows 0.85 W x 0.60 H (5.5 sf, study 5.4 sf), sills 5.65 / 9.90, heads 6.25 / 10.50; precast hoods
-6.30-6.45 and 10.55-10.70 project 0.406 m (study 1'-4"); fins 0.2 m wide x 0.406 m deep; panels recessed to
-0.406-0.71 m with glass at 0.51 m; bands 2.7-3.5 and 13.2-14.2; coping 14.2-14.3. [E][M]
+Upper windows `0.85 W x 0.60 H` (`5.5 sf`, study `5.4 sf`), sills `5.65 / 9.90`, heads `6.25 / 10.50`; precast hoods `6.30–6.45` and `10.55–10.70` project `0.406 m` (study `1'-4"`); fins `0.2 m` wide x `0.406 m` deep; panels recessed to `0.406–0.71 m` with glass at `0.51 m`; bands `2.7–3.5` and `13.2–14.2`; coping `14.2–14.3`. [E][M]
 
 ### Interior (summary; details in interior_layout.md)
 
-F1-F3 and the penthouse are modelled from the registered plans; the basement and mezzanine M060 are below grade and are documented in interior_layout.md ("Below grade"), not modelled (brief section 1.5, from r02). Signature spaces: room 141 as the post-2017 POTR open lab (12 workstations,
-meeting table) [E use, Est furnishing]; K.S. Fu Room 234 with 50 seats [E seats, Est arrangement]; Malott Commons in
-lobby 1H01 [Est location]; the two D-tower stairs
-(F1 to roof), stair 1S03 and the 1S05 enclosure; penthouse 401 mechanical room with air handlers [E room, Est equipment].
-Terrazzo F1 corridors and acoustic ceilings follow the study text; colours and furniture are estimates.
+F1–F3 and the penthouse are modelled from the registered plans; the basement and mezzanine `M060` are below grade and are documented in `interior_layout.md` ("Below grade"), not modelled (brief section 1.5, from `r02`). Signature spaces:
+- **Malott Commons (`102` + `1H01`)**: `732 SF` open east-windowed lounge alcove `102` (`x = 50.3..58.3, y = 6.0..17.2`, zero west corridor wall, 3 east windows; former OPP room `110` in 2011 directory) + `2,303 SF` SE lobby `1H01`, furnished as laptop/small-table teaming lounge with terrazzo + carpet tile [E][M].
+- **Room 141 (`POTR #141` SMART Lab)**: photo-verified striped tan carpet tiles, beige walls, 2x4 ceiling/troffer rows, metal workbenches, 3D printers, cubicles, and indoor robot pool [E].
+- **K.S. Fu Room 234**: 50-seat seminar/video-conferencing room (`p. 271` item 15) [E seats, Est layout].
+- **POTR Labs & Corridors**: 30+ verified POTR interior photos (`study2016_potr_labs_interior_sheet.jpg`) establish 2x4 acoustic ceilings/troffers vs exposed concrete waffle slabs (`254, 256, 337`), speckled VCT, flush oak doors in dark frames, red-orange/blue-grey/olive lab casework, F1 terrazzo floor + base, and exposed aggregate stairwell walls [E].
 
-### Open items
+### Remaining minor open items
 
-West face has no photo (plans + LiDAR only); the east face is seen only obliquely; window heights +/-0.3 m; east
-facade line (GIS 58.3 vs LiDAR roof returns to ~59.1, discrepancy item 19); no public interior photographs.
+Window sill/head heights remain `+/-0.25 m` from perspective rectification (no dimensioned architectural exterior elevation sheet in the public studies); post-2017 permanence of North F3 window AC units and NW red sloped areaway hood is unverified beyond 2017 Street View / 2023 ortho; standalone interior photos of Malott Commons (`102`/`1H01`) and K.S. Fu Room `234` are login-gated (`ECN RAT` HTTP 401).

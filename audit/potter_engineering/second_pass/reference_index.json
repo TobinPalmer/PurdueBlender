@@ -215,12 +215,16 @@
    "retrieved": "2026-10-29",
    "capture_date": "before July 2016 (winter)",
    "shows": [
-    "brick-sided raised ramp to a recessed canopy entrance (registered as the SE/NE entrance approach; exact corner uncertain)"
+    "south terrace accessible ramp with brick cheek walls (~106 ft west of SE main entrance 1H02 per study pp. 60, 64 and civil plan p. 67), looking northeast toward SE terrace and entrance canopy"
    ],
    "viewpoint": {
-    "local_xy_m": null,
-    "heading_deg": null,
-    "registration": "unregistered"
+    "local_xy_m": [
+     22,
+     -13
+    ],
+    "heading_deg": 65,
+    "eye_height_m": 1.6,
+    "registration": "registered via potter_study.pdf pp. 60, 64 ('106 feet from the entrance') and p. 67 civil/landscape plan"
    },
    "local_path": "research/second_pass/buildings/potter_engineering/sources/study_2016_ramp.jpeg"
   },
@@ -341,23 +345,171 @@
   },
   {
    "id": "smart_lab_facilities",
-    "type": "text (web page)",
-    "url": "https://www.smart-laboratory.org/facilities/facilities.html",
-    "provider": "SMART Laboratory (Purdue research group) facilities page",
-    "author": "SMART Laboratory",
-    "license": "web page text; short factual summary only",
-    "retrieved": "2026-12-07",
-    "capture_date": "unknown (after the library moved out in 2017)",
-    "shows": [
-     "post-2017 use of F1 room 141: 'POTR lab', a large open space and lab complex in the Potter Engineering Center with 12 workstations, a meeting table and tools; caption 'POTR Lab facility (POTR #141)'",
-     "the page's visual is a video embed; no still image was kept"
+   "type": "photos and text (web page + embedded video still)",
+   "url": "https://www.smart-laboratory.org/facilities/facilities.html",
+   "provider": "SMART Laboratory (Purdue research group) facilities page",
+   "author": "SMART Laboratory",
+   "license": "Purdue academic lab page; downscaled research composite snapshot",
+   "retrieved": "2026-12-07",
+   "capture_date": "post-2017 (after Siegesmund Library moved to WALC)",
+   "shows": [
+    "post-2017 interior of F1 room 141 ('POTR Lab facility (POTR #141)'): medium warm tan/taupe striped carpet tiles (quarter-turn parquet), cream/beige painted gypsum walls with dark brown/charcoal vinyl cove base, white 2x4 suspended acoustic ceiling grid with recessed 2x4 flat-lens/parabolic fluorescent troffers in parallel rows, green-lettered ceiling exit sign, grey/blue metal workbenches with overhead pegboard/bin racks, 3D printer station, grey cubicles, whiteboards, and netted indoor aquatic robot pool"
+   ],
+   "interior_spaces": [
+    "F1 room 141"
+   ],
+   "viewpoint": null,
+   "local_path": "audit/potter_engineering/second_pass/sources/smartlab_potr141_interior_sheet.jpg"
+  },
+  {
+   "id": "ecn_cam18_west_2015",
+   "type": "photo (elevated archive webcam, pre-WALC)",
+   "url": "https://engineering.purdue.edu/ECN/WebCam/cam18/2015_01_15_14.jpg",
+   "page": "https://engineering.purdue.edu/ECN/WebCam/cam18",
+   "provider": "Purdue Engineering Computer Network (ECN) Webcams - ENAD/ALC Project",
+   "author": "Purdue ECN",
+   "license": "public Purdue Engineering webcam archive; research crop",
+   "retrieved": "2026-12-07",
+   "capture_date": "2015-01-15 14:00 (after Old Heating & Power Plant demolition, before WALC steel erection)",
+   "shows": [
+    "unobstructed elevated view of Potter's entire west and south-west facades in leaf-off winter sun",
+    "west brick wing (x 8.7, y 19.15-42): TWO triplets of 3 small dark windows per floor ([3]+[3] = 6 at F3 and [3]+[3] = 6 at F2) plus F1 windows above the west plaza",
+    "west plaza deck (x 0.42-8.7, y 19.3-45.4): solid red-brown brick perimeter parapet wall topped by pale precast/limestone coping",
+    "NW loading dock canopy (1H04) supported on square red-brick columns with recessed-panel cream precast fascia, plus red sloped metal enclosure (NW-R) at north corner",
+    "west precast fin run (x 8.7, y -4.62..19.15): 14 modules with vertical fins, horizontal window hoods, recessed F2/F3 windows, and deep upper cornice",
+    "penthouse T cladding: tall N-S penthouse strip (x 27.3-39.9, y 11-43) is cream/buff ribbed precast concrete with continuous vertical fins (15 bays on west, 6 bays on south) and upper cornice band; lower west arm (4S04, x 15-27.3, y 31-39) is windowless red-brown brick with thin dark coping"
+   ],
+   "viewpoint": {
+    "local_xy_m": [
+     -210,
+     -75
     ],
-    "interior_spaces": [
-     "F1 room 141"
-    ],
-    "viewpoint": null,
-    "local_path": null
+    "heading_deg": 68,
+    "eye_height_m": 28.0,
+    "registration": "elevated webcam on Beering Hall looking ENE across WALC excavation"
    },
+   "local_path": "audit/potter_engineering/second_pass/sources/ecn_cam18_2015_potter_west_full.jpg"
+  },
+  {
+   "id": "ecn_cam68_ne_2020",
+   "type": "photo (4K elevated archive webcam, leaf-off)",
+   "url": "https://engineering.purdue.edu/ECN/WebCam/cam68/2020_04_04_13_00.jpg",
+   "page": "https://engineering.purdue.edu/ECN/WebCam/cam68",
+   "provider": "Purdue Engineering Computer Network (ECN) Webcams - Purdue Gateway Building",
+   "author": "Purdue ECN",
+   "license": "public Purdue Engineering webcam archive; 4K research crop",
+   "retrieved": "2026-12-07",
+   "capture_date": "2020-04-04 13:00 (leaf-off spring, during Michael Golden Labs demolition prior to Dudley/Lambertus erection)",
+   "shows": [
+    "NE semicircular brick stair tower (1S02): curved north/east wall is 100% blank brick (with horizontal floor-line expansion joints); straight east wall (x 52.7, facing +X east) has ONE vertical stack of narrow slot windows (1 at F2, 1 at F3) ~1.3 m north of the re-entrant corner",
+    "NE entrance canopy (1H03): cream precast fascia with 3 recessed rectangular panels on north face, supported on square red-brick corner column",
+    "east precast cornice and fin tips meeting the NE corner brick bay (x 58.3) flush",
+    "rooftop cylindrical silver metal laboratory exhaust stack clusters east of the penthouse"
+   ],
+   "viewpoint": {
+    "local_xy_m": [
+     95,
+     135
+    ],
+    "heading_deg": 205,
+    "eye_height_m": 24.0,
+    "registration": "elevated webcam on MSEE roof looking SSW"
+   },
+   "local_path": "audit/potter_engineering/second_pass/sources/ecn_cam68_2020_potter_ne_tower_4kcrop.jpg"
+  },
+  {
+   "id": "purdue_exterior_full",
+   "type": "photo (full-resolution 1000x484 source)",
+   "url": "https://engineering.purdue.edu/Engr/AboutUs/Facilities/FacilityImages/POTR-DSCF1157.jpg",
+   "page": "https://engineering.purdue.edu/Engr/AboutUs/Facilities/PotterEngineeringCenter",
+   "provider": "Purdue College of Engineering FacilityImages",
+   "author": "Purdue College of Engineering",
+   "license": "Purdue web image; research reference",
+   "retrieved": "2026-12-07",
+   "capture_date": "unknown (summer, post-2005)",
+   "shows": [
+    "SE semicircular brick stair tower (1S01): curved south/east nose is 100% blank brick; straight east wall (x 52.7, facing +X east) has ONE vertical stack of narrow slot windows (1 at F2, 1 at F3) ~1.3 m south of the re-entrant corner, above the F1 egress door",
+    "SE entrance canopy (1H02): cream precast fascia with 4 recessed rectangular panels on south face, supported on square red-brick corner column, wide concrete steps and dark metal rails",
+    "east facade junction at y 2.67: F2-F3 precast fin tips and top cornice sit flush with the SE corner brick wall (x 58.3), while F1 brick piers and F1 brick window wall step inward ~0.18-0.41 m under the F2 spandrel"
+   ],
+   "viewpoint": {
+    "local_xy_m": [
+     72,
+     -18
+    ],
+    "heading_deg": 305,
+    "eye_height_m": 1.6,
+    "registration": "same camera as purdue_exterior thumbnail, 2x native resolution"
+   },
+   "local_path": "audit/potter_engineering/second_pass/sources/purdue_exterior_full_potr_dscf1157.jpg"
+  },
+  {
+   "id": "indianamap_ortho_2023",
+   "type": "orthophoto (3-inch leaf-off)",
+   "url": "https://gisdata.in.gov/server/rest/services/Imagery/Ortho_IndianaMap/ImageServer/exportImage",
+   "provider": "IndianaMap Statewide Orthophotography (State of Indiana GIO)",
+   "author": "State of Indiana",
+   "license": "public domain (State of Indiana GIS)",
+   "retrieved": "2026-12-07",
+   "capture_date": "2022-2025 leaf-off",
+   "shows": [
+    "high-resolution leaf-off roof and site plan: main roof membrane, T-penthouse, NE and SE D-towers, 1S05 rounded SW stair roof",
+    "rooftop laboratory exhaust fan/stack clusters: 8-fan cluster at x 40-48, y 34-42; 2-fan pair at x 41-45, y 21-26; 3 units on NW roof x 13-16, y 28-35; 3 units on SW roof x 21-25, y 0-8; 2 units on N roof x 27-30, y 44-47",
+    "west plaza deck (x 0.42-8.7, y 19.3-45.4): 3 trees in southern planter bed (y 19.3-30.5), E-W dividing curb at y ~30.5, bare concrete northern deck with single rectangular white skylight/curb at x ~4.5, y ~33, and sunken lightwell curb along x 7.1-8.7, y 22.8-30.6"
+   ],
+   "viewpoint": {
+    "local_xy_m": [
+     30,
+     25
+    ],
+    "heading_deg": 0,
+    "registration": "EPSG:3857 bbox [-9675126, 4928172, -9674966, 4928332] centered on Potter"
+   },
+   "local_path": "audit/potter_engineering/second_pass/sources/indianamap_ortho_potter_2023.jpg"
+  },
+  {
+   "id": "study_potr_interior_labs",
+   "type": "photos (embedded in 2016 study PDF p.59 and Appendix A pp.221-252)",
+   "url": "research/second_pass/buildings/potter_engineering/sources/potter_study.pdf",
+   "provider": "Purdue / American Structurepoint 2016 renovation study (Lab Condition Assessment | POTR)",
+   "author": "American Structurepoint / Blundall Associates (assessed 2013-04-09)",
+   "license": "public Purdue-hosted PDF; composite research sheet",
+   "retrieved": "2026-12-07",
+   "capture_date": "2013-04 to 2016",
+   "shows": [
+    "verified POTR interior rooms (freight elevator 1E01 p.59; labs 205, 209, 231, 238, 254, 256, 263, 277, 337, 337A on pp.221-252; excluding Grissom p.108 and Young/Stewart/Schleman pp.86-104)",
+    "typical dropped ceilings: white 2x4 fissured acoustic tile grid with recessed 2x4 acrylic-lens/parabolic fluorescent troffers",
+    "exposed-structure labs (254, 256, 337): raw grey concrete two-way waffle slab coffers, exposed round/rectangular ductwork, and suspended 4-ft/8-ft 2-lamp industrial strip fluorescents",
+    "wall, door, floor and casework finishes: off-white painted CMU/gypsum walls, cream/grey speckled 12x12 VCT with dark brown/charcoal vinyl base, flush medium-oak corridor doors in dark hollow-metal frames (gold-on-black room signs), and red-orange (205, 337), blue-grey (231, 254), or olive-green (238, 263) metal lab cabinets with black epoxy resin tops"
+   ],
+   "interior_spaces": [
+    "1E01",
+    "F2 labs 205, 209, 231, 238, 254, 256, 263, 277",
+    "F3 labs 337, 337A"
+   ],
+   "local_path": "audit/potter_engineering/second_pass/sources/study2016_potr_labs_interior_sheet.jpg"
+  },
+  {
+   "id": "study_cad_and_civil_evidence",
+   "type": "architectural CAD, civil site plan, CoE minutes, and 2011 building directory",
+   "url": "research/second_pass/buildings/potter_engineering/sources/potter_study.pdf",
+   "page": "https://engineering.purdue.edu/ECE/AboutUs/Safety/POTR-directory-7-2011.pdf",
+   "provider": "Purdue / American Structurepoint 2016 study (pp. 49, 54-56, 67, 121, 133, 177, 179, 271) + Purdue ECE 2011 POTR Directory",
+   "author": "American Structurepoint / Purdue University",
+   "license": "public Purdue-hosted PDFs; composite research sheets",
+   "retrieved": "2026-12-07",
+   "capture_date": "2011-07 (directory) and 2016-01 to 2016-07 (study)",
+   "shows": [
+    "Malott Commons exact location: 2011 directory lists OPP in rooms 110, 114, 118; after the 2012 Malott gift to OPP (p.49), room 110 became open pink 'COE Flex Space' 102 (732 SF, x 50.3-58.3, y 6.0-17.2) with ZERO west corridor wall into lobby 1H01 (2,303 SF) and 3 east windows; CoE minutes p.271 item 16 confirm laptop/small-table teaming lounge",
+    "exact local-metre window/door schedules: East F1 has 13 windows (bays 1 and 14 blank); West F2/F3 brick wing has two triplets [3]+[3] = 6 windows/floor (y 29.6-32.2 and y 35.8-38.4); West F1 has 5 windows (y 6.2-18.2) + 3 windows in Rm 141 lightwell (y 24.2-29.3); SW stair 1S05 is 1-storey internal stair with 0 exterior doors/windows",
+    "CAD building width calibration (30 modules = 160'-0\" = 48.768 m -> 51.267 px/m): West brick outer face (x 8.70) to East precast fin tip is 49.68 m (x 58.38, matching GIS 58.30 to 0.08 m), resolving Discrepancy Item 19",
+    "p.67 civil/landscape plan: west plaza 3-tree planter bed (y 19.3-30.5) and south terrace ramp ~106 ft west of SE entrance"
+   ],
+   "local_path": [
+    "audit/potter_engineering/second_pass/sources/study2016_cad_evidence_sheet.jpg",
+    "audit/potter_engineering/second_pass/sources/study2016_p067_civil_and_p271_minutes.jpg"
+   ]
+  },
    {
     "id": "web_facts",
    "type": "text (search_web summaries)",
