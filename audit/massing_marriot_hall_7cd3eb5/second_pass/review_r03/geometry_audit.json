@@ -1,0 +1,49 @@
+{
+  "asset_path": "modular/buildings/massing_marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "4afd48bbe73cc593c5f80f97ab3da4e8cbfc19fd7323844cfd8ba10d271c0d1c",
+  "scene_name": "Building_massing_marriot_hall_7cd3eb5",
+  "collection_found": true,
+  "collection_name": "Asset_massing_marriot_hall_7cd3eb5",
+  "collection_objects": 58,
+  "scene_objects": 58,
+  "stray_objects": [],
+  "mesh_objects": 10,
+  "light_objects": 48,
+  "bad_lights": [],
+  "total_verts": 53856,
+  "total_faces": 35374,
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -300.032,
+    -344.052,
+    -0.02
+  ],
+  "bbox_max": [
+    -260.576,
+    -277.162,
+    12.16
+  ],
+  "bbox_size": [
+    39.456,
+    66.89,
+    12.18
+  ],
+  "diff_mat_coplanar_overlaps": 45,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_overlap_samples": [
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Limestone] @ (-299.48,-335.03,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Limestone] @ (-299.49,-331.95,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Limestone] @ (-299.51,-326.40,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Limestone] @ (-299.53,-323.33,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Limestone] @ (-297.09,-337.19,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.50,-326.42,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.51,-323.62,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.52,-320.82,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.53,-318.02,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.54,-315.22,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.55,-312.42,0.90)",
+    "Marriot Hall[MRRT_Brick_Red] vs MRRT_Exterior_Glazing[MRRT_Mullion_Silver] @ (-261.57,-309.62,0.90)"
+  ],
+  "same_overlap_samples": []
+}

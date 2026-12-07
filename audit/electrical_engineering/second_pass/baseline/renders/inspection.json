@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/electrical_engineering/second_pass/baseline/electrical_engineering.blend",
+  "asset_sha256": "535ff224bd0105389a2fea01c5542e219d48716ad6089b173a42efbe0a7b4612",
+  "collection": "Asset_electrical_engineering",
+  "object_count": 4774,
+  "mesh_objects": 4772,
+  "bounds_min": [
+    -43.502349853515625,
+    -51.7198600769043,
+    -0.10000000149011612
+  ],
+  "bounds_max": [
+    52.170570373535156,
+    56.10360336303711,
+    18.503435134887695
+  ],
+  "size_m": [
+    95.67292022705078,
+    107.8234634399414,
+    18.603435516357422
+  ],
+  "blender": "5.3.0"
+}

@@ -38,7 +38,7 @@ Frame and dimensions: building (u, v, z) metres as defined in `modular/buildings
 ### Interior added in r01 (estimate unless stated; see `interior_layout.md`)
 
 - Double-loaded corridors on every floor with dark wood doors, casings and brass handles (e-Archives puhistphot 291/292).
-- F01 lobby: marble floor with the first-pass seal, limestone-coloured wainscot, 9 x 8 plaster coffers, four recessed light panels, the two first-pass ring-and-bowl pendants re-hung on brass rods with their lamps below the bowls, four first-pass portraits with painted canvases in their gilt frames.
+- F01 lobby: marble floor, limestone-coloured wainscot, 9 x 8 plaster coffers, four recessed light panels. The first-pass fittings are rebuilt to scale: the seal is reduced from about 3.6 m to 2.6 m and made flush with the floor (dark marble disc, two brass bands, brass P); the two pendants hang from coffer centres on the axis (brass stem and canopy, a 1.1 m brass ring on four spokes with eight globes, an alabaster bowl with a brass rim, lamp below); the four portraits in their gilt frames get painted canvases with generic half-length sitters.
 - Main stair hall in the rear projection: imperial stair (central flight of 18 risers to a landing at 6.906, two return flights of 7 risers to F02 galleries, bridge), dado and cornice, pendant globe lantern with a point lamp, two ceiling panels.
 - F02 President's office suite (finishes from e-Archives puhistphot 515 and 278): panelling, built-in bookcases, radiators, the first-pass President's set re-placed (desk group, credenza, fireplace on the corridor wall, sofa, armchair, coffee table, flags); two anterooms with ceiling panels and a workstation each.
 - F02 Trustees' Room (arrangement from e-Archives pada 197): panelling with ledge and framed photographs, pilasters, radiators, portrait on the NW end wall, two bowl pendants, the first-pass boardroom set. The first-pass screens and acoustic panel are relocated inside this room.
@@ -59,4 +59,5 @@ Frame and dimensions: building (u, v, z) metres as defined in `modular/buildings
 - F03 floor at 11.60 vs the GIS attribute 12.16 (documented deviation).
 - The G -> F01 flight of the secondary stairs (24 risers straight) is not visible from outside.
 - The Elliott Hall connector is not modelled.
+- The lobby seal, pendants and portraits are first-pass fittings kept as plausible; no photograph of the lobby was found, so their real form is undocumented and the portrait subjects are not identified.
 - The Tyler 2013 photosphere heading is not georeferenced; the matched camera is aimed along the portico axis as the photo shows.

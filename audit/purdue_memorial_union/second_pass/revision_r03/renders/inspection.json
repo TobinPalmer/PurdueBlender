@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/purdue_memorial_union.blend",
+  "asset_sha256": "6f342df15ff5d0ab40af64dd20a6fd61cd372645a95156be31ed005f9e062aef",
+  "collection": "Asset_purdue_memorial_union",
+  "object_count": 169,
+  "mesh_objects": 124,
+  "bounds_min": [
+    -41.75,
+    -48.599998474121094,
+    -0.20000000298023224
+  ],
+  "bounds_max": [
+    60.45000076293945,
+    62.81999969482422,
+    20.8799991607666
+  ],
+  "size_m": [
+    102.19999694824219,
+    111.41999816894531,
+    21.079999923706055
+  ],
+  "blender": "5.3.0"
+}

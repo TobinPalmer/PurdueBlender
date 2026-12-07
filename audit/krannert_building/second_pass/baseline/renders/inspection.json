@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/krannert_building/second_pass/baseline/krannert_building.blend",
+  "asset_sha256": "ef1f7f5d191fe76602c321489336e12745f303f23f8b816b049b0f9a11c8392a",
+  "collection": "Asset_krannert_building",
+  "object_count": 670,
+  "mesh_objects": 662,
+  "bounds_min": [
+    -38.199462890625,
+    -26.781005859375,
+    -8.041999816894531
+  ],
+  "bounds_max": [
+    40.96549987792969,
+    24.963287353515625,
+    37.04999923706055
+  ],
+  "size_m": [
+    79.16496276855469,
+    51.744293212890625,
+    45.09199905395508
+  ],
+  "blender": "5.3.0"
+}

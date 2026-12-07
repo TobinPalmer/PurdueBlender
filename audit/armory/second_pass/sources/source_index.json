@@ -1,0 +1,184 @@
+{
+  "building_id": "armory",
+  "building_name": "Armory (AR)",
+  "address": "812 Third Street, West Lafayette, IN 47907",
+  "architect": "Robert Frost Daggett (1917-1918; 1928 roof monitor rebuild)",
+  "compiled_date": "2026-12-06",
+  "gis_authority": {
+    "provider": "Purdue University PuGeoDB.DBO.CampusBuilding MapServer layer 0 & BuildingShapesZip4 layer 0",
+    "feature_ids": {"legacy_objectid": 207, "queue_fid": 256},
+    "local_bounds_m": {
+      "x": [-35.235137, 15.640792],
+      "y": [-43.967259, 44.644985],
+      "width_ew_m": 50.8759,
+      "length_ns_m": 88.6122
+    },
+    "placement_origin_xy_m": [-208.7750015258789, 68.34999656677246],
+    "snapshot": "audit/armory/purdue_gis_feature_207.json"
+  },
+  "sources": [
+    {
+      "id": "S_AERIAL_ESRI",
+      "file": "audit/armory/second_pass/sources/esri_aerial_armory.png",
+      "provider": "Esri World Imagery MapServer (ArcGIS Online)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "retrieved_date": "2026-12-06",
+      "source_date": "Current high-resolution aerial orthoimagery (leaf-off)",
+      "face_or_room": "Roof / Overhead plan (all 4 edges, headhouse flat roof, terracotta drill hall gable roof, silver clerestory monitor with 5 ridge vents, south walkway & flagpole)",
+      "observations": "Confirms exact plan: 2-story flat-roofed headhouse across south ~13.8 m; 74.8 m terracotta-tiled gable drill hall to the north with stepped north/south gables and a 58 m x 13.4 m raised silver standing-seam clerestory monitor centered on the ridge with 5 ridge ventilators.",
+      "uncertainties": "Orthoimagery does not directly measure vertical Z elevation; heights calibrated photogrammetrically from street-level photos."
+    },
+    {
+      "id": "S_GSV_SOUTH_SW_2026",
+      "file": "audit/armory/second_pass/sources/gsv_south_sw_winter.jpg",
+      "provider": "Google Street View (panoid 5XGSBtdX5QdcfnYm8kTNeA)",
+      "url": "https://www.google.com/maps/@40.427309,-86.916648,3a,75y,40h,98t/data=!3m6!1e1!3m4!1s5XGSBtdX5QdcfnYm8kTNeA!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04 (leaf-off)",
+      "face_or_room": "South principal frontage & SW oblique",
+      "observations": "Leaf-off 2026 view clearly reveals the full 9-bay (4+1+4) 2-story brick headhouse facing Third St, central arched limestone entrance portal with 2nd-floor wrought-iron balcony, white/cream triple windows on floors 1 & 2, limestone diamond spandrels, stepped south drill hall gable rising behind, and flagpole plaza.",
+      "uncertainties": "Oblique view from SW intersection; partially filtered by bare tree branches."
+    },
+    {
+      "id": "S_GSV_SOUTH_CENTER_2019",
+      "file": "audit/armory/second_pass/sources/gsv_south_center.jpg",
+      "provider": "Google Street View (panoid WTbkWJU_FWqz8TL3zkFuRA)",
+      "url": "https://www.google.com/maps/@40.427258,-86.916254,3a,75y,0h,98t/data=!3m6!1e1!3m4!1sWTbkWJU_FWqz8TL3zkFuRA!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2019-08",
+      "face_or_room": "South main entrance frontal view",
+      "observations": "Confirms axial concrete walkway straight from Third St into the recessed segmental-arched limestone entrance portal.",
+      "uncertainties": "Summer tree foliage obscures upper parapet."
+    },
+    {
+      "id": "S_GSV_WEST_HEADHOUSE_2026",
+      "file": "audit/armory/second_pass/sources/gsv_west_headhouse.jpg",
+      "provider": "Google Street View (panoid 1LOVWhJo1xyIfP9IonfrSQ)",
+      "url": "https://www.google.com/maps/@40.427673,-86.916656,3a,75y,80h,98t/data=!3m6!1e1!3m4!1s1LOVWhJo1xyIfP9IonfrSQ!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04",
+      "face_or_room": "West return of 2-story headhouse (ground & basement level)",
+      "observations": "Shows 3 bays of paired white rectangular Floor 1 windows, stepped brick pilasters, Bedford limestone plinth with recessed barred basement windows (pairs in left & right bays, louver in center).",
+      "uncertainties": "Close street view; upper floor captured in gsv_west_mid_south.jpg."
+    },
+    {
+      "id": "S_GSV_WEST_MID_SOUTH_2026",
+      "file": "audit/armory/second_pass/sources/gsv_west_mid_south.jpg",
+      "provider": "Google Street View (panoid G2PPyFzBLPInloy-4hO5kw)",
+      "url": "https://www.google.com/maps/@40.427854,-86.916656,3a,75y,145h,95t/data=!3m6!1e1!3m4!1sG2PPyFzBLPInloy-4hO5kw!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04",
+      "face_or_room": "West headhouse-to-drill-hall junction & West Bay 1",
+      "observations": "Critical height-calibration view: shows drill hall eave hitting directly below headhouse Floor 2 sill band; 3 segmental-arched Floor 2 windows & carved limestone corner cartouches on headhouse; glazed 6-pane dark-bronze transom window above recessed double metal exit doors with 5 concrete steps and black steel railings in West Bay 1.",
+      "uncertainties": "None on visible wall junction."
+    },
+    {
+      "id": "S_GSV_WEST_MID_2026",
+      "file": "audit/armory/second_pass/sources/gsv_west_2026_yaw90.jpg",
+      "provider": "Google Street View (panoid bozvbWKFFh3ge2uFh42fqA)",
+      "url": "https://www.google.com/maps/@40.428035,-86.916656,3a,75y,90h,95t/data=!3m6!1e1!3m4!1sbozvbWKFFh3ge2uFh42fqA!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04",
+      "face_or_room": "West drill hall wall Bays 4 & 5 (also yaw55 & yaw130)",
+      "observations": "Confirms bricked-in horizontal ribbon window recesses with continuous limestone sills, brick pilasters with chamfered limestone capitals, dark bronze downspouts, ROTC banners in Bays 2-4, and bricked-in former doorway in Bay 5.",
+      "uncertainties": "Close parallel street vantage."
+    },
+    {
+      "id": "S_GSV_WEST_NORTH_2026",
+      "file": "audit/armory/second_pass/sources/gsv_west_north.jpg",
+      "provider": "Google Street View (panoid Pn70i__rxEGHR1AyKwjsVw; also uorw10y5YyUzyZj1Z4bzyA & Pvu0mfcQExAaIIQYLuPiuA)",
+      "url": "https://www.google.com/maps/@40.428400,-86.916659,3a,75y,120h,95t/data=!3m6!1e1!3m4!1sPn70i__rxEGHR1AyKwjsVw!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04",
+      "face_or_room": "West drill hall north bays (Bays 6-9) & NW corner",
+      "observations": "Completes exact 9-bay count along the 74.8 m drill hall west wall (~8.2 m structural truss spacing). Shows soldier-course brick above limestone plinth, dark gutter with snow guard rail, and recessed bricked-in ribbon panels.",
+      "uncertainties": "None."
+    },
+    {
+      "id": "S_GSV_NORTH_NW_2026",
+      "file": "audit/armory/second_pass/sources/gsv_nw_northface.jpg",
+      "provider": "Google Street View (panoid VoEAj4Gw-bv_ZCOgQYbpvg; also 7FNxq1YMXc2lb5Y8bIn1-w)",
+      "url": "https://www.google.com/maps/@40.428674,-86.916659,3a,75y,150h,95t/data=!3m6!1e1!3m4!1sVoEAj4Gw-bv_ZCOgQYbpvg!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2026-04 (leaf-off)",
+      "face_or_room": "North principal drill hall gable facade & NW oblique",
+      "observations": "Crystal-clear view of the full-width stepped brick north gable with limestone coping & parallel inset limestone line, stepped corner parapets, huge segmental-arched dark-mullioned multi-pane window (~20 m wide) with 'PURDUE ROTC' visible inside, and central round-arched limestone-trimmed overhead service portal + adjacent exit door.",
+      "uncertainties": "Slight oblique angle from NW driveway; symmetrical east half confirmed by aerial shadow."
+    },
+    {
+      "id": "S_GSV_EAST_HEADHOUSE_2019",
+      "file": "audit/armory/second_pass/sources/gsv_east_south.jpg",
+      "provider": "Google Street View (panoid d3gzmJzSkZhBeb1jwqjovQ)",
+      "url": "https://www.google.com/maps/@40.427620,-86.915757,3a,75y,295h,98t/data=!3m6!1e1!3m4!1sd3gzmJzSkZhBeb1jwqjovQ!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2019-08",
+      "face_or_room": "East return of headhouse & East drill hall Bays 1-3",
+      "observations": "Confirms symmetrical 3-bay East headhouse return (rectangular 4-wide Floor 1 windows, segmental-arched Floor 2 windows, 3 frieze panels + limestone bosses, corner cartouches) AND confirms East drill hall bays retain glazed dark-bronze 6-pane ribbon windows.",
+      "uncertainties": "Trees partially overlap Bay 1-2 roof junction."
+    },
+    {
+      "id": "S_GSV_EAST_MID_2019",
+      "file": "audit/armory/second_pass/sources/gsv_east_mid.jpg",
+      "provider": "Google Street View (panoid YSsWJrr3pp3csONExDO48g & nYrVVoRWBAtbjFcehM5v-w)",
+      "url": "https://www.google.com/maps/@40.427893,-86.915736,3a,75y,280h,95t/data=!3m6!1e1!3m4!1sYSsWJrr3pp3csONExDO48g!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2019-08",
+      "face_or_room": "East drill hall wall, terracotta tile roof, and silver clerestory monitor",
+      "observations": "Clearly shows glazed dark-bronze ribbon windows across all East drill hall bays, reddish-brown clay roof tiles with horizontal courses, raised silver-grey clerestory monitor with continuous louvers and ridge ventilator hoods, and utility exit door.",
+      "uncertainties": "One central tree overlaps two bays."
+    },
+    {
+      "id": "S_GSV_EAST_NORTH_2007",
+      "file": "audit/armory/second_pass/sources/gsv_east_north.jpg",
+      "provider": "Google Street View (panoid Assafz_naCWCMApiyry-AQ)",
+      "url": "https://www.google.com/maps/@40.428222,-86.915571,3a,75y,270h,95t/data=!3m6!1e1!3m4!1sAssafz_naCWCMApiyry-AQ!2e0!7i16384!8i8192",
+      "retrieved_date": "2026-12-06",
+      "source_date": "2007-09",
+      "face_or_room": "East drill hall north-half bays & central double doors",
+      "observations": "Confirms continuous glazed ribbon windows on north-half East bays and wide double exit/service doors at the center bay.",
+      "uncertainties": "Older 2007 capture; architectural wall openings match 2019 views."
+    },
+    {
+      "id": "S_ARCH_SOUTH_140",
+      "file": "audit/armory/purdue_archives_armory_reference.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections (pbuildings:140; also 142 & 146)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/140/",
+      "retrieved_date": "2026-10-25",
+      "source_date": "Mid-20th century (146 dated 1918; 142 dated 1930)",
+      "face_or_room": "South principal facade unobstructed",
+      "observations": "Unobstructed full elevation of the 9-bay (4+1+4) South headhouse, limestone diamond medallions, central arched entry, 2nd-floor balcony, corner cartouches, stepped south drill hall gable with arched lunette window, and clerestory monitor behind.",
+      "uncertainties": "Historic monochrome photos; verified unchanged on South headhouse against 2026 leaf-off Street View gsv_south_sw_winter.jpg."
+    },
+    {
+      "id": "S_ARCH_INT_2498",
+      "file": "audit/armory/second_pass/sources/earchives_2498_int_slide.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections (pbuildings:2498; also 672, 673, 2410)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2498/",
+      "retrieved_date": "2026-12-06",
+      "source_date": "Historic 1920s-1935 interior views",
+      "face_or_room": "Interior Drill Hall (steel arch trusses, monitor skylights, ribbon windows, north arched window, south mezzanine gallery)",
+      "observations": "Directly documents the full-span 3-hinged steel arch roof trusses springing from interior brick buttress piers, longitudinal steel lattice purlins, overhead skylight/clerestory monitor, huge end-wall arched window, north arched doors, and (in 2410) the South viewing balcony/mezzanine.",
+      "uncertainties": "Historic floor surface was dirt/cinder; current floor is sealed concrete/multi-use deck with modern high-bay lighting per current Purdue descriptions."
+    },
+    {
+      "id": "S_ARCH_TRUSS_1928",
+      "file": "audit/armory/second_pass/sources/earchives_1478_truss_1928.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections (pbuildings:1478 & 1477)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1478/",
+      "retrieved_date": "2026-12-06",
+      "source_date": "1928-03-14",
+      "face_or_room": "Interior steel truss geometry & stepped brick gable wall",
+      "observations": "Shows exact open-web lattice steel arch truss gusseted chord geometry, purlin framing, and brick stepped-gable interior corbeling.",
+      "uncertainties": "Roof decking & fireproof monitor rebuilt in May 1928; trusses retained."
+    }
+  ],
+  "facade_coverage_matrix": {
+    "south_headhouse_frontage": "Observed (2026 leaf-off SW oblique + 2019 frontal + 1918/1930/mid-century unobstructed archival views)",
+    "west_long_wall": "Observed completely end-to-end (2026 leaf-off Street View every ~10 m along N University St)",
+    "north_drill_hall_gable": "Observed cleanly (2026 leaf-off Street View from NW drive + Esri aerial shadow)",
+    "east_long_wall": "Observed end-to-end (2019 Street View SE through mid-east + 2007 north-east)",
+    "roof_and_monitor": "Observed (Esri high-res orthoimagery + 2019 East elevated oblique showing clay tiles & silver clerestory monitor)",
+    "interior_drill_hall": "Observed (Purdue Archives interior photos 2498, 672, 2410, 1478 + current Purdue ROTC/Facilities program descriptions)",
+    "interior_headhouse_rooms": "Program-verified (Purdue ROTC & Board of Trustees docs: lobby, Tri-Service Hall of Fame, classrooms, Army/Air Force/Navy ROTC offices, 2nd-floor balcony/mezzanine; room partition details architecturally aligned to verified window bays)"
+  }
+}

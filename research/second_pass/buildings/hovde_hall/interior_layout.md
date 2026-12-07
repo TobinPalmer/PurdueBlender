@@ -15,7 +15,11 @@ Frame: building (u, v) metres as in `second_pass_findings.md` (u along the long 
 | F03 ceiling | 13.75 (slab 13.75-13.95) | | estimate | F03 heads 13.61 |
 | Roof | eave 15.05, deck 17.3, cross ridge 19.5 | | LiDAR | |
 
-The GIS basement (B = -3.05) is fully below grade and not modelled (nothing of it is visible).
+## Below grade (not modelled: sp_render ground constraint)
+
+- **Level B (basement):** finished floor about -3.05 m (GIS footprint level attribute B = -10.0 ft below G). Its rooms and uses are not published: no CAMPUSDB room list, plan or photograph of it was found in public sources.
+- **Fully below grade:** the LiDAR grade is flat around the building, and no areaways, light wells or basement windows appear in the 2013-2019 photographs and Street View captures, so nothing of it is visible from outside.
+- **Not modelled** (brief section 1.5): `scripts/second_pass/sp_render.py` puts `SP_Ground` at the lowest z of the asset, so basement geometry would drop the ground in the official views. The first-pass sub-grade geometry (down to z -4.85) was deleted; the asset's z min is 0.0 (`audit/hovde_hall/second_pass/r01/inspect_bounds_r01.json`).
 
 ## Structure of the plan (estimate)
 
@@ -33,7 +37,8 @@ The GIS basement (B = -3.05) is fully below grade and not modelled (nothing of i
 ### F01 entrance lobby (central block, estimate in size; function certain)
 - u 13.28-25.68, v 1.2-10.7 (inner face of the portico back wall); floor 3.99, coffered ceiling 7.67 (9 x 8 grid of plaster beams 7.40-7.67); open to the cross corridor through a cased opening u 15.0-23.96, 3.2 m high.
 - Entered from the portico loggia by the three doors C2-C4 (u 16.88, 19.48, 22.08; exterior evidence Herzog 2016 02); windows C1 and C5 and one side window per side (portico side faces, e-Archives 601).
-- Finishes (estimate): polished marble floor with the first-pass Purdue seal medallion at the centre, limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, the two first-pass brass ring-and-bowl pendants re-hung on brass rods on the axis with their lamps just below the bowls, four first-pass portraits of past presidents on the side walls (second-pass painted canvases set into the first-pass gilt frames).
+- Finishes (estimate): polished marble floor with a seal medallion at the centre (the first-pass Purdue seal reduced to 2.6 m: dark marble disc with two brass bands and a brass P set flush in the floor), limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, two pendants on the axis hung from coffer centres (u 15.68 and 23.28; rebuilt from the first-pass fixtures: brass stem and canopy, a 1.1 m brass ring on four spokes carrying eight globes, an alabaster bowl with a brass rim and a lamp below it), four portraits on the side walls (first-pass gilt frames with second-pass painted canvases showing generic half-length sitters; the subjects are not identified).
+- No photograph of the lobby was found: the seal, the pendants and the portraits are kept from the first pass as plausible fittings, and their real form is undocumented.
 
 ### Main stair hall (rear central projection, estimate)
 - The rear projection (u 12.47-26.49) is the natural place for the main stair; its F02 windows light a double-height hall. Inner u 13.08-25.88, v -9.87 .. -2.0; floor 3.99, ceiling 11.30 (F01-F02 double height); open to the F01 corridor through a cased opening u 16.0-22.96.

@@ -239,24 +239,92 @@ def presidents(coll, g, log):
 
 
 def restyle(obs, mat):
-    """Give each mesh object its own mesh copy with every material slot set to mat."""
+    """Give each object its own data copy with every material slot set to mat."""
     for o in obs:
-        if o is None or o.type != "MESH":
+        if o is None:
             continue
-        o.data = o.data.copy()
-        if not o.data.materials:
-            o.data.materials.append(mat)
-        for i in range(len(o.data.materials)):
-            o.data.materials[i] = mat
+        if o.type in ("MESH", "CURVE", "FONT", "SURFACE"):
+            o.data = o.data.copy()
+            if not o.material_slots:
+                o.data.materials.append(mat)
+        for sl in o.material_slots:
+            sl.material = mat
 
 
-def globes(bulbs, r=0.055):
-    """The first-pass pendant bulbs are 0.2 m cubes: replace each mesh by a small smooth globe at its centre."""
+def join(*parts):
+    pts, faces = [], []
+    for p, f in parts:
+        b = len(pts)
+        pts += list(p)
+        faces += [tuple(b + i for i in q) for q in f]
+    return pts, faces
+
+
+def remesh(o, geo, mat, smooth=False):
+    """Replace the mesh of o by geo = ((u, v, z) points, faces), stored in o's local frame, with the material mat."""
+    pts, faces = geo
+    inv = o.matrix_world.inverted()
+    me = bpy.data.meshes.new(o.name + "_SP2")
+    me.from_pydata([inv @ Vector(W(*p)) for p in pts], [], faces)
+    me.materials.append(mat)
+    me.polygons.foreach_set("use_smooth", [smooth] * len(me.polygons))
+    me.update()
+    o.data = me
+    for sl in o.material_slots:
+        sl.material = mat
+
+
+def ring_geo(cu, cv, z0, z1, r1, r0=0.0, n=48):
+    """Flat annulus r0..r1 from z0 to z1 (a disc when r0 is 0)."""
+    t = [2 * math.pi * k / n for k in range(n)]
+    rs = (r0, r1) if r0 > 0 else (r1,)
+    m = len(rs)
+    pts = [(cu + r * math.cos(a), cv + r * math.sin(a), z) for z in (z0, z1) for r in rs for a in t]
+    ix = lambda zi, ri, k: (zi * m + ri) * n + k % n
+    faces = [(ix(0, m - 1, k), ix(0, m - 1, k + 1), ix(1, m - 1, k + 1), ix(1, m - 1, k)) for k in range(n)]
+    if m == 2:
+        for k in range(n):
+            faces += [(ix(1, 0, k), ix(1, 1, k), ix(1, 1, k + 1), ix(1, 0, k + 1)),
+                      (ix(0, 0, k + 1), ix(0, 1, k + 1), ix(0, 1, k), ix(0, 0, k)),
+                      (ix(1, 0, k + 1), ix(0, 0, k + 1), ix(0, 0, k), ix(1, 0, k))]
+    else:
+        faces += [tuple(ix(1, 0, k) for k in range(n)), tuple(ix(0, 0, k) for k in range(n - 1, -1, -1))]
+    return pts, faces
+
+
+def torus_geo(cu, cv, cz, R, r, n=40, m=8):
+    pts = [(cu + (R + r * math.cos(b)) * math.cos(a), cv + (R + r * math.cos(b)) * math.sin(a), cz + r * math.sin(b))
+           for a in [2 * math.pi * i / n for i in range(n)] for b in [2 * math.pi * j / m for j in range(m)]]
+    faces = [(i * m + j, (i + 1) % n * m + j, (i + 1) % n * m + (j + 1) % m, i * m + (j + 1) % m)
+             for i in range(n) for j in range(m)]
+    return pts, faces
+
+
+def box_geo(u0, u1, v0, v1, z0, z1):
+    pts = [(u, v, z) for z in (z0, z1) for v in (v0, v1) for u in (u0, u1)]
+    return pts, [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
+
+
+def bowl_geo(cu, cv, z0, z1, R, n=32, k=6):
+    """Hemispherical bowl: pole at z0, rim of radius R at z1 closed by a flat lid."""
+    prof = [(R * math.sin(math.pi / 2 * i / k), z1 - (z1 - z0) * math.cos(math.pi / 2 * i / k)) for i in range(1, k + 1)]
+    pts = [(cu, cv, z0)] + [(cu + r * math.cos(2 * math.pi * j / n), cv + r * math.sin(2 * math.pi * j / n), z)
+                            for (r, z) in prof for j in range(n)]
+    faces = [(0, 1 + (j + 1) % n, 1 + j) for j in range(n)]
+    for i in range(k - 1):
+        a, b = 1 + i * n, 1 + (i + 1) * n
+        faces += [(a + j, a + (j + 1) % n, b + (j + 1) % n, b + j) for j in range(n)]
+    faces.append(tuple(1 + (k - 1) * n + j for j in range(n)))
+    return pts, faces
+
+
+def globes(bulbs, centres, r=0.05):
+    """The first-pass pendant bulbs are 0.2 m cubes: each becomes a small smooth globe at its new centre."""
     n = 0
-    for o in bulbs:
-        if o.type != "MESH" or not len(o.data.vertices):
+    for o, (cu, cv, cz) in zip(bulbs, centres):
+        if o.type != "MESH":
             continue
-        c = Vector(W(*ctr([o])))
+        c = Vector(W(cu, cv, cz))
         bm = bmesh.new()
         try:
             bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=r)
@@ -278,38 +346,54 @@ def globes(bulbs, r=0.055):
 
 
 def lobby(coll, g, log):
-    # floor seal: 2.6 m antique-brass rings on a dark marble field (the first pass laid a 4.6 m plain gold disc)
-    seal = [o for o in coll.all_objects if o.name.startswith("HOVD_Rotunda_Seal_")]
-    ring = g("HOVD_Rotunda_Seal_Gold_Ring_Outer")
-    e = ext([ring])
-    s = min(1.0, 1.3 / (max(e[1] - e[0], e[3] - e[2]) / 2))
-    c = ctr([ring])
-    xform(seal, (c[0], c[1], 0.0), (19.48, 5.95, 3.495), 0.0, s)
-    log["seal_scale"] = round(s, 3)
+    """Seal: a 2.6 m inlay (dark marble disc, two brass bands, the first-pass P scaled into the centre) in place of the
+    first-pass 4.5 m gold disc. Pendants: the first-pass parts rebuilt as a brass stem, a 1.1 m ring of eight globes
+    on four spokes and an alabaster bowl with a brass rim (the first pass hung 3.6 m saturated-gold rings)."""
     brass = new_mat("HOVD2_Antique_Brass", (0.50, 0.36, 0.17), 0.38, 1.0)[0]
     marble = mat_noise("HOVD2_Seal_Marble_Dark", (0.03, 0.05, 0.045), 0.15, 4.0, 0.3)
     alab = new_mat("HOVD2_Alabaster_Bowl", (0.85, 0.78, 0.62), 0.5, emit=(1.0, 0.88, 0.70), estr=1.5)[0]
-    med = g("HOVD_Rotunda_Seal_Medallion")
-    restyle([med], marble)
-    restyle([o for o in seal if o is not med], brass)
+    seal = [o for o in coll.all_objects if o.name.startswith("HOVD_Rotunda_Seal_")]
+    ring = g("HOVD_Rotunda_Seal_Gold_Ring_Outer")
+    e = ext([ring])
+    s0 = min(1.0, 1.3 / (max(e[1] - e[0], e[3] - e[2]) / 2))
+    c = ctr([ring])
+    xform(seal, (c[0], c[1], 0.0), (19.48, 5.95, 3.495), 0.0, s0)
+    cu, cv, z = 19.48, 5.95, 3.99  # lobby floor top
+    med, inner, p = g("HOVD_Rotunda_Seal_Medallion"), g("HOVD_Rotunda_Seal_Gold_Ring_Inner"), g("HOVD_Rotunda_Seal_Center_P")
+    remesh(med, ring_geo(cu, cv, z - 0.01, z + 0.003, 1.22), marble)
+    remesh(ring, ring_geo(cu, cv, z - 0.01, z + 0.005, 1.30, 1.22), brass)
+    remesh(inner, ring_geo(cu, cv, z - 0.01, z + 0.005, 0.96, 0.92), brass)
+    e = ext([p])
+    s = min(1.0, 0.45 / max(1e-6, max(e[1] - e[0], e[3] - e[2]) / 2))
+    xform([p], ((e[0] + e[1]) / 2, (e[2] + e[3]) / 2, e[4]), (cu, cv, z + 0.002), 0.0, s)
+    fit_z([p], z + 0.002, z + 0.006)
+    others = [o for o in seal if o not in (med, ring, inner)]
+    restyle(others, brass)
+    log["seal"] = {"group_scale": round(s0, 3), "P_scale": round(s, 3), "P_type": p.type,
+                   "brass": [o.name for o in others], "P_ext": [round(x, 3) for x in ext([p])]}
     bulbs = [o for o in coll.all_objects if o.name.startswith("HOVD_Chandelier_Bulb")]
-    groups = []
+    R, zr, v, d, h = 0.55, 7.10, 5.94, 0.008, 0.018
     for tag, tu in (("-5.0", 15.68), ("5.0", 23.28)):
         parts = [g(n % tag) for n in ("HOVD_Chandelier_Rod_%s", "HOVD_Chandelier_Ring1_%s",
                                       "HOVD_Chandelier_Ring2_%s", "HOVD_Chandelier_Bowl_%s", "HOVD_Rotunda_Light_%s")]
         c = ctr([parts[1]])
         mine = [b for b in bulbs if math.hypot(ctr([b])[0] - c[0], ctr([b])[1] - c[1]) < 3.0]
-        groups.append((parts, mine, c, tu))
-    for parts, mine, c, tu in groups:
-        e = ext([parts[1]])
-        s = min(1.0, 1.0 / (max(e[1] - e[0], e[3] - e[2]) / 2))
-        xform([p for p in parts if p] + mine, (c[0], c[1], 0.0), (tu, 5.94, 0.94), 0.0, s)
-        fit_z([parts[0]], ext([parts[1]])[5] - 0.01, 7.66)
+        mine.sort(key=lambda b: math.atan2(ctr([b])[1] - c[1], ctr([b])[0] - c[0]))
+        xform(parts + mine, (c[0], c[1], 0.0), (tu, v, 0.94), 0.0, 1.0)
+        remesh(parts[0], join(ring_geo(tu, v, 6.58, 7.62, h, n=12), ring_geo(tu, v, 7.60, 7.67, 0.09, n=24)), brass)
+        spokes = [box_geo(tu + h, tu + R, v - d, v + d, zr - d, zr + d),
+                  box_geo(tu - R, tu - h, v - d, v + d, zr - d, zr + d),
+                  box_geo(tu - d, tu + d, v + h, v + R, zr - d, zr + d),
+                  box_geo(tu - d, tu + d, v - R, v - h, zr - d, zr + d)]
+        remesh(parts[1], join(torus_geo(tu, v, zr, R, 0.016), *spokes), brass, True)
+        remesh(parts[2], torus_geo(tu, v, 6.58, 0.30, 0.014, 32, 8), brass, True)
+        remesh(parts[3], bowl_geo(tu, v, 6.36, 6.58, 0.30), alab, True)
         # the first-pass lamp sat inside the closed bowl (it lit only the bowl): hang it just below the bowl
-        set_loc(parts[4], tu, 5.94, ext([parts[3]])[4] - 0.22)
-        restyle(parts[:3], brass)  # rod and rings: antique brass instead of saturated gold
-        restyle([parts[3]], alab)  # glowing alabaster bowl
-        log["chandelier_%s" % tu] = {"scale": round(s, 3), "bulbs": len(mine), "globes": globes(mine)}
+        set_loc(parts[4], tu, v, 6.36 - 0.22)
+        k = max(1, len(mine))
+        cs = [(tu + R * math.cos(2 * math.pi * i / k), v + R * math.sin(2 * math.pi * i / k), zr + 0.066)
+              for i in range(k)]
+        log["chandelier_%s" % tu] = {"ring_diameter": 2 * R, "bulbs": len(mine), "globes": globes(mine, cs)}
     for k, (tu, tv, rot) in zip((1, 2, 3, 4), ((13.345, 3.6, 90), (13.345, 8.3, 90), (25.615, 3.6, -90),
                                               (25.615, 8.3, -90))):
         p, lt = g("HOVD_Portrait_%d" % k), g("HOVD_Portrait_Light_%d" % k)

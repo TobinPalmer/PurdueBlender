@@ -1,0 +1,783 @@
+{
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "52c7fae24234040146c0c2ceb5a93ba4b719f6c12b9468f41a9be58b36ac8aed",
+  "scene_name": "Building_beering_hall",
+  "collection_name": "Asset_beering_hall",
+  "total_scene_objects": 19,
+  "objects_in_collection": 19,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [],
+  "total_verts": 334068,
+  "total_faces": 199309,
+  "bounds_min": [
+    -37.4641,
+    -35.0206,
+    -0.25
+  ],
+  "bounds_max": [
+    38.8048,
+    42.5584,
+    36.15
+  ],
+  "size_m": [
+    76.2689,
+    77.579,
+    36.4
+  ],
+  "gis_max_dist_m": 0.968,
+  "gis_mean_dist_m": 0.222,
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "same_facing_zfighting_total": 336,
+  "same_facing_zfighting_ext": 173,
+  "same_facing_zfighting_int": 163,
+  "same_facing_zfighting_pairs": {
+    "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster": 165,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Terrazzo": 158,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Wall_Plaster": 7,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Wood_Oak": 2,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wall_Plaster": 2,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wall_Plaster": 1,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Rough": 1
+  },
+  "zfighting_samples": [
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.177,
+      "center": [
+        -21.84,
+        -33.75,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.177,
+      "center": [
+        -22.22,
+        41.24,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.113,
+      "center": [
+        -6.28,
+        -32.7,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.045,
+      "center": [
+        -4.14,
+        -32.75,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.145,
+      "center": [
+        -2.99,
+        -32.65,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.227,
+      "center": [
+        -1.9,
+        -32.48,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.304,
+      "center": [
+        -0.83,
+        -32.23,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.306,
+      "center": [
+        0.27,
+        -31.88,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.067,
+      "center": [
+        0.94,
+        -31.63,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.162,
+      "center": [
+        1.45,
+        -31.41,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.492,
+      "center": [
+        2.23,
+        -31.02,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.536,
+      "center": [
+        3.19,
+        -30.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.203,
+      "center": [
+        3.93,
+        -29.99,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.092,
+      "center": [
+        4.37,
+        -29.67,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.476,
+      "center": [
+        4.93,
+        -29.22,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.598,
+      "center": [
+        5.78,
+        -28.44,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.594,
+      "center": [
+        6.54,
+        -27.65,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.577,
+      "center": [
+        7.24,
+        -26.8,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.443,
+      "center": [
+        7.91,
+        -25.85,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.083,
+      "center": [
+        8.29,
+        -25.25,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.18,
+      "center": [
+        8.56,
+        -24.77,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.458,
+      "center": [
+        8.95,
+        -23.98,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.397,
+      "center": [
+        9.37,
+        -22.97,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.124,
+      "center": [
+        9.67,
+        -22.14,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.049,
+      "center": [
+        9.83,
+        -21.61,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.208,
+      "center": [
+        10.0,
+        -20.91,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.173,
+      "center": [
+        10.21,
+        -19.78,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.089,
+      "center": [
+        10.33,
+        -18.68,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.071,
+      "center": [
+        10.33,
+        -16.43,
+        0.0
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster",
+      "objs": [
+        "BRNG_Ext_Semicircle",
+        "BRNG_Ext_Semicircle"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.023,
+      "center": [
+        10.27,
+        -15.72,
+        0.0
+      ]
+    }
+  ],
+  "ext_glass_checked": 510,
+  "blocked_ext_glass_count": 0,
+  "blocked_ext_glass_samples": [],
+  "objects": [
+    {
+      "name": "AssetRoot_beering_hall",
+      "type": "EMPTY",
+      "parent": null
+    },
+    {
+      "name": "BRNG_Ext_WestWing",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 37824,
+      "faces": 20184,
+      "bmin": [
+        -37.464,
+        -35.021,
+        -0.012
+      ],
+      "bmax": [
+        -5.754,
+        42.558,
+        12.59
+      ]
+    },
+    {
+      "name": "BRNG_Ext_WestRoof",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 224,
+      "faces": 156,
+      "bmin": [
+        -37.464,
+        -34.878,
+        12.35
+      ],
+      "bmax": [
+        -5.754,
+        42.369,
+        15.22
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Semicircle",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 4302,
+      "faces": 2269,
+      "bmin": [
+        -7.05,
+        -33.433,
+        0.0
+      ],
+      "bmax": [
+        11.03,
+        3.971,
+        10.95
+      ]
+    },
+    {
+      "name": "BRNG_Ext_CourtyardConn",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 332,
+      "faces": 175,
+      "bmin": [
+        3.275,
+        -5.568,
+        -0.012
+      ],
+      "bmax": [
+        5.654,
+        4.014,
+        10.95
+      ]
+    },
+    {
+      "name": "BRNG_Ext_CentralTower",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 10920,
+      "faces": 4462,
+      "bmin": [
+        -26.5,
+        3.779,
+        12.53
+      ],
+      "bmax": [
+        -7.958,
+        22.397,
+        36.15
+      ]
+    },
+    {
+      "name": "BRNG_Ext_OfficeBar",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 33484,
+      "faces": 14549,
+      "bmin": [
+        -8.103,
+        3.875,
+        0.0
+      ],
+      "bmax": [
+        37.809,
+        22.797,
+        29.19
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Penthouse7",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 2394,
+      "faces": 1115,
+      "bmin": [
+        -8.115,
+        4.4,
+        24.65
+      ],
+      "bmax": [
+        33.377,
+        22.949,
+        30.97
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Rotunda",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 2164,
+      "faces": 1904,
+      "bmin": [
+        28.837,
+        3.999,
+        24.73
+      ],
+      "bmax": [
+        37.877,
+        13.039,
+        29.245
+      ]
+    },
+    {
+      "name": "BRNG_Ext_NETower",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 1404,
+      "faces": 651,
+      "bmin": [
+        29.086,
+        15.852,
+        0.0
+      ],
+      "bmax": [
+        38.805,
+        22.671,
+        31.72
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor1",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 56980,
+      "faces": 36699,
+      "bmin": [
+        -36.067,
+        -33.481,
+        -0.25
+      ],
+      "bmax": [
+        37.266,
+        40.972,
+        3.93
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor2",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 46948,
+      "faces": 30446,
+      "bmin": [
+        -36.067,
+        -33.481,
+        3.97
+      ],
+      "bmax": [
+        37.266,
+        40.972,
+        8.06
+      ]
+    },
+    {
+      "name": "BRNG_Int_BRNG2280_Auditorium",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 18744,
+      "faces": 14060,
+      "bmin": [
+        -6.961,
+        -32.815,
+        3.97
+      ],
+      "bmax": [
+        10.03,
+        -5.495,
+        10.0
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor3",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 44192,
+      "faces": 28321,
+      "bmin": [
+        -36.067,
+        -33.481,
+        8.08
+      ],
+      "bmax": [
+        37.266,
+        40.972,
+        12.18
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor4",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 17668,
+      "faces": 10418,
+      "bmin": [
+        -25.971,
+        4.309,
+        12.23
+      ],
+      "bmax": [
+        37.266,
+        22.079,
+        16.33
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor5",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 17668,
+      "faces": 10418,
+      "bmin": [
+        -25.971,
+        4.309,
+        16.37
+      ],
+      "bmax": [
+        37.266,
+        22.079,
+        20.48
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor6",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 17668,
+      "faces": 10418,
+      "bmin": [
+        -25.971,
+        4.309,
+        20.52
+      ],
+      "bmax": [
+        37.266,
+        22.079,
+        24.53
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor7_Vision21",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 11544,
+      "faces": 7706,
+      "bmin": [
+        -25.76,
+        4.479,
+        24.57
+      ],
+      "bmax": [
+        37.397,
+        22.068,
+        28.55
+      ]
+    },
+    {
+      "name": "BRNG_Int_Stairwells",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "verts": 9608,
+      "faces": 5358,
+      "bmin": [
+        -15.712,
+        -32.338,
+        -0.25
+      ],
+      "bmax": [
+        38.127,
+        39.898,
+        28.946
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "z0_bottom_overlaps": 91,
+  "above_ground_wall_overlaps": 741,
+  "wall_samples": [
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (26.67,20.01,10.80) n=(0.63,-0.78,0.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (2.58,-18.62,9.30) n=(-0.78,-0.63,0.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (34.38,10.45,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (32.24,13.10,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (30.95,14.70,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (29.67,16.29,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (28.38,17.89,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (27.09,19.48,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (25.77,21.12,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (24.46,22.75,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (23.17,24.35,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (21.88,25.95,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (20.60,27.54,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (19.31,29.14,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (17.16,31.80,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (3.88,-17.57,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (5.07,-16.61,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (6.91,-15.12,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (8.34,-13.98,18.59) n=(0.00,0.00,1.00)",
+    "RHPH_Exterior_Shell[RHPH_Brick_Exterior] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (9.73,-12.85,18.59) n=(0.00,0.00,1.00)"
+  ]
+}

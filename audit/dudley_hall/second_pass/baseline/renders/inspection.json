@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/dudley_hall/second_pass/baseline/dudley_hall.blend",
+  "asset_sha256": "1dc6c925c239e64a4333adf4e57844dbefaa48f43bce49f49499cbf65fc71ea5",
+  "collection": "Asset_dudley_hall",
+  "object_count": 6,
+  "mesh_objects": 6,
+  "bounds_min": [
+    159.34933471679688,
+    -42.97636032104492,
+    0.0
+  ],
+  "bounds_max": [
+    256.6207275390625,
+    -10.635170936584473,
+    16.0
+  ],
+  "size_m": [
+    97.27139282226562,
+    32.341190338134766,
+    16.0
+  ],
+  "blender": "5.3.0"
+}

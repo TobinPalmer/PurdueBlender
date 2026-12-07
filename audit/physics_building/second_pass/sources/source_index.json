@@ -1,0 +1,131 @@
+{
+  "building_id": "physics_building",
+  "display_name": "Physics Building (PHYS)",
+  "address": "525 Northwestern Avenue, West Lafayette, IN 47907",
+  "gis_fid": 273,
+  "asset_path": "modular/buildings/physics_building_phys_3bf42f3.blend",
+  "export_collection": "Asset_physics_building",
+  "placement_origin_xy_m": [20.732372, 300.324127],
+  "local_coordinates": true,
+  "compiled_date": "2026-12-07",
+  "exterior_sources": [
+    {
+      "id": "EXT-01",
+      "file": "research/second_pass/buildings/physics_building/sources/purdue_physics_facade_contact.jpg",
+      "url": "https://www.physics.purdue.edu/xia/images/purduephysics.jpeg",
+      "provider": "Purdue University Dept. of Physics & Astronomy (Xia Lab)",
+      "retrieved_date": "2026-10-30",
+      "source_date": "undated contemporary",
+      "facade": "NE Northwestern Ave main 19-bay frontage (8+3+8), 3 glass-block columns, PHYSICS frieze, 3 Art Deco limestone canopies, NW addition edge"
+    },
+    {
+      "id": "EXT-02",
+      "file": "audit/physics_building/second_pass/sources/photos/wiki_phys_2016_01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Physics_Building_Purdue_University_2016_01.jpg",
+      "provider": "Wikimedia Commons",
+      "retrieved_date": "2026-12-07",
+      "source_date": "2016",
+      "facade": "High-resolution frontal closeup of NE main entrance: 3 fluted glass-block columns, 4 stepped Art Deco limestone crests above PHYSICS, 4 Greek-key square plaques, 3 fluted door hoods with crest finials, verdigris copper cornice with dentils, red barrel clay tiles"
+    },
+    {
+      "id": "EXT-03",
+      "file": "research/second_pass/buildings/physics_building/sources/purdue_physics_event_2022.jpg",
+      "url": "https://events.purdue.edu/physics_building",
+      "provider": "Purdue University Events",
+      "retrieved_date": "2026-10-30",
+      "source_date": "2022-06",
+      "facade": "NE-SE oblique from Northwestern Ave showing SE return wing, 2F glazed diagonal-truss MSEE skybridge, and 1960s NW addition"
+    },
+    {
+      "id": "EXT-04",
+      "file": "audit/physics_building/second_pass/sources/photos/henneman_2019_phys.jpg",
+      "url": "https://henneman.com/work/purdue-university-physics-building/",
+      "provider": "Henneman Engineering",
+      "retrieved_date": "2026-12-07",
+      "source_date": "2019",
+      "facade": "Crisp oblique of SE return (5 bays NE of skybridge + portal beneath skybridge), diagonal-truss glazed MSEE skybridge with pitched dark bronze roof, full 19-bay NE facade, and 1960s NW addition behind trees"
+    },
+    {
+      "id": "EXT-05",
+      "file": "audit/physics_building/second_pass/sources/photos/wiki_phys_historic_77516.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Physics_building,_Purdue_University,_West_Lafayette,_Indiana_(77516).jpg",
+      "provider": "Wikimedia Commons (Tichnor Brothers archival postcard)",
+      "retrieved_date": "2026-12-07",
+      "source_date": "c. 1942-1945",
+      "facade": "Complete 15-bay SE elevation (before 1980s MSEE skybridge) showing 3-bay central limestone-framed SE entrance stoop and stepped Art Deco crests along 2F limestone belt"
+    },
+    {
+      "id": "EXT-06",
+      "file": "research/second_pass/buildings/physics_building/sources/aerial_world_imagery.png",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Esri World Imagery",
+      "retrieved_date": "2026-10-30",
+      "source_date": "contemporary ortho",
+      "facade": "Overhead roof & wing plan: 1941 NE/SE red-tile perimeter around light-gray flat strips, lower flat-roofed PHYS 112/114 SE lecture hall block, open central brick courtyard lightwell, 1960s NW block hipped red-tile skirt around broad light-gray flat roof + central raised penthouse, SW Mall white entrance canopy, MSEE skybridge"
+    },
+    {
+      "id": "EXT-07",
+      "file": "research/second_pass/buildings/physics_building/sources/purdue_footprint.json",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D273&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
+      "provider": "Purdue University GIS (FID 273)",
+      "retrieved_date": "2026-10-30",
+      "source_date": "2026-10-30",
+      "facade": "Exact 33-vertex exterior footprint ring (5,158.85 m2, axis -50.80 deg)"
+    },
+    {
+      "id": "EXT-08",
+      "file": "research/second_pass/buildings/physics_building/sources/lidar_crop_summary.json",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Statewide 3DEP QL2 LiDAR (tiles 29951885 & 30001885)",
+      "retrieved_date": "2026-10-30",
+      "source_date": "2018-04-20",
+      "facade": "Vertical envelope constraints: tile 30001885 p50=16.58m / p90=17.60m / p99=18.24m (1941 main roof); tile 29951885 p50=17.86m / p90=18.99m / p99=19.97m (NW addition + mechanical penthouse)"
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "INT-01",
+      "file": "audit/physics_building/second_pass/sources/photos/primelab_interior_w2.jpg",
+      "url": "https://www.physics.purdue.edu/primelab/images/home-slider/w2.jpg",
+      "provider": "Purdue PRIME Lab",
+      "retrieved_date": "2026-12-07",
+      "source_date": "contemporary",
+      "room": "Ground-floor PRIME Lab Tandem Van de Graaff Accelerator Vault (giant ribbed red-orange pressure vessel, stainless beamline flange, cream vault walls, linear overhead lighting)"
+    },
+    {
+      "id": "INT-02",
+      "file": "audit/physics_building/second_pass/sources/photos/primelab_interior_2.jpg",
+      "url": "https://www.physics.purdue.edu/primelab/images/home-slider/2.jpg",
+      "provider": "Purdue PRIME Lab",
+      "retrieved_date": "2026-12-07",
+      "source_date": "contemporary",
+      "room": "PRIME Lab accelerator mass spectrometry schematic: ion source, injector magnet, red-orange tandem accelerator tank on pedestals, analyzing & switching magnets, detector beamlines"
+    },
+    {
+      "id": "INT-03",
+      "url": "https://www.purdue.edu/registrar/faculty/scheduling/classroom_features.html",
+      "provider": "Purdue Office of the Registrar",
+      "retrieved_date": "2026-12-07",
+      "source_date": "current",
+      "room": "PHYS 112 (269 fixed tiered seats, 30-ft AV screen, dual projection, wheelchair behind row 7) & PHYS 114 (276 fixed tiered seats, 30-ft AV screen, dual projection, rear wheelchair seating)"
+    },
+    {
+      "id": "INT-04",
+      "url": "https://www.physics.purdue.edu/academic-programs/undergraduate/index.html",
+      "provider": "Purdue Dept. of Physics & Astronomy",
+      "retrieved_date": "2026-12-07",
+      "source_date": "current",
+      "room": "Programmatic floor inventory: Ground PRIME Lab (down main front stairs, left to double glass doors) & Machine Shop; 1F PHYS 112/114, Student Commons, ITaP Labs 116/117, Advising; 2F PHYS 290 Help Center, PHYS 236 SPS Lounge, Physics Reading Room, MSEE Skybridge; 3F True-to-Size CERN CMS Detector Mural, Faculty Offices & Seminar Room"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "file": "registrar.jpg (excluded, not retained)",
+      "reason": "Located on Purdue Physics Campus Resources page as the Office of the Registrar card link; does not depict Physics Building and must not be used for any Gothic arch."
+    }
+  ],
+  "uncertainties": [
+    "No ground-level photo of the SW Engineering Mall / courtyard elevation or NW Armstrong end elevation was publicly retrievable; their window schedules, SW concrete entrance canopy, NW ADA platform-lift vestibule, and SW loading docks are derived from Esri aerial imagery, Purdue accessibility/BEP descriptions, and architectural continuity with the documented 1941/1960s wings.",
+    "Exact interior partition wall coordinates remain programmatically grounded in Purdue Physics room inventories, Registrar capacities for PHYS 112/114, PRIME Lab photographs, and evacuation-route program summaries rather than CAD blueprints."
+  ]
+}
