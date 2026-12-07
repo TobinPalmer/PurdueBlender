@@ -81,3 +81,17 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - Deferred to r10 (Concerns): rear entrance has 4 door pairs (r2 reading of user photo 2) vs README row 185 "2-door-pair
   vestibule" -- check both user rear photos first; east-tip ENE curtain-wall wrap; inner roof penthouse; W3 terrace;
   sloped cap soffit.
+
+## State 2026-12-07T22:31Z (supersedes the 19:45Z entry)
+
+- task-1613 was cancelled at 19:51Z before it got a slot, and the server restarted at 22:10Z. The coordinator committed the
+  uncommitted interior WIP as 8ff38059, including `neil_armstrong_hall.blend` (an unreviewed int2 build, not a revision)
+  and `r09/wip/`.
+- The same job was re-queued as task-1975 at 22:29Z and got a slot at once (Blender log
+  `.git/next30/logs/blender_neil_armstrong_hall_20261207_172907_38520.log`). The builders equal 3b29271e (checked with
+  git diff before the launch). It builds and saves the asset, then `final_pass.py` renders the sets
+  check, fresh, interior, plans, matched and views (1000 px, 24 samples).
+- If it is lost again, re-run the same command (see the task-1613 command in the 19:45Z entry's job; the sets and
+  arguments are unchanged). Then: verify the log and check views, copy the builders to `*_r09.py` from 3b29271e, build
+  the comparison sheets (`tools/sheets.py r09/sheet_pairs.json r09/comparisons`), update the docs, commit, and start the
+  primary review_r03.
