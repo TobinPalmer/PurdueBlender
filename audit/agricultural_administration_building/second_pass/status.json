@@ -27,13 +27,20 @@
   "phase": "building",
   "current_revision": "baseline",
   "current_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+  "r01_builder_sha256": "bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19",
   "pending_jobs": [
-    "r01 chain A (main lane, re-queued 17:35 EST after the 17:10 server restart; position 11 of 28 at 18:24): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:34 EST with the photo-based north centre, sha256 5a077197569b96bc20490b1a299b4f0af511a0cb81f92540f044b791561cf0d5 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
-    "r01 chain B (main lane, re-queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), review views SW/roof/eye_*, 13 close-ups (north_portal re-aimed, north_window added)"
+    "r01 chain A (main lane, queued 17:35 EST after the 17:10 server restart; position 7 of 28 at 18:57, not started): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:58 EST with research answer 2 applied, sha256 bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
+    "r01 chain B (main lane, queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy (needs r01/build_record.json)"
   ],
-  "builder_dry_runs": ["express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
-    "express-lane in-memory builds 18:28-18:35 EST (r01 re-frozen builder, chain A --dry with the pin and chain B --dry): 20 objects (new AGAD_Inscription, 1176 verts), all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8; inscription orientation checked from exported vertices (reads left to right from the north)"],
-  "research_requests": ["REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum (photos ~2.3 m entablature vs dossier 3.01 m), (c) modillions 0.30 @ 0.60, (d) pediment width; awaiting ANSWER 2. r01 uses the dossier datum with the north composition mapped by 0.923 (fallback stated in the request)"],
+  "builder_dry_runs": [
+    "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
+    "express-lane in-memory builds 18:28-18:35 EST (r01 frozen 5a077197, superseded): 20 objects, footprint ring exact, bounds unchanged; inscription orientation checked from exported vertices",
+    "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north"
+  ],
+  "research_requests": [
+    "REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum, (c) modillions 0.30 @ 0.60, (d) pediment width",
+    "ANSWER 2 received 18:38 EST (research commits 1bedff0d, 52e50fce): all of (a)-(d) applied in the r01 builder re-frozen 18:58 EST (sha bd7c13b3). One deviation: pediment wing blocks at 15.85 instead of ~15.55 (modeler S03/S09 crops read >= 15.9); research lead asked to re-check (non-blocking)"
+  ],
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -43,5 +50,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T23:40:00Z"
+  "updated_at": "2026-12-08T00:00:00Z"
 }
