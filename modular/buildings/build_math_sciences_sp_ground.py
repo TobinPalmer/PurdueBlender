@@ -60,13 +60,13 @@ def build_ground():
         g.box(W, SZ_W, SZ_W + 0.5, yc - 0.25, yc + 0.25, 0.0, 2.95, skip=("-z", "+z"))
         g.box(W, SZ_E - 0.5, SZ_E, yc - 0.25, yc + 0.25, 0.0, 2.95, skip=("-z", "+z"))
     # storefronts
-    Fw = Facade((-4.30, 12.40), (-4.30, -20.2))
-    storefront(Fw, g, 0.0, Fw.L, 0.0, 2.95, doors=(12.40 - (-16.6), 12.40 - (-4.4)))
+    Fw = Facade((-4.30, 11.9), (-4.30, -20.2))
+    storefront(Fw, g, 0.0, Fw.L, 0.0, 2.95, doors=(11.9 - (-16.6), 11.9 - (-4.4), 11.9 - 10.45))
     Fe = Facade((16.10, -20.2), (16.10, 12.0))
     storefront(Fe, g, 0.0, Fe.L, 0.0, 2.95, doors=(-4.4 + 20.2, 1.7 + 20.2))
     # solid white end bays / ground boxes
     g.box(W, SZ_W, -4.30, -21.46, -20.2, 0.0, 2.95, skip=("-z",))
-    g.box(W, SZ_W, -4.30, 12.40, SZ_N, 0.0, 2.95, skip=("-z",))
+    g.box(W, SZ_W, -4.30, 11.9, SZ_N, 0.0, 2.95, skip=("-z",))  # closes the arcade end at the vestibule's north line
     g.box(W, 16.10, SZ_E, -27.05, -20.2, 0.0, 4.40, skip=("-z",))
     g.box(W, 16.10, SZ_E, 12.0, SZ_N, 0.0, 2.95, skip=("-z",))
     g.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
@@ -112,6 +112,8 @@ def build_ground():
     for A, B, dr in [((nx0, ny1), (nx0, ny0), (1.45,)), ((nx0, ny0), (nx1, ny0), ()), ((nx1, ny1), (nx0, ny1), ())]:
         Fv = Facade(A, B)
         storefront(Fv, g, 0.0, Fv.L, 0.0, 2.90, pitch=1.45, doors=dr)
+    Fv = Facade((nx1, ny0), (-4.30, ny0))  # vestibule closure under the canopy, back to the storefront line
+    storefront(Fv, g, 0.0, Fv.L, 0.0, 2.95, pitch=1.25)
     # --- neck: enclosed glazed link ---
     kx0, kx1, ky0, ky1 = -2.64, 15.0, CB_N, 18.08
     g.box(W, kx0, kx1, ky0, ky1, 3.40, 4.40, skip=("-z", "-y", "+y"), mats={"+z": M["membrane"]})

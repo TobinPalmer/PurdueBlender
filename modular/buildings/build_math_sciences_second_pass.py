@@ -31,6 +31,30 @@ def _exec(name):
 rep = {"revision": REV, "base_sha256": BASE_SHA, "deleted": [], "moved": {}, "clamped": [], "hidden": [],
        "rebuilt_slabs": [], "reparented": [], "url_props_cleaned": [], "materials_assigned": [], "notes": []}
 
+
+# Blender 5.x keeps matrix_world at runtime only; objects disabled in viewports are not evaluated on load, so their
+# matrix_world is identity (stale). All transform work below uses the saved parent chain instead.
+def true_world(o):
+    if o.parent is None:
+        return o.matrix_basis.copy()
+    return true_world(o.parent) @ o.matrix_parent_inverse @ o.matrix_basis
+
+
+def set_world(o, W):
+    if o.parent is None:
+        o.matrix_basis = W
+    else:
+        o.matrix_basis = (true_world(o.parent) @ o.matrix_parent_inverse).inverted() @ W
+
+
+def anc_in(o, names):
+    p = o.parent
+    while p is not None:
+        if p.name in names:
+            return True
+        p = p.parent
+    return False
+
 cur = bpy.data.filepath
 if not cur or not os.path.exists(cur) or sha256(cur) != BASE_SHA:
     if sha256(CACHE_BASE) != BASE_SHA:
@@ -53,12 +77,20 @@ DELETE = [r"^MATH_SP_", r"^MATH_Ground_Slab", r"^MATH_Corner_Tower", r"^MATH_End
 DRX = re.compile("|".join(DELETE))
 dels = [o for o in bpy.data.objects if DRX.match(o.name)]
 dset = {o.name for o in dels}
+dev = []
+for o in bpy.data.objects:  # sanity: saved-chain matrix vs evaluated matrix for evaluated (viewport-enabled) objects
+    if not o.hide_viewport and o.parent_type == "OBJECT" and not o.constraints:
+        d = max(abs(true_world(o)[i][j] - o.matrix_world[i][j]) for i in range(4) for j in range(4))
+        if d > 1e-3:
+            dev.append(o.name)
+rep["true_world_vs_evaluated_mismatch"] = dev[:50]
+rep["objects_with_constraints_or_nonobject_parent"] = [o.name for o in bpy.data.objects if o.constraints or (o.parent and o.parent_type != "OBJECT")]
 for o in bpy.data.objects:
     if o.name not in dset and o.parent is not None and o.parent.name in dset:
-        mw = o.matrix_world.copy()
+        mw = true_world(o)
         o.parent = ROOT
         o.matrix_parent_inverse = Matrix.Identity(4)
-        o.matrix_world = mw
+        set_world(o, mw)
         rep["reparented"].append(o.name + " (parent deleted)")
 for o in dels:
     rep["deleted"].append(o.name)
@@ -74,9 +106,9 @@ def move_set(key, regex, delta):
     T = Matrix.Translation(Vector(delta))
     moved = []
     for o in objs:
-        if o.parent is not None and o.parent.name in names:
+        if anc_in(o, names):
             continue
-        o.matrix_world = T @ o.matrix_world.copy()
+        set_world(o, T @ true_world(o))
         moved.append(o.name)
     VL.update()
     rep["moved"][key] = {"delta_m": list(delta), "regex": regex, "top_level_moved": moved, "set_size": len(objs)}
@@ -90,7 +122,8 @@ for o in bpy.data.objects:
     if o.type == "MESH" and re.match(r"^MATH_10th_(Floor_Walnut_Parquet|Ceiling|Feature_Wall_(North|South))", o.name):
         if o.data.users > 1:
             o.data = o.data.copy()
-        mw, mi = o.matrix_world, o.matrix_world.inverted()
+        mw = true_world(o)
+        mi = mw.inverted()
         for v in o.data.vertices:
             w = mw @ v.co
             w.x = min(max(w.x, -2.30), 14.15)
@@ -124,16 +157,48 @@ for o in list(bpy.data.objects):
     o.data = me
     o.parent = ROOT
     o.matrix_parent_inverse = Matrix.Identity(4)
-    o.matrix_world = Matrix.Identity(4)
+    set_world(o, Matrix.Identity(4))
     rep["rebuilt_slabs"].append(o.name)
 
 for o in COLL.all_objects:
     if o is not ROOT and o.parent is None:
-        mw = o.matrix_world.copy()
+        mw = true_world(o)
         o.parent = ROOT
         o.matrix_parent_inverse = Matrix.Identity(4)
-        o.matrix_world = mw
+        set_world(o, mw)
         rep["reparented"].append(o.name)
+VL.update()
+
+# hidden (viewport-disabled / render-hidden) meshes: bake the saved world transform into single-user mesh data and
+# give them an identity world, so any tool that reads matrix_world after a fresh open gets their true position.
+LBX = {"x": (-18.80, 18.57), "y": (-34.18, 33.80), "z": (0.0, 42.9)}
+rep["hidden_baked"], rep["hidden_clamped"] = [], []
+for o in list(COLL.all_objects):
+    if o is ROOT or not (o.hide_viewport or o.hide_render):
+        continue
+    if o.type != "MESH" or o.children:
+        rep["notes"].append("hidden object not baked: %s (%s, %d children)" % (o.name, o.type, len(o.children)))
+        continue
+    W = true_world(o)
+    if o.data.users > 1:
+        o.data = o.data.copy()
+    o.data.transform(W, shape_keys=True)
+    if W.determinant() < 0:
+        o.data.flip_normals()
+    out = False
+    for v in o.data.vertices:
+        c = v.co.copy()
+        v.co.x = min(max(c.x, LBX["x"][0]), LBX["x"][1])
+        v.co.y = min(max(c.y, LBX["y"][0]), LBX["y"][1])
+        v.co.z = min(max(c.z, LBX["z"][0]), LBX["z"][1])
+        out = out or (v.co - c).length > 1e-6
+    o.data.update()
+    if o.parent is not None:
+        o.matrix_parent_inverse = true_world(o.parent).inverted()
+    o.matrix_basis = Matrix.Identity(4)
+    rep["hidden_baked"].append(o.name)
+    if out:
+        rep["hidden_clamped"].append(o.name)
 VL.update()
 
 ref = bpy.data.collections.get("Reference_Incompatible_Geometry_math_sciences")
@@ -179,7 +244,7 @@ _m("paving", principled(PFX + "Paving_Concrete", (0.42, 0.41, 0.39), 0.85))
 _m("terrazzo", principled(PFX + "Floor_Terrazzo", (0.48, 0.46, 0.43), 0.4))
 _m("joint", principled(PFX + "Brick_Joint_Dark", (0.10, 0.07, 0.06), 0.9))
 _m("int_wall", principled(PFX + "Int_Wall_Light", (0.60, 0.58, 0.54), 0.8))
-_m("int_ceiling", principled(PFX + "Int_Ceiling_Lit", (0.70, 0.70, 0.68), 0.8, 0.0, 0.5, (1.0, 0.95, 0.85), 0.12))
+_m("int_ceiling", principled(PFX + "Int_Ceiling_Lit", (0.70, 0.70, 0.68), 0.8, 0.0, 0.5, (1.0, 0.95, 0.85), 0.045))
 _m("blind", principled(PFX + "Int_Blind", (0.62, 0.62, 0.60), 0.7))
 
 # ---------------------------------------------------------------- 4. exterior + glazing support
@@ -197,17 +262,22 @@ for o in COLL.all_objects:
 # ---------------------------------------------------------------- 5. checks, purge, save
 VL.update()
 mn, mx = [1e9] * 3, [-1e9] * 3
+amn, amx = [1e9] * 3, [-1e9] * 3
 for o in COLL.all_objects:
-    if o.type != "MESH" or o.hide_render:
+    if o.type != "MESH":
         continue
-    for c in o.bound_box:
-        w = o.matrix_world @ Vector(c)
+    W = true_world(o)
+    pts = [W @ v.co for v in o.data.vertices] if (o.hide_viewport or o.hide_render) else [W @ Vector(c) for c in o.bound_box]
+    for w in pts:
         for i in range(3):
-            mn[i], mx[i] = min(mn[i], w[i]), max(mx[i], w[i])
+            amn[i], amx[i] = min(amn[i], w[i]), max(amx[i], w[i])
+            if not o.hide_render:
+                mn[i], mx[i] = min(mn[i], w[i]), max(mx[i], w[i])
 rep["bounds_world"] = {"min": [round(v, 3) for v in mn], "max": [round(v, 3) for v in mx]}
+rep["bounds_world_incl_hidden"] = {"min": [round(v, 3) for v in amn], "max": [round(v, 3) for v in amx]}
 LB = {"x": [-18.815, 18.58], "y": [-34.19, 33.805], "z": [0.0, 42.9]}
-rep["within_manifest_bounds"] = (mn[0] >= LB["x"][0] - 0.01 and mx[0] <= LB["x"][1] + 0.01 and mn[1] >= LB["y"][0] - 0.01
-                                 and mx[1] <= LB["y"][1] + 0.01 and mx[2] <= LB["z"][1] + 0.01)
+rep["within_manifest_bounds"] = (amn[0] >= LB["x"][0] - 0.01 and amx[0] <= LB["x"][1] + 0.01 and amn[1] >= LB["y"][0] - 0.01
+                                 and amx[1] <= LB["y"][1] + 0.01 and amn[2] >= LB["z"][0] - 0.01 and amx[2] <= LB["z"][1] + 0.01)
 
 
 def anc(o):

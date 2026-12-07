@@ -19,7 +19,7 @@
       "id": "LIDAR2018",
       "title": "Indiana statewide LiDAR 2018, tile in2018_29951885_12 (COPC), clipped to the building",
       "provider": "Indiana Geographic Information Office / USGS 3DEP distribution",
-      "url": "https://registry.opendata.aws/in-lidar/ (tile in2018_29951885_12)",
+      "url": "Indiana 2018 statewide LiDAR delivery (IndianaMap/IGIO tile index; COPC tile in2018_29951885_12.copc.laz, NAD83(HARN) Indiana West ftUS + NAVD88; avg point spacing ~0.47 m)",
       "author": "State of Indiana", "license": "public domain / open data",
       "retrieved": "2026-10-30 (clip retained by first pass); re-analysed 2026-12-07", "capture_date": "2018-04-20",
       "shows": ["roof heights: central coping 37.1, central roof 36.48, side-zone roof ~33.0 / coping 33.3-33.4", "35.5 m side-zone element", "penthouse screen to 40.5, plant ~39.6", "east canopy extent to x 19.6", "south projection 4.4-7.6", "north wing 5.76-5.92"],

@@ -115,7 +115,7 @@ def build_tower():
             yc = -15.12 + 0.608 * i  # band y -15.3..2.7 (HIST824 top crop)
             for zc in (34.0, 34.6, 35.2, 35.8):
                 u = uy(yc)
-                h = (u - 0.18, u + 0.18, zc - 0.18, zc + 0.18)
+                h = (u - 0.21, u + 0.21, zc - 0.21, zc + 0.21)
                 holes.append(h)
                 F.reveal(win, M["louvre"], *h, 0.0, 0.10)
                 F.rect(win, M["louvre"], *h, depth=0.10)
@@ -171,12 +171,17 @@ def build_tower():
     rf.box(M["hvac_dark"], PX0 + 0.5, PX1 - 0.5, -23.3, -20.7, CB_DECK, 38.6, skip=("-z",))
     rf.box(M["screen"], PX0 + t, PX1 - t, 4.6, 4.75, CB_DECK, PTOP - 0.1, skip=("-z",))
     rf.hrect(M["membrane"], PX0 + t, PX1 - t, 4.75, PY1 - t, PTOP - 0.1)
-    # side-zone 35.5 m element (LiDAR 2018: continuous, top ~35.5; z20 aerial: thin light line at x ~-4.9..-4.6)
-    # modelled as a thin light ribbed screen + low rungs to the central block at the module boundaries.
+    # side-zone 35.5 m element (LiDAR 2018: continuous, top ~35.5; z20 aerial: thin light line ~0.3 m wide at
+    # x ~-4.9..-4.6 west / 16.3..16.6 east, light "rungs" to the central block at the module boundaries).
+    # Only its top is evidenced, so it is modelled as the lighter reading: a light ribbed rail/duct (0.30 x 0.45 m)
+    # on slender posts at the module boundaries and ends, with low rungs to the central wall.
     # Nature unverified (human-review item).
     for (xc, cx0, cx1) in [(-4.75, -4.60, CB_W), (16.45, CB_E, 16.30)]:
-        rf.box(M["screen"], xc - 0.15, xc + 0.15, SZ_S + 0.40, SZ_N - 0.40, SZ_DECK, 35.45, skip=("-z", "+z"))
-        rf.box(M["metal"], xc - 0.18, xc + 0.18, SZ_S + 0.37, SZ_N - 0.37, 35.45, 35.52, skip=("-z",))
+        y0, y1 = SZ_S + 0.40, SZ_N - 0.40
+        rf.box(M["screen"], xc - 0.15, xc + 0.15, y0, y1, 35.00, 35.45, skip=("+z",))
+        rf.box(M["metal"], xc - 0.18, xc + 0.18, y0 - 0.03, y1 + 0.03, 35.45, 35.52)
+        for yp in [y0 + 0.10] + MODB + [y1 - 0.10]:
+            rf.box(M["metal"], xc - 0.07, xc + 0.07, yp - 0.07, yp + 0.07, SZ_DECK, 35.00, skip=("-z", "+z"))
         for yc in MODB:
             rf.box(M["curb"], cx0, cx1, yc - 0.12, yc + 0.12, SZ_DECK, SZ_DECK + 0.40, skip=("-z",))
     objs = []
