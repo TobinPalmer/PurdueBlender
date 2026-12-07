@@ -1,0 +1,286 @@
+
+
+# ----------------------------------------------------------------------------------------------
+# Small carved pieces shared by the west face and the portico
+# ----------------------------------------------------------------------------------------------
+
+def disc(acc, face, cu, cz, r, d0, d1, mat, n=14):
+    pts = [(cu + r * math.cos(2 * math.pi * k / n), cz + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    face.prism(acc, pts, d0, d1, mat)
+
+
+def ionic_capital(acc, face, uc, w, z0, h, d0, proud):
+    """Simplified Ionic capital: echinus with egg-and-dart, volute cushion, two spiral volutes, abacus."""
+    d1 = d0 + proud
+    face.box(acc, uc - w / 2 - 0.10, uc + w / 2 + 0.10, d0, d1 + 0.07, z0 + h - 0.08, z0 + h, 'lime_carved')
+    face.box(acc, uc - w / 2 - 0.06, uc + w / 2 + 0.06, d0, d1 + 0.035, z0 + h * 0.42, z0 + h - 0.08,
+             'lime_carved')
+    face.box(acc, uc - w / 2 + 0.03, uc + w / 2 - 0.03, d0, d1 + 0.05, z0, z0 + h * 0.42, 'lime_carved')
+    ne = max(3, int(w / 0.14))
+    for k in range(ne):
+        u = uc - w / 2 + 0.06 + (w - 0.12) * (k + 0.5) / ne
+        disc(acc, face, u, z0 + h * 0.21, 0.045, d1 + 0.05, d1 + 0.075, 'lime_carved', 8)
+    r = h * 0.36
+    for s in (-1, 1):
+        cu = uc + s * (w / 2 - r * 0.15)
+        cz = z0 + h * 0.46
+        disc(acc, face, cu, cz, r, d1, d1 + 0.07, 'lime_carved', 16)
+        disc(acc, face, cu, cz, r * 0.62, d1 + 0.07, d1 + 0.095, 'lime_carved', 14)
+        disc(acc, face, cu, cz, r * 0.24, d1 + 0.095, d1 + 0.12, 'lime_carved', 10)
+    face.box(acc, uc - w / 2 - 0.02, uc + w / 2 + 0.02, d0, d1 + 0.04, z0 - 0.07, z0, 'lime_carved')
+
+
+def shell(acc, face, uc, zb, r, d0, d1, mat='lime_carved', n=9):
+    """Scallop shell / fan (half disc with ribs) standing on z = zb."""
+    pts = [(uc, zb)]
+    for k in range(n * 2 + 1):
+        a = math.pi * k / (n * 2)
+        pts.append((uc + r * math.cos(a), zb + r * math.sin(a)))
+    face.prism(acc, pts, d0, d1, mat)
+    for k in range(1, n):
+        a = math.pi * k / n
+        u1, z1 = uc + r * 0.95 * math.cos(a), zb + r * 0.95 * math.sin(a)
+        acc.beam(face.p(uc, d1 + 0.01, zb + 0.02), face.p(u1, d1 + 0.01, z1), 0.025, 0.03, mat, up=face.n())
+
+
+def rustic(fs, u0, u1, z0, z1, course=0.46, proud=0.025):
+    """Rusticated limestone pier: flush limestone plus proud blocks with sunk joints."""
+    fs.rect(u0, u1, z0, z1, 'lime')
+    quoins(fs, u0, 1, z0, z1, long=u1 - u0, short=u1 - u0, course=course, proud=proud)
+
+
+def corner_quoins(fs, u_corner, direction, z0, z1, long=0.9, short=0.5):
+    w = min(long, short)
+    if direction > 0:
+        fs.rect(u_corner, u_corner + w, z0, z1, 'lime')
+    else:
+        fs.rect(u_corner - w, u_corner, z0, z1, 'lime')
+    quoins(fs, u_corner, direction, z0, z1, long, short, 0.46, 0.025)
+
+
+# ----------------------------------------------------------------------------------------------
+# Face schedules: wings, west, north, east, connector stub
+# ----------------------------------------------------------------------------------------------
+
+S_W_COLS = [-34.99, -31.82, -28.65, -25.48, -22.31, -19.14, -15.97]
+S_E_COLS = [16.81, 19.98, 23.15, 26.32, 29.49, 32.66, 35.83]
+S_W_NAMES = {-25.48: 'FARADAY', -22.31: 'GIBBS', -19.14: 'PASTEUR', -15.97: 'RAMSAY'}
+S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON'}
+AC_SOUTH = {(-28.65, 'A'), (-19.14, 'B'), (26.32, 'A'), (32.66, 'C')}
+
+
+def face_south_wings(B):
+    f = Face('y', -28.26, -1, 'S_W')
+    fs = FaceSpec(f, -38.457, -13.837)
+    # SW corner: brick corner pier, rusticated limestone pier, brick, then the window columns
+    rustic(fs, -37.457, -36.607, DB[2], BB[0])
+    fs.rect(-37.457, -36.607, BB[1], CORN0, 'lime')
+    for c in S_W_COLS:
+        ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
+        wing_column(fs, c, 1.6, S_W_NAMES.get(c), ac, 'panel', ROW_D_SW)
+    build_face(B, fs)
+    f = Face('y', -28.26, -1, 'S_E')
+    fs = FaceSpec(f, 13.834, 38.473)
+    corner_quoins(fs, 38.473, -1, DB[2], BB[0])
+    fs.rect(38.473 - 0.5, 38.473, BB[1], CORN0, 'lime')
+    for c in S_E_COLS:
+        ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
+        wing_column(fs, c, 1.6, S_E_NAMES.get(c), ac, 'panel', ROW_D_SW)
+    build_face(B, fs)
+
+
+W_PIL = [6.5, 11.2, 15.8, 20.5]            # s from the SW corner (pilaster centres)
+W_PIL_WIN = [8.9, 13.4, 18.1]
+W_WING_WIN = [22.9, 28.8, 33.2, 37.6, 42.4, 47.0, 51.4, 55.9]
+
+
+def face_west(B):
+    y0 = -28.26
+    f = Face('x', -38.457, -1, 'W')
+    fs = FaceSpec(f, -28.26, 30.865)
+    # SW corner bay (mirror of the south side): brick corner, rusticated pier, window column at s 4.2
+    rustic(fs, y0 + 1.0, y0 + 1.85, DB[2], BB[0])
+    fs.rect(y0 + 1.0, y0 + 1.85, BB[1], CORN0, 'lime')
+    wing_column(fs, y0 + 4.2, 1.5, None, (), 'panel', ROW_D_SW)
+    # pilastered section (estimate of the volute capitals from the OEP view)
+    pw = 1.2
+    tr = B('WTHR2_Limestone_Trim')
+    for s in W_PIL:
+        u = y0 + s
+        fs.rect(u - pw / 2, u + pw / 2, DB[2], CORN0, 'lime')
+        fs.box(u - pw / 2, u + pw / 2, 0.0, 0.10, DB[2] + 0.30, 9.45, 'lime')
+        fs.box(u - pw / 2 - 0.06, u + pw / 2 + 0.06, 0.0, 0.16, DB[2], DB[2] + 0.30, 'lime')
+        ionic_capital(tr, f, u, pw, 9.45, 0.55, 0.0, 0.10)
+        fs.box(u - pw / 2, u + pw / 2, 0.0, 0.04, BB[1], CORN0 - 0.02, 'lime')
+    for s in W_PIL_WIN:
+        u = y0 + s
+        a, b = u - 0.75, u + 0.75
+        fs.rect(a - 0.12, b + 0.12, DB[2], BB[0], 'lime')
+        fs.op(a, b, ROW_C[0], ROW_C[1], 'w66', 'lime')
+        fs.op(a, b, ROW_B[0], ROW_B[1], 'w66', 'lime', ac=(s == 13.4))
+        # recessed spandrel panel between C and B (raised border)
+        pz0, pz1 = ROW_C[1] + 0.14, ROW_B[0] - 0.16
+        fs.box(a - 0.12, b + 0.12, 0.0, 0.03, ROW_C[1], pz0, 'lime')
+        fs.box(a - 0.12, b + 0.12, 0.0, 0.03, pz1, ROW_B[0], 'lime')
+        fs.box(a - 0.12, a + 0.02, 0.0, 0.03, pz0, pz1, 'lime')
+        fs.box(b - 0.02, b + 0.12, 0.0, 0.03, pz0, pz1, 'lime')
+        fs.box(a - 0.17, b + 0.17, 0.0, 0.07, DB[2], ROW_C[0], 'lime')
+        fs.rect(a - 0.12, b + 0.12, ROW_A[0] - 0.12, ROW_A[1] + 0.12, 'lime')
+        fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime')
+        fs.box(a - 0.16, b + 0.16, 0.0, 0.07, ROW_A[0] - 0.12, ROW_A[0], 'lime')
+        fs.op(a + 0.1, b - 0.1, ROW_D_SW[0], ROW_D_SW[1], 'panel', 'brick')
+    for s in W_WING_WIN:
+        wing_column(fs, y0 + s, 1.6, None, (('A',) if s in (33.2, 47.0) else ()), 'panel', ROW_D_SW)
+    build_face(B, fs)
+
+
+REC_COLS = [-15.15 + 3.0 * k for k in range(11)]
+N_NW_COLS = [-27.98 + 3.2 * (k - 2.5) for k in range(6)]
+N_NE_COLS = [28.10 + 3.2 * (k - 2.5) for k in range(6)]
+
+
+def brick_column(fs, c, W, rows=('C', 'B', 'A'), louvers=(), ac=(), sill=True, head=True):
+    """North-type window column: 6/6 windows in brick, limestone sills, plain soldier heads."""
+    a, b = c - W / 2, c + W / 2
+    for r, (z0, z1) in (('C', ROW_C), ('B', ROW_B), ('A', ROW_A)):
+        if r not in rows:
+            continue
+        if r in louvers:
+            fs.op(a, b, z0, z1, 'louver', 'brick')
+        else:
+            fs.op(a, b, z0, z1, 'w66', 'brick', ac=(r in ac))
+        if sill:
+            fs.box(a - 0.08, b + 0.08, 0.0, 0.08, z0 - 0.10, z0, 'lime')
+        if head:
+            fs.box(a - 0.04, b + 0.04, 0.0, 0.012, z1, z1 + 0.23, 'brick')
+
+
+def face_north(B):
+    # NW block
+    f = Face('y', 30.865, 1, 'N_NW')
+    fs = FaceSpec(f, -38.457, -17.464)
+    for c in N_NW_COLS:
+        brick_column(fs, c, 1.6, ac=(('B',) if abs(c + 26.38) < 0.1 else ()))
+        fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+    build_face(B, fs)
+    # NE block (assumed mirror)
+    f = Face('y', 30.865, 1, 'N_NE')
+    fs = FaceSpec(f, 17.547, 38.65)
+    for c in N_NE_COLS:
+        brick_column(fs, c, 1.6, ac=(('C',) if abs(c - 29.7) < 0.1 else ()))
+        fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+    build_face(B, fs)
+    # recess north wall (between two reflex corners: extended by TW at both ends)
+    f = Face('y', 28.47, 1, 'N_R')
+    fs = FaceSpec(f, -17.914, 17.997)
+    for k, c in enumerate(REC_COLS):
+        lv = ()
+        if k == 10:
+            lv = ('B',)
+        if k == 9:
+            lv = ('C',)
+        brick_column(fs, c, 1.45, louvers=lv, ac=(('A',) if k in (3, 7) else ()))
+    # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (5-9), tall door (10)
+    fs.op(-16.55, -10.75, -0.60, 2.90, 'open', 'brick')
+    fs.box(-16.75, -10.55, 0.0, 0.06, 2.90, 3.12, 'lime')
+    for k in (2, 4):
+        c = REC_COLS[k]
+        fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'w66', 'brick', ac=True, lites=(2, 2))
+        fs.box(c - 0.78, c + 0.78, 0.0, 0.08, ROW_D_NE[0] - 0.10, ROW_D_NE[0], 'lime')
+    for k in range(5, 10):
+        c = REC_COLS[k]
+        fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+    c = REC_COLS[10]
+    fs.op(c - 0.6, c + 0.6, -0.50, 2.35, 'door', 'brick', leaves=1, transom=0.5, mat='panel_grey')
+    build_face(B, fs)
+    # recess side walls (plain brick)
+    f = Face('x', 17.547, -1, 'N_RE')
+    build_face(B, FaceSpec(f, 28.47, 30.865))
+    f = Face('x', -17.464, 1, 'N_RW')
+    build_face(B, FaceSpec(f, 28.47, 30.865))
+    # loading dock: dark recess behind the drive-under opening, bollards in front
+    d = B('WTHR2_Loading_Dock')
+    slab_cells(d, [(-16.55, 24.4), (-10.75, 24.4), (-10.75, 28.02), (-16.55, 28.02)], [], -0.62, -0.60,
+               'concrete', None, None)
+    d.box(-16.55, 24.3, -0.6, -10.75, 24.4, 2.9, 'dock_dark')
+    d.box(-16.65, 24.4, -0.6, -16.55, 28.02, 2.9, 'dock_dark')
+    d.box(-10.75, 24.4, -0.6, -10.65, 28.02, 2.9, 'dock_dark')
+    d.box(-16.55, 24.4, 2.9, -10.75, 28.02, 3.0, 'dock_dark')
+    d.box(-15.6, 24.45, -0.6, -13.0, 25.1, 0.75, 'concrete')
+    for x in (-16.2, -13.65, -11.1):
+        d.cyl(x, 29.2, -0.60, 0.45, 0.10, 'bollard', 10)
+        d.sphere(x, 29.2, 0.45, 0.10, 'bollard', 8, 4)
+
+
+E_COLS = [-25.66 + 3.167 * k for k in list(range(10)) + [15, 16, 17]]
+
+
+def face_east(B):
+    f = Face('x', 38.473, 1, 'E_L')
+    fs = FaceSpec(f, -28.26, 20.054)
+    corner_quoins(fs, -28.26, 1, DB[2], BB[0], long=0.5, short=0.9)
+    fs.rect(-28.26, -27.76, BB[1], CORN0, 'lime')
+    for k, c in enumerate(E_COLS):
+        if c > 20.0:
+            continue
+        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), 'multi', ROW_D_NE)
+    build_face(B, fs)
+    f = Face('x', 38.65, 1, 'E_U')
+    fs = FaceSpec(f, 20.054, 30.865)
+    for c in E_COLS:
+        if c > 20.0:
+            wing_column(fs, c, 1.6, None, (), 'multi', ROW_D_NE)
+    # T = 0.63 here (inner face aligned with the lower wall); the cap at the jog faces south
+    face = fs.face
+    acc = B(fs.wall_obj)
+    ops = [(o[0], o[1], o[2], o[3], o[5] or 'lime') for o in fs.ops]
+    wall(acc, face, fs.u0, fs.u1, fs.z0, fs.z1, 0.63, ops, fs.matfn, 'plaster', sorted(fs.ucuts),
+         sorted(fs.zcuts), top=True, caps=(True, False))
+    tr = B(fs.trim_obj)
+    for (u0, u1, d0, d1, z0, z1, mat) in fs.boxes:
+        face.box(tr, u0, u1, d0, d1, z0, z1, mat)
+    for (u0, u1, z0, z1, kind, reveal, kw) in fs.ops:
+        seed = _h(face.name, round((u0 + u1) / 2, 1), round(z0, 1))
+        if kind == 'w66':
+            win66(B, face, u0, u1, z0, z1, seed, kw.get('ac', False))
+        elif kind == 'multi':
+            multipane(B, face, u0, u1, z0, z1, 3, 2)
+        elif kind == 'panel':
+            panel_infill(B, face, u0, u1, z0, z1)
+    # connector stub to Brown (modern limestone + dark glazing; only an abutment is modelled)
+    c = B('WTHR2_Connector_Stub')
+    c.box(38.473, 4.10, -0.6, 39.30, 20.31, 13.9, 'lime')
+    for k in range(6):
+        y = 5.0 + k * 2.6
+        c.box(39.30, y, 0.4, 39.31, y + 1.3, 13.2, 'panel_dark')
+    c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
+    c.box(38.65, 4.09, 0.2, 39.2, 4.10, 13.4, 'panel_dark')
+
+
+def plinth_and_belts(B):
+    P = RING
+    acc = B('WTHR2_Belts')
+    # plinth (water table): S/W faces top 0.35, N/E faces top -0.30
+    def plinth(path, top, e0, e1):
+        sweep(acc, ext_path(path, e0, e1), [(0.0, ZB), (0.07, ZB), (0.07, top - 0.07), (0.0, top)], 'lime',
+              False, True)
+    plinth([P[13], P[0], P[1]], 0.35, 0.07, 0.02)
+    plinth([P[4], P[5]], 0.35, 0.02, 0.07)
+    plinth([P[5], P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
+
+    def belts(path, e0, e1):
+        pp = ext_path(path, e0, e1)
+        sweep(acc, pp, [(0.0, DB[0]), (0.05, DB[0]), (0.05, DB[1]), (0.10, DB[1] + 0.03), (0.16, DB[1] + 0.08),
+                        (0.16, DB[2] - 0.03), (0.0, DB[2])], 'lime', False, True)
+        sweep(acc, pp, [(0.0, BB[0]), (0.04, BB[0]), (0.04, BB[1] - 0.22), (0.09, BB[1] - 0.18),
+                        (0.15, BB[1] - 0.10), (0.15, BB[1] - 0.03), (0.0, BB[1])], 'lime', False, True)
+    belts([P[12], P[13], P[0], P[1]], 0.0, 0.02)
+    belts([P[4], P[5], P[6], P[7], P[8], P[9]], 0.02, 0.0)
+
+
+def build_exterior_faces(B):
+    face_south_wings(B)
+    face_west(B)
+    face_north(B)
+    face_east(B)
+    plinth_and_belts(B)

@@ -1,0 +1,384 @@
+
+
+# ----------------------------------------------------------------------------------------------
+# Materials (procedural only; get-or-create by name, node tree rebuilt every run)
+# ----------------------------------------------------------------------------------------------
+
+def _inp(node, *names):
+    for n in names:
+        if n in node.inputs:
+            return node.inputs[n]
+    return None
+
+
+def _set(node, names, val):
+    s = _inp(node, *names) if isinstance(names, (tuple, list)) else _inp(node, names)
+    if s is not None:
+        try:
+            s.default_value = val
+        except Exception:
+            pass
+    return s
+
+
+def _new_mat(name):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    out.location = (600, 0)
+    return m, nt, out
+
+
+def _rgba(c):
+    return (c[0], c[1], c[2], 1.0)
+
+
+def _principled(nt, color, rough, metal=0.0, spec=0.5):
+    b = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    b.location = (300, 0)
+    _set(b, 'Base Color', _rgba(color))
+    _set(b, 'Roughness', rough)
+    _set(b, 'Metallic', metal)
+    _set(b, ('Specular IOR Level', 'Specular'), spec)
+    return b
+
+
+def _uv(nt):
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    tc.location = (-900, 0)
+    return tc.outputs['UV']
+
+
+def _ramp(nt, fac_socket, c0, c1, p0=0.3, p1=0.7):
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    r.color_ramp.elements[0].position = p0
+    r.color_ramp.elements[0].color = _rgba(c0)
+    r.color_ramp.elements[1].position = p1
+    r.color_ramp.elements[1].color = _rgba(c1)
+    nt.links.new(fac_socket, r.inputs['Fac'])
+    return r.outputs['Color']
+
+
+def _noise(nt, vec, scale, detail=4.0, rough=0.55):
+    n = nt.nodes.new('ShaderNodeTexNoise')
+    _set(n, 'Scale', scale)
+    _set(n, 'Detail', detail)
+    _set(n, 'Roughness', rough)
+    nt.links.new(vec, n.inputs['Vector'])
+    return n.outputs['Fac']
+
+
+def _bump(nt, b, height_socket, strength, dist=0.02, invert=False):
+    bn = nt.nodes.new('ShaderNodeBump')
+    bn.invert = invert
+    _set(bn, 'Strength', strength)
+    _set(bn, 'Distance', dist)
+    nt.links.new(height_socket, bn.inputs['Height'])
+    nt.links.new(bn.outputs['Normal'], b.inputs['Normal'])
+
+
+def mat_plain(name, color, rough=0.6, metal=0.0, spec=0.5, noise=0.0, emit=None, estr=0.0):
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, color, rough, metal, spec)
+    if noise > 0:
+        uv = _uv(nt)
+        f = _noise(nt, uv, 6.0)
+        c0 = tuple(max(0.0, k * (1 - noise)) for k in color)
+        c1 = tuple(min(1.0, k * (1 + noise)) for k in color)
+        nt.links.new(_ramp(nt, f, c0, c1), b.inputs['Base Color'])
+    if emit is not None:
+        _set(b, ('Emission Color', 'Emission'), _rgba(emit))
+        _set(b, 'Emission Strength', estr)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.85):
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, rough)
+    uv = _uv(nt)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.5
+    br.offset_frequency = 2
+    br.squash = 1.0
+    br.squash_frequency = 1
+    _set(br, 'Scale', 1.0)
+    _set(br, 'Mortar Size', ms)
+    _set(br, 'Mortar Smooth', 0.1)
+    _set(br, 'Bias', 0.0)
+    _set(br, 'Brick Width', bw)
+    _set(br, 'Row Height', rh)
+    nt.links.new(uv, br.inputs['Vector'])
+    f = _noise(nt, uv, 2.5, 3.0)
+    c1b = tuple(k * 0.82 for k in c1)
+    nt.links.new(_ramp(nt, f, c1b, c1, 0.35, 0.65), br.inputs['Color1'])
+    br.inputs['Color2'].default_value = _rgba(c2)
+    br.inputs['Mortar'].default_value = _rgba(mortar)
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    _bump(nt, b, br.outputs['Fac'], 0.25, 0.01, invert=True)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_stone(name, c0, c1, rough=0.7, scale=1.6, bump=0.08):
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, rough)
+    uv = _uv(nt)
+    f = _noise(nt, uv, scale, 5.0, 0.6)
+    nt.links.new(_ramp(nt, f, c0, c1, 0.25, 0.75), b.inputs['Base Color'])
+    f2 = _noise(nt, uv, 40.0, 3.0, 0.5)
+    _bump(nt, b, f2, bump, 0.005)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_ashlar(name, c0, c1, mortar, bw=1.25, rh=0.46, rough=0.7):
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, rough)
+    uv = _uv(nt)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.5
+    br.offset_frequency = 2
+    _set(br, 'Scale', 1.0)
+    _set(br, 'Mortar Size', 0.012)
+    _set(br, 'Mortar Smooth', 0.2)
+    _set(br, 'Brick Width', bw)
+    _set(br, 'Row Height', rh)
+    nt.links.new(uv, br.inputs['Vector'])
+    f = _noise(nt, uv, 1.8, 4.0)
+    nt.links.new(_ramp(nt, f, c0, c1, 0.3, 0.7), br.inputs['Color1'])
+    br.inputs['Color2'].default_value = _rgba(tuple(k * 0.97 for k in c1))
+    br.inputs['Mortar'].default_value = _rgba(mortar)
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    _bump(nt, b, br.outputs['Fac'], 0.35, 0.012, invert=True)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_tile(name, c0, c1, period=0.26, course=0.36):
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, 0.6)
+    uv = _uv(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'BANDS'
+    w.bands_direction = 'X'
+    _set(w, 'Scale', 1.0 / period / 3.1416 * 3.1416)
+    _set(w, 'Distortion', 0.0)
+    nt.links.new(uv, w.inputs['Vector'])
+    w2 = nt.nodes.new('ShaderNodeTexWave')
+    w2.wave_type = 'BANDS'
+    w2.bands_direction = 'Y'
+    _set(w2, 'Scale', 1.0 / course)
+    _set(w2, 'Distortion', 0.0)
+    nt.links.new(uv, w2.inputs['Vector'])
+    mx = nt.nodes.new('ShaderNodeMath')
+    mx.operation = 'MULTIPLY'
+    nt.links.new(w.outputs['Fac'], mx.inputs[0])
+    nt.links.new(w2.outputs['Fac'], mx.inputs[1])
+    f = _noise(nt, uv, 0.7, 3.0)
+    add = nt.nodes.new('ShaderNodeMath')
+    add.operation = 'ADD'
+    nt.links.new(mx.outputs[0], add.inputs[0])
+    nt.links.new(f, add.inputs[1])
+    nt.links.new(_ramp(nt, add.outputs[0], c0, c1, 0.25, 1.1), b.inputs['Base Color'])
+    _bump(nt, b, w.outputs['Fac'], 0.45, 0.03)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_glass(name, trans=(0.5, 0.53, 0.53), refl=(0.85, 0.88, 0.9), base=0.06):
+    m, nt, out = _new_mat(name)
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    tr.inputs['Color'].default_value = _rgba(trans)
+    gl = nt.nodes.new('ShaderNodeBsdfGlossy')
+    gl.inputs['Color'].default_value = _rgba(refl)
+    _set(gl, 'Roughness', 0.03)
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    _set(lw, 'Blend', 0.35)
+    ad = nt.nodes.new('ShaderNodeMath')
+    ad.operation = 'ADD'
+    ad.use_clamp = True
+    nt.links.new(lw.outputs['Fresnel'], ad.inputs[0])
+    ad.inputs[1].default_value = base
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(ad.outputs[0], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(gl.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    try:
+        m.blend_method = 'HASHED'
+    except Exception:
+        pass
+    return m
+
+
+def mat_emit(name, color, strength):
+    m, nt, out = _new_mat(name)
+    e = nt.nodes.new('ShaderNodeEmission')
+    e.inputs['Color'].default_value = _rgba(color)
+    e.inputs['Strength'].default_value = strength
+    nt.links.new(e.outputs[0], out.inputs['Surface'])
+    return m
+
+
+P = 'WTHR2 | '
+MATDEF = {
+    # exterior
+    'brick': lambda n: mat_brick(n, (0.235, 0.062, 0.036), (0.15, 0.04, 0.026), (0.36, 0.33, 0.29)),
+    'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
+    'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
+    'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30)),
+    'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
+    'copper': lambda n: mat_stone(n, (0.13, 0.25, 0.19), (0.22, 0.36, 0.30), 0.55, 2.5, 0.05),
+    'copper_dark': lambda n: mat_plain(n, (0.08, 0.14, 0.11), 0.6, 0.1),
+    'tile': lambda n: mat_tile(n, (0.20, 0.055, 0.03), (0.34, 0.11, 0.055)),
+    'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
+    'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
+    'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),
+    'glass': lambda n: mat_glass(n),
+    'panel_dark': lambda n: mat_plain(n, (0.07, 0.075, 0.08), 0.45, 0.2),
+    'panel_grey': lambda n: mat_plain(n, (0.16, 0.165, 0.17), 0.55, 0.3),
+    'blind': lambda n: mat_plain(n, (0.62, 0.60, 0.55), 0.8),
+    'ac': lambda n: mat_plain(n, (0.55, 0.55, 0.52), 0.5, 0.2),
+    'louver': lambda n: mat_plain(n, (0.20, 0.20, 0.20), 0.5, 0.5),
+    'galv': lambda n: mat_plain(n, (0.55, 0.56, 0.57), 0.35, 0.9),
+    'door_dark': lambda n: mat_plain(n, (0.03, 0.028, 0.025), 0.45, 0.3),
+    'bronze': lambda n: mat_plain(n, (0.13, 0.08, 0.04), 0.4, 0.8),
+    'iron': lambda n: mat_plain(n, (0.015, 0.015, 0.015), 0.5, 0.6),
+    'lamp_green': lambda n: mat_plain(n, (0.07, 0.17, 0.12), 0.45, 0.4),
+    'lamp_glass': lambda n: mat_plain(n, (0.75, 0.75, 0.70), 0.3),
+    'rail_white': lambda n: mat_plain(n, (0.75, 0.75, 0.73), 0.4, 0.2),
+    'concrete': lambda n: mat_plain(n, (0.40, 0.39, 0.36), 0.9, noise=0.1),
+    'dock_dark': lambda n: mat_plain(n, (0.05, 0.05, 0.05), 0.8),
+    'bollard': lambda n: mat_plain(n, (0.6, 0.45, 0.02), 0.5),
+    # interior
+    'terrazzo': lambda n: mat_stone(n, (0.50, 0.46, 0.40), (0.62, 0.58, 0.51), 0.3, 25.0, 0.01),
+    'vinyl': lambda n: mat_plain(n, (0.46, 0.45, 0.42), 0.5, noise=0.05),
+    'plaster': lambda n: mat_plain(n, (0.62, 0.60, 0.56), 0.9),
+    'ceiling': lambda n: mat_plain(n, (0.70, 0.70, 0.68), 0.9),
+    'partition': lambda n: mat_plain(n, (0.58, 0.57, 0.52), 0.85),
+    'light_panel': lambda n: mat_emit(n, (1.0, 0.96, 0.88), 1.6),
+    'casework': lambda n: mat_plain(n, (0.42, 0.40, 0.35), 0.6),
+    'phenolic': lambda n: mat_plain(n, (0.03, 0.03, 0.03), 0.35),
+    'hood': lambda n: mat_plain(n, (0.66, 0.66, 0.62), 0.45),
+    'steel': lambda n: mat_plain(n, (0.6, 0.6, 0.6), 0.3, 0.9),
+    'wood_door': lambda n: mat_plain(n, (0.30, 0.17, 0.08), 0.55, noise=0.08),
+    'seat': lambda n: mat_plain(n, (0.10, 0.07, 0.05), 0.7),
+    'seat_fabric': lambda n: mat_plain(n, (0.25, 0.04, 0.04), 0.9),
+    'wood_panel': lambda n: mat_plain(n, (0.36, 0.21, 0.10), 0.5, noise=0.1),
+    'chalkboard': lambda n: mat_plain(n, (0.03, 0.06, 0.045), 0.8),
+    'screen': lambda n: mat_plain(n, (0.75, 0.75, 0.75), 0.9),
+    'marble': lambda n: mat_stone(n, (0.62, 0.58, 0.52), (0.74, 0.71, 0.66), 0.2, 4.0, 0.0),
+    'teal': lambda n: mat_plain(n, (0.0, 0.17, 0.18), 0.5),
+    'accent_green': lambda n: mat_plain(n, (0.08, 0.30, 0.10), 0.5),
+    'oak': lambda n: mat_plain(n, (0.45, 0.30, 0.16), 0.5, noise=0.1),
+    'sculpt_black': lambda n: mat_plain(n, (0.02, 0.02, 0.02), 0.35, 0.6),
+    'sculpt_cyan': lambda n: mat_emit(n, (0.25, 0.85, 1.0), 6.0),
+    'mech': lambda n: mat_plain(n, (0.30, 0.30, 0.29), 0.6, 0.4),
+    'stair_tread': lambda n: mat_stone(n, (0.48, 0.46, 0.42), (0.56, 0.54, 0.50), 0.5, 10.0, 0.02),
+    'black_mat': lambda n: mat_plain(n, (0.01, 0.01, 0.01), 0.9),
+}
+_MATS = {}
+
+
+def M(key):
+    m = _MATS.get(key)
+    if m is None:
+        m = MATDEF[key](P + key)
+        _MATS[key] = m
+    return m
+
+
+# ----------------------------------------------------------------------------------------------
+# Mesh creation from an accumulator (BF -> local rotation, metric UVs, deterministic materials)
+# ----------------------------------------------------------------------------------------------
+
+def mesh_from_acc(name, acc, coll, root, obj=None):
+    if not acc.f:
+        return None
+    order = []
+    idx = {}
+    for k in acc.fm:
+        if k not in idx:
+            idx[k] = len(order)
+            order.append(k)
+    verts = [to_local(p) for p in acc.v]
+    me = bpy.data.meshes.new(name + '_mesh')
+    me.from_pydata(verts, [], acc.f)
+    me.update(calc_edges=True)
+    for k in order:
+        me.materials.append(M(k))
+    mi = [idx[k] for k in acc.fm]
+    if len(me.polygons) == len(mi):
+        me.polygons.foreach_set('material_index', mi)
+    uvl = me.uv_layers.new(name='UVMap')
+    uvs = []
+    V = acc.v
+    for f in acc.f:
+        pts = [V[i] for i in f]
+        nx, ny, nz = newell(pts)
+        L = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+        nx, ny, nz = nx / L, ny / L, nz / L
+        if abs(nz) > 0.7:
+            for p in pts:
+                uvs.extend((p[0], p[1]))
+        else:
+            h = math.hypot(nx, ny) or 1.0
+            tx, ty = -ny / h, nx / h
+            for p in pts:
+                uvs.extend((p[0] * tx + p[1] * ty, p[2]))
+    if len(uvs) == 2 * len(me.loops):
+        uvl.data.foreach_set('uv', uvs)
+    me.validate(clean_customdata=False)
+    if obj is None:
+        obj = bpy.data.objects.new(name, me)
+        coll.objects.link(obj)
+    else:
+        old = obj.data
+        obj.data = me
+        if old is not None and old.users == 0:
+            bpy.data.meshes.remove(old)
+        me.name = name + '_mesh'
+    obj.parent = root
+    obj.matrix_parent_inverse = Matrix.Identity(4)
+    obj.matrix_basis = Matrix.Identity(4)
+    if coll not in obj.users_collection:
+        coll.objects.link(obj)
+    return obj
+
+
+class Builder:
+    """Named accumulators; each becomes one object (kept first-pass names are reused)."""
+
+    def __init__(self, coll, root):
+        self.coll, self.root = coll, root
+        self.accs = {}
+        self.order = []
+
+    def __call__(self, name):
+        a = self.accs.get(name)
+        if a is None:
+            a = Acc()
+            self.accs[name] = a
+            self.order.append(name)
+        return a
+
+    def flush(self):
+        made = 0
+        for name in self.order:
+            acc = self.accs[name]
+            if not acc.f:
+                continue
+            obj = bpy.data.objects.get(name)
+            if obj is not None and obj.type != 'MESH':
+                obj = None
+                name = name + '_m'
+            mesh_from_acc(name, acc, self.coll, self.root, obj)
+            made += 1
+        log('meshes written:', made)
