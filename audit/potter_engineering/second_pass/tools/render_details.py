@@ -36,7 +36,7 @@ PLANS = {  # r02: no basement/mezzanine cut (below grade, documented not modelle
 INTERIORS = {  # loc, target, lens (mm)
     "int_ksfu_room234_F2": ((42.0, 47.0, Z2 + 1.6), (31.6, 47.0, Z2 + 1.1), 16),
     "int_malott_commons_F1": ((52.6, 3.4, Z1 + 1.65), (46.5, 10.0, Z1 + 1.2), 16),
-    "int_room141_potr_lab_F1": ((29.2, 33.4, Z1 + 1.7), (10.0, 24.0, Z1 + 0.5), 16),
+    "int_room141_potr_lab_F1": ((22.5, 33.2, Z1 + 1.7), (10.5, 26.5, Z1 + 0.7), 18),
     "int_corridor_F1_east": ((49.05, 17.8, Z1 + 1.65), (49.05, 40.0, Z1 + 1.3), 20),
     "int_corridor_F1_north": ((47.2, 41.35, Z1 + 1.65), (19.0, 41.35, Z1 + 1.3), 20),
     "int_tower_SE_stair": ((51.2, 1.9, Z1 + 1.6), (51.2, -2.5, Z1 + 3.2), 14, 3.0),  # optional 4th item: exposure

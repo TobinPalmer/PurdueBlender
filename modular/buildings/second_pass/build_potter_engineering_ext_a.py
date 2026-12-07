@@ -205,6 +205,22 @@ def build_facades():
             ops.append((s - 0.25, s + 0.25, za, zb, "win"))
     brick_face("West_BrickZone", F, 0.0, 22.85, ops)
     brick_face("West_SouthEnd", Frame(8.7, -4.62, 0, -1), 0.0, 2.88)
+    north_ac_units()
+
+
+def north_ac_units():
+    """r02: two white through-window AC units in the north F3 window row [E: Street View 2017, north panels and
+    northwest loading views]: the westmost module (next to the brick return at x 18.3) and module 6 from the west
+    (+/-1 module; modules 2-3 and 7+ are hidden by trees). Chassis sits on the bottom frame, inside the 0.85 m
+    opening, and stands ~0.13 m proud of the panel face (d -0.406); darker front grille."""
+    F = Frame(48.2, 51.75, -1, 0)
+    m = (29.8 - 0.1) / 18
+    acc = bucket("POTR_SP_Ext_North_Window_AC_Units", "E")
+    za = WIN_ROWS[1][0]
+    for i in (17, 12):
+        c = 0.1 + (i + 0.5) * m
+        fbox(acc, F, c - 0.32, c + 0.32, -0.74, -0.29, za + 0.04, za + 0.44, "POTR_SP_AC_Unit_White")
+        fbox(acc, F, c - 0.28, c + 0.28, -0.29, -0.275, za + 0.08, za + 0.40, "POTR_SP_AC_Unit_Grille")
 
 
 # ----------------------------------------------------------------------------------------------

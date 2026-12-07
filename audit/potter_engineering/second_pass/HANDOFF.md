@@ -3,16 +3,27 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
-## Paused 2026-12-07 ~15:12Z (coordinator pause request: laptop restart)
-- Stopped at: r02 builder edits and r02 documentation done (committed with this entry); **r02 NOT built yet**.
-  The queued r02 build (build_check.json) was killed while it waited for a Blender slot, before it started, so there
-  are no partial r02 outputs. The asset on disk is still r01 (SHA 13f74122cf42..., verified 14:44Z).
-- No reviewer subagent exists (r01 was never reviewed). No timers pending.
-- Re-run first: the r02 build (command below, `rev=r02`), then check r02/build_report.json (world_bounds z min >= 0,
-  below_grade counts, objects, no_mat), r02/fresh_open.json, coplanar_analyze `--ground -0.02`, and the check sheets.
-- Then: cache copy assets/r02_<sha12>.blend, snapshot_builder.py r02, final_renders.json rev=r02, finalize_renders.py
-  r02 --baseline baseline_next30, change_log r02 entry, status.json (in_review, r02, SHA), commit, fill the SHA into
-  review_prompts/r02_primary.md (placeholder `__SHA__`), spawn the primary reviewer.
+## Current state (2026-12-07 ~17:21Z)
+- r02 is being rebuilt with one combined Blender session, `tools/plans/build_final.json` (build -> reopen ->
+  fresh_open_check -> coplanar_export -> official sp_render set -> render_details; renders to
+  cache/potter_engineering/renders/r02/). Logs: cache/diag/pipe_r02c.log (wrapper), cache/diag/blender_r02c.log (Blender).
+- What r02 contains beyond r01: the brief 1.5 below-grade removal (list below) + two north-face F3 window AC units
+  (ext_a `north_ac_units()`, materials POTR_SP_AC_Unit_White/_Grille in lib; discrepancy item 20) + room 141: the
+  1.4 m equipment block that hid the lab in the interior view became a tool bench with stools (int_c), and the
+  int_room141 camera in render_details.py moved to (22.5, 33.2) looking WSW over the workstations.
+- A first r02 build (SHA 4262397e867d..., without the AC units and the room 141 change) finished at 15:01Z and was
+  never committed, rendered or reviewed. Its cache outputs (assets/r02_4262397e867d.blend, diag/check_r02*,
+  diag/faces_r02.json, diag/sheet_check_r02.jpg) were deleted at ~15:49Z, before brief 1.8, so the rebuild could reuse
+  the r02 names; its r02/build_report.json, r02/fresh_open.json and the r02 snapshot are overwritten by the rebuild.
+- The first launch of the combined session (15:49Z) ran the pre-FIFO run_blender.py (no queue ticket) and was still
+  waiting at 17:17Z; it was killed (process confirmed gone) and relaunched at 17:18Z with the FIFO run_blender.py.
+- After the session: verify r02/build_report.json (SHA, below_grade empty, z min 0) and r02/fresh_open.json, run
+  coplanar_analyze `--ground -0.02`, copy the asset to cache/assets/r02_<sha12>.blend, snapshot_builder.py r02,
+  finalize_renders.py r02 --baseline baseline_next30, check the sheets (AC units in the north views, room 141 view),
+  change_log r02 entry, status.json, commit, fill the SHA into review_prompts/r02_primary.md (reviewer rules re-copied
+  verbatim from the brief at 1e3e3e3f, incl. the rule 1 think-like-claude line), spawn the primary reviewer.
+- Brief 1.8 (think-like-claude skill) applies from 17:16Z: proof rules for claims, final_report.md (skill section 10
+  format) before the final commit.
 
 ## State
 - r01 (SHA 13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef, 174 objects; cache copy
@@ -50,6 +61,8 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   - final_renders.json: official 13 views (sp_render.py) and details (render_details.py: interiors, glazing, matched,
     plans, sections) -> cache/potter_engineering/renders/rNN/. Start blend = the asset. Then
     `python audit/potter_engineering/second_pass/tools/finalize_renders.py rNN --baseline baseline_next30`.
+  - build_final.json: build_check's build/reopen/fresh-open/coplanar steps followed by the final_renders steps, in one
+    session started from the base blend (saves a slot wait per revision).
 - After a good build: copy the asset to cache/potter_engineering/assets/rNN_<sha12>.blend (from a process), then
   `python audit/potter_engineering/second_pass/tools/snapshot_builder.py rNN` (writes the ..._rNN.py snapshot).
 - Coplanar resolver (lib.resolve_coplanar) with float64 mean normals; QA: tools/coplanar_export.py + coplanar_analyze.py
@@ -60,5 +73,4 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
 ## Open findings
 - No reviews yet.
 - Discrepancy item 19 (east face line: fins on the GIS line 58.3; LiDAR returns reach ~59.2) recorded, unresolved.
-- North face: window AC units are visible in a few upper-row windows in streetview_north_panels_service_2017 but are
-  not modelled (candidate small fix).
+- North-face window AC units: added in the r02 rebuild (item 20); to be checked in the r02 north renders.
