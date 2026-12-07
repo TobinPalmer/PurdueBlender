@@ -12,7 +12,7 @@ import json
 import math
 import sys
 
-REV = "r01"
+REV = "r02"
 T_WALL = 0.40          # wall thickness, outer face on the footprint line
 GLASS_SET = 0.15       # glass plane behind the outer face
 
@@ -273,14 +273,22 @@ def centred(face, k, panes, pane_w, **kw):
 
 
 RAMP_Y = -10.6          # approach ramp axis (ramp walls at y -12.6 and -8.6)
-PORCH_HALF = 2.3        # porch opening 4.6 m wide, centred on the ramp (p38 / featured photos)
+# r02 (estimate from the p38 / featured / hist152 photos, not measured): the dark porch
+# recess runs from a slim brick pier at the south corner v23 north to u ~5.0, below the
+# 'TE' of TECHNOLOGY. r01 had a 4.6 m opening centred on the ramp, which was too narrow.
+PORCH_U0 = 5.0          # north end of the porch opening (estimate)
+PORCH_PIER = 0.35       # brick pier kept at the v23 corner (estimate)
+
+
+def ramp_u():
+    """u on ENT where the ramp axis meets the face (walk and vestibule centre)."""
+    A, B = P["v22"], P["v23"]
+    return (RAMP_Y - A[1]) / (B[1] - A[1]) * length(sub(B, A))
 
 
 def porch_u():
-    """(u0, u1) of the porch opening on ENT, centred where the ramp axis meets the face."""
-    A, B = P["v22"], P["v23"]
-    uc = (RAMP_Y - A[1]) / (B[1] - A[1]) * length(sub(B, A))
-    return uc - PORCH_HALF, uc + PORCH_HALF
+    """(u0, u1) of the porch opening on ENT: u 5.0 to the pier at v23 (estimate)."""
+    return PORCH_U0, face_len("ENT") - PORCH_PIER
 
 
 def openings():
@@ -293,11 +301,14 @@ def openings():
         o.append(strip("CH_A", k, 0.0, L("CH_A") - 0.95, 5, corner_start="D"))
     for k, u0 in ((2, 20.53), (3, 11.405), (4, 2.283)):
         o.append(strip("D", k, u0, L("D"), None, corner_end="CH_A"))
-    # ENT: strip south... north of the porch, porch recess, pier at v23
-    o.append(strip("ENT", 1, 0.216, 4.516, 5))
+    # ENT/SED L1 band (r02 estimate from pixel reading of p38 and the featured photo, not
+    # measured): the strip wraps the ENT/SED corner (glass corner, mullion at the corner),
+    # runs on ENT from the corner to u ~2.95 (brick from there to the porch at u 5.0) and on
+    # SED to the corner; head just under the fascia line at z 3.40, sill ~z 2.05.
+    o.append(strip("ENT", 1, 0.0, 2.95, 4, sill=1.60, head=2.75, corner_start="SED"))
     pu0, pu1 = porch_u()
     o.append(_opening("ENT", 1, pu0, pu1, FFL[1], 3.40, 1, "porch"))
-    o.append(strip("SED", 1, 3.41, 16.51, 18, sill=1.25))
+    o.append(strip("SED", 1, 3.41, L("SED"), 20, sill=1.60, head=2.75, corner_end="ENT"))
     for k in (1, 2, 3, 4):
         o.append(centred("NE14", k, 4, 1.4))
     for k in (1, 2, 3):

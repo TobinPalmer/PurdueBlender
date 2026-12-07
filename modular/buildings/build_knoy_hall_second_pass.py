@@ -563,7 +563,9 @@ def build_walls(coll, root):
                         M["brick"], normal=(-d[0], -d[1], 0))
         # coping on free tops
         if not pan["above"]:
-            hc = 0.40 if pan["k"] == 1 else 0.30
+            # r02: thin metal coping on the 1-storey block (estimate: front face ~0.08-0.23 m in
+            # p38 / hist152 / featured; r01 had 0.42 m)
+            hc = 0.13 if pan["k"] == 1 else 0.30
 
             def isect(base, e0, e1, d=d):
                 x = G.line_intersect(base, d, e0, G.sub(e1, e0))
@@ -692,7 +694,9 @@ def tilted_panel(mb, x0, x1, ylo, zlo, yhi, zhi, th, mat_top, mat_back):
         mb.face([top[i], top[j], bot[j], bot[i]], mat_back)
 
 
-def storefront(gl, fr, dr, A, d, ni, ua, ub, dep, z0, zt, leaves):
+def storefront(gl, fr, dr, A, d, ni, ua, ub, dep, z0, zt, leaves, doors=None):
+    """Bronze storefront: glass, rails, transom, jambs and full-height mullions; push bars on
+    the door leaves (every leaf when doors is None)."""
     M = MATS
     no = G.n_out(d)
     gl.face([p3(fpt(A, d, ni, ua, dep), z0), p3(fpt(A, d, ni, ub, dep), z0),
@@ -704,8 +708,10 @@ def storefront(gl, fr, dr, A, d, ni, ua, ub, dep, z0, zt, leaves):
         slab2d(fr, A, d, ni, a, b, dep - 0.04, dep + 0.04, za, zb, M["bronze"])
     for k in range(1, leaves):
         um = ua + (ub - ua) * k / leaves
-        slab2d(fr, A, d, ni, um - 0.04, um + 0.04, dep - 0.04, dep + 0.04, z0, 2.75, M["bronze"])
+        slab2d(fr, A, d, ni, um - 0.04, um + 0.04, dep - 0.04, dep + 0.04, z0, zt, M["bronze"])
     for k in range(leaves):
+        if doors is not None and k not in doors:
+            continue
         a = ua + (ub - ua) * k / leaves
         b = ua + (ub - ua) * (k + 1) / leaves
         m = 0.5 * (a + b)
@@ -726,56 +732,96 @@ def build_entrance(coll, root):
     for (a, b) in ((pu0 - 0.3, pu0), (pu1, pu1 + 0.3)):          # brick returns
         slab2d(ex, A, d, ni, a, b, 0.4, 2.8, f1, 3.45, M["brick"])
     slab2d(ex, A, d, ni, pu0, pu1, 0.005, 2.5, 3.395, 3.45, M["soffit"])  # dark porch soffit
-    slab2d(ex, A, d, ni, pu0 - 0.02, pu1 + 0.02, -0.02, 0.10, 3.28, 3.40, M["coping"])  # pale edge trim
+    # r02: thin pale soffit edge (~0.07 m in p38 / featured) instead of the 0.12 m trim
+    slab2d(ex, A, d, ni, pu0 - 0.02, pu1 + 0.02, -0.02, 0.06, 3.33, 3.40, M["coping"])
     sf0, sf1 = pu0 + 0.2, pu1 - 0.2
-    slab2d(ex, A, d, ni, pu0, sf0, 2.5, 2.8, f1, 3.40, M["brick"])       # back wall
+    slab2d(ex, A, d, ni, pu0, sf0, 2.5, 2.8, f1, 3.40, M["brick"])       # back-wall piers
     slab2d(ex, A, d, ni, sf1, pu1, 2.5, 2.8, f1, 3.40, M["brick"])
-    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 2.65, f1 + 0.005, 3.28, 4)
+    # r02 (estimate, p38 / hist152): ~1 m bays across the whole porch; four door leaves open
+    # into a vestibule near the walk axis, fixed lites either side look into the lobby
+    nb, dk = 8, (2, 3, 4, 5)
+    bw = (sf1 - sf0) / nb
+    va, vb = sf0 + dk[0] * bw, sf0 + (dk[-1] + 1) * bw
+    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 2.65, f1 + 0.005, 3.28, nb, doors=dk)
     slab2d(ex, A, d, ni, sf0, sf1, 2.55, 2.75, 3.28, 3.40, M["bronze"])           # storefront head
-    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 4.55, f1 + 0.005, 3.0, 4)  # inner vestibule doors
-    slab2d(ex, A, d, ni, sf0, sf1, 4.55, 4.75, 3.0, 3.44, M["paint"])
-    for (a, b) in ((sf0 - 0.15, sf0), (sf1, sf1 + 0.15)):        # vestibule side walls
+    storefront(gl, fr, fr, A, d, ni, va, vb, 4.55, f1 + 0.005, 3.0, 4)    # inner vestibule doors
+    slab2d(ex, A, d, ni, va, vb, 4.55, 4.75, 3.0, 3.44, M["paint"])
+    for (a, b) in ((va - 0.15, va), (vb, vb + 0.15)):        # vestibule side walls
         slab2d(ex, A, d, ni, a, b, 2.8, 4.75, f1, 3.44, M["paint"])
     # no side steps: the approach-walk landing (see build_site) meets the porch
-    log("entrance: porch u %.2f..%.2f, storefront %.2f..%.2f" % (pu0, pu1, sf0, sf1))
+    log("entrance: porch u %.2f..%.2f, storefront %.2f..%.2f (%d bays of %.2f m), vestibule "
+        "u %.2f..%.2f, walk axis u %.2f" % (pu0, pu1, sf0, sf1, nb, bw, va, vb, G.ramp_u()))
     return [ex.build(coll, root), gl.build(coll, root), fr.build(coll, root)]
 
 
-def build_letters(coll, root):
-    text = "KNOY HALL OF TECHNOLOGY"
+# r02 sign layout (estimates from pixel reading of p38 / featured, not measured): cap/fascia
+# 20/182 px on the 2.87 m fascia, letter centre ~0.385 of the fascia above the soffit, the K
+# above u ~10.6 and the Y above u ~1.6.  r01 had 0.45 m caps squeezed to 7.4 m over the porch.
+LETTER_CAP = 0.33        # cap height, m
+LETTER_LEN = 9.0         # sign length, m (tracking solved with TextCurve.space_character)
+LETTER_U_K = 10.6        # u of the K's left (south) edge on ENT
+LETTER_Z = 4.45          # z of the letter centre
+
+
+def _text_mesh(coll, text, font, spacing):
+    """Evaluate a FONT curve (size 1, extrude 0.015, given character spacing) to a new mesh;
+    returns (mesh, (xmin, ymin, xmax, ymax))."""
     cu = bpy.data.curves.new("KNOY2_tmp_sign", "FONT")
     cu.body = text
-    font = None
-    fp = "C:/Windows/Fonts/times.ttf"
-    if os.path.exists(fp):
-        font = bpy.data.fonts.load(fp)
-        cu.font = font
+    cu.font = font
     cu.size = 1.0
     cu.extrude = 0.015
+    cu.space_character = spacing
     ob = bpy.data.objects.new("KNOY2_tmp_sign", cu)
     coll.objects.link(ob)
     vl = scene_view_layer()
     vl.update()
-    dg = vl.depsgraph
-    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(vl.depsgraph))
     bpy.data.objects.remove(ob)
     bpy.data.curves.remove(cu)
-    if font is not None:
-        bpy.data.fonts.remove(font)
     xs = [v.co.x for v in me.vertices]
     ys = [v.co.y for v in me.vertices]
-    cx, cy = 0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys))
-    s = 0.45 / (max(ys) - min(ys))
-    w = (max(xs) - min(xs)) * s
-    sx = s * min(1.0, 7.4 / w)
+    return me, (min(xs), min(ys), max(xs), max(ys))
+
+
+def build_letters(coll, root):
+    text = "KNOY HALL OF TECHNOLOGY"
+    fp = "C:/Windows/Fonts/times.ttf"
+    if not os.path.exists(fp):
+        raise RuntimeError("letters: font not found: %s" % fp)
+    font = bpy.data.fonts.load(fp)
+
+    def width_at(sp):
+        me, bb = _text_mesh(coll, text, font, sp)
+        s = LETTER_CAP / (bb[3] - bb[1])
+        return me, bb, s, (bb[2] - bb[0]) * s
+
+    sps, ws = [1.0, 2.0], []
+    for sp in sps:
+        me, bb, s, w = width_at(sp)
+        bpy.data.meshes.remove(me)
+        ws.append(w)
+    w_nat = ws[0]
+    for _ in range(4):                       # secant on the sign width
+        sp = sps[-1] + (LETTER_LEN - ws[-1]) * (sps[-1] - sps[-2]) / (ws[-1] - ws[-2])
+        me, bb, s, w = width_at(sp)
+        if abs(w - LETTER_LEN) < 0.01:
+            break
+        bpy.data.meshes.remove(me)
+        sps.append(sp)
+        ws.append(w)
+    else:
+        raise RuntimeError("letters: spacing solve did not reach %.2f m (widths %s)" % (LETTER_LEN, ws))
+    bpy.data.fonts.remove(font)
+    cx, cy = 0.5 * (bb[0] + bb[2]), 0.5 * (bb[1] + bb[3])
     A, d, ni, no = face_axes("ENT")
-    pu0, pu1 = G.porch_u()
-    c = fpt(A, d, ni, 0.5 * (pu0 + pu1), -(0.02 + 0.015))
-    xa = Vector((-d[0], -d[1], 0.0))
+    uc = LETTER_U_K - 0.5 * w
+    c = fpt(A, d, ni, uc, -(0.02 + 0.015))
+    xa = Vector((-d[0], -d[1], 0.0))          # reads south to north (u decreasing)
     ya = Vector((0.0, 0.0, 1.0))
     za = Vector((no[0], no[1], 0.0))
-    Mx = Matrix(((xa.x * sx, ya.x * s, za.x, c[0]), (xa.y * sx, ya.y * s, za.y, c[1]),
-                 (xa.z * sx, ya.z * s, za.z, 4.55), (0, 0, 0, 1)))
+    Mx = Matrix(((xa.x * s, ya.x * s, za.x, c[0]), (xa.y * s, ya.y * s, za.y, c[1]),
+                 (xa.z * s, ya.z * s, za.z, LETTER_Z), (0, 0, 0, 1)))
     me.transform(Mx @ Matrix.Translation((-cx, -cy, 0.0)))
     me.materials.clear()
     me.materials.append(MATS["letters"])
@@ -783,8 +829,8 @@ def build_letters(coll, root):
     o = bpy.data.objects.new("KNOY2_Entrance_Letters", me)
     coll.objects.link(o)
     o.parent = root
-    log("letters: font %s, width %.2f m (x-scale %.3f), cap 0.45 m" %
-        ("times.ttf" if font is not None else "Bfont", min(w, 7.4), min(1.0, 7.4 / w)))
+    log("letters: font times.ttf, cap %.2f m, length %.3f m (natural %.2f m, space_character %.3f), "
+        "u %.2f..%.2f, z mid %.2f" % (LETTER_CAP, w, w_nat, sp, uc - 0.5 * w, uc + 0.5 * w, LETTER_Z))
     return [o]
 
 
@@ -813,8 +859,7 @@ def build_site(coll, root):
     rl = MB("KNOY2_Entrance_Pipe_Rails")
     f1 = G.FFL[1]
     A, d, ni, no = face_axes("ENT")
-    pu0, pu1 = G.porch_u()
-    P0 = fpt(A, d, ni, 0.5 * (pu0 + pu1), 0.0)
+    P0 = fpt(A, d, ni, G.ramp_u(), 0.0)              # walk axis (r01 porch centre; r02 porch wider)
     th = math.radians(RAMP_BEARING)
     ax, ay = math.cos(th), -math.sin(th)           # along the walk, away from the porch
     bx, by = math.sin(th), math.cos(th)            # across it (+ = north-east side)
@@ -858,7 +903,7 @@ def build_site(coll, root):
             s = s0 + (s1 - s0) * k / n
             p = W(s, tc)
             post(rl, p[0], p[1], surf(s) + 0.55, surf(s) + 1.0, 0.045, M["rail"])
-    log("site: walk bearing %.0f deg, porch centre (%.2f, %.2f), walls end at (%.2f, %.2f) / (%.2f, %.2f)" %
+    log("site: walk bearing %.0f deg, walk axis at the face (%.2f, %.2f), walls end at (%.2f, %.2f) / (%.2f, %.2f)" %
         ((RAMP_BEARING,) + tuple(P0) + W(se, hw + tw) + W(se, -hw - tw)))
     # brick planter, and the round concrete pot beside the walk near the porch (p38)
     mb.prism([(13.0, -7.5), (15.5, -7.5), (15.5, -5.5), (13.0, -5.5)], -0.05, 0.6, M["brick"],
@@ -970,9 +1015,18 @@ DELETE_NAMES = [
 ]
 DELETE_PATTERNS = [r"^KNOY_FloorSlab_"]
 KEEP_NAMES = ["KNOY_Footprint_Reference_Wire", "KNOY_Plaza_Paving_And_Site"]
-LOBBY_RECT = (1.0, -14.3, 10.1, -6.6)      # porch, vestibule and lobby (x0, y0, x1, y1)
+def _ent_rect(u0, u1, dep0, dep1, m):
+    """Plan AABB (x0, y0, x1, y1) of an ENT-aligned box u0..u1 by dep0..dep1, grown by m."""
+    A, d, ni, _ = face_axes("ENT")
+    ps = [fpt(A, d, ni, u, dp) for u in (u0, u1) for dp in (dep0, dep1)]
+    return (min(p[0] for p in ps) - m, min(p[1] for p in ps) - m,
+            max(p[0] for p in ps) + m, max(p[1] for p in ps) + m)
+
+
+_PO = G.porch_u()       # r02: rects follow the porch (r01 had fixed values for the 4.6 m porch)
+LOBBY_RECT = _ent_rect(_PO[0] - 0.3, _PO[1] + 0.3, 0.0, 9.0, 0.05)  # porch, vestibule, lobby
 ELEV_RECT = (-9.5, -5.8, -7.7, -3.6)       # elevator shaft (estimate)
-PORCH_RECT = (7.2, -12.95, 10.3, -8.25)     # open porch under the L1 ceiling plane (G.porch_u)
+PORCH_RECT = _ent_rect(_PO[0], _PO[1], 0.0, 2.8, 0.05)              # open porch (no troffers)
 INSET_PART = 0.38
 STAIR_HOLES = True
 ROOT_OB = None
@@ -1904,9 +1958,8 @@ def build_lobby(coll, root):
     if "rail_blue" not in M:
         M["rail_blue"] = principled("KNOY2_Rail_Blue", (0.03, 0.12, 0.45), 0.4, 0.3)
     A, d, ni, no = face_axes("ENT")
-    L = G.face_len("ENT")
-    pu0, pu1 = 5.716, L - 0.40          # lobby extent along ENT (wider than the porch)
-    po0, po1 = G.porch_u()
+    pu0, pu1 = G.porch_u()              # r02: lobby as wide as the porch (r01: 5.716..L-0.40)
+    po0, po1 = pu0, pu1
     f1 = G.FFL[1]
     zc = f1 + G.CEIL_H
 
@@ -1922,8 +1975,9 @@ def build_lobby(coll, root):
             fl.face([q3(ua, da, f1 + 0.006), q3(ub, da, f1 + 0.006), q3(ub, 9.0, f1 + 0.006),
                      q3(ua, 9.0, f1 + 0.006)], M["terrazzo"], normal=(0, 0, 1))
     wb = MB("KNOY2_Lobby_Brick_Walls_And_Piers")
-    slab2d(wb, A, d, ni, pu0 - 0.3, pu0, 0.4, 9.0, f1, zc, M["brick"])
-    slab2d(wb, A, d, ni, pu1, pu1 + 0.3, 0.4, 9.0, f1, zc, M["brick"])
+    # side walls continue the porch returns (depth 0.4-2.8, build_entrance) to depth 9.0
+    slab2d(wb, A, d, ni, pu0 - 0.3, pu0, 2.8, 9.0, f1, zc, M["brick"])
+    slab2d(wb, A, d, ni, pu1, pu1 + 0.3, 2.8, 9.0, f1, zc, M["brick"])
     for u in (6.4, 10.7):
         slab2d(wb, A, d, ni, u - 0.3, u + 0.3, 6.1, 6.7, f1, zc, M["brick"])
     slab2d(wb, A, d, ni, pu1 - 0.9, pu1, 3.0, 6.6, zc - 0.45, zc, M["paint"])      # bulkhead
