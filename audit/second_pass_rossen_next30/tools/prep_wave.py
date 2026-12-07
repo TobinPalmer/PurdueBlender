@@ -141,7 +141,7 @@ def main():
             print("prep: unknown id", bid)
             continue
         sparse = set(git(["sparse-checkout", "list"], root).stdout.split())
-        dirs = ["audit/" + bid, "renders/" + bid, "research/second_pass/buildings/" + bid]
+        dirs = ["audit/" + bid, "renders/" + bid, "research/second_pass/buildings/" + bid, "finished_buildings/" + bid]
         dirs += [p.rstrip("/") for p in b.get("extra_paths", []) if p.endswith("/")]
         rel = sorted(({d for d in cands + list(b.get("related_dirs", [])) if related_ok(b, d)}
                       | {d.rstrip("/") for d in b.get("reference_dirs", [])}) - set(dirs))

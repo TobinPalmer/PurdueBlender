@@ -190,6 +190,7 @@ def write_set(b):
         "audit/%s/" % bid,
         "research/second_pass/buildings/%s/" % bid,
         "renders/%s/" % bid,
+        "finished_buildings/%s/" % bid,  # AGENT.md gallery for accepted buildings (brief section 11)
     ]
     s += b.get("extra_paths", [])
     return s

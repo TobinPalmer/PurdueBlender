@@ -119,7 +119,7 @@ In exterior-only mode these rules replace the interior parts of sections 1–11:
   - In that mode reviewer rule 8 gives no interior score. The reviewer records an unscored presence note instead, and `overall_accepted` equals `accepted`.
   - Defects visible through the glazing still cost exterior points (rule 7).
 - **status.json reviews:** set `interior_score`, `interior_accepted` and `best_interior_score` to `null`.
-- **Finish message** (replaces section 11 step 6): `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext> confirm <ext> interior <level> commit <short hash>`.
+- **Finish message** (replaces section 11 step 7): `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext> confirm <ext> interior <level> commit <short hash>`.
 
 ### 1.7 Split research mode (user instruction of 2026-12-07, 11:58 EST)
 
@@ -564,7 +564,16 @@ When section 1.2 (accepted) or 1.3 (best achievable) is complete:
    - an interior summary: what is evidence-based and what is estimated, or in exterior-only mode the section 1.6 interior status line
    - anything needing human review
    - the branch name `rossen/second-pass-<id>`
-4. Set `status.json`: `phase: done`, `final_status` (`accepted` or `best_achievable`), `final_revision`, `final_asset_sha256`, `accepted`, `confirmed`.
-5. Commit through git_sync.
-6. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`. In exterior-only mode, use the section 1.6 format instead.
-7. End your turn. The coordinator verifies your files and pushes your building to branch `rossen/second-pass-<id>`. If it messages you about a problem, fix it and report again.
+4. **Finished gallery (accepted buildings only; `AGENT.md`, Tobin).** Create `finished_buildings/<id>/` at the repository root with a curated set **copied byte-for-byte from the final SHA's official review renders** (never re-render, edit or retouch for the gallery):
+   - `01_ext_<view>_hero.png`: the best hero oblique
+   - `02_ext_<facade>_entrance_closeup.png`: the principal facade or main entrance
+   - `03_ext_<view>_oblique.png`: an opposite oblique
+   - `04_ext_roof_aerial.png`: roof or aerial view
+   - exterior-and-interior mode only: `05_int_<room>.png` to `08_int_<room>.png`, interior or cutaway views
+   - `README.md` (3 lines): building name and id, final revision and SHA (first 12), and the primary and confirmation scores exactly as reviewed. Never write 10/10 unless both reviews scored 10.0.
+   - Use lowercase names with underscores. Do not edit the shared `finished_buildings/README.md`; the coordinator records the gallery in the batch README.
+   - Best-achievable buildings skip this step.
+5. Set `status.json`: `phase: done`, `final_status` (`accepted` or `best_achievable`), `final_revision`, `final_asset_sha256`, `accepted`, `confirmed`.
+6. Commit through git_sync (include `finished_buildings/<id>` in `--paths` when step 4 applies).
+7. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`. In exterior-only mode, use the section 1.6 format instead.
+8. End your turn. The coordinator verifies your files and pushes your building to branch `rossen/second-pass-<id>`. If it messages you about a problem, fix it and report again.

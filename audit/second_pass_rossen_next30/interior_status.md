@@ -1,6 +1,6 @@
 # Interior status: Rossen second-pass batch
 
-Generated 2026-12-07T17:46:39+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
+Generated 2026-12-07T18:43:45+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
 
 **Rule (user, 2026-12-07 01:15 EST):** every agent launched after wave 1 works only on the exterior ([AGENT_BRIEF.md](AGENT_BRIEF.md) section 1.6) and records which interior the building has. The ten wave-1 buildings started with interior scope (section 1.5) and are scored on it. Exterior-only buildings keep whatever interior objects they already had; nobody reviews or improves them.
 
@@ -11,17 +11,17 @@ Generated 2026-12-07T17:46:39+00:00 by [tools/interior_report.py](tools/interior
 ## Summary
 
 - Buildings listed: 115 (including 4 blocked).
-- Sources: inspected 13, reviewed 1, estimate only 97.
-- Levels: none 16, placeholder 19, partial 37, complete 5, scored 1, unknown 37.
-- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 5. **Every other building below does not have a finished interior.**
+- Sources: inspected 17, reviewed 1, estimate only 93.
+- Levels: none 17, placeholder 19, partial 36, complete 6, scored 1, unknown 36.
+- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 6. **Every other building below does not have a finished interior.**
 
 ## All buildings
 
 | Rank | Building | Mode | Interior | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2 | Mechanical Engineering | exterior + interior | partial | estimate | 37 of 55 objects have interior names (partition 37) |
-| 4 | R. B. Wetherill Laboratory of Chemistry | exterior + interior | **complete** | inspected (provisional) | All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + elevator, split-level entrance lobby, WTHR 200 tiered lecture hall, Leighty Commons, WTHR 120/160 room |
-| 6 | Hovde Hall | exterior + interior | partial | estimate | 33 of 760 objects have interior names (room 14, desk 7, bookcase 5, ceiling 3); 116 ambiguous (chair 69, stair 36, seat 16) |
+| 4 | R. B. Wetherill Laboratory of Chemistry | exterior + interior | **complete** | inspected (provisional) | All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan; in builder_src, not built yet) + elevator, split-level entrance lobby (being r |
+| 6 | Hovde Hall | exterior + interior | **complete** | inspected (provisional) | Every above-grade floor (G, F01, F02, F03) has double-loaded corridors, offices with furniture and ceiling lights, and the secondary stairs. The signature spaces are the F01 coffered lobby, the imperial main stair in the rear projection, the F02 President's office suite and the F02 Trustees' Room. O |
 | 8 | Potter Engineering | exterior + interior | **complete** | inspected (provisional) | r01 rebuilt the interior from the registered 2016 plans. r02 (builder ready, not built yet) follows brief 1.5: the fully below-grade basement and mezzanine M060 are documented in interior_layout.md ('Below grade (not modelled: sp_render ground constraint)') and removed from the model; F1-F3 and pent |
 | 10 | Lambertus Hall | exterior + interior | **complete** | inspected (provisional) | r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; revi |
 | 12 | Materials Science and Electrical Engineering | exterior + interior | **complete** | inspected (provisional) | Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos). |
@@ -36,11 +36,11 @@ Generated 2026-12-07T17:46:39+00:00 by [tools/interior_report.py](tools/interior
 | 30 | Math Sciences | exterior only | partial | inspected (provisional) | Provisional (cutaways come with the final revision). Kept first-pass interior: nine typical floor plates (F02-F10) rebuilt at the measured floor levels, the MATH 175 tiered lecture hall on the ground floor, a furnished third-floor library set and a 10th-floor seminar/lounge set, plus glazing support |
 | 32 | Union Club Hotel | exterior only | none | inspected (provisional) | r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07). |
 | 34 | Peirce Hall | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (SHA 2bdd1fd2981f): an 'Interior_Interpretive' sub-collection of 491 objects plus about 170 'Interpretive PRCE classroom' objects gives three floor plates (z 0.35, 3.95, 7.65), schematic corridor partitions, two stair cores, office and classroom furniture and a |
-| 36 | Matthews Hall (MTHW) | exterior only | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
-| 38 | Agricultural Administration Building | exterior only | none | inspected (provisional) | Provisional (pending baseline inspection): first-pass build_evidence.json states 'Interior: Not modeled; no verified floor-plan source was located.' The asset is a 6-object extruded GIS shell with facade boxes. |
-| 40 | Yue-Kong Pao Hall | exterior only | partial | estimate | 34 of 363 objects have interior names (classroom 15, lobby 12, interior 6, ceiling 1); 47 ambiguous (seat 45, slab 2) |
+| 36 | Matthews Hall (MTHW) | exterior only | none | inspected (provisional) | Baseline inspection (baseline_next30/inspect_full.json, Blender 5.2.3 on SHA ce113b68): one collection holding one MESH object 'Matthews Hall (MTHW)' (4320 verts, 1387 faces), exterior materials only, no AssetRoot. Section cutaways still queued (baseline_next30/cutaways/), so the visual check is not |
+| 38 | Agricultural Administration Building | exterior only | none | inspected (provisional) | Provisional (baseline inspection done; cutaway renders pending): baseline_next30/inspect_detail.json lists 6 asset meshes - the 24-vertex GIS ring extruded 0-17.2 m as one closed shell, merged facade box details (glazing, frames, limestone, 2 rail posts) and a flat roof cap. No floor slabs, partitio |
+| 40 | Yue-Kong Pao Hall | exterior only | partial | inspected (provisional) | Baseline (first-pass) asset holds schematic interior objects: 6 floor plates, lobby soffit/desk/pendants, gallery display wall, flexible studio floor, black-box theatre room with 45 seats and stage, dance studio floors/mirrors/barres, music classroom floors, 12 classroom worktables. Inventory taken  |
 | 42 | Purdue Graduate Student Center | exterior only | placeholder | estimate | 14 of 63 objects have interior names (lounge 7, desk 2, kitchen 2, lobby 2); 13 ambiguous (chair 12, table 1) |
-| 44 | Ralph & Bettye Bailey Hall (BALY) | exterior only | placeholder | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior; README: facade direction, heights, and first-floor interior layout remain estimates or schematic |
+| 44 | Ralph & Bettye Bailey Hall (BALY) | exterior only | placeholder | inspected (provisional) | Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no secon |
 | 46 | Triangle | exterior only | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
 | 48 | Native American Educational and Cultural Center | blocked | unknown | blocked | asset unavailable: README marks the asset unavailable; no source .blend in Git or in Rossen's local clones (checked 2026-12-07). Blocked until the source asset is restored. |
 | 50 | Johnson Hall of Nursing (JNSN) | exterior only | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |

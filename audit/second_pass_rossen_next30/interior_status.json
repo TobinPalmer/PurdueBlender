@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T17:46:39+00:00",
+  "generated_at": "2026-12-07T18:43:45+00:00",
   "rows": [
     {
       "rank": 2,
@@ -26,7 +26,7 @@
       "final_status": null,
       "level": "complete",
       "source": "inspected (provisional)",
-      "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + elevator, split-level entrance lobby, WTHR 200 tiered lecture hall, Leighty Commons, WTHR 120/160 room",
+      "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan; in builder_src, not built yet) + elevator, split-level entrance lobby (being r",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "33 of 362 objects have interior names (corridor 10, partition 10, elevator 5, interior 5); 15 ambiguous (stair 10, chair 3, table 2)",
@@ -44,14 +44,20 @@
       "mode": "exterior_and_interior",
       "phase": "building",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "33 of 760 objects have interior names (room 14, desk 7, bookcase 5, ceiling 3); 116 ambiguous (chair 69, stair 36, seat 16)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "Every above-grade floor (G, F01, F02, F03) has double-loaded corridors, offices with furniture and ceiling lights, and the secondary stairs. The signature spaces are the F01 coffered lobby, the imperial main stair in the rear projection, the F02 President's office suite and the F02 Trustees' Room. O",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "33 of 760 objects have interior names (room 14, desk 7, bookcase 5, ceiling 3); 116 ambiguous (chair 69, stair 36, seat 16)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "e-Archives pada 197 (Trustees' Room), puhistphot 515 and 278 (President's office), puhistphot 291 and 292 (corridor doors); analysis only, cache",
+        "GIS floor attributes and the Herzog 2016 02 elevation calibration (slab levels)",
+        "Street View 2019 rear capture (stair windows, rear bays)",
+        "audit/hovde_hall/second_pass/r01/views/ and cache/hovde_hall/tests/r01_test3/ (r01 lobby renders)"
+      ],
+      "checked_revision": "r01"
     },
     {
       "rank": 8,
@@ -127,7 +133,7 @@
       "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
       "name": "Forney Hall of Chemical Engineering",
       "mode": "exterior_and_interior",
-      "phase": "fixing",
+      "phase": "building",
       "final_status": null,
       "level": "scored",
       "source": "reviewed",
@@ -347,16 +353,21 @@
       "building_id": "massing_matthews_hall_mthw_9326885",
       "name": "Matthews Hall (MTHW)",
       "mode": "exterior_only",
-      "phase": "not started",
+      "phase": "building",
       "final_status": null,
-      "level": "unknown",
-      "source": "estimate",
-      "summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior",
+      "level": "none",
+      "source": "inspected (provisional)",
+      "summary": "Baseline inspection (baseline_next30/inspect_full.json, Blender 5.2.3 on SHA ce113b68): one collection holding one MESH object 'Matthews Hall (MTHW)' (4320 verts, 1387 faces), exterior materials only, no AssetRoot. Section cutaways still queued (baseline_next30/cutaways/), so the visual check is not",
       "interior_score": null,
       "estimate_level": "unknown",
       "estimate_summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "audit/massing_matthews_hall_mthw_9326885/second_pass/baseline_next30/inspect_full.json",
+        "audit/second_pass_rossen_next30/buildings.json (manifest_object_count 1)",
+        "modular/buildings/build_massing_matthews_hall_mthw_9326885.py"
+      ],
+      "checked_revision": "baseline"
     },
     {
       "rank": 38,
@@ -367,12 +378,14 @@
       "final_status": null,
       "level": "none",
       "source": "inspected (provisional)",
-      "summary": "Provisional (pending baseline inspection): first-pass build_evidence.json states 'Interior: Not modeled; no verified floor-plan source was located.' The asset is a 6-object extruded GIS shell with facade boxes.",
+      "summary": "Provisional (baseline inspection done; cutaway renders pending): baseline_next30/inspect_detail.json lists 6 asset meshes - the 24-vertex GIS ring extruded 0-17.2 m as one closed shell, merged facade box details (glazing, frames, limestone, 2 rail posts) and a flat roof cap. No floor slabs, partitio",
       "interior_score": null,
       "estimate_level": "none",
       "estimate_summary": "0 of 6 objects have interior names",
       "readme_note": "",
-      "evidence": [],
+      "evidence": [
+        "audit/agricultural_administration_building/second_pass/baseline_next30/inspect_detail.json"
+      ],
       "checked_revision": "baseline"
     },
     {
@@ -380,16 +393,19 @@
       "building_id": "massing_yue_kong_pao_hall_a3cb766",
       "name": "Yue-Kong Pao Hall",
       "mode": "exterior_only",
-      "phase": "not started",
+      "phase": "research",
       "final_status": null,
       "level": "partial",
-      "source": "estimate",
-      "summary": "34 of 363 objects have interior names (classroom 15, lobby 12, interior 6, ceiling 1); 47 ambiguous (seat 45, slab 2)",
+      "source": "inspected (provisional)",
+      "summary": "Baseline (first-pass) asset holds schematic interior objects: 6 floor plates, lobby soffit/desk/pendants, gallery display wall, flexible studio floor, black-box theatre room with 45 seats and stage, dance studio floors/mirrors/barres, music classroom floors, 12 classroom worktables. Inventory taken ",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "34 of 363 objects have interior names (classroom 15, lobby 12, interior 6, ceiling 1); 47 ambiguous (seat 45, slab 2)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/baseline_next30/inspect_detail.json"
+      ],
+      "checked_revision": "baseline"
     },
     {
       "rank": 42,
@@ -412,16 +428,17 @@
       "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
       "name": "Ralph & Bettye Bailey Hall (BALY)",
       "mode": "exterior_only",
-      "phase": "not started",
+      "phase": "building",
       "final_status": null,
       "level": "placeholder",
-      "source": "estimate",
-      "summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior; README: facade direction, heights, and first-floor interior layout remain estimates or schematic",
+      "source": "inspected (provisional)",
+      "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no secon",
       "interior_score": null,
       "estimate_level": "unknown",
       "estimate_summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior",
       "readme_note": "facade direction, heights, and first-floor interior layout remain estimates or schematic",
-      "evidence": []
+      "evidence": [],
+      "checked_revision": "baseline"
     },
     {
       "rank": 46,
