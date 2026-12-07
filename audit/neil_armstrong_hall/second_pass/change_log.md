@@ -182,3 +182,45 @@ This revision makes the user's r7 change and nothing else: the west side was sli
 
 - **Curve.** The glass top floor's west curve now bows out 4 m past its chord, down from 8 m.
 - **Width.** The brick block's straight 45° west wall still touches the curve's peak, so it moves 4 m in and the west side is that much narrower.
+
+
+## r9 (2026-12-07) — asset SHA-256 `PENDING`
+
+Second-pass revision for the Rossen next30 batch, mode **exterior and interior**. It starts from the r8 asset (`e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915`) and changes no user decision from r3–r8:
+
+- the west wing rectangle, with its straight 45° west wall and only the glass top floor curved (4 m bow);
+- the 6.5 m red band with its 0.42 m eave, flat top, NW point tilt, triangular hole and strut at 58%;
+- the 9.6 m doors bay and the square inward entrance corner;
+- the flush SE wedge;
+- the loading dock at x 16–21;
+- the rear doors under the sunshade curtain wall;
+- no roof windows.
+
+Builders: `build_neil_armstrong_hall_second_pass.py`, plus the new interior module `build_neil_armstrong_hall_interior.py`. Per-revision copies are `build_neil_armstrong_hall_second_pass_r09.py` and `build_neil_armstrong_hall_interior_r09.py`. Renders are in `r09/`, and the interior is described in `research/second_pass/buildings/neil_armstrong_hall/interior_layout.md`.
+
+### Exterior
+
+- **One set of storey lines.** The facades and the interior now use the same slab tops:
+  - bar and SE wing: L1 0.05 m, L2 5.95 m, L3 11.95 m;
+  - west wing: a double-height ground floor up to its W2 slab (8.25 m), with the glass top floors (W3) at 11.95 m.
+
+  The r1–r8 window rows and bands were assumptions and did not line up with any floor plate.
+- **Main bar windows.** There are now three rows, one per above-grade storey: 1.3–3.6 m, 6.8–9.5 m and 13.0–15.4 m. On the Stadium Avenue face the ground-floor row is 0.8–3.7 m. r8 had four rows (1.2–3.2, 5.2–7.2, 9.2–11.2 and 13.0–15.2 m).
+  - The Purdue dedication release gives "four floors, including a lower level", which means three floors above grade.
+  - The NW drone photo (`sources/user_provided_drone_NW.jpg`) shows one row of narrow windows under the soffit band, a belt course, and one row of tall windows below it. Trees hide the ground floor.
+  - Windows at least 1.8 m tall get a transom bar at 72% of their height.
+- **Bands.** The bar now has a 1.1 m limestone base course, belt courses at the L2 and L3 floor lines (5.9–6.1 m and 12.0–12.2 m) and a pale coping at 16.8–17.0 m. r8 had a 15.8–16.2 m band plus bands at 4.2, 8.2 and 12.2 m.
+- **SE wing.** There are now two rows of single punched windows, at 1.0–3.2 m and 6.3–9.1 m, with limestone sills, heads and transoms. Bands run at 5.85–6.05 m and 10.2–10.4 m, under the glass top floor and its white cap. r8 had three rows.
+  - Evidence: the ECN webcam frame of 2009-05-06 (cited in `reference_index.json`, viewed again 2026-12-07, not stored). It shows two rows of single windows in the brick block below a glass ribbon top floor and a white overhang.
+  - The row heights are estimates.
+- **Glazing.**
+  - Curtain walls and glass faces now have mullion-cap transoms at the floor lines (5.7–6.1 m and 11.7–12.1 m) and thin transoms at mid-storey (2.95, 8.9 and 14.85 m). r8 had transoms at 4.2, 8.2 and 12.2 m, or every 2.2 m.
+  - Each pane is now a single glass sheet with a Fresnel mix of a transparent and a reflective component, tinted from the r8 samples (DD_24 about (98, 106, 109); rear curtain wall about (41, 84, 86)). The r8 closed 4 cm glass boxes are gone, so the interior now shows through the windows.
+- **Wall inner faces.** These are now painted plaster behind the brick, Sea Wolf and limestone skins.
+- **Corrections.**
+  - The rear Sea Wolf wall now runs solid up to the 17.0 m wall top (it stopped at 16.4 m).
+  - The SW side-entrance steps no longer hang 0.6 m below grade.
+  - The west wing roof is clipped to stay outside the bar. The r8 polygon ran under the bar and cut through its L3 floor.
+  - The wing and SE roofs have openings over the stairs to the glass top floors (`WING_STAIR_HOLE`, `SE_STAIR_HOLE`).
+- **Floors.** The r8 `relocate()` step and the floating `ARMS_SP_Floors` plates are replaced by the interior module.
+- **File.** The asset is saved compressed.
