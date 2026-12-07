@@ -18,7 +18,7 @@ All heights are estimates (see the levels table).
 
 | Level | Floor z (m) | Floor-to-floor (m) | Notes |
 | --- | --- | --- | --- |
-| Basement | ≈ −4.5 | 4.5 | plan A (mechanical, labs); not modelled |
+| Basement | ≈ −4.5 | 4.5 | plan A; below grade, not modelled (see "Below grade") |
 | L1 | 0.0 | 4.4 | high-bay floor; double height to the L3 slab in the high bay |
 | L2 | 4.4 | 4.0 | slab only outside the high-bay and lobby voids |
 | L3 | 8.4 | 4.0 | |
@@ -34,8 +34,8 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
   - L1–L2: x ≈ 13.8..16.54 (glass high-bay wall on L1, office strip on L2)
   - L3: x 13.2..16.54, open on its west side to a lounge strip x 10.74..13.2 in front of the classrooms
   - L4: a narrow corridor x 14.85..16.54, plus an inner corridor x 0.42..2.12 (y 2.19..27.73) and a cross corridor y 27.73..29.29 that runs from the west glazing (it ends on exactly one lite of the north bay) to the east corridor and the stair door
-  - L5: x 13.0..16.54 south of y 8.6 and x 12.5..16.54 north of it, so that no partition meets the north slot glazing (x 12.6..15.7)
-- **Service cores (grey on the plans; restrooms and shafts, estimate of use).** Two per level beside the corridor: L1 x 11.0..13.6 at y 4.5..8.0 and −9.0..−5.5; L3 x 10.74..13.13 at y 5.3..8.5 and −11.6..−9.0; L4 x 11.0..14.78 at y 4.6..8.5 and −10.5..−6.4; L5 x 10.6..12.93 at y 5.2..8.3 and −10.6..−7.6 (plan). Modelled as grey floor-to-ceiling blocks; furniture keeps clear of them.
+  - L5: west side at x 13.0 south of y 8.6, then 12.9 (y 8.6..13.5, door y 10.1..11.1), a jog at y 13.5 to 13.8 (y 13.5..19.75), 13.6 (19.75..26.17) and 14.15 at the north classroom, whose east wall meets the north slot glazing (x 12.6..15.7) on its mid mullion (x 14.15), as on plan F
+- **Service cores (grey on the plans; restrooms and shafts, estimate of use).** Two per level beside the corridor: L1 x 11.0..13.6 at y 4.5..8.0 and −9.0..−5.5; L3 x 10.74..13.13 at y 5.3..8.5 and −11.6..−9.0; L4 x 11.0..14.78 at y 4.6..8.5 and −10.5..−6.4; L5 x 10.6..12.93 at y 5.2..8.3 and −10.6..−7.6 (plan). Modelled as hollow grey rooms (four walls, a lid at the ceiling, a closed door leaf on the corridor face; on L1 on the north / south face), so section cuts show an enclosed room; furniture keeps clear of them. On L4 and L5 the corridor wall has a door opening in front of each core door.
 - **NE stair.** An enclosed brick stair core at x 16.3..20.1, y 26.0..32.2 serves all levels.
 - **Shafts.** Vertical shafts sit at x 17.4..18.4, y 7.6..8.6 and y −10..−9 (X-boxes on the plans). The west piers hold shafts too (y 14.3..19.5, −9.65..−4.2, −33.55..−27.6, x wall..−2.5); rooms stop at x −2.43 there.
 - **Main feature stair.** The yellow SAFTI fire-rated glass stair and the open yellow feature stair (BSA N286/N288, Ennead 0004, SAFTI photos) lie in the **hinge**, inside Dudley Hall's GIS polygon (FID 432) south of the party line. They belong to Dudley's asset and are **not modelled** in Lambertus. Lambertus uses the NE stair plus the hinge connections at the south end.
@@ -46,7 +46,7 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 | Space | Extent (local m) | Label | Modelled as |
 | --- | --- | --- | --- |
 | **Build@Scale high bay** | x −3.4..12.6, y −27.6..26.3, double height to 8.4 | plan, photo (BSA N248/N266/N290, Ennead DSC_6866/6919) | polished concrete floor; yellow 5-ton bridge crane on runway beams; trolley; 4 machine cells with yellow safety bases; workbenches |
-| Lab support rooms and workstations | x 9.7..12.6 along the bay; grey cores at x 10.6..12.4, y 4.5..8 and −9..−5.5 | plan | low partitions and benches |
+| Lab support rooms and workstations | x 9.7..12.6 along the bay; grey cores at x 11.0..13.6, y 4.5..8 and −9..−5.5 | plan | low partitions and benches |
 | North lounge (orange) | x −3.4..2.7, y 26.8..32.5 (double height with L2) | plan, photo (BSA N283/N284) | lounge seating, wood-slat wall |
 | North lobby | x 2.7..12.5, y 26.3..32.6, with benches | plan, photo (N277) | benches, wood wall |
 | Vestibule and meeting room | NW projection | plan | glass vestibule; meeting-room table |
@@ -72,8 +72,8 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 | Three large active-learning classrooms with operable partitions | corridor-side wall x 10.67; S y −33.6..−15.3 (track y −21.05), M y −9.7..8.6 (track −3.2), N y 14.15..32.4 (track 26.171); each track meets the west wall on a mullion or brick | plan | grids of table groups, teaching wall and display on the corridor side, operable-partition track and stack, two doors per room (door positions estimate) |
 | Classrooms in the notches (dark blue) | x −2.3..13.2, y −15.3..−9.7 (teaching wall on the south partition, the core takes its NE corner) and 8.6..14.15 | plan | table groups, display |
 | Lounge strip | x 10.74..13.2, open to the corridor; nine seating groups between the cores and doors | plan, photo (BSA N292 study nook) | facing sofas, low tables, pendants |
-| Service cores | x 10.74..13.13, y 5.3..8.5 and −11.6..−9.0 | plan (use estimate) | grey blocks |
-| East classrooms, offices, study alcoves | east band | plan | tables, desks, benches |
+| Service cores | x 10.74..13.13, y 5.3..8.5 and −11.6..−9.0 | plan (use estimate) | hollow grey rooms, door leaf to the corridor |
+| East band | y −33.6..−28.0 office; −28.0..−21.6 meeting room; −21.6..−15.2 office; study alcoves in the notches (−15.2..−9.7, 8.7..14.15); a large classroom y −9.7..8.7 (dark blue); conference room 14.15..20.4; meeting rooms 20.4..23.15 (dark blue) and 23.15..26.0 (orange) | plan | desks, meeting tables, an 8-seat conference table, table groups and teaching wall, study benches |
 
 ## Level 4 (plan E)
 
@@ -86,12 +86,12 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 | Two small offices | x 2.12..5.9, y 20.2..23.9 and 23.9..27.73 | plan | desks |
 | Meeting room | x 11.0..14.85, y 16.6..20.2 | plan | meeting table |
 | Open workstations | x 2.12..11.0, y 14.37..20.2 and 2.19..10.0 (open to the inner corridor) | plan | desk grids |
-| Lounge | y 10.0..14.37, open to the east corridor through a wide opening | plan | sofa groups |
+| Lounge | y 10.0..14.37, open to the east corridor through a wide opening | plan | three sofa groups |
 | Lab support room (blue) | x 11.0..14.85, y 2.19..4.6 | plan (use estimate) | storage rack |
 | Teaching labs | y −4..2.19 split at x 5.5; y −15.3..−4 split at x 7.2 (connecting door; the core sits in the east lab) | plan | benches, fume hoods (estimate) |
 | Large classroom | x wall..14.85, y −27.3..−15.3 | plan | table groups, display |
 | Small labs | y −33.6..−27.3 split at x 9.45 | plan | benches, fume hoods |
-| East offices; study alcoves in the notches | east band | plan | desks, benches |
+| East offices; study alcoves in the notches | east band, breaks −31.1, −24.8, −18.5, −15.2, −9.7, −3.75, 2.475, 8.7, 14.15, 17.05, 20.4, 23.15, 26.0 (each on a pier between punched windows) | plan | desks, benches |
 
 ## Level 5 (plan F)
 
@@ -99,11 +99,20 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 | --- | --- | --- | --- |
 | Two large classrooms | y −33.6..−16.81 and −16.81..2.19 (operable partition on the −16.81 mullion line; the core sits in the north room's east side) | plan | table groups, displays |
 | Lab | y 2.19..8.6 | plan | benches, fume hoods |
-| Notch classroom | y 8.6..14.15 | plan | table groups |
-| Nuclear Engineering labs (suite 5281) | y 14.15..20.1 and 20.1..26.17 | plan, BEP listing | lab benches with fume hoods (estimate) |
-| North classroom | y 26.17..32.4, x wall..12.5 | plan | table groups |
-| Corridor | x 13.0..16.54 (12.5..16.54 north of y 8.6); plan F shows no furniture in it | plan | lights only |
-| East offices, lab, Nuclear Engineering lab, study alcoves | east band (breaks −24.8, −18.5, −15.2, −9.7, 2.475, 8.7, 14.15, 20.4, 23.15, 26.0) | plan | desks, benches |
+| Nuclear Engineering lab (suite 5281) | y 8.6..19.75, taking in the west notch; corridor wall x 12.9 to y 13.5, then a jog to x 13.8 | plan, BEP listing | lab benches with fume hoods (estimate) |
+| Shielded room (dark blue) | x −0.55..6.45, y 16.95..19.68 inside that lab, double door x 3.15..4.65 on its south wall | plan (use estimate) | enclosed room, one lab bench |
+| Second Nuclear Engineering lab | y 19.75..26.17, corridor wall x 13.6 | plan | lab benches with fume hoods (estimate) |
+| North classroom | y 26.17..32.4, x wall..14.15 (east wall on the slot-glazing mullion) | plan | table groups |
+| Corridor | x 13.0..16.54 south of y 8.6, then 12.9 / 13.8 / 13.6 / 14.15..16.54 to the north; plan F shows no furniture in it | plan | lights only |
+| East band | breaks −31.1, −24.8, −18.5, −15.2, −9.7, 5.7, 8.7, 14.15, 20.4, 23.15, 26.0: four offices, notch study alcove, a lab y −9.7..5.7, an office, notch study alcove, a meeting room y 14.15..20.4, two offices | plan | desks, benches, lab benches, meeting table |
+
+## Below grade (not modelled: sp_render ground constraint)
+
+Brief section 1.5: `sp_render.py` puts the ground plane at the asset's lowest z, so fully below-grade levels are documented here and not modelled. The asset's lowest geometry is the L1 floor at z 0 (grade).
+
+| Level | Depth | Rooms and uses | Evidence |
+| --- | --- | --- | --- |
+| Basement | floor ≈ −4.5 m (estimate, ±0.5 m), fully below grade; no areaways, light wells or basement windows in any photo | North half (under the Build@Scale high bay): one large grey space with column dots and a hatched shaft (mechanical or unexcavated; use estimate), with the NE stair continuing down at its NE corner. South half: teaching and project labs (light blue) with furniture along the west wall, two small grey service rooms by the corridor, a dark-blue lab pair and grey cores, toilets and a stair near the Dudley hinge; the east corridor continues the full length. Plan A shows no room numbers, and no public room-number list (CAMPUSDB) was used for this level | BSA project-story plan A (PDF image object 79; `sources/plan_A_basement.jpg`); Purdue Building Emergency Plan page (confirms a basement level) |
 
 ## Signature interior spaces
 
@@ -128,5 +137,5 @@ The slab edges line up with the exterior transoms and spandrels: west bay transo
 
 - Furniture positions and counts are estimates following the plan room outlines and uses.
 - Floor-to-floor heights are estimates (±0.5 m).
-- The basement is not modelled; it is below grade and invisible.
+- The basement is not modelled (see "Below grade" above).
 - Room uses come from the plan colours: orange is lounge or meeting, blue is classroom or lab, grey is service. There is no legend in the PDF, so these readings are estimates checked against the photos.
