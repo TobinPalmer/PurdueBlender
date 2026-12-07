@@ -98,7 +98,7 @@ Z_F3 = 7.45
 
 SLAB_T = 0.24
 WALL_T = 0.32
-DW_GAP = 0.015
+DW_GAP = 0.022
 DW_T = 0.055
 EPS = 0.005
 
@@ -180,6 +180,30 @@ class UVPart:
         M = Matrix.Translation(uvz_to_xyz(cu, cv, cz)) @ R.to_4x4() @ S
         ret = bmesh.ops.create_cube(self.bm, size=1.0, matrix=M)
         self._finish_faces(ret["verts"], mkey)
+
+    def add_quad_v(self, u0, u1, v_const, z0, z1, mkey, out_neg_v=True):
+        """Single-sheet 1-face glass quad at constant v (ZERO 2-face bounce termination speckles!)."""
+        if u1 <= u0 + 1e-4 or z1 <= z0 + 1e-4:
+            return
+        pts = [(u0, z0), (u1, z0), (u1, z1), (u0, z1)] if out_neg_v else [(u1, z0), (u0, z0), (u0, z1), (u1, z1)]
+        vs = [self.bm.verts.new(uvz_to_xyz(pu, v_const, pz)) for pu, pz in pts]
+        try:
+            self.bm.faces.new(vs)
+        except ValueError:
+            pass
+        self._finish_faces(vs, mkey)
+
+    def add_quad_u(self, u_const, v0, v1, z0, z1, mkey, out_neg_u=True):
+        """Single-sheet 1-face glass quad at constant u (ZERO 2-face bounce termination speckles!)."""
+        if v1 <= v0 + 1e-4 or z1 <= z0 + 1e-4:
+            return
+        pts = [(v1, z0), (v0, z0), (v0, z1), (v1, z1)] if out_neg_u else [(v0, z0), (v1, z0), (v1, z1), (v0, z1)]
+        vs = [self.bm.verts.new(uvz_to_xyz(u_const, pv, pz)) for pv, pz in pts]
+        try:
+            self.bm.faces.new(vs)
+        except ValueError:
+            pass
+        self._finish_faces(vs, mkey)
 
     def add_box_rot(self, cu, cv, cz, su, sv, sz, mkey, yaw_uv=0.0):
         R = uv_rot_matrix(yaw_uv)
@@ -327,18 +351,18 @@ def _add_noise_bump(nt, bsdf, scale=35.0, detail=6.0, strength=0.10, dist=0.015,
 def build_materials():
     mats = {}
 
-    # 1. Rich dark Purdue chocolate/reddish-brown mottled brick (calibrated for neutral daylight sky!)
+    # 1. Rich dark Purdue chocolate/reddish-brown mottled brick (calibrated for neutral daylight sky exposure=0.0!)
     m, nt, bsdf, _ = _new_mat("ULu_Brick")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.5
-    brick.inputs["Color1"].default_value = (0.140, 0.044, 0.026, 1.0)
-    brick.inputs["Color2"].default_value = (0.072, 0.024, 0.015, 1.0)
-    brick.inputs["Mortar"].default_value = (0.31, 0.28, 0.24, 1.0)
+    brick.inputs["Color1"].default_value = (0.072, 0.023, 0.014, 1.0)
+    brick.inputs["Color2"].default_value = (0.040, 0.013, 0.008, 1.0)
+    brick.inputs["Mortar"].default_value = (0.19, 0.17, 0.15, 1.0)
     brick.inputs["Scale"].default_value = 1.0
-    brick.inputs["Mortar Size"].default_value = 0.011
-    brick.inputs["Mortar Smooth"].default_value = 0.005
-    brick.inputs["Bias"].default_value = -0.12
+    brick.inputs["Mortar Size"].default_value = 0.008
+    brick.inputs["Mortar Smooth"].default_value = 0.002
+    brick.inputs["Bias"].default_value = -0.10
     brick.inputs["Brick Width"].default_value = 0.24
     brick.inputs["Row Height"].default_value = 0.075
     ns = nt.nodes.new("ShaderNodeTexNoise")
@@ -347,13 +371,13 @@ def build_materials():
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
-    mix.inputs["Factor"].default_value = 0.22
+    mix.inputs["Factor"].default_value = 0.20
     nt.links.new(tc.outputs["UV"], brick.inputs["Vector"])
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     nt.links.new(brick.outputs["Color"], mix.inputs["A"])
     nt.links.new(ns.outputs["Color"], mix.inputs["B"])
     nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.87
+    bsdf.inputs["Roughness"].default_value = 0.88
     bmp = nt.nodes.new("ShaderNodeBump")
     bmp.inputs["Strength"].default_value = 0.36
     bmp.inputs["Distance"].default_value = 0.018
@@ -363,28 +387,28 @@ def build_materials():
 
     # 2. Warm Indiana Limestone lintels, sills, belt courses & coping
     m, nt, bsdf, _ = _new_mat("ULu_Limestone")
-    bsdf.inputs["Base Color"].default_value = (0.52, 0.49, 0.43, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.80
+    bsdf.inputs["Base Color"].default_value = (0.48, 0.45, 0.40, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.82
     _add_noise_bump(nt, bsdf, scale=14.0, strength=0.12)
     mats["limestone"] = m
 
-    # 3. Dark charcoal architectural asphalt shingle roof (ulu_full_building.jpg & aerial_wayback_2019!)
+    # 3. True dark charcoal architectural asphalt shingle roof (calibrated for neutral daylight sky exposure=0.0!)
     m, nt, bsdf, _ = _new_mat("ULu_Roof_Shingle")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.5
-    brick.inputs["Color1"].default_value = (0.056, 0.060, 0.066, 1.0)
-    brick.inputs["Color2"].default_value = (0.030, 0.033, 0.038, 1.0)
-    brick.inputs["Mortar"].default_value = (0.016, 0.018, 0.020, 1.0)
+    brick.inputs["Color1"].default_value = (0.036, 0.038, 0.042, 1.0)
+    brick.inputs["Color2"].default_value = (0.020, 0.022, 0.025, 1.0)
+    brick.inputs["Mortar"].default_value = (0.010, 0.011, 0.013, 1.0)
     brick.inputs["Scale"].default_value = 1.0
     brick.inputs["Brick Width"].default_value = 0.42
     brick.inputs["Row Height"].default_value = 0.16
-    brick.inputs["Mortar Size"].default_value = 0.012
+    brick.inputs["Mortar Size"].default_value = 0.010
     nt.links.new(tc.outputs["UV"], brick.inputs["Vector"])
     nt.links.new(brick.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.82
+    bsdf.inputs["Roughness"].default_value = 0.90
     bmp = nt.nodes.new("ShaderNodeBump")
-    bmp.inputs["Strength"].default_value = 0.32
+    bmp.inputs["Strength"].default_value = 0.34
     bmp.inputs["Distance"].default_value = 0.016
     nt.links.new(brick.outputs["Fac"], bmp.inputs["Height"])
     nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
@@ -1209,12 +1233,12 @@ def add_window_vwall(ext, int_part, u0, u1, v_ext, v_in_sign, z0, z1, n_panes,
         vs1 = v_ext - 0.008 if v_in_sign > 0 else v_ext + 0.072
         ext.add_box(u0 - 0.08, u1 + 0.08, vs0, vs1, z0 - 0.14, z0 - 0.016, "limestone")
 
-    # Bold dark-bronze outer perimeter frame (4 strictly disjoint bars, >= 8 mm inset from brick!)
+    # Bold dark-bronze outer perimeter frame (4 strictly disjoint bars, >= 16 mm inset from brick -> ZERO Brick/Frame/Drywall overlap!)
     ft = 0.075
-    ext.add_box(u0 + 0.008, u0 + ft, v_f0, v_f1, z0 + 0.008, z1 - 0.008, "frame")
-    ext.add_box(u1 - ft, u1 - 0.008, v_f0, v_f1, z0 + 0.008, z1 - 0.008, "frame")
-    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z0 + 0.008, z0 + ft, "frame")
-    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z1 - ft, z1 - 0.008, "frame")
+    ext.add_box(u0 + 0.016, u0 + ft, v_f0, v_f1, z0 + 0.016, z1 - 0.016, "frame")
+    ext.add_box(u1 - ft, u1 - 0.016, v_f0, v_f1, z0 + 0.016, z1 - 0.016, "frame")
+    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z0 + 0.016, z0 + ft, "frame")
+    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z1 - ft, z1 - 0.016, "frame")
 
     # Bold structural vertical mullions (90 mm wide!) & upper horizontal transom rail (72 mm tall @ 76% height!)
     span = (u1 - ft) - (u0 + ft)
@@ -1224,6 +1248,7 @@ def add_window_vwall(ext, int_part, u0, u1, v_ext, v_in_sign, z0, z1, n_panes,
         um = u0 + ft + i * pw
         ext.add_box(um - 0.044, um + 0.044, v_f0 + 0.005, v_f1 - 0.005, z0 + ft + 0.005, z1 - ft - 0.005, "frame")
 
+    out_nv = (v_in_sign > 0)
     for i in range(n_panes):
         pu0 = u0 + ft + i * pw + (0.048 if i > 0 else 0.006)
         pu1 = u0 + ft + (i + 1) * pw - (0.048 if i < n_panes - 1 else 0.006)
@@ -1234,35 +1259,34 @@ def add_window_vwall(ext, int_part, u0, u1, v_ext, v_in_sign, z0, z1, n_panes,
             ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_door_top - 0.04, z_door_top + 0.035, "frame")
             vh = v_f0 - 0.035 if v_in_sign > 0 else v_f1 + 0.035
             ext.add_box(pu0 + 0.14, pu1 - 0.14, vh - 0.015, vh + 0.015, z0 + 1.03, z0 + 1.07, "canopy_metal")
-            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z0 + 0.31, z0 + 1.01, "glass_ext")
-            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z0 + 1.10, z_door_top - 0.05, "glass_ext")
-            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z_door_top + 0.045, z1 - ft - 0.01, "glass_ext")
+            ext.add_quad_v(pu0 + 0.016, pu1 - 0.016, v_frame_c, z0 + 0.31, z0 + 1.01, "glass_ext", out_neg_v=out_nv)
+            ext.add_quad_v(pu0 + 0.016, pu1 - 0.016, v_frame_c, z0 + 1.10, z_door_top - 0.05, "glass_ext", out_neg_v=out_nv)
+            ext.add_quad_v(pu0 + 0.016, pu1 - 0.016, v_frame_c, z_door_top + 0.045, z1 - ft - 0.01, "glass_ext", out_neg_v=out_nv)
         elif has_transom:
             ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_tr - 0.034, z_tr + 0.034, "frame")
-            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z0 + ft + 0.008, z_tr - 0.040, "glass_ext")
-            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z_tr + 0.040, z1 - ft - 0.008, "glass_ext")
+            ext.add_quad_v(pu0 + 0.010, pu1 - 0.010, v_frame_c, z0 + ft + 0.008, z_tr - 0.040, "glass_ext", out_neg_v=out_nv)
+            ext.add_quad_v(pu0 + 0.010, pu1 - 0.010, v_frame_c, z_tr + 0.040, z1 - ft - 0.008, "glass_ext", out_neg_v=out_nv)
         else:
-            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
+            ext.add_quad_v(pu0 + 0.010, pu1 - 0.010, v_frame_c, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext", out_neg_v=out_nv)
 
-    # 4-sided interior painted cream drywall reveal liners (strictly offset >= 10 mm from brick & frame!)
+    # 4-sided interior painted cream drywall reveal liners (strictly offset >= 16 mm from brick & frame -> ZERO coplanar overlap!)
     if int_part is not None:
         if v_in_sign > 0:
-            vr0, vr1 = v_f1 + 0.012, v_ext + WALL_T + DW_GAP - 0.006
+            vr0, vr1 = v_f1 + 0.018, v_ext + WALL_T + DW_GAP - 0.010
         else:
-            vr0, vr1 = v_ext - WALL_T - DW_GAP + 0.006, v_f0 - 0.012
-        if vr1 > vr0 + 0.01:
-            int_part.add_box(u0 + 0.012, u0 + 0.036, vr0, vr1, z0 + 0.018, z1 - 0.018, "wall_cream")
-            int_part.add_box(u1 - 0.036, u1 - 0.012, vr0, vr1, z0 + 0.018, z1 - 0.018, "wall_cream")
-            int_part.add_box(u0 + 0.044, u1 - 0.044, vr0, vr1, z0 + 0.020, z0 + 0.046, "dark_walnut")
-            int_part.add_box(u0 + 0.044, u1 - 0.044, vr0, vr1, z1 - 0.046, z1 - 0.020, "wall_cream")
+            vr0, vr1 = v_ext - WALL_T - DW_GAP + 0.010, v_f0 - 0.018
+        if vr1 > vr0 + 0.012:
+            int_part.add_box(u0 + 0.032, u0 + 0.054, vr0, vr1, z0 + 0.032, z1 - 0.032, "wall_cream")
+            int_part.add_box(u1 - 0.054, u1 - 0.032, vr0, vr1, z0 + 0.032, z1 - 0.032, "wall_cream")
+            int_part.add_box(u0 + 0.060, u1 - 0.060, vr0, vr1, z0 + 0.032, z0 + 0.056, "dark_walnut")
+            int_part.add_box(u0 + 0.060, u1 - 0.060, vr0, vr1, z1 - 0.056, z1 - 0.032, "wall_cream")
 
 
 def add_window_uwall(ext, int_part, v0, v1, u_ext, u_in_sign, z0, z1, n_panes,
                      has_transom=True, lintel=True, sill=True):
-    """Punched bold dark-bronze window on a wall of constant u (North/South ends & step-back return walls!)."""
+    """Punched bold dark-bronze window on a wall of constant u (1-face single-sheet glass -> ZERO speckles!)."""
     u_frame_c = u_ext + u_in_sign * 0.125
     u_f0, u_f1 = u_frame_c - 0.068, u_frame_c + 0.068
-    u_g0, u_g1 = u_frame_c - 0.005, u_frame_c + 0.005
 
     if lintel:
         ul0 = u_ext - 0.052 if u_in_sign > 0 else u_ext + 0.008
@@ -1274,10 +1298,10 @@ def add_window_uwall(ext, int_part, v0, v1, u_ext, u_in_sign, z0, z1, n_panes,
         ext.add_box(us0, us1, v0 - 0.06, v1 + 0.06, z0 - 0.14, z0 - 0.016, "limestone")
 
     ft = 0.075
-    ext.add_box(u_f0, u_f1, v0 + 0.008, v0 + ft, z0 + 0.008, z1 - 0.008, "frame")
-    ext.add_box(u_f0, u_f1, v1 - ft, v1 - 0.008, z0 + 0.008, z1 - 0.008, "frame")
-    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z0 + 0.008, z0 + ft, "frame")
-    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z1 - ft, z1 - 0.008, "frame")
+    ext.add_box(u_f0, u_f1, v0 + 0.016, v0 + ft, z0 + 0.016, z1 - 0.016, "frame")
+    ext.add_box(u_f0, u_f1, v1 - ft, v1 - 0.016, z0 + 0.016, z1 - 0.016, "frame")
+    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z0 + 0.016, z0 + ft, "frame")
+    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z1 - ft, z1 - 0.016, "frame")
 
     span = (v1 - ft) - (v0 + ft)
     pw = span / n_panes
@@ -1285,26 +1309,27 @@ def add_window_uwall(ext, int_part, v0, v1, u_ext, u_in_sign, z0, z1, n_panes,
     for i in range(1, n_panes):
         vm = v0 + ft + i * pw
         ext.add_box(u_f0 + 0.005, u_f1 - 0.005, vm - 0.042, vm + 0.042, z0 + ft + 0.005, z1 - ft - 0.005, "frame")
+    out_nu = (u_in_sign > 0)
     for i in range(n_panes):
         pv0 = v0 + ft + i * pw + (0.046 if i > 0 else 0.006)
         pv1 = v0 + ft + (i + 1) * pw - (0.046 if i < n_panes - 1 else 0.006)
         if has_transom:
             ext.add_box(u_f0 + 0.008, u_f1 - 0.008, pv0, pv1, z_tr - 0.032, z_tr + 0.032, "frame")
-            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z_tr - 0.038, "glass_ext")
-            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z_tr + 0.038, z1 - ft - 0.008, "glass_ext")
+            ext.add_quad_u(u_frame_c, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z_tr - 0.038, "glass_ext", out_neg_u=out_nu)
+            ext.add_quad_u(u_frame_c, pv0 + 0.010, pv1 - 0.010, z_tr + 0.038, z1 - ft - 0.008, "glass_ext", out_neg_u=out_nu)
         else:
-            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
+            ext.add_quad_u(u_frame_c, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext", out_neg_u=out_nu)
 
     if int_part is not None:
         if u_in_sign > 0:
-            ur0, ur1 = u_f1 + 0.012, u_ext + WALL_T + DW_GAP - 0.006
+            ur0, ur1 = u_f1 + 0.018, u_ext + WALL_T + DW_GAP - 0.010
         else:
-            ur0, ur1 = u_ext - WALL_T - DW_GAP + 0.006, u_f0 - 0.012
-        if ur1 > ur0 + 0.01:
-            int_part.add_box(ur0, ur1, v0 + 0.012, v0 + 0.036, z0 + 0.018, z1 - 0.018, "wall_cream")
-            int_part.add_box(ur0, ur1, v1 - 0.036, v1 - 0.012, z0 + 0.018, z1 - 0.018, "wall_cream")
-            int_part.add_box(ur0, ur1, v0 + 0.044, v1 - 0.044, z0 + 0.020, z0 + 0.046, "dark_walnut")
-            int_part.add_box(ur0, ur1, v0 + 0.044, v1 - 0.044, z1 - 0.046, z1 - 0.020, "wall_cream")
+            ur0, ur1 = u_ext - WALL_T - DW_GAP + 0.010, u_f0 - 0.018
+        if ur1 > ur0 + 0.012:
+            int_part.add_box(ur0, ur1, v0 + 0.032, v0 + 0.054, z0 + 0.032, z1 - 0.032, "wall_cream")
+            int_part.add_box(ur0, ur1, v1 - 0.054, v1 - 0.032, z0 + 0.032, z1 - 0.032, "wall_cream")
+            int_part.add_box(ur0, ur1, v0 + 0.060, v1 - 0.060, z0 + 0.032, z0 + 0.056, "dark_walnut")
+            int_part.add_box(ur0, ur1, v0 + 0.060, v1 - 0.060, z1 - 0.056, z1 - 0.032, "wall_cream")
 
 
 def add_twin_canopy(ext, u0, u1, v_wall, z_mount=3.18):
@@ -1346,13 +1371,13 @@ def add_punched_vwall_panel(ext, int_part, u0, u1, v_ext, v_in_sign, z_bot, z_to
         for oz0, oz1 in act:
             if oz0 > cur_z + 1e-3:
                 ext.add_box(a, b, vw0, vw1, cur_z, oz0, "brick")
-                if add_drywall and int_part is not None:
-                    int_part.add_box(a + 0.006, b - 0.006, vd0, vd1, max(cur_z + 0.018, Z_BASEMENT + 0.022), oz0 - 0.012, "wall_cream")
+                if add_drywall and int_part is not None and (b - a) > 0.06:
+                    int_part.add_box(a + 0.024, b - 0.024, vd0, vd1, max(cur_z + 0.024, Z_BASEMENT + 0.024), oz0 - 0.024, "wall_cream")
             cur_z = max(cur_z, oz1)
         if z_top > cur_z + 1e-3:
             ext.add_box(a, b, vw0, vw1, cur_z, z_top, "brick")
-            if add_drywall and int_part is not None:
-                int_part.add_box(a + 0.006, b - 0.006, vd0, vd1, max(cur_z + 0.018, Z_BASEMENT + 0.022), min(z_top - 0.012, z_roof(vd0) - 0.45), "wall_cream")
+            if add_drywall and int_part is not None and (b - a) > 0.06:
+                int_part.add_box(a + 0.024, b - 0.024, vd0, vd1, max(cur_z + 0.024, Z_BASEMENT + 0.024), min(z_top - 0.024, z_roof(vd0) - 0.45), "wall_cream")
 
 
 def add_punched_uwall_panel(ext, int_part, v0, v1, u_ext, u_in_sign, z_bot, z_top, openings, add_drywall=True):
@@ -1371,13 +1396,13 @@ def add_punched_uwall_panel(ext, int_part, v0, v1, u_ext, u_in_sign, z_bot, z_to
         for oz0, oz1 in act:
             if oz0 > cur_z + 1e-3:
                 ext.add_box(uw0, uw1, a, b, cur_z, oz0, "brick")
-                if add_drywall and int_part is not None:
-                    int_part.add_box(ud0, ud1, a + 0.006, b - 0.006, max(cur_z + 0.018, Z_BASEMENT + 0.022), oz0 - 0.012, "wall_cream")
+                if add_drywall and int_part is not None and (b - a) > 0.06:
+                    int_part.add_box(ud0, ud1, a + 0.024, b - 0.024, max(cur_z + 0.024, Z_BASEMENT + 0.024), oz0 - 0.024, "wall_cream")
             cur_z = max(cur_z, oz1)
         if z_top > cur_z + 1e-3:
             ext.add_box(uw0, uw1, a, b, cur_z, z_top, "brick")
-            if add_drywall and int_part is not None:
-                int_part.add_box(ud0, ud1, a + 0.006, b - 0.006, max(cur_z + 0.018, Z_BASEMENT + 0.022), min(z_top - 0.012, z_roof(0.5 * (a + b)) - 0.45), "wall_cream")
+            if add_drywall and int_part is not None and (b - a) > 0.06:
+                int_part.add_box(ud0, ud1, a + 0.024, b - 0.024, max(cur_z + 0.024, Z_BASEMENT + 0.024), min(z_top - 0.024, z_roof(0.5 * (a + b)) - 0.45), "wall_cream")
 
 
 def _add_uv_quad_v(col, root_obj, name, u0, u1, v_face, z0, z1, mat_art, face_neg_v=True):
@@ -1532,13 +1557,19 @@ def build_exterior(col, root_obj, mats):
     drywall.add_box(U_NW_STEP + WALL_T + DW_GAP, U_NW_STEP + WALL_T + DW_GAP + DW_T,
                     V_NW_WING + 0.006, V_NW_WING + WALL_T + DW_GAP + DW_T,
                     Z_BASEMENT + 0.012, z_roof(V_NW_WING) - 0.36, "wall_cream")
-    # 1-Story NW corner vestibule bump-out visible on far-left of ulu_full_building.jpg (u=-14.08..-12.08, v=-10.96..-8.20)
+    # 1-Story NW corner vestibule bump-out (u=-14.08..-12.08, v=-10.96..-8.20) WITH bright plastered interior behind window!
     add_punched_vwall_panel(ext, None, U_NORTH, U_NW_STEP - 0.02, -10.96, +1, Z_BASEMENT, 3.68,
                             [(-13.42, -12.62, 0.72, 2.76)], add_drywall=False)
     add_window_vwall(ext, None, -13.42, -12.62, -10.96, +1, 0.72, 2.76, 1, has_transom=False)
     ext.add_box(U_NORTH, U_NORTH + WALL_T, -10.96 + WALL_T, V_NW_WING, Z_BASEMENT, 3.68, "brick")
     ext.add_box(U_NORTH - 0.04, U_NW_STEP + 0.02, -11.00, V_NW_WING - 0.01, 3.685, 3.84, "limestone")
     ext.add_box(U_NORTH + 0.05, U_NW_STEP - 0.04, -10.92, V_NW_WING - 0.04, 3.54, 3.68, "shingle")
+    # Bright finished cream drywall lining + ceiling inside 1-story NW corner vestibule (ZERO dark brick visible through glass!)
+    drywall.add_box(U_NORTH + WALL_T + 0.04, U_NW_STEP - 0.06, V_NW_WING - 0.08, V_NW_WING - 0.03, 0.06, 3.44, "wall_cream")
+    drywall.add_box(U_NORTH + WALL_T + 0.04, U_NORTH + WALL_T + 0.09, -10.58, V_NW_WING - 0.10, 0.06, 3.44, "wall_cream")
+    drywall.add_box(U_NW_STEP - 0.11, U_NW_STEP - 0.06, -10.58, V_NW_WING - 0.10, 0.06, 3.44, "wall_cream")
+    drywall.add_box(U_NORTH + WALL_T + 0.10, U_NW_STEP - 0.12, -10.56, V_NW_WING - 0.10, 3.44, 3.49, "wall_cream")
+    drywall.add_box(U_NORTH + WALL_T + 0.10, U_NW_STEP - 0.12, -10.56, V_NW_WING - 0.10, 0.01, 0.05, "wall_cream")
 
     # NORTH PARKING-LOT GABLE WALL (u = -14.08, v = -8.18 .. +5.40, fuelwest_entrance.jpg!)
     # Includes recessed Office/Worship entry vestibule at v = +1.50..+4.20 + upper staircase/office windows!
@@ -2064,27 +2095,28 @@ def build_interior(col, root_obj, mats):
     # 1. STRICTLY DISJOINT FLOOR & CEILING SLABS (inset strictly inside drywall -> ZERO diff_mat coplanar overlaps!)
     # -----------------------------------------------------------------------
     def add_disjoint_level_slab(part, z_bot, z_top, mat_key, with_core_hole=True, inset=0.0):
-        # Strictly inside perimeter drywall inner face (WALL_T+DW_GAP+DW_T = 0.39 m -> 0.42 m clear of all return walls!)
+        # Strictly inside perimeter drywall inner face + internal split shift `s` so ceil_white NEVER shares vertical plane w/ floor!
         g = 0.008
+        s = 0.035 if inset > 0.0 else 0.0
         # (A) North bay west strip (v > V_NW_WING + 0.42 = -7.76): u = -13.66..-11.64
-        part.add_box(-13.66 + inset, -11.64 - g, -7.76 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        # (B) Bay 1 strip (strictly inside U_NW_STEP+0.42=-11.64 .. U_BAY12-0.42=-3.24 for outer bay, and -3.24..-2.84 for inner!)
-        part.add_box(-11.64 + g, -3.24 - g, -10.66 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        part.add_box(-3.24 + g, -2.84 - g, -7.97 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        # (C) Bay 2 strip (strictly inside U_BAY23-0.42=+3.80 for outer bay!)
-        part.add_box(-2.83 + g, 3.80 - g, -7.97 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        part.add_box(3.80 + g, 4.20 - g, -5.28 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        # (D) Bay 3 strip: u = +4.21..+10.92, v = -5.28..+4.98
-        part.add_box(4.21 + g, 10.92 - g, -5.28 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        # (E) South wing: u = +10.93..+13.99, v = -4.02..+4.98
-        part.add_box(10.93 + g, 13.99 - inset, -4.02 + inset, 4.98 - g, z_bot, z_top, mat_key)
-        # (F) East wing (v = +5.00..+11.06, u = -10.44..+10.92) — cleanly cut around Stair & Elevator!
+        part.add_box(-13.66 + inset, -11.64 + s - g, -7.76 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        # (B) Bay 1 strip
+        part.add_box(-11.64 + s + g, -3.24 + s - g, -10.66 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        part.add_box(-3.24 + s + g, -2.84 + s - g, -7.97 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        # (C) Bay 2 strip
+        part.add_box(-2.83 + s + g, 3.80 + s - g, -7.97 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        part.add_box(3.80 + s + g, 4.20 + s - g, -5.28 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        # (D) Bay 3 strip
+        part.add_box(4.21 + s + g, 10.92 - inset, -5.28 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        # (E) South wing
+        part.add_box(10.93 + s + g, 13.99 - inset, -4.02 + inset, 4.98 + s - g, z_bot, z_top, mat_key)
+        # (F) East wing — cleanly cut around Stair & Elevator!
         if not with_core_hole:
-            part.add_box(-10.44 + inset, 10.92 - inset, 5.00 + g, 11.06 - inset, z_bot, z_top, mat_key)
+            part.add_box(-10.44 + inset, 10.92 - inset, 5.00 + s + g, 11.06 - inset, z_bot, z_top, mat_key)
         else:
-            part.add_box(-10.44 + inset, -6.57 - g, 5.00 + g, 6.38 - inset, z_bot, z_top, mat_key)
-            part.add_box(-6.56 + g, -4.17 - g, 5.00 + g, 8.48 - inset, z_bot, z_top, mat_key)
-            part.add_box(-4.16 + g, 10.92 - inset, 5.00 + g, 11.06 - inset, z_bot, z_top, mat_key)
+            part.add_box(-10.44 + inset, -6.57 + s - g, 5.00 + s + g, 6.38 - inset, z_bot, z_top, mat_key)
+            part.add_box(-6.56 + s + g, -4.17 + s - g, 5.00 + s + g, 8.48 - inset, z_bot, z_top, mat_key)
+            part.add_box(-4.16 + s + g, 10.92 - inset, 5.00 + s + g, 11.06 - inset, z_bot, z_top, mat_key)
 
     add_disjoint_level_slab(f0, Z_BASEMENT - 0.10, Z_BASEMENT, "floor_tile", with_core_hole=False, inset=0.0)
     add_disjoint_level_slab(f1, Z_F1 - SLAB_T, Z_F1, "floor_tile", with_core_hole=True, inset=0.0)
