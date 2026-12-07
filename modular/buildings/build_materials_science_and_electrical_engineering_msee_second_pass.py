@@ -656,7 +656,7 @@ def schedule(f):
         for y in END_POS:
             s = sgn * y
             ops.append(op(s - W3 / 2, s + W3 / 2, *Z3, 'win3'))
-            if not (portal[0] - 0.9 < y < portal[1] + 0.9):
+            if not (y + W2 / 2 + 0.22 > portal[0] - 0.25 and y - W2 / 2 - 0.22 < portal[1] + 0.25):   # ears clear the surround
                 ops.append(op(s - W2 / 2, s + W2 / 2, *Z2, 'win2'))
         ops.append(op(ps0, ps1, PORTAL_Z[0], PORTAL_Z[1], 'portal', setback=0.30, rev='stone'))
         ops.append(op(-1.15, 1.15, 0.0, 2.95, 'door_end'))
@@ -910,11 +910,7 @@ def build_cornice():
     mc.box(-xo - g1, xo + g1, yo + g0, yo + g1, 15.26, 15.45, 'gutter')
     mc.box(xo + g0, xo + g1, -yo - g0, yo + g0, 15.26, 15.45, 'gutter')
     mc.box(-xo - g1, -xo - g0, -yo - g0, yo + g0, 15.26, 15.45, 'gutter')
-    # downspouts at the four corners (estimate; typical for the gutter)
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            cx, cy = sx * (L + 0.12), sy * (D + 0.12)
-            mc.box(cx - 0.05, cx + 0.05, cy - 0.05, cy + 0.05, 0.1, 15.3, 'gutter')
+    # no downspouts: none is confirmed in the reference photos
     mc.build()
 
 
@@ -1000,12 +996,12 @@ def build_roof():
     ms.box(RIDGE_X - tw, RIDGE_X, -RIDGE_Y + tw, RIDGE_Y - tw, LV['R'], Z_RIDGE, 'panel_metal', mats={'+x': 'concrete'})
     ms.box(-RIDGE_X, -RIDGE_X + tw, -RIDGE_Y + tw, RIDGE_Y - tw, LV['R'], Z_RIDGE, 'panel_metal', mats={'-x': 'concrete'})
     # membrane deck on insulation over the roof slab
-    ms.box(-RIDGE_X + tw, RIDGE_X - tw, -RIDGE_Y + tw, RIDGE_Y - tw, LV['R'], Z_DECK, 'membrane',
-           mats={'-z': 'concrete'})
+    for c in cells(-RIDGE_X + tw, RIDGE_X - tw, -RIDGE_Y + tw, RIDGE_Y - tw, [stair_hole('SE')]):
+        ms.box(c[0], c[1], c[2], c[3], LV['R'], Z_DECK, 'membrane', skip=('-z',))      # opening: SE stair head
     # penthouses (LiDAR roof_spec.json, tops 19.68; walls estimated metal panel)
     for name, (x0, x1, y0, y1) in (('B', (6.0, 15.5, -3.0, 6.5)), ('A', (20.5, 30.5, 0.5, 7.5))):
         ztop = 19.68
-        mp.box(x0, x1, y0, y1, Z_DECK, ztop - 0.12, 'panel_metal', mats={'+z': 'roof_white'})
+        mp.box(x0, x1, y0, y1, Z_DECK, ztop - 0.12, 'panel_metal', skip=('-z', '+z') if name == 'A' else ('+z',))
         mp.box(x0 - 0.06, x1 + 0.06, y0 - 0.06, y1 + 0.06, ztop - 0.12, ztop, 'fascia', mats={'+z': 'roof_white'})
         # louvre band on the SW and NE walls, panel seams
         for yy, sg in ((y0, -1), (y1, 1)):
@@ -1036,9 +1032,9 @@ CW = CY + TH / 2                            # corridor wall centre line |Y'|
 EMB = 0.05                                  # slabs / ceilings embedded into the exterior walls
 FX, FY = IN_X + EMB, IN_Y + EMB
 ATRIUM = [(-5.52, 7.42, -FY, -CY), (-7.42, -5.52, -FY, -3.25)]    # 2F slab omitted; gallery landing kept
-STAIRS = {'SE': (22.26, 29.68, 1, CY, 7.25), 'NW': (-22.26, -29.68, -1, CY, 7.25),
+STAIRS = {'SE': (22.26, 29.68, 1, CY, 5.0), 'NW': (-22.26, -29.68, -1, CY, 5.0),
           'SB': (14.84, 22.26, 1, 6.0, 10.0)}          # near wall X'', far wall X'', direction, Y' range
-ST_Y = (CY + TH, 7.25 - TH / 2)             # clear Y' inside the end-stair enclosures
+ST_Y = (CY + TH, STAIRS['SE'][4] - TH / 2)             # clear Y' inside the end-stair enclosures
 LAND = 1.45
 ELEV = (7.42, 12.42, CY + TH / 2, 3.85)
 SB_BOX = (-22.26, 22.26, -10.0, 10.0)
@@ -1405,13 +1401,14 @@ def zones(lv):
     return z
 
 
-def office_set(z, cx, sd, yout, yin, n=1):
+def office_set(z, cx, sd, yout, yin, n=1, shelf_dx=None):
     """Desk + chair facing the window wall (Y'=sd*yout side), shelf on the inner wall."""
     offs = [0.0] if n == 1 else [-1.6, 1.6]
     for dx in offs:
         inst('desk', cx + dx, sd * (yout - 1.1), z, yaw_face(0, -sd))
         inst('chair', cx + dx, sd * (yout - 1.8), z, yaw_face(0, sd))
-    inst('shelf', cx + (1.1 if n == 1 else 0.0), sd * (yin + TH / 2 + 0.22), z, yaw_face(0, sd))
+    sdx = shelf_dx if shelf_dx is not None else (1.1 if n == 1 else 0.0)
+    inst('shelf', cx + sdx, sd * (yin + TH / 2 + 0.22), z, yaw_face(0, sd))
 
 
 def conf_set(z, cx, cy, n_tab=2):
@@ -1431,7 +1428,7 @@ def lab_set(z, x0, x1, sd, y_in=CW, hood_wall=True):
             if yy - 1.8 > abs(y_in) + 0.8:
                 inst('bench', x0 + w * fx, sd * yy, z, math.pi / 2)
     if hood_wall:
-        for yy in (abs(y_in) + 1.7, abs(y_in) + 3.6):
+        for yy in (abs(y_in) + 2.0, abs(y_in) + 3.9):
             inst('hood', x0 + TH / 2 + 0.43, sd * yy, z, yaw_face(1, 0))
     inst('shelf', x1 - TH / 2 - 0.21, sd * (abs(y_in) + 1.4), z, yaw_face(-1, 0))
 
@@ -1471,7 +1468,7 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         elif kind == 'reception':
             mx.box(x0 + 1.0, x1 - 1.5, aY(CW + 3.0), aY(CW + 3.6), z0, z0 + 1.05, 'wood')
             mx.box(x0 + 0.95, x1 - 1.45, aY(CW + 2.95), aY(CW + 3.65), z0 + 1.05, z0 + 1.09, 'stone_int')
-            office_set(z0, cx, sd, IN_Y, 8.0, 2)
+            office_set(z0, cx, sd, IN_Y, CW, 2)
             for i in range(3):
                 inst('lounge', x0 + 1.4 + i * 1.0, aY(CW + 1.0), z0, yaw_face(0, sd))
         elif kind == 'conf':
@@ -1488,8 +1485,8 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
                     for dy in (-0.45, 0.45):
                         inst('chair', xr + 0.75, aY(yy) + dy, z0, yaw_face(-1, 0))
             wb = x0 + TH / 2 + 0.01
-            mx.face([(wb, aY(CW + 2.5), z0 + 0.9), (wb, aY(IN_Y - 2.5), z0 + 0.9), (wb, aY(IN_Y - 2.5), z0 + 2.1),
-                     (wb, aY(CW + 2.5), z0 + 2.1)], 'whiteboard', nrm=(1, 0, 0))
+            mx.face([(wb, aY(CW + 3.6), z0 + 0.9), (wb, aY(CW + 10.85), z0 + 0.9), (wb, aY(CW + 10.85), z0 + 2.1),
+                     (wb, aY(CW + 3.6), z0 + 2.1)], 'whiteboard', nrm=(1, 0, 0))
         elif kind == 'office1':
             office_set(z0, cx, sd, IN_Y, CW, 1)
             conf_set(z0, cx, aY(5.0), 1)
@@ -1500,12 +1497,12 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
             sub(ys, [cx + 1.6])
             inst('lounge', cx - 1.5, aY(4.5), z0, yaw_face(1 if x0 < 0 else -1, 0))
             inst('lounge', cx - 1.5, aY(3.5), z0, yaw_face(1 if x0 < 0 else -1, 0))
-            office_set(z0, cx, sd, IN_Y, ys, 1)
+            office_set(z0, cx, sd, IN_Y, ys, 1, shelf_dx=-1.1)
         elif kind == 'suite3':
             sub(ys, [x0 + 2.6, x1 - 2.6])
             iwall(mw, lv, 'y', cx, aY(ys), aY(IN_Y), z0, z1)
-            for ox in (x0 + 1.855, x1 - 1.855):
-                office_set(z0, ox, sd, IN_Y, ys, 1)
+            for ox, sdx in ((x0 + 1.855, -1.1), (x1 - 1.855, 1.1)):      # shelves clear of the suite doors
+                office_set(z0, ox, sd, IN_Y, ys, 1, shelf_dx=sdx)
             cdoor(x0 + 1.2)
             conf_set(z0, cx, aY((CW + ys) / 2 + 0.3), 2)
         else:
@@ -1520,9 +1517,10 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
     elif kind == 'stair':
         k = 'SE' if x0 > 0 else 'NW'
         n_, f_, d, y0, y1 = STAIRS[k]
-        iwall(mw, lv, 'x', aY(7.25), x0, x1, z0, z1)
+        iwall(mw, lv, 'x', aY(y1), x0, x1, z0, ZTOP[lv])            # enclosure back wall, slab to slab
+        iwall(mw, lv, 'x', sd * CW, x0, x1, z1, ZTOP[lv])           # corridor wall above the ceiling line
         cdoor(n_ + d * (TH / 2 + 0.75), leaf='wood')
-        office_set(z0, cx, sd, IN_Y, 7.25, 2)
+        office_set(z0, cx, sd, IN_Y, y1, 2)
     elif kind == 'sbstair':
         n_, f_, d, y0, y1 = STAIRS['SB']
         iwall(mw, lv, 'x', aY(y0), x0, x1, z0, z1, [dop(n_ + 0.85, z0)])
@@ -1551,6 +1549,8 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
                 xs = e0 + 1.6 + i * 1.0
                 mx.box(xs, xs + 0.03, aY(yy0 + 1.2), aY(yy1), z0 + 0.15, z0 + 1.95, 'paint_bluegrey')
         office_set(z0, (e0 + x1) / 2, sd, IN_Y, 9.5, 2)
+    else:                                       # rice, cafe, lobby, lecture (atrium / void: nothing here)
+        special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr)
 
 
 def build_level(lv):
@@ -1575,7 +1575,8 @@ def build_level(lv):
         for yy in dxs:
             ops.append(dop(sd * yy, z0))
             door(md, 'y', x, sd * yy, z0, side=1 if x > 0 else -1)
-        iwall(mw, lv, 'y', x, sd * CW, sd * IN_Y, z0, z1, ops)
+        zt = ZTOP[lv] if 'stair' in kinds else z1                  # stair enclosures run slab to slab
+        iwall(mw, lv, 'y', x, sd * CW, sd * IN_Y, z0, zt, ops)
     for (sd, x0, x1, kind) in zs:
         zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr)
         if kind in ('atrium', 'void', 'lobby'):
@@ -1593,13 +1594,16 @@ def build_level(lv):
 
 def storefront(mx, md, y, a, b, z0, h=3.0):
     """Café glass front in the corridor wall: bronze-free aluminium frame, glass, door at the NW end."""
-    mx.face([(a, y, z0 + 0.05), (b, y, z0 + 0.05), (b, y, z0 + h), (a, y, z0 + h)], 'glass_door', nrm=(0, -1, 0))
+    g0 = a + 1.8                                                  # open double doorway at the NW end
+    mx.face([(g0, y, z0 + 0.05), (b, y, z0 + 0.05), (b, y, z0 + h), (g0, y, z0 + h)], 'glass_door', nrm=(0, -1, 0))
+    mx.face([(a, y, z0 + 2.36), (g0, y, z0 + 2.36), (g0, y, z0 + h), (a, y, z0 + h)], 'glass_door', nrm=(0, -1, 0))
     n = 5
     for i in range(n + 1):
-        x = a + (b - a) * i / n
+        x = g0 + (b - g0) * i / n
         mx.box(x - 0.03, x + 0.03, y - 0.05, y + 0.05, z0 + 0.05, z0 + h, 'brushed_metal')
+    mx.box(a, a + 0.06, y - 0.05, y + 0.05, z0, z0 + h, 'brushed_metal')
     mx.box(a, b, y - 0.05, y + 0.05, z0 + 2.3, z0 + 2.36, 'brushed_metal')
-    mx.box(a, b, y - 0.05, y + 0.05, z0 + 0.05, z0 + 0.15, 'brushed_metal')
+    mx.box(g0, b, y - 0.05, y + 0.05, z0 + 0.05, z0 + 0.15, 'brushed_metal')
 
 
 ZTOP = {'B': LV['1F'] - SLAB, '1F': LV['2F'] - SLAB, '2F': LV['3F'] - SLAB, '3F': LV['R'] - SLAB}
@@ -1667,7 +1671,8 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         for r in range(6):
             xr = x1 - 2.9 - r * 1.05
             if r > 0:
-                mx.box(xb, xr + 0.52, -IN_Y, -CW - TH / 2, z0, z0 + r * 0.15, 'paint_white', mats={'+z': 'carpet_grey'})
+                mx.box(xb, xr + 0.52, -IN_Y, -CW - TH / 2, z0, z0 + r * 0.15, 'paint_white', mats={'+z': 'carpet_grey'},
+                       skip=('-x', '-y', '+y', '-z'))
             inst('seat_row', xr, -9.14, z0 + r * 0.15, yaw_face(1, 0))
         floor_fin(mx, xb, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_blue')
         wb = x1 - TH / 2 - 0.012
@@ -1696,7 +1701,7 @@ def build_ceilings():
     st = [stair_rect('SE'), stair_rect('NW')]
     el = [(7.42, 12.42, CY, 3.85)]
     atr = [(-7.42, 7.42, -IN_Y - 0.1, -CY)]
-    ceiling(mc, 'B', CEIL['B'], st + el + [stair_rect('SB')])
+    ceiling(mc, 'B', CEIL['B'], st + el)
     ceiling(mc, '1F', CEIL['1F'], st + el + atr)
     ceiling(mc, '2F', CEIL['2F'], st + el + atr)
     ceiling(mc, '3F', CEIL['3F'], st + el)
@@ -1749,6 +1754,9 @@ def build_atrium():
         ma.box(min(w, w + ns * 0.02), max(w, w + ns * 0.02), -IN_Y, -CW + TH / 2, zt - 0.5, zt, 'stone_int')
         ma.box(min(w, w + ns * 0.03), max(w, w + ns * 0.03), -IN_Y, -CW + TH / 2, LV['2F'] - 0.3, LV['2F'], 'stone_int')
     floor_fin(ma, -7.42 + TH / 2, 7.42 - TH / 2, -IN_Y, CY, z0, 'terrazzo')
+    # bulkheads closing the corridor-ceiling plenum along the atrium edge (1F and 2F)
+    for zc0, zc1 in ((CEIL['1F'], LV['2F'] - SLAB), (CEIL['2F'], LV['3F'] - SLAB)):
+        ma.box(-7.42 + TH / 2, 7.42 - TH / 2, -CY - 0.02, -CY, zc0, zc1, 'paint_white')
     for yy in (-3.6, -6.2, -8.8, -11.4, -14.0, -16.2):         # linear LED strips on the dark ceiling
         ma.face([(-7.0, yy - 0.04, zt - 0.004), (7.0, yy - 0.04, zt - 0.004), (7.0, yy + 0.04, zt - 0.004),
                  (-7.0, yy + 0.04, zt - 0.004)], 'led_strip', nrm=(0, 0, -1))
