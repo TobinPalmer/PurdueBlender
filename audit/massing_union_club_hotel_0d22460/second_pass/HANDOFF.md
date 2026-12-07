@@ -75,3 +75,25 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
   builder sources while task-1632 runs (the wrapper aborts if they change).
 - After r02: verify build_info/fresh_open/needle scan, snapshot `_r02.py`, sheets, change_log r02,
   status.json, commit, RESEARCH REQUEST 10, then a fresh primary reviewer in `review_r02/`.
+
+
+## State 2026-12-07T23:52Z (after the 22:10Z server restart; r02 job queued with 9e109186 folded in)
+
+- The 22:10Z restart stopped task-1552 and task-1632. r02 was re-queued as task-1770: run_blender.py
+  -> `tools/build_and_render.py --rev r02` on the main lane. At 23:50Z its ticket was first in the
+  queue. task-1552 (a render of the pre-research WIP) was dropped on purpose.
+- Research commit 9e109186 was folded into the builder before the job started (commit ad0121b1):
+  - partA: canted bay (A9(1)); 8Eleven curtain wall with 3 bays, transom 3.12 and door/sidelight
+    splits (A9(2)); D bay to y 13.97; F bay to y 41.0, with the pair and gable at 38.95;
+  - partB: middle-block south pair at x 23.08;
+  - partC: 1955 singles and pairs in quoined surrounds, plus courses (A9(4)); five step-outs with
+    coped cross gables and framed louvres (A10); stair tower string course 19.45, deck 20.44, east
+    strips, vent and peak (A9(3)); N_proj with one stack and blank east and north walls (A9(6)).
+  - Checks: static_check found 538 calls and 0 problems. An AST check (scratch undef_check.py)
+    found no undefined names and no unknown L./K./W. attributes.
+- RESEARCH REQUEST 11 is sent (canted SW splay, canted front extent, NB north first axis 12.08
+  instead of 11.33, E_part 4.5 m roof, stair machine room). The answers go into r03.
+- Next: when task-1770 ends, verify the log, build_info, fresh_open and the needle scan. Then copy
+  the renders, make the sheets, snapshot `_r02.py`, write change_log r02 (the draft is in my scratch
+  and still needs the 9e109186 items), update status.json and commit. Then start a fresh primary
+  reviewer in `review_r02/`.
