@@ -24,14 +24,14 @@ Labels:
 - Floor-to-floor heights in the main block and south wing: 4.1 (first to second), 3.8 (second to third), 3.6 (third to attic). The second- and third-floor slabs are set so that every slab edge falls behind an opaque band (spandrel, belt course or cornice) on every face.
 - **Double-height and full-height rooms:** the Loeb house, the Loeb lobby, the stage house (fly tower), the West Foyer and Fowler Hall have no intermediate slab (PLAN: these areas are marked "open to below" on the second-floor plan).
 - **West wing and Fowler block (9.5 m roofs):** single tall storey above the first floor (Fowler Hall, the West Foyer, the projection/back rooms). The Loeb house block rises to the 13.0 eave.
-- **NE block (1913 library):** the stacks have intermediate stack levels (`ea_1946` shows stack levels 1–5); the model uses the main-block levels (+1.1, +5.2, +9.0) for the 1913 wings and adds two stack mezzanines at about +3.15 and +7.1 in the stacks (E).
+- **NE block (1913 library):** the stacks have intermediate stack levels (`ea_1946` shows stack levels 1–5); the model uses the main-block levels (+1.1, +5.2, +9.0) for the 1913 wings and adds stack levels at +3.6, +6.4 and +9.0 in the central stacks (E).
 
 ## 2. First floor (+1.1) (PLAN unless marked)
 
 | Space | X extent | Y extent | Notes and evidence |
 | --- | --- | --- | --- |
-| Loeb lobby | −74.15..−66.0 | 8.0..37.2 | Glazed west entrance at Y ≈ 22; stairs to the balcony at the NW and SW corners (PLAN). Wood-panelled house wall with a clock and a metal "LOEB PLAYHOUSE" canopy over the house doors (PHOTO `ea_1355`). |
-| Loeb Playhouse house | −66.0..−40.1 | 8.0..37.2 | Fan-shaped orchestra, 25 curved rows A–Z without I in three blocks with two aisles (MAP `conv_loeb_seating_map`, PHOTO `ea_1357`, `conv_loeb_house`). Stage at the east. About 1,011 seats in total with the balcony. |
+| Loeb lobby | −74.15..−66.0 | 8.0..37.2 | Glazed west entrance at Y ≈ 22; stairs to the balcony at the NW and SW corners (PLAN), joined by a gallery at +5.35 along the house wall (E). Wood-panelled house wall with a clock and a metal "LOEB PLAYHOUSE" canopy over the house doors (PHOTO `ea_1355`). |
+| Loeb Playhouse house | −66.0..−40.1 | 8.0..37.2 | Fan-shaped orchestra, 25 curved rows A–Z without I in three blocks with two aisles (MAP `conv_loeb_seating_map`, PHOTO `ea_1357`, `conv_loeb_house`). Stage at the east. About 1,011 seats in total with the balcony; the model has 743 in the orchestra and 268 in the balcony (1,011), with the orchestra rows widening from about 11.6 m (row A) to 25.8 m (row Z) between side aisles (split and per-row counts E). |
 | Proscenium | −40.1..−38.6 | about 13.5..31.5 | Proscenium opening about 15 m wide and 7.5 m high (E from `ea_1358`, `pced_loeb_IMG_9719`), side grilles and a grille above (PHOTO `ea_1359`, `ea_1358`), red main curtain (PHOTO `pced_loeb_IMG_9719`). |
 | Stage house (fly tower) | −38.8..−24.5 | 8.0..42.06 | Stage floor at +1.1 (E); brick side walls and a fly gallery (PHOTO `ea_1356`); grid near +21 (E). |
 | Scene shop | −24.5..−14.1 | 7.5..37.2 | Single tall space to the 9.5 roof (PLAN, LiDAR). |
@@ -52,7 +52,7 @@ Labels:
 
 ### Second floor (+5.2) (PLAN `pmu_plan_second`)
 
-- Loeb balcony over the rear of the house: 13 rows AA–NN without II (MAP). Balcony front about 9 m in front of the rear wall; rear rows rise to about +9.5 (E).
+- Loeb balcony over the rear of the house: 13 rows AA–NN without II (MAP). Wood balcony fascia with a cove light about 10.5 m in front of the rear wall; the rows rise from +5.8 to +9.4 with a rear landing at +9.6, reached from the lobby gallery (E).
 - Open to below: the Loeb lobby, the stage house, the West Foyer and Fowler Hall. Fowler's projection booth sits east of the hall (PLAN).
 - HSSE second-floor stacks and study rooms over the library (X −57.4..4.0, Y −27..7).
 - E–W corridor at about Y −30.6..−27.0.

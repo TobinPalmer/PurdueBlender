@@ -1297,11 +1297,18 @@ fit('Loeb_Balcony_Rail', -65.35, -65.3, 9.0, 35.0, 9.62, 10.45)
 
 # seats: the 168 first-pass seats (Base/Cushion/Back objects) take the first positions, the rest are generated
 ORCH = []
-for r, z in ROWS:
-    ORCH += seat_row(LC[0], LC[1], r, z, (8.4, 35.6), -42.3, (15.5, 28.5))
-BALS = []
-for r, z in BAL:
-    BALS += seat_row(LC[0], LC[1], r, z, (12.4, 31.6), -40.0, (18.0, 26.0))
+for k, (r, z) in enumerate(ROWS):                  # fan: rows widen from 11.6 m (A) to 25.8 m (Z), side aisles
+    h = min(12.9, 5.8 + 0.32 * k)
+    ORCH += seat_row(LC[0], LC[1], r, z, (LC[1] - h, LC[1] + h), -42.3, (15.5, 28.5))
+BROWS = [seat_row(LC[0], LC[1], r, z, (12.4, 31.6), -40.0, (18.0, 26.0)) for r, z in BAL]
+LOEB_CAPACITY = 1011                               # published capacity (interior_layout.md section 2)
+_excess = len(ORCH) + sum(len(row) for row in BROWS) - LOEB_CAPACITY
+while _excess > 0 and any(BROWS):
+    for row in reversed(BROWS):                    # trim balcony row ends (outermost seat), rear rows first
+        if _excess > 0 and row:
+            row.remove(max(row, key=lambda s: abs(s[1] - LC[1])))
+            _excess -= 1
+BALS = [s for row in BROWS for s in row]
 old = {}
 for ob in fam('Loeb_Seat_'):
     tok = ob.name.split('_')
@@ -1318,7 +1325,7 @@ for x, y, z, ang in ORCH[len(old):]:
 for x, y, z, ang in BALS:
     seat_geo(x, y, z, ang, 'LoebSeats')
 REP['loeb_seats'] = {'orchestra': len(ORCH), 'balcony': len(BALS), 'total': len(ORCH) + len(BALS),
-                     'first_pass_seats_reused': min(len(old), len(ORCH))}
+                     'first_pass_seats_reused': min(len(old), len(ORCH)), 'capacity_target': LOEB_CAPACITY}
 for k in range(1, 13):                                                      # balcony aisle runners (terraces)
     r, z = BAL[k]
     for side, ya in (('L', 18.0), ('R', 26.0)):
@@ -1570,3 +1577,322 @@ for i, (px, py) in enumerate(((-39.6, -22.9), (-33.6, -22.9), (-36.6, -19.9), (-
         rigid(sc, M)
 for i, (px, py) in enumerate(((-39.0, -22.97), (-34.2, -22.97), (-36.6, -20.5), (-36.6, -25.4))):
     place_light('Ringel_Light_%d' % (i + 1), px, py, 4.2)
+
+
+# ----------------------------------------------------------------------------
+# 21. South rooms, first floor: Admissions visitor lounge, Team Store, south entrance lobby
+#     (PHOTO wa_admissions_desk, wa_admissions_lounge, pmu_admissions_01; store and lobby fit-out estimated)
+# ----------------------------------------------------------------------------
+mat_noise('Foliage', (0.10, 0.24, 0.07), (0.04, 0.13, 0.03), scale=9.0, rough=0.8)
+
+
+def sofa(cx, cy, face, l=2.0, d=0.9, z=Z1, group='Furniture', mat='Sofa'):
+    """Sofa / armchair facing `face` ('N', 'S', 'E', 'W'): plinth, seat, back on the far side, two arms."""
+    hx, hy = (l / 2, d / 2) if face in 'NS' else (d / 2, l / 2)
+    x0, x1, y0, y1 = cx - hx, cx + hx, cy - hy, cy + hy
+    box(group, 'SteelBlack', x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, z, z + 0.10)
+    box(group, mat, x0, x1, y0, y1, z + 0.10, z + 0.45)
+    bx = {'N': (x0, x1, y0, y0 + 0.22), 'S': (x0, x1, y1 - 0.22, y1),
+          'E': (x0, x0 + 0.22, y0, y1), 'W': (x1 - 0.22, x1, y0, y1)}[face]
+    box(group, mat, bx[0], bx[1], bx[2], bx[3], z + 0.45, z + 0.88)
+    if face in 'NS':
+        box(group, mat, x0, x0 + 0.18, y0, y1, z + 0.45, z + 0.65)
+        box(group, mat, x1 - 0.18, x1, y0, y1, z + 0.45, z + 0.65)
+    else:
+        box(group, mat, x0, x1, y0, y0 + 0.18, z + 0.45, z + 0.65)
+        box(group, mat, x0, x1, y1 - 0.18, y1, z + 0.45, z + 0.65)
+
+
+def column(cx, cy, z0, z1, w=0.62, group='Columns'):
+    """Stone-clad square column with a dark base."""
+    box(group, 'BlackMatte', cx - w / 2 - 0.03, cx + w / 2 + 0.03, cy - w / 2 - 0.03, cy + w / 2 + 0.03, z0, z0 + 0.12)
+    box(group, 'Marble', cx - w / 2, cx + w / 2, cy - w / 2, cy + w / 2, z0 + 0.12, z1)
+
+
+Z_C1 = 4.49                                     # first-floor ceiling underside (slab +5.2, drop 0.38)
+for yy, m in ((-44.9, 'InlayRed'), (-44.6, 'InlayGreen'), (-34.4, 'InlayGreen'), (-34.1, 'InlayRed')):
+    box('Admissions', m, -28.5, 10.7, yy - 0.04, yy + 0.04, Z1, Z1 + 0.004)        # inlay lines
+for xx in (-21.85, -15.2, -8.55, -1.9, 4.75):                                      # on the facade bay lines
+    box('Admissions', 'InlayRed', xx - 0.04, xx + 0.04, -44.56, -34.44, Z1, Z1 + 0.004)
+    column(xx, -39.6, Z1, Z_C1)
+box('Admissions', 'WoodPanel', -7.0, -1.0, -36.6, -35.8, Z1, Z1 + 1.05)            # visitor desk
+box('Admissions', 'TableTop', -7.1, -0.9, -36.7, -35.7, Z1 + 1.05, Z1 + 1.09)
+box('Admissions', 'WoodPanel', -7.0, -6.2, -35.8, -34.6, Z1, Z1 + 1.05)
+for xx in (-5.6, -3.0):
+    box('Admissions', 'Screen', xx - 0.3, xx + 0.3, -36.25, -36.2, Z1 + 1.09, Z1 + 1.45)
+box('Admissions', 'GoldWall', -13.0, -1.0, -33.18, -33.15, Z1 + 0.9, 4.3)          # graphic wall
+box('Admissions', 'BlackMatte', -11.5, -2.5, -33.20, -33.18, 2.6, 3.4)
+for xx in (-24.5, -18.0, -11.5, -5.2, 1.2, 7.6):                                  # lounge along the south windows
+    sofa(xx, -45.25, 'N')
+    box('Admissions', 'TableTop', xx - 0.6, xx + 0.6, -44.1, -43.3, Z1, Z1 + 0.42)
+    sofa(xx - 1.3, -43.7, 'E', l=0.9, d=0.85)
+    sofa(xx + 1.3, -43.7, 'W', l=0.9, d=0.85)
+troffers(-28.8, 11.0, -45.9, -33.4, Z_C1, sx=3.3, sy=2.6)
+# Team Store (X 11.1..25.1): gondolas, wall shelving, sales counter by the corridor door (E)
+for xx in (14.2, 17.6, 21.0):
+    for y0, y1 in ((-44.2, -40.4), (-39.2, -36.2)):
+        box('TeamStore', 'Shelf', xx - 0.35, xx + 0.35, y0, y1, Z1, Z1 + 1.5)
+        box('TeamStore', 'GoldWall', xx - 0.36, xx + 0.36, y0 - 0.01, y1 + 0.01, Z1 + 1.5, Z1 + 1.56)
+box('TeamStore', 'Shelf', 24.5, 25.1, -45.8, -37.0, Z1, Z1 + 2.4)
+box('TeamStore', 'Shelf', 11.25, 11.8, -45.8, -37.0, Z1, Z1 + 2.4)
+box('TeamStore', 'WoodPanel', 21.0, 24.2, -35.3, -34.6, Z1, Z1 + 1.0)
+box('TeamStore', 'TableTop', 20.95, 24.25, -35.35, -34.55, Z1 + 1.0, Z1 + 1.04)
+box('TeamStore', 'BlackMatte', 11.2, 25.0, -33.2, -33.15, 3.7, 4.3)
+troffers(11.3, 24.9, -45.9, -33.4, Z_C1, sx=3.4, sy=2.6)
+# South entrance lobby (X 25.55..39.7): benches, planters (E)
+for xx in (27.6, 32.6):
+    box('SouthLobby', 'WoodPanel', xx, xx + 2.4, -36.9, -36.45, Z1, Z1 + 0.45)
+for xx, yy in ((37.4, -39.7), (27.4, -42.6)):
+    box('SouthLobby', 'Concrete', xx - 0.8, xx + 0.8, yy - 0.8, yy + 0.8, Z1, Z1 + 0.6)
+    box('SouthLobby', 'Foliage', xx - 0.7, xx + 0.7, yy - 0.7, yy + 0.7, Z1 + 0.6, Z1 + 1.4)
+troffers(25.6, 39.6, -45.0, -33.4, Z_C1, sx=3.5, sy=2.8)
+
+# ----------------------------------------------------------------------------
+# 22. Boilermaker Station Welcome Center (X 40.15..59.95, Y -45.85..-33.15): first-pass desk, chairs and screen
+#     moved here; wood-slat and gold graphic walls, linear LED lines, touchscreen wall, replica Gateway arch
+#     (PHOTO pt_welcome_5114, pt_welcome_5070, pt_welcome_5128, pmu_boilermaker_station_21)
+# ----------------------------------------------------------------------------
+for ob in fam('STEW_Welcome_'):
+    if 'Top' in ob.name:
+        fit(ob, 47.4, 53.6, -39.1, -37.9, Z1 + 1.05, Z1 + 1.10)
+    elif 'Screen' in ob.name:
+        fit(ob, 49.0, 55.0, -33.22, -33.18, Z1 + 0.9, Z1 + 2.9)                     # touchscreen wall
+    else:
+        fit(ob, 47.5, 53.5, -39.0, -38.0, Z1, Z1 + 1.05)                             # Boilermaker Station desk
+for i, ob in enumerate(fam('STEW_Desk_')):
+    fit(ob, 49.0 + 2.6 * i, 49.6 + 2.6 * i, -37.6, -37.0, Z1, Z1 + 0.95)
+box('Welcome', 'WoodSlat', 40.30, 40.33, -45.5, -33.5, Z1, 4.45)
+box('Welcome', 'GoldWall', 45.6, 58.6, -33.18, -33.15, Z1, 4.45)
+for x0 in (46.0, 55.6):
+    box('Welcome', 'BlackMatte', x0, x0 + 2.6, -33.19, -33.18, 1.5, 4.0)
+for j in range(8):
+    yy = -45.0 + 1.6 * j
+    box('Lights', 'LightPanel', 41.0, 59.4, yy - 0.04, yy + 0.04, Z_C1 - 0.02, Z_C1)
+for x0 in (54.4, 57.8):                                                            # replica Gateway arch
+    box('Welcome', 'Brick', x0, x0 + 0.8, -42.2, -41.4, Z1, Z1 + 2.9)
+    box('Welcome', 'Limestone', x0 - 0.05, x0 + 0.85, -42.25, -41.35, Z1 + 2.9, Z1 + 3.05)
+box('Welcome', 'Limestone', 54.4, 58.6, -42.15, -41.45, Z1 + 3.05, Z1 + 3.3)
+for xx in (43.5, 46.5):
+    sofa(xx, -44.9, 'N', l=2.2)
+
+# ----------------------------------------------------------------------------
+# 23. Theatre (THEATRE rects): raked rows stepping down to a stage at the north wall, faceted wood ceiling
+#     (PHOTO wa_theater); pre-event lobby with herringbone stone floor (PHOTO wa_theater_preevent); lounge
+# ----------------------------------------------------------------------------
+TX0, TX1 = 12.35, 29.9
+box('Theatre', 'PlasterWhite', 12.20, 12.36, -19.1, -4.0, 0.0, 10.2)               # side walls (full height)
+box('Theatre', 'PlasterWhite', 29.75, 30.05, -19.1, -4.0, 0.0, 10.2)
+box('Theatre', 'PlasterWhite', TX0, TX1, -4.45, -4.0, 0.0, 10.2)                    # stage wall
+for x0, x1 in ((12.36, 12.40), (29.71, 29.75)):
+    box('Theatre', 'WoodPanel', x0, x1, -19.1, -4.45, 0.0, 3.2)
+box('Theatre', 'CarpetGrey', TX0, TX1, -19.1, -17.6, 0.0, Z1)                      # rear cross-aisle at the doors
+TR = [(-17.6 + 0.95 * k, Z1 - 0.08 * (k + 1)) for k in range(12)]
+for y0, z in TR:
+    box('Theatre', 'CarpetGrey', TX0, TX1, y0, y0 + 0.95, 0.0, z)
+YF = TR[-1][0] + 0.95
+box('Theatre', 'CarpetGrey', TX0, TX1, YF, -5.4, 0.0, 0.10)
+box('Theatre', 'StageWood', TX0, TX1, -5.4, -4.45, 0.0, 0.70)
+box('Theatre', 'Whiteboard', 15.5, 26.8, -4.47, -4.45, 2.2, 7.4)                    # projection screen
+box('Theatre', 'WoodPanel', 26.0, 26.8, -5.2, -4.7, 0.70, 1.75)                     # lectern
+nts = 0
+for y0, z in TR:
+    for j in range(30):
+        xx = 13.0 + 0.56 * j
+        if xx > 29.2 or abs(xx - 17.6) < 0.6 or abs(xx - 24.6) < 0.6:
+            continue
+        seat_geo(xx, y0 + 0.55, z, PI / 2, 'TheatreSeats')
+        nts += 1
+REP['theatre_seats'] = nts
+for i in range(8):                                                                 # faceted wood ceiling
+    y0 = -18.9 + 1.8 * i
+    y1 = y0 + 1.7
+    za, zb = (8.4, 9.0) if i % 2 == 0 else (9.0, 8.4)
+    pb = [(TX0 + 0.3, y0, za), (TX1 - 0.3, y0, za), (TX1 - 0.3, y1, zb), (TX0 + 0.3, y1, zb)]
+    poly_solid('Theatre', 'WoodPanel', pb, [(x, y, z + 0.06) for x, y, z in pb])
+    box('Lights', 'LightPanel', TX0 + 1.0, TX1 - 1.0, y1 + 0.02, y1 + 0.08, 9.45, 9.5)
+# pre-event lobby: bar counter, high tables, pendants
+box('PreEvent', 'WoodPanel', 13.0, 17.5, -26.9, -26.3, Z1, Z1 + 1.05)
+box('PreEvent', 'TableTop', 12.95, 17.55, -26.95, -26.25, Z1 + 1.05, Z1 + 1.09)
+for xx in (19.5, 22.5, 25.5):
+    cyl('PreEvent', 'SteelBlack', xx, -23.5, 0.05, 0.05, Z1, Z1 + 1.05, seg=8)
+    cyl('PreEvent', 'TableTop', xx, -23.5, 0.38, 0.38, Z1 + 1.05, Z1 + 1.09, seg=20)
+    cyl('Lights', 'Lamp', xx, -23.5, 0.25, 0.25, 3.6, 3.75, seg=16)
+    cyl('Lights', 'SteelBlack', xx, -23.5, 0.01, 0.01, 3.75, Z_C1, seg=6)
+troffers(12.2, 29.7, -27.3, -19.8, Z_C1, sx=4.0, sy=3.6)
+# lounge (X 30..59.95): stone-clad columns, sofa groups, saucer fixtures (PHOTO ea_1346, ea_1347)
+for xx in (36.8, 44.4, 52.0):
+    column(xx, -23.55, Z1, Z_C1, w=0.7)
+for xx in (33.2, 40.6, 48.2, 55.8):
+    sofa(xx, -25.5, 'N', l=2.2)
+    sofa(xx, -22.9, 'S', l=2.2)
+    box('Lounge', 'TableTop', xx - 0.6, xx + 0.6, -24.6, -23.8, Z1, Z1 + 0.42)
+    cyl('Lights', 'LightPanel', xx, -24.2, 0.75, 0.75, 4.05, 4.12, seg=24)
+    cyl('Lights', 'SteelBlack', xx, -24.2, 0.015, 0.015, 4.12, Z_C1, seg=6)
+
+
+# ----------------------------------------------------------------------------
+# 24. First-floor offices (X 4.0..11.9), north part (X -13.65..12.3, Y 6.79..20.05) and scene shop (E fit-out)
+# ----------------------------------------------------------------------------
+box('Theatre', 'PlasterWhite', 11.9, 12.20, -19.1, -4.0, 0.0, 10.2)               # closes the offices | theatre gap
+for yy in (-19.55, -11.5, -3.5):
+    ptn('X', yy, 4.075, 11.9, Z1, Z_C1, [(9.6, 10.6, Z1, Z1 + 2.2)], t=0.12)
+for yc in (-23.5, -15.5, -7.5, 1.5):
+    for xc in (5.6, 8.4):
+        box('Furniture', 'TableTop', xc - 0.8, xc + 0.8, yc - 0.4, yc + 0.4, Z1 + 0.72, Z1 + 0.75)
+        box('Furniture', 'SteelBlack', xc - 0.7, xc + 0.7, yc - 0.3, yc + 0.3, Z1, Z1 + 0.72)
+        box('Furniture', 'Upholstery', xc - 0.25, xc + 0.25, yc + 0.5, yc + 1.0, Z1, Z1 + 0.5)
+troffers(4.2, 11.7, -27.3, 6.6, Z_C1, sx=3.6, sy=3.0)
+ptn('Y', -0.5, 6.94, 14.85, Z1, Z_C1, [(9.0, 10.6, Z1, Z1 + 2.2)])
+table_set(-7.0, 11.6, Z1, 'x', n=4, l=4.0, w=1.3)
+table_set(6.0, 11.6, Z1, 'x', n=3, l=3.0, w=1.2)
+troffers(-13.4, 12.0, 7.0, 14.6, Z_C1, sx=3.4, sy=2.6)
+box('Shop', 'TableTop', -22.5, -19.5, 12.0, 13.4, Z1 + 0.85, Z1 + 0.90)
+box('Shop', 'SteelBlack', -22.4, -19.6, 12.1, 13.3, Z1, Z1 + 0.85)
+for i in range(6):                                                                 # scenery flats against the wall
+    box('Shop', 'PlasterWhite' if i % 2 else 'WoodPanel', -24.40 + 0.12 * i, -24.34 + 0.12 * i, 18.0, 22.0,
+        Z1, Z1 + 4.8)
+for yy in (12.0, 18.0, 24.0, 30.0):
+    box('Lights', 'Lamp', -22.0, -16.5, yy - 0.08, yy + 0.08, 8.40, 8.48)
+
+# ----------------------------------------------------------------------------
+# 25. Second (+5.2) and third (+9.0) floors: meeting rooms along the south face, one per 6.65 m bay
+#     (PLAN pmu_plan_second / pmu_plan_third; partitions per bay are estimates), HSSE upper stacks,
+#     Trustees Room 322 (position estimated within +-3 m), NE-block offices and reading rooms
+# ----------------------------------------------------------------------------
+BAYX = [-28.95] + [-28.5 + 6.65 * k for k in range(1, 8)] + [25.1]
+for zf, zc, rm in ((Z2, 8.67, 'Rooms2'), (Z3, 12.27, 'Rooms3')):
+    doors = [(b - 1.7, b - 0.7, zf, zf + 2.2) for b in BAYX[1:]]
+    ptn('X', -30.6, -28.95, 25.1, zf, zc, doors, group=rm)                       # corridor wall
+    for xb in BAYX[1:-1]:
+        ptn('Y', xb, -46.15, -30.675, zf, zc, t=0.12, group=rm)
+    for xa, xb in zip(BAYX[:-1], BAYX[1:]):
+        cx = 0.5 * (xa + xb)
+        table_set(cx, -39.2, zf, 'y', n=5, l=6.0, w=1.4, group=rm)
+        box(rm, 'Whiteboard', xb - 0.08, xb - 0.06, -37.0, -33.0, zf + 0.9, zf + 2.1)
+        troffers(xa + 0.4, xb - 0.4, -45.8, -31.0, zc, sx=3.0, sy=3.0)
+    troffers(-28.8, 25.0, -30.4, -27.8, zc, sx=3.4, sy=2.6)                       # corridor
+    for xa, xb in ((40.15, 45.4), (45.4, 50.6), (50.6, 55.8)):                     # east section: larger rooms
+        ptn('Y', xb, -45.85, -30.675, zf, zc, t=0.12, group=rm)
+        table_set(0.5 * (xa + xb), -38.6, zf, 'y', n=6, l=7.0, w=1.6, group=rm)
+        troffers(xa + 0.4, xb - 0.4, -45.5, -31.0, zc, sx=2.6, sy=3.0)
+    ptn('X', -30.6, 40.3, 59.95, zf, zc, [(44.0, 45.0, zf, zf + 2.2), (49.2, 50.2, zf, zf + 2.2),
+                                         (54.4, 55.4, zf, zf + 2.2)], group=rm)
+    table_set(-36.0, -38.0, zf, 'y', n=4, l=4.8, w=1.4, group=rm)                 # SW pavilion room
+    troffers(-42.7, -29.2, -45.2, -27.8, zc, sx=3.2, sy=3.0)
+    troffers(25.4, 39.9, -44.8, -27.8, zc, sx=3.4, sy=3.0)                         # SE pavilion lounge
+    sofa(30.0, -41.0, 'N', z=zf, l=2.4)
+    sofa(35.0, -41.0, 'N', z=zf, l=2.4)
+for xs in [-52.0 + 3.0 * i for i in range(15)]:                                   # HSSE second-floor stacks
+    box('Upper', 'Shelf', xs - 0.3, xs + 0.3, -24.5, -6.0, Z2, Z2 + 2.2)
+for xc in (-50.0, -40.0, -30.0, -20.0, -10.0):
+    table_set(xc, 1.5, Z2, 'x', n=3, l=3.2, w=1.2, group='Upper')
+troffers(-56.8, 11.6, -27.3, 6.5, 8.67, sx=4.0, sy=3.4)
+# third floor over the library: Trustees Room 322 (wood panelled, boardroom table) and offices
+ptn('X', -18.9, -21.0, -5.0, Z3, 12.27, [(-7.4, -5.8, Z3, Z3 + 2.4)], group='Rooms3')
+ptn('Y', -21.0, -27.55, -18.9, Z3, 12.27, group='Rooms3')
+ptn('Y', -5.0, -27.55, -18.9, Z3, 12.27, group='Rooms3')
+box('Rooms3', 'WoodPanel', -20.9, -5.1, -27.53, -27.50, Z3, Z3 + 2.6)
+box('Rooms3', 'WoodPanel', -20.9, -5.1, -19.0, -18.97, Z3, Z3 + 2.6)
+table_set(-13.0, -23.2, Z3, 'x', n=8, l=9.5, w=2.2, group='Rooms3')
+for xs in (-45.0, -35.0, -28.0, 2.0):
+    ptn('X', -12.0, xs - 3.0, xs + 3.0, Z3, 12.27, group='Rooms3')
+    table_set(xs, -6.0, Z3, 'x', n=2, l=2.4, w=1.2, group='Rooms3')
+troffers(-56.8, 11.6, -27.3, 6.5, 12.27, sx=4.0, sy=3.4)
+# NE block (1913 library): Registrar and Bursar counters, offices, upper reading rooms
+for x0, x1 in ((14.0, 25.6), (38.0, 49.6)):
+    box('NE', 'WoodPanel', x0, x1, 19.6, 20.3, Z1, Z1 + 1.05)
+    box('NE', 'TableTop', x0 - 0.05, x1 + 0.05, 19.55, 20.35, Z1 + 1.05, Z1 + 1.09)
+    for xc in (x0 + 2.0, x0 + 5.8, x0 + 9.6):
+        table_set(xc, 24.5, Z1, 'y', n=1, l=1.6, w=0.8)
+    table_set(0.5 * (x0 + x1), 20.0, Z2, 'y', n=5, l=6.0, w=1.6, group='Upper')
+NE_ROOMS = [(13.2, 26.6, 10.2, 30.0), (37.0, 50.3, 10.2, 30.0), (15.2, 48.9, -3.8, 9.3), (30.2, 50.6, -18.8, -4.2)]
+for x0, x1, y0, y1 in NE_ROOMS:
+    troffers(x0, x1, y0, y1, 4.87, sx=3.6, sy=3.2)
+    troffers(x0, x1, y0, y1, 10.17, sx=3.6, sy=3.2)
+for xc, yc in ((22.0, 2.5), (32.0, 2.5), (42.0, 2.5), (40.0, -12.0)):
+    table_set(xc, yc, Z1, 'x', n=3, l=3.0, w=1.2)
+    table_set(xc, yc, Z2, 'x', n=3, l=3.0, w=1.2, group='Upper')
+
+
+# ----------------------------------------------------------------------------
+# 99. Export: accumulator -> one mesh object per (group, material), parented to the root at identity;
+#     purge orphans, pack, save compressed to --out; write the build report (counts, bounds, seats, moves).
+# ----------------------------------------------------------------------------
+assert ROOT.matrix_world == Matrix.Identity(4), 'asset root must stay at identity'
+_missing = sorted({mk for (_g, mk) in ACC if mk not in MATS})
+assert not _missing, 'undefined material keys: %s' % _missing
+GROUP_FACES = {}
+for (_g, _mk) in sorted(ACC):
+    _V, _F = ACC[(_g, _mk)]
+    if not _F:
+        continue
+    _name = 'STW2_%s_%s' % (_g, _mk)
+    _me = bpy.data.meshes.new(_name)
+    _me.from_pydata([tuple(v) for v in _V], [], [tuple(f) for f in _F])
+    _me.validate(clean_customdata=False)
+    _me.update()
+    _me.materials.append(MATS[_mk])
+    _ob = bpy.data.objects.new(_name, _me)
+    COL.objects.link(_ob)
+    _ob.parent = ROOT
+    _ob.matrix_parent_inverse = Matrix.Identity(4)
+    REP['created_objects'] += 1
+    GROUP_FACES[_g] = GROUP_FACES.get(_g, 0) + len(_me.polygons)
+REP['group_faces'] = GROUP_FACES
+
+for _lib in list(bpy.data.libraries):
+    bpy.data.libraries.remove(_lib)
+try:
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+except Exception as exc:  # older API: manual sweep
+    REP['notes'].append('orphans_purge fallback: %s' % exc)
+    for _blk in (bpy.data.meshes, bpy.data.materials, bpy.data.node_groups, bpy.data.images, bpy.data.lights):
+        for _d in list(_blk):
+            if _d.users == 0:
+                _blk.remove(_d)
+try:
+    bpy.ops.file.pack_all()
+except Exception as exc:
+    REP['notes'].append('pack_all: %s' % exc)
+
+# ---- report: counts, world bounds, out-of-bounds / below-grade check ----
+bpy.context.view_layer.update()
+_lo = [1e9, 1e9, 1e9]; _hi = [-1e9, -1e9, -1e9]
+_nv = _nf = _nmesh = _nlight = 0
+_oob = []
+for _ob in COL.all_objects:
+    if _ob.type == 'LIGHT':
+        _nlight += 1
+    if _ob.type != 'MESH' or _ob.data is None:
+        continue
+    _nmesh += 1
+    _nv += len(_ob.data.vertices); _nf += len(_ob.data.polygons)
+    _mw = _ob.matrix_world
+    _pts = [_mw @ Vector(c) for c in _ob.bound_box]
+    _a = [min(p[i] for p in _pts) for i in range(3)]
+    _b = [max(p[i] for p in _pts) for i in range(3)]
+    for i in range(3):
+        _lo[i] = min(_lo[i], _a[i]); _hi[i] = max(_hi[i], _b[i])
+    if _a[0] < -74.335 - 1e-3 or _b[0] > 74.65 + 1e-3 or _a[1] < -60.375 - 1e-3 or _b[1] > 60.375 + 1e-3 \
+            or _a[2] < -1e-3:
+        _oob.append({'name': _ob.name, 'min': [round(v, 3) for v in _a], 'max': [round(v, 3) for v in _b]})
+REP.update({
+    'collection_objects': len(COL.all_objects), 'mesh_objects': _nmesh, 'light_objects': _nlight,
+    'vertices': _nv, 'faces': _nf, 'bbox_min': [round(v, 3) for v in _lo], 'bbox_max': [round(v, 3) for v in _hi],
+    'out_of_bounds': _oob[:50], 'out_of_bounds_count': len(_oob),
+    'materials_stewart2': sorted(m.name for m in bpy.data.materials if m.name.startswith('Stewart2_')),
+    'libraries': len(bpy.data.libraries),
+})
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+with open(OUT, 'rb') as fh:
+    _data = fh.read()
+REP['output'] = OUT
+REP['output_sha256'] = hashlib.sha256(_data).hexdigest()
+REP['output_bytes'] = len(_data)
+if REPORT:
+    os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+    with open(REPORT, 'w', encoding='utf-8') as fh:
+        json.dump(REP, fh, indent=1, sort_keys=True)
+print('BUILD_OK objects=%d meshes=%d verts=%d faces=%d bytes=%d oob=%d sha=%s' % (
+    len(COL.all_objects), _nmesh, _nv, _nf, len(_data), len(_oob), REP['output_sha256']))
