@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_shoemaker_cooperative_2159ea4/second_pass/baseline/massing_shoemaker_cooperative_2159ea4_baseline.blend",
+  "asset_sha256": "7dc9a6d7e32c0e1e788157200d98209cef5322f9617cfbec144259ac1eb975eb",
+  "collection": "Asset_massing_shoemaker_cooperative_2159ea4",
+  "object_count": 1,
+  "mesh_objects": 1,
+  "bounds_min": [
+    334.2788391113281,
+    -59.76408004760742,
+    0.0
+  ],
+  "bounds_max": [
+    358.0047607421875,
+    -33.46479034423828,
+    10.199999809265137
+  ],
+  "size_m": [
+    23.725921630859375,
+    26.29928970336914,
+    10.199999809265137
+  ],
+  "blender": "5.3.0"
+}
