@@ -24,9 +24,12 @@ Above the 1st floor the building is one block with three open wells:
 
 - **West light court** x -26.5..-14.0, y -17.0..-3.3 (plan; LiDAR -26..-15, -17..-4). Its floor is the roof of 1st-floor rooms at 3.3. Evidence.
 - **WTHR 200 lecture hall** x -9.5..9.5, y -16.6..5.3 (plan; LiDAR central block, roof 11.3). Above 11.3 it is open to the sky, with the surrounding range walls rising to 17.5. Evidence.
-- **East light court** x 15..26, y -15..-3 (LiDAR). Under it, WTHR 120 (plan label "WTHR 120, 1st floor below", x 9.5..26.6, y -17.0..-3.3) is a 1st-floor room roofed at 3.5-5.2 with a raised middle (LiDAR). Evidence; the room's use as a lecture/teaching room is an estimate.
+- **East light court** x 14.0..26.6, y -17.0..-3.3 (`purdue_chem_floorplan_1..5`; LiDAR 15..26, -15..-3). **Correction from official 1st-floor CAD plan (`wthr_floorplan_1.jpg`):** the room directly under the East light court is **WTHR 104** (`x 13.5..26.6, y -17.0..-8.5`, 138-station tiered lecture room, roofed at 3.5 m with an opaque raised acoustic-plenum curb rising to 5.2 m at `x 18.5..22.5, y -11.0..-7.5`; `jwmcq_wthr104_wthr320_2015`), while **WTHR 121** (Demo Prep, `x 9.5..18.5, y -8.5..+5.3`) and **WTHR 120** (Outreach, `x 18.5..23.5, y -3.3..+5.3`) sit immediately north of WTHR 104. Evidence.
 
-The court walls rise from the court roofs to 17.5 and carry windows on the 2nd (W court, sill above the 3.3 roof), 3rd, 4th and 5th floors. The hall-well walls carry 4th-floor (sill 11.9) and 5th-floor windows. Window rhythm on court walls: estimate (3.0-3.2 m bays, like the exterior).
+The court walls rise from the court roofs to 17.5 and carry CAD-verified windows (`purdue_chem_floorplan_2..5`):
+- **West court:** 4 windows/floor on N, W, and S walls (Floors 2–5); 1 window/floor at Stair `S2` (`y ~ -14.5`) on E wall (Floors 2–5).
+- **East court:** 6 windows/floor on N wall (Floors 2–4, `WTHR 221/320/420`; 0 on Floor 5), 4 windows/floor on E wall (Floors 2–4; 2 on Floor 5), 4 windows/floor on S wall (Floors 2–5), 0 on W wall.
+- **WTHR 200 well (above 11.3 m roof):** Floor 4 has 5 N, 5 S, 2 W (`y ~ -1..+4`), and 2 E (`y ~ -1..+4`) windows; Floor 5 has 3 N and 5 S (`TA offices 501–505`) windows, 0 W/E.
 
 ## 3. 2nd floor (BCCE 2006 plan, evidence)
 
@@ -56,69 +59,70 @@ Georeferenced from `bcce_2006_wthr_2nd_floor_northup.jpg` with x = -38.5 + (px-8
 - **Main lobby** in the pavilion x -4.2..4.4, y -31.0..-20.0, with stair arrows: split-level entry (see section 6). The model puts the lobby side walls on the portico pilaster centres, x +-4.95 (within the +-0.6 m plan accuracy and in line with the facade bays).
 - **Links to Brown** from the east range at y ~17-21 and y ~3.4-6.4 (connector outside the asset ring; wall openings only).
 
-## 4. Other floors (estimates extrapolated from the 2nd floor)
+## 4. Floors 1, 3, 4, 5 and Basement (`purdue_chem_floorplan_b..5`, CAD evidence)
 
-- **1st floor (-0.6):** the same corridor ring and ranges. In addition:
-  - WTHR 120 under the east court;
-  - lecture room "WTHR 160/172" under the west court (OEP names 160 and 172 as 1st-floor lecture rooms; numbering runs counter-clockwise like the 2nd floor, so the 16x/17x rooms fall on the west side; estimate);
-  - WTHR 104 near the south centre (estimate);
-  - the WTHR 200 lecture bench and prep room at the north end of the hall;
-  - the lower half-flights of the main entrance;
-  - the east accessible entrance at grade (-0.5) under the Brown connector (evidence: accessibility tours, plan note "1st floor, ground level");
-  - the north loading dock (drive-under opening in the north recess, evidence: street view).
-- **3rd and 4th floors (6.6, 10.6):** the corridor ring and ranges repeat; no lobby (the south range is continuous over the pavilion); the hall and courts are open wells. Research labs with fume hoods in the ranges (evidence: "research labs on all floors", dense stack clusters on the roof above the ranges). NMR facility WTHR 365/367/369 is on the 3rd floor (evidence); its position is unknown and it is modelled as plain lab rooms.
-- **5th floor (14.5):** a ring of rooms inside the roof: knee walls ~2.5 m in from the outer wall line, sloped ceiling following the tile band, flat ceiling under the 17.5 roof. Labs and mechanical rooms lit from the court and hall-well windows. Estimate.
-- **Basement (-4.2):** links to Brown (BEP: B, 2, 3, 4). Not modelled (invisible from outside; estimate only).
+Georeferenced from Purdue Chemistry's official CAD sheets (`wthr_floorplan_b.jpg` .. `wthr_floorplan_5.jpg`, north up; outer wall bounds `x = -38.47..+38.55 m, y = -28.38..+30.67 m`):
 
-## 5. WTHR 200 lecture hall (signature space)
+- **1st floor (`FFL -0.6 m`, `wthr_floorplan_1.jpg`):**
+  - **Under West light court (`x -26.5..-14.0, y -17.0..-3.3`):** **WTHR 160** in the north half (`y -9.5..-3.3`, 61 stations, **8 tiered rows** split by a central aisle, 20 ft chalkboard; `registrar_seating_charts_wthr`) and **WTHR 172** in the south half (`y -17.0..-9.5`, 151 stations, **12 tiered rows**, 30 ft chalkboard, dual screens).
+  - **Under East light court & north strip:** **WTHR 104** (`x 13.5..26.6, y -17.0..-8.5`, 138 stations, **9 tiered rows**, 24 ft chalkboard, raised solid acoustic ceiling cloud; `jwmcq_wthr104_wthr320_2015`); **WTHR 121** Demo Prep (`x 9.5..18.5, y -8.5..+5.3`, connecting directly to WTHR 200's north bench); **WTHR 120** Outreach (`x 18.5..23.5, y -3.3..+5.3`).
+  - **Under WTHR 200 (`x -9.5..+9.5`):** front pit `200` (`y 0..+5.3`), under-rake `199T / 182A` (`y -11..0`), and `182 / 183` (`y -16.6..-11`, storage behind the **1st-floor Nobel Laureate bust display** facing `1S01/1H01`; `leighty_commons_2.jpg`).
+  - **Perimeter ranges:** SW teaching lab `WTHR 175` (`x -33..-15, y -28.3..-20`) & `173A/B` (SW corner); `101` X-Ray (`x +4.4..+13, y -31..-20`); `107A-E` & `110A/B` (SE); `114` ITaP (`x 29.6..38.5, y -14..+3.7`); east wheelchair double entrance into `1H02` (`y ~ +4.2..+6.2`); `116/117` Chemistry Resource Room (`NE block`); north shops/stores `141A / 127` & loading dock; west Mass Spec `165 / 168 / 144 / 152` & west exit at Stair `1S05` (`y ~ +6..+8.7`).
+- **3rd floor (`FFL +6.6 m`, `wthr_floorplan_3.jpg`):**
+  - **WTHR 200 Balcony (`300`):** 4 curved tiered rows (`x -9.5..+9.5, y -16.6..-11.5`) overhanging the rear of WTHR 200, entered via two doors from south corridor `3H01` (`marked "Balcony 200"`; `registrar_seating_charts_wthr`).
+  - **M. G. Mellon Library of Chemistry (`301 / 301D`):** occupies the entire South Pavilion & inner SW bay (`x -20.5..+14.5, y -31.0..-20.0`), with an internal stair at `x ~ -4.8` rising to 4th-floor `482 / 401`.
+  - **NMR Facility (`365, 367B, 369`):** along the **West range** (`x -38.5..-29.5, y -16.0..+5.3`).
+  - **Other major suites:** `WTHR 320` classroom (`x 14.0..26.6, y -3.3..+5.3`, 6 south windows into East court; `jwmcq_wthr104_wthr320_2015`), Biology `316/317` (NE block) & `312/313` (east range), labs `345 / 327 / 333 / 354 / 358` (north/NW), `373 / 377` (SW), `305–310B` (SE).
+- **4th floor (`FFL +10.6 m`, `wthr_floorplan_4.jpg`):** full corridor ring (`499A/B/C/F/K/L`); Mellon Library upper level `482 / 401` in South Pavilion; open WTHR 200 roof well (`x -9.5..+9.5, y -16.6..+5.3`) and W/E courts; research labs `413, 415/417/419/423 (NE), 427/430/440/450 (N), 454/465 (W), 475 (SW), 402/405/410 (SE)`.
+- **5th floor attic (`FFL +14.5 m`, `wthr_floorplan_5.jpg`):** inset knee walls ~2.5–3.0 m inside the outer wall line under the sloped tile band; structural column grid; **TA offices `501–505`** (`x -9.5..+3.5, y -19.5..-16.6`, 5 windows into WTHR 200 well); **Library Storage `506 / 596A`** (SE); **Swihart/Safety `560` & `562`** (`x -26.5..-9.5, y -3.3..+5.3`); rooms `537, 535, 527` (N), `516, 513` (E), `565` (W). Reached by Stairs `S1` (central N), `S2` (`599S`), `S3` (`599J`), `S6`, and Elevator; **SW stair and SE stair terminate at the 4th floor** (absent on `wthr_floorplan_5.jpg`).
+- **SW stair (`1S06 / 2S06 / 3S06 / 499P`) and SE stair (`1S02 / 2S02 / 3S02 / 499Q`):**
+  - **SW stair:** `x -38.3..-33.0, y -20.0..-17.5` (8.3 m north of south facade, against West wall at pilastered bay `y ~ -19.5`), running Basement -> 4th floor. Floor landings are at the east (corridor) end; west mid-landings face the West wall (Row D is a solid grey panel on Floor 1; Rows C, B, A are clear 6/6 windows in `oep_west_facade_zoom.jpg`, so any mid-landing must stay >=0.5–0.7 m back from the glass as an open stairwell edge or align behind the heavy sash meeting rail).
+  - **SE stair:** `x +31.8..+38.3, y -20.0..-17.3` (8.1 m north of south facade), switchback running Basement -> 4th floor, discharging on **Floor 1 directly through the lantern-flanked East exterior doorway at `y ~ -18.5`** (`zoom_se_east_3x.jpg` + `wthr_floorplan_1.jpg`).
 
-- **Evidence:** the outline x -9.5..9.5, y -16.6..5.3 and the curved seating come from the 2006 plan. The seat arcs bow south (their ends lie further north than their middles), so they centre on a lecture bench at the **north** end. Two doors in the south wall (x -5.4..-3.1 and 3.3..5.6) open from the south corridor, the back of the hall. A ~2.4 m square booth sits at the back centre. OEP lists WTHR 200 among the 1st-floor lecture rooms, and the Leighty Commons is "outside of Wetherill Room 200". The roof is at 11.3 (LiDAR).
-- **Estimate (section):**
-  - lecture bench platform at -0.45 on the 1st floor (y 0.7..5.3), with a long demonstration bench, fume hood and boards/screens on the north wall;
-  - about 17 curved seat rows at ~0.97 m pitch rising from -0.6 at the front (y ~0.7) to the 2.6 back cross-aisle (y -15.9..-16.6), each about 0.19 m higher than the last;
-  - concentric arcs centred 35 m north of the bench line (H_CY = 35.0), 17 tiers (16 seat rows plus the back cross aisle);
-  - two radial aisles in line with the doors (x ~+-4.3);
-  - flat plaster ceiling at 8.8 with emissive panels (deep plenum below the 11.3 roof deck, which also clears the 4th-floor hall-well windows, sill 11.9).
+## 5. WTHR 200 lecture hall and 3rd-floor Balcony 300 (signature space)
 
-## 6. Main entrance and Leighty Commons (signature space)
+- **Evidence (`purdue_chem_floorplan_1..3`, `registrar_seating_charts_wthr`):**
+  - Outline `x -9.5..+9.5, y -16.6..+5.3`; **486 stations total** (41 left-handed; exam capacity 264), **35 ft (`10.67 m`) chalkboard** + 1 large AV projection screen on the **north** wall (`y ~ +5.3`).
+  - **Main floor (`FFL -0.6 m` front pit rising to `+2.6 m` south entry):** **18 curved rows (`Rows A–R`)** divided into **3 seating sections** (4–10 seats side sections, 8–10 center) by **2 radial aisles** aligned with the two south double doors (`x -5.4..-3.1` and `+3.3..+5.6`), wrapping around rear projection booth `200A` (`x -1.2..+1.2, y -16.6..-14.4`). Accessible wheelchair spaces at Row A ends and Row P center.
+  - **3rd-floor Balcony (`Balcony 300` / `Balcony 200`, `wthr_floorplan_3.jpg` & `registrar_seating_wthr200.jpg`):** **4 curved tiered rows (`Rows S–V`)** in 3 sections overhanging `y ~ -16.6..-11.5`, entered from two 3rd-floor south corridor (`3H01`) doors at `FFL +6.6 m` flanking `399R` / Stair `3S07`.
+- **Vertical section constraint (revises earlier `8.8 m` ceiling estimate):** Because `Balcony 300` enters at `FFL +6.6 m` and rises 4 tiers (`to z ~ +7.3–7.5 m`), the hall ceiling must clear the back balcony row by ~2.5–2.8 m, placing the **plaster ceiling at `z ~ 10.0–10.4 m`** (leaving ~0.9–1.3 m structure below the measured `11.3 m` LiDAR roof deck, and still clearing the `11.9 m` 4th-floor well window sills).
 
-- **Evidence:**
-  - three doors in the rusticated base of the pavilion open from the stair landing at +0.80 (photos, LiDAR: nine risers from grade -0.60);
-  - the plan shows the lobby x -4.2..4.4 with stair arrows;
-  - Leighty Commons (2014) transformed "the Wetherill main entrance into a collaborative and vital commons ... outside of Wetherill Room 200", with the Catalyst Cafe, displays (Nobel laureates, multimedia hallway display, Negishi bust) and "suspended above the Wetherill entrance ... a caffeine molecule light sculpture".
-- **Estimate (fit-out):**
-  - vestibule at +0.80 (y -30.6..-27.6), closed by a glazed screen at y -27.6;
-  - central half flight up (+0.80 to 2.6, x -1.8..1.8, y -27.0..-23.6) to the 2nd-floor lobby;
-  - two side half flights down to the 1st floor (-0.6);
-  - the double-height entrance volume (to the 3rd-floor slab at 6.25) holds the suspended caffeine-molecule sculpture (first-pass object, re-hung here);
-  - the Commons spreads along the 2nd-floor south corridor in front of the WTHR 200 doors and into the former room 201 (cafe counter, study tables, charging cubbies, multimedia display: first-pass objects, re-placed).
+## 6. Main entrance, stair hall `1S01 / 2S01`, and Leighty Commons (signature space)
 
-## 7. Labs, materials and lighting (estimate)
+- **Evidence (`purdue_chem_floorplan_1..2`, `leighty_commons_gallery_1_6`, `audit/wetherill_lab/reference_commons.jpg`, `z_ludomir_thumbs.jpg`):**
+  - **Split-level stair geometry (`wthr_floorplan_1.jpg` & `wthr_floorplan_2.jpg` — REVERSES earlier r01 estimate):**
+    - South portico doors enter **Vestibule `185A`** (`x -4.4..+4.4, y -31.0..-27.2`, landing `+0.80 m`).
+    - **Central flight (`x ~ -1.8..+1.8, y -27.2..-24.8`) goes DOWN** northwards from `+0.80 m` to the **1st-floor lobby `1S01` (`FFL -0.60 m`)**, directly facing the **Herbert C. Brown & Ei-ichi Negishi Nobel Laureate bronze busts** (`leighty_commons_2.jpg`) installed against the wall underneath WTHR 200 (`y ~ -16.6`).
+    - **Two flanking side flights (`x -4.4..-2.8` and `+2.8..+4.4, y -27.2..-23.0`) go UP** northwards along the outer marble walls to the **2nd-floor lobby/corridor `2H01` (`FFL +2.60 m`)**, framing central double-height void **`2S01 OPEN TO BELOW`** (closed on its north edge at `y ~ -23.0, x -2.8..+2.8` by a balustrade between two square piers).
+  - **Camera pose & spatial reading of `commons1.jpg` (`reference_commons.jpg`, answering Request 8):**
+    - **Where `commons1.jpg` stands & looks:** Camera is at **`FFL +2.6 m` inside the west bay of `201` (`approx. x = +5.8 m, y = -26.5 m, z = +3.8 m`), looking DUE WEST (`heading 270 deg`, `-X`)** across a double-sided study bar (lime-green chairs, corrugated frosted tabletop divider) and the east overlook parapet (`x = +4.4 m`, maroon brick/stone base + frosted glass guardrail) across the `2S01` stair void (`x = -4.4..+4.4 m`) into **West Study Lounge `281`** (`WTHR Commons`, `leighty_commons_3.jpg`).
+    - **Proof:** (1) Natural daylight enters from the **left (`-Y`, south portico transoms)**, confirmed by `leighty_commons_molecule_south_thumb.jpg` which looks south at those exact transoms behind the molecule; (2) Through the wide west portal at `x = -4.4 m` sits `281`'s grey structural column carrying the **exact same 4x4 colored Periodic Table framed print** seen close-up in `leighty_commons_3.jpg`, plus yellow-green rear walls, 4 yellow drum pendants, and a narrow wood-slat threshold soffit.
+  - **Finishes & fixtures by zone:**
+    - **`2S01` Entrance Stair Hall (`x -4.4..+4.4, y -30.6..-20.0`, ceiling at `z ~ +6.25 m`):** Full-height **dark burgundy/brown white-veined marble** (`Rosso Levanto / dark Emperador`) cladding on the corner/portal piers (`x = +-4.4`) and lower stair-hall walls (confirmed in `commons1.jpg`, `molecule_south_thumb`, and `z_ludomir_thumbs.jpg`); **2-step white plaster coffered ceiling with warm perimeter cove light** and **cylindrical frosted-glass pendant lights** (`commons1.jpg`); **20 ft (`6.096 m`) caffeine-molecule LED sculpture** (14 heavy-atom graph: matte black hubs/rods with glowing cyan, green, and coral-pink spheres) suspended on thin vertical cables in `2S01` (`center x ~ 0, y ~ -26.6, z ~ 4.8–5.5 m`) with its **6.096 m long axis oriented NORTH–SOUTH (`along Y`, spanning ~80% of the `7.6 m` portal width seen in `commons1.jpg`)**.
+    - **West Study Lounge `281` (`x -20..-4.4, y -31.0..-20.0`, `leighty_commons_3.jpg`):** South 6/6 windows in deep splayed reveals, pale warm grey columns, chartreuse/yellow-green accent walls, dry-erase walls, suspended linear LED light bars, round café/study tables with lime-green chairs, and yellow drum pendants at the west end.
+    - **South Corridor `2H01` (`y -20.0..-17.0`, `leighty_commons_5.jpg` & `6.jpg`):** Curved backlit blue-disc **Multimedia Display** (`"Shaping the Future Through Chemistry"` in glowing cyan/green channel letters + central screen) centered at `x -3.1..+3.3, y -16.8` **between WTHR 200's two wood double doors**; **4 high-back grey/teal charging booths** recessed along `x +5.6..+9.3, y -16.8` between WTHR 200's east door (`sign "LECTURE ROOM 200"`) and the Elevator (`x +9.3..+12.3`).
+    - **Catalyst Café `201` (`x +4.4..+14.1, y -31.0..-20.0`, `leighty_commons_4.jpg` & `6.jpg`):** West strip (`x +4.4..+6.8`) holds the east study bar overlooking `2S01`; east/north portion holds Catalyst Café with **bright teal walls**, colorful `Catalyst café` wall logo + hanging Starbucks sign, **curved wood-slat ceiling canopy** projecting into `2H01`, curved corrugated-metal/white service counter with pastry case, mosaic backsplash, and chalkboard menu.
 
-- Lab rooms in the ranges: island benches (phenolic tops on casework), fume hoods along the corridor-side walls (stacks above them on the roof), pale painted partitions, vinyl/terrazzo floors, white plaster ceilings with emissive panels.
-- Corridors: terrazzo floors, pale walls, ceiling light strips.
-- Everything inside stays well back from the glazing (0.5 m minimum clearance from the inner wall face); emissive strengths are modest so that interiors read faintly through the glass-like glazing without blowing out in daylight renders.
+## 7. Labs, classrooms, materials and lighting
 
-## 8. What would change this layout
+- **Classrooms (`jwmcq_wthr104_wthr320_2015`):** `WTHR 104` has dark grey carpet steps with aisle handrails, tan upholstered fixed seats, wood/acoustic upper wall panels, wood/orange front demo bench with black phenolic top, wide chalkboard, and 2x2 suspended acoustic ceiling with linear LEDs.
+- **Research rooms/labs (`sergeev_1999_jan_chem_lab.jpg` + department pages):** Cream/off-white painted walls (`~(0.75, 0.73, 0.67)`), dark bronze/charcoal window frames, oak casework/shelving, black phenolic lab tops, corridor-side fume hoods. Everything stays >=0.5 m clear of exterior glazing.
 
-Any current Purdue floor plan (room finder or BEP evacuation plans with room outlines), photos of WTHR 200 or the Commons, or plans of the 1st, 3rd, 4th and 5th floors.
+## 8. Remaining minor interior uncertainties
+
+No public interior photograph of **WTHR 200** itself (only its official 18-row + 4-row balcony Registrar seating chart and Floor 1–3 CAD plans) or of a wet synthetic lab bench aisle inside WTHR was located on public pages (course portals are login-gated). Section rake heights and lab bench spacing remain evidence-constrained estimates.
 
 ## Below grade (not modelled: sp_render ground constraint)
 
-- **Level:** basement, FFL about -4.2 (ceiling about -0.95), under the whole footprint. This is an estimate: GIS gives floor B 11 ft below G, and the 1st floor is at -0.6.
-- **Evidence:** `oep_wthr_page` lists floor B. The BEP evacuation listing gives Brown links on B, 2, 3 and 4. Room numbers and uses are unknown (no public plan).
-- **Exterior:** I found no basement windows, areaways or light wells in the photos and street views I used. The lowest window row (D, sill -0.24) belongs to the 1st floor. The north loading dock and the east entrance are at grade (-0.5/-0.6).
-- **Model:** nothing is modelled below the 1st-floor slab. The asset's lowest point is the grade line at -0.62, so `SP_Ground` sits at grade in the official renders.
+- **Level:** Basement (`FFL ~ -4.2 m`, ceiling `~ -0.95 m`), documented on official Purdue CAD sheet **`wthr_floorplan_b.jpg`** (`purdue_chem_floorplan_b`).
+- **Evidence (`wthr_floorplan_b.jpg`):** Houses **Machine Shop `73, 75, 77`** (SW), **Kenttamaa labs `54, 55A-E`** (W/NW, with **west Service Tunnel** exit), **Maintenance Shop `40` & Vacuum Pump** (N central), **Cooks labs `61, 62, 63A-E`** (under WTHR 200), **Stores/Storage `27D-F` & `16C-E`** (NE), **Cooks/Inproteo tunnel `B102 / B103 / B199C` to Brown Chemistry** (E), and **three unexcavated earth zones** (`UNEXCAVATED` under the East light court, north of it, and under the SE wing). Served by central N stair, S2, west stair, SW stair, SE stair, and elevators.
+- **Exterior:** No basement windows, areaways, or light wells appear on any exterior face; lowest exterior window row D (`sill -0.24 m`) serves the 1st floor (`FFL -0.6 m`).
+- **Model:** Omitted from geometry per `AGENT_BRIEF.md` section 1.5 (`sp_render` ground-plane constraint); lowest asset Z stays at grade (`-0.62 m`).
 
-## 9. Model notes (second-pass r01)
+## 9. Model notes (second-pass r01 / r02 alignment)
 
-How the second-pass asset implements this layout (builder: `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py`):
-
-- **Ceilings:** rooms at the slab undersides above (2.25 / 6.25 / 10.25 / 14.15); corridors lowered for services to 1.95 / 5.85 / 9.85 / 13.5 with continuous light strips. 5th floor sloped under the tile band, flat at 17.15.
-- **Stairs:** S1 central north (x -5.0..-2.4), S2 SW of WTHR 200, S3 west wall, S5 east, S6 north near 230 A; each has flights, landings, rails, well guards and slab holes. S3 and S5 stop at the 4th floor; the attic storey is reached by S1, S2 and S6 (estimate). The plan's SW and SE stairs are **not modelled**: their slots would put flights across the south windows (the SE slot is only 2.25 m deep). The rooms there are labs in the model, a documented deviation.
-- **Elevator:** shaft with doors on each floor at the south corridor SE of WTHR 200.
-- **Labs:** a kit of island benches perpendicular to the windows, 0.9 m clear of the glass, with reagent shelves, sinks and goosenecks, bench instruments and glassware. Wall benches with shelving; fume hoods on the corridor-side wall with exhaust ducts; stools and troffers. Narrow rooms (< 3.2 m) become offices with desks; store rooms get racks.
-- **WTHR 120** (under the east court) and **WTHR 160/172** (under the west court) are flat-floored teaching rooms. Each has rows of tables with chairs, a demonstration bench and a chalkboard wall (layout estimate).
-- **Main lobby:** double-height volume whose side walls have a wood-panel wainscot with an oak cap rail up to +2.3 m (below the 2nd-floor level, seen from the vestibule and the side flights) and warm plaster above, 6 large recessed light panels, 4 bronze wall sconces and the caffeine-molecule sculpture. The sculpture's emission is capped so that it does not dominate the room.
-- **Loading dock:** drive-under bay at x 10.45..16.25 (east end of the north recess; see the README correction) from y 24.4 to the facade. It has a concrete apron, side walls, a soffit at 2.25 under the 2nd-floor slab, a dock platform with bumpers and bollards outside. The 1st-floor room behind it stops at y 24.3 over the bay width.
-- **Corridor finish (estimate):** dark vinyl base on both faces of the corridor walls, steel door casings, and cork notice boards with pinned notices on free wall lengths.
+- **Modeler update note (2026-12-07 18:25Z):** For `r01`, the modeler has already re-finished the main lobby with dark burgundy veined marble cladding/piers, a white 2-step coffered ceiling with warm cove light, and 8 glass-cylinder pendants (replacing the earlier oak wainscot draft), and added the **SE stair as `S7`** (switchback running E–W, Floors 1–4).
+- **Recommended updates for current/next build from newly retrieved CAD & photo evidence:**
+  1. **South-West wing exterior/interior window alignment:** Change South-West wing from 7 columns to **5 columns** (`~4.6 m` pitch) with names `WILLSTATTER, VAN'T HOFF, LEWIS, LAVOISIER, GOMBERG` (W->E), and place `BUNSEN, CURIE, DALTON, FARADAY, GIBBS, PASTEUR, RAMSAY` on the **7 South-East wing columns** (W->E).
+  2. **Main entrance stairs & Commons (`185A / 1S01 / 2S01 / 281 / 201`):** Reverse entrance half-flights (**center flight DOWN** to `1S01` Nobel busts; **two side flights UP** to `2H01`), open portals in the `x = +-4.4 m` walls above marble/frosted-glass parapets into **West Study Lounge `281`** and **East overlook bar / Catalyst Café `201`**, orient the 6.096 m caffeine sculpture's long axis **N–S (`along Y`)** in `2S01`, and place the blue-disc `"Shaping the Future Through Chemistry"` wall between WTHR 200's two south doors.
+  3. **WTHR 200 + Balcony 300 & 1st-floor lecture halls:** Add 4-row 3rd-floor **`Balcony 300`** (`FFL +6.6 m`) in WTHR 200 and raise WTHR 200's ceiling to **`z ~ 10.0–10.4 m`**; put **tiered `WTHR 104` (9 rows)** under the East court (with an **opaque** roof monitor curb above, not a laylight) and **tiered `WTHR 160` (8 rows) + `WTHR 172` (12 rows)** under the West court; add **SW stair** (`Floors 1–4`, keeping west mid-landing >=0.6 m clear behind the `y ~ -19.5` 6/6 glass).

@@ -618,6 +618,410 @@
    "interior": [],
    "local_path": null,
    "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_chem_floorplan_b",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan CAD)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-b.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet (undated CAD)",
+   "shows": [
+    "Basement plan: Machine Shop 73-75, Mnt Shop 40, Cooks 61-63, Stores 27D-F, Kenttamaa 54-55, west service tunnel, Brown Chemistry tunnel B102/B103, unexcavated zones under E court & SE wing, SW stair & SE stair down to basement"
+   ],
+   "faces": [
+    "footprint"
+   ],
+   "interior": [
+    "basement layout",
+    "stairs",
+    "Brown tunnel"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "6cfcee14bcfc56a4c706214ba0b46780704464ec2b75c4d0bd0f35611c362f34",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_b.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_chem_floorplan_1",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan wthr-g.dgn)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-1.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet (undated CAD)",
+   "shows": [
+    "1st floor plan: WTHR 160 & 172 under W court, WTHR 104 under E court, WTHR 121 Demo Prep & WTHR 120 Outreach north of 104, WTHR 200 front pit + 182/183 under rear rake, south vestibule 185A with center stair DOWN to 1S01 and side stairs UP to 2nd floor, SW stair 1S06, SE stair 1S02 with east exterior exit door, east wheelchair double entrance at 1H02, north loading dock, all exterior window ticks"
+   ],
+   "faces": [
+    "south",
+    "east",
+    "north",
+    "west"
+   ],
+   "interior": [
+    "1st floor layout",
+    "WTHR 104",
+    "WTHR 120",
+    "WTHR 121",
+    "WTHR 160",
+    "WTHR 172",
+    "WTHR 200 pit",
+    "main entrance stairs 185A/1S01",
+    "SW stair 1S06",
+    "SE stair 1S02"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "5a5fe5e2e4f3fc3640a61f1e7b9fa5fd9867b87db1b46d5ad253aad66d67489f",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_1.jpg",
+   "retrieved": "2026-12-07",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_plans_south_lobby_1_2_3_detail.jpg"
+   ]
+  },
+  {
+   "id": "purdue_chem_floorplan_2",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan CAD)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-2.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet (post-2014 annotation: labels 281 'WTHR Commons')",
+   "shows": [
+    "2nd floor plan: 2S01 OPEN TO BELOW with two side flights arriving UP from vestibule and north balustrade at 2H01, 281 labeled WTHR Commons (5 south-west wing windows total), 201 east of 2S01 (7 south-east wing windows total), WTHR 200 curved tiers + rear booth 200A, SW stair 2S06, SE stair 2S02, east facade 10 window columns south of Brown link + 3 north of link, NE block 6 north window columns, court window ticks"
+   ],
+   "faces": [
+    "south",
+    "east",
+    "north",
+    "west",
+    "light courts"
+   ],
+   "interior": [
+    "2nd floor layout",
+    "2S01 entrance void",
+    "Leighty Commons 281/201",
+    "WTHR 200",
+    "SW stair 2S06",
+    "SE stair 2S02"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "f26e77923f49a61839742d1d3e2f092917ac698fdd0589695c4bc538d52773aa",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_2.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_chem_floorplan_3",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan CAD)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-3.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet",
+   "shows": [
+    "3rd floor plan: WTHR 200 OPEN TO BELOW + 4-row curved Balcony 300 at south end accessed from 3H01, M.G. Mellon Chemistry Library 301/301D in south pavilion (with internal stair to 4th floor), NMR facility 365/367B/369 along west facade, WTHR 320 north of E court, SW stair 3S06, SE stair 3S02, Brown link 3100, all exterior and court window ticks"
+   ],
+   "faces": [
+    "south",
+    "east",
+    "north",
+    "west",
+    "light courts"
+   ],
+   "interior": [
+    "3rd floor layout",
+    "WTHR 200 Balcony 300",
+    "Mellon Library 301",
+    "NMR 365/367/369",
+    "WTHR 320",
+    "SW stair 3S06",
+    "SE stair 3S02"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "e06b55debc3516824bb871250ae7eee51f875801d400bcc9083f0ac6c9f3a50e",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_3.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_chem_floorplan_4",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan CAD)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-4.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet",
+   "shows": [
+    "4th floor plan: Mellon Library upper rooms 482/401, WTHR 200 open roof well with 5 north + 5 south + 2 west + 2 east windows, W & E court windows, SW stair 499P & SE stair 499Q top landings, Brown link 4100"
+   ],
+   "faces": [
+    "south",
+    "east",
+    "north",
+    "west",
+    "light courts",
+    "WTHR 200 well"
+   ],
+   "interior": [
+    "4th floor layout",
+    "Mellon Library 482/401",
+    "SW stair",
+    "SE stair"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "035e586791e07969356fa8212d0409f7e2dcf1baae6cfa4504dbda3c1baa2e6a",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_4.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_chem_floorplan_5",
+   "kind": "CAD floor plan",
+   "provider": "Purdue Department of Chemistry (Facilities BiblePlan CAD)",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-5.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "official department plan sheet",
+   "shows": [
+    "5th floor (attic) plan: inset knee walls under perimeter hipped tile roof, structural column grid, TA offices 501-505 with 5 south windows into WTHR 200 well, 3 north well windows, Swihart/Safety 560 & Wolinsky 562, Library Storage 506/596A, stairs S2 (599S), S3 (599J), central N stair & elevator (SW and SE stairs do not reach 5th floor)"
+   ],
+   "faces": [
+    "light courts",
+    "WTHR 200 well",
+    "roof"
+   ],
+   "interior": [
+    "5th floor attic layout",
+    "TA offices 501-505",
+    "column grid",
+    "attic stairs"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation": "north up"
+   },
+   "sha256": "69850ffcdc7b2c2a16591a01f69c44a75f8359c67b95b185e620d6e977dc830c",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_5.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "leighty_commons_gallery_1_6",
+   "kind": "interior photo set (6 photos + video frame)",
+   "provider": "Purdue Department of Chemistry (Leighty Commons page)",
+   "url": "https://www.chem.purdue.edu/commons/ (images/Leighty%20Commons%20Photos/commons1.jpg .. commons6.jpg + media/video_images/molecule.jpg)",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "2014-present (post-summer 2014 renovation)",
+   "shows": [
+    "commons1.jpg: looking due WEST (-X) from east study bar (x~+5.5, y~-26.5 in west 201) across 2S01 entrance stair void & 20-ft N-S caffeine LED sculpture (black rods, cyan/green/pink glowing spheres) under 2-step white coffered ceiling with cove light & glass cylinder pendants, framed by dark burgundy veined marble piers, into West Study Lounge 281; commons2.jpg: Brown & Negishi bronze busts on angled grey pedestals under Room 200 (1st floor 1S01/1H01); commons3.jpg: West Study Lounge 281 looking W along south 6/6 windows with Periodic Table print on grey column; commons4.jpg: Catalyst Cafe curved counter, teal walls & wood-slat ceiling in 201; commons5.jpg: 'Shaping the Future Through Chemistry' blue-disc multimedia wall between WTHR 200's two south double doors in 2H01; commons6.jpg: 4 high-back grey/teal charging booths east of WTHR 200 east door opposite Catalyst Cafe; molecule_south_thumb: looking S at south entrance transom behind caffeine sculpture"
+   ],
+   "faces": [],
+   "interior": [
+    "Leighty Commons",
+    "2S01 entrance lobby & stairs",
+    "caffeine molecule sculpture",
+    "Catalyst Cafe 201",
+    "West Study Lounge 281",
+    "2H01 multimedia wall & booths",
+    "1st-floor Nobel bust hall"
+   ],
+   "viewpoint": {
+    "commons1_camera_local_xy": [
+     5.8,
+     -26.5
+    ],
+    "commons1_heading_deg": 270,
+    "commons1_note": "standing in west bay of 201 at FFL +2.6 looking due west (-X) across 2S01 void into 281"
+   },
+   "sha256": "a61e0f99a7548c478ce9ee69fef489ee4f1ae15d5da44aca2eb07d1893e009a6",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_sheet.jpg",
+   "retrieved": "2026-12-07",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_2.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_4.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_6.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_molecule_south_thumb.jpg"
+   ]
+  },
+  {
+   "id": "registrar_seating_charts_wthr",
+   "kind": "official classroom seating diagrams & specs",
+   "provider": "Purdue University Office of the Registrar",
+   "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/wthr-200/ (and /wthr-172/, /wthr-160/, /wthr-104/)",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "current (2026 Registrar database)",
+   "shows": [
+    "WTHR 200: 486 stations, 35-ft chalkboard, 18 main-floor rows (A-R) in 3 sections (2 radial aisles) + 4-row 3rd-floor Balcony (S-V) in 3 sections; WTHR 172: 151 stations, 12 rows (A-L), 30-ft chalkboard; WTHR 160: 61 stations, 8 rows (A-H) split by central aisle, 20-ft chalkboard; WTHR 104: 138 stations, 9 rows (A-I), 24-ft chalkboard"
+   ],
+   "faces": [],
+   "interior": [
+    "WTHR 200",
+    "Balcony 300",
+    "WTHR 172",
+    "WTHR 160",
+    "WTHR 104"
+   ],
+   "viewpoint": {
+    "type": "diagram"
+   },
+   "sha256": "16167c014582d8356e553a4f108b6f221c76247c137182ca861f3158d7181c07",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/registrar_seating_wthr_sheet.jpg",
+   "retrieved": "2026-12-07",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/registrar_seating_wthr200.jpg"
+   ]
+  },
+  {
+   "id": "jwmcq_wthr104_wthr320_2015",
+   "kind": "architectural interior photos & room sections",
+   "provider": "J.W. McQuiston Architecture + Interior Design",
+   "url": "https://www.jwmcq.com/purduebrownwthr",
+   "author": "J.W. McQuiston Architecture",
+   "license": "architect portfolio (reference use)",
+   "capture_date": "2015 classroom renovation",
+   "shows": [
+    "WTHR 104 (under E light court): interior photos & longitudinal section showing 9 tiered rows, orange/wood front demonstration desk, chalkboard, and stepped/raised solid acoustic ceiling cloud (explaining the opaque raised monitor curb z=3.5-5.2 m in the E light court; no skylight); WTHR 320 (3rd floor north of E court): section showing tall 6/6 court windows on south wall"
+   ],
+   "faces": [
+    "east light court",
+    "east court monitor"
+   ],
+   "interior": [
+    "WTHR 104",
+    "WTHR 320",
+    "classroom finishes"
+   ],
+   "viewpoint": {
+    "type": "interior photos and sections"
+   },
+   "sha256": "8ae5e13777c7299c176de4f0d91b6c33e6f29ec33f0c196ca8718299d98a8569",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/jwmcq_wthr104_wthr320_sheet.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sergeev_1999_june_nw_west",
+   "kind": "photo",
+   "provider": "Andrey Sergeev photo archive (asergeev.com)",
+   "url": "https://www.asergeev.com/pictures/archives/1999/91/jpeg/08.jpg",
+   "author": "Andrey Sergeev",
+   "license": "per site terms (reference use)",
+   "capture_date": "1999-06-20",
+   "shows": [
+    "Clear sunny daylight view from WNW showing: NW block north face (6 recessed brick window columns between 7 brick pilasters, dark rectangular brick vents under every Row A and Row B window, grey ground infill panels), north service recess to left, full West facade receding right (8 wing-type columns + 4-pilaster SW section, ground-level west entrance doorway), red clay hipped tile roof, verdigris copper cornice, dense silver fume-hood exhaust stacks"
+   ],
+   "faces": [
+    "north (NW block)",
+    "north recess",
+    "west",
+    "roof band",
+    "flat roof stacks"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     -65,
+     62
+    ],
+    "heading_deg": 145,
+    "height_m": 1.7,
+    "note": "clear June 1999 daylight from Centennial Mall NW of building"
+   },
+   "sha256": "abad8e32acbd52bc218322122b7962cd83693e96feaaaab47e0468bde85290b4",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/sergeev_1999_june_nw_west.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sergeev_1999_jan_chem_lab",
+   "kind": "interior photo",
+   "provider": "Andrey Sergeev photo archive (asergeev.com)",
+   "url": "https://www.asergeev.com/pictures/archives/1999/75/jpeg/17.jpg",
+   "author": "Andrey Sergeev",
+   "license": "per site terms (reference use)",
+   "capture_date": "1999-01-06",
+   "shows": [
+    "Wetherill chemistry research/theory room interior: cream painted plaster walls, tall dark-bronze/charcoal window frame, oak bookshelves/desks, whiteboard"
+   ],
+   "faces": [],
+   "interior": [
+    "research office/lab finishes"
+   ],
+   "viewpoint": {
+    "type": "interior"
+   },
+   "sha256": "c162a688dac116ec364bf890aca853da8cfd9d97ff116e4eb7f0bb946235fe62",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/sergeev_1999_jan_chem_lab.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "mcgs2023_south_front",
+   "kind": "photo",
+   "provider": "Purdue Department of Chemistry (MCGS 2023 symposium site)",
+   "url": "https://www.chem.purdue.edu/mcgs2023/images/wetherill-hall.jpg",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "pre-2023 daylight",
+   "shows": [
+    "South facade oblique corroborating purdue_front.jpg brick/limestone/cornice palette and window AC locations"
+   ],
+   "faces": [
+    "south"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     0,
+     -95
+    ],
+    "heading_deg": 0
+   },
+   "sha256": "6f275e2008dbefb09065e409ed2e5c74763da0cc92ec291b7b0652645f6c8249",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/mcgs2023_south_front.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "mellon_buildings_history",
+   "kind": "web page",
+   "provider": "Purdue Department of Chemistry (M.G. Mellon archive)",
+   "url": "https://www.chem.purdue.edu/mellon/buildings.html",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "archival history",
+   "shows": [
+    "Confirms Phase I construction May 1, 1929 - Sept 1930 (modeled after Cornell's Baker Laboratory: east/south-east wing + pavilion) and Phase II 3-stage expansion 1950 - June 1955 doubling building size (west/north-west wing, dedicated 1955 as R.B. Wetherill Laboratory of Chemistry), explaining 7-column 1930 SE wing vs 5-column 1955 SW wing and two separate alphabetical chemist rosters"
+   ],
+   "faces": [
+    "south",
+    "west"
+   ],
+   "interior": [
+    "Mellon Library"
+   ],
+   "viewpoint": null,
+   "sha256": "ea19c53379a1f383eea8bfc98d55d235aea7f7843b99caacfed9318a78f915e9",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/south_west_wing_5_names_proof.jpg",
+   "retrieved": "2026-12-07",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/east_and_ne_facade_zoom.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/color_calibration_samples.jpg"
+   ]
   }
  ]
 }
