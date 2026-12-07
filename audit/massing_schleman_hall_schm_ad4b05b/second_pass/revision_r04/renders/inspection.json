@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_schleman_hall_schm_ad4b05b.blend",
+  "asset_sha256": "f42aab28ae23233811662d810831f1122009f3dc38d7d087c5b88ddd52cb8421",
+  "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
+  "object_count": 73,
+  "mesh_objects": 18,
+  "bounds_min": [
+    -141.8705291748047,
+    -204.84939575195312,
+    -0.15000000596046448
+  ],
+  "bounds_max": [
+    -113.71037292480469,
+    -148.68084716796875,
+    16.729999542236328
+  ],
+  "size_m": [
+    28.16015625,
+    56.168548583984375,
+    16.8799991607666
+  ],
+  "blender": "5.3.0"
+}

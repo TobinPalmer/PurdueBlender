@@ -1,0 +1,52 @@
+{
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_grissom_hall_01fd0e0.blend",
+  "asset_sha256": "fc65da3b76c621c849d8af078c40b036966daab0abfae57c627afaabdadcca6f",
+  "scene_name": "Building_massing_grissom_hall_01fd0e0",
+  "collection_name": "Asset_massing_grissom_hall_01fd0e0",
+  "total_objects_in_blend": 121,
+  "objects_in_collection": 121,
+  "leaked_objects": 0,
+  "mesh_objects": 58,
+  "light_objects": 62,
+  "visible_lights": [],
+  "cameras_in_asset": 0,
+  "total_verts": 119596,
+  "total_faces": 74117,
+  "bounds_min": [
+    212.7836,
+    -140.3412,
+    -0.07
+  ],
+  "bounds_max": [
+    258.3257,
+    -74.4298,
+    20.6
+  ],
+  "dims_m": [
+    45.5422,
+    65.9114,
+    20.67
+  ],
+  "images": [
+    {
+      "name": "GRIS_WaveMural_Tex",
+      "packed": true,
+      "size": [
+        512,
+        256
+      ]
+    },
+    {
+      "name": "GRIS_WelcomeWall_Tex",
+      "packed": true,
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": []
+}

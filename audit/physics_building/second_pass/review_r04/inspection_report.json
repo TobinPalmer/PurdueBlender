@@ -1,0 +1,89 @@
+{
+  "asset_path": "modular/buildings/physics_building_phys_3bf42f3.blend",
+  "asset_sha256": "9c822c2ffea441014debcc5d1f7b02db258867b6c38ffddf0d279a4fbc9e4461",
+  "scenes": [
+    "Scene"
+  ],
+  "active_scene": "Scene",
+  "collections": [
+    "Asset_physics_building"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_physics_building",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 466,
+  "mesh_object_count": 465,
+  "non_mesh_objects": [
+    {
+      "name": "AssetRoot_physics_building",
+      "type": "EMPTY"
+    }
+  ],
+  "cameras_or_lights_in_asset": [],
+  "total_verts": 148215,
+  "total_faces": 107991,
+  "bounds_min": [
+    -54.2124,
+    -61.1418,
+    -0.18
+  ],
+  "bounds_max": [
+    54.1742,
+    61.2115,
+    19.91
+  ],
+  "size_m": [
+    108.3866,
+    122.3533,
+    20.09
+  ],
+  "manifest_local_bounds": [
+    [
+      -53.4164924621582,
+      53.416481018066406
+    ],
+    [
+      -60.45307159423828,
+      60.45307922363281
+    ],
+    [
+      -0.09000000357627869,
+      16.09000015258789
+    ]
+  ],
+  "gis_fid273_bounds": [
+    [
+      -53.06,
+      53.06
+    ],
+    [
+      -60.098,
+      60.098
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 46,
+  "exact_duplicate_bounds_count": 0,
+  "exact_duplicate_bounds_sample": []
+}

@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/stanley_coulter_hall.blend",
+  "asset_sha256": "87c2c7305191e0849fa391ba1d5048160960d8d97f0589566a4d901ec3a34541",
+  "collection": "Asset_stanley_coulter_hall",
+  "object_count": 69,
+  "mesh_objects": 14,
+  "bounds_min": [
+    -29.177762985229492,
+    -25.89645767211914,
+    -0.20000000298023224
+  ],
+  "bounds_max": [
+    29.2910213470459,
+    31.53463363647461,
+    16.25
+  ],
+  "size_m": [
+    58.46878433227539,
+    57.43109130859375,
+    16.450000762939453
+  ],
+  "blender": "5.3.0"
+}

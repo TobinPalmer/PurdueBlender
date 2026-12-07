@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/heine_pharmacy.blend",
+  "asset_sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+  "collection": "Asset_heine_pharmacy",
+  "object_count": 13,
+  "mesh_objects": 12,
+  "bounds_min": [
+    -36.45000076293945,
+    -34.14556121826172,
+    -0.25
+  ],
+  "bounds_max": [
+    36.29552459716797,
+    34.11758804321289,
+    23.350000381469727
+  ],
+  "size_m": [
+    72.74552917480469,
+    68.26315307617188,
+    23.600000381469727
+  ],
+  "blender": "5.3.0"
+}

@@ -1,0 +1,81 @@
+{
+  "asset_path": "modular/buildings/university_hall.blend",
+  "asset_sha256": "28655f4ea92146be166e51190e5fcf3c313721d1531bfd079f4aabdb8180a22a",
+  "scenes": [
+    "Building_university_hall"
+  ],
+  "active_scene": "Building_university_hall",
+  "collections": [
+    "Asset_university_hall"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_university_hall",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 94,
+  "mesh_object_count": 53,
+  "light_count": 40,
+  "camera_visible_lights": [],
+  "total_verts": 201503,
+  "total_faces": 94506,
+  "bounds_min": [
+    -19.5254,
+    -22.2273,
+    -0.0039
+  ],
+  "bounds_max": [
+    9.9039,
+    23.0073,
+    30.45
+  ],
+  "size_m": [
+    29.4293,
+    45.2345,
+    30.4539
+  ],
+  "plinth_bounds": [
+    [
+      -18.71,
+      3.65
+    ],
+    [
+      -21.412,
+      22.192
+    ],
+    [
+      0.0,
+      2.4
+    ]
+  ],
+  "gis_fid213_bounds": [
+    [
+      -18.723,
+      3.666
+    ],
+    [
+      -21.391,
+      22.173
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 39
+}

@@ -1,0 +1,48 @@
+{
+  "asset_path": "modular/buildings/massing_marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "d70e274bb5ed016d723a54f435837a1caf3f9d5f6ea35fda33174fd7a92f0cc2",
+  "scene_name": "Building_massing_marriot_hall_7cd3eb5",
+  "collection_name": "Asset_massing_marriot_hall_7cd3eb5",
+  "objects_in_collection": 62,
+  "mesh_objects": 10,
+  "light_objects": 52,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "images": 3,
+  "packed_images": [
+    "MRRT_JPR_Painting_Tex",
+    "MRRT_Menu_Bistro_Tex",
+    "MRRT_Menu_Lavazza_Tex"
+  ],
+  "unpacked_images": [],
+  "libraries": 0,
+  "total_verts": 97748,
+  "total_faces": 64802,
+  "bounds_world_m": {
+    "x": [
+      -300.032,
+      -260.576
+    ],
+    "y": [
+      -344.052,
+      -277.162
+    ],
+    "z": [
+      -0.02,
+      12.16
+    ]
+  },
+  "gis_fid_862_bbox_m": {
+    "min_x": -299.787,
+    "max_x": -261.287,
+    "min_y": -343.416,
+    "max_y": -278.517
+  },
+  "same_facing_zfighting_total": 0,
+  "same_facing_zfighting_sample": [],
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": []
+}
