@@ -4,6 +4,8 @@ ALL Blender runs (builders, renders, inspections, reviewer renders) must go thro
 wrapper. It waits for one of N machine-wide slots (default 4, change at runtime by
 writing a number to <git-dir>/next30/blender_max.txt), runs Blender in background mode
 with a capped thread count, writes the full log to a file and prints only the tail.
+Slots are handed out first come first served (heartbeat tickets in <git-dir>/next30/blender_queue/),
+and Blender runs at below-normal CPU priority so the machine stays responsive.
 
 Usage:
   python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> [--timeout 3600]
@@ -85,50 +87,112 @@ def rmtree_quiet(d):
         pass
 
 
+QUEUE_STALE = 90  # a waiting ticket without a heartbeat for this long is treated as dead
+
+
+def _ticket_pid(name):
+    try:
+        return int(name.rsplit("_", 1)[1].split(".")[0])
+    except Exception:
+        return -1
+
+
+def _write_ticket(path, who):
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump({"pid": os.getpid(), "who": who, "since": now()}, f)
+    except OSError:
+        pass
+
+
 def acquire(base, who, wait):
+    """Wait for a machine-wide Blender slot, first come first served.
+
+    Every waiter keeps a heartbeat ticket in <git-dir>/next30/blender_queue/ named
+    <epoch>_<pid>.json. A waiter may only take a free slot while its ticket is among the oldest
+    live tickets that fit into the free slots, so nobody starves while others keep winning a
+    random polling race. Tickets of dead waiters (or without a heartbeat) are reaped.
+    """
     sd = os.path.join(base, "blender_slots")
+    qd = os.path.join(base, "blender_queue")
     os.makedirs(sd, exist_ok=True)
+    os.makedirs(qd, exist_ok=True)
+    me = "%.6f_%d.json" % (time.time(), os.getpid())
+    ticket = os.path.join(qd, me)
+    _write_ticket(ticket, who)
     t0 = time.time()
     last_note = 0
-    while True:
-        n = max_slots(base)
-        for k in range(n):
-            d = os.path.join(sd, "slot_%d" % k)
+    try:
+        while True:
+            # heartbeat; recreate under the same name (same place in line) if it was reaped
             try:
-                os.mkdir(d)
-            except (FileExistsError, PermissionError):
-                continue
-            with open(os.path.join(d, "owner.json"), "w", encoding="utf-8") as f:
-                json.dump({"pid": os.getpid(), "who": who, "since": now()}, f)
-            return d
-        # reap stale slots (owner wrapper died)
-        for name in os.listdir(sd):
-            d = os.path.join(sd, name)
-            try:
-                with open(os.path.join(d, "owner.json"), encoding="utf-8") as f:
-                    o = json.load(f)
-                if not pid_alive(o.get("pid")):
-                    rmtree_quiet(d)
-            except Exception:
+                os.utime(ticket, None)
+            except OSError:
+                _write_ticket(ticket, who)
+            n = max_slots(base)
+            free = [k for k in range(n) if not os.path.isdir(os.path.join(sd, "slot_%d" % k))]
+            live = []
+            for name in sorted(os.listdir(qd)):
+                if name == me:
+                    live.append(name)
+                    continue
+                fp = os.path.join(qd, name)
                 try:
-                    if time.time() - os.path.getmtime(d) > 60:
-                        rmtree_quiet(d)
+                    stale = (time.time() - os.path.getmtime(fp) > QUEUE_STALE) or not pid_alive(_ticket_pid(name))
                 except OSError:
-                    pass
-        if time.time() - t0 > wait:
-            return None
-        if time.time() - last_note > 120:
-            holders = []
-            for name in sorted(os.listdir(sd)):
+                    continue
+                if stale:
+                    try:
+                        os.remove(fp)
+                    except OSError:
+                        pass
+                    continue
+                live.append(name)
+            pos = live.index(me) if me in live else len(live)
+            if pos < len(free):
+                for k in free:
+                    d = os.path.join(sd, "slot_%d" % k)
+                    try:
+                        os.mkdir(d)
+                    except (FileExistsError, PermissionError):
+                        continue
+                    with open(os.path.join(d, "owner.json"), "w", encoding="utf-8") as f:
+                        json.dump({"pid": os.getpid(), "who": who, "since": now()}, f)
+                    return d
+            # reap stale slots (owner wrapper died)
+            for name in os.listdir(sd):
+                d = os.path.join(sd, name)
                 try:
-                    with open(os.path.join(sd, name, "owner.json"), encoding="utf-8") as f:
+                    with open(os.path.join(d, "owner.json"), encoding="utf-8") as f:
                         o = json.load(f)
-                    holders.append("%s(%s)" % (o.get("who"), o.get("since", "")[11:19]))
+                    if not pid_alive(o.get("pid")):
+                        rmtree_quiet(d)
                 except Exception:
-                    pass
-            print("run_blender: waiting for a Blender slot (%d max) held by: %s" % (n, ", ".join(holders)), flush=True)
-            last_note = time.time()
-        time.sleep(4 + random.random() * 6)
+                    try:
+                        if time.time() - os.path.getmtime(d) > 60:
+                            rmtree_quiet(d)
+                    except OSError:
+                        pass
+            if time.time() - t0 > wait:
+                return None
+            if time.time() - last_note > 120:
+                holders = []
+                for name in sorted(os.listdir(sd)):
+                    try:
+                        with open(os.path.join(sd, name, "owner.json"), encoding="utf-8") as f:
+                            o = json.load(f)
+                        holders.append("%s(%s)" % (o.get("who"), o.get("since", "")[11:19]))
+                    except Exception:
+                        pass
+                print("run_blender: waiting for a Blender slot (%d max, queue position %d of %d) held by: %s"
+                      % (n, pos + 1, len(live), ", ".join(holders)), flush=True)
+                last_note = time.time()
+            time.sleep(3 + random.random() * 3)
+    finally:
+        try:
+            os.remove(ticket)
+        except OSError:
+            pass
 
 
 def kill_tree(pid):
@@ -174,7 +238,10 @@ def main():
         with open(log, "w", encoding="utf-8", errors="replace") as lf:
             lf.write("# %s\n# cmd: %s\n# cwd: %s\n" % (now(), json.dumps(cmd), root))
             lf.flush()
-            p = subprocess.Popen(cmd, cwd=root, stdout=lf, stderr=subprocess.STDOUT)
+            # below-normal priority: same render throughput, but the laptop, git and the agents'
+            # own tool calls stay responsive while 4-6 renders saturate the CPU
+            flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if os.name == "nt" else 0
+            p = subprocess.Popen(cmd, cwd=root, stdout=lf, stderr=subprocess.STDOUT, creationflags=flags)
             with open(os.path.join(slot, "owner.json"), "w", encoding="utf-8") as f:
                 json.dump({"pid": os.getpid(), "blender_pid": p.pid, "who": a.building, "since": now()}, f)
             try:
