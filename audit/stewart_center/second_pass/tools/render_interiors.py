@@ -64,6 +64,14 @@ VIEWS = {
     'int_south_lobby': ('persp', (27.0, -48.6, 1.7), (36.5, -35.0, 2.4), 16.0, (1600, 900), 1.2),
     'int_attic': ('persp', (-15.0, -17.8, 14.3), (-38.0, -4.0, 13.4), 16.0, (1600, 900), 1.4),
     'glass_welcome': ('persp', (50.0, -75.0, 3.0), (50.0, -46.0, 3.5), 32.0, (1600, 900), 0.0),
+    # exterior check views (iteration only; the official exterior set is sp_render's)
+    'ext_ne_north': ('persp', (32.5, 52.0, 2.2), (33.0, 30.5, 3.0), 26.0, (1600, 900), 0.0),
+    'ext_east_gable': ('persp', (78.0, -10.2, 5.0), (51.6, -8.0, 8.0), 24.0, (1600, 900), 0.0),
+    'ext_ne_aerial': ('persp', (95.0, 40.0, 38.0), (40.0, 0.0, 9.0), 30.0, (1600, 900), 0.0),
+    'ext_sw_pav': ('persp', (-36.0, -88.0, 4.0), (-36.0, -48.0, 5.5), 30.0, (1600, 900), 0.0),
+    'ext_se_pav': ('persp', (32.6, -88.0, 4.0), (32.6, -48.0, 5.5), 30.0, (1600, 900), 0.0),
+    'ext_west_setback': ('persp', (-95.0, -30.0, 16.0), (-55.0, -12.0, 10.0), 28.0, (1600, 900), 0.0),
+    'ext_north': ('persp', (-8.0, 100.0, 22.0), (-8.0, 15.0, 8.0), 26.0, (1600, 900), 0.0),
 }
 
 if '--matched' in ARGV:          # matched views: approximate photo cameras from the research viewpoint log

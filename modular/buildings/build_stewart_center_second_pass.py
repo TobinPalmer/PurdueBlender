@@ -979,7 +979,7 @@ wall('E', 51.3, -19.06, -2.64, 0.0, 12.0, ops + proj_ops)
 ne_bands('E', 51.3, -19.06, -2.64, 12.0)
 # the twin 1913 west gable now abuts the 1958 block (X 12.35 wall to 16.0); its tile roof still reads in the
 # orthophoto as a triangular facet on the south range's west hip
-xsolid('Roof', 'Tile', 12.35, 15.5, [(-14.95, 12.13), (-5.45, 12.13), (-10.2, 14.33)])
+xsolid('Roof', 'Tile', 12.3, 15.5, [(-14.95, 12.13), (-5.45, 12.13), (-10.2, 14.33)])
 ops = []
 for yc in (0.8, 5.8):  # recessed neck: 2 bays, no door (PLAN; eave 11.2)
     ops += ne_bay('E', 49.6, yc, w=1.5)
