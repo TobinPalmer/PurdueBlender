@@ -36,7 +36,7 @@ def get(url, gap, binary=False, tries=3):
             return data if binary else json.loads(data.decode('utf-8'))
         except urllib.error.HTTPError as e:
             _last[host] = time.time()
-            if e.code in (429, 503) and k < tries - 1:
+            if e.code in (429, 502, 503, 504) and k < tries - 1:
                 time.sleep(25 * (k + 1))
                 continue
             print('HTTP', e.code, url[:150])
@@ -205,7 +205,9 @@ def main():
     sel = []
     for n, (pri, f) in enumerate(cand):
         tag = f'C{n:03d}'
-        path = os.path.join(TH, tag + '.jpg')
+        # thumbnail file keyed by URL hash: run 1 reused C###.jpg names from a different ordering
+        import hashlib
+        path = os.path.join(TH, 'u_' + hashlib.sha1((f.get('thumb') or tag).encode('utf-8')).hexdigest()[:16] + '.jpg')
         if not os.path.exists(path):
             gap = 3.0 if 'wikimedia' in (f.get('thumb') or '') else 1.3
             data = get(f['thumb'], gap, binary=True)
@@ -243,4 +245,16 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # run 1 (16:50Z) ended silently after the anchor line; log everything line-buffered to a file
+    os.makedirs(OUT, exist_ok=True)
+    _logf = open(os.path.join(OUT, 'run.log'), 'w', encoding='utf-8', buffering=1)
+    sys.stdout = _logf
+    sys.stderr = _logf
+    try:
+        main()
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        raise
+    finally:
+        _logf.flush()

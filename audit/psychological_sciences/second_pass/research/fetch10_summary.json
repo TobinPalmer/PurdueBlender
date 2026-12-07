@@ -1,0 +1,972 @@
+{
+ "retrieved": "2026-12-07T12:22:07-0500",
+ "api": "https://events.purdue.edu/api/2/",
+ "method": "Localist API v2 GET places (pp=100, all pages) then place photo_url download",
+ "places_total": 253,
+ "near": [
+  {
+   "id": 39874616875585,
+   "name": "Psychological Sciences Building",
+   "urlname": "psychological_sciences_building",
+   "localist_url": "https://events.purdue.edu/psychological_sciences_building",
+   "address": "703 3rd Street",
+   "lat": 40.42703,
+   "lon": -86.914933,
+   "local_xy_m": [
+    3.9,
+    8.4
+   ],
+   "dist_m": 9.2,
+   "photo_url": "https://localist-images.azureedge.net/photos/40481264198442/huge/fed7693fd9c7c4ca30892660302e095083e4a7d2.jpg",
+   "photo_id": 40481264198442,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616875585.jpg",
+   "photo_bytes": 200115,
+   "photo_meta": {
+    "caption": "Psychological Sciences Building",
+    "credit": null,
+    "width": 750,
+    "height": 563,
+    "created_at": "2022-07-12T08:27:25-04:00",
+    "updated_at": "2022-07-12T08:27:25-04:00"
+   },
+   "photo_px": [
+    750,
+    563
+   ]
+  },
+  {
+   "id": 39874616847933,
+   "name": "Peirce Hall",
+   "urlname": "peirce_hall",
+   "localist_url": "https://events.purdue.edu/peirce_hall",
+   "address": "701 3rd Street",
+   "lat": 40.426648,
+   "lon": -86.91505,
+   "local_xy_m": [
+    -6.0,
+    -33.9
+   ],
+   "dist_m": 34.4,
+   "photo_url": "https://localist-images.azureedge.net/photos/40102458412925/huge/dcd8f86af992cb56cc847a7bbf16fdaae69d1eff.jpg",
+   "photo_id": 40102458412925,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616847933.jpg",
+   "photo_bytes": 305319,
+   "photo_meta": {
+    "caption": "Peirce Hall",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-30T12:52:50-04:00",
+    "updated_at": "2022-05-30T12:52:50-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874618206973,
+   "name": "Class of 1950 Lecture Hall",
+   "urlname": "class_of_1950_lecture_hall",
+   "localist_url": "https://events.purdue.edu/class_of_1950_lecture_hall",
+   "address": "648 Oval Drive",
+   "lat": 40.42634,
+   "lon": -86.915023,
+   "local_xy_m": [
+    -3.7,
+    -67.9
+   ],
+   "dist_m": 68.0,
+   "photo_url": "https://localist-images.azureedge.net/photos/40105580914741/huge/10aba04015d4556fd88ff12a109bdd63673ed88e.jpg",
+   "photo_id": 40105580914741,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874618206973.jpg",
+   "photo_bytes": 184902,
+   "photo_meta": {
+    "caption": "Class of 1950 Lecture Hall",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-30T21:21:03-04:00",
+    "updated_at": "2022-05-30T21:21:03-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874617001553,
+   "name": "Stanley Coulter Hall",
+   "urlname": "stanley_coulter_hall",
+   "localist_url": "https://events.purdue.edu/stanley_coulter_hall",
+   "address": "640 Oval Drive",
+   "lat": 40.426414,
+   "lon": -86.914337,
+   "local_xy_m": [
+    54.4,
+    -59.7
+   ],
+   "dist_m": 80.8,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247450408613/huge/22c15906673f6d9fd4fe9b74846dd0d5828e2447.jpg",
+   "photo_id": 40247450408613,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874617001553.jpg",
+   "photo_bytes": 233674,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-06-15T22:11:47-04:00",
+    "updated_at": "2022-06-15T22:11:47-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874615808437,
+   "name": "Edward C. Elliott Hall of Music",
+   "urlname": "edward_c_elliott_hall_of_music",
+   "localist_url": "https://events.purdue.edu/edward_c_elliott_hall_of_music",
+   "address": "712 3rd Street",
+   "lat": 40.42786,
+   "lon": -86.915007,
+   "local_xy_m": [
+    -2.4,
+    100.2
+   ],
+   "dist_m": 100.2,
+   "photo_url": "https://localist-images.azureedge.net/photos/39882608945063/huge/fa4a04077f4c1b725c2a1067b534ccf464c6f8de.jpg",
+   "photo_id": 39882608945063,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874615808437.jpg",
+   "photo_bytes": 279057,
+   "photo_meta": {
+    "caption": "Elliott Hall of Music",
+    "credit": null,
+    "width": 750,
+    "height": 501,
+    "created_at": "2022-05-05T16:30:02-04:00",
+    "updated_at": "2023-03-02T15:14:55-05:00"
+   },
+   "photo_px": [
+    750,
+    501
+   ]
+  },
+  {
+   "id": 39874616366589,
+   "name": "Mathematical Sciences Building",
+   "urlname": "mathematical_sciences_building",
+   "localist_url": "https://events.purdue.edu/mathematical_sciences_building",
+   "address": "150 North University Street",
+   "lat": 40.426231,
+   "lon": -86.915751,
+   "local_xy_m": [
+    -65.4,
+    -80.0
+   ],
+   "dist_m": 103.3,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247365225046/huge/06d40e445bf05d08458516455fa9c1ba03c7129b.jpg",
+   "photo_id": 40247365225046,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616366589.jpg",
+   "photo_bytes": 144885,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 501,
+    "created_at": "2022-06-15T21:57:56-04:00",
+    "updated_at": "2022-06-15T21:57:56-04:00"
+   },
+   "photo_px": [
+    750,
+    501
+   ]
+  },
+  {
+   "id": 39874618093293,
+   "name": "Bell Tower",
+   "urlname": "bell_tower",
+   "localist_url": "https://events.purdue.edu/bell_tower",
+   "address": null,
+   "lat": 40.427173,
+   "lon": -86.913743,
+   "local_xy_m": [
+    104.7,
+    24.2
+   ],
+   "dist_m": 107.5,
+   "photo_url": "https://localist-images.azureedge.net/photos/40051692640485/huge/a679e6b058c7cbc0591a7e444d102738e78b74f6.jpg",
+   "photo_id": 40051692640485,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874618093293.jpg",
+   "photo_bytes": 246683,
+   "photo_meta": {
+    "caption": "Bell Tower in Winter",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-05-24T19:10:10-04:00",
+    "updated_at": "2022-05-24T19:10:10-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874621089973,
+   "name": "Thomas S. and Harvey D. Wilmeth Active Learning Center",
+   "urlname": "thomas_s_and_harvey_d_wilmeth_active_learning_center",
+   "localist_url": "https://events.purdue.edu/thomas_s_and_harvey_d_wilmeth_active_learning_center",
+   "address": null,
+   "lat": 40.427173,
+   "lon": -86.913743,
+   "local_xy_m": [
+    104.7,
+    24.2
+   ],
+   "dist_m": 107.5,
+   "photo_url": "https://localist-images.azureedge.net/photos/39884284137185/huge/071cfc837fa55ff61848a7a026c9f510249e45e1.jpg",
+   "photo_id": 39884284137185,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874621089973.jpg",
+   "photo_bytes": 247518,
+   "photo_meta": {
+    "caption": "Wilmeth Active Learning Center",
+    "credit": null,
+    "width": 750,
+    "height": 503,
+    "created_at": "2022-05-05T21:02:42-04:00",
+    "updated_at": "2025-01-14T10:14:12-05:00"
+   },
+   "photo_px": [
+    750,
+    503
+   ]
+  },
+  {
+   "id": 39874616904261,
+   "name": "Recitation Building",
+   "urlname": "recitation_building",
+   "localist_url": "https://events.purdue.edu/recitation_building",
+   "address": "656 Oval Drive",
+   "lat": 40.425789,
+   "lon": -86.915157,
+   "local_xy_m": [
+    -15.1,
+    -128.8
+   ],
+   "dist_m": 129.7,
+   "photo_url": "https://localist-images.azureedge.net/photos/40481258593976/huge/6f4890fc75c4d0a3dc9e5da91b4488c3a4953f24.jpg",
+   "photo_id": 40481258593976,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616904261.jpg",
+   "photo_bytes": 256738,
+   "photo_meta": {
+    "caption": "Recitation Builidng",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-07-12T08:26:30-04:00",
+    "updated_at": "2022-07-12T08:26:30-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874616487437,
+   "name": "Felix Haas Hall",
+   "urlname": "felix_haas_hall",
+   "localist_url": "https://events.purdue.edu/felix_haas_hall",
+   "address": "250 North University Street",
+   "lat": 40.426745,
+   "lon": -86.916656,
+   "local_xy_m": [
+    -142.1,
+    -23.1
+   ],
+   "dist_m": 144.0,
+   "photo_url": "https://localist-images.azureedge.net/photos/40105609851781/huge/41135636309526117fd1e6db332d0198c8d51a8b.jpg",
+   "photo_id": 40105609851781,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616487437.jpg",
+   "photo_bytes": 256584,
+   "photo_meta": {
+    "caption": "Haas Hall",
+    "credit": null,
+    "width": 750,
+    "height": 501,
+    "created_at": "2022-05-30T21:25:46-04:00",
+    "updated_at": "2022-05-30T21:25:46-04:00"
+   },
+   "photo_px": [
+    750,
+    501
+   ]
+  },
+  {
+   "id": 39874615713193,
+   "name": "Heavilon Hall",
+   "urlname": "heavilon_hall",
+   "localist_url": "https://events.purdue.edu/heavilon_hall",
+   "address": "500 Oval Drive",
+   "lat": 40.425939,
+   "lon": -86.913848,
+   "local_xy_m": [
+    95.8,
+    -112.3
+   ],
+   "dist_m": 147.6,
+   "photo_url": "https://localist-images.azureedge.net/photos/40105680395242/huge/7c5b159b01ee2656741de2faef05bd2882f20f1c.jpg",
+   "photo_id": 40105680395242,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874615713193.jpg",
+   "photo_bytes": 247915,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-30T21:37:15-04:00",
+    "updated_at": "2022-05-30T21:37:15-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 53825958750000,
+   "name": "Hall of Data Science and AI",
+   "urlname": "hall-of-data-science-and-ai-168",
+   "localist_url": "https://events.purdue.edu/hall-of-data-science-and-ai-168",
+   "address": "475 West Stadium Avenue",
+   "lat": 40.428233,
+   "lon": -86.914418,
+   "local_xy_m": [
+    47.5,
+    141.4
+   ],
+   "dist_m": 149.2,
+   "photo_url": "https://localist-images.azureedge.net/photos/54168677400897/huge/89e94af13c405888961f4e5e104b917019896a5d.jpg",
+   "photo_id": null,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p53825958750000.jpg",
+   "photo_bytes": 90786,
+   "photo_px": [
+    750,
+    422
+   ]
+  },
+  {
+   "id": 39874615897537,
+   "name": "Frederick L. Hovde Hall of Admin",
+   "urlname": "frederick_l_hovde_hall_of_admin",
+   "localist_url": "https://events.purdue.edu/frederick_l_hovde_hall_of_admin",
+   "address": "610 Purdue Mall",
+   "lat": 40.428246,
+   "lon": -86.914391,
+   "local_xy_m": [
+    49.8,
+    142.8
+   ],
+   "dist_m": 151.3,
+   "photo_url": "https://localist-images.azureedge.net/photos/39884117980392/huge/bb64cbc76e2361e0d341ae2ed14686e264aaf379.jpg",
+   "photo_id": 39884117980392,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874615897537.jpg",
+   "photo_bytes": 286808,
+   "photo_meta": {
+    "caption": "Hovde Hall",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-05-05T20:35:39-04:00",
+    "updated_at": "2022-05-05T20:35:39-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874614913349,
+   "name": "Armory",
+   "urlname": "armory",
+   "localist_url": "https://events.purdue.edu/armory",
+   "address": "812 3rd Street",
+   "lat": 40.428031,
+   "lon": -86.916257,
+   "local_xy_m": [
+    -108.3,
+    119.1
+   ],
+   "dist_m": 160.9,
+   "photo_url": "https://localist-images.azureedge.net/photos/40096648267491/huge/e6815a9c40e05ded86ea2042d404271f882ab74c.jpg",
+   "photo_id": 40096648267491,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874614913349.jpg",
+   "photo_bytes": 288828,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-29T21:07:10-04:00",
+    "updated_at": "2025-08-17T14:24:40-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874618608441,
+   "name": "Telecommunications Building",
+   "urlname": "telecommunications_building",
+   "localist_url": "https://events.purdue.edu/telecommunications_building",
+   "address": "191 North University Street",
+   "lat": 40.426093,
+   "lon": -86.916657,
+   "local_xy_m": [
+    -142.2,
+    -95.2
+   ],
+   "dist_m": 171.1,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247458876131/huge/956ca5db9f76bf918922471a4286755190876242.jpg",
+   "photo_id": 40247458876131,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874618608441.jpg",
+   "photo_bytes": 164552,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-06-15T22:13:10-04:00",
+    "updated_at": "2022-06-15T22:13:10-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874615073113,
+   "name": "Richard Benbridge Wetherill Lab of Chem",
+   "urlname": "richard_benbridge_wetherill_lab_of_chem",
+   "localist_url": "https://events.purdue.edu/richard_benbridge_wetherill_lab_of_chem",
+   "address": "560 Oval Drive",
+   "lat": 40.426457,
+   "lon": -86.913064,
+   "local_xy_m": [
+    162.3,
+    -55.0
+   ],
+   "dist_m": 171.3,
+   "photo_url": "https://localist-images.azureedge.net/photos/40100240446485/huge/20b77b34b85e6e17dbb893a9643b22ad7937f3ed.jpg",
+   "photo_id": 40100240446485,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874615073113.jpg",
+   "photo_bytes": 235959,
+   "photo_meta": {
+    "caption": "Wetherill Lab",
+    "credit": null,
+    "width": 750,
+    "height": 501,
+    "created_at": "2022-05-30T06:51:50-04:00",
+    "updated_at": "2022-05-30T06:51:50-04:00"
+   },
+   "photo_px": [
+    750,
+    501
+   ]
+  },
+  {
+   "id": 39874618270473,
+   "name": "Steven C. Beering Hall of Lib Arts & Ed",
+   "urlname": "steven_c_beering_hall_of_lib_arts_ed",
+   "localist_url": "https://events.purdue.edu/steven_c_beering_hall_of_lib_arts_ed",
+   "address": "100 North University Street",
+   "lat": 40.425575,
+   "lon": -86.916211,
+   "local_xy_m": [
+    -104.4,
+    -152.5
+   ],
+   "dist_m": 184.8,
+   "photo_url": "https://localist-images.azureedge.net/photos/40217728193395/huge/46173948443d1a464d09536ff4cdde3b5fdb5a5d.jpg",
+   "photo_id": 40217728193395,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874618270473.jpg",
+   "photo_bytes": 342487,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-06-12T13:34:11-04:00",
+    "updated_at": "2022-06-12T13:34:57-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874617522841,
+   "name": "University Hall",
+   "urlname": "university_hall",
+   "localist_url": "https://events.purdue.edu/university_hall",
+   "address": "672 Oval Drive",
+   "lat": 40.425253,
+   "lon": -86.915224,
+   "local_xy_m": [
+    -20.8,
+    -188.1
+   ],
+   "dist_m": 189.2,
+   "photo_url": "https://localist-images.azureedge.net/photos/39884123621918/huge/950e33ed94238d3ff87700b5fd1c58a5405de772.jpg",
+   "photo_id": 39884123621918,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874617522841.jpg",
+   "photo_bytes": 250178,
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874622105941,
+   "name": "Chaney-Hale Hall of Science",
+   "urlname": "chaney-hale_hall_of_science",
+   "localist_url": "https://events.purdue.edu/chaney-hale_hall_of_science",
+   "address": "460 North University Street",
+   "lat": 40.428667,
+   "lon": -86.914947,
+   "local_xy_m": [
+    2.7,
+    189.4
+   ],
+   "dist_m": 189.4,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247270857452/huge/2e34e7590ce9170d80b38ad5d3697d67cf607a8d.jpg",
+   "photo_id": 40247270857452,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874622105941.jpg",
+   "photo_bytes": 240441,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-06-15T21:42:34-04:00",
+    "updated_at": "2022-06-15T21:42:34-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874619323309,
+   "name": "Richard & Patricia Lawson Cmptr Sci Bldg",
+   "urlname": "richard_patricia_lawson_cmptr_sci_bldg",
+   "localist_url": "https://events.purdue.edu/richard_patricia_lawson_cmptr_sci_bldg",
+   "address": "305 North University Street",
+   "lat": 40.42773,
+   "lon": -86.916992,
+   "local_xy_m": [
+    -170.6,
+    85.8
+   ],
+   "dist_m": 190.9,
+   "photo_url": "https://localist-images.azureedge.net/photos/40101135477139/huge/f596e0c75472477518394c5bb89c66177529edee.jpg",
+   "photo_id": 40101135477139,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874619323309.jpg",
+   "photo_bytes": 204275,
+   "photo_meta": {
+    "caption": "Lawson Computer Science Building",
+    "credit": null,
+    "width": 750,
+    "height": 502,
+    "created_at": "2022-05-30T09:17:31-04:00",
+    "updated_at": "2024-04-17T17:58:14-04:00"
+   },
+   "photo_px": [
+    750,
+    502
+   ]
+  },
+  {
+   "id": 39874616455689,
+   "name": "American Railway Building",
+   "urlname": "american_railway_building",
+   "localist_url": "https://events.purdue.edu/american_railway_building",
+   "address": "500 3rd Street",
+   "lat": 40.427914,
+   "lon": -86.912733,
+   "local_xy_m": [
+    190.3,
+    106.1
+   ],
+   "dist_m": 217.9,
+   "photo_url": "https://localist-images.azureedge.net/photos/40096617108184/huge/ff5aad2273b92a5fbdeeda0996603b8f1ade3d24.jpg",
+   "photo_id": 40096617108184,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616455689.jpg",
+   "photo_bytes": 334741,
+   "photo_meta": {
+    "caption": "American Railway Building",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-29T21:02:06-04:00",
+    "updated_at": "2022-05-29T21:02:06-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874616423941,
+   "name": "Mechanical Engineering Building",
+   "urlname": "mechanical_engineering_building",
+   "localist_url": "https://events.purdue.edu/mechanical_engineering_building",
+   "address": "585 Purdue Mall",
+   "lat": 40.42818,
+   "lon": -86.912926,
+   "local_xy_m": [
+    174.0,
+    135.5
+   ],
+   "dist_m": 220.5,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247380155773/huge/8972677d821c60a9999c29ed49b38d4f435aa943.jpg",
+   "photo_id": 40247380155773,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616423941.jpg",
+   "photo_bytes": 236975,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-06-15T22:00:21-04:00",
+    "updated_at": "2022-06-15T22:00:21-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874616814137,
+   "name": "A. A. Potter Engineering Center",
+   "urlname": "a_a_potter_engineering_center",
+   "localist_url": "https://events.purdue.edu/a_a_potter_engineering_center",
+   "address": "500 Central Drive",
+   "lat": 40.427523,
+   "lon": -86.912361,
+   "local_xy_m": [
+    221.9,
+    62.9
+   ],
+   "dist_m": 230.6,
+   "photo_url": "https://localist-images.azureedge.net/photos/40051534095146/huge/45c651a7d6e15b3cfa0d743939bee6f014925a82.jpg",
+   "photo_id": 40051534095146,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616814137.jpg",
+   "photo_bytes": 275631,
+   "photo_meta": {
+    "caption": "Potter Engineering Center",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-24T18:44:22-04:00",
+    "updated_at": "2022-05-24T18:44:22-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874617222769,
+   "name": "Winthrop E. Stone Hall",
+   "urlname": "winthrop_e_stone_hall",
+   "localist_url": "https://events.purdue.edu/winthrop_e_stone_hall",
+   "address": "700 Mitch Daniels Boulevard",
+   "lat": 40.424615,
+   "lon": -86.91522,
+   "local_xy_m": [
+    -20.4,
+    -258.7
+   ],
+   "dist_m": 259.5,
+   "photo_url": "https://localist-images.azureedge.net/photos/40096720552986/huge/d456e4e0319eea915200168af8eb3058a648ed6e.jpg",
+   "photo_id": 40096720552986,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874617222769.jpg",
+   "photo_bytes": 315591,
+   "photo_meta": {
+    "caption": "Stone Hall",
+    "credit": null,
+    "width": 750,
+    "height": 501,
+    "created_at": "2022-05-29T21:18:56-04:00",
+    "updated_at": "2024-01-10T14:54:46-05:00"
+   },
+   "photo_px": [
+    750,
+    501
+   ]
+  },
+  {
+   "id": 39874616639009,
+   "name": "Helen R. Johnson Hall of Nursing",
+   "urlname": "helen_r_johnson_hall_of_nursing",
+   "localist_url": "https://events.purdue.edu/helen_r_johnson_hall_of_nursing",
+   "address": "502 North University Street",
+   "lat": 40.429382,
+   "lon": -86.915493,
+   "local_xy_m": [
+    -43.5,
+    268.5
+   ],
+   "dist_m": 272.0,
+   "photo_url": "https://localist-images.azureedge.net/photos/41093669939099/huge/1658d07bdbd991dc3540c4bf7a9345e8dc3c94d1.jpg",
+   "photo_id": 41093669939099,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616639009.jpg",
+   "photo_bytes": 178531,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-09-19T13:42:50-04:00",
+    "updated_at": "2022-09-19T13:42:50-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 44349942182421,
+   "name": "Robert L. Ringel Gallery - Stewart Center",
+   "urlname": "robert_l_ringel_gallery_-_stewart_center_475",
+   "localist_url": "https://events.purdue.edu/robert_l_ringel_gallery_-_stewart_center_475",
+   "address": "128 Memorial Mall Drive",
+   "lat": 40.425019,
+   "lon": -86.912643,
+   "local_xy_m": [
+    198.0,
+    -214.0
+   ],
+   "dist_m": 291.5,
+   "photo_url": "https://localist-images.azureedge.net/photos/44370028329666/huge/fb11491d47c958c626ba722e3b83b4ae4714336b.jpg",
+   "photo_id": 44370028329666,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p44349942182421.jpg",
+   "photo_bytes": 123321,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 563,
+    "created_at": "2023-09-24T21:24:17-04:00",
+    "updated_at": "2023-09-24T21:24:17-04:00"
+   },
+   "photo_px": [
+    750,
+    563
+   ]
+  },
+  {
+   "id": 39874621221065,
+   "name": "Native American Educational and Cultural Center",
+   "urlname": "native_american_educational_and_cultural_center",
+   "localist_url": "https://events.purdue.edu/native_american_educational_and_cultural_center",
+   "address": "903 5th Street",
+   "lat": 40.429101,
+   "lon": -86.917,
+   "local_xy_m": [
+    -171.3,
+    237.4
+   ],
+   "dist_m": 292.7,
+   "photo_url": "https://localist-images.azureedge.net/photos/41093691996977/huge/ccc7ce4f370af8c9c4a22e02b58d7e655a2fb38f.jpg",
+   "photo_id": 41093691996977,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874621221065.jpg",
+   "photo_bytes": 208019,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-09-19T13:46:25-04:00",
+    "updated_at": "2022-09-19T13:46:25-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 52762316113867,
+   "name": "Dudley Hall",
+   "urlname": "dudley-hall-666",
+   "localist_url": "https://events.purdue.edu/dudley-hall-666",
+   "address": "363 Grant Street",
+   "lat": 40.427197,
+   "lon": -86.911499,
+   "local_xy_m": [
+    294.9,
+    26.8
+   ],
+   "dist_m": 296.1,
+   "photo_url": "https://localist-images.azureedge.net/photos/54168677400897/huge/89e94af13c405888961f4e5e104b917019896a5d.jpg",
+   "photo_id": null,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p52762316113867.jpg",
+   "photo_bytes": 90786,
+   "photo_px": [
+    750,
+    422
+   ]
+  },
+  {
+   "id": 52762324853032,
+   "name": "Lambertus Hall",
+   "urlname": "lambertus-hall-647",
+   "localist_url": "https://events.purdue.edu/lambertus-hall-647",
+   "address": "363 Grant Street",
+   "lat": 40.427197,
+   "lon": -86.911499,
+   "local_xy_m": [
+    294.9,
+    26.8
+   ],
+   "dist_m": 296.1,
+   "photo_url": "https://localist-images.azureedge.net/photos/54168677400897/huge/89e94af13c405888961f4e5e104b917019896a5d.jpg",
+   "photo_id": null,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p52762324853032.jpg",
+   "photo_bytes": 90786,
+   "photo_px": [
+    750,
+    422
+   ]
+  },
+  {
+   "id": 39874616603165,
+   "name": "Matthews Hall",
+   "urlname": "matthews_hall",
+   "localist_url": "https://events.purdue.edu/matthews_hall",
+   "address": "812 Mitch Daniels Boulevard",
+   "lat": 40.424559,
+   "lon": -86.916759,
+   "local_xy_m": [
+    -150.8,
+    -264.8
+   ],
+   "dist_m": 304.8,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247369264802/huge/93ba3c31065e2e854b5dc057a53b2ebe6bb3b69d.jpg",
+   "photo_id": 40247369264802,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616603165.jpg",
+   "photo_bytes": 291680,
+   "photo_meta": {
+    "caption": "",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-06-15T21:58:35-04:00",
+    "updated_at": "2024-01-10T14:49:32-05:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874619898881,
+   "name": "Marriott Hall",
+   "urlname": "marriott_hall",
+   "localist_url": "https://events.purdue.edu/marriott_hall",
+   "address": "900 Mitch Daniels Boulevard",
+   "lat": 40.424562,
+   "lon": -86.916974,
+   "local_xy_m": [
+    -169.0,
+    -264.5
+   ],
+   "dist_m": 313.9,
+   "photo_url": "https://localist-images.azureedge.net/photos/40101152185728/huge/b3348bcd8e6d2e627e9f52cbf4ad24f52269b635.jpg",
+   "photo_id": 40101152185728,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874619898881.jpg",
+   "photo_bytes": 214576,
+   "photo_meta": {
+    "caption": "Marriott Hall",
+    "credit": null,
+    "width": 750,
+    "height": 499,
+    "created_at": "2022-05-30T09:20:14-04:00",
+    "updated_at": "2026-08-19T14:40:47-04:00"
+   },
+   "photo_px": [
+    750,
+    499
+   ]
+  },
+  {
+   "id": 39874621651217,
+   "name": "Latino Cultural Center at Purdue",
+   "urlname": "latino_cultural_center_at_purdue",
+   "localist_url": "https://events.purdue.edu/latino_cultural_center_at_purdue",
+   "address": "426 Waldron Street",
+   "lat": 40.428997,
+   "lon": -86.917587,
+   "local_xy_m": [
+    -221.0,
+    225.9
+   ],
+   "dist_m": 316.0,
+   "photo_url": "https://localist-images.azureedge.net/photos/40247332300979/huge/6ff544d3703e813e07c8f33c3e541e5b5b1e196e.jpg",
+   "photo_id": 40247332300979,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874621651217.jpg",
+   "photo_bytes": 168659,
+   "photo_meta": {
+    "caption": "Latino Cultural Center",
+    "credit": null,
+    "width": 750,
+    "height": 500,
+    "created_at": "2022-06-15T21:52:34-04:00",
+    "updated_at": "2022-06-17T07:56:01-04:00"
+   },
+   "photo_px": [
+    750,
+    500
+   ]
+  },
+  {
+   "id": 39874615229801,
+   "name": "Max W & Maileen Brown Family Hall",
+   "urlname": "max_w_maileen_brown_family_hall",
+   "localist_url": "https://events.purdue.edu/max_w_maileen_brown_family_hall",
+   "address": "465 Northwestern Avenue",
+   "lat": 40.428643,
+   "lon": -86.911919,
+   "local_xy_m": [
+    259.3,
+    186.7
+   ],
+   "dist_m": 319.6,
+   "photo_url": "https://localist-images.azureedge.net/photos/54168677400897/huge/89e94af13c405888961f4e5e104b917019896a5d.jpg",
+   "photo_id": null,
+   "photo_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874615229801.jpg",
+   "photo_bytes": 90786,
+   "photo_px": [
+    750,
+    422
+   ]
+  }
+ ],
+ "errors": {
+  "https://events.purdue.edu/api/2/photos/39884123621918": "<HTTPError 502: 'Bad Gateway'>"
+ },
+ "prior_mentions": [
+  "audit\\psychological_sciences\\second_pass\\reference_index.json",
+  "audit\\psychological_sciences\\second_pass\\research\\fetch4_summary.json",
+  "audit\\psychological_sciences\\second_pass\\tools\\research_fetch4.py"
+ ],
+ "sheets": [
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\sheet_00.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\sheet_01.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\sheet_02.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\sheet_03.jpg"
+ ]
+}

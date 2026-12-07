@@ -14,6 +14,7 @@ You are the **Independent second-pass visual review agent** for the **Psychologi
 - **Review folder to create:** `FOLDER` (write only there and in your cache folder `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\psychological_sciences\<review folder name>\`).
 - **Modeler to reply to (send_message):** `0873d7ff-89d4-4212-823e-213a9930e5b8`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Read sections 1.6, 2-4 and 10, and follow the **"Reviewer rules" (section 10, rules 1-13)** exactly. Also read the review sections of `modular/AGENTS.md` and `research/second_pass/research_standard.md`.
+- **Worker mindset (brief 1.8, reviewer rule 1):** also read `C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\.agents\\skills\\think-like-claude\\SKILL.md` and apply its section 11 within the reviewer rules: assume nothing passed because the modeler said so, and report only real defects, ranked by how visible they are. The reviewer rules and the `result.json` format win over the skill.
 - **Review mode: exterior-only (brief 1.6).** Score the official exterior rubric only; record the unscored interior presence note of rule 8; `overall_accepted` equals `accepted`. Defects visible through glazing still cost exterior points (rule 7).
 - **Threshold fields** (copy into `result.json`):
   - `acceptance_threshold`: 9.5
