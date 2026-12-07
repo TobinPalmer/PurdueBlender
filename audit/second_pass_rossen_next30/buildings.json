@@ -564,7 +564,12 @@
           "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\new_psyc\\interior_cutaway.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [
+        "audit/new_psyc"
+      ],
+      "reference_dirs": [
+        "audit/new_psyc"
+      ]
     },
     {
       "rank": 26,
@@ -675,7 +680,12 @@
           "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\batch2_hicks\\r2_exterior_sloped_walls.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [
+        "audit/batch2_hicks"
+      ],
+      "reference_dirs": [
+        "audit/batch2_hicks"
+      ]
     },
     {
       "rank": 30,
@@ -728,7 +738,14 @@
           "https://www.stat.purdue.edu/images/about/Math-Bldg-.jpg"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [
+        "audit/batch3_math",
+        "audit/next_math"
+      ],
+      "reference_dirs": [
+        "audit/batch3_math",
+        "audit/next_math"
+      ]
     },
     {
       "rank": 32,
@@ -972,10 +989,20 @@
         ]
       ],
       "manifest_object_count": 63,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7"
+      "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7",
+      "prepared": true,
+      "prepared_asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+      "prepared_asset_size": 129303,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/purdue_graduate_student_center"
+      ]
     },
     {
       "rank": 44,
@@ -1012,10 +1039,25 @@
         ]
       ],
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db"
+      "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db",
+      "prepared": true,
+      "prepared_asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+      "prepared_asset_size": 247714,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "//..\\..\\materials\\textures\\red_brick\\diffuse.jpg",
+          "//..\\..\\materials\\textures\\red_brick\\height.jpg",
+          "//..\\..\\materials\\textures\\red_brick\\normal.jpg",
+          "//..\\..\\materials\\textures\\red_brick\\rough.jpg"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/ralph_bettye_bailey_hall"
+      ]
     },
     {
       "rank": 46,
@@ -1036,10 +1078,22 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "04ea9d4626d5edb190b5d0706683f990957f22236151d16ae9a7267772cf90d2",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_triangle_fraternity_8477ad9"
+      "branch": "rossen/second-pass-massing_triangle_fraternity_8477ad9",
+      "prepared": true,
+      "prepared_asset_sha256": "04ea9d4626d5edb190b5d0706683f990957f22236151d16ae9a7267772cf90d2",
+      "prepared_asset_size": 138317,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\triangle\\triangle_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/triangle"
+      ]
     },
     {
       "rank": 50,
@@ -1060,10 +1114,23 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "68e2a4389cb863114b681ffde51fdbbf19c2ff69ec6eacd03035ae7a79616ac8",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_johnson_hall_of_nursing_jnsn_823fca7"
+      "branch": "rossen/second-pass-massing_johnson_hall_of_nursing_jnsn_823fca7",
+      "prepared": true,
+      "prepared_asset_sha256": "68e2a4389cb863114b681ffde51fdbbf19c2ff69ec6eacd03035ae7a79616ac8",
+      "prepared_asset_size": 575227,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\blender\\blender-4.5.15-windows-x64\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend",
+          "\\4.5\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_johnson_hall_of_nursing_jnsn_823fca7\\renders\\johnson_hall_nursing_exterior_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 52,
@@ -1098,10 +1165,22 @@
         ]
       ],
       "manifest_object_count": 821,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "7e0e88769d49aa3524206ae9bf498a73ef6e45e35df9a78996ae9b101b6c8fd9",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_university_church_84b2a1b"
+      "branch": "rossen/second-pass-massing_university_church_84b2a1b",
+      "prepared": true,
+      "prepared_asset_sha256": "7e0e88769d49aa3524206ae9bf498a73ef6e45e35df9a78996ae9b101b6c8fd9",
+      "prepared_asset_size": 388367,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\..\\..\\..\\..\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/purdue_university_church"
+      ]
     },
     {
       "rank": 56,
@@ -1141,10 +1220,24 @@
         ]
       ],
       "manifest_object_count": 168,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "7af28c9b8afe5f84a21506b5de2661d9c08e5f8079dee29364ff91ac6e26d6ec",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_purdue_lutheran_ministry_5425b3c"
+      "branch": "rossen/second-pass-massing_purdue_lutheran_ministry_5425b3c",
+      "prepared": true,
+      "prepared_asset_sha256": "7af28c9b8afe5f84a21506b5de2661d9c08e5f8079dee29364ff91ac6e26d6ec",
+      "prepared_asset_size": 187503,
+      "prepared_scan": {
+        "blend_paths": [
+          "//..\\..\\..\\..\\..\\..\\..\\Program Files\\Blender Foundation\\Blender 5.2\\5.2\\datafiles\\assets\\brushes\\essentials_brushes-gp_draw.blend"
+        ],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\purdue_lutheran_ministry\\review_preview.png"
+        ]
+      },
+      "related_dirs_checked_out": [
+        "audit/purdue_lutheran_ministry"
+      ]
     },
     {
       "rank": 58,
@@ -1165,10 +1258,18 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "415a63df6bdbc6cd6f345eb712bde19167f20e4db88d3b0fe383ceb140fdceef",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451"
+      "branch": "rossen/second-pass-massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+      "prepared": true,
+      "prepared_asset_sha256": "415a63df6bdbc6cd6f345eb712bde19167f20e4db88d3b0fe383ceb140fdceef",
+      "prepared_asset_size": 105073,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 60,
@@ -1191,10 +1292,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "7c345d852fa0b5cfa14c3db249a820a392a17743b8e8d1db6fae0c41ec23c636",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_twin_pines_cooperative_8f606f9"
+      "branch": "rossen/second-pass-massing_twin_pines_cooperative_8f606f9",
+      "prepared": true,
+      "prepared_asset_sha256": "7c345d852fa0b5cfa14c3db249a820a392a17743b8e8d1db6fae0c41ec23c636",
+      "prepared_asset_size": 140095,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_twin_pines_cooperative_8f606f9\\renders\\twin_pines_east.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 62,
@@ -1244,10 +1355,20 @@
         ]
       ],
       "manifest_object_count": 1216,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "46e35043eba672024ee1919473f936764755c2f253ce2108ce13b80ec09c6f67",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-kappa_delta"
+      "branch": "rossen/second-pass-kappa_delta",
+      "prepared": true,
+      "prepared_asset_sha256": "46e35043eba672024ee1919473f936764755c2f253ce2108ce13b80ec09c6f67",
+      "prepared_asset_size": 543545,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": [
+          "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\kappa_delta\\kappa_delta_interior_oblique.png"
+        ]
+      },
+      "related_dirs_checked_out": []
     },
     {
       "rank": 64,
@@ -1268,10 +1389,20 @@
       "placement_origin_xy_m": null,
       "local_bounds_m": null,
       "manifest_object_count": 1,
-      "base_asset_sha256": null,
+      "base_asset_sha256": "d0b2fa56be3b5db1352eddc202b83204012cf18c21b3ce3db9866e793e0e6319",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-massing_house_301841249_f827941"
+      "branch": "rossen/second-pass-massing_house_301841249_f827941",
+      "prepared": true,
+      "prepared_asset_sha256": "d0b2fa56be3b5db1352eddc202b83204012cf18c21b3ce3db9866e793e0e6319",
+      "prepared_asset_size": 467919,
+      "prepared_scan": {
+        "blend_paths": [],
+        "image_paths": []
+      },
+      "related_dirs_checked_out": [
+        "audit/glenwood_fid794"
+      ]
     },
     {
       "rank": 66,

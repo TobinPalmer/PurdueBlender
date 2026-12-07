@@ -143,7 +143,8 @@ def main():
         sparse = set(git(["sparse-checkout", "list"], root).stdout.split())
         dirs = ["audit/" + bid, "renders/" + bid, "research/second_pass/buildings/" + bid]
         dirs += [p.rstrip("/") for p in b.get("extra_paths", []) if p.endswith("/")]
-        rel = sorted({d for d in cands + list(b.get("related_dirs", [])) if related_ok(b, d)} - set(dirs))
+        rel = sorted(({d for d in cands + list(b.get("related_dirs", [])) if related_ok(b, d)}
+                      | {d.rstrip("/") for d in b.get("reference_dirs", [])}) - set(dirs))
         new = [d for d in dirs + rel if not any(d == s or d.startswith(s + "/") for s in sparse)]
         if a.dry_run:
             print("dry-run: %s add=%s related=%s" % (bid, new, rel), flush=True)
