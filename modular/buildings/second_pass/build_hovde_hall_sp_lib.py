@@ -610,7 +610,9 @@ def make_materials():
                           bw=1.25, rh=0.62, msize=0.006, rough=0.75, bump=0.2, noise=0.25)
     M["lime_s"] = mat_noise("HOVD2_Limestone_Smooth", (0.63, 0.57, 0.43), 0.7, 3.0, 0.2, bump=0.08)
     M["lime_c"] = mat_noise("HOVD2_Limestone_Carved", (0.60, 0.54, 0.40), 0.75, 8.0, 0.3, bump=0.3)
-    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.40, 0.10, 0.055), (0.28, 0.065, 0.04), 3.0, 0.65, 0.6,
+    M["soldier"] = mat_brick("HOVD2_Brick_Soldier_Course", (0.235, 0.072, 0.048), (0.19, 0.058, 0.04),
+                             (0.47, 0.44, 0.40), bw=0.072, rh=0.215, offset=0.0)
+    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.40, 0.10, 0.055), (0.28, 0.065, 0.04), 1.4, 0.65, 0.6,
                          axis="X", fac_noise=0.3, dist=0.04)
     M["ridge"] = mat_noise("HOVD2_Roof_Ridge_Tile", (0.36, 0.09, 0.05), 0.6, 4.0, 0.25)
     M["membrane"] = mat_noise("HOVD2_Roof_Membrane", (0.45, 0.45, 0.43), 0.8, 2.0, 0.15)
@@ -644,12 +646,12 @@ def make_materials():
     M["fabric"] = mat_noise("HOVD2_Chair_Fabric", (0.10, 0.12, 0.16), 0.9, 20.0, 0.1)
     M["leather"] = mat_noise("HOVD2_Leather_Brown", (0.16, 0.07, 0.035), 0.5, 12.0, 0.15)
     M["paper"] = new_mat("HOVD2_Paper_Books", (0.55, 0.50, 0.40), 0.8)[0]
-    M["blind"] = mat_wave("HOVD2_Venetian_Blind", (0.86, 0.85, 0.80), (0.70, 0.69, 0.65), 40.0, 0.6, 0.2,
+    M["blind"] = mat_wave("HOVD2_Venetian_Blind", (0.86, 0.85, 0.80), (0.70, 0.69, 0.65), 12.0, 0.6, 0.2,
                           axis="Y", fac_noise=0.02, dist=0.005)
     M["light"] = new_mat("HOVD2_Ceiling_Light_Panel", (0.9, 0.9, 0.86), 0.5, emit=(1.0, 0.96, 0.88), estr=3.0)[0]
     M["lamp"] = new_mat("HOVD2_Lamp_Glow_Warm", (0.9, 0.85, 0.7), 0.5, emit=(1.0, 0.85, 0.6), estr=6.0)[0]
     M["brass"] = new_mat("HOVD2_Brass", (0.75, 0.55, 0.28), 0.3, 1.0)[0]
-    M["radiator"] = mat_wave("HOVD2_Radiator", (0.70, 0.68, 0.62), (0.45, 0.44, 0.40), 25.0, 0.5, 0.4, axis="X")
+    M["radiator"] = mat_wave("HOVD2_Radiator", (0.70, 0.68, 0.62), (0.45, 0.44, 0.40), 5.0, 0.5, 0.4, axis="X")
     M["canvas"] = mat_wave("HOVD2_Portrait_Canvas", (0.20, 0.13, 0.08), (0.06, 0.05, 0.04), 1.2, 0.6, 0.0,
                            axis="Y", wtype="RINGS", fac_noise=0.2)
     M["photo"] = mat_noise("HOVD2_Framed_Photo", (0.35, 0.33, 0.30), 0.4, 15.0, 0.4)
