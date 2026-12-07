@@ -257,6 +257,8 @@ def lobby(coll, g, log):
         s = min(1.0, 1.40 / (max(e[1] - e[0], e[3] - e[2]) / 2))
         xform([p for p in parts if p] + mine, (c[0], c[1], 0.0), (tu, 5.94, 0.94), 0.0, s)
         fit_z([parts[0]], ext([parts[1]])[5] - 0.01, 7.66)
+        # the first-pass lamp sat inside the closed bowl (it lit only the bowl): hang it just below the bowl
+        set_loc(parts[4], tu, 5.94, ext([parts[3]])[4] - 0.22)
         log["chandelier_%s" % tu] = {"scale": round(s, 3), "bulbs": len(mine)}
     for k, (tu, tv, rot) in zip((1, 2, 3, 4), ((13.345, 3.6, 90), (13.345, 8.3, 90), (25.615, 3.6, -90),
                                               (25.615, 8.3, -90))):
@@ -284,6 +286,23 @@ def clamp_emission(obs):
     return out
 
 
+# first-pass lamp powers (5500-6100 W) blew the rooms out against daylight; these give about 0.3 W/m2 on the
+# floors, the level of the emissive ceiling panels elsewhere (watts, soft radius)
+LAMPS = {"HOVD_Pres_Light": (45.0, 0.25), "HOVD_Pres_Banker_Light": (4.0, 0.05), "HOVD_Board_Light": (60.0, 0.3),
+         "HOVD_Rotunda_Light_-5.0": (28.0, 0.35), "HOVD_Rotunda_Light_5.0": (28.0, 0.35)}
+
+
+def tune_lamps(g, log):
+    out = []
+    for nm, (watt, rad) in LAMPS.items():
+        o = g(nm)
+        if o.type == "LIGHT":
+            out.append((nm, round(o.data.energy, 1), watt))
+            o.data.energy = watt
+            o.data.shadow_soft_size = rad
+    log["lamps_retuned"] = out
+
+
 def place_first_pass(coll):
     log = {"deleted": delete_first_pass(coll)}
     missing = []
@@ -298,6 +317,7 @@ def place_first_pass(coll):
     trustees(coll, g, log)
     presidents(coll, g, log)
     lobby(coll, g, log)
+    tune_lamps(g, log)
     kept = [o for o in coll.all_objects if o.name.startswith("HOVD_") and not o.name.startswith("HOVD2_")]
     log["kept"] = len(kept)
     log["emission_clamped"] = clamp_emission(kept)

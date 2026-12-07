@@ -6,11 +6,11 @@
  "scene_present": true,
  "objects_before": 760,
  "timing_s": {
-  "place_first_pass": 0.7,
-  "build_facades": 0.8,
+  "place_first_pass": 0.4,
+  "build_facades": 0.6,
   "build_exterior_b": 0.2,
   "build_interior": 0.3,
-  "total": 2.4
+  "total": 1.8
  },
  "place": {
   "deleted": 509,
@@ -26,33 +26,60 @@
    "scale": 0.778,
    "bulbs": 8
   },
+  "lamps_retuned": [
+   [
+    "HOVD_Pres_Light",
+    5777.8,
+    45.0
+   ],
+   [
+    "HOVD_Pres_Banker_Light",
+    500.0,
+    4.0
+   ],
+   [
+    "HOVD_Board_Light",
+    6111.1,
+    60.0
+   ],
+   [
+    "HOVD_Rotunda_Light_-5.0",
+    5500.0,
+    28.0
+   ],
+   [
+    "HOVD_Rotunda_Light_5.0",
+    5500.0,
+    28.0
+   ]
+  ],
   "kept": 250,
   "emission_clamped": [],
   "lamps": [
    [
     "HOVD_Rotunda_Light_-5.0",
     "POINT",
-    5500.0
+    28.0
    ],
    [
     "HOVD_Rotunda_Light_5.0",
     "POINT",
-    5500.0
+    28.0
    ],
    [
     "HOVD_Pres_Banker_Light",
     "POINT",
-    500.0
+    4.0
    ],
    [
     "HOVD_Pres_Light",
     "POINT",
-    5777.8
+    45.0
    ],
    [
     "HOVD_Board_Light",
     "POINT",
-    6111.1
+    60.0
    ]
   ]
  },
@@ -61,11 +88,11 @@
  "root_is_identity": true,
  "objects_without_material": [],
  "unparented": [],
- "object_count": 442,
- "mesh_objects": 435,
- "unique_meshes": 273,
- "polygons": 50206,
- "vertices": 107137,
+ "object_count": 497,
+ "mesh_objects": 489,
+ "unique_meshes": 274,
+ "polygons": 59465,
+ "vertices": 137725,
  "new_objects": [
   "HOVD2_Ceiling_Light_Panels",
   "HOVD2_Entablature_Pediments",
@@ -77,8 +104,10 @@
   "HOVD2_Interior_Doors",
   "HOVD2_Interior_Stairs",
   "HOVD2_Interior_Walls",
+  "HOVD2_Lamp_StairHall",
   "HOVD2_Lobby_Coffers",
   "HOVD2_Loggia_Railings",
+  "HOVD2_Meeting_Set",
   "HOVD2_Portico_Columns",
   "HOVD2_Presidents_Office_Fittings",
   "HOVD2_Radiators",
@@ -102,27 +131,32 @@
   [
    "HOVD_Rotunda_Light_-5.0",
    "POINT",
-   5500.0
+   28.0
   ],
   [
    "HOVD_Rotunda_Light_5.0",
    "POINT",
-   5500.0
+   28.0
   ],
   [
    "HOVD_Pres_Banker_Light",
    "POINT",
-   500.0
+   4.0
   ],
   [
    "HOVD_Pres_Light",
    "POINT",
-   5777.8
+   45.0
   ],
   [
    "HOVD_Board_Light",
    "POINT",
-   6111.1
+   60.0
+  ],
+  [
+   "HOVD2_Lamp_StairHall",
+   "POINT",
+   100.0
   ]
  ],
  "bounds_all": {
@@ -136,7 +170,7 @@
     49.124
    ],
    [
-    -0.26,
+    0.0,
     20.74
    ]
   ],
@@ -160,7 +194,7 @@
     49.124
    ],
    [
-    -0.26,
+    0.0,
     20.74
    ]
   ],
@@ -193,11 +227,11 @@
    36.145
   ],
   "v": [
-   1.247,
+   1.205,
    10.15
   ]
  },
- "z_ok": false,
+ "z_ok": true,
  "saved": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hovde_hall.blend",
- "size_mb": 1.48
+ "size_mb": 1.5
 }

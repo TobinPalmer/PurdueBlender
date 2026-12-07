@@ -8,7 +8,7 @@ Groups:
   cutaway   plan cuts 1.5 m above each floor and two vertical sections (camera clipping + a render-only
             area light at the cut, so the cut rooms are lit; nothing is changed in the asset)
   glazing   eye-level close-ups of the front windows and the portico doors
-Writes <out_dir>/<view>.png and <out_dir>/render_meta.json.
+Writes <out_dir>/<view>.jpg (JPEG q92) and <out_dir>/render_meta.json.
 """
 import argparse
 import hashlib
@@ -63,8 +63,10 @@ VIEWS = [
          fov=("v", 90.0), ref=SV + "streetview_front_southeast_oblique_2017.png", note="Street View 2017, 90y 102t"),
     dict(name="m_nw2009", group="matched", loc=XY(-76.46, 34.68, 2.5), heading=102.4, pitch=10.0,
          fov=("v", 75.0), ref=SV + "streetview_northwest_rear_oblique_2009.png", note="Street View 2009, 75y 100t"),
-    dict(name="m_tyler2013", group="matched", loc=XY(11.05, 36.34, 1.6), heading=155.98, pitch=15.0,
-         fov=("v", 90.0), ref=SV + "maps_front_stairs_tyler_2013.png", note="user photosphere 2013, 90y 105t"),
+    dict(name="m_tyler2013", group="matched", loc=XY(11.05, 36.34, 1.6), heading=225.7, pitch=15.0,
+         fov=("v", 90.0), ref=SV + "maps_front_stairs_tyler_2013.png",
+         note="user photosphere 2013, 90y 105t; the photosphere heading (155.98) is not georeferenced, so the camera "
+              "is aimed along the portico axis as the reference shows (bearing 225.7 from the camera position)"),
     dict(name="m_e601", group="matched", loc=W(-45.0, 55.0, 1.7), heading=255.0, pitch=4.0, fov=("h", 52.0),
          res=(1200, 900), note="approximate camera of e-Archives pbuildings/601 (analysis only, not composited)"),
     dict(name="m_e603", group="matched", loc=W(27.0, 24.0, 3.0), heading=170.0, pitch=2.0, fov=("h", 62.0),
@@ -78,8 +80,8 @@ VIEWS = [
          note="F01 lobby diagonal toward the SE wall and the cross corridor"),
     look("i_stair_hall", "interior", W(19.48, 0.6, F[1] + 1.6), W(19.48, -9.0, F[1] + 3.2), ("h", 80.0),
          mode="int", note="imperial stair from the F01 cross corridor"),
-    look("i_stair_gallery", "interior", W(14.2, -2.4, F[2] + 1.6), W(20.5, -8.6, F[1] + 2.2), ("h", 80.0),
-         mode="int", note="stair hall from the F02 gallery"),
+    look("i_stair_gallery", "interior", W(16.4, -3.6, F[2] + 1.6), W(22.5, -8.6, F[1] + 2.6), ("h", 84.0),
+         mode="int", note="stair hall from the SE F02 gallery: NW return flight and gallery, landing, rear windows"),
     look("i_presidents", "interior", W(15.95, 1.6, F[2] + 1.6), W(21.6, 9.6, F[2] + 0.9), ("h", 84.0),
          mode="int", note="President's office from the anteroom door: desk, flags, bookcase, sofa"),
     look("i_presidents_rev", "interior", W(22.9, 10.2, F[2] + 1.6), W(17.0, 1.4, F[2] + 1.0), ("h", 84.0),
@@ -147,7 +149,8 @@ def setup(sc):
         sc.view_settings.view_transform = "AgX"
     except Exception:
         sc.view_settings.view_transform = "Filmic"
-    sc.render.image_settings.file_format = "PNG"
+    sc.render.image_settings.file_format = "JPEG"
+    sc.render.image_settings.quality = 92
     w = bpy.data.worlds.new("RV_World")
     if w.node_tree is None:
         w.use_nodes = True
@@ -276,7 +279,7 @@ def main():
                 extra.append(area(sc, "RV_CutLight", W(c + 0.05, 1.0, 10.0), V3, Z3, 44.0, 26.0, 4500.0))
         cam = camera(sc, v)
         sc.camera = cam
-        path = os.path.join(o.out, v["name"] + ".png")
+        path = os.path.join(o.out, v["name"] + ".jpg")
         sc.render.filepath = path
         bpy.ops.render.render(write_still=True)
         for e in extra + [cam]:
@@ -290,7 +293,7 @@ def main():
         meta["views"].append(rec)
         print("RV %s %.0fs" % (v["name"], time.time() - t0), flush=True)
     mp = os.path.join(o.out, "render_meta.json")
-    if os.path.isfile(mp) and o.views:
+    if os.path.isfile(mp) and (o.views or o.groups):
         with open(mp, encoding="utf-8") as f:
             old = json.load(f)
         done = set(r["name"] for r in meta["views"])

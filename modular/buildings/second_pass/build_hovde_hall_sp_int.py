@@ -9,6 +9,7 @@ import math
 import bpy
 from build_hovde_hall_sp_lib import MB, box, Plane, lbox, wall, lathe, W
 from build_hovde_hall_sp_ext_a import Mirror, MC, BW, beam
+from build_hovde_hall_sp_place import ext as fp_ext
 
 LV = [(0.02, 0.02, 3.69), (3.99, 0.30, 7.67), (7.97, 0.30, 11.30), (11.60, 0.30, 13.75)]  # (top, th, ceiling)
 FRONT = [(-14.96, -3.68, 9.44), (-3.48, -0.16, 8.58), (0.04, 6.0, 8.58), (6.2, 13.08, 8.58)]
@@ -111,10 +112,11 @@ def wing(s, w, d, st, b, lt, nw):
         for (a0, a1, vin) in FRONT + REAR:
             if trustees and a0 > -0.1 and vin > 0:
                 continue
-            vm = (1.2 + vin) / 2 if vin > 0 else (-2.0 + vin) / 2
-            for k in range(max(1, int((a1 - a0) / 4.5))):
-                um = a0 + (k + 0.5) * (a1 - a0) / max(1, int((a1 - a0) / 4.5))
-                light(lt, um, vm, z1)
+            vlo, vhi = (1.2, vin) if vin > 0 else (vin, -2.0)
+            nu = max(1, int(round((a1 - a0) / 3.4)))
+            for f in (0.28, 0.72):  # two rows of recessed panels per office
+                for k in range(nu):
+                    light(lt, a0 + (k + 0.5) * (a1 - a0) / nu, vlo + f * (vhi - vlo), z1)
         for k in range(9):
             light(lt, -13.5 + k * 3.2, -0.4, z1, 0.3, 1.2)
     sec_stair(s, st, b)
@@ -162,12 +164,25 @@ def central(s, w, d, st, b, lt, cof, pan):
     pwall(w, d, "u", 19.38, -9.87, -2.0, z[3], c[3])
     imperial_stair(st, b)
     lobby(cof, pan, lt)
+    # stair hall: limestone dado on the F01 side walls and a plaster cornice under the 11.30 ceiling (estimate)
+    for x, sg in ((13.28, 1), (25.68, -1)):
+        box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), -9.87, -2.1, 3.99, 5.10, "lime_s", "")
+        box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), -9.87, -2.1, 5.10, 5.16, "lime_s", "")
+        box(pan, min(x, x + 0.14 * sg), max(x, x + 0.14 * sg), -9.87, -2.1, 11.10, 11.30, "ceil_plaster", "Z")
+    for (v0, v1) in ((-9.87, -9.73), (-2.24, -2.1)):
+        box(pan, 13.42, 25.54, v0, v1, 11.10, 11.30, "ceil_plaster", "Z")
     for (u, v, zc) in ((15.0, 5.95, c[0]), (24.0, 5.95, c[0]), (16.6, -6.0, c[0]), (22.4, -6.0, c[0]),
+                       (14.34, 5.95, c[2]), (24.62, 5.95, c[2]),
                        (15.7, 5.95, c[3]), (19.4, 5.95, c[3]), (23.2, 5.95, c[3]), (16.4, -6.0, c[3]),
                        (22.6, -6.0, c[3]), (19.48, -0.4, c[2])):
-        light(lt, u, v, zc)
+        for dv in ((-2.4, 2.4) if v > 0 else (-1.9, 1.9) if v < -1 else (0.0,)):
+            light(lt, u, v + dv, zc)
     for (u, v) in ((16.2, -6.0), (22.8, -6.0)):
         light(lt, u, v, 11.30, 1.0, 1.0)
+    # stair-hall pendant lantern on the hall axis (estimate; HOVD2_Lamp_StairHall hangs below it)
+    box(b, 19.47, 19.49, -5.96, -5.94, 10.65, 11.30, "brass", "zZ")
+    lathe(lt, 19.48, -5.95, [(0.03, 10.10), (0.24, 10.20), (0.28, 10.38), (0.24, 10.56), (0.05, 10.65)], 16, "light",
+          True, True, True)
 
 
 def imperial_stair(st, b):
@@ -196,9 +211,9 @@ def lobby(cof, pan, lt):
     for k in range(9):
         u = 13.28 + 0.12 + k * 1.52
         box(cof, u - 0.12, u + 0.12, 1.2, 10.7, 7.40, 7.67, "ceil_plaster", "Z")
-    for k in range(8):
+    for k in range(8):  # 1 cm above the u-beam soffits, so the soffits do not overlap coplanar at the crossings
         v = 1.2 + 0.12 + k * 1.32
-        box(cof, 13.28, 25.68, v - 0.12, v + 0.12, 7.40, 7.67, "ceil_plaster", "Z")
+        box(cof, 13.28, 25.68, v - 0.12, v + 0.12, 7.41, 7.67, "ceil_plaster", "Z")
     for x, sg in ((13.28, 1), (25.68, -1)):
         box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), 1.2, 9.5, 3.99, 5.10, "lime_s", "")
         box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), 1.2, 9.5, 5.10, 5.16, "lime_s", "")
@@ -208,6 +223,18 @@ def lobby(cof, pan, lt):
     # recessed panels in coffers clear of the chandeliers (coffer centres u 14.16 + 1.52k, v 1.98 + 1.32k)
     for (u, v) in ((17.20, 3.30), (21.76, 3.30), (17.20, 8.58), (21.76, 8.58)):
         light(lt, u, v, 7.67, 0.4, 0.4)
+
+
+def portrait_canvases(art):
+    """The first-pass lobby portraits are plain gilt slabs: add a dark oil canvas inside a 0.14 m frame on the side
+    facing the room (the portraits hang on the lobby side walls, so the room side is toward the axis u 19.48)."""
+    for k in (1, 2, 3, 4):
+        o = bpy.data.objects.get("HOVD_Portrait_%d" % k)
+        if o is None or o.type != "MESH":
+            continue
+        u0, u1, v0, v1, z0, z1 = fp_ext([o])[:6]
+        a, b = (u1, u1 + 0.008) if (u0 + u1) / 2 < 19.48 else (u0 - 0.008, u0)
+        box(art, a, b, v0 + 0.14, v1 - 0.14, z0 + 0.14, z1 - 0.14, "canvas", "")
 
 
 # ---------------------------------------------------------------- signature rooms
@@ -331,10 +358,24 @@ def furniture_meshes(M, coll, parent, build):
     for k in range(4):
         zz = 0.12 + k * 0.30
         box(sto, 0.60, 0.95, 0.30, 0.31, zz, zz + 0.24, "steel", "v")
-    return build(ws, M, coll, parent), build(sto, M, coll, parent)
+    ms = MB("HOVD2_Meeting_Set")  # round table and four chairs for the office inner zone
+    lathe(ms, 0.0, 0.0, [(0.55, 0.73), (0.55, 0.76)], 24, "wood_mid", False, True, True)
+    lathe(ms, 0.0, 0.0, [(0.05, 0.03), (0.05, 0.73)], 12, "steel", True, False, False)
+    lathe(ms, 0.0, 0.0, [(0.30, 0.0), (0.30, 0.03)], 16, "steel", False, True, False)
+    for (cx, cy) in ((0.8, 0.0), (-0.8, 0.0), (0.0, 0.8), (0.0, -0.8)):
+        box(ms, cx - 0.22, cx + 0.22, cy - 0.22, cy + 0.22, 0.44, 0.50, "fabric")
+        if cx:
+            bu = (cx + 0.18, cx + 0.23) if cx > 0 else (cx - 0.23, cx - 0.18)
+            box(ms, bu[0], bu[1], cy - 0.22, cy + 0.22, 0.50, 0.92, "fabric")
+        else:
+            bv = (cy + 0.18, cy + 0.23) if cy > 0 else (cy - 0.23, cy - 0.18)
+            box(ms, cx - 0.22, cx + 0.22, bv[0], bv[1], 0.50, 0.92, "fabric")
+        for (lx, ly) in ((cx - 0.19, cy - 0.19), (cx + 0.19, cy - 0.19), (cx - 0.19, cy + 0.19), (cx + 0.19, cy + 0.19)):
+            box(ms, lx - 0.015, lx + 0.015, ly - 0.015, ly + 0.015, 0.0, 0.44, "steel", "zZ")
+    return build(ws, M, coll, parent), build(sto, M, coll, parent), build(ms, M, coll, parent)
 
 
-def place_furniture(ws_ob, sto_ob, coll, parent):
+def place_furniture(ws_ob, sto_ob, ms_ob, coll, parent):
     out = []
 
     def dup(src, u, v, z, th_uv, name):
@@ -364,37 +405,58 @@ def place_furniture(ws_ob, sto_ob, coll, parent):
                 th_uv = -math.pi / 2 if not nw else math.pi / 2
                 dup(sto_ob, mu(ua), vs, top, th_uv, "HOVD2_Storage_%03d" % n)
                 n += 1
+                if a1 - a0 > 3.0:
+                    vt = 1.2 + 2.3 if front else -2.0 - 2.3
+                    dup(ms_ob, mu((a0 + a1) / 2), vt, top, 0.0, "HOVD2_Meeting_Set_%03d" % n)
+                    n += 1
     for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (14.4, -6.0, 0.02, math.pi),
                          (24.6, -6.0, 0.02, math.pi), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
-                         (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi)):
+                         (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi),
+                         (14.34, 6.6, 7.97, math.pi / 2), (24.62, 5.3, 7.97, -math.pi / 2)):
         dup(ws_ob, u, v, z, t, "HOVD2_Workstation_%03d" % n)
         n += 1
     return out
 
 
 def build_interior(M, coll, parent, build):
-    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad")
+    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad", "art")
     mb = {k: MB("HOVD2_Int_" + k.capitalize()) for k in names}
     mb["slab"].name, mb["wall"].name = "HOVD2_Floor_Slabs", "HOVD2_Interior_Walls"
     mb["door"].name, mb["stair"].name = "HOVD2_Interior_Doors", "HOVD2_Interior_Stairs"
     mb["bal"].name, mb["light"].name = "HOVD2_Stair_Balustrades", "HOVD2_Ceiling_Light_Panels"
     mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Coffers", "HOVD2_Wood_Panelling"
     mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
-    mb["rad"].name = "HOVD2_Radiators"
+    mb["rad"].name, mb["art"].name = "HOVD2_Radiators", "HOVD2_Lobby_Portrait_Canvases"
     for nw in (False, True):
         g = (lambda k: Mirror(mb[k])) if nw else (lambda k: mb[k])
         wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw)
     trustees(Mirror(mb["tr"]), Mirror(mb["pan"]), Mirror(mb["rad"]))
     central(mb["slab"], mb["wall"], mb["door"], mb["stair"], mb["bal"], mb["light"], mb["cof"], mb["pan"])
     presidents(mb["po"], mb["pan"], mb["rad"])
+    portrait_canvases(mb["art"])
     # F03 ceiling slab over the whole plan
     for (u0, u1, v0, v1) in ((-15.26, 13.08, -9.73, 8.88), (-15.26, -3.38, -10.60, -9.73), (-15.26, -3.38, 8.88, 9.74),
                              (13.08, 25.88, -10.17, 11.0)):
         for m in ((mb["slab"], Mirror(mb["slab"])) if u0 < 0 else (mb["slab"],)):
             slab(m, u0, u1, v0, v1, 13.95, 0.20, "plaster", "ceil_plaster")
     objs = [build(mb[k], M, coll, parent, merge=k in ("slab", "wall", "door", "cof", "pan")) for k in names]
-    ws, sto = furniture_meshes(M, coll, parent, build)
-    objs += place_furniture(ws, sto, coll, parent)
-    for ob in (ws, sto):  # the templates sat at the AssetRoot origin; the linked duplicates keep the meshes
+    ws, sto, ms = furniture_meshes(M, coll, parent, build)
+    objs += place_furniture(ws, sto, ms, coll, parent)
+    for ob in (ws, sto, ms):  # the templates sat at the AssetRoot origin; the linked duplicates keep the meshes
         bpy.data.objects.remove(ob, do_unlink=True)
+    objs += lamps(coll, parent)
     return [o for o in objs if o]
+
+
+def lamps(coll, parent):
+    """Point lamp under the stair-hall lantern (the double-height hall is too deep for the ceiling panels alone)."""
+    out = []
+    for (name, u, v, z, watt, rad) in (("HOVD2_Lamp_StairHall", 19.48, -5.95, 9.95, 100.0, 0.2),):
+        ld = bpy.data.lights.new(name, "POINT")
+        ld.energy, ld.shadow_soft_size, ld.color = watt, rad, (1.0, 0.93, 0.84)
+        ob = bpy.data.objects.new(name, ld)
+        coll.objects.link(ob)
+        ob.parent = parent
+        ob.location = W(u, v, z)
+        out.append(ob)
+    return out
