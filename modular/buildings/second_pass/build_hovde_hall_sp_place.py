@@ -24,7 +24,10 @@ DELETE = ("HOVD_Wall_", "HOVD_Base_North", "HOVD_Base_South", "HOVD_Base_East", 
           "HOVD_Rotunda_Border_", "HOVD_Rotunda_North_Wall", "HOVD_Rotunda_South_Wall", "HOVD_Rotunda_NDoor",
           "HOVD_Rotunda_NTransom", "HOVD_Rotunda_Mezzanine", "HOVD_Mezzanine_Railing", "HOVD_Stair_",
           "HOVD_Baluster_", "HOVD_Handrail_", "HOVD_Pres_Floor", "HOVD_Pres_Ceiling", "HOVD_Pres_Wainscot_",
-          "HOVD_Pres_Room_", "HOVD_Board_Floor", "HOVD_Board_Ceiling", "HOVD_Board_Wainscot_", "HOVD_Board_Room_")
+          "HOVD_Pres_Room_", "HOVD_Board_Floor", "HOVD_Board_Ceiling", "HOVD_Board_Wainscot_", "HOVD_Board_Room_",
+          # r02: the 2.8 m walnut 'acoustic panel' with a 1.3 m gold seal on the corridor wall has no source; pada 179
+          # shows that wall panelled with one continuous row of framed photographs (sp_int trustees)
+          "HOVD_Board_Acoustic_Panel", "HOVD_Board_Gold_Seal_")
 KEEP = ("AssetRoot_hovde_hall", "HOVD_Root")
 DZ = 3.47  # first-pass room floor 4.50 -> second-pass F02 floor 7.97
 F2 = 7.97
@@ -186,11 +189,74 @@ def trustees(coll, g, log):
     way = g("HOVD_Board_Interpretive_Wayfinding_Panel")
     e = ext([way])
     shift([way], 29.30 - (e[0] + e[1]) / 2, 1.30 - (e[2] + e[3]) / 2, DZ)
-    ac = [g("HOVD_Board_Acoustic_Panel"), g("HOVD_Board_Gold_Seal_Ring"), g("HOVD_Board_Gold_Seal_Emblem")]
-    place(ac, [ac[0]], 32.86, 1.35, 3.20, rot=-90)
     for nm, tv in (("HOVD_Screen_W", 2.69), ("HOVD_Screen_E", 7.09)):  # NW end wall, either side of the portrait
         s = g(nm)  # (the SE end wall carries the r02 double door, pada 196)
         place([s], [s], 38.77, tv, rot=90)
+    # r02: the screens are shown switched off (the first-pass white emission read as two windows in the end wall)
+    # and the microphone heads lose their red emissive tally lights
+    restyle([g("HOVD_Screen_W"), g("HOVD_Screen_E")], new_mat("HOVD2_Screen_Off", (0.015, 0.016, 0.018), 0.12)[0])
+    restyle([o for o in coll.all_objects if o.name.startswith("HOVD_Mic_Head_")],
+            new_mat("HOVD2_Mic_Grille", (0.05, 0.05, 0.055), 0.5, 0.7)[0])
+    armchairs(coll, g, log)
+
+
+def cbox(cu, cv, f, a0, a1, b0, b1, z0, z1, tilt=0.0):
+    """Box in a chair frame: a lateral, b towards the chair front f (an axis-aligned unit (fu, fv)); tilt moves the
+    top face back by tilt (raked back posts and back panel)."""
+    r = (f[1], -f[0])
+    pts = [(cu + a * r[0] + (b - sh) * f[0], cv + a * r[1] + (b - sh) * f[1], z)
+           for z, sh in ((z0, 0.0), (z1, tilt)) for b in (b0, b1) for a in (a0, a1)]
+    return pts, [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)]
+
+
+def chair_parts(cu, cv, f, w=0.56, hb=0.94):
+    """Wooden armchair (pada 179, 196, 197): square legs, the front legs running up as arm posts, raked back posts,
+    seat rails, an upholstered seat and a low upholstered back; seat 0.48, arms 0.675, back hb above the floor."""
+    z, x, d, k = F2, w / 2, 0.26, 0.045
+    frame = [cbox(cu, cv, f, a0, a1, d - k, d, z, z + 0.64) for (a0, a1) in ((-x, -x + k), (x - k, x))]
+    frame += [cbox(cu, cv, f, a0, a1, -d, -d + k, z, z + hb, 0.05) for (a0, a1) in ((-x, -x + k), (x - k, x))]
+    frame += [cbox(cu, cv, f, a0, a1, -d + k, d - k, z + 0.34, z + 0.42) for (a0, a1) in ((-x, -x + 0.035),
+                                                                                            (x - 0.035, x))]
+    frame += [cbox(cu, cv, f, -x + k, x - k, b0, b1, z + 0.34, z + 0.42) for (b0, b1) in ((d - 0.035, d),
+                                                                                            (-d, -d + 0.035))]
+    frame.append(cbox(cu, cv, f, -x + k, x - k, -d - 0.05, -d - 0.005, z + hb - 0.06, z + hb))
+    return {"frame": join(*frame),
+            "seat": cbox(cu, cv, f, -x + 0.035, x - 0.035, -d + k, d + 0.01, z + 0.42, z + 0.48),
+            "back": cbox(cu, cv, f, -x + k, x - k, -d + 0.005, -d + k, z + 0.50, z + hb - 0.06, 0.045),
+            "arm_l": cbox(cu, cv, f, -x - 0.02, -x + 0.05, -d - 0.01, d + 0.03, z + 0.64, z + 0.675),
+            "arm_r": cbox(cu, cv, f, x - 0.05, x + 0.02, -d - 0.01, d + 0.03, z + 0.64, z + 0.675)}
+
+
+def armchairs(coll, g, log):
+    """The first pass gave the boardroom executive chairs with 1.5 m black slab backs on chrome pedestals; pada 179,
+    196 and 197 show wooden armchairs with low leather backs. Each first-pass part is remeshed in place (base ->
+    walnut frame, seat and back -> leather, the two arm bars -> armrests); seat fronts 0.08 m off the table edge."""
+    wood = mat_noise("HOVD2_Chair_Walnut", (0.11, 0.055, 0.03), 0.4, 25.0, 0.2)
+    lea = mat_noise("HOVD2_Chair_Leather", (0.10, 0.045, 0.03), 0.45, 14.0, 0.18)
+    te = ext([o for o in coll.all_objects if o.name.startswith("HOVD_Board_Table_")])
+    TU, TV = (te[0] + te[1]) / 2, (te[2] + te[3]) / 2
+    hl, hw = (te[1] - te[0]) / 2, (te[3] - te[2]) / 2
+    n = 0
+    for seat in [o for o in coll.all_objects if re.match(r"HOVD_Chair_Seat_[EW]_\d+$", o.name)]:
+        s, k = seat.name.split("_")[-2:]
+        c = ctr([seat])
+        sg = 1 if c[1] < TV else -1
+        p = chair_parts(c[0], TV - sg * (hw + 0.34), (0.0, float(sg)))
+        remesh(g("HOVD_Chair_Base_%s_%s" % (s, k)), p["frame"], wood)
+        remesh(seat, p["seat"], lea)
+        remesh(g("HOVD_Chair_Back_%s_%s" % (s, k)), p["back"], lea)
+        remesh(g("HOVD_Chair_Arm_%s1_%s" % (s, k)), p["arm_l"], wood)
+        remesh(g("HOVD_Chair_Arm_%s2_%s" % (s, k)), p["arm_r"], wood)
+        n += 1
+    for tag in ("South", "North"):
+        seat = g("HOVD_Chair_Head_" + tag)
+        sg = 1 if ctr([seat])[0] < TU else -1
+        p = chair_parts(TU - sg * (hl + 0.36), TV, (float(sg), 0.0), 0.62, 1.02)
+        remesh(g("HOVD_Base_Head_" + tag), join(p["frame"], p["arm_l"], p["arm_r"]), wood)
+        remesh(seat, p["seat"], lea)
+        remesh(g("HOVD_Back_Head_" + tag), p["back"], lea)
+        n += 1
+    log["armchairs"] = {"count": n, "table_ext": [round(x, 3) for x in te]}
 
 
 def presidents(coll, g, log):

@@ -111,11 +111,15 @@ VIEWS = [
          note="SE wing F02 corridor"),
     look("i_office", "interior", W(0.6, 1.5, F[1] + 1.6), W(5.0, 8.58, F[1] + 1.2), ("h", 84.0), mode="int",
          note="typical F01 front office (SE wing)"),
+    look("i_sec_stair", "interior", W(-2.6, -2.4, F[0] + 1.6), W(-1.6, -9.6, F[0] + 2.9), ("h", 80.0), mode="int",
+         note="SE secondary stair from G: first flight to the half landing and the raised rear-wing door"),
     # ---- glazing close-ups
     look("g_wing_windows", "glazing", W(3.0, 15.5, 1.7), W(5.5, 9.18, 6.5), ("h", 52.0),
          note="SE wing front windows, G-F02"),
     look("g_portico_doors", "glazing", W(16.5, 17.0, 5.6), W(19.48, 11.0, 6.0), ("h", 64.0),
          note="portico back wall: F01 doors and F02 windows"),
+    look("g_rear_entrance", "glazing", W(6.0, -19.5, 1.7), W(-1.2, -10.0, 3.0), ("h", 60.0),
+         note="SE rear wing: raised stair-bay door on the half landing, side flight with brick cheek wall"),
 ]
 for lv, z in zip(("G", "F01", "F02", "F03"), F):
     VIEWS.append(dict(name="c_plan_" + lv, group="cutaway", loc=W(19.48, 2.5, 60.0), heading=HV, pitch=-90.0,

@@ -381,7 +381,7 @@ def trustees(t, pan, rad, art):
     for a in (3.02, 6.10, 9.18):
         box(t, a - 0.22, a + 0.22, 8.46, 8.58, z0, zp, "panel", "V")
         box(t, a - 0.27, a + 0.27, 8.42, 8.58, zp - 0.25, zp, "wood_dark", "V")
-    for a in [0.55 + 0.40 * k for k in range(9)] + [8.25 + 0.40 * k for k in range(11)]:  # dense row (pada 179)
+    for a in [0.55 + 0.40 * k for k in range(31)]:  # one continuous dense row along the corridor wall (pada 179)
         box(t, a - 0.16, a + 0.16, 1.20, 1.225, 10.70, 11.10, "brass", "v")
         box(t, a - 0.12, a + 0.12, 1.225, 1.23, 10.74, 11.06, "photo", "v")
     framed_portrait(art, Plane("u", 0.04, 1), 4.89, 8.84, 1.32, 1.37, 0.14, ("hair", "suit", False, False), 0.03,
@@ -397,13 +397,14 @@ def trustees(t, pan, rad, art):
         for b in (a - 0.17, a + 0.17):
             lbox(t, pw, b - 0.13, b + 0.13, 0.0, 0.025, 10.70, 11.04, "brass", "b")
             lbox(t, pw, b - 0.10, b + 0.10, 0.025, 0.03, 10.73, 11.01, "photo", "blrzZ")
-    for a in (2.24, 6.56, 10.88):  # inverted-bowl pendants on the long axis (pada 196 shows three)
+    for a in (2.24, 6.56, 10.88):  # pendants on the long axis (pada 196 shows three): on a stem, a light bowl open
+        # at the top (wide rim, cone narrowing to a small bottom lens) lighting the ceiling; sizes estimated
         lathe(t, a, 4.89, [(0.09, zc - 0.035), (0.09, zc)], 16, "brass", True, False, True)
-        box(t, a - 0.01, a + 0.01, 4.88, 4.90, 10.62, zc - 0.035, "brass", "zZ")
-        lathe(t, a, 4.89, [(0.06, 10.50), (0.06, 10.62)], 12, "brass", True, True, True)
-        lathe(t, a, 4.89, [(0.43, 10.355), (0.40, 10.39), (0.24, 10.46), (0.06, 10.51)], 24, "metal", True)
-        lathe(t, a, 4.89, [(0.02, 10.26), (0.09, 10.27), (0.17, 10.31), (0.21, 10.37)], 16, "lamp", True, False,
-              True)
+        box(t, a - 0.01, a + 0.01, 4.88, 4.90, 10.30, zc - 0.035, "brass", "zZ")
+        lathe(t, a, 4.89, [(0.06, 10.27), (0.10, 10.31), (0.20, 10.39), (0.32, 10.48), (0.40, 10.55),
+                           (0.42, 10.58), (0.42, 10.60)], 32, "rail_white", True)
+        lathe(t, a, 4.89, [(0.03, 10.53), (0.38, 10.53)], 24, "lamp", False)
+        lathe(t, a, 4.89, [(0.055, 10.245), (0.065, 10.27)], 16, "lamp", True, False, True)
 
 
 # F02 hall portraits of the past presidents (uns_past_presidents_2007: the official oils hang in the second-floor
