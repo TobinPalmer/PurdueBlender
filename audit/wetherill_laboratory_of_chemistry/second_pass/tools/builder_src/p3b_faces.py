@@ -183,16 +183,22 @@ def face_north(B):
         if k == 9:
             lv = ('C',)
         brick_column(fs, c, 1.45, louvers=lv, ac=(('A',) if k in (3, 7) else ()))
-    # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (5-9), tall door (10)
+    # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (3, 5-9), tall door (10)
     fs.op(DOCK_X[0], DOCK_X[1], -0.60, 2.90, 'open', 'brick')
     fs.box(DOCK_X[0] - 0.2, DOCK_X[1] + 0.2, 0.0, 0.06, 2.90, 3.12, 'lime')
     for k in (2, 4):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'w66', 'brick', ac=True, lites=(2, 2))
         fs.box(c - 0.78, c + 0.78, 0.0, 0.08, ROW_D_NE[0] - 0.10, ROW_D_NE[0], 'lime')
-    for k in range(5, 10):
+    for k in (3, 5, 6, 7, 8, 9):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+    # small louvered brick vents in the spandrels (north service street view): under row C at cols 2-3,
+    # under row B at cols 0-3, under row A at col 3 (cols 0-2 of the top band are hidden in the photo)
+    for (zc, ks) in ((2.55, (2, 3)), (6.6, (0, 1, 2, 3)), (10.9, (3,))):
+        for k in ks:
+            c = REC_COLS[k]
+            fs.op(c - 0.4, c + 0.4, zc - 0.15, zc + 0.15, 'louver', 'brick')
     c = REC_COLS[10]
     fs.op(c - 0.6, c + 0.6, -0.50, 2.35, 'door', 'brick', leaves=1, transom=0.5, mat='panel_grey')
     build_face(B, fs)

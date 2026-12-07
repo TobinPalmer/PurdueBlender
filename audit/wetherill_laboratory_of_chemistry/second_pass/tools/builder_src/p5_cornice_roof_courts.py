@@ -31,6 +31,7 @@ COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
 HALL_DOORS_S = ((-5.4, -3.1), (3.3, 5.6))         # from the 2nd-floor corridor onto the top cross aisle
 HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north corridor onto the platform
 MONITOR = (18.0, -11.0, 23.0, -7.0, 3.5, 5.2)
+MATDEF['laylight'] = lambda n: mat_plain(n, (0.78, 0.80, 0.79), 0.35)
 PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
 
 
@@ -174,8 +175,14 @@ def monitor(B):
     flat_box(acc, x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, zt - 0.22, zt, 'copper', 'ceiling', 'copper_dark')
     for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
         acc.box(x - 0.08, y - 0.08, zb + 0.30, x + 0.08, y + 0.08, zt - 0.22, 'frame')
-    acc.poly([(x0, y0, zb + 0.30), (x1, y0, zb + 0.30), (x1, y1, zb + 0.30), (x0, y1, zb + 0.30)], 'black_mat',
+    acc.poly([(x0, y0, zb + 0.30), (x1, y0, zb + 0.30), (x1, y1, zb + 0.30), (x0, y1, zb + 0.30)], 'laylight',
              (0, 0, 1))
+    for k in range(1, 5):          # laylight glazing bars over WTHR 120
+        xg = x0 + (x1 - x0) * k / 5.0
+        acc.box(xg - 0.03, y0, zb + 0.30, xg + 0.03, y1, zb + 0.33, 'frame')
+    for k in range(1, 4):
+        yg = y0 + (y1 - y0) * k / 4.0
+        acc.box(x0, yg - 0.03, zb + 0.30, x1, yg + 0.03, zb + 0.33, 'frame')
     for f, a, b in ((Face('y', y0, -1, 'MON_S'), x0, x1), (Face('y', y1, 1, 'MON_N'), x0, x1),
                     (Face('x', x0, -1, 'MON_W'), y0, y1), (Face('x', x1, 1, 'MON_E'), y0, y1)):
         multipane(B, f, a + 0.08, b - 0.08, zb + 0.30, zt - 0.22, nc=max(2, int((b - a) / 0.9)), nr=1, sb=0.02)

@@ -43,6 +43,11 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   plan shows the unlabelled space over it at x 10.7..18.4. The drive-under dock is therefore at x 10.45..16.25 (5.8 m
   wide, 3.5 m clear) with a concrete apron, side walls, a soffit under the 2nd-floor slab, a dock platform, bumpers and
   three bollards; the tall service door, louvers and AC sleeves follow the column order from the east.
+- North recess openings re-checked against the matched street-view camera (`m_north_service`, below): row D has
+  solid panels at cols 3 and 5-9 (col 3 was a window in the first r01 draft), and small louvered brick vents
+  (0.8 x 0.3 m) sit under row C (cols 2-3), row B (cols 0-3) and row A (col 3), where the photo shows them.
+- East court roof monitor: its inner deck (z 3.8) is a light laylight with glazing bars instead of the flat black face
+  that showed in the draft plan cutaway.
 - Brown connector abutment stub (east face, outside the asset ring, a deliberate stub): limestone frame with a grid of
   separate dark glazing per floor (transoms and a mullion per bay), matching the SE photo's 4-storey glazed grid.
 - The 1st-floor room behind the dock is a normal full-depth room except over the dock bay; the dock interior no longer
@@ -60,8 +65,8 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   rails and slab holes; elevator shaft and doors at the south corridor SE of WTHR 200.
 - Signature spaces: split-level main entrance (vestibule +0.80 behind the three portico doors, glazed screen, central
   half flight up to the 2nd-floor lobby, side half flights down to the 1st floor, oak-panelled double-height lobby with
-  recessed lights in 6 large panels plus 4 bronze wall sconces; caffeine-molecule light sculpture re-hung in it, its
-  emission capped at 2.0 so it does not wash out the lobby); WTHR 200 lecture hall (17 curved tiers on arcs
+  warm plaster upper walls, 6 large warm-white recessed light panels and 4 bronze wall sconces; caffeine-molecule light
+  sculpture re-hung in it, its emission capped at 1.0 so it does not wash out the lobby); WTHR 200 lecture hall (17 curved tiers on arcs
   centred north of the lecture bench, fixed seats with writing desks, two radial aisles in line with the plan's doors,
   lecture bench with demonstration hood, chalkboards and projection screen, booth at the back, ceiling at 8.8 with light
   panels); Leighty Commons on the 2nd floor (Catalyst Cafe counter, study tables, charging cubbies, multimedia display:
@@ -74,6 +79,8 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   and the sloped ceiling.
 - Corridor finish (estimate): dark vinyl base on both faces of every corridor wall, steel door casings, and oak-framed
   cork notice boards with pinned notices in the free wall lengths on the corridor side (count in the build log).
+- Interior paint values raised after the draft test renders read as dull taupe: plaster (0.72, 0.70, 0.65), ceilings
+  (0.80, 0.80, 0.78), partitions (0.68, 0.67, 0.62).
 - Materials procedural only; no external images or linked libraries.
 
 ### Evidence used
@@ -81,6 +88,11 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
 `reference_index.json` (28 sources): Purdue GIS footprint, IN 2018 LiDAR, Esri z20 aerial, BCCE 2006 program 2nd-floor
 plan (georeferenced), Purdue front photo, OEP south-west view, street-view captures (north, NW, NE), Google Maps
 contributor photos (south names, far front, SE), Purdue Chemistry pages (Leighty Commons, accessibility tour, history).
+
+Matched cameras for the three street-view captures were solved from the frames (focal length about 395 px on the
+frame, i.e. an 11.1 mm lens on a 36 mm sensor; positions, headings and pitches are in `tools/render_extra.py`, views
+`m_north_service`, `m_northwest`, `m_northeast`). In `m_northeast` the Brown Laboratory (a separate asset) is absent,
+so the space left of Wetherill is empty in the render.
 
 ### Remaining uncertainties / known deviations
 

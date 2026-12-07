@@ -3,7 +3,30 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
-## State (2026-12-07 ~11:00Z)
+## Paused 2026-12-07 ~15:15Z (coordinator pause request: laptop restart)
+
+- CORRECTION to commit e1cece0's message ("unbuilt", "asset unchanged 65a3fff0"): that is wrong. Killing the
+  rebuild task stopped its PowerShell but not its run_blender child, which got a slot at ~15:11Z and completed the
+  build. The asset on disk (and committed in e1cece0) is the rebuilt r01 draft with all the edits listed below:
+  SHA `847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96`, 11.65 MB, 235 objects, 218 meshes,
+  369,956 faces, 77 materials, 0 libraries, 0 file images, min-z violations 0, bounds unchanged
+  (-39.33, -38.05, -0.62)..(39.37, 31.79, 22.60). Full build log:
+  `.git/next30/logs/blender_wetherill_laboratory_of_chemistry_20261207_100103_253592.log` (`build_r01e.log` in the
+  cache only has the slot-wait lines because its writer was killed).
+- Edits in this build (builder_src): p2 brighter interior paints, `lobby_light`, `plaster_warm`; p6b warm lobby
+  walls/panels/sconces, sculpture emission cap 1.0; p5 E court monitor deck = laylight with bars; p3b north recess row
+  D panel at col 3 and louvered brick vents under rows C/B/A; `tools/render_extra.py` matched cameras m_north_service /
+  m_northwest / m_northeast. change_log has bullets for them (SHA/MB placeholders still unfilled).
+- NOT done for 847190a3: cache copy (cache still holds only `assets/r01_65a3fff0a364.blend`, the previous draft),
+  fresh-open check (`r01/fresh_open_check.json` is still for 65a3fff0), quick renders (`renders/r01_test4` empty).
+- No reviewer subagent has been started (no review in flight).
+- Re-run first: verify the asset still hashes to 847190a3; copy it to `assets/r01_847190a37c0b.blend`; quick renders
+  of m_north_service, m_northwest, m_northeast, int_lobby, int_hall200, int_commons, int_lab_n3, int_lab_w3,
+  cut_plan_f2 (scale 0.5, 12 samples) + contact sheets; check them; then the fresh-open check, the full r01 package,
+  change_log placeholders, status.json, commit, primary review r01.
+- Lesson: to stop a queued Blender job, also stop the `run_blender.py --building wetherill...` python process.
+
+## State (2026-12-07 ~11:00Z, superseded by the pause entry above)
 
 - Phase: r01 built, being checked (fresh-open check + test renders), then the full r01 package and the primary review.
 - Base (first pass) SHA `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`; exact copy `cache/.../assets/base_e94d053c69ce.blend`.
