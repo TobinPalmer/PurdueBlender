@@ -68,3 +68,12 @@ then `analyze` in plain Python) finds same-facing coincident faces, which render
 - **Next:** JPEGs into `r02/views`, `r02/sp`, comparison sheets in `r02/comparisons` (P1 wall-patch colour,
   SC-SV middle row, PS-SIGN door, roof vs aerial, before/after vs r01); commit; then a fresh primary reviewer for
   r02 in `review_r02/`.
+
+
+## Resumed 2026-12-07 22:35Z (after the 22:10Z server restart)
+
+- The queued rebuild job (task-934, queued 18:51Z, never started) was lost; the 890e3d13 "before" render job was cancelled on purpose (r01 renders serve as the before set).
+- Builder state is committed: f90488b3 (WingE 3 bays, roof units on the 2018/2023 orthos, P1-ORIG colours), 1dfa74e6 (roof units per RESEARCH ANSWER 9: three NW curb units incl. a mushroom hood, NE low hood + mast), 964ff68d (brick G/B and pale base tuned with an r01-render lighting factor; tools/predict_p1_colours.py, r02/colour_prediction_r01_basis.json). Coordinator WIP 3270c80a added tools/post_render.py.
+- Re-queued at 22:35Z: one main-lane job, build_and_render.py r02 -> cache renders/r02c_pr (15 render_peirce views, 16 samples, scale 0.75) and renders/r02c_sp (sp_render set), timeout 18000 s.
+- Next after it finishes: express fresh_open / below_grade / coplanar on the new SHA; `python audit/peirce_hall/second_pass/tools/post_render.py r02 <cache>/renders/r02c_pr <cache>/renders/r02c_sp`; freeze the builder as build_peirce_hall_second_pass_r02.py; change_log + status; one git_sync; then the r02 primary review (prompt template in the agent scratch folder: reviewer_prompt_template.md).
+- Branch rule changed (brief section 3): no per-building branch; the coordinator pushes committed work to master.
