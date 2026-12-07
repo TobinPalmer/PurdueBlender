@@ -1,0 +1,49 @@
+{
+ "evidence": {
+  "references": [
+   {"id": "P1", "path": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg", "covers": "west face, near-frontal (478x310); low-zone screen", "use": "matched view p1_match, window grid, rows, colours"},
+   {"id": "PS-SIGN", "path": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg", "covers": "west face north part and north face west segment, oblique from NW (2448x3264, 2014)", "use": "north-west group, door, blank corner, west-face cross-check"},
+   {"id": "SC-SV", "path": "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png", "covers": "east face north group, NE corner, north face east segment (repo-stored image, 2017)", "use": "camera-matched sv_match; middle-row window type"},
+   {"id": "SC-N-FAR", "path": "Stanley Coulter dossier far street image (reviewer addition)", "covers": "east face north and part of middle group", "use": "cross-check of real middle-row windows"},
+   {"id": "AER", "path": "Esri World Imagery tile from the CL50/SC/PSYC dossiers (cache aerial_psyc_4326.jpg)", "covers": "roof, roof units, south-facing walls (lean about 16 deg N)", "use": "notch and main south wall bays, roof colour, equipment"},
+   {"id": "LIDAR", "path": "data/lidar/in2018_29951885_12.peirce_hall_clip.laz", "covers": "heights of every roof zone", "use": "780-cell heightmap comparison"},
+   {"id": "GIS", "path": "audit/peirce_hall/second_pass/evidence/gis_rings_local.json", "covers": "footprint", "use": "footprint gate"}
+  ],
+  "window_counts": [
+   {"face": "West (x -19.65)", "floor": "ground", "reference": "P1", "reference_count": "9 (3x3; louvred upper sash at y 7.16)", "model_count": "9 (louvred sash at y 7.16)", "result": "match"},
+   {"face": "West", "floor": "second (middle)", "reference": "P1", "reference_count": "9 blind panels (south group shorter)", "model_count": "9 blind panels (south group shorter)", "result": "match"},
+   {"face": "West", "floor": "third (top)", "reference": "P1", "reference_count": "9", "model_count": "9", "result": "match"},
+   {"face": "North, west segment NW group (x -16.5..-13.5)", "floor": "ground", "reference": "PS-SIGN", "reference_count": "door (white louvre) + 2 windows visible", "model_count": "door + 2 windows", "result": "match (door detail differs)"},
+   {"face": "North, NW group", "floor": "second", "reference": "PS-SIGN", "reference_count": "blind panels with sills (2 visible, third out of frame)", "model_count": "3 blind panels", "result": "match"},
+   {"face": "North, NW group", "floor": "third", "reference": "PS-SIGN", "reference_count": "2 visible (third out of frame)", "model_count": "3", "result": "match"},
+   {"face": "North, west-centre group (x -11.0..-8.0)", "floor": "all", "reference": "none", "reference_count": "no coverage", "model_count": "3 / 3 blind / 3", "result": "unverified (estimate)"},
+   {"face": "North, connector zone (x -4.67..4.67)", "floor": "all", "reference": "GIS + LiDAR (PSYC connector abuts)", "reference_count": "0", "model_count": "0", "result": "match"},
+   {"face": "North, east segment (x 7.2-17.3)", "floor": "ground", "reference": "SC-SV (hidden by hedge)", "reference_count": "not visible", "model_count": "6", "result": "unverified"},
+   {"face": "North, east segment", "floor": "second", "reference": "SC-SV", "reference_count": "6 real glazed windows (3+3)", "model_count": "6 blind panels", "result": "MISMATCH (type)"},
+   {"face": "North, east segment", "floor": "third", "reference": "SC-SV", "reference_count": "6 (3+3)", "model_count": "6", "result": "match"},
+   {"face": "East (x 19.65), north group", "floor": "ground", "reference": "SC-SV / SC-N-FAR (hidden)", "reference_count": "not visible", "model_count": "3", "result": "unverified"},
+   {"face": "East, north group", "floor": "second", "reference": "SC-SV, SC-N-FAR", "reference_count": "3 real tall windows", "model_count": "3 real 9-over-9", "result": "match"},
+   {"face": "East, north group", "floor": "third", "reference": "SC-SV, SC-N-FAR", "reference_count": "3", "model_count": "3", "result": "match"},
+   {"face": "East, middle group", "floor": "second/third", "reference": "SC-N-FAR (partial)", "reference_count": "real windows partly visible", "model_count": "3 / 3", "result": "partial match"},
+   {"face": "East, south group", "floor": "all", "reference": "none", "reference_count": "no coverage", "model_count": "3 / 3 / 3", "result": "unverified (analogy)"},
+   {"face": "Notch north wall (y -6.5)", "floor": "third", "reference": "AER", "reference_count": "7 (4 at about 5.3-9.9, 3 framed at about 13.6-16.8)", "model_count": "7 (6.2-11.0, 14.0-17.3)", "result": "count match, positions off 0.4-1.1 m"},
+   {"face": "Notch north wall", "floor": "second", "reference": "AER", "reference_count": "three-bay group: bright marks (glazing or sills); four-bay group: not visible", "model_count": "7 blind panels", "result": "uncertain"},
+   {"face": "Notch north wall", "floor": "ground", "reference": "AER (shadow / low element)", "reference_count": "not visible", "model_count": "7", "result": "unverified"},
+   {"face": "Main south wall above low zone (y -7.0)", "floor": "third", "reference": "AER", "reference_count": "3 at about -16.0/-14.4/-12.8", "model_count": "3 at -16.6/-14.6/-12.6", "result": "count match, pitch 2.0 vs about 1.6 m"},
+   {"face": "Main south wall above low zone", "floor": "second", "reference": "AER", "reference_count": "faint sill marks", "model_count": "3 blind panels", "result": "plausible (low confidence)"},
+   {"face": "Projection south (y -9.0)", "floor": "second/third", "reference": "AER", "reference_count": "no windowed brick strip discernible", "model_count": "2 blind + 2 top", "result": "uncertain"},
+   {"face": "Wing east (x 3.74)", "floor": "all", "reference": "none", "reference_count": "no coverage", "model_count": "1 / 1 blind / 1", "result": "unverified"},
+   {"face": "Wing west (x -3.7)", "floor": "third", "reference": "none", "reference_count": "no coverage", "model_count": "1 + 1 blind", "result": "unverified"},
+   {"face": "Wing south (y -12.7)", "floor": "all", "reference": "LiDAR (mass continues into CL50)", "reference_count": "0 expected (party wall)", "model_count": "3 / 3 blind / 3 + base", "result": "MISMATCH (invented)"},
+   {"face": "Low zone west side", "floor": "ground", "reference": "P1", "reference_count": "grey louvre screen, brick pier, pale pier, fence and gate", "model_count": "same", "result": "match"}
+  ],
+  "lidar": {"cells": 780, "median_diff_m": -0.026, "mean_abs_m": 0.217, "p90_abs_m": 0.20, "share_over_1m": 0.031,
+   "zones_lidar_vs_model_p50_m": {"main_roof": [10.83, 10.81], "low_zone": [3.13, 3.10], "projection": [10.94, 11.40], "wing": [10.86, 10.81], "parapet_N": [11.38, 11.40], "parapet_W": [11.37, 11.40], "parapet_E": [11.25, 11.40]},
+   "notes": "Edge cells show 0.5-1 m LiDAR dilation on all sides (not a model error). Long N-S rooftop element at x about -13, y 4..10.5 missing; stack/fan peak at about (-10.5, -2.5). Mass continues south of the wing (y < -12.7) at about 11.0 m."},
+  "colour_samples_srgb": {"P1_upper_band_median": [163, 97, 83], "render_upper_band_median": [151, 120, 111], "P1_left_pier_median": [171, 103, 82], "render_left_pier_median": [155, 120, 111], "aerial_roof_median": [107, 103, 100], "render_roof_median": [152, 155, 162], "file": "cache colour_samples.json"},
+  "model_inspection": {"blender": "5.2.3", "objects": 688, "meshes": 687, "root": "AssetRoot_peirce_hall (identity, no parent)", "hidden_render_objects": 12, "libraries": 0, "external_images": 0, "visible_bounds": [[-19.755, -12.77, 0.0], [19.69, 12.77, 12.84]], "file": "cache rv/inspect.json"},
+  "matched_cameras": {"p1_match": "cam (-47.3, 3.6, 1.6), heading 90, pitch 2, f 414 px", "sv_match": "cam (58.6, 31.6, 2.5), heading 240, pitch 12, f 469 px on 1280x720 (verified on the connector shaft u 729 and NE corner u 674)", "aerial_lean": "orthographic, 16 deg northward lean, local x -32..32, y -24..28"},
+  "comparison_sheets": ["cmp_p1_vs_render.jpg", "cmp_pssign_vs_render.jpg", "cmp_scsv_vs_render.jpg", "cmp_scsv_zoom_ne_corner.jpg", "cmp_aerial_vs_render.jpg", "cmp_aerial_zoom_south_walls.jpg", "cmp_lidar_vs_model_heights.jpg", "evidence_sc_streetview_far_crops.jpg", "sheet_elevations.jpg", "sheet_views.jpg", "sheet_interior_presence.jpg", "sheet_sp_official.jpg"],
+  "coverage_file": "viewpoint_coverage.json"
+ }
+}

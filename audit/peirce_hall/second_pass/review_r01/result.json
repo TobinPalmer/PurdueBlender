@@ -1,0 +1,723 @@
+{
+  "building_id": "peirce_hall",
+  "revision": "r01",
+  "asset_path": "modular/buildings/peirce_hall.blend",
+  "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "asset_sha256_end_of_review": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "valid": true,
+  "reviewer": "Independent second-pass visual review agent",
+  "reviewed_at": "2026-12-07T07:57:10-05:00",
+  "review_type": "primary",
+  "review_mode": "exterior-only (brief 1.6)",
+  "score": 8.6,
+  "score_display": 8.6,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.25,
+      "deductions": [
+        {
+          "points": 0.3,
+          "reason": "North face east segment (x 7.2-17.3): the middle (second-floor) row is modelled as 6 blind recessed brick panels with sills; the reference shows 6 real tall white-framed windows (3+3), the same type as the east-face middle row. Known wrong window pattern on a public face (Stadium Mall / Stanley Coulter side).",
+          "evidence": "SC-SV research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png; camera-matched zoom cmp_scsv_zoom_ne_corner.jpg (photo u 683-724, middle row = dark glazed sashes with white frames); SC-N-FAR crops evidence_sc_streetview_far_crops.jpg",
+          "view": "sv_match, el_N, ne_eye, cu_ne"
+        },
+        {
+          "points": 0.15,
+          "reason": "Wing south face (y -12.7, x -3.7..3.7) is dressed as an exterior elevation (3 ground windows, 3 blind panels, 3 top windows, base course) although the measured mass continues south into the CL50 footprint (LiDAR about 11.0 m roof with 11.3-11.4 m parapet lines at x about -3.5 and 4.5 south of y -12.7). The face is a party wall, so these 9 openings are invented and would collide with CL50 in the campus scene.",
+          "evidence": "IndianaMap 2018 QL2 LiDAR clip vs model heightmap (cmp_lidar_vs_model_heights.jpg; cache lidar_compare.json); GIS PRCE ring; Esri aerial (cmp_aerial_vs_render.jpg: CL50 roof directly south of the wing roof, no exposed south wall)",
+          "view": "el_S, se_eye, sw_eye, roof_sw"
+        },
+        {
+          "points": 0.1,
+          "reason": "South-facing walls measured on the aerial do not match the modelled bay positions. Notch north wall: four-bay group at x about 5.3/6.8/8.4/9.9 (first bay about 0.8 m from the wing face) and three-bay group at about 13.6/15.3/16.8, versus model 6.2/7.8/9.4/11.0 and 14.0/15.65/17.3 (model 0.4-1.1 m too far east; more after the tile's 0.3-0.8 m eastward registration offset). The three-bay group reads as a distinct framed type with a second row of bright marks; the model gives all seven bays the same stack. Main south wall above the low zone: top windows at about -16.0/-14.4/-12.8 (pitch about 1.6 m) versus model -16.6/-14.6/-12.6 (pitch 2.0 m).",
+          "evidence": "Esri World Imagery tile (cache aerial_psyc_4326.jpg, local x -32..32, y -24..28); zoom cmp_aerial_zoom_south_walls.jpg with 1 m ticks; registration checked on the roof outline and wall-strip ends",
+          "view": "aerial_lean, el_S, cu_notch"
+        },
+        {
+          "points": 0.2,
+          "reason": "Supported points reduced for openings without photo coverage (about 45% of modelled openings): north face west-centre group at x -11.0..-8.0 (9 openings, labelled estimate), east face south group and most of the middle group, east and north-east ground rows (hidden by Stanley Coulter and hedges), wing east and west faces, projection south face (the aerial there shows a grey band with a pale edge rather than a windowed brick strip; inconclusive). Lack of evidence is not evidence of accuracy.",
+          "evidence": "viewpoint_coverage.json (gaps); change_log.md Assumptions; second_pass_findings.md labels A/E",
+          "view": "el_N, el_E, el_S, se_eye, cu_notch"
+        }
+      ],
+      "notes": "West face (27 openings) matches P1 exactly: 3 groups x 3 bays, pitch 1.54, ground double-hung with the louvred sash at y 7.16, blind middle panels with the shorter south group, 6-over-6 top windows. North-west group (door + windows, blind panels, top windows) and the east north group (real middle windows) agree with PS-SIGN and SC-SV. No slabs, voids or clipping visible through any glazing."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.3,
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Elevation character of the north-east segment: the west-face blind-panel motif is carried round onto the north face east segment, so that elevation reads like the west face instead of the three-storey window grid of the east face seen in SC-SV (the openings themselves are deducted under windows).",
+          "evidence": "SC-SV zoom cmp_scsv_zoom_ne_corner.jpg",
+          "view": "sv_match, ne_eye"
+        },
+        {
+          "points": 0.05,
+          "reason": "North service door at x -16.5: PS-SIGN shows a broad white surround and a large white louvre/panel taking roughly the upper half of the opening above a dark lower part; the model has a narrow frame and a small louvre strip (about one eighth of the height) over a full-height dark door. The blank brick between the corner and this bay also reads somewhat narrower in the photo than the modelled 2.7 m.",
+          "evidence": "PS-SIGN research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg, full-resolution grid crops (cache d_ps_n_low.jpg, d_ps_n_top.jpg, d_pssign_grid.jpg); cmp_pssign_vs_render.jpg",
+          "view": "cu_north_door, nw_eye, pssign_a"
+        },
+        {
+          "points": 0.1,
+          "reason": "Signature-level details on unphotographed elevations (north face centre, east face south part, notch, wing and projection faces) cannot be confirmed; they repeat the photographed module by analogy.",
+          "evidence": "viewpoint_coverage.json",
+          "view": "el_N, el_E, el_S"
+        }
+      ],
+      "notes": "Captured well: 3-bay window groups, blind recessed middle-row panels with pale stone sills (west and north-west), white double-hung windows with muntins, louvred sash, pale base course, mitred limestone coping, the one-storey louvre-screen enclosure with brick pier, pale pier and braced gate (P1 low-zone), the blank connector zone on the north face."
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Roof equipment incomplete and partly misplaced: LiDAR shows a 5-6 m long N-S rooftop element at x about -13, y about 4..10.5 (1.1-1.6 m above the membrane), also visible in the aerial as a chain of units, but the model has one AHU/fan box near y 9-10; the LiDAR stack/fan peak at about (-10.5, -2.5) is modelled at about (-12, -1.5..-2.25), about 1.5 m off.",
+          "evidence": "LiDAR heightmap comparison cmp_lidar_vs_model_heights.jpg and cache lidar_compare.json; aerial cmp_aerial_vs_render.jpg",
+          "view": "roof, roof_ne, roof_sw, aerial_lean"
+        },
+        {
+          "points": 0.05,
+          "reason": "South projection (x -9.5..-4.5, y -9..-7) is solid to coping height (model median 11.4 m) while LiDAR gives its roof at 10.94 m (median): about 0.45 m too tall, with no roof surface inside a parapet.",
+          "evidence": "cache lidar_compare.json zone 'projection' (LiDAR p50 10.94 vs model 11.40)",
+          "view": "roof_sw, el_S"
+        }
+      ],
+      "notes": "780-cell LiDAR comparison: median difference -0.03 m, p90 absolute 0.20 m; main roof 10.81 vs 10.83, wing 10.81 vs 10.86, low zone 3.10 vs 3.13, parapets 11.40 vs 11.25-11.38. Outline within +-0.11 m of the GIS ring; P1 matched view aligns floor heights, coping and base exactly."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.25,
+      "deductions": [
+        {
+          "points": 0.2,
+          "reason": "Brick colour: the rendered brick is a muted pink-brown while P1 (and PS-SIGN, SC-SV) show a saturated orange-red. Matched sunlit brick bands in the P1 frame: P1 median sRGB (163,97,83) upper band and (171,103,82) left pier vs render (151,120,111) and (155,120,111): about half the red chroma (R-G about 31-35 vs 66-68) and a pinker hue. Cross-check on the OFFICIAL sp_render eye_west view (Standard view transform, as the modeler's tools): wall brick (113,90,85) and (119,95,89), R/G about 1.25 vs 1.55-1.6 in P1. In close-up (glz_w_top) the individual brick units are near P1 (warm-pixel median 163,110,97), but the light, wide mortar joints pull the wall average to (170,131,120), so at normal viewing distance the wall reads pink-brown, whereas the real wall still reads (153-162, 95-105, 81-90) from 47 m.",
+          "evidence": "P1 research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg vs p1_match (cmp_p1_vs_render.jpg); cache colour_samples.json",
+          "view": "p1_match, cu_west_mid, cu_north_door, glz_e_mid"
+        },
+        {
+          "points": 0.05,
+          "reason": "Roof membrane renders light cool grey (152,155,162) while the aerial shows a mid-dark warm grey roof (mean 107,107,99; luma-median 107,103,100), clearly darker than the adjacent pavements and the white CL50 roof.",
+          "evidence": "Esri aerial vs aerial_lean, cache colour_samples.json",
+          "view": "aerial_lean, roof"
+        }
+      ],
+      "notes": "Correct material set and placement: brick, limestone coping, pale base course and sills, white frames and muntins, glass with blinds, light-grey louvre screen, black steel fence/gate."
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.95,
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Fidelity is uneven across views: west and north-west views match the references closely, but views from the south and south-east show the party-face openings on the wing, the aerial-offset notch bays and assumed projection/wing bays. No voids, clipping, black coplanar patches or slabs across windows were found; the four closed white blinds on the notch top row (deliberate, hiding the mural 0.5 m behind, change_log D10) look uniform but acceptable.",
+          "evidence": "review renders listed in reviewed_views; change_log.md D10",
+          "view": "el_S, se_eye, sw_eye, cu_notch, glz_w_top, glz_w_ground, glz_e_mid, glz_n_top"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "references": [
+      {
+        "id": "P1",
+        "path": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
+        "covers": "west face, near-frontal (478x310); low-zone screen",
+        "use": "matched view p1_match, window grid, rows, colours"
+      },
+      {
+        "id": "PS-SIGN",
+        "path": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg",
+        "covers": "west face north part and north face west segment, oblique from NW (2448x3264, 2014)",
+        "use": "north-west group, door, blank corner, west-face cross-check"
+      },
+      {
+        "id": "SC-SV",
+        "path": "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png",
+        "covers": "east face north group, NE corner, north face east segment (repo-stored image, 2017)",
+        "use": "camera-matched sv_match; middle-row window type"
+      },
+      {
+        "id": "SC-N-FAR",
+        "path": "Stanley Coulter dossier far street image (reviewer addition)",
+        "covers": "east face north and part of middle group",
+        "use": "cross-check of real middle-row windows"
+      },
+      {
+        "id": "AER",
+        "path": "Esri World Imagery tile from the CL50/SC/PSYC dossiers (cache aerial_psyc_4326.jpg)",
+        "covers": "roof, roof units, south-facing walls (lean about 16 deg N)",
+        "use": "notch and main south wall bays, roof colour, equipment"
+      },
+      {
+        "id": "LIDAR",
+        "path": "data/lidar/in2018_29951885_12.peirce_hall_clip.laz",
+        "covers": "heights of every roof zone",
+        "use": "780-cell heightmap comparison"
+      },
+      {
+        "id": "GIS",
+        "path": "audit/peirce_hall/second_pass/evidence/gis_rings_local.json",
+        "covers": "footprint",
+        "use": "footprint gate"
+      }
+    ],
+    "window_counts": [
+      {
+        "face": "West (x -19.65)",
+        "floor": "ground",
+        "reference": "P1",
+        "reference_count": "9 (3x3; louvred upper sash at y 7.16)",
+        "model_count": "9 (louvred sash at y 7.16)",
+        "result": "match"
+      },
+      {
+        "face": "West",
+        "floor": "second (middle)",
+        "reference": "P1",
+        "reference_count": "9 blind panels (south group shorter)",
+        "model_count": "9 blind panels (south group shorter)",
+        "result": "match"
+      },
+      {
+        "face": "West",
+        "floor": "third (top)",
+        "reference": "P1",
+        "reference_count": "9",
+        "model_count": "9",
+        "result": "match"
+      },
+      {
+        "face": "North, west segment NW group (x -16.5..-13.5)",
+        "floor": "ground",
+        "reference": "PS-SIGN",
+        "reference_count": "door (white louvre) + 2 windows visible",
+        "model_count": "door + 2 windows",
+        "result": "match (door detail differs)"
+      },
+      {
+        "face": "North, NW group",
+        "floor": "second",
+        "reference": "PS-SIGN",
+        "reference_count": "blind panels with sills (2 visible, third out of frame)",
+        "model_count": "3 blind panels",
+        "result": "match"
+      },
+      {
+        "face": "North, NW group",
+        "floor": "third",
+        "reference": "PS-SIGN",
+        "reference_count": "2 visible (third out of frame)",
+        "model_count": "3",
+        "result": "match"
+      },
+      {
+        "face": "North, west-centre group (x -11.0..-8.0)",
+        "floor": "all",
+        "reference": "none",
+        "reference_count": "no coverage",
+        "model_count": "3 / 3 blind / 3",
+        "result": "unverified (estimate)"
+      },
+      {
+        "face": "North, connector zone (x -4.67..4.67)",
+        "floor": "all",
+        "reference": "GIS + LiDAR (PSYC connector abuts)",
+        "reference_count": "0",
+        "model_count": "0",
+        "result": "match"
+      },
+      {
+        "face": "North, east segment (x 7.2-17.3)",
+        "floor": "ground",
+        "reference": "SC-SV (hidden by hedge)",
+        "reference_count": "not visible",
+        "model_count": "6",
+        "result": "unverified"
+      },
+      {
+        "face": "North, east segment",
+        "floor": "second",
+        "reference": "SC-SV",
+        "reference_count": "6 real glazed windows (3+3)",
+        "model_count": "6 blind panels",
+        "result": "MISMATCH (type)"
+      },
+      {
+        "face": "North, east segment",
+        "floor": "third",
+        "reference": "SC-SV",
+        "reference_count": "6 (3+3)",
+        "model_count": "6",
+        "result": "match"
+      },
+      {
+        "face": "East (x 19.65), north group",
+        "floor": "ground",
+        "reference": "SC-SV / SC-N-FAR (hidden)",
+        "reference_count": "not visible",
+        "model_count": "3",
+        "result": "unverified"
+      },
+      {
+        "face": "East, north group",
+        "floor": "second",
+        "reference": "SC-SV, SC-N-FAR",
+        "reference_count": "3 real tall windows",
+        "model_count": "3 real 9-over-9",
+        "result": "match"
+      },
+      {
+        "face": "East, north group",
+        "floor": "third",
+        "reference": "SC-SV, SC-N-FAR",
+        "reference_count": "3",
+        "model_count": "3",
+        "result": "match"
+      },
+      {
+        "face": "East, middle group",
+        "floor": "second/third",
+        "reference": "SC-N-FAR (partial)",
+        "reference_count": "real windows partly visible",
+        "model_count": "3 / 3",
+        "result": "partial match"
+      },
+      {
+        "face": "East, south group",
+        "floor": "all",
+        "reference": "none",
+        "reference_count": "no coverage",
+        "model_count": "3 / 3 / 3",
+        "result": "unverified (analogy)"
+      },
+      {
+        "face": "Notch north wall (y -6.5)",
+        "floor": "third",
+        "reference": "AER",
+        "reference_count": "7 (4 at about 5.3-9.9, 3 framed at about 13.6-16.8)",
+        "model_count": "7 (6.2-11.0, 14.0-17.3)",
+        "result": "count match, positions off 0.4-1.1 m"
+      },
+      {
+        "face": "Notch north wall",
+        "floor": "second",
+        "reference": "AER",
+        "reference_count": "three-bay group: bright marks (glazing or sills); four-bay group: not visible",
+        "model_count": "7 blind panels",
+        "result": "uncertain"
+      },
+      {
+        "face": "Notch north wall",
+        "floor": "ground",
+        "reference": "AER (shadow / low element)",
+        "reference_count": "not visible",
+        "model_count": "7",
+        "result": "unverified"
+      },
+      {
+        "face": "Main south wall above low zone (y -7.0)",
+        "floor": "third",
+        "reference": "AER",
+        "reference_count": "3 at about -16.0/-14.4/-12.8",
+        "model_count": "3 at -16.6/-14.6/-12.6",
+        "result": "count match, pitch 2.0 vs about 1.6 m"
+      },
+      {
+        "face": "Main south wall above low zone",
+        "floor": "second",
+        "reference": "AER",
+        "reference_count": "faint sill marks",
+        "model_count": "3 blind panels",
+        "result": "plausible (low confidence)"
+      },
+      {
+        "face": "Projection south (y -9.0)",
+        "floor": "second/third",
+        "reference": "AER",
+        "reference_count": "no windowed brick strip discernible",
+        "model_count": "2 blind + 2 top",
+        "result": "uncertain"
+      },
+      {
+        "face": "Wing east (x 3.74)",
+        "floor": "all",
+        "reference": "none",
+        "reference_count": "no coverage",
+        "model_count": "1 / 1 blind / 1",
+        "result": "unverified"
+      },
+      {
+        "face": "Wing west (x -3.7)",
+        "floor": "third",
+        "reference": "none",
+        "reference_count": "no coverage",
+        "model_count": "1 + 1 blind",
+        "result": "unverified"
+      },
+      {
+        "face": "Wing south (y -12.7)",
+        "floor": "all",
+        "reference": "LiDAR (mass continues into CL50)",
+        "reference_count": "0 expected (party wall)",
+        "model_count": "3 / 3 blind / 3 + base",
+        "result": "MISMATCH (invented)"
+      },
+      {
+        "face": "Low zone west side",
+        "floor": "ground",
+        "reference": "P1",
+        "reference_count": "grey louvre screen, brick pier, pale pier, fence and gate",
+        "model_count": "same",
+        "result": "match"
+      }
+    ],
+    "lidar": {
+      "cells": 780,
+      "median_diff_m": -0.026,
+      "mean_abs_m": 0.217,
+      "p90_abs_m": 0.2,
+      "share_over_1m": 0.031,
+      "zones_lidar_vs_model_p50_m": {
+        "main_roof": [
+          10.83,
+          10.81
+        ],
+        "low_zone": [
+          3.13,
+          3.1
+        ],
+        "projection": [
+          10.94,
+          11.4
+        ],
+        "wing": [
+          10.86,
+          10.81
+        ],
+        "parapet_N": [
+          11.38,
+          11.4
+        ],
+        "parapet_W": [
+          11.37,
+          11.4
+        ],
+        "parapet_E": [
+          11.25,
+          11.4
+        ]
+      },
+      "notes": "Edge cells show 0.5-1 m LiDAR dilation on all sides (not a model error). Long N-S rooftop element at x about -13, y 4..10.5 missing; stack/fan peak at about (-10.5, -2.5). Mass continues south of the wing (y < -12.7) at about 11.0 m."
+    },
+    "colour_samples_srgb": {
+      "P1_upper_band_median": [
+        163,
+        97,
+        83
+      ],
+      "render_upper_band_median": [
+        151,
+        120,
+        111
+      ],
+      "P1_left_pier_median": [
+        171,
+        103,
+        82
+      ],
+      "render_left_pier_median": [
+        155,
+        120,
+        111
+      ],
+      "aerial_roof_median": [
+        107,
+        103,
+        100
+      ],
+      "render_roof_median": [
+        152,
+        155,
+        162
+      ],
+      "file": "cache colour_samples.json"
+    },
+    "model_inspection": {
+      "blender": "5.2.3",
+      "objects": 688,
+      "meshes": 687,
+      "root": "AssetRoot_peirce_hall (identity, no parent)",
+      "hidden_render_objects": 12,
+      "libraries": 0,
+      "external_images": 0,
+      "visible_bounds": [
+        [
+          -19.755,
+          -12.77,
+          0.0
+        ],
+        [
+          19.69,
+          12.77,
+          12.84
+        ]
+      ],
+      "file": "cache rv/inspect.json"
+    },
+    "matched_cameras": {
+      "p1_match": "cam (-47.3, 3.6, 1.6), heading 90, pitch 2, f 414 px",
+      "sv_match": "cam (58.6, 31.6, 2.5), heading 240, pitch 12, f 469 px on 1280x720 (verified on the connector shaft u 729 and NE corner u 674)",
+      "aerial_lean": "orthographic, 16 deg northward lean, local x -32..32, y -24..28"
+    },
+    "comparison_sheets": [
+      "cmp_p1_vs_render.jpg",
+      "cmp_pssign_vs_render.jpg",
+      "cmp_scsv_vs_render.jpg",
+      "cmp_scsv_zoom_ne_corner.jpg",
+      "cmp_aerial_vs_render.jpg",
+      "cmp_aerial_zoom_south_walls.jpg",
+      "cmp_lidar_vs_model_heights.jpg",
+      "evidence_sc_streetview_far_crops.jpg",
+      "sheet_elevations.jpg",
+      "sheet_views.jpg",
+      "sheet_interior_presence.jpg",
+      "sheet_sp_official.jpg"
+    ],
+    "coverage_file": "viewpoint_coverage.json",
+    "colour_check_official_views": {
+      "file": "cache colour_check2.json (script cache colour_check2.py)",
+      "P1_upper_band_mean": [
+        153.4,
+        95.3,
+        80.9
+      ],
+      "P1_pier_left_mean": [
+        162.2,
+        104.9,
+        89.5
+      ],
+      "sp_eye_west_band_mean": [
+        113.0,
+        90.1,
+        84.8
+      ],
+      "sp_eye_west_pier_mean": [
+        119.3,
+        94.8,
+        88.8
+      ],
+      "glz_w_top_brick_units_warm_median": [
+        163,
+        110,
+        97
+      ],
+      "glz_w_top_wall_mean_incl_mortar": [
+        170.0,
+        131.0,
+        119.8
+      ],
+      "note": "All review renders and sp_render use the Standard view transform (checked in review_render.py line 307 and sp_render.py line 51), so the difference is not an AgX artefact. The brick units are close to P1 in close-up; the light, wide mortar joints desaturate the wall average at viewing distance."
+    },
+    "cache_detail_crops": [
+      "cache d_ps_n_top.jpg",
+      "cache d_ps_n_low.jpg",
+      "cache d_ps_w.jpg",
+      "cache d_pssign_grid.jpg"
+    ],
+    "modeler_claims_verified": [
+      "D1 west-face P1 grid: verified (exact match, cmp_p1_vs_render.jpg)",
+      "D1 north-face west segment from PS-SIGN: verified at feature level; door detail differs",
+      "D1 north-face east segment from SC-SV: NOT verified; the middle row in SC-SV is glazed, the model has blind panels",
+      "D1 east face north group with real middle windows: verified (SC-SV, SC-N-FAR)",
+      "D2 canopy/steps removed: no source shows them; accepted",
+      "D3 connector/party zone blank: verified (GIS, LiDAR)",
+      "D4 low zone enclosure: verified against P1 and LiDAR (3.10/3.13 m)",
+      "D4 wing as a separate face rising above the low zone: the wing south face is a party wall per LiDAR (mass continues into CL50)",
+      "D5 roof 10.81 / coping 11.40: verified (LiDAR 10.83 / 11.37-11.38)",
+      "D6 roof units: partly verified; a long N-S element is missing and the stack is about 1.5 m off",
+      "D9 brick from P1 samples: brick units close in close-up, wall average not (mortar)",
+      "D10 closed blinds over the mural: accepted",
+      "D13 portability: verified",
+      "notch windows from AER: count verified, positions off 0.4-1.1 m"
+    ]
+  },
+  "reviewed_views": [
+    "sp/east.jpg",
+    "sp/eye_east.jpg",
+    "sp/eye_north.jpg",
+    "sp/eye_south.jpg",
+    "sp/eye_west.jpg",
+    "sp/north.jpg",
+    "sp/northeast.jpg",
+    "sp/northwest.jpg",
+    "sp/roof.jpg",
+    "sp/south.jpg",
+    "sp/southeast.jpg",
+    "sp/southwest.jpg",
+    "sp/west.jpg",
+    "views/el_N.jpg",
+    "views/el_E.jpg",
+    "views/el_S.jpg",
+    "views/el_W.jpg",
+    "views/ne_eye.jpg",
+    "views/nw_eye.jpg",
+    "views/se_eye.jpg",
+    "views/sw_eye.jpg",
+    "views/roof_ne.jpg",
+    "views/roof_sw.jpg",
+    "views/aerial_lean.jpg",
+    "views/p1_match.jpg",
+    "views/sv_match.jpg",
+    "views/pssign_a.jpg",
+    "views/pssign_b.jpg",
+    "views/cu_east.jpg",
+    "views/cu_lowzone.jpg",
+    "views/cu_ne.jpg",
+    "views/cu_north.jpg",
+    "views/cu_north_door.jpg",
+    "views/cu_notch.jpg",
+    "views/cu_west_mid.jpg",
+    "views/glz_e_mid.jpg",
+    "views/glz_n_top.jpg",
+    "views/glz_w_ground.jpg",
+    "views/glz_w_top.jpg",
+    "views/cut_x.jpg",
+    "views/cut_y.jpg",
+    "views/plan_z1.jpg",
+    "views/plan_z3.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "North face, east segment (x 7.2-17.3), middle row",
+      "priority": "high",
+      "problem": "6 blind recessed panels with sills; SC-SV shows 6 real tall white-framed glazed windows (3+3) like the east-face middle row.",
+      "required_correction": "Replace the 6 blind panels with real middle-row windows of the east-face type (tall white double-hung, same head/sill heights as the east middle row) at bay centres 7.96, 9.5, 11.04, 13.76, 15.3, 16.84; re-render the SC-SV matched view."
+    },
+    {
+      "facade_or_feature": "Brick material (all facades)",
+      "priority": "high",
+      "problem": "Wall brick reads muted pink-brown at viewing distance: P1 sunlit brick median about (163-171, 97-103, 82-83) sRGB vs render (151-155, 120, 111) in the P1-matched view; official sp_render eye_west (113-119, 90-95, 85-89), R/G about 1.25 vs 1.55-1.6. The brick units themselves are close to P1 in close-up; the light, wide mortar joints desaturate the wall average.",
+      "required_correction": "Darken/tint the mortar toward the brick (or narrow the joints) and raise the brick red chroma slightly, so that the wall AVERAGE in the P1-matched view lands near the P1 values (about 155-165, 95-105, 80-90); verify with a patch comparison on the P1-matched view and on sp_render eye_west."
+    },
+    {
+      "facade_or_feature": "Wing south face (y -12.7, x -3.7..3.7)",
+      "priority": "medium",
+      "problem": "Finished exterior elevation with 9 openings and a base course on a face that LiDAR shows continuing into the CL50 mass (party wall).",
+      "required_correction": "Make it a plain party wall (no windows, no blind panels, no base course) or remove the face where it abuts CL50; document the CL50 junction."
+    },
+    {
+      "facade_or_feature": "Notch north wall (y -6.5) and main south wall above the low zone (y -7.0)",
+      "priority": "medium",
+      "problem": "Aerial bay positions differ: notch four-bay group about 0.8-1.4 m further west (first bay about 0.8 m from the wing face), three-bay group about 0.4-0.9 m west and apparently a different framed type; main south wall pitch about 1.6 m, not 2.0 m.",
+      "required_correction": "Re-measure on the full-resolution aerial with an explicit registration (wing east face, east wall, roof outline as control); move the bays accordingly and give the three-bay group its own window type if the second row of marks is glazing; set the main south wall pitch to the measured value."
+    },
+    {
+      "facade_or_feature": "Roof equipment",
+      "priority": "medium",
+      "problem": "Missing 5-6 m long N-S rooftop element at x about -13, y about 4..10.5 (1.1-1.6 m high); stack/fan about 1.5 m off its LiDAR peak.",
+      "required_correction": "Model the long N-S unit/duct run along x about -13 from y about 4 to 10.5 at the LiDAR heights and move the stack/fan to about (-10.5, -2.5)."
+    },
+    {
+      "facade_or_feature": "South projection roof (x -9.5..-4.5, y -9..-7)",
+      "priority": "low",
+      "problem": "Solid to 11.4 m; LiDAR roof 10.94 m.",
+      "required_correction": "Drop the projection roof surface to about 10.9 m and keep the coping ring at its edges, as on the main roof."
+    },
+    {
+      "facade_or_feature": "Roof membrane",
+      "priority": "low",
+      "problem": "Light cool grey; aerial shows mid-dark warm grey.",
+      "required_correction": "Darken the membrane to a mid-dark warm grey (aerial sample mean about (107,107,99), luma-median (107,103,100), in the same tile exposure)."
+    },
+    {
+      "facade_or_feature": "North service door (x -16.5) and NW blank corner",
+      "priority": "low",
+      "problem": "PS-SIGN shows a broad white surround and a white louvre/panel over about the upper half of the opening; the model has a thin frame and a small louvre strip; corner blank zone reads slightly narrower in the photo.",
+      "required_correction": "Enlarge the white louvre/panel and the white surround to the PS-SIGN proportions; check the door width and the corner distance with a solved PS-SIGN camera."
+    },
+    {
+      "facade_or_feature": "Unphotographed bays (north face centre group, east face south/middle groups, east ground rows, wing east/west, projection south)",
+      "priority": "low",
+      "problem": "Modelled by analogy without photo evidence; the aerial over the projection shows no clear windowed brick strip.",
+      "required_correction": "Search further public sources (Purdue archives/facilities, CC-licensed photos from the CL50/PSYC/Stadium Mall sides); keep assumptions labelled; reconsider the projection south face treatment against the aerial."
+    }
+  ],
+  "uncertainties": [
+    "PS-SIGN is heavily obscured by branches: the north-west group was confirmed at feature level (door, blind panel with sill and top window in one column; blank brick corner; sill gap ratio about 0.18-0.2 as on the west face) but its exact spacing and the corner distance are only known to about +-0.4 m.",
+    "The Esri tile is registered about 4-5 m north and 0.3-0.8 m east of the model/GIS/LiDAR frame and its useful resolution is about 0.3 m: aerial bay positions are +-0.5 m and the middle-row marks of the notch three-bay group could be glazing or bright sills.",
+    "Projection south face: the aerial shows a grey band with a pale edge, not a windowed brick strip; inconclusive at this resolution, so it was treated as a coverage gap, not as a contradiction.",
+    "Brick colour depends on light and camera white balance; all three photos (P1 sun, PS-SIGN sun, SC-SV overcast) read redder than the renders under the sp_render lighting.",
+    "Wing south face: LiDAR at about 1 m spacing shows continuous mass and parapet lines south of y -12.7; a narrow gap at the junction cannot be excluded.",
+    "No photo shows the east ground row, the north-east ground row (hedge), the east south group, the north face centre-west group or the wing/projection faces. Five Wikimedia Commons API queries and two web searches found no further usable Peirce photographs.",
+    "Interior not scored (exterior-only mode); presence assessed from cutaways and glazing close-ups only."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "P1 (Purdue events page photo of the Peirce west face: PSYC left/north, CL50 right/south), PS-SIGN (Peirce from the NW beside Psychological Sciences), SC-SV and SC-N-FAR (east face from the SE of Stanley Coulter), the Esri aerial, the LiDAR clip and the GIS PRCE ring all locate the same building at the asset origin; the P1 matched view aligns the whole west-face grid (cmp_p1_vs_render.jpg)."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Frontal west photo (P1), oblique NW (PS-SIGN), NE (SC-SV, SC-N-FAR), aerial for roof and south-facing walls, LiDAR heights, GIS footprint. Gaps (north face centre, east face south part, wing/projection faces, east ground rows) are listed in viewpoint_coverage.json and reduce points; coverage is adequate for scoring, not for 10/10."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "North face east segment middle row: 6 blind panels in the model vs 6 real glazed windows in SC-SV, a known wrong window pattern that modular/AGENTS.md requires to be corrected regardless of the total. Also the wing south face openings contradict the LiDAR party-wall evidence."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Fresh open of the review copy (same SHA) in Blender 5.2.3 through run_blender.py: scene Building_peirce_hall loads, 688 objects (687 meshes + root empty), no errors (cache rv/inspect.json); sp_render opened the same copy (688 objects, bounds -19.755..19.69 x -12.77..12.77 x 0..12.84)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Asset_peirce_hall is linked in scene Building_peirce_hall; AssetRoot_peirce_hall has an identity matrix and no parent; all 688 collection objects descend from the root (n_not_under_root 0); child collection Interior_Interpretive holds 491 objects. The scene also holds QA camera/lights outside the asset collection (not part of the export)."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "bpy.data.libraries is empty; images are only 'Render Result' and 'Viewer Node' (no file paths); bpy.utils.blend_paths() returns []; render filepath reset to '//' (change_log D13)."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Visible bounds x -19.755..19.69, y -12.77..12.77 lie inside the manifest bounds (x +-19.909, y -13.008..15.34); the outline is within +-0.11 m of the GIS ring; the only element outside the ring cells is the 0.88 m notch block, which LiDAR confirms (0.85-0.90 m); heights match LiDAR (main roof 10.81 vs 10.83, low zone 3.10 vs 3.13)."
+    }
+  },
+  "all_gates_pass": false,
+  "acceptance_threshold": 9.5,
+  "target_score": 10.0,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "accepted": false,
+  "interior": {
+    "scored": false,
+    "presence": "partial",
+    "summary": "The first-pass interpretive interior is kept in the child collection Interior_Interpretive (491 objects): three floor plates at z 0.35/3.95/7.65 reshaped to the second-pass inner outline; on each floor room partitions, office and shared-table furniture, corridor benches, storage cabinets and door leaves; two stairs (two flights of 12 treads with landings); and a third-floor mural behind the closed notch top-row blinds. 12 objects (west spine and west room partitions and one storage cabinet per floor) are hidden with hide_render because they would cross the new envelope; this is recorded in change_log.md. There is no evidence-based layout, no interior_layout.md and no identified signature space, so the interior is not 'complete'. Through the glazing, floors, blinds and furniture read plausibly; no voids, black boxes, clipping, light leaks or slabs across windows were seen.",
+    "evidence": [
+      "cache rv/objects.json (Interior_Interpretive census)",
+      "change_log.md 'Interior items touched'",
+      "sheet_interior_presence.jpg"
+    ],
+    "reviewed_views": [
+      "views/cut_x.jpg",
+      "views/cut_y.jpg",
+      "views/plan_z1.jpg",
+      "views/plan_z3.jpg",
+      "views/glz_w_top.jpg",
+      "views/glz_w_ground.jpg",
+      "views/glz_e_mid.jpg",
+      "views/glz_n_top.jpg",
+      "sheet_interior_presence.jpg"
+    ],
+    "note": "Exterior-only review mode (brief 1.6): the interior is not scored and overall_accepted equals accepted."
+  },
+  "overall_accepted": false,
+  "evaluator": "audit/peirce_hall/second_pass/review_r01/evaluator.py",
+  "review_data_files": [
+    "review_data_1.json",
+    "review_data_2.json",
+    "review_data_3.json",
+    "review_data_4.json"
+  ]
+}

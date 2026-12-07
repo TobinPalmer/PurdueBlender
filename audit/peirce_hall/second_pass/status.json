@@ -12,15 +12,33 @@
     ],
     "checked_revision": "r00"
   },
-  "phase": "in_review",
+  "phase": "building",
   "current_revision": "r01",
   "current_asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
   "base_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
   "acceptance_threshold": 9.5,
   "target_score": 10.0,
   "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
-  "reviews": [],
-  "best_score": null,
+  "reviews": [
+    {
+      "revision": "r01",
+      "review_type": "primary",
+      "folder": "audit/peirce_hall/second_pass/review_r01",
+      "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+      "score": 8.6,
+      "category_awards": {"windows_and_openings": 2.25, "signature_details": 2.3, "proportions_massing_roof": 1.85, "materials_and_colour": 1.25, "consistency_across_views": 0.95},
+      "valid": true,
+      "accepted": false,
+      "all_gates_pass": false,
+      "gates_failed": ["no_unresolved_material_discrepancy"],
+      "interior_score": null,
+      "interior_accepted": null,
+      "interior_presence": "partial",
+      "reviewer_conversation_id": "6384768f-d554-45cf-ab75-acc0fc91e895",
+      "main_findings": "North-face east segment middle row should be glazed (SC-SV); brick wall average too pink (mortar); wing south face is a party wall; notch and main-south bay positions (aerial); missing N-S roof element and stack position (LiDAR); projection roof 10.94 m; darker warm membrane; north door surround/louvre (PS-SIGN)."
+    }
+  ],
+  "best_score": 8.6,
   "best_interior_score": null,
   "accepted": false,
   "confirmed": false,
@@ -33,5 +51,5 @@
     "First-pass grade 8.8 (first-pass review). The first pass put the P1 facade (and an unsupported canopy entrance and steps) on the north face; the second-pass reading is that P1 shows the WEST face with a 9-9-9 schedule in three groups of three per floor. See research/second_pass/buildings/peirce_hall/second_pass_findings.md.",
     "scene.render.filepath in the baseline is 'C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png' (not an image datablock); the r01 builder resets it to '//'."
   ],
-  "updated_at": "2026-12-07T10:47:00Z"
+  "updated_at": "2026-12-07T13:05:00Z"
 }
