@@ -1,5 +1,5 @@
 {
- "elapsed_s": 1.5,
+ "elapsed_s": 1.8,
  "objects": [
   {
    "name": "AssetRoot",
@@ -111,8 +111,8 @@
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1396,
-   "faces": 950,
+   "verts": 1420,
+   "faces": 968,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -131,8 +131,8 @@
    "name": "MTHW_Main_White",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 80,
-   "faces": 60,
+   "verts": 1164,
+   "faces": 837,
    "mats": [
     "MTHW_SP_White"
    ]
@@ -212,8 +212,8 @@
    "name": "MTHW_NorthWing_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 208,
-   "faces": 156,
+   "verts": 194,
+   "faces": 147,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -334,8 +334,8 @@
    "name": "Matthews Hall (MTHW)",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 990,
-   "faces": 637,
+   "verts": 1228,
+   "faces": 786,
    "mats": [
     "MTHW_SP_Brick",
     "MTHW_SP_Stone"
