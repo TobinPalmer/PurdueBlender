@@ -28,10 +28,12 @@
   "current_revision": "baseline",
   "current_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
   "pending_jobs": [
-    "r01 chain A (main lane, queued 14:45 EST, position 30): frozen builder build_agricultural_administration_building_second_pass_r01.py sha256 8b0e3990f69d (pin), build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
-    "r01 chain B (main lane, queued 14:45 EST, position 31): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), review views SW/roof/eye_*, 12 close-ups"
+    "r01 chain A (main lane, re-queued 17:35 EST after the 17:10 server restart; position 11 of 28 at 18:24): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:34 EST with the photo-based north centre, sha256 5a077197569b96bc20490b1a299b4f0af511a0cb81f92540f044b791561cf0d5 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
+    "r01 chain B (main lane, re-queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), review views SW/roof/eye_*, 13 close-ups (north_portal re-aimed, north_window added)"
   ],
-  "builder_dry_runs": ["express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8"],
+  "builder_dry_runs": ["express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
+    "express-lane in-memory builds 18:28-18:35 EST (r01 re-frozen builder, chain A --dry with the pin and chain B --dry): 20 objects (new AGAD_Inscription, 1176 verts), all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8; inscription orientation checked from exported vertices (reads left to right from the north)"],
+  "research_requests": ["REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum (photos ~2.3 m entablature vs dossier 3.01 m), (c) modillions 0.30 @ 0.60, (d) pediment width; awaiting ANSWER 2. r01 uses the dossier datum with the north composition mapped by 0.923 (fallback stated in the request)"],
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -41,5 +43,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T19:47:00Z"
+  "updated_at": "2026-12-07T23:40:00Z"
 }

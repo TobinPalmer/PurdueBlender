@@ -48,8 +48,12 @@ CLOSE_RES, CLOSE_SAMPLES = (900, 560), 16
 
 # Close-ups: name -> (camera xyz, target xyz, lens mm, what it shows).  Local metres; faces from the GIS ring.
 CLOSEUPS = {
-    'north_portal': ((1.02, 30.65, 1.7), (-1.98, 15.65, 5.0), 30,
-                     'E05 1908 columned portal, 8-riser stair + cheek walls, arched stair-hall window above'),
+    'north_portal': ((0.52, 26.65, 1.6), (-1.98, 15.65, 3.9), 30,
+                     'E05 portal: frame jambs, sidelights, columns, double door + transom, impost entablature, '
+                     'archivolt over the ERECTED / A.D. 1908. tympanum, 7-riser stair, cheek blocks, rails'),
+    'north_window': ((0.02, 27.65, 4.0), (-1.98, 14.65, 8.6), 40,
+                     'E05 upper frame: bracketed sill band, 3x4-light window + arch-head panel, segmental frame '
+                     'arch, keystone at the architrave'),
     'north_pediment': ((0.02, 44.65, 6.0), (-1.98, 14.65, 15.3), 60,
                        'E05 pediment: raking cornice + modillions, tympanum, acroterion, roof behind'),
     'east_portal_E2': ((42.95, 1.37, 1.7), (28.96, 4.37, 5.0), 24,
