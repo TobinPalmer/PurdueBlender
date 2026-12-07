@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\american_railway_building.blend",
+ "asset_sha256": "1e4150833241bdb78c74514c400bef7495a10940211db50e420b54416a08583f",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 306,
+ "mesh_count": 305,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -10.483,
+   11.447
+  ],
+  [
+   -9.918,
+   9.906
+  ],
+  [
+   0.0,
+   9.66
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

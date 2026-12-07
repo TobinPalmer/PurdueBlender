@@ -1,0 +1,462 @@
+{
+ "revision": "r01",
+ "base_asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+ "notes": [],
+ "context_scene": "Building_american_railway_building",
+ "scenes": [
+  "Building_american_railway_building"
+ ],
+ "removed_first_pass_exterior_objects": 402,
+ "kept_first_pass_interior_objects": 291,
+ "removed_libraries": [
+  "//..\\site\\foliage_library\\engineering_foliage_library.blend"
+ ],
+ "frame": {
+  "L": 15.85466274666689,
+  "W": 8.282116078126856,
+  "T": 0.4,
+  "rot_deg": 39.37181979057327,
+  "origin": [
+   -0.4781379699707031,
+   -0.6578778028488159
+  ]
+ },
+ "openings": [
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "door2",
+   "uc": 7.93,
+   "w": 1.78,
+   "zb": 0.0,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "rect",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "SW",
+   "kind": "rect",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "SW",
+   "kind": "arch",
+   "uc": 4.141058039063428,
+   "w": 1.52,
+   "zb": 3.48,
+   "zs": 5.43,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "NE",
+   "kind": "rect",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "NE",
+   "kind": "rect",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "NE",
+   "kind": "arch",
+   "uc": 4.141058039063428,
+   "w": 1.5,
+   "zb": 3.48,
+   "zs": 5.43,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.67
+  },
+  {
+   "face": "SW",
+   "kind": "ground",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "ground",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "door1",
+   "uc": 4.141058039063428,
+   "w": 1.0,
+   "zb": 0.18,
+   "zt": 2.38
+  },
+  {
+   "face": "NE",
+   "kind": "ground",
+   "uc": 1.91,
+   "w": 0.9,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NE",
+   "kind": "ground",
+   "uc": 4.14,
+   "w": 0.9,
+   "zb": 1.39,
+   "zt": 2.35
+  }
+ ],
+ "shell": {
+  "faces": 510,
+  "inner_faces": 21,
+  "openings_cut": 34
+ },
+ "lettering": {
+  "tablet_text_height": 0.1644518408268207,
+  "tablet_text_width": 4.95,
+  "date_height": 0.1270561621127321,
+  "date_width": 0.32
+ },
+ "slabs_remeshed": {
+  "RAIL_Interior_Ground_Floor": {
+   "old_bframe_bbox": [
+    -11.988302230834961,
+    13.434383392333984,
+    -11.915884017944336,
+    13.678150177001953
+   ],
+   "z": [
+    0.03999999910593033,
+    0.23999999463558197
+   ],
+   "new": "rectangle offset -0.395 from the outer wall planes"
+  },
+  "RAIL_Interior_Second_Floor": {
+   "old_bframe_bbox": [
+    -11.988302230834961,
+    13.434383392333984,
+    -11.915884017944336,
+    13.678150177001953
+   ],
+   "z": [
+    3.3299999237060547,
+    3.5199999809265137
+   ],
+   "new": "rectangle offset -0.395 from the outer wall planes"
+  }
+ },
+ "interior_nudges": [
+  {
+   "object": "RAIL_FocusBooth_Seat",
+   "shift_building_frame_m": [
+    0.0,
+    -0.154
+   ]
+  }
+ ],
+ "pendant_cords": 8,
+ "asset_path": "modular/buildings/american_railway_building.blend",
+ "asset_sha256": "1e4150833241bdb78c74514c400bef7495a10940211db50e420b54416a08583f",
+ "size_bytes": 538362,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\american_railway_building\\assets\\r01_1e4150833241.blend",
+ "objects_in_collection": 306,
+ "new_exterior_objects": [
+  "RAILX_Base_Stoop",
+  "RAILX_Date_1926",
+  "RAILX_Equipment_Yard_Estimate",
+  "RAILX_Glazing",
+  "RAILX_Lights_CardReader",
+  "RAILX_Limestone_Trim",
+  "RAILX_Pendant_Cords",
+  "RAILX_Roof_Membrane_Vents",
+  "RAILX_Rowlock_Arch_Rings",
+  "RAILX_Shell_Brick",
+  "RAILX_Soldier_Lintels",
+  "RAILX_Tablet_Inscription",
+  "RAILX_Upper_Ceiling",
+  "RAILX_Window_Door_Frames"
+ ],
+ "meshes": 305,
+ "materials": [
+  "RAIL | blue gray glazing",
+  "RAIL | charcoal furnishings",
+  "RAIL | clear interior glass",
+  "RAIL | dark bronze window frames",
+  "RAIL | light gray meeting chairs",
+  "RAIL | muted teal chair accent",
+  "RAIL | oak work surfaces",
+  "RAIL | planting",
+  "RAIL | sealed warm concrete",
+  "RAIL | warm LED diffuser",
+  "RAIL | warm off-white plaster",
+  "RAIL | white workstation laminate",
+  "RAIL2 | Brick running bond",
+  "RAIL2 | Brick unit A",
+  "RAIL2 | Brick unit B",
+  "RAIL2 | Brick unit C",
+  "RAIL2 | Concrete",
+  "RAIL2 | Door mat",
+  "RAIL2 | Fence dark bronze",
+  "RAIL2 | Frame dark bronze",
+  "RAIL2 | Glass clear dark",
+  "RAIL2 | Glass film pale green",
+  "RAIL2 | Glass frosted mint",
+  "RAIL2 | Limestone",
+  "RAIL2 | Limestone incised letter shadow",
+  "RAIL2 | Metal dark grille",
+  "RAIL2 | Metal light grey",
+  "RAIL2 | Mortar",
+  "RAIL2 | Plaster",
+  "RAIL2 | Roof membrane",
+  "RAIL2 | Sign white"
+ ],
+ "libraries": [],
+ "images": [],
+ "world_bounds": {
+  "min": [
+   -10.482768058776855,
+   -9.918231010437012,
+   0.0
+  ],
+  "max": [
+   11.447237014770508,
+   9.905872344970703,
+   9.65999984741211
+  ]
+ }
+}
