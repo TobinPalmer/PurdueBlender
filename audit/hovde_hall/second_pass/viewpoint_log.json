@@ -1,0 +1,15 @@
+{
+ "building_id": "hovde_hall",
+ "frames": "local: metres, +X east, +Y north (manifest placement origin). uv: u = (x,y).(-0.6334,0.7738) toward NW, v = (x,y).(0.7738,0.6334) toward the NE front. Heading = compass bearing of the view direction.",
+ "viewpoints": [
+  {"ref": "commons:Frederick L Hovde Hall of Administration Purdue University 2016 02.jpg", "camera_uv": [19.47, 62.0], "eye_z": 1.6, "heading_deg": 230.7, "focal": "about 4300-4580 px at 3840 px width", "faces": ["NE front", "portico", "both wings"], "matched_render": "r01 comparisons: herzog02"},
+  {"ref": "commons:Frederick L Hovde Hall of Administration Purdue University 2016 01.jpg", "camera_uv": [30.03, 60.67], "eye_z": 1.6, "heading_deg": 222.0, "focal": "34 mm full frame", "faces": ["NE front, NW half"], "matched_render": "r01 comparisons: herzog01"},
+  {"ref": "dossier:streetview_southeast_rear_oblique_2019", "camera_uv": [-25.66, -39.45], "eye_z": 2.5, "heading_deg": 29.33, "focal": "about 469 px at 1280x720", "faces": ["SW rear", "SE rear pavilion", "rear projection"], "matched_render": "r01 comparisons: rear2019"},
+  {"ref": "dossier:streetview_front_southeast_oblique_2017", "camera_uv": [-36.43, 26.69], "eye_z": 2.5, "heading_deg": 300.0, "focal": "estimated 60 deg horizontal", "faces": ["SE end", "SE front pavilion"], "matched_render": "r01 comparisons: se2017"},
+  {"ref": "dossier:streetview_northwest_rear_oblique_2009", "camera_uv": [75.27, -37.2], "eye_z": 2.5, "heading_deg": 102.4, "focal": "estimated 60 deg horizontal", "faces": ["NW end", "NW rear pavilion"], "matched_render": "r01 comparisons: nw2009"},
+  {"ref": "earchives:pbuildings/601", "camera_uv": "about (-45, 55), estimated from the photo", "eye_z": 1.7, "heading_deg": "about 255", "faces": ["portico SE side", "SE wing front", "SE pavilion"], "matched_render": "r01 comparisons: e601"},
+  {"ref": "earchives:pbuildings/603", "camera_uv": "about (27, 24), on the stair NW of the axis, estimated", "eye_z": 3.0, "heading_deg": "about 170", "faces": ["grand stair", "colonnade", "SE wing front"], "matched_render": "r01 comparisons: e603"},
+  {"ref": "earchives:pbuildings/604", "camera_uv": "about (85, 25), estimated", "eye_z": 1.7, "heading_deg": "about 130", "faces": ["NW end face"], "matched_render": "r01 comparisons: e604"},
+  {"ref": "earchives:pada/197", "camera": "inside the Trustees' Room, eye height, looking along the table", "faces": ["Trustees' Room"], "matched_render": "r01 interior: trustees"}
+ ]
+}

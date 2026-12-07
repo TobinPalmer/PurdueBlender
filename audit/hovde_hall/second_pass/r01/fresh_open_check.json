@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hovde_hall.blend",
+ "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 497,
+ "mesh_count": 489,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -43.544,
+   18.202
+  ],
+  [
+   -19.521,
+   49.124
+  ],
+  [
+   0.0,
+   20.74
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

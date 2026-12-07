@@ -118,3 +118,13 @@ Use Commons daylight and the 2015 front for warm pale stone, smooth shafts with 
 Purdue Archives lists **Office of the Architect records, Executive Building (Student Services and Administration / Hovde Hall), 1936–1940, Folder 17** in its [container record](https://archives.lib.purdue.edu/repositories/2/top_containers/4868). Its institutional description identifies construction records and blueprints in the wider collection. The finding aid was readable through web research; the underlying drawings were **not** accessed or inspected, and the record is a follow-up lead rather than acquired elevations. Broad searches otherwise returned many front views and unrelated Elliott buildings, which do not resolve Hovde's rear connection.
 
 For later authorized construction: preserve the registered bar and front projection, establish different level/opening families, place six actual round columns and three differing entrance groups, fit the back-wall window bays and pediment, then lay out wing/end/rear openings from their own sources. Verify the Hovde–Elliott boundary before adding any shared connection. Remaining high-impact gaps are current rear/northwest and bridge close views, complete wing/end opening counts, measured profiles and roof services/planes. **Advance to rank 7, Electrical Engineering / Brown Family Hall**, retaining this unfinished evidence honestly.
+
+## Second pass (Rossen batch, 2026-12-07)
+
+The second-pass agent re-measured the building from the GIS ring, the 2018 Indiana LiDAR tile and the calibrated Herzog 2016 02 photograph, and added the Purdue e-Archives photographs (analysis only) and the CC/PD Commons photographs. Read these files together with this dossier:
+
+- [second_pass_findings.md](second_pass_findings.md): building frame, measured footprint in (u, v), LiDAR heights, calibrated elevations of the wings, pavilions, end faces, portico and grand stair, and the later calibration updates (portico face 13.6 m, central entablature 14.15-16.67, two-deck roof with cross gable, rear stair window, portico side faces).
+- [interior_layout.md](interior_layout.md): floor levels (F03 set at 11.60 behind the belt course, a documented deviation from the GIS attribute) and the estimated interior layout (corridor plan, lobby, main stair hall, President's office, Trustees' Room, secondary stairs), with the interior photo evidence.
+- `audit/hovde_hall/second_pass/`: `reference_index.json` (59 sources), `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`, `change_log.md` and the review folders.
+
+The Office of the Architect drawings lead above was not accessed; no public floor plan was found, so the interior layout remains an estimate.
