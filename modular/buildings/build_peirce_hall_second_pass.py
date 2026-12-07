@@ -751,16 +751,27 @@ U = "Peirce2 unit light grey"
 # r02b: the LiDAR cells sit ~0.5 m east of the GIS outline. The 2018 nadir and 2023 south-lean orthos, registered to the
 # roof edges (cache r02_evidence/ortho2018, tools/ortho_overlay.py), put the north-west chain tops at x -14.45..-13.0,
 # y ~3.1..9.8 (the dark patch north of it is its shadow): chain moved 0.45 m west, y kept. Heights stay LiDAR.
+# r02b (RESEARCH ANSWER 9, dossier fdef89e3, ORTHO-2013 3-in leaf-off registered to the same coping edges): three
+# contiguous curb units along x -14.45..-13.00: south box y 3.5..5.7, middle curb y 6.1..7.8, north mushroom
+# exhaust hood y 8.4..9.9 (no duct run). LiDAR chain heights 11.9..12.84; the middle top (11.90) and the hood
+# stem/cap split are estimates.
 DXW = -0.45
-units.box(-14.0 + DXW, -12.5 + DXW, 8.2, 9.8, ROOF, 12.30, U)
-units.cyl(-13.25 + DXW, 9.0, 0.36, 12.30, 12.84, U)
-units.box(-14.1 + DXW, -12.4 + DXW, 8.1, 9.9, ROOF, ROOF + 0.15, "Peirce2 concrete")          # curb
-units.box(-14.1 + DXW, -12.6 + DXW, 3.6, 5.6, ROOF + 0.10, ROOF + 1.50, U)                   # south unit
-units.box(-14.2 + DXW, -12.5 + DXW, 3.5, 5.7, ROOF, ROOF + 0.15, "Peirce2 concrete")
-units.box(-13.75 + DXW, -12.95 + DXW, 5.55, 8.25, ROOF, ROOF + 0.90, U)                      # duct run
-# north-east curb unit: orthos x ~3.4..4.7 (~1.2 x 1.6 m top), LiDAR top 11.55
+CX0, CX1 = -14.45, -13.00
+units.box(CX0 - 0.10, CX1 + 0.10, 8.3, 10.0, ROOF, ROOF + 0.15, "Peirce2 concrete")           # north curb
+units.box(CX0, CX1, 8.4, 9.9, ROOF + 0.10, ROOF + 0.55, U)                                  # hood base
+units.cyl(-13.725, 9.15, 0.45, ROOF + 0.50, 12.30, U)                                      # hood stem
+units.cyl(-13.725, 9.15, 0.72, 12.30, 12.55, U)                                            # mushroom cap
+units.cyl(-13.725, 9.15, 0.30, 12.50, 12.84, U)                                            # motor dome (LiDAR top)
+units.box(CX0 - 0.10, CX1 + 0.10, 6.0, 7.9, ROOF, ROOF + 0.15, "Peirce2 concrete")            # middle curb
+units.box(CX0, CX1, 6.1, 7.8, ROOF + 0.10, 11.90, U)                                        # middle unit
+units.box(CX0, CX1, 3.6, 5.6, ROOF + 0.10, ROOF + 1.50, U)                                  # south unit
+units.box(CX0 - 0.10, CX1 + 0.10, 3.5, 5.7, ROOF, ROOF + 0.15, "Peirce2 concrete")            # south curb
+# north-east curb unit: orthos x ~3.4..4.7 (~1.2 x 1.6 m top), LiDAR top 11.55; ORTHO-2013 adds a lower white hood
+# (~1.0 x 1.0 m) against its south face (y ~7.4..8.4) and a thin vent mast at its north-west corner (heights estimates)
 units.box(3.4, 4.6, 8.4, 10.0, ROOF, 11.55, U)
 units.box(3.32, 4.68, 8.32, 10.08, ROOF, ROOF + 0.12, "Peirce2 concrete")
+units.box(3.5, 4.5, 7.4, 8.30, ROOF, 11.40, "Peirce2 window frame white")                  # low south hood
+units.cyl(3.48, 9.92, 0.05, 11.50, 12.15, "Peirce2 window frame white")                    # vent mast
 # exhaust fan ~1.4 m square (orthos), hood top 12.65 (LiDAR); its pipe runs on stands along x -10.9, over the
 # main-south coping (2018 nadir, 2023 south-lean) and down that wall to the low roof (2023: faint line on the wall,
 # 2018: relief line over the low roof; the drop is an estimate)
