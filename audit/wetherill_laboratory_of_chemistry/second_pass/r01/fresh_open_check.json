@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+ "asset_sha256": "08372398488fd8496873ecec2728452204e0c2de349925ff5fb8f681ca83ad5c",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 229,
+ "mesh_count": 212,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -39.325,
+   39.373
+  ],
+  [
+   -38.047,
+   31.785
+  ],
+  [
+   -0.62,
+   22.6
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

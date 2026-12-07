@@ -1,0 +1,79 @@
+# Wetherill Laboratory of Chemistry: second-pass change log (Rossen batch)
+
+Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`
+(exact copy `cache/wetherill_laboratory_of_chemistry/assets/base_e94d053c69ce.blend`; recoverable from git history).
+
+## r01 (2026-12-07)
+
+- **Asset SHA-256:** `__R01_SHA__` (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, __R01_MB__ MB, compressed).
+  Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01___R01_SHA12__.blend`.
+- **Builder:** `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py` (+ copy `..._second_pass_r01.py`),
+  assembled from `audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/` by `tools/assemble_builder.py`
+  (static checks: duplicate defs, undefined globals, call signatures). It opens the base asset (SHA-checked), so the
+  first-pass interior objects are carried forward by name.
+- **Fresh-open check:** `r01/fresh_open_check.json`.
+
+### What changed
+
+**Exterior (rebuilt from the second-pass research; the first-pass shell was deleted):**
+
+- 186 first-pass shell objects deleted (perimeter walls, simple window grids, cornice, entry, reliefs, text, roof
+  pieces); 176 first-pass objects kept, 76 of them rebuilt by name with new geometry.
+- Footprint follows the measured Purdue GIS ring (`research_notes.md`, "Footprint ring"): south wings at y -28.3,
+  central pavilion projecting to y -31.0 (x -14.1..14.5), north service recess (x -17.7..17.4, y 28.4-28.6), east wall
+  with the Brown connector abutment, building frame turned 0.38 deg CCW as measured. The first pass was a simplified
+  box (x -39.60..39.47, y -36.29..32.03, top 19.04 m); r01 bounds are x -39.33..39.37, y -38.05..31.79, z -0.62..22.60
+  (the extra y on the south is the entrance stair to y -38, the extra height is the penthouse/stacks measured by LiDAR at
+  ~22 m; the outer walls are on the measured ring, plus the 0.66 m copper cornice).
+- Levels from the projective height fit of the north street-view photo and LiDAR: window rows D/C/B/A
+  (sills -0.24 / 3.31 / 7.34 / 11.37, heads 1.62 / 5.70 / 9.72 / 13.37), cornice 14.2-14.9, red tile hipped perimeter
+  band 14.9 -> curb 18.0 (6 m wide, hips at the corners and over the pavilion), flat roof 17.5, light wells (W court
+  roof 3.3, WTHR 200 roof 11.3, E court 3.5-5.2 with its raised middle).
+- Per-face opening schedules from the photos: south wings 7 + 7 window columns (pitch ~3.17 m) with limestone strips,
+  name panels (BUNSEN, CURIE, DALTON on the east wing; FARADAY, GIBBS, PASTEUR, RAMSAY on the west wing, placement
+  assumed nearest the pavilion), quoined SW/SE corner bays; pavilion with 6 Ionic pilasters, 5 portico bays with relief
+  panels, frieze "WETHERILL CHEMISTRY LABORATORY", BOYLE / BERZELIUS end bays, rusticated base with 3 doors and the
+  entrance stair (landing +0.80-1.0, nine risers) with lamp posts; west facade with the pilastered SW section and 8
+  wing-type columns; north recess with 11 columns, louvers and the drive-under loading dock; NW/NE blocks 6 columns;
+  east face on the south-wing rhythm (estimate). 6/6 double-hung sashes with dark charcoal frames, limestone belts,
+  copper dentil cornice.
+- First-pass rooftop units re-levelled onto the 17.5 m flat roof (46 objects moved; units that stood over the light
+  wells were moved onto the roof deck).
+
+**Interior (kept and extended; no first-pass interior object removed):**
+
+- Floor slabs at the evidence-based levels (FFL -0.6 / 2.6 / 6.6 / 10.6 / 14.5), never crossing a window; ceilings,
+  corridor ring per the BCCE 2006 2nd-floor plan (south, west, east, north upper and north lower corridors) with
+  terrazzo floors, ceiling light strips and doors; ranges subdivided into lab suites and offices on the plan's partition
+  lines (partitions meet the outer walls only at piers).
+- Stairs S1 (central north), S2 (SW of WTHR 200), S3 (west), S5 (east), S6 (north near 230 A) with flights, landings,
+  rails and slab holes; elevator shaft and doors at the south corridor SE of WTHR 200.
+- Signature spaces: split-level main entrance (vestibule +0.80 behind the three portico doors, glazed screen, central
+  half flight up to the 2nd-floor lobby, side half flights down to the 1st floor, oak-panelled double-height lobby with
+  recessed lights; caffeine-molecule light sculpture re-hung in it); WTHR 200 lecture hall (17 curved tiers on arcs
+  centred north of the lecture bench, fixed seats with writing desks, two radial aisles in line with the plan's doors,
+  lecture bench with demonstration hood, chalkboards and projection screen, booth at the back, ceiling at 8.8 with light
+  panels); Leighty Commons on the 2nd floor (Catalyst Cafe counter, study tables, charging cubbies, multimedia display:
+  first-pass objects re-placed, 16 first-pass text objects placed); WTHR 120 under the east court and a lecture room under
+  the west court (WTHR 160/172, estimate).
+- Labs: rooms fitted from a kit (fit counts in the build log: 193 lab fit-outs, 12 offices): island benches
+  perpendicular to the windows and 0.9 m clear of the glass, with reagent shelves, cup sinks and goosenecks, bench
+  instruments and bottles; wall benches with shelving; bench fume hoods on the corridor-side wall with exhaust ducts;
+  stools; troffer lights; offices with desks; store racks. 5th-floor attic storey inside the roof band with knee walls
+  and the sloped ceiling.
+- Materials procedural only; no external images or linked libraries.
+
+### Evidence used
+
+`reference_index.json` (28 sources): Purdue GIS footprint, IN 2018 LiDAR, Esri z20 aerial, BCCE 2006 program 2nd-floor
+plan (georeferenced), Purdue front photo, OEP south-west view, street-view captures (north, NW, NE), Google Maps
+contributor photos (south names, far front, SE), Purdue Chemistry pages (Leighty Commons, accessibility tour, history).
+
+### Remaining uncertainties / known deviations
+
+- Basement not modelled (below grade, no plan).
+- The plan's SW stair (x -37.7..-35.1, y -20..-17.8) and SE stair (x 32.7..36.0, y -19.7..-17.8) are not modelled;
+  those slots are lab rooms in r01.
+- 1st, 3rd, 4th and 5th floor layouts extrapolated from the 2nd-floor plan; room uses (labs/offices) estimated.
+- West-wing name panel placement, east-face window pitch, NE block (assumed to mirror NW) and the WTHR 200 section are
+  estimates (see `discrepancy_checklist.md`).

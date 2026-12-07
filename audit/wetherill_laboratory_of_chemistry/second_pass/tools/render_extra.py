@@ -31,18 +31,18 @@ def Ln(n):
 
 
 # name: dict(kind, pos, tgt, lens | scale, res, spp, exp, cut, sun=(azimuth from north, elevation))
-INT = dict(kind='persp', res=(1200, 800), spp=48, exp=1.0, cut=None, sun=(200, 40))
+INT = dict(kind='persp', res=(1200, 800), spp=48, exp=2.0, cut=None, sun=(200, 40))
 EXT = dict(kind='persp', res=(1200, 800), spp=32, exp=0.0, cut=None, sun=(200, 40))
 VIEWS = {
-    'int_lobby': dict(INT, pos=(0.0, -29.9, 2.35), tgt=(0.0, -20.0, 4.3), lens=18),
+    'int_lobby': dict(INT, pos=(-3.6, -27.3, 2.45), tgt=(1.5, -21.0, 4.6), lens=18),
     'int_lobby_upper': dict(INT, pos=(3.4, -19.2, 4.2), tgt=(-1.5, -29.5, 2.4), lens=18),
-    'int_hall200': dict(INT, pos=(0.0, -16.3, 4.4), tgt=(0.0, 2.0, 0.8), lens=16),
+    'int_hall200': dict(INT, pos=(4.3, -15.7, 4.55), tgt=(-1.5, 3.0, 0.6), lens=16),
     'int_hall200_front': dict(INT, pos=(6.5, 4.0, 1.15), tgt=(-2.0, -12.0, 2.6), lens=16),
     'int_commons': dict(INT, pos=(5.6, -18.2, 4.2), tgt=(12.5, -27.5, 3.3), lens=18),
-    'int_room120': dict(INT, pos=(23.5, -4.2, 1.0), tgt=(13.0, -12.0, 0.6), lens=18),
-    'int_lab_n3': dict(INT, pos=(-10.1, 20.2, 8.2), tgt=(-5.2, 27.6, 7.6), lens=16),
-    'int_lab_w3': dict(INT, pos=(-30.1, -7.2, 8.2), tgt=(-37.2, 2.0, 7.6), lens=16),
-    'int_attic_a9': dict(INT, pos=(-24.2, 20.2, 16.1), tgt=(-6.0, 25.2, 15.6), lens=16),
+    'int_room120': dict(INT, pos=(22.0, -3.3, 1.05), tgt=(14.0, -13.0, 0.3), lens=18),
+    'int_lab_n3': dict(INT, pos=(-7.65, 20.0, 8.25), tgt=(-7.65, 27.6, 7.3), lens=18),
+    'int_lab_w3': dict(INT, pos=(-30.0, -2.51, 8.25), tgt=(-37.5, -6.5, 7.4), lens=18),
+    'int_attic_a9': dict(INT, pos=(-14.28, 20.05, 16.15), tgt=(-6.0, 24.8, 15.7), lens=16),
     'int_corridor_f3': dict(INT, pos=(-23.0, 18.65, 8.2), tgt=(20.0, 18.65, 7.9), lens=22),
     'glz_south_wing': dict(EXT, pos=(-25.5, -44.0, 1.7), tgt=(-25.5, -28.3, 6.0), lens=50),
     'glz_north': dict(EXT, pos=(2.0, 44.0, 1.7), tgt=(2.0, 28.5, 7.0), lens=50, sun=(320, 35)),

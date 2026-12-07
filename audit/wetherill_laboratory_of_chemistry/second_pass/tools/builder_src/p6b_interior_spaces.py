@@ -116,6 +116,14 @@ def build_lobby(B):
     # bronze dedication plaque and directory board on the vestibule walls
     lb.box(-W, -29.6, 1.9, -W + 0.03, -28.4, 2.7, 'bronze')
     lb.box(W - 0.03, -29.8, 1.6, W, -28.2, 2.8, 'wood_panel')
+    # recessed ceiling lights over the double-height entrance volume (ceiling = underside of the 3rd floor)
+    lt = B('WTHR2_Lobby_Lights')
+    zc = CEIL[2] - 0.01
+    for x in (-2.8, 2.8):
+        for y in (-29.3, -25.9, -22.5):
+            lt.box(x - 0.36, y - 0.36, zc - 0.03, x + 0.36, y + 0.36, zc, 'frame')
+            lt.poly([(x - 0.3, y - 0.3, zc - 0.035), (x + 0.3, y - 0.3, zc - 0.035), (x + 0.3, y + 0.3, zc - 0.035),
+                     (x - 0.3, y + 0.3, zc - 0.035)], 'light_panel', (0, 0, -1))
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
