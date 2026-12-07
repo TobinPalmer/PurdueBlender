@@ -132,7 +132,7 @@ def hall_row_z(i):
 def build_hall200(B):
     x0, y0, x1, y1 = HALL
     tf = B('WTHR2_Hall200_Tiers')
-    tf.box(HALL_X[0], HALL_X[1], -0.9, HALL_X[2], HALL_X[3], FFL[1], 'vinyl')
+    tf.box(HALL_X[0], HALL_X[1], ZB, HALL_X[2], HALL_X[3], FFL[1], 'vinyl')
     zp = FFL[1] + 0.15
     tf.box(x0, 0.7, FFL[1], x1, y1, zp, 'oak')                                   # lecture platform
     xs = [x0 + (x1 - x0) * k / 16.0 for k in range(17)]
@@ -324,12 +324,10 @@ def hang_sculpture():
     """Caffeine-molecule light sculpture: re-hung in the double-height entrance volume, 0.75 scale."""
     M4 = (Matrix.Translation(to_local((0.0, -27.2, 5.65))) @ Matrix.Rotation(THETA, 4, 'Z') @
           Matrix.Scale(0.75, 4) @ Matrix.Translation((0.0, 0.0, -5.6)))
-    n = 0
-    for o in list(bpy.data.objects):
-        if not o.name.startswith('Leighty_Commons_Molecular'):
-            continue
-        o.matrix_world = M4 @ o.matrix_world
-        n += 1
+    objs = [o for o in bpy.data.objects if o.name.startswith('Leighty_Commons_Molecular')]
+    apply_world(objs, M4)
+    n = len(objs)
+    for o in objs:
         for ms in o.material_slots:
             m = ms.material
             if m is None or m.node_tree is None:

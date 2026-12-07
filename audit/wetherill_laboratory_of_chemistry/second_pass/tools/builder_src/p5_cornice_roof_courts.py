@@ -27,7 +27,7 @@ COURTS = [  # name, x0, y0, x1, y1, court roof (top), floors with court windows
 COURT_ROWS = {2: (3.62, 5.70), 3: ROW_B, 4: ROW_A, 5: (15.15, 16.85)}
 # court walls start under the court roof: W and E courts at the 2nd-floor slab underside (the room
 # below gets a coffer up to the court roof), the hall well at the 1st-floor slab (WTHR 200 walls)
-COURT_WALL_Z0 = {'W': 2.25, 'H': -0.9, 'E': 2.25}
+COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
 HALL_DOORS_S = ((-5.4, -3.1), (3.3, 5.6))         # from the 2nd-floor corridor onto the top cross aisle
 HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north corridor onto the platform
 MONITOR = (18.0, -11.0, 23.0, -7.0, 3.5, 5.2)
@@ -205,6 +205,21 @@ UNIT_MOVES = {'01': (-20.0, 9.0), '02': (-27.0, -20.0), '03': (22.0, 8.5), '04':
 UNIT_LIFT = 1.15
 
 
+def apply_world(objs, T):
+    """Apply a world-space transform to a set of objects exactly once (parents and children together)."""
+    def depth(o):
+        d = 0
+        p = o.parent
+        while p is not None:
+            d += 1
+            p = p.parent
+        return d
+    tg = {o.name: T @ o.matrix_world.copy() for o in objs}
+    for o in sorted(objs, key=lambda o: (depth(o), o.name)):
+        o.matrix_world = tg[o.name]
+        bpy.context.view_layer.update()
+
+
 def move_rooftop_units():
     moved = 0
     for k in ['%02d' % i for i in range(1, 11)]:
@@ -221,9 +236,8 @@ def move_rooftop_units():
             t = to_local((UNIT_MOVES[k][0], UNIT_MOVES[k][1], 0.0))
             dx, dy = t[0] - cx, t[1] - cy
         T = Matrix.Translation((dx, dy, UNIT_LIFT))
-        for o in group:
-            o.matrix_world = T @ o.matrix_world
-            moved += 1
+        apply_world(group, T)
+        moved += len(group)
     log('rooftop objects moved:', moved)
 
 

@@ -16,7 +16,7 @@ ELEV = (10.025, -17.45, 12.5, -15.05)
 CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 19.6),
              (-26.95, 17.7, 26.45, 19.6), (-26.95, 5.75, 26.45, 8.7)]
 # name, hole box, run axis, floor-landing side (-1 = low end), mid-landing depth
-STAIRS = [('S1', (-1.3, 10.5, 1.3, 16.3), 'y', 1, 1.3),
+STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
           ('S3', (-38.0, 5.83, -33.0, 8.53), 'x', 1, 1.3),
           ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
@@ -25,7 +25,8 @@ S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.90
 W_CUTS = [-17.06, -7.76, 2.74, 5.83, 8.53, 11.74, 20.94]
 E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
-I_CUTS = [-26.95, -20.2, -13.55, -6.8, -1.3, 1.3, 6.8, 13.4, 20.0, 26.45]
+I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
+TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 and S5 stop at the 4th floor)
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
@@ -105,7 +106,7 @@ def corridor_lines(n):
     L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
     L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
     L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
-    inner = (-23.575, -16.875, -10.175, -4.05, 0.0, 4.05, 10.1, 16.7, 23.225)
+    inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
     L.append(('y', 17.7, -26.95, 26.45, [D(u) for u in inner]))
     L.append(('y', 19.6, -29.575, 29.675, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
                                                               15.67, 21.45, 27.3)]))
@@ -138,7 +139,7 @@ def suite_lines(n):
         y1 = 28.02 if -17.95 < x < 18.0 else 30.415
         L.append(('x', x, 19.675, y1))
     for x in I_CUTS[1:-1]:
-        if abs(x) > 1.31:
+        if x not in (-5.0, -2.4):
             L.append(('x', x, 8.775, 17.625))
     if n == 1:
         L.append(('y', -3.0, -26.95, -13.55))
@@ -165,21 +166,23 @@ def attic_lines():
     return L
 
 
-def core_lines():
-    """Stair and lift shaft walls (axis, c, a, b), repeated on every floor."""
-    return [('x', -1.3, 8.775, 17.625), ('x', 1.3, 8.775, 17.625), ('y', 10.425, -1.3, 1.3),       # S1
-            ('y', -11.5, -13.55, -9.95),                                                          # S2
-            ('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
-            ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                             # S5
-            ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),    # S6
-            ('x', 10.025, -17.45, -15.05), ('x', 12.5, -17.45, -15.05), ('y', -15.05, 10.025, 12.5)]
+def core_lines(n=1):
+    """Stair and lift shaft walls (axis, c, a, b) of floor n (S6 on the 5th floor is built separately)."""
+    L = [('x', -5.0, 8.775, 17.625), ('x', -2.4, 8.775, 17.625), ('y', 10.425, -5.0, -2.4),         # S1
+         ('y', -11.5, -13.55, -9.95),                                                             # S2
+         ('x', 10.025, -17.45, -15.05), ('x', 12.5, -17.45, -15.05), ('y', -15.05, 10.025, 12.5)]  # lift
+    if n < 5:
+        L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
+              ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                           # S5
+              ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35)]  # S6
+    return L
 
 
 def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [s[1] for s in STAIRS] + [ELEV]
+    H += [s[1] for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
     if n == 2:
         H.append(LOBBY)
     return H
@@ -212,12 +215,14 @@ def build_slabs(B):
     ey = [r[1] for r in CORRIDORS] + [r[3] for r in CORRIDORS]
     for n in range(1, 6):
         acc = B('WTHR_InteriorFloor_%d' % n)
-        z0, z1 = (-0.9, FFL[1]) if n == 1 else (CEIL[n - 1], FFL[n])
+        z0, z1 = (ZB, FFL[1]) if n == 1 else (CEIL[n - 1], FFL[n])
         slab_cells(acc, INNER, slab_holes(n), z0, z1, None, 'ceiling' if n > 1 else None, None, ex, ey,
                    top_fn=floor_mat, sides=False)
         if n == 1:
             continue
         for (nm, box, run, land, LD) in STAIRS:
+            if n == 5 and nm not in TOP_STAIRS:
+                continue
             side = {('y', 1): 'N', ('y', -1): 'S', ('x', 1): 'E', ('x', -1): 'W'}[(run, land)]
             hole_edge(acc, box, side, z0, z1)
         if n == 2:
@@ -248,7 +253,7 @@ def stair_flight_set(acc, rail, box, run, land, LD, z0, z1):
     for k in range(nr - 1):
         sa, sb = s_f + sg * k * tread, s_f + sg * (k + 1) * tread
         zt = z0 + (k + 1) * rise
-        sbox(sa, sb, w0, wm - 0.03, zt - rise - 0.18, zt)
+        sbox(sa, sb, w0, wm - 0.03, max(zt - rise - 0.18, ZB), zt)
         sa2, sb2 = s_land - sg * k * tread, s_land - sg * (k + 1) * tread
         zt2 = zm + (k + 1) * rise
         sbox(sa2, sb2, wm + 0.03, w1, zt2 - rise - 0.18, zt2)
@@ -264,12 +269,35 @@ def stair_flight_set(acc, rail, box, run, land, LD, z0, z1):
             rail.box(q[0] - 0.015, q[1] - 0.015, z, q[0] + 0.015, q[1] + 0.015, z + 0.95, 'steel')
 
 
+def well_guard(rail, box, run, land, LD, zf):
+    """Top landing of a stair that does not continue up: glass guard along the well and across the
+    open half over the flight below, with a steel cap."""
+    x0, y0, x1, y1 = box
+    a0, a1, w0, w1 = (y0, y1, x0, x1) if run == 'y' else (x0, x1, y0, y1)
+    s_f, s_far, sg = (a0, a1, 1) if land < 0 else (a1, a0, -1)
+    wm = (w0 + w1) / 2.0
+    s_land = s_far - sg * LD
+
+    def gbox(sa, sb, wa, wb, za, zb, mat):
+        if run == 'y':
+            rail.box(min(wa, wb), min(sa, sb), za, max(wa, wb), max(sa, sb), zb, mat)
+        else:
+            rail.box(min(sa, sb), min(wa, wb), za, max(sa, sb), max(wa, wb), zb, mat)
+    for (sa, sb, wa, wb) in ((s_f, s_land, wm - 0.03, wm + 0.03),
+                             (s_f + sg * 0.02, s_f + sg * 0.08, w0 + 0.02, wm - 0.03)):
+        gbox(sa, sb, wa, wb, zf, zf + 0.98, 'glass')
+        gbox(sa, sb, wa - 0.01, wb + 0.01, zf + 0.98, zf + 1.03, 'steel')
+
+
 def build_stairs_and_cores(B):
     for n in range(1, 6):
         tr = B('WTHR_StairTread_F%d' % n)
         rail = B('WTHR2_Stair_Rails')
         if n < 5:
             for (nm, box, run, land, LD) in STAIRS:
+                if n == 4 and nm not in TOP_STAIRS:
+                    well_guard(rail, box, run, land, LD, FFL[4])
+                    continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
         else:
             # roof-access stair to the penthouse (straight flight, 5th floor to the roof slab)
@@ -279,18 +307,20 @@ def build_stairs_and_cores(B):
                 y = 12.3 + k * 0.21
                 tr.box(15.0, y, FFL[5] + k * rise, 16.2, y + 0.21, FFL[5] + (k + 1) * rise, 'stair_tread')
             rail.beam((14.95, 12.3, FFL[5] + 0.95), (14.95, 15.66, Z_FLAT_U), 0.05, 0.05, 'steel')
-            # guard rails round the stair wells on the top floor
             for (nm, box, run, land, LD) in STAIRS:
-                x0, y0, x1, y1 = box
-                wm = (x0 + x1) / 2 if run == 'y' else (y0 + y1) / 2
-                if run == 'y':
-                    rail.box(wm - 0.03, y0, FFL[5], wm + 0.03, y1, FFL[5] + 1.0, 'glass')
-                else:
-                    rail.box(x0, wm - 0.03, FFL[5], x1, wm + 0.03, FFL[5] + 1.0, 'glass')
+                if nm in TOP_STAIRS:
+                    well_guard(rail, box, run, land, LD, FFL[5])
         cw = B('WTHR_StairCoreWall_F%d' % n)
-        z0 = -0.62 if n == 1 else FFL[n] - 0.35
-        for (axis, c, a, b) in core_lines():
+        z0 = ZB if n == 1 else FFL[n] - 0.35
+        for (axis, c, a, b) in core_lines(n):
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
+        if n == 5:
+            # S6 stands under the north roof slope: its walls follow the attic ceiling profile
+            prof = [(19.675, z0), (25.7, z0), (25.7, 16.226), (23.926, Z_FLAT_U), (19.675, Z_FLAT_U)]
+            for xc in (7.35, 10.35):
+                Face('x', xc, 1).prism(cw, prof, -0.1, 0.1, 'plaster')
+            Face('x', 7.45, 1).prism(cw, [(25.5, z0), (25.7, z0), (25.7, 16.226), (25.5, 16.33)], 0.0, 2.8,
+                                     'plaster')
         ed = B('WTHR_ElevatorDoor_F%d' % n)
         f = Face('y', -17.45, -1)
         f.box(ed, 10.78, 11.26, 0.04, 0.07, FFL[n], FFL[n] + 2.12, 'steel')

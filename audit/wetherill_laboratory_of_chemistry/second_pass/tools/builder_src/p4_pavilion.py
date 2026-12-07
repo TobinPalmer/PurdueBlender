@@ -195,7 +195,7 @@ def pavilion_mouldings(B):
 def entrance(B):
     """Entrance stairs (x +-5.9, 9 risers to the +0.80 landing), landing, retaining wall, cheeks, lamps, rails."""
     st = B('WTHR2_Entrance_Stairs')
-    st.box(-7.2, -38.0, -0.64, 7.2, -37.0, -0.60, 'concrete')
+    st.box(-7.2, -38.0, -0.62, 7.2, -37.0, -0.60, 'concrete')
     rise = 1.40 / 9
     for k in range(9):
         y0 = -37.0 + 0.4 * k
