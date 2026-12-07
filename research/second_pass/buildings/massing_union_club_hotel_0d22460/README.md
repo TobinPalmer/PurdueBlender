@@ -247,3 +247,30 @@ Measured from `MARR-EXT-01` (`marr01_nblock_e.jpg`), `FLICKR-52518027190` (`0.14
 
 - **Floors (`L01 sx = 1642, sy = 1806..1838`, `L02 sx = 1646, sy = 1818..1848`, `L03`, & `CDG u = 874..909`):** **Full 3-storey (`F1, F2, F3`) limestone-surrounded pair** (NOT `F2–F3` only — `L01` explicitly draws the F1 pair facing the open SE lawn north of `E_part`; `CDG` only lost F1 behind foreground tree foliage).
 - **Position & dimensions:** Centred between `F_bay` (`x = 21.65`) and `Tower SW` (`x = 24.50` in model / `25.0` on `L02`) at **`x = 23.08 m`** (in model `21.65..24.50` span; `23.39 m` on `L02`, **measured `±0.20 m`**), standard 1929/1939 pair (`lw = 0.72 m, gap = 0.20 m`) and standard sills/heads (**`F1: z = 1.00..2.90 m`, `F2: z = 4.20..6.00 m`, `F3: z = 7.30..8.95 m`**, matching `S_body E` across the `u = 852` corner in `CDG`).
+
+
+---
+
+## REQ 11 Follow-Up Clarifications & Corrections (Verified 2026-12-07)
+
+1. **`CantedBay` SW Splay & Light Width (REQ 11a — measured):**
+   - **GIS ring endpoints (`purdue_footprint_live_2026-10-30.geojson` `v38–v44`, measured `±0.05 m`):** The live UCH GIS ring includes the full symmetric SW splay down to `y = 0.00`: `[(4.71, 0.41), (4.71, 0.00), (4.50, 0.00), (3.53, 0.97), (3.53, 3.31), (4.50, 4.28), (4.70, 4.28)]`. Thus the true SW splay runs **`(3.53, 0.97) -> (4.50, 0.00)` (`1.37 m` long**, symmetric with NW splay `(3.53, 3.31) -> (4.50, 4.28)`, confirmed on 6x `L01–L03`). `partA` had `0.80 m` only because `CANTED` clipped `v41->v40` at `y = 0.41` (`(4.10, 0.41)`).
+   - **Corrected splay single-light width (`pano_b` 5x `34/88 × 1.372 m` + 6x `L02`, measured `±0.04 m`):** **`w = 0.58 m ± 0.04 m`** (`0.82 m` in `9e109186` over-counted diagonal wall thickness on `L02`), recessed in a **`0.05 m` ashlar stone reveal** (no wide projecting surround, since `CantedBay` is all ashlar limestone). Either extend `CANTED` to `(3.53, 0.97) -> (4.50, 0.00) -> (4.71, 0.00)` with `w = 0.58 m` on both splays, or if keeping the `y = 0.41` clip (`0.80 m`), `r02`'s `0.55 m` light is already within `0.03 m` of measured.
+
+2. **`CantedBay` Front Face Extent & Pair Centre (REQ 11b — measured):**
+   - **Front face corners (`GIS v41–v42` + 6x `L01–L03`, measured `±0.05 m`):** **`y = 0.97 .. 3.31 m`** at `x = 3.53 m` (`2.34 m` wide).
+   - **Front pair (`L01–L03` 6x `sx = 934..970`, mullion `sx = 952.0`, measured `±0.05 m`):** **Centred on the front face at `y = 2.14 m`** (`2.40 m` in `9e109186` carried a `+0.26 m` global-fit offset), with **`lw = 0.65 m ± 0.04 m`** and **`0.22 m ± 0.03 m`** central limestone mullion (`1.52 m` span `y = 1.38..2.90 m` + `0.05 m` ashlar reveal, leaving `0.36 m` solid limestone corner piers inside `0.97..3.31 m`).
+
+3. **`NorthBlock` North Face (`y = 119.35 m`) Recessed-Wall Window Schedule (REQ 11c — measured):**
+   - **Source (`L01` `img_9.png` anchored directly to `L01` `v05 = 6.59 m` at `sy = 1528.0` & `v06 = 32.20 m` at `sy = 1992.0`, `0.0552 m/px`, measured `±0.10 m`):** `L01` explicitly cuts all 6 exterior recessed-wall windows through the north masonry wall (`L02` omitted the north recessed window cuts, causing `9d4b8125`'s 1D scan to pick up the `11.30` step-back and `13.85` interior partition).
+   - **True 3 grouped pairs on `x = 11.21 .. 27.86 m` (`w = 1.05 m`, uniform `5.44 m` bay pitch, `1.71 m` intra-pair c-to-c):**
+     - **Grouped Pair 1:** **`(13.02, 14.73 m)`** — **first axis east of `N-NW` (`6.59..11.21`) is `x = 13.02 m ± 0.10 m`** (`1.29 m` clear east of the step-back).
+     - **Grouped Pair 2:** **`(18.48, 20.19 m) ± 0.10 m`**.
+     - **Grouped Pair 3:** **`(23.89, 25.60 m) ± 0.10 m`**.
+
+4. **`E_part` Roof Elevations Near `D_bay` (REQ 11d — measured):**
+   - `"4.5 m"` in `10(c)` was shorthand for the **`z = 4.00 m ± 0.05 m` flat west membrane valley strip** (`x = 21.35..23.60 m`, `LiDAR p50 = 3.99 m`) where `E_part` abuts `S_body`/`D_bay`.
+   - **Measured `E_part` roof (`GIS-aligned LiDAR` + `MARR-EXT-02`):** East eave (`x = 29.80 m`) **`z = 3.85 m ± 0.10 m`** (`MARR-EXT-02 = 3.94 m`); west membrane strip (`x = 21.35..23.60 m`) **`z = 4.00 m ± 0.05 m`**; slate ridge (`x = 26.65 m ± 0.15 m`) **`z = 7.15 m ± 0.08 m`** (`LiDAR p90/max = 7.18..7.22 m`, `MARR-EXT-02 = 7.10 m`, just below `D_bay`'s `F3` stone sill). `r02`'s `3.7 m` wall, `3.70–3.86 m` membrane, `3.8 m` eave, and `7.2 m` ridge already match within `0.14 m`.
+
+5. **`StairTower` Roof Deck — No Machine Room Box (REQ 11e — measured, remove box):**
+   - **2D `1 m × 1 m` GIS-aligned LiDAR grid (`159` pts) + 5x `Esri z20 N`:** Across the entire interior `x = 6.5..15.5 m, y = 78.0..81.2 m` (covering `9.0..14.0 × 78.2..81.5`), `LiDAR max_z` is uniformly **`20.29 .. 20.49 m`** (`p50 = 20.40 m`), while the `21.18..21.55 m` returns form a hollow perimeter ring ONLY along the outer `StairTower` parapet walls (`x = 4.55, 17.50; y = 76.74, 82.60`). `Esri z20 N` confirms an open flat membrane roof inside the `21.25 m` perimeter parapet (only a tiny `~1 × 1 m` white roof-hatch curb at `x ~ 6.5, y ~ 79.5, z = 20.86 m`). **Remove the `x 9.0–14.0, y 78.2–81.5` brick machine-room box.**
