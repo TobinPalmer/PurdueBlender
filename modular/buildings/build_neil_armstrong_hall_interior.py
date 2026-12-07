@@ -439,3 +439,223 @@ def make_templates():
     T["sink"] = template("Vanity", [("labtop", -1.8, -0.3, 0.82, 1.8, 0.3, 0.86), ("board", -1.8, 0.28, 1.0, 1.8, 0.3, 2.0)])
     T["sofa"] = template("Sofa", [("chair", -1.0, -0.4, 0.0, 1.0, 0.4, 0.42), ("chair", -1.0, 0.25, 0.42, 1.0, 0.4, 0.8)])
     return T
+
+
+
+# ================================================================ r09 layout (estimates are labelled in interior_layout.md)
+L1, L2, L3, W2 = 0.05, 5.95, 11.95, 8.25
+TH = 0.25                     # upper slabs: undersides 5.70 / 8.00 / 11.70 sit behind the floor-line transoms
+CEIL = {L1: 4.2, L2: 10.0, L3: 15.9}
+ROOF_IN = 16.65               # underside of the bar roof deck (membrane at 16.7)
+ATR_X, ATR_N = (-45.85, -22.0), -0.5          # atrium: curtain-wall ends .. glazed lab wall (purdue2007 photos)
+BALC = ((-48.0, -0.5), (-36.0, -6.5), (-45.85, -12.25))   # curved L2 balcony edge: Bezier p0, control, p1
+LOB_X, LOB_Y = -58.0, (3.0, 13.6)             # NW lobby void in the bar (x < LOB_X, LOB_Y[0] < y < LOB_Y[1])
+GAL_X = (-68.6, -58.6)                        # first-pass balcony slabs re-fitted as the gallery along the north glass
+COR_W, COR_E = (9.0, 11.8), (1.3, 4.1)        # corridors west / east of the core (Sensors 2020 fig. 4b / 7 plan)
+HB_X = (8.0, 30.0)                            # high-bay studio behind the loading dock (L1 + L2 double height)
+ELOB_X = 64.0                                 # east entrance lobby beyond this x
+CST = (-5.9, -1.0)                            # core stair origin (flights along +y)
+EST = (52.0, 6.0)                             # east stair origin (flights along +x)
+WH1_A, WH1_B = (5.6, 26.4), (2.1, 18.9)       # ARMS 1010 in the wing frame (a, b)
+WH2_A, WH2_B = (5.0, 20.5), (23.5, 39.0)      # second tiered hall (estimate)
+WCOR_B = (19.5, 22.5)                         # corridor A across the wing
+WST_B, WST_A = (22.5, 32.5), 3.3              # wing stair hall: double height behind the SW entrance window
+WLOB_A, WLOB_B = 21.8, 32.5                   # lobby part inside the wing (a > WLOB_A, b > WLOB_B)
+KIT = {   # kind: (pitch u, pitch v, half size u, half size v, [(template, du, dv, rot)])
+    "office": (2.8, 3.0, 0.85, 1.15, [("desk", 0.0, 0.0, 0.0), ("chair", 0.0, -0.75, 0.0)]),
+    "class": (2.4, 2.3, 0.95, 1.0, [("table", 0.0, 0.0, 0.0), ("chair", -0.45, -0.7, 0.0), ("chair", 0.45, -0.7, 0.0)]),
+    "lab": (4.8, 4.0, 1.85, 1.35, [("bench", 0.0, 0.0, 0.0), ("chair", -1.0, -1.1, 0.0), ("chair", 1.0, 1.1, math.pi)]),
+    "studio": (6.0, 3.6, 2.45, 1.25, [("longbench", 0.0, 0.0, 0.0), ("chair", -1.2, -0.95, 0.0), ("chair", 1.2, 0.95, math.pi)]),
+}
+
+
+def XL(c):
+    return (Vector((c, -300.0)), Vector((c, 300.0)))
+
+
+def YL(c):
+    return (Vector((-300.0, c)), Vector((300.0, c)))
+
+
+def AL(a):
+    return (V2(wpt(a, -150.0)), V2(wpt(a, 150.0)))
+
+
+def BL(b):
+    return (V2(wpt(-150.0, b)), V2(wpt(150.0, b)))
+
+
+def _dseg(p, A, B):
+    ab = B - A
+    t = max(0.0, min(1.0, (p - A).dot(ab) / ab.length_squared))
+    return (p - (A + ab * t)).length
+
+
+def offs(poly, ds):
+    """Offset edge k (P[k] -> P[k+1], counter-clockwise) inward by ds[k]; neighbours re-intersected."""
+    P = [V2(p) for p in poly]
+    n = len(P)
+    L = []
+    for k in range(n):
+        t = (P[(k + 1) % n] - P[k]).normalized()
+        L.append((P[k] + Vector((-t.y, t.x)) * ds[k], t))
+    out = []
+    for k in range(n):
+        (p, d), (q, e) = L[k - 1], L[k]
+        out.append(q if abs(d.x * e.y - d.y * e.x) < 1e-6 else V2(G["isect"](p, d, q, e)))
+    return out
+
+
+def piece(poly, cuts=(), ext=TH):
+    """Floor piece: exterior edges pulled in by ext (behind the glass, inside the brick); edges on cut lines kept."""
+    if not poly:
+        return []
+    P = [V2(p) for p in G["ccw"]([tuple(p) for p in poly])]
+    n = len(P)
+    ds = [0.0 if any(_dseg(P[k], A, B) < 2e-3 and _dseg(P[(k + 1) % n], A, B) < 2e-3 for A, B in cuts) else ext
+          for k in range(n)]
+    return offs(P, ds)
+
+
+def rect(x0, y0, x1, y1):
+    return [Vector((x0, y0)), Vector((x1, y0)), Vector((x1, y1)), Vector((x0, y1))]
+
+
+def wrect(a0, b0, a1, b1):
+    return [V2(wpt(a0, b0)), V2(wpt(a1, b0)), V2(wpt(a1, b1)), V2(wpt(a0, b1))]
+
+
+def cen(poly):
+    return sum((V2(p) for p in poly), Vector((0.0, 0.0))) / len(poly)
+
+
+def bar_line_x(y):
+    """x of the bar's straight west end line (BAR_NW - ENTRY_CORNER - (-55, -4)) at height y in plan."""
+    E, B6 = V2(G["BAR"][5]), V2(G["BAR"][6])
+    return B6.x + (E.x - B6.x) * (y - B6.y) / (E.y - B6.y)
+
+
+def balcony_poly():
+    B = G["BAR"]
+    cur = G["bezier"](BALC[2], BALC[1], BALC[0], 14)
+    return [V2(B[6]), V2(B[0])] + [V2(p) for p in cur] + [Vector((bar_line_x(ATR_N), ATR_N))]
+
+
+def wing_block():
+    B = G["BAR"]
+    return [V2(G["W_WB"]), V2(G["W_SB"]), V2(G["W_E"]), V2(B[0]), V2(B[6]), V2(B[5])]
+
+
+def sw_cuts():
+    B = G["BAR"]
+    return [(V2(B[5]), V2(B[6])), (V2(B[6]), V2(B[0]))]
+
+
+def bar_pieces(z):
+    """Bar floor plate at L2 / L3 as non-overlapping pieces: the atrium, the NW lobby and (L2) the high bay stay open."""
+    B, sw = G["BAR"], sw_cuts()
+    ps = []
+    if z == L2:
+        ps += [piece(xyclip(B, x0=ATR_X[1], x1=HB_X[0]), [XL(ATR_X[1]), XL(HB_X[0])]),
+               piece(xyclip(B, x0=HB_X[0], x1=HB_X[1], y0=COR_E[0]), [XL(HB_X[0]), XL(HB_X[1]), YL(COR_E[0])]),
+               piece(xyclip(B, x0=HB_X[1], x1=40.5), [XL(HB_X[1]), XL(40.5)])]
+    else:
+        ps.append(piece(xyclip(B, x0=ATR_X[1], x1=40.5), [XL(ATR_X[1]), XL(40.5)]))
+    ps.append(piece(xyclip(B, x0=40.5), [XL(40.5), (Vector((40.5, -12.5)), V2(B[1]))]))
+    ps.append(piece(xyclip(B, x0=-48.0, x1=ATR_X[1], y0=ATR_N), [XL(-48.0), XL(ATR_X[1]), YL(ATR_N)]))
+    if z == L2:
+        ps.append(balcony_poly())
+    ps.append(piece(xyclip(B, x0=GAL_X[1], x1=-48.0, y0=LOB_Y[1]), [XL(GAL_X[1]), XL(-48.0), YL(LOB_Y[1])] + sw))
+    ps.append(piece(xyclip(B, x0=LOB_X, x1=-48.0, y0=ATR_N, y1=LOB_Y[1]),
+                    [XL(LOB_X), XL(-48.0), YL(ATR_N), YL(LOB_Y[1])] + sw))
+    ps.append(piece(xyclip(B, x1=LOB_X, y0=ATR_N, y1=LOB_Y[0]), [XL(LOB_X), YL(ATR_N), YL(LOB_Y[0])] + sw))
+    return [p for p in ps if p]
+
+
+def wing_w2_pieces():
+    WB, sw = wing_block(), sw_cuts()
+    return [p for p in (
+        piece(abclip(WB, b1=WST_B[0]), [BL(WST_B[0])] + sw),
+        piece(abclip(WB, a0=WST_A, b0=WST_B[0], b1=WLOB_B), [AL(WST_A), BL(WST_B[0]), BL(WLOB_B)] + sw),
+        piece(abclip(WB, a1=WLOB_A, b0=WLOB_B), [AL(WLOB_A), BL(WLOB_B)] + sw)) if p]
+
+
+def se_piece():
+    return piece(xyclip(G["SE_WING"], y1=-12.5), [YL(-12.5)])
+
+
+def stair_holes():
+    return [rect(CST[0] - 0.05, CST[1], CST[0] + 3.25, CST[1] + 6.33), rect(EST[0], EST[1] - 0.05, EST[0] + 6.33, EST[1] + 3.25)]
+
+
+def floors(mb):
+    """All floor plates; holes go to the piece that holds them. Upper slab edges read as exposed concrete."""
+    B = G["BAR"]
+    slab(mb, [V2(p) for p in B], [], L1, top="terrazzo", th=0.05, label="bar_L1")
+    slab(mb, wing_block(), [], L1, top="terrazzo", th=0.05, label="wing_L1")
+    slab(mb, xyclip(G["SE_WING"], y1=-12.5), [], L1, top="terrazzo", th=0.05, label="se_L1")
+    for z in (L2, L3):
+        for k, p in enumerate(bar_pieces(z)):
+            hs = [h for h in stair_holes() if inpoly(cen(h), p)]
+            slab(mb, p, hs, z, top="polished", th=TH, edge="column", label="bar_%s_%d" % (("L2", "L3")[z > 6], k))
+    sp = se_piece()
+    slab(mb, sp, [[V2(q) for q in G["SE_STAIR_HOLE"]]], L2, top="polished", th=TH, edge="column", label="se_L2")
+    for k, p in enumerate(wing_w2_pieces()):
+        slab(mb, p, [], W2, top="carpet", th=TH, edge="column", label="wing_W2_%d" % k)
+
+
+def rug(mb, poly, z, mat="carpet", holes=()):
+    if poly:
+        G["poly_holes"](mb, mat, [tuple(V2(p)) for p in G["ccw"]([tuple(V2(p)) for p in poly])],
+                        [[tuple(V2(q)) for q in h] for h in holes], z + 0.012)
+
+
+def furnish(T, kind, poly, z, ax=(1.0, 0.0), holes=(), margin=0.6):
+    """Grid of furniture sets inside poly (each set's footprint plus margin must lie inside)."""
+    if not poly:
+        return 0
+    pu, pv, hu, hv, items = KIT[kind]
+    u = V2(ax).normalized()
+    v = Vector((-u.y, u.x))
+    P = [V2(p) for p in poly]
+    us, vs = [p.dot(u) for p in P], [p.dot(v) for p in P]
+    phi = math.atan2(u.y, u.x)
+    n = 0
+    uu = min(us) + margin + hu
+    while uu <= max(us) - margin - hu + 1e-6:
+        vv = min(vs) + margin + hv
+        while vv <= max(vs) - margin - hv + 1e-6:
+            c = u * uu + v * vv
+            if all(inpoly(c + u * su * (hu + margin) + v * sv * (hv + margin), P, holes) for su in (-1, 1) for sv in (-1, 1)):
+                for (tn, du, dv, r) in items:
+                    inst(G["T"][tn], kind, c + u * du + v * dv, phi + r, z)
+                n += 1
+            vv += pv
+        uu += pu
+    return n
+
+
+def straight_stair(mb, p0, d, w, z0, z1, n1, tread=0.28, land=2.0, mat="terrazzo"):
+    """Feature stair: two straight flights of n1 risers with a mid landing, glass balustrades with steel caps and
+    white stringers; it runs from p0 along d, w wide to the left of d, and ends at the upper slab edge."""
+    p0, d = V2(p0), V2(d).normalized()
+    nl = Vector((-d.y, d.x))
+    r = (z1 - z0) / (2 * n1)
+    Lf = (n1 - 1) * tread
+    for f in range(2):
+        s0, zb = f * (Lf + land), z0 + f * n1 * r
+        for i in range(n1 - 1):
+            zt = zb + (i + 1) * r
+            mb.box(mat, p0 + d * (s0 + i * tread), d, nl, tread, w, max(z0, zt - r - 0.14), zt)
+        za, ze = zb, zb + (n1 - 1) * r
+        for side in (0.0, w):
+            a, b = p0 + d * s0 + nl * side, p0 + d * (s0 + Lf) + nl * side
+            sloped_quad(mb, "intglass", a, b, za + r, ze + r, 1.0)
+            sloped_quad(mb, "stainless", a, b, za + r + 1.0, ze + r + 1.0, 0.05)
+            sloped_quad(mb, "whitepanel", a - nl * (0.02 if side == 0 else -0.02), b - nl * (0.02 if side == 0 else -0.02),
+                        za - 0.3, ze - 0.3, 0.42)
+    zl = z0 + n1 * r
+    mb.box(mat, p0 + d * Lf, d, nl, land, w, zl - 0.3, zl)
+    for side in (0.0, w):
+        sloped_quad(mb, "intglass", p0 + d * Lf + nl * side, p0 + d * (Lf + land) + nl * side, zl, zl, 1.0)
+    return 2 * Lf + land
