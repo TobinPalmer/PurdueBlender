@@ -353,7 +353,7 @@
    "retrieved": "2026-12-07",
    "capture_date": "post-2017 (after Siegesmund Library moved to WALC)",
    "shows": [
-    "post-2017 interior of F1 room 141 ('POTR Lab facility (POTR #141)'): medium warm tan/taupe striped carpet tiles (quarter-turn parquet), cream/beige painted gypsum walls with dark brown/charcoal vinyl cove base, white 2x4 suspended acoustic ceiling grid with recessed 2x4 flat-lens/parabolic fluorescent troffers in parallel rows, green-lettered ceiling exit sign, grey/blue metal workbenches with overhead pegboard/bin racks, 3D printer station, grey cubicles, whiteboards, and netted indoor aquatic robot pool"
+    "post-2017 interior of F1 room 141 ('POTR Lab facility (POTR #141)', ~1,200 SF portion occupied by SMART Lab until Fall 2025): medium warm tan/taupe striped carpet tiles (quarter-turn parquet), cream/beige painted gypsum walls with dark brown/charcoal vinyl cove base, white 2x4 suspended acoustic ceiling grid with recessed 2x4 flat-lens/parabolic fluorescent troffers in parallel rows, green-lettered ceiling exit sign, 12 desktop workstations, grey/blue metal workbenches with overhead pegboard/bin racks, 3D printer station, Intex indoor aquatic robot pool (3.0 x 2.0 x 0.84 m / 9'10\" x 6'6\" x 33\"), and safety-netted drone arena (5.0 x 3.5 x 2.5 m / 16' x 11' x 8')"
    ],
    "interior_spaces": [
     "F1 room 141"
@@ -377,7 +377,7 @@
     "west plaza deck (x 0.42-8.7, y 19.3-45.4): solid red-brown brick perimeter parapet wall topped by pale precast/limestone coping",
     "NW loading dock canopy (1H04) supported on square red-brick columns with recessed-panel cream precast fascia, plus red sloped metal enclosure (NW-R) at north corner",
     "west precast fin run (x 8.7, y -4.62..19.15): 14 modules with vertical fins, horizontal window hoods, recessed F2/F3 windows, and deep upper cornice",
-    "penthouse T cladding: tall N-S penthouse strip (x 27.3-39.9, y 11-43) is cream/buff ribbed precast concrete with continuous vertical fins (15 bays on west, 6 bays on south) and upper cornice band; lower west arm (4S04, x 15-27.3, y 31-39) is windowless red-brown brick with thin dark coping"
+    "penthouse T cladding: tall N-S penthouse strip (x 27.3-39.9, y 11-43) is cream/buff ribbed precast concrete with continuous vertical fins at ~1.80-1.83 m (6'-0\") pitch (19.86 native px vs 17.85 px for 1.6256 m main precast below; 18 bays / 19 fins incl. corners on west px 242..591.5, with 3 fins hidden behind 4S04 px 282..358; 7 bays / 8 fins incl. corners = 6 interior fins on south px 591.5..662.5) and upper cornice band; lower west arm (4S04, x 15-27.3, y 31-39) is windowless red-brown brick with thin dark coping"
    ],
    "viewpoint": {
     "local_xy_m": [
@@ -454,8 +454,8 @@
    "capture_date": "2022-2025 leaf-off",
    "shows": [
     "high-resolution leaf-off roof and site plan: main roof membrane, T-penthouse, NE and SE D-towers, 1S05 rounded SW stair roof",
-    "rooftop laboratory exhaust fan/stack clusters: 8-fan cluster at x 40-48, y 34-42; 2-fan pair at x 41-45, y 21-26; 3 units on NW roof x 13-16, y 28-35; 3 units on SW roof x 21-25, y 0-8; 2 units on N roof x 27-30, y 44-47",
-    "west plaza deck (x 0.42-8.7, y 19.3-45.4): 2-3 small deciduous trees in southern planter bed (y 19.3-26.6, px 440..495, py 650..720), E-W dividing curb at y ~26.6 (py 650), bare concrete northern deck with single rectangular white skylight/curb at x ~4.5, y ~32.8 (px 465, py 590), and sunken lightwell curb along x 7.1-8.7, y 22.8-31.0 (large evergreens south of y 16 at py 750..960 are ground-level trees)"
+    "rooftop laboratory exhaust fan/stack clusters (26 main-roof units verified at rms 0.13 m): 12-stack NE cluster at x 41.2-50.6, y 33.6-39.6; 4-stack 2x2 cluster at x 41.7/45.0, y 21.8/23.4; 1 fan at (41.5, 17.2); 4 units on SW roof x 19.6-23.6, y -1.0..5.6; 2 units on N roof x 26.1-28.3, y 44.6-44.8; 3 mushroom vents on W roof x 13.7-14.0, y 25.4/28.6/30.8 (plus small vent at 45.3, 8.1 and 3 small hatches on 4S04)",
+    "west plaza deck (x 0.42-8.7, y 19.3-45.4): 2-3 small deciduous trees in southern planter bed (y 19.3-26.6, px 440..495, py 650..720), E-W dividing curb at y ~26.6 (py 650), bare concrete northern deck with single rectangular white skylight/curb at x ~4.5, y ~32.8 (px 465, py 590), and raised brick planter curb along x 7.1-8.7, y 22.8-31.0 over basement room B049 (large evergreens south of y 16 at py 750..960 are ground-level trees)"
    ],
    "viewpoint": {
     "local_xy_m": [
