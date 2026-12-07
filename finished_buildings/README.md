@@ -25,3 +25,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Purdue University Student Health Center (PUSH) | `massing_student_health_center_push_1200c3b` | `revision_r06` | 8 |
 | Krannert Building (KRAN) | `krannert_building` | `revision_r04` | 8 |
 | St. Thomas Aquinas Center | `massing_st_thomas_aquinas_5535390` | `revision_r04` | 8 |
+| University Lutheran Church (ULu) | `massing_university_lutheran_church_20903f1` | `revision_r04` | 8 |
