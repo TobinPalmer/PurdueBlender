@@ -15,6 +15,8 @@ import sys
 REV = "r02"
 T_WALL = 0.40          # wall thickness, outer face on the footprint line
 GLASS_SET = 0.15       # glass plane behind the outer face
+PITCH = 0.9144         # strip-window pane module, 3 ft (research Round 3: pane counts / lengths)
+APRON_H = 0.541        # brick apron under every strip: soldier 0.203 / 2 stretchers 0.135 / soldier 0.203
 
 # ---------------------------------------------------------------- points
 RING = [
@@ -29,12 +31,19 @@ RING = [
 ]
 P = {"v%d" % i: xy for i, xy in enumerate(RING)}
 P.update({
-    "P_w": (-16.95, 11.985),      # on v7->v8
-    "S1": (4.7, -9.228),          # on D
-    "T32": (-1.75, -2.778),       # on D
+    "P_w": (-16.95, 11.985),      # on v7->v8 (r01 west wall point; unused since r02)
+    # r02 west wall after the 2020 demolition of the west bump (cam67 timeline, research
+    # Round 3): the wall steps out 1.29 m at y 6.67 (W_s1 on v4->P_w, v8 on W_s2->v9).
+    "W_s1": (-16.982, 6.67),
+    "W_s2": (-15.692, 6.67),
+    # r02 risers on D (estimate): L2/L3/L4 D strips have 10/19/28 panes (each storey adds
+    # 9 PITCH panes, ~0.30 m brick at the riser end); the Gateway p24 photo puts the L2
+    # riser near x 3.4.  The 45-degree NE riser lines through N1 / N3a are kept.
+    "S1": (3.42, -7.948),         # on D
+    "T32": (-2.40, -2.128),       # on D
     "T43": (-8.2, 3.672),         # on D
-    "B21": (4.7, 4.25),
-    "B32": (-1.75, 10.65),
+    "B21": (3.42, 2.97),
+    "B32": (-2.40, 10.0),
     "B43": (-8.2, 17.0),
     "N1": (16.859, 16.409),       # on v20->v21
     "N3a": (12.596, 24.996),      # on v18->v19
@@ -65,27 +74,25 @@ def _vs(a, b):
     return ["v%d" % i for i in range(a, b + 1)]
 
 
+_WEST = ["v2", "v3", "v4", "W_s1", "W_s2"]   # r02: no west bumps (v27/v1 lie on v26->v2)
+
 REGIONS = {
-    1: [_vs(0, 28)],
-    2: [["v27", "v1", "v2", "v3", "v4", "P_w"] + _vs(8, 20)
-        + ["N1", "B21", "S1", "v23", "v24", "v25", "v26"]],
-    3: [["v26", "v27", "v1", "v2", "v3", "v4", "P_w"] + _vs(8, 18)
-        + ["N3a", "B32", "T32", "v23", "v24", "v25"]],
-    4: [["S4a", "S4b", "S4c", "v2", "v3", "v4", "P_w"] + _vs(8, 16)
+    1: [["v26"] + _WEST + _vs(9, 21) + ["SEDr", "v22", "ENTr", "v23", "v24", "v25"]],
+    2: [["v26"] + _WEST + _vs(9, 20) + ["N1", "B21", "S1", "v23", "v24", "v25"]],
+    3: [["v26"] + _WEST + _vs(9, 18) + ["N3a", "B32", "T32", "v23", "v24", "v25"]],
+    4: [["S4a", "S4b", "S4c"] + _WEST + _vs(9, 16)
         + ["N4a", "B43", "T43", "v23", "v24", "v25"]],
     5: [["PH_sw", "v4", "PH_nw", "PH_n", "PH_se"],
         ["v10", "v11", "v12", "v13", "T_ne", "T_sw"]],
 }
 
 ROOFS = [  # name, storey whose roof it is, polygon, roof key
-    ("R1_SWbump", 1, ["v28", "v0", "v1", "v27"], "bump"),
-    ("R1_Wbump", 1, ["v4", "v5", "v6", "v7", "P_w"], "bump"),
     ("R1_NE", 1, ["B21", "N1", "v21", "v22", "v23", "S1"], 1),
     ("R2_terr", 2, ["N3a", "v19", "v20", "N1", "B21", "S1", "T32", "B32"], 2),
     ("R3_terrNE", 3, ["N4a", "v17", "v18", "N3a", "B32", "T32", "T43", "B43"], 3),
-    ("R3_strip", 3, ["v26", "v27", "v1", "S4c", "S4b", "S4a"], 3),
+    ("R3_strip", 3, ["v26", "S4c", "S4b", "S4a"], 3),
     ("R4_south", 4, ["S4a", "S4b", "S4c", "v2", "v3", "PH_sw", "PH_se", "v23", "v24", "v25"], 4),
-    ("R4_north", 4, ["PH_nw", "P_w", "v8", "v9", "v10", "T_sw", "T_ne", "v13", "v14", "v15",
+    ("R4_north", 4, ["PH_nw", "W_s1", "W_s2", "v9", "v10", "T_sw", "T_ne", "v13", "v14", "v15",
                      "v16", "N4a", "B43", "T43", "PH_n"], 4),
     ("R5_PH", 5, ["PH_sw", "v4", "PH_nw", "PH_n", "PH_se"], 5),
     ("R5_T", 5, ["v10", "v11", "v12", "v13", "T_ne", "T_sw"], 5),
@@ -212,6 +219,15 @@ def region_polys(k):
     return [pts(r) for r in REGIONS.get(k, [])]
 
 
+# r02 ENT/SED L1 recess (0.50 m behind the fascia): its ends split R1 so that slabs and
+# interiors can stay behind the recessed wall (builder inset_polys uses RECESSED_EDGES).
+RECESS_SED_U0 = 2.85    # SED: brick pier from v21 to here, recess from here to v22
+RECESS_ENT_U1 = 3.83    # ENT: recess from v22 to here, brick pier from here to the porch
+P["SEDr"] = add(P["v21"], mul(unit(sub(P["v22"], P["v21"])), RECESS_SED_U0))
+P["ENTr"] = add(P["v22"], mul(unit(sub(P["v23"], P["v22"])), RECESS_ENT_U1))
+RECESSED_EDGES = {("SEDr", "v22"), ("v22", "ENTr")}
+
+
 def roof_polys():
     return [(name, k, pts(names), key) for name, k, names, key in ROOFS]
 
@@ -231,12 +247,10 @@ FACE_LINES = {
     "NE14": ("v14", "v15"), "J15": ("v15", "v16"), "NE16": ("v16", "v17"),
     "J17": ("v17", "v18"), "NE18": ("v18", "v19"), "J19": ("v19", "v20"),
     "NE20": ("v20", "v21"),
-    "W_3_4": ("v3", "v4"), "W_4_Pw": ("v4", "P_w"), "W_Pw_8": ("P_w", "v8"),
-    "W_8_9": ("v8", "v9"), "NW_9_10": ("v9", "v10"), "NW_13_14": ("v13", "v14"),
+    "W_3_4": ("v3", "v4"), "W_4_s1": ("v4", "W_s1"), "W_STEP": ("W_s1", "W_s2"),
+    "W_N": ("W_s2", "v9"), "NW_9_10": ("v9", "v10"), "NW_13_14": ("v13", "v14"),
     "TW_10_11": ("v10", "v11"), "TW_11_12": ("v11", "v12"), "TW_12_13": ("v12", "v13"),
     "S": ("v25", "v26"), "W3": ("v26", "v2"), "JOG_2_3": ("v2", "v3"),
-    "SWB_W": ("v28", "v0"), "SWB_N": ("v0", "v1"), "SWB_S": ("v27", "v28"),
-    "WB_S": ("v4", "v5"), "WB_W": ("v5", "v6"), "WB_N": ("v6", "v7"), "WB_NE": ("v7", "P_w"),
     # risers (blank brick above lower roofs)
     "RS21_a": ("N1", "B21"), "RS21_b": ("B21", "S1"),
     "RS32_a": ("N3a", "B32"), "RS32_b": ("B32", "T32"),
@@ -260,28 +274,31 @@ def _opening(face, k, u0, u1, z0, z1, n=1, kind="strip", **kw):
     return o
 
 
-def strip(face, k, u0, u1, n=None, sill=0.95, head=2.30, **kw):
+def strip(face, k, u0, u1, n=None, sill=1.20, head=2.30, **kw):
+    """Strip window at storey k: glass FFL+sill..FFL+head with n panes (default: the PITCH
+    module).  r02 default heights FFL+1.20..2.30 (research Round 3), apron below."""
     if n is None:
-        n = max(1, int(round((u1 - u0) / 1.5)))
+        n = max(1, int(round((u1 - u0) / PITCH)))
     return _opening(face, k, u0, u1, FFL[k] + sill, FFL[k] + head, n, "strip", **kw)
 
 
-def centred(face, k, panes, pane_w, **kw):
+def centred(face, k, panes, pane_w=PITCH, **kw):
     L = face_len(face)
     w = panes * pane_w
     return strip(face, k, (L - w) / 2.0, (L + w) / 2.0, panes, **kw)
 
 
 RAMP_Y = -10.6          # approach ramp axis (ramp walls at y -12.6 and -8.6)
-# r02 photo measurement (pixel reading of p38, 960x643; not a survey, about +-0.2 m): the
-# ENT/SED corner v22 is at x 631 and the v23 corner at x 189; coping top y 275 / 165 and
-# fascia bottom y 398.75 / 361.7 at v22 / v23 fix a projective map u(x) along ENT
-# (vanishing point x ~1381, horizon y ~462, i.e. eye ~1.5 m above FFL 1). The dark porch
-# recess ends at x 489.5 -> u 5.75, below the 'TE' of TECHNOLOGY; it runs south to a slim
-# brick pier at v23 (the tree hides that pier; its width is an estimate). r01 had a 4.6 m
-# opening centred on the ramp, which was too narrow.
-PORCH_U0 = 5.75         # north end of the porch opening (p38 measurement above)
-PORCH_PIER = 0.35       # brick pier kept at the v23 corner (estimate)
+# r02 porch (research Round 3 with the p38 projective reading, about +-0.2 m): the porch
+# opening on ENT runs from u 5.73 (below the 'TE' of TECHNOLOGY) to the v23 corner, with no
+# pier there.  Its back is a storefront at depth 2.80 that ends on a diagonal brick wall
+# continuing the CH_A line beyond v23 to DIAG_END (u 11.04, depth 2.78 on ENT).  The ENT/SED
+# L1 strip sits in a 0.50 m recess under the fascia (fascia bottom z 3.38).
+PORCH_U0 = 5.73
+STORE_DEP = 2.80        # storefront plane, depth behind the ENT face
+DIAG_END = (7.30, -12.25)
+FASCIA_Z = (3.38, 6.27)  # fascia band over porch and recess: bottom z, coping top z
+RECESS_DEP = 0.50       # ENT/SED L1 recess depth
 
 
 def ramp_u():
@@ -291,69 +308,75 @@ def ramp_u():
 
 
 def porch_u():
-    """(u0, u1) of the porch opening on ENT: PORCH_U0 to the pier at v23."""
-    return PORCH_U0, face_len("ENT") - PORCH_PIER
+    """(u0, u1) of the porch opening on ENT: PORCH_U0 to the v23 corner (no pier)."""
+    return PORCH_U0, face_len("ENT")
 
 
 def openings():
+    """r02 schedule: pane counts on the PITCH module from research Round 3 (dossier README);
+    estimate=True marks positions or sizes the photos do not resolve."""
     o = []
     L = face_len
-    for k in (1, 2, 3, 4):                       # SB_E: four full strips
-        o.append(strip("SB_E", k, 0.95, L("SB_E") - 0.95, 16))
-    o.append(centred("CH_A", 1, 5, 1.2))
+    for k in (1, 2, 3, 4):                       # SB_E: 24-pane strips
+        o.append(strip("SB_E", k, 1.25, 23.20, 24))
+    o.append(centred("CH_A", 1, 6))
     for k in (2, 3, 4):                          # chamfer: wraps from D at v23
-        o.append(strip("CH_A", k, 0.0, L("CH_A") - 0.95, 5, corner_start="D"))
-    for k, u0 in ((2, 20.53), (3, 11.405), (4, 2.283)):
-        o.append(strip("D", k, u0, L("D"), None, corner_end="CH_A"))
-    # ENT/SED L1 band (r02, pixel reading of p38 with the PORCH_U0 projective map; the
-    # featured and hist152 photos agree: porch end u 5.71 / ~5.75, strip end ~3.8): the strip
-    # wraps the ENT/SED corner and runs on ENT from the corner to x 542.5 -> u 3.83 (brick
-    # pier from there to the porch at u 5.75) and on SED to the corner. Heights from the same
-    # three photos, scaled on the 2.87 m fascia: dark glass z 2.44-3.26 / 2.52-3.31 /
-    # 2.54-3.31 (featured / p38 / hist152) and below it a light, vertically striped band down
-    # to z 1.64 / 1.90 / 1.68 (what it is, louvres or blinds, is open: RESEARCH REQUEST 7b).
-    # Means used: band z 1.74-2.50, glass z 2.50-3.29. The ENT pane count (5, SED-like
-    # ~0.77 m panes) is an estimate: the mullions are not resolvable in the photos.
-    o.append(strip("ENT", 1, 0.0, 3.83, 5, sill=1.29, head=2.84, corner_start="SED",
-                   lower_panel=FFL[1] + 2.05))
+        o.append(strip("CH_A", k, 0.0, 7.85, 8, corner_start="D"))
+    for k, n in ((2, 10), (3, 19), (4, 28)):     # D: each storey adds 9 panes
+        o.append(strip("D", k, L("D") - n * PITCH, L("D"), n, corner_end="CH_A"))
+    # ENT/SED L1: recessed band under the fascia.  Dark glass z 2.50-3.29 (mean of three
+    # photo readings, featured / p38 / hist152; research gives 2.40-3.35) with the brick
+    # apron directly below.  Wall from v21 to SED u 2.85 and ENT u 3.83..5.73 stays at the
+    # face (brick piers).
+    o.append(_opening("SED", 1, RECESS_SED_U0, L("SED"), -0.15, FASCIA_Z[0], 1, "recess",
+                      corner_end="ENT"))
+    o.append(strip("SED", 1, RECESS_SED_U0, L("SED"), 16, sill=2.05, head=2.84, corner_end="ENT",
+                   inset=RECESS_DEP))
+    o.append(_opening("ENT", 1, 0.0, RECESS_ENT_U1, -0.15, FASCIA_Z[0], 1, "recess",
+                      corner_start="SED"))
+    o.append(strip("ENT", 1, 0.0, RECESS_ENT_U1, 4, sill=2.05, head=2.84, corner_start="SED",
+                   inset=RECESS_DEP))
     pu0, pu1 = porch_u()
-    o.append(_opening("ENT", 1, pu0, pu1, FFL[1], 3.40, 1, "porch"))
-    o.append(strip("SED", 1, 3.41, L("SED"), 20, sill=1.29, head=2.84, corner_end="ENT",
-                   lower_panel=FFL[1] + 2.05))
-    for k in (1, 2, 3, 4):
-        o.append(centred("NE14", k, 4, 1.4))
+    o.append(_opening("ENT", 1, pu0, pu1, FFL[1], FASCIA_Z[0], 1, "porch"))
+    o.append(_opening("J15", 1, (L("J15") - 1.8) / 2, (L("J15") + 1.8) / 2, FFL[1],
+                      FFL[1] + 2.25, 2, "door", estimate=True))
     for k in (1, 2, 3):
-        o.append(centred("NE16", k, 4, 1.4))
+        o.append(centred("NE16", k, 6))
     for k in (1, 2):
-        o.append(centred("NE18", k, 4, 1.4))
-    o.append(centred("NE20", 1, 4, 1.4))
-    o.append(_opening("J19", 1, (L("J19") - 1.8) / 2, (L("J19") + 1.8) / 2, FFL[1], FFL[1] + 2.25,
-                      2, "door", estimate=True))
+        o.append(centred("NE18", k, 6))
+    o.append(centred("NE20", 1, 6))
     for k in (1, 2, 3, 4):
-        o.append(strip("W_3_4", k, 1.0, L("W_3_4") - 1.0, 10, estimate=True))
-        o.append(strip("W_8_9", k, 1.0, L("W_8_9") - 1.0, 6, estimate=True))
-        o.append(strip("NW_9_10", k, 1.0, L("NW_9_10") - 1.0, 2, estimate=True))
+        o.append(strip("NW_9_10", k, 0.66, 4.32, 4))
+    o.append(_opening("NW_13_14", 1, 1.0, 2.8, FFL[1], FFL[1] + 2.25, 2, "door",
+                      estimate=True))
+    o.append(strip("NW_13_14", 1, 4.25, 17.97, 15))
     for k in (2, 3, 4):
-        o.append(strip("W_4_Pw", k, 0.8, L("W_4_Pw") - 0.8, None, estimate=True))
-    o.append(_opening("NW_13_14", 1, 1.5, 3.3, FFL[1], FFL[1] + 2.25, 2, "door", estimate=True,
-                      canopy=True))
-    o.append(strip("NW_13_14", 1, 4.3, L("NW_13_14") - 1.0, None, estimate=True))
+        o.append(strip("NW_13_14", k, 0.60, 17.97, 19))
+    # west entrance on the post-2020 wall (leaf count and height are estimates)
+    o.append(_opening("W_N", 1, 7.83, 11.83, FFL[1], FFL[1] + 2.70, 4, "entrance",
+                      estimate=True))
     for k in (2, 3, 4):
-        o.append(strip("NW_13_14", k, 1.0, L("NW_13_14") - 1.0, 13, estimate=True))
-    o.append(_opening("TW_11_12", 1, 0.9, 1.95, FFL[1], FFL[1] + 2.2, 1, "door", estimate=True))
+        o.append(strip("W_N", k, 0.83, 17.33, 18))
+    o.append(_opening("S", 1, 1.4, 3.2, FFL[1], FFL[1] + 2.25, 2, "door", estimate=True))
     for k in (1, 2, 3):
-        o.append(strip("S", k, 1.0, L("S") - 1.0, 20, estimate=True))
-    s4a_u = length(sub(P["S4a"], P["v25"]))
-    o.append(strip("S", 4, 1.0, s4a_u - 1.0, 16, estimate=True))
-    o.append(strip("W3", 1, 1.0, 12.4, 8, estimate=True))
-    o.append(strip("W3", 1, 18.22, 31.2, 9, estimate=True))
-    for k in (2, 3):
-        o.append(strip("W3", k, 1.0, 31.2, 20, estimate=True))
-    o.append(_opening("SWB_N", 1, 1.0, 4.0, 0.0, 3.6, 1, "overhead", estimate=True))
-    o.append(_opening("SWB_N", 1, 5.2, 6.15, FFL[1], FFL[1] + 2.2, 1, "door", estimate=True,
-                      stoop=True))
-    o.append(_opening("WB_W", 1, 1.5, 2.45, FFL[1], FFL[1] + 2.2, 1, "door", estimate=True,
-                      stoop=True))
+        o.append(strip("S", k, 6.91, 31.60, 27))
+    o.append(strip("S", 4, 6.91, 24.28, 19))
+    o.append(strip("RS4S_e", 4, 1.0, 6.5, 6))
+    o.append(_opening("RS4S_e", 4, 6.5, 8.3, ROOF_Z[3] + 0.2, ROOF_Z[3] + 2.3, 2, "door",
+                      tan=True, estimate=True))
+    o.append(strip("RS4S_e", 4, 8.3, 28.4, 22))
+    o.append(strip("W3", 1, 5.8, 11.3, 6))
+    o.append(_opening("W3", 1, 13.8, 15.8, FFL[1], FFL[1] + 2.40, 2, "door", estimate=True))
+    o.append(strip("W3", 1, 18.2, 31.0, 14))
+    o.append(strip("W3", 3, 5.6, 31.2, 28))
+    # roof-access doors and the penthouse louver (positions are estimates)
+    o.append(_opening("PH_N", 5, 1.2, 2.15, ROOF_Z[4] + 0.2, ROOF_Z[4] + 2.3, 1, "door",
+                      tan=True, estimate=True))
+    o.append(_opening("PH_N", 5, 3.0, 4.2, ROOF_Z[4] + 0.9, ROOF_Z[4] + 1.8, 1, "louver",
+                      estimate=True))
+    tw = L("TW_ne_sw")
+    o.append(_opening("TW_ne_sw", 5, (tw - 0.95) / 2, (tw + 0.95) / 2, ROOF_Z[4] + 0.2,
+                      ROOF_Z[4] + 2.3, 1, "door", tan=True, estimate=True))
     return o
 
 
@@ -546,6 +569,31 @@ def selftest():
     placed = {(f, k) for f, k, _ in used}
     miss = sorted(faces_with_ops - placed)
     check(not miss, "every opening lands in a panel (%s)" % miss)
+    # r02 checks
+    for o in ops:
+        if o["kind"] == "strip":
+            pw = (o["u1"] - o["u0"]) / o["n"]
+            check(abs(pw - PITCH) <= 0.08, "%s k%d strip pane %.3f m on the PITCH module"
+                  % (o["face"], o["k"], pw))
+        check(0.0 <= o["u0"] < o["u1"] <= face_len(o["face"]) + 1e-3,
+              "%s k%d %s u %.2f..%.2f within face" % (o["face"], o["k"], o["kind"], o["u0"], o["u1"]))
+    spans = {}
+    for o in ops:
+        if o["kind"] != "recess" and not o.get("inset"):
+            spans.setdefault((o["face"], o["k"]), []).append((o["u0"], o["u1"]))
+    for (f, k), sp in sorted(spans.items()):
+        sp.sort()
+        check(all(sp[i][1] <= sp[i + 1][0] + 1e-6 for i in range(len(sp) - 1)),
+              "%s k%d openings do not overlap" % (f, k))
+    for nm, a, b in (("W_s1", "v4", "P_w"), ("v8", "W_s2", "v9"), ("v27", "v26", "v2"),
+                     ("v1", "v26", "v2"), ("S4c", "v26", "v2"), ("PH_nw", "v4", "W_s1")):
+        t, dist = seg_param(P[nm], P[a], P[b])
+        check(dist < 0.01 and 0.0 < t < 1.0, "%s on %s->%s (off %.4f m)" % (nm, a, b, dist))
+    for lo, hi in (("S1", "B21"), ("T32", "B32"), ("T43", "B43")):
+        check(abs(P[lo][0] - P[hi][0]) < 1e-6, "riser %s->%s runs north" % (lo, hi))
+    for b_, n_ in (("B21", "N1"), ("B32", "N3a"), ("B43", "N4a")):
+        dx, dy = sub(P[n_], P[b_])
+        check(abs(dx - dy) < 0.01, "riser %s->%s at 45 degrees" % (b_, n_))
     check(point_in_poly(FLAG_XY, pts(REGIONS[5][1])), "flagpole inside tower")
     return ok
 
