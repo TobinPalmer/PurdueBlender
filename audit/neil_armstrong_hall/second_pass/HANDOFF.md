@@ -1,0 +1,31 @@
+# HANDOFF: neil_armstrong_hall (Rossen next30 batch, rank 18)
+
+Agent conversation: 3aa93f82-3c80-43b6-87fb-0f8776d06b37. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
+Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority; re-read after any compaction). Mode: exterior_and_interior.
+
+## State (2026-12-07, ~11:40Z)
+
+- Committed asset = **r8**, SHA `e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915`, 1,560,717 bytes. Cache copy: `cache/neil_armstrong_hall/assets/r08_e899a2878020.blend`.
+- r09 source is committed (b58f8c2): exterior builder `modular/buildings/build_neil_armstrong_hall_second_pass.py` (storey lines L1 0.05 / L2 5.95 / L3 11.95, W2 8.25; transmissive glass; `SE_STAIR_HOLE` x 54.0-60.28) and the interior module `modular/buildings/build_neil_armstrong_hall_interior.py` (stages Floors, Bar, Atrium, Lobby, Wing, HighBay, SE, Finish; window check; raises if any stage fails so nothing is saved).
+- The r09 build runs the builder on the saved asset in place: `run_blender.py --building neil_armstrong_hall --tail 60 -- modular/buildings/neil_armstrong_hall.blend --python modular/buildings/build_neil_armstrong_hall_second_pass.py`. Success prints `ARMS_SP_DONE <n>`; `ARMS_INT ...` lines give place counts and the window check.
+- Interior renders: `audit/neil_armstrong_hall/second_pass/tools/interior_render.py` (Cycles CPU; plan cutaways via ortho camera clip + a downward area light under the cut; cams JSON). Plan cams: `r09/cams_plan.json`.
+- Layout doc (evidence vs estimate): `research/second_pass/buildings/neil_armstrong_hall/interior_layout.md`.
+- First-pass interior source: `cache/neil_armstrong_hall/base_assets/first_pass_54ec1d8_R12.9.blend` (446 objects). Every first-pass interior group is re-placed from its stored r8 world matrix (`sp_r8_world`).
+- Next revision **r09**; next review folder **review_r03**.
+
+## User decisions (r3-r8, authoritative; never revert silently)
+
+West wing = plain rectangle with straight 45-degree west wall, only the glass top floor curved (4 m sag); red roof band 6.5 m wide, 0.42 m eave, flat top, NW point tilts up 4 m, triangular soffit hole with strut at 58%; 9.6 m glazed doors bay (six 1.6 m panes), square inward entrance corner; SE wedge flush, no notch; loading dock x 16-21 south, windowless ground level; rear entrance doors at base of the sunshade curtain wall; no roof windows. See `change_log.md` r3-r8.
+
+## Next steps
+
+1. Finish the r09 build (fix any `ARMS_INT_ERROR`), check window check = 0, asset < 25 MB, fresh-open check.
+2. Per-revision builder copies (`*_r09.py`), cache copy `cache/.../assets/r09_<sha12>.blend` (Blender save step only).
+3. Renders into `audit/neil_armstrong_hall/second_pass/r09/` (absolute paths): sp_render 13 views, plan cutaways L1/L2/W2/L3, interior views (atrium, NW lobby, ARMS 1010, high bay, corridor/office, SE wing, W3), 2 glazing close-ups, before/after vs baseline, render_meta.json.
+4. change_log r09, reference_index / coverage / viewpoint / discrepancy docs, status.json (in_review), commit, primary review_r03.
+
+## Open findings / notes
+
+- review_r02 (r2-era, 6.95) findings mostly addressed by r3-r8; remaining: brick tone, window details, curtain-wall grid to ground, north wide gridded bay on west wing.
+- Always pass ABSOLUTE output paths to sp_render.py and Blender save/render calls.
+- Permission gates: GATED protocol v3 (brief section 2).
