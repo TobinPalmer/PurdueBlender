@@ -1,0 +1,44 @@
+{
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "deductions": [
+        {"points": 0.25, "reason": "Supported-points reduction: no photographs of the 2004 addition faces (NE side incl. 1-storey arc, NW face incl. loading box), the SE-wing NE end, the head-block NE face or the atrium faces (~45% of the perimeter). Window counts there (model: SE-wing NE end 5/floor; head-block NW 5/floor, only 2 bays seen in P02; addition NE side 6/7/7/7; addition NW face 6/6/8/8) cannot be verified.", "evidence": "viewpoint_coverage.json; reference_index.json (no image covers these faces); A246/A428/Commons C01-C10 rejected", "view": "elev_NE, elev_NW, c_add_east, c_add_north, c_nw_end"},
+        {"points": 0.1, "reason": "Envelope void on the addition NW face beside the loading box: x' 50.4-53.45, z 0-3.4 has neither wall, door nor glazing; the interior (purple wainscot corridor, ceiling light) is seen straight through it and rays travel to y' 16.8-55.8.", "evidence": "No reference shows an open void here; any service entrance would have a door/wall (D07 shows a closed building edge).", "view": "elev_NW (crops/elevNW_add.jpg), c_add_north, extra/rays.json NW_face(-y)"},
+        {"points": 0.05, "reason": "Slab edges exposed in the envelope: grey concrete bar seen through a hole in the spandrel panel of SW bay 17 (y' 63.25-64.65, z ~7.6) and grey slab-edge bars with see-through slits at z ~7.6 on the addition NW end piers (x' 50.5-55.05 and ~17.1-19.8).", "evidence": "P02/D04 show continuous brick at the W-end bay; slab edges are never exposed in references.", "view": "elev_SW, m_P02, elev_NW"},
+        {"points": 0.05, "reason": "Sash subdivision simplified: F01 shows a short upper transom row over taller lower lites (2 wide); the model uses near-equal 2x3 / 2x2 grids. Window heights run ~5-8% taller than F01 at the same bay (ruler crop).", "evidence": "F01 ruler crops grids/r_f3.jpg, grids/r_g.jpg", "view": "m_F01, g_sw_f1, c_sw_bays"}
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "deductions": [
+        {"points": 0.2, "reason": "F1-F2 spandrel panels (about 40 bays on SW, SE and head-block faces) use a bold diamond lattice ('diaper') of dark brick. F01 at 5x shows a framed rectangular decorative-bond (basket-weave/header) panel in the same brick colour; P02 shows the panels as barely visible. Wrong motif on a repeated defining detail.", "evidence": "F01 crop 590,240-700,340 (grids/g_spandrel.jpg); P02 crop 280,170-760,480; cmp_F01_S_corner.jpg", "view": "m_F01, m_P02, c_sw_bays, g_sw_dist"},
+        {"points": 0.15, "reason": "Course lines simplified: above F2 the model has one thick limestone band plus individual F3 sills, whereas F01 shows a continuous F3 sill course, then two thin limestone strips with a brick dentil course between them; at the base F01 shows the G windows sitting directly on a continuous ~0.6 m limestone water table, while the model gives individual sills with brick below and a lower base course.", "evidence": "F01 ruler crops grids/r_f3.jpg and grids/r_g.jpg (same bay, same camera)", "view": "m_F01, c_s_corner, c_cornice_w"},
+        {"points": 0.15, "reason": "SE entrance (bay 8) simplified: F02 shows a scrolled/broken pediment with a carved cartouche over limestone pilasters, a glazed door, and stone stair cheek walls carrying three cross-hatched domed finials; the model has a stepped block with two balls, a solid brown door and plain pipe railings with no cheek walls or domes.", "evidence": "F02 / D03 (cmp_SE_entrance.jpg)", "view": "c_se_entrance, m_F02"},
+        {"points": 0.05, "reason": "Extra downspout on the SE face right at the S corner; F01 shows no pipe there (the only pipe near the corner is on the SW face, which the model also has).", "evidence": "F01 (cmp_F01_S_corner.jpg)", "view": "m_F01, c_s_corner"}
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "deductions": [
+        {"points": 0.1, "reason": "Rooftop plant layout: P02 shows a cluster of 3-4 thin stacks of varied height near the pavilion and the dark penthouse above the SW-wing ridge at bays 4-6 from the W end; D07 shows many more units/fans on the SE-wing inner deck and the addition roofs. The model has a few large boxes, twin stacks elsewhere and an almost empty SE-wing deck.", "evidence": "P02 (crops/p02_roof.jpg), D07 (cmp_roof_D07.jpg)", "view": "m_P02, roofplan, c_aerial_ne, c_aerial_s"},
+        {"points": 0.05, "reason": "Supported-points reduction: addition-face articulation (setbacks, band levels, loading box, arc) is known only from aerial/LiDAR plan and heights.", "evidence": "D07, D08, GIS12 only", "view": "c_add_east, c_add_north, c_aerial_ne"}
+      ]
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "deductions": [
+        {"points": 0.1, "reason": "Spandrel lattice is built in a much darker brick, producing a high-contrast pattern on every bay; references show the panels in the field-brick colour.", "evidence": "F01, P02 (grids/g_spandrel.jpg)", "view": "m_F01, m_P02, c_s_corner"},
+        {"points": 0.05, "reason": "Main penthouse reads light grey with a dark louvre band; P02 shows it dark grey/black.", "evidence": "P02 (crops/p02_roof.jpg)", "view": "m_P02, c_aerial_s"},
+        {"points": 0.05, "reason": "Through-glass appearance: bright emissive ceiling panels (FRNY2_ceiling_light) make every window read as lit in daylight; F01/P02 show dark glazing with sky reflection.", "evidence": "F01, P02", "view": "g_sw_dist, c_sw_portal, m_F01, m_P02"},
+        {"points": 0.05, "reason": "Field brick is a uniform red with light, regular mortar; F01 shows a darker, varied brick with many dark (flashed) headers.", "evidence": "F01 ruler crop grids/r_f3.jpg", "view": "g_sw_f1, g_se_f1, c_sw_bays"}
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "deductions": [
+        {"points": 0.05, "reason": "Parapet coping on the addition NE and NW faces renders mottled (coincident faces / z-fighting), which changes between views.", "evidence": "Rendering artefact; no reference shows a mottled coping", "view": "elev_NE, elev_NW (crops/elevNW_add.jpg)"}
+      ]
+    }
+  }
+}

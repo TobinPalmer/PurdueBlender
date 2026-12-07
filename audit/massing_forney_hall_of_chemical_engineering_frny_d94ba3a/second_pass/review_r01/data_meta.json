@@ -1,0 +1,69 @@
+{
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+  "expected_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "sha_at_review_start": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "reviewer": "Independent second-pass visual review agent (modular/AGENTS.md), fresh primary reviewer",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "evidence": [
+    "References (audit/<id>/second_pass/sources/): F01 Purdue events photo (S corner, SW + SE), P02 Purdue Libraries CAMPUSDB #253 (SW from W, head-block NW, rooftop), F02 Wikimedia Commons 2021 CC BY-SA 4.0 (SE entrance), A425 / A427 Purdue e-Archives historic, P01 1939 aerial-oblique, D01-D08 derivatives (D07 Esri roof aerial + GIS, D08 USGS 2017 LiDAR bands), I01-I03 interior photos",
+    "Reviewer checks: own camera solves (cache cams_solved.json), BVH ray analysis of glazing (cache extra/rays.json), same-bay ruler crops (evidence_courses_F3_ruler.jpg, evidence_courses_G_ruler.jpg), spandrel 5x crop (evidence_spandrel_F01_vs_model.jpg), NW void crops (evidence_NW_void.jpg), Commons C01-C10 inspected and rejected",
+    "Comparison sheets (review_r01/): cmp_F01_S_corner, cmp_P02_SW_from_W, cmp_F02_SE_fountain, cmp_A425_SW_historic, cmp_A427_SE_historic, cmp_P01_aerial_1939, cmp_roof_D07, cmp_SW_portal, cmp_SE_entrance, cmp_int_I01_atrium, cmp_int_I02_corridor, cmp_int_I03_display",
+    "Contact sheets (review_r01/): contact_exterior_reviewer.jpg, contact_cutaways_reviewer.jpg, contact_interior_reviewer.jpg",
+    "Reopen: cache review_r01/fresh_open_check.json (reviewer's own fresh open of copy_r01.blend)",
+    "Dossier: research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/ (README, interior_layout, coverage_matrix, discrepancy_checklist, viewpoint_log); manifest bounds from modular/manifest.json",
+    "Coverage: review_r01/viewpoint_coverage.json"
+  ],
+  "reviewed_views": ["m_F01", "m_P02", "m_F02", "m_A425", "m_A427", "m_P01", "elev_SW", "elev_SE", "elev_NE", "elev_NW", "roofplan", "c_sw_portal", "c_se_entrance", "c_s_corner", "c_sw_bays", "c_cornice_w", "c_nw_end", "c_add_east", "c_add_north", "c_aerial_ne", "c_aerial_s", "g_sw_f1", "g_se_f1", "g_sw_dist", "cut_y45", "cut_x21", "cut_x8_inSW", "cut_y8_inSE", "plan_G", "plan_F1", "plan_F2", "plan_F3", "i_atrium", "i_atrium_up", "i_auditorium", "i_unitops", "i_lobby_display", "i_corridor_sw", "i_room_sw"],
+  "window_counts": [
+    {"face": "SW (main, 1939), 17 bays", "floor": "G", "reference": "17 bays = 16 windows + central portal", "model": "16 + portal", "source": "F01, A425, P01, P02", "match": true},
+    {"face": "SW", "floor": "F1", "reference": "16 + arched window over portal", "model": "16 + arch", "source": "F01, A425", "match": true},
+    {"face": "SW", "floor": "F2", "reference": "16 + roundel over portal", "model": "16 + roundel", "source": "F01, A425", "match": true},
+    {"face": "SW", "floor": "F3", "reference": "17", "model": "17", "source": "F01, A425, P02", "match": true},
+    {"face": "SE (1939), 15 bays", "floor": "G", "reference": "14 + bay-8 entrance", "model": "14 + door", "source": "A427/D05, P01, F02", "match": true},
+    {"face": "SE", "floor": "F1", "reference": "14 + glass-block stair window (bay 8)", "model": "14 + glass block", "source": "F02/D03, A427", "match": true},
+    {"face": "SE", "floor": "F2", "reference": "14 + bay 8 (type not clearly legible)", "model": "14 + glass block", "source": "A427/D05, F02 (partly occluded)", "match": "count yes; bay-8 type unverified"},
+    {"face": "SE", "floor": "F3", "reference": "15", "model": "15", "source": "A427/D05, P01", "match": true},
+    {"face": "Head-block NW face (y'=67.3)", "floor": "G-F3", "reference": "2 bays visible (partial)", "model": "5 per floor", "source": "P02", "match": "partial (2 of 5 seen)"},
+    {"face": "SE-wing NE end (x'=56.95)", "floor": "G-F3", "reference": "no photo", "model": "5 per floor", "source": "none", "match": "unverified"},
+    {"face": "2004 addition NE side incl. 1-storey arc", "floor": "G/F1/F2/F3", "reference": "no photo", "model": "6 / 7 / 7 / 7 plus arc glazing", "source": "D07/D08 massing only", "match": "unverified"},
+    {"face": "2004 addition NW face incl. loading box", "floor": "G/F1/F2/F3", "reference": "no photo", "model": "6 / 6 / 8 / 8 (+1), plus a void at G beside the loading box", "source": "D07/D08 massing only", "match": "unverified"},
+    {"face": "Atrium / courtyard faces", "floor": "all", "reference": "no photo", "model": "1939 windows on the old wall; addition curtain wall", "source": "none", "match": "unverified"}
+  ],
+  "findings": [
+    {"facade_or_feature": "F1-F2 spandrel panels (SW, SE, head block; ~40 bays)", "problem": "Bold dark-brick diamond lattice; F01 at 5x shows a framed rectangular decorative-bond (basket-weave/header) panel in the field-brick colour, barely visible in P02", "required_correction": "Replace the lattice with a framed rectangular decorative-bond panel in field-brick colour, low contrast as in F01/P02", "priority": "high"},
+    {"facade_or_feature": "Course lines (SW/SE)", "problem": "One thick band plus individual F3 sills; individual G sills over brick and a lower base course", "required_correction": "Model a continuous F3 sill course, then two thin limestone strips with a brick dentil course between; seat the G windows directly on a continuous ~0.6 m limestone water table and drop the individual G sills", "priority": "high"},
+    {"facade_or_feature": "SE entrance, bay 8", "problem": "Stepped block with two balls, solid door, pipe rails", "required_correction": "Scrolled/broken pediment with carved cartouche over limestone pilasters; glazed door; stone stair cheek walls with three cross-hatched domed finials (F02/D03)", "priority": "high"},
+    {"facade_or_feature": "2004 addition NW face, beside the loading box", "problem": "Envelope void x' 50.4-53.45, z 0-3.4; interior corridor visible through it", "required_correction": "Close it with brick wall, or with a service door and frame matching the addition", "priority": "high"},
+    {"facade_or_feature": "Slab edges in the envelope", "problem": "Hole in SW bay-17 spandrel shows the slab edge (z ~7.6); see-through slits on addition NW piers", "required_correction": "Fill the spandrel hole and close the pier slits so the brick is continuous", "priority": "medium"},
+    {"facade_or_feature": "Sash pattern and window heights", "problem": "Near-equal 2x3 / 2x2 grids; windows ~5-8% taller than F01 at the same bay", "required_correction": "Short upper transom row over taller lower lites, two wide (F01); trim heights ~5% to the F01 ruler", "priority": "medium"},
+    {"facade_or_feature": "Rooftop plant", "problem": "Few large boxes and twin stacks; SE-wing inner deck nearly empty", "required_correction": "Add P02's cluster of 3-4 thin stacks of varied height near the pavilion; populate the SE-wing deck and addition roofs with the units and fans visible in D07", "priority": "medium"},
+    {"facade_or_feature": "Glazing in daylight", "problem": "Bright emissive ceiling panels make every window read lit", "required_correction": "Lower panel brightness as seen through glass, or adjust glass reflectance, so windows read dark with sky reflection as in F01/P02 while interiors stay lit", "priority": "medium"},
+    {"facade_or_feature": "Main penthouse", "problem": "Light grey with dark louvre band", "required_correction": "Dark grey/black cladding as in P02", "priority": "low"},
+    {"facade_or_feature": "Field brick", "problem": "Uniform red, light regular mortar", "required_correction": "Darker, varied brick with flashed (dark) headers and a darker mortar per F01", "priority": "low"},
+    {"facade_or_feature": "SE face at S corner", "problem": "Extra downspout not in F01", "required_correction": "Remove it (keep the SW-face pipe)", "priority": "low"},
+    {"facade_or_feature": "Addition NE/NW parapet coping", "problem": "Mottled z-fighting", "required_correction": "Remove coincident coping faces", "priority": "low"},
+    {"facade_or_feature": "Reference coverage of rear and addition faces", "problem": "No photos of ~45% of the perimeter; 0.30 of supported points withheld", "required_correction": "Find and record photos of the addition NE/NW faces, SE-wing NE end and head-block NW/NE faces (allowed sources only) and verify window counts there", "priority": "medium"}
+  ],
+  "uncertainties": [
+    "The 2004 addition faces, SE-wing NE end, head-block NW/NE faces and atrium faces are unphotographed. Their window counts and articulation are unverified and treated as supported-points reductions, not as errors.",
+    "SE bay 8 at F2: the glass-block type is not clearly legible in F02/A427.",
+    "Camera fits for m_F02 and m_A425 are approximate (focal length unknown; historic lens). Comparisons rely on bay rhythm and features, not pixel overlay.",
+    "The basement omission follows from a renderer constraint (sp_render ground at the lowest point). Whether the brief owner waives it is outside this review.",
+    "Interior plans do not exist; every interior position is the modeler's labelled estimate (interior_layout.md).",
+    "Official sp_render set: queued at 11:38Z, it never got one of the five shared Blender slots and was cancelled at 12:55Z. Scoring rests on the reviewer's own 39 views of the copy (Cycles CPU), which cover every face, the obliques, the roof and the interiors. The modeler's r01 contact_official.jpg (same SHA) was viewed as secondary context and agrees with them."
+  ],
+  "gates": {
+    "identity": {"status": "pass", "evidence": "File, collection Asset_<id>, scene Building_<id> and AssetRoot match the assignment; SHA at start equals expected d801...e32e. The geometry is Forney's 1939 L (17-bay SW, 15-bay SE, portal/arch/roundel pavilion, hip roofs) plus the 2004 addition on the GIS485/GIS12 outline with LiDAR heights (eave 15.9, ridge 18.6, mech 26.5)."},
+    "reference_coverage": {"status": "pass", "evidence": "Street faces (SW, SE, S corner), entrances and roofs are covered by F01, P02, F02, A425, A427, P01 and D07/D08. Gaps on rear/addition faces are documented in viewpoint_coverage.json and reduce supported points (windows -0.25, proportions -0.05)."},
+    "no_unresolved_material_discrepancy": {"status": "fail", "evidence": "Under AGENTS.md line 66 ('a known wrong window pattern, missing defining arch, or other material exterior mismatch must be corrected'), three discrepancies are unresolved. (1) The diamond-lattice spandrel motif on ~40 bays contradicts F01's decorative-bond panels (evidence_spandrel_F01_vs_model.jpg). (2) The SE entrance surround and stair (pediment, cartouche, domed finials) are missing against F02 (cmp_SE_entrance.jpg). (3) An open envelope void on the addition NW face (evidence_NW_void.jpg)."},
+    "reopen": {"status": "pass", "evidence": "Reviewer's own fresh open of cache copy_r01.blend (fresh_open_check.json, exit 0): scene, collection and root found; 115 objects / 108 meshes; SHA OK."},
+    "collection": {"status": "pass", "evidence": "Collection Asset_massing_forney_hall_of_chemical_engineering_frny_d94ba3a contains AssetRoot at identity transform (fresh_open_check.json)."},
+    "portability": {"status": "pass", "evidence": "No linked libraries, no external images, every object has a material (fresh_open_check.json)."},
+    "no_footprint_regression": {"status": "pass", "evidence": "Asset bounds X -70.733..18.535, Y 191.868..279.112 against manifest X -69.355..17.182, Y 193.220..279.034. The ~1.35 m excess on each side is eave/gutter overhang (gutters reach -0.96 m outside the wall line); walls sit on the GIS485/GIS12 lines; the 1939 SW wing depth of 12.6 m matches D07's 1939 outline (~12.4 m); orientation and scale unchanged."}
+  },
+  "acceptance_threshold": 9.5,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction."
+}

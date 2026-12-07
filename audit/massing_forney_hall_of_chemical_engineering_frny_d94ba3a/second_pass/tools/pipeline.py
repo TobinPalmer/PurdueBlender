@@ -38,7 +38,8 @@ OFFICIAL = ['north', 'south', 'east', 'west', 'northeast', 'northwest', 'southea
             'eye_south', 'eye_north', 'eye_east', 'eye_west']
 PAIRS = [('F01', 'match_F01'), ('F02', 'match_F02'), ('P01', 'match_P01'), ('P02', 'match_P02'),
          ('A425', 'match_A425'), ('A427', 'match_A427'), ('D07', 'roof'), ('D08', 'close_roof_junction'),
-         ('I01', 'int_atrium'), ('I02', 'int_corridor_sw'), ('I03', 'int_lobby_display')]
+         ('I01', 'int_i01_wall'), ('I02', 'int_corridor_sw'), ('I03', 'int_lobby_display')]
+WIP = os.path.join(CACHE, 'assets', 'wip.blend')
 QC_DEFAULT = ('close_atrium_top,close_add_step,cut_x14,cut_y45,plan_G,plan_F1,int_auditorium,int_lobby_display,'
               'int_atrium,int_atrium_ne,close_roof_junction,close_addition_arc')
 LOG = []
@@ -149,16 +150,28 @@ def do_build(rev):
     return rc2
 
 
-def do_qc(tag, views, res, samples):
+def do_wip():
+    """Build the current builder into cache/assets/wip.blend (never touches the official asset)."""
+    if not os.path.exists(BASE) or sha256(BASE) != BASE_SHA:
+        log('BASE missing or wrong sha:', BASE)
+        return 1
+    rc = run(RB + [BASE, '--python', BUILDER, '--', WIP], tail=40)
+    if rc == 0 and os.path.exists(WIP):
+        log('WIP sha', sha256(WIP), 'size', os.path.getsize(WIP))
+    return rc
+
+
+def do_qc(tag, views, res, samples, blend=None):
     out = os.path.join(CACHE, 'qc', tag)
     os.makedirs(out, exist_ok=True)
     t0 = time.time()
-    rc = run(RB + ['--python', EXTRA, '--', ASSET, out, '--views', views, '--res', str(res), '--samples', str(samples)], tail=8)
+    src = os.path.abspath(blend) if blend else ASSET
+    rc = run(RB + ['--python', EXTRA, '--', src, out, '--views', views, '--res', str(res), '--samples', str(samples)], tail=8)
     names = [v for v in views.split(',') if v and not v.startswith('group:')]
     fresh = [p for p in sorted(glob.glob(os.path.join(out, '*.png'))) if os.path.getmtime(p) >= t0 - 1]
     order = [os.path.join(out, n + '.png') for n in names]
     imgs = [p for p in order if p in fresh] + [p for p in fresh if p not in order]
-    chunked_contact(imgs, os.path.join(out, 'qc_sheet'), '%s  sha %s' % (tag, sha256(ASSET)[:12]))
+    chunked_contact(imgs, os.path.join(out, 'qc_sheet'), '%s  sha %s' % (tag, sha256(src)[:12]))
     return rc
 
 
@@ -232,6 +245,8 @@ def main():
     b = sub.add_parser('build'); b.add_argument('--rev', required=True)
     q = sub.add_parser('qc'); q.add_argument('--tag', required=True); q.add_argument('--views', default=QC_DEFAULT)
     q.add_argument('--res', type=int, default=700); q.add_argument('--samples', type=int, default=8)
+    q.add_argument('--blend', default=None)
+    sub.add_parser('wip')
     f = sub.add_parser('full'); f.add_argument('--rev', required=True); f.add_argument('--prev', default='baseline')
     f.add_argument('--skip-sp', action='store_true'); f.add_argument('--skip-extra', action='store_true')
     f.add_argument('--res', type=int, default=1100); f.add_argument('--samples', type=int, default=24)
@@ -241,7 +256,9 @@ def main():
     if a.cmd == 'build':
         rc = do_build(a.rev); tag = a.rev
     elif a.cmd == 'qc':
-        rc = do_qc(a.tag, a.views, a.res, a.samples); tag = a.tag
+        rc = do_qc(a.tag, a.views, a.res, a.samples, a.blend); tag = a.tag
+    elif a.cmd == 'wip':
+        rc = do_wip(); tag = 'wip'
     elif a.cmd == 'full':
         rc = do_full(a.rev, a.prev, a.skip_sp, a.skip_extra, a.res, a.samples, a.xres, a.xsamples); tag = a.rev
     else:

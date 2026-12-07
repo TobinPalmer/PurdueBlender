@@ -38,9 +38,9 @@ def sha256(p):
 V = {}
 
 
-def persp(name, group, cam, tgt, lens, aspect=0.62, exposure=-0.4, headlight=0.0, note=''):
+def persp(name, group, cam, tgt, lens, aspect=0.62, exposure=-0.4, headlight=0.0, note='', shift=(0.0, 0.0)):
     V[name] = dict(group=group, kind='persp', cam=cam, tgt=tgt, lens=lens, aspect=aspect,
-                   exposure=exposure, headlight=headlight, clip=0.05, note=note)
+                   exposure=exposure, headlight=headlight, clip=0.05, note=note, shift=shift)
 
 
 def cut(name, axis, at, sign, c_other, zc, scale, note, D=80.0, aspect=0.45):
@@ -103,12 +103,14 @@ plan('plan_F2', 10.3, 'floor 2 plan cut at z 10.3 m')
 plan('plan_F3', 13.8, 'floor 3 plan cut at z 13.8 m')
 # ---------------------------------------------------------------- interiors (signature spaces + typical rooms)
 persp('int_atrium', 'interior', (14.7, 18.6, 1.7), (14.7, 50.0, 5.5), 16, exposure=0.5,
-      note='Robert T. Henson Atrium looking NW: I01 display wall, benches, balconies (I01, T01, T02)')
+      note='Robert T. Henson Atrium looking NW: I01 display wall, benches, balconies (I01, I03, T03)')
 persp('int_atrium_ne', 'interior', (13.2, 48.5, 5.0), (16.0, 18.0, 6.0), 18, exposure=0.5,
-      note='Henson Atrium looking SE: clock and name on the SE end wall, open stair, balconies (T01)')
+      note='Henson Atrium looking SE: clock and name on the SE end wall, open stair, balconies (CAMPUSDB clock, T03)')
 persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, exposure=0.5,
-      note='atrium balconies, bridges and skylight (T01 multi-level balconies)')
-persp('int_auditorium', 'interior', (49.5, 43.5, 4.9), (32.9, 43.5, 2.4), 18, exposure=0.5,
+      note='atrium balconies, bridges and skylight (T03 multi-level balconies)')
+persp('int_i01_wall', 'interior', (15.5, 48.0, 1.6), (14.3, 50.7, 2.1), 22, exposure=0.5,
+      note='I01 analogue: cream panel wall, hexagon cluster, two-tone orange pier at the atrium NW end (placement estimate)')
+persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=0.5,
       note='G140 Dow multimedia auditorium, 10 rows / 200 seats, from the rear cross-aisle (layout estimate)')
 persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.5,
       note='G014 Fox unit operations laboratory, double height (layout estimate)')
@@ -118,23 +120,25 @@ persp('int_corridor_sw', 'interior', (7.8, 13.0, 5.3), (7.8, 50.0, 5.0), 20, exp
       note='SW wing floor-1 corridor (I02 analogue; layout estimate)')
 persp('int_corridor_se', 'interior', (14.0, 8.9, 1.75), (40.0, 8.9, 1.6), 20, exposure=0.5,
       note='SE wing G corridor (layout estimate)')
-persp('int_lab_add', 'interior', (30.6, 38.6, 9.4), (25.4, 20.0, 8.6), 18, exposure=0.5,
-      note='addition floor-2 teaching lab (layout estimate)')
+persp('int_lab_add', 'interior', (31.0, 27.0, 9.35), (24.8, 18.6, 8.6), 18, exposure=0.5,
+      note='addition floor-2 S teaching lab: benches and fume hoods (layout estimate)')
 persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.5,
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
-persp('match_F01', 'matched', (-35.2, -14.0, 1.6), (0.0, 22.0, 6.0), 24, aspect=620 / 956,
-      note='F01 events.purdue.edu venue photo (camera estimated)')
-persp('match_F02', 'matched', (-7.9, -39.1, 1.6), (28.47, 0.0, 5.0), 27, aspect=0.75,
-      note='F02 Commons ForneyHall-April2021, iPhone XR 26 mm-equiv (camera estimated)')
-persp('match_P01', 'matched', (-18.0, -48.0, 18.0), (14.8, 2.3, 5.0), 35, aspect=530 / 754,
-      note='P01 1939-40 elevated photo (camera estimated)')
-persp('match_P02', 'matched', (-12.0, 80.0, 1.6), (0.0, 30.0, 6.0), 30, aspect=884 / 1400,
-      note='P02 Purdue Libraries campus DB photo (camera estimated)')
-persp('match_A425', 'matched', (-10.0, -12.0, 1.6), (0.0, 35.0, 5.0), 35, aspect=510 / 578,
-      note='A425 e-Archives PPBUC00372 (camera estimated)')
-persp('match_A427', 'matched', (24.0, -45.0, 1.6), (28.47, 0.0, 6.0), 35, aspect=510 / 583,
-      note='A427 e-Archives PPBUC00374 (camera estimated)')
+# r02: level cameras + vertical lens shift (the photos have vertical verticals), solved by hand from the image
+# positions of the S corner / W corner / portal / far ends and their eave-to-ground heights (approximate).
+persp('match_F01', 'matched', (-22.8, -5.9, 1.6), (0.84, 12.58, 1.6), 24.5, aspect=620 / 956, shift=(0.0, 0.143),
+      note='F01 events.purdue.edu venue photo; camera solved from the S corner, portal and W end (approx.)')
+persp('match_F02', 'matched', (-7.9, -39.1, 1.6), (28.47, 0.0, 10.0), 27, aspect=0.75,
+      note='F02 Commons ForneyHall-April2021, iPhone XR 26 mm-equiv, at the fountain N opening; pitch from the photo horizon (approx.)')
+persp('match_P01', 'matched', (-92.4, -91.4, 16.0), (-71.1, -70.3, 16.0), 62, aspect=530 / 754, shift=(0.0, -0.028),
+      note='P01 1939-40 elevated photo; camera solved from the facade spans and eave/ground heights (approx., ~130 m out, ~16 m up)')
+persp('match_P02', 'matched', (-26.9, 77.0, 1.6), (-6.8, 54.7, 1.6), 25.4, aspect=884 / 1400, shift=(0.0, 0.06),
+      note='P02 Purdue Libraries campus DB photo; camera solved from the W corner, portal and S corner (approx.)')
+persp('match_A425', 'matched', (-28.5, -19.7, 1.6), (-8.7, 2.8, 1.6), 33.7, aspect=459 / 560, shift=(0.0, 0.181),
+      note='A425 e-Archives PPBUC00372; camera solved from the S corner, portal and W end (approx.; reference has border/caption)')
+persp('match_A427', 'matched', (-54.0, -144.0, 1.6), (-37.1, -119.2, 1.6), 47, aspect=448 / 560, shift=(0.0, 0.036),
+      note='A427 e-Archives PPBUC00374 from the old fountain plaza; camera solved from the facade spans (approx.; reference has border/caption)')
 
 
 def world_bounds(objs):
@@ -247,6 +251,7 @@ def main():
                 cd.type = 'ORTHO'; cd.ortho_scale = v['ortho']
             else:
                 cd.lens = v['lens']
+                cd.shift_x, cd.shift_y = v.get('shift', (0.0, 0.0))
         sc.camera = cam
         hl.rotation_euler = cam.rotation_euler
         hl.data.energy = v['headlight']
@@ -257,7 +262,8 @@ def main():
         bpy.ops.render.render(write_still=True)
         meta['views'][nm] = {'group': v['group'], 'kind': v['kind'], 'frame_cam': list(v['cam']), 'frame_target': list(v['tgt']),
                              'campus_cam': [round(c, 3) for c in loc], 'campus_target': [round(c, 3) for c in tgt],
-                             'lens_mm': v.get('lens'), 'ortho_scale': v.get('ortho'), 'clip_start': v['clip'],
+                             'lens_mm': v.get('lens'), 'lens_shift': list(v.get('shift', (0.0, 0.0))),
+                             'ortho_scale': v.get('ortho'), 'clip_start': v['clip'],
                              'res': [sc.render.resolution_x, sc.render.resolution_y], 'exposure': v['exposure'],
                              'shadowless_headlight_energy': v['headlight'], 'note': v['note'], 'file': nm + '.png'}
         print('rendered', nm, flush=True)

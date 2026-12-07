@@ -281,7 +281,8 @@ mat_noise('stone', (0.56, 0.50, 0.40), 0.72, 3.0, 0.10)
 mat_noise('stone_carve', (0.50, 0.45, 0.36), 0.75, 9.0, 0.22)
 base_mat('frame', (0.018, 0.018, 0.017), 0.42, 0.35)
 base_mat('frame_alu', (0.05, 0.045, 0.04), 0.4, 0.6)
-mat_glass('glass')
+mat_glass('glass', (0.45, 0.49, 0.51), 0.14)     # r02: darker/more reflective (F01, P02 windows read dark with sky reflections)
+mat_glass('glass_sky', (0.62, 0.68, 0.70), 0.10)  # atrium skylight keeps the lighter r01 glass (daylights the atrium)
 mat_glass('glass_int', (0.80, 0.84, 0.86), 0.06)
 mat_grid('glassblock', (0.62, 0.68, 0.66), 0.2, 0.2, (0.5, 0.5, 0.48), 0.012, 0.25)
 mat_grid('tile', (0.29, 0.085, 0.048), 0.32, 0.24, (0.16, 0.05, 0.03), 0.018, 0.65, 0.18, 0.5)
@@ -289,6 +290,8 @@ mat_noise('copper', (0.16, 0.34, 0.27), 0.55, 4.0, 0.22, 0.25)
 mat_noise('membrane', (0.62, 0.62, 0.60), 0.92, 2.0, 0.05)
 mat_noise('deck', (0.42, 0.42, 0.41), 0.9, 2.0, 0.06)
 mat_grid('louvre', (0.40, 0.42, 0.43), 4.0, 0.12, (0.06, 0.06, 0.065), 0.035, 0.5, 0.02, 0.0, 0.4)
+mat_grid('louvre_dk', (0.12, 0.125, 0.13), 4.0, 0.12, (0.03, 0.03, 0.032), 0.035, 0.5, 0.02, 0.0, 0.4)   # P02: dark louvred penthouse
+mat_noise('metal_panel_dk', (0.075, 0.078, 0.082), 0.5, 1.0, 0.04, 0.3)
 mat_noise('metal_panel', (0.55, 0.56, 0.56), 0.5, 1.0, 0.04, 0.3)
 mat_noise('unit', (0.50, 0.51, 0.50), 0.45, 1.0, 0.05, 0.5)
 base_mat('steel', (0.55, 0.56, 0.58), 0.3, 0.9)
@@ -309,6 +312,11 @@ mat_noise('wood', (0.36, 0.19, 0.08), 0.45, 3.0, 0.18)
 base_mat('seat', (0.06, 0.08, 0.17), 0.8)
 base_mat('wainscot', (0.20, 0.08, 0.25), 0.5)
 base_mat('accent_orange', (0.80, 0.26, 0.04), 0.6)
+base_mat('accent_orange_dk', (0.55, 0.16, 0.03), 0.6)     # I01: orange surface at the far left
+base_mat('accent_orange_lt', (0.92, 0.42, 0.16), 0.6)     # I01: lighter part of the pier
+base_mat('frame_art', (0.05, 0.04, 0.035), 0.4)           # I02: corridor picture frames
+base_mat('art_a', (0.45, 0.30, 0.12), 0.6)                # I02: pinned photos / framed art (colour only)
+base_mat('art_b', (0.18, 0.30, 0.40), 0.6)
 base_mat('display_white', (0.80, 0.80, 0.78), 0.4)
 base_mat('dark_panel', (0.035, 0.035, 0.04), 0.4)
 base_mat('gold', (0.70, 0.52, 0.18), 0.35, 0.8)
@@ -320,7 +328,7 @@ base_mat('bench_top', (0.03, 0.03, 0.035), 0.3)
 base_mat('cabinet', (0.52, 0.53, 0.50), 0.5)
 base_mat('sign_ink', (0.03, 0.03, 0.03), 0.4)
 base_mat('blind', (0.70, 0.69, 0.64), 0.7)
-mat_grid('panel_cream', (0.80, 0.76, 0.66), 1.2, 3.4, (0.30, 0.28, 0.24), 0.006, 0.5, 0.02)   # I01 panelled wall
+mat_grid('panel_cream', (0.80, 0.76, 0.66), 2.4, 0.47, (0.30, 0.28, 0.24), 0.006, 0.5, 0.02)   # I01: 0.47 m horizontal strips
 base_mat('gold_hex', (0.55, 0.45, 0.12), 0.4, 0.3)
 
 # ------------------------------------------------------------------ helpers: polylines
@@ -943,7 +951,7 @@ z_sw, z_ad = 14.45, 14.70
 z_hi, z_lo = z_ad, z_sw
 def zsky(x):
     return z_sw + (z_ad - z_sw) * (x - x0s) / (x1s - x0s)
-mbSky.poly([(x0s, 16.9, zsky(x0s)), (x1s, 16.9, zsky(x1s)), (x1s, 50.74, zsky(x1s)), (x0s, 50.74, zsky(x0s))], 'glass')
+mbSky.poly([(x0s, 16.9, zsky(x0s)), (x1s, 16.9, zsky(x1s)), (x1s, 50.74, zsky(x1s)), (x0s, 50.74, zsky(x0s))], 'glass_sky')
 nmul = int((50.74 - 16.9) / 1.5)
 for i in range(nmul + 1):
     y = 16.9 + i * (50.74 - 16.9) / nmul
@@ -1054,8 +1062,8 @@ mbAR.box(42.56, 50.28, 62.347, 69.766, 5.95, 6.2, 'membrane')
 # rooftop penthouses / plenum / stacks / units (LiDAR + Esri aerial)
 mbPH = MB('FRNY_SP_Rooftop_Penthouses_Units')
 for x0, x1, y0, y1, zt in ((17.2, 29.0, 18.0, 39.0, 22.9), (29.0, 42.0, 18.0, 34.0, 22.9), (42.0, 49.0, 17.4, 27.0, 22.9)):
-    mbPH.box(x0, x1, y0, y1, 17.0, zt - 2.6, 'metal_panel', top=False, bot=False)
-    mbPH.box(x0, x1, y0, y1, zt - 2.6, zt - 0.3, 'louvre', top=False, bot=False)
+    mbPH.box(x0, x1, y0, y1, 17.0, zt - 2.6, 'metal_panel_dk', top=False, bot=False)
+    mbPH.box(x0, x1, y0, y1, zt - 2.6, zt - 0.3, 'louvre_dk', top=False, bot=False)
     mbPH.box(x0 - 0.1, x1 + 0.1, y0 - 0.1, y1 + 0.1, zt - 0.3, zt, 'metal_panel')
 mbPH.box(17.6, 24.0, 18.6, 31.5, 22.9, 25.0, 'metal_panel')
 for i in range(5):
@@ -1144,23 +1152,36 @@ for i in range(len(arc_poly) - 1):
 light_mesh = MB('FRNY_SP_Light_Panels')
 
 
+def panel(cx, cy, zc, along='y', H=()):
+    """0.6 x 1.2 m emissive ceiling panel; skipped over open stair shafts and double-height voids."""
+    if zc < 12.0 and any(s[0] - 0.7 < cx < s[1] + 0.7 and s[2] - 0.7 < cy < s[3] + 0.7 for s in STAIR_H):
+        return
+    if any(h[0] - 0.7 < cx < h[1] + 0.7 and h[2] - 0.7 < cy < h[3] + 0.7 for h in H):
+        return
+    hx, hy = (0.3, 0.6) if along == 'y' else (0.6, 0.3)
+    light_mesh.poly([(cx - hx, cy - hy, zc - 0.01), (cx - hx, cy + hy, zc - 0.01), (cx + hx, cy + hy, zc - 0.01), (cx + hx, cy - hy, zc - 0.01)], 'ceiling_light')
+
+
 def lights(x0, x1, y0, y1, zc, step=3.0):
+    if x1 - x0 < 1.4 or y1 - y0 < 1.4:          # r02: no panels on slivers (r01 put two into the G140 front wall)
+        return
     nx = max(1, int((x1 - x0) / step)); ny = max(1, int((y1 - y0) / step))
     for i in range(nx):
         for j in range(ny):
-            cx = x0 + (i + 0.5) * (x1 - x0) / nx; cy = y0 + (j + 0.5) * (y1 - y0) / ny
-            if zc < 12.0 and any(s[0] - 0.7 < cx < s[1] + 0.7 and s[2] - 0.7 < cy < s[3] + 0.7 for s in STAIR_H):
-                continue
-            light_mesh.poly([(cx - 0.3, cy - 0.6, zc - 0.01), (cx - 0.3, cy + 0.6, zc - 0.01), (cx + 0.3, cy + 0.6, zc - 0.01), (cx + 0.3, cy - 0.6, zc - 0.01)], 'ceiling_light')
+            panel(x0 + (i + 0.5) * (x1 - x0) / nx, y0 + (j + 0.5) * (y1 - y0) / ny, zc, 'y')
 
 
+# r02: 1939-wing panels follow the rooms and corridors (window-bay centres), so none straddles a partition;
+# the r01 grid missed both corridors
 for zc in CEIL_OLD:
-    lights(0.6, 12.0, 0.6, 66.7, zc, 3.4); lights(12.2, 56.3, 0.6, 16.2, zc, 3.4)
-for li, zc in enumerate(CEIL_NEW):
-    for r in ADD_RECTS:
-        for r2 in rect_minus(r, [AUD, UOL] if li <= 1 else []):
-            lights(*r2, zc, 3.6)
-lights(*AUD, 7.05, 3.2); lights(*UOL, 7.05, 3.2)
+    for c in [c for c in SW_C if 0.9 < c < 66.4]:
+        panel(3.5, c, zc, 'x'); panel(10.7, c, zc, 'x')
+        if c > 6.6 and abs(c - 60.6) > 0.7:
+            panel(7.8, c, zc, 'y')
+        if c > 51.6:
+            panel(14.3, c, zc, 'x')
+    for c in [c for c in SE_C if 12.9 < c < 56.0]:
+        panel(c, 4.0, zc, 'y'); panel(c, 8.9, zc, 'x'); panel(c, 13.35, zc, 'y')
 
 # ---- partitions: corridors with doors, cross walls on pier lines (estimate, era-typical double-loaded plan)
 mbPa = MB('FRNY_Schematic_Lab_Benches_and_Partitions')
@@ -1181,7 +1202,7 @@ def wall_x(mb, x, y0, y1, z0, z1, doors=(), th=0.15, mat='plaster', dw=1.0, dh=2
                 mb.box(x - th / 2 - 0.01, x + th / 2 + 0.01, a, b, z0, z0 + 1.0, 'wainscot', top=True, bot=False)
     for dy in doors:
         mb.box(x - th / 2, x + th / 2, dy - dw / 2, dy + dw / 2, z0 + dh, z1, mat)
-        mb.box(x - 0.03, x + 0.03, dy - dw / 2 + 0.05, dy + dw / 2 - 0.05, z0, z0 + dh - 0.05, 'wood')
+        mb.box(x - 0.03, x + 0.03, dy - dw / 2 + 0.01, dy + dw / 2 - 0.01, z0, z0 + dh - 0.01, 'wood')
 
 
 def wall_y(mb, y, x0, x1, z0, z1, doors=(), th=0.15, mat='plaster', dw=1.0, dh=2.15, wains=True):
@@ -1197,7 +1218,7 @@ def wall_y(mb, y, x0, x1, z0, z1, doors=(), th=0.15, mat='plaster', dw=1.0, dh=2
                 mb.box(a, b, y - th / 2 - 0.01, y + th / 2 + 0.01, z0, z0 + 1.0, 'wainscot', top=True, bot=False)
     for dx in doors:
         mb.box(dx - dw / 2, dx + dw / 2, y - th / 2, y + th / 2, z0 + dh, z1, mat)
-        mb.box(dx - dw / 2 + 0.05, dx + dw / 2 - 0.05, y - 0.03, y + 0.03, z0, z0 + dh - 0.05, 'wood')
+        mb.box(dx - dw / 2 + 0.01, dx + dw / 2 - 0.01, y - 0.03, y + 0.03, z0, z0 + dh - 0.01, 'wood')
 
 
 def _clip_iv(a, b, holes_iv):
@@ -1235,6 +1256,37 @@ for z0, z1 in ((0.15, 3.35), (3.65, 7.45), (7.75, 11.45), (11.75, 16.75)):
 for z0, z1 in ((0.0, 0.15), (3.35, 3.65), (7.45, 7.75), (11.45, 11.75)):
     mbCW.box(16.8, 55.45, 16.5, 16.9, z0, z1, 'concrete')
 
+def _gaps(a0, a1, doors, dw=1.0, need=2.8):
+    ds = [d for d in sorted(doors) if a0 + 0.5 < d < a1 - 0.5]
+    cuts = [a0] + [v for d in ds for v in (d - dw / 2, d + dw / 2)] + [a1]
+    return [((cuts[k] + cuts[k + 1]) / 2, cuts[k + 1] - cuts[k]) for k in range(0, len(cuts) - 1, 2) if cuts[k + 1] - cuts[k] >= need]
+
+
+PIN = [(-0.85, 0.30, 0.28, 0.20, 'art_a'), (-0.45, 0.62, 0.22, 0.30, 'poster'), (0.05, 0.25, 0.30, 0.22, 'art_b'),
+       (0.55, 0.70, 0.26, 0.20, 'accent_orange'), (0.80, 0.30, 0.20, 0.28, 'art_a'), (-0.10, 0.85, 0.40, 0.25, 'art_b')]
+
+
+def corridor_board(ax, f, sg, c, w, z0, k):
+    """I02: white pinboard with pinned sheets (even k) or two framed pictures (odd k) on corridor wall face f."""
+    def bx(s0, s1, d0, d1, za, zb, mat):
+        q0, q1 = sorted((f + sg * d0, f + sg * d1))
+        if ax == 'y':
+            mbPa.box(s0, s1, q0, q1, za, zb, mat)
+        else:
+            mbPa.box(q0, q1, s0, s1, za, zb, mat)
+    if w < 1.2:
+        return
+    if k % 2 == 0:
+        bx(c - w / 2, c + w / 2, 0.0, 0.02, z0 + 1.05, z0 + 2.35, 'display_white')
+        for u, v, pw, ph, mat in PIN:
+            if abs(u) + pw / 2 < w / 2 - 0.05:
+                bx(c + u - pw / 2, c + u + pw / 2, 0.02, 0.026, z0 + 1.15 + v, z0 + 1.15 + v + ph, mat)
+    else:
+        for u in (-0.55, 0.55):
+            bx(c + u - 0.42, c + u + 0.42, 0.0, 0.03, z0 + 1.35, z0 + 2.05, 'frame_art')
+            bx(c + u - 0.34, c + u + 0.34, 0.03, 0.034, z0 + 1.43, z0 + 1.97, 'art_a' if (k // 2) % 2 else 'art_b')
+
+
 SE_P = [(SE_C[i] + SE_C[i + 1]) / 2 for i in range(len(SE_C) - 1)]
 SW_P = [(SW_C[i] + SW_C[i + 1]) / 2 for i in range(len(SW_C) - 1)]
 for fi, (z0, z1) in enumerate(FLOORS):
@@ -1265,6 +1317,15 @@ for fi, (z0, z1) in enumerate(FLOORS):
     # head block: corridor continues, large teaching lab rooms
     wall_y(mbPa, 60.6, 6.6, 16.3, z0, z1, doors=[11.0])
     wall_x(mbPa, 9.0, 51.1, 60.6, z0, z1, doors=[55.0])
+    # r02: I02 pinboards and framed art on the corridor faces, between the doors (sizes estimated)
+    d76 = [d for d in dset if not 26.5 < d < 30.5]
+    d102 = [SE_C[i] - 1.0 for i in range(2, 15, 2)]
+    d66 = [SW_C[i] - 1.0 for i in range(1, 17, 2) if 7 < SW_C[i] < 60] + ([33.64] if fi == 0 else [])
+    d90 = [SW_C[i] + 1.0 for i in range(4, 16, 2)] + ([33.64] if fi == 0 else [])
+    for ax, wl, sg, a0, a1, ds in (('y', 7.6, 1, 12.3, 56.4, d76), ('y', 10.2, -1, 12.3, 55.3, d102),
+                                   ('x', 6.6, 1, 6.0, 60.6, d66), ('x', 9.0, -1, 16.4, 50.9, d90)):
+        for gi, (c, g) in enumerate(_gaps(a0, a1, ds)):
+            corridor_board(ax, wl + sg * 0.077, sg, c, min(2.4, g - 1.2), z0, gi + fi)
 # addition plan (estimate from CAMPUSDB room types: F1-F3 offices, conference rooms and labs; G classrooms,
 # Mader labs, G140, G014): S labs y' 16.9-27.6 | corridor | office block 29.8-39.5 | central corridor 39.5-42.0 |
 # N labs 42.0-54.6 | corridor | N offices 56.8-62.05 (one per A_NWup window bay) | E strip x' 50.2-53.1 (one room per E bay)
@@ -1276,6 +1337,31 @@ NOFF_X = [21.23, 24.85, 28.47, 32.09, 35.71, 39.33, 42.95, 46.57]
 NOFF_D = [23.04, 26.66, 30.28, 33.9, 37.52, 41.14, 44.76, 48.38]
 STRIP_D = [19.2, 23.2, 27.9, 32.7, 36.3, 40.0, 43.6, 47.2, 50.5]
 H1 = [(32.85, 50.25, 34.55, 54.7), (17.0, 32.85, 41.9, 62.1)]      # F1: auditorium + unit-ops voids
+# r02: addition ceiling panels follow the estimated plan (labs, offices, corridors, E strip), not a blind grid
+LABW = [17.1, 24.5, 31.8, 39.1, 46.4, 50.2]
+for li, zc in enumerate(CEIL_NEW):
+    if li == 0:
+        for r in ADD_RECTS:
+            for r2 in rect_minus(r, [AUD, UOL]):
+                lights(*r2, zc, 3.6)
+        continue
+    HV = [AUD, UOL] if li == 1 else []
+    for a, b in zip(LABW[:-1], LABW[1:]):
+        for cx in ([(a + b) / 2] if b - a < 5.0 else [a + (b - a) / 4, b - (b - a) / 4]):
+            for cy in (19.6, 22.25, 24.9, 45.0, 48.3, 51.6):
+                panel(cx, cy, zc, 'y', HV)
+    for cx in [18.925] + [x + 1.825 for x in OFF_X]:
+        panel(cx, 32.2, zc, 'x', HV); panel(cx, 37.1, zc, 'x', HV)
+    for k in range(11):
+        cx = 18.6 + 3.0 * k
+        panel(cx, 28.7, zc, 'x', HV); panel(cx, 40.75, zc, 'x', HV)
+        if cx > 21.0:
+            panel(cx, 55.7, zc, 'x', HV)
+    for cx in NOFF_D:
+        panel(cx, 59.4, zc, 'x', HV)
+    for cy in STRIP_D:
+        panel(51.65, cy, zc, 'x', HV)
+lights(*AUD, 7.05, 3.2); lights(*UOL, 7.05, 3.2)
 
 
 def addition_upper(z0, z1, H):
@@ -1327,8 +1413,13 @@ for x in (21.0, 23.7, 26.4, 29.1, 31.8):
 bench = MB('FRNY_Lab_Bench_Unit', local=True)
 bench.box(-0.75, 0.75, -1.8, 1.8, 0.0, 0.88, 'cabinet'); bench.box(-0.8, 0.8, -1.85, 1.85, 0.88, 0.92, 'bench_top')
 bench.box(-0.08, 0.08, -1.8, 1.8, 0.92, 1.75, 'cabinet'); bench.box(-0.3, 0.3, -1.8, 1.8, 1.45, 1.48, 'cabinet')
+# r02: fume-hood runs along the S labs' party-wall side on levels 1-3 (estimate; typical ChE teaching lab)
+for zf in (3.65, 7.75, 11.75):
+    for a, b in zip(LABW[:-1], LABW[1:]):
+        mbPa.box(a + 0.35, b - 0.35, 16.95, 17.85, zf, zf + 2.35, 'cabinet')
+        mbPa.box(a + 0.5, b - 0.5, 17.85, 17.87, zf + 0.95, zf + 1.85, 'dark_panel')
 
-# ---- atrium: balconies, bridges, display wall, clock, distillation column, benches (I01-I03, T01)
+# ---- atrium: balconies, bridges, display wall, clock, distillation column, benches (I01, I03, T03, CAMPUSDB)
 mbAt = MB('FRNY_Schematic_Henson_Atrium_and_Distillation_Tower')
 for zf in (3.65, 7.75, 11.75):
     mbAt.box(15.2, 16.8, 16.9, 50.74, zf - 0.3, zf, 'concrete')
@@ -1345,17 +1436,18 @@ for zf in (3.65, 7.75, 11.75):
 for i in range(20):
     z = 0.15 + i * 0.175
     mbAt.box(13.0, 14.6, 18.0 + i * 0.28, 18.28 + i * 0.28, z, z + 0.175, 'terrazzo')
-# I01: cream panel wall with a gold / black hexagon cluster and an orange pier at the atrium's NW end (ATNW, y' 50.74)
+# I01: cream horizontal-panel wall | two-tone orange pier | cream wall, with a loose gold / black hexagon cluster left
+# of the pier and an orange surface at the far left, as in the I01 photo (position on the atrium NW end: estimate)
 mbHex = MB('FRNY_SP_Atrium_Display_Wall')
-mbHex.box(13.5, 16.75, 50.64, 50.72, 0.15, 7.0, 'panel_cream')
-mbHex.box(12.81, 13.5, 50.45, 50.74, 0.15, 7.0, 'accent_orange')
-for r in range(3):
-    for c in range(4):
-        cx = 14.0 + c * 0.82 + (0.41 if r % 2 else 0); cz = 1.0 + r * 0.71
-        if cx > 16.4:
-            continue
-        hexp = [(cx + 0.38 * math.cos(math.pi / 3 * k + math.pi / 6), cz + 0.38 * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)]
-        mbHex.poly([(u, 50.63, v) for u, v in hexp], 'gold_hex' if (r + 2 * c) % 3 else 'dark_panel')
+mbHex.box(13.0, 16.75, 50.64, 50.72, 0.15, 7.0, 'panel_cream')
+mbHex.box(12.81, 13.0, 50.50, 50.74, 0.15, 7.0, 'accent_orange_dk')
+mbHex.box(14.95, 15.45, 50.45, 50.64, 0.15, 7.0, 'accent_orange')
+mbHex.box(15.45, 15.65, 50.45, 50.64, 0.15, 7.0, 'accent_orange_lt')
+HEXC = [(0, 0), (1, 0), (3, 0), (0, 1), (1, 1), (2, 1), (1, 2), (2, 2), (4, 2), (2, 3), (3, 3), (3, 4)]
+for k, (c, r) in enumerate(HEXC):
+    cx = 13.25 + (c + 0.5 * (r % 2)) * 0.33; cz = 1.55 + r * 0.29
+    hexp = [(cx + 0.17 * math.cos(math.pi / 3 * j + math.pi / 6), cz + 0.17 * math.sin(math.pi / 3 * j + math.pi / 6)) for j in range(6)]
+    mbHex.poly([(u, 50.628, v) for u, v in hexp], 'dark_panel' if k % 3 == 1 else 'gold_hex')
 # atrium clock high on the SE end wall (ATSE, y' 16.9; size and height estimated)
 for rr, yy, mat in ((0.66, 16.93, 'dark_panel'), (0.6, 16.96, 'display_white')):
     for k in range(24):
@@ -1364,22 +1456,27 @@ for rr, yy, mat in ((0.66, 16.93, 'dark_panel'), (0.6, 16.96, 'display_white')):
 mbHex.box(14.18, 14.22, 16.97, 16.99, 9.0, 9.45, 'sign_ink'); mbHex.box(14.2, 14.55, 16.97, 16.99, 8.98, 9.02, 'sign_ink')
 # I03: lobby research display on the G014 (UOL) south wall (I03 photo): white hexagon tile wall, nine black banners,
 # gold band, large Purdue P outline behind the banners, lettering (add_text below), long wood bench run
-LDX0, LDX1, LDY, LHR = 25.0, 32.7, 43.67, 0.155
+LDX0, LDX1, LDY, LHR = 25.0, 32.7, 43.67, 0.23       # r02: hexagons about 0.4 m across (I03 proportions)
 mbHex.box(LDX0, LDX1, LDY, 43.72, 0.15, 3.1, 'hex_grout')
 for r in range(12):
-    cz = 0.3 + r * 1.5 * LHR
-    for c in range(30):
-        cx = LDX0 + 0.15 + c * math.sqrt(3) * LHR + (math.sqrt(3) * LHR / 2 if r % 2 else 0)
-        if cx > LDX1 - 0.12:
+    cz = 0.38 + r * 1.5 * LHR
+    if cz > 3.0:
+        break
+    for c in range(40):
+        cx = LDX0 + 0.2 + c * math.sqrt(3) * LHR + (math.sqrt(3) * LHR / 2 if r % 2 else 0)
+        if cx > LDX1 - 0.2:
             break
         mbHex.poly([(cx + 0.92 * LHR * math.cos(math.pi / 3 * k + math.pi / 6), LDY - 0.004,
                      cz + 0.92 * LHR * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)], 'display_white')
-for i in range(9):
-    bx0 = 25.15 + 0.85 * i
-    mbHex.box(bx0, bx0 + 0.6, 43.645, 43.652, 0.95, 2.1, 'dark_panel')
-    if i == 4:
-        mbHex.box(bx0 + 0.06, bx0 + 0.54, 43.642, 43.645, 1.05, 1.95, 'poster')    # separations research poster
-mbHex.box(LDX0, LDX1, 43.656, 43.66, 1.88, 1.95, 'gold')
+for i in range(9):                                    # r02: banners 0.45 m wide at 0.75 m pitch (I03 proportions)
+    bx0 = 25.625 + 0.75 * i
+    if i == 4:                                        # centre banner: longer, carries the separations-area poster
+        mbHex.box(bx0, bx0 + 0.45, 43.645, 43.652, 0.85, 2.0, 'dark_panel')
+        mbHex.box(bx0 + 0.04, bx0 + 0.41, 43.642, 43.645, 0.95, 1.9, 'poster')
+    else:
+        mbHex.box(bx0, bx0 + 0.45, 43.645, 43.652, 1.05, 2.0, 'dark_panel')
+        mbHex.box(bx0 + 0.04, bx0 + 0.41, 43.642, 43.645, 1.40, 1.50, 'display_white')    # word label
+mbHex.box(LDX0, LDX1, 43.656, 43.66, 1.78, 1.85, 'gold')
 
 
 def _stroke(mb, pts, w, y, mat):
@@ -1495,11 +1592,11 @@ BASE_RZ = math.atan2(SS, CC)
 proto_bench = bench.build(root, icol); proto_bench.name = 'FRNY_Lab_Bench_000'
 benches = []
 for fi, zf in enumerate((3.65, 7.75, 11.75)):
-    for bx in (20.8, 28.15, 35.45, 42.75):          # S labs (y' 16.9-27.6) and N labs (42.0-54.6); F1 N labs are the G014 / G140 voids
-        for by in (22.25, 48.3):
+    for bx, dxs in ((20.8, (-1.4, 1.4)), (28.15, (-1.4, 1.4)), (35.45, (-1.4, 1.4)), (42.75, (-1.4, 1.4)), (48.3, (0.0,))):
+        for by in (22.25, 48.3):                      # S labs (y' 16.9-27.6) and N labs (42.0-54.6); F1 N labs are voids
             if fi == 0 and by > 40:
                 continue
-            for dx in (-1.4, 1.4):
+            for dx in dxs:
                 if benches:
                     o = bpy.data.objects.new('FRNY_Lab_Bench_%03d' % len(benches), proto_bench.data)
                     icol.objects.link(o); o.parent = root

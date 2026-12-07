@@ -3,17 +3,33 @@
   "rank": 14,
   "agent_conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
   "mode": "exterior_and_interior",
-  "phase": "in_review",
+  "phase": "fixing",
   "current_revision": "r01",
   "current_asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
-  "reviews": [],
-  "best_score": 0.0,
-  "best_interior_score": 0.0,
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+      "score": 8.549999999999999,
+      "interior_score": 8.75,
+      "accepted": false,
+      "interior_accepted": false,
+      "gates_passed": false,
+      "failed_gates": ["no_unresolved_material_discrepancy"],
+      "type": "primary",
+      "reviewer_conversation_id": "4a9e0a69-cc2e-43eb-8824-33289a0ab2d9",
+      "result": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r01/result.json",
+      "notes": "At 12:04Z the reviewer stopped on a harness 503 during context summarization. It was resumed by message as the same reviewer and same review, finishing at 12:56:59Z (valid: true, SHA re-checked)."
+    }
+  ],
+  "best_score": 8.549999999999999,
+  "best_interior_score": 8.75,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T11:40:00Z"
+  "updated_at": "2026-12-07T14:45:00Z"
 }
