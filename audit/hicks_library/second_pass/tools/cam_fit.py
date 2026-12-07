@@ -78,10 +78,21 @@ def project(p, X):
     return np.array([W / 2 + f * xn * k, H / 2 - f * yn * k])
 
 
+ZB_POINTS = {"hip top (NE corner at berm top)", "NW berm cheek top at N face (ring cheek x)",
+             "SE berm cheek top at E face (ring cheek y)"}
+
+
+def pt3(p, lab, X):
+    """v2b: when p has a 9th entry it is the berm height at the face (shared by the berm-top points)"""
+    if len(p) > 8 and lab in ZB_POINTS:
+        return (X[0], X[1], p[8])
+    return X
+
+
 def resid(p):
     out = []
-    for _, X, uv, w in PTS:
-        out.extend(w * (project(p, X) - np.array(uv, float)))
+    for lab, X, uv, w in PTS:
+        out.extend(w * (project(p, pt3(p, lab, X)) - np.array(uv, float)))
     return np.array(out)
 
 
@@ -180,8 +191,10 @@ def report(p, tag):
                       "hfov_deg_pinhole": round(math.degrees(2 * math.atan(W / 2 / f)), 2),
                       "lens_mm_36": round(f * 36 / W, 3)},
            "rms_px": round(float(np.sqrt((resid(p) ** 2).mean())), 3), "points": []}
+    if len(p) > 8:
+        rep["camera"]["berm_height_at_face_fitted"] = round(float(p[8]), 3)
     for lab, X, uv, w in PTS:
-        pr = project(p, X)
+        pr = project(p, pt3(p, lab, X))
         rep["points"].append({"label": lab, "w": w, "obs": uv, "proj": [round(float(v), 1) for v in pr],
                               "err_px": round(float(np.linalg.norm(pr - np.array(uv))), 2)})
     R = np.column_stack([right, up, -fwd])
@@ -213,14 +226,16 @@ def report(p, tag):
 p0 = np.array([16.688, 9.743, 0.702, math.radians(-134.96), math.radians(7.6), math.radians(0.21), 281.6, 0.0])
 p_pin = fit(p0, [1, 1, 1, 1, 1, 1, 1, 0])
 p_rad = fit(p_pin, [1, 1, 1, 1, 1, 1, 1, 1])
+p_zb = fit(np.append(p_rad, ZB), [1, 1, 1, 1, 1, 1, 1, 1, 1])
 out = {"version": 2, "box_frame": {"centre": [CX, CY], "rotation_deg_ccw": 0.38,
                                    "faces": {"E": E, "W": Wf, "S": S, "N": N}, "ZT": ZT, "ZB": ZB},
-       "pinhole": report(p_pin, "pinhole (k1 = 0)"), "radial": report(p_rad, "radial k1")}
+       "pinhole": report(p_pin, "pinhole (k1 = 0)"), "radial": report(p_rad, "radial k1"),
+       "radial_zb": report(p_zb, "radial k1 + free berm height at the face (v2b)")}
 sane = abs(p_rad[7]) < 0.6 and 150 < p_rad[6] < 600
 out["radial_is_sane"] = bool(sane)
 out["recommended"] = "radial" if sane and out["radial"]["rms_px"] < out["pinhole"]["rms_px"] - 0.3 else "pinhole"
 json.dump(out, open(sys.argv[1], "w"), indent=1)
-for key in ("pinhole", "radial"):
+for key in ("pinhole", "radial", "radial_zb"):
     rr = out[key]
     print(key, json.dumps(rr["camera"]), "rms", rr["rms_px"])
     for q in rr["points"]:
