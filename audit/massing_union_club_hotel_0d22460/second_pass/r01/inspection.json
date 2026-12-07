@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "collection": "Asset_massing_union_club_hotel_0d22460",
+  "object_count": 183,
+  "mesh_objects": 182,
+  "bounds_min": [
+    235.65184020996094,
+    -284.82598876953125,
+    -0.25
+  ],
+  "bounds_max": [
+    276.9320068359375,
+    -165.25546264648438,
+    21.600000381469727
+  ],
+  "size_m": [
+    41.28016662597656,
+    119.57052612304688,
+    21.850000381469727
+  ],
+  "blender": "5.2.3 LTS"
+}

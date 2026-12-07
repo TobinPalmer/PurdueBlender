@@ -1,0 +1,32 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "rank": 32,
+  "agent_conversation_id": "f249dab7-dc22-4cc3-a416-538fe7c9338c",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "none",
+    "summary": "r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07).",
+    "evidence": [
+      "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json",
+      "audit/massing_union_club_hotel_0d22460/second_pass/r01/fresh_open_check.json"
+    ],
+    "checked_revision": "r01"
+  },
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": [
+    "2026-12-07 01:31 EST: the first baseline sp_render hit a harness permission-prompt timeout; it was later re-run successfully (baseline_next30/).",
+    "r01 built from the r00 baseline (716e12ab...) with modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py; frozen copy build_massing_union_club_hotel_0d22460_r01.py (+ second_pass/*_r01_{lib,partA,partB,partC}.py)."
+  ],
+  "updated_at": "2026-12-07T11:50:00Z"
+}

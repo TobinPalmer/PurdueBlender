@@ -1,0 +1,28 @@
+{
+ "photo": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior_dusk.jpg",
+ "note": "MARR-EXT-02 (Marriott/Union Club Hotel, c. 2020). Image points read on the full-res grid (gridcrop.py); model points research-local metres, heights = r02 decisions (photo heights scaled to LiDAR, z = 0 at the porte pier base).",
+ "W": 2000, "H": 1128,
+ "pts": [
+  [1189, 391, 40.74, 14.395, 7.88, 1.0, "E apex coping top"],
+  [953, 577, 40.76, 11.03, 5.14, 1.0, "band3 top SE"],
+  [952, 750, 40.76, 11.03, 2.87, 1.0, "lintel bottom SE"],
+  [1392, 745, 40.76, 17.76, 2.87, 1.0, "lintel bottom NE"],
+  [951, 908, 40.75, 11.04, 0.65, 1.0, "SE pier band bottom"],
+  [1392, 893, 40.75, 17.75, 0.65, 1.0, "NE pier band bottom"],
+  [810, 667, 33.0, 11.08, 4.0, 0.7, "SW pier / beam bottom"],
+  [810, 597, 33.0, 11.08, 5.0, 0.7, "beam top W end"],
+  [390, 229, 19.85, 4.70, 14.55, 0.5, "block A N gable apex"]
+ ],
+ "init": {"x": [70, 140], "y": [-30, 15], "z": [1, 12], "heading": [265, 305], "hfov": [15, 45]},
+ "restarts": 300,
+ "check": [
+  [40.80, 14.395, 4.90, "pole C base"],
+  [41.93, 14.395, 8.00, "pole C top lean20"],
+  [42.45, 14.395, 7.76, "pole C top lean30"],
+  [42.92, 14.395, 7.43, "pole C top lean40"],
+  [40.80, 12.05, 3.54, "pole S base"],
+  [42.45, 12.05, 6.40, "pole S top lean30"],
+  [40.71, 14.395, 3.60, "E lettering centre"],
+  [36.86, 11.08, 4.47, "S lettering centre"]
+ ]
+}

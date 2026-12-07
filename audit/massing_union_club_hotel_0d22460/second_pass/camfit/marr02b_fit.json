@@ -1,0 +1,95 @@
+{
+ "x": 73.445,
+ "y": 1.7282,
+ "z": 1.7829,
+ "heading": 287.0466,
+ "f": 2478.8042,
+ "shift_y": 0.1282,
+ "hfov": 43.94,
+ "aspect": 0.564,
+ "rms_px": 18.69,
+ "residuals": {
+  "E apex coping top": [
+   1178.8,
+   388.3,
+   10.6
+  ],
+  "band3 top SE": [
+   949.8,
+   575.4,
+   3.6
+  ],
+  "lintel bottom SE": [
+   949.8,
+   741.1,
+   9.2
+  ],
+  "lintel bottom NE": [
+   1396.2,
+   745.4,
+   4.2
+  ],
+  "SE pier band bottom": [
+   950.3,
+   903.0,
+   5.1
+  ],
+  "NE pier band bottom": [
+   1395.3,
+   898.5,
+   6.4
+  ],
+  "SW pier / beam bottom": [
+   825.5,
+   687.7,
+   25.8
+  ],
+  "beam top W end": [
+   825.5,
+   627.8,
+   34.5
+  ],
+  "block A N gable apex": [
+   387.8,
+   213.1,
+   16.1
+  ],
+  "D bay apex coping": [
+   689.5,
+   288.5,
+   7.6
+  ],
+  "dormer SE0 apex": [
+   981.6,
+   340.1,
+   11.5
+  ],
+  "dormer SE1 apex": [
+   1356.1,
+   362.3,
+   39.9
+  ]
+ },
+ "check": {
+  "FBay apex": [
+   1731.7,
+   368.1
+  ],
+  "DBay SE band": [
+   596.5,
+   375.8
+  ],
+  "DBay NE band": [
+   780.4,
+   385.4
+  ],
+  "pole C base": [
+   1180.3,
+   599.1
+  ],
+  "E lettering centre": [
+   1178.0,
+   691.7
+  ]
+ }
+}

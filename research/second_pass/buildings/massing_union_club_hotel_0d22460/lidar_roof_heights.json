@@ -1,0 +1,29 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "source": "Indiana statewide QL2 LiDAR 2018, tile in2018_30001885_12 (dossier clip). Points converted to research-local metres; heights above local grade (site flat, grade = model z 0). p90 of first returns in 1 m cells (tools/lidar_grid.py, research_batch3.py).",
+  "frame": "research-local x east / y north, campus = (235.802 + x, -284.826 + y). LiDAR x runs about +0.6 m east of the GIS ring; values below are ring-corrected where noted.",
+  "captured": "2018 (before the 2019-2020 renovation; the renovation did not change the massing per photos)",
+  "measured": [
+    {"part": "porte_cochere", "extent": "x 33.0-40.7 (+0.6 overhang), y 10.3-18.0", "ridge_m": [7.8, 8.1], "ridge_dir": "E-W at y 13.5", "eave_m": [5.3, 5.5]},
+    {"part": "entrance_low_roof", "extent": "x 29.8-33, y 10-18", "ridge_m": 6.5, "ridge_dir": "E-W at y 13", "eave_m": [3.3, 3.6]},
+    {"part": "E_part", "extent": "x 21.4-30, y 8.9-26.3", "eave_m": 4.0, "ridge_m": 7.2, "ridge_dir": "N-S at x 26.7 (eaves x 23.7 / 30)", "note": "flat strip 4.0 m at x 21.4-23.7; no returns along the ridge at y 19-23 (skylight)"},
+    {"part": "S_body", "extent": "x 5.2-21.4, y 8.8-41.6", "eave_m": [9.8, 10.0], "flat_top_m": [12.2, 12.5], "west_eave_m": 10.5},
+    {"part": "south_end", "extent": "x 4.7-14.5, y 0.4-8.8", "flat_top_m": [12.3, 12.5]},
+    {"part": "front_gable_D", "extent": "x 21.4-23 (LiDAR), y 8-10.5", "apex_m": 12.8},
+    {"part": "block_A", "extent": "x 14.5-25.5, y 0.4-4.8 in ring (continues south into PMU)", "ridge_m": 14.0, "ridge_dir": "N-S at x 20.5", "eave_m": 10.2},
+    {"part": "C_link", "extent": "x 17-20.24, y 4.8-8.8", "height_m": "5 at y 5-6, 9 at y 7-8.8 (photo suggests about 10 m parapet)"},
+    {"part": "courtyard_notch", "extent": "x 21.3-30.6, y 26.1-40.8", "height_m": "open; about 4 m returns at x 22-27, y 37-40 (trees, uncertain)"},
+    {"part": "tower", "extent": "x 24.5-31.3 ring-corrected, y 40.85-47.3", "deck_m": 14.0, "parapet_m": [15.0, 15.2]},
+    {"part": "oriel", "extent": "east face y 42.5-46.2, projects to x 32.8", "cap_m": 11.3},
+    {"part": "middle_block", "extent": "x 14.1-30.6, y 40.9-77", "eave_m": [10.3, 10.5], "flat_top_m": [12.6, 13.0]},
+    {"part": "connector", "extent": "x 15.4-30.5, y 77-82.9", "height_m": [11, 13]},
+    {"part": "stair_penthouse", "extent": "x 4.5-18, y 75.5-82.5", "roof_m": [20.3, 21.5]},
+    {"part": "north_block", "extent": "N_west x 0-15.3 y 78.6-104; N_cross x 0/6.55-32.5 y 104-119.4", "eave_m": [16.0, 16.6], "flat_top_m": [18.4, 18.8], "rooftop_items_m": [19.0, 19.7]},
+    {"part": "N_proj", "extent": "x 32.5-34.9, y 106.5-116.6", "roof_m": 18.0}
+  ],
+  "estimated": [
+    "Floor-to-floor heights: 3-storey wings about 3.2-3.4 m over a raised ground floor; 5-storey north block about 3.1-3.2 m (eave 16.3 / 5).",
+    "Mansard slope angles from the eave-to-flat-top rise (about 2.3-2.6 m) over a 1.8-2.4 m run.",
+    "C-link parapet height (LiDAR sparse; photo comparison)."
+  ]
+}

@@ -1,0 +1,180 @@
+# Frozen copy of build_massing_union_club_hotel_0d22460_second_pass.py used for revision r01.
+"""Union Club Hotel (massing_union_club_hotel_0d22460) second-pass exterior builder.
+
+Run through the batch wrapper (Blender 4.5, background, factory startup):
+  python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_union_club_hotel_0d22460 -- \
+      --python modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py -- --base <r00 .blend>
+
+Opens the first-pass asset (verified by SHA-256), removes the old exterior meshes, rebuilds
+the exterior from the second-pass parts (modular/buildings/second_pass/..._partA/B/C.py on
+top of ..._lib.py and the shared scripts/second_pass/sp_kit.py), adds an identity AssetRoot,
+turns the GIS footprint object into a thin slab, drops Blender's machine-specific
+grease-pencil brush library link, and saves modular/buildings/massing_union_club_hotel_0d22460.blend.
+Geometry is authored in research-local metres and moved into the asset's campus frame here.
+"""
+import hashlib
+import importlib
+import os
+import sys
+
+import bpy
+import bmesh
+from mathutils import Matrix, Vector
+
+BID = 'massing_union_club_hotel_0d22460'
+BASE_SHA = '716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313'
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+ASSET = os.path.join(REPO, 'modular', 'buildings', BID + '.blend')
+OFF = Vector((235.802, -284.826, 0.0))       # research-local -> asset (campus) frame
+FOOTPRINT = 'Union Club Hotel'
+
+# GIS footprint ring in research-local metres (city GIS polygon, GIS_FID 663)
+RING = [(4.55, 76.74), (4.55, 78.57), (0.04, 78.59), (0.0, 115.22), (6.55, 115.28), (6.59, 119.33),
+        (32.19, 119.42), (32.22, 116.54), (34.89, 116.60), (34.94, 106.53), (32.50, 106.50), (32.46, 103.94),
+        (15.28, 103.91), (15.38, 82.88), (24.03, 82.48), (23.98, 79.51), (27.27, 79.55), (27.34, 76.95),
+        (30.48, 76.95), (30.64, 46.15), (30.66, 42.47), (30.67, 40.88), (21.44, 40.84), (21.28, 26.14),
+        (29.83, 26.26), (29.73, 17.96), (40.71, 17.71), (40.71, 11.08), (30.02, 11.05), (29.98, 8.94),
+        (20.24, 8.78), (20.24, 4.67), (22.98, 4.67), (22.98, 4.81), (25.24, 4.81), (25.24, 2.75),
+        (25.10, 2.75), (25.11, 0.61), (4.71, 0.41), (4.71, 0.00), (4.50, 0.00), (3.54, 0.98),
+        (3.53, 3.31), (4.50, 4.29), (4.71, 4.29), (4.70, 8.76), (5.21, 8.76), (5.24, 41.57),
+        (8.88, 41.52), (8.83, 44.21), (14.29, 44.16), (14.13, 76.64), (7.59, 76.74)]
+
+
+def args():
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    base = None
+    if '--base' in a:
+        base = a[a.index('--base') + 1]
+    if not base:
+        raise SystemExit('usage: ... -- --base <first-pass r00 .blend>')
+    return os.path.abspath(base)
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ensure_in_view_layer(col):
+    sc = bpy.context.scene
+    if col.name in [c.name for c in sc.collection.children_recursive]:
+        return False
+    sc.collection.children.link(col)
+    return True
+
+
+def footprint_slab(A, ob):
+    """Replace the first-pass footprint mesh with a 0.25 m slab under grade (keeps the object,
+    its name, transform and custom properties, e.g. GIS_FID)."""
+    inv = ob.matrix_world.inverted()
+    bm = bmesh.new()
+    pts = [Vector((x, y, 0.0)) + OFF for x, y in RING]
+    bot = [bm.verts.new(inv @ Vector((p.x, p.y, -0.25))) for p in pts]
+    top = [bm.verts.new(inv @ Vector((p.x, p.y, 0.0))) for p in pts]
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((bot[i], bot[j], top[j], top[i]))
+    bm.faces.new(top)
+    bm.faces.new(list(reversed(bot)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    old = ob.data
+    me = bpy.data.meshes.new(FOOTPRINT + '_slab')
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(A.mat('stone'))
+    ob.data = me
+    if old.users == 0:
+        bpy.data.meshes.remove(old)
+    mw = ob.matrix_world.copy()
+    ob.parent = A.root
+    ob.matrix_parent_inverse = A.root.matrix_world.inverted()
+    ob.matrix_world = mw
+
+
+def drop_brush_links():
+    """Blender 4.5 stores the active grease-pencil draw brush as a linked asset from the
+    install's essentials_brushes-gp_draw.blend (machine-specific path). Remove it."""
+    report = {}
+    for lib in list(bpy.data.libraries):
+        report.setdefault('libraries_removed', []).append(lib.filepath)
+        bpy.data.libraries.remove(lib)
+    for b in list(bpy.data.brushes):
+        report.setdefault('brushes_removed', []).append(b.name)
+        bpy.data.brushes.remove(b)
+    try:
+        bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    except Exception as e:                                   # pragma: no cover
+        report['purge_error'] = repr(e)
+    report['libraries_left'] = [l.filepath for l in bpy.data.libraries]
+    report['brushes_left'] = [b.name for b in bpy.data.brushes]
+    return report
+
+
+def main():
+    base = args()
+    got = sha256(base)
+    if got != BASE_SHA:
+        raise SystemExit(f'base SHA mismatch: {got}')
+    sys.path.insert(0, os.path.join(REPO, 'modular', 'buildings', 'second_pass'))
+    L = importlib.import_module('build_massing_union_club_hotel_0d22460_r01_lib')
+    PA = importlib.import_module('build_massing_union_club_hotel_0d22460_r01_partA')
+    PB = importlib.import_module('build_massing_union_club_hotel_0d22460_r01_partB')
+    PC = importlib.import_module('build_massing_union_club_hotel_0d22460_r01_partC')
+
+    A = L.K.Asset(base, BID, keep_regex='^' + FOOTPRINT + '$', prefix='UCH')
+    A.path = ASSET
+    linked_tmp = ensure_in_view_layer(A.col)
+    if A.root is None:
+        root = bpy.data.objects.new('AssetRoot', None)
+        root.empty_display_type = 'PLAIN_AXES'
+        A.col.objects.link(root)
+        A.root = root
+    A.root.matrix_world = Matrix.Identity(4)
+    keep = {A.root.name, FOOTPRINT}
+
+    L.setup_materials(A)
+    PA.build(A, L)
+    PB.build(A, L)
+    PC.build(A, L)
+
+    T = Matrix.Translation(OFF)
+    for ob in A.col.all_objects:
+        if ob.name in keep or ob.type != 'MESH':
+            continue
+        ob.data.transform(T)
+        if ob.parent is None:
+            ob.parent = A.root
+    fp = A.col.all_objects.get(FOOTPRINT)
+    if fp is not None:
+        footprint_slab(A, fp)
+    else:
+        print('WARNING: footprint object missing')
+
+    rep = drop_brush_links()
+    print('BRUSH/LIBRARY CLEANUP', rep)
+    if linked_tmp:
+        bpy.context.scene.collection.children.unlink(A.col)
+
+    lo = Vector((1e9, 1e9, 1e9))
+    hi = -lo
+    nmesh = 0
+    for ob in A.col.all_objects:
+        if ob.type != 'MESH':
+            continue
+        nmesh += 1
+        for c in ob.bound_box:
+            w = ob.matrix_world @ Vector(c)
+            lo = Vector(map(min, lo, w))
+            hi = Vector(map(max, hi, w))
+    print(f'OBJECTS {len(A.col.all_objects)} meshes {nmesh}')
+    print(f'BOUNDS x {lo.x:.3f}..{hi.x:.3f} y {lo.y:.3f}..{hi.y:.3f} z {lo.z:.3f}..{hi.z:.3f}')
+    A.save()
+    print('SAVED', A.path)
+
+
+main()
