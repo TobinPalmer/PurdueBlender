@@ -81,6 +81,8 @@ if '--matched' in ARGV:          # matched views: approximate photo cameras from
         _lens = 18.0 / math.tan(math.radians(_c.get('hfov_deg') or 50) / 2)
         VIEWS['match_' + _v['id']] = ('persp', (_c['x'], _c['y'], _c['z_eye']),
                                       (_c['x'] + _t * _dx, _c['y'] + _t * _dy, _tz), _lens, (1500, 1000), 0.0)
+    if WANT is None:                 # --matched alone renders only the matched cameras
+        WANT = {k for k in VIEWS if k.startswith('match_')}
 
 scn = bpy.context.scene
 col = bpy.data.collections.get('Asset_stewart_center')
