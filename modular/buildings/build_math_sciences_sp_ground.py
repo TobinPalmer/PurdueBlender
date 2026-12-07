@@ -28,13 +28,13 @@ def storefront(F, mb, u0, u1, z0, z1, pitch=1.525, transom=2.30, doors=(), ends=
         u = u0 + i * p
         if (i == 0 and not ends[0]) or (i == n and not ends[1]) or any(abs(u - d) < 1.04 for d in doors):
             continue
-        F.slab(mb, S, u - 0.03, u + 0.03, z0, z1, -0.055, 0.035)
+        F.slab(mb, S, u - 0.03, u + 0.03, z0 + 0.002, z1 - 0.002, -0.055, 0.035)  # ends hidden inside the rails
     F.slab(mb, S, u0, u1, z0, z0 + 0.10, -0.06, 0.04)
     F.slab(mb, S, u0, u1, z1 - 0.08, z1, -0.06, 0.04)
     for d in doors:
         F.slab(mb, S, d - 0.95, d + 0.95, transom - 0.04, transom + 0.04, -0.08, 0.04)
         for u in (d - 0.95, d, d + 0.95):
-            F.slab(mb, S, u - 0.05, u + 0.05, z0, transom - 0.04, -0.08, 0.045)
+            F.slab(mb, S, u - 0.05, u + 0.05, z0 + 0.002, transom - 0.04, -0.08, 0.045)
         for s in (-1, 1):
             F.slab(mb, S, d + s * 0.45 - 0.02, d + s * 0.45 + 0.02, 0.95, 1.05, -0.12, -0.08)
     for i in range(n):
@@ -131,7 +131,8 @@ def build_ground():
     Fw2.rect(g, W, 0.0, 0.70, 0.0, 2.90)
     storefront(Fw2, g, 0.70, Fw2.L, 0.0, 2.90, pitch=1.10, transom=2.20, doors=(1.80,))
     Fs2 = Facade((nx0, ny0), (nx1, ny0))
-    storefront(Fs2, g, 0.0, Fs2.L, 0.0, 2.90, pitch=1.30, ends=(False, True))
+    # starts 0.04 m in: the W storefront's corner mullion closes the corner (no coincident rail ends / glass)
+    storefront(Fs2, g, 0.04, Fs2.L, 0.0, 2.90, pitch=1.30, ends=(False, True))
     for F in (Fw2, Fs2):
         F.rect(g, W, 0.0, F.L, 2.90, 3.10)
     g.box(W, -10.80, nx1, 8.95, 11.95, 3.10, 3.65, skip=("+x",), mats={"+z": M["membrane_light"]})

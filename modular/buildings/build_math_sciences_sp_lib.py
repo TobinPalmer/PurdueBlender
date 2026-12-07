@@ -379,7 +379,7 @@ def stair(mb, mat, axis, a0, a1, b0, b1, z0, z1):
         else:
             mb.box(mat, b0 + 0.065, b1 - 0.065, p, q, z - 0.04, z)
     for b in (b0 + 0.03, b1 - 0.03):
-        beam(mb, mat, P(a0, b, z0), P(a1, b, z1 - 0.04), 0.06)
+        beam(mb, mat, P(a0, b, z0 + 0.03), P(a1, b, z1 - 0.04), 0.06)  # +0.03: the section stays above z0
         beam(mb, mat, P(a0, b, z0 + rise + 0.90), P(a1, b, z1 + 0.90), 0.04)
         for a, z in ((a0, z0 + rise), (a1, z1)):
             beam(mb, mat, P(a, b, z - 0.10), P(a, b, z + 0.92), 0.04)

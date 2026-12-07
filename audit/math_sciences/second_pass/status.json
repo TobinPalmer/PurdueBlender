@@ -14,7 +14,7 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "in_review",
+  "phase": "fixing",
   "current_revision": "r01",
   "current_asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
   "threshold": {
@@ -22,8 +22,22 @@
     "target_score": 10.0,
     "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction."
   },
-  "reviews": [],
-  "best_score": null,
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+      "score": 6.5,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "2a86e00d-b0ba-4fe3-af30-858f30e8aeb5",
+      "result": "audit/math_sciences/second_pass/review_r01/result.json"
+    }
+  ],
+  "best_score": 6.5,
   "best_interior_score": null,
   "accepted": false,
   "confirmed": false,
@@ -31,5 +45,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T14:58:00Z"
+  "updated_at": "2026-12-07T22:50:00Z"
 }

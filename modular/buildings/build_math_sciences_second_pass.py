@@ -176,6 +176,15 @@ for o in h175:
     o.hide_render = True
     o.hide_viewport = True
 rep["hidden"].append("lecture hall 175 set (%d objects): stood in the open ground-floor breezeway (PURDUE_EVENTS_EAST)" % len(h175))
+# r02: review_r01 saw a bare-lamp hot spot through the W strip at F03 (y 5.8, z 10.7). The first-pass library ceiling
+# point lights (700 W, size 0, 0.39 m under the F03 plate ceiling) blow out the ceiling above them, so they are hidden
+# (kept in the file, logged); the F03 plate ceiling keeps the same faint emission as every other floor.
+hl = [o for o in bpy.data.objects if o.type == "LIGHT" and re.match(r"^MATH_Lib_Ceiling_", o.name)]
+for o in hl:
+    o.hide_render = True
+    o.hide_viewport = True
+rep["hidden"].append("F03 library ceiling point lights (%d): bare 700 W lamps 0.39 m under the plate ceiling made a hot "
+                     "spot seen through the W strip (review_r01)" % len(hl))
 
 # hidden (viewport-disabled / render-hidden) meshes: bake the saved world transform into single-user mesh data and
 # give them an identity world, so any tool that reads matrix_world after a fresh open gets their true position.

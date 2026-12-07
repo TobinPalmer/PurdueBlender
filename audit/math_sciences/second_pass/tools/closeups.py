@@ -33,6 +33,10 @@ VIEWS = {
     "match_823_se": ((42.0, -72.0, 1.7), (6.0, -6.0, 17.0), 35),
     "match_824_w": ((-110.0, -6.0, 14.0), (0.0, -6.0, 15.0), 50),
     "match_stats_sw": ((-28.0, -44.0, 1.7), (-5.5, -14.0, 16.0), 35),
+    # r02: from the r01 reviewer's photo fits (EVENTS: yaw 160.24 deg, pitch 31.26 deg, f 528.5 px @ W 1200; fitted
+    # z -0.48 raised to 0.30 above the ground plane). FLICKR: pitch raised to 13.18 deg so the crown stays in frame.
+    "match_events_e": ((40.03, -19.26, 0.30), (15.90, -10.59, 15.87), 15.86),
+    "match_flickr_wnw": ((-90.33, 42.89, 10.97), (-3.95, -2.04, 33.77), 67.27),
 }
 
 os.makedirs(out, exist_ok=True)

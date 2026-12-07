@@ -11,7 +11,8 @@ def build_wings():
     sw = _ccw([(-15.112, -28.376), (-15.114, -24.718), (-18.815, -24.629), (-18.8, -21.596), (-7.136, -21.46),
                (SZ_W, -21.46), (SZ_W, -27.32), (-7.567, -27.351), (-7.569, -28.405)])
     lw.prism(W, sw, 0.0, 3.70, bottom=False, top_mat=M["membrane_light"])
-    band(lw, MD, sw[3:] + sw[:3], 3.70, 3.76, 0.04, inn=0.15, closed=False, inner_z0=3.70)  # skips the tower edge
+    # gravel stop flush with the walls (0.04 proud would cross the manifest x bound on the GIS west edge)
+    band(lw, MD, sw[3:] + sw[:3], 3.70, 3.76, 0.0, inn=0.15, closed=False, inner_z0=3.70, bottom=False)  # skips the tower edge
     lw.box(W, -14.2, -10.8, -24.8, -21.65, 3.70, 5.15, skip=("-z", "+z"))
     lw.box(MD, -14.24, -10.76, -24.84, -21.61, 5.15, 5.20)
     stair(lw, ST, "x", -14.6, -10.6, -29.4, -28.45, 0.0, 3.70)
@@ -51,7 +52,9 @@ def build_wings():
     lw.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
     lw.box(W, CB_E, 17.87, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
     # --- north wing (GIS polygon): brick with pilasters, white band and white coping ---
-    nw = _ccw([(-2.622, 18.098), (-1.448, 18.574), (-1.85, 20.325), (1.998, 33.805), (10.677, 33.801),
+    # north face set 0.12 m inside the GIS line (corners slid along the slanted edges) so the 0.12 m white band,
+    # the 0.09 m pilasters and the coping stay inside the manifest y bound; the band face sits on the GIS line
+    nw = _ccw([(-2.622, 18.098), (-1.448, 18.574), (-1.85, 20.325), (1.964, 33.685), (10.710, 33.681),
                (14.375, 20.379), (13.982, 18.832), (15.034, 18.034)])
     lw.prism(M["brick"], nw, 0.0, 5.55, top=False, bottom=False)
     band(lw, W, nw, 5.15, 5.35, 0.12)

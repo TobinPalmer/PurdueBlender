@@ -4,7 +4,9 @@
 # before/after sheets vs the previous revision, captioned matched-view renders (repo) + photo|render sheets (cache only),
 # render_meta.json.
 # Usage: python audit/math_sciences/second_pass/tools/make_revision.py rNN [--prev baseline_next30] [--res 1100]
-#        [--samples 24] [--skip-render] [--skip-closeups]
+#        [--samples 24] [--skip-render] [--skip-closeups] [--build] [--coplanar ABS.json] [--cutaways]
+# --build: the builder runs first in the same Blender process (required step; the run aborts if it fails) and saves
+# the asset; the SHA, cache copy, builder snapshot and build report are taken AFTER the run.
 import subprocess, sys, os, json, shutil, hashlib, argparse, glob, datetime, math
 
 from PIL import Image, ImageDraw
@@ -27,6 +29,12 @@ MATCHED = {
     "match_stats_sw": ("STATS", "Purdue Statistics department photo (colour, modern, south-west)",
                        "https://www.stat.purdue.edu/external_relations/statcom/getting_started.html",
                        os.path.join(SRC, "purdue_statistics_math_building.jpg")),
+    "match_events_e": ("PURDUE_EVENTS_EAST", "Purdue Events venue page photo (colour, modern, east facade)",
+                       "https://events.purdue.edu/mathematical_sciences_building",
+                       os.path.join(SP, "sources", "purdue_events_math_east_facade.jpg")),
+    "match_flickr_wnw": ("FLICKR_4062109632", "Flickr photo 4062109632 by ataindy (colour, west-north-west; all rights "
+                         "reserved, cache only)", "https://www.flickr.com/photos/ataindy/4062109632/",
+                         os.path.join(C, "refs", "flickr_4062109632_orig.jpg"), (0, 260, 2384, 1740)),
 }
 
 ap = argparse.ArgumentParser()
@@ -39,6 +47,7 @@ ap.add_argument("--skip-closeups", action="store_true")
 ap.add_argument("--no-multi", action="store_true", help="one run_blender call per step (old behaviour)")
 ap.add_argument("--coplanar", default="", help="ABS json path: also run coplanar_audit.py (min area 0.002)")
 ap.add_argument("--cutaways", action="store_true", help="also render the interior-status cutaways into <tag>/cutaways/")
+ap.add_argument("--build", action="store_true", help="run the builder first (required step) in the same Blender job")
 a = ap.parse_args()
 os.chdir(WC)
 T0 = datetime.datetime.now(datetime.timezone.utc)
@@ -98,27 +107,11 @@ def caption(img_path, out, lines, width=1600):
     sheet.save(out, quality=88)
 
 
-sha_a = sha(A)
-size_a = os.path.getsize(A)
 out = os.path.join(SP, a.tag)
 os.makedirs(out, exist_ok=True)
-print("ASSET", sha_a, size_a)
-
-# 1. exact cache copy
-cp = os.path.join(C, "assets", "%s_%s.blend" % (a.tag, sha_a[:12]))
-if not os.path.exists(cp):
-    shutil.copy2(A, cp)
-print("CACHE_COPY", cp, "match", sha(cp) == sha_a)
-
-# 2. builder snapshot + build report
-bs = os.path.join(out, "builder_src")
-os.makedirs(bs, exist_ok=True)
-for f in ["build_math_sciences_second_pass.py", "build_math_sciences_sp_lib.py", "build_math_sciences_sp_tower.py",
-          "build_math_sciences_sp_ground.py"]:
-    shutil.copy2(os.path.join(WC, "modular", "buildings", f), os.path.join(bs, f))
-br = json.load(open(os.path.join(SP, "build_report.json"), encoding="utf-8"))
-shutil.copy2(os.path.join(SP, "build_report.json"), os.path.join(out, "build_report.json"))
-print("BUILD_REPORT sha", br.get("sha256"), "objects", br.get("object_count"), "within", br.get("within_manifest_bounds"))
+BSRC = sorted(glob.glob(os.path.join(WC, "modular", "buildings", "build_math_sciences*.py")))
+bsha0 = {os.path.basename(f): sha(f) for f in BSRC}
+print("ASSET_BEFORE_RUN", sha(A), "build", a.build)
 
 # 3-5. fresh-open check, official 13-view set (sp_render.py), close-ups + matched views (closeups.py) and the optional
 # coplanar audit: ONE Blender process via multi_run.py (one run_blender slot; fresh-open runs first on the file as
@@ -126,35 +119,75 @@ print("BUILD_REPORT sha", br.get("sha256"), "objects", br.get("object_count"), "
 fo = os.path.join(out, "fresh_open_%s.json" % a.tag)
 cuc = os.path.join(C, "view", a.tag + "_full_cu")
 cur = os.path.join(out, "closeups")
-steps = [("fresh_open", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"),
-          ["Asset_math_sciences", "Building_math_sciences", "AssetRoot_math_sciences", fo], False)]
+steps = []
+if a.build:  # required: multi_run aborts if the builder fails; it rebuilds from the r00 base and saves A
+    steps.append(("build", os.path.join(WC, "modular", "buildings", "build_math_sciences_second_pass.py"), [], False, True))
+steps.append(("fresh_open", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"),
+              ["Asset_math_sciences", "Building_math_sciences", "AssetRoot_math_sciences", fo], a.build, False))
 if not a.skip_render:
     steps.append(("sp_render", os.path.join(WC, "scripts", "second_pass", "sp_render.py"),
-                  [A, out, "--res", str(a.res), "--samples", str(a.samples), "--collection", "Asset_math_sciences"], True))
+                  [A, out, "--res", str(a.res), "--samples", str(a.samples), "--collection", "Asset_math_sciences"],
+                  True, False))
 if not a.skip_closeups:
-    steps.append(("closeups", os.path.join(SP, "tools", "closeups.py"), [A, cuc, str(a.res), str(a.samples)], True))
+    steps.append(("closeups", os.path.join(SP, "tools", "closeups.py"), [A, cuc, str(a.res), str(a.samples)], True, False))
 if a.coplanar:
-    steps.append(("coplanar", os.path.join(SP, "tools", "coplanar_audit.py"), ["0.002", a.coplanar], True))
+    steps.append(("coplanar", os.path.join(SP, "tools", "coplanar_audit.py"), ["0.002", a.coplanar], True, False))
 if a.cutaways:  # last: cutaways.py re-opens the file per cut and deletes faces in memory (never saved)
-    steps.append(("cutaways", os.path.join(SP, "tools", "cutaways.py"), [A, os.path.join(out, "cutaways"), "1400", "16"], True))
+    steps.append(("cutaways", os.path.join(SP, "tools", "cutaways.py"), [A, os.path.join(out, "cutaways"), "1400", "16"],
+                  True, False))
+build_ok = not a.build
 if a.no_multi:
-    for nm, scr, argv, _ in steps:
-        run([A, "--python", scr, "--"] + argv, "%s_%s.log" % (nm, a.tag))
+    for nm, scr, argv, _, req in steps:
+        rc, txt = run([A, "--python", scr, "--"] + argv, "%s_%s.log" % (nm, a.tag))
+        if nm == "build":
+            build_ok = rc == 0 and "MATH_SP_BUILD_OK" in txt
+        if req and not build_ok:
+            print("MULTI_ABORT", nm)
+            break
 else:
     spec = os.path.join(C, "multi_%s.json" % a.tag)
-    json.dump({"asset": A, "steps": [{"name": n, "script": s, "argv": v, "reopen": r} for n, s, v, r in steps]},
-              open(spec, "w", encoding="utf-8"), indent=1)
+    json.dump({"asset": A, "steps": [{"name": n, "script": s, "argv": v, "reopen": r, "required": q}
+                                     for n, s, v, r, q in steps]}, open(spec, "w", encoding="utf-8"), indent=1)
     blog = os.path.join(C, "multi_%s_blender.log" % a.tag)
-    rbl = RB[:-1] + ["--timeout", "9000", "--log", blog, "--"]
+    rbl = RB[:-1] + ["--timeout", "12000", "--log", blog, "--"]
     rc, _ = run([A, "--python", os.path.join(SP, "tools", "multi_run.py"), "--", spec], "multi_%s.log" % a.tag, rbl)
     full = open(blog, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(blog) else []
-    print("\n".join(l for l in full if l.startswith("MULTI_")))
+    print("\n".join(l for l in full if l.startswith("MULTI_") or l.startswith("MATH_SP_BUILD_OK")))
     print("MULTI_ERRORS", [l for l in full if ("Error" in l or "Traceback" in l) and "CUEW" not in l][:12])
+    if a.build:
+        build_ok = (any(l.startswith("MULTI_STEP build OK") for l in full) and
+                    any(l.startswith("MATH_SP_BUILD_OK") for l in full))
+if not build_ok:
+    print("MAKE_REV_ABORT build failed; nothing produced from a new asset")
+    sys.exit(2)
 try:
     d = json.load(open(fo, encoding="utf-8"))
     print("FRESH", json.dumps(d)[:900])
 except Exception as e:
     print("FRESH FAILED", e)
+
+# asset SHA AFTER the run (the build step replaced the asset), exact cache copy, builder snapshot, build report
+sha_a = sha(A)
+size_a = os.path.getsize(A)
+print("ASSET", sha_a, size_a)
+cp = os.path.join(C, "assets", "%s_%s.blend" % (a.tag, sha_a[:12]))
+if not os.path.exists(cp):
+    shutil.copy2(A, cp)
+print("CACHE_COPY", cp, "match", sha(cp) == sha_a)
+bs = os.path.join(out, "builder_src")
+os.makedirs(bs, exist_ok=True)
+for f in BSRC:
+    shutil.copy2(f, os.path.join(bs, os.path.basename(f)))
+chg = [os.path.basename(f) for f in BSRC if sha(f) != bsha0[os.path.basename(f)]]
+print("BUILDER_SNAPSHOT", len(BSRC), "files;", ("CHANGED_DURING_RUN %s" % chg) if chg else "unchanged during run")
+br = {}
+try:
+    br = json.load(open(os.path.join(SP, "build_report.json"), encoding="utf-8"))
+    shutil.copy2(os.path.join(SP, "build_report.json"), os.path.join(out, "build_report.json"))
+except Exception as e:
+    print("BUILD_REPORT FAILED", e)
+print("BUILD_REPORT sha", br.get("sha256"), "objects", br.get("object_count_collection", br.get("object_count")),
+      "within", br.get("within_manifest_bounds"), "match_asset", br.get("sha256") == sha_a)
 
 # 4. official 13-view set (rendered in the run above)
 vp = [os.path.join(out, v + ".png") for v in VIEWS]
@@ -207,7 +240,9 @@ try:
     cmeta = json.load(open(os.path.join(cuc, "closeups_meta.json"), encoding="utf-8")).get("cameras", {})
 except Exception:
     pass
-for v, (sid, title, url, photo) in MATCHED.items():
+for v, mspec in MATCHED.items():
+    sid, title, url, photo = mspec[:4]
+    crop = mspec[4] if len(mspec) > 4 else None
     rp = os.path.join(cuc, v + ".png")
     if not os.path.exists(rp):
         continue
@@ -220,6 +255,8 @@ for v, (sid, title, url, photo) in MATCHED.items():
              "Photo|render side-by-side kept in the cache only: %s" % os.path.join(cmp_c, "%s_%s_photo_vs_render.jpg" % (a.tag, v))])
     if os.path.exists(photo):
         ph = Image.open(photo).convert("RGB")
+        if crop:
+            ph = ph.crop(crop)
         rd = Image.open(rp).convert("RGB")
         H = 760
         ph = ph.resize((max(1, int(ph.width * H / ph.height)), H), Image.LANCZOS)

@@ -6,6 +6,17 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **22:50Z: resumed after the 22:10Z server restart** (coordinator committed my WIP as 1deb4d01). Review r01 is
+  complete: **6.5, not accepted** (gate no_unresolved_material_discrepancy failed); `review_r01/result.json`, entry in
+  status.json. r02 builder (not built yet): F03 library ceiling lamps (`MATH_Lib_Ceiling_*`, the hot spot through the
+  west strip) and MATH 175 hidden; strip profile and crown screen/penthouse rework; S projection / SW block / north
+  wing fixes; manifest-bound fixes (north wing north edge inset 0.12 m, SW gravel stop flush, stair stringers above
+  z0) and storefront corner offsets, all found by the new plain-Python `tools/dry_run_builder.py` (0 errors, 0
+  same-normal coincident pairs, nothing outside the bounds). make_revision `--build` now chains build -> fresh open ->
+  renders in ONE job (multi_run aborts on a failed required step); SHA/cache copy/builder snapshot are taken after the
+  run. New matched views `match_events_e`, `match_flickr_wnw` (closeups.py). Next: run
+  `make_revision.py r02 --prev r01 --build --coplanar <abs json>`, inspect, fresh primary reviewer r02.
+
 - **17:45Z: Split research mode (brief 1.7, joining in progress).** Gemini Pro research lead = conversation
   6875de2c-71d0-455b-9064-a95eafdaf15b. It owns `research/second_pass/buildings/math_sciences/`,
   `audit/math_sciences/second_pass/sources/` and `audit/math_sciences/second_pass/reference_index.json`; I no longer edit
