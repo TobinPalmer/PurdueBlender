@@ -115,9 +115,11 @@ def mat_brick(key, rgb, mortar, bw=0.205, rh=0.0675, ms=0.0095, var=0.13, rough=
     noise = nt.nodes.new('ShaderNodeTexNoise'); _set(noise, 'Scale', 3.0)
     nt.links.new(tc.outputs['Object'], noise.inputs['Vector'])
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'
-    _set(mix, 'Factor', 0.18)
-    nt.links.new(bt.outputs['Color'], mix.inputs[6]); nt.links.new(noise.outputs['Color'], mix.inputs[7])
-    nt.links.new(mix.outputs[2], p.inputs['Base Color'])
+    # sockets found by type, not index (the index layout differs between Blender versions)
+    next(s for s in mix.inputs if s.type == 'VALUE' and s.name == 'Factor').default_value = 0.18
+    cols = [s for s in mix.inputs if s.type == 'RGBA']
+    nt.links.new(bt.outputs['Color'], cols[0]); nt.links.new(noise.outputs['Color'], cols[1])
+    nt.links.new(next(s for s in mix.outputs if s.type == 'RGBA'), p.inputs['Base Color'])
     _set(p, 'Roughness', rough)
     if bump:
         b = nt.nodes.new('ShaderNodeBump'); _set(b, 'Strength', 0.25); _set(b, 'Distance', 0.01)
@@ -868,9 +870,9 @@ wall('S', 9.5, 12.35, 14.5, 0.0, Z_EAVE)
 # 11. Flat roofs (membrane decks inside the parapets)
 # ----------------------------------------------------------------------------
 box('Roof', 'Membrane', -70.15, -57.5, -47.91, 6.79, 8.8, 9.1)    # west wing
-box('Roof', 'Membrane', -71.65, -70.15, -11.97, 6.34, 8.8, 9.1)   # foyer projection
+box('Roof', 'Membrane', -71.65, -70.15, -11.97, 6.79, 8.8, 9.1)   # foyer projection (to the Loeb wall W1)
 box('Roof', 'Membrane', -72.65, -71.65, -11.97, -7.74, 8.8, 9.1)
-box('Roof', 'Membrane', -72.65, -71.65, 2.7, 6.34, 8.8, 9.1)
+box('Roof', 'Membrane', -72.65, -71.65, 2.7, 6.79, 8.8, 9.1)
 box('Roof', 'Membrane', -57.5, -43.4, -47.91, -28.0, 8.8, 9.1)    # Fowler
 box('Roof', 'Membrane', -24.01, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop
 box('Roof', 'Membrane', -13.65, 12.3, 15.3, 20.05, 4.4, 4.6)      # north strip
