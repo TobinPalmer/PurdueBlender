@@ -190,31 +190,100 @@ def tex_brick(nt, w, h, c1, c2, mortar, msize=0.009, offset=0.5):
     return bt, tc
 
 
-def mat_brick(key, rgb, var=0.16, diaper=False):
+def _math(nt, op, a, b=None):
+    n = nt.nodes.new('ShaderNodeMath'); n.operation = op
+    for i, v in enumerate((a, b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[i].default_value = float(v)
+        else:
+            nt.links.new(v, n.inputs[i])
+    return n.outputs[0]
+
+
+def _mix(nt, a, b, fac, blend='MIX'):
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = blend
+    if isinstance(fac, (int, float)):
+        mx.inputs['Factor'].default_value = float(fac)
+    else:
+        nt.links.new(fac, mx.inputs['Factor'])
+    for idx, v in ((6, a), (7, b)):
+        if isinstance(v, tuple):
+            mx.inputs[idx].default_value = (v[0], v[1], v[2], 1)
+        else:
+            nt.links.new(v, mx.inputs[idx])
+    return mx.outputs[2]
+
+
+def mat_brick(key, rgb, var=0.16, w=0.2032, h=0.0677, mortar=(0.24, 0.22, 0.19), flash=0.13, mottle=0.18):
+    """r02: darker mortar, ~13 % flashed (dark-burnt) stretchers and large-scale mottling
+    (F01/F02/P02 read a mottled dark-red field with recessed grey-brown joints)."""
     m, nt, p = base_mat(key, rgb, 0.86)
     c1 = tuple(min(1, x * (1 + var)) for x in rgb); c2 = tuple(x * (1 - var) for x in rgb)
-    bt, tc = tex_brick(nt, 0.2032, 0.0677, c1, c2, (0.40, 0.37, 0.33))
+    bt, tc = tex_brick(nt, w, h, c1, c2, mortar)
     out = bt.outputs['Color']
-    if diaper:   # basket/diaper panel: darker header lattice on a 0.6 m diagonal grid
-        sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['UV'], sep.inputs[0])
-        def mth(op, a, b=None, v=None):
-            n = nt.nodes.new('ShaderNodeMath'); n.operation = op
-            if isinstance(a, float): n.inputs[0].default_value = a
-            else: nt.links.new(a, n.inputs[0])
-            if b is not None:
-                if isinstance(b, float): n.inputs[1].default_value = b
-                else: nt.links.new(b, n.inputs[1])
-            return n.outputs[0]
-        a = mth('DIVIDE', mth('ADD', sep.outputs[0], sep.outputs[1]), 0.62)
-        b = mth('DIVIDE', mth('SUBTRACT', sep.outputs[0], sep.outputs[1]), 0.62)
-        fa = mth('ABSOLUTE', mth('SUBTRACT', mth('FRACT', a), 0.5))
-        fb = mth('ABSOLUTE', mth('SUBTRACT', mth('FRACT', b), 0.5))
-        line = mth('GREATER_THAN', mth('MAXIMUM', fa, fb), 0.39)
-        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
-        nt.links.new(line, mix.inputs['Factor'])
-        nt.links.new(out, mix.inputs[6])
-        mix.inputs[7].default_value = (rgb[0] * 0.45, rgb[1] * 0.42, rgb[2] * 0.42, 1)
-        out = mix.outputs[2]
+    if flash > 0:
+        vm = nt.nodes.new('ShaderNodeVectorMath'); vm.operation = 'ADD'
+        vm.inputs[1].default_value = (0.0, 38 * h, 0.0)
+        nt.links.new(tc.outputs['UV'], vm.inputs[0])
+        b2 = nt.nodes.new('ShaderNodeTexBrick'); b2.offset = 0.5; b2.squash = 1.0
+        b2.inputs['Scale'].default_value = 1.0
+        b2.inputs['Brick Width'].default_value = w
+        b2.inputs['Row Height'].default_value = h
+        b2.inputs['Mortar Size'].default_value = 0.0
+        b2.inputs['Color1'].default_value = (1, 1, 1, 1)
+        b2.inputs['Color2'].default_value = (0, 0, 0, 1)
+        nt.links.new(vm.outputs[0], b2.inputs['Vector'])
+        flag = _math(nt, 'MULTIPLY', _math(nt, 'LESS_THAN', b2.outputs['Color'], flash),
+                     _math(nt, 'SUBTRACT', 1.0, bt.outputs['Fac']))
+        out = _mix(nt, out, (rgb[0] * 0.45, rgb[1] * 0.42, rgb[2] * 0.40), flag)
+    if mottle > 0:
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.8
+        nz.inputs['Detail'].default_value = 3.0
+        nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+        out = _mix(nt, out, nz.outputs['Fac'], mottle, 'MULTIPLY')
+    nt.links.new(out, p.inputs['Base Color'])
+
+
+def mat_basket(key, rgb, var=0.18, S=0.4064, mortar=(0.24, 0.22, 0.19)):
+    """r02 spandrel panels: basket-weave brick (3 courses per square, alternating horizontal and
+    vertical), as read in the F01/F02 close-ups; replaces the r01 diamond lattice."""
+    m, nt, p = base_mat(key, rgb, 0.86)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['UV'], sep.inputs[0])
+
+    def M(op, a, b=None):
+        return _math(nt, op, a, b)
+    a = M('DIVIDE', sep.outputs[0], S); b = M('DIVIDE', sep.outputs[1], S)
+    fa = M('FRACT', a); fb = M('FRACT', b); ia = M('FLOOR', a); ib = M('FLOOR', b)
+    par = M('MULTIPLY', M('FRACT', M('MULTIPLY', M('ADD', ia, ib), 0.5)), 2.0)
+    c = M('ADD', fb, M('MULTIPLY', M('SUBTRACT', fa, fb), par))
+    c3 = M('MULTIPLY', c, 3.0)
+    line = M('LESS_THAN', M('FRACT', c3), 0.07)
+    edge = M('MINIMUM', M('MINIMUM', fa, fb), M('MINIMUM', M('SUBTRACT', 1.0, fa), M('SUBTRACT', 1.0, fb)))
+    mort = M('MAXIMUM', line, M('LESS_THAN', edge, 0.012))
+    cx = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(ia, cx.inputs[0]); nt.links.new(ib, cx.inputs[1]); nt.links.new(M('FLOOR', c3), cx.inputs[2])
+    wn = nt.nodes.new('ShaderNodeTexWhiteNoise')
+    nt.links.new(cx.outputs[0], wn.inputs['Vector'])
+    c1 = tuple(min(1, x * (1 + var)) for x in rgb); c2 = tuple(x * (1 - var) for x in rgb)
+    col = _mix(nt, c2, c1, wn.outputs['Value'])
+    nt.links.new(_mix(nt, col, mortar, mort), p.inputs['Base Color'])
+
+
+def mat_terrazzo(key, rgb, chip=(0.30, 0.29, 0.27), scale=45.0):
+    m, nt, p = base_mat(key, rgb, 0.3)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = scale
+    nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 8.0
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    base = _mix(nt, tuple(x * 0.94 for x in rgb), tuple(min(1, x * 1.05) for x in rgb), nz.outputs['Fac'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = (*chip, 1); ramp.color_ramp.elements[1].color = (0.86, 0.84, 0.79, 1)
+    nt.links.new(vo.outputs['Color'], ramp.inputs['Fac'])
+    out = _mix(nt, base, ramp.outputs['Color'], _math(nt, 'LESS_THAN', vo.outputs['Distance'], 0.30))
     nt.links.new(out, p.inputs['Base Color'])
 
 
@@ -274,15 +343,28 @@ def mat_emit(key, rgb, strength):
     MATS[key] = m
 
 
+def mat_ceiling_light(key, rgb, strength, through_glass=0.35):
+    """Emissive ceiling panel; seen through window glass (transparent depth > 0) it is dimmed to
+    35 % so daylight exterior views read the glazing dark/reflective as in F01/P02 (documented)."""
+    mat_emit(key, rgb, strength)
+    nt = MATS[key].node_tree
+    em = [n for n in nt.nodes if n.type == 'EMISSION'][0]
+    lp = nt.nodes.new('ShaderNodeLightPath')
+    gt = _math(nt, 'GREATER_THAN', lp.outputs['Transparent Depth'], 0.5)
+    f = _math(nt, 'MULTIPLY', _math(nt, 'SUBTRACT', 1.0, _math(nt, 'MULTIPLY', gt, 1.0 - through_glass)), strength)
+    nt.links.new(f, em.inputs[1])
+
+
 mat_brick('brick', (0.36, 0.115, 0.065))
-mat_brick('brick_diaper', (0.34, 0.11, 0.062), diaper=True)
-mat_brick('brick_new', (0.37, 0.125, 0.07))
+mat_basket('brick_diaper', (0.35, 0.115, 0.066))
+mat_brick('brick_frame', (0.39, 0.13, 0.075), 0.10, 0.1016, 0.0677, flash=0.0)   # spandrel soldier/header frame
+mat_brick('brick_new', (0.37, 0.125, 0.07), flash=0.08)
 mat_noise('stone', (0.56, 0.50, 0.40), 0.72, 3.0, 0.10)
 mat_noise('stone_carve', (0.50, 0.45, 0.36), 0.75, 9.0, 0.22)
 base_mat('frame', (0.018, 0.018, 0.017), 0.42, 0.35)
 base_mat('frame_alu', (0.05, 0.045, 0.04), 0.4, 0.6)
 mat_glass('glass', (0.45, 0.49, 0.51), 0.14)     # r02: darker/more reflective (F01, P02 windows read dark with sky reflections)
-mat_glass('glass_sky', (0.62, 0.68, 0.70), 0.10)  # atrium skylight keeps the lighter r01 glass (daylights the atrium)
+mat_glass('glass_sky', (0.80, 0.85, 0.87), 0.06)  # atrium skylight: clear, lets daylight into the atrium
 mat_glass('glass_int', (0.80, 0.84, 0.86), 0.06)
 mat_grid('glassblock', (0.62, 0.68, 0.66), 0.2, 0.2, (0.5, 0.5, 0.48), 0.012, 0.25)
 mat_grid('tile', (0.29, 0.085, 0.048), 0.32, 0.24, (0.16, 0.05, 0.03), 0.018, 0.65, 0.18, 0.5)
@@ -304,9 +386,11 @@ mat_emit('lamp_glow', (1.0, 0.85, 0.6), 3.0)
 mat_noise('plaster', (0.66, 0.63, 0.57), 0.85, 2.0, 0.03)
 mat_noise('plaster_white', (0.74, 0.73, 0.70), 0.85, 2.0, 0.02)
 mat_grid('ceiling', (0.74, 0.74, 0.72), 0.6, 0.6, (0.55, 0.55, 0.54), 0.008, 0.9, 0.02)
-mat_emit('ceiling_light', (1.0, 0.96, 0.9), 2.2)
-mat_noise('terrazzo', (0.58, 0.56, 0.52), 0.35, 60.0, 0.25, 0.0, 2.0)
+mat_ceiling_light('ceiling_light', (1.0, 0.96, 0.9), 2.2)
+mat_terrazzo('terrazzo', (0.58, 0.56, 0.52))
 mat_grid('vct', (0.50, 0.47, 0.42), 0.3048, 0.3048, (0.42, 0.40, 0.36), 0.004, 0.5, 0.06)
+mat_grid('vct_dark', (0.17, 0.16, 0.15), 0.3048, 0.3048, (0.12, 0.115, 0.11), 0.004, 0.5, 0.08)   # corridor floor strips
+mat_noise('membrane_lt', (0.80, 0.80, 0.78), 0.9, 2.0, 0.04)   # D07: penthouse roofs read white
 mat_noise('carpet', (0.08, 0.09, 0.12), 0.95, 40.0, 0.2)
 mat_noise('wood', (0.36, 0.19, 0.08), 0.45, 3.0, 0.18)
 base_mat('seat', (0.06, 0.08, 0.17), 0.8)
@@ -368,20 +452,100 @@ def offpoly(pts, d, closed=False):
     return out
 
 
-def band_chain(mb, pts, z0, z1, d0, d1, mat, closed=False, caps=True):
-    """Mitred horizontal band along a polyline (outward = right side), depth d0..d1 from the wall line."""
+def band_chain(mb, pts, z0, z1, d0, d1, mat, closed=False, caps=True, gaps=None):
+    """Mitred horizontal band along a polyline (outward = right side), depth d0..d1 from the wall line.
+    gaps: {segment index: [(s0, s1), ...]} openings (s measured from the segment start), capped."""
     A = offpoly(pts, d0, closed); B = offpoly(pts, d1, closed)
     n = len(pts); m = n if closed else n - 1
+    gaps = gaps or {}
+
+    def cap(a, b):
+        mb.poly([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], mat)
     for i in range(m):
         j = (i + 1) % n
-        a0, a1, b0, b1 = A[i], A[j], B[i], B[j]
-        mb.poly([(b0[0], b0[1], z0), (b1[0], b1[1], z0), (b1[0], b1[1], z1), (b0[0], b0[1], z1)], mat)
-        mb.poly([(a0[0], a0[1], z1), (b0[0], b0[1], z1), (b1[0], b1[1], z1), (a1[0], a1[1], z1)], mat)
-        mb.poly([(a1[0], a1[1], z0), (b1[0], b1[1], z0), (b0[0], b0[1], z0), (a0[0], a0[1], z0)], mat)
+        st = [(A[i], B[i])]
+        if i in gaps:
+            t, _ = unit(pts[i], pts[j]); nn = rnorm(t)
+
+            def at(s, d):
+                return (pts[i][0] + t[0] * s + nn[0] * d, pts[i][1] + t[1] * s + nn[1] * d)
+            for g0, g1 in sorted(gaps[i]):
+                st += [(at(g0, d0), at(g0, d1)), (at(g1, d0), at(g1, d1))]
+        st.append((A[j], B[j]))
+        for k in range(0, len(st), 2):
+            (a0, b0), (a1, b1) = st[k], st[k + 1]
+            mb.poly([(b0[0], b0[1], z0), (b1[0], b1[1], z0), (b1[0], b1[1], z1), (b0[0], b0[1], z1)], mat)
+            mb.poly([(a0[0], a0[1], z1), (b0[0], b0[1], z1), (b1[0], b1[1], z1), (a1[0], a1[1], z1)], mat)
+            mb.poly([(a1[0], a1[1], z0), (b1[0], b1[1], z0), (b0[0], b0[1], z0), (a0[0], a0[1], z0)], mat)
+            if k > 0:
+                cap(a0, b0)
+            if k + 2 < len(st):
+                cap(a1, b1)
     if caps and not closed:
         for i in (0, n - 1):
-            a, b = A[i], B[i]
-            mb.poly([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], mat)
+            cap(A[i], B[i])
+
+
+def fprism(mb, F, sz, d0, d1, mat):
+    """Extrude an (s, z) outline of facade F between depths d0..d1 (front face outward)."""
+    n = len(sz)
+    area = sum(sz[i][0] * sz[(i + 1) % n][1] - sz[(i + 1) % n][0] * sz[i][1] for i in range(n))
+    if area < 0:
+        sz = list(reversed(sz))
+    mb.poly([F.P(s, d1, z) for s, z in sz], mat)
+    mb.poly([F.P(s, d0, z) for s, z in reversed(sz)], mat)
+    for i in range(n):
+        (s0, z0), (s1, z1) = sz[i], sz[(i + 1) % n]
+        mb.poly([F.P(s0, d0, z0), F.P(s1, d0, z1), F.P(s1, d1, z1), F.P(s0, d1, z0)], mat)
+
+
+def ellipse(sc, zc, a, b, seg=20):
+    return [(sc + a * math.cos(2 * math.pi * i / seg), zc + b * math.sin(2 * math.pi * i / seg)) for i in range(seg)]
+
+
+def seg_box(mb, p0, p1, r, mat):
+    """Square-section bar (half-width r) between two frame points."""
+    d = [p1[k] - p0[k] for k in range(3)]; L = math.sqrt(sum(c * c for c in d))
+    if L < 1e-6:
+        return
+    u = [c / L for c in d]
+    ref = (0.0, 0.0, 1.0) if abs(u[2]) < 0.9 else (1.0, 0.0, 0.0)
+    a = [u[1] * ref[2] - u[2] * ref[1], u[2] * ref[0] - u[0] * ref[2], u[0] * ref[1] - u[1] * ref[0]]
+    la = math.sqrt(sum(c * c for c in a)); a = [c / la * r for c in a]
+    b = [u[1] * a[2] - u[2] * a[1], u[2] * a[0] - u[0] * a[2], u[0] * a[1] - u[1] * a[0]]
+    cs = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    P0 = [tuple(p0[k] + sa * a[k] + sb * b[k] for k in range(3)) for sa, sb in cs]
+    P1 = [tuple(p1[k] + sa * a[k] + sb * b[k] for k in range(3)) for sa, sb in cs]
+    for i in range(4):
+        j = (i + 1) % 4
+        mb.poly([P0[i], P0[j], P1[j], P1[i]], mat)
+    mb.poly(list(reversed(P0)), mat); mb.poly(P1, mat)
+
+
+def hcyl(mb, x0, x1, y, z, r, mat, seg=12):
+    """Horizontal cylinder along x' (frame)."""
+    ring = [(y + r * math.cos(2 * math.pi * i / seg), z + r * math.sin(2 * math.pi * i / seg)) for i in range(seg)]
+    for i in range(seg):
+        (y0, z0), (y1, z1) = ring[i], ring[(i + 1) % seg]
+        mb.poly([(x0, y0, z0), (x0, y1, z1), (x1, y1, z1), (x1, y0, z0)], mat)
+    mb.poly([(x0, yy, zz) for yy, zz in reversed(ring)], mat); mb.poly([(x1, yy, zz) for yy, zz in ring], mat)
+
+
+def dome(mb, cx, cy, r, z, h, mat, seg=16, rings=3):
+    """Elliptical dome cap (vessel heads) on a circle of radius r at height z, rise h."""
+    prev = [(cx + r * math.cos(2 * math.pi * i / seg), cy + r * math.sin(2 * math.pi * i / seg), z) for i in range(seg)]
+    for k in range(1, rings + 1):
+        ang = (math.pi / 2) * k / rings
+        rr = r * math.cos(ang); zz = z + h * math.sin(ang)
+        if k == rings:
+            for i in range(seg):
+                mb.poly([prev[i], prev[(i + 1) % seg], (cx, cy, zz)], mat)
+        else:
+            cur = [(cx + rr * math.cos(2 * math.pi * i / seg), cy + rr * math.sin(2 * math.pi * i / seg), zz) for i in range(seg)]
+            for i in range(seg):
+                j = (i + 1) % seg
+                mb.poly([prev[i], prev[j], cur[j], cur[i]], mat)
+            prev = cur
 
 
 # ------------------------------------------------------------------ facade (grid wall)
