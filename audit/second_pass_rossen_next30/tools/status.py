@@ -3,8 +3,9 @@
 python audit/second_pass_rossen_next30/tools/status.py [--json]
 
 Reads audit/<id>/second_pass/status.json for every building in buildings.json and
-prints rank, phase, current revision, latest/best independent scores, confirmation and
-last update. Never writes anything.
+prints rank, mode (EI = exterior + interior, E = exterior only), phase, current revision,
+latest/best independent scores, confirmation, interior (recorded level or best interior
+score) and last update. Never writes anything.
 """
 import json
 import os
@@ -28,23 +29,31 @@ def main():
                 s = {"phase": "status.json unreadable: %s" % e}
         revs = s.get("reviews") or []
         scores = [r.get("score") for r in revs if isinstance(r.get("score"), (int, float))]
+        iscores = [r.get("interior_score") for r in revs if isinstance(r.get("interior_score"), (int, float))]
+        ins = s.get("interior_status") if isinstance(s.get("interior_status"), dict) else {}
+        mode = b.get("mode") or reg.get("mode_default", "exterior_only")
         rows.append({
             "rank": b["rank"], "id": b["building_id"], "phase": s.get("phase", "not started"),
+            "mode": mode,
             "rev": s.get("current_revision", ""), "last": scores[-1] if scores else None,
             "best": max(scores) if scores else None, "reviews": len(revs),
             "accepted": bool(s.get("accepted")), "confirmed": bool(s.get("confirmed")),
+            "interior": ins.get("level") or ("%.2f" % max(iscores) if iscores else ""),
             "updated": s.get("updated_at", ""), "blockers": s.get("blockers") or [],
         })
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=1))
         return
-    print("%-4s %-52s %-12s %-5s %-5s %-5s %-3s %-4s %s" % ("rank", "building", "phase", "rev", "last", "best", "rv", "acc", "updated"))
+    print("%-4s %-52s %-2s %-12s %-5s %-5s %-5s %-3s %-4s %-11s %s" % (
+        "rank", "building", "md", "phase", "rev", "last", "best", "rv", "acc", "interior", "updated"))
     for r in rows:
-        print("%-4s %-52s %-12s %-5s %-5s %-5s %-3s %-4s %s%s" % (
-            r["rank"], r["id"][:52], str(r["phase"])[:12], r["rev"],
+        print("%-4s %-52s %-2s %-12s %-5s %-5s %-5s %-3s %-4s %-11s %s%s" % (
+            r["rank"], r["id"][:52], "EI" if r["mode"] == "exterior_and_interior" else "E",
+            str(r["phase"])[:12], r["rev"],
             "" if r["last"] is None else "%.2f" % r["last"], "" if r["best"] is None else "%.2f" % r["best"],
             r["reviews"], ("YES" if r["accepted"] and r["confirmed"] else ("acc" if r["accepted"] else "")),
-            r["updated"][:16], ("  BLOCKED: " + "; ".join(map(str, r["blockers"]))[:80]) if r["blockers"] else ""))
+            str(r["interior"])[:11], str(r["updated"])[:16],
+            ("  BLOCKED: " + "; ".join(map(str, r["blockers"]))[:80]) if r["blockers"] else ""))
     done = sum(1 for r in rows if r["accepted"] and r["confirmed"])
     print("\n%d / %d buildings accepted and confirmed at >= %s" % (done, len(rows), reg.get("acceptance_threshold")))
 

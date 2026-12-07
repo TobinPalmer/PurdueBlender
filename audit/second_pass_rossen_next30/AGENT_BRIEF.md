@@ -134,6 +134,13 @@ In exterior-only mode these rules replace the interior parts of sections 1–11:
 - **Shared resources.** The machine (14 CPU threads, 31 GB RAM, one iGPU) and the model API are shared by about 20 agents.
   - Avoid wasted renders and huge command outputs.
   - Spawn no subagents other than your reviewers, one review at a time.
+- **Permission prompts (harness).** The Antigravity harness may ask the user to approve one of your commands or file writes. If nobody answers within 60 s, the action is **not** performed ("Permission prompt ... timed out waiting for user response"). Then:
+  1. Don't retry that action. Don't rephrase it, don't use another tool or script to reach the same target, and don't ask another agent or the coordinator to run it.
+  2. Send the coordinator one message: `<id> GATED <time> <action>`.
+  3. Continue with read-only work (read_file, search_web), or with file writes only if they still go through without a prompt.
+  4. Wait for the coordinator's `SHELL RESUMED` before requesting permission again. If you have nothing left to do, end your turn and wait.
+  5. A gate is a pause, not a blocker. Never mark the building blocked or done because of it.
+  6. Use few, larger commands rather than many tiny ones (combine reads into one script), because every tool call goes through the permission system.
 
 ## 3. Git rules (critical)
 
@@ -356,6 +363,7 @@ Send short messages, and only for:
 
 - finishing (section 11)
 - a hard blocker
+- a permission gate (`<id> GATED <time> <action>`, section 2)
 - a git_sync exit 2 that involves **your** files
 - a git_sync exit 3 that shows someone else is actively working on your building
 - a request to change a shared file
