@@ -2,28 +2,65 @@
 
 - **Agent:** Rossen second-pass agent, conversation `fb59ef2e-8bc2-491e-aef0-28f4f892c1a6`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (exterior-only mode, section 1.6). Rank 26.
-- **Asset:** `modular/buildings/lawson_hall.blend`, collection `Asset_lawson_hall`, scene `Building_lawson_hall`,
-  root object **`AssetRoot_lawson_hall`** (EMPTY, identity). Base/first-pass SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb` (553,854 bytes), cached as `cache/lawson_hall/assets/base_7a190341cef8.blend`.
+- **Asset:** `modular/buildings/lawson_hall.blend`, collection `Asset_lawson_hall`, scene `Building_lawson_hall`, root `AssetRoot_lawson_hall`.
+  - **r01 is saved** (built 14:57Z):
+    - SHA `d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e`, 973,142 bytes, 584 objects (582 meshes);
+    - no libraries and no external images; root at identity;
+    - fresh-open record: `r01/fresh_open_r01.json`;
+    - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
+  - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
-## State (2026-12-07 06:57Z)
+## Paused 2026-12-07 15:11Z (laptop restart, coordinator request)
 
-- Phase: research (baseline). Nothing committed yet. The shell was gated by the harness permission prompt; see `pending_shell.md` for the exact command queue.
-- Baseline fresh-open: SHA ok, 619 objects (616 meshes), no libraries, no external images, no material-less objects, bounds X[-27.5,27.5] Y[-54,54] Z[-0.01,19.0] (includes the site lawn plane). Must be re-run with root `AssetRoot_lawson_hall`.
-- Deep inspect (cache `deep_inspect_baseline.json`): only ~130 objects are parented to the root; ~491 are unparented inside the collection. `scene.render.filepath` holds `c:\Users\Tobin\...\lwsn_topdown_footprint.png` (the portability string; reset it to `//`). The scene also has `LWSN_Previous_Interior_Reference` (outside Asset), 4 cameras, 3 lights and a text block.
-- Provisional interior level: **partial** (see status.json).
+- **Commits:** 5238267 (builder parts and tools), then ca949eb (the r01 asset, `r01/build_report.json`, `r01/fresh_open_r01.json`, 12 official renders).
+- The 14:51Z chain did run (build 14:57Z, renders until 15:09Z) and was killed at 15:10Z while rendering `eye_west`.
+- **Partial outputs:**
+  - the official set in `r01/renders/` has 12 of 13 views (`eye_west` is missing);
+  - the matched and close-up views were not rendered;
+  - `post_r.py` was not run.
+- **No reviewer subagent exists yet.**
+- **Re-run first** (no rebuild; the asset is r01): render eye_west plus the matched views from the saved asset, then post-process:
+
+```
+$wc='C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30'; Set-Location $wc; $sp="$wc\audit\lawson_hall\second_pass"
+python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall --timeout 4800 -- --python "$sp\tools\build_render.py" -- "$sp\r01\renders" --views eye_west --res 1100 --samples 24 --match --mscale 1.0
+python "$sp\tools\post_r.py" r01
+```
+
+- First check that the asset SHA is still `d403c2ca0d69...`.
+
+## Then (r01 finish steps)
+
+1. Check the outputs:
+   - `r01/build_report.json` audit summary;
+   - world bounds z min −0.345: find which object goes below grade;
+   - the comparison sheets in `r01/comparisons/`.
+2. Run `python audit/lawson_hall/second_pass/tools/snapshot.py r01` to freeze the `_r01.py` builder copies.
+3. Write `change_log.md`. Include:
+   - the base SHA;
+   - deleted first-pass shell objects;
+   - interior whole-group z-shifts and audit moves/hides (both from build_report);
+   - `scene.render.filepath` reset from `c:\Users\Tobin\...\lwsn_topdown_footprint.png` to `//`;
+   - the evidence used and the remaining uncertainties.
+4. Set status.json to phase in_review, r01 and its SHA.
+5. Commit with git_sync.
+6. Run `python audit/lawson_hall/second_pass/tools/fill_prompt.py r01 <sha> primary review_r01`, then spawn the primary reviewer (`self`, Model inherit, Role "Lawson Hall Independent Reviewer r01") with the contents of `tools/review_prompt_review_r01.md`.
+
+## What r01 contains (builder: `modular/buildings/build_lawson_hall_second_pass.py` + `second_pass/build_lawson_hall_lib.py`, `_p1_walls`, `_p2_se`, `_p3_misc`)
+
+- **Kept:** every first-pass interior object, with whole-group z-shifts so slabs clear the photographed window rows. An audit moves objects that clip the facade, and hides only small items that sit outside the ring.
+- **Rebuilt exterior:**
+  - GIS ring walls with brick, cast-stone base and belt; punched windows per the facade schedule;
+  - the SE ashlar pavilion, with a white-aluminium storefront (two double doors), a 2nd-floor band window under a segmental arch, and Tolopka Terrace;
+  - the curved canopy with "LAWSON COMPUTER SCIENCE BUILDING" lettering; entrance steps and rails; the stone tower;
+  - the south L3 bow bay; the east Commons curtain wall;
+  - the rooftop precast block and overrun with lightning rods;
+  - the west porch, SW and north vestibules, north landing and south ramp;
+  - the concrete apron, and a red/grey grid paver fan at the SE entrance.
 
 ## Key evidence notes
 
-- South face (2023 Commons photo): 3 storeys of red-brown brick on a light precast base; ground floor wide 3-light windows plus transoms; stone belt course above the ground floor; 2nd-floor single punched windows with stone sills; projecting curved glazed bow bay on the 3rd floor (8 panels x 3 rows); light coping.
-- Centre-south pale stone "tower" with cornice; 7-light window band under a segmental arch on the 2nd floor; Tolopka Terrace (label "Tolonga" on the L3 plan) on the 3rd floor with stone parapet and a back wall with a window strip and terrace door.
-- SE entrance: curved pale fascia lettered "LAWSON COMPUTER SCIENCE BUILDING", aluminium storefront, two pairs of doors, broad steps, pipe rails, ramp; taller SE brick block.
-- East face: tall 3-storey curved dark glass curtain wall (Commons) plus the long brick office wing to the north with punched windows on 3 floors.
-- Roof: LiDAR p50 14.83 m, p95 18.58 m (main roof ~14.8 m, raised strip/penthouse ~18.5 m). Footprint GIS FID 59 matched to 0.00002 m; do not regress it.
-- Corner of Third Street and University Street (Purdue sources).
-
-## Next steps
-
-1. Run the `pending_shell.md` queue (sync, reopen check, baseline render, commit).
-2. Research downloads and per-face opening schedules; update the dossier files; commit.
-3. Build r01 (builder `modular/buildings/second_pass/build_lawson_hall_second_pass.py` plus `_r01.py`), keeping every interior object; reopen, cache copy, renders, comparisons, change log, commit.
-4. Primary review r01 (fresh `self` reviewer, exterior-only mode).
+- South face (2023 Commons photo): 3 storeys of red-brown brick on a light precast base, with a stone belt above the ground floor and a projecting curved glazed bow bay on the 3rd floor (8 panels x 3 rows).
+- SE entrance (Purdue Science 2024 photo): curved pale fascia lettering, a white aluminium storefront with two pairs of doors with wide stiles and vertical pulls, a dark transom band, broad steps with pipe rails, and a ramp.
+- East face: tall 3-storey curved dark glass curtain wall (Commons), plus the long brick office wing.
+- Roof: LiDAR p50 14.83 m, p95 18.58 m. Footprint GIS FID 59; do not regress it.
