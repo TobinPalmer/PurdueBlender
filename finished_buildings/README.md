@@ -24,3 +24,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Helen B. Schleman Hall (SCHM) | `massing_schleman_hall_schm_ad4b05b` | `revision_r05` | 8 |
 | Purdue University Student Health Center (PUSH) | `massing_student_health_center_push_1200c3b` | `revision_r06` | 8 |
 | Krannert Building (KRAN) | `krannert_building` | `revision_r04` | 8 |
+| St. Thomas Aquinas Center | `massing_st_thomas_aquinas_5535390` | `revision_r04` | 8 |
