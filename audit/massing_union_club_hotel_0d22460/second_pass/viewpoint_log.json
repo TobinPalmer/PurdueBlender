@@ -1,0 +1,13 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "frame": "research-local metres (campus = 235.802 + x, -284.826 + y); heading in degrees clockwise from north; approximate, estimated from parallax of known ring corners",
+  "viewpoints": [
+    {"ref": "MARR-EXT-02", "position": [65, 4], "height_m": 12, "heading_deg": 265, "hfov_deg": 60, "faces": "east face y -2..35", "confidence": "medium"},
+    {"ref": "CDG-EXT-01", "position": [65, 4], "height_m": 12, "heading_deg": 265, "hfov_deg": 60, "faces": "east face y -2..35 (daylight)", "confidence": "medium"},
+    {"ref": "MARR-EXT-01", "position": [46, 2], "height_m": 1.7, "heading_deg": 340, "hfov_deg": 65, "faces": "porte-cochere S + E, tower S + E, oriel, middle-block east face receding north", "confidence": "medium-low"},
+    {"ref": "SHIEL-EXT", "position": [36, -18], "height_m": 1.7, "heading_deg": 0, "hfov_deg": 70, "faces": "porte-cochere south face, entrance, E_part south gable", "confidence": "medium-low"},
+    {"ref": "SHIEL-EXT-2", "position": [33, -12], "height_m": 1.7, "heading_deg": 15, "hfov_deg": 70, "faces": "porte-cochere south face close, block A NE part", "confidence": "low"},
+    {"ref": "COMMONS-DD33", "position": [60, 12], "height_m": 1.7, "heading_deg": 270, "hfov_deg": 45, "faces": "porte-cochere east gable, E_part roof, S_body east face (2012)", "confidence": "medium"},
+    {"ref": "ESRI-Z20", "position": null, "height_m": null, "heading_deg": null, "faces": "roof plan; lean shows some west and north wall tops", "confidence": "high for plan"}
+  ]
+}
