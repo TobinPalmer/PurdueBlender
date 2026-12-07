@@ -10,6 +10,7 @@ The 11 first-pass exterior objects are deleted; the 10 first-pass interior objec
 All geometry is generated in a building frame (x' along the SE facade from the S corner,
 y' along the SW facade) and baked into campus/local XY (placement identity, z=0 at grade).
 Evidence and estimates: research/second_pass/buildings/<id>/README.md, interior_layout.md.
+Revision history: audit/<id>/second_pass/change_log.md; per-revision copies build_<id>_second_pass_rNN.py.
 """
 import bpy, bmesh, math, sys, os
 
@@ -984,7 +985,7 @@ ZA = 17.38
 add_face('A_E', (55.51, 16.74), (55.51, 29.69), 0.0, ZA, ROWS_NEW, 3)
 add_face('A_Eup', (53.5, 29.69), (53.5, 57.53), 4.5, ZA, ROWS_NEW, 7)
 add_face('A_Estep', (55.51, 29.69), (53.5, 29.69), 4.0, ZA, ROWS_NEW, None, centres=[], trim=True)   # set-back return wall
-mbAW.box(53.1, 53.5, 29.69, 57.53, 4.0, 4.5, 'brick_new')     # closes A_Eup base above the crescent roof (4.15)
+mbAW.box(53.1, 53.5, 29.69, 57.53, 3.16, 4.5, 'brick_new')     # closes A_Eup base above the crescent roof (4.15)
 add_face('A_Nst', (53.5, 57.53), (50.374, 57.53), 4.5, ZA, ROWS_NEW, 1, end_margin=0.6)
 add_face('A_E2', (50.374, 57.53), (50.28, 62.347), 4.5, ZA, ROWS_NEW, 1, end_margin=0.8)
 add_face('A_E2lo', (55.837, 57.525), (53.5, 57.53), 0.0, 4.5, ROWS_NEW, None, centres=[], trim=False)
@@ -1271,7 +1272,7 @@ LAB_D = [20.8, 28.15, 35.45, 42.75, 48.3]
 NOFF_X = [21.23, 24.85, 28.47, 32.09, 35.71, 39.33, 42.95, 46.57]
 NOFF_D = [23.04, 26.66, 30.28, 33.9, 37.52, 41.14, 44.76, 48.38]
 STRIP_D = [19.2, 23.2, 27.9, 32.7, 36.3, 40.0, 43.6, 47.2, 50.5]
-H1 = [(32.85, 50.25, 34.45, 54.7), (17.0, 32.85, 41.9, 62.1)]      # F1: auditorium + unit-ops voids
+H1 = [(32.85, 50.25, 34.55, 54.7), (17.0, 32.85, 41.9, 62.1)]      # F1: auditorium + unit-ops voids
 
 
 def addition_upper(z0, z1, H):
@@ -1294,7 +1295,7 @@ def addition_upper(z0, z1, H):
     for y in (21.46, 24.97):
         wall_y_h(mbPa, y, 50.2, 55.11, z0, z1, H)
     for y in (30.8, 34.52, 38.16, 41.79, 45.43, 49.06):
-        wall_y_h(mbPa, y, 50.2, 53.1, z0, z1, H)
+        wall_y_h(mbPa, y, 50.2, 53.1, z0, z1, H + ([(50.0, 53.6, 34.4, 52.6)] if H else []))   # F1: open crossover behind G140
 
 
 for fi, (z0, z1) in enumerate(FLOORS_N):
@@ -1341,30 +1342,36 @@ for zf in (3.65, 7.75, 11.75):
 for i in range(20):
     z = 0.15 + i * 0.175
     mbAt.box(13.0, 14.6, 18.0 + i * 0.28, 18.28 + i * 0.28, z, z + 0.175, 'terrazzo')
-# hexagon display wall with Purdue P (I03), NW end
+# I01: cream panel wall with a gold / black hexagon cluster and an orange pier at the atrium's NW end (ATNW, y' 50.74)
 mbHex = MB('FRNY_SP_Atrium_Display_Wall')
-mbHex.box(12.8, 16.6, 50.25, 50.33, 0.15, 3.6, 'display_white')
+mbHex.box(13.5, 16.75, 50.64, 50.72, 0.15, 7.0, 'panel_cream')
+mbHex.box(12.81, 13.5, 50.45, 50.74, 0.15, 7.0, 'accent_orange')
 for r in range(3):
     for c in range(4):
-        cx = 13.3 + c * 0.95 + (0.475 if r % 2 else 0); cz = 1.0 + r * 0.8
-        if cx > 16.3:
-            continue
-        hexp = [(cx + 0.42 * math.cos(math.pi / 3 * k + math.pi / 6), cz + 0.42 * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)]
-        mbHex.poly([(u, 50.24, v) for u, v in hexp], 'dark_panel' if (r + c) % 3 == 0 else 'display_white')
-mbHex.box(14.4, 15.0, 50.18, 50.24, 2.6, 3.4, 'gold')
-# orange hexagon acoustic wall (I01) on the SE end and atrium clock
-for r in range(4):
-    for c in range(4):
-        cy_ = 17.6 + c * 0.0
-        cx = 13.1 + c * 0.95 + (0.475 if r % 2 else 0); cz = 4.4 + r * 0.8
+        cx = 14.0 + c * 0.82 + (0.41 if r % 2 else 0); cz = 1.0 + r * 0.71
         if cx > 16.4:
             continue
-        hexp = [(cx + 0.44 * math.cos(math.pi / 3 * k + math.pi / 6), cz + 0.44 * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)]
-        mbHex.poly([(u, 17.0, v) for u, v in hexp], 'accent_orange')
-for k in range(24):
-    a0 = 2 * math.pi * k / 24; a1 = 2 * math.pi * (k + 1) / 24
-    mbHex.poly([(16.74, 33.64, 9.0), (16.74, 33.64 + 0.6 * math.cos(a0), 9.0 + 0.6 * math.sin(a0)), (16.74, 33.64 + 0.6 * math.cos(a1), 9.0 + 0.6 * math.sin(a1))], 'display_white')
-mbHex.box(16.72, 16.74, 33.62, 33.66, 9.0, 9.45, 'sign_ink'); mbHex.box(16.72, 16.74, 33.64, 33.94, 8.98, 9.02, 'sign_ink')
+        hexp = [(cx + 0.38 * math.cos(math.pi / 3 * k + math.pi / 6), cz + 0.38 * math.sin(math.pi / 3 * k + math.pi / 6)) for k in range(6)]
+        mbHex.poly([(u, 50.63, v) for u, v in hexp], 'gold_hex' if (r + 2 * c) % 3 else 'dark_panel')
+# atrium clock high on the SE end wall (ATSE, y' 16.9; size and height estimated)
+for rr, yy, mat in ((0.66, 16.93, 'dark_panel'), (0.6, 16.96, 'display_white')):
+    for k in range(24):
+        a0 = 2 * math.pi * k / 24; a1 = 2 * math.pi * (k + 1) / 24
+        mbHex.poly([(14.2, yy, 9.0), (14.2 + rr * math.cos(a1), yy, 9.0 + rr * math.sin(a1)), (14.2 + rr * math.cos(a0), yy, 9.0 + rr * math.sin(a0))], mat)
+mbHex.box(14.18, 14.22, 16.97, 16.99, 9.0, 9.45, 'sign_ink'); mbHex.box(14.2, 14.55, 16.97, 16.99, 8.98, 9.02, 'sign_ink')
+# I03: lobby research display on the G014 (UOL) south wall: white board, dark poster panels, gold band, Purdue P
+mbHex.box(25.8, 32.4, 43.66, 43.72, 0.15, 3.1, 'display_white')
+for i in range(5):
+    mbHex.box(26.0 + i, 26.85 + i, 43.63, 43.66, 0.85, 2.1, 'dark_panel')
+mbHex.box(25.8, 32.4, 43.62, 43.66, 2.2, 2.26, 'gold')
+mbHex.box(31.1, 32.3, 43.64, 43.66, 0.8, 2.1, 'dark_panel')
+for x0, x1, z0, z1 in ((31.2, 31.45, 0.9, 2.0), (31.2, 32.1, 1.75, 2.0), (31.85, 32.1, 1.35, 2.0), (31.2, 32.1, 1.35, 1.6)):
+    mbHex.box(x0, x1, 43.61, 43.64, z0, z1, 'gold')
+# atrium: emissive panels under the balcony slabs
+for zf in (3.65, 7.75, 11.75):
+    for j in range(11):
+        cy = 18.4 + 3.0 * j
+        light_mesh.poly([(15.8, cy - 0.5, zf - 0.31), (15.8, cy + 0.5, zf - 0.31), (16.2, cy + 0.5, zf - 0.31), (16.2, cy - 0.5, zf - 0.31)], 'ceiling_light')
 # bubble-cap distillation column display (first-pass feature kept; estimate)
 mbAt.cyl(14.6, 47.3, 0.38, 0.15, 9.2, 'glass_int', 20)
 for i in range(16):
@@ -1377,20 +1384,27 @@ benchA.box(-0.25, 0.25, -1.0, 1.0, 0.38, 0.45, 'wood'); benchA.box(-0.2, 0.2, -0
 # ---- G140 auditorium (Dow multimedia auditorium; 200 seats; stage SW, rake rising NE: estimate)
 mbAu = MB('FRNY_Schematic_200_Seat_Auditorium')
 ax0, ax1, ay0, ay1 = AUD
-mbAu.box(ax0, ax0 + 3.4, ay0, ay1, 0.15, 0.95, 'wood')                 # stage
-NR = 11
+ty0, ty1 = ay0 + 0.1, ay1 - 0.1                                           # inside the side walls
+mbAu.box(ax0, ax0 + 3.4, ty0, ty1, 0.15, 0.95, 'wood')                 # stage
+NR = 10                                                                    # 10 raked rows x (6 + 8 + 6) seats = 200
 for r in range(NR):
-    x0r = ax0 + 4.6 + r * 1.05; zr = 0.15 + r * 0.32
-    mbAu.box(x0r, x0r + 1.05, ay0, ay1, 0.15, zr + 0.32, 'carpet')
-mbAu.box(ax0 + 4.6 + NR * 1.05, ax1, ay0, ay1, 0.15, 3.65, 'carpet')
-mbAu.box(ax0 + 0.05, ax0 + 0.12, ay0 + 3.5, ay1 - 3.5, 1.6, 5.6, 'screen')
-for y in (ay0 + 0.08, ay1 - 0.08):
-    mbAu.box(ax0, ax1, y - 0.05, y + 0.05, 0.15, 7.05, 'wood')
-row_seg = MB('FRNY_Auditorium_Seat_Row_Unit', local=True)
-for i in range(8):
-    yy = -3.6 + i * 0.6 + 0.3
-    row_seg.box(-0.25, 0.25, yy - 0.25, yy + 0.25, 0.0, 0.45, 'seat')
-    row_seg.box(0.2, 0.32, yy - 0.25, yy + 0.25, 0.45, 1.0, 'seat')
+    x0r = ax0 + 4.6 + r * 1.05
+    mbAu.box(x0r, x0r + 1.05, ty0, ty1, 0.15, 0.15 + (r + 1) * 0.32, 'carpet')
+mbAu.box(ax0 + 4.6 + NR * 1.05, ax1 - 0.075, ty0, ty1, 0.15, 3.65, 'carpet')   # rear cross-aisle at F1 level
+mbAu.box(ax0 + 0.05, ax0 + 0.12, 40.2, 46.8, 1.9, 5.6, 'screen')
+for y in (ay0 + 0.05, ay1 - 0.05):                                         # side walls; G doors to the side corridors
+    wall_y(mbAu, y, ax0, ax1, 0.15, 7.05, doors=[36.9], th=0.1, mat='wood', dw=1.2, dh=2.3, wains=False)
+mbAu.box(32.725, 32.875, 34.5, 43.8, 0.15, 7.05, 'plaster')                # front wall (N part is the G014 east wall)
+mbAu.box(32.875, 32.887, ty0, ty1, 0.15, 7.05, 'plaster')                  # front lining over the F1 slab edges
+mbAu.box(50.125, 50.275, 34.5, 52.5, 0.15, 3.65, 'plaster')                # back wall below the F1 entrance
+wall_x(mbAu, 50.2, 34.5, 52.5, 3.65, 7.05, doors=[43.5], th=0.15, mat='plaster', dw=1.8, dh=2.3, wains=False)
+row6 = MB('FRNY_Auditorium_Seat_Row6_Unit', local=True)
+row8 = MB('FRNY_Auditorium_Seat_Row8_Unit', local=True)
+for mbr, n in ((row6, 6), (row8, 8)):
+    for i in range(n):
+        yy = -n * 0.3 + i * 0.6 + 0.3
+        mbr.box(-0.25, 0.25, yy - 0.25, yy + 0.25, 0.0, 0.45, 'seat')
+        mbr.box(0.2, 0.32, yy - 0.25, yy + 0.25, 0.45, 1.0, 'seat')
 
 # ---- G014 unit operations laboratory (double-height; columns and platforms: estimate)
 ux0, ux1, uy0, uy1 = UOL
@@ -1445,50 +1459,50 @@ B(mbSl['G'], icol)
 B(mbAt, icol, 'FRNY_Schematic_Henson_Atrium_and_Distillation_Tower')
 B(mbAu, icol, 'FRNY_Schematic_200_Seat_Auditorium')
 B(mbPa, icol, 'FRNY_Schematic_Lab_Benches_and_Partitions')
-for mb in (mbCe, light_mesh, mbSt2, mbHex):
+for mb in (mbCe, light_mesh, mbSt2, mbHex, mbCW):
     B(mb, icol)
-# linked duplicates
+# linked duplicates (shared meshes)
+BASE_RZ = math.atan2(SS, CC)
 proto_bench = bench.build(root, icol); proto_bench.name = 'FRNY_Lab_Bench_000'
-proto_bench.location = W3((21.0, 25.0, 3.65))
-benches = [proto_bench]
+benches = []
 for fi, zf in enumerate((3.65, 7.75, 11.75)):
-    for bx in (21.0, 28.2, 35.5, 42.8):
-        for by in (25.0, 33.0, 48.0, 56.0):
-            if fi == 0 and (UOL[0] <= bx <= UOL[1] and UOL[2] <= by <= UOL[3] or AUD[0] <= bx <= AUD[1] and AUD[2] <= by <= AUD[3]):
+    for bx in (20.8, 28.15, 35.45, 42.75):          # S labs (y' 16.9-27.6) and N labs (42.0-54.6); F1 N labs are the G014 / G140 voids
+        for by in (22.25, 48.3):
+            if fi == 0 and by > 40:
                 continue
-            if (fi, bx, by) == (0, 21.0, 25.0):
-                continue
-            o = bpy.data.objects.new('FRNY_Lab_Bench_%03d' % len(benches), proto_bench.data)
-            icol.objects.link(o); o.parent = root; o.location = W3((bx, by, zf))
-            benches.append(o)
-for o in benches:
-    o.rotation_euler = (0, 0, math.atan2(SS, CC))
-proto_row = row_seg.build(root, icol); proto_row.name = 'FRNY_Auditorium_Seat_Row_000'
-rows = [proto_row]
-for r in range(NR):
-    for yc in (ay0 + 1.6 + 3.6 + 0.3, ay1 - 1.6 - 3.6 - 0.3, (ay0 + ay1) / 2 + 0.0):
-        pass
-k = 0
+            for dx in (-1.4, 1.4):
+                if benches:
+                    o = bpy.data.objects.new('FRNY_Lab_Bench_%03d' % len(benches), proto_bench.data)
+                    icol.objects.link(o); o.parent = root
+                else:
+                    o = proto_bench
+                o.location = W3((bx + dx, by, zf)); o.rotation_euler = (0, 0, BASE_RZ)
+                benches.append(o)
+proto_r6 = row6.build(root, icol); proto_r6.name = 'FRNY_Auditorium_Seat_Row_000'
+proto_r8 = row8.build(root, icol); proto_r8.name = 'FRNY_Auditorium_Seat_Row_001'
+k = 2
 for r in range(NR):
     x0r = ax0 + 4.6 + r * 1.05 + 0.35; zr = 0.15 + (r + 1) * 0.32
-    for yc in (ay0 + 1.4 + 2.4, (ay0 + ay1) / 2, ay1 - 1.4 - 2.4):
-        o = proto_row if k == 0 else bpy.data.objects.new('FRNY_Auditorium_Seat_Row_%03d' % k, proto_row.data)
-        if k:
+    for yc, proto in ((38.0, proto_r6), (43.5, proto_r8), (49.0, proto_r6)):
+        if r == 0 and yc < 45.0:
+            o = proto
+        else:
+            o = bpy.data.objects.new('FRNY_Auditorium_Seat_Row_%03d' % k, proto.data); k += 1
             icol.objects.link(o); o.parent = root
-        o.location = W3((x0r, yc, zr)); o.rotation_euler = (0, 0, math.atan2(SS, CC))
-        rows.append(o); k += 1
+        o.location = W3((x0r, yc, zr)); o.rotation_euler = (0, 0, BASE_RZ)
 proto_ab = benchA.build(root, icol); proto_ab.name = 'FRNY_Atrium_Bench_000'
-for i, yb in enumerate((21.5, 28.0, 38.5, 46.0)):
+BENCH_AT = [((14.0, yb, 0.15), 0.0) for yb in (26.5, 29.5, 38.0, 41.0)] + [((xb, 42.8, 0.15), 90.0) for xb in (27.6, 30.6)]
+for i, (p, rz) in enumerate(BENCH_AT):
     o = proto_ab if i == 0 else bpy.data.objects.new('FRNY_Atrium_Bench_%03d' % i, proto_ab.data)
     if i:
         icol.objects.link(o); o.parent = root
-    o.location = W3((14.0, yb, 0.15)); o.rotation_euler = (0, 0, math.atan2(SS, CC))
+    o.location = W3(p); o.rotation_euler = (0, 0, BASE_RZ + math.radians(rz))
 
 # ---- first-pass labels become interior wall signs (kept objects)
 SIGNS = {
-    'FRNY_Atrium_Interior_Label': ('ROBERT T. HENSON ATRIUM', (16.70, 26.0, 2.55), 0.22, -90),
-    'FRNY_Auditorium_Interior_Label': ('G140  DOW CHEMICAL COMPANY FOUNDATION\nMULTIMEDIA AUDITORIUM', (ax1 + 0.0, 43.5, 4.7), 0.16, 90),
-    'FRNY_Laboratory_Interior_Label': ('G014  ALAN H. FOX UNIT OPERATIONS LABORATORY', (24.0, 43.72, 2.7), 0.16, 180),
+    'FRNY_Atrium_Interior_Label': ('ROBERT T. HENSON ATRIUM', (14.7, 16.97, 2.6), 0.22, 180),
+    'FRNY_Auditorium_Interior_Label': ('G140  DOW CHEMICAL COMPANY FOUNDATION\nMULTIMEDIA AUDITORIUM', (50.30, 43.5, 6.3), 0.16, 90),
+    'FRNY_Laboratory_Interior_Label': ('G014  ALAN H. FOX UNIT OPERATIONS LABORATORY', (23.6, 43.70, 2.75), 0.13, 0),
 }
 for nm, (txt, p, size, rot) in SIGNS.items():
     o = bpy.data.objects.get(nm)
@@ -1505,6 +1519,20 @@ for nm, (txt, p, size, rot) in SIGNS.items():
         for c in list(o.users_collection):
             c.objects.unlink(o)
         icol.objects.link(o)
+
+# ---- I03 lobby display headline (wording as read from the I03 snapshot; see reference_index.json)
+def add_text(name, body, p, size, rot):
+    cu = bpy.data.curves.new(name, 'FONT')
+    cu.body = body; cu.size = size; cu.align_x = 'CENTER'; cu.extrude = 0.003
+    cu.materials.append(MATS['sign_ink'])
+    o = bpy.data.objects.new(name, cu)
+    icol.objects.link(o); o.parent = root
+    o.location = W3(p); o.rotation_euler = (math.radians(90), 0, math.atan2(SS, CC) + math.radians(rot))
+    return o
+
+
+add_text('FRNY_Lobby_Display_Title', 'CHEMICAL ENGINEERING RESEARCH', (29.1, 43.60, 2.65), 0.26, 0)
+add_text('FRNY_Lobby_Display_Subtitle', 'PUSHING THE BOUNDARIES OF KNOWLEDGE', (29.1, 43.60, 2.35), 0.16, 0)
 
 # ------------------------------------------------------------------ hygiene, scene, save
 for o in list(col.all_objects):

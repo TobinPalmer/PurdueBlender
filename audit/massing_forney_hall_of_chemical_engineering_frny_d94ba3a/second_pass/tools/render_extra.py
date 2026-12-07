@@ -12,7 +12,7 @@ scripts/second_pass/sp_render.py.  Cutaways: orthographic camera with clip_start
 plane plus a shadowless 'headlight' sun along the view direction so the section reads (documented
 in render_meta.json).  Plans: top-down orthographic camera aligned with the building frame, clipped
 at the cut height.  Interior views use only the asset's own emissive ceiling panels plus the
-sp_render daylight entering through the glazing (exposure 0.0 instead of -0.4).
+sp_render daylight entering through the glazing (exposure +0.5 instead of -0.4).
 """
 import bpy, bmesh, sys, os, json, math, hashlib, argparse
 from mathutils import Vector
@@ -74,6 +74,10 @@ persp('close_addition_arc', 'close', (76.0, 44.0, 1.7), (57.0, 44.0, 3.0), 30,
       note='NE single-storey crescent along the GIS arc (estimate: no facade photo)')
 persp('close_addition_nw', 'close', (35.0, 86.0, 1.7), (35.0, 62.35, 8.0), 28,
       note='addition NW face and N tip service block (estimate: no facade photo)')
+persp('close_atrium_top', 'close', (5.0, 75.0, 34.0), (14.7, 33.0, 15.0), 30,
+      note='Henson Atrium skylight between the SW wing hip and the addition roof (D07, D08)')
+persp('close_add_step', 'close', (70.0, 45.0, 14.0), (54.5, 29.69, 10.0), 30,
+      note='addition E face set-back (A_Estep) above the crescent roof (GIS jog, D07)')
 # ---------------------------------------------------------------- through the glazing
 persp('glass_sw', 'glazing', (-3.2, 21.0, 5.6), (1.0, 21.7, 5.4), 28,
       note='through the SW F1 window of bay 6')
@@ -98,21 +102,25 @@ plan('plan_F1', 6.2, 'floor 1 plan cut at z 6.2 m')
 plan('plan_F2', 10.3, 'floor 2 plan cut at z 10.3 m')
 plan('plan_F3', 13.8, 'floor 3 plan cut at z 13.8 m')
 # ---------------------------------------------------------------- interiors (signature spaces + typical rooms)
-persp('int_atrium', 'interior', (14.7, 18.6, 1.7), (14.7, 50.0, 5.5), 16, exposure=0.0,
-      note='Robert T. Henson Atrium looking NW: display wall, benches, balconies (I03, T01, T02)')
-persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, exposure=0.0,
+persp('int_atrium', 'interior', (14.7, 18.6, 1.7), (14.7, 50.0, 5.5), 16, exposure=0.5,
+      note='Robert T. Henson Atrium looking NW: I01 display wall, benches, balconies (I01, T01, T02)')
+persp('int_atrium_ne', 'interior', (13.2, 48.5, 5.0), (16.0, 18.0, 6.0), 18, exposure=0.5,
+      note='Henson Atrium looking SE: clock and name on the SE end wall, open stair, balconies (T01)')
+persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, exposure=0.5,
       note='atrium balconies, bridges and skylight (T01 multi-level balconies)')
-persp('int_auditorium', 'interior', (51.8, 43.5, 4.9), (33.6, 43.5, 2.4), 18, exposure=0.0,
-      note='G140 Dow multimedia auditorium, 200 seats, from the back of the rake (layout estimate)')
-persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.0,
+persp('int_auditorium', 'interior', (49.5, 43.5, 4.9), (32.9, 43.5, 2.4), 18, exposure=0.5,
+      note='G140 Dow multimedia auditorium, 10 rows / 200 seats, from the rear cross-aisle (layout estimate)')
+persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.5,
       note='G014 Fox unit operations laboratory, double height (layout estimate)')
-persp('int_corridor_sw', 'interior', (7.8, 7.5, 5.25), (7.8, 30.0, 5.0), 20, exposure=0.0,
+persp('int_lobby_display', 'interior', (29.1, 33.5, 1.6), (29.1, 43.7, 1.7), 24, exposure=0.5,
+      note='G lobby research display on the G014 south wall (I03)')
+persp('int_corridor_sw', 'interior', (7.8, 13.0, 5.3), (7.8, 50.0, 5.0), 20, exposure=0.5,
       note='SW wing floor-1 corridor (I02 analogue; layout estimate)')
-persp('int_corridor_se', 'interior', (14.0, 8.9, 1.75), (40.0, 8.9, 1.6), 20, exposure=0.0,
+persp('int_corridor_se', 'interior', (14.0, 8.9, 1.75), (40.0, 8.9, 1.6), 20, exposure=0.5,
       note='SE wing G corridor (layout estimate)')
-persp('int_lab_add', 'interior', (30.6, 38.6, 9.4), (25.4, 20.0, 8.6), 18, exposure=0.0,
+persp('int_lab_add', 'interior', (30.6, 38.6, 9.4), (25.4, 20.0, 8.6), 18, exposure=0.5,
       note='addition floor-2 teaching lab (layout estimate)')
-persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.0,
+persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.5,
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
 persp('match_F01', 'matched', (-35.2, -14.0, 1.6), (0.0, 22.0, 6.0), 24, aspect=620 / 956,
