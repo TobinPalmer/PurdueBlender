@@ -369,7 +369,7 @@ def build_materials():
     mat_simple('ph_crimson', (118, 30, 36), 0.5, 0.15)                         # r02b: penthouse ribbed siding (RA1)
     mat_simple('ph_coping', (150, 34, 34), 0.45, 0.2)                          # r02b: red penthouse coping caps (RA1)
     mat_simple('stack_white', (226, 228, 228), 0.35, 0.3)                      # r02b: white / silver exhaust stacks (RA1)
-    mat_emit('ring_light', (255, 252, 246), 4.0)                               # r02b: atrium ring chandeliers (RA3)
+    mat_emit('ring_light', (255, 252, 246), 2.5)                               # r02b: atrium ring chandeliers (RA3); r02c 4.0 -> 2.5 (large lit area)
     mat_simple('poster_a', (196, 168, 120), 0.5, nscale=6.0, nvar=0.35)
     mat_simple('poster_b', (92, 128, 168), 0.5, nscale=6.0, nvar=0.35)
     mat_simple('poster_c', (210, 206, 196), 0.5, nscale=9.0, nvar=0.30)
@@ -1919,6 +1919,8 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_grey')
         for xx in (16.6, 18.45, 20.3, 24.2, 26.05, 27.9):             # rows of 2-seat tables facing the lettering wall
             for yy in (-4.4, -6.8, -9.2, -11.6):
+                if (xx, yy) == (18.45, -9.2):                         # r02c: the square column stands here
+                    continue
                 inst('table', xx, yy, z0, 0.0)
                 for dx in (-0.45, 0.45):
                     inst('chair', xx + dx, yy - 0.8, z0, yaw_face(0, 1))
@@ -1929,6 +1931,13 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         wb = x1 - TH / 2 - 0.012
         mx.face([(wb, -11.6, z0 + 0.9), (wb, -6.4, z0 + 0.9), (wb, -6.4, z0 + 2.45), (wb, -11.6, z0 + 2.45)], 'screen_slide',
                 nrm=(-1, 0, 0))
+        cx, cy = RICE_COL                    # r02c: square white column (ECE_HISTORY_309); position ESTIMATE
+        mx.box(cx - 0.38, cx + 0.38, cy - 0.38, cy + 0.38, z0, CEIL[lv], 'paint_white', skip=('+z', '-z'))
+        for xx in (16.6, 19.6, 24.9):        # r02c: rolling whiteboards (ECE_HISTORY_309), clear of the i_rice_band frame
+            rolling_board(mx, xx, -13.4, z0, 'x')
+        xt = x0 + TH / 2 + 0.008             # r02c: two wall displays on the charcoal NW wall (ECE_HISTORY_309)
+        for yc in (-5.6, -11.6):
+            mx.box(xt, xt + 0.06, yc - 0.72, yc + 0.72, z0 + 1.30, z0 + 2.12, 'black_plastic', skip=('-x',))
     elif kind == 'cafe':                     # r02: cafe beside the Brown atrium (ECE2019_BROWN: glass storefront at the
         # NE end of the feature wall) with a conference room behind it; layout and fit-out are estimates
         ze = CEIL[lv] + 0.05
@@ -2055,6 +2064,102 @@ def build_slabs():
     ms.build()
 
 
+RICE_COL = (18.55, -9.6)      # r02c: square studio column (ECE_HISTORY_309); position ESTIMATE: bay line X'' 18.55,
+                              # mid-depth of the SW rooms, outside the ECE2019_RICE / i_rice_band frame
+
+
+def obeam(mb, p, q, z, w, h, mat, strip=None, sw=0.05):
+    """r02c: ceiling baffle beam between plan points p and q, from z - h up to the ceiling z, with an optional emissive
+    strip along its underside (Rice studio radial beams with linear LEDs, ECE_HISTORY_309)."""
+    ux, uy = q[0] - p[0], q[1] - p[1]
+    ln = math.hypot(ux, uy)
+    ux, uy = ux / ln, uy / ln
+    nx, ny = -uy, ux
+    zb, zt = z - h, z - 0.003
+
+    def o(pt, s, zz):
+        return (pt[0] + nx * s, pt[1] + ny * s, zz)
+    mb.face([o(p, -w / 2, zb), o(q, -w / 2, zb), o(q, w / 2, zb), o(p, w / 2, zb)], mat, nrm=(0, 0, -1))
+    for s in (-1, 1):
+        mb.face([o(p, s * w / 2, zb), o(q, s * w / 2, zb), o(q, s * w / 2, zt), o(p, s * w / 2, zt)], mat,
+                nrm=(nx * s, ny * s, 0))
+    for (pt, s) in ((p, -1), (q, 1)):
+        mb.face([o(pt, -w / 2, zb), o(pt, w / 2, zb), o(pt, w / 2, zt), o(pt, -w / 2, zt)], mat, nrm=(ux * s, uy * s, 0))
+    if strip:
+        zs = zb - 0.003
+        mb.face([o(p, -sw / 2, zs), o(q, -sw / 2, zs), o(q, sw / 2, zs), o(p, sw / 2, zs)], strip, nrm=(0, 0, -1))
+
+
+def disc(mb, x, y, z, r, mat, seg=12, nz=-1):
+    mb.face([(x + r * math.cos(2 * math.pi * i / seg), y + r * math.sin(2 * math.pi * i / seg), z) for i in range(seg)],
+            mat, nrm=(0, 0, nz))
+
+
+def cone_pendant(mb, x, y, zb, zc, h=0.27, rb=0.12, rt=0.075, seg=16):
+    """r02c: white conical pendant (ECE_HISTORY_309): open shade zb..zb+h, lit disc inside its mouth, cord to zc."""
+    zt, sl = zb + h, (rb - rt) / h
+    for i in range(seg):
+        a0, a1 = 2 * math.pi * i / seg, 2 * math.pi * (i + 1) / seg
+        am = (a0 + a1) / 2
+        mb.face([(x + rb * math.cos(a0), y + rb * math.sin(a0), zb), (x + rb * math.cos(a1), y + rb * math.sin(a1), zb),
+                 (x + rt * math.cos(a1), y + rt * math.sin(a1), zt), (x + rt * math.cos(a0), y + rt * math.sin(a0), zt)],
+                'paint_white', nrm=(math.cos(am), math.sin(am), sl))
+    disc(mb, x, y, zt, rt, 'paint_white', seg, 1)
+    disc(mb, x, y, zb + 0.03, rb - 0.012, 'pendant', seg, -1)
+    mb.box(x - 0.004, x + 0.004, y - 0.004, y + 0.004, zt, zc - 0.003, 'black_plastic')
+
+
+def rolling_board(mb, x, y, z0, ax='x', w=1.2):
+    """r02c: rolling whiteboard (ECE_HISTORY_309): board in a grey frame on two T-feet with casters; ax = board axis."""
+    def B(u0, u1, v0, v1, za, zb, m):
+        if ax == 'x':
+            mb.box(x + u0, x + u1, y + v0, y + v1, z0 + za, z0 + zb, m)
+        else:
+            mb.box(x + v0, x + v1, y + u0, y + u1, z0 + za, z0 + zb, m)
+    hw = w / 2
+    B(-hw, hw, -0.018, 0.018, 0.62, 1.92, 'whiteboard')
+    B(-hw, hw, -0.025, 0.025, 1.92, 1.95, 'steel')
+    B(-hw, hw, -0.025, 0.025, 0.59, 0.62, 'steel')
+    for s in (-1, 1):
+        u = s * (hw + 0.018)
+        B(u - 0.018, u + 0.018, -0.025, 0.025, 0.10, 1.95, 'steel')
+        B(u - 0.02, u + 0.02, -0.30, 0.30, 0.06, 0.10, 'steel')
+        for t in (-1, 1):
+            cx, cy = (x + u, y + t * 0.27) if ax == 'x' else (x + t * 0.27, y + u)
+            mb.cyl(cx, cy, 0.03, z0, z0 + 0.06, 'black_plastic', seg=8)
+
+
+def rice_ceiling(mc, z):
+    """r02c: Rice studio ceiling after ECE_HISTORY_309 (cache only): lay-in tiles crossed by black baffle beams with
+    linear LEDs that radiate from three hubs (one on the square column), white conical pendants on cords and small
+    round downlights near the walls (ECE2019_RICE shows downlights just above the plum band).  The beam pattern,
+    hub, pendant and downlight positions are ESTIMATES; pendants stay out of the zone in front of the lettering."""
+    xa, xb = 14.84 + TH / 2 + 0.01, 29.68 - TH / 2 - 0.01
+    ya, yb = -IN_Y + 0.01, -CW - TH / 2 - 0.01
+    H1, H2, H3 = RICE_COL, (23.4, -5.2), (25.8, -12.8)
+    beams = [(H1, H2), (H1, H3), (H2, H3),
+             (H1, (xa, -6.0)), (H1, (xa, -13.4)), (H1, (16.4, yb)), (H1, (17.0, ya)),
+             (H2, (21.0, yb)), (H2, (27.0, yb)), (H2, (xb, -4.4)),
+             (H3, (xb, -9.6)), (H3, (xb, -16.2)), (H3, (22.4, ya)), (H3, (28.2, ya))]
+    for (p, q) in beams:
+        obeam(mc, p, q, z, 0.22, 0.16, 'black_plastic', strip='led_strip')
+    pend = [(16.2, -3.6), (16.6, -12.4), (20.8, -8.0), (20.4, -12.0), (23.6, -9.4), (24.0, -14.6), (27.4, -8.4),
+            (28.6, -4.2), (28.0, -14.8), (16.4, -15.6)]
+    for (x, y) in pend:
+        cone_pendant(mc, x, y, z - 0.80, z)
+    dl = [(x, y) for x in (16.0, 18.3, 20.6, 22.9, 25.2, 27.5) for y in (-2.05, -16.15)]
+    dl += [(x, y) for x in (15.65, 28.95) for y in (-5.4, -8.9, -12.4)]
+    for (x, y) in dl:
+        disc(mc, x, y, z - 0.004, 0.075, 'pendant')
+    STATS['rice_downlights'] = len(dl)
+    STATS['rice_beams'] = len(beams)
+    STATS['rice_pendants'] = len(pend)
+    LOG['rice_ceiling'] = {'source': 'ECE_HISTORY_309 (ECE309_TL wide view, cache only); ECE2019_RICE',
+                           'column': list(RICE_COL), 'hubs': [list(H1), list(H2), list(H3)], 'beams': len(beams),
+                           'pendants': len(pend), 'downlights': len(dl),
+                           'status': 'feature types from photos; pattern and positions are estimates'}
+
+
 def build_ceilings():
     mc = MB('ceilings', 'interior')
     st = [stair_rect('SE'), stair_rect('NW')]
@@ -2067,13 +2172,7 @@ def build_ceilings():
     mc.face([(-7.42, CW, CEIL['1F']), (7.42, CW, CEIL['1F']), (7.42, CW, LOBBY_CEIL), (-7.42, CW, LOBBY_CEIL)],
             'paint_white', nrm=(0, 1, 0))                           # bulkhead between corridor and lobby ceilings
     ceiling(mc, '1F', CEIL['1F'], [], ext=(14.84, 29.68, -IN_Y - 0.02, -CW), lights=False)
-    zt = CEIL['1F'] - 0.006
-    for i in range(9):
-        for yy in (-2.6, -5.0, -7.4, -9.8, -12.2, -14.6):
-            xx = 15.9 + i * 1.6
-            mc.face([(xx - 0.12, yy - 0.12, zt), (xx + 0.12, yy - 0.12, zt), (xx + 0.12, yy + 0.12, zt),
-                     (xx - 0.12, yy + 0.12, zt)], 'pendant', nrm=(0, 0, -1))
-    STATS['rice_downlights'] = 54
+    rice_ceiling(mc, CEIL['1F'])                                # r02c: radial LED beams + cone pendants (ECE_HISTORY_309)
     ceiling(mc, '2F', CEIL['2F'], st + el + atr)
     ceiling(mc, '3F', CEIL['3F'], st + el)
     mc.build()

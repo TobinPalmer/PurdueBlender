@@ -5,6 +5,12 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-07 ~22:50Z, r02c builder installed, r02 queued)
+
+- Installed builder = r02c (SHA-256 `723990109D37110BC6A9589A61C04C3B7C65B8CCEAA0BF1A116C84DBB321AD3C`, 130,357 bytes, LastWriteTime 22:44:58Z): r02b + Rice studio beam ceiling, cone pendants, perimeter downlights, square column, rolling boards, NW-wall displays, ring_light 2.5 (change_log "r02c additions"). Work copy `cache/<id>/r02/work/builder_r02c.py`, patch `patch_r02c.py`.
+- Queue tickets: chain1 = wrapper ticket 30060 (task-2493), chain4 = ticket 16984 (task-2499). Both run the builder installed when their slot starts, so they build r02c. Do not edit the installed builder until chain1/chain4 have built and verified; r03 work goes to `cache/<id>/r03/work/`.
+- RESEARCH REQUEST 6 (1F SE of atrium, alcoves/bridge doors, chandeliers, Starbucks, Rice ceiling) sent ~22:33Z; no answer yet.
+
 ## State (2026-12-07 ~22:35Z, r02 re-queued after the 22:10Z server restart)
 
 - The 19:51Z cancel and the 22:10Z restart stopped chain1/chain4 before they got a slot; nothing of r02 was built or rendered. The coordinator committed my WIP (0bfbb252). No per-building branch any more: the coordinator pushes committed work to master (brief 3).

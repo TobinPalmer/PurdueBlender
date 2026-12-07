@@ -90,7 +90,7 @@ M01, DD19, M04 (cache), M05 (cache), ECN_EXT, LIDAR2018, ESRI_Z18_Z20, GIS_FID64
   - charcoal dado with a plum band from 2.65 m;
   - title-case brushed-metal lettering centred at X'' 22.26, facing the table rows, with a wood double door to its left;
   - 24 two-seat tables in rows, light-grey chairs and maroon tablet-arm chairs;
-  - 54 square downlights instead of troffers.
+  - 54 square downlights instead of troffers (replaced in r02c by the beam ceiling, see "r02c additions" below).
 - Corridors (ECN_HALL): glossy VCT and fixtures about every 1.86 m. White door frames with honey-wood leaves and narrow vision lites; about half the doors are closed. Framed posters. Troffer emission raised from 1.2 to 2.0; it is dimmed for rays that have crossed a glazing pane, so nothing blows out in exterior views.
 
 ### Exterior
@@ -135,3 +135,14 @@ TBD (official r01 vs r02 pairs in `r02/comparisons/`, inspection views in `r02/v
 - New matched views: m_WANG_NE (IMG_1763) and m_WANG_NW (IMG_1748), with cameras fitted to hand-read window centres (cache `r02/work/fit_cam.py`; rms 2.5 px over 35 equations and 0.5 px over 20; both fits put the camera at about X'' -49..-55, Y' 88-92, consistent with one building at heights 5.9 m and 21.9 m), and m_PB2751 (viewpoint estimate).
 - Pre-build check: a mock run of the builder outside Blender (cache `r02/work/mock_build.py`: bpy/bmesh mocked, geometry recorded) completes every build step with no undefined materials and z_min -0.02. This is not proof that the Blender build works; the build log and fresh-open check are.
 - Deferred to r03 (RESEARCH REQUEST 6): the 1F layout SE of the atrium. RA3 shows an enclosed E1 UP/DN stair at X'' 7.4-9, Y' -4.8..+1.5 with the "Max W. Brown Atrium" letters on its NW face, Starbucks on the NE side facing an open NE passage, and a column at (7.7, 5.4). The model keeps the cafe alcove and the lettering on the SE feature wall at Y' -10.0.
+
+### r02c additions (Rice studio fit-out; installed 22:45Z, before the r02 build started)
+
+Source: ECE_HISTORY_309 photo ECE309_TL (cache only; types and arrangement read from the photo, all positions and sizes are my estimates).
+
+- Ceiling: 14 black beams (0.22 x 0.16 m) radiating from 3 hubs, each with an emissive linear LED strip on its underside; 10 white conical pendants on cords, kept clear of the lettering wall so they do not hide the letters in i_rice / i_rice_band; 18 round perimeter downlights. These replace the 54 square downlights.
+- A square white column (0.76 x 0.76 m) at X'' 18.55, Y' -9.6 (estimate), outside the i_rice_band frame. The table pair that stood there was removed (furniture instances 701 -> 698).
+- 3 rolling whiteboards along the SW window side and 2 black wall displays on the NW wall (estimates).
+- Atrium ring-chandelier emission 4.0 -> 2.5 to avoid blow-out from the large lit area (no render yet).
+- Pre-build mock run (cache `r02/work/mock_r02c_rice.json`): every step completes, 33,651 faces, z_min -0.02, no undefined materials; opening counts unchanged from r02b. Not proof of the Blender build (see the note above).
+- msee_views.py cameras unchanged, so i_rice / i_rice_band stay directly comparable with r01.
