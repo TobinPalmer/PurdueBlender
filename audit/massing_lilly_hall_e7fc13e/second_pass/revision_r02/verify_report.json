@@ -1,0 +1,31 @@
+{
+  "building_id": "massing_lilly_hall_e7fc13e",
+  "asset_sha256": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
+  "scene_name": "Building_massing_lilly_hall_e7fc13e",
+  "collection_name": "Asset_massing_lilly_hall_e7fc13e",
+  "mesh_count": 11,
+  "light_count": 204,
+  "total_verts": 513556,
+  "total_faces": 340988,
+  "leaked_objects": [],
+  "materialless_meshes": [],
+  "visible_lights": [],
+  "packed_images": [
+    "LILY_LifeSciencesMural"
+  ],
+  "unpacked_images": [],
+  "libraries": [],
+  "world_bbox_min": [
+    -458.919,
+    -518.082,
+    -0.25
+  ],
+  "world_bbox_max": [
+    -319.067,
+    -402.624,
+    20.35
+  ],
+  "true_2d_coplanar_diff_mat_total": 0,
+  "true_2d_coplanar_diff_mat_pairs": {},
+  "true_2d_coplanar_samples": []
+}

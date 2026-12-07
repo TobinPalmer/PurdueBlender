@@ -119,7 +119,7 @@ def run_verify(blend_abs, out_json):
         nm = mw.to_3x3().inverted_safe().transposed()
         mats = [m.name if m else "None" for m in o.data.materials]
         for p in o.data.polygons:
-            if p.area < 0.05:
+            if p.area < 0.01:
                 continue
             verts = [mw @ o.data.vertices[vi].co for vi in p.vertices]
             c = mw @ p.center
@@ -326,15 +326,16 @@ def main():
         ("ext_08_roof_ortho", uvz(-32.0, -54.0, 180.0), uvz(-32.0, -54.0, 10.0), 35.0, 156.0, 48.0, 210.0),
     ]
 
-    setup_cycles(sc, rx=1024, ry=640, samples=samples, exposure=-0.65)
+    # Neutral physical daylight sky calibrated to verifier-3 standard (bg=0.16, AgX exposure=0.0!)
+    setup_cycles(sc, rx=1024, ry=640, samples=samples, exposure=0.0)
     for name, loc, tgt, lens, oscale, el, az in ext_views:
         if only_set and name not in only_set:
             continue
-        set_sky_world(sc, el, az, strength=0.14)
+        set_sky_world(sc, el, az, strength=0.16)
         if oscale is not None:
-            setup_cycles(sc, rx=1024, ry=880, samples=samples, exposure=-0.65)
+            setup_cycles(sc, rx=1024, ry=880, samples=samples, exposure=0.0)
         else:
-            setup_cycles(sc, rx=1024, ry=640, samples=samples, exposure=-0.65)
+            setup_cycles(sc, rx=1024, ry=640, samples=samples, exposure=0.0)
         set_cam(sc, loc, tgt, lens=lens, ortho_scale=oscale)
         sc.render.filepath = os.path.join(ext_dir, f"{name}.png")
         bpy.ops.render.render(write_still=True)
@@ -352,7 +353,8 @@ def main():
         ("int_07_f1_classroom", uvz(-65.0, -11.4, 2.80), uvz(-74.0, -6.5, 2.25), 22.0),
         ("int_08_f2_conference_2222", uvz(12.6, -11.4, 6.80), uvz(4.0, -4.5, 6.10), 22.0),
         ("int_09_f2_stairwell_nw", uvz(-87.2, -11.6, 7.10), uvz(-89.4, -4.2, 6.60), 22.0),
-        ("int_10_f4_pavilion_seminar", uvz(-12.5, -11.4, 14.80), uvz(-2.0, -4.0, 14.10), 22.0),
+        ("int_10_f4_pavilion_seminar", uvz(-1.2, -11.4, 14.80), uvz(-12.5, -5.2, 14.10), 22.0),
+        ("int_11_f1_restroom", uvz(-28.0, -16.2, 2.75), uvz(-33.5, -21.2, 2.15), 22.0),
     ]
     for name, loc, tgt, lens in int_views:
         if only_set and name not in only_set:

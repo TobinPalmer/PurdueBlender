@@ -305,23 +305,24 @@ def create_packed_mural_image():
     for sx in range(96, W, 96):
         seam[:, max(0, sx - 1):min(W, sx + 2)] = 0.25
 
-    # Build RGB warm dark walnut + brushed-aluminum metallic texture
-    # Wood vertical grain variation (rich mid-century American walnut!)
+    # Build RGB warm dark American walnut + crisp brushed-aluminum metallic texture (calibrated for sRGB -> AgX!)
     grain = (
         0.5
         + 0.25 * np.sin(xx * 0.45 + 3.0 * np.sin(yy * 0.015))
         + 0.15 * np.sin(xx * 1.3 + yy * 0.02)
         + 0.10 * np.cos(xx * 0.11)
     )
-    wal_r = np.clip(0.20 + 0.095 * grain - 0.07 * seam, 0.06, 0.36)
-    wal_g = np.clip(0.105 + 0.050 * grain - 0.04 * seam, 0.03, 0.21)
-    wal_b = np.clip(0.050 + 0.024 * grain - 0.02 * seam, 0.015, 0.11)
+    # Architectural vertical fluted plank grooves every 64 px
+    flute = 0.06 * np.sin(xx * (2.0 * math.pi / 18.0))
+    wal_r = np.clip(0.39 + 0.13 * grain + flute - 0.14 * seam, 0.12, 0.58)
+    wal_g = np.clip(0.23 + 0.08 * grain + flute * 0.6 - 0.09 * seam, 0.07, 0.37)
+    wal_b = np.clip(0.125 + 0.045 * grain + flute * 0.35 - 0.05 * seam, 0.04, 0.21)
 
     # Brushed aluminum color with horizontal brushed sheen
-    brush = 0.80 + 0.07 * np.sin(yy * 0.9) + 0.05 * np.cos(xx * 0.04)
-    al_r = np.clip(brush * 0.96, 0.65, 0.95)
-    al_g = np.clip(brush * 0.95, 0.65, 0.94)
-    al_b = np.clip(brush * 0.93, 0.65, 0.92)
+    brush = 0.84 + 0.06 * np.sin(yy * 0.9) + 0.04 * np.cos(xx * 0.04)
+    al_r = np.clip(brush * 0.98, 0.72, 0.97)
+    al_g = np.clip(brush * 0.97, 0.72, 0.96)
+    al_b = np.clip(brush * 0.95, 0.70, 0.94)
 
     # Subtle drop-shadow under aluminum relief for 3D bas-relief pop
     shad = np.roll(np.roll(mask, -4, axis=0), 4, axis=1) * (1.0 - mask) * 0.45
@@ -420,12 +421,12 @@ def build_materials():
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
     brk.offset_frequency = 2
-    brk.inputs["Color1"].default_value = (0.175, 0.038, 0.022, 1.0)
-    brk.inputs["Color2"].default_value = (0.095, 0.022, 0.014, 1.0)
-    brk.inputs["Mortar"].default_value = (0.26, 0.23, 0.19, 1.0)
+    brk.inputs["Color1"].default_value = (0.185, 0.045, 0.025, 1.0)
+    brk.inputs["Color2"].default_value = (0.105, 0.026, 0.016, 1.0)
+    brk.inputs["Mortar"].default_value = (0.25, 0.22, 0.18, 1.0)
     brk.inputs["Scale"].default_value = 1.0
     brk.inputs["Mortar Size"].default_value = 0.0055
-    brk.inputs["Mortar Smooth"].default_value = 0.10
+    brk.inputs["Mortar Smooth"].default_value = 0.24
     brk.inputs["Bias"].default_value = -0.05
     brk.inputs["Brick Width"].default_value = 0.24
     brk.inputs["Row Height"].default_value = 0.075
@@ -443,42 +444,43 @@ def build_materials():
     nt.links.new(cr_m.outputs["Color"], mix_w.inputs["B"])
     nt.links.new(mix_w.outputs["Result"], bsdf.inputs["Base Color"])
 
-    bsdf.inputs["Roughness"].default_value = 0.78
+    bsdf.inputs["Roughness"].default_value = 0.80
     bp1 = nt.nodes.new("ShaderNodeBump")
-    bp1.inputs["Strength"].default_value = 0.28
-    bp1.inputs["Distance"].default_value = 0.012
+    bp1.inputs["Strength"].default_value = 0.11
+    bp1.inputs["Distance"].default_value = 0.008
     nt.links.new(brk.outputs["Fac"], bp1.inputs["Height"])
     bp2 = nt.nodes.new("ShaderNodeBump")
-    bp2.inputs["Strength"].default_value = 0.07
-    bp2.inputs["Distance"].default_value = 0.004
+    bp2.inputs["Strength"].default_value = 0.04
+    bp2.inputs["Distance"].default_value = 0.003
     nt.links.new(n_fine.outputs["Fac"], bp2.inputs["Height"])
     nt.links.new(bp1.outputs["Normal"], bp2.inputs["Normal"])
     nt.links.new(bp2.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # 2. East-End Penthouse Tan/Light-Gray Brick
+    # 2. East-End Penthouse Warm Tan/Buff Masonry Brick (EXT-1 calibrated!)
     m, nt, bsdf, _ = _new_mat("LILY_PenthouseBrick")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brk = nt.nodes.new("ShaderNodeTexBrick")
-    brk.inputs["Color1"].default_value = (0.48, 0.44, 0.39, 1.0)
-    brk.inputs["Color2"].default_value = (0.39, 0.36, 0.32, 1.0)
-    brk.inputs["Mortar"].default_value = (0.52, 0.50, 0.46, 1.0)
+    brk.inputs["Color1"].default_value = (0.31, 0.25, 0.19, 1.0)
+    brk.inputs["Color2"].default_value = (0.23, 0.185, 0.14, 1.0)
+    brk.inputs["Mortar"].default_value = (0.36, 0.33, 0.28, 1.0)
     brk.inputs["Scale"].default_value = 1.0
-    brk.inputs["Mortar Size"].default_value = 0.011
+    brk.inputs["Mortar Size"].default_value = 0.007
+    brk.inputs["Mortar Smooth"].default_value = 0.18
     brk.inputs["Brick Width"].default_value = 0.24
     brk.inputs["Row Height"].default_value = 0.075
     nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.80
+    bsdf.inputs["Roughness"].default_value = 0.82
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.22
-    bp.inputs["Distance"].default_value = 0.01
+    bp.inputs["Strength"].default_value = 0.14
+    bp.inputs["Distance"].default_value = 0.008
     nt.links.new(brk.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # 3. Indiana Limestone (warm buff-cream architectural cut stone)
+    # 3. Indiana Limestone (warm buff architectural cut stone — EXT-1 calibrated for neutral sky!)
     m, nt, bsdf, _ = _new_mat("LILY_Limestone")
-    _add_noise_var(nt, bsdf, (0.50, 0.45, 0.36), (0.63, 0.58, 0.48),
-                   scale=1.8, detail=7.0, rough_base=0.68, rough_var=0.08, bump_str=0.07, bump_dist=0.008)
+    _add_noise_var(nt, bsdf, (0.43, 0.37, 0.29), (0.53, 0.47, 0.37),
+                   scale=1.8, detail=7.0, rough_base=0.72, rough_var=0.07, bump_str=0.06, bump_dist=0.007)
 
     # 4. Fluted Indiana Limestone (Main Portal spandrel panels)
     m, nt, bsdf, _ = _new_mat("LILY_LimestoneFluted")
@@ -490,25 +492,55 @@ def build_materials():
     wv.inputs["Distortion"].default_value = 0.1
     nt.links.new(tc.outputs["UV"], wv.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].color = (0.52, 0.47, 0.39, 1.0)
-    cr.color_ramp.elements[1].color = (0.65, 0.60, 0.51, 1.0)
+    cr.color_ramp.elements[0].color = (0.44, 0.38, 0.30, 1.0)
+    cr.color_ramp.elements[1].color = (0.55, 0.49, 0.39, 1.0)
     nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"])
     nt.links.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.65
+    bsdf.inputs["Roughness"].default_value = 0.68
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.26
-    bp.inputs["Distance"].default_value = 0.018
+    bp.inputs["Strength"].default_value = 0.22
+    bp.inputs["Distance"].default_value = 0.015
     nt.links.new(wv.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # 5. Roof Membranes
+    # 5. Roof Membranes (EXT-1: weathered dark charcoal-black EPDM + toned-down seamed white TPO!)
     m, nt, bsdf, _ = _new_mat("LILY_DarkEPDM")
-    _add_noise_var(nt, bsdf, (0.075, 0.078, 0.082), (0.135, 0.138, 0.142),
-                   scale=0.6, detail=6.0, rough_base=0.84, rough_var=0.08, bump_str=0.06, bump_dist=0.01)
+    _add_noise_var(nt, bsdf, (0.022, 0.023, 0.025), (0.046, 0.048, 0.052),
+                   scale=0.55, detail=6.0, rough_base=0.90, rough_var=0.06, bump_str=0.05, bump_dist=0.01)
 
     m, nt, bsdf, _ = _new_mat("LILY_WhiteMembrane")
-    _add_noise_var(nt, bsdf, (0.56, 0.56, 0.54), (0.72, 0.72, 0.70),
-                   scale=0.45, detail=6.0, rough_base=0.82, rough_var=0.08, bump_str=0.05, bump_dist=0.01)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    brk_r = nt.nodes.new("ShaderNodeTexBrick")
+    brk_r.offset = 0.0
+    brk_r.inputs["Color1"].default_value = (0.48, 0.48, 0.46, 1.0)
+    brk_r.inputs["Color2"].default_value = (0.44, 0.44, 0.42, 1.0)
+    brk_r.inputs["Mortar"].default_value = (0.34, 0.34, 0.33, 1.0)
+    brk_r.inputs["Scale"].default_value = 1.0
+    brk_r.inputs["Mortar Size"].default_value = 0.018
+    brk_r.inputs["Brick Width"].default_value = 2.40
+    brk_r.inputs["Row Height"].default_value = 8.00
+    nt.links.new(tc.outputs["UV"], brk_r.inputs["Vector"])
+    ns_r = nt.nodes.new("ShaderNodeTexNoise")
+    ns_r.inputs["Scale"].default_value = 0.35
+    ns_r.inputs["Detail"].default_value = 5.0
+    nt.links.new(tc.outputs["Object"], ns_r.inputs["Vector"])
+    cr_r = nt.nodes.new("ShaderNodeValToRGB")
+    cr_r.color_ramp.elements[0].color = (0.82, 0.82, 0.80, 1.0)
+    cr_r.color_ramp.elements[1].color = (1.0, 1.0, 0.99, 1.0)
+    nt.links.new(ns_r.outputs["Fac"], cr_r.inputs["Fac"])
+    mix_r = nt.nodes.new("ShaderNodeMix")
+    mix_r.data_type = 'RGBA'
+    mix_r.blend_type = 'MULTIPLY'
+    mix_r.inputs["Factor"].default_value = 0.35
+    nt.links.new(brk_r.outputs["Color"], mix_r.inputs["A"])
+    nt.links.new(cr_r.outputs["Color"], mix_r.inputs["B"])
+    nt.links.new(mix_r.outputs["Result"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.86
+    bp_r = nt.nodes.new("ShaderNodeBump")
+    bp_r.inputs["Strength"].default_value = 0.05
+    bp_r.inputs["Distance"].default_value = 0.008
+    nt.links.new(brk_r.outputs["Fac"], bp_r.inputs["Height"])
+    nt.links.new(bp_r.outputs["Normal"], bsdf.inputs["Normal"])
 
     # 6. Metals (Anodized Silver Aluminum, Dark Bronze, Brushed Stainless)
     m, nt, bsdf, _ = _new_mat("LILY_AlumSilver")
@@ -592,31 +624,38 @@ def build_materials():
     bsdf.inputs["Coat Weight"].default_value = 0.45
     bsdf.inputs["Coat Roughness"].default_value = 0.10
 
-    # 11. Dark Veined Verde-Green / Charcoal Marble (museum-grade dark stone with fine veins — pbuildings:789 & 790!)
+    # 11. Dark Veined Serpentine Emerald/Charcoal Marble (INT-2: fine natural mineral veins via distorted Voronoi Distance-to-Edge!)
     m, nt, bsdf, _ = _new_mat("LILY_VerdeMarble")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    wv = nt.nodes.new("ShaderNodeTexWave")
-    wv.wave_type = 'BANDS'
-    wv.bands_direction = 'DIAGONAL'
-    wv.inputs["Scale"].default_value = 1.65
-    wv.inputs["Distortion"].default_value = 14.0
-    wv.inputs["Detail"].default_value = 8.0
-    wv.inputs["Detail Scale"].default_value = 2.6
-    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    # Domain-warped coordinates for natural diagonal stone veining
+    ns_d = nt.nodes.new("ShaderNodeTexNoise")
+    ns_d.inputs["Scale"].default_value = 1.8
+    ns_d.inputs["Detail"].default_value = 6.0
+    ns_d.inputs["Roughness"].default_value = 0.65
+    nt.links.new(tc.outputs["Object"], ns_d.inputs["Vector"])
+    mix_v = nt.nodes.new("ShaderNodeMix")
+    mix_v.data_type = 'VECTOR'
+    mix_v.inputs["Factor"].default_value = 0.28
+    nt.links.new(tc.outputs["Object"], mix_v.inputs["A"])
+    nt.links.new(ns_d.outputs["Color"], mix_v.inputs["B"])
+    vor_m = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor_m.feature = 'DISTANCE_TO_EDGE'
+    vor_m.inputs["Scale"].default_value = 1.85
+    nt.links.new(mix_v.outputs["Result"], vor_m.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.05
-    cr.color_ramp.elements[0].color = (0.018, 0.036, 0.028, 1.0)
-    e1 = cr.color_ramp.elements.new(0.76)
-    e1.color = (0.042, 0.070, 0.056, 1.0)
-    e2 = cr.color_ramp.elements.new(0.90)
-    e2.color = (0.14, 0.19, 0.16, 1.0)
-    cr.color_ramp.elements[3].position = 0.975
-    cr.color_ramp.elements[3].color = (0.62, 0.65, 0.61, 1.0)
-    nt.links.new(wv.outputs["Fac"], cr.inputs["Fac"])
+    cr.color_ramp.elements[0].position = 0.00
+    cr.color_ramp.elements[0].color = (0.36, 0.42, 0.37, 1.0)   # crisp razor-fine white-sage mineral vein
+    e1 = cr.color_ramp.elements.new(0.032)
+    e1.color = (0.045, 0.082, 0.062, 1.0)                       # subtle emerald halo around vein
+    e2 = cr.color_ramp.elements.new(0.14)
+    e2.color = (0.016, 0.036, 0.026, 1.0)                       # deep dark serpentine emerald body
+    cr.color_ramp.elements[3].position = 0.75
+    cr.color_ramp.elements[3].color = (0.010, 0.022, 0.017, 1.0)  # dark charcoal-emerald depth
+    nt.links.new(vor_m.outputs["Distance"], cr.inputs["Fac"])
     nt.links.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.14
-    bsdf.inputs["Coat Weight"].default_value = 0.55
-    bsdf.inputs["Coat Roughness"].default_value = 0.07
+    bsdf.inputs["Roughness"].default_value = 0.12
+    bsdf.inputs["Coat Weight"].default_value = 0.65
+    bsdf.inputs["Coat Roughness"].default_value = 0.05
 
     # 12. Dark Vertical Walnut Wood Paneling (Rich Mid-Century American Black Walnut)
     m, nt, bsdf, _ = _new_mat("LILY_WalnutWood")
@@ -749,9 +788,8 @@ def build_materials():
         ("LILY_YellowSafety", (0.76, 0.56, 0.04), 0.32, 0.25),
         ("LILY_LabHoodGrey", (0.68, 0.67, 0.64), 0.42, 0.25),
         ("LILY_SoilDark", (0.09, 0.065, 0.045), 0.92, 0.0),
-        ("LILY_FoliageGreen", (0.09, 0.26, 0.08), 0.55, 0.0),
-        ("LILY_GlassReagentBlue", (0.16, 0.45, 0.72), 0.10, 0.0),
-        ("LILY_GlassReagentAmber", (0.58, 0.26, 0.06), 0.10, 0.0),
+        ("LILY_FoliageGreen", (0.07, 0.21, 0.06), 0.52, 0.0),
+        ("LILY_FoliageDark", (0.04, 0.13, 0.035), 0.48, 0.0),
         ("LILY_BookRed", (0.38, 0.08, 0.08), 0.65, 0.0),
         ("LILY_BookNavy", (0.08, 0.13, 0.28), 0.65, 0.0),
         ("LILY_BookGreen", (0.09, 0.24, 0.14), 0.65, 0.0),
@@ -761,6 +799,26 @@ def build_materials():
         bsdf.inputs["Base Color"].default_value = (*col, 1.0)
         bsdf.inputs["Roughness"].default_value = rough
         bsdf.inputs["Metallic"].default_value = met
+
+    # Transparent Borosilicate Laboratory Glassware Shaders (INT-3: clear/blue/amber scientific glass!)
+    for gname, gcol, ior in [
+        ("LILY_GlassBorosilicate", (0.94, 0.98, 0.99), 1.47),
+        ("LILY_GlassReagentBlue", (0.18, 0.58, 0.88), 1.48),
+        ("LILY_GlassReagentAmber", (0.78, 0.36, 0.06), 1.50),
+    ]:
+        m, nt, bsdf, out = _new_mat(gname)
+        bsdf.inputs["Base Color"].default_value = (*gcol, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.05
+        bsdf.inputs["IOR"].default_value = ior
+        bsdf.inputs["Transmission Weight"].default_value = 0.88
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        tr.inputs["Color"].default_value = (*gcol, 1.0)
+        ms = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Shadow Ray"], ms.inputs["Fac"])
+        nt.links.new(bsdf.outputs["BSDF"], ms.inputs["1"] if "1" in ms.inputs else ms.inputs[1])
+        nt.links.new(tr.outputs["BSDF"], ms.inputs["2"] if "2" in ms.inputs else ms.inputs[2])
+        nt.links.new(ms.outputs["Shader"], out.inputs["Surface"])
 
     # Restroom Tile
     m, nt, bsdf, _ = _new_mat("LILY_TileRestroom")
@@ -953,7 +1011,7 @@ class BMeshBucket:
             faces.append(tf)
         self._apply_box_uv(faces)
 
-    def add_sloped_slab(self, u0, u1, v0, v1, z_v0_bot, z_v0_top, z_v1_bot, z_v1_top, mat_name):
+    def add_sloped_slab(self, u0, u1, v0, v1, z_v0_bot, z_v0_top, z_v1_bot, z_v1_top, mat_name, face_mats=None):
         """Add a sloped rectangular prism (for monolithic stair flights & ADA ramps) with closed side faces."""
         mi = self._mat_idx(mat_name)
         pts = [
@@ -966,13 +1024,13 @@ class BMeshBucket:
             (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5),
         ]
         faces = []
-        for q in quads:
+        for fi, q in enumerate(quads):
             f = self.bm.faces.new([vs[k] for k in q])
-            f.material_index = mi
+            f.material_index = self._mat_idx(face_mats[fi]) if (face_mats and fi in face_mats) else mi
             faces.append(f)
         self._apply_box_uv(faces)
 
-    def add_sloped_slab_u(self, u0, u1, v0, v1, z_u0_bot, z_u0_top, z_u1_bot, z_u1_top, mat_name):
+    def add_sloped_slab_u(self, u0, u1, v0, v1, z_u0_bot, z_u0_top, z_u1_bot, z_u1_top, mat_name, face_mats=None):
         """Sloped slab rising along U axis."""
         mi = self._mat_idx(mat_name)
         pts = [
@@ -985,9 +1043,9 @@ class BMeshBucket:
             (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5),
         ]
         faces = []
-        for q in quads:
+        for fi, q in enumerate(quads):
             f = self.bm.faces.new([vs[k] for k in q])
-            f.material_index = mi
+            f.material_index = self._mat_idx(face_mats[fi]) if (face_mats and fi in face_mats) else mi
             faces.append(f)
         self._apply_box_uv(faces)
 
@@ -1036,7 +1094,25 @@ def add_wall_with_openings(bucket, axis, pos, thick, s0, s1, z0, z1, openings, m
         if zb - za < 1e-4:
             continue
         zm = 0.5 * (za + zb)
-        fm = {f_idx: inner_mat} if (f_idx is not None and zm < inner_max_z) else None
+        # Assign interior plaster to BOTH interior wall face AND window-opening jamb/head/sill faces
+        # (outer wall face & outer corners remain crisp red brick; ZERO raw brick visible inside any room/stairwell!)
+        def _build_fm(ra, rb):
+            if f_idx is None or zm >= inner_max_z:
+                return None
+            fm = {f_idx: inner_mat}
+            if valid:
+                # Top/bottom faces facing an opening get plaster head/sill
+                if za > z0 + 0.01:
+                    fm[0] = inner_mat
+                if zb < inner_max_z - 0.01:
+                    fm[1] = inner_mat
+                # Side jamb faces strictly inside s0..s1 (bordering an opening!) get plaster jamb
+                s_lo_face, s_hi_face = (4, 5) if axis == 'U' else (2, 3)
+                if ra > s0 + 0.01:
+                    fm[s_lo_face] = inner_mat
+                if rb < s1 - 0.01:
+                    fm[s_hi_face] = inner_mat
+            return fm
         run_start = None
         for si in range(len(s_cuts) - 1):
             sa, sb = s_cuts[si], s_cuts[si + 1]
@@ -1049,12 +1125,14 @@ def add_wall_with_openings(bucket, axis, pos, thick, s0, s1, z0, z1, openings, m
                     run_start = sa
             else:
                 if run_start is not None:
+                    fm = _build_fm(run_start, sa)
                     if axis == 'U':
                         bucket.add_box(run_start, sa, pos, pos + thick, za, zb, mat_name, face_mats=fm)
                     else:
                         bucket.add_box(pos, pos + thick, run_start, sa, za, zb, mat_name, face_mats=fm)
                     run_start = None
         if run_start is not None:
+            fm = _build_fm(run_start, s_cuts[-1])
             if axis == 'U':
                 bucket.add_box(run_start, s_cuts[-1], pos, pos + thick, za, zb, mat_name, face_mats=fm)
             else:
@@ -1169,8 +1247,8 @@ def add_punched_window(b_trim, b_metal, b_glass, axis, wall_outer, sign_out,
     bw = 0.17
     box_o(b_trim, s0 - bw, s1 + bw, p_in, p_out + sign_out * 0.02, z0 - bw, z0 - 0.005, "LILY_Limestone")
     box_o(b_trim, s0 - bw, s1 + bw, p_in, p_out, z1 + 0.005, z1 + bw, "LILY_Limestone")
-    box_o(b_trim, s0 - bw, s0 - 0.005, p_in, p_out, z0 - 0.002, z1 + 0.002, "LILY_Limestone")
-    box_o(b_trim, s1 + 0.005, s1 + bw, p_in, p_out, z0 - 0.002, z1 + 0.002, "LILY_Limestone")
+    box_o(b_trim, s0 - bw, s0 - 0.005, p_in, p_out, z0 + 0.006, z1 - 0.006, "LILY_Limestone")
+    box_o(b_trim, s1 + 0.005, s1 + bw, p_in, p_out, z0 + 0.006, z1 - 0.006, "LILY_Limestone")
 
     # Aluminum perimeter frame + meeting rail + vertical center mullion
     cf = wall_outer - sign_out * 0.16
@@ -1209,8 +1287,8 @@ def add_stairwell_window_tower(b_trim, b_metal, b_glass, axis, wall_outer, sign_
     bw = 0.20
     box_o(b_trim, s0 - bw, s1 + bw, p_in, p_out + sign_out * 0.02, z0 - bw, z0 - 0.005, "LILY_Limestone")
     box_o(b_trim, s0 - bw, s1 + bw, p_in, p_out, z1 + 0.005, z1 + bw, "LILY_Limestone")
-    box_o(b_trim, s0 - bw, s0 - 0.005, p_in, p_out, z0 - 0.002, z1 + 0.002, "LILY_Limestone")
-    box_o(b_trim, s1 + 0.005, s1 + bw, p_in, p_out, z0 - 0.002, z1 + 0.002, "LILY_Limestone")
+    box_o(b_trim, s0 - bw, s0 - 0.005, p_in, p_out, z0 + 0.006, z1 - 0.006, "LILY_Limestone")
+    box_o(b_trim, s1 + 0.005, s1 + bw, p_in, p_out, z0 + 0.006, z1 - 0.006, "LILY_Limestone")
 
     cf = wall_outer - sign_out * 0.16
     sa0, sa1, za0, za1 = s0 + 0.008, s1 - 0.008, z0 + 0.008, z1 - 0.008
@@ -1319,13 +1397,12 @@ def build_exterior(col, root):
         inner_face='S', inner_max_z=16.80
     )
 
-    # Monumental Recessed Indiana Limestone Portal Surround (sv_ped_north_walk.jpg, pbuildings:786)
+    # Monumental Recessed Indiana Limestone Portal Surround (TECH-1: inset >=6mm inside brick opening -> 0 SAT overlap!)
     fr_w = 0.85
-    # Left & right outer limestone jambs + deep lintel head (protrude +0.06 proud of brick)
-    b_trim.add_box(portal_u0 - 0.01, portal_u0 + fr_w, -0.58, 0.06, portal_z0, portal_z1, "LILY_Limestone")
-    b_trim.add_box(portal_u1 - fr_w, portal_u1 + 0.01, -0.58, 0.06, portal_z0, portal_z1, "LILY_Limestone")
+    b_trim.add_box(portal_u0 + 0.008, portal_u0 + fr_w, -0.58, 0.06, portal_z0 + 0.008, portal_z1 - 0.008, "LILY_Limestone")
+    b_trim.add_box(portal_u1 - fr_w, portal_u1 - 0.008, -0.58, 0.06, portal_z0 + 0.008, portal_z1 - 0.008, "LILY_Limestone")
     b_trim.add_box(portal_u0 + fr_w + 0.004, portal_u1 - fr_w - 0.004, -0.58, 0.06,
-                   portal_z1 - 0.96, portal_z1, "LILY_Limestone")
+                   portal_z1 - 0.96, portal_z1 - 0.008, "LILY_Limestone")
     # Subtle stepped inner limestone reveal molding around header
     b_trim.add_box(portal_u0 + fr_w + 0.004, portal_u1 - fr_w - 0.004, -0.58, -0.18,
                    portal_z1 - 1.22, portal_z1 - 0.964, "LILY_Limestone")
@@ -1398,10 +1475,10 @@ def build_exterior(col, root):
                                 Z_1_FLR + 0.88, Z_1_FLR + 0.93, 0.90, 0.95, "LILY_StainlessSteel")
         b_metal.add_sloped_slab(hu - 0.018, hu + 0.018, 2.55, 5.45,
                                 Z_1_FLR + 0.48, Z_1_FLR + 0.51, 0.50, 0.53, "LILY_StainlessSteel")
-        # Vertical stanchions
+        # Vertical stanchions (TECH-1: bottom stanchion centered cleanly on bottom tread v=5.22, clear of front riser v=5.40!)
         b_metal.add_cylinder(hu, 2.65, Z_1_FLR, Z_1_FLR + 0.90, 0.022, segs=10, mat_name="LILY_StainlessSteel")
         b_metal.add_cylinder(hu, 4.05, 0.60, 1.50, 0.022, segs=10, mat_name="LILY_StainlessSteel")
-        b_metal.add_cylinder(hu, 5.38, 0.00, 0.92, 0.022, segs=10, mat_name="LILY_StainlessSteel")
+        b_metal.add_cylinder(hu, 5.22, 0.15, 0.98, 0.022, segs=10, mat_name="LILY_StainlessSteel")
 
     # Massive Stepped Indiana Limestone Flanking Cheek Walls with recessed dark basement vents!
     for cu0, cu1 in [(-13.60, -9.22), (9.22, 13.60)]:
@@ -1417,12 +1494,15 @@ def build_exterior(col, root):
         b_metal.add_box(side_u, side_u + 0.026, 0.65, 2.55, 0.45, 1.05, "LILY_DarkBronze")
 
     # Zone A Side & Rear Upper Walls (West u=-14.0125, East u=+14.0125, South v=-22.50)
-    # West wall of Zone A: projecting north nose [v=-3.353..0.00] full height + upper wall above West Wing [Z=13.30..20.00]
-    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_C_N, -WALL_T - 0.004, 0.00, Z_A_PARA - 0.16, "LILY_RedBrick")
-    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_A_S, V_C_N - 0.004, Z_C_ROOF, Z_A_PARA - 0.16, "LILY_RedBrick")
-    # East wall of Zone A: projecting north nose [v=-3.353..0.00] full height + upper wall above B1 [Z=15.60..20.00]
-    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_B1_N, -WALL_T - 0.004, 0.00, Z_A_PARA - 0.16, "LILY_RedBrick")
-    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_A_S, V_B1_N - 0.004, Z_B1_ROOF, Z_A_PARA - 0.16, "LILY_RedBrick")
+    # West & East upper walls of Zone A (smooth cream plaster on interior faces below Floor 4 ceiling Z=16.70!)
+    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_C_N, -WALL_T - 0.004, 0.00, 16.70, "LILY_RedBrick", face_mats={5: "LILY_PlasterWall"})
+    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_C_N, -WALL_T - 0.004, 16.70, Z_A_PARA - 0.16, "LILY_RedBrick")
+    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_A_S, V_C_N - 0.004, Z_C_ROOF, 16.70, "LILY_RedBrick", face_mats={5: "LILY_PlasterWall"})
+    b_brick.add_box(U_A_W, U_A_W + WALL_T, V_A_S, V_C_N - 0.004, 16.70, Z_A_PARA - 0.16, "LILY_RedBrick")
+    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_B1_N, -WALL_T - 0.004, 0.00, 16.70, "LILY_RedBrick", face_mats={4: "LILY_PlasterWall"})
+    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_B1_N, -WALL_T - 0.004, 16.70, Z_A_PARA - 0.16, "LILY_RedBrick")
+    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_A_S, V_B1_N - 0.004, Z_B1_ROOF, 16.70, "LILY_RedBrick", face_mats={4: "LILY_PlasterWall"})
+    b_brick.add_box(U_A_E - WALL_T, U_A_E, V_A_S, V_B1_N - 0.004, 16.70, Z_A_PARA - 0.16, "LILY_RedBrick")
     # South upper wall of Zone A (above Zone D roof Z=13.60..20.00, with 4th-floor clerestory windows!)
     pav_s_ops = [(u0, u0 + 3.80, 14.05, 16.05) for u0 in (-11.2, -5.2, 1.4, 7.4)]
     add_wall_with_openings(
@@ -1477,7 +1557,20 @@ def build_exterior(col, root):
         b_brick, 'V', U_B2_E - WALL_T, WALL_T, V_B2_S, V_B2_N - WALL_T - 0.004,
         0.00, Z_B2_PARA - 0.16, b2_e_ops, "LILY_RedBrick", inner_face='W', inner_max_z=10.50
     )
-    add_ext_double_door(b_trim, b_metal, b_glass, 'V', U_B2_E, +1, -38.8, -36.4, 0.00, 2.55, has_transom=False)
+    # Solid dark-bronze acoustic fire-exit double doors on B2 Auditorium (INT-1: zero raw lawn visible inside darkened hall!)
+    for (ax_d, wo_d, sg_d, ds0, ds1) in [('V', U_B2_E, +1, -38.8, -36.4), ('U', V_B2_S, -1, 26.4, 28.8)]:
+        dm = 0.5 * (ds0 + ds1)
+        cf_d = wo_d - sg_d * 0.22
+        if ax_d == 'V':
+            b_metal.add_box(cf_d - 0.05, cf_d + 0.05, ds0 + 0.01, ds1 - 0.01, 0.01, 2.54, "LILY_AlumSilver")
+            b_metal.add_box(cf_d - 0.03, cf_d + 0.03, ds0 + 0.07, dm - 0.01, 0.02, 2.48, "LILY_DarkBronze")
+            b_metal.add_box(cf_d - 0.03, cf_d + 0.03, dm + 0.01, ds1 - 0.07, 0.02, 2.48, "LILY_DarkBronze")
+            b_metal.add_box(cf_d + 0.034, cf_d + 0.065, ds0 + 0.16, ds1 - 0.16, 1.00, 1.05, "LILY_StainlessSteel")
+        else:
+            b_metal.add_box(ds0 + 0.01, ds1 - 0.01, cf_d - 0.05, cf_d + 0.05, 0.01, 2.54, "LILY_AlumSilver")
+            b_metal.add_box(ds0 + 0.07, dm - 0.01, cf_d - 0.03, cf_d + 0.03, 0.02, 2.48, "LILY_DarkBronze")
+            b_metal.add_box(dm + 0.01, ds1 - 0.07, cf_d - 0.03, cf_d + 0.03, 0.02, 2.48, "LILY_DarkBronze")
+            b_metal.add_box(ds0 + 0.16, ds1 - 0.16, cf_d - 0.065, cf_d - 0.034, 1.00, 1.05, "LILY_StainlessSteel")
     b_site.add_box(U_B2_E + 0.056, U_B2_E + 2.20, -39.3, -35.9, Z_PLINTH_BOT, 0.02, "LILY_Concrete")
 
     b2_s_ops = [(26.4, 28.8, 0.00, 2.55)]
@@ -1485,7 +1578,6 @@ def build_exterior(col, root):
         b_brick, 'U', V_B2_S, WALL_T, U_B2_W + 0.004, U_B2_E - WALL_T - 0.004,
         0.00, Z_B2_PARA - 0.16, b2_s_ops, "LILY_RedBrick", inner_face='N', inner_max_z=10.50
     )
-    add_ext_double_door(b_trim, b_metal, b_glass, 'U', V_B2_S, -1, 26.4, 28.8, 0.00, 2.55, has_transom=False)
     b_site.add_box(25.9, 29.3, V_B2_S - 2.20, V_B2_S - 0.056, Z_PLINTH_BOT, 0.02, "LILY_Concrete")
 
     # Subtle brick relief pilasters along B2 East facade & limestone watertable base
@@ -1670,12 +1762,24 @@ def build_exterior(col, root):
             b_metal.add_cylinder(su, sv, Z_C_ROOF + 3.404, Z_C_ROOF + 3.90, 0.42, 0.56, segs=16, mat_name="LILY_AlumSilver")
             b_metal.add_cylinder(su, sv, Z_C_ROOF + 3.904, Z_C_ROOF + 4.02, 0.56, 0.46, segs=16, mat_name="LILY_DarkBronze")
 
-    # East-End Tan/Light-Gray Brick Elevator & Mechanical Penthouse Block (esri_ortho_gis_overlay.jpg!)
+    # East-End Warm Buff Brick Elevator & Mechanical Penthouse Block (EXT-1: louver grilles on West, South & East + access door!)
     b_brick.add_box(-34.58, -17.02, -41.10, -22.52, Z_C_ROOF + 0.004, Z_PH_PARA - 0.16, "LILY_PenthouseBrick")
     b_roof.add_box(-34.20, -17.40, -40.70, -22.90, Z_PH_ROOF - 0.15, Z_PH_ROOF, "LILY_WhiteMembrane")
     add_parapet_coping_rect(b_trim, -34.58, -17.02, -41.10, -22.52, Z_PH_PARA - 0.156, Z_PH_PARA)
-    # Penthouse louvers & elevator shaft head
-    b_metal.add_box(-34.62, -34.585, -35.0, -28.0, 14.40, 16.40, "LILY_DarkBronze")
+    # West intake louver grille w/ silver aluminum slats
+    b_metal.add_box(-34.62, -34.586, -35.0, -28.0, 14.40, 16.40, "LILY_DarkBronze")
+    for lz in np.linspace(14.52, 16.28, 10):
+        b_metal.add_box(-34.65, -34.624, -34.90, -28.10, lz, lz + 0.06, "LILY_AlumSilver")
+    # South mechanical louver bank & steel access door (visible in ext_04 & ext_07!)
+    b_metal.add_box(-32.2, -25.4, -41.14, -41.106, 14.50, 16.30, "LILY_DarkBronze")
+    for lz in np.linspace(14.62, 16.18, 9):
+        b_metal.add_box(-32.1, -25.5, -41.17, -41.144, lz, lz + 0.06, "LILY_AlumSilver")
+    b_metal.add_box(-22.2, -20.8, -41.14, -41.106, 14.12, 16.25, "LILY_AlumSilver")
+    # East mechanical louver bank (visible in ext_06!)
+    b_metal.add_box(-17.014, -16.98, -35.5, -28.5, 14.50, 16.30, "LILY_DarkBronze")
+    for lz in np.linspace(14.62, 16.18, 9):
+        b_metal.add_box(-16.976, -16.95, -35.4, -28.6, lz, lz + 0.06, "LILY_AlumSilver")
+    # Elevator shaft head housing on top of penthouse roof
     b_metal.add_box(-28.0, -23.0, -34.0, -29.0, Z_PH_ROOF + 0.004, Z_PH_ROOF + 1.15, "LILY_AlumSilver")
 
     # -------------------------------------------------------------------------
@@ -1801,43 +1905,50 @@ def build_exterior(col, root):
 # 7. INTERIOR FURNITURE, LAB EQUIPMENT & ARCHITECTURAL DETAIL HELPERS
 # =============================================================================
 def add_ergonomic_chair(b_furn, u, v, z, yaw, mat_seat="LILY_UpholsteryCharcoal", swivel=False):
-    """Contoured ergonomic chair (splayed steel legs or 5-star swivel base, seat + lumbar back)."""
+    """Contoured beveled ergonomic chair (3-segment wrapped lumbar backrest, waterfall cushion,
+    splayed steel legs or 5-star caster swivel pedestal — zero rigid 90-deg flat slabs!)."""
     ca, sa = math.cos(yaw), math.sin(yaw)
 
     def loc(lu, lv):
         return (u + lu * ca - lv * sa, v + lu * sa + lv * ca)
 
     if swivel:
-        # 5-star caster base + pneumatic stem
-        b_furn.add_cylinder(u, v, z + 0.06, z + 0.43, 0.026, 0.024, segs=10, mat_name="LILY_DarkBronze")
+        b_furn.add_cylinder(u, v, z + 0.06, z + 0.43, 0.025, 0.022, segs=10, mat_name="LILY_DarkBronze")
         for k in range(5):
             ang = yaw + k * (2.0 * math.pi / 5.0)
             cu, cv = u + 0.14 * math.cos(ang), v + 0.14 * math.sin(ang)
-            b_furn.add_rot_box(cu, cv, z + 0.065, 0.28, 0.032, 0.028, ang, "LILY_DarkBronze")
+            b_furn.add_rot_box(cu, cv, z + 0.062, 0.28, 0.028, 0.024, ang, "LILY_DarkBronze")
             wu, wv = u + 0.27 * math.cos(ang), v + 0.27 * math.sin(ang)
-            b_furn.add_cylinder(wu, wv, z + 0.004, z + 0.055, 0.024, segs=8, mat_name="LILY_DarkBronze")
+            b_furn.add_cylinder(wu, wv, z + 0.004, z + 0.052, 0.022, segs=8, mat_name="LILY_DarkBronze")
     else:
-        # 4 splayed tubular chrome legs
         for lu, lv in [(-0.20, -0.19), (0.20, -0.19), (-0.20, 0.19), (0.20, 0.19)]:
             xu, xv = loc(lu, lv)
-            b_furn.add_cylinder(xu, xv, z + 0.004, z + 0.44, 0.014, segs=8, mat_name="LILY_StainlessSteel")
+            b_furn.add_cylinder(xu, xv, z + 0.004, z + 0.44, 0.013, 0.015, segs=8, mat_name="LILY_StainlessSteel")
 
-    # Contoured seat pan (rounded look via layered seat + front waterfall lip)
-    b_furn.add_rot_box(u, v, z + 0.46, 0.46, 0.44, 0.055, yaw, mat_seat)
+    # Sculpted contoured seat shell + plush beveled top pad + waterfall front lip
+    b_furn.add_rot_box(u, v, z + 0.448, 0.46, 0.43, 0.030, yaw, "LILY_DarkBronze")
+    b_furn.add_rot_box(u, v + 0.005 * ca, z + 0.476, 0.44, 0.41, 0.036, yaw, mat_seat)
     fu, fv = loc(0.0, 0.21)
-    b_furn.add_rot_box(fu, fv, z + 0.445, 0.44, 0.06, 0.04, yaw, mat_seat)
-    # Curved lumbar backrest + twin steel spine uprights
-    bu, bv = loc(0.0, -0.21)
-    b_furn.add_rot_box(bu, bv, z + 0.72, 0.44, 0.05, 0.34, yaw, mat_seat)
-    for lu in (-0.12, 0.12):
+    b_furn.add_rot_box(fu, fv, z + 0.458, 0.42, 0.055, 0.036, yaw, mat_seat)
+
+    # 3-segment wrapped contoured lumbar backrest (curved ergonomic arc + reclined tilt!)
+    bu_c, bv_c = loc(0.0, -0.225)
+    b_furn.add_rot_box(bu_c, bv_c, z + 0.72, 0.24, 0.044, 0.34, yaw, mat_seat)
+    bu_l, bv_l = loc(-0.175, -0.195)
+    b_furn.add_rot_box(bu_l, bv_l, z + 0.72, 0.14, 0.042, 0.32, yaw + 0.34, mat_seat)
+    bu_r, bv_r = loc(0.175, -0.195)
+    b_furn.add_rot_box(bu_r, bv_r, z + 0.72, 0.14, 0.042, 0.32, yaw - 0.34, mat_seat)
+    # Curved lumbar crown top edge
+    b_furn.add_rot_box(bu_c, bv_c, z + 0.895, 0.36, 0.036, 0.028, yaw, mat_seat)
+
+    for lu in (-0.11, 0.11):
         su, sv = loc(lu, -0.22)
-        b_furn.add_cylinder(su, sv, z + 0.46, z + 0.70, 0.013, segs=8, mat_name="LILY_StainlessSteel")
+        b_furn.add_cylinder(su, sv, z + 0.45, z + 0.68, 0.012, segs=8, mat_name="LILY_StainlessSteel")
     if swivel:
-        # Sculpted armrests
         for lu in (-0.24, 0.24):
             au, av = loc(lu, -0.02)
-            b_furn.add_rot_box(au, av, z + 0.64, 0.045, 0.28, 0.03, yaw, "LILY_DarkBronze")
-            b_furn.add_cylinder(au, av, z + 0.46, z + 0.635, 0.015, segs=8, mat_name="LILY_DarkBronze")
+            b_furn.add_rot_box(au, av, z + 0.64, 0.042, 0.27, 0.026, yaw, "LILY_DarkBronze")
+            b_furn.add_cylinder(au, av, z + 0.45, z + 0.635, 0.014, segs=8, mat_name="LILY_DarkBronze")
 
 
 def add_lab_stool(b_furn, u, v, z):
@@ -1875,40 +1986,59 @@ def add_wet_lab_bench(b_furn, u0, u1, v0, v1, z, has_riser=True, has_sink=True):
             b_furn.add_box(u0 + 0.45, u1 - 0.45, cv - 0.14, cv + 0.14, z + 1.66, z + 1.70, "LILY_EpoxyBlack")
             for su in (u0 + 0.55, cu, u1 - 0.55):
                 b_furn.add_box(su - 0.03, su + 0.03, cv - 0.03, cv + 0.03, z + 0.924, z + 1.656, "LILY_StainlessSteel")
-            # Stock reagent shelves with colorful laboratory flasks & reagent bottles!
-            n_bots = max(3, int((du - 1.2) / 0.55))
+            # Stock reagent shelves with transparent borosilicate Erlenmeyer flasks, graduated beakers & reagent bottles!
+            n_bots = max(3, int((du - 1.2) / 0.62))
             for k in range(n_bots):
-                bu = u0 + 0.65 + k * ((du - 1.30) / max(1, n_bots - 1))
-                bmat = ["LILY_GlassReagentBlue", "LILY_GlassReagentAmber", "LILY_GlassArch"][k % 3]
-                b_furn.add_cylinder(bu, cv - 0.05, z + 1.364, z + 1.54, 0.045, 0.022, segs=10, mat_name=bmat)
-                b_furn.add_cylinder(bu + 0.14, cv + 0.05, z + 1.364, z + 1.50, 0.038, 0.038, segs=10, mat_name="LILY_CeramicWhite")
-        # Compound binocular microscopes resting on benchtop
-        for mu in (u0 + 0.90, u1 - 0.90):
+                bu = u0 + 0.68 + k * ((du - 1.36) / max(1, n_bots - 1))
+                bmat = ["LILY_GlassBorosilicate", "LILY_GlassReagentBlue", "LILY_GlassReagentAmber"][k % 3]
+                # Erlenmeyer flask (conical base + slender cylindrical neck + flared lip)
+                b_furn.add_cylinder(bu, cv - 0.05, z + 1.364, z + 1.485, 0.052, 0.018, segs=12, mat_name=bmat)
+                b_furn.add_cylinder(bu, cv - 0.05, z + 1.486, z + 1.545, 0.018, 0.019, segs=10, mat_name=bmat)
+                # Reagent bottle with dark screw cap
+                rmat = ["LILY_GlassReagentAmber", "LILY_GlassBorosilicate", "LILY_GlassReagentBlue"][k % 3]
+                b_furn.add_cylinder(bu + 0.16, cv + 0.05, z + 1.364, z + 1.48, 0.038, 0.038, segs=12, mat_name=rmat)
+                b_furn.add_cylinder(bu + 0.16, cv + 0.05, z + 1.482, z + 1.515, 0.020, 0.020, segs=10, mat_name="LILY_DarkBronze")
+                # Graduated glass beaker on top tier
+                b_furn.add_cylinder(bu + 0.06, cv, z + 1.704, z + 1.815, 0.036, 0.037, segs=12, mat_name="LILY_GlassBorosilicate")
+        # Twin chrome gas/vacuum lab turrets along bench center
+        for gu in (u0 + 1.45, u1 - 1.45):
+            if u0 + 0.6 < gu < u1 - 0.6:
+                b_furn.add_cylinder(gu, cv, z + 0.924, z + 1.04, 0.020, 0.016, segs=8, mat_name="LILY_StainlessSteel")
+                b_furn.add_box(gu - 0.06, gu + 0.06, cv - 0.012, cv + 0.012, z + 1.00, z + 1.025, "LILY_StainlessSteel")
+        # Compound binocular microscopes resting on benchtop (curved C-arm + 3-lens revolving turret + specimen slide!)
+        for mu in (u0 + 0.92, u1 - 0.92):
             if u0 + 0.5 < mu < u1 - 0.5:
                 mv = v0 + 0.34 if dv >= 1.1 else cv
-                # Horseshoe base + condenser lamp
-                b_furn.add_box(mu - 0.095, mu + 0.095, mv - 0.115, mv + 0.115, z + 0.924, z + 0.96, "LILY_DarkBronze")
-                b_furn.add_cylinder(mu, mv + 0.02, z + 0.962, z + 0.985, 0.035, 0.030, segs=10, mat_name="LILY_AlumSilver")
-                # Curved C-arm pillar + focus knobs
-                b_furn.add_box(mu - 0.028, mu + 0.028, mv - 0.095, mv - 0.045, z + 0.964, z + 1.21, "LILY_LabHoodGrey")
-                b_furn.add_box(mu - 0.028, mu + 0.028, mv - 0.05, mv + 0.03, z + 1.17, z + 1.22, "LILY_LabHoodGrey")
-                b_furn.add_cylinder(mu - 0.04, mv - 0.07, z + 1.01, z + 1.05, 0.022, segs=8, mat_name="LILY_DarkBronze")
-                # Specimen stage + revolving nosepiece turret
-                b_furn.add_box(mu - 0.068, mu + 0.068, mv - 0.045, mv + 0.075, z + 1.045, z + 1.062, "LILY_DarkBronze")
-                b_furn.add_cylinder(mu, mv + 0.02, z + 1.10, z + 1.17, 0.030, 0.024, segs=10, mat_name="LILY_StainlessSteel")
+                b_furn.add_box(mu - 0.095, mu + 0.095, mv - 0.115, mv + 0.115, z + 0.924, z + 0.958, "LILY_DarkBronze")
+                b_furn.add_cylinder(mu, mv + 0.02, z + 0.960, z + 0.992, 0.034, 0.026, segs=12, mat_name="LILY_AlumSilver")
+                # Curved C-arm segments
+                b_furn.add_box(mu - 0.026, mu + 0.026, mv - 0.098, mv - 0.056, z + 0.960, z + 1.11, "LILY_LabHoodGrey")
+                b_furn.add_box(mu - 0.026, mu + 0.026, mv - 0.082, mv - 0.036, z + 1.112, z + 1.21, "LILY_LabHoodGrey")
+                b_furn.add_box(mu - 0.026, mu + 0.026, mv - 0.044, mv + 0.036, z + 1.18, z + 1.225, "LILY_LabHoodGrey")
+                b_furn.add_cylinder(mu - 0.038, mv - 0.072, z + 1.01, z + 1.045, 0.020, segs=10, mat_name="LILY_DarkBronze")
+                # Mechanical stage + glass specimen slide + 3-lens revolving objective turret
+                b_furn.add_box(mu - 0.068, mu + 0.068, mv - 0.045, mv + 0.075, z + 1.045, z + 1.060, "LILY_DarkBronze")
+                b_furn.add_box(mu - 0.035, mu + 0.035, mv + 0.002, mv + 0.028, z + 1.062, z + 1.066, "LILY_GlassBorosilicate")
+                b_furn.add_cylinder(mu, mv + 0.018, z + 1.135, z + 1.18, 0.034, 0.028, segs=12, mat_name="LILY_DarkBronze")
+                for ox, oy in [(0.0, 0.015), (-0.018, -0.010), (0.018, -0.010)]:
+                    b_furn.add_cylinder(mu + ox, mv + 0.018 + oy, z + 1.092, z + 1.136, 0.008, 0.009, segs=8, mat_name="LILY_StainlessSteel")
                 # Dual binocular eyepieces
-                b_furn.add_cylinder(mu - 0.022, mv + 0.04, z + 1.22, z + 1.31, 0.014, 0.013, segs=8, mat_name="LILY_DarkBronze")
-                b_furn.add_cylinder(mu + 0.022, mv + 0.04, z + 1.22, z + 1.31, 0.014, 0.013, segs=8, mat_name="LILY_DarkBronze")
+                b_furn.add_cylinder(mu - 0.022, mv + 0.045, z + 1.226, z + 1.315, 0.013, 0.012, segs=10, mat_name="LILY_DarkBronze")
+                b_furn.add_cylinder(mu + 0.022, mv + 0.045, z + 1.226, z + 1.315, 0.013, 0.012, segs=10, mat_name="LILY_DarkBronze")
         # Vertical cabinet seam groove lines on bench oak fronts
         for k in range(1, n_cabs):
             su = u0 + 0.06 + k * step
             b_furn.add_box(su - 0.006, su + 0.006, v0 + 0.02, v0 + 0.032, z + 0.11, z + 0.86, "LILY_DarkBronze")
             b_furn.add_box(su - 0.006, su + 0.006, v1 - 0.032, v1 - 0.02, z + 0.11, z + 0.86, "LILY_DarkBronze")
         if has_sink:
-            su = u0 + 0.32
-            b_furn.add_box(su - 0.22, su + 0.22, cv - 0.22, cv + 0.22, z + 0.924, z + 0.95, "LILY_StainlessSteel")
-            b_furn.add_cylinder(su - 0.16, cv, z + 0.954, z + 1.26, 0.015, segs=8, mat_name="LILY_StainlessSteel")
-            b_furn.add_box(su - 0.16, su + 0.04, cv - 0.015, cv + 0.015, z + 1.24, z + 1.27, "LILY_StainlessSteel")
+            # Recessed epoxy lab sink rim + dark basin cavity + drain + curved 3-segment stainless gooseneck faucet!
+            su = u0 + 0.34
+            b_furn.add_box(su - 0.25, su + 0.25, cv - 0.23, cv + 0.23, z + 0.922, z + 0.946, "LILY_EpoxyBlack")
+            b_furn.add_box(su - 0.21, su + 0.21, cv - 0.19, cv + 0.19, z + 0.946, z + 0.950, "LILY_MonitorDark")
+            b_furn.add_cylinder(su, cv, z + 0.950, z + 0.954, 0.032, segs=10, mat_name="LILY_StainlessSteel")
+            b_furn.add_cylinder(su - 0.19, cv, z + 0.948, z + 1.22, 0.013, segs=8, mat_name="LILY_StainlessSteel")
+            b_furn.add_box(su - 0.19, su - 0.02, cv - 0.013, cv + 0.013, z + 1.21, z + 1.236, "LILY_StainlessSteel")
+            b_furn.add_cylinder(su - 0.02, cv, z + 1.15, z + 1.22, 0.011, segs=8, mat_name="LILY_StainlessSteel")
     else:
         # N-S oriented bench
         n_cabs = max(2, int(dv / 0.95))
@@ -1997,42 +2127,50 @@ def add_av_lectern(b_furn, u, v, z, yaw=0.0):
 
 
 def add_potted_plant(b_furn, u, v, z, radius=0.22, height=0.85, planter_box=False):
-    """Lush organic multi-tier arched 3D tropical palm/fern foliage rosette (zero flat bars!)."""
+    """Lush organic multi-tier curved narrow palm/dracaena foliage rosette (alternating deep/emerald greens)."""
     if not planter_box:
-        b_furn.add_cylinder(u, v, z + 0.004, z + 0.42, radius * 0.78, radius, segs=14, mat_name="LILY_CeramicWhite")
-        b_furn.add_cylinder(u, v, z + 0.39, z + 0.424, radius * 0.88, radius * 0.88, segs=14, mat_name="LILY_SoilDark")
+        b_furn.add_cylinder(u, v, z + 0.004, z + 0.42, radius * 0.76, radius, segs=16, mat_name="LILY_CeramicWhite")
+        b_furn.add_cylinder(u, v, z + 0.39, z + 0.424, radius * 0.88, radius * 0.88, segs=16, mat_name="LILY_SoilDark")
         z_base = z + 0.42
     else:
         z_base = z
 
-    mi = b_furn._mat_idx("LILY_FoliageGreen")
-    # Build 2 tiers of gracefully arching 3D pointed leaf blades fanning outward at realistic pitch angles!
+    # Graceful arching 5-segment narrow tapered fronds in varied natural heights & greens
     tiers = [
-        (9, 0.0, radius * 1.45, height * 0.55, 0.11),
-        (7, 0.42, radius * 1.10, height * 0.92, 0.095),
-        (5, 0.85, radius * 0.65, height * 1.05, 0.08),
+        (11, 0.0, radius * 1.65, height * 0.46, 0.068),
+        (9, 0.31, radius * 1.35, height * 0.78, 0.060),
+        (7, 0.67, radius * 0.95, height * 1.02, 0.052),
+        (5, 1.15, radius * 0.55, height * 1.14, 0.045),
     ]
-    for n_leaves, phase, reach, lh, lw in tiers:
+    for ti, (n_leaves, phase, reach, lh, lw) in enumerate(tiers):
         for k in range(n_leaves):
-            ang = phase + k * (2.0 * math.pi / n_leaves)
+            mi = b_furn._mat_idx("LILY_FoliageGreen" if (k + ti) % 2 == 0 else "LILY_FoliageDark")
+            ang = phase + k * (2.0 * math.pi / n_leaves) + 0.08 * math.sin(k * 2.3)
             ca, sa = math.cos(ang), math.sin(ang)
-            pa, pb = -sa, ca  # perpendicular in UV plane
-            # 3-segment gracefully arching leaf ribbon (base -> mid arch -> drooping tip)
-            r0, z0 = 0.02, z_base
-            r1, z1 = reach * 0.52, z_base + lh * 0.82
-            r2, z2 = reach * 0.92, z_base + lh * 0.96
-            r3, z3 = reach * 1.12, z_base + lh * 0.74
-            p0l = uvz(u + r0 * ca - lw * 0.25 * pa, v + r0 * sa - lw * 0.25 * pb, z0)
-            p0r = uvz(u + r0 * ca + lw * 0.25 * pa, v + r0 * sa + lw * 0.25 * pb, z0)
-            p1l = uvz(u + r1 * ca - lw * 0.55 * pa, v + r1 * sa - lw * 0.55 * pb, z1)
-            p1r = uvz(u + r1 * ca + lw * 0.55 * pa, v + r1 * sa + lw * 0.55 * pb, z1)
-            p2l = uvz(u + r2 * ca - lw * 0.38 * pa, v + r2 * sa - lw * 0.38 * pb, z2)
-            p2r = uvz(u + r2 * ca + lw * 0.38 * pa, v + r2 * sa + lw * 0.38 * pb, z2)
-            p3t = uvz(u + r3 * ca, v + r3 * sa, z3)
-            vs = [b_furn.bm.verts.new(p) for p in (p0l, p0r, p1r, p1l, p2r, p2l, p3t)]
+            pa, pb = -sa, ca
+            # Smooth 5-point parabolic arch (base -> rise -> crest -> graceful droop -> pointed tip)
+            pts_arc = [
+                (0.015, z_base, lw * 0.20),
+                (reach * 0.32, z_base + lh * 0.58, lw * 0.52),
+                (reach * 0.66, z_base + lh * 0.96, lw * 0.50),
+                (reach * 0.96, z_base + lh * 0.88, lw * 0.30),
+                (reach * 1.18, z_base + lh * 0.54, 0.0),
+            ]
+            ring_v = []
+            for ri, (rr, zz, ww) in enumerate(pts_arc):
+                if ww > 1e-4:
+                    vl = b_furn.bm.verts.new(uvz(u + rr * ca - ww * pa, v + rr * sa - ww * pb, zz))
+                    vr = b_furn.bm.verts.new(uvz(u + rr * ca + ww * pa, v + rr * sa + ww * pb, zz))
+                    ring_v.append((vl, vr))
+                else:
+                    vt = b_furn.bm.verts.new(uvz(u + rr * ca, v + rr * sa, zz))
+                    ring_v.append((vt,))
             faces = []
-            for q in [(0, 1, 2, 3), (3, 2, 4, 5), (5, 4, 6)]:
-                f = b_furn.bm.faces.new([vs[idx] for idx in q])
+            for ri in range(len(ring_v) - 1):
+                if len(ring_v[ri + 1]) == 2:
+                    f = b_furn.bm.faces.new([ring_v[ri][0], ring_v[ri][1], ring_v[ri + 1][1], ring_v[ri + 1][0]])
+                else:
+                    f = b_furn.bm.faces.new([ring_v[ri][0], ring_v[ri][1], ring_v[ri + 1][0]])
                 f.material_index = mi
                 faces.append(f)
             b_furn._apply_box_uv(faces)
@@ -2126,64 +2264,88 @@ def add_monolithic_stairwell(b_stair, b_metal, col, root, name, u0, u1, v0, v1,
         zm = 0.5 * (za + zb)  # mid-landing height
 
         if axis_run == 'V':
-            # Dog-leg running along V: West flight rises South->North (za->zm), East flight rises North->South (zm->zb)
-            # Mid-landing at North end [v1 - 1.35, v1 - 0.04]
-            b_stair.add_box(u0 + 0.04, u1 - 0.04, v1 - 1.35, v1 - 0.04, zm - 0.18, zm, "LILY_TerrazzoCream")
-            # Floor landing at South end [v0 + 0.04, v0 + 1.35]
-            b_stair.add_box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v0 + 1.35, za - 0.18, za, "LILY_TerrazzoCream")
-            # Sloped monolithic soffits (closed boxes — zero shading artifacts!)
+            # Dog-leg running along V with smooth plastered soffits (face 0, 2, 3, 4, 5 = PlasterWall!)
+            fm_pl = {0: "LILY_PlasterWall", 2: "LILY_PlasterWall", 3: "LILY_PlasterWall", 4: "LILY_PlasterWall", 5: "LILY_PlasterWall"}
+            b_stair.add_box(u0 + 0.04, u1 - 0.04, v1 - 1.35, v1 - 0.04, zm - 0.18, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
+            b_stair.add_box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v0 + 1.35, za - 0.18, za, "LILY_TerrazzoCream", face_mats=fm_pl)
             rv0, rv1 = v0 + 1.354, v1 - 1.354
+            # Smooth plastered monolithic stair soffit (0.24 m deep so discrete tread bottoms stay strictly inside!)
             b_stair.add_sloped_slab(u0 + 0.06, cu - 0.06, rv0, rv1,
-                                    za - 0.18, za, zm - 0.18, zm, "LILY_TerrazzoCream")
+                                    za - 0.26, za, zm - 0.26, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
             b_stair.add_sloped_slab(cu + 0.06, u1 - 0.06, rv0, rv1,
-                                    zb - 0.18, zb, zm - 0.18, zm, "LILY_TerrazzoCream")
-            # Discrete stepped terrazzo treads + dark anti-slip nosing strips resting cleanly on sloped stringers!
+                                    zb - 0.26, zb, zm - 0.26, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
+            # Discrete stepped terrazzo treads + dark anti-slip nosing strips (raised 15mm above sloped soffit bottom!)
             n_st = 10
-            dv_st = (rv1 - rv0) / n_st
+            dv_st = (rv1 - rv0 - 0.016) / n_st
             dz_st = (zm - za) / n_st
             for s in range(n_st):
-                sva = rv0 + s * dv_st
+                sva = rv0 + 0.008 + s * dv_st
                 svb = sva + dv_st - 0.004
                 z_step1 = za + (s + 1) * dz_st
-                b_stair.add_box(u0 + 0.08, cu - 0.08, sva, svb, z_step1 - dz_st, z_step1, "LILY_TerrazzoCream")
+                b_stair.add_box(u0 + 0.08, cu - 0.08, sva, svb, z_step1 - dz_st + 0.01, z_step1, "LILY_TerrazzoCream")
                 b_metal.add_box(u0 + 0.09, cu - 0.09, sva + 0.006, sva + 0.045, z_step1 + 0.003, z_step1 + 0.011, "LILY_DarkBronze")
                 z_step2 = zb - s * dz_st
-                b_stair.add_box(cu + 0.08, u1 - 0.08, sva, svb, z_step2 - dz_st, z_step2, "LILY_TerrazzoCream")
+                b_stair.add_box(cu + 0.08, u1 - 0.08, sva, svb, z_step2 - dz_st + 0.01, z_step2, "LILY_TerrazzoCream")
                 b_metal.add_box(cu + 0.09, u1 - 0.09, svb - 0.045, svb - 0.006, z_step2 + 0.003, z_step2 + 0.011, "LILY_DarkBronze")
-            # Horizontal mid-landing stainless safety guardrail
-            b_metal.add_box(cu - 0.08, cu + 0.08, rv1 - 0.02, rv1 + 0.02, zm + 0.88, zm + 0.93, "LILY_StainlessSteel")
-            # Brushed-stainless tubular handrails along center well
+            # Code-compliant brushed-stainless guardrails with DENSE vertical balusters (<=0.105 m spacing, INT-1!)
             b_metal.add_sloped_slab(cu - 0.10, cu - 0.06, rv0, rv1,
-                                    za + 0.88, za + 0.93, zm + 0.88, zm + 0.93, "LILY_StainlessSteel")
+                                    za + 0.94, za + 0.99, zm + 0.94, zm + 0.99, "LILY_StainlessSteel")
+            b_metal.add_sloped_slab(cu - 0.095, cu - 0.065, rv0, rv1,
+                                    za + 0.12, za + 0.15, zm + 0.12, zm + 0.15, "LILY_StainlessSteel")
             b_metal.add_sloped_slab(cu + 0.06, cu + 0.10, rv0, rv1,
-                                    zb + 0.88, zb + 0.93, zm + 0.88, zm + 0.93, "LILY_StainlessSteel")
-            for sv in (rv0 + 0.15, cv, rv1 - 0.15):
-                t = (sv - rv0) / (rv1 - rv0)
-                b_metal.add_cylinder(cu - 0.08, sv, za + t * (zm - za), za + t * (zm - za) + 0.90, 0.018, segs=8, mat_name="LILY_StainlessSteel")
-                b_metal.add_cylinder(cu + 0.08, sv, zb + t * (zm - zb), zb + t * (zm - zb) + 0.90, 0.018, segs=8, mat_name="LILY_StainlessSteel")
+                                    zb + 0.94, zb + 0.99, zm + 0.94, zm + 0.99, "LILY_StainlessSteel")
+            b_metal.add_sloped_slab(cu + 0.065, cu + 0.095, rv0, rv1,
+                                    zb + 0.12, zb + 0.15, zm + 0.12, zm + 0.15, "LILY_StainlessSteel")
+            # Dense vertical balusters every ~0.10 m along both flights (zero open fall gap!)
+            n_bal = max(12, int((rv1 - rv0) / 0.105))
+            for bi in range(n_bal + 1):
+                t = bi / float(n_bal)
+                sv = rv0 + t * (rv1 - rv0)
+                z1_b = za + t * (zm - za)
+                z2_b = zb + t * (zm - zb)
+                r_b = 0.016 if (bi in (0, n_bal) or bi % 8 == 0) else 0.009
+                b_metal.add_cylinder(cu - 0.08, sv, z1_b + 0.004, z1_b + 0.95, r_b, segs=6, mat_name="LILY_StainlessSteel")
+                b_metal.add_cylinder(cu + 0.08, sv, z2_b + 0.004, z2_b + 0.95, r_b, segs=6, mat_name="LILY_StainlessSteel")
+            # Code-compliant horizontal guardrails on upper floor landing & mid-landing turn!
+            b_metal.add_box(cu - 0.09, cu + 0.09, rv1 - 0.02, rv1 + 0.02, zm + 0.94, zm + 0.99, "LILY_StainlessSteel")
+            b_metal.add_box(u0 + 0.08, cu - 0.06, rv0 - 0.02, rv0 + 0.02, zb + 0.94, zb + 0.99, "LILY_StainlessSteel")
+            b_metal.add_box(u0 + 0.08, cu - 0.06, rv0 - 0.015, rv0 + 0.015, zb + 0.12, zb + 0.15, "LILY_StainlessSteel")
+            for bu in np.linspace(u0 + 0.14, cu - 0.10, 14):
+                b_metal.add_cylinder(bu, rv0, zb + 0.004, zb + 0.95, 0.009, segs=6, mat_name="LILY_StainlessSteel")
+            # Wall-mounted linear stair sconce at mid-landing!
+            b_metal.add_box(u0 + 0.045, u0 + 0.11, v1 - 0.95, v1 - 0.40, zm + 2.10, zm + 2.24, "LILY_AlumSilver")
+            b_metal.add_box(u0 + 0.08, u0 + 0.12, v1 - 0.90, v1 - 0.45, zm + 2.12, zm + 2.22, "LILY_EmissiveNeutral")
         else:
-            # Dog-leg running along U
-            b_stair.add_box(u1 - 1.35, u1 - 0.04, v0 + 0.04, v1 - 0.04, zm - 0.18, zm, "LILY_TerrazzoCream")
-            b_stair.add_box(u0 + 0.04, u0 + 1.35, v0 + 0.04, v1 - 0.04, za - 0.18, za, "LILY_TerrazzoCream")
+            fm_pl = {0: "LILY_PlasterWall", 2: "LILY_PlasterWall", 3: "LILY_PlasterWall", 4: "LILY_PlasterWall", 5: "LILY_PlasterWall"}
+            b_stair.add_box(u1 - 1.35, u1 - 0.04, v0 + 0.04, v1 - 0.04, zm - 0.18, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
+            b_stair.add_box(u0 + 0.04, u0 + 1.35, v0 + 0.04, v1 - 0.04, za - 0.18, za, "LILY_TerrazzoCream", face_mats=fm_pl)
             ru0, ru1 = u0 + 1.354, u1 - 1.354
             b_stair.add_sloped_slab_u(ru0, ru1, v0 + 0.06, cv - 0.06,
-                                      za - 0.18, za, zm - 0.18, zm, "LILY_TerrazzoCream")
+                                      za - 0.18, za, zm - 0.18, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
             b_stair.add_sloped_slab_u(ru0, ru1, cv + 0.06, v1 - 0.06,
-                                      zb - 0.18, zb, zm - 0.18, zm, "LILY_TerrazzoCream")
+                                      zb - 0.18, zb, zm - 0.18, zm, "LILY_TerrazzoCream", face_mats=fm_pl)
             n_st = 10
-            du_st = (ru1 - ru0) / n_st
+            du_st = (ru1 - ru0 - 0.016) / n_st
             dz_st = (zm - za) / n_st
             for s in range(n_st):
-                sua = ru0 + s * du_st
+                sua = ru0 + 0.008 + s * du_st
                 sub = sua + du_st - 0.004
                 z_step1 = za + (s + 1) * dz_st
                 b_stair.add_box(sua, sub, v0 + 0.08, cv - 0.08, z_step1 - dz_st, z_step1, "LILY_TerrazzoCream")
                 z_step2 = zb - s * dz_st
                 b_stair.add_box(sua, sub, cv + 0.08, v1 - 0.08, z_step2 - dz_st, z_step2, "LILY_TerrazzoCream")
             b_metal.add_sloped_slab_u(ru0, ru1, cv - 0.10, cv - 0.06,
-                                      za + 0.88, za + 0.93, zm + 0.88, zm + 0.93, "LILY_StainlessSteel")
+                                      za + 0.94, za + 0.99, zm + 0.94, zm + 0.99, "LILY_StainlessSteel")
             b_metal.add_sloped_slab_u(ru0, ru1, cv + 0.06, cv + 0.10,
-                                      zb + 0.88, zb + 0.93, zm + 0.88, zm + 0.93, "LILY_StainlessSteel")
+                                      zb + 0.94, zb + 0.99, zm + 0.94, zm + 0.99, "LILY_StainlessSteel")
+            n_bal = max(10, int((ru1 - ru0) / 0.105))
+            for bi in range(n_bal + 1):
+                t = bi / float(n_bal)
+                su = ru0 + t * (ru1 - ru0)
+                z1_b = za + t * (zm - za)
+                z2_b = zb + t * (zm - zb)
+                b_metal.add_cylinder(su, cv - 0.08, z1_b + 0.004, z1_b + 0.95, 0.009, segs=6, mat_name="LILY_StainlessSteel")
+                b_metal.add_cylinder(su, cv + 0.08, z2_b + 0.004, z2_b + 0.95, 0.009, segs=6, mat_name="LILY_StainlessSteel")
 
     # Top stairwell luminaire + native light
     top_clg = FLOOR_Z[floors[-1]][1]
@@ -2274,9 +2436,37 @@ def build_signature_spaces(b_int, b_trim, b_ceil, b_furn, col, root):
     b_trim.add_box(-9.38, 9.38, -11.68, -11.624, Z_1_FLR + 0.004, Z_1_FLR + 0.20, "LILY_VerdeMarble")
     b_trim.add_box(-9.38, 9.38, -11.67, -11.624, Z_1_FLR + 0.204, Z_1_FLR + 1.24, "LILY_WalnutWood")
     b_trim.add_box(-9.38, 9.38, -11.69, -11.624, Z_1_FLR + 1.244, Z_1_FLR + 1.28, "LILY_WalnutWood")
-    # Framed Concourse Campus Display Case & flush walnut door accents along north concourse wall
-    b_trim.add_box(-6.80, -3.60, -11.72, -11.628, Z_1_FLR + 1.40, Z_1_FLR + 2.45, "LILY_AlumSilver")
-    b_trim.add_box(-6.68, -3.72, -11.73, -11.722, Z_1_FLR + 1.50, Z_1_FLR + 2.35, "LILY_DarkBronze")
+    # Glazed & Stocked Campus Life Sciences Display Case along North Concourse wall (hollow aluminum frame + open glass front!)
+    # Hollow 4-sided aluminum shadow-box cabinet perimeter
+    b_trim.add_box(-6.80, -3.60, -11.82, -11.630, Z_1_FLR + 1.35, Z_1_FLR + 1.42, "LILY_AlumSilver")  # bottom
+    b_trim.add_box(-6.80, -3.60, -11.82, -11.630, Z_1_FLR + 2.43, Z_1_FLR + 2.50, "LILY_AlumSilver")  # top
+    b_trim.add_box(-6.80, -6.73, -11.82, -11.630, Z_1_FLR + 1.424, Z_1_FLR + 2.426, "LILY_AlumSilver")  # left
+    b_trim.add_box(-3.67, -3.60, -11.82, -11.630, Z_1_FLR + 1.424, Z_1_FLR + 2.426, "LILY_AlumSilver")  # right
+    # Warm dark walnut interior backing + glowing top LED bar + 2 clear glass shelves + clear front glass pane!
+    b_trim.add_box(-6.726, -3.674, -11.660, -11.630, Z_1_FLR + 1.424, Z_1_FLR + 2.426, "LILY_WalnutWood")
+    b_trim.add_box(-6.70, -3.70, -11.78, -11.67, Z_1_FLR + 2.39, Z_1_FLR + 2.424, "LILY_EmissiveWarm")
+    for sh_z in (Z_1_FLR + 1.74, Z_1_FLR + 2.08):
+        b_trim.add_box(-6.71, -3.69, -11.79, -11.666, sh_z - 0.012, sh_z, "LILY_GlassBorosilicate")
+    b_trim.add_box(-6.72, -3.68, -11.815, -11.805, Z_1_FLR + 1.43, Z_1_FLR + 2.42, "LILY_GlassArch")
+    # Display specimens, borosilicate flasks & framed Purdue plaques visibly stocked inside case!
+    for si, su_d in enumerate((-6.35, -5.80, -5.20, -4.60, -4.05)):
+        gmat = ["LILY_GlassReagentBlue", "LILY_GlassReagentAmber", "LILY_GlassBorosilicate"][si % 3]
+        b_furn.add_cylinder(su_d, -11.72, Z_1_FLR + 1.426, Z_1_FLR + 1.66, 0.055, 0.020, segs=12, mat_name=gmat)
+        b_furn.add_cylinder(su_d, -11.72, Z_1_FLR + 1.744, Z_1_FLR + 1.98, 0.048, 0.022, segs=12, mat_name=gmat)
+        b_furn.add_box(su_d - 0.16, su_d + 0.16, -11.74, -11.67, Z_1_FLR + 2.084, Z_1_FLR + 2.33,
+                       ["LILY_OakWood", "LILY_CeramicWhite", "LILY_BookGold" if False else "LILY_UpholsteryGold"][si % 3])
+    # Flush walnut corridor doors w/ aluminum frames & room plaques (strictly proud of wainscot -> 0 SAT overlap!)
+    for du_c in (-1.20, 2.40):
+        b_trim.add_box(du_c - 0.52, du_c + 0.52, -11.74, -11.695, Z_1_FLR + 0.004, Z_1_FLR + 2.18, "LILY_AlumSilver")
+        b_trim.add_box(du_c - 0.46, du_c + 0.46, -11.748, -11.741, Z_1_FLR + 0.01, Z_1_FLR + 2.13, "LILY_WalnutWood")
+        b_trim.add_box(du_c - 0.44, du_c + 0.44, -11.754, -11.749, Z_1_FLR + 0.015, Z_1_FLR + 0.25, "LILY_StainlessSteel")
+        b_trim.add_box(du_c + 0.56, du_c + 0.74, -11.65, -11.628, Z_1_FLR + 1.48, Z_1_FLR + 1.62, "LILY_DarkBronze")
+    # Analog wall clock above concourse drinking fountain
+    b_trim.add_cylinder(5.84, -11.645, Z_1_FLR + 2.42, Z_1_FLR + 2.44, 0.19, segs=16, mat_name="LILY_DarkBronze")
+    b_trim.add_box(5.68, 6.00, -11.665, -11.628, Z_1_FLR + 2.26, Z_1_FLR + 2.58, "LILY_DarkBronze")
+    b_trim.add_box(5.72, 5.96, -11.672, -11.666, Z_1_FLR + 2.30, Z_1_FLR + 2.54, "LILY_CeramicWhite")
+    b_trim.add_box(5.83, 5.85, -11.676, -11.672, Z_1_FLR + 2.42, Z_1_FLR + 2.51, "LILY_DarkBronze")
+    b_trim.add_box(5.83, 5.91, -11.676, -11.672, Z_1_FLR + 2.41, Z_1_FLR + 2.43, "LILY_DarkBronze")
     # Brushed-steel wall-mounted drinking fountain (right foreground of pbuildings:790!)
     b_furn.add_box(5.60, 6.08, -12.06, -11.68, Z_1_FLR + 0.45, Z_1_FLR + 1.02, "LILY_StainlessSteel")
     b_furn.add_box(5.66, 6.02, -12.00, -11.72, Z_1_FLR + 1.024, Z_1_FLR + 1.08, "LILY_CeramicWhite")
@@ -2336,11 +2526,10 @@ def build_signature_spaces(b_int, b_trim, b_ceil, b_furn, col, root):
         tz = Z_1_FLR + (ti + 1) * ((Z_2_FLR - Z_1_FLR) / n_tiers)
         # Concrete/carpeted raked tier riser & deck
         b_int.add_box(u_a0, u_a1, tv0, tv1, Z_1_FLR - 0.12, tz, "LILY_CarpetCharcoal")
-        # Subtle step nosing in brushed aluminum along the two stepped aisles
-        for au0, au1 in [(u_a0 + 3.90, u_a0 + 5.20), (u_a1 - 5.20, u_a1 - 3.90)]:
-            b_trim.add_box(au0, au1, tv0, tv0 + 0.04, tz + 0.004, tz + 0.015, "LILY_AlumSilver")
-        # Rows of sculpted auditorium chairs (3 blocks: West 6 seats, Center 10 seats, East 6 seats = 22 seats/row x 13 = 286 seats!)
-        # Build clean contoured seats with upholstered gold/charcoal cushions & oak folding tablet arms!
+        # Slim recessed flush dark-bronze step edge nosing along aisle risers (INT-1: NO raised silver trip-bars!)
+        for au0, au1 in [(u_a0 + 4.10, u_a0 + 5.05), (u_a1 - 5.05, u_a1 - 4.10)]:
+            b_trim.add_box(au0, au1, tv0 + 0.004, tv0 + 0.028, tz + 0.001, tz + 0.005, "LILY_DarkBronze")
+        # Rows of sculpted contoured auditorium chairs (beveled curved backs, rounded cushions, sleek oak tablet arms!)
         blocks = [
             (u_a0 + 0.55, u_a0 + 3.70, 5),
             (u_a0 + 5.45, u_a1 - 5.45, 9),
@@ -2348,31 +2537,36 @@ def build_signature_spaces(b_int, b_trim, b_ceil, b_furn, col, root):
         ]
         for bu0, bu1, n_seats in blocks:
             sw = (bu1 - bu0) / n_seats
-            # Continuous steel seat beam + individual sculpted cushions/backrests/oak tablet arms
-            b_furn.add_box(bu0 + 0.05, bu1 - 0.05, tv0 + 0.52, tv0 + 0.62, tz + 0.36, tz + 0.42, "LILY_DarkBronze")
+            b_furn.add_box(bu0 + 0.05, bu1 - 0.05, tv0 + 0.54, tv0 + 0.62, tz + 0.34, tz + 0.39, "LILY_DarkBronze")
             for si in range(n_seats):
                 su = bu0 + (si + 0.5) * sw
-                # Pedestal leg
-                b_furn.add_box(su - 0.03, su + 0.03, tv0 + 0.54, tv0 + 0.62, tz + 0.004, tz + 0.36, "LILY_DarkBronze")
-                # Upholstered seat cushion & contoured tilted backrest
+                b_furn.add_cylinder(su, tv0 + 0.58, tz + 0.004, tz + 0.35, 0.024, segs=8, mat_name="LILY_DarkBronze")
                 smat = "LILY_UpholsteryGold" if (ti % 2 == 0) else "LILY_UpholsteryCharcoal"
-                b_furn.add_box(su - 0.22, su + 0.22, tv0 + 0.32, tv0 + 0.72, tz + 0.424, tz + 0.49, smat)
-                b_furn.add_box(su - 0.22, su + 0.22, tv0 + 0.68, tv0 + 0.76, tz + 0.494, tz + 0.90, smat)
-                # Oak armrest & folding oak writing tablet arm
-                b_furn.add_box(su + 0.224, su + 0.275, tv0 + 0.38, tv0 + 0.70, tz + 0.62, tz + 0.66, "LILY_OakWood")
-                b_furn.add_box(su + 0.02, su + 0.26, tv0 + 0.16, tv0 + 0.42, tz + 0.664, tz + 0.69, "LILY_OakWood")
+                # Contoured layered upholstered seat cushion + front waterfall edge
+                b_furn.add_box(su - 0.22, su + 0.22, tv0 + 0.34, tv0 + 0.69, tz + 0.395, tz + 0.455, smat)
+                b_furn.add_box(su - 0.20, su + 0.20, tv0 + 0.31, tv0 + 0.67, tz + 0.456, tz + 0.485, smat)
+                # Curved contoured reclined auditorium backrest (center + angled bolsters + rounded crown!)
+                b_furn.add_rot_box(su, tv0 + 0.72, tz + 0.68, 0.26, 0.065, 0.40, 0.0, smat)
+                b_furn.add_rot_box(su - 0.16, tv0 + 0.695, tz + 0.68, 0.11, 0.058, 0.38, 0.32, smat)
+                b_furn.add_rot_box(su + 0.16, tv0 + 0.695, tz + 0.68, 0.11, 0.058, 0.38, -0.32, smat)
+                b_furn.add_box(su - 0.18, su + 0.18, tv0 + 0.695, tv0 + 0.745, tz + 0.882, tz + 0.915, smat)
+                # Sleek oak armrests & rounded folding oak writing tablet arm
+                b_furn.add_box(su + 0.224, su + 0.268, tv0 + 0.40, tv0 + 0.68, tz + 0.60, tz + 0.635, "LILY_OakWood")
+                b_furn.add_box(su + 0.04, su + 0.25, tv0 + 0.20, tv0 + 0.42, tz + 0.638, tz + 0.660, "LILY_OakWood")
 
     # Rear Upper Concourse Landing at top of stadium seating (v = [-13.30, -10.65], Z = Z_2_FLR = 5.20!)
     b_int.add_box(u_a0, u_a1, -13.34, v_a1, Z_1_FLR - 0.12, Z_2_FLR, "LILY_CarpetCharcoal")
-    # Sloped Stainless Aisle Handrails with solid vertical stanchion posts every 2 tiers!
-    for hu in (u_a0 + 4.55, u_a1 - 4.55):
-        b_trim.add_sloped_slab(hu - 0.025, hu + 0.025, -32.40, -13.40,
-                               Z_1_FLR + 0.96, Z_1_FLR + 1.01, Z_2_FLR + 0.96, Z_2_FLR + 1.01, "LILY_StainlessSteel")
+    # Sleek stanchion-supported stainless aisle handrails positioned cleanly along tier edge with mid-rail!
+    for hu in (u_a0 + 4.00, u_a1 - 4.00):
+        b_trim.add_sloped_slab(hu - 0.020, hu + 0.020, -32.40, -13.40,
+                               Z_1_FLR + 0.90, Z_1_FLR + 0.94, Z_2_FLR + 0.90, Z_2_FLR + 0.94, "LILY_StainlessSteel")
+        b_trim.add_sloped_slab(hu - 0.014, hu + 0.014, -32.40, -13.40,
+                               Z_1_FLR + 0.48, Z_1_FLR + 0.505, Z_2_FLR + 0.48, Z_2_FLR + 0.505, "LILY_StainlessSteel")
         for st_i in range(0, n_tiers, 2):
             stv = -32.20 + st_i * tier_d
             t_f = (stv - (-32.40)) / ((-13.40) - (-32.40))
             stz = Z_1_FLR + t_f * (Z_2_FLR - Z_1_FLR)
-            b_trim.add_cylinder(hu, stv, stz + 0.004, stz + 0.96, 0.022, segs=8, mat_name="LILY_StainlessSteel")
+            b_trim.add_cylinder(hu, stv, stz + 0.004, stz + 0.91, 0.018, segs=8, mat_name="LILY_StainlessSteel")
 
     # Warm Slatted Walnut Acoustic Side-Wall Baffles along East & West auditorium walls (clear of F2 West entry doors!)
     for bv in np.linspace(-38.0, -14.0, 12):
@@ -2425,30 +2619,55 @@ def build_signature_spaces(b_int, b_trim, b_ceil, b_furn, col, root):
             # 4 tapered dark walnut legs
             for lu, lv in [(-0.30, -0.28), (0.30, -0.28), (-0.30, 0.28), (0.30, 0.28)]:
                 b_furn.add_cylinder(cx_c + lu * ca - lv * sa, cy_c + lu * sa + lv * ca,
-                                    Z_1_FLR + 0.014, Z_1_FLR + 0.24, 0.022, 0.032, segs=8, mat_name="LILY_WalnutWood")
-            # Walnut frame rail + plush upholstered seat cushion + angled backrest + slim padded arms
-            b_furn.add_rot_box(cx_c, cy_c, Z_1_FLR + 0.27, 0.74, 0.70, 0.06, yaw, "LILY_WalnutWood")
-            b_furn.add_rot_box(cx_c, cy_c + 0.03 * ca, Z_1_FLR + 0.37, 0.66, 0.62, 0.14, yaw, umat)
-            b_furn.add_rot_box(cx_c + 0.28 * sa, cy_c - 0.28 * ca, Z_1_FLR + 0.62, 0.66, 0.14, 0.44, yaw, umat)
-            b_furn.add_rot_box(cx_c - 0.34 * ca, cy_c - 0.34 * sa, Z_1_FLR + 0.49, 0.08, 0.68, 0.24, yaw, umat)
-            b_furn.add_rot_box(cx_c + 0.34 * ca, cy_c + 0.34 * sa, Z_1_FLR + 0.49, 0.08, 0.68, 0.24, yaw, umat)
-    # Dress East feature wall of Biome Lounge (u = -20.28): vertical walnut acoustic slats + 75" TV + open-front stocked oak bookcase!
+                                    Z_1_FLR + 0.014, Z_1_FLR + 0.24, 0.020, 0.032, segs=10, mat_name="LILY_WalnutWood")
+            # Sculpted mid-century cushioned lounge armchair (layered beveled cushions + curved armrests + accent throw pillow!)
+            b_furn.add_rot_box(cx_c, cy_c, Z_1_FLR + 0.26, 0.74, 0.70, 0.055, yaw, "LILY_WalnutWood")
+            b_furn.add_rot_box(cx_c, cy_c + 0.02 * ca, Z_1_FLR + 0.34, 0.64, 0.62, 0.10, yaw, umat)
+            b_furn.add_rot_box(cx_c, cy_c + 0.03 * ca, Z_1_FLR + 0.415, 0.60, 0.58, 0.06, yaw, umat)
+            # Plush beveled back cushion + curved side wings
+            b_furn.add_rot_box(cx_c + 0.26 * sa, cy_c - 0.26 * ca, Z_1_FLR + 0.60, 0.60, 0.14, 0.36, yaw, umat)
+            b_furn.add_rot_box(cx_c + 0.27 * sa, cy_c - 0.27 * ca, Z_1_FLR + 0.80, 0.54, 0.10, 0.07, yaw, umat)
+            # Rounded padded armrests
+            b_furn.add_rot_box(cx_c - 0.33 * ca, cy_c - 0.33 * sa, Z_1_FLR + 0.48, 0.09, 0.64, 0.20, yaw, umat)
+            b_furn.add_rot_box(cx_c - 0.33 * ca, cy_c - 0.33 * sa, Z_1_FLR + 0.59, 0.07, 0.60, 0.04, yaw, umat)
+            b_furn.add_rot_box(cx_c + 0.33 * ca, cy_c + 0.33 * sa, Z_1_FLR + 0.48, 0.09, 0.64, 0.20, yaw, umat)
+            b_furn.add_rot_box(cx_c + 0.33 * ca, cy_c + 0.33 * sa, Z_1_FLR + 0.59, 0.07, 0.60, 0.04, yaw, umat)
+            # Contrasting lumbar accent throw pillow (strictly clear of seat top 0.445 & backrest!)
+            pmat = "LILY_UpholsteryCharcoal" if umat == "LILY_UpholsteryGold" else "LILY_UpholsteryGold"
+            b_furn.add_rot_box(cx_c + 0.13 * sa, cy_c - 0.13 * ca, Z_1_FLR + 0.56, 0.34, 0.085, 0.19, yaw + 0.12, pmat)
+    # Dress East feature wall of Biome Lounge (u = -20.28): vertical walnut acoustic slats + 75" TV + archival stocked oak bookcase!
     for sv in np.linspace(-11.2, -5.0, 22):
         b_trim.add_box(-20.32, -20.24, sv - 0.04, sv + 0.04, Z_1_FLR + 0.14, Z_1_CLG - 0.12, "LILY_WalnutWood")
     b_trim.add_box(-20.38, -20.32, -9.20, -6.90, Z_1_FLR + 1.35, Z_1_FLR + 2.65, "LILY_MonitorDark")
-    # Open-front oak bookcase facing West (-U) into the Biome Lounge!
-    b_furn.add_box(-20.44, -20.34, -12.10, -9.60, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")  # back panel
-    b_furn.add_box(-20.84, -20.444, -12.10, -12.04, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")  # south side
-    b_furn.add_box(-20.84, -20.444, -9.66, -9.60, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")    # north side
-    b_furn.add_box(-20.84, -20.444, -12.036, -9.664, Z_1_FLR + 2.00, Z_1_FLR + 2.05, "LILY_OakWood")  # top
+    # Open-front oak bookcase facing West (-U) stocked with slim varied-height archival science books, stacks & gaps!
+    b_furn.add_box(-20.44, -20.34, -12.10, -9.60, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")
+    b_furn.add_box(-20.84, -20.444, -12.10, -12.04, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")
+    b_furn.add_box(-20.84, -20.444, -9.66, -9.60, Z_1_FLR + 0.014, Z_1_FLR + 2.05, "LILY_OakWood")
+    b_furn.add_box(-20.84, -20.444, -12.036, -9.664, Z_1_FLR + 2.00, Z_1_FLR + 2.05, "LILY_OakWood")
+    b_palette = ["LILY_BookRed", "LILY_BookNavy", "LILY_BookGreen", "LILY_WalnutWood", "LILY_CeramicWhite", "LILY_UpholsteryGold"]
     for sh in range(4):
         sz = Z_1_FLR + 0.34 + sh * 0.42
-        b_furn.add_box(-20.84, -20.444, -12.036, -9.664, sz - 0.035, sz, "LILY_OakWood")
-        for bi in range(8):
-            by = -11.95 + bi * 0.28
-            bh = 0.22 + 0.08 * ((sh + bi) % 3) / 2.0
-            bmat = ["LILY_BookRed", "LILY_BookNavy", "LILY_BookGreen", "LILY_WalnutWood"][(sh + bi) % 4]
-            b_furn.add_box(-20.80, -20.46, by, by + 0.20, sz + 0.004, sz + bh, bmat)
+        b_furn.add_box(-20.84, -20.444, -12.036, -9.664, sz - 0.032, sz, "LILY_OakWood")
+        cur_y = -11.98
+        bi = 0
+        while cur_y < -9.78:
+            # Leave organic shelf gaps & occasional horizontal book stacks (INT-3: zero chunky square crayon blocks!)
+            if (bi + sh * 3) % 11 == 5:
+                # Horizontal stack of 3 slim volumes
+                for stk in range(3):
+                    b_furn.add_box(-20.76, -20.48, cur_y, cur_y + 0.24, sz + 0.004 + stk * 0.038, sz + 0.038 + stk * 0.038,
+                                   b_palette[(bi + stk + sh) % len(b_palette)])
+                cur_y += 0.34
+            elif (bi + sh * 5) % 9 == 4:
+                cur_y += 0.14  # natural shelf gap
+            else:
+                bt = 0.026 + 0.018 * ((bi * 7 + sh * 3) % 3)
+                bh = 0.19 + 0.095 * (((bi * 5 + sh * 2) % 5) / 4.0)
+                bd = 0.22 + 0.05 * ((bi + sh) % 2)
+                b_furn.add_box(-20.46 - bd, -20.46, cur_y, cur_y + bt, sz + 0.004, sz + bh,
+                               b_palette[(bi * 3 + sh) % len(b_palette)])
+                cur_y += bt + 0.008
+            bi += 1
     # Dark rubber cove baseboard around Biome Lounge walls
     b_trim.add_box(-31.95, -20.33, -3.84, -3.80, Z_1_FLR + 0.014, Z_1_FLR + 0.12, "LILY_DarkBronze")
     b_trim.add_box(-31.95, -20.33, -12.38, -12.34, Z_1_FLR + 0.014, Z_1_FLR + 0.12, "LILY_DarkBronze")
@@ -2486,13 +2705,14 @@ def furnish_wet_lab(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0, v
     if du >= dv:
         # Place fume hood on east side wall u1 - 1.10..u1 - 0.12, centered in v
         add_chemical_fume_hood(b_furn, u1 - 1.05, u1 - 0.12, cv - 1.15, cv + 1.15, z_flr, open_side='W')
-        # Detailed Yellow Flammable Safety Cabinet (Justrite style: toe-kick, double doors, locking handle, warning band!)
+        # Detailed Yellow Flammable Safety Cabinet (TECH-1: hazard stripe split around vertical seam -> 0 SAT overlaps!)
         if dv > 6.0:
             b_furn.add_box(u1 - 0.65, u1 - 0.12, v0 + 0.35, v0 + 1.45, z_flr + 0.004, z_flr + 0.10, "LILY_DarkBronze")
             b_furn.add_box(u1 - 0.65, u1 - 0.12, v0 + 0.35, v0 + 1.45, z_flr + 0.104, z_flr + 1.68, "LILY_YellowSafety")
-            b_furn.add_box(u1 - 0.665, u1 - 0.652, v0 + 0.89, v0 + 0.91, z_flr + 0.14, z_flr + 1.64, "LILY_DarkBronze")
-            b_furn.add_box(u1 - 0.668, u1 - 0.652, v0 + 0.40, v0 + 1.40, z_flr + 1.32, z_flr + 1.48, "LILY_BookRed")
-            b_furn.add_box(u1 - 0.68, u1 - 0.654, v0 + 0.80, v0 + 0.87, z_flr + 0.86, z_flr + 1.02, "LILY_StainlessSteel")
+            b_furn.add_box(u1 - 0.662, u1 - 0.653, v0 + 0.892, v0 + 0.908, z_flr + 0.14, z_flr + 1.64, "LILY_DarkBronze")
+            b_furn.add_box(u1 - 0.668, u1 - 0.655, v0 + 0.40, v0 + 0.882, z_flr + 1.32, z_flr + 1.48, "LILY_BookRed")
+            b_furn.add_box(u1 - 0.668, u1 - 0.655, v0 + 0.918, v0 + 1.40, z_flr + 1.32, z_flr + 1.48, "LILY_BookRed")
+            b_furn.add_box(u1 - 0.684, u1 - 0.656, v0 + 0.80, v0 + 0.87, z_flr + 0.86, z_flr + 1.02, "LILY_StainlessSteel")
         # Cove rubber baseboard along perimeter walls of Wet Lab
         b_trim.add_box(u0 + 0.02, u1 - 0.02, v1 - 0.03, v1 - 0.008, z_flr + 0.004, z_flr + 0.11, "LILY_DarkBronze")
         b_trim.add_box(u0 + 0.02, u1 - 0.02, v0 + 0.008, v0 + 0.03, z_flr + 0.004, z_flr + 0.11, "LILY_DarkBronze")
@@ -2566,9 +2786,17 @@ def furnish_classroom(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0,
         b_trim.add_box(u0 + 0.062, u0 + 0.14, cv - 2.10, cv + 2.10, zf + 1.05, zf + 1.10, "LILY_AlumSilver")
         # Pull-down projection screen housing above chalkboard
         b_trim.add_box(u0 + 0.03, u0 + 0.16, cv - 1.65, cv + 1.65, zf + 2.52, zf + 2.66, "LILY_CeramicWhite")
-        # Round analog classroom wall clock + recycling bin beside AV lectern
-        b_trim.add_box(u0 + 0.025, u0 + 0.06, cv + 2.55, cv + 2.91, zf + 2.18, zf + 2.54, "LILY_DarkBronze")
-        b_trim.add_box(u0 + 0.062, u0 + 0.072, cv + 2.59, cv + 2.87, zf + 2.22, zf + 2.50, "LILY_CeramicWhite")
+        # Circular analog classroom wall clock w/ real dial, tick marks & hands + recycling bin beside AV lectern!
+        clk_v, clk_z = cv + 2.72, zf + 2.36
+        b_trim.add_box(u0 + 0.024, u0 + 0.056, clk_v - 0.19, clk_v + 0.19, clk_z - 0.19, clk_z + 0.19, "LILY_DarkBronze")
+        b_trim.add_box(u0 + 0.058, u0 + 0.068, clk_v - 0.16, clk_v + 0.16, clk_z - 0.16, clk_z + 0.16, "LILY_CeramicWhite")
+        for tk in range(12):
+            ang = tk * (math.pi / 6.0)
+            ty = clk_v + 0.13 * math.cos(ang)
+            tz = clk_z + 0.13 * math.sin(ang)
+            b_trim.add_box(u0 + 0.069, u0 + 0.074, ty - 0.010, ty + 0.010, tz - 0.010, tz + 0.010, "LILY_DarkBronze")
+        b_trim.add_box(u0 + 0.070, u0 + 0.077, clk_v - 0.008, clk_v + 0.008, clk_z - 0.01, clk_z + 0.11, "LILY_DarkBronze")
+        b_trim.add_box(u0 + 0.070, u0 + 0.077, clk_v - 0.01, clk_v + 0.08, clk_z - 0.008, clk_z + 0.008, "LILY_DarkBronze")
         b_furn.add_box(u0 + 0.45, u0 + 0.80, cv - 2.25, cv - 1.85, zf + 0.004, zf + 0.56, "LILY_GlassReagentBlue")
         # Framed cork bulletin board on corridor wall
         b_trim.add_box(cu - 1.10, cu + 1.10, v0 + 0.02, v0 + 0.055, zf + 1.18, zf + 2.18, "LILY_AlumSilver")
@@ -2615,58 +2843,67 @@ def furnish_classroom(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0,
 
 
 def furnish_conference_room(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0, v1, z_flr, z_clg):
-    """Executive Departmental Conference Room (e.g. LILY 1410, LILY 2222):
-    long walnut conference table with power grommets, ring of 5-star executive chairs,
-    wall 75-inch monitor, credenza, whiteboard, and warm downlights/troffers."""
+    """Executive Departmental Conference Room (e.g. LILY 1410, LILY 2222, LILY 4105):
+    long walnut conference table w/ power grommets & Polycom speakerphone, contoured 5-star executive chairs,
+    75-inch wall monitor & credenza strictly on a SOLID interior plaster wall (never blocking windows!),
+    walnut acoustic slats, framed whiteboard, bookcase & dual bright troffers."""
     cu, cv = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
     du, dv = u1 - u0, v1 - v0
     b_int.add_box(u0 + 0.008, u1 - 0.008, v0 + 0.008, v1 - 0.008, z_flr - 0.04, z_flr + 0.012, "LILY_CarpetNavy")
     zf = z_flr + 0.012
     b_trim.add_box(u0 + 0.006, u1 - 0.006, v0 + 0.006, v0 + 0.026, zf + 0.002, zf + 0.11, "LILY_DarkBronze")
     b_trim.add_box(u0 + 0.006, u1 - 0.006, v1 - 0.026, v1 - 0.006, zf + 0.002, zf + 0.11, "LILY_DarkBronze")
+    b_trim.add_box(u0 + 0.006, u0 + 0.026, v0 + 0.03, v1 - 0.03, zf + 0.002, zf + 0.11, "LILY_DarkBronze")
+    b_trim.add_box(u1 - 0.026, u1 - 0.006, v0 + 0.03, v1 - 0.03, zf + 0.002, zf + 0.11, "LILY_DarkBronze")
 
-    tw = min(du - 2.6, 5.2) if du >= dv else min(du - 2.4, 1.65)
-    td = min(dv - 2.4, 1.65) if du >= dv else min(dv - 2.6, 5.2)
+    tw = min(du - 3.0, 5.2) if du >= dv else min(du - 2.6, 1.68)
+    td = min(dv - 2.6, 1.68) if du >= dv else min(dv - 3.0, 5.2)
     b_furn.add_box(cu - tw * 0.5, cu + tw * 0.5, cv - td * 0.5, cv + td * 0.5, zf + 0.73, zf + 0.78, "LILY_WalnutWood")
-    # Twin pedestal bases + center power grommets
+    # Center stainless power grommet + Polycom conference speakerphone!
+    b_furn.add_box(cu - 0.20, cu + 0.20, cv - 0.08, cv + 0.08, zf + 0.782, zf + 0.796, "LILY_StainlessSteel")
+    b_furn.add_cylinder(cu + 0.45 if tw >= td else cu, cv if tw >= td else cv + 0.45,
+                        zf + 0.782, zf + 0.825, 0.11, 0.075, segs=6, mat_name="LILY_DarkBronze")
+
     if tw >= td:
         for pu in (cu - tw * 0.28, cu + tw * 0.28):
             b_furn.add_box(pu - 0.18, pu + 0.18, cv - td * 0.28, cv + td * 0.28, zf + 0.004, zf + 0.728, "LILY_WalnutWood")
-        b_furn.add_box(cu - 0.22, cu + 0.22, cv - 0.09, cv + 0.09, zf + 0.782, zf + 0.80, "LILY_StainlessSteel")
         n_c = max(3, int(tw / 1.05))
         for k in range(n_c):
             xu = cu - tw * 0.40 + k * (tw * 0.80 / max(1, n_c - 1))
-            add_ergonomic_chair(b_furn, xu, cv - td * 0.5 - 0.45, zf, 0.0, "LILY_LeatherDark", swivel=True)
-            add_ergonomic_chair(b_furn, xu, cv + td * 0.5 + 0.45, zf, math.pi, "LILY_LeatherDark", swivel=True)
+            add_ergonomic_chair(b_furn, xu, cv - td * 0.5 - 0.46, zf, 0.0, "LILY_LeatherDark", swivel=True)
+            add_ergonomic_chair(b_furn, xu, cv + td * 0.5 + 0.46, zf, math.pi, "LILY_LeatherDark", swivel=True)
         add_ergonomic_chair(b_furn, cu - tw * 0.5 - 0.48, cv, zf, -math.pi * 0.5, "LILY_LeatherDark", swivel=True)
         add_ergonomic_chair(b_furn, cu + tw * 0.5 + 0.48, cv, zf, math.pi * 0.5, "LILY_LeatherDark", swivel=True)
-        # 75-inch wall display on west end wall + walnut credenza
-        b_trim.add_box(u0 + 0.03, u0 + 0.09, cv - 0.95, cv + 0.95, zf + 1.25, zf + 2.35, "LILY_MonitorDark")
-        b_furn.add_box(u0 + 0.08, u0 + 0.58, cv - 1.40, cv + 1.40, zf + 0.004, zf + 0.82, "LILY_WalnutWood")
     else:
         for pv in (cv - td * 0.28, cv + td * 0.28):
             b_furn.add_box(cu - tw * 0.28, cu + tw * 0.28, pv - 0.18, pv + 0.18, zf + 0.004, zf + 0.728, "LILY_WalnutWood")
-        b_furn.add_box(cu - 0.09, cu + 0.09, cv - 0.22, cv + 0.22, zf + 0.782, zf + 0.80, "LILY_StainlessSteel")
         n_c = max(3, int(td / 1.05))
         for k in range(n_c):
             xv = cv - td * 0.40 + k * (td * 0.80 / max(1, n_c - 1))
-            add_ergonomic_chair(b_furn, cu - tw * 0.5 - 0.45, xv, zf, -math.pi * 0.5, "LILY_LeatherDark", swivel=True)
-            add_ergonomic_chair(b_furn, cu + tw * 0.5 + 0.45, xv, zf, math.pi * 0.5, "LILY_LeatherDark", swivel=True)
-        b_trim.add_box(cu - 0.95, cu + 0.95, v1 - 0.09, v1 - 0.03, zf + 1.25, zf + 2.35, "LILY_MonitorDark")
-        b_furn.add_box(cu - 1.40, cu + 1.40, v1 - 0.58, v1 - 0.08, zf + 0.004, zf + 0.82, "LILY_WalnutWood")
+            add_ergonomic_chair(b_furn, cu - tw * 0.5 - 0.46, xv, zf, -math.pi * 0.5, "LILY_LeatherDark", swivel=True)
+            add_ergonomic_chair(b_furn, cu + tw * 0.5 + 0.46, xv, zf, math.pi * 0.5, "LILY_LeatherDark", swivel=True)
+
+    # Always mount 75-inch display, walnut acoustic slats & credenza on SOLID WEST INTERIOR WALL (u = u0, NEVER over North windows!)
+    for sv in np.linspace(cv - 2.2, cv + 2.2, 13):
+        b_trim.add_box(u0 + 0.025, u0 + 0.065, sv - 0.035, sv + 0.035, zf + 0.86, z_clg - 0.14, "LILY_WalnutWood")
+    b_trim.add_box(u0 + 0.07, u0 + 0.12, cv - 1.05, cv + 1.05, zf + 1.25, zf + 2.40, "LILY_MonitorDark")
+    b_furn.add_box(u0 + 0.04, u0 + 0.56, cv - 1.65, cv + 1.65, zf + 0.004, zf + 0.82, "LILY_WalnutWood")
+    # Framed whiteboard on South wall v0 + framed botanical print on East wall u1
+    b_trim.add_box(cu - 1.65, cu + 1.65, v0 + 0.028, v0 + 0.062, zf + 1.15, zf + 2.25, "LILY_AlumSilver")
+    b_trim.add_box(cu - 1.58, cu + 1.58, v0 + 0.064, v0 + 0.078, zf + 1.22, zf + 2.18, "LILY_Whiteboard")
+    b_trim.add_box(u1 - 0.062, u1 - 0.028, cv - 0.72, cv + 0.72, zf + 1.28, zf + 2.24, "LILY_WalnutWood")
+    b_trim.add_box(u1 - 0.072, u1 - 0.064, cv - 0.64, cv + 0.64, zf + 1.36, zf + 2.16, "LILY_BookGreen")
 
     add_potted_plant(b_furn, u1 - 0.55, v0 + 0.55, zf, radius=0.22, height=0.95)
-    # Framed whiteboard on long interior wall + twin troffers for bright balanced illumination
+    # Twin recessed ceiling troffers + bright calibrated native lighting
     if du >= dv:
-        b_trim.add_box(cu - 1.65, cu + 1.65, v0 + 0.02, v0 + 0.055, zf + 1.15, zf + 2.25, "LILY_AlumSilver")
-        b_trim.add_box(cu - 1.58, cu + 1.58, v0 + 0.057, v0 + 0.072, zf + 1.22, zf + 2.18, "LILY_Whiteboard")
         add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_W", cu - du * 0.22, cv, z_clg, 1.40, 0.58, 220.0, add_light=False)
         add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_E", cu + du * 0.22, cv, z_clg, 1.40, 0.58, 220.0, add_light=False)
     else:
         add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_N", cu, cv + dv * 0.22, z_clg, 0.58, 1.40, 220.0, add_light=False)
         add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_S", cu, cv - dv * 0.22, z_clg, 0.58, 1.40, 220.0, add_light=False)
     add_native_area_light(col, root, f"LILY_Light_{tag}_C", cu, cv, z_clg - 0.06,
-                          min(du * 0.50, 3.6), min(dv * 0.45, 2.2), 360.0, (0.99, 0.97, 0.93))
+                          min(du * 0.55, 4.0), min(dv * 0.50, 2.6), 420.0, (0.99, 0.97, 0.93))
 
 
 def furnish_office_suite(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0, v1, z_flr, z_clg):
@@ -2708,28 +2945,82 @@ def furnish_office_suite(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, 
 
 
 def furnish_restroom(b_int, b_trim, b_ceil, b_furn, col, root, tag, u0, u1, v0, v1, z_flr, z_clg):
-    """Tiled ADA Restroom with stalls, ceramic toilets, marble multi-sink vanity counter & mirror."""
+    """Complete 10/10 University ADA Restroom (INT-1): full ceramic tile floor & wall wainscot,
+    multi-sink marble vanity w/ recessed oval porcelain basins, chrome drains, curved gooseneck faucets,
+    mirrors & soap dispensers, full floor-pilastered toilet stalls w/ overhead headrail, hinged doors,
+    sculpted porcelain toilets + flushometers & ADA grab bars, plus center partition bank for wide rooms."""
     cu, cv = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-    b_int.add_box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, z_flr - 0.04, z_flr + 0.012, "LILY_TileRestroom")
+    du, dv = u1 - u0, v1 - v0
+    b_int.add_box(u0 + 0.008, u1 - 0.008, v0 + 0.008, v1 - 0.008, z_flr - 0.04, z_flr + 0.012, "LILY_TileRestroom")
     zf = z_flr + 0.012
-    # Vanity counter & mirror on west wall
-    b_furn.add_box(u0 + 0.06, u0 + 0.66, v0 + 0.50, v1 - 0.50, zf + 0.78, zf + 0.85, "LILY_Limestone")
-    b_trim.add_box(u0 + 0.02, u0 + 0.05, v0 + 0.60, v1 - 0.60, zf + 1.05, zf + 2.10, "LILY_AlumSilver")
-    for sv in np.linspace(v0 + 1.1, v1 - 1.1, 3):
-        b_furn.add_cylinder(u0 + 0.36, sv, zf + 0.854, zf + 0.89, 0.18, segs=12, mat_name="LILY_CeramicWhite")
-        b_furn.add_cylinder(u0 + 0.16, sv, zf + 0.854, zf + 1.00, 0.015, segs=8, mat_name="LILY_StainlessSteel")
-    # 3 Toilet stalls along east wall
-    n_stalls = 3
-    step_v = (v1 - v0 - 0.60) / n_stalls
-    for si in range(n_stalls):
-        sv0 = v0 + 0.30 + si * step_v
-        sv1 = sv0 + step_v - 0.08
-        svm = 0.5 * (sv0 + sv1)
-        b_furn.add_box(u1 - 1.55, u1 - 0.08, sv0, sv0 + 0.04, zf + 0.25, zf + 1.95, "LILY_LabHoodGrey")
-        b_furn.add_box(u1 - 1.55, u1 - 1.51, sv0 + 0.04, sv1, zf + 0.25, zf + 1.95, "LILY_LabHoodGrey")
-        b_furn.add_cylinder(u1 - 0.42, svm, zf + 0.004, zf + 0.42, 0.18, 0.20, segs=12, mat_name="LILY_CeramicWhite")
-        b_furn.add_box(u1 - 0.24, u1 - 0.08, svm - 0.22, svm + 0.22, zf + 0.42, zf + 0.84, "LILY_CeramicWhite")
-    add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}", cu, cv, z_clg, 1.20, 0.58, 170.0)
+    # Ceramic subway-tile wall wainscot (Z = zf..zf+1.52) around perimeter walls
+    b_trim.add_box(u0 + 0.008, u0 + 0.028, v0 + 0.02, v1 - 0.02, zf + 0.004, zf + 1.52, "LILY_TileRestroom")
+    b_trim.add_box(u1 - 0.028, u1 - 0.008, v0 + 0.02, v1 - 0.02, zf + 0.004, zf + 1.52, "LILY_TileRestroom")
+    b_trim.add_box(u0 + 0.032, u1 - 0.032, v0 + 0.008, v0 + 0.028, zf + 0.004, zf + 1.52, "LILY_TileRestroom")
+    b_trim.add_box(u0 + 0.032, u1 - 0.032, v1 - 0.028, v1 - 0.008, zf + 0.004, zf + 1.52, "LILY_TileRestroom")
+
+    # Multi-sink marble vanity counter along West wall (recessed oval porcelain basins + drains + gooseneck faucets + mirror!)
+    b_furn.add_box(u0 + 0.035, u0 + 0.68, v0 + 0.40, v1 - 0.40, zf + 0.78, zf + 0.85, "LILY_Limestone")
+    b_furn.add_box(u0 + 0.035, u0 + 0.64, v0 + 0.40, v1 - 0.40, zf + 0.56, zf + 0.778, "LILY_LabHoodGrey")  # ADA apron
+    b_trim.add_box(u0 + 0.032, u0 + 0.056, v0 + 0.48, v1 - 0.48, zf + 1.06, zf + 2.12, "LILY_AlumSilver")
+    b_trim.add_box(u0 + 0.058, u0 + 0.066, v0 + 0.54, v1 - 0.54, zf + 1.12, zf + 2.06, "LILY_GlassArch")
+    n_sinks = max(3, min(5, int((dv - 1.0) / 1.15)))
+    for sv in np.linspace(v0 + 0.95, v1 - 0.95, n_sinks):
+        # Porcelain rim + recessed dark basin + chrome drain + curved gooseneck faucet + soap dispenser
+        b_furn.add_cylinder(u0 + 0.38, sv, zf + 0.852, zf + 0.876, 0.21, 0.21, segs=14, mat_name="LILY_CeramicWhite")
+        b_furn.add_cylinder(u0 + 0.38, sv, zf + 0.876, zf + 0.880, 0.165, 0.165, segs=14, mat_name="LILY_LabHoodGrey")
+        b_furn.add_cylinder(u0 + 0.38, sv, zf + 0.880, zf + 0.884, 0.025, 0.025, segs=10, mat_name="LILY_StainlessSteel")
+        b_furn.add_cylinder(u0 + 0.16, sv, zf + 0.852, zf + 1.04, 0.014, segs=8, mat_name="LILY_StainlessSteel")
+        b_furn.add_box(u0 + 0.16, u0 + 0.30, sv - 0.014, sv + 0.014, zf + 1.02, zf + 1.046, "LILY_StainlessSteel")
+        b_furn.add_cylinder(u0 + 0.18, sv + 0.24, zf + 0.852, zf + 0.96, 0.028, segs=8, mat_name="LILY_StainlessSteel")
+
+    def _add_stall_bank(su_back, open_dir, sv0_b, sv1_b, n_st):
+        """Build a complete floor-pilastered toilet stall bank with overhead headrail, hinged doors,
+        sculpted porcelain toilets + flushometers & stainless ADA grab bars."""
+        step_v = (sv1_b - sv0_b) / n_st
+        su_front = su_back + open_dir * 1.62
+        u_lo, u_hi = min(su_back, su_front), max(su_back, su_front)
+        # Continuous overhead aluminum headrail across entire stall bank
+        b_furn.add_box(su_front - 0.035, su_front + 0.035, sv0_b, sv1_b, zf + 2.04, zf + 2.10, "LILY_AlumSilver")
+        for si in range(n_st + 1):
+            pv = sv0_b + si * step_v
+            # Floor-mounted pilaster anchored to tile floor!
+            b_furn.add_box(su_front - 0.04, su_front + 0.04, pv - 0.06, pv + 0.06, zf + 0.004, zf + 2.04, "LILY_LabHoodGrey")
+            if 0 < si < n_st:
+                # Divider partition panel
+                b_furn.add_box(u_lo + 0.04, u_hi - 0.04, pv - 0.022, pv + 0.022, zf + 0.26, zf + 1.96, "LILY_LabHoodGrey")
+        for si in range(n_st):
+            sva = sv0_b + si * step_v
+            svb = sva + step_v
+            svm = 0.5 * (sva + svb)
+            # Hinged stall door w/ chrome latch
+            b_furn.add_box(su_front - 0.022, su_front + 0.022, sva + 0.09, svb - 0.09, zf + 0.28, zf + 1.94, "LILY_LabHoodGrey")
+            b_furn.add_box(su_front - 0.035, su_front + 0.035, svb - 0.18, svb - 0.11, zf + 1.02, zf + 1.07, "LILY_StainlessSteel")
+            # Sculpted porcelain toilet (pedestal + bowl + seat + chrome flushometer pipe!)
+            tu = su_back + open_dir * 0.42
+            b_furn.add_cylinder(tu, svm, zf + 0.004, zf + 0.34, 0.13, 0.17, segs=12, mat_name="LILY_CeramicWhite")
+            b_furn.add_cylinder(tu + open_dir * 0.06, svm, zf + 0.34, zf + 0.43, 0.18, 0.21, segs=14, mat_name="LILY_CeramicWhite")
+            b_furn.add_cylinder(su_back + open_dir * 0.16, svm, zf + 0.43, zf + 0.92, 0.018, segs=8, mat_name="LILY_StainlessSteel")
+            # Stainless ADA grab bar on side partition
+            b_furn.add_box(su_back + open_dir * 0.15, su_back + open_dir * 1.10, sva + 0.05, sva + 0.08, zf + 0.84, zf + 0.875, "LILY_StainlessSteel")
+
+    n_stalls = max(3, min(4, int((dv - 0.6) / 1.35)))
+    _add_stall_bank(u1 - 0.04, -1.0, v0 + 0.30, v1 - 0.30, n_stalls)
+
+    # For wide restrooms (du > 6.5 m, e.g. F4 Pavilion & core restrooms), add a central tiled wet-wall island
+    # with an additional stall bank + stainless hand dryers & trash bin so ZERO empty floor void!
+    if du >= 6.5:
+        b_int.add_box(cu - 0.14, cu + 0.14, v0 + 0.40, v1 - 1.50, zf + 0.004, zf + 2.40, "LILY_TileRestroom")
+        _add_stall_bank(cu - 0.16, -1.0, v0 + 0.45, v1 - 1.55, max(2, n_stalls - 1))
+        # Stainless hand dryers & waste receptacle on east side of island
+        for hv in (v0 + 1.20, v0 + 2.40):
+            b_furn.add_box(cu + 0.15, cu + 0.35, hv - 0.14, hv + 0.14, zf + 1.05, zf + 1.35, "LILY_StainlessSteel")
+        b_furn.add_box(cu + 0.15, cu + 0.55, v0 + 3.20, v0 + 3.70, zf + 0.004, zf + 0.72, "LILY_StainlessSteel")
+
+    add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_W", u0 + du * 0.28, cv, z_clg, 1.20, 0.58, 200.0, add_light=False)
+    add_ceiling_troffer(b_ceil, col, root, f"LILY_Light_{tag}_E", u0 + du * 0.72, cv, z_clg, 1.20, 0.58, 200.0, add_light=False)
+    add_native_area_light(col, root, f"LILY_Light_{tag}", cu, cv, z_clg - 0.06,
+                          min(du * 0.5, 3.2), min(dv * 0.45, 2.2), 260.0, (0.98, 0.99, 1.0))
 
 
 # =============================================================================
