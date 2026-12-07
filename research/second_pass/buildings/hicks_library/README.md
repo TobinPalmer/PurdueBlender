@@ -99,40 +99,40 @@ The prior asset’s upper perimeter matches the GIS outline closely, and its R2 
 
 ## 9. Second-pass additions (Rossen batch, 2026-12-07, exterior-only)
 
-Added by the second-pass agent. Source ids refer to `audit/hicks_library/second_pass/reference_index.json`; see also `coverage_matrix.md`, `viewpoint_log.json` and `discrepancy_checklist.md` in this folder.
+Updated by the second-pass modeler and research lead (`AGENT_BRIEF.md` 1.7). Source IDs refer to `audit/hicks_library/second_pass/reference_index.json`; see also `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`, and `research_report.md` in this folder, and `audit/hicks_library/second_pass/sources/evidence_zooms_all_faces.jpg`.
 
-### 9.1 Corrected reading of the building
+### 9.1 Verified exterior organization and orientation
 
-- **Form.** A plain brick entrance pavilion (box) about 26.2 × 13.9 m and 4.80 m tall, standing on grade over the underground library. Each side has a **mid-side notch**: the brick box overhangs a recessed, dark glazed band at grade. The four **corners** carry hipped brick **berms** (the "four sloped masonry walls" of the 2025 project) that rise from the lawn to about 1.55-1.76 m on the box faces (LiDAR 1.47-1.69 m, PHYS23 camera fit 1.76 m; 1.75 m modelled, D17). There is **no** sloped apron running all the way around, no skylight, no canopy and no lightwell.
-- **Orientation of `PHYS23_NE`.** The photo is taken from the **NE corner** looking SW. The left face is the **east** face (berm contact ~1.5 m, recess 7.2 m, long SE berm beyond); the right face is the **north** face (berm contact ~4.6 m, 17.2 m recess, NW berm beyond). This registers the photo that the first-pass dossier could not orient.
-- **Roof.** Flat white membrane (aerial, leaf-off 2023) inside a brick parapet with a sharp top edge; no skylights or mechanical units resolved.
+- **Form.** A one-storey rectangular brick entrance pavilion (`26.21 × 13.90 m` in the `0.38°` CCW GIS ring frame: `E 13.13, W -13.08, S -7.55, N 6.35 m`; parapet coping top `z = 4.80 m`), standing at grade above the underground library (`MASTERPLAN23`, `HIKS_EES_2026`). Each side has a mid-side glazed recess under a brick lintel overhang, flanked at the four corners by hipped brick-paver **berms** (the "four sloped masonry walls" of `BOT_CHE_2025`). There is no continuous perimeter apron, no skylight, no canopy, and no above-grade lightwell (`ESRI_Z20_Z21`, `LIDAR18`, `EA150_S_AERIAL`).
+- **Four-face photographic coverage (all cardinally registered):**
+  - **East & North (`WILCOX15_NE`, EXIF `2015-06-03`):** Full-resolution `1920×1278` original (`Nikon D700`, `17 mm`, Rebecca Wilcox / Purdue Operations) of the `616×409` `PHYS23_NE` republication, taken from the NE diagonal (`16.68, 9.91, 0.78 m`) looking SW (`E` face left, `N` face right).
+  - **West (`LIB17_WEST`, `2017-10-13`, `1200×1200`, plus `EA151_W` & `EA203_PLAZA`, `1982`):** Live-recovered modern near-frontal view looking ENE across the W walk, confirming post-2013 survival of the W slot, W recess 4-bay brick knee wall, S-end double door pair, control joints, and thin sheet-metal coping.
+  - **North (`EA205_N`, `1982`, `1800×1219`, corroborated by `WILCOX15_NE` & `EA147_149_FOYER`):** Newly oriented NNE view along the Stewart Center plaza walk looking WSW toward Stone Hall. Proves the `17.07 m` N recess has **no exterior door** and **no north-notch paved walk** (continuous lawn in `WILCOX15_NE`; the dark rectangle in February leaf-off `ESRI_Z20_Z21` is building shadow over turf), and confirms **0 slot windows** on the N face (both NE and NW berms).
+  - **South (`EA150_S_AERIAL`, `EA198_SE`, `EA146_S_STATE`, `1982`, `1800 px`):** Elevated frontal and eye-level SSE/SSW views from State Street (now Mitch Daniels Blvd), establishing the two S slot windows and the S central recess `2 | double door | 2` storefront schedule.
 
-### 9.2 Measured values (LiDAR 2018, GIS FID 197; ring frame = local asset frame)
+### 9.2 Per-face opening, slot, and brick-detailing schedule (box frame, metres)
 
-| Item | Value | Source |
+ Brick-course calibration on `LIB17_WEST` (`4.80 m = 402.0 px` at the door jamb, `5.70 px/course`) establishes standard modular brick (`67.7 mm/course`, `3 courses = 203.2 mm`, `70` courses to `z = 4.74 m` plus `0.06 m` metal coping = `4.80 m`).
+
+| Face | Glazed recess & setback depth | Door & bay layout (left-to-right facing the wall) | Berm-crest slot windows (`head z = 2.48 m`) | Lintel soldier courses & vertical control joints |
+| --- | --- | --- | --- | --- |
+| **North** (`y = +6.35`, W right / E left) | `x = -8.57..+8.50` (`17.07 m`), head `z = 2.48 m`; return depth **`0.73–0.80 m`** (`3.75` bricks in `EA205_N` & `WILCOX15_NE` Pier 1 ray) | **No door.** Divided by two **7-brick (`1.42 m`) full-depth brick piers** (`x ≈ +2.99..+4.41` & `-4.48..-3.06`) into **`3 | 4 | 3` equal fixed window bays** (`3 × 1.36 m` E, `4 × 1.51 m` centre, `3 × 1.36 m` W) on an **`~0.66 m` brick knee wall** (`EA205_N`, `WILCOX15_NE`, `EA147_149_FOYER`) | **0 slots** (`NE` & `NW` both solid brick in `EA205_N` and `WILCOX15_NE`) | Continuous `0.20 m` projecting soldier course (`z = 2.48..2.68 m`) across recess; full-height control joints at outer jambs (`x ≈ +8.50, -8.57`) |
+| **East** (`x = +13.13`, S left / N right) | `y = -2.42..+4.75` (`7.17 m`), head `z = 2.48 m`; return depth **`0.73–0.80 m`** (`WILCOX15_NE` S-return projection) | **S-end double door pair** (`y ≈ -2.42..-0.50`, yellow sign + library text on N leaf) + **equal fixed bays N of door** (`3 × ~1.75 m` or `4 × ~1.31 m`; `WILCOX15_NE`, `EA149`) | **1 slot** over SE berm: `y = -5.95..-3.61`, outer jambs from berm crest `z ≈ 1.87 m` to `z = 2.48 m`; sloped berm pavers continue at ~32° inside `~0.42 m` embrasure to `z ≈ 2.10 m` against recessed glass (`WILCOX15_NE`, `EA198_SE`) | Soldier courses (`z = 2.48..2.68 m`) over recess & slot; control joints on E face at `y ≈ -5.95, -3.61, -2.72, +4.75` |
+| **South** (`y = -7.55`, W left / E right) | `x = -3.72..+3.38` (`7.10 m`), head `z = 2.48 m`; depth **`~0.75–0.85 m`** (estimated from E/W/N family & `EA198_SE` shadow) | **`2 equal fixed bays (~1.30 m) | central double door pair with transom (x ≈ -0.96..+0.96) | 2 equal fixed bays (~1.30 m)`** (`EA150_S_AERIAL` & `EA198_SE` 4x shadow-lifted zooms; 1982 verified) | **2 slots:** SW `x ≈ -11.19..-5.84` (`5.35 m`) and SE `x ≈ +5.56..+11.11` (`5.55 m`), head `z = 2.48 m`, same sloped-paver embrasure section as E & W (`EA150_S_AERIAL`, `EA198_SE`) | Soldier courses (`z = 2.48..2.68 m`) over recess & both slots; control joints `~0.20–0.30 m` outside lintel ends (`x ≈ ±5.25..5.55, ±11.20..11.35`, plus recess ends; `EA198_SE`) |
+| **West** (`x = -13.08`, N left / S right) | `y = -2.41..+4.68` (`7.09 m`), head `z = 2.48 m`; return depth **`~0.75 m`** (`3.75` bricks in `LIB17_WEST`) | **4 equal fixed bays (`~1.17 m` each)** N of door on a **`0.66 m` wall-brick knee wall** (7 running courses + 1 vertical brick soldier-course sill cap — NOT white concrete) + **S-end double door pair** (`y ≈ -2.41..-0.49`, library text + ADA decal on S leaf; `LIB17_WEST` 2017, `EA147`) | **1 slot** over SW berm: `y ≈ -5.81..-3.03` (`2.78 m`), head `z = 2.48 m`, sloped berm pavers rising inside embrasure from `z ≈ 1.87 m` to `~2.12 m` at glass (`LIB17_WEST` 2017, `EA151_W`); **0** over NW berm | Soldier courses (`z = 2.48..2.68 m`) over recess & slot; control joints at `y ≈ +4.68` (N jamb), `-2.70` (S lintel bearing), and `-5.81` (slot S jamb; `LIB17_WEST`) |
+
+### 9.3 Measured dimensional, material, and site constraints
+
+| Item | Value | Basis / Source |
 | --- | --- | --- |
-| Roof field height above local grade | 4.25 m | LIDAR18 |
-| Parapet top | 4.80 m (profile 4.795 at 0.1 m from the edge, 4.63 at 0.5 m, 4.28 at 0.9 m) | LIDAR18 |
-| Roof outer edges (median of bins) | W -12.996, E 13.047, S -7.473, N 6.274 | LIDAR18 |
-| Notch widths (cheek to cheek, ring) | N 17.17 m (x -8.672 to 8.500), S 7.09 m (x -3.595 to 3.497), E 7.18 m (y -2.327 to 4.849), W 7.08 m (y -2.498 to 4.577) | GIS_FID197 |
-| Berm toe outline | GIS ring (20 vertices), rotated ~0.38° CCW | GIS_FID197 |
-| Berm height at the box face | 1.47-1.69 m (typical 1.55) | LIDAR18 |
-| Berm slope / toe distance from face | 30-35°, 2.1-2.7 m | LIDAR18 |
-| Notch floors | at grade (h p50 ≈ 0) | LIDAR18 |
-| Recess depth, lower bound | ≥ 1.12 m behind the north roof edge | LIDAR18 |
+| Roof field / parapet top | `4.25 m` white membrane field; `4.80 m` coping top | `LIDAR18`, `ESRI_Z20_Z21` |
+| Parapet coping profile & finish | Thin **`0.06 m` (`z = 4.74..4.80 m`) light grey / mill-aluminum sheet-metal gravel-stop cap** with vertical lap seams every `~3.0 m` | `LIB17_WEST` (seams & drip face), `WILCOX15_NE` (`median RGB 231,235,245`), `EA150_S_AERIAL` |
+| Wall brick | Dark purple-brown running bond (`67.7 mm` course, `203 mm` stretcher), dark headers & strong unit variegation | `WILCOX15_NE` (`E` wall median `RGB 78,66,64`, lum `CV 0.36`; note `LIB17_WEST` has a warm mobile filter) |
+| Berm pavers & details | Variegated buff to warm orange-brown brick-on-edge pavers down the fall line with **dark recessed joints**, perpendicular hip chevron bands, sloped toe band + `~0.08 m` dark curb, and `~0.20 m` light stone hip-toe caps; outer-wall crest `z ≈ 1.76–1.87 m` (`30–35°` slope) | `WILCOX15_NE`, `LIB17_WEST`, `LIDAR18` (`D11, D13, D17`) |
+| Site walks, lawns & south boundary | Paved walks into **E** (`y -2.5..4.9`, widened 2015–2023, `D12`), **W** (`y -2.35..-0.6`), and **S** (with oval planting island centered at `x +0.25, y -13.95`, `D16`); unbroken green lawn across the N recess front; 4 rounded D-lawns; State St sunken court & semicircular stair drum lie at `y ≈ -22.5..-31.0 m`, entirely south of the `y = -14.76 m` asset boundary (`D2`) | `ESRI_Z20_Z21`, `WILCOX15_NE`, `LIB17_WEST`, `HIKS_EES_2026` |
 
-### 9.3 Estimated values (labelled estimates, used in the model)
+### 9.4 Remaining external uncertainties
 
-| Item | Estimate | Basis |
-| --- | --- | --- |
-| Wall faces | about 0.08 m outside the LiDAR roof edges (W -13.08, E 13.13, S -7.55, N 6.35) | LiDAR edge blur |
-| Soffit height | 2.40 m (storefront head 2.34 m; thin dark fascia band 2.40-2.50 m at the lintel edge) | PHYS23_NE perspective (2.2-2.45 m) and 5x zoom of the east recess head (D3, D4) |
-| Recess depth | 1.6 m | PHYS23_NE perspective, LiDAR lower bound |
-| Storefront | dark bronze frames, ~1.5 m module, door pairs in each recess | PHYS23_NE (mullions visible), LIB17_WEST (west door zone) |
-| North recess piers | brick piers within the glazing line, positions from the matched-view fit | PHYS23_NE |
-| Brick | wall: dark red-brown, running bond; berms: light salmon brick-on-edge pavers in running bond with their length down the fall line, a band of pavers laid across each hip, a toe band with a ~0.1 m curb and a small light stone cap (~0.2 m) at each hip toe (D11, D13; the earlier "45° herringbone" reading is withdrawn) | PHYS23_NE (4x zoom) |
-| Coping | thin dark metal cap (no light coping visible) | PHYS23_NE |
+- **South face post-1982 imagery:** No post-1982 photograph of the South (Mitch Daniels Blvd) face was found on public sources; the 1982 `EA150`/`EA198`/`EA146` opening family is corroborated by 2015 E and 2017 W survival of the identical motif.
+- **Summer 2026 berm masonry repair (`D9`):** Phased closures ran through August 7, 2026 (`BOT_CHE_2025` + 2026 Purdue Operations notices), and HIKS masonry is absent from the November 2026 active construction list, but no post-August-2026 exterior photo or public as-built drawing exists to verify whether metal coverings were installed on the four berms. The verified brick-paver condition is modelled.
 
-### 9.4 Still unknown
-
-South and west faces have no usable photo (west only as a caption). Exact mullion spacing, door leaves, door hardware and the soffit material are not measurable. The post-2026 berm finish (planned metal coverings) is unverified.

@@ -1,38 +1,182 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-07T11:40:00Z",
+  "updated_at": "2026-12-07T18:32:00Z",
   "viewpoints": [
     {
-      "id": "PHYS23_NE",
-      "reference": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg (copy: audit/hicks_library/second_pass/sources/phys23_ne_corner_616x409.jpg)",
-      "faces": ["east (left)", "north (right)", "NE berm (centre)"],
+      "id": "WILCOX15_NE",
+      "alias": "PHYS23_NE",
+      "reference": "audit/hicks_library/second_pass/sources/wilcox15_ne_1920x1278.jpg (original 1920x1278, EXIF 2015-06-03; 616x409 copy phys23_ne_corner_616x409.jpg)",
+      "faces": [
+        "east (left, oblique)",
+        "north (right, oblique)",
+        "NE berm (foreground)",
+        "SE berm N cheek",
+        "NW berm E cheek"
+      ],
       "fitted_pose_local": {
         "camera_object": "Cam_HIKS_08_PHYS23_NE_Match",
-        "position_m": [16.681, 9.908, 0.777],
+        "position_m": [
+          16.681,
+          9.908,
+          0.777
+        ],
         "heading_deg": 225.1,
         "pitch_deg": 7.0,
         "roll_deg": 0.07,
         "lens_mm_36": 14.813,
-        "hfov_deg_pinhole": 101.1,
+        "exif_camera": "Nikon D700, 17.0-35.0 mm f/2.8 at 17 mm",
+        "f_px_1920": 790.04,
         "radial_k1_of_photo": 0.219,
-        "fit": "audit/hicks_library/second_pass/research/cam_fit_phys23_v2.json, model radial_zb (10 weighted control points: box corners, hip top/toe, berm toe ends, cheek tops), rms 2.80 px; position given in the local asset frame (the fit is in the 0.38 deg box frame)",
-        "status": "fitted; the render is pinhole, so it lines up with the photo up to the photo's barrel distortion (k1 0.22), largest at the image corners"
+        "fit": "audit/hicks_library/second_pass/research/cam_fit_phys23_v2.json (rms 2.80 px on 616 px)"
       },
-      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/phys23.jpg and cmp_phys23.jpg (photo | render | blend)"
+      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/cmp_phys23.jpg (and r02 hp_* pairs)"
     },
     {
       "id": "LIB17_WEST",
-      "reference": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/ (not retrievable 2026-12-07, HTTP 502)",
-      "faces": ["west recess"],
-      "estimated_pose_local": {"position_m": "west of the west recess, eye level", "heading_deg": 90, "status": "caption only"},
+      "reference": "audit/hicks_library/second_pass/sources/lib17_west_1200x1200.jpg (2017-10-13, 1200x1200)",
+      "faces": [
+        "west (full elevation, near-frontal)",
+        "NW berm",
+        "SW berm"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          -27.5,
+          -2.5,
+          1.5
+        ],
+        "heading_deg": 82,
+        "vertical_scale_px_per_m": 83.75,
+        "horizontal_vp_u_px": -4533.0,
+        "status": "calibrated by 2D wall homography (4.80 m height = 402 px at door; 70 brick courses + 0.06 m coping)"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA205_N",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_205.jpg (1982, 1800x1219)",
+      "faces": [
+        "north (full 17.1 m recess and NW upper wall, NNE oblique)",
+        "NE berm",
+        "NW berm"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          12.5,
+          11.5,
+          1.55
+        ],
+        "heading_deg": 242,
+        "status": "calibrated on N outer wall plane y = 6.35 by 1D projective cross-ratio (anchors x = +8.503, -8.567, -13.080)"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA150_S_AERIAL",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_150.jpg (1982, 1800x1311)",
+      "faces": [
+        "south (full 26.21 m elevation, elevated near-frontal)",
+        "roof",
+        "SW and SE berms",
+        "south walk and State St sunken court"
+      ],
+      "estimated_pose_local": {
+        "description": "elevated (~upper floor across State Street, y ~ -65 m), looking north (heading ~0 deg)",
+        "status": "calibrated on S outer wall plane y = -7.55 by 4-anchor 1D homography (x = -13.08, -3.72, +3.38, +13.13)"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA198_SE",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_198.jpg (1982, 1799x1248)",
+      "faces": [
+        "south (SSE oblique)",
+        "east (south end and E slot)",
+        "SE and SW berms"
+      ],
+      "estimated_pose_local": {
+        "description": "eye level SSE of SE berm looking NNW",
+        "status": "estimated"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA146_S_STATE",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_146.jpg (1982, 1800x1248)",
+      "faces": [
+        "south",
+        "east (south end)"
+      ],
+      "estimated_pose_local": {
+        "description": "eye level south side of State Street looking NNE",
+        "status": "estimated"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA151_W",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_151.jpg (1982, 1799x1291)",
+      "faces": [
+        "west (full face)",
+        "south (raking)"
+      ],
+      "estimated_pose_local": {
+        "description": "eye level on Centennial Mall lawn ~50 m WSW looking ENE",
+        "status": "estimated"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA203_PLAZA",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_203.jpg (1982-07-05, 1799x1234)",
+      "faces": [
+        "west (partial)",
+        "south (foreshortened)"
+      ],
+      "estimated_pose_local": {
+        "description": "eye level SW on Centennial Mall plaza looking ENE",
+        "status": "context"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA147_149_FOYER",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_147_149_foyer.jpg (1982)",
+      "faces": [
+        "interior at-grade foyer looking W (W door, N west-end 3-bay window) and E (E door, N east-end 3-bay window)"
+      ],
+      "estimated_pose_local": {
+        "description": "interior corridor",
+        "status": "corroborating context"
+      },
+      "matched_render": null
+    },
+    {
+      "id": "EA206_SKETCH",
+      "reference": "audit/hicks_library/second_pass/sources/earchives_pulibraries_206.jpg (1980)",
+      "faces": [
+        "design rendering (not scored)"
+      ],
+      "estimated_pose_local": {
+        "description": "Walter Scholer and Associates rendering",
+        "status": "design intent only"
+      },
       "matched_render": null
     },
     {
       "id": "ESRI_Z20_Z21",
-      "reference": "cache/hicks_library/scratch/aerial_z20_raw.jpg (z20 tiles, +-30 m around the asset origin, north up, ~8.8 px/m); z21 not available here",
-      "faces": ["roof", "site"],
-      "estimated_pose_local": {"position_m": "nadir", "heading_deg": 0},
-      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/plan.jpg (orthographic top view over the same +-30 m square, sun from the south at 33 deg like the February image) and cmp_plan_orthophoto.jpg (orthophoto | render | blend)"
+      "reference": "cache/hicks_library/scratch/aerial_z20_raw.jpg (+-30 m mosaic, ~8.8 px/m); audit/hicks_library/second_pass/sources/esri_aerial_crop_z20.jpg (~110 m wide context)",
+      "faces": [
+        "roof",
+        "berms",
+        "site walks and lawns",
+        "State St sunken court"
+      ],
+      "estimated_pose_local": {
+        "position_m": "nadir",
+        "heading_deg": 0
+      },
+      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/cmp_plan_orthophoto.jpg"
     }
   ]
 }
