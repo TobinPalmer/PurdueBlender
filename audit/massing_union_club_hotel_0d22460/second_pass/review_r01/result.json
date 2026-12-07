@@ -1,0 +1,496 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "expected_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "valid": true,
+  "reviewer": "Independent second-pass visual review agent (primary)",
+  "reviewed_at": "2026-12-07T15:48:29Z",
+  "review_type": "primary",
+  "review_mode": "exterior-only (AGENT_BRIEF 1.6)",
+  "score": 6.55,
+  "score_display": 6.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 1.35,
+      "deductions": [
+        {
+          "points": 0.6,
+          "reason": "S_body east face (main photographed face), floors 2-3: 8 window groups per floor (D bay 10.59; pairs 14.0, 17.2, 20.4, 23.6, 28.8, 32.4; F bay 36.0) where the reference has 6 (D bay ~11.6; pairs ~16.5, ~22.7, ~28.7, ~34.8; F bay ~39.4). Two extra pairs per floor; between the D-bay gable and the porte-cochere gable the photo shows one pair, the render two; 32.4 should be ~34.8.",
+          "evidence": "CDG, MARR-02, DD33 (y 20-30 span), PLAN-L02/L03; window_counts.md",
+          "view": "comparisons/z_marr02_east.jpg, comparisons/cmp_m_cdg.jpg, comparisons/z_cdg_right.jpg, comparisons/z_dd33_right.jpg"
+        },
+        {
+          "points": 0.3,
+          "reason": "Middle block east face, floors 1-3: 5 pairs (50.0, 55.2, 60.4, 65.6, 70.8) + NE-bay pair per floor; reference 4 pairs (~50.9, 57.0, 63.0, 69.1) + NE-bay pair ~74.5. One extra pair per floor (3 total) and a 5.2 m rhythm instead of ~6.1 m.",
+          "evidence": "MARR-01, PLAN-L02/L03",
+          "view": "comparisons/z_marr01_tower.jpg, comparisons/cmp_m_marr01.jpg, renders/c_mid_east.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "F-bay pair at 36.0 vs ~39.4-40.5: window placement on the main face (the bay massing is deducted separately under proportions).",
+          "evidence": "CDG, MARR-02, PLAN-L03",
+          "view": "comparisons/cmp_m_cdg.jpg, renders/m_marr02.jpg"
+        },
+        {
+          "points": 0.2,
+          "reason": "Dormer positions: counts are right but 5 of 9 dormers are 4-7 m off: S_body east 17.3/26.3 vs ~19.5-20.5/~31-33.5; S_body west 14.0/26.0 vs ~21/~34; middle east 51.0/61.5 vs ~55/~67.5.",
+          "evidence": "MARR-02, DD33 (no dormer in y 20-28; dormer edge at ~29), MARR-01, ESRI (lean checked against LIDAR tower)",
+          "view": "comparisons/cmp_roof_ortho_south.jpg, comparisons/cmp_roof_ortho_mid.jpg, comparisons/z_dd33_right.jpg, comparisons/z_marr01_tower.jpg"
+        },
+        {
+          "points": 0.25,
+          "reason": "Plan-only faces: rhythm and window types differ from the plans. S_body west has 6 even pairs (11.5-37.5) vs plan single ~11.0 + pairs 16.5/22.6/28.8/34.9 + stepped-bay pair 39.5; middle west has a pair at 47.0 vs plan single 46.4; north-block west and courtyard faces use even singles where plans (and MARR-01 at distance) show grouped pairs.",
+          "evidence": "PLAN-L02/L03 (tools/plan_wall.py strips), MARR-01 far right",
+          "view": "renders/c_west_s.jpg, renders/c_west_n.jpg, renders/west.jpg, renders/c_court_e.jpg, comparisons/z_marr01_tower.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Glazing close-ups show black square artefacts at every frame corner and mullion/transom junction and black slivers at door bases; the glass is a flat opaque dark panel.",
+          "evidence": "close-up renders (no reference shows such voids)",
+          "view": "renders/g_mid.jpg, renders/g_vest.jpg"
+        },
+        {
+          "points": 0.15,
+          "reason": "Coverage reduction: about 70 % of facade area (all west faces, north face, north courtyard faces, 1955 north block) has no photograph; counts there are plan estimates and cannot earn full points.",
+          "evidence": "viewpoint_coverage.json",
+          "view": "renders/west.jpg, renders/north.jpg, renders/eye_west.jpg, renders/eye_north.jpg"
+        }
+      ],
+      "supported_by": "East (public) faces: CDG (camera rms 1.5 px), MARR-02, MARR-01, SHIEL, SHIEL-2, DD33. West, north and courtyard faces: 2019 BOT plan sheets L02/L03 only. Roof openings: ESRI + photos.",
+      "what_separates_from_max": "Fix the S_body east and middle-block east counts/rhythm, move the D/F-bay pairs and five dormers, follow the plan rhythm (singles, grouped pairs, step-outs) on the west/courtyard faces, remove frame-corner artefacts; full points also need photos of the west/north/courtyard faces."
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 1.6,
+      "deductions": [
+        {
+          "points": 0.35,
+          "reason": "Tower parapet: the model has a full regular crenellation (merlon 0.9 m, crenel 0.6 m) and no carved panels; the photo shows a flat stone-coped parapet with small raised corner blocks and carved light-stone (shield) panels on the S and E faces. The tower is the landmark of the composition.",
+          "evidence": "MARR-01",
+          "view": "comparisons/z_marr01_tower.jpg, renders/c_tower_se.jpg, renders/m_marr01.jpg"
+        },
+        {
+          "points": 0.2,
+          "reason": "Dormer form: narrow (~1.7 m) steep doghouse dormers; the reference dormers are broad (~2.7 m) gables with louvres and stone/timber trim.",
+          "evidence": "MARR-02, DD33, MARR-01",
+          "view": "comparisons/z_dd33_right.jpg, comparisons/z_marr02_east.jpg, comparisons/z_marr01_tower.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Block A NE corner carries large alternating quoins that the building does not have (plain brick corners with stone caps/bands); the quoins in the photos belong to the PMU bay outside the asset.",
+          "evidence": "MARR-02 left crop, CDG, DD33",
+          "view": "comparisons/z_marr02_left.jpg, comparisons/z_dd33_left.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Lower stepped section north of the tower lacks its small crenellation (plain sloped coping).",
+          "evidence": "MARR-01",
+          "view": "comparisons/z_marr01_tower.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "E_part ridge skylight is a dark flat panel at x 27.3-28.6; reference is a 6-pane light-glazed skylight with dark frames near the ridge (LiDAR ridge x 26.7, no returns at y 19-23).",
+          "evidence": "DD33, LIDAR",
+          "view": "comparisons/z_dd33_right.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "\"UNION CLUB HOTEL\" letters thinner and smaller than the bold beam lettering; flags/floodlights absent.",
+          "evidence": "SHIEL, SHIEL-2",
+          "view": "comparisons/cmp_m_shiel.jpg, comparisons/cmp_m_shiel2.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Coverage reduction: west/north/courtyard details (canted bay, entrances, chimneys, trim) unverified.",
+          "evidence": "viewpoint_coverage.json",
+          "view": "renders/c_west_s.jpg, renders/c_north_nw.jpg"
+        }
+      ],
+      "supported_by": "MARR-01 (tower, oriel, middle block), MARR-02/CDG (gables, C link, dormers), SHIEL/SHIEL-2/DD33 (porte-cochere, E_part gable, skylight).",
+      "what_separates_from_max": "Rebuild the tower parapet (flat coping, corner blocks, carved panels), broad louvred gable dormers, remove the Block A quoins, add the stepped-section crenellation, skylight glazing and bolder lettering."
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.55,
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "F bay (stone-coped front-gable bay on S_body east) at y 34.1-37.9 (3.8 m wide); the reference gable apex is at ~39.4-40.5 and the plan bay spans ~36.7-41.6 (~4.9 m): 3.4-4.5 m too far south, ~1 m too narrow.",
+          "evidence": "CDG (apex u ~819.5 vs model 756), MARR-02, PLAN-L02/L03",
+          "view": "comparisons/cmp_m_cdg.jpg, comparisons/z_cdg_right.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "West-face setbacks missing: S_body west stepped bay (+0.4 m, y 36.8-42.1) and the middle-block west step-out at ~74.5 are modelled as straight walls.",
+          "evidence": "PLAN-L02/L03",
+          "view": "renders/c_west_s.jpg, renders/c_west_n.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "North block NE: MARR-01 shows slate mansard with a stone-coped gable end at the NE corner where the model has a flat parapet box (N_proj, roof 17.4 + 0.52 parapet) rising above the eave; LiDAR 18.0 over the 2.4 m projection fits a narrow gable as well. The louvred cross gable in the photo could not be matched to the model NCrossBay at x 23.9 (verify).",
+          "evidence": "MARR-01 (distant), LIDAR, ESRI",
+          "view": "comparisons/z_marr01_tower.jpg, comparisons/cmp_roof_ortho_north.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Coverage reduction: west/north/courtyard massing details only from plans and aerial lean.",
+          "evidence": "viewpoint_coverage.json",
+          "view": "renders/northwest.jpg, renders/west.jpg"
+        }
+      ],
+      "supported_by": "GIS ring (footprint digest identical to the verified r01 manifest), LIDAR heights for every wing, ESRI roof plan, CDG/MARR-02 for the F bay.",
+      "what_separates_from_max": "Move/widen the F bay, add the west-face step-outs, verify and model the north-block cross gable and NE gable end. Heights already agree with LiDAR (eaves, flat tops, tower 15.0-15.2, penthouse 20.3-21.5)."
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.25,
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Brick reads pinkish and uniform; the photos show a deeper red-orange brick with dark variegated headers.",
+          "evidence": "MARR-01, DD33, SHIEL",
+          "view": "comparisons/z_marr01_tower.jpg, comparisons/z_dd33_left.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Glass is an opaque flat dark material (UCH_Glass, transmission 0) with no reflection or depth; windows read as dark panels in every view.",
+          "evidence": "MARR-01, MARR-02 (reflective/lit glazing)",
+          "view": "renders/g_mid.jpg, comparisons/z_marr01_tower.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Coverage reduction: materials of the west/north faces unverified.",
+          "evidence": "viewpoint_coverage.json",
+          "view": "renders/eye_west.jpg"
+        }
+      ],
+      "supported_by": "All photos (brick, limestone dressings, variegated slate, stone copings).",
+      "what_separates_from_max": "Warmer, more varied brick; glass with reflectance/depth; verify unseen faces."
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.8,
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Black square voids on the tower merlons, visible in every view of the tower.",
+          "evidence": "MARR-01 (none)",
+          "view": "renders/c_tower_se.jpg, renders/m_marr01.jpg, renders/m_cdg.jpg, renders/c_mid_east.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Black slivers and gaps at wall bases, gable kneelers, eave corners and a black band under the porte-cochere soffit.",
+          "evidence": "SHIEL, MARR-02 (none)",
+          "view": "renders/g_vest.jpg, renders/c_porte_se.jpg, comparisons/z_marr02_east.jpg, comparisons/z_dd33_right.jpg"
+        }
+      ],
+      "supported_by": "Reviewer matched views, obliques, close-ups.",
+      "what_separates_from_max": "Close the gaps/overlaps that render black (merlons, kneelers, bases, soffit)."
+    }
+  },
+  "evidence": [
+    {
+      "id": "CDG",
+      "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/circle_design_group_exterior.jpeg",
+      "use": "S_body east windows, F bay, D bay; camera rms 1.5 px"
+    },
+    {
+      "id": "MARR-02",
+      "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior_dusk.jpg",
+      "use": "east face south part, dormers, Block A corner"
+    },
+    {
+      "id": "MARR-01",
+      "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior.jpg",
+      "use": "tower parapet and panels, oriel, middle block east, north block (far)"
+    },
+    {
+      "id": "SHIEL",
+      "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext_2024.jpg",
+      "use": "porte-cochere S face, lettering, E_part gable"
+    },
+    {
+      "id": "SHIEL-2",
+      "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext2_2024.jpg",
+      "use": "porte-cochere, E_part gable; left edge is the PMU (outside asset)"
+    },
+    {
+      "id": "DD33",
+      "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/commons_DD33_2012_porte_cochere_east.jpg",
+      "use": "porte-cochere E gable, E_part skylight, dormer gap y 20-28 (2012, pre-renovation)"
+    },
+    {
+      "id": "ESRI",
+      "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/esri_z20_aerial_clean.jpg",
+      "use": "roof plan, dormer positions (lean ~0.3 x height checked against LIDAR tower)"
+    },
+    {
+      "id": "LIDAR",
+      "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/lidar_roof_heights.json",
+      "use": "eave/ridge/flat-top heights of every wing"
+    },
+    {
+      "id": "PLAN-L02/L03",
+      "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_plan_L02_tile0_northup.jpg (+ L03 sheet, cache bot/img_13.jpg, img_17.jpg)",
+      "use": "window rhythm on all faces at levels 2-3"
+    },
+    {
+      "id": "GIS",
+      "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/purdue_footprint_live_2026-10-30.geojson",
+      "use": "footprint ring"
+    },
+    {
+      "id": "sheets",
+      "path": "comparisons/*.jpg",
+      "use": "reference | render sheets, zoom pairs (z_*.jpg), roof overlays (cmp_roof_ortho_*.jpg)"
+    },
+    {
+      "id": "tables",
+      "path": "window_counts.md, viewpoint_coverage.json, fresh_open_check.json, inspection_copy.json, tools/review_views.json",
+      "use": "counts, coverage, gates, cameras"
+    }
+  ],
+  "reviewed_views": [
+    "renders/north.jpg",
+    "renders/east.jpg",
+    "renders/south.jpg",
+    "renders/west.jpg",
+    "renders/northeast.jpg",
+    "renders/northwest.jpg",
+    "renders/southeast.jpg",
+    "renders/southwest.jpg",
+    "renders/roof.jpg",
+    "renders/eye_north.jpg",
+    "renders/eye_east.jpg",
+    "renders/eye_south.jpg",
+    "renders/eye_west.jpg",
+    "renders/m_cdg.jpg",
+    "renders/m_marr02.jpg",
+    "renders/m_marr01.jpg",
+    "renders/m_shiel.jpg",
+    "renders/m_shiel2.jpg",
+    "renders/m_dd33.jpg",
+    "renders/c_porte_se.jpg",
+    "renders/c_tower_se.jpg",
+    "renders/c_mid_east.jpg",
+    "renders/c_court_e.jpg",
+    "renders/c_north_ne.jpg",
+    "renders/c_north_nw.jpg",
+    "renders/c_west_s.jpg",
+    "renders/c_west_n.jpg",
+    "renders/g_vest.jpg",
+    "renders/g_mid.jpg",
+    "renders/x_ns.jpg",
+    "renders/x_we.jpg",
+    "renders/x_we_north.jpg",
+    "renders/roof_ortho.jpg",
+    "comparisons/cmp_roof_ortho_full.jpg (roof ortho aligned to ESRI)"
+  ],
+  "window_counts": {
+    "table": "window_counts.md",
+    "S_body_east_F2_F3": {
+      "reference": 6,
+      "model": 8,
+      "source": "CDG, MARR-02, DD33, PLAN"
+    },
+    "middle_east_F1_F3": {
+      "reference": 5,
+      "model": 6,
+      "source": "MARR-01, PLAN"
+    },
+    "tower_east_oriel": {
+      "reference": "3 facets x 3 floors",
+      "model": "same",
+      "source": "MARR-01"
+    },
+    "dormers": {
+      "reference": 9,
+      "model": 9,
+      "note": "5 of 9 are 4-7 m off position",
+      "source": "MARR-01/02, DD33, ESRI"
+    },
+    "S_body_west_F2_F3": {
+      "reference": "1 single + 5 pairs",
+      "model": "6 pairs",
+      "source": "PLAN only"
+    },
+    "middle_west_F2_F3": {
+      "reference": "1 single + 5 pairs",
+      "model": "6 pairs",
+      "source": "PLAN only"
+    },
+    "north_west_F1_F5": {
+      "reference": "10 (grouped pairs)",
+      "model": "10 (even singles)",
+      "source": "PLAN only"
+    },
+    "north_face": {
+      "reference": "unverified (plan module)",
+      "model": "7 per floor"
+    }
+  },
+  "findings": [
+    {
+      "facade_or_feature": "S_body east face (y 9-41), floors 2-3",
+      "problem": "8 window groups per floor vs 6 in the reference (extra pairs; 32.4 should be ~34.8).",
+      "required_correction": "Per floor: keep the D-bay pair; main-wall pairs ~16.5, ~22.7, ~28.7, ~34.8 (floor 1 north of E_part: ~28.7, ~34.8); F-bay pair ~39.4. Delete the pairs at 14.0 and 20.4 and re-space the rest.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "F bay (front gable, S_body east)",
+      "problem": "y 34.1-37.9, 3.8 m wide; reference apex ~39.4-40.5, plan bay ~36.7-41.6.",
+      "required_correction": "Move the bay to y ~36.7-41.6 (~4.9 m wide) with its gable and pair centred ~39.4-40; re-check the recessed wall/pair north of it against CDG.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Middle block east face (y 47-77), floors 1-3",
+      "problem": "5 pairs + NE bay per floor vs 4 pairs + NE bay.",
+      "required_correction": "Use 4 pairs at ~50.9, 57.0, 63.0, 69.1 plus the NE-bay pair ~74.5 on every floor.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Dormers (S_body and middle block)",
+      "problem": "Counts right; S_body east 17.3/26.3, S_body west 14.0/26.0, middle east 51.0/61.5 are 4-7 m off; narrow steep doghouse form.",
+      "required_correction": "Move to S_body east ~19.5-20.5 and ~31-33.5, S_body west ~21 and ~34, middle east ~55 and ~67.5 (middle west ~50/56.5/68.5 ok); rebuild as broad (~2.7 m) gable dormers with louvres and trim.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Tower parapet",
+      "problem": "Full regular crenellation; reference is a flat stone-coped parapet with small raised corner blocks and carved light-stone shield panels (S and E faces).",
+      "required_correction": "Replace the crenellation with a flat coped parapet at LiDAR 15.0-15.2, small corner blocks and carved panels; give the lower stepped section north of the tower its small crenellation.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Render artefacts",
+      "problem": "Black square voids on tower merlons; black slivers at wall bases, kneelers, eave corners; black band under the porte soffit; black squares at window frame corners and mullion junctions.",
+      "required_correction": "Close gaps/overlaps and fix normals so no black voids render (check c_tower_se, g_vest, g_mid views).",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Block A NE corner (y 0.4-4.8)",
+      "problem": "Large quoins not present on the building.",
+      "required_correction": "Plain brick corner with stone caps/bands; quoins belong to the PMU bay outside the asset.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "S_body west face (plan only)",
+      "problem": "6 even pairs, straight wall.",
+      "required_correction": "Single ~11.0; pairs ~16.5, 22.6, 28.8, 34.9; stepped bay (+0.4 m) y 36.8-42.1 with pair ~39.5; check the L02 glazed screen 12.6-19.6.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Middle block west face (plan only)",
+      "problem": "Pair at 47.0, 5.2 m rhythm, straight wall.",
+      "required_correction": "Single ~46.4; pairs ~50.9, 57.0, 63.4, 69.1; step-out with pair ~74.5.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "North block west and courtyard faces",
+      "problem": "Even singles; plans (and MARR-01 at distance) show grouped pairs.",
+      "required_correction": "West: 81.6; 85.7/87.4; 91.2/93.1; 98.7/100.6; 106.0/107.8; 113.9. Courtyard x 15.33: 84.7/86.6, 91.6/93.5, 98.7/100.6.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "North block NE (N_proj, cross gable)",
+      "problem": "Flat parapet box rising above the eave; MARR-01 shows slate mansard with a stone-coped gable end there, and a louvred cross gable not matched to NCrossBay x 23.9.",
+      "required_correction": "Model a pitched/coped gable end over the 2.4 m projection (ridge ~18.0 per LiDAR) instead of the parapet box; verify the cross-gable position against MARR-01.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "E_part skylight",
+      "problem": "Dark flat panel x 27.3-28.6.",
+      "required_correction": "Six-pane light glazing in dark frames near the ridge (x ~26.7, y ~19-23).",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "Porte-cochere lettering",
+      "problem": "Letters thinner/smaller than the photo.",
+      "required_correction": "Larger bold \"UNION CLUB HOTEL\" per SHIEL/SHIEL-2; flags optional.",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "Materials",
+      "problem": "Brick pinkish/uniform; glass opaque flat dark.",
+      "required_correction": "Deeper red-orange variegated brick; glass with reflectance/depth.",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "File hygiene",
+      "problem": "Default Collection (Cube, Light, Camera) and orphan Material in the .blend outside the asset collection; a 2 MB .blend1 backup beside the asset (git-ignored).",
+      "required_correction": "Remove the default Collection and orphan Material at the next save; delete the .blend1 locally.",
+      "priority": "low"
+    }
+  ],
+  "uncertainties": [
+    "Plan positions use the calibration y = 44.3 + (sheet_x - 1700)/18.25 anchored on the oriel centre and the north face (about +-0.5 m).",
+    "CDG suggests the wall north of the F bay and the tower south face sit further north/east than modelled (or the tower is taller); this conflicts with LiDAR (tower y 40.85-47.3, parapet 15.0-15.2) and was not deducted.",
+    "MARR-01 far right (~110 m): the north block appears ~1.8 m lower in the photo than in the render; LiDAR (eave 16.0-16.6, flat top 18.4-18.8) agrees with the model, so not deducted; NE gable positions are approximate.",
+    "ESRI z20 is not a true ortho (lean about 0.3 x height; overlay calibrated to roof outlines near 10 m); dormer positions from it are +-1 m and agree with MARR-01/02 and DD33.",
+    "DD33 is a 2012 pre-renovation photo (old lettering, older C link); used for massing, skylight and dormer evidence only.",
+    "Porte-cochere width (model about 7.4 m vs GIS ring 6.63 m; LiDAR shows a 0.6 m overhang) and C-link parapet height (LiDAR sparse) not deducted.",
+    "D bay: photo/plan put its pair at ~11.6-11.85, LiDAR apex cells at y 8-10.5; the model (bay 8.68-12.5, pair 10.59) lies between, so not deducted.",
+    "Floor-1 rhythm of the S_body east face north of E_part and of the courtyard notch is hidden by trees in all photos.",
+    "West, north and courtyard faces are unverified beyond plan rhythm (no photos)."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Asset modular/buildings/massing_union_club_hotel_0d22460.blend, scene Building_massing_union_club_hotel_0d22460, collection Asset_massing_union_club_hotel_0d22460, footprint object \"Union Club Hotel\" at campus (235.8, -284.8); matched photos (porte-cochere \"UNION CLUB HOTEL\", tower, oriel) align with the model in six solved cameras. SHA-256 38af9560...e885 matches."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "Only the east faces from y 0 to 77 (porte-cochere, E_part, S_body east, tower, middle block east) and the roof are covered by photographs (CDG, MARR-01/02, SHIEL, SHIEL-2, DD33, ESRI, LIDAR). All west faces, the north face, the north courtyard faces and most of the 5-storey 1955 north block (about 70 % of facade area) have no photograph; 2019 plan sheets L02/L03 give window positions only. Reviewer searches (Commons geosearch 250 m, web search) found nothing more. Needed: ground or oblique photos of the west (plaza/parking) side, the north face and courtyard, or archival elevations of the 1955 addition. See viewpoint_coverage.json."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Photo- and plan-contradicted items remain: S_body east window count (+2 pairs per upper floor), F bay 3.4-4.5 m south of its reference position, middle-block east count (+1 pair per floor), 5 dormers 4-7 m off and the wrong dormer form, tower parapet crenellated instead of a flat coped parapet with carved panels."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Reviewer fresh open of the cache copy in Blender 5.2.3 (fresh_open_check.json): SHA match, scene/collection/AssetRoot present, root at identity, 183 objects / 182 meshes, no objects without material; all reviewer renders produced from that copy."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Asset_massing_union_club_hotel_0d22460 with AssetRoot at identity; inspection_copy.json not_under_root = []. Hygiene note: a default \"Collection\" (Cube, Light, Camera) and an orphan \"Material\" exist in the file outside the asset collection (not in the reviewed renders)."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "linked_libraries = [], external_images = [] (only the \"Render Result\" viewer image); 11 materials, all procedural/internal (fresh_open_check.json, inspection_copy.json)."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X 235.652-276.932, Y -284.826 to -165.255 vs GIS source bounds X 235.802-276.507, Y -284.826 to -165.414 (manifest.json): south edge exact, other edges within 0.15-0.42 m (eaves, porte-cochere overhang per LIDAR). Footprint object 106 vertices, digest 97e4e7cd...481b identical to the modeler r01 check; orientation and scale unchanged."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy",
+    "reference_coverage"
+  ],
+  "acceptance_threshold": 9.5,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "accepted": false,
+  "interior": {
+    "presence": "none",
+    "summary": "No interior geometry: the cutaways along both axes show closed solid volumes that render black (no slabs, rooms, partitions or ceilings). Glass is opaque (UCH_Glass, transmission 0), so nothing is visible through the windows; no interior_layout.md (exterior-only mode, brief 1.6). Unscored.",
+    "reviewed_views": [
+      "renders/x_ns.jpg",
+      "renders/x_we.jpg",
+      "renders/x_we_north.jpg",
+      "renders/g_vest.jpg",
+      "renders/g_mid.jpg"
+    ],
+    "scored": false
+  },
+  "overall_accepted": false,
+  "notes": [
+    "Review mode exterior-only (brief 1.6); interior recorded unscored as presence none.",
+    "Modeler matched cameras are unreliable: their MARR-01 camera (46, 2, 1.7, hdg 343) gives 152 px rms on the reviewer point pairs (tools/m01_pairs.json) and does not frame the photo; MARR-02 and SHIEL also misframe. Reviewer solves (tools/review_views.json): CDG rms 1.5 px, SHIEL-2 5.6, DD33 7.3, MARR-01 10, MARR-02 14.6, SHIEL 16.5.",
+    "SHIEL-2 left edge (Tudor-arched window) is the PMU east wing south of y 0.4, outside the asset; not deducted.",
+    "N_proj flat roof at 18.0 is LiDAR-consistent; the deduction is for the photo-contradicted roof form only.",
+    "Builder heights agree with LiDAR: south mansard 10.2/12.4 (LiDAR 9.8-10.0/12.2-12.5), middle 10.4/12.8 (10.3-10.5/12.6-13.0), north 16.3/18.6 (16.0-16.6/18.4-18.8), tower parapet 15.1 (15.0-15.2), stair penthouse 20.4 + 0.45 (20.3-21.5), porte ridge 8.0 (7.8-8.1), E_part ridge 7.2 (7.2)."
+  ]
+}
