@@ -1,0 +1,2777 @@
+{
+  "asset_path": "modular/buildings/purdue_memorial_union.blend",
+  "asset_sha256": "70061a8a506bd88c0dc29e945a49b4cca263ad87c904a3f5904bb73b4fe7dd18",
+  "scene_name": "Building_purdue_memorial_union",
+  "collection_name": "Asset_purdue_memorial_union",
+  "objects_in_collection": 126,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [
+    "PMU2_L_GreatHall_Main",
+    "PMU2_L_GreatHall_Stair",
+    "PMU2_L_WestMainLounge",
+    "PMU2_L_EastMainLounge",
+    "PMU2_L_118Lounge",
+    "PMU2_L_8ElevenBistro",
+    "PMU2_L_Concourse_W",
+    "PMU2_L_Concourse_NW",
+    "PMU2_L_SouthBallroom_1",
+    "PMU2_L_SouthBallroom_2",
+    "PMU2_L_NorthBallroom",
+    "PMU2_L_Ground_Marketplace",
+    "PMU2_L_Ground_WalkOns",
+    "PMU2_L_Ground_EastTerrace",
+    "PMU2_L_Ground_Fireside",
+    "PMU2_L_Ground_StainedGlass",
+    "PMU2_L_Second_WestFac",
+    "PMU2_L_Second_Anniv",
+    "PMU2_L_Second_Degas",
+    "PMU2_L_Tower320"
+  ],
+  "total_verts": 96676,
+  "total_faces": 71142,
+  "bounds_min": [
+    -41.8,
+    -48.55,
+    -0.25
+  ],
+  "bounds_max": [
+    60.45,
+    62.8,
+    20.82
+  ],
+  "size_m": [
+    102.25,
+    111.35,
+    21.07
+  ],
+  "gis_local_x": [
+    -40.384,
+    60.091
+  ],
+  "gis_local_y": [
+    -46.316,
+    62.727
+  ],
+  "gis_max_dist_m": 7.683,
+  "gis_mean_dist_m": 0.92,
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "same_facing_zfighting_total": 504,
+  "same_facing_zfighting_pairs": {
+    "PMU2_Brick_Gothic <-> PMU2_Limestone": 246,
+    "PMU2_Brick_Gothic <-> PMU2_Roof_Membrane": 53,
+    "PMU2_Limestone_Interior <-> PMU2_Warm_Plaster": 30,
+    "PMU2_Brick_Gothic <-> PMU2_Limestone_Interior": 26,
+    "PMU2_Brick_Gothic <-> PMU2_Roof_Membrane_Dark": 18,
+    "PMU2_Limestone_Interior <-> PMU2_Quarter_Oak": 15,
+    "PMU2_Limestone <-> PMU2_Limestone_Relief": 12,
+    "PMU2_Brick_Gothic <-> PMU2_Charcoal_Slate": 12,
+    "PMU2_Quarter_Oak <-> PMU2_Warm_Plaster": 11,
+    "PMU2_Pergola_Vine <-> PMU2_Wrought_Iron": 8,
+    "PMU2_Dark_Marble <-> PMU2_Warm_Plaster": 7,
+    "PMU2_Brick_Gothic <-> PMU2_Warm_Plaster": 7,
+    "PMU2_Limestone <-> PMU2_Plaza_Concrete": 6,
+    "PMU2_Charcoal_Slate <-> PMU2_Warm_Plaster": 6,
+    "PMU2_Charcoal_Slate <-> PMU2_Limestone": 6,
+    "PMU2_Charcoal_Slate <-> PMU2_Roof_Membrane": 4,
+    "PMU2_Brick_Gothic <-> PMU2_Terrazzo_Floor": 4,
+    "PMU2_Dark_Marble <-> PMU2_Limestone_Interior": 3,
+    "PMU2_GreatHall_Floor <-> PMU2_Limestone_Interior": 3,
+    "PMU2_Hardwood_Floor <-> PMU2_Warm_Plaster": 3,
+    "PMU2_Limestone <-> PMU2_Terrazzo_Floor": 3,
+    "PMU2_Brushed_Steel <-> PMU2_Limestone_Interior": 2,
+    "PMU2_Exposed_Concrete <-> PMU2_Quarter_Oak": 2,
+    "PMU2_Limestone_Interior <-> PMU2_Terrazzo_Floor": 2,
+    "PMU2_Limestone <-> PMU2_Wrought_Iron": 2,
+    "PMU2_Dark_Walnut <-> PMU2_Lamp_Troffer": 2,
+    "PMU2_Dark_Walnut <-> PMU2_Exposed_Concrete": 2,
+    "PMU2_Limestone_Interior <-> PMU2_Lounge_Carpet": 2,
+    "PMU2_Charcoal_Slate <-> PMU2_Roof_Membrane_Dark": 1,
+    "PMU2_Roof_Membrane_Dark <-> PMU2_Warm_Plaster": 1,
+    "PMU2_Terrace_Paver <-> PMU2_Terrazzo_Floor": 1,
+    "PMU2_Brick_Gothic <-> PMU2_Quarter_Oak": 1,
+    "PMU2_Brick_Gothic <-> PMU2_Lounge_Carpet": 1,
+    "PMU2_Exposed_Concrete <-> PMU2_Lamp_Troffer": 1,
+    "PMU2_Lamp_Troffer <-> PMU2_Limestone_Interior": 1
+  },
+  "zfighting_samples": [
+    {
+      "pair": "PMU2_Limestone <-> PMU2_Plaza_Concrete",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_plaza_stone"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.368,
+      "center": [
+        10.5,
+        -43.05,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Limestone <-> PMU2_Plaza_Concrete",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_plaza_stone"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.368,
+      "center": [
+        17.8,
+        -43.05,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Limestone <-> PMU2_Plaza_Concrete",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_plaza_stone"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 4.745,
+      "center": [
+        10.3,
+        -45.53,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Limestone <-> PMU2_Plaza_Concrete",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_plaza_stone"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 4.745,
+      "center": [
+        18.0,
+        -45.53,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_WestNorthEast_stone",
+        "PMU2_Ext_WestNorthEast_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.203,
+      "center": [
+        20.77,
+        -8.45,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Limestone_Interior",
+      "objs": [
+        "PMU2_Int_Ground_stone_int",
+        "PMU2_Int_Ground_dark_marble"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 3.6,
+      "center": [
+        14.15,
+        -28.05,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Brushed_Steel <-> PMU2_Limestone_Interior",
+      "objs": [
+        "PMU2_Int_Ground_stone_int",
+        "PMU2_Int_Ground_steel"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.026,
+      "center": [
+        -31.5,
+        32.0,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Brushed_Steel <-> PMU2_Limestone_Interior",
+      "objs": [
+        "PMU2_Int_Ground_stone_int",
+        "PMU2_Int_Ground_steel"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.026,
+      "center": [
+        43.5,
+        -20.5,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        -25.3,
+        -38.8,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        -20.8,
+        -38.8,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        -16.3,
+        -38.8,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        25.2,
+        -33.2,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        28.9,
+        -33.2,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        32.6,
+        -33.2,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Dark_Marble <-> PMU2_Warm_Plaster",
+      "objs": [
+        "PMU2_Int_Ground_dark_marble",
+        "PMU2_Int_Ground_plaster"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.706,
+      "center": [
+        36.3,
+        -33.2,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Exposed_Concrete <-> PMU2_Quarter_Oak",
+      "objs": [
+        "PMU2_Int_Ground_oak",
+        "PMU2_Int_Ground_concrete_col"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.41,
+      "center": [
+        -6.0,
+        36.5,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Exposed_Concrete <-> PMU2_Quarter_Oak",
+      "objs": [
+        "PMU2_Int_Ground_oak",
+        "PMU2_Int_Ground_concrete_col"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.41,
+      "center": [
+        2.0,
+        6.0,
+        0.0
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthWest_brick",
+        "PMU2_Ext_WestNorthEast_stone"
+      ],
+      "dist_mm": 0.004,
+      "area_m2": 0.028,
+      "center": [
+        -34.95,
+        -42.65,
+        12.55
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        6.55,
+        -42.4,
+        17.47
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        6.55,
+        -34.58,
+        17.47
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        6.55,
+        -42.4,
+        18.22
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        6.55,
+        -34.58,
+        18.22
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        6.55,
+        -42.4,
+        18.97
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        6.55,
+        -34.58,
+        18.97
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        6.55,
+        -42.4,
+        19.68
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        6.55,
+        -34.58,
+        19.68
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        21.75,
+        -42.4,
+        17.47
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        21.75,
+        -34.58,
+        17.47
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        21.75,
+        -42.4,
+        18.22
+      ]
+    },
+    {
+      "pair": "PMU2_Brick_Gothic <-> PMU2_Limestone",
+      "objs": [
+        "PMU2_Ext_SouthTower_stone",
+        "PMU2_Ext_SouthTower_brick"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.087,
+      "center": [
+        21.75,
+        -34.58,
+        18.22
+      ]
+    }
+  ],
+  "glass_checked": 389,
+  "blocked_glass_count": 45,
+  "blocked_glass_samples": [
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -42.12,
+        8.24
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -42.12,
+        11.71
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -42.12,
+        13.34
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -42.12,
+        17.06
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 37.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        7.07,
+        -34.58,
+        13.44
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        7.07,
+        -34.58,
+        16.96
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 37.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        21.23,
+        -34.58,
+        13.44
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        21.23,
+        -34.58,
+        16.96
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 37.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -27.08,
+        13.64
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_SouthTower_glass",
+      "center": [
+        14.15,
+        -27.08,
+        16.76
+      ],
+      "hit_obj": "PMU2_Ext_SouthTower_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -40.08,
+        19.27,
+        4.44
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -40.08,
+        19.27,
+        8.89
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -40.08,
+        19.27,
+        11.91
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 37.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -18.01,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -14.99,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -12.01,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -8.99,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -6.01,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -2.99,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    },
+    {
+      "glass_obj": "PMU2_Ext_WestNorthEast_glass",
+      "center": [
+        -0.01,
+        56.92,
+        7.65
+      ],
+      "hit_obj": "PMU2_Ext_WestNorthEast_stone",
+      "hit_mat": "PMU2_Limestone",
+      "dist_mm": 17.5
+    }
+  ],
+  "objects": [
+    {
+      "name": "AssetRoot_purdue_memorial_union",
+      "type": "EMPTY",
+      "parent": null
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1248,
+      "faces": 936,
+      "bmin": [
+        6.55,
+        -47.41,
+        0.0
+      ],
+      "bmax": [
+        21.75,
+        -26.58,
+        20.36
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 560,
+      "faces": 420,
+      "bmin": [
+        6.55,
+        -42.57,
+        2.65
+      ],
+      "bmax": [
+        21.75,
+        -26.8,
+        20.22
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_relief",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 430,
+      "faces": 407,
+      "bmin": [
+        8.51,
+        -44.23,
+        7.18
+      ],
+      "bmax": [
+        19.79,
+        -42.19,
+        20.82
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_cream_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 808,
+      "faces": 606,
+      "bmin": [
+        7.01,
+        -42.69,
+        2.85
+      ],
+      "bmax": [
+        21.28,
+        -27.02,
+        17.1
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 80,
+      "faces": 60,
+      "bmin": [
+        7.06,
+        -42.65,
+        4.02
+      ],
+      "bmax": [
+        21.24,
+        -27.06,
+        17.06
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 176,
+      "faces": 120,
+      "bmin": [
+        9.91,
+        -47.15,
+        2.35
+      ],
+      "bmax": [
+        18.39,
+        -42.53,
+        5.55
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_plaza_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        8.65,
+        -48.55,
+        0.0
+      ],
+      "bmax": [
+        19.65,
+        -43.7,
+        1.35
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 620,
+      "faces": 700,
+      "bmin": [
+        9.8,
+        -47.21,
+        5.43
+      ],
+      "bmax": [
+        18.5,
+        -46.19,
+        6.06
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthTower_membrane",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        7.35,
+        -41.8,
+        18.3
+      ],
+      "bmax": [
+        20.95,
+        -27.35,
+        18.6
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 4016,
+      "faces": 3012,
+      "bmin": [
+        21.5,
+        -44.45,
+        0.0
+      ],
+      "bmax": [
+        60.45,
+        -12.46,
+        16.92
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1290,
+      "faces": 969,
+      "bmin": [
+        21.5,
+        -42.0,
+        3.63
+      ],
+      "bmax": [
+        60.05,
+        -12.6,
+        16.75
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_cream_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 3608,
+      "faces": 2706,
+      "bmin": [
+        22.1,
+        -41.84,
+        0.02
+      ],
+      "bmax": [
+        59.9,
+        -14.45,
+        13.37
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 64,
+      "faces": 48,
+      "bmin": [
+        23.21,
+        -37.42,
+        0.97
+      ],
+      "bmax": [
+        30.89,
+        -37.09,
+        3.25
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 360,
+      "faces": 270,
+      "bmin": [
+        22.14,
+        -41.79,
+        0.4
+      ],
+      "bmax": [
+        59.84,
+        -14.49,
+        13.31
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_relief",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 32,
+      "faces": 24,
+      "bmin": [
+        24.96,
+        -37.34,
+        11.77
+      ],
+      "bmax": [
+        36.54,
+        -37.08,
+        12.23
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        25.13,
+        -37.38,
+        2.72
+      ],
+      "bmax": [
+        28.97,
+        -37.18,
+        3.16
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_terrace_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        21.6,
+        -43.2,
+        -0.2
+      ],
+      "bmax": [
+        40.0,
+        -37.1,
+        0.0
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_slate",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 50,
+      "faces": 39,
+      "bmin": [
+        21.5,
+        -41.6,
+        12.21
+      ],
+      "bmax": [
+        60.35,
+        -12.5,
+        16.2
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_awning",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        39.05,
+        -40.75,
+        2.55
+      ],
+      "bmax": [
+        40.06,
+        -38.25,
+        3.05
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthEast_membrane_dark",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        21.5,
+        -31.8,
+        12.2
+      ],
+      "bmax": [
+        46.8,
+        -12.6,
+        12.45
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 3056,
+      "faces": 2226,
+      "bmin": [
+        -35.62,
+        -48.1,
+        0.0
+      ],
+      "bmax": [
+        6.8,
+        -38.7,
+        16.41
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1182,
+      "faces": 889,
+      "bmin": [
+        -35.5,
+        -42.65,
+        0.72
+      ],
+      "bmax": [
+        6.8,
+        -38.75,
+        16.25
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_cream_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2240,
+      "faces": 1680,
+      "bmin": [
+        -34.4,
+        -42.5,
+        0.02
+      ],
+      "bmax": [
+        5.75,
+        -38.91,
+        13.37
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 216,
+      "faces": 162,
+      "bmin": [
+        -34.36,
+        -42.44,
+        0.4
+      ],
+      "bmax": [
+        5.71,
+        -38.96,
+        13.31
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 728,
+      "faces": 546,
+      "bmin": [
+        -27.69,
+        -45.35,
+        0.0
+      ],
+      "bmax": [
+        5.71,
+        -41.85,
+        4.81
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_membrane_dark",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        -11.05,
+        -41.35,
+        8.65
+      ],
+      "bmax": [
+        6.8,
+        -39.2,
+        8.95
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_slate",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 68,
+      "faces": 54,
+      "bmin": [
+        -35.6,
+        -42.25,
+        12.11
+      ],
+      "bmax": [
+        6.8,
+        -26.8,
+        16.2
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_terrace_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        -35.5,
+        -46.8,
+        -0.2
+      ],
+      "bmax": [
+        6.7,
+        -41.8,
+        0.0
+      ]
+    },
+    {
+      "name": "PMU2_Ext_SouthWest_vine_green",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 48,
+      "faces": 36,
+      "bmin": [
+        -23.2,
+        -45.35,
+        0.45
+      ],
+      "bmax": [
+        -8.3,
+        -44.97,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_stone",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 7664,
+      "faces": 5748,
+      "bmin": [
+        -41.8,
+        -42.65,
+        0.0
+      ],
+      "bmax": [
+        21.45,
+        62.8,
+        16.48
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2794,
+      "faces": 2097,
+      "bmin": [
+        -40.35,
+        -42.2,
+        0.0
+      ],
+      "bmax": [
+        21.35,
+        62.7,
+        16.35
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_cream_frame",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 6000,
+      "faces": 4500,
+      "bmin": [
+        -40.15,
+        -39.75,
+        0.02
+      ],
+      "bmax": [
+        21.18,
+        62.55,
+        15.15
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 662,
+      "faces": 497,
+      "bmin": [
+        -40.09,
+        -39.71,
+        0.4
+      ],
+      "bmax": [
+        21.14,
+        62.49,
+        15.11
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_membrane",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -39.8,
+        -26.8,
+        12.15
+      ],
+      "bmax": [
+        21.35,
+        41.2,
+        15.8
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_slate",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 96,
+      "faces": 76,
+      "bmin": [
+        -35.75,
+        -26.8,
+        12.19
+      ],
+      "bmax": [
+        17.1,
+        62.8,
+        15.65
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -23.57,
+        -23.8,
+        0.97
+      ],
+      "bmax": [
+        41.3,
+        62.75,
+        14.18
+      ]
+    },
+    {
+      "name": "PMU2_Ext_WestNorthEast_steel",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 24,
+      "faces": 18,
+      "bmin": [
+        -18.5,
+        -24.0,
+        12.45
+      ],
+      "bmax": [
+        41.5,
+        32.0,
+        14.0
+      ]
+    },
+    {
+      "name": "PMU2_Int_Slabs_terrazzo",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 264,
+      "faces": 198,
+      "bmin": [
+        -39.9,
+        -42.1,
+        -0.25
+      ],
+      "bmax": [
+        59.6,
+        62.3,
+        8.1
+      ]
+    },
+    {
+      "name": "PMU2_Int_Slabs_gh_floor",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        7.2,
+        -41.8,
+        3.45
+      ],
+      "bmax": [
+        21.1,
+        -26.8,
+        3.75
+      ]
+    },
+    {
+      "name": "PMU2_Int_Slabs_carpet_lounge",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 80,
+      "faces": 60,
+      "bmin": [
+        -35.0,
+        -42.1,
+        3.45
+      ],
+      "bmax": [
+        59.6,
+        -12.9,
+        8.1
+      ]
+    },
+    {
+      "name": "PMU2_Int_Slabs_wood_floor",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -20.0,
+        -41.8,
+        3.45
+      ],
+      "bmax": [
+        59.6,
+        56.7,
+        12.9
+      ]
+    },
+    {
+      "name": "PMU2_Int_Slabs_plaster",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 32,
+      "faces": 24,
+      "bmin": [
+        -35.0,
+        -42.1,
+        12.15
+      ],
+      "bmax": [
+        59.6,
+        56.7,
+        12.33
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_stone_int",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 168,
+      "faces": 126,
+      "bmin": [
+        -33.0,
+        -28.3,
+        -0.12
+      ],
+      "bmax": [
+        45.0,
+        33.5,
+        12.15
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_dark_marble",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 360,
+      "faces": 270,
+      "bmin": [
+        -34.5,
+        -39.3,
+        0.0
+      ],
+      "bmax": [
+        54.64,
+        51.16,
+        3.47
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_plaster",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 176,
+      "faces": 132,
+      "bmin": [
+        -35.0,
+        -39.22,
+        0.0
+      ],
+      "bmax": [
+        36.72,
+        56.5,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_stained_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        11.75,
+        -28.15,
+        1.35
+      ],
+      "bmax": [
+        16.55,
+        -27.95,
+        3.1
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 4968,
+      "faces": 3664,
+      "bmin": [
+        -28.65,
+        -40.52,
+        0.0
+      ],
+      "bmax": [
+        37.94,
+        43.8,
+        3.2
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_oak",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2448,
+      "faces": 1836,
+      "bmin": [
+        -34.6,
+        -40.62,
+        0.0
+      ],
+      "bmax": [
+        54.5,
+        51.1,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_bronze",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 144,
+      "faces": 108,
+      "bmin": [
+        11.87,
+        -25.5,
+        0.12
+      ],
+      "bmax": [
+        16.43,
+        -20.5,
+        4.36
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_lamp_day",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 312,
+      "faces": 234,
+      "bmin": [
+        -32.8,
+        -32.3,
+        2.87
+      ],
+      "bmax": [
+        53.8,
+        50.78,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_walnut",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 332,
+      "faces": 228,
+      "bmin": [
+        -33.34,
+        -40.31,
+        0.0
+      ],
+      "bmax": [
+        54.64,
+        51.16,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 140,
+      "faces": 84,
+      "bmin": [
+        -27.6,
+        -40.3,
+        2.37
+      ],
+      "bmax": [
+        34.6,
+        -34.7,
+        2.43
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_gold",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 116,
+      "faces": 80,
+      "bmin": [
+        -34.28,
+        -40.22,
+        0.55
+      ],
+      "bmax": [
+        34.51,
+        -16.38,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_hearth",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        15.36,
+        -8.65,
+        0.12
+      ],
+      "bmax": [
+        15.52,
+        -7.35,
+        0.85
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_carpet_lounge",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        9.9,
+        -9.9,
+        0.0
+      ],
+      "bmax": [
+        14.5,
+        -6.1,
+        0.02
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_leather",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 96,
+      "faces": 72,
+      "bmin": [
+        10.96,
+        -9.56,
+        0.12
+      ],
+      "bmax": [
+        13.44,
+        -6.4,
+        0.92
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_concrete_col",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 240,
+      "faces": 180,
+      "bmin": [
+        -24.32,
+        -14.32,
+        0.0
+      ],
+      "bmax": [
+        8.32,
+        36.32,
+        3.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_Ground_steel",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 48,
+      "faces": 36,
+      "bmin": [
+        -30.02,
+        -21.15,
+        0.0
+      ],
+      "bmax": [
+        45.04,
+        32.65,
+        10.35
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_stone_int",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1848,
+      "faces": 1386,
+      "bmin": [
+        6.93,
+        -41.8,
+        2.73
+      ],
+      "bmax": [
+        21.37,
+        -19.2,
+        12.55
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_oak",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 144,
+      "faces": 108,
+      "bmin": [
+        7.8,
+        -41.8,
+        2.85
+      ],
+      "bmax": [
+        20.4,
+        -19.65,
+        11.05
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_bronze",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2490,
+      "faces": 1814,
+      "bmin": [
+        8.22,
+        -39.36,
+        3.86
+      ],
+      "bmax": [
+        20.08,
+        -19.7,
+        10.6
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_glass",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        7.85,
+        -35.25,
+        4.7
+      ],
+      "bmax": [
+        15.53,
+        -31.22,
+        10.9
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_plaster",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 104,
+      "faces": 78,
+      "bmin": [
+        7.35,
+        -41.8,
+        3.75
+      ],
+      "bmax": [
+        20.95,
+        -26.8,
+        12.63
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_gold",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 188,
+      "faces": 164,
+      "bmin": [
+        10.49,
+        -41.8,
+        3.75
+      ],
+      "bmax": [
+        17.81,
+        -26.8,
+        11.93
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_burgundy",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 96,
+      "faces": 72,
+      "bmin": [
+        7.75,
+        -41.2,
+        12.36
+      ],
+      "bmax": [
+        20.55,
+        -27.2,
+        12.42
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 272,
+      "faces": 198,
+      "bmin": [
+        8.67,
+        -35.25,
+        9.2
+      ],
+      "bmax": [
+        19.63,
+        -33.35,
+        12.37
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 864,
+      "faces": 540,
+      "bmin": [
+        8.59,
+        -35.31,
+        9.34
+      ],
+      "bmax": [
+        19.71,
+        -33.29,
+        10.82
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_model_green",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        12.83,
+        -35.12,
+        4.67
+      ],
+      "bmax": [
+        15.47,
+        -31.28,
+        4.73
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_brick",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        13.25,
+        -34.25,
+        4.73
+      ],
+      "bmax": [
+        14.93,
+        -32.12,
+        5.18
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_flag_us",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        12.04,
+        -35.3,
+        5.3
+      ],
+      "bmax": [
+        12.16,
+        -34.75,
+        7.2
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_flag_in",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8,
+      "faces": 6,
+      "bmin": [
+        16.14,
+        -35.3,
+        5.3
+      ],
+      "bmax": [
+        16.26,
+        -34.75,
+        7.2
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_walnut",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        13.8,
+        -40.88,
+        4.8
+      ],
+      "bmax": [
+        20.45,
+        -25.1,
+        7.1
+      ]
+    },
+    {
+      "name": "PMU2_Int_GreatHall_lamp_day",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 24,
+      "faces": 14,
+      "bmin": [
+        13.87,
+        -25.7,
+        6.42
+      ],
+      "bmax": [
+        14.43,
+        -25.14,
+        6.95
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_stone_int",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2960,
+      "faces": 2220,
+      "bmin": [
+        -35.02,
+        -35.3,
+        -0.12
+      ],
+      "bmax": [
+        44.6,
+        49.28,
+        8.1
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_lamp_day",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 168,
+      "faces": 126,
+      "bmin": [
+        -28.1,
+        -25.1,
+        7.72
+      ],
+      "bmax": [
+        38.9,
+        52.8,
+        7.8
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_oak",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1048,
+      "faces": 786,
+      "bmin": [
+        -34.82,
+        -39.8,
+        3.75
+      ],
+      "bmax": [
+        57.48,
+        56.5,
+        7.2
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_plaster",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2224,
+      "faces": 1668,
+      "bmin": [
+        -35.0,
+        -39.8,
+        3.75
+      ],
+      "bmax": [
+        40.0,
+        56.82,
+        12.32
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_walnut",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 8664,
+      "faces": 6342,
+      "bmin": [
+        -32.69,
+        -35.51,
+        3.75
+      ],
+      "bmax": [
+        56.5,
+        56.85,
+        12.37
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_fabric_navy",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 3008,
+      "faces": 2256,
+      "bmin": [
+        -31.01,
+        -17.97,
+        4.17
+      ],
+      "bmax": [
+        8.89,
+        54.09,
+        4.65
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 4124,
+      "faces": 3038,
+      "bmin": [
+        -34.18,
+        -36.3,
+        0.13
+      ],
+      "bmax": [
+        57.44,
+        49.81,
+        11.85
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_dark_marble",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 32,
+      "faces": 24,
+      "bmin": [
+        -34.32,
+        -34.35,
+        3.8
+      ],
+      "bmax": [
+        56.6,
+        -21.4,
+        5.2
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_hearth",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 24,
+      "faces": 18,
+      "bmin": [
+        -34.22,
+        -34.15,
+        3.87
+      ],
+      "bmax": [
+        39.12,
+        -31.35,
+        4.6
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_carpet_lounge",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 56,
+      "faces": 42,
+      "bmin": [
+        -33.8,
+        -35.9,
+        3.76
+      ],
+      "bmax": [
+        36.8,
+        21.2,
+        3.78
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_leather",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 752,
+      "faces": 554,
+      "bmin": [
+        -32.74,
+        -35.56,
+        3.87
+      ],
+      "bmax": [
+        55.78,
+        20.9,
+        4.67
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_bronze",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 5616,
+      "faces": 3690,
+      "bmin": [
+        -28.64,
+        -35.58,
+        6.6
+      ],
+      "bmax": [
+        56.58,
+        49.88,
+        10.35
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 3822,
+      "faces": 2670,
+      "bmin": [
+        -28.62,
+        -35.64,
+        6.72
+      ],
+      "bmax": [
+        56.63,
+        49.87,
+        10.53
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_gold",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 32,
+      "faces": 20,
+      "bmin": [
+        -5.23,
+        35.77,
+        4.6
+      ],
+      "bmax": [
+        5.23,
+        35.83,
+        7.6
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_flag_us",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -36.35,
+        16.0,
+        5.75
+      ],
+      "bmax": [
+        -5.05,
+        36.4,
+        7.65
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_flag_in",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -36.35,
+        16.0,
+        5.75
+      ],
+      "bmax": [
+        5.35,
+        36.4,
+        7.65
+      ]
+    },
+    {
+      "name": "PMU2_Int_FirstFloor_linen",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 832,
+      "faces": 468,
+      "bmin": [
+        -16.42,
+        3.58,
+        3.78
+      ],
+      "bmax": [
+        8.42,
+        53.72,
+        4.49
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_plaster",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 432,
+      "faces": 324,
+      "bmin": [
+        -35.0,
+        -27.0,
+        8.1
+      ],
+      "bmax": [
+        46.0,
+        56.5,
+        12.15
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_oak",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 216,
+      "faces": 162,
+      "bmin": [
+        -34.82,
+        -39.8,
+        8.1
+      ],
+      "bmax": [
+        59.32,
+        49.7,
+        13.68
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_stone_int",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 160,
+      "faces": 120,
+      "bmin": [
+        -35.02,
+        -35.3,
+        7.98
+      ],
+      "bmax": [
+        59.52,
+        -20.5,
+        12.9
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_dark_marble",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        -34.32,
+        -34.35,
+        8.15
+      ],
+      "bmax": [
+        58.82,
+        -30.15,
+        9.55
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_hearth",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 16,
+      "faces": 12,
+      "bmin": [
+        -34.22,
+        -34.15,
+        8.22
+      ],
+      "bmax": [
+        58.72,
+        -30.35,
+        8.95
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_carpet_lounge",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 40,
+      "faces": 30,
+      "bmin": [
+        -29.8,
+        -35.4,
+        8.1
+      ],
+      "bmax": [
+        55.3,
+        -25.1,
+        8.12
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_walnut",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 872,
+      "faces": 654,
+      "bmin": [
+        -31.38,
+        -35.01,
+        8.1
+      ],
+      "bmax": [
+        54.19,
+        49.45,
+        13.62
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_leather",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 480,
+      "faces": 360,
+      "bmin": [
+        -28.74,
+        -35.06,
+        8.22
+      ],
+      "bmax": [
+        54.24,
+        -25.4,
+        9.02
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_iron",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 2512,
+      "faces": 1872,
+      "bmin": [
+        -31.27,
+        -35.62,
+        8.1
+      ],
+      "bmax": [
+        53.53,
+        50.12,
+        18.25
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_bronze",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1856,
+      "faces": 1274,
+      "bmin": [
+        -28.1,
+        -35.3,
+        9.22
+      ],
+      "bmax": [
+        53.6,
+        -12.04,
+        17.03
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_lamp_warm",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1056,
+      "faces": 660,
+      "bmin": [
+        -28.09,
+        -35.28,
+        11.11
+      ],
+      "bmax": [
+        53.59,
+        -26.44,
+        17.21
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_gold",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 24,
+      "faces": 18,
+      "bmin": [
+        -0.65,
+        -6.4,
+        9.35
+      ],
+      "bmax": [
+        7.05,
+        -6.3,
+        10.55
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_burgundy",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 24,
+      "faces": 18,
+      "bmin": [
+        -0.55,
+        -6.42,
+        9.45
+      ],
+      "bmax": [
+        6.95,
+        -6.36,
+        10.45
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_fabric_navy",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 1024,
+      "faces": 768,
+      "bmin": [
+        -31.31,
+        -35.67,
+        8.52
+      ],
+      "bmax": [
+        32.81,
+        50.17,
+        13.8
+      ]
+    },
+    {
+      "name": "PMU2_Int_SecondFloor_lamp_day",
+      "type": "MESH",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "verts": 104,
+      "faces": 78,
+      "bmin": [
+        -30.7,
+        -32.35,
+        12.09
+      ],
+      "bmax": [
+        38.75,
+        49.35,
+        12.15
+      ]
+    },
+    {
+      "name": "PMU2_L_GreatHall_Main",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 520.0,
+      "loc": [
+        14.15,
+        -34.3,
+        11.4
+      ]
+    },
+    {
+      "name": "PMU2_L_GreatHall_Stair",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 340.0,
+      "loc": [
+        14.15,
+        -22.5,
+        11.2
+      ]
+    },
+    {
+      "name": "PMU2_L_WestMainLounge",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        -24.0,
+        -33.5,
+        7.4
+      ]
+    },
+    {
+      "name": "PMU2_L_EastMainLounge",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        -2.0,
+        -34.0,
+        7.4
+      ]
+    },
+    {
+      "name": "PMU2_L_118Lounge",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        30.5,
+        -32.0,
+        7.4
+      ]
+    },
+    {
+      "name": "PMU2_L_8ElevenBistro",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        52.5,
+        -31.5,
+        7.4
+      ]
+    },
+    {
+      "name": "PMU2_L_Concourse_W",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        -12.0,
+        -24.6,
+        7.5
+      ]
+    },
+    {
+      "name": "PMU2_L_Concourse_NW",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        -21.8,
+        12.0,
+        7.5
+      ]
+    },
+    {
+      "name": "PMU2_L_SouthBallroom_1",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 750.0,
+      "loc": [
+        0.0,
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "name": "PMU2_L_SouthBallroom_2",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 750.0,
+      "loc": [
+        0.0,
+        26.0,
+        11.0
+      ]
+    },
+    {
+      "name": "PMU2_L_NorthBallroom",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 750.0,
+      "loc": [
+        -4.0,
+        49.0,
+        11.0
+      ]
+    },
+    {
+      "name": "PMU2_L_Ground_Marketplace",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 320.0,
+      "loc": [
+        -8.0,
+        6.0,
+        3.25
+      ]
+    },
+    {
+      "name": "PMU2_L_Ground_WalkOns",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        -22.0,
+        -36.0,
+        3.25
+      ]
+    },
+    {
+      "name": "PMU2_L_Ground_EastTerrace",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        30.0,
+        -32.0,
+        3.25
+      ]
+    },
+    {
+      "name": "PMU2_L_Ground_Fireside",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        12.0,
+        -8.0,
+        3.25
+      ]
+    },
+    {
+      "name": "PMU2_L_Ground_StainedGlass",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 180.0,
+      "loc": [
+        14.15,
+        -24.0,
+        3.2
+      ]
+    },
+    {
+      "name": "PMU2_L_Second_WestFac",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        -23.0,
+        -33.5,
+        11.8
+      ]
+    },
+    {
+      "name": "PMU2_L_Second_Anniv",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        53.0,
+        -31.0,
+        11.8
+      ]
+    },
+    {
+      "name": "PMU2_L_Second_Degas",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 220.0,
+      "loc": [
+        3.2,
+        -12.2,
+        11.8
+      ]
+    },
+    {
+      "name": "PMU2_L_Tower320",
+      "type": "LIGHT",
+      "parent": "AssetRoot_purdue_memorial_union",
+      "light_type": "AREA",
+      "energy": 340.0,
+      "loc": [
+        14.15,
+        -34.5,
+        17.6
+      ]
+    }
+  ]
+}

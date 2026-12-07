@@ -1,0 +1,30 @@
+{
+  "asset_path": "modular\\buildings\\massing_wang_hall_wang_0dac5ab.blend",
+  "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
+  "collection_found": true,
+  "collection_name": "Asset_massing_wang_hall_wang_0dac5ab",
+  "scene_name": "Building_massing_wang_hall_wang_0dac5ab",
+  "total_scene_objects": 133,
+  "collection_objects": 133,
+  "leaked_objects": 0,
+  "packed_images": [
+    "WANG_Mondrian_Tile_Tex"
+  ],
+  "unpacked_external_images": [],
+  "bounds_min": [
+    -46.6833,
+    -49.9616,
+    0.0
+  ],
+  "bounds_max": [
+    46.5709,
+    50.0287,
+    25.23
+  ],
+  "size_m": [
+    93.2542,
+    99.9903,
+    25.23
+  ],
+  "blender": "5.3.0"
+}

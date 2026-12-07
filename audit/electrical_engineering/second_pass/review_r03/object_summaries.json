@@ -1,0 +1,6899 @@
+[
+  {
+    "name": "BHEE_Sign_ElectricalEngineering.001",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1412,
+    "faces": 987,
+    "min": [
+      15.537,
+      23.126,
+      11.798
+    ],
+    "max": [
+      26.443,
+      36.488,
+      12.302
+    ],
+    "materials": [
+      "BHEE_IncisedStone"
+    ]
+  },
+  {
+    "name": "BHEE_Sign_BrownFamilyHall.001",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1556,
+    "faces": 1091,
+    "min": [
+      18.659,
+      26.979,
+      4.815
+    ],
+    "max": [
+      23.28,
+      32.622,
+      5.053
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Sign_DuncanLab.001",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 2096,
+    "faces": 1512,
+    "min": [
+      32.239,
+      -43.805,
+      10.859
+    ],
+    "max": [
+      42.616,
+      -35.336,
+      11.223
+    ],
+    "materials": [
+      "BHEE_IncisedStone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Aud_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 124,
+    "faces": 174,
+    "min": [
+      -17.851,
+      -5.026,
+      0.0
+    ],
+    "max": [
+      17.538,
+      29.934,
+      9.4
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Aud_Roof_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -3.006,
+      9.676,
+      9.0
+    ],
+    "max": [
+      1.918,
+      14.6,
+      9.55
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Aud_Roof_mem_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -17.851,
+      -5.026,
+      8.75
+    ],
+    "max": [
+      17.538,
+      29.934,
+      9.0
+    ],
+    "materials": [
+      "BHEE_MembraneDark"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Aud_Roof_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 20,
+    "faces": 18,
+    "min": [
+      -17.992,
+      -5.167,
+      9.4
+    ],
+    "max": [
+      17.601,
+      30.011,
+      9.55
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Arch_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 124,
+    "faces": 102,
+    "min": [
+      14.977,
+      -27.44,
+      0.0
+    ],
+    "max": [
+      20.837,
+      -20.285,
+      2.033
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Arch_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 63,
+    "faces": 21,
+    "min": [
+      15.027,
+      -27.392,
+      0.065
+    ],
+    "max": [
+      20.779,
+      -20.34,
+      3.09
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Arch_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      17.34,
+      -24.569,
+      0.98
+    ],
+    "max": [
+      18.567,
+      -23.081,
+      1.04
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Arch_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 244,
+    "faces": 273,
+    "min": [
+      14.869,
+      -27.586,
+      0.0
+    ],
+    "max": [
+      21.177,
+      -19.95,
+      3.4
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_NE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 290,
+    "faces": 332,
+    "min": [
+      14.004,
+      -28.577,
+      0.0
+    ],
+    "max": [
+      21.803,
+      -19.155,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Roof_mem_light",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      3.681,
+      -36.996,
+      10.45
+    ],
+    "max": [
+      21.803,
+      -19.155,
+      10.7
+    ],
+    "materials": [
+      "BHEE_MembraneLight"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_SW_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 110,
+    "faces": 157,
+    "min": [
+      3.681,
+      -36.996,
+      0.0
+    ],
+    "max": [
+      11.48,
+      -27.573,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Trim_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      14.55,
+      -28.04,
+      3.82
+    ],
+    "max": [
+      21.643,
+      -19.375,
+      9.9
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Trim_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      16.93,
+      -25.129,
+      2.4
+    ],
+    "max": [
+      19.475,
+      -22.104,
+      2.96
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Trim_ext_lamp",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      16.979,
+      -25.094,
+      2.52
+    ],
+    "max": [
+      19.447,
+      -22.132,
+      2.86
+    ],
+    "materials": [
+      "BHEE_Ext_Lamp"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      3.573,
+      -37.084,
+      3.45
+    ],
+    "max": [
+      21.919,
+      -19.06,
+      11.51
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Walk_concrete",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      17.182,
+      -24.804,
+      -0.06
+    ],
+    "max": [
+      29.801,
+      -13.786,
+      0.02
+    ],
+    "materials": [
+      "BHEE_Concrete"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 440,
+    "faces": 378,
+    "min": [
+      4.357,
+      -36.214,
+      0.0
+    ],
+    "max": [
+      20.811,
+      -20.316,
+      9.85
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      4.411,
+      -36.16,
+      0.039
+    ],
+    "max": [
+      20.757,
+      -20.37,
+      9.811
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Conn_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 56,
+    "faces": 42,
+    "min": [
+      4.105,
+      -36.44,
+      3.92
+    ],
+    "max": [
+      21.063,
+      -20.09,
+      4.355
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_NE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 544,
+    "faces": 896,
+    "min": [
+      -0.917,
+      7.6,
+      0.0
+    ],
+    "max": [
+      21.241,
+      34.629,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_NW_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 564,
+    "faces": 916,
+    "min": [
+      -33.224,
+      8.229,
+      0.0
+    ],
+    "max": [
+      -0.917,
+      34.692,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_SE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 564,
+    "faces": 916,
+    "min": [
+      -11.128,
+      -18.863,
+      0.0
+    ],
+    "max": [
+      21.178,
+      7.6,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -32.958,
+      -18.537,
+      11.65
+    ],
+    "max": [
+      20.916,
+      34.367,
+      11.95
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 3712,
+    "faces": 3300,
+    "min": [
+      -30.84,
+      -16.871,
+      0.65
+    ],
+    "max": [
+      20.367,
+      33.984,
+      14.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 688,
+    "faces": 516,
+    "min": [
+      -30.792,
+      -16.825,
+      0.689
+    ],
+    "max": [
+      20.319,
+      33.937,
+      14.511
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Court_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 688,
+    "faces": 516,
+    "min": [
+      -30.889,
+      -16.906,
+      0.52
+    ],
+    "max": [
+      20.417,
+      34.019,
+      12.905
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_NE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      39.82,
+      -27.894,
+      0.0
+    ],
+    "max": [
+      51.816,
+      -13.326,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_NW_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 134,
+    "min": [
+      11.139,
+      -37.337,
+      0.0
+    ],
+    "max": [
+      40.439,
+      -13.326,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Portal_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      35.522,
+      -42.532,
+      0.0
+    ],
+    "max": [
+      40.414,
+      -37.997,
+      2.3
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Portal_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 248,
+    "faces": 178,
+    "min": [
+      34.413,
+      -44.132,
+      0.25
+    ],
+    "max": [
+      42.472,
+      -37.559,
+      3.85
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Portal_ext_lamp",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 20,
+    "min": [
+      36.955,
+      -42.272,
+      3.85
+    ],
+    "max": [
+      40.119,
+      -39.652,
+      4.2
+    ],
+    "materials": [
+      "BHEE_Ext_Lamp"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Portal_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 150,
+    "faces": 137,
+    "min": [
+      33.322,
+      -44.158,
+      0.0
+    ],
+    "max": [
+      42.488,
+      -36.216,
+      6.55
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_SE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 140,
+    "faces": 202,
+    "min": [
+      22.516,
+      -51.286,
+      0.0
+    ],
+    "max": [
+      51.816,
+      -27.275,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_SW_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 26,
+    "min": [
+      11.139,
+      -51.286,
+      0.0
+    ],
+    "max": [
+      23.135,
+      -36.718,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Trim_copper",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 10,
+    "min": [
+      38.27,
+      -14.677,
+      0.0
+    ],
+    "max": [
+      38.44,
+      -14.508,
+      12.45
+    ],
+    "materials": [
+      "BHEE_CopperDownspout"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Trim_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      20.414,
+      -49.757,
+      0.0
+    ],
+    "max": [
+      21.818,
+      -48.067,
+      2.35
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Trim_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      33.792,
+      -42.326,
+      0.9
+    ],
+    "max": [
+      46.316,
+      -19.725,
+      12.35
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 232,
+    "faces": 174,
+    "min": [
+      10.965,
+      -51.519,
+      2.35
+    ],
+    "max": [
+      52.032,
+      -13.152,
+      11.55
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 318,
+    "min": [
+      24.537,
+      -47.045,
+      2.4
+    ],
+    "max": [
+      46.664,
+      -24.266,
+      10.45
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      24.591,
+      -46.976,
+      2.439
+    ],
+    "max": [
+      46.597,
+      -24.32,
+      10.411
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Dunc_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      24.311,
+      -47.282,
+      2.82
+    ],
+    "max": [
+      46.878,
+      -24.014,
+      6.655
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_FID109_Canopy_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -0.356,
+      -39.106,
+      0.0
+    ],
+    "max": [
+      8.373,
+      -31.994,
+      3.55
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_FID109_Canopy_concrete",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 40,
+    "min": [
+      -0.549,
+      -39.086,
+      -0.08
+    ],
+    "max": [
+      10.644,
+      -30.012,
+      4.3
+    ],
+    "materials": [
+      "BHEE_Concrete"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_FID109_Rail_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 168,
+    "faces": 98,
+    "min": [
+      -0.573,
+      -39.109,
+      4.3
+    ],
+    "max": [
+      10.644,
+      -30.012,
+      5.35
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Lightwell_concrete",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 20,
+    "faces": 18,
+    "min": [
+      -21.996,
+      -9.591,
+      -0.1
+    ],
+    "max": [
+      20.9,
+      34.351,
+      0.0
+    ],
+    "materials": [
+      "BHEE_Concrete"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1264,
+    "faces": 2054,
+    "min": [
+      -0.867,
+      3.2,
+      0.0
+    ],
+    "max": [
+      42.238,
+      55.911,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Entry_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 200,
+    "faces": 136,
+    "min": [
+      18.678,
+      26.178,
+      0.0
+    ],
+    "max": [
+      27.374,
+      36.751,
+      4.28
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Entry_ext_lamp",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 20,
+    "min": [
+      18.717,
+      26.217,
+      3.55
+    ],
+    "max": [
+      27.334,
+      36.711,
+      4.1
+    ],
+    "materials": [
+      "BHEE_Ext_Lamp"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Entry_paver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      19.291,
+      26.806,
+      -0.06
+    ],
+    "max": [
+      30.984,
+      39.567,
+      0.02
+    ],
+    "materials": [
+      "BHEE_BrickPaver"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Entry_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 20,
+    "faces": 18,
+    "min": [
+      17.497,
+      25.576,
+      0.0
+    ],
+    "max": [
+      26.579,
+      35.741,
+      0.48
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Portal_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 126,
+    "min": [
+      17.867,
+      26.141,
+      0.48
+    ],
+    "max": [
+      23.395,
+      32.881,
+      3.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Portal_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      17.949,
+      26.228,
+      0.72
+    ],
+    "max": [
+      23.298,
+      32.781,
+      3.49
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Portal_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      18.461,
+      26.841,
+      1.44
+    ],
+    "max": [
+      22.894,
+      32.257,
+      1.8
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Portal_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 168,
+    "faces": 126,
+    "min": [
+      17.709,
+      25.904,
+      0.48
+    ],
+    "max": [
+      24.247,
+      33.718,
+      4.53
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Trim_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 160,
+    "faces": 120,
+    "min": [
+      0.571,
+      4.829,
+      3.15
+    ],
+    "max": [
+      41.203,
+      54.61,
+      11.2
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 238,
+    "faces": 180,
+    "min": [
+      -0.592,
+      3.403,
+      0.0
+    ],
+    "max": [
+      42.428,
+      56.087,
+      12.58
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 3160,
+    "faces": 2790,
+    "min": [
+      1.207,
+      5.685,
+      0.55
+    ],
+    "max": [
+      40.172,
+      53.432,
+      14.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 560,
+    "faces": 420,
+    "min": [
+      1.253,
+      5.733,
+      0.589
+    ],
+    "max": [
+      40.118,
+      53.378,
+      14.511
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Win_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      24.557,
+      21.483,
+      5.967
+    ],
+    "max": [
+      27.298,
+      24.821,
+      6.885
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NE_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 560,
+    "faces": 420,
+    "min": [
+      1.172,
+      5.636,
+      0.42
+    ],
+    "max": [
+      40.424,
+      53.658,
+      12.905
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 760,
+    "faces": 1266,
+    "min": [
+      -43.349,
+      20.644,
+      0.0
+    ],
+    "max": [
+      -0.247,
+      55.911,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Bridge_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      -17.476,
+      43.226,
+      7.3
+    ],
+    "max": [
+      -13.196,
+      47.29,
+      11.2
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Bridge_eave_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -17.602,
+      43.169,
+      11.2
+    ],
+    "max": [
+      -13.126,
+      47.416,
+      11.55
+    ],
+    "materials": [
+      "BHEE_EaveCornice"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Bridge_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -17.438,
+      43.251,
+      7.75
+    ],
+    "max": [
+      -13.227,
+      47.257,
+      11.2
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Trim_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 90,
+    "min": [
+      -43.142,
+      21.184,
+      3.15
+    ],
+    "max": [
+      -0.978,
+      55.601,
+      11.2
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Trim_copper",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 10,
+    "min": [
+      -0.983,
+      55.729,
+      0.0
+    ],
+    "max": [
+      -0.813,
+      55.898,
+      15.2
+    ],
+    "materials": [
+      "BHEE_CopperDownspout"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 152,
+    "faces": 114,
+    "min": [
+      -43.525,
+      20.919,
+      0.0
+    ],
+    "max": [
+      -0.451,
+      56.101,
+      12.58
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 2416,
+    "faces": 2142,
+    "min": [
+      -41.909,
+      21.871,
+      0.55
+    ],
+    "max": [
+      -1.896,
+      54.528,
+      14.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 440,
+    "faces": 330,
+    "min": [
+      -41.854,
+      21.917,
+      0.589
+    ],
+    "max": [
+      -1.944,
+      54.474,
+      14.511
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_NW_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 440,
+    "faces": 330,
+    "min": [
+      -42.135,
+      21.835,
+      0.42
+    ],
+    "max": [
+      -1.846,
+      54.78,
+      12.905
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_RoofMech_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 152,
+    "faces": 114,
+    "min": [
+      -5.173,
+      -25.499,
+      18.2
+    ],
+    "max": [
+      7.907,
+      -12.662,
+      19.15
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_RoofMech_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 76,
+    "faces": 54,
+    "min": [
+      -33.459,
+      -34.771,
+      7.9
+    ],
+    "max": [
+      34.427,
+      32.537,
+      18.9
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_Duncan_eave_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 10,
+    "min": [
+      10.436,
+      -51.989,
+      12.42
+    ],
+    "max": [
+      52.519,
+      -12.623,
+      12.6
+    ],
+    "materials": [
+      "BHEE_EaveCornice"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_Duncan_mem_light",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      16.697,
+      -45.728,
+      14.3
+    ],
+    "max": [
+      46.258,
+      -18.884,
+      14.52
+    ],
+    "materials": [
+      "BHEE_MembraneLight"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_Duncan_roof_tile",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 28,
+    "min": [
+      10.436,
+      -51.989,
+      12.6
+    ],
+    "max": [
+      52.519,
+      -12.623,
+      14.69
+    ],
+    "materials": [
+      "BHEE_RoofTile"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_MainU_eave_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 3692,
+    "faces": 2772,
+    "min": [
+      -44.306,
+      -32.405,
+      14.79
+    ],
+    "max": [
+      43.194,
+      56.868,
+      15.35
+    ],
+    "materials": [
+      "BHEE_EaveCornice"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_MainU_mem_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      -37.51,
+      -25.609,
+      17.97
+    ],
+    "max": [
+      34.256,
+      48.324,
+      18.19
+    ],
+    "materials": [
+      "BHEE_MembraneDark"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_Roof_MainU_roof_tile",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 50,
+    "min": [
+      -44.306,
+      -32.405,
+      15.35
+    ],
+    "max": [
+      43.194,
+      56.868,
+      18.39
+    ],
+    "materials": [
+      "BHEE_RoofTile"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 880,
+    "faces": 1463,
+    "min": [
+      -0.864,
+      -31.448,
+      0.0
+    ],
+    "max": [
+      42.238,
+      3.819,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Trim_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      15.489,
+      -18.397,
+      3.15
+    ],
+    "max": [
+      41.984,
+      3.241,
+      11.2
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Trim_copper",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 20,
+    "min": [
+      14.767,
+      -19.149,
+      0.0
+    ],
+    "max": [
+      42.152,
+      3.217,
+      15.2
+    ],
+    "materials": [
+      "BHEE_CopperDownspout"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 104,
+    "faces": 78,
+    "min": [
+      -0.661,
+      -31.638,
+      0.0
+    ],
+    "max": [
+      42.413,
+      3.544,
+      12.58
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1696,
+    "faces": 1500,
+    "min": [
+      0.73,
+      -30.109,
+      0.55
+    ],
+    "max": [
+      40.603,
+      2.435,
+      14.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 304,
+    "faces": 228,
+    "min": [
+      0.778,
+      -30.055,
+      0.589
+    ],
+    "max": [
+      40.549,
+      2.388,
+      14.511
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Win_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      33.026,
+      -3.779,
+      10.217
+    ],
+    "max": [
+      33.785,
+      -3.142,
+      11.085
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SE_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 304,
+    "faces": 228,
+    "min": [
+      0.681,
+      -30.361,
+      0.42
+    ],
+    "max": [
+      40.83,
+      2.47,
+      12.905
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Alcoves_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 20,
+    "faces": 18,
+    "min": [
+      -23.126,
+      -19.103,
+      0.0
+    ],
+    "max": [
+      -10.973,
+      -8.321,
+      3.85
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Alcoves_mech",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -21.593,
+      -17.997,
+      1.1
+    ],
+    "max": [
+      -12.748,
+      -13.437,
+      2.5
+    ],
+    "materials": [
+      "BHEE_RoofMech"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Alcoves_mem_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -22.775,
+      -18.751,
+      3.7
+    ],
+    "max": [
+      -11.286,
+      -8.641,
+      3.86
+    ],
+    "materials": [
+      "BHEE_MembraneDark"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Alcoves_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -23.197,
+      -19.174,
+      3.85
+    ],
+    "max": [
+      -10.942,
+      -8.282,
+      4.02
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Dock_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -11.466,
+      -31.243,
+      0.0
+    ],
+    "max": [
+      -2.608,
+      -21.529,
+      3.65
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Dock_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -9.616,
+      -27.561,
+      0.0
+    ],
+    "max": [
+      -8.393,
+      -26.097,
+      2.35
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Dock_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -11.606,
+      -31.384,
+      3.65
+    ],
+    "max": [
+      -2.506,
+      -21.419,
+      3.85
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_LabBar_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 240,
+    "faces": 376,
+    "min": [
+      -32.946,
+      -18.522,
+      0.0
+    ],
+    "max": [
+      -10.787,
+      8.507,
+      8.45
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_NWWing_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 252,
+    "faces": 398,
+    "min": [
+      -43.349,
+      8.229,
+      0.0
+    ],
+    "max": [
+      -32.605,
+      21.263,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Roof_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -22.306,
+      -9.844,
+      7.9
+    ],
+    "max": [
+      -0.178,
+      17.16,
+      8.45
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Roof_mem_light",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -32.917,
+      -18.55,
+      7.7
+    ],
+    "max": [
+      -0.052,
+      17.315,
+      7.9
+    ],
+    "materials": [
+      "BHEE_MembraneLight"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Roof_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -22.345,
+      -9.876,
+      8.45
+    ],
+    "max": [
+      -0.139,
+      17.192,
+      8.61
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_SEWing_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 178,
+    "min": [
+      -11.128,
+      -31.448,
+      0.0
+    ],
+    "max": [
+      -0.245,
+      -18.244,
+      15.35
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Trim_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -10.135,
+      -29.427,
+      4.24
+    ],
+    "max": [
+      -2.247,
+      -19.771,
+      6.2
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Trim_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      -43.539,
+      -31.624,
+      2.45
+    ],
+    "max": [
+      -0.52,
+      21.06,
+      12.58
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Win_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1720,
+    "faces": 1518,
+    "min": [
+      -41.852,
+      -29.248,
+      0.0
+    ],
+    "max": [
+      -2.091,
+      19.475,
+      14.55
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Win_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 304,
+    "faces": 228,
+    "min": [
+      -41.798,
+      -29.194,
+      0.039
+    ],
+    "max": [
+      -2.137,
+      19.427,
+      14.511
+    ],
+    "materials": [
+      "BHEE_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Ext_SW_Win_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 296,
+    "faces": 222,
+    "min": [
+      -42.104,
+      -29.474,
+      0.42
+    ],
+    "max": [
+      -2.056,
+      19.525,
+      12.905
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Booths_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -2.207,
+      1.125,
+      3.5
+    ],
+    "max": [
+      27.611,
+      37.66,
+      4.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Booths_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      -3.146,
+      0.136,
+      3.5
+    ],
+    "max": [
+      28.55,
+      38.649,
+      4.27
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Booths_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 72,
+    "min": [
+      -3.037,
+      0.238,
+      3.5
+    ],
+    "max": [
+      28.441,
+      38.547,
+      4.55
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Ceil_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 832,
+    "faces": 624,
+    "min": [
+      -40.305,
+      -28.451,
+      7.12
+    ],
+    "max": [
+      28.731,
+      53.03,
+      7.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Ceil_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 46,
+    "faces": 36,
+    "min": [
+      -42.702,
+      -30.801,
+      6.78
+    ],
+    "max": [
+      31.152,
+      55.264,
+      7.33
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Ceil_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 832,
+    "faces": 624,
+    "min": [
+      -40.27,
+      -28.415,
+      7.04
+    ],
+    "max": [
+      28.697,
+      52.994,
+      7.17
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      6.018,
+      32.68,
+      3.96
+    ],
+    "max": [
+      8.441,
+      35.632,
+      6.0
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      6.619,
+      34.536,
+      4.49
+    ],
+    "max": [
+      7.279,
+      35.255,
+      5.79
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      6.052,
+      32.716,
+      4.02
+    ],
+    "max": [
+      8.414,
+      35.602,
+      5.94
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_gold",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      7.567,
+      33.373,
+      4.49
+    ],
+    "max": [
+      8.227,
+      34.093,
+      5.77
+    ],
+    "materials": [
+      "BHEE_Int_GoldBaffle"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      6.177,
+      32.844,
+      5.9
+    ],
+    "max": [
+      8.622,
+      35.746,
+      5.96
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      6.138,
+      32.799,
+      4.45
+    ],
+    "max": [
+      8.685,
+      35.81,
+      5.49
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_Display_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 28,
+    "faces": 30,
+    "min": [
+      5.894,
+      32.522,
+      3.5
+    ],
+    "max": [
+      8.967,
+      36.119,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldBaffles_int_gold",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 216,
+    "faces": 54,
+    "min": [
+      19.287,
+      8.371,
+      6.72
+    ],
+    "max": [
+      33.971,
+      24.742,
+      7.09
+    ],
+    "materials": [
+      "BHEE_Int_GoldBaffle"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 216,
+    "faces": 162,
+    "min": [
+      19.678,
+      8.72,
+      6.73
+    ],
+    "max": [
+      33.58,
+      24.392,
+      6.79
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 112,
+    "faces": 76,
+    "min": [
+      18.292,
+      6.207,
+      3.5
+    ],
+    "max": [
+      35.877,
+      25.583,
+      7.42
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_carpet",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      18.418,
+      6.207,
+      3.5
+    ],
+    "max": [
+      35.722,
+      25.302,
+      3.525
+    ],
+    "materials": [
+      "BHEE_Int_Carpet"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      21.857,
+      10.786,
+      3.96
+    ],
+    "max": [
+      31.775,
+      21.599,
+      4.68
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_leather",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      19.521,
+      16.408,
+      3.5
+    ],
+    "max": [
+      23.421,
+      20.809,
+      4.46
+    ],
+    "materials": [
+      "BHEE_Int_LeatherTan"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 36,
+    "faces": 30,
+    "min": [
+      22.241,
+      11.08,
+      3.5
+    ],
+    "max": [
+      31.367,
+      21.287,
+      4.54
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_teal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      18.379,
+      6.169,
+      3.5
+    ],
+    "max": [
+      35.908,
+      21.162,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallTeal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      32.494,
+      8.069,
+      5.0
+    ],
+    "max": [
+      33.759,
+      9.111,
+      5.95
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_GoldLounge_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      21.898,
+      10.829,
+      3.5
+    ],
+    "max": [
+      31.71,
+      21.537,
+      4.24
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_LabFurn_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 2760,
+    "faces": 1950,
+    "min": [
+      -29.617,
+      -15.449,
+      3.5
+    ],
+    "max": [
+      -4.73,
+      12.375,
+      4.92
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_LabFurn_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 228,
+    "faces": 177,
+    "min": [
+      -29.512,
+      -15.574,
+      4.36
+    ],
+    "max": [
+      -4.708,
+      12.44,
+      4.93
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_LabFurn_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 240,
+    "faces": 180,
+    "min": [
+      -28.962,
+      -14.781,
+      4.93
+    ],
+    "max": [
+      -5.449,
+      11.879,
+      5.16
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_LabFurn_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 480,
+    "faces": 360,
+    "min": [
+      -28.919,
+      -14.734,
+      4.53
+    ],
+    "max": [
+      -5.577,
+      11.782,
+      5.12
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_LabFurn_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 720,
+    "faces": 540,
+    "min": [
+      -29.696,
+      -15.447,
+      3.96
+    ],
+    "max": [
+      -4.642,
+      12.472,
+      4.46
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 96,
+    "min": [
+      -1.292,
+      33.284,
+      3.5
+    ],
+    "max": [
+      13.206,
+      50.838,
+      4.21
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 90,
+    "min": [
+      -1.836,
+      32.894,
+      3.96
+    ],
+    "max": [
+      13.745,
+      51.266,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      4.294,
+      40.345,
+      3.96
+    ],
+    "max": [
+      7.68,
+      43.749,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -1.505,
+      33.166,
+      4.21
+    ],
+    "max": [
+      13.354,
+      51.019,
+      4.26
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 176,
+    "faces": 233,
+    "min": [
+      -6.024,
+      28.747,
+      3.5
+    ],
+    "max": [
+      12.098,
+      50.922,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 512,
+    "faces": 384,
+    "min": [
+      -1.795,
+      32.937,
+      3.5
+    ],
+    "max": [
+      13.68,
+      51.204,
+      3.96
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      -3.107,
+      31.633,
+      3.5
+    ],
+    "max": [
+      9.749,
+      47.339,
+      5.72
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -3.681,
+      31.909,
+      3.52
+    ],
+    "max": [
+      9.024,
+      47.216,
+      5.64
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 96,
+    "min": [
+      -5.621,
+      29.231,
+      3.65
+    ],
+    "max": [
+      11.695,
+      50.438,
+      5.95
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NE_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -5.566,
+      29.289,
+      3.7
+    ],
+    "max": [
+      11.64,
+      50.38,
+      5.9
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 256,
+    "min": [
+      -35.422,
+      21.102,
+      3.5
+    ],
+    "max": [
+      -9.664,
+      42.758,
+      4.21
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      -35.933,
+      20.717,
+      3.96
+    ],
+    "max": [
+      -11.405,
+      41.327,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -35.584,
+      20.967,
+      4.21
+    ],
+    "max": [
+      -9.554,
+      42.845,
+      4.26
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      -33.524,
+      22.701,
+      3.96
+    ],
+    "max": [
+      -9.164,
+      43.136,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 224,
+    "faces": 296,
+    "min": [
+      -37.102,
+      13.945,
+      3.5
+    ],
+    "max": [
+      -4.985,
+      40.177,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1280,
+    "faces": 960,
+    "min": [
+      -35.892,
+      20.76,
+      3.5
+    ],
+    "max": [
+      -9.229,
+      43.074,
+      3.96
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -31.45,
+      18.549,
+      3.5
+    ],
+    "max": [
+      -9.545,
+      36.461,
+      5.72
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -31.903,
+      18.68,
+      3.52
+    ],
+    "max": [
+      -10.395,
+      36.442,
+      5.64
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 120,
+    "min": [
+      -36.618,
+      14.347,
+      3.65
+    ],
+    "max": [
+      -5.469,
+      39.772,
+      5.95
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_NW_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      -36.56,
+      14.402,
+      3.7
+    ],
+    "max": [
+      -5.527,
+      39.718,
+      5.9
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 256,
+    "min": [
+      1.614,
+      -24.31,
+      3.5
+    ],
+    "max": [
+      27.373,
+      -2.653,
+      4.21
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      3.513,
+      -22.711,
+      3.96
+    ],
+    "max": [
+      27.873,
+      -2.276,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      1.104,
+      -24.694,
+      3.96
+    ],
+    "max": [
+      25.632,
+      -4.084,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      1.453,
+      -24.444,
+      4.21
+    ],
+    "max": [
+      27.483,
+      -2.566,
+      4.26
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 224,
+    "faces": 296,
+    "min": [
+      -5.88,
+      -24.338,
+      3.5
+    ],
+    "max": [
+      26.237,
+      1.893,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1280,
+    "faces": 960,
+    "min": [
+      1.145,
+      -24.651,
+      3.5
+    ],
+    "max": [
+      27.808,
+      -2.338,
+      3.96
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -0.228,
+      -19.733,
+      3.5
+    ],
+    "max": [
+      21.678,
+      -1.821,
+      5.72
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -0.68,
+      -19.602,
+      3.52
+    ],
+    "max": [
+      20.827,
+      -1.841,
+      5.64
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 120,
+    "min": [
+      -5.396,
+      -23.935,
+      3.65
+    ],
+    "max": [
+      25.753,
+      1.49,
+      5.95
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SE_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      -5.338,
+      -23.88,
+      3.7
+    ],
+    "max": [
+      25.696,
+      1.435,
+      5.9
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_int_magenta",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -24.575,
+      -11.197,
+      3.5
+    ],
+    "max": [
+      -6.933,
+      10.275,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_ColMagenta"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_int_navy",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      -19.519,
+      -5.54,
+      3.5
+    ],
+    "max": [
+      -11.547,
+      4.076,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_ColNavy"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 272,
+    "faces": 356,
+    "min": [
+      -27.306,
+      -12.791,
+      3.5
+    ],
+    "max": [
+      -2.193,
+      15.517,
+      7.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_int_yellow",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      -27.28,
+      -6.979,
+      6.9
+    ],
+    "max": [
+      -11.37,
+      9.007,
+      7.15
+    ],
+    "materials": [
+      "BHEE_Int_TrackYellow"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 168,
+    "faces": 126,
+    "min": [
+      -23.203,
+      -9.45,
+      3.5
+    ],
+    "max": [
+      -4.554,
+      12.321,
+      5.72
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 56,
+    "faces": 42,
+    "min": [
+      -23.656,
+      -9.319,
+      3.52
+    ],
+    "max": [
+      -5.279,
+      12.199,
+      5.64
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 120,
+    "min": [
+      -23.717,
+      -10.839,
+      3.65
+    ],
+    "max": [
+      -2.596,
+      15.033,
+      5.95
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_1F_SWLabs_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      -23.662,
+      -10.781,
+      3.7
+    ],
+    "max": [
+      -2.65,
+      14.975,
+      5.9
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Ceil_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 784,
+    "faces": 588,
+    "min": [
+      -40.305,
+      -28.451,
+      11.17
+    ],
+    "max": [
+      39.235,
+      53.03,
+      11.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Ceil_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 36,
+    "faces": 30,
+    "min": [
+      -42.702,
+      -30.801,
+      11.25
+    ],
+    "max": [
+      41.59,
+      55.264,
+      11.33
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Ceil_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 784,
+    "faces": 588,
+    "min": [
+      -40.27,
+      -28.415,
+      11.09
+    ],
+    "max": [
+      39.201,
+      52.994,
+      11.17
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 32,
+    "min": [
+      28.249,
+      10.563,
+      7.75
+    ],
+    "max": [
+      31.737,
+      14.617,
+      8.46
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_int_blackboard",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      25.478,
+      8.129,
+      8.75
+    ],
+    "max": [
+      29.316,
+      12.816,
+      10.05
+    ],
+    "materials": [
+      "BHEE_Int_Whiteboard"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_int_navy",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      24.358,
+      6.723,
+      7.75
+    ],
+    "max": [
+      30.344,
+      14.018,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Int_ColNavy"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      27.768,
+      10.101,
+      8.46
+    ],
+    "max": [
+      32.217,
+      15.079,
+      8.51
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      27.649,
+      10.133,
+      8.21
+    ],
+    "max": [
+      32.36,
+      15.066,
+      8.65
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_Conf_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      27.691,
+      10.176,
+      7.75
+    ],
+    "max": [
+      32.295,
+      15.004,
+      8.21
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 376,
+    "faces": 258,
+    "min": [
+      -1.393,
+      3.867,
+      7.75
+    ],
+    "max": [
+      37.198,
+      50.962,
+      9.17
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      4.751,
+      40.237,
+      8.61
+    ],
+    "max": [
+      7.58,
+      43.374,
+      9.18
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      5.302,
+      41.03,
+      9.18
+    ],
+    "max": [
+      6.839,
+      42.813,
+      9.41
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      -1.927,
+      17.915,
+      8.21
+    ],
+    "max": [
+      25.974,
+      51.378,
+      8.65
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      34.379,
+      3.458,
+      8.21
+    ],
+    "max": [
+      37.765,
+      6.862,
+      8.65
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -1.631,
+      3.686,
+      8.46
+    ],
+    "max": [
+      37.41,
+      51.174,
+      8.51
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      5.345,
+      41.076,
+      8.78
+    ],
+    "max": [
+      6.711,
+      42.716,
+      9.37
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 90,
+    "min": [
+      4.568,
+      32.695,
+      8.21
+    ],
+    "max": [
+      13.92,
+      43.406,
+      8.71
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 352,
+    "faces": 466,
+    "min": [
+      -6.024,
+      -0.887,
+      7.75
+    ],
+    "max": [
+      36.266,
+      50.922,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 768,
+    "faces": 576,
+    "min": [
+      -1.886,
+      3.501,
+      7.75
+    ],
+    "max": [
+      37.7,
+      51.316,
+      8.21
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      -3.107,
+      2.572,
+      7.75
+    ],
+    "max": [
+      33.45,
+      47.339,
+      9.97
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      -3.681,
+      2.848,
+      7.77
+    ],
+    "max": [
+      32.725,
+      47.216,
+      9.89
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 192,
+    "min": [
+      -5.621,
+      -0.403,
+      7.9
+    ],
+    "max": [
+      35.864,
+      50.438,
+      10.2
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NE_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -5.566,
+      -0.345,
+      7.95
+    ],
+    "max": [
+      35.809,
+      50.38,
+      10.15
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 256,
+    "min": [
+      -36.922,
+      19.9,
+      7.75
+    ],
+    "max": [
+      -11.265,
+      41.432,
+      8.46
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      -35.028,
+      21.493,
+      8.21
+    ],
+    "max": [
+      -10.759,
+      41.816,
+      8.65
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -37.032,
+      19.812,
+      8.46
+    ],
+    "max": [
+      -11.167,
+      41.504,
+      8.51
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      -37.399,
+      19.541,
+      8.21
+    ],
+    "max": [
+      -13.039,
+      39.976,
+      8.65
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -37.102,
+      13.945,
+      7.75
+    ],
+    "max": [
+      -4.985,
+      40.175,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1024,
+    "faces": 768,
+    "min": [
+      -37.357,
+      19.584,
+      7.75
+    ],
+    "max": [
+      -10.824,
+      41.754,
+      8.21
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -33.0,
+      17.285,
+      7.75
+    ],
+    "max": [
+      -11.095,
+      35.197,
+      9.97
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_NW_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -33.453,
+      17.416,
+      7.77
+    ],
+    "max": [
+      -11.945,
+      35.178,
+      9.89
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -1.344,
+      -25.146,
+      8.75
+    ],
+    "max": [
+      23.195,
+      -4.494,
+      9.07
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -1.934,
+      -25.768,
+      8.61
+    ],
+    "max": [
+      24.031,
+      -3.698,
+      9.18
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -1.374,
+      -25.217,
+      9.18
+    ],
+    "max": [
+      23.237,
+      -4.439,
+      9.41
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      -1.993,
+      -25.992,
+      8.21
+    ],
+    "max": [
+      23.869,
+      -3.679,
+      8.71
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -5.88,
+      -24.338,
+      7.75
+    ],
+    "max": [
+      26.237,
+      1.893,
+      11.35
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -1.777,
+      -20.997,
+      7.75
+    ],
+    "max": [
+      20.128,
+      -3.085,
+      9.97
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_2F_SE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -2.23,
+      -20.866,
+      7.77
+    ],
+    "max": [
+      19.277,
+      -3.105,
+      9.89
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Ceil_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 784,
+    "faces": 588,
+    "min": [
+      -40.305,
+      -28.451,
+      14.92
+    ],
+    "max": [
+      39.235,
+      53.03,
+      14.97
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Ceil_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 36,
+    "faces": 30,
+    "min": [
+      -42.702,
+      -30.801,
+      15.0
+    ],
+    "max": [
+      41.59,
+      55.264,
+      15.08
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Ceil_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 784,
+    "faces": 588,
+    "min": [
+      -40.27,
+      -28.415,
+      14.84
+    ],
+    "max": [
+      39.201,
+      52.994,
+      14.92
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1056,
+    "faces": 704,
+    "min": [
+      -36.922,
+      -25.512,
+      11.7
+    ],
+    "max": [
+      37.198,
+      50.838,
+      12.41
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 624,
+    "faces": 468,
+    "min": [
+      -35.028,
+      3.489,
+      12.16
+    ],
+    "max": [
+      37.726,
+      51.235,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      -0.362,
+      -25.871,
+      12.16
+    ],
+    "max": [
+      23.998,
+      -5.436,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 176,
+    "faces": 132,
+    "min": [
+      -37.032,
+      -25.599,
+      12.41
+    ],
+    "max": [
+      37.371,
+      50.987,
+      12.46
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      -37.399,
+      -23.919,
+      12.16
+    ],
+    "max": [
+      26.278,
+      39.976,
+      12.6
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_Furn_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 3200,
+    "faces": 2400,
+    "min": [
+      -37.357,
+      -25.828,
+      11.7
+    ],
+    "max": [
+      37.662,
+      51.173,
+      12.16
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 136,
+    "min": [
+      -6.024,
+      -0.887,
+      11.7
+    ],
+    "max": [
+      36.266,
+      50.922,
+      15.05
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      -3.107,
+      2.572,
+      11.7
+    ],
+    "max": [
+      33.45,
+      47.339,
+      13.92
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      -3.681,
+      2.848,
+      11.72
+    ],
+    "max": [
+      32.725,
+      47.216,
+      13.84
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NW_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -37.102,
+      13.945,
+      11.7
+    ],
+    "max": [
+      -4.985,
+      40.175,
+      15.05
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NW_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -33.0,
+      17.285,
+      11.7
+    ],
+    "max": [
+      -11.095,
+      35.197,
+      13.92
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_NW_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -33.453,
+      17.416,
+      11.72
+    ],
+    "max": [
+      -11.945,
+      35.178,
+      13.84
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_SE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -5.88,
+      -24.338,
+      11.7
+    ],
+    "max": [
+      26.237,
+      1.893,
+      15.05
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_SE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -1.777,
+      -20.997,
+      11.7
+    ],
+    "max": [
+      20.128,
+      -3.085,
+      13.92
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_3F_SE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -2.23,
+      -20.866,
+      11.72
+    ],
+    "max": [
+      19.277,
+      -3.105,
+      13.84
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 100,
+    "min": [
+      6.832,
+      -33.928,
+      3.5
+    ],
+    "max": [
+      18.652,
+      -22.223,
+      7.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      4.227,
+      -36.472,
+      7.25
+    ],
+    "max": [
+      21.256,
+      -19.678,
+      7.33
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      12.93,
+      -28.23,
+      3.96
+    ],
+    "max": [
+      16.238,
+      -24.89,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      9.055,
+      -31.391,
+      3.96
+    ],
+    "max": [
+      12.363,
+      -28.05,
+      4.4
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      9.386,
+      -31.162,
+      4.21
+    ],
+    "max": [
+      15.883,
+      -25.137,
+      4.26
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      9.096,
+      -31.348,
+      3.5
+    ],
+    "max": [
+      16.173,
+      -24.951,
+      3.96
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_1F_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      6.867,
+      -33.892,
+      7.09
+    ],
+    "max": [
+      18.617,
+      -22.258,
+      7.17
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 352,
+    "faces": 256,
+    "min": [
+      6.832,
+      -33.928,
+      0.0
+    ],
+    "max": [
+      18.848,
+      -22.223,
+      3.17
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      4.227,
+      -36.472,
+      2.74
+    ],
+    "max": [
+      21.256,
+      -19.678,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 112,
+    "faces": 96,
+    "min": [
+      10.507,
+      -26.45,
+      0.18
+    ],
+    "max": [
+      14.381,
+      -22.419,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      14.8,
+      -26.835,
+      0.14
+    ],
+    "max": [
+      18.829,
+      -22.638,
+      2.66
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 18,
+    "min": [
+      11.797,
+      -25.081,
+      0.42
+    ],
+    "max": [
+      13.09,
+      -23.788,
+      0.48
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      15.378,
+      -26.094,
+      0.98
+    ],
+    "max": [
+      16.293,
+      -24.984,
+      1.03
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_G_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      6.867,
+      -33.892,
+      3.04
+    ],
+    "max": [
+      18.617,
+      -22.258,
+      3.12
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_Rail_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      11.17,
+      -30.836,
+      7.75
+    ],
+    "max": [
+      18.414,
+      -21.97,
+      8.8
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Conn_Rail_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      11.154,
+      -30.849,
+      8.8
+    ],
+    "max": [
+      18.429,
+      -21.958,
+      8.85
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_DuncStair_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 16,
+    "min": [
+      12.223,
+      -39.843,
+      0.95
+    ],
+    "max": [
+      40.917,
+      -15.662,
+      9.26
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_DuncStair_int_terrazzo",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 576,
+    "faces": 432,
+    "min": [
+      12.177,
+      -39.881,
+      0.0
+    ],
+    "max": [
+      40.964,
+      -15.625,
+      8.25
+    ],
+    "materials": [
+      "BHEE_Int_Terrazzo"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 680,
+    "faces": 486,
+    "min": [
+      13.829,
+      -48.711,
+      4.1
+    ],
+    "max": [
+      42.62,
+      -22.941,
+      7.92
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      32.177,
+      -33.149,
+      4.96
+    ],
+    "max": [
+      42.642,
+      -22.875,
+      5.53
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      11.787,
+      -50.638,
+      7.95
+    ],
+    "max": [
+      34.709,
+      -27.398,
+      8.03
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      32.728,
+      -32.356,
+      5.53
+    ],
+    "max": [
+      41.902,
+      -23.436,
+      5.76
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      32.771,
+      -32.31,
+      5.13
+    ],
+    "max": [
+      41.773,
+      -23.533,
+      5.72
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      31.994,
+      -33.022,
+      4.56
+    ],
+    "max": [
+      42.708,
+      -22.843,
+      5.06
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 36,
+    "faces": 41,
+    "min": [
+      25.464,
+      -39.483,
+      4.1
+    ],
+    "max": [
+      36.646,
+      -25.818,
+      8.0
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      28.148,
+      -35.52,
+      4.1
+    ],
+    "max": [
+      33.419,
+      -29.114,
+      6.32
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      27.573,
+      -35.245,
+      4.12
+    ],
+    "max": [
+      32.694,
+      -29.236,
+      6.24
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_1F_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      13.863,
+      -48.675,
+      7.79
+    ],
+    "max": [
+      32.632,
+      -29.361,
+      7.87
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 688,
+    "faces": 488,
+    "min": [
+      13.92,
+      -48.636,
+      8.25
+    ],
+    "max": [
+      49.035,
+      -15.976,
+      12.17
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      11.787,
+      -50.638,
+      12.2
+    ],
+    "max": [
+      51.168,
+      -13.973,
+      12.28
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 152,
+    "faces": 120,
+    "min": [
+      22.822,
+      -33.379,
+      8.41
+    ],
+    "max": [
+      40.465,
+      -29.131,
+      9.17
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 56,
+    "faces": 42,
+    "min": [
+      16.671,
+      -46.389,
+      8.96
+    ],
+    "max": [
+      40.234,
+      -29.226,
+      9.01
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 432,
+    "faces": 324,
+    "min": [
+      16.339,
+      -46.617,
+      8.71
+    ],
+    "max": [
+      29.962,
+      -33.048,
+      9.15
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_int_teal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      23.17,
+      -33.31,
+      11.55
+    ],
+    "max": [
+      44.608,
+      -18.964,
+      12.2
+    ],
+    "materials": [
+      "BHEE_Int_WallTeal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1408,
+    "faces": 1056,
+    "min": [
+      16.381,
+      -46.574,
+      8.25
+    ],
+    "max": [
+      40.4,
+      -29.193,
+      8.71
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_2F_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      13.955,
+      -48.6,
+      12.04
+    ],
+    "max": [
+      49.0,
+      -16.011,
+      12.12
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_Atrium_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      23.604,
+      -32.652,
+      8.25
+    ],
+    "max": [
+      44.38,
+      -19.181,
+      9.33
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_Atrium_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      23.597,
+      -32.691,
+      9.33
+    ],
+    "max": [
+      44.387,
+      -19.166,
+      9.39
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_EE170_int_carpet",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      16.576,
+      -46.592,
+      4.1
+    ],
+    "max": [
+      34.6,
+      -27.627,
+      5.18
+    ],
+    "materials": [
+      "BHEE_Int_Carpet"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_EE170_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      16.461,
+      -46.459,
+      4.1
+    ],
+    "max": [
+      33.292,
+      -29.1,
+      5.92
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_EE170_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      14.986,
+      -46.884,
+      5.3
+    ],
+    "max": [
+      20.12,
+      -40.621,
+      7.5
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_EE170_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 392,
+    "faces": 294,
+    "min": [
+      17.329,
+      -45.554,
+      4.48
+    ],
+    "max": [
+      33.199,
+      -29.373,
+      6.06
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 728,
+    "faces": 530,
+    "min": [
+      13.92,
+      -48.636,
+      0.0
+    ],
+    "max": [
+      49.035,
+      -15.976,
+      3.82
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      36.326,
+      -28.857,
+      0.86
+    ],
+    "max": [
+      43.03,
+      -22.559,
+      1.43
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      11.787,
+      -50.638,
+      3.43
+    ],
+    "max": [
+      51.168,
+      -13.973,
+      3.93
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      36.877,
+      -28.063,
+      1.43
+    ],
+    "max": [
+      42.289,
+      -23.12,
+      1.66
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 136,
+    "faces": 102,
+    "min": [
+      18.045,
+      -43.835,
+      1.03
+    ],
+    "max": [
+      42.161,
+      -23.217,
+      1.7
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      36.143,
+      -28.729,
+      0.46
+    ],
+    "max": [
+      43.096,
+      -22.527,
+      0.96
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Dunc_G_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      13.955,
+      -48.6,
+      3.69
+    ],
+    "max": [
+      49.0,
+      -16.011,
+      3.77
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_blackboard",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -14.586,
+      -1.066,
+      1.25
+    ],
+    "max": [
+      -5.675,
+      9.834,
+      2.85
+    ],
+    "materials": [
+      "BHEE_Int_Whiteboard"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_carpet",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 82,
+    "faces": 78,
+    "min": [
+      -13.054,
+      -0.959,
+      0.0
+    ],
+    "max": [
+      16.849,
+      29.216,
+      3.5
+    ],
+    "materials": [
+      "BHEE_Int_Carpet"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -12.635,
+      -0.253,
+      8.2
+    ],
+    "max": [
+      12.322,
+      25.161,
+      8.32
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_dark_wood",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -8.967,
+      4.944,
+      0.35
+    ],
+    "max": [
+      -6.69,
+      7.45,
+      1.4
+    ],
+    "materials": [
+      "BHEE_Int_DarkWood"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      -14.78,
+      -1.484,
+      0.0
+    ],
+    "max": [
+      -2.194,
+      12.803,
+      0.35
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      -14.35,
+      -0.873,
+      3.05
+    ],
+    "max": [
+      -5.755,
+      9.639,
+      5.85
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_int_warm",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 112,
+    "faces": 84,
+    "min": [
+      -15.661,
+      -3.136,
+      0.8
+    ],
+    "max": [
+      14.573,
+      27.412,
+      7.6
+    ],
+    "materials": [
+      "BHEE_Int_WallWarm"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -11.011,
+      1.331,
+      8.12
+    ],
+    "max": [
+      10.698,
+      23.577,
+      8.2
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_Seats_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 2688,
+    "faces": 2016,
+    "min": [
+      -12.652,
+      -0.076,
+      0.292
+    ],
+    "max": [
+      12.618,
+      25.805,
+      4.12
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_EE129_Seats_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 5376,
+    "faces": 4032,
+    "min": [
+      -12.646,
+      -0.425,
+      0.652
+    ],
+    "max": [
+      12.949,
+      25.835,
+      4.46
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Elev_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 88,
+    "faces": 66,
+    "min": [
+      -17.547,
+      -28.393,
+      0.0
+    ],
+    "max": [
+      8.761,
+      26.001,
+      13.9
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Elev_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -20.386,
+      -31.04,
+      0.0
+    ],
+    "max": [
+      9.523,
+      26.955,
+      15.05
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Elev_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 88,
+    "faces": 66,
+    "min": [
+      -17.913,
+      -28.829,
+      0.0
+    ],
+    "max": [
+      9.08,
+      26.399,
+      13.9
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_BrickCorr_brick",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      4.917,
+      -6.138,
+      0.0
+    ],
+    "max": [
+      17.405,
+      4.083,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Brick"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_BrickCorr_int_glassblock",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      5.912,
+      -5.331,
+      0.9
+    ],
+    "max": [
+      17.185,
+      3.909,
+      2.75
+    ],
+    "materials": [
+      "BHEE_Int_GlassBlock"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Ceil_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 976,
+    "faces": 732,
+    "min": [
+      -40.305,
+      -28.451,
+      3.12
+    ],
+    "max": [
+      39.235,
+      53.03,
+      3.17
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Ceil_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 68,
+    "faces": 54,
+    "min": [
+      -42.702,
+      -30.801,
+      2.78
+    ],
+    "max": [
+      41.59,
+      55.264,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Ceil_LED_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 976,
+    "faces": 732,
+    "min": [
+      -40.27,
+      -28.415,
+      3.04
+    ],
+    "max": [
+      39.201,
+      52.994,
+      3.12
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_LabFurn_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 2760,
+    "faces": 1950,
+    "min": [
+      -29.617,
+      -15.449,
+      0.0
+    ],
+    "max": [
+      -4.73,
+      12.375,
+      1.42
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_LabFurn_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 228,
+    "faces": 177,
+    "min": [
+      -29.512,
+      -15.574,
+      0.86
+    ],
+    "max": [
+      -4.708,
+      12.44,
+      1.43
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_LabFurn_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 240,
+    "faces": 180,
+    "min": [
+      -28.962,
+      -14.781,
+      1.43
+    ],
+    "max": [
+      -5.449,
+      11.879,
+      1.66
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_LabFurn_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 480,
+    "faces": 360,
+    "min": [
+      -28.919,
+      -14.734,
+      1.03
+    ],
+    "max": [
+      -5.577,
+      11.782,
+      1.62
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_LabFurn_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 720,
+    "faces": 540,
+    "min": [
+      -29.696,
+      -15.447,
+      0.46
+    ],
+    "max": [
+      -4.642,
+      12.472,
+      0.96
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 176,
+    "faces": 112,
+    "min": [
+      23.313,
+      9.411,
+      0.0
+    ],
+    "max": [
+      32.16,
+      20.759,
+      2.86
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_blackboard",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      31.543,
+      7.162,
+      1.0
+    ],
+    "max": [
+      34.526,
+      9.61,
+      2.35
+    ],
+    "materials": [
+      "BHEE_Int_Whiteboard"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_carpet",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      18.573,
+      6.334,
+      0.0
+    ],
+    "max": [
+      35.722,
+      25.302,
+      0.02
+    ],
+    "materials": [
+      "BHEE_Int_Carpet"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      24.907,
+      9.442,
+      0.46
+    ],
+    "max": [
+      32.355,
+      18.492,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      21.907,
+      11.615,
+      0.74
+    ],
+    "max": [
+      31.087,
+      22.186,
+      1.18
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      30.645,
+      6.272,
+      0.0
+    ],
+    "max": [
+      35.927,
+      10.627,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 80,
+    "faces": 48,
+    "min": [
+      23.333,
+      10.485,
+      2.45
+    ],
+    "max": [
+      31.723,
+      20.739,
+      2.49
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 56,
+    "faces": 48,
+    "min": [
+      22.274,
+      9.355,
+      0.0
+    ],
+    "max": [
+      32.258,
+      21.895,
+      1.04
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_int_screen",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      34.714,
+      9.753,
+      1.3
+    ],
+    "max": [
+      35.533,
+      10.439,
+      2.1
+    ],
+    "materials": [
+      "BHEE_Int_Screen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Lounge_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 448,
+    "faces": 336,
+    "min": [
+      21.948,
+      9.485,
+      0.0
+    ],
+    "max": [
+      32.29,
+      22.124,
+      0.74
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 96,
+    "min": [
+      -1.292,
+      33.284,
+      0.0
+    ],
+    "max": [
+      13.206,
+      50.838,
+      0.71
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      4.484,
+      40.113,
+      0.46
+    ],
+    "max": [
+      7.87,
+      43.517,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_int_fabric_green",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      10.618,
+      32.894,
+      0.46
+    ],
+    "max": [
+      13.745,
+      36.012,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_FabricGreen"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -1.505,
+      33.166,
+      0.71
+    ],
+    "max": [
+      13.354,
+      51.019,
+      0.76
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 72,
+    "faces": 54,
+    "min": [
+      -1.836,
+      47.862,
+      0.46
+    ],
+    "max": [
+      1.55,
+      51.266,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 336,
+    "faces": 454,
+    "min": [
+      -6.024,
+      -0.887,
+      0.0
+    ],
+    "max": [
+      36.266,
+      50.922,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 512,
+    "faces": 384,
+    "min": [
+      -1.795,
+      32.937,
+      0.0
+    ],
+    "max": [
+      13.68,
+      51.204,
+      0.46
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 144,
+    "faces": 108,
+    "min": [
+      -3.107,
+      2.96,
+      0.0
+    ],
+    "max": [
+      33.134,
+      47.339,
+      2.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      -3.681,
+      3.236,
+      0.02
+    ],
+    "max": [
+      32.409,
+      47.216,
+      2.14
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 192,
+    "min": [
+      -5.621,
+      -0.403,
+      0.15
+    ],
+    "max": [
+      35.864,
+      50.438,
+      2.45
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NE_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      -5.566,
+      -0.345,
+      0.2
+    ],
+    "max": [
+      35.809,
+      50.38,
+      2.4
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -35.314,
+      19.592,
+      1.0
+    ],
+    "max": [
+      -10.712,
+      40.322,
+      1.32
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_int_bench",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -35.905,
+      18.971,
+      0.86
+    ],
+    "max": [
+      -9.876,
+      41.117,
+      1.43
+    ],
+    "materials": [
+      "BHEE_Int_BenchGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_int_equip",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 128,
+    "faces": 96,
+    "min": [
+      -35.344,
+      19.522,
+      1.43
+    ],
+    "max": [
+      -10.67,
+      40.377,
+      1.66
+    ],
+    "materials": [
+      "BHEE_Int_EquipGray"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 288,
+    "min": [
+      -35.963,
+      18.747,
+      0.46
+    ],
+    "max": [
+      -10.038,
+      41.137,
+      0.96
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -37.102,
+      13.945,
+      0.0
+    ],
+    "max": [
+      -4.985,
+      40.177,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -31.45,
+      18.549,
+      0.0
+    ],
+    "max": [
+      -9.545,
+      36.461,
+      2.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_NW_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -31.903,
+      18.68,
+      0.02
+    ],
+    "max": [
+      -10.395,
+      36.442,
+      2.14
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Rest_int_warm",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      14.304,
+      -0.155,
+      0.25
+    ],
+    "max": [
+      19.856,
+      4.788,
+      1.95
+    ],
+    "materials": [
+      "BHEE_Int_WallWarm"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Rest_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 44,
+    "faces": 47,
+    "min": [
+      15.992,
+      -2.628,
+      0.0
+    ],
+    "max": [
+      22.822,
+      3.407,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Rest_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      15.379,
+      -1.756,
+      0.78
+    ],
+    "max": [
+      21.929,
+      3.794,
+      0.86
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Rest_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 48,
+    "faces": 36,
+    "min": [
+      17.25,
+      -1.607,
+      0.0
+    ],
+    "max": [
+      21.486,
+      1.895,
+      2.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_Rest_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      16.797,
+      -1.476,
+      0.02
+    ],
+    "max": [
+      20.636,
+      1.875,
+      2.14
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 384,
+    "faces": 256,
+    "min": [
+      1.614,
+      -24.31,
+      0.0
+    ],
+    "max": [
+      27.322,
+      -2.715,
+      0.71
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_int_fabric_blue",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 192,
+    "faces": 144,
+    "min": [
+      3.558,
+      -22.655,
+      0.46
+    ],
+    "max": [
+      27.827,
+      -2.331,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_FabricBlue"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 48,
+    "min": [
+      1.453,
+      -24.444,
+      0.71
+    ],
+    "max": [
+      27.419,
+      -2.644,
+      0.76
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_int_seat_dark",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 288,
+    "faces": 216,
+    "min": [
+      1.104,
+      -24.694,
+      0.46
+    ],
+    "max": [
+      25.632,
+      -4.084,
+      0.9
+    ],
+    "materials": [
+      "BHEE_Int_SeatDark"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 84,
+    "faces": 89,
+    "min": [
+      -5.88,
+      -24.338,
+      0.0
+    ],
+    "max": [
+      26.237,
+      1.893,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_silver",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 1280,
+    "faces": 960,
+    "min": [
+      1.145,
+      -24.651,
+      0.0
+    ],
+    "max": [
+      27.763,
+      -2.393,
+      0.46
+    ],
+    "materials": [
+      "BHEE_BrushedSilver"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 96,
+    "faces": 72,
+    "min": [
+      -0.228,
+      -19.733,
+      0.0
+    ],
+    "max": [
+      21.678,
+      -1.821,
+      2.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SE_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 32,
+    "faces": 24,
+    "min": [
+      -0.68,
+      -19.602,
+      0.02
+    ],
+    "max": [
+      20.827,
+      -1.841,
+      2.14
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_int_magenta",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -24.575,
+      -11.197,
+      0.0
+    ],
+    "max": [
+      -6.933,
+      10.275,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_ColMagenta"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_int_navy",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      -19.519,
+      -5.54,
+      0.0
+    ],
+    "max": [
+      -11.547,
+      4.076,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_ColNavy"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_int_white",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 272,
+    "faces": 356,
+    "min": [
+      -27.306,
+      -12.791,
+      0.0
+    ],
+    "max": [
+      -2.193,
+      15.517,
+      3.28
+    ],
+    "materials": [
+      "BHEE_Int_WallWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_Door_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 168,
+    "faces": 126,
+    "min": [
+      -23.203,
+      -9.45,
+      0.0
+    ],
+    "max": [
+      -4.554,
+      12.321,
+      2.22
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_Door_int_oak",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 56,
+    "faces": 42,
+    "min": [
+      -23.656,
+      -9.319,
+      0.02
+    ],
+    "max": [
+      -5.279,
+      12.199,
+      2.14
+    ],
+    "materials": [
+      "BHEE_Int_WoodOak"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_Frame_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 120,
+    "faces": 120,
+    "min": [
+      -23.717,
+      -10.839,
+      0.15
+    ],
+    "max": [
+      -2.596,
+      15.033,
+      2.45
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_G_SWLabs_Glass_int_glass",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 40,
+    "faces": 30,
+    "min": [
+      -23.662,
+      -10.781,
+      0.2
+    ],
+    "max": [
+      -2.65,
+      14.975,
+      2.4
+    ],
+    "materials": [
+      "BHEE_Int_Glass"
+    ]
+  },
+  {
+    "name": "BHEE_Int_GrandStair_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 316,
+    "faces": 206,
+    "min": [
+      11.768,
+      21.092,
+      0.0
+    ],
+    "max": [
+      21.508,
+      31.444,
+      15.0
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_GrandStair_int_ceiling",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      11.478,
+      20.736,
+      15.0
+    ],
+    "max": [
+      23.615,
+      33.178,
+      15.1
+    ],
+    "materials": [
+      "BHEE_Int_CeilingWhite"
+    ]
+  },
+  {
+    "name": "BHEE_Int_GrandStair_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 180,
+    "faces": 108,
+    "min": [
+      14.728,
+      23.907,
+      6.1
+    ],
+    "max": [
+      18.605,
+      28.571,
+      13.1
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_GrandStair_int_terrazzo",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 532,
+    "faces": 402,
+    "min": [
+      11.73,
+      21.046,
+      0.0
+    ],
+    "max": [
+      23.615,
+      33.178,
+      11.7
+    ],
+    "materials": [
+      "BHEE_Int_Terrazzo"
+    ]
+  },
+  {
+    "name": "BHEE_Int_GrandStair_stone",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 16,
+    "faces": 12,
+    "min": [
+      12.015,
+      21.394,
+      0.48
+    ],
+    "max": [
+      21.009,
+      30.832,
+      3.85
+    ],
+    "materials": [
+      "BHEE_Limestone"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Lobby_int_dark_wood",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      8.161,
+      18.368,
+      3.75
+    ],
+    "max": [
+      12.836,
+      24.049,
+      6.75
+    ],
+    "materials": [
+      "BHEE_Int_DarkWood"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Lobby_int_gold",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      8.664,
+      18.934,
+      4.5
+    ],
+    "max": [
+      12.503,
+      23.622,
+      6.15
+    ],
+    "materials": [
+      "BHEE_Int_GoldBaffle"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Lobby_int_led",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 8,
+    "faces": 6,
+    "min": [
+      8.649,
+      18.921,
+      6.16
+    ],
+    "max": [
+      12.534,
+      23.647,
+      6.25
+    ],
+    "materials": [
+      "BHEE_Int_LED"
+    ]
+  },
+  {
+    "name": "BHEE_Int_SecStair_dark_metal",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 480,
+    "faces": 312,
+    "min": [
+      -40.255,
+      -27.877,
+      0.0
+    ],
+    "max": [
+      1.033,
+      21.697,
+      12.71
+    ],
+    "materials": [
+      "BHEE_DarkMetal"
+    ]
+  },
+  {
+    "name": "BHEE_Int_SecStair_int_terrazzo",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 804,
+    "faces": 612,
+    "min": [
+      -40.293,
+      -27.924,
+      0.0
+    ],
+    "max": [
+      2.079,
+      22.565,
+      11.7
+    ],
+    "materials": [
+      "BHEE_Int_Terrazzo"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Slabs_int_carpet",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 42,
+    "faces": 36,
+    "min": [
+      -42.702,
+      -50.638,
+      8.05
+    ],
+    "max": [
+      51.168,
+      55.264,
+      11.7
+    ],
+    "materials": [
+      "BHEE_Int_Carpet"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Slabs_int_lab_floor",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 24,
+    "faces": 18,
+    "min": [
+      -32.88,
+      -50.638,
+      -0.14
+    ],
+    "max": [
+      51.168,
+      17.327,
+      3.5
+    ],
+    "materials": [
+      "BHEE_Int_LabFloor"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Slabs_int_terrazzo",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 64,
+    "faces": 54,
+    "min": [
+      -42.702,
+      -36.782,
+      -0.14
+    ],
+    "max": [
+      41.59,
+      55.264,
+      11.7
+    ],
+    "materials": [
+      "BHEE_Int_Terrazzo"
+    ]
+  },
+  {
+    "name": "BHEE_Int_Slabs_int_wood_floor",
+    "parent": "AssetRoot_electrical_engineering",
+    "verts": 80,
+    "faces": 66,
+    "min": [
+      -42.702,
+      -50.638,
+      3.3
+    ],
+    "max": [
+      51.168,
+      55.264,
+      7.75
+    ],
+    "materials": [
+      "BHEE_Int_WoodPlank"
+    ]
+  }
+]
