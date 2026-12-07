@@ -38,7 +38,7 @@
   ],
   "eligible_first_pass_finished_assets": 232,
   "not_yet_second_passed_research_queue": 231,
-  "owner_preservation": "Original90 Rossen assignments preserved by asset; new ranks do not reassign ownership. Research-only authorization covers all rows, including unassigned modeling assets.",
+  "owner_preservation": "All 232 built (first-pass-finished) buildings are split evenly 50/50 between Tobin (116) and Rossen (116): in the 231-row second-pass queue, odd ranks (1, 3, ..., 231) are assigned to Tobin (116) and even ranks (2, 4, ..., 230) are assigned to Rossen (115), with Felix Haas Hall remaining Rossen (1). Assignments stay attached to their assets.",
   "excluded_already_second_passed_work": [
     {
       "name": "Felix Haas Hall",
@@ -101,7 +101,7 @@
       "old_rank": 6,
       "old_grade": 8.25,
       "importance": 5,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         40.724765706951494,
         0.4474308030148677
@@ -200,7 +200,7 @@
       "old_rank": 23,
       "old_grade": 9.3,
       "importance": 5,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -31.121592634466193,
         -12.983627419503136
@@ -298,7 +298,7 @@
       "old_rank": 5,
       "old_grade": 8.0,
       "importance": 5,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -126.60297812401302,
         -236.1420816945133
@@ -396,7 +396,7 @@
       "old_rank": 18,
       "old_grade": 8.3,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         148.39701227336826,
         138.9674128577326
@@ -510,7 +510,7 @@
       "old_rank": 47,
       "old_grade": 8.1,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -57.59588278996733,
         -96.64824046654303
@@ -608,7 +608,7 @@
       "old_rank": 7,
       "old_grade": 8.0,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -211.2911439250854,
         -202.82574114329464
@@ -706,7 +706,7 @@
       "old_rank": 3,
       "old_grade": 8.0,
       "importance": 5,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         204.79332885660392,
         -269.3001287914876
@@ -804,7 +804,7 @@
       "old_rank": 28,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         205.89675275415703,
         -27.339145577416275
@@ -902,7 +902,7 @@
       "old_rank": 20,
       "old_grade": 8.4,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -218.57199570236585,
         68.65883718989608
@@ -1000,7 +1000,7 @@
       "old_rank": 39,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -136.46785973378306,
         -307.8745769135753
@@ -1098,7 +1098,7 @@
       "old_rank": 97,
       "old_grade": 8.8,
       "importance": 3,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -98.13050902252452,
         174.5757082451928
@@ -1147,7 +1147,7 @@
       "old_rank": 168,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         83.03792616360178,
         60.04324438005824
@@ -1197,7 +1197,7 @@
       "old_rank": 96,
       "old_grade": 8.8,
       "importance": 3,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         149.0594668277131,
         -90.68627917130925
@@ -1246,7 +1246,7 @@
       "old_rank": 130,
       "old_grade": 9.0,
       "importance": 3,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -107.48909643249038,
         -41.37967378947906
@@ -1295,7 +1295,7 @@
       "old_rank": 66,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -116.34114510245206,
         -115.99376397002516
@@ -1393,7 +1393,7 @@
       "old_rank": 30,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         240.03488662315243,
         -111.69010086893877
@@ -1491,7 +1491,7 @@
       "old_rank": 74,
       "old_grade": 8.6,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -127.94518011376172,
         -176.76595561271597
@@ -1638,7 +1638,7 @@
       "old_rank": 62,
       "old_grade": 8.4,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         20.21693303163092,
         300.4740156788512
@@ -1687,7 +1687,7 @@
       "old_rank": 51,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -94.52805862736058,
         317.64182211897605
@@ -1736,7 +1736,7 @@
       "old_rank": 210,
       "old_grade": 8.8,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -116.4538867544628,
         -84.26022238493942
@@ -1785,7 +1785,7 @@
       "old_rank": 63,
       "old_grade": 8.4,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         98.2954902278031,
         339.9100960000692
@@ -1832,7 +1832,7 @@
       "old_rank": 93,
       "old_grade": 8.75,
       "importance": 3,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -227.224919934482,
         -296.76078203760426
@@ -1881,7 +1881,7 @@
       "old_rank": 68,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -197.85907734225935,
         258.22021133451244
@@ -1979,7 +1979,7 @@
       "old_rank": 188,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         223.3721466064453,
         170.30205535888672
@@ -2073,7 +2073,7 @@
       "old_rank": 71,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -280.936091924869,
         -311.9869351544753
@@ -2122,7 +2122,7 @@
       "old_rank": 195,
       "old_grade": 8.6,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         154.29174328505655,
         258.8805165720646
@@ -2171,7 +2171,7 @@
       "old_rank": 56,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -200.0364825413977,
         328.55683762235685
@@ -2220,7 +2220,7 @@
       "old_rank": 109,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         308.0089007455804,
         -22.74826617198869
@@ -2269,7 +2269,7 @@
       "old_rank": 9,
       "old_grade": 8.0,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         232.71192612236277,
         -411.6212280571017
@@ -2367,7 +2367,7 @@
       "old_rank": 121,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         21.32823749471689,
         -412.2141452960068
@@ -2465,7 +2465,7 @@
       "old_rank": 163,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         308.688721601257,
         -77.46967358544225
@@ -2514,7 +2514,7 @@
       "old_rank": 228,
       "old_grade": 9.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -155.16878977061032,
         222.7921259143818
@@ -2563,7 +2563,7 @@
       "old_rank": 127,
       "old_grade": 8.25,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         323.58185000000003,
         82.2849
@@ -2610,7 +2610,7 @@
       "old_rank": 122,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         318.3412311842706,
         -139.67412554230123
@@ -2659,7 +2659,7 @@
       "old_rank": 144,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         346.1418,
         -46.614435
@@ -2706,7 +2706,7 @@
       "old_rank": 124,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -320.51444353842385,
         -187.07450048535293
@@ -2755,7 +2755,7 @@
       "old_rank": 142,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         90.53483669748637,
         -404.42782087644673
@@ -2804,7 +2804,7 @@
       "old_rank": 165,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         345.768593,
         45.9428
@@ -2851,7 +2851,7 @@
       "old_rank": 135,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         357.74005816077175,
         -73.82974158006846
@@ -2900,7 +2900,7 @@
       "old_rank": 146,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -328.49013953297265,
         -290.2451413428847
@@ -2949,7 +2949,7 @@
       "old_rank": 35,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -378.35852264777185,
         -444.72013325180797
@@ -2998,7 +2998,7 @@
       "old_rank": 147,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -328.982779967274,
         72.93172959588443
@@ -3047,7 +3047,7 @@
       "old_rank": 138,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -322.4457986515279,
         -330.5271846902686
@@ -3096,7 +3096,7 @@
       "old_rank": 140,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         379.0652355612492,
         -12.38651211152874
@@ -3143,7 +3143,7 @@
       "old_rank": 203,
       "old_grade": 8.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -280.85152647096464,
         -153.31243434272665
@@ -3192,7 +3192,7 @@
       "old_rank": 194,
       "old_grade": 8.6,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -285.5690284920561,
         226.22036841610299
@@ -3241,7 +3241,7 @@
       "old_rank": 31,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -280.3593812488508,
         -568.3345668004404
@@ -3290,7 +3290,7 @@
       "old_rank": 216,
       "old_grade": 8.2,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         308.2982635498047,
         152.23583984375
@@ -3337,7 +3337,7 @@
       "old_rank": 52,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         175.74185943603516,
         -509.23353576660156
@@ -3431,7 +3431,7 @@
       "old_rank": 197,
       "old_grade": 8.65,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -285.25084088605934,
         255.50509046300704
@@ -3480,7 +3480,7 @@
       "old_rank": 185,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -275.71687220084857,
         -434.3491764546525
@@ -3529,7 +3529,7 @@
       "old_rank": 169,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -334.74538256010334,
         192.56302141396418
@@ -3578,7 +3578,7 @@
       "old_rank": 177,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         373.100788687722,
         -143.1793741860929
@@ -3627,7 +3627,7 @@
       "old_rank": 8,
       "old_grade": 8.0,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -277.88491928973286,
         551.8691207136226
@@ -3725,7 +3725,7 @@
       "old_rank": 218,
       "old_grade": 9.0,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -323.55092088506746,
         127.87428237933909
@@ -3774,7 +3774,7 @@
       "old_rank": 103,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -391.07665177193724,
         14.4215944118082
@@ -3823,7 +3823,7 @@
       "old_rank": 1,
       "old_grade": 8.0,
       "importance": 5,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -193.04250720513573,
         677.2817876642512
@@ -3872,7 +3872,7 @@
       "old_rank": 213,
       "old_grade": 8.9,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -154.72646444832313,
         -494.9621603787773
@@ -3921,7 +3921,7 @@
       "old_rank": 212,
       "old_grade": 8.15,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -304.0922693320662,
         -73.11462558169524
@@ -4019,7 +4019,7 @@
       "old_rank": 70,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -432.84896669770944,
         -36.52689999332097
@@ -4068,7 +4068,7 @@
       "old_rank": 171,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -233.02125685176426,
         -509.4598104048873
@@ -4117,7 +4117,7 @@
       "old_rank": 151,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -282.83121361651456,
         346.8464704468556
@@ -4166,7 +4166,7 @@
       "old_rank": 92,
       "old_grade": 8.75,
       "importance": 3,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -431.4931277655034,
         14.837793059784872
@@ -4215,7 +4215,7 @@
       "old_rank": 131,
       "old_grade": 8.29,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -391.238269970051,
         -93.6690031133412
@@ -4275,7 +4275,7 @@
       "old_rank": 112,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -431.0741229649906,
         -163.87038325542335
@@ -4324,7 +4324,7 @@
       "old_rank": 117,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -430.50872802734375,
         -213.23574829101562
@@ -4420,7 +4420,7 @@
       "old_rank": 206,
       "old_grade": 8.75,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         334.2283703732485,
         -241.56527832163874
@@ -4469,7 +4469,7 @@
       "old_rank": 217,
       "old_grade": 9.0,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -288.11144033231085,
         289.7330582702648
@@ -4518,7 +4518,7 @@
       "old_rank": 59,
       "old_grade": 9.0,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -494.1628086082309,
         14.338400934661877
@@ -4567,7 +4567,7 @@
       "old_rank": 176,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -393.8067775494989,
         64.03695514091396
@@ -4616,7 +4616,7 @@
       "old_rank": 57,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -190.05452055104004,
         538.3425049863627
@@ -4712,7 +4712,7 @@
       "old_rank": 77,
       "old_grade": 8.0,
       "importance": 2,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -435.0736347432639,
         -95.65265153492419
@@ -4809,7 +4809,7 @@
       "old_rank": 21,
       "old_grade": 8.5,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -360.30125554069804,
         500.715385880801
@@ -4858,7 +4858,7 @@
       "old_rank": 148,
       "old_grade": 8.35,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -323.1903300636425,
         356.57018122518593
@@ -4907,7 +4907,7 @@
       "old_rank": 182,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -430.92030748170714,
         -305.09377894599083
@@ -4957,7 +4957,7 @@
       "old_rank": 207,
       "old_grade": 8.75,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         440.2815246582031,
         48.35866355895996
@@ -5004,7 +5004,7 @@
       "old_rank": 232,
       "old_grade": 9.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         44.93349647521973,
         405.12559509277344
@@ -5098,7 +5098,7 @@
       "old_rank": 67,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -494.9865248195617,
         102.55988788246214
@@ -5147,7 +5147,7 @@
       "old_rank": 167,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -426.6088623231106,
         66.75329585048303
@@ -5196,7 +5196,7 @@
       "old_rank": 139,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -64.60893197739433,
         -626.6566982912468
@@ -5294,7 +5294,7 @@
       "old_rank": 113,
       "old_grade": 8.15,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -488.7976362314831,
         -260.03008747013837
@@ -5343,7 +5343,7 @@
       "old_rank": 200,
       "old_grade": 8.7,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -279.43356501754926,
         403.63762611445964
@@ -5392,7 +5392,7 @@
       "old_rank": 105,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -491.537369,
         -320.8699035
@@ -5488,7 +5488,7 @@
       "old_rank": 53,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -251.9249510968625,
         -711.1806021074858
@@ -5537,7 +5537,7 @@
       "old_rank": 198,
       "old_grade": 8.65,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -321.6519882789644,
         398.2768144813713
@@ -5586,7 +5586,7 @@
       "old_rank": 149,
       "old_grade": 8.35,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         253.78816171156856,
         -503.80890117656463
@@ -5684,7 +5684,7 @@
       "old_rank": 181,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -152.5289873316217,
         -647.6478799642814
@@ -5780,7 +5780,7 @@
       "old_rank": 111,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -493.9942477518682,
         184.77663188328052
@@ -5876,7 +5876,7 @@
       "old_rank": 41,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -597.5740194498857,
         124.8037747470562
@@ -5925,7 +5925,7 @@
       "old_rank": 108,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -438.7275775218869,
         -543.595926815201
@@ -5974,7 +5974,7 @@
       "old_rank": 128,
       "old_grade": 8.25,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -65.81303,
         602.6474000000001
@@ -6070,7 +6070,7 @@
       "old_rank": 60,
       "old_grade": 8.3,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -595.8200412818685,
         230.37246588867902
@@ -6130,7 +6130,7 @@
       "old_rank": 150,
       "old_grade": 8.35,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         411.8119659423828,
         -403.1194610595703
@@ -6177,7 +6177,7 @@
       "old_rank": 221,
       "old_grade": 8.3,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         503.6602325439453,
         -130.6557502746582
@@ -6224,7 +6224,7 @@
       "old_rank": 118,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -496.8858331769722,
         343.5669554852939
@@ -6273,7 +6273,7 @@
       "old_rank": 179,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -430.98369205833006,
         410.9521168164247
@@ -6371,7 +6371,7 @@
       "old_rank": 116,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -595.2558827124964,
         -151.02169815002298
@@ -6469,7 +6469,7 @@
       "old_rank": 219,
       "old_grade": 9.0,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -439.3033556093062,
         345.07266127233606
@@ -6529,7 +6529,7 @@
       "old_rank": 224,
       "old_grade": 9.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -325.6112823486328,
         -622.8134460449219
@@ -6576,7 +6576,7 @@
       "old_rank": 175,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -595.1499938964844,
         -202.82793426513672
@@ -6672,7 +6672,7 @@
       "old_rank": 13,
       "old_grade": 8.1,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -740.0911436517241,
         119.49396252406132
@@ -6721,7 +6721,7 @@
       "old_rank": 215,
       "old_grade": 8.2,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         468.5515594482422,
         -306.5164794921875
@@ -6768,7 +6768,7 @@
       "old_rank": 209,
       "old_grade": 8.8,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         588.724845,
         -56.856275
@@ -6815,7 +6815,7 @@
       "old_rank": 110,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -531.4098413094075,
         -568.9887439210565
@@ -6864,7 +6864,7 @@
       "old_rank": 94,
       "old_grade": 8.07,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -99.59717559814453,
         688.3130493164062
@@ -6960,7 +6960,7 @@
       "old_rank": 201,
       "old_grade": 8.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         448.9534149169922,
         -401.6316680908203
@@ -7007,7 +7007,7 @@
       "old_rank": 123,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -162.82124646117688,
         -816.2567836881067
@@ -7056,7 +7056,7 @@
       "old_rank": 173,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -437.0084991455078,
         -672.0728759765625
@@ -7103,7 +7103,7 @@
       "old_rank": 230,
       "old_grade": 8.7,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         314.4885048228461,
         -503.8376757012952
@@ -7152,7 +7152,7 @@
       "old_rank": 172,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         411.6940460205078,
         -533.3738555908203
@@ -7199,7 +7199,7 @@
       "old_rank": 161,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -614.8187259460924,
         -490.2380958508729
@@ -7248,7 +7248,7 @@
       "old_rank": 214,
       "old_grade": 8.2,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -333.2063316824849,
         -705.0951374933334
@@ -7346,7 +7346,7 @@
       "old_rank": 37,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -595.4160813796915,
         539.3935813208577
@@ -7442,7 +7442,7 @@
       "old_rank": 17,
       "old_grade": 8.2,
       "importance": 4,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -752.3407267599491,
         498.37011175570524
@@ -7491,7 +7491,7 @@
       "old_rank": 107,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -779.2949523925781,
         -298.49217224121094
@@ -7538,7 +7538,7 @@
       "old_rank": 81,
       "old_grade": 8.0,
       "importance": 2,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -631.7708570620583,
         -689.8341508744852
@@ -7587,7 +7587,7 @@
       "old_rank": 174,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -243.35271339058767,
         745.9921385884661
@@ -7634,7 +7634,7 @@
       "old_rank": 91,
       "old_grade": 8.0,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -201.16998994913675,
         -948.4513899535364
@@ -7683,7 +7683,7 @@
       "old_rank": 119,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -762.9658508300781,
         -488.12835693359375
@@ -7730,7 +7730,7 @@
       "old_rank": 155,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -776.7177514721577,
         -405.2267092890702
@@ -7779,7 +7779,7 @@
       "old_rank": 187,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         389.15345764160156,
         733.419189453125
@@ -7826,7 +7826,7 @@
       "old_rank": 166,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -724.653677861355,
         -565.0680430658917
@@ -7924,7 +7924,7 @@
       "old_rank": 126,
       "old_grade": 8.25,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -41.21186868897372,
         -989.933753488283
@@ -7973,7 +7973,7 @@
       "old_rank": 145,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -808.1771850585938,
         -40.55180740356445
@@ -8020,7 +8020,7 @@
       "old_rank": 106,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -855.7613951084782,
         -279.7745928455879
@@ -8069,7 +8069,7 @@
       "old_rank": 190,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -816.1451121303838,
         -120.94179492974263
@@ -8118,7 +8118,7 @@
       "old_rank": 29,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -954.5015258789062,
         -174.37448120117188
@@ -8214,7 +8214,7 @@
       "old_rank": 48,
       "old_grade": 8.1,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -898.7521388416375,
         122.44599409154034
@@ -8263,7 +8263,7 @@
       "old_rank": 132,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -196.35597724386645,
         -1028.3665309332764
@@ -8312,7 +8312,7 @@
       "old_rank": 55,
       "old_grade": 8.2,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -955.3193664550781,
         -68.11748600006104
@@ -8359,7 +8359,7 @@
       "old_rank": 189,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -120.02533746609056,
         -1042.351606086263
@@ -8408,7 +8408,7 @@
       "old_rank": 114,
       "old_grade": 8.15,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         832.864968388057,
         -335.6691437738087
@@ -8455,7 +8455,7 @@
       "old_rank": 208,
       "old_grade": 8.8,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -825.9724870352029,
         -512.0082823903658
@@ -8504,7 +8504,7 @@
       "old_rank": 164,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -873.2543640136719,
         35.95798206329346
@@ -8551,7 +8551,7 @@
       "old_rank": 159,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -921.3554389192502,
         -273.113386068228
@@ -8600,7 +8600,7 @@
       "old_rank": 156,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         220.99837938337566,
         -1034.9719771661034
@@ -8649,7 +8649,7 @@
       "old_rank": 129,
       "old_grade": 8.25,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         878.0843348165681,
         -266.70418273819223
@@ -8698,7 +8698,7 @@
       "old_rank": 141,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         796.5544738769531,
         -445.37437438964844
@@ -8745,7 +8745,7 @@
       "old_rank": 153,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         815.4160874974934,
         -397.94875310249154
@@ -8794,7 +8794,7 @@
       "old_rank": 73,
       "old_grade": 8.5,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -250.57781954287935,
         986.7649334449811
@@ -8854,7 +8854,7 @@
       "old_rank": 160,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -844.8462064421947,
         -651.3904449307643
@@ -8903,7 +8903,7 @@
       "old_rank": 154,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -893.38671875,
         74.91020202636719
@@ -8950,7 +8950,7 @@
       "old_rank": 192,
       "old_grade": 8.55,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         896.3715130650073,
         -200.33790212177792
@@ -8999,7 +8999,7 @@
       "old_rank": 204,
       "old_grade": 8.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         155.61590194702148,
         962.8192138671875
@@ -9046,7 +9046,7 @@
       "old_rank": 227,
       "old_grade": 8.45,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         105.20840981203797,
         -1052.1036074982862
@@ -9095,7 +9095,7 @@
       "old_rank": 32,
       "old_grade": 8.0,
       "importance": 3,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -1102.3597412109375,
         -78.32761859893799
@@ -9191,7 +9191,7 @@
       "old_rank": 162,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -92.57757589155729,
         1020.6258690303048
@@ -9240,7 +9240,7 @@
       "old_rank": 199,
       "old_grade": 8.7,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -987.009346235822,
         -279.5386274116436
@@ -9289,7 +9289,7 @@
       "old_rank": 184,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -871.6212695180631,
         -794.5913002442262
@@ -9387,7 +9387,7 @@
       "old_rank": 120,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1102.8261695496924,
         -158.96454787791072
@@ -9483,7 +9483,7 @@
       "old_rank": 170,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1110.0,
         -260.0
@@ -9530,7 +9530,7 @@
       "old_rank": 134,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -855.1682348034443,
         694.7302276350661
@@ -9579,7 +9579,7 @@
       "old_rank": 136,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -835.2049683848052,
         738.6302925552582
@@ -9675,7 +9675,7 @@
       "old_rank": 86,
       "old_grade": 8.0,
       "importance": 2,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -1330.9728552565018,
         -1218.7767224137747
@@ -9771,7 +9771,7 @@
       "old_rank": 89,
       "old_grade": 8.0,
       "importance": 2,
-      "owner": "Rossen",
+      "owner": "Tobin",
       "location_xy_m": [
         -991.6599774957971,
         620.6326423782571
@@ -9820,7 +9820,7 @@
       "old_rank": 95,
       "old_grade": 8.085,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1118.2459340893186,
         764.672937723974
@@ -9869,7 +9869,7 @@
       "old_rank": 98,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1362.9446411132812,
         -58.573405265808105
@@ -9916,7 +9916,7 @@
       "old_rank": 99,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1081.0865435200303,
         817.2396545777633
@@ -9965,7 +9965,7 @@
       "old_rank": 100,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -873.7851894133146,
         885.6066063823187
@@ -10014,7 +10014,7 @@
       "old_rank": 101,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -923.8331544758521,
         794.7118364890861
@@ -10061,7 +10061,7 @@
       "old_rank": 102,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -831.5803833007812,
         801.9809265136719
@@ -10108,7 +10108,7 @@
       "old_rank": 104,
       "old_grade": 8.1,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1133.0953369140625,
         510.52349853515625
@@ -10155,7 +10155,7 @@
       "old_rank": 222,
       "old_grade": 8.3,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -994.9525487849909,
         200.16727882120676
@@ -10204,7 +10204,7 @@
       "old_rank": 193,
       "old_grade": 8.6,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1131.698568664057,
         -405.52500592356535
@@ -10251,7 +10251,7 @@
       "old_rank": 115,
       "old_grade": 8.2,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1021.3538651662054,
         852.5898954636568
@@ -10300,7 +10300,7 @@
       "old_rank": 125,
       "old_grade": 8.25,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -948.801726,
         959.29698
@@ -10360,7 +10360,7 @@
       "old_rank": 133,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -904.9200452130995,
         833.9979451121167
@@ -10409,7 +10409,7 @@
       "old_rank": 137,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1030.3251280978322,
         706.9628300746763
@@ -10458,7 +10458,7 @@
       "old_rank": 143,
       "old_grade": 8.3,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1116.7529064356706,
         605.2378785363749
@@ -10518,7 +10518,7 @@
       "old_rank": 152,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1001.5392510470151,
         901.7536739289653
@@ -10578,7 +10578,7 @@
       "old_rank": 157,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1057.4217686222473,
         496.56354790282194
@@ -10627,7 +10627,7 @@
       "old_rank": 158,
       "old_grade": 8.4,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -811.9594174329835,
         865.1373550740957
@@ -10674,7 +10674,7 @@
       "old_rank": 178,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1095.3362555732,
         1448.1986709979606
@@ -10734,7 +10734,7 @@
       "old_rank": 180,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1116.752906,
         605.237879
@@ -10781,7 +10781,7 @@
       "old_rank": 183,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -393.0964813232422,
         1320.2908325195312
@@ -10828,7 +10828,7 @@
       "old_rank": 186,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1078.9728365191554,
         684.2856136018077
@@ -10877,7 +10877,7 @@
       "old_rank": 191,
       "old_grade": 8.5,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -973.2711486816406,
         748.5570068359375
@@ -10924,7 +10924,7 @@
       "old_rank": 196,
       "old_grade": 8.6,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -1386.178466796875,
         1618.3092041015625
@@ -10971,7 +10971,7 @@
       "old_rank": 202,
       "old_grade": 8.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -84.980224609375,
         2067.1595458984375
@@ -11018,7 +11018,7 @@
       "old_rank": 205,
       "old_grade": 8.0,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -702.407752,
         2039.75127
@@ -11065,7 +11065,7 @@
       "old_rank": 220,
       "old_grade": 9.0,
       "importance": 2,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -140.7135124206543,
         2007.4310913085938
@@ -11112,7 +11112,7 @@
       "old_rank": 211,
       "old_grade": 8.1,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         392.84205627441406,
         1473.072021484375
@@ -11159,7 +11159,7 @@
       "old_rank": 223,
       "old_grade": 8.3,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -1548.406494140625,
         -457.21119689941406
@@ -11206,7 +11206,7 @@
       "old_rank": 225,
       "old_grade": 8.4,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -572.0221252441406,
         2003.0225830078125
@@ -11253,7 +11253,7 @@
       "old_rank": 226,
       "old_grade": 8.4,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         111.13186931610107,
         1938.388427734375
@@ -11300,7 +11300,7 @@
       "old_rank": 229,
       "old_grade": 8.7,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Rossen",
       "location_xy_m": [
         -611.43603515625,
         2026.04248046875
@@ -11347,7 +11347,7 @@
       "old_rank": 231,
       "old_grade": 8.9,
       "importance": 1,
-      "owner": "Unassigned",
+      "owner": "Tobin",
       "location_xy_m": [
         -732.81476,
         2257.433595
