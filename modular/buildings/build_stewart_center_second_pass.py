@@ -203,7 +203,13 @@ mat_noise('Membrane', (0.74, 0.74, 0.72), (0.66, 0.66, 0.64), scale=0.6, rough=0
 mat_noise('Ballast', (0.36, 0.36, 0.35), (0.28, 0.28, 0.28), scale=9.0, rough=0.95, bump=0.15)
 mat_plain('Bronze', (0.075, 0.062, 0.050), rough=0.38, metal=0.6)
 mat_glass('Glass')
-mat_wave('Spandrel', (0.06, 0.06, 0.065), (0.13, 0.13, 0.14), scale=9.0, axis='x', rough=0.45, metal=0.5)
+# r02: tall-bay spandrels are red-brown vertically ribbed panels (pmu_stewart_1_se_drone crops, pixel ~144,102,77)
+mat_wave('Spandrel', (0.30, 0.15, 0.095), (0.42, 0.25, 0.17), scale=1.3, axis='x', rough=0.55, metal=0.2, bump=0.25)
+mat_wave('SpandrelLight', (0.60, 0.60, 0.58), (0.76, 0.76, 0.74), scale=2.0, axis='x', rough=0.5, metal=0.2, bump=0.25)
+mat_plain('FrameSilver', (0.78, 0.78, 0.75), rough=0.4, metal=0.2)     # off-white / light grey 1958 frames
+mat_wave('Blind', (0.86, 0.85, 0.81), (0.74, 0.73, 0.70), scale=6.0, axis='z', rough=0.7, bump=0.0)
+mat_plain('Sash', (0.87, 0.87, 0.84), rough=0.5)                      # white multi-pane sashes, 1913 NE block
+mat_plain('Awning', (0.55, 0.06, 0.06), rough=0.85)                   # red fabric awning, north entrance 1H08
 mat_wave('Grille', (0.62, 0.62, 0.60), (0.25, 0.25, 0.25), scale=7.0, axis='x', rough=0.4, metal=0.8, bump=0.4)
 mat_plain('Concrete', (0.58, 0.57, 0.54), rough=0.9)
 mat_plain('Rail', (0.20, 0.20, 0.21), rough=0.35, metal=0.9)
@@ -369,20 +375,21 @@ def wall(o, f, u0, u1, z0, z1, ops=(), t=T_WALL, group='Walls', mat='Brick'):
             wbox(o, f, ua, ub, z, z1, 0, t, group, mat)
 
 
-def glazing(o, f, u0, u1, z0, z1, ncol=1, zs=(), inset=0.20, group='Glazing', fr=0.07, mu=0.05, door_below=None):
-    """Glass pane + bronze perimeter frame, ncol-1 mullions and transoms at zs inside the opening."""
+def glazing(o, f, u0, u1, z0, z1, ncol=1, zs=(), inset=0.20, group='Glazing', fr=0.07, mu=0.05, door_below=None,
+            fmat='Bronze'):
+    """Glass pane + perimeter frame (fmat), ncol-1 mullions and transoms at zs inside the opening."""
     wbox(o, f, u0, u1, z0, z1, inset + 0.02, inset + 0.04, group, 'Glass')
     d0, d1 = inset - 0.03, inset + 0.06
-    wbox(o, f, u0, u0 + fr, z0, z1, d0, d1, group, 'Bronze')
-    wbox(o, f, u1 - fr, u1, z0, z1, d0, d1, group, 'Bronze')
-    wbox(o, f, u0, u1, z0, z0 + fr, d0, d1, group, 'Bronze')
-    wbox(o, f, u0, u1, z1 - fr, z1, d0, d1, group, 'Bronze')
+    wbox(o, f, u0, u0 + fr, z0, z1, d0, d1, group, fmat)
+    wbox(o, f, u1 - fr, u1, z0, z1, d0, d1, group, fmat)
+    wbox(o, f, u0, u1, z0, z0 + fr, d0, d1, group, fmat)
+    wbox(o, f, u0, u1, z1 - fr, z1, d0, d1, group, fmat)
     w = (u1 - u0) / ncol
     for i in range(1, ncol):
         c = u0 + i * w
-        wbox(o, f, c - mu / 2, c + mu / 2, z0, z1, d0, d1, group, 'Bronze')
+        wbox(o, f, c - mu / 2, c + mu / 2, z0, z1, d0, d1, group, fmat)
     for zz in zs:
-        wbox(o, f, u0, u1, zz - mu / 2, zz + mu / 2, d0, d1, group, 'Bronze')
+        wbox(o, f, u0, u1, zz - mu / 2, zz + mu / 2, d0, d1, group, fmat)
     if door_below is not None:  # dark door leaves (with kick plates) below the given z
         wbox(o, f, u0 + fr, u1 - fr, z0 + fr, door_below, inset + 0.04, inset + 0.07, group, 'Door')
 
@@ -431,37 +438,75 @@ def rail(o, f, u, d0, d1, z_low, z_high, h=0.95, group='Rails'):
 
 
 # standard window assemblies ---------------------------------------------------
-def tall_bay(o, f, uc, w=4.4, ncol=4, z0=1.7, z1=8.1, sp0=4.1, sp1=6.0, sur=0.35, group='Glazing'):
-    """South-face tall bay: glazing z0-sp0, dark ribbed spandrel sp0-sp1, glazing sp1-z1, stone surround."""
+def _blinds(o, f, u0, u1, ncol, top, drops, group='Glazing'):
+    """White blinds just behind the glass, lowered `drops` m from the head (one value, or one per light)."""
+    if not drops:
+        return
+    if isinstance(drops, (int, float)):
+        drops = [drops] * ncol
+    w = (u1 - u0) / ncol
+    for i, bl in enumerate(drops[:ncol]):
+        if bl > 0:
+            wbox(o, f, u0 + i * w + 0.05, u0 + (i + 1) * w - 0.05, top - 0.08 - bl, top - 0.08, 0.30, 0.32,
+                 group, 'Blind')
+
+
+def door_leaves(o, f, u0, u1, z0, z1, n=2, inset=0.20, group='Glazing', fmat='Door', st=0.11):
+    """n glazed door leaves (dark stiles and rails st wide, kick plate, push bar) filling u0..u1 x z0..z1."""
+    wbox(o, f, u0, u1, z0, z1, inset + 0.02, inset + 0.04, group, 'Glass')
+    lw = (u1 - u0) / n
+    for i in range(n):
+        a, b = u0 + i * lw, u0 + (i + 1) * lw
+        for s0, s1 in ((a, a + st), (b - st, b)):
+            wbox(o, f, s0, s1, z0, z1, inset - 0.02, inset + 0.07, group, fmat)
+        wbox(o, f, a, b, z0, z0 + 0.28, inset - 0.02, inset + 0.07, group, fmat)
+        wbox(o, f, a, b, z1 - st, z1, inset - 0.02, inset + 0.07, group, fmat)
+        wbox(o, f, a + st, b - st, z0 + 0.98, z0 + 1.04, inset - 0.06, inset - 0.02, group, 'Rail')
+
+
+def tall_bay(o, f, uc, w=4.4, ncol=4, z0=1.7, z1=8.1, sp0=4.1, sp1=6.0, sur=0.35, group='Glazing',
+             fmat='FrameSilver', blind=0.0, blind1=0.0):
+    """South-face tall bay (dossier 4.1, pmu_stewart_1_se_drone): off-white frames; first-floor glazing z0-sp0
+    with a transom 0.55 below the spandrel; red-brown ribbed spandrel sp0-sp1 crossed by the mullions;
+    second-floor glazing sp1-z1 with a transom 0.5 below the head; white blinds (2F `blind`, 1F `blind1`)."""
     u0, u1 = uc - w / 2, uc + w / 2
-    glazing(o, f, u0, u1, z0, sp0, ncol, zs=(0.5 * (z0 + sp0),), group=group)
+    glazing(o, f, u0, u1, z0, sp0, ncol, zs=(sp0 - 0.55,), group=group, fr=0.10, mu=0.09, fmat=fmat)
     wbox(o, f, u0, u1, sp0, sp1, 0.16, 0.26, group, 'Spandrel')
-    wbox(o, f, u0, u1, sp0 - 0.04, sp0 + 0.04, 0.12, 0.26, group, 'Bronze')
-    wbox(o, f, u0, u1, sp1 - 0.04, sp1 + 0.04, 0.12, 0.26, group, 'Bronze')
-    glazing(o, f, u0, u1, sp1, z1, ncol, group=group)
+    wbox(o, f, u0, u1, sp0 - 0.05, sp0 + 0.05, 0.12, 0.26, group, fmat)
+    wbox(o, f, u0, u1, sp1 - 0.05, sp1 + 0.05, 0.12, 0.26, group, fmat)
+    glazing(o, f, u0, u1, sp1, z1, ncol, zs=(z1 - 0.50,), group=group, fr=0.10, mu=0.09, fmat=fmat)
     for i in range(1, ncol):  # continuous mullions read across the spandrel
         c = u0 + i * w / ncol
-        wbox(o, f, c - 0.03, c + 0.03, sp0, sp1, 0.12, 0.17, group, 'Bronze')
+        wbox(o, f, c - 0.045, c + 0.045, sp0, sp1, 0.12, 0.17, group, fmat)
+    _blinds(o, f, u0, u1, ncol, z1, blind, group)
+    _blinds(o, f, u0, u1, ncol, sp0, blind1, group)
     surround(o, f, u0, u1, z0, z1, w=sur)
     return (u0, u1, z0, z1)
 
 
-def upper_win(o, f, uc, w=3.2, ncol=3, z0=9.8, z1=11.6, group='Glazing'):
+def upper_win(o, f, uc, w=3.2, ncol=3, z0=9.8, z1=11.6, group='Glazing', fmat='FrameSilver', blind=0.0):
     u0, u1 = uc - w / 2, uc + w / 2
-    glazing(o, f, u0, u1, z0, z1, ncol, group=group)
+    glazing(o, f, u0, u1, z0, z1, ncol, group=group, fr=0.09, mu=0.08, fmat=fmat)
+    _blinds(o, f, u0, u1, ncol, z1, blind, group)
     surround(o, f, u0, u1, z0, z1, w=0.25, proud=0.06, sill=0.10)
     return (u0, u1, z0, z1)
 
 
-def entrance_trio(o, f, centres, w=2.5, z0=1.1, z1=8.1, door_top=4.0, sp1=4.6, frame=0.45, group='Glazing'):
-    """Pavilion entrance bays: doors + transom (z0-door_top), light stone spandrel (door_top-sp1),
-    upper glazing (sp1-z1), each in a limestone frame; shared outer surround."""
+def entrance_trio(o, f, centres, w=2.5, z0=1.1, z1=8.1, door_top=3.15, tr_top=4.45, sp1=6.0, frame=0.45,
+                  group='Glazing', blinds=((0.9, 0.6), (1.2, 1.2), (0.5, 0.9))):
+    """Pavilion entrance bays (1H16/1H17; heights read from pmu_stewart_1_se_drone, threshold +1.1, head 8.1):
+    one glazed dark double door per bay (z0-door_top), 2-light transom (door_top-tr_top), light-grey ribbed
+    panel (tr_top-sp1, hides the +5.2 slab), 2-light upper glazing with white blinds (sp1-z1); off-white
+    frames; limestone frames between and around the bays."""
     ops = []
-    for c in centres:
+    for k, c in enumerate(centres):
         u0, u1 = c - w / 2, c + w / 2
-        glazing(o, f, u0, u1, z0, door_top, 3, zs=(z0 + 2.4,), group=group, door_below=z0 + 2.4)
-        wbox(o, f, u0, u1, door_top, sp1, 0.10, 0.30, 'Stone', 'Limestone')
-        glazing(o, f, u0, u1, sp1, z1, 3, zs=(0.5 * (sp1 + z1),), group=group)
+        door_leaves(o, f, u0, u1, z0, door_top, n=2, group=group)
+        glazing(o, f, u0, u1, door_top, tr_top, 2, group=group, fr=0.09, mu=0.08, fmat='FrameSilver')
+        wbox(o, f, u0, u1, tr_top, sp1, 0.16, 0.26, group, 'SpandrelLight')
+        wbox(o, f, c - 0.04, c + 0.04, tr_top, sp1, 0.12, 0.16, group, 'FrameSilver')
+        glazing(o, f, u0, u1, sp1, z1, 2, group=group, fr=0.09, mu=0.08, fmat='FrameSilver')
+        _blinds(o, f, u0, u1, 2, z1, blinds[k % len(blinds)], group)
         ops.append((u0, u1, z0, z1))
     # stone frames between and around the bays (proud), plus the shared head
     lo, hi = min(centres) - w / 2, max(centres) + w / 2
@@ -476,6 +521,36 @@ def entrance_trio(o, f, centres, w=2.5, z0=1.1, z1=8.1, door_top=4.0, sp1=4.6, f
         wbox(o, f, a, b, z0, z1 + frame, -0.14, 0.10, 'Stone', 'Limestone')
     wbox(o, f, lo - frame, hi + frame, z1, z1 + frame, -0.14, 0.10, 'Stone', 'Limestone')
     return ops
+
+
+def ramp(x0, x1, y0, y1, za, zb, along='x', rails=(True, True), group='Steps', mat='Concrete'):
+    """Solid ADA ramp from z = 0 to a sloped top (za at the x0 / y0 end, zb at the x1 / y1 end) with dark pipe
+    handrails 0.9 m above the surface along the long sides (rails: which of the two sides get one)."""
+    zz = (za, zb, zb, za) if along == 'x' else (za, za, zb, zb)
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    poly_solid(group, mat, [(x, y, 0.0) for x, y in pts], [(x, y, z) for (x, y), z in zip(pts, zz)])
+    a0, a1 = (x0, x1) if along == 'x' else (y0, y1)
+    sides = (y0 + 0.08, y1 - 0.08) if along == 'x' else (x0 + 0.08, x1 - 0.08)
+    r = 0.025
+
+    def zof(a):
+        return za + (zb - za) * (a - a0) / (a1 - a0)
+    for s, on in zip(sides, rails):
+        if not on:
+            continue
+
+        def P(a, ds, z):
+            return (a, s + ds, z) if along == 'x' else (s + ds, a, z)
+        loop = [(a0, -r), (a1, -r), (a1, r), (a0, r)]
+        if along != 'x':
+            loop.reverse()
+        poly_solid('Rails', 'Rail', [P(a, ds, zof(a) + 0.9 - r) for a, ds in loop],
+                   [P(a, ds, zof(a) + 0.9 + r) for a, ds in loop])
+        n = max(2, int(abs(a1 - a0) / 1.8) + 1)
+        for i in range(n):
+            a = a0 + (a1 - a0) * i / (n - 1)
+            c = P(a, 0.0, 0.0)
+            box('Rails', 'Rail', c[0] - r, c[0] + r, c[1] - r, c[1] + r, zof(a), zof(a) + 0.9)
 
 
 # ----------------------------------------------------------------------------
@@ -494,11 +569,15 @@ def std_bands(o, f, u0, u1, base_top=0.7, belt=(9.3, 9.8), corn=True):
         cornice(o, f, u0, u1)
 
 
-# Fowler block south wall (blank, 4 pilasters, service door)
+# Fowler block south wall (blank, 4 pilasters): double service door 130C, ~1.8 x 2.4 at X ~ -67.5 (dossier 4.1)
 f = -48.36
-door = (-67.6, -66.4, 0.0, 2.4)
+door = (-68.4, -66.6, 0.0, 2.4)
 wall('S', f, -70.54, -43.4, 0.0, 9.5, [door])
-glazing('S', f, door[0], door[1], 0.0, 2.4, 1, inset=0.15, door_below=2.4)
+wbox('S', f, door[0], door[1], 0.0, 2.4, 0.19, 0.25, 'Glazing', 'ServiceDoor')
+for a, b in ((door[0], door[0] + 0.07), (door[1] - 0.07, door[1]), (-67.52, -67.48)):
+    wbox('S', f, a, b, 0.0, 2.4, 0.15, 0.25, 'Glazing', 'Bronze')
+wbox('S', f, door[0], door[1], 2.33, 2.4, 0.15, 0.25, 'Glazing', 'Bronze')
+wbox('S', f, door[0] - 0.5, door[1] + 0.5, 0.0, 0.06, -1.5, 0.0, 'Steps', 'Concrete')
 for pc in (-70.1, -63.4, -49.7, -43.9):
     band('S', f, max(pc - 0.45, -70.54), min(pc + 0.45, -43.4), 0.6, 8.9, proud=0.12)
 band('S', f, -70.54, -43.4, 0.0, 0.6, proud=0.08)
@@ -508,7 +587,8 @@ coping('S', f, -70.54, -43.4, 9.5)
 f = -49.96
 sw_centres = [-38.95, -35.95, -32.95]
 ops = entrance_trio('S', f, sw_centres)
-ups = [upper_win('S', f, c, w=2.2, ncol=3, z0=9.8, z1=11.6) for c in (-39.0, -36.0, -33.0)]
+ups = [upper_win('S', f, c, w=2.2, ncol=3, z0=9.8, z1=11.6, blind=b)
+       for c, b in zip((-39.0, -36.0, -33.0), ((0.6, 0.0, 0.4), 0.0, (0.9, 0.9, 0.3)))]
 wall('S', f, -43.4, -28.5, 0.0, Z_EAVE, ops + ups)
 std_bands('S', f, -43.4, -28.5)
 steps('S', f, min(sw_centres) - 1.8, max(sw_centres) + 1.8, 1.1, 6)
@@ -523,9 +603,13 @@ std_bands('E', -28.5, -49.96, -46.6)
 # main section: 8 bays
 f = -46.6
 ops = []
-for c in MAIN_BAYS:
-    ops.append(tall_bay('S', f, c))
-    ops.append(upper_win('S', f, c))
+# white blinds lowered to varying depths (pmu_stewart_1_se_drone; per-light drops are illustrative estimates)
+MAIN_BL2 = [(0.9, 0.9, 1.2, 0.5), (0.6, 1.4, 1.4, 0.8), (1.0, 0.4, 0.9, 1.3), (0.5, 0.5, 1.1, 1.1),
+            (1.3, 0.8, 0.6, 0.9), (0.7, 1.2, 0.4, 1.0), (1.1, 1.1, 0.8, 0.6), (0.4, 0.9, 1.3, 0.7)]
+MAIN_BL3 = [(0.5, 0.0, 0.7), 0.0, (0.0, 0.9, 0.9), (0.4, 0.4, 0.0), 0.0, (0.8, 0.0, 0.3), (0.0, 0.6, 0.6), 0.0]
+for c, b2, b3 in zip(MAIN_BAYS, MAIN_BL2, MAIN_BL3):
+    ops.append(tall_bay('S', f, c, blind=b2))
+    ops.append(upper_win('S', f, c, blind=b3))
 wall('S', f, -28.5, 25.1, 0.0, Z_EAVE, ops)
 std_bands('S', f, -28.5, 25.1)
 
@@ -533,7 +617,8 @@ std_bands('S', f, -28.5, 25.1)
 f = -49.6
 se_centres = [29.8, 32.8, 35.8]
 ops = entrance_trio('S', f, se_centres)
-ups = [upper_win('S', f, c, w=2.2) for c in se_centres]
+ups = [upper_win('S', f, c, w=2.3, ncol=2, blind=b)  # 3F: three equal 2-light units (2-2-2; se_drone)
+       for c, b in zip(se_centres, ((0.5, 0.9), (0.0, 0.4), (1.0, 1.0)))]
 wall('S', f, 25.1, 40.15, 0.0, Z_EAVE, ops + ups)
 std_bands('S', f, 25.1, 40.15)
 steps('S', f, min(se_centres) - 1.8, max(se_centres) + 1.8, 1.1, 6)
@@ -543,13 +628,20 @@ wall('W', 25.1, -49.6, -46.6, 0.0, Z_EAVE)
 std_bands('W', 25.1, -49.6, -46.6)
 wall('E', 40.15, -49.6, -46.3, 0.0, Z_EAVE)
 std_bands('E', 40.15, -49.6, -46.3)
+# east-side L-shaped ADA ramp with handrails (dossier 4.1: present; layout unknown -> ESTIMATE): +1.1 landing
+# east of the steps, run east along the pavilion line, turning landing, run south to grade (about 1:12)
+box('Steps', 'Concrete', 37.6, 40.15, -51.4, -49.6, 0.0, 1.1)
+ramp(40.15, 47.0, -51.4, -49.9, 1.1, 0.55, 'x')
+box('Steps', 'Concrete', 47.0, 48.6, -51.4, -49.9, 0.0, 0.55)
+ramp(47.0, 48.6, -58.0, -51.4, 0.0, 0.55, 'y')
 
 # east section
 f = -46.3
 ops = []
-for c in EAST_BAYS:
-    ops.append(tall_bay('S', f, c))
-    ops.append(upper_win('S', f, c))
+for c, b2, b3 in zip(EAST_BAYS, [(0.8, 0.3, 0.3, 1.0), (0.0, 0.6, 1.2, 0.6), (1.1, 0.7, 0.0, 0.9)],
+                     [(0.0, 0.5, 0.5), (0.7, 0.7, 0.0), 0.0]):
+    ops.append(tall_bay('S', f, c, blind=b2))
+    ops.append(upper_win('S', f, c, blind=b3))
 wall('S', f, 40.15, 60.4, 0.0, Z_EAVE, ops)
 std_bands('S', f, 40.15, 60.4)
 
@@ -561,10 +653,15 @@ ops = []
 for c in (-43.6, -39.9, -36.2, -21.7):
     ops.append(tall_bay('E', f, c, w=2.8, ncol=3))
     ops.append(upper_win('E', f, c, w=2.2))
-# east entrance (E): double door with transom in a limestone frame at Y -29.2
-eo = (-30.4, -28.0, 1.1, 4.6)
-glazing('E', f, eo[0], eo[1], eo[2], eo[3], 2, zs=(3.6,), inset=0.25, door_below=3.6)
-surround('E', f, eo[0], eo[1], eo[2], eo[3], w=0.45, proud=0.12, sill=0)
+# east entrance 1H15 (dossier 4.2): two pairs of out-swinging glazed doors (4 leaves) centred Y -29.2 under
+# 2-light transoms, a limestone pier between the pairs, one limestone frame round the opening; solid brick
+# Y -27.0..-24.3 (beyond the frame)
+eo = (-31.0, -27.4, 1.1, 4.6)
+for a, b in ((-31.0, -29.3), (-29.1, -27.4)):
+    door_leaves('E', f, a, b, 1.1, 3.5, n=2, inset=0.25)
+    glazing('E', f, a, b, 3.5, 4.6, 2, inset=0.25, fr=0.09, mu=0.08, fmat='FrameSilver')
+wbox('E', f, -29.3, -29.1, 1.1, 4.6, -0.04, 0.45, 'Stone', 'Limestone')
+surround('E', f, eo[0], eo[1], eo[2], eo[3], w=0.40, proud=0.12, sill=0)
 ops.append(eo)
 wall('E', f, -46.24, -19.06, 0.0, Z_EAVE, ops)
 std_bands('E', f, -46.24, -19.06)
@@ -600,10 +697,10 @@ def door(o, f, u0, u1, z1, z0=0.0, mat='ServiceDoor', inset=0.15):
     return (u0, u1, z0, z1)
 
 
-def win(o, f, uc, w, z0, z1, ncol=1, zs=(), sur=0.22, proud=0.06, sill=0.10, inset=0.18):
+def win(o, f, uc, w, z0, z1, ncol=1, zs=(), sur=0.22, proud=0.06, sill=0.10, inset=0.18, fmat='Bronze', mu=0.05):
     """Punched window with an optional limestone surround; returns the hole."""
     u0, u1 = uc - w / 2, uc + w / 2
-    glazing(o, f, u0, u1, z0, z1, ncol, zs=zs, inset=inset)
+    glazing(o, f, u0, u1, z0, z1, ncol, zs=zs, inset=inset, fmat=fmat, mu=mu)
     if sur:
         surround(o, f, u0, u1, z0, z1, w=sur, proud=proud, sill=sill)
     return (u0, u1, z0, z1)
@@ -616,7 +713,7 @@ Z_LOW = 9.5  # parapet top of the flat 9.1 m roofs (west wing, foyer, Fowler, sc
 
 # Loeb west wall: six small high windows, string course, recessed glazed lobby entrance (Y 17..27)
 f = -74.15
-ops = [(17.0, 27.0, 0.0, 4.6)]
+ops = [(17.0, 27.0, 0.0, 4.0)]  # lobby entrance ~10 m wide, glazed 1.1-4.0 (dossier 4.3.1)
 for yc in (14.5, 17.5, 20.5, 23.5, 26.5, 29.5):
     ops.append(win('W', f, yc, 0.9, 10.6, 11.5, sur=0.18, proud=0.05, sill=0.08, inset=0.15))
 wall('W', f, 6.79, 37.24, 0.0, Z_EAVE, ops)
@@ -624,13 +721,13 @@ band('W', f, 6.79, 37.24, 0.0, 0.7, proud=0.08)
 band('W', f, 6.79, 37.24, 7.8, 8.2, proud=0.08)
 cornice('W', f, 6.79, 37.24, proj=0.14)
 # entrance recess: the manifest bound (X >= -74.3) keeps the steps inside the recess (change log)
-box('Stone', 'Limestone', -74.15, -71.95, 16.55, 17.0, 0.0, 4.6)
-box('Stone', 'Limestone', -74.15, -71.95, 27.0, 27.45, 0.0, 4.6)
-box('Stone', 'Limestone', -73.7, -71.95, 17.0, 27.0, 4.6, 4.9)
+box('Stone', 'Limestone', -74.15, -71.95, 16.55, 17.0, 0.0, 4.0)
+box('Stone', 'Limestone', -74.15, -71.95, 27.0, 27.45, 0.0, 4.0)
+box('Stone', 'Limestone', -73.7, -71.95, 17.0, 27.0, 4.0, 4.3)
 steps('W', -72.35, 17.0, 27.0, 1.1, 6)
 box('Steps', 'Limestone', -72.35, -71.6, 17.0, 27.0, 0.0, 1.1)
-glazing('W', -71.95, 17.0, 27.0, 1.1, 4.6, 7, zs=(3.5,), inset=0.0, door_below=3.5)
-band('W', f, 16.6, 27.4, 4.6, 5.0, proud=0.12, group='Glazing', mat='Bronze')
+glazing('W', -71.95, 17.0, 27.0, 1.1, 4.0, 7, zs=(3.3,), inset=0.0, door_below=3.3)
+band('W', f, 16.6, 27.4, 4.0, 4.4, proud=0.12, group='Glazing', mat='Bronze')  # canopy line
 for yy in (18.6, 22.0, 25.4):
     rail('W', -72.35, yy, 0.0, -1.8, 0.0, 1.1)
 
@@ -672,17 +769,20 @@ f = -70.6
 wall('W', f, -48.36, -12.42, 0.0, Z_LOW)
 band('W', f, -48.36, -12.42, 0.0, 0.6, proud=0.08)
 coping('W', f, -48.36, -12.42, Z_LOW)
-band('W', f, -39.5, -36.5, 2.7, 6.9, proud=0.10)
-for yy, zz, w, h in ((-38.9, 5.6, 0.9, 0.9), (-37.6, 4.9, 0.7, 1.4), (-38.4, 3.4, 1.3, 0.7), (-37.2, 3.3, 0.5, 0.9),
-                     (-38.0, 6.2, 1.6, 0.35), (-38.6, 4.4, 0.4, 0.8)):
+band('W', f, -39.0, -36.0, 2.7, 6.9, proud=0.10)  # relief ~3.0 x 4.2 centred Y ~ -37.5 (dossier 4.3.3)
+for yy, zz, w, h in ((-38.4, 5.6, 0.9, 0.9), (-37.1, 4.9, 0.7, 1.4), (-37.9, 3.4, 1.3, 0.7), (-36.7, 3.3, 0.5, 0.9),
+                     (-37.5, 6.2, 1.6, 0.35), (-38.1, 4.4, 0.4, 0.8)):
     wbox('W', f, yy - w / 2, yy + w / 2, zz - h / 2, zz + h / 2, -0.24, 0.0, 'Stone', 'Limestone')
 
 # walls of the 13 m blocks above the 9.5 m roofs
 wall('S', 6.79, -74.15, -57.5, Z_LOW, Z_EAVE)
 band('S', 6.79, -74.15, -57.5, 9.5, 9.8)
 cornice('S', 6.79, -74.15, -57.5)
-f = -57.5  # main block above the West Foyer: five three-light windows (estimate; change log)
-ops = [upper_win('W', f, yc, w=2.2, ncol=3, z0=9.9, z1=11.5) for yc in (0.0, -6.0, -12.0, -18.0, -24.0)]
+# main block above the West Foyer: 1 + blank + 4 three-light 3F windows (dossier 4.3.4). The dossier's 4th
+# window centre (Y -28.2) lies outside this wall (ends at Y -28.0, LiDAR), so the run of four keeps its 5.6 m
+# module but is shifted 1.6 m north (ESTIMATE; research request 12)
+f = -57.5
+ops = [upper_win('W', f, yc, w=2.2, ncol=3, z0=9.8, z1=11.4) for yc in (4.0, -9.8, -15.4, -21.0, -26.6)]
 wall('W', f, -28.0, 6.79, Z_LOW, Z_EAVE, ops)
 band('W', f, -28.0, 6.79, 9.5, 9.8)
 cornice('W', f, -28.0, 6.79)
@@ -696,25 +796,37 @@ cornice('W', -43.4, -48.36, -28.0)
 # ----------------------------------------------------------------------------
 # 9. North side (dossier 4.4; estimate except heights: no frontal photograph)
 # ----------------------------------------------------------------------------
-f = 37.24  # Loeb north wall: exit doors at the +1.1 floor (NW stair tower, house side aisle) with stoops
-ops = [door('N', f, xc - 0.9, xc + 0.9, 3.5, z0=1.1) for xc in (-70.0, -42.5)]
-ops += [win('N', f, xc, 0.9, 10.6, 11.5, sur=0.18, proud=0.05, sill=0.08, inset=0.15) for xc in (-62.0, -56.0, -50.0)]
+def overhead(o, f, u0, u1, z0, z1, inset=0.15):
+    """Sectional overhead door (panel joints, dark steel jambs); returns the hole."""
+    wbox(o, f, u0, u1, z0, z1, inset + 0.04, inset + 0.10, 'Glazing', 'ServiceDoor')
+    n = max(3, int((z1 - z0) / 0.55))
+    for i in range(1, n):
+        zz = z0 + (z1 - z0) * i / n
+        wbox(o, f, u0, u1, zz - 0.015, zz + 0.015, inset + 0.02, inset + 0.04, 'Glazing', 'SteelBlack')
+    for a, b in ((u0, u0 + 0.10), (u1 - 0.10, u1)):
+        wbox(o, f, a, b, z0, z1, inset - 0.05, inset + 0.10, 'Glazing', 'SteelBlack')
+    return (u0, u1, z0, z1)
+
+
+# Loeb north wall (dossier 4.4.1, PLAN): no windows; three out-swinging double egress doors (~1.8 x 2.3) with
+# concrete pads/steps (2023 leaf-off orthophoto); +1.1 thresholds and stoops are estimates
+f = 37.24
+LOEB_N_DOORS = (-63.2, -59.5, -41.5)
+ops = [door('N', f, xc - 0.9, xc + 0.9, 3.4, z0=1.1) for xc in LOEB_N_DOORS]
 wall('N', f, -74.15, -38.82, 0.0, Z_EAVE, ops)
 band('N', f, -74.15, -38.82, 0.0, 0.7, proud=0.08)
 band('N', f, -74.15, -38.82, 7.8, 8.2, proud=0.08)
 cornice('N', f, -74.15, -38.82)
-for xc in (-70.0, -42.5):
-    box('Steps', 'Concrete', xc - 1.4, xc + 1.4, 37.24, 38.6, 0.0, 1.1)
-    steps('N', 38.6, xc - 1.4, xc + 1.4, 1.1, 6, group='Steps', mat='Concrete')
-    for uu in (xc - 1.25, xc + 1.25):
-        rail('N', 38.6, uu, 0.0, -1.8, 0.0, 1.1)
+for xc in LOEB_N_DOORS:
+    box('Steps', 'Concrete', xc - 1.3, xc + 1.3, 37.24, 38.5, 0.0, 1.1)
+    steps('N', 38.5, xc - 1.3, xc + 1.3, 1.1, 6, group='Steps', mat='Concrete')
+    for uu in (xc - 1.2, xc + 1.2):
+        rail('N', 38.5, uu, 0.0, -1.8, 0.0, 1.1)
 
-FT = 23.5  # stage house (fly tower), LiDAR 23.1 deck / 23.5-23.8 edges
-ops = [door('N', 42.06, -33.6, -29.6, 7.1, z0=1.1)]  # scenery door at stage level, dock platform
-box('Steps', 'Concrete', -34.6, -28.6, 42.06, 44.2, 0.0, 1.1)
-ops += [win('N', 42.06, xc, 1.0, 1.6, 3.2, sur=0, inset=0.15) for xc in (-36.6, -26.6)]
-wall('N', 42.06, -38.83, -24.46, 0.0, FT, ops)
+FT = 23.5  # stage house (fly tower), LiDAR membrane 23.3-23.6
+wall('N', 42.06, -38.83, -24.46, 0.0, FT)  # completely blank, lawn to the wall (dossier 4.4.2)
 wall('E', -24.46, 7.5, 42.06, 0.0, FT)
+cyl('Roof', 'SteelBlack', -39.06, 34.0, 0.17, 0.17, 15.9, FT + 0.5)  # west vent pipe (pced_stew_clean; Y estimate; top kept at 24.0)
 wall('W', -38.82, 7.5, 42.06, 0.0, FT, [(15.1, 30.1, 1.1, 8.6)])  # proscenium opening (inside the Loeb)
 wall('S', 7.5, -38.82, -24.46, 0.0, FT)
 for o, f2, a, b in (('N', 42.06, -38.83, -24.46), ('E', -24.46, 7.5, 42.06), ('W', -38.82, 7.5, 42.06),
@@ -724,38 +836,49 @@ band('N', 42.06, -38.83, -24.46, 0.0, 0.7, proud=0.08)
 band('W', -38.82, 37.33, 42.06, 0.0, 0.7, proud=0.08)
 band('E', -24.46, 37.2, 42.06, 0.0, 0.7, proud=0.08)
 
-f = 37.2  # scene shop north wall: large scenery door
-ops = [door('N', f, -21.3, -17.3, 5.6, z0=1.1)]
-box('Steps', 'Concrete', -22.3, -16.3, 37.2, 39.4, 0.0, 1.1)
+f = 37.2  # scene shop north wall: one out-swinging double egress door (stair 1S08) onto a concrete walk
+ops = [door('N', f, -18.7, -16.9, 2.3)]
 wall('N', f, -24.46, -14.1, 0.0, Z_LOW, ops)
 band('N', f, -24.46, -14.1, 0.0, 0.6, proud=0.08)
 coping('N', f, -24.46, -14.1, Z_LOW)
-f = -14.1  # scene shop east wall: loading dock (platform, two dock doors, canopy)
-ops = [door('E', f, yc - 1.5, yc + 1.5, 4.1, z0=1.1) for yc in (25.0, 30.0)]
-wall('E', f, 15.3, 37.2, 0.0, Z_LOW, ops)
-band('E', f, 20.59, 37.2, 0.0, 0.6, proud=0.08)
-coping('E', f, 15.3, 37.2, Z_LOW)
-box('Steps', 'Concrete', -14.1, -11.9, 22.8, 32.2, 0.0, 1.1)
-box('Canopy', 'Concrete', -14.1, -11.4, 22.6, 32.4, 4.6, 4.85)
-box('Canopy', 'Bronze', -11.45, -11.35, 22.6, 32.4, 4.45, 4.9)
+box('Steps', 'Concrete', -19.8, -15.8, 37.2, 39.2, 0.0, 0.06)
+f = -14.1  # scene shop east wall: blank except the wide loading bay Y 21.0..24.5 (dossier 4.4.3; dock estimate)
+ops = [overhead('E', f, 21.0, 24.5, 1.1, 5.3)]
+wall('E', f, 14.2, 37.2, 0.0, Z_LOW, ops)
+band('E', f, 20.6, 37.2, 0.0, 0.6, proud=0.08)
+coping('E', f, 14.2, 37.2, Z_LOW)
+box('Steps', 'Concrete', -14.1, -12.4, 20.6, 24.9, 0.0, 1.1)
+for yy in (21.3, 24.2):
+    box('Steps', 'BlackMatte', -12.4, -12.26, yy - 0.15, yy + 0.15, 0.55, 1.0)  # dock bumpers
 
-f = 20.5  # north strip (5 m): service yard doors
-ops = [door('N', f, xc - 1.5, xc + 1.5, 3.6) for xc in (-6.0, 2.0)] + [door('N', f, 7.5, 8.5, 2.2)]
-wall('N', f, -14.1, 12.33, 0.0, 5.0, ops)
-band('N', f, -14.1, 12.33, 0.0, 0.6, proud=0.08)
-coping('N', f, -14.1, 12.33, 5.0, depth=0.4)
-
-f = 15.3  # main block north part above the strip
-ops = []
-for xc in (-8.0, 0.0, 8.0):
-    ops.append(win('N', f, xc, 2.2, 6.0, 8.0, ncol=3))
-    ops.append(upper_win('N', f, xc, w=2.2, z0=9.8, z1=11.4))
-wall('N', f, -14.1, 12.3, 5.0, Z_EAVE, ops)
+# main-block north wall at Y 14.2 (dossier 4.4.4, PLAN): 1F receiving door, freight/dock door, exit door from the
+# east-link ramp; 2F six windows and 3F four windows above the 5.1 m dock roof (sizes/heads estimated)
+f = 14.2
+ops = [door('N', f, -12.4, -10.6, 3.4, z0=1.1), overhead('N', f, -5.5, -3.0, 1.1, 4.3), door('N', f, 7.0, 8.0, 2.3)]
+ops += [upper_win('N', f, xc, w=1.6, ncol=2, z0=6.0, z1=8.0) for xc in (-12.5, -8.5, -0.5, 2.8, 6.2, 9.5)]
+ops += [upper_win('N', f, xc, w=1.6, ncol=2, z0=9.8, z1=11.4) for xc in (-11.0, -0.5, 2.8, 6.2)]
+wall('N', f, -14.1, 12.3, 0.0, Z_EAVE, ops)
+band('N', f, -14.1, 12.3, 0.0, 0.6, proud=0.08)
 band('N', f, -14.1, 12.3, 9.3, 9.8)
 cornice('N', f, -14.1, 12.3)
-wall('W', -14.1, 7.5, 15.3, Z_LOW, Z_EAVE)
-cornice('W', -14.1, 7.5, 15.3)
-wall('N', 7.5, -24.46, -14.1, Z_LOW, Z_EAVE)
+# covered loading dock Y 14.2..20.5, X -14.1..8.5 (LiDAR roof 5.1): raised platform (+1.1) with bumpers where the
+# trucks back in (orthophoto 2018), grade walk east of X 4.5 to the exit door, flat roof on steel columns
+box('Steps', 'Concrete', -14.1, 4.5, 14.2, 20.5, 0.0, 1.1)
+for xx in (-12.0, -8.0, -4.2, -1.0, 2.5):
+    box('Steps', 'BlackMatte', xx - 0.15, xx + 0.15, 20.5, 20.64, 0.55, 1.0)
+steps('E', 4.5, 15.0, 17.0, 1.1, 5, group='Steps', mat='Concrete')
+box('Canopy', 'Membrane', -14.1, 8.5, 14.2, 20.5, 4.75, 5.1)
+wbox('N', 20.5, -14.1, 8.5, 4.45, 5.1, -0.05, 0.30, 'Canopy', 'Concrete')
+wbox('E', 8.5, 14.2, 20.5, 4.45, 5.1, -0.05, 0.30, 'Canopy', 'Concrete')
+for xx in (-13.8, -6.6, 0.6, 8.2):
+    box('Canopy', 'SteelBlack', xx - 0.13, xx + 0.13, 20.0, 20.26, 1.1 if xx < 4.5 else 0.0, 4.45)
+
+wall('W', -14.1, 7.5, 14.2, Z_LOW, Z_EAVE)
+cornice('W', -14.1, 7.5, 14.2)
+# main block north wall above the scene-shop roof: of the dossier's 7 small 3F windows on this line only the three
+# east of the fly tower can be exterior (research request 9)
+ops = [win('N', 7.5, xc, 1.0, 9.8, 11.6, sur=0.18, proud=0.05, sill=0.08, inset=0.15) for xc in (-23.0, -19.5, -16.5)]
+wall('N', 7.5, -24.46, -14.1, Z_LOW, Z_EAVE, ops)
 cornice('N', 7.5, -24.46, -14.1)
 
 
@@ -766,7 +889,9 @@ def ne_bay(o, f, uc, w=1.7, storeys=((1.6, 4.4), (5.6, 9.2)), make=True):
     ops = []
     for z0, z1 in storeys:
         if make:
-            win(o, f, uc, w, z0, z1, ncol=2, zs=(z0 + 0.72 * (z1 - z0),), sur=0.24)
+            # white-painted multi-pane sashes (academy_park_north_2017): 4 panes across, meeting rail, transom
+            win(o, f, uc, w, z0, z1, ncol=4, zs=(z0 + 0.36 * (z1 - z0), z0 + 0.72 * (z1 - z0)), sur=0.24,
+                fmat='Sash', mu=0.04)
         ops.append((uc - w / 2, uc + w / 2, z0, z1))
     return ops
 
@@ -778,31 +903,31 @@ def ne_bands(o, f, u0, u1, eave):
 
 
 # south range east end (eave 12.0) with a shallow central projection (f 51.65)
-proj_ops = ne_bay('E', 51.65, -12.4) + ne_bay('E', 51.65, -8.0)
+proj_ops = ne_bay('E', 51.65, -10.2)  # 3 bays on the 1913 front (PLAN); the historic arched door is a window today
 wall('E', 51.65, -14.6, -5.8, 0.0, 12.0, proj_ops)
 ne_bands('E', 51.65, -14.6, -5.8, 12.0)
-ops = ne_bay('E', 51.3, -16.8) + ne_bay('E', 51.3, -4.2)
+ops = ne_bay('E', 51.3, -16.2) + ne_bay('E', 51.3, -4.2)
 wall('E', 51.3, -19.06, -2.64, 0.0, 12.0, ops + proj_ops)
 ne_bands('E', 51.3, -19.06, -2.64, 12.0)
 ops = []
-for yc in (0.3, 3.4, 6.5):  # central part, recessed (eave 11.2)
+for yc in (0.8, 5.8):  # recessed neck: 2 bays, no door (PLAN; eave 11.2)
     ops += ne_bay('E', 49.6, yc, w=1.5)
 wall('E', 49.6, -2.64, 9.44, 0.0, 11.2, ops)
 ne_bands('E', 49.6, -2.64, 9.44, 11.2)
 wall('N', -2.64, 49.6, 51.3, 0.0, 12.0)
 wall('S', 9.44, 49.6, 51.0, 0.0, Z_EAVE)
 ops = []
-for yc in (12.2, 16.6, 21.0, 25.4, 29.6):  # east wing (eave 13.0)
+for yc in (12.0, 16.2, 20.5, 24.8, 29.0):  # east wing, 5 bays (PLAN; eave 13.0)
     ops += ne_bay('E', 51.0, yc)
 wall('E', 51.0, 9.44, 31.76, 0.0, Z_EAVE, ops)
 ne_bands('E', 51.0, 9.44, 31.76, Z_EAVE)
 ops = []
-for xc in (40.2, 43.9, 47.6):
+for xc in (39.2, 44.0, 48.5):
     ops += ne_bay('N', 31.76, xc)
 wall('N', 31.76, 36.8, 51.0, 0.0, Z_EAVE, ops)
 ne_bands('N', 31.76, 36.8, 51.0, Z_EAVE)
 ops = []
-for xc in (16.0, 19.7, 23.4):
+for xc in (15.5, 20.0, 24.5):
     ops += ne_bay('N', 31.66, xc)
 wall('N', 31.66, 12.5, 26.9, 0.0, Z_EAVE, ops)
 ne_bands('N', 31.66, 12.5, 26.9, Z_EAVE)
@@ -810,7 +935,7 @@ ops = []
 for yc in (23.0, 28.0):
     ops += ne_bay('W', 12.5, yc)
 wall('W', 12.5, 9.5, 31.66, 0.0, Z_EAVE, ops)
-ne_bands('W', 12.5, 15.3, 31.66, Z_EAVE)
+ne_bands('W', 12.5, 14.2, 31.66, Z_EAVE)
 # wing faces toward the stacks (full height at the short steps, above the stacks roof elsewhere)
 wall('E', 26.9, 30.25, 31.66, 0.0, Z_EAVE)
 wall('E', 26.9, 9.5, 30.25, 11.0, Z_EAVE)
@@ -844,12 +969,39 @@ L = dict(group='Stone', mat='Limestone')
 wall('W', 30.14, 30.25, 34.37, 0.0, PH, [win('W', 30.14, 32.3, 1.2, 1.6, 4.2, sur=0)], **L)
 wall('N', 34.37, 30.14, 34.27, 0.0, PH, [win('N', 34.37, 32.2, 1.6, 1.6, 4.2, ncol=2, sur=0)], **L)
 wall('W', 34.27, 34.37, 36.35, 0.0, PH, **L)
-pd = (37.2, 39.2, 0.6, 3.3)
-glazing('N', 36.35, pd[0], pd[1], pd[2], pd[3], 2, zs=(2.9,), inset=0.2, door_below=2.9)
+pd = (37.2, 39.2, 0.6, 2.9)
+glazing('N', 36.35, pd[0], pd[1], pd[2], pd[3], 2, inset=0.2, door_below=2.9)
 surround('N', 36.35, pd[0], pd[1], pd[2], pd[3], w=0.35, proud=0.10, sill=0)
 wall('N', 36.35, 34.27, 41.83, 0.0, PH, [pd, win('N', 36.35, 35.6, 1.2, 1.6, 4.2, sur=0),
                                           win('N', 36.35, 40.7, 1.2, 1.6, 4.2, sur=0)], **L)
-steps('N', 36.35, 36.8, 39.6, 0.6, 3)
+# 1H08 entrance (dossier 4.4.5; academy_park_north_2017 shows the red bullnose awning on this pale stone porch and
+# dark pipe rails west of it): door landing, steps, ADA ramp west along the porch front (layout ESTIMATE; the
+# dossier box X 30.1..41.8, Y 31.7..36.4 overlaps the porch block -> research request 13), awning raised with the
+# 0.6 m landing (dossier z 1.8-3.0 above grade -> 2.4-3.6)
+box('Steps', 'Concrete', 36.0, 39.9, 36.35, 37.75, 0.0, 0.6)
+steps('N', 37.75, 36.8, 39.6, 0.6, 3, mat='Concrete')
+ramp(29.0, 36.0, 36.35, 37.75, 0.0, 0.6, 'x')
+
+
+def bullnose(f, u0, u1, z_top, z_bot, proj, seg=8, group='Awning', mat='Awning', t=0.03):
+    """Curved fabric bullnose awning on a north face: quarter-round profile from z_top at the wall to z_bot at
+    `proj` out, quarter-disc end caps."""
+    r = min(proj, z_top - z_bot)
+    zc = z_top - r
+    th = [0.5 * math.pi * i / seg for i in range(seg + 1)]
+    for a, b in zip(th[:-1], th[1:]):
+        lo = [(r * math.sin(q), zc + r * math.cos(q)) for q in (a, b)]
+        hi = [((r + t) * math.sin(q), zc + (r + t) * math.cos(q)) for q in (a, b)]
+        poly_solid(group, mat, [(u0, f + lo[0][0], lo[0][1]), (u1, f + lo[0][0], lo[0][1]),
+                                (u1, f + lo[1][0], lo[1][1]), (u0, f + lo[1][0], lo[1][1])],
+                   [(u0, f + hi[0][0], hi[0][1]), (u1, f + hi[0][0], hi[0][1]),
+                    (u1, f + hi[1][0], hi[1][1]), (u0, f + hi[1][0], hi[1][1])])
+    disc = [(f, zc)] + [(f + (r + t) * math.sin(q), zc + (r + t) * math.cos(q)) for q in th]
+    for x0 in (u0, u1 - t):
+        poly_solid(group, mat, [(x0, y, z) for y, z in disc], [(x0 + t, y, z) for y, z in disc])
+
+
+bullnose(36.35, 36.9, 39.5, 3.6, 2.4, 1.2)
 wall('E', 41.83, 33.86, 36.35, 0.0, PH, **L)
 wall('S', 33.86, 35.0, 41.83, 0.0, PH, **L)
 wall('E', 35.0, 30.25, 33.86, 0.0, PH, **L)
@@ -881,22 +1033,34 @@ box('Roof', 'Membrane', -72.65, -71.65, -11.97, -7.74, 8.8, 9.1)
 box('Roof', 'Membrane', -72.65, -71.65, 2.7, 6.79, 8.8, 9.1)
 box('Roof', 'Membrane', -57.5, -43.4, -47.91, -28.0, 8.8, 9.1)    # Fowler
 box('Roof', 'Membrane', -24.46, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop (from the fly-tower wall)
-box('Roof', 'Membrane', -13.65, 12.3, 15.3, 20.05, 4.4, 4.6)      # north strip
 box('Roof', 'Membrane', 26.9, 36.8, 9.5, 29.8, 11.1, 11.3)        # stacks
-box('Roof', 'Membrane', -38.37, -24.91, 7.95, 41.61, 22.8, 23.1)  # stage house
-box('Roof', 'Louvre', -33.0, -30.0, 19.0, 30.0, 23.1, 23.9)       # smoke-vent housing (LiDAR 24.0)
-box('Roof', 'Membrane', -33.1, -29.9, 18.9, 30.1, 23.9, 24.0)
+for rx, ry in ((28.6, 12.5), (35.0, 12.5), (28.6, 26.5), (35.0, 26.5)):  # 4 small RTUs (dossier 5; positions ESTIMATE)
+    box('Roof', 'Louvre', rx - 0.7, rx + 0.7, ry - 0.5, ry + 0.5, 11.3, 12.0)
+    box('Roof', 'ServiceDoor', rx - 0.75, rx + 0.75, ry - 0.55, ry + 0.55, 12.0, 12.06)
+box('Roof', 'Membrane', -38.37, -24.91, 7.95, 41.61, 23.05, 23.35)  # stage house (LiDAR membrane 23.3-23.6)
+# 4.0 x 12.5 m six-panel smoke-vent skylight (2023 leaf-off orthophoto) and circular vent near X -26, Y 40.5
+box('Roof', 'SteelBlack', -33.5, -29.5, 21.0, 33.5, 23.35, 23.65)
+for i in range(6):
+    y0 = 21.0 + i * 12.5 / 6
+    box('Roof', 'Glass', -33.42, -29.58, y0 + 0.06, y0 + 12.5 / 6 - 0.06, 23.65, 23.73)
+    box('Roof', 'FrameSilver', -33.5, -29.5, y0, y0 + 0.08, 23.65, 23.77)
+box('Roof', 'FrameSilver', -33.5, -29.5, 33.42, 33.5, 23.65, 23.77)
+for x0, x1 in ((-33.5, -33.42), (-29.58, -29.5)):
+    box('Roof', 'FrameSilver', x0, x1, 21.0, 33.5, 23.65, 23.77)
+cyl('Roof', 'Louvre', -26.0, 40.5, 0.6, 0.6, 23.35, 23.92)
+cyl('Roof', 'SteelBlack', -26.0, 40.5, 0.72, 0.72, 23.92, 24.0)
 
 # ----------------------------------------------------------------------------
 # 12. Hipped roofs (LiDAR 2017 DSM, dossier 5): red tile hips around membrane decks; ballast on the Loeb
 # ----------------------------------------------------------------------------
 H = 4.5
-frustum('Roof', 'Tile', -58.0, 12.3, -28.5, 7.5, Z_EAVE, Z_DECK, iw=H, ie=0, is_=H, in_=H, top_mat='Membrane')
-frustum('Roof', 'Tile', -14.6, 12.8, 2.0, 15.8, Z_EAVE, 15.8, iw=H, ie=H, is_=0, in_=H, top_mat='Membrane')
+Z_DK2 = Z_DECK - 0.03  # decks that overlap the south-range deck sit 3 cm lower (r01 coplanar black patches)
+frustum('Roof', 'Tile', -58.0, 12.3, -28.5, 7.5, Z_EAVE, Z_DK2, iw=H, ie=0, is_=H, in_=H, top_mat='Membrane')
+frustum('Roof', 'Tile', -14.6, 12.8, 2.0, 14.7, Z_EAVE, 15.8, iw=H, ie=H, is_=0, in_=H, top_mat='Membrane')
 frustum('Roof', 'Tile', -43.9, 41.5, -47.1, -19.1, Z_EAVE, Z_DECK, iw=H, ie=0, is_=H, in_=0, top_mat='Membrane')
 frustum('Roof', 'Tile', 41.5, 60.9, -46.8, -18.6, Z_EAVE, Z_DECK, iw=0, ie=H, is_=H, in_=H, top_mat='Membrane')
-frustum('Roof', 'Tile', -43.9, -28.0, -50.46, -40.0, Z_EAVE, Z_DECK, iw=H, ie=H, is_=H, in_=0, top_mat='Membrane')
-frustum('Roof', 'Tile', 24.6, 40.65, -50.1, -40.0, Z_EAVE, Z_DECK, iw=H, ie=H, is_=H, in_=0, top_mat='Membrane')
+frustum('Roof', 'Tile', -43.9, -28.0, -50.46, -40.0, Z_EAVE, Z_DK2, iw=H, ie=H, is_=H, in_=0, top_mat='Membrane')
+frustum('Roof', 'Tile', 24.6, 40.65, -50.1, -40.0, Z_EAVE, Z_DK2, iw=H, ie=H, is_=H, in_=0, top_mat='Membrane')
 frustum('Roof', 'Tile', -74.3, -53.0, 6.29, 37.74, Z_EAVE, 16.02, iw=H, ie=0, is_=H, in_=H, top_mat='Ballast')
 frustum('Roof', 'Tile', -53.0, -38.8, 1.0, 37.74, Z_EAVE, 16.02, iw=0, ie=0, is_=0, in_=H, top_mat='Ballast')
 frustum('Roof', 'Tile', 12.3, 51.8, -19.1, -3.5, 12.0, 16.0, iw=5.0, ie=6.0, is_=7.55, in_=7.55, top_mat='Tile')
@@ -906,18 +1070,59 @@ frustum('Roof', 'Tile', 36.3, 51.5, 9.5, 32.26, Z_EAVE, 16.8, iw=7.55, ie=7.55, 
 frustum('Roof', 'Tile', 29.9, 35.25, 30.25, 34.62, PH, 8.4, iw=2.0, ie=2.0, is_=0, in_=2.0, top_mat='Membrane')
 frustum('Roof', 'Tile', 34.0, 42.08, 33.61, 36.6, PH, 8.4, iw=0, ie=1.4, is_=1.4, in_=1.4, top_mat='Membrane')
 
-# mechanical penthouse on the main deck (LiDAR 20.3-20.4): brick, louvre panels, limestone rim
-box('Penthouse', 'Brick', -23.0, 8.0, -29.0, -21.0, 15.9, 20.0)
-box('Penthouse', 'Concrete', -22.9, 7.9, -28.9, -21.1, 20.0, 20.25)
-for x0, x1, y0, y1 in ((-23.1, 8.1, -29.1, -28.8), (-23.1, 8.1, -21.2, -20.9), (-23.1, -22.8, -29.1, -20.9),
-                       (7.8, 8.1, -29.1, -20.9)):
-    box('Penthouse', 'Limestone', x0, x1, y0, y1, 20.0, 20.38)
-for xc in (-18.0, -10.0, -2.0, 4.5):
-    wbox('S', -29.0, xc - 1.5, xc + 1.5, 17.0, 19.2, -0.05, 0.02, 'Penthouse', 'Louvre')
-    wbox('N', -21.0, xc - 1.5, xc + 1.5, 17.0, 19.2, -0.05, 0.02, 'Penthouse', 'Louvre')
-for yc in (-26.5, -23.5):
-    wbox('W', -23.0, yc - 1.0, yc + 1.0, 17.0, 19.2, -0.05, 0.02, 'Penthouse', 'Louvre')
-    wbox('E', 8.0, yc - 1.0, yc + 1.0, 17.0, 19.2, -0.05, 0.02, 'Penthouse', 'Louvre')
+# mechanical penthouse (dossier 5: brick box X -24..8, Y -29..-19, top 20.0-20.8 M, limestone coping, louvres near
+# the west and east ends of the south wall, tall exhaust stack behind the east-central roof; louvre sizes and the
+# stack position/height are ESTIMATES)
+box('Penthouse', 'Brick', -24.0, 8.0, -29.0, -19.0, 15.9, 20.4)
+box('Penthouse', 'Membrane', -23.7, 7.7, -28.7, -19.3, 20.4, 20.5)
+for x0, x1, y0, y1 in ((-24.1, 8.1, -29.1, -28.7), (-24.1, 8.1, -19.3, -18.9), (-24.1, -23.7, -29.1, -18.9),
+                       (7.7, 8.1, -29.1, -18.9)):
+    box('Penthouse', 'Limestone', x0, x1, y0, y1, 20.4, 20.8)
+for xc in (-21.0, 5.0):
+    wbox('S', -29.0, xc - 1.6, xc + 1.6, 16.9, 19.5, -0.05, 0.02, 'Penthouse', 'Louvre')
+    wbox('S', -29.0, xc - 1.75, xc + 1.75, 16.75, 19.65, -0.03, 0.01, 'Penthouse', 'Limestone')
+cyl('Penthouse', 'SteelBlack', 4.0, -21.6, 0.42, 0.42, 20.5, 23.75)
+cyl('Penthouse', 'SteelBlack', 4.0, -21.6, 0.52, 0.52, 23.6, 23.8)
+
+
+def dormer(o, xe, uc, ze, slope, w=1.5, df=1.3, h=1.2, group='Dormers'):
+    """Small hipped dormer on a hip face whose eave edge is at face coordinate xe (wbox convention, d inward):
+    tile-clad body, white sash window, tile hip cap (dossier 5: count and faces only; positions ESTIMATE)."""
+    z0 = ze + df * slope
+    zt = z0 + h
+    db = (zt + 0.1 - ze) / slope
+    u0, u1 = uc - w / 2, uc + w / 2
+    wbox(o, xe, u0, u1, z0 - 0.3, zt, df, db, group, 'Tile')
+    wbox(o, xe, u0 + 0.12, u1 - 0.12, z0 + 0.12, zt - 0.12, df - 0.02, df + 0.05, group, 'Glass')
+    for a, b in ((u0 + 0.06, u0 + 0.16), (u1 - 0.16, u1 - 0.06), (uc - 0.03, uc + 0.03)):
+        wbox(o, xe, a, b, z0 + 0.06, zt - 0.06, df - 0.05, df + 0.02, group, 'Sash')
+    for za, zb in ((z0 + 0.06, z0 + 0.16), (zt - 0.16, zt - 0.06), (0.5 * (z0 + zt) - 0.03, 0.5 * (z0 + zt) + 0.03)):
+        wbox(o, xe, u0 + 0.06, u1 - 0.06, za, zb, df - 0.05, df + 0.02, group, 'Sash')
+    ov, ch, cf = 0.15, 0.6, 0.6
+    lat = w / 2 + ov - 0.02
+    if o == 'E':
+        frustum('Roof', 'Tile', xe - db, xe - df + ov, u0 - ov, u1 + ov, zt, zt + ch, iw=0, ie=cf, is_=lat, in_=lat,
+                vert_mat=None)
+    elif o == 'W':
+        frustum('Roof', 'Tile', xe + df - ov, xe + db, u0 - ov, u1 + ov, zt, zt + ch, iw=cf, ie=0, is_=lat, in_=lat,
+                vert_mat=None)
+    elif o == 'N':
+        frustum('Roof', 'Tile', u0 - ov, u1 + ov, xe - db, xe - df + ov, zt, zt + ch, iw=lat, ie=lat, is_=0, in_=cf,
+                vert_mat=None)
+    else:
+        frustum('Roof', 'Tile', u0 - ov, u1 + ov, xe + df - ov, xe + db, zt, zt + ch, iw=lat, ie=lat, is_=cf, in_=0,
+                vert_mat=None)
+
+
+# 13 hipped dormers on the NE block (2023 leaf-off orthophoto, wm_hawkins_se_oblique): east wing 1 N + 2 E + 2 W
+# (court), west wing 1 N + 2 E (court), south range 3 S + 2 E
+SE_, SN_ = 3.8 / 7.55, 3.8 / 7.96
+for args in (('E', 51.5, 16.2, 13.0, SE_), ('E', 51.5, 24.8, 13.0, SE_), ('W', 36.3, 16.2, 13.0, SE_),
+             ('W', 36.3, 24.8, 13.0, SE_), ('N', 32.26, 43.9, 13.0, SN_), ('N', 32.16, 19.7, 13.0, 3.8 / 7.86),
+             ('E', 27.4, 16.2, 13.0, 3.8 / 7.65), ('E', 27.4, 24.8, 13.0, 3.8 / 7.65),
+             ('S', -19.1, 24.0, 12.0, 4.0 / 7.55), ('S', -19.1, 32.0, 12.0, 4.0 / 7.55),
+             ('S', -19.1, 40.0, 12.0, 4.0 / 7.55), ('E', 51.8, -15.0, 12.0, 4.0 / 6.0), ('E', 51.8, -7.6, 12.0, 4.0 / 6.0)):
+    dormer(*args)
 
 # domed roof ventilators and two rooftop units on the decks
 for vx, vy in ((-30.0, -36.0), (-15.0, -36.0), (0.0, -36.0), (15.0, -36.0), (30.0, -36.0),
@@ -1097,7 +1302,7 @@ box('IntWalls', 'PlasterWhite', -57.5, -38.82, 6.79, 7.24, 0.0, 12.6)
 box('IntWalls', 'PlasterWhite', -38.82, -24.46, 6.79, 7.5, 0.0, 12.6)
 iwall(-24.46, -14.1, 6.79, 7.5, 0.0, 9.5, slot=True)
 # W4: main-block north part | scene shop (under the upper wall at x -14.1)
-iwall(-14.1, -13.65, 7.5, 15.3, 0.0, 9.5, slot=True)
+iwall(-14.1, -13.65, 7.5, 13.75, 0.0, 9.5, slot=True)
 # W5: West Foyer | HSSE (mural wall), plus the projection-booth wall above the corridor mouth
 wall('W', -57.5, -28.0, 6.79, 0.0, 9.1, [(2.0, 4.0, 1.1, 3.4)], group='IntWalls', mat='PlasterWhite')
 box('IntWalls', 'Brick', -57.5, -57.05, -28.0, 6.79, 9.1, 9.5)
@@ -1124,9 +1329,7 @@ wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1
                                           (16.0, 17.6, 5.2, 7.4), (26.0, 27.6, 5.2, 7.4)],
      group='IntWalls', mat='PlasterWhite')
 # slot fillers between blocks (exterior brick)
-box('Walls', 'Brick', 12.3, 12.5, 9.5, 15.3, 0.0, Z_EAVE)
-box('Walls', 'Brick', 12.3, 12.5, 15.3, 20.5, 0.0, 5.0)
-wall('N', 15.3, -14.1, 12.3, 4.4, 5.0)
+box('Walls', 'Brick', 12.3, 12.5, 9.5, 14.2, 0.0, Z_EAVE)  # main block north part | NE block (north wall at Y 14.2)
 box('Walls', 'Brick', -70.6, -70.15, -12.42, -11.97, 0.0, Z_LOW)
 # first-floor partitions
 ptn('Y', -28.725, -46.6, -33.15, 1.1, 4.9, [(-44.0, -36.0, 1.1, 4.2)], t=0.45, mat='PlasterWhite')  # SW lobby | Admissions
@@ -1145,13 +1348,13 @@ floor1([(-68.9, -66.45, 7.24, 10.5), (-73.7, -66.45, 10.5, 16.55), (-71.95, -66.
         (-71.6, -66.45, 17.0, 27.0), (-71.95, -66.45, 27.0, 27.45), (-73.7, -66.45, 27.45, 33.5),
         (-68.9, -66.45, 33.5, 36.79)], 'Terrazzo', group='LoebLobby')
 floor1([(-73.7, -68.9, 7.24, 10.5), (-73.7, -68.9, 33.5, 36.79)], 'Concrete', group='Towers')
-floor1([(-24.46, -14.55, 7.5, 36.75), (-14.55, -14.1, 7.5, 15.3)], 'Concrete', group='Shop')
+floor1([(-24.46, -14.55, 7.5, 36.75), (-14.55, -14.1, 7.5, 14.2)], 'Concrete', group='Shop')
 floor1([(-72.65, -57.5, -11.97, -7.74), (-71.6, -57.5, -7.74, 2.7), (-72.65, -57.5, 2.7, 6.79),
         (-70.15, -57.5, -32.7, -11.97)], 'Terrazzo', group='Foyer')
 floor1([(-57.5, 59.95, -32.7, -28.0)], None, group='Corridor')           # old concourse floor goes on top
 floor1([(-57.05, 4.0, -27.55, 6.79)], None, group='HSSE')                # old HSSE parquet goes on top
 floor1([(4.0, 11.9, -27.55, 6.79)], 'Vinyl', group='Offices')
-floor1([(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 14.85), (-13.65, 12.3, 14.85, 20.05)], 'Vinyl',
+floor1([(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 13.75)], 'Vinyl',
        group='NorthPart')
 floor1([(-42.95, -28.95, -49.51, -33.15)], 'Terrazzo', group='SouthRooms')                       # SW lobby
 floor1([(-28.95, 11.1, -46.15, -33.15), (-28.95, -28.5, -46.6, -46.15)], 'Terrazzo', group='Admissions')
@@ -1169,7 +1372,7 @@ floor1(NE_RECTS, 'Vinyl', group='NE')
 floor1([(26.9, 36.8, 9.5, 29.8)], 'Vinyl', group='Stacks')
 
 MAIN = [(-57.05, 11.9, -27.55, 6.79)]
-NPART = [(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 14.85)]
+NPART = [(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 13.75)]  # north wall at Y 14.2 (dossier 4.4.4)
 SOUTH2 = [(-42.95, -28.95, -45.46, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
           (25.1, 40.15, -45.1, -27.55), (40.15, 59.95, -45.85, -27.55)]     # pavilions: 4.5 m set back
 SOUTH3 = [(-42.95, -28.95, -49.51, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
@@ -1753,7 +1956,7 @@ for xx in (33.2, 40.6, 48.2, 55.8):
 
 
 # ----------------------------------------------------------------------------
-# 24. First-floor offices (X 4.0..11.9), north part (X -13.65..12.3, Y 6.79..20.05) and scene shop (E fit-out)
+# 24. First-floor offices (X 4.0..11.9), north part (X -13.65..12.3, Y 6.79..13.75) and scene shop (E fit-out)
 # ----------------------------------------------------------------------------
 box('Theatre', 'PlasterWhite', 11.9, 12.20, -19.1, -4.0, 0.0, 10.2)               # closes the offices | theatre gap
 for yy in (-19.55, -11.5, -3.5):
@@ -1764,10 +1967,10 @@ for yc in (-23.5, -15.5, -7.5, 1.5):
         box('Furniture', 'SteelBlack', xc - 0.7, xc + 0.7, yc - 0.3, yc + 0.3, Z1, Z1 + 0.72)
         box('Furniture', 'Upholstery', xc - 0.25, xc + 0.25, yc + 0.5, yc + 1.0, Z1, Z1 + 0.5)
 troffers(4.2, 11.7, -27.3, 6.6, Z_C1, sx=3.6, sy=3.0)
-ptn('Y', -0.5, 6.94, 14.85, Z1, Z_C1, [(9.0, 10.6, Z1, Z1 + 2.2)])
+ptn('Y', -0.5, 6.94, 13.75, Z1, Z_C1, [(9.0, 10.6, Z1, Z1 + 2.2)])
 table_set(-7.0, 11.6, Z1, 'x', n=4, l=4.0, w=1.3)
 table_set(6.0, 11.6, Z1, 'x', n=3, l=3.0, w=1.2)
-troffers(-13.4, 12.0, 7.0, 14.6, Z_C1, sx=3.4, sy=2.6)
+troffers(-13.4, 12.0, 7.0, 13.5, Z_C1, sx=3.4, sy=2.6)
 box('Shop', 'TableTop', -22.5, -19.5, 12.0, 13.4, Z1 + 0.85, Z1 + 0.90)
 box('Shop', 'SteelBlack', -22.4, -19.6, 12.1, 13.3, Z1, Z1 + 0.85)
 for i in range(6):                                                                 # scenery flats against the wall
