@@ -1,0 +1,48 @@
+{
+  "asset_path": "modular/buildings/massing_telecommunications_building_tel_8dfaccf.blend",
+  "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
+  "scene_name": "Building_massing_telecommunications_building_tel_8dfaccf",
+  "collection_found": true,
+  "collection_name": "Asset_massing_telecommunications_building_tel_8dfaccf",
+  "collection_objects": 45,
+  "scene_objects": 45,
+  "stray_objects": [],
+  "mesh_objects": 8,
+  "light_objects": 37,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 67,
+  "total_verts": 62082,
+  "total_faces": 45149,
+  "packed_images": [
+    "TEL_Packed_EntrySign",
+    "TEL_Packed_Lobby_Dir",
+    "TEL_Packed_NOC_Map",
+    "TEL_Packed_NOC_Metrics",
+    "TEL_Packed_NOC_Status",
+    "TEL_Packed_RF_Spectrum"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -297.4518,
+    -163.4898,
+    0.0
+  ],
+  "bbox_max": [
+    -263.6867,
+    -143.2737,
+    10.74
+  ],
+  "bbox_size": [
+    33.7651,
+    20.2161,
+    10.74
+  ],
+  "visible_true_2d_sat_diff_overlaps": 1,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [
+    "TEL_Interior_Structure_Floors_Ceilings[TEL_Drywall_WarmOffWhite] vs TEL_Interior_Staircases_Guardrails[TEL_Rubber_Nosing] @ (-295.38,-159.95,3.20) n=(0.0,0.0,-1.0)"
+  ],
+  "same_overlap_samples": []
+}

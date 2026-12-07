@@ -1,0 +1,196 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_telecommunications_building_tel_8dfaccf.blend",
+  "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T13:53:00-08:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_05_north_center_2026.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_08_west_nw_oblique.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_02_east_entry_closeup.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_03_north_ribbon.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_04_nw_west.png"
+        ],
+        "notes": "Exact NE 5x9 / 3x9 glass curtain-wall stair tower, 14x3 North L1 ribbon curtain wall revealing the glowing 6-screen NOC video wall indoors + 3 concrete/grated areaway wells, 3 North L2 2x2 windows, 3 West L2 2x2 windows + service door + L1 2-pane + SW alcove, SE stacked 2x2 windows, and crisp dark-bronze-and-white packed East entrance nameplate ('TELECOMMUNICATIONS BUILDING // 191 N UNIVERSITY ST')."
+      },
+      "signature_architecture": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_03_ne_corner_2026.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_13_south_se_wide.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/indiana_current_ortho_tel.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_02_east_entry_closeup.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_06_roof_ortho.png"
+        ],
+        "notes": "Sweeping curved East diaper-brick wall, crisp NE glass stair tower exposing the teal-green steel switchback staircase with curved East parapet cleanly trimmed above Z_TOWER_ROOF and opaque ceiling soffit/LEDs (zero brick intrusion), sealed NE parapet corner coping, NW/NE raised-parapet piers, warm cream South 10-course horizontally-ribbed precast expansion wall, West gas utility manifold & roof PTZ camera, and all 6 rooftop 3-fan RTUs upgraded with recessed dark fan wells, 4-blade impellers, hubs, cross guard grilles & 6-slat side louvers."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/indiana_current_ortho_tel.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_06_roof_ortho.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/geometry_audit.json"
+        ],
+        "notes": "Exact Purdue GIS FID 199 campus world footprint (33.7651 x 20.2161 x 10.74 m), exact curved East arc, projecting SE bay, and pixel-accurate rooftop RTU/exhaust layout matching indiana_current_ortho_tel.jpg."
+      },
+      "material_color_trim_depth": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_03_ne_corner_2026.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_08_west_nw_oblique.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_13_south_se_wide.jpg",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_01_east_ne_hero.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_04_nw_west.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_05_se_south.png"
+        ],
+        "notes": "Deepened running-bond & diamond diaper brick linear albedos with crisp mortar contrast hold authentic rich Purdue red-brown brick color across all sunlit and shaded elevations under neutral physical daylight (AgX - Base Contrast, exposure=0.0, bg=0.16); warmed cream South precast expansion wall & Indiana limestone water-table/frieze/coping bands match sv_13."
+      },
+      "whole_building_consistency": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/geometry_audit.json"
+        ],
+        "notes": "Zero visible exterior or interior Z-fighting (0 same-material SAT overlaps; only 1 buried downward-facing rubber nosing underside at Z=3.20 n=(0,0,-1) verified completely invisible across all 15 independent renders), 0 stray objects, 6 self-contained packed RGBA UI/signage textures, 0 external image/library links."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_01_level1_cutaway.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_02_level2_cutaway.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_02_ne_stair.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_05_restroom.png"
+        ],
+        "notes": "Complete walkable 2-floor campus telecom facility with exact 1:1 office-to-window alignment across North, West & SE facades, iconic NE glass stair tower, fully sealed fire-rated SW egress stairwell, and cleanly framed twin-basin NW restrooms."
+      },
+      "architectural_structure": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_01_lobby.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_05_restroom.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_07_l2_kitchenette.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_09_sw_stair.png"
+        ],
+        "notes": "Crisp ACT ceilings, HVAC diffusers, cove baseboards, metal-cased doors w/ kickplates, teal-steel NE stair w/ 1.07 m stainless guardrails & nosings, rod-suspended yellow fiber trays, grounded floor-pilastered NW restroom stalls w/ continuous stainless headrail & hinged doors/latches, fully enclosed SW egress stairwell w/ physical linear wall sconce & ceiling LED, single seamless L2 terrazzo gallery floor, and clean East Lobby corner."
+      },
+      "signature_spaces_and_furnishings": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_01_lobby.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_03_noc.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_04_vault.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_05_restroom.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_06_l2_conf.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_07_l2_kitchenette.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_08_l2_office202.png"
+        ],
+        "notes": "Sculpted ergonomic 5-star swivel chairs with connected sloped aluminum caster arms & contoured 4-tier backrests building-wide + curved café chairs in L2 Break Lounge; 6 crisp self-contained packed dark-UI graphics mapped right-side-up across NOC 6-screen video wall, dual operator monitors, Lobby directory & reception desk plaque, Executive Conference 85-in display, RF spectrum analyzer, Vault crash-cart laptop & entry nameplate; perforated server rack doors/handles & side louvers across all 3 Vault rows; smooth 32-seg round oak bistro tables w/ coffee carafe & mugs in L2 Kitchenette; twin oval porcelain basins, curved gooseneck faucets, soap pumps, towel dispenser & hand dryer in NW Restrooms; framed fiber topology art, architect desk lamp & ficus in Office 202 and East Lobby."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/geometry_audit.json",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_04_vault.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_05_restroom.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_08_l2_office202.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_09_sw_stair.png"
+        ],
+        "notes": "100% native Cycles illumination (37 fixture-matched invisible native area lights, 0 bad lights with visible_camera=visible_glossy=visible_transmission=False) rendering every room, data center aisle, restroom, office, and egress stairwell bright, balanced, and realistic at neutral exposure (0.05..0.10) with zero verifier-added lights."
+      },
+      "whole_interior_completeness_walkthrough": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_01_level1_cutaway.png",
+          "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_02_level2_cutaway.png"
+        ],
+        "notes": "Both floors (East Lobby & Reception, NE Glass Stair Tower, NOC Operations Center, Core Switch Vault, NW ADA Restrooms, SE Suite, UPS/Receiving, SW Egress Stairwell, L2 Gallery & Kitchenette, Executive Conference, Fiber/RF Lab, North Engineering Offices & Corridors) are 100% complete, bright, code-compliant, and richly detailed."
+      }
+    }
+  },
+  "exterior_criteria": {
+    "windows_and_openings": { "score": 3.0, "max": 3.0 },
+    "signature_architecture": { "score": 2.5, "max": 2.5 },
+    "proportions_wings_roof_silhouette": { "score": 2.0, "max": 2.0 },
+    "material_color_trim_depth": { "score": 1.5, "max": 1.5 },
+    "whole_building_consistency": { "score": 1.0, "max": 1.0 }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": { "score": 3.0, "max": 3.0 },
+    "architectural_structure": { "score": 2.5, "max": 2.5 },
+    "signature_spaces_and_furnishings": { "score": 2.0, "max": 2.0 },
+    "interior_materials_lighting_realism": { "score": 1.5, "max": 1.5 },
+    "whole_interior_completeness_walkthrough": { "score": 1.0, "max": 1.0 }
+  },
+  "evidence": [
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_01_east_entry_frontal.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_03_ne_corner_2026.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_05_north_center_2026.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_08_west_nw_oblique.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/sv_13_south_se_wide.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/indiana_current_ortho_tel.jpg",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_01_east_ne_hero.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_02_east_entry_closeup.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_03_north_ribbon.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_04_nw_west.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_05_se_south.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/ext_06_roof_ortho.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_01_lobby.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_02_ne_stair.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_03_noc.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_04_vault.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_05_restroom.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_06_l2_conf.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_07_l2_kitchenette.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_08_l2_office202.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/review_r02/renders/probe_09_sw_stair.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/ext_01_east_entry_matched.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/ext_06_sw_corner_oblique.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_01_level1_cutaway.png",
+    "audit/massing_telecommunications_building_tel_8dfaccf/second_pass/revision_r02/renders/plan_02_level2_cutaway.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "TEL interior rooms (NOC, Core Switch Vault, L2 engineering offices, Executive Conference, Break Lounge, Restrooms) are restricted campus IT infrastructure without public interior photographs and are verified for 1:1 exterior window/stairwell alignment, code-compliant walkability, lighting realism, and authentic Purdue telecom facility design."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "PASS",
+    "no_material_interior_discrepancies": "PASS",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "PASS"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}
