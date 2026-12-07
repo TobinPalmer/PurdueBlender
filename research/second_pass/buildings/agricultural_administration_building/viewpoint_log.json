@@ -30,17 +30,17 @@
       "source_id": "S03",
       "type": "ground_photo",
       "capture_date": "contemporary summer",
-      "approx_local_xyz_m": [-7.25, 69.52, 1.16],
-      "compass_bearing_deg": 178.4,
+      "approx_local_xyz_m": [-4.42, 79.28, 1.12],
+      "compass_bearing_deg": 177.8,
       "blender_camera_fit": {
         "image_size": [1600, 1050],
-        "location_xyz_m": [-7.25, 69.52, 1.16],
-        "rotation_euler_xyz_deg": [87.64, 0.09, 181.64],
+        "location_xyz_m": [-4.42, 79.28, 1.12],
+        "rotation_euler_xyz_deg": [89.91, -0.34, 182.22],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 27.6,
-        "shift_x": 0.027,
-        "shift_y": -0.046,
-        "reprojection_rmse_px": 10.7
+        "focal_length_mm": 32.40,
+        "shift_x": -0.0263,
+        "shift_y": -0.0181,
+        "reprojection_rmse_px": 10.38
       },
       "faces_covered": ["north_west_pavilion_E01", "north_west_hyphen_E03", "north_central_pavilion_E05", "north_east_hyphen_E07", "north_east_pavilion_E09", "north_roof_slope"],
       "limitations": "Summer deciduous trees on North lawn partially screen outer bays of E01, E03, and E09 (fully resolved by leaf-off V06, V08, and archival V10)."
@@ -126,17 +126,17 @@
       "source_id": "S09",
       "type": "ground_photo",
       "capture_date": "2013-06-24",
-      "approx_local_xyz_m": [-3.26, 71.83, 3.50],
-      "compass_bearing_deg": 175.5,
+      "approx_local_xyz_m": [-2.60, 64.55, 1.56],
+      "compass_bearing_deg": 176.0,
       "blender_camera_fit": {
         "image_size": [768, 1024],
-        "location_xyz_m": [-3.26, 71.83, 3.50],
-        "rotation_euler_xyz_deg": [94.03, -1.33, 184.50],
+        "location_xyz_m": [-2.60, 64.55, 1.56],
+        "rotation_euler_xyz_deg": [86.55, -0.08, 184.01],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 83.6,
-        "shift_x": -0.163,
-        "shift_y": -0.055,
-        "reprojection_rmse_px": 26.7
+        "focal_length_mm": 72.03,
+        "shift_x": -0.1280,
+        "shift_y": -0.4448,
+        "reprojection_rmse_px": 5.20
       },
       "faces_covered": ["north_central_pavilion_E05", "north_pediment", "north_roof_standing_seam"],
       "limitations": "Telephoto crop of central bay only; flanking trees clip outer pilaster edges; definitive detail view of 'ERECTED A.D. 1908.' tympanum, columns, 3x3 arched window, modillions, and standing-seam metal roof."
