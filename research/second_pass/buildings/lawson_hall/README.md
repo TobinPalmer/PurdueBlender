@@ -123,51 +123,26 @@ Stable view/source IDs above map to `sources/source_register.json`, which record
 
 ## Second-pass research update (Rossen next30 batch, 2026-12-07, exterior-only mode)
 
-This update supersedes the gap register above where they conflict. Details:
-- `facade_schedule.md`: per-face, per-floor opening schedule, levels, materials.
-- `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md` (all in this folder).
-- `audit/lawson_hall/second_pass/reference_index.json`: every source, with licence and local copy.
+This update supersedes the first-pass gap register above where they conflict. Details:
+- `facade_schedule.md`: brick-course-verified opening schedule, structural slab datums, 5-level GIS reconciliation, calibrated linear-RGB materials, and site paving map.
+- `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`, `research_report.md` (all in this folder).
+- `audit/lawson_hall/second_pass/reference_index.json`: every retained source, with licence and local copy in `audit/lawson_hall/second_pass/sources/`.
 
-**New sources** (downscaled comparison copies in `audit/lawson_hall/second_pass/sources/`):
-- Purdue News 2006 `lawson-ext.jpg`: the key SE frontal view.
-- CS news building updates of Sept 2005 and March 2006, and the 2006 dedication photos.
-- The College of Science 2024 entrance photo.
-- Flickr 49472634441 (tim_1522, 2018-04-27, all rights reserved; comparison only).
-- Wikimedia Commons "Lawson Computer Science Building.jpg" (Moon motif, 2023, CC BY-SA 4.0) and six crops of it.
+**Sources added in second pass:**
+- Purdue News 2006 `lawson-ext.jpg` (SE frontal view + high-res storefront/steps zoom).
+- Architect of Record Gibraltar Design portfolio `gibraltar_design_se_2017.jpg` (reaches SW corner; proves 6 L2 windows on south brick face and belt/water-table SW wrap).
+- Purdue CS `buildingmovie.pps` & `LawsonBuildingDedication.pdf` extracts (`cs_2006_movie_south_frontal.jpg` tree-free South elevation, `cs_2006_movie_se_wide.jpg` diffuse overcast neutral-daylight colour/frame reference, `cs_2005_movie_steel_slabs.jpg` exposed structural steel floor slabs, `cs_2006_dedication_terrace_rail.jpg` & `terrace_door.jpg` L3 Tolopka Terrace 2-rail metal guard and door details).
+- Native 3-inch (`0.0762 m/px`) 2023 Indiana GIO orthophoto `indiana_gio_2023_ortho_3in.jpg` (resolves roof penthouse, 2 SW boiler flues, north overrun, 4 east roof drainage crickets, north flush areaway grate, west porch, SW vestibule, and SE paver grid).
+- CS news building updates (Sept 2005, March 2006), 2006 dedication aerial (`lawson-dedication4.jpg`), College of Science 2024 entrance photo, Flickr `49472634441` (tim_1522, 2018-04-27), and Wikimedia Commons `Lawson Computer Science Building.jpg` (Moon motif, 2023, CC BY-SA 4.0, 4032×3024 brick-course physical ruler).
 
-**Corrections:**
-1. The Flickr photo is **not** a west-face lead. It is taken from the University St / Third St intersection (SE) and shows the SE corner and the north part of the east face.
-2. The floor-plan PDFs are at `https://www.cs.purdue.edu/resources/docs/lawson_{1,2,3}.PDF`; the `ftp.cs.purdue.edu` host fails with an SSL error.
-3. The CS building-hours page confirms the 3rd-floor terrace/balcony and three entrances: Front (SE), Southwest and North.
+**Key Split-Research Corrections (2026-12-07):**
+1. **GIS `NUM_LEVELS=5` reconciled:** Basement (`B`, below grade) + First Floor (`L1`, `0.90 m`) + Second Floor (`L2`, `5.40 ± 0.15 m`) + Third Floor (`L3`, `10.00 ± 0.15 m`) + Fourth Floor unoccupied mechanical penthouse (`L4`, `15.08–18.62 m`).
+2. **South L2 window count = 6 × PW (not 7):** `gibraltar_design_se_2017.jpg`, `cs_2006_movie_south_frontal.jpg` homography, and `lawson_2.PDF` (`2116N..2116H`) prove 6 windows at `x = -13.42, -10.05, -6.73, -3.33, +0.08, +3.49 m` (`3.38 m` pitch; `1.09 × 1.64 m` frame on `0.36 m` stone sill).
+3. **East curved Commons curtain wall:** **10 curved glass bays (9 mullions) × 6 glass rows (5 transoms)** from `~0.20 m` grade curb up to a **`~15.45 m` silver metal top cap** — **no brick parapet above Commons glass** and **no opaque exterior spandrel bands**. East-North L1 has **8 windows** on both `lawson_1.PDF` and photos (`7` wide 3-col + `1` narrower northernmost bay); NE cast-stone stair tower has a confirmed full-height vertical glazed slot on its east face.
+4. **SE entrance storefront & steps:** Central 2-double-door vestibule box projects `~0.65 m` ahead of 2 recessed wide flanking windows, with **7 concrete risers**, **4 step rails + 1 short center landing rail**, and `"2006"` cornerstone. Entire storefront/transom framing is **clear-anodized silver-grey aluminium** (darkened at top in sunny photos only by the 4.2 m canopy shadow, proven by sunlit `ext_storefront_steps` + overcast `cs_2006_movie_se_wide.jpg`).
+5. **North & West corrections:** North L1 has **4 × PW** (`1183..1189` only; `1179` has solid north wall) and North L3 has **1 wide corridor window** (`3183` has solid north wall). GIS north bump `x -3.0..+0.96` is a **flush-at-grade (`z ≈ 0.05 m`) mechanical areaway grate** (`LiDAR` `-0.08..+0.11 m`, zero door on `lawson_1.PDF`), not a 0.9 m brick landing. Mid-west projection (`5.45 m`) and SW vestibule (`4.46 m`, cast-stone fascia) are proven 1-storey; SW stair west wall has zero window symbols on `lawson_1..3.PDF`.
+6. **Rooftop & Tolopka Terrace:** Penthouse (`18.62 m`, cooler cream-grey precast) has **2 dark upper south louvers** and **2 cylindrical white SW boiler flues (`~19.0 m`)**; Tolopka Terrace inner brick/limestone parapet (`10.75 m`) is topped by a **2-rail silver tubular metal guardrail (`11.15 m`)**.
 
-**LiDAR-aligned heights** (Indiana 2018 tile in2018_29951885_12; shift dx -2.50, dy -0.50; IoU 0.959):
-
-| Element | Height (m) |
-|---|---|
-| Roof deck | 15.1 |
-| Parapets | 15.85 (16.1–16.2 at the north end and SE block) |
-| Raised rooftop block, x -11.5..2.5, Y -30.5..27.5 (wider to x -15.5 at the south end) | 18.62 |
-| North overrun | 18.0 |
-| Stone tower | 17.1 |
-| Terrace | about 10 |
-| Canopy | 5.87 |
-| West porch roof | 5.3 |
-| SW vestibule roof | 4.25 |
-| North vestibule roof | 4.66 |
-
-**SE corner reading** (photos plus GIS):
-- The buff-ashlar two-storey pavilion has a flat 45° front on the GIS box front line (n = 2.87). Its side faces continue the south and east faces from the wedge tips.
-- **L2:** an 8-light window band under a recessed segmental-arch panel; a moulded cornice forms the terrace guard.
-- **L1:** a flat glazed storefront (not a drum; the plans' semicircle is the canopy overhead).
-- **Canopy:** convex, stone-faced, carrying the raised letters LAWSON COMPUTER SCIENCE BUILDING.
-- **L3 behind:** Tolopka Terrace, the lounge 3114 corner window (4 × 2), and the 6 m stone tower with a deep cornice.
-
-**Elsewhere:**
-- **South L3:** a cantilevered 8-panel bow bay.
-- **East face, north part:** 11 punched windows per upper floor (one per faculty office), with wide L1 windows.
-- **Raised rooftop block:** light precast walls and cap. It is only visible from the south near the tower.
-
-**Remaining gaps:**
-- no photographs of the north face, the west face or the roof;
-- the L1 east module and the west window sizes are estimates;
-- interior not researched (exterior-only rule of 2026-12-07).
+**Remaining unobtainable gaps:**
+- No street-level photographs of the west or north elevations exist in public unauthenticated sources (checked Commons, Flickr, KartaView, Purdue archives/news/CS; Kettelhut SSL-blocked); West/North window vertical dimensions remain `E` from the photographed East/South office vocabulary.
+- Interior not researched (exterior-only rule of 2026-12-07).

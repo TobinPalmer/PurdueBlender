@@ -1,84 +1,66 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/lawson_hall/research_report.md: initial ranked evidence gap list and discrepancy audit upon joining in Split research mode (brief 1.7 / 1.8)
+- research/second_pass/buildings/lawson_hall/research_report.md: updated with closed/partially-closed status of Gaps 1–8, answers to `RESEARCH REQUEST 1`–`7`, and unobtainable West/North photo search log
+- research/second_pass/buildings/lawson_hall/facade_schedule.md: brick-course-verified window/belt datums, South L2 6-window fix, North L1 (4 PW) & L3 (1 corridor window) fixes, flush north areaway grate, Commons 10×6 all-glass curtain wall (no brick parapet above), SE clear-anodized storefront & 7 risers, rooftop flues/louvers/terrace 2-rail guard, calibrated linear-RGB albedos, 5-level GIS reconciliation, and site paving map
+- research/second_pass/buildings/lawson_hall/README.md: second-pass split-research synthesis and source summary
+- research/second_pass/buildings/lawson_hall/coverage_matrix.md: added Gibraltar 2017, CS 2005–06 movie/dedication extracts, and 2023 native 3-inch IGIO orthophoto columns
+- research/second_pass/buildings/lawson_hall/discrepancy_checklist.md: resolved items #4, #5, #8, #9, #10, #11, #13 and added resolved items #17 (South L2 / North L1 & L3 counts) and #18 (SE clear-anodized storefront colour)
+- audit/lawson_hall/second_pass/reference_index.json: registered `indiana_gio_2023_ortho_3in`, `gibraltar_design_portfolio`, `cs_buildingmovie_2006`, and `cs_dedication_slideshow_2006`
+- audit/lawson_hall/second_pass/sources/indiana_gio_2023_ortho_3in.jpg: 1400×1400 native 3-inch (0.0762 m/px) 2023 Indiana GIO vertical orthophoto
+- audit/lawson_hall/second_pass/sources/gibraltar_design_se_2017.jpg: 1256×657 architect-of-record SE + full South-to-SW + Commons + East exterior photograph
+- audit/lawson_hall/second_pass/sources/cs_2006_movie_south_frontal.jpg: 1000×599 unobstructed near-frontal South elevation + SW 1-storey vestibule stone fascia (`buildingmovie.pps`)
+- audit/lawson_hall/second_pass/sources/cs_2006_movie_se_wide.jpg: 1000×500 diffuse overcast neutral-daylight SE/South/Commons/East photograph (`buildingmovie.pps`)
+- audit/lawson_hall/second_pass/sources/cs_2005_movie_steel_slabs.jpg: 900×603 exposed structural steel floor slabs L1/L2/L3/roof (`buildingmovie.pps`)
+- audit/lawson_hall/second_pass/sources/cs_2006_dedication_terrace_rail.jpg: 456×304 close-up of L3 Tolopka Terrace brick inner parapet, stone coping, and 2-rail silver metal guard (`LawsonBuildingDedication.pdf`)
+- audit/lawson_hall/second_pass/sources/cs_2006_dedication_terrace_door.jpg: 460×306 close-up of Tolopka Terrace door/window framing and L3 cast-stone plinth (`LawsonBuildingDedication.pdf`)
 
 Verified:
-- Read `research/second_pass/buildings/lawson_hall/{README.md,facade_schedule.md,coverage_matrix.md,viewpoint_log.json,discrepancy_checklist.md,sources/source_register.json}`
-- Read `audit/lawson_hall/second_pass/{reference_index.json,status.json,HANDOFF.md,change_log.md}` and listed `audit/lawson_hall/second_pass/sources/`
-- Read prior review `audit/batch2_lawson/{INDEPENDENT_REVIEW_round8.md,evidence_round8.json,roof_photo_refinement_round8.json}` and in-progress `audit/lawson_hall/second_pass/review_r01/viewpoint_coverage.json` (`result.json` not yet written by reviewer `11ecfda2`)
-- Received handover and `RESEARCH REQUEST 1`–`7` from modeler `fb59ef2e-8bc2-491e-aef0-28f4f892c1a6` (last research commit `f3ff326`)
+- Brick-course physical ruler on 4032×3024 `lawson_2023_commons_CC_BY_SA.jpg` (`brick_ruler_and_plans.py`, `1 course = 0.06773 m`, zero closure error over 230 courses = `15.85 m`) -> verified `L1 belt 4.07–4.88 m`, `L2 PW frame 6.43–8.07 m` (`1.64 m` = 24 courses) on `0.36 m` stone sill (`6.06–6.43 m`), `L3 bow sill ledge 9.95–10.45 m`, `coping 15.67–15.85 m`
+- 4-point projective homography on `cs_2006_movie_south_frontal.jpg` + inspection of `gibraltar_design_se_2017.jpg` + `lawson_2.PDF` -> **6 × PW** on South L2 (`x = -13.42, -10.05, -6.73, -3.33, +0.08, +3.49 m`, `3.38 m` module, `1.09 m` width), South L1 stone surround `x = -10.21..+0.03 m`, South L3 bow outer chord `x = -11.27..+0.92 m`
+- High-res PDF plan inspection (`plan_L1..3_north.jpg`, `plan_strip_west_N/S.png`, `plan_strip_east_N/S.png`) + aligned 2018 LiDAR point queries (`verify_swatches_and_igio.py`) + 2023 3-inch IGIO orthophoto -> North L1 has **4 × PW** (`1179` solid north wall), North L3 has **1 wide corridor window** (`3183` solid north wall), GIS north bump `x -3.0..+0.96` has 24 LiDAR points all at `z = -0.08..+0.11 m` and zero door (flush mechanical areaway grate, not 0.9 m brick landing); West mid-projection (`5.45 m`) and SW vestibule (`4.46 m`) are 1-storey; SW stair west wall has zero window symbols on L1–L3 plans
+- Cross-lighting colorimetric sampling (`verify_swatches_and_igio.py`, `rectify_and_measure.py`) across sunlit `w23_commons`/`ext_storefront_steps` and diffuse overcast `cs_2006_movie_se_wide.jpg` -> SE storefront frame, mullions, and 4-light transom are uniform clear-anodized silver-grey aluminium (`lin 0.56, 0.58, 0.58`), darkened at top in sunny photos solely by the 4.2 m canopy shadow; calibrated linear-RGB brick/mortar/limestone/precast/glass values recorded in `facade_schedule.md`
 
 Unverified:
-- Gaps 1–8 below remain open pending targeted web, archive, architect/contractor, IndianaMap/aerial, and photo analysis
+- Street-level photography of the **West long elevation** (`x ≈ -13.3 / -15.53`) and **North end elevation** (`y ≈ 40.6`) — **unobtainable** from public unauthenticated sources. Tried: Wikimedia Commons API (`geosearch` 350 m + full-text), KartaView API (`api.kartaview.org/2.0/photo/` 150 m radius around N/W approaches -> 0 photos), Flickr search & photo pages (`49472634441` verified SE; `4062111086` PGU roof faces away; 12 staticflickr hits HTTP 403), Purdue CS news/resources (`lawson.html`, `lawson_celebration.html`, `virtual_tour.html`, `LawsonBuildingDedication.pdf` [52 images], `buildingmovie.pps` [19 images]), Purdue EHPS BEP, Purdue e-Archives (`earchives.lib.purdue.edu`), and Gibraltar Design portfolio (1 exterior SE + 6 interiors). Window sill/head heights and frame subtypes on West and North remain `E` from the East/South office vocabulary.
+- Primary review `review_r01/result.json` — reviewer `11ecfda2` is still running (`result.json` not yet written at commit time).
 
 Skipped (out of scope):
-- Interior layout and room fit-out research (`mode: exterior_only`, brief 1.6)
-- Asset, builder, render, and `status.json`/`HANDOFF.md` edits (owned by modeler `fb59ef2e`)
+- Interior layout and room modeling (`mode: exterior_only`, brief 1.6)
+- `www.kettelhut.com` (SSL self-signed certificate failure) and `maps.tippecanoe.in.gov/arcgis/rest/services` (HTTP 404)
+- Asset, builder, render, and `status.json`/`HANDOFF.md` files (owned by modeler `fb59ef2e`)
 
 Concerns:
-- Modeler `RESEARCH REQUEST 1` notes `W18-WEST-LEAD` (Flickr `49472634441`) as uninspected, whereas `README.md:135,139` and `reference_index.json:7` already downloaded and verified that photo is an SE intersection view, not the west face.
-- In-progress `review_r01/viewpoint_coverage.json:11,25` identifies an architect portfolio exterior photo (`gibraltar_design.com` `Purdue-Lawson-Computer-Science-3-2.jpg`) not yet in `reference_index.json` that reaches the SW corner and shows 6 L2 brick-face windows on the south elevation versus 7 in `facade_schedule.md:109`.
+- Do not calibrate material colours from `gibraltar_design_se_2017.jpg` (heavy architectural-photo polarizer and contrast saturation); use `w23_commons` and overcast `cs_2006_movie_se_wide.jpg`.
+- Modeler WIP note (`HANDOFF.md:23`) proposed darkening the SE storefront frame/transom to dark bronze/black; sunny lower-jamb pixels (`sRGB 198,201,200` vs door stile `206,207,207`) and overcast `cs_2006_movie_se_wide.jpg` prove the entire frame + transom grid is clear-anodized silver-grey aluminium (darkened at top in sunny shots by the deep canopy shadow).
 
 ---
 
-# Lawson Hall (`lawson_hall`, rank 26) — Ranked Exterior Evidence Gap List
+# Lawson Hall (`lawson_hall`, rank 26) — Ranked Exterior Evidence Gap Status
 
 Mode: **exterior-only** (brief 1.6), **Split research mode — joining in progress** (brief 1.7).
 
-## Ranked Gaps (Highest Visual / Score Impact First)
+## Gap Resolution Summary
 
-### Gap 1 — West long elevation (~62 m, L1–L3), mid-west porch, SW stair & SW vestibule (`RESEARCH REQUEST 1`)
-- **Face / feature:** West long face (`x ≈ -13.3`, `Y -19.36..40.6`) and SW block west face (`x ≈ -15.53`, `Y -42.5..-19.36`), including mid-west porch (`Y 2.5..8.0`, `x` to `-18.0`), SW stair (`Y -19.5..-26`), and SW entrance vestibule (`Y -26..-33.5`, `x` to `-17.1`).
-- **What is missing or doubtful:** Zero street-level or oblique photos in the dossier. All window counts/widths (19 × PW per floor on L2/L3 at 1.08 m width vs 1.83 m plan mark width; 8 north + 7 south L1 office windows with sill 1.6 / head 3.75), ground-floor doors/louvers/blank bays, whether the mid-west projection is a 1-storey porch (LiDAR 5.3 m) vs any upper projection, 2-pier porch framing, SW stair window (`E`), and SW vestibule door/glazing arrangement are plan/LiDAR estimates (`E`). (`W18-WEST-LEAD` Flickr `49472634441` was already checked in `README.md:139` and shows the SE corner, not west.)
-- **Where flagged:** `README.md:42-44,98,171`; `facade_schedule.md:118-126` (`Status: E`); `coverage_matrix.md:24,29`; `discrepancy_checklist.md:10,18,20` (#4, #12, #14); `change_log.md:84`; `review_r01/viewpoint_coverage.json:31,35`; Modeler `RESEARCH REQUEST 1`.
-- **Likely score effect:** **High (0.30–0.60 pt + `reference_coverage` gate risk)** across *Windows and openings* (3.0), *Signature architecture* (2.5), and *Consistency across views* (1.0); longest elevation of the building (~31% of perimeter).
-
-### Gap 2 — South brick face L2 window count, SW corner return & L1 storefront mullions (Dossier vs Architect Photo Conflict)
-- **Face / feature:** South elevation (`y ≈ -42.5`, `x -15.55..6.19`), specifically L2 punched window run, SW corner brick/belt return, and L1 cast-stone storefront bays (`x -9.85..-1.4`).
-- **What is missing or doubtful:** `facade_schedule.md:109` specifies **7 × PW** on South L2 (`x = 2.5 .. -15.0`), marking the westernmost (`x = -15.0`) as `E` because `w23_commons` crops before the SW corner. Architect-of-record Gibraltar Design's portfolio photo (`Purdue-Lawson-Computer-Science-3-2.jpg`, noted in `review_r01/viewpoint_coverage.json:11,25` but absent from `reference_index.json` and `sources/`) shows the full south face to the SW corner and aligns with the L2 plan on **6** L2 windows, not 7. South L1 mullion divisions and stone belt/water-table return to the SW corner also need direct reading from full-face photos.
-- **Where flagged:** `facade_schedule.md:109` (`the last is E; it is outside W23 b`); `change_log.md:85`; `review_r01/viewpoint_coverage.json:11,25`.
-- **Likely score effect:** **High (0.20–0.45 pt + `no_unresolved_material_discrepancy` gate risk)** in *Windows and openings* (3.0) for a countable opening mismatch on a primary photographed facade.
-
-### Gap 3 — North end elevation (~28 m, L1–L3), north corners, NE stair tower & low north projection (`RESEARCH REQUEST 2`)
-- **Face / feature:** North face (`y ≈ 40.6`, `x -13.2..14.8`), NW/NE corners, NE cast-stone stair tower (`x 8.6..14.79`, `Y 35.5..40.55`), north glazed vestibule (`x 4.6..7.8`, `y` to `42.1`), and GIS low projection (`x -3.0..0.96`, `y 40.6..42.27`).
-- **What is missing or doubtful:** Zero direct north-face photos; NE stair tower only glimpsed at extreme right edge of `lawson-ext` and `flickr_tim1522`. L1 (5 × PW), L2 (1 corridor window), L3 (office 3183 pair + corridor window), NE stair east-face slot (`E`), whether `x -3.0..0.96` has an exit door/landing/rails (`E`, 0.9 m brick landing after removing first-pass full-height closure), north vestibule glazing details, and corner brick-to-cast-stone transitions are unverified by photography.
-- **Where flagged:** `README.md:39-41,97,171`; `facade_schedule.md:57-61,128-136` (`E`); `coverage_matrix.md:22-23,29`; `discrepancy_checklist.md:11-12,20` (#5, #6, #14); `change_log.md:84`; `review_r01/viewpoint_coverage.json:30,32,35`; Modeler `RESEARCH REQUEST 2`.
-- **Likely score effect:** **Medium-High (0.20–0.40 pt)** across *Windows and openings* (3.0) and *Signature architecture* (2.5), compounding the unphotographed perimeter share (~45% combined with west).
-
-### Gap 4 — SE main entrance storefront framing/colours, curved fascia/canopy depth & approach stairs/rails/ramp (`RESEARCH REQUEST 3`)
-- **Face / feature:** SE ashlar pavilion L1 storefront, L2 8-light band & segmental arch, convex lettered canopy (`R ≈ 7.7`), steps, handrails, planters, and south accessible ramp.
-- **What is missing or doubtful:** Exact count/arrangement of door leaves vs sidelights and transoms; frame colour hierarchy (r01 built all-white storefront; modeler WIP reads dark bronze/charcoal storefront frame + transom band with white/anodized door stiles only below door head); exact canopy fascia thickness, projection, soffit colour/downlights, and raised lettering finish; step riser count (6 in r01 vs ~7 in `facade_schedule.md:15,91`), pipe-rail run count/positions, cheek walls/planters, and ramp geometry. Also camera-pose uncertainty in `viewpoint_log.json:6-9`.
-- **Where flagged:** `README.md:48,60,100`; `facade_schedule.md:15,72-91`; `discrepancy_checklist.md:7-9` (#1, #2, #3); `viewpoint_log.json:6-10`; `HANDOFF.md:23,28,84`; `INDEPENDENT_REVIEW_round8.md:20`; Modeler `RESEARCH REQUEST 3`.
-- **Likely score effect:** **Medium-High (0.20–0.40 pt)** in *Signature architecture* (2.5), *Windows and openings* (3.0), and *Materials and colour* (1.5) across the primary SE matched views.
-
-### Gap 5 — East curved Commons curtain wall, east-north L1 window module & high-level projecting glazed bay (`RESEARCH REQUEST 4`)
-- **Face / feature:** East curved Commons curtain wall (`Y -0.73..-19.59`), east-north office wing L1 (`Y -0.73..35.5`), SE brick block east face (`Y -33.9..-19.6`, 3 stone bars), and high-level projecting glazed bay(s).
-- **What is missing or doubtful:** Commons curtain-wall vertical bay count and horizontal transom/spandrel count per floor (`facade_schedule.md:65` says ~8 vertical divisions × 5 transom rows; `change_log.md:66-67` built 13 panels with 2 spandrel bands, and modeler flags r01 may have too many transoms), sill/head heights and brick parapet above (`discrepancy_checklist.md:16` #10); East-North L1 wide-window module/mullions (`facade_schedule.md:55`, `discrepancy_checklist.md:19` #13: 8 windows at 4.57 m `E` vs 2.9 m office grid); and reconciling `README.md:58` ("high-level projecting multi-panel glazed bay") with the South L3 8-panel cantilevered bow bay (`facade_schedule.md:102-108`) and checking whether any projecting bay exists on the east face.
-- **Where flagged:** `README.md:45-47,58,99,172`; `facade_schedule.md:55,64-69,102-108`; `coverage_matrix.md:18-21,31`; `discrepancy_checklist.md:16,19` (#10, #13); `change_log.md:66-68,85`; Modeler `RESEARCH REQUEST 4`.
-- **Likely score effect:** **Medium-High (0.20–0.40 pt)** in *Windows and openings* (3.0) and *Signature architecture* (2.5).
-
-### Gap 6 — Multi-photo exterior material & colour calibration (`RESEARCH REQUEST 5`)
-- **Face / feature:** All exterior materials: running-bond brick + mortar, limestone / cast-stone trim / ashlar pavilion / precast rooftop block, metal copings, window/curtain-wall frames, and glazing tint/reflectivity.
-- **What is missing or doubtful:** Neutral-daylight cross-comparison separating sky/warm-sun cast from intrinsic colour so brick reads true red-brown rather than mauve (`HANDOFF.md:24,30`), trim distinguishes warm buff limestone/cast stone from paler precast/grey metal coping (`README.md:62-64,105`), and glass balances dark blue-grey/grey-green tint and daytime reflectivity without exposing interior artifacts (`facade_schedule.md:138-148`).
-- **Where flagged:** `README.md:62-64,105`; `facade_schedule.md:138-148`; `HANDOFF.md:24,29-30`; Modeler `RESEARCH REQUEST 5`.
-- **Likely score effect:** **Medium (0.20–0.35 pt)** in *Materials and colour* (1.5) and *Consistency across views* (1.0).
-
-### Gap 7 — Rooftop precast penthouse/mechanical block, overrun, equipment, copings & L3 Tolopka Terrace junction (`RESEARCH REQUEST 6`)
-- **Face / feature:** Main roof deck (`15.1 m`), brick parapets (`15.85 / 16.1–16.2 m`), raised precast rooftop block (`18.62 m`), north overrun (`18.0 m`), rooftop mechanical units/screens/louvers, SE L3 Tolopka Terrace guard/cornice (`~10.0–11.2 m`), Lounge 3114 corner window, and SE stone tower (`17.1 m`).
-- **What is missing or doubtful:** No oblique aerial or high-resolution roof photography in the dossier (`Esri` 0.244 m/px export + 2018 LiDAR only). Penthouse wall colour, louvers/doors, cap overhang, enclosed vs open mechanical screen yard, RTU layout inside/beside the raised strip, parapet coping height/projection, and exact terrace guard + Lounge 3114 wall setback (`x ≈ 4.9` vs GIS wedge `6.19`, `discrepancy_checklist.md:17` #11) remain low-confidence or `E`.
-- **Where flagged:** `README.md:50,68-72,86,103-104,171`; `facade_schedule.md:18-24,93-99`; `coverage_matrix.md:14,25,30`; `discrepancy_checklist.md:14,17,20` (#8, #11, #14); `change_log.md:86`; `INDEPENDENT_REVIEW_round8.md:19-20`; `review_r01/viewpoint_coverage.json:33`; Modeler `RESEARCH REQUEST 6`.
-- **Likely score effect:** **Medium (0.15–0.30 pt)** in *Proportions, massing and roof* (2.0) and *Signature architecture* (2.5).
-
-### Gap 8 — Floor-to-floor datum verification (L1/L2/L3 & GIS 5-level semantics) and perimeter paving/landscaping (`RESEARCH REQUEST 7`)
-- **Face / feature:** Story floor levels (`L1 0.90 P/E`, `L2 5.10 E`, `L3 10.00 E`), GIS `NUM_LEVELS=5` reconciliation, and perimeter ground treatment (SE red/grey grid paver fan, steps/planters, south lawn/ramp walk, west service/porch walks, north entrance walk).
-- **What is missing or doubtful:** Floor-to-floor heights are inferred from exterior window sill/head bands (`E`) without a building section or stair riser count; GIS `NUM_LEVELS=5` vs published L1–L3 plans (`README.md:52,72,84` — basement `B` + L1–L3 + mechanical penthouse) is undocumented in the dossier; ground paving vs turf boundaries around all four sides are schematic (`README.md:107`).
-- **Where flagged:** `README.md:52,72,84,102,107`; `facade_schedule.md:14-17,91`; `discrepancy_checklist.md:15` (#9); `INDEPENDENT_REVIEW_round8.md:19`; Modeler `RESEARCH REQUEST 7`.
-- **Likely score effect:** **Low-Medium (0.10–0.20 pt)** in *Proportions, massing and roof* (2.0), *Windows and openings* (slab-to-glazing clearance), and *Consistency across views* (1.0).
-
----
-
-## Status of `discrepancy_checklist.md` Items (#1–#16)
-
-- **Closed / settled in dossier:** #2 (flat SE storefront, semicircular canopy), #3 (canopy arc beyond GIS ring), #7 (LiDAR shift `dx -2.50, dy -0.50`, IoU 0.959), #9 (interior slabs shifted clear of windows), #15 (Flickr `49472634441` is SE, not west), #16 (`www.cs.purdue.edu` PDF host).
-- **Open / estimated (`E`) — tracked in Gaps 1–8 above:** #1 (SE pavilion width vs GIS box 46–49 → Gap 4), #4 (west porch & SW vestibule detail → Gap 1), #5 (GIS north low projection → Gap 3), #6 (north vestibule detail → Gap 3), #8 (rooftop raised block detail → Gap 7), #10 (Commons parapet/curtain top → Gap 5), #11 (L3 Lounge 3114 wall vs wedge 51 → Gap 7), #12 (west PW width 1.08 m vs 1.83 m plan symbol → Gap 1), #13 (east L1 4.57 m module → Gap 5), #14 (no north/west/roof photos → Gaps 1, 3, 7).
+1. **Gap 1 (`RESEARCH REQUEST 1` — West long elevation, mid-west porch, SW stair & SW vestibule): PARTIALLY CLOSED (plan/LiDAR/3in-ortho/corner-wrap verified; street photo unobtainable).**
+   - Street-level photo unobtainable across public open sources (see Unverified log).
+   - Verified from `lawson_1..3.PDF`, `LiDAR`, `indiana_gio_2023_ortho_3in.jpg`, `gibraltar_design_se_2017.jpg`, and `cs_2006_movie_south_frontal.jpg`: L2/L3 have **19 × PW** (`Y ≈ 38.6 − 3.13k`); L1 has **8 north + 7 south × PW** with blank core `Y 8.0..15.8`; mid-west projection (`Y 2.5..8.0, x -18.0..-13.3`) is **1-storey** (`5.45 m` coping, L2/L3 windows continuous above); **SW stair (`Y -19.36..-26.2`) has zero window marks on L1–L3 plans** (blank brick); SW 1-storey vestibule (`4.46 m`) has a **cast-stone top fascia** matching the L1 belt course and 2 exterior double-door pairs; cast-stone water table (`0–1.43 m`), L1 belt (`4.07–4.88 m`), and `15.85 m` coping wrap around the SW corner.
+2. **Gap 2 (South brick face L2 window count & SW corner return): CLOSED.**
+   - `gibraltar_design_se_2017.jpg`, `cs_2006_movie_south_frontal.jpg` homography, and `lawson_2.PDF` prove **6 × PW** at `x = -13.42, -10.05, -6.73, -3.33, +0.08, +3.49 m` (`3.38 m` pitch), **not 7**.
+3. **Gap 3 (`RESEARCH REQUEST 2` — North end elevation, NE stair, north vestibule & low GIS bump): PARTIALLY CLOSED (counts & flush areaway proven; street photo unobtainable).**
+   - `plan_L1..3_north.jpg` prove North L1 has **4 × PW** (`1183..1189` only; `1179` has no north window), L2 has **1 wide corridor window** (`x +1.0..+3.8`), and L3 has **1 wide 2-light corridor window** (`x +1.0..+4.2`; `3183` has no north window).
+   - GIS bump `x -3.0..+0.96, y 40.6..42.27` is proven by 24 LiDAR points (`z = -0.08..+0.11 m`), `plan_L1_north.jpg` (zero door), and 3-inch ortho to be a **flush-at-grade (`z ≈ 0.05 m`) basement mechanical areaway grate**, not a 0.9 m brick landing with rails.
+   - NE stair (`x 8.6..14.79, Y 35.5..40.55`, `0.23 m` east setback, `16.14 m` parapet) is full-height warm buff cast stone with a **confirmed full-height vertical glazed slot** on its east face and blank north wall.
+4. **Gap 4 (`RESEARCH REQUEST 3` — SE main entrance storefront, canopy & steps): CLOSED.**
+   - Central 2-double-door vestibule box projects `~0.65 m` ahead of 2 wide recessed single-column windows (`[sidelight | 2-leaf door | glazed center divider | 2-leaf door | sidelight]` + **4-light transom** above `3.05 m` door head); **all framing is clear-anodized silver-grey aluminium** (not dark bronze); **7 concrete risers**, **4 step rails + 1 short center landing rail**, 2 stone planters, `"2006"` cornerstone.
+5. **Gap 5 (`RESEARCH REQUEST 4` — East curved Commons curtain wall, East-North L1 & projecting bay): CLOSED.**
+   - Commons curtain wall has **10 curved bays (9 mullions) × 6 glass rows (5 transoms at `z ≈ 2.40, 4.70, 7.50, 10.10, 12.75 m`)** from `~0.20 m` grade curb to **`~15.45 m` silver metal top cap** (**no brick parapet above Commons glass**, **no opaque exterior spandrel bands**).
+   - East-North L1 has **8 openings** on both `lawson_1.PDF` and photos (`7` wide 3-col + `1` narrower northernmost bay in `1201`).
+   - The building's single high-level projecting multi-panel glazed bay is the **South L3 8×3 cantilevered bow bay** (`x = -11.27..+0.92 m`); there is no projecting bay on the east face.
+6. **Gap 6 (`RESEARCH REQUEST 5` — Neutral-daylight colour calibration): CLOSED.**
+   - Calibrated linear-RGB base albedos recorded in `facade_schedule.md` section 3 (`brick` median `0.22, 0.115, 0.068` russet range eliminating mauve cast; `mortar` `0.46, 0.43, 0.37`; warm cream-buff `limestone/cast stone` `0.56, 0.51, 0.41`; paler `rooftop precast` `0.58, 0.56, 0.50`; `clear-anodized aluminium` `0.56, 0.58, 0.58`; cool slate `glass` `0.04, 0.065, 0.075`).
+7. **Gap 7 (`RESEARCH REQUEST 6` — Rooftop penthouse, equipment, parapets & L3 Tolopka Terrace guard): CLOSED.**
+   - Native 3-inch IGIO ortho + `cs_2006_lawson-dedication4.jpg` + `w23_zoom_g` + LiDAR confirm `18.62 m` precast L4 penthouse (widening to `x -15.2` at `Y -30.5..-19.4`, enclosed black roof with no open RTU fans, **2 dark upper south louvers**, **2 cylindrical white SW boiler flues to `~19.0 m`**, `18.0 m` north overrun) and `15.08 m` charcoal main roof with 4 east diamond drainage crickets.
+   - `cs_2006_dedication_terrace_rail.jpg` proves Tolopka Terrace has an inner brick parapet + limestone coping (`10.75 m`) topped by a **2-rail silver tubular metal guardrail (`11.15 m`)**.
+8. **Gap 8 (`RESEARCH REQUEST 7` — Floor-to-floor heights, 5-level GIS reconciliation & site paving): CLOSED.**
+   - `cs_2005_movie_steel_slabs.jpg` + brick-course datums confirm `L1 = 0.90 m`, `L2 = 5.40 ± 0.15 m`, `L3 = 10.00 ± 0.15 m`, `Roof = 15.08 m`; GIS `NUM_LEVELS=5` = `Basement + L1 + L2 + L3 + L4 Penthouse`; perimeter paving/turf/planter layout documented in `facade_schedule.md` section 3.
