@@ -1,6 +1,6 @@
 # Interior status: Rossen second-pass batch
 
-Generated 2026-12-07T08:02:56+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
+Generated 2026-12-07T11:34:07+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
 
 **Rule (user, 2026-12-07 01:15 EST):** every agent launched after wave 1 works only on the exterior ([AGENT_BRIEF.md](AGENT_BRIEF.md) section 1.6) and records which interior the building has. The ten wave-1 buildings started with interior scope (section 1.5) and are scored on it. Exterior-only buildings keep whatever interior objects they already had; nobody reviews or improves them.
 
@@ -11,9 +11,9 @@ Generated 2026-12-07T08:02:56+00:00 by [tools/interior_report.py](tools/interior
 ## Summary
 
 - Buildings listed: 115 (including 4 blocked).
-- Sources: inspected 7, reviewed 0, estimate only 104.
-- Levels: none 16, placeholder 19, partial 42, unknown 38.
-- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 0. **Every other building below does not have a finished interior.**
+- Sources: inspected 8, reviewed 0, estimate only 103.
+- Levels: none 16, placeholder 19, partial 41, complete 1, unknown 38.
+- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 1. **Every other building below does not have a finished interior.**
 
 ## All buildings
 
@@ -24,7 +24,7 @@ Generated 2026-12-07T08:02:56+00:00 by [tools/interior_report.py](tools/interior
 | 6 | Hovde Hall | exterior + interior | partial | estimate | 33 of 760 objects have interior names (room 14, desk 7, bookcase 5, ceiling 3); 116 ambiguous (chair 69, stair 36, seat 16) |
 | 8 | Potter Engineering | exterior + interior | partial | estimate | 20 of 500 objects have interior names (cabinet 9, interior 4, partitions 4, room 3); 36 ambiguous (stair 34, seat 2) |
 | 10 | Lambertus Hall | exterior + interior | partial | estimate | 73 of 102 objects have interior names (interior 73, office 4, partition 2) |
-| 12 | Materials Science and Electrical Engineering | exterior + interior | partial | estimate | 41 of 1200 objects have interior names (atrium 32, interior 9, partition 4) |
+| 12 | Materials Science and Electrical Engineering | exterior + interior | **complete** | inspected (provisional) | Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos). |
 | 14 | Forney Hall of Chemical Engineering | exterior + interior | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
 | 16 | Stewart Center | exterior + interior | partial | estimate | 20 of 2764 objects have interior names (ceiling 8, interior 8, desk 4, carpet 1); 617 ambiguous (seat 504, chair 96, stair 8) |
 | 18 | Neil Armstrong Hall | exterior + interior | partial | estimate | 20 of 446 objects have interior names (ceiling 6, desk 5, atrium 3, partition 3); 91 ambiguous (chair 64, table 20, slab 4) |
