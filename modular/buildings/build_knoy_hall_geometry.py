@@ -273,10 +273,14 @@ def centred(face, k, panes, pane_w, **kw):
 
 
 RAMP_Y = -10.6          # approach ramp axis (ramp walls at y -12.6 and -8.6)
-# r02 (estimate from the p38 / featured / hist152 photos, not measured): the dark porch
-# recess runs from a slim brick pier at the south corner v23 north to u ~5.0, below the
-# 'TE' of TECHNOLOGY. r01 had a 4.6 m opening centred on the ramp, which was too narrow.
-PORCH_U0 = 5.0          # north end of the porch opening (estimate)
+# r02 photo measurement (pixel reading of p38, 960x643; not a survey, about +-0.2 m): the
+# ENT/SED corner v22 is at x 631 and the v23 corner at x 189; coping top y 275 / 165 and
+# fascia bottom y 398.75 / 361.7 at v22 / v23 fix a projective map u(x) along ENT
+# (vanishing point x ~1381, horizon y ~462, i.e. eye ~1.5 m above FFL 1). The dark porch
+# recess ends at x 489.5 -> u 5.75, below the 'TE' of TECHNOLOGY; it runs south to a slim
+# brick pier at v23 (the tree hides that pier; its width is an estimate). r01 had a 4.6 m
+# opening centred on the ramp, which was too narrow.
+PORCH_U0 = 5.75         # north end of the porch opening (p38 measurement above)
 PORCH_PIER = 0.35       # brick pier kept at the v23 corner (estimate)
 
 
@@ -287,7 +291,7 @@ def ramp_u():
 
 
 def porch_u():
-    """(u0, u1) of the porch opening on ENT: u 5.0 to the pier at v23 (estimate)."""
+    """(u0, u1) of the porch opening on ENT: PORCH_U0 to the pier at v23."""
     return PORCH_U0, face_len("ENT") - PORCH_PIER
 
 
@@ -301,14 +305,21 @@ def openings():
         o.append(strip("CH_A", k, 0.0, L("CH_A") - 0.95, 5, corner_start="D"))
     for k, u0 in ((2, 20.53), (3, 11.405), (4, 2.283)):
         o.append(strip("D", k, u0, L("D"), None, corner_end="CH_A"))
-    # ENT/SED L1 band (r02 estimate from pixel reading of p38 and the featured photo, not
-    # measured): the strip wraps the ENT/SED corner (glass corner, mullion at the corner),
-    # runs on ENT from the corner to u ~2.95 (brick from there to the porch at u 5.0) and on
-    # SED to the corner; head just under the fascia line at z 3.40, sill ~z 2.05.
-    o.append(strip("ENT", 1, 0.0, 2.95, 4, sill=1.60, head=2.75, corner_start="SED"))
+    # ENT/SED L1 band (r02, pixel reading of p38 with the PORCH_U0 projective map; the
+    # featured and hist152 photos agree: porch end u 5.71 / ~5.75, strip end ~3.8): the strip
+    # wraps the ENT/SED corner and runs on ENT from the corner to x 542.5 -> u 3.83 (brick
+    # pier from there to the porch at u 5.75) and on SED to the corner. Heights from the same
+    # three photos, scaled on the 2.87 m fascia: dark glass z 2.44-3.26 / 2.52-3.31 /
+    # 2.54-3.31 (featured / p38 / hist152) and below it a light, vertically striped band down
+    # to z 1.64 / 1.90 / 1.68 (what it is, louvres or blinds, is open: RESEARCH REQUEST 7b).
+    # Means used: band z 1.74-2.50, glass z 2.50-3.29. The ENT pane count (5, SED-like
+    # ~0.77 m panes) is an estimate: the mullions are not resolvable in the photos.
+    o.append(strip("ENT", 1, 0.0, 3.83, 5, sill=1.29, head=2.84, corner_start="SED",
+                   lower_panel=FFL[1] + 2.05))
     pu0, pu1 = porch_u()
     o.append(_opening("ENT", 1, pu0, pu1, FFL[1], 3.40, 1, "porch"))
-    o.append(strip("SED", 1, 3.41, L("SED"), 20, sill=1.60, head=2.75, corner_end="ENT"))
+    o.append(strip("SED", 1, 3.41, L("SED"), 20, sill=1.29, head=2.84, corner_end="ENT",
+                   lower_panel=FFL[1] + 2.05))
     for k in (1, 2, 3, 4):
         o.append(centred("NE14", k, 4, 1.4))
     for k in (1, 2, 3):

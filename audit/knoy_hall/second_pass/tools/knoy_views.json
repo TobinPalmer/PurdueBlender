@@ -4,7 +4,7 @@
  "views": {
   "match_featured": {"group": "match", "loc": [19.0, -17.0, 1.6], "target": [9.0, -9.2, 3.8], "lens": 26, "ref": "purdue_polytechnic_knoy_featured.jpg"},
   "match_hist152": {"group": "match", "loc": [37.1, -29.5, 1.6], "target": [10.06, -10.6, 8.7], "lens": 24, "ref": "hist152_2018_knoy_main_entrance.jpg"},
-  "match_p38": {"group": "match", "loc": [22.76, -19.49, 1.6], "target": [8.42, -9.45, 4.0], "lens": 26, "ref": "gateway2018_p38_knoy_hall_1984_entrance.jpg"},
+  "match_p38": {"group": "match", "loc": [24.27, -27.41, 1.94], "target": [12.74, -11.07, 1.94], "lens": 47.9, "shift_y": 0.146, "aspect": 0.67, "ref": "gateway2018_p38_knoy_hall_1984_entrance.jpg", "note": "r02: solved camera. Level camera, principal point at image centre; f 1277 px on the 960 px width (47.9 mm on 36 mm), horizon y 461.6 = 140 px below centre (shift_y 140/960); position from the ENT coping/fascia lines (v22 x 631, v23 x 189) through the projective map along ENT; reprojects the porch north end (u 5.75) to x 488.7 vs 489.5 read."},
   "match_1125": {"group": "match", "loc": [47.0, -8.0, 1.7], "target": [11.8, 11.5, 7.5], "lens": 35, "ref": "archives_PPBUC01785_cdm1125_exterior.jpg"},
   "match_1126": {"group": "match", "loc": [60.0, 0.0, 2.0], "target": [5.0, -12.0, 8.0], "lens": 35, "ref": "archives_PPBUC01786_cdm1126_exterior_winter.jpg"},
   "match_bldg75": {"group": "match", "loc": [75.0, -12.0, 28.0], "target": [0.0, 0.0, 8.0], "lens": 40, "ref": "purdue_campus_bldg75_historic_photo.jpg"},
