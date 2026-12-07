@@ -1,0 +1,100 @@
+{
+  "building_id": "massing_delta_tau_delta_e06b0b5",
+  "building_name": "Delta Tau Delta, Gamma Lambda Chapter (The Shelter)",
+  "address": "400 Northwestern Avenue, West Lafayette, IN 47906",
+  "rank": 51,
+  "prepared_at": "2026-12-07",
+  "coordinate_frame": {
+    "system": "Campus world space (meters, X=east, Y=north, Z=up), identity transform",
+    "origin_latlon": [40.4274, -86.9137],
+    "manifest_bounds_world_m": [[310.6398, 336.5239], [60.2652, 104.3046], [0.0, 17.4]],
+    "osm_way_id": 860901808,
+    "osm_bounds_world_m": [[311.19, 333.38], [61.60, 101.96]],
+    "indiana_lidar_oid": 409940,
+    "orientation_note": "Spring 2025 z=20 leaf-off orthophoto and OSM Way 860901808 confirm the real building is aligned cardinally N-S / E-W (within <0.7 deg), sitting 100% inside the manifest world bounds; the automated 2018 Indiana LiDAR polygon OID 409940 carried a -12 deg rectangular simplification skew."
+  },
+  "sources": [
+    {
+      "id": "V1",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1961_rainbow_cover-01.png",
+      "title": "The Rainbow of Delta Tau Delta, Vol. LXXXV No. 1 (Fall 1961) Cover",
+      "provider": "Delta Tau Delta Fraternity Archives (The Rainbow)",
+      "source_date": "1961-09",
+      "retrieved_date": "2026-10-30",
+      "facades_covered": ["West (front 1928 house)", "South-West oblique"],
+      "key_evidence": "High-resolution color photograph of the 1928 Bishop, Knowlton & Carson Tudor Revival house facing West toward Northwestern Ave: North Cross-Gable with 3 contiguous round-arched 1F windows, 4-light limestone-trimmed 2F casement band, and paired attic window; recessed corbelled blind-arcaded connector; Central Entry Gable with broad cream Indiana limestone semicircular arch, carved stone plaque above, 3-light 2F casement, diaper-brick upper gable, and stone steps; South Wing with 3 tall 1F windows, 3 square 2F casements, low shed roof dormers, and tall brick ridge chimney."
+    },
+    {
+      "id": "V2",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1970_rainbow_p26-28.png",
+      "title": "The Rainbow of Delta Tau Delta (Fall 1970) p. 26 — Woodson C. Immel Shelter Addition Dedication",
+      "provider": "Delta Tau Delta Fraternity Archives (The Rainbow)",
+      "source_date": "1970-05-03",
+      "retrieved_date": "2026-10-30",
+      "facades_covered": ["West (full post-1970 compound)", "South (half-timbered gable end + external chimney)"],
+      "key_evidence": "Documents the $330,000 Woodson C. Immel North Addition (dedicated May 3, 1970, doubling house size): steep E-W ridged North Wing with tall West gable end, pitched dormers, and brick hyphen link joining the 1928 North Cross-Gable; also clearly reveals the 1928 South Gable End featuring classic Tudor dark-oak half-timbering over cream stucco in the upper gable, paired casement windows, and a monumental stepped exterior red-brick fireplace chimney."
+    },
+    {
+      "id": "V3",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
+      "title": "Purdue Delts (Gamma Lambda) Official Chapter Exterior Photograph",
+      "provider": "Purdue_Delts official chapter account",
+      "source_date": "contemporary (undated winter)",
+      "retrieved_date": "2026-10-26",
+      "facades_covered": ["West front oblique (1970 North Wing + Hyphen + 1928 Cross-Gable + Entry Gable)"],
+      "key_evidence": "Confirms surviving current post-1970 West facade: red-brick multi-gable composition, 1970 North Wing West gable with 2 columns of rectangular windows, 2-story flat-parapet brick connector hyphen with pitched side-entry porch canopy, 1928 North Cross-Gable with 4-light stone-trimmed 2F band and 3-arch 1F arcade, recessed blind-arch connector, Central Entry Gable with limestone round arch, carved square plaque, twin angled flagpoles, shed dormer, and brick chimney stacks."
+    },
+    {
+      "id": "A1",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/wayback_202503_z20_clean.png",
+      "title": "Esri World Imagery Wayback 2025-03-27 (Zoom 20 Leaf-Off High-Resolution Orthophoto)",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/6543/{level}/{row}/{col}",
+      "provider": "Esri World Imagery Wayback (Release 6543)",
+      "source_date": "2025-03-27",
+      "retrieved_date": "2026-12-07",
+      "facades_covered": ["Roof plan (all slopes, ridges, valleys, dormers, chimneys, flat roofs)", "South half-timbered gable", "East service wing", "SW terrace"],
+      "key_evidence": "Sub-20cm leaf-off orthophoto resolving every roof plane and construction seam: (1) 1970 North Wing E-W steep slate ridge with 5 South-slope and 5 North-slope dormers + East 2-story flat-roofed stair annex; (2) flat pale-membrane 2-story West connector hyphen + pitched side porch canopy + East upper hallway link; (3) 1928 Main N-S steep slate roof with North Cross-Gable (plus small South-slope dormer), Central Entry Gable, 3 West + 3 East shed dormers, central brick ridge chimney, and South half-timbered gable with massive external brick chimney; (4) SW stone patio terrace; (5) East 1-story flat-roofed commercial kitchen/service wing with 3 rooftop HVAC/exhaust units."
+    },
+    {
+      "id": "A2",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/wayback_202503_z20_xygrid.png",
+      "title": "Esri Wayback 2025-03-27 z=20 Orthophoto with 2m Campus-Local Coordinate Grid & Manifest Bounds",
+      "provider": "Derived metric registration from A1 + modular/manifest.json",
+      "source_date": "2025-03-27",
+      "retrieved_date": "2026-12-07",
+      "facades_covered": ["Metric XY plan registration"],
+      "key_evidence": "Establishes exact campus-local coordinates of every wing strictly inside manifest bounds X=[310.64, 336.52], Y=[60.27, 104.30]."
+    },
+    {
+      "id": "A3",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/wayback_202403.png",
+      "title": "Esri World Imagery Wayback 2024-03-28 Context Orthophoto",
+      "provider": "Esri World Imagery Wayback (Release 13968)",
+      "source_date": "2024-03-28",
+      "retrieved_date": "2026-12-07",
+      "facades_covered": ["Site context, Northwestern Ave / Grant St / East alley, roof confirmation"],
+      "key_evidence": "Corroborates all roof ridges, dormers, East service wing, SW stone terrace, and parking layout."
+    },
+    {
+      "id": "G1",
+      "file": "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/osm_z19_streets_overlay.png",
+      "title": "OpenStreetMap Way 860901808 (Delta Tau Delta) & Street Context Overlay",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-86.9103,40.4277,-86.9094,40.4285",
+      "provider": "OpenStreetMap",
+      "source_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "facades_covered": ["14-vertex stepped perimeter footprint & street orientation"],
+      "key_evidence": "Confirms 14-vertex cardinal stepped plan X=[311.19, 333.38], Y=[61.60, 101.96] matching A1 and the pre-first-pass master bounds."
+    },
+    {
+      "id": "I1",
+      "title": "Purdue Delta Tau Delta (Gamma Lambda) Chapter House Interior Program & New Chauncey Historic Survey",
+      "url": "https://www.newchauncey.org/",
+      "provider": "Tippecanoe County Z-2826 Report, New Chauncey Historic District, Delta Tau Delta Gamma Lambda",
+      "source_date": "2021-04-15",
+      "retrieved_date": "2026-12-07",
+      "facades_covered": ["Interior program (all 3 floors)"],
+      "key_evidence": "Documents 1928 English Tudor Revival chapter house (Bishop, Knowlton & Carson) + 1970 Woodson C. Immel residential/chapter addition housing full chapter living program: Tudor oak entry foyer & grand stair, Great Room/Living Room with hearth beneath central chimney, Formal Dining Hall opening to SW terrace with South fireplace, East commercial kitchen & serving pantry, wood-paneled Library/Study, 1970 Brotherhood Rec/Game Room & formal Chapter Meeting Room, 2F & 3F dormered residential bedroom/study suites, group tiled bathrooms, and dual fire stairs. Note: Private fraternity interior blueprints are not publicly archived; room finishes and layouts are grounded in verified chimney/window/wing positions and period 1928 Tudor Revival + 1970 chapter-house typology."
+    }
+  ]
+}

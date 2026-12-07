@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_grissom_hall_01fd0e0/second_pass/baseline/massing_grissom_hall_01fd0e0.blend",
+  "asset_sha256": "7e14713e77062f8702bc0a41af71765310a26666b7961ae183e961cde9a43938",
+  "collection": "Asset_massing_grissom_hall_01fd0e0",
+  "object_count": 27,
+  "mesh_objects": 27,
+  "bounds_min": [
+    213.28744506835938,
+    -138.50265502929688,
+    -0.04999995231628418
+  ],
+  "bounds_max": [
+    257.874755859375,
+    -74.26383972167969,
+    14.630399703979492
+  ],
+  "size_m": [
+    44.587310791015625,
+    64.23881530761719,
+    14.680399894714355
+  ],
+  "blender": "5.3.0"
+}

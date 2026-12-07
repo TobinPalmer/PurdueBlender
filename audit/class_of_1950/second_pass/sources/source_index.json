@@ -1,0 +1,141 @@
+{
+  "building_id": "class_of_1950",
+  "official_name": "Class of 1950 Lecture Hall (CL50)",
+  "gis_code": "CL50",
+  "gis_fid": 230,
+  "address": "648 Oval Drive, West Lafayette, IN 47907",
+  "asset_path": "modular/buildings/class_of_1950.blend",
+  "collection_name": "Asset_class_of_1950",
+  "scene_name": "Building_class_of_1950",
+  "baseline_backup": "audit/class_of_1950/second_pass/baseline/class_of_1950_baseline.blend",
+  "baseline_sha256": "5df5f8c7d8443ba290b18c2f6ef84a820c9a5e6680b77fed614baa1633ff9564",
+  "compiled_date": "2026-12-07",
+  "coordinate_frame": {
+    "system": "local_centered_around_manifest_origin_meters_X_east_Y_north_Z_up",
+    "placement_origin_xy_m": [-107.69000244140625, -116.9949951171875],
+    "gis_local_bounds_xy_m": [[-30.310, 12.991], [-18.351, 18.975]],
+    "width_m": 43.301,
+    "depth_m": 37.326,
+    "center_x_m": -8.660,
+    "south_arc_radius_m": 48.11,
+    "lidar_main_roof_m": 10.174,
+    "lidar_lower_nw_ne_wings_m": 5.194,
+    "modeled_parapet_height_m": 10.95,
+    "height_note": "Corrects baseline's unsupported 18.9 m box height to match 2018 Indiana 3DEP LiDAR (p50=10.174 m main flat roof, p25-p75=10.13-10.24 m, p05=5.194 m lower NW/NE 1-story side wings)."
+  },
+  "sources": [
+    {
+      "id": "CL50-S1",
+      "file": "audit/class_of_1950_evidence/purdue_libraries_exterior_reference.jpg",
+      "url": "https://collections.lib.purdue.edu/campus/images/buildings/195-class-of-1950-lecture-hall.jpeg",
+      "provider": "Purdue University Libraries, Purdue Buildings and Campus Scenes",
+      "retrieval_date": "2026-10-23",
+      "viewpoint": "Low eye-level SW oblique along curved South Memorial Mall colonnade",
+      "features": "Cylindrical red-brick columns on pale limestone plinths & capitals, 4-pane curved reflective blue-green curtain wall per wide bay, dark-bronze lower spandrel, covered colonnade soffit, recessed SW triple-door bronze vestibule, curved brick ground wall on pale limestone wainscot with benches, brick parapet with circular pale stone medallions"
+    },
+    {
+      "id": "CL50-S2",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide1.jpg",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-1-2048.jpg",
+      "provider": "Vandita Churiwal Purdue student architectural presentation (Slide 1)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Two opposite curved South obliques (SW and SE ends) + entrance glass lettering closeup",
+      "features": "Decisively establishes full 8-column curved South rhythm: narrow 1-pane SW end bay + 5 wide 4-pane bays (with SW & SE triple-door vestibules) + narrow 1-pane SE end bay, horizontal curtain-wall transom bar, circular parapet medallions above every bay, gold 'Class of 1950 Lecture Hall' entrance glass lettering"
+    },
+    {
+      "id": "CL50-S3",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide2.webp",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-2-2048.jpg",
+      "provider": "Beyond the Class of 1950 Lecture Hall (Slide 2)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior brick display wall",
+      "features": "President Steven C. Beering framed portrait on interior red-brick wall with gold raised Goethe quote lettering"
+    },
+    {
+      "id": "CL50-S4",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide3.webp",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-3-2048.jpg",
+      "provider": "Beyond the Class of 1950 Lecture Hall (Slide 3)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior concourse history & donor walls",
+      "features": "Split-face tan block wall with Class of 1950 Distinguished Visionary Honorees portrait plaque grid, oak-framed dark-bronze Class of 1950 Donors board, cream/tan checkerboard tile floor, recessed ceiling downlights"
+    },
+    {
+      "id": "CL50-S5",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide4.webp",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-4-2048.jpg",
+      "provider": "Beyond the Class of 1950 Lecture Hall (Slide 4)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Second-floor concourse bronze statue",
+      "features": "700-lb bronze statue 'The Way It Was' (standing 1950 male student with foot on park bench conversing with seated 1950 female student) beside curved interior brick column & window wall"
+    },
+    {
+      "id": "CL50-S6",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide5.webp",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-5-2048.jpg",
+      "provider": "Beyond the Class of 1950 Lecture Hall (Slide 5)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "CL50 224 main tiered auditorium interior",
+      "features": "Steeply tiered dark walnut/mahogany fixed writing tables on brushed-aluminum pedestal legs, dark burgundy seats, numbered seat tags on front skirts, cream acoustic grid ceiling with rows of bright 2x4 troffers"
+    },
+    {
+      "id": "CL50-S7",
+      "file": "audit/class_of_1950/second_pass/sources/slideshare_slide6.webp",
+      "url": "https://image.slidesharecdn.com/classof1950lecturehallproject2-101008220859-phpapp01/75/Beyond-the-Class-of-1950-lecture-hall-6-2048.jpg",
+      "provider": "Beyond the Class of 1950 Lecture Hall (Slide 6)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Level 2 curved glass concourse, Level 1 curved corridor, drinking fountain & bulletin case",
+      "features": "Cream-and-tan checkerboard tile floor, iconic red perforated-metal modernist benches on round pale concrete pedestals, parallel linear pendant ceiling light bars perpendicular to curved glass wall, round cream structural columns, split-face tan CMU walls, stainless drinking fountain, glass display cases"
+    },
+    {
+      "id": "CL50-S8",
+      "file": "audit/class_of_1950/second_pass/sources/earchives_2690_sw_column_1992.jpg",
+      "url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:2690/full/1200,/0/default.jpg",
+      "provider": "Purdue University Libraries e-Archives (PPBUC2501, 2007-09-12)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Close-up of SW brick column base",
+      "features": "Exact dark red-brown/charcoal wire-cut brick texture & warm mortar; inset carved pale limestone '1992' time-capsule marker stone 2 courses above limestone plinth"
+    },
+    {
+      "id": "CL50-S9",
+      "file": "audit/class_of_1950_evidence/purdue_road_school_floor_plan_2024.pdf",
+      "url": "https://www.roadschool.purdue.edu/maps/2024%20Class%20of%201950%20Lecture%20Hall.pdf",
+      "provider": "Purdue Road School (2024)",
+      "retrieval_date": "2026-10-23",
+      "viewpoint": "Official building room layout plan",
+      "features": "Trapezoidal CL50 224 main auditorium plan, 3 curved south seminar rooms (121, 125, 129), SW & SE recessed triple-door vestibules, SW/SE/North stairwells, Men's & Women's restrooms, rooms 102, 108, 113, 115, 1U01, East & North triple-door exits"
+    },
+    {
+      "id": "CL50-S10",
+      "file": "audit/class_of_1950/second_pass/sources/aerial_cl50_crop.png",
+      "url": "Esri World Imagery / Indiana GIO (2023-02-11)",
+      "provider": "Esri World Imagery / Indiana GIO",
+      "retrieval_date": "2026-10-30",
+      "viewpoint": "Orthographic overhead aerial",
+      "features": "Confirms 8 south columns (paired end bays + 5 wide central bays), main white membrane roof with 2 N-S expansion seams & 6 roof drains, lower stepped 1-story NW & NE corner roofs, central North Peirce-connector roof"
+    },
+    {
+      "id": "CL50-S11",
+      "file": "research/second_pass/buildings/class_of_1950/sources/lidar_point_cloud_summary.json",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Statewide 3DEP LiDAR (2018-04-20, CC0)",
+      "retrieval_date": "2026-10-30",
+      "viewpoint": "Airborne LiDAR (6,203 returns inside FID 230)",
+      "features": "Measures main flat roof at 10.174 m median (p25-p75: 10.13-10.24 m), parapet/equipment p95=10.47 m, and lower NW/NE 1-story wings at p05=5.194 m"
+    },
+    {
+      "id": "CL50-S12",
+      "file": "audit/class_of_1950_evidence/arcgis_feature_230.json",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/230?f=pjson",
+      "provider": "Purdue University GIS (FID 230 / CL50)",
+      "retrieval_date": "2026-10-25",
+      "viewpoint": "29-vertex exact building footprint polygon",
+      "features": "Exact local envelope X=[-30.310, 12.991], Y=[-18.351, 18.975] (43.301 x 37.326 m)"
+    }
+  ],
+  "explicit_uncertainties": [
+    "No face-on public photographs of the East, West, or North exterior brick elevations were found; side/rear masonry rhythm, recessed exit alcoves, and stairwell window strips follow GIS FID 230, the 2024 Purdue Road School room plan door/stair locations, 2023 aerial massing, and 1990 South facade material/cornice continuity.",
+    "CL50 224 front stage wall (50-ft chalkboard, dual screens, Crestron lectern) and rear projection booth details follow official Purdue ITaP/Admissions room specifications and Slide 5 seating/ceiling photography.",
+    "GIS polygon touches neighboring Peirce Hall (FID 216) along the North boundary; CL50 models only its own FID 230 volume and North connector portal without merging Peirce Hall."
+  ]
+}

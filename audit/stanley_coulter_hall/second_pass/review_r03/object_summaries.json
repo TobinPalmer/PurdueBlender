@@ -1,0 +1,376 @@
+[
+  {
+    "name": "SC_Foundation_Limestone_Plinth",
+    "verts": 24,
+    "faces": 14,
+    "min": [
+      -28.111,
+      -24.861,
+      -0.2
+    ],
+    "max": [
+      28.224,
+      29.338,
+      0.12
+    ],
+    "materials": [
+      "SC_Indiana_Limestone"
+    ]
+  },
+  {
+    "name": "SC_South_Main_Portico",
+    "verts": 3336,
+    "faces": 734,
+    "min": [
+      -3.151,
+      -24.579,
+      -0.18
+    ],
+    "max": [
+      3.831,
+      -20.686,
+      6.4
+    ],
+    "materials": [
+      "SC_Indiana_Limestone",
+      "SC_Limestone_Carved",
+      "SC_Brushed_Aluminum",
+      "SC_Frame_DarkBronze",
+      "SC_Architectural_Glass",
+      "SC_Brass",
+      "SC_Black_Iron",
+      "SC_Int_LED_Troffer"
+    ]
+  },
+  {
+    "name": "SC_North_Service_Enclosure",
+    "verts": 672,
+    "faces": 156,
+    "min": [
+      -26.169,
+      28.543,
+      -0.18
+    ],
+    "max": [
+      -2.03,
+      31.535,
+      2.4
+    ],
+    "materials": [
+      "SC_Brick_1994",
+      "SC_CMU_Block",
+      "SC_Indiana_Limestone",
+      "SC_Black_Iron",
+      "SC_Concrete",
+      "SC_Safety_Yellow"
+    ]
+  },
+  {
+    "name": "SC_Exterior_Masonry_Walls",
+    "verts": 29712,
+    "faces": 7428,
+    "min": [
+      -28.112,
+      -24.83,
+      0.0
+    ],
+    "max": [
+      28.225,
+      29.338,
+      11.15
+    ],
+    "materials": [
+      "SC_Brick_1917",
+      "SC_Brick_1994",
+      "SC_Int_Plaster_Cream",
+      "SC_Indiana_Limestone"
+    ]
+  },
+  {
+    "name": "SC_Exterior_Limestone_Trim",
+    "verts": 13368,
+    "faces": 3342,
+    "min": [
+      -29.23,
+      -25.948,
+      -0.18
+    ],
+    "max": [
+      29.343,
+      30.786,
+      11.43
+    ],
+    "materials": [
+      "SC_Indiana_Limestone",
+      "SC_Limestone_Carved",
+      "SC_Eave_DarkBrown",
+      "SC_CMU_Block",
+      "SC_Concrete"
+    ]
+  },
+  {
+    "name": "SC_Exterior_Windows_And_Doors",
+    "verts": 41028,
+    "faces": 10236,
+    "min": [
+      -28.164,
+      -24.881,
+      0.0
+    ],
+    "max": [
+      28.281,
+      30.736,
+      11.05
+    ],
+    "materials": [
+      "SC_Frame_DarkBronze",
+      "SC_Frame_NorthBronzeSage",
+      "SC_Architectural_Glass",
+      "SC_Frosted_Glass",
+      "SC_Spandrel_Dark",
+      "SC_Brushed_Aluminum",
+      "SC_Black_Iron",
+      "SC_Indiana_Limestone",
+      "SC_Brass"
+    ]
+  },
+  {
+    "name": "SC_Courtyard_Terrace_And_Skylight",
+    "verts": 1168,
+    "faces": 286,
+    "min": [
+      -16.272,
+      -2.029,
+      2.38
+    ],
+    "max": [
+      16.086,
+      13.998,
+      4.09
+    ],
+    "materials": [
+      "SC_Courtyard_Paving",
+      "SC_Indiana_Limestone",
+      "SC_Brick_1917",
+      "SC_Courtyard_Planting",
+      "SC_Frame_DarkBronze",
+      "SC_Architectural_Glass",
+      "SC_Int_Oak_Wood"
+    ]
+  },
+  {
+    "name": "SC_Roof_Assembly",
+    "verts": 928,
+    "faces": 220,
+    "min": [
+      -29.178,
+      -25.896,
+      10.45
+    ],
+    "max": [
+      29.291,
+      30.13,
+      16.25
+    ],
+    "materials": [
+      "SC_Terracotta_RoofTile",
+      "SC_Flat_Roof_Membrane",
+      "SC_Indiana_Limestone",
+      "SC_Penthouse_WhiteMetal",
+      "SC_Frame_DarkBronze",
+      "SC_Eave_DarkBrown"
+    ]
+  },
+  {
+    "name": "SC_Interior_Basement_Level",
+    "verts": 16884,
+    "faces": 4066,
+    "min": [
+      -27.759,
+      -24.475,
+      -0.15
+    ],
+    "max": [
+      27.869,
+      28.983,
+      2.55
+    ],
+    "materials": [
+      "SC_Int_Terrazzo",
+      "SC_Int_Terrazzo_Border",
+      "SC_Int_Plaster_Cream",
+      "SC_Int_Plaster_LightGray",
+      "SC_Int_Oak_Wood",
+      "SC_Int_Walnut_Wood",
+      "SC_Int_Carpet_WarmGray",
+      "SC_Int_Carpet_Slate",
+      "SC_Indiana_Limestone",
+      "SC_Int_Acoustic_Ceiling",
+      "SC_Int_LED_Troffer",
+      "SC_Int_Seat_Charcoal",
+      "SC_Int_Seat_PurdueGold",
+      "SC_Int_Whiteboard",
+      "SC_Int_Monitor_Screen",
+      "SC_Brushed_Aluminum",
+      "SC_Black_Iron",
+      "SC_Architectural_Glass",
+      "SC_HVAC_Steel",
+      "SC_Book_Navy",
+      "SC_Book_Crimson",
+      "SC_Book_Forest",
+      "SC_Book_Ochre",
+      "SC_Concrete"
+    ]
+  },
+  {
+    "name": "SC_Interior_Floor1_Level",
+    "verts": 58788,
+    "faces": 14430,
+    "min": [
+      -27.759,
+      -24.475,
+      1.0
+    ],
+    "max": [
+      27.869,
+      28.924,
+      6.18
+    ],
+    "materials": [
+      "SC_Int_Terrazzo",
+      "SC_Int_Terrazzo_Border",
+      "SC_Int_Plaster_Cream",
+      "SC_Int_Plaster_LightGray",
+      "SC_Int_Oak_Wood",
+      "SC_Int_Walnut_Wood",
+      "SC_Int_Carpet_WarmGray",
+      "SC_Int_Carpet_Slate",
+      "SC_Indiana_Limestone",
+      "SC_Int_Restroom_Tile",
+      "SC_Int_Acoustic_Ceiling",
+      "SC_Int_LED_Troffer",
+      "SC_Int_Pendant_Globe",
+      "SC_Int_Seat_Charcoal",
+      "SC_Int_Seat_PurdueGold",
+      "SC_Int_Seat_Burgundy",
+      "SC_Int_Whiteboard",
+      "SC_Int_Chalkboard",
+      "SC_Int_Monitor_Screen",
+      "SC_Brushed_Aluminum",
+      "SC_Black_Iron",
+      "SC_Architectural_Glass",
+      "SC_Brass",
+      "SC_Book_Navy",
+      "SC_Book_Crimson",
+      "SC_Book_Forest",
+      "SC_Book_Ochre"
+    ]
+  },
+  {
+    "name": "SC_Slab_Floor2_Base",
+    "verts": 312,
+    "faces": 78,
+    "min": [
+      -27.759,
+      -24.475,
+      6.18
+    ],
+    "max": [
+      27.869,
+      28.924,
+      6.36
+    ],
+    "materials": [
+      "SC_Int_Terrazzo",
+      "SC_Int_Acoustic_Ceiling"
+    ]
+  },
+  {
+    "name": "SC_Ceiling_Floor2",
+    "verts": 216,
+    "faces": 54,
+    "min": [
+      -27.759,
+      -24.475,
+      10.12
+    ],
+    "max": [
+      27.869,
+      28.983,
+      10.3
+    ],
+    "materials": [
+      "SC_Concrete",
+      "SC_Int_Acoustic_Ceiling"
+    ]
+  },
+  {
+    "name": "SC_Interior_Floor2_Level",
+    "verts": 48648,
+    "faces": 11814,
+    "min": [
+      -27.633,
+      -24.373,
+      6.36
+    ],
+    "max": [
+      27.768,
+      28.847,
+      10.12
+    ],
+    "materials": [
+      "SC_Int_Terrazzo",
+      "SC_Int_Terrazzo_Border",
+      "SC_Int_Plaster_Cream",
+      "SC_Int_Plaster_LightGray",
+      "SC_Int_Oak_Wood",
+      "SC_Int_Walnut_Wood",
+      "SC_Int_Carpet_WarmGray",
+      "SC_Int_Carpet_Slate",
+      "SC_Indiana_Limestone",
+      "SC_Int_Restroom_Tile",
+      "SC_Int_Acoustic_Ceiling",
+      "SC_Int_LED_Troffer",
+      "SC_Int_Pendant_Globe",
+      "SC_Int_Seat_Charcoal",
+      "SC_Int_Seat_PurdueGold",
+      "SC_Int_Seat_Burgundy",
+      "SC_Int_Whiteboard",
+      "SC_Int_Chalkboard",
+      "SC_Int_Monitor_Screen",
+      "SC_Brushed_Aluminum",
+      "SC_Black_Iron",
+      "SC_Architectural_Glass",
+      "SC_Brass",
+      "SC_Book_Navy",
+      "SC_Book_Crimson",
+      "SC_Book_Forest",
+      "SC_Book_Ochre"
+    ]
+  },
+  {
+    "name": "SC_Interior_Stairs_And_Elevator",
+    "verts": 4272,
+    "faces": 1068,
+    "min": [
+      -27.04,
+      -13.521,
+      -0.08
+    ],
+    "max": [
+      27.15,
+      28.787,
+      10.12
+    ],
+    "materials": [
+      "SC_Int_Terrazzo",
+      "SC_Int_Terrazzo_Border",
+      "SC_Black_Iron",
+      "SC_Brushed_Aluminum",
+      "SC_Int_Oak_Wood",
+      "SC_Int_Plaster_Cream",
+      "SC_Architectural_Glass",
+      "SC_Brass"
+    ]
+  }
+]

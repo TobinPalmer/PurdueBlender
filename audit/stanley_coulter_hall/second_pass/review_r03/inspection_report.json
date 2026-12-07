@@ -1,0 +1,419 @@
+{
+  "asset_path": "modular/buildings/stanley_coulter_hall.blend",
+  "asset_sha256": "eb4e8435da04ea4e4db2d5c58f9d682491ccf5e056e588076cc2144fd5afd49b",
+  "scenes": [
+    "Building_stanley_coulter_hall"
+  ],
+  "active_scene": "Building_stanley_coulter_hall",
+  "collections": [
+    "Asset_stanley_coulter_hall",
+    "SC_Exterior",
+    "SC_Interior_Basement",
+    "SC_Interior_Circulation",
+    "SC_Interior_Floor1",
+    "SC_Interior_Floor2",
+    "SC_Interior_Lighting",
+    "SC_Roof"
+  ],
+  "expected_collection_present": true,
+  "asset_root": {
+    "name": "AssetRoot_stanley_coulter_hall",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 44,
+  "mesh_object_count": 14,
+  "non_mesh_objects": [
+    {
+      "name": "AssetRoot_stanley_coulter_hall",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "SC_Portico_Inscription",
+      "type": "FONT",
+      "loc": [
+        0.345,
+        -22.22,
+        5.36
+      ]
+    },
+    {
+      "name": "SC_Light_B_Rotunda",
+      "type": "LIGHT",
+      "loc": [
+        -0.096,
+        6.199,
+        2.28
+      ]
+    },
+    {
+      "name": "SC_Light_B_GradHub_W",
+      "type": "LIGHT",
+      "loc": [
+        5.212,
+        18.583,
+        2.28
+      ]
+    },
+    {
+      "name": "SC_Light_B_GradHub_E",
+      "type": "LIGHT",
+      "loc": [
+        13.211,
+        18.708,
+        2.28
+      ]
+    },
+    {
+      "name": "SC_Light_B_LabG046",
+      "type": "LIGHT",
+      "loc": [
+        21.29,
+        -18.471,
+        2.28
+      ]
+    },
+    {
+      "name": "SC_Light_B_CorrS",
+      "type": "LIGHT",
+      "loc": [
+        0.18,
+        -11.599,
+        2.28
+      ]
+    },
+    {
+      "name": "SC_Light_1F_Lobby",
+      "type": "LIGHT",
+      "loc": [
+        0.261,
+        -16.798,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_CorrS_W",
+      "type": "LIGHT",
+      "loc": [
+        -10.318,
+        -11.762,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_CorrS_E",
+      "type": "LIGHT",
+      "loc": [
+        10.679,
+        -11.435,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_SC134",
+      "type": "LIGHT",
+      "loc": [
+        -5.38,
+        -17.386,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_SC136",
+      "type": "LIGHT",
+      "loc": [
+        5.918,
+        -17.21,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_SW",
+      "type": "LIGHT",
+      "loc": [
+        -20.705,
+        -19.124,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_SE",
+      "type": "LIGHT",
+      "loc": [
+        21.29,
+        -18.471,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_Lab189",
+      "type": "LIGHT",
+      "loc": [
+        -13.086,
+        18.299,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_Lab183",
+      "type": "LIGHT",
+      "loc": [
+        -0.288,
+        18.498,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_Lab179",
+      "type": "LIGHT",
+      "loc": [
+        12.511,
+        18.697,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_1F_NEStair",
+      "type": "LIGHT",
+      "loc": [
+        23.096,
+        26.162,
+        6.0
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Gallery_-9.5",
+      "type": "LIGHT",
+      "loc": [
+        -9.193,
+        -19.845,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Gallery_0.0",
+      "type": "LIGHT",
+      "loc": [
+        0.306,
+        -19.698,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Gallery_9.5",
+      "type": "LIGHT",
+      "loc": [
+        9.805,
+        -19.55,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SC239_Front",
+      "type": "LIGHT",
+      "loc": [
+        5.177,
+        -4.92,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SC239_Back",
+      "type": "LIGHT",
+      "loc": [
+        5.294,
+        -12.419,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SC231_Front",
+      "type": "LIGHT",
+      "loc": [
+        -4.998,
+        -6.578,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SC231_Back",
+      "type": "LIGHT",
+      "loc": [
+        -4.89,
+        -13.578,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Lab289",
+      "type": "LIGHT",
+      "loc": [
+        -13.086,
+        18.299,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Lab283",
+      "type": "LIGHT",
+      "loc": [
+        -0.288,
+        18.498,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_Lab277",
+      "type": "LIGHT",
+      "loc": [
+        12.511,
+        18.697,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SW",
+      "type": "LIGHT",
+      "loc": [
+        -20.702,
+        -19.324,
+        9.9
+      ]
+    },
+    {
+      "name": "SC_Light_2F_SE",
+      "type": "LIGHT",
+      "loc": [
+        21.293,
+        -18.671,
+        9.9
+      ]
+    }
+  ],
+  "total_verts": 219356,
+  "total_faces": 53926,
+  "bounds_min": [
+    -29.2296,
+    -25.9483,
+    -0.2
+  ],
+  "bounds_max": [
+    29.3429,
+    31.5346,
+    16.25
+  ],
+  "size_m": [
+    58.5725,
+    57.4829,
+    16.45
+  ],
+  "manifest_local_bounds": [
+    [
+      -48.282657623291016,
+      52.62249755859375
+    ],
+    [
+      -31.714492797851562,
+      30.786941528320312
+    ],
+    [
+      -0.20000000298023224,
+      15.869999885559082
+    ]
+  ],
+  "gis_fid56_bounds": [
+    [
+      -28.111,
+      28.224
+    ],
+    [
+      -24.861,
+      29.338
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 44,
+  "materials": [
+    "SC_Architectural_Glass",
+    "SC_Black_Iron",
+    "SC_Book_Crimson",
+    "SC_Book_Forest",
+    "SC_Book_Navy",
+    "SC_Book_Ochre",
+    "SC_Brass",
+    "SC_Brick_1917",
+    "SC_Brick_1994",
+    "SC_Brushed_Aluminum",
+    "SC_CMU_Block",
+    "SC_Concrete",
+    "SC_Courtyard_Paving",
+    "SC_Courtyard_Planting",
+    "SC_Eave_DarkBrown",
+    "SC_Flat_Roof_Membrane",
+    "SC_Frame_DarkBronze",
+    "SC_Frame_NorthBronzeSage",
+    "SC_Frosted_Glass",
+    "SC_HVAC_Steel",
+    "SC_Indiana_Limestone",
+    "SC_Int_Acoustic_Ceiling",
+    "SC_Int_Carpet_Slate",
+    "SC_Int_Carpet_WarmGray",
+    "SC_Int_Chalkboard",
+    "SC_Int_LED_Troffer",
+    "SC_Int_Monitor_Screen",
+    "SC_Int_Oak_Wood",
+    "SC_Int_Pendant_Globe",
+    "SC_Int_Plaster_Cream",
+    "SC_Int_Plaster_LightGray",
+    "SC_Int_Restroom_Tile",
+    "SC_Int_Seat_Burgundy",
+    "SC_Int_Seat_Charcoal",
+    "SC_Int_Seat_PurdueGold",
+    "SC_Int_Terrazzo",
+    "SC_Int_Terrazzo_Border",
+    "SC_Int_Walnut_Wood",
+    "SC_Int_Whiteboard",
+    "SC_Limestone_Carved",
+    "SC_Penthouse_WhiteMetal",
+    "SC_Safety_Yellow",
+    "SC_Spandrel_Dark",
+    "SC_Terracotta_RoofTile"
+  ],
+  "object_names": [
+    "SC_Foundation_Limestone_Plinth",
+    "SC_South_Main_Portico",
+    "SC_North_Service_Enclosure",
+    "SC_Exterior_Masonry_Walls",
+    "SC_Exterior_Limestone_Trim",
+    "SC_Exterior_Windows_And_Doors",
+    "SC_Courtyard_Terrace_And_Skylight",
+    "SC_Roof_Assembly",
+    "SC_Interior_Basement_Level",
+    "SC_Interior_Floor1_Level",
+    "SC_Slab_Floor2_Base",
+    "SC_Ceiling_Floor2",
+    "SC_Interior_Floor2_Level",
+    "SC_Interior_Stairs_And_Elevator"
+  ]
+}

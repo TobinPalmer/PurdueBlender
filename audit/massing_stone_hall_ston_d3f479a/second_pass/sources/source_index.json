@@ -1,0 +1,122 @@
+{
+  "building_id": "massing_stone_hall_ston_d3f479a",
+  "building_name": "Winthrop E. Stone Hall (STON)",
+  "address": "700 Mitch Daniels Blvd (formerly 700 W. State St.), West Lafayette, IN 47907",
+  "architect": "Scholer Corporation (Walter Scholer Sr.), 1954-1957",
+  "updated_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "GIS-FID240",
+      "provider": "Purdue University ArcGIS Online",
+      "dataset": "BuildingShapesZip4 / FeatureServer layer 0, FID 240",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D240&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
+      "snapshot": "../../sources/purdue_building_gis_fid240_ston_4326.json",
+      "retrieved_date": "2026-10-26",
+      "source_crs": "EPSG:4326",
+      "facade_or_room": "Whole footprint & vertical datum attributes (B=-12, G=-8.2, F01=3.78, F02=15.78, F03=27.78, F04=37.78, Extrution=45, NUM_LEVELS=6)",
+      "notes": "12-vertex orthogonal L+Annex footprint matches IndianaMap aerial to centimeter accuracy when projected cleanly to EPSG:3857. Floor fields align with feet above exterior sidewalk grade: F01=+1.152m (matching 6 entry steps), F02=+4.810m, F03=+8.467m, F04=+11.515m (attic/eave), ridge=+13.716m (45 ft)."
+    },
+    {
+      "id": "ARCH-1371",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1371&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1371_hi.jpg",
+      "crop": "crops/grid_1371_east_north_crop.png",
+      "retrieved_date": "2026-12-07",
+      "source_date": "1959-09-14",
+      "facade_or_room": "East elevation (facing Memorial Mall / Marsteller St) + North elevation of East wing",
+      "notes": "Establishes exact 16-bay East facade (2 standard bays + Bay 3 full-height limestone stairwell entrance + 13 standard bays), hipped sloped mansard roof skirt, double belt course, stepped cornice, basement plinth windows, and 5-bay North end of East wing."
+    },
+    {
+      "id": "ARCH-1372",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1372&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1372_hi.jpg",
+      "crop": "crops/grid_1372_south_east_crop.png",
+      "retrieved_date": "2026-12-07",
+      "source_date": "1959-09-14",
+      "facade_or_room": "Southeast three-quarter corner view showing full South facade + southern East facade",
+      "notes": "Establishes exact 15-bay South facade (9 west bays + 3-bay limestone Main Portal + 3 east bays), offset east of center, generous brick SE corner return, East Bay 3 full-height stairwell entrance with twin flanking vertical wall sconces, and hipped mansard roof silhouette."
+    },
+    {
+      "id": "ARCH-1373",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1373&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1373_hi.jpg",
+      "retrieved_date": "2026-12-07",
+      "source_date": "Undated (c. 1957-1959)",
+      "facade_or_room": "South Main Entrance Portal close-up + glimpse of inner glazed vestibule and bright lobby",
+      "notes": "Establishes 3-bay limestone surround, center double aluminum-glass doors + transom + glazed inner vestibule doors, flanking tall lobby picture windows with lower 2-pane sash, fluted vertical spandrels, zigzag chevron ornament, arched relief crest, split stone steps, and chunky square-pier limestone balustrades."
+    },
+    {
+      "id": "ARCH-1374",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1374&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1374_hi.jpg",
+      "crop": "crops/1374_south_crop.png",
+      "retrieved_date": "2026-12-07",
+      "source_date": "Undated (c. 1957-1959)",
+      "facade_or_room": "South facade low oblique looking west-northwest from SE lawn",
+      "notes": "Cross-verifies 9+3+3 South bay rhythm, double-profile horizontal limestone belt course between Floors 2 and 3, stepped cornice profile, water table, basement plinth windows, and deep window reveals."
+    },
+    {
+      "id": "ARCH-1375",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1375&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1375.jpg",
+      "retrieved_date": "2026-12-07",
+      "source_date": "Undated (c. 1957-1959)",
+      "facade_or_room": "Interior reading room / student lounge (basis for STON 122 Public Student Lounge)",
+      "notes": "Real interior photograph of Stone Hall showing 2x4 acoustic ceiling tile grid with recessed linear fluorescent troffers and round ceiling diffusers, deep interior window reveals, 2-pane lower hopper + tall upper aluminum windows with blinds, continuous low birch under-window shelving/radiator convectors, blonde birch bookcases, study tables, and circulation desk."
+    },
+    {
+      "id": "ARCH-1376",
+      "provider": "Purdue University Libraries, Archives and Special Collections (eArchives II)",
+      "url": "https://earchives.lib.purdue.edu/utils/ajaxhelper/?CISOROOT=pbuildings&action=2&CISOPTR=1376&DMSCALE=100&DMWIDTH=1400&DMHEIGHT=1400&DMX=0&DMY=0&DMROTATE=0",
+      "snapshot": "stone_hall_earchives_1376.jpg",
+      "retrieved_date": "2026-12-07",
+      "source_date": "Undated (c. 1957-1959)",
+      "facade_or_room": "Close-up of South Main Portal + adjacent standard brick/limestone window bay",
+      "notes": "Super-sharp masonry detail: confirms recessed vertical/soldier-bond brick spandrel panel between Floors 1 and 2 with centered horizontal aluminum HVAC louver, crisp pale limestone vertical surrounds, fluted portal spandrels, 3D chevron molding, arched wreath crest over horizontal banner, and chunky stone pier balustrades."
+    },
+    {
+      "id": "ORTHO-EXACT",
+      "provider": "Indiana Geographic Information Office / IndianaMap",
+      "dataset": "Indiana Current Imagery ImageServer (EPSG:3857 exact export)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "snapshot": "indianamap_current_exact.jpg",
+      "overlay": "indianamap_exact_gis_overlay.png",
+      "crop": "crops/aerial_closeup.png",
+      "retrieved_date": "2026-12-07",
+      "source_crs": "EPSG:3857",
+      "facade_or_room": "Full roof plan, color verification, rooftop HVAC layout, West Annex, Inner Crook, South terrace",
+      "notes": "Exact EPSG:3857 overlay proves 12-vertex GIS polygon aligns to centimeter precision with L-shaped terracotta clay-tile mansard wing, gray flat central roof deck with twin N-S mechanical rows, flat-roofed West Annex with north mechanical penthouse and duct spine, dark charcoal inner-crook lower roof, loading dock apron on west, and offset South limestone entrance terrace. Confirms warm terracotta roof tile & red brick colors."
+    },
+    {
+      "id": "DEM-2016-2020",
+      "provider": "Indiana Geographic Information Office / IndianaMap",
+      "dataset": "Indiana 2016-2020 Bare-Earth DEM (NAVD88 feet)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2016_2020_DEM/ImageServer",
+      "snapshot": "indianamap_dem_2016_2020.tif",
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "Ground elevation context (median 623.8 ft NAVD88 matching GIS Elevation=622.4 ft)"
+    },
+    {
+      "id": "PURDUE-BEP-AND-DEPT",
+      "provider": "Purdue University Office of Emergency Preparedness / HHS / CLA Anthropology",
+      "urls": [
+        "https://www.purdue.edu/ehps/emergency-preparedness/bep/ston-bep.html",
+        "https://collections.lib.purdue.edu/campus/buildings/71",
+        "https://hhs.purdue.edu/pcrc/"
+      ],
+      "retrieved_date": "2026-12-07",
+      "facade_or_room": "Interior functional room schedule across all floors",
+      "notes": "Establishes L-shaped central-corridor plan, 3 stairwells + back dock + front lobby exits, Basement/Ground (STON B002, Zone 4 Shop, labs), Floor 1 (Main Lobby, STON 110 HHS Dean's Area, STON 122 Public Student Lounge, PCRC 137-151 & Metabolic Kitchen 136/140, Anthropology labs 153-154), Floor 2 (STON 215/217/232 Classrooms, Nutrition Science offices 210/213/220, Sensory/Metabolic Labs 218/226/229/231, Mediums corridor exhibit), Floor 3 (STON 301 Anthropology Main Office, STON 347A Interdisciplinary Studies, faculty offices, Field Sights corridor gallery), and Attic storage/mechanical zone."
+    }
+  ],
+  "uncertainties": [
+    "West facade of South wing, West Annex west/north facades, and inner L-court elevation do not have contemporary street-level photographs in the public archive; their bay rhythms follow the documented Scholer architectural vocabulary, exact GIS wall lengths, BEP stairwell/loading-dock locations, and aerial roof/apron footprints.",
+    "Present-day modifications to the 1959 main portal crest text ('HOME ECONOMICS' vs current Stone Hall signage) and exact ADA ramp geometry are reconstructed conservatively per Purdue campus accessibility standards while preserving the verified 1959 limestone portal and balustrade architecture.",
+    "Detailed Purdue Facilities CAD interior blueprints are campus-restricted; interior room partitions, furnishings, and equipment are faithfully synthesized from the official Purdue Stone Hall BEP room directory, CLA/HHS facility descriptions, ARCH-1375 interior photo, and strict exterior window/pier alignment."
+  ]
+}

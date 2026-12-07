@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/dudley_hall.blend",
+  "asset_sha256": "4907a280241df17112a325cfb85a364f205b07ab9701d3e37df8a3781dad9395",
+  "collection": "Asset_dudley_hall",
+  "object_count": 41,
+  "mesh_objects": 23,
+  "bounds_min": [
+    159.05517578125,
+    -42.97639846801758,
+    0.0
+  ],
+  "bounds_max": [
+    256.55499267578125,
+    -10.780000686645508,
+    26.25
+  ],
+  "size_m": [
+    97.49981689453125,
+    32.19639587402344,
+    26.25
+  ],
+  "blender": "5.3.0"
+}

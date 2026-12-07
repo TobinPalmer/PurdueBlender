@@ -1,0 +1,1273 @@
+{
+  "asset_path": "modular/buildings/dudley_hall.blend",
+  "asset_sha256": "176f0bcb7021769228e40a058092cadbf34eb482987b544dee1d2966f14de998",
+  "scene_name": "Building_dudley_hall",
+  "collection_name": "Asset_dudley_hall",
+  "objects_in_collection": 38,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [
+    "Light_WestLobby",
+    "Light_YellowStair_L2",
+    "Light_YellowStair_L4",
+    "Light_ABPCafe",
+    "Light_ConstructionLab_W",
+    "Light_ConstructionLab_E",
+    "Light_EastLobby",
+    "Light_F3_WestBox",
+    "Light_F3_TealLounge",
+    "Light_F3_NorthLabs",
+    "Light_F4_WestBox",
+    "Light_F4_LearningFactory",
+    "Light_F4_South",
+    "Light_F5_WestBox",
+    "Light_F5_Gallery",
+    "Light_F5_NorthLabs"
+  ],
+  "total_verts": 83208,
+  "total_faces": 60830,
+  "bounds_min": [
+    159.0552,
+    -42.9764,
+    0.0
+  ],
+  "bounds_max": [
+    256.555,
+    -10.79,
+    26.25
+  ],
+  "size_m": [
+    97.4998,
+    32.1864,
+    26.25
+  ],
+  "gis_x": [
+    159.375,
+    256.534
+  ],
+  "gis_y": [
+    -42.976,
+    -10.75
+  ],
+  "gis_max_dist_m": 5.835,
+  "gis_mean_dist_m": 0.871,
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "same_facing_zfighting_total": 264,
+  "same_facing_zfighting_pairs": {
+    "Mat_Concrete_Polished <-> Mat_Dark_Steel": 54,
+    "Mat_Carpet_Blue <-> Mat_Dark_Steel": 46,
+    "Mat_Concrete_Polished <-> Mat_Concrete_Raw": 33,
+    "Mat_Concrete_Raw <-> Mat_Curtainwall_Frame": 17,
+    "Mat_Concrete_Polished <-> Mat_Zinc_Cladding": 15,
+    "Mat_Concrete_Polished <-> Mat_Purdue_Brick": 13,
+    "Mat_Concrete_Polished <-> Mat_Curtainwall_Frame": 11,
+    "Mat_Concrete_Polished <-> Mat_Wall_White": 9,
+    "Mat_Carpet_Blue <-> Mat_Concrete_Polished": 8,
+    "Mat_Dark_Steel <-> Mat_Yellow_Accent": 8,
+    "Mat_Concrete_Polished <-> Mat_Fluted_Oak": 6,
+    "Mat_Curtainwall_Frame <-> Mat_Zinc_Cladding": 4,
+    "Mat_Concrete_Raw <-> Mat_Fluted_Oak": 4,
+    "Mat_Concrete_Raw <-> Mat_Wall_White": 4,
+    "Mat_CNC_Body <-> Mat_Concrete_Polished": 4,
+    "Mat_Concrete_Raw <-> Mat_Wood_Plank": 3,
+    "Mat_Dark_Steel <-> Mat_Wall_White": 3,
+    "Mat_Curtainwall_Frame <-> Mat_Spandrel_Glass": 3,
+    "Mat_Carpet_Blue <-> Mat_Concrete_Raw": 2,
+    "Mat_Concrete_Raw <-> Mat_Dark_Steel": 2,
+    "Mat_Concrete_Polished <-> Mat_Yellow_Accent": 2,
+    "Mat_Fluted_Oak <-> Mat_White_Metal": 2,
+    "Mat_Curtainwall_Frame <-> Mat_Mech_Metal": 2,
+    "Mat_Curtainwall_Frame <-> Mat_Wall_White": 1,
+    "Mat_Concrete_Polished <-> Mat_Wood_Plank": 1,
+    "Mat_Carpet_Blue <-> Mat_Wall_White": 1,
+    "Mat_Wood_Plank <-> Mat_Yellow_Accent": 1,
+    "Mat_Fluted_Oak <-> Mat_Wood_Plank": 1,
+    "Mat_EPDM_Roof <-> Mat_Zinc_Cladding": 1,
+    "Mat_EPDM_Roof <-> Mat_Zinc_Trim": 1,
+    "Mat_Concrete_Polished <-> Mat_Green_Catwalk": 1,
+    "Mat_EPDM_Roof <-> Mat_Purdue_Brick": 1
+  },
+  "zfighting_samples": [
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_South_Zinc_Fins"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.023,
+      "center": [
+        243.32,
+        -41.7,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Curtainwall_Frame",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.037,
+      "center": [
+        159.41,
+        -40.22,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Concrete_Raw",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 3.45,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Concrete_Raw",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 78.585,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Raw <-> Mat_Curtainwall_Frame",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.027,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Carpet_Blue <-> Mat_Concrete_Raw",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 18.72,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Raw <-> Mat_Dark_Steel",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.039,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Raw <-> Mat_Dark_Steel",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.039,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Raw <-> Mat_Fluted_Oak",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 1.59,
+      "center": [
+        250.83,
+        -28.3,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.077,
+      "center": [
+        186.92,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        200.8,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.048,
+      "center": [
+        214.2,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.06,
+      "center": [
+        227.4,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.06,
+      "center": [
+        242.0,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.061,
+      "center": [
+        255.04,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.354,
+      "center": [
+        194.1,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.354,
+      "center": [
+        207.5,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.342,
+      "center": [
+        220.7,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.033,
+      "center": [
+        228.95,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.195,
+      "center": [
+        237.75,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.072,
+      "center": [
+        248.5,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Purdue_Brick",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.253,
+      "center": [
+        248.5,
+        -15.47,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.047,
+      "center": [
+        166.62,
+        -41.81,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        173.53,
+        -41.86,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        180.46,
+        -41.83,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        187.39,
+        -41.81,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.064,
+      "center": [
+        194.33,
+        -41.74,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        201.27,
+        -41.66,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        208.2,
+        -41.64,
+        0.0
+      ]
+    },
+    {
+      "pair": "Mat_Concrete_Polished <-> Mat_Zinc_Cladding",
+      "objs": [
+        "Dudley_South_Zinc_Fins",
+        "Dudley_Interior_Floor1"
+      ],
+      "dist_mm": 0.0,
+      "area_m2": 0.058,
+      "center": [
+        215.14,
+        -41.61,
+        0.0
+      ]
+    }
+  ],
+  "glass_checked": 734,
+  "blocked_glass_count": 17,
+  "blocked_glass_samples": [
+    {
+      "glass_obj": "Dudley_Exterior_Shell",
+      "center": [
+        162.13,
+        -20.66,
+        20.72
+      ],
+      "hit_obj": "Dudley_Roof_Mechanical",
+      "hit_mat": "Mat_EPDM_Roof",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Exterior_Shell",
+      "center": [
+        249.51,
+        -31.77,
+        0.06
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Concrete_Polished",
+      "dist_mm": 10.0
+    },
+    {
+      "glass_obj": "Dudley_Exterior_Shell",
+      "center": [
+        250.7,
+        -33.84,
+        20.72
+      ],
+      "hit_obj": "Dudley_Roof_Mechanical",
+      "hit_mat": "Mat_EPDM_Roof",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        175.5,
+        -16.8,
+        0.08
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Concrete_Polished",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        207.75,
+        -25.8,
+        0.08
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Concrete_Polished",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        236.6,
+        -25.79,
+        1.97
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Wall_White",
+      "dist_mm": 10.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        236.6,
+        -25.81,
+        1.97
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Wall_White",
+      "dist_mm": 10.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        236.6,
+        -25.8,
+        0.08
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Concrete_Polished",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        215.15,
+        -32.6,
+        0.08
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Concrete_Polished",
+      "dist_mm": 30.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        191.5,
+        -18.93,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 35.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        191.5,
+        -18.91,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 25.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        198.5,
+        -18.93,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 35.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        198.5,
+        -18.91,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 25.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        205.5,
+        -18.93,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 35.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        205.5,
+        -18.91,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 25.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        212.5,
+        -18.93,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 35.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor4",
+      "center": [
+        212.5,
+        -18.91,
+        13.9
+      ],
+      "hit_obj": "Dudley_Interior_Floor4",
+      "hit_mat": "Mat_Dark_Steel",
+      "dist_mm": 25.0
+    }
+  ],
+  "objects": [
+    {
+      "name": "Dudley_Sign_South_Bay1",
+      "type": "MESH",
+      "parent": null,
+      "verts": 992,
+      "faces": 716,
+      "bmin": [
+        161.34,
+        -41.47,
+        3.79
+      ],
+      "bmax": [
+        163.96,
+        -40.83,
+        4.08
+      ]
+    },
+    {
+      "name": "Dudley_Sign_West_Entry",
+      "type": "MESH",
+      "parent": null,
+      "verts": 4080,
+      "faces": 3012,
+      "bmin": [
+        167.01,
+        -23.15,
+        3.9
+      ],
+      "bmax": [
+        167.06,
+        -18.07,
+        4.17
+      ]
+    },
+    {
+      "name": "Dudley_Sign_East_Grant",
+      "type": "MESH",
+      "parent": null,
+      "verts": 992,
+      "faces": 716,
+      "bmin": [
+        256.51,
+        -29.42,
+        4.81
+      ],
+      "bmax": [
+        256.55,
+        -26.55,
+        5.12
+      ]
+    },
+    {
+      "name": "Dudley_Exterior_Shell",
+      "type": "MESH",
+      "parent": null,
+      "verts": 9000,
+      "faces": 6670,
+      "bmin": [
+        159.27,
+        -42.04,
+        0.0
+      ],
+      "bmax": [
+        256.52,
+        -10.79,
+        22.74
+      ]
+    },
+    {
+      "name": "Dudley_South_Zinc_Fins",
+      "type": "MESH",
+      "parent": null,
+      "verts": 256,
+      "faces": 236,
+      "bmin": [
+        166.0,
+        -42.98,
+        0.0
+      ],
+      "bmax": [
+        245.68,
+        -34.1,
+        18.29
+      ]
+    },
+    {
+      "name": "Dudley_Terracotta_Louvers",
+      "type": "MESH",
+      "parent": null,
+      "verts": 6192,
+      "faces": 4644,
+      "bmin": [
+        159.06,
+        -42.43,
+        4.11
+      ],
+      "bmax": [
+        242.99,
+        -30.43,
+        17.45
+      ]
+    },
+    {
+      "name": "Dudley_Sawtooth_Terrace_Roof",
+      "type": "MESH",
+      "parent": null,
+      "verts": 192,
+      "faces": 192,
+      "bmin": [
+        159.41,
+        -41.84,
+        17.25
+      ],
+      "bmax": [
+        243.34,
+        -30.15,
+        17.5
+      ]
+    },
+    {
+      "name": "Dudley_Roof_Mechanical",
+      "type": "MESH",
+      "parent": null,
+      "verts": 716,
+      "faces": 474,
+      "bmin": [
+        162.07,
+        -33.88,
+        20.75
+      ],
+      "bmax": [
+        256.07,
+        -11.22,
+        26.25
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Core_Plaque",
+      "type": "MESH",
+      "parent": null,
+      "verts": 1972,
+      "faces": 1455,
+      "bmin": [
+        181.04,
+        -21.94,
+        1.98
+      ],
+      "bmax": [
+        181.07,
+        -20.46,
+        2.27
+      ]
+    },
+    {
+      "name": "Dudley_Stair_Num_1",
+      "type": "MESH",
+      "parent": null,
+      "verts": 16,
+      "faces": 8,
+      "bmin": [
+        175.85,
+        -25.07,
+        1.89
+      ],
+      "bmax": [
+        175.89,
+        -24.94,
+        2.82
+      ]
+    },
+    {
+      "name": "Dudley_Stair_Num_2",
+      "type": "MESH",
+      "parent": null,
+      "verts": 356,
+      "faces": 263,
+      "bmin": [
+        175.85,
+        -25.29,
+        6.19
+      ],
+      "bmax": [
+        175.89,
+        -24.71,
+        7.13
+      ]
+    },
+    {
+      "name": "Dudley_Stair_Num_3",
+      "type": "MESH",
+      "parent": null,
+      "verts": 588,
+      "faces": 437,
+      "bmin": [
+        175.85,
+        -25.23,
+        10.28
+      ],
+      "bmax": [
+        175.89,
+        -24.75,
+        11.23
+      ]
+    },
+    {
+      "name": "Dudley_Stair_Num_4",
+      "type": "MESH",
+      "parent": null,
+      "verts": 60,
+      "faces": 45,
+      "bmin": [
+        175.85,
+        -25.3,
+        14.49
+      ],
+      "bmax": [
+        175.89,
+        -24.68,
+        15.43
+      ]
+    },
+    {
+      "name": "Dudley_Stair_Num_5",
+      "type": "MESH",
+      "parent": null,
+      "verts": 312,
+      "faces": 230,
+      "bmin": [
+        175.85,
+        -25.25,
+        18.68
+      ],
+      "bmax": [
+        175.89,
+        -24.73,
+        19.62
+      ]
+    },
+    {
+      "name": "Dudley_ABP_Sign",
+      "type": "MESH",
+      "parent": null,
+      "verts": 1408,
+      "faces": 1056,
+      "bmin": [
+        191.76,
+        -29.33,
+        3.1
+      ],
+      "bmax": [
+        191.8,
+        -28.67,
+        3.53
+      ]
+    },
+    {
+      "name": "Light_WestLobby",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 420.0,
+      "loc": [
+        175.0,
+        -23.0,
+        7.2
+      ]
+    },
+    {
+      "name": "Light_YellowStair_L2",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        173.0,
+        -25.0,
+        7.6
+      ]
+    },
+    {
+      "name": "Light_YellowStair_L4",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 260.0,
+      "loc": [
+        173.0,
+        -25.0,
+        15.8
+      ]
+    },
+    {
+      "name": "Light_ABPCafe",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 480.0,
+      "loc": [
+        200.0,
+        -29.0,
+        7.2
+      ]
+    },
+    {
+      "name": "Light_ConstructionLab_W",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 620.0,
+      "loc": [
+        198.0,
+        -20.8,
+        7.2
+      ]
+    },
+    {
+      "name": "Light_ConstructionLab_E",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 620.0,
+      "loc": [
+        218.0,
+        -20.8,
+        7.2
+      ]
+    },
+    {
+      "name": "Light_EastLobby",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 360.0,
+      "loc": [
+        249.5,
+        -27.5,
+        7.2
+      ]
+    },
+    {
+      "name": "Light_F3_WestBox",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 420.0,
+      "loc": [
+        165.5,
+        -20.5,
+        11.8
+      ]
+    },
+    {
+      "name": "Light_F3_TealLounge",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 440.0,
+      "loc": [
+        201.0,
+        -36.0,
+        11.6
+      ]
+    },
+    {
+      "name": "Light_F3_NorthLabs",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 520.0,
+      "loc": [
+        216.0,
+        -20.8,
+        11.8
+      ]
+    },
+    {
+      "name": "Light_F4_WestBox",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 420.0,
+      "loc": [
+        165.5,
+        -20.5,
+        16.0
+      ]
+    },
+    {
+      "name": "Light_F4_LearningFactory",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 620.0,
+      "loc": [
+        205.0,
+        -20.8,
+        16.0
+      ]
+    },
+    {
+      "name": "Light_F4_South",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 380.0,
+      "loc": [
+        208.0,
+        -36.0,
+        16.0
+      ]
+    },
+    {
+      "name": "Light_F5_WestBox",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 420.0,
+      "loc": [
+        165.5,
+        -20.5,
+        20.1
+      ]
+    },
+    {
+      "name": "Light_F5_Gallery",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 500.0,
+      "loc": [
+        212.0,
+        -31.5,
+        20.1
+      ]
+    },
+    {
+      "name": "Light_F5_NorthLabs",
+      "type": "LIGHT",
+      "parent": null,
+      "light_type": "AREA",
+      "energy": 540.0,
+      "loc": [
+        216.0,
+        -20.8,
+        20.1
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Structure_Core",
+      "type": "MESH",
+      "parent": null,
+      "verts": 2064,
+      "faces": 1362,
+      "bmin": [
+        168.16,
+        -33.14,
+        0.0
+      ],
+      "bmax": [
+        253.84,
+        -16.2,
+        20.9
+      ]
+    },
+    {
+      "name": "Dudley_Yellow_Monumental_Stair",
+      "type": "MESH",
+      "parent": null,
+      "verts": 9456,
+      "faces": 7092,
+      "bmin": [
+        169.96,
+        -28.44,
+        0.0
+      ],
+      "bmax": [
+        176.12,
+        -21.56,
+        20.6
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Floor1",
+      "type": "MESH",
+      "parent": null,
+      "verts": 8922,
+      "faces": 6263,
+      "bmin": [
+        159.42,
+        -41.8,
+        0.0
+      ],
+      "bmax": [
+        256.05,
+        -11.2,
+        8.05
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Floor2",
+      "type": "MESH",
+      "parent": null,
+      "verts": 11646,
+      "faces": 8629,
+      "bmin": [
+        159.42,
+        -41.8,
+        3.96
+      ],
+      "bmax": [
+        256.0,
+        -11.2,
+        8.0
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Floor3",
+      "type": "MESH",
+      "parent": null,
+      "verts": 9702,
+      "faces": 7051,
+      "bmin": [
+        159.42,
+        -41.8,
+        8.06
+      ],
+      "bmax": [
+        256.0,
+        -11.22,
+        12.2
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Floor4",
+      "type": "MESH",
+      "parent": null,
+      "verts": 6722,
+      "faces": 4845,
+      "bmin": [
+        159.42,
+        -41.8,
+        12.26
+      ],
+      "bmax": [
+        256.0,
+        -11.22,
+        16.4
+      ]
+    },
+    {
+      "name": "Dudley_Interior_Floor5",
+      "type": "MESH",
+      "parent": null,
+      "verts": 7564,
+      "faces": 5434,
+      "bmin": [
+        162.04,
+        -34.02,
+        16.46
+      ],
+      "bmax": [
+        256.0,
+        -11.2,
+        20.6
+      ]
+    }
+  ]
+}
