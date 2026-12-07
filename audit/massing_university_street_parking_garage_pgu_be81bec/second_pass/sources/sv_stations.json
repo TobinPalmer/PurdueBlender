@@ -1,0 +1,98 @@
+{
+  "south_se": {
+    "pid": "JYwHSy6HTLU5eesONy7J-Q",
+    "lat": 40.426229562865544,
+    "lon": -86.91666654759932,
+    "date": "2019-08"
+  },
+  "south_mid_e": {
+    "pid": "qh-w_elYAdZhQWJxN375YQ",
+    "lat": 40.426198660323045,
+    "lon": -86.91702040073902,
+    "date": "2019-08"
+  },
+  "south_mid_w": {
+    "pid": "luouGVECh-2b3vyaUVkyxg",
+    "lat": 40.42620769464182,
+    "lon": -86.91749169116781,
+    "date": "2019-08"
+  },
+  "south_sw": {
+    "pid": "gORagfXwfWv_96hG2bOw1A",
+    "lat": 40.426222152189204,
+    "lon": -86.91786610534774,
+    "date": "2019-08"
+  },
+  "east_se": {
+    "pid": "PMcJjJRCa44ltGHf6ZEqrg",
+    "lat": 40.426382879655364,
+    "lon": -86.91664590353741,
+    "date": "2019-08"
+  },
+  "east_mid_s": {
+    "pid": "WVM1ksi2EbQQrDMgsP6soA",
+    "lat": 40.426573923088824,
+    "lon": -86.91664200410251,
+    "date": "2019-08"
+  },
+  "east_mid_n": {
+    "pid": "I8Ye1xszLrEJmScvAnuExA",
+    "lat": 40.42685287946653,
+    "lon": -86.91664360975221,
+    "date": "2019-08"
+  },
+  "east_ne": {
+    "pid": "3nTpGii0zoohPRMn2y4bgA",
+    "lat": 40.427217385333314,
+    "lon": -86.91664659167296,
+    "date": "2019-08"
+  },
+  "ne_corner": {
+    "pid": "5XGSBtdX5QdcfnYm8kTNeA",
+    "lat": 40.427309300847945,
+    "lon": -86.916647815025,
+    "date": "2019-08"
+  },
+  "north_east": {
+    "pid": "DmpkKNMMMpPN-oxUQyWKpA",
+    "lat": 40.4272722376317,
+    "lon": -86.91691014686272,
+    "date": "2017-09"
+  },
+  "north_center": {
+    "pid": "SmqnU_-kv_6JBA2M3Eattg",
+    "lat": 40.427275302957995,
+    "lon": -86.91727959575279,
+    "date": "2018-08"
+  },
+  "north_west": {
+    "pid": "YX0zIfkrQ6U17lergwxINw",
+    "lat": 40.427274485302114,
+    "lon": -86.91763742020969,
+    "date": "2017-09"
+  },
+  "nw_corner": {
+    "pid": "e-YlwhcJdWuG3tCAOmSRkQ",
+    "lat": 40.427304576473325,
+    "lon": -86.91790456349085,
+    "date": "2017-08"
+  },
+  "west_nw": {
+    "pid": "yM4W-D4vIQ2eEAB5tVpSqw",
+    "lat": 40.42700652008363,
+    "lon": -86.91793820478374,
+    "date": "2019-08"
+  },
+  "west_mid": {
+    "pid": "HBAwB8LB58FK4BEDyK5xZQ",
+    "lat": 40.426720154385734,
+    "lon": -86.91792665970632,
+    "date": "2019-08"
+  },
+  "west_sw": {
+    "pid": "2GlpAMuzuf8oi6BTeiTiaA",
+    "lat": 40.426454814171784,
+    "lon": -86.91793766958153,
+    "date": "2019-08"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "building_id": "massing_university_street_parking_garage_pgu_be81bec",
+  "building_name": "University Street Parking Garage (PGU)",
+  "address": "201 N University St, West Lafayette, IN 47907",
+  "generated_on": "2026-12-07",
+  "sources": [
+    {
+      "file": "indiana_current_ortho_pgu.jpg",
+      "bytes": 171774,
+      "sha256": "fe4f5f404fb53d313d85308eca2a08e9b71409009b8a6b8fc6ac52308235f3a3",
+      "provider": "Indiana GIO DynamicWebMercator Indiana_Current_Imagery (6-in aerial)",
+      "source_date": "2023-2025",
+      "retrieved_date": "2026-12-07",
+      "role": "Overhead roof & plan verification (North dark elastomeric roof deck vs South light concrete roof deck, central ramps, 4 corner stair towers, angled herringbone striping, light poles)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer"
+    },
+    {
+      "file": "sv_01_se_corner_oblique.jpg",
+      "bytes": 135843,
+      "sha256": "0347d46952bf1b5cc1f977bd0787dfaa1184c8de72136c8ce8d8a6fced04d40a",
+      "provider": "Google Street View pano JYwHSy6HTLU5eesONy7J-Q yaw=318 pitch=12 fov=82",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "SE 45-deg diamond brick corner stair/elevator tower, South facade & East facade oblique",
+      "url": "https://www.google.com/maps/@40.426230,-86.916667"
+    },
+    {
+      "file": "sv_02_south_east_half.jpg",
+      "bytes": 146131,
+      "sha256": "4241571e611dd50e7c98eb152cb3a8e398a569d02fbb1afc8ac7a6527c88564a",
+      "provider": "Google Street View pano qh-w_elYAdZhQWJxN375YQ yaw=355 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "South facade (2nd St) east half: precast spandrels, brick piers, ground openings, SE tower",
+      "url": "https://www.google.com/maps/@40.426199,-86.917020"
+    },
+    {
+      "file": "sv_03_south_west_half.jpg",
+      "bytes": 143999,
+      "sha256": "7328e829385f7c5f9dffdec80cff245554606aada8406989e78563ff6b4fbd57",
+      "provider": "Google Street View pano luouGVECh-2b3vyaUVkyxg yaw=5 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "South facade (2nd St) west half: precast spandrels, brick piers, ground openings, SW tower",
+      "url": "https://www.google.com/maps/@40.426208,-86.917492"
+    },
+    {
+      "file": "sv_04_sw_corner_oblique.jpg",
+      "bytes": 117146,
+      "sha256": "6846b621d82c0d9f5673a48d2de8e81a8c2b0d94df91c41147c151d364ed0c01",
+      "provider": "Google Street View pano gORagfXwfWv_96hG2bOw1A yaw=42 pitch=12 fov=82",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "SW 45-deg diamond brick corner stair/elevator tower, South & West facade oblique",
+      "url": "https://www.google.com/maps/@40.426222,-86.917866"
+    },
+    {
+      "file": "sv_05_east_se_tower.jpg",
+      "bytes": 156970,
+      "sha256": "17a39663049b772cfde77aba40a806aacad4f72a993dab1505d4740c31f434f9",
+      "provider": "Google Street View pano PMcJjJRCa44ltGHf6ZEqrg yaw=298 pitch=12 fov=80",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East facade (University St) south half & SE brick corner tower close-up",
+      "url": "https://www.google.com/maps/@40.426383,-86.916646"
+    },
+    {
+      "file": "sv_06_east_mid_entry.jpg",
+      "bytes": 185552,
+      "sha256": "3b07ba7bd2252a8d5c45d0a89e19fafd8b3ff66a256062abf5048ba67bd415df",
+      "provider": "Google Street View pano WVM1ksi2EbQQrDMgsP6soA yaw=275 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East facade (University St) mid-south: brick/precast decks, mid-building notch & entry/exit",
+      "url": "https://www.google.com/maps/@40.426574,-86.916642"
+    },
+    {
+      "file": "sv_07_east_mid_north.jpg",
+      "bytes": 181583,
+      "sha256": "b78dd3b4d54ca1e33aa6916542edc0682ad1540746a98d7f362a5f1cc8a13e5c",
+      "provider": "Google Street View pano I8Ye1xszLrEJmScvAnuExA yaw=270 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East facade (University St) north half: upper parking decks, signage & vehicular entry/exit",
+      "url": "https://www.google.com/maps/@40.426853,-86.916644"
+    },
+    {
+      "file": "sv_08_east_ne_oblique.jpg",
+      "bytes": 137470,
+      "sha256": "b78990a6879084a1dafd86ccc656592a6e21d05ebf679c4602a0f2638e0b278d",
+      "provider": "Google Street View pano 3nTpGii0zoohPRMn2y4bgA yaw=245 pitch=10 fov=82",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East-NE oblique: north half east facade & NE stair tower",
+      "url": "https://www.google.com/maps/@40.427217,-86.916647"
+    },
+    {
+      "file": "sv_09_ne_corner_oblique.jpg",
+      "bytes": 137714,
+      "sha256": "5b19030ed1d35986fd6b062ff77ffcbda8fc8ca919ca2817d5c87c5bb877d002",
+      "provider": "Google Street View pano 5XGSBtdX5QdcfnYm8kTNeA yaw=225 pitch=10 fov=82",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "NE corner oblique: North (3rd St) & East (University St) intersection, NE stair tower",
+      "url": "https://www.google.com/maps/@40.427309,-86.916648"
+    },
+    {
+      "file": "sv_10_north_east_half.jpg",
+      "bytes": 143338,
+      "sha256": "a140bb26f2ecb4dd8e1934ba94b8a14e82e9f7d25eafae3b7f04793a5b59a696",
+      "provider": "Google Street View pano DmpkKNMMMpPN-oxUQyWKpA yaw=185 pitch=10 fov=88",
+      "source_date": "2017-09",
+      "retrieved_date": "2026-12-07",
+      "role": "North facade (3rd St) east half: NE projecting brick stair tower, precast decks & brick piers",
+      "url": "https://www.google.com/maps/@40.427272,-86.916910"
+    },
+    {
+      "file": "sv_11_north_center.jpg",
+      "bytes": 146315,
+      "sha256": "33d7777f3ab9c97d76bedb2a67b6e49f5f778936045a4f2b6c15e9d601210c20",
+      "provider": "Google Street View pano SmqnU_-kv_6JBA2M3Eattg yaw=180 pitch=10 fov=92",
+      "source_date": "2018-08",
+      "retrieved_date": "2026-12-07",
+      "role": "North facade (3rd St) center frontal: full facade rhythm, entry/exit lanes, signage",
+      "url": "https://www.google.com/maps/@40.427275,-86.917280"
+    },
+    {
+      "file": "sv_12_north_west_half.jpg",
+      "bytes": 160145,
+      "sha256": "de727078ee1cf154b040fdca41326ee0b8cfd8e8ec36f2bf1f162b9fda620530",
+      "provider": "Google Street View pano YX0zIfkrQ6U17lergwxINw yaw=172 pitch=10 fov=88",
+      "source_date": "2017-09",
+      "retrieved_date": "2026-12-07",
+      "role": "North facade (3rd St) west half: NW projecting brick stair tower & vehicular lanes",
+      "url": "https://www.google.com/maps/@40.427274,-86.917637"
+    },
+    {
+      "file": "sv_13_nw_corner_oblique.jpg",
+      "bytes": 132779,
+      "sha256": "16f214ced54f2bac4758b61abb7e7510be712471b25427308ed0137c04d16ba7",
+      "provider": "Google Street View pano e-YlwhcJdWuG3tCAOmSRkQ yaw=135 pitch=10 fov=82",
+      "source_date": "2017-08",
+      "retrieved_date": "2026-12-07",
+      "role": "NW corner oblique (3rd & Russell): NW stair tower, North & West facades",
+      "url": "https://www.google.com/maps/@40.427305,-86.917905"
+    },
+    {
+      "file": "sv_14_west_north_half.jpg",
+      "bytes": 105598,
+      "sha256": "c57bf70416029a0105d9f5126fa5351a829a5caa2f82d04a2ab833a8d5244575",
+      "provider": "Google Street View pano yM4W-D4vIQ2eEAB5tVpSqw yaw=95 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "West facade (Russell St) north half: north half west decks, brick piers & stair tower",
+      "url": "https://www.google.com/maps/@40.427007,-86.917938"
+    },
+    {
+      "file": "sv_15_west_mid_notch.jpg",
+      "bytes": 169531,
+      "sha256": "35034bc30cfeb529830a8f5125c31aef92c8b62957619d15914a82359f3b3cfb",
+      "provider": "Google Street View pano HBAwB8LB58FK4BEDyK5xZQ yaw=88 pitch=10 fov=88",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "West facade (Russell St) center: mid-building expansion notch between North & South halves",
+      "url": "https://www.google.com/maps/@40.426720,-86.917927"
+    },
+    {
+      "file": "sv_16_west_south_half.jpg",
+      "bytes": 180032,
+      "sha256": "080b559b5ef053b0ead108108a93f5b69775aa72f54d31207b589529d73bad55",
+      "provider": "Google Street View pano 2GlpAMuzuf8oi6BTeiTiaA yaw=75 pitch=10 fov=86",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "West facade (Russell St) south half & SW 45-deg diamond corner brick tower",
+      "url": "https://www.google.com/maps/@40.426455,-86.917938"
+    }
+  ]
+}
