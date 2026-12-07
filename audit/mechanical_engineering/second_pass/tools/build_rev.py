@@ -52,8 +52,18 @@ def main():
         run(RB + ["--timeout", "1800", "--", str(ASSET), "--python", str(builder)], "build")
     fo = out / f"fresh_open_{rev}.json"
     dg = out / f"diag_bounds_{rev}.json"
-    run(RB + ["--timeout", "900", "--", str(ASSET), "--python", str(HERE / "post_check.py"), "--", str(fo), str(dg)],
-        "fresh_open_check + diag_bounds")
+    views = sys.argv[sys.argv.index("--views") + 1:] if "--views" in sys.argv else []
+    run(RB + ["--timeout", "2700" if views else "900", "--", str(ASSET), "--python", str(HERE / "post_check.py"),
+              "--", str(fo), str(dg)] + (["--views"] + views if views else []),
+        "fresh_open_check + diag_bounds" + (" + me_views" if views else ""))
+    if views:  # contact sheets of the test renders (interior / glazing / cutaways)
+        vd = Path(views[0])
+        sys.path.insert(0, str(HERE))
+        import sheets
+        for tag in ("int_", "glz_", "cut_"):
+            imgs = sorted(str(p) for p in vd.glob(tag + "*.png"))
+            if imgs:
+                sheets.contact(str(vd / f"contact_{tag[:-1]}.jpg"), 2400, 3 if tag != "cut_" else 2, imgs)
     data = ASSET.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
     res = json.loads(fo.read_text())
