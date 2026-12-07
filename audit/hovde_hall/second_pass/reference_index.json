@@ -1,0 +1,1129 @@
+{
+ "building_id": "hovde_hall",
+ "generated": "2026-12-07",
+ "frames": {
+  "local": "metres, +X east, +Y north, origin at manifest placement (-49.8027, 78.2442)",
+  "uv": "u = (x,y).(-0.6334,0.7738) along the long axis toward NW; v = (x,y).(0.7738,0.6334) toward the NE front"
+ },
+ "entries": [
+  {
+   "id": "commons:Frederick L Hovde Hall of Administration Purdue University 2016 02.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Frederick_L_Hovde_Hall_of_Administration_Purdue_University_2016_02.jpg",
+   "author": "Julian Herzog (Website)",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2016-12-19 09:05:35",
+   "faces_or_spaces": [
+    "NE front full elevation",
+    "portico (columns, entablature, pediment, acroterion, back wall openings)",
+    "both recessed wings (5 bays each, all floors)",
+    "pavilion inner edges",
+    "front hip roof slopes and antefixes",
+    "grand stair"
+   ],
+   "viewpoint": "On the portico axis, about 48 m in front of the portico face, eye height about 1.6 m, looking SW (bearing about 230.7 deg); 38 mm on full frame (f about 4300 px at 3840 px width); verticals level. Calibration photo for the wing and portico elevations.",
+   "evidence_type": "measured (calibrated: GPS distance + LiDAR eave 15.05 m)",
+   "local_path": "audit/hovde_hall/second_pass/sources/herzog_2016_02.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Frederick_L_Hovde_Hall_of_Administration_Purdue_University_2016_02.jpg",
+   "camera_gps": [
+    40.428594,
+    -86.913867
+   ],
+   "camera_local_xy": [
+    35.64,
+    54.34
+   ],
+   "camera_uv": [
+    19.47,
+    62.0
+   ]
+  },
+  {
+   "id": "commons:Hovde Hall of Administration - panoramio.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Hovde_Hall_of_Administration_-_panoramio.jpg",
+   "author": "Bohao Zhao",
+   "license": "CC BY 3.0",
+   "retrieved": "2026-12-07",
+   "captured": "Taken on\u00a028 July 2013",
+   "faces_or_spaces": [
+    "NE front (summer, trees)",
+    "portico",
+    "wings"
+   ],
+   "viewpoint": "From the mall NE of the portico, looking SW.",
+   "evidence_type": "estimated",
+   "local_path": "audit/hovde_hall/second_pass/sources/panoramio_2013_zhao.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Hovde_Hall_of_Administration_-_panoramio.jpg",
+   "camera_gps": [
+    40.428503,
+    -86.91396
+   ],
+   "camera_local_xy": [
+    27.75,
+    44.23
+   ],
+   "camera_uv": [
+    16.65,
+    49.49
+   ]
+  },
+  {
+   "id": "commons:Purdue HovdeHall.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Purdue_HovdeHall.jpg",
+   "author": "unknown (public domain)",
+   "license": "Public domain",
+   "retrieved": "2026-12-07",
+   "captured": null,
+   "faces_or_spaces": [
+    "NE front (low resolution)"
+   ],
+   "viewpoint": "From the mall in front of the building.",
+   "evidence_type": "corroboration",
+   "local_path": "audit/hovde_hall/second_pass/sources/purdue_hovdehall_pd.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Purdue_HovdeHall.jpg"
+  },
+  {
+   "id": "commons:Engineering Fountain Purdue University 2016 01.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Engineering_Fountain_Purdue_University_2016_01.jpg",
+   "author": "Julian Herzog (Website)",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2016-09-18 09:29:21",
+   "faces_or_spaces": [
+    "NE front behind the Engineering Fountain (wide panorama)"
+   ],
+   "viewpoint": "From the mall NE of the building.",
+   "evidence_type": "corroboration",
+   "local_path": "audit/hovde_hall/second_pass/sources/fountain_2016_01.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Engineering_Fountain_Purdue_University_2016_01.jpg",
+   "camera_gps": [
+    40.428618,
+    -86.913467
+   ],
+   "camera_local_xy": [
+    69.56,
+    57.0
+   ],
+   "camera_uv": [
+    0.05,
+    89.93
+   ]
+  },
+  {
+   "id": "commons:Engineering Fountain Purdue University 2016 02.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Engineering_Fountain_Purdue_University_2016_02.jpg",
+   "author": "Julian Herzog (Website)",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2016-09-18 09:40:58",
+   "faces_or_spaces": [
+    "NE front, portico and NW wing behind the fountain"
+   ],
+   "viewpoint": "From the mall NE of the building.",
+   "evidence_type": "corroboration",
+   "local_path": "audit/hovde_hall/second_pass/sources/fountain_2016_02.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Engineering_Fountain_Purdue_University_2016_02.jpg",
+   "camera_gps": [
+    40.428818,
+    -86.913546
+   ],
+   "camera_local_xy": [
+    62.86,
+    79.21
+   ],
+   "camera_uv": [
+    21.48,
+    98.82
+   ]
+  },
+  {
+   "id": "commons:Engineering Fountain Purdue University 2016 03.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Engineering_Fountain_Purdue_University_2016_03.jpg",
+   "author": "Julian Herzog (Website)",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2016-09-18 10:16:54",
+   "faces_or_spaces": [
+    "NE front from a distance (roof profile, cross gable, acroterion)"
+   ],
+   "viewpoint": "From the north end of the mall, looking SSW.",
+   "evidence_type": "corroboration",
+   "local_path": "audit/hovde_hall/second_pass/sources/fountain_2016_03.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\commons\\Engineering_Fountain_Purdue_University_2016_03.jpg",
+   "camera_gps": [
+    40.429195,
+    -86.913297
+   ],
+   "camera_local_xy": [
+    83.98,
+    121.07
+   ],
+   "camera_uv": [
+    40.49,
+    141.67
+   ]
+  },
+  {
+   "id": "commons:Frederick L Hovde Hall of Administration Purdue University 2016 01.jpg",
+   "provider": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Frederick_L_Hovde_Hall_of_Administration_Purdue_University_2016_01.jpg",
+   "author": "Julian Herzog (Website)",
+   "license": "CC BY 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2016-12-19",
+   "faces_or_spaces": [
+    "NE front, portico and NW half",
+    "NW pavilion front",
+    "front roof slopes"
+   ],
+   "viewpoint": "NE of the building, slightly NW of the portico axis, eye height, 34 mm (GPS may be imprecise).",
+   "evidence_type": "estimated",
+   "local_path": "audit/hovde_hall/second_pass/sources/herzog_2016_01.jpg",
+   "dossier_path": "research/second_pass/buildings/hovde_hall/sources/commons_2016_3840.jpg",
+   "camera_gps": [
+    40.42866,
+    -86.913958
+   ],
+   "camera_local_xy": [
+    27.92,
+    61.67
+   ],
+   "camera_uv": [
+    30.03,
+    60.67
+   ]
+  },
+  {
+   "id": "earchives:pbuildings/595",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/595",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NE front, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_595.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/596",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/596",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall with fountain",
+   "faces_or_spaces": [
+    "NE front with fountain, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_596.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/597",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/597",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NE front, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_597.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/598",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/598",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Executive Bldg",
+   "faces_or_spaces": [
+    "NE front frontal from the mall (1940s)",
+    "front pavilions (4 pilasters, 3 bays)",
+    "roof profile and central monitor of the 1940s"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_598.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/599",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/599",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall with fountain",
+   "faces_or_spaces": [
+    "NE front with fountain, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_599.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/600",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/600",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NE front, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_600.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/601",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/601",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Harry Freeman 413 N. Salisbury St. W. Lafayette In",
+   "faces_or_spaces": [
+    "SE-front oblique (about 1937-40)",
+    "portico SE side face: 2 windows per floor F01-F03 plus ground opening",
+    "SE wing F01 hoods alternating T/S",
+    "SE pavilion front"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_601.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/602",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/602",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NE front, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_602.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/603",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/603",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1977",
+   "title": "Executive Building/Hovde Hall",
+   "description": "1977",
+   "faces_or_spaces": [
+    "grand stair from near the upper flight looking SE",
+    "cheek walls, lantern pedestals, picket balustrades",
+    "SE wing hoods"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_603.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/604",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/604",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NW end face (1960s): 5 bays, limestone F01-F02 between pilasters with spandrel panels, limestone ground storey, F03 in brick"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_604.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/605",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/605",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall",
+   "faces_or_spaces": [
+    "NE front frontal (1940s)",
+    "front pavilions",
+    "roof profile"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_605.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/606",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/606",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Gift Dr. Arthur Moscowtiz SCI '40",
+   "faces_or_spaces": [
+    "exterior, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_606.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/607",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/607",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Gift Dr. Arthur Moscowtiz SCI '40",
+   "faces_or_spaces": [
+    "exterior, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_607.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/608",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/608",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1977-04-26",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Girls in front of Hovde Hall 4-26-77 by Larry Davis",
+   "faces_or_spaces": [
+    "NE front wing (1977): triangular F01 hood beside a segmental one"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_608.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/609",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/609",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of back of Hovde Hall",
+   "faces_or_spaces": [
+    "mis-catalogued Italianate building (not Hovde); excluded"
+   ],
+   "evidence_type": "excluded",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_609.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/610",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/610",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1950;  1951;  1952;  1953;  1954;  1955;  1956;  1957;  1958;  1959",
+   "title": "Executive Building/Hovde Hall",
+   "description": "1950's",
+   "faces_or_spaces": [
+    "NE front frontal (1950s)",
+    "front pavilions"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_610.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1123",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1123",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Courtesy of University News Service (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "2005-01-30",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall in winter. Photo taken by Dave Umberger for University News Service. Nikon D2H. 01/30/2005.",
+   "faces_or_spaces": [
+    "NW front wing in winter (2005): five F01 hoods alternating T,S,T,S,T outward from the portico",
+    "portico NW side"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1123.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1124",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1124",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Courtesy of University News Service (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Exterior photograph of Hovde Hall. Courtesy of University News Service.",
+   "faces_or_spaces": [
+    "NE front, general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1124.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1455",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1455",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Negative of Hovde Hall",
+   "faces_or_spaces": [
+    "roofs from a tall building NE: red tile hips and the light central deck"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1455.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1456",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1456",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Negative of Hovde Hall",
+   "faces_or_spaces": [
+    "roofs from a tall building NE"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1456.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1457",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1457",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Negative of Hovde Hall",
+   "faces_or_spaces": [
+    "roofs from a tall building NE"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1457.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1458",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1458",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Negative of Hovde Hall",
+   "faces_or_spaces": [
+    "roofs from a tall building NE"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1458.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/2242",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2242",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1940;  1941;  1942;  1943;  1944;  1945;  1946;  1947;  1948;  1949",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Photograph of Purdue University Campus Views and Scenes, 1940's Hovde (formerly called Administration Building)",
+   "faces_or_spaces": [
+    "NE front (1940s), general view"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_2242.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/2253",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2253",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1947",
+   "title": "Administration Building, Purdue University",
+   "description": "Photograph of Purdue University Campus View and Scenes, 1947",
+   "faces_or_spaces": [
+    "NE front (1947)",
+    "front pavilion frontispiece"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_2253.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/2741",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2741",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Courtesy of University News Service (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "2005-01-30",
+   "title": "Executive Building/Hovde Hall",
+   "description": "Hovde Hall",
+   "faces_or_spaces": [
+    "NW front wing (2005): hood sequence"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_2741.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/1137",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1137",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Courtesy of University News Service (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "undated",
+   "title": "Materials and Electrical Engineering",
+   "description": "Photograph looking out from the Materials and Electrical Engineering Building to Hovde Hall. Courtesy of University News Service.",
+   "faces_or_spaces": [
+    "distant view of the front from the Materials and Electrical Engineering building"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pbuildings_1137.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/278",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/278",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1940-04",
+   "title": "E.C. Elliott  at his desk",
+   "description": "Edward Elliott at his desk in the Executive Building, April 1940",
+   "faces_or_spaces": [
+    "interior: Elliott's office in the Executive Building (1940), dark wood bookshelves"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/puhistphot_278.jpg"
+  },
+  {
+   "id": "earchives:pada/197",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/197",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1954-01-25",
+   "title": "Board of Trustees meeting, 1954",
+   "description": "Board of Trustees; Clockwise, starting at the lower left-hand corner of the photograph: Edward C. Elliott, President of the University; Charles W. Cole, Trustee; J. Ralph Thompson, Trustee; Allison E.",
+   "faces_or_spaces": [
+    "interior: Trustees' Room, Executive Building (1954): dark flush wood panelling with fluted pilasters, portrait ledge about 2.3-2.5 m, tall windows with blinds, two inverted-bowl pendants, long conference table with leather armchairs, plaster ceiling"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pada_197.jpg"
+  },
+  {
+   "id": "earchives:pada/195",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/195",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1943-08-14",
+   "title": "Purdue Board of Trustees, 1943",
+   "description": "Board of Trustees; Meeting of the Trustees of the University. Aug. 14, 1943 (left to right) Ruthenburg, Cole, Thompson, McHale, Noel, Hillenbrand, Hockema, Sturm, Hanley, Stewart, Stuart, Elliott on t",
+   "faces_or_spaces": [
+    "portico stair and column plinths at the top step (1943)"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pada_195.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/291",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/291",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1944-11-30",
+   "title": "E.C. Elliott and Dr. Allen",
+   "description": "Dr. H.B. Allen (Director of Education, Near East Foundation, New York), Pres. Elliott, Nov. 30, 1944 in executive building; E.C. Elliott papers",
+   "faces_or_spaces": [
+    "interior: Executive Building room (1944): light plaster walls, dark stained door with architrave casing, dark baseboard"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/puhistphot_291.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/292",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/292",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1944-11-30",
+   "title": "E.C. Elliott and others",
+   "description": "Prof. L.E. Hoffman (Assoc. Director of the Dept. of Agricultural Extension), Dr. H.B. Allen (Director of Education, Near East Foundation, N.Y.), Pres. Elliott. Executive building, 11-30-1944; E.C. Ell",
+   "faces_or_spaces": [
+    "interior: same room as 291 (1944)"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/puhistphot_292.jpg"
+  },
+  {
+   "id": "earchives:pada/408",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/408",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Courtesy of University News Service (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "2008-09-12",
+   "title": "Provost Randy Woodson, head and shoulders portrait",
+   "description": "Purdue University Administrative and Associations. Provost Randy Woodson in his Hovde Hall office",
+   "faces_or_spaces": [
+    "interior: provost's office in Hovde Hall (2008), head shot; little room detail"
+   ],
+   "evidence_type": "interior, corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/pada_408.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/515",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/515",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in the cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1948",
+   "title": "President F.L. Hovde looking at aerial view of campus",
+   "description": "Photograph of President F.L. Hovde, Hovde looks at an aerial view of campus, Lilly Hall is not yet built (started in 1951), Hovde starts his term as President in 1946. Circa 1948.Later Note: This pict",
+   "faces_or_spaces": [
+    "interior: president's office (about 1948): vertical dark wood panelling, framed pictures"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\earchives/puhistphot_515.jpg"
+  },
+  {
+   "id": "dossier:streetview_southeast_rear_oblique_2019",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Aug 2019",
+   "faces_or_spaces": [
+    "SW rear: SE rear pavilion (pilasters, 3 bays, limestone ground storey)",
+    "rear centre (window counts per floor)",
+    "rear central projection and pediment",
+    "SE end face edge"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    -14.27,
+    -44.84
+   ],
+   "camera_uv": [
+    -25.66,
+    -39.45
+   ],
+   "heading_deg": 29.33,
+   "camera_gps": [
+    40.4277008,
+    -86.9144555
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_southeast_rear_oblique_2019.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_southeast_rear_oblique_2019.txt"
+  },
+  {
+   "id": "dossier:streetview_front_southeast_oblique_2017",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Sep 2017",
+   "faces_or_spaces": [
+    "SE end face (partly behind a tree)",
+    "SE front pavilion",
+    "front roof"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    43.73,
+    -11.29
+   ],
+   "camera_uv": [
+    -36.43,
+    26.69
+   ],
+   "heading_deg": 300.0,
+   "camera_gps": [
+    40.428003,
+    -86.9137716
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_front_southeast_oblique_2017.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_front_southeast_oblique_2017.txt"
+  },
+  {
+   "id": "dossier:streetview_northwest_rear_oblique_2009",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Jun 2009",
+   "faces_or_spaces": [
+    "NW end face",
+    "NW rear pavilion"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    -76.46,
+    34.68
+   ],
+   "camera_uv": [
+    75.27,
+    -37.2
+   ],
+   "heading_deg": 102.4,
+   "camera_gps": [
+    40.428417,
+    -86.9151888
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.txt"
+  },
+  {
+   "id": "dossier:streetview_rear_northwest_context_2009",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Jun 2009",
+   "faces_or_spaces": [
+    "rear and Elliott connector context"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    -75.8,
+    25.29
+   ],
+   "camera_uv": [
+    67.58,
+    -42.64
+   ],
+   "heading_deg": null,
+   "camera_gps": [
+    40.4283324,
+    -86.915181
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_rear_northwest_context_2009.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_rear_northwest_context_2009.txt"
+  },
+  {
+   "id": "dossier:streetview_northwest_distant_2009",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Jun 2009",
+   "faces_or_spaces": [
+    "NW end, distant"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    -96.6,
+    72.43
+   ],
+   "camera_uv": [
+    117.23,
+    -28.87
+   ],
+   "heading_deg": null,
+   "camera_gps": [
+    40.4287569,
+    -86.9154262
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_distant_2009.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_distant_2009.txt"
+  },
+  {
+   "id": "dossier:streetview_south_approach_2019",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Aug 2019",
+   "faces_or_spaces": [
+    "SW rear and SE end from the south approach"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    -37.35,
+    -56.57
+   ],
+   "camera_uv": [
+    -20.12,
+    -64.73
+   ],
+   "heading_deg": 30.0,
+   "camera_gps": [
+    40.4275952,
+    -86.9147276
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/streetview_south_approach_2019.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/streetview_south_approach_2019.txt"
+  },
+  {
+   "id": "dossier:maps_front_stairs_tyler_2013",
+   "provider": "Google Maps Street View page (public web page captured by the first-pass dossier agent; this repo's dossier)",
+   "url": null,
+   "author": "Google / contributors",
+   "license": "Google Maps terms (reference only, already in the repo dossier)",
+   "retrieved": "dossier (first pass)",
+   "captured": "Aug 2013",
+   "faces_or_spaces": [
+    "grand stair and portico from the plaza"
+   ],
+   "evidence_type": "estimated",
+   "camera_local_xy": [
+    11.05,
+    36.34
+   ],
+   "camera_uv": [
+    21.12,
+    31.57
+   ],
+   "heading_deg": 155.98,
+   "camera_gps": [
+    40.4284319,
+    -86.9141569
+   ],
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.png",
+   "metadata_path": "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.txt"
+  },
+  {
+   "id": "dossier:maps_2015_rejected_context",
+   "provider": "dossier note",
+   "url": null,
+   "license": "n/a",
+   "retrieved": "dossier (first pass)",
+   "faces_or_spaces": [
+    "rejected or empty capture (see note)"
+   ],
+   "evidence_type": "excluded",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/maps_2015_rejected_context.txt"
+  },
+  {
+   "id": "dossier:maps_northwest_rejected_interior",
+   "provider": "dossier note",
+   "url": null,
+   "license": "n/a",
+   "retrieved": "dossier (first pass)",
+   "faces_or_spaces": [
+    "rejected or empty capture (see note)"
+   ],
+   "evidence_type": "excluded",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/maps_northwest_rejected_interior.txt"
+  },
+  {
+   "id": "dossier:maps_southeast_rejected_tower",
+   "provider": "dossier note",
+   "url": null,
+   "license": "n/a",
+   "retrieved": "dossier (first pass)",
+   "faces_or_spaces": [
+    "rejected or empty capture (see note)"
+   ],
+   "evidence_type": "excluded",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/maps_southeast_rejected_tower.txt"
+  },
+  {
+   "id": "dossier:maps_north_no_imagery",
+   "provider": "dossier note",
+   "url": null,
+   "license": "n/a",
+   "retrieved": "dossier (first pass)",
+   "faces_or_spaces": [
+    "rejected or empty capture (see note)"
+   ],
+   "evidence_type": "excluded",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/maps_north_no_imagery.txt"
+  },
+  {
+   "id": "gis:purdue_footprint",
+   "provider": "Purdue University GIS building footprints (FID 618, Hovde Hall)",
+   "url": null,
+   "license": "Purdue GIS open data",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "footprint outline (145 vertices)",
+    "level attributes B/G/F01/F02/F03/R"
+   ],
+   "evidence_type": "measured",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_footprint.json"
+  },
+  {
+   "id": "lidar:in2018_29951885_12",
+   "provider": "Indiana statewide LiDAR 2018 (IndianaMap / USGS 3DEP COPC tile in2018_29951885_12)",
+   "url": null,
+   "license": "public domain (government data)",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "grade",
+    "eave and cornice height",
+    "hip slopes and deck height",
+    "cross gable ridge and acroteria",
+    "rooftop units"
+   ],
+   "evidence_type": "measured",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/in2018_29951885_12.copc.metadata.json"
+  },
+  {
+   "id": "esri:world_imagery",
+   "provider": "Esri World Imagery tiles (tools/tiles.py)",
+   "url": null,
+   "license": "Esri terms (reference)",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "roof plan: two grey decks divided by the red-tile cross gable",
+    "hip ends",
+    "rooftop units"
+   ],
+   "evidence_type": "measured (plan positions)",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/aerial_world_imagery.png"
+  },
+  {
+   "id": "web:mahlmann_aerials",
+   "provider": "Mahlmann aerial photographs page (dossier)",
+   "url": null,
+   "license": "reference only",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "oblique aerial of the mall and roofs"
+   ],
+   "evidence_type": "estimated",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/mahlmann_aerial_mall.jpg"
+  },
+  {
+   "id": "purdue:2015_front",
+   "provider": "Purdue University web page photo (dossier)",
+   "url": null,
+   "license": "Purdue University (reference only)",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "NE front"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_2015_front.jpg"
+  },
+  {
+   "id": "purdue:flowers",
+   "provider": "Purdue University web page photo (dossier)",
+   "url": null,
+   "license": "Purdue University (reference only)",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "NE front with planting"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_flowers.jpg"
+  },
+  {
+   "id": "purdue:2025_news",
+   "provider": "Purdue news page (dossier)",
+   "url": null,
+   "license": "Purdue University",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "context: building use (President's Office, Board of Trustees office)"
+   ],
+   "evidence_type": "interior use",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_2025_news.html"
+  },
+  {
+   "id": "purdue:convocations_directions",
+   "provider": "Purdue Convocations directions page (dossier)",
+   "url": null,
+   "license": "Purdue University",
+   "retrieved": "dossier (first pass) / re-analysed 2026-12-07",
+   "faces_or_spaces": [
+    "context: site and access"
+   ],
+   "evidence_type": "corroboration",
+   "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_convos_directions.html"
+  }
+ ]
+}
