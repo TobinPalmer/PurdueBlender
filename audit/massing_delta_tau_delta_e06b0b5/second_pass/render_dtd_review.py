@@ -153,7 +153,7 @@ def render_cutaways(out_dir: Path, samples: int, only: set[str]):
     cuts = [
         ("cutaway_f1_first",  3.35, 2.2),
         ("cutaway_f2_second", 6.45, 5.2),
-        ("cutaway_f3_third",  9.35, 8.2),
+        ("cutaway_f3_third",  9.05, 8.2),
     ]
     for name, z_cut, z_tgt in cuts:
         if only and name not in only:
