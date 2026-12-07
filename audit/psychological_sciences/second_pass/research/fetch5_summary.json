@@ -1,0 +1,2084 @@
+{
+ "retrieved": "2026-12-07T03:38:33-0500",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "errors": {},
+ "hhs": [
+  "Background_CFJ6985-FullRes-16x4-1.png",
+  "CommunityEngagement_RJM2995-3x2-1.png",
+  "ConnectWithUs-16x4-1.png",
+  "DepartmentReseartch_AAT0315-3x2-1.png",
+  "GradPrograms_CFJ7096-FullRes-3x2-1.png",
+  "Hero_CFJ7328-FullRes-3x1-1.png",
+  "UndergradPrograms_AAD4198-3x2-1.png"
+ ],
+ "colls": {
+  "index_links": [],
+  "pages": [
+   {
+    "url": "https://collections.lib.purdue.edu/campus/buildings/195",
+    "status": 200,
+    "title": "Purdue Campus Facilities and Buildings Historic Database",
+    "text_head": "",
+    "n_img": 0,
+    "cdm_items": [],
+    "images": []
+   },
+   {
+    "url": "https://collections.lib.purdue.edu/campus/buildings/196",
+    "status": 200,
+    "title": "Purdue Campus Facilities and Buildings Historic Database",
+    "text_head": "",
+    "n_img": 0,
+    "cdm_items": [],
+    "images": []
+   }
+  ],
+  "downloaded": []
+ },
+ "earch5": {
+  "n_hits": 567,
+  "hits": [
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3842,
+    "title": "Professor conducting test",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Stanford-Binet test",
+    "subjec": "Children; Testing; Research;Purdue University--Faculty",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3840,
+    "title": "Man undergoing testing procedure",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Schools & Applied Psychology. Testing procedures",
+    "subjec": "Testing; Research;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3843,
+    "title": "Man sitting in model car seat",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Adjustable mock-up Truck cab for studying Human Factors in the Design of wheeled vehicle cabs.",
+    "subjec": "Models; Research; Laboratories;Human engineering",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3834,
+    "title": "Student studying child behavior",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. The study of children's behavior leads to understanding and the development of wholesome personalities.",
+    "subjec": "Research; Children; Play (Recreation); Child behavior",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3835,
+    "title": "Professor supervising movement test",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Richard Winger, Ruth Anne Funk-Counselor in Psychometrics, supervising a motor test",
+    "subjec": "Testing; Research;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3836,
+    "title": "Two men in testing procedure",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Schools & Applied Psychology. Testing procedures",
+    "subjec": "Testing; Equipment; Research;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3837,
+    "title": "People using equipment in laboratory",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Using an Occulgraph, an instrument for measuring eye movements in reading.",
+    "subjec": "Equipment; Research; Measuring;Laboratories",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3838,
+    "title": "Two men in testing procedure",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Schools & Applied Psychology. Testing procedures",
+    "subjec": "Testing; Equipment; Research;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3839,
+    "title": "Man conducting animal research",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychological sciences. Cisco, a raccoon, submits to tests for sensory discrimination capacities by a research fellow in Psychology",
+    "subjec": "Testing; Research; Animals;Raccoons",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3844,
+    "title": "Professor conducting polygraph study",
+    "date": "",
+    "descri": "Humanities, Social Sciences and Education - Psychology. In the experimental psychology laboratory, Prof. L.M. Baker, at right, and a student conduct a polygraph study of physiological changes associated with changes in emotion reactine. Readings in blood pressure, galvanic reflex and temperature are",
+    "subjec": "Testing; Experiments; Research;Purdue University--Faculty;Purdue University--Students",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3697,
+    "title": "Working in laboratory",
+    "date": "",
+    "descri": "HSSE, School of - Psychological Sciences. Using and Occulgraph, an instrument for measuring eye movements in reading",
+    "subjec": "Laboratories; Scientific equipment; Research;",
+    "filetype": "jpg"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/pufaculty",
+    "pointer": 727,
+    "title": "Jeffrey D. Karpicke teaching class",
+    "date": "",
+    "descri": "Purdue University Faculty. Jeffrey D. Karpicke, a Purdue assistant professor of psychological sciences, teaches a cognitive psychology course. Karpicke's research shows that students learn more when taking tests compared to studying.",
+    "subjec": "Purdue University--Faculty;Classrooms",
+    "filetype": "jpg"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/pufaculty",
+    "pointer": 763,
+    "title": "Jessica K. Witt on golf course",
+    "date": "",
+    "descri": "Purdue University Faculty. Jessica K. Witt, an assistant professor of psychological sciences who studies perception in athletes, has found that when golfers play well, they are more likely to perceive the hole as being larger. After playing a round of golf, 46 golfers were asked to select the correc",
+    "subjec": "Purdue University--Faculty;Golfing",
+    "filetype": "jpg"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/msp84",
+    "pointer": 824,
+    "title": "Curriculum vita",
+    "date": "",
+    "descri": "Curriculum vita",
+    "subjec": "Hallucinogenic drugs; LSD (Drug); Psychiatry -- Case studies; Psychotherapy; Psychotherapy patients; Psychic trauma in children",
+    "filetype": "cpd"
+   },
+   {
+    "term": "peirce hall",
+    "collection": "/pbuildings",
+    "pointer": 1036,
+    "title": "Physics (Old Building)",
+    "date": "",
+    "descri": "July 11, 1904 Physics Building- Old Building - Construction 1904 (Now Peirce Hall) (W.E. Stone Album)",
+    "subjec": "Purdue University--Buildings; Universities & colleges--Indiana--West Lafayette; Building construction",
+    "filetype": "jpg"
+   },
+   {
+    "term": "peirce hall",
+    "collection": "/pbuildings",
+    "pointer": 1037,
+    "title": "Physics (Old Building)",
+    "date": "",
+    "descri": "June 18, 1904 Physics Building- Old Building - Construction 1904 (Now Peirce Hall) (W.E. Stone Album)",
+    "subjec": "Purdue University--Buildings; Universities & colleges--Indiana--West Lafayette; Building construction",
+    "filetype": "jpg"
+   },
+   {
+    "term": "peirce hall",
+    "collection": "/pbuildings",
+    "pointer": 1038,
+    "title": "Physics (Old Building)",
+    "date": "",
+    "descri": "Sep 30, 1904 Physics Building- Old Building - Construction 1904 (Now Peirce Hall) (W.E. Stone Album)",
+    "subjec": "Purdue University--Buildings; Universities & colleges--Indiana--West Lafayette; Building construction",
+    "filetype": "jpg"
+   },
+   {
+    "term": "peirce hall",
+    "collection": "/pbuildings",
+    "pointer": 1039,
+    "title": "Physics (Old Building)",
+    "date": "",
+    "descri": "Sep 1, 1904 Physics Building- Old Building - Construction 1904 (Now Peirce Hall) (W.E. Stone Album)",
+    "subjec": "Purdue University--Buildings; Universities & colleges--Indiana--West Lafayette; Building construction",
+    "filetype": "jpg"
+   },
+   {
+    "term": "peirce",
+    "collection": "/earhart",
+    "pointer": 1498,
+    "title": "Telegram, 1932 May 24, Berlin, to Miss Earhart, London",
+    "date": "",
+    "descri": "Congratulatory telegraph and invitiation to Amelia Earhart from the American Chamber of Commerce, Berlin, Peirce President, May 24, 1932",
+    "subjec": "Earhart, Amelia, 1897-1937--Correspondence;American Chamber of Commerce in Germany;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 5214,
+    "title": "Administrative information regarding the 1974-1975 University Senate",
+    "date": "",
+    "descri": "Administrative documents include University Code, by-laws, committees, seating, list of senators, correspondence, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 7298,
+    "title": "Board of Trustees minutes, 1998 Sept. 04 (Stated Meeting)",
+    "date": "",
+    "descri": "40",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 5432,
+    "title": "Administrative information regarding the 1975-1976 University Senate",
+    "date": "",
+    "descri": "Administrative documents include University Code, by-laws, committees, seating, correspondence, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 5936,
+    "title": "Board of Trustees minutes, 1989 May 05",
+    "date": "",
+    "descri": "35",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 14953,
+    "title": "Administrative information regarding the 1999-2000 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 8691,
+    "title": "Seventh meeting of the 1986-1987 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 7352,
+    "title": "Board of Trustees minutes, 1998 May 29 (Stated Meeting)",
+    "date": "",
+    "descri": "40",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 8158,
+    "title": "Eighth meeting of the 1983-1984 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 9054,
+    "title": "Administrative information regarding the 1985-1986 University Senate",
+    "date": "",
+    "descri": "Administrative documents include calendars, committees, Senate Advanced Committee, committee reports, by-laws, list of senators, attendance, correspondence, enrollment, senate reapportionment, and miscellaneous.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 4451,
+    "title": "Board of Trustees minutes, 1980 June 13 (Stated Meeting)",
+    "date": "",
+    "descri": "31",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 5058,
+    "title": "Administrative information regarding the 1973-1974 University Senate",
+    "date": "",
+    "descri": "Administrative documents include University Code, by-laws, committees, seating, list of senators and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 10127,
+    "title": "Board of Trustees minutes, 1983 May 13 (Stated Meeting)",
+    "date": "",
+    "descri": "32",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 9983,
+    "title": "Board of Trustees minutes, 1982 Jun. 18 (Stated Meeting)",
+    "date": "",
+    "descri": "32",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 46173,
+    "title": "Physical Facilities Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 15842,
+    "title": "Administrative information regarding the 2002-2003 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 49271,
+    "title": "Physical Facilities Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 45493,
+    "title": "Physical Facilities Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 8450,
+    "title": "Seventh meeting of the 1984-1985 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 12482,
+    "title": "Administrative information regarding the 1994-1995 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 31108,
+    "title": "Board of Trustees minutes, 2004 June 04 (Stated Meeting)",
+    "date": "",
+    "descri": "43",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 4268,
+    "title": "Board of Trustees minutes, 1980 Nov. 21",
+    "date": "",
+    "descri": "31",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/SVMreport",
+    "pointer": 61,
+    "title": "Purdue veterinary medical update, 1981, v. 7, no. 1 (Winter-Spring)",
+    "date": "1981",
+    "descri": "",
+    "subjec": "Veterinary Medicine; Education, Veterinary",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 6977,
+    "title": "Administrative information regarding the 1979-1980 University Senate",
+    "date": "",
+    "descri": "Administrative documents include committees, by-laws, seating, correspondence, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua35",
+    "pointer": 10064,
+    "title": "Annual Report of Purdue University",
+    "date": "",
+    "descri": "Academic annual report of Purdue University July 1, 1988 - June 30, 1989.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 17977,
+    "title": "Administrative information regarding the 2007-2008 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 16643,
+    "title": "Administrative information regarding the 2004-2005 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 8200,
+    "title": "First meeting of the 1983-1984 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 15518,
+    "title": "Administrative information regarding the 2000-2001 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19741,
+    "title": "Sixth meeting of the 2009-2010 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 11693,
+    "title": "Administrative information regarding the 1992-1993 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 7097,
+    "title": "Administrative information regarding the 1980-1981 University Senate",
+    "date": "",
+    "descri": "Administrative documents include committees, by-laws, correspondence, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 15349,
+    "title": "Administrative information regarding the 2001-2002 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 46130,
+    "title": "Physical Facilities Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 50365,
+    "title": "Physical Facilities Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 41954,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 42184,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20680,
+    "title": "Seventh meeting of the 2012-2013 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 42001,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 18812,
+    "title": "Administrative information regarding the 2009-2010 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 5952,
+    "title": "Administrative information regarding the 1976-1977 University Senate",
+    "date": "",
+    "descri": "Administrative documents include University Code, by-laws, committees, seating, correspondence, report letters, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 33414,
+    "title": "Board of Trustees minutes, 2008 Dec. 19 (Academic Affairs Committee)",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History;",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 2329,
+    "title": "Board of Trustees minutes, 1974 Nov. 14",
+    "date": "",
+    "descri": "28",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 14048,
+    "title": "Sixth meeting of the 1999-2000 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20600,
+    "title": "Third meeting of the 2011-2012 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/SVMreport",
+    "pointer": 76,
+    "title": "Purdue veterinary medical update, 1982, v. 8, no. 2 (Summer-Fall)",
+    "date": "1982",
+    "descri": "",
+    "subjec": "Veterinary Medicine; Education, Veterinary",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20429,
+    "title": "Seventh meeting of the 2011-2012 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 5658,
+    "title": "Board of Trustees minutes, 1988 Mar. 18",
+    "date": "",
+    "descri": "35",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 49439,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19712,
+    "title": "Fourth meeting of the 2009-2010 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 25500,
+    "title": "Seventh meeting of the 2020-2021 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Universities and Colleges",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13419,
+    "title": "Administrative information regarding the 1997-1998 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/psd",
+    "pointer": 3841,
+    "title": "People in testing procedure",
+    "date": "",
+    "descri": "Bill Brown-Grad and Meredith Robinson - Brookston H.S. Adm. V.",
+    "subjec": "Testing; Research;",
+    "filetype": "jp2"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20738,
+    "title": "Second meeting of the 2013-2014 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 16901,
+    "title": "Administrative information regarding the 2005-2006 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 10177,
+    "title": "Board of Trustees minutes, 1982 Jan. 19",
+    "date": "",
+    "descri": "32",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 9799,
+    "title": "Sixth meeting of the 1988-1989 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 42252,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 16141,
+    "title": "Sixth meeting of the 2002-2003 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 5580,
+    "title": "Board of Trustees minutes, 1988 Jan. 29",
+    "date": "",
+    "descri": "35",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10958,
+    "title": "Administrative information regarding the 1990-1991 University Senate",
+    "date": "",
+    "descri": "Administrative documents include calendars, committees, University committees, by-laws, list of senators, attendance, correspondence, enrollment, senate reapportionment, and miscellaneous.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 51085,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 5773,
+    "title": "Board of Trustees minutes, 1988 May 13",
+    "date": "",
+    "descri": "35",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 5199,
+    "title": "Board of Trustees minutes, 1984 May 11",
+    "date": "",
+    "descri": "33",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 35347,
+    "title": "Board of Trustees minutes, 2010 Feb. 11",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 22294,
+    "title": "Seventh meeting of the 2017-2018 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 213,
+    "title": "Board of Trustees minutes, 1973 Mar. 21",
+    "date": "",
+    "descri": "27",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 983,
+    "title": "Board of Trustees minutes, 1977 Jan. 28",
+    "date": "",
+    "descri": "29",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 24402,
+    "title": "Seventh meeting of the 2019-2020 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Universities and Colleges",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/debris",
+    "pointer": 56089,
+    "title": "1999 Debris",
+    "date": "",
+    "descri": "112",
+    "subjec": "Purdue University--Periodicals ; Purdue University--Students--Yearbooks ; College yearbooks",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13083,
+    "title": "Administrative information regarding the 1995-1996 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua180",
+    "pointer": 9434,
+    "title": "",
+    "date": "",
+    "descri": "",
+    "subjec": "",
+    "filetype": "jpg"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 24796,
+    "title": "Sixth meeting of the 2019-2020 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Universities and Colleges",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 7132,
+    "title": "First meeting of the 1980-1981 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 7322,
+    "title": "Administrative information regarding the 1981-1982 University Senate",
+    "date": "",
+    "descri": "Administrative documents include committees, by-laws, correspondence, list of senators, attendance, and enrollment.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10398,
+    "title": "Seventh meeting of the 1989-1990 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 2719,
+    "title": "Board of Trustees minutes, 1976 Jan. 29",
+    "date": "",
+    "descri": "29",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua175",
+    "pointer": 47655,
+    "title": "Purdue University Bulletin 1993-95",
+    "date": "",
+    "descri": "Purdue University course listings for 1993, 1994, and 1995.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 17318,
+    "title": "Third meeting of the 2003-2004 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 34984,
+    "title": "Board of Trustees minutes, 2010 Feb. 11 (Academic Affairs Committee)",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 35752,
+    "title": "Board of Trustees minutes, 2010 Feb. 11",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 3887,
+    "title": "Board of Trustees minutes, 1979 Jan. 18 (Stated Meeting)",
+    "date": "",
+    "descri": "30",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20975,
+    "title": "Seventh meeting of the 2013-2014 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10414,
+    "title": "Third meeting of the 1989-1990 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13675,
+    "title": "Seventh meeting of the 1996-1997 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 36145,
+    "title": "Board of Trustees minutes, 2010 Apr. 8 (Academic Affairs Committee)",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua175",
+    "pointer": 29235,
+    "title": "Purdue University Bulletin 1975-77",
+    "date": "",
+    "descri": "Purdue University course listings for 1975, 1976, and 1977 with Announcements for 1975-77.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 9267,
+    "title": "First meeting of the 1987-1988 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua175",
+    "pointer": 19253,
+    "title": "Purdue University Bulletin 1977-79",
+    "date": "",
+    "descri": "Purdue University course listings for 1977, 1978, and 1979 with Announcements for 1977-79.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 41713,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/debris",
+    "pointer": 44400,
+    "title": "1983 Debris",
+    "date": "",
+    "descri": "96",
+    "subjec": "Purdue University--Periodicals ; Purdue University--Students--Yearbooks ; College yearbooks",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 21751,
+    "title": "First meeting of the 2015-2016 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20218,
+    "title": "Fifth meeting of the 2011-2012 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 55931,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10236,
+    "title": "Administrative information regarding the 1989-1990 University Senate",
+    "date": "",
+    "descri": "Administrative documents include calendars, committees, University committees, by-laws, list of senators, attendance, correspondence, enrollment, senate reapportionment, and miscellaneous.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 7166,
+    "title": "Board of Trustees minutes, 1995 Feb. 24",
+    "date": "",
+    "descri": "38",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua175",
+    "pointer": 11775,
+    "title": "Purdue University Bulletin 1989-91",
+    "date": "",
+    "descri": "Purdue University course listings for 1989, 1990, and 1991.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 11202,
+    "title": "Administrative information regarding the 1991-1992 University Senate",
+    "date": "",
+    "descri": "Administrative documents include calendars, committees, University committees, by-laws, list of senators, attendance, correspondence, enrollment, senate reapportionment, and miscellaneous.",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 25026,
+    "title": "First meeting of the 2020-2021 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Universities and Colleges",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua35",
+    "pointer": 452,
+    "title": "Annual Report of Purdue University",
+    "date": "",
+    "descri": "Annual report of Purdue University 1991-92.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19842,
+    "title": "Second meeting of the 2009-2010 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10058,
+    "title": "Sixth meeting of the 1989-1990 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 1032,
+    "title": "Board of Trustees minutes, 1975 July 10",
+    "date": "",
+    "descri": "28",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 7180,
+    "title": "Fourth meeting of the 1980-1981 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 18120,
+    "title": "Administrative information regarding the 2008-2009 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 21960,
+    "title": "Sixth meeting of the 2015-2016 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/php",
+    "pointer": 1039,
+    "title": "Century and Beyond : The History of Purdue University",
+    "date": "",
+    "descri": "History of Purdue University from 1869 through the Hansen years by Robert W. Topping",
+    "subjec": "Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/kmag",
+    "pointer": 274,
+    "title": "Krannert alumni bulletin, winter 1973",
+    "date": "",
+    "descri": "",
+    "subjec": "Krannert Graduate School of Industrial Administration.; Management --Periodicals.",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 35022,
+    "title": "Board of Trustees minutes, 2010 Apr. 08 (Academic Affairs Committee)",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 47311,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13519,
+    "title": "Sixth meeting of the 1997-1998 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 40402,
+    "title": "Academic and Student Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/kmag",
+    "pointer": 1628,
+    "title": "Krannert portfolio, fall 1991",
+    "date": "",
+    "descri": "",
+    "subjec": "Krannert Graduate School of Management.; Management --Periodicals.",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 40799,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 15646,
+    "title": "Fifth meeting of the 2000-2001 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 42908,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 17764,
+    "title": "Administrative information regarding the 2006-2007 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua175",
+    "pointer": 17184,
+    "title": "Purdue University Bulletin 1987-89",
+    "date": "",
+    "descri": "Purdue University course listings for 1987, 1988, and 1989.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 11810,
+    "title": "Sixth meeting of the 1993-1992 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 4900,
+    "title": "Board of Trustees minutes, 1985 Jan. 25",
+    "date": "",
+    "descri": "33",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 53472,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 36004,
+    "title": "Board of Trustees minutes, 2010 Apr. 09",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University. Board of Trustees; Purdue University--History",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19877,
+    "title": "Seventh meeting of the 2010-2011 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua35",
+    "pointer": 1642,
+    "title": "Annual Report of Purdue University",
+    "date": "",
+    "descri": "Annual report of the president 1954.",
+    "subjec": "Purdue University. Periodicals",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13930,
+    "title": "Administrative information regarding the 1996-1997 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 7209,
+    "title": "Fifth meeting of the 1980-1981 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19498,
+    "title": "Sixth meeting of the 2008-2009 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 11240,
+    "title": "Second meeting of the 1991-1992 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 12778,
+    "title": "Administrative information regarding the 1993-1994 University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20458,
+    "title": "Second meeting of the 2011-2012 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 20076,
+    "title": "Fifth meeting of the 2010-2011 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 13548,
+    "title": "First meeting of the 1997-1998 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 2800,
+    "title": "Fifth meeting of the 1971-1972 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19118,
+    "title": "Sixth meeting of the 2007-2008 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 45231,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 11439,
+    "title": "Sixth meeting of the 1992-1993 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 24690,
+    "title": "Fourth meeting of the 2019-2020 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Universities and Colleges",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 8565,
+    "title": "Sixth meeting of the 1985-1986 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 41397,
+    "title": "Academic Affairs Committee Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/bot",
+    "pointer": 48504,
+    "title": "Stated Meeting Minutes",
+    "date": "",
+    "descri": "",
+    "subjec": "Administration; Education; Purdue University; Purdue University. Board of Trustees; Universities and Colleges; Minutes (administrative records); Documents",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 19325,
+    "title": "Fifth meeting of the 2007-2008 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   },
+   {
+    "term": "psychological sciences",
+    "collection": "/ua8",
+    "pointer": 10491,
+    "title": "Special meeting of the 1989-1990 Purdue University Senate",
+    "date": "",
+    "descri": "",
+    "subjec": "Purdue University",
+    "filetype": "cpd"
+   }
+  ],
+  "downloaded": [
+   {
+    "idx": "e000",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3842/full/700,/0/default.jpg",
+    "caption": "psd/3842  Professor conducting test",
+    "size": [
+     699,
+     606
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e000.jpg"
+   },
+   {
+    "idx": "e001",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3840/full/700,/0/default.jpg",
+    "caption": "psd/3840  Man undergoing testing procedure",
+    "size": [
+     699,
+     738
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e001.jpg"
+   },
+   {
+    "idx": "e002",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3843/full/700,/0/default.jpg",
+    "caption": "psd/3843  Man sitting in model car seat",
+    "size": [
+     699,
+     606
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e002.jpg"
+   },
+   {
+    "idx": "e003",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3834/full/700,/0/default.jpg",
+    "caption": "psd/3834  Student studying child behavior",
+    "size": [
+     699,
+     605
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e003.jpg"
+   },
+   {
+    "idx": "e004",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3835/full/700,/0/default.jpg",
+    "caption": "psd/3835  Professor supervising movement test",
+    "size": [
+     699,
+     604
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e004.jpg"
+   },
+   {
+    "idx": "e005",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3836/full/700,/0/default.jpg",
+    "caption": "psd/3836  Two men in testing procedure",
+    "size": [
+     699,
+     603
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e005.jpg"
+   },
+   {
+    "idx": "e006",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3837/full/700,/0/default.jpg",
+    "caption": "psd/3837  People using equipment in laboratory",
+    "size": [
+     699,
+     605
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e006.jpg"
+   },
+   {
+    "idx": "e007",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3838/full/700,/0/default.jpg",
+    "caption": "psd/3838  Two men in testing procedure",
+    "size": [
+     699,
+     603
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e007.jpg"
+   },
+   {
+    "idx": "e008",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3839/full/700,/0/default.jpg",
+    "caption": "psd/3839  Man conducting animal research",
+    "size": [
+     699,
+     727
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e008.jpg"
+   },
+   {
+    "idx": "e009",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3844/full/700,/0/default.jpg",
+    "caption": "psd/3844  Professor conducting polygraph study",
+    "size": [
+     700,
+     601
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e009.jpg"
+   },
+   {
+    "idx": "e010",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3697/full/700,/0/default.jpg",
+    "caption": "psd/3697  Working in laboratory",
+    "size": [
+     700,
+     605
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e010.jpg"
+   },
+   {
+    "idx": "e011",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/pufaculty/727/full/700,/0/default.jpg",
+    "caption": "pufaculty/727  Jeffrey D. Karpicke teaching class",
+    "size": [
+     700,
+     498
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e011.jpg"
+   },
+   {
+    "idx": "e018",
+    "url": "https://earchives.lib.purdue.edu/digital/iiif/earhart/1498/full/700,/0/default.jpg",
+    "caption": "earhart/1498  Telegram, 1932 May 24, Berlin, to Miss Earhart, Lo",
+    "size": [
+     700,
+     583
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e018.jpg"
+   },
+   {
+    "idx": "e027",
+    "url": "https://earchives.lib.purdue.edu/utils/getthumbnail/collection/ua8/id/9054",
+    "caption": "ua8/9054  Administrative information regarding the 1985-1986",
+    "size": [
+     157,
+     120
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\earch5\\e027.jpg"
+   }
+  ]
+ },
+ "pages": {
+  "pages": [
+   {
+    "url": "https://www.purdue.edu/caps/about/hours-and-locations.php",
+    "status": 200,
+    "title": "Hours & Locations | Counseling & Psychological Services",
+    "n_img": 6,
+    "psyc_mentions": []
+   },
+   {
+    "url": "https://www.purdue.edu/caps/",
+    "status": 200,
+    "title": "Home | Counseling & Psychological Services",
+    "n_img": 12,
+    "psyc_mentions": []
+   },
+   {
+    "url": "https://hhs.purdue.edu/psy/",
+    "status": 200,
+    "title": "Psychological Sciences - College of Health and Human Sciences",
+    "n_img": 11,
+    "psyc_mentions": [
+     "m coordinator Kimberly Haskett, khaskett@purdue.edu . Contact Us Purdue University Department of Psychological Sciences 703 Third Street West Lafayette, IN 47907 (765) 494-6061 (765) 496-1264 psych-dept@purdue.edu Departmental Resources View"
+    ]
+   },
+   {
+    "url": "https://hhs.purdue.edu/psy/undergraduate-research-opportunities/",
+    "status": 200,
+    "title": "Undergraduate Research Opportunities - College of Health and Human Sciences",
+    "n_img": 2,
+    "psyc_mentions": [
+     "rature reviews, and writing related to ongoing research in the lab. In addition to attending lab meetings (in-person in PSYC 2193; approximately 1 hour each week), undergraduate RAs are expected to work an average of 3 hours for each credit of PSY 390 (i.e., 3 credits = an average of",
+     "4 students Contact Information Andy Jeesu Kim / Attention, Affect, & Aging Lab E-mail: andyjkim@purdue.edu Office: 3186 PSYC Additional Comments We require a commitment of at least 2 credits per semester (6 hours per week). To apply, please send me an email with a cover letter detail",
+     "nformation Hongmi Lee / Lee Memory and Cognition Lab E-mail: LeeMemoryAndCognitionLab@gmail.com Phone: N/A Office: 3160 PSYC Additional comments We require a commitment of at least 2 credits per semester (6 hours per week). To apply, please send an email to LeeMemoryAndCognitionLab@g",
+     "d; interest and curiosity about research are required. Research Setting The SLAP Lab is located on the 3rd floor of the Psychological Sciences Building and the 3rd floor of Pierce Hall. One space is designed to collect data from up to 8 participants at a time. Student research assistants in this space will gai"
+    ]
+   },
+   {
+    "url": "https://hhs.purdue.edu/psy/about/",
+    "status": 200,
+    "title": "About HHS - College of Health and Human Sciences",
+    "n_img": 5,
+    "psyc_mentions": []
+   },
+   {
+    "url": "https://hhs.purdue.edu/psy/contact/",
+    "status": 200,
+    "title": "Contact Us - College of Health and Human Sciences",
+    "n_img": 2,
+    "psyc_mentions": []
+   },
+   {
+    "url": "https://catalog.purdue.edu/preview_entity.php?catoid=7&ent_oid=1777",
+    "status": 202
+   }
+  ],
+  "downloaded": [
+   {
+    "idx": "p001",
+    "url": "https://www.purdue.edu/caps/images/_hero/caps-student-walking-hero-640x360.jpg",
+    "caption": "www.purdue.edu | ",
+    "size": [
+     640,
+     360
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p001.jpg"
+   },
+   {
+    "idx": "p002",
+    "url": "https://www.purdue.edu/caps/images/_hero/caps-two-girls-talking-hero-640x360.jpg",
+    "caption": "www.purdue.edu | ",
+    "size": [
+     640,
+     360
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p002.jpg"
+   },
+   {
+    "idx": "p003",
+    "url": "https://www.purdue.edu/caps/images/_hero/caps-website-hero-resize-template50-640x360.jpg",
+    "caption": "www.purdue.edu | ",
+    "size": [
+     640,
+     360
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p003.jpg"
+   },
+   {
+    "idx": "p004",
+    "url": "https://www.purdue.edu/caps/images/caps-hours-locations-purdue-arch.jpg",
+    "caption": "www.purdue.edu | Iron arch reading \"PURDUE\" on a stone pillar marked \"Class of 1958,\" with a red-",
+    "size": [
+     1200,
+     2133
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p004.jpg"
+   },
+   {
+    "idx": "p006",
+    "url": "https://www.purdue.edu/caps/images/_hero/three-girls-fountian-run.jpg",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     1920,
+     1080
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p006.jpg"
+   },
+   {
+    "idx": "p007",
+    "url": "https://www.purdue.edu/caps/images/_hero/three-girls-fountian-run-640x360.jpg",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     640,
+     360
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p007.jpg"
+   },
+   {
+    "idx": "p008",
+    "url": "https://www.purdue.edu/caps/images/_modules/featured/purdue-uwill-fall24-2.png",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     1000,
+     1000
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p008.png"
+   },
+   {
+    "idx": "p009",
+    "url": "https://www.purdue.edu/caps/images/_modules/featured/tao-bg.png",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     800,
+     800
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p009.png"
+   },
+   {
+    "idx": "p010",
+    "url": "https://www.purdue.edu/caps/images/_modules/featured/caps-talk-carousel_20230818-1.jpg",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     800,
+     800
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p010.jpg"
+   },
+   {
+    "idx": "p011",
+    "url": "https://www.purdue.edu/caps/images/_modules/featured/resources-guide.jpg",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     800,
+     800
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p011.jpg"
+   },
+   {
+    "idx": "p012",
+    "url": "https://www.purdue.edu/caps/images/_hero/caps-field-of-memories-memorial-mall-fall2023-ag-17.jpg",
+    "caption": "www.purdue.edu | css",
+    "size": [
+     1920,
+     1080
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p012.jpg"
+   },
+   {
+    "idx": "p013",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/DepartmentReseartch_AAT0315-3x2-1.png",
+    "caption": "hhs.purdue.edu | ",
+    "size": [
+     960,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p013.png"
+   },
+   {
+    "idx": "p014",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/CommunityEngagement_RJM2995-3x2-1.png",
+    "caption": "hhs.purdue.edu | ",
+    "size": [
+     960,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p014.png"
+   },
+   {
+    "idx": "p015",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/Hero_CFJ7328-FullRes-3x1-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p015.png"
+   },
+   {
+    "idx": "p016",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/UndergradPrograms_AAD4198-3x2-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     960,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p016.png"
+   },
+   {
+    "idx": "p017",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/GradPrograms_CFJ7096-FullRes-3x2-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     960,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p017.png"
+   },
+   {
+    "idx": "p018",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/Background_CFJ6985-FullRes-16x4-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     480
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p018.png"
+   },
+   {
+    "idx": "p022",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/11/ConnectWithUs-16x4-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     480
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p022.png"
+   },
+   {
+    "idx": "p023",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/10/HHS-Undergrad-Scholarships-Hero-DJI-0060-2-copy-7x1-1.jpg",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     300
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p023.jpg"
+   },
+   {
+    "idx": "p024",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/10/Hero-5D4_7105-3x1-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     640
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p024.png"
+   },
+   {
+    "idx": "p025",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/10/HHS-AboutL2-2ndBlock-JAU5566-2x1-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     660,
+     440
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p025.png"
+   },
+   {
+    "idx": "p026",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2025/02/BP5_8316-1920x1280-1.jpg",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     1280
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p026.jpg"
+   },
+   {
+    "idx": "p027",
+    "url": "https://hhs.purdue.edu/wp-content/plugins/purdue-blocks/src/img/concrete.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     1080
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p027.png"
+   },
+   {
+    "idx": "p028",
+    "url": "https://hhs.purdue.edu/wp-content/uploads/2021/10/HHS-Contact-Hero-RJM5210-2x1-1.png",
+    "caption": "hhs.purdue.edu | css",
+    "size": [
+     1920,
+     960
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch5\\pages\\p028.png"
+   }
+  ]
+ }
+}

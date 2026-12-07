@@ -1376,5 +1376,10 @@
    "status": 302,
    "location": "https://hhs.purdue.edu/psy/undergraduate-research-opportunities/"
   }
- ]
+ ],
+ "wayback": {
+  "homepages": 43,
+  "image_hits": 71,
+  "downloaded": 41
+ }
 }
