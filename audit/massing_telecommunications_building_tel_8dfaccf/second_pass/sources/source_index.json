@@ -1,0 +1,173 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "generated_on": "2026-12-07",
+  "coverage_summary": {
+    "north_facade": "fully verified (leaf-off Apr 2026 from 5 camera stations)",
+    "east_facade": "fully verified (Apr 2026 NE + Aug 2019/2018 frontal & obliques)",
+    "south_facade": "fully verified (4 University St obliques + Current ortho confirming cream horizontally-ribbed expansion wall + SE brick bay)",
+    "west_facade": "fully verified (leaf-off Apr 2026 NW & West obliques from 3 camera stations)",
+    "roof_and_plan": "fully verified (Indiana Current Imagery orthophoto + Purdue GIS FID 199 + 2018 3DEP LiDAR)"
+  },
+  "sources": [
+    {
+      "file": "indiana_current_ortho_tel.jpg",
+      "bytes": 118230,
+      "sha256": "3bf3c25f540e75f87d433131e7c75030a649d1a9d68e0ed5a9ab464ce222a4a2",
+      "provider": "Indiana GIO DynamicWebMercator Indiana_Current_Imagery (2023/Current)",
+      "source_date": "2023-2025",
+      "retrieved_date": "2026-12-07",
+      "role": "Overhead roof & plan verification (bright TPO roof, 6x 3-fan RTUs/condensers, curved east lobe, cream south expansion wall)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer"
+    },
+    {
+      "file": "sv_01_east_entry_frontal.jpg",
+      "bytes": 208581,
+      "sha256": "34f2ac88670dfec4b7cf8b2717cb1bdf6aee8dde92d37aacc340c13bf539c024",
+      "provider": "Google Street View pano pf3ue6qhCNHOtheywQ2qJw yaw=272 pitch=6 fov=75",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East facade main entrance doors, sidelight signage, curved diaper brick, NE glass stair tower",
+      "url": "https://www.google.com/maps/@40.4260098,-86.9166899"
+    },
+    {
+      "file": "sv_02_east_stair_tower_ne.jpg",
+      "bytes": 171185,
+      "sha256": "ac5fcf5e103c94a65a78a7492bf4687406a762354406772cdff160af68a53837",
+      "provider": "Google Street View pano oFiYaBrALwcA4cTny6_clA yaw=248 pitch=8 fov=70",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "NE-East oblique: 5x9 East / 3x9 North dark-bronze glass stair tower, internal teal steel switchback stair, recessed entry",
+      "url": "https://www.google.com/maps/@40.426114,-86.916689"
+    },
+    {
+      "file": "sv_03_ne_corner_2026.jpg",
+      "bytes": 148821,
+      "sha256": "7aad6e1241a115583ef6cedf9940a64e38b4410d9e1083f4b1fee698d8b82d3a",
+      "provider": "Google Street View pano JYwHSy6HTLU5eesONy7J-Q yaw=232 pitch=6 fov=70",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "NE corner oblique (leaf-off): full curved east wall, NE glass stair tower, NE brick pier, North facade",
+      "url": "https://www.google.com/maps/@40.426230,-86.916667"
+    },
+    {
+      "file": "sv_04_north_east_oblique.jpg",
+      "bytes": 202159,
+      "sha256": "3db44ebda55215e6b7202b77ee5103e610639c1b72091049d4f708bd6934197a",
+      "provider": "Google Street View pano VDjha4chHhFYHxcM6EiKUA yaw=208 pitch=6 fov=75",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "North-East oblique (leaf-off): NE diaper brick pier, 14-bay recessed L1 ribbon glazing, 3 L2 2x2 windows, 3 concrete areaway grates",
+      "url": "https://www.google.com/maps/@40.426193,-86.916908"
+    },
+    {
+      "file": "sv_05_north_center_2026.jpg",
+      "bytes": 180758,
+      "sha256": "2b34413c075122729e22fac4048e876d430c9a977ba1064073307c63b1e079f7",
+      "provider": "Google Street View pano qh-w_elYAdZhQWJxN375YQ yaw=180 pitch=7 fov=85",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "North facade frontal (leaf-off): full central recessed bay, 14x3 ribbon curtain wall, 3 L2 2x2 square windows, 3 basement grates",
+      "url": "https://www.google.com/maps/@40.426199,-86.917020"
+    },
+    {
+      "file": "sv_06_north_west_oblique.jpg",
+      "bytes": 165231,
+      "sha256": "ac6812b510721e0d4b6cb6806e59258e036624ece799f3e74d6b51015fd53aff",
+      "provider": "Google Street View pano xtmNDEfWEfjnCDJzI_IiQA yaw=152 pitch=6 fov=75",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "North-West oblique (leaf-off): NW projecting diaper brick pier, north ribbon glazing, L2 windows",
+      "url": "https://www.google.com/maps/@40.426202,-86.917139"
+    },
+    {
+      "file": "sv_07_nw_corner_oblique.jpg",
+      "bytes": 123878,
+      "sha256": "48bbaa5a35589ddc74166ef852d41de38135e35fac50dd32395b3b92b94e10ff",
+      "provider": "Google Street View pano FBKbT2_AyllpzbiXt7KBzw yaw=135 pitch=6 fov=70",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "NW corner oblique (leaf-off): projecting NW pier with raised parapet, recessed NW corner bay with fire bell, West wall L2 windows",
+      "url": "https://www.google.com/maps/@40.426205,-86.917257"
+    },
+    {
+      "file": "sv_08_west_nw_oblique.jpg",
+      "bytes": 134961,
+      "sha256": "350c06dad96726419c7707205f80d4e99301db71e4370e199d30cfc54e362b31",
+      "provider": "Google Street View pano Gw2ENOndhpalc7zFhPKySw yaw=124 pitch=5 fov=65",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "West facade full oblique (leaf-off): 3 L2 2x2 windows, L1 service steel door, small L1 rectangular window, SW recessed loading vestibule, roof camera",
+      "url": "https://www.google.com/maps/@40.426206,-86.917374"
+    },
+    {
+      "file": "sv_09_west_far_oblique.jpg",
+      "bytes": 162027,
+      "sha256": "e1fc7cd506f845845351a6a313ad6199f7abdf2f840e6d1c28ac0f1fb082148b",
+      "provider": "Google Street View pano luouGVECh-2b3vyaUVkyxg yaw=117 pitch=5 fov=55",
+      "source_date": "2026-04",
+      "retrieved_date": "2026-12-07",
+      "role": "West facade context view from further west on 2nd St (leaf-off)",
+      "url": "https://www.google.com/maps/@40.426208,-86.917492"
+    },
+    {
+      "file": "sv_11_se_corner_close.jpg",
+      "bytes": 206490,
+      "sha256": "0d1eb1920dbe5e74255a076dd537522a8c22ddb3a8a9f838ed0c02515305b296",
+      "provider": "Google Street View pano _Wc10gijb4RONfsfY2lcSg yaw=296 pitch=6 fov=75",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "SE corner close oblique: curved east diaper brick meeting SE projecting brick pier with 2 stacked 2x2 windows + cream south expansion wall",
+      "url": "https://www.google.com/maps/@40.425908,-86.916689"
+    },
+    {
+      "file": "sv_12_se_south_oblique.jpg",
+      "bytes": 181778,
+      "sha256": "d7eec0c33f08397a6fcf09ef54b9b44fa7bd2cbbdeb6fbe5c678b9b469132f43",
+      "provider": "Google Street View pano zwlmtObQcckfzEbSl0mcQA yaw=312 pitch=5 fov=70",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "SE-South oblique: full cream horizontally-ribbed precast expansion wall (9 horizontal reveals, zero windows) + SE brick pier + SW brick yard",
+      "url": "https://www.google.com/maps/@40.425811,-86.916688"
+    },
+    {
+      "file": "sv_13_south_se_wide.jpg",
+      "bytes": 146786,
+      "sha256": "2276649650d91448291f616bfc46b13c44aa346068485485bada5d9da4455937",
+      "provider": "Google Street View pano df9k2NC3pV6t2KkYXFnxmg yaw=322 pitch=5 fov=65",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "South facade wide oblique across south parking lot showing full cream expansion wall & SE stacked windows",
+      "url": "https://www.google.com/maps/@40.425720,-86.916686"
+    },
+    {
+      "file": "sv_14_south_far_se.jpg",
+      "bytes": 160797,
+      "sha256": "16527ad66d0bbd492434855a75534e9aeedef0cfde4851141dd6a12843ff4977",
+      "provider": "Google Street View pano uhB7ehFPaSQoUJD8ot96fQ yaw=328 pitch=4 fov=55",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "South facade distant oblique from N University St",
+      "url": "https://www.google.com/maps/@40.425630,-86.916685"
+    },
+    {
+      "file": "sv_15_east_2018_closeup.jpg",
+      "bytes": 174210,
+      "sha256": "bc443ca08bc203d1cd725b2e89e68d6004ef29906549c47b2abad6462312bbb5",
+      "provider": "Google Street View pano 2eh0afOjVezO5w3hEf_M4A yaw=272 pitch=8 fov=65",
+      "source_date": "2018-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East facade alternate unobstructed view of recessed entry, stair tower, curved brick parapet",
+      "url": "https://www.google.com/maps/@40.426010,-86.916648"
+    },
+    {
+      "file": "sv_18_se_close_zoom.jpg",
+      "bytes": 182549,
+      "sha256": "9de9cd1cc285c47b6046b55544ceb7e7f9cc3c92771dfdbf3007b9a22e3a386c",
+      "provider": "Google Street View pano zwlmtObQcckfzEbSl0mcQA yaw=316 pitch=6 fov=45",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "Zoomed South & SE facade detail showing 9 horizontal reveal grooves on cream precast expansion wall",
+      "url": "https://www.google.com/maps/@40.425811,-86.916688"
+    }
+  ]
+}
