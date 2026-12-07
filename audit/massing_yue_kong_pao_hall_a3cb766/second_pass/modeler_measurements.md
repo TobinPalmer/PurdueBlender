@@ -17,6 +17,9 @@ Modeler: Opus conversation 84a9606f-6b7f-4dad-9dd0-395bbd8b1654. Evidence gather
 
 ## 2. Massing from LiDAR (measured)
 
+**Superseded (invalid):** the face, height-band and equipment values in this section came from
+`tools/lidar_massing.py`, which has a Douglas-Peucker bug. Use sections 6 and 7 instead.
+
 Source: Indiana 2018 3DEP QL2 LiDAR (tiles in2018_29951880_12, in2018_30001880_12, flown 2018-04-20), cropped by
 the lead to `cache/<id>/refs/helper_geo/pao_lidar_cropped.npz`. Method: `tools/lidar_profiles.py` and
 `tools/lidar_massing.py` (max and median of first returns in 1 m cells, profiles along u and v, run-length face
@@ -129,3 +132,61 @@ Builder: `modular/buildings/second_pass/build_massing_yue_kong_pao_hall_a3cb766_
 - **North side, dock, canopy, kiln shed, screen wall:** lead plans + LiDAR outlines; all openings there are
   **estimates**. The dock reaches local y -506.3, outside the manifest bound -507.40 (LiDAR 5 m structure
   and the lead's plan put the C10 dock there).
+
+## 7. LiDAR refinements folded into r01 before its first build (supersede section 6 where they differ)
+
+The builder committed in 4c6d5fc6 was never built. These edits were made in the working builder, checked with a
+dry run plus `tools/diag_lidar_diff.py`, and then copied over the `*_r01.py` files, so r01 is the first build and
+includes them. Builder sha12: main 613ce207770b, part2 25d33d985aba, part3 5f174f54b129.
+
+**Method.** `tools/lidar_grid.py` at 0.5 m (max and median first-return height above grade in each cell), read
+along u and v profiles. Edge rule: taking the max in each cell pushes an apparent face 0.25-0.5 m outward, so the
+face is placed inside the last mixed cell. Rooftop objects come from `tools/lidar_roof_objects.py` (see its
+docstring: cells more than 0.5 m above the deck inside each roof polygon shrunk by 0.8 m; 4-connected clusters of
+at least 2 cells). Check: `tools/diag_lidar_diff.py` (model top surface vs LiDAR in 1 m cells, OVER/UNDER flags as
+in its docstring). Positions are +-0.3 m (registration plus cell size); heights +-0.15 m.
+
+| Diag (cells with LiDAR or model > 2 m: 5254) | builder 4c6d5fc6 | r01 (folded) |
+|---|---|---|
+| \|model - LiDAR median\| < 0.3 m | 79.4 % | 82.9 % |
+| < 0.5 m / < 1.0 m | 82.4 / 85.7 % | 85.6 / 87.5 % |
+| OVER clusters (model mass LiDAR does not see) | 3 (south-roof duct, fake AHU, NW 6 x 5 m unit) | 0 |
+| UNDER clusters (LiDAR mass the model lacks) | 3 | 3, all outside the footprint |
+
+Diag output: `cache/<id>/scratch/diag_lidar_r01.txt` (4c6d5fc6) and `diag_lidar_r01_folded.txt`. The three
+UNDER clusters (u -4..-1 / v 56-61, ~1 m; u -4..-2 / v 1-3; u 7-10 / v 2-4, 3-7 m) lie outside the building
+outline; I read them as trees or shrubs (**estimate**, not checked against photos).
+
+**Faces (grid frame u, v; measured by the edge rule):**
+- Box A (21.0 / 21.4 m): north face v 37.45 (was 37.9); the bump at the west end runs to v 41.0, east face u 32.0.
+- Fly tower (23.5 / 24.5 m): u 59.5-85.65, v 24.38-37.6 (was east 86.1, north 37.9).
+- Box C (13.48 / 13.92 m): u 62.0-85.0, v 6.65-24.6 (south face was 7.0). The notch at v < 13.5, where the west
+  face reads about 62.5, is not modelled.
+- South wing: a raised deck at 11.72 m around box C (south and east sides); LiDAR medians 11.71-11.74, which
+  matches the lead's "SE strip at 11.74 m". Its outline is the parapet inner ring east of u 62.0, minus box C.
+
+**Rooftop objects (LiDAR clusters; tops are the cluster max height):**
+- Main roof (deck 15.59): 7 units, 1-2.5 m across, tops 16.6-17.95 (u 8-37, v 44-50, plus one at u 53.6,
+  v 45.1), 11 small vents (tops 16.43-16.74), and 3 steel stacks 0.3 m square to 19.05 m at u 36.25-37.75,
+  v 47.85-48.75.
+- Box A: 2 vents at u 38.0-39.5, v 31.0-33.5, tops 22.38 / 22.15 (the lead README says 2 small vents, top 22.38).
+- NW roof (deck 10.7): 8 objects, tops 11.2-15.1 (u -0.3 to 8.0, v 51.6-59.0). NE roof: 5 units, tops 11.55-11.7.
+- South roof: a hatch at u 46.5-47.5, v 14.5-15.5, top 11.55. White ducts (the lead README says "white
+  rectangular HVAC ductwork"): one E-W duct at u 56.5-62.0, v 10.6-13.5, and one N-S duct at u 56.2-58.5,
+  v 13.5-17.0, both z 11.3-12.2, on 8 posts; an air-handling unit at u 56.0-60.3, v 17.0-24.4, top 13.2. These
+  replace the duct at u 57.8-60.2, v 12-24.4, z 12-13.4, which the diag flagged OVER.
+- Removed: the 4c6d5fc6 roof-equipment boxes that the LiDAR does not show.
+
+**Knock-on change:** the 7 L3 office windows on the step wall (v 24.4) moved from u 20 + 6k to u 18.5 + 6k
+(18.5-54.5) so that they clear the AHU at u 56. They stay inside the lead's office segment (u about 16.2-59.6).
+The window positions are an **estimate** (the lead gives the count, not the spacing).
+
+**Seen in the LiDAR but not modelled (open):**
+- A thin element about 4.4 m tall at v 61.5-62.5, u -0.5 to 5.5, north of the NW block, with returns 5.2 m
+  below grade just north of it (v 62.5-64); possibly a stair or areaway wall. There is no north photo, so it is
+  left out.
+- Returns at about 1.2 m inside the NW roof at u 0.5-1.5, v 55-56.5 (possibly a skylight), and a small low patch
+  on the main roof at u 2.0-2.5, v 45.5-46.0.
+- SE corner wedge at u 88-89.1, v 24.4-27.5: the LiDAR reads about 12 m there (about 8 m at u 89-89.5), not the
+  main band's 15.6 / 16.3; the main band's east parapet there is at u 87.5-88.0. To check against photo P3 in
+  the matched renders before changing.

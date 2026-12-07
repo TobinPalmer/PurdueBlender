@@ -153,6 +153,18 @@ def south_roof(C):
     K.bm_prism(bm, ring(-0.2, vN + 0.1), z - 0.05, z + 0.04)
     A.add_mesh('YKPAO_SouthWing_Deck', bm, [A.mat('roof_white')])
 
+    # r02: raised deck strip between box C and the south/SE parapets, top 11.72 (LiDAR medians 11.71-11.74,
+    # lead README 4.1 "SE strip at 11.74 m"): parapet inner ring east of box C's west face, minus box C
+    inner = ring(-th, vN)
+    uw, ue, vs = C['BOXC'][0][0], C['BOXC'][1][0], C['BOXC'][0][1]
+    k = max(i for i in range(n - 2) if inner[i][0] <= uw)
+    (x0, y0), (x1, y1) = inner[k], inner[k + 1]
+    apron = ([(uw, y0 + (y1 - y0) * (uw - x0) / (x1 - x0))] + [inner[i] for i in range(k + 1, n - 1)]
+             + [(ue, vN), (ue, vs), (uw, vs)])
+    bm = bmesh.new()
+    K.bm_prism(bm, apron, z - 0.05, 11.72)
+    A.add_mesh('YKPAO_SouthWing_RaisedDeck', bm, [A.mat('roof_white')])
+
     def open_ring(name, outer, inner, z0, z1, mat, bottom):
         bm = bmesh.new()
         ob_ = [bm.verts.new((x, y, z0)) for x, y in outer]
