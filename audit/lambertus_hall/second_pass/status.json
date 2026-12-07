@@ -2,9 +2,11 @@
   "building_id": "lambertus_hall",
   "rank": 10,
   "agent_conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
+  "mode": "exterior_and_interior",
+  "interior_status": {"level": "complete", "summary": "r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). Renders pending (paused).", "evidence": ["BSA project-story plans A-F", "Ennead and BSA interior photos", "BEP page"], "checked_revision": null},
   "phase": "building",
-  "current_revision": null,
-  "current_asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
+  "current_revision": "r01",
+  "current_asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": 0.0,
@@ -14,6 +16,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T06:25:59Z",
-  "mode": "exterior_and_interior"
+  "updated_at": "2026-12-07T15:12:00Z"
 }

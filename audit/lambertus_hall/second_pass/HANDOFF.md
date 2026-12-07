@@ -3,14 +3,31 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
+## Paused 2026-12-07 15:09Z (coordinator pause for the laptop restart)
+
+- **Built:** r01 at 15:01Z (exit 0). Asset `modular/buildings/lambertus_hall.blend` is r01.
+  - SHA-256 `8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820`, 586,868 bytes.
+  - Build log: objects 506, mesh_objects 505, rooms 143, libraries 0, brushes 0, scenes [Building_lambertus_hall], bounds (−4.371, −34.197, 0) .. (24.6, 35.736, 23.5).
+  - Cache copy: `cache/lambertus_hall/assets/r01_8719cf4c06ec.blend`.
+  - Builder copy: `modular/buildings/build_lambertus_hall_second_pass_r01.py`.
+- **Not done (killed while it waited for a Blender slot):** fresh-open check, brush scan, official renders, extra renders, comparisons. No r01 render output exists yet.
+- **Re-run first:** `powershell -NoProfile -ExecutionPolicy Bypass -File audit\lambertus_hall\second_pass\tools\run_rev.ps1 -Rev r01 -SkipBuild`. It skips the build and re-checks the SHA on disk (it must still be 8719cf4c…).
+- **Then:**
+  - fill the `@...@` placeholders in `change_log.md`;
+  - update status.json (phase in_review) and commit;
+  - spawn the primary reviewer (`tools/make_reviewer_prompt.py r01 <sha> primary review_r01`).
+- No reviewer has been spawned yet, so there is no reviewer conversation to resume.
+
 ## State
 
-- **Phase: building.** Research is done and written up:
+- **Phase: building (r01 built, renders pending).** Research is done and written up:
   - dossier second-pass section in `research/second_pass/buildings/lambertus_hall/README.md`
-  - `interior_layout.md`, `coverage_matrix.md`, `viewpoint_log.json` and `discrepancy_checklist.md` in the same folder
+  - `interior_layout.md` (now with the "Below grade (not modelled: sp_render ground constraint)" section), `coverage_matrix.md`, `viewpoint_log.json` and `discrepancy_checklist.md` in the same folder
   - `audit/lambertus_hall/second_pass/reference_index.json` and `sources/` (made by `tools/make_sources.py`)
 - **Baseline:** `baseline_next30/`. Base asset SHA `2dfe8e5e...7b4` (first pass, graded 8.0). It has no AssetRoot and a stray gp_draw brush-library link.
-- **Next:** build r01 with `modular/buildings/build_lambertus_hall_second_pass.py`, which rebuilds from factory settings, adds AssetRoot, and has no libraries.
+- **Pipeline tools:**
+  - `tools/run_rev.ps1`: build, fresh-open, brush scan, sp_render, render_extra, tojpg, sheets, comparisons.
+  - `tools/make_reviewer_prompt.py`: fills the template and pastes rules 1–13 verbatim from the brief.
 
 ## Key facts (details in the dossier)
 
