@@ -1,0 +1,54 @@
+{
+ "file": "mechanical_engineering.blend",
+ "collection_present": true,
+ "root_present": true,
+ "root_location": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "objects": 45,
+ "objects_unparented": [],
+ "mesh_faces": 30502,
+ "materials": [
+  "ME_SP_Brick_1930s_RedBrown",
+  "ME_SP_Brick_Gatewood_Red",
+  "ME_SP_Brick_Patterned_Panel",
+  "ME_SP_Copper_Patina_Gutter",
+  "ME_SP_Eave_Gutter_Dark",
+  "ME_SP_Engraved_Lettering",
+  "ME_SP_Entry_Glass_Warm",
+  "ME_SP_Glass_Block",
+  "ME_SP_Glass_BlueGray",
+  "ME_SP_Limestone_Smooth",
+  "ME_SP_Limestone_Weathered_Carved",
+  "ME_SP_Roof_Membrane_Dark",
+  "ME_SP_Roof_Membrane_Gray",
+  "ME_SP_Roof_Membrane_White",
+  "ME_SP_Roof_Tile_1932",
+  "ME_SP_Roof_Tile_Gatewood",
+  "ME_SP_Roof_Vent_Terracotta",
+  "ME_SP_Rooftop_Metal_Panel",
+  "ME_SP_Window_Frame_DarkBronze"
+ ],
+ "absolute_external_paths": [],
+ "linked_libraries": [],
+ "local_bounds_m": [
+  [
+   -55.175865173339844,
+   -35.694393157958984,
+   -0.10000000149011612
+  ],
+  [
+   62.784996032714844,
+   58.600364685058594,
+   23.299999237060547
+  ]
+ ],
+ "other_collections": {
+  "ME_Previous_Solid_Reference": 2,
+  "ME_R2_Archive_Unverified_FID108_Upper_Floors": 3,
+  "ME_Unregistered_Plan_Study": 36
+ },
+ "pass": true
+}

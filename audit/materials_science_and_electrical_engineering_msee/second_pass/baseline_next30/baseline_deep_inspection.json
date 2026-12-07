@@ -1,0 +1,1283 @@
+{
+ "scenes": [
+  [
+   "Scene",
+   "Scene Collection",
+   [
+    "Asset_materials_science_and_electrical_engineering_msee"
+   ]
+  ]
+ ],
+ "collections": [
+  [
+   "Asset_materials_science_and_electrical_engineering_msee",
+   1191,
+   [
+    "MSEE_SCHEMATIC_INTERIOR_NOT_AS_BUILT"
+   ]
+  ],
+  [
+   "MSEE_SCHEMATIC_INTERIOR_NOT_AS_BUILT",
+   9,
+   []
+  ]
+ ],
+ "libraries": [],
+ "images": [
+  [
+   "Render Result",
+   "",
+   "VIEWER",
+   false
+  ],
+  [
+   "Viewer Node",
+   "",
+   "VIEWER",
+   false
+  ]
+ ],
+ "groups": [
+  {
+   "group": "MSEE_mullion",
+   "n": 608,
+   "types": {
+    "MESH": 608
+   },
+   "bbox": [
+    [
+     -36.33,
+     36.32
+    ],
+    [
+     -39.28,
+     39.28
+    ],
+    [
+     1.12,
+     13.65
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_painted_metal"
+   ],
+   "verts": 4864
+  },
+  {
+   "group": "MSEE_window",
+   "n": 304,
+   "types": {
+    "MESH": 304
+   },
+   "bbox": [
+    [
+     -36.29,
+     36.29
+    ],
+    [
+     -39.25,
+     39.24
+    ],
+    [
+     1.16,
+     13.63
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_glazing"
+   ],
+   "verts": 2432
+  },
+  {
+   "group": "MSEE_sill",
+   "n": 208,
+   "types": {
+    "MESH": 208
+   },
+   "bbox": [
+    [
+     -36.12,
+     36.36
+    ],
+    [
+     -39.32,
+     39.31
+    ],
+    [
+     1.02,
+     12.17
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_cast_stone"
+   ],
+   "verts": 1664
+  },
+  {
+   "group": "MSEE_atrium_mullion",
+   "n": 8,
+   "types": {
+    "MESH": 8
+   },
+   "bbox": [
+    [
+     -19.07,
+     -7.99
+    ],
+    [
+     -17.87,
+     -4.37
+    ],
+    [
+     0.46,
+     8.66
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_painted_metal"
+   ],
+   "verts": 64
+  },
+  {
+   "group": "R2_MSEE_atrium_seat",
+   "n": 6,
+   "types": {
+    "MESH": 6
+   },
+   "bbox": [
+    [
+     -15.52,
+     -10.68
+    ],
+    [
+     -11.13,
+     -5.16
+    ],
+    [
+     1.74,
+     1.86
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_interior_accent"
+   ],
+   "verts": 48
+  },
+  {
+   "group": "R4_MSEE_skyway_guard_post",
+   "n": 5,
+   "types": {
+    "MESH": 5
+   },
+   "bbox": [
+    [
+     -12.79,
+     -12.71
+    ],
+    [
+     -8.5,
+     8.49
+    ],
+    [
+     6.2,
+     7.12
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_machine_graphite"
+   ],
+   "verts": 40
+  },
+  {
+   "group": "R6_MSEE_fanlight_spoke",
+   "n": 5,
+   "types": {
+    "CURVE": 5
+   },
+   "bbox": null,
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 0
+  },
+  {
+   "group": "MSEE_stringcourse",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     -37.15,
+     37.14
+    ],
+    [
+     -40.12,
+     40.11
+    ],
+    [
+     10.08,
+     10.32
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_cast_stone"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "MSEE_parapet_cap",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     -37.22,
+     37.21
+    ],
+    [
+     -40.19,
+     40.18
+    ],
+    [
+     14.99,
+     15.21
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_cast_stone"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "R4_MSEE_atrium_study_table",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     -13.66,
+     -12.94
+    ],
+    [
+     -7.0,
+     7.0
+    ],
+    [
+     1.14,
+     1.3
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_worktop"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "R4_MSEE_atrium_study_seat",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     -13.6,
+     -13.16
+    ],
+    [
+     -6.04,
+     6.04
+    ],
+    [
+     0.53,
+     1.01
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_machine_graphite"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "MSEE_interior_core",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     9.64,
+     17.06
+    ],
+    [
+     -13.62,
+     -5.61
+    ],
+    [
+     0.3,
+     13.93
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_schematic_interior"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "MSEE_interior_studio_partition",
+   "n": 4,
+   "types": {
+    "MESH": 4
+   },
+   "bbox": [
+    [
+     -11.93,
+     -11.81
+    ],
+    [
+     -10.82,
+     10.82
+    ],
+    [
+     0.3,
+     13.93
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_schematic_interior"
+   ],
+   "verts": 32
+  },
+  {
+   "group": "R2_MSEE_atrium_collaboration_table",
+   "n": 3,
+   "types": {
+    "MESH": 3
+   },
+   "bbox": [
+    [
+     -15.33,
+     -10.66
+    ],
+    [
+     -11.83,
+     -4.72
+    ],
+    [
+     2.29,
+     2.41
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_interior_wood"
+   ],
+   "verts": 24
+  },
+  {
+   "group": "R4_MSEE_atrium_vertical_light_baffle",
+   "n": 3,
+   "types": {
+    "MESH": 3
+   },
+   "bbox": [
+    [
+     -13.45,
+     -13.33
+    ],
+    [
+     -0.07,
+     0.07
+    ],
+    [
+     1.62,
+     8.98
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_interior_glow"
+   ],
+   "verts": 24
+  },
+  {
+   "group": "R2_MSEE_planter",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -15.69,
+     -14.97
+    ],
+    [
+     -16.75,
+     -5.5
+    ],
+    [
+     0.14,
+     0.82
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_site_stone"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "R2_MSEE_planter_soil",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -15.61,
+     -15.04
+    ],
+    [
+     -16.67,
+     -5.57
+    ],
+    [
+     0.8,
+     0.88
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_site_soil"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "R2_MSEE_low_shrub",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -15.65,
+     -15.01
+    ],
+    [
+     -16.6,
+     -5.64
+    ],
+    [
+     0.64,
+     1.32
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_site_plant"
+   ],
+   "verts": 172
+  },
+  {
+   "group": "R6_MSEE_entry_door_leaf",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -16.07,
+     -11.39
+    ],
+    [
+     -14.18,
+     -8.39
+    ],
+    [
+     0.54,
+     3.39
+    ]
+   ],
+   "mats": [
+    "R6_MSEE_entry_door_glass"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "R6_MSEE_entry_frame_vertical_+",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -13.87,
+     -11.38
+    ],
+    [
+     -14.29,
+     -11.25
+    ],
+    [
+     0.51,
+     3.42
+    ]
+   ],
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "R6_MSEE_entry_pull",
+   "n": 2,
+   "types": {
+    "MESH": 2
+   },
+   "bbox": [
+    [
+     -13.94,
+     -13.65
+    ],
+    [
+     -11.51,
+     -11.16
+    ],
+    [
+     1.69,
+     2.03
+    ]
+   ],
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "materials_science_and_electrical_engineering_msee_official_GIS_shell",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -37.09,
+     37.09
+    ],
+    [
+     -40.07,
+     40.06
+    ],
+    [
+     0.3,
+     15.0
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_facade"
+   ],
+   "verts": 16
+  },
+  {
+   "group": "MSEE_Max_W_Brown_two_story_glazed_atrium",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -20.57,
+     -6.49
+    ],
+    [
+     -19.71,
+     -2.53
+    ],
+    [
+     0.46,
+     8.66
+    ]
+   ],
+   "mats": [
+    "R5_MSEE_brown_atrium_glass"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "MSEE_primary_glazed_doors",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -14.88,
+     -12.18
+    ],
+    [
+     -12.74,
+     -9.5
+    ],
+    [
+     0.3,
+     3.4
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_glazing"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "materials_science_and_electrical_engineering_msee_flat_roof_surface",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -37.09,
+     37.09
+    ],
+    [
+     -40.07,
+     40.06
+    ],
+    [
+     14.9,
+     14.9
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_roofing"
+   ],
+   "verts": 4
+  },
+  {
+   "group": "MSEE_atrium_roof_monitor",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -11.15,
+     11.15
+    ],
+    [
+     14.4,
+     17.65
+    ],
+    [
+     15.12,
+     16.58
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_glazing"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "MSEE_schematic_floor",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -18.55,
+     18.55
+    ],
+    [
+     -20.83,
+     20.83
+    ],
+    [
+     0.35,
+     0.49
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_interior_floor"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "MSEE_building_identity_label",
+   "n": 1,
+   "types": {
+    "FONT": 1
+   },
+   "bbox": null,
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_painted_metal"
+   ],
+   "verts": 0
+  },
+  {
+   "group": "R2_MSEE_approach_apron",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -17.43,
+     -13.23
+    ],
+    [
+     -15.12,
+     -7.12
+    ],
+    [
+     0.02,
+     0.18
+    ]
+   ],
+   "mats": [
+    "R2_MSEE_site_paving"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "R4_MSEE_atrium_skyway_deck",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -13.58,
+     -12.63
+    ],
+    [
+     -9.0,
+     9.0
+    ],
+    [
+     6.09,
+     6.31
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_lab_stainless"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "R4_MSEE_atrium_skyway_glass_guard",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -12.81,
+     -12.74
+    ],
+    [
+     -9.0,
+     9.0
+    ],
+    [
+     6.4,
+     7.16
+    ]
+   ],
+   "mats": [
+    "R4_MSEE_screen_blue"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "R6_MSEE_entry_frame_vertical",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -16.19,
+     -16.02
+    ],
+    [
+     -8.53,
+     -8.37
+    ],
+    [
+     0.51,
+     3.42
+    ]
+   ],
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "R6_MSEE_entry_transom",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -16.16,
+     -11.41
+    ],
+    [
+     -14.26,
+     -8.4
+    ],
+    [
+     3.35,
+     3.44
+    ]
+   ],
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 8
+  },
+  {
+   "group": "R6_MSEE_entry_arched_head",
+   "n": 1,
+   "types": {
+    "CURVE": 1
+   },
+   "bbox": null,
+   "mats": [
+    "R6_MSEE_entry_frame"
+   ],
+   "verts": 0
+  },
+  {
+   "group": "MSEE_interior_floor",
+   "n": 1,
+   "types": {
+    "MESH": 1
+   },
+   "bbox": [
+    [
+     -19.29,
+     19.29
+    ],
+    [
+     -20.83,
+     20.83
+    ],
+    [
+     0.31,
+     0.45
+    ]
+   ],
+   "mats": [
+    "materials_science_and_electrical_engineering_msee_interior_floor"
+   ],
+   "verts": 8
+  }
+ ],
+ "root": null,
+ "parent_counts": {
+  "null": 1200
+ },
+ "n_objects": 1200,
+ "n_meshes": 1193,
+ "total_verts": 9704,
+ "materials": [
+  {
+   "name": "materials_science_and_electrical_engineering_msee_cast_stone",
+   "users": 216,
+   "base": [
+    0.48,
+    0.45,
+    0.39,
+    1.0
+   ],
+   "rough": 0.76,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD",
+    "TEX_NOISE",
+    "VALTORGB",
+    "BUMP"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_facade",
+   "users": 1,
+   "base": [
+    0.24,
+    0.085,
+    0.055,
+    1.0
+   ],
+   "rough": 0.84,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "NEW_GEOMETRY",
+    "TEX_NOISE",
+    "VALTORGB",
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "OUTPUT_MATERIAL",
+    "TEX_BRICK",
+    "VECT_MATH",
+    "VECT_MATH",
+    "VECT_MATH",
+    "SEPXYZ",
+    "COMBXYZ"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_glazing",
+   "users": 306,
+   "base": [
+    0.12,
+    0.19,
+    0.21,
+    1.0
+   ],
+   "rough": 0.21,
+   "transmission": 0.1,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_interior_floor",
+   "users": 2,
+   "base": [
+    0.38,
+    0.36,
+    0.33,
+    1.0
+   ],
+   "rough": 0.76,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_painted_metal",
+   "users": 617,
+   "base": [
+    0.095,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "rough": 0.31,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_roofing",
+   "users": 1,
+   "base": [
+    0.13,
+    0.15,
+    0.16,
+    1.0
+   ],
+   "rough": 0.82,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD"
+   ]
+  },
+  {
+   "name": "materials_science_and_electrical_engineering_msee_schematic_interior",
+   "users": 8,
+   "base": [
+    0.38,
+    0.36,
+    0.33,
+    1.0
+   ],
+   "rough": 0.76,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "TEX_COORD"
+   ]
+  },
+  {
+   "name": "R2_MSEE_interior_accent",
+   "users": 6,
+   "base": [
+    0.12,
+    0.34,
+    0.39,
+    1.0
+   ],
+   "rough": 0.42,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R2_MSEE_interior_wood",
+   "users": 3,
+   "base": [
+    0.35,
+    0.21,
+    0.11,
+    1.0
+   ],
+   "rough": 0.6,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R2_MSEE_site_paving",
+   "users": 1,
+   "base": [
+    0.31,
+    0.33,
+    0.33,
+    1.0
+   ],
+   "rough": 0.86,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R2_MSEE_site_plant",
+   "users": 2,
+   "base": [
+    0.1,
+    0.22,
+    0.13,
+    1.0
+   ],
+   "rough": 0.8,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R2_MSEE_site_soil",
+   "users": 2,
+   "base": [
+    0.19,
+    0.13,
+    0.08,
+    1.0
+   ],
+   "rough": 0.95,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R2_MSEE_site_stone",
+   "users": 2,
+   "base": [
+    0.55,
+    0.52,
+    0.44,
+    1.0
+   ],
+   "rough": 0.8,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R4_MSEE_interior_glow",
+   "users": 3,
+   "base": [
+    0.78,
+    0.65,
+    0.39,
+    1.0
+   ],
+   "rough": 0.54,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R4_MSEE_lab_stainless",
+   "users": 1,
+   "base": [
+    0.62,
+    0.67,
+    0.67,
+    1.0
+   ],
+   "rough": 0.3,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R4_MSEE_machine_graphite",
+   "users": 9,
+   "base": [
+    0.095,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "rough": 0.34,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R4_MSEE_screen_blue",
+   "users": 1,
+   "base": [
+    0.12,
+    0.42,
+    0.49,
+    1.0
+   ],
+   "rough": 0.32,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R4_MSEE_worktop",
+   "users": 4,
+   "base": [
+    0.42,
+    0.27,
+    0.16,
+    1.0
+   ],
+   "rough": 0.68,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R5_MSEE_brown_atrium_glass",
+   "users": 1,
+   "base": [
+    0.15,
+    0.23,
+    0.25,
+    1.0
+   ],
+   "rough": 0.2,
+   "transmission": 0.12,
+   "alpha": 1.0,
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "MIX_SHADER"
+   ]
+  },
+  {
+   "name": "R6_MSEE_entry_door_glass",
+   "users": 2,
+   "base": [
+    0.12,
+    0.16,
+    0.16,
+    1.0
+   ],
+   "rough": 0.2,
+   "transmission": 0.08,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "MIX_SHADER",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "R6_MSEE_entry_frame",
+   "users": 12,
+   "base": [
+    0.12,
+    0.14,
+    0.14,
+    1.0
+   ],
+   "rough": 0.34,
+   "transmission": 0.0,
+   "alpha": 1.0,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  }
+ ],
+ "cameras": [
+  "PreviewCamera_materials_science_and_electrical_engineering_msee"
+ ],
+ "lights": [
+  [
+   "PreviewLight_0_materials_science_and_electrical_engineering_msee",
+   "AREA",
+   23775.693359375
+  ],
+  [
+   "PreviewLight_1_materials_science_and_electrical_engineering_msee",
+   "AREA",
+   11887.8466796875
+  ]
+ ],
+ "world": "World"
+}

@@ -1,0 +1,27 @@
+{
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "rank": 40,
+  "agent_conversation_id": "84a9606f-6b7f-4dad-9dd0-395bbd8b1654",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "partial",
+    "summary": "Baseline (first-pass) asset holds schematic interior objects: 6 floor plates, lobby soffit/desk/pendants, gallery display wall, flexible studio floor, black-box theatre room with 45 seats and stage, dance studio floors/mirrors/barres, music classroom floors, 12 classroom worktables. Inventory taken from the baseline object list; cutaway renders pending (queued).",
+    "evidence": [
+      "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/baseline_next30/inspect_detail.json"
+    ],
+    "checked_revision": "baseline"
+  },
+  "phase": "building",
+  "current_revision": "r01 (builder committed, build queued; asset not yet replaced)",
+  "current_asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T14:20:00-05:00"
+}

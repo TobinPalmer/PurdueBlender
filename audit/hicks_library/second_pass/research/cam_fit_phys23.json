@@ -1,0 +1,375 @@
+{
+ "camera": {
+  "position": [
+   16.688,
+   9.743,
+   0.702
+  ],
+  "yaw_deg": -134.96,
+  "pitch_deg": 7.6,
+  "roll_deg": 0.21,
+  "f_px": 281.6,
+  "hfov_deg": 95.1,
+  "lens_mm_36": 16.46
+ },
+ "rms_px": 3.3,
+ "points": [
+  {
+   "label": "NE top corner",
+   "obs": [
+    311,
+    34
+   ],
+   "proj": [
+    314.9,
+    27.0
+   ],
+   "err_px": 7.9
+  },
+  {
+   "label": "SE top corner",
+   "obs": [
+    129,
+    161
+   ],
+   "proj": [
+    127.9,
+    164.6
+   ],
+   "err_px": 3.8
+  },
+  {
+   "label": "NW top corner",
+   "obs": [
+    531,
+    194
+   ],
+   "proj": [
+    529.2,
+    193.9
+   ],
+   "err_px": 1.8
+  },
+  {
+   "label": "hip top (NE corner at berm top)",
+   "obs": [
+    311,
+    186
+   ],
+   "proj": [
+    314.8,
+    193.8
+   ],
+   "err_px": 8.7
+  },
+  {
+   "label": "hip toe (ring NE corner)",
+   "obs": [
+    316,
+    386
+   ],
+   "proj": [
+    313.0,
+    384.9
+   ],
+   "err_px": 3.2
+  },
+  {
+   "label": "NE berm east toe end (ring)",
+   "obs": [
+    114,
+    286
+   ],
+   "proj": [
+    116.1,
+    287.3
+   ],
+   "err_px": 2.5
+  },
+  {
+   "label": "NE berm north toe end (ring)",
+   "obs": [
+    535,
+    274
+   ],
+   "proj": [
+    533.9,
+    272.3
+   ],
+   "err_px": 2.0
+  },
+  {
+   "label": "NW berm cheek toe (ring)",
+   "obs": [
+    577,
+    252
+   ],
+   "proj": [
+    572.4,
+    253.1
+   ],
+   "err_px": 4.7
+  }
+ ],
+ "blender": {
+  "location": [
+   16.6877,
+   9.7431,
+   0.7024
+  ],
+  "rotation_euler_xyz": [
+   1.7034742230819628,
+   -0.003579452054275135,
+   2.3563488550150726
+  ],
+  "lens_mm": 16.45978887788655,
+  "sensor_width": 36,
+  "sensor_fit": "HORIZONTAL",
+  "res": [
+   616,
+   409
+  ]
+ },
+ "features": [
+  {
+   "label": "E: box SE vertical edge (mid)",
+   "uv": [
+    128,
+    180
+   ],
+   "xyz": [
+    13.13,
+    -7.226,
+    3.906
+   ]
+  },
+  {
+   "label": "E: small opening left edge",
+   "uv": [
+    133,
+    206
+   ],
+   "xyz": [
+    13.13,
+    -5.779,
+    2.4
+   ]
+  },
+  {
+   "label": "E: small opening right edge / pier left",
+   "uv": [
+    150,
+    206
+   ],
+   "xyz": [
+    13.13,
+    -3.102,
+    2.164
+   ]
+  },
+  {
+   "label": "E: small opening top",
+   "uv": [
+    141,
+    198
+   ],
+   "xyz": [
+    13.13,
+    -4.524,
+    2.655
+   ]
+  },
+  {
+   "label": "E: small opening bottom",
+   "uv": [
+    141,
+    214
+   ],
+   "xyz": [
+    13.13,
+    -4.315,
+    1.913
+   ]
+  },
+  {
+   "label": "E: pier right / main recess left",
+   "uv": [
+    159,
+    205
+   ],
+   "xyz": [
+    13.13,
+    -1.977,
+    2.104
+   ]
+  },
+  {
+   "label": "E: SE berm cheek top at face",
+   "uv": [
+    161,
+    210
+   ],
+   "xyz": [
+    13.13,
+    -1.704,
+    1.888
+   ]
+  },
+  {
+   "label": "E: fascia bottom edge a",
+   "uv": [
+    169,
+    196
+   ],
+   "xyz": [
+    13.13,
+    -0.95,
+    2.34
+   ]
+  },
+  {
+   "label": "E: fascia bottom edge b",
+   "uv": [
+    220,
+    184
+   ],
+   "xyz": [
+    13.13,
+    2.849,
+    2.233
+   ]
+  },
+  {
+   "label": "E: fascia bottom edge c",
+   "uv": [
+    269,
+    168
+   ],
+   "xyz": [
+    13.13,
+    4.996,
+    2.271
+   ]
+  },
+  {
+   "label": "E: main recess right end",
+   "uv": [
+    269,
+    172
+   ],
+   "xyz": [
+    13.13,
+    4.999,
+    2.183
+   ]
+  },
+  {
+   "label": "N: recess left (NE cheek side) top",
+   "uv": [
+    415,
+    184
+   ],
+   "xyz": [
+    9.026,
+    6.35,
+    2.341
+   ]
+  },
+  {
+   "label": "N: pier1 left",
+   "uv": [
+    450,
+    215
+   ],
+   "xyz": [
+    6.355,
+    6.35,
+    1.649
+   ]
+  },
+  {
+   "label": "N: pier1 right",
+   "uv": [
+    468,
+    215
+   ],
+   "xyz": [
+    4.308,
+    6.35,
+    1.792
+   ]
+  },
+  {
+   "label": "N: pier2 left",
+   "uv": [
+    504,
+    220
+   ],
+   "xyz": [
+    -2.276,
+    6.35,
+    1.972
+   ]
+  },
+  {
+   "label": "N: pier2 right",
+   "uv": [
+    512,
+    220
+   ],
+   "xyz": [
+    -4.587,
+    6.35,
+    2.106
+   ]
+  },
+  {
+   "label": "N: soffit band top over glazing",
+   "uv": [
+    486,
+    206
+   ],
+   "xyz": [
+    1.413,
+    6.35,
+    2.423
+   ]
+  },
+  {
+   "label": "N: NW berm cheek top at face",
+   "uv": [
+    527,
+    225
+   ],
+   "xyz": [
+    -10.277,
+    6.35,
+    2.052
+   ]
+  },
+  {
+   "label": "N: NE berm cheek top at face (end of berm top edge)",
+   "uv": [
+    410,
+    200
+   ],
+   "xyz": [
+    9.386,
+    6.35,
+    1.845
+   ]
+  },
+  {
+   "label": "G: ground under pier1 (if visible)",
+   "uv": [
+    459,
+    231
+   ],
+   "xyz": [
+    35.363,
+    15.419,
+    -0.0
+   ]
+  }
+ ]
+}

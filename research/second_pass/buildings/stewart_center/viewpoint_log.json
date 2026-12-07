@@ -1,0 +1,1166 @@
+{
+ "building_id": "stewart_center",
+ "frame": "asset-local metres, +X east, +Y north, origin at manifest placement origin (campus XY 91.05, -253.375)",
+ "heading_convention": "compass degrees the camera looks toward (0 = north, 90 = east)",
+ "note": "Approximate camera positions are modeler estimates from image content and the reference_index viewpoint text; they are used to place matched-view cameras. Plans and drawings are north-up and have no camera.",
+ "views": [
+  {
+   "id": "pmu_plan_basement",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "interior: basement plan (Envision Center, production support under Loeb stage, tunnels)"
+   ],
+   "captured": "plan dated 02/2023 (file name 0223)",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_basement.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_plan_ground",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "interior: ground floor plan (PCED, Testing, Financial Aid, student orgs; Loeb house open to below; stacks level 1)"
+   ],
+   "captured": "plan dated 02/2023",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_ground.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_plan_first",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "interior: first floor plan (Loeb Playhouse NW, West Foyer, Fowler Hall SW, HSSE Library with oval rotunda, Ringel Gallery, main E-W corridor, Admissions, Team Store, Boilermaker Station Welcome Center, Registrar, Bursar, stacks)",
+    "exterior: building outline and entrances"
+   ],
+   "captured": "plan dated 02/2023",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_first.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_plan_second",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "interior: second floor plan (Loeb balcony, West Foyer open to below, meeting rooms 202-218, 278, 279, Interfaith room)"
+   ],
+   "captured": "plan dated 02/2023",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_second.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_plan_third",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "interior: third floor plan (Loeb projection room and cove bridge, meeting rooms 302-313, Trustees room, NE block open area)"
+   ],
+   "captured": "plan dated 02/2023",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_third.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pced_loeb_IMG_9719",
+   "kind": "interior_photo",
+   "viewpoint_text": "inside Loeb house, orchestra level, looking east toward the stage",
+   "shows": [
+    "interior: Loeb Playhouse stage, proscenium, red main curtain and legs, apron/thrust, front orchestra rows"
+   ],
+   "captured": "unknown (uploaded 2026-03)",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_loeb_IMG_9719.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pced_fowler_IMG_0953",
+   "kind": "interior_photo",
+   "viewpoint_text": "inside Fowler Hall, rear of house, looking west toward the stage",
+   "shows": [
+    "interior: Fowler Hall (388 seats) seating, stage with black proscenium, pink plaster walls, maroon ceiling with round diffusers, wood-slat wainscot"
+   ],
+   "captured": "unknown (uploaded 2026-03)",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_fowler_IMG_0953.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pced_stew_clean",
+   "kind": "exterior_photo",
+   "viewpoint_text": "aerial/drone, west-southwest of the building, about 30-50 m up, looking east",
+   "shows": [
+    "exterior: west face (main entrance, west wing, Loeb house block with tile hip band, fly tower), parts of the north face, roofs"
+   ],
+   "captured": "unknown (uploaded 2026-03); appears to be a drone photograph",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_stew_clean.jpg",
+   "approx_camera_local": {
+    "x": -150,
+    "y": -40,
+    "z_eye": 40,
+    "heading_deg": 70,
+    "hfov_deg": 60,
+    "confidence": "medium",
+    "note": "drone WSW; west entrance, Loeb west face, fly tower, roofs"
+   }
+  },
+  {
+   "id": "pmu_workshop_20",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: first-floor corridor / lounge finishes (terrazzo, marble door surrounds, stone-clad columns)"
+   ],
+   "captured": "2023-04-25 (file name)",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_workshop_20.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_boilermaker_station_21",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: Boilermaker Station Welcome Center (drum display, seating, carpet)"
+   ],
+   "captured": "2023-04-25",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_boilermaker_station_21.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_admissions_01",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: Admissions lounge (orange chairs, wrapped columns)"
+   ],
+   "captured": "2023-04-25",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_admissions_01.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_workshop_13",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: lounge / corridor (Klipsch lounge area)"
+   ],
+   "captured": "2023-04-25",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_workshop_13.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "lidar2017",
+   "kind": "aerial_or_lidar",
+   "viewpoint_text": "nadir point cloud; rasterised 0.5 m DSM in local coordinates",
+   "shows": [
+    "exterior: roof heights and forms for every block (tile hip bands, decks, fly tower 23-24 m, penthouse 20-21 m, NE wings)"
+   ],
+   "captured": "2017",
+   "local_path": "audit/stewart_center/second_pass/sources/lidar2017_zoom.jpg; audit/stewart_center/second_pass/sources/lidar2017_heightmap.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "esri_world_imagery_z20",
+   "kind": "aerial_or_lidar",
+   "viewpoint_text": "near-nadir (not true ortho; roofs lean about 3-7 m north)",
+   "shows": [
+    "exterior: roof plan, roof colours (red tile bands, white fly-tower roof), courtyards, loading dock, plaza"
+   ],
+   "captured": "unknown",
+   "local_path": "audit/stewart_center/second_pass/sources/aerial_overlay_z20.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1328",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, south-southwest of the SW corner, eye level, looking east-northeast along the south face",
+   "shows": [
+    "exterior: south face, west half (Fowler block with limestone pilasters, SW pavilion with 3 tall limestone-framed bays, main block 2-storey window bays with spandrels, 3rd-floor windows, belt course, tile hip roof)"
+   ],
+   "captured": "1958-04-04",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1328_facade_1958.jpg",
+   "approx_camera_local": {
+    "x": -90,
+    "y": -110,
+    "z_eye": 1.6,
+    "heading_deg": 60,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "SSW looking ENE along the south front"
+   }
+  },
+  {
+   "id": "ea_1321",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, southwest, looking northeast",
+   "shows": [
+    "exterior: south face during construction (Fowler block panels, SW pavilion, main block bays), stack/scaffold behind"
+   ],
+   "captured": "1955",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1321.jpg",
+   "approx_camera_local": {
+    "x": -95,
+    "y": -95,
+    "z_eye": 1.6,
+    "heading_deg": 45,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "SW looking NE at the south front during construction"
+   }
+  },
+  {
+   "id": "ea_1338",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, southwest corner of the west face, looking north",
+   "shows": [
+    "exterior: west face looking north (blank west wing with limestone coping and relief panel, main entrance bays, Loeb block with high window row)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1338.jpg",
+   "approx_camera_local": {
+    "x": -75,
+    "y": -70,
+    "z_eye": 1.6,
+    "heading_deg": 10,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "near the SW corner looking north"
+   }
+  },
+  {
+   "id": "ea_1333",
+   "kind": "exterior_photo",
+   "viewpoint_text": "model photo, oblique from above",
+   "shows": [
+    "exterior: architectural model of Stewart Center and neighbours (roof plan, massing)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1333.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1334",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, west-southwest across Memorial Mall",
+   "shows": [
+    "exterior: west/southwest during construction (fly tower, entrance, wings)"
+   ],
+   "captured": "1957-06-09",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1334.jpg",
+   "approx_camera_local": {
+    "x": -160,
+    "y": -50,
+    "z_eye": 1.6,
+    "heading_deg": 75,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "WSW across Memorial Mall during construction"
+   }
+  },
+  {
+   "id": "ea_1329",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, west-southwest, looking east",
+   "shows": [
+    "exterior: west face across the lawn (fly tower behind, entrance between Loeb block and long west wing)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1329.jpg",
+   "approx_camera_local": {
+    "x": -130,
+    "y": -35,
+    "z_eye": 1.6,
+    "heading_deg": 80,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "WSW across the lawn looking east"
+   }
+  },
+  {
+   "id": "ea_1327",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, near SW corner, looking north along the west face",
+   "shows": [
+    "exterior: west face looking north (west wing blank wall, relief panel, entrance bays, Loeb block)"
+   ],
+   "captured": "1958-04-04",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1327.jpg",
+   "approx_camera_local": {
+    "x": -75,
+    "y": -70,
+    "z_eye": 1.6,
+    "heading_deg": 5,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "near the SW corner looking north along the west wing"
+   }
+  },
+  {
+   "id": "ea_1324",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, in front of the west entrance, looking east",
+   "shows": [
+    "exterior: main west entrance close-up (3 tall limestone-framed bays with mullioned glazing, grille band, doors, steps, parapet with coping)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1324.jpg",
+   "approx_camera_local": {
+    "x": -95,
+    "y": -3,
+    "z_eye": 1.6,
+    "heading_deg": 90,
+    "hfov_deg": 50,
+    "confidence": "medium",
+    "note": "in front of the west (foyer) entrance looking east"
+   }
+  },
+  {
+   "id": "ea_1348",
+   "kind": "exterior_photo",
+   "viewpoint_text": "aerial/high oblique from the southeast, looking northwest",
+   "shows": [
+    "exterior: aerial of the south face and SE corner (both south pavilions, window bays, hip roofs, penthouse, fly tower behind), east end"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1348.jpg",
+   "approx_camera_local": {
+    "x": 110,
+    "y": -120,
+    "z_eye": 25,
+    "heading_deg": 315,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "elevated from the SE; south and east faces, roof hips"
+   }
+  },
+  {
+   "id": "ea_1335",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, west on Memorial Mall, looking east",
+   "shows": [
+    "exterior: west face across Memorial Mall (entrance bays centred, fly tower and penthouse boxes above, Loeb block left, west wing right)"
+   ],
+   "captured": "1957-06-09",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1335.jpg",
+   "approx_camera_local": {
+    "x": -150,
+    "y": -10,
+    "z_eye": 1.6,
+    "heading_deg": 90,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "Memorial Mall west of the building looking east"
+   }
+  },
+  {
+   "id": "ea_1323",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, west-northwest across a lawn with fountain and flagpole, looking east-southeast",
+   "shows": [
+    "exterior: west face of the Loeb block (row of 6 small square windows, tile hip roof, glazed ground-floor entrance), fly tower behind, main block windows"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1323.jpg",
+   "approx_camera_local": {
+    "x": -120,
+    "y": 40,
+    "z_eye": 1.6,
+    "heading_deg": 110,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "WNW looking ESE at the Loeb west face"
+   }
+  },
+  {
+   "id": "ea_1339",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, southwest across the street",
+   "shows": [
+    "exterior: southwest corner across the street (Fowler block, south face)"
+   ],
+   "captured": "1958",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1339.jpg",
+   "approx_camera_local": {
+    "x": -100,
+    "y": -90,
+    "z_eye": 1.6,
+    "heading_deg": 40,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "SW corner across the street"
+   }
+  },
+  {
+   "id": "ea_1330",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, close, southwest of the entrance, looking northeast",
+   "shows": [
+    "exterior: west entrance bays oblique with the Loeb block (high window row, hip roof) behind, low windows left of the bays"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1330.jpg",
+   "approx_camera_local": {
+    "x": -85,
+    "y": -15,
+    "z_eye": 1.6,
+    "heading_deg": 50,
+    "hfov_deg": 50,
+    "confidence": "low",
+    "note": "close, SW of the west entrance, looking NE"
+   }
+  },
+  {
+   "id": "ea_1332",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, far south across the street, looking north",
+   "shows": [
+    "exterior: near-orthographic south elevation (Fowler block 3 panels between 4 pilasters, SW pavilion 3 bays, main section 8 bays at 6.65 m centres (the westmost is in the SW pavilion's shadow; ea_1348 confirms 8), SE pavilion 3 bays, east section 3 bays (the westmost is in the SE pavilion's shadow, two read clearly), hip roofs, penthouse, chimney)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1332.jpg",
+   "approx_camera_local": {
+    "x": -5,
+    "y": -150,
+    "z_eye": 1.6,
+    "heading_deg": 0,
+    "hfov_deg": 40,
+    "confidence": "medium",
+    "note": "far south across the mall; whole south front"
+   }
+  },
+  {
+   "id": "ea_1331",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, close to an entrance stair",
+   "shows": [
+    "exterior: entrance bays close-up with limestone lamp pylon on the stair cheek wall"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1331.jpg",
+   "approx_camera_local": {
+    "x": -78,
+    "y": -5,
+    "z_eye": 1.6,
+    "heading_deg": 70,
+    "hfov_deg": 55,
+    "confidence": "low",
+    "note": "close to the west entrance stair cheek wall"
+   }
+  },
+  {
+   "id": "ea_1337",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, far, across the road",
+   "shows": [
+    "exterior: distant view across a wide road (long low facade, smokestack)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1337.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1326",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, southwest of the entrance, looking northeast",
+   "shows": [
+    "exterior: west entrance with steps, 3 tall bays, Loeb block with high window row and hip roof"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1326.jpg",
+   "approx_camera_local": {
+    "x": -90,
+    "y": -20,
+    "z_eye": 1.6,
+    "heading_deg": 50,
+    "hfov_deg": 50,
+    "confidence": "low",
+    "note": "SW of the west entrance looking NE"
+   }
+  },
+  {
+   "id": "ea_1336",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, west-northwest across a lawn",
+   "shows": [
+    "exterior: Loeb block west face (6 small windows, wide glazed lobby entrance in limestone frame), fly tower, entrance projection at right"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1336.jpg",
+   "approx_camera_local": {
+    "x": -120,
+    "y": 40,
+    "z_eye": 1.6,
+    "heading_deg": 110,
+    "hfov_deg": 45,
+    "confidence": "low",
+    "note": "WNW looking ESE"
+   }
+  },
+  {
+   "id": "ea_1325",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, corridor eye level",
+   "shows": [
+    "interior: ground/first-floor corridor 1978 (terrazzo with dark grid strips, display windows, acoustic ceiling, round fixtures)"
+   ],
+   "captured": "1978-03",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1325.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_34",
+   "kind": "exterior_photo",
+   "viewpoint_text": "aerial, high oblique",
+   "shows": [
+    "exterior: aerial of construction 1955 (steel frame of the whole complex around the 1913 library; roof plan and wings)"
+   ],
+   "captured": "1955-11-09",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_34.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1350",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, foyer floor",
+   "shows": [
+    "interior: West Foyer with the Land Grant mural (Savage) on the upper wall above a light marble-clad lower wall, recessed ceiling with square downlights"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1350.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1352",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, foyer floor",
+   "shows": [
+    "interior: mural detail with person for scale (mural band height)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1352.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1355",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, lobby, facing the house doors",
+   "shows": [
+    "interior: Loeb Playhouse entrance (wood-panelled wall with clock, metal canopy with LOEB PLAYHOUSE letters, double doors)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1355.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1356",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, upstage",
+   "shows": [
+    "interior: Loeb stage house (brick side walls, fly gallery) looking out through the proscenium to the house and balcony"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1356.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1357",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, stage edge",
+   "shows": [
+    "interior: Loeb house from the stage (stepped curved cove ceiling bands, balcony front, orchestra 3 blocks/2 aisles, dark lower side walls)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1357.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1358",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, upstage centre",
+   "shows": [
+    "interior: proscenium opening and house from upstage (grille above proscenium, ceiling coves, balcony)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1358.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1359",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, rear orchestra",
+   "shows": [
+    "interior: Loeb house from rear orchestra toward the stage (round ceiling diffusers, curved side wall, proscenium side grilles)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1359.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1360",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, stage",
+   "shows": [
+    "interior: Loeb house with organ console on the apron"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1360.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1344",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, corridor axis",
+   "shows": [
+    "interior: corridor (terrazzo with dark cross strips, light marble wainscot, acoustic tile ceiling, fluorescent troffers)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1344.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1345",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, corridor axis",
+   "shows": [
+    "interior: corridor (terrazzo grid, glazed office walls, 'Adult Education' sign)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1345.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1346",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, lounge",
+   "shows": [
+    "interior: lounge (stone-clad square columns, saucer ceiling fixtures, large windows with blinds, sofas)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1346.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1347",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, lounge",
+   "shows": [
+    "interior: lounge, second view"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1347.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1340",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: library room with wood panel walls, clock, low shelving"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1340.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1945",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "plan: 1958 attic plan (whole-building outline incl. Loeb/fly tower, central stacks, 'present library' U-shape, south book storage)"
+   ],
+   "captured": "1957-1958",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1945.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1946",
+   "kind": "exterior_photo",
+   "viewpoint_text": "section, looking north",
+   "shows": [
+    "section: 1958 longitudinal section through reading rooms looking north (main, second, third floor, attic; two levels below main; stack levels 1-5)"
+   ],
+   "captured": "1957-1958",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1946.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_1947",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "plan: 1958 second floor plan (reading rooms, stacks, library offices, south wing rooms)"
+   ],
+   "captured": "1957-1958",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_1947.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_777",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, oblique",
+   "shows": [
+    "exterior: 1913 University Library (now NE part of Stewart Center): brick, limestone trim, tile hip roof, gabled pavilions"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_777.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_774",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, across lawn",
+   "shows": [
+    "exterior: 1913 University Library (colourised: red brick, red tile roof)"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_774.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_776",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, oblique",
+   "shows": [
+    "exterior: 1913 University Library, oblique"
+   ],
+   "captured": "undated",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_776.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1904",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, across lawn",
+   "shows": [
+    "exterior: University Library with 1933 stacks addition"
+   ],
+   "captured": "1933",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1904.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1908",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, across lawn",
+   "shows": [
+    "exterior: University Library with 1933 stacks addition"
+   ],
+   "captured": "1933",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1908.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1932",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, frontal",
+   "shows": [
+    "exterior: University Library front ca. 1955-57 (central gabled pavilion with arched window and entrance)"
+   ],
+   "captured": "1955-1957",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1932.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1935",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground",
+   "shows": [
+    "exterior: University Library with 1948 temporary annex"
+   ],
+   "captured": "1948-1956",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1935.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1942",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground",
+   "shows": [
+    "exterior: University Library with temporary annex"
+   ],
+   "captured": "1948-1956",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1942.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "conv_loeb_house",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, stage, looking west",
+   "shows": [
+    "interior: Loeb Playhouse house from the stage (orchestra 3 blocks/2 aisles, single balcony with curved fascia, stepped cove ceiling, wood-batten side walls, padded lower panels, control booth)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/conv_loeb_house.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "conv_loeb_seating_map",
+   "kind": "interior_photo",
+   "viewpoint_text": "plan diagram",
+   "shows": [
+    "interior: Loeb seating map (orchestra rows A-Z without I, curved; balcony AA-NN; aisles 1-4; stage east)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/conv_loeb_seating_map.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "conv_fowler_seating_map",
+   "kind": "interior_photo",
+   "viewpoint_text": "plan diagram",
+   "shows": [
+    "interior: Fowler Hall seating map (rows A-U without I, straight, centre aisle; stage west)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/conv_fowler_seating_map.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_stewart_diagram",
+   "kind": "exterior_photo",
+   "viewpoint_text": "plan diagram",
+   "shows": [
+    "plan diagram: footprint and renovated areas"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_stewart_diagram.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_theater",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: renovated first-floor Theatre (raked seating, faceted wood ceiling)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_theater.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_theater_preevent",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: pre-event lobby (herringbone stone floor)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_theater_preevent.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_stair_studorgs",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: ground-floor student organizations area with black steel stair"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_stair_studorgs.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_admissions_desk",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: Admissions desk (terrazzo with red/green inlay lines, stone-clad columns)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_admissions_desk.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_admissions_lounge",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, looking south",
+   "shows": [
+    "interior: Admissions lounge with south windows, stone-clad columns with dark marble bases"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_admissions_lounge.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pt_welcome_5114",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: Boilermaker Station Welcome Center (wood-slat walls, chevron carpet, acoustic ceiling with linear lights, desk)"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/pt_welcome_5114.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pt_welcome_5070",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: Welcome Center touchscreen wall and gold graphic walls"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/pt_welcome_5070.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pt_welcome_5128",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior",
+   "shows": [
+    "interior: Welcome Center replica Gateway arch, gold walls"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/pt_welcome_5128.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pmu_stewart_1_se_drone",
+   "kind": "exterior_photo",
+   "viewpoint_text": "low drone oblique, south-southeast of SE pavilion, ~18 m high, looking north-northwest",
+   "shows": [
+    "exterior: SE pavilion (3 bays with 2x3 upper glazing, stone spandrel, 3 pairs of dark double doors, front steps, east ADA ramp; 2-3-2 upper 3F windows), south main section bays (4-light silver-grey frames with 1F/2F upper transom bars, dark charcoal ribbed spandrel, 3-light 3F windows), east section south bays, red tile hip roof"
+   ],
+   "captured": "unknown (modern, post-renovation 2020s)",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_stewart_1_se_drone.jpg",
+   "approx_camera_local": {
+    "x": 45,
+    "y": -82,
+    "z_eye": 18,
+    "heading_deg": 340,
+    "hfov_deg": 50,
+    "confidence": "medium",
+    "note": "modern drone SSE of SE pavilion looking NNW"
+   }
+  },
+  {
+   "id": "pulibraries_150_south_1982",
+   "kind": "exterior_photo",
+   "viewpoint_text": "elevated south across State Street (likely building across street), looking north",
+   "shows": [
+    "exterior: elevated south elevation across State Street and Hicks Undergraduate Library: Fowler east end, SW pavilion (3-3-3 3F windows, 3 tall entrance bays with double doors and front steps), main section bays, SE pavilion, brick penthouse with louvers and smokestack"
+   ],
+   "captured": "1982",
+   "local_path": "audit/stewart_center/second_pass/sources/pulibraries_150_south_1982.jpg",
+   "approx_camera_local": {
+    "x": -4,
+    "y": -135,
+    "z_eye": 14,
+    "heading_deg": 2,
+    "hfov_deg": 45,
+    "confidence": "medium",
+    "note": "1982 elevated south across State St & Hicks looking north"
+   }
+  },
+  {
+   "id": "ea_2770_aerial_2005",
+   "kind": "exterior_photo",
+   "viewpoint_text": "high aerial oblique, far southwest over State Street/Mall, looking northeast",
+   "shows": [
+    "exterior: 2005 leaf-off aerial oblique from southwest showing Memorial Mall and Stewart Center (west wing with limestone relief panel at Y ~-37.5, West Foyer, main-block west setback wall, Loeb block, fly tower, south front)"
+   ],
+   "captured": "2005-01-06",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg",
+   "approx_camera_local": {
+    "x": -220,
+    "y": -190,
+    "z_eye": 110,
+    "heading_deg": 48,
+    "hfov_deg": 40,
+    "confidence": "low",
+    "note": "2005 aerial oblique from SW"
+   }
+  },
+  {
+   "id": "indiana_ortho_2023_leafoff",
+   "kind": "aerial_or_lidar",
+   "viewpoint_text": "nadir orthophoto, north up",
+   "shows": [
+    "exterior: leaf-off nadir orthophoto of entire roof & perimeter: fly-tower 6-panel smoke skylight, north loading dock apron & exit walks, NE 1913 library hipped roofs & 13 dormers, 1933 stacks flat roof units, north porch/ADA ramp, east vestibule"
+   ],
+   "captured": "2023-02-11 (3-inch / 0.0762 m leaf-off)",
+   "local_path": "audit/stewart_center/second_pass/sources/indiana_ortho_2023_leafoff.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "indiana_ortho_2018_leafoff",
+   "kind": "aerial_or_lidar",
+   "viewpoint_text": "nadir orthophoto, north up",
+   "shows": [
+    "exterior: leaf-off nadir orthophoto showing three box trucks backed into north loading dock bays (X -14..0, Y 20.5..35), turf/trees against fly-tower north wall (confirming no north loading door on fly tower), NE library dormers and north ramp"
+   ],
+   "captured": "2018 (leaf-off)",
+   "local_path": "audit/stewart_center/second_pass/sources/indiana_ortho_2018_leafoff.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wm_hawkins_se_oblique",
+   "kind": "exterior_photo",
+   "viewpoint_text": "high elevated oblique from Hawkins Hall (~40 m high, ~250 m SE), looking NW",
+   "shows": [
+    "exterior: high oblique from Hawkins Hall (SE) looking NW across PMU to Stewart Center roofs, NE 1913 library tile hips and dormers, mechanical penthouse, and Loeb fly tower"
+   ],
+   "captured": "2019",
+   "local_path": "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg",
+   "approx_camera_local": {
+    "x": 210,
+    "y": -230,
+    "z_eye": 42,
+    "heading_deg": 315,
+    "hfov_deg": 35,
+    "confidence": "low",
+    "note": "Hawkins Hall top floor looking NW over PMU to Stewart roofs"
+   }
+  },
+  {
+   "id": "oep_stew_130a_aed_plan",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "plan: vector CAD floor plan of SW corner: Fowler Hall 130, stage 130C with out-swinging double south service door at X ~-67.5, lobby 1H02, and SW pavilion vestibule 1H17 with 3 pairs of exterior out-swinging double doors (6 leaves)"
+   ],
+   "captured": "2026-04",
+   "local_path": "audit/stewart_center/second_pass/sources/oep_stew_130a_aed_plan.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "oep_stew_1f_se_aed_plan",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan, north up",
+   "shows": [
+    "plan: vector CAD floor plan of SE wing: Purdue Team Store 110 (with 110A storage), South Lobby 1H21 (4 clad columns) & SE pavilion vestibule 1H16 (3 pairs of exterior double doors = 6 leaves), Boilermaker Station Welcome Center 102, and East Entrance vestibule 1H15 (2 pairs of exterior double doors = 4 leaves) + 101 storage east window"
+   ],
+   "captured": "2026-04",
+   "local_path": "audit/stewart_center/second_pass/sources/oep_stew_1f_se_aed_plan.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_780_plan_1913",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan",
+   "shows": [
+    "plan: original 1913 University Library Ground Floor and First Floor plans showing window bays and original east entrance"
+   ],
+   "captured": "ca. 1913",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_780_plan_1913.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_lib_1902_stacks_1933",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground oblique",
+   "shows": [
+    "exterior: 1913 University Library and 1933 stacks addition, showing window groupings, limestone base and belt courses, hipped tile roof and dormers"
+   ],
+   "captured": "1933",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1902_stacks_1933.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ea_2806_2807_loeb_plans",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "plan",
+   "shows": [
+    "plan: Loeb Playhouse main floor (id 2807) and balcony (id 2806) architectural seating and stair plans"
+   ],
+   "captured": "2008-03-21",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_2806_2807_loeb_plans.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "conv_loeb_front_seats_2015",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, Loeb lobby and orchestra house",
+   "shows": [
+    "interior: Loeb Playhouse lobby entrance stainless fascia/doors under vertical wood panelling (left) and red plush auditorium seats with wood armrests and wood-batten wall (right)"
+   ],
+   "captured": "2015-09",
+   "local_path": "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "hsse_3d_map_2021",
+   "kind": "plan_or_drawing",
+   "viewpoint_text": "axonometric diagram, north up",
+   "shows": [
+    "diagram: 3D axonometric floor map of HSSE Library 1st, 2nd, 3rd, and 4th floors (Archives & Special Collections Room 462) and 1933 Periodicals Stacks Levels 1-5"
+   ],
+   "captured": "2021-09",
+   "local_path": "audit/stewart_center/second_pass/sources/hsse_3d_map_2021.pdf",
+   "approx_camera_local": null
+  },
+  {
+   "id": "libblog_hsse_asc_sheet",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: HSSE Library modern carpet tiles, 2x2 acoustic ceiling with troffers, drywall & wood bookcases (left); 4th-floor Virginia Kelly Karnes Archives & Special Collections Room 462 (right)"
+   ],
+   "captured": "2018-11 / 2017-01",
+   "local_path": "audit/stewart_center/second_pass/sources/libblog_hsse_asc_sheet.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "ringel_gallery_pyp6",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level inside Ringel Gallery",
+   "shows": [
+    "interior: Robert L. Ringel Gallery (STEW 134): light natural oak/maple narrow-strip hardwood floor, smooth white drywall walls with white baseboard, white display pedestal, high ceiling"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/ringel_gallery_pyp6.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "bot_stew326_trustees_2024",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level inside STEW 326",
+   "shows": [
+    "interior: Board of Trustees Meeting Room STEW 326 (3rd floor SW pavilion): grey/taupe linear-textured carpet tile, smooth off-white painted walls, medium-brown wood lectern/cabinetry with Purdue seal"
+   ],
+   "captured": "2024-12-13",
+   "local_path": "audit/stewart_center/second_pass/sources/bot_stew326_trustees_2024.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "wa_studorgs_lgbtq_sheet",
+   "kind": "interior_photo",
+   "viewpoint_text": "interior, eye level",
+   "shows": [
+    "interior: renovated Stewart Center Student Organizations (ground floor, chevron LVT, exposed dark ceiling with linear LEDs) and LGBTQ Center Lounge (stone column, wood slat ceiling accent, carpet)"
+   ],
+   "captured": "2023-04-25",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_studorgs_lgbtq_sheet.jpg",
+   "approx_camera_local": null
+  },
+  {
+   "id": "pulibraries_150_pavilions_crop",
+   "kind": "exterior_photo",
+   "viewpoint_text": "elevated south across State Street, 1:1 crop of SW and SE pavilions, looking north",
+   "shows": [
+    "SW pavilion 1H17 and SE pavilion 1H16 2-2-2 3F windows, ~4.1-6.0 m light-grey ribbed spandrels, 2-light transoms, double doors, and Main Bay 8 comparison"
+   ],
+   "captured": "1982",
+   "local_path": "audit/stewart_center/second_pass/sources/pulibraries_150_pavilions_crop.jpg",
+   "approx_camera_local_m": [
+    -5.0,
+    -115.0,
+    12.0
+   ],
+   "approx_heading_deg": 0
+  },
+  {
+   "id": "pced_academy_park_stew_ne",
+   "kind": "exterior_photo",
+   "viewpoint_text": "ground, north spoke of Academy Park Clapping Circle, eye level, looking SSW (~205 deg)",
+   "shows": [
+    "Stewart Center NE block north end (right half, with 1:1 inset below): two red clay-tile hipped wings, pale limestone ground-storey facade at Y=30.23 with two pairs of white-framed double doors & transom, open concrete steps, pipe railings & ramp; Loeb fly tower in center background"
+   ],
+   "captured": "unknown (modern)",
+   "local_path": "audit/stewart_center/second_pass/sources/pced_academy_park_stew_ne.jpg",
+   "approx_camera_local_m": [
+    61.0,
+    78.0,
+    1.6
+   ],
+   "approx_heading_deg": 205
+  }
+ ]
+}

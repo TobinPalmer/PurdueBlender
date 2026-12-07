@@ -1,0 +1,349 @@
+{
+ "created": "2026-12-07",
+ "note": "Downscaled snapshots (JPEG q85) of sources cached outside git; originals stay in cache/mechanical_engineering. Provenance per item is in ../reference_index.json.",
+ "items": [
+  {
+   "group": "scholer",
+   "cache_source": "web\\scholer\\0727-20.jpg",
+   "source_sha256": "a3faf8ea1d5f67dbb2e05fe6b5cba3a198a4ab780866a65899b745fe6c2de258",
+   "source_px": [
+    1500,
+    1200
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-20_lab.jpg",
+   "snapshot_px": [
+    1500,
+    1200
+   ],
+   "snapshot_sha256": "d94c7242f0fac706352ce338a0cbfe0681488678959203b06ff34ed336503895",
+   "snapshot_bytes": 304591
+  },
+  {
+   "group": "scholer",
+   "cache_source": "web\\scholer\\0727-22.jpg",
+   "source_sha256": "51e7983246dfd697cb8d3aa585a260e06b6c60be47970362d32d936fe9a8df82",
+   "source_px": [
+    1500,
+    1200
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-22_tiered_classroom.jpg",
+   "snapshot_px": [
+    1500,
+    1200
+   ],
+   "snapshot_sha256": "473ad0a929477aeb79eb78c82e15e9664aab5e502f9ac9bc5a2c568d33c76dbf",
+   "snapshot_bytes": 241609
+  },
+  {
+   "group": "scholer",
+   "cache_source": "web\\scholer\\0727-24.jpg",
+   "source_sha256": "fde59e60bdeacad0eee3c696a1a0ea54677b4724cf19286cd67708512276b93f",
+   "source_px": [
+    1500,
+    1200
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-24_atrium.jpg",
+   "snapshot_px": [
+    1500,
+    1200
+   ],
+   "snapshot_sha256": "e5c3596e0b3857d1597939cecf2b862ec0ef532dbf0c9ed0fb21179cf94fb0ac",
+   "snapshot_bytes": 246742
+  },
+  {
+   "group": "scholer",
+   "cache_source": "web\\scholer\\0727-35.jpg",
+   "source_sha256": "d599bd6df1e052877d52a73095bea85355147f035e1848ee9c8a9d46030f2589",
+   "source_px": [
+    1200,
+    1500
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg",
+   "snapshot_px": [
+    1200,
+    1500
+   ],
+   "snapshot_sha256": "4040e3b1c5864d60325b3a187038a53ed387e9c0ad98dd2dc7f856be364f62ba",
+   "snapshot_bytes": 341604
+  },
+  {
+   "group": "purdue_me",
+   "cache_source": "web\\purdue_me\\gatewood-atrium.jpg",
+   "source_sha256": "6630166ac7e43fefe04016441f436000e90e604f6340f42b9c5628cf92e596c6",
+   "source_px": [
+    1800,
+    1200
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/purdue_me/purdue_gatewood_atrium.jpg",
+   "snapshot_px": [
+    1600,
+    1067
+   ],
+   "snapshot_sha256": "8d6c261f15140fe3773642b1f42d5c1268cc0058d184cb3f2e86f3dc5ac14119",
+   "snapshot_bytes": 307047
+  },
+  {
+   "group": "purdue_me",
+   "cache_source": "web\\purdue_me\\renovation.jpg",
+   "source_sha256": "93c2178494a0aff904987b392bda849fb099f82c0c3027832e7bee15e55044c5",
+   "source_px": [
+    1800,
+    1200
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/purdue_me/purdue_me_renovation.jpg",
+   "snapshot_px": [
+    1600,
+    1067
+   ],
+   "snapshot_sha256": "f7120d19a1248a9f5edf896a2bc7d8557b6fc0b7cebe0cc6de779f8163113223",
+   "snapshot_bytes": 301656
+  },
+  {
+   "group": "commons",
+   "cache_source": "web\\commons_t\\Purdue_Mechanical_Engineering_Toys.jpg",
+   "source_sha256": "37ab8794b8be2a32fba9f01e7eb95f95e4e7e6f7cc3667081b300451750d4ff4",
+   "source_px": [
+    960,
+    639
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/commons/commons_purdue_me_toys.jpg",
+   "snapshot_px": [
+    960,
+    639
+   ],
+   "snapshot_sha256": "6254f46608980fc22a5d4174af42902ce33188ba51a69563f1605a45e7575962",
+   "snapshot_bytes": 198430
+  },
+  {
+   "group": "commons",
+   "cache_source": "web\\commons_t\\Mechanical_Engineering_Building,_Purdue_University,_West_Lafayette,_Indiana_(77514).jpg",
+   "source_sha256": "9b5843f259c90ac996e4f8f5a785084aa99feaf8bba261477310cb9389c8cd00",
+   "source_px": [
+    960,
+    623
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/commons/commons_me_postcard_77514.jpg",
+   "snapshot_px": [
+    960,
+    623
+   ],
+   "snapshot_sha256": "9def799ccec17c7ffad5c83dce57befa8458071fc7bc7ff756d07631ff367f3e",
+   "snapshot_bytes": 256122
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x436.jpg",
+   "source_sha256": "ebc685ad54fc52d610053a3ff72aa2beadec6bc8e44cd34006df842a09066d8b",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p42_existing_basement.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "5ae96f488ab39c088b5b7adbaa854a29201d80fcdac6a349dffb240ae87ccbbf",
+   "snapshot_bytes": 620371
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x438.jpg",
+   "source_sha256": "ef081788d9ea1faa34a7597827ea72c712e0099eef23ca10d884cac08aecf204",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p43_existing_ground.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "9e0a82e866fa1938de48bb779083356f89d7958d21c96f28b759513338ddedf8",
+   "snapshot_bytes": 440816
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x440.jpg",
+   "source_sha256": "09974f43315e26ca4bac92c26ce3d72ecc91a922c8f45ac062e78951f7df8396",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p44_existing_first.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "7f01cd30799599bfbd9ee4ccc905e4b6383f4831fc1e0752510d1bc5c952051a",
+   "snapshot_bytes": 413789
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x442.jpg",
+   "source_sha256": "d2a434749e65e2b1821f3adeaf0008cf4472c3e908dd8ededef1cf3a269ec14d",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p45_existing_second.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "3e667b2333d4fd7ac9b99e3e16881ae64cd5eef615eefbff9d30767cd088dfb0",
+   "snapshot_bytes": 387796
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x444.jpg",
+   "source_sha256": "65de095947006a1cddbbeea89b7f7d429c96e5dc4d581b0fa4106a0aedf83ed3",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p46_existing_third.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "c7217ca0dfde31b8945beaed887efc21f2cfdce3400e573d5c1a46e7023aba63",
+   "snapshot_bytes": 299003
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x446.jpg",
+   "source_sha256": "a781341eaad83e4c26181daf7d3fa0f5fcd36bb5d5b6c103d1a733ff47c4fa65",
+   "source_px": [
+    2620,
+    1871
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p47_existing_fourth.jpg",
+   "snapshot_px": [
+    2048,
+    1463
+   ],
+   "snapshot_sha256": "71fd9dc70007dc3853edfbad5e30f07c083ad23bf1a5cbaf4a758f9e541ad763",
+   "snapshot_bytes": 210832
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x325.jpg",
+   "source_sha256": "be4692ca78383d14062c61c4fdb6359f2ae3c093731e6c21ae5beab991b709b2",
+   "source_px": [
+    1138,
+    879
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_x325_area_table.jpg",
+   "snapshot_px": [
+    1138,
+    879
+   ],
+   "snapshot_sha256": "6bf4ec079ffcab21db543ffda04ec21d12f555f8bb330e96108a0a5ac262965e",
+   "snapshot_bytes": 101190
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x483.jpg",
+   "source_sha256": "3c2117eb9a44f5e2272c516c410596d5418df260fa3f5d932bae842807683361",
+   "source_px": [
+    1431,
+    803
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_x483_photo.jpg",
+   "snapshot_px": [
+    1431,
+    803
+   ],
+   "snapshot_sha256": "95ebdf4d31b2f1aed94645217fcc3707fa08f928e3887db2389b610b200bb359",
+   "snapshot_bytes": 259213
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x484.jpg",
+   "source_sha256": "6a04f726d5cf1c8cedefced65e3dc1fe0dd40fa8787f40bd9a78e36a234e9c0c",
+   "source_px": [
+    385,
+    502
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_x484_photo_stair.jpg",
+   "snapshot_px": [
+    385,
+    502
+   ],
+   "snapshot_sha256": "89dd558a92149c94b1263cc8e761a684d795eb552884d924427c3b619fbf4614",
+   "snapshot_bytes": 24283
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x485.jpg",
+   "source_sha256": "cfbfa1f30840ce2ee943ed2af4a4ff2483350296092a3772142cc6955cac09b3",
+   "source_px": [
+    385,
+    504
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_x485_photo.jpg",
+   "snapshot_px": [
+    385,
+    504
+   ],
+   "snapshot_sha256": "5bbb3bdd23aee8bd6d91ac19d22eed86c78a4170775b6278570cee3414400b83",
+   "snapshot_bytes": 42380
+  },
+  {
+   "group": "study_2015",
+   "cache_source": "study_x\\x486.jpg",
+   "source_sha256": "d47cf94381c724521d3bdf7a06f2d1adaa27a41ec15b416df2826ed8aba3f46d",
+   "source_px": [
+    383,
+    503
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_x486_photo.jpg",
+   "snapshot_px": [
+    383,
+    503
+   ],
+   "snapshot_sha256": "ccdde4373d0300c0b767583303f2b0a4bd14a204384ddd555887808f11485437",
+   "snapshot_bytes": 44235
+  },
+  {
+   "group": "context",
+   "cache_source": "sheets\\walc2017_left.jpg",
+   "source_sha256": "fc1ed0b3f391295970d5e2f8d6390212f4f9b54d667231cd288222588faf3373",
+   "source_px": [
+    693,
+    419
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/context/walc_dossier_purdue_2017_day_left_crop_possible_gw_west.jpg",
+   "snapshot_px": [
+    693,
+    419
+   ],
+   "snapshot_sha256": "78fd704deb7b3faf8d5111859575a9b881a6c47c5206cadade2ddc75a451dcd4",
+   "snapshot_bytes": 115189
+  },
+  {
+   "group": "context",
+   "cache_source": "sheets\\aerial_context_z17.jpg",
+   "source_sha256": "b1bd05d98fcd6e6a1324487d4a41d31dccc832377b17fb8802046b31e92faca7",
+   "source_px": [
+    1120,
+    1121
+   ],
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/context/esri_z17_context_mosaic.jpg",
+   "snapshot_px": [
+    1120,
+    1121
+   ],
+   "snapshot_sha256": "70f715c2ddf2cb77973917c5f7d3330b925e9375b9c0130dca317381d9a771bb",
+   "snapshot_bytes": 371266
+  },
+  {
+   "group": "context",
+   "cache_source": "web\\osm_named.json",
+   "snapshot": "audit/mechanical_engineering/second_pass/sources/context/osm_named_neighbors_me_local.json",
+   "snapshot_sha256": "69de819192aca8890f2c2aea630dc1e2e691dd343963a7485fc0fb7142d36c6c",
+   "licence": "ODbL (c) OpenStreetMap contributors"
+  }
+ ]
+}

@@ -100,3 +100,71 @@ Material comparison: M02 daylight and M12 evening agree on red/brown masonry, pa
 When modeling is authorized later: preserve the manifest/GIS origin; divide the complex into the source-identified wings; establish each wing's own floor datum and roof zones; lay out distinct lower/middle/upper opening families; treat the two photographed portal types separately; then resolve their depth, stone courses, spandrels, eaves and current accessible approaches. Use retained photographs and plans as evidence, not the first-pass asset as ground truth. The 2015 and 2022 proposals cannot independently establish current exterior details.
 
 Remaining high-impact gaps are the complete wing-by-wing opening counts, current rear/service/court faces, exact connector ownership, roof-height/plane segmentation and current roof services. Record those as unresolved rather than inventing symmetry. Additional searches in this pass prioritized the contractor and Purdue's tour/reopening/plans; no exhaustive search or whole-building readiness is claimed. **Advance to rank 3, Bell Tower, with these follow-up gaps retained**, per the user's instruction to avoid excessive time on one building.
+
+
+## Interior (second pass r03, Rossen batch, 2026-12-07)
+
+Added by the Rossen second-pass agent (conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d) for the exterior-and-interior
+mode of the 2026-12-07 batch. The full note, with plan coordinates, is `interior_layout.md` in this folder; sources are
+indexed as I01-I21 and T01-T04 in `audit/mechanical_engineering/second_pass/reference_index.json`, and
+`audit/mechanical_engineering/second_pass/coverage_matrix.md` maps interior spaces to sources.
+
+- **Plans:** the 2015 MSKTD study's existing plans (basement to fourth floor, to scale; I01-I06) give the
+  pre-renovation rooms, corridors, stairs and the Gatewood atrium voids. Purdue ME's 2025 evacuation plans (I10-I13,
+  schematic) give the post-renovation corridors, the stair behind the historic portal with the elevator beside it,
+  and the exits. Where the plans and the reviewed exterior disagree, the exterior envelope wins and the plan topology
+  is fitted into it (the fits are listed in `interior_layout.md`).
+- **Photos:** Scholer's Gatewood portfolio (I14-I17: atrium, tiered classroom 1130, lab), Purdue ME's 2025 history
+  article (I18-I19: the Heavilon Hall clock on the atrium balcony, the renovated bar) and two Wikimedia Commons
+  images (I20-I21).
+- **Floor levels per wing** (measured on the model against the window rows; floor counts from the plans and
+  exterior): 1932 bar G / F1 / F2 / F3 / attic; Gatewood double-height floor 1 plus floors 2-3, with floor 2 level
+  with the bar's (the direct connection named in the 2025 reopening news, T02); 1929 wing three levels on a raised
+  ground floor over a crawl space; 1942/1948 wing two levels.
+- **Signature spaces:** the Hollander Atrium with its two floor-2 voids and glass rails; the Heavilon Hall clock;
+  the portal hall, switch-back stair and elevator of the 1932 bar; the 1929 project machine shop and dock; Research
+  Lab 1164 (high bay).
+- **Estimates:** furniture and lab equipment placements everywhere; specific upper-floor room partitions where post-2025
+  as-built plans are schematic (`I10-I13`). The basement (`I01`, `I24`: `B024-B086` and `B102-B172`, measured depth
+  `3.96-5.08 m` in `I22`) is below grade and documented in `interior_layout.md`, not modelled (brief 1.5).
+
+## Split-research update (2026-12-07, M16-M26, I22-I41, T05-T07)
+
+Added by the split-research lead (`c72e1e2a-8577-4580-a4d6-243c757a51f3`, brief 1.7) to resolve the open exterior and
+interior evidence gaps and modeler `RESEARCH REQUEST 1-8`. Full per-face opening schedules, calibrated `(u, v)` entry
+positions, portal carving breakdown, roof checks, section heights, and Heavilon clock measurements are tabulated in
+[`facade_and_detail_schedules.md`](facade_and_detail_schedules.md); all 68 image/plan sources and 7 text sources are
+indexed with SHA-256 hashes in `audit/mechanical_engineering/second_pass/reference_index.json`.
+
+- **Whole-building bay schedules (`M16`, `M17`, `M18`, `I02-I05`):** Un-annotated 2048 px 3D aerial `M16`, 2023 6-in
+  CC0 Tippecanoe leaf-off orthophoto `M17` (`in2023_30001885_06`, exposing sunlit south/SE facades), WSW Flickr oblique
+  `M18` (`CC BY 2.0`), NW Flickr oblique `M19`, and scale-calibrated CAD base plans `I02-I05` establish exact counts:
+  - **1932 Bar:** `19` NW bays (`3 + 2-bay pavilion + 14`), `4` NE bays (glass-block ground windows), `1` exposed SW
+    return column, and SE court bays (`u ~ 51.2` full column + F3 `3.49 m` bays above lower wings; F2 blank behind
+    `SMAS 2063` at `u = 58..69`).
+  - **1948/1942 East Wing:** `13` NE alley bays (`6` NW of stair + **Bay 7 glass-block East Entrance centered at
+    `v = 41.3 m`** + `3` office bays + `3` wider Lab `1093` bays, with diamond brick top spandrels); SE end has ground
+    central double exit doors (`u ~ 60.6..62.8`) + `2` windows and `3` F1 windows; SW light-court face has `12` bays.
+  - **1929 Central Wing:** `8` wide paired industrial bays (`pitch = 5.15 m`, `v ~ 27.6..63.8`) on NE light-court face;
+    `4` wide bays across SE end (`F1/F2`, with single-story `4.2 m` `FID108` `Mechanical G046A` annex + `G044` double
+    doors + `GS03` stair exit at ground); `2` F1/F2 bays + loading-dock canopy on exposed SW stretch (`v = 54..67.38`).
+  - **Gatewood Wing:** Complete NW Mall frontage (`corner stub + portal bay with 2 F2/F3 windows + solid pier + 4 bays`);
+    West Wing (`g2`, `3` rows): `5` W columns + `3` S columns; Courtyard Block (`g3`, `4` rows verified by `M17`/`M18`,
+    with `12.95-13.25 m` stone stringcourse continuous with `g2` + `16.45-16.70 m` upper stringcourse): `6` S columns in
+    **3 paired groups (`2+2+2`)** over recessed S entrance, `5` N Row-3 windows over `4` connector skylights, and **pale
+    buff/limestone 4-bay inner walls** inside the Courtyard light well (`M16, M17, M19`); East Service Block (`gw_east`)
+    has **blank brick along `u = 9.4..21.5, v = 54`** (restrooms `1195/1197`) + `1` stair window bay at `u ~ 22..25`.
+- **1932 Portal close-ups (`M20-M23`, `M26`):** `11` alternating smooth/carved radial voussoirs (`5` per side + carved
+  keystone) over carved acanthus spring blocks, continuous carved inner rosette band, smooth stone intrados, V-incised
+  two-line `MECHANICAL / ENGINEERING` lintel, `10x5` fanlight muntin grid with central scroll, single-pane rectangular
+  transom, `~1.8:1` horizontally elongated octagonal relief crest, and pale stone mullions dividing the triple F3 windows.
+- **Neutral colour & post-2023 roofs (`M25`, `M17`, `T05`):** Overcast single-frame photo `M25` compares 1932 brick +
+  verdigris copper gutter directly against Gatewood russet brick + dark-bronze eave. `M17` (2023) and `T05` (2026)
+  confirm the 2023-2025 renovation added no new exterior wing footprints or 1932/1942 roof penthouses (North-Wing VAV
+  units sit inside the 4th-floor attic), and identify the `9.8 m` light-court link as an insulated sheet-metal HVAC duct.
+- **Measured sections, post-2025 interiors & Heavilon clock (`I22-I41`, `T05-T07`):** `I22` gives exact Imperial
+  floor-to-floor dimensions (`+3'-8" / 1.118 m` step from Bar G to Gatewood F1; flush F2 at `27'-8" / 8.433 m`);
+  `I27-I40` provide post-2025 photos of the portal stair (`I27`), bar corridors (`I28, I40`), labs/classrooms (`I29-I33`),
+  1929 machine shop (`I34-I35`), History Wall (`I38`), and sloped connector ramp (`I39`); `I25-I26` calibrate the 1895
+  Heavilon clock (`1.88 m` translucent white `IIII` annulus dial, `2.15 x 2.55 m` double-tube bronze arch frame, green
+  cast-iron movement table, and `1.05 m` below-soffit glass pendulum vitrine).

@@ -1,0 +1,86 @@
+# Mechanical Engineering second pass (Rossen batch): change log
+
+Agent: Rossen second-pass agent, conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d. Mode: exterior and interior
+(brief section 1.5). Source ids (M.., I.., T..) refer to `reference_index.json` in this folder.
+
+## r03 (2026-12-07)
+
+### Identity
+
+- **Asset:** `modular/buildings/mechanical_engineering.blend`, SHA-256 `SHA_PENDING`
+  (exact copy: `cache/mechanical_engineering/assets/r03_SHA12_PENDING.blend`). Build and reopen record:
+  `r03/build_record.json`, `r03/fresh_open_r03.json`, `r03/diag_bounds_r03.json`.
+- **Builder:** `modular/buildings/build_mechanical_engineering_second_pass_r03.py` (identical copy:
+  `build_mechanical_engineering_second_pass.py`). It is assembled by `tools/assemble_r03.py` from the Rossen local r5
+  builder (the 2026-10-30 exterior work, see `rossen_local_2026-10-30/`) plus the override parts in
+  `tools/r03_parts/` (`ext`, `int_core`, `int_bar`, `int_wings`, `int_gw`, `int_gw2`, `int_atrium`, `main`); every
+  top-level name in a part replaces the r5 definition. `tools/build_rev.py --rev r03 --base <sha>` restores the base,
+  assembles, builds, saves, reopens and records the checks.
+- **Base asset:** Tobin r02, SHA-256 `e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9`, restored
+  byte-for-byte from git LFS before every build. First-pass asset: `06dd926bcd5c71edcb54a9f7a2073f88048b31664e7e423b9b64bcfed54d561b`.
+- **Kept from the base:** scene `Building_mechanical_engineering`, collection `Asset_mechanical_engineering`, root
+  `AssetRoot_mechanical_engineering` at identity, and the 42 first-pass interior objects
+  (`ME_Official_857_Estimated_Floor*`, `ME_Official_108_Estimated_Floor*`, `ME_Slide12_Partition*`). Those are moved,
+  hidden, into `ME_FirstPass_Interior_Superseded_r03` under the root, with their transforms baked into the mesh data
+  (max vertex delta 2e-06 m), so nothing is deleted. Every other object in the collection is removed and rebuilt.
+- **Not built:** the detached American Railway Building block that the local r5 added at the user's direction. It is a
+  separate manifest asset (`american_railway_building`), so building it here would duplicate it.
+
+### Exterior (relative to the reviewed Tobin r02 / Rossen local r1 states)
+
+Carried from the local r1-r5 work (evidence M01, M02, M10-M13, LiDAR, GIS):
+
+- separate 1932 bar, 1929 wing, 1942/1948 wing and Gatewood volumes at LiDAR heights on the 0/45/90 degree plan;
+- hipped tile roofs with a dark crown (1932), central gable (1929), flat parapets (1942/1948), hipped ring roofs with
+  sunken light wells (Gatewood), west-wing pentagon light well;
+- per-wing window families; historic portal in the pavilion bay with surround, fanlight, name panel and crest;
+  Gatewood portal with piers, lintel and tympanum; 1932 piers, herringbone spandrels, stone water table, cornice,
+  copper downpipes; west side entrance and loading dock from LiDAR boxes.
+
+New in r03 (`tools/r03_parts/ext.py`):
+
+- **Glazing:** Fresnel mix of a lightly tinted transparent BSDF and a sharp reflection (brief 1.5), so the lit
+  interior reads faintly through the windows.
+- **Window rows re-measured** on the facade photos (M01, M02, M05-M07, M11) per wing and floor; sills and heads match
+  the interior slab levels below.
+- **Gatewood:** limestone bands and soldier-course heads per M02/M03; portal rebuilt with the porch, side door, upper
+  wall and the bronze name plaque (M02, M03).
+- **1932 pavilion** details (M01, M11, study p65 photos), skylights from study p46, rooftop enclosure, metal box and
+  exhaust stacks placed and sized from LiDAR (stack tops 23.3 m).
+- **Gatewood NE facade** fix (g1), and the court-side windows behind classroom 1130 shown bricked, as in the
+  evidence.
+- **Two-layer walls** (this build): every facade and Gatewood portal wall is an outer brick layer (0.20 m) plus an
+  inner layer with the interior finish. Window reveals, jambs and sill steps therefore show the interior finish
+  inside and brick outside; run ends facing a neighbouring volume get the interior finish only where that volume
+  covers them. This removes the brick-red strips seen inside the earlier unreviewed r03 test build.
+- **Light-well bulkhead** (Gatewood courtyard block, floor 3): the 19.4 m ceiling hole, the 17.5 m well ceiling and
+  a white bulkhead (17.5-19.4 m) now use a footprint offset 0.12 m outside the well walls, removing a z-fight.
+
+### Interior (new in r03; layout and evidence in `research/second_pass/buildings/mechanical_engineering/interior_layout.md`)
+
+- **Levels:** bar G 0.05 / F1 3.45 / F2 7.9 / F3 12.45 / attic 15.75; Gatewood 0.15 (double-height floor 1) /
+  7.9 / 12.5; 1929 wing 1.2 / 5.0 / 8.5; 1942/1948 wing 1.3 / 4.5. Every slab sits between the window heads and
+  sills of its wing (no slab crosses a window).
+- **Signature spaces:** Hollander Atrium with both floor-2 voids, glass balcony rails and skylit roof (I03, I04,
+  I12, I14, I18); the Heavilon Hall clock on the floor-2 landing (I18); tiered classroom 1130 (I15); portal hall with
+  the switch-back stair and elevator (I10-I13); 1929 Project Machine Shop; Research Lab 1164 with crane runway
+  (equipment estimated).
+- **Layout:** corridors, rooms, stairs, restrooms and lab/office layouts per wing from the 2015 plans (I01-I06,
+  to scale) and the 2025 evacuation plans (I10-I13, schematic); room uses and furniture are labelled estimates.
+- **Materials and light:** procedural terrazzo/vinyl/carpet/concrete floors, painted walls, rotated 0.6 m ceiling
+  tile grids, emissive ceiling panels (strength 1.0), linked-duplicate furniture.
+- **Below grade:** the basement (study p42) is documented, not modelled (brief 1.5 coordinator ruling).
+
+### Checks (fill from `r03/build_record.json`)
+
+- STATS_PENDING
+
+### Remaining uncertainties
+
+- Brick colour is matched by eye to photos (no calibrated colour); carved portal ornament is approximated.
+- The exact 1942 east-entrance position, post-2025 ramps and rails (site features, not modelled).
+- Faces marked estimated or unseen in `coverage_matrix.md`; matched camera poses are estimates.
+- Interior: room uses, furniture and lab equipment are estimates; level changes between the 1929 wing and the
+  bar/Gatewood are not modelled (doors shown closed); the 1929 elevator stops under the roof (no penthouse visible).
+- Eaves overhang the manifest local bounds by at most about 0.85 m (x min) and 0.57 m (y max); the stacks reach
+  23.3 m (LiDAR) above the manifest z max of 18.75 m. Manifest updates are listed in `TODO_handoff.md` at the end.

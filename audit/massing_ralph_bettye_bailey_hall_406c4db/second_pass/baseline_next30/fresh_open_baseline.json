@@ -1,0 +1,34 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_ralph_bettye_bailey_hall_406c4db\\assets\\baseline_99e0f25c9028.blend",
+ "asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 1,
+ "mesh_count": 1,
+ "linked_libraries": [],
+ "external_images": [
+  "//..\\..\\materials\\textures\\red_brick\\diffuse.jpg",
+  "//..\\..\\materials\\textures\\red_brick\\height.jpg",
+  "//..\\..\\materials\\textures\\red_brick\\normal.jpg",
+  "//..\\..\\materials\\textures\\red_brick\\rough.jpg"
+ ],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -15.209,
+   14.312
+  ],
+  [
+   -16.992,
+   19.23
+  ],
+  [
+   0.0,
+   10.18
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

@@ -1,0 +1,65 @@
+{
+  "building_id": "knoy_hall",
+  "revision": "r01",
+  "reviewer": "Independent second-pass visual review agent (fresh primary reviewer, conversation fe15887a-2049-4a04-9c54-883d113814fe)",
+  "compiled_at": "2026-12-07T19:35Z (supersedes the 17:5xZ draft)",
+  "method": "Every snapshot in audit/knoy_hall/second_pass/sources/ (34 files) was opened and inspected by the reviewer. Ten sources were added to reference_index.json by the research lead at 18:58Z, during this review (round 3); the reviewer inspected each image independently and only records here what the reviewer could see. Camera positions were re-derived by the reviewer with a least-squares landmark solve against the r01 geometry (cache folder solve_cam.py / overlay.py): ECN cam67 overview rms 6.2 px (verified by overlay), campus_bldg75 rms 13.5 px, 1980s east-plaza slide rms 6.7 px (approximate: camera height at bound, roll -6 deg). Face ids follow the r01 geometry dump. m_levels = face length x storeys of envelope (glazed or not), used to weigh how much of the envelope each source covers.",
+  "faces": [
+    {"faces": ["SB_E"], "what": "south-block east face v24-v25, 25.86 m, 4 storeys", "photo_sources": ["campus_bldg75 (ground-level wide-angle oblique)", "purdue_shorthand_1980s_east (far left, oblique)"], "coverage": "good for strip extents and pane module; counts +/-2", "m_levels": 103.4, "verifiable": "4 strips, L1 north end about 2.3 m short of v24, about 24 narrow panes per strip"},
+    {"faces": ["CH_A", "D"], "what": "NE-facing 4-storey chamfer v23-v24 (8.54 m) + diagonal D (27.26 m), strips ending against terraces / penthouse", "photo_sources": ["purdue_shorthand_1980s_east (unobstructed)", "earchives_pbuildings_1126", "campus_bldg75", "hist152_2018", "gateway2018_p38"], "coverage": "good", "m_levels": 115.9, "verifiable": "L4 about 28 panes v24 to the penthouse SE corner, L3 about 26 visible, L2 about 19-20 visible; strips stop at the penthouse corner", "unverifiable": "glazing under the penthouse on D L4 (behind the R3 terrace in every photo; medium confidence that it is blank)"},
+    {"faces": ["ENT", "porch"], "what": "1-storey entrance block east face: cantilevered brick fascia over an open porch, recessed storefront, letters, short strip", "photo_sources": ["flickr_3609465860_east_porch", "flickr_3608675023_east_sed_wrap", "polytechnic_featured", "hist152_2018", "gateway2018_p38", "purdue_shorthand_1980s_east", "campus_bldg75"], "coverage": "good", "m_levels": 13.4, "verifiable": "no corner pier at v23 (open cantilever), 6-bay dark-bronze storefront with transom, pale soffit, letters, 4-5-pane strip north of the porch, ramp walls with limestone caps, pipe rails, bollard-seats"},
+    {"faces": ["SED"], "what": "1-storey strip face v21-v22, 17.76 m", "photo_sources": ["earchives_pbuildings_1125", "flickr_3608675023_east_sed_wrap", "campus_bldg75", "purdue_shorthand_1980s_east"], "coverage": "good", "m_levels": 17.8, "verifiable": "about 16-18 panes, strip wraps the re-entrant corner v22, blank NE pier, sill apron"},
+    {"faces": ["J15", "J17", "J19"], "what": "ESE-facing terrace jog faces", "photo_sources": ["earchives_pbuildings_1125", "purdue_shorthand_1980s_east", "campus_bldg75"], "coverage": "partial", "m_levels": 0, "verifiable": "blank brick, coping lines, door at the foot of the J15 jog (1125)", "unverifiable": "door on J19 (model)"},
+    {"faces": ["NE14", "NE16", "NE18", "NE20"], "what": "NE-facing terrace end faces", "photo_sources": [], "other_sources": ["gateway2018_p24_vector_cal (L2 plan: NE14 solid behind stair 2S03, window pattern on NE16-NE20 from plan only)"], "coverage": "none (photos); plan only", "m_levels": 92.0, "unverifiable": "all openings"},
+    {"faces": ["S"], "what": "south face v25-v26, 32.35 m, 4 storeys", "photo_sources": ["ecn_cam67_2020_south_west (overview, crop, sunlit; 2019-12-21 frame)", "bsa_dudley_highbay_44 (window type through Dudley L2 windows)"], "coverage": "good", "m_levels": 129.4, "verifiable": "strips stop about 6.9 m short of the SE corner (solid pier, stair 2S01), L1 double egress door with sconce and rail at the east end, L1-L3 about 25-27 panes, L4 about 19-22, dark frames, open hopper sashes, narrow near-square panes"},
+    {"faces": ["W3"], "what": "west face of the south block above the SW bump, 32.2 m, L1-L3 (L4 set back)", "photo_sources": ["ecn_cam67_2020_south_west", "ecn_cam67_mgl_bumps_timeline (2019 / 2021 frames)", "ecn_cam68_2020_nw_west (distant)"], "coverage": "good for L2/L3, partial for L1 (trees, construction fence)", "m_levels": 96.6, "verifiable": "L2 has NO strip; L3 strip over the northern part only (about 26-28 panes); L1 short strip + door south of the MGL scar and a strip north of it"},
+    {"faces": ["RS4S_e"], "what": "west-facing L4 setback wall of the south block at x = -8.8 (30.5 m)", "photo_sources": ["ecn_cam67_2020_south_west"], "coverage": "partial (rooftop duct in front)", "m_levels": 30.5, "verifiable": "L4 ribbon strip over most of the length (research count 22) and a tan roof door; model is blank"},
+    {"faces": ["W_3_4", "PH west face", "W_4_Pw (south of y = 6.67)"], "what": "west bar faces x = -17, y -14.5..+6.7 and the penthouse above", "photo_sources": ["ecn_cam67_2020_south_west", "ecn_cam68_2020_nw_west"], "coverage": "good", "m_levels": 89.6, "verifiable": "blank brick on all four storeys and on the penthouse (model has 10 panes x 4 levels on W_3_4 and 5 x 3 on W_4_Pw)"},
+    {"faces": ["W_4_Pw (north of y = 6.67)", "W_8_9", "NW_9_10"], "what": "north part of the west bar and the NW chamfer", "photo_sources": ["flickr_69087768_west_nw", "ecn_cam68_2020_nw_west"], "coverage": "good for W_8_9 / NW_9_10; partial for the W_4_Pw north end", "m_levels": 73.0, "verifiable": "W_8_9 L2/L3 strips of about 13-14+ visible panes (research 18), L1 recessed 4-leaf dark-bronze entrance with ramp, rail, sconces, bollard-seats (model: L1 strip, no entrance); NW_9_10 3 panes per level (model 2)"},
+    {"faces": ["NW_13_14"], "what": "north-west face 21.65 m", "photo_sources": [], "other_sources": ["gateway2018_p24_vector_cal (plan: about 19 panes L2-L4)", "polytechnic_knoy_labs_2025 (rooms 374/376 show these ribbon windows from inside: sill about 1.2 m, dark frames, narrow module)"], "coverage": "none (exterior)", "m_levels": 86.6, "unverifiable": "exterior pane counts and the L1 door position"},
+    {"faces": ["TW_10_11", "TW_11_12", "TW_12_13", "TW_13_ne", "TW_ne_sw", "TW_sw_10"], "what": "NW freight-elevator tower (2E02) and rotated bump", "photo_sources": ["ecn_cam67_2020_south_west (west + south faces, roof door, ladder, flagpole)", "gateway2018_p38 (flags)", "earchives_pbuildings_1125 / 1126 (top)"], "coverage": "partial", "m_levels": 0, "verifiable": "blank brick, dark metal cap, flagpole", "unverifiable": "ground-level door on TW_11_12 (model)"},
+    {"faces": ["SWB_*", "WB_*"], "what": "1-storey west bumps", "photo_sources": ["ecn_cam67_mgl_bumps_timeline"], "other_sources": ["gis_footprint (verified ring, pre-2020)", "lidar_2018_ql2"], "coverage": "good (timeline)", "m_levels": 34.0, "verifiable": "they were the Michael Golden Labs connectors: present 2019-12, demolished 2020, west wall repaired flush by 2021-03"},
+    {"faces": ["copings / parapet caps"], "what": "parapet copings at every roof level", "photo_sources": ["ecn_cam67_2020_south_west", "purdue_shorthand_1980s_east", "earchives_pbuildings_1125", "flickr_3609465860_east_porch"], "coverage": "good", "verifiable": "pale coping only on the 1-3-storey east terraces / ENT / SED parapets; 4-storey parapets, penthouse and tower have thin dark metal caps (model: pale cream copings everywhere)"},
+    {"faces": ["roof"], "what": "roof levels, terraces, penthouse, tower, PV and solar-thermal rows, membrane", "photo_sources": ["polytechnic_news_2017_pv"], "other_sources": ["esri_world_imagery_z20", "indianamap_ortho_2023", "lidar_2018_ql2"], "coverage": "good"},
+    {"faces": ["footprint"], "what": "plan outline / orientation / scale", "other_sources": ["gis_footprint (verified)", "gateway2018_p24_vector_cal", "bep_2019", "rea_gateway_site_plan"], "coverage": "good"}
+  ],
+  "glazed_envelope_share": {
+    "total_m_levels": 882.2,
+    "photo_covered_m_levels": 703.6,
+    "not_photo_covered_m_levels": 178.6,
+    "photo_covered_fraction": 0.798,
+    "not_covered": ["NE14", "NE16", "NE18", "NE20", "NW_13_14"],
+    "note": "Round-3 sources (ECN webcams 67/68, Flickr, 1980s slide, Dudley windows) cover the S and W faces that the 17:5xZ draft listed as unphotographed. Only the NE terrace end faces and NW_13_14 lack exterior photos; for those the L2 plan (gateway2018_p24_vector_cal) and the interior lab photos give the window type and approximate counts only, so deductions there are tagged 'plan evidence' and weighted lower."
+  },
+  "interior_spaces": [
+    {"space": "entrance porch, vestibule, L1 lobby", "sources": ["earchives_psd_4198 (2009 lobby/corridor)", "flickr_3609465860_east_porch", "polytechnic_featured", "hist152_2018", "gateway2018_p38"], "coverage": "finishes good (terrazzo, brick piers, blue lockers/rail, 2x4 ceiling + troffers); storefront form good; exact lobby layout not documented"},
+    {"space": "L1 plan", "sources": ["liu_dissertation_fig3_19d", "cerias_2012_fig3_3"], "coverage": "topology only (+/-1 m)"},
+    {"space": "L2-L4 typical plan", "sources": ["gateway2018_p24", "gateway2018_p24_vector_cal"], "coverage": "room layout, stairs 2S01/2S02/2S03, elevators 2E01/2E02, washroom core; registration about 0.2 m"},
+    {"space": "teaching labs L1-L4 (106, 114, 155, 206, 228, 238, 304, 346, 374, 376, 425)", "sources": ["polytechnic_knoy_labs_2025"], "coverage": "photos of benches, ceilings, lighting, windows; room numbers match p24"},
+    {"space": "penthouse / tower contents", "sources": ["gateway2018_p24 (2E02 hoistway in the tower)", "ecn_cam67 (roof doors)"], "coverage": "partial"},
+    {"space": "upper / lower basement, high bay B038, B028, B029, G001, G007", "sources": ["bep_2019", "polytechnic_knoy_labs_2025", "earchives_pbuildings_4"], "coverage": "documented 'not modelled: sp_render ground constraint' (scope exclusion)"}
+  ],
+  "source_checks": [
+    {"source": "campus_bldg75", "finding": "Recent colour ground-level wide-angle photo from the SE plaza (reviewer solve: camera about (73.6, -19.1, 1.6), 35.8 mm eq.), not an elevated historic view as reference_index/viewpoint_log say.", "effect": "documentation error; the modeler's 'bldg75' matched view is not matched"},
+    {"source": "earchives_pbuildings_1126", "finding": "Left receding face is CH_A + D, not SB_E as listed.", "effect": "documentation error"},
+    {"source": "earchives_pbuildings_1125", "finding": "Shows SED, the J jogs, the J15 door and the penthouse/tower top; NE end faces not visible.", "effect": "NE14-NE20 unverified"},
+    {"source": "gateway2018_p24 elevation panel", "finding": "Schematic; floor lines only, no windows.", "effect": "window evidence comes from the plan and the photos"},
+    {"source": "bsa_dudley_highbay_44", "finding": "Reviewer sees a red-brown brick facade with dark-framed ribbon strips of narrow near-square panes, several hoppers open, through fritted Dudley windows. Consistent with the cam67 S face; the research lead's crane-compass identity proof is plausible.", "effect": "supports window type / module, not counts"},
+    {"source": "ecn_cam68_2020_nw_west", "finding": "Off-centre crop of a 4K frame: a centred-principal-point solve gives a false 5 deg roll, so no matched render; compared with the nearest reviewer views instead.", "effect": "qualitative only (W_3_4 / PH blank, W3 L2 blank, W_8_9 strips)"},
+    {"source": "purdue_shorthand_1980s_east", "finding": "Date not verifiable; scene matches the building (no later additions visible).", "effect": "approximate matched view only"},
+    {"source": "r01 render_meta.json", "finding": "records '--groups plan,section,cut3d' but knoy_views.json uses group 'cut'; no r01 cutaways exist.", "effect": "reviewer rendered its own cutaways"}
+  ],
+  "reviewer_searches": [
+    {"query": "Knoy Hall Purdue west side Northwestern Avenue photo", "date": "2026-12-07", "result": "no usable image"},
+    {"query": "Knoy Hall Purdue south facade ribbon windows", "date": "2026-12-07", "result": "no usable image"},
+    {"query": "Gateway Complex Dudley Hall view of Knoy Hall west facade", "date": "2026-12-07", "result": "no usable image"},
+    {"query": "Knoy Hall Purdue aerial photo south side windows", "date": "2026-12-07", "result": "text only"},
+    {"query": "\"Knoy Hall\" Purdue exterior photo flickr", "date": "2026-12-07", "result": "no new photo beyond the round-3 Flickr items"}
+  ],
+  "gaps_reducing_points": [
+    "NE14/NE16/NE18/NE20 and NW_13_14 exterior openings: plan evidence only (deductions there weighted at half)",
+    "D L4 under the penthouse: hidden in every photo (medium confidence)",
+    "W3 L1 exact layout: partly hidden by trees / fence in cam67",
+    "Tower lower faces and the TW_11_12 door: not photographed"
+  ]
+}

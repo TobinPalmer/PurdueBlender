@@ -1,0 +1,173 @@
+[
+ {
+  "name": "cmp_cam67_overview",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2020_06_01_overview.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_cam67.jpg",
+  "title": "ECN cam67 2020-06-01: S + W faces, penthouse, tower | r01 from the reviewer-solved camera (rms 6.2 px)"
+ },
+ {
+  "name": "cmp_cam67_crop",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2020_06_01_knoy_south_west_crop.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_cam67.jpg",
+  "render_crop": [
+   402,
+   42,
+   1286,
+   561
+  ],
+  "title": "cam67 2x crop: S strips stop 6.9 m short of the SE corner + L1 door; W3 L2 blank; W_3_4 blank; RS4S_e L4 strip; dark 4-storey caps"
+ },
+ {
+  "name": "cmp_cam67_sunlit",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_cam67.jpg",
+  "render_crop": [
+   402,
+   42,
+   1286,
+   561
+  ],
+  "title": "cam67 2020-08-04 sunlit (same framing) | r01 matched camera, same crop"
+ },
+ {
+  "name": "cmp_cam67_overlay",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2020_06_01_overview.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\knoy_hall\\review_r01\\ov67_b.jpg",
+  "render_label": "REVIEWER OVERLAY of r01 geometry (roofs yellow, ring cyan, strips magenta)",
+  "title": "Camera-solve check: r01 roof outlines and strip boxes projected onto the cam67 photo"
+ },
+ {
+  "name": "cmp_cam67_2019_bumps",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2019_12_21_pre_demo_mgl_connectors.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_cam67.jpg",
+  "title": "cam67 2019-12-21: MGL connectors (the GIS west bumps) still standing | r01 (keeps the bumps)"
+ },
+ {
+  "name": "cmp_cam67_2021_wall",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam67_2021_03_17_west_wall_repaired.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\close_wbump.jpg",
+  "title": "cam67 2021-03-17: connectors gone, west wall repaired flush | r01 west bump close-up"
+ },
+ {
+  "name": "cmp_cam68_nearest",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\std_northwest.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\elev_W_n.jpg",
+  "title": "ECN cam68 (NNW oblique; off-centre crop, no exact match) | nearest reviewer views: std NW + west elevation (north part)"
+ },
+ {
+  "name": "cmp_shorthand",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\purdue_shorthand_1980s_knoy_east_plaza.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_shorthand.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\elev_CHA.jpg",
+  "title": "1980s east plaza slide: CH_A + D strips, penthouse, porch | r01 approximate solved camera + CH_A/D elevation"
+ },
+ {
+  "name": "cmp_flickr_nw",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\flickr_69087768_knoy_west_nw_entrance.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_flickr_nw.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\elev_W_n.jpg",
+  "title": "Flickr NW: W_8_9 recessed entrance + strips, NW_9_10 3-pane strips | r01 approximate camera + west elevation"
+ },
+ {
+  "name": "cmp_featured",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\purdue_polytechnic_knoy_featured.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_featured.jpg",
+  "title": "Polytechnic featured image: porch, storefront, letters | r01 matched"
+ },
+ {
+  "name": "cmp_hist152",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\hist152_2018_knoy_main_entrance.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_hist152.jpg",
+  "title": "HIST 152 (2018): entrance from the walk | r01 matched"
+ },
+ {
+  "name": "cmp_p38",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\gateway2018_p38_knoy_hall_1984_entrance.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_p38.jpg",
+  "title": "Gateway 2018 p38: entrance from the ramp | r01 matched"
+ },
+ {
+  "name": "cmp_flickr_porch",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\flickr_3609465860_knoy_east_porch_letters.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_featured.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_hist152.jpg",
+  "title": "Flickr porch: cantilevered fascia, no corner pier, 6-bay storefront | nearest r01 views"
+ },
+ {
+  "name": "cmp_flickr_sed",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\flickr_3608675023_knoy_east_sed_corner_wrap.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_p38.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_hist152.jpg",
+  "title": "Flickr SE ramp: porch, high ENT/SED strip under the fascia, pale fascia coping | nearest r01 views"
+ },
+ {
+  "name": "cmp_1125",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\archives_PPBUC01785_cdm1125_exterior.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_1125.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_1125_wide.jpg",
+  "title": "eArchives 1125: SED strip, J jogs (door at J15), penthouse/tower | r01 matched + wide"
+ },
+ {
+  "name": "cmp_1126",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\archives_PPBUC01786_cdm1126_exterior_winter.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_1126.jpg",
+  "title": "eArchives 1126 (winter): CH_A + D strips | r01 matched"
+ },
+ {
+  "name": "cmp_bldg75",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\purdue_campus_bldg75_historic_photo.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_bldg75.jpg",
+  "title": "Campus photo bldg75 (ground level): SB_E 24-pane strips, CH_A/D, entrance block | r01 from the reviewer-solved camera"
+ },
+ {
+  "name": "cmp_pv",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\polytechnic_news_2017_knoy_rooftop_pv.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_pv.jpg",
+  "title": "2017 rooftop PV | r01 matched"
+ },
+ {
+  "name": "cmp_roof_esri",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\esri_world_imagery_z20_mosaic_with_gis_ring.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\m_top_ortho.jpg",
+  "title": "Esri z20 roof | r01 top orthographic"
+ },
+ {
+  "name": "cmp_roof_indianamap",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\indianamap_ortho_2023_knoy_roof_detail.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\std_roof.jpg",
+  "title": "IndianaMap 2023 roof detail | r01 roof view"
+ },
+ {
+  "name": "cmp_dudley_window_type",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\bsa_dudley_highbay_north_windows_knoy_south_proof.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\elev_S.jpg",
+  "title": "Dudley L2 windows looking at the Knoy S face: narrow near-square dark-framed panes, open hoppers | r01 south elevation"
+ },
+ {
+  "name": "cmp_plan_L1",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\liu_dissertation_fig3_19d_knoy_ground_plan.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\plan_L1.jpg",
+  "title": "Liu Fig. 3.19(d) L1 plan | r01 L1 plan cut"
+ },
+ {
+  "name": "cmp_plan_L2",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\gateway2018_p24_vector_gis_overlay.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\plan_L2.jpg",
+  "title": "Gateway p24 typical L2-L4 plan (vector calibrated) | r01 L2 plan cut"
+ },
+ {
+  "name": "cmp_lobby",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\psd4198_knoy_hallway_2009.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\int_lobby.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\int_lobby_to_entrance.jpg",
+  "title": "2009 L1 corridor/lobby: terrazzo, brick piers, blue lockers/rail, 2x4 ceiling | r01 lobby views"
+ },
+ {
+  "name": "cmp_labs",
+  "ref": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\sources\\polytechnic_knoy_interior_labs_sheet.jpg",
+  "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\int_lab_L1.jpg",
+  "render2": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\knoy_hall\\second_pass\\review_r01\\renders\\int_lab_L3.jpg",
+  "title": "Polytechnic lab photos (106/114/155/206/228/238/304/346/374/376/425) | r01 L1 and L3 labs"
+ }
+]

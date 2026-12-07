@@ -1,0 +1,85 @@
+# Math Sciences — second-pass change log (exterior-only mode)
+
+Building `math_sciences`, asset `modular/buildings/math_sciences.blend`, collection `Asset_math_sciences`,
+scene `Building_math_sciences`, root `AssetRoot_math_sciences` (identity, ancestor of every object).
+Mode: exterior-only (brief 1.6, user instruction 2026-12-07 01:15 EST). Interior objects are kept; they were only
+moved, clamped or nudged where they produced an exterior-visible defect (logged below and in `build_report.json`).
+
+## Baseline
+
+- r00 = first pass (graded 8.1), SHA-256 `6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f`.
+- Every revision is rebuilt from the exact r00 cache copy (the main builder verifies the SHA before it starts), so a
+  revision is fully described by its builder sources (`rNN/builder_src/`).
+
+## Builders
+
+| File | Role |
+| --- | --- |
+| `modular/buildings/build_math_sciences_second_pass.py` | main: baseline check, deletions, interior fixes, slabs, materials, hidden-mesh bake, report, save |
+| `modular/buildings/build_math_sciences_sp_lib.py` | mesh helpers (`MB`, `Facade`), materials, layout constants |
+| `modular/buildings/build_math_sciences_sp_tower.py` | brick tower, stepped massing, window strips/singles, coping, louvre band, 35.5 rail, roof plant |
+| `modular/buildings/build_math_sciences_sp_ground.py` | canopies, storefronts, ground boxes, SW/S/NW projections, neck, north wing, glazing support |
+
+## r01 — exterior rebuild (first reviewed revision)
+
+Asset SHA-256 `604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77` (869,285 bytes; cache copy
+`r01_604fd8fde85f.blend`); 580 objects in `Asset_math_sciences`, world bounds x −18.815..18.58, y −33.995..33.805,
+z −0.005..40.5 (inside the manifest bounds), root identity, no images or libraries (`r01/build_report.json`).
+
+### Removed (superseded first-pass exterior; regex list in the main builder)
+
+`^MATH_SP_` (stale second-pass objects), `^MATH_Ground_Slab`, `^MATH_Corner_Tower`, `^MATH_End_(Glass|Mullion|Wall)`,
+`^MATH_Pilotis`, `^MATH_Ground_Curtain`, `^MATH_Entrance_Canopy`, `^MATH_Fin_`, `^MATH_Rooftop_Penthouse`,
+`^MATH_Penthouse_`, `^MATH_Communications_Mast`, `^MATH_Antenna`, `^MATH_West_Plaza`, `^MATH_Lantern`,
+`^MATH_Corrected_GIS_`, `^MATH_2026_(Perforated_Brick|Recessed_Facade|Limestone_Window|Aluminum_Mullion|East_Entrance)`,
+`^MATH_10th_Ribbon_Glass_(East|West)` (first-pass 10th-floor ribbon glazing; it sat inside the new central block and
+is superseded by the new facade, so it is deleted rather than hidden). Children of deleted objects are re-parented to
+the AssetRoot with their world transform kept.
+
+### New exterior (evidence ids from `research/reference_index.json`)
+
+- Stepped massing from LIDAR2018 and HIST823: central block x −2.60..14.45, y −28.40..14.75, roof 36.48, coping
+  36.40–37.10; side zones x −5.55..−2.60 / 14.45..17.35, y −27.05..13.35, deck 33.0, coping 32.70–33.40.
+- Red-brown brick with white precast; five full-height paired strips per long face between the canopy notches,
+  single-window columns north and south of the pairs, single columns on the end faces, one centred pair on the
+  central south/north faces (HIST824, HIST823, STATS). Two panes per floor (STATS), white bars at floor line and
+  mid-floor; coping drops 0.90 m and white feet 0.60 m at the strip ends (HIST824, HIST823).
+- Louvre band on the central long walls above the side zones (HIST824 top crop): 4 rows × 30 squares 0.42 m.
+- 35.5 m side-zone element (LIDAR2018 top ≈35.5, AERIAL_Z20 thin light line): light ribbed rail on slender posts.
+- Ground storey: white canopies at 2.95–4.40 with the GIS V-notch edge on the west (mirrored on the east, clipped at
+  x 18.55 for the footprint gate), dark-bronze storefronts with doors, white end bays, columns at the group centres.
+- Projections from the GIS ring, LIDAR2018 and AERIAL_Z20: SW white precast block (3.70 + 0.18 coping, raised part to
+  5.20), south projection (4.60 + 0.40 parapet, roof units), NW glazed vestibule (y 9.0–11.9, closed back to the
+  storefront line under the canopy, door on its axis y 10.45), enclosed glazed neck to the north wing, brick north
+  wing with white/dark bands.
+- Roof: penthouse screen walls x 3.8–8.1, y −25.5..8.0 to 40.5, unit clusters, round fan, dark box, north room,
+  three light cross bands (AERIAL_Z20, LIDAR2018).
+- Glazing support behind every window (ceilings, back walls, partitions on the piers, deterministic blinds) so the
+  glass never shows voids or black boxes. Ground-floor ceiling emission 0.12 → 0.045 (no blow-out through the
+  storefronts).
+
+### Interior objects (kept; fixes only where they showed outside)
+
+- Lecture hall 175 moved (9.0, 0, −0.4): its 0.4 m plinth slab was deleted with the old ground slab.
+- Third-floor library set moved (4.6, −18.0, 1.47); 10th-floor set moved (6.8, −3.5, 2.57) and its floor, ceiling and
+  feature walls clamped to the central plate.
+- Typical floor slabs rebuilt as plates at the measured floor levels (F02–F10).
+- Hidden first-pass objects (Lib_Stack_1 and 32 books, hidden in the first pass) baked to world-space mesh data with
+  identity transforms and clamped into the manifest bounds (Blender 5 keeps matrix_world at runtime only).
+- Coplanar nudges (coincident faces render black in Cycles, visible through the glazing): `MATH_Lib_Border_Terrazzo`
+  −3 mm z; `MATH_175_Screen_Display_*` +4 mm y (in front of the blackboard frame).
+
+### Defect fixes found during the r01 work-in-progress checks
+
+- The "black doorway" at the NW arcade end was not a void: a ground-box face was coplanar with the tower's white end
+  face at y 13.35. All coincident exterior faces found by `tools/coplanar_audit.py` were removed or separated
+  (NW/NE end-bay north faces, vestibule floor vs paving, duplicate corner mullion, storefront mullion/rail/jamb
+  planes, neck canopy vs glass, coping corner overlaps on the north wing, south and SW projections).
+- Portability: the first-pass image URL stored in a custom property was removed (cited in the reference index);
+  no external images or libraries.
+
+### Open items for human review (also in `discrepancy_checklist.md`)
+
+North faces and the NW vestibule have no photo; nature of the 35.5 m element; east canopy depth (clipped at the
+footprint bound); louvre band extent; pane pattern (STATS vs HIST824); exact single-window positions (±0.4 m);
+south projection unit sizes; the 2025–26 RCAC east showcase window (position undocumented).

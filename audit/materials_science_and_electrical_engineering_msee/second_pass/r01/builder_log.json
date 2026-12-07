@@ -1,0 +1,184 @@
+{
+ "building_id": "materials_science_and_electrical_engineering_msee",
+ "started": "2026-12-07T03:37:04",
+ "warnings": [],
+ "base_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\assets\\r00_baseline_c43c7459528f.blend",
+ "revision": "r01",
+ "base_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
+ "frame": {
+  "a": [
+   0.6320443153381348,
+   -0.7748106122016907
+  ],
+  "b": [
+   0.772373378276825,
+   0.6350148916244507
+  ],
+  "O": [
+   0.0004200935363769531,
+   0.000812530517578125
+  ],
+  "ang": -0.886531003079458,
+  "corners": {
+   "W": [
+    -37.0934,
+    18.0528
+   ],
+   "S": [
+    10.316,
+    -40.0671
+   ],
+   "E": [
+    37.0881,
+    -18.0421
+   ],
+   "N": [
+    -10.3091,
+    40.0597
+   ]
+  },
+  "zmin_shell": 0.30000001192092896,
+  "corner_fit_residual_m": 0.005477573339646166
+ },
+ "deleted": {
+  "MSEE (FONT)": {
+   "count": 1,
+   "examples": [
+    "MSEE_building_identity_label"
+   ]
+  },
+  "MSEE (MESH)": {
+   "count": 1149,
+   "examples": [
+    "MSEE_Max_W_Brown_two_story_glazed_atrium",
+    "MSEE_atrium_mullion_1",
+    "MSEE_atrium_mullion_2",
+    "MSEE_atrium_mullion_3",
+    "MSEE_atrium_mullion_4",
+    "MSEE_atrium_mullion_5"
+   ]
+  },
+  "PreviewCamera (CAMERA)": {
+   "count": 1,
+   "examples": [
+    "PreviewCamera_materials_science_and_electrical_engineering_msee"
+   ]
+  },
+  "PreviewLight (LIGHT)": {
+   "count": 2,
+   "examples": [
+    "PreviewLight_0_materials_science_and_electrical_engineering_msee",
+    "PreviewLight_1_materials_science_and_electrical_engineering_msee"
+   ]
+  },
+  "R2 (MESH)": {
+   "count": 16,
+   "examples": [
+    "R2_MSEE_approach_apron",
+    "R2_MSEE_atrium_collaboration_table_0",
+    "R2_MSEE_atrium_collaboration_table_1",
+    "R2_MSEE_atrium_collaboration_table_2",
+    "R2_MSEE_atrium_seat_0_-0.72",
+    "R2_MSEE_atrium_seat_0_0.72"
+   ]
+  },
+  "R4 (MESH)": {
+   "count": 18,
+   "examples": [
+    "R4_MSEE_atrium_skyway_deck",
+    "R4_MSEE_atrium_skyway_glass_guard",
+    "R4_MSEE_atrium_study_seat_-2.0",
+    "R4_MSEE_atrium_study_seat_-5.8",
+    "R4_MSEE_atrium_study_seat_2.0",
+    "R4_MSEE_atrium_study_seat_5.8"
+   ]
+  },
+  "R6 (CURVE)": {
+   "count": 6,
+   "examples": [
+    "R6_MSEE_entry_arched_head",
+    "R6_MSEE_fanlight_spoke_120",
+    "R6_MSEE_fanlight_spoke_150",
+    "R6_MSEE_fanlight_spoke_30",
+    "R6_MSEE_fanlight_spoke_60",
+    "R6_MSEE_fanlight_spoke_90"
+   ]
+  },
+  "R6 (MESH)": {
+   "count": 8,
+   "examples": [
+    "R6_MSEE_entry_door_leaf_-1",
+    "R6_MSEE_entry_door_leaf_1",
+    "R6_MSEE_entry_frame_vertical_+0.00",
+    "R6_MSEE_entry_frame_vertical_+3.70",
+    "R6_MSEE_entry_frame_vertical_-3.70",
+    "R6_MSEE_entry_pull_-1"
+   ]
+  },
+  "materials (MESH)": {
+   "count": 1,
+   "examples": [
+    "materials_science_and_electrical_engineering_msee_flat_roof_surface"
+   ]
+  }
+ },
+ "deleted_total": 1202,
+ "old_to_new": {
+  "MSEE_window / MSEE_mullion / MSEE_sill / MSEE_atrium_mullion (first pass, per-window objects)": "MSEE2_glazing + MSEE2_window_frames + MSEE2_stone_trim (measured SW schedule, estimated other faces)",
+  "first-pass walls, brick bands, roof and cornice objects": "MSEE2_exterior_walls, MSEE2_stone_trim, MSEE2_cornice, MSEE2_roof_*",
+  "MSEE_SCHEMATIC_INTERIOR_NOT_AS_BUILT collection (schematic floors, cores, studio partitions, atrium furniture)": "MSEE2_slabs, MSEE2_walls_<level>, MSEE2_stairs, MSEE2_atrium, MSEE2_fitout_<level>, MSEE2_ceilings, furniture instances",
+  "R4_MSEE_atrium_skyway_deck": "dropped (no evidence of an atrium skyway deck)",
+  "R2_ site items, PreviewCamera, AREA lights, CURVE fanlight / arched head, FONT label": "removed (strays; rebuilt as meshes)"
+ },
+ "openings": {
+  "SW": {
+   "win3": 18,
+   "win2": 14,
+   "gf1": 2,
+   "gf2": 6,
+   "tall": 2,
+   "door2": 2,
+   "arch_side": 2,
+   "arch_door": 1,
+   "fan": 1
+  },
+  "NE": {
+   "win3": 18,
+   "win2": 18,
+   "gf1": 3,
+   "gf2": 7,
+   "door_ne": 1
+  },
+  "SE": {
+   "win3": 7,
+   "win2": 5,
+   "portal": 1,
+   "door_end": 1,
+   "gf2": 2,
+   "gf1": 2
+  },
+  "NW": {
+   "win3": 7,
+   "win2": 6,
+   "portal": 1,
+   "door_end": 1,
+   "gf2": 2,
+   "gf1": 2
+  }
+ },
+ "atrium_stair_top_x": -5.520000000000001,
+ "stats": {
+  "faces": 31613,
+  "objects": 917,
+  "stair_risers": 245,
+  "troffers": 838,
+  "furniture_instances": 889,
+  "library_meshes": 12,
+  "mesh_objects": 916,
+  "materials": 48
+ },
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\materials_science_and_electrical_engineering_msee.blend",
+ "out_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+ "out_bytes": 1462969,
+ "finished": "2026-12-07T03:37:06"
+}

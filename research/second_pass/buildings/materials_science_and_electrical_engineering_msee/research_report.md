@@ -1,0 +1,41 @@
+STATUS: DONE_WITH_CONCERNS
+
+Changed:
+- audit/materials_science_and_electrical_engineering_msee/second_pass/reference_index.json: indexed 11 new cache-only sources (`WANG2013_NE_FRONTAL`, `WANG2013_NE_NW_SE_OBLIQUES`, `WANG2014_NE_WINDOW`, `BEP_PHYS_MSEE_BREEZEWAY`, `BEP_PHYS_EAST`, `BEP_MSEE_PLAN_1F`, `BEP_MSEE_LIVE_2026`, `EARCHIVES_PB2751`, `ECE_HISTORY_309`, `ECE_HISTORY_ELMORE`, `ECE_HISTORY_CONSTRUCTION_1987`) and updated `REGISTRAR_B012` with verified local file SHA-256 and byte counts (39 total entries)
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/README.md: replaced unreferenced NE and NW opening estimates with photo-measured schedules (`WANG2013_NE_FRONTAL`, `IMG_1748`, `BEP_PHYS_MSEE_BREEZEWAY`), documented SE 8-bay constrained template + EE skybridge photos, added Scholer Corp / Kettelhut attribution, crimson metal penthouses, SW 1F separate lintels, and NE `z ~ 0` grade verification
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/interior_layout.md: updated 1F table, 2F gallery, Below-grade section (`1S04` `DN` stair + `B012` + `SB6..SB40`), 3F fume-hood note, and Known gaps to match r02 builder (`commit 19478c68`) while documenting `BEP_MSEE_PLAN_1F`, `EARCHIVES_PB2751`, `ECE_HISTORY_309`, and the Starbucks / SE-stair layout conflict
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md: added r02 exterior and interior coverage tables showing primary (`P`) photo coverage on NE face, NW end wall, SE skybridge/corner, penthouses, and 1F spine
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/viewpoint_log.json: registered 10 new exterior/interior/plan viewpoints (`WANG2013_*`, `WANG2014_*`, `BEP_*`, `ECE_HISTORY_*`, `EARCHIVES_PB2751`) and refined `ECE2019_BROWN` registration
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/discrepancy_checklist.md: resolved items #4, #5, #6, #7-NW, #8-NW, #9, #14, #15, #17, added resolved #20-#21, and updated #3, #18 and search log
+- research/second_pass/buildings/materials_science_and_electrical_engineering_msee/research_report.md: recorded primary evidence verification, measurements, and closed vs remaining gaps for RQ1-RQ5
+
+Verified:
+- `python verify_dossier_json.py` -> `reference_index.json` (39 entries, all cached file SHA-256 & byte sizes verified) and `viewpoint_log.json` (23 viewpoints) parse cleanly as valid JSON.
+- Visually inspected downscaled (`<=1500 px`) contact sheets and pixel-ruler crops in `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\materials_science_and_electrical_engineering_msee\refs\view_r02_lead\` (`sheet_NE_facade_and_portal_2013_2026.jpg`, `sheet_NW_and_SE_ends_bridges_2013_2026.jpg`, `sheet_interior_E1_PB2751_ECE309.jpg`, `ne_nw_se_zooms/portal_ruler_1763.jpg`, `ne_nw_se_zooms/nw_3f_count_1748.jpg`) via `read_file`.
+- `python audit/second_pass_rossen_next30/tools/git_sync.py --building materials_science_and_electrical_engineering_msee --status` -> confirmed clean commit of only research-owned paths.
+
+Unverified:
+- Ground-level SE brick wall plane below/SW of the 2F MSEE-BHEE skybridge (`X'' = +37.50 m`): `WANG2013_NE_NW_SE_OBLIQUES` (`IMG_1753`, `IMG_1746`, `IMG_1691`) and `EE_SV2025` photograph the NE-SE corner, SE hip roof and 2F skybridge, while the lower SE wall is constrained by the verified 8-bay NW end-wall grid (`IMG_1748`), LiDAR (`Y' 8.4-11.6`) and GIS entries `MSEE4`/`MSEE6` (no public ground-level photo found after checking Wang archive, BEP, e-Archives, Commons, and MSKTD BHEE portfolio).
+- Floor plans for outer 1F wings, 2F, 3F, B and SB: `BEP_MSEE_PLAN_1F` covers only the central 1F spine (`X'' ~ -9..+9 m`).
+
+Skipped (out of scope):
+- Asset `.blend`, builder scripts (`modular/buildings/build_*`), `status.json`, `HANDOFF.md`, `change_log.md`, and Blender execution (owned by modeler `6176010b-89b2-4773-ad59-77df84da53b4` per brief 1.7).
+- Gated/restricted endpoints (`wp-json/wp/v2/media` HTTP 401, `IndianaMap/Imagery` token 499, `UA62_Series1.pdf` HTTP 403, Flickr HTTP 403, KartaView TLS mismatch) — not bypassed per brief section 6.
+
+Concerns:
+- Two important discoveries from the newly uncovered Wang Hall 2013 photos (`IMG_1762`/`1763`, `IMG_1748`, `IMG_1747`) and `BEP_MSEE_PLAN_1F` differ from pre-photo r02 assumptions and are flagged directly to the modeler in `RESEARCH ANSWER 1`–`3`: (1) NW end wall has **8 bays** (`3F=8`, `2F=2 NE + bridge at j=3 + 5 SW`, `1F=5 singles + MSEE5 door under bridge + MSEE1 central alcove`, zero 4-light windows) rather than 7 bays; (2) NE 2F has **`7 + 1 (at X''=0) + 7 = 15`** windows (bays 8–11 omitted) and NE 1F has blank piers at bays 7 & 12 (`4 singles + 4 paired 4-lights = 8` windows outside the portal), plus crimson vertical-ribbed metal siding on both rooftop penthouses; (3) ray-tracing `ECE2019_BROWN` onto `BEP_MSEE_PLAN_1F` places Starbucks on the NE side SE of `1H06` and the Brown wall on the NW face of an enclosed SE stair (`X'' ~ +7.4`), recorded in `interior_layout.md` Known gaps #2 alongside the r02 builder's SW-side estimate.
+
+---
+
+## Ranked Evidence Gap List — Resolution Status (2026-12-07)
+
+| Rank | Face / Feature | Status | Resolution & Primary Sources |
+| ---: | --- | --- | --- |
+| 1 | **NE face (Northwestern Ave) & 3-part entrance portal** (`RQ1`) | **RESOLVED** | `WANG2013_NE_FRONTAL` (`IMG_1762`, `IMG_1763`), `WANG2014_NE_WINDOW` (`IMG_2747`), `BEP_PHYS_EAST` (`E3` confirmed NW bays 1–4 in 2026), `BEP_MSEE_PLAN_1F`, `LIDAR_NE_PORTAL`: 3F=18, 2F=`7+1(X''=0)+7=15`, 1F=8 windows (bays 7 & 12 blank) + portal (`X'' -7.60..+7.60`, 4-bay fixed curved centre glass `-3.15..+3.15` head `4.47` coping `6.10-6.42`, wing vestibule doors `1H07`/`1H06` coping `4.47-4.80`). |
+| 2 | **NW & SE end walls & 2F skybridges** (`RQ2`) | **NW RESOLVED; SE BRIDGE RESOLVED / LOWER WALL CONSTRAINED** | `WANG2013_NE_NW_SE_OBLIQUES` (`IMG_1748`) + `BEP_PHYS_MSEE_BREEZEWAY` panel 1 prove **8-bay** NW end wall (`3F=8`, `2F=2+bridge(j=3)+5`, `1F=5 singles + MSEE5 door under bridge + MSEE1 central alcove`). `IMG_1753`/`1746`/`1691` photograph SE corner, SE hip & 4-bay Warren-truss EE bridge (`j=2` on 8-bay grid). |
+| 3 | **Interior 1F spine, Starbucks `@MSEE`, Brown wall & Rice Studio** (`RQ3`–`RQ5`) | **SPINE & PHOTOS RESOLVED; OUTER PLANS OPEN** | `BEP_MSEE_PLAN_1F` + `ECE2019_BROWN` ray-trace resolves `1S04` guard, 4+1 spine columns, NE/SW vestibules, Brown wall on SE stair NW face, and NE-side Starbucks; `EARCHIVES_PB2751` (2005) & `ECE_HISTORY_309` (2019 `7500x5000`) add 2F side galleries, 3 ring chandeliers, and Rice Studio wide baffle-ceiling view; `interior_layout.md` synchronized to r02 commit `19478c68`. |
+| 4 | **Dossier & `reference_index.json` sync (`E1`–`E6` + `REGISTRAR_B012` + Wang 2013/2014)** | **RESOLVED** | All 11 new sources + direct `REGISTRAR_B012` HTML/chart indexed with verified SHA-256 and byte counts; `README.md`, `coverage_matrix.md`, `viewpoint_log.json`, and `discrepancy_checklist.md` synchronized. |
+| 5 | **Brick, stone, roof tile & penthouse colour / post-2019 condition** | **RESOLVED** | Cross-checked 2007–2026 photos (`M01`, `WANG2013_*`, `WANG2014_*`, `ECE_HISTORY_ELMORE`, `BEP_*`): exterior envelope unchanged in 2026; `IMG_1747` proves both penthouses are clad in **crimson/maroon-red vertical-ribbed metal siding**. |
+| 6 | **Rooftop equipment & Penthouse A/B extents** | **RESOLVED** | Cross-checked `rooftop_objects.json` (`penthouse_gt_18.5`), Esri z20, and elevated roof obliques `IMG_1747`/`1748`/`1750` (crimson penthouses + white/silver exhaust stacks behind). |
+| 7 | **SW 1st-floor window & eared-lintel grouping + arch base** | **RESOLVED** | `BEP_PHYS_MSEE_BREEZEWAY` panel 2 & `ECE_HISTORY_ELMORE` prove **separate per-window eared cast-stone lintels** with full brick piers; `BEP_MSEE_PLAN_1F` & `EARCHIVES_PB2751` prove 3 fixed central bays under arch (doors only in bays 8 & 11). |
+| 8 | **NE grade offset, below-grade exclusions & Scholer/Kettelhut metadata** | **RESOLVED** | `LIDAR2018` + `WANG2013_NE_FRONTAL` confirm NE plaza grade within `~0.1–0.3 m` of `z = 0`; `B`/`SB`/`1S04` documented under brief 1.5; architect **Scholer Corp.** & contractor **Kettelhut Construction** recorded. |

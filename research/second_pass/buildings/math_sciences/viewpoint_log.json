@@ -1,0 +1,76 @@
+{
+  "building_id": "math_sciences",
+  "updated": "2026-12-07",
+  "frame": "asset local frame: metres, +x east, +y north, origin = manifest placement origin [-181.12, -126.905]; z = height above ground g0 190.022 m NAVD88 (LiDAR)",
+  "viewpoints": [
+    {
+      "ref": "PURDUE_EVENTS_EAST",
+      "kind": "modern ground photograph (colour, 1200x801 px, events.purdue.edu)",
+      "faces": ["east long face", "east canopy + notches", "open 3-bay E-W breezeway", "east north-lobby doors", "south core + south projection 7.60 m screen", "north wing east brick face + neck canopy"],
+      "camera_est": [33.5, -11.5, 0.9],
+      "target_est": [15.5, -6.5, 17.5],
+      "lens_35mm_est": 18,
+      "confidence": "high (full east facade, south projection, breezeway, and north wing visible in colour)"
+    },
+    {
+      "ref": "FLICKR_4062109632",
+      "kind": "elevated oblique photograph (colour, 2384x3526 px, 2009-09-26, cache-only all rights reserved)",
+      "faces": ["west long face", "central north face (F02-F10 pair)", "west side-zone north end face (F02-F09 single)", "NW vestibule north precast wall + fascia", "35.5 m ribbed grey metal screen", "40.5 m red-brick penthouse + north steel frame"],
+      "camera_est": [-82.0, 44.0, 16.5],
+      "target_est": [-2.0, -7.0, 18.5],
+      "heading_deg_est": -32.5,
+      "lens_35mm_est": 85,
+      "confidence": "high (shot from upper deck of University Street Parking Garage looking ESE across south roof/areaway of Felix Haas Hall)"
+    },
+    {
+      "ref": "PURDUE_ALUMNUS_2019",
+      "kind": "ground-level exterior breezeway photograph (colour, 700x450 px, c. 2019 winter, cache-only)",
+      "faces": ["open breezeway interior columns, soffit, V-notched west canopy edge, south-core precast wall"],
+      "camera_est": [8.0, -12.0, 1.7],
+      "target_est": [-18.0, -18.0, 2.2],
+      "lens_35mm_est": 28,
+      "confidence": "high (looking WSW through the open breezeway toward Loeb Fountain and Beering Hall)"
+    },
+    {
+      "ref": "BRNG_DJI_0529",
+      "kind": "elevated drone oblique (colour, Beering Hall second-pass source)",
+      "faces": ["west side-zone south single column", "SW West Dock roof + raised box + stair", "south projection 4.45 m west roof + 7.60 m screen + stair"],
+      "camera_est": "elevated drone SW of Beering Hall looking ENE",
+      "confidence": "high"
+    },
+    {
+      "ref": "HIST823",
+      "kind": "historic ground photograph (B&W, undated c. 1960s-70s, 381x510 px)",
+      "faces": ["central south face", "east long face", "side-zone south end", "south projection"],
+      "camera_est": [47.2, -57.8, 1.7],
+      "target_est": [6.0, -6.0, 17.0],
+      "lens_35mm_est": 41,
+      "confidence": "high (predates 35.5 m side-zone metal screen)"
+    },
+    {
+      "ref": "HIST824",
+      "kind": "architect's design illustration (B&W, undated, 618x510 px)",
+      "faces": ["west long face", "NW vestibule west doors", "north wing west wall"],
+      "camera_est": [-96.7, 14.0, 1.7],
+      "target_est": [0.0, -6.0, 15.0],
+      "lens_35mm_est": 40,
+      "confidence": "low-medium (non-strict design perspective; superseded on pane divisions and upper wall by FLICKR_4062109632)"
+    },
+    {
+      "ref": "STATS",
+      "kind": "ground photograph (colour, 196x258 px)",
+      "faces": ["west long face south half", "west canopy & south core"],
+      "camera_est": [-26.7, -36.5, 1.7],
+      "target_est": [-5.5, -14.0, 16.0],
+      "lens_35mm_est": 45,
+      "confidence": "medium"
+    },
+    {
+      "ref": "GIO_ORTHO_2023",
+      "kind": "leaf-off 6-inch orthophoto (2023, Tippecanoe County tile in2023_29971885_06; matches AERIAL_Z20)",
+      "faces": ["roof", "east & west canopies", "south projection units", "SW West Dock", "north wing"],
+      "camera_est": "near-nadir; ~0.21 x height northward lean",
+      "confidence": "high (0.152 m native pixel resolution, verified 2023 capture year)"
+    }
+  ]
+}

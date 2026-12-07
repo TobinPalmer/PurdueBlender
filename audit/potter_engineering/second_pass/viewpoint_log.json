@@ -1,0 +1,169 @@
+{
+ "building_id": "potter_engineering",
+ "note": "Local frame. Google Street View screenshot FOV values ('90y', '75y') are vertical FOV of the 1280x720 screenshot; pitch from URL 't' minus 90.",
+ "viewpoints": [
+  {
+   "id": "archives_166",
+   "viewpoint": {
+    "local_xy_m": [
+     62,
+     73
+    ],
+    "heading_deg": 205,
+    "eye_height_m": 1.6,
+    "registration": "estimated from tower/bay alignment"
+   },
+   "shows": [
+    "NE brick entrance bay (north face, x 52.7-58.3): flat full-height brick, precast canopy with thick fascia over dark glazed doors and steps",
+    "NE semicircular brick stair tower, blank on its north side, thin coping",
+    "precast north face east end: deep vertical fins, horizontal bands, small windows, brick ground storey with small square windows",
+    "red sloped metal enclosure (NW projection) at far right"
+   ]
+  },
+  {
+   "id": "sv_north_entry_2017",
+   "viewpoint": {
+    "local_xy_m": [
+     59.7,
+     71.6
+    ],
+    "heading_deg": 210,
+    "eye_height_m": 2.5
+   },
+   "shows": [
+    "NE tower and NE entrance bay/canopy from the north-east",
+    "north face east end",
+    "east face north end returns"
+   ]
+  },
+  {
+   "id": "sv_north_panels_2017",
+   "viewpoint": {
+    "local_xy_m": [
+     33.3,
+     68.8
+    ],
+    "heading_deg": 180,
+    "pitch_deg": 12,
+    "vertical_fov_deg": 90,
+    "eye_height_m": 2.5
+   },
+   "shows": [
+    "north face precast field x 19-48: fins on 1.6256 m module, two small-window rows (F2/F3) with hoods, AC units, tall recessed spandrels, parapet band",
+    "brick ground storey with small square windows",
+    "red sloped enclosure",
+    "west face of the north block (blank brick)"
+   ]
+  },
+  {
+   "id": "sv_northwest_loading_2017",
+   "viewpoint": {
+    "local_xy_m": [
+     22.4,
+     63.9
+    ],
+    "heading_deg": 198.5,
+    "pitch_deg": 5,
+    "vertical_fov_deg": 75,
+    "eye_height_m": 2.5
+   },
+   "shows": [
+    "north face west end (precast, AC units)",
+    "blank brick west return of the north block (x 18.3)",
+    "brick north face of the west part (y 42) with small paired windows at F2/F3",
+    "one-storey dock canopy with deep fascia",
+    "red sloped enclosure, bollards"
+   ]
+  },
+  {
+   "id": "sv_southeast_entry_2017",
+   "viewpoint": {
+    "local_xy_m": [
+     65.9,
+     -10.8
+    ],
+    "heading_deg": 310,
+    "eye_height_m": 2.5
+   },
+   "shows": [
+    "SE semicircular brick tower with narrow vertical slot windows",
+    "SE brick bay with projecting precast canopy, doors, broad steps and rails",
+    "east face precast rhythm (oblique)"
+   ]
+  },
+  {
+   "id": "sv_south_distant_2017",
+   "viewpoint": {
+    "local_xy_m": [
+     37.8,
+     -53.8
+    ],
+    "heading_deg": 0,
+    "vertical_fov_deg": 90,
+    "eye_height_m": 2.5
+   },
+   "shows": [
+    "south silhouette: brick south projection with precast window strip, SE tower, precast south face, penthouse above roof"
+   ]
+  },
+  {
+   "id": "purdue_exterior",
+   "viewpoint": {
+    "local_xy_m": [
+     72,
+     -18
+    ],
+    "heading_deg": 305,
+    "eye_height_m": 1.6,
+    "registration": "approximate"
+   },
+   "shows": [
+    "SE tower (vertical slots), SE brick bay and canopy on square supports, steps/rails",
+    "east face precast rows receding"
+   ]
+  },
+  {
+   "id": "study_terrace_panels",
+   "viewpoint": {
+    "local_xy_m": [
+     23,
+     -11
+    ],
+    "heading_deg": 50,
+    "eye_height_m": 2.8,
+    "registration": "approximate (terrace level)"
+   },
+   "shows": [
+    "south face x 25.4-48.35: ground storey of brick piers and seven large dark storefront bays; precast F2/F3 rows of small deep-set windows with hoods and sloped sills",
+    "blank brick east face of the south projection",
+    "terrace walls and rails"
+   ]
+  },
+  {
+   "id": "study_ramp",
+   "viewpoint": {
+    "local_xy_m": null,
+    "heading_deg": null,
+    "registration": "unregistered"
+   },
+   "shows": [
+    "brick-sided raised ramp to a recessed canopy entrance (registered as the SE/NE entrance approach; exact corner uncertain)"
+   ]
+  },
+  {
+   "id": "study_loading_dock",
+   "viewpoint": {
+    "local_xy_m": [
+     13,
+     54
+    ],
+    "heading_deg": 185,
+    "eye_height_m": 1.6,
+    "registration": "approximate"
+   },
+   "shows": [
+    "NW one-storey dock canopy: deep paneled precast fascia on brick, open dock recess, yellow bollards, brick retaining wall, red enclosure at left"
+   ]
+  }
+ ]
+}

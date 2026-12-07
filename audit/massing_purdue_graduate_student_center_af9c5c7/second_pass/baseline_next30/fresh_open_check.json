@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_purdue_graduate_student_center_af9c5c7.blend",
+ "asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 63,
+ "mesh_count": 62,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -17.118,
+   15.634
+  ],
+  [
+   -14.799,
+   13.577
+  ],
+  [
+   0.0,
+   3.65
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

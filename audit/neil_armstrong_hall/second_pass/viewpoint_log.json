@@ -1,0 +1,1059 @@
+{
+  "building_id": "neil_armstrong_hall",
+  "updated_at": "2026-12-07",
+  "total_retained_views": 49,
+  "coverage_summary": {
+    "north_stadium_ave": [
+      "V01",
+      "V03",
+      "V07",
+      "V29",
+      "V35",
+      "V36",
+      "V38",
+      "V48"
+    ],
+    "nw_entrance_and_prow": [
+      "V01",
+      "V04",
+      "V05",
+      "V06",
+      "V08",
+      "V09",
+      "V19",
+      "V35",
+      "V36",
+      "V37",
+      "V38"
+    ],
+    "west_wing_nw_sw_se": [
+      "V01",
+      "V02",
+      "V09",
+      "V10",
+      "V17",
+      "V18",
+      "V20",
+      "V29",
+      "V35",
+      "V37"
+    ],
+    "south_courtyard_and_curtain_wall": [
+      "V02",
+      "V17",
+      "V18",
+      "V15",
+      "V40",
+      "V49"
+    ],
+    "east_entrance_and_se_wing": [
+      "V11",
+      "V12",
+      "V14",
+      "V15",
+      "V16"
+    ],
+    "roof_and_penthouse_truss": [
+      "V15",
+      "V16",
+      "V29"
+    ],
+    "interior_atrium_and_lobby": [
+      "V21",
+      "V22",
+      "V27",
+      "V28",
+      "V39",
+      "V40",
+      "V43",
+      "V44",
+      "V46"
+    ],
+    "interior_arms_1010_and_west_wing": [
+      "V40",
+      "V41",
+      "V42",
+      "V45",
+      "V46"
+    ],
+    "interior_corridors_and_labs": [
+      "V25",
+      "V40",
+      "V47"
+    ],
+    "below_grade_documentation_only": [
+      "V24",
+      "V25",
+      "V26",
+      "V30",
+      "V32",
+      "V33",
+      "V34"
+    ]
+  },
+  "documented_limitations": [
+    "Northern brick portion of the diagonal NE face (between the 1-bay East Entrance glass wrap and BAR_NE) is partially occluded by street trees in aerial and ground imagery; opening count there remains an explicit estimate.",
+    "West wing short NE return inside the courtyard junction is tree-occluded; window count there remains an estimate.",
+    "Full vector architectural floor plans for L1 (east half), L2 and L3 are restricted to internal Purdue intranets; room partitions outside the L1 Vibrant Arts plan excerpt are estimates constrained by the 3.0 m corridor width, ~3.75 m window module and official room directories.",
+    "Google Street View screenshots inspected in earlier passes are not stored per Street View terms; ECN 2009 webcam frame cam02 is cited only."
+  ],
+  "views": [
+    {
+      "view_id": "V01",
+      "file": "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+      "capture_date": "2016-08-11 19:48:36",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.431388,
+        -86.916112
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from NW (cam local -96,43) looking SE: NW roof point + notch, square inward entrance corner with doors and statue, west wing north face (name), north facade at left",
+      "covers": [],
+      "sha256": "993a4f67a241b44c9dfb42d381cd4c3f087e4f1ce8f78c6990e15291014687eb"
+    },
+    {
+      "view_id": "V02",
+      "file": "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+      "capture_date": "2016-09-18 10:21:14",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.430861,
+        -86.915212
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "courtyard south of main bar (cam -19,-16) looking W: south curtain wall with sun-shade blades and red eyebrow, brick return, west wing east side with glass top floor",
+      "covers": [],
+      "sha256": "89c4a9845aea3caad23874c671a8d8d890a9817a384273889eb24d951a317256"
+    },
+    {
+      "view_id": "V03",
+      "file": "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_Purdue_University_2016_03.jpg",
+      "capture_date": "2016-08-11 19:47:24",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.431433,
+        -86.916781
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "far NW (cam -152,48): north facade length, roof point, entrance corner, west wing",
+      "covers": [],
+      "sha256": "a80cafb9fdebd293d73df87e081b8ffd4e0aee8e8815fcb1b2d215841ad72f4c"
+    },
+    {
+      "view_id": "V04",
+      "file": "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_04.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_04.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_Purdue_University_2016_04.jpg",
+      "capture_date": "2016-08-11 19:51:41",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.431256,
+        -86.916147
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "NW (cam -98,28): entrance corner close-up, doors, statue, roof notch with strut and red sloped panel",
+      "covers": [],
+      "sha256": "8d18e1a5825f1911837dc067ad4b96ef8c7871eea20a2071bad163d52779ea8e"
+    },
+    {
+      "view_id": "V05",
+      "file": "Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_05.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_05.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_Purdue_University_2016_05.jpg",
+      "capture_date": "2016-08-11 20:46:25",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.431256,
+        -86.916147
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "NW dusk (cam -98,28): entrance corner lit",
+      "covers": [],
+      "sha256": "737a7d64213d018b306cff4c4271cb7f33572c626a3d85afb70b943a447ce939"
+    },
+    {
+      "view_id": "V06",
+      "file": "Neil_Armstrong_Hall_Between_the_Purdue_Arch.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_Between_the_Purdue_Arch.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_Between_the_Purdue_Arch.jpg",
+      "capture_date": "11/09/2018 (according to Exif data)",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.43107222,
+        -86.91659444
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "W (cam -136,8) through the gateway arch: entrance glass, west wing (2019 banner)",
+      "covers": [],
+      "sha256": "ecec099098a1806b187c7569c82d9eb1b6d10ca5bc85f4a0ceaf91df8635c169"
+    },
+    {
+      "view_id": "V07",
+      "file": "Gateway_to_the_Future_Arch_Purdue_University_2016_01.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Gateway_to_the_Future_Arch_Purdue_University_2016_01.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGateway_to_the_Future_Arch_Purdue_University_2016_01.jpg",
+      "capture_date": "2016-12-19 09:01:14",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": [
+        40.431388,
+        -86.916667
+      ],
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "NW far, winter",
+      "covers": [],
+      "sha256": "7e2d9ceaa6545c84b45c7f0467166996220a96b126e29a3475cac3b83e5c7b57"
+    },
+    {
+      "view_id": "V08",
+      "file": "Neil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ANeil_Armstrong_Hall_of_Engineering_StadiumAveEntrance.png",
+      "capture_date": "2018-09-13",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "W-NW: roof point seen from below, entrance glass, west wing with 2019 banner",
+      "covers": [],
+      "sha256": "69400ca5517f2c9701765de15510abad9ebb3e54c9f502d776fcf7dedfe63835"
+    },
+    {
+      "view_id": "V09",
+      "file": "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_22.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_22.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3APurdue_University%2C_West_Lafayette%2C_Indiana%2C_Estados_Unidos%2C_2012-10-15%2C_DD_22.jpg",
+      "capture_date": "2012-10-15 18:38:31",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "NW overcast: entrance corner, west wing north face with name letters",
+      "covers": [],
+      "sha256": "458addc6087d0ea050d9e978bfa3cf595d293e8ba57119d868030596670b87b5"
+    },
+    {
+      "view_id": "V10",
+      "file": "Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3APurdue_University%2C_West_Lafayette%2C_Indiana%2C_Estados_Unidos%2C_2012-10-15%2C_DD_24.jpg",
+      "capture_date": "2012-10-15 18:40:35",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "SW: west wing square brick corner, separate curved glass top floor + white roof, SW entrance with steps, tall limestone-framed windows",
+      "covers": [],
+      "sha256": "5928cbebc59a632ccaa55a99970da318895bb0c9d4d69feda06cb79cdc04be65"
+    },
+    {
+      "view_id": "V11",
+      "file": "dbwm_neil_armstrong_1.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+      "provider": "Design & Build with Metal / Arconic project profile",
+      "source_page": "https://designandbuildwithmetal.com/featured-projects/neil-armstrong-hall-of-engineering",
+      "capture_date": "c.2008",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from SE sidewalk along Northwestern Ave (approx local +82, -45) looking NNW in bright daylight: SE wing SE brick face (2 rows x 7 single punched windows with limestone lintels/sills and transom sunshade fins, chamfered blank right bay, continuous W3 glass top-floor ribbon and pale grey metal parapet cap) meeting the 3-storey glazed East Entrance inward corner (pair of grade doors under small flat canopy on left return; 4-bay / 8-pane main curtain wall with interior stairs visible) beneath the cantilevered East Red Roof Point",
+      "covers": [
+        "SE wing SE face",
+        "SE wing window count (2 rows x 7)",
+        "SE wing W3 glass top floor",
+        "east entrance glazing and doors",
+        "east red roof point"
+      ],
+      "sha256": "889f335ac16de4289ba110498d240afc0194a71655451a51acad14f2d8f00ee7"
+    },
+    {
+      "view_id": "V12",
+      "file": "dbwm_neil_armstrong_2.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_2.jpg",
+      "provider": "Design & Build with Metal / Arconic project profile",
+      "source_page": "https://designandbuildwithmetal.com/featured-projects/neil-armstrong-hall-of-engineering",
+      "capture_date": "c.2008",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "close-up at the East Entrance looking NNE across theSE wing corner toward Stadium/Northwestern intersection: upper/lower SE wing brick windows with limestone lintels/sills and projecting horizontal transom sunshade fin at left; 3-storey glazed East Entrance corner and solid Mayflower Red east roof point soffit above",
+      "covers": [
+        "east entrance glazing",
+        "east red roof point soffit",
+        "SE wing window fin profile"
+      ],
+      "sha256": "080fdb82dc2097beec1022fd448ab009ccc998135561cadeea2c2519e4dddb69"
+    },
+    {
+      "view_id": "V13",
+      "file": "dbwm_neil_armstrong_3.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_3.jpg",
+      "provider": "Design & Build with Metal / Arconic project profile",
+      "source_page": "https://designandbuildwithmetal.com/featured-projects/neil-armstrong-hall-of-engineering",
+      "capture_date": "c.2008",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "architectural close-up looking up at Mayflower Red ACM soffit panel joints, notch reveal and Sea Wolf light-grey metal fascia/curtain-wall head",
+      "covers": [
+        "Mayflower Red ACM panel joints",
+        "Sea Wolf fascia",
+        "curtain-wall head"
+      ],
+      "sha256": "17e1de57da7548ca2e6abb4f6d5ce40828e902e9b802f06044ed8ac0a3687fda"
+    },
+    {
+      "view_id": "V14",
+      "file": "dbwm_neil_armstrong_4.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_4.jpg",
+      "provider": "Design & Build with Metal / Arconic project profile",
+      "source_page": "https://designandbuildwithmetal.com/featured-projects/neil-armstrong-hall-of-engineering",
+      "capture_date": "c.2008",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from below the East Entrance looking steeply up at the cantilevered East Red Roof Point: confirms continuous solid Mayflower Red ACM panelized soffit to the sharp east tip (no triangular cutout hole at the east end), 1-bay glass wrap onto the NE diagonal face, and adjacent brick wall",
+      "covers": [
+        "east red roof point soffit",
+        "east entrance NE corner return"
+      ],
+      "sha256": "992cbe849b1476f2e7a9172e2c5103020cbf8a5f2d744a4c0323aaaa157d43ba"
+    },
+    {
+      "view_id": "V15",
+      "file": "na_ortho_2023_hr.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/na_ortho_2023_hr.jpg",
+      "provider": "Indiana GIO / IndianaMap",
+      "source_page": null,
+      "capture_date": "2023",
+      "retrieved_date": "2026-10-28",
+      "kind": "aerial",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "nadir_aerial",
+      "perspective": "orthophoto",
+      "view_direction_and_features": "nadir",
+      "covers": [],
+      "sha256": "f1b6b1450032e295576fbb866e66e0d35f20671eb8c6bc248d8d3fee97e386ee"
+    },
+    {
+      "view_id": "V16",
+      "file": "na_Indiana_2018_Imagery.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/na_Indiana_2018_Imagery.jpg",
+      "provider": "Indiana GIO / IndianaMap",
+      "source_page": null,
+      "capture_date": "2018",
+      "retrieved_date": "2026-10-28",
+      "kind": "aerial",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "nadir_aerial",
+      "perspective": "orthophoto",
+      "view_direction_and_features": "nadir",
+      "covers": [],
+      "sha256": "585dba7aae8affebacb54644091f95067ec4f15d07fe79968950476afcadd985"
+    },
+    {
+      "view_id": "V17",
+      "file": "user_provided_rear_entrance_1.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_1.jpg",
+      "provider": "user-provided (2026-10-28, in chat)",
+      "source_page": null,
+      "capture_date": null,
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from South Courtyard service drive (approx local +5, -42) looking NNW (previously mislabelled as mid-facade glass entry): at left, West Wing SE courtyard face above foreground brick planter wall (1 upper row of small punched windows with sunshade fins + W3 glass top floor and white overhang); at center, South Atrium curtain wall (showing horizontal sunshade blades stopping 2 bays / 4 panes west of the east brick pier above the courtyard entrance); at right, Main Bar South brick facade (3 rows of single punched windows: L1 & L2 with limestone lintels/sills + transom fins, double limestone belt course below L3, L3 with brick soldier heads) beneath the sloped red roof band and grey mechanical penthouse",
+      "covers": [
+        "west wing SE courtyard face",
+        "south atrium curtain wall",
+        "main bar south brick facade (3 rows)",
+        "mechanical penthouse south edge"
+      ],
+      "sha256": "a64a5e799c77563e8e0ad2d92a16ff497c5e6e099d75f19d032d50b8fe49be8a"
+    },
+    {
+      "view_id": "V18",
+      "file": "user_provided_rear_entrance_2.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/user_provided_rear_entrance_2.jpg",
+      "provider": "user-provided (2026-10-28, in chat)",
+      "source_page": null,
+      "capture_date": null,
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "courtyard in snow: south curtain wall with horizontal sun-shade blades next to the west wing (brick + glass top floor + white overhang); ground-floor entrance doors at the curtain-wall base",
+      "covers": [],
+      "sha256": "61761aa6d9581754cf4d656d623c812df9ec995d3d301e4978d182039c0ff611"
+    },
+    {
+      "view_id": "V19",
+      "file": "purdue2007_armstrong-dedication-wave.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue2007_armstrong-dedication-wave.jpg",
+      "provider": "Purdue News Service",
+      "source_page": "https://www.purdue.edu/uns/x/2007b/071027CelArmstrongDedication.html",
+      "capture_date": "2007-10-27",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from the NW plaza looking SE and up at the NW entrance: doors-bay glazing, red soffit and its triangular hole; interior levels and stair visible through the glass",
+      "covers": [
+        "NW entrance (doors bay)",
+        "red roof soffit hole",
+        "atrium levels through glass"
+      ],
+      "sha256": "b690ecfd8896729c8cfc9666bfe9ff7e682cc8a234634eb0116146fc12a05cce"
+    },
+    {
+      "view_id": "V20",
+      "file": "purdue2007_armstrong-wing.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue2007_armstrong-wing.jpg",
+      "provider": "Purdue News Service",
+      "source_page": "https://www.purdue.edu/uns/x/2007b/071027CelArmstrongDedication.html",
+      "capture_date": "2007-10-27",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from the SW along the west wing's 45-degree west wall toward the NW glass and red point: tall 2-column 5-tier window, small upper window, glass top floor projecting past the brick, triangular soffit hole",
+      "covers": [
+        "west wing west wall",
+        "west wing glass top floor",
+        "red NW point"
+      ],
+      "sha256": "6a348fb2f7f54be8b36ae1e0bde0c36763411a68ac626c4ff6f2c4cb5fdaf926"
+    },
+    {
+      "view_id": "V21",
+      "file": "purdue2007_armstrong-apollo-rig.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue2007_armstrong-apollo-rig.jpg",
+      "provider": "Purdue News Service",
+      "source_page": "https://www.purdue.edu/uns/x/2007b/071027CelArmstrongDedication.html",
+      "capture_date": "2007-10 (capsule installation, before the 2007-10-27 dedication)",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: from the curved L2 balcony at the west end of the atrium slot looking east: curved L2/L3 balcony edges with glass rails (left), 4-level glazed lab wall (EPICS lab at the lower level) along the north side, stair slot down to the lower level, Apollo capsule replica hanging in front of the glazed wall, vestibule at the far SE corner, south curtain wall with sunshade blades and sun streaming in (right), red sloped panel ceiling",
+      "covers": [
+        "atrium",
+        "capsule",
+        "glazed lab wall",
+        "curved balconies",
+        "south curtain wall (inside)",
+        "lower-level stair slot",
+        "south vestibule"
+      ],
+      "sha256": "8d57870b07cb8d4ab821dbb75bada5593f53e02773ca6b0259cb5119249728ba"
+    },
+    {
+      "view_id": "V22",
+      "file": "purdue2007_armstrong-atrium.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue2007_armstrong-atrium.jpg",
+      "provider": "Purdue News Service",
+      "source_page": "https://www.purdue.edu/uns/x/2007b/071027CelArmstrongDedication.html",
+      "capture_date": "2007-10 (just before opening)",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: atrium floor looking up and east: red sloped panel ceiling between exposed concrete beams, glazed lab wall with lit labs (left), curved balcony edge (upper left), south curtain wall with external blades (right), timber-clad vestibule at the far SE corner, glass rails of the lower-level slot (bottom)",
+      "covers": [
+        "atrium",
+        "red ceiling",
+        "glazed lab wall",
+        "south curtain wall (inside)",
+        "south vestibule"
+      ],
+      "sha256": "653b8e9b846a50c21db089e4b629914913e2d7f1d826be00cce024ed62e00aea"
+    },
+    {
+      "view_id": "V23",
+      "file": "purdue2007_armstrong-dedication.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue2007_armstrong-dedication.jpg",
+      "provider": "Purdue News Service",
+      "source_page": "https://www.purdue.edu/uns/x/2007b/071027CelArmstrongDedication.html",
+      "capture_date": "2007-10-27",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "dedication crowd at the NW plaza; brick and limestone texture only (people dominate)",
+      "covers": [
+        "brick/limestone colour"
+      ],
+      "sha256": "907879077334872bb33dfc0a216829d152b12d7aa3b7151197e31560f4a0bd02"
+    },
+    {
+      "view_id": "V24",
+      "file": "mdpi_sensors2020_fig4_entrance_plan.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/mdpi_sensors2020_fig4_entrance_plan.jpg",
+      "provider": "MDPI Sensors via Europe PMC",
+      "source_page": "https://www.mdpi.com/1424-8220/20/6/1610 (DOI 10.3390/s20061610; PMC7146744)",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-12-07",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "figure 4: (a) NW entrance photo; (b) lower-level plan with test path A-D (corridors, cores, wing rooms); corridor photos incl. an interior brick wall with limestone band",
+      "covers": [
+        "lower-level plan",
+        "corridor topology",
+        "west wing rooms",
+        "SE wing corridor"
+      ],
+      "sha256": "fbde22dc290828ae40a7222921e10e7412f8dc7b33f4e8fc672dd8e1c94834fd"
+    },
+    {
+      "view_id": "V25",
+      "file": "mdpi_sensors2020_fig5_basement_corridors.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/mdpi_sensors2020_fig5_basement_corridors.jpg",
+      "provider": "MDPI Sensors via Europe PMC",
+      "source_page": "https://www.mdpi.com/1424-8220/20/6/1610 (DOI 10.3390/s20061610; PMC7146744)",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: lower-level corridor photos: exposed-aggregate concrete columns, white painted CMU, polished floor, lay-in acoustic ceiling with linear fluorescents, oak doors with narrow vision panels, grey lockers",
+      "covers": [
+        "corridor finishes",
+        "doors",
+        "ceilings"
+      ],
+      "sha256": "ff45eeacf28872129e3a10f0040eff8a2d43e3bc4d468640bf99e295f6e4d6e5"
+    },
+    {
+      "view_id": "V26",
+      "file": "mdpi_sensors2020_fig7_basement_plan.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/mdpi_sensors2020_fig7_basement_plan.jpg",
+      "provider": "MDPI Sensors via Europe PMC",
+      "source_page": "https://www.mdpi.com/1424-8220/20/6/1610 (DOI 10.3390/s20061610; PMC7146744)",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-12-07",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "figure 7: lower-level plan (corridors, elevator core, restrooms, stairs, tiered rooms B061/B071 and hall 1010 in the west wing)",
+      "covers": [
+        "lower-level plan",
+        "cores and stairs",
+        "west wing tiered rooms"
+      ],
+      "sha256": "5c98e07caa3ae3fa13807d301d7d6bba4fba084b6c1a81f7d12844e33110a049"
+    },
+    {
+      "view_id": "V27",
+      "file": "purdue_ene_2008_shelter_plan_basement.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ene_2008_shelter_plan_basement.jpg",
+      "provider": "Purdue Engineering Education (ENE) safety page",
+      "source_page": "https://engineering.purdue.edu/ENE/aboutus/safety",
+      "capture_date": "2008-06-24",
+      "retrieved_date": "2026-12-07",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "shelter-in-place plan of the lower level 'B': B071 north end of the west wing, B061 west part of the wing, 1010 south-centre of the wing; rooms either side of the bar corridor; SE wing",
+      "covers": [
+        "lower-level plan",
+        "west wing room locations"
+      ],
+      "sha256": "8178a913f1af4e45dac5a533e6daf62d47b221080afea0a37341ef303e279085"
+    },
+    {
+      "view_id": "V28",
+      "file": "commons_interior_capsule_2025.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_Hall_of_Engineering_interior_with_capsule.jpg",
+      "capture_date": "2025-08-21",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: atrium floor (L1) at the glass rail of the lower-level slot, looking east: Apollo capsule replica hanging, glazed lab wall (left), grey metal vestibule with two door pairs at the far SE corner against a white panel wall, south curtain wall (right), polished light floor, bench",
+      "covers": [
+        "atrium",
+        "capsule",
+        "south vestibule",
+        "glazed lab wall",
+        "floor finish"
+      ],
+      "sha256": "dbaec4fd67d341c6bbb019936b764ecddc4fb17e30a0e73f53cd686b34fc99fe"
+    },
+    {
+      "view_id": "V29",
+      "file": "commons_lunar_sample_display_2013.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/commons_lunar_sample_display_2013.jpg",
+      "provider": "Wikimedia Commons",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_Hall_of_Engineering._Purdue_University._A_Portion_of_a_Lunar_Sample_by_Apollo17.JPG",
+      "capture_date": "2013-11-22",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: Apollo 17 lunar sample in an acrylic case on a dark plinth in front of the exhibit wall",
+      "covers": [
+        "exhibit wall",
+        "lunar sample display"
+      ],
+      "sha256": "946074ddbc9b511a30232a0b365b4020dbebd0e94a2a7128859f505845d2b748"
+    },
+    {
+      "view_id": "V30",
+      "file": "user_provided_drone_NW.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+      "provider": "user-provided (2026-10-28, in chat)",
+      "source_page": null,
+      "capture_date": null,
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "elevated_drone",
+      "perspective": "oblique",
+      "view_direction_and_features": "elevated drone view from the NW over Stadium Ave: north facade (3 window rows), sloped red roof, NW glass and north curtain wall, doors bay with canopy, west wing with curved glass top floor; a dark object is visible through the doors-bay glass (inconclusive)",
+      "covers": [
+        "north facade",
+        "NW entrance",
+        "red roof",
+        "west wing"
+      ],
+      "sha256": "5abf7857351d60043591e359b215a03db847b2c5ef80e9a83df899b7c123aa70"
+    },
+    {
+      "view_id": "V31",
+      "file": "user_provided_floorplan_figure.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/user_provided_floorplan_figure.jpg",
+      "provider": "user-provided (2026-10-28, in chat)",
+      "source_page": null,
+      "capture_date": null,
+      "retrieved_date": "2026-10-28",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "published figure: entrance photo + floor plan with the bar and diagonal west/east ends",
+      "covers": [
+        "footprint topology"
+      ],
+      "sha256": "e876bed117a5fe4b14ed18d7259cdb6638985b842f7a4d3b0d96083b362a3db7"
+    },
+    {
+      "view_id": "V32",
+      "file": "researchgate_sensors2020_fig4_full.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/researchgate_sensors2020_fig4_full.jpg",
+      "provider": "ResearchGate figure page (MDPI Sensors 2020 fig. 4), screenshot",
+      "source_page": "https://www.researchgate.net/figure/Experimental-test-site-Armstrong-Hall-at-Purdue-University-United-States-a-building_fig4_340013233",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-10-28",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "same figure as mdpi_sensors2020_fig4 (earlier screenshot capture); see researchgate_sensors2020_fig4_meta.json",
+      "covers": [
+        "lower-level plan",
+        "NW entrance"
+      ],
+      "sha256": "1a25284625bca4eb94f4166dfb283e328252397fffe9b508259d91c7a95563a4"
+    },
+    {
+      "view_id": "V33",
+      "file": "researchgate_sensors2020_fig4b_plan.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/researchgate_sensors2020_fig4b_plan.jpg",
+      "provider": "ResearchGate figure page (screenshot)",
+      "source_page": "https://www.researchgate.net/figure/Experimental-test-site-Armstrong-Hall-at-Purdue-University-United-States-a-building_fig4_340013233",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-10-28",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "plan (b) at about 0.94x",
+      "covers": [
+        "lower-level plan"
+      ],
+      "sha256": "5a3d45fd6eae649ab33e565c1ce1cf89994c460c8dd271152c13a6bf1fc24b03"
+    },
+    {
+      "view_id": "V34",
+      "file": "researchgate_sensors2020_fig4b_plan_east.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/researchgate_sensors2020_fig4b_plan_east.jpg",
+      "provider": "ResearchGate figure page (screenshot)",
+      "source_page": "https://www.researchgate.net/figure/Experimental-test-site-Armstrong-Hall-at-Purdue-University-United-States-a-building_fig4_340013233",
+      "capture_date": "published 2020-03",
+      "retrieved_date": "2026-10-28",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "plan (b), east half, at about 2.43x",
+      "covers": [
+        "lower-level plan (east)",
+        "SE wing"
+      ],
+      "sha256": "0622c28d222b9c58800c510ec3a199f41b9e4fd9b8b24d8abc290db45ac7d9ae"
+    },
+    {
+      "view_id": "V35",
+      "file": "kawneer_stadium_ave_hero.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/kawneer_stadium_ave_hero.jpg",
+      "provider": "Kawneer Architectural Systems project portfolio",
+      "source_page": "https://www.kawneer.com/project/neil-armstrong-hall-of-engineering-purdue-university/",
+      "capture_date": "c.2008 (sapling street trees, leaf-minimal visibility; uploaded 2022-09)",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "from Stadium Ave NW (approx local -115, +38) looking ESE in clear daylight with unobstructed view to grade: full Stadium Ave North brick facade (27 L3 single windows above double limestone belt course; symmetric L1-L2 2-storey window sequence of 3 wide 3-pane bays + 4 narrow bays on each side of 3 tall 2-storey limestone fins framing secondary north entry), 11-pane North Curtain Wall with 1 tall 2-storey limestone fin 2 panes inside its east edge, NW inward entrance corner with statue, and West Wing NW face (name letters, 1 small upper window + 1 wide 3-pane 2-storey window near W corner, W3 curved glass + sloped-soffit white cap)",
+      "covers": [
+        "main bar north facade full schedule",
+        "north curtain wall + limestone fin",
+        "NW entrance corner",
+        "west wing NW face windows"
+      ],
+      "sha256": "16ef455c611685cb91a13dcd64ba560afaec9007f1fdd3e06f9a0570331b6a1e"
+    },
+    {
+      "view_id": "V36",
+      "file": "agm2008_north_facade_010.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/agm2008_north_facade_010.jpg",
+      "provider": "AGM Company project portfolio",
+      "source_page": "https://www.agmcompany.com/project/purdue-neil-armstrong/",
+      "capture_date": "2008-12-08 12:44:13 (EXIF)",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "leaf-off winter view from NW plaza looking E along Stadium Ave North Curtain Wall and North Brick Facade: confirms 6 vertical glazing tiers, Sea Wolf perimeter trim, 2-storey limestone fin, and unobstructed ground-level window proportions",
+      "covers": [
+        "north curtain wall",
+        "main bar north facade (leaf-off)",
+        "NW entrance corner"
+      ],
+      "sha256": "72289f17d64ff98e34daea03844b740ee189a0ba3395248d53e02d7f39aae3dc"
+    },
+    {
+      "view_id": "V37",
+      "file": "agm2008_west_wing_nw_013.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/agm2008_west_wing_nw_013.jpg",
+      "provider": "AGM Company project portfolio",
+      "source_page": "https://www.agmcompany.com/project/purdue-neil-armstrong/",
+      "capture_date": "2008-12-08 12:46:04 (EXIF)",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "frontal",
+      "view_direction_and_features": "leaf-off frontal view looking SE at NW entrance corner and West Wing NW face: clearly resolves brick field with silver name letters, 1 small upper punched window with sunshade fin, and 1 wide 3-column 2-storey window unit with limestone lintel/sill near the W corner beneath 7 straight W3 glass bays + curved corner",
+      "covers": [
+        "west wing NW face",
+        "NW entrance corner",
+        "west wing W3 glazing and cap"
+      ],
+      "sha256": "c0fe8b39a742dacc07a16c85af890481b881e2fad45d95fdedca79bf8f7d370e"
+    },
+    {
+      "view_id": "V38",
+      "file": "purdue_bep_2026_arms_nw.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_bep_2026_arms_nw.jpg",
+      "provider": "Purdue Administrative Operations / Emergency Preparedness",
+      "source_page": "https://www.purdue.edu/operations/emergency-preparedness/arms/",
+      "capture_date": "published 2026-03",
+      "retrieved_date": "2026-12-07",
+      "kind": "exterior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "recent NW plaza view confirming 2019 150th-anniversary banner is removed and NW facade, lettering, statue and W3 glazing remain unchanged as of 2026 BEP publication",
+      "covers": [
+        "current 2026 exterior condition",
+        "NW entrance",
+        "west wing NW face"
+      ],
+      "sha256": "d1d574625ec80b5b25fff14e85807039cd57ac830066bd6419ff5887307eb021"
+    },
+    {
+      "view_id": "V39",
+      "file": "frp_nw_lobby_bridges_02.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg",
+      "provider": "Fink Roberts & Petrie (structural engineer of record)",
+      "source_page": "https://frpinc.com/projects/neil-armstrong-hall-of-engineering/",
+      "capture_date": "c.2008",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_photo",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "ground_eye_level",
+      "perspective": "oblique",
+      "view_direction_and_features": "INTERIOR: looking north inside the NW Entrance Lobby / Atrium toward the chamfered silver-grey NW vestibule, showing TWO stacked concrete/terrazzo skywalk bridges (L2 and L3) with frameless glass guardrails crossing the 3-storey glazed corner void, interior brick West Wing wall at left, and lower-level stair opening at bottom right",
+      "covers": [
+        "NW lobby",
+        "L2 and L3 skywalk bridges",
+        "NW entrance vestibule",
+        "interior brick wall"
+      ],
+      "sha256": "db1f9edee9ca109796a3f4630c957547e7a459510b0d9cd93876377227c1e568"
+    },
+    {
+      "view_id": "V40",
+      "file": "purdue_engr_vibrant_arts_l1_plan.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_engr_vibrant_arts_l1_plan.jpg",
+      "provider": "Purdue College of Engineering (Vibrant Arts Program)",
+      "source_page": "https://engineering.purdue.edu/Engr/People/Community/vibrant-arts/documents/vibrant-arts-submission-guidelines.pdf",
+      "capture_date": "c.2019 (150 Years of Purdue Engineering)",
+      "retrieved_date": "2026-12-07",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "FLOOR PLAN (First Floor L1, central/west section): shows Kurz Atrium (1040), 7 structural columns along south curtain wall, angled SE vestibule (1036), diagonal lower-level stair (1042 DN), glazed EPICS labs (1095.1, 1095.2), north corridor with Stadium Ave double exit doors and north offices (1099A, 1102, 1104), and West Wing corridor (1021), restrooms (1007, 1027), classroom (1028), Amelia Cafe/study lounge (1033), room 1034, and SW stair (UP)",
+      "covers": [
+        "L1 floor plan (partial)",
+        "atrium layout",
+        "west wing L1 rooms",
+        "north corridor and offices",
+        "south curtain wall columns"
+      ],
+      "sha256": "455308c62dc9f03b363ddf0f970e5b54562021362aeb5b062f8614f9eff16986"
+    },
+    {
+      "view_id": "V41",
+      "file": "purdue_registrar_arms1010_seating.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_registrar_arms1010_seating.jpg",
+      "provider": "Purdue Office of the Registrar (Large Classroom Database)",
+      "source_page": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/arms-1010/",
+      "capture_date": "2026",
+      "retrieved_date": "2026-12-07",
+      "kind": "floor_plan",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM: official seating layout of ARMS 1010 showing 9 continuous tiered rows (Rows A-I, 11 to 20 seats per row = 150 fixed seats + 4 wheelchair spaces), two outer side aisles and no center aisle",
+      "covers": [
+        "ARMS 1010 seating layout",
+        "ARMS 1010 row and seat counts"
+      ],
+      "sha256": "eb679b4ecc49105eb3eded110e4e4ad40ff65e86832d8191307848fe9bf18a91"
+    },
+    {
+      "view_id": "V42",
+      "file": "purdue_ofe_360tour_arms1010.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_arms1010.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 4 - ARMS 1010): 3-segment faceted amphitheater tiers with fixed white laminate tables, perforated medium-grey modesty panels and black swivel chairs; two outer stepped side aisles; dark carpeted stage with 1 wide 30-ft screen above a 30-ft chalkboard; warm maple/oak right acoustic wall, light grey left acoustic panels, oak/brick rear exit alcoves, and 2x2 white lay-in ceiling with continuous front-to-back linear light strips",
+      "covers": [
+        "ARMS 1010 interior",
+        "lecture hall seating and finishes",
+        "ARMS 1010 screen and ceiling"
+      ],
+      "sha256": "6cea8c93d0f0ef8abddc1bcadc647080c98594173b141217371d9ab986088aa3"
+    },
+    {
+      "view_id": "V43",
+      "file": "purdue_ofe_360tour_kurz_atrium.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_kurz_atrium.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 2 - Herman & Heddy Kurz Atrium L1): polished cream terrazzo floor, chamfered silver-grey NW entrance vestibule with suspended black USAF/Boeing X-37B model above, interior West Wing red-brick wall with limestone band and Kurz Atrium lettering, Apollo 1 capsule and red sloped ceiling looking east, and L2 concrete skywalk soffit with downlights",
+      "covers": [
+        "Kurz Atrium L1",
+        "NW entrance vestibule",
+        "X-37B suspended model",
+        "interior brick wall"
+      ],
+      "sha256": "46af4412fbb16c3cb4a4c9a3b286e2344a7cb300fc0c63e4b0d096b0e56eba4e"
+    },
+    {
+      "view_id": "V44",
+      "file": "purdue_ofe_360tour_l2_skywalk.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_l2_skywalk.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 7 - 2nd Floor Skywalk): angled terrazzo skywalk bridge across NW glazed lobby void with frameless glass guardrails and aluminum top rail, black USAF/Boeing X-37B spaceplane model suspended in front of NW glass, L3 skywalk above, West Wing interior brick wall with 2 punched L2 windows and W3 glazed ribbon above, and view east into Kurz Atrium toward Apollo capsule",
+      "covers": [
+        "L2 skywalk bridge",
+        "X-37B model",
+        "atrium balconies",
+        "west wing interior wall"
+      ],
+      "sha256": "1d27ce8fcb3133b5c75cb941436d7ff42bd542894cc4f29c718f5b6a993b456b"
+    },
+    {
+      "view_id": "V45",
+      "file": "purdue_ofe_360tour_westwing_cafe_stair.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_westwing_cafe_stair.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 19 - Study Space & Amelia Cafe, Room 1033): open switchback feature stair in double-height SW entrance hall with glass rails, curved silver-grey roll-down grille of Amelia Cafe, blond maple high study tables and round cafe tables on grey/tan carpet tiles, interior brick piers with limestone band, and 2x2 lay-in ceiling with linear troffers",
+      "covers": [
+        "west wing feature stair",
+        "Amelia Cafe (1033)",
+        "west wing study lounge",
+        "carpet and ceiling finishes"
+      ],
+      "sha256": "851f690f16f811c14a303c3c61dcd30c93630c5dc2e0cf470abe29a0ef38c2cb"
+    },
+    {
+      "view_id": "V46",
+      "file": "purdue_ofe_360tour_lunar_sample_hall.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_lunar_sample_hall.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 3 - Lunar Sample / Hall of Heroes): oak-trimmed SW entrance vestibule with two pairs of aluminum glazed doors, dark space-themed Roger Chaffee / Apollo 1 photomural wall with oak top fascia, built-in bench and triangular glass case holding the Apollo 17 lunar sample, on cream terrazzo flooring",
+      "covers": [
+        "Hall of Heroes exhibit wall",
+        "lunar sample case",
+        "SW entrance vestibule (inside)"
+      ],
+      "sha256": "916ace615a2ff0d20cf72268d0a9ccdfa26f9acf637f530a494f78fc7bc8d2a1"
+    },
+    {
+      "view_id": "V47",
+      "file": "purdue_ofe_360tour_l2_corridor_lab.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_l2_corridor_lab.jpg",
+      "provider": "Purdue Office of Future Engineers (360 Virtual Tour)",
+      "source_page": "https://web.ics.purdue.edu/~iswartz/ofe/virtual/images/360-tour/arms/index.html",
+      "capture_date": "c.2020-2021",
+      "retrieved_date": "2026-12-07",
+      "kind": "interior_360",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "eye_level_360",
+      "perspective": "cubemap_360",
+      "view_direction_and_features": "INTERIOR 360 (Scene 8 - 2nd Floor Corridor & Aerospace Lab): 3.0 m wide main-bar north corridor (cream terrazzo floor, white 2x2 lay-in ceiling with linear troffers, white drywall + recessed oak doors with narrow vision panels along north offices, 3-tier aluminum storefront glazing with mustard-yellow accent piers and exposed concrete columns along south lab side looking through into Kurz Atrium)",
+      "covers": [
+        "main bar L2/L3 corridor finishes",
+        "glazed lab storefront",
+        "office doors"
+      ],
+      "sha256": "97c48dd0d4e7656f0cbd6bb29e553b1d79023a2f0a38f29d012f28b0b5b5f9c7"
+    },
+    {
+      "view_id": "V48",
+      "file": "annotated_north_brick_32cols.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_north_brick_32cols.jpg",
+      "provider": "Derived measurement diagram from retained sources (unaltered originals preserved)",
+      "source_page": null,
+      "capture_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "kind": "diagram",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM (derived from user_provided_drone_NW.jpg, 1D projective homography fit RMS=0.12 px): verifies all 32 uniform L3 punched windows (k=1..32, west margin 1.09 modules, east margin 1.00 module), west flank 5n+4W (n1..n5 under L3 #1,4,7,10,13; W1..W4 at k=2.5,5.5,8.5,11.5), 3 limestone blades B1..B3 at k=14.5,16.0,17.5 (1.5-module spacing), and east flank 6n+4W (n6..n10 under L3 #19,22,25,28,31; W5..W8 at k=20.5,23.5,26.5,29.5; plus n11 under L3 #32)",
+      "covers": [
+        "main bar north facade 32-module schedule",
+        "north L1-L2 phase verification",
+        "north limestone blades"
+      ],
+      "sha256": "80ec49f0a0a9750943bfaecaf4dc0ddaf066fe82bdda6b133772ea0cefaa2ff8"
+    },
+    {
+      "view_id": "V49",
+      "file": "annotated_south_brick_15cols.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_south_brick_15cols.jpg",
+      "provider": "Derived measurement diagram from retained sources (unaltered originals preserved)",
+      "source_page": null,
+      "capture_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "kind": "diagram",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM (derived from na_ortho_2023_hr.jpg at 0.1055 m/px): verifies 15 uniform single-window columns (Cols 1..15 at 3.05 m mean pitch across the 53.5 m ortho span from CW glass edge px 698 to SE wing cap px 1205), 1.5 m white pier + 9.1 m (~3.0-module) west blank brick return before Col 1, ~1.5 m east margin after Col 15, continuous L3 rhythm across all 15 columns, and 2-bay dock/high-bay assembly spanning Cols 7-8 below the L3 belt course",
+      "covers": [
+        "main bar south facade 15-column schedule",
+        "south blank brick return",
+        "south loading dock rhythm"
+      ],
+      "sha256": "fd713c5194860a5dbc332d1eb92a26c81a9ef378d0db0eb3899002240849802b"
+    }
+  ]
+}

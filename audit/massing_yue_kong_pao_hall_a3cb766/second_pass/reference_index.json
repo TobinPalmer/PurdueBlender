@@ -1,0 +1,324 @@
+{
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "name": "Yue-Kong Pao Hall of Visual and Performing Arts (PAO)",
+  "generated": "2026-12-07",
+  "mode": "exterior_only",
+  "frames": {
+    "campus_xy": "metres, +X east, +Y north; project conversion X=(lon+86.9137)*111412.84*cos(40.4274 deg), Y=(lat-40.4274)*111040.0; massing asset retains campus world coordinates directly (placement_origin_xy_m = null / identity).",
+    "vertical_z": "metres above reference ground (187.334 m NAVD88 median outside footprint; South plaza +0.12 m, West Marsteller +0.20 m, North service -0.02 m, East Sheetz -0.64 m)."
+  },
+  "entries": [
+    {
+      "id": "P1_purdue_south_2015",
+      "provider": "Purdue University College of Liberal Arts",
+      "url": "https://cla.purdue.edu/academic/rueffschool/theatre-and-dance/visit/images/pao-hall.jpg",
+      "author": "Rebecca Wilcox / Purdue University",
+      "license": "Purdue University official web asset (reference snapshot)",
+      "retrieved": "2026-10-25 (verified 2026-12-07)",
+      "captured": "2015-05-18 13:24:34",
+      "faces_or_spaces": [
+        "South (Wood St plaza) curved facade: West entry bay W3 + canopy, all 7 central tall glazed bays (Bays 1-7), projecting vestibules at Bays 1 & 7, flush double doors at Bays 3 & 5, raised lettering, east 2-story bays E1-E3 partly behind trees",
+        "Upper central-west ribbed penthouse edge and SE 13.9m theatre-house top edge"
+      ],
+      "viewpoint": "Southwest plaza walkway approx campus XY (31.0, -581.5), eye_z ~1.65 m, looking ENE (heading ~62 deg), Nikon D700 wide-angle (~24-28 mm FF).",
+      "evidence_type": "measured (bay/mullion counts + calibrated against LiDAR 12.52m parapet)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg",
+      "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/purdue_pao_official_south_plaza.jpg",
+      "sha256": "96b0117ed5024b813241b9acc4caa7f09eba3a2d2ad4b3001d4b1ffbd2405ddd"
+    },
+    {
+      "id": "REA_01_south_plaza_flytower_2018",
+      "provider": "Rundell Ernstberger Associates (REA Landscape Architecture)",
+      "url": "https://cdn.prod.website-files.com/60e86456955487486ef5835e/618e67e8867dc56dde4e4cb1_PUPaoHall_gallery1.jpg",
+      "author": "Daniel Showalter / Rundell Ernstberger Associates",
+      "license": "Public portfolio project page snapshot (reference)",
+      "retrieved": "2026-12-07",
+      "captured": "2018-09-24",
+      "faces_or_spaces": [
+        "South curved plaza facade near-frontal: all 7 tall glazed bays, both silver aluminum projecting vestibules (Bays 1 & 7), flush doors (Bays 3 & 5), West entry W3",
+        "Nancy T. Hansen Theatre white horizontal-ribbed fly tower rising above the east half (x=74.5..101.2)"
+      ],
+      "viewpoint": "South of Pao Hall Plaza seatwalls approx campus XY (53.0, -592.0), eye_z ~1.7 m, looking NNE (heading ~14 deg).",
+      "evidence_type": "measured (frontal bay proportions + fly-tower south silhouette)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/rea_south_plaza_flytower_2018.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\rea_pao_gallery1.jpg",
+      "sha256": "c518a0e3fcbdf783f65fdcefa4ad11c0586eb242882d8ab1cffc5a3a34337643"
+    },
+    {
+      "id": "REA_02_south_plaza_walk_2018",
+      "provider": "Rundell Ernstberger Associates (REA Landscape Architecture)",
+      "url": "https://cdn.prod.website-files.com/60e86456955487486ef5835e/618e67ecaf2faf28887acde3_PUPaoHall_gallery2.jpg",
+      "author": "Daniel Showalter / Rundell Ernstberger Associates",
+      "license": "Public portfolio project page snapshot (reference)",
+      "retrieved": "2026-12-07",
+      "captured": "2018-09-24",
+      "faces_or_spaces": [
+        "South plaza looking west along curved brick wall, Bay 7 silver aluminum vestibule side wall, Brickhead sculptures"
+      ],
+      "viewpoint": "East plaza sidewalk approx campus XY (88.0, -574.0), eye_z ~1.7 m, looking WNW (heading ~278 deg).",
+      "evidence_type": "corroboration (vestibule side-panel aluminum cladding & brick color)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/rea_south_plaza_walk_2018.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\rea_pao_gallery2.jpg",
+      "sha256": "5c147fb8994638ff95013adb3abfba957669b85ddb76d238c208d4ce97cf2b7d"
+    },
+    {
+      "id": "P2_pinola_south_2023",
+      "provider": "Dave Wegiel / Pinola Photo",
+      "url": "https://photos.smugmug.com/2023-Photos/2023-Purdue/i-gBKMRmr/0/8e78f149/L/DAW08993-L.jpg",
+      "author": "Dave Wegiel",
+      "license": "Public blog derivative retained in first-pass dossier",
+      "retrieved": "2026-10-30",
+      "captured": "2023-09-25 14:16:28",
+      "faces_or_spaces": [
+        "South curved plaza facade looking WNW: Bays 1-6, Bay 1 projecting vestibule, West brick wing, lettering"
+      ],
+      "viewpoint": "Southeast corner of central diamond plaza approx campus XY (69.0, -579.0), eye_z ~1.65 m, looking NW (heading ~305 deg), Sony A7R III 24-105mm.",
+      "evidence_type": "corroboration",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p2_pinola_south_oblique_2023.jpg",
+      "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/pinola_pao_plaza_2023-09-25.jpg",
+      "sha256": "a65cf3402ba31c07cb764616571613ad0e5d9ce74ea0e921bf849d19634d7bee"
+    },
+    {
+      "id": "P3_commons_se_east_pano_2016",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Patti_and_Rusty_Rueff_School_of_Visual_and_Performing_Arts_(Purdue_University_-_College_of_Liberal_Arts).jpg",
+      "author": "PetronioB",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-10-30 (cropped/downscaled 2026-12-07)",
+      "captured": "2016-11-16 09:52:46",
+      "faces_or_spaces": [
+        "SE slanted theatre wall (x=98.9..104.0, y=-569.7..-545.5): 3 tall blind-brick recessed niches with pale precast jambs and dark steel/louver lintels",
+        "East 4-story glass curtain-wall stair tower (x=102.5..108.0, y=-544.4..-533.7)",
+        "Nancy T. Hansen Theatre white horizontal-ribbed fly tower (x=74.5..101.2, z=17.5..24.46 m) and tan 3-story spine collar below",
+        "South curved facade + East canopied entry E3 (x~91.5..95.2)"
+      ],
+      "viewpoint": "Southeast lawn near Wood & Sheetz Streets approx campus XY (114.0, -581.0), eye_z ~1.65 m, cylindrical panorama sweeping WNW (290 deg) to NNW (345 deg), center heading ~318 deg.",
+      "evidence_type": "measured (SE niche count, fly-tower & east stair-tower cladding and mullion grid)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_commons_se_east_panorama_2016.jpg",
+      "detail_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_flytower_connector_crop.jpg",
+      "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/commons_pao_panorama_2016.jpg",
+      "sha256": "7ec346af14eb40ecc8adbef58483f0ac06675ad46153b0c4673063aff19e7ad7"
+    },
+    {
+      "id": "P4_purdue_rueff_banner",
+      "provider": "Purdue University, Rueff School of Design, Art, and Performance",
+      "url": "https://www.cla.purdue.edu/academic/rueffschool/images/pao-banner.jpg",
+      "author": "Purdue University",
+      "license": "Purdue University official web asset",
+      "retrieved": "2026-10-30",
+      "captured": null,
+      "faces_or_spaces": [
+        "South curved facade full length oblique showing SW corner, West 2-story canopied bays, 7 central tall bays, East bays, Hawkins Hall behind"
+      ],
+      "viewpoint": "West Wood St sidewalk approx campus XY (12.0, -578.0), eye_z ~1.7 m, looking ENE (heading ~72 deg).",
+      "evidence_type": "corroboration (west 2-story bay canopies & control-joint grid)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p4_purdue_rueff_south_banner.jpg",
+      "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/purdue_rueffschool_pao_banner.jpg",
+      "sha256": "6e8f9c79f1db0c1f8ba55882d539d7f4b17be75322ab72216324c99871d4c9bf"
+    },
+    {
+      "id": "PTF_p01_west_twilight",
+      "provider": "Purdue University Department of Theatre (Wayback Archive of PurdueTheatreFacilities.pdf, p. 1)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Purdue University / Center for Instructional Excellence (CAPS)",
+      "license": "Purdue University official publication (reference)",
+      "retrieved": "2026-12-07",
+      "captured": "ca. 2005-2008",
+      "faces_or_spaces": [
+        "SW slanted studio wall (x=17.7..21.2, y=-566.9..-542.5): 3 tall studio windows (3 cols x 5 rows), warm russet-brown brick",
+        "West glass curtain-wall stair tower (x=14.05..19.15, y=-541.4..-530.5): 6 cols x 9 rows W face, 3 cols x 9 rows S return, double entry doors, red-terracotta interior core wall",
+        "NW light-buff brick wing (x=14.5..15.2, y=-530.5..-508.6): 3-story step (3 paired windows) + 2-story step (2 paired windows)",
+        "Central-west ribbed metal mechanical penthouse (x=31.1..74.5, z=16.3..21.8 m) with 5-column louver bank on south step wall",
+        "South curved facade receding right"
+      ],
+      "viewpoint": "Southwest corner across Marsteller St approx campus XY (-6.0, -562.0), eye_z ~1.7 m, looking ENE (heading ~56 deg).",
+      "evidence_type": "measured (complete West + NW + Penthouse opening schedule & two-tone brick color calibration)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p01_west_twilight.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\native\\p01_img0_1633x851.jpeg",
+      "sha256": "37f4fa988f47b7d161a54a431a8170da7f77a69b245b5a444c4f6f986fabe32c"
+    },
+    {
+      "id": "FRP_01_west_elevation",
+      "provider": "Fink Roberts & Petrie, Inc. (Structural Engineer)",
+      "url": "https://frpinc.com/static/f30563187bc9a8e2507db1db2f7cfdb8/2f1b1/cpa_vpac_01-min.jpg",
+      "author": "Fink Roberts & Petrie project portfolio",
+      "license": "Public portfolio project page snapshot (reference)",
+      "retrieved": "2026-12-07",
+      "captured": "ca. 2004-2005",
+      "faces_or_spaces": [
+        "West studio wall (3 tall 3x5 windows), West 6x9 glass stair tower, NW light-buff 3-story/2-story wing, South curved wall edge"
+      ],
+      "viewpoint": "Marsteller St sidewalk approx campus XY (1.0, -564.0), eye_z ~1.65 m, looking NE (heading ~48 deg).",
+      "evidence_type": "corroboration (daylight companion to PTF_p01_west_twilight)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/frp_west_elevation_portfolio.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\frp_cpa_vpac_01.jpg",
+      "sha256": "342e0a8f3bc756fc4cf61e88e4ef648a44a8c4b9de77d1b67f7023c44a3dea45"
+    },
+    {
+      "id": "Pinola_2024_1_south_east_snow",
+      "provider": "Dave Wegiel / Pinola Photo",
+      "url": "https://photos.smugmug.com/2024-Photos/2024-Purdue/i-SgcD3gw/0/JQsLGwBp4sdGwTffH2mfCNvFMh5M9j7vnq27P3rb/L/DAW09123-L.jpg",
+      "author": "Dave Wegiel",
+      "license": "All rights reserved (watermarked blog photo; kept in cache only, not committed)",
+      "retrieved": "2026-12-07",
+      "captured": "2024-02-16",
+      "faces_or_spaces": [
+        "South curved facade looking WNW in winter leaf-off: close-up of Bay 7 silver aluminum vestibule (double doors + sidelights + transom), Bays 1-7, West bays W1-W3"
+      ],
+      "viewpoint": "Southeast plaza seatwall approx campus XY (76.0, -576.0), eye_z ~1.65 m, looking WNW (heading ~295 deg).",
+      "evidence_type": "measured (Bay 7 vestibule door/sidelight proportions)",
+      "local_path": null,
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\pinola_snokeh_theater_1_2024.jpg",
+      "sha256": "555fd1e6dd40ca24c08c73843eba927145341cd08c005c405238b84e19aeecc1"
+    },
+    {
+      "id": "Pinola_2024_2_south_west_snow",
+      "provider": "Dave Wegiel / Pinola Photo",
+      "url": "https://photos.smugmug.com/2024-Photos/2024-Purdue/i-g46spjj/0/C75KRGH4kpWB6Frb3TMNn6WWmNPvwcqHNxp6fQTLM/L/DAW09130-L.jpg",
+      "author": "Dave Wegiel",
+      "license": "All rights reserved (watermarked blog photo; kept in cache only, not committed)",
+      "retrieved": "2026-12-07",
+      "captured": "2024-02-16",
+      "faces_or_spaces": [
+        "Southwest end of South curved facade in winter leaf-off: clearly exposes all 3 West 2-story bays (W1, W2, W3) each with projecting horizontal metal canopy at z~3.0 m"
+      ],
+      "viewpoint": "West-central plaza near West Brickhead approx campus XY (46.0, -573.0), eye_z ~1.65 m, looking WNW (heading ~282 deg).",
+      "evidence_type": "measured (proves 3 canopied 2-story bays W1-W3 on SW plaza wing)",
+      "local_path": null,
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\pinola_snokeh_theater_2_2024.jpg",
+      "sha256": "69c93d07fe6422d020e7c147aadb81a88fdf32f8df61cc64b4e08112041f5228"
+    },
+    {
+      "id": "Commons_sign_soffit_2016",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Sign_at_Pao_Hall.jpg",
+      "author": "PetronioB",
+      "license": "CC BY-SA 4.0",
+      "retrieved": "2026-12-07",
+      "captured": "2016-11-16",
+      "faces_or_spaces": [
+        "Close-up of warm tan-brown face brick, gray mortar joints, directory plaque, and perforated champagne metal entry soffit"
+      ],
+      "viewpoint": "Under exterior entry canopy, looking upward at wall and soffit.",
+      "evidence_type": "corroboration (diffuse-shade brick & mortar color, soffit detail)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/commons_entry_soffit_brick_2016.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\commons_sign_at_pao_hall_2016.jpg",
+      "sha256": "fd5d5cd0413103ab892395f7c140f58cb1e9b452185c8f30916e9b3d5f17dfb2"
+    },
+    {
+      "id": "Commons_sidewinder_2011",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PAO.sidewinder2011.jpg",
+      "author": "Qsthomson",
+      "license": "CC BY-SA 3.0",
+      "retrieved": "2026-12-07",
+      "captured": "2011-08-30",
+      "faces_or_spaces": [
+        "South Wood St sidewalk and lower brick base context"
+      ],
+      "viewpoint": "Wood St sidewalk looking west along south lawn.",
+      "evidence_type": "corroboration",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/commons_south_walk_sidewinder_2011.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\commons_pao_sidewinder_2011.jpg",
+      "sha256": "1e982a9d1bc6a1616baff877392a2fbb479a34694f551778fdc9a74769952fe3"
+    },
+    {
+      "id": "PTF_plans_and_sections_2008",
+      "provider": "Purdue University Department of Theatre (Wayback Archive of PurdueTheatreFacilities.pdf, pp. 5, 6, 8, 10, 12, 13, 17, 19)",
+      "url": "https://web.archive.org/web/20100612055044id_/http://cla.purdue.edu/theatre/documents/PurdueTheatreFacilities.pdf",
+      "author": "Purdue University College of Liberal Arts",
+      "license": "Purdue University official publication",
+      "retrieved": "2026-12-07",
+      "captured": "2008-06-30 (PDF creation date)",
+      "faces_or_spaces": [
+        "Site Plan (p.5), Lower Level (p.6), First Level (p.8), Second Level (p.10), Third Level (p.12), Fourth/Roof Level (p.13)",
+        "Nancy T. Hansen Theatre Longitudinal Section (p.17, exact datum elevations 84'-0\" to 166'-0\" grid / ~175' roof)",
+        "Carole & Gordon Mallett Theatre Lateral Section & Plans (p.19)"
+      ],
+      "viewpoint": "Orthographic architectural plans and building sections (north-up plans).",
+      "evidence_type": "measured (exact per-floor perimeter walls, doors, windows, north canopy, loading dock C10, and vertical floor datums)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p08_level1_plan.jpg",
+      "related_local_paths": [
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p05_site_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p06_lower_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p08_level1_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p10_level2_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p12_level3_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p13_level4_roof_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p17_hansen_section.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p19_mallett_section.jpg"
+      ],
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\PurdueTheatreFacilities.pdf",
+      "sha256": "6200f05c2bfce0e994d06158445b4bd615795d68ea4a9cf8fff405f7c3371f17"
+    },
+    {
+      "id": "Indiana_3DEP_LiDAR_2018",
+      "provider": "Indiana Statewide 2018 3DEP QL2 LiDAR (USGS / IndianaMap COPC LAZ)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain (US/Indiana government geospatial data)",
+      "retrieved": "2026-12-07",
+      "captured": "2018-04-20",
+      "faces_or_spaces": [
+        "All roof decks, parapets, 2x2 stage smoke hatches, rooftop ductwork/RTUs, 5.1m north canopy & C10 dock roofs, and surrounding grade on N/S/E/W"
+      ],
+      "viewpoint": "Nadir airborne LiDAR point cloud (52,652 points in x=5..120, y=-580..-500; EPSG:2968 + EPSG:6360 NAVD88 ftUS converted via 1200/3937 m).",
+      "evidence_type": "measured (reference grade 187.334 m NAVD88; roof heights IQR 4-11 cm)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lidar_2018_roof_tiers_annotated.jpg",
+      "heightmap_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lidar_2018_heightmap.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_geo\\pao_lidar_cropped.npz",
+      "sha256": "306ea3acd2cbcf2cd271c13d360e2b3665950cea99ef0b37bab1cbdadbe2b8e7"
+    },
+    {
+      "id": "Indiana_Orthophotos_2023_2018",
+      "provider": "IndianaMap DynamicWebMercator Imagery (2023 & 2018 Leaf-Off Orthophotos)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "author": "State of Indiana Geographic Information Office",
+      "license": "Public domain (Indiana government orthophotography)",
+      "retrieved": "2026-12-07",
+      "captured": "Spring 2023 and Spring 2018 (leaf-off)",
+      "faces_or_spaces": [
+        "Complete leaf-off nadir view of all roof membranes (documents 2018 gray -> 2023 white TPO re-roofing of south curved wing), parapets, 2x2 fly-tower hatches, ductwork, sidewalks, and north service drive"
+      ],
+      "viewpoint": "North-up orthographic aerial (bbox campus XY [5, -580, 120, -500], 1600x1117 px).",
+      "evidence_type": "measured (plan positions of roof features, ductwork, hatches, canopies)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/indiana_2023_leafoff_ortho.jpg",
+      "companion_2018_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/indiana_2018_leafoff_ortho.jpg",
+      "sha256": "9bd92d84649e239b54215f765fae7f0304f47f1eacc50ddfd024177c2bfa0327"
+    },
+    {
+      "id": "Esri_z20_ortho_and_Purdue_GIS_FID72",
+      "provider": "Esri World Imagery (zoom 20) + Purdue BuildingShapesZip4 ArcGIS FeatureServer FID 72 + OpenStreetMap way/117396586",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/72?f=pjson",
+      "author": "Purdue University Facilities GIS / Esri / OpenStreetMap Contributors",
+      "license": "Purdue public GIS / Esri terms / ODbL (OSM)",
+      "retrieved": "2026-12-07",
+      "captured": "GIS retrieved 2026-10-25; Esri zoom 20 & OSM retrieved 2026-12-07",
+      "faces_or_spaces": [
+        "145-vertex verified building footprint (FID 72), OSM 34-vertex comparison, high-contrast leaf-off roof & shadow geometry"
+      ],
+      "viewpoint": "North-up campus XY [5, -580, 120, -500] at 14 px/m (1610x1120 px) with 10 m coordinate grid and FID 72 vertex overlay.",
+      "evidence_type": "measured (verified campus-XY footprint)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/esri_z20_fid72_grid_overlay.jpg",
+      "clean_ortho_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/esri_z20_ortho_clean.jpg",
+      "sha256": "00ffcf9452d42feb76ea8344902e493f6b0a8f314fed5b86bd98bd5c6cc176f5"
+    },
+    {
+      "id": "Purdue_Sylvan_2026_and_Maps",
+      "provider": "Purdue College of Liberal Arts & Purdue Campus Facilities Historic Database",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/20",
+      "author": "Purdue University",
+      "license": "Purdue University official records",
+      "retrieved": "2026-12-07",
+      "captured": "2005-09-12 dedication record; 2026-08-28 Sylvan sculpture record",
+      "faces_or_spaces": [
+        "Site boundary context (public art sculptures excluded from building asset), phasing (Phase I 2001-2003, Phase II 2004-2005), room/floor dedications"
+      ],
+      "viewpoint": "Site context & archival metadata.",
+      "evidence_type": "corroboration",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_sylvan_plaza_2026.jpg",
+      "map_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_campus_visit_map.jpg",
+      "sha256": "08144272d629c78f3bad4531699fd0d5752dd148856b4bb2131c3fbfdb40eba6"
+    }
+  ]
+}

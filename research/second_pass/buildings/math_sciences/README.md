@@ -75,3 +75,95 @@ For a later modeling pass, use the GIS ring unchanged for plan placement and pre
 10. Pursue original elevation/roof/floor drawings and the physical archive lead for Mathematics Library floor plans; no complete current as-built plan or exterior elevation was inspected.
 
 This package records the strongest available source-backed exterior constraints while retaining these gaps. No geometry, model, manifest, placement, master asset or builder file has been changed.
+
+## Second-pass exterior research (Rossen, 2026-12-07, exterior-only mode)
+
+The second pass (exterior only, per the user's instruction of 2026-12-07) re-analysed the retained sources and added
+LiDAR and zoom-20 aerial evidence. The full working notes are in `audit/math_sciences/second_pass/`:
+`research/evidence_notes.md` (measured vs estimated values), `opening_schedule.md` (per face and floor),
+`coverage_matrix.md` (faces × sources), `viewpoint_log.json` (estimated camera positions),
+`discrepancy_checklist.md` (each discrepancy with its resolution) and `reference_index.json` (all sources).
+
+- **Orientation of the photos (new).** Registering the photos against the GIS ring, LiDAR heights and the canopy
+  V-notch edge ties them to compass faces: archive image 823 is a south-east view (south and east faces), the 824
+  illustration shows the west face, and the Statistics photo shows the south part of the west face from the
+  south-west. All viewpoints are estimates (`viewpoint_log.json`).
+- **Massing (LiDAR 2018, measured).** Central block x −2.60..14.45, y −28.40..14.75, roof 36.48 with coping to
+  37.1; flanking side zones (x −5.55..−2.60 and 14.45..17.35, y −27.05..13.35) roof ~33.0, coping 33.3–33.4;
+  rooftop penthouse screen to 40.5; one-storey south projection (4.4–7.6 incl. roof units); low north wing
+  5.76–5.92; a continuous 35.5 m element on both side-zone roofs (nature unverified; human-review item).
+- **Window system (photo estimates).** Each long face has five pairs of full-height window strips on a ~6.1 m module
+  plus one single-window column north and south of the pairs; the GIS canopy V-notches fall on the piers between
+  the pairs. The colour photo shows two panes per floor in each strip; the 824 illustration simplifies this to one.
+  The side-zone end faces carry one single-window column; the central south and north faces one centred strip pair.
+  A grid of small dark louvres (4 rows) sits on the central long walls above the side-zone roofs (824 only).
+- **Ground storey.** Thick white fascia over white square columns and a recessed dark-bronze storefront on both long
+  faces; a small glazed vestibule at the north-west; white precast south-west and south projections; a glazed neck
+  to the north wing.
+- **Still open (human review):** the nature of the 35.5 m element, the east canopy depth beyond the manifest bound,
+  the louvre-band extent, the exact strip pane pattern, and the position of the 2025–26 east showcase window.
+
+### Split-research update (2026-12-07, Gemini research lead): closing Requests 1–6 and Gaps 1–7
+
+Re-inspection of full-resolution `FLICKR_4062109632` (2384×3526 px, cached only) plus newly added `PURDUE_EVENTS_EAST` (`1200×801 px`, `audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg`), `BOT2022_EXB` (Purdue BOT Exhibit B CAD third-floor plan, `bot_2022_exhibit_b_f3_plan.jpg`), `RCAC2024_NEWS` (`rcac_6807_ground_plan_2024.jpg` + text), `OEP_MATH`, `PURDUE_ALUMNUS_2019` (cached), `GIO_ORTHO_2023` (`indiana_gio_2023_ortho_6in.jpg`), and `BRNG_DJI_0529` (`brng_dji_0529_math_sw_crop.jpg`) resolves the open exterior items above:
+
+1. **North elevations & NW vestibule (Request 1 / Gap 1):**
+   - **Camera calibration of `FLICKR_4062109632`:** Shot from the upper deck of University Street Parking Garage (`local ≈ [-82.0, 44.0, 16.5]` looking ESE toward `[-2.0, -7.0, 18.5]`, `~85 mm`), with Felix Haas Hall's south roof/areaway in the left foreground and Beering Hall at the far right. It directly photographs **both** the **Central Block North Face (`y = 14.75`)** and the **West Side-Zone North End Face (`y = 13.35`)** in colour.
+   - **Tower North openings (measured in `BOT2022_EXB` + confirmed in `FLICKR_4062109632`):**
+     - Central block north face (`y = 14.75`, F02–F10, 9 rows): **1 centered vertical strip pair** at `x = +5.90 m` (strips centered at `+5.08 m` and `+6.72 m`, width `0.99 m`, brick pier `0.65 m` between them; precast top drops to central coping at `37.10 m`).
+     - Side-zone north end faces (`y = 13.35`, F02–F09, 8 rows): **1 single-window column each**, centered at `x = -4.05 m` (West) and `x = +15.85 m` (East), width `1.00 m` (`BOT2022_EXB` jamb pixels `456..472` and `780.5..797`).
+   - **Low Brick North Wing (`y = 18.1..33.8`, `z = 0..5.92`, photographed in `PURDUE_EVENTS_EAST`):**
+     - **Windowless red-brown brick walls** with **projecting vertical brick pilasters** (`~0.45 m` wide, `~0.08–0.10 m` projection, `~3.0 m` spacing; 5 pilasters on the angled east face).
+     - **Top parapet/frieze (`z ≈ 5.15..5.92 m`):** **NO dark spandrel glass band.** Above the main pilastered brick wall sits a thin pale precast trim band (`z ≈ 5.15..5.35 m`), a narrow 2-course red-brick frieze (`z ≈ 5.35..5.55 m`), and a pale precast parapet coping cap (`z ≈ 5.55..5.92 m`). (North slanted end wall `y = 33.80` has no direct ground photo; brick + pilasters + precast bands are continuous around the trapezoid in `GIO_ORTHO_2023` and `HIST824`.)
+   - **North Neck (`y = 13.35..18.1`, `z = 0..4.35`):** `PURDUE_EVENTS_EAST` shows a projecting flat white precast canopy fascia (`z ≈ 3.7–4.3 m`) stepping out on the east side between the NE tower precast wall and the brick North Wing; `RCAC2024_NEWS` (`G` plan) confirms a central enclosed corridor/link with east/west entrance doors.
+   - **NW Vestibule (`x = -10.75..-5.55`, `y = 9.01..11.93`, `z = 0..3.70`, photographed in `FLICKR_4062109632`):** Flat white precast roof fascia (`z ≈ 3.10..3.65 m` with dark metal gravel-stop cap). Its **north wall (`y = 11.93`)** is **pale precast/limestone panels** (not full-width glass) on a low curb with **one centered vertical dark window** and a small white rectangular wall sconce near the NW corner; glazed aluminum entrance doors sit on the **west face** behind a pale precast NW corner pier (`HIST824` + `FLICKR_4062109632`).
+
+2. **Vertical window strip pane & frame geometry (Request 2 / Gap 2 — measured 1:1 on `FLICKR_4062109632` + `PURDUE_EVENTS_EAST`):**
+   - `FLICKR_4062109632` (`158 px` per `3.444 m` typical floor = `2.18 cm/px`) and `PURDUE_EVENTS_EAST` agree completely and resolve the `STATS` vs `HIST824` ambiguity:
+   - **Horizontal alignment with single windows:** In every vertical strip (`F02–F09` on side zones; `F02–F10` on central N/S faces), the **window sill, hopper muntin, and window head align horizontally with the adjacent single punched windows** (`sill ≈ f + 1.00 m`, `hopper rail ≈ f + 1.44 m`, `head ≈ f + 2.55 m`; total glazed window height `≈ 1.55 m`).
+   - **Two-part window sash + single between-floor spandrel:**
+     1. **Upper vision sash (`f + 1.44 .. f + 2.55 m`, `~1.11 m` tall):** Thick bright-white sash frame around clear/tinted vision glass (interior blinds visible).
+     2. **Lower hopper/vent lite (`f + 1.00 .. f + 1.44 m`, `~0.44 m` tall):** Darker glass below the horizontal muntin with a white/anodized sill bar at `f + 1.00 m`.
+     3. **Inter-floor spandrel (`f_k + 2.55 .. f_{k+1} + 1.00 m`, `~1.89 m` tall):** **One uninterrupted dark charcoal/blue-black spandrel glass panel** (`sRGB ≈ [34, 34, 33]`, linear `≈ [0.016, 0.016, 0.015]`) recessed behind the continuous vertical white/anodized outer strip jambs (**no** horizontal white bar at the floor slab line inside the spandrel).
+   - **Bottom precast feet (`z = 4.40..5.60 m`, `1.20 m` tall):** Above a continuous `0.35 m` pale precast base belt (`z = 4.40..4.75 m` under all brick piers), each strip has a `1.20 m` tall pale precast foot block rising to the `F02` sill (`z = 5.60 m`) with a **recessed vertical rectangular panel** cast into its face.
+   - **Top precast drops & cornice (`z = 31.26..33.35 m`):** Above the `F09` window head (`z ≈ 31.26 m`), each strip has a **`1.59 m` tall pale precast drop panel** (`z = 31.26..32.85 m`, slightly wider than the strip with edge reveals) meeting the continuous `0.50 m` precast cornice band (`z = 32.85..33.35 m`), which has a small centered rectangular relief block over the brick pier between each pair (`PURDUE_EVENTS_EAST`, `FLICKR_4062109632`).
+
+3. **35.5 m rooftop element, central upper wall, & brick penthouse (Request 3 / Gap 3):**
+   - **35.5 m element (`z = 33.35..35.52 m`, `2.17 m` tall):** `FLICKR_4062109632`, `PURDUE_EVENTS_EAST`, and `BRNG_DJI_0527` prove it is a **solid, continuous vertical-ribbed light-grey metal architectural equipment screen wall** (`sRGB ≈ [183, 197, 212]`, set back `~0.45 m` from the brick face at `x ≈ -5.10` W / `+16.90` E, returning to the central brick wall at `y ≈ 13.35` and `y ≈ -27.05`), **articulated with 5 paired projecting vertical pilaster panels aligned directly over the 5 window strip pairs** and a continuous horizontal trim band `~0.30 m` below its `35.52 m` cap, braced back to the central wall by structural tie-back rungs on the module boundaries (`AERIAL_Z20`).
+   - **Central upper wall (`z = 33.35..37.10 m`):** Below `35.52 m` it is hidden behind the solid metal screen; **above `35.52 m` (`z = 35.52..36.55 m`), `FLICKR_4062109632` shows solid red-brown brick with ZERO visible louvers**, topped by the `0.55 m` pale precast central coping (`z = 36.55..37.10 m`). (Two small grey metal exhaust hoods with brown caps project slightly at the screen top near `y ≈ +5.2` and `y ≈ -10.5`.)
+   - **Rooftop penthouse (`x = 3.8..8.1`, `y = -25.5..8.0`, `z = 37.10..40.50 m`):** `FLICKR_4062109632` and `BRNG_DJI_0527` show the 40.5 m penthouse screen wall is **red-brown brick** (subdivided into recessed bays by brick pilasters, with a `~0.40 m` grey metal coping cap at `z = 40.5 m` and open steel-braced frames at its north and south ends), **not** light-grey metal.
+
+4. **Ground-storey open breezeway, columns, & East canopy depth/notches (Request 4 / Gap 4):**
+   - **Three-bay open-air East–West Breezeway ("Wind Tunnel / Land Bridge", `y = -21.46 .. -4.59 m`):** `PURDUE_EVENTS_EAST`, `PURDUE_ALUMNUS_2019`, and `OEP_MATH` (`"10 floors above ground and two below. The ground floor and the basement are underground"`, explaining `GIS NUM_LEVELS = 12`) prove that **grade level (`Main`, `z = 0..2.95 m`) is completely open from East to West across the southern three 6.10 m arcade bays (`y = -21.46 .. -4.59 m`, under Pairs 5, 4, and 3)**, supported by 4 north–south rows of **1 square pale-precast-clad column (`~0.55–0.60 m`, 3 horizontal panel joints) per module** (`y = -19.90, -13.83, -7.74, -1.66, +4.45 m`) under a flat concrete soffit (`z = 2.95 m`) with recessed round downlights.
+   - **Enclosed ground zones (smooth pale buff-white precast/limestone walls, not continuous dark-bronze storefront):**
+     - **South Core (`y = -27.05 .. -21.46 m`):** Smooth pale precast walls on E, W, and N (`y = -21.46 m`), with **clear-anodized silver aluminum double entrance doors on its north wall (`y = -21.46 m`) facing into the breezeway** and a `~0.55 m` pierced concrete breeze-block curb along its east base (`PURDUE_EVENTS_EAST`).
+     - **North Lobby (`y = -4.59 .. +13.35 m`):** Smooth pale precast walls from `V-notch #2` (`y = -4.59 m`) north to `y = +13.35 m`, with **punched silver-anodized glass double-door + transom entrances** under Pair 2 (`y ≈ -1.66 m`, `~1.9 m` wide) and Pair 1 (`y ≈ +4.45 m`, `~3.0 m` wide) on the East face (`PURDUE_EVENTS_EAST`), and entrance glazing/vestibule on the West face.
+   - **East canopy notches & depth (`BOT2022_EXB`, `PURDUE_EVENTS_EAST`, `GIO_ORTHO_2023`, `LIDAR2018`):**
+     - **Exact mirror V-notches:** `BOT2022_EXB` and `PURDUE_EVENTS_EAST` confirm the East canopy has **4 full V-notches** (`y = +1.46, -4.63, -10.74, -16.85 m`) **plus 45° half-notches at BOTH ends** (`y ≈ +6.87 m` north and `y ≈ -21.0 m` south, stepping inward to a narrower overhang along the N and S end bays).
+     - **Real depth vs manifest bound:** `BOT2022_EXB` draws symmetric `33 px = 2.00 m` outer lobe projection past both brick faces (`x ≈ -7.55` W / `+19.35` E, matching `LIDAR2018` `x = 19.20..19.64 m`; V-notch inner flat `13.5 px = 0.81 m` past brick face at `x ≈ +18.16 m`). The GIS polygon (`FID 227`) omitted the east canopy because it lay inside the tower's shadow in orthophotos, setting `manifest.json` max `x = 18.58 m`. Keeping east outer lobes clipped/scaled to `x = 18.55–18.58 m` (with V-notch inner vertices at `x ≈ 17.85–18.00 m`) preserves the `no_footprint_regression` gate (`±0.05 m` tolerance) while reproducing all 4 full notches + 2 end half-notches; report `local_bounds_m` `xmax ≈ 19.35 m` in `TODO_handoff.md` for future manifest update.
+
+5. **Exact CAD horizontal window schedule & South Projection rooftop enclosure (Request 5 / Gaps 5 & 6):**
+   - **Measured `BOT2022_EXB` window schedule** (least-squares fit to GIS `FID 227`, `RMS Y = 0.089 m`):
+     - **W (`x = -5.55`) and E (`x = +17.35`) long faces (identical):**
+       - North single column (F02–F09, 8 windows): **`y = +9.00 m`** (`width 0.96 m`).
+       - 5 strip pairs (F02–F09, 10 strips, each `0.99 m` wide, `1.63 m` c-to-c within pair = `±0.815 m` from pair center, `0.64 m` brick pier between strips): pair centers at **`y = +4.45, -1.66, -7.74, -13.83, -19.90 m`**.
+       - South single column (F02–F09, 8 windows): **`y = -24.47 m`** (`width 1.02 m`; `0.82 m` further south than the `r01` estimate `-23.65 m`).
+       - *(Resolves `review_r01/partial_notes.md` SE-corner question: `BOT2022_EXB`, `PURDUE_EVENTS_EAST`, and `FLICKR_4062109632` confirm there is **1** south single column at `y = -24.47 m` on the long face and **1** single column at `x = +15.85 m` on the `y = -27.05` south end face — 8 rows F02–F09 each, not two columns on the long face.)*
+     - **Central N (`y = +14.75`) & S (`y = -28.40`) faces:** 1 pair centered at **`x = +5.90 m`** (`strips at +5.08 and +6.72 m`, F02–F10, 9 rows).
+     - **Side-zone N (`y = +13.35`) & S (`y = -27.05`) end faces:** 1 single column at **`x = -4.05 m`** (W) and **`x = +15.85 m`** (E), F02–F09 (8 rows).
+   - **One-storey South Projection (`x = -2.45..+12.92`, `y = -33.96..-28.40` — `LIDAR2018` 0.5 m grid + `BRNG_DJI_0529` + `PURDUE_EVENTS_EAST`):**
+     - **West bay (`x = -2.45..+2.40 m`):** Lower flat dark-membrane roof at **`z = 4.45 m`** (coping `4.65 m`).
+     - **East bay (`x = +2.40..+12.92 m`):** **Open-top white precast mechanical screen enclosure rising to `z = 7.60 m`** around an interior equipment deck (`z = 5.05 m`) housing **two rectangular white cooling units** (`Unit 1: x ≈ 4.5..7.5, y ≈ -33.2..-31.0, top z ≈ 7.1 m`; `Unit 2: x ≈ 8.0..11.5, y ≈ -32.2..-31.0, top z ≈ 7.0 m`). Exterior galvanized steel access stairs + brown upper access doors sit on both its west step-up (`x ≈ +2.40`) and east step-back (`x ≈ +12.92`, above a ground-level brown service door + louver).
+   - **SW Precast Block (`MATH 199` West Dock, `x = -18.82..-5.55`, `y = -28.40..-21.46`):** `BRNG_DJI_0529` and `GIO_ORTHO_2023` confirm white precast walls with dark metal gravel-stop coping at `z ≈ 3.73 m`, a raised white precast box (`x ≈ -14.2..-10.8, y ≈ -24.8..-21.5`) to `z ≈ 5.20 m` with dark metal cap, and an exterior steel roof stair on its south side. (Ground-level loading door face on its shadowed south/west service drive remains obscured by Beering Hall and trees.)
+
+6. **2025–2026 RCAC Data Center showcase window (Request 6 / Gap 4 — closed as interior-only):**
+   - `RCAC2024` (`MATH_Data_Center_BOT_2024.pdf`, full 2-page BOT resolution) specifies interior underground `G` and `Basement` floor repurposing only, with zero exterior work.
+   - `RCAC2024_NEWS` (`https://www.rcac.purdue.edu/news/6807` + underground `G` floor plan `rcac_6807_ground_plan_2024.jpg`) explicitly states: *"Installation of a glass window on the new east wall of the data center, making the HPC systems visible from the ground floor hallway"*, and its floor plan shows `G105` expanding east into interior rooms `G131–G143` facing **interior underground hallway `GH03`**, separated from the east foundation wall by perimeter rooms `G128–G150`. `RCAC2026` confirms black hallway carpet and recessed drywall downlights outside the glass. **The exterior east facade is completely unaffected.**
+
+7. **Photographic material & colour comparison (`FLICKR_4062109632` neutral daylight vs `PURDUE_EVENTS_EAST` direct sun, uncalibrated medians):**
+   - **Red-brown brick:** West neutral `sRGB [137, 94, 78]` (`linear [0.250, 0.112, 0.076]`); East sunlit `sRGB [142, 114, 103]`; North shade `sRGB [91, 65, 62]`.
+   - **Pale buff-white limestone/precast (canopy, cornice, drops, feet, ground lobby/core walls, columns):** East sunlit canopy `sRGB [190, 185, 179]` (`linear [0.515, 0.485, 0.451]`); East shaded precast wall `sRGB [155, 152, 149]`; West overcast/sky-lit cornice `sRGB [203, 215, 219]`.
+   - **35.5 m vertical-ribbed metal screen:** Cool silver-grey `sRGB [183, 197, 212]` (`linear [0.474, 0.558, 0.658]`), visibly cooler/more metallic than the warm-white precast cornice right below it.
+   - **Spandrel glass:** Deep charcoal/blue-black `sRGB [34, 34, 33]` (`linear [0.016, 0.016, 0.015]`, sky-reflective).
+   - **Window sash & ground entrance frames:** Bright white painted aluminum on upper tower windows/strips; clear-anodized silver aluminum on ground-level breezeway/lobby entrance doors (`PURDUE_EVENTS_EAST`).
+

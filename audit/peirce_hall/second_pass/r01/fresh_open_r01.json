@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\peirce_hall.blend",
+ "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 688,
+ "mesh_count": 687,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -19.755,
+   19.69
+  ],
+  [
+   -12.77,
+   12.77
+  ],
+  [
+   0.0,
+   12.84
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

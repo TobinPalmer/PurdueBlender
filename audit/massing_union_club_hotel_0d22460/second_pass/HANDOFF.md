@@ -1,0 +1,77 @@
+# HANDOFF: Union Club Hotel (massing_union_club_hotel_0d22460), Rossen second pass
+
+Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-a416-538fe7c9338c.
+
+## State (2026-12-07 ~17:25Z)
+
+- Phase: fixing. **r01** (asset SHA `38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885`, copy
+  `cache/massing_union_club_hotel_0d22460/assets/r01_38af9560ffef.blend`) was reviewed at **6.55**
+  (`review_r01/result.json`; failed gates reference_coverage and no_unresolved_material_discrepancy).
+  The r01 reviewer (4a30fdfa-...) is finished; every new revision gets a new reviewer.
+- Base: first pass `716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313` (graded 8.1),
+  copy `cache/.../assets/r00_baseline_716e12ab4a93.blend`.
+- r02 builder edits (non-frozen builder files; the frozen r01 copies stay as they are). They answer
+  the r01 findings listed in `cache/.../tmp/r01_findings.txt` (summary of review_r01/result.json):
+  - lib: new brick (variegated, 10 mm warm-grey joint, bump) and glass (per-pane tone + Fresnel sky
+    tint) materials, carved-stone material, `tower_top()` (flat coped parapet, carved panels and
+    strips), gablets 2.45 m wide with stone trim, anti-coplanar `bm_box_oriented` wrapper (r01 black
+    squares/slivers);
+  - partA: S_body east pairs 15.6/21.6 (F2-F3) + 27.6/33.7, west single 10.0 + pairs, F bay moved to
+    35.9-40.1, new west W bay, block A quoins removed, new skylight (5 bars, light glass);
+  - partB: middle east/west pairs 50.0/56.1/62.4/68.3, NE gable bay 71.7-75.7, west step-out bay,
+    tower string course 13.15, framed arched pairs (0.76 m lights), coped parapet with panels, oriel
+    lowered to ~10.3 with a dentil cornice, dormers moved (SE/SW 18.4/30.6, ME 53.0/65.1);
+  - partC: north-block west/courtyard windows per the plan reading, N_proj under the north mansard
+    with a coped east end wall;
+  - main builder: `hygiene()` removes the default Collection (Cube/Light/Camera) and orphan data.
+- WIP build target: `cache/.../assets/wip_r02d.blend` (log `cache/.../tmp/build_wip_r02d.log`).
+- Interior: none (exterior shells). Out of scope.
+
+## Tools (audit/massing_union_club_hotel_0d22460/second_pass/tools/)
+
+- `render_rev.py`: one Blender session runs sp_render (13 views) and `match_render.py`.
+- `make_sheets.py rNN --prev rMM`: reference and before/after sheets.
+- `snapshot_builder.py rNN`: frozen per-revision builder copies.
+- `post_build_check.py rNN`: SHA, needle scan, cache copy.
+- `blend_string_locator.py`: finds which datablock holds a raw string in a .blend.
+- `lidar_probe.py`: LiDAR roof heights.
+
+## Next steps
+
+1. Check the WIP build log (errors, HYGIENE line, BOUNDS), then match-render marr02 / marr01 / dd33
+   and the tower / vestibule close-ups and compare with `tools/cmp_overlay.py`; fix what is off.
+2. Build r02 to the asset path; fresh_open_check, post_build_check r02, blend_string_locator,
+   snapshot_builder r02, cache copy, render_rev into `r02/`, make_sheets r02 --prev r01.
+3. change_log r02 entry, status.json (in_review), records; commit; new primary reviewer (review_r02/).
+4. The west, north, north-courtyard and 1955-block faces have no public photographs (Commons,
+   e-Archives pbuildings, web searches exhausted), so reference_coverage will probably keep failing:
+   expect best_achievable, but keep fixing every supported finding.
+
+
+## Paused 2026-12-07T15:12Z (laptop restart, coordinator PAUSE REQUEST)
+
+- Where I stopped: r01 (asset SHA 38af9560ffef..., commit 49373e7) is under primary review. r02 work in progress: builder sources were committed in b14cb67. This commit adds the main-builder bounds-report fix (it iterates mesh vertices because the stale bound_box gave misleading BOUNDS) and tools/cmp_overlay.py.
+- Partial / untrusted outputs:
+  - Reviewer folder `review_r01/` is untracked and partial, with no result.json. The reviewer saved notes in `review_r01/partial_notes_r01.md`. Resume reviewer conversation id `4a30fdfa-f1ef-4e6c-a229-9a2d5d573124`. If it cannot resume, start a fresh independent reviewer on SHA 38af9560....
+  - The LiDAR D-bay probe (lidar_probe.py 19.5 24.5 6 15 0.35) printed only its header row with no grid rows. Re-run it with corrected x/y ranges before changing the D-bay width.
+  - `cache/.../assets/wip_r02b.blend` is a complete scratch WIP build (not the asset). Its printed BOUNDS were a reporting artifact, now fixed.
+- Re-run first: resume the r01 reviewer. Then apply the pending r02 edits (limp flags, lettering and lantern sizes, vestibule entrance, EPart windows, D-bay kneelers and dentils), rebuild to a cache wip, match_render, then build r02.
+
+
+## State 2026-12-07T19:35Z (split research mode; r02 code complete, job queued)
+
+- r01 (SHA 38af9560ffef..., reviewed 6.55) is still on the asset path. Research answers (research
+  commit 9d4b8125) are folded into the builder for r02: partA (curtain wall, S_body window axes,
+  limestone canted bay, D/F/W bays, bronze vestibule doors), partB (middle-block axes, NE/W gabled
+  bays, dormers, tower strips), partC (1955 running bond, step-outs with cross gables, N_cross bay
+  at x 27.94-32.25, fire-stair N_proj, roof plant, stair-tower strips, vent and peaked parapet), lib
+  (slate Mix socket fix, header-course American bond, light buff mortar, `win(frame_mat=)`), main
+  builder (FileSelectParams overwrite, footprint fail-closed).
+- New tools: `tools/build_and_render.py` (one Blender session: hash sources, build, exact cache
+  copy, build_info.json, in-process re-open check, 13-view render) and `tools/static_check.py`
+  (ast call-signature check outside Blender; 516 calls, 0 problems at this commit).
+- Queued jobs: task-1552 renders `cache/.../assets/wip_r02d.blend` (pre-research WIP, visual check
+  only, not r02); task-1632 runs build_and_render.py --rev r02 (main queue, ~20th). Do not edit the
+  builder sources while task-1632 runs (the wrapper aborts if they change).
+- After r02: verify build_info/fresh_open/needle scan, snapshot `_r02.py`, sheets, change_log r02,
+  status.json, commit, RESEARCH REQUEST 10, then a fresh primary reviewer in `review_r02/`.

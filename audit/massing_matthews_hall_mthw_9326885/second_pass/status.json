@@ -1,0 +1,31 @@
+{
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "rank": 36,
+  "agent_conversation_id": "7eb161cc-f77a-4086-83cd-81453318ca39",
+  "research_lead_conversation_id": "9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "none",
+    "summary": "Baseline inspection (baseline_next30/inspect_full.json, Blender 5.2.3 on SHA ce113b68): one collection holding one MESH object 'Matthews Hall (MTHW)' (4320 verts, 1387 faces), exterior materials only, no AssetRoot. Section cutaways still queued (baseline_next30/cutaways/), so the visual check is not done yet.",
+    "evidence": [
+      "audit/massing_matthews_hall_mthw_9326885/second_pass/baseline_next30/inspect_full.json",
+      "audit/second_pass_rossen_next30/buildings.json (manifest_object_count 1)",
+      "modular/buildings/build_massing_matthews_hall_mthw_9326885.py"
+    ],
+    "checked_revision": "baseline"
+  },
+  "phase": "building",
+  "current_revision": null,
+  "current_asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": "New r01 builder written; express-lane dry run at 14:23 passed without saving (r01/diag_build.json: 33 meshes, 116 wall cutters). Baseline (fresh-open, 13 views, cutaways) and the r01 build/fresh-open/views/cutaways are queued as one 8-step main-queue chain (baseline_next30/chain_spec.json). RESEARCH REQUEST 1 pending.",
+  "updated_at": "2026-12-07T14:25:00-05:00"
+}

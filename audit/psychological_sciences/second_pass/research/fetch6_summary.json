@@ -1,0 +1,801 @@
+{
+ "retrieved": "2026-12-07T03:48:39-0500",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "errors": {},
+ "links": [
+  {
+   "home_ts": "19970217091813",
+   "href": "/about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://www.sla.purdue.edu/buildings/psych/",
+   "abs": "http://www.sla.purdue.edu/buildings/psych/",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://www.sla.purdue.edu/buildings/",
+   "abs": "http://www.sla.purdue.edu/buildings/",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "About",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://thorplus.lib.purdue.edu/library_info/departments/psyc/",
+   "abs": "http://thorplus.lib.purdue.edu/library_info/departments/psyc/",
+   "label": "Library",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://meteor.atms.purdue.edu/directions.html",
+   "abs": "http://meteor.atms.purdue.edu/directions.html",
+   "label": "Directions to get to Purdue Campus",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://www.wesleyan.edu/psyc/psyc260/ranking.htm",
+   "abs": "http://www.wesleyan.edu/psyc/psyc260/ranking.htm",
+   "label": "Listing of U.S. Psychology PhD Programs",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "http://www.wesleyan.edu/psyc/psyc260/psych.htm",
+   "abs": "http://www.wesleyan.edu/psyc/psyc260/psych.htm",
+   "label": "Psychology Organizations on the Web",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "href": "about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "About",
+   "key": true
+  },
+  {
+   "home_ts": "19970217091813",
+   "img": "http://www.psych.purdue.edu:80/images/psychmasthead.gif",
+   "alt": "Department of Psychological Sciences at Purdue University"
+  },
+  {
+   "home_ts": "19970217091813",
+   "img": "http://www.psych.purdue.edu:80/Usage/usage.graph.small.gif",
+   "alt": ""
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "/about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://www.sla.purdue.edu/buildings/psych/",
+   "abs": "http://www.sla.purdue.edu/buildings/psych/",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://www.sla.purdue.edu/buildings/",
+   "abs": "http://www.sla.purdue.edu/buildings/",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "About",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://thorplus.lib.purdue.edu/library_info/departments/psyc/",
+   "abs": "http://thorplus.lib.purdue.edu/library_info/departments/psyc/",
+   "label": "Library",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://meteor.atms.purdue.edu/directions.html",
+   "abs": "http://meteor.atms.purdue.edu/directions.html",
+   "label": "Directions to get to Purdue Campus",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://www.wesleyan.edu/psyc/psyc260/ranking.htm",
+   "abs": "http://www.wesleyan.edu/psyc/psyc260/ranking.htm",
+   "label": "Listing of U.S. Psychology PhD Programs",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "http://www.wesleyan.edu/psyc/psyc260/psych.htm",
+   "abs": "http://www.wesleyan.edu/psyc/psyc260/psych.htm",
+   "label": "Psychology Organizations on the Web",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "href": "about.html",
+   "abs": "http://www.psych.purdue.edu:80/about.html",
+   "label": "About",
+   "key": true
+  },
+  {
+   "home_ts": "19980117202218",
+   "img": "http://www.psych.purdue.edu:80/images/psychmasthead.gif",
+   "alt": "Department of Psychological Sciences at Purdue University"
+  },
+  {
+   "home_ts": "19980117202218",
+   "img": "http://www.psych.purdue.edu:80/Usage/usage.graph.small.gif",
+   "alt": ""
+  },
+  {
+   "home_ts": "19990125091533",
+   "href": "about.html",
+   "abs": "http://psych.purdue.edu:80/about.html",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19990125091533",
+   "href": "http://www.sla.purdue.edu/buildings/psych/",
+   "abs": "http://www.sla.purdue.edu/buildings/psych/",
+   "label": "",
+   "key": true
+  },
+  {
+   "home_ts": "19990125091533",
+   "href": "about.html",
+   "abs": "http://psych.purdue.edu:80/about.html",
+   "label": "About the Department",
+   "key": true
+  },
+  {
+   "home_ts": "19990125091533",
+   "img": "http://psych.purdue.edu:80/Images/psychmap.gif",
+   "alt": "Department of Psychological Sciences at Purdue University"
+  },
+  {
+   "home_ts": "19990125091533",
+   "img": "http://psych.purdue.edu:80/Usage/usage.graph.small.gif",
+   "alt": ""
+  },
+  {
+   "home_ts": "19990125091533",
+   "img": "http://psych.purdue.edu:80/Images/15h.gif",
+   "alt": "Infoseek"
+  },
+  {
+   "home_ts": "20010202054600",
+   "href": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "abs": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "label": "general\r\ninformation about the doctoral program",
+   "key": true
+  },
+  {
+   "home_ts": "20010202054600",
+   "img": "http://psych.purdue.edu:80/gfx/banner1.gif",
+   "alt": ""
+  },
+  {
+   "home_ts": "20010202054600",
+   "img": "http://psych.purdue.edu:80/gfx/building1.jpg",
+   "alt": ""
+  },
+  {
+   "home_ts": "20010202054600",
+   "img": "http://psych.purdue.edu:80/gfx/Building2.jpg",
+   "alt": ""
+  },
+  {
+   "home_ts": "20030205033947",
+   "href": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "abs": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "label": "general\ninformation about the doctoral program",
+   "key": true
+  },
+  {
+   "home_ts": "20030205033947",
+   "img": "http://psych.purdue.edu:80/gfx/banner1.gif",
+   "alt": "Purdue\nUniversity - Psychological Sciences"
+  },
+  {
+   "home_ts": "20030205033947",
+   "img": "http://psych.purdue.edu:80/gfx/building1.jpg",
+   "alt": "Psychological\nSciences Building sign"
+  },
+  {
+   "home_ts": "20030205033947",
+   "img": "http://psych.purdue.edu:80/gfx/Building2.jpg",
+   "alt": "View of Psychological\nSciences Building"
+  },
+  {
+   "home_ts": "20050107092207",
+   "href": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "abs": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "label": "general\ninformation about the doctoral program",
+   "key": true
+  },
+  {
+   "home_ts": "20050107092207",
+   "img": "http://www.psych.purdue.edu:80/gfx/banner1.gif",
+   "alt": "Purdue\nUniversity - Psychological Sciences"
+  },
+  {
+   "home_ts": "20050107092207",
+   "img": "http://www.psych.purdue.edu:80/gfx/building1.jpg",
+   "alt": "Psychological\nSciences Building sign"
+  },
+  {
+   "home_ts": "20050107092207",
+   "img": "http://www.psych.purdue.edu:80/gfx/Building2.jpg",
+   "alt": "View of Psychological\nSciences Building"
+  }
+ ],
+ "pages": [
+  {
+   "from_home": "19970217091813",
+   "url": "http://www.psych.purdue.edu:80/about.html",
+   "label": "",
+   "status": 200,
+   "final": "http://web.archive.org/web/19970707213515id_/http://www.psych.purdue.edu/about.html",
+   "ctype": "text/html",
+   "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch6\\page_about_html.txt",
+   "text_head": "\nAbout Psychology, Purdue University\nAbout The Department Of Psychological Sciences\nWelcome! We have received many inquiries about the nature of our department,\nabout changes that have occurred in the department, and about changes in\nthe field of psychology itself. We hope this page will enable us to answer\nmany of these inquiries as well as open up a channel of communication between\nour department and a variety of interested parties--including all who\nhave been a part of the Purdue psychology family over the years, prospective\nstudents, and others, who, for one reason or another, desire some ",
+   "images": [],
+   "sub_links": []
+  },
+  {
+   "from_home": "19990125091533",
+   "url": "http://psych.purdue.edu:80/about.html",
+   "label": "",
+   "status": 200,
+   "final": "http://web.archive.org/web/19990127174125id_/http://www.psych.purdue.edu/about.html",
+   "ctype": "text/html",
+   "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch6\\page_about_html.txt",
+   "text_head": "\nAbout Psychology, Purdue University\nAbout The Department Of Psychological Sciences\nThe Department of Psychological Sciences offers a bachelor\nof arts (B.A.) degree, a master's of\nscience (M.S.) degree and has doctoral (Ph.D.) programs in the following\nareas of psychology: \nclinical\n, \ncognitive\n, \ndevelopmental\n, \neducational\n,\nindustrial-organizational\n, \nlearning and memory\n, \npsychobiology\n,\nquantitative-mathematical\n and \nsocial.\nThe Department of Psychological Sciences started as part of the \nDepartment of Education which was first formed at Purdue in 1908. \nThe year 1916 marked the arri",
+   "images": [],
+   "sub_links": []
+  },
+  {
+   "from_home": "20010202054600",
+   "url": "http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "label": "general\r\ninformation about the doctoral program",
+   "status": 200,
+   "final": "http://web.archive.org/web/20010203064400id_/http://www.psych.purdue.edu/Graduate/gen_info.htm",
+   "ctype": "text/html",
+   "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch6\\page_Graduate_gen_info_htm.txt",
+   "text_head": "\nGeneral Information of Psych. Graduate Program, Purdue\nGeneral\r\nInformation\nDegree Program \n| \nResearch\r\nFacilities \n| \nStudent Population\nDegree Program\n\u00a0The department offers doctoral (Ph.D.) programs in the following\r\nareas of psychology: \nclinical\n,\r\ncognitive\n,\r\ndevelopmental\n,\r\nindustrial-organizational\n,\r\nlearning\r\nand memory\n, \npsychobiology\n,\r\nquantitative-mathematical\n,\r\nand \nsocial\n.\r\n\u00a0Typically, it takes five or six years to complete requirements\r\nleading to the Ph.D. degree. The Master of Science degree with thesis is\r\nrequired for all students who intend to earn the Ph.D. The Ma",
+   "images": [],
+   "sub_links": []
+  }
+ ],
+ "sub_pages": [],
+ "cdx": {
+  "downloaded": [
+   {
+    "idx": "c001",
+    "ts": "20060913093957",
+    "url": "http://www2.psych.purdue.edu:80/Industrial/iopics2.png",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c002",
+    "ts": "20070627081556",
+    "url": "http://psych.purdue.edu/tsp/workshop/photos/workshop/fountain.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c003",
+    "ts": "20030519025147",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan41.jpg",
+    "size": [
+     2356,
+     1547
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c004",
+    "ts": "20070710054231",
+    "url": "http://psych.purdue.edu/tsp/workshop/photos/workshop/country_club1.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c005",
+    "ts": "20100716040917",
+    "url": "http://www1.psych.purdue.edu/tsp/workshop/photos/workshop/maize3.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c006",
+    "ts": "20100716041416",
+    "url": "http://www1.psych.purdue.edu/tsp/workshop/photos/workshop/country_club2.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c007",
+    "ts": "20030926221959",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0508.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c008",
+    "ts": "20070710054201",
+    "url": "http://psych.purdue.edu/tsp/workshop/photos/workshop/maize1.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c009",
+    "ts": "20070627081609",
+    "url": "http://psych.purdue.edu/tsp/workshop/photos/workshop/maize2.jpg",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c010",
+    "ts": "20030926221930",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0578.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c011",
+    "ts": "20030926222230",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0649.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c012",
+    "ts": "20100613214255",
+    "url": "http://www.psych.purdue.edu//images/stories/banners/Psych.png",
+    "size": [
+     707,
+     300
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c013",
+    "ts": "20040706065643",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Butty%20Buddies.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c014",
+    "ts": "20040708021907",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Dancing%20fools.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c015",
+    "ts": "20040710054830",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Jason,%20Paul,%20Ann%20&%20Justin.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c016",
+    "ts": "20040711214952",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Jenns%20beer.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c017",
+    "ts": "20040707170207",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Dan%20&%20Zhansheng.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c018",
+    "ts": "20050113202635",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Hot%20pants%20lovers.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c019",
+    "ts": "20040710140633",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Jen(n)s%20&%20Justin.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c020",
+    "ts": "20040711143750",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Jen,%20Jai,%20Me%20&%20Ann.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c021",
+    "ts": "20040710221152",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Jen,%20Amber,%20Jenn%20&%20Ann.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c022",
+    "ts": "20030926222329",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0678.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c023",
+    "ts": "20040709093933",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Dum%20Dum%20Crew.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c024",
+    "ts": "20030926222721",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0615.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c025",
+    "ts": "20030519024655",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/breck%20nude/Scan52.jpg",
+    "size": [
+     2319,
+     1501
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c026",
+    "ts": "20030519022532",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/breck%20nude/Scan51.jpg",
+    "size": [
+     2356,
+     1501
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c027",
+    "ts": "20040707075949",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Dan%20&%20Amber%20Dancing.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c028",
+    "ts": "20030926222437",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0666.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c029",
+    "ts": "20030528201700",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/Summer%202002/orig/Scan21fix.jpg",
+    "size": [
+     1595,
+     1075
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c030",
+    "ts": "20040706202436",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Cabbage%20Patch%20Man.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c031",
+    "ts": "20040708121228",
+    "url": "http://www.psych.purdue.edu:80/~garcia/photogallery/spsp2004/Drunkard.JPG",
+    "size": [
+     2048,
+     1536
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c032",
+    "ts": "20030926222144",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/NatlParks/IMG_0667.JPG",
+    "size": [
+     2272,
+     1704
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c033",
+    "ts": "20030519032153",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/breck%20nude/Scan54.jpg",
+    "size": [
+     2291,
+     1538
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c034",
+    "ts": "20030611022137",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/Mt.%20Hopkins/v%203%20mod.jpg",
+    "size": [
+     1249,
+     813
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c035",
+    "ts": "20030528191017",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/Summer%202002/orig/Scan19fix.jpg",
+    "size": [
+     1587,
+     1055
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c036",
+    "ts": "20030519001102",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan66.jpg",
+    "size": [
+     1191,
+     778
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c037",
+    "ts": "20030519014447",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan46.jpg",
+    "size": [
+     768,
+     1167
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c038",
+    "ts": "20030519015710",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan60.jpg",
+    "size": [
+     768,
+     1153
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c039",
+    "ts": "20030519033018",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan44.jpg",
+    "size": [
+     1164,
+     769
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   },
+   {
+    "idx": "c040",
+    "ts": "20030519015014",
+    "url": "http://bocks.psych.purdue.edu:80/~pizman/photo_art/pictures/richa%20and%20ramla%20graduation/Scan38.jpg",
+    "size": [
+     1006,
+     1537
+    ],
+    "assessment": "personal/event photo, not a building view: not used, not committed"
+   }
+  ],
+  "n_images": 6000,
+  "n_html": 6000,
+  "html_pages": [
+   {
+    "ts": "19970707213515",
+    "url": "http://www.psych.purdue.edu:80/about.html",
+    "status": 200,
+    "text_head": "\nAbout Psychology, Purdue University\nAbout The Department Of Psychological Sciences\nWelcome! We have received many inquiries about the nature of our department,\nabout changes that have occurred in the department, and about changes in\nthe field of psychology itself. We hope this page will enable us t",
+    "imgs": []
+   },
+   {
+    "ts": "19970707234233",
+    "url": "http://www.psych.purdue.edu:80/cgi-bin/imagemap/~wallingd/gfx/Map/desk.map",
+    "status": 200,
+    "text_head": "Mapping Server Error\nMapping Server Error\nThis server encountered an error:\nWrong number of arguments, client may not support ISMAP.",
+    "imgs": []
+   },
+   {
+    "ts": "19991022005832",
+    "url": "http://www.psych.purdue.edu:80/Docs/Prce277/avcabmap.html",
+    "status": 200,
+    "text_head": "\nPRCE 277 - A-V Cabinet\nBack to the\nUsing the Computer Projector\nor the Internet in PRCE 277\n page.\nCopyright 1999, \nPurdue University\nLast updated February 10, 1999\n",
+    "imgs": [
+     "http://www.psych.purdue.edu:80/Docs/Prce277/av_cabinet.jpg"
+    ]
+   },
+   {
+    "ts": "19991022054241",
+    "url": "http://www.psych.purdue.edu:80/Docs/Prce277/p277map.html",
+    "status": 200,
+    "text_head": "\nPRCE 277 - Overview\nBack to the \nUsing the Computer Projector\nor the Internet in PRCE 277\n page.\nCopyright 1999, \nPurdue University\nLast updated February 10, 1999\n",
+    "imgs": [
+     "http://www.psych.purdue.edu:80/Docs/Prce277/prce277.jpg"
+    ]
+   },
+   {
+    "ts": "20030927131735",
+    "url": "http://psych.purdue.edu:80/Classes/psy540/history.html",
+    "status": 200,
+    "text_head": "\nHistory Web Sites\nPSY 540 - FALL 2003\nSome History of Psychology Stem Web Sites\n\u00a0\u00a0\u00a0 These web sites are called stem web\r\nsites because each contains hyperlinks which will take you to a number\r\nof branch web sites in the same area.\nAPA\r\nDivision 26 News\nClassics\r\nin the History of Psychology\nDigital",
+    "imgs": []
+   },
+   {
+    "ts": "20100707184644",
+    "url": "http://www.psych.purdue.edu/index.php/maps.html",
+    "status": 200,
+    "text_head": "\nAdresses & Maps\n  > Maps\n\t\t\t\t\tAdresses & Maps\t\t\t\nMaps of Purdue, West Lafayette, and Indiana\nHighways  Leading to Purdue\n (From ECN)\r\nLafayette  & West Lafayette Map\n(MapQuest)\r\nPurdue Campus Map\n (From Purdue Marketing and Communications)\r\nVisitor  Parking Map\n (From Physical Facilties)\r\nCampus Tr",
+    "imgs": []
+   }
+  ],
+  "images_matched_count": 834,
+  "html_matched_count": 6,
+  "html_matched_first30": [
+   [
+    "19970707213515",
+    "http://www.psych.purdue.edu:80/about.html"
+   ],
+   [
+    "19970707234233",
+    "http://www.psych.purdue.edu:80/cgi-bin/imagemap/~wallingd/gfx/Map/desk.map"
+   ],
+   [
+    "20030927131735",
+    "http://psych.purdue.edu:80/Classes/psy540/history.html"
+   ],
+   [
+    "19991022005832",
+    "http://www.psych.purdue.edu:80/Docs/Prce277/avcabmap.html"
+   ],
+   [
+    "19991022054241",
+    "http://www.psych.purdue.edu:80/Docs/Prce277/p277map.html"
+   ],
+   [
+    "20100707184644",
+    "http://www.psych.purdue.edu/index.php/maps.html"
+   ]
+  ]
+ },
+ "sheets": [
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_00.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_01.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_02.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_03.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_04.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_05.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_06.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_07.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_08.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_09.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_10.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_11.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_12.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_13.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_14.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_15.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_16.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_17.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_18.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_19.jpg",
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch6_20.jpg"
+ ],
+ "links_total": 351,
+ "compacted_by": "research_fetch7.py compact6: full CDX listings stay in the cache (research/fetch6/cdx_images.json, cdx_html.json); key finding: the 1997/1998 homepages link 'About this building' -> http://www.sla.purdue.edu/buildings/psych/"
+}

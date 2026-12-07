@@ -1,0 +1,33 @@
+{
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "rank": 44,
+  "agent_conversation_id": "3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c",
+  "research_lead_conversation_id": "15f2a75e-8e91-46b0-b386-3a4658a7bc2c",
+  "mode": "exterior_only",
+  "split_research_mode": true,
+  "interior_status": {
+    "level": "placeholder",
+    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued (job B) and will replace this provisional note.",
+    "evidence": [],
+    "checked_revision": "baseline"
+  },
+  "phase": "building",
+  "current_revision": "r01 (built; official set queued as job A)",
+  "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": [
+    "r01 built 19:30Z by job 1: sha 852e1b35d5f0, 447222 bytes, 37 objects, bounds x -14.95..14.89 y -21.30..19.245 z 0..10.64; fresh-open clean (r01/fresh_open_r01.json). Job 1 was cancelled by the 22:10Z server restart after the iteration renders and 5 of 11 matched views.",
+    "Re-queued 22:41Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json (r01 SHA guard, official 13-view r01 set, 6 missing matched views, r01 cutaways); job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways). Job A may be switched to an r02 build if r02 is verified before it starts.",
+    "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
+    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z."
+  ],
+  "updated_at": "2026-12-07T22:55:00Z"
+}

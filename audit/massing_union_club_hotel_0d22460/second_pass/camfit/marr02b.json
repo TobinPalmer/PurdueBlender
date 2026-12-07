@@ -1,0 +1,28 @@
+{
+ "photo": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior_dusk.jpg",
+ "note": "MARR-EXT-02 refit b: the marr02 porte points plus far points on the main block (D bay apex, block A N apex, two SE louvred dormer apexes from the Esri-lean-corrected positions). Tests the depth/scale of the original fit.",
+ "W": 2000, "H": 1128,
+ "pts": [
+  [1189, 391, 40.74, 14.395, 7.88, 1.0, "E apex coping top"],
+  [953, 577, 40.76, 11.03, 5.14, 1.0, "band3 top SE"],
+  [952, 750, 40.76, 11.03, 2.87, 1.0, "lintel bottom SE"],
+  [1392, 745, 40.76, 17.76, 2.87, 1.0, "lintel bottom NE"],
+  [951, 908, 40.75, 11.04, 0.65, 1.0, "SE pier band bottom"],
+  [1392, 893, 40.75, 17.75, 0.65, 1.0, "NE pier band bottom"],
+  [810, 667, 33.0, 11.08, 4.0, 0.7, "SW pier / beam bottom"],
+  [810, 597, 33.0, 11.08, 5.0, 0.7, "beam top W end"],
+  [390, 229, 19.85, 4.70, 14.55, 0.7, "block A N gable apex"],
+  [682, 287, 22.7, 10.59, 12.75, 0.7, "D bay apex coping"],
+  [978, 351, 21.28, 17.3, 12.33, 0.5, "dormer SE0 apex"],
+  [1394, 375, 21.28, 26.3, 12.33, 0.5, "dormer SE1 apex"]
+ ],
+ "init": {"x": [50, 140], "y": [-30, 15], "z": [1, 12], "heading": [270, 305], "hfov": [15, 65]},
+ "restarts": 300,
+ "check": [
+  [21.65, 36.0, 12.65, "FBay apex"],
+  [22.7, 8.68, 10.85, "DBay SE band"],
+  [22.7, 12.5, 10.85, "DBay NE band"],
+  [40.80, 14.395, 4.90, "pole C base"],
+  [40.71, 14.395, 3.60, "E lettering centre"]
+ ]
+}

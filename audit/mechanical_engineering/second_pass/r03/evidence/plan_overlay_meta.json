@@ -1,0 +1,54 @@
+{
+ "12": {
+  "x0": 610,
+  "scale_px_per_m": 6.81,
+  "y_court": 500,
+  "crop": [
+   100,
+   125,
+   915,
+   650
+  ],
+  "upscale": 2,
+  "file": "plan_overlay_p12.jpg"
+ },
+ "13": {
+  "x0": 615,
+  "scale_px_per_m": 7.03,
+  "y_court": 492,
+  "crop": [
+   100,
+   125,
+   915,
+   650
+  ],
+  "upscale": 2,
+  "file": "plan_overlay_p13.jpg"
+ },
+ "14": {
+  "x0": 620,
+  "scale_px_per_m": 7.17,
+  "y_court": 492,
+  "crop": [
+   100,
+   125,
+   915,
+   650
+  ],
+  "upscale": 2,
+  "file": "plan_overlay_p14.jpg"
+ },
+ "15": {
+  "x0": 618,
+  "scale_px_per_m": 7.14,
+  "y_court": 492,
+  "crop": [
+   100,
+   125,
+   915,
+   650
+  ],
+  "upscale": 2,
+  "file": "plan_overlay_p15.jpg"
+ }
+}

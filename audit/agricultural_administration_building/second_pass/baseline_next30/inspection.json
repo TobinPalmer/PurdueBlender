@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\agricultural_administration_building.blend",
+  "asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+  "collection": "Asset_agricultural_administration_building",
+  "object_count": 6,
+  "mesh_objects": 6,
+  "bounds_min": [
+    -34.49016189575195,
+    -28.78339385986328,
+    -0.06499999761581421
+  ],
+  "bounds_max": [
+    29.587238311767578,
+    16.886789321899414,
+    17.219999313354492
+  ],
+  "size_m": [
+    64.07740020751953,
+    45.67018127441406,
+    17.28499984741211
+  ],
+  "blender": "5.2.3 LTS"
+}

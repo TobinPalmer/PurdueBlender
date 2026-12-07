@@ -1,0 +1,52 @@
+{
+ "revision": "r03",
+ "asset": "modular/buildings/mechanical_engineering.blend",
+ "asset_sha256": "8f92a3a62dd3bf06458041985985e870481fb776c486c3bd1e55ca24ff6f2f6c",
+ "size_bytes": 3194848,
+ "object_count": 250,
+ "mesh_count": 233,
+ "world_bounds": [
+  [
+   -55.176,
+   62.785
+  ],
+  [
+   -33.895,
+   58.6
+  ],
+  [
+   0.0,
+   23.3
+  ]
+ ],
+ "manifest_local_bounds": [
+  [
+   -54.33,
+   62.83
+  ],
+  [
+   -34.06,
+   58.03
+  ],
+  [
+   0.0,
+   18.75
+  ]
+ ],
+ "checks": {
+  "sha_matches_fresh_open": true,
+  "z_min_ge_0": true,
+  "xy_within_manifest_bounds": false,
+  "size_under_25MB": true,
+  "no_linked_libraries": true,
+  "no_external_images": true,
+  "all_meshes_have_material": true,
+  "root_identity": true,
+  "collection_present": true,
+  "scene_present": true,
+  "no_geometry_below_ground": true
+ },
+ "builder": "modular/buildings/build_mechanical_engineering_second_pass_r03.py",
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\assets\\r03_8f92a3a62dd3.blend",
+ "fresh_open": "audit/mechanical_engineering/second_pass/r03/fresh_open_r03.json"
+}

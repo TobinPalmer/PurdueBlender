@@ -1,0 +1,532 @@
+{
+ "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\agricultural_administration_building.blend",
+ "sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  {
+   "name": "Scene",
+   "render_filepath": "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\agricultural_administration_building\\agricultural_administration_building_overview.png",
+   "engine": "BLENDER_EEVEE",
+   "camera": "AGAD_Preview_Overview",
+   "world": "AGAD_Render_World",
+   "root_children": [
+    "Asset_agricultural_administration_building",
+    "AGAD_Preview_Only"
+   ],
+   "root_objects": []
+  }
+ ],
+ "collections": {
+  "AGAD_Preview_Only": {
+   "children": [],
+   "objects": 3,
+   "all_objects": 3
+  },
+  "Asset_agricultural_administration_building": {
+   "children": [],
+   "objects": 6,
+   "all_objects": 6
+  }
+ },
+ "objects": [
+  {
+   "name": "AGAD_agricultural_administration_building_blue_gray_glazing_det",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1440,
+   "faces": 1080,
+   "mesh": "AGAD_Asset_agricultural_administration_building_agricultural_",
+   "materials": [
+    "agricultural_administration_building_blue_gray_glazing"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.423,
+     29.519
+    ],
+    [
+     -25.804,
+     16.819
+    ],
+    [
+     0.205,
+     16.564
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 1080
+   },
+   "props": {
+    "geometry_component_count": "180",
+    "component_names": "[\"window_edge0_floor0_bay0_glass\", \"window_edge0_floor0_bay1_glass\", \"window_edge0_floor0_bay2_glass\", \"window_edge0_floor0_bay3_glass\", \"window_edge0_floor0_bay4_glass\", \"window_edge0_floor1_bay0_gla"
+   }
+  },
+  {
+   "name": "AGAD_agricultural_administration_building_dark_metal_window_fra",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 2928,
+   "faces": 2196,
+   "mesh": "AGAD_Asset_agricultural_administration_building_agricultural_a",
+   "materials": [
+    "agricultural_administration_building_dark_metal_window_frames"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.468,
+     29.559
+    ],
+    [
+     -25.851,
+     16.865
+    ],
+    [
+     0.04,
+     16.654
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 2196
+   },
+   "props": {
+    "geometry_component_count": "366",
+    "component_names": "[\"window_edge0_floor0_bay0_frame\", \"window_edge0_floor0_bay0_mullion\", \"window_edge0_floor0_bay1_frame\", \"window_edge0_floor0_bay1_mullion\", \"window_edge0_floor0_bay2_frame\", \"window_edge0_floor0_bay2"
+   }
+  },
+  {
+   "name": "AGAD_agricultural_administration_building_dark_steel_details",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 16,
+   "faces": 12,
+   "mesh": "AGAD_Asset_agricultural_administration_building_agricultural",
+   "materials": [
+    "agricultural_administration_building_dark_steel"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     17.748,
+     20.908
+    ],
+    [
+     -28.393,
+     -28.243
+    ],
+    [
+     0.05,
+     1.05
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 12
+   },
+   "props": {
+    "geometry_component_count": "2",
+    "component_names": "[\"entry_ramp_rail_post_-1\", \"entry_ramp_rail_post_1\"]"
+   }
+  },
+  {
+   "name": "AGAD_agricultural_administration_building_pale_limestone_detail",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 3672,
+   "faces": 2754,
+   "mesh": "AGAD_Asset_agricultural_administration_building_agricultural_ad",
+   "materials": [
+    "agricultural_administration_building_pale_limestone"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.49,
+     29.587
+    ],
+    [
+     -28.783,
+     16.887
+    ],
+    [
+     -0.065,
+     17.2
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 2754
+   },
+   "props": {
+    "geometry_component_count": "459",
+    "component_names": "[\"limestone_plinth_0\", \"limestone_floor_belt_0\", \"limestone_story_belt_0_2\", \"limestone_story_belt_0_3\", \"limestone_story_belt_0_4\", \"limestone_cornice_0\", \"limestone_plinth_1\", \"limestone_floor_belt_"
+   }
+  },
+  {
+   "name": "AGAD_agricultural_administration_building_render_ground_details",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 8,
+   "faces": 6,
+   "mesh": "AGAD_AGAD_Preview_Only_agricultural_administration_building_ren",
+   "materials": [
+    "agricultural_administration_building_render_ground"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -0.48,
+     -0.08
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 6
+   },
+   "props": {
+    "geometry_component_count": "1",
+    "component_names": "[\"render_ground_not_exported\"]"
+   }
+  },
+  {
+   "name": "AGAD_GIS_outline_primary_shell",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 48,
+   "faces": 46,
+   "mesh": "AGAD_GIS_outline_primary_shell_mesh",
+   "materials": [
+    "agricultural_administration_building_red_brown_brick"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.164,
+     29.258
+    ],
+    [
+     -25.567,
+     16.568
+    ],
+    [
+     0.0,
+     17.2
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 46
+   },
+   "props": {
+    "role": "Structural shell extruded from the matched Purdue GIS footprint",
+    "source_feature_id": "267",
+    "source_footprint_crs": "WGS84/EPSG:4326 converted to approximate campus-local meters",
+    "estimated_height_m": "17.2",
+    "height_status": "diagrammatic 17.2 m envelope; no measured current elevation located",
+    "modeled_level_count": "5",
+    "level_count_status": "Purdue GIS NUM_LEVELS and CountOfFLO both equal 5; floor use, datum and spacing are not defined in service metadata"
+   }
+  },
+  {
+   "name": "AGAD_Preview_Area",
+   "type": "LIGHT",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": false,
+   "loc": [
+    45.0,
+    -60.0,
+    75.0
+   ],
+   "hide_render": false
+  },
+  {
+   "name": "AGAD_Preview_Overview",
+   "type": "CAMERA",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": false,
+   "loc": [
+    72.0,
+    -92.0,
+    70.0
+   ],
+   "hide_render": false
+  },
+  {
+   "name": "AGAD_roof_membrane",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 48,
+   "faces": 46,
+   "mesh": "AGAD_roof_membrane_mesh",
+   "materials": [
+    "agricultural_administration_building_roof_membrane_unverified"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.164,
+     29.258
+    ],
+    [
+     -25.567,
+     16.568
+    ],
+    [
+     17.12,
+     17.22
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 46
+   },
+   "props": {
+    "roof_status": "Current roof not visible in source photo; neutral flat cap is a constrained placeholder. Tile roof is documented for the original 1908 state only."
+   }
+  }
+ ],
+ "materials": {
+  "agricultural_administration_building_blue_gray_glazing": {
+   "users": 1,
+   "diffuse": [
+    0.13,
+    0.25,
+    0.31,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.13,
+    0.25,
+    0.31,
+    1.0
+   ],
+   "roughness": 0.24,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.18
+  },
+  "agricultural_administration_building_dark_metal_window_frames": {
+   "users": 1,
+   "diffuse": [
+    0.075,
+    0.09,
+    0.095,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.075,
+    0.09,
+    0.095,
+    1.0
+   ],
+   "roughness": 0.44,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.45
+  },
+  "agricultural_administration_building_dark_steel": {
+   "users": 1,
+   "diffuse": [
+    0.12,
+    0.14,
+    0.15,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.12,
+    0.14,
+    0.15,
+    1.0
+   ],
+   "roughness": 0.45,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.68
+  },
+  "agricultural_administration_building_pale_limestone": {
+   "users": 1,
+   "diffuse": [
+    0.63,
+    0.58,
+    0.49,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.63,
+    0.58,
+    0.49,
+    1.0
+   ],
+   "roughness": 0.78,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "agricultural_administration_building_red_brown_brick": {
+   "users": 1,
+   "diffuse": [
+    0.28,
+    0.085,
+    0.052,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexBrick",
+    "ShaderNodeTexNoise",
+    "ShaderNodeBump"
+   ],
+   "base_color": "linked",
+   "roughness": 0.83,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "agricultural_administration_building_render_ground": {
+   "users": 1,
+   "diffuse": [
+    0.35,
+    0.38,
+    0.42,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.35,
+    0.38,
+    0.42,
+    1.0
+   ],
+   "roughness": 1.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "agricultural_administration_building_roof_membrane_unverified": {
+   "users": 1,
+   "diffuse": [
+    0.14,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.14,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "roughness": 0.78,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  }
+ },
+ "images": [],
+ "libraries": []
+}

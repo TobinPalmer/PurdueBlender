@@ -1,0 +1,39 @@
+{
+ "_note": "Job A (main queue, --timeout 14400), queued 2026-12-07 22:40Z after the server restart cancelled job 1/job 2. Guard = r01 SHA on the official asset, then the official 13-view r01 set from the official path; the remaining matched views and the r01 cutaways open the byte-identical cache copy r01_852e1b35d5f0.blend so a later rebuild cannot change them.",
+ "steps": [
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/guard_sha.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+    "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452"
+   ]
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01",
+    "--collection",
+    "Asset_massing_ralph_bettye_bailey_hall_406c4db"
+   ]
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/matched_views.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/r01_852e1b35d5f0.blend",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/cams_iter_rest.json"
+   ]
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/cutaways.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/r01_852e1b35d5f0.blend",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/interior_status",
+    "r01",
+    "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+    "1.2,5.5"
+   ]
+  }
+ ]
+}

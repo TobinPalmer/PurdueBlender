@@ -1,0 +1,483 @@
+{
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "building_name": "Purdue Graduate Student Center",
+  "address": "504 Northwestern Avenue, West Lafayette, IN 47906",
+  "updated_at": "2026-12-07",
+  "mode": "exterior_only",
+  "sources": [
+    {
+      "id": "REF-01",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University Office of the Vice Provost for Graduate Students and Postdoctoral Scholars (OGSPS)",
+      "author": "Purdue University",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018\u20132025 (post-Northwestern Ave streetscape; uploaded 2025-09-04)",
+      "faces_shown": [
+        "SW frontage (Bay 1 & Bay 2)",
+        "NW return open arcade bay",
+        "Garage SW spandrels above"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -38.0,
+          -14.0
+        ],
+        "heading_deg_approx": 58,
+        "height_m_approx": 1.6,
+        "type": "ground perspective"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref01_purdue_ogsps_pgsc_main_wide.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 404375,
+      "sha256": "c3423745d2ff875f17544b6f13a1ab46616f7cb4661feba7c2d7dff0beb9f16e"
+    },
+    {
+      "id": "REF-02",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/08/pgsc.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2014\u20132025 (uploaded 2025-08-11)",
+      "faces_shown": [
+        "SW frontage close-up (Bay 1 storefront, sign, soffit, Bay 2 brick wall, SE freestanding piers 3\u20136)",
+        "NW inner storefront return"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -18.5,
+          -1.5
+        ],
+        "heading_deg_approx": 122,
+        "height_m_approx": 1.65,
+        "type": "close ground oblique"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref02_purdue_ogsps_pgsc_close_oblique.jpg",
+      "dimensions_px": [
+        900,
+        523
+      ],
+      "bytes": 184110,
+      "sha256": "1f0d3aa83e8b579fbe545290381da8c700f4a55c2d9bcc815fc93d07d236e7f4"
+    },
+    {
+      "id": "REF-03",
+      "url": "https://purduegradstudents.com/wp-content/uploads/2021/08/pgsc.webp",
+      "source_page": "https://purduegradstudents.com/pgsc/",
+      "provider": "Purdue Graduate Student Government (PGSG)",
+      "author": "Purdue University / PGSG",
+      "license": "Purdue student government public web media (reference snapshot)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2014\u20132021 (uploaded 2021-08-12)",
+      "faces_shown": [
+        "SW frontage & full SE freestanding brick arcade (Piers 1\u20136) + background garage ramp"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -18.5,
+          -1.5
+        ],
+        "heading_deg_approx": 122,
+        "height_m_approx": 1.65,
+        "type": "close ground oblique (wider right crop)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref03_pgsg_pgsc_colonnade_wide_crop.jpg",
+      "dimensions_px": [
+        560,
+        324
+      ],
+      "bytes": 81565,
+      "sha256": "82be160a091c10df0daeefeaed64b190be4a496f12ffb2eada35c8917023931f"
+    },
+    {
+      "id": "REF-04",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2613/full/max/0/default.jpg",
+      "source_page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2613",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Dave Umberger / Purdue News Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2007-10-30",
+      "faces_shown": [
+        "SW frontage & projecting 1-story flat roof",
+        "SE freestanding 3-bay brick arcade",
+        "S face (v2-v1) under 2-bay concrete garage return",
+        "Stair/elevator tower"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -380.0,
+          -340.0
+        ],
+        "heading_deg_approx": 48,
+        "height_m_approx": 140.0,
+        "type": "elevated oblique aerial"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref04_purdue_earchives_2007_oblique_aerial.jpg",
+      "dimensions_px": [
+        1560,
+        900
+      ],
+      "bytes": 249725,
+      "sha256": "0962b9f7895cf68d524d2df0f2fa504984c5b00dd10efae1fd1d047d14a67aef"
+    },
+    {
+      "id": "REF-05",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Purdue_University_from_Hawkins_Hall.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
+      "provider": "Wikimedia Commons",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA (Wikimedia Commons)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "unknown (post-2014, Wang Hall present)",
+      "faces_shown": [
+        "Host garage (PGNW) upper deck & south stair/elevator tower roof"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          35.0,
+          -760.0
+        ],
+        "heading_deg_approx": 357,
+        "height_m_approx": 42.0,
+        "type": "distant elevated view from Hawkins Hall"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref05_wikimedia_hawkins_elevated_south_view.jpg",
+      "dimensions_px": [
+        1600,
+        473
+      ],
+      "bytes": 244532,
+      "sha256": "aa58b15b12e8dd84d60c998cd4be0396269ee75bf030c89ec048a66c054dc0b1"
+    },
+    {
+      "id": "REF-06",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage?bbox=-9675053.45,4928525.32,-9674923.45,4928655.32&bboxSR=3857&imageSR=3857&size=1600,1600&format=jpg&f=image",
+      "source_page": "https://www.indianamap.org/",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap Current Leaf-Off Orthophotography",
+      "author": "State of Indiana IGIO",
+      "license": "Public domain / IndianaMap Open Data",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2023\u20132025 statewide leaf-off ortho cycle (~0.08 m/px export)",
+      "faces_shown": [
+        "PGSC 1-story projecting flat roof & coping",
+        "SE freestanding brick arcade & pier shadows",
+        "S plaza & stair tower",
+        "NW garage vehicle entry apron"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -1.5,
+          0.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 1500.0,
+        "type": "nadir leaf-off orthophoto"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref06_indianamap_leafoff_ortho_closeup.jpg",
+      "dimensions_px": [
+        1600,
+        1600
+      ],
+      "bytes": 273926,
+      "sha256": "02cee7a5483582361126e4ab34337ea0312e9aab6a7ba4e211fa2d9d501d856e"
+    },
+    {
+      "id": "REF-07",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-86.9130,40.4290,-86.9100,40.4305",
+      "source_page": "https://www.openstreetmap.org/way/1103303762",
+      "provider": "OpenStreetMap contributors overlaid on IndianaMap Current Imagery",
+      "author": "OpenStreetMap contributors / IGIO (derived metric overlay)",
+      "license": "ODbL 1.0 (OSM) / IndianaMap Open Data",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2026-12-07 (OSM query)",
+      "faces_shown": [
+        "Plan alignment of OSM way/1103303762 (PGSC + SE arcade) in PGSC 5 m local-XY grid"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -1.5,
+          -5.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 1500.0,
+        "type": "georeferenced plan overlay"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref07_indianamap_osm_local_xy_overlay.jpg",
+      "dimensions_px": [
+        1100,
+        1100
+      ],
+      "bytes": 199767,
+      "sha256": "3d167b7ceeeafb13df5cfbbf3171da36d1e8f84724b129f03766faa43e5d8517"
+    },
+    {
+      "id": "REF-08",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/393216/270296",
+      "source_page": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics)",
+      "author": "Esri / Maxar",
+      "license": "Esri World Imagery terms of use (campus research reference)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "unknown mosaic date",
+      "faces_shown": [
+        "Roof context of PGNW, PGSC, MSEE, Wang Hall, and Northwestern Ave"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          40.0,
+          0.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 2000.0,
+        "type": "nadir satellite/aerial mosaic"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref08_esri_world_imagery_z20_mosaic.jpg",
+      "dimensions_px": [
+        1536,
+        1024
+      ],
+      "bytes": 259348,
+      "sha256": "876121f1839060c5707a4e27edf9565904473e75924ca54ea4f13ba9f75581c4"
+    },
+    {
+      "id": "REF-09",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IN_Statewide_Opt2_B2_2017/ept.json",
+      "source_page": "https://www.nationalmap.gov/",
+      "provider": "USGS 3DEP / Indiana Statewide QL2 LiDAR (IN_Statewide_Opt2_B2_2017 EPT)",
+      "author": "U.S. Geological Survey / State of Indiana",
+      "license": "Public domain (U.S. Government / State of Indiana)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2017\u20132018 leaf-off QL2 LiDAR flight (published 2021-01-18)",
+      "faces_shown": [
+        "Measured 3D point cloud plan & SW-to-NE cross-section: sidewalk z=0.00m (190.18m NAVD88), flat roof z=+3.92..4.18m, parapet coping z=+4.32m, SE arcade z=+4.32m, garage top slab z=+14.37m"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 0.0,
+        "type": "airborne LiDAR plan & cross-section"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref09_usgs_3dep_indiana_2017_lidar_section.jpg",
+      "dimensions_px": [
+        1500,
+        750
+      ],
+      "bytes": 250185,
+      "sha256": "608a91ade4e444440b5857c3bbb611a5efcaf8c560aa12f2a054c7f53ebecfc1"
+    },
+    {
+      "id": "REF-10",
+      "url": "https://www.purdue.edu/campus-map/graphics/campusmap.pdf",
+      "source_page": "https://www.purdue.edu/campus-map/",
+      "provider": "Purdue University Administrative Operations / Marketing",
+      "author": "Purdue University",
+      "license": "Public university campus map PDF (reference crop)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2026",
+      "faces_shown": [
+        "Official building boundary split between PGSC (black) and PGNW (grey) at grid H5, plus emergency phone markers"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          0.0,
+          0.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 0.0,
+        "type": "2D vector campus map"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref10_purdue_official_campus_map_2026_h5.jpg",
+      "dimensions_px": [
+        1085,
+        1169
+      ],
+      "bytes": 269936,
+      "sha256": "7cda96e907772431a1b02f25d97dbd0f6568f774850698ad2522f3c3c7732b0a"
+    },
+    {
+      "id": "REF-11",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Derived architectural course-count crop from REF-01 (Purdue OGSPS)",
+      "author": "Purdue University (annotated crop for second-pass verification)",
+      "license": "Purdue University official public web media (annotated detail)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018\u20132025",
+      "faces_shown": [
+        "Close detail of Pier 2 (4-brick = 0.813m width, 7-stretcher + 1-header American common bond), fascia upper & lower soldier courses, central header band, metal coping, and Window 1 with stacked soldier-course spandrels above and below"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -38.0,
+          -14.0
+        ],
+        "heading_deg_approx": 58,
+        "height_m_approx": 1.6,
+        "type": "annotated 4x detail crop"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref11_pgsc_brick_course_and_window_detail.jpg",
+      "dimensions_px": [
+        740,
+        1048
+      ],
+      "bytes": 213948,
+      "sha256": "a264607aa4d9ce01abbd425bba6f319871eaebc34ad618606513b97e21412d61"
+    },
+    {
+      "id": "REF-12",
+      "url": "https://www.csoarchitects.com/projects/wang-hall-purdue-university",
+      "source_page": "audit/wang_hall/sources/Wang_plans2.jpg (via git origin/master)",
+      "provider": "CSO Architects (Seng-Liang Wang Hall site plan showing adjacent 504 Northwestern Ave ground-floor CAD base)",
+      "author": "CSO Architects",
+      "license": "Public architect portfolio site plan (reference crop)",
+      "retrieval_date": "2026-10-26 (extracted from repo master 2026-12-07)",
+      "capture_date": "2013\u20132014 design/site plan",
+      "faces_shown": [
+        "Exact ground-floor CAD wall outline of PGSC (matching all 9 vertices of FID 526)",
+        "Collinear colonnade dashed beam line and 6 square pier symbols (Piers 1\u20136) continuing SE across courtyard",
+        "Ground-deck parking stalls directly abutting v6-v7 and v7-v8, drive aisle east of v0-v1, and stair/elevator core at v1"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          30.0,
+          -5.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 0.0,
+        "type": "architectural CAD ground-level site plan"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref12_cso_siteplan_pgsc_garage_ground_cad.jpg",
+      "dimensions_px": [
+        1468,
+        954
+      ],
+      "bytes": 218666,
+      "sha256": "99898f3d3cae3f1f9f1899bc2e1ceded7cc0aa1fba89c3dbab45c167676c95c5"
+    },
+    {
+      "id": "REF-13",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Derived 7x pixel-ruler course recount from REF-01 (Purdue OGSPS)",
+      "author": "Purdue University (annotated 7x detail)",
+      "license": "Purdue University official public web media (annotated detail)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018\u20132025",
+      "faces_shown": [
+        "7x pixel-scale proof of 58 standard modular brick courses (68 mm/course): 39 pier courses (8:1 common bond) + 19 fascia courses (3 lower soldier + 6 stretchers + 1 header + 6 stretchers + 3 upper soldier)"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -26.16,
+          -13.99
+        ],
+        "heading_deg_approx": 43.6,
+        "height_m_approx": 1.43,
+        "type": "annotated 7x brick-course ruler"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref13_pgsc_7x_modular_course_recount.jpg",
+      "dimensions_px": [
+        1300,
+        1020
+      ],
+      "bytes": 339511,
+      "sha256": "55093519463bbfacfbf7d6ec4189d707b15d9ac554db3c962a276ff4dfcfa90b"
+    },
+    {
+      "id": "GIS-01",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D526&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
+      "provider": "Purdue University BuildingShapesZip4 ArcGIS FeatureServer",
+      "author": "Purdue University GIS",
+      "license": "Public ArcGIS FeatureServer",
+      "retrieval_date": "2026-10-26 (verified 2026-12-07 via grid H5 query)",
+      "capture_date": "BUILT=1985-06-01 attribute; polygon date unrecorded",
+      "faces_shown": [
+        "9-vertex enclosed ground-floor footprint of PGSC (FID 526), Elevation=622 ft, Extrution=12, NUM_LEVELS=2, Floorplans=VIC.html"
+      ],
+      "viewpoint": {
+        "type": "GIS vector polygon"
+      },
+      "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/purdue_gis_pgsc_fid526_2026-10-26.geojson"
+    },
+    {
+      "id": "GIS-02",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query",
+      "provider": "Purdue University BuildingShapesZip4 ArcGIS FeatureServer (PGNW Bldg 1142 / FID 550)",
+      "author": "Purdue University GIS",
+      "license": "Public ArcGIS FeatureServer",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "BUILT=1973-11-01 attribute",
+      "faces_shown": [
+        "26-vertex host garage footprint (PGNW), Elevation=619.7 ft, F02=10, F03=20, F04=30, F05=40, R=50 ft"
+      ],
+      "viewpoint": {
+        "type": "GIS vector polygon"
+      },
+      "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/purdue_gis_northwestern_garage_query_2026-10-30.geojson"
+    },
+    {
+      "id": "HIST-01",
+      "url": "https://archives.lib.purdue.edu/agents/corporate_entities/895",
+      "provider": "Purdue University Archives and Special Collections",
+      "author": "Purdue University Archives",
+      "license": "Public catalog record",
+      "retrieval_date": "2026-10-26",
+      "capture_date": "1985\u20132013 (VIC) / 2013\u2013present (PGSC)",
+      "faces_shown": [
+        "Historical identity confirming PGSC occupies former Visitor Information Center on ground floor of Northwestern Ave Parking Garage"
+      ],
+      "viewpoint": {
+        "type": "archival text record"
+      },
+      "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/purdue_pgsc_historic_record_2026-10-26.html"
+    },
+    {
+      "id": "ENG-01",
+      "url": "https://www.cesolutionsinc.com/purdue-university-parking-garage-restoration-repair",
+      "provider": "CE Solutions, Inc. (Structural Engineers)",
+      "author": "CE Solutions, Inc.",
+      "license": "Public engineering portfolio record",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2007\u20132017",
+      "faces_shown": [
+        "Confirms host Northwestern Ave Parking Garage is a precast concrete double-tee structure"
+      ],
+      "viewpoint": {
+        "type": "engineering text/detail record"
+      },
+      "local_path": null
+    },
+    {
+      "id": "PRIOR-SV",
+      "url": "https://www.google.com/maps/@40.4297506,-86.9124408,192a,75y,84.93193297159961h,90t",
+      "provider": "Prior dossier retained Street View context (2026-10-30 package; not re-queried in second-pass Rossen run per brief section 6)",
+      "author": "Google",
+      "license": "Retained legacy first/provisional dossier file in research/second_pass/buildings/",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2025-08",
+      "faces_shown": [
+        "Contextual cross-check of SW frontage and SE 3-bay freestanding brick arcade from local (-46.22, -0.43)"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -46.216,
+          -0.426
+        ],
+        "heading_deg_approx": 90,
+        "height_m_approx": 2.5,
+        "type": "retained legacy panorama projection"
+      },
+      "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/google_streetview_tiles_mosaic_2025-08.jpg"
+    }
+  ]
+}

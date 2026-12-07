@@ -1,0 +1,255 @@
+{
+ "revision": "r01",
+ "input": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\assets\\r00_05de95256e9a.blend",
+ "blender": "5.2.3 LTS",
+ "context_scene": "Building_hovde_hall",
+ "scene_present": true,
+ "objects_before": 760,
+ "timing_s": {
+  "place_first_pass": 1.0,
+  "build_facades": 0.9,
+  "build_exterior_b": 0.3,
+  "build_interior": 0.5,
+  "total": 3.2
+ },
+ "place": {
+  "deleted": 509,
+  "mic_sets": 12,
+  "portfolios": 12,
+  "coffee_table_scale": 0.611,
+  "seal": {
+   "group_scale": 0.58,
+   "P_scale": 1.0,
+   "P_type": "MESH",
+   "brass": [
+    "HOVD_Rotunda_Seal_Center_P"
+   ],
+   "P_ext": [
+    19.217,
+    19.743,
+    5.543,
+    6.357,
+    3.992,
+    3.996
+   ]
+  },
+  "chandelier_15.68": {
+   "ring_diameter": 1.1,
+   "bulbs": 8,
+   "globes": 8
+  },
+  "chandelier_23.28": {
+   "ring_diameter": 1.1,
+   "bulbs": 8,
+   "globes": 8
+  },
+  "lamps_retuned": [
+   [
+    "HOVD_Pres_Light",
+    5777.8,
+    45.0
+   ],
+   [
+    "HOVD_Pres_Banker_Light",
+    500.0,
+    4.0
+   ],
+   [
+    "HOVD_Board_Light",
+    6111.1,
+    60.0
+   ],
+   [
+    "HOVD_Rotunda_Light_-5.0",
+    5500.0,
+    28.0
+   ],
+   [
+    "HOVD_Rotunda_Light_5.0",
+    5500.0,
+    28.0
+   ]
+  ],
+  "kept": 250,
+  "emission_clamped": [],
+  "lamps": [
+   [
+    "HOVD_Rotunda_Light_-5.0",
+    "POINT",
+    28.0
+   ],
+   [
+    "HOVD_Rotunda_Light_5.0",
+    "POINT",
+    28.0
+   ],
+   [
+    "HOVD_Pres_Banker_Light",
+    "POINT",
+    4.0
+   ],
+   [
+    "HOVD_Pres_Light",
+    "POINT",
+    45.0
+   ],
+   [
+    "HOVD_Board_Light",
+    "POINT",
+    60.0
+   ]
+  ]
+ },
+ "libraries": [],
+ "bad_images": [],
+ "root_is_identity": true,
+ "objects_without_material": [],
+ "unparented": [],
+ "object_count": 500,
+ "mesh_objects": 492,
+ "unique_meshes": 275,
+ "polygons": 62409,
+ "vertices": 141455,
+ "new_objects": [
+  "HOVD2_Ceiling_Light_Panels",
+  "HOVD2_Entablature_Pediments",
+  "HOVD2_Exterior_Doors",
+  "HOVD2_Facade_Walls",
+  "HOVD2_Floor_Slabs",
+  "HOVD2_Glazing",
+  "HOVD2_Grand_Stair",
+  "HOVD2_Interior_Doors",
+  "HOVD2_Interior_Stairs",
+  "HOVD2_Interior_Walls",
+  "HOVD2_Lamp_StairHall",
+  "HOVD2_Lobby_Coffers",
+  "HOVD2_Lobby_Portrait_Canvases",
+  "HOVD2_Loggia_Railings",
+  "HOVD2_Meeting_Set",
+  "HOVD2_Portico_Columns",
+  "HOVD2_Presidents_Office_Fittings",
+  "HOVD2_Radiators",
+  "HOVD2_Roof_Decks",
+  "HOVD2_Roof_Ridges_Flashing",
+  "HOVD2_Roof_Tiles",
+  "HOVD2_Rooftop_Units",
+  "HOVD2_Stair_Balustrades",
+  "HOVD2_Stair_Railings",
+  "HOVD2_Stone_Trim",
+  "HOVD2_Storage",
+  "HOVD2_Trustees_Room_Fittings",
+  "HOVD2_Window_Blinds",
+  "HOVD2_Window_Frames",
+  "HOVD2_Wing_Mouldings",
+  "HOVD2_Wood_Panelling",
+  "HOVD2_Workstation"
+ ],
+ "materials": 63,
+ "lights": [
+  [
+   "HOVD_Rotunda_Light_-5.0",
+   "POINT",
+   28.0
+  ],
+  [
+   "HOVD_Rotunda_Light_5.0",
+   "POINT",
+   28.0
+  ],
+  [
+   "HOVD_Pres_Banker_Light",
+   "POINT",
+   4.0
+  ],
+  [
+   "HOVD_Pres_Light",
+   "POINT",
+   45.0
+  ],
+  [
+   "HOVD_Board_Light",
+   "POINT",
+   60.0
+  ],
+  [
+   "HOVD2_Lamp_StairHall",
+   "POINT",
+   100.0
+  ]
+ ],
+ "bounds_all": {
+  "xyz": [
+   [
+    -43.544,
+    18.202
+   ],
+   [
+    -19.521,
+    49.124
+   ],
+   [
+    0.0,
+    20.74
+   ]
+  ],
+  "u": [
+   -26.635,
+   65.593
+  ],
+  "v": [
+   -46.059,
+   45.199
+  ]
+ },
+ "bounds_hovd2": {
+  "xyz": [
+   [
+    -43.544,
+    18.202
+   ],
+   [
+    -19.521,
+    49.124
+   ],
+   [
+    0.0,
+    20.74
+   ]
+  ],
+  "u": [
+   -26.635,
+   65.593
+  ],
+  "v": [
+   -46.059,
+   45.199
+  ]
+ },
+ "bounds_first_pass_kept": {
+  "xyz": [
+   [
+    -20.824,
+    -1.388
+   ],
+   [
+    12.066,
+    31.207
+   ],
+   [
+    3.98,
+    11.2
+   ]
+  ],
+  "u": [
+   13.301,
+   36.145
+  ],
+  "v": [
+   1.205,
+   10.15
+  ]
+ },
+ "z_ok": true,
+ "saved": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hovde_hall.blend",
+ "size_mb": 1.56
+}

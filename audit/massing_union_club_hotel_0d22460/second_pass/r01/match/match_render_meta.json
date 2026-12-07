@@ -1,0 +1,144 @@
+{
+ "views": {
+  "marr02": {
+   "loc": [
+    65.0,
+    4.0,
+    12.0
+   ],
+   "heading": 265.0,
+   "pitch": -9.0,
+   "hfov": 60.0,
+   "aspect": 0.56375,
+   "lens_mm": 31.18,
+   "file": "match_marr02.png"
+  },
+  "se_eye": {
+   "loc": [
+    62.0,
+    -22.0,
+    1.7
+   ],
+   "heading": 305.0,
+   "pitch": 4.0,
+   "hfov": 62.0,
+   "aspect": 0.62,
+   "lens_mm": 29.96,
+   "file": "match_se_eye.png"
+  },
+  "porte_e": {
+   "loc": [
+    52.0,
+    9.0,
+    2.0
+   ],
+   "heading": 280.0,
+   "pitch": 8.0,
+   "hfov": 55.0,
+   "aspect": 0.62,
+   "lens_mm": 34.58,
+   "file": "match_porte_e.png"
+  },
+  "court_ne": {
+   "loc": [
+    45.0,
+    48.0,
+    9.0
+   ],
+   "heading": 215.0,
+   "pitch": -10.0,
+   "hfov": 60.0,
+   "aspect": 0.62,
+   "lens_mm": 31.18,
+   "file": "match_court_ne.png"
+  },
+  "tower_e": {
+   "loc": [
+    58.0,
+    40.0,
+    6.0
+   ],
+   "heading": 272.0,
+   "pitch": 6.0,
+   "hfov": 50.0,
+   "aspect": 0.62,
+   "lens_mm": 38.6,
+   "file": "match_tower_e.png"
+  },
+  "north_nw": {
+   "loc": [
+    -30.0,
+    150.0,
+    8.0
+   ],
+   "heading": 140.0,
+   "pitch": 2.0,
+   "hfov": 60.0,
+   "aspect": 0.62,
+   "lens_mm": 31.18,
+   "file": "match_north_nw.png"
+  },
+  "ncourt_e": {
+   "loc": [
+    70.0,
+    95.0,
+    10.0
+   ],
+   "heading": 260.0,
+   "pitch": -6.0,
+   "hfov": 60.0,
+   "aspect": 0.62,
+   "lens_mm": 31.18,
+   "file": "match_ncourt_e.png"
+  },
+  "marr01": {
+   "loc": [
+    46.0,
+    2.0,
+    1.7
+   ],
+   "heading": 343.0,
+   "pitch": 0.0,
+   "hfov": 62.0,
+   "aspect": 0.5645,
+   "shift_y": 0.188,
+   "lens_mm": 29.96,
+   "file": "match_marr01.png"
+  },
+  "shiel": {
+   "loc": [
+    36.0,
+    -18.0,
+    1.7
+   ],
+   "heading": 352.0,
+   "pitch": 0.0,
+   "hfov": 58.0,
+   "aspect": 0.4166666666666667,
+   "shift_y": 0.06,
+   "lens_mm": 32.47,
+   "file": "match_shiel.png"
+  },
+  "dd33": {
+   "loc": [
+    60.0,
+    14.3,
+    1.7
+   ],
+   "heading": 270.0,
+   "pitch": 0.0,
+   "hfov": 43.0,
+   "aspect": 0.6905,
+   "shift_y": 0.148,
+   "lens_mm": 45.7,
+   "file": "match_dd33.png"
+  }
+ },
+ "samples": 16,
+ "res": 1400,
+ "frame_offset": [
+  235.802001953125,
+  -284.82598876953125,
+  0.0
+ ]
+}

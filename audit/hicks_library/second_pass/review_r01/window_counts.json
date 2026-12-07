@@ -1,0 +1,60 @@
+{
+  "building_id": "hicks_library",
+  "revision": "r01",
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "method": "Model values come from the reviewer's raycast of the review copy at z 0.3-3.0 m, 1 cm steps along each face (cache/.../renders/raycast.json, summarised in cache/.../scratch/rays_summary.txt). Reference values come from the reviewer's own measurements on the 2015 photo (full-resolution 1920 px original of PHYS23_NE) and on the 1982 Purdue e-Archives photos 150, 151, 198 and 146, scaled to the box (26.2 x 13.9 m, coping 4.80 m). Positions: N/S faces x (W->E), E/W faces y (S->N), local metres. Reference positions are estimates with about +-0.3 m (1982) / +-0.2 m (2015) uncertainty.",
+  "storeys": "One above-grade storey: the 4.8 m brick entrance pavilion. All openings are at grade (recessed glazing bands and slot windows); the upper wall band (about 2.5-4.7 m) has no openings on any face, in the model and in every reference. Roof: flat, no skylights or rooftop structures (2023 orthophoto, 1982 photo 150) - model agrees.",
+  "faces": {
+    "N": {
+      "references": ["WILCOX15_NE (2015, grazing; E half sharp, W half foreshortened)", "ESRI 2023 orthophoto (notch)"],
+      "rows": [
+        {"item": "recess (glazed band at grade)", "reference": "1, between the NE and NW berms", "model": "1, x -8.57..8.49", "status": "match"},
+        {"item": "brick piers inside the recess", "reference": "2", "model": "2 (x -3.71..-3.17, 3.10..3.64; 0.55 m)", "status": "match (pier widths unverified)"},
+        {"item": "glazed groups", "reference": "3 (E, central with door, W)", "model": "3", "status": "match"},
+        {"item": "glazed bays per group", "reference": "not countable (grazing view)", "model": "W 3 + 0.29 m sliver | 0.63, 1.49, door, 1.49, 0.63 | 0.28 m sliver + 3 E", "status": "unverified; 0.28-0.29 m slivers and 0.63 m sub-bays look like a mechanical division"},
+        {"item": "door pairs", "reference": "1, in the central group", "model": "1, central (x -0.99..0.92)", "status": "match (exact position unverified)"},
+        {"item": "slot windows", "reference": "0 above the NE berm (verified); NW not visible", "model": "0", "status": "match (NW unverified)"},
+        {"item": "upper-wall openings", "reference": "0", "model": "0", "status": "match"}
+      ]
+    },
+    "E": {
+      "references": ["WILCOX15_NE (2015, whole face, oblique)", "e-Archives 198 and 146 (1982, S part)", "ESRI 2023 orthophoto (E walk y -2.5..4.9)"],
+      "rows": [
+        {"item": "recess", "reference": "1, about y -2.5..4.9 (orthophoto walk; photo S jamb)", "model": "1, y -2.42..4.75", "status": "match"},
+        {"item": "door pairs", "reference": "1, at the S END of the recess next to the S jamb (yellow 'Hicks Undergraduate Library' sign on the door glass); projected through the fitted PHYS23 camera: about y -1.8..-0.6 if the glazing is 1.1 m deep, about y -1.15..0.05 if 0.8 m deep (cache scratch/proj_phys23.json)", "model": "1, y 0.99..2.90: 3.4 m N of the S jamb, N of the recess centre (photo u 742-837 px vs 597-640 px)", "status": "MISMATCH - door in the wrong place"},
+        {"item": "fixed glazed bays", "reference": "no full bay S of the door (at most a narrow panel or stile); at least 3 N of the door (the N end is hidden by the NE berm)", "model": "2 S of the door (1.63, 1.68) and 1 N of it (1.80)", "status": "MISMATCH (follows from the door position)"},
+        {"item": "slot windows", "reference": "1, above the SE berm, sill on the berm crest, about 0.5 m tall, head at about the recess head", "model": "1, y -5.95..-3.61, frame z 1.88-2.64 (0.76 m), sill 0.13 m above the model berm crest", "status": "count, ends (photo u 415/467 vs model 416/466 px) and head (z 2.64) match; sill too low (1.88 vs about 2.05-2.10 m), so the slot is about 0.2 m too tall"},
+        {"item": "slot above the NE berm", "reference": "0 (verified)", "model": "0", "status": "match"},
+        {"item": "upper-wall openings", "reference": "0", "model": "0", "status": "match"}
+      ]
+    },
+    "S": {
+      "references": ["e-Archives 150 (1982, elevated, frontal)", "e-Archives 198 (1982, SSE)", "e-Archives 146 (1982, State St)", "e-Archives 206 (1980 architect sketch, design only)"],
+      "rows": [
+        {"item": "recess", "reference": "1, about x -3.9..3.5", "model": "1, x -3.72..3.37", "status": "match"},
+        {"item": "door pairs", "reference": "door position not visible (trees, glare)", "model": "1, central (x -1.01..0.90)", "status": "unverified (no credit, no deduction)"},
+        {"item": "fixed glazed bays", "reference": "mullioned glazing, count not resolvable", "model": "4 (1.27, 1.33 | door | 1.21, 1.16)", "status": "unverified"},
+        {"item": "slot windows", "reference": "2: above the SW berm about x -11.2..-5.8 and above the SE berm about x 5.4..11.2; sill on the berm crest, about 0.5 m tall, head about at the recess head (z about 2.0-2.5)", "model": "0 (raycast: solid brick x -13.08..-3.73 and 3.38..13.12 at z 2.2)", "status": "MISMATCH - 2 slots missing"},
+        {"item": "upper-wall openings", "reference": "0", "model": "0", "status": "match"}
+      ]
+    },
+    "W": {
+      "references": ["e-Archives 151 (1982, from the WSW, near-frontal)", "ESRI 2023 orthophoto (W walk y -2.3..-0.6)"],
+      "rows": [
+        {"item": "recess", "reference": "1, about y -2.3..5.1", "model": "1, y -2.40..4.66", "status": "match within the photo uncertainty"},
+        {"item": "door pairs", "reference": "1, at the S end, about y -1.8..0.1 (walk y -2.3..-0.6)", "model": "1, y -2.16..-0.25", "status": "match"},
+        {"item": "fixed glazed bays N of the door", "reference": "4 bays of about 1.2 m on a low solid sill about 0.65 m high, then a wide stile next to the door", "model": "3 full-height bays (1.62, 1.59, 1.56) from z 0.10, no sill; plus a 0.19 m sliver S of the door", "status": "MISMATCH (1982 evidence): 3 vs 4 bays, sill missing"},
+        {"item": "slot windows", "reference": "1, above the SW berm, about y -6.0..-3.1, about 0.4-0.5 m tall", "model": "0 (raycast: solid brick y -7.55..-2.41 at z 2.2)", "status": "MISMATCH - slot missing"},
+        {"item": "slot above the NW berm", "reference": "0", "model": "0", "status": "match"},
+        {"item": "upper-wall openings", "reference": "0", "model": "0", "status": "match"}
+      ]
+    }
+  },
+  "totals": {
+    "recesses": {"reference": 4, "model": 4},
+    "door_pairs": {"reference": 4, "model": 4, "correctly_placed": "W yes; E no; N and S unverified"},
+    "slot_windows": {"reference": 4, "model": 1, "missing": ["S face above the SW berm", "S face above the SE berm", "W face above the SW berm"]},
+    "upper_wall_openings": {"reference": 0, "model": 0},
+    "roof_openings": {"reference": 0, "model": 0}
+  }
+}

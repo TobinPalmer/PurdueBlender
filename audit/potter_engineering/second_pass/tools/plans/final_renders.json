@@ -1,0 +1,13 @@
+{
+ "about": "potter_engineering: full review render set of the saved asset for one revision, as cache PNGs (cache/potter_engineering/renders/<rev>/{official,details}). Run: run_blender -- <asset> --python pipeline.py -- <this file> rev=rNN ; then python tools/finalize_renders.py rNN. Official set first (sp_render.py, shared harness, unchanged), then details (interiors, glazing/entrances, matched cameras, plan cuts, sections). From r02 the asset has no below-grade geometry (brief 1.5), so the official ground already sits at grade and the r01-era grade-corrected copy (sp_render_grade.py) is no longer rendered. Nothing is saved.",
+ "steps": [
+  {"op": "run", "script": "{wc}/scripts/second_pass/sp_render.py",
+   "args": ["{asset}", "{cache}/renders/{rev}/official", "--res", "1100", "--samples", "24",
+            "--collection", "Asset_potter_engineering"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{tools}/render_details.py",
+   "args": ["{cache}/renders/{rev}/details", "--groups", "interiors,glazing,matched,plans,sections",
+            "--res", "1100", "--samples", "20",
+            "--viewpoints", "{wc}/audit/potter_engineering/second_pass/viewpoint_log.json"]}
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "about": "potter_engineering: build a revision from the base asset, reopen it, fresh-open check, coplanar export, quick check renders (cache only). Run with pipeline.py -- <this file> rev=rNN",
+ "steps": [
+  {"op": "run", "script": "{wc}/modular/buildings/build_potter_engineering_second_pass.py",
+   "args": ["{asset}", "{wc}/audit/potter_engineering/second_pass/{rev}/build_report.json"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{wc}/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "args": ["Asset_potter_engineering", "Building_potter_engineering", "AssetRoot_potter_engineering",
+            "{wc}/audit/potter_engineering/second_pass/{rev}/fresh_open.json"]},
+  {"op": "run", "script": "{tools}/coplanar_export.py", "args": ["{cache}/diag/faces_{rev}.json"]},
+  {"op": "run", "script": "{tools}/render_details.py",
+   "args": ["{cache}/diag/check_{rev}", "--groups", "interiors,glazing", "--res", "640", "--samples", "12"]},
+  {"op": "run", "script": "{wc}/scripts/second_pass/sp_render.py",
+   "args": ["{asset}", "{cache}/diag/check_{rev}_official", "--views", "northeast,southwest,eye_east,eye_north",
+            "--res", "800", "--samples", "16", "--collection", "Asset_potter_engineering"]}
+ ]
+}

@@ -1,0 +1,1388 @@
+{
+ "revision": "r01",
+ "base": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\peirce_hall\\assets\\r00_baseline_2bdd1fd2981f.blend",
+ "base_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
+ "deleted": 575,
+ "created": [
+  {
+   "name": "Peirce2 wall N",
+   "verts": 516,
+   "faces": 491,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings N",
+   "verts": 2842,
+   "faces": 2259,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 door dark",
+    "Peirce2 metal grey",
+    "Peirce2 enclosure dark",
+    "Peirce2 limestone",
+    "Peirce2 glass",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall E",
+   "verts": 320,
+   "faces": 320,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings E",
+   "verts": 3336,
+   "faces": 2663,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 wall NotchN",
+   "verts": 284,
+   "faces": 266,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings NotchN",
+   "verts": 1652,
+   "faces": 1323,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 limestone",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingE",
+   "verts": 68,
+   "faces": 50,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingE",
+   "verts": 236,
+   "faces": 189,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingS",
+   "verts": 140,
+   "faces": 122,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingS",
+   "verts": 708,
+   "faces": 567,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 wall WingW",
+   "verts": 52,
+   "faces": 36,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings WingW",
+   "verts": 128,
+   "faces": 103,
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 window frame white",
+    "Peirce2 glass"
+   ]
+  },
+  {
+   "name": "Peirce2 wall ProjS",
+   "verts": 80,
+   "faces": 62,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings ProjS",
+   "verts": 268,
+   "faces": 213,
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall ProjW",
+   "verts": 8,
+   "faces": 2,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 wall MainS",
+   "verts": 108,
+   "faces": 88,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings MainS",
+   "verts": 396,
+   "faces": 316,
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind"
+   ]
+  },
+  {
+   "name": "Peirce2 wall W",
+   "verts": 408,
+   "faces": 376,
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 openings W",
+   "verts": 2178,
+   "faces": 1711,
+   "materials": [
+    "Peirce2 window frame white",
+    "Peirce2 glass",
+    "Peirce2 blind",
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 pale base band (P1)",
+   "verts": 526,
+   "faces": 522,
+   "materials": [
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 limestone coping (LiDAR top 11.40)",
+   "verts": 40,
+   "faces": 40,
+   "materials": [
+    "Peirce2 limestone"
+   ]
+  },
+  {
+   "name": "Peirce2 roof slab and membrane (LiDAR 10.81)",
+   "verts": 20,
+   "faces": 2,
+   "materials": [
+    "Peirce2 roof membrane",
+    "Peirce2 ceiling"
+   ]
+  },
+  {
+   "name": "Peirce2 roof units (LiDAR max-z cells)",
+   "verts": 128,
+   "faces": 78,
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "Peirce2 low service enclosure (LiDAR 3.1 m)",
+   "verts": 85,
+   "faces": 52,
+   "materials": [
+    "Peirce2 roof membrane",
+    "Peirce2 enclosure dark",
+    "Peirce2 concrete",
+    "Peirce2 metal grey",
+    "Peirce2 limestone",
+    "Peirce2 brick"
+   ]
+  },
+  {
+   "name": "Peirce2 low enclosure louvre screen (P1)",
+   "verts": 146,
+   "faces": 57,
+   "materials": [
+    "Peirce2 louvre grey",
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ]
+  },
+  {
+   "name": "Peirce2 black steel fence and gate (P1)",
+   "verts": 56,
+   "faces": 38,
+   "materials": [
+    "Peirce2 steel black"
+   ]
+  },
+  {
+   "name": "Peirce2 notch low element (LiDAR 0.85-0.9 m)",
+   "verts": 8,
+   "faces": 6,
+   "materials": [
+    "Peirce2 concrete"
+   ]
+  }
+ ],
+ "interior_hidden": [
+  {
+   "name": "Interior 1 storage cabinet 3",
+   "bbox": [
+    -14.925,
+    -13.675,
+    -8.74,
+    -8.26,
+    0.35,
+    2.35
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 1 west room partition -10.8",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -10.87,
+    -10.73,
+    0.35,
+    3.1
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 1 west room partition -7.0",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -7.07,
+    -6.93,
+    0.35,
+    3.1
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 1 west spine west partition",
+   "bbox": [
+    -16.17,
+    -16.03,
+    -11.9,
+    5.9,
+    0.35,
+    3.1
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 2 storage cabinet 3",
+   "bbox": [
+    -14.925,
+    -13.675,
+    -8.74,
+    -8.26,
+    3.95,
+    5.95
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 2 west room partition -10.8",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -10.87,
+    -10.73,
+    3.95,
+    6.7
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 2 west room partition -7.0",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -7.07,
+    -6.93,
+    3.95,
+    6.7
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 2 west spine west partition",
+   "bbox": [
+    -16.17,
+    -16.03,
+    -11.9,
+    5.9,
+    3.95,
+    6.7
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 3 storage cabinet 3",
+   "bbox": [
+    -14.925,
+    -13.675,
+    -8.74,
+    -8.26,
+    7.65,
+    9.65
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 3 west room partition -10.8",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -10.87,
+    -10.73,
+    7.65,
+    10.4
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 3 west room partition -7.0",
+   "bbox": [
+    -16.1,
+    -2.1,
+    -7.07,
+    -6.93,
+    7.65,
+    10.4
+   ],
+   "reason": "outside the second-pass envelope"
+  },
+  {
+   "name": "Interior 3 west spine west partition",
+   "bbox": [
+    -16.17,
+    -16.03,
+    -11.9,
+    5.9,
+    7.65,
+    10.4
+   ],
+   "reason": "outside the second-pass envelope"
+  }
+ ],
+ "interior_moved": [
+  {
+   "name": "Third-floor mural flower petal 2-1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural portrait face 2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 2-4",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower core 1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 2-0",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural portrait face 1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 2-3",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-4",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural panel 2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-0",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 2-2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-3",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural panel 1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower core 2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  }
+ ],
+ "interior_reshaped": [
+  {
+   "name": "Interior floor 3 | GIS footprint",
+   "z": 7.65,
+   "old_bbox": [
+    -19.649,
+    19.649,
+    -12.748,
+    12.748,
+    7.65,
+    7.65
+   ],
+   "reason": "full GIS-footprint plate floated over the low zone and crossed the new walls"
+  },
+  {
+   "name": "Interior floor 2 | GIS footprint",
+   "z": 3.95,
+   "old_bbox": [
+    -19.649,
+    19.649,
+    -12.748,
+    12.748,
+    3.95,
+    3.95
+   ],
+   "reason": "full GIS-footprint plate floated over the low zone and crossed the new walls"
+  },
+  {
+   "name": "Interior floor 1 | GIS footprint",
+   "z": 0.35,
+   "old_bbox": [
+    -19.649,
+    19.649,
+    -12.748,
+    12.748,
+    0.35,
+    0.35
+   ],
+   "reason": "full GIS-footprint plate floated over the low zone and crossed the new walls"
+  }
+ ],
+ "notes": [
+  "scene Building_peirce_hall render.filepath 'C:\\\\Users\\\\Tobin\\\\Documents\\\\Blender\\\\PurdueMap\\\\audit\\\\peirce_hall\\\\peirce_exterior.png' -> '//'"
+ ],
+ "external_images_before_purge": [],
+ "mesh_objects_without_material": [],
+ "exterior_bbox": [
+  -19.755,
+  19.69,
+  -12.77,
+  12.77,
+  0.0,
+  12.84
+ ],
+ "root_matrix_identity": true,
+ "counts": {
+  "objects_total": 688,
+  "interior_kept": 660,
+  "interior_hidden": 12,
+  "new_exterior_objects": 27,
+  "openings": {
+   "N": 36,
+   "E": 27,
+   "NotchN": 21,
+   "WingE": 3,
+   "WingS": 9,
+   "WingW": 2,
+   "ProjS": 4,
+   "ProjW": 0,
+   "MainS": 6,
+   "W": 27
+  }
+ },
+ "schedule": [
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "dh_g_louvre",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 7.16,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 8.7,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 10.24,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 1.66,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 3.2,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "blind",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": 4.74,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -3.89,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -2.35,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "dh_g",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "blind_s",
+   "source": "P1"
+  },
+  {
+   "face": "W",
+   "a": -0.81,
+   "kind": "dh_t",
+   "source": "P1"
+  },
+  {
+   "face": "N",
+   "a": -16.5,
+   "kind": "door",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -16.5,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -16.5,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -15.0,
+   "kind": "dh_g",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -15.0,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -15.0,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -13.5,
+   "kind": "dh_g",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -13.5,
+   "kind": "blind",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -13.5,
+   "kind": "dh_t",
+   "source": "PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -11.04,
+   "kind": "dh_g",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -11.04,
+   "kind": "blind",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -11.04,
+   "kind": "dh_t",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -9.5,
+   "kind": "dh_g",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -9.5,
+   "kind": "blind",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -9.5,
+   "kind": "dh_t",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -7.96,
+   "kind": "dh_g",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -7.96,
+   "kind": "blind",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": -7.96,
+   "kind": "dh_t",
+   "source": "E:PS-SIGN"
+  },
+  {
+   "face": "N",
+   "a": 7.96,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 7.96,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 7.96,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 9.5,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 9.5,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 9.5,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 11.04,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 11.04,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 11.04,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 13.76,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 13.76,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 13.76,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 15.3,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 15.3,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 15.3,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 16.84,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 16.84,
+   "kind": "blind",
+   "source": "SC-SV"
+  },
+  {
+   "face": "N",
+   "a": 16.84,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 7.16,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 7.16,
+   "kind": "dh_m",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 7.16,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 8.7,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 8.7,
+   "kind": "dh_m",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 8.7,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 10.24,
+   "kind": "dh_g",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 10.24,
+   "kind": "dh_m",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 10.24,
+   "kind": "dh_t",
+   "source": "SC-SV"
+  },
+  {
+   "face": "E",
+   "a": 1.66,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 1.66,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 1.66,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 3.2,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 3.2,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 3.2,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 4.74,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 4.74,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": 4.74,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -3.89,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -3.89,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -3.89,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -2.35,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -2.35,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -2.35,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -0.81,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -0.81,
+   "kind": "dh_m",
+   "source": "A"
+  },
+  {
+   "face": "E",
+   "a": -0.81,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "NotchN",
+   "a": 6.2,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 6.2,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 6.2,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 7.8,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 7.8,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 7.8,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 9.4,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 9.4,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 9.4,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 11.0,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 11.0,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 11.0,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 14.0,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 14.0,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 14.0,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 15.65,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 15.65,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 15.65,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 17.3,
+   "kind": "dh_g",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 17.3,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "NotchN",
+   "a": 17.3,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "WingE",
+   "a": -9.6,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": -1.42,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 0.12,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 1.66,
+   "kind": "dh_g",
+   "source": "A"
+  },
+  {
+   "face": "WingE",
+   "a": -9.6,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": -1.42,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 0.12,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 1.66,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "WingE",
+   "a": -9.6,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": -1.42,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 0.12,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "WingS",
+   "a": 1.66,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "WingW",
+   "a": -10.85,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "ProjS",
+   "a": -7.52,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "ProjS",
+   "a": -5.98,
+   "kind": "blind",
+   "source": "A"
+  },
+  {
+   "face": "MainS",
+   "a": -16.6,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "MainS",
+   "a": -14.6,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "MainS",
+   "a": -12.6,
+   "kind": "blind",
+   "source": "AER"
+  },
+  {
+   "face": "WingW",
+   "a": -10.85,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "ProjS",
+   "a": -7.52,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "ProjS",
+   "a": -5.98,
+   "kind": "dh_t",
+   "source": "A"
+  },
+  {
+   "face": "MainS",
+   "a": -16.6,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "MainS",
+   "a": -14.6,
+   "kind": "dh_t",
+   "source": "AER"
+  },
+  {
+   "face": "MainS",
+   "a": -12.6,
+   "kind": "dh_t",
+   "source": "AER"
+  }
+ ],
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\peirce_hall.blend",
+ "out_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+ "out_bytes": 585276
+}

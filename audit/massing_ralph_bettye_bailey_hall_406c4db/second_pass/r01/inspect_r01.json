@@ -1,0 +1,2246 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_ralph_bettye_bailey_hall_406c4db.blend",
+ "sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
+ "size": 447222,
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  "Building_massing_ralph_bettye_bailey_hall_406c4db"
+ ],
+ "collections": [
+  [
+   "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+   37,
+   []
+  ]
+ ],
+ "libraries": [],
+ "images": [],
+ "render_filepath": {
+  "Building_massing_ralph_bettye_bailey_hall_406c4db": "//"
+ },
+ "worlds": [
+  "Indiana daylight.001"
+ ],
+ "materials": [
+  {
+   "name": "Bailey_Schematic_Circulation",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Lobby",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Rehearsal",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "Bailey_Schematic_Support",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_AnodizedAluminium",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_BuffBrick",
+   "users": 4,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_CanopyWhite",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_CastStone",
+   "users": 10,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_Concrete",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_DoorMetal",
+   "users": 3,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_Glazing",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_Handrail",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_MatteBlack",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_OverheadDoor",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_RedBrick",
+   "users": 5,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_RoofMembrane",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_RooftopUnit",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_SculptureWhite",
+   "users": 1,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_SoldierCourse",
+   "users": 2,
+   "image_nodes": []
+  },
+  {
+   "name": "BALY_SP_WellDeck",
+   "users": 1,
+   "image_nodes": []
+  }
+ ],
+ "objects": [
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "parent": null,
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {
+    "asset_id": "massing_ralph_bettye_bailey_hall_406c4db",
+    "gis_feature_id": "411"
+   },
+   "bounds": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Interior_FirstFloorSchematic",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {
+    "asset_id": "massing_ralph_bettye_bailey_hall_406c4db",
+    "gis_feature_id": "411",
+    "interior_status": "first-floor room zones follow Purdue OEP plan; scale and north orientation are schematic/unverified",
+    "interior_source": "Purdue OEP BALY first floor plan; page revision 2026-04-03",
+    "documented_first_floor_spaces": "Lounge; Large Rehearsal 1; Large Rehearsal 2; Small Rehearsal 1; Small Rehearsal 2; Lobby; Reception; Restrooms; Custodial; Storage; Stairs; Telecom; Elevator; Vestibules; Sound Lock"
+   },
+   "mesh": "BALY_Interior_FirstFloorSchematic",
+   "verts": 10440,
+   "faces": 2610,
+   "materials": [
+    "Bailey_Schematic_Lobby",
+    "Bailey_Schematic_Rehearsal",
+    "Bailey_Schematic_Support",
+    "Bailey_Schematic_Circulation"
+   ],
+   "faces_per_material": {
+    "Bailey_Schematic_Rehearsal": 1108,
+    "Bailey_Schematic_Circulation": 906,
+    "Bailey_Schematic_Lobby": 110,
+    "Bailey_Schematic_Support": 486
+   },
+   "z_range_per_material": {
+    "Bailey_Schematic_Rehearsal": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Circulation": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Lobby": [
+     0.08,
+     0.08
+    ],
+    "Bailey_Schematic_Support": [
+     0.08,
+     0.08
+    ]
+   },
+   "x_range_per_material": {
+    "Bailey_Schematic_Rehearsal": [
+     -11.751,
+     12.999
+    ],
+    "Bailey_Schematic_Circulation": [
+     -11.751,
+     13.549
+    ],
+    "Bailey_Schematic_Lobby": [
+     -5.701,
+     0.349
+    ],
+    "Bailey_Schematic_Support": [
+     -3.501,
+     7.499
+    ]
+   },
+   "y_range_per_material": {
+    "Bailey_Schematic_Rehearsal": [
+     -16.151,
+     16.849
+    ],
+    "Bailey_Schematic_Circulation": [
+     -16.151,
+     18.499
+    ],
+    "Bailey_Schematic_Lobby": [
+     -10.101,
+     -4.601
+    ],
+    "Bailey_Schematic_Support": [
+     -16.151,
+     17.399
+    ]
+   },
+   "uv_layers": [
+    "FacadeUV"
+   ],
+   "bounds": [
+    [
+     -11.751,
+     13.549
+    ],
+    [
+     -16.151,
+     18.499
+    ],
+    [
+     0.08,
+     0.08
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Walls.001",
+   "verts": 323,
+   "faces": 215,
+   "materials": [
+    "BALY_SP_RedBrick",
+    "BALY_SP_CastStone",
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RedBrick": 201,
+    "BALY_SP_BuffBrick": 14
+   },
+   "z_range_per_material": {
+    "BALY_SP_RedBrick": [
+     0.0,
+     10.17
+    ],
+    "BALY_SP_BuffBrick": [
+     0.0,
+     10.17
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -12.301,
+     7.866
+    ],
+    "BALY_SP_BuffBrick": [
+     -11.172,
+     1.917
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -16.701,
+     18.94
+    ],
+    "BALY_SP_BuffBrick": [
+     5.87,
+     18.301
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.301,
+     7.866
+    ],
+    [
+     -16.701,
+     18.94
+    ],
+    [
+     0.0,
+     10.17
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Glass",
+   "verts": 264,
+   "faces": 198,
+   "materials": [
+    "BALY_SP_Glazing"
+   ],
+   "faces_per_material": {
+    "BALY_SP_Glazing": 198
+   },
+   "z_range_per_material": {
+    "BALY_SP_Glazing": [
+     0.18,
+     8.01
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_Glazing": [
+     -12.159,
+     1.908
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_Glazing": [
+     -16.555,
+     18.763
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.159,
+     1.908
+    ],
+    [
+     -16.555,
+     18.763
+    ],
+    [
+     0.18,
+     8.01
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Frame",
+   "verts": 1800,
+   "faces": 1350,
+   "materials": [
+    "BALY_SP_AnodizedAluminium"
+   ],
+   "faces_per_material": {
+    "BALY_SP_AnodizedAluminium": 1350
+   },
+   "z_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     0.18,
+     8.01
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     -12.209,
+     1.908
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     -16.605,
+     18.813
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.209,
+     1.908
+    ],
+    [
+     -16.605,
+     18.813
+    ],
+    [
+     0.18,
+     8.01
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Stone",
+   "verts": 208,
+   "faces": 156,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 156
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     0.53,
+     6.365
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     -12.339,
+     1.918
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -16.735,
+     18.943
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.339,
+     1.918
+    ],
+    [
+     -16.735,
+     18.943
+    ],
+    [
+     0.53,
+     6.365
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Soldier",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Soldier",
+   "verts": 240,
+   "faces": 180,
+   "materials": [
+    "BALY_SP_SoldierCourse"
+   ],
+   "faces_per_material": {
+    "BALY_SP_SoldierCourse": 180
+   },
+   "z_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     3.75,
+     8.16
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     -12.303,
+     -2.77
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     -16.699,
+     18.907
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.303,
+     -2.77
+    ],
+    [
+     -16.699,
+     18.907
+    ],
+    [
+     3.75,
+     8.16
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Overhead",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Overhead",
+   "verts": 8,
+   "faces": 6,
+   "materials": [
+    "BALY_SP_OverheadDoor"
+   ],
+   "faces_per_material": {
+    "BALY_SP_OverheadDoor": 6
+   },
+   "z_range_per_material": {
+    "BALY_SP_OverheadDoor": [
+     0.18,
+     3.23
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_OverheadDoor": [
+     1.435,
+     3.835
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_OverheadDoor": [
+     -16.147,
+     -16.133
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     1.435,
+     3.835
+    ],
+    [
+     -16.147,
+     -16.133
+    ],
+    [
+     0.18,
+     3.23
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Main_Doormetal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Main_Doormetal",
+   "verts": 64,
+   "faces": 48,
+   "materials": [
+    "BALY_SP_DoorMetal"
+   ],
+   "faces_per_material": {
+    "BALY_SP_DoorMetal": 48
+   },
+   "z_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     0.18,
+     3.23
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     1.435,
+     3.835
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     -16.197,
+     -16.138
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     1.435,
+     3.835
+    ],
+    [
+     -16.197,
+     -16.138
+    ],
+    [
+     0.18,
+     3.23
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Walls.001",
+   "verts": 52,
+   "faces": 34,
+   "materials": [
+    "BALY_SP_RedBrick",
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RedBrick": 34
+   },
+   "z_range_per_material": {
+    "BALY_SP_RedBrick": [
+     0.0,
+     7.53
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RedBrick": [
+     1.5,
+     13.99
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -5.3,
+     5.952
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     1.5,
+     13.99
+    ],
+    [
+     -5.3,
+     5.952
+    ],
+    [
+     0.0,
+     7.53
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Glass",
+   "verts": 32,
+   "faces": 24,
+   "materials": [
+    "BALY_SP_Glazing"
+   ],
+   "faces_per_material": {
+    "BALY_SP_Glazing": 24
+   },
+   "z_range_per_material": {
+    "BALY_SP_Glazing": [
+     2.31,
+     3.75
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_Glazing": [
+     13.813,
+     13.841
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_Glazing": [
+     -1.97,
+     4.56
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.813,
+     13.841
+    ],
+    [
+     -1.97,
+     4.56
+    ],
+    [
+     2.31,
+     3.75
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Frame",
+   "verts": 160,
+   "faces": 120,
+   "materials": [
+    "BALY_SP_AnodizedAluminium"
+   ],
+   "faces_per_material": {
+    "BALY_SP_AnodizedAluminium": 120
+   },
+   "z_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     2.31,
+     3.75
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     13.818,
+     13.891
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_AnodizedAluminium": [
+     -1.97,
+     4.56
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.818,
+     13.891
+    ],
+    [
+     -1.97,
+     4.56
+    ],
+    [
+     2.31,
+     3.75
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Stone",
+   "verts": 32,
+   "faces": 24,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 24
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     2.22,
+     2.315
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     13.863,
+     14.021
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -1.97,
+     4.56
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.863,
+     14.021
+    ],
+    [
+     -1.97,
+     4.56
+    ],
+    [
+     2.22,
+     2.315
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Soldier",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Soldier",
+   "verts": 32,
+   "faces": 24,
+   "materials": [
+    "BALY_SP_SoldierCourse"
+   ],
+   "faces_per_material": {
+    "BALY_SP_SoldierCourse": 24
+   },
+   "z_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     3.75,
+     3.95
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     13.963,
+     13.985
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_SoldierCourse": [
+     -1.97,
+     4.56
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.963,
+     13.985
+    ],
+    [
+     -1.97,
+     4.56
+    ],
+    [
+     3.75,
+     3.95
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBay_Doormetal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBay_Doormetal",
+   "verts": 40,
+   "faces": 30,
+   "materials": [
+    "BALY_SP_DoorMetal"
+   ],
+   "faces_per_material": {
+    "BALY_SP_DoorMetal": 30
+   },
+   "z_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     0.18,
+     2.33
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     13.886,
+     13.949
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     -4.69,
+     -3.72
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.886,
+     13.949
+    ],
+    [
+     -4.69,
+     -3.72
+    ],
+    [
+     0.18,
+     2.33
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Well_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Well_Walls.001",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_RedBrick",
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RedBrick": 12
+   },
+   "z_range_per_material": {
+    "BALY_SP_RedBrick": [
+     0.0,
+     5.45
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RedBrick": [
+     7.85,
+     14.022
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -16.645,
+     -5.3
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     7.85,
+     14.022
+    ],
+    [
+     -16.645,
+     -5.3
+    ],
+    [
+     0.0,
+     5.45
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Well_Doormetal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Well_Doormetal",
+   "verts": 40,
+   "faces": 30,
+   "materials": [
+    "BALY_SP_DoorMetal"
+   ],
+   "faces_per_material": {
+    "BALY_SP_DoorMetal": 30
+   },
+   "z_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     0.18,
+     2.33
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     13.904,
+     13.967
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_DoorMetal": [
+     -11.15,
+     -10.17
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     13.904,
+     13.967
+    ],
+    [
+     -11.15,
+     -10.17
+    ],
+    [
+     0.18,
+     2.33
+    ]
+   ]
+  },
+  {
+   "name": "BALY_SouthRecessInfill",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_SouthRecessInfill",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_RedBrick",
+    "BALY_SP_CanopyWhite"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RedBrick": 10,
+    "BALY_SP_CanopyWhite": 2
+   },
+   "z_range_per_material": {
+    "BALY_SP_RedBrick": [
+     4.74,
+     10.17
+    ],
+    "BALY_SP_CanopyWhite": [
+     4.74,
+     4.74
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -2.037,
+     3.855
+    ],
+    "BALY_SP_CanopyWhite": [
+     -2.037,
+     3.855
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -16.673,
+     -15.841
+    ],
+    "BALY_SP_CanopyWhite": [
+     -16.673,
+     -15.841
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -2.037,
+     3.855
+    ],
+    [
+     -16.673,
+     -15.841
+    ],
+    [
+     4.74,
+     10.17
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Watertable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Watertable",
+   "verts": 112,
+   "faces": 68,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": {
+    "BALY_SP_BuffBrick": 68
+   },
+   "z_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     0.0,
+     1.15
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     -12.313,
+     14.034
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     -16.714,
+     18.952
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.313,
+     14.034
+    ],
+    [
+     -16.714,
+     18.952
+    ],
+    [
+     0.0,
+     1.15
+    ]
+   ]
+  },
+  {
+   "name": "BALY_WatertableCap",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_WatertableCap",
+   "verts": 112,
+   "faces": 68,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 68
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     1.15,
+     1.25
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     -12.341,
+     14.062
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -16.742,
+     18.98
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.341,
+     14.062
+    ],
+    [
+     -16.742,
+     18.98
+    ],
+    [
+     1.15,
+     1.25
+    ]
+   ]
+  },
+  {
+   "name": "BALY_FriezeBands",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_FriezeBands",
+   "verts": 192,
+   "faces": 108,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 108
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     6.51,
+     9.77
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     -12.326,
+     14.047
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -16.727,
+     18.965
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.326,
+     14.047
+    ],
+    [
+     -16.727,
+     18.965
+    ],
+    [
+     6.51,
+     9.77
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Parapets",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Parapets",
+   "verts": 108,
+   "faces": 62,
+   "materials": [
+    "BALY_SP_RedBrick"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RedBrick": 62
+   },
+   "z_range_per_material": {
+    "BALY_SP_RedBrick": [
+     5.45,
+     10.48
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -12.301,
+     14.022
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RedBrick": [
+     -16.701,
+     18.94
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.301,
+     14.022
+    ],
+    [
+     -16.701,
+     18.94
+    ],
+    [
+     5.45,
+     10.48
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Copings",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Copings",
+   "verts": 124,
+   "faces": 74,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 74
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     7.84,
+     10.64
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     -12.331,
+     14.052
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -16.732,
+     18.97
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.331,
+     14.052
+    ],
+    [
+     -16.732,
+     18.97
+    ],
+    [
+     7.84,
+     10.64
+    ]
+   ]
+  },
+  {
+   "name": "BALY_RoofMembrane",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_RoofMembrane",
+   "verts": 40,
+   "faces": 22,
+   "materials": [
+    "BALY_SP_RoofMembrane"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RoofMembrane": 22
+   },
+   "z_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     10.17,
+     10.19
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     -12.02,
+     7.586
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     -16.421,
+     18.659
+    ]
+   },
+   "uv_layers": [],
+   "bounds": [
+    [
+     -12.02,
+     7.586
+    ],
+    [
+     -16.421,
+     18.659
+    ],
+    [
+     10.17,
+     10.19
+    ]
+   ]
+  },
+  {
+   "name": "BALY_HighBayMembrane",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_HighBayMembrane",
+   "verts": 16,
+   "faces": 10,
+   "materials": [
+    "BALY_SP_RoofMembrane"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RoofMembrane": 10
+   },
+   "z_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     7.53,
+     7.55
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     1.49,
+     13.71
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RoofMembrane": [
+     -5.31,
+     5.945
+    ]
+   },
+   "uv_layers": [],
+   "bounds": [
+    [
+     1.49,
+     13.71
+    ],
+    [
+     -5.31,
+     5.945
+    ],
+    [
+     7.53,
+     7.55
+    ]
+   ]
+  },
+  {
+   "name": "BALY_WellDeck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_WellDeck",
+   "verts": 8,
+   "faces": 6,
+   "materials": [
+    "BALY_SP_WellDeck"
+   ],
+   "faces_per_material": {
+    "BALY_SP_WellDeck": 6
+   },
+   "z_range_per_material": {
+    "BALY_SP_WellDeck": [
+     5.45,
+     5.47
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_WellDeck": [
+     7.84,
+     13.741
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_WellDeck": [
+     -16.365,
+     -5.29
+    ]
+   },
+   "uv_layers": [],
+   "bounds": [
+    [
+     7.84,
+     13.741
+    ],
+    [
+     -16.365,
+     -5.29
+    ],
+    [
+     5.45,
+     5.47
+    ]
+   ]
+  },
+  {
+   "name": "BALY_LogoPanelFrame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_LogoPanelFrame",
+   "verts": 32,
+   "faces": 24,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 24
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     1.54,
+     8.63
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     2.69,
+     7.07
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     18.906,
+     18.963
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     2.69,
+     7.07
+    ],
+    [
+     18.906,
+     18.963
+    ],
+    [
+     1.54,
+     8.63
+    ]
+   ]
+  },
+  {
+   "name": "BALY_LogoPanelField",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_LogoPanelField",
+   "verts": 8,
+   "faces": 6,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": {
+    "BALY_SP_BuffBrick": 6
+   },
+   "z_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     1.72,
+     8.45
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     2.87,
+     6.89
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     18.906,
+     18.95
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     2.87,
+     6.89
+    ],
+    [
+     18.906,
+     18.95
+    ],
+    [
+     1.72,
+     8.45
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Lettering",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Lettering",
+   "verts": 5720,
+   "faces": 4202,
+   "materials": [
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": {
+    "BALY_SP_MatteBlack": 4202
+   },
+   "z_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     2.08,
+     5.45
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     -11.241,
+     6.72
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     6.175,
+     19.019
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -11.241,
+     6.72
+    ],
+    [
+     6.175,
+     19.019
+    ],
+    [
+     2.08,
+     5.45
+    ]
+   ]
+  },
+  {
+   "name": "BALY_SculptureBlack",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_SculptureBlack",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": {
+    "BALY_SP_MatteBlack": 12
+   },
+   "z_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     3.66,
+     8.929
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     -11.449,
+     5.87
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_MatteBlack": [
+     7.952,
+     19.227
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -11.449,
+     5.87
+    ],
+    [
+     7.952,
+     19.227
+    ],
+    [
+     3.66,
+     8.929
+    ]
+   ]
+  },
+  {
+   "name": "BALY_SculptureWhite",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_SculptureWhite",
+   "verts": 148,
+   "faces": 82,
+   "materials": [
+    "BALY_SP_SculptureWhite"
+   ],
+   "faces_per_material": {
+    "BALY_SP_SculptureWhite": 82
+   },
+   "z_range_per_material": {
+    "BALY_SP_SculptureWhite": [
+     3.49,
+     9.251
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_SculptureWhite": [
+     -11.468,
+     5.37
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_SculptureWhite": [
+     7.053,
+     19.245
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -11.468,
+     5.37
+    ],
+    [
+     7.053,
+     19.245
+    ],
+    [
+     3.49,
+     9.251
+    ]
+   ]
+  },
+  {
+   "name": "BALY_CanopiesAndColumns",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_CanopiesAndColumns",
+   "verts": 78,
+   "faces": 47,
+   "materials": [
+    "BALY_SP_CanopyWhite"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CanopyWhite": 47
+   },
+   "z_range_per_material": {
+    "BALY_SP_CanopyWhite": [
+     1.25,
+     5.12
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CanopyWhite": [
+     -12.422,
+     5.55
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CanopyWhite": [
+     -21.3,
+     10.147
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -12.422,
+     5.55
+    ],
+    [
+     -21.3,
+     10.147
+    ],
+    [
+     1.25,
+     5.12
+    ]
+   ]
+  },
+  {
+   "name": "BALY_SouthPierBases",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_SouthPierBases",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": {
+    "BALY_SP_BuffBrick": 12
+   },
+   "z_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     0.0,
+     1.15
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     -2.9,
+     4.41
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_BuffBrick": [
+     -20.76,
+     -20.0
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -2.9,
+     4.41
+    ],
+    [
+     -20.76,
+     -20.0
+    ],
+    [
+     0.0,
+     1.15
+    ]
+   ]
+  },
+  {
+   "name": "BALY_SouthPierCaps",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_SouthPierCaps",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": {
+    "BALY_SP_CastStone": 12
+   },
+   "z_range_per_material": {
+    "BALY_SP_CastStone": [
+     1.15,
+     1.25
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_CastStone": [
+     -2.95,
+     4.46
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_CastStone": [
+     -20.81,
+     -19.95
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -2.95,
+     4.46
+    ],
+    [
+     -20.81,
+     -19.95
+    ],
+    [
+     1.15,
+     1.25
+    ]
+   ]
+  },
+  {
+   "name": "BALY_StepsLandingAndPaving",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_StepsLandingAndPaving",
+   "verts": 88,
+   "faces": 66,
+   "materials": [
+    "BALY_SP_Concrete"
+   ],
+   "faces_per_material": {
+    "BALY_SP_Concrete": 66
+   },
+   "z_range_per_material": {
+    "BALY_SP_Concrete": [
+     0.0,
+     0.62
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_Concrete": [
+     -14.8,
+     14.89
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_Concrete": [
+     -21.3,
+     10.13
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -14.8,
+     14.89
+    ],
+    [
+     -21.3,
+     10.13
+    ],
+    [
+     0.0,
+     0.62
+    ]
+   ]
+  },
+  {
+   "name": "BALY_Handrails",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_Handrails",
+   "verts": 108,
+   "faces": 78,
+   "materials": [
+    "BALY_SP_Handrail"
+   ],
+   "faces_per_material": {
+    "BALY_SP_Handrail": 78
+   },
+   "z_range_per_material": {
+    "BALY_SP_Handrail": [
+     0.124,
+     1.545
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_Handrail": [
+     -14.95,
+     -12.4
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_Handrail": [
+     6.025,
+     10.075
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     -14.95,
+     -12.4
+    ],
+    [
+     6.025,
+     10.075
+    ],
+    [
+     0.124,
+     1.545
+    ]
+   ]
+  },
+  {
+   "name": "BALY_RooftopUnits",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "matrix_identity": true,
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "mesh": "BALY_RooftopUnits",
+   "verts": 16,
+   "faces": 12,
+   "materials": [
+    "BALY_SP_RooftopUnit"
+   ],
+   "faces_per_material": {
+    "BALY_SP_RooftopUnit": 12
+   },
+   "z_range_per_material": {
+    "BALY_SP_RooftopUnit": [
+     5.47,
+     8.33
+    ]
+   },
+   "x_range_per_material": {
+    "BALY_SP_RooftopUnit": [
+     8.8,
+     12.6
+    ]
+   },
+   "y_range_per_material": {
+    "BALY_SP_RooftopUnit": [
+     -15.0,
+     -8.8
+    ]
+   },
+   "uv_layers": [
+    "Float2"
+   ],
+   "bounds": [
+    [
+     8.8,
+     12.6
+    ],
+    [
+     -15.0,
+     -8.8
+    ],
+    [
+     5.47,
+     8.33
+    ]
+   ]
+  }
+ ]
+}

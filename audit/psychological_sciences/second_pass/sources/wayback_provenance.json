@@ -1,0 +1,68 @@
+{
+ "retrieved_via": "research_fetch4.py (Wayback CDX + im_ replay)",
+ "written_by": "research_fetch7.py sources",
+ "items": [
+  {
+   "key": "w004",
+   "description": "Department website photo Building2.jpg (also 2002 as w025): PSYC north face from near the NE corner looking west (interpretation): F1 red-brown brick with tall narrow slot windows, buff precast band above, wall lantern, projecting brick pier at left.",
+   "evidence_status": "department's own photo via Internet Archive Wayback Machine; low resolution; face identification is an interpretation",
+   "native_size": [
+    400,
+    188
+   ],
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004.jpg",
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg"
+  },
+  {
+   "key": "w031",
+   "description": "1997 department homepage masthead photo labelled 'Psychological Sciences Building (PSYC)': winter view across a lawn; dark lower band (brick F1), long light precast band, darker upper floors, taller mass at upper left.",
+   "evidence_status": "department's own photo via Internet Archive Wayback Machine; low resolution; face identification is an interpretation",
+   "native_size": [
+    526,
+    221
+   ],
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_1997_psych_dept_masthead_w031.jpg",
+   "crop_box_native_px": [
+    6,
+    48,
+    224,
+    202
+   ],
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_1997_psych_dept_masthead_w031_crop_x3.jpg"
+  },
+  {
+   "key": "w001",
+   "description": "1999 psychmap.gif photo labelled 'Psychological Sciences Bldg (PSYC)': buff precast face with two horizontal window rows (wide + narrow panes), red-brick mass rising behind at upper left.",
+   "evidence_status": "department's own photo via Internet Archive Wayback Machine; low resolution; face identification is an interpretation",
+   "native_size": [
+    526,
+    221
+   ],
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_1999_psychmap_w001.jpg",
+   "crop_box_native_px": [
+    6,
+    48,
+    224,
+    198
+   ],
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_1999_psychmap_w001_crop_x3.jpg"
+  },
+  {
+   "key": "w022",
+   "description": "2000 capture of the same psychmap.gif photo as w001.",
+   "evidence_status": "department's own photo via Internet Archive Wayback Machine; low resolution; face identification is an interpretation",
+   "native_size": [
+    526,
+    221
+   ],
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_2000_psychmap_w022.jpg",
+   "crop_box_native_px": [
+    6,
+    48,
+    224,
+    198
+   ],
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_2000_psychmap_w022_crop_x3.jpg"
+  }
+ ]
+}

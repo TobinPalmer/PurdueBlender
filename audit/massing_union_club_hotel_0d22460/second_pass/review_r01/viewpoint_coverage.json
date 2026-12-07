@@ -1,0 +1,37 @@
+{
+ "building_id": "massing_union_club_hotel_0d22460",
+ "revision": "r01",
+ "reviewer": "Independent second-pass visual review agent (primary), conversation 4a30fdfa-f1ef-4e6c-a229-9a2d5d573124",
+ "frame": "research-local metres, x east / y north; campus = (235.802 + x, -284.826 + y)",
+ "references": [
+  {"id": "MARR-EXT-02", "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior_dusk.jpg", "captured": "2020-2023", "reviewer_camera": "solved: (65.3, 2.14, 4.05) hdg 291.1 hfov 55.5 shift_y 0.053, rms 14.6 px (tools/m02_pairs.json)", "faces": ["east face y 0-38: block A NE corner, C link, D bay, E_part, porte-cochere S+E, S_body east face 3rd floor, 2 SE dormers, F bay"]},
+  {"id": "CDG-EXT-01", "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/circle_design_group_exterior.jpeg", "captured": "2020-2023", "reviewer_camera": "solved: (66.13, 0.25, 3.91) hdg 293.67 hfov 55.58 shift_y 0.0968, rms 1.5 px (tools/cdg_pairs.json); same photograph family as MARR-EXT-02, wider crop", "faces": ["as MARR-EXT-02 plus block A east face with Tudor-arched window at far left"]},
+  {"id": "MARR-EXT-01", "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/marriott_exterior.jpg", "captured": "2020-2023", "reviewer_camera": "solved: (52.69, -2.01, 2.38) hdg 330.39 hfov 57.9 shift_y 0.140, rms 10 px (tools/m01_pairs.json). The modeler's r01 camera (46, 2, 1.7) hdg 343 gives 152 px rms on the same pairs and does not frame the photo.", "faces": ["porte-cochere S fascia + E gable", "tower S and E faces, crenellated parapet, carved panels", "oriel (3 facets x 3 floors)", "middle block east face receding (paired windows, front gables, dormers)", "distant north-block gable with louvre"]},
+  {"id": "SHIEL-EXT", "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext_2024.jpg", "captured": "about 2020-2023", "reviewer_camera": "solved: (40.79, -5.33, 2.13) hdg 335.6 hfov 72.2 shift_y 0.060, rms 16.5 px (tools/shiel_pairs.json)", "faces": ["porte-cochere S face (lettered beam, lanterns, piers, coped gables)", "vestibule low roof and S doors", "E_part S gable with dentil band", "D bay / S_body SE corner"]},
+  {"id": "SHIEL-EXT-2", "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext2_2024.jpg", "captured": "about 2020-2023", "reviewer_camera": "solved: (38.35, -9.82, 1.14) hdg 344.7 hfov 77.7 shift_y 0.108, rms 5.6 px (tools/shiel2_pairs.json)", "faces": ["porte-cochere S face", "E_part S gable", "block A east face with the large Tudor-arched window (PMU side, south of y 0.4)"]},
+  {"id": "COMMONS-DD33", "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/commons_DD33_2012_porte_cochere_east.jpg", "captured": "2012-10-15 (pre-renovation)", "reviewer_camera": "solved with x fixed at 58: (58, 15.06, 2.94) hdg 267.5 hfov 49.1 shift_y 0.070, rms 7.3 px (tools/dd33_pairs.json; planar target, distance assumed)", "faces": ["porte-cochere E gable face-on (dimensions, bands)", "E_part E face windows + ridge skylight", "D bay / block A E faces (old windows)"]},
+  {"id": "ESRI-Z20", "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/esri_z20_aerial_clean.jpg", "captured": "about 2023-2024", "faces": ["roof plan of all wings", "dormer counts on every mansard slope", "lean views of some west/south faces (low detail)"]},
+  {"id": "LIDAR-2018", "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/lidar_roof_heights.json", "captured": "2018", "faces": ["eave / ridge / flat-top heights of every wing"]},
+  {"id": "PUR-BOT-2019", "path": "audit/massing_union_club_hotel_0d22460/second_pass/sources/bot2019_plan_L02_tile0_northup.jpg", "captured": "2019 plans", "faces": ["room module and window rhythm per wing at level 2 (plan only, no elevations)"]},
+  {"id": "GIS-LIVE", "path": "research/second_pass/buildings/massing_union_club_hotel_0d22460/sources/purdue_footprint_live_2026-10-30.geojson", "faces": ["footprint ring"]}
+ ],
+ "own_search": "MediaWiki geosearch 250 m around the site (tools/commons_geosearch.py, 20 files): no additional hotel photos (University Church, The Cru, PMU views). search_web: no further public photos of the west, north or courtyard faces. No Street View or gated sources used.",
+ "faces": [
+  {"face": "East face south part (block A NE corner, C link, D bay, E_part, vestibule, porte-cochere)", "coverage": ["MARR-EXT-02", "CDG-EXT-01", "MARR-EXT-01", "SHIEL-EXT", "SHIEL-EXT-2", "COMMONS-DD33", "ESRI-Z20", "LIDAR-2018"], "level": "good", "effect": "full points supportable"},
+  {"face": "S_body east face above E_part + SE dormers + F bay", "coverage": ["MARR-EXT-02", "CDG-EXT-01", "COMMONS-DD33", "ESRI-Z20"], "level": "good for 3rd floor and roof; 2nd floor largely hidden by the porte-cochere and trees", "effect": "small"},
+  {"face": "Tower S/E faces and oriel", "coverage": ["MARR-EXT-01", "ESRI-Z20", "LIDAR-2018"], "level": "moderate (one oblique photo, flags in front)", "effect": "small"},
+  {"face": "Courtyard notch faces (S_body east y 26-41, tower south, middle block south)", "coverage": ["MARR-EXT-01 (partial)", "CDG-EXT-01 (trees)", "ESRI-Z20"], "level": "weak", "effect": "window counts partly unverifiable"},
+  {"face": "Middle block east face y 47-77 incl. NE front-gable bay", "coverage": ["MARR-EXT-01 (oblique, receding, trees)", "ESRI-Z20"], "level": "weak-moderate", "effect": "window count only roughly verifiable (pairs on 3 floors confirmed, count per bay uncertain)"},
+  {"face": "Connector, north-block south (courtyard) face, N_cross bay, N_proj east face", "coverage": ["ESRI-Z20 (lean)", "MARR-EXT-01 (distant gable only)", "PUR-BOT-2019"], "level": "weak", "effect": "counts are estimates; supported points reduced"},
+  {"face": "West faces (south end + canted bay, S_body, middle block, stair tower, north block)", "coverage": ["ESRI-Z20 (roof edge and slight lean)", "PUR-BOT-2019 (plan rhythm)"], "level": "none at ground level", "effect": "counts and details are estimates; supported points reduced"},
+  {"face": "North face of the north block (1955)", "coverage": ["ESRI-Z20", "PUR-BOT-2019"], "level": "none at ground level", "effect": "estimate; supported points reduced"},
+  {"face": "South face", "coverage": ["GIS-LIVE", "PUR-BOT-2019 (N.I.C. zone)"], "level": "party wall with the Purdue Memorial Union (separate asset); not an exposed facade", "effect": "none"},
+  {"face": "Roof (mansards, gables, dormers, tower deck, penthouse)", "coverage": ["ESRI-Z20", "LIDAR-2018", "MARR-EXT-02", "MARR-EXT-01"], "level": "good", "effect": "full points supportable"}
+ ],
+ "gaps_reducing_points": [
+  "No ground photo of any west face, the north face, or the north courtyard faces: about half of the facade area is modelled from plan rhythm and aerial lean only.",
+  "Middle block east face and the connector are seen only obliquely and partly behind trees in MARR-EXT-01.",
+  "Porte-cochere north face, E_part north face and the vestibule north side have no photo."
+ ],
+ "interior_spaces": "Exterior-only mode: no interior references gathered; interior presence recorded unscored."
+}

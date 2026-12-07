@@ -1,0 +1,385 @@
+{
+ "source": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\review_r01\\renders/glazing_islands.json",
+ "n_islands": 92,
+ "table": {
+  "E_NE_strip": {
+   "F1": {
+    "n": 2,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_NE_Strip_Glass": 2
+    },
+    "materials": {
+     "PSYC_SP_Glass": 2
+    }
+   }
+  },
+  "E_main": {
+   "F1": {
+    "n": 8,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 1.5,
+    "height_med": 2.3,
+    "sill_min": 0.0,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_Base_F1_Glass": 8
+    },
+    "materials": {
+     "PSYC_SP_Glass": 8
+    }
+   },
+   "F2": {
+    "n": 1,
+    "width_min": 18.68,
+    "width_med": 18.68,
+    "width_max": 18.68,
+    "height_med": 1.55,
+    "sill_min": 6.1,
+    "sill_max": 6.1,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   },
+   "F3": {
+    "n": 1,
+    "width_min": 18.68,
+    "width_med": 18.68,
+    "width_max": 18.68,
+    "height_med": 1.55,
+    "sill_min": 9.6,
+    "sill_max": 9.6,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   }
+  },
+  "E_stem": {
+   "F1": {
+    "n": 5,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 3.0,
+    "height_med": 2.3,
+    "sill_min": 0.0,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_Stem_F1_Glass": 4,
+     "PSYC_VestE_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 5
+    }
+   },
+   "F2": {
+    "n": 3,
+    "width_min": 1.88,
+    "width_med": 4.68,
+    "width_max": 7.48,
+    "height_med": 1.55,
+    "sill_min": 6.1,
+    "sill_max": 6.1,
+    "objects": {
+     "PSYC_Stem_Upper_Glass": 3
+    },
+    "materials": {
+     "PSYC_SP_Glass": 3
+    }
+   },
+   "F3": {
+    "n": 3,
+    "width_min": 1.88,
+    "width_med": 4.68,
+    "width_max": 7.48,
+    "height_med": 1.55,
+    "sill_min": 9.6,
+    "sill_max": 9.6,
+    "objects": {
+     "PSYC_Stem_Upper_Glass": 3
+    },
+    "materials": {
+     "PSYC_SP_Glass": 3
+    }
+   }
+  },
+  "N_NE_strip": {
+   "F1": {
+    "n": 1,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_NE_Strip_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   },
+   "F2": {
+    "n": 1,
+    "width_min": 0.9,
+    "width_med": 0.9,
+    "width_max": 0.9,
+    "height_med": 1.5,
+    "sill_min": 5.76,
+    "sill_max": 5.76,
+    "objects": {
+     "PSYC_NE_Strip_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   },
+   "F3": {
+    "n": 1,
+    "width_min": 0.9,
+    "width_med": 0.9,
+    "width_max": 0.9,
+    "height_med": 1.5,
+    "sill_min": 9.83,
+    "sill_max": 9.83,
+    "objects": {
+     "PSYC_NE_Strip_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   }
+  },
+  "N_main": {
+   "F1": {
+    "n": 14,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 3.6,
+    "height_med": 2.3,
+    "sill_min": 0.0,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_Base_F1_Glass": 13,
+     "PSYC_NE_Strip_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 14
+    }
+   },
+   "F2": {
+    "n": 1,
+    "width_min": 41.08,
+    "width_med": 41.08,
+    "width_max": 41.08,
+    "height_med": 1.55,
+    "sill_min": 6.1,
+    "sill_max": 6.1,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   },
+   "F3": {
+    "n": 1,
+    "width_min": 41.08,
+    "width_med": 41.08,
+    "width_max": 41.08,
+    "height_med": 1.55,
+    "sill_min": 9.6,
+    "sill_max": 9.6,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   }
+  },
+  "N_west_wing": {
+   "F1": {
+    "n": 8,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_WestWing_Glass": 7,
+     "PSYC_SWBump_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 8
+    }
+   }
+  },
+  "S_main_courtyard": {
+   "F1": {
+    "n": 13,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_Base_F1_Glass": 12,
+     "PSYC_NE_Strip_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 13
+    }
+   },
+   "F2": {
+    "n": 1,
+    "width_min": 38.28,
+    "width_med": 38.28,
+    "width_max": 38.28,
+    "height_med": 1.55,
+    "sill_min": 6.1,
+    "sill_max": 6.1,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   },
+   "F3": {
+    "n": 1,
+    "width_min": 38.28,
+    "width_med": 38.28,
+    "width_max": 38.28,
+    "height_med": 1.55,
+    "sill_min": 9.6,
+    "sill_max": 9.6,
+    "objects": {
+     "PSYC_Base_Upper_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 1
+    }
+   }
+  },
+  "S_west_wing_or_SW_bump": {
+   "F1": {
+    "n": 7,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_WestWing_Glass": 6,
+     "PSYC_SWBump_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 7
+    }
+   }
+  },
+  "W_SW_bump": {
+   "F1": {
+    "n": 2,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_SWBump_Glass": 2
+    },
+    "materials": {
+     "PSYC_SP_Glass": 2
+    }
+   }
+  },
+  "W_stem": {
+   "F1": {
+    "n": 4,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 3.0,
+    "height_med": 2.3,
+    "sill_min": 0.0,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_Stem_F1_Glass": 3,
+     "PSYC_VestW_Glass": 1
+    },
+    "materials": {
+     "PSYC_SP_Glass": 4
+    }
+   }
+  },
+  "W_west_wing": {
+   "F1": {
+    "n": 7,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 0.6,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.25,
+    "objects": {
+     "PSYC_WestWing_Glass": 7
+    },
+    "materials": {
+     "PSYC_SP_Glass": 7
+    }
+   }
+  },
+  "interior": {
+   "F1": {
+    "n": 3,
+    "width_min": 0.6,
+    "width_med": 0.6,
+    "width_max": 2.5,
+    "height_med": 2.3,
+    "sill_min": 1.25,
+    "sill_max": 1.46,
+    "objects": {
+     "PSYC_One_Way_Observation_Glazing_S0": 1,
+     "PSYC_Base_F1_Glass": 1,
+     "PSYC_WestWing_Glass": 1
+    },
+    "materials": {
+     "PSYC | smoked bronze window glass": 1,
+     "PSYC_SP_Glass": 2
+    }
+   },
+   "F2": {
+    "n": 4,
+    "width_min": 1.6,
+    "width_med": 1.6,
+    "width_max": 1.6,
+    "height_med": 0.62,
+    "sill_min": 4.78,
+    "sill_max": 7.74,
+    "objects": {
+     "PSYC_Observation_Window_S1": 2,
+     "PSYC_Observation_Window_S2": 2
+    },
+    "materials": {
+     "PSYC | smoked bronze window glass": 4
+    }
+   }
+  }
+ }
+}

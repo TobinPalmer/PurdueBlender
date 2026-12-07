@@ -1,0 +1,164 @@
+{
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "frame": {
+    "description": "x' along the SE facade from the GIS S corner, y' along the SW facade; campus = (Sx + C*x' - S*y', Sy + S*x' + C*y')",
+    "Sx": -26.755, "Sy": 193.22, "C": 0.77153, "S": 0.63620,
+    "z": "metres above grade (LiDAR ground 190.13 m NAVD88)"
+  },
+  "method": "Camera positions are estimates from matching each photo's visible geometry (corners, bay lines, eave and band levels) to the measured footprint and heights; heading is the bearing from camera to aim point (degrees clockwise from campus +Y, which is roughly grid north). Typical uncertainty: +-5 m position, +-5 deg heading, +-5 mm lens.",
+  "viewpoints": [
+    {
+      "id": "F01",
+      "type": "ground photo",
+      "camera_frame": [-35.2, -14.0, 1.6], "camera_campus_xy": [-45.0, 160.0],
+      "aim_frame": [0.0, 22.0, 6.0], "heading_deg": 5, "lens_mm_35eq": 24, "aspect": "956x620",
+      "faces": ["SW facade (bays 1-17, portal bay 9, medallion)", "S corner", "SE facade (first ~6 bays, very oblique)", "hip roof, copper gutter", "addition stacks above the ridge"],
+      "matched_render": "match_F01 (render_extra.py, group 'matched')"
+    },
+    {
+      "id": "F02",
+      "type": "ground photo",
+      "camera_frame": [-7.9, -39.1, 1.6], "camera_campus_xy": [-8.0, 158.0],
+      "aim_frame": [28.47, 0.0, 5.0], "heading_deg": 3, "lens_mm_35eq": 27, "aspect": "4:3",
+      "faces": ["SE facade centre bays", "SE entrance bay 8 with carved surround, steps, rails", "glass-block stair windows", "G and F1 windows", "copper eave"],
+      "matched_render": "match_F02"
+    },
+    {
+      "id": "P01",
+      "type": "elevated historic photo (c. 1939-40)",
+      "camera_frame": [-18.0, -48.0, 18.0], "camera_campus_xy": [-10.1, 144.7],
+      "aim_frame": [14.8, 2.3, 5.0], "heading_deg": 354, "lens_mm_35eq": 35, "aspect": "754x530",
+      "faces": ["S corner", "SW facade complete (17 bays)", "SE facade complete (15 bays)", "hip roofs, cornice, water table, F3 attic row"],
+      "matched_render": "match_P01"
+    },
+    {
+      "id": "P02",
+      "type": "ground photo",
+      "camera_frame": [-12.0, 80.0, 1.6], "camera_campus_xy": [-86.9, 247.3],
+      "aim_frame": [0.0, 30.0, 6.0], "heading_deg": 127, "lens_mm_35eq": 30, "aspect": "1400x884",
+      "faces": ["SW facade from the W end receding to the S corner", "pavilion with downspouts, portal, medallion", "W corner of the head block (edge of frame)", "louvred addition penthouse and stacks above the ridge"],
+      "matched_render": "match_P02"
+    },
+    {
+      "id": "A425",
+      "type": "ground archive photo",
+      "camera_frame": [-10.0, -12.0, 1.6], "camera_campus_xy": [-26.8, 177.6],
+      "aim_frame": [0.0, 35.0, 5.0], "heading_deg": 333, "lens_mm_35eq": 35, "aspect": "578x510",
+      "faces": ["SW facade full length (8 + portal + 8 bays)", "S corner", "start of the SE facade in shadow"],
+      "matched_render": "match_A425"
+    },
+    {
+      "id": "A427",
+      "type": "ground archive photo",
+      "camera_frame": [24.0, -45.0, 1.6], "camera_campus_xy": [20.4, 173.8],
+      "aim_frame": [28.47, 0.0, 6.0], "heading_deg": 326, "lens_mm_35eq": 35, "aspect": "583x510",
+      "faces": ["SE facade frontal (7 + entrance + 7 bays)", "S corner", "SW facade receding"],
+      "matched_render": "match_A427"
+    },
+    {
+      "id": "A246",
+      "type": "ground archive photo (DISQUALIFIED)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "aim_frame": null, "heading_deg": null, "lens_mm_35eq": null, "aspect": "639x468",
+      "faces": [],
+      "matched_render": null,
+      "note": "Disqualified: ~20-bay facade with off-centre arched door matches neither street facade (17/15 bays) nor the 12-bay pre-2002 courtyard facade verified by W03."
+    },
+    {
+      "id": "P03",
+      "type": "ground photo (Summer 2005 ChE Newsletter / Purdue Engineering Facilities)",
+      "camera_frame": [78.0, 26.0, 1.6], "camera_campus_xy": [49.9, 270.0],
+      "aim_frame": [52.0, 41.0, 8.0], "heading_deg": 292, "lens_mm_35eq": 32, "aspect": "1103x581",
+      "faces": ["2002-04 addition NE facade (4-col curtain wall + 1 wide louvre/window bay + 8 single bays)", "1-storey brick East storefront vestibule", "1-storey windowless buff-limestone curved crescent drum", "1939 SE-wing NE corner water table", "N tip brick wall edge"],
+      "matched_render": "east / northeast / c_add_east"
+    },
+    {
+      "id": "W01",
+      "type": "elevated webcam frame (Purdue ECN cam04, 2004-01-25)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [38.0, 62.35, 8.0], "heading_deg": 144, "lens_mm_35eq": 38, "aspect": "4:3",
+      "faces": ["2002-04 addition NW face (3-bay blind brick east + 4-lite full-height stair/high-bay curtain wall west)", "1-storey windowless brick N tip service block with white roof and stone bands", "light-well notch edge"],
+      "matched_render": "north / northwest / c_add_north"
+    },
+    {
+      "id": "W02",
+      "type": "elevated webcam frame (Purdue ECN cam04 panned east, 2004-03-25)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [48.0, 60.0, 7.0], "heading_deg": 130, "lens_mm_35eq": 38, "aspect": "4:3",
+      "faces": ["north return of 1-storey crescent arc (y'=57.52)", "addition NE north bays (y'=57.53..62.35) over enclosed ground wall", "N tip service block and blind east part of addition NW face"],
+      "matched_render": "north / northeast / c_add_north"
+    },
+    {
+      "id": "W03",
+      "type": "elevated pre-addition webcam frame (Purdue ECN cam04, 2003-02-15)",
+      "camera_frame": [36.0, 96.0, 15.0], "camera_campus_xy": [-60.0, 295.0],
+      "aim_frame": [25.0, 28.0, 7.0], "heading_deg": 155, "lens_mm_35eq": 35, "aspect": "4:3",
+      "faces": ["1939 SW-wing courtyard face (9 bays, now inside Henson Atrium)", "pre-2002 1939 SE-wing courtyard face (12 bays)", "1939 head-block NE light-well notch face"],
+      "matched_render": null
+    },
+    {
+      "id": "I04",
+      "type": "interior photo (Purdue ChE Impact Winter 2007, p. 4, 'Robert T. Henson Atrium')",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["Robert T. Henson Atrium: 1939 brick courtyard wall & multi-pane windows on left, cantilevered white balconies/bridges with cable/glass/wood guardrails, 4 coffered skylight wells overhead"],
+      "matched_render": "int_atrium"
+    },
+    {
+      "id": "I05",
+      "type": "interior photo (Purdue ChE 2010-11 Year in Pictures, p. 58)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["Henson Atrium ground lobby: glass display cases, bright orange accent pier & cream horizontal-panel wall (I01 finish), large-grid terrazzo floor, open stair in background"],
+      "matched_render": "int_atrium"
+    },
+    {
+      "id": "I06",
+      "type": "interior photo (Purdue ChE 2012-13 Year in Pictures, p. 50, G014 Sept 2013 inauguration)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G014 Alan H. Fox Unit Operations Lab: straight open grey steel stair to level-1 gallery, vertical-baluster steel guardrails, cream walls, grey floor, black 3D Unistrut cages & distillation columns"],
+      "matched_render": "int_unitops"
+    },
+    {
+      "id": "I07",
+      "type": "interior photo (Purdue ChE 2011-12 Year in Pictures, p. 95, G014 high bay)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G014 Unit Operations Lab looking upward through black modular steel Unistrut cage grid, stainless/glass columns, and tall multi-lite NW curtain wall"],
+      "matched_render": "int_unitops"
+    },
+    {
+      "id": "I08",
+      "type": "interior photo (Purdue ChE Fall 2019 Newsletter, p. 28, Oct 22, 2004 Forney Hall dedication)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["G140 Dow Multimedia Auditorium (200 seats): curved raked seating tiers, continuous white fixed writing desks, dark upholstered chairs, 2 radial aisles, wood upper rear acoustic panels, stepped white ceiling"],
+      "matched_render": "int_auditorium"
+    },
+    {
+      "id": "I03",
+      "type": "interior photo (Purdue Davidson School of Chemical Engineering news, 2023-04-14 Li Separations Area dedication)",
+      "camera_frame": [29.1, 33.5, 1.6], "camera_campus_xy": null,
+      "aim_frame": [29.1, 43.7, 1.7], "heading_note": "in the ceilinged G lobby that opens off the Henson Atrium, looking NW (+y') at the research display on the G014 south wall (position estimate; the photo shows a suspended ceiling about 3 m up, so not under the skylight)",
+      "spaces": ["G lobby research display: white hexagon tiles, nine black banners with a gold band, Purdue P outline, silver title 'CHEMICAL ENGINEERING RESEARCH', subtitle 'PUSHING THE BOUNDARIES OF KNOWLEDGE', wood benches on steel frames, light floor, acoustic-tile ceiling"],
+      "matched_render": "int_lobby_display"
+    },
+    {
+      "id": "I01",
+      "type": "interior photo",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["cream full-height wall of horizontal panels with a loose cluster of small gold (textured) and black hexagons and a square two-tone orange pier (room not stated; placed on the Henson Atrium NW end wall as an estimate)"],
+      "matched_render": "int_atrium (far end of the view)"
+    },
+    {
+      "id": "I02",
+      "type": "interior photo",
+      "camera_frame": null, "camera_campus_xy": null,
+      "spaces": ["corridor (location not stated): purple-painted lower wall, large white pinboard of photos and posters, beige far wall with framed art, dark floor, suspended acoustic ceiling"],
+      "matched_render": "int_corridor_sw, int_corridor_se"
+    },
+    {
+      "id": "D07",
+      "type": "aerial (Esri World Imagery z19, 2x)",
+      "camera_frame": null, "camera_campus_xy": null,
+      "faces": ["all roofs in plan: 1939 hips, SE deck and units, atrium skylight strip, addition white roofs, penthouses, fan cluster"],
+      "matched_render": "roof (sp_render) and plan_* (render_extra)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
+  "collection": "Asset_hicks_library",
+  "object_count": 343,
+  "mesh_objects": 335,
+  "bounds_min": [
+    -20.25,
+    -14.760009765625,
+    -9.949999809265137
+  ],
+  "bounds_max": [
+    20.25,
+    14.759979248046875,
+    7.315000057220459
+  ],
+  "size_m": [
+    40.5,
+    29.519989013671875,
+    17.264999389648438
+  ],
+  "blender": "5.2.3 LTS"
+}

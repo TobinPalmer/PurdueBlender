@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+  "asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
+  "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+  "object_count": 37,
+  "mesh_objects": 36,
+  "bounds_min": [
+    -14.949999809265137,
+    -21.299999237060547,
+    0.0
+  ],
+  "bounds_max": [
+    14.890000343322754,
+    19.245336532592773,
+    10.640000343322754
+  ],
+  "size_m": [
+    29.84000015258789,
+    40.54533386230469,
+    10.640000343322754
+  ],
+  "blender": "5.2.3 LTS"
+}

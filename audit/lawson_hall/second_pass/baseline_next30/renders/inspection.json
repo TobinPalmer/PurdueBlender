@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/lawson_hall.blend",
+  "asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+  "collection": "Asset_lawson_hall",
+  "object_count": 619,
+  "mesh_objects": 616,
+  "bounds_min": [
+    -27.5,
+    -54.0,
+    -0.009999999776482582
+  ],
+  "bounds_max": [
+    27.5,
+    54.0,
+    19.0
+  ],
+  "size_m": [
+    55.0,
+    108.0,
+    19.010000228881836
+  ],
+  "blender": "5.2.3 LTS"
+}

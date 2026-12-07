@@ -1,0 +1,281 @@
+{
+  "building_id": "math_sciences",
+  "revision": "r01",
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "reviewer": "Math Sciences Independent Reviewer r01 (primary, exterior-only mode, brief 1.6)",
+  "generated": "2026-12-07",
+  "frame": "asset local frame: +x east, +y north, metres (local = campus XY - (-181.12, -126.905); campus XY per modular/AGENTS.md). Long faces W (x -5.55) and E (x 17.35); central block x -2.60..14.40, y -28.40..14.75; side zones y -27.05..13.35",
+  "references_inspected": {
+    "PURDUE_EVENTS_EAST": {
+      "file": "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg",
+      "type": "modern colour photograph (Purdue Events), 1200x801",
+      "viewpoint": "own calibration (calib_ypr.py, 22 points): camera (40.0, -19.3, -0.5), yaw 160.2 deg, pitch 31.3 deg, roll -1.9 deg, f 528.5 px (15.9 mm / 36 mm), RMS 4.4 px; low wide-angle view of the whole E face",
+      "shows": "E long face F02-F09 (5 pairs + 2 single columns x 8), E crown from below, canopy, whole E ground storey (south core, open breezeway with columns, north lobby with precast walls and glass doors), south projection E face with steel stair and louvred door, north wing E face (pilasters, frieze)",
+      "inspected_by_reviewer": true
+    },
+    "FLICKR_4062109632": {
+      "file": "cache only (all rights reserved): cache/math_sciences/refs/flickr_4062109632_orig.jpg 2384x3526 and 1:1 crops",
+      "type": "colour photograph 2009-09-26 (owner-stated)",
+      "viewpoint": "own calibration (16 points): camera (-90.3, 42.9, 11.0), yaw -27.5 deg, pitch 3.5 deg, f 4455 px, RMS 7.8 px; elevated NW view",
+      "shows": "W long face whole (5 pairs + 2 single columns), central N face pair, W side-zone N end column, W crown (cornice band + solid light-grey metal screen with raised panels, precast drops; plain central brick above, no louvres), strip pane pattern (detail), feet and base belt, W canopy V-notch fascia, a square column under the W canopy, NW lobby precast wall with one window (tree-occluded)",
+      "inspected_by_reviewer": true
+    },
+    "HIST823": {
+      "file": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_823.jpg",
+      "type": "B&W photograph, undated (1960s-70s), 381x510",
+      "viewpoint": "own calibration: camera (47.24, -57.75, 1.7), heading 129.0 deg, lens 40.8 mm, shift (-0.068, 0.378), RMS 1.6 px",
+      "shows": "E face and central S face (historic state), S projection",
+      "inspected_by_reviewer": true,
+      "historic": true
+    },
+    "HIST824": {
+      "file": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_824.jpg",
+      "type": "architect's design illustration, undated, 618x510",
+      "viewpoint": "own calibration with eye height fixed at 1.7 m: camera (-96.7, 14.0, 1.7), heading -8.9 deg, lens 40 mm, RMS 2.3 px (not a strict perspective)",
+      "shows": "W face design intent (louvre band, glazed lobby) - superseded by FLICKR for the current crown and ground storey",
+      "inspected_by_reviewer": true,
+      "design_intent_only": true
+    },
+    "STATS": {
+      "file": "research/second_pass/buildings/math_sciences/sources/purdue_statistics_math_building.jpg",
+      "type": "modern colour photograph, 196x258",
+      "viewpoint": "own calibration: camera (-26.7, -36.5, 1.7), yaw 49.9 deg, pitch 15.0 deg, lens 44.8 mm, RMS 0.73 px",
+      "shows": "W face S half, W side-zone S end, strip pane tones (predates the SW block)",
+      "inspected_by_reviewer": true
+    },
+    "GIO_ORTHO_2023": {
+      "file": "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg",
+      "type": "IndianaMap 6-inch orthophoto 2023 (EPSG:3857 bbox in cache/math_sciences/refs/indiana_gio_ortho_meta.json)",
+      "viewpoint": "near-vertical; tower roof displaced about 7-8 m north by relief",
+      "shows": "whole roof plan: side zones, central roof cross bands, plant strip x 3.9-7.5 with a dark box at its north end, south projection roof (two white units + dark west bay), SW block raised box, NW vestibule, canopy V-notches",
+      "inspected_by_reviewer": true,
+      "reviewer_sheet": "cmp_gio2023_roof.jpg (warped to the local frame)"
+    },
+    "BOT2022_EXB": {
+      "file": "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+      "type": "Board of Trustees 2022 Exhibit B floor plan (F3)",
+      "shows": "tower plan: window positions on both long faces, symmetric canopy V-notches W and E, ground passage",
+      "inspected_by_reviewer": true
+    },
+    "RCAC2024_NEWS": {
+      "file": "audit/math_sciences/second_pass/sources/rcac_6807_ground_plan_2024.jpg",
+      "type": "RCAC 2024 news ground-level plan graphic",
+      "shows": "ground level data-centre layout; supports the breezeway/lobby division",
+      "inspected_by_reviewer": true
+    },
+    "BRNG_DJI_0529": {
+      "file": "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg (+ cache dji_0527_math_top_crop.jpg)",
+      "type": "drone photographs (c. 2020s)",
+      "shows": "SW block exists: precast, exterior stair, raised box with a door; S projection roof; penthouse top",
+      "inspected_by_reviewer": true
+    },
+    "PURDUE_ALUMNUS_2019": {
+      "file": "not stored (cited in reference_index.json)",
+      "type": "magazine photograph c. 2019",
+      "shows": "breezeway under the tower: soffit downlights, square precast columns",
+      "inspected_by_reviewer": true
+    },
+    "OEP_MATH": {
+      "type": "Purdue OEP building page (text)",
+      "shows": "10 floors above ground plus 2 below; ground floor/basement below grade",
+      "inspected_by_reviewer": true
+    },
+    "RCAC2026": {
+      "file": "research/second_pass/buildings/math_sciences/sources/math_dc_showcase_window_progress_2026-08.png",
+      "type": "interior photograph",
+      "shows": "interior ground-floor hallway showcase window (no exterior geometry; discrepancy #15 closed)",
+      "inspected_by_reviewer": true
+    },
+    "LIDAR2018": {
+      "type": "airborne LiDAR 2018-04-20",
+      "shows": "heights: central coping 37.1, side zones ~33.0-33.4, continuous side-zone element top ~35.5, penthouse 40.5, E canopy low returns to x ~19.6",
+      "inspected_by_reviewer": "values from the modeler's evidence notes, cross-checked against HIST823/FLICKR geometry"
+    },
+    "GIS": {
+      "file": "audit/math_sciences/second_pass/research/footprint_local.json",
+      "shows": "50-vertex ring; bounds x -18.815..17.872, y -33.961..33.805",
+      "inspected_by_reviewer": true
+    }
+  },
+  "own_searches": [
+    {
+      "query": "Wikimedia Commons full text 'Mathematical Sciences Building Purdue' / 'Math Building Purdue'",
+      "result": "no relevant file"
+    },
+    {
+      "query": "Wikimedia Commons geosearch 250 m around 40.426204,-86.915863",
+      "result": "no files"
+    },
+    {
+      "query": "search_web: Purdue Mathematical Sciences Building exterior photo (2 queries)",
+      "result": "no new usable exterior photograph beyond the research-lead sources"
+    },
+    {
+      "query": "stat.purdue.edu image scan",
+      "result": "same photograph as STATS"
+    },
+    {
+      "query": "re-inspection of the research-lead sources added in commit 8e6675e5 (EVENTS, FLICKR original, BOT2022, RCAC 6807, GIO 2023, DJI, Alumnus, OEP)",
+      "result": "all inspected and independently calibrated/warped where geometric (EVENTS, FLICKR, GIO); findings in result.json"
+    },
+    {
+      "query": "search_web: 'Purdue Mathematical Sciences Building MATH north entrance photo University Street' (2026-12-07, resumed session)",
+      "result": "no new usable exterior photograph (only map/street-view pointers); north wing N/W faces stay unseen"
+    }
+  ],
+  "coverage": [
+    {
+      "face": "W long face upper floors F02-F09",
+      "refs": [
+        "FLICKR_4062109632 (whole face, colour, 1:1 detail)",
+        "STATS",
+        "HIST824 (design)"
+      ],
+      "level": "good",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "E long face upper floors F02-F09",
+      "refs": [
+        "PURDUE_EVENTS_EAST (whole face, colour)",
+        "HIST823 (historic)"
+      ],
+      "level": "good",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "Central S face (pair F02-F10)",
+      "refs": [
+        "HIST823",
+        "STATS (edge)",
+        "BRNG_DJI_0529"
+      ],
+      "level": "adequate",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "Central N face (pair F02-F10)",
+      "refs": [
+        "FLICKR_4062109632 (upper part; lower rows tree-occluded)"
+      ],
+      "level": "adequate",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "Side-zone S ends",
+      "refs": [
+        "HIST823 (E one)",
+        "STATS (W one)"
+      ],
+      "level": "adequate",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "Side-zone N ends",
+      "refs": [
+        "FLICKR_4062109632 (W one)"
+      ],
+      "level": "W adequate; E side-zone N end unseen",
+      "gap_reduces_points": true
+    },
+    {
+      "face": "Crown: cornice band, drops, side-zone screen, central upper walls",
+      "refs": [
+        "FLICKR_4062109632 (W, 1:1)",
+        "PURDUE_EVENTS_EAST (E from below)",
+        "LIDAR2018 (35.5 m top)"
+      ],
+      "level": "good (W); E consistent",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "Roof (central roof, plant strip/penthouse, side-zone roofs, projections)",
+      "refs": [
+        "GIO_ORTHO_2023",
+        "AERIAL_Z20",
+        "LIDAR2018",
+        "BRNG_DJI_0527"
+      ],
+      "level": "good in plan; penthouse wall material unverified",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "E ground storey (south core, breezeway, north lobby)",
+      "refs": [
+        "PURDUE_EVENTS_EAST",
+        "PURDUE_ALUMNUS_2019",
+        "BOT2022_EXB",
+        "RCAC2024_NEWS"
+      ],
+      "level": "good",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "W ground storey (NW vestibule, north lobby, breezeway, south core)",
+      "refs": [
+        "FLICKR_4062109632 (largely tree-occluded: column under canopy, NW precast wall with window)",
+        "BOT2022_EXB (plan)",
+        "PURDUE_ALUMNUS_2019 (see-through breezeway)"
+      ],
+      "level": "partial: breezeway confirmed, W lobby doors/glazing unseen",
+      "gap_reduces_points": true
+    },
+    {
+      "face": "South projection",
+      "refs": [
+        "PURDUE_EVENTS_EAST (E face: steel stair, upper door, louvred door)",
+        "HIST823",
+        "GIO_ORTHO_2023 (roof units)",
+        "LIDAR2018"
+      ],
+      "level": "good for E face and roof; S face partial",
+      "gap_reduces_points": false
+    },
+    {
+      "face": "SW block",
+      "refs": [
+        "BRNG_DJI_0529 (aerial SW)",
+        "GIO_ORTHO_2023",
+        "GIS"
+      ],
+      "level": "massing, stair and raised door box adequate; S/W faces at eye level unseen",
+      "gap_reduces_points": true
+    },
+    {
+      "face": "North wing",
+      "refs": [
+        "PURDUE_EVENTS_EAST (E face: brick, pilaster recesses, frieze)",
+        "GIO_ORTHO_2023",
+        "LIDAR2018",
+        "GIS"
+      ],
+      "level": "E face good; N and W faces unseen",
+      "gap_reduces_points": true
+    },
+    {
+      "face": "Materials / colours",
+      "refs": [
+        "PURDUE_EVENTS_EAST (sunlit E)",
+        "FLICKR_4062109632 (W, screen colour)",
+        "STATS",
+        "GIO_ORTHO_2023 (roof)"
+      ],
+      "level": "good",
+      "gap_reduces_points": false
+    }
+  ],
+  "resolved_conflicts": [
+    "STATS vs SW block: STATS predates the SW block (DJI 0529 shows it); no conflict with the current state.",
+    "HIST824 louvre band and glazed lobby are historic design intent; FLICKR (2009) and EVENTS show the current solid crown screen and open breezeway.",
+    "RCAC2026 'showcase window' is an interior ground-floor hallway window (discrepancy #15 closed without deduction).",
+    "The modeler's reference_index claim that STATS shows the SW projection is incorrect (it predates it)."
+  ],
+  "remaining_gaps": [
+    "E side-zone N end face",
+    "north wing N and W faces",
+    "SW block S and W faces at eye level",
+    "W north-lobby ground storey doors/glazing",
+    "penthouse wall material"
+  ],
+  "summary": "Coverage is now good for both long faces (FLICKR W, EVENTS E), the crown, the E ground storey and the roof (GIO 2023). Small gaps remain on the north wing N/W faces, the E side-zone N end, the SW block S/W faces and the W lobby; these cost 0.05 under windows/openings (unverifiable openings). Historic sources (HIST823, HIST824) are superseded where modern photos disagree."
+}

@@ -1,0 +1,4663 @@
+{
+"note": "for each scheduled opening, rays cast inward along the face normal from 1 m outside the outer wall line at mid-height of the opening (u fractions 0.1/0.3/0.5/0.7/0.9). 'first' = first hit of any kind (object, material, depth behind the outer wall line, glass?) - shows whether the opening exists in the asset; 'behind' = first non-glass hit deeper than 0.45 m.",
+"openings": [
+{
+"face": "SB_E",
+"k": 1,
+"kind": "strip",
+"n": 16,
+"u0": 0.95,
+"u1": 24.906,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 3.346,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_12",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 11.43
+}
+},
+{
+"u": 8.137,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_02",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.8
+}
+},
+{
+"u": 12.928,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_02",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.86
+}
+},
+{
+"u": 17.719,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_02",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.92
+}
+},
+{
+"u": 22.51,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+}
+]
+},
+{
+"face": "SB_E",
+"k": 2,
+"kind": "strip",
+"n": 16,
+"u0": 0.95,
+"u1": 24.906,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 3.346,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.6
+}
+},
+{
+"u": 8.137,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.58
+}
+},
+{
+"u": 12.928,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.65
+}
+},
+{
+"u": 17.719,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.9
+}
+},
+{
+"u": 22.51,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.88
+}
+}
+]
+},
+{
+"face": "SB_E",
+"k": 3,
+"kind": "strip",
+"n": 16,
+"u0": 0.95,
+"u1": 24.906,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 3.346,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.6
+}
+},
+{
+"u": 8.137,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.58
+}
+},
+{
+"u": 12.928,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.65
+}
+},
+{
+"u": 17.719,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.9
+}
+},
+{
+"u": 22.51,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.88
+}
+}
+]
+},
+{
+"face": "SB_E",
+"k": 4,
+"kind": "strip",
+"n": 16,
+"u0": 0.95,
+"u1": 24.906,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 3.346,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.6
+}
+},
+{
+"u": 8.137,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.58
+}
+},
+{
+"u": 12.928,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.65
+}
+},
+{
+"u": 17.719,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.9
+}
+},
+{
+"u": 22.51,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.88
+}
+}
+]
+},
+{
+"face": "CH_A",
+"k": 1,
+"kind": "strip",
+"n": 5,
+"u0": 1.2674,
+"u1": 7.2674,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 1.867,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_03",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.11
+}
+},
+{
+"u": 3.067,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_03",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.53
+}
+},
+{
+"u": 4.267,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_03",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.95
+}
+},
+{
+"u": 5.467,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 7.48
+}
+},
+{
+"u": 6.667,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_09_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 11.7
+}
+}
+]
+},
+{
+"face": "CH_A",
+"k": 2,
+"kind": "strip",
+"n": 5,
+"u0": 0.0,
+"u1": 7.5847,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 0.758,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 1.26
+}
+},
+{
+"u": 2.275,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.15
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.13
+}
+},
+{
+"u": 5.309,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.33
+}
+},
+{
+"u": 6.826,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.66
+}
+}
+]
+},
+{
+"face": "CH_A",
+"k": 3,
+"kind": "strip",
+"n": 5,
+"u0": 0.0,
+"u1": 7.5847,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 0.758,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 1.26
+}
+},
+{
+"u": 2.275,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.15
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.13
+}
+},
+{
+"u": 5.309,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.33
+}
+},
+{
+"u": 6.826,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.66
+}
+}
+]
+},
+{
+"face": "CH_A",
+"k": 4,
+"kind": "strip",
+"n": 5,
+"u0": 0.0,
+"u1": 7.5847,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 0.758,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 1.26
+}
+},
+{
+"u": 2.275,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.15
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.13
+}
+},
+{
+"u": 5.309,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.33
+}
+},
+{
+"u": 6.826,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.66
+}
+}
+]
+},
+{
+"face": "D",
+"k": 2,
+"kind": "strip",
+"n": 4,
+"u0": 20.53,
+"u1": 27.2604,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 21.203,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 22.549,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 23.895,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.61
+}
+},
+{
+"u": 25.241,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.61
+}
+},
+{
+"u": 26.587,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.6
+}
+}
+]
+},
+{
+"face": "D",
+"k": 3,
+"kind": "strip",
+"n": 11,
+"u0": 11.405,
+"u1": 27.2604,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 12.991,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.46
+}
+},
+{
+"u": 16.162,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.27
+}
+},
+{
+"u": 19.333,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 0.93
+}
+},
+{
+"u": 22.504,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 25.675,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_Door_05",
+"mat": "KNOY_Interior_Door_Neutral_Estimate",
+"depth": 4.65
+}
+}
+]
+},
+{
+"face": "D",
+"k": 4,
+"kind": "strip",
+"n": 17,
+"u0": 2.283,
+"u1": 27.2604,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 4.781,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.43
+}
+},
+{
+"u": 9.776,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.37
+}
+},
+{
+"u": 14.772,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 0.58
+}
+},
+{
+"u": 19.767,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.54
+}
+},
+{
+"u": 24.763,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.61
+}
+}
+]
+},
+{
+"face": "ENT",
+"k": 1,
+"kind": "strip",
+"n": 5,
+"u0": 0.216,
+"u1": 4.516,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 0.646,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.51
+}
+},
+{
+"u": 1.506,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.51
+}
+},
+{
+"u": 2.366,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Shaft_CMU",
+"mat": "KNOY2_CMU_Painted",
+"depth": 17.7
+}
+},
+{
+"u": 3.226,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Doors",
+"mat": "KNOY2_Aluminium_Silver",
+"depth": 17.76
+}
+},
+{
+"u": 4.086,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Shaft_CMU",
+"mat": "KNOY2_CMU_Painted",
+"depth": 17.72
+}
+}
+]
+},
+{
+"face": "ENT",
+"k": 1,
+"kind": "porch",
+"n": 1,
+"u0": 7.1164,
+"u1": 11.7164,
+"z0": 0.45,
+"z1": 3.4,
+"samples": [
+{
+"u": 7.576,
+"first": {
+"obj": "KNOY2_Entrance_Storefront_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 2.65,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.57
+}
+},
+{
+"u": 8.496,
+"first": {
+"obj": "KNOY2_Entrance_Storefront_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 2.65,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.57
+}
+},
+{
+"u": 9.416,
+"first": {
+"obj": "KNOY2_Entrance_Storefront_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 2.61,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Entrance_Storefront_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 2.61
+}
+},
+{
+"u": 10.336,
+"first": {
+"obj": "KNOY2_Entrance_Storefront_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 2.65,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.59
+}
+},
+{
+"u": 11.256,
+"first": {
+"obj": "KNOY2_Entrance_Storefront_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 2.65,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 19.6
+}
+}
+]
+},
+{
+"face": "SED",
+"k": 1,
+"kind": "strip",
+"n": 18,
+"u0": 3.41,
+"u1": 16.51,
+"z0": 1.7,
+"z1": 2.75,
+"samples": [
+{
+"u": 4.72,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 36.36
+}
+},
+{
+"u": 7.34,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_17_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.06
+}
+},
+{
+"u": 9.96,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_24",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.82
+}
+},
+{
+"u": 12.58,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_17_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.0
+}
+},
+{
+"u": 15.2,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_05",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.98
+}
+}
+]
+},
+{
+"face": "NE14",
+"k": 1,
+"kind": "strip",
+"n": 4,
+"u0": 1.969,
+"u1": 7.569,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.529,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 3.649,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 17.11
+}
+},
+{
+"u": 4.769,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 5.889,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 7.009,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+}
+]
+},
+{
+"face": "NE14",
+"k": 2,
+"kind": "strip",
+"n": 4,
+"u0": 1.969,
+"u1": 7.569,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 2.529,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.2
+}
+},
+{
+"u": 3.649,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.21
+}
+},
+{
+"u": 4.769,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.15
+}
+},
+{
+"u": 5.889,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.97
+}
+},
+{
+"u": 7.009,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.13
+}
+}
+]
+},
+{
+"face": "NE14",
+"k": 3,
+"kind": "strip",
+"n": 4,
+"u0": 1.969,
+"u1": 7.569,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 2.529,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.2
+}
+},
+{
+"u": 3.649,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.21
+}
+},
+{
+"u": 4.769,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.15
+}
+},
+{
+"u": 5.889,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.97
+}
+},
+{
+"u": 7.009,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.13
+}
+}
+]
+},
+{
+"face": "NE14",
+"k": 4,
+"kind": "strip",
+"n": 4,
+"u0": 1.969,
+"u1": 7.569,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 2.529,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.2
+}
+},
+{
+"u": 3.649,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.21
+}
+},
+{
+"u": 4.769,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.15
+}
+},
+{
+"u": 5.889,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 15.97
+}
+},
+{
+"u": 7.009,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.13
+}
+}
+]
+},
+{
+"face": "NE16",
+"k": 1,
+"kind": "strip",
+"n": 4,
+"u0": 1.6701,
+"u1": 7.2701,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.23,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.56
+}
+},
+{
+"u": 3.35,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.64
+}
+},
+{
+"u": 4.47,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.71
+}
+},
+{
+"u": 5.59,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Illustrative_Door_26",
+"mat": "KNOY_Illustrative_Door_Leaf_Estimate",
+"depth": 7.83
+}
+},
+{
+"u": 6.71,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.86
+}
+}
+]
+},
+{
+"face": "NE16",
+"k": 2,
+"kind": "strip",
+"n": 4,
+"u0": 1.6701,
+"u1": 7.2701,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 2.23,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.78
+}
+},
+{
+"u": 3.35,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.84
+}
+},
+{
+"u": 4.47,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.9
+}
+},
+{
+"u": 5.59,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.96
+}
+},
+{
+"u": 6.71,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.03
+}
+}
+]
+},
+{
+"face": "NE16",
+"k": 3,
+"kind": "strip",
+"n": 4,
+"u0": 1.6701,
+"u1": 7.2701,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 2.23,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.78
+}
+},
+{
+"u": 3.35,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.84
+}
+},
+{
+"u": 4.47,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.9
+}
+},
+{
+"u": 5.59,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.96
+}
+},
+{
+"u": 6.71,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.03
+}
+}
+]
+},
+{
+"face": "NE18",
+"k": 1,
+"kind": "strip",
+"n": 4,
+"u0": 1.6535,
+"u1": 7.2535,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.213,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.56
+}
+},
+{
+"u": 3.333,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_26",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.66
+}
+},
+{
+"u": 4.454,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_06",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.56
+}
+},
+{
+"u": 5.573,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_06",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.67
+}
+},
+{
+"u": 6.694,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_06",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.78
+}
+}
+]
+},
+{
+"face": "NE18",
+"k": 2,
+"kind": "strip",
+"n": 4,
+"u0": 1.6535,
+"u1": 7.2535,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 2.213,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.88
+}
+},
+{
+"u": 3.333,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 30.45
+}
+},
+{
+"u": 4.454,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.82
+}
+},
+{
+"u": 5.573,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.91
+}
+},
+{
+"u": 6.694,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.23
+}
+}
+]
+},
+{
+"face": "NE20",
+"k": 1,
+"kind": "strip",
+"n": 4,
+"u0": 1.7802,
+"u1": 7.3802,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.34,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_24",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 9.51
+}
+},
+{
+"u": 3.46,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Illustrative_Door_14",
+"mat": "KNOY_Illustrative_Door_Leaf_Estimate",
+"depth": 33.65
+}
+},
+{
+"u": 4.58,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_04",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 27.28
+}
+},
+{
+"u": 5.7,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Lobby_Brick_Walls_And_Piers",
+"mat": "KNOY2_Brick_RedBrown",
+"depth": 27.26
+}
+},
+{
+"u": 6.82,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Lobby_Brick_Walls_And_Piers",
+"mat": "KNOY2_Brick_RedBrown",
+"depth": 26.26
+}
+}
+]
+},
+{
+"face": "J19",
+"k": 1,
+"kind": "door",
+"n": 2,
+"u0": 0.9664,
+"u1": 2.7664,
+"z0": 0.45,
+"z1": 2.7,
+"samples": [
+{
+"u": 1.146,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 18.69
+}
+},
+{
+"u": 1.506,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 18.69
+}
+},
+{
+"u": 1.866,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 18.69
+}
+},
+{
+"u": 2.226,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 18.69
+}
+},
+{
+"u": 2.586,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 18.7
+}
+}
+]
+},
+{
+"face": "W_3_4",
+"k": 1,
+"kind": "strip",
+"n": 10,
+"u0": 1.0,
+"u1": 16.1916,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.519,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.24
+}
+},
+{
+"u": 5.557,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.26
+}
+},
+{
+"u": 8.596,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.29
+}
+},
+{
+"u": 11.634,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.31
+}
+},
+{
+"u": 14.672,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.34
+}
+}
+]
+},
+{
+"face": "W_8_9",
+"k": 1,
+"kind": "strip",
+"n": 6,
+"u0": 1.0,
+"u1": 10.3052,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 1.931,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_22_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.58
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 11.5
+}
+},
+{
+"u": 5.653,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.34
+}
+},
+{
+"u": 7.514,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_24_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 14.76
+}
+},
+{
+"u": 9.375,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.04
+}
+}
+]
+},
+{
+"face": "NW_9_10",
+"k": 1,
+"kind": "strip",
+"n": 2,
+"u0": 1.0,
+"u1": 4.4176,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 1.342,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.46
+}
+},
+{
+"u": 2.025,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.46
+}
+},
+{
+"u": 2.709,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 3.78
+}
+},
+{
+"u": 3.392,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.46
+}
+},
+{
+"u": 4.076,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Illustrative_Door_21",
+"mat": "KNOY_Illustrative_Door_Leaf_Estimate",
+"depth": 13.51
+}
+}
+]
+},
+{
+"face": "W_3_4",
+"k": 2,
+"kind": "strip",
+"n": 10,
+"u0": 1.0,
+"u1": 16.1916,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 2.519,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.54
+}
+},
+{
+"u": 5.557,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.81
+}
+},
+{
+"u": 8.596,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Shaft_CMU",
+"mat": "KNOY2_CMU_Painted",
+"depth": 9.02
+}
+},
+{
+"u": 11.634,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 14.07
+}
+},
+{
+"u": 14.672,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.14
+}
+}
+]
+},
+{
+"face": "W_8_9",
+"k": 2,
+"kind": "strip",
+"n": 6,
+"u0": 1.0,
+"u1": 10.3052,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 1.931,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.32
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.3
+}
+},
+{
+"u": 5.653,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.63
+}
+},
+{
+"u": 7.514,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.61
+}
+},
+{
+"u": 9.375,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.24
+}
+}
+]
+},
+{
+"face": "NW_9_10",
+"k": 2,
+"kind": "strip",
+"n": 2,
+"u0": 1.0,
+"u1": 4.4176,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 1.342,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.22
+}
+},
+{
+"u": 2.025,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_Door_11",
+"mat": "KNOY_Interior_Door_Neutral_Estimate",
+"depth": 2.59
+}
+},
+{
+"u": 2.709,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.84
+}
+},
+{
+"u": 3.392,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.15
+}
+},
+{
+"u": 4.076,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 0.46
+}
+}
+]
+},
+{
+"face": "W_3_4",
+"k": 3,
+"kind": "strip",
+"n": 10,
+"u0": 1.0,
+"u1": 16.1916,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 2.519,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.54
+}
+},
+{
+"u": 5.557,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.81
+}
+},
+{
+"u": 8.596,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Shaft_CMU",
+"mat": "KNOY2_CMU_Painted",
+"depth": 9.02
+}
+},
+{
+"u": 11.634,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 14.07
+}
+},
+{
+"u": 14.672,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.14
+}
+}
+]
+},
+{
+"face": "W_8_9",
+"k": 3,
+"kind": "strip",
+"n": 6,
+"u0": 1.0,
+"u1": 10.3052,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 1.931,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.32
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.3
+}
+},
+{
+"u": 5.653,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.63
+}
+},
+{
+"u": 7.514,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.61
+}
+},
+{
+"u": 9.375,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.24
+}
+}
+]
+},
+{
+"face": "NW_9_10",
+"k": 3,
+"kind": "strip",
+"n": 2,
+"u0": 1.0,
+"u1": 4.4176,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 1.342,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.22
+}
+},
+{
+"u": 2.025,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_Door_11",
+"mat": "KNOY_Interior_Door_Neutral_Estimate",
+"depth": 2.59
+}
+},
+{
+"u": 2.709,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.84
+}
+},
+{
+"u": 3.392,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.15
+}
+},
+{
+"u": 4.076,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 0.46
+}
+}
+]
+},
+{
+"face": "W_3_4",
+"k": 4,
+"kind": "strip",
+"n": 10,
+"u0": 1.0,
+"u1": 16.1916,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 2.519,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 2.54
+}
+},
+{
+"u": 5.557,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.81
+}
+},
+{
+"u": 8.596,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Elevator_Shaft_CMU",
+"mat": "KNOY2_CMU_Painted",
+"depth": 9.02
+}
+},
+{
+"u": 11.634,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 14.672,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.14
+}
+}
+]
+},
+{
+"face": "W_8_9",
+"k": 4,
+"kind": "strip",
+"n": 6,
+"u0": 1.0,
+"u1": 10.3052,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 1.931,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.32
+}
+},
+{
+"u": 3.792,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.3
+}
+},
+{
+"u": 5.653,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.63
+}
+},
+{
+"u": 7.514,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.61
+}
+},
+{
+"u": 9.375,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.24
+}
+}
+]
+},
+{
+"face": "NW_9_10",
+"k": 4,
+"kind": "strip",
+"n": 2,
+"u0": 1.0,
+"u1": 4.4176,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 1.342,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.22
+}
+},
+{
+"u": 2.025,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_Door_11",
+"mat": "KNOY_Interior_Door_Neutral_Estimate",
+"depth": 2.59
+}
+},
+{
+"u": 2.709,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.84
+}
+},
+{
+"u": 3.392,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.15
+}
+},
+{
+"u": 4.076,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 0.46
+}
+}
+]
+},
+{
+"face": "W_4_Pw",
+"k": 2,
+"kind": "strip",
+"n": 5,
+"u0": 0.8,
+"u1": 8.4642,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 1.566,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.77
+}
+},
+{
+"u": 3.099,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.0
+}
+},
+{
+"u": 4.632,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 6.165,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.66
+}
+},
+{
+"u": 7.698,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.63
+}
+}
+]
+},
+{
+"face": "W_4_Pw",
+"k": 3,
+"kind": "strip",
+"n": 5,
+"u0": 0.8,
+"u1": 8.4642,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 1.566,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.77
+}
+},
+{
+"u": 3.099,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.0
+}
+},
+{
+"u": 4.632,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 6.165,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.66
+}
+},
+{
+"u": 7.698,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.63
+}
+}
+]
+},
+{
+"face": "W_4_Pw",
+"k": 4,
+"kind": "strip",
+"n": 5,
+"u0": 0.8,
+"u1": 8.4642,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 1.566,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.77
+}
+},
+{
+"u": 3.099,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.0
+}
+},
+{
+"u": 4.632,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.96
+}
+},
+{
+"u": 6.165,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.66
+}
+},
+{
+"u": 7.698,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.63
+}
+}
+]
+},
+{
+"face": "NW_13_14",
+"k": 1,
+"kind": "door",
+"n": 2,
+"u0": 1.5,
+"u1": 3.3,
+"z0": 0.45,
+"z1": 2.7,
+"samples": [
+{
+"u": 1.68,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.53
+}
+},
+{
+"u": 2.04,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.53
+}
+},
+{
+"u": 2.4,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.53
+}
+},
+{
+"u": 2.76,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_25_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 9.07
+}
+},
+{
+"u": 3.12,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_06",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 13.93
+}
+}
+]
+},
+{
+"face": "NW_13_14",
+"k": 1,
+"kind": "strip",
+"n": 11,
+"u0": 4.3,
+"u1": 20.6533,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 5.935,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 36.38
+}
+},
+{
+"u": 9.206,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 8.04
+}
+},
+{
+"u": 12.477,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.8
+}
+},
+{
+"u": 15.747,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_07",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 8.77
+}
+},
+{
+"u": 19.018,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 9.2
+}
+}
+]
+},
+{
+"face": "NW_13_14",
+"k": 2,
+"kind": "strip",
+"n": 13,
+"u0": 1.0,
+"u1": 20.6533,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 2.965,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.1
+}
+},
+{
+"u": 6.896,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 28.91
+}
+},
+{
+"u": 10.827,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.34
+}
+},
+{
+"u": 14.757,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.28
+}
+},
+{
+"u": 18.688,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 9.21
+}
+}
+]
+},
+{
+"face": "NW_13_14",
+"k": 3,
+"kind": "strip",
+"n": 13,
+"u0": 1.0,
+"u1": 20.6533,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 2.965,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.1
+}
+},
+{
+"u": 6.896,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 19.82
+}
+},
+{
+"u": 10.827,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.34
+}
+},
+{
+"u": 14.757,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.28
+}
+},
+{
+"u": 18.688,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 9.21
+}
+}
+]
+},
+{
+"face": "NW_13_14",
+"k": 4,
+"kind": "strip",
+"n": 13,
+"u0": 1.0,
+"u1": 20.6533,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 2.965,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.1
+}
+},
+{
+"u": 6.896,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 10.77
+}
+},
+{
+"u": 10.827,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.34
+}
+},
+{
+"u": 14.757,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 6.28
+}
+},
+{
+"u": 18.688,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 9.21
+}
+}
+]
+},
+{
+"face": "TW_11_12",
+"k": 1,
+"kind": "door",
+"n": 1,
+"u0": 0.9,
+"u1": 1.95,
+"z0": 0.45,
+"z1": 2.65,
+"samples": [
+{
+"u": 1.005,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.1
+}
+},
+{
+"u": 1.215,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.09
+}
+},
+{
+"u": 1.425,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.08
+}
+},
+{
+"u": 1.635,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.07
+}
+},
+{
+"u": 1.845,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_21_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 17.06
+}
+}
+]
+},
+{
+"face": "S",
+"k": 1,
+"kind": "strip",
+"n": 20,
+"u0": 1.0,
+"u1": 31.3493,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 4.035,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_17_AccessSide",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 55.42
+}
+},
+{
+"u": 10.105,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_00",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.8
+}
+},
+{
+"u": 16.175,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_00",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.91
+}
+},
+{
+"u": 22.245,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_00",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.01
+}
+},
+{
+"u": 28.314,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 6.14
+}
+}
+]
+},
+{
+"face": "S",
+"k": 2,
+"kind": "strip",
+"n": 20,
+"u0": 1.0,
+"u1": 31.3493,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 4.035,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 24.28
+}
+},
+{
+"u": 10.105,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.43
+}
+},
+{
+"u": 16.175,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.02
+}
+},
+{
+"u": 22.245,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.16
+}
+},
+{
+"u": 28.314,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.25
+}
+}
+]
+},
+{
+"face": "S",
+"k": 3,
+"kind": "strip",
+"n": 20,
+"u0": 1.0,
+"u1": 31.3493,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 4.035,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 24.28
+}
+},
+{
+"u": 10.105,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.43
+}
+},
+{
+"u": 16.175,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.02
+}
+},
+{
+"u": 22.245,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.16
+}
+},
+{
+"u": 28.314,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 4.25
+}
+}
+]
+},
+{
+"face": "S",
+"k": 4,
+"kind": "strip",
+"n": 16,
+"u0": 1.0,
+"u1": 24.7322,
+"z0": 14.81,
+"z1": 16.16,
+"samples": [
+{
+"u": 3.373,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 7.01
+}
+},
+{
+"u": 8.12,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.43
+}
+},
+{
+"u": 12.866,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.43
+}
+},
+{
+"u": 17.613,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.5
+}
+},
+{
+"u": 22.359,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L4_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.16
+}
+}
+]
+},
+{
+"face": "W3",
+"k": 1,
+"kind": "strip",
+"n": 8,
+"u0": 1.0,
+"u1": 12.4,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 2.14,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 4.42,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": null
+}
+},
+{
+"u": 6.7,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Structural_Columns_And_Core",
+"mat": "KNOY_Precast_Concrete",
+"depth": 3.8
+}
+},
+{
+"u": 8.98,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.79
+}
+},
+{
+"u": 11.26,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.8
+}
+}
+]
+},
+{
+"face": "W3",
+"k": 1,
+"kind": "strip",
+"n": 9,
+"u0": 18.22,
+"u1": 31.2,
+"z0": 1.4,
+"z1": 2.75,
+"samples": [
+{
+"u": 19.518,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.83
+}
+},
+{
+"u": 22.114,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.83
+}
+},
+{
+"u": 24.71,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.84
+}
+},
+{
+"u": 27.306,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.85
+}
+},
+{
+"u": 29.902,
+"first": {
+"obj": "KNOY2_Glazing_Glass",
+"mat": "KNOY2_Glass_BronzeTint",
+"depth": 0.15,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.86
+}
+}
+]
+},
+{
+"face": "W3",
+"k": 2,
+"kind": "strip",
+"n": 20,
+"u0": 1.0,
+"u1": 31.2,
+"z0": 5.87,
+"z1": 7.22,
+"samples": [
+{
+"u": 4.02,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.86
+}
+},
+{
+"u": 10.06,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.89
+}
+},
+{
+"u": 16.1,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.8
+}
+},
+{
+"u": 22.14,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.74
+}
+},
+{
+"u": 28.18,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L2_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.9
+}
+}
+]
+},
+{
+"face": "W3",
+"k": 3,
+"kind": "strip",
+"n": 20,
+"u0": 1.0,
+"u1": 31.2,
+"z0": 10.34,
+"z1": 11.69,
+"samples": [
+{
+"u": 4.02,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 1.86
+}
+},
+{
+"u": 10.06,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.89
+}
+},
+{
+"u": 16.1,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.8
+}
+},
+{
+"u": 22.14,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 3.74
+}
+},
+{
+"u": 28.18,
+"first": {
+"obj": "KNOY2_Glazing_Bronze_Frames",
+"mat": "KNOY2_Metal_DarkBronze",
+"depth": 0.1,
+"glass": true
+},
+"behind": {
+"hit": "KNOY_L3_TypicalPlan_InteriorPartitions",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 5.9
+}
+}
+]
+},
+{
+"face": "SWB_N",
+"k": 1,
+"kind": "overhead",
+"n": 1,
+"u0": 1.0,
+"u1": 4.0,
+"z0": 0.0,
+"z1": 3.6,
+"samples": [
+{
+"u": 1.3,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_OverheadDoor_Grey",
+"depth": 0.115,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 1.9,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_OverheadDoor_Grey",
+"depth": 0.115,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 2.5,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_OverheadDoor_Grey",
+"depth": 0.115,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 3.1,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_OverheadDoor_Grey",
+"depth": 0.115,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 3.7,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_OverheadDoor_Grey",
+"depth": 0.115,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+}
+]
+},
+{
+"face": "SWB_N",
+"k": 1,
+"kind": "door",
+"n": 1,
+"u0": 5.2,
+"u1": 6.15,
+"z0": 0.45,
+"z1": 2.65,
+"samples": [
+{
+"u": 5.295,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 5.485,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 5.675,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 5.865,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+},
+{
+"u": 6.055,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY2_Exterior_Brick_Walls",
+"mat": "KNOY2_Interior_Paint_Warm",
+"depth": 3.63
+}
+}
+]
+},
+{
+"face": "WB_W",
+"k": 1,
+"kind": "door",
+"n": 1,
+"u0": 1.5,
+"u1": 2.45,
+"z0": 0.45,
+"z1": 2.65,
+"samples": [
+{
+"u": 1.595,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 12.39
+}
+},
+{
+"u": 1.785,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 12.39
+}
+},
+{
+"u": 1.975,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 12.4
+}
+},
+{
+"u": 2.165,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 12.4
+}
+},
+{
+"u": 2.355,
+"first": {
+"obj": "KNOY2_Doors_Exterior",
+"mat": "KNOY2_Door_HollowMetal_Bronze",
+"depth": 0.13,
+"glass": false
+},
+"behind": {
+"hit": "KNOY_Ground_TracePartition_01",
+"mat": "KNOY_Ground_Painted_Partitions",
+"depth": 12.4
+}
+}
+]
+}
+]
+}

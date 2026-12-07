@@ -1,0 +1,86 @@
+# Wetherill Laboratory of Chemistry: second-pass handoff
+
+Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
+Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
+
+## State 2026-12-07 ~18:25Z (resumed after the 15:25Z reboot; split research mode since 17:37Z)
+
+- Asset on disk: still the r01 draft `847190a3...` (11.65 MB, committed in e1cece0; its fresh-open check is
+  `r01/fresh_open_check.json`). NOT the final r01: builder_src has edits not yet built - p2 darker red-brown brick
+  (photo sRGB ~118/47/37), p5 E court monitor as a 4-box ring curb outside the glass instead of the solid block (fix
+  attempt #1 for the black monitor panes seen in the r01_test4 cut plan; root cause NOT confirmed), render_extra
+  matched-view suns.
+- Also in builder_src since 18:00Z (assembled r01 builder 3615 lines; `tools/dry_run.py` OK, NOT built yet; the queued
+  session builds whatever is assembled when its slot starts): p6b lobby remodel per `audit/wetherill_lab/reference_commons.jpg`
+  (marble_dark cladding + piers instead of the oak wainscot, 2-step coffer with cove light strips, 8 glass-cylinder
+  pendants; the new `mat_marble` / `mat_reeded` node code has not run in Blender yet); p6a SE stair S7 from the 2006
+  plan hatch (hole (32.6, -20.075, 36.4, -17.825), walls y -20.175 and x 36.5, door y -18.95 in the x 29.6 corridor end
+  wall, room SEL removed from `rooms_of`; dry-run probe of the S7 box on floors 1-4: only stair/core/partition faces);
+  p6c3 corridor light runs shortened (strips poked 0.045 m through the x +-29.5 / y 19.6 end walls) + S7 landing lights.
+  The SW plan stair stays omitted: its mid-landings would cross the west window column at s 8.9 (y -20.11..-18.61).
+- The r01 build, fresh-open check, probe, monitor gate, render_extra (33 views, scale 0.6, 12 spp) and the official
+  sp_render set run in ONE Blender session: `tools/blender_session.py` (writes `r01/session_steps.json`), queued
+  17:52Z through run_blender with `--timeout 21600 --wait 28800` (queue ~23 deep, 5 slots). Logs:
+  `cache/.../session_r01.log`, `cache/.../session_r01_blender.log`. Afterwards: `tools/make_package.py r01 --skip-sp
+  --skip-extra --scale 0.6 --samples 12` (comparisons, before/after, render_meta.json) and the gate crop
+  `cache/.../renders/r01_gate/crop_monitor.png`.
+- If the session dies: read `r01/session_steps.json` (finished steps), stop any leftover
+  `run_blender.py --building wetherill...` python process, `assemble_builder.py r01`, relaunch (command in Builder).
+- Monitor gate: the session stops after the gate render if the mean display value in the monitor is < 0.10 (black).
+  Then find the root cause from the PROBE lines (object/material hit at the monitor points) and make fix attempt #2;
+  if that fails too, record both attempts instead of guessing again.
+- Research (brief 1.7): research lead `c89286f2-b2f6-4067-95d4-93a61be95db4` owns the dossier folder,
+  `second_pass/sources/` and `reference_index.json`; I commit with git_sync `--paths` only. Sent RESEARCH REQUEST 1-8.
+  RESEARCH READY 36dbbfc1: `research_report.md` (10 ranked gaps; top: east facade schedule; Commons/lobby finishes,
+  where first-pass `audit/wetherill_lab/reference_commons.jpg` shows dark burgundy veined stone piers, a stepped
+  coffered ceiling with cove light, pendants and a frosted-glass study counter, unlike r01's oak wainscot).
+- No reviewer started yet.
+- Lesson: to stop a queued Blender job, also stop the `run_blender.py --building wetherill...` python process.
+
+## Paused 2026-12-07 ~15:15Z (superseded)
+
+- CORRECTION to commit e1cece0's message ("unbuilt", "asset unchanged 65a3fff0"): that is wrong. Killing the
+  rebuild task stopped its PowerShell but not its run_blender child, which got a slot at ~15:11Z and completed the
+  build. The asset on disk (and committed in e1cece0) is the rebuilt r01 draft with all the edits listed below:
+  SHA `847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96`, 11.65 MB, 235 objects, 218 meshes,
+  369,956 faces, 77 materials, 0 libraries, 0 file images, min-z violations 0, bounds unchanged
+  (-39.33, -38.05, -0.62)..(39.37, 31.79, 22.60). Full build log:
+  `.git/next30/logs/blender_wetherill_laboratory_of_chemistry_20261207_100103_253592.log` (`build_r01e.log` in the
+  cache only has the slot-wait lines because its writer was killed).
+- Edits in this build (builder_src): p2 brighter interior paints, `lobby_light`, `plaster_warm`; p6b warm lobby
+  walls/panels/sconces, sculpture emission cap 1.0; p5 E court monitor deck = laylight with bars; p3b north recess row
+  D panel at col 3 and louvered brick vents under rows C/B/A; `tools/render_extra.py` matched cameras m_north_service /
+  m_northwest / m_northeast. change_log has bullets for them (SHA/MB placeholders still unfilled).
+- NOT done for 847190a3: cache copy (cache still holds only `assets/r01_65a3fff0a364.blend`, the previous draft),
+  fresh-open check (`r01/fresh_open_check.json` is still for 65a3fff0), quick renders (`renders/r01_test4` empty).
+- No reviewer subagent has been started (no review in flight).
+
+## State (2026-12-07 ~11:00Z, superseded by the pause entry above)
+
+- Phase: r01 built, being checked (fresh-open check + test renders), then the full r01 package and the primary review.
+- Base (first pass) SHA `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`; exact copy `cache/.../assets/base_e94d053c69ce.blend`.
+- r01 asset SHA `08372398488fd8496873ecec2728452204e0c2de349925ff5fb8f681ca83ad5c` (11.19 MB, 229 objects, 212 meshes, 342k faces, 71 materials, 0 libraries, 0 file images); cache copy `assets/r01_083723984884.blend`. If r01 is rebuilt before its review, the SHA/cache name change; check `change_log.md`.
+- Baseline: `baseline_next30/` (fresh-open check: 362 objects / 338 meshes, no libs, no external images; 13-view renders).
+- Research: `research_notes.md`, `reference_index.json` (28 sources), `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`, `sources/`, dossier README section "Second pass (Rossen batch)", `research/.../interior_layout.md`.
+- Cache: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\wetherill_laboratory_of_chemistry\` (refs/, web/, scripts/, assets/, renders/).
+
+## Builder
+
+- Source parts: `second_pass/tools/builder_src/` in order p1_core, p2_materials_mesh, p3a_facade_kit, p3b_faces, p4_pavilion, p5_cornice_roof_courts, p6a_interior_shell, p6b_interior_spaces, p6c1_lab_kit, p6c2_lab_fit, p6c3_rooms_corridors, p7_cleanup_main.
+- Assemble: `python audit/wetherill_laboratory_of_chemistry/second_pass/tools/assemble_builder.py rNN` -> `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py` (+ `_rNN.py` copy); runs static checks (exit 1 on problems).
+- Build: `python audit/second_pass_rossen_next30/tools/run_blender.py --building wetherill_laboratory_of_chemistry -- --python modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py -- --base <cache base copy> --out <ABS asset path>`.
+  The builder opens the base (SHA-checked), deletes the first-pass shell prefixes, rebuilds exterior + interior meshes by name, keeps/re-hangs the other first-pass objects (sculpture, rooftop units, Commons letters), checks bounds and z >= -0.62, purges and saves compressed.
+- Render helpers (never save): `tools/render_extra.py` (interior views, glazing/detail close-ups, plan/axo/section cutaways via in-memory bisect), `tools/contact_sheet.py`, `tools/probe_points.py` (ray probes at the monitor + overlap list).
+- One-slot session (current way): `python audit/second_pass_rossen_next30/tools/run_blender.py --building wetherill_laboratory_of_chemistry --timeout 21600 --wait 28800 --log <cache>\session_rNN_blender.log -- --python <ABS tools\blender_session.py> -- --rev rNN --scale 0.6 --samples 12 --gate-min 0.1`, then `python audit/wetherill_laboratory_of_chemistry/second_pass/tools/make_package.py rNN --prev <previous> --skip-sp --skip-extra --scale 0.6 --samples 12`.
+
+## Known deviations / open items
+
+- Basement not modelled (no evidence of plan; below grade).
+- SW and SE stairs of the plan not modelled (slots used by rooms SWL/SEL); candidate fix.
+- Bounds grew vs the first pass (x -39.33..39.37, y -38.05..31.79, z -0.62..22.60) because the facades follow the researched ring + 0.66 m cornice; footprint matches the research, explain in change log.
+
+## Next steps
+
+1. When the session ends: read the build/fresh/probe/gate lines, the new SHA, `r01/fresh_open_check.json` (must be for the new SHA), the check sheets; fix defects (a rebuild keeps the r01 name until it is reviewed).
+2. make_package r01, change_log r01 entry (SHA, MB, counts, cache copy, brick + monitor before/after), status.json, commit (`--paths`, own files).
+3. Primary review r01 (fresh reviewer, brief section 10 incl. the new rule 1 line), then fix findings + research answers -> r02.

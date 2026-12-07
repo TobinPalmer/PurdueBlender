@@ -1,0 +1,90 @@
+{
+ "_note": "Hicks Library second pass r03 (r02 builder + research answer 9: E joints, W wide-leaf door pair, N recess turf + drip strip, island position). Build + fresh-open check + reduced-cost renders (brief section 4 current load: phys23 at scale 2 / 10 samples, 8 close-ups at 900 px / 8 samples, 4 grade elevations at 10 samples, cuts at 8 samples; no default-collection set) in ONE Blender session (pipeline.py). Run: python audit/second_pass_rossen_next30/tools/run_blender.py --building hicks_library --timeout 7200 -- --python <WC>/audit/hicks_library/second_pass/tools/pipeline.py -- <this json>",
+ "steps": [
+  {
+   "name": "build",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/assets/base_3fc4a157b3ee.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/build_hicks_library_second_pass.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/r03/build_log.json"
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "fresh_open",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "argv": [
+    "Asset_hicks_library",
+    "Building_hicks_library",
+    "AssetRoot_hicks_library",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/r03/fresh_open.json"
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "mr_compare",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/r03/comparisons",
+    "--views",
+    "phys23,plan",
+    "--samples",
+    "10",
+    "--scale",
+    "2"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "mr_closeups",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/r03/closeups",
+    "--views",
+    "c_erecess2,c_eslot,w_elev,c_wslot,c_nrecess,s_elev,c_sslot,c_coping",
+    "--samples",
+    "8",
+    "--res",
+    "900"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "sp_grade",
+   "open": null,
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/r03/renders_grade",
+    "--views",
+    "east,west,north,south",
+    "--res",
+    "1100",
+    "--samples",
+    "10",
+    "--collection",
+    "HIKS_SP_Exterior"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "mr_cuts",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r03_cuts",
+    "--views",
+    "cut_x,cut_y,cut_z",
+    "--samples",
+    "8",
+    "--res",
+    "900"
+   ],
+   "stop_on_fail": false
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "images": [
+  [
+   "ME_R3_Indiana_2023_Orthophoto_FID857_Roof",
+   "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\complete_me\\indiana_current_orthophoto_me_r2.jpg",
+   true
+  ]
+ ],
+ "libraries": [],
+ "probes": {
+  "1932_pavilion_narrow_NE_row1": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 19.82
+  },
+  "1932_pavilion_narrow_NE_row2": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 19.82
+  },
+  "1932_pavilion_narrow_NE_basement": {
+   "obj": "ME_SP_1932_North_Wing_glass",
+   "mat": "ME_SP_Glass_BlueGray",
+   "dist": 20.2
+  },
+  "1932_pavilion_narrow_SW_row1": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 19.82
+  },
+  "1932_pavilion_narrow_SW_row2": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 19.82
+  },
+  "1932_pavilion_narrow_SW_basement": {
+   "obj": "ME_SP_1932_North_Wing_glass",
+   "mat": "ME_SP_Glass_BlueGray",
+   "dist": 20.2
+  },
+  "gw_portal_bay_centre_F2": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_portal_bay_centre_F3": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_portal_bay_NEthird_F2": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_portal_bay_NEthird_F3": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_portal_bay_SWthird_F2": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_portal_bay_SWthird_F3": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_corner_stub_F2": {
+   "obj": "ME_SP_Gatewood_glass",
+   "mat": "ME_SP_Glass_BlueGray",
+   "dist": 22.5
+  },
+  "gw_corner_stub_F3": {
+   "obj": "ME_SP_Gatewood_frame",
+   "mat": "ME_SP_Window_Frame_DarkBronze",
+   "dist": 22.44
+  },
+  "gw_corner_stub_F1": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "gw_bay_upper_F2": {
+   "obj": "ME_SP_Gatewood_glass",
+   "mat": "ME_SP_Glass_BlueGray",
+   "dist": 22.5
+  },
+  "gw_bay_upper_F3": {
+   "obj": "ME_SP_Gatewood_frame",
+   "mat": "ME_SP_Window_Frame_DarkBronze",
+   "dist": 22.44
+  },
+  "gw_bay_upper_F1": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 22.3
+  },
+  "1932_SW_end_v1.2_z6.0": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 12.0
+  },
+  "1932_SW_end_v1.2_z10.5": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 12.0
+  },
+  "1932_SW_end_v1.2_z14.0": {
+   "obj": "ME_SP_1932_North_Wing_brick_old",
+   "mat": "ME_SP_Brick_1930s_RedBrown",
+   "dist": 12.0
+  },
+  "1932_SW_end_v3.0_z6.0": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 8.12
+  },
+  "1932_SW_end_v3.0_z10.5": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 8.12
+  },
+  "1932_SW_end_v3.0_z14.0": {
+   "obj": "ME_SP_Gatewood_brick_gw",
+   "mat": "ME_SP_Brick_Gatewood_Red",
+   "dist": 8.12
+  }
+ },
+ "east_door_centre_uvz": [
+  69.2,
+  43.44,
+  1.55
+ ],
+ "east_door_ray": {
+  "obj": "ME_SP_1942_1948_East_Wing_stone",
+  "mat": "ME_SP_Limestone_Smooth",
+  "dist": 14.6
+ },
+ "name_0_uvz": [
+  54.07,
+  0.32,
+  5.0
+ ],
+ "name_1_uvz": [
+  54.07,
+  0.32,
+  4.7
+ ]
+}

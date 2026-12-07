@@ -1,0 +1,2042 @@
+{
+ "imported_at": "2026-12-07T00:19:52-05:00",
+ "source_root": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\readme-mackey-armstrong-haas-7a783b",
+ "source_second_pass_dir": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\readme-mackey-armstrong-haas-7a783b\\audit\\mechanical_engineering\\second_pass",
+ "source_file_count": 200,
+ "counts": {
+  "images_converted": 143,
+  "jpg_copied_unchanged": 10,
+  "copied_unchanged": 47,
+  "skipped": 0
+ },
+ "builder": {
+  "source": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\readme-mackey-armstrong-haas-7a783b\\modular\\buildings\\build_mechanical_engineering_second_pass.py",
+  "dest": "build_mechanical_engineering_second_pass_rossen_local_r5.py",
+  "sha256": "352e20d3ffeb7dcd2d6b1d712e987ee2d68b90b583f6f9c538d6f5727e3de189",
+  "bytes": 63103,
+  "source_mtime": "2026-10-30T17:24:08.985882"
+ },
+ "blend": {
+  "source": "C:\\Users\\gotse\\Documents\\PurdueBlender-rossen-1-30\\.claude\\worktrees\\readme-mackey-armstrong-haas-7a783b\\modular\\buildings\\mechanical_engineering.blend",
+  "dest": "rossen_local_r5_reference.blend",
+  "sha256": "3fdad4c3601eab430733d55ea3ebc51fa8489476b719a12ef92b41ed1eca5ef3",
+  "bytes": 1180849,
+  "dest_sha256": "3fdad4c3601eab430733d55ea3ebc51fa8489476b719a12ef92b41ed1eca5ef3",
+  "source_mtime": "2026-10-30T17:25:12.028977"
+ },
+ "files": [
+  {
+   "source": "README.md",
+   "dest": "README_source_local.md",
+   "action": "copied_unchanged",
+   "source_bytes": 4321,
+   "sha256": "475a11dd85ea0f8801b4a778db06a885ae12790564f9cfd2e7fdf917eea58830",
+   "note": "renamed so that README.md can hold the import provenance; content unchanged"
+  },
+  {
+   "source": "aerial_local_frame.png",
+   "dest": "aerial_local_frame.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    866,
+    700
+   ],
+   "source_bytes": 850462,
+   "dest_bytes": 121365
+  },
+  {
+   "source": "change_log.md",
+   "dest": "change_log.md",
+   "action": "copied_unchanged",
+   "source_bytes": 9767,
+   "sha256": "14598299ff283f9c4219ee1137b61ad9a8d4a6345d0557f0730e61a4b82b1b4f"
+  },
+  {
+   "source": "compare.py",
+   "dest": "compare.py",
+   "action": "copied_unchanged",
+   "source_bytes": 1267,
+   "sha256": "0628e587d4d890218258c610c8087cdced5bb9e805937d087426acfee3a98705"
+  },
+  {
+   "source": "comparison_pairs.json",
+   "dest": "comparison_pairs.json",
+   "action": "copied_unchanged",
+   "source_bytes": 643,
+   "sha256": "1a4257ee6f5fec33606fff7cab7b00b4e731691b0b25da99298672b4410dc6cc"
+  },
+  {
+   "source": "coverage_matrix.md",
+   "dest": "coverage_matrix.md",
+   "action": "copied_unchanged",
+   "source_bytes": 4211,
+   "sha256": "5fe3af5169dcb54b9c786f7d90a9bea6a01374d0553ad735c8b7a54e78f52d72"
+  },
+  {
+   "source": "derive_volumes.py",
+   "dest": "derive_volumes.py",
+   "action": "copied_unchanged",
+   "source_bytes": 6904,
+   "sha256": "aa6ea7c6c87e658a6c4fa7ac0d20d8d06879ae9373df1b77ba9f279976d4a44e"
+  },
+  {
+   "source": "discrepancy_checklist.md",
+   "dest": "discrepancy_checklist.md",
+   "action": "copied_unchanged",
+   "source_bytes": 4274,
+   "sha256": "77dea9e7f4c62719a0de150cbce40a7d99a5b71de82ca3f54cbb668f1be3f7b8"
+  },
+  {
+   "source": "lidar_compare.py",
+   "dest": "lidar_compare.py",
+   "action": "copied_unchanged",
+   "source_bytes": 4749,
+   "sha256": "f8b4da6b37526dcde77fbfa98afaae95025520acad95bf9ac652ba758b083ec6"
+  },
+  {
+   "source": "lidar_profiles.md",
+   "dest": "lidar_profiles.md",
+   "action": "copied_unchanged",
+   "source_bytes": 5754,
+   "sha256": "8e4660933442177dbf0fc903893ee49016580a51116bb92a351c6b5840f99c8e"
+  },
+  {
+   "source": "model_dsm.py",
+   "dest": "model_dsm.py",
+   "action": "copied_unchanged",
+   "source_bytes": 1355,
+   "sha256": "8388059225108d5a419599efefbf3439d6012c0331efc98ae4c5a8227144711b"
+  },
+  {
+   "source": "ortho_top.py",
+   "dest": "ortho_top.py",
+   "action": "copied_unchanged",
+   "source_bytes": 1426,
+   "sha256": "2b7b675b725a04748399af1f2b18f3908b4b5e904eadfa69a85a75c610680caa"
+  },
+  {
+   "source": "reference_index.json",
+   "dest": "reference_index.json",
+   "action": "copied_unchanged",
+   "source_bytes": 9359,
+   "sha256": "6d84ab0b65c512a8476dab44633ae2ea21c4a188fb53cb7a30d5b40b6f51db3d"
+  },
+  {
+   "source": "review_render.py",
+   "dest": "review_render.py",
+   "action": "copied_unchanged",
+   "source_bytes": 4311,
+   "sha256": "d5ba956a2796678f529895612a4f9ba9371d0b4e4581c24703f0a8c15bec19b8"
+  },
+  {
+   "source": "validate_reopen.py",
+   "dest": "validate_reopen.py",
+   "action": "copied_unchanged",
+   "source_bytes": 1774,
+   "sha256": "283b8bfe07349ba17aad8bd889cef3dd86813ce1d911fb4cc729e94dab8b6d32"
+  },
+  {
+   "source": "volumes.json",
+   "dest": "volumes.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3903,
+   "sha256": "0db5e27a647231cc0d62d24cea927d0eb0f5b73fa28441d1fb73adb6df45799c"
+  },
+  {
+   "source": "baseline/r0_aerial_m13.png",
+   "dest": "baseline/r0_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2204965,
+   "dest_bytes": 122384
+  },
+  {
+   "source": "baseline/r0_east_ne.png",
+   "dest": "baseline/r0_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2186553,
+   "dest_bytes": 158812
+  },
+  {
+   "source": "baseline/r0_gatewood_m02.png",
+   "dest": "baseline/r0_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2322747,
+   "dest_bytes": 165077
+  },
+  {
+   "source": "baseline/r0_lidar_compare.png",
+   "dest": "baseline/r0_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    3150,
+    654
+   ],
+   "source_bytes": 977151,
+   "dest_bytes": 145074
+  },
+  {
+   "source": "baseline/r0_lidar_stats.json",
+   "dest": "baseline/r0_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 235,
+   "sha256": "380b2130a305773a87f6282d27549121292ac8f2a4b31d0b11e5a0df410e1fa4"
+  },
+  {
+   "source": "baseline/r0_mall_nw_elev.png",
+   "dest": "baseline/r0_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1876282,
+   "dest_bytes": 76584
+  },
+  {
+   "source": "baseline/r0_ne_corner_2015.png",
+   "dest": "baseline/r0_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1915407,
+   "dest_bytes": 126440
+  },
+  {
+   "source": "baseline/r0_old_portal_m01.png",
+   "dest": "baseline/r0_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2067330,
+   "dest_bytes": 200687
+  },
+  {
+   "source": "baseline/r0_old_portal_m11.png",
+   "dest": "baseline/r0_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1682310,
+   "dest_bytes": 194007
+  },
+  {
+   "source": "baseline/r0_render_settings.json",
+   "dest": "baseline/r0_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "baseline/r0_south_se.png",
+   "dest": "baseline/r0_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2407815,
+   "dest_bytes": 161870
+  },
+  {
+   "source": "baseline/r0_top.png",
+   "dest": "baseline/r0_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1598395,
+   "dest_bytes": 46425
+  },
+  {
+   "source": "baseline/r0_top_ortho.png",
+   "dest": "baseline/r0_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1612949,
+   "dest_bytes": 80674
+  },
+  {
+   "source": "baseline/r0_west_sw.png",
+   "dest": "baseline/r0_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2205543,
+   "dest_bytes": 130379
+  },
+  {
+   "source": "comparisons_r1/r0_compare_aerial_m13.jpg",
+   "dest": "comparisons_r1/r0_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 300002,
+   "dest_bytes": 177727
+  },
+  {
+   "source": "comparisons_r1/r0_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r1/r0_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 328596,
+   "dest_bytes": 168327
+  },
+  {
+   "source": "comparisons_r1/r0_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r1/r0_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 290539,
+   "dest_bytes": 133426
+  },
+  {
+   "source": "comparisons_r1/r0_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r1/r0_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 506991,
+   "dest_bytes": 261407
+  },
+  {
+   "source": "comparisons_r1/r0_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r1/r0_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 548843,
+   "dest_bytes": 173661
+  },
+  {
+   "source": "comparisons_r1/r0_compare_top.jpg",
+   "dest": "comparisons_r1/r0_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 171754,
+   "dest_bytes": 171754
+  },
+  {
+   "source": "comparisons_r1/r0_compare_top_ortho.jpg",
+   "dest": "comparisons_r1/r0_compare_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2610,
+    1080
+   ],
+   "source_bytes": 352622,
+   "dest_bytes": 154868
+  },
+  {
+   "source": "comparisons_r1/r1_compare_aerial_m13.jpg",
+   "dest": "comparisons_r1/r1_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 295703,
+   "dest_bytes": 173820
+  },
+  {
+   "source": "comparisons_r1/r1_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r1/r1_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 340658,
+   "dest_bytes": 174433
+  },
+  {
+   "source": "comparisons_r1/r1_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r1/r1_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 293471,
+   "dest_bytes": 129864
+  },
+  {
+   "source": "comparisons_r1/r1_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r1/r1_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 517720,
+   "dest_bytes": 265477
+  },
+  {
+   "source": "comparisons_r1/r1_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r1/r1_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 575195,
+   "dest_bytes": 182228
+  },
+  {
+   "source": "comparisons_r1/r1_compare_top.jpg",
+   "dest": "comparisons_r1/r1_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 169005,
+   "dest_bytes": 169005
+  },
+  {
+   "source": "comparisons_r1/r1_compare_top_ortho.jpg",
+   "dest": "comparisons_r1/r1_compare_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2610,
+    1080
+   ],
+   "source_bytes": 351292,
+   "dest_bytes": 148970
+  },
+  {
+   "source": "comparisons_r2/r2_compare_aerial_m13.jpg",
+   "dest": "comparisons_r2/r2_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 296358,
+   "dest_bytes": 174536
+  },
+  {
+   "source": "comparisons_r2/r2_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r2/r2_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 349257,
+   "dest_bytes": 178381
+  },
+  {
+   "source": "comparisons_r2/r2_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r2/r2_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 294197,
+   "dest_bytes": 130203
+  },
+  {
+   "source": "comparisons_r2/r2_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r2/r2_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 517156,
+   "dest_bytes": 266097
+  },
+  {
+   "source": "comparisons_r2/r2_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r2/r2_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 573892,
+   "dest_bytes": 182901
+  },
+  {
+   "source": "comparisons_r2/r2_compare_top.jpg",
+   "dest": "comparisons_r2/r2_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 168701,
+   "dest_bytes": 168701
+  },
+  {
+   "source": "comparisons_r2/r2_compare_top_ortho.jpg",
+   "dest": "comparisons_r2/r2_compare_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2610,
+    1080
+   ],
+   "source_bytes": 349974,
+   "dest_bytes": 148516
+  },
+  {
+   "source": "comparisons_r3/r3_compare_aerial_m13.jpg",
+   "dest": "comparisons_r3/r3_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 296293,
+   "dest_bytes": 174489
+  },
+  {
+   "source": "comparisons_r3/r3_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r3/r3_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 349986,
+   "dest_bytes": 178590
+  },
+  {
+   "source": "comparisons_r3/r3_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r3/r3_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 294232,
+   "dest_bytes": 130214
+  },
+  {
+   "source": "comparisons_r3/r3_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r3/r3_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 517123,
+   "dest_bytes": 266132
+  },
+  {
+   "source": "comparisons_r3/r3_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r3/r3_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 573948,
+   "dest_bytes": 182906
+  },
+  {
+   "source": "comparisons_r3/r3_compare_top.jpg",
+   "dest": "comparisons_r3/r3_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 168804,
+   "dest_bytes": 168804
+  },
+  {
+   "source": "comparisons_r3/r3_compare_top_ortho.jpg",
+   "dest": "comparisons_r3/r3_compare_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2610,
+    1080
+   ],
+   "source_bytes": 350982,
+   "dest_bytes": 148987
+  },
+  {
+   "source": "comparisons_r4/r4_compare_aerial_m13.jpg",
+   "dest": "comparisons_r4/r4_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 296369,
+   "dest_bytes": 174545
+  },
+  {
+   "source": "comparisons_r4/r4_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r4/r4_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 350032,
+   "dest_bytes": 178642
+  },
+  {
+   "source": "comparisons_r4/r4_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r4/r4_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 294220,
+   "dest_bytes": 130209
+  },
+  {
+   "source": "comparisons_r4/r4_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r4/r4_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 517155,
+   "dest_bytes": 266077
+  },
+  {
+   "source": "comparisons_r4/r4_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r4/r4_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 573886,
+   "dest_bytes": 182955
+  },
+  {
+   "source": "comparisons_r4/r4_compare_top.jpg",
+   "dest": "comparisons_r4/r4_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 168854,
+   "dest_bytes": 168854
+  },
+  {
+   "source": "comparisons_r5/r5_compare_aerial_m13.jpg",
+   "dest": "comparisons_r5/r5_compare_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 296354,
+   "dest_bytes": 174516
+  },
+  {
+   "source": "comparisons_r5/r5_compare_gatewood_m02.jpg",
+   "dest": "comparisons_r5/r5_compare_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2111,
+    730
+   ],
+   "source_bytes": 350044,
+   "dest_bytes": 178621
+  },
+  {
+   "source": "comparisons_r5/r5_compare_ne_corner_2015.jpg",
+   "dest": "comparisons_r5/r5_compare_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2424,
+    730
+   ],
+   "source_bytes": 294227,
+   "dest_bytes": 130198
+  },
+  {
+   "source": "comparisons_r5/r5_compare_old_portal_m01.jpg",
+   "dest": "comparisons_r5/r5_compare_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 517091,
+   "dest_bytes": 266130
+  },
+  {
+   "source": "comparisons_r5/r5_compare_old_portal_m11.jpg",
+   "dest": "comparisons_r5/r5_compare_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2810,
+    730
+   ],
+   "source_bytes": 573819,
+   "dest_bytes": 182934
+  },
+  {
+   "source": "comparisons_r5/r5_compare_top.jpg",
+   "dest": "comparisons_r5/r5_compare_top.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1600,
+    730
+   ],
+   "source_bytes": 169510,
+   "dest_bytes": 169510
+  },
+  {
+   "source": "r1/r1_aerial_m13.png",
+   "dest": "r1/r1_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2190996,
+   "dest_bytes": 120886
+  },
+  {
+   "source": "r1/r1_east_ne.png",
+   "dest": "r1/r1_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2113768,
+   "dest_bytes": 143447
+  },
+  {
+   "source": "r1/r1_gatewood_m02.png",
+   "dest": "r1/r1_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2203856,
+   "dest_bytes": 197970
+  },
+  {
+   "source": "r1/r1_lidar_compare.png",
+   "dest": "r1/r1_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    3150,
+    654
+   ],
+   "source_bytes": 1011153,
+   "dest_bytes": 153240
+  },
+  {
+   "source": "r1/r1_lidar_stats.json",
+   "dest": "r1/r1_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 238,
+   "sha256": "6a0f550ceca5834e0d15d844201190fd3d66f82b1a3922562b5e15d463cc50d3"
+  },
+  {
+   "source": "r1/r1_mall_nw_elev.png",
+   "dest": "r1/r1_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1800875,
+   "dest_bytes": 67197
+  },
+  {
+   "source": "r1/r1_ne_corner_2015.png",
+   "dest": "r1/r1_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1866349,
+   "dest_bytes": 142085
+  },
+  {
+   "source": "r1/r1_old_portal_m01.png",
+   "dest": "r1/r1_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2000190,
+   "dest_bytes": 231787
+  },
+  {
+   "source": "r1/r1_old_portal_m11.png",
+   "dest": "r1/r1_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1733970,
+   "dest_bytes": 237486
+  },
+  {
+   "source": "r1/r1_render_settings.json",
+   "dest": "r1/r1_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "r1/r1_reopen_validation.json",
+   "dest": "r1/r1_reopen_validation.json",
+   "action": "copied_unchanged",
+   "source_bytes": 1257,
+   "sha256": "01bc3c756d149e8d84474453f97f9c9a387397d75466984c97c9b133efe124a6"
+  },
+  {
+   "source": "r1/r1_south_se.png",
+   "dest": "r1/r1_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2446874,
+   "dest_bytes": 186370
+  },
+  {
+   "source": "r1/r1_top.png",
+   "dest": "r1/r1_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1557866,
+   "dest_bytes": 39815
+  },
+  {
+   "source": "r1/r1_top_ortho.png",
+   "dest": "r1/r1_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1611521,
+   "dest_bytes": 76204
+  },
+  {
+   "source": "r1/r1_west_sw.png",
+   "dest": "r1/r1_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2207507,
+   "dest_bytes": 151767
+  },
+  {
+   "source": "r2/r2_aerial_m13.png",
+   "dest": "r2/r2_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2187427,
+   "dest_bytes": 121647
+  },
+  {
+   "source": "r2/r2_east_ne.png",
+   "dest": "r2/r2_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2108650,
+   "dest_bytes": 145165
+  },
+  {
+   "source": "r2/r2_gatewood_m02.png",
+   "dest": "r2/r2_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2258759,
+   "dest_bytes": 216152
+  },
+  {
+   "source": "r2/r2_lidar_compare.png",
+   "dest": "r2/r2_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    3150,
+    654
+   ],
+   "source_bytes": 1010824,
+   "dest_bytes": 153445
+  },
+  {
+   "source": "r2/r2_lidar_stats.json",
+   "dest": "r2/r2_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 237,
+   "sha256": "9d94ac7dc8bb5ed0007f9dbd709cf1246565ede1f7b8b04b3aac2aff4c75bb8c"
+  },
+  {
+   "source": "r2/r2_mall_nw_elev.png",
+   "dest": "r2/r2_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1803195,
+   "dest_bytes": 69172
+  },
+  {
+   "source": "r2/r2_ne_corner_2015.png",
+   "dest": "r2/r2_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1863602,
+   "dest_bytes": 143080
+  },
+  {
+   "source": "r2/r2_old_portal_m01.png",
+   "dest": "r2/r2_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2000982,
+   "dest_bytes": 229166
+  },
+  {
+   "source": "r2/r2_old_portal_m11.png",
+   "dest": "r2/r2_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1753803,
+   "dest_bytes": 235280
+  },
+  {
+   "source": "r2/r2_render_settings.json",
+   "dest": "r2/r2_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "r2/r2_reopen_validation.json",
+   "dest": "r2/r2_reopen_validation.json",
+   "action": "copied_unchanged",
+   "source_bytes": 1253,
+   "sha256": "7c653235ef76a97c326b2774a99acad894d52391a09a250d81813372992fc0fb"
+  },
+  {
+   "source": "r2/r2_south_se.png",
+   "dest": "r2/r2_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2434566,
+   "dest_bytes": 184380
+  },
+  {
+   "source": "r2/r2_top.png",
+   "dest": "r2/r2_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1550603,
+   "dest_bytes": 39242
+  },
+  {
+   "source": "r2/r2_top_ortho.png",
+   "dest": "r2/r2_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1604414,
+   "dest_bytes": 74735
+  },
+  {
+   "source": "r2/r2_west_sw.png",
+   "dest": "r2/r2_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2205609,
+   "dest_bytes": 152172
+  },
+  {
+   "source": "r3/r3_aerial_m13.png",
+   "dest": "r3/r3_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2188251,
+   "dest_bytes": 121643
+  },
+  {
+   "source": "r3/r3_east_ne.png",
+   "dest": "r3/r3_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2108493,
+   "dest_bytes": 145174
+  },
+  {
+   "source": "r3/r3_gatewood_m02.png",
+   "dest": "r3/r3_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2258172,
+   "dest_bytes": 216782
+  },
+  {
+   "source": "r3/r3_lidar_compare.png",
+   "dest": "r3/r3_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    3150,
+    654
+   ],
+   "source_bytes": 1010699,
+   "dest_bytes": 153399
+  },
+  {
+   "source": "r3/r3_lidar_stats.json",
+   "dest": "r3/r3_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 238,
+   "sha256": "dbc5d16ba18af51bfb8bcc701a0dc82a94c5b8714ff1e3d6eb64de2be69b464e"
+  },
+  {
+   "source": "r3/r3_mall_nw_elev.png",
+   "dest": "r3/r3_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1803221,
+   "dest_bytes": 69117
+  },
+  {
+   "source": "r3/r3_ne_corner_2015.png",
+   "dest": "r3/r3_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1863610,
+   "dest_bytes": 143112
+  },
+  {
+   "source": "r3/r3_old_portal_m01.png",
+   "dest": "r3/r3_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2001016,
+   "dest_bytes": 229150
+  },
+  {
+   "source": "r3/r3_old_portal_m11.png",
+   "dest": "r3/r3_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1753756,
+   "dest_bytes": 235280
+  },
+  {
+   "source": "r3/r3_render_settings.json",
+   "dest": "r3/r3_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "r3/r3_reopen_validation.json",
+   "dest": "r3/r3_reopen_validation.json",
+   "action": "copied_unchanged",
+   "source_bytes": 1255,
+   "sha256": "7a417d4833c79d4d9d3860a2afcc3adb7666f2c0abda499968ade6fd4eed3978"
+  },
+  {
+   "source": "r3/r3_south_se.png",
+   "dest": "r3/r3_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2422496,
+   "dest_bytes": 183131
+  },
+  {
+   "source": "r3/r3_top.png",
+   "dest": "r3/r3_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1551366,
+   "dest_bytes": 39382
+  },
+  {
+   "source": "r3/r3_top_ortho.png",
+   "dest": "r3/r3_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1606261,
+   "dest_bytes": 75477
+  },
+  {
+   "source": "r3/r3_west_sw.png",
+   "dest": "r3/r3_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2206024,
+   "dest_bytes": 150948
+  },
+  {
+   "source": "r4/r4_aerial_m13.png",
+   "dest": "r4/r4_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2185433,
+   "dest_bytes": 121447
+  },
+  {
+   "source": "r4/r4_east_ne.png",
+   "dest": "r4/r4_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2108816,
+   "dest_bytes": 145176
+  },
+  {
+   "source": "r4/r4_gatewood_m02.png",
+   "dest": "r4/r4_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2258109,
+   "dest_bytes": 216824
+  },
+  {
+   "source": "r4/r4_lidar_compare.png",
+   "dest": "r4/r4_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2360,
+    654
+   ],
+   "source_bytes": 196802,
+   "dest_bytes": 176621
+  },
+  {
+   "source": "r4/r4_lidar_stats.json",
+   "dest": "r4/r4_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 237,
+   "sha256": "4bbd4d5a113d5609c4a9fa66cb5ec0bee53c6059c157111abdf6c8700f544999"
+  },
+  {
+   "source": "r4/r4_mall_nw_elev.png",
+   "dest": "r4/r4_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1803413,
+   "dest_bytes": 69144
+  },
+  {
+   "source": "r4/r4_ne_corner_2015.png",
+   "dest": "r4/r4_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1863617,
+   "dest_bytes": 143081
+  },
+  {
+   "source": "r4/r4_old_portal_m01.png",
+   "dest": "r4/r4_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2000982,
+   "dest_bytes": 229166
+  },
+  {
+   "source": "r4/r4_old_portal_m11.png",
+   "dest": "r4/r4_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1753867,
+   "dest_bytes": 235280
+  },
+  {
+   "source": "r4/r4_render_settings.json",
+   "dest": "r4/r4_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "r4/r4_reopen_validation.json",
+   "dest": "r4/r4_reopen_validation.json",
+   "action": "copied_unchanged",
+   "source_bytes": 1255,
+   "sha256": "c1ba7dd7faf7aea8e3e2d3c7a0fe6a788f1d18ea321b2ee4a0fe823b08a3b914"
+  },
+  {
+   "source": "r4/r4_south_se.png",
+   "dest": "r4/r4_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2422445,
+   "dest_bytes": 183145
+  },
+  {
+   "source": "r4/r4_top.png",
+   "dest": "r4/r4_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1550446,
+   "dest_bytes": 39369
+  },
+  {
+   "source": "r4/r4_top_ortho.png",
+   "dest": "r4/r4_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1601662,
+   "dest_bytes": 74997
+  },
+  {
+   "source": "r4/r4_west_sw.png",
+   "dest": "r4/r4_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2204639,
+   "dest_bytes": 150699
+  },
+  {
+   "source": "r5/r5_aerial_m13.png",
+   "dest": "r5/r5_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2185483,
+   "dest_bytes": 121407
+  },
+  {
+   "source": "r5/r5_east_ne.png",
+   "dest": "r5/r5_east_ne.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2108745,
+   "dest_bytes": 145158
+  },
+  {
+   "source": "r5/r5_gatewood_m02.png",
+   "dest": "r5/r5_gatewood_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2258113,
+   "dest_bytes": 216792
+  },
+  {
+   "source": "r5/r5_lidar_compare.png",
+   "dest": "r5/r5_lidar_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2360,
+    654
+   ],
+   "source_bytes": 197300,
+   "dest_bytes": 177590
+  },
+  {
+   "source": "r5/r5_lidar_stats.json",
+   "dest": "r5/r5_lidar_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 237,
+   "sha256": "4bbd4d5a113d5609c4a9fa66cb5ec0bee53c6059c157111abdf6c8700f544999"
+  },
+  {
+   "source": "r5/r5_mall_nw_elev.png",
+   "dest": "r5/r5_mall_nw_elev.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    900
+   ],
+   "source_bytes": 1803556,
+   "dest_bytes": 69106
+  },
+  {
+   "source": "r5/r5_ne_corner_2015.png",
+   "dest": "r5/r5_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1863624,
+   "dest_bytes": 143111
+  },
+  {
+   "source": "r5/r5_old_portal_m01.png",
+   "dest": "r5/r5_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 2000991,
+   "dest_bytes": 229150
+  },
+  {
+   "source": "r5/r5_old_portal_m11.png",
+   "dest": "r5/r5_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    800
+   ],
+   "source_bytes": 1754004,
+   "dest_bytes": 235280
+  },
+  {
+   "source": "r5/r5_rail_0.png",
+   "dest": "r5/r5_rail_0.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1100,
+    800
+   ],
+   "source_bytes": 1324820,
+   "dest_bytes": 131222
+  },
+  {
+   "source": "r5/r5_rail_1.png",
+   "dest": "r5/r5_rail_1.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1100,
+    800
+   ],
+   "source_bytes": 1286182,
+   "dest_bytes": 97766
+  },
+  {
+   "source": "r5/r5_rail_2.png",
+   "dest": "r5/r5_rail_2.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1100,
+    800
+   ],
+   "source_bytes": 1170539,
+   "dest_bytes": 74828
+  },
+  {
+   "source": "r5/r5_rail_3.png",
+   "dest": "r5/r5_rail_3.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1100,
+    800
+   ],
+   "source_bytes": 1295370,
+   "dest_bytes": 163647
+  },
+  {
+   "source": "r5/r5_render_settings.json",
+   "dest": "r5/r5_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3705,
+   "sha256": "5166d827e312835cb612dfdb69c38925099e0473c8c65dd460418c7fb941a8cd"
+  },
+  {
+   "source": "r5/r5_reopen_validation.json",
+   "dest": "r5/r5_reopen_validation.json",
+   "action": "copied_unchanged",
+   "source_bytes": 1255,
+   "sha256": "b2e1d760fea9d0dd1e32af6bdab04a3eec34131adeb89b6d883c54dc97de94ac"
+  },
+  {
+   "source": "r5/r5_south_se.png",
+   "dest": "r5/r5_south_se.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2376221,
+   "dest_bytes": 180686
+  },
+  {
+   "source": "r5/r5_top.png",
+   "dest": "r5/r5_top.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 1556053,
+   "dest_bytes": 40667
+  },
+  {
+   "source": "r5/r5_top_ortho.png",
+   "dest": "r5/r5_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1050
+   ],
+   "source_bytes": 1612886,
+   "dest_bytes": 76814
+  },
+  {
+   "source": "r5/r5_west_sw.png",
+   "dest": "r5/r5_west_sw.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2211520,
+   "dest_bytes": 152939
+  },
+  {
+   "source": "review_r01/README.md",
+   "dest": "review_r01/README.md",
+   "action": "copied_unchanged",
+   "source_bytes": 8921,
+   "sha256": "5ffc8fb54e2d8dc71623d79b93c01635973fc97d9215bca616eec1e95a977b0e"
+  },
+  {
+   "source": "review_r01/evaluate.py",
+   "dest": "review_r01/evaluate.py",
+   "action": "copied_unchanged",
+   "source_bytes": 18916,
+   "sha256": "c2539f4224f8cd647fc984fd9283156bb521d7a26168e9187253438e4c84e157"
+  },
+  {
+   "source": "review_r01/inspect_asset.json",
+   "dest": "review_r01/inspect_asset.json",
+   "action": "copied_unchanged",
+   "source_bytes": 143870,
+   "sha256": "567775d2f24b81d17b4737645e76a4456173bc5a10ef4b96cc54fd5f70f51369"
+  },
+  {
+   "source": "review_r01/inspect_asset.py",
+   "dest": "review_r01/inspect_asset.py",
+   "action": "copied_unchanged",
+   "source_bytes": 5057,
+   "sha256": "7174e32b841590087d802b4401452885e47312ef34817fbf5b31513c3068703d"
+  },
+  {
+   "source": "review_r01/make_strips.py",
+   "dest": "review_r01/make_strips.py",
+   "action": "copied_unchanged",
+   "source_bytes": 1523,
+   "sha256": "8b747c08091ec820c6759f69eb762beb0899a9ce0053be5a9b6e9d0bf49fc6ea"
+  },
+  {
+   "source": "review_r01/probe_checks.json",
+   "dest": "review_r01/probe_checks.json",
+   "action": "copied_unchanged",
+   "source_bytes": 3747,
+   "sha256": "7ee84aaedf871d9afadc9fb3f4f1ce57c8a83fb415e524c8e3df57a875dc3fb8"
+  },
+  {
+   "source": "review_r01/probe_checks.py",
+   "dest": "review_r01/probe_checks.py",
+   "action": "copied_unchanged",
+   "source_bytes": 3565,
+   "sha256": "ad218b210766f8a5daa940d9d03e830ee7cd2fc1862b8156145dbd3f4ce2f6e3"
+  },
+  {
+   "source": "review_r01/result.json",
+   "dest": "review_r01/result.json",
+   "action": "copied_unchanged",
+   "source_bytes": 37491,
+   "sha256": "8ac48978a0d3f823f5f6ec5b8c53231a55ef7f9f08702140d000caa7b5ef2ddb"
+  },
+  {
+   "source": "review_r01/reviewer_render.py",
+   "dest": "review_r01/reviewer_render.py",
+   "action": "copied_unchanged",
+   "source_bytes": 5637,
+   "sha256": "d41332858dd86e786cb12ee35e860916cf16e323f9e3bbd1978e72730e0a23a9"
+  },
+  {
+   "source": "review_r01/rv_close_1932_ne_bays.png",
+   "dest": "review_r01/rv_close_1932_ne_bays.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1000
+   ],
+   "source_bytes": 1813498,
+   "dest_bytes": 267936
+  },
+  {
+   "source": "review_r01/rv_close_1942_entry.png",
+   "dest": "review_r01/rv_close_1942_entry.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1300,
+    1000
+   ],
+   "source_bytes": 1688411,
+   "dest_bytes": 175860
+  },
+  {
+   "source": "review_r01/rv_close_gw_m02.png",
+   "dest": "review_r01/rv_close_gw_m02.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    1000
+   ],
+   "source_bytes": 2236760,
+   "dest_bytes": 218243
+  },
+  {
+   "source": "review_r01/rv_close_gw_portal.png",
+   "dest": "review_r01/rv_close_gw_portal.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1200,
+    1300
+   ],
+   "source_bytes": 2208683,
+   "dest_bytes": 272063
+  },
+  {
+   "source": "review_r01/rv_close_ne_corner_2015.png",
+   "dest": "review_r01/rv_close_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1500,
+    900
+   ],
+   "source_bytes": 1848183,
+   "dest_bytes": 134383
+  },
+  {
+   "source": "review_r01/rv_close_old_portal.png",
+   "dest": "review_r01/rv_close_old_portal.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1100
+   ],
+   "source_bytes": 2005436,
+   "dest_bytes": 343093
+  },
+  {
+   "source": "review_r01/rv_close_old_portal_m01.png",
+   "dest": "review_r01/rv_close_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1350,
+    900
+   ],
+   "source_bytes": 1984261,
+   "dest_bytes": 223948
+  },
+  {
+   "source": "review_r01/rv_compare.png",
+   "dest": "review_r01/rv_compare.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2360,
+    654
+   ],
+   "source_bytes": 198184,
+   "dest_bytes": 176309
+  },
+  {
+   "source": "review_r01/rv_lidar.npy",
+   "dest": "review_r01/rv_lidar.npy",
+   "action": "copied_unchanged",
+   "source_bytes": 436928,
+   "sha256": "785b8fdc83ddcb834282a2345bb06a033820da0032a4a5c8a33eed4b7d8a8633"
+  },
+  {
+   "source": "review_r01/rv_model_dsm.npy",
+   "dest": "review_r01/rv_model_dsm.npy",
+   "action": "copied_unchanged",
+   "source_bytes": 436928,
+   "sha256": "1c28c8186ef22d981ddf9863e94b292c245f1f6f0f9faec502b44e630677f4da"
+  },
+  {
+   "source": "review_r01/rv_obl_east_aerial.png",
+   "dest": "review_r01/rv_obl_east_aerial.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2079808,
+   "dest_bytes": 100865
+  },
+  {
+   "source": "review_r01/rv_obl_north_aerial.png",
+   "dest": "review_r01/rv_obl_north_aerial.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2189578,
+   "dest_bytes": 120761
+  },
+  {
+   "source": "review_r01/rv_obl_s_ground.png",
+   "dest": "review_r01/rv_obl_s_ground.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2240814,
+   "dest_bytes": 167263
+  },
+  {
+   "source": "review_r01/rv_obl_south_aerial.png",
+   "dest": "review_r01/rv_obl_south_aerial.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2280244,
+   "dest_bytes": 122703
+  },
+  {
+   "source": "review_r01/rv_obl_sw_ground.png",
+   "dest": "review_r01/rv_obl_sw_ground.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1000
+   ],
+   "source_bytes": 2138442,
+   "dest_bytes": 146689
+  },
+  {
+   "source": "review_r01/rv_obl_west_aerial.png",
+   "dest": "review_r01/rv_obl_west_aerial.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2116315,
+   "dest_bytes": 90132
+  },
+  {
+   "source": "review_r01/rv_ortho_ne_end.png",
+   "dest": "review_r01/rv_ortho_ne_end.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2400,
+    700
+   ],
+   "source_bytes": 2474911,
+   "dest_bytes": 109464
+  },
+  {
+   "source": "review_r01/rv_ortho_nw_1932.png",
+   "dest": "review_r01/rv_ortho_nw_1932.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2400,
+    640
+   ],
+   "source_bytes": 2400318,
+   "dest_bytes": 124420
+  },
+  {
+   "source": "review_r01/rv_ortho_nw_gatewood.png",
+   "dest": "review_r01/rv_ortho_nw_gatewood.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    1000
+   ],
+   "source_bytes": 2597732,
+   "dest_bytes": 336570
+  },
+  {
+   "source": "review_r01/rv_ortho_nw_mall_full.png",
+   "dest": "review_r01/rv_ortho_nw_mall_full.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2400,
+    520
+   ],
+   "source_bytes": 1980407,
+   "dest_bytes": 82160
+  },
+  {
+   "source": "review_r01/rv_ortho_se_rear.png",
+   "dest": "review_r01/rv_ortho_se_rear.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2400,
+    560
+   ],
+   "source_bytes": 2118814,
+   "dest_bytes": 72755
+  },
+  {
+   "source": "review_r01/rv_render_settings.json",
+   "dest": "review_r01/rv_render_settings.json",
+   "action": "copied_unchanged",
+   "source_bytes": 5363,
+   "sha256": "3e6f44f9bee847bb17029e8b89a4ae847332f857046f07e7cfcdcacc6d9ec3e0"
+  },
+  {
+   "source": "review_r01/rv_roof_gw_court.png",
+   "dest": "review_r01/rv_roof_gw_court.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2297099,
+   "dest_bytes": 150368
+  },
+  {
+   "source": "review_r01/rv_roof_junction.png",
+   "dest": "review_r01/rv_roof_junction.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1600,
+    1100
+   ],
+   "source_bytes": 2161523,
+   "dest_bytes": 119682
+  },
+  {
+   "source": "review_r01/rv_stats.json",
+   "dest": "review_r01/rv_stats.json",
+   "action": "copied_unchanged",
+   "source_bytes": 238,
+   "sha256": "6a0f550ceca5834e0d15d844201190fd3d66f82b1a3922562b5e15d463cc50d3"
+  },
+  {
+   "source": "review_r01/rv_top_ortho.png",
+   "dest": "review_r01/rv_top_ortho.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1400,
+    1400
+   ],
+   "source_bytes": 2183682,
+   "dest_bytes": 99394
+  },
+  {
+   "source": "review_r01/src_crop_2015_ne_corner.jpg",
+   "dest": "review_r01/src_crop_2015_ne_corner.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1800,
+    1011
+   ],
+   "source_bytes": 346454,
+   "dest_bytes": 237908
+  },
+  {
+   "source": "review_r01/src_crop_2015_north_east_entries.jpg",
+   "dest": "review_r01/src_crop_2015_north_east_entries.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1400,
+    790
+   ],
+   "source_bytes": 155413,
+   "dest_bytes": 155413
+  },
+  {
+   "source": "review_r01/src_crop_m02_portalbay.jpg",
+   "dest": "review_r01/src_crop_m02_portalbay.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1300,
+    1450
+   ],
+   "source_bytes": 596476,
+   "dest_bytes": 596476
+  },
+  {
+   "source": "review_r01/src_crop_m12_portalbay.jpg",
+   "dest": "review_r01/src_crop_m12_portalbay.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1200,
+    1200
+   ],
+   "source_bytes": 470233,
+   "dest_bytes": 470233
+  },
+  {
+   "source": "review_r01/src_crop_m13_1932.jpg",
+   "dest": "review_r01/src_crop_m13_1932.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2060,
+    1520
+   ],
+   "source_bytes": 490018,
+   "dest_bytes": 288348
+  },
+  {
+   "source": "review_r01/src_crop_m13_1932_bays.jpg",
+   "dest": "review_r01/src_crop_m13_1932_bays.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2370,
+    1200
+   ],
+   "source_bytes": 516598,
+   "dest_bytes": 233088
+  },
+  {
+   "source": "review_r01/strip_aerial_m13.jpg",
+   "dest": "review_r01/strip_aerial_m13.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2046,
+    730
+   ],
+   "source_bytes": 259737,
+   "dest_bytes": 173070
+  },
+  {
+   "source": "review_r01/strip_east_entry_2015.jpg",
+   "dest": "review_r01/strip_east_entry_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2160,
+    730
+   ],
+   "source_bytes": 202912,
+   "dest_bytes": 123065
+  },
+  {
+   "source": "review_r01/strip_gatewood_m12.jpg",
+   "dest": "review_r01/strip_gatewood_m12.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1706,
+    730
+   ],
+   "source_bytes": 324957,
+   "dest_bytes": 277948
+  },
+  {
+   "source": "review_r01/strip_gatewood_portal_bay.jpg",
+   "dest": "review_r01/strip_gatewood_portal_bay.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    1687,
+    730
+   ],
+   "source_bytes": 250858,
+   "dest_bytes": 218793
+  },
+  {
+   "source": "review_r01/strip_ne_corner_2015.jpg",
+   "dest": "review_r01/strip_ne_corner_2015.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2422,
+    730
+   ],
+   "source_bytes": 251153,
+   "dest_bytes": 126933
+  },
+  {
+   "source": "review_r01/strip_old_portal_m01.jpg",
+   "dest": "review_r01/strip_old_portal_m01.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2110,
+    730
+   ],
+   "source_bytes": 458143,
+   "dest_bytes": 263559
+  },
+  {
+   "source": "review_r01/strip_old_portal_m11.jpg",
+   "dest": "review_r01/strip_old_portal_m11.jpg",
+   "action": "converted_to_jpeg_q85_max1600",
+   "source_px": [
+    2300,
+    730
+   ],
+   "source_bytes": 475410,
+   "dest_bytes": 244809
+  },
+  {
+   "source": "review_r01/strip_top_m10.jpg",
+   "dest": "review_r01/strip_top_m10.jpg",
+   "action": "jpg_copied_unchanged",
+   "source_px": [
+    1410,
+    730
+   ],
+   "source_bytes": 157938,
+   "dest_bytes": 157938
+  },
+  {
+   "source": "review_r01/zfight_exact.json",
+   "dest": "review_r01/zfight_exact.json",
+   "action": "copied_unchanged",
+   "source_bytes": 25555,
+   "sha256": "b7ed9d2c38670cfca9ff0433aaab36e35ea9fc8c4e7cc98a9697f6bb7151ca92"
+  },
+  {
+   "source": "review_r01/zfight_exact.py",
+   "dest": "review_r01/zfight_exact.py",
+   "action": "copied_unchanged",
+   "source_bytes": 878,
+   "sha256": "5547a0a1ca1d558619b415212d91c925231aef669ea2ce3d812880988c043ef3"
+  }
+ ]
+}

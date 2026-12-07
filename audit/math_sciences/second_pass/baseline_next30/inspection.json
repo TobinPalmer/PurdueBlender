@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\math_sciences.blend",
+  "asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
+  "collection": "Asset_math_sciences",
+  "object_count": 593,
+  "mesh_objects": 545,
+  "bounds_min": [
+    -18.814985275268555,
+    -34.189998626708984,
+    -1.25
+  ],
+  "bounds_max": [
+    18.579999923706055,
+    33.80489730834961,
+    42.900001525878906
+  ],
+  "size_m": [
+    37.39498519897461,
+    67.9948959350586,
+    44.150001525878906
+  ],
+  "blender": "5.2.3 LTS"
+}

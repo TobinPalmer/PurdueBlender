@@ -1,0 +1,804 @@
+{
+ "builder": "build_hicks_library_second_pass.py",
+ "revision": "r02",
+ "overrides": {},
+ "deleted": [
+  "HIKS_Exterior_Masonry_Walls",
+  "HIKS_Limestone_Parapet_Coping_and_Base",
+  "HIKS_Entrance_Bronze_Framing",
+  "HIKS_Entrance_Canopy_and_Piers",
+  "HIKS_Entrance_Illuminated_Signage",
+  "HIKS_Entrance_Solar_Glazing",
+  "HIKS_Pyramidal_Skylights_Bronze_Framing",
+  "HIKS_Pyramidal_Skylights_Solar_Glazing",
+  "HIKS_Roof_Gravel_Ballast_Deck",
+  "HIKS_Skylight_Limestone_Curbs",
+  "HIKS_Campus_Lawn_Beds",
+  "HIKS_Campus_Pedestrian_Plaza_Paving",
+  "HIKS_Plaza_Brick_Seatwalls_Limestone_Cap",
+  "HIKS_Sunken_Lightwells_Curtain_Glazing",
+  "HIKS_Sunken_Lightwells_Retaining",
+  "HIKS_R2_Four_Sloped_GIS_Masonry_Walls",
+  "HIKS_R2_Area",
+  "HIKS_R2_Area.001",
+  "HIKS_R2_Interior_Area",
+  "HIKS_R2_Interior_Area.001",
+  "HIKS_R2_Interior_Area.002",
+  "HIKS_R2_Sun",
+  "HIKS_R2_Exterior_Review",
+  "Review_Hicks_Interior",
+  "ReviewArea",
+  "ReviewArea.001",
+  "ReviewArea.002",
+  "ReviewArea.003"
+ ],
+ "missing": [],
+ "collections_removed": [
+  "01_AboveGround_Masonry_Shell",
+  "02_Entrance_Pavilion_Vestibule",
+  "03_Roof_Deck_and_Pyramids",
+  "06_Plaza_Lightwells_Site",
+  "HIKS_R2_Sloped_Masonry_Envelope",
+  "HIKS_R2_Review"
+ ],
+ "collections_kept": [],
+ "created": [
+  {
+   "name": "HIKS_SP_Brick_Walls",
+   "verts": 560,
+   "faces": 140,
+   "materials": [
+    "HIKS_SP_Brick_Wall",
+    "HIKS_SP_Interior_Plaster",
+    "HIKS_SP_Brick_Berm_Pavers"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Storefront_Frames",
+   "verts": 2264,
+   "faces": 566,
+   "materials": [
+    "HIKS_SP_Dark_Bronze_Metal",
+    "HIKS_SP_Brick_Wall",
+    "HIKS_SP_Brick_Soldier_Course",
+    "HIKS_SP_Sign_Yellow",
+    "HIKS_SP_Sign_Lettering_White"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Storefront_Glass",
+   "verts": 80,
+   "faces": 20,
+   "materials": [
+    "HIKS_SP_Storefront_Glass",
+    "HIKS_SP_Slot_Glass"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Recess_Fascia_Soffit",
+   "verts": 64,
+   "faces": 16,
+   "materials": [
+    "HIKS_SP_Fascia_Dark_Band",
+    "HIKS_SP_Soffit_Panel"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Roof_Coping",
+   "verts": 112,
+   "faces": 28,
+   "materials": [
+    "HIKS_SP_Coping_Light_Grey"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Roof_Membrane",
+   "verts": 20,
+   "faces": 5,
+   "materials": [
+    "HIKS_SP_Roof_Membrane"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Berm_Pavers",
+   "verts": 32,
+   "faces": 8,
+   "materials": [
+    "HIKS_SP_Brick_Berm_Pavers"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Berm_Hip_Bands",
+   "verts": 32,
+   "faces": 8,
+   "materials": [
+    "HIKS_SP_Brick_Hip_Band"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Berm_Toe_Curbs",
+   "verts": 64,
+   "faces": 16,
+   "materials": [
+    "HIKS_SP_Brick_Curb_Soldier",
+    "HIKS_SP_Brick_Curb_Face"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Berm_Cheek_Walls",
+   "verts": 224,
+   "faces": 56,
+   "materials": [
+    "HIKS_SP_Brick_Wall"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Berm_Hip_Stones",
+   "verts": 88,
+   "faces": 24,
+   "materials": [
+    "HIKS_SP_Limestone",
+    "HIKS_SP_Limestone_Cap_Weathered"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Brick_Details",
+   "verts": 460,
+   "faces": 115,
+   "materials": [
+    "HIKS_SP_Brick_Soldier_Course",
+    "HIKS_SP_Control_Joint_Sealant"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Earth_Plinth",
+   "verts": 36,
+   "faces": 9,
+   "materials": [
+    "HIKS_SP_Soil_Section"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Lawn",
+   "verts": 122,
+   "faces": 23,
+   "materials": [
+    "HIKS_SP_Lawn"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Paving",
+   "verts": 568,
+   "faces": 142,
+   "materials": [
+    "HIKS_SP_Concrete_Paving"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Lobby_Floor",
+   "verts": 72,
+   "faces": 18,
+   "materials": [
+    "HIKS_SP_Lobby_Floor"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Lobby_Ceiling",
+   "verts": 128,
+   "faces": 32,
+   "materials": [
+    "HIKS_SP_Interior_Plaster",
+    "HIKS_SP_Ceiling_Light_Panel"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Lobby_Backing_Core",
+   "verts": 16,
+   "faces": 4,
+   "materials": [
+    "HIKS_SP_Lobby_Core_Finish"
+   ]
+  },
+  {
+   "name": "HIKS_SP_Lobby_Bulkheads",
+   "verts": 32,
+   "faces": 8,
+   "materials": [
+    "HIKS_SP_Interior_Plaster",
+    "HIKS_SP_Dark_Interior_Backing"
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "name": "Cam_HIKS_01_Footprint_TopDown",
+   "before": [
+    88.31999969482422,
+    -317.8999938964844,
+    60.0
+   ],
+   "after": [
+    0.0,
+    0.0,
+    60.0
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_02_North_Plaza_Hero",
+   "before": [
+    88.31999969482422,
+    -295.0,
+    5.5
+   ],
+   "after": [
+    0.0,
+    22.899993896484375,
+    5.5
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_03_South_MitchDaniels_Hero",
+   "before": [
+    88.31999969482422,
+    -342.0,
+    6.0
+   ],
+   "after": [
+    0.0,
+    -24.100006103515625,
+    6.0
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_04_Northwest_Perspective",
+   "before": [
+    60.0,
+    -295.0,
+    14.0
+   ],
+   "after": [
+    -28.31999969482422,
+    22.899993896484375,
+    14.0
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_05_Subterranean_Axonometric",
+   "before": [
+    120.0,
+    -350.0,
+    25.0
+   ],
+   "after": [
+    31.68000030517578,
+    -32.100006103515625,
+    25.0
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_06_Subterranean_Interior",
+   "before": [
+    80.5,
+    -324.0,
+    -4.199999809265137
+   ],
+   "after": [
+    -7.819999694824219,
+    -6.100006103515625,
+    -4.199999809265137
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_07_North_Entrance_Close",
+   "before": [
+    88.31999969482422,
+    -303.0,
+    2.200000047683716
+   ],
+   "after": [
+    0.0,
+    14.899993896484375,
+    2.200000047683716
+   ],
+   "parent": "AssetRoot_hicks_library"
+  },
+  {
+   "name": "Cam_HIKS_08_PHYS23_NE_Match",
+   "location": [
+    16.681276321411133,
+    9.907698631286621,
+    0.7764999866485596
+   ],
+   "rotation": [
+    1.6928097009658813,
+    -0.0012843263102695346,
+    2.354623317718506
+   ],
+   "note": "PHYS23 NE photo match (radial_zb fit, k1 0.2192, render 616x409)"
+  }
+ ],
+ "clamps": {
+  "HIKS_Study_LuminaireSuspension": 4,
+  "HIKS_Study_LuminaireSuspension.001": 4,
+  "HIKS_Study_LuminaireSuspension.002": 4,
+  "HIKS_Study_LuminaireSuspension.003": 4,
+  "HIKS_Study_LuminaireSuspension.004": 4,
+  "HIKS_Study_LuminaireSuspension.005": 4,
+  "HIKS_Study_LuminaireSuspension.006": 4,
+  "HIKS_Study_LuminaireSuspension.007": 4,
+  "HIKS_Study_LuminaireSuspension.008": 4,
+  "HIKS_Study_LuminaireSuspension.009": 4,
+  "HIKS_Study_LuminaireSuspension.010": 4,
+  "HIKS_Study_LuminaireSuspension.011": 4,
+  "HIKS_Subterranean_Concrete_Columns": 112
+ },
+ "notes": [
+  "parented HIKS_FloorSlab_Ground_Subterranean to AssetRoot (identity inverse)",
+  "prepended superseded header to EVIDENCE_AND_INTERIOR_NOTES.txt"
+ ],
+ "base_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hicks_library\\assets\\base_3fc4a157b3ee.blend",
+ "base_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
+ "slot_glass_sill_z": 2.111,
+ "island": {
+  "shape": "stadium",
+  "centre": [
+   0.35,
+   -13.4
+  ],
+  "half_length": 3.9,
+  "end_radius": 1.15,
+  "curb_w": 0.15,
+  "z_curb": 0.12,
+  "z_lawn": 0.08
+ },
+ "ceiling_panels": 23,
+ "berms": [
+  {
+   "berm": "EN",
+   "F1": [
+    8.503,
+    6.35
+   ],
+   "F2": [
+    13.13,
+    4.76
+   ],
+   "CI": [
+    15.543,
+    8.47
+   ],
+   "run1": 2.154,
+   "run2": 2.396,
+   "ZCi": 0.2517
+  },
+  {
+   "berm": "ES",
+   "F1": [
+    13.13,
+    -2.42
+   ],
+   "F2": [
+    3.376,
+    -7.55
+   ],
+   "CI": [
+    15.407,
+    -9.654
+   ],
+   "run1": 2.282,
+   "run2": 2.097,
+   "ZCi": 0.2564
+  },
+  {
+   "berm": "WS",
+   "F1": [
+    -3.72,
+    -7.55
+   ],
+   "F2": [
+    -13.08,
+    -2.406
+   ],
+   "CI": [
+    -15.091,
+    -9.786
+   ],
+   "run1": 2.25,
+   "run2": 2.006,
+   "ZCi": 0.26
+  },
+  {
+   "berm": "WN",
+   "F1": [
+    -13.08,
+    4.674
+   ],
+   "F2": [
+    -8.567,
+    6.35
+   ],
+   "CI": [
+    -15.288,
+    8.597
+   ],
+   "run1": 2.196,
+   "run2": 2.272,
+   "ZCi": 0.2539
+  }
+ ],
+ "storefront_layouts": {
+  "E": [
+   [
+    "door",
+    -2.42,
+    0.0
+   ],
+   [
+    "bays",
+    0.0,
+    4.755,
+    [
+     0.45,
+     1.25,
+     2.5,
+     3.75
+    ],
+    0.1
+   ]
+  ],
+  "W": [
+   [
+    "door",
+    -2.405,
+    -0.485
+   ],
+   [
+    "stile",
+    -0.485,
+    -0.125
+   ],
+   [
+    "bays",
+    -0.125,
+    4.675,
+    4,
+    0.65
+   ]
+  ],
+  "N": [
+   [
+    "bays",
+    -8.567,
+    -4.48,
+    3,
+    0.66
+   ],
+   [
+    "pier",
+    -4.48,
+    -3.06
+   ],
+   [
+    "bays",
+    -3.06,
+    2.99,
+    4,
+    0.66
+   ],
+   [
+    "pier",
+    2.99,
+    4.41
+   ],
+   [
+    "bays",
+    4.41,
+    8.503,
+    3,
+    0.66
+   ]
+  ],
+  "S": [
+   [
+    "bays",
+    -3.72,
+    -0.96,
+    2,
+    0.1
+   ],
+   [
+    "door",
+    -0.96,
+    0.96
+   ],
+   [
+    "bays",
+    0.96,
+    3.376,
+    2,
+    0.1
+   ]
+  ]
+ },
+ "details": {
+  "soldiers": [
+   [
+    "N",
+    -8.667,
+    8.603,
+    2.62
+   ],
+   [
+    "S",
+    -3.82,
+    3.476,
+    2.62
+   ],
+   [
+    "E",
+    -2.52,
+    4.855,
+    2.62
+   ],
+   [
+    "W",
+    -2.505,
+    4.775,
+    2.62
+   ],
+   [
+    "E",
+    -6.12,
+    -3.46,
+    2.48
+   ],
+   [
+    "W",
+    -5.91,
+    -2.93,
+    2.48
+   ],
+   [
+    "S",
+    -11.29,
+    -5.74,
+    2.48
+   ],
+   [
+    "S",
+    5.46,
+    11.21,
+    2.48
+   ]
+  ],
+  "joints": [
+   [
+    "E",
+    -5.95,
+    2.683
+   ],
+   [
+    "E",
+    -3.61,
+    2.683
+   ],
+   [
+    "E",
+    -2.72,
+    1.75
+   ],
+   [
+    "E",
+    4.763,
+    1.75
+   ],
+   [
+    "W",
+    -5.81,
+    2.683
+   ],
+   [
+    "W",
+    -2.7,
+    1.75
+   ],
+   [
+    "W",
+    4.683,
+    1.75
+   ],
+   [
+    "S",
+    -11.4,
+    1.75
+   ],
+   [
+    "S",
+    -5.55,
+    1.75
+   ],
+   [
+    "S",
+    -3.95,
+    1.75
+   ],
+   [
+    "S",
+    3.6,
+    1.75
+   ],
+   [
+    "S",
+    5.25,
+    1.75
+   ],
+   [
+    "S",
+    11.35,
+    1.75
+   ],
+   [
+    "N",
+    -8.575,
+    1.75
+   ],
+   [
+    "N",
+    8.511,
+    1.75
+   ]
+  ]
+ },
+ "parented_to_root": 311,
+ "camera_reaim": [
+  {
+   "name": "Cam_HIKS_02_North_Plaza_Hero",
+   "location": [
+    0.07,
+    22.24,
+    5.5
+   ],
+   "target": [
+    -0.004,
+    -0.0,
+    1.6
+   ],
+   "euler_before": [
+    1.3614,
+    0.0,
+    -3.1416
+   ],
+   "euler_after": [
+    1.3972,
+    -0.0,
+    3.1383
+   ]
+  },
+  {
+   "name": "Cam_HIKS_03_South_MitchDaniels_Hero",
+   "location": [
+    0.07,
+    -24.76,
+    6.0
+   ],
+   "target": [
+    -0.004,
+    -0.0,
+    1.6
+   ],
+   "euler_before": [
+    1.3265,
+    -0.0,
+    0.0
+   ],
+   "euler_after": [
+    1.3949,
+    -0.0,
+    0.003
+   ]
+  },
+  {
+   "name": "Cam_HIKS_04_Northwest_Perspective",
+   "location": [
+    -28.25,
+    22.24,
+    14.0
+   ],
+   "target": [
+    -0.004,
+    -0.0,
+    0.5
+   ],
+   "euler_before": [
+    1.1345,
+    -0.0,
+    -2.3562
+   ],
+   "euler_after": [
+    1.2116,
+    -0.0,
+    -2.2378
+   ]
+  },
+  {
+   "name": "Cam_HIKS_05_Subterranean_Axonometric",
+   "location": [
+    31.75,
+    -32.76,
+    25.0
+   ],
+   "target": [
+    -0.004,
+    -0.0,
+    -1.0
+   ],
+   "euler_before": [
+    1.0472,
+    -0.0,
+    0.7854
+   ],
+   "euler_after": [
+    1.0528,
+    0.0,
+    0.7698
+   ]
+  },
+  {
+   "name": "Cam_HIKS_07_North_Entrance_Close",
+   "location": [
+    0.07,
+    14.24,
+    2.2
+   ],
+   "target": [
+    -0.041,
+    5.58,
+    1.4
+   ],
+   "euler_before": [
+    1.4835,
+    0.0,
+    -3.1416
+   ],
+   "euler_after": [
+    1.4787,
+    0.0,
+    3.1288
+   ]
+  },
+  {
+   "name": "Cam_HIKS_01_Footprint_TopDown",
+   "location": [
+    0.07,
+    -0.66,
+    60.0
+   ],
+   "note": "straight down, box-aligned"
+  }
+ ],
+ "orphans_purged": 0,
+ "libraries": [],
+ "images": [],
+ "bounds": {
+  "min": [
+   -20.30202293395996,
+   -14.833826065063477,
+   -10.050000190734863
+  ],
+  "max": [
+   20.293071746826172,
+   14.983465194702148,
+   4.800000190734863
+  ]
+ },
+ "object_count": 347,
+ "out": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/hicks_library.blend",
+ "out_sha256": "a4dfdee3d31ffc1443234d2cf93d856b55677ae28d2db0f734834d10909bf314",
+ "ok": true
+}

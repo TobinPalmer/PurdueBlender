@@ -1,0 +1,42 @@
+{
+  "building_id": "psychological_sciences",
+  "rank": 24,
+  "agent_conversation_id": "0873d7ff-89d4-4212-823e-213a9930e5b8",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "partial",
+    "summary": "Provisional (object inspection of r01; cutaways on the final revision): the first-pass schematic interior is kept: five floor slabs (z 0.28-12.12 m, first-pass levels that do not follow the exterior floor lines), corridor and room partition walls, simple furniture and room-label text objects, re-cut to the new massing. No stairs, no evidence-based layout and no signature spaces; nothing shows through the opaque glazing.",
+    "evidence": [
+      "audit/psychological_sciences/second_pass/r01/builder_report.json",
+      "audit/psychological_sciences/second_pass/r01/asset_inventory.json"
+    ],
+    "checked_revision": "r01 (provisional)"
+  },
+  "phase": "fixing",
+  "current_revision": "r01",
+  "current_asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+      "score": 6.1,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "05d51d88-5eb7-464d-9aa0-ba38b9725e35",
+      "result": "audit/psychological_sciences/second_pass/review_r01/result.json"
+    }
+  ],
+  "best_score": 6.1,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T15:12:09Z"
+}

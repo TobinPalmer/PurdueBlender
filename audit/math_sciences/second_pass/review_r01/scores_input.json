@@ -1,0 +1,795 @@
+{
+ "reviewer": "Math Sciences Independent Reviewer r01 (Antigravity subagent; independent second-pass visual review agent, primary review, exterior-only mode)",
+ "reviewed_at": null,
+ "criteria": {
+  "windows_and_openings": {
+   "max": 3.0,
+   "deductions": [
+    {
+     "points": 0.7,
+     "reason": "Ground storey of both long faces is modelled as a continuous enclosed dark storefront (E: about 21 glazed panels in 6.1 m bays from y -20.1 to +13.4 with one door pair; W: the same with two door pairs, plus a glazed NW vestibule). The real ground storey is an open, see-through breezeway (about y -21.5..-4.6) on square precast columns under the canopy, between a pale precast south core wall (canted corner, louvred door) and a north lobby of recessed precast walls with two glass door sets. Ground-storey openings are wrong on both long faces.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg): whole E ground storey, columns and see-through to the west",
+      "PURDUE_ALUMNUS_2019: breezeway soffit downlights and columns",
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops): square column under the W canopy, NW lobby precast wall",
+      "BOT2022_EXB (audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg) and RCAC2024_NEWS: open ground passage"
+     ],
+     "view": [
+      "ortho_east_low",
+      "ortho_west_low",
+      "eye_se",
+      "eye_sw",
+      "m_events",
+      "cu_e_ground",
+      "cu_w_storefront"
+     ]
+    },
+    {
+     "points": 0.3,
+     "reason": "Strip pane pattern: r01 strips show two equal dark panes per storey (about 1.55 m each, white bars at the floor line and mid-storey) with the interior visible. The real strips alternate per storey a tall dark pane (about 1.8 m) and a light vision pane (about 1.2 m, level with the light lower part of the single windows). This gives the light/dark rhythm seen in every photo. Counts match (2 panes per storey) but proportions and tone do not, on all 100+ strip storeys.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops): 1:1 strip detail of the W face",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg): E strips",
+      "STATS"
+     ],
+     "view": [
+      "ortho_west",
+      "ortho_east_low",
+      "cu_w_strips",
+      "cu_glaze_strip"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "The lecture hall 175 set (tiered blue seating, warm walls, lit) is visible at grade through the W storefront. OEP lists the ground floor and basement as below grade, and the real W ground storey at this position is the open breezeway or lobby. This is an interior defect seen through glazing.",
+     "evidence": [
+      "OEP_MATH (10 floors above ground + 2 below)",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)",
+      "PURDUE_ALUMNUS_2019"
+     ],
+     "view": [
+      "ortho_west_low",
+      "cu_w_storefront"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "A bare light hot spot shows through the W strip glazing at about y 5.8, z 10.7 (F03, pair at y 4.75). It reads as a bright white dot in exterior views. No reference photo shows anything like it.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops)",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)"
+     ],
+     "view": [
+      "ortho_west",
+      "ortho_west_low"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "Opening positions: the S single-window columns sit at y -23.65, against about -24.47 in the dimensioned F3 plan (0.8 m off). Pair centres sit about 0.3 m north of the plan fit. Moderate evidence; checked against the EVENTS matched view.",
+     "evidence": [
+      "BOT2022_EXB (audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg)",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)"
+     ],
+     "view": [
+      "ortho_east",
+      "m_events"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "NW vestibule: r01 has a glazed box. FLICKR shows a precast north wall with one window and a pier (partly hidden by trees).",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops): 1:1 NW base crop"
+     ],
+     "view": [
+      "cu_nw_vestibule",
+      "obl_nw"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "Openings on faces with no reference cannot be verified: the E side-zone N end, the north wing N and W faces, the SW block S and W faces, and the W north-lobby ground storey (modular/AGENTS.md: unseen elevations are not verified).",
+     "evidence": [
+      "viewpoint_coverage.json remaining_gaps"
+     ],
+     "view": [
+      "ortho_north",
+      "obl_nw",
+      "obl_sw"
+     ]
+    }
+   ]
+  },
+  "signature_architecture": {
+   "max": 2.5,
+   "deductions": [
+    {
+     "points": 0.6,
+     "reason": "Side-zone crown. Real: a precast cornice band with relief blocks, topped by a solid light-grey metal screen (top about 35.5 m) with raised panels over each strip pair. Above it, only plain central brick and coping; no louvres are visible. r01: an open light rail on slender posts with rungs (35.45-35.52). Through it, a 4 x 30 grid of dark louvre squares shows on each central long wall; this grid comes from the historic HIST824 design illustration. This is the defining top of the building, and it is wrong in every distant view.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops): W crown at 1:1",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg): E crown from below",
+      "LIDAR2018: continuous side-zone element top 35.5",
+      "HIST824 superseded (design intent)"
+     ],
+     "view": [
+      "ortho_west",
+      "ortho_east",
+      "obl_nw",
+      "obl_se",
+      "cu_top_band_w",
+      "cu_e_top",
+      "m_flickr"
+     ]
+    },
+    {
+     "points": 0.4,
+     "reason": "No breezeway. The open undercroft on columns (the tower standing over a public passage) is a defining feature of this building, and r01 omits it entirely.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)",
+      "PURDUE_ALUMNUS_2019",
+      "BOT2022_EXB (audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg)"
+     ],
+     "view": [
+      "eye_se",
+      "eye_sw",
+      "ortho_east_low",
+      "m_events",
+      "cut_y"
+     ]
+    },
+    {
+     "points": 0.15,
+     "reason": "South projection and SW block details are missing. The S projection E face has an external steel stair to an upper door, plus a louvred ground door (EVENTS). The SW block has an exterior stair and a raised box with a door (DJI 0529). r01 shows plain white boxes with one ground door.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)",
+      "BRNG_DJI_0529 (audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg)"
+     ],
+     "view": [
+      "eye_se",
+      "cu_se_corner",
+      "cu_sw_block",
+      "cu_s_projection"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "North wing. Real: brick with vertical pilaster recesses about 3 m apart, and a frieze of pale coping, brick band and pale trim. r01: plain brick with a dark grey band between two white bands, and no pilasters.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg): north wing E face"
+     ],
+     "view": [
+      "obl_ne",
+      "cu_n_neck_wing"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "Precast drops and base. Real drops run from the cornice band down to about 0.5 m below the top single-window heads, and a precast base belt (about 0.35 m) links the strip feet above the canopy. r01 drops (0.90 m) stop about 0.4 m above the F09 heads, and the feet sit on the fascia with no belt.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops): top-left and strip/canopy 1:1 crops",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)"
+     ],
+     "view": [
+      "ortho_west",
+      "cu_top_band_w",
+      "ortho_east_low"
+     ]
+    }
+   ]
+  },
+  "proportions_massing_roof": {
+   "max": 2.0,
+   "deductions": [
+    {
+     "points": 0.15,
+     "reason": "Crown massing. The real side zones read as solid up to the screen top (about 35.5 m), leaving a step of about 1.6 m to the central coping (37.1). The r01 open rail leaves the side zones reading as 33.4 m, with a step of about 3.7 m.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops)",
+      "LIDAR2018"
+     ],
+     "view": [
+      "ortho_south",
+      "ortho_north",
+      "obl_nw",
+      "obl_se"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "Window grid against the cornice. Real gap from the top (F09) window head to the cornice band: about 0.2-0.24 storey (about 0.7-0.8 m) in FLICKR and EVENTS. r01: 1.32 m (0.38 storey). Either the cornice sits about 0.6 m too high or the window rows / floor pitch are too low; a z-scale fit of the FLICKR calibration hints at a storey about 4 % taller.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops)",
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)"
+     ],
+     "view": [
+      "ortho_west",
+      "cu_top_band_w",
+      "m_flickr"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "South projection roof: GIO 2023 shows two large white units and a dark west bay; r01 has four boxes.",
+     "evidence": [
+      "GIO_ORTHO_2023 (audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg)"
+     ],
+     "view": [
+      "roof_ortho",
+      "cmp_gio2023_roof.jpg"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "Central roof plant strip: GIO 2023 shows the strip, with a dark box at its north end, reaching about 3 m further north (about y 11-12, after relief correction) than the r01 screen (y 8.0).",
+     "evidence": [
+      "GIO_ORTHO_2023 (audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg)"
+     ],
+     "view": [
+      "roof_ortho",
+      "cmp_gio2023_roof.jpg"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "The E canopy is clipped at x 18.55 by the manifest bound. The real canopy reaches x about 19.4-19.6 (LiDAR low returns; plan shows symmetric W/E notches). Fixing it needs a bounds update approved by the master owner.",
+     "evidence": [
+      "LIDAR2018",
+      "BOT2022_EXB (audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg)"
+     ],
+     "view": [
+      "roof_ortho",
+      "ortho_south"
+     ]
+    }
+   ]
+  },
+  "materials_and_colour": {
+   "max": 1.5,
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "The light-grey metal screen material is absent: r01 shows brick, a white rail and dark louvres in that band.",
+     "evidence": [
+      "FLICKR_4062109632 (2009; cache-only original and 1:1 crops)"
+     ],
+     "view": [
+      "ortho_west",
+      "cu_top_band_w"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "North wing frieze: r01 has a dark grey band where the real wing has brick between pale bands.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)"
+     ],
+     "view": [
+      "obl_ne",
+      "cu_n_neck_wing"
+     ]
+    },
+    {
+     "points": 0.1,
+     "reason": "Precast tone: r01 precast renders neutral to cool (sunlit canopy fascia sRGB about 170/173/173, hue about 175 deg, s 0.02). EVENTS shows a warm buff (sunlit fascia about 187/180/173, hue about 31 deg, s 0.07; south core about 150/145/137). Brick needs no deduction: r01 sunlit brick is h16 s0.28, R/G 1.26, against EVENTS h17 s0.27, R/G 1.24.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg) (reviewer colour samples)"
+     ],
+     "view": [
+      "ortho_east_low",
+      "m_events"
+     ]
+    },
+    {
+     "points": 0.05,
+     "reason": "The ground storey reads as a dark glass band, while the real one reads as pale precast (columns, core and lobby walls, soffit) with dark voids.",
+     "evidence": [
+      "PURDUE_EVENTS_EAST (audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg)",
+      "PURDUE_ALUMNUS_2019"
+     ],
+     "view": [
+      "ortho_east_low",
+      "eye_se"
+     ]
+    }
+   ]
+  },
+  "consistency_across_views": {
+   "max": 1.0,
+   "deductions": []
+  }
+ },
+ "gates": {
+  "identity": {
+   "status": "pass",
+   "evidence": "File modular/buildings/math_sciences.blend, SHA 604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77 (expected, re-checked at start and end); collection Asset_math_sciences, scene Building_math_sciences, root AssetRoot_math_sciences; footprint matches the GIS ring of the Mathematical Sciences Building (footprint_local.json, 50 vertices) and the reviewer-calibrated EVENTS/FLICKR/HIST823/STATS views of the same building."
+  },
+  "reference_coverage": {
+   "status": "pass",
+   "evidence": "Every principal face and the roof are covered by at least one modern reference (FLICKR W and N, EVENTS E and E ground storey, HIST823/STATS S, GIO 2023 roof). Remaining small gaps (E side-zone N end, north wing N/W, SW block S/W, W lobby, penthouse walls) cost 0.05 under windows; see viewpoint_coverage.json."
+  },
+  "no_unresolved_material_discrepancy": {
+   "status": "fail",
+   "evidence": "Unresolved and contradicted by modern references: (1) ground storey modelled as enclosed storefront, real open breezeway (EVENTS, Alumnus 2019, BOT2022); (2) crown modelled as an open rail exposing a louvre grid, real solid metal screen with no visible louvres (FLICKR 2009, EVENTS); (3) strip pane pattern (FLICKR detail, EVENTS). Checklist items #6/#7 remain open and are contradicted by FLICKR; the breezeway is not in the checklist at all."
+  }
+ },
+ "footprint_check": {
+  "gis_ring_bounds_xy": [
+   -18.815,
+   -33.961,
+   17.872,
+   33.805
+  ],
+  "visual_overlay_ok": true,
+  "visual_overlay_note": "Reviewer roof-ortho overlay (cmp_gio2023_roof.jpg; earlier overlay_ring.py check): the structural footprint follows the GIS ring on all sides (tower, north wing trapezoid, NW vestibule, SW block, south projection, W canopy V-notches). The E canopy stops at the manifest bound x 18.55 (real canopy about 19.4-19.6); this is a manifest constraint, not a regression."
+ },
+ "evidence": [
+  {
+   "id": "PURDUE_EVENTS_EAST",
+   "path": "audit/math_sciences/second_pass/sources/purdue_events_math_east_facade.jpg (+ 2x crops in cache/math_sciences/refs/events_east_*_2x.jpg)",
+   "used_for": "E long face counts (5 pairs + 2 single columns x 8), E ground storey (south core, open breezeway on square columns, north lobby with two glass door sets), S projection E face (steel stair, upper door, louvred door), north wing E face (pilasters, frieze), crown from below, precast/brick colour samples; reviewer camera calibration (22 points, RMS 4.4 px) used for the m_events matched render"
+  },
+  {
+   "id": "FLICKR_4062109632",
+   "path": "cache/math_sciences/refs/flickr_4062109632_orig.jpg and flickr_1to1_*.jpg (cache only, all rights reserved)",
+   "used_for": "W long face counts, W crown at 1:1 (cornice band, solid light-grey metal screen with raised panels, plain central brick, no louvres), strip pane pattern detail, drops/feet/base belt, W canopy fascia, NW lobby precast wall, cornice gap; reviewer calibration (16 points, RMS 7.8 px) used for m_flickr"
+  },
+  {
+   "id": "HIST823",
+   "path": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_823.jpg",
+   "used_for": "E face + central S face + S projection (historic B&W); reviewer calibration RMS 1.6 px (cam823.json) for m823"
+  },
+  {
+   "id": "HIST824",
+   "path": "research/second_pass/buildings/math_sciences/sources/archive/math_sciences_archive_824.jpg",
+   "used_for": "architect design illustration of the W face; origin of the r01 louvre grid; superseded by FLICKR/EVENTS (cam824_cz17.json)"
+  },
+  {
+   "id": "STATS",
+   "path": "research/second_pass/buildings/math_sciences/sources/purdue_statistics_math_building.jpg",
+   "used_for": "W face S half and W side-zone S end, strip tones; predates the SW block; calibration RMS 0.73 px (camstats.json)"
+  },
+  {
+   "id": "GIO_ORTHO_2023",
+   "path": "audit/math_sciences/second_pass/sources/indiana_gio_2023_ortho_6in.jpg (EPSG:3857 metadata cache/math_sciences/refs/indiana_gio_ortho_meta.json)",
+   "used_for": "roof plan: plant strip x 3.9-7.5 with dark box at its north end (about y 11-12 after relief correction), S projection roof units, SW block raised box, NW vestibule roof, canopy V-notches; warped to the local frame in cmp_gio2023_roof.jpg"
+  },
+  {
+   "id": "BOT2022_EXB",
+   "path": "audit/math_sciences/second_pass/sources/bot_2022_exhibit_b_f3_plan.jpg",
+   "used_for": "F3 plan: window positions on both long faces (S single columns about y -24.47), symmetric W/E canopy notches, ground passage"
+  },
+  {
+   "id": "RCAC2024_NEWS",
+   "path": "audit/math_sciences/second_pass/sources/rcac_6807_ground_plan_2024.jpg",
+   "used_for": "ground-level plan graphic: lobby/breezeway division"
+  },
+  {
+   "id": "BRNG_DJI_0529",
+   "path": "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg (+ cache/math_sciences/refs/dji_0527_math_top_crop.jpg)",
+   "used_for": "SW block exterior stair and raised door box; S projection roof; penthouse top"
+  },
+  {
+   "id": "PURDUE_ALUMNUS_2019",
+   "path": "cited in audit/math_sciences/second_pass/reference_index.json (not stored)",
+   "used_for": "breezeway under the tower with soffit downlights and square precast columns"
+  },
+  {
+   "id": "OEP_MATH",
+   "path": "cache/math_sciences/refs/oep_math.html",
+   "used_for": "10 floors above ground + 2 below; ground floor and basement below grade"
+  },
+  {
+   "id": "LIDAR2018",
+   "path": "research/second_pass/buildings/math_sciences/data/lidar/ (values via evidence_notes.md)",
+   "used_for": "heights: central coping 37.1, side zones about 33.0-33.4, side-zone screen top about 35.5, penthouse 40.5, E canopy low returns to x about 19.6"
+  },
+  {
+   "id": "GIS",
+   "path": "audit/math_sciences/second_pass/research/footprint_local.json",
+   "used_for": "50-vertex footprint ring; bounds x -18.815..17.872, y -33.961..33.805 (footprint gate)"
+  },
+  {
+   "id": "MANIFEST",
+   "path": "modular/manifest.json (assets[id=math_sciences].local_bounds_m)",
+   "used_for": "bounds x -18.815..18.58, y -34.19..33.805, z 0..42.9 (footprint gate; E canopy clip)"
+  },
+  {
+   "id": "REVIEWER_COLOUR_SAMPLES",
+   "path": "cache/math_sciences/review_r01/colour.py run on EVENTS and ortho_east_low",
+   "used_for": "EVENTS sunlit brick (143,116,104) vs r01 (123,98,89): match; EVENTS precast fascia (187,180,173) vs r01 (170,173,173): r01 too neutral/cool"
+  },
+  {
+   "id": "REVIEWER_CALIBRATIONS",
+   "path": "cache/math_sciences/review_r01/cam_events_final.json, cam_flickr_final.json, cam823.json, cam824_cz17.json, camstats.json (calib_ypr.py, calib823.py, calib824_cz17.py, calibstats2.py)",
+   "used_for": "matched-view cameras"
+  },
+  {
+   "id": "REVIEWER_FRESH_OPEN",
+   "path": "audit/math_sciences/second_pass/review_r01/reopen_inspection_review.json",
+   "used_for": "reopen, collection, portability and footprint gates (unsaved cache copy, Blender 5.2.3 via run_blender.py)"
+  },
+  {
+   "id": "MODELER_DOCS",
+   "path": "audit/math_sciences/second_pass/{reference_index.json, coverage_matrix.md, research/evidence_notes.md, opening_schedule.md, discrepancy_checklist.md, viewpoint_log.json, change_log.md} and r01/ renders",
+   "used_for": "checked, not taken on trust; the crown louvres, storefront ground storey and strip pattern claims are contradicted by FLICKR/EVENTS"
+  }
+ ],
+ "reviewed_views": [
+  {
+   "view": "ortho_west",
+   "path": "cache/math_sciences/review_r01/renders/ortho_west.png",
+   "desc": "W elevation, orthographic (1400x840, ortho scale 74)"
+  },
+  {
+   "view": "ortho_east",
+   "path": "cache/math_sciences/review_r01/renders/ortho_east.png",
+   "desc": "E elevation, orthographic (1400x840, ortho scale 74)"
+  },
+  {
+   "view": "ortho_west_low",
+   "path": "cache/math_sciences/review_r01/renders/ortho_west_low.png",
+   "desc": "W elevation lower half, orthographic 0.025 m/px (1600x720)"
+  },
+  {
+   "view": "ortho_east_low",
+   "path": "cache/math_sciences/review_r01/renders/ortho_east_low.png",
+   "desc": "E elevation lower half, orthographic 0.025 m/px (1600x720)"
+  },
+  {
+   "view": "ortho_south",
+   "path": "cache/math_sciences/review_r01/renders/ortho_south.png",
+   "desc": "S elevation, orthographic (1100x1100, scale 46)"
+  },
+  {
+   "view": "ortho_north",
+   "path": "cache/math_sciences/review_r01/renders/ortho_north.png",
+   "desc": "N elevation, orthographic (1100x1100, scale 46)"
+  },
+  {
+   "view": "roof_ortho",
+   "path": "cache/math_sciences/review_r01/renders/roof_ortho.png",
+   "desc": "roof plan, orthographic 0.0633 m/px (760x1200)"
+  },
+  {
+   "view": "obl_ne",
+   "path": "cache/math_sciences/review_r01/renders/obl_ne.png",
+   "desc": "NE oblique"
+  },
+  {
+   "view": "obl_nw",
+   "path": "cache/math_sciences/review_r01/renders/obl_nw.png",
+   "desc": "NW oblique"
+  },
+  {
+   "view": "obl_se",
+   "path": "cache/math_sciences/review_r01/renders/obl_se.png",
+   "desc": "SE oblique"
+  },
+  {
+   "view": "obl_sw",
+   "path": "cache/math_sciences/review_r01/renders/obl_sw.png",
+   "desc": "SW oblique"
+  },
+  {
+   "view": "eye_se",
+   "path": "cache/math_sciences/review_r01/renders/eye_se.png",
+   "desc": "eye-level perspective from the SE"
+  },
+  {
+   "view": "eye_sw",
+   "path": "cache/math_sciences/review_r01/renders/eye_sw.png",
+   "desc": "eye-level perspective from the SW"
+  },
+  {
+   "view": "cmp_gio2023_roof.jpg",
+   "path": "audit/math_sciences/second_pass/review_r01/cmp_gio2023_roof.jpg",
+   "desc": "reviewer sheet"
+  },
+  {
+   "view": "pair_events_east_elevation.jpg",
+   "path": "audit/math_sciences/second_pass/review_r01/pair_events_east_elevation.jpg",
+   "desc": "reviewer sheet"
+  },
+  {
+   "view": "pair_events_ground_storey.jpg",
+   "path": "audit/math_sciences/second_pass/review_r01/pair_events_ground_storey.jpg",
+   "desc": "reviewer sheet"
+  },
+  {
+   "view": "review_contact_exterior.jpg",
+   "path": "audit/math_sciences/second_pass/review_r01/review_contact_exterior.jpg",
+   "desc": "reviewer sheet"
+  }
+ ],
+ "window_counts": [
+  {
+   "facade": "W long face, strip pairs",
+   "floors": "F02-F09 (8 storeys)",
+   "reference_count": "5 pairs = 10 strips per storey; 2 panes per storey (tall dark + light vision)",
+   "model_count": "5 pairs = 10 strips per storey; 2 equal dark panes per storey",
+   "match": "count yes / pattern no",
+   "references": [
+    "FLICKR_4062109632",
+    "STATS"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "W long face, single-window columns (side-zone ends)",
+   "floors": "F02-F09",
+   "reference_count": "2 columns x 8 = 16",
+   "model_count": "2 x 8 = 16",
+   "match": "yes",
+   "references": [
+    "FLICKR_4062109632",
+    "STATS"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "E long face, strip pairs",
+   "floors": "F02-F09",
+   "reference_count": "5 pairs = 10 strips per storey; 2 panes per storey (tall dark + light vision)",
+   "model_count": "5 pairs = 10 strips per storey; 2 equal dark panes per storey",
+   "match": "count yes / pattern no",
+   "references": [
+    "PURDUE_EVENTS_EAST",
+    "HIST823"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "E long face, single-window columns",
+   "floors": "F02-F09",
+   "reference_count": "2 columns x 8 = 16",
+   "model_count": "2 x 8 = 16",
+   "match": "yes (S column position about 0.8 m off the plan)",
+   "references": [
+    "PURDUE_EVENTS_EAST",
+    "BOT2022_EXB"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "Central S face",
+   "floors": "F02-F10 (9 storeys)",
+   "reference_count": "1 pair per storey = 9",
+   "model_count": "1 pair x 9",
+   "match": "yes",
+   "references": [
+    "HIST823",
+    "BRNG_DJI_0529"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "Central N face",
+   "floors": "F02-F10",
+   "reference_count": "1 pair per storey (upper rows seen; lower rows tree-occluded)",
+   "model_count": "1 pair x 9",
+   "match": "yes (partly verified)",
+   "references": [
+    "FLICKR_4062109632"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "Side-zone S ends (W and E)",
+   "floors": "F02-F09",
+   "reference_count": "1 column x 8 each",
+   "model_count": "1 x 8 each",
+   "match": "yes",
+   "references": [
+    "HIST823 (E)",
+    "STATS (W)"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "Side-zone N ends",
+   "floors": "F02-F09",
+   "reference_count": "W: 1 column x 8; E: unseen",
+   "model_count": "W 1 x 8; E 1 x 8",
+   "match": "W yes; E not verifiable",
+   "references": [
+    "FLICKR_4062109632"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "Central upper walls above the side-zone crown (W and E)",
+   "floors": "F10 / crown",
+   "reference_count": "0 visible openings (plain brick above the solid screen)",
+   "model_count": "4 x 30 = 120 louvre squares per long face, exposed through an open rail",
+   "match": "no",
+   "references": [
+    "FLICKR_4062109632",
+    "PURDUE_EVENTS_EAST"
+   ],
+   "note": "r01 louvre grid follows the superseded HIST824 design illustration"
+  },
+  {
+   "facade": "W ground storey",
+   "floors": "F01 (grade)",
+   "reference_count": "open breezeway on square columns between the precast south core and the north lobby; NW precast wall with 1 window and a pier",
+   "model_count": "continuous storefront, about 21 glazed panels in 6.1 m bays, 2 door pairs, glazed NW vestibule",
+   "match": "no",
+   "references": [
+    "FLICKR_4062109632",
+    "PURDUE_ALUMNUS_2019",
+    "BOT2022_EXB"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "E ground storey",
+   "floors": "F01 (grade)",
+   "reference_count": "precast south core (louvred door), open breezeway, north lobby of recessed precast walls with 2 glass door sets",
+   "model_count": "continuous storefront, about 21 glazed panels, 1 door pair; precast S block with 1 door",
+   "match": "no",
+   "references": [
+    "PURDUE_EVENTS_EAST",
+    "RCAC2024_NEWS"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "North wing E face",
+   "floors": "all",
+   "reference_count": "no windows (brick with pilaster recesses)",
+   "model_count": "no windows (plain brick)",
+   "match": "yes (openings)",
+   "references": [
+    "PURDUE_EVENTS_EAST"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "S projection E face",
+   "floors": "ground + upper",
+   "reference_count": "louvred ground door, upper door reached by an external steel stair",
+   "model_count": "1 ground door, no upper door, no stair",
+   "match": "partial",
+   "references": [
+    "PURDUE_EVENTS_EAST"
+   ],
+   "note": ""
+  },
+  {
+   "facade": "SW block",
+   "floors": "ground + raised",
+   "reference_count": "door in a raised box reached by an exterior stair",
+   "model_count": "no door, no stair",
+   "match": "no",
+   "references": [
+    "BRNG_DJI_0529"
+   ],
+   "note": ""
+  }
+ ],
+ "findings": [
+  {
+   "facade_or_feature": "Ground storey, W and E long faces (y about -27..13.4)",
+   "problem": "Continuous enclosed dark storefront instead of the open breezeway, south core and north lobby",
+   "required_correction": "Model the open see-through breezeway (about y -21.46..-4.59) on square precast columns at the module lines with a soffit and downlights; the pale precast south core wall (y -27.05..-21.46, canted corner, louvred door); the north lobby (y -4.59..13.35) as recessed precast walls with two glass door sets on the E (EVENTS); remove the continuous storefront glazing",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Side-zone crown (W and E, z about 32.7-35.5)",
+   "problem": "Open rail on posts exposing a 4 x 30 louvre grid; the real crown is a solid light-grey metal screen with raised panels over each strip pair above a precast cornice band",
+   "required_correction": "Replace the rail with a solid light-grey metal screen (top about 35.5 m) with raised panels over each pair; remove (or hide behind the screen) the louvre grid so that only plain central brick shows above the screen",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Window strips, all faces",
+   "problem": "Two equal dark panes per storey with interior visible",
+   "required_correction": "Per storey: a tall dark pane (about 1.8 m) plus a light vision pane (about 1.2 m) level with the light lower part of the single windows, white frames, as in the FLICKR strip detail and EVENTS",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Interior seen through glazing",
+   "problem": "At-grade lit lecture hall 175 behind the W storefront; bare light hot spot at F03 (y 5.8, z 10.7) visible through the W strip",
+   "required_correction": "Move lecture hall 175 below grade or out of sight (it disappears with the breezeway); shield or dim the F03 lamp so no point source shows through the glazing",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "North wing",
+   "problem": "Plain brick with a dark grey band between white bands; no pilasters",
+   "required_correction": "Brick frieze between a pale coping and a pale trim band (no dark band); vertical pilaster recesses about 3 m apart on the E face",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Precast drops, feet and cornice",
+   "problem": "Drops end about 0.4 m above the F09 heads; no base belt; cornice relief blocks missing",
+   "required_correction": "Extend the drops to about 0.5 m below the top single-window heads; add the precast base belt (about 0.35 m) linking the feet above the canopy; add relief blocks on the cornice band over the pairs",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Vertical proportion of the top band",
+   "problem": "Brick band between the F09 window heads and the cornice band is 1.32 m (real about 0.7-0.8 m)",
+   "required_correction": "Lower the cornice band and crown by about 0.6 m relative to the window grid, or raise the window rows (check the storey height: a FLICKR fit hints at about 3.58 m) so that the gap is about 0.2 storey",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Opening positions",
+   "problem": "S single-window columns at y -23.65 (plan about -24.47); pair centres about 0.3 m north of the plan fit",
+   "required_correction": "Re-fit the single and pair positions to the BOT2022 F3 plan and check them against the EVENTS matched view",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "South projection and SW block",
+   "problem": "Plain boxes; missing the external steel stair, upper door and louvred door (S projection E face) and the exterior stair with raised door box (SW block); S projection roof has four boxes (GIO: two white units and a dark west bay)",
+   "required_correction": "Add the steel stair and upper door with the louvred ground door on the S projection E face; add the SW block stair and raised door box; match the roof units to GIO 2023",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "NW vestibule",
+   "problem": "Glazed box; real north wall is precast with one window and a pier",
+   "required_correction": "Precast north wall with one window and pier; doors on the W behind the pier",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Central roof plant strip",
+   "problem": "Strip ends at y 8.0; GIO shows it reaching about y 11-12 with a dark box at its north end",
+   "required_correction": "Extend the plant strip and add the dark box at its north end",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Materials",
+   "problem": "Precast renders neutral/cool instead of warm buff; screen material missing; dark band on the north wing",
+   "required_correction": "Warm the precast slightly (about sRGB 190/183/174 in sun); light blue-grey metal for the crown screen; brick in the north wing frieze",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "E canopy extent",
+   "problem": "Clipped at x 18.55 by the manifest bound (real about 19.4-19.6)",
+   "required_correction": "Ask the master owner (Tobin) for a manifest bounds update, then extend the E canopy (human review)",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "File hygiene",
+   "problem": "About 179 legacy objects in the hidden collection Reference_Incompatible_Geometry_math_sciences outside the asset collection",
+   "required_correction": "Delete them or document them (they are not exported; no visual effect)",
+   "priority": "low"
+  }
+ ],
+ "uncertainties": [
+  "Penthouse wall material and openings: only the GIO 2023 roof and a small DJI 0527 crop show it.",
+  "E canopy depth: the LiDAR low returns reach x about 19.4-19.6, beyond the manifest bound 18.58; the 0.05 deduction stands until the bounds are updated.",
+  "Opening positions rest on a raster fit of the BOT2022 F3 plan (registration about +-0.3 m) and the EVENTS calibration; the 0.10 deduction is moderate-confidence.",
+  "Unseen faces: E side-zone N end, north wing N and W faces, SW block S and W faces at eye level, W north-lobby doors and glazing.",
+  "Louvres may physically exist behind the real crown screen (HIST824 design); only what is visible is scored, and no louvre is visible in FLICKR or EVENTS.",
+  "HIST823 shows a darker historic base; the current open breezeway is taken from EVENTS, Alumnus 2019, BOT2022 and RCAC2024.",
+  "FLICKR calibration hints at a vertical scale about 1.04 (storey about 3.58 m); low confidence, so it is used only for the cornice-gap deduction.",
+  "Strip pane tone could partly be lighting, but FLICKR (2009), EVENTS (modern) and STATS all show the same per-storey dark/light split, so it is treated as a geometry/material fact.",
+  "Interior presence is judged from cutaways and the object list only; it is not scored in exterior-only mode.",
+  "Planned reviewer views not rendered (Blender slot limits): m823, m824, mstats, m_events, m_flickr, cut_x, cut_y, cut_z1, cut_z2, cu_glaze_strip, cu_w_storefront, cu_nw_vestibule, cu_n_neck_wing, cu_sw_block, cu_top_band_w, cu_e_ground, cu_se_corner, cu_w_strips, cu_e_top, cu_s_projection, cu_n_face; the related judgements rest on the other views and on the modeler r01 close-ups."
+ ],
+ "acceptance_threshold": 9.5,
+ "target_score": 10.0,
+ "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+ "interior": {
+  "scored": false,
+  "presence": "partial",
+  "summary": "Exterior-only mode: interior not scored. r01 has 9 typical floor plates (MATH_2026_Typical, z 4.42-32.35) plus glazing-support liners (lit ceilings, light walls, blinds), a furnished lecture hall 175 AT GRADE (z 0-4, 96 chairs, 39 desks, blackboards, 14 lights), an F03 library and rooms (z 8.0-11.2, stacks, tables, banker lamps, 13 lights) and an F10 lounge (z 32.4-35.6, 48 chairs, chandeliers, 10 lights). No stairs, lift cores or circulation are modelled, and floors other than F01/F03/F10 are empty plates. Level: partial (floors plus some rooms and signature spaces, not the full 1.5 standard). Interior defects visible through the glazing (lecture hall at grade behind the storefront, bare F03 lamp hot spot) are charged under exterior windows/openings.",
+  "reviewed_views": [
+   "cut_x",
+   "cut_y",
+   "cut_z1",
+   "cut_z2",
+   "cu_glaze_strip",
+   "cu_w_storefront",
+   "ortho_west_low"
+  ],
+  "accepted": null
+ },
+ "what_separates_score_from_10": {
+  "windows_and_openings": "Rebuild the ground storey as the open breezeway with the precast south core and the north lobby (two glass door sets on the E); change every strip storey to a tall dark pane plus a light vision pane; remove the at-grade lecture hall and the F03 lamp hot spot from view; re-fit the S single columns and the pair positions to the F3 plan; give the NW vestibule its precast wall with one window.",
+  "signature_architecture": "Replace the open rail and exposed louvre grid with the solid light-grey crown screen (raised panels over each pair) above a relief cornice band; model the breezeway; add the S projection stair and doors and the SW block stair and door box; give the north wing its pilasters and brick frieze; extend the drops and add the base belt.",
+  "proportions_massing_roof": "Side zones must read solid up to about 35.5 m; close the F09-head-to-cornice gap to about 0.7-0.8 m; match the S projection roof units and extend the plant strip with its north box (GIO 2023); the E canopy needs a bounds update.",
+  "materials_and_colour": "Light blue-grey metal for the crown screen, warm buff precast instead of neutral/cool white, brick (not a dark band) in the north wing frieze, and a pale precast ground storey instead of a dark glass band.",
+  "consistency_across_views": "See the consistency deductions: interior lighting and artefacts that change between views."
+ }
+}

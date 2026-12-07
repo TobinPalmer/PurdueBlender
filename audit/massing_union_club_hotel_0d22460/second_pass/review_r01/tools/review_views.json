@@ -1,0 +1,26 @@
+{
+ "_note": "Reviewer views for massing_union_club_hotel_0d22460 r01. Research-local metres (x east, y north); campus = local + (235.802, -284.826, 0). Matched cameras: level, solved with tools/camsolve.py from pixel pairs (tools/*_pairs.json); hfov horizontal, shift_y = s_px / max(W, H).",
+ "matched": {
+  "m_marr02": {"X": 65.3, "Y": 2.14, "Z": 4.05, "hdg": 291.1, "hfov": 55.5, "shift_y": 0.053, "W": 2000, "H": 1128},
+  "m_cdg": {"X": 66.128, "Y": 0.248, "Z": 3.912, "hdg": 293.673, "hfov": 55.582, "shift_y": 0.0968, "W": 1000, "H": 700},
+  "m_marr01": {"X": 52.693, "Y": -2.010, "Z": 2.376, "hdg": 330.394, "hfov": 57.903, "shift_y": 0.1403, "W": 2000, "H": 1129},
+  "m_shiel": {"X": 40.793, "Y": -5.334, "Z": 2.130, "hdg": 335.616, "hfov": 72.215, "shift_y": 0.0600, "W": 1440, "H": 600},
+  "m_shiel2": {"X": 38.354, "Y": -9.815, "Z": 1.136, "hdg": 344.692, "hfov": 77.701, "shift_y": 0.1075, "W": 1440, "H": 600},
+  "m_dd33": {"X": 58.0, "Y": 15.060, "Z": 2.938, "hdg": 267.525, "hfov": 49.128, "shift_y": 0.0704, "W": 2048, "H": 1415}
+ },
+ "lookat": {
+  "c_porte_se": {"loc": [50, 3, 1.7], "target": [37, 14, 4.0], "lens": 24},
+  "c_tower_se": {"loc": [46, 30, 1.7], "target": [29, 44, 9.0], "lens": 28},
+  "c_mid_east": {"loc": [50, 63, 1.7], "target": [30.6, 63, 6.5], "lens": 22},
+  "c_court_e": {"loc": [48, 93, 1.7], "target": [20, 93, 8.0], "lens": 20},
+  "c_north_ne": {"loc": [58, 138, 1.7], "target": [18, 108, 9.0], "lens": 24},
+  "c_north_nw": {"loc": [-18, 138, 1.7], "target": [14, 104, 9.0], "lens": 24},
+  "c_west_s": {"loc": [-22, 22, 1.7], "target": [5, 22, 6.0], "lens": 20},
+  "c_west_n": {"loc": [-22, 95, 1.7], "target": [0, 95, 8.0], "lens": 20},
+  "g_vest": {"loc": [38.5, 7.0, 1.6], "target": [32.0, 13.5, 1.8], "lens": 24},
+  "g_mid": {"loc": [37, 55, 4.6], "target": [30.62, 57.5, 5.0], "lens": 35},
+  "x_ns": {"loc": [18, -40, 7], "target": [18, 60, 7], "lens": 30, "clip_start": 49, "res": 1000, "samples": 12},
+  "x_we": {"loc": [-40, 60, 7], "target": [60, 60, 7], "lens": 30, "clip_start": 58, "res": 1000, "samples": 12},
+  "x_we_north": {"loc": [-40, 110, 9], "target": [60, 110, 9], "lens": 30, "clip_start": 50, "res": 1000, "samples": 12}
+ }
+}

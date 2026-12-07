@@ -1,0 +1,51 @@
+{
+ "reviewed_views": [
+  "sp/east.jpg", "sp/eye_east.jpg", "sp/eye_north.jpg", "sp/eye_south.jpg", "sp/eye_west.jpg", "sp/north.jpg",
+  "sp/northeast.jpg", "sp/northwest.jpg", "sp/roof.jpg", "sp/south.jpg", "sp/southeast.jpg", "sp/southwest.jpg", "sp/west.jpg",
+  "views/el_N.jpg", "views/el_E.jpg", "views/el_S.jpg", "views/el_W.jpg",
+  "views/ne_eye.jpg", "views/nw_eye.jpg", "views/se_eye.jpg", "views/sw_eye.jpg",
+  "views/roof_ne.jpg", "views/roof_sw.jpg", "views/aerial_lean.jpg",
+  "views/p1_match.jpg", "views/sv_match.jpg", "views/pssign_a.jpg", "views/pssign_b.jpg",
+  "views/cu_east.jpg", "views/cu_lowzone.jpg", "views/cu_ne.jpg", "views/cu_north.jpg", "views/cu_north_door.jpg",
+  "views/cu_notch.jpg", "views/cu_west_mid.jpg",
+  "views/glz_e_mid.jpg", "views/glz_n_top.jpg", "views/glz_w_ground.jpg", "views/glz_w_top.jpg",
+  "views/cut_x.jpg", "views/cut_y.jpg", "views/plan_z1.jpg", "views/plan_z3.jpg"
+ ],
+ "evidence": {
+  "colour_check_official_views": {
+   "file": "cache colour_check2.json (script cache colour_check2.py)",
+   "P1_upper_band_mean": [153.4, 95.3, 80.9],
+   "P1_pier_left_mean": [162.2, 104.9, 89.5],
+   "sp_eye_west_band_mean": [113.0, 90.1, 84.8],
+   "sp_eye_west_pier_mean": [119.3, 94.8, 88.8],
+   "glz_w_top_brick_units_warm_median": [163, 110, 97],
+   "glz_w_top_wall_mean_incl_mortar": [170.0, 131.0, 119.8],
+   "note": "All review renders and sp_render use the Standard view transform (checked in review_render.py line 307 and sp_render.py line 51), so the difference is not an AgX artefact. The brick units are close to P1 in close-up; the light, wide mortar joints desaturate the wall average at viewing distance."
+  },
+  "cache_detail_crops": ["cache d_ps_n_top.jpg", "cache d_ps_n_low.jpg", "cache d_ps_w.jpg", "cache d_pssign_grid.jpg"],
+  "modeler_claims_verified": [
+   "D1 west-face P1 grid: verified (exact match, cmp_p1_vs_render.jpg)",
+   "D1 north-face west segment from PS-SIGN: verified at feature level; door detail differs",
+   "D1 north-face east segment from SC-SV: NOT verified; the middle row in SC-SV is glazed, the model has blind panels",
+   "D1 east face north group with real middle windows: verified (SC-SV, SC-N-FAR)",
+   "D2 canopy/steps removed: no source shows them; accepted",
+   "D3 connector/party zone blank: verified (GIS, LiDAR)",
+   "D4 low zone enclosure: verified against P1 and LiDAR (3.10/3.13 m)",
+   "D4 wing as a separate face rising above the low zone: the wing south face is a party wall per LiDAR (mass continues into CL50)",
+   "D5 roof 10.81 / coping 11.40: verified (LiDAR 10.83 / 11.37-11.38)",
+   "D6 roof units: partly verified; a long N-S element is missing and the stack is about 1.5 m off",
+   "D9 brick from P1 samples: brick units close in close-up, wall average not (mortar)",
+   "D10 closed blinds over the mural: accepted",
+   "D13 portability: verified",
+   "notch windows from AER: count verified, positions off 0.4-1.1 m"
+  ]
+ },
+ "interior": {
+  "scored": false,
+  "presence": "partial",
+  "summary": "The first-pass interpretive interior is kept in the child collection Interior_Interpretive (491 objects): three floor plates at z 0.35/3.95/7.65 reshaped to the second-pass inner outline; on each floor room partitions, office and shared-table furniture, corridor benches, storage cabinets and door leaves; two stairs (two flights of 12 treads with landings); and a third-floor mural behind the closed notch top-row blinds. 12 objects (west spine and west room partitions and one storage cabinet per floor) are hidden with hide_render because they would cross the new envelope; this is recorded in change_log.md. There is no evidence-based layout, no interior_layout.md and no identified signature space, so the interior is not 'complete'. Through the glazing, floors, blinds and furniture read plausibly; no voids, black boxes, clipping, light leaks or slabs across windows were seen.",
+  "evidence": ["cache rv/objects.json (Interior_Interpretive census)", "change_log.md 'Interior items touched'", "sheet_interior_presence.jpg"],
+  "reviewed_views": ["views/cut_x.jpg", "views/cut_y.jpg", "views/plan_z1.jpg", "views/plan_z3.jpg", "views/glz_w_top.jpg", "views/glz_w_ground.jpg", "views/glz_e_mid.jpg", "views/glz_n_top.jpg", "sheet_interior_presence.jpg"],
+  "note": "Exterior-only review mode (brief 1.6): the interior is not scored and overall_accepted equals accepted."
+ }
+}

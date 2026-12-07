@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\psychological_sciences.blend",
+ "asset_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 80,
+ "mesh_count": 38,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -39.168,
+   39.158
+  ],
+  [
+   -26.95,
+   24.614
+  ],
+  [
+   0.0,
+   16.09
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

@@ -1,0 +1,60 @@
+{
+  "building_id": "american_railway_building",
+  "rank": 22,
+  "agent_conversation_id": "44c39c05-3820-4f09-9eac-e5ec8c66843b",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "partial",
+    "summary": "Provisional, from the first-pass asset (r00 baseline): two floor slabs, a 13-tread interior stair with landing and rails, open-plan worktables with chairs and monitors on both floors, low partitions, a cafe counter, lounge ottomans, a teaming table, a glass partition, a focus booth and pendant lights. There are no room walls, no restrooms, no ceilings, and the layout is illustrative (no plans used).",
+    "evidence": [
+      "audit/american_railway/rail_interior_ground_visual_final.png (first-pass cutaway, if present)",
+      "audit/american_railway/build_american_railway.py (first-pass builder, interior section)",
+      "audit/american_railway_building/second_pass/baseline_next30/fresh_open_check.json"
+    ],
+    "checked_revision": "r00"
+  },
+  "phase": "fixing",
+  "current_revision": "r01",
+  "current_asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "baseline": {
+    "asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+    "first_pass_grade": "8.5/10 (audit/american_railway/independent_review.md)",
+    "fresh_open_check": "audit/american_railway_building/second_pass/baseline_next30/fresh_open_check.json",
+    "renders": "audit/american_railway_building/second_pass/baseline_next30/",
+    "issues": [
+      "no AssetRoot object",
+      "linked library //..\\site\\foliage_library\\engineering_foliage_library.blend (missing on disk; 6 shrub instance empties)",
+      "walls follow a 9-vertex ring that merges the GIS 'Equipment' polygon FID 110 into the building as a full-height wing",
+      "invented 'AMERICAN RAILWAY' facade lettering",
+      "generic window schedule not matched to the 1926 photo or the 2015 west-elevation photo"
+    ]
+  },
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+      "score": 8.8,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "failed_gates": ["no_unresolved_material_discrepancy"],
+      "interior_presence": "partial",
+      "type": "primary",
+      "reviewer_conversation_id": "7c7f1247-8bdb-4b00-8523-7aa7d4d563e6",
+      "result": "audit/american_railway_building/second_pass/review_r01/result.json"
+    }
+  ],
+  "best_score": 8.8,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "acceptance_threshold": 9.5,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "blockers": [],
+  "updated_at": "2026-12-07T12:35:00Z"
+}

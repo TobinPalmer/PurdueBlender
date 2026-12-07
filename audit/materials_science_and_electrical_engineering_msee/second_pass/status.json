@@ -1,0 +1,44 @@
+{
+ "building_id": "materials_science_and_electrical_engineering_msee",
+ "rank": 12,
+ "agent_conversation_id": "6176010b-89b2-4773-ad59-77df84da53b4",
+ "mode": "exterior_and_interior",
+ "interior_status": {
+  "level": "complete",
+  "summary": "Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos).",
+  "evidence": [
+   "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/contact_cutaways.jpg",
+   "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/contact_interiors.jpg"
+  ],
+  "checked_revision": "r01"
+ },
+ "phase": "fixing",
+ "current_revision": "r01",
+ "current_asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+ "reviews": [
+  {
+   "review": "review_r01",
+   "revision": "r01",
+   "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+   "score": 8.7,
+   "interior_score": 8.9,
+   "accepted": false,
+   "interior_accepted": false,
+   "gates_passed": false,
+   "failed_gates": ["reference_coverage"],
+   "type": "primary",
+   "reviewer_conversation_id": "32a5913e-257f-457d-80fe-015287fda84a",
+   "result": "audit/materials_science_and_electrical_engineering_msee/second_pass/review_r01/result.json",
+   "note": "Reviewer hit an internal context-summarization error (HTTP 500) at ~11:33Z; it was resumed with a message in the same conversation and finished at ~12:08Z. result.json verified: SHA matches, valid true, exterior 2.45+2.30+1.85+1.20+0.90=8.70, interior 2.90+2.75+1.60+1.65=8.90."
+  }
+ ],
+ "best_score": 8.7,
+ "best_interior_score": 8.9,
+ "accepted": false,
+ "confirmed": false,
+ "final_status": null,
+ "final_revision": null,
+ "final_asset_sha256": null,
+ "blockers": [],
+ "updated_at": "2026-12-07T12:16:00Z"
+}

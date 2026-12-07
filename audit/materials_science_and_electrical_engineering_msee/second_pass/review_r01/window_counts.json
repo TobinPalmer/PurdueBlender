@@ -1,0 +1,20 @@
+{
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "revision": "r01",
+  "method": "Reference counts read by the reviewer from M01 (frontal SW), M05 (SW oblique), DD19 (SW frontal) and M04 (SW entrance close-up). Model counts read from the reviewer's own renders (o_S/o_N/o_E/o_W, e_SW/e_NE/e_SE/e_NW, m_M01, m_M05, x_* close-ups). 'unit' = one glazed opening (a paired 4-light unit counts as 1); doors are counted separately.",
+  "rows": [
+    {"facade": "SW (Mall)", "floor": "3F", "reference": "18 windows with pale ears on a continuous sill band (M01, M05, DD19)", "model": "18 eared windows on a continuous sill band", "match": true},
+    {"facade": "SW (Mall)", "floor": "2F", "reference": "7 + 7 windows; tall glazed bays 8 and 11 (transom at the 2F band); half-round arch fanlight over bays 9-10 (M01, M04)", "model": "7 + 7 windows; tall bays 8 and 11 with transom; arch fanlight with transom, centre bar, 2 radials, 2 inner rings", "match": true},
+    {"facade": "SW (Mall)", "floor": "1F", "reference": "single windows at the ends, paired 4-light openings under pale eared lintels, 3 glazed openings under the arch with impost blocks, doors in bays 8 and 11; most of the row is hidden by trees (M01/M05), M05 hints at longer lintels", "model": "2 singles (bays 1, 18) + 6 paired 4-light units (bays 2-7, 12-17) + 3 arch openings + 2 doors (bays 8, 11) = 11 windows + 2 doors", "match": "partly verifiable"},
+    {"facade": "NE (Northwestern Ave)", "floor": "3F", "reference": "no photograph (EE_SV2025 shows only the corner band and eave)", "model": "18", "match": "unverified"},
+    {"facade": "NE (Northwestern Ave)", "floor": "2F", "reference": "no photograph", "model": "18", "match": "unverified"},
+    {"facade": "NE (Northwestern Ave)", "floor": "1F", "reference": "no photograph; GIS entry MSEE2 places a door near bay 8", "model": "10 window units + 1 door (bay 8)", "match": "unverified (door position supported +/-2 m)"},
+    {"facade": "SE end (EE)", "floor": "3F", "reference": "no photograph", "model": "7", "match": "unverified"},
+    {"facade": "SE end (EE)", "floor": "2F", "reference": "no photograph; skybridge landing position from LiDAR/Esri (+/-1 m)", "model": "5 + skybridge portal (Y' 8.55-11.45)", "match": "unverified (portal position supported)"},
+    {"facade": "SE end (EE)", "floor": "1F", "reference": "no photograph; GIS entry MSEE4 at the wall centre", "model": "4 window openings (single, paired, paired, single) + centre door", "match": "unverified (door position supported)"},
+    {"facade": "NW end (Physics)", "floor": "3F", "reference": "no photograph (M05 shows the corner only)", "model": "7", "match": "unverified"},
+    {"facade": "NW end (Physics)", "floor": "2F", "reference": "no photograph; skybridge landing from LiDAR/Esri (+/-1 m)", "model": "6 + skybridge portal (Y' 5.77-9.07)", "match": "unverified (portal position supported)"},
+    {"facade": "NW end (Physics)", "floor": "1F", "reference": "no photograph; GIS entry MSEE1 at the wall centre", "model": "4 window openings + centre door", "match": "unverified (door position supported)"}
+  ],
+  "summary": "Every count that a reference can check (SW 3F, SW 2F, SW arch/entrance, visible SW 1F openings) matches exactly. The NE face and both end walls (all floors) have no photographic reference, so their schedules are labelled estimates that cannot earn verified points."
+}

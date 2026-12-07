@@ -1,0 +1,62 @@
+{
+  "criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "notes": "Verified: slabs G 0-0.15, L1 3.35-3.65, L2 7.45-7.75, L3 11.45-11.75 sit behind the water table, spandrels and belt; no slab or ceiling crosses a window in the glazing close-ups or the ray analysis; the SE stair half-landings sit below the glass-block panels as in F02/D03; atrium balconies and bridges meet the 1939 floors; floor-to-floor 3.50/4.10/4.00 agrees with the F01/P02 window bands and the LiDAR eave.",
+      "deductions": [
+        {"points": 0.2, "reason": "Documented basement level absent. CAMPUSDB lists levels B, G, 1, 2, 3, with B121, B137, B142 (Stenerson undergraduate lounge), B142A (reading room) and B142D-F; the model stops at G. The renderer constraint (sp_render.add_ground puts the ground plane at the asset's lowest point) explains the omission, but the floor count still disagrees with the evidence, and discrepancy_checklist item I2 remains open.", "evidence": "CAMPUSDB room list as cited in interior_layout.md (sections 1, 2 and 4); discrepancy_checklist.md I2; scripts/second_pass/sp_render.py line 72", "view": "cut_y45, cut_x21, cut_x8_inSW, cut_y8_inSE (no level below G)"},
+        {"points": 0.1, "reason": "Slab and envelope not closed at two places. A grey slab edge shows through a hole in the SW bay-17 spandrel (z ~7.6), and the addition's NW end piers have see-through slits at slab level (z ~7.6).", "evidence": "P02/D04 show continuous brick in the W-end bay; no reference shows exposed slab edges", "view": "elev_SW, m_P02, elev_NW"}
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "notes": "No public plans exist. interior_layout.md labels every zone M/D/E. Placements are plausible and consistent with the exterior rhythm and the CAMPUSDB programme: double-loaded corridors in the 12.6 m (SW) and 16.4 m (SE) wings; the atrium at x' 12.6-16.8 matches the D07 glazed strip and the LiDAR band; G140 has 200 seats (T02); G014 is a double-height high bay; the G lobby carrying the I03 display is reasoned from the ~3 m ceiling visible in I03. Labelled estimates are not penalised.",
+      "deductions": [
+        {"points": 0.05, "reason": "Generic rooms (1939-wing offices along the street facades, classrooms, conference rooms) are empty shells with no desks, seating, boards or casework. Only the labs, auditorium and atrium/lobby are furnished, so the CAMPUSDB programme cannot be read from inside.", "evidence": "interior_layout.md sections 3-4 (programme placement) and line 97 (furniture limited)", "view": "i_room_sw, cut_x8_inSW, plan_F1, plan_F2"},
+        {"points": 0.05, "reason": "Plan not closed at the addition's NW face. The G corridor/E-strip zone beside the loading box runs out through an unframed 3 m opening (x' 50.4-53.45, z 0-3.4) with no door, wall or glazing. interior_layout.md places the only service door at the N tip.", "evidence": "interior_layout.md section 3 (N tip service door); D07 closed building edge", "view": "elev_NW (crops/elevNW_add.jpg), c_add_north"}
+      ]
+    },
+    "signature_interior_spaces": {
+      "max": 2.0,
+      "notes": "All documented signature spaces are present: the Henson Atrium (balconies, three bridges, skylight, bubble-cap column, clock, I01 wall), the Li Separations display (I03 wording exact), the G140 Dow auditorium and the G014 Fox unit-operations lab.",
+      "deductions": [
+        {"points": 0.2, "reason": "Li Separations display (I03) is low-fidelity. The hex tiles are ~0.76 m, against ~0.25-0.35 m in I03 (about 2.5x too large). The silver title is undersized for the wall and breaks up against the hexes. The nine banners are plain black, missing I03's white texts and graphics. The benches read as plain planks. The terrazzo floor reads as flat grey, and the lobby renders dim and empty.", "evidence": "I03 (cmp_int_I03_display.jpg); modeler change_log acknowledges the hex scale", "view": "i_lobby_display"},
+        {"points": 0.15, "reason": "G014 unit-operations lab reads schematic and implausible. The steel platform at z 3.4 floats with no visible columns, stair or guardrails, and the equipment is four plain cylinders with no piping, frames, skirts or ladders.", "evidence": "No public photo; plausibility for a working ChE unit-ops high bay; interior_layout.md line 56", "view": "i_unitops"},
+        {"points": 0.1, "reason": "G140 auditorium is simplistic. The 200 seats are blocky boxes. Two bright horizontal slits on the front wall read as light leaks rather than fixtures. There is no lectern or teaching wall equipment beyond a flat screen.", "evidence": "T02/DOSSIER0 (200-seat multimedia auditorium); plausibility", "view": "i_auditorium"},
+        {"points": 0.05, "reason": "Henson Atrium details. The G-1 open stair is a solid monolithic block rather than an open stair. The I01 hexagon cluster uses 0.76 m hexes, against ~0.3-0.35 m in I01.", "evidence": "I01 (cmp_int_I01_atrium.jpg); T03", "view": "i_atrium, i_atrium_up"}
+      ]
+    },
+    "materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "notes": "Suspended acoustic-tile ceilings sit just above the window heads (I02/I03). The purple corridor wainscot matches I02. Glazing close-ups show clean interiors with no voids, clipping or slabs behind windows.",
+      "deductions": [
+        {"points": 0.15, "reason": "The SW-wing corridor renders unlit. Beyond ~5 m from the camera it goes black, with no lit ceiling panels visible along it, unlike the SE corridor (modeler's int_corridor_se) and the bright corridor in I02. interior_layout.md section 5 promises panels on a 3.0-3.6 m grid. The modeler's own int_corridor_sw shows the same darkness.", "evidence": "I02 (cmp_int_I02_corridor.jpg); r01/extra/contact_interior.jpg", "view": "i_corridor_sw"},
+        {"points": 0.05, "reason": "I02 corridor dressing missing: no large white pinboards with photos and posters, and no framed art. Corridor walls are bare.", "evidence": "I02", "view": "i_corridor_sw"},
+        {"points": 0.05, "reason": "The finish scheme departs from I02 and from the modeler's own spec. The purple lower wall continues inside rooms (i_room_sw; modeler int_lab_add), whereas interior_layout.md line 83 puts it on corridor walls only. Corridor floors are light grey VCT, but I02 shows a dark floor, as interior_layout.md line 16 itself notes.", "evidence": "I02; interior_layout.md lines 16, 83, 86", "view": "i_room_sw, i_corridor_sw"},
+        {"points": 0.05, "reason": "Little daylight reaches the atrium floor through the skylight. The atrium and G lobby rely on the emissive panels and read dim, with light plaster appearing mid-grey, which does not fit a skylit atrium or the bright lobby in I03.", "evidence": "T03 (skylit multi-level atrium); D07 glazed strip; I03", "view": "i_atrium, i_atrium_up, i_lobby_display"},
+        {"points": 0.05, "reason": "Through the glazing, the bright emissive ceiling panels make the windows read as lit in daylight. This contradicts interior_layout.md section 5's stated intent ('dim enough not to blow out through the glazing'); F01/P02 show dark glazing.", "evidence": "F01, P02", "view": "g_sw_dist, g_sw_f1, g_se_f1"}
+      ]
+    }
+  },
+  "findings": [
+    {"facade_or_feature": "Interior: SW-wing corridor lighting", "problem": "Corridor renders black beyond ~5 m; no lit panels along it", "required_correction": "Add ceiling light panels along the SW-wing corridor on every level (3.0-3.6 m grid as documented) and check the head-block and addition corridors the same way", "priority": "high"},
+    {"facade_or_feature": "Interior: Li Separations display (I03)", "problem": "Hex tiles ~2.5x too large, title undersized, plain banners, plank benches, flat floor", "required_correction": "Rescale hex tiles to ~0.3 m; enlarge the title and subtitle to I03 proportions (title spanning about 60% of the display width); add the white banner texts and graphics; give the benches visible steel frames; make the terrazzo speckle legible; light the lobby to read as in I03", "priority": "high"},
+    {"facade_or_feature": "Interior: basement level", "problem": "Documented B level (B121, B137, B142 A-F) not modelled", "required_correction": "Model the B level below G if the pipeline can keep the render ground at grade (e.g. agree a ground offset with the brief owner); otherwise keep discrepancy I2 open with an explicit waiver from the brief owner", "priority": "medium"},
+    {"facade_or_feature": "Interior: G014 unit-operations lab", "problem": "Floating platform with no columns, stair or guardrails; equipment is plain cylinders", "required_correction": "Add platform columns, an access stair and 1.07 m guardrails; add piping, frames, skirts and ladders to the vessels (distillation and absorption columns)", "priority": "medium"},
+    {"facade_or_feature": "Interior: Henson Atrium", "problem": "Monolithic stair block; I01 hexes 0.76 m; dim for a skylit space", "required_correction": "Model an open stair (treads, stringers, guards); rescale the I01 hex cluster to ~0.3-0.35 m; let daylight through the skylight (check glass transmission and any plate under it)", "priority": "medium"},
+    {"facade_or_feature": "Interior: G140 auditorium", "problem": "Blocky seats; light-leak slits on the front wall", "required_correction": "Replace the front-wall slits with proper fixtures or remove them; give the seats backs, arms and gaps; add a lectern and teaching wall", "priority": "low"},
+    {"facade_or_feature": "Interior: corridor finishes", "problem": "No pinboards or art; wainscot inside rooms; light floor where I02 shows a dark one", "required_correction": "Add I02-style pinboards and framed art along the corridors; limit the purple lower wall to corridor faces; use a darker corridor floor as in I02", "priority": "low"},
+    {"facade_or_feature": "Interior: room furnishing", "problem": "Offices, classrooms and conference rooms are bare shells", "required_correction": "Add simple desks, chairs, tables and whiteboards (linked duplicates) so each room's function reads", "priority": "low"},
+    {"facade_or_feature": "Interior/exterior: addition NW opening and slab edges", "problem": "Corridor runs out through an open 3 m hole; slab edges and slits visible at z ~7.6", "required_correction": "Close the NW opening with wall or door and glazing as for a service exit; fill the SW bay-17 spandrel hole and the addition NW pier slits", "priority": "high"}
+  ],
+  "evidence": [
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I01_che_about_leadership_interior.jpg",
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I02_che_about_corridor_interior.jpg",
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+    "review_r01/cmp_int_I01_atrium.jpg", "review_r01/cmp_int_I02_corridor.jpg", "review_r01/cmp_int_I03_display.jpg", "review_r01/contact_interior_reviewer.jpg",
+    "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/interior_layout.md (M/D/E labels, CAMPUSDB programme)",
+    "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/discrepancy_checklist.md (I2 basement open)",
+    "cache review_r01/extra/rays.json (no slab behind glazing)"
+  ],
+  "reviewed_views": ["cut_y45", "cut_x21", "cut_x8_inSW", "cut_y8_inSE", "plan_G", "plan_F1", "plan_F2", "plan_F3", "i_atrium", "i_atrium_up", "i_auditorium", "i_unitops", "i_lobby_display", "i_corridor_sw", "i_room_sw", "g_sw_f1", "g_se_f1", "g_sw_dist", "elev_NW", "c_add_north"]
+}

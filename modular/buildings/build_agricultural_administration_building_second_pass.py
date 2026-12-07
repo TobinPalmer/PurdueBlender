@@ -1,0 +1,1114 @@
+"""Second-pass EXTERIOR builder: Agricultural Administration Building (AGAD), Purdue (1908-09, R. P. Daggett).
+
+Deterministic, headless:
+  python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building -- \
+      --python modular/buildings/build_agricultural_administration_building_second_pass.py
+
+Dimensions: research/second_pass/buildings/agricultural_administration_building/README.md (GIS FID 267 ring,
+LiDAR roof planes, elevation heights, window families) plus modeler measurements on S07/S08/S09 recorded in
+audit/agricultural_administration_building/second_pass/change_log.md.  Exterior-only mode (brief 1.6): no interior.
+The z=0 outline of AGAD_GIS_outline_primary_shell is the exact 24-vertex GIS ring (no footprint change).
+"""
+import math
+import os
+import sys
+
+import bpy
+import bmesh
+from mathutils import Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'scripts', 'second_pass'))
+import sp_kit as K  # noqa: E402
+
+BID = 'agricultural_administration_building'
+BLEND = os.path.join(REPO, 'modular', 'buildings', BID + '.blend')
+REV = 'r01'
+
+# ----------------------------------------------------------------------------------------------
+# GIS ring (local metres, clockwise), dossier section 2 / cache refs ring_local_xy.json
+# ----------------------------------------------------------------------------------------------
+RING = [(-34.164, -9.205), (-33.667, 16.568), (-16.1, 16.23), (-16.131, 14.504), (-7.791, 14.357),
+        (-7.787, 14.711), (3.831, 14.591), (3.824, 13.86), (11.734, 13.781), (11.75, 15.326),
+        (29.258, 14.731), (28.102, -25.567), (10.725, -25.071), (11.319, -4.181), (-1.276, -3.824),
+        (-1.319, -5.409), (-5.087, -5.311), (-5.047, -3.735), (-16.789, -3.441), (-16.941, -9.628),
+        (-18.416, -9.595), (-18.499, -13.429), (-33.029, -13.115), (-32.945, -9.229)]
+# two-storey block: ring minus porch (v15,v16) and terrace (v20..v23)
+P2_IDX = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19]
+P2 = [RING[i] for i in P2_IDX]
+
+# ----------------------------------------------------------------------------------------------
+# Heights (dossier 3.x; z=0 local grade)
+# ----------------------------------------------------------------------------------------------
+Z_BASE = 2.65            # top of limestone ashlar base
+BRICK_D = -0.08          # brick plane relative to GIS line (base is 0.08 proud)
+F1_SILL, F1_HEAD = 3.35, 6.42
+F2_SILL, F2_HEAD = 8.15, 11.22
+CAP0, CAP1 = 11.20, 11.65
+ARC0, ARC1 = 11.65, 12.10
+COR0, EAVE = 13.85, 14.66
+B_SILL, B_SPRING, B_CROWN = 0.45, 1.65, 2.02
+PITCH = math.tan(math.radians(38.1))
+THETA = math.radians(1.5)  # building axes are rotated ~1.5 deg clockwise from local axes
+
+# ----------------------------------------------------------------------------------------------
+# Small deterministic RNG (blind heights etc.)
+# ----------------------------------------------------------------------------------------------
+_SEED = [20261207]
+
+
+def rnd():
+    _SEED[0] = (1103515245 * _SEED[0] + 12345) % 2147483648
+    return _SEED[0] / 2147483648.0
+
+
+# ----------------------------------------------------------------------------------------------
+# Facade frame helper
+# ----------------------------------------------------------------------------------------------
+class Face:
+    """Straight wall run of a CW ring: u along the run from a, d along the outward normal (d=0: GIS line)."""
+
+    def __init__(self, a, b, name=''):
+        self.a = Vector(a)
+        v = Vector(b) - self.a
+        self.L = v.length
+        self.t = v / self.L
+        self.n = Vector((-self.t.y, self.t.x))
+        self.name = name
+
+    def ux(self, x):
+        return (x - self.a.x) / self.t.x
+
+    def uy(self, y):
+        return (y - self.a.y) / self.t.y
+
+    def p(self, u, d, z):
+        q = self.a + self.t * u + self.n * d
+        return (q.x, q.y, z)
+
+
+def ring_face(i, name=''):
+    return Face(RING[i], RING[(i + 1) % len(RING)], name)
+
+
+def edge_cw(P, i):
+    a = Vector(P[i]); b = Vector(P[(i + 1) % len(P)])
+    t = b - a; L = t.length; t = t / L
+    return a, t, Vector((-t.y, t.x)), L
+
+
+def off_cw(P, d):
+    """Mitred offset of a CW polygon; d>0 outward."""
+    n = len(P); out = []
+    for i in range(n):
+        a0, t0, n0, _ = edge_cw(P, (i - 1) % n)
+        a1, t1, n1, _ = edge_cw(P, i)
+        p0 = a0 + n0 * d; p1 = a1 + n1 * d
+        den = t0.x * t1.y - t0.y * t1.x
+        if abs(den) < 0.05:
+            out.append(((p1 + (Vector(P[i]) + n0 * d)) / 2).to_tuple()); continue
+        s = ((p1.x - p0.x) * t1.y - (p1.y - p0.y) * t1.x) / den
+        q = p0 + t0 * s
+        out.append((q.x, q.y))
+    return out
+
+
+def rot_back(xr, yr, z=None):
+    """Rotated (building-axis) frame -> local XY."""
+    c, s = math.cos(THETA), math.sin(THETA)
+    x = xr * c + yr * s
+    y = -xr * s + yr * c
+    return (x, y) if z is None else (x, y, z)
+
+
+def to_rot(x, y):
+    c, s = math.cos(THETA), math.sin(THETA)
+    return (x * c - y * s, x * s + y * c)
+
+
+# ----------------------------------------------------------------------------------------------
+# Geometry accumulators (one bmesh per material key; walls get booleans)
+# ----------------------------------------------------------------------------------------------
+BM = {}
+OPEN = set()            # keys holding single-sided sheets (no normal recalculation)
+CUT = {'base': bmesh.new(), 'brick': bmesh.new()}
+
+
+def bmk(key):
+    if key not in BM:
+        BM[key] = bmesh.new()
+    return BM[key]
+
+
+def box(key, F, u0, u1, z0, z1, d0, d1):
+    if abs(u1 - u0) < 1e-4 or abs(z1 - z0) < 1e-4 or abs(d1 - d0) < 1e-4:
+        return
+    K.bm_box_oriented(bmk(key), F.a, F.t, F.n, min(u0, u1), max(u0, u1), min(z0, z1), max(z0, z1),
+                      min(d0, d1), max(d0, d1))
+
+
+def pex(key, F, prof, d0, d1):
+    K.bm_profile_extrude(bmk(key), F.a, F.t, F.n, prof, min(d0, d1), max(d0, d1))
+
+
+def sheet(key, F, prof, d):
+    """Single outward-facing polygon in a facade plane (glass, blinds, interior backing)."""
+    OPEN.add(key)
+    b = bmk(key)
+    vs = [b.verts.new(F.p(u, d, z)) for u, z in prof]
+    f = b.faces.new(vs)
+    f.normal_update()
+    if f.normal.dot(Vector((F.n.x, F.n.y, 0.0))) < 0:
+        f.normal_flip()
+
+
+def cut(wall, F, prof, d0, d1=0.30):
+    K.bm_profile_extrude(CUT[wall], F.a, F.t, F.n, prof, min(d0, d1), max(d0, d1))
+
+
+def rp(u0, u1, z0, z1):
+    return [(u0, z0), (u1, z0), (u1, z1), (u0, z1)]
+
+
+def seg_pts(uc, hw, zs, zc, n=12):
+    """Segmental arc from (uc+hw, zs) over the crown zc to (uc-hw, zs)."""
+    rise = max(1e-3, zc - zs)
+    R = (hw * hw + rise * rise) / (2 * rise)
+    cz = zc - R
+    a0 = math.asin(min(1.0, hw / R))
+    return [(uc + R * math.sin(a0 - 2 * a0 * i / n), cz + R * math.cos(a0 - 2 * a0 * i / n)) for i in range(n + 1)]
+
+
+def seg_prof(uc, hw, z0, zs, zc, n=12):
+    return [(uc - hw, z0), (uc + hw, z0)] + seg_pts(uc, hw, zs, zc, n)
+
+
+def seg_ring(uc, hw_in, hw_out, zs, zc_in, zc_out, n=14):
+    outer = seg_pts(uc, hw_out, zs, zc_out, n)
+    inner = seg_pts(uc, hw_in, zs, zc_in, n)
+    return outer + list(reversed(inner))
+
+
+def beam(key, p0, p1, w):
+    """Square-section bar between two 3D points (handrails, posts)."""
+    b = bmk(key)
+    p0 = Vector(p0); p1 = Vector(p1)
+    e = (p1 - p0).normalized()
+    up = Vector((0, 0, 1)) if abs(e.z) < 0.9 else Vector((1, 0, 0))
+    s1 = e.cross(up).normalized() * (w / 2)
+    s2 = e.cross(s1).normalized() * (w / 2)
+    vs = [b.verts.new(p + o) for p in (p0, p1) for o in (s1 + s2, s1 - s2, -s1 - s2, -s1 + s2)]
+    for i in range(4):
+        j = (i + 1) % 4
+        b.faces.new((vs[i], vs[j], vs[4 + j], vs[4 + i]))
+    b.faces.new((vs[3], vs[2], vs[1], vs[0]))
+    b.faces.new((vs[4], vs[5], vs[6], vs[7]))
+
+
+def cyl(key, cx, cy, r, z0, z1, segs=16):
+    P = [(cx + r * math.cos(2 * math.pi * k / segs), cy + r * math.sin(2 * math.pi * k / segs)) for k in range(segs)]
+    K.bm_prism(bmk(key), P, z0, z1)
+
+
+def prism(key, P, z0, z1):
+    K.bm_prism(bmk(key), P, z0, z1)
+
+
+# ----------------------------------------------------------------------------------------------
+# Materials (procedural only)
+# ----------------------------------------------------------------------------------------------
+MAT = {}
+
+
+def _nodes(m):
+    m.use_nodes = True
+    return m.node_tree
+
+
+def mat_glass(name):
+    m = bpy.data.materials.new(name)
+    nt = _nodes(m)
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    tr.inputs['Color'].default_value = (0.50, 0.55, 0.58, 1)
+    gl = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    gl.inputs['Base Color'].default_value = (0.92, 0.95, 0.98, 1)
+    gl.inputs['Metallic'].default_value = 1.0
+    gl.inputs['Roughness'].default_value = 0.04
+    fr = nt.nodes.new('ShaderNodeFresnel')
+    fr.inputs['IOR'].default_value = 2.1
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(fr.outputs['Fac'], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(gl.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs['Surface'])
+    m.diffuse_color = (0.10, 0.12, 0.14, 1)
+    return m
+
+
+def mat_seam(name, rgb, pitch=0.42):
+    """Standing-seam metal: seams every `pitch` m along UV u (uv_roof: u along eave)."""
+    m = bpy.data.materials.new(name)
+    nt = _nodes(m)
+    p = nt.nodes.get('Principled BSDF')
+    p.inputs['Roughness'].default_value = 0.48
+    p.inputs['Metallic'].default_value = 0.15
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sp = nt.nodes.new('ShaderNodeSeparateXYZ')
+    dv = nt.nodes.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = pitch
+    fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'
+    lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.075
+    mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
+    mixc.inputs[6].default_value = (*rgb, 1)
+    mixc.inputs[7].default_value = (*(c * 1.18 for c in rgb), 1)
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.6
+    bump.inputs['Distance'].default_value = 0.03
+    nt.links.new(tc.outputs['UV'], sp.inputs[0])
+    nt.links.new(sp.outputs[0], dv.inputs[0])
+    nt.links.new(dv.outputs[0], fr.inputs[0])
+    nt.links.new(fr.outputs[0], lt.inputs[0])
+    nt.links.new(lt.outputs[0], mixc.inputs[0])
+    nt.links.new(mixc.outputs[2], p.inputs['Base Color'])
+    nt.links.new(lt.outputs[0], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    m.diffuse_color = (*rgb, 1)
+    return m
+
+
+def build_materials():
+    MAT.update({
+        'ashlar': K.mat_brick('AGAD_SP_Limestone_Ashlar', (0.50, 0.465, 0.39), mortar=(0.40, 0.37, 0.31),
+                              var=0.05, brick_w=1.25, course=0.35, rough=0.82),
+        'stone': K.mat_plain('AGAD_SP_Limestone_Trim', (0.53, 0.495, 0.415), 0.74),
+        'cornice': K.mat_plain('AGAD_SP_Limestone_Cornice', (0.50, 0.48, 0.43), 0.72),
+        'brick': K.mat_brick('AGAD_SP_Brick_Russet', (0.14, 0.052, 0.038), mortar=(0.20, 0.185, 0.165),
+                             var=0.24, brick_w=0.213, course=0.0675, rough=0.88),
+        'brick_dark': K.mat_brick('AGAD_SP_Brick_Base_Panel', (0.072, 0.025, 0.020), mortar=(0.15, 0.14, 0.13),
+                                  var=0.22, brick_w=0.213, course=0.0675, rough=0.9),
+        'frame': K.mat_plain('AGAD_SP_Bronze_Frame', (0.020, 0.018, 0.016), 0.40, 0.55),
+        'glass': mat_glass('AGAD_SP_Glass'),
+        'blind': K.mat_plain('AGAD_SP_Blind_Cream', (0.60, 0.56, 0.47), 0.9),
+        'shade': K.mat_plain('AGAD_SP_Shade_Dark', (0.035, 0.035, 0.04), 0.9),
+        'backing': K.mat_plain('AGAD_SP_Interior_Dark', (0.012, 0.012, 0.013), 0.95),
+        'door': K.mat_plain('AGAD_SP_Bronze_Door', (0.028, 0.021, 0.015), 0.35, 0.6),
+        'roof': mat_seam('AGAD_SP_Roof_StandingSeam', (0.40, 0.125, 0.085)),
+        'membrane': K.mat_plain('AGAD_SP_Roof_Membrane', (0.065, 0.068, 0.072), 0.9),
+        'rail': K.mat_plain('AGAD_SP_Aluminium_Rail', (0.70, 0.70, 0.72), 0.3, 0.85),
+        'vent_white': K.mat_plain('AGAD_SP_Vent_White', (0.70, 0.70, 0.68), 0.5),
+        'vent_dark': K.mat_plain('AGAD_SP_Vent_Dark', (0.05, 0.05, 0.05), 0.5, 0.4),
+    })
+    return MAT
+
+
+# ----------------------------------------------------------------------------------------------
+# Faces of the two-storey block (P2) and the EXACT boolean helper
+# ----------------------------------------------------------------------------------------------
+def pface(i, name=''):
+    return Face(P2[i], P2[(i + 1) % len(P2)], name)
+
+
+def apply_bool(ob, cbm, op='DIFFERENCE', name='cut'):
+    """EXACT boolean of object `ob` with the closed bmesh `cbm`; result baked into ob.data."""
+    if len(cbm.verts) == 0:
+        cbm.free()
+        return ob
+    bmesh.ops.recalc_face_normals(cbm, faces=cbm.faces)
+    me = bpy.data.meshes.new('AGAD_tmp_' + name)
+    cbm.to_mesh(me)
+    cbm.free()
+    co = bpy.data.objects.new('AGAD_tmp_' + name, me)
+    ob.users_collection[0].objects.link(co)
+    mod = ob.modifiers.new('agad_bool', 'BOOLEAN')
+    mod.operation = op
+    mod.object = co
+    mod.solver = 'EXACT'
+    try:
+        mod.use_self = True
+    except Exception:
+        pass
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    newme = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    old = ob.data
+    mats = list(old.materials)
+    ob.modifiers.clear()
+    ob.data = newme
+    bpy.data.meshes.remove(old)
+    newme.materials.clear()
+    for m in mats:
+        newme.materials.append(m)
+    bpy.data.objects.remove(co, do_unlink=True)
+    bpy.data.meshes.remove(me)
+    return ob
+
+
+# ----------------------------------------------------------------------------------------------
+# Window, head, sill, basement, panel and pilaster helpers
+# ----------------------------------------------------------------------------------------------
+def arch_z(uc, hw, zs, zc, u):
+    rise = max(1e-3, zc - zs)
+    R = (hw * hw + rise * rise) / (2 * rise)
+    du = u - uc
+    return zc - R + math.sqrt(max(0.0, R * R - du * du))
+
+
+def opening_prof(uc, w, z0, zt, crown=None):
+    if crown is None or crown <= zt + 1e-3:
+        return rp(uc - w / 2, uc + w / 2, z0, zt)
+    return seg_prof(uc, w / 2, z0, zt, crown, 14)
+
+
+def glazing(F, uc, w, z0, zt, crown=None, cols=1, mull=0.16, rails=(), blinds=True,
+            dg=-0.27, fr=(-0.30, -0.24), dback=-0.48, dblind=-0.33, bw=0.065):
+    """Glass, dark interior backing, bronze frame/mullions/rails and occasional cream blinds."""
+    prof = opening_prof(uc, w, z0, zt, crown)
+    sheet('glass', F, prof, dg)
+    sheet('backing', F, prof, dback)
+    f0, f1 = fr
+    u0, u1 = uc - w / 2, uc + w / 2
+    arched = crown is not None and crown > zt + 1e-3
+    box('frame', F, u0, u1, z0, z0 + bw, f0, f1)
+    box('frame', F, u0, u0 + bw, z0, zt, f0, f1)
+    box('frame', F, u1 - bw, u1, z0, zt, f0, f1)
+    if arched:
+        pex('frame', F, seg_ring(uc, w / 2 - bw, w / 2, zt, crown - bw, crown), f0, f1)
+    else:
+        box('frame', F, u0, u1, zt - bw, zt, f0, f1)
+    sw = (w - (cols - 1) * mull) / cols
+    for k in range(1, cols):
+        um = u0 + k * sw + (k - 1) * mull
+        top = arch_z(uc, w / 2, zt, crown, um + mull / 2) if arched else zt
+        box('frame', F, um, um + mull, z0, top, f0 - 0.01, f1 + 0.01)
+    for zr, hr in rails:
+        box('frame', F, u0, u1, zr - hr / 2, zr + hr / 2, f0, f1 - 0.005)
+    if not blinds:
+        return
+    rtop = max([zr for zr, _ in rails] + [z0])
+    for k in range(cols):
+        su0 = u0 + k * (sw + mull)
+        r = rnd()
+        if r < 0.30:
+            ztop = rtop - 0.05 if rtop > z0 + 0.5 else zt - 0.05
+            zb = ztop - (0.25 + 0.55 * rnd()) * (ztop - z0)
+            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, max(z0 + 0.08, zb), ztop), dblind)
+        elif r < 0.38:
+            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, z0 + 0.08, zt - 0.06), dblind)
+
+
+def head_flat(F, uc, w, H, earl=0.72, earr=0.72, d0=-0.10, d1=-0.04):
+    """Crossette-eared flat lintel (S07): L-shaped ear stones, rise blocks, keystone, brick between."""
+    for s, e in ((-1, earl), (1, earr)):
+        e = max(0.10, e)
+        j = uc + s * w / 2
+        box('stone', F, j - s * 0.20, j + s * e, H, H + 0.16, d0, d1)
+        box('stone', F, j, j + s * e, H - 0.14, H, d0, d1)
+        box('stone', F, j - s * 0.30, j + s * min(0.17, e), H + 0.16, H + 0.42, d0, d1)
+    box('stone', F, uc - 0.15, uc + 0.15, H - 0.03, H + 0.50, d0, d1 + 0.03)
+
+
+def head_arch(F, uc, w, zs, zc, earl=0.36, earr=0.36, top=ARC0, kw=0.42, d0=-0.10, d1=-0.04):
+    """F2 head (S03/S08 crops): segmental brick arch with stone springer ears and a keystone."""
+    for s, e in ((-1, earl), (1, earr)):
+        e = max(0.08, e)
+        j = uc + s * w / 2
+        box('stone', F, j, j + s * e, zs - 0.24, zs + 0.42, d0, d1)
+        zi = arch_z(uc, w / 2, zs, zc, j - s * 0.14) + 0.03
+        box('stone', F, j - s * 0.14, j, zi, zs + 0.42, d0, d1)
+    box('stone', F, uc - kw / 2, uc + kw / 2, zc - 0.04, top, d0, d1 + 0.03)
+
+
+def lug_sill(F, uc, w, z, ext=0.15, h=0.22):
+    box('stone', F, uc - w / 2 - ext, uc + w / 2 + ext, z - h, z, -0.10, 0.06)
+
+
+KIND = {'pair': (2, 0.16), 'npair': (2, 0.12), 'single': (1, 0.0)}
+
+
+def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick'):
+    """Main window: brick cut, glazing, head; floor 1 = flat crossette, floor 2 = segmental arch."""
+    cols, mull = KIND[kind]
+    h = zt - z0
+    if floor == 2:
+        rise = 0.085 * w
+        zs = zt - rise
+        cut(wall, F, opening_prof(uc, w, z0, zs, zt), -0.50)
+        hs = zs - z0
+        glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)))
+        head_arch(F, uc, w, zs, zt, min(0.36, earl), min(0.36, earr))
+        lug_sill(F, uc, w, z0, ext=min(0.15, max(0.04, min(earl, earr) - 0.02)))
+    else:
+        cut(wall, F, rp(uc - w / 2, uc + w / 2, z0, zt), -0.50)
+        glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)))
+        head_flat(F, uc, w, zt, earl, earr)
+
+
+def bsmt_win(RF, uc, w, wide=False, z0=B_SILL, zs=B_SPRING, zc=B_CROWN):
+    """Segmental-arched basement window cut into the ashlar base, stone sill, trapezoid keystone."""
+    prof = seg_prof(uc, w / 2, z0, zs, zc, 12)
+    cut('base', RF, prof, -0.40)
+    sheet('glass', RF, prof, -0.17)
+    sheet('backing', RF, prof, -0.38)
+    bw, f0, f1 = 0.06, -0.19, -0.13
+    box('frame', RF, uc - w / 2, uc + w / 2, z0, z0 + bw, f0, f1)
+    box('frame', RF, uc - w / 2, uc - w / 2 + bw, z0, zs, f0, f1)
+    box('frame', RF, uc + w / 2 - bw, uc + w / 2, z0, zs, f0, f1)
+    pex('frame', RF, seg_ring(uc, w / 2 - bw, w / 2, zs, zc - bw, zc, 12), f0, f1)
+    if wide:
+        box('frame', RF, uc - 0.05, uc + 0.05, z0, zc, f0, f1)
+    box('frame', RF, uc - w / 2, uc + w / 2, z0 + 0.48 * (zs - z0), z0 + 0.48 * (zs - z0) + 0.05, f0, f1 - 0.005)
+    box('stone', RF, uc - w / 2 - 0.08, uc + w / 2 + 0.08, z0 - 0.08, z0, -0.12, 0.05)
+    kb, kt = (0.38, 0.62) if wide else (0.31, 0.55)
+    pex('stone', RF, [(uc - kb / 2, zc - 0.03), (uc + kb / 2, zc - 0.03), (uc + kt / 2, Z_BASE - 0.02),
+                      (uc - kt / 2, Z_BASE - 0.02)], -0.02, 0.03)
+
+
+def base_panel(RF, uc, w, z0=1.28, z1=2.32):
+    """Recessed dark-brick spandrel panel in the ashlar base (dossier 4.1 BASE_BRICK_PANEL)."""
+    cut('base', RF, rp(uc - w / 2, uc + w / 2, z0, z1), -0.06)
+    box('brick_dark', RF, uc - w / 2, uc + w / 2, z0, z1, -0.075, -0.058)
+
+
+def base_fill(RF, occ, explicit=(), lo=0.0, hi=None):
+    """Explicit panels plus the generic rule in the remaining gaps between basement openings."""
+    hi = RF.L if hi is None else hi
+    for uc, w in explicit:
+        base_panel(RF, uc, w)
+    items = sorted([(a, b, 0) for a, b in occ] + [(uc - w / 2, uc + w / 2, 1) for uc, w in explicit])
+    prev_end, prev_fl = lo, 0
+    for a, b, fl in items + [(hi, hi, 0)]:
+        gap = a - prev_end
+        if not (fl or prev_fl) and gap >= 0.9:
+            # 1.93 m standard panel, ~1.35 m on narrower piers (dossier 4.1), 0.14 m margins on the narrowest
+            base_panel(RF, (a + prev_end) / 2, min(1.93, max(gap - 1.14, min(1.35, gap - 0.28))))
+        prev_end, prev_fl = b, fl
+
+
+def volute(F, u, z, r=0.085, d0=0.03, d1=0.075, n=10):
+    pex('stone', F, [(u + r * math.cos(2 * math.pi * k / n), z + r * math.sin(2 * math.pi * k / n)) for k in range(n)],
+        d0, d1)
+
+
+def pilaster(F, u0, u1, cs=False, ce=False, z0=F1_SILL, z1=CAP0):
+    """Giant brick pilaster (+0.09 proud of the brick field) with a two-step limestone capital.
+    cs/ce: convex corner at the face start/end -> projecting layers wrap past the corner line."""
+    a = -0.01 if cs else u0
+    b = F.L + 0.01 if ce else u1
+    box('brick', F, a, b, z0, z1, -0.10, 0.01)
+    box('stone', F, -0.04 if cs else u0 - 0.02, F.L + 0.04 if ce else u1 + 0.02, CAP0, 11.45, -0.10, 0.04)
+    box('stone', F, -0.08 if cs else u0 - 0.06, F.L + 0.08 if ce else u1 + 0.06, 11.45, CAP1, -0.10, 0.08)
+    if u1 - u0 > 0.45:
+        for u in ((u0 + 0.10) if not cs else None, (u1 - 0.10) if not ce else None):
+            if u is not None:
+                volute(F, u, 11.33)
+
+
+# ----------------------------------------------------------------------------------------------
+# Facade layout table (dossier 4.2-4.6 + modeler photo measurements, change_log.md) and face builder
+# ----------------------------------------------------------------------------------------------
+WIDTH = {'pair': 2.59, 'npair': 1.60, 'single': 1.28}
+CORNER_W = 1.45
+
+
+def ears(F, spans, pils, i, default):
+    """Free width beside opening i for head ears: nearest pilaster / face end (-0.05) or half the gap to the
+    neighbouring opening (-0.03), capped at the default."""
+    a, b = spans[i]
+    left, right = a - 0.05, F.L - b - 0.05
+    for p0, p1 in pils:
+        if p1 <= a + 1e-6:
+            left = min(left, a - p1 - 0.05)
+        elif p0 >= b - 1e-6:
+            right = min(right, p0 - b - 0.05)
+    for j, (c, d) in enumerate(spans):
+        if j == i:
+            continue
+        if d <= a + 1e-6:
+            left = min(left, (a - d) / 2 - 0.03)
+        elif c >= b - 1e-6:
+            right = min(right, (c - b) / 2 - 0.03)
+    return max(0.06, min(default, left)), max(0.06, min(default, right))
+
+
+def facade_specs():
+    """Positions are world x (ax 'x') or world y (ax 'y') along the face, or ('u', value) along the run."""
+    S = []
+
+    def spec(pi, ax, **kw):
+        F = pface(pi)
+        if ax == 'x':
+            def cv(v, F=F):
+                return v[1] if isinstance(v, tuple) else F.ux(v)
+        else:
+            def cv(v, F=F):
+                return v[1] if isinstance(v, tuple) else F.uy(v)
+        d = dict(pi=pi, F=F, cv=cv)
+        d.update(kw)
+        S.append(d)
+
+    P, N, W1, NN = 'pair', 'npair', 'single', 'nn'
+    # E00 west: SW corner | W5 W4 W3 singles evenly in one brick panel (S10 pb 2862) | pil y3.0 | W2 | pil y9.2 | W1
+    F0 = pface(0)
+    a0, b0 = CORNER_W, F0.uy(3.00) - 0.5
+    singles = [('u', a0 + (b0 - a0) * (k + 0.5) / 3.0) for k in range(3)]
+    spec(0, 'y', corner=(True, True), pils=[(3.00, 1.0), (9.20, 1.0)],
+         wins=[(u, W1) for u in singles] + [(12.30, P)],
+         bs=[(u, 'n') for u in singles] + [(12.30, 'w')], occ=[(6.03, 0.975)], blk=[(6.03, 1.62)])
+    n1 = (-30.15, -24.88, -19.61)
+    spec(1, 'x', corner=(True, True), pils=[(-27.515, 1.0), (-22.245, 1.0)],
+         wins=[(x, P) for x in n1], bs=[(x, 'w') for x in n1])
+    spec(2, 'y', rpils=[(0.0, pface(2).L - 0.12, True, False)], fill=False)
+    spec(3, 'x', pils=[(-11.96, 0.95)], wins=[(-13.95, P), (-9.97, P)], bs=[(-13.95, 'w'), (-9.97, 'w')])
+    spec(4, 'y', rpils=[(0.04, pface(4).L, False, True)], fill=False)
+    spec(5, 'x', rpils=[(0.0, 0.95, True, False), (1.10, 2.05, False, False), (9.57, 10.52, False, False),
+                        (10.67, pface(5).L, False, True)],
+         panels=[(('u', 1.02), 1.60), (('u', 10.60), 1.60)], occ=[(('u', 5.81), 3.76)])
+    spec(6, 'y', rpils=[(0.0, pface(6).L - 0.06, True, False)], fill=False)
+    spec(7, 'x', pils=[(7.78, 0.95)], wins=[(5.80, P), (9.76, P)], bs=[(5.80, 'w'), (9.76, 'w')])
+    spec(8, 'y', rpils=[(0.12, pface(8).L, False, True)], fill=False)
+    n9 = (15.25, 20.50, 25.75)
+    spec(9, 'x', corner=(True, True), pils=[(17.875, 1.0), (23.125, 1.0)],
+         wins=[(x, P) for x in n9], bs=[(x, 'w') for x in n9])
+    e10 = (9.57, -0.83, -4.83, -8.82, -13.5, -18.0, -22.5)
+    spec(10, 'y', corner=(True, True),
+         pils=[(6.95, 1.0), (1.80, 1.0), (-2.83, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
+         wins=[(y, P) for y in e10], bs=[(y, NN) for y in e10],
+         panels=[(12.6, 1.93), (6.95, 1.93), (1.80, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)])
+    spec(11, 'x', corner=(True, True), pils=[(22.15, 1.0), (16.65, 1.0)],
+         wins=[(x, P) for x in (24.9, 19.4, 13.9)], bs=[(19.4, 'w'), (13.9, 'w')], occ=[(25.35, 0.85)])
+    e12 = (-21.8, -17.0, -12.2, -7.4)
+    spec(12, 'y', corner=(True, False), wins=[(y, P) for y in e12], bs=[(y, NN) for y in e12])
+    e13 = (8.6, 5.0, 1.4)
+    spec(13, 'x', wins=[(x, N) for x in e13], bs=[(x, 'n') for x in e13])
+    L14 = pface(14).L
+    spec(14, 'x', w1=[(('u', L14 / 2), W1)], f1z=(4.40, F1_HEAD), w2=[(('u', L14 / 2), N)], fill=False)
+    e17 = (-7.3, -10.8, -14.3)
+    spec(15, 'x', wins=[(x, N) for x in e17], bs=[(x, 'n') for x in e17])
+    spec(16, 'y', corner=(False, True), wins=[(-6.5, W1)], bs=[(-6.5, 'n')])
+    spec(17, 'x', corner=(True, True), wins=[(x, W1) for x in (-20.0, -23.7, -27.3, -31.0)],
+         f1z=(3.55, F1_HEAD), fill=False)
+    return S
+
+
+def build_face(s):
+    F, cv = s['F'], s['cv']
+    pils = []
+    cs0, ce0 = s.get('corner', (False, False))
+    if cs0:
+        pils.append((0.0, CORNER_W, True, False))
+    if ce0:
+        pils.append((F.L - CORNER_W, F.L, False, True))
+    for c, w in s.get('pils', []):
+        u = cv(c)
+        pils.append((u - w / 2, u + w / 2, False, False))
+    pils += list(s.get('rpils', []))
+    for a, b, cs, ce in pils:
+        pilaster(F, a, b, cs, ce)
+    pr = [(a, b) for a, b, _, _ in pils]
+    blk = [(cv(c) - hw, cv(c) + hw) for c, hw in s.get('blk', [])]
+    for floor in (1, 2):
+        lst = list(s.get('wins', [])) + list(s.get('w%d' % floor, []))
+        wins = sorted((cv(c), WIDTH[k], k) for c, k in lst)
+        spans = [(u - w / 2, u + w / 2) for u, w, _ in wins] + blk
+        z0, zt = s.get('f%dz' % floor, (F1_SILL, F1_HEAD) if floor == 1 else (F2_SILL, F2_HEAD))
+        for i, (u, w, k) in enumerate(wins):
+            el, er = ears(F, spans, pr, i, 0.72 if floor == 1 else 0.36)
+            window(F, u, w, k, z0, zt, floor, el, er)
+            box('stone', F, u - w / 2, u + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
+    occ = []
+    for c, code in s.get('bs', []):
+        u = cv(c)
+        if code == 'nn':
+            items = [(u - 0.89, 0.95, False), (u + 0.89, 0.95, False)]
+        elif code == 'w':
+            items = [(u, 2.20, True)]
+        else:
+            items = [(u, 0.95, False)]
+        for uc, w, wide in items:
+            bsmt_win(F, uc, w, wide)
+            occ.append((uc - w / 2 - 0.08, uc + w / 2 + 0.08))
+    occ += [(cv(c) - hw, cv(c) + hw) for c, hw in s.get('occ', [])]
+    if s.get('fill', True):
+        base_fill(F, occ, [(cv(c), w) for c, w in s.get('panels', [])])
+
+
+# ----------------------------------------------------------------------------------------------
+# Special openings: doors, AGAD3 storefront, stair windows, north portal, terrace and porch
+# ----------------------------------------------------------------------------------------------
+def door_unit(F, uc, w, z0, zt, transom=None, dd=-0.25, leaves=2, fw=0.08, dback=-0.47):
+    """Dark-bronze frame, glazed leaves (stiles, rails, aluminium push bars), optional glazed transom."""
+    u0, u1 = uc - w / 2, uc + w / 2
+    sheet('glass', F, rp(u0, u1, z0, zt), dd - 0.01)
+    sheet('backing', F, rp(u0, u1, z0, zt), dback)
+    f0, f1 = dd - 0.035, dd + 0.035
+    box('door', F, u0, u0 + fw, z0, zt, f0, f1)
+    box('door', F, u1 - fw, u1, z0, zt, f0, f1)
+    box('door', F, u0, u1, zt - fw, zt, f0, f1)
+    top = zt - fw
+    if transom is not None:
+        box('door', F, u0, u1, transom - fw / 2, transom + fw / 2, f0, f1)
+        top = transom - fw / 2
+    lw = (w - 2 * fw) / leaves
+    g0, g1 = f0 + 0.01, f1 - 0.01
+    for k in range(leaves):
+        a = u0 + fw + k * lw
+        b = a + lw
+        box('door', F, a, a + 0.09, z0, top, g0, g1)
+        box('door', F, b - 0.09, b, z0, top, g0, g1)
+        box('door', F, a, b, z0, z0 + 0.24, g0, g1)
+        box('door', F, a, b, top - 0.09, top, g0, g1)
+        box('rail', F, a + 0.14, b - 0.14, z0 + 0.98, z0 + 1.03, f1, f1 + 0.05)
+
+
+def storefront(F, c, z0=0.05, zt=4.22, dd=-0.25):
+    """AGAD3 stacked-glass storefront (S07, research update 8800dc3b): sidelight-door-sidelight, 3 transom rows."""
+    hw = 1.14
+    sheet('glass', F, rp(c - hw, c + hw, z0, zt), dd - 0.01)
+    sheet('backing', F, rp(c - hw, c + hw, z0, zt), -0.47)
+    f0, f1 = dd - 0.04, dd + 0.04
+    for a, b in ((-1.14, -1.06), (-0.515, -0.435), (0.435, 0.515), (1.06, 1.14)):
+        box('door', F, c + a, c + b, z0, zt, f0, f1)
+    for zc, h in ((z0 + 0.04, 0.08), (2.18, 0.08), (2.88, 0.07), (3.55, 0.07), (zt - 0.04, 0.08)):
+        box('door', F, c - hw, c + hw, zc - h / 2, zc + h / 2, f0, f1)
+    box('door', F, c - 0.435, c + 0.435, z0, z0 + 0.25, f0 + 0.01, f1 - 0.01)
+    box('rail', F, c - 0.30, c + 0.30, 1.00, 1.05, f1, f1 + 0.05)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 0.515, c + s * 1.06))
+        box('door', F, a, b, z0, z0 + 0.32, f0 + 0.01, f1 - 0.01)
+
+
+def stair_window(F, c, z0, w=2.20):
+    """Stair-hall window (E2/W2): 2 x 7 lights under a segmental head, crossette sill surround (S07/S08)."""
+    zt = F2_HEAD
+    zs = zt - 0.085 * w
+    cut('brick', F, opening_prof(c, w, z0, zs, zt), -0.50)
+    rails = [(z0 + o, h) for o, h in ((0.83, .05), (1.66, .05), (2.49, .10), (3.14, .05), (3.79, .05), (4.44, .065))]
+    glazing(F, c, w, z0, zs, zt, 2, 0.14, rails=rails)
+    head_arch(F, c, w, zs, zt, 0.36, 0.36)
+    box('stone', F, c - 1.50, c + 1.50, z0 - 0.12, z0, -0.10, 0.06)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 1.32, c + s * 1.62))
+        box('stone', F, a, b, z0 - 0.33, z0 + 0.77, -0.10, -0.03)
+        a, b = sorted((c + s * 1.10, c + s * 1.62))
+        box('stone', F, a, b, z0 + 0.43, z0 + 0.77, -0.10, -0.03)
+    box('stone', F, c - w / 2, c + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
+
+
+def east_portal():
+    """E10 bay E2 (y=4.37): storefront in a limestone surround + keystone, stair window above."""
+    F = pface(10)
+    c = F.uy(4.37)
+    for wall in ('base', 'brick'):
+        cut(wall, F, rp(c - 1.16, c + 1.16, 0.05, 4.24), -0.50)
+    storefront(F, c)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 1.14, c + s * 1.47))
+        box('stone', F, a, b, 0.0, 4.22, -0.30, 0.04)
+    # dossier E2 row: lintel 4.22-4.59, keystone to 4.90 (S07 east-entry photo)
+    box('stone', F, c - 1.47, c + 1.47, 4.22, 4.59, -0.30, 0.05)
+    box('stone', F, c - 0.25, c + 0.25, 4.25, 4.84, -0.10, 0.09)
+    for du in (-0.13, 0.0, 0.13):
+        box('stone', F, c + du - 0.035, c + du + 0.035, 4.32, 4.80, 0.09, 0.115)
+    box('stone', F, c - 0.31, c + 0.31, 4.84, 4.90, -0.10, 0.12)
+    stair_window(F, c, 5.94)
+
+
+def west_entrance():
+    """E00 bay W2 (y=6.03): stair-hall door in a limestone surround + stair window (dossier 4.4)."""
+    F = pface(0)
+    c = F.uy(6.03)
+    for wall in ('base', 'brick'):
+        cut(wall, F, rp(c - 0.69, c + 0.69, 0.05, 3.47), -0.50)
+    door_unit(F, c, 1.35, 0.05, 3.45, transom=2.55, leaves=2)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 0.675, c + s * 0.975))
+        box('stone', F, a, b, 0.0, 3.45, -0.30, 0.04)
+    box('stone', F, c - 0.975, c + 0.975, 3.45, 3.85, -0.30, 0.05)
+    box('stone', F, c - 0.20, c + 0.20, 3.47, 4.05, -0.10, 0.08)
+    stair_window(F, c, 5.85)
+
+
+def se_door():
+    """E11 eastern bay (x=25.35): secondary exit door in a limestone surround (S01 walk, S11 OSM node)."""
+    F = pface(11)
+    c = F.ux(25.35)
+    cut('base', F, rp(c - 0.575, c + 0.575, 0.05, 2.60), -0.50)
+    door_unit(F, c, 1.15, 0.05, 2.60, None, -0.25, 1)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 0.575, c + s * 0.825))
+        box('stone', F, a, b, 0.0, 2.60, -0.25, 0.05)
+    box('stone', F, c - 0.85, c + 0.85, 2.60, 2.95, -0.25, 0.06)
+
+
+def north_centre():
+    """E05 bay N6: 1908 columned limestone portal with segmental pediment, 8-riser stair with cheek walls and
+    aluminium rails, and the 3-light arched stair-hall window above (dossier 4.2, S03/S09 measurements)."""
+    F = pface(5)
+    c = 5.807
+    for wall in ('base', 'brick'):
+        cut(wall, F, rp(c - 0.955, c + 0.955, 1.80, 5.01), -0.50)
+    door_unit(F, c, 1.85, 1.86, 4.99, transom=4.04, leaves=2)
+    box('door', F, c - 0.035, c + 0.035, 4.04, 4.99, -0.285, -0.215)
+    box('door', F, c - 0.925, c + 0.925, 4.49, 4.55, -0.285, -0.215)
+    fd0, fd1 = -0.08, 0.20
+    for s in (-1, 1):
+        def bx(p, q, z0, z1, d0=fd0, d1=fd1):
+            a, b = sorted((c + s * p, c + s * q))
+            box('stone', F, a, b, z0, z1, d0, d1)
+        bx(0.925, 1.00, 1.84, 5.03, -0.30, fd1)
+        bx(1.00, 1.075, 1.84, 5.15)
+        bx(1.075, 1.495, 1.84, 3.15)
+        bx(1.075, 1.495, 5.00, 5.15)
+        bx(1.495, 2.70, 1.84, 5.15)
+        a, b = sorted((c + s * 1.075, c + s * 1.495))
+        sheet('glass', F, rp(a, b, 3.15, 5.00), 0.02)
+        sheet('backing', F, rp(a, b, 3.15, 5.00), -0.06)
+        for zz in (3.15, 4.04, 5.00):
+            box('door', F, a, b, zz - 0.03, zz + 0.03, 0.0, 0.05)
+        box('door', F, a, a + 0.05, 3.15, 5.00, 0.0, 0.05)
+        box('door', F, b - 0.05, b, 3.15, 5.00, 0.0, 0.05)
+        u = c + s * 2.55
+        x, y, _ = F.p(u, 0.40, 0.0)
+        box('stone', F, u - 0.29, u + 0.29, 1.85, 2.45, 0.13, 0.67)
+        box('stone', F, u - 0.26, u + 0.26, 2.45, 2.55, 0.14, 0.66)
+        cyl('stone', x, y, 0.19, 2.55, 4.95, 20)
+        cyl('stone', x, y, 0.23, 4.95, 5.03, 20)
+        box('stone', F, u - 0.27, u + 0.27, 5.03, 5.15, 0.13, 0.67)
+        a, b = sorted((c + s * 2.30, c + s * 2.85))
+        box('stone', F, a, b, 0.0, 1.85, -0.08, 1.20)
+        box('stone', F, a, b, 0.0, 1.15, 1.20, 2.20)
+    box('stone', F, c - 1.00, c + 1.00, 4.99, 5.15, -0.30, fd1)
+    # entablature and segmental pediment with tympanum and scroll keystone
+    box('stone', F, c - 2.95, c + 2.95, 5.15, 5.33, -0.08, 0.62)
+    box('stone', F, c - 2.95, c + 2.95, 5.33, 5.43, -0.08, 0.58)
+    box('stone', F, c - 3.05, c + 3.05, 5.43, 5.55, -0.08, 0.72)
+    pex('stone', F, seg_ring(c, 2.50, 2.80, 5.55, 6.62, 6.85, 16), -0.08, 0.62)
+    pex('stone', F, seg_pts(c, 2.50, 5.55, 6.62, 16), -0.08, 0.25)
+    pex('stone', F, [(c - 0.15, 6.32), (c + 0.15, 6.32), (c + 0.22, 6.98), (c - 0.22, 6.98)], -0.08, 0.68)
+    # stair: 8 risers x 0.23, 7 treads x 0.28 from d=2.20 back to the landing (1.84) in the door recess
+    prof = [(-0.30, 0.0), (2.20, 0.0)]
+    for k in range(8):
+        d = 2.20 - 0.28 * k
+        prof.append((d, 0.23 * (k + 1)))
+        if k < 7:
+            prof.append((d - 0.28, 0.23 * (k + 1)))
+    prof.append((-0.30, 1.84))
+    K.bm_profile_extrude(bmk('stone'), F.a, F.n, F.t, prof, c - 2.30, c + 2.30)
+    slope = 1.61 / 1.96
+
+    def rail_z(d):
+        return 0.23 + (2.20 - d) * slope + 0.90
+    for du in (-1.6, 0.0, 1.6):
+        u = c + du
+        beam('rail', F.p(u, 2.10, rail_z(2.10)), F.p(u, 0.30, rail_z(0.30)), 0.05)
+        for dp, zb in ((2.10, 0.23), (1.17, 0.92), (0.30, 1.61)):
+            beam('rail', F.p(u, dp, zb), F.p(u, dp, rail_z(dp) + 0.02), 0.045)
+    # second-floor arched stair-hall window: 3 lights x 4 tiers + arched head (S03/S09)
+    w, z0, zs, zc = 3.85, 7.45, 10.30, 11.45
+    cut('brick', F, opening_prof(c, w, z0, zs, zc), -0.50)
+    glazing(F, c, w, z0, zs, zc, 3, 0.14, rails=((8.16, .05), (8.875, .05), (9.59, .05), (10.30, .065)))
+    pex('stone', F, seg_ring(c, 1.925, 2.225, zs, zc, 11.75, 16), -0.10, -0.02)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 1.925, c + s * 2.225))
+        box('stone', F, a, b, z0, zs, -0.10, -0.02)
+        a, b = sorted((c + s * 2.225, c + s * 2.40))
+        box('stone', F, a, b, zs - 0.32, zs + 0.02, -0.10, -0.02)
+    pex('stone', F, [(c - 0.28, 11.10), (c + 0.28, 11.10), (c + 0.375, 11.65), (c - 0.375, 11.65)], -0.10, 0.0)
+    box('stone', F, c - 0.16, c + 0.16, 11.16, 11.65, 0.0, 0.03)
+    lug_sill(F, c, w, z0, ext=0.20, h=0.20)
+    box('stone', F, c - w / 2, c + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
+
+
+def terrace():
+    """West-wing 1908 one-storey terrace (E20-E22): ashlar walls, dark membrane deck at 3.43, 0.45 m limestone
+    coping to 3.54, centre door (x=-25.64) and two windows on E21 (dossier 4.5, S01/S02/S12)."""
+    T = [(RING[20][0], RING[20][1] + 0.30), RING[21], RING[22], (RING[23][0], RING[23][1] + 0.30)]
+    prism('ashlar', T, 2.60, 3.40)
+    F20, F21, F22 = ring_face(20), ring_face(21), ring_face(22)
+    box('stone', F21, -0.04, F21.L + 0.04, 3.40, 3.54, -0.41, 0.04)
+    box('stone', F20, -0.10, F20.L - 0.41, 3.40, 3.54, -0.41, 0.04)
+    box('stone', F22, 0.41, F22.L + 0.10, 3.40, 3.54, -0.41, 0.04)
+    Tn = [(RING[20][0], RING[20][1] + 0.70), RING[21], RING[22], (RING[23][0], RING[23][1] + 0.70)]
+    prism('membrane', off_cw(Tn, -0.40), 3.36, 3.43)
+    c = 7.14
+    cut('base', F21, rp(c - 0.70, c + 0.70, 0.05, 2.55), -0.50)
+    door_unit(F21, c, 1.40, 0.05, 2.55, None, -0.25, 2)
+    for u in (11.70, 2.60):
+        cut('base', F21, rp(u - 0.64, u + 0.64, 0.80, 2.40), -0.50)
+        glazing(F21, u, 1.28, 0.80, 2.40, None, 1, 0.0, rails=((1.62, 0.05),), blinds=False)
+        box('stone', F21, u - 0.74, u + 0.74, 0.70, 0.80, -0.30, 0.06)
+
+
+def porch():
+    """South courtyard 1-storey porch (E14-E16): stone walls to 3.05, south double doors, low hipped
+    standing-seam roof 3.00-3.55 (dossier 4.5, S01/S02)."""
+    Pp = [(RING[14][0], RING[14][1] + 0.30), RING[15], RING[16], (RING[17][0], RING[17][1] + 0.30)]
+    prism('stone', Pp, 2.60, 3.05)
+    F15 = ring_face(15)
+    c = F15.L / 2
+    cut('base', F15, rp(c - 0.90, c + 0.90, 0.05, 2.55), -0.50)
+    door_unit(F15, c, 1.80, 0.05, 2.55, None, -0.25, 2)
+    R = [to_rot(*p) for p in Pp]
+    xs = [p[0] for p in R]
+    ys = [p[1] for p in R]
+    hip_bm(bmk('roof_porch'), min(xs) - 0.15, max(xs) + 0.15, min(ys) - 0.15, max(ys) + 0.15, 3.00, 0.503)
+
+
+# ----------------------------------------------------------------------------------------------
+# Continuous bands, modillion cornice and the north pavilion pediment
+# ----------------------------------------------------------------------------------------------
+def ring_band(key, z0, z1, di, do, gaps=None, P=None):
+    """Mitred band around polygon P (default P2) between offsets di..do, split at gaps {edge: [(u0, u1)]}."""
+    P = P2 if P is None else P
+    gaps = gaps or {}
+    Pi, Po = off_cw(P, di), off_cw(P, do)
+    n = len(P)
+    for i in range(n):
+        F = Face(P[i], P[(i + 1) % n])
+        cuts = sorted(gaps.get(i, []))
+        starts = [(Pi[i], Po[i])] + [(F.p(g1, di, 0)[:2], F.p(g1, do, 0)[:2]) for g0, g1 in cuts]
+        ends = [(F.p(g0, di, 0)[:2], F.p(g0, do, 0)[:2]) for g0, g1 in cuts] + [(Pi[(i + 1) % n], Po[(i + 1) % n])]
+        for (si, so), (ei, eo) in zip(starts, ends):
+            K.bm_prism(bmk(key), [tuple(si), tuple(so), tuple(eo), tuple(ei)], z0, z1)
+
+
+def bands():
+    g_wt = {10: [(pface(10).uy(4.37) - 1.50, pface(10).uy(4.37) + 1.50)],
+            0: [(pface(0).uy(6.03) - 1.0, pface(0).uy(6.03) + 1.0)],
+            11: [(pface(11).ux(25.35) - 0.85, pface(11).ux(25.35) + 0.85)],
+            5: [(5.807 - 2.70, 5.807 + 2.70)]}
+    g_sc = {k: v for k, v in g_wt.items() if k != 11}
+    ring_band('stone', 2.60, 2.80, -0.10, 0.06, g_wt)           # water table drip
+    ring_band('stone', 2.80, 3.05, -0.10, 0.025, g_wt)          # water table wash
+    ring_band('stone', 3.05, 3.35, -0.12, 0.035, g_sc)          # first-floor sill course
+    ring_band('stone', ARC0, ARC1, -0.12, 0.04)                 # architrave
+    ring_band('stone', 12.02, ARC1, -0.12, 0.07)                # architrave lip
+    ring_band('cornice', COR0, 13.95, -0.20, -0.05)             # bed moulding
+    ring_band('cornice', 13.95, 14.05, -0.20, 0.0)
+    ring_band('cornice', 14.05, 14.27, -0.20, 0.0)              # modillion band
+    ring_band('cornice', 14.27, 14.52, -0.78, 0.29)             # corona
+    ring_band('cornice', 14.52, EAVE, -0.78, 0.31)              # crown
+    for i in range(len(P2)):
+        F = pface(i)
+        if F.L < 0.9:
+            continue
+        m = int((F.L - 0.6) / 0.45) + 1
+        u0 = (F.L - (m - 1) * 0.45) / 2
+        for k in range(m):
+            u = u0 + 0.45 * k
+            box('cornice', F, u - 0.08, u + 0.08, 14.05, 14.27, -0.02, 0.26)
+
+
+def pediment():
+    """E05 pavilion pediment (S03/S09): raking corona + bed moulding with raking modillions over a brick
+    tympanum, stone diamond, brick acroterion pedestal with a stone cap at the apex (dossier 4.2)."""
+    F = pface(5)
+    c = 5.81
+
+    def zt(u):
+        return 16.72 - 0.392 * abs(u - c)
+    for ua, ub in ((0.25, c), (c, 11.37)):
+        pex('cornice', F, [(ua, zt(ua) - 0.22), (ub, zt(ub) - 0.22), (ub, zt(ub)), (ua, zt(ua))], -0.30, 0.36)
+        pex('cornice', F, [(ua, zt(ua) - 0.40), (ub, zt(ub) - 0.40), (ub, zt(ub) - 0.22), (ua, zt(ua) - 0.22)],
+            -0.30, 0.12)
+    for s in (-1, 1):
+        for k in range(9):                       # stop where the soffit meets the horizontal crown (14.66)
+            u = c + s * (0.40 + 0.45 * k)
+            a, b = u - 0.08, u + 0.08
+            pex('cornice', F, [(a, zt(a) - 0.37), (b, zt(b) - 0.37), (b, zt(b) - 0.21), (a, zt(a) - 0.21)], 0.0, 0.30)
+    pex('brick', F, [(0.9, 14.62), (10.72, 14.62), (c, 16.55)], -1.5, -0.08)
+    pex('stone', F, [(c, 15.35), (c + 0.25, 15.6), (c, 15.85), (c - 0.25, 15.6)], -0.10, -0.04)
+    box('brick', F, c - 0.675, c + 0.675, 16.40, 16.96, -0.60, 0.25)
+    box('stone', F, c - 0.72, c + 0.72, 16.96, 17.02, -0.65, 0.30)
+
+
+# ----------------------------------------------------------------------------------------------
+# Roofs: three equal-pitch (38.1 deg) hipped solids fitted to the LiDAR planes (dossier 3.3) in the rotated
+# building frame, unioned with the E05 pediment gable; eaves sit 0.2-0.46 m inside the wall lines and die into
+# the cornice crown (inner edge -0.78 m).
+# ----------------------------------------------------------------------------------------------
+ROOF_ZB = 14.50
+ROOFS = [('main', -33.604, 28.504, -3.504, 13.754),
+         ('west', -33.634, -16.926, -9.784, 15.404),
+         ('east', 11.666, 28.534, -24.504, 15.264)]
+
+
+def hip_bm(bm, x0, x1, y0, y1, zb, p, skirt=0.0):
+    """Closed hipped solid over the rotated-frame rectangle [x0,x1] x [y0,y1], eave zb, pitch p (rise/run).
+    skirt > 0 adds vertical sides down to zb - skirt (keeps boolean operands off the coplanar eave plane)."""
+    hx, hy = (x1 - x0) / 2, (y1 - y0) / 2
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+
+    def V(x, y, z):
+        return bm.verts.new(rot_back(x, y, z))
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    B = [V(x, y, zb) for x, y in corners]
+    if hx >= hy:
+        zr = zb + p * hy
+        R = [V(cx - (hx - hy), cy, zr), V(cx + (hx - hy), cy, zr)]
+        faces = [(B[0], B[1], R[1], R[0]), (B[1], B[2], R[1]), (B[2], B[3], R[0], R[1]), (B[3], B[0], R[0])]
+    else:
+        zr = zb + p * hx
+        R = [V(cx, cy - (hy - hx), zr), V(cx, cy + (hy - hx), zr)]
+        faces = [(B[0], B[1], R[0]), (B[1], B[2], R[1], R[0]), (B[2], B[3], R[1]), (B[3], B[0], R[0], R[1])]
+    for f in faces:
+        bm.faces.new(f)
+    if skirt > 0:
+        D = [V(x, y, zb - skirt) for x, y in corners]
+        for i in range(4):
+            j = (i + 1) % 4
+            bm.faces.new((D[i], D[j], B[j], B[i]))
+        bm.faces.new((D[3], D[2], D[1], D[0]))
+    else:
+        bm.faces.new((B[3], B[2], B[1], B[0]))
+    return bm
+
+
+def roof_z(x, y):
+    """Height of the unioned hipped roof at local (x, y) (pediment gable ignored)."""
+    xr, yr = to_rot(x, y)
+    z = ROOF_ZB
+    for _, x0, x1, y0, y1 in ROOFS:
+        if x0 <= xr <= x1 and y0 <= yr <= y1:
+            z = max(z, ROOF_ZB + PITCH * min(xr - x0, x1 - xr, yr - y0, y1 - yr))
+    return z
+
+
+def vents():
+    """Rooftop equipment (LiDAR DSM + S08/S10, dossier 3.4): east-wing dark stack to 21.8, white hatch and curb,
+    dark cap, small vent pipe.  Local XY centres; boxes aligned to the building axes, seated on the slope."""
+    def rbox(key, x, y, sx, sy, h):
+        xr, yr = to_rot(x, y)
+        P = [rot_back(xr + a * sx / 2, yr + b * sy / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        zs = [roof_z(px, py) for px, py in P]
+        prism(key, P, min(zs) - 0.05, max(zs) + h)
+
+    def rcyl(key, x, y, r, h=0.0, top=None):
+        zs = [roof_z(x + r * math.cos(a), y + r * math.sin(a)) for a in (0.0, 0.5 * math.pi, math.pi, 1.5 * math.pi)]
+        cyl(key, x, y, r, min(zs) - 0.05, top if top is not None else max(zs) + h, 16)
+    rcyl('vent_dark', 18.0, -10.5, 0.375, top=21.8)
+    rbox('vent_white', -13.5, 0.5, 0.9, 0.9, 0.35)
+    rbox('vent_dark', -7.0, 3.5, 0.5, 0.5, 0.5)
+    rbox('vent_white', 18.2, 3.0, 0.6, 0.6, 0.45)
+    rcyl('vent_dark', -29.8, 4.2, 0.125, h=0.6)
+
+
+def roof_union(A):
+    _, x0, x1, y0, y1 = ROOFS[0]
+    mbm = hip_bm(bmesh.new(), x0, x1, y0, y1, ROOF_ZB, PITCH)
+    bmesh.ops.recalc_face_normals(mbm, faces=mbm.faces)
+    roof = A.add_mesh('AGAD_Roof', mbm, [MAT['roof']])
+    op = bmesh.new()
+    for _, a0, a1, b0, b1 in ROOFS[1:]:
+        hip_bm(op, a0, a1, b0, b1, ROOF_ZB, PITCH, skirt=0.08)
+    F5 = pface(5)
+    K.bm_profile_extrude(op, F5.a, F5.t, F5.n, [(0.02, 14.40), (11.60, 14.40), (5.81, 16.67)], -7.0, -0.25)
+    apply_bool(roof, op, 'UNION', 'roof')
+    K.uv_roof(roof)
+    return roof
+
+
+# ----------------------------------------------------------------------------------------------
+# Assembly
+# ----------------------------------------------------------------------------------------------
+NAMES = {'ashlar': 'AGAD_Terrace_Ashlar', 'stone': 'AGAD_Limestone_Trim', 'cornice': 'AGAD_Cornice',
+         'brick': 'AGAD_Brick_Pilasters', 'brick_dark': 'AGAD_Base_Panels', 'frame': 'AGAD_Window_Frames',
+         'glass': 'AGAD_Glass', 'blind': 'AGAD_Blinds', 'backing': 'AGAD_Interior_Backing', 'door': 'AGAD_Doors',
+         'membrane': 'AGAD_Terrace_Deck', 'rail': 'AGAD_Rails', 'vent_white': 'AGAD_Roof_Vents_White',
+         'vent_dark': 'AGAD_Roof_Vents_Dark', 'roof_porch': 'AGAD_Porch_Roof'}
+MATKEY = {'roof_porch': 'roof'}
+UV_WALL_KEYS = ('ashlar', 'stone', 'cornice', 'brick', 'brick_dark')
+
+
+def summary(A):
+    import json
+    import numpy as np
+    out = {'revision': REV, 'objects': {}}
+    lo = np.full(3, 1e9)
+    hi = np.full(3, -1e9)
+    for o in sorted(A.col.all_objects, key=lambda ob: ob.name):
+        if o.type != 'MESH':
+            out['objects'][o.name] = {'type': o.type, 'parent': o.parent.name if o.parent else None}
+            continue
+        n = len(o.data.vertices)
+        a = np.empty(n * 3)
+        o.data.vertices.foreach_get('co', a)
+        a = a.reshape(-1, 3)
+        lo = np.minimum(lo, a.min(0))
+        hi = np.maximum(hi, a.max(0))
+        out['objects'][o.name] = {'verts': n, 'faces': len(o.data.polygons),
+                                  'materials': [m.name for m in o.data.materials],
+                                  'parent': o.parent.name if o.parent else None}
+    out['object_count'] = len(out['objects'])
+    out['bounds_min'] = [round(float(v), 4) for v in lo]
+    out['bounds_max'] = [round(float(v), 4) for v in hi]
+    sh = bpy.data.objects.get('AGAD_GIS_outline_primary_shell')
+    if sh is not None:
+        z0 = [v.co for v in sh.data.vertices if abs(v.co.z) < 1e-5]
+        zmin = min(v.co.z for v in sh.data.vertices)
+        r2z = max(min(math.hypot(p[0] - v.x, p[1] - v.y) for v in z0) for p in RING) if z0 else None
+        z2r = max(min(math.hypot(p[0] - v.x, p[1] - v.y) for p in RING) for v in z0) if z0 else None
+        out['footprint'] = {'z0_verts': len(z0), 'ring_verts': len(RING), 'max_ring_to_z0_m': r2z,
+                            'max_z0_to_ring_m': z2r, 'shell_min_z': zmin}
+    print('AGAD_SUMMARY ' + json.dumps(out, sort_keys=True))
+    return out
+
+
+def main(save=True):
+    A = K.Asset(BLEND, BID, prefix='AGAD')
+    pv = bpy.data.collections.get('AGAD_Preview_Only')
+    if pv is not None:
+        pv.hide_render = True           # kept in the scene layout, excluded from renders
+    for sc in bpy.data.scenes:
+        sc.render.filepath = '//'       # baseline pointed at another machine's absolute path
+    if A.root is None:
+        root = bpy.data.objects.new('AssetRoot', None)
+        root.empty_display_type = 'PLAIN_AXES'
+        A.col.objects.link(root)
+        if root.name != 'AssetRoot':
+            print('AGAD WARNING: name AssetRoot taken, root is', root.name)
+        A.root = root
+    build_materials()
+    for s in facade_specs():
+        build_face(s)
+    east_portal()
+    west_entrance()
+    se_door()
+    north_centre()
+    terrace()
+    porch()
+    bands()
+    pediment()
+    vents()
+    # limestone ashlar base on the exact GIS ring (footprint unchanged) and the brick block, with all cutters
+    bm = K.bm_prism(bmesh.new(), RING, 0.0, Z_BASE)
+    shell = A.add_mesh('AGAD_GIS_outline_primary_shell', bm, [MAT['ashlar']])
+    apply_bool(shell, CUT['base'], 'DIFFERENCE', 'base')
+    K.uv_walls(shell)
+    bm = K.bm_prism(bmesh.new(), off_cw(P2, BRICK_D), 2.62, COR0)
+    brick = A.add_mesh('AGAD_Brick_Walls', bm, [MAT['brick']])
+    apply_bool(brick, CUT['brick'], 'DIFFERENCE', 'brick')
+    K.uv_walls(brick)
+    roof_union(A)
+    for key in sorted(BM.keys()):
+        b = BM.pop(key)
+        if key not in OPEN:
+            bmesh.ops.recalc_face_normals(b, faces=b.faces)
+        ob = A.add_mesh(NAMES.get(key, 'AGAD_' + key.title()), b, [MAT[MATKEY.get(key, key)]])
+        if key in UV_WALL_KEYS:
+            K.uv_walls(ob)
+        elif key == 'roof_porch':
+            K.uv_roof(ob)
+    out = summary(A)
+    if save:
+        A.save()
+        print('AGAD saved', BLEND)
+    return out
+
+
+if __name__ == '__main__':
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    main(save=('--dry' not in argv) and os.environ.get('AGAD_DRYRUN') != '1')

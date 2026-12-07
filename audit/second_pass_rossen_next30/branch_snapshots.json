@@ -1,0 +1,2777 @@
+[
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "464cd856a45fa7ba9dc37a4cae41906b0eadd798",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 305,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "d6de532df4d5fa298a313d4033f84e68eacaece4",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": null,
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "65a3fff0a364b59bc7fa7ba7784c76542da219f30673df0ce97f968a77ff485e",
+  "files": {
+   "added": 66,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "941259a64cf8455a44427a4521fbad8cff3a455d",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 53,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "2b510f48f251dca7bb69b52434193d8036c728e2",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 70,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "6404cdd81ea83b4c3ec4ffd3981967771deb4232",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": null,
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
+  "files": {
+   "added": 84,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "42137e907722ca44d31b49cacbcf83d7f282416d",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 173,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "0f9b97c695dcea630b12d347d9c0f8e2df82fd52",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 156,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "0c2dab7e79f9d73dd0d208e754211134a30f3dac",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 106,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "596194c20193661c34625bcfd0af5df961531a5e",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r08",
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 195,
+   "modified": 4,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "1d2ddf5e03cc2237931960ed1bb7df4403de7c40",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
+  "files": {
+   "added": 62,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "5108f3f77f75e4d6ca801d95d6bca5f4bb01bee5",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 112,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "fe603388e86bdb949540e3a85e2da6515f933e60",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 145,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "348d1107707052231ce3b7c7faeda0b5674f3cd3",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "baseline_firstpass",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+  "files": {
+   "added": 66,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "0a12b7105cc7d3e7552f2438dccac6046169eecc",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 131,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "66d1d4d2f23163d48fe718c72f13389271d456bb",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 109,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "1b7f54d1cbac003e1ddf0106ab823413d94eb2e5",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 117,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "fcbba2725c8d64e19fa07b09c3806877292a113c",
+  "parents": [
+   "885ff523494a41193fcd940221652fc073dde0f2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "files": {
+   "added": 163,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T10:15:41-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "f85792531eed95854b73ff948689c09cc75469ac",
+  "parents": [
+   "464cd856a45fa7ba9dc37a4cae41906b0eadd798"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 305,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "126a5ef2a711d7795f794981b104b100f1262908",
+  "parents": [
+   "d6de532df4d5fa298a313d4033f84e68eacaece4"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": null,
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 66,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "de1a238344602236aa7790e5f43a356a7ca6d0e8",
+  "parents": [
+   "941259a64cf8455a44427a4521fbad8cff3a455d"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 53,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "951b499d71e53be68fdedc642ecb8bf7a0299598",
+  "parents": [
+   "2b510f48f251dca7bb69b52434193d8036c728e2"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 71,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "73e66b002645c11bbcc144c64ab6426e6008dd9a",
+  "parents": [
+   "6404cdd81ea83b4c3ec4ffd3981967771deb4232"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 88,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "dbaae0ad00444312d6eaa999b65f47ec4cc33b3f",
+  "parents": [
+   "42137e907722ca44d31b49cacbcf83d7f282416d"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 173,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "3962226d5f303640d3d98c84c3fd8fddec8dec94",
+  "parents": [
+   "0f9b97c695dcea630b12d347d9c0f8e2df82fd52"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 156,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "ffbbf4a956670648532f1d18a1b88ef1e23d6a5a",
+  "parents": [
+   "0c2dab7e79f9d73dd0d208e754211134a30f3dac"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 107,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "936ad454793207e1e4c0af79bd02885d494171fa",
+  "parents": [
+   "596194c20193661c34625bcfd0af5df961531a5e"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r08",
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 195,
+   "modified": 4,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "44386f4ee4680dad5bfe0364e6bb29c7d842c039",
+  "parents": [
+   "1d2ddf5e03cc2237931960ed1bb7df4403de7c40"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 85,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "7044e696f18bceedd497398331319cf5c8bb9a41",
+  "parents": [
+   "5108f3f77f75e4d6ca801d95d6bca5f4bb01bee5"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 112,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "17ce5ed3810102bcc559b84b40e123b1a4de68bf",
+  "parents": [
+   "fe603388e86bdb949540e3a85e2da6515f933e60"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 167,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "64d2b2ce80dc4709d4d1f7471b66387b7eca7b68",
+  "parents": [
+   "348d1107707052231ce3b7c7faeda0b5674f3cd3"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "baseline_firstpass",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 80,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "8d95e8765cfb37f5e9df0492521cafb4d63923b8",
+  "parents": [
+   "0a12b7105cc7d3e7552f2438dccac6046169eecc"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 132,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "ef50803408be05894d2734604f04c89a7b481c92",
+  "parents": [
+   "66d1d4d2f23163d48fe718c72f13389271d456bb"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 111,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "9fc2968e58a62a8091b6956e90c56d20be8d21b8",
+  "parents": [
+   "1b7f54d1cbac003e1ddf0106ab823413d94eb2e5"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 118,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "445e187937b73e3a0f94b5f2f60079cdc887121f",
+  "parents": [
+   "fcbba2725c8d64e19fa07b09c3806877292a113c"
+  ],
+  "base_master": "885ff523494a41193fcd940221652fc073dde0f2",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "files": {
+   "added": 167,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T10:19:27-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "5e5182c0a67b0f01b7e0c5464ebbe129d1f123ad",
+  "parents": [
+   "f85792531eed95854b73ff948689c09cc75469ac",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 305,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "1db4dd2df63e5bb0a55d0f56837257d7f3bc94c4",
+  "parents": [
+   "126a5ef2a711d7795f794981b104b100f1262908",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": null,
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 66,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "490ceefcea768d44ab01f64095e63f64625f198a",
+  "parents": [
+   "de1a238344602236aa7790e5f43a356a7ca6d0e8",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 54,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "b16bc9b6c8cc4e7c55ced7c4fd7a3a537344fdb7",
+  "parents": [
+   "951b499d71e53be68fdedc642ecb8bf7a0299598",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 71,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "b17b7387956334596d8d3d8d96cd49cdbc814dfd",
+  "parents": [
+   "73e66b002645c11bbcc144c64ab6426e6008dd9a",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 107,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "8dfe5f65abe38d580b38ab04d4c62876b38bc91b",
+  "parents": [
+   "dbaae0ad00444312d6eaa999b65f47ec4cc33b3f",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 174,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "d0ee871877c1b68c3c3d1b59393c3c88dc718d35",
+  "parents": [
+   "3962226d5f303640d3d98c84c3fd8fddec8dec94",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 157,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "d087b2521e4bef64d05cbb58b16c423d7b4c88c1",
+  "parents": [
+   "ffbbf4a956670648532f1d18a1b88ef1e23d6a5a",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 110,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "89d78f5830ca5af85d3cf7a0fcac04cb4f13d109",
+  "parents": [
+   "936ad454793207e1e4c0af79bd02885d494171fa",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r08",
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 195,
+   "modified": 4,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "016577323d6611d1c66b935c5fad2e3060e61261",
+  "parents": [
+   "44386f4ee4680dad5bfe0364e6bb29c7d842c039",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 117,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "4d362fa84eb48196fbacd2ccbcfa026c3e437bbb",
+  "parents": [
+   "7044e696f18bceedd497398331319cf5c8bb9a41",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 112,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "a5d1e048a844504ea488c58feb5a3cbffc244d87",
+  "parents": [
+   "17ce5ed3810102bcc559b84b40e123b1a4de68bf",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 172,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "cab1137fcf84cc6aa7f38c8ac44c4758c7fc5550",
+  "parents": [
+   "64d2b2ce80dc4709d4d1f7471b66387b7eca7b68",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 107,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "acb6dc86b95083165ce3f23ca3bd77e1c04cad6c",
+  "parents": [
+   "8d95e8765cfb37f5e9df0492521cafb4d63923b8",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 132,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "06068c852e80017e603a6a9682157412696050ad",
+  "parents": [
+   "ef50803408be05894d2734604f04c89a7b481c92",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 111,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "34ac5d944ac8f0c2e33804c574ce897e378ac853",
+  "parents": [
+   "9fc2968e58a62a8091b6956e90c56d20be8d21b8",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.55,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 206,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "89289bb3d3b280ebf43850c1b26452354574afda",
+  "parents": [
+   "445e187937b73e3a0f94b5f2f60079cdc887121f",
+   "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84"
+  ],
+  "base_master": "e5b8f8955bc90bdb91284ea4812deb6e2c46ee84",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "files": {
+   "added": 167,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T12:20:55-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "28e53e9b548b1935ff57dcfc6293fe29a28296a0",
+  "parents": [
+   "5e5182c0a67b0f01b7e0c5464ebbe129d1f123ad",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 308,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "2d0869d3245b38de7ea7be87c6843fc56965e311",
+  "parents": [
+   "1db4dd2df63e5bb0a55d0f56837257d7f3bc94c4",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": null,
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 67,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "69a1e275ea47a3242e45d0d65ef539492b8d45b0",
+  "parents": [
+   "490ceefcea768d44ab01f64095e63f64625f198a",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 55,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "6c23de9871c165a6407dd891ad4104f0eb5e351b",
+  "parents": [
+   "b16bc9b6c8cc4e7c55ced7c4fd7a3a537344fdb7",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 74,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "ff6943de31a748abcd2598576b0b66b1effe4f2b",
+  "parents": [
+   "b17b7387956334596d8d3d8d96cd49cdbc814dfd",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 108,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "7925f72d2e82662e1b0a12837b9d81f1f31404fb",
+  "parents": [
+   "8dfe5f65abe38d580b38ab04d4c62876b38bc91b",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 175,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "e715054681a2ec18e8d69e0f792d129c08ef6da7",
+  "parents": [
+   "d0ee871877c1b68c3c3d1b59393c3c88dc718d35",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 158,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "687cb457a4c44ec3af068c7a00dc7b316a71da8a",
+  "parents": [
+   "d087b2521e4bef64d05cbb58b16c423d7b4c88c1",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 111,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "a0b5d130ce28b092831122adb267ab7493a5a76a",
+  "parents": [
+   "89d78f5830ca5af85d3cf7a0fcac04cb4f13d109",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r08",
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 197,
+   "modified": 4,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "b2b395ea0365d3ff85c0399a1f235ff438913d80",
+  "parents": [
+   "016577323d6611d1c66b935c5fad2e3060e61261",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 141,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "231cd1f7995d229e1b33946ac6ee02a5ce90b8fc",
+  "parents": [
+   "4d362fa84eb48196fbacd2ccbcfa026c3e437bbb",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 113,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "cad70071e24a68442ebc1f7fc68be81b9d79c354",
+  "parents": [
+   "a5d1e048a844504ea488c58feb5a3cbffc244d87",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 176,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "73f1203f17ea32e21995aa8eb9b5959450d13540",
+  "parents": [
+   "cab1137fcf84cc6aa7f38c8ac44c4758c7fc5550",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 109,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "0e29c9570f7bbeaed7e101fc743d3a42589e2026",
+  "parents": [
+   "acb6dc86b95083165ce3f23ca3bd77e1c04cad6c",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "revising",
+  "best_score": 7.15,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 151,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "78b9f365e73cd2c728e8d798781ed5b8c5325ca1",
+  "parents": [
+   "06068c852e80017e603a6a9682157412696050ad",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 112,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "89d51950df1320c0fd3075cadab1ef88b6d93986",
+  "parents": [
+   "34ac5d944ac8f0c2e33804c574ce897e378ac853",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.55,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 207,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "5f1d93b98219189823ae6bff81c9d4b3ad569689",
+  "parents": [
+   "89289bb3d3b280ebf43850c1b26452354574afda",
+   "0b7af341338bcd37a43e503288e2dfaaa1ed5f11"
+  ],
+  "base_master": "0b7af341338bcd37a43e503288e2dfaaa1ed5f11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "files": {
+   "added": 168,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T12:56:24-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "4ffc1ae162c96e601d4d0da78f6b98b800f02e71",
+  "parents": [
+   "28e53e9b548b1935ff57dcfc6293fe29a28296a0",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 310,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "e7399913c1b15c23a91af06381470079d6a9556d",
+  "parents": [
+   "2d0869d3245b38de7ea7be87c6843fc56965e311",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 71,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "2f821fc762042f7f24cccf3b6260b17dffaa94c9",
+  "parents": [
+   "69a1e275ea47a3242e45d0d65ef539492b8d45b0",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 55,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "dc584d0eb00b3319efd23e688964b9e65aa02d8b",
+  "parents": [
+   "6c23de9871c165a6407dd891ad4104f0eb5e351b",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 75,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "9aae7c12962aaa529b488105ec0c71f4fdba9f30",
+  "parents": [
+   "ff6943de31a748abcd2598576b0b66b1effe4f2b",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 108,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "9dcf9e5d2bcfbd00f1b894c1187479595ff04c00",
+  "parents": [
+   "7925f72d2e82662e1b0a12837b9d81f1f31404fb",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 175,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "38b422d0b0239566ea3858ec16a9492aaf0de9d0",
+  "parents": [
+   "e715054681a2ec18e8d69e0f792d129c08ef6da7",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 162,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "c375551c609084028c26a469efe26b33ae7be868",
+  "parents": [
+   "687cb457a4c44ec3af068c7a00dc7b316a71da8a",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 111,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "f90a8c3d8b9989bdedd1fbfd4e7cbfb560694f6c",
+  "parents": [
+   "a0b5d130ce28b092831122adb267ab7493a5a76a",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r09",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 199,
+   "modified": 4,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "25ae9a31bfb99f2a2b3083a9d332f3be70058577",
+  "parents": [
+   "b2b395ea0365d3ff85c0399a1f235ff438913d80",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 141,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "3c85809c5f94b4df2b4ad28cc8e2cb7c273734ce",
+  "parents": [
+   "231cd1f7995d229e1b33946ac6ee02a5ce90b8fc",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 113,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "9039c33e1c97a15126c3e92ca7d86ddaae04a85e",
+  "parents": [
+   "cad70071e24a68442ebc1f7fc68be81b9d79c354",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 177,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "ab80ec2297c67d2ceab4dae35d71e34ef7247a21",
+  "parents": [
+   "73f1203f17ea32e21995aa8eb9b5959450d13540",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 109,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "4d7c6a7671c5f396f897cc80c8d22823224b0e5b",
+  "parents": [
+   "0e29c9570f7bbeaed7e101fc743d3a42589e2026",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "revising",
+  "best_score": 7.15,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 151,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "9e1a36e34aef8a75483e7d39681f7e14c42f349d",
+  "parents": [
+   "78b9f365e73cd2c728e8d798781ed5b8c5325ca1",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 112,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "f1e405bc1584d564be9998c17316b54f0750c99c",
+  "parents": [
+   "89d51950df1320c0fd3075cadab1ef88b6d93986",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.55,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 207,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "46eefc2848756ec85039f9d489fa93a907c1b07c",
+  "parents": [
+   "5f1d93b98219189823ae6bff81c9d4b3ad569689",
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "r02",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639",
+  "files": {
+   "added": 173,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885",
+  "commit": "aec2b839dade3e85d1bd05525ce07050acae2cb0",
+  "parents": [
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": null,
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+  "files": {
+   "added": 10,
+   "modified": 0,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "agricultural_administration_building",
+  "branch": "rossen/second-pass-agricultural_administration_building",
+  "commit": "a328bbf34111c5cbd872ccc1c5c9de3c07175113",
+  "parents": [
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "baseline",
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+  "files": {
+   "added": 4,
+   "modified": 0,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766",
+  "commit": "336e9818feeabca68e076d5a012a1e573bb6d544",
+  "parents": [
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "baseline",
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+  "files": {
+   "added": 13,
+   "modified": 0,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7",
+  "commit": "6d912bf2216580c1fc44652b43b7a76db5ad43fe",
+  "parents": [
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": null,
+  "phase": null,
+  "best_score": null,
+  "asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+  "files": {
+   "added": 16,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db",
+  "commit": "80cfe8162c1d53b624e24a363741eda6df04838f",
+  "parents": [
+   "a7fdc3f8280d88941ccf09302af4ed817069ff11"
+  ],
+  "base_master": "a7fdc3f8280d88941ccf09302af4ed817069ff11",
+  "revision": "baseline",
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+  "files": {
+   "added": 24,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:20:31-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "21356987b9500384df418d4f698ce129672e136e",
+  "parents": [
+   "4ffc1ae162c96e601d4d0da78f6b98b800f02e71",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 310,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "1c308f3550e200c59a3dbb2e42b428dc96ad9a5a",
+  "parents": [
+   "e7399913c1b15c23a91af06381470079d6a9556d",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 71,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "2f1431a5833fcdbe9bda88fafa46cc497fccbc9f",
+  "parents": [
+   "2f821fc762042f7f24cccf3b6260b17dffaa94c9",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r00",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "7b894ac517979ad53f54c740840df446421f14b66321c512afd45171fcc3633d",
+  "files": {
+   "added": 61,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "91a670b398e3febee38903bc74a66b0a53b3a906",
+  "parents": [
+   "dc584d0eb00b3319efd23e688964b9e65aa02d8b",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 75,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "4a787311b660261d5251829e64de1a96e3076086",
+  "parents": [
+   "9aae7c12962aaa529b488105ec0c71f4fdba9f30",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 117,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "f5f5ef23fcfbc7317c51a73002507af7ecbde408",
+  "parents": [
+   "9dcf9e5d2bcfbd00f1b894c1187479595ff04c00",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 178,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "4d91e867bc87d42faad837805b5161bf8828f483",
+  "parents": [
+   "38b422d0b0239566ea3858ec16a9492aaf0de9d0",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 162,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "cac7d618a27229a85aa99e11293340b4c051247c",
+  "parents": [
+   "c375551c609084028c26a469efe26b33ae7be868",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "base_firstpass_r4",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "files": {
+   "added": 111,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "991eb4f53c8b144e556d31b38df32368a78a05ae",
+  "parents": [
+   "f90a8c3d8b9989bdedd1fbfd4e7cbfb560694f6c",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r09",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 216,
+   "modified": 7,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "07d3d5def8a8f851049a5f65c47f58398b2478a0",
+  "parents": [
+   "25ae9a31bfb99f2a2b3083a9d332f3be70058577",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 141,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "bcc2155f7fd2cc30d1846fb77031b2179ba011b7",
+  "parents": [
+   "3c85809c5f94b4df2b4ad28cc8e2cb7c273734ce",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 113,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "290dcbd6aa6338ab775201917e943befd704e5ad",
+  "parents": [
+   "9039c33e1c97a15126c3e92ca7d86ddaae04a85e",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 189,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "90ad6f2438cde77e29b8f87580a052050b8f9b47",
+  "parents": [
+   "ab80ec2297c67d2ceab4dae35d71e34ef7247a21",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 109,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "ff891f390630248626a1eb3171693fd38b4da698",
+  "parents": [
+   "4d7c6a7671c5f396f897cc80c8d22823224b0e5b",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "revising",
+  "best_score": 7.15,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 163,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "6d448a3ac58fe2f52e053e393763c021a3509fb1",
+  "parents": [
+   "9e1a36e34aef8a75483e7d39681f7e14c42f349d",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 120,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "92ef3f4a71bdd7fadce2d099fe9dc66c3cc2d4f4",
+  "parents": [
+   "f1e405bc1584d564be9998c17316b54f0750c99c",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.55,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 207,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "3b545d2098423fc77d5a13c84ea9684defc96fd9",
+  "parents": [
+   "46eefc2848756ec85039f9d489fa93a907c1b07c",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "r02",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639",
+  "files": {
+   "added": 186,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885",
+  "commit": "63824ccd49ddd79464fbd698d17eaf4ff3b32bb3",
+  "parents": [
+   "aec2b839dade3e85d1bd05525ce07050acae2cb0",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": null,
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+  "files": {
+   "added": 37,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "agricultural_administration_building",
+  "branch": "rossen/second-pass-agricultural_administration_building",
+  "commit": "8682456b3bb61aef4ed81bb89ee5924bf108567f",
+  "parents": [
+   "a328bbf34111c5cbd872ccc1c5c9de3c07175113",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "baseline",
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+  "files": {
+   "added": 26,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766",
+  "commit": "5051c1d8fb315372f913b4494e69c31a84cdfc9e",
+  "parents": [
+   "336e9818feeabca68e076d5a012a1e573bb6d544",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "baseline",
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+  "files": {
+   "added": 50,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7",
+  "commit": "b34210097acfce0024cd00a3137d40dc2a4c45da",
+  "parents": [
+   "6d912bf2216580c1fc44652b43b7a76db5ad43fe",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": null,
+  "phase": null,
+  "best_score": null,
+  "asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+  "files": {
+   "added": 16,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db",
+  "commit": "6e86809cb7d2f2b24df4636dcdc14a7812a33ed3",
+  "parents": [
+   "80cfe8162c1d53b624e24a363741eda6df04838f",
+   "8be2712a799ab6a4a56dc36268e402b43da087b1"
+  ],
+  "base_master": "8be2712a799ab6a4a56dc36268e402b43da087b1",
+  "revision": "baseline",
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+  "files": {
+   "added": 25,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T13:54:07-05:00"
+ },
+ {
+  "building_id": "mechanical_engineering",
+  "branch": "rossen/second-pass-mechanical_engineering",
+  "commit": "c42584481cb5932293bd99c936a5c091d62319a4",
+  "parents": [
+   "21356987b9500384df418d4f698ce129672e136e",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": null,
+  "phase": "research",
+  "best_score": 0.0,
+  "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+  "files": {
+   "added": 334,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 3.1,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+  "commit": "be6e8f1a689fa299648703665282aeb74ef79e08",
+  "parents": [
+   "1c308f3550e200c59a3dbb2e42b428dc96ad9a5a",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "files": {
+   "added": 98,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 12.2,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "hovde_hall",
+  "branch": "rossen/second-pass-hovde_hall",
+  "commit": "7e111ed47145428d6307ce6db153c0ca3d36551b",
+  "parents": [
+   "2f1431a5833fcdbe9bda88fafa46cc497fccbc9f",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
+  "files": {
+   "added": 107,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "potter_engineering",
+  "branch": "rossen/second-pass-potter_engineering",
+  "commit": "32b42cdbae721f19231f1c8457269c0f1800fb1d",
+  "parents": [
+   "91a670b398e3febee38903bc74a66b0a53b3a906",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
+  "files": {
+   "added": 83,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.7,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "lambertus_hall",
+  "branch": "rossen/second-pass-lambertus_hall",
+  "commit": "3e3fef353b9cf5ae5b15e1a7f3f9974a020c4e0b",
+  "parents": [
+   "4a787311b660261d5251829e64de1a96e3076086",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "8719cf4c06ec82a7d6bd3be170029f0f9612c34824651df882a7cdfea4ac3820",
+  "files": {
+   "added": 117,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+  "commit": "9b7df8332493a04ee6a16ca0f73fcfd4fc970969",
+  "parents": [
+   "f5f5ef23fcfbc7317c51a73002507af7ecbde408",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.7,
+  "asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+  "files": {
+   "added": 178,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.5,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "commit": "f259802264960494b5e475057e8b54fba0316e80",
+  "parents": [
+   "4d91e867bc87d42faad837805b5161bf8828f483",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "building",
+  "best_score": 8.549999999999999,
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "files": {
+   "added": 172,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "stewart_center",
+  "branch": "rossen/second-pass-stewart_center",
+  "commit": "05d6f5c362dfbe7181b90b81348d5878417c0e54",
+  "parents": [
+   "cac7d618a27229a85aa99e11293340b4c051247c",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
+  "files": {
+   "added": 151,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "neil_armstrong_hall",
+  "branch": "rossen/second-pass-neil_armstrong_hall",
+  "commit": "9a2b33055bc6ff6dc966072395cba748298041d0",
+  "parents": [
+   "991eb4f53c8b144e556d31b38df32368a78a05ae",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r09",
+  "phase": "building",
+  "best_score": 0.0,
+  "asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "files": {
+   "added": 216,
+   "modified": 7,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "knoy_hall",
+  "branch": "rossen/second-pass-knoy_hall",
+  "commit": "884796b7cb4e0f27194bec93f06d8bc9c6cd591d",
+  "parents": [
+   "07d3d5def8a8f851049a5f65c47f58398b2478a0",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "files": {
+   "added": 155,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "american_railway_building",
+  "branch": "rossen/second-pass-american_railway_building",
+  "commit": "a80a73f998216042adf4baa33ce009e9fb89034b",
+  "parents": [
+   "bcc2155f7fd2cc30d1846fb77031b2179ba011b7",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 8.8,
+  "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+  "files": {
+   "added": 123,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.5,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "psychological_sciences",
+  "branch": "rossen/second-pass-psychological_sciences",
+  "commit": "e01a8684cf90f969fb0b3616451e31c403cb000b",
+  "parents": [
+   "290dcbd6aa6338ab775201917e943befd704e5ad",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.1,
+  "asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
+  "files": {
+   "added": 189,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.3,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "lawson_hall",
+  "branch": "rossen/second-pass-lawson_hall",
+  "commit": "322103c3d8f9604ed61e35071c39e7215a0d8db5",
+  "parents": [
+   "90ad6f2438cde77e29b8f87580a052050b8f9b47",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": 0.0,
+  "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+  "files": {
+   "added": 116,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 1.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "hicks_library",
+  "branch": "rossen/second-pass-hicks_library",
+  "commit": "58a1b4c4cf190650648da11432627ed128d6bf08",
+  "parents": [
+   "ff891f390630248626a1eb3171693fd38b4da698",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "revising",
+  "best_score": 7.15,
+  "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "files": {
+   "added": 163,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.4,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "math_sciences",
+  "branch": "rossen/second-pass-math_sciences",
+  "commit": "6aa7ae91414c1ee3f43971ef8e82856ab7e214d3",
+  "parents": [
+   "6d448a3ac58fe2f52e053e393763c021a3509fb1",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "in_review",
+  "best_score": null,
+  "asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+  "files": {
+   "added": 120,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_union_club_hotel_0d22460",
+  "branch": "rossen/second-pass-massing_union_club_hotel_0d22460",
+  "commit": "791c0992bf1575a3a46f3f9fe056bd52479dd5c9",
+  "parents": [
+   "92ef3f4a71bdd7fadce2d099fe9dc66c3cc2d4f4",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01",
+  "phase": "fixing",
+  "best_score": 6.55,
+  "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "files": {
+   "added": 223,
+   "modified": 2,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.9,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "peirce_hall",
+  "branch": "rossen/second-pass-peirce_hall",
+  "commit": "bad663f4de9a20045df6c7fa86c60b0da123b886",
+  "parents": [
+   "3b545d2098423fc77d5a13c84ea9684defc96fd9",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r02",
+  "phase": "building",
+  "best_score": 8.6,
+  "asset_sha256": "890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639",
+  "files": {
+   "added": 189,
+   "modified": 3,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.6,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885",
+  "commit": "047d7f8d8140ce641c2037c89dcbc5dff2e3fa33",
+  "parents": [
+   "63824ccd49ddd79464fbd698d17eaf4ff3b32bb3",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": null,
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+  "files": {
+   "added": 37,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "agricultural_administration_building",
+  "branch": "rossen/second-pass-agricultural_administration_building",
+  "commit": "d07ae9fb35b0f15bb15454fb9b16fe9f98c446d4",
+  "parents": [
+   "8682456b3bb61aef4ed81bb89ee5924bf108567f",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "baseline",
+  "phase": "research",
+  "best_score": null,
+  "asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+  "files": {
+   "added": 26,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766",
+  "commit": "1b001948f7c09477cd2ebf0a56773a7adae6d863",
+  "parents": [
+   "5051c1d8fb315372f913b4494e69c31a84cdfc9e",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "r01 (builder committed, build queued; asset not yet replaced)",
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
+  "files": {
+   "added": 56,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7",
+  "commit": "2b21a5f76a584ff2dbb2abcf0dd089b7d8ee196b",
+  "parents": [
+   "b34210097acfce0024cd00a3137d40dc2a4c45da",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": null,
+  "phase": null,
+  "best_score": null,
+  "asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+  "files": {
+   "added": 18,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ },
+ {
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db",
+  "commit": "d0f1f05b4798e6a59e646344819217a4f41eb035",
+  "parents": [
+   "6e86809cb7d2f2b24df4636dcdc14a7812a33ed3",
+   "bda74fc74ea7dd75eec0a9bad3a7977de38a276f"
+  ],
+  "base_master": "bda74fc74ea7dd75eec0a9bad3a7977de38a276f",
+  "revision": "baseline",
+  "phase": "building",
+  "best_score": null,
+  "asset_sha256": "99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76",
+  "files": {
+   "added": 25,
+   "modified": 1,
+   "removed": 0
+  },
+  "lfs_uploaded_mb": 0.0,
+  "pushed_at": "2026-12-07T14:23:41-05:00"
+ }
+]

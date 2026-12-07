@@ -1,0 +1,145 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "frame": "asset-local metres, +X east, +Y north, origin = manifest placement origin (51.0402793884, -103.1483306885) in the campus frame",
+ "viewpoints": [
+  {
+   "ref": "purdue_front",
+   "local_xy": [
+    0,
+    -95
+   ],
+   "heading_deg": 0,
+   "height_m": 2,
+   "focal_note": "wide; whole south facade",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "oep_wthr_png",
+   "local_xy": [
+    -75,
+    -60
+   ],
+   "heading_deg": 50,
+   "height_m": 4,
+   "focal_note": "west facade oblique",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "optics_exterior",
+   "local_xy": [
+    8,
+    -36
+   ],
+   "heading_deg": 330,
+   "height_m": 1.6,
+   "pitch_deg": 25,
+   "confidence": "estimate"
+  },
+  {
+   "ref": "maps_southeast_andrew_2019",
+   "local_xy": [
+    52.7,
+    -38.9
+   ],
+   "heading_deg": 315,
+   "height_m": 2.5,
+   "confidence": "URL coordinates"
+  },
+  {
+   "ref": "sv_north_service_2017",
+   "local_xy": [
+    -0.6,
+    37.7
+   ],
+   "heading_deg": 180,
+   "height_m": 2.5,
+   "confidence": "URL coordinates"
+  },
+  {
+   "ref": "sv_northwest_2017",
+   "local_xy": [
+    -42.3,
+    39.9
+   ],
+   "heading_deg": 135,
+   "height_m": 2.5,
+   "confidence": "URL coordinates"
+  },
+  {
+   "ref": "sv_northeast_2017",
+   "local_xy": [
+    64.2,
+    39.4
+   ],
+   "heading_deg": 225,
+   "height_m": 2.5,
+   "confidence": "URL coordinates"
+  },
+  {
+   "ref": "maps_south_names_ludomir_2022",
+   "local_xy": [
+    2.2,
+    -59.7
+   ],
+   "heading_deg": 0,
+   "height_m": 1.6,
+   "confidence": "URL '@' coordinates may be place, not camera"
+  },
+  {
+   "ref": "esri_world_imagery_z20",
+   "type": "vertical"
+  },
+  {
+   "ref": "bcce_2006_program_p24",
+   "type": "plan (2nd floor)"
+  },
+  {
+   "ref": "sergeev_1999_june_nw_west",
+   "local_xy": [
+    -65,
+    62
+   ],
+   "heading_deg": 145,
+   "height_m": 1.7,
+   "focal_note": "medium oblique of NW block (6 cols) + full W facade + roof tile/stacks",
+   "confidence": "estimate"
+  },
+  {
+   "ref": "leighty_commons_gallery_1_6 (commons1.jpg)",
+   "local_xy": [
+    5.8,
+    -26.5
+   ],
+   "heading_deg": 270,
+   "height_m": 3.8,
+   "focal_note": "interior FFL2 (+2.6 m) eye/seated view from west 201 study bar looking due west (-X) across 2S01 void & caffeine sculpture into 281",
+   "confidence": "plan-matched"
+  },
+  {
+   "ref": "leighty_commons_gallery_1_6 (commons3.jpg)",
+   "local_xy": [
+    -6.5,
+    -24.5
+   ],
+   "heading_deg": 255,
+   "height_m": 3.9,
+   "focal_note": "interior FFL2 inside 281 looking WSW along south 6/6 windows",
+   "confidence": "plan-matched"
+  },
+  {
+   "ref": "leighty_commons_gallery_1_6 (commons5.jpg)",
+   "local_xy": [
+    0.0,
+    -19.5
+   ],
+   "heading_deg": 15,
+   "height_m": 4.1,
+   "focal_note": "interior FFL2 in 2H01 looking NNE at multimedia wall between WTHR 200 south doors",
+   "confidence": "plan-matched"
+  },
+  {
+   "ref": "purdue_chem_floorplan_b..5",
+   "type": "CAD plans (Basement and Floors 1-5, north up)"
+  }
+ ]
+}

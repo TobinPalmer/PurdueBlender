@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/hovde_hall.blend",
+  "asset_sha256": "05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77",
+  "collection": "Asset_hovde_hall",
+  "object_count": 760,
+  "mesh_objects": 740,
+  "bounds_min": [
+    -44.10956573486328,
+    -19.642364501953125,
+    -4.849999904632568
+  ],
+  "bounds_max": [
+    30.19965934753418,
+    54.867530822753906,
+    17.799999237060547
+  ],
+  "size_m": [
+    74.3092269897461,
+    74.50989532470703,
+    22.649999618530273
+  ],
+  "blender": "5.2.3 LTS"
+}

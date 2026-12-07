@@ -1,0 +1,2795 @@
+{
+ "retrieved": "2026-12-07T04:50:07-0500",
+ "user_agent": "PurdueBlenderSecondPass/1.0 (non-commercial Purdue campus 3D model research; reference discovery for one building; python-requests)",
+ "errors": {},
+ "compact6": {
+  "bytes_before": 212271,
+  "bytes_after": 29540
+ },
+ "sla": {
+  "cdx_status www.sla.purdue.edu/buildings/": [
+   200,
+   145
+  ],
+  "cdx_status sla.purdue.edu/buildings/": [
+   503,
+   0
+  ],
+  "n_rows": 141,
+  "distinct_urls": [
+   "sla.purdue.edu/buildings",
+   "sla.purdue.edu/buildings/",
+   "sla.purdue.edu/buildings/belltower/",
+   "sla.purdue.edu/buildings/belltower/belltower-sm.gif",
+   "sla.purdue.edu/buildings/belltower/belltower.jpeg",
+   "sla.purdue.edu/buildings/belltower/greenhouse-sm.gif",
+   "sla.purdue.edu/buildings/belltower/greenhouse.jpeg",
+   "sla.purdue.edu/buildings/belltower/steelworkers-sm.gif",
+   "sla.purdue.edu/buildings/belltower/steelworkers.jpeg",
+   "sla.purdue.edu/buildings/belltower/towerandfountain.gif",
+   "sla.purdue.edu/buildings/belltower/towerandfountain.jpeg",
+   "sla.purdue.edu/buildings/belltower/towerandmoon.gif",
+   "sla.purdue.edu/buildings/belltower/towerandmoon.jpeg",
+   "sla.purdue.edu/buildings/belltower/towernightsky.gif",
+   "sla.purdue.edu/buildings/belltower/towernightsky.jpeg",
+   "sla.purdue.edu/buildings/belltower/towersunset.gif",
+   "sla.purdue.edu/buildings/belltower/towersunset.jpeg",
+   "sla.purdue.edu/buildings/belltower/towerwithstudents-sm.gif",
+   "sla.purdue.edu/buildings/belltower/towerwithstudents.jpeg",
+   "sla.purdue.edu/buildings/brng/",
+   "sla.purdue.edu/buildings/brng/brng.jpg",
+   "sla.purdue.edu/buildings/ca1/",
+   "sla.purdue.edu/buildings/default.html",
+   "sla.purdue.edu/buildings/heav/",
+   "sla.purdue.edu/buildings/heav/heav1947-sm.gif",
+   "sla.purdue.edu/buildings/heav/heav1947.jpeg",
+   "sla.purdue.edu/buildings/laeb/",
+   "sla.purdue.edu/buildings/laeb/fountain-girl.gif",
+   "sla.purdue.edu/buildings/laeb/fountain-girl.jpeg",
+   "sla.purdue.edu/buildings/laeb/fountain-kids.gif",
+   "sla.purdue.edu/buildings/laeb/fountain-kids.jpeg",
+   "sla.purdue.edu/buildings/laeb/laeb-3.gif",
+   "sla.purdue.edu/buildings/laeb/laeb-branches.gif",
+   "sla.purdue.edu/buildings/laeb/laeb-branches.jpeg",
+   "sla.purdue.edu/buildings/laeb/laeb-trees.gif",
+   "sla.purdue.edu/buildings/laeb/laeb-trees.jpeg",
+   "sla.purdue.edu/buildings/laeb/laeb-tulips-sm3.jpeg",
+   "sla.purdue.edu/buildings/laeb/laeb-tulips.jpeg",
+   "sla.purdue.edu/buildings/laeb/snowypark-sm.jpeg",
+   "sla.purdue.edu/buildings/laeb/snowypark.jpeg",
+   "sla.purdue.edu/buildings/laeb/studentsoutside.gif",
+   "sla.purdue.edu/buildings/laeb/studentsoutside.jpeg",
+   "sla.purdue.edu/buildings/lamb/",
+   "sla.purdue.edu/buildings/libartsmap.jpg",
+   "sla.purdue.edu/buildings/map/",
+   "sla.purdue.edu/buildings/mthw/",
+   "sla.purdue.edu/buildings/mthw/mthw2.jpeg",
+   "sla.purdue.edu/buildings/psych/",
+   "sla.purdue.edu/buildings/sc/",
+   "sla.purdue.edu/buildings/stew/",
+   "sla.purdue.edu/buildings/ston/",
+   "sla.purdue.edu/buildings/ston/default.html",
+   "sla.purdue.edu/buildings/univ/"
+  ],
+  "pages": [
+   {
+    "ts": "19970504151517",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/19970504151517id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "About the Psychology Building at Purdue",
+    "text_head": "\nAbout the Psychology Building at Purdue\nPsychology Building\nT\nHE\nP\nSYCHOLOGY\nB\nUILDING\n houses the \nDepartment of Psychology\n.  (Additional details about the building will be placed here.)\nPhoto by \nJohn O'Malley\n with Apple QuickTake 100.\n[ \nLiberal Arts Home Page\n | \nSearch the Index\n | \nContact This Page's Coordinator\n ]\n13 Oct 95\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_00_19970504151517.txt",
+    "links": [
+     [
+      "http://www.psych.purdue.edu/",
+      "Department of Psychology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/staff/aac/omalley.html",
+      "John O'Malley"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/applesearch/",
+      ""
+     ],
+     [
+      "mailto:omalley@sla.purdue.edu",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/applesearch/",
+      "Search the Index"
+     ],
+     [
+      "mailto:omalley@sla.purdue.edu",
+      "Contact This Page's Coordinator"
+     ]
+    ],
+    "images": [
+     {
+      "idx": "s7_001",
+      "ts": "19970504151517",
+      "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+      "size": [
+       320,
+       240
+      ],
+      "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\s7_001.gif",
+      "note": "SLA psych building page; img on http://www.sla.purdue.edu:80/buildings/psych/ alt=",
+      "sha1_12": "7803b97fbd95"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/slabullet.gif",
+      "ts": "19970504151517",
+      "size": [
+       30,
+       12
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-home.gif",
+      "ts": "19970504151517",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-search.gif",
+      "ts": "19970504151517",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-mail.gif",
+      "ts": "19970504151517",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "19990221232000",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/19990221232000id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "About the Psychology Building at Purdue",
+    "text_head": "\nAbout the Psychology Building at Purdue\nPsychology Building\nT\nHE\nP\nSYCHOLOGY\nB\nUILDING\n houses the \nDepartment of Psychology\n.  (Additional details about the building will be placed here.)\nPhoto by \nJohn O'Malley\n with Apple QuickTake 100.\n[ \nLiberal Arts Home Page\n | \nSearch the Index\n | \nContact This Page's Coordinator\n ]\n13 Oct 95\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_01_19990221232000.txt",
+    "links": [
+     [
+      "http://www.psych.purdue.edu/",
+      "Department of Psychology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/staff/aac/omalley.html",
+      "John O'Malley"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/applesearch/",
+      ""
+     ],
+     [
+      "mailto:omalley@sla.purdue.edu",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/applesearch/",
+      "Search the Index"
+     ],
+     [
+      "mailto:omalley@sla.purdue.edu",
+      "Contact This Page's Coordinator"
+     ]
+    ],
+    "images": [
+     {
+      "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+      "ts": "19990221232000",
+      "dup_of": "s7_001"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/slabullet.gif",
+      "ts": "19990221232000",
+      "size": [
+       30,
+       12
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-home.gif",
+      "ts": "19990221232000",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-search.gif",
+      "ts": "19990221232000",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/tag-mail.gif",
+      "ts": "19990221232000",
+      "size": [
+       81,
+       38
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "20000824091308",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20000824091308id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "About the Psychology Building at Purdue",
+    "text_head": "\nAbout the Psychology Building at Purdue\nPsychology Building\nT\nHE\nP\nSYCHOLOGY\nB\nUILDING\n houses the \nDepartment of Psychology\n.\nThis page is maintained by the\r\nLiberal Arts webmaster\n.\r\nSee the \nLiberal Arts Home Page\nfor more information.\r\n3 Jan 2000\r\n<",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_02_20000824091308.txt",
+    "links": [
+     [
+      "http://www.psych.purdue.edu/",
+      "Department of Psychology"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": [
+     {
+      "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+      "ts": "20000824091308",
+      "dup_of": "s7_001"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/slabullet.gif",
+      "ts": "20000824091308",
+      "size": [
+       30,
+       12
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "20010503082542",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20010503082542id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "About the Psychology Building at Purdue",
+    "text_head": " \nAbout the Psychology Building at Purdue\nPsychology Building\nT\nHE\nP\nSYCHOLOGY\nB\nUILDING\n houses the \nDepartment of Psychology\n.\n\rThis page is maintained by the\r\nLiberal Arts webmaster\n.\rSee the \nLiberal Arts Home Page\n\rfor more information.\r\r\n\r3 Jan 2000\r\n ",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_03_20010503082542.txt",
+    "links": [
+     [
+      "http://www.psych.purdue.edu/",
+      "Department of Psychology"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": [
+     {
+      "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+      "ts": "20010503082542",
+      "dup_of": "s7_001"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/slabullet.gif",
+      "ts": "20010503082542",
+      "size": [
+       30,
+       12
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "20031209085959",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20031209085959id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "About the Psychology Building at Purdue",
+    "text_head": "\nAbout the Psychology Building at Purdue\nPsychology Building\nT\nHE\nP\nSYCHOLOGY\nB\nUILDING\n houses the \nDepartment of Psychology\n.\n3 Jan 2000\r\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_04_20031209085959.txt",
+    "links": [
+     [
+      "http://www.psych.purdue.edu/",
+      "Department of Psychology"
+     ]
+    ],
+    "images": [
+     {
+      "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+      "ts": "20031209085959",
+      "dup_of": "s7_001"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/slabullet.gif",
+      "ts": "20031209085959",
+      "size": [
+       30,
+       12
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "20050207161427",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20050207161427id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "Psychology Building - Purdue",
+    "text_head": "\nPsychology Building - Purdue\nPurdue Links \u00a0\nApply\n | \nRequest\r\n      Info\n | \nVisit\n      | \nGiving\r\n      To Purdue\nLiberal Arts Home Page\nAcademic Departments\nAdministrative\r\n          Departments\nStudent Services\nAcademic Advising\nHonors Program\nScholarships & Awards\nStudent Council\nDevelopment and\n            Alumni Relations\nInformation Technology\nResources\nLiberal Arts eNews\nHow To Contact Us\nBuildings\r\n          Index\nPsychology Building\nTHE\r\n      PSYCHOLOGY BUILDING (PSYC) houses the \nDepartment\r\n      of Psychology\n.\nCollege of Liberal Arts, 100\r\n      N. University St., West Lafayette, IN 47907-2067 USA\n      765-494-3663 \u2022 Fax 765-494-3660 \u2022 libarts@cla.purdue.edu\n      www.cla.purdue.edu\nPurdue\r\n          Home Page\n | \nPurdue\r\n          Directories & Searches\n | \nCampus Map\nCopyright \u00a9 2004, Purdue University, all rights reserved.\n        An\r\n        equal access/equal opportunity university.\n        Purdue University, West Lafayette,\r\n      IN 47907 USA\n      765-494-4600\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_05_20050207161427.txt",
+    "links": [
+     [
+      "http://www.purdue.edu/Admissions/Undergrad/pages/app/apply_pu.html",
+      "Apply"
+     ],
+     [
+      "https://vwave-01.adpc.purdue.edu/cgi-bin/relay.exe/80D23F6E-8AF/redirect/publicEforms?form=prospective_student_contact_card&returnURL=http://www.purdue.edu/Admissions/Undergrad&returnLabel=Admissions%20Page",
+      "Request\r\n      Info"
+     ],
+     [
+      "http://www.purdue.edu/Admissions/Undergrad/pages/visit/visit_pu.html",
+      "Visit"
+     ],
+     [
+      "http://www.cla.purdue.edu/alumnifriends/index-dev.asp",
+      "Giving\r\n      To Purdue"
+     ],
+     [
+      "http://www.cla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative",
+      "Administrative\r\n          Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/studentserv",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/counseling",
+      "Academic Advising"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/honors",
+      "Honors Program"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/students/scholarships",
+      "Scholarships & Awards"
+     ],
+     [
+      "http://expert.ics.purdue.edu/%7Elasc/",
+      "Student Council"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/alumnifriends",
+      "Development and Alumni Relations"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/it",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/enews",
+      "Liberal Arts eNews"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How To Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/",
+      "Buildings\r\n          Index"
+     ],
+     [
+      "https://mymail.cla.purdue.edu/",
+      ""
+     ],
+     [
+      "http://www.psych.purdue.edu/",
+      "Department\r\n      of Psychology"
+     ],
+     [
+      "http://www.purdue.edu/",
+      "Purdue\r\n          Home Page"
+     ],
+     [
+      "http://www.purdue.edu/Purdue/directories/",
+      "Purdue\r\n          Directories & Searches"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Campus Map"
+     ],
+     [
+      "http://www.purdue.edu/",
+      ""
+     ]
+    ],
+    "images": [
+     {
+      "idx": "s7_002",
+      "ts": "20050207161427",
+      "url": "http://www.sla.purdue.edu:80/images/cla-masthead.jpg",
+      "size": [
+       760,
+       145
+      ],
+      "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\s7_002.jpg",
+      "note": "SLA psych building page; img on http://www.sla.purdue.edu:80/buildings/psych/ alt=",
+      "sha1_12": "46a06a213f2a"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050207161427",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050207161427",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/owa.jpg",
+      "ts": "20050207161427",
+      "size": [
+       122,
+       45
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/buildings/psych/psyc.jpg",
+      "ts": "20050207161427",
+      "status": 404
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050207161427",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "20050305110201",
+    "url": "http://www.sla.purdue.edu:80/buildings/psych/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20050305110201id_/http://www.sla.purdue.edu:80/buildings/psych/",
+    "title": "Psychology Building - Purdue",
+    "text_head": "\nPsychology Building - Purdue\nPurdue Links \u00a0\nApply\n | \nRequest\r\n      Info\n | \nVisit\n      | \nGiving\r\n      To Purdue\nLiberal Arts Home Page\nAcademic Departments\nAdministrative\r\n          Departments\nStudent Services\nAcademic Advising\nHonors Program\nScholarships & Awards\nStudent Council\nDevelopment and\n            Alumni Relations\nInformation Technology\nResources\nLiberal Arts eNews\nHow To Contact Us\nBuildings\r\n          Index\nPsychology Building\nTHE\r\n      PSYCHOLOGY BUILDING (PSYC) houses the \nDepartment\r\n      of Psychology\n.\nCollege of Liberal Arts, 100\r\n      N. University St., West Lafayette, IN 47907-2067 USA\n      765-494-3663 \u2022 Fax 765-494-3660 \u2022 \nContact Liberal Arts\n      www.cla.purdue.edu\nPurdue\r\n          Home Page\n | \nPurdue\r\n          Directories & Searches\n | \nCampus Map\nCopyright \u00a9 2004, Purdue University, all rights reserved.\n        An\r\n        equal access/equal opportunity university.\n        Purdue University, West Lafayette,\r\n      IN 47907 USA\n      765-494-4600\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_psy_06_20050305110201.txt",
+    "links": [
+     [
+      "http://www.purdue.edu/Admissions/Undergrad/pages/app/apply_pu.html",
+      "Apply"
+     ],
+     [
+      "https://vwave-01.adpc.purdue.edu/cgi-bin/relay.exe/80D23F6E-8AF/redirect/publicEforms?form=prospective_student_contact_card&returnURL=http://www.purdue.edu/Admissions/Undergrad&returnLabel=Admissions%20Page",
+      "Request\r\n      Info"
+     ],
+     [
+      "http://www.purdue.edu/Admissions/Undergrad/pages/visit/visit_pu.html",
+      "Visit"
+     ],
+     [
+      "http://www.cla.purdue.edu/alumnifriends/index-dev.asp",
+      "Giving\r\n      To Purdue"
+     ],
+     [
+      "http://www.cla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative",
+      "Administrative\r\n          Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/studentserv",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/counseling",
+      "Academic Advising"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/honors",
+      "Honors Program"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/students/scholarships",
+      "Scholarships & Awards"
+     ],
+     [
+      "http://expert.ics.purdue.edu/%7Elasc/",
+      "Student Council"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/alumnifriends",
+      "Development and Alumni Relations"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/it",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/enews",
+      "Liberal Arts eNews"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/contact/",
+      "How To Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/",
+      "Buildings\r\n          Index"
+     ],
+     [
+      "https://mymail.cla.purdue.edu/",
+      ""
+     ],
+     [
+      "http://www.psych.purdue.edu/",
+      "Department\r\n      of Psychology"
+     ],
+     [
+      "http://www.cla.purdue.edu/contact/",
+      "Contact Liberal Arts"
+     ],
+     [
+      "http://www.purdue.edu/",
+      "Purdue\r\n          Home Page"
+     ],
+     [
+      "http://www.purdue.edu/Purdue/directories/",
+      "Purdue\r\n          Directories & Searches"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Campus Map"
+     ],
+     [
+      "http://www.purdue.edu/",
+      ""
+     ]
+    ],
+    "images": [
+     {
+      "url": "http://www.sla.purdue.edu:80/images/cla-masthead.jpg",
+      "ts": "20050305110201",
+      "dup_of": "s7_002"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050305110201",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050305110201",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/owa.jpg",
+      "ts": "20050305110201",
+      "size": [
+       122,
+       45
+      ],
+      "skipped": "small"
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/buildings/psych/psyc.jpg",
+      "ts": "20050305110201",
+      "status": 404
+     },
+     {
+      "url": "http://www.sla.purdue.edu:80/images/golddot.gif",
+      "ts": "20050305110201",
+      "size": [
+       1,
+       1
+      ],
+      "skipped": "small"
+     }
+    ]
+   },
+   {
+    "ts": "19970504143645",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/19970504143645id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nAcademic Resources\nInformation Technology\nCampus & Community\nInternet Resources\nWhat's New\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in several buildings on Purdue's West Lafayette campus:\nCreative Arts Buildings\nHeavilon Hall\nLambert Fieldhouse\nLiberal Arts and Education Building\nMatthews Hall\nPsychology Building\nStanley Coulter Hall\nStewart Center\nStone Hall\nUniversity Hall\nOther Purdue sites related to the School of Liberal Arts:\nElliott Hall of Music\nPurdue Bell Tower\nPhysics Building\nPurdue Memorial Union\nSee also...\nDirections to Purdue's West Lafayette campus\n\tand a \ncampus map\n,\n\tprovided by Earth and Atmospheric Sciences in the School of Science.\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\nLiberal Arts Dean's Office\nThis page is maintained by the\nLiberal Arts webmaster\n.\nSee the \nLiberal Arts Home Page\nfor more information.\n27 Jan 97\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_00_19970504143645.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Academic Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/infotech/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/campusandcommunity.html",
+      "Campus & Community"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/internet/",
+      "Internet Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/whatsnew.html",
+      "What's New"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/laeb/",
+      "Liberal Arts and Education Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://meteor.atms.purdue.edu/directions.html",
+      "Directions to Purdue's West Lafayette campus"
+     ],
+     [
+      "http://meteor.atms.purdue.edu/campus.html",
+      "campus map"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": []
+   },
+   {
+    "ts": "19990221045231",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/19990221045231id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nAcademic Resources\nInformation Technology\nInternet Resources\nWhat's New\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in several buildings on Purdue's West Lafayette campus:\nCreative Arts Buildings\nHeavilon Hall\nLambert Fieldhouse\nLiberal Arts and Education Building\nMatthews Hall\nPsychology Building\nStanley Coulter Hall\nStewart Center\nStone Hall\nUniversity Hall\nOther Purdue sites related to the School of Liberal Arts:\nElliott Hall of Music\nPurdue Bell Tower\nPhysics Building\nPurdue Memorial Union\nSee also...\nDirections to Purdue's West Lafayette campus\n\tand a \ncampus map\n,\n\tprovided by Earth and Atmospheric Sciences in the School of Science.\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\nFinding people\n at Purdue:  Links to\n\tthe electronic and printed Purdue directories\nLiberal Arts Dean's Office\nThis page is maintained by the\nLiberal Arts webmaster\n.\nSee the \nLiberal Arts Home Page\nfor more information.\n27 May 98\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_01_19990221045231.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Academic Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/infotech/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/internet/",
+      "Internet Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/whatsnew.html",
+      "What's New"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/laeb/",
+      "Liberal Arts and Education Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://meteor.atms.purdue.edu/directions.html",
+      "Directions to Purdue's West Lafayette campus"
+     ],
+     [
+      "http://meteor.atms.purdue.edu/campus.html",
+      "campus map"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/findingpeople.html",
+      "Finding people"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": []
+   },
+   {
+    "ts": "20000902103738",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20000902103738id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nResources\nInformation Technology\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in several buildings on Purdue's West Lafayette campus:\nCreative Arts Buildings\nHeavilon Hall\nLambert Fieldhouse\nLiberal Arts and Education Building\nMatthews Hall\nPsychology Building\nStanley Coulter Hall\nStewart Center\nStone Hall\nUniversity Hall\nOther Purdue sites related to the School of Liberal Arts:\nElliott Hall of Music\r\nPurdue Bell Tower\nPhysics Building\r\nPurdue Memorial Union\r\nSee also...\nMaps of Purdue and West Lafayette\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\r\nFinding people\n at Purdue:  Links to\r\n\tthe electronic and printed Purdue directories\r\nLiberal Arts Dean's Office\nThis page is maintained by the\r\nLiberal Arts webmaster\n.\r\nSee the \nLiberal Arts Home Page\nfor more informati",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_02_20000902103738.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/infotech/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/laeb/",
+      "Liberal Arts and Education Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Maps of Purdue and West Lafayette"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/findingpeople.html",
+      "Finding people"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": []
+   },
+   {
+    "ts": "20010827220927",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20010827220927id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nResources\nInformation Technology\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in several buildings on Purdue's West Lafayette campus:\nCreative Arts Buildings (CA)\nHeavilon Hall (HEAV)\nLambert Fieldhouse (LAMB)\nLiberal Arts and Education Building (LAEB)\nMatthews Hall (MTHW)\nPsychology Building (PSYC)\nStanley Coulter Hall (SC)\nStewart Center (STEW)\nStone Hall (STON)\nUniversity Hall (UNIV)\nOther Purdue sites related to the School of Liberal Arts:\nElliott Hall of Music\r\nPurdue Bell Tower\nPhysics Building\r\nPurdue Memorial Union\r\nSee also...\nMaps of Purdue and West Lafayette\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\r\nFinding people\n at Purdue:  Links to\r\n\tthe electronic and printed Purdue directories\r\nLiberal Arts Dean's Office\nPurdue University Galleries\nThis page is maintained by the\r\nLiberal Arts webmaster\n.\r\nSee the \nLiberal Arts Home Page\nfor more information.\r\n7 Aug 2001\r\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_03_20010827220927.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/it/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings (CA)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/libartsmap.jpg",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall (HEAV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse (LAMB)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/laeb/",
+      "Liberal Arts and Education Building (LAEB)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall (MTHW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building (PSYC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall (SC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center (STEW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall (STON)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall (UNIV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Maps of Purdue and West Lafayette"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/findingpeople.html",
+      "Finding people"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "http://www.ecn.purdue.edu/Galleries/",
+      "Purdue University Galleries"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": []
+   },
+   {
+    "ts": "20021209114000",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20021209114000id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nResources\nInformation Technology\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in \r\n      several buildings on Purdue's West Lafayette campus:\nBeering Hall (BRNG)\n        Creative Arts Buildings (CA)\nHeavilon Hall (HEAV)\nLambert Fieldhouse (LAMB)\n        Liberal Arts and Education Building (LAEB) -- \nsee Beering Hall (BRNG)\nMatthews Hall (MTHW)\nPsychology Building (PSYC)\nStanley Coulter Hall (SC)\nStewart Center (STEW)\nStone Hall (STON)\nUniversity Hall (UNIV)\nOther Purdue sites related to the School of Liberal Arts:\n        Elliott Hall of Music \nPurdue Bell Tower\n        Physics Building \n        Purdue Memorial Union \nSee also...\nMaps of Purdue and West Lafayette\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\r\nFinding people\n at Purdue:  Links to\r\n\tthe electronic and printed Purdue directories\r\nLiberal Arts Dean's Office\nPurdue University Galleries\nThis page is maintained by the\r\nLiberal Arts webmaster\n.\r\nSee the \nLiberal Arts Home Page\nfor more information.\r\n 1 Jul 2002\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_04_20021209114000.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/it/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/brng/",
+      "Beering Hall (BRNG)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/libartsmap.jpg",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings (CA)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall (HEAV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse (LAMB)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall (MTHW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building (PSYC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall (SC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center (STEW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall (STON)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall (UNIV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Maps of Purdue and West Lafayette"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/findingpeople.html",
+      "Finding people"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "http://www.ecn.purdue.edu/Galleries/",
+      "Purdue University Galleries"
+     ],
+     [
+      "mailto:webmaster@sla.purdue.edu",
+      "Liberal Arts webmaster"
+     ],
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ]
+    ],
+    "images": []
+   },
+   {
+    "ts": "20031229233241",
+    "url": "http://www.sla.purdue.edu:80/buildings/",
+    "status": 200,
+    "final": "http://web.archive.org/web/20031229233241id_/http://www.sla.purdue.edu:80/buildings/",
+    "title": "Liberal Arts Buildings Index at Purdue U.",
+    "text_head": "\nLiberal Arts Buildings Index at Purdue U.\nLiberal Arts Home Page\nAcademic Departments\nAdministrative Departments\nStudent Services\nResources\nInformation Technology\nHow to Contact Us\nBuildings Index\nDepartments in the School of Liberal Arts are located in \r\n      several buildings on Purdue's West Lafayette campus:\nBeering Hall (BRNG)\nHeavilon Hall (HEAV)\nLambert Fieldhouse (LAMB)\nMatthews Hall (MTHW)\nPsychology Building (PSYC)\nStanley Coulter Hall (SC)\nStewart Center (STEW)\nStone Hall (STON)\nUniversity Hall (UNIV)\n        Visual and Performing Arts (VPA)\nOther Purdue sites related to the School of Liberal Arts:\nCreative Arts Buildings (CA)\nElliott Hall of Music \n        Liberal Arts and Education Building (LAEB) -- \nsee Beering Hall (BRNG)\nPurdue Bell Tower\n        Physics Building \n        Purdue Memorial Union \nSee also...\nMaps of Purdue and West Lafayette\nHow to contact us\n by mail, telephone, fax, TDD, and e-mail\r\nFinding people\n at Purdue:  Links to\r\n\tthe electronic and printed Purdue directories\r\nLiberal Arts Dean's Office\nPurdue University Galleries\n10-Oct-2003\n",
+    "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\sla_index_05_20031229233241.txt",
+    "links": [
+     [
+      "http://www.sla.purdue.edu/",
+      "Liberal Arts Home Page"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/academic/",
+      "Academic Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/",
+      "Administrative Departments"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/studentserv/",
+      "Student Services"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/resources/academic/",
+      "Resources"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/it/",
+      "Information Technology"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to Contact Us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/brng/",
+      "Beering Hall (BRNG)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/libartsmap.jpg",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      ""
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/heav/",
+      "Heavilon Hall (HEAV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/lamb/",
+      "Lambert Fieldhouse (LAMB)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/mthw/",
+      "Matthews Hall (MTHW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/psych/",
+      "Psychology Building (PSYC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/sc/",
+      "Stanley Coulter Hall (SC)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/stew/",
+      "Stewart Center (STEW)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ston/",
+      "Stone Hall (STON)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/univ/",
+      "University Hall (UNIV)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/ca1/",
+      "Creative Arts Buildings (CA)"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/buildings/belltower/",
+      "Purdue Bell Tower"
+     ],
+     [
+      "http://news.uns.purdue.edu/newsweb.maps.html",
+      "Maps of Purdue and West Lafayette"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/contactinfo.html",
+      "How to contact us"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/other/findingpeople.html",
+      "Finding people"
+     ],
+     [
+      "http://www.sla.purdue.edu:80/administrative/dean/",
+      "Liberal Arts Dean's Office"
+     ],
+     [
+      "http://www.ecn.purdue.edu/Galleries/",
+      "Purdue University Galleries"
+     ]
+    ],
+    "images": []
+   }
+  ],
+  "img_rows_total": 36,
+  "loose_images": []
+ },
+ "cdxscan": {
+  "n_img_hits": 12,
+  "n_html_hits": 2,
+  "downloads": [
+   {
+    "idx": "k7_001",
+    "ts": "20020326194732",
+    "url": "http://psych.purdue.edu:80/gfx/building1.jpg",
+    "size": [
+     372,
+     371
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_001.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "a575169352cf"
+   },
+   {
+    "url": "http://psych.purdue.edu:80/Social/building1.jpg",
+    "ts": "20010819233507",
+    "dup_of": "k7_001"
+   },
+   {
+    "idx": "k7_002",
+    "ts": "20010824192628",
+    "url": "http://psych.purdue.edu:80/gfx/Building2.jpg",
+    "size": [
+     400,
+     188
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_002.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "48e60b46e47d"
+   },
+   {
+    "idx": "k7_003",
+    "ts": "19970708013657",
+    "url": "http://www.psych.purdue.edu:80/Clinical/Images/build.gif",
+    "size": [
+     217,
+     145
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_003.gif",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "e53759180e77"
+   },
+   {
+    "idx": "k7_004",
+    "ts": "20060220144703",
+    "url": "http://bocks.psych.purdue.edu:80/photography/calendar2005/thumb/front_photo.jpg",
+    "size": [
+     162,
+     179
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_004.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "b1e8f630343a"
+   },
+   {
+    "idx": "k7_005",
+    "ts": "19970708001712",
+    "url": "http://www.psych.purdue.edu:80/images/psycbldg.jpg",
+    "size": [
+     360,
+     177
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_005.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "23879bd27e2b"
+   },
+   {
+    "idx": "k7_006",
+    "ts": "20030127021651",
+    "url": "http://psych.purdue.edu:80/Clinical/buildfr.jpg",
+    "size": [
+     200,
+     152
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_006.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "e6cbe6205d8c"
+   },
+   {
+    "idx": "k7_007",
+    "ts": "20060213044256",
+    "url": "http://www2.psych.purdue.edu:80/%7Epunweb/images/pubs_campusscene1-small.jpg",
+    "size": [
+     160,
+     220
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_007.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "54dc52cecdc3"
+   },
+   {
+    "url": "http://psych.purdue.edu:80/Clinical/Images/buildfr.jpg",
+    "ts": "19980506111003",
+    "dup_of": "k7_006"
+   },
+   {
+    "idx": "k7_008",
+    "ts": "19980506095202",
+    "url": "http://psych.purdue.edu:80/Clinical/Images/build.jpg",
+    "size": [
+     217,
+     145
+    ],
+    "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_008.jpg",
+    "note": "psych.purdue.edu CDX keyword hit",
+    "sha1_12": "b65e44398552"
+   },
+   {
+    "url": "http://www2.psych.purdue.edu/Classes/psy320/Header_psycbldg.JPG",
+    "ts": "20100622024434",
+    "size": [
+     327,
+     85
+    ],
+    "skipped": "small"
+   },
+   {
+    "url": "http://www.psych.purdue.edu:80/images/psyclops.jpg",
+    "ts": "19970708001755",
+    "size": [
+     86,
+     87
+    ],
+    "skipped": "small"
+   }
+  ]
+ },
+ "hunt": {
+  "campus_map": {
+   "url": "www.purdue.edu/campus_map/",
+   "status": 200,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "campusmap": {
+   "url": "www.purdue.edu/campusmap/",
+   "status": 200,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "campus-map": {
+   "url": "www.purdue.edu/campus-map/",
+   "status": 200,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "maps": {
+   "url": "maps.purdue.edu",
+   "status": 503,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "physfac": {
+   "url": "www.purdue.edu/physicalfacilities/",
+   "status": 200,
+   "n": 4,
+   "first": [
+    [
+     "20181214202253",
+     "https://www.purdue.edu/physicalfacilities/news/2018/120618-psyc-service-drive.html",
+     "text/html"
+    ],
+    [
+     "20160815014315",
+     "https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/072116-psyc-sidewalk-restriction.html",
+     "text/html"
+    ],
+    [
+     "20160915014857",
+     "https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/090116-psyc-crane.html",
+     "text/html"
+    ],
+    [
+     "20100528132804",
+     "http://www.purdue.edu/physicalfacilities/travel/pdf/PSYC_n_sidewalk.pdf",
+     "application/pdf"
+    ]
+   ],
+   "downloads": [],
+   "pages": [
+    {
+     "ts": "20160815014315",
+     "url": "https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/072116-psyc-sidewalk-restriction.html",
+     "status": 200,
+     "final": "http://web.archive.org/web/20160815014315id_/https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/072116-psyc-sidewalk-restriction.html",
+     "title": "Physical Facilities - Sidewalk restriction east of Psychological Sciences Building through July 24",
+     "text_head": "\nPhysical Facilities - Sidewalk restriction east of Psychological Sciences Building through July 24\nJump to main page content\nCommunications\nSearch field\nSearch button\nPurdue Facebook page\nPurdue Twitter feeds\nPurdue YouTube Channel\nPurdue News RSS feeds\nPurdue iPhone App\n            Physical Facilities Home\nConstruction Notices and Maps\nNews/PF Connection\nRecent News\nArchives for PF Connection\nContact Us\nUnit and Departmental Contact Information  \nSenior Administration for Physical Facilities  \nCustomer Request Form\nPurdue Directory\nAsset Management\nArchitectural and Engineering Services\nCamp",
+     "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\hunt_physfac_0.txt",
+     "images": [
+      {
+       "url": "https://www.purdue.edu/assets/globals/graphics/v5_purdue/PU_signature_white_bg_215x80.png",
+       "ts": "20160815014315",
+       "size": [
+        215,
+        80
+       ],
+       "skipped": "small"
+      },
+      {
+       "idx": "h7_001",
+       "ts": "20160815014315",
+       "url": "https://www.purdue.edu/physicalfacilities/images/subbanners/news-pfconnection",
+       "size": [
+        960,
+        155
+       ],
+       "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_001.png",
+       "note": "hunt page physfac; img on https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/072116-psyc-sidewalk-restriction.html alt=communications services banner",
+       "sha1_12": "8ca146faa873"
+      }
+     ]
+    },
+    {
+     "ts": "20160915014857",
+     "url": "https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/090116-psyc-crane.html",
+     "status": 200,
+     "final": "http://web.archive.org/web/20160915014857id_/https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/090116-psyc-crane.html",
+     "title": "Physical Facilities - Service drive east of Psychological Sciences Building closed morning of Sept. 7",
+     "text_head": "\nPhysical Facilities - Service drive east of Psychological Sciences Building closed morning of Sept. 7\nJump to main page content\nCommunications\nSearch field\nSearch button\nPurdue Facebook page\nPurdue Twitter feeds\nPurdue YouTube Channel\nPurdue News RSS feeds\nPurdue iPhone App\n            Physical Facilities Home\nConstruction Notices and Maps\nNews/PF Connection\nRecent News\nArchives for PF Connection\nContact Us\nUnit and Departmental Contact Information  \nSenior Administration for Physical Facilities  \nCustomer Request Form\nPurdue Directory\nAsset Management\nArchitectural and Engineering Services\nC",
+     "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\hunt_physfac_1.txt",
+     "images": [
+      {
+       "url": "https://www.purdue.edu/assets/globals/graphics/v5_purdue/PU_signature_white_bg_215x80.png",
+       "ts": "20160915014857",
+       "size": [
+        215,
+        80
+       ],
+       "skipped": "small"
+      },
+      {
+       "url": "https://www.purdue.edu/physicalfacilities/images/subbanners/news-pfconnection",
+       "ts": "20160915014857",
+       "dup_of": "h7_001"
+      }
+     ]
+    },
+    {
+     "ts": "20181214202253",
+     "url": "https://www.purdue.edu/physicalfacilities/news/2018/120618-psyc-service-drive.html",
+     "status": 200,
+     "final": "http://web.archive.org/web/20181214202253id_/https://www.purdue.edu/physicalfacilities/news/2018/120618-psyc-service-drive.html",
+     "title": "Service drive east of Psychological Sciences Building closed Dec. 6 - Physical Facilities - Purdue University",
+     "text_head": "\nService drive east of Psychological Sciences Building closed Dec. 6 - Physical Facilities - Purdue University\n Quick Links\nLoading\nFind Info For \nFind Info For\nAcademics\nAdmissions\nCurrent Students\nAthletics\nAbout\nCareers\nProspective Students\nResearch and Partnerships\nEntrepreneurship and Commercialization\nQuick Links\nApply\nNews\nPresident\nShop\nVisit\nGive\nEmergency\nPhysical Facilities\n Menu\nHome\nFor Customers\nFor AEs and Contractors\nConstruction and Travel Notices\nUnits\nPhysical Facilities Units\nAsset Management\nBuildings and Grounds\nCampus Master Planning and Sustainability\nCapital Program Ma",
+     "text_file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\hunt_physfac_2.txt",
+     "images": [
+      {
+       "idx": "h7_002",
+       "ts": "20181214202253",
+       "url": "https://www.purdue.edu/purdue/images/logo.png",
+       "size": [
+        573,
+        173
+       ],
+       "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_002.png",
+       "note": "hunt page physfac; img on https://www.purdue.edu/physicalfacilities/news/2018/120618-psyc-service-drive.html alt=Purdue University",
+       "sha1_12": "8abe69637fee"
+      },
+      {
+       "url": "https://www.purdue.edu/purdue/images/templateElements/2015/footer-mottoHorizontal.png",
+       "ts": "20181214202253",
+       "size": [
+        430,
+        70
+       ],
+       "skipped": "small"
+      },
+      {
+       "url": "https://www.purdue.edu/purdue/images/templateElements/2015/footer-mottoVertical.png",
+       "ts": "20181214202253",
+       "size": [
+        204,
+        77
+       ],
+       "skipped": "small"
+      }
+     ]
+    }
+   ]
+  },
+  "hhs_psy_img": {
+   "url": "www.purdue.edu/hhs/psy/",
+   "status": 200,
+   "n": 35,
+   "first": [
+    [
+     "20181101212136",
+     "https://www.purdue.edu/hhs/psy/about/documents/GiantLeaps%20E-mail%20Banner.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20190203070218",
+     "https://www.purdue.edu/hhs/psy/conferences/pwml/images/Winer_Purdue_Banner.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160715043043",
+     "http://www.purdue.edu/hhs/psy/images/banner-design.png",
+     "image/png"
+    ],
+    [
+     "20120627165012",
+     "http://www.purdue.edu/hhs/psy/images/header.png",
+     "image/png"
+    ],
+    [
+     "20150207082937",
+     "http://www.purdue.edu/hhs/psy/research/bridge_topics/images/Slide1_001.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20150715222624",
+     "http://www.purdue.edu/hhs/psy/research/bridge_topics/images/Slide1_004.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20200425044019",
+     "https://www.purdue.edu/hhs/psy/research/images/psy-research-banner.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20120627164958",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/banner5.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20120825004457",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/eckhardt.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130920220034",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160315070133",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award1.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160315070135",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award3.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130302023948",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/greca.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130504005315",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/hollich_murphy_award.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20120627164832",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/karpicke_aps_rising_star.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20140620131236",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/ladisch-berndt-rollock-swithers.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130504005331",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/life360.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20140207172215",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/lynam.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130920220020",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/medicine-man.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130406100247",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/murphy_award_hollich.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20150515180330",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/proctor-cordova.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160515010353",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/promoted-faculty.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20150427221855",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/psy_awards.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20120627165057",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/psy_symposium.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160414232833",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/remmers-award.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20120627164825",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/rollock_murphy_award.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160308185329",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/rupp.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20150403190327",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/tay_agnew.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160315070131",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award1.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20160315070134",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award2.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20131207111541",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/ximena-book-of-great-teachers-2013.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20130504005339",
+     "http://www.purdue.edu/hhs/psy/rotating_banners/ximena.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20180802155630",
+     "https://www.purdue.edu/hhs/psy/undergraduate/majors/images/behavioral-major-banner.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20180802155622",
+     "https://www.purdue.edu/hhs/psy/undergraduate/majors/images/psy-major-banner.jpg",
+     "image/jpeg"
+    ],
+    [
+     "20131012031203",
+     "http://www.purdue.edu/hhs/psy/undergraduate/opportunities/images/PSYCHOLOGY_CLUB_10-10slide.jpg",
+     "image/jpeg"
+    ]
+   ],
+   "downloads": [
+    {
+     "idx": "h7_003",
+     "ts": "20190203070218",
+     "url": "https://www.purdue.edu/hhs/psy/conferences/pwml/images/Winer_Purdue_Banner.jpg",
+     "size": [
+      1170,
+      300
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_003.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "9132935fa835"
+    },
+    {
+     "idx": "h7_004",
+     "ts": "20130504005315",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/hollich_murphy_award.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_004.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "1224fd26ae9b"
+    },
+    {
+     "idx": "h7_005",
+     "ts": "20140620131236",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ladisch-berndt-rollock-swithers.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_005.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "f66a8f69b953"
+    },
+    {
+     "idx": "h7_006",
+     "ts": "20150427221855",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/psy_awards.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_006.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "98217e9da128"
+    },
+    {
+     "idx": "h7_007",
+     "ts": "20131207111541",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ximena-book-of-great-teachers-2013.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_007.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "e82d134db98c"
+    },
+    {
+     "idx": "h7_008",
+     "ts": "20130920220034",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_008.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "13f89421f367"
+    },
+    {
+     "idx": "h7_009",
+     "ts": "20120627164832",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/karpicke_aps_rising_star.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_009.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "882d30487f38"
+    },
+    {
+     "idx": "h7_010",
+     "ts": "20140207172215",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/lynam.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_010.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "e201d7e7c64b"
+    },
+    {
+     "idx": "h7_011",
+     "ts": "20130406100247",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/murphy_award_hollich.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_011.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "8606eee45b46"
+    },
+    {
+     "idx": "h7_012",
+     "ts": "20120627164825",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/rollock_murphy_award.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_012.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "e6f81a4c109b"
+    },
+    {
+     "idx": "h7_013",
+     "ts": "20130504005339",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ximena.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_013.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "0b75c8e98014"
+    },
+    {
+     "idx": "h7_014",
+     "ts": "20130504005331",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/life360.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_014.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "3a028293bfc0"
+    },
+    {
+     "idx": "h7_015",
+     "ts": "20160414232833",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/remmers-award.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_015.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "409e51f198c9"
+    },
+    {
+     "idx": "h7_016",
+     "ts": "20160315070134",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award2.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_016.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "11bf67c51c12"
+    },
+    {
+     "idx": "h7_017",
+     "ts": "20120825004457",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/eckhardt.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_017.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "b5935e036ea2"
+    },
+    {
+     "idx": "h7_018",
+     "ts": "20160315070131",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award1.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_018.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "61f92bf5140a"
+    },
+    {
+     "idx": "h7_019",
+     "ts": "20120627165057",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/psy_symposium.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_019.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "c9498375f05d"
+    },
+    {
+     "idx": "h7_020",
+     "ts": "20160315070135",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award3.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_020.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "013c350eb81b"
+    },
+    {
+     "idx": "h7_021",
+     "ts": "20160315070133",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award1.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_021.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "cfde75187dcf"
+    },
+    {
+     "idx": "h7_022",
+     "ts": "20150515180330",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/proctor-cordova.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_022.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "e03a0d611445"
+    },
+    {
+     "idx": "h7_023",
+     "ts": "20160308185329",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/rupp.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_023.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "ccc32de3a9dc"
+    },
+    {
+     "idx": "h7_024",
+     "ts": "20130920220020",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/medicine-man.jpg",
+     "size": [
+      960,
+      360
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_024.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "c92e6d1f6404"
+    },
+    {
+     "idx": "h7_025",
+     "ts": "20120627164958",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/banner5.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_025.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "0e4d84d04216"
+    },
+    {
+     "idx": "h7_026",
+     "ts": "20130302023948",
+     "url": "http://www.purdue.edu/hhs/psy/rotating_banners/greca.jpg",
+     "size": [
+      960,
+      257
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_026.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "ba04932f11dc"
+    },
+    {
+     "idx": "h7_027",
+     "ts": "20180802155630",
+     "url": "https://www.purdue.edu/hhs/psy/undergraduate/majors/images/behavioral-major-banner.jpg",
+     "size": [
+      840,
+      260
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_027.jpg",
+     "note": "hunt hhs_psy_img",
+     "sha1_12": "050a4c692af3"
+    }
+   ],
+   "pages": []
+  },
+  "uns_img": {
+   "url": "www.purdue.edu/uns/",
+   "status": 200,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "newsroom_img": {
+   "url": "www.purdue.edu/newsroom/",
+   "status": 503,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "sla_img": {
+   "url": "www.sla.purdue.edu",
+   "status": 503,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  },
+  "cla_img": {
+   "url": "www.cla.purdue.edu",
+   "status": 504,
+   "n": 0,
+   "first": [],
+   "downloads": [],
+   "pages": []
+  }
+ },
+ "colls": [
+  {
+   "file": "collections_lib_purdue_edu_campus_buildings_195.html",
+   "bytes": 15766,
+   "title": "Purdue Campus Facilities and Buildings Historic Database",
+   "og_image": [
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "img_urls": [
+    "https://collections.lib.purdue.edu/campus/images/150_logo_h.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo_white.png",
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "script_srcs": [
+    "https://www.googletagmanager.com/gtag/js?id=UA-3875918-15",
+    "https://polyfill.io/v3/polyfill.min.js?features=Array.prototype.find%2CArray.prototype.flat%2CArray.prototype.findIndex%2Cdefault",
+    "https://collections.lib.purdue.edu/campus/js/app.js"
+   ],
+   "downloads": [
+    {
+     "idx": "o7_001",
+     "ts": "",
+     "url": "https://collections.lib.purdue.edu/campus/images/hero.jpg",
+     "size": [
+      1400,
+      786
+     ],
+     "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\o7_001.jpg",
+     "note": "og:image of collections_lib_purdue_edu_campus_buildings_195.html",
+     "sha1_12": "db9bc81cccbe"
+    }
+   ]
+  },
+  {
+   "file": "collections_lib_purdue_edu_campus_buildings_195.txt",
+   "bytes": 0,
+   "title": "",
+   "og_image": [],
+   "img_urls": [],
+   "script_srcs": [],
+   "downloads": []
+  },
+  {
+   "file": "collections_lib_purdue_edu_campus_buildings_196.html",
+   "bytes": 21279,
+   "title": "Purdue Campus Facilities and Buildings Historic Database",
+   "og_image": [
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "img_urls": [
+    "https://collections.lib.purdue.edu/campus/images/150_logo_h.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo_white.png",
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "script_srcs": [
+    "https://www.googletagmanager.com/gtag/js?id=UA-3875918-15",
+    "https://polyfill.io/v3/polyfill.min.js?features=Array.prototype.find%2CArray.prototype.flat%2CArray.prototype.findIndex%2Cdefault",
+    "https://collections.lib.purdue.edu/campus/js/app.js"
+   ],
+   "downloads": [
+    {
+     "url": "https://collections.lib.purdue.edu/campus/images/hero.jpg",
+     "ts": "",
+     "dup_of": "o7_001"
+    }
+   ]
+  },
+  {
+   "file": "collections_lib_purdue_edu_campus_buildings_196.txt",
+   "bytes": 0,
+   "title": "",
+   "og_image": [],
+   "img_urls": [],
+   "script_srcs": [],
+   "downloads": []
+  },
+  {
+   "file": "index.html",
+   "bytes": 6189,
+   "title": "Purdue Campus Facilities and Buildings Historic Database",
+   "og_image": [
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "img_urls": [
+    "https://collections.lib.purdue.edu/campus/images/150_logo_h.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo.png",
+    "https://collections.lib.purdue.edu/campus/images/asc_logo_white.png",
+    "https://collections.lib.purdue.edu/campus/images/buildings/152-wayne-t-and-mary-t-hockmeyer-hall-of-structural-biology.jpeg",
+    "https://collections.lib.purdue.edu/campus/images/hero.jpg"
+   ],
+   "script_srcs": [
+    "https://www.googletagmanager.com/gtag/js?id=UA-3875918-15",
+    "https://polyfill.io/v3/polyfill.min.js?features=Array.prototype.find%2CArray.prototype.flat%2CArray.prototype.findIndex%2Cdefault",
+    "https://collections.lib.purdue.edu/campus/js/app.js"
+   ],
+   "downloads": [
+    {
+     "url": "https://collections.lib.purdue.edu/campus/images/hero.jpg",
+     "ts": "",
+     "dup_of": "o7_001"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "key": "w004",
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004.jpg",
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg"
+  },
+  {
+   "key": "w031",
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_1997_psych_dept_masthead_w031.jpg",
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_1997_psych_dept_masthead_w031_crop_x3.jpg"
+  },
+  {
+   "key": "w001",
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_1999_psychmap_w001.jpg",
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_1999_psychmap_w001_crop_x3.jpg"
+  },
+  {
+   "key": "w022",
+   "file_native": "audit/psychological_sciences/second_pass/sources/wayback_2000_psychmap_w022.jpg",
+   "file_x3": "audit/psychological_sciences/second_pass/sources/wayback_2000_psychmap_w022_crop_x3.jpg"
+  }
+ ],
+ "sheets": {
+  "fetch7_sla": [
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_sla_00.jpg"
+  ],
+  "fetch7_k": [
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_k_00.jpg"
+  ],
+  "fetch7_h": [
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_00.jpg",
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_01.jpg",
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_02.jpg",
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_03.jpg",
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_04.jpg",
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_h_05.jpg"
+  ],
+  "fetch7_o": [
+   "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\sheets\\fetch7_o_00.jpg"
+  ]
+ },
+ "images": [
+  {
+   "idx": "s7_001",
+   "ts": "19970504151517",
+   "url": "http://www.sla.purdue.edu:80/images/psych.gif",
+   "size": [
+    320,
+    240
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\s7_001.gif",
+   "note": "SLA psych building page; img on http://www.sla.purdue.edu:80/buildings/psych/ alt=",
+   "sha1_12": "7803b97fbd95"
+  },
+  {
+   "idx": "s7_002",
+   "ts": "20050207161427",
+   "url": "http://www.sla.purdue.edu:80/images/cla-masthead.jpg",
+   "size": [
+    760,
+    145
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\s7_002.jpg",
+   "note": "SLA psych building page; img on http://www.sla.purdue.edu:80/buildings/psych/ alt=",
+   "sha1_12": "46a06a213f2a"
+  },
+  {
+   "idx": "k7_001",
+   "ts": "20020326194732",
+   "url": "http://psych.purdue.edu:80/gfx/building1.jpg",
+   "size": [
+    372,
+    371
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_001.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "a575169352cf"
+  },
+  {
+   "idx": "k7_002",
+   "ts": "20010824192628",
+   "url": "http://psych.purdue.edu:80/gfx/Building2.jpg",
+   "size": [
+    400,
+    188
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_002.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "48e60b46e47d"
+  },
+  {
+   "idx": "k7_003",
+   "ts": "19970708013657",
+   "url": "http://www.psych.purdue.edu:80/Clinical/Images/build.gif",
+   "size": [
+    217,
+    145
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_003.gif",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "e53759180e77"
+  },
+  {
+   "idx": "k7_004",
+   "ts": "20060220144703",
+   "url": "http://bocks.psych.purdue.edu:80/photography/calendar2005/thumb/front_photo.jpg",
+   "size": [
+    162,
+    179
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_004.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "b1e8f630343a"
+  },
+  {
+   "idx": "k7_005",
+   "ts": "19970708001712",
+   "url": "http://www.psych.purdue.edu:80/images/psycbldg.jpg",
+   "size": [
+    360,
+    177
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_005.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "23879bd27e2b"
+  },
+  {
+   "idx": "k7_006",
+   "ts": "20030127021651",
+   "url": "http://psych.purdue.edu:80/Clinical/buildfr.jpg",
+   "size": [
+    200,
+    152
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_006.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "e6cbe6205d8c"
+  },
+  {
+   "idx": "k7_007",
+   "ts": "20060213044256",
+   "url": "http://www2.psych.purdue.edu:80/%7Epunweb/images/pubs_campusscene1-small.jpg",
+   "size": [
+    160,
+    220
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_007.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "54dc52cecdc3"
+  },
+  {
+   "idx": "k7_008",
+   "ts": "19980506095202",
+   "url": "http://psych.purdue.edu:80/Clinical/Images/build.jpg",
+   "size": [
+    217,
+    145
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_008.jpg",
+   "note": "psych.purdue.edu CDX keyword hit",
+   "sha1_12": "b65e44398552"
+  },
+  {
+   "idx": "h7_001",
+   "ts": "20160815014315",
+   "url": "https://www.purdue.edu/physicalfacilities/images/subbanners/news-pfconnection",
+   "size": [
+    960,
+    155
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_001.png",
+   "note": "hunt page physfac; img on https://www.purdue.edu/physicalfacilities/pfconnection/2016-pfconnection/03-third-quarter/072116-psyc-sidewalk-restriction.html alt=communications services banner",
+   "sha1_12": "8ca146faa873"
+  },
+  {
+   "idx": "h7_002",
+   "ts": "20181214202253",
+   "url": "https://www.purdue.edu/purdue/images/logo.png",
+   "size": [
+    573,
+    173
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_002.png",
+   "note": "hunt page physfac; img on https://www.purdue.edu/physicalfacilities/news/2018/120618-psyc-service-drive.html alt=Purdue University",
+   "sha1_12": "8abe69637fee"
+  },
+  {
+   "idx": "h7_003",
+   "ts": "20190203070218",
+   "url": "https://www.purdue.edu/hhs/psy/conferences/pwml/images/Winer_Purdue_Banner.jpg",
+   "size": [
+    1170,
+    300
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_003.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "9132935fa835"
+  },
+  {
+   "idx": "h7_004",
+   "ts": "20130504005315",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/hollich_murphy_award.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_004.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "1224fd26ae9b"
+  },
+  {
+   "idx": "h7_005",
+   "ts": "20140620131236",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ladisch-berndt-rollock-swithers.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_005.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "f66a8f69b953"
+  },
+  {
+   "idx": "h7_006",
+   "ts": "20150427221855",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/psy_awards.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_006.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "98217e9da128"
+  },
+  {
+   "idx": "h7_007",
+   "ts": "20131207111541",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ximena-book-of-great-teachers-2013.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_007.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "e82d134db98c"
+  },
+  {
+   "idx": "h7_008",
+   "ts": "20130920220034",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_008.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "13f89421f367"
+  },
+  {
+   "idx": "h7_009",
+   "ts": "20120627164832",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/karpicke_aps_rising_star.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_009.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "882d30487f38"
+  },
+  {
+   "idx": "h7_010",
+   "ts": "20140207172215",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/lynam.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_010.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "e201d7e7c64b"
+  },
+  {
+   "idx": "h7_011",
+   "ts": "20130406100247",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/murphy_award_hollich.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_011.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "8606eee45b46"
+  },
+  {
+   "idx": "h7_012",
+   "ts": "20120627164825",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/rollock_murphy_award.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_012.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "e6f81a4c109b"
+  },
+  {
+   "idx": "h7_013",
+   "ts": "20130504005339",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/ximena.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_013.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "0b75c8e98014"
+  },
+  {
+   "idx": "h7_014",
+   "ts": "20130504005331",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/life360.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_014.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "3a028293bfc0"
+  },
+  {
+   "idx": "h7_015",
+   "ts": "20160414232833",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/remmers-award.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_015.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "409e51f198c9"
+  },
+  {
+   "idx": "h7_016",
+   "ts": "20160315070134",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award2.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_016.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "11bf67c51c12"
+  },
+  {
+   "idx": "h7_017",
+   "ts": "20120825004457",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/eckhardt.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_017.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "b5935e036ea2"
+  },
+  {
+   "idx": "h7_018",
+   "ts": "20160315070131",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/teaching-award1.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_018.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "61f92bf5140a"
+  },
+  {
+   "idx": "h7_019",
+   "ts": "20120627165057",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/psy_symposium.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_019.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "c9498375f05d"
+  },
+  {
+   "idx": "h7_020",
+   "ts": "20160315070135",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award3.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_020.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "013c350eb81b"
+  },
+  {
+   "idx": "h7_021",
+   "ts": "20160315070133",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/graduate-student-award1.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_021.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "cfde75187dcf"
+  },
+  {
+   "idx": "h7_022",
+   "ts": "20150515180330",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/proctor-cordova.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_022.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "e03a0d611445"
+  },
+  {
+   "idx": "h7_023",
+   "ts": "20160308185329",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/rupp.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_023.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "ccc32de3a9dc"
+  },
+  {
+   "idx": "h7_024",
+   "ts": "20130920220020",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/medicine-man.jpg",
+   "size": [
+    960,
+    360
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_024.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "c92e6d1f6404"
+  },
+  {
+   "idx": "h7_025",
+   "ts": "20120627164958",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/banner5.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_025.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "0e4d84d04216"
+  },
+  {
+   "idx": "h7_026",
+   "ts": "20130302023948",
+   "url": "http://www.purdue.edu/hhs/psy/rotating_banners/greca.jpg",
+   "size": [
+    960,
+    257
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_026.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "ba04932f11dc"
+  },
+  {
+   "idx": "h7_027",
+   "ts": "20180802155630",
+   "url": "https://www.purdue.edu/hhs/psy/undergraduate/majors/images/behavioral-major-banner.jpg",
+   "size": [
+    840,
+    260
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\h7_027.jpg",
+   "note": "hunt hhs_psy_img",
+   "sha1_12": "050a4c692af3"
+  },
+  {
+   "idx": "o7_001",
+   "ts": "",
+   "url": "https://collections.lib.purdue.edu/campus/images/hero.jpg",
+   "size": [
+    1400,
+    786
+   ],
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\o7_001.jpg",
+   "note": "og:image of collections_lib_purdue_edu_campus_buildings_195.html",
+   "sha1_12": "db9bc81cccbe"
+  }
+ ],
+ "elapsed_s": 1058.1
+}

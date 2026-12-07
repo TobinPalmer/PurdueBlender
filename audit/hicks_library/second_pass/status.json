@@ -1,0 +1,53 @@
+{
+  "building_id": "hicks_library",
+  "rank": 28,
+  "agent_conversation_id": "d8b4514a-82ae-4a9d-92ce-05257cd3e087",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "partial",
+    "summary": "The first-pass underground study floor is kept: two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation). r01 adds a shallow pavilion lobby behind the recess glazing (floor at 0.03 m, ceiling at 3.0 m with 20 light panels, a core volume and bulkheads) so the glazing does not look into a void. There is no researched room layout. Not reviewed (exterior-only rule of 2026-12-07).",
+    "evidence": [
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_x.jpg",
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_y.jpg",
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_z.jpg",
+      "audit/hicks_library/second_pass/r01/build_log.json",
+      "audit/hicks_library/second_pass/baseline_next30/inspect_detail.json"
+    ],
+    "checked_revision": "r01"
+  },
+  "phase": "fixing",
+  "current_revision": "r01",
+  "current_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+      "score": 7.15,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "1206cd2b-db37-4104-b1ff-9618bd8c5a19",
+      "result": "audit/hicks_library/second_pass/review_r01/result.json",
+      "failed_gates": [
+        "no_unresolved_material_discrepancy"
+      ],
+      "reviewed_at": "2026-12-07T17:07:46+00:00",
+      "asset_commit": "d738235",
+      "score_exact_fraction": "143/20"
+    }
+  ],
+  "best_score": 7.15,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T17:21:38Z",
+  "best_revision": "r01",
+  "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8"
+}

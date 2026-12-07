@@ -1,0 +1,117 @@
+{
+  "building_id": "peirce_hall",
+  "frame": "asset local metres, X east, Y north, Z up; heading = compass degrees clockwise from +Y",
+  "updated": "2026-12-07",
+  "viewpoints": [
+    {
+      "id": "P1-ORIG",
+      "aliases": ["P1"],
+      "source": "audit/peirce_hall/second_pass/sources/purdue_events_peirce_west_original_1200x799.jpg",
+      "legacy_card": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
+      "image_px": [1200, 799],
+      "face": "west (near-frontal) + SW low-zone louvre screen",
+      "camera_estimate": {"x": -47.3, "y": 3.6, "z": 1.6, "heading_deg": 90.0, "pitch_deg": 2.0, "focal_px": 1039},
+      "method": "1200x799 Localist /original/ variant (2.51x linear scale over 478x318 card -> ~36.5 px/m across the 19.71 m west face); matched camera p1_match verified in review_r01",
+      "status": "fitted and verified against P1 matched render"
+    },
+    {
+      "id": "PS-SIGN",
+      "source": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg",
+      "image_px": [2448, 3264],
+      "exif_orientation": 6,
+      "face": "west (north end) + north face NW group, from NW at low height",
+      "camera_estimate": {"x": -40.0, "y": 34.0, "z": 1.2, "heading_deg": 135.0, "pitch_deg": 8.0, "focal_px": 2700},
+      "method": "iPhone 4S EXIF focal length + visible NW corner and PSYC sign",
+      "status": "estimated; used for NW corner (~3.0 m) and NW service door/louvre proportions"
+    },
+    {
+      "id": "WB-BANNER-2010",
+      "source": "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg",
+      "image_px": [707, 300],
+      "face": "north face west segment (NW group AND centre-west 3-bay group) from Third St sidewalk",
+      "camera_estimate": {"x": -36.0, "y": 32.0, "z": 1.6, "heading_deg": 125.0, "pitch_deg": 2.0, "focal_px": 650},
+      "method": "Sidewalk view past PSYC signpost looking SE along Third Street; unobscured ground line under tree canopy",
+      "status": "estimated; directly resolves NW door+2 windows AND centre-west 3 windows"
+    },
+    {
+      "id": "WB-BLDG1-2002",
+      "source": "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg",
+      "image_px": [372, 371],
+      "face": "north face NW 3-bay group (all 3 rows) + partial centre-west ground windows",
+      "camera_estimate": {"x": -34.0, "y": 29.0, "z": 1.6, "heading_deg": 135.0, "pitch_deg": 8.0, "focal_px": 420},
+      "method": "Oblique from NW lawn near PSYC sign",
+      "status": "estimated; confirms 3 tiers of NW group and sunlit brick colour"
+    },
+    {
+      "id": "SC-SV",
+      "source": "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png",
+      "image_px": [1280, 720],
+      "face": "north face east segment (6 bays, glazed middle row) + east face north group",
+      "camera_estimate": {"x": 58.6, "y": 31.6, "z": 2.5, "heading_deg": 240.0, "pitch_deg": 12.0, "focal_px": 469},
+      "method": "Fitted on SC/PRCE corners and PSYC connector shaft (verified in review_r01 sv_match)",
+      "status": "fitted, +-1 m / +-2 deg"
+    },
+    {
+      "id": "SC-N-FAR",
+      "source": [
+        "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_north_close_2017.png",
+        "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_north_middle_2017.png",
+        "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_north_service_2017.png"
+      ],
+      "image_px": [1280, 720],
+      "face": "east face north group + partial middle group",
+      "camera_estimate": {"x": 83.0, "y": 27.0, "z": 2.5, "heading_deg": 240.0, "pitch_deg": 5.0, "focal_px": 469},
+      "method": "Registered 2017 cameras along Central Drive north of Stanley Coulter",
+      "status": "estimated +-2 m"
+    },
+    {
+      "id": "ORTHO-2013",
+      "source": "audit/peirce_hall/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
+      "image_px": [1250, 850],
+      "scale_m_per_px": 0.04,
+      "native_sensor_m_per_px": 0.0762,
+      "lean": "dx_coping = -1.46 m (aircraft east of Peirce), dy_coping = -0.08 m (virtually zero N-S distortion)",
+      "face": "east face (all 9 bays), WingE (all 3 bays at y=-7.75,-9.30,-10.85), SE notch 0.88 m pad, roof",
+      "status": "registered to EPSG:3857 / local frame (+-0.10 m in Y)"
+    },
+    {
+      "id": "ORTHO-2023",
+      "source": "audit/peirce_hall/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
+      "image_px": [1250, 850],
+      "scale_m_per_px": 0.04,
+      "native_sensor_m_per_px": 0.0762,
+      "lean": "northward building lean (~16 deg, aircraft south of Peirce); captured 2023-02-11 leaf-off",
+      "face": "MainS (3 bays), ProjS (windowless pale cladding), NotchN (4 blind-middle + 3 glazed-middle bays), WingS party wall, roof",
+      "status": "registered to EPSG:3857 / local frame"
+    },
+    {
+      "id": "ORTHO-2018",
+      "source": "audit/peirce_hall/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "image_px": [1250, 850],
+      "scale_m_per_px": 0.04,
+      "native_sensor_m_per_px": 0.1524,
+      "lean": "near-true-nadir (<0.15 m roof lean); GIS roof coping edges at px x=103..1086 (-19.65..+19.63 m), y=98..722 (+12.71..-12.71 m)",
+      "face": "roof equipment, membrane, WingS/CL50 junction",
+      "status": "registered directly to GIS roof coping edges (+-0.15 m; removes +0.5 m EPSG/LiDAR shift)"
+    },
+    {
+      "id": "ORTHO-2005",
+      "source": "audit/peirce_hall/second_pass/sources/indiana_gio_2005_ortho_6in_west_lean.jpg",
+      "image_px": [1250, 850],
+      "scale_m_per_px": 0.04,
+      "native_sensor_m_per_px": 0.1524,
+      "lean": "eastward roof lean (aircraft west of Peirce), exposing West face and ProjW",
+      "face": "west face, ProjW (x=-10.0 windowless pale cladding)",
+      "status": "registered to EPSG:3857 / local frame"
+    },
+    {
+      "id": "EARCH-2770",
+      "source": "audit/peirce_hall/second_pass/sources/earchives_2770_2005_se_aerial_oblique_crop.jpg",
+      "image_px": [620, 175],
+      "full_image_px": [2000, 1362],
+      "face": "upper south/east roofline & brick massing tucked between CL50, PSYC, and SC",
+      "camera_estimate": {"x": 260.0, "y": -210.0, "z": 95.0, "heading_deg": 308.0, "pitch_deg": -16.0},
+      "status": "contextual oblique"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+ "script": "audit/psychological_sciences/second_pass/tools/research_fetch9.py",
+ "run": "2026-12-07 ~17:01-17:13Z (third run; run 1 lost its stdout, run 2 reused thumbnail names from run 1's different ordering, so its sheets were mislabelled and discarded)",
+ "goal": "public photos of the PSYC faces that have no reference: main-block E face, S courtyard face, stem E/W/S faces, west-wing N face",
+ "anchor": {"nominatim_psyc": [40.4269542, -86.9149791], "assumed_local_centroid_m": [8.35, 7.0],
+            "purdue_bell_tower_local_m": [85.5, 43.2], "note": "equirectangular conversion, estimate +-5 m"},
+ "sources_queried": [
+  "Wikimedia Commons geosearch: camera coordinates within 400 m, object coordinates within 90 m",
+  "Commons categories: Purdue Bell Tower (+ subcategories), Psychological Sciences Building (Purdue University), Peirce Hall (Purdue University), Elliott Hall of Music, Purdue Memorial Mall, Hovde Hall, Stanley Coulter Hall",
+  "Commons file search: 'Purdue Bell Tower', 'Psychological Sciences Building Purdue', 'Peirce Hall Purdue', 'Purdue Memorial Mall', 'Purdue psychology building', 'Purdue University Third Street'",
+  "Openverse (non-Wikimedia, mostly Flickr CC): 'purdue bell tower', 'purdue psychological sciences', 'peirce hall purdue', 'purdue memorial mall', 'purdue elliott hall of music', 'purdue psychology' (2 queries returned HTTP 504 twice)"
+ ],
+ "counts": {"commons_titles": 476, "openverse_items": 22, "candidates_with_thumbnails": 116, "contact_sheets": 8},
+ "cache": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/psychological_sciences/research/fetch9/ (index.json, selected_summary.json, sheet_00..07.jpg, thumbs/)",
+ "result": "No new photograph of PSYC. All 8 sheets were inspected visually: Bell Tower close-ups and views from the S/SE/E with Hovde Hall, Stanley Coulter Hall, Elliott Hall or the Engineering Fountain behind it (PSYC is not visible in any of them), Memorial Mall views (Flickr), unrelated Indiana churches and schools (text match on 'bell tower' / 'Third Street'), and the already registered PSYC-V1 (door lettering) and PSYC-V2 (sign with Peirce Hall). Nothing covers the E, S courtyard, stem or west-wing N faces.",
+ "also_checked_2026-12-07": [
+  "web searches (Exponent, Flickr site search, Purdue news 2019-2024): no exterior photo pages of PSYC found",
+  "HHS department page images from fetch3 (cache research/hhs/): interior lab photos only"
+ ],
+ "consequence": "reference_coverage gap stands; E, S courtyard and stem faces stay labelled estimates (LiDAR heights/edges + GIS ring + north-face vocabulary)."
+}

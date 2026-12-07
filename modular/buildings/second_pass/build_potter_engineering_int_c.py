@@ -1,0 +1,349 @@
+"""Potter Engineering second pass: furnishing of the signature spaces and the rooms seen through the windows.
+
+All furnishing is an estimate [Est] except where interior_layout.md names the use (K.S. Fu Room 234 seats 50,
+Malott Commons, room 141 POTR lab with 12 workstations and a meeting table). Runs after int_b (uses int_b.WALLS).
+"""
+from build_potter_engineering_lib import Frame, box, bucket, quad_up
+from build_potter_engineering_ext_a import ZB, Z1, Z2, Z3, WALL
+from build_potter_engineering_int_b import WALLS, hits_wall, inside
+from build_potter_engineering_int_a import plates
+
+WOOD, DARK, MGREY = "POTR_SP_Interior_Wood", "POTR_SP_Interior_Furniture_Dark", "POTR_SP_Interior_Metal_Grey"
+TOP, CAB, MON = "POTR_SP_Interior_LabTop_Black", "POTR_SP_Interior_Cabinet", "POTR_SP_Interior_Monitor"
+UB, UR, SCR = "POTR_SP_Interior_Upholstery_Blue", "POTR_SP_Interior_Upholstery_Rust", "POTR_SP_Interior_Screen"
+SHELF, BOOKS, DONOR, PLANT = "POTR_SP_Interior_Shelving", "POTR_SP_Interior_Books", "POTR_SP_Interior_DonorWall", "POTR_SP_Interior_Plant"
+EQUIP = "POTR_SP_Interior_AHU"
+# r03 materials (interior_layout.md: smartlab_potr141 sheet; casework colours from the study2016 lab photos)
+TAN, PEG, WB = "POTR_SP_Interior_Carpet_TanTile", "POTR_SP_Interior_Pegboard", "POTR_SP_Interior_Whiteboard"
+BLUE, CUB, WATER, NET = "POTR_SP_Interior_Metal_Blue", "POTR_SP_Interior_Cubicle_Fabric", "POTR_SP_Interior_Water", "POTR_SP_Interior_Net"
+REDCAB = "POTR_SP_Interior_Cabinet_RedOrange"
+
+
+def desk(a, x0, y0, x1, y1, z, top=WOOD, h=0.74):
+    box(a, x0, y0, z + h - 0.03, x1, y1, z + h, top)
+    if x1 - x0 >= y1 - y0:
+        for xa in (x0 + 0.03, x1 - 0.07):
+            box(a, xa, y0 + 0.05, z, xa + 0.04, y1 - 0.05, z + h - 0.03, MGREY)
+    else:
+        for ya in (y0 + 0.03, y1 - 0.07):
+            box(a, x0 + 0.05, ya, z, x1 - 0.05, ya + 0.04, z + h - 0.03, MGREY)
+
+
+def chair(a, x, y, z, face, mat=UB):
+    fx, fy = face
+    s = 0.23
+    box(a, x - s, y - s, z + 0.43, x + s, y + s, z + 0.49, mat)
+    box(a, x - 0.03, y - 0.03, z + 0.04, x + 0.03, y + 0.03, z + 0.43, MGREY)
+    box(a, x - 0.24, y - 0.03, z, x + 0.24, y + 0.03, z + 0.04, MGREY)
+    box(a, x - 0.03, y - 0.24, z, x + 0.03, y + 0.24, z + 0.04, MGREY)
+    if fx:
+        bx = x - fx * 0.21
+        box(a, bx - 0.03, y - s, z + 0.49, bx + 0.03, y + s, z + 0.92, mat)
+    else:
+        by = y - fy * 0.21
+        box(a, x - s, by - 0.03, z + 0.49, x + s, by + 0.03, z + 0.92, mat)
+
+
+def monitor(a, x, y, z, along_x=True):
+    if along_x:
+        box(a, x - 0.28, y - 0.02, z + 0.80, x + 0.28, y + 0.02, z + 1.12, MON)
+    else:
+        box(a, x - 0.02, y - 0.28, z + 0.80, x + 0.02, y + 0.28, z + 1.12, MON)
+    box(a, x - 0.03, y - 0.03, z + 0.74, x + 0.03, y + 0.03, z + 0.80, MON)
+
+
+def bench(a, x0, y0, x1, y1, z, shelf=False, cab=CAB):
+    box(a, x0 + 0.03, y0 + 0.03, z, x1 - 0.03, y1 - 0.03, z + 0.84, cab)
+    box(a, x0, y0, z + 0.84, x1, y1, z + 0.90, TOP)
+    if shelf:
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        if x1 - x0 >= y1 - y0:
+            for xa in (x0 + 0.05, x1 - 0.09):
+                box(a, xa, cy - 0.02, z + 0.9, xa + 0.04, cy + 0.02, z + 1.85, MGREY)
+            for zs in (z + 1.35, z + 1.80):
+                box(a, x0 + 0.05, cy - 0.15, zs, x1 - 0.05, cy + 0.15, zs + 0.03, SHELF)
+        else:
+            for ya in (y0 + 0.05, y1 - 0.09):
+                box(a, cx - 0.02, ya, z + 0.9, cx + 0.02, ya + 0.04, z + 1.85, MGREY)
+            for zs in (z + 1.35, z + 1.80):
+                box(a, cx - 0.15, y0 + 0.05, zs, cx + 0.15, y1 - 0.05, zs + 0.03, SHELF)
+
+
+def stool(a, x, y, z):
+    box(a, x - 0.17, y - 0.17, z + 0.62, x + 0.17, y + 0.17, z + 0.66, DARK)
+    box(a, x - 0.025, y - 0.025, z, x + 0.025, y + 0.025, z + 0.62, MGREY)
+    box(a, x - 0.18, y - 0.18, z, x + 0.18, y + 0.18, z + 0.03, MGREY)
+
+
+def rect(F, s0, s1, d0, d1):
+    p, q = F.P(s0, d0, 0), F.P(s1, d1, 0)
+    return min(p.x, q.x), min(p.y, q.y), max(p.x, q.x), max(p.y, q.y)
+
+
+# precast faces: frame, first/last fin s, modules (as in ext_a.build_facades)
+PRECAST = {"S": ((25.4, 2.15, 1, 0), 0.1, 22.8, 14), "E": ((58.3, 2.67, 0, 1), 0.1, 48.42, 30),
+           "N": ((48.2, 51.75, -1, 0), 0.1, 29.8, 18), "W": ((8.7, 19.15, 0, -1), 0.33, 23.41, 14)}
+# F1 brick-pier faces: frame, pier list, skipped bays
+_LE = 51.19 - 2.67
+# r03: east bays k0 and k4 are blank, k1-k3 are the room 102 storefronts (no lab benches), k14 is the NE lobby
+F1_PIERS = {"E": ((58.3, 2.67, 0, 1), [0.25 + i * (_LE - 0.5) / 15 for i in range(16)], {0, 1, 2, 3, 4, 14}),
+            "N": ((48.2, 51.75, -1, 0), [0.25, 3.35, 6.80, 10.04, 13.30, 16.60, 19.82, 23.10, 26.38, 29.65], {7, 8}),
+            "W": ((8.7, 19.15, 0, -1), [0.42, 3.61, 6.88, 10.15, 13.41, 16.76, 19.94, 23.52], {5})}
+UPPER = {("F2", "E"): "office", ("F2", "N"): "office", ("F2", "W"): "lab",
+         ("F3", "S"): "office", ("F3", "E"): "office", ("F3", "N"): "lab", ("F3", "W"): "office"}
+SKIP = {"F2": [(31.4, 42.5, 48.1, 51.8)], "F3": [], "F1": []}  # K.S. Fu Room furnished separately
+
+
+def ok(lv, r, extra=()):
+    x0, y0, x1, y1 = r
+    if not inside(plates(lv, 0.5), x0, y0, x1, y1):
+        return False
+    if any(s[0] < x1 and x0 < s[2] and s[1] < y1 and y0 < s[3] for s in SKIP.get(lv, [])):
+        return False
+    return not hits_wall(x0, y0, x1, y1, WALLS.get(lv, []) + list(extra), m=0.05)
+
+
+def perimeter():
+    z_of = {"F1": Z1, "F2": Z2, "F3": Z3}
+    for (lv, face), kind in UPPER.items():
+        (ox, oy, tx, ty), sa, sb, n = PRECAST[face]
+        F, m, z = Frame(ox, oy, tx, ty), (sb - sa) / n, z_of[lv]
+        a = bucket(f"POTR_SP_Interior_{lv}_Perimeter_Furniture", "Est")
+        for i in range(0, n - 1, 2):
+            c = sa + (i + 1) * m
+            if kind == "office":
+                rd = rect(F, c - 0.72, c + 0.72, -0.86, -1.56)
+                rc = rect(F, c - 0.3, c + 0.3, -1.65, -2.25)
+                if ok(lv, rd) and ok(lv, rc):
+                    desk(a, *rd, z)
+                    p = F.P(c, -1.0, 0)
+                    monitor(a, p.x, p.y, z, along_x=abs(F.t.x) > 0.5)
+                    p = F.P(c, -1.95, 0)
+                    chair(a, p.x, p.y, z, (round(F.n.x), round(F.n.y)))
+            else:
+                rb = rect(F, c - 1.35, c + 1.35, -0.86, -1.61)
+                if ok(lv, rb):
+                    bench(a, *rb, z)
+                    for k in (-0.7, 0.7):
+                        p = F.P(c + k, -1.95, 0)
+                        if ok(lv, (p.x - 0.2, p.y - 0.2, p.x + 0.2, p.y + 0.2)):
+                            stool(a, p.x, p.y, z)
+    # F1 behind the brick-pier windows: lab benches, one per bay
+    a = bucket("POTR_SP_Interior_F1_Perimeter_Furniture", "Est")
+    for face, ((ox, oy, tx, ty), piers, skip) in F1_PIERS.items():
+        F = Frame(ox, oy, tx, ty)
+        for i in range(len(piers) - 1):
+            if i in skip:
+                continue
+            c = (piers[i] + piers[i + 1]) / 2
+            rb = rect(F, c - 1.2, c + 1.2, -0.75, -1.5)
+            if ok("F1", rb):
+                bench(a, *rb, Z1, shelf=(i % 2 == 0))
+                p = F.P(c, -1.85, 0)
+                if ok("F1", (p.x - 0.2, p.y - 0.2, p.x + 0.2, p.y + 0.2)):
+                    stool(a, p.x, p.y, Z1)
+
+
+def ks_fu_room():
+    """K.S. Fu Room 234 (F2): 50 chairs at tables facing a projection screen on the west wall [E seats 50; Est layout]."""
+    a = bucket("POTR_SP_Interior_F2_KSFu_Room234", "Est")
+    z = Z2
+    box(a, 31.58, 44.4, z + 0.95, 31.62, 49.6, z + 2.55, SCR)
+    box(a, 31.58, 44.3, z + 2.55, 31.68, 49.7, z + 2.62, DARK)
+    box(a, 32.4, 43.1, z, 33.0, 43.6, z + 1.1, WOOD)  # lectern
+    for xr in (34.2, 35.9, 37.6, 39.3, 41.0):
+        box(a, xr - 0.78, 43.05, z + 0.71, xr - 0.33, 50.75, z + 0.74, WOOD)
+        for yl in (43.15, 46.9, 50.6):
+            box(a, xr - 0.6, yl - 0.03, z, xr - 0.5, yl + 0.03, z + 0.71, MGREY)
+        for k in range(10):
+            chair(a, xr, 43.4 + k * 0.78, z, (-1, 0), UR if k % 2 else UB)
+
+
+def malott_commons():
+    """Lobby 1H01 (donor wall, lounge seating) and room 102, the COE Flex Space / Malott Commons: open to the lobby
+    (no west wall), laptop counter along the east storefronts, small teaming tables [M: plans pp. 128, 143; E: use,
+    p. 271 item 16 'laptop space; little tables for formal teaming'; Est: furniture layout]."""
+    a = bucket("POTR_SP_Interior_F1_Malott_Commons", "Est")
+    z = Z1
+    box(a, 46.48, 7.8, z + 0.25, 46.56, 12.2, z + 2.65, DONOR)
+    for k in range(5):
+        for j in range(3):
+            y = 8.2 + k * 0.8
+            box(a, 46.56, y, z + 1.0 + j * 0.5, 46.58, y + 0.5, z + 1.3 + j * 0.5, MGREY)
+    box(a, 46.56, 8.6, z + 2.75 - 0.35, 46.6, 11.4, z + 2.75 - 0.15, MGREY)  # name band
+    for (x0, y0, x1, y1, back) in ((47.6, 4.2, 49.8, 5.0, "S"), (47.6, 6.9, 49.8, 7.7, "N"), (50.6, 4.2, 51.4, 7.7, "E")):
+        box(a, x0, y0, z + 0.1, x1, y1, z + 0.44, UB)
+        if back == "S":
+            box(a, x0, y0, z + 0.44, x1, y0 + 0.2, z + 0.82, UB)
+        elif back == "N":
+            box(a, x0, y1 - 0.2, z + 0.44, x1, y1, z + 0.82, UB)
+        else:
+            box(a, x1 - 0.2, y0, z + 0.44, x1, y1, z + 0.82, UB)
+        box(a, x0, y0, z, x1, y1, z + 0.1, DARK)
+    box(a, 48.1, 5.55, z, 49.3, 6.35, z + 0.42, WOOD)  # low table
+    # r03: room 102 laptop counter with stools along the storefronts, five 0.9 m teaming tables east of the diagonal
+    box(a, 57.1, 6.5, z + 0.88, 57.65, 15.5, z + 0.92, WOOD)
+    for y in (6.6, 9.5, 12.5, 15.4):
+        box(a, 57.35, y - 0.03, z, 57.41, y + 0.03, z + 0.88, MGREY)
+    for k in range(8):
+        stool(a, 56.75, 6.95 + 1.15 * k, z)
+    for (tx, ty) in ((54.0, 8.6), (55.6, 8.6), (54.0, 12.2), (55.6, 12.2), (53.1, 15.2)):
+        box(a, tx - 0.45, ty - 0.45, z + 0.71, tx + 0.45, ty + 0.45, z + 0.74, WOOD)
+        box(a, tx - 0.04, ty - 0.04, z + 0.03, tx + 0.04, ty + 0.04, z + 0.71, MGREY)
+        box(a, tx - 0.25, ty - 0.25, z, tx + 0.25, ty + 0.25, z + 0.03, MGREY)
+        chair(a, tx, ty - 0.7, z, (0, 1), UB)
+        chair(a, tx, ty + 0.7, z, (0, -1), UR)
+    for (x, y) in ((47.0, 3.0), (52.9, 3.2)):
+        box(a, x - 0.25, y - 0.25, z, x + 0.25, y + 0.25, z + 0.5, CAB)
+        box(a, x - 0.35, y - 0.35, z + 0.5, x + 0.35, y + 0.35, z + 1.3, PLANT)
+
+
+def workbench(a, x0, y0, x1, y1, z, back):
+    """r03: steel workbench (blue frame and lower shelf, grey top) with a rear pegboard upright and a bin rail
+    [E: type, smartlab_potr141 sheet; Est: sizes]. back: side of the upright, 'E' or 'N'."""
+    box(a, x0, y0, z + 0.86, x1, y1, z + 0.9, MGREY)
+    for (lx, ly) in ((x0 + 0.03, y0 + 0.03), (x1 - 0.08, y0 + 0.03), (x0 + 0.03, y1 - 0.08), (x1 - 0.08, y1 - 0.08)):
+        box(a, lx, ly, z, lx + 0.05, ly + 0.05, z + 0.86, BLUE)
+    box(a, x0 + 0.08, y0 + 0.08, z + 0.15, x1 - 0.08, y1 - 0.08, z + 0.18, BLUE)
+    if back == "E":
+        box(a, x1 - 0.05, y0, z + 0.9, x1 - 0.03, y1, z + 1.95, PEG)
+        box(a, x1 - 0.06, y0, z + 1.95, x1 - 0.02, y1, z + 1.99, BLUE)
+        box(a, x1 - 0.08, y0 + 0.05, z + 1.5, x1 - 0.05, y1 - 0.05, z + 1.53, MGREY)
+        yb = y0 + 0.1
+        while yb + 0.12 < y1 - 0.08:
+            box(a, x1 - 0.21, yb, z + 1.4, x1 - 0.08, yb + 0.12, z + 1.52, REDCAB)
+            yb += 0.18
+    else:
+        box(a, x0, y1 - 0.05, z + 0.9, x1, y1 - 0.03, z + 1.95, PEG)
+        box(a, x0, y1 - 0.06, z + 1.95, x1, y1 - 0.02, z + 1.99, BLUE)
+        box(a, x0 + 0.05, y1 - 0.08, z + 1.5, x1 - 0.05, y1 - 0.05, z + 1.53, MGREY)
+        xb = x0 + 0.1
+        while xb + 0.12 < x1 - 0.08:
+            box(a, xb, y1 - 0.21, z + 1.4, xb + 0.12, y1 - 0.08, z + 1.52, REDCAB)
+            xb += 0.18
+
+
+def robot_pool(a, px0, py0, px1, py1, z):
+    """r03: netted indoor aquatic robot pool [E: smartlab_potr141 sheet; Est: 0.9 m tank, net to 2.6 m, size, position]."""
+    for (x0, y0, x1, y1) in ((px0, py0, px1, py0 + 0.1), (px0, py1 - 0.1, px1, py1),
+                             (px0, py0 + 0.1, px0 + 0.1, py1 - 0.1), (px1 - 0.1, py0 + 0.1, px1, py1 - 0.1)):
+        box(a, x0, y0, z, x1, y1, z + 0.9, BLUE)
+    quad_up(a, px0 + 0.1, py0 + 0.1, px1 - 0.1, py1 - 0.1, z + 0.75, WATER)
+    zt, zn = z + 0.9, z + 2.6
+    mx, my = (px0 + px1) / 2, (py0 + py1) / 2
+    for (x, y) in ((px0, py0), (px1 - 0.05, py0), (px0, py1 - 0.05), (px1 - 0.05, py1 - 0.05),
+                   (mx - 0.025, py0), (mx - 0.025, py1 - 0.05), (px0, my - 0.025), (px1 - 0.05, my - 0.025)):
+        box(a, x, y, zt, x + 0.05, y + 0.05, zn, MGREY)
+    box(a, px0, py0, zn, px1, py0 + 0.05, zn + 0.04, MGREY)
+    box(a, px0, py1 - 0.05, zn, px1, py1, zn + 0.04, MGREY)
+    box(a, px0, py0 + 0.05, zn, px0 + 0.05, py1 - 0.05, zn + 0.04, MGREY)
+    box(a, px1 - 0.05, py0 + 0.05, zn, px1, py1 - 0.05, zn + 0.04, MGREY)
+    for k in range(1, 100):  # vertical net strings every 0.2 m (skipping the mid posts)
+        x = px0 + 0.2 * k
+        if x > px1 - 0.1:
+            break
+        if abs(x - mx) > 0.06:
+            box(a, x - 0.006, py0 + 0.019, zt, x + 0.006, py0 + 0.031, zn, NET)
+            box(a, x - 0.006, py1 - 0.031, zt, x + 0.006, py1 - 0.019, zn, NET)
+    for k in range(1, 100):
+        y = py0 + 0.2 * k
+        if y > py1 - 0.1:
+            break
+        if abs(y - my) > 0.06:
+            box(a, px0 + 0.019, y - 0.006, zt, px0 + 0.031, y + 0.006, zn, NET)
+            box(a, px1 - 0.031, y - 0.006, zt, px1 - 0.019, y + 0.006, zn, NET)
+    for k in range(1, 5):  # horizontal strings, just outside the verticals
+        h = zt + 0.34 * k
+        box(a, px0 + 0.05, py0 + 0.005, h, px1 - 0.05, py0 + 0.017, h + 0.012, NET)
+        box(a, px0 + 0.05, py1 - 0.017, h, px1 - 0.05, py1 - 0.005, h + 0.012, NET)
+        box(a, px0 + 0.005, py0 + 0.05, h, px0 + 0.017, py1 - 0.05, h + 0.012, NET)
+        box(a, px1 - 0.017, py0 + 0.05, h, px1 - 0.005, py1 - 0.05, h + 0.012, NET)
+
+
+def room_141_lab():
+    """Room 141 SMART lab (F1) after the smartlab_potr141 interior sheet [E: tan carpet tile, metal workbenches with
+    pegboard and bin racks, 3D-printer table, grey cubicles, whiteboard, netted robot pool; Est: layout and sizes].
+    12 workstations: 6 at two long desks under the west window triplets + 6 cubicles."""
+    a = bucket("POTR_SP_Interior_F1_Room141_POTR_Lab", "Est")
+    z = Z1
+    carpet = bucket("POTR_SP_Interior_F1_Room141_Carpet", "E")
+    for (x0, y0, x1, y1) in ((9.21, 22.59, 30.92, 33.52), (9.21, 33.52, 13.32, 37.42), (13.32, 33.52, 15.42, 33.92),
+                             (18.38, 33.52, 30.92, 40.02)):
+        quad_up(carpet, x0, y0, x1, y1, z + 0.004, TAN)
+    for (y0d, y1d) in ((23.2, 25.9), (28.1, 30.8)):  # long desks under the two window triplets
+        desk(a, 9.35, y0d, 10.05, y1d, z)
+        for k in range(3):
+            yc = y0d + 0.45 + k * (y1d - y0d - 0.9) / 2
+            monitor(a, 9.55, yc, z, along_x=False)
+            chair(a, 10.5, yc, z, (-1, 0))
+    xs, ys = (12.9, 14.7, 16.5), (24.0, 25.8, 27.6, 29.4)  # six grey fabric cubicles, 1.4 m panels
+    for y in ys:
+        box(a, xs[0], y - 0.03, z, xs[2], y + 0.03, z + 1.4, CUB)
+    for i in range(3):
+        y0c, y1c, yc = ys[i] + 0.03, ys[i + 1] - 0.03, (ys[i] + ys[i + 1]) / 2
+        box(a, xs[1] - 0.03, y0c, z, xs[1] + 0.03, y1c, z + 1.4, CUB)
+        desk(a, 13.95, y0c, 14.67, y1c, z, top=SHELF)
+        desk(a, 14.73, y0c, 15.45, y1c, z, top=SHELF)
+        monitor(a, 14.5, yc, z, along_x=False)
+        monitor(a, 14.9, yc, z, along_x=False)
+        chair(a, 13.45, yc, z, (1, 0))
+        chair(a, 15.95, yc, z, (-1, 0))
+    box(a, 17.3, 22.575, z + 0.9, 20.9, 22.595, z + 2.1, WB)  # whiteboard on the south wall
+    box(a, 17.28, 22.575, z + 2.1, 20.92, 22.6, z + 2.13, MGREY)
+    box(a, 17.3, 22.575, z + 0.86, 20.9, 22.65, z + 0.9, MGREY)
+    desk(a, 22.0, 22.62, 26.4, 23.32, z, top=SHELF)  # 3D-printer table
+    for k in range(4):
+        px = 22.25 + k * 1.05
+        box(a, px, 22.72, z + 0.74, px + 0.5, 23.22, z + 0.8, DARK)
+        for (ux, uy) in ((px, 22.72), (px + 0.46, 22.72), (px, 23.18), (px + 0.46, 23.18)):
+            box(a, ux, uy, z + 0.8, ux + 0.04, uy + 0.04, z + 1.3, DARK)
+        box(a, px, 22.72, z + 1.3, px + 0.5, 23.22, z + 1.34, DARK)
+        box(a, px + 0.1, 22.82, z + 0.8, px + 0.4, 23.12, z + 0.81, MGREY)
+    for (y0w, y1w) in ((23.3, 25.7), (26.0, 28.4), (28.7, 31.1)):  # workbenches along the east wall
+        workbench(a, 30.2, y0w, 30.9, y1w, z, "E")
+    workbench(a, 22.6, 30.6, 25.6, 31.5, z, "N")
+    robot_pool(a, 21.6, 35.0, 25.6, 38.2, z)
+    box(a, 17.2, 27.0, z + 0.71, 20.4, 29.0, z + 0.75, WOOD)
+    for (lx, ly) in ((17.4, 27.2), (20.2, 27.2), (17.4, 28.8), (20.2, 28.8)):
+        box(a, lx - 0.03, ly - 0.03, z, lx + 0.03, ly + 0.03, z + 0.71, MGREY)
+    for x in (17.7, 18.8, 19.9):
+        chair(a, x, 26.55, z, (0, 1), UR)
+        chair(a, x, 29.45, z, (0, -1), UR)
+    for x in (23.2, 24.1, 25.0):  # stools at the island workbench
+        stool(a, x, 30.05, z)
+
+
+def room_205_spine():
+    """Back panel and reagent shelf behind the kept first-pass room 205 vignette (it had no wall behind it)."""
+    a = bucket("POTR_SP_Interior_F2_Room205_Lab", "Est")
+    box(a, 42.2, 10.2, Z2, 44.5, 10.34, Z2 + 2.3, WALL)
+    for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.8, 6.75), (45.0, 9.3, 48.8, 10.05)):
+        bench(a, x0, y0, x1, y1, Z2, shelf=True, cab=REDCAB)  # r03: red-orange casework (study2016 room 205 photos)
+    for x in (40.0, 41.6, 43.2):
+        stool(a, x, 10.85, Z2)
+
+
+def area_160():
+    """Open lab/workshop area 160 behind the south storefront (F1): column grid and bench islands [E use; Est layout]."""
+    a = bucket("POTR_SP_Interior_F1_Area160_Workshop", "Est")
+    z = Z1
+    for x in (28.65, 35.15, 41.65):
+        box(a, x - 0.25, 8.4, z, x + 0.25, 8.9, z + 2.75, WALL)
+    for x0 in (26.6, 31.0, 36.6, 41.0):
+        bench(a, x0, 5.6, x0 + 3.0, 6.5, z, shelf=True)
+        for k in (0.6, 1.5, 2.4):
+            stool(a, x0 + k, 5.05, z)
+    for (x0, y0, x1, y1, h) in ((27.0, 11.0, 29.0, 12.6, 1.6), (32.5, 11.2, 34.0, 12.4, 1.3), (37.5, 10.8, 40.0, 12.8, 1.9)):
+        box(a, x0, y0, z, x1, y1, z + h, EQUIP)
+        box(a, x0 + 0.2, y0 - 0.02, z + h * 0.55, x1 - 0.2, y0, z + h * 0.85, MON)
+    for x in (43.0, 44.4):
+        box(a, x, 13.6, z, x + 1.2, 14.2, z + 1.9, SHELF)
+
+
+def build_int_c():
+    perimeter()
+    ks_fu_room()
+    malott_commons()
+    room_141_lab()
+    room_205_spine()
+    area_160()

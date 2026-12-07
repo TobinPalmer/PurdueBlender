@@ -1,0 +1,141 @@
+{
+ "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch10\\p39874616875585.jpg",
+ "size": [
+  750,
+  563
+ ],
+ "patches": {
+  "precast_top_mid": {
+   "box": [
+    300,
+    62,
+    370,
+    112
+   ],
+   "srgb_median": [
+    190,
+    188,
+    191
+   ],
+   "linear": [
+    0.5149,
+    0.5029,
+    0.521
+   ],
+   "ratio_g_b_to_r": [
+    0.977,
+    1.012
+   ]
+  },
+  "precast_top_right": {
+   "box": [
+    560,
+    70,
+    620,
+    112
+   ],
+   "srgb_median": [
+    168,
+    167,
+    168
+   ],
+   "linear": [
+    0.3916,
+    0.3864,
+    0.3916
+   ],
+   "ratio_g_b_to_r": [
+    0.987,
+    1.0
+   ]
+  },
+  "precast_between_rows": {
+   "box": [
+    300,
+    200,
+    370,
+    262
+   ],
+   "srgb_median": [
+    186,
+    186,
+    185
+   ],
+   "linear": [
+    0.491,
+    0.491,
+    0.4851
+   ],
+   "ratio_g_b_to_r": [
+    1.0,
+    0.988
+   ]
+  },
+  "precast_lower_right": {
+   "box": [
+    590,
+    345,
+    640,
+    405
+   ],
+   "srgb_median": [
+    148,
+    149,
+    146
+   ],
+   "linear": [
+    0.2961,
+    0.3005,
+    0.2874
+   ],
+   "ratio_g_b_to_r": [
+    1.015,
+    0.971
+   ]
+  },
+  "brick_ne_strip_east": {
+   "box": [
+    724,
+    70,
+    748,
+    400
+   ],
+   "srgb_median": [
+    108,
+    69,
+    67
+   ],
+   "linear": [
+    0.15,
+    0.0595,
+    0.0561
+   ],
+   "ratio_g_b_to_r": [
+    0.397,
+    0.374
+   ]
+  },
+  "brick_f1_right": {
+   "box": [
+    676,
+    430,
+    698,
+    470
+   ],
+   "srgb_median": [
+    59,
+    44,
+    40
+   ],
+   "linear": [
+    0.0437,
+    0.0252,
+    0.0212
+   ],
+   "ratio_g_b_to_r": [
+    0.577,
+    0.485
+   ]
+  }
+ }
+}

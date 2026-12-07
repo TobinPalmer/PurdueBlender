@@ -1,0 +1,317 @@
+{
+ "revision": "r01",
+ "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+ "generated_at": "2026-12-07T10:44:34+00:00",
+ "builder": "modular/buildings/second_pass/build_american_railway_building_second_pass_r01.py",
+ "official_set": {
+  "script": "scripts/second_pass/sp_render.py",
+  "args": "--collection Asset_american_railway_building (defaults: 1100 px, 24 samples)",
+  "engine": "Cycles CPU",
+  "views": [
+   "east",
+   "eye_east",
+   "eye_north",
+   "eye_south",
+   "eye_west",
+   "north",
+   "northeast",
+   "northwest",
+   "roof",
+   "south",
+   "southeast",
+   "southwest",
+   "west"
+  ]
+ },
+ "matched_and_closeups": {
+  "script": "audit/american_railway_building/second_pass/tools/render_matched.py",
+  "engine": "Cycles CPU",
+  "renders_kept_in": "cache/american_railway_building/dev/r01_final (outside git)",
+  "matched_render_meta_s03": {
+   "engine": "CYCLES",
+   "device": "CPU",
+   "samples": 24,
+   "scale": 1.0,
+   "views": {
+    "s03_emergency": {
+     "location": [
+      -7.831932067871094,
+      -17.382888793945312,
+      1.359640121459961
+     ],
+     "rotation_euler_deg": [
+      101.66415560672989,
+      0.22240606049698325,
+      -18.74365612980099
+     ],
+     "lens_mm": 29.295307159423828,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1396,
+      930,
+      100
+     ]
+    }
+   }
+  },
+  "matched_render_meta": {
+   "engine": "CYCLES",
+   "device": "CPU",
+   "samples": 24,
+   "scale": 0.6,
+   "views": {
+    "spoint02_fit": {
+     "location": [
+      30.82900047302246,
+      -5.502999782562256,
+      1.1519999504089355
+     ],
+     "rotation_euler_deg": [
+      90.00000250447816,
+      0.0,
+      103.37000218212975
+     ],
+     "lens_mm": 43.20399856567383,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.48249998688697815,
+      0.16660000383853912
+     ],
+     "resolution": [
+      1600,
+      789,
+      60
+     ]
+    },
+    "study2015_fit": {
+     "location": [
+      -21.09000015258789,
+      -9.25,
+      1.4800000190734863
+     ],
+     "rotation_euler_deg": [
+      90.00000250447816,
+      0.0,
+      -69.79999807192142
+     ],
+     "lens_mm": 43.86000061035156,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.23899999260902405
+     ],
+     "resolution": [
+      744,
+      852,
+      60
+     ]
+    },
+    "close_sw_entrance": {
+     "location": [
+      -11.631123542785645,
+      -9.809860229492188,
+      1.600000023841858
+     ],
+     "rotation_euler_deg": [
+      90.88140426592246,
+      2.425886915530826e-07,
+      -50.62818641135631
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_sw_tablet": {
+     "location": [
+      -13.056258201599121,
+      -12.01417350769043,
+      1.7000000476837158
+     ],
+     "rotation_euler_deg": [
+      118.47124307851529,
+      -7.366092176511643e-06,
+      -45.54857131052324
+     ],
+     "lens_mm": 50.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_se_arches": {
+     "location": [
+      4.7980194091796875,
+      -11.387030601501465,
+      2.0
+     ],
+     "rotation_euler_deg": [
+      112.64965428285998,
+      2.033293087424944e-06,
+      51.414395826338136
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_se_door": {
+     "location": [
+      5.63973331451416,
+      -8.109163284301758,
+      1.600000023841858
+     ],
+     "rotation_euler_deg": [
+      89.999995674289,
+      -1.1368488142335858e-06,
+      39.371809262932686
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_cornice_corner": {
+     "location": [
+      -4.423270225524902,
+      -13.391477584838867,
+      4.599999904632568
+     ],
+     "rotation_euler_deg": [
+      121.7458406722945,
+      2.0308658407586755e-07,
+      -5.62817875581488
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_glazing_nw": {
+     "location": [
+      -4.881898880004883,
+      5.224738121032715,
+      3.4000000953674316
+     ],
+     "rotation_euler_deg": [
+      110.05745405886758,
+      5.836712534599304e-06,
+      -127.43756025107119
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_glazing_se_ground": {
+     "location": [
+      0.4746561050415039,
+      -9.113591194152832,
+      1.600000023841858
+     ],
+     "rotation_euler_deg": [
+      95.48602410621075,
+      1.9033794893505112e-06,
+      23.19965788393897
+     ],
+     "lens_mm": 35.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    },
+    "close_ne_yard": {
+     "location": [
+      19.67479705810547,
+      1.467434048652649,
+      1.7000000476837158
+     ],
+     "rotation_euler_deg": [
+      92.9216227521403,
+      4.363619652329137e-06,
+      75.05261844933634
+     ],
+     "lens_mm": 28.0,
+     "sensor_mm": 36.0,
+     "shift": [
+      0.0,
+      0.0
+     ],
+     "resolution": [
+      1500,
+      1000,
+      60
+     ]
+    }
+   }
+  }
+ },
+ "references": {
+  "S03": "cache sources emerg_Rail-Building-1.jpg (see reference_index.json S03)",
+  "S05": "spoint_02_8ec4b1_ef4e9508884c44678387f12200a29f47~mv2.jpg",
+  "S02": "study_idx104_img1_660x758.jpeg"
+ },
+ "comparisons": {
+  "before_after_r01_vs_baseline_next30.jpg": 0.1,
+  "closeups_sheet.jpg": 0.44,
+  "official_views_sheet.jpg": 0.11,
+  "s03_crop_corner_se.jpg": 0.34,
+  "s03_crop_sw_entrance.jpg": 0.21,
+  "s03_crop_upper_sw.jpg": 0.39,
+  "s03_pair.jpg": 0.43,
+  "spoint02_pair.jpg": 0.32,
+  "study2015_pair.jpg": 0.17
+ },
+ "s03_camera": "research_s03_fit.json (refit with SE-face constraints, tools/fit_s03b.py)"
+}

@@ -1,0 +1,83 @@
+{
+ "steps": [
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "argv": [
+    "Asset_massing_matthews_hall_mthw_9326885",
+    "Building_massing_matthews_hall_mthw_9326885",
+    "AssetRoot",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/baseline_next30/fresh_open.json",
+    "Matthews Hall (MTHW)"
+   ],
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend"
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/baseline_next30",
+    "--collection",
+    "Asset_massing_matthews_hall_mthw_9326885"
+   ],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/cutaways.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/baseline_next30/cutaways",
+    "Asset_massing_matthews_hall_mthw_9326885",
+    "--res",
+    "800",
+    "--samples",
+    "12"
+   ],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/second_pass/build_massing_matthews_hall_mthw_9326885_second_pass.py",
+   "argv": [],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "argv": [
+    "Asset_massing_matthews_hall_mthw_9326885",
+    "Building_massing_matthews_hall_mthw_9326885",
+    "AssetRoot",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/r01/fresh_open.json",
+    "Matthews Hall (MTHW)"
+   ],
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend"
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/r01",
+    "--collection",
+    "Asset_massing_matthews_hall_mthw_9326885"
+   ],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/views_extra.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/r01/closeups",
+    "Asset_massing_matthews_hall_mthw_9326885",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/views_rev.json"
+   ],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/cutaways.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/r01/cutaways",
+    "Asset_massing_matthews_hall_mthw_9326885"
+   ],
+   "open": null
+  }
+ ]
+}

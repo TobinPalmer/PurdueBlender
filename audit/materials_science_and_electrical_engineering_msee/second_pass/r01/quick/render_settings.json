@@ -1,0 +1,63 @@
+{
+  "engine": "CYCLES CPU",
+  "samples": 8,
+  "res_x": 700,
+  "res_y": 434,
+  "world": "uniform sky 0.6 + sun 2.6 @ elev 40deg az 35deg, Standard view, exposure -0.4",
+  "cameras": {
+    "southwest": {
+      "loc": [
+        -96.37008666992188,
+        -96.36969375610352,
+        23.712000274658205
+      ],
+      "target": [
+        0.00041961669921875,
+        0.000812530517578125,
+        7.872000122070313
+      ],
+      "lens_or_ortho": 32
+    },
+    "eye_south": {
+      "loc": [
+        -19.13481330871582,
+        -80.12016677856445,
+        1.7
+      ],
+      "target": [
+        7.654512786865235,
+        -41.246822357177734,
+        8.856000137329103
+      ],
+      "lens_or_ortho": 28
+    },
+    "roof": {
+      "loc": [
+        0.00041961669921875,
+        0.000812530517578125,
+        184.67053985595703
+      ],
+      "target": [
+        0.00041961669921875,
+        0.000812530517578125,
+        0.0
+      ],
+      "lens_or_ortho": 94.8695602416992
+    },
+    "northeast": {
+      "loc": [
+        96.37092590332031,
+        96.37131881713867,
+        23.712000274658205
+      ],
+      "target": [
+        0.00041961669921875,
+        0.000812530517578125,
+        7.872000122070313
+      ],
+      "lens_or_ortho": 32
+    }
+  },
+  "ground_z": 0.0,
+  "harness": "audit/materials_science_and_electrical_engineering_msee/second_pass/tools/sp_render_grade.py (copy of scripts/second_pass/sp_render.py + --ground-z)"
+}

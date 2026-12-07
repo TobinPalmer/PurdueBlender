@@ -1,0 +1,77 @@
+# Math Sciences (math_sciences) — second-pass HANDOFF
+
+Owner: Rossen second-pass agent (conversation 77675a53-9589-46d1-9714-53e7b87e4bd9). Coordinator:
+caedf53d-cd98-484b-9f9e-864ecb70a98c. Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority).
+Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_status` at the end (cutaways).
+
+## State (update on every step)
+
+- **22:50Z: resumed after the 22:10Z server restart** (coordinator committed my WIP as 1deb4d01). Review r01 is
+  complete: **6.5, not accepted** (gate no_unresolved_material_discrepancy failed); `review_r01/result.json`, entry in
+  status.json. r02 builder (not built yet): F03 library ceiling lamps (`MATH_Lib_Ceiling_*`, the hot spot through the
+  west strip) and MATH 175 hidden; strip profile and crown screen/penthouse rework; S projection / SW block / north
+  wing fixes; manifest-bound fixes (north wing north edge inset 0.12 m, SW gravel stop flush, stair stringers above
+  z0) and storefront corner offsets, all found by the new plain-Python `tools/dry_run_builder.py` (0 errors, 0
+  same-normal coincident pairs, nothing outside the bounds). make_revision `--build` now chains build -> fresh open ->
+  renders in ONE job (multi_run aborts on a failed required step); SHA/cache copy/builder snapshot are taken after the
+  run. New matched views `match_events_e`, `match_flickr_wnw` (closeups.py). Next: run
+  `make_revision.py r02 --prev r01 --build --coplanar <abs json>`, inspect, fresh primary reviewer r02.
+
+- **17:45Z: Split research mode (brief 1.7, joining in progress).** Gemini Pro research lead = conversation
+  6875de2c-71d0-455b-9064-a95eafdaf15b. It owns `research/second_pass/buildings/math_sciences/`,
+  `audit/math_sciences/second_pass/sources/` and `audit/math_sciences/second_pass/reference_index.json`; I no longer edit
+  those, do no primary web research, always commit with `--paths`, and send `math_sciences FINISHED` with my DONE.
+  RESEARCH REQUESTs 1–6 sent 17:45Z (north faces/vestibule photos; strip pane pattern; 35.5 m element + louvre band;
+  east canopy depth; south single windows + projection units; RCAC east showcase window). Forward evidence-type
+  reviewer findings as further requests (next n = 7).
+
+- **17:25Z: resumed after the restart.** Reviewer r01 (2a86e00d-…) resumed at 15:30Z and is still working (review_r01/
+  has evaluator.py and viewpoint_coverage.json so far). `tools/cutaways.py` was tested on the r01 cache copy
+  (`cache/math_sciences/cutaway_test_r01/`, 4 views, 717 s, one slot) and the section lighting was then adjusted.
+  Brief 1.8 (think-like-claude) applies from 17:20Z: proof rules for claims, `final_report.md` (skill section 10
+  format) before the final commit, and the new rule-1 line is in `reviewer_prompt_template.md` for future reviewers.
+
+- **Paused 15:09Z (coordinator pause request, laptop restart).** Asset on disk = r01 `604fd8fde85f…` (unchanged).
+  Primary reviewer r01 (conversation 2a86e00d-b0ba-4fe3-af30-858f30e8aeb5) was told to pause; its `review_r01/` and
+  cache folder are partial. On resume: send_message that reviewer to resume (it must re-run any killed Blender job; if it
+  cannot, start a fresh independent reviewer on the same SHA). Uncommitted-then-committed WIP for r02: ground builder
+  (SE end-bay -y face skipped, north-wing band bottoms staggered), new `tools/cutaways.py`, make_revision `--cutaways`.
+  None of these has been built or run yet. No Blender job of mine was running.
+
+- Baseline r00 `6b9b873d0f82…` (first pass, 8.1). Baseline renders: `baseline_next30/`.
+- Research: `reference_index.json`, `coverage_matrix.md` (both in this folder), `research/evidence_notes.md`,
+  `opening_schedule.md`, `discrepancy_checklist.md` (18 rows), `viewpoint_log.json`, dossier README second-pass section
+  (`research/second_pass/buildings/math_sciences/`).
+- **r01** built: SHA-256 `604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77`, 580 objects, inside the
+  manifest bounds, cache copy `cache/math_sciences/assets/r01_604fd8fde85f.blend`. Change log: `change_log.md`.
+- r01 revision folder `r01/` complete (MAKE_REV_OK; 13 views, close-ups, comparisons, fresh-open); committed 5863df0.
+  Coplanar audit `cache/math_sciences/coplanar_r01.json`: remaining visible-risk pairs = SE end-bay -y face vs
+  Tower_Precast_White at y -27.05, north-wing band corner bottoms z 5.35 (fix in r02). Lecture hall 175 seen through
+  the west storefront is bright (possible blow-out) - consider dimming in r02.
+- Reviews: primary reviewer r01 started ~15:05Z (folder `review_r01/`, reviewer conversation
+  2a86e00d-b0ba-4fe3-af30-858f30e8aeb5). Do NOT rebuild the asset until its result.json is written.
+
+## How to rebuild / render
+
+- Build (always from the r00 cache copy; verifies BASE_SHA): `python audit/second_pass_rossen_next30/tools/run_blender.py
+  --building math_sciences -- --python modular/buildings/build_math_sciences_second_pass.py` (helpers: `_sp_lib`,
+  `_sp_tower`, `_sp_ground`). Quick iteration: `tools/iter_build.py <tag> --views a,b` (4 slots; slow).
+- Revision folder: `python audit/math_sciences/second_pass/tools/make_revision.py rNN --prev <prev folder>
+  [--coplanar <abs json>]` → prints `MAKE_REV_OK`. Uses ONE run_blender slot (multi_run.py); `--no-multi` = old way.
+- Coplanar check: `tools/coplanar_audit.py` (Blender) + `tools/coplanar_summary.py <json> [prefixes]`.
+  Overlapping coplanar exposed faces render black in Cycles — keep new geometry off existing planes.
+
+## Next steps
+
+1. When make_revision r01 finishes: check fresh_open_r01.json, the contact sheets, close-ups (NW/NE corners, vestibule,
+   neck canopy, storefront interiors) and the coplanar summary. Fix and rebuild if a defect remains.
+2. Update status.json (phase in_review, r01, SHA), commit with git_sync.
+3. Primary reviewer r01 (brief §10 verbatim rules; folder `review_r01/`). Wait for its message.
+4. Loop per brief §7 steps 6–7; confirmation reviewer at ≥9.5; then §1.2 / §1.3; finish per §11 with cutaways in
+   `interior_status/`, README.md + TODO_handoff.md, DONE line to the coordinator.
+
+## Open findings / human-review items
+
+North faces and NW vestibule have no photo; 35.5 m element nature; east canopy depth (clipped at x 18.55);
+louvre band extent; pane pattern (STATS vs HIST824); single-window positions (±0.4 m); south projection unit sizes;
+RCAC 2025–26 east showcase window position.
