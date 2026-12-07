@@ -15,27 +15,28 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "revising",
+  "phase": "fixing",
   "current_revision": "r01",
   "current_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
   "reviews": [
     {
+      "review": "review_r01",
       "revision": "r01",
-      "review_type": "primary",
-      "folder": "audit/hicks_library/second_pass/review_r01",
       "asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
-      "asset_commit": "d738235",
-      "reviewer_conversation_id": "1206cd2b-db37-4104-b1ff-9618bd8c5a19",
-      "reviewed_at": "2026-12-07T17:07:46+00:00",
-      "exterior_score": 7.15,
-      "score_exact_fraction": "143/20",
+      "score": 7.15,
+      "interior_score": null,
       "accepted": false,
-      "valid": true,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "1206cd2b-db37-4104-b1ff-9618bd8c5a19",
+      "result": "audit/hicks_library/second_pass/review_r01/result.json",
       "failed_gates": [
         "no_unresolved_material_discrepancy"
       ],
-      "interior": "partial (not scored)",
-      "ceiling_with_current_evidence": 9.85
+      "reviewed_at": "2026-12-07T17:07:46+00:00",
+      "asset_commit": "d738235",
+      "score_exact_fraction": "143/20"
     }
   ],
   "best_score": 7.15,
@@ -46,7 +47,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T17:12:46Z",
+  "updated_at": "2026-12-07T17:21:38Z",
   "best_revision": "r01",
   "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8"
 }

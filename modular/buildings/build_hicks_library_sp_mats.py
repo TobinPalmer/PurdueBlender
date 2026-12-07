@@ -190,21 +190,21 @@ def herringbone(name, c0, c1, mortar, w=0.1, mw=0.03, rough=0.8):
     m.diffuse_color = _rgba(c0)
     return m
 
-def glass(name):
+def glass(name, ior=2.2, tcol=(0.2, 0.19, 0.17), gcol=(0.9, 0.9, 0.9), rough=0.03):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     for n in list(nt.nodes):
         nt.nodes.remove(n)
     out = nt.nodes.new('ShaderNodeOutputMaterial')
-    fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 2.2
-    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.2, 0.19, 0.17, 1)
+    fr = nt.nodes.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = ior
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = tuple(tcol) + (1,)
     try:
         gl = nt.nodes.new('ShaderNodeBsdfGlossy')
     except Exception:
         gl = nt.nodes.new('ShaderNodeBsdfAnisotropic')
-    gl.inputs['Color'].default_value = (0.9, 0.9, 0.9, 1)
-    gl.inputs['Roughness'].default_value = 0.03
+    gl.inputs['Color'].default_value = tuple(gcol) + (1,)
+    gl.inputs['Roughness'].default_value = rough
     mx = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(fr.outputs['Fac'], mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1])
@@ -221,10 +221,11 @@ def build_all(P):
     """P: dict of tunable colours. Returns dict of materials."""
     M = {}
     M['brick'] = brick('HIKS_SP_Brick_Wall', P['brick_c1'], P['brick_c2'], P['brick_mortar'],
-                       0.2032, 0.0677, 0.0095)
-    # berm field (PHYS23 zoom): brick-on-edge pavers in running bond, length down the fall line (V)
+                       0.2032, 0.0677, 0.0095, vary=P['brick_vary'], vscale=2.2)
+    # berm field (PHYS23 zoom): brick-on-edge pavers in running bond, length down the fall line (V); r02 (review F9):
+    # buff/orange-brown variegation and dark, recessed (shadowed, sand-filled) joints
     M['berm'] = brick('HIKS_SP_Brick_Berm_Pavers', P['paver_c0'], P['paver_c1'], P['paver_mortar'],
-                      0.2032, 0.0677, 0.005, offset=0.5, freq=2, vary=(0.86, 1.1), vscale=1.1, bump=0.25, swap=True)
+                      0.2032, 0.0677, 0.007, offset=0.5, freq=2, vary=(0.78, 1.18), vscale=1.1, bump=0.4, swap=True)
     # toe band and hip bands: single course of pavers laid across the band
     M['soldier'] = brick('HIKS_SP_Brick_Curb_Soldier', P['paver_c0'], P['paver_c1'], P['paver_mortar'],
                          0.0677, 0.2032, 0.005, offset=0.0, freq=1, vary=(0.85, 1.05), bump=0.3)
@@ -246,4 +247,24 @@ def build_all(P):
     M['panel'] = plain('HIKS_SP_Ceiling_Light_Panel', (0.9, 0.9, 0.88), 0.5, emit=(1.0, 0.95, 0.85), estr=P['panel_strength'])
     M['core'] = plain('HIKS_SP_Lobby_Core_Finish', P['core'], 0.8)
     M['dark'] = plain('HIKS_SP_Dark_Interior_Backing', (0.05, 0.05, 0.05), 0.9)
+    # r02: slot glazing reads near-black in PHYS23 and the 1982 photos (deep-set, tinted): low reflectance
+    M['slotglass'] = glass('HIKS_SP_Slot_Glass', ior=1.5, tcol=(0.03, 0.03, 0.03), gcol=(0.2, 0.2, 0.2), rough=0.08)
+    # r02: vertical toe-curb faces (soldier ends) are dark red-brown in the hi-res PHYS23 toe crops
+    M['curbface'] = brick('HIKS_SP_Brick_Curb_Face', tuple(c * 0.25 for c in P['paver_c0']),
+                          tuple(c * 0.25 for c in P['paver_c1']), tuple(c * 0.2 for c in P['paver_mortar']),
+                          0.0677, 0.2032, 0.005, offset=0.0, freq=1, vary=(0.8, 1.05), bump=0.3)
+    # r02: weathered, very dark front faces of the limestone toe caps (hi-res PHYS23 toe-cap crop)
+    M['capside'] = noisy('HIKS_SP_Limestone_Cap_Weathered', (0.12, 0.11, 0.10), (0.09, 0.085, 0.075), 6.0, rough=0.85,
+                         bumpstr=0.1)
+    # r02 (review F10): projecting soldier-course heads in the wall brick (bricks on end, one row per course) and dark
+    # sealant lines for the control joints
+    M['wsoldier'] = brick('HIKS_SP_Brick_Soldier_Course', P['brick_c1'], P['brick_c2'], P['brick_mortar'],
+                          0.0677, 0.2032, 0.0095, offset=0.0, freq=1, vary=P['brick_vary'], vscale=2.2)
+    M['cjoint'] = plain('HIKS_SP_Control_Joint_Sealant', (0.035, 0.033, 0.03), 0.9)
+    # r02 (review F11): thin light grey coping (2015 photo, 1982 photos, 2023 orthophoto white edge)
+    M['coping'] = noisy('HIKS_SP_Coping_Light_Grey', P['coping'], tuple(c * 0.93 for c in P['coping']), 2.0, rough=0.5)
+    # r02: solid light sill panel of the W storefront (1982 e-Archives 151); E door decals (hi-res PHYS23)
+    M['sillpanel'] = M['limestone']
+    M['signyellow'] = plain('HIKS_SP_Sign_Yellow', (0.78, 0.56, 0.02), 0.45)
+    M['signwhite'] = plain('HIKS_SP_Sign_Lettering_White', (0.85, 0.85, 0.84), 0.5)
     return M
