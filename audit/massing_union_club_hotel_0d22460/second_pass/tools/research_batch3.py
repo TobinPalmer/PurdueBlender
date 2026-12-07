@@ -401,10 +401,16 @@ def part_misc():
     q = os.path.join(TMP, "osm_buildings.json")
     if os.path.exists(q):
         d = json.load(open(q, encoding="utf-8"))
-        els = d.get("elements", d if isinstance(d, list) else [])
+        els = d if isinstance(d, list) else d.get("elements", [])
         for e in els:
+            if not isinstance(e, dict):
+                print("OSM raw", str(e)[:200])
+                continue
             tg = e.get("tags", {})
             c = e.get("center") or {}
+            if "lat" not in c:
+                print("OSM rec", {k: (str(v)[:120]) for k, v in e.items()})
+                continue
             pos = ""
             if c:
                 x, y = B1.ll_to_xy(c["lat"], c["lon"])
