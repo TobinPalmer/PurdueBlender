@@ -1124,6 +1124,324 @@
    ],
    "evidence_type": "corroboration",
    "local_path": "research/second_pass/buildings/hovde_hall/sources/purdue_convos_directions.html"
+  },
+  {
+   "id": "commons:Hall of Music and administration building, Purdue University, West Lafayette, Indiana (77510).jpg",
+   "provider": "Wikimedia Commons / Boston Public Library Tichnor Brothers Collection (#77510)",
+   "url": "https://commons.wikimedia.org/wiki/File:Hall_of_Music_and_administration_building,_Purdue_University,_West_Lafayette,_Indiana_(77510).jpg",
+   "author": "Tichnor Brothers, Publisher",
+   "license": "Public domain (PD US no notice)",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1940-1945 (colorized postcard from 1940 aerial photo pbuildings/374)",
+   "faces_or_spaces": [
+    "SE end face full unobstructed view (6 bays: outer brick bays + 4 central bays in 5-pilaster limestone frontispiece, twin G entrance doors)",
+    "SW rear SE pavilion and SE rear wing",
+    "Elliott Hall 1st-floor bridge connection",
+    "NE portico oblique"
+   ],
+   "viewpoint": "Elevated oblique from SSE (probably Heavilon Hall tower), looking NNW across Purdue Mall toward Hovde SE end and Elliott Hall.",
+   "evidence_type": "estimated (layout and bay counts; colorized print, not for colour calibration)",
+   "local_path": "audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\helper1\\wiki_41120787.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/405",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/405",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1940s",
+   "title": "Elliott Hall of Music",
+   "description": "Exterior photograph of Elliott Hall of Music (elevated SSE oblique showing Hovde Hall SE end face and SW rear in full)",
+   "faces_or_spaces": [
+    "SE end face unobstructed: 6 bays (1 outer brick bay each side + 4 central bays between 5 limestone pilasters, 5 belt-course finials, 4 triangular F01 hoods in stone frontispiece, twin G recessed doors in bays 3 & 4 flanking central lantern pier)",
+    "NE front SE pavilion return",
+    "hipped tile roof and central deck"
+   ],
+   "viewpoint": "Elevated oblique from SSE looking NNW.",
+   "evidence_type": "measured (bay/pilaster proportions across 20.94 m SE end face)",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pbuildings_405_full.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/374",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/374",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1940",
+   "title": "Elliott Hall of Music",
+   "description": "Exterior photograph of Elliott Hall of Music, 1940 (ivy-free elevated SSE oblique of Hovde SE end and SW rear)",
+   "faces_or_spaces": [
+    "SE end face completely ivy-free (1940): confirms brick outer bays 1 & 6 and 5-pilaster 4-bay central limestone frontispiece",
+    "SW rear SE pavilion and SE rear wing (bay 5 stair window, bay 4 blank F01)",
+    "Elliott Hall 1st-floor bridge"
+   ],
+   "viewpoint": "Elevated oblique from SSE looking NNW.",
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pbuildings_374_full.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/404",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/404",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1940s",
+   "title": "Elliott Hall of Music",
+   "description": "Exterior photograph of Elliott Hall of Music (close-up in rear service drive looking SE at Hovde SW rear central projection, pediment, and Elliott bridge)",
+   "faces_or_spaces": [
+    "SW rear NW wing inner bays (bays 1-2 from central projection: G, F01, F02, F03 windows)",
+    "SW rear central projection: stepped plan (1-bay brick outer flanks u 12.47-15.84 & 23.0-26.34 with limestone G base and wing cornice; 3-bay central frontispiece u 15.84-23.0 with 4 colossal limestone pilasters F01-F02, brick window fields, 4 short F03 stone pilasters, 3-bay triangular limestone pediment with vertical oval keystoned oculus and apex acroterion)",
+    "Elliott Hall enclosed F01 bridge (brick and glass-block panels on portal piers over service drive)"
+   ],
+   "viewpoint": "Ground-level service drive NW of the bridge (approx u 36, v -15), looking SE.",
+   "evidence_type": "estimated (high-detail architectural close-up)",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pbuildings_404_full.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/414",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/414",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1938-1940",
+   "title": "Elliott Hall of Music",
+   "description": "Exterior photograph of Elliott Hall of Music during construction, 1938-1940 (looking NE through steel frame at Hovde SW rear)",
+   "faces_or_spaces": [
+    "SW rear full elevation during 1938-39 Elliott construction: confirms SE rear-wing bay 5 stair window and bay 4 blank F01 as original 1937 features"
+   ],
+   "viewpoint": "From SW of Elliott steel frame looking NE.",
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pbuildings_414_full.jpg"
+  },
+  {
+   "id": "earchives:pbuildings/388",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/388",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1940s",
+   "title": "Elliott Hall of Music",
+   "description": "Exterior photograph of Elliott Hall of Music with Hovde Hall SE end at right",
+   "faces_or_spaces": [
+    "SE end ground-level twin entrance doors and limestone frontispiece"
+   ],
+   "viewpoint": "Ground level SSW of Elliott looking NNE.",
+   "evidence_type": "corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pbuildings_388_full.jpg"
+  },
+  {
+   "id": "purdue:oep_hovd_bep_2026",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/hovd/",
+   "author": "Purdue University OEP / Building Deputy",
+   "license": "Purdue University (public reference)",
+   "retrieved": "2026-12-07",
+   "captured": "2026-03-23 (revision date)",
+   "faces_or_spaces": [
+    "interior room directory across G (5, 9A, 12, 15, 20, 44, 45, 55, 60), F01 (100, 110, 113, 120, 136, 147, 148), F02 (200 President, 204, 205, 210, 230 Legal, 246 CFO/Treasurer, 247 Board of Trustees), F03 (306A, 313, 319, 320, 321, 322, 322A, 327, 330, 332, 340)",
+    "stairwells and exits per floor (basement-to-ground central stair, SW Staff Entrance stairwell via Rm 15 / 113-120 / 210 / 319, G north/south end corridor doors, G SW ADA ramp, F01 center east doors opposite Elliott Hall bridge)",
+    "basement (record storage) and attic (unused mechanical)"
+   ],
+   "evidence_type": "interior layout and room schedule",
+   "local_path": "audit/hovde_hall/second_pass/sources/purdue_oep_hovd_bep_2026.html"
+  },
+  {
+   "id": "purdue:oep_aed_hovd_200",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/AED-in-HOVD-200.jpg",
+   "author": "Purdue University OEP",
+   "license": "Purdue University (reference only)",
+   "retrieved": "2026-12-07",
+   "captured": "2026-03",
+   "faces_or_spaces": [
+    "interior: HOVD 200 (Office of the President reception, F02): glazed metal-frame entrance doors, overhead plaque '200 Office of the President', tan linear carpet tile, cream plaster walls, curved wood reception counter, cream upholstered armchairs, stepped coved drywall ceiling with recessed downlights"
+   ],
+   "viewpoint": "F02 corridor looking into Room 200 reception.",
+   "evidence_type": "interior, photo",
+   "local_path": "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\oep\\AED_HOVD_200_full.jpg"
+  },
+  {
+   "id": "purdue:oep_aed_hovd_327",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/AED-in-HOVD-327.jpg",
+   "author": "Purdue University OEP",
+   "license": "Purdue University (reference only)",
+   "retrieved": "2026-12-07",
+   "captured": "2026-03",
+   "faces_or_spaces": [
+    "interior: HOVD 327 (F03 Vending Area): room plaque '327' and cream painted wall"
+   ],
+   "viewpoint": "Close-up of interior wall in Room 327 (F03).",
+   "evidence_type": "interior, corroboration",
+   "local_path": "audit/hovde_hall/second_pass/sources/oep_aed_hovd_327_2026.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\oep\\AED_HOVD_327_full.jpg"
+  },
+  {
+   "id": "purdue:today_daniels_hovde_conf_2016",
+   "provider": "Purdue University News Service (Purdue Today)",
+   "url": "https://www.purdue.edu/uns/images/2016/pt-daniels-triplets-8635LO.jpg",
+   "author": "Purdue University News Service",
+   "license": "Purdue University (reference only)",
+   "retrieved": "2026-12-07",
+   "captured": "2016",
+   "faces_or_spaces": [
+    "interior: modern Hovde Hall executive conference room (2016): polished dark wood conference table, black leather chairs, two tall dark-stained flush double wood doors/closets with architrave casings on cream walls, acoustic tile ceiling with 2x4 troffers"
+   ],
+   "viewpoint": "Inside executive conference room in Hovde Hall.",
+   "evidence_type": "interior, photo",
+   "local_path": "audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg",
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\helper1\\daniels_triplets_1.jpg"
+  },
+  {
+   "id": "purdue:campus_db_132",
+   "provider": "Purdue University Libraries, Campus Facilities and Buildings Historic Database",
+   "url": "https://collections.lib.purdue.edu/campus/buildings/132",
+   "author": "Purdue University Archives and Special Collections",
+   "license": "Purdue University (public reference)",
+   "retrieved": "2026-12-07",
+   "captured": "database record updated 2018",
+   "faces_or_spaces": [
+    "building dimensions (70 x 230 ft, 4 stories, 76,721 sq ft, Scholer Corp. / Kemmer Construction, dedicated 1937-01-21)",
+    "F03 history: third floor initially unfinished, completed 1947-1949 by Kuhne-Simmons Construction Assoc. (architect Walter Scholer)",
+    "interior: Room 102 Howard Lyon Conference Room; Floor 1 Hovde dedication plaque/portrait (1975); Basement Room B45 Frank Dougherty painting (1977)"
+   ],
+   "evidence_type": "archival metadata",
+   "local_path": "audit/hovde_hall/second_pass/sources/purdue_campus_db_132.html"
+  },
+  {
+   "id": "gis:bldg_accessible_entry_hovd7",
+   "provider": "Purdue University GIS (BldgAccessibleEntry_view FeatureServer)",
+   "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+   "license": "Purdue GIS open data",
+   "retrieved": "2026-12-07",
+   "faces_or_spaces": [
+    "SW accessible entrance HOVD7 (FID 161) at (-86.9143247, 40.4279824) = local XY (-3.18, -13.57), building UV (-8.49, -11.06), matching the SE rear pavilion ground doorway and adjacent elevator foyer"
+   ],
+   "evidence_type": "measured",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\arcgis_BldgAccessibleEntry_view_hovd.json"
+  },
+  {
+   "id": "earchives:puhistphot/784",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/784",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1965-10-14",
+   "title": "President F.L. Hovde and others in President Hovde's office",
+   "faces_or_spaces": [
+    "interior: President's Office (1965, post-1960): vertical dark wood panelling with fluted pilaster strips and large framed artwork"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\puhistphot_784_full.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/576",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/576",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1964-1966",
+   "title": "President F.L. Hovde and Purdue administrators",
+   "faces_or_spaces": [
+    "interior: President's Office (ca. 1964-1966, also in colour in puhistphot/422): warm walnut vertical panelling with fluted pilasters, Purdue seal flag, large framed architectural painting over side table, dark executive desk"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\puhistphot_576_full.jpg"
+  },
+  {
+   "id": "earchives:puhistphot/422",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/422",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1960s",
+   "title": "President F.L. Hovde and Purdue administrators (colour)",
+   "faces_or_spaces": [
+    "interior: President's Office in colour (1960s): medium-dark warm walnut panelling, gold/blue Purdue flag, olive-grey upholstered side chairs"
+   ],
+   "evidence_type": "interior, colour reference",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\puhistphot_422_full.jpg"
+  },
+  {
+   "id": "earchives:pada/196",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/196",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1942-08-15",
+   "title": "Board of Trustees meeting, 1942",
+   "faces_or_spaces": [
+    "interior: Trustees' Room looking toward end wall: shows tall wood-panelled double entrance door (centred on end wall, framed by fluted wood pilasters with pedimented/corniced overdoor), THREE inverted-bowl pendant fixtures in a row down the room axis, 4 windows along exterior wall, radiators under windows, framed photos on panelling ledge"
+   ],
+   "evidence_type": "interior, estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pada_196_full.jpg"
+  },
+  {
+   "id": "earchives:pada/177",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pada/id/177",
+   "author": "Purdue University Libraries / University News Service",
+   "license": "Copyright Purdue University Libraries. All rights reserved. (analysis only; image kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1950s",
+   "title": "Purdue Board of Trustees with Frederick Hovde",
+   "faces_or_spaces": [
+    "interior: Trustees' Room window wall: wood cabinet displaying rows of past Trustees' portraits between two venetian-blinded windows"
+   ],
+   "evidence_type": "interior, corroboration",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\pada_177_full.jpg"
+  },
+  {
+   "id": "earchives:bot/18840",
+   "provider": "Purdue University Board of Trustees Minutes (e-Archives)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/18840",
+   "license": "Copyright Purdue University (archival text reference)",
+   "retrieved": "2026-12-07",
+   "captured": "1942-04-15",
+   "faces_or_spaces": [
+    "interior: F01 main lobby: Minute XLVIII records hanging of the portrait of John Purdue in the main lobby of the Executive Building; Sept 25, 1936 Minute XXIII (bot/27769) records interior wood trim, wainscoting, doors, cabinet work and acoustical ceilings; May 15, 1947 Minute XVII-XVIII (bot/12509) records completion of the unfinished third floor for offices per Walter Scholer's original plan"
+   ],
+   "evidence_type": "archival text",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\cdm_ocr_hits.txt"
+  },
+  {
+   "id": "earchives:debris/25666",
+   "provider": "Purdue University Libraries, Karnes Archives and Special Collections (e-Archives, Debris Yearbook)",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/25666",
+   "author": "1938 Purdue Debris",
+   "license": "Copyright Purdue University Libraries (analysis only; kept in cache, not committed)",
+   "retrieved": "2026-12-07",
+   "captured": "1937 (spring)",
+   "title": "1938 Debris - Executive Building",
+   "faces_or_spaces": [
+    "NE front full elevation in spring 1937 before shrub growth: confirms NE front pavilions have limestone G storey with 3 windows and no doors"
+   ],
+   "evidence_type": "estimated",
+   "local_path": null,
+   "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\hovde_hall\\refs\\earchives_full\\debris_25666_full.jpg"
   }
  ]
 }

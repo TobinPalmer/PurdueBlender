@@ -1,72 +1,50 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/hovde_hall/research_report.md: initial split-research audit and ranked evidence gap list upon joining running building hovde_hall
+- research/second_pass/buildings/hovde_hall/README.md: linked split-research exterior/interior additions and updated source count (78 sources)
+- research/second_pass/buildings/hovde_hall/second_pass_findings.md: added calibrated 6-bay SE/NW end-face schedule (`pbuildings/405, 374, 388, 604`, `commons:77510`), SW rear central projection 3-bay pediment + keystoned oval oculus + F01 Elliott bridge (`pbuildings/404`), SW rear-wing Bay 5 stair windows & SE Bay 4 blank F01/G (`pbuildings/414, 374`, `gis:bldg_accessible_entry_hovd7`), and shrub-free 1937 NE front pavilion G windows (`debris/25666`)
+- research/second_pass/buildings/hovde_hall/interior_layout.md: preserved `r01` as-built model description and appended 34 BEP/archival `HOVD` room numbers (`HOVD 200` President, `HOVD 247` Trustees in NW wing, `HOVD 100` Provost), stairwell/exit/elevator topology, 1942 lobby John Purdue portrait + F02 presidential portrait gallery, 1947 F03 completion & attic evidence, and 1960s/2016/2026 interior photos
+- research/second_pass/buildings/hovde_hall/research_report.md: updated gap ledger with closed items, archival proof, and documented unobtainables
+- audit/hovde_hall/second_pass/reference_index.json: added 19 verified sources (total 78; e-Archives images kept analysis-only in cache)
+- audit/hovde_hall/second_pass/sources/commons_77510_hall_of_music_and_admin_pd.jpg: Public Domain SSE elevated view of Hovde SE end, SW rear pavilion, and Elliott bridge (2048x1328 JPEG)
+- audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg: March 2026 Purdue OEP interior photo of HOVD 200 (President's Office reception, F02)
+- audit/hovde_hall/second_pass/sources/oep_aed_hovd_327_2026.jpg: March 2026 Purdue OEP interior photo of HOVD 327 (F03 wall and room plaque)
+- audit/hovde_hall/second_pass/sources/purdue_today_daniels_hovde_conf_2016.jpg: 2016 Purdue News Service interior photo of Hovde Hall executive conference room
+- audit/hovde_hall/second_pass/sources/purdue_oep_hovd_bep_2026.html: Hovde Hall Building Emergency Plan (revised 2026-03-23)
+- audit/hovde_hall/second_pass/sources/purdue_campus_db_132.html: Purdue Campus Facilities & Buildings Historic Database entry 132
 
 Verified:
-- `python audit/second_pass_rossen_next30/tools/git_sync.py --building hovde_hall --status` -> inspected write-set status (`HEAD: d37e71e2`; no `review_r*` folders exist yet as modeler `1f9e9364` is rendering `r01`)
-- Read `research/second_pass/buildings/hovde_hall/{README.md,second_pass_findings.md,interior_layout.md}`, `audit/hovde_hall/second_pass/{reference_index.json,coverage_matrix.md,viewpoint_log.json,discrepancy_checklist.md,change_log.md,status.json,HANDOFF.md}`, and `audit/batch3_hovde/{evidence_round13.json,REVIEW_round13_independent.md}`
+- `python -c "import json; d=json.load(open('audit/hovde_hall/second_pass/reference_index.json')); print(len(d['entries']))"` -> `78` valid entries; all committed `local_path` files verified on disk and `<= 1.2 MB` each.
+- Visually inspected all newly acquired photos and calibrated crops via downscaled PIL sheets (`<= 1560 px` wide) in `cache/hovde_hall/refs/sheets/{sheet_oep_commons.jpg,sheet_elliott_ext_1.jpg,sheet_elliott_ext_2.jpg,sheet_int_trustees_1.jpg,sheet_int_trustees_2.jpg,sheet_debris_37_39_1.jpg,diag_end_faces_se_vs_nw.jpg,diag_sw_rear_comparison.jpg,ruler_ends_and_nw_rear.jpg,ruler_rear_proj_and_77510.jpg}`.
+- `python audit/second_pass_rossen_next30/tools/git_sync.py --building hovde_hall --status` -> confirmed research commits touch only research-owned `--paths`.
 
 Unverified:
-- Gaps 1–8 below remain open pending targeted archive, Purdue web/directory, Debris yearbook, Scholer collection (`msa5`), Commons, and Flickr searches.
+- **F01 entrance lobby & main staircase interior photographs (Gap 1, partial):** Unobtainable in public sources after searching Wikimedia Commons, Purdue e-Archives (`pbuildings`, `pada`, `puhistphot`, `msp255`, `pualumni`, `pufaculty`, `debris`, `bot`, `ua35`), Purdue Newsroom, and Flickr (Flickr static images returned HTTP 403; Exponent search returned HTTP 429). Whether the real lobby has a floor seal medallion, checkerboard marble, or coffered ceiling cannot be visually confirmed from public photos, though 1936/1942 Board of Trustees minutes (`bot/27769`, `bot/18840`) and the 2026 BEP establish wood wainscoting, acoustical ceilings, John Purdue's portrait in the lobby, a Floor 1 Hovde dedication plaque/portrait (1975), the central basement-to-ground stair, and the F01 east portico doors directly opposite the F01 Elliott Hall bridge.
+- **Graphical CAD / evacuation floor plans (Gap 2, partial):** Unobtainable publicly (restricted behind Purdue internal Maps & Records / Physical Facilities requests; BEP PDF maps only the outdoor assembly area). Room numbers (`34` rooms across `B`, `G`, `F01`, `F02`, `F03`) and stairwell/elevator positions are verified from `purdue_oep_hovd_bep_2026.html` and `gis:bldg_accessible_entry_hovd7`.
+- **Architectural cross-section of F03 / secondary stair G->F01 risers (Gaps 5 & 7a, partial):** Container 4868 physical blueprints are offline; `F03 = 11.60 m` below a separate mechanical attic is corroborated by 1947 BOT completion records (`bot/12509`) and the 2026 BEP, and continuous `B -> G -> F01 -> F02 -> F03` Staff Entrance stairwell connectivity is confirmed by the BEP, while exact `G -> F01` riser layout remains unseen.
+- **NW rear-wing Bay 4 at G/F01:** Obscured by tree shadow in 2009 Street View and steelwork in `pbuildings/414` (unlike SE rear-wing Bay 4, which is confirmed blank at `G`/`F01` due to the single building elevator/restroom stack).
 
 Skipped (out of scope):
-- Re-sourcing already calibrated NE front wing/portico heights and 2018 LiDAR roof planes (counted as done per brief 1.7 joining rule)
-- Editing `audit/hovde_hall/second_pass/{discrepancy_checklist.md,coverage_matrix.md,viewpoint_log.json,change_log.md,status.json,HANDOFF.md}` or running Blender (retained by modeler `1f9e9364` per handover)
+- Editing `audit/hovde_hall/second_pass/{discrepancy_checklist.md,coverage_matrix.md,viewpoint_log.json,change_log.md,status.json,HANDOFF.md}` or running Blender (owned by modeler `1f9e9364`).
+- Modifying the `r01` as-built geometry paragraphs in `interior_layout.md` (retained intact until modeler requests exact text changes for `r02`).
 
 Concerns:
-- Shared working copy currently contains uncommitted `r01` build/render outputs (`modular/buildings/hovde_hall.blend`, `audit/hovde_hall/second_pass/r01/*`) owned by active modeler `1f9e9364`; all research commits strictly scope `--paths` to research-owned files.
+- **High-score-impact exterior corrections surfaced for `r02`:**
+  1. **Both short end faces (`SE` and `NW`) have 6 bays, not 5** (`1 outer red-brick bay on each side + 4 central bays between 5 limestone pilasters`, 5 belt-course finials, 4 triangular `F01` pediment hoods in the stone frontispiece, plain architraves in the brick outer bays, and **twin recessed `G` entrance doors in Bays 3 & 4** flanking a central lantern pier at `v = -0.43 m`).
+  2. **SW rear central projection** is stepped: outer 1-bay flanks (`u = 12.47..15.84` and `23.0..26.34`, `v = -10.47`) are **red brick at `F01–F03`** over a limestone `G` base with horizontal wing cornices, while only the **3-bay central frontispiece (`u = 15.84..23.0`, `v = -11.07`)** has 4 colossal limestone pilasters (`F01–F02` with brick window fields between them), 4 short `F03` stone pilasters, and a **3-bay triangular limestone pediment containing a vertical oval keystoned oculus** in the tympanum (`pbuildings/404`).
+  3. **NE front pavilion `G` storeys** (`debris/25666`, 1937 shrub-free) have **3 windows and no door** (only the SE rear pavilion has a central `G` door `HOVD7`).
 
 ---
 
-# Ranked Evidence Gap List (`hovde_hall`, exterior and interior)
+# Ranked Evidence Gap Status (`hovde_hall`)
 
-No second-pass `review_r*` exists yet (`r01` is rendering for its first primary review). Gaps below combine Modeler `RESEARCH REQUEST 1–6`, items marked estimated/low-confidence/unobtainable in the dossier and `coverage_matrix.md`, first-pass `REVIEW_round13_independent.md` notes, and open items in `audit/hovde_hall/second_pass/discrepancy_checklist.md`.
-
-### Gap 1 — F01 Entrance Lobby and Main Staircase Interior Evidence (Modeler Request 1)
-- **Face / feature:** Interior — F01 central entrance lobby (behind portico doors C2–C4) and main staircase / stair hall (currently modelled as an imperial stair in the SW rear central projection).
-- **Missing or doubtful:** Zero photographs of the lobby or main stair. Floor finish (checkerboard marble, Purdue seal medallion), ceiling (9x8 coffers), wall wainscot, lighting (two ring-and-globe pendants), portrait count/placement, and main stair location and geometry are unverified estimates.
-- **Where flagged:** `interior_layout.md:37-48`, `coverage_matrix.md:22-23`, `change_log.md:41-42,62`, `discrepancy_checklist.md:13`, Modeler `RESEARCH REQUEST 1`.
-- **Likely score effect:** High — Interior *Signature interior spaces* (2.0 pts) and *Interior materials, ceilings and lighting* (2.0 pts), plus exterior glazing read-through behind portico doors (`Windows and openings`, 3.0 pts).
-
-### Gap 2 — Floor Plans, Room Directory, and Executive Suite Positions (Modeler Request 2)
-- **Face / feature:** Interior — All levels (`B`, `G`, `F01`, `F02`, `F03`) room layout, room numbers, evacuation/space maps, and exact floor/room numbers of the President's Office and Board of Trustees / Trustees' Room.
-- **Missing or doubtful:** No floor plan, room-finder map, evacuation map, or room list located yet; Office of the Architect container lead (`archives.lib.purdue.edu/repositories/2/top_containers/4868`) was not accessed. Double-loaded corridor plan, President's suite at F02 center front, and Trustees' Room at F02 NW front wing are estimates.
-- **Where flagged:** `README.md:25,118,130`, `interior_layout.md:5,20,24-34,50-58`, `coverage_matrix.md:24-26,31`, `change_log.md:58`, Modeler `RESEARCH REQUEST 2`.
-- **Likely score effect:** High — Interior *Layout follows evidence* (3.0 pts), *Signature interior spaces* (2.0 pts), and `reference_coverage` gate.
-
-### Gap 3 — SW Rear Facade: Rear Central Projection, Blank F01 Bay 4, and Stair Windows (Modeler Request 3)
-- **Face / feature:** Exterior — SW rear elevation: central limestone projection and rear pediment, rear-wing bay 4 blank wall at F01, NW rear wing symmetry, and outermost rear-wing dog-leg stair windows (`z ~ 6.3–9.2 m`).
-- **Missing or doubtful:** Relies on oblique/distant 2019 SE-rear and 2009 NW-rear Street View captures. Whether bay 4 at F01 is blank on both wings, exact pilaster/opening layout on the rear central projection above the Elliott connector, and sharper confirmation of the stair windows remain low-to-medium confidence.
-- **Where flagged:** `README.md:37-39,54-56,78-79,101-102`, `second_pass_findings.md:58-62,112`, `coverage_matrix.md:17-18,33`, `change_log.md:30,56`, `discrepancy_checklist.md:17`, Modeler `RESEARCH REQUEST 3`.
-- **Likely score effect:** Medium-High — Exterior *Windows and openings* (3.0 pts), *Signature architecture* (2.5 pts), and `reference_coverage` gate in `south` / `southwest` / `west` views.
-
-### Gap 4 — SE End Face Direct Photograph and End-Face Bay Spacing (Modeler Request 4)
-- **Face / feature:** Exterior — SE short end elevation (`u = -15.56 m`) and horizontal spacing of the 5 bays / 6 pilasters on both end faces.
-- **Missing or doubtful:** SE end is obscured by foliage in the 2017 Street View oblique and is mirrored from the 1960s NW end photo (`pbuildings/604`) with estimated equal bay spacing.
-- **Where flagged:** `README.md:34,54,100`, `second_pass_findings.md:100,114`, `coverage_matrix.md:14,32`, `change_log.md:19,57`, `discrepancy_checklist.md:6`, Modeler `RESEARCH REQUEST 4`.
-- **Likely score effect:** Medium-High — Exterior *Windows and openings* (3.0 pts), *Signature architecture* (2.5 pts), and *Consistency across views* (1.0 pt) in `east` / `southeast` / `eye_east` views.
-
-### Gap 5 — F03 Attic Floor Level vs. GIS Attribute and Attic Ceiling Height (Modeler Request 5)
-- **Face / feature:** Interior / Exterior glazing — F03 slab level (`11.60 m` modelled behind the `10.99–12.14 m` belt course vs. GIS `F03 = 39.9 ft = 12.16 m` at the `12.14 m` F03 sill line) and attic ceiling (`13.75 m` estimate).
-- **Missing or doubtful:** Documented deviation lacks an architectural section, historic building description, or F03 interior photo showing window sill height above the finished floor.
-- **Where flagged:** `interior_layout.md:14-15`, `change_log.md:28,59`, `discrepancy_checklist.md:14-15`, Modeler `RESEARCH REQUEST 5`.
-- **Likely score effect:** Medium — Interior *Floor levels and slabs agree with openings and floor counts* (3.0 pts) and exterior F03 glazing checks.
-
-### Gap 6 — Portico NW Side Face and Front Pavilion Ground-Storey Coverage
-- **Face / feature:** Exterior — Portico NW side face (`u = 26.28 m` loggia opening, glazed window, ground door under stair) and NE front pavilion ground floors behind shrubs.
-- **Missing or doubtful:** Portico side face is attested by one ~1937–40 SE oblique (`pbuildings/601`) mirrored to NW; front pavilion ground storeys are hidden by planting and modelled in limestone after the rear pavilions.
-- **Where flagged:** `second_pass_findings.md:98-99,115`, `coverage_matrix.md:12`, `discrepancy_checklist.md:5,11`.
-- **Likely score effect:** Low-Medium — Exterior *Windows and openings* (3.0 pts) and *Signature architecture* (2.5 pts) in NE/NW oblique views.
-
-### Gap 7 — Post-1960 Suite Finishes, Presidential Portraits, and Secondary Stair G->F01 Run (Modeler Request 6)
-- **Face / feature:** Interior — Post-1960 photographs of the President's Office and Trustees' Room (currently from 1940–1954 b/w photos), portrait subjects/locations in lobby or corridors, and secondary stairs' `G -> F01` run (`24` straight risers estimated).
-- **Missing or doubtful:** Modern finishes/lighting/renovations, specific portrait sitters, and ground-to-first secondary stair arrangement are undocumented.
-- **Where flagged:** `interior_layout.md:40-41,53-57,66`, `change_log.md:41,43-44,60,62`, Modeler `RESEARCH REQUEST 6`.
-- **Likely score effect:** Low-Medium — Interior *Signature interior spaces* (2.0 pts) and *Interior materials, ceilings and lighting* (2.0 pts).
-
-### Gap 8 — Classical Relief Profiles, Elliott Connector Junction, and Open Checklist Verification
-- **Face / feature:** Exterior — Exact Corinthian capital / dentil / acroterion relief profiles, SW ground/second-story Elliott Hall connector attachment boundary, and `discrepancy_checklist.md` items 1–17 and 20–23 (`open` pending `r01` build completion).
-- **Missing or doubtful:** Carving profiles are photo-estimated without drawings; connector attachment details on Hovde's SW central wall are partly hidden (`discrepancy_checklist.md:18`); checklist items 1–17 and 20–23 await `r01` render verification by modeler/reviewer.
-- **Where flagged:** `README.md:11,46,81,108`, `audit/batch3_hovde/REVIEW_round13_independent.md:15`, `discrepancy_checklist.md:7-29`.
-- **Likely score effect:** Low-Medium — Exterior *Signature architecture* (2.5 pts) and gates `identity` / `no_unresolved_material_discrepancy`.
+| Gap | Request | Status | Summary of Resolution / Remaining Limitation |
+| --- | --- | --- | --- |
+| **Gap 1:** F01 lobby & main stair | Req 1 | **Partial (photos unobtainable; archival/BEP constraints found)** | No public lobby/stair photo exists. `bot/18840` (1942) proves **John Purdue's portrait** hung in the main lobby; `campus_db_132` adds a 1975 Floor 1 Hovde plaque/portrait; `bot/27769` (1936) notes wood wainscoting & acoustical ceilings. `BEP` + `pbuildings/404` prove the `F01` portico doors sit directly opposite the `F01` Elliott bridge (`z = 3.99–7.5 m`), with `F02` windows above the bridge and a central `B -> G` stair. |
+| **Gap 2:** Floor plans & room numbers | Req 2 | **Closed for room numbers/suites; graphical plan unobtainable** | CAD plans restricted internally. `purdue_oep_hovd_bep_2026.html` + `bot` give **34 room numbers**: **President's Office = `HOVD 200` (`F02` centre)**, **Board of Trustees = `HOVD 247` (`F02` NW wing)**, CFO/Treasurer = `246`, Legal = `230`, **Provost = `HOVD 100` (`F01`)**, Howard Lyon Conf. Rm = `102`, Ground `5–60`, Third `306A–340`. Low numbers are SE/centre, high numbers NW. |
+| **Gap 3:** SW rear facade (Bay 4, stair windows, rear central projection/pediment) | Req 3 | **Closed** | `pbuildings/404`, `374`, `414`, `2009`/`2019` SV & `gis:HOVD7` confirm: (a) SE rear Bay 4 is genuinely blank at `F01`/`G` since 1937 (single elevator + `G`/`F01` accessible restroom core next to `HOVD7` at `u=-8.49, v=-11.06`); (b) Bay 5 dropped stair windows (`z ~ 6.3–9.2`) exist on **both** SE and NW rear wings; (c) rear central projection has 1-bay brick outer flanks + 3-bay 4-pilaster central frontispiece + **3-bay limestone pediment with keystoned vertical oval oculus**. |
+| **Gap 4:** SE end face & end-face bay spacing | Req 4 | **Closed** | `pbuildings/405` (1940s), `pbuildings/374` (1940 ivy-free), `pbuildings/388` & Public Domain `commons:77510` show the entire SE end face unobstructed and prove **both SE and NW (`604`, `2009` SV) end faces have 6 bays**: outer brick Bays 1 & 6 (`v = -8.72, +7.86`) + 4 central bays (`v = -5.00, -1.94, +1.08, +4.14`) between **5 pilasters** (`v = -6.44, -3.48, -0.43, +2.62, +5.58`), 4 triangular `F01` hoods, 5 finials, and **twin `G` corridor doors in Bays 3 & 4** flanking a central lantern pier. |
+| **Gap 5:** F03 attic floor level vs. GIS | Req 5 | **Closed (archival/BEP corroboration; no section drawing)** | Physical blueprints offline, but `bot/12509` (1947), `bot/12576` (Walter Scholer plans), `campus_db_132`, and `2026 BEP` confirm `F03` was unfinished in 1937, completed as a full office floor in 1947–49 below a **separate unused mechanical attic**, corroborating `F03 = 11.60 m` + `13.75 m` attic slab and showing GIS `12.16 m` marks the `12.14 m` stone sill course. |
+| **Gap 6:** Portico NW side & front pavilion G | Dossier | **Closed for front pavilion G; NW portico side by symmetry** | `debris/25666` (`3553x4795`, spring 1937 shrub-free) confirms NE front pavilions have limestone `G` storeys with **3 windows and no doors**. |
+| **Gap 7:** Secondary stair G->F01, portraits, post-1960 suite photos | Req 6 | **Closed (6b, 6c) / Partial (6a)** | (a) `BEP` confirms SE Staff Entrance stairwell connects `B->G->F01->F02->F03` (`Rm 15 / 113-120 / 210 / 319`), riser geometry unseen; (b) past presidents' oil portraits (`Owen` through `Daniels`) line the **`F02` hallway**, while **John Purdue** (1942) and **Hovde plaque/portrait** (1975) were placed in `F01` lobby; (c) acquired 1965/`1960s` colour President's Office photos (`puhistphot/784, 576, 422`), 2016 conference room (`purdue_today_daniels_hovde_conf_2016.jpg`), 2026 `HOVD 200` reception (`oep_aed_hovd_200_2026.jpg`), and `pada/196` showing the Trustees' Room's centred double entry door and 3 bowl pendants (original table now in PMU). |
+| **Gap 8:** Carving profiles & Elliott connector boundary | Dossier | **Closed to public-evidence limit** | `pbuildings/404` resolves the Elliott bridge attachment (`F01` across the 3 central bays of the SW rear projection, `z ~ 3.99–7.5 m`, outside Hovde's GIS ring). |
