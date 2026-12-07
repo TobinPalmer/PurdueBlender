@@ -681,11 +681,11 @@ for k, nm in enumerate(NAMES):
 mbG = MB('FRNY_SP_Window_Glass'); mbFr = MB('FRNY_SP_Window_Frames'); mbSt = MB('FRNY_SP_Limestone_Trim')
 mbBr = MB('FRNY_SP_Brick_Details'); mbCu = MB('FRNY_SP_Copper_Gutters_Downspouts')
 
-ROWS_OLD = [  # (z0, z1, width, transom, muntins)
-    (0.95, 2.85, 1.90, 2.30, 0),
-    (4.30, 6.85, 1.95, 5.88, 1),
-    (8.35, 10.85, 1.95, 9.90, 1),
-    (12.40, 14.30, 1.80, None, 1),
+ROWS_OLD = [  # (z0, z1, width, transom, muntins); r02: G sits on the base course, F3 on its sill course
+    (1.00, 2.80, 1.90, 2.30, 0),
+    (4.35, 6.75, 1.95, 6.22, 1),
+    (8.40, 10.75, 1.95, 10.23, 1),
+    (12.25, 14.15, 1.80, None, 1),
 ]
 SW_C = [3.617 * k for k in range(1, 8)] + [30.02, 33.64, 37.26] + [42.0 + 3.617 * i for i in range(7)]
 SE_C = [3.559 * k for k in range(1, 16)]
@@ -700,21 +700,29 @@ def sw_face_for(y):
     return FAC['PAV']
 
 
-def put_row_windows(F, centres, rows, pilasters=True, spandrel=True, skip=()):
+def spandrel(F, sc, w):
+    """r02: basket-weave brick panel (recess) inside a soldier/header brick frame (F01/F02 close-ups)."""
+    F.cells.append((sc - w / 2 + 0.11, sc + w / 2 - 0.11, 7.06, 8.09, 'recess'))
+    s0, s1 = sc - w / 2, sc + w / 2
+    for a, b, z0, z1 in ((s0, s1, 6.95, 7.06), (s0, s1, 8.09, 8.20), (s0, s0 + 0.11, 7.06, 8.09), (s1 - 0.11, s1, 7.06, 8.09)):
+        mbBr.obox(F.a, F.t, F.n, a, b, -0.01, 0.015, z0, z1, 'brick_frame')
+
+
+def put_row_windows(F, centres, rows, pilasters=True, spandrels=True, skip=()):
     for sc in centres:
         for ri, (z0, z1, w, tr, mu) in enumerate(rows):
             if (round(sc, 2), ri) in skip:
                 continue
-            window(F, sc, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu)
-            if spandrel and ri == 1:
-                F.cells.append((sc - w / 2, sc + w / 2, 6.95, 8.18, 'recess'))
+            window(F, sc, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu, sill=ri in (1, 2))
+            if spandrels and ri == 1:
+                spandrel(F, sc, w)
     if pilasters:
         cs = sorted(centres)
         for c0, c1 in zip(cs[:-1], cs[1:]):
             m = (c0 + c1) / 2
             if c1 - c0 < 2.9:
                 continue
-            mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 11.15, 'brick')
+            mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 10.90, 'brick')
 
 
 # SW facade (17 bays; bay 9 = main portal on the projecting pavilion)
@@ -725,43 +733,54 @@ for y in SW_C:
         continue
     surround = F.name == 'PAV'
     for ri, (z0, z1, w, tr, mu) in enumerate(ROWS_OLD):
-        window(F, sc, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu)
+        window(F, sc, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu, sill=ri in (1, 2))
         if ri == 1 and not surround:
-            F.cells.append((sc - w / 2, sc + w / 2, 6.95, 8.18, 'recess'))
+            spandrel(F, sc, w)
         if surround and ri in (1, 2, 3):      # pavilion windows carry limestone surrounds (F01 zoom)
+            zt = min(z1 + 0.2, 10.88) if ri == 2 else z1 + 0.2     # stop under the 10.90 stone strip
             for s0, s1 in ((sc - w / 2 - 0.2, sc - w / 2), (sc + w / 2, sc + w / 2 + 0.2)):
-                mbSt.obox(F.a, F.t, F.n, s0, s1, -0.02, 0.06, z0 - 0.1, z1 + 0.2, 'stone')
-            mbSt.obox(F.a, F.t, F.n, sc - w / 2 - 0.2, sc + w / 2 + 0.2, -0.02, 0.07, z1, z1 + 0.22, 'stone')
+                mbSt.obox(F.a, F.t, F.n, s0, s1, -0.02, 0.065, z0 - 0.1, zt, 'stone')
+            mbSt.obox(F.a, F.t, F.n, sc - w / 2 - 0.2, sc + w / 2 + 0.2, -0.02, 0.075, z1, zt if ri == 2 else z1 + 0.22, 'stone')
 for nm in ('SWa', 'SWb'):
     F = FAC[nm]
     cs = sorted(F.s_of((xsw(y), y)) for y in SW_C if (y >= 40.2 if nm == 'SWa' else y <= 27.0))
     for c0, c1 in zip(cs[:-1], cs[1:]):
         m = (c0 + c1) / 2
-        mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 11.15, 'brick')
+        mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 10.90, 'brick')
 # SE facade (15 bays; bay 8 = SE entrance)
 F = FAC['SE']
 for i, x in enumerate(SE_C):
     if i == 7:
         continue
     for ri, (z0, z1, w, tr, mu) in enumerate(ROWS_OLD):
-        window(F, x, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu)
+        window(F, x, w, z0, z1, mbG, mbFr, mbSt, transom=tr, muntins=mu, sill=ri in (1, 2))
         if ri == 1:
-            F.cells.append((x - w / 2, x + w / 2, 6.95, 8.18, 'recess'))
+            spandrel(F, x, w)
 for c0, c1 in zip(SE_C[:-1], SE_C[1:]):
     m = (c0 + c1) / 2
     if abs(m - SE_C[7]) < 2.0:
         continue
-    mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 11.15, 'brick')
-# SE entrance bay (D03): door + glass-block stair windows + F3 window
+    mbBr.obox(F.a, F.t, F.n, m - 0.45, m + 0.45, -0.02, 0.10, 3.75, 10.90, 'brick')
+# SE entrance bay (D03, F02 crop): paired glazed doors + transom, glass-block stair windows, F3 window
 xe = SE_C[7]
-F.cells.append((xe - 0.75, xe + 0.75, 0.76, 4.2, 'void'))
-mbFr.obox(F.a, F.t, F.n, xe - 0.72, xe + 0.72, -0.40, -0.34, 0.76, 4.2, 'door')
-mbG.poly([F.P(xe - 0.62, -0.335, 3.1), F.P(xe + 0.62, -0.335, 3.1), F.P(xe + 0.62, -0.335, 4.1), F.P(xe - 0.62, -0.335, 4.1)], 'glass')
-for z0, z1 in ((6.0, 7.15), (10.1, 11.3)):
+DW, DH = 0.85, 4.0
+F.cells.append((xe - DW, xe + DW, 0.76, DH, 'void'))
+O, t, n = F.a, F.t, F.n
+for s0, s1 in ((xe - DW, xe - DW + 0.09), (xe + DW - 0.09, xe + DW), (xe - 0.035, xe + 0.035)):
+    mbFr.obox(O, t, n, s0, s1, -0.36, -0.28, 0.76, DH, 'door')        # stiles + meeting stile
+mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.29, 0.76, 1.15, 'door')    # bottom rails / kick panels
+mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.27, 3.20, 3.30, 'door')    # transom bar
+mbFr.obox(O, t, n, xe - DW, xe + DW, -0.36, -0.28, DH - 0.08, DH, 'door') # head
+for s0, s1, z0, z1 in ((xe - DW + 0.09, xe - 0.035, 1.15, 3.20), (xe + 0.035, xe + DW - 0.09, 1.15, 3.20),
+                       (xe - DW + 0.09, xe + DW - 0.09, 3.30, DH - 0.08)):
+    mbG.poly([F.P(s0, -0.32, z0), F.P(s1, -0.32, z0), F.P(s1, -0.32, z1), F.P(s0, -0.32, z1)], 'glass')
+for u in (-0.13, 0.13):
+    mbFr.obox(O, t, n, xe + u - 0.015, xe + u + 0.015, -0.28, -0.24, 1.55, 2.45, 'steel')     # pull bars
+for z0, z1 in ((6.0, 7.15), (9.55, 10.75)):
     F.cells.append((xe - 0.95, xe + 0.95, z0, z1, 'void'))
     mbG.poly([F.P(xe - 0.95, -0.2, z0), F.P(xe + 0.95, -0.2, z0), F.P(xe + 0.95, -0.2, z1), F.P(xe - 0.95, -0.2, z1)], 'glassblock')
     mbSt.obox(F.a, F.t, F.n, xe - 1.02, xe + 1.02, -0.18, 0.06, z0 - 0.11, z0 + 0.012, 'stone')
-window(F, xe, 1.80, 12.40, 14.30, mbG, mbFr, mbSt, muntins=1)
+window(F, xe, 1.80, 12.25, 14.15, mbG, mbFr, mbSt, muntins=1, sill=False)
 # NE end face (5 bays, low confidence) and head block faces (5 bays each, estimate)
 put_row_windows(FAC['NE'], NE_C, ROWS_OLD)
 FN = FAC['NW']
@@ -843,49 +862,64 @@ for k in range(24):
         mbP.poly([FP.P(c[0], d1, c[1]), FP.P(c[0] + r * math.cos(a0), d1, c[1] + r * math.sin(a0)), FP.P(c[0] + r * math.cos(a1), d1, c[1] + r * math.sin(a1))], m)
         mbP.poly([FP.P(c[0] + r * math.cos(a0), d0, c[1] + r * math.sin(a0)), FP.P(c[0] + r * math.cos(a1), d0, c[1] + r * math.sin(a1)),
                   FP.P(c[0] + r * math.cos(a1), d1, c[1] + r * math.sin(a1)), FP.P(c[0] + r * math.cos(a0), d1, c[1] + r * math.sin(a0))], m)
-window(FP, scp, 1.80, 12.40, 14.30, mbG, mbFr, mbSt, muntins=1)
+window(FP, scp, 1.80, 12.25, 14.15, mbG, mbFr, mbSt, muntins=1, sill=False)
 for s0, s1 in ((scp - 1.1, scp - 0.9), (scp + 0.9, scp + 1.1)):
-    mbSt.obox(O, t, n, s0, s1, -0.02, 0.06, 12.3, 14.3, 'stone')
+    mbSt.obox(O, t, n, s0, s1, -0.02, 0.06, 12.25, 14.15, 'stone')
 
-# ---- SE entrance surround (D03): pilasters, broken scrolled pediment, cartouche, lantern, steps
+# ---- SE entrance surround (D03, F02 crop x3): pilasters, entablature, broken scroll pediment, cartouche,
+#      wall lantern, five steps with pipe rails, planter.  Heights are estimates (+-0.15 m).
 FS = FAC['SE']; O, t, n = FS.a, FS.t, FS.n
 mbE = MB('FRNY_SP_SE_Entrance')
-for s0, s1 in ((xe - 1.25, xe - 0.75), (xe + 0.75, xe + 1.25)):
-    mbE.obox(O, t, n, s0, s1, -0.02, 0.16, 0.6, 4.35, 'stone')
-    mbE.obox(O, t, n, s0 - 0.05, s1 + 0.05, -0.02, 0.2, 4.25, 4.5, 'stone')
-mbE.obox(O, t, n, xe - 1.35, xe + 1.35, -0.02, 0.24, 4.5, 4.75, 'stone')
-for side in (-1, 1):   # broken pediment halves rising to scroll ends
-    for k in range(6):
-        s_a = xe + side * (1.35 - k * 0.14); s_b = xe + side * (1.35 - (k + 1) * 0.14)
-        lo, hi = sorted((s_a, s_b))
-        mbE.obox(O, t, n, lo, hi, -0.02, 0.22, 4.75, 4.95 + k * 0.12, 'stone')
-    mbE.cyl(*[0, 0][:0], 0, 0, 0, 0, 'stone') if False else None
-    sc_ = xe + side * 0.55
-    for k in range(10):
-        a0 = 2 * math.pi * k / 10; a1 = 2 * math.pi * (k + 1) / 10; r = 0.17
-        c = (sc_, 5.62)
-        mbE.poly([FS.P(c[0], 0.23, c[1]), FS.P(c[0] + r * math.cos(a0), 0.23, c[1] + r * math.sin(a0)), FS.P(c[0] + r * math.cos(a1), 0.23, c[1] + r * math.sin(a1))], 'stone')
-mbE.obox(O, t, n, xe - 0.28, xe + 0.28, -0.02, 0.26, 4.8, 5.9, 'stone_carve')
-for i in range(5):
+for side in (-1, 1):
+    a, b = sorted((xe + side * DW, xe + side * 1.21))
+    mbE.obox(O, t, n, a - 0.02, b + 0.02, -0.02, 0.20, 0.76, 1.05, 'stone')      # plinth
+    mbE.obox(O, t, n, a, b, -0.02, 0.16, 1.05, 3.92, 'stone')                     # shaft
+    mbE.obox(O, t, n, a - 0.04, b + 0.04, -0.02, 0.22, 3.92, 4.10, 'stone')       # capital
+mbE.obox(O, t, n, xe - DW, xe + DW, -0.02, 0.12, DH, 4.10, 'stone')               # lintel
+mbE.obox(O, t, n, xe - 1.30, xe + 1.30, -0.02, 0.22, 4.10, 4.32, 'stone')         # architrave
+mbE.obox(O, t, n, xe - 1.27, xe + 1.27, -0.02, 0.20, 4.32, 4.56, 'stone_carve')   # frieze
+mbE.obox(O, t, n, xe - 1.42, xe + 1.42, -0.02, 0.30, 4.56, 4.70, 'stone')         # cornice
+for side in (-1, 1):   # broken pediment halves rising to scrolled ends
+    fprism(mbE, FS, [(xe + side * 1.42, 4.70), (xe + side * 0.42, 4.70), (xe + side * 0.42, 5.18),
+                     (xe + side * 1.42, 4.86)], -0.02, 0.24, 'stone')
+    fprism(mbE, FS, ellipse(xe + side * 0.42, 5.08, 0.13, 0.13, 16), 0.0, 0.27, 'stone')        # volute
+    fprism(mbE, FS, ellipse(xe + side * 0.42, 5.08, 0.06, 0.06, 12), 0.27, 0.29, 'stone_carve')
+mbE.obox(O, t, n, xe - 0.13, xe + 0.13, -0.02, 0.18, 4.70, 4.86, 'stone')         # cartouche plinth
+fprism(mbE, FS, ellipse(xe, 5.07, 0.15, 0.21, 20), -0.02, 0.20, 'stone')          # cartouche frame
+fprism(mbE, FS, ellipse(xe, 5.07, 0.115, 0.17, 20), 0.20, 0.23, 'stone_carve')    # cartouche field
+LX = xe + 1.62     # wall lantern right of the right pilaster, above the water table (F02 crop)
+mbE.obox(O, t, n, LX - 0.07, LX + 0.07, 0.0, 0.03, 3.80, 4.36, 'lamp')            # back plate
+mbE.obox(O, t, n, LX - 0.02, LX + 0.02, 0.03, 0.20, 4.18, 4.22, 'lamp')           # arm
+mbE.obox(O, t, n, LX - 0.10, LX + 0.10, 0.11, 0.31, 3.86, 3.94, 'lamp')           # base
+mbE.obox(O, t, n, LX - 0.085, LX + 0.085, 0.125, 0.295, 3.94, 4.34, 'lamp_glow')  # lantern glass
+mbE.obox(O, t, n, LX - 0.11, LX + 0.11, 0.10, 0.32, 4.34, 4.42, 'lamp')           # cap
+mbE.obox(O, t, n, LX - 0.03, LX + 0.03, 0.18, 0.24, 4.42, 4.48, 'lamp')           # finial
+for i in range(5):                                                                 # 5 risers x 0.152
     mbE.obox(O, t, n, xe - 1.6, xe + 1.6, 0.0, 1.9 - i * 0.38, 0.0, 0.152 * (i + 1), 'stone')
-for side in (-0.95, 0.95):
-    mbE.obox(O, t, n, xe + side - 0.025, xe + side + 0.025, 1.75, 1.8, 0.0, 0.95, 'railing')
-    mbE.obox(O, t, n, xe + side - 0.025, xe + side + 0.025, 0.15, 0.2, 0.76, 1.7, 'railing')
-    mbE.obox(O, t, n, xe + side - 0.03, xe + side + 0.03, 0.15, 1.8, 1.25, 1.3, 'railing')
-mbE.obox(O, t, n, xe + 1.55, xe + 1.75, 0.0, 0.25, 3.7, 4.25, 'lamp')
-mbE.obox(O, t, n, xe + 1.58, xe + 1.72, 0.05, 0.22, 3.8, 4.15, 'lamp_glow')
+for side in (-1, 1):   # sloped pipe rails with posts (F02 crop: light painted pipe)
+    s = xe + side * 1.45
+    for d, zb in ((1.80, 0.152), (0.40, 0.76)):
+        seg_box(mbE, FS.P(s, d, zb), FS.P(s, d, zb + 0.92), 0.022, 'steel')
+    seg_box(mbE, FS.P(s, 1.80, 1.072), FS.P(s, 0.40, 1.68), 0.022, 'steel')
+    seg_box(mbE, FS.P(s, 0.40, 1.68), FS.P(s, 0.08, 1.68), 0.022, 'steel')
+    seg_box(mbE, FS.P(s, 1.80, 0.62), FS.P(s, 0.40, 1.22), 0.016, 'steel')       # mid rail
+mbE.obox(O, t, n, xe + 1.85, xe + 3.05, 0.25, 1.45, 0.0, 0.70, 'stone')           # planter (F02 crop)
+mbE.obox(O, t, n, xe + 1.93, xe + 2.97, 0.33, 1.37, 0.70, 0.72, 'deck')           # planter soil
 
-# ---- continuous limestone / brick courses around the old building
+# ---- continuous limestone / brick courses around the old building (r02 course schedule, F01/F02/P01)
 mbBand = MB('FRNY_SP_Limestone_Courses')
-band_chain(mbBand, CHAIN, 0.0, 0.55, -0.02, 0.05, 'stone')                 # base course / plinth
-band_chain(mbBand, CHAIN, 3.35, 3.75, -0.02, 0.09, 'stone')                # water table
-band_chain(mbBand, CHAIN, 11.15, 11.55, -0.02, 0.14, 'stone')              # belt (caps the pilasters)
+GAP_LO = {NAMES.index('SE'): [(xe - 1.22, xe + 1.22)], NAMES.index('PAV'): [(scp - 2.11, scp + 2.11)]}
+band_chain(mbBand, CHAIN, 0.0, 1.00, -0.02, 0.06, 'stone', gaps=GAP_LO)    # dressed base course (to the G sills)
+band_chain(mbBand, CHAIN, 3.35, 3.75, -0.02, 0.09, 'stone', gaps=GAP_LO)   # water table (stops at the portals)
+band_chain(mbBand, CHAIN, 10.90, 11.00, -0.02, 0.07, 'stone')              # thin stone strip
+band_chain(mbBr, CHAIN, 11.00, 11.25, -0.02, 0.02, 'brick')                # brick dentil course
+band_chain(mbBand, CHAIN, 11.25, 11.35, -0.02, 0.07, 'stone')              # thin stone strip
+band_chain(mbBand, CHAIN, 12.05, 12.25, -0.02, 0.09, 'stone')              # F3 sill course
 band_chain(mbBand, CHAIN, 14.75, 14.95, -0.02, 0.10, 'stone')              # cornice bed
 band_chain(mbBand, CHAIN, 14.95, 15.25, -0.02, 0.30, 'stone')              # corona
 band_chain(mbBand, CHAIN, 15.25, 15.40, -0.02, 0.22, 'stone')
-band_chain(mbBr, CHAIN, 10.93, 11.15, -0.02, 0.035, 'brick')               # corbel strip under belt
 band_chain(mbBr, CHAIN, 14.35, 14.75, -0.02, 0.025, 'brick')               # frieze
-# brick dentils (F01 zoom): under the belt and in the frieze
+# brick dentils (F01 zoom): in the 11.00-11.25 brick course and in the frieze
 for k, nm in enumerate(NAMES):
     F = FAC[nm]
     if F.L < 1.0:
@@ -893,7 +927,7 @@ for k, nm in enumerate(NAMES):
     nd = int(F.L / 0.30)
     for i in range(nd):
         s = (i + 0.5) * F.L / nd
-        mbBr.obox(F.a, F.t, F.n, s - 0.06, s + 0.06, 0.03, 0.075, 10.95, 11.13, 'brick')
+        mbBr.obox(F.a, F.t, F.n, s - 0.06, s + 0.06, 0.02, 0.06, 11.03, 11.22, 'brick')
         mbBr.obox(F.a, F.t, F.n, s - 0.06, s + 0.06, 0.02, 0.07, 14.42, 14.70, 'brick')
 
 # ---- build old facades
@@ -1095,7 +1129,7 @@ mbSoff.poly([(57.75, 16.9, 15.45), (55.51, 16.9, 15.45), (55.51, 16.9, pz(P_ne, 
 mbSoff.prism(swq(12.70, 12.80, 16.9, 49.94), 15.25, pz(P_insw, (12.75, 20)), 'copper')
 # downspouts (F01): SW at y' 1.0, 26.9, 40.3, 66.28; SE at x' 1.0, 55.95; NE/NW ends estimated
 DS = [(-0.25 + xsw(1.0), 1.0), (-0.25 + xsw(26.6), 26.6), (-0.25 + xsw(40.6), 40.6), (-0.25 + xsw(66.28), 66.28),
-      (1.0, -0.25), (55.95, -0.25), (57.2, 15.6), (1.2, 67.55)]
+      (55.95, -0.25), (57.2, 15.6), (1.2, 67.55)]      # r02: no SE downspout at the S corner (F02)
 for x, y in DS:
     mbCu.cyl(x, y, 0.075, 0.3, 15.6, 'copper', 10)
     mbCu.box(x - 0.11, x + 0.11, y - 0.11, y + 0.11, 15.35, 15.65, 'copper')
@@ -1151,10 +1185,13 @@ def add_face(name, a, b, z0, z1, rows, n_bays=None, centres=None, T=0.40, coping
                 mbAT.obox(F.a, F.t, F.n, 0, L, -0.02, pr, zb0, zb1, 'stone')
         if z1 > 15.0:
             mbAT.obox(F.a, F.t, F.n, 0, L, -0.02, 0.08, 15.55, 15.9, 'stone')
-    if coping:
-        mbAT.obox(F.a, F.t, F.n, -0.05, L + 0.05, -T - 0.05, 0.06, z1, z1 + 0.12, 'stone')
+    if coping:   # r02: staggered coping tops so corner overlaps of adjacent faces never z-fight
+        _COP[0] += 1
+        mbAT.obox(F.a, F.t, F.n, -0.05, L + 0.05, -T - 0.05, 0.06, z1, z1 + 0.12 + 0.004 * (_COP[0] % 3), 'stone')
     return F
 
+
+_COP = [0]
 
 ZA = 17.38
 add_face('A_E', (55.51, 16.74), (55.51, 29.69), 0.0, ZA, ROWS_NEW, 3)
@@ -1169,6 +1206,16 @@ add_face('A_NWup', (50.28, 62.347), (19.904, 62.347), 0.0, ZA, ROWS_NEW, None,
          centres=[c for c in [1.9 + 3.62 * k for k in range(9)] if c < 30.3], trim=True)
 add_face('A_notchE', (19.904, 62.347), (19.882, 50.739), 0.0, ZA, ROWS_NEW, 3, end_margin=1.0)
 add_face('A_notchS', (19.882, 50.739), (16.752, 50.739), 0.0, ZA, ROWS_NEW, None, centres=[], trim=True)
+# r02: ground-storey wall under A_Nst closing the r01 void at the NE stair (y' 57.53); exit door = estimate
+FNl = Facade('A_Nlo', (53.5, 57.53), (50.374, 57.53), T=0.40, z0=0.0, z1=4.5)
+FNl.cells.append((1.0, 2.1, 0.0, 2.35, 'void'))
+FNl.build(mbAW, 'brick_new', 'plaster')
+mbAG.obox(FNl.a, FNl.t, FNl.n, 1.0, 2.1, -0.30, -0.25, 0.0, 2.35, 'door')
+for s0, s1 in ((0.95, 1.0), (2.1, 2.15)):
+    mbAG.obox(FNl.a, FNl.t, FNl.n, s0, s1, -0.30, 0.02, 0.0, 2.40, 'frame_alu')
+mbAG.obox(FNl.a, FNl.t, FNl.n, 0.95, 2.15, -0.30, 0.02, 2.35, 2.40, 'frame_alu')
+for s0, s1 in ((0.0, 0.95), (2.15, FNl.L)):
+    mbAT.obox(FNl.a, FNl.t, FNl.n, s0, s1, -0.02, 0.04, 0.0, 0.5, 'stone')
 # crescent (single storey, curved, G140 foyer - estimate) along the GIS arc
 ARC = [(55.51, 29.69), (55.97, 30.04), (56.76, 32.29), (57.70, 35.81), (58.28, 39.35), (58.53, 43.84), (58.34, 47.31),
        (57.79, 51.01), (56.80, 54.84), (55.837, 57.525)]
@@ -1204,7 +1251,7 @@ for zz0, zz1 in ((0.15, 3.2), (3.65, 7.0), (7.75, 11.0), (11.75, 14.3)):
         for u in (-1.77, 1.77):
             mbAG.obox(FAT.a, FAT.t, FAT.n, sc + u - 0.03, sc + u + 0.03, -0.18, -0.10, zb, zz1, 'frame_alu')
 FAT.build(mbAWi, 'brick_new', 'plaster')
-mbAT.box(16.75, 17.15, 16.9, 50.74, ZA, ZA + 0.12, 'stone')
+mbAT.box(16.75, 17.15, 16.9, 50.74, ZA, ZA + 0.126, 'stone')
 # flat roofs + parapets
 mbAR = MB('FRNY_SP_Addition_Roofs')
 MAIN = [(16.8, 16.9), (55.51, 16.9), (55.51, 29.69), (53.5, 29.69), (53.5, 57.53), (50.374, 57.53), (50.28, 62.347),
@@ -1228,13 +1275,19 @@ mbPH = MB('FRNY_SP_Rooftop_Penthouses_Units')
 for x0, x1, y0, y1, zt in ((17.2, 29.0, 18.0, 39.0, 22.9), (29.0, 42.0, 18.0, 34.0, 22.9), (42.0, 49.0, 17.4, 27.0, 22.9)):
     mbPH.box(x0, x1, y0, y1, 17.0, zt - 2.6, 'metal_panel_dk', top=False, bot=False)
     mbPH.box(x0, x1, y0, y1, zt - 2.6, zt - 0.3, 'louvre_dk', top=False, bot=False)
-    mbPH.box(x0 - 0.1, x1 + 0.1, y0 - 0.1, y1 + 0.1, zt - 0.3, zt, 'metal_panel')
+    mbPH.box(x0 - 0.1, x1 + 0.1, y0 - 0.1, y1 + 0.1, zt - 0.3, zt, 'metal_panel', top=False)
+    mbPH.box(x0 - 0.06, x1 + 0.06, y0 - 0.06, y1 + 0.06, zt, zt + 0.03, 'membrane_lt', bot=False)   # D07: light roofs
 mbPH.box(17.6, 24.0, 18.6, 31.5, 22.9, 25.0, 'metal_panel')
-for i in range(5):
-    mbPH.cyl(20.8, 20.2 + i * 2.5, 0.42, 25.0, 26.5, 'steel', 14)
+for cx, cy, r, zt in ((20.2, 24.0, 0.30, 25.9), (21.4, 24.6, 0.28, 26.5), (20.6, 25.8, 0.32, 26.2), (21.6, 26.2, 0.26, 25.6)):
+    mbPH.cyl(cx, cy, r, 25.0, zt, 'steel', 14)          # D07/P02: clustered exhaust stacks on the plenum
 for x0, x1, y0, y1, z1 in ((24.5, 30.5, 48.0, 54.0, 20.4), (25.5, 29.5, 49.0, 53.0, 21.6), (25.0, 30.2, 55.4, 59.5, 20.2),
-                           (38.3, 44.3, 6.0, 11.0, 17.6), (32.5, 37.0, 13.6, 16.4, 18.6)):
+                           (38.3, 44.3, 6.0, 11.0, 17.6), (32.5, 37.0, 13.6, 16.4, 18.6),
+                           (19.0, 23.0, 12.6, 15.8, 18.7), (25.5, 29.5, 12.6, 15.8, 18.9), (38.5, 41.5, 12.8, 15.6, 18.6)):
     mbPH.box(x0, x1, y0, y1, 17.0 if y0 > 16 else 16.5, z1, 'unit')
+for cx in (43.0, 44.5, 46.0):          # D07: six-fan exhaust cluster on the SE wing deck (17.75)
+    for cy in (13.3, 15.0):
+        mbPH.cyl(cx, cy, 0.55, 17.6, 18.45, 'unit', 16)
+        mbPH.cyl(cx, cy, 0.42, 18.45, 18.5, 'dark_panel', 16)
 for cx, cy in ((26.0, 50.0), (28.0, 50.0), (26.0, 52.0), (28.0, 52.0)):
     mbPH.cyl(cx, cy, 0.45, 21.6, 23.7, 'steel', 12)
 for cx, cy in ((36.4, 11.2), (30.5, 10.4)):
@@ -1243,8 +1296,8 @@ for cx, cy in ((36.4, 11.2), (30.5, 10.4)):
 # ------------------------------------------------------------------ INTERIOR (estimate unless noted; interior_layout.md)
 mbSl = {k: MB(n) for k, n in (('G', 'FRNY_Schematic_Floor_Plate_G'), ('1', 'FRNY_Schematic_Floor_Plate_2'), ('2', 'FRNY_Schematic_Floor_Plate_3'),
                                ('3', 'FRNY_Schematic_Floor_Plate_4'), ('C', 'FRNY_Schematic_Floor_Plate_5'))}
-OLD_RECTS = [(0.30, 12.4, 0.30, 51.1), (0.30, 12.15, 51.1, 67.0), (12.4, 56.62, 0.30, 16.5), (12.15, 16.45, 51.1, 67.0)]
-ADD_RECTS = [(17.1, 55.2, 16.9, 29.69), (17.1, 53.2, 29.69, 50.739), (20.2, 53.2, 50.739, 57.53), (20.2, 50.0, 57.53, 62.05)]
+OLD_RECTS = [(0.50, 12.4, 0.30, 51.1), (0.50, 12.15, 51.1, 67.0), (12.4, 56.62, 0.30, 16.5), (12.15, 16.45, 51.1, 67.0)]
+ADD_RECTS = [(17.1, 55.2, 16.9, 29.69), (17.1, 53.2, 29.69, 50.589), (20.2, 50.0, 50.589, 62.05), (50.0, 53.2, 50.589, 57.33)]
 ATR_RECT = (12.4, 17.1, 16.5, 51.1)
 AUD = (32.875, 50.2, 34.5, 52.5)        # G140: 10 raked rows x 20 seats = 200 (CAMPUSDB capacity)
 UOL = (20.2, 32.8, 43.8, 62.05)         # G014 double-height unit operations lab
