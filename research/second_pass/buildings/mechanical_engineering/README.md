@@ -100,3 +100,29 @@ Material comparison: M02 daylight and M12 evening agree on red/brown masonry, pa
 When modeling is authorized later: preserve the manifest/GIS origin; divide the complex into the source-identified wings; establish each wing's own floor datum and roof zones; lay out distinct lower/middle/upper opening families; treat the two photographed portal types separately; then resolve their depth, stone courses, spandrels, eaves and current accessible approaches. Use retained photographs and plans as evidence, not the first-pass asset as ground truth. The 2015 and 2022 proposals cannot independently establish current exterior details.
 
 Remaining high-impact gaps are the complete wing-by-wing opening counts, current rear/service/court faces, exact connector ownership, roof-height/plane segmentation and current roof services. Record those as unresolved rather than inventing symmetry. Additional searches in this pass prioritized the contractor and Purdue's tour/reopening/plans; no exhaustive search or whole-building readiness is claimed. **Advance to rank 3, Bell Tower, with these follow-up gaps retained**, per the user's instruction to avoid excessive time on one building.
+
+
+## Interior (second pass r03, Rossen batch, 2026-12-07)
+
+Added by the Rossen second-pass agent (conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d) for the exterior-and-interior
+mode of the 2026-12-07 batch. The full note, with plan coordinates, is `interior_layout.md` in this folder; sources are
+indexed as I01-I21 and T01-T04 in `audit/mechanical_engineering/second_pass/reference_index.json`, and
+`audit/mechanical_engineering/second_pass/coverage_matrix.md` maps interior spaces to sources.
+
+- **Plans:** the 2015 MSKTD study's existing plans (basement to fourth floor, to scale; I01-I06) give the
+  pre-renovation rooms, corridors, stairs and the Gatewood atrium voids. Purdue ME's 2025 evacuation plans (I10-I13,
+  schematic) give the post-renovation corridors, the stair behind the historic portal with the elevator beside it,
+  and the exits. Where the plans and the reviewed exterior disagree, the exterior envelope wins and the plan topology
+  is fitted into it (the fits are listed in `interior_layout.md`).
+- **Photos:** Scholer's Gatewood portfolio (I14-I17: atrium, tiered classroom 1130, lab), Purdue ME's 2025 history
+  article (I18-I19: the Heavilon Hall clock on the atrium balcony, the renovated bar) and two Wikimedia Commons
+  images (I20-I21).
+- **Floor levels per wing** (measured on the model against the window rows; floor counts from the plans and
+  exterior): 1932 bar G / F1 / F2 / F3 / attic; Gatewood double-height floor 1 plus floors 2-3, with floor 2 level
+  with the bar's (the direct connection named in the 2025 reopening news, T02); 1929 wing three levels on a raised
+  ground floor over a crawl space; 1942/1948 wing two levels.
+- **Signature spaces:** the Hollander Atrium with its two floor-2 voids and glass rails; the Heavilon Hall clock;
+  the portal hall, switch-back stair and elevator of the 1932 bar; the 1929 project machine shop and dock; Research
+  Lab 1164 (high bay).
+- **Estimates:** room uses inside the bar, the 1942/1948 layout, furniture and equipment everywhere, and the clock's
+  proportions. The basement (I01) is below grade and documented, not modelled (brief 1.5).

@@ -93,11 +93,36 @@ shown closed (the ramp/steps between the levels are not modelled).
 
 ## Uncertainties and things not modelled
 
-- **Basement** (p42) not modelled; the bar's basement windows are backed by a dark plenum.
+- **Basement** (p42): below grade, not modelled (brief 1.5); see "Below grade" below. The bar's low window row
+  belongs to the G level (floor 0.05), so the G rooms, not a plenum, sit behind it.
 - **1929 elevator penthouse**: the plans show the elevator at F3, but no penthouse is visible on the exterior
   references, so the shaft stops under the 1929 roof. The shaft is shortened to v 19.55-21.75 to clear the first NE
   window.
 - **Level changes** between the 1929 wing (1.2/5.0/8.5) and Gatewood/the bar are not modelled (closed doors).
 - **Furniture and equipment** everywhere are generic, linked duplicates; counts and positions are estimates.
-- **First-pass interior**: kept, hidden, in `ME_FirstPass_Interior_Superseded_r03` (parented to the root); 37 of its
-  partitions sat 1.9 m below ground in the base asset and were raised back to z >= 0.
+- **First-pass interior**: kept, hidden, in `ME_FirstPass_Interior_Superseded_r03` (parented to the root). Its
+  transforms are baked into the mesh data, so the 37 slide-12 partitions read back at their documented placement
+  (z 0..3.8, `audit/complete_me/partitions.py`). A first r03 build misread them at z -1.9..1.9: hidden objects are
+  not evaluated, so after a reload their `matrix_world` is identity and checkers placed them at the origin.
+
+## Below grade (not modelled: sp_render ground constraint)
+
+Brief 1.5 (coordinator ruling, 2026-12-07): fully below-grade levels are documented here, not modelled, because
+`sp_render.add_ground()` puts the ground plane at the asset's lowest z.
+
+- **Evidence:** I01, the 2015 MSKTD "Existing Basement Floor Plan" (study p42, to scale 3/32" = 1'-0"). The whole
+  sheet is hatched "Area not included in scope"; room labels carry a `B` prefix (B0xx under the bar and the
+  1942/1948 wing, B1xx under Gatewood). At the posted resolution most individual numbers are illegible, so no room
+  list is given.
+- **Extent by wing (from p42):**
+  - **Gatewood:** a full basement under the whole polygon, subdivided into many B1xx rooms (uses not labelled;
+    probably mechanical and storage: **estimate**).
+  - **1932 bar:** a basement corridor with B0xx rooms down the middle of the bar; two large blocks on either
+    side are marked "UNEXCAVATED".
+  - **1929 wing:** almost entirely "UNEXCAVATED" (one small room at its NW end, near the elevator). This matches
+    the model's raised 1929 ground floor (1.2 m) over a crawl space.
+  - **1942/1948 wing:** B0xx rooms in the NW half, the SE end "UNEXCAVATED".
+- **Depth:** no public section gives it. About one storey (roughly 3.5 m, **estimate**) below the bar's G floor
+  (0.05 m in the model).
+- **Exterior:** no basement-specific features (areaways, light wells) were identified in the exterior references
+  used for this pass, so nothing is modelled for the basement.
