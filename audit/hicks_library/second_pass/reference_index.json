@@ -1,0 +1,143 @@
+{
+  "building_id": "hicks_library",
+  "updated_at": "2026-12-07T08:40:00Z",
+  "frame_note": "Local asset frame: metres, +X east, +Y north, origin = manifest placement origin (campus 88.25, -317.24). The Purdue GIS FID 197 ring is already in this frame (it is the berm-toe outline with four mid-side notches) and is rotated about 0.35-0.4 deg counter-clockwise relative to the axes.",
+  "references": [
+    {
+      "id": "PHYS23_NE",
+      "type": "photo",
+      "title": "Hicks Undergraduate Library exterior (Purdue Physics 'Interactions', Winter 2023)",
+      "url": "https://www.physics.purdue.edu/interactions/images/2023/Hicks-Undergraduate-Library-616x409.jpg",
+      "provider": "Purdue University, Department of Physics and Astronomy",
+      "author": "not stated",
+      "license": "Copyright Purdue University; used here as review reference only",
+      "retrieved": "first-pass audit (file retained in audit/batch2_hicks); re-inspected 2026-12-07",
+      "capture_date": "unknown (published 2023; full summer foliage)",
+      "size_px": [616, 409],
+      "shows": [
+        "NE corner berm: both sloped planes, hip ridge band, diagonal herringbone brick, soldier-course toe edge, light stone block at the hip toe",
+        "EAST face (left in the image): NE berm meeting the box over ~1.5 m, the east recess with dark glazing, bronze mullions and a light soffit band, a brick end pier at the south end of the recess, the north cheek wall of the SE berm and a small dark opening above it",
+        "NORTH face (right in the image): NE berm (~4.6 m along the face), the 17.2 m north recess with dark glazing divided by brick piers, the NW berm and its east cheek wall",
+        "box: dark red-brown brick in running bond, sharp top edge with no visible light coping, plain walls without openings above the recesses",
+        "site: lawn up to the berm toes, paved walks at the far left (east walk) and far right"
+      ],
+      "viewpoint": "On the NE diagonal, roughly 6-8 m from the NE box corner, camera low (about 0.3-1.2 m), heading about 225 deg (looking SW), very wide lens (~86 deg horizontal). Orientation solved from the face lengths: left face = east (1.5 m berm contact, 7.2 m recess, long far berm), right face = north (4.6 m berm contact, 17.2 m recess). Exact pose is fitted in the r01 matched view.",
+      "local_path": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/phys23_ne_corner_616x409.jpg",
+      "used_for": ["massing", "berm form and brick", "recess/soffit/glazing family", "brick colour", "matched view"]
+    },
+    {
+      "id": "LIB17_WEST",
+      "type": "photo",
+      "title": "West entrance to Hicks Undergraduate Library (Purdue Libraries news, 2017-10-13)",
+      "url": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/",
+      "provider": "Purdue Libraries",
+      "author": "not stated",
+      "license": "Copyright Purdue University (not duplicated)",
+      "retrieved": "inspected by the first-pass dossier (H17-WEST-ENTRY); second-pass attempts on 2026-12-07 returned HTTP 502 (182-byte error body), so it could not be re-inspected",
+      "capture_date": "unknown (published 2017-10-13)",
+      "shows": ["west recess: broad dark recessed glazing with a door zone, red-brown brick enclosure, sloped brick surfaces (per the dossier description)"],
+      "viewpoint": "west side, eye level (per caption); exact pose unknown",
+      "local_path": null,
+      "used_for": ["confirms an entrance in the west recess"]
+    },
+    {
+      "id": "ESRI_Z20_Z21",
+      "type": "orthophoto",
+      "title": "Esri World Imagery tiles, zoom 20 and 21 (source imagery Indiana GIO, acquired 2023-02-11 per the dossier's citation-layer response)",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "provider": "Esri World Imagery / Indiana Geographic Information Office",
+      "license": "Esri World Imagery terms (reference use)",
+      "retrieved": "2026-12-07",
+      "capture_date": "2023-02-11 (leaf-off)",
+      "shows": [
+        "pale rectangular roof (white membrane) ~26 x 14 m inside the GIS ring",
+        "darker sloped corner berms between the roof edge and the ring",
+        "paved walks into all four notches; paved plaza between Hicks and Stewart Center to the north; four D-shaped lawns beyond the corners",
+        "no skylights, pyramids, canopy or lightwells"
+      ],
+      "viewpoint": "nadir",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/scratch/aerial_z20.jpg (raw tiles in cache)",
+      "source_copy": "audit/hicks_library/second_pass/sources/esri_aerial_crop_z20.jpg",
+      "used_for": ["roof plan", "site layout", "absence of skylights/canopy"]
+    },
+    {
+      "id": "LIDAR18",
+      "type": "lidar",
+      "title": "Indiana Statewide 3DEP LiDAR 2018, COPC tile in2018_30001885_12",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+      "provider": "Indiana GIO / USGS 3DEP",
+      "license": "public domain",
+      "retrieved": "2026-12-07 (cache)",
+      "capture_date": "2018-04-20",
+      "shows": [
+        "roof field 4.25 m above local grade; parapet top 4.80 m",
+        "roof rectangle edges (ring frame): W -12.996, E 13.047, S -7.473, N 6.274 (median of bins)",
+        "berm heights at the box face 1.47-1.69 m, slopes about 30-35 deg, toes 2.1-2.7 m from the face",
+        "ground returns up to 1.12 m inside the north roof edge (recess depth lower bound); notch floors at grade",
+        "notch cheek positions within ~0.4 m of the GIS ring (except the S-west cheek, see discrepancy D1)"
+      ],
+      "viewpoint": "airborne",
+      "local_path": "audit/hicks_library/second_pass/research/lidar/ (lidar_analysis.json, lidar_refine.json, heightmap.png, sections.png); tools lidar_hicks.py, lidar_refine.py",
+      "used_for": ["heights", "roof edges", "berm slopes", "recess depth lower bound"]
+    },
+    {
+      "id": "GIS_FID197",
+      "type": "footprint",
+      "title": "Purdue GIS BuildingShapesZip4 FID 197 (HIKS)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D197&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "provider": "Purdue University GIS",
+      "license": "public web service",
+      "retrieved": "2026-10-30 (first pass); geometry reused",
+      "shows": ["20-vertex ring = berm toe outline with notches; notch lines lie 0.13-0.31 m inside the roof edge"],
+      "local_path": "research/second_pass/buildings/hicks_library/sources/",
+      "used_for": ["footprint", "berm toe line", "cheek positions"]
+    },
+    {
+      "id": "MASTERPLAN23",
+      "type": "drawing",
+      "title": "Purdue Libraries Master Plan Vol. 2 (Perkins&Will, 2023-09-29), Fig. 4.49 HIKS ground floor and Fig. 4.50 basement test fits",
+      "url": "https://lib.purdue.edu/wp-content/uploads/2024/03/Purdue_Libraries_Master_Plan_Vol2_Full_Doc_2023.09.29_Redacted_sm.pdf",
+      "provider": "Purdue Libraries",
+      "license": "public document",
+      "retrieved": "first-pass audit PDF (audit/batch2_hicks); images extracted 2026-12-07",
+      "shows": ["underground ground floor plan with two stairs marked UP and elevators near the north-centre, leading to the at-grade entrance pavilion (interior; used only to locate the pavilion stair core)"],
+      "local_path": "cache/hicks_library/photos/masterplan/obj00349.jpg",
+      "source_copy": "audit/hicks_library/second_pass/sources/masterplan_hiks_ground_plan.jpg",
+      "used_for": ["context only"]
+    },
+    {
+      "id": "BOT_CHE_2025",
+      "type": "document",
+      "title": "Purdue BOT memo (Aug 2025) and Indiana CHE approval (Sep 2025): HIKS masonry project",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2025/06.%20august/PFC/Memo%20Resolution%20HIKS%20Masonry.pdf",
+      "provider": "Purdue University / Indiana CHE",
+      "license": "public documents",
+      "retrieved": "first-pass audit (audit/batch2_hicks)",
+      "shows": ["four sloped masonry walls (the corner berms); planned mortar/sealant work and metal coverings, construction May-Aug 2026 (completion not verified)"],
+      "local_path": "audit/batch2_hicks/",
+      "used_for": ["confirms four sloped brick berms; post-2026 metal covers not modelled (unverified)"]
+    },
+    {
+      "id": "REN13",
+      "type": "photo",
+      "title": "Hicks 2013 renovation (Purdue news)",
+      "url": "https://www.purdue.edu/newsroom/archive/releases/2013/Q3/purdue-libraries-celebrates-hicks-undergraduate-library-renovation-with-sept.-13-event.html",
+      "provider": "Purdue University News",
+      "shows": ["interior of the underground study floor only"],
+      "local_path": "audit/batch2_hicks/purdue_2013_hicks_renovation.jpg",
+      "used_for": ["not used for the exterior"]
+    },
+    {
+      "id": "BATCH2_RENDERS",
+      "type": "non-evidence",
+      "title": "First-pass batch renders",
+      "local_path": "audit/batch2_hicks/*.png",
+      "used_for": ["not evidence (renders of the old asset)"]
+    }
+  ],
+  "searches_without_result": [
+    "Wikimedia Commons API file search 'Hicks Undergraduate Library', 'Hicks Library Purdue', 'John W. Hicks Undergraduate Library', 'Purdue Hicks library' (2026-12-07): no Hicks photos",
+    "Purdue Libraries 2017 news post: HTTP 502 on 2026-12-07"
+  ]
+}

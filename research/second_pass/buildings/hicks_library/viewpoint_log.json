@@ -1,0 +1,33 @@
+{
+  "building_id": "hicks_library",
+  "updated_at": "2026-12-07T08:45:00Z",
+  "viewpoints": [
+    {
+      "id": "PHYS23_NE",
+      "reference": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg",
+      "faces": ["east (left)", "north (right)", "NE berm (centre)"],
+      "estimated_pose_local": {
+        "position_m": "about (18.0, 10.8, 0.3-1.2) i.e. 6-8 m out from the NE box corner on the diagonal",
+        "heading_deg": 225,
+        "pitch_deg": "slightly up (horizon about 45 px below the image centre)",
+        "horizontal_fov_deg": 86,
+        "status": "estimate from face lengths and perspective; to be refined by the r01 matched-view fit (see r01/comparisons/)"
+      },
+      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/ (planned)"
+    },
+    {
+      "id": "LIB17_WEST",
+      "reference": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/ (not retrievable 2026-12-07)",
+      "faces": ["west recess"],
+      "estimated_pose_local": {"position_m": "west of the west recess, eye level", "heading_deg": 90, "status": "caption only"},
+      "matched_render": null
+    },
+    {
+      "id": "ESRI_Z20_Z21",
+      "reference": "cache/hicks_library/scratch/aerial_z20.jpg",
+      "faces": ["roof", "site"],
+      "estimated_pose_local": {"position_m": "nadir", "heading_deg": 0},
+      "matched_render": "roof view (sp_render 'roof', orthographic)"
+    }
+  ]
+}
