@@ -1,0 +1,19 @@
+{
+  "building_id": "lambertus_hall",
+  "rank": 10,
+  "agent_conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
+  "phase": "building",
+  "current_revision": null,
+  "current_asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T06:25:59Z",
+  "mode": "exterior_and_interior"
+}

@@ -1,0 +1,18 @@
+{
+ "building_id": "lambertus_hall",
+ "frame": "local metres, +X east, +Y north, origin = manifest placement origin; headings in degrees clockwise from north",
+ "generated": "2026-12-07",
+ "viewpoints": [
+  {"ref": "purdue_dedication_2023", "position_local_m": [-28, -58, 1.5], "heading_deg": 30, "lens": "very wide (~16-18 mm full-frame equiv.)", "faces": ["west (S, M, N segments, oblique)", "hinge west face"], "confidence": "approximate (+-8 m, +-10 deg)"},
+  {"ref": "ennead_ext_0007", "position_local_m": [-50, -45, 1.6], "heading_deg": 80, "lens": "normal-wide", "faces": ["west S pier and letters (left edge)", "hinge"], "confidence": "approximate"},
+  {"ref": "bsa_n307", "position_local_m": [-40, -95, 1.6], "heading_deg": 40, "lens": "wide", "faces": ["Dudley (context)"], "confidence": "rough"},
+  {"ref": "brickworks_render_a", "position_local_m": [150, -250, 120], "heading_deg": 320, "lens": "aerial rendering", "faces": ["east face (design intent)", "roof"], "confidence": "rough; rendering"},
+  {"ref": "aerial20_ring", "position_local_m": [8, 0, 1000], "heading_deg": 0, "lens": "vertical ortho (relief displacement east ~2-3 m at roof)", "faces": ["roof"], "confidence": "good"},
+  {"ref": "bsa_n248", "position_local_m": [11.5, -10, 6.2], "heading_deg": 0, "lens": "wide", "faces": ["high bay from the L2 catwalk"], "confidence": "approximate"},
+  {"ref": "bsa_n266", "position_local_m": [4, -26, 1.6], "heading_deg": 0, "lens": "wide", "faces": ["high bay floor looking north"], "confidence": "approximate"},
+  {"ref": "ennead_6866", "position_local_m": [11.5, 20, 6.0], "heading_deg": 180, "lens": "wide", "faces": ["high bay, catwalk, crane"], "confidence": "approximate"},
+  {"ref": "bsa_n290", "position_local_m": [15.0, 0, 1.6], "heading_deg": 270, "lens": "wide", "faces": ["corridor glass wall into the high bay"], "confidence": "approximate"},
+  {"ref": "ennead_int0028", "position_local_m": [15.0, 5, 1.6], "heading_deg": 270, "lens": "wide", "faces": ["corridor glass wall, wood panels"], "confidence": "approximate"}
+ ],
+ "missing_viewpoints": ["north face (any)", "east face (any as-built)", "roof at oblique", "L3-L5 interiors with certain location"]
+}
