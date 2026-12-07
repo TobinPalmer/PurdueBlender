@@ -1,4 +1,20 @@
-# Peirce Hall — second-pass exterior research
+# Peirce Hall (`peirce_hall` / `PRCE`) — second-pass exterior research dossier
+
+**Queue rank:** 34 · **stable ID:** `peirce_hall` · **mode:** `exterior_only` (brief 1.6) · **split research mode:** brief 1.7  
+**Asset:** `modular/buildings/peirce_hall.blend` · **Purdue GIS:** `PRCE` (`FID 216` cached / `FID 506` live `BuildingShapesZip4`, 701 3rd Street)  
+**Updated:** 2026-12-07 · **Status:** Consolidated multi-source exterior dossier (`second_pass_findings.md`, `coverage_matrix.md`, `discrepancy_checklist.md`, `viewpoint_log.json`, `source_register.json`, `research_report.md`).
+
+> **Reconciliation note (2026-12-07):** The authoritative second-pass schedule, LiDAR/ortho measurements, and material references are in **[`second_pass_findings.md`](second_pass_findings.md)**, **[`coverage_matrix.md`](coverage_matrix.md)**, **[`discrepancy_checklist.md`](discrepancy_checklist.md)**, and **`audit/peirce_hall/second_pass/reference_index.json`**. Key corrections superseding the preserved 2026-10-30 single-photo checkpoint below:
+> 1. **`P1` (`P1-ORIG`, `1200×799 px`, `36.5 px/m`) depicts the WEST elevation (`x = -19.65 m`)**, with `Psychological Sciences` (`PSYC`) on the left (north) and `Class of 1950 Lecture Hall` (`CL50`) + the 1-storey louvred SW enclosure on the right (south) — **not** the north elevation, and with **9 bays (`3×3` groups per floor)** rather than 6.
+> 2. **Two distinct facade families** reflect the building's 1934–1935 `1B` (`20'` fireproof concrete/brick high-bay base, `SANBORN-1951` `82B`) + 1980 3rd-floor/projection expansion (`GIS-LIVE` `F01=9.5 ft / F02=26.1 ft / F03=36.6 ft / R=37.0 ft`):
+>    - **Western / central bays** (`West` 9 bays, `North` NW & centre-west `3+3` bays — proven in `PS-SIGN`, `WB-BANNER-2010`, `WB-BLDG1-2002` — `MainS` 3 bays, and `NotchN` west 4 bays): **recessed brick blind panels with pale limestone sills on the 2nd floor**, white `6-over-6` sash on the 3rd floor, and white `3×2`-over-`1` double-hung windows on the ground floor (plus NW service door with wide white surround and upper louvre at `x ≈ -16.5 m`).
+>    - **Eastern bays** (`North-East` 6 bays `3+3` in `SC-SV`, `East` all 9 bays `3+3+3` in `ORTHO-2013` 3-inch leaf-off ortho + `SC-N-FAR`, `NotchN` east 3 bays in `ORTHO-2023` 3-inch ortho, and **`WingE` 3 bays at `y = -7.75, -9.30, -10.85 m` in `ORTHO-2013`**): **real tall white-framed glazed windows on the 2nd floor** below `6-over-6` 3rd-floor windows!
+> 3. **Party walls & south projection:** `North` `x -4.67..+4.67 m` abuts the `PSYC` connector (blank exterior; internal fire doors on F2/F3 per `PSYC OEP-2026`); `WingS` (`y = -12.71 m, x -3.50..+3.74 m`) shares an exact 13-decimal-place GIS edge and `11.02–11.03 m` continuous roof junction with `CL50` (blank party wall, 0 exterior openings); `ProjS` (`y = -9.0 m`, `ORTHO-2023`) and `ProjW` (`x = -10.0 m`, `ORTHO-2005`) are **uniform off-white windowless cladding** (`10.90 m` roof, `11.00 m` edge trim) in front of the continuous `11.35 m` `MainS` parapet.
+> 4. **Interior status (brief 1.6):** `Interior: partial: first-pass interpretive interior kept (floor plates at z 0.35, 3.95, 7.65 reshaped to second-pass outline, schematic stairs, partitions, furniture, and 3rd-floor mural; 12 protruding objects hidden with hide_render). Not reviewed (exterior-only rule of 2026-12-07).`
+
+---
+
+## Preserved 2026-10-30 Checkpoint (Historical Provenance Only)
 
 **Queue rank:** 34 · **stable ID:** `peirce_hall` · **asset owner:** unassigned for modeling  
 **Existing asset reference:** `modular/buildings/peirce_hall.blend` · Purdue GIS FID 216 / PRCE  
