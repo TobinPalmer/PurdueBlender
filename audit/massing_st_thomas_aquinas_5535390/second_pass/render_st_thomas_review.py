@@ -280,8 +280,8 @@ def main():
             ("int_l1_restroom.png", (12.8, -22.2, 1.65), (8.2, -22.4, 1.25), 22.0, 0.18),
             # Level 2 Faith Formation Classroom & Dominican Pastoral Corridor!
             ("int_l2_classroom_office.png", (-13.2, -31.8, 5.45), (-7.2, -26.4, 5.15), 22.0, 0.18),
-            # South Wing Switchback Stairwell (monolithic smooth painted-plaster soffits, oak treads & stainless guardrails!)
-            ("int_south_stairwell.png", (-10.8, -21.2, 5.55), (-13.2, -16.8, 2.35), 22.0, 0.20),
+            # South Wing Switchback Stairwell (monolithic smooth painted-plaster soffits, full headroom, dense-baluster L2 guardrail & U-turn handrails!)
+            ("int_south_stairwell.png", (-11.3, -22.4, 5.55), (-12.7, -17.5, 2.35), 22.0, 0.20),
         ]
         for fname, loc, tgt, lens, exp in int_shots:
             cam = make_camera(scene, fname, loc, tgt, lens=lens)

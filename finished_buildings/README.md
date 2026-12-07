@@ -22,3 +22,5 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Marriott Hall (MRRT) | `massing_marriot_hall_7cd3eb5` | `revision_r04` | 8 |
 | Robert E. Heine Pharmacy Building (RHPH) | `heine_pharmacy` | `revision_r05` | 8 |
 | Helen B. Schleman Hall (SCHM) | `massing_schleman_hall_schm_ad4b05b` | `revision_r05` | 8 |
+| Purdue University Student Health Center (PUSH) | `massing_student_health_center_push_1200c3b` | `revision_r06` | 8 |
+| Krannert Building (KRAN) | `krannert_building` | `revision_r04` | 8 |
