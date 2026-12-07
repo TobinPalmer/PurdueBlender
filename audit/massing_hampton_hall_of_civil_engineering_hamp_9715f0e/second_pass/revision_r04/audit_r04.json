@@ -1,0 +1,223 @@
+{
+  "sha256": "3d8e752473b6a2f613e905ae16acb91033c55ac19422fa1e4a4349a372b69418",
+  "objects": 96,
+  "meshes": 67,
+  "lights": 29,
+  "visible_lights": [],
+  "leaked_objects": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "HAMP_CADScreen_Tex",
+    "HAMP_ConnerLab_Tex",
+    "HAMP_Directory_Tex",
+    "HAMP_LectureScreen_Tex",
+    "HAMP_WoodCommons_Tex"
+  ],
+  "glazing_checked": 3272,
+  "blocked_glazing_count": 4,
+  "blocked_samples": [
+    {
+      "u": 28.99,
+      "v": 29.45,
+      "z": 2.31,
+      "dist": 0.073,
+      "dir": 1.0
+    },
+    {
+      "u": 28.99,
+      "v": 29.45,
+      "z": 2.98,
+      "dist": 0.049,
+      "dir": 1.0
+    },
+    {
+      "u": 3.24,
+      "v": -19.8,
+      "z": 2.31,
+      "dist": 0.073,
+      "dir": 1.0
+    },
+    {
+      "u": 3.24,
+      "v": -19.8,
+      "z": 3.13,
+      "dist": 0.049,
+      "dir": 1.0
+    }
+  ],
+  "true_2d_diff_mat_coplanar_total": 1248,
+  "coplanar_top": {
+    "HAMP_Ext_limestone:HAMP_Limestone vs HAMP_Ext_plaster_wall:HAMP_Int_Plaster_WarmWhite": 793,
+    "HAMP_Int_oak_wood:HAMP_Int_Oak_Warm vs HAMP_Int_seat_burgundy:HAMP_Int_Audit_Seat": 77,
+    "HAMP_Ext_limestone:HAMP_Limestone vs HAMP_Int_concrete_struct:HAMP_Concrete_Structural": 53,
+    "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite": 45,
+    "HAMP_Int_alum_white:HAMP_Alum_White vs HAMP_Int_led_linear:HAMP_Emit_LED_Linear": 37,
+    "HAMP_Ext_alum_white:HAMP_Alum_White vs HAMP_Ext_glass:HAMP_Glass_Architectural": 28,
+    "HAMP_Int_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_terrazzo:HAMP_Int_Terrazzo_Lobby": 24,
+    "HAMP_Int_alum_white:HAMP_Alum_White vs HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite": 15,
+    "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_seat_burgundy:HAMP_Int_Audit_Seat": 12,
+    "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker": 10,
+    "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_terrazzo:HAMP_Int_Terrazzo_Lobby": 10,
+    "HAMP_Ext_sedum_green:HAMP_GreenRoof_Sedum vs HAMP_Ext_sedum_olive:HAMP_GreenRoof_MossOlive": 10,
+    "HAMP_Int_lab_epoxy:HAMP_Int_Lab_EpoxyFloor vs HAMP_Int_terrazzo:HAMP_Int_Terrazzo_Lobby": 10,
+    "HAMP_Int_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Int_oak_wood:HAMP_Int_Oak_Warm": 9,
+    "HAMP_Int_steel_dark:HAMP_Steel_Dark_LoadFrame vs HAMP_Int_terrazzo:HAMP_Int_Terrazzo_Lobby": 8,
+    "HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite vs HAMP_Int_steel_dark:HAMP_Steel_Dark_LoadFrame": 8,
+    "HAMP_Int_steel_dark:HAMP_Steel_Dark_LoadFrame vs HAMP_Int_steel_galv:HAMP_Steel_Galv_HVAC": 8,
+    "HAMP_Int_accent_teal:HAMP_Int_Accent_Teal vs HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate": 6,
+    "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_terrazzo:HAMP_Int_Terrazzo_Lobby": 5,
+    "HAMP_Int_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite": 5
+  },
+  "coplanar_samples": [
+    {
+      "pair": "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Int_laminate_white:HAMP_Int_Table_White",
+      "u": 22.82,
+      "v": 11.19,
+      "z": 0.92,
+      "ov": [
+        3.607,
+        5.283
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Int_laminate_white:HAMP_Int_Table_White",
+      "u": 22.82,
+      "v": 11.19,
+      "z": 0.92,
+      "ov": [
+        4.708,
+        0.89
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.03,
+      "v": -34.08,
+      "z": 2.95,
+      "ov": [
+        2.233,
+        2.721
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.03,
+      "v": -34.08,
+      "z": 2.95,
+      "ov": [
+        2.233,
+        2.721
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 4.65,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.189,
+        0.047
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 4.65,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.057,
+        0.155
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.4,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.073,
+        0.142
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.4,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.204,
+        0.034
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.4,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.189,
+        0.047
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 12.4,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.057,
+        0.155
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 21.47,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.073,
+        0.142
+      ]
+    },
+    {
+      "pair": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "u": 21.47,
+      "v": -22.04,
+      "z": 2.95,
+      "ov": [
+        0.204,
+        0.034
+      ]
+    },
+    {
+      "pair": "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_oak_wood:HAMP_Int_Oak_Warm",
+      "u": -17.3,
+      "v": -27.93,
+      "z": 0.948,
+      "ov": [
+        4.413,
+        1.651
+      ]
+    },
+    {
+      "pair": "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_seat_burgundy:HAMP_Int_Audit_Seat",
+      "u": -17.3,
+      "v": -27.93,
+      "z": 0.948,
+      "ov": [
+        0.366,
+        0.422
+      ]
+    },
+    {
+      "pair": "HAMP_Int_carpet_gray:HAMP_Int_Carpet_Slate vs HAMP_Int_seat_burgundy:HAMP_Int_Audit_Seat",
+      "u": -17.3,
+      "v": -27.93,
+      "z": 0.948,
+      "ov": [
+        0.366,
+        0.422
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "asset_sha256": "ec33d21912236048ee81f48d8a8c8bd9b189e99dfd17ef6cb28c00deb7ce8b62",
+  "expected_collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "collection_found": true,
+  "object_count": 100,
+  "mesh_count": 70,
+  "light_count": 30,
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 281863,
+  "total_faces": 208228,
+  "bounds_min": [
+    -142.3349,
+    259.9254,
+    0.0
+  ],
+  "bounds_max": [
+    -38.421,
+    370.5708,
+    20.65
+  ],
+  "size_m": [
+    103.914,
+    110.6454,
+    20.65
+  ],
+  "packed_images": [
+    "HAMP_CADScreen_Tex",
+    "HAMP_ConnerLab_Tex",
+    "HAMP_Directory_Tex",
+    "HAMP_LectureScreen_Tex",
+    "HAMP_WoodCommons_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 3308,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
