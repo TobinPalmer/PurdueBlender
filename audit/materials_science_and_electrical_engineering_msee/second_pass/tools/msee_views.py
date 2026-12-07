@@ -194,6 +194,8 @@ VIEWS = {
     'm_M04': dict(cam=(0, -D - 22, 1.6), tgt=(0, -D, 5.0), lens=26, sun=SW_SUN, exp=-0.4),
     'm_M05': dict(cam=(-38.8, -85.6, 1.6), tgt=(-8, -D, 6.0), lens=32, sun=SW_SUN, exp=-0.4),
     'm_DD19': dict(cam=(0, -D - 130, 1.6), tgt=(0, -D, 7.0), lens=50, sun=SW_SUN, exp=-0.4),
+    # EARCHIVES_PB1137 (cache only): the fanlight seen from inside, 2F gallery height, looking SW
+    'm_PB1137': dict(cam=(0.0, -9.0, 7.9), tgt=(0.0, -D, 6.6), lens=32, sun=SW_SUN, exp=0.4, interior=True),
     # orthographic elevations (each face lit square-on)
     'e_SW': dict(cam=(0, -D - 100, 9.6), tgt=(0, -D, 9.6), ortho=82, aspect=0.34, sun=SW_SUN, exp=-0.4),
     'e_NE': dict(cam=(0, D + 100, 9.6), tgt=(0, D, 9.6), ortho=82, aspect=0.34, sun=(50, 35), exp=-0.4),
