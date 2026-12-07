@@ -1,0 +1,26 @@
+{
+  "total_same_facing_coplanar_overlaps": 1,
+  "different_material_overlaps": 1,
+  "top_different_material": [
+    {
+      "obj1": "ST_Ext_Brick",
+      "mat1": "ST_Purdue_Brick",
+      "obj2": "ST_Ext_Brown_Shingle_Roofs",
+      "mat2": "ST_Brown_Roof_Shingles",
+      "same_material": false,
+      "area_m2": 3.6595,
+      "delta_d_m": 0.00144,
+      "normal": [
+        -0.528,
+        0.0,
+        0.849
+      ],
+      "sample_center": [
+        -13.6,
+        29.21,
+        11.25
+      ]
+    }
+  ],
+  "top_same_material": []
+}
