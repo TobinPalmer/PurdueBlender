@@ -93,10 +93,10 @@ def build(A, L):
 
     # ---- Louvred gablet dormers ---------------------------------------------------------------
     for k, y in enumerate((17.3, 26.3)):
-        L.dormer(A, f'DormerSE{k}', 21.28, y, (1, 0), w=1.3, h=1.1, z0=10.45, depth=1.9)
+        L.gablet(A, f'DormerSE{k}', 21.03, y, (1, 0), z0=10.52)
     for k, y in enumerate((14.0, 26.0)):
-        L.dormer(A, f'DormerSW{k}', 5.30, y, (-1, 0), w=1.3, h=1.1, z0=10.45, depth=1.9)
+        L.gablet(A, f'DormerSW{k}', 5.54, y, (-1, 0), z0=10.52)
     for k, y in enumerate((51.0, 61.5)):
-        L.dormer(A, f'DormerME{k}', XE - 0.07, y, (1, 0), w=1.3, h=1.15, z0=10.65, depth=1.9)
+        L.gablet(A, f'DormerME{k}', XE - 0.32, y, (1, 0), z0=10.75)
     for k, y in enumerate((48.0, 58.5, 69.0)):
-        L.dormer(A, f'DormerMW{k}', 14.22, y, (-1, 0), w=1.3, h=1.15, z0=10.65, depth=1.9)
+        L.gablet(A, f'DormerMW{k}', 14.47, y, (-1, 0), z0=10.75)

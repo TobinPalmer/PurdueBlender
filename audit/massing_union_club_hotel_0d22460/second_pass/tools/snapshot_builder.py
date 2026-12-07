@@ -2,7 +2,7 @@
 
 usage: python audit/massing_union_club_hotel_0d22460/second_pass/tools/snapshot_builder.py rNN
 Copies modular/buildings/build_<id>_second_pass.py -> modular/buildings/build_<id>_rNN.py and
-modular/buildings/second_pass/build_<id>_{lib,partA,partB,partC}.py -> ..._rNN_{part}.py, with
+modular/buildings/second_pass/build_<id>_{lib,partA,partB,partC,partD}.py -> ..._rNN_{part}.py, with
 the module imports in the main copy pointed at the frozen parts. Prints SHA-256 of each copy.
 """
 import hashlib
@@ -12,7 +12,7 @@ import sys
 BID = 'massing_union_club_hotel_0d22460'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-PARTS = ['lib', 'partA', 'partB', 'partC']
+PARTS = ['lib', 'partA', 'partB', 'partC', 'partD']
 
 
 def main():

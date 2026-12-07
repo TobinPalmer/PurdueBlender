@@ -1,7 +1,8 @@
 """Union Club Hotel second pass, builder part A (research-local metres, z = 0 at grade).
 
 South half of the hotel: S_body, south end + canted bay, block A (PMU junction), C link,
-D and F bays, E_part (one-storey east wing), entrance vestibule and the porte-cochere.
+D and F bays, E_part (one-storey east wing) and the entrance vestibule. The porte-cochere moved
+to part D in r02.
 Spec and evidence: audit/massing_union_club_hotel_0d22460/second_pass/build_plan.md,
 reference_index.json, research/second_pass/buildings/<id>/lidar_roof_heights.json.
 Positions marked (est.) in build_plan.md are estimated from photos, not measured.
@@ -91,7 +92,7 @@ def build(A, L):
     _BOX = K.bm_box_oriented
     build_south(A, L, K)
     build_east(A, L, K)
-    build_porte(A, L, K)
+    # the porte-cochere moved to part D in r02 (refit to the GIS ring and photo heights)
 
 
 def build_south(A, L, K):
@@ -150,9 +151,11 @@ def build_south(A, L, K):
     pairs(L, W, [(22.7, 10.59)], floors=(F2, F3), lw=0.62, gap=0.18)
     singles(L, W, [(22.0, 8.68)], w=0.7)
     W.build()
-    L.gable_roof(A, 'DBay', (22.55, 10.59), (17.0, 10.59), 1.91, 10.0, 12.8, ov_side=0.12)
-    L.gable_wall(A, 'DBayE', (22.7, 8.68), (22.7, 12.5), 9.4, 10.0, 13.05, thick=0.4,
-                 bands=((10.85, 0.15),))
+    L.gable_roof(A, 'DBay', (22.55, 10.59), (17.0, 10.59), 1.91, 10.0, 12.55, ov_side=0.12)
+    # MARR-EXT-02 (fitted camera): coping springs from kneelers on the shoulder band at ~10.85,
+    # inner band at ~11.6, coping top ~12.8 (LiDAR 12.8).
+    L.gable_wall(A, 'DBayE', (22.7, 8.68), (22.7, 12.5), 9.4, 10.9, 12.62, thick=0.4,
+                 bands=((10.75, 0.15), (11.6, 0.12)))
 
     # ---- F bay (shallow gabled projection at the north end of the courtyard face) -------------
     W = K.Wing(A, 'FBay', rectp(21.33, 34.1, 21.65, 37.9), 0, EAVE)
@@ -204,52 +207,13 @@ def build_east(A, L, K):
     L.string_course(W, 0.0, 0.45, proj=0.05)
     L.string_course(W, 3.05, 0.25, proj=0.10)
     L.win(W, 31.6, 11.05, 0.0, 2.0, 2.7, mull=(2, 1), transom=2.2, door=True)
-    L.win(W, 33.0, 14.38, 0.0, 2.0, 2.6, mull=(2, 1), transom=2.15, door=True)
-    for y in (12.4, 16.35):
-        L.win(W, 33.0, y, 0.6, 0.9, 2.0, mull=(1, 2))
+    # east face (under the porte): entrance doors at the south end beside the SW pier and one
+    # window at the north end (MARR-EXT-01, MARR-EXT-02, 2020; door y ~12.0-13.7 est.)
+    L.win(W, 33.0, 12.85, 0.0, 1.7, 2.7, mull=(2, 1), transom=2.2, door=True)
+    L.win(W, 33.0, 16.1, 0.75, 1.3, 1.9, mull=(2, 2))
     W.build()
     L.gable_roof(A, 'Vestibule', (33.0, 14.38), (27.5, 14.38), 3.33, 3.4, 6.5, ov_side=0.25)
+    L.gable_wall(A, 'VestE', (33.0, 11.05), (33.0, 17.71), 3.3, 3.4, 6.5, thick=0.3, coping=False,
+                 kneeler=False)
     K.box(A, 'VestCanopy', rectp(30.3, 9.85, 32.9, 11.1), 3.0, 3.35, 'stone')
 
-
-def build_porte(A, L, K):
-    """Brick-and-limestone porte-cochere: four piers, lettered limestone beam, gabled roof."""
-    st = bmesh.new()
-    br = bmesh.new()
-    piers = [(39.85, 10.6, 3.0), (39.85, 17.15, 3.0), (33.0, 10.6, 5.35), (33.0, 17.15, 5.35)]
-    for x0, y0, ztop in piers:
-        K.bm_prism(br, rectp(x0, y0, x0 + 0.85, y0 + 0.85), 0.3, ztop)
-        pp = rectp(x0 - 0.05, y0 - 0.05, x0 + 0.9, y0 + 0.9)
-        K.bm_prism(st, pp, 0.0, 0.3)
-        K.bm_prism(st, pp, 1.05, 1.25)
-    for x0, y0, ztop in piers[2:]:
-        K.bm_prism(st, rectp(x0 - 0.06, y0 - 0.06, x0 + 0.91, y0 + 0.91), 5.35, 5.5)
-    K.bm_prism(st, rectp(39.85, 10.6, 40.8, 18.0), 3.0, 3.25)          # east lintel
-    K.bm_prism(st, rectp(33.85, 10.6, 40.2, 11.1), 4.05, 5.35)         # south (lettered) beam
-    K.bm_prism(st, rectp(33.85, 17.5, 40.2, 18.0), 4.05, 5.35)         # north beam
-    K.bm_prism(st, rectp(33.0, 11.45, 33.5, 17.15), 4.05, 5.35)        # west beam
-    K.bm_prism(st, rectp(33.8, 10.5, 40.2, 11.18), 5.2, 5.36)          # eave caps
-    K.bm_prism(st, rectp(33.8, 17.42, 40.2, 18.1), 5.2, 5.36)
-    L.add(A, 'PortePiers', br, 'brick')
-    L.add(A, 'PorteStone', st, 'stone')
-    K.box(A, 'PorteSoffit', rectp(33.5, 11.1, 40.2, 17.5), 4.0, 4.06, 'soffit')
-    L.gable_roof(A, 'Porte', (40.4, 14.3), (33.1, 14.3), 3.7, 5.35, 8.0, ov_side=0.25)
-    L.gable_wall(A, 'PorteE', (40.75, 10.6), (40.75, 18.0), 3.25, 5.35, 8.35, thick=0.55,
-                 bands=((4.55, 0.2), (6.6, 0.15)))
-    L.gable_wall(A, 'PorteW', (33.0, 18.0), (33.0, 10.6), 5.0, 5.35, 8.35, thick=0.45)
-    L.text_mesh(A, 'PorteE_Letters', 'UNION CLUB HOTEL', (40.765, 14.3, 3.65), (90, 0, 90), size=0.34,
-                extrude=0.012, mat='metal')
-    L.text_mesh(A, 'PorteS_Letters', 'UNION CLUB HOTEL', (37.0, 10.588, 4.70), (90, 0, 0), size=0.40,
-                extrude=0.012, mat='metal')
-    # box lanterns bracketed to the south face of the lettered beam, one at each end, centred
-    # on the lettering line (MARR-EXT-01, MARR-EXT-02, SHIEL-EXT)
-    rod = bmesh.new()
-    s = 0.36
-    for x in (34.3, 39.45):
-        yc = 10.6 - 0.08 - s / 2
-        L.lantern(A, f'PorteLantern{int(x)}', x, yc, 4.30, s)
-        K.bm_prism(rod, rectp(x - 0.03, yc + s / 2 - 0.01, x + 0.03, 10.6), 4.58, 4.64)   # bracket arm
-        K.bm_prism(rod, rectp(x - 0.07, 10.575, x + 0.07, 10.6), 4.45, 4.78)              # back plate
-    K.bm_prism(rod, rectp(40.75, 14.28, 40.95, 14.32), 4.62, 4.66)     # wall-lamp bracket
-    L.add(A, 'PorteLampRods', rod, 'metal')
-    L.lantern(A, 'PorteE_Lamp', 40.97, 14.3, 4.15, 0.26)

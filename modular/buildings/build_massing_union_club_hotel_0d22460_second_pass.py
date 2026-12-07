@@ -5,7 +5,7 @@ Run through the batch wrapper (Blender 5.2.3 LTS, background, factory startup):
       --python modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py -- --base <r00 .blend>
 
 Opens the first-pass asset (verified by SHA-256), removes the old exterior meshes, rebuilds
-the exterior from the second-pass parts (modular/buildings/second_pass/..._partA/B/C.py on
+the exterior from the second-pass parts (modular/buildings/second_pass/..._partA/B/C/D.py on
 top of ..._lib.py and the shared scripts/second_pass/sp_kit.py), adds an identity AssetRoot,
 turns the GIS footprint object into a thin slab, drops Blender's machine-specific
 grease-pencil brush library link, and saves modular/buildings/massing_union_club_hotel_0d22460.blend.
@@ -41,13 +41,18 @@ RING = [(4.55, 76.74), (4.55, 78.57), (0.04, 78.59), (0.0, 115.22), (6.55, 115.2
 
 
 def args():
+    """--base <r00 .blend> (required); --out <.blend> (optional, default: the asset path; used for
+    test builds into the cache while a review of the committed asset is running)."""
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     base = None
+    out = ASSET
     if '--base' in a:
         base = a[a.index('--base') + 1]
+    if '--out' in a:
+        out = a[a.index('--out') + 1]
     if not base:
-        raise SystemExit('usage: ... -- --base <first-pass r00 .blend>')
-    return os.path.abspath(base)
+        raise SystemExit('usage: ... -- --base <first-pass r00 .blend> [--out <.blend>]')
+    return os.path.abspath(base), os.path.abspath(out)
 
 
 def sha256(p):
@@ -174,7 +179,7 @@ def scrub_paths():
 
 
 def main():
-    base = args()
+    base, out = args()
     got = sha256(base)
     if got != BASE_SHA:
         raise SystemExit(f'base SHA mismatch: {got}')
@@ -183,9 +188,10 @@ def main():
     PA = importlib.import_module('build_massing_union_club_hotel_0d22460_partA')
     PB = importlib.import_module('build_massing_union_club_hotel_0d22460_partB')
     PC = importlib.import_module('build_massing_union_club_hotel_0d22460_partC')
+    PD = importlib.import_module('build_massing_union_club_hotel_0d22460_partD')
 
     A = L.K.Asset(base, BID, keep_regex='^' + FOOTPRINT + '$', prefix='UCH')
-    A.path = ASSET
+    A.path = out
     linked_tmp = ensure_in_view_layer(A.col)
     if A.root is None:
         root = bpy.data.objects.new('AssetRoot', None)
@@ -199,6 +205,7 @@ def main():
     PA.build(A, L)
     PB.build(A, L)
     PC.build(A, L)
+    PD.build(A, L, L.K)
 
     T = Matrix.Translation(OFF)
     for ob in A.col.all_objects:

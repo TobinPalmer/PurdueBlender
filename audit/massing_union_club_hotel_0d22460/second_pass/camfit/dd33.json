@@ -1,0 +1,24 @@
+{
+ "photo": "audit/massing_union_club_hotel_0d22460/second_pass/sources/commons_DD33_2012_porte_cochere_east.jpg",
+ "note": "DD33 (Wikimedia Commons, 2012, face-on east view of the porte-cochere). Image points on the 2048x1415 frame; model points research-local metres, heights = r02 decisions.",
+ "W": 2048, "H": 1415,
+ "pts": [
+  [551, 1240, 40.71, 11.08, 0.0, 1.0, "SE pier base"],
+  [1505, 1240, 40.71, 17.71, 0.0, 1.0, "NE pier base"],
+  [548, 855, 40.76, 11.03, 2.87, 1.0, "lintel bottom SE"],
+  [1508, 855, 40.76, 17.76, 2.87, 1.0, "lintel bottom NE"],
+  [548, 527, 40.76, 11.03, 5.14, 1.0, "band3 top SE"],
+  [1508, 527, 40.76, 17.76, 5.14, 1.0, "band3 top NE"],
+  [1028, 140, 40.74, 14.395, 7.88, 1.0, "apex coping top"],
+  [725, 1120, 33.72, 11.08, 0.75, 0.5, "SW pier E face S edge, band"],
+  [1290, 1120, 33.72, 17.71, 0.75, 0.5, "NW pier E face N edge, band"]
+ ],
+ "init": {"x": [44, 90], "y": [10, 19], "z": [-1, 4], "heading": [260, 280], "hfov": [25, 70]},
+ "restarts": 300,
+ "check": [
+  [40.80, 12.05, 3.54, "pole S base"],
+  [42.42, 12.05, 6.13, "pole S top lean32"],
+  [40.80, 16.70, 3.54, "pole N base"],
+  [42.42, 16.70, 6.13, "pole N top lean32"]
+ ]
+}

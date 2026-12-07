@@ -23,9 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 
 VIEWS = {
-    # MARR-EXT-02 (Marriott dusk photo, elevated from the east across State Street); camera
-    # from viewpoint_log.json (the camfit solution was rejected as implausible)
-    'marr02': dict(loc=(65.0, 4.0, 12.0), heading=265.0, pitch=-9.0, hfov=60.0, aspect=902 / 1600),
+    # MARR-EXT-02 (Marriott dusk photo, 2000x1128, verticals corrected): level camera fitted with
+    # camfit2.py to 9 image/model points (second_pass/camfit/marr02.json, rms 8.2 px)
+    'marr02': dict(loc=(63.21, 3.26, 3.61), heading=290.54, pitch=0.0, hfov=58.40, aspect=1128 / 2000,
+                   shift_y=0.0636),
     # MARR-EXT-01 style: eye level from the south-east on the drive
     'se_eye': dict(loc=(62.0, -22.0, 1.7), heading=305.0, pitch=4.0, hfov=62.0, aspect=0.62),
     # porte-cochere close view from the east
@@ -43,9 +44,10 @@ VIEWS = {
     'marr01': dict(loc=(46.0, 2.0, 1.7), heading=343.0, pitch=0.0, hfov=62.0, aspect=1129 / 2000, shift_y=0.188),
     # SHIEL-EXT (1440x600 crop) from the hotel drive south of the porte-cochere (approximate)
     'shiel': dict(loc=(36.0, -18.0, 1.7), heading=352.0, pitch=0.0, hfov=58.0, aspect=600 / 1440, shift_y=0.06),
-    # COMMONS-DD33 (2000x1381, level, verticals corrected): porte-cochere east gable face-on;
-    # scale 131.7 px/m at x = 40.75 if the apex is 8.05 m (LiDAR) -> f/D, D taken as 19.25 m
-    'dd33': dict(loc=(60.0, 14.3, 1.7), heading=270.0, pitch=0.0, hfov=43.0, aspect=1381 / 2000, shift_y=0.148),
+    # COMMONS-DD33 (2048x1415, level, verticals corrected): porte-cochere east gable face-on;
+    # level camera fitted with camfit2.py to 9 points (second_pass/camfit/dd33.json, rms 9.7 px)
+    'dd33': dict(loc=(51.48, 14.14, 1.25), heading=271.11, pitch=0.0, hfov=67.92, aspect=1415 / 2048,
+                 shift_y=0.1803),
 }
 
 

@@ -89,6 +89,15 @@ def setup_materials(A):
         'soffit': K.mat_plain(p + '_Soffit', (0.65, 0.62, 0.55), 0.7),
         'louvre': K.mat_plain(p + '_Louvre', (0.07, 0.07, 0.07), 0.6, 0.3),
         'lamp': K.mat_plain(p + '_LampGlass', (0.85, 0.78, 0.55), 0.3),
+        'alu': K.mat_plain(p + '_Aluminium', (0.72, 0.72, 0.72), 0.3, 1.0),
+        'bronze': K.mat_plain(p + '_DarkBronze', (0.10, 0.07, 0.045), 0.5, 0.4),
+        'panel': K.mat_plain(p + '_SlateGreyPanel', (0.15, 0.17, 0.20), 0.6),
+        'flag_red': K.mat_plain(p + '_FlagRed', (0.50, 0.04, 0.06), 0.8),
+        'flag_white': K.mat_plain(p + '_FlagWhite', (0.80, 0.80, 0.78), 0.8),
+        'flag_navy': K.mat_plain(p + '_FlagNavy', (0.02, 0.035, 0.16), 0.8),
+        'flag_blue': K.mat_plain(p + '_FlagBlue', (0.04, 0.12, 0.50), 0.8),
+        'flag_gold': K.mat_plain(p + '_FlagGold', (0.72, 0.52, 0.16), 0.8),
+        'flag_black': K.mat_plain(p + '_FlagBlack', (0.02, 0.02, 0.02), 0.8),
     })
     return A.mats
 
@@ -355,6 +364,40 @@ def dormer(A, name, x, y, facing, w=1.3, h=1.25, z0=10.45, depth=1.9, pitch=50, 
     # small gable roof over the dormer
     gable_roof(A, name + '_Dormer', c, c - f * depth, hw, z0 + h, zr, ov_side=0.14, ov0=0.1, ov1=0.0, th=0.08,
                mat=mat)
+
+
+def gablet(A, name, x, y, facing, w=2.3, rise=1.12, z0=10.52, depth=1.5, lv=(0.64, 0.48), mat='slate'):
+    """Low triangular louvred gablet (MARR-EXT-02 crop): slate-grey triangular front with dark
+    bronze raking trim and a small cream louvre at its base; the ridge dies into the main slope.
+    (x, y): centre of the front base line; facing: outward unit (fx, fy)."""
+    f = Vector(facing).normalized()
+    t = Vector((-f.y, f.x))
+    c = Vector((x, y))
+    a = c - t * (w / 2)
+    hw = w / 2
+    zr = z0 + rise
+    k = rise / hw
+    bmx = bmesh.new()
+    K.bm_profile_extrude(bmx, a, t, f, [(0, z0), (w, z0), (hw, zr)], -depth, 0.0, 0)
+    add(A, name + '_Gablet', bmx, 'panel')
+    tr = bmesh.new()
+    e, vt = 0.05, 0.13 * math.sqrt(1 + k * k)
+    zb = z0 - e * k
+    K.bm_profile_extrude(tr, a, t, f, [(-e, zb), (vt / k - e, zb), (hw, zr - vt), (hw, zr)], -0.03, 0.05, 0)
+    K.bm_profile_extrude(tr, a, t, f, [(w + e, zb), (hw, zr), (hw, zr - vt), (w + e - vt / k, zb)], -0.03, 0.05, 0)
+    _box(tr, a, t, f, -e, w + e, z0 - 0.08, z0 + 0.04, -0.03, 0.05)
+    lw, lh = lv
+    _box(tr, a, t, f, hw - lw / 2 - 0.05, hw + lw / 2 + 0.05, z0 + 0.04, z0 + 0.14 + lh, -0.02, 0.04)
+    add(A, name + '_GabletTrim', tr, 'bronze')
+    sl = bmesh.new()
+    _box(sl, a, t, f, hw - lw / 2, hw + lw / 2, z0 + 0.09, z0 + 0.09 + lh, -0.04, 0.045)
+    add(A, name + '_GabletRecess', sl, 'dark')
+    sl = bmesh.new()
+    for i in range(5):
+        zz = z0 + 0.12 + i * (lh - 0.06) / 5
+        _box(sl, a, t, f, hw - lw / 2, hw + lw / 2, zz, zz + 0.045, -0.02, 0.06)
+    add(A, name + '_GabletLouvre', sl, 'frame')
+    gable_roof(A, name + '_Gablet', c + f * 0.08, c - f * depth, hw, z0, zr, ov_side=0.08, th=0.06, mat=mat)
 
 
 def crenellate(A, name, poly, z0, z1, thick=0.4, merlon=0.9, crenel=0.6, cz=None, coping=0.08, mat='brick'):
