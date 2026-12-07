@@ -1,0 +1,134 @@
+{
+  "east_north": {
+    "pano": "_XZ_5vmQS2b_cCCi6OcLnw",
+    "coord": [
+      "40.432641609219637",
+      "-86.916709211965909"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "east_mid": {
+    "pano": "owDGANuPPEj9rt1SLOxJCQ",
+    "coord": [
+      "40.432385309844229",
+      "-86.916699960377073"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "east_south": {
+    "pano": "iqfuyo1UblPZP5SD6pvlrQ",
+    "coord": [
+      "40.432097239061314",
+      "-86.91669047940816"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "ne_corner": {
+    "pano": "T_bRolL9gSSz-iVnwEofjQ",
+    "coord": [
+      "40.432819586350512",
+      "-86.9167696148577"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "se_corner": {
+    "pano": "m6sSk0pDftD03rk7P_BAQQ",
+    "coord": [
+      "40.431888583254164",
+      "-86.916758604715966"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "north_end": {
+    "pano": "sNCI_5DdnoWWMVmTzv3onA",
+    "coord": [
+      "40.432897317140345",
+      "-86.91697957166302"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "west_mid": {
+    "pano": "owDGANuPPEj9rt1SLOxJCQ",
+    "coord": [
+      "40.432385309844229",
+      "-86.916699960377073"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "west_south": {
+    "pano": "iqfuyo1UblPZP5SD6pvlrQ",
+    "coord": [
+      "40.432097239061314",
+      "-86.91669047940816"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "stadium_se": {
+    "pano": "M94D8cLoCrAw_npeP96OVg",
+    "coord": [
+      "40.431713975381236",
+      "-86.9166848214097"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "nw_corner": {
+    "pano": "9KLSOPe1Lm5xZUihAViFFQ",
+    "coord": [
+      "40.432902767183933",
+      "-86.917228368530075"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "courtyard_n": {
+    "pano": "whWrUZdTgM2iPBfAFES7PQ",
+    "coord": [
+      "40.432905909389547",
+      "-86.9173494787719"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  },
+  "sw_corner": {
+    "pano": "qok_ipp79PEb4HHfr2VYcw",
+    "coord": [
+      "40.431799697217066",
+      "-86.9166870387335"
+    ],
+    "date": [
+      "2023",
+      "7"
+    ]
+  }
+}
