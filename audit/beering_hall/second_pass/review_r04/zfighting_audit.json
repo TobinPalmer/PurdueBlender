@@ -1,0 +1,483 @@
+{
+  "same_facing_exterior_total": 1776,
+  "same_facing_interior_total": 1945,
+  "exterior_pairs": {
+    "BRNG_Brick_Main <-> BRNG_Bronze_Frame": 757,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Rough": 498,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Smooth": 99,
+    "BRNG_Brick_Main <-> BRNG_Eave_Dark": 88,
+    "BRNG_Brick_Main <-> BRNG_Roof_Membrane": 79,
+    "BRNG_Limestone_Rough <-> BRNG_Limestone_Smooth": 59,
+    "BRNG_Brick_Main <-> BRNG_Spandrel_Dark": 49,
+    "BRNG_Bronze_Frame <-> BRNG_Rotunda_White": 40,
+    "BRNG_Brick_Main <-> BRNG_Gutter_White": 18,
+    "BRNG_Brick_Main <-> BRNG_Roof_Tile": 16,
+    "BRNG_Bronze_Frame <-> BRNG_Precast_Penthouse": 16,
+    "BRNG_Precast_Penthouse <-> BRNG_Roof_Membrane": 15,
+    "BRNG_Gutter_White <-> BRNG_Precast_Penthouse": 15,
+    "BRNG_Bronze_Frame <-> BRNG_Glass_Clear": 15,
+    "BRNG_Bronze_Frame <-> BRNG_Sign_Dark": 6,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Limestone_Smooth": 5,
+    "BRNG_Eave_Dark <-> BRNG_Roof_Tile": 1
+  },
+  "interior_pairs": {
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Wood_Oak": 724,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Wall_Plaster": 657,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Wall_Plaster": 192,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wood_Cherry": 69,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Stainless": 56,
+    "BRNG_Int_Terrazzo <-> BRNG_Int_Wall_Plaster": 41,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wall_Plaster": 29,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Terrazzo": 25,
+    "BRNG_Brick_Main <-> BRNG_Int_Terrazzo": 16,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Wood_Cherry": 16,
+    "BRNG_Int_Terrazzo_Accent <-> BRNG_Int_Wall_Plaster": 14,
+    "BRNG_Int_Light_Panel <-> BRNG_Int_Wall_Plaster": 14,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Smooth": 12,
+    "BRNG_Int_Concrete <-> BRNG_Int_Terrazzo": 10,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Whiteboard": 10,
+    "BRNG_Brick_Main <-> BRNG_Int_Wood_Cherry": 9,
+    "BRNG_Int_Carpet_Office <-> BRNG_Precast_Penthouse": 7,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Terrazzo_Accent": 6,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wood_Oak": 6,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Concrete": 6,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Terrazzo_Accent": 4,
+    "BRNG_Int_Wall_Accent <-> BRNG_Int_Wood_Oak": 4,
+    "BRNG_Int_Terrazzo <-> BRNG_Limestone_Smooth": 2,
+    "BRNG_Brick_Main <-> BRNG_Int_Wall_Accent": 2,
+    "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster": 2,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Terrazzo": 2,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Terrazzo_Accent": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Wood_Oak": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Wall_Plaster": 1,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Wall_Accent": 1,
+    "BRNG_Brick_Main <-> BRNG_Int_Ceiling_Grid": 1,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Limestone_Smooth": 1,
+    "BRNG_Brick_Main <-> BRNG_Int_Carpet_Office": 1,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wall_Accent": 1,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Int_Terrazzo": 1,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Carpet_Rotunda": 1
+  },
+  "samples": [
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.014,
+      "area_m2": 0.617,
+      "center": [
+        -36.5,
+        40.03,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.082,
+      "area_m2": 0.409,
+      "center": [
+        -36.49,
+        36.62,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.003,
+      "area_m2": 0.409,
+      "center": [
+        -36.47,
+        33.63,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.044,
+      "area_m2": 0.34,
+      "center": [
+        -36.46,
+        32.13,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.001,
+      "area_m2": 0.409,
+      "center": [
+        -36.46,
+        30.63,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.039,
+      "area_m2": 0.34,
+      "center": [
+        -36.45,
+        29.13,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.003,
+      "area_m2": 0.409,
+      "center": [
+        -36.44,
+        27.63,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.038,
+      "area_m2": 0.34,
+      "center": [
+        -36.43,
+        26.14,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.001,
+      "area_m2": 0.409,
+      "center": [
+        -36.43,
+        24.64,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.001,
+      "area_m2": 0.409,
+      "center": [
+        -36.41,
+        21.64,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.017,
+      "area_m2": 0.34,
+      "center": [
+        -36.36,
+        11.16,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.005,
+      "area_m2": 0.34,
+      "center": [
+        -36.33,
+        5.17,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.004,
+      "area_m2": 0.409,
+      "center": [
+        -36.32,
+        3.67,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.001,
+      "area_m2": 0.34,
+      "center": [
+        -36.3,
+        -0.82,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.003,
+      "area_m2": 0.34,
+      "center": [
+        -36.27,
+        -6.81,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.016,
+      "area_m2": 0.34,
+      "center": [
+        -36.25,
+        -9.81,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.006,
+      "area_m2": 0.409,
+      "center": [
+        -36.24,
+        -11.31,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.012,
+      "area_m2": 0.34,
+      "center": [
+        -36.24,
+        -12.8,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.008,
+      "area_m2": 0.409,
+      "center": [
+        -36.23,
+        -14.3,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.023,
+      "area_m2": 0.34,
+      "center": [
+        -36.22,
+        -15.8,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.008,
+      "area_m2": 0.409,
+      "center": [
+        -36.2,
+        -20.29,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.028,
+      "area_m2": 0.34,
+      "center": [
+        -36.19,
+        -21.79,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.01,
+      "area_m2": 0.409,
+      "center": [
+        -36.18,
+        -23.29,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.036,
+      "area_m2": 0.34,
+      "center": [
+        -36.18,
+        -24.78,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.009,
+      "area_m2": 0.409,
+      "center": [
+        -36.17,
+        -26.28,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.034,
+      "area_m2": 0.34,
+      "center": [
+        -36.16,
+        -27.78,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.01,
+      "area_m2": 0.409,
+      "center": [
+        -36.15,
+        -29.28,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.048,
+      "area_m2": 0.34,
+      "center": [
+        -36.14,
+        -30.78,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.229,
+      "area_m2": 0.105,
+      "center": [
+        -36.13,
+        -33.71,
+        11.98
+      ]
+    },
+    {
+      "pair": "BRNG_Brick_Main <-> BRNG_Roof_Membrane",
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "dist_mm": 0.104,
+      "area_m2": 0.105,
+      "center": [
+        -36.51,
+        41.06,
+        11.98
+      ]
+    }
+  ]
+}

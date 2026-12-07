@@ -1,0 +1,24 @@
+# Physics Building (`physics_building`, PHYS — 525 Northwestern Ave) Second-Pass Changelog (`r04`)
+
+## Asset Identity & Verification Summary
+- **Building ID**: `physics_building` (Purdue GIS FID 273)
+- **Asset Path**: `modular/buildings/physics_building_phys_3bf42f3.blend`
+- **Revision**: `r04`
+- **SHA-256**: `9c822c2ffea441014debcc5d1f7b02db258867b6c38ffddf0d279a4fbc9e4461`
+- **Scene / Exported Collection**: `Scene` / `Asset_physics_building` (`AssetRoot_physics_building` at origin `(0, 0, 0)`)
+- **Object Inventory**: `466` total objects (`465` meshes + `1` identity Empty), `0` stray objects outside collection, `0` unpacked external images (100% portable procedural PBR materials)
+- **Preserved Bounds (meters)**: `min = [-54.212, -61.142, -0.180]`, `max = [54.174, 61.212, 19.910]`, `size = [108.387, 122.353, 20.090]`
+
+## Resolution of ALL 7 Independent `verifier-1` Findings from `review_r03` (#90)
+1. **EXT-1 (SW White Concrete Entrance Canopy vs 1F Windows)**: Lowered `Ext_SW_Canopy` cleanly to `Z = 2.75..3.10 m` (just above the `2.65 m` doorway) and raised the 4 `Ext_SW_Pavilion` 1F windows to `Z = 3.85..6.25 m` (limestone sills `3.74..3.86 m`), leaving a crisp `64 cm` brick spandrel with zero canopy/window overlap from any viewing angle.
+2. **EXT-2 (Crisp Running-Bond Brick Across ALL Facades & Distances)**: Upgraded `PHYS_Ext_Brick` (`Scale = 2.05`, `Brick Width = 0.78`, `Row Height = 0.25`, `Mortar Size = 0.040`, `Mortar Smooth = 0.08`, higher-contrast brick/mortar palette, `Bump Strength = 0.45`, rotated `+50.80°` to exact building UV axes) so crisp running-bond brick and pale mortar courses render unmistakably on NW 1960s wing, SW low pavilion, SW PHYS 112/114 block, and NE/SE 1941 facades at all distances.
+3. **EXT-3 (Sealed 2F MSEE Skybridge Far SE End & NW Wing 3F SW Corner Sky Leak)**:
+   - Sealed far SE end (`u = 69.60`) of the 2F MSEE pedestrian skybridge with a complete dark-bronze architectural arrival bulkhead, framed glazed double vestibule doors, glass transom, stainless push-bars, glowing green EXIT sign, and closed limestone end cladding (zero open walk-off void).
+   - Partitioned and furnished the NW Connecting Neck (`u in [-24.46, -14.68]`) across all 4 levels (with full-height corridor/office walls and elevator cleanly tucked into the north corridor wall at `(-20.0, 5.9)`), eliminating the straight-through sky leak behind the 3F SW corner windows.
+4. **INT-1 (Zero Ceiling LED Clipping Into Partition Walls Across All 4 Levels)**: Replaced every wing-wide LED grid with `add_ceiling_slab()` + strictly per-room / per-corridor `add_room_leds()` keeping every linear ceiling LED bar centered with `>= 0.85 m` clearance from every drywall partition across Ground, 1F, 2F, and 3F (including 1F NW Optics Lab).
+5. **INT-2 (PHYS 112/114 Acoustic Panels Clear of Exterior Windows + Framed Double Exit Doors)**: Lowered all warm-oak acoustic panels (with dark-bronze reveal borders) to `Z = 3.75..7.55 m` (`85 cm` clear below the `8.40 m` exterior clerestory window sills) and added framed double oak/bronze egress doors with glass vision lites, stainless crash bars, and glowing green EXIT signs flanking the front stage plus rear concourse double entrance doors in both PHYS 112 and PHYS 114.
+6. **INT-3 (Grand Lobby Upper Stair Landing Guardrails/Support & Connected Foreground Newels)**: Aligned limestone cheek balustrades and bronze-capped newel posts directly into the central stair bronze handrails (zero detached newels), added 2 full-height dark-bronze structural steel columns `(16.24, 21.81)` & `(22.16, 21.81)` + landing fascia beams supporting both mid-landings from floor to ceiling, and added continuous sloped brushed-stainless + crystal-clear glass balustrades and bronze edge stringers along all 4 upper stair flights.
+7. **INT-4 (Non-Black Grazing-Angle Glass + PRIME Lab Right Aisle + Ground NW NE Machine Shop)**:
+   - Capped `PHYS_Ext_Glass` Fresnel reflection via `ShaderNodeMapRange` (`0.05..0.25`, clamped) with sky-tinted gloss so MSEE skybridge side glass (`int_05`) and angled room windows (`int_04`, `int_06`) stay bright and translucent at all grazing angles.
+   - Populated the right aisle of PRIME Lab (`int_03` vs `primelab_interior_w2.jpg`) with 2 tall High-Voltage/Ion-Source telemetry control racks (with glowing scopes/screens), oak maintenance workbench with rolling blue tool chest and stainless vacuum flanges, freestanding gray pegboard tool panel, and a 3-cylinder SF6/N2 gas bottle rack.
+   - Partitioned and furnished the Ground NW NE wing (`u in [-53.0, -25.2], v in [14.2, 24.4]`) into the **Purdue Physics Instrument & Machine Shop** (vertical Bridgeport/CNC milling machines, metal engine lathes, machinist workbenches, and steel bar-stock/tool cabinets) plus furnished Ground Connecting Neck detector fabrication & electronics labs.

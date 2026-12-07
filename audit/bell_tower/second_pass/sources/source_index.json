@@ -1,0 +1,200 @@
+{
+  "building_id": "bell_tower",
+  "official_name": "Purdue Bell Tower",
+  "gis_code": "BELL",
+  "gis_fid": 290,
+  "address": "325 Centennial Mall Drive, West Lafayette, IN 47907",
+  "asset_path": "modular/buildings/bell_tower.blend",
+  "collection_name": "Asset_bell_tower",
+  "scene_name": "Building_bell_tower",
+  "baseline_backup": "audit/bell_tower/second_pass/baseline/bell_tower_baseline.blend",
+  "baseline_sha256": "a99f1a20f53cc132cc33c3a376ed17c55762ca0928e5f12ccf0455af6c7c2c81",
+  "compiled_date": "2026-12-06",
+  "coordinate_frame": {
+    "system": "local_centered_meters_X_east_Y_north_Z_up",
+    "placement_origin_xy_m": [-31.121594429016113, -12.983627319335938],
+    "orientation_degrees_east_ccw": 39.36098161999598,
+    "footprint_width_m": 5.486313026267771,
+    "published_height_m": 48.768,
+    "height_note": "Published Purdue overall height ~160 ft (48.768 m) in UA116 and 2020 anniversary release; 165 ft (50.3 m) appears in timeline. Retained 48.768 m to match baseline manifest/LiDAR p99=47.393 m."
+  },
+  "sources": [
+    {
+      "id": "B01",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_cover.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Ground, low upward medium oblique across mall",
+      "features": "Full 4-tier brick shaft silhouette, cornice bands, clock box, open belfry, roof"
+    },
+    {
+      "id": "B02",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_belfry_close.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Upward telephoto oblique showing two adjacent upper faces",
+      "features": "Clock dials, below-clock recessed louvers and sloped hoods, chamfered clock parapet, 8-pier open-corner belfry with cantilevered mid-height tie ring, semicircular arches, bells, 6-bay standing-seam roof and stepped finial"
+    },
+    {
+      "id": "B03",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_base_arch.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Ground-level frontal view straight through vaulted base passage",
+      "features": "Battered dark gray granite plinths (vertical inner faces, sloped outer faces), 4 rusticated pale limestone pier courses with deep shadow joints, projecting impost capitals, open archway, circular floor plaque"
+    },
+    {
+      "id": "B04",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_base_plaque.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News / Rebecca McElhoe",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Overhead downward close-up of floor plaque",
+      "features": "Circular bronze commemorative Time Capsule plaque with Heavilon Hall relief, 40 perimeter blocks, full dedication text (Oct 14, 1995, Class of 1948, Time Capsule 2095 A.D.), interlocking gray pavers"
+    },
+    {
+      "id": "B05",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_snow_mall.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Distant winter campus mall view",
+      "features": "Overall skyline proportions and 4-tier brick shaft rhythm"
+    },
+    {
+      "id": "B06",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_evening_upward.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Upward oblique at dusk/evening",
+      "features": "Backlit ivory clock dials, uplighting under cantilevered hoods and cornice ledges, open-corner belfry silhouette"
+    },
+    {
+      "id": "B07",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_moon_context.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News / Mark Simons",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2020-10-11 (publication)",
+      "viewpoint": "Medium/far upward oblique under raking light",
+      "features": "Confirms central vertical brick bay is recessed inward on shaft faces; roof silhouette and finial"
+    },
+    {
+      "id": "B08",
+      "file": "research/second_pass/buildings/bell_tower/sources/purdue_elevated_ese.webp",
+      "url": "https://purduenews.exposure.co/happy-birthday-purdue-bell-tower",
+      "provider": "Purdue University News Exposure Photo Essay",
+      "retrieval_date": "2026-10-28",
+      "source_date": "c. 2017 (WALC construction)",
+      "viewpoint": "Elevated drone/rooftop view facing east-southeast",
+      "features": "Upper shaft tiers, clock box, belfry proportions, dark reddish-brown roof with pale raised seams"
+    },
+    {
+      "id": "B09",
+      "file": "research/second_pass/buildings/bell_tower/sources/commons_2024.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_Bell_Tower.jpg",
+      "provider": "A Hazy, Wikimedia Commons (CC BY-SA 4.0)",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2024-06-23",
+      "viewpoint": "High-res upward oblique of upper shaft, clock box, belfry, roof, finial",
+      "features": "Detail crop commons_belfry_crop.png verifies recessed shaft bay, proud central clock panel, open-corner 8-pier belfry, warm reddish-brown interior roof rafters visible through arch, 6-panel roof, 4-ring stepped finial"
+    },
+    {
+      "id": "B12",
+      "file": "research/second_pass/buildings/bell_tower/sources/alumnus_four_bells.jpg",
+      "url": "https://www.purduealumnus.org/object-permanence/features/8/",
+      "provider": "Purdue Alumnus / Charles Jischke",
+      "retrieval_date": "2026-10-29",
+      "source_date": "Unknown",
+      "viewpoint": "Telephoto close-up directly into belfry bell cluster",
+      "features": "Four unequal Heavilon Hall bronze bells (1200, 600, 300, 200 lb) at staggered elevations, dark verdigris/bronze patina with burnished highlights, cast inscription bands, gold/brass-painted overhead steel I-beam support frame, dark steel yokes, hanging bronze clappers"
+    },
+    {
+      "id": "B14",
+      "file": "modular/bell_tower_work/reference_official_full.jpg",
+      "url": "https://www.purdue.edu/homecoming/downloads/MobileWallpapers-3.jpg",
+      "provider": "Purdue University Marketing & Media",
+      "retrieval_date": "2026-10-22",
+      "source_date": "Unknown",
+      "viewpoint": "Low dramatic upward frontal elevation directly under base arch looking full height",
+      "features": "Decisively verifies ALL 4 brick shaft tiers, recessed central vertical brick panels with stone lintels, variegated red/brown/charcoal brick color, trapezoidal base keystone, vaulted coffered ceiling with 4 recessed circular downlights and 45-degree square center louvered access hatch"
+    },
+    {
+      "id": "B15",
+      "file": "modular/bell_tower_work/reference_2016.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Bell_Tower_Purdue_University_2016_02.jpg",
+      "provider": "Wikimedia Commons",
+      "retrieval_date": "2026-10-22",
+      "source_date": "2016",
+      "viewpoint": "High-res twilight telephoto oblique",
+      "features": "Detail crop ref2016_belfry_crop.png verifies exact belfry pier spacing, cantilevered mid-belfry tie ring, beveled clock parapet corners, 6-panel dark bronze roof with pale raised seams, 4-ring stepped finial"
+    },
+    {
+      "id": "B16",
+      "file": "modular/bell_tower_work/reference_clock.jpg",
+      "url": "https://dearchitectura0.wordpress.com/2025/05/05/the-purdue-bell-tower-a-monument-of-brick-limestone-and-legacy/",
+      "provider": "Photographic reference compilation (Smith Donovan / Purdue Marketing)",
+      "retrieval_date": "2026-10-22",
+      "source_date": "Unknown",
+      "viewpoint": "Close-up oblique of single clock face",
+      "features": "Thick black bezel, translucent ivory dial, 60 square black minute dots, two thin black chapter rings, tall bold radial Roman numerals using IIII, ornate spade-tipped black hour and minute hands, proud central limestone panel flanked by recessed vertical reveals"
+    },
+    {
+      "id": "B17",
+      "file": "modular/bell_tower_work/official_BELL_reference.json",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Purdue University GIS (FID 290 / BELL)",
+      "retrieval_date": "2026-10-22",
+      "source_date": "Cached repository GIS",
+      "viewpoint": "Plan footprint polygon (EPSG:4326 -> local campus meters)",
+      "features": "Minimum rotated rectangle 5.488 x 5.485 m, centroid (-31.1216, -12.9836), rotation 39.361 deg east-CCW"
+    },
+    {
+      "id": "B18",
+      "file": "research/second_pass/buildings/bell_tower/sources/lidar_crop_summary.json",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Statewide 3DEP LiDAR (CC0)",
+      "retrieval_date": "2026-10-28",
+      "source_date": "2018-04-20",
+      "viewpoint": "Airborne LiDAR point cloud (NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "features": "135 eroded inside-footprint class-1 returns: p50=33.120 m, p90=44.993 m, p99=47.393 m above local ground median"
+    },
+    {
+      "id": "B19",
+      "file": "web_search_2026_12_06",
+      "url": "https://www.purdue.edu/newsroom/archive/releases/2020/Q4/university-to-mark-25th-birthday-of-purdue-bell-tower.html",
+      "provider": "Purdue University / Home of Purdue / Purdue Alumnus (web search)",
+      "retrieval_date": "2026-12-06",
+      "source_date": "1995-2025",
+      "viewpoint": "Architectural & structural documentation",
+      "features": "Designed by Sasaki Associates & Scholer Corporation; 1995 steel structural frame clad in red brick and Indiana limestone; 196 gross sq ft base; restricted interior access with maintenance stairs/platforms, electronic carillon & clock drive controls, and 4 historic 1895 Heavilon Hall bronze bells (1200, 600, 300, 200 lb)."
+    }
+  ],
+  "interior_evidence_and_uncertainties": {
+    "observed_directly": [
+      "Ground vaulted archway pavilion: four open semicircular limestone arches, deep arch soffits, coffered flat square ceiling with 4 recessed circular downlights and central 45-degree square louvered ceiling hatch (B14, B03).",
+      "Floor Time Capsule bronze plaque and interlocking pavers beneath pavilion (B03, B04).",
+      "Open arched belfry interior: 8-pier open-corner structure, gold/brass-painted steel overhead H-frame beams, dark steel bell yokes, 4 unequal bronze bells at staggered heights with internal clappers (B12, B02, B09), warm reddish-brown roof interior framing visible through arches (B09)."
+    ],
+    "documented_non_public": [
+      "Internal steel structural frame inside brick masonry shaft (B19).",
+      "Restricted-access maintenance vertical circulation (stairs/platforms/ladders) and electrical/carillon control systems serving the clock chamber and belfry (B19).",
+      "Four illuminated clock dials driven by modern electronic clock mechanisms behind each dial in the clock chamber (B06, B16, B19)."
+    ],
+    "explicit_uncertainties": [
+      "Exact interior steel stair flight geometry, platform elevations, and control cabinet placement inside the restricted-access shaft and clock chamber are reconstructed to architectural/structural engineering standards grounded in the documented 1995 steel-frame tower construction, as Physical Facilities does not publish internal blueprints.",
+      "Exact 3D compass assignment of the four unequal bells is estimated from B12 and B02/B09 silhouettes.",
+      "Published overall height has a 160 ft (48.768 m) vs 165 ft (50.3 m) discrepancy across Purdue sources; 48.768 m is preserved for manifest/LiDAR continuity."
+    ]
+  }
+}

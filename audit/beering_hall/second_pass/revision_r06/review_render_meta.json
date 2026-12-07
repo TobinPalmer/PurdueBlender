@@ -1,0 +1,8 @@
+{
+  "revision": "revision_r06",
+  "asset_path": "modular\\buildings\\beering_hall.blend",
+  "asset_sha256": "52c7fae24234040146c0c2ceb5a93ba4b719f6c12b9468f41a9be58b36ac8aed",
+  "mode": "eye",
+  "exterior_dir": "audit\\beering_hall\\second_pass\\revision_r06\\renders",
+  "interior_dir": "audit\\beering_hall\\second_pass\\revision_r06\\renders_interior"
+}

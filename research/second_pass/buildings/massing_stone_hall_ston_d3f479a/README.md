@@ -132,3 +132,34 @@ Safe constraints: official ID/address, approximate geospatial ring and orientati
 - Existing model diagnostic renders and validation are in the audit folder; they document the current asset only and are not real-building references.
 
 **Pass outcome:** exterior research package saved with significant current-face, courtyard, opening-count and height gaps retained. No model, grade, owner, placement or master change is part of this pass.
+
+
+---
+
+## Second-Pass Research Update (2026-12-07 — Exterior + Interior Breakthroughs)
+
+Additional primary-source collection and photogrammetric/GIS reconciliation resolved the major registration, roof-form, floor-datum, bay-count, and interior-program gaps identified in the initial bounded pass above:
+
+1. **Exact EPSG:3857 GIS-to-Aerial Reconciliation (`indianamap_exact_gis_overlay.png`)**:
+   - Re-exporting IndianaMap `Indiana_Current_Imagery` strictly in `EPSG:3857` and projecting the 12-vertex Purdue GIS FID 240 ring (`v0..v11`) directly into `EPSG:3857` proves the GIS footprint matches Stone Hall's actual structural walls to centimeter accuracy:
+     - **L-shaped Main Wing** (`South leg 55.835 × 18.685 m` + `East leg 17.820 × 36.609 m`, rotated `+1.246°` CCW from due East) crowned by a **warm terracotta-brown clay-tile hipped mansard roof skirt** surrounding a **recessed gray flat central roof deck** with twin N-S rooftop HVAC rows (East wing) and exhaust curbs (South wing).
+     - **Flat-Roofed West Annex Wing** (`12.80 × 31.30 m`, stepping `2.84 m` north past the East wing) with a weathered gray flat roof (`~11.45 m`), north mechanical penthouse, straight N-S rooftop duct spine, and west-side concrete **Back Loading Dock** apron.
+     - **Inner L-Crook Pocket** (`v0..v4`) stepped lower with a **dark charcoal EPDM flat roof** (`~8.45 m`, 2 stories).
+
+2. **Cardinal Registration & Exact Bay Counts Across Purdue eArchives `1371–1376`**:
+   - Retrieved two additional Stone Hall eArchives photographs (`ARCH-1375` — real Stone Hall interior reading room/lounge; `ARCH-1376` — sharp close-up of South Main Portal and adjacent soldier-brick spandrel window bay) plus higher-resolution scans of `1371–1374` (`audit/massing_stone_hall_ston_d3f479a/second_pass/sources/`).
+   - **South Facade (`55.835 m`, Mitch Daniels Blvd)** — cross-verified across `ARCH-1372`, `ARCH-1373`, `ARCH-1374`, `ARCH-1376`, and `aerial_closeup.png`: **EXACTLY 15 bays (`9 west + 3-bay monumental pale Indiana limestone Main Portal + 3 east`)**, offset east of center (`u ≈ 36.2 m`), with continuous water table, basement plinth windows, 2-story pale limestone window frames enclosing recessed soldier-bond brick spandrels with centered aluminum HVAC louvers, double-profile horizontal limestone belt course between Floors 2 and 3, Floor 3 square limestone-framed windows, stepped cornice, and raised limestone entrance terrace with split steps and chunky square-pier balustrades.
+   - **East Facade (`55.294 m`, Memorial Mall / Marsteller St)** — cross-verified across `ARCH-1371` and `ARCH-1372`: **EXACTLY 16 bays (`2 south + Bay 3 full-height limestone stairwell entrance with grade doors, vertical glazed curtain wall & twin wall sconces + 13 north`)**.
+   - **North Facade of East Wing (`17.820 m`)** — obliquely visible on right side of `ARCH-1371`: **5 bays** matching the same 2-story + Floor 3 + sloped mansard vocabulary, centered on the North Stairwell exit.
+
+3. **Exact Reconciliation of GIS 6-Level Attributes & Roof Height (`Extrution = 45 ft`)**:
+   - Purdue's Building Emergency Plan (BEP) confirms Stone Hall spans **6 levels**: *Basement, Ground, 1st Floor, 2nd Floor, 3rd Floor, and Attic/Shop* — matching GIS `NUM_LEVELS=6` (`B=-12`, `G=-8.2`, `F01=3.78`, `F02=15.78`, `F03=27.78`, `F04=37.78`, `Extrution=45` in feet relative to exterior grade!):
+     - `F01 = +3.78 ft (+1.152 m)` matches the exact 6-step entrance rise above sidewalk grade (`ARCH-1373`/`1376`).
+     - `F02 = +15.78 ft (+4.810 m)` (12.0 ft floor-to-floor), `F03 = +27.78 ft (+8.467 m)` (12.0 ft floor-to-floor), `F04 = +37.78 ft (+11.515 m)` (10.0 ft Floor 3 height, matching the visibly shorter Floor 3 in `1371`/`1372`/`1374`!).
+     - `Extrution = 45.0 ft (13.716 m)` matches the mansard ridge height (`+2.20 m` above the `11.52 m` cornice, matching the `0.19` cornice-to-ridge ratio measured directly from `ARCH-1371`!).
+   - Bare-earth IndianaMap 2016–2020 DEM confirms surrounding ground elevation at median `623.8 ft NAVD88` (consistent with GIS `Elevation=622.4 ft`).
+
+4. **Interior Evidence & Room Schedule (`ARCH-1375`, Purdue BEP, HHS & CLA Directories)**:
+   - `ARCH-1375` documents authentic Stone Hall interior detailing: 2×4 acoustic drop ceiling with recessed linear troffers and circular HVAC diffusers, deep window reveals, 2-pane lower hopper + tall upper aluminum sashes with Venetian blinds, continuous blonde-birch under-window shelving/radiator enclosures, birch bookcases, study tables, and circulation desk.
+   - Purdue's official BEP & department directories document the L-shaped central-corridor layout, 3 stairwells + front lobby + back loading dock exits, and real room program: **Floor 1** (Main Glazed Vestibule & Lobby, STON 110 HHS Dean's Suite, STON 122 Public Student Lounge, Purdue Clinical Research Center 137–151 & Metabolic Kitchen 136/140, Anthropology Labs 153–154), **Floor 2** (STON 215/217/232 Classrooms, Nutrition Science Offices 210/213/220, Sensory & Metabolic Labs 218/226/229/231, *Mediums* corridor exhibit vitrines), **Floor 3** (STON 301 Anthropology Main Office, STON 347A Interdisciplinary Studies, faculty offices, *Field Sights* rotating corridor art/photo gallery), and **Floor 4 Attic** mechanical/storage deck.
+   - Full source index and coverage matrix saved at `audit/massing_stone_hall_ston_d3f479a/second_pass/sources/source_index.json` and `facade_coverage_matrix.md`.
