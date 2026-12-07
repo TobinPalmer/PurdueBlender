@@ -1,0 +1,144 @@
+{
+  "building_id": "massing_hawkins_hall_282335f",
+  "official_name": "George A. Hawkins Hall",
+  "official_code": "HAWK",
+  "official_feature_ids": [83],
+  "address": "430 W. Wood Street, West Lafayette, IN 47906",
+  "retrieval_date": "2026-12-07",
+  "coverage_summary": {
+    "west_facade_sheetz": "fully verified (sv_04, sv_05, sv_06, sv_12 — 8 bays, wide blank end piers, HAWKINS lettering, 9 residential rows + F1 + attic louvers)",
+    "south_facade_wood_and_canopy": "fully verified (purdue_hawkins_hero_exterior.jpg, sv_01, sv_02, sv_08, sv_11, sv_14 — curved concrete porte-cochere canopy w/ flared piers, 4-bay West & East south end walls, 3-bay central core tower rising above West wing)",
+    "east_facade_grant": "fully verified (sv_03, sv_07, sv_09 — 12 bays, 12 residential rows + F1 + 12 protruding attic louver hoods, SE stairwell exit w/ concrete canopy & stairs, 8 ground-floor windows)",
+    "north_facade_and_roof": "fully verified (indianamap_hawkins_ortho.png, indiana_2018_imagery_hawkins.jpg, sv_06 — light-gray TPO West roof, dark charcoal EPDM East roof w/ skylights/vents, Central Core roof w/ triangular cellular antenna rack, 1-story lobby flat roof)",
+    "interior_rooms_and_program": "fully verified (Purdue OEP Building Emergency Plan + Purdue Housing amenities + 4 official dimensioned room photos HAWK_single.jpg, HAWK_single_desk.jpg, HAWK_double_bed.jpg, HAWK_double_desk.jpg)"
+  },
+  "sources": [
+    {
+      "id": "GIS_FID83",
+      "provider": "Purdue BuildingShapes FeatureServer Layer 0 (FID 83)",
+      "local_path": "audit/massing_hawkins_hall_282335f/sources/purdue_building_shapes_fid83_2026-10-26.json",
+      "source_date": "2026-10-26",
+      "coverage": "Exact 63-vertex footprint polygon (West Wing, Central Core, East Wing, SE stairwell canopy projection, SW curved porte-cochere arc) and 140 ft (42.672 m) Extrution attribute."
+    },
+    {
+      "id": "AERIAL_IN_CURRENT",
+      "provider": "IndianaMap DynamicWebMercator Indiana_Current_Imagery",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/indianamap_hawkins_ortho.png",
+      "source_date": "2023-2025",
+      "coverage": "High-resolution leaf-off roof & site orthophoto showing white/light-gray TPO West Wing roof, dark charcoal EPDM East Wing roof w/ skylight/vent cluster, Central Core cellular antenna rack, 1-story lobby flat roof, and sweeping Y-shaped curved concrete porte-cochere canopy."
+    },
+    {
+      "id": "AERIAL_IN_2018",
+      "provider": "IndianaMap Indiana_2018_Imagery",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/indiana_2018_imagery_hawkins.jpg",
+      "source_date": "2018",
+      "coverage": "Secondary historical aerial confirming roof stability and canopy geometry."
+    },
+    {
+      "id": "PHOTO_PURDUE_HERO",
+      "provider": "Purdue University Residences (housing.purdue.edu)",
+      "url": "https://housing.purdue.edu/images/_hero/hawkins-exterior.jpg",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/purdue_hawkins_hero_exterior.jpg",
+      "source_date": "2024-2026",
+      "coverage": "High-res SW oblique showing 10-story West Wing south end (4 bays + protruding attic hoods), Central Core rising behind it, 13-story East Wing west facade (12 residential rows + recessed attic louvers), limestone belt courses, and curved concrete mushroom canopy."
+    },
+    {
+      "id": "SV_01_SW_CANOPY",
+      "provider": "Google Street View pano 3RvTJ4v7J5ulBj3ZupqZCA (40.422372, -86.911866, yaw=22.8)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_01_sw_canopy_entrance.jpg",
+      "source_date": "2017-08",
+      "coverage": "SW circular drive approach showing West Wing south face, curved canopy entrance court, and East Wing west ground floor."
+    },
+    {
+      "id": "SV_02_SOUTH_WOOD",
+      "provider": "Google Street View pano -ISYLFuGt0_cg1OoG6M79A (40.422188, -86.911717, yaw=10.5)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_02_south_wood_center.jpg",
+      "source_date": "2019-08",
+      "coverage": "South Wood St oblique showing East Wing south & west facades, ground-floor 3-part windows, service door, and curved porte-cochere canopy."
+    },
+    {
+      "id": "SV_03_SE_EAST_WING",
+      "provider": "Google Street View pano dk0PcOWJNfqaWvoa0WWi5g (40.422169, -86.911125, yaw=332.7)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_03_se_east_wing_south.jpg",
+      "source_date": "2018-08",
+      "coverage": "Crystal-clear SE oblique of 13-story East Wing: 4-bay south face, 12-bay east face, wide SE blank brick pier, SE stairwell exit w/ exterior concrete steps/handrails/cantilevered canopy, and 8 ground-floor windows."
+    },
+    {
+      "id": "SV_04_WEST_SOUTH",
+      "provider": "Google Street View pano TX4bFgtNxp9TKnx6Ex7hFg (40.422624, -86.912220, yaw=48.6)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_04_west_sheetz_south.jpg",
+      "source_date": "2019-08",
+      "coverage": "SW Sheetz St oblique showing full 10-story West Wing (8 west bays + 4 south bays), Central Core penthouse rising behind, and 13-story East Wing."
+    },
+    {
+      "id": "SV_05_WEST_MID",
+      "provider": "Google Street View pano Ik3lZC1o82ZSxpusGmGphQ (40.422992, -86.912224, yaw=84.8)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_05_west_sheetz_mid.jpg",
+      "source_date": "2019-08",
+      "coverage": "Direct frontal elevation of West Wing Sheetz St facade verifying exact 8-bay window & attic louver grid between wide blank brick end piers."
+    },
+    {
+      "id": "SV_06_NW_CORNER",
+      "provider": "Google Street View pano lmcYEAbF7RJj0OrJ-fd9ZA (40.423453, -86.912230, yaw=139.5)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_06_nw_sheetz_corner.jpg",
+      "source_date": "2018-08",
+      "coverage": "NW Sheetz St oblique verifying 4-bay North end wall of 10-story West Wing, NW corner brick pier, and continuous limestone belt courses."
+    },
+    {
+      "id": "SV_07_EAST_SOUTH",
+      "provider": "Google Street View pano lZVDAQEkqP1UMWYoNWTgjg (40.422162, -86.910753, yaw=314.2)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_07_east_grant_south.jpg",
+      "source_date": "2017-08",
+      "coverage": "Full East facade of 13-story East Wing confirming exact 12-bay vertical window & protruding attic hood rhythm + wide NE & SE brick corner piers."
+    },
+    {
+      "id": "SV_08_CANOPY_DRIVE",
+      "provider": "Google Street View pano D890Q6rehPGSuB3FbsQ8ug (40.422548, -86.911905, yaw=39.9)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_08_sw_drive_entrance_close.jpg",
+      "source_date": "2017-08",
+      "coverage": "Close-up of curved concrete porte-cochere canopy slab, dark bronze edge fascia, flared sculptural concrete mushroom piers, and ground-floor 3-part windows."
+    },
+    {
+      "id": "SV_09_EAST_WIDE",
+      "provider": "Google Street View pano hWVr-6KJKMgiqEIVrgfX0g (40.422164, -86.910880, yaw=323.3)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_09_east_wing_from_se.jpg",
+      "source_date": "2018-08",
+      "coverage": "Wide SE oblique confirming East Wing proportion, brick color, ground-floor rhythm, and clean flat roof silhouette."
+    },
+    {
+      "id": "SV_11_CANOPY_CLOSE",
+      "provider": "Google Street View pano aEsusGHW9IbmxMdLshH8zQ (40.422460, -86.911875, yaw=30.9)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_11_sw_canopy_closeup.jpg",
+      "source_date": "2017-08",
+      "coverage": "Close-up of sculpted concrete canopy arch piers meeting flat curved roof slab + ground-floor masonry base."
+    },
+    {
+      "id": "SV_12_WEST_SIGN",
+      "provider": "Google Street View pano 43M7SWF-1pR8ek0FNmMGaw (40.422806, -86.912229, yaw=87.5)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_12_west_entry_closeup.jpg",
+      "source_date": "2019-08",
+      "coverage": "Close-up of SW brick corner pier showing raised metallic HAWKINS exterior wall signage above the continuous limestone belt course."
+    },
+    {
+      "id": "SV_14_CORE_TOWER",
+      "provider": "Google Street View pano aEsusGHW9IbmxMdLshH8zQ (40.422460, -86.911875, yaw=23.9)",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/sv_14_sw_central_core_tower.jpg",
+      "source_date": "2017-08",
+      "coverage": "Upward oblique verifying exact Central Core tower height rising above 10-story West Wing (3 south window bays + windowless brick penthouse)."
+    },
+    {
+      "id": "INT_ROOM_PHOTOS",
+      "provider": "Purdue University Residences Official Room Layout Photography",
+      "local_path": "audit/massing_hawkins_hall_282335f/second_pass/sources/HAWK_double_desk.jpg",
+      "source_date": "2024-2026",
+      "coverage": "All 4 official dimensioned interior room photos (HAWK_double_desk.jpg, HAWK_double_bed.jpg, HAWK_single.jpg, HAWK_single_desk.jpg) showing exact 140-inch room width, built-in mid-century walnut U-desks, white louvered under-window HVAC fan-coil units, 47-inch adjustable wall bookcases, walnut beds w/ folding cream headboards, 3-drawer dressers, 12x12 cream VCT floor, and brown cove baseboards."
+    },
+    {
+      "id": "OEP_BEP_2026",
+      "provider": "Purdue Office of Emergency Preparedness",
+      "local_path": "audit/massing_hawkins_hall_282335f/sources/purdue_oep_hawkins_emergency_plan_2026-10-26.html",
+      "source_date": "2026-03-26",
+      "coverage": "Authoritative interior program: 13-floor East Wing, 10-floor West Wing, Central Core w/ 4 elevators, 3 stairwells (2 East Wing, 1 West Wing), 4 ground exits, 8 ground-floor resident rooms, office 155A & common areas."
+    }
+  ]
+}

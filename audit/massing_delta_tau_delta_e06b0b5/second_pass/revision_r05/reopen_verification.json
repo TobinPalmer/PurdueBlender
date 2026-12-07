@@ -1,0 +1,44 @@
+{
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "sha256": "996e52796e1e40963005ed373743f1caecc8cf6e95adf0a5801161b3680e09a8",
+  "scene": "Building_massing_delta_tau_delta_e06b0b5",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "total_objects": 89,
+  "mesh_count": 40,
+  "total_verts": 68288,
+  "total_polys": 43574,
+  "light_count": 48,
+  "visible_lights": [],
+  "camera_count": 0,
+  "leaked_objects": [],
+  "packed_images": [
+    "DTD_Delt_Crest_Img",
+    "DTD_Flag_Delt_Img",
+    "DTD_Flag_US_Img",
+    "DTD_Persian_Rug_Img",
+    "DTD_Stone_Crest_Img"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "bounds_m": {
+    "x": [
+      312.42,
+      336.2
+    ],
+    "y": [
+      61.06,
+      104.26
+    ],
+    "z": [
+      0.0,
+      17.39
+    ]
+  },
+  "size_m": [
+    23.78,
+    43.2,
+    17.39
+  ]
+}
