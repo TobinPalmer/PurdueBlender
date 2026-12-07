@@ -46,12 +46,15 @@ def log(*a):
 
 def args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    out = {"base": None, "out": None}
+    out = {"base": None, "out": None, "inv": None, "log": None, "dry": False}
     i = 0
     while i < len(argv):
-        if argv[i] in ("--base", "--out"):
+        if argv[i] in ("--base", "--out", "--inv", "--log") and i + 1 < len(argv):
             out[argv[i][2:]] = argv[i + 1]
             i += 2
+        elif argv[i] == "--dry":
+            out["dry"] = True
+            i += 1
         else:
             i += 1
     return out
@@ -440,3 +443,1674 @@ def make_materials():
     M["chair"] = principled("KNOY2_Stool_Black", (0.03, 0.03, 0.03), 0.5)
     M["desk"] = principled("KNOY2_Desk_Laminate", (0.45, 0.4, 0.33), 0.5)
     return M
+
+
+# ================================================================= exterior
+T = G.T_WALL
+GS = G.GLASS_SET
+
+
+def _uniq(vals):
+    out = []
+    for v in sorted(round(x, 4) for x in vals):
+        if not out or v - out[-1] > 1e-4:
+            out.append(v)
+    return out
+
+
+def grid_face(mb, us, zs, holes, to3d, mat_fn, normal):
+    """Rectangle grid (u, z) minus rectangular holes (u0, u1, z0, z1)."""
+    for i in range(len(us) - 1):
+        ua, ub = us[i], us[i + 1]
+        um = 0.5 * (ua + ub)
+        for j in range(len(zs) - 1):
+            za, zb = zs[j], zs[j + 1]
+            zm = 0.5 * (za + zb)
+            if any(h[0] < um < h[1] and h[2] < zm < h[3] for h in holes):
+                continue
+            mb.face([to3d(ua, za), to3d(ub, za), to3d(ub, zb), to3d(ua, zb)], mat_fn(zm),
+                    uvs=[(ua, za), (ub, za), (ub, zb), (ua, zb)], normal=normal)
+
+
+def face_axes(face):
+    a, b = G.FACE_LINES[face]
+    A, B = G.P[a], G.P[b]
+    d = G.unit(G.sub(B, A))
+    return A, d, G.n_in(d), G.n_out(d)
+
+
+def fpt(A, d, ni, u, depth):
+    """2D point on face line at u, depth metres inward."""
+    return (A[0] + d[0] * u + ni[0] * depth, A[1] + d[1] * u + ni[1] * depth)
+
+
+def slab2d(mb, A, d, ni, u0, u1, dep0, dep1, z0, z1, mat):
+    """Box aligned with a face: u0..u1 along, dep0..dep1 inward, z0..z1."""
+    poly = [fpt(A, d, ni, u0, dep0), fpt(A, d, ni, u1, dep0),
+            fpt(A, d, ni, u1, dep1), fpt(A, d, ni, u0, dep1)]
+    mb.prism(poly, z0, z1, mat)
+
+
+def build_walls(coll, root):
+    M = MATS
+    ops = G.openings()
+    pans = G.panels()
+    mb = MB("KNOY2_Exterior_Brick_Walls")
+    cop = MB("KNOY2_Parapet_Copings")
+    nholes = 0
+    for pan in pans:
+        p, q, pi, qi, d = pan["p"], pan["q"], pan["pi"], pan["qi"], pan["d"]
+        ni, no = G.n_in(d), G.n_out(d)
+        zb, zt = pan["zb"], pan["zt"]
+        if pan["face"] is None:
+            u0, u1 = 0.0, G.length(G.sub(q, p))
+        else:
+            u0, u1 = pan["u0"], pan["u1"]
+        ui0 = u0 + G.dot(G.sub(pi, p), d)
+        ui1 = u0 + G.dot(G.sub(qi, p), d)
+        holes = G.holes_for_panel(pan, ops)
+        nholes += len(holes)
+
+        def outer(u, z, p=p, d=d, u0=u0):
+            return (p[0] + d[0] * (u - u0), p[1] + d[1] * (u - u0), z)
+
+        def inner(u, z, p=p, d=d, u0=u0, ni=ni):
+            return (p[0] + ni[0] * T + d[0] * (u - u0), p[1] + ni[1] * T + d[1] * (u - u0), z)
+
+        ho = [(h["u0"], h["u1"], h["z0"], h["z1"]) for h in holes]
+        hi = [(ui0 - 1.0 if h["clip_start"] else h["u0"], ui1 + 1.0 if h["clip_end"] else h["u1"],
+               h["z0"], h["z1"]) for h in holes]
+        # outer face
+        us = _uniq([u0, u1] + [x for h in ho for x in (h[0], h[1]) if u0 < x < u1])
+        zs = _uniq([zb, zt] + [x for h in ho for x in (h[2], h[3]) if zb < x < zt])
+        grid_face(mb, us, zs, ho, outer, lambda zm: M["brick"], (no[0], no[1], 0))
+        # inner face (paint below the roof line, brick on the parapet's back)
+        rl = pan["roof_line"]
+        us = _uniq([ui0, ui1] + [x for h in hi for x in (h[0], h[1]) if ui0 < x < ui1])
+        zs = _uniq([zb, zt] + [x for h in hi for x in (h[2], h[3]) if zb < x < zt]
+                   + ([rl] if rl is not None and zb < rl < zt else []))
+        grid_face(mb, us, zs, hi, inner,
+                  (lambda zm, rl=rl: M["brick"] if (rl is not None and zm > rl) else M["paint"]),
+                  (ni[0], ni[1], 0))
+        # end caps (skip clipped hole ranges)
+        for (a2, b2, key, sgn) in ((p, pi, "clip_start", -1), (q, qi, "clip_end", 1)):
+            cut = [(h["z0"], h["z1"]) for h in holes if h[key]]
+            zz = _uniq([zb, zt] + [x for c in cut for x in c if zb < x < zt])
+            for j in range(len(zz) - 1):
+                zm = 0.5 * (zz[j] + zz[j + 1])
+                if any(c[0] < zm < c[1] for c in cut):
+                    continue
+                mb.face([p3(a2, zz[j]), p3(b2, zz[j]), p3(b2, zz[j + 1]), p3(a2, zz[j + 1])],
+                        M["brick"], normal=(d[0] * sgn, d[1] * sgn, 0))
+        # reveals (head, sill, unclipped sides)
+        for h in holes:
+            if h["kind"] == "overhead" and h["z0"] <= zb + 1e-3:
+                pass
+            ua, ub = h["u0"], h["u1"]
+            uia = ui0 if h["clip_start"] else ua
+            uib = ui1 if h["clip_end"] else ub
+            for z, nz in ((h["z1"], -1), (h["z0"], 1)):
+                if z <= zb + 1e-4 or z >= zt - 1e-4:
+                    continue
+                mb.face([outer(ua, z), outer(ub, z), inner(uib, z), inner(uia, z)], M["brick"],
+                        normal=(0, 0, nz))
+            if not h["clip_start"]:
+                mb.face([outer(ua, h["z0"]), inner(ua, h["z0"]), inner(ua, h["z1"]), outer(ua, h["z1"])],
+                        M["brick"], normal=(d[0], d[1], 0))
+            if not h["clip_end"]:
+                mb.face([outer(ub, h["z0"]), inner(ub, h["z0"]), inner(ub, h["z1"]), outer(ub, h["z1"])],
+                        M["brick"], normal=(-d[0], -d[1], 0))
+        # coping on free tops
+        if not pan["above"]:
+            hc = 0.40 if pan["k"] == 1 else 0.30
+
+            def isect(base, e0, e1, d=d):
+                x = G.line_intersect(base, d, e0, G.sub(e1, e0))
+                return x if x is not None else base
+            c = [isect(G.add(p, G.mul(no, 0.04)), p, pi), isect(G.add(q, G.mul(no, 0.04)), q, qi),
+                 isect(G.add(qi, G.mul(ni, 0.04)), q, qi), isect(G.add(pi, G.mul(ni, 0.04)), p, pi)]
+            cop.prism(c, zt - hc, zt + 0.02, M["coping"])
+    log("walls: %d panels, %d holes" % (len(pans), nholes))
+    return [mb.build(coll, root), cop.build(coll, root)]
+
+
+def corner_point(face_a, face_b, depth):
+    """Intersection of the two faces' lines offset inward by depth."""
+    A, d, ni, _ = face_axes(face_a)
+    B, e, nj, _ = face_axes(face_b)
+    return G.line_intersect(G.add(A, G.mul(ni, depth)), d, G.add(B, G.mul(nj, depth)), e)
+
+
+def u_of(face, pt2):
+    A, d, ni, _ = face_axes(face)
+    return G.dot(G.sub(pt2, A), d)
+
+
+def build_windows(coll, root):
+    M = MATS
+    glass = MB("KNOY2_Glazing_Glass")
+    frame = MB("KNOY2_Glazing_Bronze_Frames")
+    doors = MB("KNOY2_Doors_Exterior")
+    n_panes = 0
+    for o in G.openings():
+        A, d, ni, no = face_axes(o["face"])
+        u0, u1, z0, z1 = o["u0"], o["u1"], o["z0"], o["z1"]
+        kind = o["kind"]
+        if kind == "porch":
+            continue
+        if kind in ("door", "overhead"):
+            mat = M["overhead"] if kind == "overhead" else M["door_metal"]
+            slab2d(doors, A, d, ni, u0, u1, GS - 0.02, GS + 0.02, z0, z1, mat)
+            # frame
+            for (ua, ub) in ((u0, u0 + 0.06), (u1 - 0.06, u1)):
+                slab2d(frame, A, d, ni, ua, ub, GS - 0.06, GS + 0.04, z0, z1, M["bronze"])
+            slab2d(frame, A, d, ni, u0, u1, GS - 0.06, GS + 0.04, z1 - 0.06, z1, M["bronze"])
+            if kind == "overhead":
+                for k in range(1, 6):
+                    zz = z0 + (z1 - z0) * k / 6.0
+                    slab2d(doors, A, d, ni, u0 + 0.06, u1 - 0.06, GS - 0.035, GS - 0.02, zz - 0.015,
+                           zz + 0.015, mat)
+            elif o["n"] >= 2:
+                um = 0.5 * (u0 + u1)
+                slab2d(frame, A, d, ni, um - 0.03, um + 0.03, GS - 0.05, GS + 0.03, z0, z1, M["bronze"])
+            # small vision lite
+            for k in range(o["n"]):
+                la = u0 + (u1 - u0) * k / o["n"]
+                lb = u0 + (u1 - u0) * (k + 1) / o["n"]
+                if kind == "door" and lb - la > 0.6:
+                    lm = 0.5 * (la + lb)
+                    glass.face([p3(fpt(A, d, ni, lm - 0.12, GS - 0.025), z0 + 1.2),
+                                p3(fpt(A, d, ni, lm + 0.12, GS - 0.025), z0 + 1.2),
+                                p3(fpt(A, d, ni, lm + 0.12, GS - 0.025), z0 + 1.9),
+                                p3(fpt(A, d, ni, lm - 0.12, GS - 0.025), z0 + 1.9)], M["glass"],
+                               normal=(no[0], no[1], 0))
+            continue
+        # strip window: glass plane, perimeter frame, mullions, sill flashing
+        ga = fpt(A, d, ni, u0, GS)
+        gb = fpt(A, d, ni, u1, GS)
+        if o.get("corner_start"):
+            ga = corner_point(o["corner_start"], o["face"], GS) or ga
+        if o.get("corner_end"):
+            gb = corner_point(o["face"], o["corner_end"], GS) or gb
+        ua_g, ub_g = u_of(o["face"], ga), u_of(o["face"], gb)
+        glass.face([p3(ga, z0), p3(gb, z0), p3(gb, z1), p3(ga, z1)], M["glass"],
+                   uvs=[(ua_g, z0), (ub_g, z0), (ub_g, z1), (ua_g, z1)], normal=(no[0], no[1], 0))
+        fw, md = 0.07, 0.05
+        slab2d(frame, A, d, ni, ua_g, ub_g, GS - md, GS + md, z1 - fw, z1, M["bronze"])
+        slab2d(frame, A, d, ni, ua_g, ub_g, GS - md, GS + md, z0, z0 + fw, M["bronze"])
+        if not o.get("corner_start"):
+            slab2d(frame, A, d, ni, u0, u0 + fw, GS - md, GS + md, z0, z1, M["bronze"])
+        else:
+            c = ga
+            frame.prism([(c[0] - 0.05, c[1] - 0.05), (c[0] + 0.05, c[1] - 0.05),
+                         (c[0] + 0.05, c[1] + 0.05), (c[0] - 0.05, c[1] + 0.05)], z0, z1, M["bronze"])
+        if not o.get("corner_end"):
+            slab2d(frame, A, d, ni, u1 - fw, u1, GS - md, GS + md, z0, z1, M["bronze"])
+        n = max(1, o["n"])
+        for k in range(1, n):
+            um = u0 + (u1 - u0) * k / n
+            slab2d(frame, A, d, ni, um - 0.03, um + 0.03, GS - md, GS + md, z0, z1, M["bronze"])
+        n_panes += n
+        # sill flashing: slight projection beyond the brick face
+        slab2d(frame, A, d, ni, u0, u1, -0.035, GS - md, z0 - 0.02, z0 + 0.005, M["bronze"])
+    log("windows: %d strip panes" % n_panes)
+    return [glass.build(coll, root), frame.build(coll, root), doors.build(coll, root)]
+
+
+def bar3(mb, a, b, w, h, mat):
+    """Box from 3D point a to b: width w horizontal-perpendicular, height h."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    if L < 1e-6:
+        px, py = w / 2.0, 0.0
+    else:
+        px, py = -dy / L * w / 2.0, dx / L * w / 2.0
+    lo = [(a[0] - px, a[1] - py, a[2]), (b[0] - px, b[1] - py, b[2]),
+          (b[0] + px, b[1] + py, b[2]), (a[0] + px, a[1] + py, a[2])]
+    hi = [(x, y, z + h) for (x, y, z) in lo]
+    mb.face(lo[::-1], mat, normal=(0, 0, -1))
+    mb.face(hi, mat, normal=(0, 0, 1))
+    for i in range(4):
+        j = (i + 1) % 4
+        c = ((lo[i][0] + lo[j][0]) / 2 - (a[0] + b[0]) / 2, (lo[i][1] + lo[j][1]) / 2 - (a[1] + b[1]) / 2, 0)
+        mb.face([lo[i], lo[j], hi[j], hi[i]], mat, normal=c)
+
+
+def post(mb, x, y, z0, z1, s, mat):
+    mb.box((x - s / 2, y - s / 2, z0), (x + s / 2, y + s / 2, z1), mat)
+
+
+def tilted_panel(mb, x0, x1, ylo, zlo, yhi, zhi, th, mat_top, mat_back):
+    """Panel tilted toward -Y (south): low edge (ylo, zlo), high edge (yhi, zhi)."""
+    top = [(x0, ylo, zlo), (x1, ylo, zlo), (x1, yhi, zhi), (x0, yhi, zhi)]
+    bot = [(x, y, z - th) for (x, y, z) in top]
+    mb.face(top, mat_top, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], normal=(0, -(zhi - zlo), (yhi - ylo)))
+    mb.face(bot[::-1], mat_back, normal=(0, (zhi - zlo), -(yhi - ylo)))
+    for i in range(4):
+        j = (i + 1) % 4
+        mb.face([top[i], top[j], bot[j], bot[i]], mat_back)
+
+
+def storefront(gl, fr, dr, A, d, ni, ua, ub, dep, z0, zt, leaves):
+    M = MATS
+    no = G.n_out(d)
+    gl.face([p3(fpt(A, d, ni, ua, dep), z0), p3(fpt(A, d, ni, ub, dep), z0),
+             p3(fpt(A, d, ni, ub, dep), zt), p3(fpt(A, d, ni, ua, dep), zt)], M["glass"],
+            normal=(no[0], no[1], 0))
+    w = 0.06
+    for (a, b, za, zb) in ((ua, ub, z0, z0 + 0.10), (ua, ub, 2.71, 2.79), (ua, ub, zt - w, zt),
+                           (ua, ua + w, z0, zt), (ub - w, ub, z0, zt)):
+        slab2d(fr, A, d, ni, a, b, dep - 0.04, dep + 0.04, za, zb, M["bronze"])
+    for k in range(1, leaves):
+        um = ua + (ub - ua) * k / leaves
+        slab2d(fr, A, d, ni, um - 0.04, um + 0.04, dep - 0.04, dep + 0.04, z0, 2.75, M["bronze"])
+    for k in range(leaves):
+        a = ua + (ub - ua) * k / leaves
+        b = ua + (ub - ua) * (k + 1) / leaves
+        m = 0.5 * (a + b)
+        # push bar
+        slab2d(dr, A, d, ni, m - 0.30, m + 0.30, dep - 0.09, dep - 0.05, 1.45, 1.49, M["alu"])
+
+
+def build_entrance(coll, root):
+    M = MATS
+    A, d, ni, no = face_axes("ENT")
+    L = G.face_len("ENT")
+    pu0, pu1 = 5.716, L - 0.40
+    ex = MB("KNOY2_Entrance_Porch")
+    gl = MB("KNOY2_Entrance_Storefront_Glass")
+    fr = MB("KNOY2_Entrance_Storefront_Frames")
+    f1 = G.FFL[1]
+    slab2d(ex, A, d, ni, pu0, pu1, -0.01, 2.5, 0.0, f1 + 0.005, M["paver"])
+    for (a, b) in ((pu0 - 0.3, pu0), (pu1, pu1 + 0.3)):          # brick returns
+        slab2d(ex, A, d, ni, a, b, 0.4, 2.8, f1, 3.45, M["brick"])
+    slab2d(ex, A, d, ni, pu0, pu1, 0.005, 2.5, 3.395, 3.45, M["soffit"])  # pale soffit band
+    sf0, sf1 = 5.9, 9.6
+    slab2d(ex, A, d, ni, pu0, sf0, 2.5, 2.8, f1, 3.40, M["brick"])       # back wall
+    slab2d(ex, A, d, ni, sf1, pu1, 2.5, 2.8, f1, 3.40, M["brick"])
+    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 2.65, f1 + 0.005, 3.395, 4)
+    storefront(gl, fr, fr, A, d, ni, sf0, sf1, 4.55, f1 + 0.005, 3.0, 4)  # inner vestibule doors
+    slab2d(ex, A, d, ni, sf0, sf1, 4.55, 4.75, 3.0, 3.44, M["paint"])
+    for (a, b) in ((sf0 - 0.15, sf0), (sf1, sf1 + 0.15)):        # vestibule side walls
+        slab2d(ex, A, d, ni, a, b, 2.8, 4.75, f1, 3.44, M["paint"])
+    # steps in front of the porch (outside the ramp landing), 3 risers of 0.15
+    yl0, yl1 = -12.6, -8.6
+    for (ya, yb) in ((-14.25, yl0), (yl1, -6.85)):
+        for i in range(3):
+            x1 = 10.15 + 0.35 * (3 - i)
+            ex.box((9.95, ya, -0.05), (x1, yb, 0.15 * (i + 1)), M["concrete"])
+    log("entrance: porch u %.2f..%.2f, storefront %.1f..%.1f" % (pu0, pu1, sf0, sf1))
+    return [ex.build(coll, root), gl.build(coll, root), fr.build(coll, root)]
+
+
+def build_letters(coll, root):
+    text = "KNOY HALL OF TECHNOLOGY"
+    cu = bpy.data.curves.new("KNOY2_tmp_sign", "FONT")
+    cu.body = text
+    font = None
+    fp = "C:/Windows/Fonts/times.ttf"
+    if os.path.exists(fp):
+        font = bpy.data.fonts.load(fp)
+        cu.font = font
+    cu.size = 1.0
+    cu.extrude = 0.015
+    ob = bpy.data.objects.new("KNOY2_tmp_sign", cu)
+    coll.objects.link(ob)
+    vl = scene_view_layer()
+    vl.update()
+    dg = vl.depsgraph
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    bpy.data.objects.remove(ob)
+    bpy.data.curves.remove(cu)
+    if font is not None:
+        bpy.data.fonts.remove(font)
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    cx, cy = 0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys))
+    s = 0.45 / (max(ys) - min(ys))
+    w = (max(xs) - min(xs)) * s
+    sx = s * min(1.0, 8.0 / w)
+    A, d, ni, no = face_axes("ENT")
+    c = fpt(A, d, ni, 7.0, -(0.02 + 0.015))
+    xa = Vector((-d[0], -d[1], 0.0))
+    ya = Vector((0.0, 0.0, 1.0))
+    za = Vector((no[0], no[1], 0.0))
+    Mx = Matrix(((xa.x * sx, ya.x * s, za.x, c[0]), (xa.y * sx, ya.y * s, za.y, c[1]),
+                 (xa.z * sx, ya.z * s, za.z, 4.70), (0, 0, 0, 1)))
+    me.transform(Mx @ Matrix.Translation((-cx, -cy, 0.0)))
+    me.materials.clear()
+    me.materials.append(MATS["letters"])
+    me.name = "KNOY2_Entrance_Letters"
+    o = bpy.data.objects.new("KNOY2_Entrance_Letters", me)
+    coll.objects.link(o)
+    o.parent = root
+    log("letters: font %s, width %.2f m (x-scale %.3f), cap 0.45 m" %
+        ("times.ttf" if font is not None else "Bfont", min(w, 8.0), min(1.0, 8.0 / w)))
+    return [o]
+
+
+def build_site(coll, root):
+    """Ramp, landing, side walls, rails, planter, pot, stoops, canopy."""
+    M = MATS
+    mb = MB("KNOY2_Entrance_Ramp_And_Walls")
+    rl = MB("KNOY2_Entrance_Pipe_Rails")
+    f1 = G.FFL[1]
+    xl, xr = 12.5, 19.0                       # landing edge, ramp foot
+    ya, yb = -12.6, -8.6
+
+    def surf(x):
+        return f1 if x <= xl else max(0.0, f1 * (xr - x) / (xr - xl))
+    mb.box((9.95, ya + 0.3, -0.05), (xl, yb - 0.3, f1), M["concrete"])
+    lo = [(xl, ya + 0.3, -0.05), (xr, ya + 0.3, -0.05), (xr, yb - 0.3, -0.05), (xl, yb - 0.3, -0.05)]
+    top = [(xl, ya + 0.3, f1), (xr, ya + 0.3, 0.0), (xr, yb - 0.3, 0.0), (xl, yb - 0.3, f1)]
+    mb.face(top, M["concrete"], normal=(f1, 0, xr - xl))
+    mb.face([lo[0], lo[1], top[1], top[0]], M["concrete"], normal=(0, -1, 0))
+    mb.face([lo[3], lo[2], top[2], top[3]], M["concrete"], normal=(0, 1, 0))
+    mb.face([lo[1], lo[2], top[2], top[1]], M["concrete"], normal=(1, 0, 0))
+    # side walls: top 0.9 above the walking surface, limestone cap, black pipe rail
+    for (w0, w1, ry) in ((ya, ya + 0.3, ya + 0.36), (yb - 0.3, yb, yb - 0.36)):
+        xs = [10.1, xl, xr]
+        for i in range(2):
+            xa, xb = xs[i], xs[i + 1]
+            za, zb = surf(xa) + 0.9, surf(xb) + 0.9
+            pts4 = [(xa, w0), (xb, w0), (xb, w1), (xa, w1)]
+            # sloped-top prism (manual faces)
+            bot = [(x, y, -0.05) for x, y in pts4]
+            tp = [(xa, w0, za), (xb, w0, zb), (xb, w1, zb), (xa, w1, za)]
+            mb.face(tp, M["limestone"], normal=(0, 0, 1))
+            mb.face([bot[0], bot[1], tp[1], tp[0]], M["brick"], normal=(0, -1, 0))
+            mb.face([bot[3], bot[2], tp[2], tp[3]], M["brick"], normal=(0, 1, 0))
+            if i == 1:
+                mb.face([bot[1], bot[2], tp[2], tp[1]], M["brick"], normal=(1, 0, 0))
+            bar3(mb, (xa, w0 - 0.03, za), (xb, w0 - 0.03, zb), 0.001, 0.06, M["limestone"])
+            bar3(mb, (xa, w1 + 0.03, za), (xb, w1 + 0.03, zb), 0.001, 0.06, M["limestone"])
+            mb.box((xa, w0 - 0.03, za - 0.001), (xb, w1 + 0.03, za + 0.001), M["limestone"]) if i == 0 else None
+            bar3(rl, (xa, ry, surf(xa) + 0.86), (xb, ry, surf(xb) + 0.86), 0.045, 0.045, M["rail"])
+        n = int((xr - 10.4) / 1.6)
+        for k in range(n + 1):
+            x = 10.4 + (xr - 10.6) * k / max(1, n)
+            post(rl, x, ry, surf(x), surf(x) + 0.88, 0.04, M["rail"])
+    # brick planter and pot
+    mb.prism([(13.0, -7.5), (15.5, -7.5), (15.5, -5.5), (13.0, -5.5)], -0.05, 0.6, M["brick"],
+             mat_top=M["limestone"])
+    mb.box((13.2, -7.3, 0.6), (15.3, -5.7, 0.62), M["soil"])
+    mb.cylinder((12.0, -13.5), 0.45, -0.05, 0.8, M["pot"], seg=16)
+    mb.cylinder((12.0, -13.5), 0.40, 0.8, 0.81, M["soil"], seg=16)
+    # stoops at secondary doors, canopy at the NW door
+    for o in G.openings():
+        if o["kind"] != "door":
+            continue
+        A, d, ni, no = face_axes(o["face"])
+        u0, u1 = o["u0"] - 0.5, o["u1"] + 0.5
+        slab2d(mb, A, d, ni, u0, u1, -1.5, 0.01, -0.05, o["z0"] - 0.005, M["concrete"])
+        slab2d(mb, A, d, ni, u0, u1, -1.8, -1.5, -0.05, 0.30, M["concrete"])
+        slab2d(mb, A, d, ni, u0, u1, -2.1, -1.8, -0.05, 0.15, M["concrete"])
+        if o.get("canopy"):
+            slab2d(mb, A, d, ni, o["u0"] - 0.5, o["u1"] + 0.5, -1.2, 0.0, 3.0, 3.15, M["bronze"])
+    return [mb.build(coll, root), rl.build(coll, root)]
+
+
+def build_roofs(coll, root):
+    M = MATS
+    mb = MB("KNOY2_Roof_Slabs_Membrane")
+    for name, k, names, key in G.ROOFS:
+        poly = G.roof_slab_polygon(name)
+        top = G.ROOF_Z[key]
+        bot = top - 0.45 if k == 5 else min(top - 0.3, G.FFL[k + 1] - 0.3)
+        mb.prism(poly, bot, top, M["concrete"], mat_top=M["membrane"], mat_bot=M["concrete"])
+    return [mb.build(coll, root)]
+
+
+def build_roof_equipment(coll, root):
+    M = MATS
+    r4 = G.ROOF_Z[4]
+    pv = MB("KNOY2_Roof_PV_28_Modules")
+    rk = MB("KNOY2_Roof_PV_AFrame_Racking")
+    th = MB("KNOY2_Roof_SolarThermal_And_Pavers")
+    eq = MB("KNOY2_Roof_Mechanical_Units")
+    # PV: 14 x 2 modules (1.0 x 1.65, long side up the slope), 50 deg, south facing
+    tilt = math.radians(50.0)
+    run, rise = 1.65 * math.cos(tilt), 1.65 * math.sin(tilt)
+    y0, z0 = -42.0, r4 + 0.50
+    for c in range(14):
+        x0 = -5.8 + c * 1.0 + 0.01
+        for r in range(2):
+            tilted_panel(pv, x0, x0 + 0.98, y0 + r * run + 0.01, z0 + r * rise + 0.008,
+                         y0 + (r + 1) * run - 0.01, z0 + (r + 1) * rise - 0.008, 0.04, M["pv"], M["alu"])
+    yt, zt = y0 + 2 * run, z0 + 2 * rise
+    for k in range(8):
+        x = -5.8 + 14.0 * k / 7.0
+        x = min(max(x, -5.75), 8.15)
+        bar3(rk, (x, y0 + 0.1, r4), (x, y0 + 0.1, r4 + 0.001), 0.06, z0 - r4 - 0.04, M["alu"])
+        bar3(rk, (x, yt - 0.1, r4), (x, yt - 0.1, r4 + 0.001), 0.06, zt - r4 - 0.06, M["alu"])
+        bar3(rk, (x, y0 - 0.2, r4), (x, yt + 0.2, r4), 0.08, 0.06, M["alu"])
+        bar3(rk, (x, y0 + 0.1, r4 + 0.06), (x, yt - 0.1, zt - 0.6), 0.05, 0.05, M["alu"])
+        bar3(rk, (x, y0, z0 - 0.06), (x, yt, zt - 0.06), 0.06, 0.05, M["alu"])
+    for yy, zz in ((y0 + 0.3 * run, z0 + 0.3 * rise), (y0 + 1.7 * run, z0 + 1.7 * rise)):
+        bar3(rk, (-5.8, yy, zz - 0.10), (8.2, yy, zz - 0.10), 0.05, 0.05, M["alu"])
+    # solar thermal: 8 collectors 1.2 x 2.4 at 35 deg, on pavers
+    t2 = math.radians(35.0)
+    run2, rise2 = 2.4 * math.cos(t2), 2.4 * math.sin(t2)
+    th.box((-5.0, -39.4, r4), (8.6, -35.6, r4 + 0.05), M["paver"])
+    for c in range(8):
+        x0 = -4.0 + c * 1.5
+        tilted_panel(th, x0, x0 + 1.2, -38.6, r4 + 0.35, -38.6 + run2, r4 + 0.35 + rise2, 0.08,
+                     M["thermal"], M["alu"])
+        for xx in (x0 + 0.1, x0 + 1.1):
+            post(th, xx, -38.5, r4 + 0.05, r4 + 0.35, 0.05, M["alu"])
+            post(th, xx, -38.6 + run2 - 0.1, r4 + 0.05, r4 + 0.35 + rise2 - 0.1, 0.05, M["alu"])
+    # rooftop units (estimates from orthophotos) and the small white unit on R1_NE
+    for (cx, cy, sx, sy, h) in ((1.5, -24.5, 3.0, 1.8, 1.4), (6.0, -24.5, 3.0, 1.8, 1.4),
+                                (-12.4, 16.0, 2.5, 1.6, 1.3)):
+        eq.box((cx - sx / 2, cy - sy / 2, r4), (cx + sx / 2, cy + sy / 2, r4 + h), M["rtu"])
+        eq.box((cx - sx / 2 + 0.2, cy - sy / 2 + 0.2, r4 + h), (cx - 0.1, cy + sy / 2 - 0.2, r4 + h + 0.25),
+               M["rtu"])
+    r1 = G.ROOF_Z[1]
+    eq.box((7.0, 0.4, r1), (8.2, 1.3, r1 + 1.0), M["white_unit"])
+    # flagpole and flags on the tower roof
+    fx, fy = G.FLAG_XY
+    r5 = G.ROOF_Z[5]
+    eq.cylinder((fx, fy), 0.06, r5, G.FLAG_TOP, M["alu"], seg=10)
+    eq.box((fx - 0.08, fy - 0.08, G.FLAG_TOP), (fx + 0.08, fy + 0.08, G.FLAG_TOP + 0.16), M["alu"])
+    fl = MB("KNOY2_Flags_US_Indiana")
+    for (zt2, mat) in ((G.FLAG_TOP - 0.25, M["flag_us"]), (G.FLAG_TOP - 1.35, M["flag_in"])):
+        a, b = fx + 0.06, fx + 0.06 + 1.5
+        fl.face([(a, fy, zt2 - 0.85), (b, fy - 0.05, zt2 - 0.88), (b, fy - 0.05, zt2 - 0.03), (a, fy, zt2)],
+                mat, uvs=[(0, 0), (1, 0), (1, 1), (0, 1)], normal=(0, -1, 0))
+    return [pv.build(coll, root), rk.build(coll, root), th.build(coll, root), eq.build(coll, root),
+            fl.build(coll, root)]
+
+
+
+# ===================================================== interior and assembly
+import json  # noqa: E402
+import numpy as np  # noqa: E402
+from mathutils.geometry import tessellate_polygon  # noqa: E402
+
+SCENE_NAME = "Building_knoy_hall"
+INFO = {"deleted": [], "missing": [], "orphaned_children": [], "dropped": [], "warnings": [],
+        "replaced": [], "created": [], "counts": {}, "old_ffl": {}, "partition_stats": {},
+        "untouched": [], "holes": []}
+DELETE_NAMES = [
+    "KNOY_Exterior_Masonry_Walls", "KNOY_Fenestration_Ribbon_Glass",
+    "KNOY_Fenestration_Bronze_Mullions", "KNOY_Facade_Brick_Spandrels_R17",
+    "KNOY_Entrances_And_Canopies", "KNOY_Roof_Mechanical_Penthouse",
+    "KNOY_Roof_PV_28Panel_Array_R6", "KNOY_Roof_PV_Racking_R6", "KNOY_Entrance_Sign_Lettering",
+]
+DELETE_PATTERNS = [r"^KNOY_FloorSlab_"]
+KEEP_NAMES = ["KNOY_Footprint_Reference_Wire", "KNOY_Plaza_Paving_And_Site"]
+LOBBY_RECT = (1.0, -14.3, 10.1, -6.6)      # porch, vestibule and lobby (x0, y0, x1, y1)
+ELEV_RECT = (-9.5, -5.8, -7.7, -3.6)       # elevator shaft (estimate)
+PORCH_RECT = (7.0, -14.3, 10.3, -6.6)      # open porch under the L1 ceiling plane
+INSET_PART = 0.38
+STAIR_HOLES = True
+ROOT_OB = None
+PART_RECTS = {}
+PART_SEGS = {}
+COL_RECTS = []
+STAIR_RECTS = []
+HANDLED = set()
+I4 = Matrix.Identity(4)
+URL_RX = re.compile(r"(https?://|www\.)", re.I)
+
+
+def scene_view_layer():
+    sc = bpy.data.scenes.get(SCENE_NAME)
+    if sc is not None and len(sc.view_layers):
+        return sc.view_layers[0]
+    return bpy.context.view_layer
+
+
+def _is_identity(m, tol=1e-6):
+    for i in range(4):
+        for j in range(4):
+            if abs(m[i][j] - (1.0 if i == j else 0.0)) > tol:
+                return False
+    return True
+
+
+def obj_matrix(ob):
+    """World matrix without relying on a depsgraph update."""
+    if ob.parent is None:
+        return ob.matrix_basis.copy()
+    if ROOT_OB is not None and ob.parent == ROOT_OB and ROOT_OB.parent is None:
+        return ROOT_OB.matrix_basis @ ob.matrix_parent_inverse @ ob.matrix_basis
+    return ob.matrix_world.copy()
+
+
+def _np_matrix(m):
+    return np.array([[m[i][j] for j in range(4)] for i in range(4)], dtype=np.float64)
+
+
+def world_co(ob):
+    me = ob.data
+    n = len(me.vertices)
+    a = np.empty(n * 3, dtype=np.float32)
+    me.vertices.foreach_get("co", a)
+    a = a.reshape(n, 3).astype(np.float64)
+    M = _np_matrix(obj_matrix(ob))
+    return a @ M[:3, :3].T + M[:3, 3]
+
+
+def world_bbox(ob):
+    if ob.type == "MESH" and len(ob.data.vertices):
+        w = world_co(ob)
+        return [[float(v) for v in w.min(axis=0)], [float(v) for v in w.max(axis=0)]]
+    M = obj_matrix(ob)
+    cs = [M @ Vector(c) for c in ob.bound_box]
+    return [[min(c[i] for c in cs) for i in range(3)], [max(c[i] for c in cs) for i in range(3)]]
+
+
+def bbox_centre2(bb):
+    return (0.5 * (bb[0][0] + bb[1][0]), 0.5 * (bb[0][1] + bb[1][1]))
+
+
+def _rbb(bb):
+    return [[round(v, 3) for v in bb[0]], [round(v, 3) for v in bb[1]]]
+
+
+def _write_json(path, data):
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, default=str)
+
+
+def write_inventory(path, coll):
+    objs = []
+    in_asset = {o.name for o in coll.all_objects}
+    for ob in sorted(bpy.data.objects, key=lambda o: o.name):
+        e = {"name": ob.name, "type": ob.type, "parent": ob.parent.name if ob.parent else None,
+             "collections": [c.name for c in ob.users_collection], "in_asset": ob.name in in_asset,
+             "parent_inverse_identity": _is_identity(ob.matrix_parent_inverse)}
+        if ob.type == "MESH":
+            me = ob.data
+            e.update({"mesh": me.name, "mesh_users": me.users, "verts": len(me.vertices),
+                      "faces": len(me.polygons),
+                      "materials": [m.name if m else None for m in me.materials]})
+        try:
+            e["bbox"] = _rbb(world_bbox(ob))
+        except Exception as ex:  # noqa: BLE001
+            e["bbox_error"] = str(ex)
+        props = {}
+        for key in ob.keys():
+            try:
+                props[key] = str(ob[key])[:160]
+            except Exception:  # noqa: BLE001
+                pass
+        if props:
+            e["props"] = props
+        objs.append(e)
+
+    def ctree(c):
+        return {"name": c.name, "objects": len(c.objects), "children": [ctree(ch) for ch in c.children]}
+    data = {
+        "file": bpy.data.filepath, "objects": objs,
+        "scenes": [{"name": s.name, "tree": ctree(s.collection)} for s in bpy.data.scenes],
+        "images": [{"name": im.name, "filepath": im.filepath, "packed": im.packed_file is not None,
+                    "source": im.source, "users": im.users} for im in bpy.data.images],
+        "libraries": [{"name": lb.name, "filepath": lb.filepath} for lb in bpy.data.libraries],
+        "texts": [t.name for t in bpy.data.texts],
+        "materials": len(bpy.data.materials), "meshes": len(bpy.data.meshes),
+    }
+    _write_json(path, data)
+    log("inventory: %d objects -> %s" % (len(objs), path))
+
+
+def flatten_to_root(coll, root):
+    W = {}
+    for ob in coll.all_objects:
+        if ob != root:
+            W[ob.name] = obj_matrix(ob)
+    n = 0
+    for ob in coll.all_objects:
+        if ob == root:
+            continue
+        if ob.parent == root and _is_identity(ob.matrix_parent_inverse):
+            continue
+        ob.parent = root
+        ob.matrix_parent_inverse = I4
+        ob.matrix_basis = W[ob.name]
+        n += 1
+    log("flatten: %d objects re-parented to %s with identity parent inverse" % (n, root.name))
+    return n
+
+
+def measure_old_levels(coll):
+    old = {1: 0.15, 2: OLD_FFL[2], 3: OLD_FFL[3], 4: OLD_FFL[4]}
+    tops = {}
+    for ob in coll.all_objects:
+        m = re.match(r"^KNOY_FloorSlab_L(\d)", ob.name)
+        if m and ob.type == "MESH" and len(ob.data.vertices):
+            tops.setdefault(int(m.group(1)), []).append(float(world_co(ob)[:, 2].max()))
+    for k, zs in tops.items():
+        if k not in old:
+            continue
+        z = max(zs)
+        if abs(z - old[k]) <= 0.3:
+            old[k] = round(z, 4)
+        else:
+            INFO["warnings"].append("FloorSlab L%d top %.3f far from %.3f; constant kept" % (k, z, old[k]))
+    INFO["old_ffl"] = {str(k): v for k, v in old.items()}
+    INFO["old_slab_tops"] = {str(k): [round(z, 3) for z in zs] for k, zs in tops.items()}
+    mins = {}
+    for ob in coll.all_objects:
+        m = re.match(r"^KNOY_L(\d)_(TypicalPlan_Door|PlanFixture)", ob.name)
+        if m and ob.type == "MESH" and len(ob.data.vertices):
+            k = int(m.group(1))
+            mins[k] = min(mins.get(k, 1e9), float(world_co(ob)[:, 2].min()))
+    INFO["door_fixture_min_z"] = {str(k): round(v, 3) for k, v in mins.items()}
+    log("old levels:", INFO["old_ffl"], "door/fixture min z:", INFO["door_fixture_min_z"])
+    return old
+
+
+def delete_object(ob, reason):
+    name = ob.name
+    for ch in ob.children:
+        INFO["orphaned_children"].append(ch.name)
+    data = ob.data
+    bpy.data.objects.remove(ob, do_unlink=True)
+    if data is not None and getattr(data, "users", 1) == 0:
+        try:
+            if isinstance(data, bpy.types.Mesh):
+                bpy.data.meshes.remove(data)
+            elif isinstance(data, bpy.types.Curve):
+                bpy.data.curves.remove(data)
+        except Exception:  # noqa: BLE001
+            pass
+    INFO["deleted"].append({"name": name, "reason": reason})
+    HANDLED.discard(name)
+
+
+def delete_old_shell(coll):
+    found = []
+    for ob in list(coll.all_objects):
+        nm = ob.name
+        if nm in DELETE_NAMES or any(re.match(p, nm) for p in DELETE_PATTERNS):
+            found.append(nm)
+            delete_object(ob, "first-pass exterior shell, roof equipment, sign or slab; rebuilt in the second pass")
+    INFO["missing"] += [nm for nm in DELETE_NAMES if nm not in found]
+    log("deleted %d first-pass shell objects; names not found: %s" % (len(found), INFO["missing"]))
+
+
+# ----------------------------------------------------------- 2D utilities
+def in_rect(p, r, margin=0.0):
+    return r[0] - margin <= p[0] <= r[2] + margin and r[1] - margin <= p[1] <= r[3] + margin
+
+
+def rect4(r):
+    return [(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])]
+
+
+def grow_rect(r, m):
+    return (r[0] - m, r[1] - m, r[2] + m, r[3] + m)
+
+
+def shrink_rect(r, m):
+    s = (r[0] + m, r[1] + m, r[2] - m, r[3] - m)
+    return s if s[2] > s[0] and s[3] > s[1] else None
+
+
+def poly_aabb(poly):
+    xs = [p[0] for p in poly]
+    ys = [p[1] for p in poly]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def aabb_overlap(a, b):
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def convex_overlap(P, Q):
+    """Separating-axis test for two convex polygons."""
+    for poly in (P, Q):
+        n = len(poly)
+        for i in range(n):
+            a, b = poly[i], poly[(i + 1) % n]
+            ax = (a[1] - b[1], b[0] - a[0])
+            pa = [G.dot(p, ax) for p in P]
+            qa = [G.dot(q, ax) for q in Q]
+            if max(pa) <= min(qa) + 1e-9 or max(qa) <= min(pa) + 1e-9:
+                return False
+    return True
+
+
+_INSET_CACHE = {}
+
+
+def inset_polys(k, dist):
+    key = (k, round(dist, 4))
+    if key not in _INSET_CACHE:
+        _INSET_CACHE[key] = [G.offset_polygon(p, [-dist] * len(p)) for p in G.region_polys(k)]
+    return _INSET_CACHE[key]
+
+
+def in_polys(p, polys):
+    return any(G.point_in_poly(p, q) for q in polys)
+
+
+def seg_dist(p, a, b):
+    d = G.sub(b, a)
+    L2 = G.dot(d, d)
+    t = 0.0 if L2 < 1e-12 else max(0.0, min(1.0, G.dot(G.sub(p, a), d) / L2))
+    return G.length(G.sub(p, G.add(a, G.mul(d, t))))
+
+
+def clip_segment(a, b, polys):
+    """Parts of segment a-b inside the union of the polygons."""
+    d = G.sub(b, a)
+    ivs = []
+    for poly in polys:
+        ts = [0.0, 1.0]
+        n = len(poly)
+        for i in range(n):
+            c, e = poly[i], poly[(i + 1) % n]
+            f = G.sub(e, c)
+            den = G.cross(d, f)
+            if abs(den) < 1e-12:
+                continue
+            ca = G.sub(c, a)
+            t = G.cross(ca, f) / den
+            s = G.cross(ca, d) / den
+            if 0.0 < t < 1.0 and -1e-9 <= s <= 1.0 + 1e-9:
+                ts.append(t)
+        ts.sort()
+        for i in range(len(ts) - 1):
+            t0, t1 = ts[i], ts[i + 1]
+            if t1 - t0 < 1e-9:
+                continue
+            if G.point_in_poly(G.add(a, G.mul(d, 0.5 * (t0 + t1))), poly):
+                ivs.append([t0, t1])
+    ivs.sort()
+    merged = []
+    for iv in ivs:
+        if merged and iv[0] <= merged[-1][1] + 1e-9:
+            merged[-1][1] = max(merged[-1][1], iv[1])
+        else:
+            merged.append(list(iv))
+    return [(G.add(a, G.mul(d, t0)), G.add(a, G.mul(d, t1))) for t0, t1 in merged]
+
+
+def seg_minus_rect(p, q, r):
+    """Parts of segment p-q outside the axis-aligned rectangle r (Liang-Barsky)."""
+    x0, y0, x1, y1 = r
+    d = G.sub(q, p)
+    t0, t1 = 0.0, 1.0
+    for pk, qk in ((-d[0], p[0] - x0), (d[0], x1 - p[0]), (-d[1], p[1] - y0), (d[1], y1 - p[1])):
+        if abs(pk) < 1e-12:
+            if qk < 0:
+                return [(p, q)]
+        else:
+            t = qk / pk
+            if pk < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    if t0 >= t1:
+        return [(p, q)]
+    out = []
+    if t0 > 1e-9:
+        out.append((p, G.add(p, G.mul(d, t0))))
+    if t1 < 1.0 - 1e-9:
+        out.append((G.add(p, G.mul(d, t1)), q))
+    return out
+
+
+def hugs_exterior(p, q, raw_polys, tol=1.2, ang=0.26):
+    """True if piece p-q runs along a storey wall line (duplicate of the facade)."""
+    d = G.sub(q, p)
+    L = G.length(d)
+    if L < 1e-6:
+        return False
+    u = G.mul(d, 1.0 / L)
+    for poly in raw_polys:
+        n = len(poly)
+        for i in range(n):
+            a, b = poly[i], poly[(i + 1) % n]
+            e = G.sub(b, a)
+            Le = G.length(e)
+            if Le < 0.5:
+                continue
+            ue = G.mul(e, 1.0 / Le)
+            if abs(G.cross(u, ue)) > math.sin(ang):
+                continue
+            if abs(G.cross(G.sub(p, a), ue)) > tol or abs(G.cross(G.sub(q, a), ue)) > tol:
+                continue
+            tp, tq = G.dot(G.sub(p, a), ue), G.dot(G.sub(q, a), ue)
+            lo, hi = max(0.0, min(tp, tq)), min(Le, max(tp, tq))
+            if hi - lo > 0.5 * L:
+                return True
+    return False
+
+
+def hull2d(points):
+    ps = sorted(set((round(p[0], 5), round(p[1], 5)) for p in points))
+    if len(ps) <= 2:
+        return ps
+
+    def cr(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower = []
+    for p in ps:
+        while len(lower) >= 2 and cr(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    upper = []
+    for p in reversed(ps):
+        while len(upper) >= 2 and cr(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def rect_fit(points):
+    """Minimum-area rectangle -> (a, b, thickness): centreline along the long side."""
+    h = hull2d(points)
+    if len(h) < 2:
+        return None
+    if len(h) == 2:
+        return h[0], h[1], 0.1
+    best = None
+    for i in range(len(h)):
+        e = G.sub(h[(i + 1) % len(h)], h[i])
+        if G.length(e) < 1e-6:
+            continue
+        u = G.unit(e)
+        v = (-u[1], u[0])
+        us = [G.dot(p, u) for p in h]
+        vs = [G.dot(p, v) for p in h]
+        area = (max(us) - min(us)) * (max(vs) - min(vs))
+        if best is None or area < best[0]:
+            best = (area, u, v, min(us), max(us), min(vs), max(vs))
+    _, u, v, u0, u1, v0, v1 = best
+    if u1 - u0 >= v1 - v0:
+        vm = 0.5 * (v0 + v1)
+        return G.add(G.mul(u, u0), G.mul(v, vm)), G.add(G.mul(u, u1), G.mul(v, vm)), v1 - v0
+    um = 0.5 * (u0 + u1)
+    return G.add(G.mul(v, v0), G.mul(u, um)), G.add(G.mul(v, v1), G.mul(u, um)), u1 - u0
+
+
+def mesh_components(me):
+    n = len(me.vertices)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    ev = np.empty(len(me.edges) * 2, dtype=np.int32)
+    me.edges.foreach_get("vertices", ev)
+    for i in range(0, len(ev), 2):
+        a, b = find(int(ev[i])), find(int(ev[i + 1]))
+        if a != b:
+            parent[a] = b
+    groups = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+    return list(groups.values())
+
+
+def mb_to_mesh(mb, name):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(mb.verts, [], mb.faces)
+    for m in mb.mats:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", mb.fmat)
+    uvl = me.uv_layers.new(name="UVMap")
+    flat = []
+    for poly_uv in mb.fuv:
+        for uv in poly_uv:
+            flat.extend(uv)
+    uvl.data.foreach_set("uv", flat)
+    me.validate(clean_customdata=False)
+    me.update()
+    return me
+
+
+def replace_mesh(ob, mb):
+    if not mb.faces:
+        return False
+    old = ob.data
+    me = mb_to_mesh(mb, ob.name + "__new")
+    ob.data = me
+    try:
+        for s in ob.material_slots:
+            s.link = "DATA"
+    except Exception:  # noqa: BLE001
+        pass
+    if old is not None and old.users == 0:
+        bpy.data.meshes.remove(old)
+    me.name = ob.name
+    ob.parent = ROOT_OB
+    ob.matrix_parent_inverse = I4
+    ob.matrix_basis = I4
+    return True
+
+
+# ------------------------------------------------------ first-pass interior
+def _new_stats():
+    return {"components": 0, "complex": 0, "complex_kept": 0, "complex_dropped": 0,
+            "degenerate": 0, "short": 0, "hug": 0, "pieces": 0}
+
+
+def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats):
+    """Rebuild one first-pass partition object as clean wall boxes at the new
+    level, clipped to the storey footprint and the cut rectangles."""
+    me = ob.data
+    mb = MB(ob.name)
+    if me is None or not len(me.vertices):
+        return mb
+    W = world_co(ob)
+    mat = next((m for m in me.materials if m is not None), MATS["paint"])
+    comps = mesh_components(me)
+    comp_of = np.empty(len(me.vertices), dtype=np.int64)
+    for ci, comp in enumerate(comps):
+        comp_of[comp] = ci
+    polys_by_comp = {}
+    for poly in me.polygons:
+        polys_by_comp.setdefault(int(comp_of[poly.vertices[0]]), []).append(tuple(poly.vertices))
+    for ci, comp in enumerate(comps):
+        stats["components"] += 1
+        P_ = W[comp]
+        xy = [(float(x), float(y)) for x, y in P_[:, :2]]
+        fit = rect_fit(xy)
+        if fit is None:
+            stats["degenerate"] += 1
+            continue
+        a, b, t = fit
+        if len(comp) > 8:
+            stats["complex"] += 1
+            hull = hull2d(xy)
+            ha = abs(G.signed_area(hull)) if len(hull) >= 3 else 0.0
+            if ha < 0.8 * G.length(G.sub(b, a)) * max(t, 1e-6):
+                c = (float(P_[:, 0].mean()), float(P_[:, 1].mean()))
+                if all(in_polys(p, polys) for p in xy) and not any(in_rect(c, r) for r in cuts):
+                    zmn, zmx = float(P_[:, 2].min()), float(P_[:, 2].max())
+                    sc = (z1 - z0) / (zmx - zmn) if zmx - zmn > 1e-6 else 0.0
+                    for pv in polys_by_comp.get(ci, []):
+                        mb.face([(float(W[i, 0]), float(W[i, 1]), z0 + (float(W[i, 2]) - zmn) * sc)
+                                 for i in pv], mat)
+                    PART_RECTS.setdefault(k, []).append(rect4(poly_aabb(xy)))
+                    stats["complex_kept"] += 1
+                else:
+                    stats["complex_dropped"] += 1
+                continue
+        if G.length(G.sub(b, a)) < 0.05:
+            stats["degenerate"] += 1
+            continue
+        hw = 0.5 * min(max(t, 0.08), 0.40)
+        segs = clip_segment(a, b, polys)
+        for r in cuts:
+            rr = grow_rect(r, hw)
+            nxt = []
+            for (p, q) in segs:
+                nxt.extend(seg_minus_rect(p, q, rr))
+            segs = nxt
+        for (p, q) in segs:
+            if G.length(G.sub(q, p)) < 0.2:
+                stats["short"] += 1
+                continue
+            if hugs_exterior(p, q, raw_polys):
+                stats["hug"] += 1
+                continue
+            mb.oriented_box(p, q, hw, z0, z1, mat)
+            d = G.unit(G.sub(q, p))
+            o = G.mul(G.n_in(d), hw)
+            PART_RECTS.setdefault(k, []).append([G.sub(p, o), G.sub(q, o), G.add(q, o), G.add(p, o)])
+            PART_SEGS.setdefault(k, []).append((p, q, hw))
+            stats["pieces"] += 1
+    return mb
+
+
+def process_partitions(coll, root):
+    out = {}
+    polys = inset_polys(1, INSET_PART)
+    raw = G.region_polys(1)
+    cuts = [LOBBY_RECT, ELEV_RECT]
+    for s in STAIR_RECTS:
+        if s["k0"] == 1:
+            r = shrink_rect(s["rect"], 0.3)
+            if r:
+                cuts.append(r)
+    st = _new_stats()
+    trace = sorted([o for o in coll.all_objects
+                    if o.name.startswith("KNOY_Ground_TracePartition") and o.type == "MESH"],
+                   key=lambda o: o.name)
+    for ob in trace:
+        mb = rebuild_partitions_of(ob, 1, G.FFL[1], G.FFL[1] + 3.02, polys, raw, cuts, st)
+        if replace_mesh(ob, mb):
+            HANDLED.add(ob.name)
+            INFO["replaced"].append(ob.name)
+        else:
+            delete_object(ob, "L1 trace piece lies wholly in the porch/lobby/elevator/stair or outside the footprint")
+    st["objects"] = len(trace)
+    out["L1"] = st
+    for k in (2, 3, 4):
+        nm = "KNOY_L%d_TypicalPlan_InteriorPartitions" % k
+        ob = bpy.data.objects.get(nm)
+        if ob is None or ob.type != "MESH":
+            INFO["missing"].append(nm)
+            continue
+        st = _new_stats()
+        mb = rebuild_partitions_of(ob, k, G.FFL[k], G.FFL[k] + 3.02, inset_polys(k, INSET_PART),
+                                   G.region_polys(k), [ELEV_RECT], st)
+        if replace_mesh(ob, mb):
+            HANDLED.add(ob.name)
+            INFO["replaced"].append(ob.name)
+        else:
+            delete_object(ob, "no partition left after clipping")
+        out["L%d" % k] = st
+    INFO["partition_stats"] = out
+    log("partitions:", out)
+
+
+def relevel_doors_fixtures(coll, root, old):
+    rx = re.compile(r"^KNOY_L(\d)_(TypicalPlan_Door|PlanFixture)")
+    n_ok = 0
+    for ob in sorted(list(coll.all_objects), key=lambda o: o.name):
+        m = rx.match(ob.name)
+        if not m:
+            continue
+        k = int(m.group(1))
+        if k not in G.FFL or k not in old:
+            INFO["warnings"].append("no level for %s" % ob.name)
+            continue
+        c = bbox_centre2(world_bbox(ob))
+        if not in_polys(c, inset_polys(k, 0.4)):
+            delete_object(ob, "outside the L%d footprint (NE setbacks)" % k)
+            continue
+        if in_rect(c, ELEV_RECT):
+            delete_object(ob, "inside the elevator shaft (estimate)")
+            continue
+        if m.group(2) == "TypicalPlan_Door":
+            dm = min([seg_dist(c, p, q) - hw for (p, q, hw) in PART_SEGS.get(k, [])] or [99.0])
+            if dm > 1.0:
+                delete_object(ob, "door with no partition within 1 m after clipping")
+                continue
+        W = obj_matrix(ob)
+        ob.parent = root
+        ob.matrix_parent_inverse = I4
+        ob.matrix_basis = Matrix.Translation((0.0, 0.0, G.FFL[k] - old[k])) @ W
+        HANDLED.add(ob.name)
+        n_ok += 1
+    log("doors/fixtures re-levelled: %d" % n_ok)
+
+
+def relevel_stairs(coll, root, old):
+    rx = re.compile(r"^KNOY_Stair_L(\d)_L(\d)_(.+)$")
+    names = {o.name for o in coll.all_objects}
+    kept = []
+    for ob in sorted([o for o in coll.all_objects if rx.match(o.name)], key=lambda o: o.name):
+        m = rx.match(ob.name)
+        k0, k1, tail = int(m.group(1)), int(m.group(2)), m.group(3)
+        if k0 not in old or k1 not in old or k1 not in G.FFL:
+            INFO["warnings"].append("stair %s: unknown levels" % ob.name)
+            continue
+        s = (G.FFL[k1] - G.FFL[k0]) / (old[k1] - old[k0])
+        A = (Matrix.Translation((0.0, 0.0, G.FFL[k0])) @ Matrix.Diagonal((1.0, 1.0, s, 1.0))
+             @ Matrix.Translation((0.0, 0.0, -old[k0])))
+        if "Core_C" in tail:
+            A = Matrix.Translation((0.0, 1.2, 0.0)) @ A
+        W = obj_matrix(ob)
+        ob.parent = root
+        ob.matrix_parent_inverse = I4
+        ob.matrix_basis = A @ W
+        bb = world_bbox(ob)
+        if not in_polys(bbox_centre2(bb), inset_polys(k1, 0.4)):
+            delete_object(ob, "stair flight to L%d outside the L%d footprint" % (k1, k1))
+            continue
+        HANDLED.add(ob.name)
+        STAIR_RECTS.append({"name": ob.name, "k0": k0, "k1": k1,
+                            "rect": (bb[0][0], bb[0][1], bb[1][0], bb[1][1]), "z": (bb[0][2], bb[1][2])})
+        kept.append(ob)
+    for ob in kept:
+        m = rx.match(ob.name)
+        if (int(m.group(1)), int(m.group(2))) != (2, 3):
+            continue
+        nn = ob.name.replace("_L2_L3_", "_L1_L2_", 1)
+        if nn in names or bpy.data.objects.get(nn) is not None:
+            continue
+        bb = world_bbox(ob)
+        if not in_polys(bbox_centre2(bb), inset_polys(1, 0.4)):
+            continue
+        dup = ob.copy()
+        dup.name = nn
+        for c_ in ob.users_collection:
+            c_.objects.link(dup)
+        dup.parent = root
+        dup.matrix_parent_inverse = I4
+        dup.matrix_basis = Matrix.Translation((0.0, 0.0, G.FFL[1] - G.FFL[2])) @ ob.matrix_basis
+        HANDLED.add(dup.name)
+        INFO["created"].append("%s (linked duplicate of %s)" % (dup.name, ob.name))
+        STAIR_RECTS.append({"name": dup.name, "k0": 1, "k1": 2,
+                            "rect": (bb[0][0], bb[0][1], bb[1][0], bb[1][1]),
+                            "z": (bb[0][2] - G.F2F, bb[1][2] - G.F2F)})
+    log("stairs: %d kept, %d stair rectangles" % (len(kept), len(STAIR_RECTS)))
+
+
+def roof_bottom(name):
+    for nm, k, names, key in G.ROOFS:
+        if nm == name:
+            top = G.ROOF_Z[key]
+            return top - 0.45 if k == 5 else min(top - 0.3, G.FFL[k + 1] - 0.3)
+    return None
+
+
+def dist_to_ring(p):
+    n = len(G.RING)
+    return min(seg_dist(p, G.RING[i], G.RING[(i + 1) % n]) for i in range(n))
+
+
+def rebuild_columns():
+    nm = "KNOY_Structural_Columns_And_Core"
+    ob = bpy.data.objects.get(nm)
+    if ob is None or ob.type != "MESH":
+        INFO["missing"].append(nm)
+        return
+    if ob.data.users > 1:
+        ob.data = ob.data.copy()
+    me = ob.data
+    W = world_co(ob)
+    comps = mesh_components(me)
+    newco, drop, kept = {}, [], 0
+    for comp in comps:
+        P_ = W[comp]
+        c = (float(P_[:, 0].mean()), float(P_[:, 1].mean()))
+        r = G.roof_at(c)
+        reason = None
+        if r is None or not G.point_in_poly(c, G.RING):
+            reason = "outside the footprint"
+        elif min(dist_to_ring((float(x), float(y))) for x, y in P_[:, :2]) < 0.6:
+            reason = "within 0.6 m of the facade (would show in the glazing)"
+        elif in_rect(c, LOBBY_RECT) or in_rect(c, ELEV_RECT):
+            reason = "inside the porch/lobby or the elevator shaft"
+        if reason:
+            drop.extend(comp)
+            INFO["dropped"].append({"object": nm, "centre": [round(c[0], 2), round(c[1], 2)], "reason": reason})
+            continue
+        zmn, zmx = float(P_[:, 2].min()), float(P_[:, 2].max())
+        ztop = roof_bottom(r[0]) + 0.10
+        for i in comp:
+            t = (float(W[i, 2]) - zmn) / (zmx - zmn) if zmx - zmn > 1e-6 else 0.0
+            newco[i] = (float(W[i, 0]), float(W[i, 1]), 0.15 + t * (ztop - 0.15))
+        COL_RECTS.append((float(P_[:, 0].min()), float(P_[:, 1].min()),
+                          float(P_[:, 0].max()), float(P_[:, 1].max())))
+        kept += 1
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    for i, co in newco.items():
+        bm.verts[i].co = co
+    dv = [bm.verts[i] for i in drop]
+    if dv:
+        bmesh.ops.delete(bm, geom=dv, context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    ob.parent = ROOT_OB
+    ob.matrix_parent_inverse = I4
+    ob.matrix_basis = I4
+    HANDLED.add(nm)
+    log("columns: %d kept, %d dropped (of %d)" % (kept, len(comps) - kept, len(comps)))
+
+
+# ------------------------------------------------------ second-pass interior
+def merge_rects(rects):
+    rs = [list(r) for r in rects]
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(rs)):
+            for j in range(i + 1, len(rs)):
+                a, b = rs[i], rs[j]
+                if a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]:
+                    rs[i] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]
+                    del rs[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return [tuple(r) for r in rs]
+
+
+def holes_in(poly, rects, margin=0.05):
+    out = []
+    for r in merge_rects(rects):
+        rr = shrink_rect(r, margin)
+        if rr is None or rr[2] - rr[0] < 0.3 or rr[3] - rr[1] < 0.3:
+            continue
+        if all(G.point_in_poly(p, poly) for p in rect4(rr)) and not any(in_rect(v, rr) for v in poly):
+            out.append(rr)
+    return out
+
+
+def _tess(outer, holes, z):
+    loops = [[Vector((p[0], p[1], z)) for p in outer]]
+    loops += [[Vector((p[0], p[1], z)) for p in rect4(h)] for h in holes]
+    flat = [v for lp in loops for v in lp]
+    tris = tessellate_polygon(loops)
+    return flat, tris, len(tris) == len(outer) - 2 + 6 * len(holes)
+
+
+def cap(mb, outer, holes, z, mat, up):
+    nrm = (0, 0, 1 if up else -1)
+    if holes:
+        flat, tris, ok = _tess(outer, holes, z)
+        if ok:
+            for tri in tris:
+                mb.face([tuple(flat[i]) for i in tri], mat, normal=nrm)
+            return True
+        INFO["warnings"].append("tessellation failed for a %d-gon with %d holes; holes skipped"
+                                % (len(outer), len(holes)))
+    mb.face([(p[0], p[1], z) for p in outer], mat, normal=nrm)
+    return False
+
+
+def slab_prism(mb, outer, holes, z0, z1, mat_side, mat_top, mat_bot):
+    if holes and not _tess(outer, holes, z1)[2]:
+        INFO["warnings"].append("slab holes dropped (tessellation check failed)")
+        holes = []
+    mb.prism(outer, z0, z1, mat_side, top=False, bottom=False)
+    cap(mb, outer, holes, z1, mat_top, True)
+    cap(mb, outer, holes, z0, mat_bot, False)
+    for h in holes:
+        c = ((h[0] + h[2]) / 2, (h[1] + h[3]) / 2)
+        r = rect4(h)
+        for i in range(4):
+            a, b = r[i], r[(i + 1) % 4]
+            n = (c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, 0.0)
+            mb.face([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], mat_side, normal=n)
+
+
+def build_slabs(coll, root):
+    M = MATS
+    names = {1: "KNOY_FloorSlab_L1_Ground", 2: "KNOY_FloorSlab_L2", 3: "KNOY_FloorSlab_L3",
+             4: "KNOY_FloorSlab_L4", 5: "KNOY_FloorSlab_L5_Penthouse_Tower"}
+    obs = []
+    for k in (1, 2, 3, 4, 5):
+        mb = MB(names[k])
+        rects = [s["rect"] for s in STAIR_RECTS if s["k1"] == k] if STAIR_HOLES else []
+        for poly in inset_polys(k, 0.2):
+            holes = holes_in(poly, rects)
+            INFO["holes"].append({"slab": names[k], "holes": [[round(v, 2) for v in h] for h in holes]})
+            slab_prism(mb, poly, holes, G.FFL[k] - 0.30, G.FFL[k], M["concrete"],
+                       M["vct"] if k < 5 else M["concrete"], M["concrete"])
+        obs.append(mb.build(coll, root))
+    return obs
+
+
+def build_ceilings(coll, root):
+    M = MATS
+    obs = []
+    tw, td = 1.2192, 0.6096                       # 2 x 4 ft ceiling module
+    for k in (1, 2, 3, 4):
+        z = G.FFL[k] + G.CEIL_H
+        mb = MB("KNOY2_Ceiling_L%d" % k)
+        rects = [s["rect"] for s in STAIR_RECTS if s["k0"] == k] if STAIR_HOLES else []
+        for poly in inset_polys(k, 0.40):
+            holes = holes_in(poly, rects)
+            INFO["holes"].append({"ceiling": "L%d" % k, "holes": [[round(v, 2) for v in h] for h in holes]})
+            cap(mb, poly, holes, z, M["ceiling"], False)
+        obs.append(mb.build(coll, root))
+        tr = MB("KNOY2_Ceiling_Troffers_L%d" % k)
+        polys = inset_polys(k, 1.2)
+        skip = [grow_rect(s["rect"], 0.3) for s in STAIR_RECTS if k in (s["k0"], s["k1"])]
+        skip.append(grow_rect(ELEV_RECT, 0.3))
+        if k == 1:
+            skip.append(PORCH_RECT)
+        parts = [(poly_aabb(r), r) for r in PART_RECTS.get(k, [])]
+        n = 0
+        for i in range(-10, 10):
+            x = tw / 2 + 2 * tw * i
+            for j in range(-16, 16):
+                y = td / 2 + 5 * td * j
+                q = (x - 0.60, y - 0.295, x + 0.60, y + 0.295)
+                corners = rect4(q)
+                if not all(in_polys(p, polys) for p in corners):
+                    continue
+                if any(aabb_overlap(q, s) for s in skip):
+                    continue
+                qa = grow_rect(q, 0.05)
+                if any(aabb_overlap(qa, bb) and convex_overlap(rect4(qa), r) for bb, r in parts):
+                    continue
+                tr.face([(c[0], c[1], z - 0.01) for c in corners], M["troffer"], normal=(0, 0, -1))
+                n += 1
+        if n:
+            obs.append(tr.build(coll, root))
+        log("ceiling L%d: %d troffers" % (k, n))
+    return obs
+
+
+def build_elevator(coll, root):
+    M = MATS
+    mb = MB("KNOY2_Elevator_Shaft_CMU")
+    dr = MB("KNOY2_Elevator_Doors")
+    x0, y0, x1, y1 = ELEV_RECT
+    t = 0.2
+    zb, zt = G.FFL[1], 17.4
+    zw = zt - 0.2
+    yc, hw, dh = -4.7, 0.55, 2.13
+    mb.box((x0, y0, zb), (x0 + t, y1, zw), M["cmu"])
+    mb.box((x0 + t, y0, zb), (x1 - t, y0 + t, zw), M["cmu"])
+    mb.box((x0 + t, y1 - t, zb), (x1 - t, y1, zw), M["cmu"])
+    mb.box((x1 - t, y0, zb), (x1, yc - hw, zw), M["cmu"])
+    mb.box((x1 - t, yc + hw, zb), (x1, y1, zw), M["cmu"])
+    levels = [1, 2, 3, 4]
+    for i, k in enumerate(levels):
+        f = G.FFL[k]
+        top = f + dh
+        nxt = G.FFL[levels[i + 1]] if i + 1 < len(levels) else zw
+        mb.box((x1 - t, yc - hw, top), (x1, yc + hw, nxt), M["cmu"])
+        dr.box((x1 - 0.08, yc - hw, f), (x1 - 0.05, yc - 0.005, top), M["alu"])
+        dr.box((x1 - 0.08, yc + 0.005, f), (x1 - 0.05, yc + hw, top), M["alu"])
+        dr.box((x1 - 0.005, yc - hw - 0.08, f), (x1 + 0.02, yc - hw, top + 0.08), M["alu"])
+        dr.box((x1 - 0.005, yc + hw, f), (x1 + 0.02, yc + hw + 0.08, top + 0.08), M["alu"])
+        dr.box((x1 - 0.005, yc - hw, top), (x1 + 0.02, yc + hw, top + 0.08), M["alu"])
+    mb.box((x0, y0, zw), (x1, y1, zt), M["concrete"])
+    return [mb.build(coll, root), dr.build(coll, root)]
+
+
+def build_lobby(coll, root):
+    """Entrance lobby behind the vestibule (finishes after psd 4198; layout estimated)."""
+    M = MATS
+    if "rail_blue" not in M:
+        M["rail_blue"] = principled("KNOY2_Rail_Blue", (0.03, 0.12, 0.45), 0.4, 0.3)
+    A, d, ni, no = face_axes("ENT")
+    L = G.face_len("ENT")
+    pu0, pu1 = 5.716, L - 0.40
+    f1 = G.FFL[1]
+    zc = f1 + G.CEIL_H
+
+    def q2(u, dep):
+        return fpt(A, d, ni, u, dep)
+
+    def q3(u, dep, z):
+        p = fpt(A, d, ni, u, dep)
+        return (p[0], p[1], z)
+    fl = MB("KNOY2_Lobby_Terrazzo_Floor")
+    fl.face([q3(pu0, 2.5, f1 + 0.006), q3(pu1, 2.5, f1 + 0.006), q3(pu1, 9.0, f1 + 0.006),
+             q3(pu0, 9.0, f1 + 0.006)], M["terrazzo"], normal=(0, 0, 1))
+    wb = MB("KNOY2_Lobby_Brick_Walls_And_Piers")
+    slab2d(wb, A, d, ni, pu0 - 0.3, pu0, 2.8, 9.0, f1, zc, M["brick"])
+    slab2d(wb, A, d, ni, pu1, pu1 + 0.3, 2.8, 9.0, f1, zc, M["brick"])
+    for u in (6.4, 10.7):
+        slab2d(wb, A, d, ni, u - 0.3, u + 0.3, 6.1, 6.7, f1, zc, M["brick"])
+    slab2d(wb, A, d, ni, pu1 - 0.9, pu1, 3.0, 6.6, zc - 0.45, zc, M["paint"])      # bulkhead
+    lk = MB("KNOY2_Lobby_Lockers_Blue")
+    slab2d(lk, A, d, ni, pu1 - 0.45, pu1, 3.0, 6.6, f1, f1 + 1.83, M["locker"])
+    k = 0
+    dep = 3.0
+    while dep < 6.6 - 1e-6:
+        slab2d(lk, A, d, ni, pu1 - 0.455, pu1 - 0.445, dep - 0.006, dep + 0.006, f1 + 0.1, f1 + 1.83,
+               M["rail"])
+        dep += 0.3
+        k += 1
+    slab2d(lk, A, d, ni, pu1 - 0.455, pu1 - 0.445, 3.0, 6.6, f1 + 0.95, f1 + 0.97, M["rail"])
+    rl = MB("KNOY2_Lobby_Rail_Blue")
+    runs = [((9.8, 7.0), (9.8, 8.8)), ((9.8, 8.8), (13.0, 8.8)), ((11.0, 7.0), (13.0, 7.0))]
+    for (ua, da), (ub, db) in runs:
+        for zz in (f1 + 0.5, f1 + 0.96):
+            bar3(rl, q3(ua, da, zz), q3(ub, db, zz), 0.045, 0.045, M["rail_blue"])
+        Lr = math.hypot(ub - ua, db - da)
+        npost = max(1, int(math.ceil(Lr / 1.2)))
+        for i in range(npost + 1):
+            t = i / npost
+            c = q2(ua + (ub - ua) * t, da + (db - da) * t)
+            post(rl, c[0], c[1], f1, f1 + 1.005, 0.045, M["rail_blue"])
+    fu = MB("KNOY2_Lobby_Furniture")
+    for (u, dp) in ((10.8, 7.9), (12.15, 7.9)):
+        c = q2(u, dp)
+        fu.cylinder(c, 0.45, f1 + 0.72, f1 + 0.75, M["wood"], seg=20)
+        fu.cylinder(c, 0.05, f1 + 0.02, f1 + 0.72, M["rail"], seg=8)
+        fu.cylinder(c, 0.25, f1, f1 + 0.02, M["rail"], seg=12)
+        for ang in (90.0, 210.0, 330.0):
+            a_ = math.radians(ang)
+            cx, cy = c[0] + 0.66 * math.cos(a_), c[1] + 0.66 * math.sin(a_)
+            fu.box((cx - 0.2, cy - 0.2, f1 + 0.43), (cx + 0.2, cy + 0.2, f1 + 0.47), M["wood"])
+            for (sx, sy) in ((-0.17, -0.17), (0.17, -0.17), (0.17, 0.17), (-0.17, 0.17)):
+                fu.box((cx + sx - 0.02, cy + sy - 0.02, f1), (cx + sx + 0.02, cy + sy + 0.02, f1 + 0.43),
+                       M["wood"])
+            bx, by = cx + 0.19 * math.cos(a_), cy + 0.19 * math.sin(a_)
+            px, py = -math.sin(a_) * 0.19, math.cos(a_) * 0.19
+            fu.oriented_box((bx - px, by - py), (bx + px, by + py), 0.015, f1 + 0.47, f1 + 0.88, M["wood"])
+    slab2d(fu, A, d, ni, pu0 + 0.03, pu0 + 0.45, 7.0, 8.8, f1 + 0.42, f1 + 0.46, M["wood"])  # bench
+    for dp in (7.1, 8.7):
+        slab2d(fu, A, d, ni, pu0 + 0.06, pu0 + 0.42, dp - 0.03, dp + 0.03, f1, f1 + 0.42, M["rail"])
+    return [fl.build(coll, root), wb.build(coll, root), lk.build(coll, root), rl.build(coll, root),
+            fu.build(coll, root)]
+
+
+def build_lab_benches(coll, root):
+    """Teaching-lab benches (linked duplicates) in the central labs, every level."""
+    M = MATS
+    mb = MB("KNOY2_LabBench_Unit")
+    mb.box((-1.5, -0.375, 0.0), (1.5, 0.375, 0.86), M["cabinet"])
+    mb.box((-1.52, -0.40, 0.86), (1.52, 0.40, 0.90), M["bench_top"])
+    for sx in (-0.75, 0.75):
+        mb.cylinder((sx, -0.75), 0.20, 0.0, 0.02, M["chair"], seg=10)
+        mb.cylinder((sx, -0.75), 0.03, 0.02, 0.60, M["alu"], seg=6)
+        mb.cylinder((sx, -0.75), 0.18, 0.60, 0.65, M["chair"], seg=12)
+    me = mb_to_mesh(mb, "KNOY2_LabBench_Unit")
+    obs = []
+    stats = {}
+    for k in (1, 2, 3, 4):
+        polys = inset_polys(k, 0.5)
+        obst = [(poly_aabb(r), r) for r in PART_RECTS.get(k, [])]
+        obst += [(r, rect4(r)) for r in COL_RECTS]
+        obst += [(s["rect"], rect4(s["rect"])) for s in STAIR_RECTS if k in (s["k0"], s["k1"])]
+        obst.append((ELEV_RECT, rect4(ELEV_RECT)))
+        n = skipped = 0
+        for x in (-7.2, -3.2, 0.8, 4.8, 8.8):
+            for y in (-39.7, -37.1, -34.5, -31.9, -29.3):
+                fpr = (x - 1.6, y - 1.0, x + 1.6, y + 0.45)
+                if not all(in_polys(p, polys) for p in rect4(fpr)):
+                    skipped += 1
+                    continue
+                g = grow_rect(fpr, 0.15)
+                if any(aabb_overlap(g, bb) and convex_overlap(rect4(g), r) for bb, r in obst):
+                    skipped += 1
+                    continue
+                n += 1
+                ob = bpy.data.objects.new("KNOY2_LabBench_L%d_%02d" % (k, n), me)
+                coll.objects.link(ob)
+                ob.parent = root
+                ob.location = (x, y, G.FFL[k])
+                obs.append(ob)
+        stats["L%d" % k] = {"placed": n, "skipped": skipped}
+    INFO["lab_benches"] = stats
+    log("lab benches:", stats)
+    return obs
+
+
+def build_penthouse(coll, root):
+    M = MATS
+    mb = MB("KNOY2_Penthouse_AirHandlers")
+    z = G.FFL[5]
+    for (x0, x1, y0, y1, h) in ((-15.5, -10.5, -2.5, 0.0, 2.4), (-15.5, -10.5, 1.0, 3.6, 2.4),
+                                (-9.5, -5.0, -3.0, -0.8, 2.2)):
+        mb.box((x0, y0, z), (x1, y1, z + h), M["ahu"])
+        mb.box((x0 + 0.8, y0 + 0.5, z + h), (x0 + 1.6, y1 - 0.5, z + h + 0.8), M["ahu"])
+    return [mb.build(coll, root)]
+
+
+# ------------------------------------------------------------- portability
+def clean_portability():
+    packed, removed = [], []
+    for im in list(bpy.data.images):
+        if im.type in ("RENDER_RESULT", "COMPOSITING"):
+            continue
+        if im.source not in ("FILE", "SEQUENCE", "MOVIE") or im.packed_file is not None:
+            continue
+        fp = im.filepath or ""
+        ok = False
+        if fp and not URL_RX.search(fp):
+            try:
+                if os.path.exists(bpy.path.abspath(fp)):
+                    im.pack()
+                    ok = True
+                    packed.append(im.name)
+            except Exception:  # noqa: BLE001
+                ok = False
+        if not ok:
+            for idb in list(bpy.data.materials) + list(bpy.data.worlds):
+                if idb.node_tree:
+                    for n in idb.node_tree.nodes:
+                        if getattr(n, "image", None) == im:
+                            n.image = None
+            removed.append("%s (%s)" % (im.name, fp))
+            bpy.data.images.remove(im)
+    libs = [lb.filepath for lb in bpy.data.libraries]
+    for lb in list(bpy.data.libraries):
+        try:
+            bpy.data.libraries.remove(lb)
+        except Exception as ex:  # noqa: BLE001
+            INFO["warnings"].append("library %s: %s" % (lb.filepath, ex))
+    urls = []
+    for ob in bpy.data.objects:
+        for key in ob.keys():
+            try:
+                v = ob[key]
+            except Exception:  # noqa: BLE001
+                continue
+            if isinstance(v, str) and URL_RX.search(v):
+                urls.append("%s[%s]" % (ob.name, key))
+    INFO["portability"] = {"packed": packed, "removed_images": removed, "removed_libraries": libs,
+                           "url_custom_props": urls[:60]}
+    log("portability: packed %d, removed images %d, libraries %d, url props %d"
+        % (len(packed), len(removed), len(libs), len(urls)))
+
+
+def purge_orphans():
+    total = {}
+    for _ in range(6):
+        n = 0
+        for attr in ("meshes", "curves", "materials", "node_groups", "images", "textures", "fonts"):
+            col = getattr(bpy.data, attr)
+            for idb in list(col):
+                if attr == "images" and idb.type in ("RENDER_RESULT", "COMPOSITING"):
+                    continue
+                if idb.users == 0 and not idb.use_fake_user:
+                    col.remove(idb)
+                    total[attr] = total.get(attr, 0) + 1
+                    n += 1
+        if n == 0:
+            break
+    INFO["purged"] = total
+    log("purged orphans:", total)
+
+
+def asset_counts(coll):
+    obs = list(coll.all_objects)
+    mesh_obs = [o for o in obs if o.type == "MESH"]
+    meshes = {o.data.name: o.data for o in mesh_obs}
+    return {"objects": len(obs), "mesh_objects": len(mesh_obs), "unique_meshes": len(meshes),
+            "verts_unique": sum(len(m.vertices) for m in meshes.values()),
+            "faces_unique": sum(len(m.polygons) for m in meshes.values()),
+            "verts_instanced": sum(len(o.data.vertices) for o in mesh_obs),
+            "materials": len({m.name for o in mesh_obs for m in o.data.materials if m})}
+
+
+# -------------------------------------------------------------------- main
+def main():
+    global ROOT_OB
+    a = args()
+    if a["base"]:
+        cur = os.path.normcase(os.path.abspath(bpy.data.filepath)) if bpy.data.filepath else ""
+        if os.path.normcase(os.path.abspath(a["base"])) != cur:
+            bpy.ops.wm.open_mainfile(filepath=a["base"])
+    src = bpy.data.filepath
+    if not src:
+        raise RuntimeError("no base file loaded: put the r00 .blend before --python or pass --base")
+    sh = sha256(src)
+    log("base:", src, sh)
+    if sh != BASE_SHA:
+        raise RuntimeError("base SHA mismatch: %s (expected %s)" % (sh, BASE_SHA))
+    scene = bpy.data.scenes.get(SCENE_NAME)
+    coll = bpy.data.collections.get(COLL)
+    root = bpy.data.objects.get(ROOT)
+    if scene is None or coll is None or root is None:
+        raise RuntimeError("scene, collection or root missing")
+    ROOT_OB = root
+    if root.parent is not None or not _is_identity(root.matrix_basis):
+        INFO["warnings"].append("root is not at identity")
+    if a["inv"]:
+        write_inventory(a["inv"], coll)
+    make_materials()
+    flatten_to_root(coll, root)
+    old = measure_old_levels(coll)
+    delete_old_shell(coll)
+    for nm in KEEP_NAMES:
+        if bpy.data.objects.get(nm) is not None:
+            HANDLED.add(nm)
+    relevel_stairs(coll, root, old)
+    process_partitions(coll, root)
+    relevel_doors_fixtures(coll, root, old)
+    rebuild_columns()
+    new = []
+    for fn in (build_walls, build_windows, build_entrance, build_letters, build_site, build_roofs,
+               build_roof_equipment, build_slabs, build_ceilings, build_elevator, build_lobby,
+               build_lab_benches, build_penthouse):
+        res = fn(coll, root)
+        new.extend(res)
+        log("%s: %d objects" % (fn.__name__, len(res)))
+    for ob in new:
+        HANDLED.add(ob.name)
+        INFO["created"].append(ob.name)
+    flatten_to_root(coll, root)
+    clean_portability()
+    purge_orphans()
+    for ob in coll.all_objects:
+        if ob == root or ob.name in HANDLED:
+            continue
+        e = {"name": ob.name, "type": ob.type}
+        try:
+            e["bbox"] = _rbb(world_bbox(ob))
+        except Exception:  # noqa: BLE001
+            pass
+        INFO["untouched"].append(e)
+    INFO["counts"] = asset_counts(coll)
+    fo = []
+    for ob in sorted(coll.all_objects, key=lambda o: o.name):
+        e = {"name": ob.name, "type": ob.type}
+        if ob.type == "MESH":
+            e["verts"] = len(ob.data.vertices)
+            e["mesh"] = ob.data.name
+        try:
+            e["bbox"] = _rbb(world_bbox(ob))
+        except Exception:  # noqa: BLE001
+            pass
+        fo.append(e)
+    INFO["final_objects"] = fo
+    INFO["stair_rects"] = STAIR_RECTS
+    INFO["column_rects"] = len(COL_RECTS)
+    INFO["partition_rects"] = {str(k): len(v) for k, v in PART_RECTS.items()}
+    log("counts:", INFO["counts"])
+    meta = {"revision": REV, "base_sha256": BASE_SHA, "base_file": src}
+    if a["log"]:
+        _write_json(a["log"], dict(INFO, log=LOG, **meta))
+    if a["dry"]:
+        log("dry run: not saved")
+        return
+    out = a["out"]
+    if not out:
+        raise RuntimeError("--out is required unless --dry")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    try:
+        bpy.ops.file.pack_all()
+    except Exception as ex:  # noqa: BLE001
+        log("pack_all:", ex)
+    try:
+        bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+    except TypeError:
+        bpy.ops.wm.save_as_mainfile(filepath=out)
+    sh2 = sha256(out)
+    size = os.path.getsize(out)
+    log("saved:", out, sh2, size)
+    if a["log"]:
+        _write_json(a["log"], dict(INFO, log=LOG, out=out, out_sha256=sh2, out_bytes=size, **meta))
+
+
+if __name__ == "__main__":
+    main()
