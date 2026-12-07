@@ -267,13 +267,14 @@ def main():
     os.makedirs(o.out, exist_ok=True)
     sc = bpy.context.scene
     bg, sun = setup(sc)
+    vt_int = sc.view_settings.view_transform
     sel = [v for v in VIEWS if (not o.views or v["name"] in o.views.split(","))
            and (not o.groups or v["group"] in o.groups.split(","))]
     if o.order:
         go = o.order.split(",")
         sel.sort(key=lambda v: go.index(v["group"]) if v["group"] in go else len(go))
     meta = {"asset": bpy.data.filepath, "asset_sha256": sha256(bpy.data.filepath), "blender": bpy.app.version_string,
-            "engine": "CYCLES", "device": "CPU", "view_transform": sc.view_settings.view_transform,
+            "engine": "CYCLES", "device": "CPU", "view_transform": "per view (views[].view_transform)",
             "denoiser": "OpenImageDenoise", "frames": "camera loc in local xyz (m); heading = compass bearing",
             "views": []}
     mp = os.path.join(o.out, "render_meta.json")
@@ -316,8 +317,20 @@ def main():
         sc.render.resolution_y = max(64, int(res[1] * (0.4 if o.quick else o.scale)))
         mode = v.get("mode", "day")
         sc.cycles.samples = 8 if o.quick else (o.samples_int if mode == "int" else o.samples_ext)
-        sc.view_settings.exposure = {"day": 0.0, "int": 0.6, "cut": 0.3}[mode]
-        bg.inputs[1].default_value = 1.0
+        if mode == "day":
+            # r02: daylight views use the official sp_render tone settings (Standard view, exposure -0.4, sky 0.6,
+            # sun 2.6) so brick and limestone keep their colour; AgX with sun 4.0 washed the red brick out to pink
+            vt, ex, sky, se = "Standard", -0.4, 0.6, 2.6
+        else:
+            vt, ex, sky, se = vt_int, {"int": 0.6, "cut": 0.3}[mode], 1.0, 4.0
+        sc.view_settings.view_transform = vt
+        try:
+            sc.view_settings.look = "None"
+        except Exception:
+            pass
+        sc.view_settings.exposure = ex
+        bg.inputs[1].default_value = sky
+        sun.data.energy = se
         az = (v["heading"] + 180.0 + 38.0) % 360.0 if mode == "day" else 140.0
         el = math.radians(36.0)
         d = Vector((math.sin(math.radians(az)) * math.cos(el), math.cos(math.radians(az)) * math.cos(el),
@@ -343,7 +356,8 @@ def main():
         rec.update(loc_xyz=[round(x, 2) for x in v["loc"]], fov=v.get("fov"), ortho=v.get("ortho"), shift=v.get("shift"),
                    clip_start=v.get("clip", 0.05), cut=v.get("cut"), ref=v.get("ref"), mode=mode,
                    res=[sc.render.resolution_x, sc.render.resolution_y], samples=sc.cycles.samples,
-                   exposure=sc.view_settings.exposure, sun_azimuth=round(az, 1), file=os.path.basename(path),
+                   exposure=sc.view_settings.exposure, view_transform=vt, sky_strength=sky, sun_energy=se,
+                   sun_azimuth=round(az, 1), file=os.path.basename(path),
                    seconds=round(time.time() - t0, 1))
         if reuse:
             rec = dict(old.get(v["name"]) or dict(rec, seconds=None), reused_from_earlier_run=True)

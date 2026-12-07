@@ -63,22 +63,23 @@ def flight(st, b, lane, v0, dirn, z0, n, rise, tread, rail_side=None):
 
 
 def sec_stair(s, st, b):
-    """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24); half landings 5.98 / 9.79 sit below and above
-    the rear stair window (6.30-9.20)."""
+    """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24). Half landings 1.99 / 5.98 / 9.79 lie against
+    the rear wall: the 1.99 landing serves the raised rear entrance (2019 SE-rear Street View, r02), the 5.98 and
+    9.79 landings sit below and above the rear stair window (6.30-9.20)."""
     slab(s, -3.48, 0.24, -9.43, -2.0, 0.02, 0.02, "terrazzo", "plaster")
-    slab(s, SA[0], SB[0], -4.57, -2.0, 3.99, 0.30, "terrazzo", "ceil_plaster")
-    slab(s, SB[0], SB[1], -2.64, -2.0, 3.99, 0.30, "terrazzo", "ceil_plaster")
-    for (top, v0) in ((5.98, -7.93), (9.79, -7.93)):
+    for (top, v0) in ((1.99, -7.93), (5.98, -7.93), (9.79, -7.93)):
         slab(s, -3.48, 0.24, -9.43, v0, top, 0.30, "terrazzo", "ceil_plaster")
-    slab(s, -3.48, 0.24, -4.57, -2.0, 7.97, 0.30, "terrazzo", "ceil_plaster")
+    for top in (3.99, 7.97):
+        slab(s, -3.48, 0.24, -4.57, -2.0, top, 0.30, "terrazzo", "ceil_plaster")
     slab(s, -3.48, 0.24, -4.85, -2.0, 11.60, 0.30, "terrazzo", "ceil_plaster")
-    flight(st, b, SB, -7.93, 1, 0.02, 24, 3.97 / 24, 0.23, -1)
+    flight(st, b, SA, -4.57, -1, 0.02, 13, 1.97 / 13, 0.28, 1)
+    flight(st, b, SB, -7.93, 1, 1.99, 13, 2.0 / 13, 0.28, -1)
     flight(st, b, SA, -4.57, -1, 3.99, 13, 1.99 / 13, 0.28, 1)
     flight(st, b, SB, -7.93, 1, 5.98, 13, 1.99 / 13, 0.28, -1)
     flight(st, b, SA, -4.57, -1, 7.97, 12, 1.82 / 12, 0.305, 1)
     flight(st, b, SB, -7.93, 1, 9.79, 12, 1.81 / 12, 0.28, -1)
-    # guards along the open well edges at F03 and F01
-    for (u0, u1, v0, v1, zt) in ((-3.48, -1.52, -4.85, -4.69, 11.60), (-1.68, -1.52, -4.57, -2.64, 3.99)):
+    # guard along the open well edge at F03
+    for (u0, u1, v0, v1, zt) in ((-3.48, -1.52, -4.85, -4.69, 11.60),):
         box(b, u0, u1, v0, v1, zt, zt + 0.95, "plaster", "z")
         box(b, u0 - 0.03, u1 + 0.03, v0 - 0.03, v1 + 0.03, zt + 0.95, zt + 1.01, "wood_dark", "")
 

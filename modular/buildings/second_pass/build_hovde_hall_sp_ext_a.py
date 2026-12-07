@@ -248,9 +248,9 @@ def keystone(t, pl, a, zb, zt):
     lbox(t, pl, a - 0.23, a + 0.23, 0.0, 0.13, zt, zt + 0.03, "lime_s", "b")
 
 
-def surround(t, pl, a0, a1, z0, z1, w=0.22, proj=0.10, stoop=True):
-    lbox(t, pl, a0 - w, a0, 0, proj, 0.0, z1 + w, "lime_s", "bz")
-    lbox(t, pl, a1, a1 + w, 0, proj, 0.0, z1 + w, "lime_s", "bz")
+def surround(t, pl, a0, a1, z0, z1, w=0.22, proj=0.10, stoop=True, zj=0.0):
+    lbox(t, pl, a0 - w, a0, 0, proj, zj, z1 + w, "lime_s", "bz")
+    lbox(t, pl, a1, a1 + w, 0, proj, zj, z1 + w, "lime_s", "bz")
     lbox(t, pl, a0, a1, 0, proj, z1, z1 + w, "lime_s", "blr")
     lbox(t, pl, a0 - w - 0.14, a1 + w + 0.14, 0, proj + 0.10, z1 + w, z1 + w + 0.26, "lime_c", "b")
     if stoop and z0 > 0.01:
@@ -392,21 +392,55 @@ def end_face(c):
 
 
 def rear_wing(c):
+    """Rear wing face (r02, 2019 SE-rear Street View): windows in bays 1-4 on G, F01 and F02; the stair bay has the
+    tall stair window between the 5.98 and 9.79 landings and a raised entrance on the 1.99 half landing, reached by
+    a side flight that rises from the portico side to a landing against the pavilion (brick cheek wall, stone coping)."""
     pl = Plane("v", -10.03, -1)
-    ops = [op(b, 1.42, ZG, "G") for b in BW[:3]]
-    ops += [(BW[4] - 0.6, BW[4] + 0.6, 0.12, 2.55, "D2", False)]
-    ops += [op(b, 1.42, Z1, "F1") for b in BW[:3]]
+    zd, dh = 1.99, 2.35
+    ops = [op(b, 1.42, ZG, "G") for b in BW[:4]]
+    ops += [(BW[4] - 0.55, BW[4] + 0.55, zd, zd + dh, "D2", False)]
+    ops += [op(b, 1.42, Z1, "F1") for b in BW[:4]]
     ops += [op(BW[4], 1.0, (6.30, 9.20), "ST")]
     ops += [op(b, 1.42, Z2, "F2") for b in BW[:4]]
     ops += [op(b, 1.42, Z3, "F3", False) for b in BW]
     facade(c, pl, -3.38, 12.68, 0.0, 14.67, ops, B_WING)
     t = c.trim
-    for b in BW[:3]:
-        lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
     for b in BW[:4]:
+        lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
         lintel(t, pl, b - 0.71, b + 0.71, Z2[1])
     lintel(t, pl, BW[4] - 0.5, BW[4] + 0.5, 9.20)
-    surround(t, pl, BW[4] - 0.6, BW[4] + 0.6, 0.12, 2.55)
+    surround(t, pl, BW[4] - 0.55, BW[4] + 0.55, zd, zd + dh, stoop=False, zj=zd)
+    entrance_flight(t, pl, -3.38, -0.85, zd)
+
+
+def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.25):
+    """External side flight along a wall: landing a_end..a_land at zd, n risers falling towards +a, a brick cheek
+    wall with a stone coping along the outer edge (estimate from the 2019 SE-rear Street View)."""
+    r = zd / n
+    a_foot = a_land + (n - 1) * tread
+    lbox(t, pl, min(a_end, a_land), max(a_end, a_land), 0.0, dep, 0.0, zd, "step", "bfz")
+    for k in range(n - 1):
+        a0 = a_land + (n - 2 - k) * tread
+        lbox(t, pl, a0, a0 + tread, 0.0, dep, 0.0, (k + 1) * r, "step", "bflz")
+    ae = a_foot + 0.30
+    d0, d1 = dep, dep + cw
+    lprism(t, pl, [(ae, 0.0), (a_end, 0.0), (a_end, zd + 0.10), (a_land, zd + 0.10), (ae, 0.22)], d0, d1, "brick",
+           back=True)
+    lprism(t, pl, [(ae + 0.04, 0.20), (a_land, zd + 0.08), (a_land, zd + 0.18), (ae + 0.04, 0.30)], d0 - 0.03,
+           d1 + 0.03, "lime_s", back=True)
+    lbox(t, pl, a_end, a_land, d0 - 0.03, d1 + 0.03, zd + 0.08, zd + 0.18, "lime_s", "")
+    # metal guard rail on the coping (posts about 0.9 m apart, flat bar top rail 0.95 m above the coping)
+    dm, hr = (d0 + d1) / 2, 0.95
+
+    def ztop(a):
+        return zd + 0.18 if a <= a_land else 0.30 + (zd + 0.18 - 0.30) * (ae + 0.04 - a) / (ae + 0.04 - a_land)
+    npost = int((ae - 0.10 - (a_end + 0.10)) / 0.9) + 1
+    for k in range(npost + 1):
+        a = ae - 0.10 - k * (ae - 0.10 - (a_end + 0.10)) / npost
+        lbox(t, pl, a - 0.02, a + 0.02, dm - 0.02, dm + 0.02, ztop(a), ztop(a) + hr, "metal", "z")
+    lprism(t, pl, [(ae - 0.10, ztop(ae - 0.10) + hr), (a_land, zd + 0.18 + hr), (a_land, zd + 0.23 + hr),
+                   (ae - 0.10, ztop(ae - 0.10) + hr + 0.05)], dm - 0.03, dm + 0.03, "metal", back=True)
+    lbox(t, pl, a_end + 0.08, a_land, dm - 0.03, dm + 0.03, zd + 0.18 + hr, zd + 0.23 + hr, "metal", "")
 
 
 def central_side(c):
