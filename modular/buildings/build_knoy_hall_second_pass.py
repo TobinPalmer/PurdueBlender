@@ -1659,6 +1659,53 @@ def relevel_doors_fixtures(coll, root, old):
     log("doors/fixtures re-levelled: %d" % n_ok)
 
 
+def fix_stair_landings(obs):
+    """r02: the first-pass stair meshes put the full-width mid-landing in the middle of the run,
+    floating between the two flights (r01 int_stair_B), and the start pad 0.10 m above the floor.
+    Move the mid-landing to the end of the first flight (where the second flight starts) and drop
+    the pad so its top is flush with the floor. Shared meshes are edited once."""
+    done, fixed = set(), []
+    for ob in obs:
+        me = ob.data
+        if me is None or me.name in done:
+            continue
+        done.add(me.name)
+        W = world_co(ob)
+        ext = W.max(axis=0) - W.min(axis=0)
+        z0w = float(W[:, 2].min())
+        ra, ca = (1, 0) if ext[1] >= ext[0] else (0, 1)
+        info = [{"idx": g, "lo": W[g].min(axis=0), "hi": W[g].max(axis=0)} for g in mesh_components(me)]
+
+        def zc(b):
+            return 0.5 * float(b["lo"][2] + b["hi"][2])
+        land = [b for b in info if b["hi"][ca] - b["lo"][ca] > 0.8 * ext[ca]]
+        tread = [b for b in info if b["hi"][ca] - b["lo"][ca] <= 0.8 * ext[ca]]
+        mids = [b for b in land if z0w + 0.25 * ext[2] < zc(b) < z0w + 0.75 * ext[2]]
+        pads = [b for b in land if zc(b) < z0w + 0.1 * ext[2] and b["hi"][2] - z0w > 0.01]
+        f1 = sorted([b for b in tread if mids and b["hi"][2] <= mids[0]["hi"][2] + 0.01], key=zc)
+        if len(mids) != 1 or len(f1) < 2:
+            INFO["warnings"].append("stair %s: landing fix skipped (%d mid landings, %d first-flight "
+                                    "treads)" % (ob.name, len(mids), len(f1)))
+            continue
+        mid, last = mids[0], f1[-1]
+        if f1[-1]["lo"][ra] > f1[0]["lo"][ra]:
+            d_run = float(last["hi"][ra] + 0.007 - mid["lo"][ra])
+        else:
+            d_run = float(last["lo"][ra] - 0.007 - mid["hi"][ra])
+        moves = [(mid, [d_run if ra == 0 else 0.0, d_run if ra == 1 else 0.0, 0.0])]
+        moves += [(p, [0.0, 0.0, z0w - float(p["hi"][2])]) for p in pads]
+        Mi = obj_matrix(ob).inverted().to_3x3()
+        for b, dw in moves:
+            dl = Mi @ Vector(dw)
+            for i in b["idx"]:
+                me.vertices[i].co += dl
+        me.update()
+        fixed.append({"mesh": me.name, "mid_landing_shift_m": round(d_run, 3),
+                      "pads_lowered": [round(z0w - float(p["hi"][2]), 3) for p in pads]})
+    INFO["stair_landing_fix"] = fixed
+    log("stair landings:", fixed)
+
+
 def relevel_stairs(coll, root, old):
     rx = re.compile(r"^KNOY_Stair_L(\d)_L(\d)_(.+)$")
     names = {o.name for o in coll.all_objects}
@@ -1686,6 +1733,7 @@ def relevel_stairs(coll, root, old):
         STAIR_RECTS.append({"name": ob.name, "k0": k0, "k1": k1,
                             "rect": (bb[0][0], bb[0][1], bb[1][0], bb[1][1]), "z": (bb[0][2], bb[1][2])})
         kept.append(ob)
+    fix_stair_landings(kept)
     for ob in kept:
         m = rx.match(ob.name)
         if (int(m.group(1)), int(m.group(2))) != (2, 3):
@@ -1881,7 +1929,18 @@ def build_ceilings(coll, root):
         for poly in inset_polys(k, 0.40):
             holes = holes_in(poly, rects)
             INFO["holes"].append({"ceiling": "L%d" % k, "holes": [[round(v, 2) for v in h] for h in holes]})
-            cap(mb, poly, holes, z, M["ceiling"], False)
+            if cap(mb, poly, holes, z, M["ceiling"], False):
+                # r02: line each stair hole from the ceiling up to the slab soffit above, so the
+                # unlit plenum no longer shows as a black band over the stairs (r01 int_stair_B)
+                zt = G.FFL[k + 1] - 0.30
+                for h in holes:
+                    c = ((h[0] + h[2]) / 2, (h[1] + h[3]) / 2)
+                    r = rect4(h)
+                    for i in range(4):
+                        a, b = r[i], r[(i + 1) % 4]
+                        n = (c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, 0.0)
+                        mb.face([(a[0], a[1], z), (b[0], b[1], z), (b[0], b[1], zt), (a[0], a[1], zt)],
+                                M["paint"], normal=n)
         obs.append(mb.build(coll, root))
         tr = MB("KNOY2_Ceiling_Troffers_L%d" % k)
         polys = inset_polys(k, 1.2)
