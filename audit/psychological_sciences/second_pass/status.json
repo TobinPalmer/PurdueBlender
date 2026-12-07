@@ -11,7 +11,7 @@
     ],
     "checked_revision": "r00_baseline (first-pass asset d7ea1a71cb28, provisional)"
   },
-  "phase": "research",
+  "phase": "building",
   "current_revision": "r00_baseline",
   "current_asset_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
   "reviews": [],
@@ -23,5 +23,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T06:58:00Z"
+  "note": "r01 build + fresh-open + official and matched renders queued in one Blender session (tools/rev_pipeline.py); asset on disk is still the first pass until it finishes.",
+  "updated_at": "2026-12-07T11:00:00Z"
 }

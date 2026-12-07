@@ -4,21 +4,28 @@ Exterior-only mode (AGENT_BRIEF 1.6). Starts from the first-pass asset (base SHA
 the 71 first-pass interior objects (floors, corridor walls, furniture, room labels), rebuilds the exterior,
 and fixes interior objects only where they would show outside the new massing (logged in the report).
 
-Evidence (see audit/psychological_sciences/second_pass/reference_index.json):
+Evidence (see audit/psychological_sciences/second_pass/reference_index.json and coverage_matrix.md):
   * Footprint: Purdue GIS building ring (FID 239), local metres, used unchanged.
   * Heights: Indiana 3DEP LiDAR 2018 (tile in2018_29951885_12), z0 = 189.80 m:
       west wing deck 4.4 / parapet ~4.95; SW bump parapet ~5.35; main block + stem deck 12.6 /
       coping ~13.0-13.3; 4th floor (animal facility) deck 17.0 / parapet 17.4-17.9, set back;
       NE strip deck ~16.0 / parapet ~16.4; penthouse ~20.0-20.3; vestibules ~3.3-3.5.
   * OEP floor-plan notes: 4 storeys + basement; F1 two wings, F2-F3 one wing, F4 animal facility.
-  * Facade vocabulary: department web photos via the Wayback Machine (w004 2001 'Building2.jpg',
-    w031 1997 masthead, w001/w022 1999-2000 psychmap): F1 red-brown brick with tall narrow slot
-    windows; buff precast band projecting over the brick; F2-F3 buff precast with horizontal window
-    rows (wide + narrow panes); brick corner pier with recessed bands (NE); brick 4th floor without
-    windows; wall lanterns on the precast band. Commons 2014 (Mickrine) door photo: dark bronze
-    storefront entrance in red-brown brick (east vestibule).
+  * Facade vocabulary (department web photos via the Wayback Machine, SLA 1995 page, Clinical 2003 page):
+      w004 (2001 'Building2.jpg', north face from the NE at eye level): F1 red-brown brick with tall narrow
+        slot windows (~13 even spacings along the face); buff precast upper wall, solid below the lower
+        window row; bronze wall lanterns on the precast just above the brick (two, ten slot spacings
+        apart); full-height brick NE corner with recessed horizontal bands (its east face seen frontally).
+      w001/w022 (1999/2000 psychmap, north face west part from the north): two continuous window rows of
+        alternating wide and narrow panes with white mullions; plain brick 4th floor set back above.
+      k7_006 (2003 'buildfr.jpg'): the same two-row precast type.  k7_005 (1997 cartoon, from the north):
+        brick NE mass with two small windows, two window rows, lanterns on the lower precast.
+      s7_001 (1995 QuickTake, from the WSW): main block + stem west elevation brick and essentially
+        windowless above the 1-storey west wing.
+    Commons 2014 (Mickrine) door photo: dark bronze storefront entrance in red-brown brick (east vestibule).
   * Entrances: OSM entrance nodes (west vestibule W face, east vestibule E face, north main, NE).
-Counts, spacings, sill/head heights and rooftop equipment are ESTIMATES (see change_log.md).
+Counts, spacings, sill/head heights and rooftop equipment are ESTIMATES scaled from the photos
+(see change_log.md and the opening schedule in research/second_pass/buildings/psychological_sciences/).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -56,18 +63,20 @@ if base_sha != BASE_SHA:
     raise SystemExit(f'base asset SHA mismatch: {base_sha}')
 
 # ----------------------------------------------------------------------------- levels (m)
-F2 = 4.06            # F2 floor line (LiDAR deck 12.6 / ~3 storeys; estimate)
+F2 = 4.06            # top of the F1 brick / F2 floor line (estimate from w004 + LiDAR deck)
 F3 = 8.13
 DECK = 12.6          # main block + stem roof deck (LiDAR)
+PAR = 0.6            # parapet height above the deck (LiDAR coping 13.0-13.3)
 F4_TOP = 17.0        # 4th floor deck (LiDAR)
 NE_TOP = 16.0        # NE strip deck (LiDAR)
 PH_TOP = 20.0        # penthouse (LiDAR)
 WW_TOP = 4.4         # west wing deck (LiDAR)
 SW_TOP = 4.8         # SW bump (LiDAR parapet 5.3-5.4)
 VEST_TOP = 3.3       # vestibules (LiDAR)
-SLOT = dict(zb=1.2, w=0.45, h=1.8)            # F1 slot windows (w004; estimate)
-RIB_Z = (F2 + 1.9, F3 + 1.9)                  # F2/F3 window-row sills (w001/w004; estimate)
-RIB_H = 1.5
+SLOT = dict(zb=1.25, w=0.6, h=2.3, spacing=3.15)   # F1 slot windows (w004 perspective scaling; estimate)
+RIB_Z = (6.1, 9.6)                                  # window-row sills (w001 scaled to the LiDAR coping)
+RIB_H = 1.55
+RIB = dict(wide=1.88, narrow=0.58, mull=0.17)        # pane rhythm (w001: 0.67 / 0.21 / 0.06 of a 2.8 m module)
 
 # ----------------------------------------------------------------------------- footprint (GIS ring)
 BASE_POLY = [(-12.958, -3.25), (-3.913, -3.249), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
@@ -144,9 +153,11 @@ def mat_panel(name, rgb, pw=3.0, ph=2.03, joint=0.011, var=0.035, rough=0.8):
     return m
 
 
-BRICK = (0.28, 0.075, 0.045)       # red-brown (w004, Commons door photo)
-MORTAR = (0.42, 0.38, 0.32)        # light mortar
-PRECAST = (0.56, 0.45, 0.31)       # buff/tan precast (w004, w001)
+# colours: medians sampled from w004 / w001 (sRGB -> linear), normalised to plausible albedo
+BRICK = (0.22, 0.075, 0.05)        # red-brown (w004 F1 + NE corner, Commons door photo)
+MORTAR = (0.40, 0.36, 0.31)        # light mortar
+PRECAST = (0.50, 0.37, 0.26)       # warm buff precast (w001 spandrel 1:0.73:0.53, w004 1:0.73:0.48)
+MULLION = (0.62, 0.60, 0.55)       # white/light window mullions (w001)
 M = K.standard_materials(A, brick=BRICK, stone=PRECAST, frame=(0.04, 0.03, 0.022), glass=(0.03, 0.035, 0.04),
                          membrane=(0.40, 0.40, 0.39))
 bt = [n for n in M['brick'].node_tree.nodes if n.bl_idname == 'ShaderNodeTexBrick'][0]
@@ -154,7 +165,8 @@ bt.inputs['Brick Width'].default_value = 0.203     # modular brick
 bt.inputs['Row Height'].default_value = 0.0677
 bt.inputs['Mortar'].default_value = (*MORTAR, 1)
 A.mats['stone'] = mat_panel('PSYC_SP_Precast', PRECAST)
-A.mats['reveal'] = K.mat_plain('PSYC_SP_BrickReveal', (0.09, 0.03, 0.02), 0.9)
+A.mats['mullion'] = K.mat_plain('PSYC_SP_Mullion', MULLION, 0.45)
+A.mats['reveal'] = K.mat_plain('PSYC_SP_BrickReveal', (0.07, 0.025, 0.018), 0.9)
 A.mats['bronze'] = K.mat_plain('PSYC_SP_Bronze', (0.07, 0.05, 0.032), 0.4, 0.6)
 A.mats['lamp'] = K.mat_plain('PSYC_SP_LampGlass', (0.78, 0.74, 0.62), 0.35)
 A.mats['equip'] = K.mat_plain('PSYC_SP_RoofEquipment', (0.36, 0.37, 0.38), 0.5, 0.3)
@@ -186,39 +198,65 @@ def note(key, k):
     COUNTS[key] = COUNTS.get(key, 0) + k
 
 
-def slots(W, p, q, key, spacing=3.0, margin=1.2, skip=()):
-    """F1 slot windows on the edge p-q; skip: list of (x, y, half-width) keep-clear zones."""
+def slots(W, p, q, key, spacing=SLOT['spacing'], margin=1.2, skip=()):
+    """F1 slot windows evenly spaced on the edge p-q; skip: (x, y, half-width) keep-clear zones."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     span = L - 2 * margin
     if span < SLOT['w']:
-        return
-    k = int(span // spacing) + 1
+        return []
+    k = max(1, int(round(span / spacing)) + 1)
     pos = [margin + span * j / (k - 1) for j in range(k)] if k > 1 else [L / 2]
     zones = [(u_at(W, i, x, y) - hw, u_at(W, i, x, y) + hw) for x, y, hw in skip]
     pos = [u for u in pos if not any(lo <= u <= hi for lo, hi in zones)]
     for u in pos:
         W.opening(i, u, SLOT['zb'], SLOT['w'], SLOT['h'], depth=0.2, sill=False, frame_w=0.04)
     note(key, len(pos))
+    return [(a + t * u) for u in pos]
 
 
-def ribbon(W, p, q, key, margin=1.0, module=3.0, wide=1.95, narrow=0.55, fin=0.25, floors=RIB_Z):
-    """F2/F3 window rows: repeating wide + narrow panes separated by precast fins (w001)."""
+def ribbon(W, p, q, key, m0=0.35, m1=0.35, floors=RIB_Z):
+    """Continuous window rows (w001): wide pane, then (mullion, narrow, mullion, wide) repeated, light frames."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
-    span = L - 2 * margin
-    nmod = int((span + fin) // module)
-    if nmod < 1:
+    wd, nr, mu = RIB['wide'], RIB['narrow'], RIB['mull']
+    mod = wd + nr + 2 * mu
+    span = L - m0 - m1
+    if span < wd:
         return
-    start = margin + (span - (nmod * module - fin)) / 2
-    cnt = 0
+    k = int((span - wd) // mod)
+    length = wd + k * mod
+    u0 = m0 + (span - length) / 2
+    fr = W.part('mullion')
+    gd = -0.22 + 0.03
+    panes = 0
     for zb in floors:
-        for m in range(nmod):
-            s = start + m * module
-            for u, w in ((s + wide / 2, wide), (s + wide + fin + narrow / 2, narrow)):
-                W.opening(i, u, zb, w, RIB_H, depth=0.2, sill=False, frame_w=0.05)
-                cnt += 1
-    note(key, cnt)
+        W.opening(i, u0 + length / 2, zb, length, RIB_H, depth=0.22, sill=False, frame_w=0.08,
+                  frame_mat='mullion')
+        u = u0 + wd
+        for _ in range(k):
+            for c in (u + mu / 2, u + mu + nr + mu / 2):
+                K.bm_box_oriented(fr, a, t, n, c - mu / 2, c + mu / 2, zb, zb + RIB_H, gd - 0.005, gd + 0.07)
+            u += mod
+        panes += 2 * k + 1
+    note(key, panes)
+
+
+def brick_face(W, p, q, z0, z1, u0=None, u1=None, bands=True, key='brick_faces'):
+    """Brick cladding over a precast-wing face (west elevation, NE corner), optional recessed bands."""
+    i = eidx(W, p, q)
+    a, t, n, L = W.edge(i)
+    lo = 0.0 if u0 is None else u0
+    hi = L if u1 is None else u1
+    W.panel(i, lo, hi, z0, z1, proj=0.03, mat='brick')
+    if bands:
+        rv = W.part('reveal')
+        z = 1.35
+        while z < z1 - 0.2:
+            if z > z0:
+                K.bm_box_oriented(rv, a, t, n, lo, hi, z, z + 0.05, 0.03, 0.036)
+            z += 1.354
+    note(key, 1)
 
 
 LAMP_BRONZE = bmesh.new()
@@ -226,53 +264,63 @@ LAMP_GLASS = bmesh.new()
 
 
 def lantern(W, p, q, x, y, z):
-    """Bronze wall lantern (w004): bracket + lantern body with pale glass, mounted at height z."""
+    """Bronze wall lantern (w004): wall plate + bracket at the base, tall pale-glass body, cap; base at z."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     u = u_at(W, i, x, y)
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z + 0.05, z + 0.55, -0.02, 0.05)   # back plate
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.36, z + 0.42, 0.0, 0.30)    # arm
-    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.11, u + 0.11, z, z + 0.46, 0.20, 0.42)           # glass body
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.14, u + 0.14, z + 0.46, z + 0.54, 0.17, 0.45)   # cap
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.12, u + 0.12, z - 0.05, z, 0.19, 0.43)          # base
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.07, u + 0.07, z - 0.12, z + 0.16, -0.02, 0.04)   # wall plate
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z - 0.02, z + 0.04, 0.0, 0.30)    # bracket arm
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.10, u + 0.10, z + 0.04, z + 0.10, 0.17, 0.43)   # base
+    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.09, u + 0.09, z + 0.10, z + 0.60, 0.19, 0.41)    # glass body
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.12, u + 0.12, z + 0.60, z + 0.68, 0.16, 0.44)   # cap
     note('wall_lanterns', 1)
 
 
-# ----------------------------------------------------------------------------- main block (3 storeys)
+# ----------------------------------------------------------------------------- main block (F1 brick, F2-F3 precast)
 N_FACE = ((31.629, 24.039), (-11.376, 24.121))
 S_FACE = ((-3.913, -3.249), (35.357, -3.324))
 E_FACE = ((35.357, -3.324), (35.395, 16.537))
 W_FACE = ((-12.96, 20.885), (-12.958, -3.25))
+NW_RETURNS = (((-11.376, 24.121), (-11.382, 21.402)), ((-11.382, 21.402), (-12.219, 21.404)),
+              ((-12.219, 21.404), (-12.22, 20.883)), ((-12.22, 20.883), (-12.96, 20.885)))
 NE_CORNER_E = ((32.384, 20.761), (32.391, 24.342))
 MAIN_DOOR_X = -8.0          # OSM north main entrance
 B1 = K.Wing(A, 'Base_F1', BASE_POLY, 0.0, F2, 'brick')
 B2 = K.Wing(A, 'Base_Upper', BASE_POLY, F2, DECK, 'stone')
-slots(B1, *N_FACE, 'slots_north', skip=[(MAIN_DOOR_X, 24.08, 2.7)])
+north_slots = slots(B1, *N_FACE, 'slots_north', skip=[(MAIN_DOOR_X, 24.08, 2.7)])
 slots(B1, *S_FACE, 'slots_south')
 slots(B1, *E_FACE, 'slots_east')
 iN = eidx(B1, *N_FACE)
 B1.opening(iN, u_at(B1, iN, MAIN_DOOR_X, 24.08), 0.0, 3.6, 3.0, depth=0.5, door=True, mull=(4, 1),
            transom=2.35, frame_w=0.07, surround={'mat': 'stone', 'w': 0.25, 'proj': 0.06})
 iE = eidx(B1, *NE_CORNER_E)
-B1.opening(iE, u_at(B1, iE, 32.39, 21.55), 0.0, 1.9, 2.55, depth=0.3, door=True, mull=(2, 1), transom=2.1,
-           frame_w=0.06)
+B1.opening(iE, 0.9, 0.0, 1.5, 2.55, depth=0.3, door=True, mull=(2, 1), transom=2.1, frame_w=0.06)
 note('entrances', 2)
-for f, key in ((N_FACE, 'ribbon_north'), (S_FACE, 'ribbon_south'), (E_FACE, 'ribbon_east'),
-               (W_FACE, 'ribbon_west_above_wing')):
+# recessed bands on the brick NE corner, F1 part (w004 left foreground); split around the NE door
+rvb = B1.part('reveal')
+aE, tE, nE, LE = B1.edge(iE)
+for z, spans in ((1.35, ((0.0, 0.08), (1.72, 1.84))), (2.704, ((0.0, 1.84),))):
+    for lo, hi in spans:
+        K.bm_box_oriented(rvb, aE, tE, nE, lo, hi, z, z + 0.05, 0.0, 0.006)
+for f, key in ((N_FACE, 'ribbon_north'), (S_FACE, 'ribbon_south'), (E_FACE, 'ribbon_east')):
     ribbon(B2, *f, key)
-band_edges = [eidx(B2, *f) for f in (N_FACE, S_FACE, E_FACE, NE_CORNER_E)]
-B2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=band_edges)       # precast band over the brick (w004)
-for x in (2.0, 14.0, 26.0):
-    lantern(B2, *N_FACE, x, 24.08, F2 + 0.3)
-for dx in (-2.45, 2.45):
-    lantern(B1, *N_FACE, MAIN_DOOR_X + dx, 24.08, 2.75)
+B2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=[eidx(B2, *f) for f in (N_FACE, S_FACE, E_FACE)])
+# west elevation and NW returns: brick, windowless above the west wing (s7_001)
+brick_face(B2, *W_FACE, WW_TOP, DECK + PAR, bands=False)
+for f in NW_RETURNS:
+    brick_face(B2, *f, F2 - 0.02, DECK + PAR, bands=False)
+# NE corner east face: full-height brick with recessed bands (w004); the pier below covers u > 1.84
+brick_face(B2, *NE_CORNER_E, F2 - 0.02, DECK + PAR, u0=0.0, u1=1.84, bands=True)
+for j in (1, 11):           # two lanterns, ten slot spacings apart, above slots 1 and 11 (w004)
+    if j < len(north_slots):
+        lantern(B2, *N_FACE, north_slots[j].x, north_slots[j].y, F2 + 0.42)
 B1.build()
 B2.build()
-K.flat_roof(A, 'Base', BASE_ROOF, DECK, parapet=0.6, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+K.flat_roof(A, 'Base', BASE_ROOF, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
 
 # NE brick corner pier with recessed bands (w004), full height to the coping
 pier = bmesh.new()
-K.bm_prism(pier, [(31.609, 22.6), (32.411, 22.6), (32.411, 24.364), (31.609, 24.364)], 0.0, DECK + 0.72)
+K.bm_prism(pier, [(31.609, 22.6), (32.411, 22.6), (32.411, 24.364), (31.609, 24.364)], 0.0, DECK + PAR + 0.12)
 A.add_mesh('PSYC_NE_CornerPier', pier, [A.mat('brick')])
 rv = bmesh.new()
 z = 1.35
@@ -286,39 +334,40 @@ K.uv_walls(bpy.data.objects['PSYC_NE_CornerPier'])
 ST_E1 = ((-3.938, -16.115), (-3.876, -6.319))
 ST_E2 = ((-3.876, -6.319), (-3.913, -3.249))
 ST_EV = ((-3.796, -21.906), (-3.938, -16.115))
+ST_ES = ((-3.801, -24.345), (-3.796, -21.906))
+ST_W0 = ((-12.958, -3.25), (-12.958, -6.573))
 ST_W1 = ((-12.958, -6.573), (-12.976, -16.098))
 ST_WV = ((-12.976, -16.098), (-13.139, -21.889))
+ST_WS = ((-13.139, -21.889), (-13.144, -24.327))
 S1 = K.Wing(A, 'Stem_F1', STEM_POLY, 0.0, F2, 'brick')
 S2 = K.Wing(A, 'Stem_Upper', STEM_POLY, F2, DECK, 'stone')
 slots(S1, *ST_E1, 'slots_stem_east')
 slots(S1, *ST_E2, 'slots_stem_east', margin=1.0)
 slots(S1, *ST_W1, 'slots_stem_west')
-for f, key in ((ST_E1, 'ribbon_stem_east'), (ST_EV, 'ribbon_stem_east'), (ST_W1, 'ribbon_stem_west'),
-               (ST_WV, 'ribbon_stem_west')):
-    ribbon(S2, *f, key)
-S2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone',
-        edges=[eidx(S2, *f) for f in (ST_E1, ST_E2, ST_EV, ST_W1, ST_WV,
-                                      ((-3.801, -24.345), (-3.796, -21.906)),
-                                      ((-13.139, -21.889), (-13.144, -24.327)))])
+ribbon(S2, *ST_E1, 'ribbon_stem_east', m1=0.0)
+ribbon(S2, *ST_E2, 'ribbon_stem_east', m0=0.0)
+ribbon(S2, *ST_EV, 'ribbon_stem_east')
+S2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=[eidx(S2, *f) for f in (ST_E1, ST_E2, ST_EV, ST_ES)])
+brick_face(S2, *ST_W0, WW_TOP, DECK + PAR, bands=False)        # west elevation brick (s7_001; lower confidence)
+for f in (ST_W1, ST_WV, ST_WS):
+    brick_face(S2, *f, F2 - 0.02, DECK + PAR, bands=False)
 S1.build()
 S2.build()
-K.flat_roof(A, 'Stem', STEM_POLY, DECK, parapet=0.6, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+K.flat_roof(A, 'Stem', STEM_POLY, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
 
-# ----------------------------------------------------------------------------- NE strip (stair / mechanical, 16 m)
+# ----------------------------------------------------------------------------- NE strip (brick stair / mechanical mass, 16 m)
 NE_N = ((32.384, 20.761), (38.858, 20.749))
 NE_E = ((38.858, 20.749), (38.85, 16.53))
 NE_S = ((38.85, 16.53), (35.395, 16.537))
-N1 = K.Wing(A, 'NE_F1', NE_POLY, 0.0, F2, 'brick')
-N2 = K.Wing(A, 'NE_Upper', NE_POLY, F2, DECK, 'stone')
-N3 = K.Wing(A, 'NE_Top', NE_POLY, DECK, NE_TOP, 'brick')
+N1 = K.Wing(A, 'NE_Strip', NE_POLY, 0.0, NE_TOP, 'brick')
 slots(N1, *NE_N, 'slots_ne', margin=1.0)
 slots(N1, *NE_E, 'slots_ne', margin=1.0)
 slots(N1, *NE_S, 'slots_ne', margin=1.0)
-ribbon(N2, *NE_N, 'ribbon_ne_north')
-N2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=[eidx(N2, *f) for f in (NE_N, NE_E, NE_S)])
+iNN = eidx(N1, *NE_N)
+for zb in (F2 + 1.7, F3 + 1.7):          # two small stair windows (k7_005 cartoon; estimate)
+    N1.opening(iNN, N1.edge_len(iNN) / 2, zb, 0.9, 1.5, depth=0.2, sill=True, sill_mat='stone', frame_w=0.05)
+note('ne_small_windows', 2)
 N1.build()
-N2.build()
-N3.build()
 K.flat_roof(A, 'NE', NE_POLY, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick', coping_mat='stone', thick=0.3)
 
 # ----------------------------------------------------------------------------- 4th floor + penthouse (brick, windowless)
@@ -341,16 +390,15 @@ slots(WW, *WW_S, 'slots_westwing')
 slots(WW, *WW_S2, 'slots_westwing', margin=1.0)
 ww_edges = [i for i in range(len(WW.P)) if WW.edge_len(i) > 0.1 and
             i != eidx(WW, (-12.958, -6.573), (-12.96, 20.885)) and i != eidx(WW, (-35.346, 0.962), (-35.346, -3.203))]
-WW.band(WW_TOP - 0.95, 0.95, proj=0.06, mat='stone', edges=ww_edges)       # precast fascia (w031 light band)
+WW.band(WW_TOP - 0.7, 0.7, proj=0.06, mat='stone', edges=ww_edges)       # light precast fascia (s7_001, w031)
 WW.build()
 K.flat_roof(A, 'WestWing', WW_ROOF, WW_TOP, parapet=0.47, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
 SB = K.Wing(A, 'SWBump', SW_POLY, 0.0, SW_TOP, 'brick')
-for f in (((-38.858, -3.195), (-38.85, 0.969)), ((-35.346, -3.203), (-38.858, -3.195)),
-          ((-38.85, 0.969), (-35.346, 0.962))):
+SB_EDGES = (((-38.858, -3.195), (-38.85, 0.969)), ((-35.346, -3.203), (-38.858, -3.195)),
+            ((-38.85, 0.969), (-35.346, 0.962)))
+for f in SB_EDGES:
     slots(SB, *f, 'slots_swbump', margin=1.0)
-SB.band(SW_TOP - 0.95, 0.95, proj=0.06, mat='stone',
-        edges=[eidx(SB, *f) for f in (((-38.858, -3.195), (-38.85, 0.969)), ((-35.346, -3.203), (-38.858, -3.195)),
-                                      ((-38.85, 0.969), (-35.346, 0.962)))])
+SB.band(SW_TOP - 0.7, 0.7, proj=0.06, mat='stone', edges=[eidx(SB, *f) for f in SB_EDGES])
 SB.build()
 K.flat_roof(A, 'SWBump', SW_POLY, SW_TOP, parapet=0.47, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
 

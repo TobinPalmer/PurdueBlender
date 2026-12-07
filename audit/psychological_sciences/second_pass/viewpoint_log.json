@@ -1,0 +1,40 @@
+{
+  "building_id": "psychological_sciences",
+  "frame": "local metres, +X east, +Y north, origin at the manifest placement origin; z = 0 at grade (LiDAR z0 189.80 m)",
+  "note": "Reference viewpoints are ESTIMATES reconstructed from the photos (vanishing directions, recognisable corners, GIS ring). Matched cameras live in audit/psychological_sciences/second_pass/tools/render_matched.py (VIEWS); renders in rNN/matched/, comparison sheets in rNN/comparisons/.",
+  "viewpoints": [
+    {"reference": "w004", "also": ["w025", "k7_002"], "faces": ["north (east part)", "NE corner east face", "NE corner pier"],
+     "estimated_camera": {"loc": [38.0, 32.0, 1.7], "heading_deg": 247, "hfov_deg": 60, "basis": "brick NE corner seen frontally at left, slot run receding to the right; 400 x 188 px"},
+     "matched_view": "m_w004", "official_views": ["northeast", "eye_north", "north"]},
+    {"reference": "w001", "also": ["w022"], "faces": ["north (west part)", "4th floor north face"],
+     "estimated_camera": {"loc": [-3.0, 46.0, 1.7], "heading_deg": 185, "hfov_deg": 44, "basis": "4th-floor west edge aligned with the face's west corner"},
+     "matched_view": "m_w001", "official_views": ["north", "northwest", "eye_north"]},
+    {"reference": "k7_006", "faces": ["north (interpretation)"],
+     "estimated_camera": {"loc": [9.0, 50.0, 1.6], "heading_deg": 201, "hfov_deg": 54, "basis": "street-level view across parked cars; low resolution (200 x 152)"},
+     "matched_view": "m_k7006", "official_views": ["north"]},
+    {"reference": "s7_001", "also": ["w031", "k7_003", "k7_008"], "faces": ["west wing west + north faces", "main block / stem west elevation"],
+     "estimated_camera": {"loc": [-82.0, -16.0, 1.7], "heading_deg": 69, "hfov_deg": 48, "basis": "long low wing in front of tall brick walls, from across the lawn WSW"},
+     "matched_view": "m_s7001", "official_views": ["west", "southwest", "northwest", "eye_west"]},
+    {"reference": "k7_005", "faces": ["north elevation (schematic drawing)"],
+     "estimated_camera": {"type": "orthographic elevation from the north", "ortho_scale_m": 84},
+     "matched_view": "m_k7005_north_elev", "official_views": ["north"]},
+    {"reference": "PSYC-ORT-1", "faces": ["roof plan", "footprint"],
+     "estimated_camera": {"type": "top orthographic", "extent": "x -46..46, y -30..30"},
+     "matched_view": "m_ortho_roof", "official_views": ["roof"]},
+    {"reference": "PSYC-V1", "faces": ["east vestibule storefront (colour only)"],
+     "estimated_camera": {"note": "tight close-up, bearing unregistered"},
+     "matched_view": "c_e_vestibule", "official_views": ["southeast", "eye_south"]}
+  ],
+  "close_up_views": {
+    "c_n_ribbons": "north face window rows and spandrel",
+    "c_main_door": "north main entrance x = -8.0",
+    "c_ne_corner": "NE corner pier, NE door, NE strip",
+    "c_lantern_slots": "F1 slots and a lantern, east part of the north face",
+    "c_e_face": "main block east face (estimated facade)",
+    "c_s_face": "main block south face from the courtyard (estimated facade)",
+    "c_e_vestibule": "east vestibule storefront",
+    "c_west_wing": "west wing west face and fascia, brick main block behind"
+  },
+  "official_set": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west (cameras recorded per revision in rNN/render_settings.json)",
+  "uncovered_faces": ["main block east face", "main block south face (courtyard)", "stem east and west faces", "NE strip east and south faces"]
+}
