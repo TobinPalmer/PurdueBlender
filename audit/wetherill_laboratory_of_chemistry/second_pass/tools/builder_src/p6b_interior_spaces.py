@@ -77,6 +77,7 @@ SCREEN_Y = -27.6                  # glazed vestibule screen
 LOBBY_TOP = -23.6                 # head of the two side flights = edge of the 2nd-floor lobby
 FLIGHT_X, STRINGER_X = 1.8, 2.8   # centre flight half width / outer face of the marble stringer walls
 COUNTER_SIDE = 1                  # the Commons study bar (reeded divider, Commons photo 1) is on the east side
+PORTAL_HEAD = 2.60                # 2nd-floor portal head above FFL[2]: head fascia ~2.6 m in Commons photo 1 (r02)
 DISP_X0, DISP_X1, DISP_SAG = -3.1, 3.3, 0.25   # 2H01 display wall between the WTHR 200 doors; plan bulge
 DOOR_PLAQUE_X = (-5.75, 5.8)      # room plaques beside the two WTHR 200 doors (outer jamb side)
 H_ROWS = 17                       # WTHR 200 tiers (16 seat rows + back cross aisle)
@@ -203,10 +204,11 @@ def build_lobby(B):
                 lb.box(xm + dx - 0.015, SCREEN_Y + dy - 0.015, VEST_Z + 0.85, xm + dx + 0.015,
                        SCREEN_Y + dy + 0.015, VEST_Z + 1.75, 'steel')
     # lobby side walls (double height). 2nd floor: a counter-height portal from the Commons study bar (east)
-    # and a parapet portal plus a doorway from the 281 lounge (west) onto the void (Commons photos 1 and 3)
+    # and a parapet portal plus a doorway from the 281 lounge (west) onto the void (Commons photos 1 and 3).
+    # West parapet: cap ~1.20, reeded band to the rail at ~1.45-1.48 (Commons photo 1 geometry, r02)
     for s in (-1, 1):
-        sill = 0.95 if s == COUNTER_SIDE else 1.05
-        ents = [(-29.9, -24.1, sill, 2.15, 'open')]
+        sill = 0.95 if s == COUNTER_SIDE else 1.20
+        ents = [(-29.9, -24.1, sill, PORTAL_HEAD, 'open')]
         ents += [D(-22.5)] if s == COUNTER_SIDE else [(-23.4, -22.4, 0.0, DOOR_H, 'open')]
         thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
@@ -220,17 +222,17 @@ def build_lobby(B):
             lb.box(xp0, ya, FFL[1], xp1, yb, CEIL[2] - 0.5, 'marble_dark')
         # light fascia lip over the portal head; 2nd-floor stone wainscot north of the void pier
         xf0, xf1 = sorted((x0, x0 - s * 0.05))
-        lb.box(xf0, -29.9, FFL[2] + 2.15, xf1, -24.1, FFL[2] + 2.25, 'ceiling')
+        lb.box(xf0, -29.9, FFL[2] + PORTAL_HEAD, xf1, -24.1, FFL[2] + PORTAL_HEAD + 0.10, 'ceiling')
         lb.box(xa, -21.98 if s == COUNTER_SIDE else -22.38, FFL[2], xb, -20.075, FFL[2] + 0.85, 'marble_dark')
         if s != COUNTER_SIDE:
             # west portal: stone sill cap and a reeded glass parapet band on steel posts
             xw = s * LOBBY_W
             xc0, xc1 = sorted((s * (LOBBY_W - 0.13), s * (LOBBY_W + 0.13)))
             lb.box(xc0, -29.9, FFL[2] + sill, xc1, -24.1, FFL[2] + sill + 0.04, 'marble_dark')
-            gl.box(xw - 0.01, -29.9, FFL[2] + sill + 0.04, xw + 0.01, -24.1, FFL[2] + sill + 0.40, 'glass_reeded')
-            lb.box(xw - 0.02, -29.9, FFL[2] + sill + 0.40, xw + 0.02, -24.1, FFL[2] + sill + 0.43, 'steel')
+            gl.box(xw - 0.01, -29.9, FFL[2] + sill + 0.04, xw + 0.01, -24.1, FFL[2] + sill + 0.25, 'glass_reeded')
+            lb.box(xw - 0.02, -29.9, FFL[2] + sill + 0.25, xw + 0.02, -24.1, FFL[2] + sill + 0.28, 'steel')
             for yp in (-29.85, -27.0, -24.15):
-                lb.box(xw - 0.02, yp - 0.02, FFL[2] + sill + 0.04, xw + 0.02, yp + 0.02, FFL[2] + sill + 0.40,
+                lb.box(xw - 0.02, yp - 0.02, FFL[2] + sill + 0.04, xw + 0.02, yp + 0.02, FFL[2] + sill + 0.25,
                        'steel')
     # bronze dedication plaque and directory board on the vestibule walls (proud of the stone cladding)
     lb.box(-W + 0.03, -29.6, 1.9, -W + 0.05, -28.4, 2.7, 'bronze')

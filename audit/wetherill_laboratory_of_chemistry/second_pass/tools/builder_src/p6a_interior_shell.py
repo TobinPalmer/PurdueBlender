@@ -124,6 +124,8 @@ def suite_lines(n):
     for x in S_CUTS[1:-1]:
         if n in (1, 2) and abs(abs(x) - 4.95) < 1e-6:
             continue                      # lobby walls are built with the lobby
+        if n == 2 and abs(x + 13.837) < 1e-6:
+            continue                      # room 281 runs on west past this line (Commons photo 3)
         y0 = -30.585 if abs(x) < 13.8 else -27.81
         L.append(('x', x, y0, -20.075))
     for y in W_CUTS:

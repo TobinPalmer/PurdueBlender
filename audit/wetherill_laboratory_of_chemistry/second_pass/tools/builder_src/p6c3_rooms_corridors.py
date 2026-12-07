@@ -97,6 +97,9 @@ def build_labs(B):
     for n in range(1, 6):
         A = lab_accs(B, n)
         for R in rooms_of(n):
+            if n == 2 and R.key in COMMONS_ROOMS:
+                cnt['lounge'] = cnt.get('lounge', 0) + 1
+                continue                      # room 281 lounge (Commons photos 1 and 3): build_commons_west
             fit_room(R, A)
             cnt[R.kind] = cnt.get(R.kind, 0) + 1
     store_racks(B('WTHR2_Lab_Fittings_F1'), FFL[1])

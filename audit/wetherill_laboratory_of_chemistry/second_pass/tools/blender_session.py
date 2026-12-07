@@ -98,14 +98,20 @@ def main():
     ap.add_argument('--scale', type=float, default=0.75)
     ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--gate-min', type=float, default=0.25)
+    ap.add_argument('--builder', default='')   # default: the frozen revision copy build_<id>_second_pass_<rev>.py
     a = ap.parse_args(argv)
     steps_req = [s for s in a.steps.split(',') if s]
     R = os.path.join(SP, a.rev)
     os.makedirs(R, exist_ok=True)
     steps = []
-    rec = dict(building_id=ID, revision=a.rev, steps=steps, blender=bpy.app.version_string)
+    builder = a.builder or (BUILDER[:-3] + '_%s.py' % a.rev)
+    if not os.path.exists(builder):
+        builder = BUILDER
+    rec = dict(building_id=ID, revision=a.rev, steps=steps, blender=bpy.app.version_string,
+               builder=os.path.relpath(builder, WC))
     if 'build' in steps_req:
-        if not run_script(BUILDER, ['--base', a.base, '--out', ASSET], steps, 'build'):
+        log('builder', builder)
+        if not run_script(builder, ['--base', a.base, '--out', ASSET], steps, 'build'):
             rec['stopped'] = 'build failed'
             with open(os.path.join(R, 'session_steps.json'), 'w') as f:
                 json.dump(rec, f, indent=1)

@@ -107,7 +107,7 @@ def stub_modules():
 STEPS = [('exterior faces', 'build_exterior_faces'), ('pavilion', 'build_pavilion'), ('roof and courts', 'build_roof'),
          ('slabs', 'build_slabs'), ('stairs and cores', 'build_stairs_and_cores'), ('partitions', 'build_partitions'),
          ('lobby', 'build_lobby'), ('WTHR 200', 'build_hall200'), ('room 120', 'build_room120'),
-         ('Leighty Commons', 'build_commons'), ('labs', 'build_labs'),
+         ('Leighty Commons', 'build_commons'), ('281 lounge', 'build_commons_west'), ('labs', 'build_labs'),
          ('ceilings and lights', 'build_ceilings_and_lights'), ('corridor trim', 'build_corridor_trim')]
 
 
