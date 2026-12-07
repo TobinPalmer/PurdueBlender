@@ -63,7 +63,9 @@ Interior rubric for wave 1 (recorded under `interior` in each `result.json`; the
   - It commits only the calling building's own paths.
   - It then fetches and **merges** `origin/master`, so newer upstream work is always kept and never overwritten.
   - It merges rather than running `pull --rebase --autostash`, because a rebase or autostash in a shared working copy would disturb other agents' uncommitted files.
-- **One branch per building.** When a building finishes, the coordinator creates `rossen/second-pass-<id>`: one commit on top of the current `origin/master` that adds only that building's files (asset, builders, audit, research, renders), and pushes it. Nothing is pushed to master and nothing is force-pushed.
+- **One branch per building.** Each building has its own branch, `rossen/second-pass-<id>`, based on `origin/master`. Its commits change only that building's files (asset, builders, audit, research, renders). Nothing is pushed to master and nothing is force-pushed.
+  - **While the building is in progress:** about every 30 minutes the coordinator runs `tools/snapshot_branches.py`. It pushes the building's committed state as a fast-forward "WIP snapshot" commit, as the user asked on 2026-12-07. Each run is logged in `branch_snapshots.json`.
+  - **When the building finishes:** `tools/make_branch.py` adds the accepted state as the final commit, with "(FINAL)" in the subject, and records it in `branches.json`.
 - Shared files (root README, AGENT.md, modular/AGENTS.md, root TODO.md, manifest, placement data, queue and progress JSON) are not edited. Each building's `audit/<id>/second_pass/TODO_handoff.md` lists what master integration will need.
 
 ## Rendering

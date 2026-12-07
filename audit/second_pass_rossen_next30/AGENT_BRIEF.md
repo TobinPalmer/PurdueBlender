@@ -182,7 +182,9 @@ Write clear messages that start with your building id.
 
 **Never run:** `add`, `commit`, `fetch`, `pull`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `restore`, `stash`, `clean`, `rm`, `mv`, `lfs`, `push`, `sparse-checkout`, `config`, `gc`, `worktree`, `branch`, `tag`.
 
-**Pushing:** agents never push. When your building is finished, the coordinator pushes it, as one commit on top of `origin/master`, to its own branch `rossen/second-pass-<id>`. Nothing goes to master.
+**Pushing:** agents never push. Nothing goes to master.
+- **Periodic WIP snapshots (user request, 2026-12-07 14:46Z):** about every 30 minutes the coordinator runs `tools/snapshot_branches.py`. It pushes your building's **committed** write-set paths to the building's own branch `rossen/second-pass-<id>`, as a fast-forward "WIP snapshot" commit. Uncommitted files are not included, so commit valid WIP through git_sync often: at least after every build, render set or review, and never less than once an hour while you are working.
+- **Final:** when your building is finished, the coordinator pushes the accepted state as the last commit on that same branch (`make_branch.py`, subject "(FINAL)").
 
 **Write set:** you may modify **only** the paths printed by `--show-paths`:
 

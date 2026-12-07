@@ -7,6 +7,8 @@ The branch commit is built with plumbing in a temporary index:
          research/second_pass/buildings/<id>/, renders/<id>/, extra paths) replaced by HEAD's version.
   parent = origin/master (new branch), or the existing remote branch tip (+ origin/master as a second
            parent when master has moved), so every push is a fast-forward (never a force push).
+  The branch usually already holds periodic WIP snapshots (snapshot_branches.py); the final commit goes on top
+  of them (an empty marker commit if the last snapshot already has the same tree).
 
 Usage:
   python audit/second_pass_rossen_next30/tools/make_branch.py --building <id> --expect-sha <asset sha256>
@@ -169,13 +171,15 @@ def main():
             if git(["merge-base", "--is-ancestor", master, remote_tip], root, check=False).returncode != 0:
                 parents.append(master)
             if git(["rev-parse", remote_tip + "^{tree}"], root).stdout.strip() == tree:
-                print("make_branch: remote branch %s already has exactly this tree (%s); nothing to push" % (branch, remote_tip[:10]))
-                return 0
+                # The last periodic WIP snapshot (snapshot_branches.py) already has this exact tree. Still add the
+                # (empty) final commit so the branch tip is clearly marked as the accepted final state.
+                print("make_branch: remote branch %s already has this tree (%s, a WIP snapshot); adding the final "
+                      "marker commit on top" % (branch, remote_tip[:10]))
         else:
             parents.append(master)
 
         name = b.get("name", a.building)
-        subject = "%s second pass%s" % (name, (": " + a.summary) if a.summary else "")
+        subject = "%s second pass (FINAL)%s" % (name, (": " + a.summary) if a.summary else "")
         body = ("Building id: %s (README second-pass rank %s, Rossen-owned after 885ff52).\n"
                 "Final asset: %s, SHA-256 %s.\n"
                 "Only this building's files change: asset, builders, audit/%s/, research/second_pass/buildings/%s/, renders/%s/.\n"
