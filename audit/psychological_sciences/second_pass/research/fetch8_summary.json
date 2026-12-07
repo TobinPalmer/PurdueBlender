@@ -1,0 +1,46 @@
+{
+ "retrieved": "2026-12-07T05:16:39-0500",
+ "cdx": {
+  "www.purdue.edu/physicalfacilities/travel/pdf/": {
+   "status": 500,
+   "n": 0,
+   "rows": []
+  },
+  "www.purdue.edu/physicalfacilities/construction/pdf/": {
+   "status": null,
+   "n": 0,
+   "rows": []
+  },
+  "www.purdue.edu/physicalfacilities/travel/": {
+   "status": 500,
+   "n": 0,
+   "rows": []
+  }
+ },
+ "pdfs": [],
+ "zoom": [
+  {
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\work\\zoom\\w004_farend_x8.jpg",
+   "src": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_002.jpg",
+   "box_px": [
+    220,
+    0,
+    320,
+    131
+   ],
+   "zoom": 8
+  },
+  {
+   "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\work\\zoom\\w004_middle_x6.jpg",
+   "src": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_002.jpg",
+   "box_px": [
+    120,
+    0,
+    280,
+    141
+   ],
+   "zoom": 6
+  }
+ ],
+ "errors": {}
+}

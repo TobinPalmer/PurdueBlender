@@ -1,0 +1,16 @@
+## images: 6000 rows, 12 keyword hits (timestamp, original, mimetype, length)
+20100622024434	http://www2.psych.purdue.edu/Classes/psy320/Header_psycbldg.JPG	image/jpeg	8218
+20030127021651	http://psych.purdue.edu:80/Clinical/buildfr.jpg	image/jpeg	8645
+19970708013657	http://www.psych.purdue.edu:80/Clinical/Images/build.gif	image/gif	26853
+19980506095202	http://psych.purdue.edu:80/Clinical/Images/build.jpg	image/jpeg	8477
+19980506111003	http://psych.purdue.edu:80/Clinical/Images/buildfr.jpg	image/jpeg	8583
+20020326194732	http://psych.purdue.edu:80/gfx/building1.jpg	image/jpeg	141492
+20010824192628	http://psych.purdue.edu:80/gfx/Building2.jpg	image/jpeg	77440
+19970708001712	http://www.psych.purdue.edu:80/images/psycbldg.jpg	image/jpeg	12882
+19970708001755	http://www.psych.purdue.edu:80/images/psyclops.jpg	image/jpeg	1954
+20010819233507	http://psych.purdue.edu:80/Social/building1.jpg	image/jpeg	141492
+20060213044256	http://www2.psych.purdue.edu:80/%7Epunweb/images/pubs_campusscene1-small.jpg	image/jpeg	8607
+20060220144703	http://bocks.psych.purdue.edu:80/photography/calendar2005/thumb/front_photo.jpg	image/jpeg	20964
+## html: 6000 rows, 2 keyword hits (timestamp, original, mimetype, length)
+19970707232529	http://www.psych.purdue.edu:80/Docs/psyc.accesscnt.html	text/html	1990
+20110112214444	http://www.psych.purdue.edu:80/index.php/recent-past-talks/984-111210-qtime-for-translation-effects-of-strategiesin-and-outside-the-labq.html	text/html	3415
