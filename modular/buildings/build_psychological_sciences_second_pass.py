@@ -27,6 +27,16 @@ Evidence (see audit/psychological_sciences/second_pass/reference_index.json and 
 Counts, spacings, sill/head heights and rooftop equipment are ESTIMATES scaled from the photos
 (see change_log.md and the opening schedule in research/second_pass/buildings/psychological_sciences/).
 
+r02 (review_r01 findings): base + stem roofs merged into one parapet ring (no double parapet at y=-3.25);
+stem east wall moved to x=-3.06 over its full length and the east vestibule 0.9 m east with it (LiDAR deck
+edge -3.0..-2.75 vs ring -3.8..-3.94; kept inside the 1 m DSM ring tolerance); 4th floor enlarged to the
+LiDAR extents (E 28.6, S -7.6 over the stem, W flush with the west brick at -13.02 as in w001/k7_006);
+penthouse re-fitted (x -7.75..-2.94, y -1.0..7.6); stem roof shaft + small F4 roof unit (LiDAR stacks);
+NW returns precast above F2 (w001); window rows 0.45 m deep with light fins (w004 deep recesses);
+projecting lower precast spandrel with a dark shadow joint over the brick (w004); lanterns raised;
+reflective glass with slight tint/roughness variation; brick less pink; V1 door lettering on the east
+vestibule (estimate); main north door 3 leaves (estimate).
+
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
 """
@@ -43,7 +53,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'scripts' / 'second_pass'))
 import sp_kit as K  # noqa: E402
 
-REV = 'r01'
+REV = 'r02'
 BASE_SHA = 'd7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909'
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 BASE, OUT = argv[0], argv[1]
@@ -76,18 +86,26 @@ VEST_TOP = 3.3       # vestibules (LiDAR)
 SLOT = dict(zb=1.25, w=0.6, h=2.3, spacing=3.15)   # F1 slot windows (w004 perspective scaling; estimate)
 RIB_Z = (6.1, 9.6)                                  # window-row sills (w001 scaled to the LiDAR coping)
 RIB_H = 1.55
-RIB = dict(wide=1.88, narrow=0.58, mull=0.17)        # pane rhythm (w001: 0.67 / 0.21 / 0.06 of a 2.8 m module)
+RIB = dict(wide=1.80, narrow=0.56, mull=0.22)        # pane rhythm (w001: 60 / 18 / 6 px of an 84 px module = 2.8 m)
+RIB_DEPTH = 0.45     # r02: deep window recesses with fins (w004); estimate
+LAMP_Z = F2 + 0.80   # r02: lantern base height (review_r01: lanterns too low); estimate
+X_STEM_E = -3.06     # r02: stem east wall (LiDAR deck edge; ring is -3.80..-3.94)
 
 # ----------------------------------------------------------------------------- footprint (GIS ring)
-BASE_POLY = [(-12.958, -3.25), (-3.913, -3.249), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
+BASE_POLY = [(-12.958, -3.25), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
              (28.1, 19.6), (32.384, 19.6), (32.384, 20.761), (32.391, 24.342), (31.629, 24.344),
              (31.629, 24.039), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404), (-12.22, 20.883),
              (-12.96, 20.885)]
 BASE_ROOF = [(-12.958, -3.25), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53), (28.1, 19.6),
              (32.384, 19.6), (32.39, 24.04), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404),
              (-12.22, 20.883), (-12.96, 20.885)]
-STEM_POLY = [(-13.144, -24.327), (-3.801, -24.345), (-3.796, -21.906), (-3.938, -16.115), (-3.876, -6.319),
-             (-3.913, -3.249), (-12.958, -3.25), (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
+STEM_POLY = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -21.906), (X_STEM_E, -3.2506),
+             (-12.958, -3.25), (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
+# r02: one parapet ring over the main block and the stem (merged roofs)
+MAIN_ROOF = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537),
+             (28.1, 16.53), (28.1, 19.6), (32.384, 19.6), (32.39, 24.04), (-11.376, 24.121), (-11.382, 21.402),
+             (-12.219, 21.404), (-12.22, 20.883), (-12.96, 20.885), (-12.958, -6.573), (-12.976, -16.098),
+             (-13.139, -21.889)]
 WW_POLY = [(-35.346, -3.203), (-31.802, -3.208), (-31.809, -6.665), (-31.047, -6.666), (-31.047, -6.361),
            (-14.024, -6.394), (-14.024, -6.571), (-12.958, -6.573), (-12.96, 20.885), (-35.309, 20.927),
            (-35.346, 0.962)]
@@ -95,13 +113,13 @@ WW_ROOF = [(-35.346, -3.203), (-31.802, -3.208), (-31.8, -6.38), (-12.958, -6.4)
            (-35.309, 20.927), (-35.346, 0.962)]
 SW_POLY = [(-38.858, -3.195), (-35.346, -3.203), (-35.346, 0.962), (-38.85, 0.969)]
 VW_POLY = [(-15.829, -21.883), (-13.139, -21.889), (-12.976, -16.098), (-15.818, -16.092)]
-VE_POLY = [(-3.938, -16.115), (-1.095, -16.12), (-1.106, -21.912), (-3.796, -21.906)]
+VE_POLY = [(X_STEM_E, -16.115), (-0.2, -16.12), (-0.21, -21.912), (X_STEM_E, -21.906)]   # r02: moved with the stem wall
 NE_POLY = [(28.1, 16.53), (35.395, 16.537), (38.85, 16.53), (38.858, 20.749), (32.384, 20.761),
            (32.384, 19.6), (28.1, 19.6)]
-# 4th floor (LiDAR, offset-corrected to the ring; west face set back 1.0 m, stepped north edge)
-F4_POLY = [(-11.96, -6.5), (-4.3, -6.5), (-4.3, 1.2), (28.1, 1.2), (28.1, 19.95), (5.5, 19.95), (5.5, 19.3),
-           (-3.0, 19.3), (-3.0, 20.85), (-11.96, 20.85)]
-PH_POLY = [(-8.3, 0.0), (-3.3, 0.0), (-3.3, 8.0), (-8.3, 8.0)]
+# 4th floor (r02: LiDAR extents; west/north-west faces just outside the main coping so it is buried, w001)
+F4_POLY = [(-13.02, -7.6), (-3.0, -7.6), (-3.0, 0.4), (28.6, 0.4), (28.6, 19.95), (5.5, 19.95), (5.5, 19.3),
+           (-3.0, 19.3), (-3.0, 20.94), (-13.02, 20.94)]
+PH_POLY = [(-7.75, -1.0), (-2.94, -1.0), (-2.94, 7.6), (-7.75, 7.6)]   # r02: LiDAR rows -1..7, x -8..-3
 
 report = {'revision': REV, 'base_sha256': base_sha, 'builder': 'modular/buildings/build_psychological_sciences_second_pass.py'}
 
@@ -154,7 +172,7 @@ def mat_panel(name, rgb, pw=3.0, ph=2.03, joint=0.011, var=0.035, rough=0.8):
 
 
 # colours: medians sampled from w004 / w001 (sRGB -> linear), normalised to plausible albedo
-BRICK = (0.22, 0.075, 0.05)        # red-brown (w004 F1 + NE corner, Commons door photo)
+BRICK = (0.20, 0.075, 0.055)       # red-brown (w004 F1 + NE corner, Commons door photos); r02 less pink
 MORTAR = (0.40, 0.36, 0.31)        # light mortar
 PRECAST = (0.50, 0.37, 0.26)       # warm buff precast (w001 spandrel 1:0.73:0.53, w004 1:0.73:0.48)
 MULLION = (0.62, 0.60, 0.55)       # white/light window mullions (w001)
@@ -170,6 +188,36 @@ A.mats['reveal'] = K.mat_plain('PSYC_SP_BrickReveal', (0.07, 0.025, 0.018), 0.9)
 A.mats['bronze'] = K.mat_plain('PSYC_SP_Bronze', (0.07, 0.05, 0.032), 0.4, 0.6)
 A.mats['lamp'] = K.mat_plain('PSYC_SP_LampGlass', (0.78, 0.74, 0.62), 0.35)
 A.mats['equip'] = K.mat_plain('PSYC_SP_RoofEquipment', (0.36, 0.37, 0.38), 0.5, 0.3)
+A.mats['joint'] = K.mat_plain('PSYC_SP_ShadowJoint', (0.022, 0.018, 0.015), 0.9)
+A.mats['vinyl'] = K.mat_plain('PSYC_SP_SignWhite', (0.85, 0.85, 0.83), 0.5)
+A.mats['gold'] = K.mat_plain('PSYC_SP_SignGold', (0.62, 0.42, 0.16), 0.45)
+
+
+def mat_glass_var(name, rgb, rough=(0.03, 0.10)):
+    """r02: reflective dark blue-grey glass; tint and roughness vary slowly across a facade (Object noise)."""
+    m = K.mat_glass(name, rgb, rough[0])
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 0.35
+    cr = nt.nodes.new('ShaderNodeValToRGB')
+    cr.color_ramp.elements[0].position = 0.38
+    cr.color_ramp.elements[1].position = 0.62
+    cr.color_ramp.elements[0].color = (*rgb, 1)
+    cr.color_ramp.elements[1].color = (*[c * 1.7 for c in rgb], 1)
+    mr = nt.nodes.new('ShaderNodeMapRange')
+    mr.inputs['To Min'].default_value = rough[0]
+    mr.inputs['To Max'].default_value = rough[1]
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
+    nt.links.new(cr.outputs['Color'], p.inputs['Base Color'])
+    nt.links.new(nz.outputs['Fac'], mr.inputs['Value'])
+    nt.links.new(mr.outputs['Result'], p.inputs['Roughness'])
+    return m
+
+
+A.mats['glass'] = mat_glass_var('PSYC_SP_Glass', (0.040, 0.050, 0.062))
 
 # ----------------------------------------------------------------------------- helpers
 
