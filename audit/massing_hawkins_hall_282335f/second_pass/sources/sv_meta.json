@@ -1,0 +1,134 @@
+[
+  {
+    "file": "sv_01_sw_canopy_entrance.jpg",
+    "panoid": "3RvTJ4v7J5ulBj3ZupqZCA",
+    "date": "2017-08",
+    "lat": 40.422372100471705,
+    "lon": -86.91186603027622,
+    "yaw": 22.8,
+    "pitch": 12,
+    "fov": 85,
+    "bytes": 200985
+  },
+  {
+    "file": "sv_02_south_wood_center.jpg",
+    "panoid": "-ISYLFuGt0_cg1OoG6M79A",
+    "date": "2019-08",
+    "lat": 40.42218807674127,
+    "lon": -86.91171691924504,
+    "yaw": 10.5,
+    "pitch": 18,
+    "fov": 85,
+    "bytes": 281844
+  },
+  {
+    "file": "sv_03_se_east_wing_south.jpg",
+    "panoid": "dk0PcOWJNfqaWvoa0WWi5g",
+    "date": "2018-08",
+    "lat": 40.42216919917512,
+    "lon": -86.91112482920501,
+    "yaw": 332.7,
+    "pitch": 22,
+    "fov": 80,
+    "bytes": 151566
+  },
+  {
+    "file": "sv_04_west_sheetz_south.jpg",
+    "panoid": "TX4bFgtNxp9TKnx6Ex7hFg",
+    "date": "2019-08",
+    "lat": 40.422623571743415,
+    "lon": -86.91222030094576,
+    "yaw": 48.6,
+    "pitch": 18,
+    "fov": 80,
+    "bytes": 177094
+  },
+  {
+    "file": "sv_05_west_sheetz_mid.jpg",
+    "panoid": "Ik3lZC1o82ZSxpusGmGphQ",
+    "date": "2019-08",
+    "lat": 40.4229919335008,
+    "lon": -86.91222420073792,
+    "yaw": 84.8,
+    "pitch": 22,
+    "fov": 85,
+    "bytes": 172986
+  },
+  {
+    "file": "sv_06_nw_sheetz_corner.jpg",
+    "panoid": "lmcYEAbF7RJj0OrJ-fd9ZA",
+    "date": "2018-08",
+    "lat": 40.42345332617696,
+    "lon": -86.91223024159184,
+    "yaw": 139.5,
+    "pitch": 18,
+    "fov": 80,
+    "bytes": 144822
+  },
+  {
+    "file": "sv_07_east_grant_south.jpg",
+    "panoid": "lZVDAQEkqP1UMWYoNWTgjg",
+    "date": "2017-08",
+    "lat": 40.42216200537646,
+    "lon": -86.91075273325949,
+    "yaw": 314.2,
+    "pitch": 20,
+    "fov": 80,
+    "bytes": 142391
+  },
+  {
+    "file": "sv_08_east_grant_mid.jpg",
+    "panoid": "9Vm5k8hJpu79U1GzlW4z0A",
+    "date": "2023-07",
+    "lat": 40.42279049027716,
+    "lon": -86.91031005311035,
+    "yaw": 267.3,
+    "pitch": 22,
+    "fov": 85,
+    "bytes": 153191
+  },
+  {
+    "file": "sv_09_ne_grant_north.jpg",
+    "panoid": "M77aMLiTfM92_bx9rbHJqw",
+    "date": "2023-07",
+    "lat": 40.4233362765006,
+    "lon": -86.91032626465054,
+    "yaw": 248.0,
+    "pitch": 18,
+    "fov": 85,
+    "bytes": 253982
+  },
+  {
+    "file": "sv_10_north_court.jpg",
+    "panoid": "ywcdwZO_Ft33nzQdvAk5dA",
+    "date": "2025-08",
+    "lat": 40.423975747114724,
+    "lon": -86.91148598740568,
+    "yaw": 187.3,
+    "pitch": 16,
+    "fov": 85,
+    "bytes": 178772
+  },
+  {
+    "file": "sv_11_sw_canopy_closeup.jpg",
+    "panoid": "aEsusGHW9IbmxMdLshH8zQ",
+    "date": "2017-08",
+    "lat": 40.42245972384845,
+    "lon": -86.91187497692346,
+    "yaw": 30.9,
+    "pitch": 5,
+    "fov": 70,
+    "bytes": 185755
+  },
+  {
+    "file": "sv_12_west_entry_closeup.jpg",
+    "panoid": "43M7SWF-1pR8ek0FNmMGaw",
+    "date": "2019-08",
+    "lat": 40.422805944252005,
+    "lon": -86.91222871226181,
+    "yaw": 87.5,
+    "pitch": 4,
+    "fov": 65,
+    "bytes": 243861
+  }
+]
