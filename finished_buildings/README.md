@@ -28,3 +28,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | University Lutheran Church (ULu) | `massing_university_lutheran_church_20903f1` | `revision_r04` | 8 |
 | Hampton Hall of Civil Engineering (HAMP) | `massing_hampton_hall_of_civil_engineering_hamp_9715f0e` | `revision_r05` | 8 |
 | Delta Tau Delta (400 Northwestern Ave) | `massing_delta_tau_delta_e06b0b5` | `revision_r07` | 8 |
+| Phi Delta Theta (503 Mitch Daniels Blvd) | `massing_phi_delta_theta_258cddd` | `revision_r02` | 8 |

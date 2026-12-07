@@ -1,0 +1,42 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_phi_delta_theta_258cddd.blend",
+  "asset_sha256": "0ff3d5dbd2f1f0230a48a13bb26789cb5af89bea37cfebabad46a7a775c4edbb",
+  "expected_collection": "Asset_massing_phi_delta_theta_258cddd",
+  "collection_found": true,
+  "object_count": 43,
+  "mesh_count": 4,
+  "light_count": 38,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 92834,
+  "total_faces": 70115,
+  "bounds_min": [
+    67.3106,
+    -418.0652,
+    0.0
+  ],
+  "bounds_max": [
+    110.8965,
+    -391.4449,
+    15.41
+  ],
+  "size_m": [
+    43.5858,
+    26.6203,
+    15.41
+  ],
+  "packed_images": [
+    "PDT_Banner_Crest_Img",
+    "PDT_Composite_Img",
+    "PDT_Plaque_Armstrong_Img"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 183,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
