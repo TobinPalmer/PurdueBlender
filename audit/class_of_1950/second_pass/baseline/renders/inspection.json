@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/class_of_1950.blend",
+  "asset_sha256": "5df5f8c7d8443ba290b18c2f6ef84a820c9a5e6680b77fed614baa1633ff9564",
+  "collection": "Asset_class_of_1950",
+  "object_count": 2431,
+  "mesh_objects": 2406,
+  "bounds_min": [
+    -30.941999435424805,
+    -18.920000076293945,
+    0.0
+  ],
+  "bounds_max": [
+    13.524999618530273,
+    18.9752197265625,
+    18.899999618530273
+  ],
+  "size_m": [
+    44.46699905395508,
+    37.89521789550781,
+    18.899999618530273
+  ],
+  "blender": "5.3.0"
+}

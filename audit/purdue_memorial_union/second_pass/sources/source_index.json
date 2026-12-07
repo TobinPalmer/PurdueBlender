@@ -1,0 +1,419 @@
+{
+  "building_id": "purdue_memorial_union",
+  "name": "Purdue Memorial Union",
+  "gis_fid": 644,
+  "origin_campus_xy_m": [
+    205.75,
+    -271.65
+  ],
+  "floor_elevations_m": {
+    "ground_G": 0.0,
+    "first_F01": 3.75,
+    "second_F02": 8.1,
+    "main_flat_roof_R": 12.55,
+    "slate_ridge_est": 15.2,
+    "gable_peaks_est": 16.2,
+    "tower_third_floor": 12.9,
+    "tower_roof": 18.6,
+    "tower_parapet_crown": 20.4
+  },
+  "facade_coverage_matrix": {
+    "south_tower": "VERIFIED (5 frontal/oblique photos + 2018 LiDAR + GIS FID 644)",
+    "south_east_5bay_terrace_and_gable": "VERIFIED (REA main + Centenary + Aerial + GIS FID 644)",
+    "south_west_4bay_arched_wing": "VERIFIED (1924 Archive + Workshop 39 + Purdue 32 + Centenary + Aerial)",
+    "south_west_3bay_terrace_and_gables": "VERIFIED (REA gallery2/13 + Purdue 32 + Aerial + GIS FID 644)",
+    "west_facade_and_west_tower": "PARTIAL/GROUNDED (GIS FID 644 exact piers/oriel/tower + Aerial roof + 2026 Floor Plans + NW 2017 context + Collegiate Gothic vocabulary)",
+    "north_ballroom_facade": "PARTIAL/GROUNDED (GIS FID 644 exact perimeter + Aerial 4 dormers & north vestibule + 2026 Floor Plans + Collegiate Gothic vocabulary)",
+    "east_grant_st_and_courtyard": "PARTIAL/GROUNDED (GIS FID 644 exact 5 Grant St bays & courtyard + Aerial slate roof + 2026 Floor Plans + hotel boundary separation)",
+    "roof_plan": "VERIFIED (Aerial World Imagery + 2018 LiDAR region elevations)",
+    "interior_ground_floor": "VERIFIED (2026 Official Ground Floor Plan + Workshop axonometric + 6 real interior photos)",
+    "interior_first_floor": "VERIFIED (2026 Official First Floor Plan + 8 real photos of Great Hall, Corridors, Lounges, Ballroom)",
+    "interior_second_floor": "VERIFIED (2026 Official Second Floor Plan + Great Hall mezzanine photos)"
+  },
+  "uncertainties": [
+    "Close-up unobstructed street-level photos of the far north service drive and Grant Street lower openings were not captured directly; window counts and rhythms on North, West, and East faces are anchored strictly to GIS FID 644 structural bay projections, 2026 official floor plans, aerial roof dormers, and observed PMU Collegiate Gothic window families.",
+    "Sub-basement bowling alley (Union Rack & Roll at -12 ft) is below campus terrain z=0 and excluded from above-grade massing so the asset sits cleanly on campus ground at z=0.0."
+  ],
+  "sources": [
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_memorial_hall_stained_glass.jpg",
+      "title": "commons_purdue_memorial_hall_stained_glass.jpg",
+      "url": "local_captured",
+      "provider": "Purdue / Workshop / Commons",
+      "source_date": "2022-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "PMU reference",
+      "sha256": "982715d24ab45044886a5faff1aa8316dd2f3f5c363dedd3966749299cf7bddc"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_memorial_union_great_hall.png",
+      "title": "Great Hall Interior Looking North",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Memorial_Union_Great_Hall.png",
+      "provider": "Wikimedia Commons",
+      "source_date": "2008-09-07",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Great Hall arches, mezzanine, campus model, flags, chandeliers, coffered ceiling",
+      "sha256": "228e2d38baa801deacf40a5abfc28fea7b56d0a052585e5cd02350edab25ba4f"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_memorial_union_purdue_university_2016_01.jpg",
+      "title": "Dusk Frontal South Tower & Flanking Wings Photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_Memorial_Union_Purdue_University_2016_01.jpg",
+      "provider": "Wikimedia Commons",
+      "source_date": "2016-12-18",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South facade full tower height, crown parapet, flanking arches & east windows illuminated",
+      "sha256": "be91f056ffc6079e95f9075c68edcf8a8e52d4d01a94a5716c37b591cc3f8284"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_student_union.jpg",
+      "title": "commons_purdue_student_union.jpg",
+      "url": "local_captured",
+      "provider": "Purdue / Workshop / Commons",
+      "source_date": "2022-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "PMU reference",
+      "sha256": "70a43268e9d61bb7249e4a0261b186b76847e95b7621b435d801c266a9c15a5d"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_01.jpg",
+      "title": "Great Hall Interior Looking North High-Res",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_01.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Great Hall coffered burgundy/cream ceiling, oriels, busts, chandeliers, mezzanine",
+      "sha256": "69e26ffe6b390378820b8a5fd09673a97a03e8e84564285b3774964aec405f9c"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_02.jpg",
+      "title": "South Tower Close-Up Exterior Photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_02.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South tower detail: portal arch, tracery, 4 doors, 5-light mid & upper windows, carved reliefs, brick/stone parapet",
+      "sha256": "2ee86d9ef5697f4a69e58ca14cc433596a91cffa264c0f47f9a98e72579d953f"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_03.jpg",
+      "title": "First Floor Vaulted Main Concourse & Lounge",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_03.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Groined vaulted corridor, oak wainscoting, terrazzo/slate floor, Main Lounge arches",
+      "sha256": "741ec3e7db298bc5e5d708ab4918e88e91990e23203aaf19ed2a8a7998b1d004"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_04.jpg",
+      "title": "First Floor Vaulted Concourse West Perspective",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_04.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Vaulted main corridor, oak paneling, display windows, troffer lights",
+      "sha256": "374478eca63707043869a6bde540b62f848f8ea6ff13bc9faed40e023787ecad"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_05.jpg",
+      "title": "Grand Double Staircase & Mezzanine Overlook",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_05.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Grand split staircase, Art Deco bronze railings, clock, view into Great Hall",
+      "sha256": "1c17a8205df7996ec1b2b720f575ba594af41f9fed4bac49cd9f6aecc3ca0b47"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_06.jpg",
+      "title": "Great Hall Interior Looking South from Mezzanine",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_06.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: South 5-light window, arched vestibule doors, info desk, patterned tile floor",
+      "sha256": "539ecf4217ba3fdc64c8ffddea1779c748fee82a54fd029195e3b541ec2491b1"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/commons_purdue_university_west_lafayette_indiana_estados_unidos_2012-10-15_dd_07.jpg",
+      "title": "Great Hall Elevated Oblique Interior View",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_07.jpg",
+      "provider": "Diego Delso / Wikimedia Commons (CC BY-SA)",
+      "source_date": "2012-10-15",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: Tiered Gothic chandeliers, west arched openings into East Main Lounge, oriel window",
+      "sha256": "6e049082846214937f722492ef5a36d386f62d4daf9250fb945e5859973a05eb"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_20230425_WorkshopPurdue_38.jpg",
+      "title": "East Terrace Exterior Courtyard View",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/20230425_WorkshopPurdue_38.jpg",
+      "provider": "Workshop Architects / Purdue",
+      "source_date": "2023-04-25",
+      "retrieved_date": "2026-12-07",
+      "coverage": "East Terrace sunken seating, firepit, limestone steps",
+      "sha256": "fc95b52c0b16a0fda0f6e828383fab2b17561d4d18ba4e7454b74b82556c754b"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_2024_KAL_5526.jpg",
+      "title": "Ballroom Interior Event Photo",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/2024_KAL_5526.jpg",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2024",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior: North/South Ballroom vaulted ribbed ceiling, oak wainscot doors, stage",
+      "sha256": "d15fd7ebdcaff53c40aa5f3931ac16d253454809a220884a56ec851c65918e86"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_2025_RJR6756-1.jpg",
+      "title": "Full South Tower & Flanking Wings Frontal Exterior Photo",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/03/2025_RJR6756-1.jpg",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2025",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South facade: full tower parapet, portal, steps, lamps, flanking 4-bay west & 5-bay east wings",
+      "sha256": "34c986c60f05e753ee1dfdffa52c5cfe0aa233fde4bcf558b8846a7c577b5357"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_508_pmu-maps_0126-v1-ACC.pdf",
+      "title": "Official PMU 2026 Floor Plans (Basement, Ground, First, Second Floor)",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/508_pmu-maps_0126-v1-ACC.pdf",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2026-01",
+      "retrieved_date": "2026-12-07",
+      "coverage": "All interior floors & room directory",
+      "sha256": "18d4ab6f2b40287e1eb06013abb1f6568adf99a496693c1bd013d7e5c002daa4"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_PMU-Web-Maps_Basement.png",
+      "title": "Official PMU Basement Plan",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/PMU-Web-Maps_Basement.png",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Basement layout",
+      "sha256": "643fd35fe4a5d5380c3210d77c4202fe18ec40e4498e313768896b47f9d8f4a9"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_PMU-Web-Maps_FirstFloor.png",
+      "title": "Official PMU First Floor Architectural Plan",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/PMU-Web-Maps_FirstFloor.png",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "First Floor: Great Hall, Ballrooms, Lounges, Retail",
+      "sha256": "d861cc3718a97eee4524671b2d15fc28239288975e1abcec6e091be46cc7b71f"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_Purdue_32.jpg",
+      "title": "Southwest Terrace Oblique Exterior Photo",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/Purdue_32.jpg",
+      "provider": "Purdue University / Workshop Architects",
+      "source_date": "2022-2023",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South-West facade: 3-bay terrace, balustrade, pergola, south-central gable, 4-bay arched wing, west side of south tower",
+      "sha256": "134194299d81852c040c426c19fccd3ef18f421474ad90423eb0d0c9a7ade3ab"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/purdue_visit-hero.jpg",
+      "title": "South Tower Frontal Hero Exterior Photo",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Hero/visit-hero.jpg",
+      "provider": "Purdue University Operations PMU",
+      "source_date": "2024",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South tower, PURDUE hedges, flanking wings",
+      "sha256": "5a1cf59d548d21d0f36aa77e3c35eeecc4baaae2b97b9ecafe8bdcdbd96796b2"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_20230425_workshoppurdue_39-scaled.jpg",
+      "title": "South-West 4-Bay Arched Wing & West Terrace Oblique",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2023/08/20230425_WorkshopPurdue_39-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2023-04-25",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Exterior South-West: 4 recessed arches, Juliet railings, ground windows, West Terrace limestone steps",
+      "sha256": "a1939da94b25ed1ab7dab9df9fecafe611e0bbe8b3b1a19c56989744c304acce"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_02-scaled.jpg",
+      "title": "Ground Floor Stained Glass Stair Landing",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_02-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Arched stained-glass window, PURDUE UNIVERSITY FOUNDED 1869 carving, bronze railings",
+      "sha256": "0603ea8ef7b8794971c66fe5f546fdc88ff669bf1623fcf530f7e3f984a1adf0"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_03-scaled.jpg",
+      "title": "Ground Floor WELCOME Archway Corridor",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_03-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Dark slate WELCOME portal arch, oak wainscoting, terrazzo floor",
+      "sha256": "1ea79c66ede0957e36d967081615309500ada4bb877827b9d852d6aee0b525a1"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_08-scaled.jpg",
+      "title": "workshop_workshoppurdue_08-scaled.jpg",
+      "url": "local_captured",
+      "provider": "Purdue / Workshop / Commons",
+      "source_date": "2022-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "PMU reference",
+      "sha256": "ebf9fd3395cf68fa5955331b6266c1580e19b18f88dd073946794edecd5d669b"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_09-scaled.jpg",
+      "title": "Ground Floor Fireside Lounge",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_09-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Limestone HAMMER DOWN fireplace, oak wainscoting, leather seating, high-tops",
+      "sha256": "8fd2e3a8510771c5033915206cbf2962cd46f3b51cb15db79667dce670dc47fd"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_12-scaled.jpg",
+      "title": "Ground Floor Hail Purdue Stage",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_12-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Oak & gold geometric HAIL PURDUE feature wall, raised stage, dining tables",
+      "sha256": "13d56b96bf04c4b0eaa6476fb01d2ff05b2d1e5b5e7fe4d25dee1cd27cbda7d6"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_14-scaled.jpg",
+      "title": "Ground Floor Atlas Family Marketplace Dining",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_14-scaled.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Exposed brick/concrete columns, slatted oak ceiling, dining hall",
+      "sha256": "7a437fa595d0e2979232c0617294f259b33a60b4aa637b5caa5f0d21ea13b1d5"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_24.jpg",
+      "title": "workshop_workshoppurdue_24.jpg",
+      "url": "local_captured",
+      "provider": "Purdue / Workshop / Commons",
+      "source_date": "2022-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "PMU reference",
+      "sha256": "0367d9f524bfab30f1a602913b6c3746249e8da01994ce13c4c09a2cc573dd79"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_30-scaled-e1661792201753.jpg",
+      "title": "Ground Floor Terrace Dining Gallery",
+      "url": "https://www.workshoparchitects.com/wp-content/uploads/2022/08/WorkshopPurdue_30-scaled-e1661792201753.jpg",
+      "provider": "Workshop Architects",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Interior Ground Floor: Tall glazed terrace doors, oak paneled piers, arched plaster ceiling, pendant lamps",
+      "sha256": "72d2cb43dad2cb6651d85f0b92b87f713c0551e4a55631a3ddc07b6e21c0567a"
+    },
+    {
+      "file": "audit/purdue_memorial_union/second_pass/sources/workshop_workshoppurdue_32-scaled.jpg",
+      "title": "workshop_workshoppurdue_32-scaled.jpg",
+      "url": "local_captured",
+      "provider": "Purdue / Workshop / Commons",
+      "source_date": "2022-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "PMU reference",
+      "sha256": "f204a8d833393fd12c6a05d21b65edc9fa041fcd9d775b7aa2933fe09965c279"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/purdue_footprint.json",
+      "title": "Purdue Official GIS Footprint FID 644 (with floor elevations G=0, F01=12.3ft, F02=26.6ft, R=41.2ft)",
+      "url": "Purdue GIS MapServer/0 FID 644",
+      "provider": "Purdue Facilities GIS",
+      "source_date": "current",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Exact footprint polygon & floor elevations",
+      "sha256": "e835132bb513969f482b0cd58ac4d9c05537266bd41d1f95107e952a5fb6c8f4"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/lidar_regions.json",
+      "title": "Indiana 2018 Statewide LiDAR Point Cloud Summary (EPSG:2968/6360)",
+      "url": "IndianaMap 2018 LiDAR in2018_30001885_12",
+      "provider": "State of Indiana / IGIO",
+      "source_date": "2018-04-20",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Roof & tower heights: main flat roof ~12.7m, pitched ~14-16m, tower ~18.3-19.8m",
+      "sha256": "182e756e56205d69dba82ac28fe89bd0d65a877744b75105f0a719d4a5eab4a9"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/aerial_world_imagery.png",
+      "title": "North-Up High-Resolution Aerial Roof & Footprint Imagery",
+      "url": "Esri World Imagery",
+      "provider": "Esri / Maxar",
+      "source_date": "recent",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Roof plan: charcoal slate perimeter bands, flat membrane center, dormers, lightwells, south & west towers, hotel separation",
+      "sha256": "435f4d4fea7ea0dbb6d3e020add3cc5ce5c8c9bbe6bf7bbaa9b98cfb25642f0c"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/rea_main.jpg",
+      "title": "East Terrace South Facade Frontal Photo (Hadley Fruits)",
+      "url": "https://www.reasite.com/projects/memorial-union-purdue",
+      "provider": "REA Landscape Architecture",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South-East 5-bay terrace wing, 3 lower double doors, 5 arched F1 windows, 5 rectangular F2 windows, 2 dormers, SE gable",
+      "sha256": "ad0bc7210c862fbd95fe949675a300ac9bcd4de74d1e466ae076ecbec2f360e2"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/rea_gallery2.jpg",
+      "title": "Southwest Oblique Full Facade Photo (Hadley Fruits)",
+      "url": "https://www.reasite.com/projects/memorial-union-purdue",
+      "provider": "REA Landscape Architecture",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "SW corner gable, 3-bay terrace & balustrade, south-central gable, 4-bay arched wing, south tower west face",
+      "sha256": "3ca6f6b5e8c684174b529ca88b93a849fc5de7a83cdccb0f50f976d00a782a36"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/rea_gallery13.jpg",
+      "title": "Southwest Terrace Looking East Oblique Photo",
+      "url": "https://www.reasite.com/projects/memorial-union-purdue",
+      "provider": "REA Landscape Architecture",
+      "source_date": "2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "SW 3-bay terrace doors, balustrade, south-central gable close-up",
+      "sha256": "03d1a3dc501de1d27a5091aaa5aa11181fba4096af68c326fc812fb26d50802c"
+    },
+    {
+      "file": "research/second_pass/buildings/purdue_memorial_union/sources/workshop_plan_diagram.jpg",
+      "title": "Ground Floor 2022 Renovation Axonometric Diagram",
+      "url": "https://www.workshoparchitects.com/project/purdue-2",
+      "provider": "Workshop Architects",
+      "source_date": "2020-2022",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Ground Floor dining marketplace, food venues, seating, lounges, terraces, Stewart Center & Grant St routes",
+      "sha256": "6b855063e9c3bc8cabc8b29d29ee074162ea8b1450533e0fa1695ee1f5d6b47e"
+    },
+    {
+      "file": "audit/purdue_memorial_union_refine/official_centenary_exterior_2024.jpg",
+      "title": "Purdue Centenary Official South Tower Photo",
+      "url": "https://stories.purdue.edu/topic/the-purdue-memorial-union-turns-100/",
+      "provider": "Purdue Marketing & Communications",
+      "source_date": "2024",
+      "retrieved_date": "2026-12-07",
+      "coverage": "South tower frontal detail, flanking 4-bay west & 5-bay east wings",
+      "sha256": "200560f351ea6dc6d3ec4b110b3f755b858424175059547d480ca58c1021f138"
+    },
+    {
+      "file": "audit/purdue_memorial_union_refine/archives_postconstruction_1924.jpg",
+      "title": "Purdue Archives 1924 Southwest Oblique Post-Construction Photo",
+      "url": "https://blogs.lib.purdue.edu/news/2017/03/27/from-the-archives-photo-challenge/",
+      "provider": "Purdue University Archives",
+      "source_date": "1924",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Historic confirmation of 4-bay arched wing, 3 brick dormers, tower west arched window, gable silhouette",
+      "sha256": "1b819a84583e283ebbb712b9402eba3e7c63972b0487902030353c1ee1a2da83"
+    }
+  ]
+}

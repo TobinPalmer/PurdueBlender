@@ -1,0 +1,2355 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+  "asset_sha256": "0fb0f3a1514e9d26398e8171308cb67b6907c4b1665a4117b16f09e0a600aaa6",
+  "expected_collection": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "collection_found": true,
+  "object_count": 94,
+  "leaked_objects": [],
+  "total_verts": 227120,
+  "total_faces": 55769,
+  "bounds_min": [
+    -131.1525,
+    138.366,
+    0.0
+  ],
+  "bounds_max": [
+    -64.6043,
+    212.2318,
+    17.62
+  ],
+  "size_m": [
+    66.5482,
+    73.8658,
+    17.62
+  ],
+  "gis_vertex_count": 0,
+  "max_gis_error_m": null,
+  "gis_errs_over_02m": [],
+  "packed_images": [
+    "DSAI_Donor_Wall_Tex",
+    "DSAI_NeuralNet_Wall_Tex",
+    "DSAI_Purdue_Seal_Tex",
+    "DSAI_SignGR_Tex",
+    "DSAI_SignNW_Tex",
+    "DSAI_SignSW_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "embedded_texts": [],
+  "same_normal_coplanar_total": 8001,
+  "same_normal_coplanar_top": {
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite": 2531,
+    "DSAI_ExtWall_Brick:DSAI_Brick vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 855,
+    "DSAI_ExtWall_Brick:DSAI_Brick vs DSAI_ExtWall_Brick:DSAI_Brick": 670,
+    "DSAI_IntWall_WhiteWall:DSAI_WhiteWall vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 584,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_ExtTrim_Limestone:DSAI_Limestone": 477,
+    "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze vs DSAI_ExtWall_Brick:DSAI_Brick": 425,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_ExtWall_Brick:DSAI_Brick": 289,
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 253,
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntFloorL2_Carpet:DSAI_Carpet": 128,
+    "DSAI_IntCore_WhiteWall:DSAI_WhiteWall vs DSAI_IntCore_WhiteWall:DSAI_WhiteWall": 128,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 125,
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntFloorL3_Carpet:DSAI_Carpet": 119,
+    "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze vs DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze": 103,
+    "DSAI_ExtRoof_FlatRoof:DSAI_FlatRoof vs DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite": 101,
+    "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 72,
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntCore_WhiteWall:DSAI_WhiteWall": 71,
+    "DSAI_IntFloorL3_Carpet:DSAI_Carpet vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 43,
+    "DSAI_IntCore_WhiteWall:DSAI_WhiteWall vs DSAI_IntFloorL3_Carpet:DSAI_Carpet": 43,
+    "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze vs DSAI_ExtTrim_Limestone:DSAI_Limestone": 37,
+    "DSAI_ExtTrim_Concrete:DSAI_Concrete vs DSAI_ExtTrim_Limestone:DSAI_Limestone": 36,
+    "DSAI_ExtRoof_DarkBronze:DSAI_DarkBronze vs DSAI_ExtRoof_DarkBronze:DSAI_DarkBronze": 34,
+    "DSAI_IntFurn_WhiteShell:DSAI_WhiteShell vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 30,
+    "DSAI_ExtTrim_Concrete:DSAI_Concrete vs DSAI_ExtTrim_Concrete:DSAI_Concrete": 30,
+    "DSAI_IntFloorL3_Carpet:DSAI_Carpet vs DSAI_IntFloorL3_Carpet:DSAI_Carpet": 30,
+    "DSAI_IntCore_WhiteWall:DSAI_WhiteWall vs DSAI_IntFloorL2_Carpet:DSAI_Carpet": 30
+  },
+  "diff_material_zfight_samples": [
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.985,
+        0.874
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        0.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.332,
+        0.121
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        0.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.985,
+        0.874
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        0.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        12.429,
+        10.551
+      ],
+      "center_a": [
+        -110.335,
+        145.848,
+        0.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.258,
+        11.145
+      ],
+      "center_a": [
+        -117.351,
+        154.465,
+        0.45
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -117.221,
+        154.575,
+        0.225
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.548,
+        146.388,
+        0.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.418,
+        146.497,
+        0.7
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.739,
+        0.698
+      ],
+      "center_a": [
+        -108.757,
+        144.262,
+        0.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.176,
+        0.135
+      ],
+      "center_a": [
+        -108.211,
+        143.597,
+        3.15
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.86,
+        0.746
+      ],
+      "center_a": [
+        -108.211,
+        143.597,
+        3.15
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.86,
+        0.746
+      ],
+      "center_a": [
+        -108.211,
+        143.597,
+        3.15
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.176,
+        0.135
+      ],
+      "center_a": [
+        -108.211,
+        143.597,
+        4.18
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -108.546,
+        143.995,
+        6.985
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -108.546,
+        143.995,
+        6.985
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.07,
+        0.076
+      ],
+      "center_a": [
+        -108.546,
+        143.995,
+        6.985
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.985,
+        0.874
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        5.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.332,
+        0.121
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        5.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.985,
+        0.874
+      ],
+      "center_a": [
+        -108.302,
+        143.52,
+        5.95
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.739,
+        0.698
+      ],
+      "center_a": [
+        -108.757,
+        144.262,
+        3.15
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.548,
+        146.388,
+        3.15
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.548,
+        146.388,
+        3.4
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.418,
+        146.497,
+        3.275
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.232,
+        11.145
+      ],
+      "center_a": [
+        -110.418,
+        146.497,
+        3.275
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.387,
+        24.752
+      ],
+      "center_a": [
+        -117.351,
+        154.465,
+        3.4
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.387,
+        24.752
+      ],
+      "center_a": [
+        -117.351,
+        154.465,
+        3.55
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.387,
+        24.752
+      ],
+      "center_a": [
+        -117.221,
+        154.575,
+        3.475
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.739,
+        0.698
+      ],
+      "center_a": [
+        -108.757,
+        144.262,
+        3.55
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.387,
+        24.752
+      ],
+      "center_a": [
+        -117.351,
+        154.465,
+        4.18
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        29.387,
+        24.752
+      ],
+      "center_a": [
+        -117.351,
+        154.465,
+        5.95
+      ]
+    }
+  ],
+  "glazing_checked": 860,
+  "blocked_glazing_count": 38,
+  "blocked_glazing_sample": [
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 8,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.71,
+        171.721,
+        5.77
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -98.806,
+        171.836,
+        5.77
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 9,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.736,
+        171.752,
+        5.77
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -98.806,
+        171.836,
+        5.77
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 20,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.489,
+        171.907,
+        5.989
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -98.586,
+        172.022,
+        5.989
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 21,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.515,
+        171.938,
+        5.989
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -98.585,
+        172.022,
+        5.989
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 32,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.268,
+        172.093,
+        6.209
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -98.365,
+        172.208,
+        6.209
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 33,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.294,
+        172.124,
+        6.209
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -98.365,
+        172.208,
+        6.209
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 44,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.047,
+        172.28,
+        6.428
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -98.144,
+        172.394,
+        6.428
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 45,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -98.073,
+        172.31,
+        6.428
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -98.144,
+        172.394,
+        6.428
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 56,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.826,
+        172.466,
+        6.648
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -97.923,
+        172.58,
+        6.648
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 57,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.852,
+        172.496,
+        6.648
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -97.923,
+        172.58,
+        6.648
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 68,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.605,
+        172.652,
+        6.867
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -97.702,
+        172.767,
+        6.867
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 69,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.631,
+        172.682,
+        6.867
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -97.702,
+        172.767,
+        6.867
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 80,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.384,
+        172.838,
+        7.086
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -97.481,
+        172.953,
+        7.086
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 81,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.41,
+        172.868,
+        7.086
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -97.481,
+        172.953,
+        7.086
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 92,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.163,
+        173.024,
+        7.306
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -97.26,
+        173.139,
+        7.306
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 93,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -97.189,
+        173.055,
+        7.306
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -97.26,
+        173.139,
+        7.306
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 104,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.942,
+        173.21,
+        7.525
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -97.039,
+        173.325,
+        7.525
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 105,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.968,
+        173.241,
+        7.525
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -97.039,
+        173.325,
+        7.525
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 116,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.721,
+        173.396,
+        7.745
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -96.818,
+        173.511,
+        7.745
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 117,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.747,
+        173.427,
+        7.745
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -96.818,
+        173.511,
+        7.745
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 128,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.5,
+        173.582,
+        7.964
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -96.597,
+        173.697,
+        7.964
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 129,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.526,
+        173.613,
+        7.964
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -96.597,
+        173.697,
+        7.964
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 140,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.279,
+        173.768,
+        8.184
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -96.376,
+        173.883,
+        8.184
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 141,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.305,
+        173.799,
+        8.184
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -96.376,
+        173.883,
+        8.184
+      ]
+    },
+    {
+      "obj": "DSAI_IntStair_IntGlass",
+      "face": 152,
+      "mat": "DSAI_IntGlass",
+      "area": 0.358,
+      "center": [
+        -96.058,
+        173.955,
+        8.403
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -96.155,
+        174.069,
+        8.403
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "DSAI_ExtTrim_DarkBronze",
+      "verts": 38784,
+      "faces": 9696,
+      "bmin": [
+        -129.238,
+        140.267,
+        0.45
+      ],
+      "bmax": [
+        -67.058,
+        209.883,
+        11.88
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_Glass",
+      "verts": 7584,
+      "faces": 1896,
+      "bmin": [
+        -129.006,
+        140.499,
+        0.48
+      ],
+      "bmax": [
+        -67.134,
+        209.807,
+        11.828
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_Limestone",
+      "verts": 14856,
+      "faces": 3714,
+      "bmin": [
+        -130.268,
+        139.285,
+        0.0
+      ],
+      "bmax": [
+        -65.707,
+        211.13,
+        12.65
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_BrickDark",
+      "verts": 1416,
+      "faces": 354,
+      "bmin": [
+        -129.263,
+        140.287,
+        3.18
+      ],
+      "bmax": [
+        -84.672,
+        184.995,
+        8.28
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_GreenTile",
+      "verts": 2640,
+      "faces": 660,
+      "bmin": [
+        -129.289,
+        140.217,
+        3.31
+      ],
+      "bmax": [
+        -84.601,
+        185.066,
+        8.24
+      ]
+    },
+    {
+      "name": "DSAI_ExtWall_Brick",
+      "verts": 11472,
+      "faces": 2868,
+      "bmin": [
+        -129.857,
+        139.662,
+        0.0
+      ],
+      "bmax": [
+        -65.901,
+        210.935,
+        12.65
+      ]
+    },
+    {
+      "name": "DSAI_IntWall_WhiteWall",
+      "verts": 13992,
+      "faces": 3498,
+      "bmin": [
+        -129.638,
+        139.881,
+        0.45
+      ],
+      "bmax": [
+        -66.12,
+        210.716,
+        12.65
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_SignSW",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -119.255,
+        152.281,
+        3.68
+      ],
+      "bmax": [
+        -115.946,
+        156.201,
+        4.38
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_Concrete",
+      "verts": 298,
+      "faces": 75,
+      "bmin": [
+        -119.879,
+        151.722,
+        0.0
+      ],
+      "bmax": [
+        -70.153,
+        194.703,
+        0.52
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_SignNW",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -105.721,
+        186.155,
+        2.75
+      ],
+      "bmax": [
+        -103.707,
+        187.861,
+        3.35
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_CopperGutter",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -85.595,
+        167.587,
+        12.43
+      ],
+      "bmax": [
+        -78.178,
+        176.346,
+        12.67
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_DarkBronze",
+      "verts": 908,
+      "faces": 227,
+      "bmin": [
+        -131.152,
+        138.366,
+        4.4
+      ],
+      "bmax": [
+        -64.604,
+        212.232,
+        17.62
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_TileRoof",
+      "verts": 134,
+      "faces": 35,
+      "bmin": [
+        -131.152,
+        138.366,
+        4.68
+      ],
+      "bmax": [
+        -64.604,
+        212.232,
+        16.17
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_Paver",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -106.51,
+        152.715,
+        8.88
+      ],
+      "bmax": [
+        -95.897,
+        163.307,
+        9.1
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_Brick",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -100.965,
+        157.385,
+        9.1
+      ],
+      "bmax": [
+        -95.897,
+        163.307,
+        9.85
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_RedRail",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -100.888,
+        157.449,
+        10.12
+      ],
+      "bmax": [
+        -95.981,
+        163.237,
+        10.22
+      ]
+    },
+    {
+      "name": "DSAI_ExtWall_BrickDark",
+      "verts": 72,
+      "faces": 18,
+      "bmin": [
+        -95.8,
+        152.248,
+        3.55
+      ],
+      "bmax": [
+        -85.546,
+        162.411,
+        4.68
+      ]
+    },
+    {
+      "name": "DSAI_ExtTrim_WhiteWall",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -95.731,
+        152.359,
+        3.52
+      ],
+      "bmax": [
+        -85.652,
+        162.36,
+        3.66
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_Paver",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -100.689,
+        157.502,
+        4.92
+      ],
+      "bmax": [
+        -84.144,
+        173.125,
+        5.15
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_Brick",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -96.077,
+        157.502,
+        5.15
+      ],
+      "bmax": [
+        -84.144,
+        173.125,
+        5.82
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_DarkBronze",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -96.126,
+        157.46,
+        5.82
+      ],
+      "bmax": [
+        -84.101,
+        173.145,
+        5.9
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_RedRail",
+      "verts": 528,
+      "faces": 132,
+      "bmin": [
+        -95.948,
+        157.602,
+        5.88
+      ],
+      "bmax": [
+        -84.227,
+        173.016,
+        6.315
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_CharcoalSteel",
+      "verts": 336,
+      "faces": 84,
+      "bmin": [
+        -100.108,
+        158.174,
+        5.15
+      ],
+      "bmax": [
+        -84.995,
+        172.37,
+        5.85
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_SedumSoil",
+      "verts": 144,
+      "faces": 36,
+      "bmin": [
+        -100.037,
+        158.245,
+        5.16
+      ],
+      "bmax": [
+        -85.066,
+        172.299,
+        5.27
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_Sedum",
+      "verts": 144,
+      "faces": 36,
+      "bmin": [
+        -99.995,
+        158.287,
+        5.25
+      ],
+      "bmax": [
+        -85.108,
+        172.257,
+        5.44
+      ]
+    },
+    {
+      "name": "DSAI_GreenRoof_WeatheredWood",
+      "verts": 144,
+      "faces": 36,
+      "bmin": [
+        -95.828,
+        162.432,
+        5.56
+      ],
+      "bmax": [
+        -87.604,
+        169.623,
+        5.93
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_Brick",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -98.845,
+        183.903,
+        13.4
+      ],
+      "bmax": [
+        -77.591,
+        200.616,
+        17.35
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_Limestone",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -99.0,
+        183.748,
+        17.35
+      ],
+      "bmax": [
+        -77.436,
+        200.771,
+        17.55
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_FlatRoof",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -121.879,
+        146.931,
+        12.4
+      ],
+      "bmax": [
+        -87.961,
+        189.9,
+        14.25
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_Concrete",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -112.436,
+        167.038,
+        14.25
+      ],
+      "bmax": [
+        -92.388,
+        183.122,
+        14.97
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_Glass",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -104.605,
+        169.595,
+        14.67
+      ],
+      "bmax": [
+        -86.012,
+        189.766,
+        15.24
+      ]
+    },
+    {
+      "name": "DSAI_IntStruct_Concrete",
+      "verts": 288,
+      "faces": 72,
+      "bmin": [
+        -116.389,
+        160.066,
+        0.45
+      ],
+      "bmax": [
+        -77.798,
+        196.98,
+        12.4
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL1_Terrazzo",
+      "verts": 120,
+      "faces": 30,
+      "bmin": [
+        -129.321,
+        140.198,
+        0.0
+      ],
+      "bmax": [
+        -66.44,
+        200.684,
+        0.45
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL1_Carpet",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -94.861,
+        162.702,
+        0.0
+      ],
+      "bmax": [
+        -84.679,
+        172.88,
+        0.45
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL1_Concrete",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -104.389,
+        190.957,
+        0.0
+      ],
+      "bmax": [
+        -84.658,
+        210.398,
+        0.45
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL1_SlateTile",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -114.457,
+        161.289,
+        0.44
+      ],
+      "bmax": [
+        -97.58,
+        177.948,
+        0.462
+      ]
+    },
+    {
+      "name": "DSAI_IntLobby_PurdueSeal",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -100.132,
+        159.881,
+        0.445
+      ],
+      "bmax": [
+        -94.496,
+        165.517,
+        0.462
+      ]
+    },
+    {
+      "name": "DSAI_IntLobby_WhiteWall",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -104.417,
+        177.771,
+        0.45
+      ],
+      "bmax": [
+        -99.667,
+        181.828,
+        4.92
+      ]
+    },
+    {
+      "name": "DSAI_IntLobby_DonorWall",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -103.95,
+        177.983,
+        0.6
+      ],
+      "bmax": [
+        -99.934,
+        181.379,
+        3.85
+      ]
+    },
+    {
+      "name": "DSAI_IntLobby_CharcoalSteel",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -106.164,
+        176.316,
+        0.45
+      ],
+      "bmax": [
+        -104.224,
+        178.039,
+        3.0
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_Oak",
+      "verts": 7704,
+      "faces": 1830,
+      "bmin": [
+        -127.157,
+        142.598,
+        0.45
+      ],
+      "bmax": [
+        -69.005,
+        204.953,
+        9.87
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_Stainless",
+      "verts": 9372,
+      "faces": 2214,
+      "bmin": [
+        -103.242,
+        157.878,
+        0.45
+      ],
+      "bmax": [
+        -86.859,
+        205.556,
+        11.15
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_WhiteShell",
+      "verts": 22272,
+      "faces": 5176,
+      "bmin": [
+        -127.189,
+        143.388,
+        0.45
+      ],
+      "bmax": [
+        -69.959,
+        205.118,
+        10.24
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_TealFabric",
+      "verts": 192,
+      "faces": 48,
+      "bmin": [
+        -99.634,
+        157.793,
+        0.81
+      ],
+      "bmax": [
+        -92.699,
+        164.57,
+        1.43
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_CharcoalSteel",
+      "verts": 15312,
+      "faces": 3436,
+      "bmin": [
+        -127.08,
+        142.676,
+        0.45
+      ],
+      "bmax": [
+        -69.082,
+        204.875,
+        11.05
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_NeuralWall",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -111.808,
+        169.269,
+        0.45
+      ],
+      "bmax": [
+        -98.076,
+        176.571,
+        5.5
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_Oak",
+      "verts": 768,
+      "faces": 192,
+      "bmin": [
+        -111.461,
+        163.681,
+        0.3
+      ],
+      "bmax": [
+        -98.502,
+        176.274,
+        5.15
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_TealFabric",
+      "verts": 72,
+      "faces": 18,
+      "bmin": [
+        -107.04,
+        164.16,
+        0.9
+      ],
+      "bmax": [
+        -102.4,
+        169.58,
+        2.81
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_PurpleFabric",
+      "verts": 72,
+      "faces": 18,
+      "bmin": [
+        -106.176,
+        166.061,
+        0.9
+      ],
+      "bmax": [
+        -101.537,
+        171.48,
+        2.81
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_RoyalBlue",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -105.745,
+        165.17,
+        1.35
+      ],
+      "bmax": [
+        -102.832,
+        170.471,
+        2.36
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_CharcoalFabric",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -106.608,
+        167.07,
+        1.35
+      ],
+      "bmax": [
+        -101.968,
+        168.571,
+        2.36
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_Stainless",
+      "verts": 672,
+      "faces": 168,
+      "bmin": [
+        -112.13,
+        162.677,
+        1.37
+      ],
+      "bmax": [
+        -97.873,
+        176.939,
+        6.27
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_CharcoalSteel",
+      "verts": 408,
+      "faces": 102,
+      "bmin": [
+        -112.265,
+        162.559,
+        2.5
+      ],
+      "bmax": [
+        -97.751,
+        177.073,
+        5.4
+      ]
+    },
+    {
+      "name": "DSAI_IntAtrium_IntGlass",
+      "verts": 408,
+      "faces": 102,
+      "bmin": [
+        -112.094,
+        162.694,
+        2.95
+      ],
+      "bmax": [
+        -97.9,
+        176.905,
+        6.3
+      ]
+    },
+    {
+      "name": "DSAI_IntWall_CharcoalSteel",
+      "verts": 1896,
+      "faces": 474,
+      "bmin": [
+        -126.137,
+        143.159,
+        0.45
+      ],
+      "bmax": [
+        -70.811,
+        202.409,
+        11.56
+      ]
+    },
+    {
+      "name": "DSAI_IntWall_IntGlass",
+      "verts": 1008,
+      "faces": 252,
+      "bmin": [
+        -126.024,
+        144.088,
+        0.5
+      ],
+      "bmax": [
+        -70.86,
+        204.271,
+        11.48
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_NavyFabric",
+      "verts": 192,
+      "faces": 48,
+      "bmin": [
+        -92.153,
+        164.87,
+        0.83
+      ],
+      "bmax": [
+        -86.618,
+        169.178,
+        1.63
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_GreenChair",
+      "verts": 192,
+      "faces": 48,
+      "bmin": [
+        -90.027,
+        165.338,
+        0.89
+      ],
+      "bmax": [
+        -87.279,
+        167.746,
+        1.33
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_IntGlass",
+      "verts": 360,
+      "faces": 90,
+      "bmin": [
+        -120.036,
+        144.043,
+        1.21
+      ],
+      "bmax": [
+        -71.808,
+        199.269,
+        10.32
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_RoyalBlue",
+      "verts": 9024,
+      "faces": 2256,
+      "bmin": [
+        -120.642,
+        143.437,
+        0.45
+      ],
+      "bmax": [
+        -71.202,
+        199.796,
+        10.28
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_MonitorScreen",
+      "verts": 3744,
+      "faces": 936,
+      "bmin": [
+        -126.51,
+        143.049,
+        1.3
+      ],
+      "bmax": [
+        -69.485,
+        204.303,
+        10.31
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_Whiteboard",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -104.199,
+        149.454,
+        1.4
+      ],
+      "bmax": [
+        -88.29,
+        184.016,
+        11.45
+      ]
+    },
+    {
+      "name": "DSAI_IntWall_Oak",
+      "verts": 960,
+      "faces": 240,
+      "bmin": [
+        -124.499,
+        143.287,
+        0.46
+      ],
+      "bmax": [
+        -70.181,
+        202.364,
+        11.48
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_ServerBlack",
+      "verts": 336,
+      "faces": 84,
+      "bmin": [
+        -100.283,
+        194.27,
+        0.45
+      ],
+      "bmax": [
+        -89.243,
+        205.635,
+        2.7
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_ServerLED",
+      "verts": 672,
+      "faces": 168,
+      "bmin": [
+        -100.009,
+        194.603,
+        2.13
+      ],
+      "bmax": [
+        -89.517,
+        205.302,
+        2.21
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_Concrete",
+      "verts": 72,
+      "faces": 18,
+      "bmin": [
+        -101.267,
+        192.533,
+        0.65
+      ],
+      "bmax": [
+        -96.864,
+        197.641,
+        2.75
+      ]
+    },
+    {
+      "name": "DSAI_IntCore_WhiteWall",
+      "verts": 720,
+      "faces": 180,
+      "bmin": [
+        -98.974,
+        177.152,
+        0.45
+      ],
+      "bmax": [
+        -88.008,
+        188.978,
+        12.4
+      ]
+    },
+    {
+      "name": "DSAI_IntCore_CharcoalSteel",
+      "verts": 192,
+      "faces": 48,
+      "bmin": [
+        -104.244,
+        177.544,
+        0.45
+      ],
+      "bmax": [
+        -91.543,
+        188.131,
+        11.55
+      ]
+    },
+    {
+      "name": "DSAI_IntCore_Stainless",
+      "verts": 288,
+      "faces": 72,
+      "bmin": [
+        -98.554,
+        177.662,
+        0.47
+      ],
+      "bmax": [
+        -95.787,
+        180.926,
+        11.38
+      ]
+    },
+    {
+      "name": "DSAI_IntCore_Oak",
+      "verts": 144,
+      "faces": 36,
+      "bmin": [
+        -95.447,
+        178.301,
+        0.46
+      ],
+      "bmax": [
+        -91.039,
+        183.503,
+        11.35
+      ]
+    },
+    {
+      "name": "DSAI_IntFurn_Marble",
+      "verts": 240,
+      "faces": 60,
+      "bmin": [
+        -97.501,
+        170.874,
+        1.27
+      ],
+      "bmax": [
+        -89.546,
+        186.592,
+        10.2
+      ]
+    },
+    {
+      "name": "DSAI_IntCeil_CeilingWhite",
+      "verts": 36816,
+      "faces": 9204,
+      "bmin": [
+        -128.034,
+        141.32,
+        4.58
+      ],
+      "bmax": [
+        -67.547,
+        209.261,
+        12.4
+      ]
+    },
+    {
+      "name": "DSAI_IntCeil_WhiteShell",
+      "verts": 4152,
+      "faces": 1038,
+      "bmin": [
+        -125.79,
+        141.903,
+        4.32
+      ],
+      "bmax": [
+        -69.246,
+        207.811,
+        11.88
+      ]
+    },
+    {
+      "name": "DSAI_IntCeil_LinearLED",
+      "verts": 4152,
+      "faces": 1038,
+      "bmin": [
+        -125.742,
+        141.947,
+        4.3
+      ],
+      "bmax": [
+        -69.294,
+        207.767,
+        11.81
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL2_Carpet",
+      "verts": 312,
+      "faces": 78,
+      "bmin": [
+        -129.321,
+        140.198,
+        4.92
+      ],
+      "bmax": [
+        -66.44,
+        210.398,
+        5.15
+      ]
+    },
+    {
+      "name": "DSAI_IntWall_SignGreenRoof",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -94.555,
+        168.94,
+        6.9
+      ],
+      "bmax": [
+        -93.382,
+        169.937,
+        7.6
+      ]
+    },
+    {
+      "name": "DSAI_IntCeil_WhiteWall",
+      "verts": 96,
+      "faces": 20,
+      "bmin": [
+        -101.364,
+        164.293,
+        8.16
+      ],
+      "bmax": [
+        -90.302,
+        173.733,
+        8.66
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_Oak",
+      "verts": 888,
+      "faces": 222,
+      "bmin": [
+        -107.721,
+        159.575,
+        0.46
+      ],
+      "bmax": [
+        -86.096,
+        189.681,
+        11.48
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_IntGlass",
+      "verts": 936,
+      "faces": 234,
+      "bmin": [
+        -99.102,
+        169.832,
+        5.15
+      ],
+      "bmax": [
+        -88.041,
+        187.536,
+        12.3
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_NeuralWall",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -99.141,
+        171.614,
+        5.15
+      ],
+      "bmax": [
+        -94.787,
+        175.306,
+        12.4
+      ]
+    },
+    {
+      "name": "DSAI_IntFloorL3_Carpet",
+      "verts": 264,
+      "faces": 66,
+      "bmin": [
+        -129.321,
+        140.198,
+        8.88
+      ],
+      "bmax": [
+        -66.44,
+        210.398,
+        9.1
+      ]
+    },
+    {
+      "name": "DSAI_IntCafe_WhiteWall",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -107.749,
+        169.969,
+        9.1
+      ],
+      "bmax": [
+        -102.42,
+        174.502,
+        12.4
+      ]
+    },
+    {
+      "name": "DSAI_IntCafe_Oak",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -107.315,
+        169.767,
+        9.1
+      ],
+      "bmax": [
+        -102.339,
+        174.092,
+        11.52
+      ]
+    },
+    {
+      "name": "DSAI_IntCafe_Marble",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -107.366,
+        169.697,
+        10.0
+      ],
+      "bmax": [
+        -102.269,
+        174.139,
+        10.06
+      ]
+    },
+    {
+      "name": "DSAI_IntCafe_RoyalBlue",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -105.559,
+        168.19,
+        9.1
+      ],
+      "bmax": [
+        -101.099,
+        172.113,
+        10.08
+      ]
+    },
+    {
+      "name": "DSAI_IntCafe_WhiteShell",
+      "verts": 72,
+      "faces": 18,
+      "bmin": [
+        -105.7,
+        168.064,
+        9.1
+      ],
+      "bmax": [
+        -100.971,
+        172.254,
+        10.16
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_Stainless",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -99.117,
+        169.817,
+        10.17
+      ],
+      "bmax": [
+        -93.273,
+        173.485,
+        10.22
+      ]
+    },
+    {
+      "name": "DSAI_IntCeil_Oak",
+      "verts": 24,
+      "faces": 6,
+      "bmin": [
+        -93.878,
+        182.273,
+        12.22
+      ],
+      "bmax": [
+        -88.004,
+        188.376,
+        12.32
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_Terrazzo",
+      "verts": 48,
+      "faces": 12,
+      "bmin": [
+        -88.601,
+        186.718,
+        2.64
+      ],
+      "bmax": [
+        -84.256,
+        191.533,
+        7.125
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_SlateTile",
+      "verts": 1152,
+      "faces": 288,
+      "bmin": [
+        -91.048,
+        184.657,
+        0.31
+      ],
+      "bmax": [
+        -85.251,
+        190.696,
+        9.1
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_CharcoalSteel",
+      "verts": 4608,
+      "faces": 1152,
+      "bmin": [
+        -89.459,
+        186.294,
+        0.45
+      ],
+      "bmax": [
+        -86.075,
+        189.702,
+        10.22
+      ]
+    },
+    {
+      "name": "DSAI_ExtRoof_WhiteWall",
+      "verts": 96,
+      "faces": 24,
+      "bmin": [
+        -89.663,
+        186.09,
+        12.4
+      ],
+      "bmax": [
+        -85.871,
+        189.907,
+        15.2
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_Concrete",
+      "verts": 1104,
+      "faces": 276,
+      "bmin": [
+        -107.636,
+        158.531,
+        0.31
+      ],
+      "bmax": [
+        -102.249,
+        163.713,
+        9.1
+      ]
+    },
+    {
+      "name": "DSAI_IntStair_WhiteWall",
+      "verts": 144,
+      "faces": 36,
+      "bmin": [
+        -107.994,
+        158.185,
+        0.45
+      ],
+      "bmax": [
+        -102.108,
+        163.854,
+        8.95
+      ]
+    }
+  ]
+}

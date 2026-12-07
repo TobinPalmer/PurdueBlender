@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_student_health_center_push_1200c3b/second_pass/baseline/massing_student_health_center_push_1200c3b_baseline.blend",
+  "asset_sha256": "adf3077b85225167a52771009f44571da24e8204290b125e6e3352be83c7bdec",
+  "collection": "Asset_massing_student_health_center_push_1200c3b",
+  "object_count": 1,
+  "mesh_objects": 1,
+  "bounds_min": [
+    -229.04403686523438,
+    294.11846923828125,
+    0.0
+  ],
+  "bounds_max": [
+    -172.66683959960938,
+    364.8148498535156,
+    14.630399703979492
+  ],
+  "size_m": [
+    56.377197265625,
+    70.69638061523438,
+    14.630399703979492
+  ],
+  "blender": "5.3.0"
+}

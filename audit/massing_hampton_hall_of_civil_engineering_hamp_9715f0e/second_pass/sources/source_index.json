@@ -1,0 +1,85 @@
+{
+  "building_id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "official_name": "Delon and Elizabeth Hampton Hall of Civil Engineering",
+  "official_code": "HAMP",
+  "official_feature_ids": [272],
+  "address": "550 Stadium Mall Drive, West Lafayette, IN 47907",
+  "retrieval_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "GIS_FID272",
+      "provider": "Purdue University GIS / official_building_references.json",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/sources/official_footprint_feature_272_raw.json",
+      "source_date": "2024-2026",
+      "coverage": "Exact 36-vertex building footprint polygon and official floor elevation table (B=-17, G=0, F01=13.1, F02=26.2, F03=39.3, F04=52.4, R=67.0 ft = 20.422 m).",
+      "notes": "Footprint is rotated 39.3064 deg CCW (SE wall angle); all 36 edges are orthogonal in local (u, v) frame (62.458 m x 110.140 m)."
+    },
+    {
+      "id": "AERIAL_IN2024",
+      "provider": "IndianaMap DynamicWebMercator / Indiana_Current_Imagery ImageServer",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/indianamap_current_ortho.png",
+      "source_date": "2023-2024",
+      "coverage": "Roof plan, all wing setbacks, terracotta standing-seam mansard perimeter roofs, recessed gray mechanical roof wells with L-shaped HVAC ductwork, central dark EPDM roof + L-shaped penthouse + exhaust stacks, octagonal/hipped terracotta cupola lantern, NE gabled pavilion roof, lower 2-story Banks Green Roof Laboratory, curved glass courtyard corner, entry stairs and plazas.",
+      "notes": "Winter leaf-off high-resolution orthophoto confirming exact wing step-downs and shadow ratios."
+    },
+    {
+      "id": "AERIAL_ESRI",
+      "provider": "Esri World Imagery + GIS FID 272 Overlay",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/esri_aerial_gis_overlay.png",
+      "source_date": "2023-2025",
+      "coverage": "Exact vertex-to-roof correspondence across all 36 GIS vertices (v00-v35).",
+      "notes": "Confirms v28-v29 projects 1.22 m as the 5-bay SW portal, v02-v03 is the NE gabled pavilion, v06-v16 is the lower Green Roof wing, and v17-v27 is the 4-story SE L-wing."
+    },
+    {
+      "id": "PHOTO_H1_SW",
+      "provider": "Purdue University / Lyles School of Civil & Construction Engineering",
+      "local_path": "research/second_pass/buildings/hampton_hall_of_civil_engineering/sources/purdue_hamp_2024.jpg",
+      "source_date": "2024",
+      "coverage": "Southwest Stadium Mall Drive main entrance oblique (Zone C 5-bay limestone portal v28-v29, flanking Zone B NW wing v30-v33, and Zone D SE L-wing junction v27).",
+      "notes": "Confirms 5 tall glazed door/window bays, 5 scalloped limestone relief medallion spandrel panels, 4 upper brick-framed windows above limestone belt course, raised white exterior signage on SE brick pier, entry steps with handrails, and 6 cylindrical white wall sconces."
+    },
+    {
+      "id": "PHOTO_H2_DETAIL",
+      "provider": "Purdue University",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/sources/purdue_hamp_facade_image.jpg",
+      "source_date": "2023-2024",
+      "coverage": "Close-up of SW portal brick masonry, mortar, cylindrical sconces, limestone water-table band, and raised exterior lettering.",
+      "notes": "Confirms variegated clinker red-brown/charcoal running-bond brick with light gray mortar."
+    },
+    {
+      "id": "PHOTO_CE_FRONT",
+      "provider": "Purdue Lyles School of Civil Engineering History Archive",
+      "url": "https://engineering.purdue.edu/CE/AboutUs/History/Images/civl_building_front_1.jpg",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_front.jpg",
+      "source_date": "1990s-2000s",
+      "coverage": "Direct frontal elevation of SW 5-bay main portal showing all 5 double doors, 4 stair handrails, 2 flanking stone light bollards, and paired windows of left wing.",
+      "notes": "Confirms symmetrical stair layout and left wing bay rhythm."
+    },
+    {
+      "id": "PHOTO_CE_BACK",
+      "provider": "Purdue Lyles School of Civil Engineering History Archive",
+      "url": "https://engineering.purdue.edu/CE/AboutUs/History/Images/civl_building_back_1.jpg",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/ce_history_back.jpg",
+      "source_date": "1990s-2000s",
+      "coverage": "Northeast elevation: Zone E gabled entrance pavilion (v02-v03) with circular limestone oculus medallion, 3-story limestone-framed glazed center bay, vertical limestone strips, and recessed 3-story Zone A NW wing (v00-v01) with terracotta hipped/mansard roof.",
+      "notes": "Directly verifies NE elevation height (4 stories + gable) vs NW wing height (3 stories + mansard)."
+    },
+    {
+      "id": "INT_MSKTD_2017",
+      "provider": "MSKTD & Associates / Purdue University",
+      "local_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/sources/purdue_2017_renovation_renderings.pdf",
+      "source_date": "2017-08-08",
+      "coverage": "4-page official architectural renderings of Ground Floor renovation: curved glass corner vestibule, Swanlund Student Lounge & Haghighi Student Success Center, Teaching Lab No. 1 (oak cabinets, teal wall, seminar tables), Teaching Lab No. 2 Conner Structural Lab (4 dark-steel load frames, roll-up garage door), Teaching Lab No. 3 High-Bay Crane Lab (bright yellow overhead bridge crane on blue steel columns, concrete test beam, tall racks, white high-top tables/stools, roll-up doors).",
+      "notes": "Primary interior reference for renovated ground/high-bay structural labs and student lounge."
+    },
+    {
+      "id": "INT_PURDUE_PROGRAM",
+      "provider": "Purdue ITaP Classroom Directory, Lyles School CCE, EAPS, Purdue CESAC",
+      "url": "https://engineering.purdue.edu/CCE/",
+      "source_date": "2024-2026",
+      "coverage": "Verified interior program: Wood Commons multi-story sunlit atrium/study hub, HAMP 1144 (100-seat tiered lecture hall, dual screens, chalkboards/whiteboard), HAMP 1252 (63-seat tiered lecture hall), HAMP 1141 (CE Main Office), HAMP 1259 (CNE Main Office), HAMP 2169 (EAPS Main Office & geology displays), HAMP 3144 (60-station Purdue ITaP computer lab), M. Katherine Banks Green Roof Laboratory (accessible from 2nd-floor study lounge with sedum beds, pavers, benches, weather station).",
+      "notes": "Uncertainties: Exact partition walls of upper-floor private faculty offices and interior corridor finishes on Floors 2-4 are inferred conservatively from Purdue institutional brick/terrazzo/acoustic-ceiling standards aligned with the verified structural window bays."
+    }
+  ]
+}

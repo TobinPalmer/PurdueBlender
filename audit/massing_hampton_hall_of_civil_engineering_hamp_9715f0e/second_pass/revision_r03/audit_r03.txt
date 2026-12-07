@@ -1,0 +1,181 @@
+00:06.594  blend            | Read blend: "C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend"
+{
+  "asset_path": "modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+  "sha256": "e155f1764f534100ac2e08746abf96821b8d427599230fb9d638b5f3e136c475",
+  "collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "collections_in_file": [
+    "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e"
+  ],
+  "mesh_objects": 62,
+  "native_lights": 17,
+  "leaked_objects": [],
+  "leaked_cameras": [],
+  "unpacked_images": [],
+  "font_objects": [],
+  "portable": true,
+  "bounds_min": [
+    -142.33,
+    259.93,
+    0.0
+  ],
+  "bounds_max": [
+    -38.426,
+    370.566,
+    20.65
+  ],
+  "size_m": [
+    103.905,
+    110.636,
+    20.65
+  ],
+  "gis_vertex_mean_err_m": 0.198,
+  "gis_vertex_max_err_m": 1.1238,
+  "gis_worst_vertices": [
+    [
+      25,
+      1.124
+    ],
+    [
+      23,
+      1.075
+    ],
+    [
+      16,
+      1.032
+    ],
+    [
+      32,
+      0.967
+    ],
+    [
+      21,
+      0.821
+    ]
+  ],
+  "coplanar_diff_mat_hits": 1638,
+  "coplanar_samples": [
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_concrete",
+      "HAMP_Concrete_Plaza",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_concrete",
+      "HAMP_Concrete_Plaza",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_limestone",
+      "HAMP_Limestone",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ],
+    [
+      "HAMP_Ext_brick",
+      "HAMP_Brick_Clinker",
+      "HAMP_Ext_concrete",
+      "HAMP_Concrete_Plaza",
+      [
+        -0.0,
+        -0.0,
+        -1.0,
+        0
+      ]
+    ]
+  ]
+}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
