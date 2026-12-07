@@ -1,0 +1,1241 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\armory.blend",
+  "asset_sha256": "4296b7b75ec4131e48e108957c4945ca461e1c809528c0b7de78a2292b34f1cd",
+  "expected_collection": "Asset_armory",
+  "collection_found": true,
+  "all_collections": [
+    "Asset_armory"
+  ],
+  "scenes": [
+    "Building_armory"
+  ],
+  "object_count": 5,
+  "total_verts": 32842,
+  "total_faces": 23377,
+  "bounds_min": [
+    -36.6851,
+    -44.8873,
+    0.0
+  ],
+  "bounds_max": [
+    15.9908,
+    44.755,
+    18.68
+  ],
+  "size_m": [
+    52.6759,
+    89.6422,
+    18.68
+  ],
+  "gis_vertex_errors": [
+    {
+      "vertex": 0,
+      "gis_local_xy": [
+        15.161,
+        44.646
+      ],
+      "nearest_m": 0.0214
+    },
+    {
+      "vertex": 1,
+      "gis_local_xy": [
+        15.64,
+        -43.693
+      ],
+      "nearest_m": 0.2261
+    },
+    {
+      "vertex": 2,
+      "gis_local_xy": [
+        -34.757,
+        -43.967
+      ],
+      "nearest_m": 0.3109
+    },
+    {
+      "vertex": 3,
+      "gis_local_xy": [
+        -35.236,
+        44.372
+      ],
+      "nearest_m": 0.2271
+    }
+  ],
+  "max_gis_error_m": 0.3109,
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "embedded_texts": [],
+  "same_normal_coplanar_pair_counts": {
+    "Armory_Interior_DrillHall:AR_Steel_Truss_Grey vs Armory_Interior_DrillHall:AR_Steel_Truss_Grey": 1308,
+    "Armory_Exterior_Headhouse:AR_Cream_Window_Sash vs Armory_Exterior_Headhouse:AR_Cream_Window_Sash": 125,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Exterior_DrillHall:AR_Brick_Exterior": 85,
+    "Armory_Interior_Headhouse:AR_Acoustic_Ceiling vs Armory_Interior_Headhouse:AR_Interior_Plaster": 77,
+    "Armory_Interior_Headhouse:AR_Dark_Oak_Wood vs Armory_Interior_Headhouse:AR_Dark_Oak_Wood": 40,
+    "Armory_Interior_DrillHall:AR_Dark_Oak_Wood vs Armory_Interior_DrillHall:AR_Dark_Oak_Wood": 39,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Exterior_DrillHall:AR_Bedford_Limestone": 38,
+    "Armory_Interior_Headhouse:AR_Interior_Plaster vs Armory_Interior_Headhouse:AR_Interior_Plaster": 38,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Concrete": 37,
+    "Armory_Exterior_Headhouse:AR_Bedford_Limestone vs Armory_Exterior_Headhouse:AR_Bedford_Limestone": 32,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Exterior_DrillHall:AR_Brick_Exterior": 32,
+    "Armory_Interior_Headhouse:AR_Dark_Oak_Wood vs Armory_Interior_Headhouse:AR_Interior_Plaster": 30,
+    "Armory_Interior_DrillHall:AR_Concrete vs Armory_Interior_DrillHall:AR_Dark_Bronze_Metal": 16,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Dark_Bronze_Metal": 15,
+    "Armory_Exterior_Headhouse:AR_Bedford_Limestone vs Armory_Exterior_Headhouse:AR_Brick_Exterior": 13,
+    "Armory_Interior_DrillHall:AR_Banner_Gold vs Armory_Interior_DrillHall:AR_Banner_Gold": 13,
+    "Armory_Interior_Headhouse:AR_Leather_Chair vs Armory_Interior_Headhouse:AR_Leather_Chair": 12,
+    "Armory_Exterior_Headhouse:AR_Dark_Bronze_Metal vs Armory_Exterior_Headhouse:AR_DrillHall_Glass": 10,
+    "Armory_Interior_Headhouse:AR_Concrete vs Armory_Interior_Headhouse:AR_Interior_Plaster": 8,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Brick_Interior": 6,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Exterior_DrillHall:AR_Concrete": 6,
+    "Armory_Exterior_DrillHall:AR_Monitor_StandingSeam vs Armory_Interior_DrillHall:AR_Steel_Truss_Grey": 6,
+    "Armory_Interior_Headhouse:AR_Lobby_Terrazzo vs Armory_Interior_Headhouse:AR_Lobby_Terrazzo": 5,
+    "Armory_Exterior_Headhouse:AR_Bedford_Limestone vs Armory_Interior_DrillHall:AR_Brick_Interior": 4,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Interior_DrillHall:AR_Concrete": 4,
+    "Armory_Exterior_DrillHall:AR_Dark_Bronze_Metal vs Armory_Exterior_DrillHall:AR_Dark_Bronze_Metal": 4,
+    "Armory_Interior_DrillHall:AR_Banner_Black vs Armory_Interior_DrillHall:AR_Banner_Gold": 4,
+    "Armory_Interior_DrillHall:AR_Banner_Gold vs Armory_Interior_DrillHall:AR_Navy_Blue": 4,
+    "Armory_Exterior_Headhouse:AR_Brick_Exterior vs Armory_Exterior_Headhouse:AR_Brick_Exterior": 3,
+    "Armory_Interior_Headhouse:AR_Acoustic_Ceiling vs Armory_Interior_Headhouse:AR_Dark_Oak_Wood": 3
+  },
+  "diff_material_zfight_samples": [
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.45,
+        0.3
+      ],
+      "center_a": [
+        -35.455,
+        -43.352,
+        6.275
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -31.557,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -26.38,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -21.203,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.9,
+        0.18
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.9,
+        0.18
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -16.026,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        9.05,
+        0.22
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.22,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -9.797,
+        -43.827,
+        7.868
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        9.05,
+        0.22
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.22,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        -3.569,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.9,
+        0.18
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 2e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        1.608,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.9,
+        0.18
+      ],
+      "center_a": [
+        -9.797,
+        -36.817,
+        9.25
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Acoustic_Ceiling",
+      "b": "Armory_Interior_Headhouse:AR_Interior_Plaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.18,
+        0.05
+      ],
+      "center_a": [
+        -9.797,
+        -43.467,
+        9.225
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        6.785,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.28,
+        0.26
+      ],
+      "center_a": [
+        11.962,
+        -43.827,
+        7.888
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.45,
+        0.3
+      ],
+      "center_a": [
+        15.861,
+        -43.352,
+        6.275
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.09,
+        0.26
+      ],
+      "center_a": [
+        -34.57,
+        -30.782,
+        0.0
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.68,
+        0.194
+      ],
+      "center_a": [
+        -34.57,
+        -30.782,
+        0.0
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Interior_DrillHall:AR_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.74,
+        0.254
+      ],
+      "center_a": [
+        -34.57,
+        -30.782,
+        0.0
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Dark_Bronze_Metal",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.446,
+        0.16
+      ],
+      "center_a": [
+        -34.735,
+        7.239,
+        0.08
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Dark_Bronze_Metal",
+      "b": "Armory_Interior_DrillHall:AR_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.506,
+        0.16
+      ],
+      "center_a": [
+        -34.735,
+        7.239,
+        0.08
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.74,
+        0.494
+      ],
+      "center_a": [
+        -33.285,
+        -29.917,
+        0.0
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.15,
+        0.494
+      ],
+      "center_a": [
+        -34.735,
+        -29.917,
+        1.175
+      ]
+    }
+  ],
+  "glazing_checked": 228,
+  "blocked_glazing_count": 186,
+  "blocked_glazing_sample": [
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 722,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -32.607,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -32.607,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 723,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -32.607,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -32.607,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 752,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -31.557,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -31.557,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 753,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -31.557,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -31.557,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 782,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -30.507,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -30.507,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 783,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -30.507,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -30.507,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 812,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -27.43,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -27.43,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 813,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -27.43,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -27.43,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 842,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -26.38,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -26.38,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 843,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -26.38,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -26.38,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 872,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -25.33,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -25.33,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 873,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -25.33,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -25.33,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 902,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -22.253,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -22.253,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 903,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -22.253,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -22.253,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 932,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -21.203,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -21.203,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 933,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -21.203,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -21.203,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 962,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -20.153,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -20.153,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 963,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -20.153,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -20.153,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 992,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -17.076,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -17.076,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 993,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -17.076,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -17.076,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1022,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -16.026,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -16.026,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1023,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -16.026,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -16.026,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1052,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -14.976,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -14.976,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1053,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -14.976,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -14.976,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1082,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -4.619,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -4.619,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1083,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -4.619,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -4.619,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1112,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -3.569,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -3.569,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1113,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -3.569,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -3.569,
+        -44.057,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1142,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -2.519,
+        -44.042,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.015,
+      "hit_loc": [
+        -2.519,
+        -43.997,
+        0.665
+      ]
+    },
+    {
+      "obj": "Armory_Exterior_Headhouse",
+      "face": 1143,
+      "mat": "AR_DrillHall_Glass",
+      "area": 0.39,
+      "center": [
+        -2.519,
+        -44.017,
+        0.665
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -2.519,
+        -44.057,
+        0.665
+      ]
+    }
+  ],
+  "objects": {
+    "AssetRoot_armory": {
+      "type": "EMPTY",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Armory_Exterior_Headhouse": {
+      "type": "MESH",
+      "verts": 9082,
+      "faces": 6355,
+      "bounds_min": [
+        -35.5851,
+        -44.8873,
+        0.0
+      ],
+      "bounds_max": [
+        15.9908,
+        -29.6073,
+        11.16
+      ],
+      "size": [
+        51.5759,
+        15.28,
+        11.16
+      ],
+      "materials": [
+        "AR_Brick_Exterior",
+        "AR_Bedford_Limestone",
+        "AR_Dark_Bronze_Metal",
+        "AR_DrillHall_Glass",
+        "AR_Cream_Window_Sash",
+        "AR_Architectural_Glass",
+        "AR_Limestone_Carved",
+        "AR_Wrought_Iron",
+        "AR_Light_Warm",
+        "AR_Interior_Plaster",
+        "AR_Brass_Trim",
+        "AR_Headhouse_Membrane",
+        "AR_Monitor_StandingSeam"
+      ],
+      "parent": "AssetRoot_armory",
+      "modifiers": []
+    },
+    "Armory_Exterior_DrillHall": {
+      "type": "MESH",
+      "verts": 5688,
+      "faces": 4042,
+      "bounds_min": [
+        -36.6851,
+        -30.2673,
+        0.0
+      ],
+      "bounds_max": [
+        15.9408,
+        44.755,
+        18.68
+      ],
+      "size": [
+        52.6259,
+        75.0222,
+        18.68
+      ],
+      "materials": [
+        "AR_Brick_Exterior",
+        "AR_Bedford_Limestone",
+        "AR_Dark_Bronze_Metal",
+        "AR_DrillHall_Glass",
+        "AR_Wrought_Iron",
+        "AR_Concrete",
+        "AR_Brick_Infill",
+        "AR_Banner_Black",
+        "AR_Purdue_Gold",
+        "AR_Navy_Blue",
+        "AR_Steel_Truss_Grey",
+        "AR_Overhead_Door_Tan",
+        "AR_Cream_Window_Sash",
+        "AR_Architectural_Glass",
+        "AR_Clay_Roof_Tile",
+        "AR_Roof_Deck_Interior",
+        "AR_Monitor_StandingSeam"
+      ],
+      "parent": "AssetRoot_armory",
+      "modifiers": []
+    },
+    "Armory_Interior_DrillHall": {
+      "type": "MESH",
+      "verts": 10712,
+      "faces": 7698,
+      "bounds_min": [
+        -34.7473,
+        -30.1673,
+        0.0
+      ],
+      "bounds_max": [
+        15.153,
+        44.6389,
+        17.428
+      ],
+      "size": [
+        49.9003,
+        74.8061,
+        17.428
+      ],
+      "materials": [
+        "AR_Drill_Floor_Concrete",
+        "AR_Dark_Bronze_Metal",
+        "AR_Banner_Gold",
+        "AR_Banner_Black",
+        "AR_Purdue_Gold",
+        "AR_Brick_Interior",
+        "AR_Wrought_Iron",
+        "AR_Brass_Trim",
+        "AR_Lobby_Terrazzo",
+        "AR_Dark_Oak_Wood",
+        "AR_Architectural_Glass",
+        "AR_Concrete",
+        "AR_Steel_Truss_Grey",
+        "AR_Light_HighBay",
+        "AR_Navy_Blue",
+        "AR_Army_Green",
+        "AR_Crimson_Banner",
+        "AR_AF_Blue",
+        "AR_Light_Wood_Desk"
+      ],
+      "parent": "AssetRoot_armory",
+      "modifiers": []
+    },
+    "Armory_Interior_Headhouse": {
+      "type": "MESH",
+      "verts": 7360,
+      "faces": 5282,
+      "bounds_min": [
+        -34.7351,
+        -43.9673,
+        0.0
+      ],
+      "bounds_max": [
+        15.1408,
+        -30.1673,
+        9.25
+      ],
+      "size": [
+        49.8759,
+        13.8,
+        9.25
+      ],
+      "materials": [
+        "AR_Concrete",
+        "AR_Lobby_Terrazzo",
+        "AR_Brass_Trim",
+        "AR_Wrought_Iron",
+        "AR_Acoustic_Ceiling",
+        "AR_Dark_Oak_Wood",
+        "AR_Interior_Plaster",
+        "AR_Architectural_Glass",
+        "AR_Purdue_Gold",
+        "AR_Banner_Black",
+        "AR_Light_Warm",
+        "AR_Bedford_Limestone",
+        "AR_Whiteboard",
+        "AR_Light_Wood_Desk",
+        "AR_Navy_Blue",
+        "AR_Leather_Chair",
+        "AR_Dark_Bronze_Metal",
+        "AR_Steel_Truss_Grey",
+        "AR_Army_Green",
+        "AR_AF_Blue"
+      ],
+      "parent": "AssetRoot_armory",
+      "modifiers": []
+    }
+  }
+}

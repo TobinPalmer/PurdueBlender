@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_marriot_hall_7cd3eb5.blend",
+  "asset_sha256": "d70e274bb5ed016d723a54f435837a1caf3f9d5f6ea35fda33174fd7a92f0cc2",
+  "collection": "Asset_massing_marriot_hall_7cd3eb5",
+  "object_count": 62,
+  "mesh_objects": 10,
+  "bounds_min": [
+    -300.0320739746094,
+    -344.0523681640625,
+    -0.019999999552965164
+  ],
+  "bounds_max": [
+    -260.5762939453125,
+    -277.1624450683594,
+    12.15999984741211
+  ],
+  "size_m": [
+    39.455780029296875,
+    66.88992309570312,
+    12.180000305175781
+  ],
+  "blender": "5.3.0"
+}

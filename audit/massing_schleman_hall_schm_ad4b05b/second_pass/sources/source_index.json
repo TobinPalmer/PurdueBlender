@@ -1,0 +1,119 @@
+{
+  "building_id": "massing_schleman_hall_schm_ad4b05b",
+  "name": "Helen B. Schleman Hall (formerly Recitation Building)",
+  "purdue_abbr": "SCHM (historically REC)",
+  "address": "656 Oval Drive, West Lafayette, IN 47907",
+  "gis_fid": 224,
+  "architect_and_year": "Robert Frost Daggett, 1922-1923 (renamed Helen B. Schleman Hall Dec 2022)",
+  "identity_note": "Strictly FID 224 at 656 Oval Drive on Memorial Mall. Excludes old Schleman Hall at 475 Stadium Mall Drive (FID 196, now Hall of Data Science and AI).",
+  "retrieved_date": "2026-12-07",
+  "exterior_sources": [
+    {
+      "id": "GIS-224",
+      "file": "purdue_footprint.json",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer/0)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D224&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "source_date": "2026-10-30",
+      "coverage": "Exact 16-vertex building footprint (53.77 m N-S x 25.16 m E-W, +1.2786 deg CCW), campus world bounds X=[-140.9560,-114.6549], Y=[-203.9220,-149.6090], GIS levels F01=13.4 ft, F02=26.8 ft, R=39.9 ft, Extrution=48 ft."
+    },
+    {
+      "id": "AERIAL-2023",
+      "file": "aerial_FID224_outline_overlay.png",
+      "zoom_file": "aerial_schm_zoom.png",
+      "provider": "Esri World Imagery / Indiana GIO (7.62 cm/px)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "source_date": "2023-02-11",
+      "coverage": "Top-down leaf-off roof silhouette: perimeter terracotta hipped roof skirt with stepped West stairwell hip extensions around central recessed flat light-gray membrane deck containing 3 rectangular skylight/hatch curbs."
+    },
+    {
+      "id": "LIDAR-2018",
+      "file": "lidar_crop_summary.json",
+      "provider": "Indiana Statewide 3DEP QL2 LiDAR (tile in2018_29951885_12)",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/in2018_29951885_12.copc.laz",
+      "source_date": "2018-04-20",
+      "coverage": "Roof elevation context (note: class 1 includes adjacent tree canopy; roof eave ~12.6 m, flat deck/ridge ~15.65 m, curbs ~16.25 m)."
+    },
+    {
+      "id": "SCHM-CURRENT-PORTICO",
+      "file": "Schleman_Hall_portico_current_unknown_date.jpg",
+      "provider": "Purdue University Office of the Dean of Students / Student Legal Services",
+      "url": "https://www.purdue.edu/odos/sls/images/_hero/schleman-hero.jpg",
+      "source_date": "2023-2025 (post-Dec 2022 renaming)",
+      "coverage": "High-res close-up of East classical limestone portal: triangular dentil pediment, oval medallions, carved 'RECITATION BVILDING' frieze, 2 engaged Ionic/Corinthian columns, recessed dark-bronze glazed double doors with 'HELEN B. SCHLEMAN HALL' glass transom lettering, red-brown brick, pale limestone plinth & F1/F2 belt course, dark-bronze multi-light aluminum windows, dark downspout."
+    },
+    {
+      "id": "SV-SOUTH-SE-2019",
+      "file": "crop_schm_south_se_2019.png",
+      "provider": "Google Street View at 656 Oval Drive (cropped from neighborhood Oval Drive capture)",
+      "url": "https://www.google.com/maps/@40.4254,-86.9149,3a,75y,330h,95t",
+      "source_date": "2019-08",
+      "coverage": "Modern South End & SE Pavilion elevation: 3 stories, deep dark-brown rafter-tail soffit eave, pale limestone cornice & F1/F2 belt course & plinth, dark-bronze windows, vertical downspout, South end 3-window pilaster group w/ paired capitals."
+    },
+    {
+      "id": "SV-WEST-SW-2022",
+      "file": "crop_schm_west_sw_2022.png",
+      "zoom_files": ["zoom_south_from_sw_2022.png", "zoom_west_from_sw_2022.png"],
+      "provider": "Google Maps User Panorama (Denis Uebiyev, Founders Park looking NE)",
+      "url": "https://www.google.com/maps/@40.4253,-86.9157,3a",
+      "source_date": "2022-03",
+      "coverage": "Modern SW corner, South End & West Facade: confirms SW Pavilion (3 bays), SW Stairwell Tower w/ flat limestone portico + stone balustrade + monumental 2-story round-arched limestone-framed stairwell window, West center 6 bays w/ pilaster capitals & belt corbels, South End 3 centered windows flanked by paired pilasters & wide corner brick piers, terracotta hipped roof."
+    },
+    {
+      "id": "ARCH-EAST-1185-1870-1184-1183-1929",
+      "files": [
+        "recitation_archive_1185.jpg",
+        "zoom_east_1185.png",
+        "recitation_archive_1870.jpg",
+        "zoom_south_1870.png",
+        "recitation_archive_1184.jpg",
+        "recitation_archive_1183.jpg",
+        "recitation_souvenir_1929_page16.jpg"
+      ],
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (pbuildings)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1185",
+      "source_date": "1923-1955",
+      "coverage": "Full unobstructed East & South facades: confirms exact bay counts (East: 3-bay S Pavilion + 9-bay recessed center [S Portal + 7 center bays + N Portal] + 3-bay N Pavilion; South: broad corner piers + paired double pilasters + 3 centered bays + paired double pilasters), terracotta hipped roof & 3 central monitors."
+    },
+    {
+      "id": "ARCH-WEST-1180-1182",
+      "files": [
+        "recitation_archive_1180.jpg",
+        "zoom_west_1180.png",
+        "recitation_archive_1182.jpg",
+        "Recitation_accessible_entrances_2019.jpg"
+      ],
+      "provider": "Purdue University Libraries Archives (1180, 1182) & Purdue Accessibility Map (2019)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1180",
+      "source_date": "1923-2019",
+      "coverage": "Full West facade (3-bay N Pavilion + NW Stairwell Portico/Balustrade/2-story Arched Window + 6-bay center + SW Stairwell Portico/Balustrade/2-story Arched Window + 3-bay S Pavilion) and both West accessible entrances."
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "PURDUE-ODOS-SCHM",
+      "provider": "Purdue University Office of the Dean of Students & Office of the Vice Provost for Student Life",
+      "urls": [
+        "https://www.purdue.edu/odos/",
+        "https://www.purdue.edu/odos/osrr/",
+        "https://www.purdue.edu/odos/sls/",
+        "https://www.purdue.edu/vpsl/news/featured-stories/2022_archive/student-support-services-starting-point-for-students.php"
+      ],
+      "source_date": "2022-2026",
+      "coverage": "Documents current interior program of Helen B. Schleman Hall (656 Oval Drive): 2nd Floor houses Office of the Dean of Students (ODOS), Student Advocacy & Support Center (Suite 207), Office of Student Rights & Responsibilities (OSRR Suite 216), Student Legal Services (SLS), and Off-Campus Housing."
+    },
+    {
+      "id": "PURDUE-REC-ARCH-REGISTRAR",
+      "provider": "Purdue Campus Facilities Historic Database & Registrar Room Directory (REC/SCHM)",
+      "urls": [
+        "https://archives.lib.purdue.edu/agents/corporate_entities/677",
+        "https://www.purdue.edu/registrar/"
+      ],
+      "source_date": "1923-2025",
+      "coverage": "Reinforced concrete 3-story academic structure originally built with 26 recitation classrooms & 8 offices along a central N-S corridor flanked by twin West dog-leg stairwells beneath the 2-story arched Palladian windows and twin East pedimented entry vestibules; renovated 1968-69 (acoustic ceilings, modern lighting, AC) and 2022-23 (~10,400 GSF 2nd-floor ODOS suite updates). Verified room numbers: 1F (SCHM 108, 112, 113, 114, 116, 121, 122, 123), 2F (ODOS Suite 207, OSRR Suite 216, SLS), 3F (SCHM 302, 307, 308, 309, 313, 315, 316, 317)."
+    }
+  ],
+  "uncertainties": [
+    "No public post-2022 interior floor plan PDF for FID 224 (656 Oval Drive) is published; internal non-structural room partition lines within the documented 1F/3F classroom suites and 2F ODOS/OSRR/SLS office suites are architecturally aligned to the verified exterior window piers, twin East entry vestibules, and twin West arched stairwell towers.",
+    "North end facade lacks a direct ground-level current photo; modeled symmetric to the directly photographed South end facade (3 centered windows flanked by paired brick pilasters, limestone capitals, downspouts, and wide corner brick piers) consistent with the symmetric 16-vertex GIS footprint and 2023 aerial roof."
+  ]
+}

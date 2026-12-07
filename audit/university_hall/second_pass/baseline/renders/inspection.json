@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/university_hall/second_pass/baseline/university_hall.blend",
+  "asset_sha256": "7ed748bb216108115986f276cb5558a445559be75245be95639158221d8538c1",
+  "collection": "Asset_university_hall",
+  "object_count": 1377,
+  "mesh_objects": 1364,
+  "bounds_min": [
+    -19.074993133544922,
+    -22.299999237060547,
+    0.0
+  ],
+  "bounds_max": [
+    19.075000762939453,
+    22.299999237060547,
+    29.53499984741211
+  ],
+  "size_m": [
+    38.149993896484375,
+    44.599998474121094,
+    29.53499984741211
+  ],
+  "blender": "5.3.0"
+}

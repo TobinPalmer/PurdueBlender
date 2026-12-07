@@ -54,12 +54,11 @@ for pid, rn in pairs:
     tiles.append(im)
     print('PAIR', fn)
 if tiles:
-    W = 1600
-    rows = [t.resize((W, int(t.height * W / t.width))) for t in tiles]
-    sheet = Image.new('RGB', (W, sum(r.height + 6 for r in rows)), (255, 255, 255))
-    y = 0
-    for r in rows:
-        sheet.paste(r, (0, y))
-        y += r.height + 6
-    sheet.save(os.path.join(OUT, 'matched_overview.jpg'), quality=80)
+    W, TW = 1600, 794                      # two tiles per row
+    rows = [t.resize((TW, int(t.height * TW / t.width))) for t in tiles]
+    rh = max(r.height for r in rows) + 6
+    sheet = Image.new('RGB', (W, rh * ((len(rows) + 1) // 2)), (255, 255, 255))
+    for i, r in enumerate(rows):
+        sheet.paste(r, ((i % 2) * (TW + 12), (i // 2) * rh))
+    sheet.save(os.path.join(OUT, arg('--overview', 'matched_overview.jpg')), quality=82)
 print('PAIRS', len(tiles))

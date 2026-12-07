@@ -1,0 +1,85 @@
+{
+  "building_id": "massing_student_health_center_push_1200c3b",
+  "building_name": "Purdue University Student Health Center (PUSH)",
+  "address": "601 Stadium Mall Drive, West Lafayette, IN 47907",
+  "gis_fid": 274,
+  "retrieved_date": "2026-12-07",
+  "sources": [
+    {
+      "id": "S01",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/purdue_gis_fid274_raw.json",
+      "provider": "Purdue University Enterprise GIS (BuildingShapes FID 274)",
+      "source_date": "2026-10-26",
+      "coverage": "Exact 13-vertex footprint polygon in WGS84 -> campus world space, Level_=4, Extrution=48 ft (14.63 m), BUILT 1959-1961."
+    },
+    {
+      "id": "S02",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/purdue_push_exterior_2020.jpg",
+      "provider": "Purdue Today / Purdue University Marketing & Communications (John Underwood)",
+      "url": "https://www.purdue.edu/newsroom/purduetoday/releases/2020/Q3/purdue-university-student-health-center-push-announces-new-hours-procedures.html",
+      "source_date": "2020-08-19",
+      "coverage": "High-res NE public plaza oblique: SE 1-story flat-roofed Entrance Pavilion, silver Caduceus emblem, 3-bay limestone-framed glazed main entrance, concrete steps & white handrails, main 3-story brick block + exposed ground-floor basement windows, 4 pale limestone horizontal courses/cornice, terracotta clay-tile hipped roof, and NW brick chimney."
+    },
+    {
+      "id": "S03",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/indiana_2023_push_orthophoto.jpg",
+      "provider": "Indiana Geographic Information Office (IGIO) Spring 2023 Orthophoto",
+      "source_date": "2023-03",
+      "coverage": "Leaf-off near-overhead aerial showing terracotta perimeter hipped roof with recessed dark central roof well & 3 rectangular mechanical openings, NW projecting hipped-roof tower, SE 1-story white flat EPDM roof w/ rooftop equipment, rear covered Extended Care ramp, and exact alignment with GIS FID 274."
+    },
+    {
+      "id": "S04",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/esri_aerial_push_zoom.png",
+      "provider": "Esri World Imagery MapServer",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-86.9171,40.4296,-86.9150,40.4311",
+      "source_date": "2024",
+      "coverage": "High-res context aerial linking PUSH to Stadium Mall Drive (NE), University St parking lot (SW), and adjacent Beering/Forney/Hovde context."
+    },
+    {
+      "id": "S05",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/gsv_nw_stadium_ave.jpg",
+      "provider": "Google Street View (panoid W9aqNVVq4cZy-ywme_PFRQ, 40.430391, -86.916669, yaw=74.4)",
+      "source_date": "2026-04",
+      "coverage": "Crystal-clear direct SW rear elevation from University St parking lot: NW 2-bay brick section, projecting NW stair/elevator tower w/ tall vertical glass-block stairwell window, attic louver & hipped terracotta cap, ground rear entrance canopy + glass vestibule + yellow safety bollards + overhead directional sign, and full 12-bay SW brick facade (Floors 1-3 + exposed ground-level windows)."
+    },
+    {
+      "id": "S06",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/gsv_sw_ramp_closeup.jpg",
+      "provider": "Google Street View (panoid W9aqNVVq4cZy-ywme_PFRQ, 40.430391, -86.916669, yaw=118.0)",
+      "source_date": "2026-04",
+      "coverage": "Close-up of SW rear bays 7-12, Extended Care covered dark-metal/glass ramp & brick retaining wall, projecting flat pale-concrete loading/drop-off overhang canopy, 3 yellow dock bumpers, and 3 limestone-framed windows on the SE 1-story wing NW face."
+    },
+    {
+      "id": "S07",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/gsv_ne_nw_end.jpg",
+      "provider": "Google Street View (panoid Pvqv5_9PJCqtOP60tB4_rA, 40.430663, -86.916679, yaw=116.6)",
+      "source_date": "2026-04",
+      "coverage": "NW oblique showing NW end facade (2 window columns x 3 floors + ground basement windows), continuous limestone belt courses & cornice, and NW projecting tower massing."
+    },
+    {
+      "id": "S08",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/gsv_nw_end_closeup.jpg",
+      "provider": "Google Street View (panoid Pvqv5_9PJCqtOP60tB4_rA, 40.430663, -86.916679, yaw=104.0)",
+      "source_date": "2026-04",
+      "coverage": "Tight close-up of NW end return wall, window proportions, pale limestone surrounds, brick bond, and SW rear entrance vestibule."
+    },
+    {
+      "id": "S09",
+      "file": "audit/massing_student_health_center_push_1200c3b/second_pass/sources/gsv_sw_univ_south.jpg",
+      "provider": "Google Street View (panoid V89yKMuThagHUeg6pCnd_g, 40.430237, -86.917212, yaw=93.4)",
+      "source_date": "2026-04",
+      "coverage": "Full-length SW elevation from University St confirming all 12 SW main bays, NW tower proportion, covered ramp junction, and SE 1-story wing SW face (2 limestone-framed windows)."
+    },
+    {
+      "id": "S10",
+      "file": "audit/massing_student_health_center_push_1200c3b/sources/purdue_push_contact_page.html",
+      "provider": "Purdue University Student Health Service (purdue.edu/push)",
+      "source_date": "2026-10-26",
+      "coverage": "Official PUSH interior service program: Main Floor Welcome Desk & Primary/Urgent Care; Ground/Clinic Radiology (X-ray) & Labcorp Clinical Laboratory; Second Floor CAPS (Room 224) & Student Insurance Office; Extended Care covered ramp entrance off University St."
+    }
+  ],
+  "uncertainties": [
+    "Official HIPAA-restricted internal CAD floor plans for PUSH are not published publicly; room partitions and corridor layout are architecturally grounded in the verified exterior window bays (exact zero-clipping alignment), the NW glass-block stairwell tower, SE main lobby pavilion, rear covered ramp entry, and Purdue's official floor-by-floor PUSH/CAPS/Radiology/Labcorp service directory.",
+    "The half-sunk subterranean basement below grade (Z < 0.00 m) is omitted below Z = 0.000 m so the campus master asset seats cleanly on grade without floating; Radiology/X-Ray, Clinical Labcorp Lab, and Pharmacy are showcased cleanly inside the broad SE 1-story Clinic Wing off the Main Lobby & Covered Ramp."
+  ]
+}

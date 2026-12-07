@@ -1,0 +1,128 @@
+{
+  "asset_path": "modular/buildings/massing_schleman_hall_schm_ad4b05b.blend",
+  "asset_sha256": "f42aab28ae23233811662d810831f1122009f3dc38d7d087c5b88ddd52cb8421",
+  "scenes": [
+    "Building_massing_schleman_hall_schm_ad4b05b"
+  ],
+  "active_scene": "Building_massing_schleman_hall_schm_ad4b05b",
+  "collections": [
+    "Asset_massing_schleman_hall_schm_ad4b05b",
+    "SCHM_Exterior_Masonry",
+    "SCHM_Exterior_Windows_Portals",
+    "SCHM_Interior_Circulation",
+    "SCHM_Interior_Floor1",
+    "SCHM_Interior_Floor2",
+    "SCHM_Interior_Floor3",
+    "SCHM_Interior_Lighting",
+    "SCHM_Roof"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_schleman_hall_schm_ad4b05b",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 73,
+  "mesh_object_count": 18,
+  "native_light_count": 54,
+  "camera_visible_lights": [],
+  "glossy_visible_lights": [],
+  "transmission_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 116348,
+  "total_faces": 88307,
+  "bounds_min": [
+    -141.8705,
+    -204.8494,
+    -0.15
+  ],
+  "bounds_max": [
+    -113.7104,
+    -148.6808,
+    16.73
+  ],
+  "size_m": [
+    28.1602,
+    56.1685,
+    16.88
+  ],
+  "manifest_entry": {
+    "id": "massing_schleman_hall_schm_ad4b05b",
+    "kind": "massing",
+    "file": "buildings/massing_schleman_hall_schm_ad4b05b.blend",
+    "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
+    "scene": "Building_massing_schleman_hall_schm_ad4b05b",
+    "objects": [
+      "Schleman Hall (SCHM)"
+    ],
+    "object_count": 1,
+    "bounds_world_m": [
+      [
+        -140.9559561570748,
+        -114.65490184721604
+      ],
+      [
+        -203.92196816058913,
+        -149.6090063940892
+      ],
+      [
+        0.0,
+        11.399999618530273
+      ]
+    ],
+    "exterior_bounds_world_m": [
+      [
+        -141.31143188476562,
+        -114.58760833740234
+      ],
+      [
+        -204.40243530273438,
+        -149.39321899414062
+      ],
+      [
+        0.0,
+        11.399999618530273
+      ]
+    ],
+    "accuracy_status": "horizontal perimeter corrected to saved official GIS polygons; heights estimated and architectural detail unverified",
+    "placement_transform": "identity; object coordinates retained in campus world space",
+    "source_bounds_world_m": [
+      [
+        -141.31143188476562,
+        -114.58760833740234
+      ],
+      [
+        -204.40243530273438,
+        -149.39321899414062
+      ],
+      [
+        0.0,
+        11.399999618530273
+      ]
+    ],
+    "official_feature_ids": [
+      224
+    ],
+    "official_code": "SCHM"
+  },
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 43
+}

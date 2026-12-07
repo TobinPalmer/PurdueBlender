@@ -1,0 +1,119 @@
+{
+  "building_id": "electrical_engineering",
+  "official_name": "Max W & Maileen Brown Family Hall of Electrical Engineering (BHEE)",
+  "former_name": "Electrical Engineering Building (EE)",
+  "address": "465 Northwestern Avenue, West Lafayette, IN 47907",
+  "asset_path": "modular/buildings/electrical_engineering.blend",
+  "collection": "Asset_electrical_engineering",
+  "compiled_utc": "2026-12-07T05:12:00Z",
+  "sources": [
+    {
+      "id": "gis_footprint",
+      "type": "GIS footprint",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer/0)",
+      "feature_ids": [292, 109],
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/purdue_footprint.json",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "crs": "EPSG:4326 converted to PurdueMap local XY (origin 40.4274, -86.9137; placement [143.8499984741211, 135.0] m)",
+      "establishes": "Exact 22-vertex primary footprint FID 292 (67.90m x 55.30m main block + 11.80m connector + 18.44m x 37.39m Duncan Annex), 19-vertex curved SW connector canopy/terrace FID 109, floor elevation attributes F01=11.4, F02=25.4, F03=38.4, F04=50.4, R=55.3 ft."
+    },
+    {
+      "id": "lidar_2018",
+      "type": "Airborne LiDAR",
+      "provider": "Indiana Statewide 2018 QL2 LiDAR (tile in2018_30001885_12)",
+      "source_date": "2018-04-20",
+      "local_path": "research/second_pass/buildings/electrical_engineering/data/lidar/in2018_30001885_12.electrical_engineering_clip.laz",
+      "summary_path": "research/second_pass/buildings/electrical_engineering/sources/lidar_crop_summary.json",
+      "crs": "EPSG:2968 + EPSG:6360 (ftUS)",
+      "establishes": "Candidate roof heights above local ground median (623.01 ftUS): p50=16.31 m, p90=18.59 m, p99=18.93 m."
+    },
+    {
+      "id": "aerial_world_imagery",
+      "type": "Overhead aerial imagery",
+      "provider": "Esri World Imagery",
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/aerial_world_imagery.png",
+      "establishes": "Exact roof plan: hipped red clay tile roofs on U-shaped 4-story main block surrounding charcoal flat inner wells, flat light-gray roof on SW 2-story lab bar, dark flat roof on center 2-story EE 129 auditorium with two narrow exterior lightwells, flat roof on 3-arch connector, hipped red clay tile roof on Duncan Annex with light-gray center well, and fan-shaped white FID 109 canopy terrace on SW connector face."
+    },
+    {
+      "id": "purdue_front_2025",
+      "type": "Exterior photograph (NE main entrance close-up)",
+      "provider": "Purdue University Elmore Family School of ECE (Centennial Article)",
+      "url": "https://engineering.purdue.edu/ECE/News/2025/a-century-of-circuits-and-community-purdues-electrical-engineering-building-turns-100",
+      "source_date": "2025-09-01",
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/purdue_front_2025.jpg",
+      "establishes": "NE main facade: 3 paired glazed door portals D1-D3 in limestone surrounds with deep transoms and caps, raised 'MAX W AND MAILEEN BROWN FAMILY HALL' lettering, lowered central C1-C3 staircase windows with solid brick panels above, 7-bay incised 'ELECTRICAL ENGINEERING' limestone entablature (transitioning to brick frieze at flanks), 2x3 main windows, 2x2 attic windows, projecting brick piers with limestone capitals, louver inserts, bracketed dark eaves, and red clay tile roof edge."
+    },
+    {
+      "id": "sv_ne_2025",
+      "type": "Street-level panorama (NE main frontage)",
+      "provider": "Google Street View",
+      "source_date": "2025-08",
+      "coords": [40.4290019, -86.9116123],
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/streetview_northeast_front_2025.png",
+      "establishes": "Full 19-bay NE frontage rhythm (8 + 3 + 8 bays), brick entrance plaza, steps and handrails, lamp posts, ground-floor windows below limestone water table."
+    },
+    {
+      "id": "sv_nw_2025",
+      "type": "Street-level panorama (NW corner oblique)",
+      "provider": "Google Street View",
+      "source_date": "2025-08",
+      "coords": [40.4293465, -86.9120099],
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/streetview_northwest_corner_2025.png",
+      "establishes": "NW facade corner return: 4 bays from NE corner to the enclosed 2nd-floor glazed skybridge connecting toward Mechanical Engineering, matching stone bands and eaves."
+    },
+    {
+      "id": "sv_se_2025",
+      "type": "Street-level panorama (SE entry gap oblique)",
+      "provider": "Google Street View",
+      "source_date": "2025-08",
+      "coords": [40.4287278, -86.9112970],
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/streetview_southeast_entry_gap_2025.png",
+      "establishes": "Exact 6 outer flank bays SE of the 7-bay limestone inscription band, transition from solid limestone frieze to brick frieze, SE corner return, and view into the recessed 3-arch connector and Duncan Annex."
+    },
+    {
+      "id": "sv_sw_2017",
+      "type": "Street-level panorama (SW service side)",
+      "provider": "Google Street View",
+      "source_date": "2017-08",
+      "coords": [40.4279550, -86.9120840],
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/streetview_south_service_2017.png",
+      "establishes": "SW end of SE 4-story wing (4 attic + 4 2nd-floor windows, 2 blind 1st-floor panels, projecting ground dock vestibule), SW connector face (4 tall glazing bays above flat concrete canopy FID 109 with roof railing), and Duncan Annex SW wall (4 tall pale limestone pilasters framing 3 brick fields, lower right service double door, hipped red tile roof)."
+    },
+    {
+      "id": "msktd_2019_gallery",
+      "type": "Architectural project photographs (exterior & interior)",
+      "provider": "MSKTD & Associates",
+      "url": "https://msktd.com/project/purdue-university-electrical-engineering-building/",
+      "retrieved_utc": "2026-12-07T05:07:35Z",
+      "local_path": "audit/electrical_engineering/second_pass/sources/msktd/index.json",
+      "establishes": "SE flank of main block (8 exposed bays, deep bracketed eaves, downspout — msktd_2019_hero.jpg), 3-arch connector NE face + Duncan NW/NE flanks (msktd_2019_09.jpg), Duncan SE facade ('DUNCAN HIGH VOLTAGE LABORATORY', classical pedimented portal with stairs/lamps, 6 pilasters, tall 2-story glazing — msktd_2019_10.jpg), plus interior photos of 3-arch connector lobby (01), EE 129 curved tiered lecture hall (04), conference room (05), glass-block & brick corridor (06), and Duncan 2-story atrium overlook (08)."
+    },
+    {
+      "id": "msktd_2025_gallery",
+      "type": "Post-2024 renovation interior photographs",
+      "provider": "MSKTD & Associates (Behind the Design: BHEE Renovation)",
+      "url": "https://msktd.com/design-journal/entry/behind-the-design-bhee-renovation-a-tradition-reimagined/",
+      "source_date": "2025-09-10",
+      "retrieved_utc": "2026-12-07T05:07:35Z",
+      "local_path": "audit/electrical_engineering/second_pass/sources/msktd/index.json",
+      "establishes": "Post-2024 renovated interiors: gold geometric folded ceiling baffles & teal-wall student teaming lounge (02, 10), glass-front modern corridors & trophy display cases (03, 08, 09, 12), undergraduate ECE instructional labs with workbenches, oscilloscopes, dual monitors, exposed white ducts, magenta & navy columns (05, 06), and green-wall collaboration lounge with high-top tables & blue armchairs (13, 14)."
+    },
+    {
+      "id": "ee_msee_study_2014",
+      "type": "Architectural feasibility study & complete existing/proposed floor plans",
+      "provider": "Purdue University / MSKTD & Associates (Project 14392/6496)",
+      "source_date": "2014",
+      "local_path": "research/second_pass/buildings/electrical_engineering/sources/ee_msee_study_2014.pdf",
+      "extracts_path": "audit/electrical_engineering/second_pass/sources/study_extracts/",
+      "establishes": "Exact existing and proposed floor plans for Ground, First, Second, and Third floors (p020-p021, p104-p107), confirming U-shape 4-story main block, 2-story SW lab bar, central 2-story EE 129 auditorium + twin lightwells, 19-bay NE / 14-bay NW / 4-bay SW wing window counts, stairwells, elevators, restrooms, labs, classrooms, offices, and Duncan Annex layout."
+    },
+    {
+      "id": "purdue_bep_2013",
+      "type": "Building Emergency Plan",
+      "provider": "Purdue University ECE Safety",
+      "source_date": "2013-12-03",
+      "local_path": "audit/complete_bhee/electrical_engineering_bep.pdf",
+      "establishes": "Confirmed floor designations (Basement, Ground, 1st, 2nd, 3rd, Attic) and corridor designations (GH01-GH09)."
+    }
+  ]
+}

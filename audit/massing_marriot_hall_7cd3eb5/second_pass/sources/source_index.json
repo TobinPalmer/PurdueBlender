@@ -1,0 +1,152 @@
+{
+  "building_id": "massing_marriot_hall_7cd3eb5",
+  "building_name": "Marriott Hall",
+  "abbreviation": "MRRT",
+  "rank": 41,
+  "gis_fid": 862,
+  "address": "900 Mitch Daniels Blvd (formerly W. State St), West Lafayette, IN 47907",
+  "updated_date": "2026-12-07",
+  "coordinate_system": "Campus world space (meters, X=east, Y=north, Z=up; placement_transform=identity in modular/manifest.json; local building axis rotated +0.2325 deg CCW around origin (-280.50, -311.00))",
+  "sources": [
+    {
+      "id": "G1",
+      "type": "gis_footprint",
+      "provider": "Purdue University ArcGIS FeatureServer (Building Footprints, FID 862)",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/purdue_feature_862_raw.json",
+      "source_crs": "EPSG:3857 (WKID 102100)",
+      "retrieval_date": "2026-10-26",
+      "features": "33-vertex footprint ring, 1980.4 m2 area, bounds X=[-299.787,-261.287], Y=[-343.416,-278.517], F01=16, F02=16, Extrution=39"
+    },
+    {
+      "id": "G2",
+      "type": "gis_metrics",
+      "provider": "PurdueMap GIS Transform Metrics",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/gis_footprint_metrics_2026-10-30.json",
+      "retrieval_date": "2026-10-30",
+      "features": "Verified EPSG:3857 -> campus meters conversion and bounding extents"
+    },
+    {
+      "id": "A1",
+      "type": "aerial_orthophoto",
+      "provider": "Esri World Imagery MapServer (north-up 1200x1200)",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9675690,4927700,-9675420,4927970&bboxSR=3857&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/esri_world_imagery_roof_context.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Roof / Aerial Plan (north-up)",
+      "features": "Terracotta perimeter hipped roof surrounding recessed white TPO central roof well w/ HVAC units; 2-story flat white TPO North Wing roof w/ kitchen exhausts; 1-story flat white TPO West Wing roof; SE white corner canopy; SW patio; North service loading drive"
+    },
+    {
+      "id": "A2",
+      "type": "aerial_overlay",
+      "provider": "Esri World Imagery + Purdue GIS FID 862 overlay",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/esri_world_imagery_footprint_overlay.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Roof / GIS Registration",
+      "features": "Confirms exact cardinal orientation (South = State St / Mitch Daniels Blvd, East = University St, West = Stone Hall walkway) and registers all 33 GIS vertices to roof & wall planes"
+    },
+    {
+      "id": "V1",
+      "type": "exterior_photo",
+      "provider": "CSO Architects (01_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/01_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_01.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "East Facade (University St) & SE Entry Corner — dusk oblique",
+      "features": "SE corner brick pier w/ limestone base, mid-band, capital; wrapping flat pale aluminum canopy; recessed 2-story Atrium glass; Lavazza signage visible through Bay 2 ground glass; lower East brick wall w/ 3D 'MARRIOTT HALL' letters & 7 tall narrow windows; 3 upper ribbon glass bays + open NE corner loggia; deep soffit w/ exposed rafters; red downspouts; set-back flat-roofed North brick wing"
+    },
+    {
+      "id": "V2",
+      "type": "exterior_photo",
+      "provider": "CSO Architects (08_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/08_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_08.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "SE Corner Daylight Oblique (South State St + East University St)",
+      "features": "Full South facade (5 bays framed by brick piers, projecting sunshades on Bays 3-4, SW corner brick pier); terracotta standing-seam hipped roof; full East facade & set-back North wing w/ small 2F windows; Stone Hall pavilion context at left"
+    },
+    {
+      "id": "V3",
+      "type": "exterior_photo",
+      "provider": "Purdue Marketing & Communications / Purdue Stories (2022-07-18, 1920x1080)",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/purdue_stories_marriott_2022.jpg",
+      "source_date": "2022-07-18",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "East Facade & SE Entrance close-up",
+      "features": "Close detail of SE glass entrance vestibule doors, canopy fascia seams, soffit rafters, red downspout routing, 'MARRIOTT HALL' raised letters, lower narrow window mullions & limestone sills"
+    },
+    {
+      "id": "V4",
+      "type": "exterior_photo",
+      "provider": "Purdue Events Calendar (2022-05-30, 750x499)",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/purdue_events_marriott_hall.jpg",
+      "source_date": "2022-05-30",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "SE Corner & East Facade daylight oblique",
+      "features": "Confirms daylight brick/terracotta roof color, SE canopy wrap, lower 7-window rhythm, and Boiler Bistro signage"
+    },
+    {
+      "id": "I4",
+      "type": "interior_photo",
+      "provider": "CSO Architects (04_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/04_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_04.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 1 — Boiler Bistro & Open Monumental Staircase",
+      "features": "Chartreuse/olive fascia & round column, sky-blue menu soffit w/ dual digital boards & linear LED, stainless hood & diamond backsplash, 6 black pendants, walnut + blue/green/gold mosaic counter, beverage cooler, white-stringer open stair w/ red-brick accent wall, soda fountain kiosk, Lavazza vista"
+    },
+    {
+      "id": "I5",
+      "type": "interior_photo",
+      "provider": "CSO Architects (05_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/05_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_05.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 1/2 Double-Height — Tiered Culinary Demonstration Auditorium",
+      "features": "4 curved walnut-fronted tiers of student desks w/ wheeled chairs, chartreuse upper chef wall w/ projection screen & overhead monitors, mint-blue demo kitchen w/ stainless exhaust hood, white prep island w/ twin sinks & butcher blocks, Hobart mixer, combi-oven, coffered troffer ceiling, oak wall acoustic panels"
+    },
+    {
+      "id": "I6",
+      "type": "interior_photo",
+      "provider": "CSO Architects (06_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/06_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_06.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 2 — Executive Glass-Walled Conference Room",
+      "features": "Hollow-square modular light-gray conference table w/ mesh swivel chairs, striped carpet, 4-bay bronze-framed interior window wall overlooking 2-story Atrium pendant clusters, tall exterior glazing w/ roller shades & brick pier view"
+    },
+    {
+      "id": "I7",
+      "type": "interior_photo",
+      "provider": "CSO Architects (07_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/07_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_07.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 1 West Wing — John Purdue Room Fine-Dining Restaurant",
+      "features": "Honey-oak plank floor, dual walnut ceiling cloud panels w/ recessed downlights, floor-to-ceiling stacked Indiana limestone fireplace w/ wood mantel & painting, teal patterned banquettes under 4 tall West windows, charcoal-draped tables w/ Purdue Gold napkins, tan upholstered chairs, walnut Craftsman columns, host podium & kitchen porthole door"
+    },
+    {
+      "id": "I9",
+      "type": "interior_photo",
+      "provider": "CSO Architects (09_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/09_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_09.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 1 SE Corner — Lavazza Espression Cafe",
+      "features": "Crimson-red wraparound fascia w/ 3D white 'LAVAZZA' letters on both faces, white corner piers, curved glass pastry case, espresso counter, backlit menu screens, white square tables w/ red & white molded chairs, wood soffit at East storefront glass"
+    },
+    {
+      "id": "I10",
+      "type": "interior_photo",
+      "provider": "CSO Architects (10_Marriott_Hall.jpg, 1920x1080)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/10_Marriott_Hall.jpg",
+      "local_path": "audit/massing_marriot_hall_7cd3eb5/second_pass/sources/cso_marriott_10.jpg",
+      "retrieval_date": "2026-10-30",
+      "facade_or_room": "Floor 1/2 — Two-Story Main Dining & Lounge Atrium",
+      "features": "Terracotta-orange armchairs w/ sky-blue cushions on geometric carpet, charcoal porcelain dining floor w/ white round tables & espresso chairs, walnut Craftsman columns, hanging vertical white cylindrical tube pendant clusters, sculptural curved white acoustic ceiling clouds, 2F bronze-framed glass overlook windows, Boiler Bistro & Lavazza vistas"
+    }
+  ],
+  "uncertainties": [
+    "No perpendicular ground-level photographs of the North loading-dock facade or far-West kitchen service wall were publicly available; their window rhythm and dock bay layout are constrained by Esri World Imagery aerial (A1/A2), GIS FID 862 perimeter (G1), oblique corner glimpses of the North Wing (V1/V2), and interior window alignment from the John Purdue Room (I7).",
+    "Exact vertical floor-to-floor elevations are derived from GIS attributes (F01=16 ft, F02=16 ft, Extrution=39 ft -> 4.75 m F1, 9.45 m eave, 12.15 m terracotta hip ridge) cross-checked against pedestrian scale in V2/V3/V4."
+  ]
+}

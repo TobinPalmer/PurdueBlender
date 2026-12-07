@@ -1,74 +1,46 @@
-# Robert E. Heine Pharmacy Building — second-pass exterior research
+# Robert E. Heine Pharmacy Building (`heine_pharmacy`, RHPH) — Second-Pass Research Dossier
 
-**Queue rank:** 37 · **stable ID:** `heine_pharmacy` · **asset owner:** Rossen
-**Identity:** Robert E. Heine Pharmacy Building (RHPH), Purdue GIS FID 606
-**Review date:** 2026-10-30 · **Status:** focused pass saved; major side/rear, roof and vertical-datum gaps retained. Provisional, not build-ready.
+## Building Identity & Authoritative Placement
+- **Official Name**: Robert E. Heine Pharmacy Building (`RHPH`, originally opened 1970 as Pharmacy Building; renamed 1985; designed by Scholer Corporation, 149,349 GSF).
+- **Address**: 575 Stadium Mall Drive, West Lafayette, IN 47907 (bounded by Stadium Mall Drive to the NE, Pharmacy Mall / Mathematical Sciences to the SE, parking/Armory lawn to the SW, and University Street to the West).
+- **Asset & Export Contract**:
+  - Asset path: `modular/buildings/heine_pharmacy.blend`
+  - Collection: `Asset_heine_pharmacy` (root empty `AssetRoot_heine_pharmacy` at `(0,0,0)`)
+  - Local coordinate frame: meters, `X = east`, `Y = north`, `Z = up`, `F01 = 0.00 m`
+  - GIS FID 606 exact footprint bounds: `X ∈ [-36.169, +36.169] m`, `Y ∈ [-33.991, +33.991] m` (`72.34 m × 67.98 m`).
+  - GIS FID 606 authoritative floor datums: `F01 = 0.00 m (0.0 ft)`, `F02 = 3.72 m (12.2 ft)`, `F03 = 7.44 m (24.4 ft)`, `F04 = 11.16 m (36.6 ft)`, `F05 = 14.87 m (48.8 ft)`, `Roof = 18.59 m (61.0 ft)`, fluted precast parapet `19.55 m`, rooftop mechanical penthouse & duct screen `23.35 m`.
 
-This pass inspected the original 2023 Wikimedia Commons photo at full resolution and a Purdue Events exterior photo, which provides a more distant, nearly frontal view of the same monumental entrance facade. The pair confirms a long red-brick wall with seven slender vertical glazed stacks, pale stone spandrels/courses, and a deep ground-level stone arcade with round arches. The Purdue emergency plan provides a current level/use inventory: Floors 1–5 above grade, lower Floor G and a basement. The photos do not constitute a full building walkaround, and no measured elevations or roof plan were found.
+## Critical First-Pass Errors Corrected in Second Pass
+1. **True Facade Orientation & Bay/Arch Counts (`H1`/`H2` + `RHPH-1.dgn` + Esri z19 Aerial)**:
+   - The first-pass model placed a single 4-arch portico and 7 flat glazing strips on the SE face.
+   - Photographic sun/shadow geometry (`H1`, 2023-10-18 10:25 AM EDT), rooftop penthouse placement, and Purdue Maps & Records CAD plan `RHPH-1.dgn` prove `H1`/`H2` depict the **Northeast (Stadium Mall Drive) facade** (`v4=(15.51,33.99) -> v5=(36.17,8.37)`, `L = 32.91 m`):
+     - **6** narrow vertical dark recessed glazing stacks (outer stacks #1 & #6 extend full 5-story height to grade; inner stacks #2–#5 terminate cleanly above the portico).
+     - **5-bay** slender round-headed precast concrete entrance arcade on **6** square columns with **1 side return arch** on each end, twin globe wall sconces on brick piers inside the arcade, and recessed glazed entry doors into Lobby `1H05`.
+     - Continuous twin horizontal pale limestone belt lines framing rectangular limestone spandrel inserts between Floor 4 and Floor 5, with high-sill Floor 5 windows above and a **fluted vertical-ribbed pale precast concrete parapet cornice** at the roofline.
+2. **True 3-Tier Stepped Massing (Esri z19 Aerial + `RHPH-1.dgn`)**:
+   - **Tier 1 — Main 5-Story Tower (`Z = 0.00..18.59 m` deck / `19.55 m` parapet, dark charcoal EPDM roof)**:
+     - Diagonal NE wing + curved SW inner wall (concave/convex arc rising above the auditorium roof) + NE mechanical penthouse with louvered silver duct screen, twin diagonal galvanized duct runs, 6 white lab fume-hood exhaust stacks, and NW 3-fan exhaust cluster.
+     - **SE Pharmacy Mall Facade** (`v5->v6`, `L = 38.09 m`): **10** matching vertical dark glazing stacks + **second 5-bay round-arch precast concrete entrance portico (`1H04`, GIS bump `v6->v7->v8`)**.
+     - **Curved 5-Story SW Wall**: **5** matching vertical narrow glazing stacks lighting the two-story renovated Collaboration Commons (`RHPH 272/372`) and upper research floors.
+   - **Tier 2 — Curved SW Auditorium Wing (`Z = 0.00..4.70 m` deck / `5.05 m` parapet, dark charcoal EPDM roof)**:
+     - Sweeps along GIS `v8..v72`, housing **RHPH 172** (193-seat curved fan tiered Auditorium + `172A` projection booth) and **RHPH 164** (70-seat rectangular tiered Lecture Hall) with rhythmic narrow upper stone-framed windows around its curved brick drum.
+   - **Tier 3 — 3-Story West University Street Wing (`x = -33.85..-22.87 m`, `Z = 0.00..11.16 m` deck / `11.85 m` parapet, bright white TPO roof)**:
+     - Houses Student Services (`156`) & classrooms on F1–F3, projecting 1-story West Entrance Vestibule (`1H06`, `x = -36.17`), and bright white TPO roof populated with AHU/chiller equipment matching Esri z19 imagery.
 
-## Identity, phase and footprint
+## Real Interior Evidence & Complete Multi-Floor Walkable Program
+- **Floor 1 (`Z = 0.00 m`) — Grounded directly on official Purdue CAD `RHPH-1.dgn` (`S5`/`S6`)**:
+  - `1H05` / `1H09` NE Arcade Main Entrance & Inner Lobby (with AED station, twin globe vestibule transition, directory signage)
+  - `118` **Purdue University Pharmacy** (licensed retail campus pharmacy with curved prescription dispensing counter, consultation glass partition, lit OTC retail shelves, waiting seating, 3D `"PURDUE UNIVERSITY PHARMACY"` signage)
+  - `1H01` Central Racetrack Corridor + `123` Dispensing & Compounding Laboratory (island lab benches, wall fume/dispensing stations)
+  - `104` Dean's Suite & `106`–`112` Administrative Offices along SE facade
+  - `1H04` SE 5-Bay Arcade Entrance Lobby & `1S01` Stairwell
+  - `172` **193-Seat Curved Fan Tiered Auditorium** (concentric oak tiers, upholstered lecture seating, dual projection screens, AV lectern, acoustic wall slats, `172A` projection booth) & `164` **70-Seat Tiered Lecture Hall**
+  - `1H03` Diagonal Spine Corridor, `156` Office of Student Academic Services, `1H06` West University Street Vestibule, `1H02` North Exit, `1E01`/`1E02` Elevators, `1S01`–`1S04` Enclosed Stairwells, and tiled restrooms.
+- **Floors 2 & 3 (`Z = 3.72 m, 7.44 m`) — Grounded directly on Design Collaborative renovation photos (`S7`–`S14`)**:
+  - **2-Story College of Pharmacy Collaboration Commons (`RHPH 272 / 277A / 372`)** along the sweeping curved SW exterior wall: 4 glowing white circular ring pendant chandeliers, diagonal open steel-stringer/terrazzo-tread staircase against the bold teal-blue accent wall, curved mezzanine overlook with frameless glass balustrade & stainless standoffs, 5 framed mezzanine windows with gold molecular-bond & beaker frosted graphics, glass-front F2 group study rooms with oak-framed doors & TVs/whiteboards, round wood cafe tables with sculpted blue/white shell chairs, yellow lounge armchairs, curved banquette along the curved window wall, `"WELCOME"` entry corridor (`277A`) with gold/charcoal chevron molecular graphics, `"PURDUE UNIVERSITY / College of Pharmacy"` branding wall, mustard-yellow high-top alcove, and renovated active-learning classroom (`S14`: white tables, teal perforated rolling chairs, dual displays, clock, whiteboard).
+  - Remaining NE & West wing bays partitioned into classrooms, seminar rooms, faculty offices, restrooms, elevators, and enclosed stairwells.
+- **Floors 4 & 5 (`Z = 11.16 m, 14.87 m`)**:
+  - Medicinal Chemistry & Molecular Pharmacology (MCMP) and Industrial & Physical Pharmacy (IPPH) wet chemistry / pharmaceutical research laboratories (dark epoxy island benches with cabinets/sinks/reagent racks/glassware, illuminated fume hoods, analytical HPLC instruments, yellow flammable & blue acid safety cabinets), graduate write-up rooms, faculty offices, conference rooms, racetrack corridor, restrooms, elevators, and stairwells.
 
-The named Purdue GIS feature FID 606 identifies the Robert E. Heine Pharmacy Building, abbreviation RHPH. Its 22-vertex simplified source ring is preserved in the prior audit; the simplification tolerance was 0.25 m in the project-local mapping, not a survey tolerance. The original map service has no published survey accuracy or source date. Project campus placement origin is approximately (-193.842, 259.605) m relative to the project origin and local bounds are about 72.34 × 67.98 m; those values are source-transform computations, not surveyed dimensions. Overhangs and facade wall lines are not independently mapped.
-
-Purdue Archives evidence cited in the prior audit places the pharmacy facility's completion/move-in in 1970 and the Robert E. Heine name dedication in 1985. These dates identify the facility but do not establish facade alteration chronology. The current Purdue emergency plan (2026-03-13) describes five above-ground floors, lower Floor G and a basement, with pharmacy, labs, offices and classrooms. GIS level-coded attributes enumerate eight values and include a roof value around 61 (units/datum undocumented); that conflicts with the published six-story description when interpreted as physical stories. Use the emergency plan's explicit above-ground floor inventory provisionally and retain the GIS field conflict.
-
-## Viewpoint and source register
-
-| ID | Source and view | Evidence / limitations |
-|---|---|---|
-| **H1** | Nothda, [Wikimedia Commons photo](https://commons.wikimedia.org/wiki/File:Purdue_University_Robert_E_Heine_Pharmacy_Building.jpg), original retained as `audit/heine_pharmacy/heine_exterior_2023.jpg`. Capture: 2023-10-18 10:25, 4,000 × 3,000 px, Samsung Galaxy Z Flip5, 24 mm-equivalent lens; author Nothda; CC BY-SA 4.0. | Low upward oblique at close/medium distance of the signed entry elevation. Resolves brick bond, seven narrow window stacks, pale stone inserts, arcade arches, rooftop parapet/plant and entrance. Tree branches mask the left edge, the lower facade is partly hidden, and wide-angle perspective distorts bay spacing. No GPS/compass azimuth. |
-| **H2** | Purdue Events exterior image, downloaded as `sources/purdue_events_heine.jpg`; [place page](https://events.purdue.edu/robert_e_heine_pharmacy_building). Page/photo activity posted 2022-10-15; capture date/photographer not stated. | More distant, nearly frontal image of the same tall arcade frontage, including the full upper wall, central arch arcade, surrounding lawn and side return. Helps corroborate the seven-stack rhythm and parapet. Trees obscure some ground-floor bays; source has no camera pose or scale. |
-| **H3** | Purdue Office of Emergency Preparedness, [RHPH emergency plan](https://www.purdue.edu/operations/emergency-preparedness/rhph/), revision 2026-03-13; retained HTML at `audit/heine_pharmacy/purdue_oep_rhph.html`. | Current story/use inventory; no facade elevations. Floor G/basement are not shown in H1/H2 and their exposed grade relationships remain unknown. |
-| **H4** | Official Purdue GIS FID 606 saved in `audit/heine_pharmacy/heine_pharmacy_gis_feature.json`; layer date unavailable. | Identity and footprint only; no surveyed accuracy, wall/overhang separation or documented vertical datum. |
-| **H5** | Purdue pharmacy level-one plan (`https://legacy.pharmacy.purdue.edu/sites/default/files/inline-images/RHPH_level1.png`) and school/archive records cited in `audit/batch_b_buildings/heine_pharmacy_evidence.json`. | Plan is a ground-floor program lead, not exterior elevation evidence; its current registration/scale against GIS has not been established. |
-
-H1 and H2 are distinct photographic framings and distances but appear to show the same facade. No current photograph of the opposing long wall, end walls or rear/court elevation was located in the retained source pack. H1 crops are not counted as additional viewpoints. Google Street View was noted but not directly inspected in the prior packet. No building-specific LiDAR clip or aerial roof plan is retained here.
-
-## Entrance facade schedule (H1/H2; source-relative)
-
-Read H2 from left to right across the near-frontal wall; H1 supplies detail for the center and stonework. Compass face remains unregistered. The previous audit identifies this as the southeast/entry elevation, but the camera itself has no geolocation to verify that cardinal assignment.
-
-| Zone | Observed sequence | Detail / confidence |
-|---|---|---|
-| Upper brick facade | **7** narrow vertical glazing stacks across the principal wall. Each stack presents dark vertical glass above and below a pale rectangular stone-like panel/spandrel; narrow pale jamb strips and light horizontal courses connect the rhythm. | Seven are consistently visible in H1/H2. The photo supports five above-grade window rows described in prior audit/BEP, but individual floor boundaries and exact mullion count per opening are not dimensioned. |
-| Brick fields | Broad red/orange running-bond panels between stacks; horizontal pale belt courses pass behind/around the windows. | Strong visual repetition, but mortar type, brick blend and band material are unverified. |
-| Ground arcade | A continuous pale stone-like frame supports a sequence of round-headed arches at the base. H1 clearly resolves **at least five arch openings** across the visible run; H2 reveals the arcade continuing across the frontage. | Count of the complete run is not secure because trees and image edge mask its ends. The arch frames project forward from brick; their inner reveals and thickness create deep shadows. No dimensioned section. |
-| Public entry | Dark glazed doors set behind the arcade, near the center; flanking brick/spandrel zones continue above. | Door leaf count, exact portal bay, pharmacy retail windows/sign, threshold and accessibility layout are not resolved by the exterior view. |
-| Roof edge | Pale vertical-panel parapet/coping line; a compact raised mechanical enclosure is visible above it in H1/H2. | Supports low flat/parapet silhouette with at least one localized rooftop screen. No roof plan, equipment schedule or height datum. |
-| Returns | H2 shows part of a side return at far right; H1 shows the wall extending out of frame at left. | No complete end elevation, return length or opening schedule. Do not copy seven stacks to other sides. |
-
-The principal architectural identifier is the combination of tall narrow vertical window bands with intermittent pale stone-like spandrels over a deep round-arch entry arcade. Model research should preserve separate front-to-back depth: outer arcade legs/arches, brick wall behind, window strips and inset glass, and projecting horizontal bands. H1's low viewpoint makes the upper wall feel taller; use H2 to check whole-wall proportions, not to infer exact dimensions.
-
-## Material/color, roof and dimensional constraints
-
-Both images show red/orange brick with dark charcoal or bronze-looking frames, pale warm gray/buff stone-like trim and darker reflective glass. H1's direct daylight and H2's brighter frontal exposure differ; color remains photographic, uncalibrated. The arch frame looks pale stone or cast stone, but neither source provides a specification. The upper parapet has vertical panel divisions, possibly metal or stone; identity unresolved. Do not use prior model shader names as material evidence.
-
-The visible entry wall is tall, with five above-grade levels suggested by the repeated vertical glazing stacks and confirmed as program levels by the emergency plan. The lower G level and basement may be partly below grade or exposed on another face; neither photo resolves that. Purdue GIS's roof/level numeric fields have undocumented units and vertical datum; they cannot establish a 61 m building height. Prior modeling used an approximately 22 m wall estimate and a compact mechanical penthouse, both provisional. No surveyed eave, story, parapet or roof-service elevations were found.
-
-The available image set has no orthographic roof view. H1/H2 expose only parapet top and localized equipment; hidden roof membrane, drain slopes, terrace/lightwell topology and equipment positions remain unknown. No exact tile-level LiDAR/raster metadata or returns were inspected in this pass. Regional Indiana 3DEP availability is not building-specific evidence until tile/date/CRS/vertical datum and class filtering are documented.
-
-## Builder-facing brief and inherited-asset checks
-
-- Keep FID 606 and the 22-vertex source ring as the plan source with its 0.25 m simplification and non-survey caveat. Verify wall versus roof edge before using it as a shell boundary.
-- Use five above-grade rows provisionally, with lower Floor G/basement kept distinct from the street facade until a grade walkaround resolves exposure.
-- Reproduce the principal wall as seven slim vertical glazing stacks with pale spandrels/bands over the projected round-arch arcade. Keep the arch frame and background brick wall separate in depth.
-- Keep entrance signage, doors, retail pharmacy interior cues and accessible approach unresolved where not visible; the ground-floor plan may guide interior program but does not identify the exterior entry by itself.
-- Do not repeat H1/H2 counts on hidden faces, set total height from GIS `R=61`, or treat the old approximately 22 m height/roof penthouse as verified.
-- Discrepancy checklist against prior asset: seven stacks and arcade now have two real photo framings; other facades remain generalized; roof shape/equipment and absolute heights remain estimates; GIS and published level data still conflict.
-
-## Gap register
-
-| Gap | Evidence tried and limit | Needed evidence | Consequence |
-|---|---|---|---|
-| Opposite and end elevations | H1/H2 show the same entry wall; only a partial right return. | Current four-face street-level sequence, corner-to-corner shots and court/service-side views. | Other openings, blank bays, doors, loading, and corner details remain unknown. |
-| Facade orientation and camera registration | H1 EXIF has camera/date/lens but no GPS; H2 has no pose. | Geotagged camera position/bearing matched to the FID 606 ring. | The strong schedule could be assigned to the wrong cardinal face. |
-| Exact opening count/profile per level | Seven stacks are clear; individual mullions/floor breaks are not fully resolved. | Frontal high-resolution elevations or as-built facade drawings and close bay details. | Window dimensions, spandrel profile, frame depth and floor datum remain approximate. |
-| Arcade geometry and entry configuration | Arch rhythm visible but complete count, section and door layout are partly occluded. | Front/oblique close entry photos, accessible-entry drawings and stone/arcade sections. | Arch count, voussoir/soffit depth, portal relation and approach cannot be measured. |
-| Roof plan/equipment and vertical datums | Parapet and one compact raised volume visible only; GIS R/Extrution are undocumented. | As-built roof/elevation plans and current high-angle images; datum-tied survey if available. | Roof silhouette and height remain estimates. |
-| Floor-count semantic conflict | OEP lists Floors 1–5, G and basement; GIS has eight coded levels and R=61 without units. | GIS field dictionary plus current sections/plan set and surveyed vertical datum. | Above/below-grade levels and overall height may be misrepresented. |
-| Phase/material/current condition | History fixes 1970 completion and 1985 naming, but not facade alteration phases; images are 2022–23. | Renovation/as-built history, current close material photos, finish schedule and archive imagery. | Original/current differences and material identities unresolved. |
-| LiDAR availability | No RHPH-specific point/raster clip retained in existing audit. | Identify tile and acquisition date, preserve metadata/CRS/units/classes, isolate roof and ground returns. | No independent vertical constraint. |
-
-## Provenance and retained files
-
-`source_register.json` records URLs, dates, provider, limitations and SHA-256 hashes for the two inspected local image/page sources and points to the existing GIS/emergency-plan records. The original 2023 CC BY-SA 4.0 image and metadata remain preserved at `audit/heine_pharmacy/heine_exterior_2023.jpg` and its Commons page. The new Purdue Events image and HTML are in `sources/`. This research-only pass did not edit any model, builder, placement, manifest or master file.
+## Source Inventory
+Full machine-readable source index saved in [source_index.json](file:///mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/heine_pharmacy/second_pass/sources/source_index.json).

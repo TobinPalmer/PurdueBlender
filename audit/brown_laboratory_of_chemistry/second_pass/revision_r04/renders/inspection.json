@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/brown_laboratory_of_chemistry.blend",
+  "asset_sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
+  "collection": "Asset_brown_laboratory_of_chemistry",
+  "object_count": 175,
+  "mesh_objects": 4,
+  "bounds_min": [
+    -56.1501579284668,
+    -19.75528335571289,
+    0.0
+  ],
+  "bounds_max": [
+    58.26631546020508,
+    19.706815719604492,
+    24.079999923706055
+  ],
+  "size_m": [
+    114.41647338867188,
+    39.46209716796875,
+    24.079999923706055
+  ],
+  "blender": "5.3.0"
+}

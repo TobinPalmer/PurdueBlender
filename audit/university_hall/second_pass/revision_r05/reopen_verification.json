@@ -1,0 +1,18 @@
+{
+  "building_id": "university_hall",
+  "revision": "r05",
+  "asset_path": "modular/buildings/university_hall.blend",
+  "asset_sha256": "28655f4ea92146be166e51190e5fcf3c313721d1531bfd079f4aabdb8180a22a",
+  "scene": "Building_university_hall",
+  "collection": "Asset_university_hall",
+  "total_objects": 94,
+  "meshes": 53,
+  "lights": 40,
+  "verts": 201503,
+  "polys": 94506,
+  "bounds_min": [-19.5254, -22.2273, -0.0039],
+  "bounds_max": [9.9039, 23.0073, 30.45],
+  "size_m": [29.4293, 45.2345, 30.4539],
+  "external_images": [],
+  "linked_libs": []
+}
