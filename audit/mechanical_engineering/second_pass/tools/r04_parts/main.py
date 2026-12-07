@@ -147,15 +147,9 @@ def main():
     build_gatewood(mb)
     mb.build(PFX + "Gatewood", M, root)
     n_int = build_interior(M, root)   # before the FONT loop: the atrium clock appends its numerals to TEXTS
-    # engraved name over the historic doors (M01: two lines, MECHANICAL / ENGINEERING)
-    A, B = Vector(uv(69.73, 0)), Vector(uv(0, 0))
-    t = (B - A).normalized()
-    out = Vector((t.y, -t.x))
-    C = A + t * (69.73 - 54.07) - out * 0.45 + out * 0.026
-    hdg = math.atan2(t.y, t.x)
-    texts = [("Entrance_Name_0", "MECHANICAL", 0.22, (C.x, C.y, 5.0), hdg, "letter"),
-             ("Entrance_Name_1", "ENGINEERING", 0.22, (C.x, C.y, 4.7), hdg, "letter")] + list(TEXTS)
-    for (nm, body, size, loc, h, mk) in texts:
+    # r04: the MECHANICAL / ENGINEERING lines are placed by old_portal() on the impost band (TEXTS)
+    texts = list(TEXTS)
+    for (nm, body, size, loc, h, mk, *spin) in texts:
         cu = bpy.data.curves.new(PFX + nm, "FONT")
         cu.body = body
         cu.size = size
@@ -165,7 +159,7 @@ def main():
         coll.objects.link(ob)
         ob.parent = root
         ob.location = loc
-        ob.rotation_euler = (math.pi / 2, 0, h)
+        ob.rotation_euler = (math.pi / 2, spin[0] if spin else 0.0, h)   # r04: optional in-plane spin (clock)
         ob.data.materials.append(M.get(mk) or M["letter"])
     n_mesh = sum(1 for o in coll.all_objects if o.type == "MESH")
     print(PFX + "DONE", len(coll.all_objects), "objects", n_mesh, "meshes", n_int, "interior objects,",

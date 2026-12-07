@@ -122,6 +122,14 @@ def mats():
     M["letter"] = principled(PFX + "Engraved_Lettering", (0.30, 0.28, 0.23), rough=0.9)[0]
     M["bronze"] = principled(PFX + "Bronze_Lettering", (0.30, 0.18, 0.08), rough=0.35, metal=0.85)[0]
     M["bronze_dark"] = principled(PFX + "Bronze_Plaque", (0.10, 0.065, 0.035), rough=0.4, metal=0.8)[0]
+    # ---- r04 exterior additions: portal limestone and carving (M20, M21, M23), Gatewood light-well precast (M19),
+    # 1942 roof duct (M16, M17), entrance ramps and guards (M21, M16)
+    M["stone_portal"] = principled(PFX + "Limestone_Portal_Smooth", (0.55, 0.51, 0.42), rough=0.85, spec=0.2)[0]
+    M["stone_carved"] = carved_mat(PFX + "Limestone_Portal_Carved", (0.53, 0.49, 0.40), (0.33, 0.30, 0.24))
+    M["precast_buff"] = principled(PFX + "Precast_Buff_Light_Well", (0.62, 0.55, 0.42), rough=0.85, spec=0.2)[0]
+    M["duct"] = principled(PFX + "Rooftop_Duct_Galvanized", (0.66, 0.67, 0.66), rough=0.35, metal=0.85)[0]
+    M["steel"] = principled(PFX + "Ramp_Guard_Steel", (0.62, 0.63, 0.62), rough=0.3, metal=0.9)[0]
+    M["concrete_ext"] = principled(PFX + "Ramp_Concrete", (0.55, 0.54, 0.51), rough=0.85, spec=0.2)[0]
     # ---- interior finishes (atrium, lab and classroom photos; see interior_layout.md)
     M["int_wall"] = principled(PFX + "Int_Wall_Cream_Plaster", (0.72, 0.68, 0.58), rough=0.85, spec=0.2)[0]
     M["int_wall_gw"] = principled(PFX + "Int_Wall_Gatewood_Beige", (0.70, 0.62, 0.50), rough=0.85, spec=0.2)[0]
@@ -147,7 +155,22 @@ def mats():
     M["board"] = principled(PFX + "Int_Whiteboard", (0.88, 0.88, 0.88), rough=0.2, spec=0.5)[0]
     M["sofa"] = principled(PFX + "Int_Leather_Sofa", (0.20, 0.10, 0.05), rough=0.45)[0]
     M["clock_face"] = principled(PFX + "Int_Clock_Face", (0.90, 0.90, 0.88), rough=0.3)[0]
+    # r04 clock and finish additions (I25 / I26 clock close-ups)
+    M["iron_green"] = principled(PFX + "Int_Clock_Cast_Iron_Green", (0.05, 0.15, 0.08), rough=0.45, metal=0.2)[0]
+    M["brass"] = principled(PFX + "Int_Clock_Brass_Wheels", (0.66, 0.48, 0.17), rough=0.25, metal=0.95)[0]
+    M["oak"] = principled(PFX + "Int_Oak_Light", (0.58, 0.42, 0.24), rough=0.5)[0]
     M["door"] = principled(PFX + "Int_Door_Wood", (0.40, 0.25, 0.12), rough=0.5)[0]
+    # r04 renovated bar corridor (I28 post-2025 photo): light grey speckled resilient floor with dark grey inlay
+    # bands, white 2x2 lay-in ceiling with linear LED slots, red-oak doors with vision lites in light grey
+    # hollow-metal frames, light grey aluminium storefronts with a frosted film band
+    M["vinyl_corr"] = noise_mat(PFX + "Int_Floor_Resilient_LightGray", (0.60, 0.60, 0.58), (0.72, 0.72, 0.70), 140.0, 0.3)
+    M["inlay_dark"] = principled(PFX + "Int_Floor_Inlay_DarkGray", (0.11, 0.11, 0.115), rough=0.35, spec=0.4)[0]
+    M["ceil_corr"] = ceiling_tile(PFX + "Int_Ceiling_LayIn_2x2_White", -BAR_DEG, c=(0.86, 0.86, 0.85),
+                                  line=(0.64, 0.64, 0.63), size=0.6096)
+    M["led_slot"] = emit(PFX + "Int_Linear_LED_Slot", (1.0, 0.98, 0.94), 3.0)
+    M["oak_door"] = principled(PFX + "Int_Door_Red_Oak_Veneer", (0.42, 0.18, 0.06), rough=0.45, spec=0.4)[0]
+    M["frame_grey"] = principled(PFX + "Int_Frame_Hollow_Metal_LightGray", (0.42, 0.44, 0.45), rough=0.4, metal=0.5)[0]
+    M["frost"] = principled(PFX + "Int_Glass_Frosted_Film", (0.78, 0.80, 0.80), rough=0.3, spec=0.5)[0]
     return M
 
 
@@ -328,7 +351,7 @@ def window(mb, A, t, out, u0, u1, za, zb, nm, transom, inset=0.2, glass="glass")
 
 def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False, mat=None, piers=True,
            wall_mat=None, bands=(), z_bottom=0.0, ignore=(), gaps=(), gaps_z=8.0, skip_row=lambda uc, lab: False,
-           heads=None, inner="auto"):
+           heads=None, inner="auto", bay_at=None, pier_at=None):
     """Exterior wall from A to B (counter-clockwise polygon edge => outward is to the right of A->B).
     gaps: (u0, u1) spans along the wall with no piers, and no bands below gaps_z (entrance surrounds).
     r03: a row may carry a 7th element (glass material key, or 'void'); the inner wall face gets the interior
@@ -344,8 +367,8 @@ def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False,
     im = INNER.get(wm) if inner == "auto" else inner
     hd = heads or (fam.get("heads") if fam is not None else None)
     holes = []
-    if fam is not None:
-        centers, pitch = bays(L, fam)
+    if fam is not None:  # r04: bay_at / pier_at give explicit bay centres and pier lines (uneven 1932 rhythm)
+        centers, pitch = (list(bay_at), fam["pitch"]) if bay_at is not None else bays(L, fam)
         for i, uc in enumerate(centers):
             if skip_bay(i, uc):
                 continue
@@ -373,8 +396,9 @@ def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False,
                 mb.box(hd, A + t * (h[0] - 0.05), t, out, h[1] - h[0] + 0.1, 0.02, h[3], h[3] + 0.22)
         if fam is not None and piers:
             pw, pp, pz0, pz1 = fam["pier"]
-            centers, pitch = bays(L, fam)
-            edges = [c - pitch / 2 for c in centers] + ([centers[-1] + pitch / 2] if centers else [])
+            centers, pitch = (list(bay_at), fam["pitch"]) if bay_at is not None else bays(L, fam)
+            edges = list(pier_at) if pier_at is not None else \
+                [c - pitch / 2 for c in centers] + ([centers[-1] + pitch / 2] if centers else [])
             for ue in edges:
                 if any(g0 - pw / 2 <= ue <= g1 + pw / 2 for g0, g1 in gaps):
                     continue
@@ -406,27 +430,31 @@ def build_1932(mb):
     t = (B - A).normalized()
     out = Vector((t.y, -t.x))
     s_pc = L - pc
-
-    def skip(i, uc):
-        return abs(uc - s_pc) < 3.5
-
+    # r04 bay rhythm (M21, M23, M16 estimates): pavilion piers carrying the downpipes at s_pc +/- 4.85, three
+    # bays NE of the pavilion (~3.04 m) and fourteen SW of it (~3.39 m); no pilasters (not in the photos)
+    pv = 4.85
+    e0, e1 = fam["end"], L - fam["end"]
+    pier_at = [e0 + (s_pc - pv - e0) * k / 3 for k in range(4)] + \
+        [s_pc + pv + (e1 - s_pc - pv) * k / 14 for k in range(15)]
+    bay_at = [(a + b) / 2 for a, b in zip(pier_at, pier_at[1:]) if not (a < s_pc < b)]
     extra = []
-    for side in (-1, 1):  # narrow pavilion windows flanking the portal (stair hall)
-        c = s_pc + side * 2.85
-        for row in fam["rows"]:
-            extra.append((c - 0.33, c + 0.33, row[1], row[2], 0, row[5]))
-    for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, 2015 photo)
+    for side in (-1, 1):  # narrow stair-hall windows flanking the portal, half a storey offset (M21, M23)
+        c = s_pc + side * 3.6
+        extra.append((c - 0.225, c + 0.225, 1.35, 1.8, 0, None, "glass_dark"))
+        for (za, zb, tr) in ((3.75, 5.95, [1 / 3, 2 / 3]), (7.6, 9.65, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
+            extra.append((c - 0.33, c + 0.33, za, zb, 0, tr))
+    for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, M21)
         extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
-    extra.append((s_pc - 1.35, s_pc + 1.35, 0.0, 6.72, 0, None, "void"))  # portal opening (built separately)
-    facade(mb, A, B, 16.2, fam, openings_extra=extra, skip_bay=skip, bands=old_bands,
-           gaps=[(s_pc - 2.4, s_pc + 2.4)], gaps_z=8.0)
-    for (a, b) in ((s_pc - 3.49, s_pc - 3.22), (s_pc + 3.22, s_pc + 3.49)):  # pavilion pilasters
-        mb.box("brick_old", A + t * a, t, out, b - a, 0.18, 3.4, 15.45)
-    old_portal(mb, A + t * s_pc, t, out)
-    C = A + t * s_pc  # crest: octagonal carved stone panel, raised inner octagon and boss
-    octa(mb, "stone_old", C, t, out, 10.7, 0.78, 0.0, 0.16)
-    octa(mb, "stone_old", C, t, out, 10.7, 0.55, 0.16, 0.24)
-    octa(mb, "stone", C, t, out, 10.7, 0.2, 0.24, 0.3)
+    extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.04, 0, None, "void"))  # portal opening (built separately)
+    facade(mb, A, B, 16.2, fam, openings_extra=extra, bands=old_bands, gaps=[(s_pc - 2.2, s_pc + 2.2)],
+           gaps_z=8.0, bay_at=bay_at, pier_at=pier_at)
+    for sg in (-1, 1):  # stone mullions and head of the triple window (M21)
+        mb.box("stone_portal", A + t * (s_pc + sg * 0.31 - 0.09), t, out, 0.18, 0.08, 13.05, 15.15)
+    mb.box("stone_portal", A + t * (s_pc - 0.92), t, out, 1.84, 0.08, 15.05, 15.3)
+    C = A + t * s_pc
+    old_portal(mb, C, t, out)
+    portal_ramps(mb, C, t, out)
+    crest_1932(mb, C, t, out)
 
     def bay_details(A_, t_, o_, uc):
         # herringbone spandrel between floors 1 and 2 on a stone strip, framed panel lines under the floor-1
@@ -438,12 +466,10 @@ def build_1932(mb):
         mb.box("brick_old", A_ + t_ * (uc - 0.975), t_, o_, 1.95, 0.04, 11.55, 11.75)
         mb.box("brick_old", A_ + t_ * (uc - 1.075), t_, o_, 2.15, 0.08, 11.75, 11.9)
 
-    centers, pitch = bays(L, fam)
-    for i, uc in enumerate(centers):
-        if not skip(i, uc):
-            bay_details(A, t, out, uc)
-    for uu in (s_pc - 3.75, s_pc + 3.75, 2.2, L - 2.2):  # copper downpipes
-        mb.box("copper", A + t * (uu - 0.08) + out * 0.05, t, out, 0.16, 0.14, 0.0, 15.6)
+    for uc in bay_at:
+        bay_details(A, t, out, uc)
+    for uu in (s_pc - pv, s_pc + pv, e0, e1):  # copper downpipes on the pavilion and end piers (M21, M23)
+        mb.box("copper", A + t * (uu - 0.08) + out * 0.10, t, out, 0.16, 0.14, 0.0, 15.6)
     # NE end (u = L): 4 bays
     fam_ne = dict(fam, pitch=4.0)
     facade(mb, uv(L, 19.55), uv(L, 0), 16.2, fam_ne, bands=old_bands)
@@ -460,14 +486,15 @@ def build_1932(mb):
     # roof: truncated hip, eave 16.2, crest 19.0 (LiDAR), flat crown membrane, terracotta vents
     rp = [Vector(p) for p in poly]
     hip_roof(mb, rp, 16.25, [6.0] * 4, 19.0, "tile_old", "memb_dark", over=0.5, fascia="copper")
-    q = [uv(32.0, 12.4), uv(47.3, 12.4), uv(47.3, 19.6), uv(32.0, 19.6)]
+    # r04: uv is left-handed, so walk the rooftop boxes counter-clockwise in xy (outer face = brick, not int_wall)
+    q = ccw([uv(32.0, 12.4), uv(47.3, 12.4), uv(47.3, 19.6), uv(32.0, 19.6)])
     for i in range(4):
         facade(mb, q[i], q[(i + 1) % 4], 19.35, None, wall_mat="brick_old", z_bottom=16.2)
     flat(mb, "memb_dark", q, 19.35)
     coping(mb, q, 19.45)
-    q = [uv(42.0, 19.6), uv(47.3, 19.6), uv(47.3, 23.6), uv(42.0, 23.6)]
+    q = ccw([uv(42.0, 19.6), uv(47.3, 19.6), uv(47.3, 23.6), uv(42.0, 23.6)])
     for i in range(4):
-        facade(mb, q[i], q[(i + 1) % 4], 19.8, None, wall_mat="brick_old", z_bottom=11.7)
+        facade(mb, q[i], q[(i + 1) % 4], 19.8, None, wall_mat="brick_old", z_bottom=11.7, ignore=("w1929",))
     flat(mb, "memb_dark", q, 19.8)
     coping(mb, q, 19.9)
     for u in (11.0, 23.0, 37.0, 49.5, 55.5):

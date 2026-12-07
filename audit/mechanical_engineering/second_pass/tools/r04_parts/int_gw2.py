@@ -47,7 +47,7 @@ def build_w_interior(mb):
     plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wf1, w_excl(1)[2:3], 3.0, 3.0)
     # ---- floors 2 and 3 (offices and conference rooms on the mall side, lab / open office in the g2 tail)
     nw = [-26.1, -23.39, -19.5, -15.53, -12.28, -9.035, -4.11]   # pier centres of the NW face
-    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.5, 15.45))):
+    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.9, 15.45))):
         F.box(mb, "vinyl", -30.5, 8.6, -4.11, 10.6, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, -30.2, 8.6, -4.4, 10.6, z1, sa=3.25, sb=2.0)
         mr = [(x, y, "office") for x, y in zip(nw, nw[1:])]
@@ -61,9 +61,9 @@ def build_w_interior(mb):
         grid_fill(mb, GF, -15.5, 0.5, -0.5, 18.5, z0, wup, ("desk", "bench")[k], w_excl(2), sa=3.6, sb=3.0)
         plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wup, w_excl(2)[2:3], 3.0, 3.0)
     # ---- W stair (switch-back against the SW wall) with its enclosure
-    ustair(mb, GF, *W_ST, [0.15, 7.9, 12.5])
-    seg_rail(mb, GF.p(W_ST[0], W_ST[1] + 1.3), GF.p((W_ST[0] + W_ST[2]) / 2, W_ST[1] + 1.3), 12.5)
-    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 15.45)):
+    ustair(mb, GF, *W_ST, [0.15, 7.9, 12.9])
+    seg_rail(mb, GF.p(W_ST[0], W_ST[1] + 1.3), GF.p((W_ST[0] + W_ST[2]) / 2, W_ST[1] + 1.3), 12.9)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.9, 15.45)):
         wall(mb, GF, W_ST[0] - 0.1, W_ST[1], W_ST[0] - 0.1, W_ST[3], z0, z1)
         wall(mb, GF, W_ST[2] + 0.1, W_ST[1], W_ST[2] + 0.1, W_ST[3], z0, z1, doors=(W_ST[1] + 0.65,))
     # ---- party walls: g1 / atrium (cased links at the corridor and the balcony), g1 / g3 corner, g2 / g3
@@ -73,7 +73,7 @@ def build_w_interior(mb):
                cased=[(20.11, 22.11, 0.15, 3.4), (19.61, 22.61, 7.9, 10.2)])
     party_runs(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), 0.0, 16.0, only=20.0)
     party_runs(mb, GF.p(0.0, 19.1), GF.p(0.0, 0.0), 0.0, 15.8, clip=(0.0, 18.42),
-               cased=[(15.6, 17.6, 0.15, 3.4), (15.6, 17.6, 7.9, 10.2), (15.6, 17.6, 12.5, 14.8)])
+               cased=[(15.6, 17.6, 0.15, 3.4), (15.6, 17.6, 7.9, 10.2), (15.6, 17.6, 12.9, 15.2)])
 
 
 def build_g3_interior(mb):
@@ -127,17 +127,17 @@ def build_g3_interior(mb):
         row(mb, F, [(x, y, "office") for x, y in zip(e, e[1:])], 13.6, b1, z0, z1, 13.6, "+b", ends=(True, False))
     lights(mb, F, 0.4, 13.9, 3.4, 18.4, z1, sa=1.5, sb=2.4)
     # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
-    z0 = 12.5
+    z0 = 12.9
     grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
     plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(wellb)], 3.4, 3.0)
     lights(mb, F, 6.8, 6.8, 27.4, 12.3, 17.5, sa=3.4, sb=2.0)
     # ---- stair and enclosure (all floors)
-    ustair(mb, F, *G3_ST, [0.15, 7.9, 12.5])
-    seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.5)
-    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 19.4)):
+    ustair(mb, F, *G3_ST, [0.15, 7.9, 12.9])
+    seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.9)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.9, 19.4)):
         wall(mb, F, 3.8, 4.0, 3.8, 13.5, z0, z1, doors=(4.85,))
         wall(mb, F, 0.0, 13.5, 3.8, 13.5, z0, z1)
     # ---- party walls: east wing / atrium corner (cased links), floor-3 strip above the atrium roof
     party_runs(mb, F.p(34.2, 19.1), F.p(34.2, 0.0), 0.0, 19.2,
-               cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.5, 14.8)])
-    party_runs(mb, F.p(34.2, 0.0), F.p(0.0, 0.0), 12.5, 13.3, only=13.3)
+               cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.9, 15.2)])
+    party_runs(mb, F.p(34.2, 0.0), F.p(0.0, 0.0), 12.9, 13.3, only=13.3)

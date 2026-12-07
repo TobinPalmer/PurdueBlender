@@ -1,1 +1,1 @@
-ext ext_r04 int_core int_bar int_wings int_gw int_gw2 int_atrium main
+ext ext_r04 portal_r04 int_core int_bar int_wings int_gw int_gw2 int_atrium clock_r04 main

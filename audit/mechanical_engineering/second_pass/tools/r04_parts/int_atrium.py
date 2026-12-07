@@ -50,9 +50,14 @@ def build_atrium(mb):
     slab(mb, low, sky, 11.9, 0.0, None, "ceil_bar")
     for c in COLS:
         cyl(mb, "column", uv(*c), 0.33, 0.15, 11.9)
-    for P in (VOID_A, VOID_B[:2] + VOID_B[2:]):
+    for P in (VOID_A, VOID_B):
         for i in range(len(P) - (1 if P is not VOID_A else 0)):
-            seg_rail(mb, uv(*P[i]), uv(*P[(i + 1) % len(P)]), 7.9)
+            rail = seg_rail
+            if P is VOID_B and i == 2:     # r04: frameless glass nose in front of the clock (I25)
+                rail = glass_rail
+            elif P is VOID_B and i == 1:   # r04: side bridge with three warm-wood rails on steel posts (I26)
+                rail = wood_rail
+            rail(mb, uv(*P[i]), uv(*P[(i + 1) % len(P)]), 7.9)
     clock(mb, GF.p(*CLOCK_GF), -(Vector(U2) + Vector(V2)) / SQ2, 7.9)
     # ---- floor 1: link corridor, open atrium (lounge, study, display cases), kitchen / IDF, classroom 1130
     classroom_1130(mb)
@@ -136,13 +141,13 @@ def build_east_interior(mb):
     grid_fill(mb, F, -5.0, 40.4, 22.4, 53.6, 0.15, east, "machine", ex + [uvp(rect(2.5, 47.5, 9.5, 54.0))],
               sa=3.4, sb=2.6)
     plights(mb, F, -6.0, 39.8, 26.8, 54.0, 7.3, east, ex, 3.0, 3.0)
-    for (z0, z1) in ((0.15, 7.3), (7.9, 11.75), (12.5, 15.45)):
+    for (z0, z1) in ((0.15, 7.3), (7.9, 11.75), (12.9, 15.45)):
         wall(mb, F, 22.9, 44.4, 22.9, 53.99, z0, z1, doors=(45.15,))
         wall(mb, F, 22.9, 44.4, 26.8, 44.4, z0, z1)
-    ustair(mb, F, *E_ST, [0.15, 7.9, 12.5])
-    seg_rail(mb, F.p(E_ST[0], E_ST[1] + 1.3), F.p((E_ST[0] + E_ST[2]) / 2, E_ST[1] + 1.3), 12.5)
+    ustair(mb, F, *E_ST, [0.15, 7.9, 12.9])
+    seg_rail(mb, F.p(E_ST[0], E_ST[1] + 1.3), F.p((E_ST[0] + E_ST[2]) / 2, E_ST[1] + 1.3), 12.9)
     # ---- floors 2 and 3: corridor v 44.5-46.5, offices / classroom on the north, labs in the sawtooth bays
-    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.5, 15.45))):
+    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.9, 15.45))):
         F.box(mb, "terrazzo", -0.5, 44.5, 22.9, 46.5, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, 0.0, 44.5, 22.6, 46.5, z1, sa=3.0, sb=2.0)
         e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [22.9]

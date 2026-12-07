@@ -176,23 +176,24 @@ def build_1942_interior(mb):
     ua, ub = 54.55, 69.07
     cw = (60.8, 62.8)
     v9 = WK(9)
-    g_out = [(ua, 19.55), (ub, 19.55), (ub, 41.85), (66.2, 41.85), (66.2, 45.03), (ub, 45.03), (ub, 66.98), (ua, 66.98)]
-    f1_out = [(ua, 19.55), (ub, 19.55), (ub, 41.85), (65.0, 41.85), (65.0, 45.03), (ub, 45.03), (ub, 66.98),
+    g_out = [(ua, 19.55), (ub, 19.55), (ub, 39.71), (66.2, 39.71), (66.2, 42.89), (ub, 42.89), (ub, 66.98), (ua, 66.98)]
+    f1_out = [(ua, 19.55), (ub, 19.55), (ub, 39.71), (65.0, 39.71), (65.0, 42.89), (ub, 42.89), (ub, 66.98),
               (ua, 66.98)]
     plate(mb, F, g_out, [], 1.3, 1.3, "vinyl", None, "int_white")
     plate(mb, F, f1_out, [rect(57.6, 36.2, 60.5, 41.45)], 4.5, 0.25, "vinyl", "ceil_bar")
     slab(mb, F.pts(rect(ua, 19.55, ub, 66.98)), [], 7.25, 0.0, None, "ceil_bar")
     for i, (z0, z1) in enumerate(((1.3, 4.25), (4.5, 7.25))):
         sw = vsplit(19.55, WK(4), E42, "office") + [(WK(4), WK(6), "stair")] + vsplit(WK(6), v9, E42, "office")
-        ne = vsplit(19.55, WK(6), E42, "office") + [(WK(6), WK(7), "hall" if i == 0 else "balcony")] + \
-            vsplit(WK(7), v9, E42, "office")
+        # r04: NE entrance hall re-centred on the glass-block entrance at v 41.3 (ext_r04, M16 / M17 estimate)
+        ne = vsplit(19.55, 39.71, [e for e in E42 if e < 37.0], "office") + \
+            [(39.71, 42.89, "hall" if i == 0 else "balcony")] + vsplit(42.89, v9, E42, "office")
         F.box(mb, "terrazzo", cw[0] + 0.075, 19.55, cw[1] - 0.075, v9 - 0.075, z0, z0 + 0.008, skip=("bottom",))
         lights(mb, F, cw[0] + 0.3, 19.9, cw[1] - 0.3, v9 - 0.3, z1, sa=1.6, sb=3.4)
         wing_side(mb, z0, z1, sw, ua, cw[0] - 0.075, cw[0], "-a", doors=[35.4])
         if i == 0:
-            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", holes=[(42.4, 44.5, z0, z0 + 2.4)])
+            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", holes=[(40.25, 42.35, z0, z0 + 2.4)])
         else:
-            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", doors=[42.4])
+            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", doors=[41.3])
         wall(mb, F, ua, v9, ub, v9, z0, z1, doors=(61.8,))
         labroom(mb, F, ua, v9 + 0.075, ub, 66.98, z0)   # SE research lab across the end
         lights(mb, F, ua + 0.5, v9 + 0.5, ub - 0.5, 66.6, z1)
@@ -201,9 +202,10 @@ def build_1942_interior(mb):
     flight(mb, F, 57.6, 36.2, 60.5, 41.45, 1.3, 4.5, axis="b", rev=True)
     seg_rail(mb, F.p(57.6, 36.2), F.p(57.6, 41.45), 4.5)
     seg_rail(mb, F.p(57.6, 41.45), F.p(60.5, 41.45), 4.5)
-    # NE entrance: vestibule at the door sill (0.35), short flight up to the raised ground floor, double-height hall
-    F.box(mb, "int_white", 67.9, 41.85, ub, 45.03, 0.0, 0.35, fm={"top": "terrazzo"})
-    F.box(mb, "int_white", 66.2, 41.85, 67.9, 45.03, 0.0, 0.35)
-    flight(mb, F, 66.2, 41.85, 67.9, 45.03, 0.35, 1.3, axis="a", rev=True)
-    seg_rail(mb, F.p(65.0, 41.85), F.p(65.0, 45.03), 4.5)
-    lights(mb, F, 65.3, 42.2, 68.8, 44.7, 7.25, sa=1.7, sb=1.6)
+    # NE entrance: vestibule at the door sill (r04: 0.6, four outside steps), short flight up to the raised ground
+    # floor, double-height hall
+    F.box(mb, "int_white", 67.9, 39.71, ub, 42.89, 0.0, 0.6, fm={"top": "terrazzo"})
+    F.box(mb, "int_white", 66.2, 39.71, 67.9, 42.89, 0.0, 0.6)
+    flight(mb, F, 66.2, 39.71, 67.9, 42.89, 0.6, 1.3, axis="a", rev=True)
+    seg_rail(mb, F.p(65.0, 39.71), F.p(65.0, 42.89), 4.5)
+    lights(mb, F, 65.3, 40.06, 68.8, 42.54, 7.25, sa=1.7, sb=1.6)

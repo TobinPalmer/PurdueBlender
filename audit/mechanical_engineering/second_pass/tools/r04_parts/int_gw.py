@@ -1,10 +1,11 @@
 # ======================================================================== r03 interior: Gatewood (shared constants/helpers)
 # Gatewood levels: floor 1 at 0.15 (double height to the 7.3 slab soffit; small rooms get a 4.0 drop ceiling),
-# floor 2 at 7.9 (soffit 7.3), floor 3 at 12.5 (soffit 11.75); ceilings 15.45 (W block, east wing), 19.4 / 17.5
+# floor 2 at 7.9 (soffit 7.3), floor 3 at 12.9 (soffit 11.75; r04: I22 puts Gatewood F3 1.118 m above bar F3 11.85,
+# held 0.35 under the row-3 sills at 13.25); ceilings 15.45 (W block, east wing), 19.4 / 17.5
 # (courtyard block under the hip / light well), 11.9 under the atrium roof. Plates are inset on exterior faces and
 # reach the party line where the neighbour owns the wall slot. Room names/numbers: Purdue room lists and photos;
 # positions are estimates (interior_layout.md).
-GW_LV = [(0.15, None), (7.9, 7.3), (12.5, 11.75)]
+GW_LV = [(0.15, None), (7.9, 7.3), (12.9, 11.75)]
 W_F1 = [(-28.44, 2.85), (-25.87, 2.85), (-25.87, 4.15), (-20.91, 4.15), (-20.91, 2.85), (-4.11, 2.85),
         (-4.11, 13.95), (-18.335, 13.95), (-30.87, 26.485), (-40.18, 17.175)]
 W_UP = [(-28.44, 2.85), (-4.11, 2.85), (-4.11, 13.95), (-18.335, 13.95), (-30.87, 26.485), (-40.18, 17.175)]
