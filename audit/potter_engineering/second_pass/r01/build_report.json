@@ -1,0 +1,1039 @@
+{
+ "building_id": "potter_engineering",
+ "revision": "r01",
+ "base_asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\potter_engineering\\assets\\base_db9c22c8cd12.blend",
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\potter_engineering.blend",
+ "asset_sha256": "72a5f0b8095bb476c0370b4666beb58934bc16bcb15fd9f1b88dcf639407c293",
+ "file_size_bytes": 1490550,
+ "scene": "Building_potter_engineering",
+ "collection": "Asset_potter_engineering",
+ "root": "AssetRoot_potter_engineering",
+ "kept_vignette_objects": [
+  "POTR_Historic2016_Lab205_BaseCabinet",
+  "POTR_Historic2016_Lab205_BaseCabinet.001",
+  "POTR_Historic2016_Lab205_BaseCabinet.002",
+  "POTR_Historic2016_Lab205_BenchTop",
+  "POTR_Historic2016_Lab205_Handle",
+  "POTR_Historic2016_Lab205_Handle.001",
+  "POTR_Historic2016_Lab205_Handle.002",
+  "POTR_Historic2016_Lab205_UpperCabinet",
+  "POTR_Historic2016_Lab205_UpperCabinet.001",
+  "POTR_Historic2016_Lab205_UpperCabinet.002",
+  "POTR_R205_Bench_Meter_Base",
+  "POTR_R205_Bench_Meter_Display",
+  "POTR_R205_Faucet_Handle_0",
+  "POTR_R205_Faucet_Handle_1",
+  "POTR_R205_Gooseneck_Lab_Faucet",
+  "POTR_R205_Sink_Basin",
+  "POTR_R205_Sink_Rim",
+  "POTR_R205_Stool_0_Leg_0",
+  "POTR_R205_Stool_0_Leg_1",
+  "POTR_R205_Stool_0_Leg_2",
+  "POTR_R205_Stool_0_Leg_3",
+  "POTR_R205_Stool_0_Seat",
+  "POTR_R205_Stool_1_Leg_0",
+  "POTR_R205_Stool_1_Leg_1",
+  "POTR_R205_Stool_1_Leg_2",
+  "POTR_R205_Stool_1_Leg_3",
+  "POTR_R205_Stool_1_Seat",
+  "POTR_R205_Undercabinet_Light_0",
+  "POTR_R205_Undercabinet_Light_1",
+  "POTR_R205_Undercabinet_Light_2",
+  "POTR_R205_UpperCabinet_Handle_0",
+  "POTR_R205_UpperCabinet_Handle_1",
+  "POTR_R205_UpperCabinet_Handle_2"
+ ],
+ "kept_vignette_count": 33,
+ "removed_first_pass_objects_count": 466,
+ "removed_first_pass_objects_sample": [
+  "POTR_2016_Room401A_100sf_Intervening_Room_Estimate",
+  "POTR_2016_StairCore1_Basement_Landing_Estimate",
+  "POTR_2016_StairCore1_Level0_Flight",
+  "POTR_2016_StairCore1_Level0_Handrails",
+  "POTR_2016_StairCore1_Level0_UpperLanding",
+  "POTR_2016_StairCore1_Level1_Flight",
+  "POTR_2016_StairCore1_Level1_Handrails",
+  "POTR_2016_StairCore1_Level1_UpperLanding",
+  "POTR_2016_StairCore1_Level2_Flight",
+  "POTR_2016_StairCore1_Level2_Handrails",
+  "POTR_2016_StairCore1_Level2_UpperLanding",
+  "POTR_2016_StairCore2_Basement_Landing_Estimate",
+  "POTR_2016_StairCore2_Level0_Flight",
+  "POTR_2016_StairCore2_Level0_Handrails",
+  "POTR_2016_StairCore2_Level0_UpperLanding",
+  "POTR_2016_StairCore2_Level1_Flight",
+  "POTR_2016_StairCore2_Level1_Handrails",
+  "POTR_2016_StairCore2_Level1_UpperLanding",
+  "POTR_2016_StairCore2_Level2_Flight",
+  "POTR_2016_StairCore2_Level2_Handrails",
+  "POTR_2016_StairCore2_Level2_UpperLanding",
+  "POTR_2016_StairCore3_Basement_Landing_Estimate",
+  "POTR_2016_StairCore3_Level0_Flight",
+  "POTR_2016_StairCore3_Level0_Handrails",
+  "POTR_2016_StairCore3_Level0_UpperLanding",
+  "POTR_2016_StairCore3_Level1_Flight",
+  "POTR_2016_StairCore3_Level1_Handrails",
+  "POTR_2016_StairCore3_Level1_UpperLanding",
+  "POTR_2016_StairCore3_Level2_Flight",
+  "POTR_2016_StairCore3_Level2_Handrails",
+  "POTR_2016_StairCore3_Level2_UpperLanding",
+  "POTR_2016_StairCore3_Level3_Flight",
+  "POTR_2016_StairCore3_Level3_Handrails",
+  "POTR_2016_StairCore3_Level3_UpperLanding",
+  "POTR_2016_StairCore3_Penthouse_Landing_4S04_Estimate",
+  "POTR_4S04_Enclosure_Walls_183sf_Estimate",
+  "POTR_All_Window_Frames_Batch4",
+  "POTR_Full_Basement_Walls",
+  "POTR_Historic2016_Plan51_MergedPartitions",
+  "POTR_Historic2016_Plan53_MergedPartitions",
+  "POTR_Historic2016_Plan54_MergedPartitions",
+  "POTR_Historic2016_Plan55_MergedPartitions",
+  "POTR_Historic2016_Room401_Penthouse_Massing",
+  "POTR_Historic2016_Room401_Penthouse_Roof",
+  "POTR_Interior_Slab_Level_0_EstimatedElevation",
+  "POTR_Interior_Slab_Level_1_EstimatedElevation",
+  "POTR_Interior_Slab_Level_2_EstimatedElevation",
+  "POTR_Interior_Slab_Level_3_EstimatedElevation",
+  "POTR_Official_864_Roof",
+  "POTR_Official_864_Structural_Envelope",
+  "POTR_Precast_406mm_Overhang",
+  "POTR_Precast_406mm_Overhang.001",
+  "POTR_Precast_406mm_Overhang.002",
+  "POTR_Precast_406mm_Overhang.003",
+  "POTR_Precast_406mm_Overhang.004",
+  "POTR_Precast_406mm_Overhang.005",
+  "POTR_Precast_406mm_Overhang.006",
+  "POTR_Precast_406mm_Overhang.007",
+  "POTR_Precast_406mm_Overhang.008",
+  "POTR_Precast_406mm_Overhang.009"
+ ],
+ "libraries_removed": [],
+ "objects_given_fallback_material": [],
+ "second_pass_objects": 140,
+ "object_count": 174,
+ "mesh_vertices": 217502,
+ "mesh_faces": 53886,
+ "world_bounds": [
+  [
+   0.36,
+   58.804
+  ],
+  [
+   -8.065,
+   59.37
+  ],
+  [
+   -4.36,
+   19.4
+  ]
+ ],
+ "materials": [
+  "POTR_2016_Lab205_Dark_Worktop",
+  "POTR_2016_Lab205_Enamel",
+  "POTR_2016_Lab205_Metal_DrawerHandles",
+  "POTR_2016_Lab205_RedOrange_Cabinets",
+  "POTR_2016_Lab205_Stainless",
+  "POTR_SP_Bollard_Yellow",
+  "POTR_SP_Brick_RedBrown",
+  "POTR_SP_Concrete",
+  "POTR_SP_Concrete_Foundation",
+  "POTR_SP_Equipment",
+  "POTR_SP_Frame_DarkBronze",
+  "POTR_SP_Glass_Storefront",
+  "POTR_SP_Glass_Window",
+  "POTR_SP_Interior_AHU",
+  "POTR_SP_Interior_AcousticCeiling",
+  "POTR_SP_Interior_Books",
+  "POTR_SP_Interior_Cabinet",
+  "POTR_SP_Interior_Carpet",
+  "POTR_SP_Interior_DonorWall",
+  "POTR_SP_Interior_DoorWood",
+  "POTR_SP_Interior_ElevatorSteel",
+  "POTR_SP_Interior_Furniture_Dark",
+  "POTR_SP_Interior_LabTop_Black",
+  "POTR_SP_Interior_LightPanel",
+  "POTR_SP_Interior_Metal_Grey",
+  "POTR_SP_Interior_Monitor",
+  "POTR_SP_Interior_Plant",
+  "POTR_SP_Interior_Screen",
+  "POTR_SP_Interior_Shelving",
+  "POTR_SP_Interior_StairConcrete",
+  "POTR_SP_Interior_SteelDeck",
+  "POTR_SP_Interior_Terrazzo",
+  "POTR_SP_Interior_Upholstery_Blue",
+  "POTR_SP_Interior_Upholstery_Rust",
+  "POTR_SP_Interior_VCT",
+  "POTR_SP_Interior_Wall",
+  "POTR_SP_Interior_Wood",
+  "POTR_SP_Mulch",
+  "POTR_SP_Planting",
+  "POTR_SP_Precast_Coping",
+  "POTR_SP_Precast_Cream",
+  "POTR_SP_Rail_Metal",
+  "POTR_SP_RedMetal_StandingSeam",
+  "POTR_SP_Roof_Membrane"
+ ],
+ "objects": {
+  "POTR_Historic2016_Lab205_BaseCabinet": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_Handle": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_BaseCabinet.001": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_Handle.001": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_BaseCabinet.002": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_Handle.002": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_BenchTop": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_UpperCabinet": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_UpperCabinet.001": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_Historic2016_Lab205_UpperCabinet.002": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_SP_Ext_South_Precast_Panels": {
+   "verts": 1440,
+   "faces": 360,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_South_Precast_Fins_Hoods": {
+   "verts": 408,
+   "faces": 102,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_South_Window_Frames": {
+   "verts": 3864,
+   "faces": 966,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_South_Window_Glass": {
+   "verts": 140,
+   "faces": 35,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_South_Precast_Sills": {
+   "verts": 672,
+   "faces": 168,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_South_F1_Brick_Piers": {
+   "verts": 360,
+   "faces": 90,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_Foundation_Walls": {
+   "verts": 3600,
+   "faces": 900,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_East_Precast_Panels": {
+   "verts": 2976,
+   "faces": 744,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_East_Precast_Fins_Hoods": {
+   "verts": 792,
+   "faces": 198,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_East_Window_Frames": {
+   "verts": 7200,
+   "faces": 1800,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_East_Window_Glass": {
+   "verts": 300,
+   "faces": 75,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_East_Precast_Sills": {
+   "verts": 1440,
+   "faces": 360,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_East_F1_Brick_Piers": {
+   "verts": 1848,
+   "faces": 462,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_North_Precast_Panels": {
+   "verts": 1824,
+   "faces": 456,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_North_Precast_Fins_Hoods": {
+   "verts": 504,
+   "faces": 126,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_North_Window_Frames": {
+   "verts": 4128,
+   "faces": 1032,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_North_Window_Glass": {
+   "verts": 172,
+   "faces": 43,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_North_Precast_Sills": {
+   "verts": 864,
+   "faces": 216,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_North_F1_Brick_Piers": {
+   "verts": 936,
+   "faces": 234,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_Precast_Panels": {
+   "verts": 1440,
+   "faces": 360,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_Precast_Fins_Hoods": {
+   "verts": 408,
+   "faces": 102,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_West_Window_Frames": {
+   "verts": 3264,
+   "faces": 816,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_Window_Glass": {
+   "verts": 136,
+   "faces": 34,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_Precast_Sills": {
+   "verts": 672,
+   "faces": 168,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_West_F1_Brick_Piers": {
+   "verts": 792,
+   "faces": 198,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_Precast_Panels": {
+   "verts": 336,
+   "faces": 84,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_Precast_Fins_Hoods": {
+   "verts": 120,
+   "faces": 30,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_Window_Frames": {
+   "verts": 384,
+   "faces": 96,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_Window_Glass": {
+   "verts": 16,
+   "faces": 4,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_Precast_Sills": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_F1_Brick_Wall": {
+   "verts": 144,
+   "faces": 36,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_F1_Window_Frames": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_F1_Window_Glass": {
+   "verts": 4,
+   "faces": 1,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SouthProj_Strip_F1_Precast_Sills": {
+   "verts": 24,
+   "faces": 6,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_SouthProj_Brick_Wall": {
+   "verts": 144,
+   "faces": 36,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SouthProj_East_Brick_Wall": {
+   "verts": 72,
+   "faces": 18,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SE_Bay_Brick_Wall": {
+   "verts": 144,
+   "faces": 36,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SE_Bay_Window_Frames": {
+   "verts": 312,
+   "faces": 78,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SE_Bay_Window_Glass": {
+   "verts": 8,
+   "faces": 2,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SE_Bay_Return_Precast_Panels": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SE_Bay_Return_Precast_Fins_Hoods": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SE_Bay_Return_Window_Frames": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SE_Bay_Return_Window_Glass": {
+   "verts": 4,
+   "faces": 1,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_SE_Bay_Return_F1_Brick_Piers": {
+   "verts": 168,
+   "faces": 42,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Return_Precast_Panels": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Return_Precast_Fins_Hoods": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_NE_Bay_Return_Window_Frames": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Return_Window_Glass": {
+   "verts": 4,
+   "faces": 1,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Return_F1_Brick_Piers": {
+   "verts": 168,
+   "faces": 42,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Brick_Wall": {
+   "verts": 216,
+   "faces": 54,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_NE_Bay_Window_Frames": {
+   "verts": 624,
+   "faces": 156,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NE_Bay_Window_Glass": {
+   "verts": 16,
+   "faces": 4,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NW_Block_West_Brick_Wall": {
+   "verts": 72,
+   "faces": 18,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_NW_North_Brick_Wall": {
+   "verts": 432,
+   "faces": 108,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_NW_North_Window_Frames": {
+   "verts": 888,
+   "faces": 222,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NW_North_Window_Glass": {
+   "verts": 32,
+   "faces": 8,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_NW_North_Precast_Sills": {
+   "verts": 144,
+   "faces": 36,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_West_BrickZone_Brick_Wall": {
+   "verts": 1008,
+   "faces": 252,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_West_BrickZone_Window_Frames": {
+   "verts": 1248,
+   "faces": 312,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_BrickZone_Window_Glass": {
+   "verts": 52,
+   "faces": 13,
+   "evidence": "M"
+  },
+  "POTR_SP_Ext_West_BrickZone_Precast_Sills": {
+   "verts": 312,
+   "faces": 78,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_West_SouthEnd_Brick_Wall": {
+   "verts": 72,
+   "faces": 18,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Tower_NE_Brick": {
+   "verts": 3816,
+   "faces": 954,
+   "evidence": "E"
+  },
+  "POTR_SP_Interior_Tower_NE_Walls": {
+   "verts": 1752,
+   "faces": 438,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Tower_NE_Slot_Glass": {
+   "verts": 36,
+   "faces": 9,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Roof_Membrane": {
+   "verts": 828,
+   "faces": 160,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Tower_SE_Brick": {
+   "verts": 3888,
+   "faces": 972,
+   "evidence": "E"
+  },
+  "POTR_SP_Interior_Tower_SE_Walls": {
+   "verts": 1824,
+   "faces": 456,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Tower_SE_Slot_Glass": {
+   "verts": 48,
+   "faces": 12,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Roof_Equipment": {
+   "verts": 1464,
+   "faces": 292,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Penthouse_Precast": {
+   "verts": 3840,
+   "faces": 960,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Penthouse_Window_Glass": {
+   "verts": 140,
+   "faces": 35,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Penthouse_Window_Frames": {
+   "verts": 3360,
+   "faces": 840,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Penthouse_Roof": {
+   "verts": 48,
+   "faces": 12,
+   "evidence": "E"
+  },
+  "POTR_SP_Interior_Penthouse_Floor": {
+   "verts": 20,
+   "faces": 5,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Penthouse_AHUs": {
+   "verts": 864,
+   "faces": 216,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Penthouse_Lights": {
+   "verts": 504,
+   "faces": 126,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Entrance_Canopies": {
+   "verts": 528,
+   "faces": 132,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Entrance_Steps_Landings": {
+   "verts": 192,
+   "faces": 48,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Entrance_Rails": {
+   "verts": 888,
+   "faces": 222,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Site_Planting": {
+   "verts": 696,
+   "faces": 174,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Dock_Canopy": {
+   "verts": 432,
+   "faces": 108,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Dock_Platform": {
+   "verts": 168,
+   "faces": 42,
+   "evidence": "Est"
+  },
+  "POTR_SP_Ext_Dock_Bollards": {
+   "verts": 288,
+   "faces": 56,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_NW_RedMetal_LeanTo": {
+   "verts": 384,
+   "faces": 96,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Plaza_Deck": {
+   "verts": 168,
+   "faces": 42,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_Plaza_Parapet": {
+   "verts": 240,
+   "faces": 60,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SW_Stair_1S05_Brick": {
+   "verts": 1458,
+   "faces": 353,
+   "evidence": "E"
+  },
+  "POTR_SP_Ext_SW_Stair_1S05_Door": {
+   "verts": 196,
+   "faces": 49,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_B_Floor_Slab": {
+   "verts": 240,
+   "faces": 60,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F1_Floor_Slab": {
+   "verts": 432,
+   "faces": 108,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F2_Floor_Slab": {
+   "verts": 264,
+   "faces": 66,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F3_Floor_Slab": {
+   "verts": 264,
+   "faces": 66,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_Mezzanine_M060_Deck": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "E"
+  },
+  "POTR_SP_Interior_Mezzanine_M060_Rails": {
+   "verts": 264,
+   "faces": 66,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_B_Ceiling": {
+   "verts": 96,
+   "faces": 24,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Ceiling": {
+   "verts": 44,
+   "faces": 11,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_Ceiling": {
+   "verts": 44,
+   "faces": 11,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F3_Ceiling": {
+   "verts": 44,
+   "faces": 11,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Mezzanine_Stack_Shelving": {
+   "verts": 13920,
+   "faces": 3480,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Mezzanine_Stack_Books": {
+   "verts": 13920,
+   "faces": 3480,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Mezzanine_Lights": {
+   "verts": 3360,
+   "faces": 840,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_NE_Stairs": {
+   "verts": 2256,
+   "faces": 402,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_NE_Rails": {
+   "verts": 1224,
+   "faces": 306,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_NE_Lights": {
+   "verts": 72,
+   "faces": 18,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_SE_Stairs": {
+   "verts": 2256,
+   "faces": 402,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_SE_Rails": {
+   "verts": 1224,
+   "faces": 306,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Tower_SE_Lights": {
+   "verts": 72,
+   "faces": 18,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_1S03_4S04": {
+   "verts": 1080,
+   "faces": 204,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_1S03_4S04_Rails": {
+   "verts": 1008,
+   "faces": 252,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_1S04": {
+   "verts": 408,
+   "faces": 78,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_1S04_Rails": {
+   "verts": 216,
+   "faces": 54,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_MS04": {
+   "verts": 168,
+   "faces": 30,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Stair_1S05": {
+   "verts": 684,
+   "faces": 128,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Elevator_1E01_Shaft": {
+   "verts": 264,
+   "faces": 66,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Elevator_1E01_Doors": {
+   "verts": 576,
+   "faces": 144,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Elevator_1E02_Shaft": {
+   "verts": 288,
+   "faces": 72,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_Elevator_1E02_Doors": {
+   "verts": 432,
+   "faces": 108,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_B_Partitions": {
+   "verts": 2976,
+   "faces": 744,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_B_Doors": {
+   "verts": 4920,
+   "faces": 1230,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Partitions": {
+   "verts": 3480,
+   "faces": 870,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F1_Doors": {
+   "verts": 5064,
+   "faces": 1266,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_Partitions": {
+   "verts": 4824,
+   "faces": 1206,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F2_Doors": {
+   "verts": 8040,
+   "faces": 2010,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F3_Partitions": {
+   "verts": 5304,
+   "faces": 1326,
+   "evidence": "M"
+  },
+  "POTR_SP_Interior_F3_Doors": {
+   "verts": 9000,
+   "faces": 2250,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Corridor_Lobby_Terrazzo": {
+   "verts": 36,
+   "faces": 9,
+   "evidence": "E"
+  },
+  "POTR_SP_Interior_F2_F3_Carpet": {
+   "verts": 24,
+   "faces": 6,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_B_LightPanels": {
+   "verts": 6720,
+   "faces": 1680,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_LightPanels": {
+   "verts": 6912,
+   "faces": 1728,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_LightPanels": {
+   "verts": 5880,
+   "faces": 1470,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F3_LightPanels": {
+   "verts": 5736,
+   "faces": 1434,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_Perimeter_Furniture": {
+   "verts": 3792,
+   "faces": 948,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F3_Perimeter_Furniture": {
+   "verts": 3552,
+   "faces": 888,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Perimeter_Furniture": {
+   "verts": 3648,
+   "faces": 912,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_KSFu_Room234": {
+   "verts": 6552,
+   "faces": 1638,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Malott_Commons": {
+   "verts": 1008,
+   "faces": 252,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Room141_POTR_Lab": {
+   "verts": 6000,
+   "faces": 1500,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F2_Room205_Lab": {
+   "verts": 672,
+   "faces": 168,
+   "evidence": "Est"
+  },
+  "POTR_SP_Interior_F1_Area160_Workshop": {
+   "verts": 1704,
+   "faces": 426,
+   "evidence": "Est"
+  },
+  "POTR_R205_Sink_Rim": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Sink_Basin": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Faucet_Handle_0": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Faucet_Handle_1": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Bench_Meter_Base": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Bench_Meter_Display": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_UpperCabinet_Handle_0": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_UpperCabinet_Handle_1": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_UpperCabinet_Handle_2": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_0_Leg_0": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_0_Leg_1": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_0_Leg_2": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_0_Leg_3": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_0_Seat": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_1_Leg_0": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_1_Leg_1": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_1_Leg_2": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_1_Leg_3": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Stool_1_Seat": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Undercabinet_Light_0": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Undercabinet_Light_1": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  },
+  "POTR_R205_Undercabinet_Light_2": {
+   "verts": 8,
+   "faces": 6,
+   "evidence": "Est (first-pass room-205 vignette kept)"
+  }
+ },
+ "build_seconds": 2.0
+}

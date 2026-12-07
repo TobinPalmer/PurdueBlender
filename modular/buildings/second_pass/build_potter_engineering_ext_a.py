@@ -153,12 +153,23 @@ def build_facades():
     F = Frame(8.7, 19.15, 0, -1)
     piers = [0.42, 3.61, 6.88, 10.15, 13.41, 16.76, 19.94, 23.52]
     precast_face("West", F, 0.0, 23.77, 0.33, 23.41, 14, f1=dict(kind="brick", piers=piers, skip_bays={5}))
-    # South projection precast strip x 18.4 -> 22.0 (2 modules)
+    # South projection precast strip x 18.44 -> 22.50 (2 modules). It projects 0.53 m from the brick face:
+    # GIS ground outline has precast returns to y -8.03 at x 18.44-18.85 and 22.10-22.50, short piers to -7.72
+    # at x 18.85-19.15 / 21.79-22.10, the recessed F1 window line at -7.52; LiDAR coping returns reach ~-8.2.
     F = Frame(8.7, -7.5, 1, 0)
-    precast_face("SouthProj_Strip", F, 9.7, 13.3, 9.98, 13.12, 2, f1=None)
-    brick_face("SouthProj_Strip_F1", F, 9.7, 13.3, [(10.0, 13.0, 0.9, 2.6, "win")], z0=0.0, z1=2.7)
-    brick_face("SouthProj", F, 0.0, 9.7)
-    brick_face("SouthProj", F, 13.3, 16.7)
+    Fs = Frame(8.7, -8.035, 1, 0)
+    precast_face("SouthProj_Strip", Fs, 9.74, 13.80, 9.95, 13.59, 2, f1=None, foundation=False)
+    aps = bucket("POTR_SP_Ext_SouthProj_Strip_Precast_Panels", "M")
+    for a, b in ((9.74, 10.15), (13.39, 13.80)):
+        fbox(aps, Fs, a, b, -0.6, 0.0, 0.0, 2.7, PRE, mat_in=WALL)
+    fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), Fs, 9.74, 13.80, -0.6, 0.0, -4.2, 0.0, FOUND, mat_in=WALL)
+    brick_face("SouthProj_Strip_F1", F, 10.15, 13.39, [(10.6, 12.94, 0.9, 2.6, "win")], z0=0.0, z1=2.7,
+               foundation=False)
+    abp = bucket("POTR_SP_Ext_SouthProj_Strip_F1_Brick_Wall", "E")
+    for a, b in ((10.15, 10.45), (13.09, 13.39)):
+        fbox(abp, F, a, b, 0.0, 0.22, 0.0, 2.7, BRICK)
+    brick_face("SouthProj", F, 0.0, 9.74)
+    brick_face("SouthProj", F, 13.80, 16.7)
     # South projection east face x 25.4, y -7.5 -> 2.15 (blank brick)
     brick_face("SouthProj_East", Frame(25.4, -7.5, 0, 1), 0.0, 9.65)
     # SE bay y 2.67, x 52.7 -> 58.3: brick with doors, precast return x 56.6-58.3
