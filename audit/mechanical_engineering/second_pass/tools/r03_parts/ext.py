@@ -468,7 +468,9 @@ def build_g1(mb):
             mb.box("stone", uv(u0, v - 0.08), U2, V2, u1 - u0, 0.28, 3.4, 4.0)
     for u in (-26.09, -20.71, -18.27, -16.04, -15.02, -12.79, -11.77, -9.54, -8.53, -6.29):
         mb.box("brick_gw", uv(u, 2.30), V2, U2, 0.2, 0.001, 0.0, z)  # returns between the 2.30 and 2.50 planes
-    facade(mb, uv(-3.76, 2.30), uv(-3.76, 14.30), z, FAM["gw16"], bands=GW_BANDS16, ignore=("g1",))
+    # NE face, walked ccw (v 14.30 -> 2.30) so 'out' points away from g1; the part hidden by gw_low (v > 5.15,
+    # below 13.3) is dropped by runs() and replaced by the int_gw party wall
+    facade(mb, uv(-3.76, 14.30), uv(-3.76, 2.30), z, FAM["gw16"], bands=GW_BANDS16, ignore=("g1",))
     facade(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
     facade(mb, uv(-28.61, 2.30), uv(-28.61, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
     q = [Vector(uv(-28.61, 2.30)), Vector(uv(-3.76, 2.30)), Vector(uv(-3.76, 14.30)), Vector(uv(-28.61, 14.30))]

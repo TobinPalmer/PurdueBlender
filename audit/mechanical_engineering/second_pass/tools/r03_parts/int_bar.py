@@ -223,6 +223,8 @@ def build_bar_interior(mb):
                     continue   # stair bay (landings would cross the windows)
                 for r in fam["rows"]:
                     lab, za, zb, w = r[:4]
+                    if lab in ("b", "1") and uc + w / 2 > 10.45:
+                        continue   # back wall of Classroom 1130 (tiered floor, ceiling 7.3): rows b and 1 bricked
                     if lab in ("b", "1", "2") and zb <= cov - 0.3 and u0 + 0.05 <= uc - w / 2 and uc + w / 2 <= u1 - 0.05:
                         wins.append((uc - w / 2, uc + w / 2, za, zb, r[4], r[5]))
         party(mb, A, t, out, u0, u1, 0.0, cov, "int_wall_gw" if gw else "int_wall", "int_wall", wins)
