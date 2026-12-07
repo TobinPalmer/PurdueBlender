@@ -1,0 +1,301 @@
+[
+ {
+  "file": "sources/interior/gallery_01.jpg",
+  "gallery_index": 1,
+  "asset_id": "204faf9441294d4db6a6e1a7ecf36414",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/204faf9441294d4db6a6e1a7ecf36414/revisions/81950938d7174b52a2d43383c376f04d/renditions/b65983dd666df3788f6350ea60c58671?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T12:00:13.738-05:00",
+  "original_file": "DSC03785.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "9ceca415e7da3de36c4a9b9b3cf76be22ae879de47fe26eceb6bb9152c834147",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 217331
+ },
+ {
+  "file": "sources/interior/gallery_07.jpg",
+  "gallery_index": 7,
+  "asset_id": "bf6bcdaf322a4b17959e6dcea7eb179f",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/bf6bcdaf322a4b17959e6dcea7eb179f/revisions/6aebab3d02e74a1789568e95a3039579/renditions/adc5160b39f69ee303d17962e8332f4f?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T14:18:16.801-05:00",
+  "original_file": "DSC04013.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "72644636cbe8710d7732d339e7066b20a2657633a374a5d59f60a26cd099f893",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 266331
+ },
+ {
+  "file": "sources/interior/gallery_18.jpg",
+  "gallery_index": 18,
+  "asset_id": "a31c9da0d56a4d3c99fb712381fe601c",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/a31c9da0d56a4d3c99fb712381fe601c/revisions/e5d49cfdfb5643888f881e3caa952ba7/renditions/8977854c28178b552af9a8e50510851c?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T15:45:08.49-05:00",
+  "original_file": "59 ME Ribbon.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "de1f05c76305a34e1616a9f971fa48804c57153a8db8207ea21a61468cdbdcdd",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 245324
+ },
+ {
+  "file": "sources/interior/gallery_19.jpg",
+  "gallery_index": 19,
+  "asset_id": "bc9ff4583b7e4751b4114c43c17ba420",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/bc9ff4583b7e4751b4114c43c17ba420/revisions/b192bc7014544b5c84f5726fd407cc91/renditions/1747adac36b1d9424b9d07206b06e4c5?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T15:49:38.35-04:00",
+  "original_file": "DM2A1807.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "59b6b5a76d117a5b33544ca839be3f1654735a802d95cec60849f86eae756c54",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 180570
+ },
+ {
+  "file": "sources/interior/gallery_20.jpg",
+  "gallery_index": 20,
+  "asset_id": "f2bc446cebc34c72b29962e2335f2a1c",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/f2bc446cebc34c72b29962e2335f2a1c/revisions/7b4dfc4a52d74c938722d67d788135b3/renditions/4bb1d2cfd47b324dfdfa8f9dbaa51bb6?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T15:52:35.49-05:00",
+  "original_file": "70 ME Ribbon-2.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "9ba28d753d6e2eb2e58720cbbb866904d0a8af21ff8870b55256c6e9d73498f6",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 286767
+ },
+ {
+  "file": "sources/interior/gallery_21.jpg",
+  "gallery_index": 21,
+  "asset_id": "08077eeea0204025a48c4aeddddc5340",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/08077eeea0204025a48c4aeddddc5340/revisions/6b0f07493c31483b9541dc2afe0fa3bb/renditions/a2456697a23e773349cdd6f40f8f4dd4?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T15:54:55.78-05:00",
+  "original_file": "74 ME Ribbon.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   1365,
+   2048
+  ],
+  "raw_sha256": "ee1527ca7263acb5f8c62c4baa7824a3abf1217b977192ea99d61416286b21d7",
+  "saved_size": [
+   1066,
+   1600
+  ],
+  "saved_bytes": 233414
+ },
+ {
+  "file": "sources/interior/gallery_25.jpg",
+  "gallery_index": 25,
+  "asset_id": "db018c9a448a48edbd454370b68e3fa8",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/db018c9a448a48edbd454370b68e3fa8/revisions/d6ae2a4c59544ded86ac592b4065302f/renditions/8a9705a0669d79b70df0b737b752a1b2?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T15:58:36.66-04:00",
+  "original_file": "DM2A1875.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "114fa177b2cee5f0b37c652e87c410eb31c7203e802cc7263979522aac3e7da9",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 216059
+ },
+ {
+  "file": "sources/interior/gallery_26.jpg",
+  "gallery_index": 26,
+  "asset_id": "e9949509b8ad4e66891b4a2823a80609",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/e9949509b8ad4e66891b4a2823a80609/revisions/ea3a773be7b04f30a92a2b48ad646a41/renditions/b1f13e85b95c1a666da223839001c3d2?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:01:39.99-05:00",
+  "original_file": "92 ME Ribbon.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "20bcdf9c817153d2d738848b97da25018689b8e0a056ca25775f81bc463816b0",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 306904
+ },
+ {
+  "file": "sources/interior/gallery_27.jpg",
+  "gallery_index": 27,
+  "asset_id": "31ce13b7bc484e80839996435302747c",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/31ce13b7bc484e80839996435302747c/revisions/7c404d2d591842de8494229330aec0aa/renditions/40372207a6cdbe2521494f5d69ea527c?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:02:37.61-04:00",
+  "original_file": "DM2A1905.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "525ab66941e8d6162ead65a76f65d4dd24b98e28e0a730603888f91009e14d26",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 194023
+ },
+ {
+  "file": "sources/interior/gallery_29.jpg",
+  "gallery_index": 29,
+  "asset_id": "f5647a7690274fa08736530a9393920a",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/f5647a7690274fa08736530a9393920a/revisions/7f8c2a60aa4b4d0c9504ba2d7993ca38/renditions/0ce09daca74f57de6cbb7847b779c1f7?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:06:14.00",
+  "original_file": "AO9A8425.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "c9cafe102efe01a3ffe970b14ea5712aa469492c6a6711e820d4eee195115a62",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 226260
+ },
+ {
+  "file": "sources/interior/gallery_30.jpg",
+  "gallery_index": 30,
+  "asset_id": "11338eacbf6f45edbed0dbf683bd3bc8",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/11338eacbf6f45edbed0dbf683bd3bc8/revisions/005a0a8004e643a2bf85bdec869740a3/renditions/2478f38dcfba74577950063c6cf94c63?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:09:00.99-04:00",
+  "original_file": "DM2A1935.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "c46135849bca9a9a23cbf021df5080fbc222049e12aad0514c9a8c28ce678836",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 188396
+ },
+ {
+  "file": "sources/interior/gallery_31.jpg",
+  "gallery_index": 31,
+  "asset_id": "944eb903318d4ad091468143caca551d",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/944eb903318d4ad091468143caca551d/revisions/70cdffd649ec4a7381ae38c94c2b72c4/renditions/b6601df251ae4d5a942d94ec66191e43?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:09:51.34",
+  "original_file": "AO9A8437.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "f566cdd1789032fc0e58ff7614fb41674dc28e8ecd3c37dd52f95e9899813dde",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 331053
+ },
+ {
+  "file": "sources/interior/gallery_32.jpg",
+  "gallery_index": 32,
+  "asset_id": "8b306ab62f634a27833efc37a140d8c9",
+  "rendition": "2048",
+  "url": "https://photos.adobe.io/v2/spaces/e9958fbb7c3342efa7d89f2d0f803903/assets/8b306ab62f634a27833efc37a140d8c9/revisions/5508bbed070c4ed29661575de693f3c2/renditions/4fd3e75a88f8b0be7bcefa61636750ca?api_key=LightroomMobileWeb1",
+  "status": 200,
+  "capture_date": "2025-10-24T16:09:52.41-05:00",
+  "original_file": "103 ME Ribbon.jpg",
+  "author": "Jared Pike / Purdue ME (gallery credit)",
+  "gallery": "Purdue ME Building Grand Re-Opening 2025-10-24",
+  "gallery_url": "https://lightroom.adobe.com/shares/e9958fbb7c3342efa7d89f2d0f803903",
+  "raw_size": [
+   2048,
+   1365
+  ],
+  "raw_sha256": "354cabfdc498e32bdb499e23fd5b85519e9a5af2685f2a9a8963a439cda070a1",
+  "saved_size": [
+   1600,
+   1066
+  ],
+  "saved_bytes": 301605
+ }
+]
