@@ -48,14 +48,30 @@ def main():
         print("== restored base", bsha[:12], "from", src)
     run([sys.executable, str(HERE / "assemble_r03.py"), "--rev", rev], "assemble")
     builder = WC / "modular" / "buildings" / f"build_{BID}_second_pass.py"
-    if "--skip-build" not in sys.argv:
-        run(RB + ["--timeout", "1800", "--", str(ASSET), "--python", str(builder)], "build")
     fo = out / f"fresh_open_{rev}.json"
     dg = out / f"diag_bounds_{rev}.json"
-    views = sys.argv[sys.argv.index("--views") + 1:] if "--views" in sys.argv else []
-    run(RB + ["--timeout", "2700" if views else "900", "--", str(ASSET), "--python", str(HERE / "post_check.py"),
-              "--", str(fo), str(dg)] + (["--views"] + views if views else []),
-        "fresh_open_check + diag_bounds" + (" + me_views" if views else ""))
+    # --job <rev_job options>: build, reopen check and renders in ONE run_blender slot (the queue is long)
+    job = sys.argv[sys.argv.index("--job") + 1:] if "--job" in sys.argv else None
+    if job is not None:
+        build = "--skip-build" not in sys.argv[:sys.argv.index("--job")]
+        if "--base-sp" in job:
+            sys.path.insert(0, str(HERE))
+            import render_rev
+            render_rev.base_asset()  # sha-verified cache copy of the base for the before renders
+        jargs = ["--rev", rev] + (["--build"] if build else []) + job
+        run(RB + ["--timeout", "14400", "--", str(ASSET), "--python", str(HERE / "rev_job.py"), "--"] + jargs,
+            "rev_job " + " ".join(jargs))
+        method = ("reopened from disk with bpy.ops.wm.open_mainfile after the builder's save, same Blender process "
+                  "(rev_job.py)") if build else "opened at start-up of a new Blender process (rev_job.py)"
+        views = []
+    else:
+        if "--skip-build" not in sys.argv:
+            run(RB + ["--timeout", "1800", "--", str(ASSET), "--python", str(builder)], "build")
+        views = sys.argv[sys.argv.index("--views") + 1:] if "--views" in sys.argv else []
+        run(RB + ["--timeout", "2700" if views else "900", "--", str(ASSET), "--python", str(HERE / "post_check.py"),
+                  "--", str(fo), str(dg)] + (["--views"] + views if views else []),
+            "fresh_open_check + diag_bounds" + (" + me_views" if views else ""))
+        method = "opened at start-up of a new Blender process (post_check.py)"
     if views:  # contact sheets of the test renders (interior / glazing / cutaways)
         vd = Path(views[0])
         sys.path.insert(0, str(HERE))
@@ -88,10 +104,20 @@ def main():
            "object_count": res["object_count"], "mesh_count": res["mesh_count"], "world_bounds": wb,
            "manifest_local_bounds": MANIFEST_BOUNDS, "checks": checks,
            "builder": f"modular/buildings/build_{BID}_second_pass_{rev}.py", "cache_copy": str(cp),
-           "fresh_open": str(fo.relative_to(WC)).replace("\\", "/")}
+           "fresh_open": str(fo.relative_to(WC)).replace("\\", "/"), "fresh_open_method": method}
     (out / "build_record.json").write_text(json.dumps(rec, indent=1))
     print(json.dumps({k: rec[k] for k in ("asset_sha256", "size_bytes", "object_count", "mesh_count",
                                             "world_bounds", "checks")}, indent=1))
+    if job is not None and ("--sp" in job or "--views" in job):  # sheets, comparisons, render_meta.json
+        pre = sys.argv[:sys.argv.index("--job")]
+        fw = []
+        if "--views" in job:
+            i = job.index("--views")
+            fw += ["--scale", job[i + 1], "--samples", job[i + 2]]
+        for k in ("--before-test", "--after-test", "--before-label"):
+            if k in pre:
+                fw += [k, pre[pre.index(k) + 1]]
+        run([sys.executable, str(HERE / "render_rev.py"), "--rev", rev, "--steps", "sheets"] + fw, "sheets")
 
 
 if __name__ == "__main__":

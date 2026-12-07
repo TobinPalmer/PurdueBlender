@@ -1,5 +1,7 @@
 # mechanical_engineering: pending shell work
 
+> RESOLVED (2026-12-07 ~17:30Z). The shell came back at 08:34Z; every step below was run or superseded. The research docs and the reference sha fill were committed (3253527 and later); r03 is now built with `tools/build_rev.py`, which does the restore, assemble, build, fresh-open check and cache copy in one call, and rendered with `tools/render_rev.py`. The current state is in `HANDOFF.md` and `status.json`. This file is kept as a record only.
+
 Written 2026-12-07 ~07:00Z after a second harness permission gate: a write_file into `cache\mechanical_engineering\scripts\` and a `run_command` that `cd`s into the cache both timed out at the prompt. The coordinator got the GATED notice. No retries; until SHELL RESUMED only file-tool work inside the working copy.
 
 ## Uncommitted when the gate hit
