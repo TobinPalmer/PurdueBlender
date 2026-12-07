@@ -1,0 +1,123 @@
+{
+  "asset_path": "modular/buildings/massing_grissom_hall_01fd0e0.blend",
+  "asset_sha256": "45f03ad6783cdeadcc6f8ed73f6214129adedd34bfa5d4200986cae0ce8b6a0a",
+  "scenes": [
+    "Building_massing_grissom_hall_01fd0e0"
+  ],
+  "active_scene": "Building_massing_grissom_hall_01fd0e0",
+  "collections": [
+    "Asset_massing_grissom_hall_01fd0e0"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_grissom_hall_01fd0e0",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 129,
+  "mesh_object_count": 63,
+  "native_light_count": 65,
+  "camera_visible_lights": [],
+  "glossy_visible_lights": [],
+  "transmission_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 211254,
+  "total_faces": 113112,
+  "bounds_min": [
+    212.7836,
+    -140.3412,
+    -0.07
+  ],
+  "bounds_max": [
+    258.3257,
+    -74.4298,
+    20.6
+  ],
+  "size_m": [
+    45.5422,
+    65.9114,
+    20.67
+  ],
+  "manifest_entry": {
+    "id": "massing_grissom_hall_01fd0e0",
+    "kind": "massing",
+    "file": "buildings/massing_grissom_hall_01fd0e0.blend",
+    "collection": "Asset_massing_grissom_hall_01fd0e0",
+    "scene": "Building_massing_grissom_hall_01fd0e0",
+    "objects": [
+      "Grissom Hall"
+    ],
+    "object_count": 27,
+    "bounds_world_m": [
+      [
+        213.28744506835938,
+        257.874755859375
+      ],
+      [
+        -138.50265502929688,
+        -74.26383972167969
+      ],
+      [
+        -0.04999995231628418,
+        14.630399703979492
+      ]
+    ],
+    "exterior_bounds_world_m": [
+      [
+        213.28744506835938,
+        257.874755859375
+      ],
+      [
+        -138.50265502929688,
+        -74.26383972167969
+      ],
+      [
+        -0.04999995231628418,
+        14.630399703979492
+      ]
+    ],
+    "accuracy_status": "independently graded 8.0/10; assigned Purdue GIS FID 236 shell matches within 0.000012 m. Height 14.6304 m provisionally interprets undocumented Extrution=48 as feet and conflicts with Purdue's three-story description; facade bays and portico dimensions remain schematic; see ../audit/massing_grissom_hall_01fd0e0/grader/r2/result.json.",
+    "placement_transform": "identity; object coordinates retained in campus world space",
+    "source_bounds_world_m": [
+      [
+        214.54244995117188,
+        257.63433837890625
+      ],
+      [
+        -138.26223754882812,
+        -74.50425720214844
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "official_feature_ids": [
+      236
+    ],
+    "official_code": "GRIS"
+  },
+  "packed_images": [
+    "GRIS_WaveMural_Tex",
+    "GRIS_WelcomeWall_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 45
+}
