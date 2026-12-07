@@ -458,7 +458,7 @@ def text_mesh(A, name, text, loc, rot_deg, size=0.4, extrude=0.02, mat='metal', 
     return o
 
 
-def lantern(A, name, x, y, z, s=0.32):
+def lantern(A, name, x, y, z, s=0.32, fin=0.18):
     """Black box lantern with warm glass panes (wall or beam mounted)."""
     bm1 = bmesh.new()
     K.bm_prism(bm1, [(x - s / 2, y - s / 2), (x + s / 2, y - s / 2), (x + s / 2, y + s / 2), (x - s / 2, y + s / 2)],
@@ -467,7 +467,7 @@ def lantern(A, name, x, y, z, s=0.32):
                      (x + s / 2 + 0.03, y + s / 2 + 0.03), (x - s / 2 - 0.03, y + s / 2 + 0.03)],
                z + 0.06 + s * 1.3, z + 0.12 + s * 1.3)
     K.bm_prism(bm1, [(x - 0.05, y - 0.05), (x + 0.05, y - 0.05), (x + 0.05, y + 0.05), (x - 0.05, y + 0.05)],
-               z + 0.12 + s * 1.3, z + 0.3 + s * 1.3)
+               z + 0.12 + s * 1.3, z + 0.12 + fin + s * 1.3)
     for dx in (-1, 1):
         for dy in (-1, 1):
             cx, cy = x + dx * (s / 2 - 0.015), y + dy * (s / 2 - 0.015)
