@@ -2,6 +2,12 @@
 
 blender -b <asset.blend> --python render_views.py -- <out_dir> [--views a,b] [--groups matched,interior,...]
         [--scale 1.0] [--samples-ext 48] [--samples-int 128] [--quick]
+        [--skip-existing] [--meta-only] [--order interior,cutaway,glazing,matched]
+  --skip-existing  keep a view whose jpg is complete (JPEG start and end markers) and newer than the asset file;
+                   its record is copied from the old render_meta.json (same asset sha) or rebuilt from the same
+                   settings, and marked "reused_from_earlier_run"
+  --meta-only      never render: only write records for the views kept by --skip-existing (short express-lane job)
+  render_meta.json is rewritten after every view, so a killed run keeps the records of the views it finished.
 Groups:
   matched   cameras of the registered reference photos (viewpoint_log.json / reference_index.json)
   interior  eye-level views of the lobby, stair hall, President's office, Trustees' Room, corridor, office
@@ -242,18 +248,55 @@ def main():
     ap.add_argument("--samples-ext", type=int, default=48)
     ap.add_argument("--samples-int", type=int, default=128)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--skip-existing", action="store_true")
+    ap.add_argument("--meta-only", action="store_true")
+    ap.add_argument("--order", default="")
     o = ap.parse_args(a)
+    if o.meta_only:
+        o.skip_existing = True
     os.makedirs(o.out, exist_ok=True)
     sc = bpy.context.scene
     bg, sun = setup(sc)
     sel = [v for v in VIEWS if (not o.views or v["name"] in o.views.split(","))
            and (not o.groups or v["group"] in o.groups.split(","))]
+    if o.order:
+        go = o.order.split(",")
+        sel.sort(key=lambda v: go.index(v["group"]) if v["group"] in go else len(go))
     meta = {"asset": bpy.data.filepath, "asset_sha256": sha256(bpy.data.filepath), "blender": bpy.app.version_string,
             "engine": "CYCLES", "device": "CPU", "view_transform": sc.view_settings.view_transform,
             "denoiser": "OpenImageDenoise", "frames": "camera loc in local xyz (m); heading = compass bearing",
             "views": []}
+    mp = os.path.join(o.out, "render_meta.json")
+    old = {}
+    if os.path.isfile(mp) and (o.views or o.groups or o.skip_existing):
+        with open(mp, encoding="utf-8") as f:
+            om = json.load(f)
+        if om.get("asset_sha256") == meta["asset_sha256"]:
+            old = {r["name"]: r for r in om.get("views", [])}
+    asset_mtime = os.path.getmtime(bpy.data.filepath)
+
+    def jpg_ok(p):
+        if not os.path.isfile(p) or os.path.getsize(p) < 2000 or os.path.getmtime(p) <= asset_mtime:
+            return False
+        with open(p, "rb") as f:
+            head = f.read(2)
+            f.seek(-2, 2)
+            return head == b"\xff\xd8" and f.read(2) == b"\xff\xd9"
+
+    def flush():
+        done = set(r["name"] for r in meta["views"])
+        rec = dict(meta, views=[r for n, r in old.items() if n not in done] + meta["views"])
+        with open(mp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(rec, f, indent=1)
+        os.replace(mp + ".tmp", mp)
+
     for v in sel:
         t0 = time.time()
+        path = os.path.join(o.out, v["name"] + ".jpg")
+        reuse = o.skip_existing and jpg_ok(path)
+        if o.meta_only and not reuse:
+            print("RV %s skipped (no complete jpg; --meta-only never renders)" % v["name"], flush=True)
+            continue
         res = v.get("res")
         if v.get("ref") and "res" not in v:
             sz = ref_size(v["ref"])
@@ -270,38 +313,34 @@ def main():
         d = Vector((math.sin(math.radians(az)) * math.cos(el), math.cos(math.radians(az)) * math.cos(el),
                     math.sin(el)))
         sun.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-        extra = []
-        if v.get("cut"):
-            kind, c = v["cut"]
-            if kind == "plan":
-                extra.append(area(sc, "RV_CutLight", W(19.48, 2.5, c - 0.05), -U3, V3, 80.0, 34.0, 10000.0))
-            elif kind == "long":
-                extra.append(area(sc, "RV_CutLight", W(19.48, c + 0.05, 10.0), -U3, Z3, 80.0, 26.0, 8000.0))
-            else:
-                extra.append(area(sc, "RV_CutLight", W(c + 0.05, 1.0, 10.0), V3, Z3, 44.0, 26.0, 4500.0))
-        cam = camera(sc, v)
-        sc.camera = cam
-        path = os.path.join(o.out, v["name"] + ".jpg")
-        sc.render.filepath = path
-        bpy.ops.render.render(write_still=True)
-        for e in extra + [cam]:
-            bpy.data.objects.remove(e, do_unlink=True)
+        if not reuse:
+            extra = []
+            if v.get("cut"):
+                kind, c = v["cut"]
+                if kind == "plan":
+                    extra.append(area(sc, "RV_CutLight", W(19.48, 2.5, c - 0.05), -U3, V3, 80.0, 34.0, 10000.0))
+                elif kind == "long":
+                    extra.append(area(sc, "RV_CutLight", W(19.48, c + 0.05, 10.0), -U3, Z3, 80.0, 26.0, 8000.0))
+                else:
+                    extra.append(area(sc, "RV_CutLight", W(c + 0.05, 1.0, 10.0), V3, Z3, 44.0, 26.0, 4500.0))
+            cam = camera(sc, v)
+            sc.camera = cam
+            sc.render.filepath = path
+            bpy.ops.render.render(write_still=True)
+            for e in extra + [cam]:
+                bpy.data.objects.remove(e, do_unlink=True)
         rec = {k: v[k] for k in ("name", "group", "heading", "pitch", "note") if k in v}
         rec.update(loc_xyz=[round(x, 2) for x in v["loc"]], fov=v.get("fov"), ortho=v.get("ortho"),
                    clip_start=v.get("clip", 0.05), cut=v.get("cut"), ref=v.get("ref"), mode=mode,
                    res=[sc.render.resolution_x, sc.render.resolution_y], samples=sc.cycles.samples,
                    exposure=sc.view_settings.exposure, sun_azimuth=round(az, 1), file=os.path.basename(path),
                    seconds=round(time.time() - t0, 1))
+        if reuse:
+            rec = dict(old.get(v["name"]) or dict(rec, seconds=None), reused_from_earlier_run=True)
         meta["views"].append(rec)
-        print("RV %s %.0fs" % (v["name"], time.time() - t0), flush=True)
-    mp = os.path.join(o.out, "render_meta.json")
-    if os.path.isfile(mp) and (o.views or o.groups):
-        with open(mp, encoding="utf-8") as f:
-            old = json.load(f)
-        done = set(r["name"] for r in meta["views"])
-        meta["views"] = [r for r in old.get("views", []) if r["name"] not in done] + meta["views"]
-    with open(mp, "w", encoding="utf-8") as f:
-        json.dump(meta, f, indent=1)
+        flush()
+        print("RV %s %.0fs%s" % (v["name"], time.time() - t0, " (reused)" if reuse else ""), flush=True)
+    flush()
 
 
 main()

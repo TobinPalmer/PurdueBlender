@@ -4,10 +4,10 @@ Frame and dimensions: building (u, v, z) metres as defined in `modular/buildings
 
 ## r01 (2026-12-07)
 
-- **Asset SHA-256:** `PENDING_SHA` (cache copy `cache/hovde_hall/assets/r01_PENDING12.blend`)
+- **Asset SHA-256:** `bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb` (cache copy `cache/hovde_hall/assets/r01_bd1d8ae7864f.blend`)
 - **Builder:** `modular/buildings/build_hovde_hall_second_pass_r01.py` with `second_pass/build_hovde_hall_sp_lib.py`, `_sp_place.py`, `_sp_ext_a.py`, `_sp_ext_b.py`, `_sp_int.py` at the r01 commit.
 - **Stats:** see `r01/build_summary.json`, `r01/inspect_bounds_r01.json`, `r01/fresh_open_check.json`.
-- **Renders:** `r01/*.png` (13 official sp_render views), `r01/views/` (matched cameras, interiors, cutaways, glazing, with `render_meta.json`), `r01/comparisons/`.
+- **Renders:** `r01/*.png` (13 official sp_render views, 1200 px, 32 samples); `r01/views/`: the nine matched-camera views (m_herzog02, m_herzog01, m_rear2019, m_se2017, m_nw2009, m_tyler2013, m_e601, m_e603, m_e604) plus any interior view that finished before the render slot's 9000 s timeout; `r01/comparisons/` (reference | render sheets). The other interior, cutaway, glazing, plan and section views were **not rendered for r01**: `render_views.py` hit the slot timeout under machine-wide queue contention (about 25 queued Blender jobs), and that old version wrote `render_meta.json` only at the end, so there is none. Reviewers render their own interior and cutaway views; r02 renders the full set.
 
 ### Changes (each item closes the discrepancy of the same number in `discrepancy_checklist.md`)
 
@@ -61,3 +61,5 @@ Frame and dimensions: building (u, v, z) metres as defined in `modular/buildings
 - The Elliott Hall connector is not modelled.
 - The lobby seal, pendants and portraits are first-pass fittings kept as plausible; no photograph of the lobby was found, so their real form is undocumented and the portrait subjects are not identified.
 - The Tyler 2013 photosphere heading is not georeferenced; the matched camera is aimed along the portico axis as the photo shows.
+- Matched cameras (render side only): the Herzog 02/01 cameras lack the photographer's vertical lens shift (about +0.15 to +0.18 of the frame), so the building sits lower in frame than in the photos; the m_se2017 and m_nw2009 positions or fields of view do not line up well with the Street View frames. To be corrected in r02.
+- Known deviations of r01 from evidence the research lead documented after the r01 build (`second_pass_findings.md`, `interior_layout.md`, commit d902de48), to be addressed in r02: the end faces have six bays (outer brick bays 1 and 6, a limestone frontispiece over bays 2-5 with five pilasters, twin G doors in bays 3-4), not five; the NE front pavilions have three G windows and no door (Debris 25666); at the rear, the 1-bay flanks of the central projection are red brick with a limestone G storey, the 3-bay bump has red-brick fields between its four limestone pilasters, and the pediment spans only the bump and carries an oval oculus (r01: all limestone, full-width pediment); the Trustees' Room has one centred double door and three bowl pendants (r01: two doors, two pendants).

@@ -6,25 +6,42 @@
  "scene_present": true,
  "objects_before": 760,
  "timing_s": {
-  "place_first_pass": 0.4,
-  "build_facades": 0.6,
-  "build_exterior_b": 0.2,
-  "build_interior": 0.3,
-  "total": 1.8
+  "place_first_pass": 1.0,
+  "build_facades": 0.9,
+  "build_exterior_b": 0.3,
+  "build_interior": 0.5,
+  "total": 3.2
  },
  "place": {
   "deleted": 509,
   "mic_sets": 12,
   "portfolios": 12,
   "coffee_table_scale": 0.611,
-  "seal_scale": 1.0,
+  "seal": {
+   "group_scale": 0.58,
+   "P_scale": 1.0,
+   "P_type": "MESH",
+   "brass": [
+    "HOVD_Rotunda_Seal_Center_P"
+   ],
+   "P_ext": [
+    19.217,
+    19.743,
+    5.543,
+    6.357,
+    3.992,
+    3.996
+   ]
+  },
   "chandelier_15.68": {
-   "scale": 0.778,
-   "bulbs": 8
+   "ring_diameter": 1.1,
+   "bulbs": 8,
+   "globes": 8
   },
   "chandelier_23.28": {
-   "scale": 0.778,
-   "bulbs": 8
+   "ring_diameter": 1.1,
+   "bulbs": 8,
+   "globes": 8
   },
   "lamps_retuned": [
    [
@@ -88,11 +105,11 @@
  "root_is_identity": true,
  "objects_without_material": [],
  "unparented": [],
- "object_count": 497,
- "mesh_objects": 489,
- "unique_meshes": 274,
- "polygons": 59465,
- "vertices": 137725,
+ "object_count": 500,
+ "mesh_objects": 492,
+ "unique_meshes": 275,
+ "polygons": 62409,
+ "vertices": 141455,
  "new_objects": [
   "HOVD2_Ceiling_Light_Panels",
   "HOVD2_Entablature_Pediments",
@@ -106,6 +123,7 @@
   "HOVD2_Interior_Walls",
   "HOVD2_Lamp_StairHall",
   "HOVD2_Lobby_Coffers",
+  "HOVD2_Lobby_Portrait_Canvases",
   "HOVD2_Loggia_Railings",
   "HOVD2_Meeting_Set",
   "HOVD2_Portico_Columns",
@@ -126,7 +144,7 @@
   "HOVD2_Wood_Panelling",
   "HOVD2_Workstation"
  ],
- "materials": 54,
+ "materials": 63,
  "lights": [
   [
    "HOVD_Rotunda_Light_-5.0",
@@ -218,7 +236,7 @@
     31.207
    ],
    [
-    3.995,
+    3.98,
     11.2
    ]
   ],
@@ -233,5 +251,5 @@
  },
  "z_ok": true,
  "saved": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hovde_hall.blend",
- "size_mb": 1.5
+ "size_mb": 1.56
 }
