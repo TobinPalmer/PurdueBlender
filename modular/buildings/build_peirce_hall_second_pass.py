@@ -230,7 +230,7 @@ glass_material("Peirce2 glass")
 principled("Peirce2 blind", (0.78, 0.76, 0.70), rough=0.7, spec=0.3)
 principled("Peirce2 roof membrane", (0.22, 0.22, 0.23), rough=0.9, spec=0.3)
 principled("Peirce2 metal grey", (0.40, 0.41, 0.42), rough=0.45, metal=0.5)
-principled("Peirce2 louvre grey", (0.33, 0.34, 0.35), rough=0.5, metal=0.4)
+principled("Peirce2 louvre grey", (0.50, 0.51, 0.52), rough=0.55, metal=0.2)   # P1: light-grey screen
 principled("Peirce2 door dark", (0.04, 0.04, 0.045), rough=0.5)
 principled("Peirce2 concrete", (0.42, 0.41, 0.39), rough=0.9, spec=0.3)
 principled("Peirce2 ceiling", (0.55, 0.55, 0.53), rough=0.9, spec=0.2)
@@ -426,7 +426,7 @@ class Face:
 FD0, FD1 = 0.10, 0.17      # frame depth range behind the outer face
 FW = 0.07                  # frame member width
 MW = 0.024                 # muntin width
-GLASS_D = 0.135
+GLASS_D = 0.142            # inside the lower-sash members (0.13..0.17): no member face coincides with the glass
 BLIND_D = 0.25
 
 
@@ -436,7 +436,7 @@ def muntins(face, acc, a0, a1, z0, z1, nx, ny, d0, d1):
         face.lbox(acc, a - MW / 2, a + MW / 2, z0, z1, d0, d1, "Peirce2 window frame white")
     for j in range(1, ny):
         z = z0 + (z1 - z0) * j / ny
-        face.lbox(acc, a0, a1, z - MW / 2, z + MW / 2, d0, d1, "Peirce2 window frame white")
+        face.lbox(acc, a0, a1, z - MW / 2, z + MW / 2, d0 + 0.003, d1 - 0.003, "Peirce2 window frame white")  # 3 mm shallower: no coincident faces at the crossings
 
 
 def stone_sill(face, acc, a0, a1, z0, proj=0.06, h=0.09, top=0.025):
@@ -448,10 +448,10 @@ def double_hung(face, acc, ac, w, z0, z1, upper=(3, 2), lower=(3, 2), split=0.5,
     a0, a1 = ac - w / 2, ac + w / 2
     zb = z0 + 0.025                     # sill top
     W = "Peirce2 window frame white"
-    face.lbox(acc, a0, a1, z1 - FW, z1, FD0, FD1, W)          # head
-    face.lbox(acc, a0, a0 + FW, zb, z1, FD0, FD1, W)          # jambs
+    face.lbox(acc, a0 + FW, a1 - FW, z1 - FW, z1, FD0, FD1, W)    # head between the jambs (no coincident corner faces)
+    face.lbox(acc, a0, a0 + FW, zb, z1, FD0, FD1, W)              # jambs, full height
     face.lbox(acc, a1 - FW, a1, zb, z1, FD0, FD1, W)
-    face.lbox(acc, a0, a1, zb, zb + FW, FD0, FD1, W)          # bottom rail
+    face.lbox(acc, a0 + FW, a1 - FW, zb, zb + FW, FD0, FD1, W)    # bottom rail
     ia0, ia1, iz0, iz1 = a0 + FW, a1 - FW, zb + FW, z1 - FW
     zm = iz0 + (iz1 - iz0) * split
     face.lbox(acc, ia0, ia1, zm - 0.03, zm + 0.03, FD0 - 0.01, FD1, W)   # meeting rail
@@ -462,7 +462,7 @@ def double_hung(face, acc, ac, w, z0, z1, upper=(3, 2), lower=(3, 2), split=0.5,
         face.lbox(acc, ia1 - 0.035, ia1, zz0, zz1, dd[0], dd[1], W)
         if k == 0 and upper_louvre:
             # P1: one west ground window has a white louvred panel in the upper sash
-            louvre_strips(face, acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, pitch=0.06, depth=0.05, rise=0.035,
+            louvre_strips(face, acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, pitch=0.06, depth=0.04, rise=0.035,
                           d0=dd[0], mat=W)
             face.lquad(acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, GLASS_D + 0.01, W, True)
         else:
@@ -493,7 +493,7 @@ def louvre_strips(face, acc, a0, a1, z0, z1, pitch=0.10, depth=0.08, rise=0.06, 
 def door_with_louvre(face, acc, ac, w, z_door, z_top):
     a0, a1 = ac - w / 2, ac + w / 2
     W = "Peirce2 window frame white"
-    face.lbox(acc, a0, a1, z_top - FW, z_top, FD0, FD1, W)
+    face.lbox(acc, a0 + FW, a1 - FW, z_top - FW, z_top, FD0, FD1, W)
     face.lbox(acc, a0, a0 + FW, 0.0, z_top, FD0, FD1, W)
     face.lbox(acc, a1 - FW, a1, 0.0, z_top, FD0, FD1, W)
     face.lbox(acc, a0 + FW, a1 - FW, z_door, z_door + FW, FD0, FD1, W)          # transom bar
@@ -557,6 +557,10 @@ FACES = {
 CONCAVE = {"NotchN": (True, False), "WingE": (False, True), "WingW": (False, True), "ProjS": (False, True),
            "ProjW": (False, True), "MainS": (False, True)}
 IN_LOW_ZONE = {"WingW", "ProjS", "ProjW", "MainS"}   # lower 3.1 m of these faces is inside the low enclosure
+# base band ends (start, end extension): at convex corners the x-axis face runs 3 cm past the corner so the corner
+# is closed; at concave corners the band stops at the other wall's outer face (r01: band ends buried in the walls
+# left same-facing coincident faces)
+BAND_EXT = {"N": (0.03, 0.03), "NotchN": (-T, 0.03), "WingS": (0.0, 0.03), "WingE": (0.0, -(T + 0.03))}
 
 
 def group(c, n=3, p=PITCH):
@@ -641,8 +645,9 @@ for fk, face in FACES.items():
         win.build()
     if fk not in IN_LOW_ZONE:
         cuts = sorted((o["a0"], o["a1"], o["z0"]) for o in openings[fk] if o["z0"] < BASE_H)
-        s = face.a0
-        for c_a0, c_a1, c_z0 in cuts + [(face.a1, face.a1, 0.0)]:
+        ext0, ext1 = BAND_EXT.get(fk, (0.0, 0.0))
+        s, e = face.a0 - ext0, face.a1 + ext1
+        for c_a0, c_a1, c_z0 in cuts + [(e, e, 0.0)]:
             if c_a0 - s > 1e-4:
                 face.lbox(base, s, c_a0, 0.0, BASE_H, -0.03, 0.0, "Peirce2 limestone")
             if c_a1 > c_a0 and c_z0 - 0.09 > 0.02:
@@ -702,20 +707,26 @@ low = Acc("Peirce2 low service enclosure (LiDAR 3.1 m)")
 low.ngon_slab(LOWPOLY, LOWZ - 0.15, LOWZ, "Peirce2 roof membrane", "Peirce2 enclosure dark")
 low.ngon_slab(LOWPOLY, 0.0, 0.02, "Peirce2 concrete", "Peirce2 concrete")
 low.box(-19.72, -19.48, -11.52, -7.60, 2.80, LOWZ + 0.02, "Peirce2 metal grey")        # west fascia
-low.box(-19.72, -19.10, -7.60, -7.00, 0.0, LOWZ, "Peirce2 limestone")                  # pale pier (P1)
-low.box(-19.65, -19.05, -11.97, -11.52, 0.0, 3.50, "Peirce2 brick")                    # SW pier
-low.box(-18.80, -18.45, -12.71, -11.97, 0.0, 3.50, "Peirce2 brick")                    # jog wall
-low.box(-18.80, -3.50, -12.71, -12.41, 0.0, 3.38, "Peirce2 brick")                     # south wall
+# no two boxes share a same-facing face (coincident same-facing faces render black in Cycles: r01 coplanar check)
+low.box(-19.72, -19.10, -7.60, -7.00, 0.0, LOWZ + 0.02, "Peirce2 limestone")           # pale pier (P1), 2 cm over the deck
+low.box(-19.65, -19.05, -11.97, -11.52, 0.0, 3.38, "Peirce2 brick")                    # SW pier (under its coping)
+low.box(-18.80, -18.45, -12.71, -11.97, 0.0, 3.38, "Peirce2 brick")                    # jog wall (under its coping)
+low.box(-18.45, -3.50, -12.71, -12.41, 0.0, 3.38, "Peirce2 brick")                     # south wall (starts at the jog)
 low.box(-18.84, -3.50, -12.75, -12.37, 3.38, 3.50, "Peirce2 limestone")                # its coping
-low.box(-19.69, -18.41, -12.01, -11.48, 3.38, 3.50, "Peirce2 limestone")
+low.box(-18.84, -18.41, -12.37, -12.01, 3.38, 3.50, "Peirce2 limestone")               # jog coping
+low.box(-19.69, -18.41, -12.01, -11.48, 3.38, 3.50, "Peirce2 limestone")               # SW pier coping
 low.build()
 
 scr = Acc("Peirce2 low enclosure louvre screen (P1)")
 lowW = Face("LowW", "y", -19.60, -1, -11.52, -7.60)
-louvre_strips(lowW, scr, -11.52, -7.60, 0.15, 2.45, pitch=0.11, depth=0.10, rise=0.05, d0=0.0)
+# P1: light-grey blades fill the opening up to the fascia. The blades overlap (rise > pitch) so the screen reads solid
+# at eye level; a grey back plate stops the dark enclosure showing through from above (r01: open slats and a 0.28 m
+# black band under the fascia read as dark stripes). The top rail is recessed from the post faces (no coincident faces).
+louvre_strips(lowW, scr, -11.52, -7.60, 0.15, 2.76, pitch=0.10, depth=0.08, rise=0.12, d0=0.0)
+lowW.lquad(scr, -11.52, -7.60, 0.15, 2.80, 0.11, "Peirce2 metal grey", True)
 for a in (-11.52, -9.56, -7.60):
     lowW.lbox(scr, a - 0.05, a + 0.05, 0.0, 2.80, -0.02, 0.12, "Peirce2 metal grey")
-lowW.lbox(scr, -11.52, -7.60, 2.45, 2.52, -0.02, 0.12, "Peirce2 metal grey")
+lowW.lbox(scr, -11.52, -7.60, 2.74, 2.80, -0.005, 0.105, "Peirce2 metal grey")
 lowW.lbox(scr, -11.52, -7.60, 0.0, 0.15, 0.0, 0.20, "Peirce2 concrete")
 scr.build()
 

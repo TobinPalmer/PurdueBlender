@@ -115,7 +115,10 @@ except Exception:
 scene.cycles.transparent_max_bounces = 24
 scene.render.image_settings.file_format = "PNG"
 try:
-    scene.view_settings.view_transform = "AgX"
+    # Standard (as sp_render): the brick albedo was set from P1 sRGB samples, so the sRGB transform is the faithful
+    # inverse (AgX shifted the brick toward pink-brown in the r01 pre-review renders)
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.look = "None"
 except Exception:
     pass
 
