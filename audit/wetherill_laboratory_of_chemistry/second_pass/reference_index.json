@@ -1,0 +1,623 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "generated": "2026-12-07",
+ "frame": "asset-local metres, +X east, +Y north, origin = manifest placement origin (51.0402793884, -103.1483306885) in the campus frame",
+ "sources": [
+  {
+   "id": "oep_wthr_page",
+   "kind": "web page",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wthr/",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "page current 2026",
+   "shows": [
+    "building emergency plan text: floors B,1st&2nd,3,4th&5th, WTHR 200 class; shelter rooms WTHR 104,160,172,200 (1st-floor lecture rooms); assembly points"
+   ],
+   "faces": [],
+   "interior": [
+    "floor list",
+    "WTHR 200",
+    "1st-floor lecture rooms"
+   ],
+   "viewpoint": null,
+   "local_path": "cache web/oep_wthr.html (not committed: HTML dump)",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "oep_wthr_png",
+   "kind": "photo",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/WTHR.png",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "uploaded 2026-04; photo date unknown",
+   "shows": [
+    "south-west oblique: full west facade (12 row-A columns, pilastered SW section, wing-type N section), SW corner quoins, part of the south facade W wing, tile roof band, cornice"
+   ],
+   "faces": [
+    "west",
+    "south (west wing)",
+    "roof band SW"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     -75,
+     -60
+    ],
+    "heading_deg": 50,
+    "height_m": "2-6",
+    "note": "estimated from the projective fit; WSW of the SW corner"
+   },
+   "sha256": "bd864c08fa70b41d7f8505400f1f4df70a0bffa85f2a03b19ba21e65964b11cf",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_wthr_southwest_view.jpg",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_west_facade_crop.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_west_facade_zoom.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_west_facade_far.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_analysis_grid.jpg"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "oep_bep_map",
+   "kind": "map",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/bep_map_2025.png",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "2025 map on Google aerial base",
+   "shows": [
+    "plan view: red perimeter roof band, light flat centre, connector to Brown (BRWN)"
+   ],
+   "faces": [
+    "roof"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "type": "vertical"
+   },
+   "sha256": "2ccc43552fc43e4b517a4fa836067a145d44f89b1cbbfafe03810815b0dd6f1d",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_bep_assembly_map_crop.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "oep_aed_brown",
+   "kind": "floor plan snippet",
+   "provider": "Purdue University Office of Emergency Preparedness (AED locations)",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/Screenshot-2026-04-03-at-1.32.15-PM-1-710x1024.png",
+   "author": "Purdue University",
+   "license": "Purdue web content (reference use)",
+   "capture_date": "2026-04",
+   "shows": [
+    "Brown Lab 2nd floor plan with the corridor 'TO WTHR' at the west end of BRWN 2100 (2nd-floor link)"
+   ],
+   "faces": [
+    "east (connector)"
+   ],
+   "interior": [
+    "2nd-floor link to Brown"
+   ],
+   "viewpoint": {
+    "type": "plan"
+   },
+   "sha256": "7b360b1ad444f911008295f940a18b6f2da4cabbb6b676d27dd1be063bd6d5aa",
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_aed_brown_2nd_floor_to_wthr.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "bcce_2006_program_p24",
+   "kind": "floor plan (historical)",
+   "provider": "Purdue Department of Chemistry (BCCE 2006 program book)",
+   "url": "https://www.chem.purdue.edu/bcce/BCCE_Program_book_white_pages.pdf",
+   "author": "Purdue University / BCCE 2006 organisers",
+   "license": "public PDF (reference use)",
+   "capture_date": "2006 (plan as of 2006; not current as-built)",
+   "shows": [
+    "Wetherill 2nd floor plan: corridor ring 2H03/2H02, WTHR 200 tiered lecture hall (x -9.5..9.5, y -16.6..5.3; rows centred on a north bench; back doors on the south), W light court, WTHR 120 below the E court, stairs, elevator, main lobby in the pavilion, room numbers, connector to Brown"
+   ],
+   "faces": [],
+   "interior": [
+    "2nd floor layout",
+    "WTHR 200",
+    "corridors",
+    "stairs",
+    "elevator",
+    "main lobby",
+    "light courts"
+   ],
+   "viewpoint": {
+    "type": "plan",
+    "orientation_on_page": "east up; rotated north-up copy committed"
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_bcce_program_historical.pdf",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_p24_page.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_wthr_2nd_floor_northup.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_wthr200_detail.jpg"
+   ],
+   "georeference": "x = -38.5 + (px-85)/13.28, y = 30.7 - (py-148)/13.25 on bcce_2006_wthr_2nd_floor_northup.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "chem_landmark_page",
+   "kind": "web page",
+   "provider": "Purdue Department of Chemistry",
+   "url": "https://www.chem.purdue.edu/wetherill/",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "current",
+   "shows": [
+    "ACS National Historic Chemical Landmark (2013); history; phases 1928-1955"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_landmark.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "chem_leighty_commons",
+   "kind": "web page",
+   "provider": "Purdue Department of Chemistry",
+   "url": "https://www.chem.purdue.edu/ (Leighty Commons page; text extracted to cache web/commons.html)",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "2014 project text",
+   "shows": [
+    "Leighty Commons: 'transforming the Wetherill main entrance into a collaborative and vital commons ... outside of Wetherill Room 200 Lecture Hall ... Suspended above the Wetherill entrance is a caffeine molecule light sculpture'; Catalyst Cafe; displays"
+   ],
+   "faces": [],
+   "interior": [
+    "Leighty Commons",
+    "main entrance lobby",
+    "caffeine molecule sculpture"
+   ],
+   "local_path": "cache web/commons.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "accessibility_tours",
+   "kind": "web page",
+   "provider": "Purdue Admissions (accessibility tours)",
+   "url": "https://ontour.admissions.purdue.edu/accessibility-tours/",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "current",
+   "shows": [
+    "accessible entrance on the east under the Brown connector; elevator route; 'Large Classroom Wetherill 200 is preferred'"
+   ],
+   "faces": [
+    "east"
+   ],
+   "interior": [
+    "east entrance",
+    "elevator",
+    "WTHR 200"
+   ],
+   "local_path": "cache web/accessibility_tours.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "chem_history",
+   "kind": "web page",
+   "provider": "Purdue Department of Chemistry",
+   "url": "https://www.chem.purdue.edu/about_us/facts-history.html",
+   "author": "Purdue University",
+   "license": "reference use",
+   "shows": [
+    "history"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_history.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "chem150_2024",
+   "kind": "web page",
+   "provider": "Purdue Department of Chemistry",
+   "url": "https://www.chem.purdue.edu/media/news/2024/chemistry150.html",
+   "author": "Purdue University",
+   "license": "reference use",
+   "shows": [
+    "history"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_chemistry_150_2024.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "acs_landmark",
+   "kind": "web page",
+   "provider": "American Chemical Society",
+   "url": "https://www.acs.org/education/whatischemistry/landmarks/purdue-wetherill.html",
+   "author": "ACS",
+   "license": "reference use",
+   "shows": [
+    "landmark designation"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/acs_landmark.html",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_front",
+   "kind": "photo",
+   "provider": "Purdue Department of Chemistry (admissions page)",
+   "url": "https://www.chem.purdue.edu/admissions/admissions/WTHR.JPG",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "unknown (modern, after window replacement)",
+   "shows": [
+    "full south facade 6016x4016: 7+7 wing columns, pavilion with 6 Ionic pilasters, 5 relief panels, frieze 'WETHERILL CHEMISTRY LABORATORY', name panels BOYLE/BERZELIUS/BUNSEN/CURIE/DALTON, copper dentil cornice, tile roof band, stacks, entrance stairs, lamp posts"
+   ],
+   "faces": [
+    "south",
+    "roof band S"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     0,
+     -95
+    ],
+    "heading_deg": 0,
+    "height_m": "~1.6-3",
+    "note": "south lawn on the pavilion axis; estimate"
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_front.jpg (full size) ; snapshot audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_full_1600.jpg",
+   "analysis": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_frieze_crop.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_pavilion_crop.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_east_wing_crop.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_west_wing_panels.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_east_wing_panels.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_analysis_grid.jpg"
+   ],
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "optics_exterior",
+   "kind": "photo",
+   "provider": "Purdue Department of Physics and Astronomy (Walther lab contact page)",
+   "url": "https://www.science.purdue.edu/walther/images/wetherill-laboratory-of-chemistry.jpg",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "unknown (modern)",
+   "shows": [
+    "portico close-up from the SE looking up: Ionic pilasters, ORGANIC and PHYSICAL relief panels with Greek-key bands, 6/6 windows, attic windows with AC unit, door crests, iron grille, lamp post"
+   ],
+   "faces": [
+    "south pavilion detail"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     8,
+     -36
+    ],
+    "heading_deg": 330,
+    "height_m": 1.6,
+    "note": "close, looking up; estimate"
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_optics_exterior.jpg ; sheet audit/wetherill_laboratory_of_chemistry/second_pass/sources/optics_portico_and_sergeev_1999.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sergeev_1999",
+   "kind": "photo",
+   "provider": "Andrey Sergeev photo archive (asergeev.com)",
+   "url": "https://www.asergeev.com/pictures/archives/compress/1999/75/06l.htm",
+   "author": "Andrey Sergeev",
+   "license": "per site terms (reference use)",
+   "capture_date": "1999-01-03",
+   "shows": [
+    "winter view: long brick facade with the snow-covered hipped perimeter roof band and dense exhaust-stack clusters on the flat roof; orientation unresolved (likely the W or S face from the WSW)"
+   ],
+   "faces": [
+    "roof band",
+    "west or south"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "note": "unresolved"
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/sergeev_1999_winter.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "maps_front_ludomir_2022",
+   "kind": "photo (Google Maps contributor photo, captured by the first-pass agent through the browser UI)",
+   "provider": "Google Maps (contributor Ludomir)",
+   "url": "https://www.google.com/maps/place/Wetherill+Hall+of+Chemistry/@40.4264569,-86.9130638 (see .txt)",
+   "author": "Ludomir (Google Maps contributor)",
+   "license": "reference use only",
+   "capture_date": "2022",
+   "shows": [
+    "south pavilion front detail"
+   ],
+   "faces": [
+    "south pavilion"
+   ],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/maps_front_ludomir_2022.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "maps_south_names_ludomir_2022",
+   "kind": "photo (Google Maps contributor photo, first-pass capture)",
+   "provider": "Google Maps (contributor Ludomir)",
+   "url": "https://www.google.com/maps/place/Wetherill+Hall+of+Chemistry/@40.4259337,-86.9130723 (see .txt)",
+   "author": "Ludomir",
+   "license": "reference use only",
+   "capture_date": "2022",
+   "shows": [
+    "south west-wing name panels FARADAY, GIBBS, PASTEUR, RAMSAY"
+   ],
+   "faces": [
+    "south (west wing)"
+   ],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/maps_south_names_ludomir_2022.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "maps_far_front_georgeon_2017",
+   "kind": "photo (Google Maps contributor photo, first-pass capture)",
+   "provider": "Google Maps (contributor Georgeon)",
+   "url": "https://www.google.com/maps/place/Wetherill+Hall+of+Chemistry/@40.4264569,-86.9130638 (see .txt)",
+   "author": "Georgeon",
+   "license": "reference use only",
+   "capture_date": "2017",
+   "shows": [
+    "far south view: whole south facade, roof band and stacks"
+   ],
+   "faces": [
+    "south",
+    "roof band"
+   ],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/maps_far_front_georgeon_2017.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "maps_southeast_andrew_2019",
+   "kind": "photo (Google Maps contributor/Street View capture, first-pass)",
+   "provider": "Google Maps",
+   "url": "https://www.google.com/maps/@40.4261211,-86.9124771,3a,90y,315h (see .txt)",
+   "author": "Andrew (contributor)",
+   "license": "reference use only",
+   "capture_date": "2019",
+   "shows": [
+    "SE oblique: east facade columns with limestone strips, SE corner quoins, connector to Brown"
+   ],
+   "faces": [
+    "east",
+    "south (east wing)"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     52.7,
+     -38.9
+    ],
+    "heading_deg": 315,
+    "height_m": 2.5
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/maps_southeast_andrew_2019.png ; crop audit/wetherill_laboratory_of_chemistry/second_pass/sources/southeast_andrew_2019_crop.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sv_north_service_2017",
+   "kind": "Street View screenshot (first-pass capture via browser UI)",
+   "provider": "Google Street View",
+   "url": "https://www.google.com/maps/@40.4268106,-86.9131057,191a,90y,180h,100t (see .txt)",
+   "author": "Google",
+   "license": "reference use only",
+   "capture_date": "2017",
+   "shows": [
+    "north recess: 11 columns, rows A-C 6/6 with stone sills, louvers, ground-floor loading opening, AC units, blank panels"
+   ],
+   "faces": [
+    "north recess"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     -0.6,
+     37.7
+    ],
+    "heading_deg": 180,
+    "height_m": 2.5
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_north_service_2017.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sv_northwest_2017",
+   "kind": "Street View screenshot (first-pass capture)",
+   "provider": "Google Street View",
+   "url": "https://www.google.com/maps/@40.4268306,-86.9135968,192a,90y,135h,100t (see .txt)",
+   "author": "Google",
+   "license": "reference use only",
+   "capture_date": "2017",
+   "shows": [
+    "NW oblique: NW block north face (6 columns), NW corner, north part of the west facade"
+   ],
+   "faces": [
+    "north (NW block)",
+    "west (north part)"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     -42.3,
+     39.9
+    ],
+    "heading_deg": 135,
+    "height_m": 2.5
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_northwest_2017.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "sv_northeast_2017",
+   "kind": "Street View screenshot (first-pass capture)",
+   "provider": "Google Street View",
+   "url": "https://www.google.com/maps/@40.4268254,-86.9123418,191a,90y,225h,100t (see .txt)",
+   "author": "Google",
+   "license": "reference use only",
+   "capture_date": "2017",
+   "shows": [
+    "NE: NE block north face, connector to Brown"
+   ],
+   "faces": [
+    "north (NE block)",
+    "east (north end)"
+   ],
+   "interior": [],
+   "viewpoint": {
+    "approx_local_xy": [
+     64.2,
+     39.4
+    ],
+    "heading_deg": 225,
+    "height_m": 2.5
+   },
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_northeast_connection_2017.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "historical_front",
+   "kind": "photo (thumbnail)",
+   "provider": "Purdue Department of Chemistry",
+   "url": "https://www.chem.purdue.edu/images/about_us/facts/WTHRFront.jpg",
+   "author": "Purdue University",
+   "license": "reference use",
+   "capture_date": "historical",
+   "shows": [
+    "south front (tiny thumbnail)"
+   ],
+   "faces": [
+    "south"
+   ],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_historical_front.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "esri_world_imagery_z20",
+   "kind": "orthophoto tiles",
+   "provider": "Esri World Imagery (tools/tiles.py)",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+   "author": "Esri, Maxar, et al.",
+   "license": "Esri terms (reference use)",
+   "capture_date": "current mosaic",
+   "shows": [
+    "roof plan: perimeter tile band (hips at corners and pavilion), flat centre with ducts/stacks, two light courts, lower central block, penthouse"
+   ],
+   "faces": [
+    "roof"
+   ],
+   "interior": [
+    "court positions"
+   ],
+   "viewpoint": {
+    "type": "vertical"
+   },
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/aerial_esri_z20_ring.jpg ; audit/wetherill_laboratory_of_chemistry/second_pass/sources/aerial_esri_z20_plain.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "esri_export_first_pass",
+   "kind": "orthophoto export",
+   "provider": "Esri World Imagery",
+   "url": "see research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/aerial_export.json",
+   "author": "Esri",
+   "license": "Esri terms",
+   "shows": [
+    "roof"
+   ],
+   "faces": [
+    "roof"
+   ],
+   "interior": [],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/aerial_world_imagery.png",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "in2018_lidar",
+   "kind": "LiDAR point cloud",
+   "provider": "Indiana Statewide 3DEP LiDAR 2018 (IndianaMap COPC)",
+   "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz (+ in2018_29951885_12)",
+   "author": "State of Indiana / USGS 3DEP",
+   "license": "public domain",
+   "capture_date": "2018",
+   "shows": [
+    "heights: eave ~14.7-15.0, tile band curb ~18.0, flat roof 17.5, courts 3.3 and 3.5-5.2, central hall roof 11.3, penthouse/stacks ~22; ground and entrance stair levels"
+   ],
+   "faces": [
+    "roof",
+    "massing"
+   ],
+   "interior": [
+    "court and hall roof levels"
+   ],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/data/lidar/*.laz ; raster audit/wetherill_laboratory_of_chemistry/second_pass/sources/lidar_in2018_height_raster.jpg",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "purdue_gis_footprint",
+   "kind": "GIS footprint",
+   "provider": "Purdue University GIS (building footprints FID 257)",
+   "url": "see research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_footprint.json",
+   "author": "Purdue University",
+   "license": "reference use",
+   "shows": [
+    "exact ring; NUM_LEVELS 7; levels B -11 ft, G 0, F01 13.06 ft, F02 26.1 ft, F03 39.2 ft, R 51.2 ft (flagged unverified)"
+   ],
+   "faces": [
+    "footprint"
+   ],
+   "interior": [
+    "level attributes (unverified)"
+   ],
+   "local_path": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/purdue_footprint.json",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "commons_geosearch",
+   "kind": "search",
+   "provider": "Wikimedia Commons API (geosearch around 40.4265,-86.9131 r=300 m; categories Wetherill Laboratory / Brown Laboratory)",
+   "url": "https://commons.wikimedia.org/w/api.php",
+   "author": "various",
+   "license": "various CC/PD",
+   "capture_date": "2005-2025",
+   "shows": [
+    "10 nearby files (bell tower, Flower of Kent, gateway pillars, liberal arts, a building at mid-morning): none shows Wetherill usefully; categories have 0 members"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": "cache refs/commons_meta.json (not committed)",
+   "retrieved": "2026-12-07"
+  },
+  {
+   "id": "search_web_misc",
+   "kind": "search",
+   "provider": "search_web tool",
+   "url": "n/a",
+   "author": "n/a",
+   "license": "n/a",
+   "shows": [
+    "searches for Flickr / extra west-facade photos, remaining name panels and interior photos returned nothing usable"
+   ],
+   "faces": [],
+   "interior": [],
+   "local_path": null,
+   "retrieved": "2026-12-07"
+  }
+ ]
+}

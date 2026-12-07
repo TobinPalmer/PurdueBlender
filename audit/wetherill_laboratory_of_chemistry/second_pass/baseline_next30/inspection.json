@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7",
+  "collection": "Asset_wetherill_laboratory_of_chemistry",
+  "object_count": 362,
+  "mesh_objects": 338,
+  "bounds_min": [
+    -39.603538513183594,
+    -36.294227600097656,
+    -0.5299999713897705
+  ],
+  "bounds_max": [
+    39.47452163696289,
+    32.032711029052734,
+    19.040000915527344
+  ],
+  "size_m": [
+    79.07806396484375,
+    68.32693481445312,
+    19.57000160217285
+  ],
+  "blender": "5.2.3 LTS"
+}

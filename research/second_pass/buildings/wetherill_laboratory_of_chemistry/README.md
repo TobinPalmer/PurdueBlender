@@ -115,3 +115,41 @@ For later authorized modeling: register the primary footprint and wing/connectio
 Material sources to compare are the high-resolution south original and close Optics view for stone/brick relief, shaded north for darker recess/frame behavior, and the winter east view for overall pale band distribution. Warm sunlit limestone, cooler shaded limestone and reflective glass must not become different arbitrary stone colors. Conversely, the greenish weathered cornice is not the same material as the pale limestone bands. No calibrated RGB/roughness or roof manufacturer finish is established.
 
 Remaining high-impact gaps: complete current opening counts outside the central composition, newer rear/east condition, west frontal coverage, full roof plane/equipment segmentation and exact profile dimensions. The saved schedule makes the visible runs actionable without filling those gaps by symmetry. **Advance to rank 5, University Hall**, preserving these follow-up needs and the original source history.
+
+
+## Second pass (Rossen batch), December 7, 2026
+
+Working research for the second-pass model (exterior and interior). Full source list: `audit/wetherill_laboratory_of_chemistry/second_pass/reference_index.json` (downscaled snapshots in `audit/.../second_pass/sources/`); faces and spaces against sources: `coverage_matrix.md`; conflicts: `discrepancy_checklist.md`; camera positions: `viewpoint_log.json`; interior: [interior_layout.md](interior_layout.md). Local frame: asset metres, +X east, +Y north.
+
+### New evidence
+
+- **Frieze text** (high-resolution crop of `purdue_front.jpg`): **WETHERILL CHEMISTRY LABORATORY**. The earlier wording "Wetherill Laboratory of Chemistry" is the building name, not the inscription.
+- **Pavilion end bays:** west end bay panel **BOYLE**, east end bay **BERZELIUS**; east wing panels **BUNSEN, CURIE, DALTON** follow outward from the pavilion.
+- **OEP building page photo** (`WTHR.png`, 2026 upload) gives the first full **west facade**: about 12 row-A columns at ~4.5-4.8 m, a SW corner bay with quoins, a pilastered section (4 wide limestone pilasters with volute capitals, 3 windows, spandrel panels, entablature belt) in the southern third, and wing-type bays (limestone surrounds, brick piers) to the north. The facade is not symmetrical.
+- **BCCE 2006 program p.24** georeferenced to the ring (accuracy ~0.6 m): WTHR 200 lecture hall x -9.5..9.5, y -16.6..5.3 with seat arcs centred on a north lecture bench and back doors on the south; west light court; WTHR 120 under the east court; corridor ring; stairs; elevator; main lobby in the pavilion.
+- **LiDAR/aerial roof segmentation:** red tile hipped perimeter band (eave ~14.9 at the wall line, ~29 deg, curb ~18.0, hips at the four corners and over the pavilion), flat roof 17.5 with stack clusters and a penthouse (~22 m), W court roof 3.3, E court roof 3.5-5.2, hall roof 11.3.
+
+### Opening schedules (measured unless marked estimate)
+
+| Face | Columns | Rhythm | Rows | Notes |
+| --- | --- | --- | --- | --- |
+| South W wing (x -38.3..-14.1) | 7 | ~3.17 m (x -34.9 ... -15.8) | D, C, B, A | SW corner bay with quoins; C+B joined by limestone strips with name panels between C and B |
+| South pavilion (x -14.1..14.5) | end bay + 5 portico bays + end bay | portico bays x -6.2, -3.1, 0.2, 3.5, 6.8; end bays -11.6, 12.7 | portico: 3 doors + 2 grilles (D), C, relief, B, frieze, attic A | 6 Ionic pilasters; reliefs ANALYTICAL, BIOLOGICAL, INORGANIC, ORGANIC, PHYSICAL (W->E) |
+| South E wing (x 14.5..38.7) | 7 | ~3.17 m (x 17.0 ... 36.0) | D, C, B, A | SE corner bay with quoins |
+| West (y -28.5..30.6) | ~12 | SW bay s~4.2; pilastered s~8.9, 13.4, 18.1; wing-type s~22.9 ... 55.9 (s from the SW corner) | D, C, B, A | pilasters at s~6.5, 11.2, 15.8, 20.5 |
+| North NW block (x -38.7..-17.7) | ~6 | ~3.2 m | D (grey panels), C, B, A | all brick; stone belts |
+| North recess (x -17.7..17.4) | 11 | ~3.0 m, centred x -0.15; **col 0 = east end** (x 14.85) | D (loading opening cols 0-1, AC windows, blank panels, door col 10), C (louver col 9), B (louver col 10), A | no stone surrounds; stone sills; columns counted from the image left of the north service view, which faces south (compass needle points down), so col 0 is the EAST end; the drive-under dock is at x ~10.5..16.3 (NW street view: dark opening at the far east end of the recess; 2006 plan: unlabelled space over it) |
+| North NE block (x 17.4..38.4) | ~6 | ~3.2 m | as NW block | estimate (mirror; seen only obliquely) |
+| East (x ~38.5) | estimate | south-wing rhythm between corner bays | D, C, B, A | SE quoins; connector abutment y 3.75..20.31 |
+
+Correction (r01 quick check): the first draft read the north service view as facing north and put the dock at the west end of the recess; the compass overlay and the NW street view put it at the east end, and the model follows that.
+
+Row heights (projective fit on the north service view, ground -0.6, eave 14.9): D -0.24..1.62, C 3.31..5.70, B 7.34..9.72, A 11.37..13.37, cornice 14.19..14.9. Windows are 6/6 double-hung (3x2 panes per sash) with dark charcoal frames; some central portico windows read as four lights wide.
+
+### Levels and interior
+
+FFLs 1st -0.6, 2nd 2.6, 3rd 6.6, 4th 10.6, 5th (attic) 14.5, flat roof 17.5, basement ~-4.2. The main entrance landing (+1.0) is a split level between the 1st and 2nd floors. Interior layout: 2nd floor from the 2006 plan (evidence); the other floors, the WTHR 200 section and the Commons fit-out are estimates. See [interior_layout.md](interior_layout.md).
+
+### Remaining gaps
+
+East facade frontal view (count and pitch), NE block north face, court walls (seen only from above), current floor plans, interior photographs of WTHR 200, the Commons and the labs, and the cause of the west-facade asymmetry.
