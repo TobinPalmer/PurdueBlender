@@ -22,5 +22,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T19:06:00Z"
+  "notes": "review_r01 in progress (reviewer 17d1c53d-bc51-40a4-a6a5-b2c4ae098a39, resumed after the 22:10Z restart); r02 WIP in the builder, test chain queued (cache only).",
+  "updated_at": "2026-12-07T22:45:00Z"
 }
