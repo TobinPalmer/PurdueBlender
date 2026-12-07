@@ -41,13 +41,15 @@ VIEWS = {
     "cu_east_upper": (28.0, 6.5, 1.7, 262.0, 24.0, 35.0, (1400, 1100), 100.0, 35.0),
     "cu_notch": (11.5, -24.0, 1.7, 2.0, 16.0, 22.0, (1400, 1100), 170.0, 50.0),
     "roof_oblique": (-36.0, -34.0, 32.0, 47.0, -33.0, 30.0, (1600, 1100), 220.0, 45.0),
+    "cu_winge": (16.0, -9.3, 1.7, 270.0, 18.0, 28.0, (1400, 1100), 100.0, 35.0),
     "cut_x": (-34.0, 2.0, 6.0, 90.0, -3.0, 22.0, (1600, 1000), 235.0, 45.0),
     "cut_y": (0.0, 34.0, 6.0, 180.0, -3.0, 20.0, (1600, 1000), 300.0, 45.0),
     "cut_z": (0.0, -0.5, 60.0, 0.0, -89.9, 32.0, (1400, 1100), 220.0, 60.0),
 }
 CUT_HIDE = {"x": ["Peirce2 wall W", "Peirce2 openings W", "Peirce2 pale base band (P1)"],
             "y": ["Peirce2 wall N", "Peirce2 openings N", "Peirce2 pale base band (P1)"],
-            "z": ["Peirce2 roof slab and membrane (LiDAR 10.81)", "Peirce2 roof units (LiDAR max-z cells)"]}
+            "z": ["Peirce2 roof slab and membrane (LiDAR 10.81)", "Peirce2 roof units (LiDAR max-z cells)",
+                  "Peirce2 roof units (LiDAR heights, 2018 and 2023 ortho positions)"]}
 
 scene = bpy.context.scene
 for ob in scene.objects:
