@@ -60,8 +60,9 @@ in the custom property `rossen_sp_evidence` and summarised in `r01/build_report.
   Remaining: downward faces at z 0.61 (invisible) and sub-0.03 m2 overlaps between sloped rail sides and their posts.
 - **Fresh open:** SHA matches; scene, collection and root present, root at identity; 174 objects (172 meshes); no linked
   libraries, no external images, no objects without a material.
-- **Renders:** `r01/` (13 official views, `grade/` copy with the ground at real grade for item 17, `details/` interiors,
-  glazing/entrance close-ups, matched cameras, plan cuts and sections, `comparisons/`, `before_after/`, `render_meta.json`).
+- **Renders:** planned for `r01/` (13 official views, a `grade/` copy, `details/`, `comparisons/`, `before_after/`,
+  `render_meta.json`), but never finished. The r01 render session was killed at ~13:07Z (user cancel of all agents) after 5
+  official views, which stay in the cache only. r01 was superseded by r02 (brief 1.5) before any review.
 
 ### Evidence used
 

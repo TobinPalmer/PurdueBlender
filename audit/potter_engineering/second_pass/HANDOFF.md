@@ -24,6 +24,15 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   verbatim from the brief at 1e3e3e3f, incl. the rule 1 think-like-claude line), spawn the primary reviewer.
 - Brief 1.8 (think-like-claude skill) applies from 17:16Z: proof rules for claims, final_report.md (skill section 10
   format) before the final commit.
+- Brief 1.7 split research mode applies from 17:37Z (joining a running building). Research lead (Gemini Pro):
+  1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35. It owns research/second_pass/buildings/potter_engineering/,
+  audit/potter_engineering/second_pass/sources/ and reference_index.json; I no longer edit those, do no primary web
+  research, and always commit with `--paths`. RESEARCH REQUESTs 1-6 were sent at ~17:45Z (interior photos, Malott
+  Commons, west face, east face line, north AC units, hidden tower slots). Send `potter_engineering FINISHED` to the
+  lead with the DONE. coverage_matrix.md, discrepancy_checklist.md and viewpoint_log.json live in this audit folder
+  (outside the lead's write set), so I keep them and fold the lead's answers in.
+- Item 19 was re-checked at 17:40Z with a tower-calibrated LiDAR edge fit (tools/lidar_face_calibration.py, commit
+  8f2946d5); the GIS line x 58.3 is kept and the checklist row gives the numbers.
 
 ## State
 - r01 (SHA 13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef, 174 objects; cache copy
