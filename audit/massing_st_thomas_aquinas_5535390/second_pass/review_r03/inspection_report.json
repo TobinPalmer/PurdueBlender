@@ -1,0 +1,78 @@
+{
+  "asset_path": "modular/buildings/massing_st_thomas_aquinas_5535390.blend",
+  "asset_sha256": "b5a03d00e108234468cdcf7d45c876ce506502a306b97f7d5f4535429aedc5b8",
+  "scenes": [
+    "Building_massing_st_thomas_aquinas_5535390"
+  ],
+  "active_scene": "Building_massing_st_thomas_aquinas_5535390",
+  "collections": [
+    "Asset_massing_st_thomas_aquinas_5535390"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_st_thomas_aquinas_5535390",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 56,
+  "mesh_object_count": 53,
+  "font_object_count": 2,
+  "lights_in_asset": [],
+  "cameras_in_asset": [],
+  "total_verts": 41596,
+  "total_faces": 28798,
+  "bounds_min": [
+    -19.84,
+    -34.825,
+    0.0
+  ],
+  "bounds_max": [
+    23.0912,
+    31.5827,
+    20.1
+  ],
+  "size_m": [
+    42.9312,
+    66.4077,
+    20.1
+  ],
+  "manifest_local_bounds": [
+    [
+      -20.208009719848633,
+      23.296918869018555
+    ],
+    [
+      -33.84674072265625,
+      37.04270935058594
+    ],
+    [
+      0.0,
+      20.10000228881836
+    ]
+  ],
+  "manifest_placement_origin": [
+    21.32823749544109,
+    -412.2141452954931
+  ],
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 36
+}

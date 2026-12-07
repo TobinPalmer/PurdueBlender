@@ -1,0 +1,156 @@
+{
+  "building_id": "stanley_coulter_hall",
+  "building_name": "Stanley Coulter Hall",
+  "purdue_abbr": "SC",
+  "address": "640 Oval Drive, West Lafayette, IN 47907",
+  "gis_fid": 56,
+  "asset_path": "modular/buildings/stanley_coulter_hall.blend",
+  "collection_name": "Asset_stanley_coulter_hall",
+  "placement_origin_xy_m": [-57.55689525604248, -99.14793586730957],
+  "building_rotation_deg": 0.8904531075037848,
+  "compiled_date": "2026-12-06",
+  "sources": [
+    {
+      "id": "gis_fid56",
+      "file": "purdue_footprint.json",
+      "provider": "Purdue University GIS (BuildingShapesZip4)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D56",
+      "source_crs": "EPSG:4326",
+      "retrieval_date": "2026-10-29",
+      "coverage": "Exact 12-vertex footprint polygon (55.73 m E-W x 53.37 m N-S, +0.89 deg), floor height attributes F01=11.3ft, F02=24.6ft, R=36.6ft"
+    },
+    {
+      "id": "lidar_2018",
+      "file": "lidar_crop_summary.json",
+      "provider": "Indiana Statewide LiDAR (Tile in2018_29951885_12)",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "source_date": "2018-04-20",
+      "retrieval_date": "2026-10-29",
+      "source_crs": "EPSG:2968 + EPSG:6360 (ftUS)",
+      "coverage": "Building return heights above ground median (622.73 ftUS): p50=12.485 m, p90=14.777 m, p99=16.331 m"
+    },
+    {
+      "id": "aerial_world_imagery",
+      "file": "aerial_world_imagery.png",
+      "derived_zoom": "aerial_sc_zoom.png",
+      "provider": "Esri World Imagery",
+      "retrieval_date": "2026-10-29",
+      "source_date": "unknown (leaf-off modern aerial)",
+      "coverage": "Overhead roof form: U-shaped 1917 terracotta hipped roof with SW/SE front pavilion hips, 1994 north wing U-shaped terracotta rim around flat gray membrane roof, central rectangular open courtyard with circular basement rotunda feature, and 4 white mechanical penthouses along south roof inner slope"
+    },
+    {
+      "id": "purdue_english_front",
+      "file": "purdue_english_front.jpg",
+      "provider": "Purdue University College of Liberal Arts (Department of English)",
+      "url": "https://www.cla.purdue.edu/academic/english/index.html",
+      "retrieval_date": "2026-10-29",
+      "source_date": "undated modern color photograph",
+      "facade": "South main entrance and flanking recessed bays",
+      "coverage": "Detailed two-column limestone portico with engraved STANLEY COULTER HALL entablature, stepped arch voussoirs, arched glazed transom, paired glass doors, 6 stone steps, cheek walls, 3 metal handrails, flanking 3-light 1st-floor & basement windows, giant 3-light 2nd-floor gallery windows with transoms, square limestone trim blocks, deep dark overhanging eave, brick/stone colors"
+    },
+    {
+      "id": "purdue_archive_ppbu01117",
+      "file": "purdue_archive_exterior.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Item PPBUC01117)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1310/",
+      "retrieval_date": "2026-10-29",
+      "source_date": "undated historical (digitized 2006-12-01)",
+      "facade": "South full frontal elevation (historical comparison)",
+      "coverage": "Unobstructed bay count across SW pavilion (3 paired bays) and recessed center (5 wide bays), hipped terracotta roof silhouette; historical light sash color NOT used for current dark modern frames"
+    },
+    {
+      "id": "sv_south_2019",
+      "file": "streetview_south_front_2019.png",
+      "provider": "Google Street View (pano edsyJrqna9EH1j_glWMayw, 40.4259885, -86.9143932)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2019-08",
+      "facade": "South frontal from Oval Drive",
+      "coverage": "Full south massing, central portico, 5 large upper dark-framed gallery windows, terracotta hipped roof ridge, approach walkway"
+    },
+    {
+      "id": "sv_ne_near_2017",
+      "file": "streetview_northeast_near_2017.png",
+      "provider": "Google Street View (40.4268637, -86.9138079)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "Northeast oblique (east and north facades)",
+      "coverage": "Step-in between 1917 east wing and 1994 north addition, eave height step, NE corner stairwell glazing, east wing paired bays"
+    },
+    {
+      "id": "sv_ne_corner_2017",
+      "file": "streetview_north_east_corner_detail_2017.png",
+      "provider": "Google Street View (40.4268691, -86.9139225)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "Northeast corner close oblique (east & north)",
+      "coverage": "2-story corner stairwell glazing on both returns, stone-framed lower east stairwell window, recessed north stone portal with steps and black rail, twin limestone water-table bands, 1917 east wing 7-bay run and SE side doorway"
+    },
+    {
+      "id": "sv_north_close_2017",
+      "file": "streetview_north_close_2017.png",
+      "provider": "Google Street View (40.4268762, -86.9140743)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "North facade east half",
+      "coverage": "NE portal doors & transom, paired light-bronze/sage framed windows on 1st & 2nd floors, basement windows in limestone plinth/twin bands, square upper limestone trim blocks"
+    },
+    {
+      "id": "sv_north_middle_2017",
+      "file": "streetview_north_middle_2017.png",
+      "provider": "Google Street View (40.4268755, -86.9142048)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "North facade middle section",
+      "coverage": "Repeated paired window sequence (6 pairs along north run), brick-and-limestone sunken service enclosure with black iron gate"
+    },
+    {
+      "id": "sv_north_service_2017",
+      "file": "streetview_north_service_2017.png",
+      "provider": "Google Street View (40.4268775, -86.9143185)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "North facade west-center",
+      "coverage": "Inside of sunken service enclosure (CMU inner wall, limestone coping), dark horizontal basement intake grilles"
+    },
+    {
+      "id": "sv_nw_context_2017",
+      "file": "streetview_northwest_context_2017.png",
+      "provider": "Google Street View (40.4269163, -86.9143670)",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2017-09",
+      "facade": "North facade west end & NW corner",
+      "coverage": "Pairs 5-6 plus single NW corner window, second dark basement grille, NW concrete sunken stairwell/areaway with yellow bollards"
+    },
+    {
+      "id": "garden_east_2004",
+      "files": ["garden_westward_2004.jpg", "garden_northwest_2004.jpg", "garden_northward_2004.jpg", "garden_southward_2004.jpg"],
+      "provider": "MensetManus.net / John Collier (Purdue Interaction Garden)",
+      "url": "https://www.mensetmanus.net/inspiration/purdue-interaction-garden/",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2004-05-01 page date",
+      "facade": "East facade along Interaction Garden",
+      "coverage": "Close-up of east basement limestone plinth & twin bands, 1917 east paired windows, step-in transition to 1994 north addition, NE corner 2-story stairwell glass and lower stone-framed window"
+    },
+    {
+      "id": "purdue_bot_2022_plans",
+      "files": ["plan_p12_img1_Im1.png", "plan_p13_img1_Im1.png", "plan_p14_img1_Im1.png"],
+      "original_pdf": "../../../../research/second_pass/buildings/stanley_coulter_hall/sources/purdue_2022_renovation_plans.pdf",
+      "provider": "Purdue University Board of Trustees (Exhibit C: Stanley Coulter Floor Plan, PDF pages 12-14)",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/09.%20oct/pfc/University%20Hall%20Related%20Renovations.pdf",
+      "retrieval_date": "2026-10-29",
+      "source_date": "2022-09-28",
+      "coverage": "Complete Basement (G), First Floor (1), and Second Floor (2) architectural floor plans with room numbers, partitions, corridors (GH01/1H01/2H01, 1H05/2H02), 3 main stairwells (S02, S03, S04), elevator (E01), restrooms, central open-to-below courtyard, basement circular rotunda feature, SC 231 computer lab, SC 239 lecture hall, north computer labs (179/183/189, 277/283/289), and window wall rhythms on all 4 facades including west"
+    },
+    {
+      "id": "purdue_itap_cla_rooms",
+      "provider": "Purdue University CLA & ITaP Instructional Space Records",
+      "retrieval_date": "2026-12-06",
+      "coverage": "Room function verification: G046 (35-station computer lab), G063/G073 (Grad Hub / collaboration), 179 (36-station lab), 189 (29-station lab), 231 (60-station lab), 239 (lecture/film screening hall), 277 (30-station lab), 289 (29-station lab), English Department & School of Languages and Cultures offices"
+    }
+  ],
+  "uncertainties": [
+    "West exterior facade has no direct street-level photograph; its window bays and SW side stairwell entrance are reconstructed strictly from the 2022 Purdue BOT Exhibit C floor plans (pages 12-14) and confirmed 1917 bilateral symmetry with the documented East facade.",
+    "Inner courtyard wall glazing details and basement circular rotunda interior finishes are reconstructed from the 2022 BOT floor plans and Esri World Imagery overhead; no ground-level photo inside the courtyard was available.",
+    "Exact surveyed floor-to-floor elevations are estimated within ~0.15 m by reconciling Purdue GIS F01=11.3ft / F02=24.6ft / R=36.6ft, 2018 LiDAR p50/p90/p99 (12.48/14.78/16.33 m), and entrance step counts."
+  ]
+}

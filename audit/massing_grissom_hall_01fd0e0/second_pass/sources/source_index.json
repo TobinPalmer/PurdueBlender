@@ -1,0 +1,199 @@
+{
+  "building_id": "massing_grissom_hall_01fd0e0",
+  "building_name": "Grissom Hall (Edwardson School of Industrial Engineering)",
+  "address": "315 N. Grant Street, West Lafayette, IN 47907",
+  "official_code": "GRIS",
+  "official_fid": 236,
+  "target_state": "Post-2015 MSKTD Reinvention + 2017 de Bedout Piazza (1906 South Civil Engineering Wing + 1928 East Grant St Addition + NW/West/North Annexes)",
+  "sources": [
+    {
+      "id": "G01",
+      "type": "exterior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/purdue_exterior_g1.jpg",
+      "url": "https://engineering.purdue.edu/IE/aboutus/facilities/g1.jpg",
+      "provider": "Purdue University School of Industrial Engineering",
+      "facade": "East (Grant Street) facade — 4-column colossal Ionic colonnade, GRISSOM HALL limestone portal, North projecting wing with single + tripartite bays, limestone entablature, 3rd-floor attic windows",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "G02",
+      "type": "exterior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1115.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1115/full/1200,/0/default.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections (University News Service)",
+      "facade": "East (Grant Street) frontal close-up — full height of all 4 smooth Ionic columns, scroll volute capitals, square pedestals, vertical-ribbed brick dado, carved GRISSOM HALL doorway, patterned brick relief panel, hanging bronze lantern, 5-bay 3rd-floor attic clerestory windows",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G03",
+      "type": "exterior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/Re-Envisioning_p6_img1_Im0.jpg",
+      "url": "https://engineering.purdue.edu/Engr/AboutUs/News/Spotlights/2018/purdue-engineering-unveils-space-master-plan-2017-2027/Re-Envisioning.pdf",
+      "provider": "Purdue College of Engineering Space Master Plan (2018)",
+      "facade": "East (Grant Street) oblique showing Ionic colonnade, GRISSOM HALL white multi-pane door, lantern, brick dado, stone benches",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G04",
+      "type": "exterior_photo_historic",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_292.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/292/full/full/0/default.jpg",
+      "provider": "Purdue Archives (May 1906)",
+      "facade": "Southwest oblique of 1906 South Wing showing 5-bay South elevation (tripartite-tripartite-paired-column arched portal-tripartite-tripartite), 3-bay West elevation (tripartite-single-tripartite), broad limestone entablature, 3rd-floor attic windows, hipped slate roof",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G05",
+      "type": "exterior_photo_historic",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_293.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/293/full/full/0/default.jpg",
+      "provider": "Purdue Archives (Sept 1911)",
+      "facade": "South facade full 5-bay elevation showing paired-column classical entry portico, 3 vertical windows above portal, tripartite bays, 3rd-floor attic windows, hipped slate roof",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G06",
+      "type": "exterior_photo_historic",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_275.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/275/full/full/0/default.jpg",
+      "provider": "Purdue Archives",
+      "facade": "South entrance arched portal close-up with paired columns, stone steps, entablature hood",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G07",
+      "type": "exterior_photo_historic",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1784.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1784/full/full/0/default.jpg",
+      "provider": "Purdue Archives (Aug 1928)",
+      "facade": "1928 North-East Grant Street wing detail showing single + tripartite bays, flat limestone lintels, entablature, 3rd-floor attic windows",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G08",
+      "type": "exterior_photo_historic",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/earchives/pbuildings_1756.jpg",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1756/full/full/0/default.jpg",
+      "provider": "Purdue Archives (Sept 1928)",
+      "facade": "North/West courtyard wing step-in junction showing limestone cornice return, tripartite windows, lower service wall",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "G09",
+      "type": "aerial_ortho",
+      "path": "research/second_pass/buildings/massing_grissom_hall_01fd0e0/sources/aerial_world_imagery.png",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Indiana GIO / Esri World Imagery (2023-02-11, 0.076 m source)",
+      "facade": "North-up roof ortho establishing L-shaped hipped dark-gray slate roof ridges, 2 rooftop brick chimneys, flat-roofed Mid-West annex, West entry pavilion, North flat-roofed annex, and SE piazza",
+      "retrieved": "2026-10-30"
+    },
+    {
+      "id": "G10",
+      "type": "gis_and_lidar",
+      "path": "research/second_pass/buildings/massing_grissom_hall_01fd0e0/sources/lidar_point_cloud_summary.json",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+      "provider": "Purdue GIS FID 236 (22-vertex ring) + Indiana Statewide 3DEP LiDAR (2018-04-20)",
+      "facade": "Exact footprint (43.12 x 63.77 m, +0.61 deg CCW), GIS levels F01=0, F02=18.5 ft (5.64 m), F03=35 ft (10.67 m), R=47.2 ft (14.39 m), LiDAR p25=15.50 m, p50=16.75 m, p75=18.09 m, p95=19.35 m ridge",
+      "retrieved": "2026-10-30"
+    },
+    {
+      "id": "G11",
+      "type": "exterior_piazza_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/purdue_2017_piazza_se.jpg",
+      "url": "https://engineering.purdue.edu/IE/news/2017/new-features-grissom/Best1_WEB.jpg",
+      "provider": "Purdue IE News (2017)",
+      "facade": "SE de Bedout Piazza corner brick masonry, limestone sill & trim, Baransu balanced-rock fountain",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "I01",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-f.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-f.jpg",
+      "provider": "MSKTD & Associates (Post-2015 Reinvention)",
+      "room": "1F Peter Wang Student Excellence Center / Tompkins Learning Center — floating circular white ring ceiling, 4 iridescent glass-mosaic columns, blue modular lounge, curved white study bar w/ lime-green stools, diagonal pale plank + circular carpet floor",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I02",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/second_pass/sources/Re-Envisioning_p7_img1_Im0.jpg",
+      "url": "https://engineering.purdue.edu/Engr/AboutUs/News/Spotlights/2018/purdue-engineering-unveils-space-master-plan-2017-2027/Re-Envisioning.pdf",
+      "provider": "Purdue College of Engineering (2018)",
+      "room": "1F Student Excellence Center wider angle showing multilingual navy-blue Welcome wall on left",
+      "retrieved": "2026-12-07"
+    },
+    {
+      "id": "I03",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-1.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-1.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "1F Student Center advising offices — maple high-top counter w/ plum stools, lime-green chairs, aluminum-framed glass advising suites, wave mural",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I04",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-2.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-2.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "2F Open Graduate Workstation Hub — white open-web steel trusses, suspended linear LEDs, lime-green exterior window wall, navy corridor soffit w/ EXIT sign, frosted glass desk pods",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I05",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-3.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-3.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "3F Faculty Office Corridor (Room 331) — lime-green ceiling soffit, sliding aluminum glass office fronts, teal office accent walls, maple L-desks & shelves, exposed brick corridor end wall under oak windows",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I06",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-4.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-4.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "1F Renovated Active Learning Classroom (GRIS 103) — tripartite oak-trimmed windows over brick sill dado + fin-tube radiator, rolling Node tablet-arm chairs, Purdue black/gold AV lectern, wall display",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I07",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-5.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-5.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "2F Executive Conference Room (GRIS 225) — oval maple table, 14 ergonomic black swivel chairs, dual linear LED pendants, projector, built-in engineering journal shelving, oak windows over brick dado",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I08",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-6.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-6.jpg",
+      "provider": "MSKTD & Associates",
+      "room": "2F Inner Courtyard Teaming Room — lime-green accent wall w/ display, maple table w/ red-and-white ergonomic mesh chairs, corner oak windows looking directly onto Grissom's opposing red-brick/limestone courtyard facade",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I09",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-7.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-7.jpg",
+      "provider": "MSKTD & Associates (Susan Fleck 2015)",
+      "room": "1F Main Corridor & Collaboration Alcove — dark slate vinyl plank corridor, lime-green opposite wall, navy soffit collar over recessed alcove with cantilevered L-shaped maple bench & whiteboard, glazed exterior double doors at corridor end",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "id": "I10",
+      "type": "interior_photo",
+      "path": "audit/massing_grissom_hall_01fd0e0/sources/msktd_project-pug-8.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2019/09/project-pug-8.jpg",
+      "provider": "MSKTD & Associates (Susan Fleck 2015)",
+      "room": "1F Work Cafe & Study Lounge — long maple high-top study counters w/ slate/burgundy stools, round white tables, suspended linear LEDs, glass focus booths",
+      "retrieved": "2026-10-26"
+    }
+  ]
+}

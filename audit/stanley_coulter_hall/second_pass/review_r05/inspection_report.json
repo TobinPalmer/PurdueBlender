@@ -1,0 +1,97 @@
+{
+  "asset_path": "modular/buildings/stanley_coulter_hall.blend",
+  "asset_sha256": "87c2c7305191e0849fa391ba1d5048160960d8d97f0589566a4d901ec3a34541",
+  "scenes": [
+    "Building_stanley_coulter_hall"
+  ],
+  "active_scene": "Building_stanley_coulter_hall",
+  "collections": [
+    "Asset_stanley_coulter_hall",
+    "SC_Exterior",
+    "SC_Interior_Basement",
+    "SC_Interior_Circulation",
+    "SC_Interior_Floor1",
+    "SC_Interior_Floor2",
+    "SC_Interior_Lighting",
+    "SC_Roof"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_stanley_coulter_hall",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 69,
+  "mesh_object_count": 14,
+  "native_light_count": 53,
+  "camera_visible_lights": [],
+  "glossy_visible_lights": [],
+  "transmission_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 396708,
+  "total_faces": 95694,
+  "bounds_min": [
+    -29.1778,
+    -25.8965,
+    -0.2
+  ],
+  "bounds_max": [
+    29.291,
+    31.5346,
+    16.25
+  ],
+  "size_m": [
+    58.4688,
+    57.4311,
+    16.45
+  ],
+  "manifest_local_bounds": [
+    [
+      -48.282657623291016,
+      52.62249755859375
+    ],
+    [
+      -31.714492797851562,
+      30.786941528320312
+    ],
+    [
+      -0.20000000298023224,
+      15.869999885559082
+    ]
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 48,
+  "object_names": [
+    "SC_Foundation_Limestone_Plinth",
+    "SC_South_Main_Portico",
+    "SC_North_Service_Enclosure",
+    "SC_Exterior_Masonry_Walls",
+    "SC_Exterior_Limestone_Trim",
+    "SC_Exterior_Windows_And_Doors",
+    "SC_Courtyard_Terrace_And_Skylight",
+    "SC_Roof_Assembly",
+    "SC_Interior_Basement_Level",
+    "SC_Interior_Floor1_Level",
+    "SC_Slab_Floor2_Base",
+    "SC_Ceiling_Floor2",
+    "SC_Interior_Floor2_Level",
+    "SC_Interior_Stairs_And_Elevator"
+  ]
+}

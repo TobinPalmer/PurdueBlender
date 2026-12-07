@@ -1,0 +1,12 @@
+# Armory (`armory`) Second-Pass Revision Log (`r01` -> `r04`)
+
+- **Final Asset:** `modular/buildings/armory.blend`
+- **SHA-256 (`r04`):** `4296b7b75ec4131e48e108957c4945ca461e1c809528c0b7de78a2292b34f1cd`
+- **Scene / Collection:** `Building_armory` / `Asset_armory` (`AssetRoot_armory` + 4 clean procedural PBR meshes, 32,842 verts, 23,377 faces, zero external library links, zero unpacked images)
+- **Verified GIS Footprint:** `50.876 m E-W x 88.612 m N-S` (`X ∈ [-35.235, +15.641]`, `Y ∈ [-43.967, +44.645]`, `Z ∈ [0.00, 18.68]`)
+
+## Summary of Changes
+1. **r01:** Complete ground-up rebuild correcting the 90°-rotated first-pass orientation to match Esri aerial orthoimagery, April 2026 leaf-off Street View on all four faces, and Purdue e-Archives exterior & interior photos (`pbuildings:140, 142, 146, 672, 1478, 2410, 2498`). Built full 9-bay (4+1+4) 2-story South Headhouse, 3-bay East/West returns, 9-bay asymmetrical East (glazed ribbon windows) vs West (Bay 1 glazed exit stoop + Bays 2–9 bricked-in recesses, ROTC banners, Bay 5 bricked doorway) Drill Hall long walls, full-width stepped North & South brick gables with ~20 m segmental-arched punched windows, reddish clay-tile roof cut open under the 58 m × 13.4 m silver standing-seam clerestory monitor + 5 ridge vents, and complete walkable interior (8 three-hinged arched steel roof trusses, purlins, `2nd Lt. Harry J. Michael Drill Floor`, South Mezzanine Balcony, Main Lobby & Tri-Service Hall of Fame, Level 1–2 corridors, East/West multi-flight stairwells, classrooms, AFROTC & NROTC suites).
+2. **r02:** Eliminated roof-junction gap, tuned interior Drill Hall PBR materials and architectural lighting exposure, refined West ROTC banners and open-frame North `PURDUE ROTC` interior arch sign, stopped gutters cleanly behind North corner parapets.
+3. **r03:** Eliminated all remaining coplanar wall overlaps at NW/NE corners and the South Headhouse-to-Drill-Hall dividing parapet, refined Lobby Hall of Fame trophy cases with stepped trophies and slim wall plaques, fixed Purdue 'P' floor monogram non-overlap, added dark-bronze double panic exit doors at Drill Hall stairwell portals.
+4. **r04:** Added 4 grounded steel legs to every Classroom 101 student chair, split Level 1 & Level 2 foyer/corridor terrazzo overlays cleanly to eliminate coplanar floor overlap in the Level 2 Upper Foyer, and offset Level 2 service flagpoles cleanly away from corner brick piers.
