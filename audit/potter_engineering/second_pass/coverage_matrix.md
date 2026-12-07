@@ -18,7 +18,7 @@ Legend: **P** = primary evidence (dimensions or counts taken from it), **S** = s
 | South terrace (raised, retaining walls) x 41-55, y -10..-2 | - | - | - | P | S | - | S | P (terrace) | - | P (+0.4-1.6 m) | P | good |
 | South projection x 8.7-25.4, y -7.5..2.15 (brick S/E faces, precast strip 18.4-22.0) | - | - | - | - | P | - | - | S (terrace photo looks NE) | P (fins 18.4/20.25/22.0) | P (parapet dip x 18-20) | P | good |
 | West face x 8.7, y -7.5..42 (precast y -4.76..19.28, brick elsewhere) | - | - | - | - | S (SW corner, distant) | - | - | - | P (fin ticks per floor; band_west) | P | P | **plans + LiDAR only; no photo** |
-| West plaza deck x 0.4-8.7, y 19.3-45.4 (over B047-B049) | - | - | S (edge) | - | - | - | - | - | P (basement rooms, F1 outline) | P (+0.5-1.0 deck, rail 1.6-3 m) | P | weak (no close photo) |
+| West plaza deck x 0.4-8.7, y 19.3-45.4 (basement rooms B047-B049 below it are documented, not modelled) | - | - | S (edge) | - | - | - | - | - | P (basement rooms, F1 outline) | P (+0.5-1.0 deck, rail 1.6-3 m) | P | weak (no close photo) |
 | Rounded SW stair 1S05 x 3.4-8.7, y -0.6..2.6 | - | - | - | - | S (trees) | - | - | - | P (1S05/MS05/BS05 outline) | S (trees obscure) | P | weak (height estimated) |
 | NW loading dock canopy x 6-18.3, y 42-46.5 | - | S | P (fascia, open dock, bollards) | - | - | - | - | P (dock photo) | P (1H04 doors) | P (roof 4.8-4.9, parapet 5.3) | P | good |
 | Red sloped metal enclosure x 18.5-22.5, y 51.75-55.1 | - | P | P | - | - | - | - | S | P (outline) | P (2.4 -> 1.2 m) | P | good |
@@ -31,10 +31,10 @@ Legend: **P** = primary evidence (dimensions or counts taken from it), **S** = s
 
 | Space / item | plans_2016 (registered pages 51-56) | study_text | lidar_2018 / photos | Coverage verdict |
 | --- | --- | --- | --- | --- |
-| Floor levels F1 +0.61, F2 +4.88, F3 +9.14, roof +13.41, basement -4.06, mezzanine -1.72 | S (level count; stair flights) | P (study p. 57 floor-to-floor: basement-F1 15'-4", basement-mezzanine 7'-8", F1-F2-F3-roof 14'-0"; waffle slab) | P (entrance steps, window rows, parapet) | good (F1 offset +/-0.15 m) |
-| Basement rooms, corridors BH01/BH02, high-bay B060/B060A, west rooms B047-B049 | P | S | - | good |
-| Mezzanine M060 + MS04/ME02 (steel stack deck at -1.72 inside basement room B060A) | P | P (p. 57 area 3,712 sf and 7'-8" floor-to-floor; p. 61 steel stack framing, head about 7'-5") | - | good |
-| First floor: room 141 (3,278 sf), 160 open area (7,789 sf), offices 151-158, corridor 1H01, vestibules 1H02/1H03/1H04, stairs 1S01-1S05, elevators 1E01/1E02 | P | P (141 = Siegesmund Engineering Library in 2016) | S (SMART Lab page: "POTR lab", POTR #141, 12 workstations, post-2017) | good |
+| Floor levels F1 +0.61, F2 +4.88, F3 +9.14, roof +13.41 (modelled); basement -4.06, mezzanine -1.72 (documented, not modelled: below grade, brief 1.5) | S (level count; stair flights) | P (study p. 57 floor-to-floor: basement-F1 15'-4", basement-mezzanine 7'-8", F1-F2-F3-roof 14'-0"; waffle slab) | P (entrance steps, window rows, parapet) | good (F1 offset +/-0.15 m) |
+| Basement rooms, corridors BH01/BH02, high-bay B060/B060A, west rooms B047-B049 (below grade: documented in interior_layout.md, not modelled from r02) | P | S | - | good (documentation) |
+| Mezzanine M060 + MS04/ME02 (steel stack deck at -1.72 inside basement room B060A; below grade: documented, not modelled from r02) | P | P (p. 57 area 3,712 sf and 7'-8" floor-to-floor; p. 61 steel stack framing, head about 7'-5") | - | good (documentation) |
+| First floor: room 141 (3,278 sf), 160 open area (7,789 sf), offices 151-158, corridor 1H01, vestibules 1H02/1H03/1H04, stairs 1S01-1S03 and the 1S05 enclosure (1S04 below grade only), elevators 1E01/1E02 (stops F1 and above) | P | P (141 = Siegesmund Engineering Library in 2016) | S (SMART Lab page: "POTR lab", POTR #141, 12 workstations, post-2017) | good |
 | Malott Commons | - (not labelled) | P (exists, shared common area) | - | **location estimated** (1H01 east lobby) |
 | Second floor ring corridor 2H01, labs, offices 204-228, K.S. Fu Room 234 (1,469 sf) | P | P (K.S. Fu Room seats 50) | - | good |
 | Third floor rooms 333-376 | P | - | - | good |

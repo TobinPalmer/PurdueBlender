@@ -4,6 +4,10 @@ import math
 from build_potter_engineering_lib import (Frame, add_poly, bucket, fbox, fprism_dz, fquad, prism, rects_minus)
 
 ZB, ZM, Z1, Z2, Z3, ZR = -4.06, -1.72, 0.61, 4.88, 9.14, 13.41
+# r02: brief 1.5 below-grade ruling (2026-12-07): sp_render puts SP_Ground at the asset's lowest z, so nothing is
+# modelled below grade (z 0). The basement (ZB) and mezzanine M060 (ZM) are documented in interior_layout.md,
+# "Below grade (not modelled: sp_render ground constraint)". ZB/ZM stay defined for that documentation only.
+ZF = 0.0  # bottom of exterior walls and foundations = grade
 ZTOP = 14.2  # brick wall top under the coping (coping to 14.3)
 BRICK, PRE, COP = "POTR_SP_Brick_RedBrown", "POTR_SP_Precast_Cream", "POTR_SP_Precast_Coping"
 GL, GLS, FR = "POTR_SP_Glass_Window", "POTR_SP_Glass_Storefront", "POTR_SP_Frame_DarkBronze"
@@ -89,7 +93,7 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
         for p in piers:
             fbox(ab, F, max(s0, p - 0.25), min(s1, p + 0.25), -0.6, -0.07, 0.0, base_z0, BRICK, mat_in=WALL)
     if foundation:
-        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.6, -0.25, -4.2, 0.0, FOUND, mat_in=WALL)
+        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.6, -0.25, ZF, 0.0, FOUND, mat_in=WALL)
 
 
 def brick_face(tag, F, s0, s1, openings=(), z0=0.0, z1=ZTOP, foundation=True, dglass=-0.12, evidence="E"):
@@ -110,7 +114,7 @@ def brick_face(tag, F, s0, s1, openings=(), z0=0.0, z1=ZTOP, foundation=True, dg
         elif k == "door":
             door_unit(afr, ag, F, a, b, za, zb, dglass - 0.1)
     if foundation:
-        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.5, 0.0, -4.2, z0, FOUND, mat_in=WALL)
+        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.5, 0.0, ZF, z0, FOUND, mat_in=WALL)
 
 
 def door_unit(afr, ag, F, a, b, za, zb, dglass, leaves=2, transom=None):
@@ -162,7 +166,7 @@ def build_facades():
     aps = bucket("POTR_SP_Ext_SouthProj_Strip_Precast_Panels", "M")
     for a, b in ((9.74, 10.15), (13.39, 13.80)):
         fbox(aps, Fs, a, b, -0.6, 0.0, 0.0, 2.7, PRE, mat_in=WALL)
-    fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), Fs, 9.74, 13.80, -0.6, 0.0, -4.2, 0.0, FOUND, mat_in=WALL)
+    fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), Fs, 9.74, 13.80, -0.6, 0.0, ZF, 0.0, FOUND, mat_in=WALL)
     brick_face("SouthProj_Strip_F1", F, 10.15, 13.39, [(10.6, 12.94, 0.9, 2.6, "win")], z0=0.0, z1=2.7,
                foundation=False)
     abp = bucket("POTR_SP_Ext_SouthProj_Strip_F1_Brick_Wall", "E")
@@ -259,7 +263,8 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg):
             prism(accw, [(x, y, za) for x, y in quad_i], (0, 0, zb - za), WALL)
         full = [(P0[i][0], P0[i][1]), (P0[i + 1][0], P0[i + 1][1]), (P2[i + 1][0], P2[i + 1][1]), (P2[i][0], P2[i][1])]
         prism(acc, [(x, y, ZR) for x, y in full], (0, 0, ZTOP - ZR), BRICK, uvfn=uvf)
-        prism(accf, [(x, y, -4.2) for x, y in full], (0, 0, 4.2), FOUND)
+        if ZF < -1e-6:
+            prism(accf, [(x, y, ZF) for x, y in full], (0, 0, -ZF), FOUND)
         cop = [(x, y, ZTOP) for x, y in full]
         prism(acc, cop, (0, 0, 0.1), COP)
     # roof slab (top 13.5) inside the walls, extended over the mouth

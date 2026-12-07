@@ -5,7 +5,7 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "r01 rebuilds the interior from the registered 2016 plans: basement, mezzanine M060, F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors, stairs in both D towers and shafts 1S03/1S04/1S05/4S04, elevators, furnished signature spaces (K.S. Fu Room 234, Malott Commons, room 141 POTR lab, room-205 vignette kept). Partitions +/-0.5 m; furnishing and door positions are estimates.",
+    "summary": "r01 rebuilt the interior from the registered 2016 plans. r02 (builder ready, not built yet) follows brief 1.5: the fully below-grade basement and mezzanine M060 are documented in interior_layout.md ('Below grade (not modelled: sp_render ground constraint)') and removed from the model; F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors, stairs in both D towers (F1 to roof) and shafts 1S03/4S04 plus the 1S05 enclosure, elevators (stops F1+), furnished signature spaces (K.S. Fu Room 234, Malott Commons, room 141 POTR lab, room-205 vignette kept). Partitions +/-0.5 m; furnishing and door positions are estimates.",
     "evidence": ["plans_2016", "study_text", "smart_lab_facilities", "lidar_2018"],
     "checked_revision": null
   },
@@ -21,5 +21,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T12:38:00Z"
+  "notes": "Paused ~15:12Z for the laptop restart (coordinator request). r01 built, never reviewed, superseded by brief 1.5. Next: build r02 (rev=r02 build_check.json), renders, primary review r02. See HANDOFF.md.",
+  "updated_at": "2026-12-07T15:12:00Z"
 }

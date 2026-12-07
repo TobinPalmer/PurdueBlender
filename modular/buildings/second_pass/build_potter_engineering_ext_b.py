@@ -4,7 +4,7 @@ import math
 from mathutils import Vector
 
 from build_potter_engineering_lib import (SMOOTH, Frame, add_poly, box, bucket, fbox, prism, quad_up, rects_minus, seg_frame, shrub)
-from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, ZR, holes_wall, window_unit, door_unit)
+from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, ZF, ZR, holes_wall, window_unit, door_unit)
 
 MEM, EQ, RAIL = "POTR_SP_Roof_Membrane", "POTR_SP_Equipment", "POTR_SP_Rail_Metal"
 RED, PLANT, MULCH, BOLL = "POTR_SP_RedMetal_StandingSeam", "POTR_SP_Planting", "POTR_SP_Mulch", "POTR_SP_Bollard_Yellow"
@@ -260,11 +260,11 @@ def build_plaza():
     # benches on the deck
     for y in (27.0, 36.0, 40.0):
         box(acc, 2.2, y - 0.9, 0.6, 2.7, y + 0.9, 1.05, CONC)
-    # basement walls under the deck (rooms B047-B049)
+    # deck plinth walls (above grade part only; the basement rooms B047-B049 below are documented, not modelled)
     fd = bucket("POTR_SP_Ext_Foundation_Walls", "Est")
-    box(fd, 0.42, 19.3, -4.2, 0.82, 45.4, 0.25, FOUND)
-    box(fd, 0.82, 19.3, -4.2, 8.7, 19.7, 0.25, FOUND)
-    box(fd, 0.82, 45.0, -4.2, 8.7, 45.4, 0.25, FOUND)
+    box(fd, 0.42, 19.3, ZF, 0.82, 45.4, 0.25, FOUND)
+    box(fd, 0.82, 19.3, ZF, 8.7, 19.7, 0.25, FOUND)
+    box(fd, 0.82, 45.0, ZF, 8.7, 45.4, 0.25, FOUND)
 
 
 def build_1s05():
@@ -285,7 +285,8 @@ def build_1s05():
         za = 2.2 if i == 0 else 0.0
         prism(acc, [(x, y, za) for x, y, _ in quad], (0, 0, 3.5 - za), BRICK)
         prism(acc, [(x, y, 3.5) for x, y, _ in quad], (0, 0, 0.1), COP)
-        prism(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), [(x, y, -4.2) for x, y, _ in quad], (0, 0, 4.2), FOUND)
+        if ZF < -1e-6:
+            prism(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), [(x, y, ZF) for x, y, _ in quad], (0, 0, -ZF), FOUND)
     prism(acc, [(x, y, 3.1) for x, y in I], (0, 0, 0.3), MEM)
     # single door in the straight south wall (x 7.0-8.0); the wall below 2.2 is rebuilt around it
     F = Frame(5.0, -0.6, 1, 0)
@@ -296,6 +297,8 @@ def build_1s05():
 
 
 def build_foundation_extras():
+    """Below-grade walls (B044 under the dock, areaway B038A under the red lean-to) and the sunken dock apron.
+    Not built since r02 (brief 1.5 below-grade ruling); kept for the record."""
     fd = bucket("POTR_SP_Ext_Foundation_Walls", "Est")
     # B044 under the dock
     box(fd, 13.5, 42.0, -4.2, 13.9, 46.5, 0.0, FOUND)
@@ -316,4 +319,5 @@ def build_ext_b():
     build_leanto()
     build_plaza()
     build_1s05()
-    build_foundation_extras()
+    if ZF < -1e-6:
+        build_foundation_extras()
