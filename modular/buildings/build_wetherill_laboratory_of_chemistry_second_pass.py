@@ -1343,7 +1343,10 @@ def face_west(B):
     build_face(B, fs)
 
 
-REC_COLS = [-15.15 + 3.0 * k for k in range(11)]
+# North recess columns are numbered as in the street view looking south (README schedule): col 0 is the
+# EAST end (image left, beside the drive-under opening), col 10 the west end (tall door).
+REC_COLS = [14.85 - 3.0 * k for k in range(11)]
+DOCK_X = (10.45, 16.25)                    # drive-under opening (cols 0-1), east end of the recess
 N_NW_COLS = [-27.98 + 3.2 * (k - 2.5) for k in range(6)]
 N_NE_COLS = [28.10 + 3.2 * (k - 2.5) for k in range(6)]
 
@@ -1390,8 +1393,8 @@ def face_north(B):
             lv = ('C',)
         brick_column(fs, c, 1.45, louvers=lv, ac=(('A',) if k in (3, 7) else ()))
     # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (5-9), tall door (10)
-    fs.op(-16.55, -10.75, -0.60, 2.90, 'open', 'brick')
-    fs.box(-16.75, -10.55, 0.0, 0.06, 2.90, 3.12, 'lime')
+    fs.op(DOCK_X[0], DOCK_X[1], -0.60, 2.90, 'open', 'brick')
+    fs.box(DOCK_X[0] - 0.2, DOCK_X[1] + 0.2, 0.0, 0.06, 2.90, 3.12, 'lime')
     for k in (2, 4):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'w66', 'brick', ac=True, lites=(2, 2))
@@ -1407,16 +1410,23 @@ def face_north(B):
     build_face(B, FaceSpec(f, 28.47, 30.865))
     f = Face('x', -17.464, 1, 'N_RW')
     build_face(B, FaceSpec(f, 28.47, 30.865))
-    # loading dock: dark recess behind the drive-under opening, bollards in front
+    # loading dock: dark bay behind the drive-under opening (ceiling = underside of the 2nd-floor slab,
+    # 2.25; a dark closure fills the band between the slab and the 2.90 lintel), bollards in front
+    xa, xb = DOCK_X
     d = B('WTHR2_Loading_Dock')
-    slab_cells(d, [(-16.55, 24.4), (-10.75, 24.4), (-10.75, 28.02), (-16.55, 28.02)], [], -0.62, -0.60,
+    slab_cells(d, [(xa, 24.4), (xb, 24.4), (xb, 28.02), (xa, 28.02)], [], -0.62, -0.60,
                'concrete', None, None)
-    d.box(-16.55, 24.3, -0.6, -10.75, 24.4, 2.9, 'dock_dark')
-    d.box(-16.65, 24.4, -0.6, -16.55, 28.02, 2.9, 'dock_dark')
-    d.box(-10.75, 24.4, -0.6, -10.65, 28.02, 2.9, 'dock_dark')
-    d.box(-16.55, 24.4, 2.9, -10.75, 28.02, 3.0, 'dock_dark')
-    d.box(-15.6, 24.45, -0.6, -13.0, 25.1, 0.75, 'concrete')
-    for x in (-16.2, -13.65, -11.1):
+    d.box(xa, 24.3, -0.6, 17.92, 24.4, 2.25, 'dock_dark')                  # back wall
+    d.box(xa, 24.25, -0.6, 17.92, 24.3, 2.25, 'plaster')                   # room side of the back wall
+    d.box(xa - 0.1, 24.4, -0.6, xa, 28.02, 2.25, 'dock_dark')
+    d.box(xb, 24.4, -0.6, xb + 0.1, 28.02, 2.25, 'dock_dark')
+    d.box(xa, 24.4, 2.15, xb, 28.02, 2.25, 'dock_dark')                     # soffit under the slab
+    d.box(xa, 27.99, 2.25, xb, 28.02, 2.90, 'dock_dark')                    # closure up to the lintel
+    d.box(xa, 27.95, FFL[2], xb, 27.99, 2.90, 'plaster')                   # upstand seen from the room above
+    d.box(xa + 1.2, 24.45, -0.6, xa + 3.8, 25.1, 0.75, 'concrete')          # dock platform
+    d.box(xa + 0.15, 24.41, 0.2, xa + 0.27, 24.46, 0.6, 'bollard')         # wall bumpers
+    d.box(xb - 0.27, 24.41, 0.2, xb - 0.15, 24.46, 0.6, 'bollard')
+    for x in (xa + 0.35, (xa + xb) / 2.0, xb - 0.35):
         d.cyl(x, 29.2, -0.60, 0.45, 0.10, 'bollard', 10)
         d.sphere(x, 29.2, 0.45, 0.10, 'bollard', 8, 4)
 
@@ -1461,7 +1471,11 @@ def face_east(B):
     c.box(38.473, 4.10, -0.6, 39.30, 20.31, 13.9, 'lime')
     for k in range(6):
         y = 5.0 + k * 2.6
-        c.box(39.30, y, 0.4, 39.31, y + 1.3, 13.2, 'panel_dark')
+        for (za, zb) in ((0.4, 2.3), (3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
+            c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
+        for zm in (1.35, 4.5, 8.5, 12.1):
+            c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
+        c.box(39.31, y + 0.62, 0.4, 39.33, y + 0.68, 13.2, 'frame')
     c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
     c.box(38.65, 4.09, 0.2, 39.2, 4.10, 13.4, 'panel_dark')
 
@@ -2005,7 +2019,7 @@ DOOR_W, DOOR_H = 1.0, 2.15
 HALL = (-9.5, -17.0, 9.5, 5.3)
 HALL_X = (-9.95, -17.45, 9.95, 5.75)
 LOBBY = (-4.95, -30.585, 4.95, -23.6)
-DOCK = (-16.55, 24.4, -10.75, 28.02)
+DOCK = (10.45, 24.4, 16.25, 28.02)        # drive-under loading bay (east end of the north recess)
 ELEV = (10.025, -17.45, 12.5, -15.05)
 CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 19.6),
              (-26.95, 17.7, 26.45, 19.6), (-26.95, 5.75, 26.45, 8.7)]
@@ -2131,6 +2145,8 @@ def suite_lines(n):
         if x in (7.35, 10.35):
             continue
         y1 = 28.02 if -17.95 < x < 18.0 else 30.415
+        if n == 1 and DOCK[0] < x < DOCK[2]:
+            y1 = 24.3                     # stops at the back wall of the loading bay
         L.append(('x', x, 19.675, y1))
     for x in I_CUTS[1:-1]:
         if x not in (-5.0, -2.4):
@@ -2464,6 +2480,20 @@ def build_lobby(B):
     # bronze dedication plaque and directory board on the vestibule walls
     lb.box(-W, -29.6, 1.9, -W + 0.03, -28.4, 2.7, 'bronze')
     lb.box(W - 0.03, -29.8, 1.6, W, -28.2, 2.8, 'wood_panel')
+    # recessed ceiling lights over the double-height entrance volume (ceiling = underside of the 3rd floor)
+    lt = B('WTHR2_Lobby_Lights')
+    zc = CEIL[2] - 0.01
+    for x in (-2.8, 2.8):
+        for y in (-29.3, -25.9, -22.5):
+            lt.box(x - 0.5, y - 0.5, zc - 0.03, x + 0.5, y + 0.5, zc, 'frame')
+            lt.poly([(x - 0.45, y - 0.45, zc - 0.035), (x + 0.45, y - 0.45, zc - 0.035), (x + 0.45, y + 0.45, zc - 0.035),
+                     (x - 0.45, y + 0.45, zc - 0.035)], 'light_panel', (0, 0, -1))
+    # bronze wall sconces on the side walls above the oak wainscot (warm uplight)
+    for s in (-1, 1):
+        for y in (-29.0, -25.2):
+            xw = s * W
+            lt.box(min(xw, xw - s * 0.14), y - 0.16, 3.2, max(xw, xw - s * 0.14), y + 0.16, 3.26, 'bronze')
+            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'light_panel')
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
@@ -2683,8 +2713,8 @@ def hang_sculpture():
             for nd in m.node_tree.nodes:
                 for nm in ('Emission Strength', 'Strength'):
                     s = nd.inputs.get(nm)
-                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 6.0:
-                        s.default_value = 6.0
+                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 2.0:
+                        s.default_value = 2.0
     log('sculpture objects re-hung:', n)
 
 
@@ -3156,8 +3186,8 @@ def rooms_of(n):
         for k, (a, b) in enumerate(N_RANGE):
             y1 = 30.415 if k in (0, len(N_RANGE) - 1) else 28.02
             win = True
-            if n == 1 and k == 1:
-                y1, win = 24.3, False                         # beside the loading dock
+            if n == 1 and k in (5, 6):
+                y1, win = 24.25, False                        # south of the loading bay (DOCK)
             R.append(Room(n, 'N%d_%d' % (n, k), (a, 19.675, b, y1), 'N', win=win))
     else:
         for (key, rect, front, hood) in ATTIC:
@@ -3234,6 +3264,59 @@ def build_ceilings_and_lights(B):
                     x0, x1, y0, y1 = c - 0.075, c + 0.075, m - 0.6, m + 0.6
                 lt.poly([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], 'strip_light', (0, 0, -1))
                 lt.box(x0 - 0.02, y0 - 0.02, z + 0.001, x1 + 0.02, y1 + 0.02, z + 0.004, 'frame')
+
+
+
+# ---------------------------------------------------------------------------------------------- corridor trim
+
+MATDEF['base_dark'] = lambda n: mat_plain(n, (0.07, 0.07, 0.075), 0.55)
+MATDEF['cork'] = lambda n: mat_plain(n, (0.50, 0.36, 0.22), 0.95, noise=0.15)
+MATDEF['notice'] = lambda n: mat_plain(n, (0.86, 0.85, 0.80), 0.8, noise=0.05)
+
+# corridor-facing side of each corridor wall line (axis, c) -> sign of the face normal
+CORR_SIDE = {('y', 19.6): -1, ('y', 17.7): 1, ('y', -20.0): 1, ('y', -17.45): -1, ('x', -29.5): 1,
+             ('x', -26.95): -1, ('x', 26.45): 1, ('x', 29.6): -1, ('y', 5.75): 1, ('y', 8.7): -1}
+
+
+def build_corridor_trim(B):
+    """Dark vinyl base on both faces of the corridor walls, painted steel door frames, and cork notice
+    boards with pinned sheets between the doors on the corridor side (ESTIMATE: typical finish)."""
+    nb = 0
+    for n in range(1, 6):
+        acc = B('WTHR2_Corridor_Trim_F%d' % n)
+        zf = FFL[n]
+        for (axis, c, a, b, entries) in corridor_lines(n):
+            ents = [e for e in entries if a + 0.1 < e[0] and e[1] < b - 0.1]
+            gaps = [(e[0], e[1]) for e in ents if e[2] <= 0.15]
+            doors = [(e[0], e[1]) for e in ents if e[4] == 'door']
+            for s in (-1, 1):
+                f = Face(axis, c + s * PT / 2.0, s)
+                for (u0, u1) in free_iv(a, b, gaps):
+                    if u1 - u0 > 0.05:
+                        f.box(acc, u0, u1, 0.0, 0.012, zf, zf + 0.10, 'base_dark')
+                for (u0, u1) in doors:
+                    f.box(acc, u0 - 0.06, u0, 0.0, 0.025, zf, zf + DOOR_H + 0.06, 'frame')
+                    f.box(acc, u1, u1 + 0.06, 0.0, 0.025, zf, zf + DOOR_H + 0.06, 'frame')
+                    f.box(acc, u0 - 0.06, u1 + 0.06, 0.0, 0.025, zf + DOOR_H, zf + DOOR_H + 0.06, 'frame')
+            s = CORR_SIDE.get((axis, round(c, 2)))
+            if s is None:
+                continue
+            f = Face(axis, c + s * PT / 2.0, s)
+            blocks = [(e[0] - 0.35, e[1] + 0.35) for e in ents]
+            for (u0, u1) in free_iv(a + 0.6, b - 0.6, blocks):
+                if u1 - u0 < 2.0:
+                    continue
+                um = (u0 + u1) / 2.0
+                w = 1.2 if u1 - u0 > 3.0 else 0.9
+                f.box(acc, um - w / 2 - 0.03, um + w / 2 + 0.03, 0.0, 0.02, zf + 1.07, zf + 1.93, 'oak')
+                f.box(acc, um - w / 2, um + w / 2, 0.0, 0.026, zf + 1.10, zf + 1.90, 'cork')
+                h = _h('nb', n, axis, round(c, 2), round(um, 1))
+                for j in range(3 + h % 3):
+                    pu = um - w / 2 + 0.12 + ((h // 7 + j * 37) % 90) / 100.0 * (w - 0.36)
+                    pz = zf + 1.18 + ((h // 3 + j * 53) % 50) / 100.0
+                    f.box(acc, pu, pu + 0.21, 0.026, 0.03, pz, pz + 0.28, 'notice')
+                nb += 1
+    log('corridor notice boards:', nb)
 
 
 
@@ -3412,7 +3495,8 @@ def main():
              ('partitions', lambda: build_partitions(B)), ('lobby', lambda: build_lobby(B)),
              ('WTHR 200', lambda: build_hall200(B)), ('room 120', lambda: build_room120(B)),
              ('Leighty Commons', lambda: build_commons(B)), ('labs', lambda: build_labs(B)),
-             ('ceilings and lights', lambda: build_ceilings_and_lights(B)), ('flush', B.flush),
+             ('ceilings and lights', lambda: build_ceilings_and_lights(B)),
+             ('corridor trim', lambda: build_corridor_trim(B)), ('flush', B.flush),
              ('commons fonts', relocate_commons_fonts), ('sculpture', hang_sculpture),
              ('temporary ids', remove_temp_ids)]
     for (label, fn) in steps:

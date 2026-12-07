@@ -102,3 +102,23 @@ Georeferenced from `bcce_2006_wthr_2nd_floor_northup.jpg` with x = -38.5 + (px-8
 ## 8. What would change this layout
 
 Any current Purdue floor plan (room finder or BEP evacuation plans with room outlines), photos of WTHR 200 or the Commons, or plans of the 1st, 3rd, 4th and 5th floors.
+
+## Below grade (not modelled: sp_render ground constraint)
+
+- **Level:** basement, FFL about -4.2 (ceiling about -0.95), under the whole footprint. This is an estimate: GIS gives floor B 11 ft below G, and the 1st floor is at -0.6.
+- **Evidence:** `oep_wthr_page` lists floor B. The BEP evacuation listing gives Brown links on B, 2, 3 and 4. Room numbers and uses are unknown (no public plan).
+- **Exterior:** I found no basement windows, areaways or light wells in the photos and street views I used. The lowest window row (D, sill -0.24) belongs to the 1st floor. The north loading dock and the east entrance are at grade (-0.5/-0.6).
+- **Model:** nothing is modelled below the 1st-floor slab. The asset's lowest point is the grade line at -0.62, so `SP_Ground` sits at grade in the official renders.
+
+## 9. Model notes (second-pass r01)
+
+How the second-pass asset implements this layout (builder: `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py`):
+
+- **Ceilings:** rooms at the slab undersides above (2.25 / 6.25 / 10.25 / 14.15); corridors lowered for services to 1.95 / 5.85 / 9.85 / 13.5 with continuous light strips. 5th floor sloped under the tile band, flat at 17.15.
+- **Stairs:** S1 central north (x -5.0..-2.4), S2 SW of WTHR 200, S3 west wall, S5 east, S6 north near 230 A; each has flights, landings, rails, well guards and slab holes. S3 and S5 stop at the 4th floor; the attic storey is reached by S1, S2 and S6 (estimate). The plan's SW and SE stairs are **not modelled**: their slots would put flights across the south windows (the SE slot is only 2.25 m deep). The rooms there are labs in the model, a documented deviation.
+- **Elevator:** shaft with doors on each floor at the south corridor SE of WTHR 200.
+- **Labs:** a kit of island benches perpendicular to the windows, 0.9 m clear of the glass, with reagent shelves, sinks and goosenecks, bench instruments and glassware. Wall benches with shelving; fume hoods on the corridor-side wall with exhaust ducts; stools and troffers. Narrow rooms (< 3.2 m) become offices with desks; store rooms get racks.
+- **WTHR 120** (under the east court) and **WTHR 160/172** (under the west court) are flat-floored teaching rooms. Each has rows of tables with chairs, a demonstration bench and a chalkboard wall (layout estimate).
+- **Main lobby:** oak-panelled double-height volume with 6 large recessed light panels, 4 bronze wall sconces and the caffeine-molecule sculpture. The sculpture's emission is capped so that it does not dominate the room.
+- **Loading dock:** drive-under bay at x 10.45..16.25 (east end of the north recess; see the README correction) from y 24.4 to the facade. It has a concrete apron, side walls, a soffit at 2.25 under the 2nd-floor slab, a dock platform with bumpers and bollards outside. The 1st-floor room behind it stops at y 24.3 over the bay width.
+- **Corridor finish (estimate):** dark vinyl base on both faces of the corridor walls, steel door casings, and cork notice boards with pinned notices on free wall lengths.

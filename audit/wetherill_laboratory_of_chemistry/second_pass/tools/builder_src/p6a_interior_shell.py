@@ -11,7 +11,7 @@ DOOR_W, DOOR_H = 1.0, 2.15
 HALL = (-9.5, -17.0, 9.5, 5.3)
 HALL_X = (-9.95, -17.45, 9.95, 5.75)
 LOBBY = (-4.95, -30.585, 4.95, -23.6)
-DOCK = (-16.55, 24.4, -10.75, 28.02)
+DOCK = (10.45, 24.4, 16.25, 28.02)        # drive-under loading bay (east end of the north recess)
 ELEV = (10.025, -17.45, 12.5, -15.05)
 CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 19.6),
              (-26.95, 17.7, 26.45, 19.6), (-26.95, 5.75, 26.45, 8.7)]
@@ -137,6 +137,8 @@ def suite_lines(n):
         if x in (7.35, 10.35):
             continue
         y1 = 28.02 if -17.95 < x < 18.0 else 30.415
+        if n == 1 and DOCK[0] < x < DOCK[2]:
+            y1 = 24.3                     # stops at the back wall of the loading bay
         L.append(('x', x, 19.675, y1))
     for x in I_CUTS[1:-1]:
         if x not in (-5.0, -2.4):

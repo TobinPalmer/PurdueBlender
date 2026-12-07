@@ -37,6 +37,16 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   wing-type columns; north recess with 11 columns, louvers and the drive-under loading dock; NW/NE blocks 6 columns;
   east face on the south-wing rhythm (estimate). 6/6 double-hung sashes with dark charcoal frames, limestone belts,
   copper dentil cornice.
+- North recess orientation: the recess columns are numbered from the EAST. The compass needle in
+  `streetview_north_service_2017.png` points down (camera facing south, image left = east), the dock is at the image
+  left, the NW street view shows the dark drive-under opening at the far east end of the recess, and the BCCE 2nd-floor
+  plan shows the unlabelled space over it at x 10.7..18.4. The drive-under dock is therefore at x 10.45..16.25 (5.8 m
+  wide, 3.5 m clear) with a concrete apron, side walls, a soffit under the 2nd-floor slab, a dock platform, bumpers and
+  three bollards; the tall service door, louvers and AC sleeves follow the column order from the east.
+- Brown connector abutment stub (east face, outside the asset ring, a deliberate stub): limestone frame with a grid of
+  separate dark glazing per floor (transoms and a mullion per bay), matching the SE photo's 4-storey glazed grid.
+- The 1st-floor room behind the dock is a normal full-depth room except over the dock bay; the dock interior no longer
+  pokes into the 2nd floor (r01 draft defect, fixed before review).
 - First-pass rooftop units re-levelled onto the 17.5 m flat roof (46 objects moved; units that stood over the light
   wells were moved onto the roof deck).
 
@@ -50,7 +60,8 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   rails and slab holes; elevator shaft and doors at the south corridor SE of WTHR 200.
 - Signature spaces: split-level main entrance (vestibule +0.80 behind the three portico doors, glazed screen, central
   half flight up to the 2nd-floor lobby, side half flights down to the 1st floor, oak-panelled double-height lobby with
-  recessed lights; caffeine-molecule light sculpture re-hung in it); WTHR 200 lecture hall (17 curved tiers on arcs
+  recessed lights in 6 large panels plus 4 bronze wall sconces; caffeine-molecule light sculpture re-hung in it, its
+  emission capped at 2.0 so it does not wash out the lobby); WTHR 200 lecture hall (17 curved tiers on arcs
   centred north of the lecture bench, fixed seats with writing desks, two radial aisles in line with the plan's doors,
   lecture bench with demonstration hood, chalkboards and projection screen, booth at the back, ceiling at 8.8 with light
   panels); Leighty Commons on the 2nd floor (Catalyst Cafe counter, study tables, charging cubbies, multimedia display:
@@ -61,6 +72,8 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   instruments and bottles; wall benches with shelving; bench fume hoods on the corridor-side wall with exhaust ducts;
   stools; troffer lights; offices with desks; store racks. 5th-floor attic storey inside the roof band with knee walls
   and the sloped ceiling.
+- Corridor finish (estimate): dark vinyl base on both faces of every corridor wall, steel door casings, and oak-framed
+  cork notice boards with pinned notices in the free wall lengths on the corridor side (count in the build log).
 - Materials procedural only; no external images or linked libraries.
 
 ### Evidence used
@@ -77,3 +90,5 @@ contributor photos (south names, far front, SE), Purdue Chemistry pages (Leighty
 - 1st, 3rd, 4th and 5th floor layouts extrapolated from the 2nd-floor plan; room uses (labs/offices) estimated.
 - West-wing name panel placement, east-face window pitch, NE block (assumed to mirror NW) and the WTHR 200 section are
   estimates (see `discrepancy_checklist.md`).
+- The Brown Laboratory connector itself is outside the asset footprint; only its abutment stub is modelled.
+- Corridor trim and notice boards are generic (no photos of the Wetherill corridors were found).

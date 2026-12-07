@@ -174,7 +174,8 @@ def main():
              ('partitions', lambda: build_partitions(B)), ('lobby', lambda: build_lobby(B)),
              ('WTHR 200', lambda: build_hall200(B)), ('room 120', lambda: build_room120(B)),
              ('Leighty Commons', lambda: build_commons(B)), ('labs', lambda: build_labs(B)),
-             ('ceilings and lights', lambda: build_ceilings_and_lights(B)), ('flush', B.flush),
+             ('ceilings and lights', lambda: build_ceilings_and_lights(B)),
+             ('corridor trim', lambda: build_corridor_trim(B)), ('flush', B.flush),
              ('commons fonts', relocate_commons_fonts), ('sculpture', hang_sculpture),
              ('temporary ids', remove_temp_ids)]
     for (label, fn) in steps:

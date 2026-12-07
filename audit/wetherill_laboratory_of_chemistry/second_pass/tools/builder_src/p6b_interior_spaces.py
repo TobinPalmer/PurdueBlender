@@ -121,9 +121,15 @@ def build_lobby(B):
     zc = CEIL[2] - 0.01
     for x in (-2.8, 2.8):
         for y in (-29.3, -25.9, -22.5):
-            lt.box(x - 0.36, y - 0.36, zc - 0.03, x + 0.36, y + 0.36, zc, 'frame')
-            lt.poly([(x - 0.3, y - 0.3, zc - 0.035), (x + 0.3, y - 0.3, zc - 0.035), (x + 0.3, y + 0.3, zc - 0.035),
-                     (x - 0.3, y + 0.3, zc - 0.035)], 'light_panel', (0, 0, -1))
+            lt.box(x - 0.5, y - 0.5, zc - 0.03, x + 0.5, y + 0.5, zc, 'frame')
+            lt.poly([(x - 0.45, y - 0.45, zc - 0.035), (x + 0.45, y - 0.45, zc - 0.035), (x + 0.45, y + 0.45, zc - 0.035),
+                     (x - 0.45, y + 0.45, zc - 0.035)], 'light_panel', (0, 0, -1))
+    # bronze wall sconces on the side walls above the oak wainscot (warm uplight)
+    for s in (-1, 1):
+        for y in (-29.0, -25.2):
+            xw = s * W
+            lt.box(min(xw, xw - s * 0.14), y - 0.16, 3.2, max(xw, xw - s * 0.14), y + 0.16, 3.26, 'bronze')
+            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'light_panel')
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
@@ -343,6 +349,6 @@ def hang_sculpture():
             for nd in m.node_tree.nodes:
                 for nm in ('Emission Strength', 'Strength'):
                     s = nd.inputs.get(nm)
-                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 6.0:
-                        s.default_value = 6.0
+                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 2.0:
+                        s.default_value = 2.0
     log('sculpture objects re-hung:', n)

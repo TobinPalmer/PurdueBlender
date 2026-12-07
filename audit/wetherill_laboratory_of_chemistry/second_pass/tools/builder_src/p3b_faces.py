@@ -134,7 +134,10 @@ def face_west(B):
     build_face(B, fs)
 
 
-REC_COLS = [-15.15 + 3.0 * k for k in range(11)]
+# North recess columns are numbered as in the street view looking south (README schedule): col 0 is the
+# EAST end (image left, beside the drive-under opening), col 10 the west end (tall door).
+REC_COLS = [14.85 - 3.0 * k for k in range(11)]
+DOCK_X = (10.45, 16.25)                    # drive-under opening (cols 0-1), east end of the recess
 N_NW_COLS = [-27.98 + 3.2 * (k - 2.5) for k in range(6)]
 N_NE_COLS = [28.10 + 3.2 * (k - 2.5) for k in range(6)]
 
@@ -181,8 +184,8 @@ def face_north(B):
             lv = ('C',)
         brick_column(fs, c, 1.45, louvers=lv, ac=(('A',) if k in (3, 7) else ()))
     # ground row: drive-under dock (cols 0-1), windows with AC (cols 2, 4), panels (5-9), tall door (10)
-    fs.op(-16.55, -10.75, -0.60, 2.90, 'open', 'brick')
-    fs.box(-16.75, -10.55, 0.0, 0.06, 2.90, 3.12, 'lime')
+    fs.op(DOCK_X[0], DOCK_X[1], -0.60, 2.90, 'open', 'brick')
+    fs.box(DOCK_X[0] - 0.2, DOCK_X[1] + 0.2, 0.0, 0.06, 2.90, 3.12, 'lime')
     for k in (2, 4):
         c = REC_COLS[k]
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'w66', 'brick', ac=True, lites=(2, 2))
@@ -198,16 +201,23 @@ def face_north(B):
     build_face(B, FaceSpec(f, 28.47, 30.865))
     f = Face('x', -17.464, 1, 'N_RW')
     build_face(B, FaceSpec(f, 28.47, 30.865))
-    # loading dock: dark recess behind the drive-under opening, bollards in front
+    # loading dock: dark bay behind the drive-under opening (ceiling = underside of the 2nd-floor slab,
+    # 2.25; a dark closure fills the band between the slab and the 2.90 lintel), bollards in front
+    xa, xb = DOCK_X
     d = B('WTHR2_Loading_Dock')
-    slab_cells(d, [(-16.55, 24.4), (-10.75, 24.4), (-10.75, 28.02), (-16.55, 28.02)], [], -0.62, -0.60,
+    slab_cells(d, [(xa, 24.4), (xb, 24.4), (xb, 28.02), (xa, 28.02)], [], -0.62, -0.60,
                'concrete', None, None)
-    d.box(-16.55, 24.3, -0.6, -10.75, 24.4, 2.9, 'dock_dark')
-    d.box(-16.65, 24.4, -0.6, -16.55, 28.02, 2.9, 'dock_dark')
-    d.box(-10.75, 24.4, -0.6, -10.65, 28.02, 2.9, 'dock_dark')
-    d.box(-16.55, 24.4, 2.9, -10.75, 28.02, 3.0, 'dock_dark')
-    d.box(-15.6, 24.45, -0.6, -13.0, 25.1, 0.75, 'concrete')
-    for x in (-16.2, -13.65, -11.1):
+    d.box(xa, 24.3, -0.6, 17.92, 24.4, 2.25, 'dock_dark')                  # back wall
+    d.box(xa, 24.25, -0.6, 17.92, 24.3, 2.25, 'plaster')                   # room side of the back wall
+    d.box(xa - 0.1, 24.4, -0.6, xa, 28.02, 2.25, 'dock_dark')
+    d.box(xb, 24.4, -0.6, xb + 0.1, 28.02, 2.25, 'dock_dark')
+    d.box(xa, 24.4, 2.15, xb, 28.02, 2.25, 'dock_dark')                     # soffit under the slab
+    d.box(xa, 27.99, 2.25, xb, 28.02, 2.90, 'dock_dark')                    # closure up to the lintel
+    d.box(xa, 27.95, FFL[2], xb, 27.99, 2.90, 'plaster')                   # upstand seen from the room above
+    d.box(xa + 1.2, 24.45, -0.6, xa + 3.8, 25.1, 0.75, 'concrete')          # dock platform
+    d.box(xa + 0.15, 24.41, 0.2, xa + 0.27, 24.46, 0.6, 'bollard')         # wall bumpers
+    d.box(xb - 0.27, 24.41, 0.2, xb - 0.15, 24.46, 0.6, 'bollard')
+    for x in (xa + 0.35, (xa + xb) / 2.0, xb - 0.35):
         d.cyl(x, 29.2, -0.60, 0.45, 0.10, 'bollard', 10)
         d.sphere(x, 29.2, 0.45, 0.10, 'bollard', 8, 4)
 
@@ -252,7 +262,11 @@ def face_east(B):
     c.box(38.473, 4.10, -0.6, 39.30, 20.31, 13.9, 'lime')
     for k in range(6):
         y = 5.0 + k * 2.6
-        c.box(39.30, y, 0.4, 39.31, y + 1.3, 13.2, 'panel_dark')
+        for (za, zb) in ((0.4, 2.3), (3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
+            c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
+        for zm in (1.35, 4.5, 8.5, 12.1):
+            c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
+        c.box(39.31, y + 0.62, 0.4, 39.33, y + 0.68, 13.2, 'frame')
     c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
     c.box(38.65, 4.09, 0.2, 39.2, 4.10, 13.4, 'panel_dark')
 

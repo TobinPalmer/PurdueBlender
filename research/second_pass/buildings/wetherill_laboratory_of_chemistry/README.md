@@ -138,9 +138,11 @@ Working research for the second-pass model (exterior and interior). Full source 
 | South E wing (x 14.5..38.7) | 7 | ~3.17 m (x 17.0 ... 36.0) | D, C, B, A | SE corner bay with quoins |
 | West (y -28.5..30.6) | ~12 | SW bay s~4.2; pilastered s~8.9, 13.4, 18.1; wing-type s~22.9 ... 55.9 (s from the SW corner) | D, C, B, A | pilasters at s~6.5, 11.2, 15.8, 20.5 |
 | North NW block (x -38.7..-17.7) | ~6 | ~3.2 m | D (grey panels), C, B, A | all brick; stone belts |
-| North recess (x -17.7..17.4) | 11 | ~3.0 m, centred x -0.15 | D (loading opening cols 0-1, AC windows, blank panels, door col 10), C (louver col 9), B (louver col 10), A | no stone surrounds; stone sills |
+| North recess (x -17.7..17.4) | 11 | ~3.0 m, centred x -0.15; **col 0 = east end** (x 14.85) | D (loading opening cols 0-1, AC windows, blank panels, door col 10), C (louver col 9), B (louver col 10), A | no stone surrounds; stone sills; columns counted from the image left of the north service view, which faces south (compass needle points down), so col 0 is the EAST end; the drive-under dock is at x ~10.5..16.3 (NW street view: dark opening at the far east end of the recess; 2006 plan: unlabelled space over it) |
 | North NE block (x 17.4..38.4) | ~6 | ~3.2 m | as NW block | estimate (mirror; seen only obliquely) |
 | East (x ~38.5) | estimate | south-wing rhythm between corner bays | D, C, B, A | SE quoins; connector abutment y 3.75..20.31 |
+
+Correction (r01 quick check): the first draft read the north service view as facing north and put the dock at the west end of the recess; the compass overlay and the NW street view put it at the east end, and the model follows that.
 
 Row heights (projective fit on the north service view, ground -0.6, eave 14.9): D -0.24..1.62, C 3.31..5.70, B 7.34..9.72, A 11.37..13.37, cornice 14.19..14.9. Windows are 6/6 double-hung (3x2 panes per sash) with dark charcoal frames; some central portico windows read as four lights wide.
 

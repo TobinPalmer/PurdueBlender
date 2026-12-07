@@ -59,8 +59,8 @@ def rooms_of(n):
         for k, (a, b) in enumerate(N_RANGE):
             y1 = 30.415 if k in (0, len(N_RANGE) - 1) else 28.02
             win = True
-            if n == 1 and k == 1:
-                y1, win = 24.3, False                         # beside the loading dock
+            if n == 1 and k in (5, 6):
+                y1, win = 24.25, False                        # south of the loading bay (DOCK)
             R.append(Room(n, 'N%d_%d' % (n, k), (a, 19.675, b, y1), 'N', win=win))
     else:
         for (key, rect, front, hood) in ATTIC:
@@ -137,3 +137,56 @@ def build_ceilings_and_lights(B):
                     x0, x1, y0, y1 = c - 0.075, c + 0.075, m - 0.6, m + 0.6
                 lt.poly([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], 'strip_light', (0, 0, -1))
                 lt.box(x0 - 0.02, y0 - 0.02, z + 0.001, x1 + 0.02, y1 + 0.02, z + 0.004, 'frame')
+
+
+
+# ---------------------------------------------------------------------------------------------- corridor trim
+
+MATDEF['base_dark'] = lambda n: mat_plain(n, (0.07, 0.07, 0.075), 0.55)
+MATDEF['cork'] = lambda n: mat_plain(n, (0.50, 0.36, 0.22), 0.95, noise=0.15)
+MATDEF['notice'] = lambda n: mat_plain(n, (0.86, 0.85, 0.80), 0.8, noise=0.05)
+
+# corridor-facing side of each corridor wall line (axis, c) -> sign of the face normal
+CORR_SIDE = {('y', 19.6): -1, ('y', 17.7): 1, ('y', -20.0): 1, ('y', -17.45): -1, ('x', -29.5): 1,
+             ('x', -26.95): -1, ('x', 26.45): 1, ('x', 29.6): -1, ('y', 5.75): 1, ('y', 8.7): -1}
+
+
+def build_corridor_trim(B):
+    """Dark vinyl base on both faces of the corridor walls, painted steel door frames, and cork notice
+    boards with pinned sheets between the doors on the corridor side (ESTIMATE: typical finish)."""
+    nb = 0
+    for n in range(1, 6):
+        acc = B('WTHR2_Corridor_Trim_F%d' % n)
+        zf = FFL[n]
+        for (axis, c, a, b, entries) in corridor_lines(n):
+            ents = [e for e in entries if a + 0.1 < e[0] and e[1] < b - 0.1]
+            gaps = [(e[0], e[1]) for e in ents if e[2] <= 0.15]
+            doors = [(e[0], e[1]) for e in ents if e[4] == 'door']
+            for s in (-1, 1):
+                f = Face(axis, c + s * PT / 2.0, s)
+                for (u0, u1) in free_iv(a, b, gaps):
+                    if u1 - u0 > 0.05:
+                        f.box(acc, u0, u1, 0.0, 0.012, zf, zf + 0.10, 'base_dark')
+                for (u0, u1) in doors:
+                    f.box(acc, u0 - 0.06, u0, 0.0, 0.025, zf, zf + DOOR_H + 0.06, 'frame')
+                    f.box(acc, u1, u1 + 0.06, 0.0, 0.025, zf, zf + DOOR_H + 0.06, 'frame')
+                    f.box(acc, u0 - 0.06, u1 + 0.06, 0.0, 0.025, zf + DOOR_H, zf + DOOR_H + 0.06, 'frame')
+            s = CORR_SIDE.get((axis, round(c, 2)))
+            if s is None:
+                continue
+            f = Face(axis, c + s * PT / 2.0, s)
+            blocks = [(e[0] - 0.35, e[1] + 0.35) for e in ents]
+            for (u0, u1) in free_iv(a + 0.6, b - 0.6, blocks):
+                if u1 - u0 < 2.0:
+                    continue
+                um = (u0 + u1) / 2.0
+                w = 1.2 if u1 - u0 > 3.0 else 0.9
+                f.box(acc, um - w / 2 - 0.03, um + w / 2 + 0.03, 0.0, 0.02, zf + 1.07, zf + 1.93, 'oak')
+                f.box(acc, um - w / 2, um + w / 2, 0.0, 0.026, zf + 1.10, zf + 1.90, 'cork')
+                h = _h('nb', n, axis, round(c, 2), round(um, 1))
+                for j in range(3 + h % 3):
+                    pu = um - w / 2 + 0.12 + ((h // 7 + j * 37) % 90) / 100.0 * (w - 0.36)
+                    pz = zf + 1.18 + ((h // 3 + j * 53) % 50) / 100.0
+                    f.box(acc, pu, pu + 0.21, 0.026, 0.03, pz, pz + 0.28, 'notice')
+                nb += 1
+    log('corridor notice boards:', nb)

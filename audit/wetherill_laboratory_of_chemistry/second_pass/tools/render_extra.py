@@ -46,10 +46,11 @@ VIEWS = {
     'int_corridor_f3': dict(INT, pos=(-23.0, 18.65, 8.2), tgt=(20.0, 18.65, 7.9), lens=22),
     'glz_south_wing': dict(EXT, pos=(-25.5, -44.0, 1.7), tgt=(-25.5, -28.3, 6.0), lens=50),
     'glz_north': dict(EXT, pos=(2.0, 44.0, 1.7), tgt=(2.0, 28.5, 7.0), lens=50, sun=(320, 35)),
-    'glz_east': dict(EXT, pos=(52.0, 8.0, 1.7), tgt=(38.5, 8.0, 6.5), lens=50, sun=(110, 35)),
+    'int_corridor_f2': dict(INT, pos=(20.0, 18.65, 4.2), tgt=(-20.0, 18.65, 3.9), lens=22),
+    'glz_east': dict(EXT, pos=(52.0, -8.0, 1.7), tgt=(38.5, -8.0, 6.5), lens=50, sun=(110, 35)),
     'det_portico': dict(EXT, pos=(0.0, -47.0, 1.7), tgt=(0.0, -31.0, 6.5), lens=40),
     'det_cornice_sw': dict(EXT, pos=(-46.0, -40.0, 6.0), tgt=(-38.4, -28.3, 15.0), lens=50),
-    'det_dock': dict(EXT, pos=(-13.5, 40.0, 1.7), tgt=(-13.5, 28.5, 2.5), lens=35, sun=(320, 35)),
+    'det_dock': dict(EXT, pos=(13.35, 40.0, 1.7), tgt=(13.35, 28.5, 2.0), lens=35, sun=(320, 35)),
 }
 for n, zc in ((1, 0.85), (2, 4.05), (3, 8.05), (4, 12.05), (5, 15.9)):
     VIEWS['cut_plan_f%d' % n] = dict(kind='top', pos=(0.0, -3.0, 60.0), scale=84.0, res=(1600, 1440), spp=24,
@@ -79,12 +80,13 @@ def match(ref, pos, hdg, h, lens, res, pitch=0.0, sun=(200, 40)):
 # rough matches of the key reference photos (positions from viewpoint_log.json; lens/pitch estimated from the photos)
 VIEWS['m_southwest'] = match('oep_wthr_southwest_view.jpg', (-75.0, -60.0), 50, 4.0, 24, (1600, 757), pitch=4)
 VIEWS['m_southeast'] = match('southeast_andrew_2019_crop.jpg', (52.7, -38.9), 315, 2.5, 22, (1272, 945), pitch=6)
-VIEWS['m_north_service'] = match('streetview_north_service_2017.png', (-0.6, 37.7), 180, 2.5, 20, (1280, 720),
-                                 pitch=12, sun=(320, 35))
-VIEWS['m_northwest'] = match('streetview_northwest_2017.png', (-42.3, 39.9), 135, 2.5, 20, (1280, 720), pitch=6,
+# north views re-estimated from the street-view frames (r01 quick check: the old positions were far too close)
+VIEWS['m_north_service'] = match('streetview_north_service_2017.png', (-1.6, 47.3), 180, 2.5, 18, (1280, 720),
+                                 pitch=6, sun=(320, 35))
+VIEWS['m_northwest'] = match('streetview_northwest_2017.png', (-45.1, 43.2), 135, 2.5, 12.6, (1280, 720), pitch=7,
                              sun=(300, 35))
-VIEWS['m_northeast'] = match('streetview_northeast_connection_2017.png', (64.2, 39.4), 225, 2.5, 20, (1280, 720),
-                             pitch=4, sun=(60, 35))
+VIEWS['m_northeast'] = match('streetview_northeast_connection_2017.png', (74.9, 60.8), 225, 2.5, 18, (1280, 720),
+                             pitch=5, sun=(60, 35))
 VIEWS['m_far_south'] = match('maps_far_front_georgeon_2017.png', (10.0, -125.0), 352, 1.6, 30, (1280, 720), pitch=4)
 
 
@@ -228,7 +230,8 @@ def render_view(sc, sun, cam, name, v, out, spp_override, scale):
     log('rendered', name, '%.1fs' % (time.time() - t))
     meta = dict(v, samples=sc.cycles.samples, resolution=[sc.render.resolution_x, sc.render.resolution_y],
                 engine='CYCLES', device='CPU', denoiser='OIDN', view_transform='AgX',
-                coords='building frame (asset local = BF turned 0.38 deg CCW)', file=os.path.basename(path))
+                coords=('asset local (viewpoint_log.json frame)' if v.get('local') else
+                        'building frame (asset local = BF turned 0.38 deg CCW)'), file=os.path.basename(path))
     return meta
 
 
