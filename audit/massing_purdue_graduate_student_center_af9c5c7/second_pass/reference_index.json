@@ -334,6 +334,66 @@
       "sha256": "a264607aa4d9ce01abbd425bba6f319871eaebc34ad618606513b97e21412d61"
     },
     {
+      "id": "REF-12",
+      "url": "https://www.csoarchitects.com/projects/wang-hall-purdue-university",
+      "source_page": "audit/wang_hall/sources/Wang_plans2.jpg (via git origin/master)",
+      "provider": "CSO Architects (Seng-Liang Wang Hall site plan showing adjacent 504 Northwestern Ave ground-floor CAD base)",
+      "author": "CSO Architects",
+      "license": "Public architect portfolio site plan (reference crop)",
+      "retrieval_date": "2026-10-26 (extracted from repo master 2026-12-07)",
+      "capture_date": "2013\u20132014 design/site plan",
+      "faces_shown": [
+        "Exact ground-floor CAD wall outline of PGSC (matching all 9 vertices of FID 526)",
+        "Collinear colonnade dashed beam line and 6 square pier symbols (Piers 1\u20136) continuing SE across courtyard",
+        "Ground-deck parking stalls directly abutting v6-v7 and v7-v8, drive aisle east of v0-v1, and stair/elevator core at v1"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          30.0,
+          -5.0
+        ],
+        "heading_deg_approx": 0,
+        "height_m_approx": 0.0,
+        "type": "architectural CAD ground-level site plan"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref12_cso_siteplan_pgsc_garage_ground_cad.jpg",
+      "dimensions_px": [
+        1468,
+        954
+      ],
+      "bytes": 218666,
+      "sha256": "99898f3d3cae3f1f9f1899bc2e1ceded7cc0aa1fba89c3dbab45c167676c95c5"
+    },
+    {
+      "id": "REF-13",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Derived 7x pixel-ruler course recount from REF-01 (Purdue OGSPS)",
+      "author": "Purdue University (annotated 7x detail)",
+      "license": "Purdue University official public web media (annotated detail)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018\u20132025",
+      "faces_shown": [
+        "7x pixel-scale proof of 58 standard modular brick courses (68 mm/course): 39 pier courses (8:1 common bond) + 19 fascia courses (3 lower soldier + 6 stretchers + 1 header + 6 stretchers + 3 upper soldier)"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -26.16,
+          -13.99
+        ],
+        "heading_deg_approx": 43.6,
+        "height_m_approx": 1.43,
+        "type": "annotated 7x brick-course ruler"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref13_pgsc_7x_modular_course_recount.jpg",
+      "dimensions_px": [
+        1300,
+        1020
+      ],
+      "bytes": 339511,
+      "sha256": "55093519463bbfacfbf7d6ec4189d707b15d9ac554db3c962a276ff4dfcfa90b"
+    },
+    {
       "id": "GIS-01",
       "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D526&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
       "provider": "Purdue University BuildingShapesZip4 ArcGIS FeatureServer",
