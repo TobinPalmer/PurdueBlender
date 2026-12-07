@@ -64,3 +64,34 @@ Retain the official FID 199 ring as the provisional footprint, noting the Shape_
 `sources/source_manifest.json` lists 21 retained local source files with byte counts, SHA-256 hashes, provider, source and retrieval dates, URL, role, CRS/resolution where relevant, and uncertainty. The two Street View pano groups preserve all four yaw thumbnails from each station. Local copies of the Purdue feature responses, OSM XML, footprint crosswalk calculation, October 2021 Space Report, campus map, Indiana 2018 image and LiDAR calculation record remain with the dossier. The uninspected ArchivesSpace drawing, vertical-file index and Purdue IT page are listed separately as external leads; catalog metadata is not represented as inspected plan content.
 
 **Research-only status:** no geometry, builder, placement or master-scene file was changed. Significant facade, roof, height and chronology gaps remain; this checkpoint is not a claim of modeling readiness.
+
+---
+
+## December 2026 Second-Pass Research Addendum — Full 4-Facade, Corner, Datum & Current-Roof Resolution
+
+On **2026-12-07**, 16 additional multi-angle source images (`audit/massing_telecommunications_building_tel_8dfaccf/second_pass/sources/source_index.json`) were retrieved across **14 distinct camera stations** around N University Street and 2nd Street (including April 2026 leaf-off captures exposing the entire North and West elevations, plus August 2018/2019 East/SE/South obliques and the current Indiana GIO orthophoto `indiana_current_ortho_tel.jpg`). All previously undocumented faces and corners are now directly photo-verified:
+
+### 1. Vertical Datum & Floor Levels (Purdue GIS FID 199 + LiDAR + Photo Cross-Check)
+- GIS FID 199 explicitly stores floor elevations in feet: `B = -14` (-4.27 m basement), `F01 = 0` (0.00 m ground floor), `F02 = 14` (4.27 m second floor), `R = 28.5` (8.69 m roof deck), reconciling `NUM_LEVELS = 4` (`B, F01, F02, R`) and `19,044.26 sq ft` (~590 m² per occupied floor vs 606.28 m² gross footprint).
+- The 2018 LiDAR median height of `9.14 m` matches the roof deck (`8.69 m`) plus parapet (`~0.45 m`, stepping up `~0.25 m` to `~9.35 m` on the projecting NW/NE diaper-brick piers and curved east wall).
+
+### 2. Photo-Verified 4-Facade Schedule
+- **East Facade (N University St — `sv_01`, `sv_02`, `sv_03`, `sv_11`, `sv_15`):**
+  - Sweeping curved red-brown brick wall (`v10–v22`) featuring a bold **dark-brick diamond/diapered masonry pattern** across the entire main field between a pale limestone water-table band (`Z ≈ 0.88–1.04 m`) and a pale limestone upper frieze band (`Z ≈ 8.20–8.36 m`), topped by brick attic + limestone parapet coping. Zero windows on the curved brick sweep.
+  - **Recessed Main Entrance (`Y ≈ -149.8..-152.8`, `Z = 0.0–2.85 m`):** Recessed beneath the curved brick overhang with paired dark-bronze aluminum glazed doors, transom glazing, north sidelights bearing `"Telecommunications Building"` lettering, and soffit downlights.
+  - **NE Glass Curtain-Wall Stair Tower (`v08–v10`, `5.15 m E × 3.15 m N × ~8.85 m H`):** Full-height dark-bronze curtain-wall grid (**5 bays wide on East × 9 tiers tall; 3 bays wide on North × 9 tiers tall**) exposing an interior **teal-green painted steel open switchback staircase** with light-gray steel picket guardrails and horizontal handrails climbing south-to-north to a mid-landing and returning north-to-south to Level 2.
+- **North Facade (2nd St — `sv_03`, `sv_04`, `sv_05`, `sv_06`, `sv_07`):**
+  - Flanking projecting **NE (`4.84 m` wide)** and **NW (`3.78 m` wide)** diaper-brick piers projecting `0.61–0.63 m` north with slightly raised parapets (`~9.35 m`), continuous limestone base/frieze/coping bands, and zero windows.
+  - Recessed **Central North Bay (`14.89 m` wide):** Level 1 recessed **14-bay × 3-tier dark-bronze ribbon curtain wall** (`Z ≈ 1.00–3.25 m`, deeply recessed behind brick soffit) fronted by **3 concrete basement areaway window wells with galvanized grates**; Level 2 has **exactly 3 evenly spaced square 2×2 dark-bronze punched windows** (`Z ≈ 5.45–7.15 m`).
+  - Recessed NW corner return (`3.66 m` wide): blank running-bond brick with red circular fire-alarm bell and white square FDC sign.
+- **West Facade (West service lane — `sv_07`, `sv_08`, `sv_09`):**
+  - Continuous red-brown brick wall (`18.51 m`) with limestone base band, frieze band, and coping.
+  - **Level 2:** **Exactly 3 square 2×2 dark-bronze punched windows** across the upper wall (`Z ≈ 5.45–7.15 m`).
+  - **Level 1:** Solid brick north half with exterior galvanized utility/gas meter piping; dark-bronze steel service door at south-center; small horizontal rectangular window south of door; **recessed covered SW secondary exit/loading alcove** at the SW corner.
+- **South Facade (South lawn/parking — `sv_11`, `sv_12`, `sv_13`, `sv_14`, `sv_18`):**
+  - **SE Projecting Red-Brick Bay (`4.15 m` wide, projecting `1.04 m` south):** Houses **2 stacked square 2×2 dark-bronze windows** (one Level 1, one Level 2).
+  - **Central South Expansion Wall (`25.74 m` wide, `v24–v26`):** Smooth **warm cream/off-white precast concrete / insulated architectural expansion wall** with **9 crisp recessed horizontal reveal grooves** (10 horizontal panel courses) and **zero windows/doors** (typical knock-out wall behind the windowless telecom core switch vault).
+  - **SW Brick Corner Return (`3.54 m` wide):** Red-brown brick framing the west end of the cream expansion wall.
+- **Current Roof (`indiana_current_ortho_tel.jpg`):**
+  - Re-roofed with a bright off-white/light-gray TPO membrane surrounded by limestone-capped brick parapets (and buff-capped cream south expansion parapet).
+  - Houses **4 east-column RTUs/AHUs** (three 3-fan condenser RTUs + one square AHU), **2 center-south 3-fan condenser units** with insulated roof piping, **1 curved-lobe east cabinet**, **2 west roof hatches/curbs**, **4 round aluminum mushroom exhaust fans**, and a small **NW parapet security camera** (`sv_08`).
