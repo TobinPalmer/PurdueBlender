@@ -360,7 +360,8 @@ def main():
                 continue
             base = run(["merge-base", "HEAD", ref], root).stdout.strip()
             changed = [x for x in run(["diff", "--name-only", base, ref], root).stdout.splitlines() if x]
-            m = run(["merge", "--no-edit", ref], root)
+            # --no-stat: in this partial clone the post-merge diffstat lazily downloads every changed blob
+            m = run(["merge", "--no-edit", "--no-stat", ref], root)
             if m.returncode != 0:
                 st = run(["diff", "--name-only", "--diff-filter=U"], root).stdout.split()
                 out = (m.stdout + m.stderr)

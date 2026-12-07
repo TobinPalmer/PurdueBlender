@@ -9,6 +9,7 @@ Read this whole brief before you start, and again after any restart or context c
 - **Mode.** Your launch prompt and the `mode` field of your `buildings.json` entry say which mode you are in:
   - **exterior-only** (section 1.6): every agent launched after wave 1
   - **exterior and interior** (section 1.5): the ten wave-1 buildings
+- **Upstream policy (`AGENT.md`, Tobin, 2026-12-07).** Never spawn SOL agents or mention them anywhere in the repository. Every subagent, reviewers included, runs the orchestrating model (`self` + `inherit`). Commit through `git_sync` at every substantive step: research and dossier checkpoints, each saved revision `rNN`, each review round and final acceptance. Each commit holds only your building's files.
 
 ## 1. Mission, target and finishing
 
