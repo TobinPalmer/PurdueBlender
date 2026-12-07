@@ -113,3 +113,67 @@ The roof has several flat membrane levels/raised volumes, not one featureless sl
 The sunlit terrace study shows warm cream precast and red/brown brick; the overcast 2017 view makes the precast greener/darker. Both show recessed glass nearly black in shade, but this is not an opaque black-glass specification. Use distinct materials for panel faces/returns, fine joints, brick/mortar, dark metal, reflective glazing, canopy and roof membrane. No calibrated color/roughness or manufacturer sample was obtained. Deep geometry should create its own shadows rather than painting them permanently onto panels.
 
 Unresolved follow-ups remain current full west and post-2017 facades, complete module/opening counts, source registration of the report's conflicting main-entrance directions, precise profiles and roof services. The 2026 capital-plan new entrance is future/proposed scope, not permission to replace the observed entrances now. **Advance to rank 9, Stanley Coulter**, retaining those targeted gaps.
+
+
+## Second pass (Rossen batch, 2026-12-07)
+
+Second-pass owner: Rossen batch agent (exterior **and** interior, wave 1). Working files:
+`audit/potter_engineering/second_pass/` ([reference_index.json](../../../../audit/potter_engineering/second_pass/reference_index.json),
+[coverage_matrix.md](../../../../audit/potter_engineering/second_pass/coverage_matrix.md),
+[viewpoint_log.json](../../../../audit/potter_engineering/second_pass/viewpoint_log.json),
+[discrepancy_checklist.md](../../../../audit/potter_engineering/second_pass/discrepancy_checklist.md), change_log.md) and
+[interior_layout.md](interior_layout.md) (every interior statement labelled [E] evidence, [M] measured, [Est] estimate).
+Builder: `modular/buildings/build_potter_engineering_second_pass.py` + `modular/buildings/second_pass/build_potter_engineering_*.py`.
+
+### Evidence added by the second pass
+
+- **2016 existing-condition floor plans** (study PDF, 0-based pages 51-56: basement, mezzanine, F1, F2, F3, penthouse),
+  registered to the asset frame with a similarity transform fitted to the GIS footprint (FID 864). Precast fin ticks
+  on the plans give the module **counts** per face; wall lines were hand-traced (+/-0.5 m). [E][M]
+- **LiDAR 2018** (local LAZ above): membrane 13.41 m, parapet coping 14.3 m, D-tower roofs 13.5 m, penthouse T
+  (strip roof 18.3 / parapet 18.9, west arm 17.2 / 18.0), dock canopy roof 4.8-4.9 / parapet 5.3, red lean-to
+  2.4 m falling to 1.2 m, plaza deck +0.5-1.0 m with a 1.6 m parapet. [M]
+- **Street views (Aug/Sep 2017), study photos, Purdue facility photo, e-Archives photo**: window rows, hoods,
+  entrances, canopies, slots, materials (viewpoints in viewpoint_log.json). Window heights measured from obliques
+  (+/-0.3 m) and constrained by the study text (5.4 sf windows, 1'-4" precast overhang).
+- **Study text** p. 57 (floor-to-floor heights, areas), p. 61 (precast module, windows, overhang, mezzanine stack framing),
+  pp. 48/116/140 (finishes, K.S. Fu Room 234, Malott Commons, room 141 library); **SMART Lab page** (room 141 "POTR lab"
+  after 2017). [E]
+
+### Levels (asset z above grade)
+
+Basement -4.06, mezzanine M060 -1.72 (inside B060A only), F1 +0.61, F2 +4.88, F3 +9.14, roof membrane +13.41,
+parapet coping +14.3, penthouse roofs 18.3 / 17.2. F1-F2-F3-roof 4.27 m (14'-0", study p. 57) [E]; F1 offset from
+the entrance steps (+/-0.15 m) [M]; ceilings 2.75 m above each floor [Est], clear of every window.
+
+### Opening schedule (r01 model; counts from plan fin ticks / F1 piers, heights from photos)
+
+| Face (local) | Modules / bays | F2 + F3 windows (per row) | F1 | Evidence |
+| --- | --- | --- | --- | --- |
+| North y 51.75, x 18.3-48.2 | 18 modules (1.65 m), 9 F1 pier bays | 18 + 18 | brick, 7 small windows (0.75 x 0.75, 1.33-2.08); 2 bays blank behind the red lean-to | sv_north_panels, plans |
+| East x 58.3, y 2.67-51.19 | 30 modules (1.62 m), 15 F1 bays | 30 + 30 | brick, 15 small windows | plans (31 fin ticks), obliques |
+| South y 2.15, x 25.4-48.3 | 14 modules, 7 storefront bays | 14 + 14 | 7 storefront bays (study: "seven large windows"), 3 lights + transom | sv_south_distant, terrace photo, plans |
+| West precast x 8.7, y -4.62..19.15 | 14 modules, 7 F1 bays | 14 + 14 | brick, 6 small windows (1 bay blank) | plans only (no photo) |
+| West brick x 8.7, y 19.15-42 | - | 3 + 3 small (0.5 m) at y 29.1-30.9 | 7 small windows (6 for room 141, study text) | plans + study text |
+| NW north wall y 42, x 8.7-18.3 | - | 3 + 3 small | dock door 1H04 | sv_northwest_loading, dock photo |
+| South projection strip x 18.44-22.5 | 2 modules (projects 0.53 m) | 2 + 2 | one large window | sv_south_distant, plans, GIS |
+| South projection S / E brick | - | blank | blank | sv_south_distant |
+| SE bay y 2.67 / NE bay y 51.19 | precast return 1 module each | - | storefront door pair (SE), two door pairs (NE) | sv_southeast_entry, sv_north_entry |
+| D towers NE / SE | brick, 48-segment curve | 2 slots per floor (NE east curve, SE south curve), F1-F3 | - | sv_north_entry, sv_southeast_entry |
+
+Upper windows 0.85 W x 0.60 H (5.5 sf, study 5.4 sf), sills 5.65 / 9.90, heads 6.25 / 10.50; precast hoods
+6.30-6.45 and 10.55-10.70 project 0.406 m (study 1'-4"); fins 0.2 m wide x 0.406 m deep; panels recessed to
+0.406-0.71 m with glass at 0.51 m; bands 2.7-3.5 and 13.2-14.2; coping 14.2-14.3. [E][M]
+
+### Interior (summary; details in interior_layout.md)
+
+Six levels from the registered plans. Signature spaces: room 141 as the post-2017 POTR open lab (12 workstations,
+meeting table) [E use, Est furnishing]; K.S. Fu Room 234 with 50 seats [E seats, Est arrangement]; Malott Commons in
+lobby 1H01 [Est location]; mezzanine M060 steel stack deck with shelving [E, Est shelving]; the two D-tower stairs
+and plan stair shafts 1S03/1S04/1S05; penthouse 401 mechanical room with air handlers [E room, Est equipment].
+Terrazzo F1 corridors and acoustic ceilings follow the study text; colours and furniture are estimates.
+
+### Open items
+
+West face has no photo (plans + LiDAR only); the east face is seen only obliquely; window heights +/-0.3 m; east
+facade line (GIS 58.3 vs LiDAR roof returns to ~59.1, discrepancy item 19); no public interior photographs.
