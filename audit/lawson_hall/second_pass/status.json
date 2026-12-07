@@ -11,7 +11,7 @@
     ],
     "checked_revision": "baseline"
   },
-  "phase": "research",
+  "phase": "building",
   "current_revision": "baseline_firstpass",
   "current_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
   "reviews": [],
@@ -25,6 +25,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Baseline done: fresh-open check (SHA 7a190341..., 619 objects, root identity, no links or external images) and the 13-view Cycles baseline set in baseline_next30/. Research batch running (LiDAR/aerial alignment, W23 photo crops, plan PDF probe, Purdue CS 2005-2006 building pages). Next: facade schedule, then r01 builder.",
-  "updated_at": "2026-12-07T08:10:00Z"
+  "notes": "Research committed (f3ff326). r01 builder written in parts (build_lawson_hall_second_pass.py + second_pass/build_lawson_hall_lib.py, _p1_walls, _p2_se, _p3_misc); first test build OK (wip, not yet saved to the asset path). Iterating on test renders before saving r01 and requesting the primary review.",
+  "updated_at": "2026-12-07T12:20:00Z"
 }

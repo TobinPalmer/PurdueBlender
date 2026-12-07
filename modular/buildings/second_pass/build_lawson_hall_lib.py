@@ -14,22 +14,26 @@ class Acc:
         self.uv.append(list(uvs) if uvs else [(p[0], p[1] if len(p) < 3 else p[2]) for p in pts])
 
 ACC = {}
+OPEN = []   # (Frame, u0, u1, z0, z1) for every cut opening (reveal / interior audit)
 def A(key):
     if key not in ACC:
         ACC[key] = Acc()
     return ACC[key]
 
-def flush(coll, root, mats, prefix="LWSN_SP_"):
+def flush(coll, root, mats, prefix="LWSN_SP_", flip=True):
+    """One mesh per key. Builders emit faces wound inward; flip=True reverses every face (and its UVs)
+    so that the saved normals face outward."""
     made = []
     for key in sorted(ACC):
         a = ACC[key]
         if not a.f:
             continue
+        faces = [list(reversed(f)) for f in a.f] if flip else a.f
+        uvs_all = [list(reversed(u)) for u in a.uv] if flip else a.uv
         me = bpy.data.meshes.new(prefix + key)
-        me.from_pydata(a.v, [], a.f)
+        me.from_pydata(a.v, [], faces)
         uvl = me.uv_layers.new(name="UVMap")
-        k = 0
-        for poly, uvs in zip(me.polygons, a.uv):
+        for poly, uvs in zip(me.polygons, uvs_all):
             for li, uv in zip(poly.loop_indices, uvs):
                 uvl.data[li].uv = uv
         me.materials.append(mats[key.split("@")[0]])
@@ -67,8 +71,38 @@ def fbox(acc, F, u0, u1, z0, z1, d0, d1, top=True, bottom=True):
         acc.poly([P(u0, d1, z0), P(u1, d1, z0), P(u1, d0, z0), P(u0, d0, z0)], [(uo+u0, d1), (uo+u1, d1), (uo+u1, d0), (uo+u0, d0)])
 
 def wbox(acc, x0, x1, y0, y1, z0, z1):
-    F = Frame((x0, y0), (x1, y0))
+    # Frame along +x at y1: its d axis points to -y, so d 0..(y1-y0) spans y1 down to y0.
+    F = Frame((x0, y1), (x1, y1))
     fbox(acc, F, 0, x1 - x0, z0, z1, 0, y1 - y0)
+
+def newell(pts):
+    nx = ny = nz = 0.0
+    for i in range(len(pts)):
+        a = pts[i]; b = pts[(i + 1) % len(pts)]
+        nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1])
+    return (nx, ny, nz)
+
+def opoly(acc, pts, out, uvs=None):
+    """Add a polygon wound INWARD (pre-flip) relative to the outward direction `out`."""
+    n = newell(pts)
+    if n[0] * out[0] + n[1] * out[1] + n[2] * out[2] > 0:
+        pts = list(reversed(pts)); uvs = list(reversed(uvs)) if uvs else None
+    acc.poly(pts, uvs)
+
+def cw(pts):
+    """Return the xy polygon in clockwise order (negative signed area)."""
+    s = 0.0
+    for i in range(len(pts)):
+        a = pts[i]; b = pts[(i + 1) % len(pts)]
+        s += a[0] * b[1] - b[0] * a[1]
+    return list(pts) if s < 0 else list(reversed(pts))
+
+def obox(acc, center, ax, ay, hz, z0, z1):
+    """Oriented box: center xy, half-axis vectors ax, ay (xy tuples), z0..z1."""
+    cx, cy = center
+    c = [(cx - ax[0] - ay[0], cy - ax[1] - ay[1]), (cx + ax[0] - ay[0], cy + ax[1] - ay[1]),
+         (cx + ax[0] + ay[0], cy + ax[1] + ay[1]), (cx - ax[0] + ay[0], cy - ax[1] + ay[1])]
+    prism(acc, cw(c), z0, z1)
 
 def prism(acc, pts, z0, z1, side=True, top=True, bottom=True, top_key=None):
     """Extrude a closed xy polygon between z0 and z1."""
@@ -91,8 +125,11 @@ def wall_run(F, z0, z1, opens, thick, mat_fn, zbreaks=(), ubreaks=(), d0=-0.01, 
     ops = []
     for o in opens:
         a = max(0.0, o[0]); b = min(F.L, o[1]); c = max(z0, o[2]); d = min(z1, o[3])
+        rd = o[4] if len(o) > 4 else thick
         if b - a > 1e-4 and d - c > 1e-4:
-            ops.append((a, b, c, d)); us |= {a, b}; zs |= {c, d}
+            ops.append((a, b, c, d, rd)); us |= {a, b}; zs |= {c, d}
+            if rd >= thick:
+                OPEN.append((F, a, b, c, d))
     for z in zbreaks:
         if z0 < z < z1: zs.add(z)
     for u in ubreaks:
@@ -104,20 +141,26 @@ def wall_run(F, z0, z1, opens, thick, mat_fn, zbreaks=(), ubreaks=(), d0=-0.01, 
         for j in range(len(zs) - 1):
             za, zb = zs[j], zs[j + 1]
             if zb - za < 1e-5: continue
-            if any(ua >= o[0] - 1e-6 and ub <= o[1] + 1e-6 and za >= o[2] - 1e-6 and zb <= o[3] + 1e-6 for o in ops):
-                continue
+            hit = [o for o in ops if ua >= o[0] - 1e-6 and ub <= o[1] + 1e-6 and za >= o[2] - 1e-6 and zb <= o[3] + 1e-6]
             key = mat_fn((ua + ub) / 2, (za + zb) / 2)
             ac = A(key)
+            if hit:
+                rd = hit[0][4]
+                if rd < thick:   # shallow recess: back face at rd, inner face kept
+                    ac.poly([P(ua, rd, za), P(ub, rd, za), P(ub, rd, zb), P(ua, rd, zb)], [(uo+ua, za), (uo+ub, za), (uo+ub, zb), (uo+ua, zb)])
+                    if inner:
+                        ac.poly([P(ub, thick, za), P(ua, thick, za), P(ua, thick, zb), P(ub, thick, zb)], [(uo+ub, za), (uo+ua, za), (uo+ua, zb), (uo+ub, zb)])
+                continue
             ac.poly([P(ua, d0, za), P(ub, d0, za), P(ub, d0, zb), P(ua, d0, zb)], [(uo+ua, za), (uo+ub, za), (uo+ub, zb), (uo+ua, zb)])
             if inner:
                 ac.poly([P(ub, thick, za), P(ua, thick, za), P(ua, thick, zb), P(ub, thick, zb)], [(uo+ub, za), (uo+ua, za), (uo+ua, zb), (uo+ub, zb)])
-    for (a, b, c, d) in ops:
+    for (a, b, c, d, rd) in ops:
         rk = reveal_key or mat_fn((a + b) / 2, c - 0.05 if c - 0.05 > z0 else c + 0.01)
-        ac = A(rk)
-        ac.poly([P(a, d0, c), P(a, thick, c), P(a, thick, d), P(a, d0, d)], [(d0, c), (thick, c), (thick, d), (d0, d)])
-        ac.poly([P(b, thick, c), P(b, d0, c), P(b, d0, d), P(b, thick, d)], [(thick, c), (d0, c), (d0, d), (thick, d)])
-        ac.poly([P(a, d0, c), P(b, d0, c), P(b, thick, c), P(a, thick, c)], [(uo+a, d0), (uo+b, d0), (uo+b, thick), (uo+a, thick)])
-        ac.poly([P(a, thick, d), P(b, thick, d), P(b, d0, d), P(a, d0, d)], [(uo+a, thick), (uo+b, thick), (uo+b, d0), (uo+a, d0)])
+        ac = A(rk); th = min(rd, thick)
+        ac.poly([P(a, d0, c), P(a, th, c), P(a, th, d), P(a, d0, d)], [(d0, c), (th, c), (th, d), (d0, d)])
+        ac.poly([P(b, th, c), P(b, d0, c), P(b, d0, d), P(b, th, d)], [(th, c), (d0, c), (d0, d), (th, d)])
+        ac.poly([P(a, d0, c), P(b, d0, c), P(b, th, c), P(a, th, c)], [(uo+a, d0), (uo+b, d0), (uo+b, th), (uo+a, th)])
+        ac.poly([P(a, th, d), P(b, th, d), P(b, d0, d), P(a, d0, d)], [(uo+a, th), (uo+b, th), (uo+b, d0), (uo+a, d0)])
     if cap:
         A(mat_fn(F.L / 2, z1 - 0.01)).poly([P(0, d0, z1), P(F.L, d0, z1), P(F.L, thick, z1), P(0, thick, z1)])
 
@@ -243,6 +286,17 @@ def mat_brick(name, c1, c2, mortar, bw, bh, msize=0.010, rough=0.85, offset=0.5,
     bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.25
     nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     m.diffuse_color = (*c1, 1)
+    return m
+
+def mat_emit(name, rgb, strength=3.0, base=(0.8, 0.8, 0.8)):
+    m = bpy.data.materials.new(name); nt, b, out = _bsdf(m)
+    b.inputs["Base Color"].default_value = (*base, 1)
+    try:
+        b.inputs["Emission Color"].default_value = (*rgb, 1)
+    except KeyError:
+        b.inputs["Emission"].default_value = (*rgb, 1)
+    b.inputs["Emission Strength"].default_value = strength
+    m.diffuse_color = (*rgb, 1)
     return m
 
 def mat_glass(name, tint=(0.50, 0.57, 0.62), refl=(0.85, 0.88, 0.92), mixbase=0.42, rough=0.02):
