@@ -206,10 +206,12 @@ def render_floor_plan_cutaways(out_int, only=None):
             mw = ob.matrix_world
             bm = bmesh.new()
             bm.from_mesh(me)
+            is_stair = ob.name.startswith('PKP_IntStair')
+            z_lo_keep = z_min - 3.35 if is_stair else z_min - 0.12
             to_del = []
             for f in bm.faces:
                 cz = sum((mw @ v.co).z for v in f.verts) / len(f.verts)
-                if cz > z_max or cz < z_min - 0.12:
+                if cz > z_max or cz < z_lo_keep:
                     to_del.append(f)
             if to_del:
                 bmesh.ops.delete(bm, geom=to_del, context='FACES')

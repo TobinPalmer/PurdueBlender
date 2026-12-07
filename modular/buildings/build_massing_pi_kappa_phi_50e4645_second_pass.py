@@ -153,21 +153,48 @@ def build_materials():
     tbmp = ns.new('ShaderNodeBump'); tbmp.inputs['Strength'].default_value = 0.12; tbmp.inputs['Distance'].default_value = 0.008
     lk.new(tn.outputs['Fac'], tbmp.inputs['Height']); lk.new(tbmp.outputs['Normal'], bs.inputs['Normal'])
 
-    # 3. Deep Dark Chocolate-Espresso Architectural Roof Shingles (V2/V4 exact match!)
+    # 3. Deep Dark Chocolate-Espresso Architectural Roof Shingles — Triplanar Slope-Aligned Horizontal Courses!
+    # Every roof slope (West, East, Front Gables, Cross-Gables, Hip-Returns, Barrel Dormers) gets crisp horizontal courses!
     shing = simple_mat('PKP_RoofShingle', (0.068, 0.052, 0.044), rough=0.88)
     nt = shing.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
-    geom, cvec, sep = add_uv_coord_nodes(nt)
-    stex = ns.new('ShaderNodeTexBrick')
-    stex.offset = 0.5; stex.inputs['Scale'].default_value = 3.2
-    stex.inputs['Brick Width'].default_value = 0.75; stex.inputs['Row Height'].default_value = 0.22
-    stex.inputs['Mortar Size'].default_value = 0.025; stex.inputs['Mortar Smooth'].default_value = 0.04
-    stex.inputs['Color1'].default_value = (0.088, 0.066, 0.055, 1.0)
-    stex.inputs['Color2'].default_value = (0.046, 0.036, 0.030, 1.0)
-    stex.inputs['Mortar'].default_value = (0.022, 0.018, 0.015, 1.0)
-    lk.new(cvec.outputs['Vector'], stex.inputs['Vector'])
-    lk.new(stex.outputs['Color'], bs.inputs['Base Color'])
-    sbmp = ns.new('ShaderNodeBump'); sbmp.inputs['Strength'].default_value = 0.35; sbmp.inputs['Distance'].default_value = 0.014
-    lk.new(stex.outputs['Fac'], sbmp.inputs['Height']); lk.new(sbmp.outputs['Normal'], bs.inputs['Normal'])
+    geom = ns.new('ShaderNodeNewGeometry')
+    p_sep = ns.new('ShaderNodeSeparateXYZ'); lk.new(geom.outputs['Position'], p_sep.inputs['Vector'])
+    n_sep = ns.new('ShaderNodeSeparateXYZ'); lk.new(geom.outputs['Normal'], n_sep.inputs['Vector'])
+    ax = ns.new('ShaderNodeMath'); ax.operation = 'ABSOLUTE'; lk.new(n_sep.outputs['X'], ax.inputs[0])
+    ay = ns.new('ShaderNodeMath'); ay.operation = 'ABSOLUTE'; lk.new(n_sep.outputs['Y'], ay.inputs[0])
+    is_ew = ns.new('ShaderNodeMath'); is_ew.operation = 'GREATER_THAN'
+    lk.new(ax.outputs['Value'], is_ew.inputs[0]); lk.new(ay.outputs['Value'], is_ew.inputs[1])
+    # E/W-facing slopes (West roof, East back roof, Cross-Gables, Dormers): courses run N-S along Y, step up-slope along X!
+    mx_ew = ns.new('ShaderNodeMath'); mx_ew.operation = 'MULTIPLY'; mx_ew.inputs[1].default_value = 1.25
+    lk.new(p_sep.outputs['X'], mx_ew.inputs[0])
+    v_ew = ns.new('ShaderNodeCombineXYZ')
+    lk.new(p_sep.outputs['Y'], v_ew.inputs['X']); lk.new(mx_ew.outputs['Value'], v_ew.inputs['Y'])
+    # N/S-facing slopes (Front Gable slopes & Hip-Returns): courses run E-W along X, step up-slope along Y!
+    my_ns = ns.new('ShaderNodeMath'); my_ns.operation = 'MULTIPLY'; my_ns.inputs[1].default_value = 1.25
+    lk.new(p_sep.outputs['Y'], my_ns.inputs[0])
+    v_ns = ns.new('ShaderNodeCombineXYZ')
+    lk.new(p_sep.outputs['X'], v_ns.inputs['X']); lk.new(my_ns.outputs['Value'], v_ns.inputs['Y'])
+    def make_shingle_brick(vec_out):
+        bt = ns.new('ShaderNodeTexBrick')
+        bt.offset = 0.5; bt.inputs['Scale'].default_value = 3.0
+        bt.inputs['Brick Width'].default_value = 0.72; bt.inputs['Row Height'].default_value = 0.24
+        bt.inputs['Mortar Size'].default_value = 0.024; bt.inputs['Mortar Smooth'].default_value = 0.04
+        bt.inputs['Color1'].default_value = (0.088, 0.066, 0.055, 1.0)
+        bt.inputs['Color2'].default_value = (0.046, 0.036, 0.030, 1.0)
+        bt.inputs['Mortar'].default_value = (0.020, 0.016, 0.013, 1.0)
+        lk.new(vec_out, bt.inputs['Vector'])
+        return bt
+    st_ns = make_shingle_brick(v_ns.outputs['Vector'])
+    st_ew = make_shingle_brick(v_ew.outputs['Vector'])
+    smix_c = ns.new('ShaderNodeMix'); smix_c.data_type = 'RGBA'
+    lk.new(is_ew.outputs['Value'], smix_c.inputs['Factor'])
+    lk.new(st_ns.outputs['Color'], smix_c.inputs[6]); lk.new(st_ew.outputs['Color'], smix_c.inputs[7])
+    lk.new(smix_c.outputs[2], bs.inputs['Base Color'])
+    smix_f = ns.new('ShaderNodeMix'); smix_f.data_type = 'FLOAT'
+    lk.new(is_ew.outputs['Value'], smix_f.inputs['Factor'])
+    lk.new(st_ns.outputs['Fac'], smix_f.inputs[2]); lk.new(st_ew.outputs['Fac'], smix_f.inputs[3])
+    sbmp = ns.new('ShaderNodeBump'); sbmp.inputs['Strength'].default_value = 0.38; sbmp.inputs['Distance'].default_value = 0.014
+    lk.new(smix_f.outputs[0], sbmp.inputs['Height']); lk.new(sbmp.outputs['Normal'], bs.inputs['Normal'])
 
     # 4. Light-Gray Flat EPDM Rear Roof Membrane (A1: esri_aerial_z19_330_n_grant.jpg!)
     simple_mat('PKP_FlatRoofEPDM', (0.52, 0.53, 0.52), rough=0.86)
@@ -178,7 +205,7 @@ def build_materials():
     simple_mat('PKP_BrassGold', (0.76, 0.60, 0.22), rough=0.26, metal=0.82)
     simple_mat('PKP_Concrete', (0.56, 0.55, 0.52), rough=0.80)
 
-    # 5. Crystal-Clear Exterior Window Glazing (capped Fresnel -> bright daylight inside & realistic reflection outside!)
+    # 5. Architectural Exterior Window Glazing (subtle sky-blue fresnel reflectivity + clear daylight transmission!)
     glass = bpy.data.materials.new('PKP_Glass')
     glass.use_nodes = True
     nt = glass.node_tree; ns = nt.nodes; lk = nt.links
@@ -186,19 +213,40 @@ def build_materials():
         if n.type != 'OUTPUT_MATERIAL':
             ns.remove(n)
     out = ns['Material Output']
-    tr = ns.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.74, 0.82, 0.86, 1.0)
-    gl = ns.new('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value = (0.76, 0.85, 0.92, 1.0); gl.inputs['Roughness'].default_value = 0.04
-    fr = ns.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.48
-    mf = ns.new('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.34
+    tr = ns.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.68, 0.77, 0.84, 1.0)
+    gl = ns.new('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value = (0.78, 0.88, 0.96, 1.0); gl.inputs['Roughness'].default_value = 0.03
+    fr = ns.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.52
+    mf = ns.new('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.44
     lk.new(fr.outputs['Fac'], mf.inputs[0])
-    mix = ns.new('ShaderNodeMixShader'); lk.new(mf.outputs['Value'], mix.inputs['Fac']); lk.new(tr.outputs['BSDF'], mix.inputs[1]); lk.new(gl.outputs['BSDF'], mix.inputs[2])
+    af = ns.new('ShaderNodeMath'); af.operation = 'ADD'; af.use_clamp = True; af.inputs[1].default_value = 0.12
+    lk.new(mf.outputs['Value'], af.inputs[0])
+    mix = ns.new('ShaderNodeMixShader'); lk.new(af.outputs['Value'], mix.inputs['Fac']); lk.new(tr.outputs['BSDF'], mix.inputs[1]); lk.new(gl.outputs['BSDF'], mix.inputs[2])
     lp = ns.new('ShaderNodeLightPath')
     mix2 = ns.new('ShaderNodeMixShader')
-    tr_sh = ns.new('ShaderNodeBsdfTransparent'); tr_sh.inputs['Color'].default_value = (0.94, 0.96, 0.98, 1.0)
+    tr_sh = ns.new('ShaderNodeBsdfTransparent'); tr_sh.inputs['Color'].default_value = (0.95, 0.97, 0.99, 1.0)
     lk.new(lp.outputs['Is Shadow Ray'], mix2.inputs['Fac']); lk.new(mix.outputs['Shader'], mix2.inputs[1]); lk.new(tr_sh.outputs['BSDF'], mix2.inputs[2])
     lk.new(mix2.outputs['Shader'], out.inputs['Surface'])
     glass.diffuse_color = (0.14, 0.24, 0.30, 0.35)
     M['PKP_Glass'] = glass
+
+    # Subtle dark leaded glass for Gothic lancets so left & right match cleanly
+    lglass = bpy.data.materials.new('PKP_LeadedGlass')
+    lglass.use_nodes = True
+    nt = lglass.node_tree; ns = nt.nodes; lk = nt.links
+    for n in list(ns):
+        if n.type != 'OUTPUT_MATERIAL':
+            ns.remove(n)
+    out = ns['Material Output']
+    tr = ns.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.28, 0.32, 0.36, 1.0)
+    gl = ns.new('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value = (0.52, 0.58, 0.64, 1.0); gl.inputs['Roughness'].default_value = 0.12
+    mix = ns.new('ShaderNodeMixShader'); mix.inputs['Fac'].default_value = 0.24
+    lk.new(tr.outputs['BSDF'], mix.inputs[1]); lk.new(gl.outputs['BSDF'], mix.inputs[2])
+    lp = ns.new('ShaderNodeLightPath')
+    mix2 = ns.new('ShaderNodeMixShader')
+    tr_sh = ns.new('ShaderNodeBsdfTransparent'); tr_sh.inputs['Color'].default_value = (0.90, 0.92, 0.95, 1.0)
+    lk.new(lp.outputs['Is Shadow Ray'], mix2.inputs['Fac']); lk.new(mix.outputs['Shader'], mix2.inputs[1]); lk.new(tr_sh.outputs['BSDF'], mix2.inputs[2])
+    lk.new(mix2.outputs['Shader'], out.inputs['Surface'])
+    M['PKP_LeadedGlass'] = lglass
 
     # Interior clear glass (mirrors/shower doors/casework)
     ig = bpy.data.materials.new('PKP_IntGlass')
@@ -287,6 +335,19 @@ def build_materials():
     kt.inputs['Mortar'].default_value = (0.10, 0.09, 0.08, 1.0)
     lk.new(pv.outputs['Vector'], kt.inputs['Vector']); lk.new(kt.outputs['Color'], bs.inputs['Base Color'])
 
+    # Glazed White Ceramic Subway-Tile Bathroom Wall Wainscot (3D running-bond ceramic grout bump!)
+    st = simple_mat('PKP_SubwayTile', (0.90, 0.91, 0.90), rough=0.14, coat=0.75)
+    nt = st.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+    _, cvec_st, _ = add_uv_coord_nodes(nt)
+    sbt = ns.new('ShaderNodeTexBrick'); sbt.offset = 0.5; sbt.inputs['Scale'].default_value = 5.2
+    sbt.inputs['Brick Width'].default_value = 0.95; sbt.inputs['Row Height'].default_value = 0.42
+    sbt.inputs['Mortar Size'].default_value = 0.024; sbt.inputs['Mortar Smooth'].default_value = 0.04
+    sbt.inputs['Color1'].default_value = (0.92, 0.93, 0.92, 1.0); sbt.inputs['Color2'].default_value = (0.87, 0.89, 0.88, 1.0)
+    sbt.inputs['Mortar'].default_value = (0.62, 0.63, 0.62, 1.0)
+    lk.new(cvec_st.outputs['Vector'], sbt.inputs['Vector']); lk.new(sbt.outputs['Color'], bs.inputs['Base Color'])
+    sbmp_st = ns.new('ShaderNodeBump'); sbmp_st.inputs['Strength'].default_value = 0.22; sbmp_st.inputs['Distance'].default_value = 0.004
+    lk.new(sbt.outputs['Fac'], sbmp_st.inputs['Height']); lk.new(sbmp_st.outputs['Normal'], bs.inputs['Normal'])
+
     simple_mat('PKP_Granite', (0.20, 0.19, 0.18), rough=0.18, coat=0.70)
     simple_mat('PKP_Mirror', (0.94, 0.96, 0.98), rough=0.02, metal=0.98)
 
@@ -311,18 +372,47 @@ def build_materials():
     rp.color_ramp.elements[1].position = 0.78; rp.color_ramp.elements[1].color = (0.20, 0.108, 0.052, 1.0)
     lk.new(wv.outputs['Fac'], rp.inputs['Fac']); lk.new(rp.outputs['Color'], bs.inputs['Base Color'])
 
+    def add_woven_rug_nodes(mat, col_lo, col_hi):
+        nt = mat.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+        g = ns.new('ShaderNodeNewGeometry')
+        wv = ns.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'DIAGONAL'
+        wv.inputs['Scale'].default_value = 28.0; wv.inputs['Distortion'].default_value = 2.2; wv.inputs['Detail'].default_value = 4.0
+        lk.new(g.outputs['Position'], wv.inputs['Vector'])
+        n_r = ns.new('ShaderNodeTexNoise'); n_r.inputs['Scale'].default_value = 9.0; n_r.inputs['Detail'].default_value = 8.0
+        lk.new(g.outputs['Position'], n_r.inputs['Vector'])
+        mx = ns.new('ShaderNodeMix'); mx.data_type = 'FLOAT'; mx.inputs['Factor'].default_value = 0.55
+        lk.new(wv.outputs['Fac'], mx.inputs[2]); lk.new(n_r.outputs['Fac'], mx.inputs[3])
+        rp = ns.new('ShaderNodeValToRGB')
+        rp.color_ramp.elements[0].position = 0.22; rp.color_ramp.elements[0].color = (*col_lo, 1.0)
+        rp.color_ramp.elements[1].position = 0.78; rp.color_ramp.elements[1].color = (*col_hi, 1.0)
+        lk.new(mx.outputs[0], rp.inputs['Fac']); lk.new(rp.outputs['Color'], bs.inputs['Base Color'])
+        rb = ns.new('ShaderNodeBump'); rb.inputs['Strength'].default_value = 0.18; rb.inputs['Distance'].default_value = 0.005
+        lk.new(mx.outputs[0], rb.inputs['Height']); lk.new(rb.outputs['Normal'], bs.inputs['Normal'])
+
     simple_mat('PKP_DarkWood', (0.095, 0.052, 0.026), rough=0.36)
-    simple_mat('PKP_LeatherBrown', (0.085, 0.032, 0.014), rough=0.42, coat=0.22)  # Rich dark saddle-espresso Chesterfield leather!
-    simple_mat('PKP_PiKappBlue', (0.015, 0.045, 0.19), rough=0.70)                # Deep regal Pi Kappa Phi Royal Navy!
+    simple_mat('PKP_LeatherBrown', (0.085, 0.032, 0.014), rough=0.40, coat=0.25)  # Rich dark saddle-espresso Chesterfield leather!
+    m_blue = simple_mat('PKP_PiKappBlue', (0.015, 0.045, 0.19), rough=0.84)       # Woven regal Pi Kappa Phi Royal Navy!
+    add_woven_rug_nodes(m_blue, (0.011, 0.034, 0.145), (0.024, 0.068, 0.245))
     simple_mat('PKP_PiKappGold', (0.74, 0.56, 0.10), rough=0.40, metal=0.25)      # Rich antique Pi Kappa Phi Gold!
-    simple_mat('PKP_CrimsonRug', (0.15, 0.016, 0.016), rough=0.88)                # Deep Persian Burgundy Crimson rug!
+    m_crim = simple_mat('PKP_CrimsonRug', (0.14, 0.015, 0.015), rough=0.90)       # Woven Persian Burgundy Crimson rug!
+    add_woven_rug_nodes(m_crim, (0.095, 0.010, 0.012), (0.195, 0.025, 0.022))
     simple_mat('PKP_PoolFelt', (0.014, 0.145, 0.038), rough=0.86)                 # Classic deep tournament billiards green!
+    simple_mat('PKP_EmeraldGlass', (0.02, 0.24, 0.08), rough=0.12, coat=0.85, emit=(0.04, 0.35, 0.12), emit_str=0.85)  # Banker's lamp shade!
     simple_mat('PKP_WhiteLinen', (0.94, 0.93, 0.90), rough=0.72)
     simple_mat('PKP_Charcoal', (0.14, 0.14, 0.15), rough=0.48, metal=0.40)
-    simple_mat('PKP_WhitePorcelain', (0.95, 0.95, 0.94), rough=0.16, coat=0.65)
-    simple_mat('PKP_Screen', (0.10, 0.18, 0.30), rough=0.16, emit=(0.18, 0.34, 0.56), emit_str=1.2)
+    simple_mat('PKP_WhitePorcelain', (0.95, 0.95, 0.94), rough=0.14, coat=0.72)
+    # Detailed desktop monitor UI screen (dark IDE/document layout bands instead of blank pale blue!)
+    scr = simple_mat('PKP_Screen', (0.05, 0.09, 0.16), rough=0.14, emit=(0.14, 0.26, 0.44), emit_str=1.0)
+    nt = scr.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+    gs = ns.new('ShaderNodeNewGeometry')
+    sb = ns.new('ShaderNodeTexBrick'); sb.offset = 0.0; sb.inputs['Scale'].default_value = 9.0
+    sb.inputs['Brick Width'].default_value = 1.4; sb.inputs['Row Height'].default_value = 0.18
+    sb.inputs['Mortar Size'].default_value = 0.035
+    sb.inputs['Color1'].default_value = (0.12, 0.22, 0.38, 1.0); sb.inputs['Color2'].default_value = (0.06, 0.10, 0.18, 1.0)
+    sb.inputs['Mortar'].default_value = (0.03, 0.05, 0.09, 1.0)
+    lk.new(gs.outputs['Position'], sb.inputs['Vector']); lk.new(sb.outputs['Color'], bs.inputs['Emission Color'])
     simple_mat('PKP_WarmGlow', (1.0, 0.93, 0.80), rough=0.15, emit=(1.0, 0.92, 0.76), emit_str=8.5)
-    simple_mat('PKP_FireGlow', (1.0, 0.42, 0.06), rough=0.2, emit=(1.0, 0.38, 0.04), emit_str=6.5)
+    simple_mat('PKP_FireGlow', (1.0, 0.28, 0.02), rough=0.35, emit=(1.0, 0.26, 0.02), emit_str=4.2)  # Deep glowing amber fireplace embers!
     simple_mat('PKP_ExitGreen', (0.10, 0.96, 0.32), rough=0.2, emit=(0.12, 1.0, 0.36), emit_str=4.5)
     return M
 
@@ -399,15 +489,21 @@ class MeshBucket:
         self.add_quad(c[1], c[2], c[6], c[5])
 
     def add_cyl_uvz(self, cu, cv, z0, z1, r, segs=18, smooth=True):
+        """Cylinder with WELDED curved side ring vertices (true silk-smooth shading!) and crisp separate end caps."""
         bot = [uvz_to_world(cu + r * math.cos(2 * math.pi * i / segs),
                             cv + r * math.sin(2 * math.pi * i / segs), z0) for i in range(segs)]
         top = [uvz_to_world(cu + r * math.cos(2 * math.pi * i / segs),
                             cv + r * math.sin(2 * math.pi * i / segs), z1) for i in range(segs)]
+        b0 = len(self.verts)
+        self.verts.extend(bot)
+        t0 = len(self.verts)
+        self.verts.extend(top)
         for i in range(segs):
             j = (i + 1) % segs
-            self.add_quad(bot[i], bot[j], top[j], top[i], smooth=smooth)
-        self.add_poly(list(reversed(bot)))
-        self.add_poly(top)
+            self.faces.append((b0 + i, b0 + j, t0 + j, t0 + i))
+            self.smooth_flags.append(smooth)
+        self.add_poly(list(reversed(bot)), smooth=False)
+        self.add_poly(top, smooth=False)
 
     def build(self, coll):
         if not self.faces:
@@ -465,11 +561,50 @@ class Builder:
         r_0 = [tuple(w0 + (ex * math.cos(2 * math.pi * i / segs) + ey * math.sin(2 * math.pi * i / segs)) * r0) for i in range(segs)]
         r_1 = [tuple(w1 + (ex * math.cos(2 * math.pi * i / segs) + ey * math.sin(2 * math.pi * i / segs)) * r1) for i in range(segs)]
         b = self.get(group, mat_name)
+        b0 = len(b.verts)
+        b.verts.extend(r_0)
+        b1 = len(b.verts)
+        b.verts.extend(r_1)
         for i in range(segs):
             j = (i + 1) % segs
-            b.add_quad(r_0[i], r_0[j], r_1[j], r_1[i], smooth=True)
-        b.add_poly(list(reversed(r_0)))
-        b.add_poly(r_1)
+            b.faces.append((b0 + i, b0 + j, b1 + j, b1 + i))
+            b.smooth_flags.append(True)
+        b.add_poly(list(reversed(r_0)), smooth=False)
+        b.add_poly(r_1, smooth=False)
+
+    def add_greek_pkp(self, group, mat_name, u_front, vc, zc, h=0.22, depth=0.014):
+        """Crisp 100% portable 3D Greek letters Π Κ Φ facing -U (west) centered at (vc, zc)."""
+        u0, u1 = u_front - depth, u_front
+        t = h * 0.14  # stroke thickness
+        hh = h * 0.50
+        hw = h * 0.36
+        sp = h * 0.96  # letter spacing along V (left=+V/North to right=-V/South when facing East!)
+        # Facing -U (looking East from Grant St), left-to-right is +V -> -V: Π at vc+sp, Κ at vc, Φ at vc-sp!
+        # 1. Π (Pi) at v_pi = vc + sp
+        vp = vc + sp
+        self.box(group, mat_name, u0, u1, vp + hw - t, vp + hw, zc - hh, zc + hh)        # left vertical leg
+        self.box(group, mat_name, u0, u1, vp - hw, vp - hw + t, zc - hh, zc + hh)        # right vertical leg
+        self.box(group, mat_name, u0, u1, vp - hw - t * 0.35, vp + hw + t * 0.35, zc + hh - t, zc + hh)  # top bar
+        # 2. Κ (Kappa) at v_k = vc
+        vk = vc
+        self.box(group, mat_name, u0, u1, vk + hw - t, vk + hw, zc - hh, zc + hh)        # left vertical stem
+        self.rod(group, mat_name, (u0 + depth * 0.5, vk + hw - t, zc - 0.01 * h), (u0 + depth * 0.5, vk - hw + t * 0.4, zc + hh - t * 0.3), t * 0.52, t * 0.52, segs=8)
+        self.rod(group, mat_name, (u0 + depth * 0.5, vk + hw * 0.35, zc + 0.04 * h), (u0 + depth * 0.5, vk - hw + t * 0.3, zc - hh + t * 0.3), t * 0.52, t * 0.52, segs=8)
+        # 3. Φ (Phi) at v_ph = vc - sp
+        vf = vc - sp
+        self.box(group, mat_name, u0, u1, vf - t * 0.5, vf + t * 0.5, zc - hh, zc + hh)  # center vertical stem
+        self.box(group, mat_name, u0, u1, vf - t * 1.1, vf + t * 1.1, zc + hh - t * 0.7, zc + hh)
+        self.box(group, mat_name, u0, u1, vf - t * 1.1, vf + t * 1.1, zc - hh, zc - hh + t * 0.7)
+        # Smooth oval ring for Φ
+        r_v, r_z = hw * 1.05, hh * 0.62
+        n_s = 14
+        for k in range(n_s):
+            a0 = 2.0 * math.pi * k / n_s
+            a1 = 2.0 * math.pi * (k + 1) / n_s
+            self.rod(group, mat_name,
+                     (u0 + depth * 0.5, vf + r_v * math.cos(a0), zc + r_z * math.sin(a0)),
+                     (u0 + depth * 0.5, vf + r_v * math.cos(a1), zc + r_z * math.sin(a1)),
+                     t * 0.46, t * 0.46, segs=8)
 
     def sloped_slab(self, group, mat_name, quad_top_uvz, thick=0.22):
         """Emit a closed sloped roof/soffit slab from 4 CCW top-surface (u, v, z) corners."""
@@ -718,26 +853,54 @@ def add_punched_gable_wall(B, axis, outer_coord, s_center, half_base, z_eave, z_
 
 
 def add_gothic_diamond_window(B, outer_u, vc, za, zb, ops_list):
-    """Narrow dark-framed pointed-arch Gothic lancet leaded diamond-mullion window flanking 3-arch porch (V2!)."""
+    """Genuine pointed-arch Gothic masonry lancet window w/ arched dark-bronze frame & uniform dark leaded diamond grille (V2!)."""
     w = 0.66
-    sa, sb = vc - w / 2, vc + w / 2
+    sa, sb = vc - w / 2.0, vc + w / 2.0
     ops_list.append((sa, sb, za, zb))
     c_fr = outer_u + 0.14
+    z_arch = zb - 0.30
+    hw = w / 2.0
+
+    def z_lancet(v):
+        t = max(0.0, min(1.0, 1.0 - abs(v - vc) / hw))
+        return z_arch + (zb - z_arch) * math.sin(math.pi * 0.5 * t)
+
+    # Cut Indiana limestone sill
     B.box('ExtTrim', 'PKP_LimestoneTrim', outer_u - 0.055, outer_u + 0.12, sa - 0.05, sb + 0.05, za - 0.12, za - 0.014)
-    # Dark outer frame jambs + pointed Gothic lancet arch head!
-    z_arch = zb - 0.28
-    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.045, c_fr + 0.045, sa + 0.014, sa + 0.068, za + 0.014, z_arch)
-    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.045, c_fr + 0.045, sb - 0.068, sb - 0.014, za + 0.014, z_arch)
-    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.045, c_fr + 0.045, sa + 0.072, sb - 0.072, za + 0.014, za + 0.068)
-    # Pointed Gothic arch corner spandrel trim + twin pointed ribs
-    B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr, sa + 0.038, z_arch), (c_fr, vc, zb - 0.032), 0.044, 0.044, segs=6)
-    B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr, sb - 0.038, z_arch), (c_fr, vc, zb - 0.032), 0.044, 0.044, segs=6)
-    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.045, c_fr + 0.045, sa + 0.014, sa + 0.14, z_arch + 0.04, zb - 0.014)
-    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.045, c_fr + 0.045, sb - 0.14, sb - 0.014, z_arch + 0.04, zb - 0.014)
-    B.box('ExtTrim', 'PKP_Glass', c_fr + 0.015, c_fr + 0.025, sa + 0.074, sb - 0.074, za + 0.074, zb - 0.074)
-    for z_step in np.linspace(za + 0.18, z_arch - 0.18, 4):
-        B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr - 0.012, sa + 0.08, z_step), (c_fr - 0.012, sb - 0.08, z_step + 0.30), 0.011, 0.011, segs=6)
-        B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr - 0.012, sb - 0.08, z_step), (c_fr - 0.012, sa + 0.08, z_step + 0.30), 0.011, 0.011, segs=6)
+    # 1. SOLID ASHLAR STONE POINTED-ARCH SPANDREL WEDGES (fills upper corners so masonry opening is a true Gothic pointed arch!)
+    st_b = B.get('ExtWall', 'PKP_AshlarStone')
+    pl_b = B.get('IntWall', 'PKP_Plaster')
+    n_sp = 6
+    for side in (-1, 1):
+        vs_sp = np.linspace(vc, vc + side * hw, n_sp + 1)
+        for i in range(n_sp):
+            va, vb = min(vs_sp[i], vs_sp[i + 1]), max(vs_sp[i], vs_sp[i + 1])
+            z_lo_a, z_lo_b = z_lancet(va), z_lancet(vb)
+            for bkt, u0_w, u1_w in [(st_b, outer_u, outer_u + WALL_T - 0.068), (pl_b, outer_u + WALL_T - 0.052, outer_u + WALL_T)]:
+                f0 = [uvz_to_world(u0_w, va, z_lo_a), uvz_to_world(u0_w, vb, z_lo_b),
+                      uvz_to_world(u0_w, vb, zb), uvz_to_world(u0_w, va, zb)]
+                f1 = [uvz_to_world(u1_w, va, z_lo_a), uvz_to_world(u1_w, vb, z_lo_b),
+                      uvz_to_world(u1_w, vb, zb), uvz_to_world(u1_w, va, zb)]
+                bkt.add_quad(f0[1], f0[0], f0[3], f0[2])
+                bkt.add_quad(f1[0], f1[1], f1[2], f1[3])
+                bkt.add_quad(f0[0], f0[1], f1[1], f1[0])
+                bkt.add_quad(f0[2], f0[3], f1[3], f1[2])
+    # 2. Continuous Dark-Bronze Pointed Gothic Arch Frame (strictly 14mm inset from stone arch curve!)
+    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.046, c_fr + 0.046, sa + 0.014, sa + 0.068, za + 0.014, z_arch)
+    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.046, c_fr + 0.046, sb - 0.068, sb - 0.014, za + 0.014, z_arch)
+    B.box('ExtTrim', 'PKP_DarkTrim', c_fr - 0.046, c_fr + 0.046, sa + 0.072, sb - 0.072, za + 0.014, za + 0.068)
+    for side in (-1, 1):
+        vs_ar = np.linspace(vc + side * (hw - 0.036), vc, 7)
+        for i in range(6):
+            p0 = (c_fr, vs_ar[i], z_lancet(vs_ar[i]) - 0.032)
+            p1 = (c_fr, vs_ar[i + 1], z_lancet(vs_ar[i + 1]) - 0.032)
+            B.rod('ExtTrim', 'PKP_DarkTrim', p0, p1, 0.036, 0.036, segs=8)
+    # 3. Uniform Dark Leaded Glass + Crisp Dark-Bronze Diamond Latticework (both left & right read uniformly dark!)
+    B.box('ExtTrim', 'PKP_LeadedGlass', c_fr + 0.016, c_fr + 0.026, sa + 0.072, sb - 0.072, za + 0.072, z_arch + 0.06)
+    for z_step in np.linspace(za + 0.14, z_arch - 0.12, 5):
+        B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr - 0.006, sa + 0.078, z_step), (c_fr - 0.006, sb - 0.078, z_step + 0.28), 0.012, 0.012, segs=6)
+        B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr - 0.006, sb - 0.078, z_step), (c_fr - 0.006, sa + 0.078, z_step + 0.28), 0.012, 0.012, segs=6)
+    B.rod('ExtTrim', 'PKP_DarkTrim', (c_fr - 0.006, vc, za + 0.075), (c_fr - 0.006, vc, zb - 0.075), 0.011, 0.011, segs=6)
 
 
 def add_projecting_bay_window(B, vc, ops_list):
@@ -806,9 +969,9 @@ def add_barrel_dormer(B, vc, u_front=-0.04, u_back=3.52, z_base=7.372, z_eave=8.
     # Left & Right limestone front pilasters
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_front - 0.02, u_front + 0.16, v0, v0 + w_pad, z_win0, z_eave)
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_front - 0.02, u_front + 0.16, v1 - w_pad, v1, z_win0, z_eave)
-    # Tapered dark-trim exterior dormer side cheeks following West roof slope cleanly (ZERO intrusion into L3 bedrooms!)
-    B.sloped_u('ExtTrim', 'PKP_DarkTrim', u_front + 0.168, 2.92, v0, v0 + 0.08, 7.50, z_eave, z_eave - 0.08, z_eave)
-    B.sloped_u('ExtTrim', 'PKP_DarkTrim', u_front + 0.168, 2.92, v1 - 0.08, v1, 7.50, z_eave, z_eave - 0.08, z_eave)
+    # Tapered dark-trim exterior dormer side cheeks dipping cleanly into West roof slope (ZERO white triangle under cheeks!)
+    B.sloped_u('ExtTrim', 'PKP_DarkTrim', u_front + 0.168, 2.92, v0, v0 + 0.055, 6.82, z_eave, z_eave - 0.08, z_eave)
+    B.sloped_u('ExtTrim', 'PKP_DarkTrim', u_front + 0.168, 2.92, v1 - 0.055, v1, 6.82, z_eave, z_eave - 0.08, z_eave)
     # Compact landscape 2-pane dark-espresso dormer window recessed cleanly inside stone surround!
     wa, wb = v0 + w_pad + 0.012, v1 - w_pad - 0.012
     B.box('ExtTrim', 'PKP_DarkTrim', u_front + 0.03, u_front + 0.12, wa, wa + 0.055, z_win0 + 0.008, z_win1)
@@ -817,32 +980,67 @@ def add_barrel_dormer(B, vc, u_front=-0.04, u_back=3.52, z_base=7.372, z_eave=8.
     B.box('ExtTrim', 'PKP_DarkTrim', u_front + 0.03, u_front + 0.12, wa + 0.060, wb - 0.060, z_win1 - 0.055, z_win1)
     B.box('ExtTrim', 'PKP_DarkTrim', u_front + 0.03, u_front + 0.12, vc - 0.024, vc + 0.024, z_win0 + 0.066, z_win1 - 0.059)
     B.box('ExtTrim', 'PKP_Glass', u_front + 0.072, u_front + 0.082, wa + 0.062, wb - 0.062, z_win0 + 0.068, z_win1 - 0.062)
-    # Smooth 12-segment curved barrel roof shell (dark chocolate shingle exterior + interior white plaster vaulted ceiling!)
-    segs = 12
+    # Welded smooth 14-segment curved barrel roof shell trimmed along EXACT West roof saddle intersection + dark drip-edge rim + 100% sealed interior white plaster vault!
+    segs = 14
     vs = np.linspace(v0 - 0.04, v1 + 0.04, segs + 1)
     zs = [z_eave + (z_crown - z_eave) * math.cos(math.pi * 0.5 * (v - vc) / (hw + 0.04)) for v in vs]
-    vs_in = np.linspace(vc - 0.68, vc + 0.68, segs + 1)
-    zs_in = [z_eave + (z_crown - z_eave) * math.cos(math.pi * 0.5 * (v - vc) / (hw + 0.04)) - 0.08 for v in vs_in]
+    vs_in = np.linspace(vc - 0.652, vc + 0.652, segs + 1)
+    zs_in = [z_eave + (z_crown - z_eave) * math.cos(math.pi * 0.5 * (v - vc) / (hw + 0.04)) - 0.10 for v in vs_in]
     sh = B.get('ExtRoof', 'PKP_RoofShingle')
-    cw = B.get('IntCeil', 'PKP_CeilingWhite')
+    pl = B.get('IntWall', 'PKP_Plaster')
     st = B.get('ExtTrim', 'PKP_LimestoneTrim')
+    # Exact West main roof intersection curve: z_west_roof(u) = (Z_EAVE-0.05) + ((u+0.36)/5.81)*(Z_RIDGE-(Z_EAVE-0.05))
+    z_wr0 = Z_EAVE - 0.05
+    dz_wr = Z_RIDGE - z_wr0
+    u_hits = [-0.36 + ((z - z_wr0) / dz_wr) * 5.81 for z in zs]
+    # Welded outer barrel shingle strip stopping cleanly 5cm inside West roof slab (NEVER pokes into L3 ceiling!)
+    pf = [uvz_to_world(u_front - 0.04, vs[i], zs[i]) for i in range(segs + 1)]
+    pb = [uvz_to_world(u_hits[i] + 0.05, vs[i], zs[i]) for i in range(segs + 1)]
+    o_pf = len(sh.verts); sh.verts.extend(pf)
+    o_pb = len(sh.verts); sh.verts.extend(pb)
+    # Matching West main roof shingle saddle-fill strips directly behind the barrel curve up to u_dm_back=3.80 (thick=0.06 strictly above vault!)
+    u_dm_join = 3.82
+    z_dm_join = z_wr0 + ((u_dm_join + 0.36) / 5.81) * dz_wr
     for i in range(segs):
-        p0 = uvz_to_world(u_front - 0.04, vs[i], zs[i])
-        p1 = uvz_to_world(u_front - 0.04, vs[i + 1], zs[i + 1])
-        p2 = uvz_to_world(u_back, vs[i + 1], zs[i + 1])
-        p3 = uvz_to_world(u_back, vs[i], zs[i])
-        q0 = uvz_to_world(u_front + 0.16, vs_in[i], zs_in[i])
-        q1 = uvz_to_world(u_front + 0.16, vs_in[i + 1], zs_in[i + 1])
-        q2 = uvz_to_world(u_back - 0.08, vs_in[i + 1], zs_in[i + 1])
-        q3 = uvz_to_world(u_back - 0.08, vs_in[i], zs_in[i])
-        sh.add_quad(p0, p3, p2, p1, smooth=True)
-        cw.add_quad(q1, q2, q3, q0, smooth=True)
+        u_a = min(u_hits[i], u_dm_join - 0.01)
+        u_b = min(u_hits[i + 1], u_dm_join - 0.01)
+        z_a = z_wr0 + ((u_a + 0.36) / 5.81) * dz_wr
+        z_b = z_wr0 + ((u_b + 0.36) / 5.81) * dz_wr
+        B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
+            (u_a, vs[i], z_a), (u_dm_join, vs[i], z_dm_join),
+            (u_dm_join, vs[i + 1], z_dm_join), (u_b, vs[i + 1], z_b)
+        ], thick=0.06)
+    # Exact interior sloped bedroom ceiling intersection: Z_sloped(u) = 7.86 + (Z_CEIL_L3 - 7.86) * (u - 2.15) / (4.12 - 2.15)
+    slope_int = (Z_CEIL_L3 - 7.86) / (4.12 - 2.15)
+    u_ints = [2.15 + (z - 7.86) / slope_int for z in zs_in]
+    # Welded interior curved white plaster barrel-vault ceiling + seamless curved rear sloped ceiling bridge!
+    qf = [uvz_to_world(u_front + 0.14, vs_in[i], zs_in[i]) for i in range(segs + 1)]
+    qb = [uvz_to_world(u_ints[i], vs_in[i], zs_in[i]) for i in range(segs + 1)]
+    qr = [uvz_to_world(4.12, vs_in[i], Z_CEIL_L3) for i in range(segs + 1)]
+    o_qf = len(pl.verts); pl.verts.extend(qf)
+    o_qb = len(pl.verts); pl.verts.extend(qb)
+    o_qr = len(pl.verts); pl.verts.extend(qr)
+    for i in range(segs):
+        sh.faces.append((o_pf + i, o_pb + i, o_pb + i + 1, o_pf + i + 1))
+        sh.smooth_flags.append(True)
+        pl.faces.append((o_qf + i + 1, o_qb + i + 1, o_qb + i, o_qf + i))
+        pl.smooth_flags.append(True)
+        pl.faces.append((o_qb + i + 1, o_qr + i + 1, o_qr + i, o_qb + i))
+        pl.smooth_flags.append(False)
+        # Smooth interior white plaster lunette arch above the dormer window!
+        ia0 = uvz_to_world(u_front + 0.14, vs_in[i], z_win1 - 0.010)
+        ia1 = uvz_to_world(u_front + 0.14, vs_in[i + 1], z_win1 - 0.010)
+        ib0 = uvz_to_world(u_front + 0.14, vs_in[i], zs_in[i] + 0.010)
+        ib1 = uvz_to_world(u_front + 0.14, vs_in[i + 1], zs_in[i + 1] + 0.010)
+        pl.add_quad(ia0, ia1, ib1, ib0)
         # Cut Indiana limestone segmental lunette front face matching V2!
         a0 = uvz_to_world(u_front - 0.02, vs[i], z_win1 + 0.010)
         a1 = uvz_to_world(u_front - 0.02, vs[i + 1], z_win1 + 0.010)
         b0 = uvz_to_world(u_front - 0.02, vs[i], zs[i] - 0.015)
         b1 = uvz_to_world(u_front - 0.02, vs[i + 1], zs[i + 1] - 0.015)
         st.add_quad(a1, a0, b0, b1)
+        # Crisp curved dark-bronze drip-edge fascia rim crowning the front barrel arch (exact V2 detail!)
+        B.rod('ExtTrim', 'PKP_DarkTrim', (u_front - 0.045, vs[i], zs[i] + 0.022), (u_front - 0.045, vs[i + 1], zs[i + 1] + 0.022), 0.026, 0.026, segs=8)
 
 
 def add_three_arch_entry_porch(B, u_proj=-0.52):
@@ -903,11 +1101,11 @@ def add_three_arch_entry_porch(B, u_proj=-0.52):
     add_tudor_window(B, 'V', 1.45, -1, 9.10, 10.25, 0.95, 2.48, porch_ops, panes=2, horizontal_bar=True)
     add_tudor_window(B, 'V', 1.45, -1, 12.85, 14.00, 0.95, 2.48, porch_ops, panes=2, horizontal_bar=True)
     add_punched_wall(B, 'V', 1.45, v0 + 0.35, v1 - 0.35, Z_L1 + 0.010, 3.25, 0.34, -1, porch_ops, mat='PKP_AshlarStone')
-    # Dark paneled oak main entrance door w/ brass handle, brass kickplate & gold Greek letters!
+    # Dark paneled oak main entrance door w/ brass handle, brass kickplate & authentic gold Greek letters Π Κ Φ!
     B.box('ExtTrim', 'PKP_DarkWood', 1.54, 1.66, 10.98, 12.12, Z_L1 + 0.012, 2.49)
     B.box('ExtTrim', 'PKP_BrassGold', 1.515, 1.530, 11.04, 12.06, Z_L1 + 0.04, Z_L1 + 0.24)
-    B.cyl('ExtTrim', 'PKP_BrassGold', 1.505, 11.12, 1.05, 1.18, 0.025, segs=10)
-    B.add_3d_text('PKP_Door_Letters', 'PKP', 1.515, 11.55, 1.65, '-U', 0.18, 0.010, 'PKP_BrassGold')
+    B.cyl('ExtTrim', 'PKP_BrassGold', 1.505, 11.12, 1.05, 1.18, 0.025, segs=12)
+    B.add_greek_pkp('ExtTrim', 'PKP_BrassGold', 1.532, 11.55, 1.65, h=0.20, depth=0.014)
 
     # 2. Upper Raised Central Stone Block (Z = 3.47 .. 7.35, projecting west to U = -0.52!)
     # Punched cleanly for 2 large 2F windows flanking the centered carved Pi Kappa Phi Heraldic Crest Panel!
@@ -994,11 +1192,12 @@ def build_exterior(B):
     add_tudor_window(B, 'U', V_SOUTH, -1, 6.20, 8.75, 0.96, 2.58, south_ops, panes=3, horizontal_bar=True)
     add_tudor_window(B, 'U', V_SOUTH, -1, 6.20, 8.75, 4.42, 6.08, south_ops, panes=2)
     add_punched_wall(B, 'U', V_SOUTH, U_WEST + 0.352, U_STEP, 0.00, Z_EAVE, WALL_T, -1, south_ops)
-    # South Cross-Gable (U = 4.20 .. 10.755, peak U = 7.48, Z = 6.50 .. 10.31) w/ TWIN TALL ATTIC WINDOWS (exact V4!)
+    # South Cross-Gable (U = 4.20 .. 10.755, peak U = 7.48, Z_CG_RIDGE = 9.90) w/ TWIN TALL ATTIC WINDOWS (exact V4!)
+    Z_CG_RIDGE = 9.90
     sg_ops = []
-    add_tudor_window(B, 'U', V_SOUTH, -1, 6.45, 7.28, 7.22, 8.54, sg_ops, panes=1, horizontal_bar=True)
-    add_tudor_window(B, 'U', V_SOUTH, -1, 7.68, 8.51, 7.22, 8.54, sg_ops, panes=1, horizontal_bar=True)
-    add_punched_gable_wall(B, 'U', V_SOUTH, 7.48, 3.18, Z_EAVE, Z_RIDGE - 0.14, WALL_T, -1, sg_ops)
+    add_tudor_window(B, 'U', V_SOUTH, -1, 6.45, 7.28, 7.22, 8.40, sg_ops, panes=1, horizontal_bar=True)
+    add_tudor_window(B, 'U', V_SOUTH, -1, 7.68, 8.51, 7.22, 8.40, sg_ops, panes=1, horizontal_bar=True)
+    add_punched_gable_wall(B, 'U', V_SOUTH, 7.48, 3.16, Z_EAVE, Z_CG_RIDGE - 0.14, WALL_T, -1, sg_ops)
 
     # North Main Wall (V = 23.103, U = 0.00 .. 10.755 — starts at U_WEST+0.352 to seal NW stone corner watertight!)
     north_ops = []
@@ -1008,8 +1207,8 @@ def build_exterior(B):
     add_tudor_window(B, 'U', V_NORTH, +1, 6.20, 8.75, 4.42, 6.08, north_ops, panes=2)
     add_punched_wall(B, 'U', V_NORTH, U_WEST + 0.352, U_STEP, 0.00, Z_EAVE, WALL_T, +1, north_ops)
     ng_ops = []
-    add_tudor_window(B, 'U', V_NORTH, +1, 6.72, 8.24, 7.26, 8.52, ng_ops, panes=2)
-    add_punched_gable_wall(B, 'U', V_NORTH, 7.48, 3.18, Z_EAVE, Z_RIDGE - 0.14, WALL_T, +1, ng_ops)
+    add_tudor_window(B, 'U', V_NORTH, +1, 6.72, 8.24, 7.26, 8.40, ng_ops, panes=2)
+    add_punched_gable_wall(B, 'U', V_NORTH, 7.48, 3.16, Z_EAVE, Z_CG_RIDGE - 0.14, WALL_T, +1, ng_ops)
 
     # =========================================================================
     # 3. STEPPED EAST RESIDENTIAL WING (U = 10.755 .. 16.300, V = 3.124 .. 19.990, Z = 0..9.80 m!)
@@ -1075,16 +1274,16 @@ def build_exterior(B):
     u_ridge = 5.45
     def z_west_roof(u):
         return (Z_EAVE - 0.05) + ((u - u_eave) / (u_ridge - u_eave)) * (Z_RIDGE - (Z_EAVE - 0.05))
-    # 4a. Central Main West Roof Slope (V = 6.65 .. 16.45) — PUNCHED CLEANLY around the 3 Barrel Dormers so daylight enters L3!
-    u_dm_back = 3.55
+    # 4a. Central Main West Roof Slope (V = 6.65 .. 16.45) — PUNCHED CLEANLY around 3 Barrel Dormers (ZERO interior roof intrusion!)
+    u_dm_back = 3.80
     z_dm_back = z_west_roof(u_dm_back)
-    # Upper continuous slope above the 3 dormers (U = 2.90 .. 5.45)
+    # Upper continuous slope above the 3 dormers (U = 3.44 .. 5.45)
     B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
         (u_dm_back, 6.65, z_dm_back), (u_ridge, 6.65, Z_RIDGE),
         (u_ridge, 16.45, Z_RIDGE), (u_dm_back, 16.45, z_dm_back)
     ], thick=0.22)
-    # Lower slope strips strictly between the 3 barrel dormers (12mm clear of dormer cheeks!)
-    for vs0, vs1 in [(6.65, 8.638), (10.262, 10.738), (12.362, 12.838), (14.462, 16.45)]:
+    # Lower slope strips overlapping cleanly 5cm underneath barrel dormer outer eave overhangs (ZERO white corner tabs!)
+    for vs0, vs1 in [(6.65, 8.70), (10.20, 10.80), (12.30, 12.90), (14.40, 16.45)]:
         B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
             (u_eave, vs0, Z_EAVE - 0.05), (u_dm_back, vs0, z_dm_back),
             (u_dm_back, vs1, z_dm_back), (u_eave, vs1, Z_EAVE - 0.05)
@@ -1093,70 +1292,78 @@ def build_exterior(B):
     B.box('ExtTrim', 'PKP_DarkTrim', u_eave + 0.012, -0.010, 6.662, 8.338, Z_EAVE - 0.24, Z_EAVE - 0.12)
     B.box('ExtTrim', 'PKP_DarkTrim', u_eave + 0.012, -0.010, 14.762, 16.438, Z_EAVE - 0.24, Z_EAVE - 0.12)
 
-    # 4b. Twin Steep Front Gables (South: V=-0.32..6.65, North: V=16.45..23.42) mitered cleanly onto main ridge & cross-gable valleys!
-    for v_out, v_in, v_pk in [(V_SOUTH - 0.32, 6.65, 3.325), (V_NORTH + 0.32, 16.45, 19.775)]:
-        if v_out < v_pk:
-            # Exact planar outer slope meeting South Cross-Gable West slope along exact diagonal valley (4.20,-0.32)->(7.48,3.325)!
-            B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-                (u_eave, v_out, Z_EAVE - 0.05), (4.20, v_out, Z_EAVE - 0.05),
-                (7.48, v_pk, Z_RIDGE), (u_eave, v_pk, Z_RIDGE)
-            ], thick=0.22)
-            B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-                (u_eave, v_pk, Z_RIDGE), (u_ridge, v_pk, Z_RIDGE),
-                (u_ridge, v_in, Z_RIDGE), (u_eave, v_in, Z_EAVE - 0.05)
-            ], thick=0.22)
-        else:
-            # Exact planar outer slope meeting North Cross-Gable West slope along exact diagonal valley (4.20,23.42)->(7.48,19.775)!
-            B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-                (u_eave, v_pk, Z_RIDGE), (7.48, v_pk, Z_RIDGE),
-                (4.20, v_out, Z_EAVE - 0.05), (u_eave, v_out, Z_EAVE - 0.05)
-            ], thick=0.22)
-            B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-                (u_eave, v_in, Z_EAVE - 0.05), (u_ridge, v_in, Z_RIDGE),
-                (u_ridge, v_pk, Z_RIDGE), (u_eave, v_pk, Z_RIDGE)
-            ], thick=0.22)
-        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_out, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.04), 0.11, 0.11, segs=6)
-        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_in, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.04), 0.11, 0.11, segs=6)
-        B.rod('ExtRoof', 'PKP_DarkTrim', (u_eave + 0.02, v_pk, Z_RIDGE + 0.04), (7.45, v_pk, Z_RIDGE + 0.04), 0.085, 0.085, segs=6)
-
-    # 4c. South & North Cross-Gable Shingle Roofs (100% Planar Valleys + Watertight Rear Hip-Return Crickets!)
-    # South Cross-Gable (v_face = -0.32, ridge at u = 7.48 running to v_pk = 3.325)
+    # 4b. Twin Steep Front Gables (clean triangular West silhouettes matching V2/V3 — ZERO protruding cross-gable tips!)
+    v_out_s, v_out_n = V_SOUTH - 0.24, V_NORTH + 0.24
+    v_cg_pk_s = v_out_s + ((Z_CG_RIDGE - (Z_EAVE - 0.05)) / (Z_RIDGE - (Z_EAVE - 0.05))) * (3.325 - v_out_s)  # 2.835
+    v_cg_pk_n = v_out_n - ((Z_CG_RIDGE - (Z_EAVE - 0.05)) / (Z_RIDGE - (Z_EAVE - 0.05))) * (v_out_n - 19.775)  # 20.266
+    # South Front Gable: planar outer slope (Quad + exact coplanar Valley Tri) & planar inner slope
+    B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
+        (u_eave, v_out_s, Z_EAVE - 0.05), (4.20, v_out_s, Z_EAVE - 0.05),
+        (u_ridge, 3.325, Z_RIDGE), (u_eave, 3.325, Z_RIDGE)
+    ], thick=0.22)
     B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (4.20, V_SOUTH - 0.32, Z_EAVE - 0.05), (7.48, V_SOUTH - 0.32, Z_RIDGE), (7.48, 3.325, Z_RIDGE)
+        (4.20, v_out_s, Z_EAVE - 0.05), (7.48, v_cg_pk_s, Z_CG_RIDGE), (u_ridge, 3.325, Z_RIDGE)
     ], thick=0.22)
     B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-        (7.48, V_SOUTH - 0.32, Z_RIDGE), (10.95, V_SOUTH - 0.32, Z_EAVE - 0.05),
-        (10.95, V_STEP_S + 0.18, Z_EAVE - 0.05), (7.48, 3.325, Z_RIDGE)
+        (u_eave, 3.325, Z_RIDGE), (u_ridge, 3.325, Z_RIDGE),
+        (u_ridge, 6.65, Z_RIDGE), (u_eave, 6.65, Z_EAVE - 0.05)
     ], thick=0.22)
-    # Planar South Rear Hip-Return Crickets sealing ridge (5.45..7.48, 3.325) down to East back slope & flat roof!
-    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (u_ridge, 3.325, Z_RIDGE), (7.48, 3.325, Z_RIDGE), (8.55, 5.20, Z_FLAT_ROOF + 0.08)
+    # North Front Gable: planar outer slope (Quad + exact coplanar Valley Tri) & planar inner slope
+    B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
+        (u_eave, 19.775, Z_RIDGE), (u_ridge, 19.775, Z_RIDGE),
+        (4.20, v_out_n, Z_EAVE - 0.05), (u_eave, v_out_n, Z_EAVE - 0.05)
     ], thick=0.22)
     B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (7.48, 3.325, Z_RIDGE), (8.55, V_STEP_S, Z_FLAT_ROOF + 0.08), (8.55, 5.20, Z_FLAT_ROOF + 0.08)
-    ], thick=0.22)
-    B.rod('ExtTrim', 'PKP_DarkTrim', (4.20, V_SOUTH - 0.30, Z_EAVE - 0.08), (7.48, V_SOUTH - 0.30, Z_RIDGE + 0.04), 0.10, 0.10, segs=6)
-    B.rod('ExtTrim', 'PKP_DarkTrim', (10.95, V_SOUTH - 0.30, Z_EAVE - 0.08), (7.48, V_SOUTH - 0.30, Z_RIDGE + 0.04), 0.10, 0.10, segs=6)
-    B.rod('ExtRoof', 'PKP_DarkTrim', (7.48, V_SOUTH - 0.30, Z_RIDGE + 0.04), (7.48, 3.30, Z_RIDGE + 0.04), 0.085, 0.085, segs=6)
-
-    # North Cross-Gable (v_face = 23.42, ridge at u = 7.48 running to v_pk = 19.775)
-    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (4.20, V_NORTH + 0.32, Z_EAVE - 0.05), (7.48, 19.775, Z_RIDGE), (7.48, V_NORTH + 0.32, Z_RIDGE)
+        (u_ridge, 19.775, Z_RIDGE), (7.48, v_cg_pk_n, Z_CG_RIDGE), (4.20, v_out_n, Z_EAVE - 0.05)
     ], thick=0.22)
     B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
-        (7.48, 19.775, Z_RIDGE), (10.95, V_STEP_N - 0.18, Z_EAVE - 0.05),
-        (10.95, V_NORTH + 0.32, Z_EAVE - 0.05), (7.48, V_NORTH + 0.32, Z_RIDGE)
+        (u_eave, 16.45, Z_EAVE - 0.05), (u_ridge, 16.45, Z_RIDGE),
+        (u_ridge, 19.775, Z_RIDGE), (u_eave, 19.775, Z_RIDGE)
     ], thick=0.22)
-    # Planar North Rear Hip-Return Crickets sealing ridge (5.45..7.48, 19.775) down to East back slope & flat roof!
+    # Crisp mitered dark-espresso rake bargeboards & front-gable ridge caps stopping cleanly at main ridge U=5.45!
+    for v_out, v_in, v_pk in [(v_out_s, 6.65, 3.325), (v_out_n, 16.45, 19.775)]:
+        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_out, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.01), 0.095, 0.095, segs=6)
+        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_in, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.01), 0.095, 0.095, segs=6)
+        B.rod('ExtRoof', 'PKP_DarkTrim', (u_eave + 0.02, v_pk, Z_RIDGE + 0.02), (u_ridge - 0.02, v_pk, Z_RIDGE + 0.02), 0.080, 0.080, segs=6)
+
+    # 4c. South & North Cross-Gable Shingle Roofs (Z_CG_RIDGE = 9.90 — tucked cleanly behind Front Gables, 100% planar valleys!)
+    # South Cross-Gable
     B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (u_ridge, 19.775, Z_RIDGE), (8.55, 17.90, Z_FLAT_ROOF + 0.08), (7.48, 19.775, Z_RIDGE)
+        (4.20, v_out_s, Z_EAVE - 0.05), (7.48, v_out_s, Z_CG_RIDGE), (7.48, v_cg_pk_s, Z_CG_RIDGE)
+    ], thick=0.22)
+    B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
+        (7.48, v_out_s, Z_CG_RIDGE), (10.95, v_out_s, Z_EAVE - 0.05),
+        (10.95, V_STEP_S + 0.18, Z_EAVE - 0.05), (7.48, v_cg_pk_s, Z_CG_RIDGE)
+    ], thick=0.22)
+    # Planar South Rear Hip-Return Crickets sealing ridge (5.45,3.325,10.45) & (7.48,2.835,9.90) to East slope & flat roof!
+    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
+        (u_ridge, 3.325, Z_RIDGE), (7.48, v_cg_pk_s, Z_CG_RIDGE), (8.55, 5.20, Z_FLAT_ROOF + 0.08)
     ], thick=0.22)
     B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
-        (7.48, 19.775, Z_RIDGE), (8.55, 17.90, Z_FLAT_ROOF + 0.08), (8.55, V_STEP_N, Z_FLAT_ROOF + 0.08)
+        (7.48, v_cg_pk_s, Z_CG_RIDGE), (8.55, V_STEP_S, Z_FLAT_ROOF + 0.08), (8.55, 5.20, Z_FLAT_ROOF + 0.08)
     ], thick=0.22)
-    B.rod('ExtTrim', 'PKP_DarkTrim', (4.20, V_NORTH + 0.30, Z_EAVE - 0.08), (7.48, V_NORTH + 0.30, Z_RIDGE + 0.04), 0.10, 0.10, segs=6)
-    B.rod('ExtTrim', 'PKP_DarkTrim', (10.95, V_NORTH + 0.30, Z_EAVE - 0.08), (7.48, V_NORTH + 0.30, Z_RIDGE + 0.04), 0.10, 0.10, segs=6)
-    B.rod('ExtRoof', 'PKP_DarkTrim', (7.48, 19.80, Z_RIDGE + 0.04), (7.48, V_NORTH + 0.30, Z_RIDGE + 0.04), 0.085, 0.085, segs=6)
+    B.rod('ExtTrim', 'PKP_DarkTrim', (4.20, v_out_s, Z_EAVE - 0.08), (7.48, v_out_s, Z_CG_RIDGE + 0.01), 0.09, 0.09, segs=6)
+    B.rod('ExtTrim', 'PKP_DarkTrim', (10.95, v_out_s, Z_EAVE - 0.08), (7.48, v_out_s, Z_CG_RIDGE + 0.01), 0.09, 0.09, segs=6)
+    B.rod('ExtRoof', 'PKP_DarkTrim', (7.48, v_out_s + 0.015, Z_CG_RIDGE + 0.02), (7.48, v_cg_pk_s - 0.03, Z_CG_RIDGE + 0.02), 0.075, 0.075, segs=6)
+
+    # North Cross-Gable
+    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
+        (4.20, v_out_n, Z_EAVE - 0.05), (7.48, v_cg_pk_n, Z_CG_RIDGE), (7.48, v_out_n, Z_CG_RIDGE)
+    ], thick=0.22)
+    B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
+        (7.48, v_cg_pk_n, Z_CG_RIDGE), (10.95, V_STEP_N - 0.18, Z_EAVE - 0.05),
+        (10.95, v_out_n, Z_EAVE - 0.05), (7.48, v_out_n, Z_CG_RIDGE)
+    ], thick=0.22)
+    # Planar North Rear Hip-Return Crickets sealing ridge (5.45,19.775,10.45) & (7.48,20.266,9.90) to East slope & flat roof!
+    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
+        (u_ridge, 19.775, Z_RIDGE), (8.55, 17.90, Z_FLAT_ROOF + 0.08), (7.48, v_cg_pk_n, Z_CG_RIDGE)
+    ], thick=0.22)
+    B.sloped_tri('ExtRoof', 'PKP_RoofShingle', [
+        (7.48, v_cg_pk_n, Z_CG_RIDGE), (8.55, 17.90, Z_FLAT_ROOF + 0.08), (8.55, V_STEP_N, Z_FLAT_ROOF + 0.08)
+    ], thick=0.22)
+    B.rod('ExtTrim', 'PKP_DarkTrim', (4.20, v_out_n, Z_EAVE - 0.08), (7.48, v_out_n, Z_CG_RIDGE + 0.01), 0.09, 0.09, segs=6)
+    B.rod('ExtTrim', 'PKP_DarkTrim', (10.95, v_out_n, Z_EAVE - 0.08), (7.48, v_out_n, Z_CG_RIDGE + 0.01), 0.09, 0.09, segs=6)
+    B.rod('ExtRoof', 'PKP_DarkTrim', (7.48, v_cg_pk_n + 0.03, Z_CG_RIDGE + 0.02), (7.48, v_out_n - 0.015, Z_CG_RIDGE + 0.02), 0.075, 0.075, segs=6)
 
     # 4d. East Sloped Shingle Back Transition (U = 5.45 -> 8.55, Z = 10.45 -> 9.48) + Flat Light-Gray EPDM Rear Roof Deck!
     B.sloped_slab('ExtRoof', 'PKP_RoofShingle', [
@@ -1164,21 +1371,21 @@ def build_exterior(B):
         (8.55, V_STEP_N, Z_FLAT_ROOF + 0.08), (u_ridge, V_STEP_N, Z_RIDGE)
     ], thick=0.22)
     # Continuous dark ridge cap along Main N-S Ridge (12mm inset from roof ends!)
-    B.box('ExtRoof', 'PKP_DarkTrim', u_ridge - 0.14, u_ridge + 0.14, 3.325, 19.775, Z_RIDGE - 0.015, Z_RIDGE + 0.12)
+    B.box('ExtRoof', 'PKP_DarkTrim', u_ridge - 0.14, u_ridge + 0.14, 3.325, 19.775, Z_RIDGE - 0.015, Z_RIDGE + 0.10)
     # Flat Light-Gray EPDM Rear Roof Deck (12mm clear of sloped back shingle edge & sealed cleanly to stone parapets!)
     B.box('ExtRoof', 'PKP_FlatRoofEPDM', 8.562, U_EAST - 0.36, V_STEP_S + 0.36, V_STEP_N - 0.36, Z_CEIL_L3 + 0.08, Z_FLAT_ROOF)
     # Exact Rooftop Mechanical Units (w/ top fan grilles!) & White Vent Stacks visible on Esri aerial (A1)!
     for rv in (10.6, 12.5):
         B.box('ExtRoof', 'PKP_Charcoal', 9.4, 11.3, rv - 0.65, rv + 0.65, Z_FLAT_ROOF + 0.008, Z_FLAT_ROOF + 0.72)
         B.box('ExtRoof', 'PKP_SilverMetal', 9.5, 11.2, rv - 0.55, rv + 0.55, Z_FLAT_ROOF + 0.728, Z_FLAT_ROOF + 0.78)
-        B.cyl('ExtRoof', 'PKP_Charcoal', 10.35, rv, Z_FLAT_ROOF + 0.786, Z_FLAT_ROOF + 0.84, 0.38, segs=16)
+        B.cyl('ExtRoof', 'PKP_Charcoal', 10.35, rv, Z_FLAT_ROOF + 0.786, Z_FLAT_ROOF + 0.84, 0.38, segs=18)
     for su, sv in [(11.4, 15.2), (12.2, 15.6), (11.6, 16.5), (12.8, 16.2), (13.4, 15.5)]:
-        B.cyl('ExtRoof', 'PKP_WhitePorcelain', su, sv, Z_FLAT_ROOF + 0.008, Z_FLAT_ROOF + 0.92, 0.11, segs=12)
+        B.cyl('ExtRoof', 'PKP_WhitePorcelain', su, sv, Z_FLAT_ROOF + 0.008, Z_FLAT_ROOF + 0.92, 0.11, segs=14)
     B.box('ExtRoof', 'PKP_SilverMetal', 13.6, 14.9, 8.6, 9.9, Z_FLAT_ROOF + 0.008, Z_FLAT_ROOF + 0.34)  # Roof access hatch!
 
-    # 4e. THREE Iconic Limestone-Faced Barrel-Topped Central West Roof Dormers (merging cleanly at u_back=3.56!)
+    # 4e. THREE Iconic Limestone-Faced Barrel-Topped Central West Roof Dormers (merging cleanly at u_back=3.64!)
     for dvc in (9.45, 11.55, 13.65):
-        add_barrel_dormer(B, dvc, u_front=-0.04, u_back=3.56, z_base=7.372, z_eave=8.68, z_crown=9.12)
+        add_barrel_dormer(B, dvc, u_front=-0.04, u_back=3.64, z_base=7.372, z_eave=8.68, z_crown=9.12)
 
 
 # ---------------------------------------------------------------------------
@@ -1264,76 +1471,112 @@ def add_ceiling_light(B, cu, cv, z_ceil, radius=0.16, style='flush'):
         B.cyl('IntLight', 'PKP_WarmGlow', cu, cv, z_ceil - 0.088, z_ceil - 0.058, radius, segs=14)
 
 
+def add_bankers_lamp(B, cu, cv, z_base, yaw_deg=0.0):
+    """Classic brass banker's lamp w/ stepped round base, curved brass gooseneck & horizontal emerald-glass shade."""
+    a = math.radians(yaw_deg)
+    ca, sa = math.cos(a), math.sin(a)
+    def pt(lu, lv, lz):
+        return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, z_base + lz)
+    B.cyl('IntLight', 'PKP_BrassGold', cu, cv, z_base + 0.008, z_base + 0.030, 0.072, segs=16)
+    B.cyl('IntLight', 'PKP_BrassGold', cu, cv, z_base + 0.032, z_base + 0.048, 0.048, segs=14)
+    B.rod('IntLight', 'PKP_BrassGold', pt(0.0, 0.0, 0.048), pt(0.0, -0.02, 0.25), 0.011, 0.010, segs=10)
+    B.rod('IntLight', 'PKP_BrassGold', pt(0.0, -0.02, 0.25), pt(0.0, 0.02, 0.30), 0.010, 0.009, segs=10)
+    # Classic horizontal emerald-glass banker's shade + glowing bulb underneath
+    B.rod('IntLight', 'PKP_EmeraldGlass', pt(-0.105, 0.02, 0.295), pt(0.105, 0.02, 0.295), 0.056, 0.056, segs=14)
+    B.rod('IntLight', 'PKP_WarmGlow', pt(-0.075, 0.02, 0.268), pt(0.075, 0.02, 0.268), 0.022, 0.022, segs=10)
+
+
 def add_wooden_chair(B, cu, cv, zf, yaw_deg=0.0, mat='PKP_Oak', pad_mat='PKP_LeatherBrown'):
-    """Sculpted dining / study chair with 4 tapered legs, seat pad, connected side stiles & contoured backrest."""
+    """Contoured dining / study chair w/ tapered legs, apron rails, plush seat pad & gently reclined slatted backrest."""
     a = math.radians(yaw_deg)
     ca, sa = math.cos(a), math.sin(a)
     def pt(lu, lv, lz):
         return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, zf + lz)
+    # 4 subtly splayed tapered legs
     for lu in (-0.19, 0.19):
         for lv in (-0.19, 0.19):
-            B.rod('IntFurn', mat, pt(lu, lv, 0.018), pt(lu, lv, 0.44), 0.020, 0.018, segs=8)
-    B.rbox('IntFurn', mat, cu, cv, zf + 0.455, 0.44, 0.44, 0.032, yaw_deg)
-    B.rbox('IntFurn', pad_mat, cu, cv, zf + 0.494, 0.40, 0.40, 0.028, yaw_deg)
+            B.rod('IntFurn', mat, pt(lu * 1.06, lv * 1.06, 0.018), pt(lu, lv, 0.44), 0.017, 0.021, segs=10)
+    # Under-seat apron rails
+    for lv in (-0.18, 0.18):
+        B.rod('IntFurn', mat, pt(-0.18, lv, 0.41), pt(0.18, lv, 0.41), 0.015, 0.015, segs=8)
     for lu in (-0.18, 0.18):
-        B.rod('IntFurn', mat, pt(lu, -0.19, 0.472), pt(lu, -0.22, 0.88), 0.019, 0.016, segs=8)
-    for lz in (0.64, 0.82):
-        bu, bv, bz = pt(0.0, -0.21, lz)
-        B.rbox('IntFurn', mat, bu, bv, bz, 0.36, 0.034, 0.095, yaw_deg)
+        B.rod('IntFurn', mat, pt(lu, -0.18, 0.41), pt(lu, 0.18, 0.41), 0.015, 0.015, segs=8)
+    # Beveled seat frame + softly rounded upholstered seat cushion
+    B.rbox('IntFurn', mat, cu, cv, zf + 0.455, 0.44, 0.44, 0.032, yaw_deg)
+    pcx, pcy, _ = pt(0.0, 0.015, 0.0)
+    B.rbox('IntFurn', pad_mat, pcx, pcy, zf + 0.498, 0.38, 0.34, 0.034, yaw_deg)
+    B.rod('IntFurn', pad_mat, pt(-0.185, 0.185, 0.498), pt(0.185, 0.185, 0.498), 0.017, 0.017, segs=10)
+    # Gently reclined tapered backrest stiles (10 deg tilt) + 3 contoured horizontal lumbar/crest rails
+    for lu in (-0.18, 0.18):
+        B.rod('IntFurn', mat, pt(lu, -0.19, 0.472), pt(lu, -0.265, 0.89), 0.020, 0.016, segs=10)
+    for lz, l_back, rad_r in [(0.60, -0.215, 0.024), (0.72, -0.236, 0.024), (0.85, -0.258, 0.030)]:
+        B.rod('IntFurn', mat, pt(-0.17, l_back, lz), pt(0.17, l_back, lz), rad_r, rad_r, segs=10)
 
 
 def add_chesterfield_sofa(B, cu, cv, zf, length=2.05, yaw_deg=0.0, mat='PKP_LeatherBrown'):
-    """Sculpted rolled-arm tufted leather Tudor Chesterfield sofa / club armchair with cylindrical bolsters & turned feet."""
+    """Plush smooth-rolled leather Tudor Chesterfield sofa / club armchair w/ welded cylindrical bolsters & walnut bun feet."""
     a = math.radians(yaw_deg)
     ca, sa = math.cos(a), math.sin(a)
     def loc(lu, lv, lz):
         return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, zf + lz)
     hl = length / 2.0
-    for lu in (-hl + 0.10, hl - 0.10):
+    for lu in (-hl + 0.12, hl - 0.12):
         for lv in (-0.34, 0.34):
             fx, fy, _ = loc(lu, lv, 0.0)
-            B.cyl('IntFurn', 'PKP_Walnut', fx, fy, zf + 0.018, zf + 0.11, 0.036, segs=10)
-    B.rbox('IntFurn', mat, cu, cv, zf + 0.21, length - 0.06, 0.82, 0.17, yaw_deg)
+            B.cyl('IntFurn', 'PKP_Walnut', fx, fy, zf + 0.018, zf + 0.11, 0.042, segs=14)
+    # Exposed dark-walnut base plinth + leather seat deck
+    B.rbox('IntFurn', 'PKP_Walnut', cu, cv, zf + 0.135, length - 0.08, 0.80, 0.045, yaw_deg)
+    B.rbox('IntFurn', mat, cu, cv, zf + 0.235, length - 0.06, 0.80, 0.145, yaw_deg)
     n_cush = 3 if length > 1.5 else 1
-    cw = (length - 0.34) / n_cush
+    cw = (length - 0.38) / n_cush
     for k in range(n_cush):
-        lu = -hl + 0.17 + cw * (k + 0.5)
-        cx, cy, cz = loc(lu, 0.06, 0.37)
-        B.rbox('IntFurn', mat, cx, cy, cz, cw - 0.028, 0.62, 0.125, yaw_deg)
-    # Sculpted backrest + smooth cylindrical rolled leather top bolster!
-    bx, by, bz = loc(0.0, -0.31, 0.54)
-    B.rbox('IntFurn', mat, bx, by, bz, length - 0.08, 0.18, 0.44, yaw_deg)
-    B.rod('IntFurn', mat, loc(-hl + 0.04, -0.31, 0.77), loc(hl - 0.04, -0.31, 0.77), 0.105, 0.105, segs=12)
-    # Sculpted side arms + smooth cylindrical rolled leather armrest bolsters!
+        lu = -hl + 0.19 + cw * (k + 0.5)
+        cx, cy, cz = loc(lu, 0.06, 0.375)
+        B.rbox('IntFurn', mat, cx, cy, cz, cw - 0.032, 0.58, 0.115, yaw_deg)
+        # Plush smooth bullnose front cushion roll!
+        B.rod('IntFurn', mat, loc(lu - cw * 0.44, 0.35, 0.375), loc(lu + cw * 0.44, 0.35, 0.375), 0.062, 0.062, segs=16)
+    # Plush leather backrest + large smooth welded rolled top bolster (20 segs!)
+    bx, by, bz = loc(0.0, -0.31, 0.53)
+    B.rbox('IntFurn', mat, bx, by, bz, length - 0.14, 0.18, 0.40, yaw_deg)
+    B.rod('IntFurn', mat, loc(-hl + 0.07, -0.31, 0.74), loc(hl - 0.07, -0.31, 0.74), 0.115, 0.115, segs=20)
+    # Smooth scrolled rolled-arm bolsters (20 segs, seamlessly blending into backrest!)
     for sgn in (-1, 1):
-        ax, ay, az = loc(sgn * (hl - 0.095), 0.04, 0.44)
-        B.rbox('IntFurn', mat, ax, ay, az, 0.15, 0.70, 0.26, yaw_deg)
-        B.rod('IntFurn', mat, loc(sgn * (hl - 0.095), -0.30, 0.59), loc(sgn * (hl - 0.095), 0.39, 0.59), 0.095, 0.095, segs=12)
+        ax, ay, az = loc(sgn * (hl - 0.10), 0.04, 0.42)
+        B.rbox('IntFurn', mat, ax, ay, az, 0.16, 0.70, 0.24, yaw_deg)
+        B.rod('IntFurn', mat, loc(sgn * (hl - 0.10), -0.32, 0.58), loc(sgn * (hl - 0.10), 0.38, 0.58), 0.105, 0.105, segs=20)
 
 
 def add_fireplace(B, u_back, vc, zf):
-    """Carved Indiana Limestone Tudor Chapter Fireplace w/ hearth, firebox, glowing logs, oak mantel & Pi Kappa Phi crest."""
+    """Carved Indiana Limestone Tudor Chapter Fireplace w/ wrought-iron grate, brass andirons, glowing amber logs & Π Κ Φ crest."""
     B.box('IntFurn', 'PKP_LimestoneTrim', u_back - 1.05, u_back - 0.02, vc - 1.28, vc + 1.28, zf + 0.018, zf + 0.14)
     B.box('IntFurn', 'PKP_AshlarStone', u_back - 0.68, u_back - 0.02, vc - 1.15, vc - 0.58, zf + 0.148, zf + 1.07)
     B.box('IntFurn', 'PKP_AshlarStone', u_back - 0.68, u_back - 0.02, vc + 0.58, vc + 1.15, zf + 0.148, zf + 1.07)
     B.box('IntFurn', 'PKP_LimestoneTrim', u_back - 0.72, u_back - 0.02, vc - 1.18, vc + 1.18, zf + 1.08, zf + 1.48)
     B.box('IntFurn', 'PKP_Charcoal', u_back - 0.16, u_back - 0.02, vc - 0.56, vc + 0.56, zf + 0.148, zf + 1.06)
-    B.box('IntFurn', 'PKP_DarkBronze', u_back - 0.52, u_back - 0.20, vc - 0.42, vc + 0.42, zf + 0.158, zf + 0.22)
-    B.rod('IntFurn', 'PKP_DarkWood', (u_back - 0.36, vc - 0.36, zf + 0.27), (u_back - 0.34, vc + 0.34, zf + 0.29), 0.055, 0.050, segs=10)
-    B.rod('IntFurn', 'PKP_DarkWood', (u_back - 0.32, vc - 0.28, zf + 0.36), (u_back - 0.40, vc + 0.28, zf + 0.34), 0.048, 0.044, segs=10)
-    # Sculpted glowing ember bed + tapered flickering flame tongues nestled over crossed walnut logs!
-    B.box('IntFurn', 'PKP_FireGlow', u_back - 0.42, u_back - 0.24, vc - 0.28, vc + 0.28, zf + 0.228, zf + 0.30)
-    for fv, fh, fr in [(vc - 0.16, 0.26, 0.06), (vc - 0.04, 0.36, 0.075), (vc + 0.08, 0.32, 0.068), (vc + 0.18, 0.22, 0.05)]:
-        B.rod('IntFurn', 'PKP_FireGlow', (u_back - 0.34, fv, zf + 0.30), (u_back - 0.35, fv + 0.01, zf + 0.30 + fh), fr, 0.008, segs=8)
+    # Wrought-iron fireplace grate w/ raised front fire-bars & twin brass ball-top andirons!
+    B.box('IntFurn', 'PKP_DarkBronze', u_back - 0.52, u_back - 0.20, vc - 0.44, vc + 0.44, zf + 0.160, zf + 0.21)
+    for gv in np.linspace(vc - 0.38, vc + 0.38, 7):
+        B.rod('IntFurn', 'PKP_DarkBronze', (u_back - 0.52, gv, zf + 0.21), (u_back - 0.54, gv, zf + 0.36), 0.012, 0.010, segs=8)
+    for av in (vc - 0.48, vc + 0.48):
+        B.cyl('IntFurn', 'PKP_BrassGold', u_back - 0.60, av, zf + 0.148, zf + 0.44, 0.024, segs=12)
+        B.cyl('IntFurn', 'PKP_BrassGold', u_back - 0.60, av, zf + 0.445, zf + 0.52, 0.046, segs=14)
+    # Deep glowing amber ember bed + realistic stacked charred split walnut logs (zero white cones!)
+    B.box('IntFurn', 'PKP_FireGlow', u_back - 0.46, u_back - 0.22, vc - 0.34, vc + 0.34, zf + 0.218, zf + 0.275)
+    B.rod('IntFurn', 'PKP_DarkWood', (u_back - 0.38, vc - 0.36, zf + 0.29), (u_back - 0.34, vc + 0.36, zf + 0.31), 0.062, 0.054, segs=12)
+    B.rod('IntFurn', 'PKP_DarkWood', (u_back - 0.28, vc - 0.32, zf + 0.35), (u_back - 0.40, vc + 0.30, zf + 0.33), 0.056, 0.050, segs=12)
+    B.rod('IntFurn', 'PKP_DarkWood', (u_back - 0.36, vc - 0.22, zf + 0.41), (u_back - 0.30, vc + 0.24, zf + 0.44), 0.048, 0.042, segs=12)
+    # Subtle low glowing ember coal nuggets nestled between the logs
+    for ev, ez in [(vc - 0.16, 0.34), (vc + 0.02, 0.36), (vc + 0.18, 0.33)]:
+        B.cyl('IntFurn', 'PKP_FireGlow', u_back - 0.34, ev, zf + ez - 0.03, zf + ez + 0.03, 0.045, segs=10)
     B.box('IntFurn', 'PKP_Walnut', u_back - 0.82, u_back - 0.02, vc - 1.26, vc + 1.26, zf + 1.49, zf + 1.62)
     B.box('IntFurn', 'PKP_Walnut', u_back - 0.52, u_back - 0.02, vc - 1.08, vc + 1.08, zf + 1.63, zf + 3.16)
-    B.box('IntFurn', 'PKP_PiKappBlue', u_back - 0.565, u_back - 0.532, vc - 0.44, vc + 0.44, zf + 1.98, zf + 2.86)
-    B.box('IntFurn', 'PKP_BrassGold', u_back - 0.595, u_back - 0.574, vc - 0.36, vc + 0.36, zf + 2.08, zf + 2.76)
-    B.box('IntFurn', 'PKP_PiKappBlue', u_back - 0.620, u_back - 0.604, vc - 0.28, vc + 0.28, zf + 2.16, zf + 2.68)
-    B.add_3d_text('PKP_Mantel_Letters', 'PKP', u_back - 0.638, vc, zf + 2.42, '-U', 0.20, 0.008, 'PKP_BrassGold')
+    B.box('IntFurn', 'PKP_PiKappBlue', u_back - 0.565, u_back - 0.532, vc - 0.48, vc + 0.48, zf + 1.98, zf + 2.86)
+    B.box('IntFurn', 'PKP_BrassGold', u_back - 0.595, u_back - 0.574, vc - 0.40, vc + 0.40, zf + 2.08, zf + 2.76)
+    B.box('IntFurn', 'PKP_PiKappBlue', u_back - 0.620, u_back - 0.604, vc - 0.32, vc + 0.32, zf + 2.16, zf + 2.68)
+    B.add_greek_pkp('IntFurn', 'PKP_BrassGold', u_back - 0.628, vc, zf + 2.42, h=0.20, depth=0.014)
     for sv in (vc - 0.85, vc + 0.85):
-        B.cyl('IntLight', 'PKP_BrassGold', u_back - 0.58, sv, zf + 2.15, zf + 2.34, 0.04, segs=10)
-        B.cyl('IntLight', 'PKP_WarmGlow', u_back - 0.58, sv, zf + 2.35, zf + 2.50, 0.055, segs=10)
+        B.cyl('IntLight', 'PKP_BrassGold', u_back - 0.58, sv, zf + 2.15, zf + 2.34, 0.04, segs=12)
+        B.cyl('IntLight', 'PKP_WarmGlow', u_back - 0.58, sv, zf + 2.35, zf + 2.50, 0.055, segs=14)
 
 
 def add_bookcase(B, cu, cv, zf, length=1.80, height=2.35, yaw_deg=0.0):
@@ -1424,41 +1667,56 @@ def add_dorm_bed(B, cu, cv, zf, yaw_deg=0.0, bunk=False, blanket_mat='PKP_PiKapp
     levels = [0.42, 1.34] if bunk else [0.42]
     for zb in levels:
         B.rbox('IntFurn', 'PKP_Oak', cu, cv, zf + zb, L - 0.04, W - 0.04, 0.09, yaw_deg)
-        B.rbox('IntFurn', 'PKP_WhiteLinen', cu, cv, zf + zb + 0.125, L - 0.10, W - 0.10, 0.135, yaw_deg)
-        bx, by, bz = loc(0.24, 0.0, zb + 0.222)
-        B.rbox('IntFurn', blanket_mat, bx, by, bz, L * 0.62, W - 0.10, 0.032, yaw_deg)
-        px, py, pz = loc(-hl + 0.26, 0.0, zb + 0.248)
-        B.rbox('IntFurn', 'PKP_WhiteLinen', px, py, pz, 0.36, W - 0.26, 0.088, yaw_deg)
+        B.rbox('IntFurn', 'PKP_WhiteLinen', cu, cv, zf + zb + 0.125, L - 0.10, W - 0.10, 0.132, yaw_deg)
+        bx, by, bz = loc(0.22, 0.0, zb + 0.216)
+        B.rbox('IntFurn', blanket_mat, bx, by, bz, L * 0.64, W - 0.09, 0.036, yaw_deg)
+        # Folded crisp gold/cream accent throw blanket at foot of bed (7mm clear of blanket!)
+        fx, fy, fz = loc(hl - 0.24, 0.0, zb + 0.251)
+        B.rbox('IntFurn', 'PKP_PiKappGold', fx, fy, fz, 0.26, W - 0.08, 0.020, yaw_deg)
+        # Softly sculpted plump rounded pillow (twin welded smooth bolster rolls strictly clear of mattress!)
+        B.rod('IntFurn', 'PKP_WhiteLinen', loc(-hl + 0.26, -W * 0.32, zb + 0.270), loc(-hl + 0.26, W * 0.32, zb + 0.270), 0.070, 0.070, segs=16)
+        B.rod('IntFurn', 'PKP_WhiteLinen', loc(-hl + 0.35, -W * 0.30, zb + 0.258), loc(-hl + 0.35, W * 0.30, zb + 0.258), 0.056, 0.056, segs=14)
     if bunk:
         # Integrated vertical bunk access ladder on front side
         for du in (-0.20, 0.20):
-            B.rod('IntFurn', 'PKP_Oak', loc(du, hw + 0.02, 0.02), loc(du, hw + 0.02, 1.65), 0.018, 0.018, segs=8)
+            B.rod('IntFurn', 'PKP_Oak', loc(du, hw + 0.02, 0.02), loc(du, hw + 0.02, 1.65), 0.018, 0.018, segs=10)
         for rz in (0.38, 0.72, 1.06, 1.40):
-            B.rod('IntFurn', 'PKP_Oak', loc(-0.19, hw + 0.02, rz), loc(0.19, hw + 0.02, rz), 0.014, 0.014, segs=8)
+            B.rod('IntFurn', 'PKP_Oak', loc(-0.19, hw + 0.02, rz), loc(0.19, hw + 0.02, rz), 0.014, 0.014, segs=10)
 
 
 def add_study_desk(B, cu, cv, zf, yaw_deg=0.0):
-    """Collegiate oak study desk w/ drawer pedestal, widescreen monitor, brass banker's lamp & chair."""
+    """Collegiate oak study desk w/ drawer pulls, stand-mounted dark-bezel monitor, keyboard, mouse, banker's lamp & chair."""
     a = math.radians(yaw_deg)
     ca, sa = math.cos(a), math.sin(a)
     def loc(lu, lv, lz):
         return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, zf + lz)
-    # Drawer pedestal (right side) + left slab leg + desktop
+    # Drawer pedestal (right side) w/ 3 brass drawer pulls + left slab leg + desktop
     dx, dy, dz = loc(0.36, 0.0, 0.365)
     B.rbox('IntFurn', 'PKP_Oak', dx, dy, dz, 0.42, 0.56, 0.69, yaw_deg)
+    for pz in (0.20, 0.40, 0.58):
+        B.rod('IntFurn', 'PKP_BrassGold', loc(0.28, 0.292, pz), loc(0.44, 0.292, pz), 0.010, 0.010, segs=8)
     lx, ly, lz = loc(-0.52, 0.0, 0.365)
     B.rbox('IntFurn', 'PKP_Oak', lx, ly, lz, 0.055, 0.56, 0.69, yaw_deg)
     B.rbox('IntFurn', 'PKP_Oak', cu, cv, zf + 0.735, 1.18, 0.62, 0.038, yaw_deg)
-    # Monitor stand & luminous screen (strictly 10mm clear of bezel!)
-    mx, my, mz = loc(-0.08, -0.14, 0.96)
-    B.rbox('IntFurn', 'PKP_Charcoal', mx, my, mz, 0.52, 0.034, 0.31, yaw_deg)
-    sx, sy, sz = loc(-0.08, -0.105, 0.96)
-    B.rbox('IntFurn', 'PKP_Screen', sx, sy, sz, 0.48, 0.012, 0.27, yaw_deg)
-    # Brass banker's desk lamp (strictly 10mm above desktop!)
-    bx, by, _ = loc(0.36, -0.16, 0.0)
-    B.cyl('IntLight', 'PKP_BrassGold', bx, by, zf + 0.764, zf + 0.96, 0.018, segs=8)
-    B.cyl('IntLight', 'PKP_PoolFelt', bx, by, zf + 0.968, zf + 1.03, 0.085, segs=12)
-    # Paired wooden study chair tucked cleanly in front
+    # Monitor oval stand base, neck, dark bezel & detailed UI screen (strictly disjoint >=8mm!)
+    bsx, bsy, bsz = loc(-0.08, -0.15, 0.770)
+    B.rbox('IntFurn', 'PKP_Charcoal', bsx, bsy, bsz, 0.20, 0.14, 0.014, yaw_deg)
+    B.rod('IntFurn', 'PKP_Charcoal', loc(-0.08, -0.17, 0.780), loc(-0.08, -0.15, 0.94), 0.018, 0.016, segs=10)
+    mx, my, mz = loc(-0.08, -0.14, 0.99)
+    B.rbox('IntFurn', 'PKP_Charcoal', mx, my, mz, 0.54, 0.028, 0.32, yaw_deg)
+    sx, sy, sz = loc(-0.08, -0.114, 0.99)
+    B.rbox('IntFurn', 'PKP_Screen', sx, sy, sz, 0.50, 0.008, 0.28, yaw_deg)
+    # Slim mechanical keyboard + mouse pad + ergonomic mouse in front of monitor!
+    kx, ky, kz = loc(-0.10, 0.09, 0.770)
+    B.rbox('IntFurn', 'PKP_Charcoal', kx, ky, kz, 0.36, 0.13, 0.014, yaw_deg)
+    mpx, mpy, mpz = loc(0.20, 0.10, 0.764)
+    B.rbox('IntFurn', 'PKP_PiKappBlue', mpx, mpy, mpz, 0.16, 0.18, 0.004, yaw_deg)
+    msx, msy, msz = loc(0.20, 0.10, 0.782)
+    B.rbox('IntFurn', 'PKP_Charcoal', msx, msy, msz, 0.06, 0.10, 0.020, yaw_deg)
+    # Classic brass & emerald-glass banker's desk lamp!
+    bx, by, _ = loc(0.38, -0.15, 0.0)
+    add_bankers_lamp(B, bx, by, zf + 0.754, yaw_deg=yaw_deg)
+    # Paired contoured wooden study chair tucked cleanly in front
     cx, cy, _ = loc(-0.08, 0.46, 0.0)
     add_wooden_chair(B, cx, cy, zf, yaw_deg=yaw_deg + 180.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
 
@@ -1481,6 +1739,15 @@ def add_dorm_suite_furniture(B, u0, u1, v0, v1, zf, z_ceil, door_side='E', bunk=
     # Warm rug inset in room center (strictly 6mm above floor & 7mm below furniture legs!)
     B.box('IntFloor', 'PKP_CrimsonRug', cu - min(0.85, du * 0.24), cu + min(0.85, du * 0.24),
           cv - min(0.75, dv * 0.22), cv + min(0.75, dv * 0.22), zf + 0.006, zf + 0.011)
+    # Continuous dark-wood baseboards along the 3 solid non-door walls of every residential suite (12mm clear of wall faces!)
+    if door_side != 'W':
+        B.box('IntTrim', 'PKP_DarkWood', u0 + 0.048, u0 + 0.068, v0 + 0.08, v1 - 0.08, zf + 0.014, zf + 0.12)
+    if door_side != 'E':
+        B.box('IntTrim', 'PKP_DarkWood', u1 - 0.068, u1 - 0.048, v0 + 0.08, v1 - 0.08, zf + 0.014, zf + 0.12)
+    if door_side != 'S':
+        B.box('IntTrim', 'PKP_DarkWood', u0 + 0.08, u1 - 0.08, v0 + 0.048, v0 + 0.068, zf + 0.014, zf + 0.12)
+    if door_side != 'N':
+        B.box('IntTrim', 'PKP_DarkWood', u0 + 0.08, u1 - 0.08, v1 - 0.068, v1 - 0.048, zf + 0.014, zf + 0.12)
     add_ceiling_light(B, cu, cv, z_ceil, radius=0.16, style='flush')
     if du >= dv:
         bed_v = v0 + 0.56 if door_side != 'S' else v1 - 0.56
@@ -1506,30 +1773,91 @@ def add_dorm_suite_furniture(B, u0, u1, v0, v1, zf, z_ceil, door_side='E', bunk=
 
 
 def add_gang_bathroom(B, u0, u1, v0, v1, zf, z_ceil):
-    """Full tiled residential brothers' gang bathroom: 4-sink granite vanity + mirror, 2 toilet stalls & 2 tiled glass showers."""
+    """Full tiled brothers' gang bathroom: subway-tile wainscot, 3 recessed porcelain sink basins w/ gooseneck faucets,
+    vanity cabinet doors/pulls, floor-mounted toilet stalls w/ pilasters, headrail & hinged doors, and glass walk-in shower."""
     # Ceramic tile floor (disjoint 8mm above structural slab & 12mm below vanity!)
     B.box('IntFloor', 'PKP_BathTile', u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, zf - 0.008, zf)
     add_ceiling_light(B, 0.5 * (u0 + u1), 0.5 * (v0 + v1), z_ceil, radius=0.18, style='flush')
-    # South Wall: 3-Sink Granite Vanity Counter + Reflective Chrome-Framed Mirror + Porcelain Basins & Arched Faucets
-    B.box('IntFurn', 'PKP_Oak', u0 + 0.25, u1 - 0.35, v0 + 0.06, v0 + 0.60, zf + 0.016, zf + 0.80)
-    B.box('IntFurn', 'PKP_Granite', u0 + 0.22, u1 - 0.32, v0 + 0.05, v0 + 0.64, zf + 0.808, zf + 0.855)
-    B.box('IntFurn', 'PKP_Stainless', u0 + 0.24, u1 - 0.34, v0 + 0.04, v0 + 0.056, zf + 1.03, zf + 2.04)
-    B.box('IntFurn', 'PKP_Mirror', u0 + 0.28, u1 - 0.38, v0 + 0.062, v0 + 0.072, zf + 1.07, zf + 2.00)
-    for su in np.linspace(u0 + 0.65, u1 - 0.72, 3):
-        B.cyl('IntFurn', 'PKP_WhitePorcelain', su, v0 + 0.36, zf + 0.862, zf + 0.888, 0.20, segs=18)
-        B.cyl('IntFurn', 'PKP_Charcoal', su, v0 + 0.36, zf + 0.892, zf + 0.896, 0.032, segs=10)
-        B.cyl('IntFurn', 'PKP_Stainless', su, v0 + 0.14, zf + 0.862, zf + 1.02, 0.016, segs=10)
-        B.rod('IntFurn', 'PKP_Stainless', (su, v0 + 0.14, zf + 1.02), (su, v0 + 0.26, zf + 0.99), 0.012, 0.010, segs=8)
-    # North Wall: 2 Private Toilet Stalls (West half) + 2 Tiled Walk-in Glass Shower Stalls (East half)
-    for div_u in (u0 + 0.20, u0 + 1.15, u0 + 2.10, u1 - 0.12):
-        B.box('IntWall', 'PKP_Charcoal', div_u - 0.025, div_u + 0.025, v1 - 1.15, v1 - 0.06, zf + 0.18, zf + 2.05)
-    for tu in (u0 + 0.68, u0 + 1.62):
-        B.cyl('IntFurn', 'PKP_WhitePorcelain', tu, v1 - 0.45, zf + 0.012, zf + 0.42, 0.18, segs=12)
-        B.box('IntFurn', 'PKP_WhitePorcelain', tu - 0.20, tu + 0.20, v1 - 0.24, v1 - 0.06, zf + 0.425, zf + 0.84)
-    # Walk-in Shower Curb, Glass Door & Stainless Showerhead
-    B.box('IntFurn', 'PKP_WhitePorcelain', u0 + 2.14, u1 - 0.16, v1 - 1.18, v1 - 1.06, zf + 0.012, zf + 0.14)
-    B.box('IntFurn', 'PKP_IntGlass', u0 + 2.16, u1 - 0.18, v1 - 1.14, v1 - 1.12, zf + 0.148, zf + 2.08)
-    B.cyl('IntFurn', 'PKP_Stainless', 0.5 * (u0 + 2.14 + u1 - 0.16), v1 - 0.16, zf + 1.98, zf + 2.04, 0.075, segs=10)
+    # Glazed white ceramic subway-tile wall wainscot (Z = zf+0.014 .. zf+1.26) + marble bullnose cap rail (10mm clear of wall plaster!)
+    B.box('IntTrim', 'PKP_SubwayTile', u0 + 0.055, u1 - 0.055, v0 + 0.042, v0 + 0.062, zf + 0.014, zf + 1.24)
+    B.box('IntTrim', 'PKP_SubwayTile', u0 + 0.055, u1 - 0.055, v1 - 0.062, v1 - 0.042, zf + 0.014, zf + 1.24)
+    B.box('IntTrim', 'PKP_SubwayTile', u1 - 0.045, u1 - 0.025, v0 + 0.068, v1 - 0.068, zf + 0.014, zf + 1.24)
+    B.box('IntTrim', 'PKP_LimestoneTrim', u0 + 0.055, u1 - 0.055, v0 + 0.042, v0 + 0.072, zf + 1.248, zf + 1.288)
+    B.box('IntTrim', 'PKP_LimestoneTrim', u0 + 0.055, u1 - 0.055, v1 - 0.072, v1 - 0.042, zf + 1.248, zf + 1.288)
+    B.box('IntTrim', 'PKP_LimestoneTrim', u1 - 0.055, u1 - 0.025, v0 + 0.078, v1 - 0.078, zf + 1.248, zf + 1.288)
+
+    # South Wall: 3-Sink Granite Vanity w/ recessed toe-kick, 6 oak cabinet doors & chrome pulls, PUNCHED granite top & REAL recessed porcelain bowls!
+    vu0, vu1 = u0 + 0.25, u1 - 0.30
+    # Recessed dark toe-kick + oak cabinet carcass (stops at zf+0.70 under bowls so recessed bowls dip cleanly down!)
+    B.box('IntFurn', 'PKP_DarkWood', vu0 + 0.02, vu1 - 0.02, v0 + 0.072, v0 + 0.52, zf + 0.014, zf + 0.11)
+    B.box('IntFurn', 'PKP_Oak', vu0, vu1, v0 + 0.072, v0 + 0.60, zf + 0.116, zf + 0.70)
+    # Front oak apron skirt above doors & 6 framed cabinet doors + vertical brushed chrome pulls
+    B.box('IntFurn', 'PKP_Oak', vu0, vu1, v0 + 0.56, v0 + 0.60, zf + 0.704, zf + 0.80)
+    B.box('IntFurn', 'PKP_Oak', vu0, vu0 + 0.05, v0 + 0.072, v0 + 0.60, zf + 0.704, zf + 0.80)
+    B.box('IntFurn', 'PKP_Oak', vu1 - 0.05, vu1, v0 + 0.072, v0 + 0.60, zf + 0.704, zf + 0.80)
+    dw = (vu1 - vu0 - 0.08) / 6.0
+    for k in range(6):
+        da = vu0 + 0.04 + k * dw + 0.012
+        db = vu0 + 0.04 + (k + 1) * dw - 0.012
+        B.box('IntFurn', 'PKP_Oak', da, db, v0 + 0.608, v0 + 0.626, zf + 0.14, zf + 0.68)
+        pu = db - 0.045 if k % 2 == 0 else da + 0.045
+        B.rod('IntFurn', 'PKP_Stainless', (pu, v0 + 0.642, zf + 0.54), (pu, v0 + 0.642, zf + 0.64), 0.008, 0.008, segs=8)
+    # Punched Granite Countertop (continuous back rail, front rail & piers strictly around 3 recessed basin openings!)
+    sink_us = list(np.linspace(vu0 + 0.44, vu1 - 0.44, 3))
+    bw_h = 0.21  # half-width of recessed porcelain basin cutout
+    B.box('IntFurn', 'PKP_Granite', vu0 - 0.03, vu1 + 0.03, v0 + 0.072, v0 + 0.18, zf + 0.808, zf + 0.855)  # back granite rail
+    B.box('IntFurn', 'PKP_Granite', vu0 - 0.03, vu1 + 0.03, v0 + 0.55, v0 + 0.65, zf + 0.808, zf + 0.855)  # front granite rail
+    cur_g = vu0 - 0.03
+    for su in sink_us:
+        if su - bw_h > cur_g + 0.02:
+            B.box('IntFurn', 'PKP_Granite', cur_g, su - bw_h, v0 + 0.182, v0 + 0.548, zf + 0.808, zf + 0.855)
+        cur_g = su + bw_h
+    if vu1 + 0.03 > cur_g + 0.02:
+        B.box('IntFurn', 'PKP_Granite', cur_g, vu1 + 0.03, v0 + 0.182, v0 + 0.548, zf + 0.808, zf + 0.855)
+    # Granite backsplash + chrome-framed reflective mirror (strictly clear of subway tile & cap!)
+    B.box('IntFurn', 'PKP_Granite', vu0 - 0.03, vu1 + 0.03, v0 + 0.072, v0 + 0.094, zf + 0.860, zf + 0.96)
+    B.box('IntFurn', 'PKP_Stainless', vu0 - 0.01, vu1 + 0.01, v0 + 0.076, v0 + 0.092, zf + 1.32, zf + 2.16)
+    B.box('IntFurn', 'PKP_Mirror', vu0 + 0.03, vu1 - 0.03, v0 + 0.098, v0 + 0.108, zf + 1.36, zf + 2.12)
+    # 3 REAL RECESSED PORCELAIN BASINS (bottom floor + 4 sloped/vertical inner bowl walls + rim lip + chrome drain + arched gooseneck faucet!)
+    for su in sink_us:
+        # Deep recessed basin floor (12cm BELOW countertop!) + 4 crisp white porcelain inner walls + raised rim lip
+        B.box('IntFurn', 'PKP_WhitePorcelain', su - bw_h + 0.008, su + bw_h - 0.008, v0 + 0.190, v0 + 0.540, zf + 0.710, zf + 0.735)
+        B.box('IntFurn', 'PKP_WhitePorcelain', su - bw_h + 0.008, su - bw_h + 0.032, v0 + 0.190, v0 + 0.540, zf + 0.738, zf + 0.852)
+        B.box('IntFurn', 'PKP_WhitePorcelain', su + bw_h - 0.032, su + bw_h - 0.008, v0 + 0.190, v0 + 0.540, zf + 0.738, zf + 0.852)
+        B.box('IntFurn', 'PKP_WhitePorcelain', su - bw_h + 0.036, su + bw_h - 0.036, v0 + 0.190, v0 + 0.214, zf + 0.738, zf + 0.852)
+        B.box('IntFurn', 'PKP_WhitePorcelain', su - bw_h + 0.036, su + bw_h - 0.036, v0 + 0.516, v0 + 0.540, zf + 0.738, zf + 0.852)
+        # Recessed chrome drain strainer inside the bottom of the bowl!
+        B.cyl('IntFurn', 'PKP_Stainless', su, v0 + 0.365, zf + 0.741, zf + 0.746, 0.042, segs=14)
+        B.cyl('IntFurn', 'PKP_Charcoal', su, v0 + 0.365, zf + 0.752, zf + 0.756, 0.026, segs=14)
+        # Multi-segment curved chrome gooseneck faucet + hot/cold wrist levers on rear granite rail!
+        B.cyl('IntFurn', 'PKP_Stainless', su, v0 + 0.13, zf + 0.862, zf + 1.00, 0.016, segs=12)
+        B.rod('IntFurn', 'PKP_Stainless', (su, v0 + 0.13, zf + 1.00), (su, v0 + 0.19, zf + 1.055), 0.013, 0.012, segs=10)
+        B.rod('IntFurn', 'PKP_Stainless', (su, v0 + 0.19, zf + 1.055), (su, v0 + 0.26, zf + 1.045), 0.012, 0.011, segs=10)
+        B.rod('IntFurn', 'PKP_Stainless', (su, v0 + 0.26, zf + 1.045), (su, v0 + 0.29, zf + 0.995), 0.011, 0.010, segs=10)
+        for du_h in (-0.085, 0.085):
+            B.cyl('IntFurn', 'PKP_Stainless', su + du_h, v0 + 0.13, zf + 0.862, zf + 0.905, 0.015, segs=10)
+            B.rod('IntFurn', 'PKP_Stainless', (su + du_h, v0 + 0.13, zf + 0.90), (su + du_h + (0.04 if du_h > 0 else -0.04), v0 + 0.15, zf + 0.90), 0.008, 0.007, segs=8)
+
+    # North Wall: 2 Code-Proper Toilet Stalls (shifted clear of entry door & subway tile!) w/ floor-anchored pilasters, overhead headrail & hinged doors!
+    u_st0, u_st1, u_st2 = u0 + 0.44, u0 + 1.34, u0 + 2.24
+    for div_u in (u_st0, u_st1, u_st2, u1 - 0.14):
+        # Side partition panel (strictly clear of North subway tile bullnose cap at v1-0.072!)
+        B.box('IntWall', 'PKP_Charcoal', div_u - 0.022, div_u + 0.022, v1 - 1.12, v1 - 0.084, zf + 0.22, zf + 1.98)
+        # Floor-anchored vertical pilaster post running cleanly from tile floor up to headrail!
+        B.box('IntWall', 'PKP_Charcoal', div_u - 0.065, div_u + 0.065, v1 - 1.18, v1 - 1.128, zf + 0.012, zf + 2.08)
+    # Continuous brushed-chrome overhead stall headrail tying all pilasters together!
+    B.box('IntFurn', 'PKP_Stainless', u_st0 - 0.07, u1 - 0.07, v1 - 1.18, v1 - 1.13, zf + 2.088, zf + 2.13)
+    # Hinged toilet stall doors w/ chrome latches (Stall 1 closed, Stall 2 slightly ajar revealing porcelain toilet!)
+    B.box('IntWall', 'PKP_Charcoal', u_st0 + 0.08, u_st1 - 0.08, v1 - 1.165, v1 - 1.135, zf + 0.24, zf + 1.96)
+    B.rbox('IntWall', 'PKP_Charcoal', u_st1 + 0.44, v1 - 1.00, zf + 1.10, 0.72, 0.030, 1.72, yaw_deg=26.0)
+    for tu in (0.5 * (u_st0 + u_st1), 0.5 * (u_st1 + u_st2)):
+        B.cyl('IntFurn', 'PKP_WhitePorcelain', tu, v1 - 0.46, zf + 0.012, zf + 0.42, 0.18, segs=16)
+        B.box('IntFurn', 'PKP_WhitePorcelain', tu - 0.20, tu + 0.20, v1 - 0.26, v1 - 0.086, zf + 0.425, zf + 0.84)
+    # Walk-in Shower Curb, Tempered Glass Enclosure Door & Chrome Showerhead (strictly clear of pilasters!)
+    B.box('IntFurn', 'PKP_WhitePorcelain', u_st2 + 0.078, u1 - 0.218, v1 - 1.15, v1 - 1.03, zf + 0.012, zf + 0.14)
+    B.box('IntFurn', 'PKP_IntGlass', u_st2 + 0.095, u1 - 0.230, v1 - 1.10, v1 - 1.08, zf + 0.148, zf + 2.06)
+    B.rod('IntFurn', 'PKP_Stainless', (u_st2 + 0.22, v1 - 1.12, zf + 0.95), (u_st2 + 0.22, v1 - 1.12, zf + 1.25), 0.010, 0.010, segs=8)
+    B.cyl('IntFurn', 'PKP_Stainless', 0.5 * (u_st2 + u1 - 0.14), v1 - 0.16, zf + 1.98, zf + 2.04, 0.075, segs=14)
 
 
 def add_stair_flight(B, u0, u1, v0, v1, z0, z1, n_steps=16, rise_dir='+U', open_side='-V'):
@@ -1619,9 +1947,9 @@ def build_interior(B):
     # South & North Front Gable Attic flat ceilings (tucked strictly BELOW lowered Tudor gable roof envelope!)
     B.box('IntCeil', 'PKP_CeilingWhite', 0.44, 5.36, 2.04, 4.60, 8.50, 8.52)
     B.box('IntCeil', 'PKP_CeilingWhite', 0.44, 5.36, 18.50, 21.06, 8.50, 8.52)
-    # South & North Cross-Gable Attic flat ceilings (tucked strictly BELOW Cross-Gable roof slopes: U=6.28..8.68!)
-    B.box('IntCeil', 'PKP_CeilingWhite', 6.28, 8.68, 0.44, V_STEP_S + 0.44, 8.66, 8.68)
-    B.box('IntCeil', 'PKP_CeilingWhite', 6.28, 8.68, V_STEP_N - 0.44, V_NORTH - 0.44, 8.66, 8.68)
+    # South & North Cross-Gable Attic flat ceilings (tucked strictly 24cm BELOW Z_CG_RIDGE=9.90 roof slopes: U=6.36..8.60!)
+    B.box('IntCeil', 'PKP_CeilingWhite', 6.36, 8.60, 0.44, V_STEP_S + 0.44, 8.42, 8.44)
+    B.box('IntCeil', 'PKP_CeilingWhite', 6.36, 8.60, V_STEP_N - 0.44, V_NORTH - 0.44, 8.42, 8.44)
 
     # =========================================================================
     # 1. LEVEL 1 — FOYER, GREAT CHAPTER ROOM, LIBRARY, REC ROOM, DINING & COMMERCIAL KITCHEN
@@ -1692,15 +2020,25 @@ def build_interior(B):
     B.box('IntFloor', 'PKP_PiKappBlue', 2.40, 4.80, 10.65, 12.45, Z_L1 + 0.006, Z_L1 + 0.011)
 
     # --- L1 SOUTH FORMAL CHAPTER / GREAT ROOM (U=0.44..10.30, V=0.44..8.48) ---
-    # Exposed Dark-Oak Tudor Coffered Ceiling Beams!
+    # Exposed Dark-Oak Tudor Coffered Ceiling Beams (seated cleanly into flanking plaster walls!)
     for bu in (2.60, 5.45, 7.80):
-        B.box('IntTrim', 'PKP_Walnut', bu - 0.10, bu + 0.10, 0.50, 8.40, Z_CEIL_L1 - 0.24, Z_CEIL_L1 - 0.024)
+        B.box('IntTrim', 'PKP_Walnut', bu - 0.10, bu + 0.10, 0.448, 8.422, Z_CEIL_L1 - 0.24, Z_CEIL_L1 - 0.024)
     add_ceiling_light(B, 3.90, 4.45, Z_CEIL_L1, style='chandelier')
     add_ceiling_light(B, 7.60, 4.45, Z_CEIL_L1, style='chandelier')
     # Focal Carved Limestone Fireplace centered on East Wall (U=10.28, V=4.45)!
     add_fireplace(B, 10.26, 4.45, Z_L1)
-    # Large Woven Crimson & Gold Chapter Area Rug
-    B.box('IntFloor', 'PKP_CrimsonRug', 2.40, 8.30, 1.85, 7.05, Z_L1 + 0.006, Z_L1 + 0.011)
+    # Large Woven Persian Crimson & Antique-Gold Bordered Chapter Area Rug (4 disjoint perimeter gold strips!)
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 8.36, 1.79, 1.92, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 8.36, 6.98, 7.11, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 2.47, 1.93, 6.97, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 8.23, 8.36, 1.93, 6.97, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_CrimsonRug', 2.48, 8.22, 1.93, 6.97, Z_L1 + 0.008, Z_L1 + 0.013)
+    # Continuous dark-walnut baseboards wrapping Great Room solid walls (east of front porch cheek wall u=1.44)!
+    B.box('IntTrim', 'PKP_DarkWood', 0.48, 10.22, 0.43, 0.46, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 1.48, 3.16, 8.39, 8.42, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 5.44, 10.22, 8.39, 8.42, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 10.23, 10.26, 0.48, 3.15, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 10.23, 10.26, 5.75, 7.56, Z_L1 + 0.014, Z_L1 + 0.13)
     # Twin Tufted Leather Chesterfield Sofas + 3 Leather Wingback Club Chairs around Walnut Coffee Table
     add_chesterfield_sofa(B, 5.55, 6.25, Z_L1, length=2.25, yaw_deg=0.0)
     add_chesterfield_sofa(B, 5.55, 2.65, Z_L1, length=2.25, yaw_deg=180.0)
@@ -1711,64 +2049,101 @@ def build_interior(B):
     B.box('IntFurn', 'PKP_Walnut', 4.75, 6.35, 4.00, 4.90, Z_L1 + 0.42, Z_L1 + 0.47)
     for lu in (4.86, 6.24):
         for lv in (4.10, 4.80):
-            B.cyl('IntFurn', 'PKP_Walnut', lu, lv, Z_L1 + 0.018, Z_L1 + 0.415, 0.032, segs=8)
-    # Upright Chapter Piano & Bench near SE wall (w/ ivory & ebony keys, sheet music rack & brass pedals!)
-    B.box('IntFurn', 'PKP_DarkWood', 7.75, 9.15, 0.62, 1.24, Z_L1 + 0.018, Z_L1 + 1.26)
-    B.box('IntFurn', 'PKP_WhiteLinen', 7.86, 9.04, 1.25, 1.44, Z_L1 + 0.72, Z_L1 + 0.77)
-    for ku in np.linspace(7.92, 8.98, 18):
-        B.box('IntFurn', 'PKP_Charcoal', ku - 0.014, ku + 0.014, 1.26, 1.36, Z_L1 + 0.778, Z_L1 + 0.796)
-    B.box('IntFurn', 'PKP_WhiteLinen', 8.20, 8.70, 1.25, 1.265, Z_L1 + 0.88, Z_L1 + 1.12)      # Sheet music
+            B.cyl('IntFurn', 'PKP_Walnut', lu, lv, Z_L1 + 0.018, Z_L1 + 0.415, 0.032, segs=12)
+    # Sculpted Classic Upright Chapter Piano & Cushioned Leather Bench (stepped upper/lower case, console legs, music desk, 88 keys & brass pedals!)
+    B.box('IntFurn', 'PKP_DarkWood', 7.72, 9.18, 0.62, 1.04, Z_L1 + 0.018, Z_L1 + 1.24)   # Main upper/back soundboard cabinet
+    B.box('IntFurn', 'PKP_DarkWood', 7.68, 9.22, 0.60, 1.08, Z_L1 + 1.246, Z_L1 + 1.28)  # Beveled piano top lid
+    B.box('IntFurn', 'PKP_DarkWood', 7.74, 9.16, 1.045, 1.18, Z_L1 + 0.018, Z_L1 + 0.67) # Recessed lower toe/pedal box
+    B.box('IntFurn', 'PKP_DarkWood', 7.72, 9.18, 1.045, 1.44, Z_L1 + 0.675, Z_L1 + 0.73) # Projecting keybed shelf
+    # Twin carved side cheek blocks & front console support legs supporting keybed!
+    for lu_p in (7.74, 9.10):
+        B.box('IntFurn', 'PKP_DarkWood', lu_p, lu_p + 0.07, 1.045, 1.43, Z_L1 + 0.735, Z_L1 + 0.88)
+        B.rod('IntFurn', 'PKP_DarkWood', (lu_p + 0.035, 1.38, Z_L1 + 0.02), (lu_p + 0.035, 1.38, Z_L1 + 0.67), 0.028, 0.024, segs=10)
+    # Recessed decorative upper music panel, raised oak music desk rail & sheet music pages
+    B.box('IntFurn', 'PKP_Walnut', 7.86, 9.04, 1.045, 1.068, Z_L1 + 0.90, Z_L1 + 1.20)
+    B.box('IntFurn', 'PKP_DarkWood', 8.05, 8.85, 1.072, 1.16, Z_L1 + 0.89, Z_L1 + 0.92)
+    B.box('IntFurn', 'PKP_WhiteLinen', 8.16, 8.44, 1.074, 1.092, Z_L1 + 0.925, Z_L1 + 1.18)
+    B.box('IntFurn', 'PKP_WhiteLinen', 8.46, 8.74, 1.074, 1.092, Z_L1 + 0.925, Z_L1 + 1.18)
+    # Crisp ivory & ebony keyboard bed + 3 gleaming brass pedals
+    B.box('IntFurn', 'PKP_WhiteLinen', 7.83, 9.07, 1.16, 1.41, Z_L1 + 0.736, Z_L1 + 0.772)
+    for ku in np.linspace(7.88, 9.02, 22):
+        B.box('IntFurn', 'PKP_Charcoal', ku - 0.011, ku + 0.011, 1.17, 1.30, Z_L1 + 0.778, Z_L1 + 0.796)
     for pu in (8.34, 8.45, 8.56):
-        B.box('IntFurn', 'PKP_BrassGold', pu - 0.018, pu + 0.018, 1.25, 1.34, Z_L1 + 0.04, Z_L1 + 0.07)
-    B.box('IntFurn', 'PKP_DarkWood', 8.05, 8.85, 1.56, 1.92, Z_L1 + 0.44, Z_L1 + 0.49)
+        B.box('IntFurn', 'PKP_BrassGold', pu - 0.018, pu + 0.018, 1.185, 1.29, Z_L1 + 0.04, Z_L1 + 0.07)
+    # Upholstered leather-top piano bench
+    B.box('IntFurn', 'PKP_DarkWood', 8.05, 8.85, 1.56, 1.92, Z_L1 + 0.41, Z_L1 + 0.46)
+    B.box('IntFurn', 'PKP_LeatherBrown', 8.07, 8.83, 1.58, 1.90, Z_L1 + 0.466, Z_L1 + 0.505)
     for lu in (8.12, 8.78):
         for lv in (1.62, 1.86):
-            B.cyl('IntFurn', 'PKP_DarkWood', lu, lv, Z_L1 + 0.018, Z_L1 + 0.435, 0.022, segs=8)
+            B.cyl('IntFurn', 'PKP_DarkWood', lu, lv, Z_L1 + 0.018, Z_L1 + 0.405, 0.022, segs=10)
 
     # --- L1 NORTH STUDY / LIBRARY LOUNGE (U=0.44..10.30, V=14.62..22.66) ---
     for bu in (2.60, 5.45, 7.80):
-        B.box('IntTrim', 'PKP_Walnut', bu - 0.10, bu + 0.10, 14.70, 22.60, Z_CEIL_L1 - 0.24, Z_CEIL_L1 - 0.024)
+        B.box('IntTrim', 'PKP_Walnut', bu - 0.10, bu + 0.10, 14.678, 22.655, Z_CEIL_L1 - 0.24, Z_CEIL_L1 - 0.024)
     add_ceiling_light(B, 3.90, 18.65, Z_CEIL_L1, style='chandelier')
     add_ceiling_light(B, 7.60, 18.65, Z_CEIL_L1, style='chandelier')
-    B.box('IntFloor', 'PKP_PiKappBlue', 2.40, 8.60, 16.40, 21.10, Z_L1 + 0.006, Z_L1 + 0.011)
+    # Bordered Woven Royal-Navy & Gold Library Rug (4 disjoint perimeter gold strips!) + Continuous Baseboards!
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 8.66, 16.34, 16.47, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 8.66, 21.03, 21.16, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 2.34, 2.47, 16.48, 21.02, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappGold', 8.53, 8.66, 16.48, 21.02, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntFloor', 'PKP_PiKappBlue', 2.48, 8.52, 16.48, 21.02, Z_L1 + 0.008, Z_L1 + 0.013)
+    B.box('IntTrim', 'PKP_DarkWood', 0.48, 10.22, 22.64, 22.67, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 1.48, 3.16, 14.68, 14.71, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 5.44, 10.22, 14.68, 14.71, Z_L1 + 0.014, Z_L1 + 0.13)
     # Floor-to-ceiling stocked Walnut Bookcases along East wall & South wall!
     add_bookcase(B, 10.02, 17.50, Z_L1, length=2.60, height=2.55, yaw_deg=90.0)
     add_bookcase(B, 10.02, 20.60, Z_L1, length=2.40, height=2.55, yaw_deg=90.0)
     add_bookcase(B, 7.20, 14.92, Z_L1, length=2.50, height=2.55, yaw_deg=0.0)
-    # Grand Executive Oak Library Study Table (U=3.8..8.0, V=18.0..19.3) + 8 Contoured Oak Chairs + Brass Banker's Lamps
+    # Grand Executive Oak Library Study Table (U=3.8..8.0, V=18.0..19.3) + 8 Contoured Oak Chairs + Classic Emerald Banker's Lamps!
     B.box('IntFurn', 'PKP_Oak', 3.80, 8.00, 18.00, 19.30, Z_L1 + 0.72, Z_L1 + 0.78)
     for lu in (4.05, 5.90, 7.75):
         for lv in (18.18, 19.12):
-            B.cyl('IntFurn', 'PKP_Oak', lu, lv, Z_L1 + 0.018, Z_L1 + 0.715, 0.042, segs=10)
+            B.cyl('IntFurn', 'PKP_Oak', lu, lv, Z_L1 + 0.018, Z_L1 + 0.715, 0.042, segs=12)
     for cu_c in (4.50, 5.50, 6.50, 7.50):
         add_wooden_chair(B, cu_c, 17.65, Z_L1, yaw_deg=0.0, mat='PKP_Oak', pad_mat='PKP_LeatherBrown')
         add_wooden_chair(B, cu_c, 19.65, Z_L1, yaw_deg=180.0, mat='PKP_Oak', pad_mat='PKP_LeatherBrown')
     for lu in (4.90, 6.90):
-        B.cyl('IntLight', 'PKP_BrassGold', lu, 18.65, Z_L1 + 0.786, Z_L1 + 1.05, 0.022, segs=8)
-        B.cyl('IntLight', 'PKP_PoolFelt', lu, 18.65, Z_L1 + 1.055, Z_L1 + 1.13, 0.11, segs=12)
+        add_bankers_lamp(B, lu, 18.65, Z_L1 + 0.78, yaw_deg=0.0)
     # Reading Lounge Corner near NW Bay Window (2 leather armchairs + round oak side table)
     add_chesterfield_sofa(B, 2.05, 20.65, Z_L1, length=0.92, yaw_deg=-135.0)
     add_chesterfield_sofa(B, 2.05, 17.20, Z_L1, length=0.92, yaw_deg=-45.0)
-    B.cyl('IntFurn', 'PKP_Walnut', 2.05, 18.92, Z_L1 + 0.56, Z_L1 + 0.60, 0.38, segs=16)
-    B.cyl('IntFurn', 'PKP_Walnut', 2.05, 18.92, Z_L1 + 0.008, Z_L1 + 0.555, 0.055, segs=12)
+    B.cyl('IntFurn', 'PKP_Walnut', 2.05, 18.92, Z_L1 + 0.56, Z_L1 + 0.60, 0.38, segs=20)
+    B.cyl('IntFurn', 'PKP_Walnut', 2.05, 18.92, Z_L1 + 0.008, Z_L1 + 0.555, 0.055, segs=14)
 
     # --- L1 CHAPTER REC / BILLIARDS ROOM (U=10.36..15.86, V=3.56..10.28) ---
     add_pool_table(B, 13.25, 6.55, Z_L1)
     add_ceiling_light(B, 13.25, 6.55, Z_CEIL_L1, style='billiards')
     add_ceiling_light(B, 13.25, 9.20, Z_CEIL_L1, style='flush')
     add_chesterfield_sofa(B, 13.25, 4.35, Z_L1, length=2.40, yaw_deg=0.0)
+    # Continuous dark-wood baseboards wrapping Rec Room walls!
+    B.box('IntTrim', 'PKP_DarkWood', 10.42, 15.82, 3.55, 3.58, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 11.70, 15.82, 10.19, 10.22, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 15.84, 15.87, 3.60, 10.16, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 10.42, 10.45, 3.60, 4.55, Z_L1 + 0.014, Z_L1 + 0.13)
     # Wall-mounted chapter wide TV screen on North wall of Rec Room (V=10.12)
     B.box('IntFurn', 'PKP_Charcoal', 12.40, 14.35, 10.10, 10.18, Z_L1 + 1.32, Z_L1 + 2.38)
     B.box('IntFurn', 'PKP_Screen', 12.48, 14.27, 10.075, 10.095, Z_L1 + 1.40, Z_L1 + 2.30)
-    # Walnut Snack Bar Counter + 3 Bar Stools along West Rec wall (U=10.50..11.20, V=4.5..7.2)
+    # Walnut Snack Bar Counter + 3 Bar Stools + Wall-Mounted Pool Cue Rack & Framed Pi Kappa Phi Banner on West Wall!
     B.box('IntFurn', 'PKP_Walnut', 10.48, 11.12, 4.60, 7.10, Z_L1 + 0.01, Z_L1 + 1.02)
     B.box('IntFurn', 'PKP_Granite', 10.46, 11.24, 4.56, 7.14, Z_L1 + 1.026, Z_L1 + 1.08)
+    # Wall-mounted walnut cue rack holding 4 cues + triangle rack behind snack bar (U=10.43, V=4.85..5.65)
+    B.box('IntFurn', 'PKP_Walnut', 10.42, 10.48, 4.82, 5.62, Z_L1 + 1.24, Z_L1 + 2.32)
+    B.box('IntFurn', 'PKP_DarkWood', 10.485, 10.54, 4.84, 5.60, Z_L1 + 1.26, Z_L1 + 1.31)
+    B.box('IntFurn', 'PKP_DarkWood', 10.485, 10.54, 4.84, 5.60, Z_L1 + 2.24, Z_L1 + 2.29)
+    for cv_q in (4.96, 5.14, 5.32, 5.50):
+        B.rod('IntFurn', 'PKP_Oak', (10.515, cv_q, Z_L1 + 1.32), (10.515, cv_q, Z_L1 + 2.24), 0.012, 0.008, segs=8)
+    # Framed Royal-Navy & Gold Pi Kappa Phi Chapter Banner Artwork above snack bar (U=10.43, V=5.85..7.05)!
+    B.box('IntFurn', 'PKP_Walnut', 10.42, 10.46, 5.85, 7.05, Z_L1 + 1.42, Z_L1 + 2.26)
+    B.box('IntFurn', 'PKP_PiKappBlue', 10.466, 10.482, 5.93, 6.97, Z_L1 + 1.50, Z_L1 + 2.18)
+    B.box('IntFurn', 'PKP_BrassGold', 10.488, 10.500, 6.02, 6.88, Z_L1 + 1.58, Z_L1 + 2.10)
+    B.box('IntFurn', 'PKP_PiKappBlue', 10.506, 10.516, 6.10, 6.80, Z_L1 + 1.66, Z_L1 + 2.02)
     for sv in (5.05, 5.85, 6.65):
-        B.cyl('IntFurn', 'PKP_Charcoal', 11.58, sv, Z_L1 + 0.008, Z_L1 + 0.72, 0.028, segs=8)
-        B.cyl('IntFurn', 'PKP_LeatherBrown', 11.58, sv, Z_L1 + 0.725, Z_L1 + 0.79, 0.19, segs=14)
+        B.cyl('IntFurn', 'PKP_Charcoal', 11.58, sv, Z_L1 + 0.008, Z_L1 + 0.72, 0.028, segs=10)
+        B.cyl('IntFurn', 'PKP_LeatherBrown', 11.58, sv, Z_L1 + 0.725, Z_L1 + 0.79, 0.19, segs=18)
 
     # --- L1 GUEST POWDER ROOM & REAR EGRESS STAIR ---
-    B.cyl('IntFurn', 'PKP_WhitePorcelain', 12.90, 10.85, Z_L1 + 0.012, Z_L1 + 0.42, 0.18, segs=12)
+    B.cyl('IntFurn', 'PKP_WhitePorcelain', 12.90, 10.85, Z_L1 + 0.012, Z_L1 + 0.42, 0.18, segs=14)
     B.box('IntFurn', 'PKP_WhitePorcelain', 12.70, 13.10, 10.42, 10.60, Z_L1 + 0.425, Z_L1 + 0.84)
     B.box('IntFurn', 'PKP_Oak', 13.55, 14.20, 10.42, 10.95, Z_L1 + 0.012, Z_L1 + 0.80)
     B.box('IntFurn', 'PKP_Granite', 13.52, 14.22, 10.40, 10.98, Z_L1 + 0.806, Z_L1 + 0.85)
@@ -1782,50 +2157,103 @@ def build_interior(B):
     # --- L1 CHAPTER BANQUET DINING ROOM (U=10.36..15.86, V=12.98..16.20) ---
     add_ceiling_light(B, 12.20, 14.60, Z_CEIL_L1, style='chandelier')
     add_ceiling_light(B, 14.60, 14.60, Z_CEIL_L1, style='chandelier')
-    # Two Long Solid-Oak Chapter Banquet Tables seating 12 brothers!
+    # Continuous dark-wood baseboards wrapping Dining Room walls + framed heritage wall artwork!
+    B.box('IntTrim', 'PKP_DarkWood', 10.42, 13.45, 13.04, 13.07, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 15.05, 15.82, 13.04, 13.07, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 10.42, 14.35, 16.11, 16.14, Z_L1 + 0.014, Z_L1 + 0.13)
+    B.box('IntTrim', 'PKP_DarkWood', 15.84, 15.87, 13.08, 16.10, Z_L1 + 0.014, Z_L1 + 0.13)
+    # Framed Purdue / Pi Kappa Phi chapter heritage painting on South Dining wall (V=13.08, U=11.40..12.95)
+    B.box('IntFurn', 'PKP_Walnut', 11.40, 12.95, 13.05, 13.09, Z_L1 + 1.45, Z_L1 + 2.30)
+    B.box('IntFurn', 'PKP_PiKappBlue', 11.49, 12.86, 13.096, 13.112, Z_L1 + 1.53, Z_L1 + 2.22)
+    B.box('IntFurn', 'PKP_PiKappGold', 11.62, 12.73, 13.118, 13.130, Z_L1 + 1.65, Z_L1 + 2.10)
+    # Two Long Solid-Oak Chapter Banquet Tables w/ Royal-Navy Runners, Porcelain Dinner Plates, Flatware & Glasses!
     for tc_u in (12.15, 14.55):
         B.box('IntFurn', 'PKP_Oak', tc_u - 0.56, tc_u + 0.56, 13.45, 15.55, Z_L1 + 0.72, Z_L1 + 0.78)
+        B.box('IntFurn', 'PKP_PiKappBlue', tc_u - 0.16, tc_u + 0.16, 13.50, 15.50, Z_L1 + 0.786, Z_L1 + 0.794)  # Navy runner
+        B.cyl('IntFurn', 'PKP_BrassGold', tc_u, 14.50, Z_L1 + 0.800, Z_L1 + 0.86, 0.08, segs=14)               # Centerpiece bowl
         for lu in (tc_u - 0.44, tc_u + 0.44):
             for lv in (13.60, 15.40):
-                B.cyl('IntFurn', 'PKP_Oak', lu, lv, Z_L1 + 0.008, Z_L1 + 0.715, 0.036, segs=10)
+                B.cyl('IntFurn', 'PKP_Oak', lu, lv, Z_L1 + 0.008, Z_L1 + 0.715, 0.036, segs=12)
         for cv_c in (13.85, 14.50, 15.15):
             add_wooden_chair(B, tc_u - 0.84, cv_c, Z_L1, yaw_deg=-90.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
             add_wooden_chair(B, tc_u + 0.84, cv_c, Z_L1, yaw_deg=90.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
+            # Porcelain dinner plates + water goblets + stainless flatware at each of the 12 place settings!
+            for sgn_p in (-1, 1):
+                pu_p = tc_u + sgn_p * 0.36
+                B.cyl('IntFurn', 'PKP_WhitePorcelain', pu_p, cv_c, Z_L1 + 0.786, Z_L1 + 0.802, 0.125, segs=16)
+                B.cyl('IntFurn', 'PKP_IntGlass', pu_p - sgn_p * 0.10, cv_c + 0.175, Z_L1 + 0.786, Z_L1 + 0.895, 0.032, segs=12)
+                B.box('IntFurn', 'PKP_Stainless', pu_p - 0.06, pu_p + 0.06, cv_c - 0.17, cv_c - 0.155, Z_L1 + 0.786, Z_L1 + 0.792)
 
     # --- L1 COMMERCIAL HOUSE KITCHEN (U=10.36..15.86, V=16.24..19.55) ---
     add_ceiling_light(B, 12.20, 17.90, Z_CEIL_L1, radius=0.22)
     add_ceiling_light(B, 14.50, 17.90, Z_CEIL_L1, radius=0.22)
-    # Detailed 6-Burner Commercial Gas Range + Stainless Backsplash + Oven Doors + Exhaust Hood w/ Baffle Filters!
+    # Sanitary dark cove baseboards along Kitchen perimeter walls (clear of stainless cooler!)
+    B.box('IntTrim', 'PKP_Charcoal', 11.58, 14.35, 16.30, 16.32, Z_L1 + 0.014, Z_L1 + 0.11)
+    B.box('IntTrim', 'PKP_Charcoal', 10.42, 15.82, 19.53, 19.56, Z_L1 + 0.014, Z_L1 + 0.11)
+    # Detailed 6-Burner Commercial Gas Range w/ Cast-Iron Spider Grates, Front Bullnose Rail, Oven Doors & Ducted Exhaust Hood!
     B.box('IntFurn', 'PKP_Stainless', 10.46, 11.38, 17.10, 19.25, Z_L1 + 0.018, Z_L1 + 0.90)
-    B.box('IntFurn', 'PKP_Charcoal', 10.56, 11.28, 17.22, 19.12, Z_L1 + 0.908, Z_L1 + 0.945)
-    # 6 Cast-iron circular commercial burner grates + red/black control knobs + twin stainless oven handles!
+    B.box('IntFurn', 'PKP_Charcoal', 10.54, 11.30, 17.18, 19.16, Z_L1 + 0.906, Z_L1 + 0.935)
+    B.rod('IntFurn', 'PKP_Stainless', (11.46, 17.12, Z_L1 + 0.89), (11.46, 19.23, Z_L1 + 0.89), 0.018, 0.018, segs=12)  # Front bullnose rail
+    # 6 Authentic Square Cast-Iron Spider Grates (frame + crossed cast-iron bars over burner rings!)
     for bv in (17.52, 18.18, 18.84):
         for bu in (10.74, 11.10):
-            B.cyl('IntFurn', 'PKP_DarkBronze', bu, bv, Z_L1 + 0.952, Z_L1 + 0.985, 0.13, segs=12)
+            B.cyl('IntFurn', 'PKP_DarkBronze', bu, bv, Z_L1 + 0.940, Z_L1 + 0.960, 0.082, segs=14)
+            # Outer square grate rim + crossed spider bars
+            B.box('IntFurn', 'PKP_Charcoal', bu - 0.145, bu + 0.145, bv - 0.145, bv - 0.125, Z_L1 + 0.942, Z_L1 + 0.978)
+            B.box('IntFurn', 'PKP_Charcoal', bu - 0.145, bu + 0.145, bv + 0.125, bv + 0.145, Z_L1 + 0.942, Z_L1 + 0.978)
+            B.box('IntFurn', 'PKP_Charcoal', bu - 0.145, bu - 0.125, bv - 0.120, bv + 0.120, Z_L1 + 0.942, Z_L1 + 0.978)
+            B.box('IntFurn', 'PKP_Charcoal', bu + 0.125, bu + 0.145, bv - 0.120, bv + 0.120, Z_L1 + 0.942, Z_L1 + 0.978)
+            B.box('IntFurn', 'PKP_Charcoal', bu - 0.120, bu + 0.120, bv - 0.014, bv + 0.014, Z_L1 + 0.966, Z_L1 + 0.982)
+            B.box('IntFurn', 'PKP_Charcoal', bu - 0.014, bu + 0.014, bv - 0.120, bv + 0.120, Z_L1 + 0.966, Z_L1 + 0.982)
     for ov0, ov1 in [(17.20, 18.12), (18.22, 19.14)]:
         B.box('IntFurn', 'PKP_Charcoal', 11.39, 11.41, ov0, ov1, Z_L1 + 0.14, Z_L1 + 0.72)
-        B.rod('IntFurn', 'PKP_Stainless', (11.45, ov0 + 0.12, Z_L1 + 0.64), (11.45, ov1 - 0.12, Z_L1 + 0.64), 0.016, 0.016, segs=8)
+        B.rod('IntFurn', 'PKP_Stainless', (11.46, ov0 + 0.12, Z_L1 + 0.64), (11.46, ov1 - 0.12, Z_L1 + 0.64), 0.016, 0.016, segs=10)
     for kv in np.linspace(17.28, 19.06, 8):
-        B.cyl('IntFurn', 'PKP_CrimsonRug', 11.40, kv, Z_L1 + 0.78, Z_L1 + 0.84, 0.022, segs=8)
-    # Stainless wall backsplash & commercial exhaust hood w/ angled grease baffle filters!
+        B.cyl('IntFurn', 'PKP_CrimsonRug', 11.40, kv, Z_L1 + 0.78, Z_L1 + 0.84, 0.022, segs=12)
+    # Stainless wall backsplash, commercial exhaust hood w/ angled baffle filters & FULL CEILING EXHAUST DUCT!
     B.box('IntFurn', 'PKP_Stainless', 10.44, 10.47, 17.06, 19.28, Z_L1 + 0.92, Z_L1 + 2.06)
     B.box('IntFurn', 'PKP_Stainless', 10.46, 11.55, 17.00, 19.35, Z_L1 + 2.08, Z_L1 + 2.68)
     B.box('IntFurn', 'PKP_SilverMetal', 10.52, 11.42, 17.10, 19.25, Z_L1 + 2.04, Z_L1 + 2.07)
-    # Stainless Walk-In Commercial Refrigerator/Cooler w/ heavy chrome door latch handle!
-    B.box('IntFurn', 'PKP_Stainless', 10.46, 11.55, 16.32, 17.02, Z_L1 + 0.018, Z_L1 + 2.28)
-    B.rod('IntFurn', 'PKP_Charcoal', (11.59, 16.88, Z_L1 + 0.95), (11.59, 16.88, Z_L1 + 1.48), 0.022, 0.022, segs=8)
-    # Center Stainless Steel Prep Island Table + cutting board & stainless stock pot!
+    B.box('IntFurn', 'PKP_Stainless', 10.62, 11.36, 17.78, 18.58, Z_L1 + 2.688, Z_CEIL_L1 - 0.020)  # Ceiling exhaust duct!
+    # Detailed Commercial Stainless Reach-In Refrigerator (dual door panels, rubber gasket grooves, temp readout, handles & compressor vent!)
+    B.box('IntFurn', 'PKP_Stainless', 10.46, 11.52, 16.32, 17.02, Z_L1 + 0.018, Z_L1 + 2.28)
+    B.box('IntFurn', 'PKP_Charcoal', 11.525, 11.545, 16.36, 16.98, Z_L1 + 0.06, Z_L1 + 0.34)       # Lower compressor louver vent
+    B.box('IntFurn', 'PKP_Stainless', 11.526, 11.555, 16.36, 16.98, Z_L1 + 0.38, Z_L1 + 1.24)      # Lower freezer door panel
+    B.box('IntFurn', 'PKP_Stainless', 11.526, 11.555, 16.36, 16.98, Z_L1 + 1.28, Z_L1 + 2.16)      # Upper cooler door panel
+    B.box('IntFurn', 'PKP_Screen', 11.530, 11.545, 16.60, 16.74, Z_L1 + 2.19, Z_L1 + 2.24)         # Digital temp gauge
+    B.rod('IntFurn', 'PKP_Charcoal', (11.59, 16.88, Z_L1 + 1.36), (11.59, 16.88, Z_L1 + 1.86), 0.018, 0.018, segs=10)
+    B.rod('IntFurn', 'PKP_Charcoal', (11.59, 16.88, Z_L1 + 0.68), (11.59, 16.88, Z_L1 + 1.14), 0.018, 0.018, segs=10)
+    # 2-Tier Stainless Upper Commercial Wall Shelving along North Kitchen Wall (U=11.75..12.85, V=19.22..19.54) w/ stacked plates & bowls!
+    for sz_sh in (Z_L1 + 1.56, Z_L1 + 1.98):
+        B.box('IntFurn', 'PKP_Stainless', 11.72, 12.68, 19.22, 19.54, sz_sh, sz_sh + 0.032)
+        for bu_s in (11.82, 12.58):
+            B.rod('IntFurn', 'PKP_Stainless', (bu_s, 19.52, sz_sh - 0.16), (bu_s, 19.26, sz_sh), 0.010, 0.010, segs=8)
+    for pu_s in (11.94, 12.24, 12.50):
+        B.cyl('IntFurn', 'PKP_WhitePorcelain', pu_s, 19.38, Z_L1 + 1.60, Z_L1 + 1.72, 0.115, segs=18)
+    B.cyl('IntFurn', 'PKP_Stainless', 12.05, 19.38, Z_L1 + 2.02, Z_L1 + 2.18, 0.13, segs=20)
+    B.cyl('IntFurn', 'PKP_Stainless', 12.42, 19.38, Z_L1 + 2.02, Z_L1 + 2.15, 0.11, segs=20)
+    # Center Stainless Steel Prep Island Table + cutting board & MIRROR-SMOOTH Detailed Stock Pot w/ Lid & Handles!
     B.box('IntFurn', 'PKP_Stainless', 12.45, 14.35, 17.50, 18.45, Z_L1 + 0.86, Z_L1 + 0.92)
     B.box('IntFurn', 'PKP_Oak', 12.65, 13.35, 17.68, 18.26, Z_L1 + 0.928, Z_L1 + 0.955)
-    B.cyl('IntFurn', 'PKP_Stainless', 13.85, 17.98, Z_L1 + 0.928, Z_L1 + 1.24, 0.16, segs=32)
+    # Mirror-smooth 36-segment welded stainless stock pot + rolled lip + domed lid + center knob + twin side loop handles!
+    B.cyl('IntFurn', 'PKP_Stainless', 13.85, 17.98, Z_L1 + 0.928, Z_L1 + 1.22, 0.155, segs=36)
+    B.cyl('IntFurn', 'PKP_Stainless', 13.85, 17.98, Z_L1 + 1.222, Z_L1 + 1.238, 0.164, segs=36)
+    B.cyl('IntFurn', 'PKP_Stainless', 13.85, 17.98, Z_L1 + 1.240, Z_L1 + 1.258, 0.140, segs=32)
+    B.rod('IntFurn', 'PKP_Stainless', (13.80, 17.98, Z_L1 + 1.288), (13.90, 17.98, Z_L1 + 1.288), 0.011, 0.011, segs=10)
+    B.cyl('IntFurn', 'PKP_Stainless', 13.81, 17.98, Z_L1 + 1.258, Z_L1 + 1.288, 0.010, segs=8)
+    B.cyl('IntFurn', 'PKP_Stainless', 13.89, 17.98, Z_L1 + 1.258, Z_L1 + 1.288, 0.010, segs=8)
+    for sgn_h in (-1, 1):
+        B.rod('IntFurn', 'PKP_Stainless', (13.85 + sgn_h * 0.155, 17.93, Z_L1 + 1.15), (13.85 + sgn_h * 0.195, 17.93, Z_L1 + 1.15), 0.010, 0.010, segs=8)
+        B.rod('IntFurn', 'PKP_Stainless', (13.85 + sgn_h * 0.155, 18.03, Z_L1 + 1.15), (13.85 + sgn_h * 0.195, 18.03, Z_L1 + 1.15), 0.010, 0.010, segs=8)
+        B.rod('IntFurn', 'PKP_Stainless', (13.85 + sgn_h * 0.195, 17.93, Z_L1 + 1.15), (13.85 + sgn_h * 0.195, 18.03, Z_L1 + 1.15), 0.010, 0.010, segs=8)
     B.box('IntFurn', 'PKP_Stainless', 12.55, 14.25, 17.60, 18.35, Z_L1 + 0.24, Z_L1 + 0.28)
     for lu in (12.56, 14.24):
         for lv in (17.60, 18.35):
-            B.cyl('IntFurn', 'PKP_Stainless', lu, lv, Z_L1 + 0.018, Z_L1 + 0.855, 0.025, segs=8)
+            B.cyl('IntFurn', 'PKP_Stainless', lu, lv, Z_L1 + 0.018, Z_L1 + 0.855, 0.025, segs=12)
     # Commercial Triple-Basin Stainless Sink Counter along East Wall w/ Gooseneck Pre-Rinse Sprayer!
     B.box('IntFurn', 'PKP_Stainless', 15.05, 15.80, 16.50, 19.35, Z_L1 + 0.018, Z_L1 + 0.88)
-    B.cyl('IntFurn', 'PKP_Stainless', 15.66, 17.92, Z_L1 + 0.89, Z_L1 + 1.56, 0.022, segs=10)
-    B.rod('IntFurn', 'PKP_Stainless', (15.66, 17.92, Z_L1 + 1.56), (15.32, 17.92, Z_L1 + 1.44), 0.016, 0.014, segs=8)
+    B.cyl('IntFurn', 'PKP_Stainless', 15.66, 17.92, Z_L1 + 0.89, Z_L1 + 1.56, 0.022, segs=12)
+    B.rod('IntFurn', 'PKP_Stainless', (15.66, 17.92, Z_L1 + 1.56), (15.32, 17.92, Z_L1 + 1.44), 0.016, 0.014, segs=10)
 
     # =========================================================================
     # 2. LEVEL 2 — BROTHERS' DORMITORY SUITES, FRONT STUDY ALCOVE & 2F GANG BATHROOM
@@ -1845,13 +2273,22 @@ def build_interior(B):
     # East Corridor Wall (U=7.18) separating Corridor from 2F Study Lounge (V=3.32..10.28) & Quiet Computer Room (V=14.62..19.78)
     add_int_wall_u(B, 7.18, 3.38, 10.28, Z_L2, Z_CEIL_L2, doors=[(7.90, 9.40, 2.40)])
     add_int_wall_u(B, 7.18, 14.62, 19.72, Z_L2, Z_CEIL_L2, doors=[(15.50, 17.00, 2.40)])
-    # Grand Stairwell Oak Balustrade Guardrail around open floor hole (U=5.55..8.90, V=12.38..14.62)
-    B.box('IntStair', 'PKP_Walnut', 5.56, 8.92, 12.36, 12.44, Z_L2 + 0.94, Z_L2 + 1.00)
-    B.box('IntStair', 'PKP_Walnut', 5.56, 5.64, 12.36, 14.60, Z_L2 + 0.94, Z_L2 + 1.00)
-    for bu in np.linspace(5.68, 8.84, 11):
-        B.cyl('IntStair', 'PKP_DarkWood', bu, 12.40, Z_L2 + 0.012, Z_L2 + 0.930, 0.018, segs=8)
-    for bv in np.linspace(12.56, 14.48, 7):
-        B.cyl('IntStair', 'PKP_DarkWood', 5.60, bv, Z_L2 + 0.012, Z_L2 + 0.930, 0.018, segs=8)
+    # Full 3-Sided Wrap-Around Grand Stairwell Oak/Walnut Safety Balustrade Guardrail (South, West & North open edges!)
+    B.box('IntStair', 'PKP_Walnut', 5.56, 8.80, 12.36, 12.44, Z_L2 + 0.94, Z_L2 + 1.00)  # South handrail
+    B.box('IntStair', 'PKP_Walnut', 5.56, 8.80, 14.56, 14.64, Z_L2 + 0.94, Z_L2 + 1.00)  # North handrail (visible from Foyer!)
+    B.box('IntStair', 'PKP_Walnut', 5.56, 5.64, 12.44, 14.56, Z_L2 + 0.94, Z_L2 + 1.00)  # West handrail
+    # Corner solid walnut newel posts at all 4 stairwell guardrail corners (strictly clear of U=8.85 stairwell wall!)
+    for nu, nv in [(5.60, 12.40), (8.78, 12.40), (5.60, 14.60), (8.78, 14.60)]:
+        B.box('IntStair', 'PKP_Walnut', nu - 0.055, nu + 0.055, nv - 0.055, nv + 0.055, Z_L2 + 0.014, Z_L2 + 1.05)
+    for bu in np.linspace(5.78, 8.62, 12):
+        B.cyl('IntStair', 'PKP_DarkWood', bu, 12.40, Z_L2 + 0.014, Z_L2 + 0.935, 0.018, segs=10)
+        B.cyl('IntStair', 'PKP_DarkWood', bu, 14.60, Z_L2 + 0.014, Z_L2 + 0.935, 0.018, segs=10)
+    for bv in np.linspace(12.60, 14.40, 8):
+        B.cyl('IntStair', 'PKP_DarkWood', 5.60, bv, Z_L2 + 0.014, Z_L2 + 0.935, 0.018, segs=10)
+    # Crisp dark-oak stairwell ceiling fascia skirt trimming the open L2 slab cutout (8mm clear of concrete slab!)
+    B.box('IntTrim', 'PKP_DarkWood', 5.56, 8.84, 14.586, 14.612, 3.352, 3.588)
+    B.box('IntTrim', 'PKP_DarkWood', 5.56, 8.84, 12.408, 12.434, 3.352, 3.588)
+    B.box('IntTrim', 'PKP_DarkWood', 5.558, 5.584, 12.44, 14.58, 3.352, 3.588)
     # Rear Egress Stairwell enclosure on L2 + East Wing Suite Spine (U=11.96, V=3.56..19.55)
     add_int_wall_v(B, 10.30, 8.92, 12.32, Z_L2, Z_CEIL_L2)
     add_int_wall_v(B, 12.94, 8.92, 12.32, Z_L2, Z_CEIL_L2)
@@ -1918,10 +2355,10 @@ def build_interior(B):
     # South & North Front Gable knee-walls (tucked strictly below gable roof slope!)
     for kv in (2.00, 4.64, 18.46, 21.10):
         add_int_wall_v(B, kv, 0.44, 5.36, Z_L3, 8.50)
-    # South & North Cross-Gable knee-walls (U=6.28 & U=8.68, strictly below Cross-Gable roof slopes!)
-    for ku in (6.28, 8.68):
-        add_int_wall_u(B, ku, 0.44, 3.54, Z_L3, 8.66)
-        add_int_wall_u(B, ku, 19.56, 22.66, Z_L3, 8.66)
+    # South & North Cross-Gable knee-walls (U=6.36 & U=8.60, capped at 8.42 strictly below Z_CG_RIDGE=9.90 roof slopes!)
+    for ku in (6.36, 8.60):
+        add_int_wall_u(B, ku, 0.44, 3.54, Z_L3, 8.42)
+        add_int_wall_u(B, ku, 19.56, 22.66, Z_L3, 8.42)
 
     # L3 Main Spine Corridor Walls (U=5.45 & U=11.96) — ends capped at 8.50 strictly BELOW Front Gable roof slopes!
     add_int_wall_u(B, 5.45, 2.00, 2.50, Z_L3, 8.50)
@@ -1933,39 +2370,40 @@ def build_interior(B):
         (19.35, 20.25, 1.72),  # Suite 305 (North Front Gable)
     ])
     add_int_wall_u(B, 5.45, 20.60, 21.10, Z_L3, 8.50)
-    # Full-height sloped privacy partitions between the 3 Barrel Dormer Suites meeting sloped ceiling seamlessly (ZERO gaps!)
+    # Full-height sloped privacy partitions between the 3 Barrel Dormer Suites meeting flush sloped ceiling seamlessly!
     for pv in (8.42, 10.50, 12.60, 14.68):
-        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 4.12, pv - 0.07, pv + 0.07, Z_L3 + 0.012, 7.94, Z_L3 + 0.012, Z_CEIL_L3 - 0.016)
+        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 4.12, pv - 0.07, pv + 0.07, Z_L3 + 0.012, 7.86, Z_L3 + 0.012, Z_CEIL_L3 - 0.016)
         add_int_wall_v(B, pv, 4.12, 5.42, Z_L3, Z_CEIL_L3)
-    # Interior Barrel Dormer Window Alcove Cheeks, Under-Window Plaster Apron & Flush Sloped White Bedroom Ceiling!
-    for dvc in (9.45, 11.55, 13.65):
-        # White plaster alcove side cheeks (u=0.14..2.15, strictly clear of exterior DarkTrim at dvc±0.72!)
-        B.box('IntWall', 'PKP_Plaster', 0.14, 2.15, dvc - 0.708, dvc - 0.652, Z_L3 + 0.012, 8.60)
-        B.box('IntWall', 'PKP_Plaster', 0.14, 2.15, dvc + 0.652, dvc + 0.708, Z_L3 + 0.012, 8.60)
+    # 100% SEALED Flush White-Plastered Barrel-Dormer Window Alcoves & Sloped Bedroom Ceilings (ZERO dark shingles or gaps!)
+    for dvc, sv0, sv1 in ((9.45, 8.42, 10.50), (11.55, 10.50, 12.60), (13.65, 12.60, 14.68)):
+        # Continuous white plaster alcove side cheeks rising past vault springline (8.731 -> 8.750, ZERO gap!)
+        B.box('IntWall', 'PKP_Plaster', 0.14, 2.15, dvc - 0.708, dvc - 0.652, Z_L3 + 0.012, 8.750)
+        B.box('IntWall', 'PKP_Plaster', 0.14, 2.15, dvc + 0.652, dvc + 0.708, Z_L3 + 0.012, 8.750)
         # White plaster under-window apron wall sealing raw exterior stone behind the dormer study desk!
         B.box('IntWall', 'PKP_Plaster', 0.14, 0.20, dvc - 0.650, dvc + 0.650, Z_L3 + 0.012, 7.55)
-        # Flanking white knee-wall cheeks closing left & right of dormer alcove entrance cleanly up to sloped ceiling (Z=7.94)!
-        B.box('IntWall', 'PKP_Plaster', 2.10, 2.18, dvc - 0.975, dvc - 0.710, Z_L3 + 0.012, 7.94)
-        B.box('IntWall', 'PKP_Plaster', 2.10, 2.18, dvc + 0.710, dvc + 0.975, Z_L3 + 0.012, 7.94)
-        # Upper triangular white dormer cheek closures from u=2.15..3.20 meeting exact sloped ceiling line (7.94->8.60)!
-        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 3.20, dvc - 0.708, dvc - 0.652, 7.94, 8.60, 8.58, 8.60)
-        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 3.20, dvc + 0.652, dvc + 0.708, 7.94, 8.60, 8.58, 8.60)
-        # Flush white sloped interior plaster ceiling flanking the barrel dormer (u=2.16..3.48) & bridging u=3.48..4.11!
-        for fv0, fv1 in [(dvc - 0.968, dvc - 0.728), (dvc + 0.728, dvc + 0.968)]:
-            B.sloped_slab('IntCeil', 'PKP_CeilingWhite', [
-                (2.16, fv0, 7.95), (3.48, fv0, 8.78),
-                (3.48, fv1, 8.78), (2.16, fv1, 7.95)
+        # Continuous flush knee-walls closing left & right of dormer alcove up to exact sloped ceiling line (Z=7.86)!
+        B.box('IntWall', 'PKP_Plaster', 2.10, 2.18, dvc - 0.980, dvc - 0.652, Z_L3 + 0.012, 7.86)
+        B.box('IntWall', 'PKP_Plaster', 2.10, 2.18, dvc + 0.652, dvc + 0.980, Z_L3 + 0.012, 7.86)
+        # Continuous upper cheek closures (u=2.15..3.47) sealing barrel vault edge (Z=8.731) seamlessly down to sloped ceiling!
+        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 3.47, dvc - 0.708, dvc - 0.652, 7.86, 8.750, 8.730, 8.750)
+        B.sloped_u('IntWall', 'PKP_Plaster', 2.15, 3.47, dvc + 0.652, dvc + 0.708, 7.86, 8.750, 8.730, 8.750)
+        # 100% Flush PKP_Plaster sloped bedroom ceiling strictly BELOW West roof underside (7.86 @ u=2.15 -> 9.18 @ u=4.12)!
+        # Uses SAME material as walls & barrel vault (PKP_Plaster) -> ZERO seam gaps, ZERO dark slivers, 0 SAT overlaps!
+        for fv0, fv1 in [(dvc - 0.980, dvc - 0.650), (dvc + 0.650, dvc + 0.980)]:
+            B.sloped_slab('IntWall', 'PKP_Plaster', [
+                (2.15, fv0, 7.86), (4.12, fv0, Z_CEIL_L3),
+                (4.12, fv1, Z_CEIL_L3), (2.15, fv1, 7.86)
             ], thick=0.04)
-        B.sloped_slab('IntCeil', 'PKP_CeilingWhite', [
-            (3.48, dvc - 0.968, 8.94), (4.11, dvc - 0.968, Z_CEIL_L3),
-            (4.11, dvc + 0.968, Z_CEIL_L3), (3.48, dvc + 0.968, 8.94)
-        ], thick=0.04)
-        # Built-in Dormer Window Study Desk facing Grant Street!
+        # Continuous baseboards along L3 barrel-dormer suite side walls (strictly clear of U=2.22 knee walls & partition faces!)
+        B.box('IntTrim', 'PKP_DarkWood', 2.25, 5.35, sv0 + 0.082, sv0 + 0.104, Z_L3 + 0.014, Z_L3 + 0.12)
+        B.box('IntTrim', 'PKP_DarkWood', 2.25, 5.35, sv1 - 0.104, sv1 - 0.082, Z_L3 + 0.014, Z_L3 + 0.12)
+        # Built-in Dormer Window Study Desk facing Grant Street + classic banker's lamp!
         B.box('IntFurn', 'PKP_Oak', 0.22, 0.88, dvc - 0.64, dvc + 0.64, Z_L3 + 0.72, Z_L3 + 0.77)
+        add_bankers_lamp(B, 0.45, dvc + 0.42, Z_L3 + 0.77, yaw_deg=-90.0)
         add_wooden_chair(B, 1.25, dvc, Z_L3, yaw_deg=-90.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
     # Cross-Gable Suite Doors (V=3.54 & V=19.56)
-    add_int_wall_v(B, 3.54, 6.28, 8.68, Z_L3, 8.66, doors=[(7.00, 7.90, 1.85)])
-    add_int_wall_v(B, 19.56, 6.28, 8.68, Z_L3, 8.66, doors=[(7.00, 7.90, 1.85)])
+    add_int_wall_v(B, 3.54, 6.36, 8.60, Z_L3, 8.42, doors=[(7.00, 7.90, 1.66)])
+    add_int_wall_v(B, 19.56, 6.36, 8.60, Z_L3, 8.42, doors=[(7.00, 7.90, 1.66)])
     # Rear Egress Stairwell Top Landing Enclosure on L3 + East Wing Spine & Gang Bathroom
     add_int_wall_v(B, 10.30, 8.92, 12.32, Z_L3, Z_CEIL_L3)
     add_int_wall_v(B, 12.94, 8.92, 12.32, Z_L3, Z_CEIL_L3)
@@ -1993,8 +2431,8 @@ def build_interior(B):
     # Furnish Twin Front Gable Attic Suites (304 & 305) & Twin Cross-Gable Attic Suites (306 & 307)!
     add_dorm_suite_furniture(B, 0.50, 5.32, 2.16, 4.16, Z_L3, 8.50, door_side='E', bunk=False)
     add_dorm_suite_furniture(B, 0.50, 5.32, 18.68, 20.62, Z_L3, 8.50, door_side='E', bunk=False)
-    add_dorm_suite_furniture(B, 6.42, 8.18, 0.52, 3.38, Z_L3, 8.66, door_side='N', bunk=False)
-    add_dorm_suite_furniture(B, 6.42, 8.18, 19.72, 22.58, Z_L3, 8.66, door_side='S', bunk=False)
+    add_dorm_suite_furniture(B, 6.42, 8.18, 0.52, 3.38, Z_L3, 8.42, door_side='N', bunk=False)
+    add_dorm_suite_furniture(B, 6.42, 8.18, 19.72, 22.58, Z_L3, 8.42, door_side='S', bunk=False)
 
     # Furnish 4 Full-Height East Wing Dorm Suites (308..311) + 3F Gang Bathroom + Upper Study Commons!
     add_dorm_suite_furniture(B, 12.00, 15.86, 3.56, 7.16, Z_L3, Z_CEIL_L3, door_side='W', bunk=True)
@@ -2020,8 +2458,7 @@ def build_interior(B):
     for cv_c in (14.95, 16.00, 17.05):
         add_wooden_chair(B, 7.80, cv_c, Z_L3, yaw_deg=-90.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
         add_wooden_chair(B, 9.80, cv_c, Z_L3, yaw_deg=90.0, mat='PKP_Oak', pad_mat='PKP_PiKappBlue')
-    B.cyl('IntLight', 'PKP_BrassGold', 8.80, 16.00, Z_L3 + 0.786, Z_L3 + 1.04, 0.020, segs=8)
-    B.cyl('IntLight', 'PKP_PoolFelt', 8.80, 16.00, Z_L3 + 1.045, Z_L3 + 1.12, 0.10, segs=12)
+    add_bankers_lamp(B, 8.80, 16.00, Z_L3 + 0.78, yaw_deg=90.0)
     add_bookcase(B, 11.40, 17.40, Z_L3, length=1.80, height=2.20, yaw_deg=90.0)
 
 
@@ -2030,24 +2467,25 @@ def build_interior(B):
 # ---------------------------------------------------------------------------
 def add_native_lights(coll):
     light_specs = [
-        # Level 1 Warm Residential & Chapter Lights (3000K-3400K warm architectural glow!)
+        # Level 1 Warm Residential & Chapter Lights (Great Room & Library lights strictly BELOW walnut beams at Z=3.04!)
         ('L1_Foyer',        4.50, 11.55, 3.16, 2.2, 2.8, 220, (1.0, 0.94, 0.84)),
-        ('L1_GreatRoom_W',  3.90,  4.45, 3.16, 3.0, 3.6, 360, (1.0, 0.92, 0.80)),
-        ('L1_GreatRoom_E',  7.50,  4.45, 3.16, 2.6, 3.6, 320, (1.0, 0.92, 0.80)),
+        ('L1_GreatRoom_W',  3.90,  4.45, 3.04, 3.0, 3.6, 360, (1.0, 0.92, 0.80)),
+        ('L1_GreatRoom_E',  7.50,  4.45, 3.04, 2.6, 3.6, 320, (1.0, 0.92, 0.80)),
         ('L1_FireGlow',     9.75,  4.45, 0.85, 0.5, 0.8,  85, (1.0, 0.52, 0.16)),
-        ('L1_Library_W',    3.90, 18.65, 3.16, 3.0, 3.6, 340, (1.0, 0.93, 0.82)),
-        ('L1_Library_E',    7.50, 18.65, 3.16, 2.6, 3.6, 300, (1.0, 0.93, 0.82)),
+        ('L1_Library_W',    3.90, 18.65, 3.04, 3.0, 3.6, 340, (1.0, 0.93, 0.82)),
+        ('L1_Library_E',    7.50, 18.65, 3.04, 2.6, 3.6, 300, (1.0, 0.93, 0.82)),
         ('L1_RecRoom',     13.25,  6.70, 3.16, 3.2, 3.8, 340, (1.0, 0.94, 0.84)),
         ('L1_Dining',      13.35, 14.60, 3.16, 3.2, 2.2, 300, (1.0, 0.92, 0.80)),
         ('L1_Kitchen',     13.20, 17.90, 3.16, 3.2, 2.2, 340, (0.98, 0.98, 0.96)),
         ('L1_RearHall',    13.20, 11.65, 3.16, 2.4, 1.2, 120, (1.0, 0.95, 0.88)),
-        # Level 2 Dormitory Suites, Alcove, Corridor & Gang Bathroom
+        # Level 2 Dormitory Suites, Alcove, Corridor & Gang Bathroom (incl. Room 203 L2_WMid_N!)
         ('L2_FrontAlcove',  2.50, 11.55, 6.22, 2.6, 3.2, 240, (1.0, 0.94, 0.84)),
         ('L2_Corr_S',       6.18,  6.80, 6.22, 1.2, 4.5, 160, (1.0, 0.95, 0.86)),
         ('L2_Corr_N',       6.18, 16.50, 6.22, 1.2, 4.5, 160, (1.0, 0.95, 0.86)),
         ('L2_SW_Suites',    2.80,  3.20, 6.22, 2.8, 4.2, 240, (1.0, 0.94, 0.85)),
         ('L2_South_Ctr',    7.75,  1.85, 6.22, 2.4, 1.8, 170, (1.0, 0.94, 0.85)),
-        ('L2_WMid_S',       2.80,  7.30, 6.22, 2.4, 1.8, 140, (1.0, 0.94, 0.85)),
+        ('L2_WMid_S',       2.80,  7.30, 6.22, 2.4, 1.8, 160, (1.0, 0.94, 0.85)),
+        ('L2_WMid_N',       2.80, 15.80, 6.22, 2.4, 1.8, 160, (1.0, 0.94, 0.85)),
         ('L2_NW_Suites',    2.80, 19.80, 6.22, 2.8, 4.2, 240, (1.0, 0.94, 0.85)),
         ('L2_North_Ctr',    7.75, 21.25, 6.22, 2.4, 1.8, 170, (1.0, 0.94, 0.85)),
         ('L2_SE_Suites',   13.90,  6.80, 6.22, 2.4, 4.8, 260, (1.0, 0.94, 0.85)),
@@ -2061,8 +2499,8 @@ def add_native_lights(coll):
         ('L3_Dormer_N',     4.45, 13.65, 8.96, 1.4, 1.4, 150, (1.0, 0.94, 0.84)),
         ('L3_Gable_S',      3.00,  3.32, 8.32, 2.6, 1.8, 170, (1.0, 0.94, 0.84)),
         ('L3_Gable_N',      3.00, 19.78, 8.32, 2.6, 1.8, 170, (1.0, 0.94, 0.84)),
-        ('L3_Cross_S',      7.48,  2.00, 8.48, 1.8, 1.8, 150, (1.0, 0.94, 0.84)),
-        ('L3_Cross_N',      7.48, 21.10, 8.48, 1.8, 1.8, 150, (1.0, 0.94, 0.84)),
+        ('L3_Cross_S',      7.48,  2.00, 8.26, 1.8, 1.8, 150, (1.0, 0.94, 0.84)),
+        ('L3_Cross_N',      7.48, 21.10, 8.26, 1.8, 1.8, 150, (1.0, 0.94, 0.84)),
         ('L3_Corr',         7.80, 11.55, 8.96, 2.2, 6.0, 220, (1.0, 0.94, 0.85)),
         ('L3_SE_Suites',   13.90,  6.80, 8.96, 2.4, 4.8, 250, (1.0, 0.94, 0.85)),
         ('L3_NE_Suites',   13.90, 16.20, 8.96, 2.4, 4.8, 250, (1.0, 0.94, 0.85)),
@@ -2101,7 +2539,7 @@ def main():
     coll['building_name'] = 'Pi Kappa Phi (Omega Chapter)'
     coll['address'] = '330 N. Grant Street, West Lafayette, IN'
     coll['gis_fid'] = 799
-    coll['second_pass_revision'] = 'r01'
+    coll['second_pass_revision'] = 'r02'
     coll['placement_transform'] = 'identity; object coordinates retained in campus world space'
 
     # Clean out any unused data blocks & verify zero objects outside export collection
