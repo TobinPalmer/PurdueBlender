@@ -1,0 +1,28 @@
+{
+  "building_id": "math_sciences",
+  "rank": 30,
+  "agent_conversation_id": "77675a53-9589-46d1-9714-53e7b87e4bd9",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "partial",
+    "summary": "Provisional, from the baseline (first-pass) object list only, before cutaways. Nine typical floor slabs (02-10) and a ground slab exist, plus three furnished spaces: a third-floor library (stacks, books, carrels, group rooms, testing room 352, core stairs and elevators), the MATH 175 tiered lecture hall and a 10th-floor seminar/lounge room. There is no full floor layout (no corridors, offices or classrooms on the other floors).",
+    "evidence": [
+      "audit/math_sciences/second_pass/baseline_next30/inspect_baseline.json",
+      "audit/math_sciences/second_pass/baseline_next30/objects_baseline.json"
+    ],
+    "checked_revision": "r00"
+  },
+  "phase": "research",
+  "current_revision": "r00",
+  "current_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T07:05:00Z"
+}
