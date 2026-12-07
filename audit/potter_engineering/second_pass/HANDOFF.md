@@ -3,8 +3,12 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
-## State (updated 2026-12-07 ~11:58Z)
-- Phase: building r01 (not yet reviewed). Research files done and committed (reference_index.json, coverage_matrix.md,
+## State (updated 2026-12-07 ~12:35Z)
+- Phase: r01 BUILT (SHA 13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef, 174 objects, 1,662,306 B;
+  cache copy cache/potter_engineering/assets/r01_13f74122cf42.blend; snapshot
+  modular/buildings/build_potter_engineering_second_pass_r01.py). Final renders running (final_renders.json, log
+  cache/potter_engineering/diag/final_r01.log), then primary review r01 (prompt: review_prompts/r01_primary.md).
+  Research files done and committed (reference_index.json, coverage_matrix.md,
   viewpoint_log.json, discrepancy_checklist.md incl. item 19, interior_layout.md, dossier README second-pass section).
 - Base asset SHA-256: db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f (first pass). Exact copy:
   cache/potter_engineering/assets/base_db9c22c8cd12.blend. The builder STARTS FROM THIS BASE FILE (keeps the 33
@@ -30,11 +34,13 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
 - ALWAYS pass ABSOLUTE output paths to Blender render/save calls. Every command starts with Set-Location <wc>.
 
 ## Next steps
-1. Finish r01: check the build_check pipeline output (cache/diag/pipe_r01.log, contact sheets
-   cache/diag/sheet_check_r01_{int,off}.jpg), cache copy, snapshot.
-2. Final r01 renders (final_renders.json + finalize_renders.py).
-3. Fill the change_log.md r01 placeholders (@@...@@), status.json in_review, commit via git_sync.
-4. Primary review r01 (review_r01/), then fix findings -> r02 ... confirmation -> finish (brief 11).
+1. Check the final r01 render set (r01/contact_*.jpg, r01/render_meta.json warnings); re-render bad detail views only
+   (render_details.py --views, tool-only fix, asset unchanged).
+2. status.json in_review, commit via git_sync (asset, r01/, snapshot, tools, change_log, HANDOFF, review prompt).
+3. Primary review r01 (review_r01/), then fix findings -> r02 ... confirmation -> finish (brief 11).
+- render_details.py fixes after the r01 check renders: ground plane hidden for interior cameras below Z1 (it had
+  blacked out the mezzanine view), optional per-camera exposure (SE tower stair 3.0), west glazing camera moved onto
+  the plaza deck. tools/point_probe.py = plain-Python ray probe on the coplanar faces JSON (face_probe.py hangs).
 
 ## Open findings
 - No reviews yet.

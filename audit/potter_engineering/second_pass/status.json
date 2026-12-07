@@ -11,7 +11,7 @@
   },
   "phase": "building",
   "current_revision": "r01",
-  "current_asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
+  "current_asset_sha256": "13f74122cf42d254cd7c7dcdd4c749ffd827da8e69ffee6980b120a7954817ef",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": 0.0,
@@ -21,5 +21,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T11:55:00Z"
+  "updated_at": "2026-12-07T12:38:00Z"
 }

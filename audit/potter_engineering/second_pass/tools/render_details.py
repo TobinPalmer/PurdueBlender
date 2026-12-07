@@ -40,7 +40,7 @@ INTERIORS = {  # loc, target, lens (mm)
     "int_room141_potr_lab_F1": ((29.2, 33.4, Z1 + 1.7), (10.0, 24.0, Z1 + 0.5), 16),
     "int_corridor_F1_east": ((49.05, 17.8, Z1 + 1.65), (49.05, 40.0, Z1 + 1.3), 20),
     "int_corridor_F1_north": ((47.2, 41.35, Z1 + 1.65), (19.0, 41.35, Z1 + 1.3), 20),
-    "int_tower_SE_stair": ((51.2, 1.9, Z1 + 1.6), (51.2, -2.5, Z1 + 3.2), 14),
+    "int_tower_SE_stair": ((51.2, 1.9, Z1 + 1.6), (51.2, -2.5, Z1 + 3.2), 14, 3.0),  # optional 4th item: exposure
     "int_mezzanine_M060": ((13.575, 21.0, ZM + 1.55), (13.575, -5.0, ZM + 0.6), 16),
     "int_room205_vignette_F2": ((47.5, 11.4, Z2 + 1.7), (41.0, 7.5, Z2 + 0.6), 16),
 }
@@ -48,7 +48,7 @@ GLAZING = {  # loc, target, lens (mm)
     "glz_south_storefront": ((33.5, -5.0, 1.7), (36.5, 2.15, 2.4), 24),
     "glz_east_upper_rows": ((66.5, 21.0, 1.7), (58.3, 27.0, 7.5), 28),
     "glz_north_upper_rows": ((35.5, 61.5, 1.7), (37.0, 51.75, 7.5), 24),
-    "glz_west_room141": ((-1.5, 25.0, 1.7), (8.7, 29.0, 2.0), 24),
+    "glz_west_room141": ((5.6, 26.0, 2.25), (8.7, 28.0, 1.75), 20),  # standing on the plaza deck (top +0.6)
     "ent_NE_entrance": ((61.0, 60.5, 1.7), (55.5, 51.2, 2.6), 24),
     "ent_SE_entrance": ((61.5, -4.5, 1.7), (55.2, 2.67, 2.6), 24),
 }
@@ -217,12 +217,18 @@ def main():
     def want(n):
         return (not only) or (n in only)
 
-    add_ground(sc)
+    ground = add_ground(sc)
     if "interiors" in groups:
-        for n, (loc, tgt, lens) in INTERIORS.items():
+        for n, spec in INTERIORS.items():
             if want(n):
+                loc, tgt, lens = spec[:3]
+                # below-grade cameras (basement/mezzanine): the review ground plane at z=-0.02 would cut the room
+                # and block its ceiling lights, so it is hidden for those views only
+                ground.hide_render = loc[2] < Z1
                 camera(sc, loc, tgt, lens=lens)
-                render(sc, out, n, R, int(R * 0.62), a.int_exposure, meta, {"group": "interior", "target": tgt})
+                render(sc, out, n, R, int(R * 0.62), spec[3] if len(spec) > 3 else a.int_exposure, meta,
+                       {"group": "interior", "target": tgt, "ground_plane_hidden": ground.hide_render})
+        ground.hide_render = False
     if "glazing" in groups:
         for n, (loc, tgt, lens) in GLAZING.items():
             if want(n):
