@@ -78,7 +78,8 @@ def main():
         shutil.copyfile(src_bs, os.path.join(WC, rel_bs.replace("/", os.sep)))
 
     roof_spec = None
-    for cand in (REL_SP + "/roof_spec.json", REL_SP + "/tools/roof_spec.json"):
+    for cand in (REL_SP + "/roof_spec.json", REL_SP + "/tools/roof_spec.json",
+                 "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/roof_spec.json"):
         if os.path.isfile(os.path.join(WC, cand.replace("/", os.sep))):
             roof_spec = cand
             break
@@ -201,6 +202,22 @@ def main():
             "viewpoint": "n/a",
             "local_paths": [],
             "use": "Excluded as MSEE evidence.",
+            "files": [],
+        },
+        {
+            "id": "REGISTRAR_B012",
+            "kind": "official room data + seating-chart diagram",
+            "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/msee-b012/ (listing: https://www.purdue.edu/registrar/location/west-lafayette/page/3/)",
+            "provider": "Purdue University Office of the Registrar",
+            "author": "Purdue",
+            "license": "not openly licensed: facts recorded here, diagram kept cache-only",
+            "capture_date": "current page (chart image uploaded 2026-07 per its URL path)",
+            "retrieved": "2026-12-07",
+            "shows": ["MSEE B012: 96 stations (9 left-handed), exam capacity 53, fixed seating, tiered floor, 22' AV screen, 24' whiteboard, two document cameras, hearing loop",
+                      "seating chart: rows A-J with a middle aisle; left block 6 seats (rows H and I: 5, outermost omitted); right block 5 seats in rows C-I, 3 (aisle side) in row B, none in rows A and J; the 9 red (left-handed) seats are the aisle seats of the left block in rows A-I"],
+            "viewpoint": "n/a (plan diagram without room outline or compass)",
+            "local_paths": [CACHE + r"\sources\registrar\room_msee_b012_img0.png (cache only)"],
+            "use": "Lecture-hall seat count, rows, aisle, entry gaps and AV equipment (r02). Room position, orientation and size remain estimates.",
             "files": [],
         },
     ]

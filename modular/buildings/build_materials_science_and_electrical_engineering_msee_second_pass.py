@@ -231,8 +231,8 @@ def mat_tile(name):
     w.inputs['Distortion'].default_value = 0.0
     nt.links.new(uv, w.inputs['Vector'])
     n = noise(nt, uv, 0.9, 3.0)
-    base = ramp(nt, n.outputs['Fac'], srgb((172, 62, 40)), srgb((205, 84, 52)), 0.3, 0.7)
-    p = principled(nt, srgb((190, 70, 45)), 0.62, 0.0, 0.45)
+    base = ramp(nt, n.outputs['Fac'], srgb((160, 58, 42)), srgb((188, 74, 52)), 0.3, 0.7)   # r02: deeper terracotta (M01/DD19)
+    p = principled(nt, srgb((175, 64, 46)), 0.62, 0.0, 0.45)
     # darken the lower lip of each course
     cr = nt.nodes.new('ShaderNodeValToRGB')
     e = cr.color_ramp.elements
@@ -246,12 +246,14 @@ def mat_tile(name):
     return m
 
 
-def mat_glass(name, tint=0.42, refl_lo=0.10, refl_hi=0.75, col=(0.36, 0.41, 0.47)):
-    """Thin architectural glass: Transparent (tinted) mixed with a dark glossy Principled by facing angle."""
+def mat_glass(name, tint=0.42, refl_lo=0.16, refl_hi=0.85, col=(0.36, 0.41, 0.47)):
+    """Thin architectural glass (r02): Transparent (tinted) mixed with a near-mirror (metallic Principled,
+    reflectance ~0.9) by facing angle, so the pane reflects ~14% of the sky head-on and ~75% at grazing
+    (M04 / M01 show sky-reflective glazing; r01 used a black glossy layer that read as dark holes)."""
     m, nt, out = new_mat(name)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
     tr.inputs['Color'].default_value = (col[0] * tint / 0.4, col[1] * tint / 0.4, col[2] * tint / 0.4, 1)
-    p = principled(nt, (0.010, 0.012, 0.016, 1), 0.04, 0.0, 0.9)
+    p = principled(nt, (0.90, 0.91, 0.92, 1), 0.04, 1.0, 0.5)
     lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
     f = ramp(nt, lw.outputs['Facing'], (refl_lo, refl_lo, refl_lo, 1), (refl_hi, refl_hi, refl_hi, 1))
     mx = nt.nodes.new('ShaderNodeMixShader')
@@ -296,14 +298,15 @@ def mat_grid(name, tile_rgb, grid_rgb, w, h, gsize=0.022, rough=0.8):
 
 
 def build_materials():
-    mat_brick('brick', (138, 72, 56), (112, 60, 48), (150, 138, 124))
-    mat_brick('brick_soldier', (132, 68, 52), (108, 57, 46), (150, 138, 124), soldier=True)
+    mat_brick('brick', (140, 66, 50), (115, 56, 44), (150, 138, 124))        # r02: deeper red-brown (M01/DD19)
+    mat_brick('brick_soldier', (134, 62, 47), (110, 53, 42), (150, 138, 124), soldier=True)
     mat_simple('stone', (214, 204, 184), 0.7, nscale=3.0, nvar=0.06)
     mat_simple('stone_int', (222, 212, 192), 0.45, nscale=2.0, nvar=0.05)      # interior limestone cladding
     mat_tile('tile')
-    mat_simple('tile_cap', (180, 66, 44), 0.6, nscale=1.5, nvar=0.12)
+    mat_simple('tile_cap', (168, 60, 44), 0.6, nscale=1.5, nvar=0.12)
     mat_glass('glass')
-    mat_glass('glass_door', tint=0.5, refl_lo=0.08, refl_hi=0.6)
+    mat_glass('glass_door', tint=0.5, refl_lo=0.12, refl_hi=0.7)
+    mat_simple('fan_white', (226, 227, 222), 0.4)                              # r02: painted fanlight bars (M01/M04)
     mat_simple('spandrel', (28, 30, 34), 0.15, spec=0.8)
     mat_simple('bronze', (52, 43, 34), 0.38, 0.6)
     mat_simple('fascia', (46, 40, 34), 0.45, 0.4)
@@ -316,13 +319,16 @@ def build_materials():
     mat_simple('mech_grey', (150, 154, 156), 0.5, 0.4)
     mat_simple('concrete', (150, 148, 142), 0.9, nscale=6.0, nvar=0.08)
     mat_simple('paint_cream', (226, 218, 198), 0.75)
-    mat_simple('paint_bluegrey', (98, 112, 126), 0.7)
+    mat_simple('paint_bluegrey', (140, 154, 168), 0.7)                         # r02: light blue-grey (ECE2019_BROWN)
     mat_simple('paint_charcoal', (58, 58, 60), 0.75)
-    mat_simple('paint_maroon', (110, 30, 38), 0.7)
+    mat_simple('paint_maroon', (132, 36, 64), 0.7)                             # r02: raspberry band (ECE2019_RICE)
+    mat_simple('poster_a', (196, 168, 120), 0.5, nscale=6.0, nvar=0.35)
+    mat_simple('poster_b', (92, 128, 168), 0.5, nscale=6.0, nvar=0.35)
+    mat_simple('poster_c', (210, 206, 196), 0.5, nscale=9.0, nvar=0.30)
     mat_simple('paint_white', (236, 236, 232), 0.6)
     mat_simple('ceiling_dark', (40, 40, 44), 0.8)
     mat_grid('ceiling_tile', (232, 230, 222), (190, 190, 186), 1.2192, 0.6096)
-    mat_grid('vct', (206, 200, 186), (176, 170, 158), 0.3048, 0.3048, 0.004, 0.35)
+    mat_grid('vct', (206, 200, 186), (176, 170, 158), 0.3048, 0.3048, 0.004, 0.15)   # r02: waxed, glossy (ECN_HALL)
     mat_grid('terrazzo', (196, 190, 178), (150, 146, 138), 1.2, 1.2, 0.006, 0.25)
     mat_simple('carpet_grey', (92, 94, 98), 0.95, nscale=40.0, nvar=0.12)
     mat_simple('carpet_blue', (52, 62, 86), 0.95, nscale=40.0, nvar=0.12)
@@ -341,7 +347,7 @@ def build_materials():
     mat_simple('pipe_insul', (210, 210, 204), 0.7)
     mat_simple('equip_green', (78, 112, 92), 0.45, 0.3)
     mat_simple('elevator', (170, 172, 172), 0.3, 0.9)
-    mat_emit('troffer', (255, 250, 238), 1.2)
+    mat_emit('troffer', (255, 250, 238), 2.0)                                  # r02: 1.2 -> 2.0 (interiors read too dark)
     mat_emit('led_strip', (255, 248, 236), 3.0)
     mat_emit('screen_lit', (205, 220, 255), 0.6)
 
@@ -705,19 +711,20 @@ def fanlight(mf, mg, f, sc, zspr, zc, r, sb=SET, n=32):
     d0, d1 = -sb - 0.045, -sb + 0.035
     w = 0.07
     ri = arc_pts(sc, zc, r - w / 2, 0.0, math.pi, n)
+    fm = 'fan_white'                    # r02: fanlight bars are painted white/pale (M01, M04), not bronze
     for i in range(n):
-        fbar(mf, f, ri[i], ri[i + 1], w, d0, d1, 'bronze')
-    fbox(mf, f, sc - r, sc + r, d0, d1, zspr, zc + 0.05, 'bronze')        # transom at the springing
-    fbar(mf, f, (sc, zc), (sc, zc + r - w), 0.06, d0 + 0.01, d1, 'bronze')  # centre bar
+        fbar(mf, f, ri[i], ri[i + 1], w, d0, d1, fm)
+    fbox(mf, f, sc - r, sc + r, d0, d1, zspr, zc + 0.05, fm)        # transom at the springing
+    fbar(mf, f, (sc, zc), (sc, zc + r - w), 0.06, d0 + 0.01, d1, fm)  # centre bar
     for ang in (math.pi / 4, 3 * math.pi / 4):
         fbar(mf, f, (sc + 0.3 * r * math.cos(ang), zc + 0.3 * r * math.sin(ang)),
-             (sc + (r - w) * math.cos(ang), zc + (r - w) * math.sin(ang)), 0.05, d0 + 0.01, d1, 'bronze')
+             (sc + (r - w) * math.cos(ang), zc + (r - w) * math.sin(ang)), 0.05, d0 + 0.01, d1, fm)
     for rr in (0.43 * r, 0.30 * r):
         pts = arc_pts(sc, zc, rr, 0.0, math.pi, 16)
         for i in range(16):
-            fbar(mf, f, pts[i], pts[i + 1], 0.045, d0 + 0.01, d1, 'bronze')
+            fbar(mf, f, pts[i], pts[i + 1], 0.045, d0 + 0.01, d1, fm)
     # hub at the centre
-    fbox(mf, f, sc - 0.12, sc + 0.12, d0, d1 + 0.01, zc, zc + 0.16, 'bronze')
+    fbox(mf, f, sc - 0.12, sc + 0.12, d0, d1 + 0.01, zc, zc + 0.16, fm)
 
 
 def build_unit(mf, mg, f, o):
@@ -1037,7 +1044,9 @@ STAIRS = {'SE': (22.26, 29.68, 1, CY, 5.0), 'NW': (-22.26, -29.68, -1, CY, 5.0),
 ST_Y = (CY + TH, STAIRS['SE'][4] - TH / 2)             # clear Y' inside the end-stair enclosures
 LAND = 1.45
 ELEV = (7.42, 12.42, CY + TH / 2, 3.85)
-SB_BOX = (-22.26, 22.26, -10.0, 10.0)
+SB_BOX = (-14.2, 22.26, -10.0, 10.0)        # r02: west end moved from -22.26 so the sunk lecture-room front clears it
+LECT_Y = -11.975                            # r02: partition between the lecture hall (B012) and its support room
+LECT_HOLE = (-29.68 + TH / 2, -14.84 - TH / 2, LECT_Y + TH / 2, -CW - TH / 2)   # B slab opening under the tiered hall
 SB_STAIR = (8.0, 17.5, 8.35, 9.70)          # straight service stair B -> SB, top at X''=8.0
 PARTS = []                                  # (level, axis, c, a0, a1, th) for troffer clearance
 TROW = [0.0] + [s * v for v in (3.0, 5.4, 7.8, 10.2, 12.6, 15.0) for s in (1, -1)]
@@ -1101,9 +1110,10 @@ def ceiling(mc, lv, z, holes, ext=(-IN_X - 0.02, IN_X + 0.02, -IN_Y - 0.02, IN_Y
         mc.face([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], mat, nrm=(0, 0, -1))
         if not lights:
             continue
-        for k in range(1, 21):
-            cx = bayc(k) if k <= 18 else (35.2 if k == 19 else -35.2)
-            for cy in TROW:
+        xs_all = [bayc(k) for k in range(1, 19)] + [35.2, -35.2]
+        xs_cor = xs_all + [j * BAY for j in range(-9, 10)]          # r02: corridor fixtures every ~1.86 m (ECN_HALL)
+        for cy in TROW:
+            for cx in (xs_cor if cy == 0.0 else xs_all):
                 a0, a1, b0, b1 = cx - 0.6, cx + 0.6, cy - 0.3, cy + 0.3
                 if a0 < x0 + 0.12 or a1 > x1 - 0.12 or b0 < y0 + 0.12 or b1 > y1 - 0.12:
                     continue
@@ -1142,8 +1152,9 @@ def dop(s, z, w=1.0, h=2.13):
     return (s - w / 2, s + w / 2, z, z + h)
 
 
-def door(md, axis, c, s, z, w=1.0, h=2.13, side=1, th=TH, leaf='wood', open_=True):
-    """Steel frame in an opening made with dop(); wood leaf opened 90 degrees toward `side` (or closed)."""
+def door(md, axis, c, s, z, w=1.0, h=2.13, side=1, th=TH, leaf='wood_warm', open_=True):
+    """Painted frame in an opening made with dop(); honey-wood leaf opened 90 degrees toward `side`, or closed
+    with a narrow vision lite (r02, ECN_HALL photo: white frames, wood doors with vision panels)."""
     a, b = s - w / 2, s + w / 2
 
     def bx(s0, s1, d0, d1, z0, z1, m):
@@ -1152,15 +1163,24 @@ def door(md, axis, c, s, z, w=1.0, h=2.13, side=1, th=TH, leaf='wood', open_=Tru
         else:
             md.box(c + d0, c + d1, s0, s1, z0, z1, m)
     e = th / 2 + 0.012
-    bx(a, a + 0.05, -e, e, z, z + h, 'steel')
-    bx(b - 0.05, b, -e, e, z, z + h, 'steel')
-    bx(a, b, -e, e, z + h - 0.05, z + h, 'steel')
+    fr = 'paint_white'
+    bx(a, a + 0.05, -e, e, z, z + h, fr)
+    bx(b - 0.05, b, -e, e, z, z + h, fr)
+    bx(a, b, -e, e, z + h - 0.05, z + h, fr)
     lw = w - 0.12
     if open_:
         d0 = side * th / 2
         bx(a + 0.05, a + 0.095, min(d0, d0 + side * lw), max(d0, d0 + side * lw), z + 0.01, z + h - 0.06, leaf)
     else:
-        bx(a + 0.06, b - 0.06, -0.022, 0.022, z + 0.01, z + h - 0.06, leaf)
+        l0, l1, zl0, zl1 = b - 0.38, b - 0.20, z + 1.0, z + 1.85
+        bx(a + 0.06, l0, -0.022, 0.022, z + 0.01, z + h - 0.06, leaf)
+        bx(l1, b - 0.06, -0.022, 0.022, z + 0.01, z + h - 0.06, leaf)
+        bx(l0, l1, -0.022, 0.022, z + 0.01, zl0, leaf)
+        bx(l0, l1, -0.022, 0.022, zl1, z + h - 0.06, leaf)
+        if axis == 'x':
+            md.face([(l0, c, zl0), (l1, c, zl0), (l1, c, zl1), (l0, c, zl1)], 'glass_door', nrm=(0, 1, 0))
+        else:
+            md.face([(c, l0, zl0), (c, l1, zl0), (c, l1, zl1), (c, l0, zl1)], 'glass_door', nrm=(1, 0, 0))
 
 
 def rail(mb, p0, p1, w=0.05, h=0.05, mat='steel'):
@@ -1330,17 +1350,19 @@ def _lounge(m):
     m.box(-0.38, 0.38, -0.36, 0.36, 0.0, 0.10, 'black_plastic')
 
 
-def _seat_row(m, n=16, pitch=0.56):
-    w = n * pitch
-    for i in range(n):
-        x = -w / 2 + pitch * (i + 0.5)
-        m.box(x - 0.24, x + 0.24, -0.22, 0.22, 0.42, 0.48, 'seat_blue')
-        m.box(x - 0.24, x + 0.24, 0.18, 0.23, 0.48, 0.90, 'seat_blue')
-    for i in range(n + 1):
-        x = -w / 2 + pitch * i
-        m.box(x - 0.02, x + 0.02, -0.25, 0.25, 0.0, 0.62, 'chair_grey')
-    m.box(-w / 2, w / 2, -0.62, -0.30, 0.72, 0.75, 'wood')           # continuous writing counter
-    m.box(-w / 2, w / 2, -0.33, -0.30, 0.0, 0.72, 'wood')
+def _lseat(m, left=False):
+    """r02: fixed tiered-hall seat with a tablet arm (registrar: 'fixed seating', 9 left-handed); front = local -Y."""
+    for sx in (-0.295, 0.26):
+        m.box(sx, sx + 0.035, -0.22, 0.26, 0.0, 0.64, 'chair_grey')        # end standards / arm rests
+    m.box(-0.25, 0.25, -0.22, 0.20, 0.42, 0.48, 'seat_blue')                # seat pan
+    m.box(-0.25, 0.25, 0.20, 0.27, 0.46, 0.94, 'seat_blue')                 # back cushion
+    m.box(-0.255, 0.255, 0.27, 0.30, 0.44, 0.96, 'chair_grey')              # back shell
+    t0, t1 = (0.0, 0.30) if left else (-0.30, 0.0)
+    m.box(t0, t1, -0.40, -0.08, 0.70, 0.72, 'white_table')                  # tablet arm (deployed)
+
+
+def _lseat_l(m):
+    _lseat(m, True)
 
 
 def _ahu(m):
@@ -1360,7 +1382,7 @@ def _pump(m):
 def build_library():
     for nm, fn in (('desk', _desk), ('chair', _chair), ('table', _table), ('bench', _bench), ('hood', _hood),
                    ('shelf', _shelf), ('cafe_table', _cafe_table), ('stool', _stool), ('lounge', _lounge),
-                   ('seat_row', _seat_row), ('ahu', _ahu), ('pump', _pump)):
+                   ('lseat', _lseat), ('lseat_l', _lseat_l), ('ahu', _ahu), ('pump', _pump)):
         libdef(nm, fn)
 
 
@@ -1438,9 +1460,10 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
     cx = (x0 + x1) / 2
     aY = lambda v: sd * v                                       # Y' on this side
 
-    def cdoor(x, w=1.0, leaf='wood'):
+    def cdoor(x, w=1.0, leaf='wood_warm'):
         corr[sd].append(dop(x, z0, w))
-        door(md, 'x', sd * CW, x, z0, w, side=sd, leaf=leaf)
+        shut = int(math.floor((x + 40.0) / BAY)) % 2 == 1          # r02: about half the corridor doors closed
+        door(md, 'x', sd * CW, x, z0, w, side=sd, leaf=leaf, open_=not shut)
 
     def sub(y, doors_x, x_a=x0, x_b=x1):
         iwall(mw, lv, 'x', aY(y), x_a, x_b, z0, z1, [dop(x, z0) for x in doors_x])
@@ -1519,7 +1542,7 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         n_, f_, d, y0, y1 = STAIRS[k]
         iwall(mw, lv, 'x', aY(y1), x0, x1, z0, ZTOP[lv])            # enclosure back wall, slab to slab
         iwall(mw, lv, 'x', sd * CW, x0, x1, z1, ZTOP[lv])           # corridor wall above the ceiling line
-        cdoor(n_ + d * (TH / 2 + 0.75), leaf='wood')
+        cdoor(n_ + d * (TH / 2 + 0.75))
         office_set(z0, cx, sd, IN_Y, y1, 2)
     elif kind == 'sbstair':
         n_, f_, d, y0, y1 = STAIRS['SB']
@@ -1587,9 +1610,35 @@ def build_level(lv):
     for sd in (-1, 1):
         ops = list(corr[sd]) + [(a, b, z0 - 1.0, z1 + 1.0) for a, b in open_corr[sd]]
         iwall(mw, lv, 'x', sd * CW, -IN_X, IN_X, z0, z1, ops)
+        posters(mx, lv, sd, z0, corr[sd], open_corr[sd])
     # exterior-wall inner skirting + corridor end treatment
     for m in (mw, md, mx):
         m.build()
+
+
+def posters(mx, lv, sd, z0, ops, opens):
+    """r02: framed posters on the corridor faces between doors (ECN_HALL photo shows regularly spaced framed
+    posters); skips door openings, open fronts and the elevator lobby.  Corridor face at |Y'| = CY."""
+    blocked = [(o[0] - 0.45, o[1] + 0.45) for o in ops] + [(a - 0.3, b + 0.3) for a, b in opens]
+    if sd > 0:
+        blocked.append((7.12, 12.72))
+    last, n = -1e9, 0
+    for j in range(-19, 20):
+        xc = j * BAY / 2
+        if abs(xc) > IN_X - 1.0 or xc - last < 3.0:
+            continue
+        if any(a < xc + 0.33 and b > xc - 0.33 for a, b in blocked):
+            continue
+        last = xc
+        yb, yf = sd * CY, sd * (CY - 0.025)
+        mx.box(xc - 0.32, xc + 0.32, min(yb, yf), max(yb, yf), z0 + 1.25, z0 + 2.15, 'black_plastic',
+               skip=('+y',) if sd > 0 else ('-y',))
+        yp = sd * (CY - 0.027)
+        mat = ('poster_a', 'poster_b', 'poster_c')[(j + (3 if sd > 0 else 0)) % 3]
+        mx.face([(xc - 0.28, yp, z0 + 1.29), (xc + 0.28, yp, z0 + 1.29), (xc + 0.28, yp, z0 + 2.11), (xc - 0.28, yp, z0 + 2.11)],
+                mat, nrm=(0, -sd, 0))
+        n += 1
+    STATS['posters'] = STATS.get('posters', 0) + n
 
 
 def storefront(mx, md, y, a, b, z0, h=3.0):
@@ -1622,7 +1671,7 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
     z0 = LV[lv]
     aY = lambda v: sd * v
 
-    def cdoor(x, w=1.0, leaf='wood'):
+    def cdoor(x, w=1.0, leaf='wood_warm'):
         corr[sd].append(dop(x, z0, w))
         door(md, 'x', sd * CW, x, z0, w, side=sd, leaf=leaf)
     if kind == 'rice':                       # Rice Design Studio (MSEE 190) - ECE 2019 photos (cache only)
@@ -1631,6 +1680,9 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
                                     ('x', -CW, -1, x0 + TH / 2, x1 - TH / 2)):
             clad(mx, ax, c, ns, a0, a1, z0, z0 + 2.65, 'paint_charcoal')
             clad(mx, ax, c, ns, a0, a1, z0 + 2.65, CEIL[lv], 'paint_maroon')
+        # r02: white lettering on the raspberry band above the corridor door (ECE2019_RICE photo)
+        lettering('Bill and Shirley Rice Design Studio', 0.28, (x0 + x1) / 2, -CW - TH / 2 - 0.018, z0 + 2.98,
+                  (0.0, -1.0), 'paint_white', depth=0.008, oname='rice_lettering')
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_grey')
         for xx in (17.3, 20.6, 23.9, 27.2):
             for yy in (-5.2, -9.6):
@@ -1664,31 +1716,74 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
             for xx in (a, b):
                 mx.box(xx - 0.03, xx + 0.03, yv - 0.04, yv + 0.04, z0, z0 + 2.9, 'brushed_metal')
         mx.box(x0 + TH / 2, x1 - TH / 2, yv - 0.04, yv + 0.04, z0 + 2.9, z0 + 3.05, 'brushed_metal')
-    elif kind == 'lecture':                  # B012-type tiered lecture room (estimate), front at X''=x1
-        cdoor(x0 + 1.2)
-        cdoor(x1 - 1.2)
-        xb = x0 + TH / 2
-        for r in range(6):
-            xr = x1 - 2.9 - r * 1.05
+        # r02: building directory screen on the NW wall + seating along the SE wall, clear of the entry axis (estimate)
+        xd = x0 + TH / 2
+        mx.box(xd, xd + 0.04, 5.9, 8.1, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
+        mx.face([(xd + 0.045, 6.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 0.9), (xd + 0.045, 8.0, z0 + 2.3), (xd + 0.045, 6.0, z0 + 2.3)],
+                'screen_lit', nrm=(1, 0, 0))
+        for yy in (5.2, 6.4, 9.6, 10.8):
+            inst('lounge', x1 - TH / 2 - 0.55, yy, z0, yaw_face(-1, 0))
+        inst('cafe_table', x1 - TH / 2 - 0.55, 8.0, z0, 0.0)
+    elif kind == 'lecture':
+        # r02: MSEE B012 after the public Purdue Registrar seating chart (seating-charts/msee-b012): 96 stations
+        # (9 left-handed), rows A-J, middle aisle, a 6-seat block and an up-to-5-seat block; fixed seating, tiered
+        # floor, 22' AV screen, 24' whiteboard.  Position, orientation and dimensions are ESTIMATES: row A at the SE
+        # end (X''=x1), rows rising to the NW; entries on the corridor side where the chart leaves seats out.
+        xb, xf, yh, yb = x0 + TH / 2, x1 - TH / 2, LECT_Y + TH / 2, -CW - TH / 2
+        rh, q, p = 0.15, 0.95, 0.60
+        zp = z0 - 9 * rh                                         # row A floor; row J + rear aisle at corridor level
+        xA = xf - 3.3                                            # row A seat line
+        xd = x0 + 1.28                                           # rear door (row J right block empty on the chart)
+        iwall(mw, lv, 'x', LECT_Y, x0, x1, zp, CEIL[lv] + 0.05, [dop(xd, z0, 0.9)], mA='paint_cream', mB='paint_white')
+        door(md, 'x', LECT_Y, xd, z0, 0.9, side=-1, open_=False)  # support / AV store off the rear aisle (estimate)
+        for i in range(6):
+            inst('shelf', x0 + 3.0 + i * 2.0, -IN_Y + 0.22, z0, yaw_face(0, 1))
+        cdoor(xd)
+        xs0, xs1 = xA - q / 2 + 0.10, xA - q / 2 + 1.40          # front entry stair in the row A/B right-block gap
+        cdoor((xs0 + xs1) / 2, 0.9)
+        mx.box(xb, xf, yh, yb, zp - SLAB, zp, 'concrete', mats={'+z': 'carpet_blue'}, skip=('-x', '+x', '-y', '+y'))
+        mx.face([(xb, yb - 0.006, zp), (xf, yb - 0.006, zp), (xf, yb - 0.006, z0), (xb, yb - 0.006, z0)], 'paint_white', nrm=(0, -1, 0))
+        mx.face([(xf - 0.006, yh, zp), (xf - 0.006, yb, zp), (xf - 0.006, yb, z0), (xf - 0.006, yh, z0)], 'paint_white', nrm=(-1, 0, 0))
+        y11, n = yb - 2.0, 0
+        for r in range(10):                                      # rows A..J, risers 0.15, row pitch 0.95
+            xr, zr = xA - r * q, zp + r * rh
             if r > 0:
-                mx.box(xb, xr + 0.52, -IN_Y, -CW - TH / 2, z0, z0 + r * 0.15, 'paint_white', mats={'+z': 'carpet_grey'},
-                       skip=('-x', '-y', '+y', '-z'))
-            inst('seat_row', xr, -9.14, z0 + r * 0.15, yaw_face(1, 0))
-        floor_fin(mx, xb, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_blue')
-        wb = x1 - TH / 2 - 0.012
-        mx.face([(wb, -12.8, z0 + 0.9), (wb, -5.5, z0 + 0.9), (wb, -5.5, z0 + 2.1), (wb, -12.8, z0 + 2.1)], 'whiteboard',
-                nrm=(-1, 0, 0))
-        for a, b in ((-16.0, -13.2), (-5.1, -2.3)):
-            mx.face([(wb - 0.01, a, z0 + 0.8), (wb - 0.01, b, z0 + 0.8), (wb - 0.01, b, z0 + 2.6), (wb - 0.01, a, z0 + 2.6)],
-                    'screen', nrm=(-1, 0, 0))
-        mx.box(x1 - 1.6, x1 - 1.0, -6.4, -5.8, z0, z0 + 1.1, 'wood')
+                mx.box(xb, xr + q / 2, yh, yb, zp, zr, 'paint_white', mats={'+z': 'carpet_grey'}, skip=('-x', '-y', '+y', '-z'))
+            cols = list(range(2 if r in (7, 8) else 1, 7))
+            cols += [] if r in (0, 9) else list(range(7, 10 if r == 1 else 12))
+            for c in cols:
+                yc = y11 - (11 - c) * p if c >= 7 else y11 - 4 * p - 1.2 - (7 - c) * p
+                inst('lseat_l' if (c == 6 and r < 9) else 'lseat', xr - 0.10, yc, zr, yaw_face(1, 0))
+                n += 1
+        STATS['lecture_seats'] = n
+        # front entry: corridor-level landing, 8 risers down to the row A floor, stepped cheek walls with steel caps
+        yl, rs = yb - 1.1, (z0 - zp) / 8
+        mx.box(xs0, xs1, yl, yb, zp, z0, 'paint_white', mats={'+z': 'carpet_grey'}, skip=('-x', '+x', '+y', '-z'))
+        for xc0, xc1 in ((xs0 - 0.10, xs0), (xs1, xs1 + 0.10)):
+            mx.box(xc0, xc1, yl, yb, zp, z0 + 1.0, 'paint_white', mats={'+z': 'steel'}, skip=('+y', '-z'))
+        for k in range(1, 8):
+            ya_, yb_, zt_ = yl - k * 0.27, yl - (k - 1) * 0.27, z0 - k * rs
+            mx.box(xs0, xs1, ya_, yb_, zp, zt_, 'paint_white', mats={'+z': 'carpet_grey'}, skip=('-x', '+x', '+y', '-z'))
+            for xc0, xc1 in ((xs0 - 0.10, xs0), (xs1, xs1 + 0.10)):
+                mx.box(xc0, xc1, ya_, yb_, zp, zt_ + 1.0, 'paint_white', mats={'+z': 'steel'}, skip=('+y', '-z'))
+        # teaching wall: 24' whiteboard, 22' AV screen above it, lectern and instructor tables (registrar list)
+        yc_, wb = y11 - 3.6, xf - 0.012
+        mx.face([(wb, yc_ - 3.66, zp + 0.85), (wb, yc_ + 3.66, zp + 0.85), (wb, yc_ + 3.66, zp + 2.05), (wb, yc_ - 3.66, zp + 2.05)],
+                'whiteboard', nrm=(-1, 0, 0))
+        mx.face([(wb, yc_ - 3.35, zp + 2.2), (wb, yc_ + 3.35, zp + 2.2), (wb, yc_ + 3.35, zp + 4.3), (wb, yc_ - 3.35, zp + 4.3)],
+                'screen', nrm=(-1, 0, 0))
+        mx.box(xf - 0.2, xf, yc_ - 3.45, yc_ + 3.45, zp + 4.3, zp + 4.42, 'black_plastic', skip=('+x',))
+        mx.box(x1 - 1.55, x1 - 0.95, y11 - 0.9, y11 - 0.2, zp, zp + 1.05, 'wood')
+        mx.box(x1 - 1.6, x1 - 0.9, y11 - 0.95, y11 - 0.15, zp + 1.05, zp + 1.08, 'black_plastic')
+        for yy in (yc_ - 0.95, yc_ + 0.95):
+            inst('table', x1 - 1.5, yy, zp, math.pi / 2)
 
 
 def build_slabs():
     ms = MB('slabs', 'interior')
     se, nw, sb = stair_hole('SE'), stair_hole('NW'), stair_hole('SB')
     slab(ms, LV['SB'], [], top='concrete', ext=SB_BOX)
-    slab(ms, LV['B'], [sb])
+    slab(ms, LV['B'], [sb, LECT_HOLE])
     slab(ms, LV['1F'], [se, nw])
     slab(ms, LV['2F'], ATRIUM + [se, nw])
     slab(ms, LV['3F'], [se, nw], bottom='ceiling_dark')
@@ -1708,8 +1803,8 @@ def build_ceilings():
     mc.build()
 
 
-def lettering(text, size, x, y, z, n, mat, depth=0.012):
-    """Brushed-metal letters on a wall facing F'' direction n; FONT converted to a mesh (no curve kept)."""
+def lettering(text, size, x, y, z, n, mat, depth=0.012, oname='atrium_lettering'):
+    """Raised letters on a wall facing F'' direction n; FONT converted to a mesh (no curve kept)."""
     cu = bpy.data.curves.new(PFX + 'lettering', 'FONT')
     cu.body = text
     cu.size = size
@@ -1722,7 +1817,7 @@ def lettering(text, size, x, y, z, n, mat, depth=0.012):
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     bpy.data.objects.remove(ob, do_unlink=True)
     bpy.data.curves.remove(cu)
-    me.name = PFX + 'lettering'
+    me.name = PFX + oname
     me.materials.clear()
     me.materials.append(MATS[mat])
     a = Vector((FR['a'][0], FR['a'][1], 0)).normalized()
@@ -1732,7 +1827,7 @@ def lettering(text, size, x, y, z, n, mat, depth=0.012):
     up = Vector((0, 0, 1))
     t = P(x, y, z)
     m = Matrix(((rgt.x, up.x, nz.x, t[0]), (rgt.y, up.y, nz.y, t[1]), (rgt.z, up.z, nz.z, t[2]), (0, 0, 0, 1)))
-    o = bpy.data.objects.new(PFX + 'atrium_lettering', me)
+    o = bpy.data.objects.new(PFX + oname, me)
     o.matrix_world = m
     COLS['interior'].objects.link(o)
     o.parent = ROOT
@@ -1786,7 +1881,8 @@ def build_atrium():
     for xx in (-3.4, 3.4):
         inst('cafe_table', xx, -9.2, z0, 0.0)
     ma.build()
-    lettering('MAX W. BROWN ATRIUM', 0.34, 7.42 - TH / 2 - 0.004, -9.1, 2.25, (-1.0, 0.0), 'brushed_metal')
+    # r02: larger, deeper raised metal letters (ECE2019_BROWN photo: large raised letters on the light feature wall)
+    lettering('MAX W. BROWN ATRIUM', 0.42, 7.42 - TH / 2 - 0.02, -9.1, 2.25, (-1.0, 0.0), 'brushed_metal', depth=0.03)
 
 
 def build_stairs():
@@ -1811,13 +1907,13 @@ def build_sb():
     z = LV['SB']
     m.box(x0, x0 + 0.03, -0.9, 0.9, z, z + 2.4, 'steel')                     # utility tunnel door (estimate)
     m.box(x0, x0 + 0.04, -1.0, 1.0, z + 2.4, z + 2.55, 'mech_grey')
-    for i, xx in enumerate((-16.0, -8.5, -1.0, 6.5)):
+    for i, xx in enumerate((-10.0, -2.5, 5.0, 12.5)):
         inst('ahu', xx, -6.0, z, 0.0)
-    for xx in (-17.0, -13.5, -10.0, -6.5, -3.0, 0.5):
+    for xx in (-12.0, -8.5, -5.0, -1.5, 2.0, 5.5):
         inst('pump', xx, 3.2, z, 0.0)
     for (yy, zz, w) in ((-2.2, zt - 0.55, 0.32), (-1.5, zt - 0.55, 0.32), (0.4, zt - 0.9, 0.5)):
         m.box(x0 + 0.5, x1 - 0.5, yy - w / 2, yy + w / 2, zz - w / 2, zz + w / 2, 'pipe_insul')
-    for xx in range(-20, 21, 4):
+    for xx in range(-12, 21, 4):
         m.box(xx - 0.02, xx + 0.02, -2.5, -1.2, zt - 0.4, zt, 'steel')
         m.face([(xx - 0.6, -5.0, zt - 0.02), (xx + 0.6, -5.0, zt - 0.02), (xx + 0.6, -4.9, zt - 0.02), (xx - 0.6, -4.9, zt - 0.02)],
                'led_strip', nrm=(0, 0, -1))

@@ -229,8 +229,10 @@ VIEWS = {
     'i_lobby': dict(cam=(-5.5, 2.0, 1.6), tgt=(-5.5, 16.0, 1.8), lens=20, sun=SW_SUN, exp=1.6, interior=True),
     'i_corridor_1F': dict(cam=(10.0, 0.0, 1.6), tgt=(36.0, 0.0, 1.4), lens=24, sun=SW_SUN, exp=1.6, interior=True),
     'i_corridor_3F': dict(cam=(-20.0, 0.0, 12.39), tgt=(30.0, 0.0, 12.0), lens=24, sun=SW_SUN, exp=1.6, interior=True),
-    'i_lecture_B': dict(cam=(-28.9, -9.0, -2.4), tgt=(-15.5, -9.0, -3.7), lens=18, sun=SW_SUN, exp=1.6, interior=True),
-    'i_sb': dict(cam=(-20.0, 0.0, -10.0), tgt=(10.0, -2.0, -10.6), lens=20, sun=SW_SUN, exp=2.0, interior=True),
+    'i_lecture_B': dict(cam=(-28.9, -6.7, -3.3), tgt=(-14.9, -7.0, -4.4), lens=18, sun=SW_SUN, exp=1.6, interior=True),
+    'i_lecture_front': dict(cam=(-15.5, -11.3, -4.6), tgt=(-27.5, -4.0, -4.0), lens=18, sun=SW_SUN, exp=1.6, interior=True),
+    'i_rice_band': dict(cam=(22.3, -15.6, 1.6), tgt=(22.3, -1.4, 2.7), lens=20, sun=SW_SUN, exp=1.4, interior=True),
+    'i_sb': dict(cam=(-12.6, 0.0, -10.0), tgt=(14.0, -2.0, -10.6), lens=20, sun=SW_SUN, exp=2.0, interior=True),
 }
 
 
