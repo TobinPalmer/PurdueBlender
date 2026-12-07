@@ -6,7 +6,7 @@
    "out": {
     "zmax": {
      "value": 19.8,
-     "n_verts": 24,
+     "n_verts": 40,
      "centroid_uv": [
       42.15,
       18.8
@@ -196,10 +196,10 @@
     },
     "zmax": {
      "value": 23.0,
-     "n_verts": 295,
+     "n_verts": 348,
      "centroid_uv": [
-      -7.33,
-      36.53
+      -5.66,
+      37.62
      ],
      "z_values": [
       19.2,
@@ -218,10 +218,10 @@
    "out": {
     "zmax": {
      "value": 21.7,
-     "n_verts": 54,
+     "n_verts": 92,
      "centroid_uv": [
-      3.66,
-      43.59
+      3.37,
+      43.96
      ],
      "z_values": [
       19.2,

@@ -1,8 +1,8 @@
 {
  "revision": "r03",
  "asset": "modular/buildings/mechanical_engineering.blend",
- "asset_sha256": "8f92a3a62dd3bf06458041985985e870481fb776c486c3bd1e55ca24ff6f2f6c",
- "size_bytes": 3194848,
+ "asset_sha256": "fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab",
+ "size_bytes": 3228379,
  "object_count": 250,
  "mesh_count": 233,
  "world_bounds": [
@@ -47,6 +47,7 @@
   "no_geometry_below_ground": true
  },
  "builder": "modular/buildings/build_mechanical_engineering_second_pass_r03.py",
- "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\assets\\r03_8f92a3a62dd3.blend",
- "fresh_open": "audit/mechanical_engineering/second_pass/r03/fresh_open_r03.json"
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\assets\\r03_fc9eb2ff2530.blend",
+ "fresh_open": "audit/mechanical_engineering/second_pass/r03/fresh_open_r03.json",
+ "fresh_open_method": "reopened from disk with bpy.ops.wm.open_mainfile after the builder's save, same Blender process (rev_job.py)"
 }
