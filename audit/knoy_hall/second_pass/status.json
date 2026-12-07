@@ -1,0 +1,19 @@
+{
+  "building_id": "knoy_hall",
+  "rank": 20,
+  "agent_conversation_id": "a13ac93f-37d1-4e5b-b2b7-fd857a1ca218",
+  "mode": "exterior_and_interior",
+  "phase": "building",
+  "current_revision": "r00",
+  "current_asset_sha256": "45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T02:35:00-05:00"
+}

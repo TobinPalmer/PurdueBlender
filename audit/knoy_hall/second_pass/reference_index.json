@@ -1,0 +1,490 @@
+{
+  "building_id": "knoy_hall",
+  "building_name": "Maurice G. Knoy Hall of Technology (Purdue bldg 75, KNOY)",
+  "frame": "asset-local metres: +X east, +Y north, origin at manifest placement origin (campus 218.3895, 44.1200); headings are degrees clockwise from north",
+  "compiled": "2026-12-07 (round 2 added)",
+  "compiled_by": "Rossen second-pass agent (knoy_hall)",
+  "note": "All images are public Purdue/agency sources viewed through ordinary public pages. Snapshots are downscaled reference copies for review; full-size originals stay in the cache folder. No site visit; no Street View/Maps image endpoints; no AI images.",
+  "sources": [
+    {
+      "id": "polytechnic_featured",
+      "title": "Knoy Hall main entrance (Purdue Polytechnic profile featured image)",
+      "provider": "Purdue Polytechnic Institute",
+      "page_url": "https://polytechnic.purdue.edu/profile/rnawroc",
+      "image_url": "https://polytechnic.purdue.edu/sites/default/files/styles/featured_image/public/article-images/Knoy-featured.jpg?itok=wcvG00BW",
+      "author_license": "Purdue University; rights reserved; used as reference only",
+      "retrieval_date": "2026-12-07 (first pass 2026-10-24)",
+      "capture_date": "unknown (2010s, current signage)",
+      "shows": [
+        "ENT east entrance face: recessed porch, pale soffit band, bronze storefront, silver serif letters KNOY HALL OF TECHNOLOGY on brick fascia, pale coping",
+        "SED/ENT corner, brick colour and bond, planters, railings"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          17,
+          -16
+        ],
+        "height_m": 1.6,
+        "heading_deg": 330,
+        "note": "close, SE of the porch looking N/NW along ENT"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/purdue_polytechnic_knoy_featured.jpg",
+      "measured_or_estimated": "qualitative; proportions scaled from known storey height"
+    },
+    {
+      "id": "hist152_2018",
+      "title": "Knoy Hall (HIST 152 course blog post)",
+      "provider": "Purdue HIST 152 course site (WordPress)",
+      "page_url": "https://hist152purdue.wordpress.com/2018/08/09/knoy-hall/",
+      "image_url": "https://hist152purdue.wordpress.com/wp-content/uploads/2018/08/knoy-hall.jpg?w=1200",
+      "author_license": "course blog; rights reserved; reference only",
+      "retrieval_date": "2026-12-07 (first pass 2026-10-24)",
+      "capture_date": "2018 or earlier",
+      "shows": [
+        "ENT porch and lettering",
+        "approach walk/ramp with brick side walls, limestone caps and black pipe rails",
+        "CH_A / D chamfer strips at L1-L4",
+        "SED 1-storey strip"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          32,
+          -30
+        ],
+        "height_m": 1.6,
+        "heading_deg": 315,
+        "note": "on the SE walk looking NW"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/hist152_2018_knoy_main_entrance.jpg",
+      "measured_or_estimated": "qualitative; pane counts read where legible"
+    },
+    {
+      "id": "gateway2018_p38",
+      "title": "Gateway Formation Study / Massing Studies Draft (2018-05-31), p. 38 photo 'Knoy Hall'",
+      "provider": "Purdue University College of Engineering (public PDF)",
+      "page_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-10-24 (first pass; PDF copy audit/complete_knoy/2018-05-31_knoy_massing_studies.pdf)",
+      "capture_date": "before 2018-05",
+      "shows": [
+        "entrance from the ramp",
+        "flagpole with US flag above Indiana flag rising above the roof",
+        "small white rooftop unit",
+        "CH_A/D strips"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          27,
+          -22
+        ],
+        "height_m": 1.6,
+        "heading_deg": 305
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+      "measured_or_estimated": "qualitative"
+    },
+    {
+      "id": "gateway2018_p24",
+      "title": "Gateway study p. 24: 'Serpentine: Knoy Hall Connection' - Typical Plan Levels 2-4 and Existing Knoy Elevations (floor-to-floor 14'-8\")",
+      "provider": "Purdue University College of Engineering (public PDF)",
+      "page_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-10-24 (first pass)",
+      "capture_date": "2018-05-31",
+      "shows": [
+        "typical L2-L4 room layout: west office bar + corridor, west stair and washroom core, south-face offices, east-face offices, large central labs in the south block, NE diagonal wing with perimeter offices and a large central room, SE stair, NE stair",
+        "Levels 1-4 floor-to-floor height 14'-8\" (4.47 m) datum"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p24_highres_crop.jpg; audit/knoy_hall/second_pass/sources/gateway2018_p24_knoy_typical_plan_existing_elevations.jpg",
+      "measured_or_estimated": "floor-to-floor MEASURED (drawn dimension); plan registered to the GIS footprint by hand affine, about +/-1 m"
+    },
+    {
+      "id": "gateway2018_p16",
+      "title": "Gateway study p. 16: Northwestern Avenue street elevation",
+      "provider": "Purdue University College of Engineering (public PDF)",
+      "page_url": "https://engineering.purdue.edu/~frosch/Renderings/Gateway/2018-05-31%20MASSING%20STUDIES%20DRAFT%20INCLUDING%20LANDSCAPE.pdf",
+      "retrieval_date": "2026-10-24 (first pass)",
+      "capture_date": "2018-05-31",
+      "shows": [
+        "stepped massing silhouette of Knoy along Northwestern Ave (east side)"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p16_northwestern_ave_elevation.jpg",
+      "measured_or_estimated": "schematic massing only"
+    },
+    {
+      "id": "campus_bldg75",
+      "title": "Maurice G. Knoy Hall of Technology - Purdue campus buildings collection, building 75",
+      "provider": "Purdue University Libraries (collections.lib.purdue.edu)",
+      "page_url": "https://collections.lib.purdue.edu/campus/buildings/75",
+      "image_url": "https://collections.lib.purdue.edu/campus/images/buildings/75-maurice-g-knoy-hall-of-technology.jpeg",
+      "author_license": "Purdue University Libraries; reference only",
+      "retrieval_date": "2026-12-07 (first pass record audit/batch4_knoy/purdue_campus_knoy_feature189_r23.json)",
+      "capture_date": "unknown (historic, likely 1980s)",
+      "shows": [
+        "SB_E east face with 4 ribbon strips",
+        "chamfer CH_A/D strips",
+        "1-storey lettered entrance block",
+        "stepped NE terraces with pale copings and blank brick risers",
+        "blank penthouse box flush above the chamfer",
+        "tall blank brick tower block"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          70,
+          -10
+        ],
+        "height_m": 25,
+        "heading_deg": 280,
+        "note": "elevated oblique from the E/SE"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+      "measured_or_estimated": "qualitative; strip counts per face"
+    },
+    {
+      "id": "earchives_pbuildings_1125",
+      "title": "Purdue Buildings collection item 1125 (PPBUC01785), Knoy exterior",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives / CONTENTdm)",
+      "page_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1125/",
+      "image_url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:1125/full/full/0/default.jpg",
+      "author_license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "unknown (c. 1980s)",
+      "shows": [
+        "SED 1-storey strip and ENT corner from the SE plaza",
+        "D/CH_A strips above"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          35,
+          -5
+        ],
+        "height_m": 1.6,
+        "heading_deg": 300
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/archives_PPBUC01785_cdm1125_exterior.jpg",
+      "measured_or_estimated": "qualitative"
+    },
+    {
+      "id": "earchives_pbuildings_1126",
+      "title": "Purdue Buildings collection item 1126 (PPBUC01786), Knoy exterior in winter",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "page_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1126/",
+      "image_url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:1126/full/full/0/default.jpg",
+      "author_license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "unknown (winter, c. 1980s)",
+      "shows": [
+        "east faces: SB_E strips, entrance block, NE terrace ends"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          60,
+          0
+        ],
+        "height_m": 2,
+        "heading_deg": 270
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/archives_PPBUC01786_cdm1126_exterior_winter.jpg",
+      "measured_or_estimated": "qualitative"
+    },
+    {
+      "id": "earchives_pbuildings_4",
+      "title": "Purdue Buildings collection item 4: Knoy (Technology Building) interior under construction - high-bay laboratory",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "page_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/4/",
+      "author_license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "c. 1983-1984 (construction)",
+      "shows": [
+        "windowless double-height high-bay lab: circular (polar) monorail crane around a central round column, steel mezzanine gallery with pipe rails on two walls, steel stair, painted CMU walls, steel joists and metal deck with fluorescent fixtures, soil pit floor"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/archives_pbuildings_cdm4_interior_construction.jpg",
+      "measured_or_estimated": "qualitative; location in the building NOT stated (windowless; most consistent with the basement levels, see interior_layout.md)"
+    },
+    {
+      "id": "earchives_psd_4198",
+      "title": "Ryne McHugh riding scooter (Knoy Hall corridor), 2009-03-10, PSD00002409",
+      "provider": "Purdue University Libraries, Karnes Archives (Purdue Photographic Services / University News Service)",
+      "page_url": "https://earchives.lib.purdue.edu/digital/collection/psd/id/4198",
+      "image_url": "https://earchives.lib.purdue.edu/digital/api/singleitem/image/psd/4198/default.jpg",
+      "author_license": "Courtesy University News Service / Purdue Libraries Karnes Archives; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2009-03-10",
+      "shows": [
+        "ground-floor corridor/lobby finishes: terrazzo-like floor, exposed red brick piers and walls, 2x4 acoustic ceiling with fluorescent troffers, blue lockers, blue handrail, bronze-framed doors"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg",
+      "measured_or_estimated": "qualitative finishes"
+    },
+    {
+      "id": "liu_dissertation_fig3_19d",
+      "title": "X. Liu, D.Sc. dissertation (Purdue IISL), Fig. 3.19(d): Knoy Hall 1st-floor plan with walking trajectory",
+      "provider": "Purdue Engineering (public PDF)",
+      "page_url": "https://engineering.purdue.edu/IISL/Publications/DSc_Dissertations/Xiaoyu_Liu.pdf",
+      "retrieval_date": "2026-10-24 (first pass)",
+      "capture_date": "c. 2020",
+      "shows": [
+        "L1 plan: corridor loop around a big central lab area in the south block, perimeter rooms, diagonal NE wing rooms and zig-zag corridor"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/liu_dissertation_fig3_19d_knoy_ground_plan.jpg",
+      "measured_or_estimated": "plan topology; registration about +/-1 m (first-pass trace)"
+    },
+    {
+      "id": "cerias_2012_fig3_3",
+      "title": "CERIAS tech report 2012-07, pp. 74-76, Fig. 3.3 Knoy plan overlay",
+      "provider": "Purdue CERIAS (public PDF)",
+      "page_url": "https://www.cerias.purdue.edu/assets/pdf/bibtex_archive/2012-07.pdf",
+      "retrieval_date": "2026-10-24 (first pass)",
+      "capture_date": "2012",
+      "shows": [
+        "Knoy floor outline/corridor overlay used to cross-check the plan registration"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/cerias2012_fig3_3_knoy_plan_overlay_crop.jpg",
+      "measured_or_estimated": "topology only"
+    },
+    {
+      "id": "bep_2019",
+      "title": "Knoy Building Emergency Plan 2019, p. 3 site evacuation map; BEP web page labels 'UPPER BASEMENT' / 'LOWER BASEMENT'",
+      "provider": "Purdue Polytechnic Institute",
+      "page_url": "https://old.polytechnic.purdue.edu/schools/engineering-technology/safety-training/building-emergency-plan",
+      "retrieval_date": "2026-10-24 (first pass; PDF copy audit/complete_knoy/BEP_2019.pdf)",
+      "capture_date": "2019",
+      "shows": [
+        "footprint outline and exits",
+        "existence of two basement zones"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/knoy_hall/second_pass/sources/bep2019_p3_site_evacuation_map.jpg",
+      "measured_or_estimated": "presence only (no basement datum or plan)"
+    },
+    {
+      "id": "polytechnic_news_2017_pv",
+      "title": "New Knoy rooftop solar array generates more power, learning opportunities and research (2017-05-22)",
+      "provider": "Purdue Polytechnic newsroom",
+      "page_url": "https://old.polytechnic.purdue.edu/newsroom/new-knoy-rooftop-solar-array-generates-more-power-learning-opportunities-and-research",
+      "retrieval_date": "2026-12-07 (first pass 2026-10-24)",
+      "capture_date": "2017 (array installed 2017-04-18; 28 panels, 8 kW)",
+      "shows": [
+        "28 PV panels on tall silver A-frame racks with steep south tilt on the south-block roof",
+        "lower rack of dark solar-thermal collectors",
+        "light membrane roof, parapet with pale coping"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          5,
+          -30
+        ],
+        "height_m": 20.5,
+        "heading_deg": 220,
+        "note": "on the R4 south roof"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/polytechnic_news_2017_knoy_rooftop_pv.jpg",
+      "measured_or_estimated": "panel count MEASURED (stated); rack geometry estimated, position from orthophoto"
+    },
+    {
+      "id": "esri_world_imagery_z20",
+      "title": "Esri World Imagery z20 mosaic with GIS footprint ring",
+      "provider": "Esri World Imagery (tools/tiles.py)",
+      "author_license": "Esri and its data providers; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "unknown (recent)",
+      "shows": [
+        "roof plan: stepped terraces, penthouse, tower, PV array position, light membrane"
+      ],
+      "viewpoint": {
+        "type": "orthophoto"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/esri_world_imagery_z20_mosaic_with_gis_ring.jpg",
+      "measured_or_estimated": "plan positions MEASURED to about 0.5 m"
+    },
+    {
+      "id": "indianamap_ortho_2023",
+      "title": "IndianaMap 2023 orthophoto, Knoy roof detail",
+      "provider": "IndianaMap (State of Indiana, public)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2023",
+      "shows": [
+        "roof equipment, PV and solar-thermal rows, pavers, terraces"
+      ],
+      "viewpoint": {
+        "type": "orthophoto"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/indianamap_ortho_2023_knoy_roof_detail.jpg",
+      "measured_or_estimated": "plan positions MEASURED to about 0.5 m"
+    },
+    {
+      "id": "lidar_2018_ql2",
+      "title": "Indiana statewide LiDAR 2018 QL2, tile in2018_30001885_12",
+      "provider": "Indiana Office of Technology / USGS 3DEP",
+      "author_license": "public domain (CC0)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018-04-20",
+      "shows": [
+        "roof heights per zone (raw-point percentiles): bumps 4.40, R1 5.32, R2 9.79, R3 14.27, R4 18.73, penthouse/tower 22.40 m above plaza datum; parapet tops; flagpole"
+      ],
+      "viewpoint": {
+        "type": "point cloud"
+      },
+      "local_path": "cache only (C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/knoy_hall/sources/knoy_lidar_local.npz); zones in audit/knoy_hall/second_pass/lidar_zones.json",
+      "measured_or_estimated": "MEASURED (about +/-0.15 m)"
+    },
+    {
+      "id": "gis_footprint",
+      "title": "Purdue campus GIS building polygon (first-pass vertices)",
+      "provider": "Purdue campus GIS (first pass audit/batch4_knoy/gis_vertices_local.json)",
+      "retrieval_date": "2026-10-24 (first pass)",
+      "shows": [
+        "verified 29-vertex footprint ring"
+      ],
+      "local_path": "audit/batch4_knoy/gis_vertices_local.json",
+      "measured_or_estimated": "MEASURED (verified footprint)"
+    },
+    {
+      "id": "rea_gateway_site_plan",
+      "title": "REA (Rundell Ernstberger Associates) Gateway Complex landscape site plan, labels 'KNOY HALL (BUILDING INDEX #T-5)'",
+      "provider": "Rundell Ernstberger Associates (landscape architect) project page",
+      "page_url": "https://www.reasite.com/projects/gateway-bldg-purdue",
+      "image_url": "https://cdn.prod.website-files.com/60e86456955487486ef5835e/618bf1121c7fde50c150ed92_PU%20Gateway%20Bldg_web01.JPG",
+      "author_license": "REA; rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "design drawing c. 2019-2021",
+      "shows": [
+        "Knoy plan outline in context: straight west face with the small rotated NW tower bump, NE notch/terrace, east ENT notch with main entrance, flat south face",
+        "'02 KNOY Access' door markers on the west face near the NW end (local y about +25..+28), on the west face near the SW end (local y about -29) and at the east ENT notch (main entrance)",
+        "Gateway N-S wing (Dudley) west of Knoy across '06 Bike/Ped/Service Drive' and '07 Service Area' (about 10-12 m); Gateway E-W wing (Lambertus) south of Knoy across '09 Outdoor Working Area' (about 12 m); Potter further west, Electrical Engineering north, Brown Lab south"
+      ],
+      "viewpoint": {
+        "type": "plan",
+        "scale_note": "about 11.46 px/m in the 2x crop; west face about 72 m (ring v26-v9 71.4 m)"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/rea_gateway_site_plan_knoy_crop.jpg; audit/knoy_hall/second_pass/sources/rea_gateway_site_plan_legend.jpg",
+      "measured_or_estimated": "plan positions scaled (about +/-1.5 m); door marker positions approximate"
+    },
+    {
+      "id": "polytechnic_gateway_dedication_2023",
+      "title": "Purdue Polytechnic news: Dudley and Lambertus halls Gateway Complex dedication (2023)",
+      "provider": "Purdue Polytechnic Institute",
+      "page_url": "https://polytechnic.purdue.edu/newsroom/dudley-lambertus-halls-gateway-complex-dedication-signals-kinship-between-polytechnic",
+      "image_url": "https://polytechnic.purdue.edu/sites/default/files/styles/featured_image/public/article-images/Gateway-dedication-wide-featured.png?itok=z9vbETB1",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2023-04",
+      "shows": [
+        "text: Michael Golden Laboratories' eastern part (Michael Golden Hall) was removed in 1982 and replaced by Knoy Hall; MGL and the Nuclear Engineering Building were demolished from 2020 for the Gateway Complex (dedicated 2023-04-14)",
+        "photo: Gateway brick wing with cylindrical brick tower (NOT Knoy)"
+      ],
+      "viewpoint": null,
+      "local_path": "cache only (research2/full/04.png)",
+      "measured_or_estimated": "historical context (text)"
+    },
+    {
+      "id": "ie_mgl_history_2019",
+      "title": "Purdue IE news 2019 'MGL history' (Michael Golden Laboratories)",
+      "provider": "Purdue School of Industrial Engineering",
+      "page_url": "https://engineering.purdue.edu/IE/news/2019/mgl-history",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-12-07",
+      "shows": [
+        "text: Michael Golden Hall removed 1982, replaced by Knoy; MGL demolition for the Gateway project; initial Gateway rendering (gateway-initial.jpg)"
+      ],
+      "viewpoint": null,
+      "local_path": "cache only (research2/full/23.jpg)",
+      "measured_or_estimated": "historical context (text)"
+    },
+    {
+      "id": "bsa_dudley_highbay_44",
+      "title": "BSA LifeStructures Dudley Hall high-bay lab photo (window view of a neighbouring brick building)",
+      "provider": "BSA LifeStructures project page",
+      "page_url": "https://www.bsadesign.com/project/dudley-hall-and-lambertus-hall/",
+      "image_url": "https://www.bsadesign.com/wp-content/uploads/2022/12/03590127_01A_N248_websitefull.jpg",
+      "author_license": "BSA LifeStructures; rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2022",
+      "shows": [
+        "through a Dudley window: a red-brown brick building about 10-15 m away with two continuous ribbon windows (light/bronze frames, one open hopper sash) and deep brick spandrels; position and distance are consistent with Knoy's west face across the service drive, but the building is NOT identified in the source"
+      ],
+      "viewpoint": {
+        "note": "from inside the Gateway N-S wing looking east (inferred, unconfirmed)"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/bsa_dudley_highbay_window_view_brick_neighbour.jpg",
+      "measured_or_estimated": "UNCONFIRMED identity; used only as weak support for ribbon windows with operable hopper sashes on the west face"
+    },
+    {
+      "id": "purdue_today_2022q3_construction",
+      "title": "Purdue Today 2022 Q3: projects continue to transform campus",
+      "provider": "Purdue University News",
+      "page_url": "https://www.purdue.edu/newsroom/archive/purduetoday/releases/2022/Q3/projects-continue-to-transform-west-lafayette-campus-as-new-academic-year-gets-underway.html",
+      "author_license": "Purdue University; reference only",
+      "retrieval_date": "2026-12-07",
+      "shows": [
+        "text: 'Pedestrians and bicyclists can access Knoy Hall of Technology from Northwestern Avenue' (west-side access during Gateway construction)"
+      ],
+      "viewpoint": null,
+      "local_path": "cache only",
+      "measured_or_estimated": "context (text)"
+    },
+    {
+      "id": "bsa_brickworks_gateway_context",
+      "title": "Gateway Complex photos and renderings (BSA LifeStructures 36/37/45; Brickworks 55/56; REA gallery 61/63-66; Purdue 06/21)",
+      "provider": "BSA LifeStructures, Brickworks Supply, REA, Purdue News",
+      "page_url": "https://www.bsadesign.com/project/dudley-hall-and-lambertus-hall/; https://www.brickworkssupply.com/inspiration-resources/articles/purdue-university-dudley-hall-lambertus-hall; https://www.reasite.com/projects/gateway-bldg-purdue",
+      "author_license": "rights reserved; reference only",
+      "retrieval_date": "2026-12-07",
+      "shows": [
+        "the neighbouring Gateway buildings only (brick wings, cylindrical brick tower, dark roofs); none shows a usable view of Knoy's S, W, N or NW faces"
+      ],
+      "viewpoint": null,
+      "local_path": "cache only (research2/full, research2/sheet_00..05.jpg)",
+      "measured_or_estimated": "context only"
+    }
+  ],
+  "searches_without_usable_results": [
+    {
+      "where": "KartaView API (api.kartaview.org)",
+      "date": "2026-12-07",
+      "result": "0 photos near Knoy; sequence endpoint 'Restricted access'"
+    },
+    {
+      "where": "Purdue e-Archives CONTENTdm per-collection searches: pbuildings, puhistphot, psd, pufaculty, php",
+      "date": "2026-12-07",
+      "result": "only pbuildings 4, 1125, 1126 and psd 4198 show Knoy"
+    },
+    {
+      "where": "Wikimedia Commons (MediaWiki API) 'Knoy Hall'",
+      "date": "2026-12-07",
+      "result": "no photos of the building"
+    },
+    {
+      "where": "OpenStreetMap Overpass",
+      "date": "2026-12-07",
+      "result": "HTTP 504; footprint already verified from campus GIS"
+    },
+    {
+      "where": "Purdue provost space PDF KNOY_B029.pdf",
+      "date": "2026-12-07",
+      "result": "HTTP 404 (room B029 implies a basement)"
+    },
+    {
+      "where": "Purdue Archives finding aids UA 141 (floorplan, 1984) and UA 62 (construction photos)",
+      "date": "2026-10-24",
+      "result": "metadata only, no digitised plans"
+    },
+    {
+      "where": "ConstructConnect 'Knoy Hall G007 instructional lab refresh 2024'",
+      "date": "2026-10-24",
+      "result": "subscription documents; only confirms room G007"
+    },
+    {
+      "where": "search_web + page scraping round 2 (Purdue News/Today, Polytechnic, IE, BSA, Brickworks, REA, Flickr-style pages): 72 candidate images reviewed on contact sheets",
+      "date": "2026-12-07",
+      "result": "site plan and history found; no photo of Knoy's S, W, N or NW faces (only the Gateway neighbours)"
+    }
+  ],
+  "coverage_gap": "No public photos of the south (S), west (W3, W_3_4, W_8_9), north-west (NW_13_14, tower) or north faces were found after two research rounds (72 more candidates reviewed 2026-12-07); those opening schedules are estimates continuing the documented east-side ribbon-window system, constrained by plan room widths (Gateway p24), LiDAR/ortho massing, the REA site plan door markers and one unconfirmed window view (bsa_dudley_highbay_44)."
+}
