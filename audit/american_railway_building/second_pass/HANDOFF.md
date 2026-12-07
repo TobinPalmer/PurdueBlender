@@ -1,5 +1,16 @@
 # HANDOFF: american_railway_building (Rossen second pass, exterior-only)
 
+## Paused 2026-12-07 15:09Z (coordinator pause for a laptop restart)
+
+- **Where I stopped:** the r02 builder (committed in 1dbdf1e) passed a full dev build, tag `r02c` (cache `dev/r02c/`, complete, not partial): BUILD_OK, fresh-open check clean (311 objects, no libraries, no images, no fonts), lettering in pala.ttf (condense 0.483), dev asset 984,101 bytes. The S05 storefront, frieze, tablet and S03 crops match well.
+- **No Blender job, reviewer or timer is running.** The asset on disk is still r01 (`fbd1abc7cfc2...`).
+- **Planned small builder tweaks before the final r02 build** (from the r02c crops):
+  - brick ramp: lift the two dark unit classes (less purple-black checkering in S05) and lighten the mortar slightly (to ~0.40/0.39/0.37); S03 colour ratios photo/render are 1.10-1.40 (too dark);
+  - gooseneck shade: convex dome profile instead of a straight cone;
+  - SE soldier lintel reads dark brown: use the ramped brick look for the soldier units;
+  - optional thin concrete pad in front of the SE storefront (S05).
+- **Re-run first after resume:** apply those tweaks, then `dev_batch.py r02d --out <cache>/dev/r02d/arb_r02d.blend --views spoint02_fit,close_sw_tablet,close_se_arches,close_glazing_se_ground` (or go straight to `dev_batch.py r02f` + `package_rev.py r02 --prev r01`).
+
 Updated: 2026-12-07 ~14:45Z (after the 13:07Z force-cancel and 14:34Z restart). Read `audit/second_pass_rossen_next30/AGENT_BRIEF.md` first.
 
 ## State
