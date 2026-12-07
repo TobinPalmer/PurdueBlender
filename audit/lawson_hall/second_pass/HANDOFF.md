@@ -2,6 +2,11 @@
 
 - **Agent:** Rossen second-pass agent, conversation `fb59ef2e-8bc2-491e-aef0-28f4f892c1a6`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (exterior-only mode, section 1.6). Rank 26.
+- **Split research mode (brief 1.7, joined 17:39Z):**
+  - research lead (Gemini Pro) `2c681fc3-bdbb-4c65-9d2b-57bbc6b138dc` owns `research/second_pass/buildings/lawson_hall/`, `sources/` and `reference_index.json`; the modeler no longer edits them;
+  - RESEARCH REQUEST 1-7 sent 17:45Z: west face, north face, south entrance, Commons curtain wall, colours, roof, floor heights/site;
+  - always commit with `--paths`; send `lawson_hall FINISHED` to the research lead along with DONE.
+- **Worker mindset (brief 1.8):** the think-like-claude proof rules apply; write `final_report.md` (skill section 10 format) before the final commit.
 - **Asset:** `modular/buildings/lawson_hall.blend`, collection `Asset_lawson_hall`, scene `Building_lawson_hall`, root `AssetRoot_lawson_hall`.
   - **r01 is saved** (built 14:57Z):
     - SHA `d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e`, 973,142 bytes, 584 objects (582 meshes);

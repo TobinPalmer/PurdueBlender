@@ -76,41 +76,56 @@ def rect(x0, x1, y0, y1):
 
 # ------------------------------------------------------------------ Commons curtain wall (GIS 12..40)
 def commons(REP):
-    R = P1.RING; src = R[12:41]; path = resample(src, 13)
-    ZR = [0.95, 2.85, 4.80, 5.25, 7.5, 9.75, 10.2, 12.75, 15.35]
-    SPAN = ((4.80, 5.25), (9.75, 10.2))
+    # r02: full-height glass on a 0.2 m curb, 10 bays, 6 transoms (my brightness profile of gibraltar_design_se_2017 /
+    # cs_2006_movie_se_wide, label P), thin silver cap 15.45-15.63, no brick parapet and no spandrel bands.
+    R = P1.RING; src = R[12:41]; path = resample(src, 10)
+    ZR = [0.2, 1.95, 4.45, 6.75, 8.7, 11.1, 13.1, 15.45]
     g = offset(path, 0.04)
     for i in range(len(path) - 1):
         o = lft(path[i], path[i + 1]); out = (o[0], o[1], 0.0)
         for j in range(len(ZR) - 1):
             za, zb = ZR[j], ZR[j + 1]
-            key = "spandrel" if (za, zb) in SPAN else "cwglass"
-            L.opoly(L.A(key), [(g[i][0], g[i][1], za), (g[i + 1][0], g[i + 1][1], za),
-                               (g[i + 1][0], g[i + 1][1], zb), (g[i][0], g[i][1], zb)], out)
+            L.opoly(L.A("cwglass"), [(g[i][0], g[i][1], za), (g[i + 1][0], g[i + 1][1], za),
+                                     (g[i + 1][0], g[i + 1][1], zb), (g[i][0], g[i][1], zb)], out)
     mc = offset(path, 0.05)
     for i in range(len(path)):
         a = path[max(i - 1, 0)]; b = path[min(i + 1, len(path) - 1)]
         t = (b[0] - a[0], b[1] - a[1]); k = math.hypot(*t); t = (t[0] / k, t[1] / k); nn = (-t[1], t[0])
-        L.obox(L.A("mullion"), mc[i], (t[0] * 0.04, t[1] * 0.04), (nn[0] * 0.11, nn[1] * 0.11), 0, 0.95, 15.35)
+        L.obox(L.A("mullion"), mc[i], (t[0] * 0.04, t[1] * 0.04), (nn[0] * 0.11, nn[1] * 0.11), 0, 0.2, 15.45)
     tc = offset(path, 0.04)
     for i in range(len(path) - 1):
         p, q = tc[i], tc[i + 1]; c = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
         t = (q[0] - p[0], q[1] - p[1]); k = math.hypot(*t); t = (t[0] / k, t[1] / k); nn = (-t[1], t[0])
         h = k / 2 - 0.04
         for z in ZR:
-            z0 = min(max(0.95, z - 0.04), 15.35 - 0.08)
+            z0 = min(max(0.2, z - 0.04), 15.45 - 0.08)
             L.obox(L.A("mullion"), c, (t[0] * h, t[1] * h), (nn[0] * 0.08, nn[1] * 0.08), 0, z0, z0 + 0.08)
-    L.sweep_profile(L.A("stone"), src, [(0.10, 0.0), (0.10, 0.95), (-0.40, 0.95), (-0.40, 0.0)])
-    L.sweep_profile(L.A("brick"), src, [(0.02, 15.35), (0.02, 15.80), (-0.38, 15.80), (-0.38, 15.35)])
-    REP["notes"].append("commons curtain wall: 13 panels, rows %s" % ZR)
+    L.sweep_profile(L.A("concrete"), src, [(0.10, 0.0), (0.10, 0.2), (-0.40, 0.2), (-0.40, 0.0)])          # low curb
+    L.sweep_profile(L.A("dark"), src, [(-0.30, 0.2), (-0.30, 0.9), (-0.45, 0.9), (-0.45, 0.2)])            # floor edge
+    L.sweep_profile(L.A("frame"), src, [(0.12, 15.45), (0.12, 15.63), (-0.42, 15.63), (-0.42, 15.45)])     # silver cap
+    REP["notes"].append("commons curtain wall: 10 bays, rows %s, silver cap 15.45-15.63, no parapet" % ZR)
+
+def cyl(key, cx, cy, r, z0, z1, n=16):
+    acc = L.A(key); P = [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    for k in range(n):
+        a, b = P[k], P[(k + 1) % n]; m = math.pi * (2 * k + 1) / n
+        L.opoly(acc, [(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], (math.cos(m), math.sin(m), 0.0))
+    L.opoly(acc, [(p[0], p[1], z1) for p in P], (0, 0, 1))
 
 # ------------------------------------------------------------------ rooftop
 def rooftop(REP):
-    blk = L.cw([(-11.5, 27.5), (2.5, 27.5), (2.5, -30.5), (-15.5, -30.5), (-15.5, -19.4), (-11.5, -19.4)])
-    L.prism(L.A("precast"), blk, 15.08, 18.2, top=False, bottom=False)
+    # r02: penthouse x -11.5..2.5 with the L-leg to x -15.2 (facade_schedule.md roof), precast to 18.25, light cap
+    # 18.25-18.62, charcoal membrane, 2 louver panels on the upper south wall (positions E), 2 white flues.
+    blk = L.cw([(-11.5, 27.5), (2.5, 27.5), (2.5, -30.5), (-15.2, -30.5), (-15.2, -19.4), (-11.5, -19.4)])
+    L.prism(L.A("precast"), blk, 15.08, 18.25, top=False, bottom=False)
     cap = L.cw(offset(blk, 0.15, closed=True))
-    L.prism(L.A("coping"), cap, 18.2, 18.62, top_key="roof")
-    box("precast", -7.5, -1.0, 28.0, 32.0, 15.08, 18.0)
+    L.prism(L.A("coping"), cap, 18.25, 18.62)
+    L.prism(L.A("roof"), L.cw(offset(blk, -0.25, closed=True)), 18.62, 18.63, side=False, bottom=False)
+    for x0, x1 in ((-10.4, -7.4), (-5.3, -2.3)):
+        box("louver", x0, x1, -30.56, -30.46, 16.7, 17.9)
+    for y in (-26.5, -28.0):
+        cyl("coping", -12.5, y, 0.3, 18.6, 19.0)
+    box("precast", -7.5, -1.5, 27.5, 32.0, 15.08, 18.0)
     acc = L.A("metal")
     R = P1.RING; T1, T2, T3, T4 = P1.T1, P1.T2, P1.T3, P1.T4
     per = R[0:6] + R[8:43] + [T1, T2, T3, T4, R[51], R[52]]
@@ -144,15 +159,17 @@ def west_porch():
     L.prism(L.A("concrete"), rect(-18.0, -13.1, 2.5, 8.0), 0.0, 0.9, bottom=False)
     steps_x(-18.0, -1, 3.1, 7.4)
     box("brick", -18.0, -17.45, 2.5, 3.05, 0.9, 4.9); box("brick", -18.0, -17.45, 7.45, 8.0, 0.9, 4.9)
-    L.prism(L.A("precast"), rect(-18.2, -13.1, 2.3, 8.2), 4.9, 5.3, top_key="roof")
+    L.prism(L.A("precast"), rect(-18.2, -13.1, 2.3, 8.2), 4.9, 5.45)                 # fascia to the 5.45 coping (LiDAR)
+    L.prism(L.A("roof"), rect(-18.0, -13.1, 2.5, 8.0), 5.45, 5.46, side=False, bottom=False)
     quad_down("light", -15.9, -15.5, 5.0, 5.4, 4.89)
     rail([(-18.0, 3.15, 0.9), (-19.2, 3.15, 0.18)], h=0.9); rail([(-18.0, 7.35, 0.9), (-19.2, 7.35, 0.18)], h=0.9)
 
 def sw_vestibule():
-    x0, x1, y0, y1 = -17.1, -15.3, -33.5, -26.0
+    x0, x1, y0, y1 = -17.1, -15.3, -33.6, -26.2
     L.prism(L.A("concrete"), rect(x0, x1, y0, y1), 0.0, 0.9, bottom=False)
     box("brick", x0, x1, y0, y0 + 0.3, 0.9, 4.0); box("brick", x0, x1, y1 - 0.3, y1, 0.9, 4.0)
-    L.prism(L.A("precast"), rect(x0 - 0.2, x1, y0 - 0.2, y1 + 0.2), 4.0, 4.25, top_key="roof")
+    L.prism(L.A("stone"), rect(x0 - 0.2, x1, y0 - 0.2, y1 + 0.2), 4.0, 4.46)           # cast-stone fascia, roof 4.46
+    L.prism(L.A("roof"), rect(x0, x1, y0, y1), 4.46, 4.47, side=False, bottom=False)
     Fv = L.Frame((x0, y0 + 0.3), (x0, y1 - 0.3)); u = lambda Y: Y - (y0 + 0.3)
     for a, b, cols in ((y0 + 0.3, -31.6, 1), (-31.6, -30.0, 2), (-30.0, -29.6, 1), (-29.6, -28.0, 2), (-28.0, y1 - 0.3, 1)):
         L.window(Fv, u(a), u(b), 0.9, 4.0, cols=cols, transoms=(3.2,), sill=False, depth=0.05)
@@ -162,25 +179,26 @@ def sw_vestibule():
 def north_vestibule():
     x0, x1, y0, y1 = 4.6, 7.8, 40.35, 42.1
     L.prism(L.A("concrete"), rect(x0, x1, y0, y1), 0.0, 0.9, bottom=False)
-    box("brick", x0, x0 + 0.3, y0, y1, 0.9, 4.4); box("brick", x1 - 0.3, x1, y0, y1, 0.9, 4.4)
-    L.prism(L.A("precast"), rect(x0 - 0.1, x1 + 0.1, y0, y1 + 0.15), 4.4, 4.66, top_key="roof")
+    box("brick", x0, x0 + 0.3, y0, y1, 0.9, 4.25); box("brick", x1 - 0.3, x1, y0, y1, 0.9, 4.25)
+    L.prism(L.A("stone"), rect(x0 - 0.1, x1 + 0.1, y0, y1 + 0.15), 4.25, 4.51)          # cast-stone fascia, roof 4.51
+    L.prism(L.A("roof"), rect(x0, x1, y0, y1), 4.51, 4.52, side=False, bottom=False)
     Fv = L.Frame((x0 + 0.3, y1), (x1 - 0.3, y1))
     for a, b, cols in ((0.0, 0.4, 1), (0.4, 2.2, 2), (2.2, 2.6, 1)):
-        L.window(Fv, a, b, 0.9, 4.4, cols=cols, transoms=(3.3,), sill=False, depth=0.05)
+        L.window(Fv, a, b, 0.9, 4.25, cols=cols, transoms=(3.3,), sill=False, depth=0.05)
     steps_y(y1, 1, 5.0, 7.4)
     rail([(5.05, 42.1, 0.9), (5.05, 43.3, 0.18)], h=0.9); rail([(7.35, 42.1, 0.9), (7.35, 43.3, 0.18)], h=0.9)
 
 def north_landing():
-    R = P1.RING
-    pts = [(-3.008, 40.3), (-3.005, 42.268), (0.960, 42.249), (0.952, 40.3)]
-    L.prism(L.A("brick"), L.cw(pts), 0.0, 0.9, top_key="concrete", bottom=False)
-    cap = [(0.03, 0.80), (0.03, 0.93), (-0.30, 0.93), (-0.30, 0.80)]
-    L.sweep_profile(L.A("stone"), [(-3.008, 40.6), (-3.005, 42.268), (-2.32, 42.265)], cap)
-    L.sweep_profile(L.A("stone"), [(0.48, 42.251), (0.960, 42.249), (0.952, 40.6)], cap)
-    steps_y(42.26, 1, -2.32, 0.48)
-    rail([(-2.85, 40.7, 0.93), (-2.85, 42.12, 0.93), (-2.32, 42.12, 0.93)])
-    rail([(0.80, 40.7, 0.93), (0.80, 42.10, 0.93), (0.48, 42.10, 0.93)])
-    rail([(-2.25, 42.26, 0.9), (-2.25, 43.46, 0.18)], h=0.9); rail([(0.41, 42.26, 0.9), (0.41, 43.46, 0.18)], h=0.9)
+    # r02: the GIS bump x -3.0..0.96 is a flush, concrete-curbed areaway grate at z 0-0.08 (facade_schedule.md N,
+    # LiDAR returns -0.08..+0.11); the r01 raised landing, rails, steps and exit door are removed.
+    box("concrete", -3.008, 0.960, 40.6, 42.27, 0.0, 0.08)
+    quad_up("dark", -2.85, 0.80, 40.72, 42.12, 0.081)
+    acc = L.A("grate")
+    for k in range(18):
+        x = -2.85 + 3.65 * (k + 1) / 19
+        beam(acc, (x, 40.72, 0.086), (x, 42.12, 0.086), 0.012)
+    for y in (41.2, 41.65):
+        beam(acc, (-2.85, y, 0.088), (0.80, y, 0.088), 0.012)
 
 def south_ramp(ctx):
     a = L.A("concrete"); xa, xb, yo, yi = -8.0, 4.99, -44.0, -42.45
@@ -188,20 +206,35 @@ def south_ramp(ctx):
     L.opoly(a, [(xa, yo, 0.0), (xb, yo, 0.0), (xb, yo, 0.9)], (0, -1, 0))
     L.opoly(a, [(xb, yo, 0.0), (xb, yi, 0.0), (xb, yi, 0.9), (xb, yo, 0.9)], (1, 0, 0))
     rail([(xa, yo + 0.08, 0.0), (xb, yo + 0.08, 0.9)], h=0.95)
+    rail([(xa, yi - 0.20, 0.0), (xb, yi - 0.20, 0.9)], h=0.95)           # r02: double rails on both sides
     Fs = ctx["Fs"]
-    for X in (-1.0, -5.65, -10.3):
+    for X in (2.8, -5.6, -12.8):                                          # hooded sconces, z ~5.05 (facade_schedule.md S)
         u = Fs.u_of_x(X)
-        L.fbox(L.A("metal"), Fs, u - 0.12, u + 0.12, 4.15, 4.45, -0.22, 0.0)
-        L.fbox(L.A("lantern"), Fs, u - 0.08, u + 0.08, 4.12, 4.15, -0.18, -0.04)
+        L.fbox(L.A("metal"), Fs, u - 0.12, u + 0.12, 4.95, 5.25, -0.22, 0.0)
+        L.fbox(L.A("lantern"), Fs, u - 0.08, u + 0.08, 4.92, 4.95, -0.18, -0.04)
 
 def site(REP):
     quad_up("concrete", -17.6, 19.0, -44.6, 44.3, 0.0)
-    quad_up("concrete", -19.6, -17.6, -34.0, 9.0, 0.0)
+    quad_up("concrete", -17.6, 19.0, 44.3, 52.0, 0.0)            # north entrance plaza
+    quad_up("concrete", -26.0, -17.6, -44.6, 52.0, 0.0)          # west service drive (x < -18)
+    quad_up("grass", -17.6, 2.0, -52.0, -44.6, 0.0)              # south turf lawn between the ramp and the Third St walk
+    quad_up("concrete", -26.0, 22.0, -55.0, -52.0, 0.0)          # Third St walk
+    quad_up("grass", 19.0, 22.0, -52.0, 52.0, 0.0)               # east turf parkway strip
     c = P1.se(5.98, -3.204); th = math.atan2(P1.SE_N[1], P1.SE_N[0]); ph = 1.0897; rp = 10.0
     pts = [(c[0], c[1], 0.01)] + [(c[0] + rp * math.cos(th - ph + 2 * ph * k / 48), c[1] + rp * math.sin(th - ph + 2 * ph * k / 48), 0.01)
                                   for k in range(49)]
     L.opoly(L.A("pavers"), pts, (0, 0, 1))
-    REP["notes"].append("site: concrete apron 0.0 (no lawn), SE paver fan r=%.1f at %s" % (rp, [round(v, 3) for v in c]))
+    band = L.A("concrete")                                        # grey concentric / radial bands on a ~3 m grid
+    for r0 in (3.0, 6.0, 9.0):
+        for k in range(48):
+            a0 = th - ph + 2 * ph * k / 48; a1 = th - ph + 2 * ph * (k + 1) / 48
+            q = [(c[0] + r * math.cos(a), c[1] + r * math.sin(a), 0.015) for r, a in ((r0, a0), (r0, a1), (r0 + 0.3, a1), (r0 + 0.3, a0))]
+            L.opoly(band, q, (0, 0, 1))
+    for j in range(1, 5):
+        a = th - ph + 2 * ph * j / 5; d = (math.cos(a), math.sin(a)); pp = (-d[1] * 0.15, d[0] * 0.15)
+        q = [(c[0] + d[0] * r + s * pp[0], c[1] + d[1] * r + s * pp[1], 0.016) for r, s in ((1.0, -1), (rp, -1), (rp, 1), (1.0, 1))]
+        L.opoly(band, q, (0, 0, 1))
+    REP["notes"].append("site r02: concrete apron/plaza/drive, south lawn, east parkway, SE paver fan r=%.1f with grey bands" % rp)
 
 def build(ctx, REP):
     commons(REP); rooftop(REP)
