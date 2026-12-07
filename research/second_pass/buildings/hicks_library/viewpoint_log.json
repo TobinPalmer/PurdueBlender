@@ -1,33 +1,38 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-07T08:45:00Z",
+  "updated_at": "2026-12-07T11:40:00Z",
   "viewpoints": [
     {
       "id": "PHYS23_NE",
-      "reference": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg",
+      "reference": "audit/batch2_hicks/purdue_physics_2023_hicks_exterior.jpg (copy: audit/hicks_library/second_pass/sources/phys23_ne_corner_616x409.jpg)",
       "faces": ["east (left)", "north (right)", "NE berm (centre)"],
-      "estimated_pose_local": {
-        "position_m": "about (18.0, 10.8, 0.3-1.2) i.e. 6-8 m out from the NE box corner on the diagonal",
-        "heading_deg": 225,
-        "pitch_deg": "slightly up (horizon about 45 px below the image centre)",
-        "horizontal_fov_deg": 86,
-        "status": "estimate from face lengths and perspective; to be refined by the r01 matched-view fit (see r01/comparisons/)"
+      "fitted_pose_local": {
+        "camera_object": "Cam_HIKS_08_PHYS23_NE_Match",
+        "position_m": [16.681, 9.908, 0.777],
+        "heading_deg": 225.1,
+        "pitch_deg": 7.0,
+        "roll_deg": 0.07,
+        "lens_mm_36": 14.813,
+        "hfov_deg_pinhole": 101.1,
+        "radial_k1_of_photo": 0.219,
+        "fit": "audit/hicks_library/second_pass/research/cam_fit_phys23_v2.json, model radial_zb (10 weighted control points: box corners, hip top/toe, berm toe ends, cheek tops), rms 2.80 px; position given in the local asset frame (the fit is in the 0.38 deg box frame)",
+        "status": "fitted; the render is pinhole, so it lines up with the photo up to the photo's barrel distortion (k1 0.22), largest at the image corners"
       },
-      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/ (planned)"
+      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/phys23.jpg and cmp_phys23.jpg (photo | render | blend)"
     },
     {
       "id": "LIB17_WEST",
-      "reference": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/ (not retrievable 2026-12-07)",
+      "reference": "https://blogs.lib.purdue.edu/news/2017/10/13/hicks-hours/ (not retrievable 2026-12-07, HTTP 502)",
       "faces": ["west recess"],
       "estimated_pose_local": {"position_m": "west of the west recess, eye level", "heading_deg": 90, "status": "caption only"},
       "matched_render": null
     },
     {
       "id": "ESRI_Z20_Z21",
-      "reference": "cache/hicks_library/scratch/aerial_z20.jpg",
+      "reference": "cache/hicks_library/scratch/aerial_z20_raw.jpg (z20 tiles, +-30 m around the asset origin, north up, ~8.8 px/m); z21 not available here",
       "faces": ["roof", "site"],
       "estimated_pose_local": {"position_m": "nadir", "heading_deg": 0},
-      "matched_render": "roof view (sp_render 'roof', orthographic)"
+      "matched_render": "audit/hicks_library/second_pass/r01/comparisons/plan.jpg (orthographic top view over the same +-30 m square, sun from the south at 33 deg like the February image) and cmp_plan_orthophoto.jpg (orthophoto | render | blend)"
     }
   ]
 }

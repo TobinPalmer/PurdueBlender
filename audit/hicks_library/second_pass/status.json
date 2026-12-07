@@ -5,15 +5,19 @@
   "mode": "exterior_only",
   "interior_status": {
     "level": "partial",
-    "summary": "Provisional (first-pass asset): a subterranean interior exists - two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation). There is no room layout, and nothing inside the above-grade entrance pavilion (z 0 to ~4.3 m).",
+    "summary": "The first-pass underground study floor is kept: two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation). r01 adds a shallow pavilion lobby behind the recess glazing (floor at 0.03 m, ceiling at 3.0 m with 20 light panels, a core volume and bulkheads) so the glazing does not look into a void. There is no researched room layout. Not reviewed (exterior-only rule of 2026-12-07).",
     "evidence": [
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_x.jpg",
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_y.jpg",
+      "audit/hicks_library/second_pass/r01/interior_cuts/cut_z.jpg",
+      "audit/hicks_library/second_pass/r01/build_log.json",
       "audit/hicks_library/second_pass/baseline_next30/inspect_detail.json"
     ],
-    "checked_revision": "baseline"
+    "checked_revision": "r01"
   },
-  "phase": "research",
-  "current_revision": "baseline",
-  "current_asset_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -23,5 +27,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T07:31:00Z"
+  "updated_at": "2026-12-07T12:40:00Z"
 }

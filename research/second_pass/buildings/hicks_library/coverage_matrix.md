@@ -13,7 +13,7 @@ Legend: **D** direct view of the feature, **P** partial or oblique view, **M** m
 | East recess: glazing, soffit, end pier | P (grazing) | | C | M (floor at grade) | M (7.2 m width) | | |
 | South face and recess | | | C | M | M (7.1 m width) | | |
 | West face and recess (entrance) | | P (described by the first-pass dossier; not re-inspectable) | C | M | M (7.1 m width) | | |
-| NE berm (hip, herringbone, toe, stone) | D | | P | M (height, slope) | M (toe) | | D (text: sloped masonry walls) |
+| NE berm (running-bond pavers along the fall line, hip bands, toe band and curb, stone cap; D13) | D | | P | M (height, slope) | M (toe) | | D (text: sloped masonry walls) |
 | NW berm | P (far, cheek) | | P | M | M | | D (text) |
 | SE berm | P (far, cheek) | | P | M | M | | D (text) |
 | SW berm | | | P | M | M | | D (text) |

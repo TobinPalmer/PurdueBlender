@@ -1,6 +1,6 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-07T08:40:00Z",
+  "updated_at": "2026-12-07T11:30:00Z",
   "frame_note": "Local asset frame: metres, +X east, +Y north, origin = manifest placement origin (campus 88.25, -317.24). The Purdue GIS FID 197 ring is already in this frame (it is the berm-toe outline with four mid-side notches) and is rotated about 0.35-0.4 deg counter-clockwise relative to the axes.",
   "references": [
     {
@@ -15,8 +15,8 @@
       "capture_date": "unknown (published 2023; full summer foliage)",
       "size_px": [616, 409],
       "shows": [
-        "NE corner berm: both sloped planes, hip ridge band, diagonal herringbone brick, soldier-course toe edge, light stone block at the hip toe",
-        "EAST face (left in the image): NE berm meeting the box over ~1.5 m, the east recess with dark glazing, bronze mullions and a light soffit band, a brick end pier at the south end of the recess, the north cheek wall of the SE berm and a small dark opening above it",
+        "NE corner berm: both sloped planes faced with light salmon brick pavers in running bond with the courses along the fall line (r01 correction of the earlier 'diagonal herringbone' reading, see discrepancy D13), hip bands of pavers laid across the hip, a paver toe band with a ~0.1 m curb, and a small light stone cap (~0.2 m per edge, ridged top ~0.1 m) at the hip toe",
+        "EAST face (left in the image): NE berm meeting the box over ~1.5 m, the east recess with dark glazing and bronze mullions; at the recess head a thin dark fascia band (~0.1 m) above a light soffit band (5x zoom, ~3 px predicted vs 2-3 px observed for a 1.6 m deep soffit at 2.40 m); a brick end pier at the south end of the recess, the north cheek wall of the SE berm and a small dark recessed opening above it",
         "NORTH face (right in the image): NE berm (~4.6 m along the face), the 17.2 m north recess with dark glazing divided by brick piers, the NW berm and its east cheek wall",
         "box: dark red-brown brick in running bond, sharp top edge with no visible light coping, plain walls without openings above the recesses",
         "site: lawn up to the berm toes, paved walks at the far left (east walk) and far right"
@@ -54,7 +54,9 @@
         "pale rectangular roof (white membrane) ~26 x 14 m inside the GIS ring",
         "darker sloped corner berms between the roof edge and the ring",
         "paved walks into all four notches; paved plaza between Hicks and Stewart Center to the north; four D-shaped lawns beyond the corners",
-        "no skylights, pyramids, canopy or lightwells"
+        "no skylights, pyramids, canopy or lightwells",
+        "east walk paved from y -2.5 to 4.9 between the NE and SE D-lawns; west walk at y about -2.3 to -0.6 (1 m grid zooms research/aerial/az_east.jpg and az_west.jpg, ~22 px/m upsampled from z20)",
+        "zoom 21 returns 'Map data not yet available' here (2026-12-07), so z20 (~8.8 px/m over +-30 m) is the finest usable level"
       ],
       "viewpoint": "nadir",
       "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/scratch/aerial_z20.jpg (raw tiles in cache)",

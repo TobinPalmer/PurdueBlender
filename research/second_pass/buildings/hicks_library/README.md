@@ -103,7 +103,7 @@ Added by the second-pass agent. Source ids refer to `audit/hicks_library/second_
 
 ### 9.1 Corrected reading of the building
 
-- **Form.** A plain brick entrance pavilion (box) about 26.2 × 13.9 m and 4.80 m tall, standing on grade over the underground library. Each side has a **mid-side notch**: the brick box overhangs a recessed, dark glazed band at grade. The four **corners** carry hipped brick **berms** (the "four sloped masonry walls" of the 2025 project) that rise from the lawn to about 1.55 m on the box faces. There is **no** sloped apron running all the way around, no skylight, no canopy and no lightwell.
+- **Form.** A plain brick entrance pavilion (box) about 26.2 × 13.9 m and 4.80 m tall, standing on grade over the underground library. Each side has a **mid-side notch**: the brick box overhangs a recessed, dark glazed band at grade. The four **corners** carry hipped brick **berms** (the "four sloped masonry walls" of the 2025 project) that rise from the lawn to about 1.55-1.76 m on the box faces (LiDAR 1.47-1.69 m, PHYS23 camera fit 1.76 m; 1.75 m modelled, D17). There is **no** sloped apron running all the way around, no skylight, no canopy and no lightwell.
 - **Orientation of `PHYS23_NE`.** The photo is taken from the **NE corner** looking SW. The left face is the **east** face (berm contact ~1.5 m, recess 7.2 m, long SE berm beyond); the right face is the **north** face (berm contact ~4.6 m, 17.2 m recess, NW berm beyond). This registers the photo that the first-pass dossier could not orient.
 - **Roof.** Flat white membrane (aerial, leaf-off 2023) inside a brick parapet with a sharp top edge; no skylights or mechanical units resolved.
 
@@ -126,11 +126,11 @@ Added by the second-pass agent. Source ids refer to `audit/hicks_library/second_
 | Item | Estimate | Basis |
 | --- | --- | --- |
 | Wall faces | about 0.08 m outside the LiDAR roof edges (W -13.08, E 13.13, S -7.55, N 6.35) | LiDAR edge blur |
-| Soffit height | 2.35 m | PHYS23_NE perspective (2.2-2.45 m) |
+| Soffit height | 2.40 m (storefront head 2.34 m; thin dark fascia band 2.40-2.50 m at the lintel edge) | PHYS23_NE perspective (2.2-2.45 m) and 5x zoom of the east recess head (D3, D4) |
 | Recess depth | 1.6 m | PHYS23_NE perspective, LiDAR lower bound |
 | Storefront | dark bronze frames, ~1.5 m module, door pairs in each recess | PHYS23_NE (mullions visible), LIB17_WEST (west door zone) |
 | North recess piers | brick piers within the glazing line, positions from the matched-view fit | PHYS23_NE |
-| Brick | wall: dark red-brown, running bond; berms: lighter red-orange pavers in 45° herringbone with a soldier-course toe, a brick hip band and a light stone block at each hip toe | PHYS23_NE |
+| Brick | wall: dark red-brown, running bond; berms: light salmon brick-on-edge pavers in running bond with their length down the fall line, a band of pavers laid across each hip, a toe band with a ~0.1 m curb and a small light stone cap (~0.2 m) at each hip toe (D11, D13; the earlier "45° herringbone" reading is withdrawn) | PHYS23_NE (4x zoom) |
 | Coping | thin dark metal cap (no light coping visible) | PHYS23_NE |
 
 ### 9.4 Still unknown
