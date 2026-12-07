@@ -1,29 +1,27 @@
-# Hovde Hall second pass: handoff
+# Hovde Hall second pass: HANDOFF (Rossen agent 1f9e9364)
 
-- Agent: Rossen second-pass agent, conversation 1f9e9364-78d5-48ad-881c-9193dc53cfe6 (coordinator caedf53d-cd98-484b-9f9e-864ecb70a98c)
-- Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (re-read after any restart)
-- Asset: modular/buildings/hovde_hall.blend, collection Asset_hovde_hall, scene Building_hovde_hall, root AssetRoot_hovde_hall
-- Cache: C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\hovde_hall\
+Updated 2026-12-07 02:40 EST.
 
-## State (2026-12-07 00:33)
+## State
 
-- Phase: research.
-- r00 = first-pass asset, SHA 05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77 (617,800 bytes, 760 objects). Cache copy: cache/hovde_hall/assets/r00_05de95256e9a.blend.
-- Baseline 13-view render set: audit/hovde_hall/second_pass/baseline_next30/ (plus fresh_open.json, inspection.json, render_settings.json).
+- Phase: research complete; building r01 next. Mode: exterior_and_interior.
+- Asset on disk: r00 (first pass) sha 05de95256e9a..., cache copy `cache/hovde_hall/assets/r00_05de95256e9a.blend`.
+- Commits: 96e439a (baseline), fa7ce18 (findings), f6b179b (reference index), then the research-docs commit.
+- Baseline renders: `audit/hovde_hall/second_pass/baseline_next30/`.
 
-## Baseline observations
+## Research files
 
-- First pass is a single brick box with a flat roof slab and a 0.16 m "inferred hipped" cap. Evidence shows red clay-tile hip roofs with flat membrane decks on the NW and SE blocks, plus a central NE-SW cross gable behind the portico.
-- Geometry reaches z = -4.85 m, so sp_render puts its ground plane 4.85 m below grade and the building looks like it floats. Keep all r01+ geometry at z >= 0.
-- The interior has a rotunda, the presidential office and the trustees boardroom, but no floor slabs per level.
-
-## Gotchas
-
-- Always pass ABSOLUTE output paths to sp_render.py. Relative paths made Blender write PNGs to C:\audit\... at the drive root.
-- The front faces NE. sp_render's N/E/S/W views are obliques of this building.
+- `research/second_pass/buildings/hovde_hall/second_pass_findings.md`: all measured numbers (frame, footprint uv, LiDAR, wing/pavilion/end/portico/stair elevations, later calibration updates).
+- `research/second_pass/buildings/hovde_hall/interior_layout.md`: levels and the estimated interior plan.
+- `audit/hovde_hall/second_pass/reference_index.json` (built by `tools/make_refindex.py`), `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md`.
 
 ## Next steps
 
-1. Research: Commons files, Purdue pages, LiDAR roof and grade, GIS footprint in the local frame, and the per-face schedules. Write reference_index.json, coverage_matrix.md, viewpoint_log.json, discrepancy_checklist.md and interior_layout.md.
-2. Write builder modular/buildings/second_pass/build_hovde_hall_second_pass.py and build r01.
-3. Render r01, write comparisons and the change log, commit, then run the primary review.
+1. Write `modular/buildings/second_pass/build_hovde_hall_second_pass.py` (+ `_r01.py` copy): opens the r00 base (verify sha), deletes the first-pass shell, site items and below-grade geometry, keeps and re-places the first-pass furniture (boardroom -> Trustees' Room F02 NW wing; president's set -> F02 office above the lobby; portraits and chandeliers -> F01 lobby; seal -> lobby floor), builds the new exterior and interior in the building frame (u, v), saves compressed.
+2. Fresh-open check, cache copy, quick renders, full 13-view set into `audit/hovde_hall/second_pass/r01/`, matched views + interior views via `audit/hovde_hall/second_pass/tools/render_r01.py`, comparison sheets.
+3. change_log.md, status.json, commit, primary review r01.
+
+## Key rules
+
+- Git writes only via `python audit/second_pass_rossen_next30/tools/git_sync.py --building hovde_hall ...`; Blender only via `run_blender.py --building hovde_hall`; absolute output paths; Cycles CPU.
+- Permission prompt timeout: no retry; message coordinator `hovde_hall GATED <time> <action>`; wait.
