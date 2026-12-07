@@ -6,6 +6,14 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **17:45Z: Split research mode (brief 1.7, joining in progress).** Gemini Pro research lead = conversation
+  6875de2c-71d0-455b-9064-a95eafdaf15b. It owns `research/second_pass/buildings/math_sciences/`,
+  `audit/math_sciences/second_pass/sources/` and `audit/math_sciences/second_pass/reference_index.json`; I no longer edit
+  those, do no primary web research, always commit with `--paths`, and send `math_sciences FINISHED` with my DONE.
+  RESEARCH REQUESTs 1–6 sent 17:45Z (north faces/vestibule photos; strip pane pattern; 35.5 m element + louvre band;
+  east canopy depth; south single windows + projection units; RCAC east showcase window). Forward evidence-type
+  reviewer findings as further requests (next n = 7).
+
 - **17:25Z: resumed after the restart.** Reviewer r01 (2a86e00d-…) resumed at 15:30Z and is still working (review_r01/
   has evaluator.py and viewpoint_coverage.json so far). `tools/cutaways.py` was tested on the r01 cache copy
   (`cache/math_sciences/cutaway_test_r01/`, 4 views, 717 s, one slot) and the section lighting was then adjusted.
