@@ -443,6 +443,32 @@ def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.2
     lbox(t, pl, a_end + 0.08, a_land, dm - 0.03, dm + 0.03, zd + 0.18 + hr, zd + 0.23 + hr, "metal", "")
 
 
+# rear projection bays (r02): F01, F02 and F03 windows in one recessed vertical strip per bay with red-brown brick
+# spandrels between them (2019 Street View SE-rear oblique and pbuildings/404; SV shows F02 and F03 above the Elliott
+# connector, height ratio ~0.72 = F03/F02; 404 shows all three rows in the NW outer bay). Panel depth estimated.
+ZA = (15.02, 15.58)   # attic windows in the rear frieze over the three bump bays (SV 2019, 404; size estimated)
+
+
+def strip_op(b, w=1.30):
+    """Wall hole for one rear-projection bay strip, F01 sill to F03 head (filled by strip_fill)."""
+    return (b - w / 2, b + w / 2, Z1[0], Z3[1], "OPEN", False)
+
+
+def strip_fill(c, pl, b, th, w=1.30):
+    a0, a1 = b - w / 2, b + w / 2
+    for zz, kind in ((Z1, "F1"), (Z2, "F2"), (Z3, "F3")):
+        window(c, pl, a0, a1, zz[0], zz[1], kind, True)
+    for zh, zs in ((Z1[1], Z2[0]), (Z2[1], Z3[0])):
+        lbox(c.wall, pl, a0, a1, -0.20, -0.09, zh, zs, "brick", "blr")
+        lbox(c.wall, pl, a0, a1, -th, -0.20, zh, zs, "plaster", "flr")
+
+
+def attic_window(c, pl, b, th, w=1.30):
+    a0, a1 = b - w / 2, b + w / 2
+    window(c, pl, a0, a1, ZA[0], ZA[1], "F3", False)
+    lbox(c.wall, pl, a0, a1, -th - 0.02, -th, ZA[0], ZA[1], "plaster", "blrzZ")
+
+
 def central_side(c):
     """SE side of the central block: portico side face, anta, upper wall above the wing roof, rear return."""
     t = c.trim
@@ -461,9 +487,9 @@ def central_side(c):
     facade(c, pl, -10.47, -10.03, 0.0, 16.67, [], B_STONE, omat="lime", inner=False)
     # rear projection, SE part
     pr = Plane("v", -10.47, -1)
-    ops = [op(14.26, 1.30, ZG, "G"), op(14.26, 1.30, Z1, "F1"), op(14.26, 1.30, Z2, "F2"),
-           op(14.26, 1.30, Z3, "F3", True)]
+    ops = [op(14.26, 1.30, ZG, "G"), strip_op(14.26)]
     facade(c, pr, 12.68, 15.84, 0.0, 16.67, ops, B_STONE, omat="lime")
+    strip_fill(c, pr, 14.26, 0.6)
     pilaster(t, pr, 12.98, 0.6, 3.80, 14.15, proj=0.10, cap=0.5)
     facade(c, Plane("u", 15.84, -1), -11.07, -10.47, 0.0, 16.67, [], B_STONE, omat="lime", inner=False)
 
@@ -475,8 +501,11 @@ def central(c):
     BB = [17.205, 19.48, 21.755]
     ops = [op(BB[0], 1.30, ZG, "G"), op(BB[2], 1.30, ZG, "G"), (BB[1] - 0.75, BB[1] + 0.75, 0.12, 2.60, "D2", False)]
     for b in BB:
-        ops += [op(b, 1.30, Z1, "F1"), op(b, 1.30, Z2, "F2"), op(b, 1.30, Z3, "F3", True)]
+        ops += [strip_op(b), (b - 0.65, b + 0.65, ZA[0], ZA[1], "OPEN", False)]
     facade(c, pl, 15.84, 23.12, 0.0, 16.67, ops, B_STONE, omat="lime", th=1.2)
+    for b in BB:
+        strip_fill(c, pl, b, 1.2)
+        attic_window(c, pl, b, 1.2)
     for a in (16.09, 18.32, 20.64, 22.87):
         pilaster(t, pl, a, 0.5, 3.80, 14.15, proj=0.10, cap=0.5)
     surround(t, pl, BB[1] - 0.75, BB[1] + 0.75, 0.12, 2.60)
