@@ -135,12 +135,13 @@ In exterior-only mode these rules replace the interior parts of sections 1–11:
   - Avoid wasted renders and huge command outputs.
   - Spawn no subagents other than your reviewers, one review at a time.
 - **Permission prompts (harness).** The Antigravity harness may ask the user to approve one of your commands or file writes. If nobody answers within 60 s, the action is **not** performed ("Permission prompt ... timed out waiting for user response"). Then:
-  1. Don't retry that action. Don't rephrase it, don't use another tool or script to reach the same target, and don't ask another agent or the coordinator to run it.
+  1. Don't retry that action immediately. Don't rephrase it, don't use another tool or script to reach the same target, and don't ask another agent or the coordinator to run it.
   2. Send the coordinator one message: `<id> GATED <time> <action>`.
-  3. Continue with read-only work (read_file, search_web), or with file writes only if they still go through without a prompt.
-  4. Wait for the coordinator's `SHELL RESUMED` before requesting permission again. If you have nothing left to do, end your turn and wait.
+  3. Then call `schedule` with a random `DurationSeconds` between 180 and 360 and end your turn with no other tool calls. (Gates come in short harness-side windows of about a minute; a randomized wait lets them clear without all agents coming back at the same moment.)
+  4. When the timer fires (or a coordinator message arrives), continue your plan. The next real step may be the same action, requested again through the normal permission path. If you are gated 3 times within 20 minutes, hold without a timer until the coordinator messages you.
   5. A gate is a pause, not a blocker. Never mark the building blocked or done because of it.
-  6. Use few, larger commands rather than many tiny ones (combine reads into one script), because every tool call goes through the permission system.
+  6. Use few, larger commands rather than many tiny ones (combine reads into one script), because every tool call goes through the permission system. Read files, logs, JSON and your own transcript (after a context compaction) with read_file, never with shell commands. Use the shell only for git_sync, Blender and scripts that write or compute.
+  7. The coordinator may send `PAUSED until <time>` (shell rotation): finish the current step, commit once with git_sync, then use read_file only or end your turn until `ACTIVE`.
 
 ## 3. Git rules (critical)
 
