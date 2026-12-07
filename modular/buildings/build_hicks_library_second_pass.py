@@ -12,7 +12,7 @@ ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 OUT, LOGP = ARGV[0], ARGV[1]
 OVR = json.load(open(ARGV[2])) if len(ARGV) > 2 else {}
 BASE_SHA = '3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0'
-LOG = {'builder': 'build_hicks_library_second_pass.py', 'revision': OVR.get('revision', 'r02'), 'overrides': OVR,
+LOG = {'builder': 'build_hicks_library_second_pass.py', 'revision': OVR.get('revision', 'r03'), 'overrides': OVR,
        'deleted': [], 'missing': [], 'collections_removed': [], 'collections_kept': [], 'created': [],
        'cameras': [], 'clamps': {}, 'notes': []}
 
@@ -60,13 +60,13 @@ GN, GS, GE, GW = N - DRF['N'], S + DRF['S'], E - DRF['E'], W + DRF['W']
 HEAD = ZS - 0.06
 # r02: storefront layouts (u along the face; segment ends are frame extents). E: hi-res PHYS23 (door pair at the S end,
 # centre stile y -1.21; mullions at 0.45, 1.25, 2.50 measured, 3.75 extrapolated). W: 1982 e-Archives 151 and the 2017
-# W photo LIB17_WEST (door y -2.41..-0.49 at the S end, sign on the S leaf, wide stile, 4 equal bays on a brick knee
-# wall with a soldier top, ~0.65 m; research A3). N (review F7; research A4, WILCOX15_NE + EA205_N): no door; bays
+# W photo LIB17_WEST (research A3 and answer 9e: wide-leaf door pair y -2.405..-0.185 at the S end, sign on the S
+# leaf, then 4 x 1.215 m bays on a 0.66 m brick knee wall with a soldier top). N (review F7; research A4, WILCOX15_NE + EA205_N): no door; bays
 # 3 | pier | 4 | pier | 3 (3 x 1.36, 4 x 1.51, 3 x 1.36) on a ~0.66 m brick knee wall. S (research A2): 2 bays | door
 # x -0.96..+0.96 | 2 bays.
 SF = dict(
     E=[('door', -2.42, 0.0), ('bays', 0.0, 4.755, [0.45, 1.25, 2.50, 3.75], 0.10)],
-    W=[('door', -2.405, -0.485), ('stile', -0.485, -0.125), ('bays', -0.125, 4.675, 4, 0.65)],
+    W=[('door', -2.405, -0.185), ('bays', -0.185, 4.675, 4, 0.66)],
     N=[('bays', -8.567, -4.48, 3, 0.66), ('pier', -4.48, -3.06), ('bays', -3.06, 2.99, 4, 0.66),
        ('pier', 2.99, 4.41), ('bays', 4.41, 8.503, 3, 0.66)],
     S=[('bays', -3.72, -0.96, 2, 0.10), ('door', -0.96, 0.96), ('bays', 0.96, 3.376, 2, 0.10)])
@@ -78,13 +78,14 @@ RING = [(-8.681, 8.820), (-8.557, 6.145), (8.493, 6.146), (8.613, 8.702), (15.74
         (-3.743, -7.213), (-3.553, -9.995), (-15.291, -9.986), (-15.286, -2.405), (-12.676, -2.406),
         (-12.670, 4.675), (-15.476, 4.666), (-15.489, 8.796)]
 SITE = (-20.2, 20.2, -14.7, 14.85)
-# r02 (research A4): no N door and no N walk; lawn runs up to the N face between the berm cheek walls (only the recess
-# floor under the overhang is paved, an estimate)
-PAVE = [(D['NX'][0], D['NX'][1], GN, N), (-20.2, 20.2, 10.0, 14.85), (GE, 15.7, -2.52, 4.855), (15.7, 20.2, -2.4, 4.9),
+# r02 (research A4, answer 9d): no N door and no N walk; turf runs between the berm cheek walls up to a dark
+# mulch/gravel drip strip along the N knee wall (build_site)
+PAVE = [(-20.2, 20.2, 10.0, 14.85), (GE, 15.7, -2.52, 4.855), (15.7, 20.2, -2.4, 4.9),
         (-15.3, GW, -2.505, 4.775), (-20.2, -15.3, -2.35, -0.6), (-3.82, 3.60, -10.05, GS), (-5.7, 5.6, -14.7, -10.05)]
 # r02 (review F10): vertical control joints, full height, 0.00-0.30 m outside the opening jambs (research A7:
-# WILCOX15_NE, LIB17_WEST, EA150_S_AERIAL, EA151_W, EA205_N)
-JOINTS = dict(E=[-5.95, -3.61, -2.72, 4.75], W=[-5.81, -2.70, 4.68], S=[-11.40, -5.55, -3.95, 3.60, 5.25, 11.35],
+# WILCOX15_NE, LIB17_WEST, EA150_S_AERIAL, EA151_W, EA205_N). E per research answer 9c: prominent joint at -2.72, any
+# joint at the S slot jamb is flush (-6.02), toothed running bond (no joint) above the N slot jamb
+JOINTS = dict(E=[-6.02, -2.72, 4.75], W=[-5.81, -2.70, 4.68], S=[-11.40, -5.55, -3.95, 3.60, 5.25, 11.35],
               N=[-8.57, 8.50])
 
 DELETE = ['HIKS_Exterior_Masonry_Walls', 'HIKS_Limestone_Parapet_Coping_and_Base', 'HIKS_Entrance_Bronze_Framing',
@@ -169,7 +170,7 @@ def build_recess(M, mbW, mbF, mbG, mbR, mbS):
             G.obox(mbW, fr, u0 - T, u0, -1.6, 0, 0, D['CEIL'], PL, skip=('-z', '+n'), fm={'+u': B})
             door_sign(mbF, fr, M)
         elif key == 'W':
-            door_sign(mbF, fr, M, -1.445, -1.0)   # r02: W door sign on the S leaf (research A3, LIB17_WEST)
+            door_sign(mbF, fr, M, -1.295, -1.0)   # r02: W door sign on the S leaf (research A3, LIB17_WEST)
 
 def gquad(mbG, fr, ua, ub, za, zb, GL, dn, n=0.0):
     mbG.face([fr(ua, n, za), fr(ub, n, za), fr(ub, n, zb), fr(ua, n, zb)], GL, dn)
@@ -409,10 +410,16 @@ def build_site(M, mbPl, mbLa, mbPa):
     for r in PAVE:
         a = (max(r[0], x0), min(r[1], x1), max(r[2], y0), min(r[3], y1))
         G.box(mbPa, a[0], a[1], a[2], a[3], 0.0, 0.025, M['concrete'], skip=('-z',))
+    # r02 (research answer 9d: EA205_N 1982, WILCOX15_NE 2015, LIB17_WEST): the N recess floor under the overhang is turf
+    # with a narrow dark mulch/gravel drip strip along the knee wall (0.35 m wide, estimate from 0.35-0.45)
+    nx0, nx1 = D['NX']
+    G.hquad(mbPl, (nx0, nx1, GN + 0.10, GN + 0.45), 0.012, M['soil'])
+    G.hquad(mbLa, (nx0, nx1, GN + 0.45, N), 0.01, M['lawn'])
 
-# r02: stadium-shaped planting island in the S walk (z20 orthophoto zoom: x -3.5..4.3, y -12.25..-14.55; 1982 photo
-# 150 shows a low elongated island on the walk axis; estimate +-0.2 m): centre, half-length, end radius
-ISLAND = ((0.35, -13.4), 3.9, 1.15)
+# r02: stadium-shaped planting island in the S walk: x -3.50..4.30 (z20 orthophoto zoom; research answer 9b, 70.3 px/m,
+# +-0.15 m), N curb y -12.48 (9b), S curb kept just inside the -14.70 site edge (9b: -14.92); EA150_S_AERIAL shows a
+# low elongated island on the walk axis. Centre, half-length, end radius
+ISLAND = ((0.40, -13.56), 3.9, 1.12)
 
 def stadium(cx, cy, hl, r, n=16):
     pts = []
