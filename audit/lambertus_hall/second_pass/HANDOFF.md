@@ -20,13 +20,18 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any re
   - static_check (cache script): only `__file__` undefined (expected outside Blender).
   - dryrun_check: instances 444, rooms 153, walls 175, doors 150; wall / obstacle / door / overlap hits 0; outside 1 (known false positive, the projection meeting table); no empty rooms.
 - **render_extra.py** updated for r02: `int_l1_corridor_glass` re-aimed, `int_l1_east_shop` camera moved out of the new L1 south core shaft, new `int_l2_alcove_overlook`, matched views `m_bsa_n292` and `m_ennead_dsc6339`.
-- **r02 test build** (task-1594, cache only, queued for a Blender slot since 17:21Z): builds `cache/lambertus_hall/assets/test_r02.blend`, renders L1–L4 plan cutaways into `cache/lambertus_hall/test_r02/`.
-  - Side effect: writes `second_pass/r02/interior_rooms.json`. The official build overwrites it, so don't commit it before then.
+- **r02 built at 19:29:43Z** by the test build (exit 0) and copied to the asset path, which saved one slot-queue wait. Details are in the change_log r02 entry.
+  - Asset SHA `74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334`, 621,941 bytes.
+  - Cache copy: `cache/lambertus_hall/assets/r02_74f6708a050b.blend`.
+  - Build log: `cache/lambertus_hall/logs/r02/build.log`.
+  - The cutaway-only test render was cancelled.
+- **r02 chain** (fresh-open, official renders, extras at 1000 px / 16 spp):
+  - queued since 19:33Z as task-1941 (`run_rev.ps1 -Rev r02 -SkipBuild -ExtraSamples 16`);
+  - log: `cache/lambertus_hall/logs/r02/chain.log`.
 - **Next:**
-  1. check the test build and cutaways, fix, re-run static and dry checks
-  2. official `run_rev.ps1 -Rev r02`
-  3. change_log r02 entry
-  4. r02 primary reviewer (prompt from `tools/make_reviewer_prompt.py`, including the brief 1.8 rule-1 line)
+  1. When the chain ends: check `r02/fresh_open_r02.json`, `brush_scan_r02.txt`, the sheets and the comparisons. If the chain crashed, re-run the missing steps as separate jobs.
+  2. Fill the change_log counts from the fresh-open check.
+  3. r02 primary reviewer, with the prompt from `tools/make_reviewer_prompt.py r02 74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334 primary review_r02` (it includes the brief 1.8 rule-1 line).
 - **Open questions for the research lead (REQUEST 8):**
   - the bsa_n292 alcove door position and alcove width
   - README L263 "back wall x 20.0/18.8" vs L96 (GIS notches 1.9 / 3.1 m)
