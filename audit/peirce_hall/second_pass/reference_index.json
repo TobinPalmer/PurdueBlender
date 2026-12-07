@@ -53,12 +53,19 @@
     },
     {
       "id": "GIS",
-      "path": "audit/peirce_hall/second_pass/evidence/gis_rings_local.json",
+      "path": "audit/peirce_hall/second_pass/gis_rings_local.json",
       "kind": "campus GIS footprint",
       "use": "outer outline (unchanged)"
     }
   ],
   "baseline_renders": "audit/peirce_hall/second_pass/baseline_next30/",
+  "revision_renders": {
+    "r01": {
+      "sp_render": "audit/peirce_hall/second_pass/r01/sp/",
+      "matched_and_close_views": "audit/peirce_hall/second_pass/r01/views/",
+      "comparisons": "audit/peirce_hall/second_pass/r01/comparisons/"
+    }
+  },
   "builder": "modular/buildings/build_peirce_hall_second_pass.py",
   "render_tool": "audit/peirce_hall/second_pass/tools/render_peirce.py"
 }

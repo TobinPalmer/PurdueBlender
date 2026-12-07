@@ -196,17 +196,17 @@
    ]
   },
   {
-   "name": "Peirce2 limestone coping (LiDAR top 11.40)",
-   "verts": 66,
-   "faces": 60,
+   "name": "Peirce2 pale base band (P1)",
+   "verts": 528,
+   "faces": 522,
    "materials": [
     "Peirce2 limestone"
    ]
   },
   {
-   "name": "Peirce2 pale base band (P1)",
-   "verts": 528,
-   "faces": 522,
+   "name": "Peirce2 limestone coping (LiDAR top 11.40)",
+   "verts": 40,
+   "faces": 40,
    "materials": [
     "Peirce2 limestone"
    ]
@@ -417,27 +417,17 @@
  ],
  "interior_moved": [
   {
-   "name": "Third-floor mural flower petal 1-3",
-   "dy": 0.45,
-   "reason": "inside the new 0.40 m notch north wall"
-  },
-  {
-   "name": "Third-floor mural panel 1",
-   "dy": 0.45,
-   "reason": "inside the new 0.40 m notch north wall"
-  },
-  {
    "name": "Third-floor mural flower core 2",
    "dy": 0.45,
    "reason": "inside the new 0.40 m notch north wall"
   },
   {
-   "name": "Third-floor mural portrait face 2",
+   "name": "Third-floor mural flower petal 2-1",
    "dy": 0.45,
    "reason": "inside the new 0.40 m notch north wall"
   },
   {
-   "name": "Third-floor mural flower petal 2-1",
+   "name": "Third-floor mural portrait face 2",
    "dy": 0.45,
    "reason": "inside the new 0.40 m notch north wall"
   },
@@ -477,6 +467,11 @@
    "reason": "inside the new 0.40 m notch north wall"
   },
   {
+   "name": "Third-floor mural panel 1",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
    "name": "Third-floor mural flower petal 1-4",
    "dy": 0.45,
    "reason": "inside the new 0.40 m notch north wall"
@@ -493,6 +488,11 @@
   },
   {
    "name": "Third-floor mural flower petal 2-2",
+   "dy": 0.45,
+   "reason": "inside the new 0.40 m notch north wall"
+  },
+  {
+   "name": "Third-floor mural flower petal 1-3",
    "dy": 0.45,
    "reason": "inside the new 0.40 m notch north wall"
   }
@@ -1383,6 +1383,6 @@
   }
  ],
  "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\peirce_hall.blend",
- "out_sha256": "9e3499b14f054beeb9d1ec4a39a7dc20733c9382e9a010255f0917344cfdfc39",
- "out_bytes": 585951
+ "out_sha256": "1f8f8df68c1f36a989fc154d6039ddd0dbb7b9d32c26b06b1402cb51b2c35992",
+ "out_bytes": 585985
 }

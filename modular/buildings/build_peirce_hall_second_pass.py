@@ -639,10 +639,6 @@ for fk, face in FACES.items():
             door_with_louvre(face, win, a, WIN_W, 2.05, o["z1"])
     if win.f:
         win.build()
-    c0, c1 = CONCAVE.get(fk, (False, False))
-    ca0 = face.a0 if c0 else face.a0 - 0.04
-    ca1 = face.a1 if c1 else face.a1 + 0.04
-    face.lbox(coping, ca0, ca1, COP0, COP1, -0.04, T + 0.04, "Peirce2 limestone")
     if fk not in IN_LOW_ZONE:
         cuts = sorted((o["a0"], o["a1"], o["z0"]) for o in openings[fk] if o["z0"] < BASE_H)
         s = face.a0
@@ -652,7 +648,6 @@ for fk, face in FACES.items():
             if c_a1 > c_a0 and c_z0 - 0.09 > 0.02:
                 face.lbox(base, c_a0, c_a1, 0.0, c_z0 - 0.09, -0.03, 0.0, "Peirce2 limestone")  # under the sill
             s = max(s, c_a1)
-coping.build()
 base.build()
 
 # ---- roof (inner outline, slab overlaps the walls by 2 cm) ----------------------------------------
@@ -664,6 +659,27 @@ INSET_SIGN = [(1, -1), (-1, -1), (-1, 1), (-1, 1), (-1, 1), (1, 1), (1, 1), (1, 
 def inset_outline(t):
     return [(x + sx * t, y + sy * t) for (x, y), (sx, sy) in zip(OUTER, INSET_SIGN)]
 
+
+def ring_slab(acc, outer, inner, z0, z1, mat):
+    """Mitred ring between two parallel outlines: one closed solid, no overlapping boxes at the corners."""
+    n = len(outer)
+    area = sum(outer[i][0] * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * outer[i][1] for i in range(n))
+    for i in range(n):
+        j = (i + 1) % n
+        o0, o1, i0, i1 = outer[i], outer[j], inner[i], inner[j]
+        acc.poly([(o0[0], o0[1], z1), (o1[0], o1[1], z1), (i1[0], i1[1], z1), (i0[0], i0[1], z1)], mat, (0, 0, 1))
+        acc.poly([(o0[0], o0[1], z0), (o1[0], o1[1], z0), (i1[0], i1[1], z0), (i0[0], i0[1], z0)], mat, (0, 0, -1))
+        dx, dy = o1[0] - o0[0], o1[1] - o0[1]
+        nout = (dy, -dx, 0.0) if area > 0 else (-dy, dx, 0.0)
+        acc.poly([(o0[0], o0[1], z0), (o1[0], o1[1], z0), (o1[0], o1[1], z1), (o0[0], o0[1], z1)], mat, nout)
+        acc.poly([(i0[0], i0[1], z0), (i1[0], i1[1], z0), (i1[0], i1[1], z1), (i0[0], i0[1], z1)], mat,
+                 (-nout[0], -nout[1], 0.0))
+
+
+# coping: one mitred ring 4 cm proud of the wall face, 4 cm past the inner wall face (r01 per-face boxes
+# overlapped at the convex corners and rendered as black squares)
+ring_slab(coping, inset_outline(-0.04), inset_outline(T + 0.04), COP0, COP1, "Peirce2 limestone")
+coping.build()
 
 roof = Acc("Peirce2 roof slab and membrane (LiDAR 10.81)")
 roof.ngon_slab(inset_outline(T - 0.02), ROOF - 0.21, ROOF, "Peirce2 roof membrane", "Peirce2 ceiling")
@@ -789,7 +805,14 @@ for ob in sorted(interior_objs, key=lambda o: o.name):
     above = z1 > ROOF - 0.21 + 1e-3
     if bad or above:
         ob.hide_render = True
-        ob.hide_viewport = True
+        # eye-hide (hide_set) instead of hide_viewport: hide_viewport drops the object from the depsgraph, so after
+        # a fresh open its runtime world matrix is identity (bbox at the origin, z -1.375) and sp_render's
+        # bbox-based ground plane sank below the building
+        try:
+            ob.hide_set(True)
+        except RuntimeError as exc:
+            ob.hide_viewport = True
+            REPORT_DATA["notes"].append("hide_set failed for %s (%r): used hide_viewport" % (ob.name, exc))
         ob["peirce2_hidden_reason"] = "outside the second-pass envelope" if bad else "above the roof slab"
         REPORT_DATA["interior_hidden"].append({"name": ob.name, "bbox": [round(v, 3) for v in (x0, x1, y0, y1, z0, z1)],
                                                "reason": ob["peirce2_hidden_reason"]})
