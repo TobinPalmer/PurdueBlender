@@ -10,13 +10,15 @@
     - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
   - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
-## State (2026-12-07 16:40Z)
+## State (2026-12-07 16:43Z)
 
 - r01 is complete:
   - the official set (13 views) is in `r01/renders/`;
   - the matched and close-up JPEGs plus sheets (`matched_pairs.jpg`, `closeups_sheet.jpg`, `official_views_sheet.jpg`, `before_after.jpg`) are in `r01/comparisons/`;
   - also `r01/render_meta.json`, `r01/matched_meta.json`, `change_log.md` and the frozen `*_r01.py` builders.
-- The primary review r01 has been requested; its folder is `review_r01/`. The reviewer's conversation id is recorded in status.json once it is known.
+- r01 committed as bc77025d (29 files, including the frozen `*_r01.py` builders and the filled review prompt).
+- **Primary review r01 is running:** reviewer conversation `11ecfda2-0ddb-477c-95cf-460027ad825c` (spawned 16:42Z), folder `review_r01/`. If it was interrupted, send_message it to resume (it must re-run any killed Blender job); if it cannot resume, start a fresh independent reviewer on the same SHA with `tools/review_prompt_review_r01.md`.
+- While it runs, r02 builder edits are WIP in the live builder files only (the asset and r01 outputs stay untouched); commit WIP with `git_sync --paths` limited to builder/HANDOFF/status paths, never `review_r01/`.
 - Ideas for r02 noted by the modeler (still to be checked against the review findings):
   - limit the white storefront stiles to the door zone, with a darker transom band;
   - darker curtain-wall and window glass;

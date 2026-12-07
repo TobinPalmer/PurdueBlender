@@ -26,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r01 saved 14:57Z (584 objects, fresh-open clean, cache copy r01_d403c2ca0d69.blend); official set + matched/close-up comparisons in r01/. Primary review r01 requested.",
-  "updated_at": "2026-12-07T16:40:00Z"
+  "notes": "r01 saved 14:57Z (584 objects, fresh-open clean, cache copy r01_d403c2ca0d69.blend); official set + matched/close-up comparisons in r01/. r01 committed bc77025d. Primary review r01 running: reviewer conversation 11ecfda2-0ddb-477c-95cf-460027ad825c (spawned 16:42Z), folder review_r01/.",
+  "updated_at": "2026-12-07T16:43:00Z"
 }

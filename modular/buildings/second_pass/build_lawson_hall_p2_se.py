@@ -25,7 +25,8 @@ def add_mats(M):
     b.inputs["Roughness"].default_value = 0.8; m.diffuse_color = (0.36, 0.2, 0.15, 1)
     M["pavers"] = m
     M["sframe"] = L.mat_plain("LWSN_SP_StorefrontFrame", (0.84, 0.84, 0.82), 0.35, 0.25)
-    M["fascia"] = L.mat_plain("LWSN_SP_CanopyFascia", (0.70, 0.67, 0.60), 0.55, 0.0, 0.04, 3.0)
+    M["dframe"] = L.mat_plain("LWSN_SP_StorefrontDark", (0.045, 0.045, 0.05), 0.4, 0.5)
+    M["fascia"] = L.mat_plain("LWSN_SP_CanopyFascia", (0.60, 0.55, 0.45), 0.55, 0.0, 0.04, 3.0)
 
 def cpt(phi, r):
     return se(CC[0] + r * math.sin(phi), CC[1] + r * math.cos(phi))
@@ -43,17 +44,22 @@ def pavilion(REP):
     # front EF->SF
     Ff = F(EF, SF); ops = []
     ops.append((0.12, 8.06, 0.90, 4.30))
-    # storefront: white aluminium frame, two double doors with wide stiles, door-head rail, glass transom band
+    # storefront (2006/2024 photos): dark storefront frame, mullions and transom band; two pairs of white-framed
+    # doors (wide stiles, top and bottom rails, vertical pulls) below the door head
     L.window(Ff, 0.12, 8.06, 0.90, 4.30, cols=1, transoms=(3.25,), sill=False, depth=0.25, glass="glass",
-             frame="sframe", fr=0.10, mull=0.10)
-    fa = L.A("sframe"); mt = L.A("metal")
-    for us in (3.40, 3.95, 4.81, 5.67, 6.30, 7.16, 8.02, 8.57):
+             frame="dframe", fr=0.08, mull=0.06)
+    fa = L.A("sframe"); mt = L.A("metal"); dk = L.A("dframe")
+    for us in (2.71, 3.40, 8.57, 9.26):                          # sidelight mullions, full height
+        uf = 10.075 - us
+        L.fbox(dk, Ff, uf - 0.035, uf + 0.035, 0.98, 4.22, 0.20, 0.285, top=False, bottom=False)
+    for us in (3.95, 4.81, 5.67, 6.30, 7.16, 8.02):
         uf = 10.075 - us; wdt = 0.18 if us in (4.81, 7.16) else 0.12
-        L.fbox(fa, Ff, uf - wdt / 2, uf + wdt / 2, 1.0, 4.20, 0.20, 0.285, top=False, bottom=False)
-    L.fbox(fa, Ff, 0.22, 7.96, 3.14, 3.20, 0.20, 0.285)
-    for us0, us1 in ((3.95, 5.67), (6.30, 8.02)):               # door bottom rails and vertical pull handles
+        L.fbox(fa, Ff, uf - wdt / 2, uf + wdt / 2, 1.0, 3.16, 0.20, 0.285, top=False, bottom=False)
+        L.fbox(dk, Ff, uf - 0.035, uf + 0.035, 3.28, 4.22, 0.20, 0.285, top=False, bottom=False)
+    for us0, us1 in ((3.95, 5.67), (6.30, 8.02)):               # door top/bottom rails and vertical pull handles
         a, b = 10.075 - us1, 10.075 - us0; mc = (a + b) / 2
         L.fbox(fa, Ff, a, b, 1.0, 1.18, 0.20, 0.285)
+        L.fbox(fa, Ff, a, b, 3.04, 3.16, 0.20, 0.285)
         for up in (mc - 0.215, mc + 0.19):
             L.fbox(mt, Ff, up, up + 0.025, 1.70, 2.60, 0.13, 0.17)
             for zz in (1.76, 2.50):
