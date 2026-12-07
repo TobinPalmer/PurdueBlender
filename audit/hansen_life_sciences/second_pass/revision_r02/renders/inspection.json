@@ -1,0 +1,39 @@
+{
+  "building_id": "hansen_life_sciences",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/hansen_life_sciences.blend",
+  "asset_sha256": "f882e1b52dc8d8202eaa8f979dcab72095b56ba78af583056503bc8694644a08",
+  "collection": "Asset_hansen_life_sciences",
+  "object_count": 63,
+  "mesh_objects": 8,
+  "light_objects": 54,
+  "total_polygons": 70244,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "HANS_LobbyDonorWall_Tex",
+    "HANS_MonumentSign_Tex",
+    "HANS_Projection_Tex",
+    "HANS_SafetyPoster_Tex"
+  ],
+  "external_libraries": [],
+  "coplanar_overlap_count": 0,
+  "coplanar_overlap_pairs": {},
+  "bounds_min": [
+    -24.76275062561035,
+    -20.862768173217773,
+    -4.26200008392334
+  ],
+  "bounds_max": [
+    37.670196533203125,
+    25.256656646728516,
+    23.308000564575195
+  ],
+  "size_m": [
+    62.43294715881348,
+    46.11942481994629,
+    27.570000648498535
+  ],
+  "blender": "5.3.0"
+}
