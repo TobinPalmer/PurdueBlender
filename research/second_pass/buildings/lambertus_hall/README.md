@@ -65,3 +65,152 @@ The same source tile's native compound CRS is NAD83(HARN) / Indiana West (ftUS) 
 When later authorized to build: preserve stable asset placement; use FID433 for Lambertus and coordinate the FID432/shared boundary separately; establish the actual bar/parapet/high-bay levels from current evidence; lay out distinct tall west glazing and shorter upper strips; fit brick projections and named signage; then resolve the shared pale cantilever, entrance and deep horizontal screen before adding them to either asset. Current finished photographs take priority over BSA's presentation renderings and demolished predecessor images.
 
 Priority follow-ups are real north/east/service views, more positions/heights along the west bar, exact per-floor opening and screen counts, measured roof/level/section dimensions, and shared-hinge ownership. Public architect/institutional sources and two panorama locations were checked in this bounded pass; incomplete coverage is explicit. This package is not demonstrated ready for exact whole-building modeling or independent 9.9 acceptance. **Advance to rank 11, Beering Hall**, carrying these targeted gaps forward rather than spending excessive time on one source.
+
+
+## Second pass next30 (2026-12-07): evidence and construction schedule
+
+Written by the Rossen second-pass agent for the exterior-and-interior upgrade (brief `audit/second_pass_rossen_next30/AGENT_BRIEF.md`). Where this section and the October partial schedule above disagree, this section wins. Interior detail is in [interior_layout.md](interior_layout.md). Sources are listed in `audit/lambertus_hall/second_pass/reference_index.json`, with downscaled snapshots in `audit/lambertus_hall/second_pass/sources/`. See also [coverage_matrix.md](coverage_matrix.md), [viewpoint_log.json](viewpoint_log.json) and [discrepancy_checklist.md](discrepancy_checklist.md).
+
+**Measured** means taken from the Purdue GIS ring (FID 433) or scaled from the BSA floor-plan graphics (±0.3 m). **Estimated** means taken from photo proportions, shadow length or building-type convention (±0.5 m for levels; more where stated).
+
+### New evidence in this pass
+
+- **BSA floor plans.** The BSA project-story PDF (already in `sources/bsa_project_story.pdf`) embeds coloured plan graphics: image objects 79, 80, 81, 82, 85 and 86 are the basement and levels 1–5. Extracted in the cache; downscaled copies are in the audit `sources/` folder. They scale onto the GIS ring to within about ±0.3 m, and they are the main new evidence for the opening rhythm on every face and for the interior.
+- **Aerial.** Esri World Imagery z20 tiles, stitched with the GIS ring overlaid (`aerial20_ring.jpg`). Used for roof equipment, parapet and shadow length.
+- **Photos.** 31 public photos and renderings from Ennead (photos credited to Jeff Goldberg/Esto and Aislinn Weidele), BSA LifeStructures, SAFTI First and Brickworks Supply. Photos cover the west face (oblique) and the interior. The Brickworks images are design renderings and count as design intent only.
+- **Purdue Building Emergency Plan page (DUDL/LMBS).** Confirms a basement level.
+- **Not found.** No public photo of the **north** or **east** face was found, after searching Wikimedia Commons, Flickr, Ennead, BSA, Purdue News and general web search. Those faces are therefore plan-derived: opening positions are measured from the plans, heights are estimated. Brickworks rendering "a" (from the south-east over Dudley) supports the east-face design intent: three stepped brick blocks with grids of punched windows.
+
+### Plan calibration (measured)
+
+Scale: 14.567 px per metre, found by matching the plan wall lengths to the GIS ring. Mapping:
+
+- `local_x = -4.2 + (px - wall_x) / 14.567`
+- `local_y = 11.325 - (py - 386.5 - off) / 14.567`
+
+`wall_x` and `off` are per sheet (B 249/+34, C 130/−11, D 142/0, E 528/−33, F 172/−24; A wall 224). Crops are reproducible with `audit/lambertus_hall/second_pass/tools/plan_strip.py`. Wall and notch positions on the plans fall within ±0.3 m of the GIS ring.
+
+### Massing (measured footprint, estimated heights)
+
+- **Footprint.** FID 433 ring: 39 vertices, 1,702 m². A bar about 26 × 68 m, long axis north–south.
+  - Each long face is split into three brick segments by two 4.5 m-long notches. West notches are 1.4 m deep; east notches are 1.9 m (north) and 3.1 m (south) deep.
+  - A one-storey vestibule projects at the north-west (x −2.33..8.39, y 32.80..35.70).
+- **South side.** It abuts Dudley Hall's hinge. Dudley's polygon (FID 432) includes a 4.5 m strip at x −2.95..21.12, y −34.1..−38.7, which holds the atrium, the yellow feature stair and the glass bridge. Lambertus therefore has **no exterior south facade**: its south side is a party wall, modelled as plain brick with no Dudley geometry.
+- **Levels** (estimated, ±0.5 m):
+
+  | Level | Floor (m) | Basis |
+  | --- | --- | --- |
+  | Basement | ≈ −4.5 | BEP page and plan A; not modelled (below grade) |
+  | L1 | 0 | grade |
+  | L2 | 4.4 | west L1 storefront head ≈ 4.1 plus a heavy transom |
+  | L3 | 8.4 | transom and spandrel line in the tall bay |
+  | L4 | 12.4 | transom and spandrel line in the tall bay |
+  | L5 | 16.2 | brick band 15.1–16.7 hides the slab |
+  | Roof | 20.3 | top of the L5 ribbon at ≈ 19.2 plus structure |
+  | Parapet top | 21.5 | dark metal coping |
+
+- **Height check.** The z20 aerial shadow falls about 7.2 m north of the north wall, which gives 21–23 m for the sun angle. Photo proportions (Ennead 0007, dedication photo) agree with about 21.5 m. The first pass used 16 m, which is too low for 5 storeys.
+
+### West facade (facing the Engineering Mall; photos and plans)
+
+Three brick segments: N (y 13.6..32.8), M (y −10.3..9.1) and S (y −34.2..−14.8).
+
+- **Notches.** Between the segments are 1.4 m-deep notch slots (y 9.1..13.6 and −14.8..−10.3). Each notch back wall is a full-height dark glazed slot.
+- **Glazed bays.** Each segment has one tall glazed bay, recessed about 0.5 m behind the brick face (glazing line x ≈ −3.65), with a mid-bay column:
+
+  | Segment | Bay y range (measured) | Width | Lites per row | Mid-bay column y |
+  | --- | --- | --- | --- | --- |
+  | N | 21.5..32.4 | 10.9 m | 7 | 26.3 |
+  | M | −2.4..8.3 | 10.7 m | 7 | 2.3 |
+  | S | −26.7..−15.4 | 11.3 m | 8 | −22.2 |
+
+- **Brick piers.** A solid brick pier sits south of each bay and houses a shaft about 1.4 m deep:
+  - N: y 13.6..21.5
+  - M: y −10.3..−2.4
+  - S: y −34.2..−26.7
+
+  The north returns at the bay ends are 0.5–0.75 m.
+- **Vertical composition** (estimated heights; the same in all three bays):
+
+  | Band | Height (m) | Description |
+  | --- | --- | --- |
+  | L1 storefront | 0.45–4.1 | 5 wider lites × 3 rows (2 transoms); heavy transom 4.1–4.4 |
+  | Tall bay | 4.4–15.1 | spans L2–L4; dark vertical mullion fins about 0.10 m wide × 0.15 m deep; thin transoms at 6.4, 8.4, 10.4 and 12.4; dark spandrel bands at the 8.4 and 12.4 slab edges |
+  | Brick band | 15.1–16.7 | hides the L5 slab |
+  | L5 ribbon | 16.7–19.2 | same width and lite count as the bay below |
+  | Brick | 19.2–21.5 | up to the parapet, with dark coping |
+
+- **Signage.** Raised metal letters "LAMBERTUS HALL" on the S pier near its south end (next to the hinge): about 0.25–0.3 m tall, about 3.6 m long, centred about 2.4 m above grade (photo estimate 2.0–2.6 m; Ennead 0007).
+- **Brick and frames.** Warm red modular brick in running bond with dark flashed units (Glen-Gery 160-M per Brickworks). Frames and fins are dark bronze/black. Interior lights and furniture show faintly through the glass.
+
+### North facade (plan-derived; no photo)
+
+- **NW vestibule.** One storey (roof ≈ 5.6 m plus parapet ≈ 6.0 m; estimated) across x −2.33..8.39.
+  - A solid meeting-room part at x −2.3..2.5.
+  - A glass vestibule at x ≈ 2.5..8.4 with two pairs of double doors on the north face (x ≈ 3.1..7.1).
+  - A skylight or monitor on its roof at x 2.2..5.6 (hatched on plan C).
+- **Main north wall above the vestibule** (measured positions):
+
+  | Element | x range | Notes |
+  | --- | --- | --- |
+  | Brick corner | −4.3..−2.3 | |
+  | Glazed band | −2.3..8.3 | 7 lites at about 1.53 m. Treated like the west bays: tall bay L2–L4 plus L5 ribbon (estimate); the L2 lobby void sits behind it |
+  | Brick pier | 8.3..12.6 | |
+  | Glazed slot | 12.6..15.7 | 2 lites, at the corridor end; L1 door near x 15.4 |
+  | Brick NE stair core | 15.8..20.6 | stair inside at x 16.3..20.1, y 26.0..32.2 |
+
+### East facade (plan positions measured; heights estimated)
+
+Punched windows on a regular pier rhythm on every floor. Piers are about 1.0 m; windows are about 1.9–2.1 m wide on a 3.0–3.2 m module.
+
+- **N segment** (x 20.6): windows at y 14.5–16.6, 17.5–19.8, 21.0–22.7 and 23.6–25.6 (4 per floor). The stair core is solid at y 26–30, with a stair window at y 30–31.8.
+- **M segment** (x 21.9): 6 windows per floor, centred at about y 7.3, 4.1, 0.85, −2.3, −5.2 and −8.2.
+  - At L1 a service/loading room has an east door at about y −3..2.5, under a canopy (x 21.9..24.6, y −3.8..3.3; dashed on plan B, drawn as a roof on plan C).
+  - Four bollards stand at x 22.4–23, y −4.5..−6.5.
+- **S segment** (x 21.5): 6 windows per floor, between piers at y −15.0, −18.5, −21.6, −24.8, −28.0, −31.2 and −34.
+- **Window heights** (estimated):
+  - L1: sill 0.75, head 3.6
+  - L2–L4: sill at floor + 0.7, head at floor + 3.1
+  - L5: about 16.8–19.2 (aligned with the west ribbon)
+- **East notches** (1.9 m and 3.1 m deep): modelled as recessed full-height glazed slots like the west (estimate; small rooms sit inside them at L4/L5).
+
+### Roof (aerial z20, corrected for relief displacement)
+
+The aerial leans the roof about 2–3 m east of the footprint (the west-facade brick is visible), so roof-feature x values are corrected by about −3 m.
+
+- Dark membrane with pale cricket and valley lines (diamond pattern).
+- A north–south exhaust duct (≈ 0.7 m diameter) on low supports near x ≈ −0.5, running from y ≈ 22 to the south edge.
+- A cluster of 4–6 exhaust fans or stacks at about x −1..4, y 21..26.
+- A pale-topped rooftop unit about 8 × 5 × 2.4 m at about x 1..10, y −32..−24.
+- A small box or penthouse at the south-east corner (x 18..21, y −34..−31).
+- Parapet around the perimeter with dark coping.
+
+### Materials and colours
+
+| Element | Evidence | Colour / finish |
+| --- | --- | --- |
+| Brick | Ennead 0007, dedication photo, Brickworks 160-M | warm red-brown, varied, some dark flashed units; light-grey mortar |
+| Mullions, fins, coping | photos | dark bronze/black, low gloss |
+| Glass | photos | neutral-grey reflective, showing interiors faintly |
+| Roof membrane | aerial | dark grey with pale crickets |
+| Canopy, doors | plans | dark metal (estimate) |
+
+### Measured versus estimated
+
+| Item | Status |
+| --- | --- |
+| Footprint, notches, vestibule outline | measured (GIS) |
+| Opening positions and widths on all faces | measured (plans, ±0.3 m) |
+| Lite counts in the west bays | measured (plans) and photo-checked (dedication photo, Ennead 0007) |
+| Floor levels, sills, heads, transoms | estimated (photo proportions; ±0.5 m) |
+| Total height 21.5 m | estimated (shadow and photos; ±1 m) |
+| North and east elevations | estimated from plans (no photo) |
+| Roof equipment | measured position (aerial, lean-corrected, ±1.5 m); heights estimated |
+| South party wall | measured (GIS, FID 432/433) |
+
+### Remaining gaps
+
+- No photo of the north or east face, and no as-built elevations or sections.
+- Exact floor-to-floor heights are not published.
+- Whether the north glazed band matches the west bay exactly is unknown.
+- Whether the east L5 windows are taller than the lower floors is unknown.
