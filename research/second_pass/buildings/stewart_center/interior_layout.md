@@ -77,10 +77,16 @@ The upper-floor plans are not at one common scale; each was registered locally o
 
 - Mechanical attic under the tile hip roof (`ea_1945`); the penthouse (X −24..8, Y −28..−20) rises above the deck (LiDAR).
 
-## 4. Below grade (not modelled; see §6)
+## 4. Below grade (not modelled: sp_render ground constraint)
 
-- **Ground (−3.0):** PCED, Disability Resource Center testing, Purdue Testing Center, Conference Services, Financial Aid, Admissions offices, Student Organizations (PLAN). The Loeb house, the Loeb lobby strip and Fowler Hall are marked "open to below" at this level (PLAN), so both auditoria reach down into the lower storey.
-- **Basement (−7.0):** Envision Center, production support under the Loeb stage, tunnels to the north and east (PLAN).
+Brief §1.5 "Below grade" rule (coordinator ruling 2026-12-07): fully below-grade levels are documented here, not modelled, because `scripts/second_pass/sp_render.py` `add_ground()` puts `SP_Ground` at the lowest z of `Asset_stewart_center`. Stewart Center has no walk-out level, areaway or light well visible in the exterior photographs (`pced_stew_clean`, `ea_1324`, `ea_1326`), so nothing below grade is in scope as exterior evidence. The asset keeps every object at z ≥ 0 (§6).
+
+| Level | Finished floor (local z) | Depth below the surrounding grade | Rooms and uses | Evidence |
+| --- | --- | --- | --- | --- |
+| Ground | about −3.0 | about 3 m (one storey; the main floor is +1.1, six to seven risers above the plaza) | PCED offices, Disability Resource Center testing, Purdue Testing Center, Conference Services, Financial Aid, Admissions offices, Student Organizations; light-less cores; the Loeb house, the Loeb lobby strip and Fowler Hall are marked "open to below" here, so both auditoria reach down into this storey | PLAN `pmu_plan_ground`; storey count from the 1958 section `ea_1946` (E for the exact depth) |
+| Basement | about −7.0 | about 7 m | Envision Center, production support under the Loeb stage, mechanical rooms, tunnels to the north and east | PLAN `pmu_plan_basement`; `ea_1946` (E for the exact depth) |
+
+CAMPUSDB room numbers are not publicly posted for these levels, so rooms are named as on the PMU plans.
 
 ## 5. What is evidence and what is estimate
 
