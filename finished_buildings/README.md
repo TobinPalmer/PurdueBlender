@@ -21,3 +21,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Grissom Hall (GRIS) | `massing_grissom_hall_01fd0e0` | `revision_r05` | 8 |
 | Marriott Hall (MRRT) | `massing_marriot_hall_7cd3eb5` | `revision_r04` | 8 |
 | Robert E. Heine Pharmacy Building (RHPH) | `heine_pharmacy` | `revision_r05` | 8 |
+| Helen B. Schleman Hall (SCHM) | `massing_schleman_hall_schm_ad4b05b` | `revision_r05` | 8 |
