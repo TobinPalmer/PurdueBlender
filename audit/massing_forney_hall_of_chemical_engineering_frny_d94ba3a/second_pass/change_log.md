@@ -89,3 +89,22 @@ Every entry of `reference_index.json`: 19 image records (F, P, A, D and I series
 - **Open discrepancies** (`discrepancy_checklist.md`):
   - I11: I01 hex size and location.
   - I12: I02 pinboards are not modelled.
+
+## r02 (2026-12-07): built, not reviewed (superseded by r03)
+
+- **SHA-256** `0e37e9837da717f0706d3d85c9e1763e9a1b8994a6a1d7852d6b5206cd09cec5`.
+  - Size 1,880,356 bytes. Exact copy: `cache/<id>/assets/r02_0e37e9837da7.blend`.
+  - Built 2026-12-07T23:31:54Z by `pipeline.py chain` (background task-1968, re-queued after the 22:10Z server restart).
+- **Builder:** frozen copy `..._second_pass_r02.py`, sha256 `a75f9c4b2058879b7192b616c7fa22e6f9bb9b2a4f93e466e1d6c85d6839c851` (`r02/build_info.json`).
+- **Reopen check** (`r02/fresh_open_check.json`, same SHA):
+  - scene, collection and root present; `AssetRoot` at identity
+  - 324 objects (317 meshes)
+  - no linked libraries, no external images, no objects without a material
+  - world bounds X -70.733..18.535, Y 191.868..279.112, Z -0.001..26.5 (unchanged from r01)
+- **Renders:** a trimmed QC set only: 12 extra views at 720 px / 8 samples in `r02/extra/` (interior, plan_G, cut_y45, close_se_entrance), plus 3 photo comparisons (I01, I02, I03) and 3 interior before/after sheets against r01 in `r02/comparisons/`. The official sp_render set was not run, because the brief section 4 load limits apply and r02 is not going to review.
+- **What changed from r01** (code changes; no review has checked them):
+  - Materials: flashed and mottled brick with darker mortar, basket-weave spandrel brick, terrazzo, dimmed ceiling-light panels, dark VCT, light roof membrane, lighter sky glass.
+  - 1939 wing: ROWS_OLD heights, new limestone courses, pilasters to 10.90 m, band gaps at the SE door and SW portal, SE entrance rebuilt, S-corner downspout removed (F02).
+  - Addition: facade grammar from P03/W01/W02 and LiDAR heights.
+  - Interior: I01 wall strips and sparse hexes (I11), I02 pinboards above the purple wainscot (I12), I03 display proportions, new `int_i01_wall` view.
+- **Why not reviewed:** RESEARCH ANSWERS 5 and 6 arrived after the r02 freeze. They changed the NE wall, vestibule, crescent, atrium roof and rooftop massing, so the next review goes to r03.
