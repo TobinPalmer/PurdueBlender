@@ -316,6 +316,8 @@ base_mat('bench_top', (0.03, 0.03, 0.035), 0.3)
 base_mat('cabinet', (0.52, 0.53, 0.50), 0.5)
 base_mat('sign_ink', (0.03, 0.03, 0.03), 0.4)
 base_mat('blind', (0.70, 0.69, 0.64), 0.7)
+mat_grid('panel_cream', (0.80, 0.76, 0.66), 1.2, 3.4, (0.30, 0.28, 0.24), 0.006, 0.5, 0.02)   # I01 panelled wall
+base_mat('gold_hex', (0.55, 0.45, 0.12), 0.4, 0.3)
 
 # ------------------------------------------------------------------ helpers: polylines
 def unit(a, b):
@@ -738,12 +740,16 @@ def courtyard_face(name, a, b, centres, rows, z1, door_at=None):
     return F
 
 
+# outer (brick) faces point INTO the atrium (Facade normal = right of a->b)
 A_sw = (12.6 + xsw(50.74), 50.74); B_sw = (12.6 + xsw(16.9), 16.9)
-F_at = Facade('tmp', A_sw, B_sw)
+F_at = Facade('tmp', B_sw, A_sw)
 cent = [F_at.s_of((12.6 + xsw(y), y)) for y in [18.085, 21.702, 25.319, 30.02, 33.64, 37.26, 42.0, 45.617]]
-courtyard_face('ATSW', A_sw, B_sw, cent, ROWS_OLD, 15.2, door_at=F_at.s_of((12.6 + xsw(33.64), 33.64)))
-courtyard_face('ATSE', (12.6 + xsw(16.9), 16.9), (16.8, 16.9), [], ROWS_OLD, 15.2)
-courtyard_face('ATNW', (16.8, 50.74), (12.6 + xsw(50.74), 50.74), [], ROWS_OLD, 15.2)
+courtyard_face('ATSW', B_sw, A_sw, cent, ROWS_OLD, 15.2, door_at=F_at.s_of((12.6 + xsw(33.64), 33.64)))
+courtyard_face('ATSE', (16.8, 16.9), B_sw, [], ROWS_OLD, 17.72)      # rises to just under the SE wing deck (17.75)
+courtyard_face('ATNW', A_sw, (16.8, 50.74), [], ROWS_OLD, 16.2)      # rises to just under the head block eave
+for (x0c, y0c) in ((B_sw[0] - 0.4, 16.5), (A_sw[0] - 0.4, 50.74)):   # corner fillers (Facade has no end caps)
+    mbWall.box(x0c, x0c + 0.4, y0c, y0c + 0.4, 0.0, 15.2, 'plaster')
+mbWall.box(12.6, 16.8, 16.84, 16.98, 17.62, 17.8, 'copper')           # cap at the ATSE wall / SE deck junction
 
 # ---- roof: max over terms of lower envelopes of planes (24 deg hips, LiDAR-fitted)
 def plane(a, b, c):
@@ -918,12 +924,21 @@ for x, y in DS:
     mbCu.cyl(x, y, 0.075, 0.3, 15.6, 'copper', 10)
     mbCu.box(x - 0.11, x + 0.11, y - 0.11, y + 0.11, 15.35, 15.65, 'copper')
 
+# ---- roof closures at the atrium (vertical steps between roof terms)
+mbWall.poly([(7.4607, 16.9, 17.75), (12.667, 16.9, 17.75), (12.667, 16.9, 15.432)], 'brick')     # SE deck vs SW inner slope
+mbWall.poly([(12.947, 49.94, 15.37), (12.947, 49.94, 15.9), (11.75, 49.94, 15.9)], 'brick')      # head block eave vs SW inner slope
+band_chain(mbCu, [(12.947, 49.94), (16.8, 49.94)], 15.50, 15.92, 0.0, 0.16, 'copper')            # head block south eave fascia
+mbSoff.poly([(12.8, 50.74, 15.45), (16.8, 50.74, 15.45), (16.8, 49.94, 15.45), (12.947, 49.94, 15.45)], 'plaster_white')
+
 # ------------------------------------------------------------------ ATRIUM skylight (Henson Atrium)
+# estimate: mono-pitch glazed roof just above the F3 window heads (14.30), low on the 1939 side; LiDAR D08
+# returns inside the courtyard sit in the 12-14.5 m band, below the 1939 eaves and the addition parapet
 mbSky = MB('FRNY_SP_Atrium_Skylight')
-x0s, x1s = 12.6 + xsw(33.0), 16.8
-z_hi, z_lo = 14.85, 13.2
+x0s, x1s = 12.6, 16.8
+z_sw, z_ad = 14.45, 14.70
+z_hi, z_lo = z_ad, z_sw
 def zsky(x):
-    return z_hi + (z_lo - z_hi) * (x - x0s) / (x1s - x0s)
+    return z_sw + (z_ad - z_sw) * (x - x0s) / (x1s - x0s)
 mbSky.poly([(x0s, 16.9, zsky(x0s)), (x1s, 16.9, zsky(x1s)), (x1s, 50.74, zsky(x1s)), (x0s, 50.74, zsky(x0s))], 'glass')
 nmul = int((50.74 - 16.9) / 1.5)
 for i in range(nmul + 1):
@@ -933,8 +948,8 @@ for i in range(nmul + 1):
     mbSky.poly([(p[0], p[1], z + 0.10) for p, z in zip(pts, zz)], 'frame_alu')
     mbSky.poly([(pts[0][0], pts[0][1], zz[0]), (pts[1][0], pts[1][1], zz[1]), (pts[1][0], pts[1][1], zz[1] + 0.1), (pts[0][0], pts[0][1], zz[0] + 0.1)], 'frame_alu')
     mbSky.poly([(pts[3][0], pts[3][1], zz[3] + 0.1), (pts[2][0], pts[2][1], zz[2] + 0.1), (pts[2][0], pts[2][1], zz[2]), (pts[3][0], pts[3][1], zz[3])], 'frame_alu')
-mbSky.box(x1s - 0.3, x1s, 16.9, 50.74, z_lo - 0.3, z_lo + 0.12, 'copper')
-mbSky.box(x0s - 0.05, x0s + 0.2, 16.9, 50.74, z_hi - 0.25, z_hi + 0.12, 'frame_alu')
+mbSky.box(12.6, 13.1, 16.9, 50.74, z_sw - 0.12, z_sw + 0.05, 'copper')            # gutter on the 1939 side
+mbSky.box(x1s - 0.2, x1s, 16.9, 50.74, z_ad - 0.15, z_ad + 0.15, 'frame_alu')     # head member on the addition wall
 
 # ------------------------------------------------------------------ 2002-04 ADDITION (estimate: no facade photos)
 mbAW = MB('FRNY_SP_Walls_2004_Addition'); mbAT = MB('FRNY_SP_Addition_Trim'); mbAG = MB('FRNY_SP_Addition_Glass_Frames')
@@ -968,6 +983,8 @@ def add_face(name, a, b, z0, z1, rows, n_bays=None, centres=None, T=0.40, coping
 ZA = 17.38
 add_face('A_E', (55.51, 16.74), (55.51, 29.69), 0.0, ZA, ROWS_NEW, 3)
 add_face('A_Eup', (53.5, 29.69), (53.5, 57.53), 4.5, ZA, ROWS_NEW, 7)
+add_face('A_Estep', (55.51, 29.69), (53.5, 29.69), 4.0, ZA, ROWS_NEW, None, centres=[], trim=True)   # set-back return wall
+mbAW.box(53.1, 53.5, 29.69, 57.53, 4.0, 4.5, 'brick_new')     # closes A_Eup base above the crescent roof (4.15)
 add_face('A_Nst', (53.5, 57.53), (50.374, 57.53), 4.5, ZA, ROWS_NEW, 1, end_margin=0.6)
 add_face('A_E2', (50.374, 57.53), (50.28, 62.347), 4.5, ZA, ROWS_NEW, 1, end_margin=0.8)
 add_face('A_E2lo', (55.837, 57.525), (53.5, 57.53), 0.0, 4.5, ROWS_NEW, None, centres=[], trim=False)
@@ -992,16 +1009,26 @@ add_face('A_tipN', (50.28, 69.765), (42.56, 69.767), 0.0, 6.4, ROWS_NEW, None, c
 add_face('A_tipW', (42.56, 69.767), (42.557, 62.347), 0.0, 6.4, ROWS_NEW, None, centres=[], trim=False)
 mbAT.box(44.4, 48.4, 69.70, 69.82, 0.0, 3.6, 'door')        # service door (estimate)
 mbAT.box(44.2, 48.6, 69.70, 70.6, 3.6, 3.75, 'stone')
-# addition faces toward the atrium (balcony glazing) above/below the skylight
-FAT = Facade('A_atr', (16.8, 16.9), (16.8, 50.74), T=0.3, z1=ZA)
+# addition face toward the atrium (former courtyard wall, brick side into the atrium): glazed bays per floor,
+# floor-level balcony doors at the corridor ends (k 1, 3), open G passage to the lobby (k 2) - estimate
+FAT = Facade('A_atr', (16.8, 50.74), (16.8, 16.9), T=0.3, z1=ZA)
 mbAWi = MB('FRNY_SP_Addition_Atrium_Wall')
-for zz0, zz1 in ((0.15, 3.2), (3.65, 7.0), (7.75, 11.0), (11.75, 15.0)):
+for zz0, zz1 in ((0.15, 3.2), (3.65, 7.0), (7.75, 11.0), (11.75, 14.3)):
+    G = zz0 < 1
     for k in range(5):
         y0 = 18.0 + k * 6.5
-        FAT.cells.append((y0 - 16.9 + 0.3, y0 - 16.9 + 5.6, zz0 + (0.0 if zz0 < 1 else 1.0), zz1, 'void'))
-        s0, s1 = y0 - 16.9 + 0.3, y0 - 16.9 + 5.6
-        mbAWi.poly([FAT.P(s0, -0.15, zz0 + (0.0 if zz0 < 1 else 1.0)), FAT.P(s1, -0.15, zz0 + (0.0 if zz0 < 1 else 1.0)), FAT.P(s1, -0.15, zz1), FAT.P(s0, -0.15, zz1)], 'glass_int')
+        s0, s1 = 50.74 - (y0 + 5.6), 50.74 - (y0 + 0.3)
+        zb = zz0 if (G or k in (1, 3)) else zz0 + 1.0
+        if G and k == 2:
+            FAT.cells.append((s0, s1, zb, zz1, 'void'))
+            continue
+        sc = (s0 + s1) / 2
+        window(FAT, sc, s1 - s0, zb, zz1, mbAWi, mbAG, mbAT, mull=True, sill=False, gd=0.15,
+               glass='glass_int', frame='frame_alu', fw=0.05)
+        for u in (-1.77, 1.77):
+            mbAG.obox(FAT.a, FAT.t, FAT.n, sc + u - 0.03, sc + u + 0.03, -0.18, -0.10, zb, zz1, 'frame_alu')
 FAT.build(mbAWi, 'brick_new', 'plaster')
+mbAT.box(16.75, 17.15, 16.9, 50.74, ZA, ZA + 0.12, 'stone')
 # flat roofs + parapets
 mbAR = MB('FRNY_SP_Addition_Roofs')
 MAIN = [(16.8, 16.9), (55.51, 16.9), (55.51, 29.69), (53.5, 29.69), (53.5, 57.53), (50.374, 57.53), (50.28, 62.347),
@@ -1013,10 +1040,10 @@ def flat_poly_rects(mb, rects, z, mat, th=0.25):
         mb.box(x0, x1, y0, y1, z - th, z, mat)
 
 
-flat_poly_rects(mbAR, [(16.8, 55.51, 16.9, 29.69), (16.8, 53.5, 29.69, 50.739), (19.9, 53.5, 50.739, 57.53), (19.9, 50.33, 57.53, 62.347)], 17.0, 'membrane')
+flat_poly_rects(mbAR, [(17.1, 55.51, 16.9, 29.69), (17.1, 53.5, 29.69, 50.739), (19.9, 53.5, 50.739, 57.53), (19.9, 50.33, 57.53, 62.347)], 17.0, 'membrane')
 mbAR.box(16.8, 55.51, 16.88, 16.92, 17.0, 17.75, 'copper')     # flashing strip at old/new roof junction
 arc_poly = [(53.5, 29.69)] + ARC + [(53.5, 57.53)]
-for i in range(1, len(arc_poly) - 1):
+for i in range(len(arc_poly) - 1):
     a, b = arc_poly[i], arc_poly[i + 1]
     mbAR.poly([(53.5, 43.6, 4.15), (a[0], a[1], 4.15), (b[0], b[1], 4.15)], 'membrane')
 mbAR.box(42.56, 50.28, 62.347, 69.766, 5.95, 6.2, 'membrane')
@@ -1040,11 +1067,11 @@ for cx, cy in ((36.4, 11.2), (30.5, 10.4)):
 # ------------------------------------------------------------------ INTERIOR (estimate unless noted; interior_layout.md)
 mbSl = {k: MB(n) for k, n in (('G', 'FRNY_Schematic_Floor_Plate_G'), ('1', 'FRNY_Schematic_Floor_Plate_2'), ('2', 'FRNY_Schematic_Floor_Plate_3'),
                                ('3', 'FRNY_Schematic_Floor_Plate_4'), ('C', 'FRNY_Schematic_Floor_Plate_5'))}
-OLD_RECTS = [(0.30, 12.15, 0.30, 67.0), (12.15, 56.62, 0.30, 16.42), (12.15, 16.45, 51.1, 67.0)]
-ADD_RECTS = [(17.1, 55.2, 17.2, 29.69), (17.1, 53.2, 29.69, 50.739), (20.2, 53.2, 50.739, 57.53), (20.2, 50.0, 57.53, 62.05)]
-ATR_RECT = (12.55, 16.85, 16.42, 51.1)
-AUD = (33.6, 53.2, 31.0, 56.0)
-UOL = (20.2, 32.6, 44.0, 62.05)
+OLD_RECTS = [(0.30, 12.4, 0.30, 51.1), (0.30, 12.15, 51.1, 67.0), (12.4, 56.62, 0.30, 16.5), (12.15, 16.45, 51.1, 67.0)]
+ADD_RECTS = [(17.1, 55.2, 16.9, 29.69), (17.1, 53.2, 29.69, 50.739), (20.2, 53.2, 50.739, 57.53), (20.2, 50.0, 57.53, 62.05)]
+ATR_RECT = (12.4, 17.1, 16.5, 51.1)
+AUD = (32.875, 50.2, 34.5, 52.5)        # G140: 10 raked rows x 20 seats = 200 (CAMPUSDB capacity)
+UOL = (20.2, 32.8, 43.8, 62.05)         # G014 double-height unit operations lab
 
 
 def rect_minus(r, holes):
@@ -1065,7 +1092,7 @@ def rect_minus(r, holes):
 
 
 STAIRS = [  # (x0, x1, y0, y1, axis) dog-leg stairs: SE hall (D03 landings 5.7/9.75), head block W, addition NE, SW wing S
-    (26.75, 30.2, 0.55, 6.6, 'y'), (1.0, 5.4, 61.0, 66.7, 'x'), (50.0, 53.0, 52.0, 57.3, 'y'), (1.0, 5.4, 1.0, 5.6, 'x')]
+    (26.75, 30.2, 0.55, 6.6, 'y'), (1.0, 5.4, 61.0, 66.7, 'x'), (50.45, 53.05, 52.0, 57.1, 'y'), (1.0, 5.4, 1.0, 5.6, 'x')]
 LEVELS = {'G': (0.0, 0.15), '1': (3.35, 3.65), '2': (7.45, 7.75), '3': (11.45, 11.75)}
 for key, (z0, z1) in LEVELS.items():
     holes = [] if key == 'G' else [s[:4] for s in STAIRS]
@@ -1101,13 +1128,12 @@ for li, zc in enumerate(CEIL_OLD):
             mbCe.box(r2[0], r2[1], r2[2], r2[3], zc, zc + 0.03, 'ceiling', top=False)
 for li, zc in enumerate(CEIL_NEW):
     holes = [ATR_RECT] + (STAIR_H if li < 3 else [])
-    if li == 0:
+    if li <= 1:          # AUD / UOL are double height (G-F1) with their own ceilings at 7.05
         holes += [AUD, UOL]
     for r in ADD_RECTS:
         for r2 in rect_minus(r, holes):
             mbCe.box(r2[0], r2[1], r2[2], r2[3], zc, zc + 0.03, 'ceiling', top=False)
 mbCe.box(*AUD, 7.05, 7.08, 'ceiling', top=False); mbCe.box(*UOL, 7.05, 7.08, 'ceiling', top=False)
-mbCe.poly([(53.5, 43.6, 4.0)] + [], 'ceiling') if False else None
 for i in range(len(arc_poly) - 1):
     a, b = arc_poly[i], arc_poly[i + 1]
     mbCe.poly([(b[0], b[1], 3.9), (a[0], a[1], 3.9), (53.5, 43.6, 3.9)], 'ceiling')
@@ -1128,7 +1154,7 @@ for zc in CEIL_OLD:
     lights(0.6, 12.0, 0.6, 66.7, zc, 3.4); lights(12.2, 56.3, 0.6, 16.2, zc, 3.4)
 for li, zc in enumerate(CEIL_NEW):
     for r in ADD_RECTS:
-        for r2 in rect_minus(r, [AUD, UOL] if li == 0 else []):
+        for r2 in rect_minus(r, [AUD, UOL] if li <= 1 else []):
             lights(*r2, zc, 3.6)
 lights(*AUD, 7.05, 3.2); lights(*UOL, 7.05, 3.2)
 
@@ -1170,6 +1196,41 @@ def wall_y(mb, y, x0, x1, z0, z1, doors=(), th=0.15, mat='plaster', dw=1.0, dh=2
         mb.box(dx - dw / 2 + 0.05, dx + dw / 2 - 0.05, y - 0.03, y + 0.03, z0, z0 + dh - 0.05, 'wood')
 
 
+def _clip_iv(a, b, holes_iv):
+    segs = [(a, b)]
+    for h0, h1 in holes_iv:
+        nxt = []
+        for s0, s1 in segs:
+            if h1 <= s0 or h0 >= s1:
+                nxt.append((s0, s1)); continue
+            if h0 > s0:
+                nxt.append((s0, h0))
+            if h1 < s1:
+                nxt.append((h1, s1))
+        segs = nxt
+    return [s for s in segs if s[1] - s[0] >= 0.3]
+
+
+def wall_x_h(mb, x, y0, y1, z0, z1, H=(), doors=(), **kw):
+    # wall_x clipped against hole rects (double-height volumes); keeps only doors that fit in a piece
+    for a, b in _clip_iv(y0, y1, [(h[2], h[3]) for h in H if h[0] < x < h[1]]):
+        wall_x(mb, x, a, b, z0, z1, doors=[d for d in doors if a + 0.65 < d < b - 0.65], **kw)
+
+
+def wall_y_h(mb, y, x0, x1, z0, z1, H=(), doors=(), **kw):
+    for a, b in _clip_iv(x0, x1, [(h[0], h[1]) for h in H if h[2] < y < h[3]]):
+        wall_y(mb, y, a, b, z0, z1, doors=[d for d in doors if a + 0.65 < d < b - 0.65], **kw)
+
+
+# the 1939 SE wing's former courtyard wall survives as the party wall to the 2002-04 addition (GIS jog y' 16.74):
+# brick toward the addition, plaster toward the old rooms; connecting doors near the E end (estimate)
+mbCW = MB('FRNY_SP_Old_Courtyard_Wall')
+for z0, z1 in ((0.15, 3.35), (3.65, 7.45), (7.75, 11.45), (11.75, 16.75)):
+    wall_y(mbCW, 16.8, 16.8, 55.45, z0, z1, doors=[52.0], th=0.2, mat='brick', dw=1.2, dh=2.3, wains=False)
+    wall_y(mbCW, 16.6, 16.8, 55.45, z0, z1, doors=[52.0], th=0.2, mat='plaster', dw=1.2, dh=2.3, wains=False)
+for z0, z1 in ((0.0, 0.15), (3.35, 3.65), (7.45, 7.75), (11.45, 11.75)):
+    mbCW.box(16.8, 55.45, 16.5, 16.9, z0, z1, 'concrete')
+
 SE_P = [(SE_C[i] + SE_C[i + 1]) / 2 for i in range(len(SE_C) - 1)]
 SW_P = [(SW_C[i] + SW_C[i + 1]) / 2 for i in range(len(SW_C) - 1)]
 for fi, (z0, z1) in enumerate(FLOORS):
@@ -1183,7 +1244,7 @@ for fi, (z0, z1) in enumerate(FLOORS):
         if k % 2 == 0:
             wall_x(mbPa, p, 0.45, 7.6, z0, z1)
         if k % 2 == 1:
-            wall_x(mbPa, p, 10.2, 16.3, z0, z1)
+            wall_x(mbPa, p, 10.2, 16.5, z0, z1)
     wall_x(mbPa, 26.6, 0.45, 7.6, z0, z1); wall_x(mbPa, 30.35, 0.45, 7.6, z0, z1)
     # SW wing: corridor x' 6.6-9.0
     wall_x(mbPa, 6.6, 6.0, 60.6, z0, z1, doors=[SW_C[i] - 1.0 for i in range(1, 17, 2) if 7 < SW_C[i] < 60] + ([33.64] if fi == 0 else []),
@@ -1195,25 +1256,69 @@ for fi, (z0, z1) in enumerate(FLOORS):
         if k % 2 == 1:
             wall_y(mbPa, p, 0.45, 6.6, z0, z1)
         if k % 2 == 0 and 17 < p < 50:
-            wall_y(mbPa, p, 9.0, 12.2, z0, z1)
+            wall_y(mbPa, p, 9.0, 12.35, z0, z1)
     wall_y(mbPa, 28.2, 0.45, 6.6, z0, z1); wall_y(mbPa, 39.1, 0.45, 6.6, z0, z1)
     # head block: corridor continues, large teaching lab rooms
     wall_y(mbPa, 60.6, 6.6, 16.3, z0, z1, doors=[11.0])
     wall_x(mbPa, 9.0, 51.1, 60.6, z0, z1, doors=[55.0])
+# addition plan (estimate from CAMPUSDB room types: F1-F3 offices, conference rooms and labs; G classrooms,
+# Mader labs, G140, G014): S labs y' 16.9-27.6 | corridor | office block 29.8-39.5 | central corridor 39.5-42.0 |
+# N labs 42.0-54.6 | corridor | N offices 56.8-62.05 (one per A_NWup window bay) | E strip x' 50.2-53.1 (one room per E bay)
+OFF_X = [20.75 + 3.65 * i for i in range(8)]
+OFF_D = [18.9] + [x + 1.8 for x in OFF_X]
+LABX = (24.5, 31.8, 39.1, 46.4)
+LAB_D = [20.8, 28.15, 35.45, 42.75, 48.3]
+NOFF_X = [21.23, 24.85, 28.47, 32.09, 35.71, 39.33, 42.95, 46.57]
+NOFF_D = [23.04, 26.66, 30.28, 33.9, 37.52, 41.14, 44.76, 48.38]
+STRIP_D = [19.2, 23.2, 27.9, 32.7, 36.3, 40.0, 43.6, 47.2, 50.5]
+H1 = [(32.85, 50.25, 34.45, 54.7), (17.0, 32.85, 41.9, 62.1)]      # F1: auditorium + unit-ops voids
+
+
+def addition_upper(z0, z1, H):
+    wall_y_h(mbPa, 27.6, 17.1, 50.2, z0, z1, H, doors=LAB_D)
+    for x in LABX:
+        wall_x_h(mbPa, x, 16.9, 27.6, z0, z1, H)
+    wall_y_h(mbPa, 29.8, 17.1, 50.2, z0, z1, H, doors=OFF_D)
+    for x in OFF_X:
+        wall_x_h(mbPa, x, 29.8, 39.5, z0, z1, H)
+    wall_y_h(mbPa, 34.65, 17.1, 50.2, z0, z1, H, wains=False)
+    wall_y_h(mbPa, 39.5, 17.1, 50.2, z0, z1, H, doors=OFF_D)
+    wall_y_h(mbPa, 42.0, 17.1, 50.2, z0, z1, H, doors=LAB_D)
+    for x in LABX:
+        wall_x_h(mbPa, x, 42.0, 54.6, z0, z1, H)
+    wall_y_h(mbPa, 54.6, 20.2, 50.2, z0, z1, H, doors=[22.0, 29.5, 37.0, 44.0])
+    wall_y_h(mbPa, 56.8, 20.2, 50.45, z0, z1, H, doors=NOFF_D)
+    for x in NOFF_X:
+        wall_x_h(mbPa, x, 56.8, 62.05, z0, z1, H)
+    wall_x_h(mbPa, 50.2, 16.9, 52.0, z0, z1, H, doors=STRIP_D)
+    for y in (21.46, 24.97):
+        wall_y_h(mbPa, y, 50.2, 55.11, z0, z1, H)
+    for y in (30.8, 34.52, 38.16, 41.79, 45.43, 49.06):
+        wall_y_h(mbPa, y, 50.2, 53.1, z0, z1, H)
+
+
 for fi, (z0, z1) in enumerate(FLOORS_N):
-    # addition: central corridor y' 39.5-42.0 with labs both sides (estimate)
     if fi >= 1:
-        wall_y(mbPa, 39.5, 17.2, 50.0, z0, z1, doors=[20.0, 27.0, 34.0, 41.0, 48.0])
-        wall_y(mbPa, 42.0, 17.2, 50.0, z0, z1, doors=[23.0, 30.0, 37.0, 44.0])
-        for x in (24.5, 31.8, 39.1, 46.4):
-            wall_x(mbPa, x, 17.2, 39.5, z0, z1); wall_x(mbPa, x, 42.0, 62.0, z0, z1)
-        wall_x(mbPa, 50.2, 17.2, 52.0, z0, z1, doors=[40.75])
-    else:
-        wall_y(mbPa, 29.4, 17.2, 33.4, z0, z1, doors=[22.0, 30.0])           # G124 / G125 classrooms
-        wall_x(mbPa, 25.2, 17.2, 29.4, z0, z1)
-        wall_y(mbPa, 43.8, 17.2, 32.6, z0, 7.05, doors=[24.0], dw=1.8, dh=2.4)   # G014 unit ops lab (double height)
-        wall_x(mbPa, 32.8, 43.8, 62.0, z0, 7.05, doors=[52.0], dw=1.8, dh=2.4)
-        wall_x(mbPa, 33.4, 17.2, 31.0, z0, z1)
+        addition_upper(z0, z1, H1 if fi == 1 else [])
+        continue
+    # G: G124 / G125 classrooms, G111 / G118 Mader labs, lobby (I03 display), corridors to G140 and the crescent foyer
+    wall_y(mbPa, 29.4, 17.1, 33.4, z0, z1, doors=[22.0, 30.0])
+    wall_x(mbPa, 25.2, 16.9, 29.4, z0, z1)
+    wall_x(mbPa, 33.4, 16.9, 32.2, z0, z1, doors=[30.8])
+    wall_y(mbPa, 32.2, 33.4, 53.5, z0, z1, doors=[36.0, 46.0, 52.0])
+    wall_x(mbPa, 44.0, 16.9, 32.2, z0, z1)
+    wall_y(mbPa, 43.8, 20.15, 32.8, z0, 3.65, doors=[24.0], dw=1.8, dh=2.4, wains=False)   # G014 (double height)
+    wall_x(mbPa, 32.8, 43.8, 62.0, z0, 7.05, doors=[55.0], dw=1.8, dh=2.4, wains=False)
+    wall_x(mbPa, 20.15, 43.8, 50.74, z0, 7.05, doors=[47.0], dw=1.8, dh=2.4, wains=False)
+    wall_y(mbPa, 56.8, 32.8, 50.2, z0, z1, doors=[36.0, 41.0, 46.0])
+    for x in (39.33, 46.57):
+        wall_x(mbPa, x, 56.8, 62.05, z0, z1)
+# F1 viewing window from the gallery into G014 (UOL south wall above the G door)
+for x0, x1, z0, z1 in ((20.15, 32.8, 3.65, 4.6), (20.15, 21.0, 4.6, 6.4), (31.8, 32.8, 4.6, 6.4), (20.15, 32.8, 6.4, 7.05)):
+    mbPa.box(x0, x1, 43.725, 43.875, z0, z1, 'plaster')
+mbPa.poly([(21.0, 43.8, 4.6), (31.8, 43.8, 4.6), (31.8, 43.8, 6.4), (21.0, 43.8, 6.4)], 'glass_int')
+for x in (21.0, 23.7, 26.4, 29.1, 31.8):
+    mbPa.box(x - 0.04, x + 0.04, 43.76, 43.84, 4.6, 6.4, 'frame_alu')
 # lab benches (linked duplicates) in addition labs F1-F3 (estimate)
 bench = MB('FRNY_Lab_Bench_Unit', local=True)
 bench.box(-0.75, 0.75, -1.8, 1.8, 0.0, 0.88, 'cabinet'); bench.box(-0.8, 0.8, -1.85, 1.85, 0.88, 0.92, 'bench_top')
