@@ -64,6 +64,23 @@ def main():
     dmax = max((max(abs(a - b) for ra, rb in zip(before[n], bpy.data.objects[n].matrix_world) for a, b in zip(ra, rb))
                 for n in moved), default=0.0)
     print(PFX + "FIRST_PASS_MAX_MATRIX_DELTA", round(dmax, 6))
+    # The first pass (audit/complete_me/partitions.py) built the slide-12 partitions at world z 0..3.8; in the base
+    # asset 37 of them sit 1.9 m low (z -1.9..1.9). They stay hidden and archived, but nothing in the asset may
+    # lie below ground (brief 5 / sp_render ground plane), so restore the documented placement by lifting any kept
+    # first-pass object whose lowest vertex is below z=0 by exactly that amount.
+    restored = []
+    for n in moved:
+        ob = bpy.data.objects[n]
+        if ob.type != "MESH" or len(ob.data.vertices) == 0:
+            continue
+        mw = ob.matrix_world.copy()
+        zmin = min((mw @ v.co).z for v in ob.data.vertices)
+        if zmin < -1e-4:
+            mw.translation.z += -zmin
+            ob.matrix_world = mw
+            restored.append((n, round(-zmin, 4)))
+    bpy.context.view_layer.update()
+    print(PFX + "FIRST_PASS_Z_RESTORED", len(restored), sorted(set(s for _, s in restored)), restored[:3])
     for ch in list(coll.children):
         if ch != sub and len(ch.all_objects) == 0:
             bpy.data.collections.remove(ch)
@@ -99,6 +116,7 @@ def main():
     mb.build(PFX + "1942_1948_East_Wing", M, root)
     build_gatewood(mb)
     mb.build(PFX + "Gatewood", M, root)
+    n_int = build_interior(M, root)   # before the FONT loop: the atrium clock appends its numerals to TEXTS
     # engraved name over the historic doors (M01: two lines, MECHANICAL / ENGINEERING)
     A, B = Vector(uv(69.73, 0)), Vector(uv(0, 0))
     t = (B - A).normalized()
@@ -119,7 +137,6 @@ def main():
         ob.location = loc
         ob.rotation_euler = (math.pi / 2, 0, h)
         ob.data.materials.append(M.get(mk) or M["letter"])
-    n_int = build_interior(M, root)
     n_mesh = sum(1 for o in coll.all_objects if o.type == "MESH")
     print(PFX + "DONE", len(coll.all_objects), "objects", n_mesh, "meshes", n_int, "interior objects,",
           len(sub.objects), "superseded first-pass interior objects kept hidden")

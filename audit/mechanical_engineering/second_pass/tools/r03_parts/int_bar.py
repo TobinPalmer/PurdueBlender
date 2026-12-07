@@ -1,7 +1,9 @@
 # ======================================================================== r03 interior: 1932 bar (BAR frame: a = u, b = v)
 # Levels from the r03 window rows (slab bottom >= head, floor top <= sill - 0.35): G 0.05, F1 3.45, F2 7.9, F3 12.45,
-# attic 15.75. Double-loaded corridor b 8.975-11.325; rooms split on the 3.4911 m bay piers. Layout = estimate
-# (no public plans of the 1932 wing); see interior_layout.md.
+# attic 15.75. Double-loaded corridor b 8.975-11.325; rooms split on the 3.4911 m bay piers. Evidence: 2025 Purdue
+# evacuation plans p12-p15 (corridor, portal switch-back stair and elevator on every floor, room numbers) and the 2015
+# MSKTD space plans p42-p47 (bar rooms at the Gatewood junction); room uses and sizes elsewhere are estimates
+# (interior_layout.md).
 BAR_LV = [(0.05, None), (3.45, 3.0), (7.9, 7.25), (12.45, 11.5), (15.75, 15.1)]
 BAR_CEIL = [3.0, 7.25, 11.5, 15.1]
 BM0, BM1, BC0, BC1 = 0.35, 8.825, 11.475, 19.2   # mall-side and court-side room depths (b)
@@ -9,9 +11,10 @@ CORR = (8.975, 11.325)
 END_A = 1.7 + 3.4911 * 18   # 64.54: NE end rooms run the full depth (NE-face windows at v 10.9-12.7)
 ST1, ST1_LV = (12.3, 11.55, 15.55, 19.1), [0.05, 3.45, 7.9, 12.45, 15.75]
 ST2, ST2_LV = (43.7, 11.55, 47.0, 19.1), [0.05, 3.45, 7.9, 12.45]
-HALL = (52.2, 55.9)   # portal stair hall: F1 slab notch over the entrance stair
-OUT_F1 = [(0.35, 0.35), (HALL[0], 0.35), (HALL[0], 8.52), (HALL[1], 8.52), (HALL[1], 0.35), (69.38, 0.35),
-          (69.38, 19.2), (0.35, 19.2)]
+HALL = (52.2, 55.9)   # portal stair hall (p12-p15) between wall lines: H1 52.275-54.0, divider 54.0-54.1, H2 54.1-55.825
+OUT_F1 = [(0.35, 0.35), (52.275, 0.35), (52.275, 8.52), (54.05, 8.52), (54.05, 4.6), (55.825, 4.6), (55.825, 0.35),
+          (69.38, 0.35), (69.38, 19.2), (0.35, 19.2)]   # F1: notch over the G->F1 flight, F1 landing on the east half
+ELEV = (46.3, 49.6, 3.6)   # elevator shaft a0, a1 and back wall b (p12-p15 'Elev.' beside the portal stair)
 
 
 def EK(k):
@@ -24,13 +27,16 @@ def offices(a0, a1, kind="office"):
 
 
 M_ROOMS = {
-    0: [(0.35, EK(5), "lab"), (EK(5), EK(11), "lab"), (EK(11), 50.65, "lab"), (50.65, 57.48, "hall"),
-        (57.48, END_A, "lab")],
-    1: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), EK(11), "class"), (EK(11), 50.65, "class"),
-                               (50.65, 57.48, "hall"), (57.48, END_A, "class")],
-    2: offices(0.35, EK(8)) + [(EK(8), EK(11), "class"), (EK(11), 50.65, "class"), (50.65, 57.48, "class")] +
+    0: [(0.35, EK(5), "lab"), (EK(5), EK(11), "lab"), (EK(11), 46.3, "lab"), (46.3, 49.6, "elev"), (49.6, 52.2, "office"),
+        (52.2, 55.9, "hall"), (55.9, 57.48, "office"), (57.48, END_A, "lab")],
+    1: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), EK(11), "class"), (EK(11), 46.3, "class"),
+                               (46.3, 49.6, "elev"), (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 57.48, "office"),
+                               (57.48, END_A, "class")],
+    2: offices(0.35, EK(8)) + [(EK(8), EK(11), "class"), (EK(11), 46.3, "class"), (46.3, 49.6, "elev"),
+                               (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 57.48, "office")] +
        offices(57.48, END_A),
-    3: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), 50.65, "complab"), (50.65, 57.48, "class")] +
+    3: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), 46.3, "complab"), (46.3, 49.6, "elev"),
+                               (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 57.48, "office")] +
        offices(57.48, END_A),
 }
 C_ROOMS = {
@@ -144,22 +150,39 @@ def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a"):
         restroom(mb, F, a0, b0, a1, b1, z)
 
 
+def elev_door(mb, F, ca, z0):
+    """Stainless two-leaf elevator door in the corridor wall (b 8.9) with a dark centre seam."""
+    F.box(mb, "lab_base", ca - 0.55, 8.88, ca + 0.55, 8.92, z0, z0 + 2.15)
+    F.box(mb, "metal_dark", ca - 0.01, 8.865, ca + 0.01, 8.935, z0, z0 + 2.15)
+
+
 def portal_hall(mb):
-    """1932 main entrance: vestibule screen, two straight flights up to floor 1 inside the F1 slab notch."""
+    """1932 main stair hall behind the portal (2025 evacuation plans p12-p15: switch-back stair G-F3 beside the
+    elevator). G: vestibule screen at b 1.9; H1 (west half) G->F1 straight run with a half landing, H2 (east half)
+    passage to the corridor. F1->F3: switch-backs with half landings at the facade (behind the solid name panel and
+    the solid upper wall) and a central divider wall capped at F3 guard height. Positions fitted to the portal."""
     F = BAR
     z0, z1 = 0.05, 3.45
-    F.box(mb, "terrazzo", 50.73, 0.35, 57.4, 8.825, z0, z0 + 0.008, skip=("bottom",))
-    pwall(mb, F, 52.2, 2.35, 55.9, 2.35, z0, 3.0, doors=(53.3, 54.8), dh=2.6)
-    flight(mb, F, 52.4, 2.5, 55.7, 4.92, z0, 1.75)
-    F.box(mb, "int_white", 52.4, 4.92, 55.7, 6.0, 1.45, 1.75, fm={"top": "terrazzo"})
-    flight(mb, F, 52.4, 6.0, 55.7, 8.52, 1.75, z1)
-    for a0, a1 in ((52.2, 52.35), (55.75, 55.9)):   # stair side walls up to the F1 floor edge
-        F.box(mb, "int_wall", a0, 2.5, a1, 8.52, z0, z1, fm={"top": "vinyl"})
-    for a in HALL:
-        seg_rail(mb, F.p(a, 0.4), F.p(a, 8.52), z1)
-    lights(mb, F, 52.4, 0.6, 55.7, 8.4, 7.25, sa=3.0, sb=2.6)
-    lights(mb, F, 50.9, 0.6, 52.0, 8.4, 3.0, sa=1.1, sb=2.6)
-    lights(mb, F, 56.1, 0.6, 57.3, 8.4, 3.0, sa=1.1, sb=2.6)
+    F.box(mb, "terrazzo", 52.275, 0.35, 55.825, 8.825, z0, z0 + 0.008, skip=("bottom",))
+    pwall(mb, F, 52.2, 1.9, 55.9, 1.9, z0, 3.0, doors=(53.2, 54.9), dh=2.6)
+    flight(mb, F, 52.275, 2.5, 54.0, 4.92, z0, 1.75)
+    F.box(mb, "int_white", 52.275, 4.92, 54.0, 6.0, 1.45, 1.75, fm={"top": "terrazzo"})
+    flight(mb, F, 52.275, 6.0, 54.0, 8.52, 1.75, z1)
+    F.box(mb, "int_wall", 54.0, 1.9, 54.1, 8.52, z0, z1)       # G: run / passage divider (closes the soffit)
+    F.box(mb, "int_wall", 54.0, 8.52, 54.1, 8.825, z0, 3.0)
+    for zl, zm, zh in ((z1, 4.95, 7.9), (7.9, 10.175, 12.45)):   # H2 rises toward the facade, H1 back
+        flight(mb, F, 54.1, 1.65, 55.825, 4.6 if zl < 4.0 else 7.2, zl, zm, rev=True)
+        F.box(mb, "int_white", 52.275, 0.45, 55.825, 1.65, zm - 0.3, zm, fm={"top": "terrazzo"})
+        flight(mb, F, 52.275, 1.65, 54.0, 7.2, zm, zh)
+    F.box(mb, "int_wall", 54.0, 1.65, 54.1, 7.2, z1, 13.45)
+    F.box(mb, "wood", 53.98, 1.65, 54.12, 7.2, 13.45, 13.51)
+    seg_rail(mb, F.p(54.05, 7.2), F.p(54.05, 8.52), z1)       # F1 landing edge over the G->F1 run
+    seg_rail(mb, F.p(54.1, 7.2), F.p(55.825, 7.2), 12.45)     # F3 edge over the H2 flight
+    lights(mb, F, 52.4, 0.6, 55.7, 8.6, 15.1, sa=1.65, sb=2.6)
+    lights(mb, F, 52.4, 0.5, 55.7, 1.6, 4.65, sa=1.65, sb=1.1)   # vestibule, under the F1->F2 landing
+    lights(mb, F, 54.2, 4.7, 55.6, 8.4, 3.0, sa=1.4, sb=1.8)     # G passage under the F1 landing
+    for zc in (7.25, 11.5):                                       # landing strips at F1 and F2
+        lights(mb, F, 52.4, 7.35, 55.7, 8.7, zc, sa=1.65, sb=1.3)
 
 
 def build_bar_interior(mb):
@@ -170,8 +193,10 @@ def build_bar_interior(mb):
             plate(mb, F, rect(0.35, 0.35, 69.38, 19.2), [], zt, 0.05, "concrete", None, None)
             continue
         holes = [rect(ST1[0], ST1[1] + 1.3, ST1[2], ST1[3])]
-        if i <= 3:
-            holes.append(rect(ST2[0], ST2[1] + 1.3, ST2[2], ST2[3]))
+        if i <= 3:   # court stair 2 and the elevator shaft run G-F3
+            holes += [rect(ST2[0], ST2[1] + 1.3, ST2[2], ST2[3]), rect(ELEV[0] + 0.075, ELEV[2] + 0.075, ELEV[1] - 0.075, 8.825)]
+        if i in (2, 3):   # portal stair hall (F1 has the OUT_F1 notch)
+            holes.append(rect(HALL[0] + 0.075, 0.45, HALL[1] - 0.075, 7.2))
         plate(mb, F, OUT_F1 if i == 1 else rect(0.35, 0.35, 69.38, 19.2), holes, zt, zt - zb,
               "concrete" if i == 4 else "vinyl", "ceil_bar")
     # ---- floors G..F3: corridor, rooms, partitions, lights
@@ -182,11 +207,14 @@ def build_bar_interior(mb):
         for rooms, (b0, b1), bw, win in ((M_ROOMS[i], (BM0, BM1), 8.9, "-b"), (C_ROOMS[i], (BC0, BC1), 11.4, "+b")):
             doors, holes = [], []
             for (a0, a1, kind) in rooms:
-                if kind == "hall":
-                    if i == 1:
-                        holes.append((HALL[0], HALL[1], z0, z0 + 2.75))
-                    else:
-                        doors.append(51.4)
+                if kind == "hall":   # G: passage on the east half; F1-F3: landings open to the corridor
+                    holes.append((54.15, 55.75, z0, z0 + 2.6) if i == 0 else (HALL[0] + 0.1, HALL[1] - 0.1, z0, z0 + 2.75))
+                elif kind == "elev":   # shaft b 3.6-8.825 with doors on the corridor, small office at the facade
+                    holes.append((a0 + 1.1, a1 - 1.1, z0, z0 + 2.15))
+                    elev_door(mb, F, (a0 + a1) / 2, z0)
+                    wall(mb, F, a0, ELEV[2], a1, ELEV[2], z0, z1)
+                    room_fill(mb, F, "office", a0 + 0.075, b0, a1 - 0.075, ELEV[2] - 0.075, z0, win)
+                    lights(mb, F, a0 + 0.4, b0 + 0.4, a1 - 0.4, ELEV[2] - 0.4, z1)
                 elif kind == "stair":
                     doors.append((a0 + a1) / 2)
                 else:
@@ -194,8 +222,8 @@ def build_bar_interior(mb):
                     room_fill(mb, F, kind, a0 + 0.075, b0, a1 - 0.075, b1, z0, win)
                     lights(mb, F, a0 + 0.4, b0 + 0.4, a1 - 0.4, b1 - 0.4, z1)
             pwall(mb, F, 0.35, bw, END_A, bw, z0, z1, holes=holes, doors=doors)
-            for (a0, a1, kind) in rooms[1:]:
-                wall(mb, F, a0, b0, a0, b1, z0, z1)
+            for (_, _, pk), (a0, a1, kind) in zip(rooms, rooms[1:]):
+                wall(mb, F, a0, b0, a0, b1, z0, z1, doors=(2.0,) if pk == "elev" else ())
         wall(mb, F, END_A, 0.35, END_A, 19.2, z0, z1, doors=(10.15,))
         room_fill(mb, F, END_ROOM[i], END_A + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b")
         lights(mb, F, END_A + 0.4, 0.75, 69.0, 18.8, z1)

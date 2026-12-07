@@ -13,7 +13,9 @@ G3P = [(0, 0.68), (0.68, 0), (33.85, 0), (33.85, 18.75), (21.75, 18.75), (21.75,
 LOW = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (6.825, 37.655), (5.03, 39.45), (26.8, 39.45),
        (26.8, 19.55), (0, 19.55)]
 VOID_A = [(-11.7, 18.6), (-1.2, 18.6), (-1.2, 23.4), (-6.9, 23.4)]
-VOID_B = [(-3.4, 27.43), (3.9, 27.43), (3.9, 34.73)]
+# void B (2025 floor-2 plan p14 + atrium photo): legs along the floor-2 corridor (v 27.43) and the void-edge
+# corridor (u 9.2), far edge on GF a = 32.1 in front of the clock landing, closed by the courtyard-block face (b = 0)
+VOID_B = [(-3.4, 27.43), (9.2, 27.43), (9.2, 32.31), (5.34, 36.17)]
 EAST = [(26.8, 39.8), (26.8, 53.99), (9.365, 53.99), (6.04, 50.665), (2.86, 53.845), (-0.32, 50.665),
         (-3.5, 53.845), (-6.4325, 50.9125), (4.68, 39.8)]
 LOBBY = [(6.04, 50.665), (9.22, 53.845), (6.955, 56.11), (3.775, 52.93)]
@@ -157,22 +159,64 @@ def party_runs(mb, p0, p1, z0, zmax, m_out="int_wall_gw", m_in="int_wall", only=
         party(mb, A, t, out, s0, s1, z0, zt, m_out, m_in, (), cs)
 
 
-def clock(mb, c_uv, z0=4.9):
-    """Heavilon Hall clock (salvaged 1894 clock, displayed in the Gatewood atrium): dark wood case on a plinth,
-    white dial facing +v with hands and a bronze bezel."""
-    F = BAR
-    u, v = c_uv
-    F.box(mb, "furn_dark", u - 0.9, v - 0.25, u + 0.9, v + 0.25, z0, z0 + 2.4)
-    F.box(mb, "wood", u - 1.0, v - 0.3, u + 1.0, v + 0.3, z0 + 2.4, z0 + 2.55)
-    zc = z0 + 1.25
-    P = BAR.p(u, v + 0.26)
-    n = 16
-    ring = [Vector((*(BAR.p(u + 0.8 * math.cos(2 * math.pi * k / n), v + 0.26))[:2], zc + 0.8 * math.sin(2 * math.pi * k / n)))
-            for k in range(n)]
-    mb.poly("clock_face", ring[::-1])
-    for k in range(n):
-        a, b = ring[k], ring[(k + 1) % n]
-        mb.poly("bronze", [a, b, b + Vector((0, 0, 0)) + (b - Vector((*P[:2], zc))) * 0.08,
-                           a + (a - Vector((*P[:2], zc))) * 0.08])
-    F.box(mb, "metal_dark", u - 0.025, v + 0.27, u + 0.025, v + 0.29, zc, zc + 0.6)     # minute hand
-    F.box(mb, "metal_dark", u, v + 0.27, u + 0.42, v + 0.29, zc - 0.025, zc + 0.025)    # hour hand
+ROMAN = ("XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI")
+
+
+def _face(mb, mat, pts, n3):
+    """Planar polygon whose normal is turned to face n3."""
+    nrm = (pts[1] - pts[0]).cross(pts[2] - pts[0])
+    mb.poly(mat, pts if nrm.dot(n3) >= 0 else pts[::-1])
+
+
+def clock(mb, c_xy, n_xy, z0=7.9):
+    """Heavilon Hall tower clock as shown in the Gatewood atrium (Purdue atrium photo purdue_gatewood_atrium.jpg;
+    'Clock' symbol at the apex of the 2025 floor-2 plan): a square dark tower frame on the floor-2 apex landing,
+    white dial with black Roman numerals facing down the atrium (n_xy), glass mechanism case under the dial at rail
+    height, and a small glass pendulum box hung below the floor-2 slab. Sizes are estimates from the photo."""
+    n = Vector(n_xy[:2]).normalized()
+    w = Vector((-n.y, n.x))                       # the viewer's right when facing the dial
+    n3, up = Vector((n.x, n.y, 0.0)), Vector((0.0, 0.0, 1.0))
+    w3 = Vector((w.x, w.y, 0.0))
+    CF = Fr(Vector(c_xy[:2]), w, n)              # a across the dial, b toward the viewer
+    CF.box(mb, "furn_dark", -0.85, -0.55, 0.85, 0.45, z0, z0 + 0.3)              # plinth
+    CF.box(mb, "glass", -0.7, -0.4, 0.7, 0.3, z0 + 0.3, z0 + 1.05)               # mechanism case
+    for a in (-0.72, 0.68):
+        for b in (-0.42, 0.28):
+            CF.box(mb, "furn_dark", a, b, a + 0.04, b + 0.04, z0 + 0.3, z0 + 1.05)
+    CF.box(mb, "furn_dark", -0.85, -0.55, 0.85, 0.45, z0 + 1.05, z0 + 1.15)
+    CF.box(mb, "furn_dark", -1.05, -0.45, 1.05, 0.25, z0 + 1.15, z0 + 3.25)      # dial housing (2.1 m square)
+    CF.box(mb, "wood", -1.12, -0.52, 1.12, 0.32, z0 + 3.25, z0 + 3.4)            # cornice
+    apex = Vector((*CF.p(0.0, -0.1), z0 + 3.85))
+    cap = [Vector((*CF.p(a, b), z0 + 3.4)) for a, b in ((-1.12, -0.52), (1.12, -0.52), (1.12, 0.32), (-1.12, 0.32))]
+    for k in range(4):
+        p, q = cap[k], cap[(k + 1) % 4]
+        mid = (p + q) / 2
+        _face(mb, "furn_dark", [p, q, apex], Vector((mid.x - apex.x, mid.y - apex.y, 0.0)))
+    zc, r = z0 + 2.15, 0.9
+    C = Vector((*CF.p(0.0, 0.262), zc))
+    m = 32
+    ring = [C + w3 * (r * math.cos(2 * math.pi * k / m)) + up * (r * math.sin(2 * math.pi * k / m)) for k in range(m)]
+    _face(mb, "clock_face", ring, n3)
+    for k in range(m):                            # bronze bezel ring
+        a, b = ring[k], ring[(k + 1) % m]
+        _face(mb, "bronze", [a, b, C + (b - C) * 1.1 + n3 * 0.004, C + (a - C) * 1.1 + n3 * 0.004], n3)
+    h = math.atan2(w.y, w.x)
+    for k, body in enumerate(ROMAN):              # numerals upright round the dial (FONT objects, see main)
+        phi = math.radians(30 * k)
+        P = C + w3 * (0.7 * math.sin(phi)) + up * (0.7 * math.cos(phi)) + n3 * 0.018
+        TEXTS.append(("Clock_Numeral_%02d" % k, body, 0.15, (P.x, P.y, P.z - 0.055), h, "metal_dark"))
+    for phi, L, wd in ((math.radians(300), 0.42, 0.05), (math.radians(60), 0.66, 0.035)):   # hands at 10:10
+        d = w3 * math.sin(phi) + up * math.cos(phi)
+        s = w3 * math.cos(phi) - up * math.sin(phi)
+        b0 = C + n3 * 0.03 - d * 0.1
+        _face(mb, "metal_dark", [b0 - s * wd, b0 + d * (L + 0.1) - s * wd * 0.4, b0 + d * (L + 0.1) + s * wd * 0.4,
+                                 b0 + s * wd], n3)
+    CF.box(mb, "metal_dark", -0.04, 0.262, 0.04, 0.3, zc - 0.04, zc + 0.04)        # centre boss
+    # pendulum box below the floor-2 slab (soffit 7.3)
+    CF.box(mb, "furn_dark", -0.33, -0.28, 0.33, 0.28, z0 - 2.5, z0 - 2.4)
+    CF.box(mb, "glass", -0.3, -0.25, 0.3, 0.25, z0 - 2.4, z0 - 0.6)
+    for a in (-0.32, 0.28):
+        for b in (-0.27, 0.23):
+            CF.box(mb, "furn_dark", a, b, a + 0.04, b + 0.04, z0 - 2.4, z0 - 0.6)
+    CF.box(mb, "bronze", -0.015, -0.015, 0.015, 0.015, z0 - 2.0, z0 - 0.6)          # rod
+    CF.box(mb, "bronze", -0.14, -0.03, 0.14, 0.03, z0 - 2.15, z0 - 1.87)            # bob

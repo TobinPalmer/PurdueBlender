@@ -1,7 +1,10 @@
 # ======================================================================== r03 interior: Gatewood atrium, east wing, assembly
-LOW2 = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (-3.4, 27.43), (3.9, 27.43), (3.9, 34.73),
-        (6.825, 37.655), (5.03, 39.45), (26.8, 39.45), (26.8, 19.55), (0, 19.55)]   # floor 2: void B on the edge
-COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (-2.7, 27.75), (3.55, 27.75), (3.55, 34.0)]
+# Atrium floor 2 follows the 2015 MSKTD space plan p45 (to scale) and the 2025 evacuation plan p14, fitted to the
+# model envelope (the atrium/east-wing party line at v 39.45-39.8 comes from the exterior).
+LOW2 = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (-3.4, 27.43), (9.2, 27.43), (9.2, 32.31),
+        (5.34, 36.17), (6.825, 37.655), (5.03, 39.45), (26.8, 39.45), (26.8, 19.55), (0, 19.55)]   # void B notch
+COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (-2.3, 26.9), (9.55, 27.1), (9.55, 32.3)]
+CLOCK_GF = (33.1, -1.5)   # p14 'Clock' at the apex landing (GF frame), dial facing down the atrium (-a)
 
 
 def edge_piers(poly, d, fam, F):
@@ -50,7 +53,7 @@ def build_atrium(mb):
     for P in (VOID_A, VOID_B[:2] + VOID_B[2:]):
         for i in range(len(P) - (1 if P is not VOID_A else 0)):
             seg_rail(mb, uv(*P[i]), uv(*P[(i + 1) % len(P)]), 7.9)
-    clock(mb, (-6.45, 18.35), 4.9)
+    clock(mb, GF.p(*CLOCK_GF), -(Vector(U2) + Vector(V2)) / SQ2, 7.9)
     # ---- floor 1: link corridor, open atrium (lounge, study, display cases), kitchen / IDF, classroom 1130
     classroom_1130(mb)
     wall(mb, F, 7.0, 22.0, 7.0, 32.0, 0.15, 4.0, doors=(24.5, 29.5))
@@ -65,41 +68,48 @@ def build_atrium(mb):
         F.box(mb, "wood", a0, 19.75, a1, 20.25, 0.15, 0.95)
         F.box(mb, "glass", a0 + 0.05, 19.8, a1 - 0.05, 20.2, 0.95, 1.95)
     cx = [uvp(rect(c[0] - 0.9, c[1] - 0.9, c[0] + 0.9, c[1] + 0.9)) for c in COLS]
-    ex1 = cx + [uvp(rect(6.8, 19.55, 26.8, 39.45)), uvp(rect(-3.76, 5.5, 0.0, 19.9)), uvp(rect(-8.0, 17.6, -4.9, 19.4))]
+    ex1 = cx + [uvp(rect(6.8, 19.55, 26.8, 39.45)), uvp(rect(-3.76, 5.5, 0.0, 19.9)), uvp(rect(5.4, 34.2, 8.6, 37.4))]
     grid_fill(mb, F, -12.0, 15.0, 6.8, 27.0, 0.15, low, "lounge", ex1, sa=4.2, sb=4.0)
     grid_fill(mb, F, -3.0, 27.0, 6.8, 38.5, 0.15, low, "study", ex1, sa=3.2, sb=3.0)
     plights(mb, F, -16.0, 5.5, 26.8, 39.45, 7.3, low2, [va, uvp(rect(6.8, 19.55, 26.8, 39.45))], 3.0, 3.0)
     lights(mb, F, -3.5, 5.8, -0.25, 19.3, 7.3, sa=3.0, sb=2.4)
-    # ---- floor 2: tutoring rooms 2142 / 2139, workroom, lounge, offices, student organisation room
+    # ---- floor 2 (p45 / p14): tutoring rooms 2142 / 2138 / 2134 and student workroom 2130 on the old court wall,
+    #      corridor v 25.3-27.43 on the void-B edge, void-edge corridor u 9.2-10.6, student lounge 2137, the open
+    #      Railside lounge 2108, offices 2129-2121 and 2128-2122 either side of corridor u 21.0-22.6; clock landing
     z0, z1 = 7.9, 11.9
-    for a in (0.0, 4.4, 9.0):
-        wall(mb, F, a, 19.55, a, 24.8, z0, z1)
-    iwall(mb, F, 0.0, 24.8, 9.0, 24.8, z0, z1, pitch=2.3, ww=1.6, doors=(1.1, 5.5))
-    classroom(mb, F, 0.1, 19.6, 4.3, 24.7, z0, front="-a")
-    classroom(mb, F, 4.5, 19.6, 8.9, 24.7, z0, front="+a")
-    wall(mb, F, 21.0, 19.55, 21.0, 39.45, z0, z1, doors=(20.6, 28.0, 33.0))
-    wall(mb, F, 21.0, 31.0, 26.8, 31.0, z0, z1)
-    labroom(mb, F, 21.1, 19.65, 26.7, 30.9, z0)
-    classroom(mb, F, 21.1, 31.1, 26.7, 39.35, z0, front="+b")
-    wall(mb, F, 16.0, 26.0, 16.0, 39.45, z0, z1, doors=(27.7, 31.1, 34.4, 37.8))
-    wall(mb, F, 16.0, 26.0, 21.0, 26.0, z0, z1)
-    for (v0, v1) in ((26.0, 29.4), (29.4, 32.8), (32.8, 36.1), (36.1, 39.45)):
-        if v0 > 26.0:
-            wall(mb, F, 16.0, v0, 21.0, v0, z0, z1)
-        office(mb, F, 16.1, v0 + 0.1, 20.9, v1 - 0.1, z0, win="+a")
-        lights(mb, F, 16.4, v0 + 0.4, 20.6, v1 - 0.4, z1)
-    for (a0, b0, a1, b1) in ((0.1, 19.65, 4.3, 24.7), (4.5, 19.65, 8.9, 24.7), (21.1, 19.65, 26.7, 30.9),
-                             (21.1, 31.1, 26.7, 39.35)):
-        lights(mb, F, a0 + 0.3, b0 + 0.3, a1 - 0.3, b1 - 0.3, z1)
-    ex2 = cx + [uvp(rect(-0.2, 19.55, 9.2, 25.0)), uvp(rect(15.8, 19.55, 26.8, 39.45)), va, vb]
-    grid_fill(mb, F, 10.0, 26.0, 15.6, 32.0, z0, low2, "lounge", ex2, sa=2.8, sb=3.0)
-    grid_fill(mb, F, 4.0, 32.4, 15.6, 39.0, z0, low2, "study", ex2, sa=2.9, sb=3.0)
-    grid_fill(mb, F, 9.4, 19.8, 15.6, 25.8, z0, low2, "study", ex2, sa=3.0, sb=3.0)
-    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2[-2:] + [uvp(rect(-0.2, 19.55, 9.2, 25.0)),
-                                                                 uvp(rect(15.8, 19.55, 26.8, 39.45))] + sky, 3.0, 3.0)
-    # ---- party walls: atrium / east wing (classroom front, doors at floors 1 and 2); side lobby
+    row(mb, F, [(0.0, 6.65, "class"), (6.65, 13.15, "class"), (13.15, 19.65, "class"), (19.65, 26.8, "complab")],
+        19.55, 25.3, z0, z1, 25.3, "-b", front="-a", ends=(True, False))
+    wall(mb, F, 10.6, 27.43, 26.8, 27.43, z0, z1)
+    wall(mb, F, 10.6, 27.43, 10.6, 33.2, z0, z1, doors=(32.3,), wins=((29.4, 2.4, z0 + 0.9, z0 + 3.0),))
+    wall(mb, F, 10.6, 33.2, 16.4, 33.2, z0, z1)
+    grid_fill(mb, F, 11.0, 27.5, 16.4, 33.1, z0, low2, "lounge", [], sa=2.9, sb=2.8)     # 2137 student lounge
+    lights(mb, F, 11.0, 27.8, 16.0, 32.8, z1)
+    grid_fill(mb, F, 10.8, 33.3, 16.4, 39.2, z0, low2, "lounge", [], sa=2.9, sb=2.95)    # 2108 Railside (open)
+    for k in range(3):   # counter with stools facing the void along the Railside edge
+        F.box(mb, "lab_top", 10.75, 33.6 + 1.9 * k, 11.15, 35.2 + 1.9 * k, z0 + 1.02, z0 + 1.07)
+        F.box(mb, "furn_dark", 10.85, 33.7 + 1.9 * k, 11.05, 35.1 + 1.9 * k, z0, z0 + 1.02)
+    wall(mb, F, 16.4, 27.43, 16.4, 39.45, z0, z1)
+    pwall(mb, F, 21.0, 27.43, 21.0, 39.45, z0, z1, doors=[27.43 + 2.404 * k + 1.8 for k in range(5)], dw=0.9)
+    pwall(mb, F, 22.6, 27.43, 22.6, 39.45, z0, z1, doors=[27.43 + 3.005 * k + 2.1 for k in range(4)], dw=0.9)
+    for k in range(5):   # offices 2129 .. 2121 (interior offices, desk away from the door wall)
+        b0, b1 = 27.43 + 2.404 * k, 27.43 + 2.404 * (k + 1)
+        if k:
+            wall(mb, F, 16.4, b0, 21.0, b0, z0, z1)
+        office(mb, F, 16.5, b0 + 0.08, 20.9, b1 - 0.08, z0, win="-a")
+        lights(mb, F, 16.8, b0 + 0.4, 20.6, b1 - 0.4, z1)
+    for k in range(4):   # student organisation offices 2128 .. 2122 against the 1929 wall
+        b0, b1 = 27.43 + 3.005 * k, 27.43 + 3.005 * (k + 1)
+        if k:
+            wall(mb, F, 22.6, b0, 26.8, b0, z0, z1)
+        office(mb, F, 22.7, b0 + 0.08, 26.7, b1 - 0.08, z0, win="+a")
+        lights(mb, F, 23.0, b0 + 0.4, 26.4, b1 - 0.4, z1)
+    lights(mb, F, 21.0, 25.5, 22.6, 39.2, z1, sa=1.6, sb=3.0)
+    ex2 = cx + [uvp(rect(-0.2, 19.55, 26.8, 25.4)), uvp(rect(10.45, 27.35, 26.8, 33.3)),
+                uvp(rect(16.25, 33.1, 26.8, 39.45)), va, vb]
+    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2 + sky, 3.0, 3.0)
+    # ---- party walls: atrium / east wing (floor-1 lab door; floor-2 corridor u 21.0-22.6 continues north)
     pwall(mb, F, 5.03, 39.625, 26.8, 39.625, 0.0, 13.3, th=0.35, mat="int_wall_gw",
-          holes=[(5.4, 6.8, 0.15, 2.5), (13.4, 14.6, 7.9, 10.1), (23.4, 24.6, 7.9, 10.1)])
+          holes=[(5.4, 6.8, 0.15, 2.5), (21.15, 22.45, 7.9, 10.1)])
     lob = uvp(LOBBY)
     slab(mb, lob, [], 0.15, 0.15, "terrazzo", None, "int_white")
     slab(mb, lob, [], 4.0, 0.0, None, "ceil_bar")
@@ -136,7 +146,7 @@ def build_east_interior(mb):
         F.box(mb, "terrazzo", -0.5, 44.5, 22.9, 46.5, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, 0.0, 44.5, 22.6, 46.5, z1, sa=3.0, sb=2.0)
         e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [22.9]
-        kinds = ("office", "class", "office", "office") if k == 0 else ("office",) * 4
+        kinds = ("office", "class", "office", "open") if k == 0 else ("office",) * 4   # F2: link to the atrium
         row(mb, F, [(x, y, kd) for x, y, kd in zip(e, e[1:], kinds)], 39.8, 44.5, z0, z1, 44.5, "-b",
             front="-a", ends=(False, False))
         s1 = snap(14.5, spr)
