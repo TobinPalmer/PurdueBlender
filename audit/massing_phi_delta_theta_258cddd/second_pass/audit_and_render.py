@@ -395,10 +395,10 @@ def main():
             ("int_f1_commercial_kitchen.png", (-1.5, 1.6, 1.85), (-9.2, -0.5, 1.40), 24.0),
             ("int_f1_chapter_room.png", (-20.2, 0.25, 1.85), (-10.4, 0.30, 1.75), 24.0),
             ("int_f1_rec_billiards.png", (-11.2, -7.8, 1.85), (-19.2, -4.6, 1.35), 24.0),
-            ("int_f2_student_suite.png", (15.8, 1.3, 5.45), (19.2, 5.8, 5.10), 24.0),
-            ("int_f2_marble_bath.png", (4.55, -2.55, 5.45), (2.25, -4.35, 5.05), 21.0),
-            ("int_f2_corridor_stair.png", (15.8, -0.35, 5.55), (9.5, -2.5, 5.15), 24.0),
-            ("int_f3_portico_suite.png", (9.2, 1.3, 8.75), (10.5, 7.2, 8.55), 24.0),
+            ("int_f2_student_suite.png", (15.8, 1.1, 5.45), (18.8, 5.4, 5.05), 21.0),
+            ("int_f2_marble_bath.png", (3.58, -4.74, 5.48), (2.35, -3.10, 5.05), 20.0),
+            ("int_f2_corridor_stair.png", (14.8, -0.55, 5.52), (8.2, -2.10, 5.15), 22.0),
+            ("int_f3_portico_suite.png", (9.25, 0.95, 8.72), (10.35, 5.40, 8.45), 20.0),
         ]
         only_set = {x.strip() for x in args.only.split(",") if x.strip()}
         for fname, eye, tgt, lens in views:
