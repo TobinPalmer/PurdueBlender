@@ -1,0 +1,103 @@
+{
+  "building_id": "massing_phi_delta_theta_258cddd",
+  "building_name": "Phi Delta Theta (Indiana Theta Chapter House)",
+  "address": "503 W. State St. / 503 Mitch Daniels Blvd., West Lafayette, IN 47906",
+  "gis_fid": 796,
+  "abbreviation": "SOFDH",
+  "owner_category": "GREEK",
+  "updated": "2026-12-07",
+  "sources": [
+    {
+      "id": "V1",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/phi_delta_state_street_front_2017.jpg",
+      "provider": "Purdue Phi Delta Theta (Indiana Theta) Chapter Website",
+      "url": "https://purdue-phi.net/state-street-makeover/",
+      "source_date": "2017-06-13",
+      "retrieved_date": "2026-12-07",
+      "coverage": "North (Mitch Daniels Blvd / State St) primary elevation, oblique daylight 2560x1440",
+      "evidence_used": "1909 Main House 2-story dark red brick + 4-column fluted white classical portico + PHI DELTA THETA entablature + deep blue double doors with semicircular arched fanlight + cantilevered 2nd-floor Juliet balcony + 3rd-floor portico roof balustrade + red-brick triangular pediment with circular louvered oculus + flanking triple-pane F1/F2 windows + white clapboard F3 with dark navy-black louvered shutters + stepped white end-gable parapets; West Addition Wing 2-story continuous dark red brick (4 bays) + white clapboard F3 with 4 shuttered windows + projecting full-brick NW stair tower with white cornice parapet, vertical East window slot, and vertical white 3D Greek letters Phi-Delta-Theta.",
+      "uncertainties": "Temporary State Street construction fencing and utility truck obscure lower east bay base; trees partially mask the Main House / West Wing junction."
+    },
+    {
+      "id": "A1",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/esri_full_roof_z20.png",
+      "provider": "Esri World Imagery Tile Service (zoom 20, 4x4 leaf-off mosaic)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "source_date": null,
+      "retrieved_date": "2026-12-07",
+      "coverage": "Full overhead aerial of all roof planes, chimneys, south rear wing, south porch, West Wing south facade, NW stair tower flat roof, and site walkways/parking",
+      "evidence_used": "Cross-gable charcoal-slate roof on 1909 Main House (E-W main ridge + North & South cross-gables), stepped white East & West end-gable parapets, twin tall brick chimneys on the South roof slope (SE and SW), 2-story pitched-roof South rear service wing, 1-story pitched-roof South covered entry porch, West Wing E-W charcoal-slate gable roof with white West parapet, flat dark roof with white perimeter cornice parapet on NW stair tower, and 6 sunlit white-trimmed window bays on the South brick wall of the West Wing.",
+      "uncertainties": "Tile service does not publish exact acquisition date; oblique shadow angles do not supply direct surveyed elevation heights."
+    },
+    {
+      "id": "A2",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/esri_zoom_rhph_pdt.png",
+      "provider": "Esri World Imagery Tile Service (tight crop of A1)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "source_date": null,
+      "retrieved_date": "2026-12-07",
+      "coverage": "High-detail roof and south rear elevation verification crop",
+      "evidence_used": "Direct roof-plan verification of cross-gable ridges, chimney positions, rear wing roofs, and West Wing south window rhythm."
+    },
+    {
+      "id": "G1",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/gis_footprint_imagery_overlay.png",
+      "provider": "Purdue ArcGIS BuildingShapesZip4 FeatureServer FID 796",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D796&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
+      "source_date": "2026-10-26",
+      "retrieved_date": "2026-12-07",
+      "coverage": "30-vertex footprint polygon in identity campus world coordinates (X=[67.58, 110.58], Y=[-417.52, -392.97], rotated +0.80 deg CCW)",
+      "evidence_used": "Exact footprint boundaries for Main House (20.30x12.83 m), North Portico (10.19x2.28 m), South Staircase bay (10.32x2.00 m), South 2-story rear wing (5.45x4.07 m), South 1-story rear porch (4.02x3.30 m), West Addition Wing (23.29x12.02 m), and NW Stair Tower (5.21x2.20 m)."
+    },
+    {
+      "id": "H0",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/scroll_1910_chapter_house_upright.jpg",
+      "provider": "The Scroll of Phi Delta Theta, Vol. 34, March 1910, p. 340 ('Chapter House Nearing Completion - Indiana Theta's')",
+      "url": "https://phideltathetaarchive.com/wp-content/uploads/2012/03/1909-10_vol34_no1-5.pdf",
+      "source_date": "1910-03",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Original historic exterior front elevation photograph of the 1909 Elmer E. Dunlap chapter house",
+      "evidence_used": "Confirms exact 4 monumental fluted white columns, wide central front stone steps with brick cheek walls, raised front stone porch terrace, flanking 3-pane mullioned F1 windows and wide F2 windows, full classical dentil entablature, circular pediment oculus, and full-width 3rd-floor turned white portico roof balustrade; documents historic pre-expansion 3rd floor prior to later white-clapboard F3 expansion and West Wing addition."
+    },
+    {
+      "id": "H1",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/scroll_1910_pdf_p342.png",
+      "provider": "The Scroll of Phi Delta Theta, Vol. 34, March 1910, p. 342 (Architect Elmer E. Dunlap)",
+      "url": "https://phideltathetaarchive.com/wp-content/uploads/2012/03/1909-10_vol34_no1-5.pdf",
+      "source_date": "1910-03",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Original architectural Basement Plan and First Floor Plan of the 1909 Indiana Theta Chapter House (68'-0\" x 41'-8\")",
+      "evidence_used": "Exact 1909 interior room organization: First Floor Vestibule/Main Corridor, Grand Switchback Staircase, Living Room with fireplace (East), Parlor, Card/Committee Room, Wood-Paneled Library (West), Coat Room, Alumni Guest Suite & Bath; Basement Dining Room (dark oak wainscot + dark red upper walls), Kitchen & Pantry, Formal Chapter Room, Laundry, and Boiler/Mechanical area."
+    },
+    {
+      "id": "H2",
+      "file": "audit/massing_phi_delta_theta_258cddd/second_pass/sources/scroll_1910_pdf_p343.png",
+      "provider": "The Scroll of Phi Delta Theta, Vol. 34, March 1910, p. 343 (Architect Elmer E. Dunlap)",
+      "url": "https://phideltathetaarchive.com/wp-content/uploads/2012/03/1909-10_vol34_no1-5.pdf",
+      "source_date": "1910-03",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Original architectural Second Floor Plan and Third Floor Plan of the 1909 Indiana Theta Chapter House",
+      "evidence_used": "Exact upper-floor layout: 4 corner Study rooms paired with Bedrooms/closets, 3 North front Study/Bedroom suites opening toward the 2nd-floor Juliet balcony and 3rd-floor portico terrace, central Grand Staircase landing, and South-West White Enamel & Marble Toilet/Bathroom with sinks, stalls, and shower/tub fixtures."
+    },
+    {
+      "id": "H3",
+      "file": "audit/massing_phi_delta_theta_258cddd/sources/phi_delta_theta_scroll_1910_issue.pdf",
+      "provider": "The Scroll of Phi Delta Theta, Vol. 34, March 1910, pp. 341, 344-345 ('Indiana Theta's New House')",
+      "url": "https://phideltathetaarchive.com/wp-content/uploads/2012/03/1909-10_vol34_no1-5.pdf",
+      "source_date": "1910-03",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Full room-by-room interior finish and material specifications",
+      "evidence_used": "First Floor dark hardwood floors, tinted rough plaster walls, Mission-style furniture, built-in fireplace inglenook; Dining Room dark oak wainscoting with rich dark-red upper walls; Second and Third Floors white enamel woodwork, rough plaster walls, hardwood floors, and white enamel & veined marble bathrooms; brick exterior and slate roof."
+    },
+    {
+      "id": "I1",
+      "file": "research/second_pass/buildings/massing_phi_delta_theta_258cddd/README.md",
+      "provider": "Phi Delta Theta International / Indiana Theta Heritage Records",
+      "url": "https://phideltatheta.org/",
+      "source_date": "2025-2026",
+      "retrieved_date": "2026-12-07",
+      "coverage": "Indiana Theta chapter identity, official colors (Azure Blue & Argent White), and Neil Armstrong (Purdue '55, Bond #851) chapter heritage",
+      "evidence_used": "Grounded heritage interior details: Main Foyer Neil Armstrong Bond #851 Apollo 11 Founders Badge display case, Indiana Theta chapter composite frames, and Azure Blue & Argent White fraternity heraldry in the Formal Chapter Room."
+    }
+  ]
+}

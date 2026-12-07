@@ -19,6 +19,11 @@
 - r01 committed as bc77025d (29 files, including the frozen `*_r01.py` builders and the filled review prompt).
 - **Primary review r01 is running:** reviewer conversation `11ecfda2-0ddb-477c-95cf-460027ad825c` (spawned 16:42Z), folder `review_r01/`. If it was interrupted, send_message it to resume (it must re-run any killed Blender job); if it cannot resume, start a fresh independent reviewer on the same SHA with `tools/review_prompt_review_r01.md`.
 - While it runs, r02 builder edits are WIP in the live builder files only (the asset and r01 outputs stay untouched); commit WIP with `git_sync --paths` limited to builder/HANDOFF/status paths, never `review_r01/`.
+- **r02 WIP so far (not yet reviewed or built officially):**
+  - storefront: dark frame/mullions/transom band, white door leaves only below the door head (wip02 test render in `cache/lawson_hall/scratch/wip02/`);
+  - darker glass and curtain-wall glass; warmer brick; beige ashlar/cast stone/precast; darker concrete apron;
+  - below-grade check in the main builder: the r01 and wip02 `inspection.json` both give min z -0.345, but no visible mesh measured with `o.bound_box` is below 0.0 and the four audit-hidden items sit at z >= 0.9, so the culprit is still **unidentified**. The builder now measures exactly as sp_render does (evaluated depsgraph, MESH/CURVE/FONT, hidden included), raises kept interior objects (logged as `raised_below_grade`) and reports builder objects (`below_grade_after`, `LWSN_WARNING`). Verify with the next build's report and inspection.json.
+  - `LWSN_REPORT` env var overrides the report path (used for cache-only wip builds).
 - Ideas for r02 noted by the modeler (still to be checked against the review findings):
   - limit the white storefront stiles to the door zone, with a darker transom band;
   - darker curtain-wall and window glass;
