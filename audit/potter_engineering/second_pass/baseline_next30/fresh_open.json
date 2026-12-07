@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\potter_engineering.blend",
+ "asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 500,
+ "mesh_count": 488,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   0.015,
+   58.872
+  ],
+  [
+   -8.037,
+   59.395
+  ],
+  [
+   -4.064,
+   15.5
+  ]
+ ],
+ "footprint_object": "POTR_Official_864_Structural_Envelope",
+ "footprint_vertex_digest": "cffa313a373af60950ba95f11a7d2ab91a6d2e2e4d94606a7ec5d2116bf27ae1",
+ "footprint_vertex_count": 3039,
+ "evidence_tag_counts": {}
+}

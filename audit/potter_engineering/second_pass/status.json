@@ -1,0 +1,18 @@
+{
+  "building_id": "potter_engineering",
+  "rank": 8,
+  "agent_conversation_id": "1463f8f8-c3e0-48b5-8ca0-fa6236444b1b",
+  "phase": "research",
+  "current_revision": null,
+  "current_asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T05:35:00Z"
+}
