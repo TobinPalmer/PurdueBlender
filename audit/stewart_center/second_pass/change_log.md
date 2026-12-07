@@ -7,17 +7,19 @@ Labels as in the dossier: (PLAN) PMU floor plans, (PHOTO) photograph id from `re
 ## r01 (2026-12-07)
 
 - **Base asset:** first pass r4, `a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a` (2764 objects; independent grade 8.0). Exact copy: `cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend`; recoverable from git history.
-- **New asset SHA-256:** `{SHA}`
-- **File:** {BYTES} bytes, {OBJS} objects ({MESHES} meshes, {LIGHTS} lights), {VERTS} vertices; no linked libraries, no external images (fresh-open check `r01/fresh_open_check.json`).
-- **Bounds (local):** X {BX}, Y {BY}, Z {BZ}. The fly-tower roof vent reaches 24.0 (M, LiDAR), above the registry's 22.5 (documented in the dossier §5).
-- **Build:** `python audit/second_pass_rossen_next30/tools/run_blender.py --building stewart_center -- cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend --python modular/buildings/build_stewart_center_second_pass.py -- --out <asset> --report audit/stewart_center/second_pass/r01/build_report.json` (deterministic).
+- **New asset SHA-256:** `329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436`
+- **File:** 1,559,318 bytes, 1121 objects (1110 meshes, 10 lights, 1 empty root), 107,448 vertices, 79,770 faces; no linked libraries, no external images, no objects without material, root at identity (fresh-open check `r01/fresh_open_check.json`, same SHA).
+- **Object count:** 2764 (base) − 1837 deleted + 194 created = 1121.
+- **Bounds (local):** X [−74.30, 64.25], Y [−51.79, 44.20], Z [0.00, 24.00]. Inside the registry's local_bounds X [−74.335, 74.65], Y [−60.375, 60.375] on X and Y: the first-pass walkway (`PMU`), bike racks (`Bike`) and GIS-extruded pieces were deleted (dossier E12/E13), and the rebuilt geometry follows the footprint ring (east vestibule to X 64.3). The fly-tower roof vent reaches 24.0 (M, LiDAR), above the registry's 22.5 (documented in the dossier §5).
+- **Build:** `python audit/second_pass_rossen_next30/tools/run_blender.py --building stewart_center -- cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend --python modular/buildings/build_stewart_center_second_pass.py -- --out <asset> --report audit/stewart_center/second_pass/r01/build_report.json` (deterministic). Run as step 1 of `tools/run_revision.ps1 -Rev r01` (chain.py, one Blender slot, started 17:31:41Z; log `cache/stewart_center/logs/r01_chain.log`: `BUILD_OK objects=1121 ... sha=329aa63f2959...`, `CHAIN_STEP build OK 19s`, `fresh OK`, `sp OK 4990s`). Builder copy `modular/buildings/build_stewart_center_second_pass_r01.py` (SHA-256 prefix D9A7C48347C105DF, identical to the builder at commit 95912e6a). Exact cache copy `cache/stewart_center/assets/r01_329aa63f2959.blend`.
+- **Renders:** the 13-view sp_render set in `r01/` (PNG, `render_settings.json`, `inspection.json`), `before_after_1.jpg` / `before_after_2.jpg` against `baseline_next30`, `contact_sheet_r01.jpg`, `render_meta.json`. **Not produced for r01:** the interior views, the photo-matched views and the `comparisons/` sheets. Renders slowed from about 75 s to 8-16 min per view under machine-wide CPU load, so the chain was stopped at 19:00Z after the 13 official views (the reviewer renders its own interior and matched views).
 
 ### Exterior: deleted and rebuilt
 
 The first-pass exterior was a generic massing (a concourse running N–S, the Loeb module in the NE block, a GIS-extruded shell with flat roofs). The whole exterior is rebuilt from the dossier's face schedules.
 
 - **Deleted first-pass exterior families** (objects named `STEW_<Family>_...`; exterior only, interiors kept): GIS 1565, South 154, Ext 53, North 33, Bike 12, FlyLoft 6, East 5, Penthouse 4, Portico 3, Roof 1, PMU 1 (1837 objects).
-- **New geometry** is merged per (group, material) into `STW2_<group>_<mat>` mesh objects parented to the root ({CREATED} objects created).
+- **New geometry** is merged per (group, material) into `STW2_<group>_<mat>` mesh objects parented to the root (194 objects created).
 - **South face** (builder §5; dossier 4.1; PHOTO `ea_1332` near-orthographic, `ea_1348`, `ea_1328`, `ea_1339`): Fowler block limestone panels between pilasters; the long main range with 6.65 m window bays, tall first/second-floor bays (glass 1.7–8.1 with a dark spandrel 4.1–6.0), third-floor windows 9.8–11.6, limestone base, belt course 9.3–9.8 and cornice 12.6–13.0; the two projecting south pavilions with their entrance trios and steps.
 - **East face** (§6; dossier 4.2): SE pavilion return, NE-block east wing.
 - **West face** (§8; dossier 4.3; PHOTO `pced_stew_clean`, `ea_1324`, `ea_1326`, `ea_1329`, `ea_1330`, `ea_1331`, `ea_1335`, `ea_1336`, `ea_1323`, `ea_1327`, `ea_1338`): three tall limestone-framed entrance bays on the steps with the lamp pylon, the West Foyer projection, the blank west wing with the relief panel, the Loeb lobby wall with its wide glazed entrance and the row of six small square windows.
@@ -29,8 +31,11 @@ The first-pass exterior was a generic massing (a concourse running N–S, the Lo
 ### Interior (builder §13–25; layout in `research/second_pass/buildings/stewart_center/interior_layout.md`)
 
 - **Levels:** first floor +1.1 on fill, second +5.2, third +9.0, attic floor +12.6 (§14). Below-grade Ground (−3.0) and Basement (−7.0) levels are documented, not modelled (brief §1.5 below-grade rule; nothing below z = 0).
-- **First-pass interior objects: none deleted.** They were placed for a wrong plan and are moved or refitted into the evidenced rooms:
-{MOVED}
+- **First-pass interior objects: none deleted.** They were placed for a wrong plan and are moved or refitted into the evidenced rooms (926 objects; counts per name family from `r01/build_report.json` `moved`):
+  - Loeb (584): Seat 504, Terrace 24, Spot 15, Footlight 11, Curtain 6, Interior 6, Balcony 5, Proscenium 5, Ceiling 3, Stage 3, Aisle 1, House 1.
+  - HSSE (299): Chair 96, Books 48, Lamp 48, Laptop 36, Leg 24, OpenBook 18, BookStack 6, Stack 6, Table 6, Wall 5, Interior 2, Ceiling 1, Floor 1, Main 1, Rug 1.
+  - Ringel (31): Painting 12, Light 4, Pedestal 4, Sculpture 4, Wall 3, Title 2, Ceiling 1, Floor 1.
+  - Concourse and Welcome (12, `STEW_*`): Lantern 3, Welcome 3, Concourse 2, Desk 2, Directional 2.
 - **Loeb Playhouse** (§16; MAP `conv_loeb_seating_map`, PHOTO `ea_1355`–`ea_1360`, `conv_loeb_house`, `pced_loeb_IMG_9719`): fan-shaped orchestra on curved rows A–Z without I in three blocks with two aisles, balcony AA–NN without II; 743 + 268 = 1,011 seats (published capacity); proscenium with side and top grilles; flown red house curtain (so the stage reads in the house view); stepped curved cove ceiling; lobby with wood-panelled house wall, clock and canopy; stage house with brick walls and fly gallery.
 - **Fowler Hall** (§17; MAP `conv_fowler_seating_map`, PHOTO `pced_fowler_IMG_0953`): 388 seats in 20 straight rows A–U without I with a centre aisle; stage at the west with a black proscenium; pink plaster walls, maroon ceiling with round diffusers, wood-slat wainscot; ceiling lighting.
 - **West Foyer** (§18; PHOTO `ea_1350`, `ea_1352`): ticket booths, the Savage *Land Grant* mural band over a light marble lower wall, stepped ceiling with square downlights.
@@ -51,3 +56,9 @@ The first-pass exterior was a generic massing (a concourse running N–S, the Lo
 - Below-grade levels are documented only (sp_render ground constraint).
 - Upper-floor partitions (±0.5–1 m), all upper-floor furniture, the theatre seat count and rake, the house rakes and stage heights are estimates (E).
 - Colours beyond those visible in the photographs.
+
+### r01 status notes (added 19:05Z, brief 1.8 proof rules)
+
+- **Superseded evidence:** r01 was built before the research lead's answers at commit b2a5515c (north face openings and the covered dock, NE block bays and dormers, west third-floor windows, light silver south window frames, the theatre facing west with 9 rows, second-floor slabs in both south pavilions, Trustees Room 326 finishes, the Loeb lobby stairs and upper lobby). Where this entry disagrees with those answers (for example the theatre "12 raked rows, screen at the north wall"), the answers win; they are scheduled for r02.
+- **Unverified for r01** (no interior or glazing close-up render of this SHA exists): the interior lighting levels, the stage reading in the Loeb house view, the theatre ceiling lighting, and "every slab edge sits behind an opaque band".
+- **Seen in the r01 renders (to fix in r02):** a blown white rectangle in the east section's first-floor middle bay at X about 50 (`r01/south.png`; probably the Welcome desk material), and black rectangles in the roof view (`r01/roof.png`), not yet diagnosed.

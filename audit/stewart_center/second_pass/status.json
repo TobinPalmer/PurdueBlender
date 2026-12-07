@@ -3,9 +3,15 @@
   "rank": 16,
   "agent_conversation_id": "19ed0924-9357-433e-8825-73d38311f26b",
   "mode": "exterior_and_interior",
-  "phase": "building",
-  "current_revision": "base_firstpass_r4",
-  "current_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "interior_status": {
+    "level": "complete",
+    "summary": "All above-grade floors (+1.1, +5.2, +9.0, attic +12.6) have slabs, partitions and furnished rooms: Loeb Playhouse (1,011 seats), Fowler Hall (388), West Foyer, main corridor, HSSE Library and Ringel Gallery, Admissions, Team Store, Welcome Center, theatre, upper-floor meeting rooms, Trustees Room. Below-grade Ground/Basement documented only (brief 1.5). Level is the modeler's description, not yet verified by an interior render of r01.",
+    "evidence": ["research/second_pass/buildings/stewart_center/interior_layout.md", "audit/stewart_center/second_pass/r01/build_report.json"],
+    "checked_revision": "r01"
+  },
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
   "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
   "reviews": [],
   "best_score": 0.0,
@@ -16,5 +22,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T02:23:00-05:00"
+  "updated_at": "2026-12-07T19:06:00Z"
 }

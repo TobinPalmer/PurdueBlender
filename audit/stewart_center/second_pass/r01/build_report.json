@@ -1,0 +1,296 @@
+{
+ "base_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+ "bbox_max": [
+  64.25,
+  44.2,
+  24.0
+ ],
+ "bbox_min": [
+  -74.3,
+  -51.79,
+  -0.0
+ ],
+ "collection_objects": 1121,
+ "created_objects": 194,
+ "deleted": {
+  "Bike": 12,
+  "East": 5,
+  "Ext": 53,
+  "FlyLoft": 6,
+  "GIS": 1565,
+  "North": 33,
+  "PMU": 1,
+  "Penthouse": 4,
+  "Portico": 3,
+  "Roof": 1,
+  "South": 154
+ },
+ "faces": 79770,
+ "first_pass_emitters": {
+  "Stewart_Bankers_Green_Glass": 3.5,
+  "Stewart_Screen_Emissive": 4.0,
+  "Stewart_Warm_Lamp_Glow": 5.0
+ },
+ "fowler_seats": 388,
+ "group_faces": {
+  "Admissions": 156,
+  "Canopy": 12,
+  "Columns": 96,
+  "Corridor": 6,
+  "Fowler": 838,
+  "FowlerSeats": 6984,
+  "Foyer": 510,
+  "Furniture": 1428,
+  "Glazing": 8142,
+  "HSSE": 834,
+  "IntWalls": 540,
+  "Lamps": 12,
+  "Lights": 6846,
+  "Linings": 270,
+  "LoebBalcony": 3432,
+  "LoebHouse": 3908,
+  "LoebLobby": 438,
+  "LoebSeats": 15174,
+  "Lounge": 36,
+  "NE": 108,
+  "NorthPart": 36,
+  "Offices": 12,
+  "Partitions": 282,
+  "Penthouse": 108,
+  "PreEvent": 120,
+  "Rails": 816,
+  "Ringel": 24,
+  "Roof": 710,
+  "RoofDeck": 14,
+  "RoofGable": 14,
+  "Rooms2": 1440,
+  "Rooms3": 3804,
+  "Shop": 72,
+  "Slabs": 798,
+  "SouthLobby": 36,
+  "SouthRooms": 60,
+  "Stacks": 198,
+  "StageHouse": 246,
+  "Steps": 330,
+  "Stone": 4086,
+  "TeamStore": 102,
+  "Theatre": 186,
+  "TheatreSeats": 5400,
+  "Towers": 24,
+  "Upper": 2568,
+  "Walls": 2952,
+  "Welcome": 66
+ },
+ "libraries": 0,
+ "light_objects": 10,
+ "lights": [
+  [
+   "HSSE_Main_Light",
+   "POINT",
+   300.0,
+   [
+    -27.4,
+    -10.5,
+    4.2
+   ]
+  ],
+  [
+   "Loeb_House_Wash",
+   "POINT",
+   3800.0,
+   [
+    -53.0,
+    22.0,
+    11.0
+   ]
+  ],
+  [
+   "Loeb_Stage_Key",
+   "POINT",
+   5500.0,
+   [
+    -32.0,
+    22.0,
+    12.0
+   ]
+  ],
+  [
+   "Ringel_Light_1",
+   "POINT",
+   40.0,
+   [
+    -39.0,
+    -22.97,
+    4.2
+   ]
+  ],
+  [
+   "Ringel_Light_2",
+   "POINT",
+   40.0,
+   [
+    -34.2,
+    -22.97,
+    4.2
+   ]
+  ],
+  [
+   "Ringel_Light_3",
+   "POINT",
+   40.0,
+   [
+    -36.6,
+    -20.5,
+    4.2
+   ]
+  ],
+  [
+   "Ringel_Light_4",
+   "POINT",
+   40.0,
+   [
+    -36.6,
+    -25.4,
+    4.2
+   ]
+  ],
+  [
+   "STEW_Lantern_Light_110.0",
+   "POINT",
+   80.0,
+   [
+    -20.0,
+    -30.35,
+    3.6
+   ]
+  ],
+  [
+   "STEW_Lantern_Light_60.0",
+   "POINT",
+   80.0,
+   [
+    10.0,
+    -30.35,
+    3.6
+   ]
+  ],
+  [
+   "STEW_Lantern_Light_85.0",
+   "POINT",
+   80.0,
+   [
+    45.0,
+    -30.35,
+    3.6
+   ]
+  ]
+ ],
+ "loeb_seats": {
+  "balcony": 268,
+  "capacity_target": 1011,
+  "first_pass_seats_reused": 168,
+  "orchestra": 743,
+  "total": 1011
+ },
+ "materials_stewart2": [
+  "Stewart2_Acoustic",
+  "Stewart2_Ballast",
+  "Stewart2_BlackMatte",
+  "Stewart2_Brick",
+  "Stewart2_Bronze",
+  "Stewart2_CarpetChevron",
+  "Stewart2_CarpetGrey",
+  "Stewart2_CarpetRed",
+  "Stewart2_CeilingMaroon",
+  "Stewart2_Concrete",
+  "Stewart2_CoveGlow",
+  "Stewart2_Door",
+  "Stewart2_Downlight",
+  "Stewart2_Foliage",
+  "Stewart2_Glass",
+  "Stewart2_GoldWall",
+  "Stewart2_Grille",
+  "Stewart2_InlayGreen",
+  "Stewart2_InlayRed",
+  "Stewart2_Lamp",
+  "Stewart2_LightPanel",
+  "Stewart2_Limestone",
+  "Stewart2_Louvre",
+  "Stewart2_Marble",
+  "Stewart2_Membrane",
+  "Stewart2_Mural",
+  "Stewart2_Partition",
+  "Stewart2_PlasterCream",
+  "Stewart2_PlasterPink",
+  "Stewart2_PlasterWhite",
+  "Stewart2_Rail",
+  "Stewart2_Screen",
+  "Stewart2_SeatBurgundy",
+  "Stewart2_ServiceDoor",
+  "Stewart2_Shelf",
+  "Stewart2_Sofa",
+  "Stewart2_Spandrel",
+  "Stewart2_StageWood",
+  "Stewart2_SteelBlack",
+  "Stewart2_StoneHerring",
+  "Stewart2_TableTop",
+  "Stewart2_Terrazzo",
+  "Stewart2_Tile",
+  "Stewart2_Upholstery",
+  "Stewart2_Vinyl",
+  "Stewart2_Whiteboard",
+  "Stewart2_WoodPanel",
+  "Stewart2_WoodSlat"
+ ],
+ "mesh_objects": 1110,
+ "moved": {
+  "HSSE_BookStack": 6,
+  "HSSE_Books": 48,
+  "HSSE_Ceiling": 1,
+  "HSSE_Chair": 96,
+  "HSSE_Floor": 1,
+  "HSSE_Interior": 2,
+  "HSSE_Lamp": 48,
+  "HSSE_Laptop": 36,
+  "HSSE_Leg": 24,
+  "HSSE_Main": 1,
+  "HSSE_OpenBook": 18,
+  "HSSE_Rug": 1,
+  "HSSE_Stack": 6,
+  "HSSE_Table": 6,
+  "HSSE_Wall": 5,
+  "Loeb_Aisle": 1,
+  "Loeb_Balcony": 5,
+  "Loeb_Ceiling": 3,
+  "Loeb_Curtain": 6,
+  "Loeb_Footlight": 11,
+  "Loeb_House": 1,
+  "Loeb_Interior": 6,
+  "Loeb_Proscenium": 5,
+  "Loeb_Seat": 504,
+  "Loeb_Spot": 15,
+  "Loeb_Stage": 3,
+  "Loeb_Terrace": 24,
+  "Ringel_Ceiling": 1,
+  "Ringel_Floor": 1,
+  "Ringel_Light": 4,
+  "Ringel_Painting": 12,
+  "Ringel_Pedestal": 4,
+  "Ringel_Sculpture": 4,
+  "Ringel_Title": 2,
+  "Ringel_Wall": 3,
+  "STEW_Concourse": 2,
+  "STEW_Desk": 2,
+  "STEW_Directional": 2,
+  "STEW_Lantern": 3,
+  "STEW_Welcome": 3
+ },
+ "notes": [],
+ "out_of_bounds": [],
+ "out_of_bounds_count": 0,
+ "output": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\stewart_center.blend",
+ "output_bytes": 1559318,
+ "output_sha256": "329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436",
+ "theatre_seats": 300,
+ "vertices": 107448
+}

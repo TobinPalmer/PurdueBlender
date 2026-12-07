@@ -1183,6 +1183,276 @@
    ],
    "viewpoint": "interior",
    "local_path": "audit/stewart_center/second_pass/sources/pt_welcome_5128.jpg"
+  },
+  {
+   "id": "pmu_stewart_1_se_drone",
+   "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Events/Venues/Stew/stewart-1.jpg",
+   "page": "https://www.purdue.edu/operations/pmu/events/stewart-1/",
+   "provider": "Purdue Memorial Union (Purdue University)",
+   "author": "Purdue University",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "unknown (modern, post-renovation 2020s)",
+   "shows": [
+    "exterior: SE pavilion (3 bays with 2x3 upper glazing, stone spandrel, 3 pairs of dark double doors, front steps, east ADA ramp; 2-3-2 upper 3F windows), south main section bays (4-light silver-grey frames with 1F/2F upper transom bars, dark charcoal ribbed spandrel, 3-light 3F windows), east section south bays, red tile hip roof"
+   ],
+   "viewpoint": "low drone oblique, south-southeast of SE pavilion, ~18 m high, looking north-northwest",
+   "local_path": "audit/stewart_center/second_pass/sources/pmu_stewart_1_se_drone.jpg"
+  },
+  {
+   "id": "pulibraries_150_south_1982",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/150",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pulibraries/id/150",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pulibraries)",
+   "author": "Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "1982",
+   "shows": [
+    "exterior: elevated south elevation across State Street and Hicks Undergraduate Library: Fowler east end, SW pavilion (3-3-3 3F windows, 3 tall entrance bays with double doors and front steps), main section bays, SE pavilion, brick penthouse with louvers and smokestack"
+   ],
+   "viewpoint": "elevated south across State Street (likely building across street), looking north",
+   "local_path": "audit/stewart_center/second_pass/sources/pulibraries_150_south_1982.jpg"
+  },
+  {
+   "id": "ea_2770_aerial_2005",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2770",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2770",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pbuildings)",
+   "author": "Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2005-01-06",
+   "shows": [
+    "exterior: 2005 leaf-off aerial oblique from southwest showing Memorial Mall and Stewart Center (west wing with limestone relief panel at Y ~-37.5, West Foyer, main-block west setback wall, Loeb block, fly tower, south front)"
+   ],
+   "viewpoint": "high aerial oblique, far southwest over State Street/Mall, looking northeast",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg"
+  },
+  {
+   "id": "indiana_ortho_2023_leafoff",
+   "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+   "page": "https://imagery.indianamap.org",
+   "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthoimagery",
+   "author": "State of Indiana / IGIO",
+   "license": "CC0 (Public Domain)",
+   "retrieved": "2026-12-07",
+   "captured": "2023-02-11 (3-inch / 0.0762 m leaf-off)",
+   "shows": [
+    "exterior: leaf-off nadir orthophoto of entire roof & perimeter: fly-tower 6-panel smoke skylight, north loading dock apron & exit walks, NE 1913 library hipped roofs & 13 dormers, 1933 stacks flat roof units, north porch/ADA ramp, east vestibule"
+   ],
+   "viewpoint": "nadir orthophoto, north up",
+   "local_path": "audit/stewart_center/second_pass/sources/indiana_ortho_2023_leafoff.jpg"
+  },
+  {
+   "id": "indiana_ortho_2018_leafoff",
+   "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+   "page": "https://imagery.indianamap.org",
+   "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthoimagery",
+   "author": "State of Indiana / IGIO",
+   "license": "CC0 (Public Domain)",
+   "retrieved": "2026-12-07",
+   "captured": "2018 (leaf-off)",
+   "shows": [
+    "exterior: leaf-off nadir orthophoto showing three box trucks backed into north loading dock bays (X -14..0, Y 20.5..35), turf/trees against fly-tower north wall (confirming no north loading door on fly tower), NE library dormers and north ramp"
+   ],
+   "viewpoint": "nadir orthophoto, north up",
+   "local_path": "audit/stewart_center/second_pass/sources/indiana_ortho_2018_leafoff.jpg"
+  },
+  {
+   "id": "academy_park_north_2017",
+   "url": "https://www.google.com/maps/@40.4254,-86.9122,3a,75y,220h,90t",
+   "page": "research/second_pass/buildings/purdue_memorial_union/sources/maps_northwest_2017.png",
+   "provider": "PurdueBlender PMU repository source (Google Maps contributor Frank Salek, Oct 2017)",
+   "author": "Frank Salek (retained from PMU dossier)",
+   "license": "reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2017-10",
+   "shows": [
+    "exterior: ground-level view from Academy Park Clapping Circle looking SSW at Stewart Center NE block north end: added 1H08 north vestibule with curved red fabric awning, concrete ADA ramp & metal railings, NE wing north/east brick walls with pale limestone base/belt and multi-pane white-sash windows, fly tower behind"
+   ],
+   "viewpoint": "ground, Academy Park Clapping Circle (NE of NE block), eye level, looking SSW (~220 deg)",
+   "local_path": "audit/stewart_center/second_pass/sources/academy_park_north_2017.jpg"
+  },
+  {
+   "id": "wm_hawkins_se_oblique",
+   "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
+   "provider": "Wikimedia Commons",
+   "author": "Wikimedia Commons contributor",
+   "license": "CC BY-SA 4.0",
+   "retrieved": "2026-12-07",
+   "captured": "2019",
+   "shows": [
+    "exterior: high oblique from Hawkins Hall (SE) looking NW across PMU to Stewart Center roofs, NE 1913 library tile hips and dormers, mechanical penthouse, and Loeb fly tower"
+   ],
+   "viewpoint": "high elevated oblique from Hawkins Hall (~40 m high, ~250 m SE), looking NW",
+   "local_path": "audit/stewart_center/second_pass/sources/wm_hawkins_se_oblique.jpg"
+  },
+  {
+   "id": "oep_stew_130a_aed_plan",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/Stew-130a-aed.jpg",
+   "page": "https://www.purdue.edu/operations/emergency-preparedness/stew/",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2026-04",
+   "shows": [
+    "plan: vector CAD floor plan of SW corner: Fowler Hall 130, stage 130C with out-swinging double south service door at X ~-67.5, lobby 1H02, and SW pavilion vestibule 1H17 with 3 pairs of exterior out-swinging double doors (6 leaves)"
+   ],
+   "viewpoint": "plan, north up",
+   "local_path": "audit/stewart_center/second_pass/sources/oep_stew_130a_aed_plan.jpg"
+  },
+  {
+   "id": "oep_stew_1f_se_aed_plan",
+   "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/Stew-first-floor-AED.jpg",
+   "page": "https://www.purdue.edu/operations/emergency-preparedness/stew/",
+   "provider": "Purdue University Office of Emergency Preparedness",
+   "author": "Purdue University",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2026-04",
+   "shows": [
+    "plan: vector CAD floor plan of SE wing: Purdue Team Store 110 (with 110A storage), South Lobby 1H21 (4 clad columns) & SE pavilion vestibule 1H16 (3 pairs of exterior double doors = 6 leaves), Boilermaker Station Welcome Center 102, and East Entrance vestibule 1H15 (2 pairs of exterior double doors = 4 leaves) + 101 storage east window"
+   ],
+   "viewpoint": "plan, north up",
+   "local_path": "audit/stewart_center/second_pass/sources/oep_stew_1f_se_aed_plan.jpg"
+  },
+  {
+   "id": "ea_lib_780_plan_1913",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/780",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/780",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pbuildings)",
+   "author": "Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "ca. 1913",
+   "shows": [
+    "plan: original 1913 University Library Ground Floor and First Floor plans showing window bays and original east entrance"
+   ],
+   "viewpoint": "plan",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_780_plan_1913.jpg"
+  },
+  {
+   "id": "ea_lib_1902_stacks_1933",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1902",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1902",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pbuildings)",
+   "author": "J.C. Allen & Son / Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "1933",
+   "shows": [
+    "exterior: 1913 University Library and 1933 stacks addition, showing window groupings, limestone base and belt courses, hipped tile roof and dormers"
+   ],
+   "viewpoint": "ground oblique",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_lib_1902_stacks_1933.jpg"
+  },
+  {
+   "id": "ea_2806_2807_loeb_plans",
+   "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2807",
+   "page": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2806",
+   "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm pbuildings)",
+   "author": "Purdue University",
+   "license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2008-03-21",
+   "shows": [
+    "plan: Loeb Playhouse main floor (id 2807) and balcony (id 2806) architectural seating and stair plans"
+   ],
+   "viewpoint": "plan",
+   "local_path": "audit/stewart_center/second_pass/sources/ea_2806_2807_loeb_plans.jpg"
+  },
+  {
+   "id": "conv_loeb_front_seats_2015",
+   "url": "https://convocations.purdue.edu/wp-content/uploads/2015/09/11846779_10153089083773061_7963291965060355524_n.jpg",
+   "page": "https://convocations.purdue.edu/loeb-playhouse-is-utilizing-its-summer-renovations/",
+   "provider": "Purdue Convocations",
+   "author": "Purdue Convocations",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2015-09",
+   "shows": [
+    "interior: Loeb Playhouse lobby entrance stainless fascia/doors under vertical wood panelling (left) and red plush auditorium seats with wood armrests and wood-batten wall (right)"
+   ],
+   "viewpoint": "interior, Loeb lobby and orchestra house",
+   "local_path": "audit/stewart_center/second_pass/sources/conv_loeb_front_seats_2015.jpg"
+  },
+  {
+   "id": "hsse_3d_map_2021",
+   "url": "https://lib.purdue.edu/wp-content/uploads/2022/11/HSSE3DMap9.2021.pdf",
+   "page": "https://lib.purdue.edu/libraries/hsse/",
+   "provider": "Purdue University Libraries (HSSE Library)",
+   "author": "Purdue University Libraries",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2021-09",
+   "shows": [
+    "diagram: 3D axonometric floor map of HSSE Library 1st, 2nd, 3rd, and 4th floors (Archives & Special Collections Room 462) and 1933 Periodicals Stacks Levels 1-5"
+   ],
+   "viewpoint": "axonometric diagram, north up",
+   "local_path": "audit/stewart_center/second_pass/sources/hsse_3d_map_2021.pdf"
+  },
+  {
+   "id": "libblog_hsse_asc_sheet",
+   "url": "https://blogs.lib.purdue.edu/news/files/2018/11/A-look-back.jpg",
+   "page": "https://blogs.lib.purdue.edu/news/2018/11/06/pul-history-display/",
+   "provider": "Purdue University Libraries News Blog",
+   "author": "Purdue University Libraries",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2018-11 / 2017-01",
+   "shows": [
+    "interior: HSSE Library modern carpet tiles, 2x2 acoustic ceiling with troffers, drywall & wood bookcases (left); 4th-floor Virginia Kelly Karnes Archives & Special Collections Room 462 (right)"
+   ],
+   "viewpoint": "interior, eye level",
+   "local_path": "audit/stewart_center/second_pass/sources/libblog_hsse_asc_sheet.jpg"
+  },
+  {
+   "id": "ringel_gallery_pyp6",
+   "url": "https://www.cla.purdue.edu/academic/rueffschool/galleries/images/PYP6.jpg",
+   "page": "https://www.cla.purdue.edu/academic/rueffschool/galleries/",
+   "provider": "Purdue University Galleries (Rueff School of Design, Art, and Performance)",
+   "author": "Purdue University Galleries",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "unknown (modern)",
+   "shows": [
+    "interior: Robert L. Ringel Gallery (STEW 134): light natural oak/maple narrow-strip hardwood floor, smooth white drywall walls with white baseboard, white display pedestal, high ceiling"
+   ],
+   "viewpoint": "interior, eye level inside Ringel Gallery",
+   "local_path": "audit/stewart_center/second_pass/sources/ringel_gallery_pyp6.jpg"
+  },
+  {
+   "id": "bot_stew326_trustees_2024",
+   "url": "https://www.purdue.edu/newsroom/wp-content/uploads/2024/12/berghoff_trustees_lastmeeting.jpg",
+   "page": "https://www.purdue.edu/newsroom/2024/Q4/berghoff-presides-over-final-trustees-meeting-as-board-chair",
+   "provider": "Purdue University Newsroom",
+   "author": "Purdue University",
+   "license": "(c) Purdue University, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2024-12-13",
+   "shows": [
+    "interior: Board of Trustees Meeting Room STEW 326 (3rd floor SW pavilion): grey/taupe linear-textured carpet tile, smooth off-white painted walls, medium-brown wood lectern/cabinetry with Purdue seal"
+   ],
+   "viewpoint": "interior, eye level inside STEW 326",
+   "local_path": "audit/stewart_center/second_pass/sources/bot_stew326_trustees_2024.jpg"
+  },
+  {
+   "id": "wa_studorgs_lgbtq_sheet",
+   "url": "https://www.workshoparchitects.com/wp-content/uploads/2023/08/Purdue-University_Stewart-Center_Student-Organizations-scaled.jpg",
+   "page": "https://www.workshoparchitects.com/project/purdue-university-stewart",
+   "provider": "Workshop Architects",
+   "author": "Kevin J. Miyazaki / Workshop Architects",
+   "license": "(c) Workshop Architects, reference only",
+   "retrieved": "2026-12-07",
+   "captured": "2023-04-25",
+   "shows": [
+    "interior: renovated Stewart Center Student Organizations (ground floor, chevron LVT, exposed dark ceiling with linear LEDs) and LGBTQ Center Lounge (stone column, wood slat ceiling accent, carpet)"
+   ],
+   "viewpoint": "interior, eye level",
+   "local_path": "audit/stewart_center/second_pass/sources/wa_studorgs_lgbtq_sheet.jpg"
   }
  ]
 }
