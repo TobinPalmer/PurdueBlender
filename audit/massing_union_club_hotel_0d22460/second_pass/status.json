@@ -1,0 +1,30 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "rank": 32,
+  "agent_conversation_id": "f249dab7-dc22-4cc3-a416-538fe7c9338c",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "none",
+    "summary": "Provisional (baseline, first-pass asset 716e12ab): no interior geometry. The main mesh 'Union Club Hotel' is the GIS footprint extruded to 19.23 m as a single closed-top shell (8 rings x 53 vertices, no slabs, partitions or rooms); all other objects are facade attachments (glazing, sills, reveals, mullions, belt courses), roofs and the entry/porte-cochere.",
+    "evidence": [
+      "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json"
+    ],
+    "checked_revision": "baseline"
+  },
+  "phase": "research",
+  "current_revision": "baseline",
+  "current_asset_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": [
+    "2026-12-07 01:31 EST: the baseline 13-view sp_render command hit a harness permission-prompt timeout (no user to approve); not retried. First-pass renders in audit/massing_union_club_hotel_0d22460/renders/ serve as the 'before' views."
+  ],
+  "updated_at": "2026-12-07T06:35:00Z"
+}
