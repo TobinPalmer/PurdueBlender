@@ -1,7 +1,7 @@
 {
   "building_id": "neil_armstrong_hall",
   "updated_at": "2026-12-07",
-  "total_retained_views": 47,
+  "total_retained_views": 49,
   "coverage_summary": {
     "north_stadium_ave": [
       "V01",
@@ -10,7 +10,8 @@
       "V29",
       "V35",
       "V36",
-      "V38"
+      "V38",
+      "V48"
     ],
     "nw_entrance_and_prow": [
       "V01",
@@ -42,7 +43,8 @@
       "V17",
       "V18",
       "V15",
-      "V40"
+      "V40",
+      "V49"
     ],
     "east_entrance_and_se_wing": [
       "V11",
@@ -1012,6 +1014,46 @@
         "office doors"
       ],
       "sha256": "97c48dd0d4e7656f0cbd6bb29e553b1d79023a2f0a38f29d012f28b0b5b5f9c7"
+    },
+    {
+      "view_id": "V48",
+      "file": "annotated_north_brick_32cols.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_north_brick_32cols.jpg",
+      "provider": "Derived measurement diagram from retained sources (unaltered originals preserved)",
+      "source_page": null,
+      "capture_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "kind": "diagram",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM (derived from user_provided_drone_NW.jpg, 1D projective homography fit RMS=0.12 px): verifies all 32 uniform L3 punched windows (k=1..32, west margin 1.09 modules, east margin 1.00 module), west flank 5n+4W (n1..n5 under L3 #1,4,7,10,13; W1..W4 at k=2.5,5.5,8.5,11.5), 3 limestone blades B1..B3 at k=14.5,16.0,17.5 (1.5-module spacing), and east flank 6n+4W (n6..n10 under L3 #19,22,25,28,31; W5..W8 at k=20.5,23.5,26.5,29.5; plus n11 under L3 #32)",
+      "covers": [
+        "main bar north facade 32-module schedule",
+        "north L1-L2 phase verification",
+        "north limestone blades"
+      ],
+      "sha256": "80ec49f0a0a9750943bfaecaf4dc0ddaf066fe82bdda6b133772ea0cefaa2ff8"
+    },
+    {
+      "view_id": "V49",
+      "file": "annotated_south_brick_15cols.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_south_brick_15cols.jpg",
+      "provider": "Derived measurement diagram from retained sources (unaltered originals preserved)",
+      "source_page": null,
+      "capture_date": "2026-12-07",
+      "retrieved_date": "2026-12-07",
+      "kind": "diagram",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM (derived from na_ortho_2023_hr.jpg at 0.1055 m/px): verifies 15 uniform single-window columns (Cols 1..15 at 3.05 m mean pitch across the 53.5 m ortho span from CW glass edge px 698 to SE wing cap px 1205), 1.5 m white pier + 9.1 m (~3.0-module) west blank brick return before Col 1, ~1.5 m east margin after Col 15, continuous L3 rhythm across all 15 columns, and 2-bay dock/high-bay assembly spanning Cols 7-8 below the L3 belt course",
+      "covers": [
+        "main bar south facade 15-column schedule",
+        "south blank brick return",
+        "south loading dock rhythm"
+      ],
+      "sha256": "fd713c5194860a5dbc332d1eb92a26c81a9ef378d0db0eb3899002240849802b"
     }
   ]
 }
