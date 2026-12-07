@@ -2,7 +2,7 @@
  "building_id": "lambertus_hall",
  "generated": "2026-12-07",
  "generator": "audit/lambertus_hall/second_pass/tools/make_sources.py",
- "notes": "Measured vs estimated: see research/second_pass/buildings/lambertus_hall/README.md (second pass section). Renderings are design intent only. No public north/east facade photos were found (documented gap).",
+ "notes": "Measured vs estimated: see research/second_pass/buildings/lambertus_hall/README.md (second pass and split-research sections). Vertical elevations measured to +-0.12 m via Glen-Gery 160-M modular brick unit scaling + GIS pier width on rectified ennead_ext_0007 and cross-checked via 2018-LiDAR-Knoy-calibrated 2023 Indiana 6-in ortho shadows. No public ground-level North or East exterior photo exists; East Notch brick/glazing is confirmed as-built from interior-to-exterior photo bsa_n292, and N/E openings are measured from BSA Plans A-F + Purdue IE L1 CAD plan.",
  "references": [
   {
    "id": "ennead_ext_0007",
@@ -44,8 +44,8 @@
    "id": "purdue_dedication_2023",
    "kind": "photo",
    "provider": "Purdue University News (dedication story)",
-   "url": "https://www.purdue.edu/newsroom/",
-   "page_url": null,
+   "url": "https://old.polytechnic.purdue.edu/sites/default/files/images/newsroom/2022-23/Gateway-dedication-hero-featured.jpg",
+   "page_url": "https://old.polytechnic.purdue.edu/newsroom/trimble-funds-creation-of-new-lab-construction-management-technology",
    "author_license": "Purdue University photo (John O'Malley per page); reference only",
    "retrieved": "2026-12-07",
    "capture_date": "2023 (dedication, spring)",
@@ -173,12 +173,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "double-height lobby with wood-slat volume, benches (location in complex uncertain: Lambertus north lobby or hinge)"
+    "Dudley Hall (FID 432) SW two-story atrium L1: freestanding 2-story wood-slat room box inside 4-sided L2 bridge (not in Lambertus)"
    ],
-   "viewpoint": "L1 lobby",
+   "viewpoint": "Dudley Hall L1 SW atrium",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n277.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): matches BSA Plan B/C SW Dudley atrium box; not Lambertus north lobby."
   },
   {
    "id": "bsa_n283",
@@ -190,12 +190,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "lounge/collaboration space, yellow accent wall, exposed ceiling"
+    "Dudley Hall (FID 432) L1 lounge looking north through glass at the cantilevered silver hinge box (SH-BOX) and Lambertus west brick"
    ],
-   "viewpoint": "L1/L2",
+   "viewpoint": "Dudley Hall L1 SW lounge looking NNW",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n283.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): window view shows underside of hinge box from south."
   },
   {
    "id": "bsa_n284",
@@ -207,12 +207,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "double-height lobby/atrium with tall glazing, overlook rails, wood volumes"
+    "Dudley Hall (FID 432) East (N. Grant St) double-height entry lobby L1: cylindrical column, 1-story wood/glass booth box, L2 balcony rail, pale grey portal jamb outside (not in Lambertus)"
    ],
-   "viewpoint": "L1",
+   "viewpoint": "Dudley Hall L1 East lobby looking SE toward Grant St",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n284.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): matches Plan B/C far-east Dudley lobby and Grant St traffic/cladding outside window."
   },
   {
    "id": "bsa_n286",
@@ -258,12 +258,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "study nook at window, blue wall"
+    "Lambertus Hall (LMBS) L1-L2 double-height East Notch study alcove: blue accent wall, banquette, clear notch curtainwall, Glen-Gery 160-M brick return, Knoy Hall visible outside"
    ],
-   "viewpoint": "upper floor",
+   "viewpoint": "Lambertus L1 East Notch (y -14.8..-10.3 or 9.1..13.6) looking ENE toward Knoy Hall",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): 100% Lambertus Hall; also provides as-built interior-to-exterior evidence for East Notch brick returns and double-height glazing."
   },
   {
    "id": "bsa_n298",
@@ -275,12 +275,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "glass-walled meeting room, carpet tile, linear LEDs"
+    "Dudley Hall (FID 432) L2 East Wing glass-walled collaboration pod (2x2 purple cluster on Plan C) looking north toward Knoy Hall (context finish reference only)"
    ],
-   "viewpoint": "office floor",
+   "viewpoint": "Dudley Hall L2 East Wing looking N",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n298.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): matches Plan C Dudley east 2x2 double-glass huddle pods; useful finish/carpet/LED typology reference."
   },
   {
    "id": "bsa_n299",
@@ -292,12 +292,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "lounge with blue wall, exposed ceiling, polished concrete corridor"
+    "Dudley Hall (FID 432) upper-floor lounge behind exterior horizontal terracotta sunshade louvers (angled blue ceiling baffles; not in Lambertus)"
    ],
-   "viewpoint": "upper floor",
+   "viewpoint": "Dudley Hall L2/L3 lounge",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n299.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): exterior terracotta louver screen visible outside left window confirms Dudley/hinge."
   },
   {
    "id": "ennead_dsc5014",
@@ -326,12 +326,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "lab/classroom with large windows, workstations"
+    "Lambertus Hall (LMBS) upper-floor (L4/L5) west-facing teaching/capstone lab: butcher-block benches, overhead cord reels, 2x2 acoustic ceiling, west glazing looking WSW at Potter, WALC and Purdue Bell Tower"
    ],
-   "viewpoint": "upper floor",
+   "viewpoint": "Lambertus L4/L5 west lab looking WSW (~248 deg)",
    "local_path": "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): campus sightline through west glazing aligns with Potter Engineering, WALC and Bell Tower."
   },
   {
    "id": "ennead_int0001",
@@ -377,12 +377,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "lounge/study under exposed ceiling with tall glazing (location uncertain)"
+    "Dudley Hall (FID 432) L1 study/lounge looking NNW across entry plaza at the cantilevered silver hinge box"
    ],
-   "viewpoint": "L1",
+   "viewpoint": "Dudley Hall L1 SW lounge looking NNW",
    "local_path": "audit/lambertus_hall/second_pass/sources/ennead_int0007.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified attribution (2026-12-07): same Dudley L1 SW lounge space as bsa_n283."
   },
   {
    "id": "ennead_int0028",
@@ -439,7 +439,7 @@
    "id": "ennead_6866",
    "kind": "photo",
    "provider": "Ennead",
-   "url": null,
+   "url": "https://ennead.com/wp-content/uploads/2023/05/1922__DSC_6866-copy.jpg",
    "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
    "author_license": "Ennead Architects project page; photo credit Jeff Goldberg/Esto or Aislinn Weidele per page; copyright holder; used here as reference only",
    "retrieved": "2026-12-07",
@@ -456,7 +456,7 @@
    "id": "ennead_6919",
    "kind": "photo",
    "provider": "Ennead",
-   "url": null,
+   "url": "https://ennead.com/wp-content/uploads/2023/05/1922__DSC_6919-copy.jpg",
    "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
    "author_license": "Ennead Architects project page; photo credit Jeff Goldberg/Esto or Aislinn Weidele per page; copyright holder; used here as reference only",
    "retrieved": "2026-12-07",
@@ -473,41 +473,41 @@
    "id": "ennead_4994",
    "kind": "photo",
    "provider": "Ennead",
-   "url": null,
+   "url": "https://ennead.com/wp-content/uploads/2023/05/1922__DSC_4994-copy.jpg",
    "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
    "author_license": "Ennead Architects project page; photo credit Jeff Goldberg/Esto or Aislinn Weidele per page; copyright holder; used here as reference only",
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "overlook with white/wood rail, wood-slat volume, linear LEDs"
+    "Dudley Hall (FID 432) SW two-story atrium L2 overlook: white picket rail, freestanding wood-slat room box (not in Lambertus)"
    ],
-   "viewpoint": "interior",
+   "viewpoint": "Dudley Hall L2 SW atrium overlook",
    "local_path": "research/second_pass/buildings/lambertus_hall/sources/ennead_4994.jpg",
    "design_intent_only": false,
-   "notes": "Committed by the first research pass."
+   "notes": "Verified attribution (2026-12-07): L2 view of same Dudley SW atrium shown in bsa_n277."
   },
   {
    "id": "ennead_4872",
    "kind": "photo",
    "provider": "Ennead",
-   "url": null,
+   "url": "https://ennead.com/wp-content/uploads/2023/05/1922__DSC_4872-copy.jpg",
    "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
    "author_license": "Ennead Architects project page; photo credit Jeff Goldberg/Esto or Aislinn Weidele per page; copyright holder; used here as reference only",
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "double-height lobby with tall glazing and wood/glass meeting box (location uncertain)"
+    "Dudley Hall (FID 432) East (N. Grant St) double-height entry lobby L1: angled exterior vestibule, cylindrical column, wood/glass corner booth room (not in Lambertus)"
    ],
-   "viewpoint": "interior",
+   "viewpoint": "Dudley Hall L1 East lobby looking E toward Grant St",
    "local_path": "research/second_pass/buildings/lambertus_hall/sources/ennead_4872.jpg",
    "design_intent_only": false,
-   "notes": "Committed by the first research pass."
+   "notes": "Verified attribution (2026-12-07): same Dudley East lobby as bsa_n284."
   },
   {
    "id": "ennead_5729",
    "kind": "photo",
    "provider": "Ennead",
-   "url": null,
+   "url": "https://ennead.com/wp-content/uploads/2023/05/1922__DSC_5729-copy.jpg",
    "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
    "author_license": "Ennead Architects project page; photo credit Jeff Goldberg/Esto or Aislinn Weidele per page; copyright holder; used here as reference only",
    "retrieved": "2026-12-07",
@@ -915,7 +915,7 @@
    "id": "purdue_gis_fid432",
    "kind": "GIS",
    "provider": "Purdue University GIS (FID 432, DUDL)",
-   "url": null,
+   "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D432&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
    "page_url": null,
    "author_license": "Purdue University",
    "retrieved": "2026-12-07",
@@ -966,7 +966,7 @@
    "id": "purdue_bot_naming_2020",
    "kind": "document",
    "provider": "Purdue Board of Trustees (2020 naming)",
-   "url": null,
+   "url": "https://www.purdue.edu/bot/meetings/past-meetings/2020/06.%20june/stated/lambertus%20hall.pdf",
    "page_url": null,
    "author_license": "Purdue University",
    "retrieved": "2026-12-07",
@@ -978,6 +978,149 @@
    "local_path": "cache only",
    "design_intent_only": false,
    "notes": "Context."
+  },
+  {
+   "id": "indiana_ortho_2023_lmbs",
+   "kind": "aerial",
+   "provider": "Indiana Geographic Information Office, State of Indiana (Indiana_Current_Imagery / in2023_30001885_06)",
+   "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+   "page_url": "https://www.indianamap.org/",
+   "author_license": "State of Indiana public geographic data (public domain)",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023 (Tippecanoe County 6-inch leaf-off orthophotography, OBJECTID 272464)",
+   "faces_features_spaces": [
+    "roof membrane, diamond crickets, N-S exhaust duct + 4 E-W branches, south RTU, SE penthouse, parapet coping",
+    "NW double-height projection flat membrane roof and coping",
+    "East M service canopy (x 21.9..24.65, y -3.85..2.80) and loading pad",
+    "north parapet ground shadow (13.2 m -> height 21.43 m calibrated against 2018 LiDAR Knoy Hall)"
+   ],
+   "viewpoint": "near-vertical ortho (6-inch = 0.1524 m native pixel; roof relief displacement +2.50 m E, +0.40 m N)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+   "design_intent_only": false,
+   "notes": "Raw PNG + identify JSON cached in cache/lambertus_hall/refs/indiana_ortho_2023_06in_lmbs.png."
+  },
+  {
+   "id": "purdue_leed_2023_ext",
+   "kind": "photo",
+   "provider": "Purdue University Sustainable Operations (LEED Silver page)",
+   "url": "https://www.purdue.edu/operations/sustainable-ops/wp-content/uploads/sites/11/2025/12/2023JG09-507-edited.jpg",
+   "page_url": "https://www.purdue.edu/operations/sustainable-ops/home/initiatives/buildings/dudley-lambertus-leed/",
+   "author_license": "Purdue University official campus photograph (2023JG09-507); reference only",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023-09",
+   "faces_features_spaces": [
+    "west face all three segments (S, M, N) + both west notch slots + NW brick corner",
+    "tall bays (8/7/7 lites), L5 ribbons (8/7/7 lites), LAMBERTUS HALL letters, hinge + Dudley"
+   ],
+   "viewpoint": "ground ~1.6 m, SW bicycle crosswalk on Engineering Mall, approx local (-42, -78, 1.6), heading ~25 deg NNE",
+   "local_path": "audit/lambertus_hall/second_pass/sources/purdue_leed_2023_ext.jpg",
+   "design_intent_only": false,
+   "notes": "Independent third ground camera angle covering the full Lambertus west elevation in clear Sept 2023 sunlight."
+  },
+  {
+   "id": "purdue_dedication_highbay_0067",
+   "kind": "photo",
+   "provider": "Purdue Polytechnic Institute Newsroom",
+   "url": "https://polytechnic.purdue.edu/sites/default/files/wysiwyg-images/Gateway-dedication-IMG_0067-story_0.jpg",
+   "page_url": "https://polytechnic.purdue.edu/newsroom/dudley-lambertus-halls-gateway-complex-dedication-signals-kinship-between-polytechnic",
+   "author_license": "Purdue University Polytechnic Institute; reference only",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023-04-14",
+   "faces_features_spaces": [
+    "Build@Scale high bay (LMBS 1263): east L2 green catwalk/railing, west tall glazing, exposed ceiling structure, L1 glass corridor wall"
+   ],
+   "viewpoint": "L1 high-bay south end looking north during dedication ceremony",
+   "local_path": "audit/lambertus_hall/second_pass/sources/purdue_dedication_highbay_0067.jpg",
+   "design_intent_only": false,
+   "notes": "Confirms high-bay spatial proportions, catwalk, and west bay interior mullions."
+  },
+  {
+   "id": "purdue_ie_l1_cad_plan",
+   "kind": "floor plan",
+   "provider": "Purdue Edwardson School of Industrial Engineering (Gateway Facility overview)",
+   "url": "https://engineering.purdue.edu/IE/research/gateway/lmbs.png",
+   "page_url": "https://engineering.purdue.edu/IE/research/gateway",
+   "author_license": "Purdue University College of Engineering; reference only",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "Lambertus Level 1 CAD architectural plan: BUILD @ SCALE LAB (LMBS 1263), NANO-BIO LAB and LASER ADDITIVE LAB at south end",
+    "L1 North Core labelled ELECTRICAL (y 5.45..8.95, east door to corridor), L1 South Core labelled IDF (y -9.65..-6.45, east door to corridor)",
+    "East loading doors, North 2-lite fixed corridor window (no north door), NE stairwell"
+   ],
+   "viewpoint": "plan (rotated North-up from original 2000x1010 PNG)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/purdue_ie_l1_cad_plan.jpg",
+   "design_intent_only": false,
+   "notes": "Architectural CAD linework with room labels and door swings; resolves REQ 5 core extents/doors/uses and south L1 lab identities."
+  },
+  {
+   "id": "purdue_ie_lightsout",
+   "kind": "photo",
+   "provider": "Purdue Edwardson School of Industrial Engineering",
+   "url": "https://engineering.purdue.edu/IE/Research/Gateway%20Labs/lambertus/images/lightsout.jpeg",
+   "page_url": "https://engineering.purdue.edu/IE/Research/Gateway%20Labs/lambertus",
+   "author_license": "Purdue University School of Industrial Engineering; reference only",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "Build@Scale high bay (LMBS 1263): CNC/manufacturing machines, yellow 5-ton bridge crane rail, west glazing, linear high-bay LEDs"
+   ],
+   "viewpoint": "L1 Build@Scale high bay looking NNW",
+   "local_path": "audit/lambertus_hall/second_pass/sources/purdue_ie_lightsout.jpg",
+   "design_intent_only": false,
+   "notes": "Interior reference for Build@Scale machine cells."
+  },
+  {
+   "id": "purdue_ie_airobotics",
+   "kind": "photo",
+   "provider": "Purdue Edwardson School of Industrial Engineering",
+   "url": "https://engineering.purdue.edu/IE/Research/Gateway%20Labs/lambertus/images/airobotics.jpeg",
+   "page_url": "https://engineering.purdue.edu/IE/Research/Gateway%20Labs/lambertus",
+   "author_license": "Purdue University School of Industrial Engineering; reference only",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "Build@Scale / AI Enabled Robotics Integration Lab: glass door/partition, exposed concrete column, worktable and robot arm"
+   ],
+   "viewpoint": "L1 lab interior",
+   "local_path": "audit/lambertus_hall/second_pass/sources/purdue_ie_airobotics.jpg",
+   "design_intent_only": false,
+   "notes": "Interior reference."
+  },
+  {
+   "id": "ennead_0007_vertical_scale",
+   "kind": "crop",
+   "provider": "derived (Ennead 0007 rectilinear & Glen-Gery 160-M modular brick calibration)",
+   "url": null,
+   "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
+   "author_license": "derived measurement sheet from ennead_ext_0007",
+   "retrieved": "2026-12-07",
+   "capture_date": "2022-2023",
+   "faces_features_spaces": [
+    "measured vertical pixel coordinates (37.40 px/m = 0.02674 m/px) for parapet (21.44 m), L5 ribbon (16.56-19.13 m), L5 brick band (15.01-16.56 m), tall bay transoms/spandrels (4.57-15.01 m), L1 storefront (0.67-4.10 m)"
+   ],
+   "viewpoint": "frontal rectified west S bay & pier crop with 5-px ruler",
+   "local_path": "audit/lambertus_hall/second_pass/sources/ennead_0007_vertical_scale.jpg",
+   "design_intent_only": false,
+   "notes": "Direct metric vertical calibration (REQ 2): GIS pier width 7.474 m = 279.5 px and 3 modular brick courses (0.2032 m) = 7.60 px both give 37.40 px/m."
+  },
+  {
+   "id": "plan_B_cores_canopy_grid",
+   "kind": "plan crops",
+   "provider": "derived (BSA Plan B obj80 calibrated 0.5 m local grid)",
+   "url": null,
+   "page_url": null,
+   "author_license": "derived",
+   "retrieved": "2026-12-07",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "L1 North Core (x 10.94..13.95, y 5.45..8.95, east door y 7.50..8.55), L1 South Core (x 10.85..13.95, y -9.65..-6.45, east door y -7.85..-6.65)",
+    "East M L1 loading canopy (x 21.9..24.65, y -3.85..2.80), overhead door (y -3.20..0.30), swinging service door (y 0.65..1.60), 4 bollards"
+   ],
+   "viewpoint": "plan (0.5 m red Y / blue X local grid)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/plan_B_cores_canopy_grid.jpg",
+   "design_intent_only": false,
+   "notes": "High-resolution metric check for REQ 1 and REQ 5."
   }
  ]
 }

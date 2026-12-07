@@ -136,6 +136,50 @@ Brief section 1.5: `sp_render.py` puts the ground plane at the asset's lowest z,
 ## Estimates and uncertainties
 
 - Furniture positions and counts are estimates following the plan room outlines and uses.
-- Floor-to-floor heights are estimates (±0.5 m).
-- The basement is not modelled (see "Below grade" above).
-- Room uses come from the plan colours: orange is lounge or meeting, blue is classroom or lab, grey is service. There is no legend in the PDF, so these readings are estimates checked against the photos.
+- Floor-to-floor heights are anchored within ±0.15 m to the measured West facade spandrels and brick shelf-angle joints (`README.md` split-research section).
+- The basement (`LMBS B257` fabrication lab and mechanical/teaching rooms) is not modelled (see "Below grade" above).
+- Room uses come from the BSA plan colours and the Purdue IE Level 1 CAD floor plan (`purdue_ie_l1_cad_plan.jpg`).
+
+---
+
+## Split-research evidence additions (2026-12-07; verified for r02+)
+
+*(Note: the level tables above describe the `r01` asset as built so `review_r01` evaluates `r01` against its matching documentation. Once `r02` is built to its official SHA, the `"Modelled as"` rows will be updated per `REQ 6` alongside the verified evidence below.)*
+
+### 1. Verified interior photo attribution across the Gateway Complex (REQ 3)
+
+Cross-matching window mullions, exterior campus sightlines through glass, ceiling baffles, and column/atrium geometry against full-complex BSA Plans B–E (`audit/lambertus_hall/second_pass/reference_index.json`) resolves every ambiguous interior photo:
+
+- **Confirmed inside Lambertus Hall (`LMBS`):**
+  1. **Build@Scale High Bay (`LMBS 1263`, L1–L2) & L1 East Corridor:** `bsa_n248`, `bsa_n266`, `bsa_n290`, `ennead_6866`, `ennead_6919`, `ennead_dsc5014`, `ennead_int0001`, `ennead_int0028`, plus newly added `purdue_dedication_highbay_0067`, `purdue_ie_lightsout` and `purdue_ie_airobotics`.
+  2. **East-Notch Double-Height Study Alcove (`L1–L2`, `y = -14.8..-10.3` or `9.1..13.6`):** **`bsa_n292`**. Shows running-bond Glen-Gery 160-M brick notch return outside left jamb, Knoy Hall and ground-level concrete retaining curb outside window, double-height clear dark-mullion glazing, blue accent wall, upholstered banquette + white table + 2 chairs, exposed grey ceiling and linear LED pendant. Together with the diagonal void marks on BSA `Plan C` (`L2`), this proves the L1 east-notch huddle/study rooms are **double-height (`L1–L2`, `z = 0..8.4 m`)** with single-height alcoves on `L3–L5`.
+  3. **Upper-Floor West Teaching / Capstone Lab (`L4` `LMBS 4247` or `L5` West bay):** **`ennead_dsc6339`**. Campus sightline (`~248° WSW`) through the west curtainwall aligns directly with Potter Engineering, WALC and the Purdue Bell Tower; confirms butcher-block lab tables with overhead power cord reels, `2×2` acoustic tile ceiling with `2×4` recessed LED troffers, and exposed concrete/painted perimeter columns.
+- **Confirmed in Dudley Hall / Hinge (`FID 432` — NOT in Lambertus Hall; palette context only):**
+  - `bsa_n277` (L1) & `ennead_4994` (L2): **Dudley Hall SW 2-storey atrium** (freestanding 2-storey wood-slat room box inside 4-sided L2 atrium bridge on `Plan B/C` SW Dudley; absent in Lambertus north lobby).
+  - `bsa_n284` (L1) & `ennead_4872` (L1): **Dudley Hall East (N. Grant St) 2-storey entry lobby** (angled exterior vestibule, flush 2-storey curtainwall, pale-grey staggered portal cladding and Grant St van traffic outside window, cylindrical column before 1-storey wood/glass booth box under L-shaped L2 rail on `Plan B/C` far-east Dudley).
+  - `bsa_n283` (L1) & `ennead_int0007` (L1): **Dudley Hall SW L1 lounge** looking NNW across the entry plaza at the underside of the cantilevered silver hinge box (`SH-BOX`).
+  - `bsa_n298` (L2): **Dudley Hall L2 East Wing `2×2` glass collaboration pod** (`Plan C` far-east Dudley, double-sided sliding glass walls looking north across 4-table window strip toward Knoy Hall; distinct from Lambertus's solid-walled 14-seat L4 boardroom).
+  - `bsa_n299` (L2/L3): **Dudley Hall upper-floor lounge** behind exterior horizontal terracotta sunshade louvers (`SH-SCREEN`, visible outside left window) with angled dark-blue ceiling baffles.
+  - `bsa_n286`, `ennead_int0004`, `safti_2`, `safti_5`: **Hinge yellow stairs** (`FID 432`).
+
+### 2. Verified Level 1 cores, doors and room identities (`Plan B` + Purdue IE CAD `purdue_ie_l1_cad_plan.jpg`; REQ 5)
+
+High-resolution metric registration (`plan_B_cores_canopy_grid.jpg`, `±0.10 m`) and Purdue School of Industrial Engineering's architectural CAD plan (`purdue_ie_l1_cad_plan.jpg`) establish:
+
+- **L1 North Core = `ELECTRICAL`:** outer wall extent **`x = 10.94..13.95 m, y = 5.45..8.95 m`** (with a small NW recess `x = 10.94..12.35, y = 8.15..8.95`), **single outward-swinging door on the EAST side into the corridor at `x = 13.95, y = 7.50..8.55 m`** (no north door). Immediately south of it (`x = 10.94..13.95, y = 2.05..5.45 m`) is `MATERIALS TESTING GAUGES` (west door `y = 3.35..4.35`).
+- **L1 South Core = `IDF` (telecom/IT):** outer wall extent **`x = 10.85..13.95 m, y = -9.65..-6.45 m`**, **single outward-swinging door on the EAST side into the corridor at `x = 13.95, y = -7.85..-6.65 m`** (no south door on the main core; `y = -10.55..-9.65` holds a small south-opening closet `x = 11.4..12.6` and X-shaft `x = 12.6..13.95`). North of `IDF` (`y = -6.45..-3.30 m`) is a second small gauge/testing room (west door `y = -6.3..-5.4`).
+- **L1 South Rooms (`y = -33.6..-27.6 m`):** explicitly named on the Purdue IE CAD plan as **`NANO-BIO LAB`** (`x = -3.4..7.06 m`, central lab island + north/south casework benches) and **`LASER ADDITIVE LAB`** (`x = 7.06..13.8 m`, central lab island + perimeter benches).
+
+### 3. Public Purdue room numbers & L3–L5 fit-out search (REQ 7)
+
+Public Purdue directories, School of Nuclear Engineering, School of Industrial Engineering, Office of Professional Practice and Engineering Success Center pages confirm Lambertus uses the `LMBS x2xx` numbering series (whereas Dudley uses `DUDL x3xx`, e.g. `DUDL B317` Nuclear Fusion & Plasma Lab):
+
+- **Basement:** `LMBS B257` (fabrication lab; unmodelled below grade per brief 1.5).
+- **Level 1:** `LMBS 1263` (Bechtel / First Build@Scale Manufacturing Lab), plus `NANO-BIO LAB`, `LASER ADDITIVE LAB`, `ELECTRICAL` and `IDF`.
+- **Level 2:** `LMBS 2235` (Engineering Success Center), `LMBS 2246` (Office of Professional Practice).
+- **Level 3:** `LMBS 3229`, `LMBS 3239`, `LMBS 3261`, `LMBS 3285` (active-learning classrooms; matches the three main divisible west classrooms + large east classroom on `Plan D`).
+- **Level 4:** `LMBS 4247` (senior capstone design studio / teaching lab; matches `Plan E` teaching labs and `ennead_dsc6339`).
+- **Level 5:** `LMBS 5281` (School of Nuclear Engineering administrative & lab suite).
+
+No public interior photographs of `LMBS` L3 active-learning classrooms or L5 Nuclear Engineering labs are indexed (`itap.purdue.edu/learning/spaces` 404; NE dedication photo `Kim_Blattners.png` is outside `B317` in Dudley basement). Modelling L3/L5 furniture from the explicit table/bench symbols drawn on BSA Plans D and F with the complex's documented `2×2` acoustic/exposed ceilings, carpet/concrete floors and blue/wood accents is fully consistent with all available evidence.
+
