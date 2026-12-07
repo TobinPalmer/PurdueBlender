@@ -1,0 +1,75 @@
+﻿objects 1236 interior 660 other 576
+interior collections Counter({'Interior_Interpretive': 491, 'Asset_peirce_hall': 169})
+other collections Counter({'Asset_peirce_hall': 576})
+other prefixes [('Peirce stone plinth', 8), ('Peirce parapet coping', 8), ('Peirce belt course', 6), ('North entry step', 4), ('Roof mechanical unit', 4), ('Roof vent curb', 3), ('Roof vent cap', 3), ('AssetRoot_peirce_hall', 1), ('Peirce structural brick shell | closed GIS envelope', 1), ('Peirce flat roof plane | GIS perimeter', 1), ('Ground window edge1 bay1 infill', 1), ('Ground window edge1 bay1 jamb -', 1), ('Ground window edge1 bay1 jamb', 1), ('Ground window edge1 bay1 head sill -', 1), ('Ground window edge1 bay1 head sill', 1), ('Ground window edge1 bay1 central mullion', 1), ('Ground window edge1 bay1 transom', 1), ('Ground window edge1 bay1 projecting sill', 1), ('Upper window edge1 bay1 infill', 1), ('Upper window edge1 bay1 jamb -', 1), ('Upper window edge1 bay1 jamb', 1), ('Upper window edge1 bay1 head sill -', 1), ('Upper window edge1 bay1 head sill', 1), ('Upper window edge1 bay1 central mullion', 1), ('Upper window edge1 bay1 transom', 1), ('Upper window edge1 bay1 projecting sill', 1), ('Middle recessed bay 1 infill', 1), ('Middle recessed bay 1 jamb -', 1), ('Middle recessed bay 1 jamb', 1), ('Middle recessed bay 1 head sill -', 1), ('Middle recessed bay 1 head sill', 1), ('Middle recessed bay 1 lower inset slot', 1), ('Ground window edge1 bay2 infill', 1), ('Ground window edge1 bay2 jamb -', 1), ('Ground window edge1 bay2 jamb', 1), ('Ground window edge1 bay2 head sill -', 1), ('Ground window edge1 bay2 head sill', 1), ('Ground window edge1 bay2 central mullion', 1), ('Ground window edge1 bay2 transom', 1), ('Ground window edge1 bay2 projecting sill', 1), ('Upper window edge1 bay2 infill', 1), ('Upper window edge1 bay2 jamb -', 1), ('Upper window edge1 bay2 jamb', 1), ('Upper window edge1 bay2 head sill -', 1), ('Upper window edge1 bay2 head sill', 1), ('Upper window edge1 bay2 central mullion', 1), ('Upper window edge1 bay2 transom', 1), ('Upper window edge1 bay2 projecting sill', 1), ('Middle recessed bay 2 infill', 1), ('Middle recessed bay 2 jamb -', 1), ('Middle recessed bay 2 jamb', 1), ('Middle recessed bay 2 head sill -', 1), ('Middle recessed bay 2 head sill', 1), ('Middle recessed bay 2 lower inset slot', 1), ('Upper window edge1 bay3 infill', 1), ('Upper window edge1 bay3 jamb -', 1), ('Upper window edge1 bay3 jamb', 1), ('Upper window edge1 bay3 head sill -', 1), ('Upper window edge1 bay3 head sill', 1), ('Upper window edge1 bay3 central mullion', 1)]
+interior meshes leaving inset footprint: 19
+  Interior floor 1 | GIS footprint           Interior_Interpretive    x[-19.65,19.65] y[-12.75,12.75] z[0.35,0.35] out_area=155.855
+  Interior floor 2 | GIS footprint           Interior_Interpretive    x[-19.65,19.65] y[-12.75,12.75] z[3.95,3.95] out_area=155.855
+  Interior floor 3 | GIS footprint           Interior_Interpretive    x[-19.65,19.65] y[-12.75,12.75] z[7.65,7.65] out_area=155.855
+  Third-floor mural panel 1                  Interior_Interpretive    x[4.50,7.90] y[-6.24,-6.12] z[8.55,10.35] out_area=0.408
+  Third-floor mural panel 2                  Interior_Interpretive    x[8.30,11.70] y[-6.24,-6.12] z[8.55,10.35] out_area=0.408
+  Third-floor mural flower petal 1-4         Interior_Interpretive    x[6.29,6.47] y[-6.35,-6.29] z[9.22,9.40] out_area=0.011
+  Third-floor mural flower petal 2-4         Interior_Interpretive    x[10.09,10.27] y[-6.35,-6.29] z[9.22,9.40] out_area=0.011
+  Third-floor mural flower petal 1-3         Interior_Interpretive    x[6.01,6.19] y[-6.35,-6.29] z[9.31,9.49] out_area=0.011
+  Third-floor mural flower petal 2-3         Interior_Interpretive    x[9.81,9.99] y[-6.35,-6.29] z[9.31,9.49] out_area=0.011
+  Third-floor mural portrait face 1          Interior_Interpretive    x[5.05,5.55] y[-6.36,-6.28] z[9.39,10.01] out_area=0.040
+  Third-floor mural portrait face 2          Interior_Interpretive    x[8.85,9.35] y[-6.36,-6.28] z[9.39,10.01] out_area=0.040
+  Third-floor mural flower core 1            Interior_Interpretive    x[6.21,6.39] y[-6.36,-6.28] z[9.46,9.64] out_area=0.014
+  Third-floor mural flower core 2            Interior_Interpretive    x[10.01,10.19] y[-6.36,-6.28] z[9.46,9.64] out_area=0.014
+  Third-floor mural flower petal 1-0         Interior_Interpretive    x[6.46,6.64] y[-6.35,-6.29] z[9.46,9.64] out_area=0.011
+  Third-floor mural flower petal 2-0         Interior_Interpretive    x[10.26,10.44] y[-6.35,-6.29] z[9.46,9.64] out_area=0.011
+  Third-floor mural flower petal 1-2         Interior_Interpretive    x[6.01,6.19] y[-6.35,-6.29] z[9.61,9.79] out_area=0.011
+  Third-floor mural flower petal 2-2         Interior_Interpretive    x[9.81,9.99] y[-6.35,-6.29] z[9.61,9.79] out_area=0.011
+  Third-floor mural flower petal 1-1         Interior_Interpretive    x[6.29,6.47] y[-6.35,-6.29] z[9.70,9.88] out_area=0.011
+  Third-floor mural flower petal 2-1         Interior_Interpretive    x[10.09,10.27] y[-6.35,-6.29] z[9.70,9.88] out_area=0.011
+interior prefixes (count, zmin, zmax):
+  Interior stair 1 flight 1 tread           12 z[0.48,3.37]
+  Interior stair 1 flight 2 tread           12 z[4.08,6.96]
+  Interior stair 2 flight 1 tread           12 z[0.48,3.37]
+  Interior stair 2 flight 2 tread           12 z[4.08,6.96]
+  Third-floor mural flower petal 1-          5 z[9.22,9.88]
+  Third-floor mural flower petal 2-          5 z[9.22,9.88]
+  Interpretive PRCE classroom chair r1s1 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r1s2 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r1s3 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r1s4 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r2s1 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r2s2 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r2s3 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r2s4 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r3s1 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r3s2 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r3s3 b   4 z[0.40,0.46]
+  Interpretive PRCE classroom chair r3s4 b   4 z[0.40,0.46]
+  Interior 1 north room partition            4 z[0.35,3.10]
+  Interior 1 corridor bench                  4 z[0.38,1.28]
+  Interior 1 bench cushion                   4 z[1.26,1.35]
+  Interior 2 north room partition            4 z[3.95,6.70]
+  Interior 2 corridor bench                  4 z[3.98,4.88]
+  Interior 2 bench cushion                   4 z[4.87,4.96]
+  Interior 3 north room partition            4 z[7.65,10.40]
+  Interior 3 corridor bench                  4 z[7.68,8.58]
+  Interior 3 bench cushion                   4 z[8.56,8.65]
+  Interior 1 office chair 1 base             4 z[0.40,0.46]
+  Interior 1 office chair 2 base             4 z[0.40,0.46]
+  Interior 1 office chair 3 base             4 z[0.40,0.46]
+  Interior 1 office chair 4 base             4 z[0.40,0.46]
+  Interior 1 shared table chair 1 base       4 z[0.40,0.46]
+  Interior 1 shared table chair 2 base       4 z[0.40,0.46]
+  Interior 1 shared table chair 3 base       4 z[0.40,0.46]
+  Interior 2 office chair 1 base             4 z[4.00,4.06]
+  Interior 2 office chair 2 base             4 z[4.00,4.06]
+  Interior 2 office chair 3 base             4 z[4.00,4.06]
+  Interior 2 office chair 4 base             4 z[4.00,4.06]
+  Interior 2 office chair 5 base             4 z[4.00,4.06]
+  Interior 2 office chair 6 base             4 z[4.00,4.06]
+  Interior 2 shared table chair 1 base       4 z[4.00,4.06]
+  Interior 2 shared table chair 2 base       4 z[4.00,4.06]
+  Interior 2 shared table chair 3 base       4 z[4.00,4.06]
+  Interior 3 office chair 1 base             4 z[7.70,7.76]
+  Interior 3 office chair 2 base             4 z[7.70,7.76]
+  Interior 3 office chair 3 base             4 z[7.70,7.76]
+  Interior 3 office chair 4 base             4 z[7.70,7.76]
+  Interior 3 office chair 5 base             4 z[7.70,7.76]
+  Interior 3 office chair 6 base             4 z[7.70,7.76]
+  Interior 3 shared table chair 1 base       4 z[7.70,7.76]

@@ -1,0 +1,876 @@
+"""Peirce Hall (peirce_hall) second-pass exterior builder (Rossen, exterior-only mode, brief 1.6).
+
+Run only through the wrapper:
+  python audit/second_pass_rossen_next30/tools/run_blender.py --building peirce_hall -- \
+      --python modular/buildings/build_peirce_hall_second_pass.py -- \
+      <ABS base_blend> <expected_base_sha256> <ABS out_blend> <ABS report_json>
+
+What it does:
+  1. opens the exact first-pass base copy (sha256 verified),
+  2. deletes the first-pass exterior objects (keeps AssetRoot_peirce_hall, the Interior_Interpretive
+     sub-collection and the direct "Interpretive ..." objects = the interior, out of scope),
+  3. builds a new exterior from the evidence in research/second_pass/buildings/peirce_hall/
+     (second_pass_findings.md): GIS outline, LiDAR heights, P1 / PS-SIGN / SC-SV bay schedules,
+  4. fixes interior items that would show outside the new walls (floor plates reshaped to the new
+     inner outline, third-floor mural moved out of the notch wall, objects outside the new walls hidden),
+  5. resets scene.render.filepath to '//', saves compressed, writes a JSON report.
+All new objects are named "Peirce2 ..." and parented to AssetRoot_peirce_hall (identity).
+Local frame: X east, Y north, Z up, metres.
+"""
+import bpy
+import bmesh
+import hashlib
+import json
+import math
+import os
+import sys
+
+ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+if len(ARGV) < 4:
+    raise SystemExit("usage: -- <base_blend> <expected_sha256> <out_blend> <report_json>")
+BASE, BASE_SHA, OUT, REPORT = ARGV[0], ARGV[1].lower(), ARGV[2], ARGV[3]
+REVISION = os.environ.get("PEIRCE_REVISION", "r01")
+
+COLL_NAME = "Asset_peirce_hall"
+ROOT_NAME = "AssetRoot_peirce_hall"
+INTERIOR_COLL = "Interior_Interpretive"
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+got = sha256(BASE)
+if got != BASE_SHA:
+    raise SystemExit("base sha mismatch: %s != %s" % (got, BASE_SHA))
+bpy.ops.wm.open_mainfile(filepath=BASE)
+
+REPORT_DATA = {"revision": REVISION, "base": BASE, "base_sha256": got, "deleted": 0,
+               "created": [], "interior_hidden": [], "interior_moved": [], "interior_reshaped": [],
+               "notes": []}
+
+coll = bpy.data.collections[COLL_NAME]
+root = bpy.data.objects[ROOT_NAME]
+interior_coll = bpy.data.collections.get(INTERIOR_COLL)
+
+
+def coll_objects_recursive(c):
+    out = list(c.objects)
+    for ch in c.children:
+        out.extend(coll_objects_recursive(ch))
+    return out
+
+
+interior_objs = set()
+if interior_coll is not None:
+    interior_objs.update(coll_objects_recursive(interior_coll))
+for o in coll.objects:
+    if o.name.startswith("Interpretive"):
+        interior_objs.add(o)
+
+# ---- 2. delete first-pass exterior objects (direct members that are not interior and not the root)
+to_delete = [o for o in coll.objects if o not in interior_objs and o.name != ROOT_NAME]
+for o in to_delete:
+    bpy.data.objects.remove(o, do_unlink=True)
+REPORT_DATA["deleted"] = len(to_delete)
+
+# ---- materials -------------------------------------------------------------------------------
+MATS = {}
+
+
+def _setin(node, names, val):
+    if isinstance(names, str):
+        names = [names]
+    for n in names:
+        if n in node.inputs:
+            try:
+                node.inputs[n].default_value = val
+                return True
+            except Exception:
+                pass
+    return False
+
+
+def _new_tree(name):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = bpy.data.materials.new(name)
+    try:
+        m.use_nodes = True
+    except Exception:
+        pass
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (600, 0)
+    return m, nt, out
+
+
+def principled(name, color, rough=0.6, metal=0.0, spec=0.5):
+    m, nt, out = _new_tree(name)
+    p = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    _setin(p, "Base Color", (color[0], color[1], color[2], 1.0))
+    _setin(p, "Roughness", rough)
+    _setin(p, "Metallic", metal)
+    _setin(p, ["Specular IOR Level", "Specular"], spec)
+    nt.links.new(p.outputs[0], out.inputs["Surface"])
+    m.diffuse_color = (color[0], color[1], color[2], 1.0)
+    MATS[name] = m
+    return m, nt, p
+
+
+def world_uv(nt):
+    """u = x*|ny| + y*|nx|, v = z  (world == asset local because the root is at identity)."""
+    g = nt.nodes.new("ShaderNodeNewGeometry")
+    sp = nt.nodes.new("ShaderNodeSeparateXYZ")
+    sn = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(g.outputs["Position"], sp.inputs[0])
+    nt.links.new(g.outputs["Normal"], sn.inputs[0])
+    ax = nt.nodes.new("ShaderNodeMath"); ax.operation = "ABSOLUTE"
+    ay = nt.nodes.new("ShaderNodeMath"); ay.operation = "ABSOLUTE"
+    nt.links.new(sn.outputs[0], ax.inputs[0])
+    nt.links.new(sn.outputs[1], ay.inputs[0])
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"
+    nt.links.new(sp.outputs[0], m1.inputs[0]); nt.links.new(ay.outputs[0], m1.inputs[1])
+    nt.links.new(sp.outputs[1], m2.inputs[0]); nt.links.new(ax.outputs[0], m2.inputs[1])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"
+    nt.links.new(m1.outputs[0], ad.inputs[0]); nt.links.new(m2.outputs[0], ad.inputs[1])
+    cmb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(ad.outputs[0], cmb.inputs[0])
+    nt.links.new(sp.outputs[2], cmb.inputs[1])
+    return cmb.outputs[0]
+
+
+def brick_material(name, c1, c2, mortar, bump=0.35):
+    m, nt, p = principled(name, c1, rough=0.85, spec=0.3)
+    vec = world_uv(nt)
+    b = nt.nodes.new("ShaderNodeTexBrick")
+    b.offset = 0.5
+    b.offset_frequency = 2
+    b.squash = 1.0
+    b.squash_frequency = 2
+    nt.links.new(vec, b.inputs["Vector"])
+    _setin(b, "Color1", (c1[0], c1[1], c1[2], 1.0))
+    _setin(b, "Color2", (c2[0], c2[1], c2[2], 1.0))
+    _setin(b, "Mortar", (mortar[0], mortar[1], mortar[2], 1.0))
+    _setin(b, "Scale", 1.0)
+    _setin(b, "Mortar Size", 0.0095)
+    _setin(b, "Mortar Smooth", 0.15)
+    _setin(b, "Bias", 0.0)
+    _setin(b, "Brick Width", 0.2127)
+    _setin(b, "Row Height", 0.0677)
+    # per-brick tone variation: noise on the same uv, multiplied into the colour
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    _setin(nz, "Scale", 9.0)
+    _setin(nz, "Detail", 2.0)
+    nt.links.new(vec, nz.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.3
+    ramp.color_ramp.elements[0].color = (0.86, 0.86, 0.86, 1.0)
+    ramp.color_ramp.elements[1].position = 0.7
+    ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    mul = nt.nodes.new("ShaderNodeVectorMath"); mul.operation = "MULTIPLY"
+    nt.links.new(b.outputs["Color"], mul.inputs[0])
+    nt.links.new(ramp.outputs["Color"], mul.inputs[1])
+    nt.links.new(mul.outputs[0], p.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.invert = True
+    _setin(bp, "Strength", bump)
+    _setin(bp, "Distance", 0.006)
+    nt.links.new(b.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def glass_material(name, tint=(0.78, 0.82, 0.82)):
+    m, nt, out = _new_tree(name)
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    _setin(tr, "Color", (tint[0], tint[1], tint[2], 1.0))
+    gl = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    _setin(gl, "Base Color", (0.01, 0.012, 0.014, 1.0))
+    _setin(gl, "Roughness", 0.04)
+    _setin(gl, ["Specular IOR Level", "Specular"], 1.0)
+    fr = nt.nodes.new("ShaderNodeFresnel")
+    _setin(fr, "IOR", 1.9)
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fr.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(gl.outputs[0], mx.inputs[2])
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    tr2 = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx2 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mx2.inputs[0])
+    nt.links.new(mx.outputs[0], mx2.inputs[1])
+    nt.links.new(tr2.outputs[0], mx2.inputs[2])
+    nt.links.new(mx2.outputs[0], out.inputs["Surface"])
+    m.diffuse_color = (0.2, 0.25, 0.28, 1.0)
+    try:
+        m.blend_method = "BLEND"
+    except Exception:
+        pass
+    MATS[name] = m
+    return m
+
+
+# colours are linear RGB; brick from P1 sunlit medians (sRGB ~166/103/88 -> linear 0.37/0.135/0.095), scaled
+# to an albedo (x0.75); samples in audit/peirce_hall/second_pass/evidence/p1/p1_colour_samples.json
+BRICK_C1 = (0.270, 0.098, 0.070)
+BRICK_C2 = (0.315, 0.118, 0.082)
+MORTAR = (0.40, 0.37, 0.33)
+brick_material("Peirce2 brick", BRICK_C1, BRICK_C2, MORTAR)
+principled("Peirce2 limestone", (0.64, 0.60, 0.52), rough=0.75, spec=0.35)
+principled("Peirce2 window frame white", (0.80, 0.80, 0.78), rough=0.45)
+glass_material("Peirce2 glass")
+principled("Peirce2 blind", (0.78, 0.76, 0.70), rough=0.7, spec=0.3)
+principled("Peirce2 roof membrane", (0.22, 0.22, 0.23), rough=0.9, spec=0.3)
+principled("Peirce2 metal grey", (0.40, 0.41, 0.42), rough=0.45, metal=0.5)
+principled("Peirce2 louvre grey", (0.50, 0.51, 0.52), rough=0.55, metal=0.2)   # P1: light-grey screen
+principled("Peirce2 door dark", (0.04, 0.04, 0.045), rough=0.5)
+principled("Peirce2 concrete", (0.42, 0.41, 0.39), rough=0.9, spec=0.3)
+principled("Peirce2 ceiling", (0.55, 0.55, 0.53), rough=0.9, spec=0.2)
+principled("Peirce2 enclosure dark", (0.06, 0.06, 0.06), rough=0.9, spec=0.2)
+principled("Peirce2 steel black", (0.025, 0.025, 0.027), rough=0.4, metal=0.6)
+
+
+# ---- geometry helpers -------------------------------------------------------------------------
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+class Acc:
+    """Accumulates polygons for one object (several materials allowed)."""
+
+    def __init__(self, name):
+        self.name = name
+        self.v, self.f, self.m, self.mats = [], [], [], []
+
+    def _mi(self, mat):
+        if mat not in self.mats:
+            self.mats.append(mat)
+        return self.mats.index(mat)
+
+    def poly(self, pts, mat, normal=None):
+        pts = [tuple(p) for p in pts]
+        if normal is not None and len(pts) >= 3:
+            # Newell normal (robust for concave polygons)
+            nx = ny = nz = 0.0
+            for i in range(len(pts)):
+                a, b = pts[i], pts[(i + 1) % len(pts)]
+                nx += (a[1] - b[1]) * (a[2] + b[2])
+                ny += (a[2] - b[2]) * (a[0] + b[0])
+                nz += (a[0] - b[0]) * (a[1] + b[1])
+            if _dot((nx, ny, nz), normal) < 0:
+                pts = list(reversed(pts))
+        base = len(self.v)
+        self.v.extend(pts)
+        self.f.append(tuple(range(base, base + len(pts))))
+        self.m.append(self._mi(mat))
+
+    def box(self, x0, x1, y0, y1, z0, z1, mat, skip=()):
+        x0, x1 = min(x0, x1), max(x0, x1)
+        y0, y1 = min(y0, y1), max(y0, y1)
+        z0, z1 = min(z0, z1), max(z0, z1)
+        if x1 - x0 < 1e-5 or y1 - y0 < 1e-5 or z1 - z0 < 1e-5:
+            return
+        P = lambda i, j, k: ((x0, x1)[i], (y0, y1)[j], (z0, z1)[k])
+        faces = {
+            "-x": ([P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)], (-1, 0, 0)),
+            "+x": ([P(1, 0, 0), P(1, 1, 0), P(1, 1, 1), P(1, 0, 1)], (1, 0, 0)),
+            "-y": ([P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)], (0, -1, 0)),
+            "+y": ([P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)], (0, 1, 0)),
+            "-z": ([P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)], (0, 0, -1)),
+            "+z": ([P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], (0, 0, 1)),
+        }
+        for k, (pts, n) in faces.items():
+            if k not in skip:
+                self.poly(pts, mat, n)
+
+    def ngon_slab(self, pts2d, z0, z1, mat_top, mat_bottom, sides_mat=None):
+        top = [(x, y, z1) for x, y in pts2d]
+        bot = [(x, y, z0) for x, y in pts2d]
+        self.poly(top, mat_top, (0, 0, 1))
+        self.poly(bot, mat_bottom, (0, 0, -1))
+        if sides_mat:
+            # outward side normals need the polygon orientation
+            area = 0.0
+            for i in range(len(pts2d)):
+                a, b = pts2d[i], pts2d[(i + 1) % len(pts2d)]
+                area += a[0] * b[1] - b[0] * a[1]
+            ccw = area > 0
+            for i in range(len(pts2d)):
+                a, b = pts2d[i], pts2d[(i + 1) % len(pts2d)]
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                n = (dy, -dx, 0) if ccw else (-dy, dx, 0)
+                self.poly([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], sides_mat, n)
+
+    def cyl(self, cx, cy, r, z0, z1, mat, n=16, cap_mat=None):
+        ring = [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+        for i in range(n):
+            a, b = ring[i], ring[(i + 1) % n]
+            mid = ((a[0] + b[0]) / 2 - cx, (a[1] + b[1]) / 2 - cy, 0)
+            self.poly([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], mat, mid)
+        self.poly([(x, y, z1) for x, y in ring], cap_mat or mat, (0, 0, 1))
+        self.poly([(x, y, z0) for x, y in ring], cap_mat or mat, (0, 0, -1))
+
+    def build(self, smooth=False):
+        me = bpy.data.meshes.new(self.name)
+        me.from_pydata(self.v, [], self.f)
+        for mn in self.mats:
+            me.materials.append(MATS[mn])
+        if self.f:
+            me.polygons.foreach_set("material_index", self.m)
+        # weld coincident vertices so shading/bevel-free boxes stay clean and the file small
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+        bm.to_mesh(me)
+        bm.free()
+        me.update()
+        ob = bpy.data.objects.new(self.name, me)
+        coll.objects.link(ob)
+        ob.parent = root
+        ob.matrix_parent_inverse.identity()
+        REPORT_DATA["created"].append({"name": self.name, "verts": len(me.vertices), "faces": len(me.polygons),
+                                        "materials": list(self.mats)})
+        return ob
+
+
+class Face:
+    """An axis-aligned outer wall face.
+    axis 'x': the face runs along x in the plane y = c; outward normal (0, n, 0).
+    axis 'y': the face runs along y in the plane x = c; outward normal (n, 0, 0).
+    Local coords: a = position along the axis (world x or y), z, d = depth inward from the outer plane."""
+
+    def __init__(self, key, axis, c, n, a0, a1, z0=0.0, z1=11.15, T=0.40):
+        self.key, self.axis, self.c, self.n = key, axis, c, n
+        self.a0, self.a1, self.z0, self.z1, self.T = a0, a1, z0, z1, T
+
+    def P(self, a, z, d):
+        if self.axis == "x":
+            return (a, self.c - self.n * d, z)
+        return (self.c - self.n * d, a, z)
+
+    @property
+    def out(self):
+        return (0, self.n, 0) if self.axis == "x" else (self.n, 0, 0)
+
+    @property
+    def inn(self):
+        o = self.out
+        return (-o[0], -o[1], -o[2])
+
+    @property
+    def along(self):
+        return (1, 0, 0) if self.axis == "x" else (0, 1, 0)
+
+    def lbox(self, acc, a0, a1, z0, z1, d0, d1, mat):
+        p0, p1 = self.P(a0, z0, d0), self.P(a1, z1, d1)
+        acc.box(p0[0], p1[0], p0[1], p1[1], p0[2], p1[2], mat)
+
+    def lquad(self, acc, a0, a1, z0, z1, d, mat, facing_out=True):
+        pts = [self.P(a0, z0, d), self.P(a1, z0, d), self.P(a1, z1, d), self.P(a0, z1, d)]
+        acc.poly(pts, mat, self.out if facing_out else self.inn)
+
+    def wall(self, acc, openings, mat="Peirce2 brick", inner_mat="Peirce2 ceiling"):
+        """openings: dicts with a0, a1, z0, z1, depth (depth < T = blind recess)."""
+        T = self.T
+        acuts = sorted(set([self.a0, self.a1] + [o["a0"] for o in openings] + [o["a1"] for o in openings]))
+        zcuts = sorted(set([self.z0, self.z1] + [o["z0"] for o in openings] + [o["z1"] for o in openings]))
+        for i in range(len(acuts) - 1):
+            for j in range(len(zcuts) - 1):
+                ua, ub, za, zb = acuts[i], acuts[i + 1], zcuts[j], zcuts[j + 1]
+                if ub - ua < 1e-6 or zb - za < 1e-6:
+                    continue
+                cu, cz = (ua + ub) / 2, (za + zb) / 2
+                hit = None
+                for o in openings:
+                    if o["a0"] < cu < o["a1"] and o["z0"] < cz < o["z1"]:
+                        hit = o
+                        break
+                if hit is None:
+                    self.lquad(acc, ua, ub, za, zb, 0.0, mat, True)
+                    self.lquad(acc, ua, ub, za, zb, T, inner_mat, False)
+                elif hit["depth"] < T - 1e-6:
+                    self.lquad(acc, ua, ub, za, zb, hit["depth"], mat, True)
+                    self.lquad(acc, ua, ub, za, zb, T, inner_mat, False)
+        al = self.along
+        for o in openings:
+            dep = o["depth"]
+            a0, a1, z0, z1 = o["a0"], o["a1"], o["z0"], o["z1"]
+            rv = o.get("reveal_mat", mat)
+            # jambs (normals point into the opening)
+            acc.poly([self.P(a0, z0, 0), self.P(a0, z0, dep), self.P(a0, z1, dep), self.P(a0, z1, 0)], rv, al)
+            acc.poly([self.P(a1, z0, 0), self.P(a1, z0, dep), self.P(a1, z1, dep), self.P(a1, z1, 0)], rv,
+                     (-al[0], -al[1], -al[2]))
+            # head (normal down) and sill (normal up)
+            acc.poly([self.P(a0, z1, 0), self.P(a1, z1, 0), self.P(a1, z1, dep), self.P(a0, z1, dep)], rv, (0, 0, -1))
+            if z0 > self.z0 + 1e-6:
+                acc.poly([self.P(a0, z0, 0), self.P(a1, z0, 0), self.P(a1, z0, dep), self.P(a0, z0, dep)], rv, (0, 0, 1))
+
+
+# window detail constants
+FD0, FD1 = 0.10, 0.17      # frame depth range behind the outer face
+FW = 0.07                  # frame member width
+MW = 0.024                 # muntin width
+GLASS_D = 0.142            # inside the lower-sash members (0.13..0.17): no member face coincides with the glass
+BLIND_D = 0.25
+
+
+def muntins(face, acc, a0, a1, z0, z1, nx, ny, d0, d1):
+    for i in range(1, nx):
+        a = a0 + (a1 - a0) * i / nx
+        face.lbox(acc, a - MW / 2, a + MW / 2, z0, z1, d0, d1, "Peirce2 window frame white")
+    for j in range(1, ny):
+        z = z0 + (z1 - z0) * j / ny
+        face.lbox(acc, a0, a1, z - MW / 2, z + MW / 2, d0 + 0.003, d1 - 0.003, "Peirce2 window frame white")  # 3 mm shallower: no coincident faces at the crossings
+
+
+def stone_sill(face, acc, a0, a1, z0, proj=0.06, h=0.09, top=0.025):
+    face.lbox(acc, a0 - 0.06, a1 + 0.06, z0 - h, z0 + top, -proj, FD0, "Peirce2 limestone")
+
+
+def double_hung(face, acc, ac, w, z0, z1, upper=(3, 2), lower=(3, 2), split=0.5, blind=0.0, upper_louvre=False):
+    """White double-hung window in a through opening a0..a1 x z0..z1 (frame starts above the stone sill)."""
+    a0, a1 = ac - w / 2, ac + w / 2
+    zb = z0 + 0.025                     # sill top
+    W = "Peirce2 window frame white"
+    face.lbox(acc, a0 + FW, a1 - FW, z1 - FW, z1, FD0, FD1, W)    # head between the jambs (no coincident corner faces)
+    face.lbox(acc, a0, a0 + FW, zb, z1, FD0, FD1, W)              # jambs, full height
+    face.lbox(acc, a1 - FW, a1, zb, z1, FD0, FD1, W)
+    face.lbox(acc, a0 + FW, a1 - FW, zb, zb + FW, FD0, FD1, W)    # bottom rail
+    ia0, ia1, iz0, iz1 = a0 + FW, a1 - FW, zb + FW, z1 - FW
+    zm = iz0 + (iz1 - iz0) * split
+    face.lbox(acc, ia0, ia1, zm - 0.03, zm + 0.03, FD0 - 0.01, FD1, W)   # meeting rail
+    # sash stiles (thin) give the double-hung read
+    for k, (zz0, zz1, grid, dd) in enumerate(((zm + 0.03, iz1, upper, (FD0 - 0.005, FD0 + 0.035)),
+                                              (iz0, zm - 0.03, lower, (FD0 + 0.03, FD1)))):
+        face.lbox(acc, ia0, ia0 + 0.035, zz0, zz1, dd[0], dd[1], W)
+        face.lbox(acc, ia1 - 0.035, ia1, zz0, zz1, dd[0], dd[1], W)
+        if k == 0 and upper_louvre:
+            # P1: one west ground window has a white louvred panel in the upper sash
+            louvre_strips(face, acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, pitch=0.06, depth=0.04, rise=0.035,
+                          d0=dd[0], mat=W)
+            face.lquad(acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, GLASS_D + 0.01, W, True)
+        else:
+            muntins(face, acc, ia0 + 0.035, ia1 - 0.035, zz0, zz1, grid[0], grid[1], dd[0] + 0.005, dd[1] - 0.005)
+    face.lquad(acc, ia0, ia1, iz0, iz1, GLASS_D, "Peirce2 glass", True)
+    if blind > 0.0:
+        drop = max(0.08, (iz1 - iz0) * min(1.0, blind))
+        face.lquad(acc, ia0, ia1, iz1 - drop, iz1, BLIND_D, "Peirce2 blind", True)
+        face.lbox(acc, ia0, ia1, iz1 - drop - 0.03, iz1 - drop, BLIND_D - 0.01, BLIND_D + 0.01, "Peirce2 blind")
+    stone_sill(face, acc, a0, a1, z0)
+
+
+def blind_panel(face, acc, ac, w, z0, z1):
+    """Recessed blind brick panel (the opening itself is cut 0.10 deep by Face.wall) with a stone sill."""
+    face.lbox(acc, ac - w / 2 - 0.06, ac + w / 2 + 0.06, z0 - 0.09, z0 + 0.025, -0.06, 0.10, "Peirce2 limestone")
+
+
+def louvre_strips(face, acc, a0, a1, z0, z1, pitch=0.10, depth=0.08, rise=0.06, d0=0.0, mat="Peirce2 louvre grey"):
+    n = max(1, int((z1 - z0) / pitch))
+    for k in range(n):
+        z = z0 + k * pitch
+        p = [face.P(a0, z, d0), face.P(a1, z, d0), face.P(a1, z + rise, d0 + depth), face.P(a0, z + rise, d0 + depth)]
+        # outward-and-up facing slat
+        o = face.out
+        acc.poly(p, mat, (o[0], o[1], 1.0))
+
+
+def door_with_louvre(face, acc, ac, w, z_door, z_top):
+    a0, a1 = ac - w / 2, ac + w / 2
+    W = "Peirce2 window frame white"
+    face.lbox(acc, a0 + FW, a1 - FW, z_top - FW, z_top, FD0, FD1, W)
+    face.lbox(acc, a0, a0 + FW, 0.0, z_top, FD0, FD1, W)
+    face.lbox(acc, a1 - FW, a1, 0.0, z_top, FD0, FD1, W)
+    face.lbox(acc, a0 + FW, a1 - FW, z_door, z_door + FW, FD0, FD1, W)          # transom bar
+    face.lbox(acc, a0 + FW, a1 - FW, 0.0, z_door, FD0 + 0.03, FD1, "Peirce2 door dark")
+    face.lbox(acc, a0 + FW + 0.06, a1 - FW - 0.06, 0.95, 1.05, FD0 + 0.015, FD0 + 0.03, "Peirce2 metal grey")  # push bar
+    louvre_strips(face, acc, a0 + FW, a1 - FW, z_door + FW, z_top - FW, pitch=0.08, depth=0.07, rise=0.05,
+                  d0=FD0, mat=W)
+    face.lquad(acc, a0 + FW, a1 - FW, z_door + FW, z_top - FW, FD1, "Peirce2 enclosure dark", True)
+
+
+def bar(acc, p0, p1, r, mat):
+    """Square-section bar between two points (for fence braces)."""
+    d = _sub(p1, p0)
+    L = math.sqrt(_dot(d, d))
+    if L < 1e-6:
+        return
+    u = (d[0] / L, d[1] / L, d[2] / L)
+    ref = (0, 0, 1) if abs(u[2]) < 0.9 else (1, 0, 0)
+    a = _cross(u, ref)
+    la = math.sqrt(_dot(a, a)); a = (a[0] / la * r, a[1] / la * r, a[2] / la * r)
+    b = _cross(u, a)
+    lb = math.sqrt(_dot(b, b)); b = (b[0] / lb * r, b[1] / lb * r, b[2] / lb * r)
+    corners = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    ring0 = [(p0[0] + s * a[0] + t * b[0], p0[1] + s * a[1] + t * b[1], p0[2] + s * a[2] + t * b[2]) for s, t in corners]
+    ring1 = [(p1[0] + s * a[0] + t * b[0], p1[1] + s * a[1] + t * b[1], p1[2] + s * a[2] + t * b[2]) for s, t in corners]
+    for i in range(4):
+        j = (i + 1) % 4
+        mid = tuple((ring0[i][k] + ring0[j][k]) / 2 - p0[k] for k in range(3))
+        acc.poly([ring0[i], ring0[j], ring1[j], ring1[i]], mat, mid)
+
+
+# ---- 3. evidence-based schedule ----------------------------------------------------------------
+T = 0.40
+ZTOP = 11.15            # wall top under the coping
+COP0, COP1 = 11.15, 11.40   # LiDAR coping top 11.35-11.45
+ROOF = 10.81            # LiDAR roof membrane 10.81-10.85
+LOWZ = 3.10             # LiDAR low-zone top
+WIN_W = 1.00
+PITCH = 1.54            # P1 bay pitch inside a group
+BASE_H = 0.62           # P1 pale base band (window sills sit inside it)
+
+ROWS = {                # (z0, z1, depth) of the wall opening
+    "dh_g": (0.20, 2.00, T), "dh_g_louvre": (0.20, 2.00, T), "door": (0.0, 2.60, T),
+    "blind": (3.70, 6.60, 0.10), "blind_s": (4.60, 6.60, 0.10),
+    "dh_m": (4.00, 6.60, T), "dh_t": (8.40, 10.00, T),
+}
+
+FACES = {
+    "N": Face("N", "x", 12.71, +1, -19.65, 19.63),
+    "E": Face("E", "y", 19.63, +1, -6.50, 12.71),
+    "NotchN": Face("NotchN", "x", -6.50, -1, 3.74 - T, 19.63),
+    "WingE": Face("WingE", "y", 3.74, +1, -12.71, -6.50 + T),
+    "WingS": Face("WingS", "x", -12.71, -1, -3.50, 3.74),
+    "WingW": Face("WingW", "y", -3.50, -1, -12.71, -9.00 + T),
+    "ProjS": Face("ProjS", "x", -9.00, -1, -10.00, -3.50 + T),
+    "ProjW": Face("ProjW", "y", -10.00, -1, -9.00, -7.00 + T),
+    "MainS": Face("MainS", "x", -7.00, -1, -19.65, -10.00 + T),
+    "W": Face("W", "y", -19.65, -1, -7.00, 12.71),
+}
+# ends that are concave corners were extended by T (inner faces close); convex ends get the coping overhang
+CONCAVE = {"NotchN": (True, False), "WingE": (False, True), "WingW": (False, True), "ProjS": (False, True),
+           "ProjW": (False, True), "MainS": (False, True)}
+IN_LOW_ZONE = {"WingW", "ProjS", "ProjW", "MainS"}   # lower 3.1 m of these faces is inside the low enclosure
+# base band ends (start, end extension): at convex corners the x-axis face runs 3 cm past the corner so the corner
+# is closed; at concave corners the band stops at the other wall's outer face (r01: band ends buried in the walls
+# left same-facing coincident faces)
+BAND_EXT = {"N": (0.03, 0.03), "NotchN": (-T, 0.03), "WingS": (0.0, 0.03), "WingE": (0.0, -(T + 0.03))}
+
+
+def group(c, n=3, p=PITCH):
+    return [round(c + (i - (n - 1) / 2) * p, 3) for i in range(n)]
+
+
+SCHED = []      # (face, centre a, kind, source tag)
+for gi, gc in enumerate((8.7, 3.2, -2.35)):                       # west: P1
+    for b in group(gc):
+        SCHED.append(("W", b, "dh_g_louvre" if abs(b - 7.16) < 0.05 else "dh_g", "P1"))
+        SCHED.append(("W", b, "blind_s" if gi == 2 else "blind", "P1"))
+        SCHED.append(("W", b, "dh_t", "P1"))
+for gc, p, tag in ((-15.0, 1.5, "PS-SIGN"), (-9.5, PITCH, "E:PS-SIGN"), (9.5, PITCH, "SC-SV"), (15.3, PITCH, "SC-SV")):
+    for b in group(gc, 3, p):                                      # north
+        SCHED.append(("N", b, "door" if abs(b + 16.5) < 0.05 else "dh_g", tag))
+        SCHED.append(("N", b, "blind", tag))
+        SCHED.append(("N", b, "dh_t", tag))
+for gc, tag in ((8.7, "SC-SV"), (3.2, "A"), (-2.35, "A")):          # east
+    for b in group(gc):
+        SCHED.append(("E", b, "dh_g", tag))
+        SCHED.append(("E", b, "dh_m", tag))
+        SCHED.append(("E", b, "dh_t", tag))
+for b in (6.2, 7.8, 9.4, 11.0, 14.0, 15.65, 17.3):                 # notch north wall: aerial
+    for k in ("dh_g", "blind", "dh_t"):
+        SCHED.append(("NotchN", b, k, "AER"))
+for k in ("dh_g", "blind", "dh_t"):
+    SCHED.append(("WingE", -9.6, k, "A"))
+    for b in group(0.12):
+        SCHED.append(("WingS", b, k, "A"))
+for k in ("blind", "dh_t"):                                         # faces rising above the low zone
+    SCHED.append(("WingW", -10.85, k, "A"))
+    for b in (-7.52, -5.98):
+        SCHED.append(("ProjS", b, k, "A"))
+    for b in (-16.6, -14.6, -12.6):
+        SCHED.append(("MainS", b, k, "AER"))
+
+
+def _stable(s):
+    h = 2166136261
+    for ch in s:
+        h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+BLIND_LEVELS = [0.0, 0.0, 0.0, 0.18, 0.3, 0.45, 0.0, 0.62, 0.25, 0.85, 0.0, 0.38]
+
+
+def blind_for(face_key, a, kind):
+    if face_key == "NotchN" and kind == "dh_t" and 4.4 < a < 11.8:
+        return 1.0            # closed: the interior third-floor mural hangs behind these windows
+    return BLIND_LEVELS[_stable("%s|%.2f|%s" % (face_key, a, kind)) % len(BLIND_LEVELS)]
+
+
+openings = {k: [] for k in FACES}
+for fk, a, kind, tag in SCHED:
+    z0, z1, dep = ROWS[kind]
+    openings[fk].append({"a0": a - WIN_W / 2, "a1": a + WIN_W / 2, "z0": z0, "z1": z1, "depth": dep,
+                         "kind": kind, "a": a, "tag": tag})
+
+coping = Acc("Peirce2 limestone coping (LiDAR top 11.40)")
+base = Acc("Peirce2 pale base band (P1)")
+for fk, face in FACES.items():
+    wall = Acc("Peirce2 wall %s" % fk)
+    face.wall(wall, openings[fk])
+    wall.build()
+    win = Acc("Peirce2 openings %s" % fk)
+    for o in openings[fk]:
+        kind, a = o["kind"], o["a"]
+        bl = blind_for(fk, a, kind)
+        if kind in ("dh_g", "dh_g_louvre"):
+            double_hung(face, win, a, WIN_W, o["z0"], o["z1"], upper=(3, 2), lower=(1, 1), blind=bl,
+                        upper_louvre=(kind == "dh_g_louvre"))
+        elif kind == "dh_t":
+            double_hung(face, win, a, WIN_W, o["z0"], o["z1"], upper=(3, 2), lower=(3, 2), blind=bl)
+        elif kind == "dh_m":
+            double_hung(face, win, a, WIN_W, o["z0"], o["z1"], upper=(3, 3), lower=(3, 3), blind=bl)
+        elif kind in ("blind", "blind_s"):
+            blind_panel(face, win, a, WIN_W, o["z0"], o["z1"])
+        elif kind == "door":
+            door_with_louvre(face, win, a, WIN_W, 2.05, o["z1"])
+    if win.f:
+        win.build()
+    if fk not in IN_LOW_ZONE:
+        cuts = sorted((o["a0"], o["a1"], o["z0"]) for o in openings[fk] if o["z0"] < BASE_H)
+        ext0, ext1 = BAND_EXT.get(fk, (0.0, 0.0))
+        s, e = face.a0 - ext0, face.a1 + ext1
+        for c_a0, c_a1, c_z0 in cuts + [(e, e, 0.0)]:
+            if c_a0 - s > 1e-4:
+                face.lbox(base, s, c_a0, 0.0, BASE_H, -0.03, 0.0, "Peirce2 limestone")
+            if c_a1 > c_a0 and c_z0 - 0.09 > 0.02:
+                face.lbox(base, c_a0, c_a1, 0.0, c_z0 - 0.09, -0.03, 0.0, "Peirce2 limestone")  # under the sill
+            s = max(s, c_a1)
+base.build()
+
+# ---- roof (inner outline, slab overlaps the walls by 2 cm) ----------------------------------------
+OUTER = [(-19.65, 12.71), (19.63, 12.71), (19.63, -6.50), (3.74, -6.50), (3.74, -12.71), (-3.50, -12.71),
+         (-3.50, -9.00), (-10.00, -9.00), (-10.00, -7.00), (-19.65, -7.00)]
+INSET_SIGN = [(1, -1), (-1, -1), (-1, 1), (-1, 1), (-1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+
+
+def inset_outline(t):
+    return [(x + sx * t, y + sy * t) for (x, y), (sx, sy) in zip(OUTER, INSET_SIGN)]
+
+
+def ring_slab(acc, outer, inner, z0, z1, mat):
+    """Mitred ring between two parallel outlines: one closed solid, no overlapping boxes at the corners."""
+    n = len(outer)
+    area = sum(outer[i][0] * outer[(i + 1) % n][1] - outer[(i + 1) % n][0] * outer[i][1] for i in range(n))
+    for i in range(n):
+        j = (i + 1) % n
+        o0, o1, i0, i1 = outer[i], outer[j], inner[i], inner[j]
+        acc.poly([(o0[0], o0[1], z1), (o1[0], o1[1], z1), (i1[0], i1[1], z1), (i0[0], i0[1], z1)], mat, (0, 0, 1))
+        acc.poly([(o0[0], o0[1], z0), (o1[0], o1[1], z0), (i1[0], i1[1], z0), (i0[0], i0[1], z0)], mat, (0, 0, -1))
+        dx, dy = o1[0] - o0[0], o1[1] - o0[1]
+        nout = (dy, -dx, 0.0) if area > 0 else (-dy, dx, 0.0)
+        acc.poly([(o0[0], o0[1], z0), (o1[0], o1[1], z0), (o1[0], o1[1], z1), (o0[0], o0[1], z1)], mat, nout)
+        acc.poly([(i0[0], i0[1], z0), (i1[0], i1[1], z0), (i1[0], i1[1], z1), (i0[0], i0[1], z1)], mat,
+                 (-nout[0], -nout[1], 0.0))
+
+
+# coping: one mitred ring 4 cm proud of the wall face, 4 cm past the inner wall face (r01 per-face boxes
+# overlapped at the convex corners and rendered as black squares)
+ring_slab(coping, inset_outline(-0.04), inset_outline(T + 0.04), COP0, COP1, "Peirce2 limestone")
+coping.build()
+
+roof = Acc("Peirce2 roof slab and membrane (LiDAR 10.81)")
+roof.ngon_slab(inset_outline(T - 0.02), ROOF - 0.21, ROOF, "Peirce2 roof membrane", "Peirce2 ceiling")
+roof.build()
+
+units = Acc("Peirce2 roof units (LiDAR max-z cells)")
+units.box(-14.0, -12.5, 8.2, 9.8, ROOF, 12.30, "Peirce2 metal grey")
+units.cyl(-13.25, 9.0, 0.36, 12.30, 12.84, "Peirce2 metal grey")
+units.box(-14.1, -12.4, 8.1, 9.9, ROOF, ROOF + 0.15, "Peirce2 concrete")          # curb
+units.box(4.0, 5.0, 8.5, 9.5, ROOF, 11.55, "Peirce2 metal grey")
+units.box(3.92, 5.08, 8.42, 9.58, ROOF, ROOF + 0.12, "Peirce2 concrete")
+units.cyl(-12.0, -2.25, 0.18, ROOF, 12.65, "Peirce2 metal grey")
+units.cyl(-12.0, -2.25, 0.26, 12.55, 12.62, "Peirce2 metal grey")                 # rain cap
+units.build()
+
+# ---- low zone: one-storey screened enclosure (LiDAR 3.1 m, 3.5 m at the south edge; P1 screen) -----
+LOWPOLY = [(-19.65, -7.00), (-10.00, -7.00), (-10.00, -9.00), (-3.50, -9.00), (-3.50, -12.71), (-18.80, -12.71),
+           (-18.80, -11.97), (-19.65, -11.97)]
+low = Acc("Peirce2 low service enclosure (LiDAR 3.1 m)")
+low.ngon_slab(LOWPOLY, LOWZ - 0.15, LOWZ, "Peirce2 roof membrane", "Peirce2 enclosure dark")
+low.ngon_slab(LOWPOLY, 0.0, 0.02, "Peirce2 concrete", "Peirce2 concrete")
+low.box(-19.72, -19.48, -11.52, -7.60, 2.80, LOWZ + 0.02, "Peirce2 metal grey")        # west fascia
+# no two boxes share a same-facing face (coincident same-facing faces render black in Cycles: r01 coplanar check)
+low.box(-19.72, -19.10, -7.60, -7.00, 0.0, LOWZ + 0.02, "Peirce2 limestone")           # pale pier (P1), 2 cm over the deck
+low.box(-19.65, -19.05, -11.97, -11.52, 0.0, 3.38, "Peirce2 brick")                    # SW pier (under its coping)
+low.box(-18.80, -18.45, -12.71, -11.97, 0.0, 3.38, "Peirce2 brick")                    # jog wall (under its coping)
+low.box(-18.45, -3.50, -12.71, -12.41, 0.0, 3.38, "Peirce2 brick")                     # south wall (starts at the jog)
+low.box(-18.84, -3.50, -12.75, -12.37, 3.38, 3.50, "Peirce2 limestone")                # its coping
+low.box(-18.84, -18.41, -12.37, -12.01, 3.38, 3.50, "Peirce2 limestone")               # jog coping
+low.box(-19.69, -18.41, -12.01, -11.48, 3.38, 3.50, "Peirce2 limestone")               # SW pier coping
+low.build()
+
+scr = Acc("Peirce2 low enclosure louvre screen (P1)")
+lowW = Face("LowW", "y", -19.60, -1, -11.52, -7.60)
+# P1: light-grey blades fill the opening up to the fascia. The blades overlap (rise > pitch) so the screen reads solid
+# at eye level; a grey back plate stops the dark enclosure showing through from above (r01: open slats and a 0.28 m
+# black band under the fascia read as dark stripes). The top rail is recessed from the post faces (no coincident faces).
+louvre_strips(lowW, scr, -11.52, -7.60, 0.15, 2.76, pitch=0.10, depth=0.08, rise=0.12, d0=0.0)
+lowW.lquad(scr, -11.52, -7.60, 0.15, 2.80, 0.11, "Peirce2 metal grey", True)
+for a in (-11.52, -9.56, -7.60):
+    lowW.lbox(scr, a - 0.05, a + 0.05, 0.0, 2.80, -0.02, 0.12, "Peirce2 metal grey")
+lowW.lbox(scr, -11.52, -7.60, 2.74, 2.80, -0.005, 0.105, "Peirce2 metal grey")
+lowW.lbox(scr, -11.52, -7.60, 0.0, 0.15, 0.0, 0.20, "Peirce2 concrete")
+scr.build()
+
+fence = Acc("Peirce2 black steel fence and gate (P1)")
+FX = -19.72          # just in front of the screen (keeps the asset inside the GIS outline +10 cm)
+for y in (-7.75, -9.60, -11.45):
+    fence.box(FX - 0.035, FX + 0.035, y - 0.035, y + 0.035, 0.0, 1.50, "Peirce2 steel black")
+for z in (0.12, 1.38):
+    fence.box(FX - 0.02, FX + 0.02, -11.45, -7.75, z, z + 0.04, "Peirce2 steel black")
+bar(fence, (FX, -9.65, 0.18), (FX, -11.40, 1.36), 0.018, "Peirce2 steel black")         # gate brace
+bar(fence, (FX, -7.80, 0.18), (FX, -9.55, 1.36), 0.018, "Peirce2 steel black")
+fence.build()
+
+notch = Acc("Peirce2 notch low element (LiDAR 0.85-0.9 m)")
+notch.box(6.0, 12.0, -9.5, -7.25, 0.0, 0.88, "Peirce2 concrete")
+notch.build()
+
+
+# ---- 4. interior conflicts with the new envelope (visible-defect exception, brief 1.6) -------------
+from mathutils import Matrix, Vector
+
+TIN = T - 0.03   # containment tolerance: objects may reach 3 cm into the 0.40 m wall
+INNER_RECTS = [
+    (-19.65 + TIN, 19.63 - TIN, -6.50 + TIN, 12.71 - TIN),     # main block
+    (-19.65 + TIN, 3.74 - TIN, -7.00 + TIN, -6.50 + TIN),      # west part reaches y -7.0
+    (-10.00 + TIN, 3.74 - TIN, -9.00 + TIN, -7.00 + TIN),      # projection + wing
+    (-3.50 + TIN, 3.74 - TIN, -12.71 + TIN, -9.00 + TIN),      # wing
+]
+
+
+def _inside(x, y):
+    return any(r[0] - 1e-6 <= x <= r[1] + 1e-6 and r[2] - 1e-6 <= y <= r[3] + 1e-6 for r in INNER_RECTS)
+
+
+def world_bbox(ob):
+    if ob.type != "MESH" or not ob.data.vertices:
+        p = ob.matrix_world.translation
+        return (p.x, p.x, p.y, p.y, p.z, p.z)
+    cs = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+    return (min(c.x for c in cs), max(c.x for c in cs), min(c.y for c in cs), max(c.y for c in cs),
+            min(c.z for c in cs), max(c.z for c in cs))
+
+
+# 4a. floor plates -> new inner outline (inset 0.38, 2 cm into the walls so no light leaks)
+PLATE_OUTLINE = inset_outline(T - 0.02)
+for ob in list(interior_objs):
+    if ob.type == "MESH" and ob.name.startswith("Interior floor") and "GIS footprint" in ob.name:
+        bb = world_bbox(ob)
+        zw = bb[4]
+        inv = ob.matrix_world.inverted()
+        verts = [tuple(inv @ Vector((x, y, zw))) for x, y in PLATE_OUTLINE]
+        area = sum(PLATE_OUTLINE[i][0] * PLATE_OUTLINE[(i + 1) % len(PLATE_OUTLINE)][1]
+                   - PLATE_OUTLINE[(i + 1) % len(PLATE_OUTLINE)][0] * PLATE_OUTLINE[i][1]
+                   for i in range(len(PLATE_OUTLINE)))
+        face = list(range(len(verts))) if area > 0 else list(reversed(range(len(verts))))
+        old = ob.data
+        me = bpy.data.meshes.new(old.name + " (Peirce2 inner outline)")
+        me.from_pydata(verts, [], [face])
+        for m in old.materials:
+            me.materials.append(m)
+        me.update()
+        ob.data = me
+        REPORT_DATA["interior_reshaped"].append({"name": ob.name, "z": round(zw, 3), "old_bbox": [round(v, 3) for v in bb],
+                                                 "reason": "full GIS-footprint plate floated over the low zone and crossed the new walls"})
+
+# 4b. third-floor mural sat inside the new notch-wall thickness (y -6.36..-6.12): move 0.45 m north
+MURAL_DY = 0.45
+mural = [o for o in interior_objs if o.name.startswith("Third-floor mural")]
+mural_set = set(mural)
+for ob in mural:
+    if ob.parent in mural_set:
+        continue      # moves with its parent
+    ob.matrix_world = Matrix.Translation((0.0, MURAL_DY, 0.0)) @ ob.matrix_world
+    REPORT_DATA["interior_moved"].append({"name": ob.name, "dy": MURAL_DY,
+                                          "reason": "inside the new 0.40 m notch north wall"})
+bpy.context.view_layer.update()
+
+# 4c. hide (do not delete) interior objects that would stick out of the new envelope
+for ob in sorted(interior_objs, key=lambda o: o.name):
+    if ob.name.startswith("Interior floor") and "GIS footprint" in ob.name:
+        continue
+    if ob.type not in ("MESH", "CURVE", "FONT", "SURFACE", "META"):
+        continue
+    x0, x1, y0, y1, z0, z1 = world_bbox(ob)
+    pts = [(x, y) for x in (x0, (x0 + x1) / 2, x1) for y in (y0, (y0 + y1) / 2, y1)]
+    bad = [p for p in pts if not _inside(*p)]
+    above = z1 > ROOF - 0.21 + 1e-3
+    if bad or above:
+        ob.hide_render = True
+        # eye-hide (hide_set) instead of hide_viewport: hide_viewport drops the object from the depsgraph, so after
+        # a fresh open its runtime world matrix is identity (bbox at the origin, z -1.375) and sp_render's
+        # bbox-based ground plane sank below the building
+        try:
+            ob.hide_set(True)
+        except RuntimeError as exc:
+            ob.hide_viewport = True
+            REPORT_DATA["notes"].append("hide_set failed for %s (%r): used hide_viewport" % (ob.name, exc))
+        ob["peirce2_hidden_reason"] = "outside the second-pass envelope" if bad else "above the roof slab"
+        REPORT_DATA["interior_hidden"].append({"name": ob.name, "bbox": [round(v, 3) for v in (x0, x1, y0, y1, z0, z1)],
+                                               "reason": ob["peirce2_hidden_reason"]})
+
+# ---- 5. portability, save, report ---------------------------------------------------------------
+for sc in bpy.data.scenes:
+    if sc.render.filepath != "//":
+        REPORT_DATA["notes"].append("scene %s render.filepath %r -> '//'" % (sc.name, sc.render.filepath))
+        sc.render.filepath = "//"
+
+ext_imgs = []
+for img in bpy.data.images:
+    if img.source in ("FILE", "SEQUENCE", "MOVIE") and img.packed_file is None and img.filepath:
+        ext_imgs.append((img.name, img.filepath))
+REPORT_DATA["external_images_before_purge"] = ext_imgs
+
+try:
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+except Exception as exc:
+    REPORT_DATA["notes"].append("orphans_purge failed: %r" % (exc,))
+
+no_mat = [o.name for o in coll_objects_recursive(coll)
+          if o.type == "MESH" and (len(o.data.materials) == 0 or all(m is None for m in o.data.materials))]
+REPORT_DATA["mesh_objects_without_material"] = no_mat
+
+xs, ys, zs = [], [], []
+for o in coll.objects:
+    if o.name.startswith("Peirce2") and o.type == "MESH":
+        bb = world_bbox(o)
+        xs += [bb[0], bb[1]]; ys += [bb[2], bb[3]]; zs += [bb[4], bb[5]]
+REPORT_DATA["exterior_bbox"] = [round(min(xs), 3), round(max(xs), 3), round(min(ys), 3), round(max(ys), 3),
+                                round(min(zs), 3), round(max(zs), 3)]
+REPORT_DATA["root_matrix_identity"] = all(abs(root.matrix_world[i][j] - (1.0 if i == j else 0.0)) < 1e-6
+                                          for i in range(4) for j in range(4))
+REPORT_DATA["counts"] = {"objects_total": len(coll_objects_recursive(coll)),
+                         "interior_kept": len(interior_objs),
+                         "interior_hidden": len(REPORT_DATA["interior_hidden"]),
+                         "new_exterior_objects": len(REPORT_DATA["created"]),
+                         "openings": {k: len(v) for k, v in openings.items()}}
+REPORT_DATA["schedule"] = [{"face": f, "a": a, "kind": k, "source": t} for f, a, k, t in SCHED]
+
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
+REPORT_DATA["out"] = OUT
+REPORT_DATA["out_sha256"] = sha256(OUT)
+REPORT_DATA["out_bytes"] = os.path.getsize(OUT)
+os.makedirs(os.path.dirname(REPORT), exist_ok=True)
+with open(REPORT, "w", encoding="utf-8") as f:
+    json.dump(REPORT_DATA, f, indent=1)
+print("PEIRCE2_BUILD_OK", OUT, REPORT_DATA["out_sha256"], REPORT_DATA["counts"])

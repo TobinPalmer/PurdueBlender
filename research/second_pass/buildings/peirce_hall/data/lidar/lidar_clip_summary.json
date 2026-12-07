@@ -1,0 +1,39 @@
+{
+ "source_tile": "in2018_29951885_12",
+ "source_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+ "acquisition_date_from_state_index": "2018-04-20",
+ "provider": "IndianaMap / Indiana Statewide LiDAR 2018 (QL2), public S3 COPC",
+ "crs": "EPSG:2968 NAD83(HARN) / Indiana West (ftUS) + NAVD88 height Geoid12B (ftUS)",
+ "clip_box_local_m": {
+  "x": [
+   -40,
+   45
+  ],
+  "y": [
+   -30,
+   40
+  ]
+ },
+ "clip_bounds_ftUS": [
+  [
+   2999468.1888444796,
+   1886057.143804443
+  ],
+  [
+   2999747.65035947,
+   1886287.3319865682
+  ]
+ ],
+ "method": "copc_http_range_query",
+ "http_error": null,
+ "point_count": 26506,
+ "classes": {
+  "1": 17568,
+  "2": 8791,
+  "7": 147
+ },
+ "clip_file": "in2018_29951885_12.peirce_hall_clip.laz",
+ "clip_sha256": "e241dc99f51e56718b76fac862d373dfb9da1659ddc8bff6da732201b39e4562",
+ "clip_bytes": 162344,
+ "retrieved_utc": "2026-12-07T08:02:39Z"
+}

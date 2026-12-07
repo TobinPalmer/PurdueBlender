@@ -1,0 +1,825 @@
+{
+ "faces": 28065,
+ "hits_total": 38,
+ "hits_exterior": 18,
+ "exterior_by_object_pair": {
+  "Peirce2 low service enclosure (LiDAR 3.1 m)": {
+   "count": 4,
+   "area_m2": 5.344
+  },
+  "Peirce2 roof units (LiDAR max-z cells)": {
+   "count": 2,
+   "area_m2": 3.4
+  },
+  "Peirce2 low enclosure louvre screen (P1) | Peirce2 low service enclosure (LiDAR 3.1 m)": {
+   "count": 6,
+   "area_m2": 0.84
+  },
+  "Peirce2 low enclosure louvre screen (P1)": {
+   "count": 6,
+   "area_m2": 0.046
+  }
+ },
+ "exterior_hits": [
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low service enclosure (LiDAR 3.1 m)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 brick"
+   ],
+   "area_m2": 4.485,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -10.975,
+    -12.56,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 roof units (LiDAR max-z cells)",
+    "Peirce2 roof units (LiDAR max-z cells)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 2.4,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -13.25,
+    9.0,
+    10.81
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 roof units (LiDAR max-z cells)",
+    "Peirce2 roof units (LiDAR max-z cells)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 1.0,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    4.5,
+    9.0,
+    10.81
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 0.784,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.5,
+    -9.56,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low service enclosure (LiDAR 3.1 m)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 limestone"
+   ],
+   "area_m2": 0.33,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.375,
+    -7.3,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low service enclosure (LiDAR 3.1 m)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 brick"
+   ],
+   "area_m2": 0.27,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.35,
+    -11.745,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low service enclosure (LiDAR 3.1 m)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 brick"
+   ],
+   "area_m2": 0.259,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -18.625,
+    -12.34,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.014,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.55,
+    -11.52,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.014,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.55,
+    -9.56,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 concrete",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.014,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.55,
+    -7.6,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 0.012,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.54,
+    -9.56,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.011,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -19.55,
+    -9.56,
+    2.8
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 limestone",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.007,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.55,
+    -7.575,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low service enclosure (LiDAR 3.1 m)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 brick",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.007,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.55,
+    -11.545,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 0.006,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.54,
+    -11.495,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 concrete"
+   ],
+   "area_m2": 0.006,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -19.54,
+    -7.625,
+    -0.0
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.0055,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -19.55,
+    -11.495,
+    2.8
+   ]
+  },
+  {
+   "objects": [
+    "Peirce2 low enclosure louvre screen (P1)",
+    "Peirce2 low enclosure louvre screen (P1)"
+   ],
+   "materials": [
+    "Peirce2 metal grey",
+    "Peirce2 metal grey"
+   ],
+   "area_m2": 0.0055,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -19.55,
+    -7.625,
+    2.8
+   ]
+  }
+ ],
+ "interior_only_hits_sample": [
+  {
+   "objects": [
+    "Interior 1 west spine east partition segment 1",
+    "Interior 1 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    3.1
+   ]
+  },
+  {
+   "objects": [
+    "Interior 1 west spine east partition segment 2",
+    "Interior 1 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    3.1
+   ]
+  },
+  {
+   "objects": [
+    "Interior 1 west spine east partition segment 1",
+    "Interior 1 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    0.35
+   ]
+  },
+  {
+   "objects": [
+    "Interior 1 west spine east partition segment 2",
+    "Interior 1 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    0.35
+   ]
+  },
+  {
+   "objects": [
+    "Interior 2 west spine east partition segment 1",
+    "Interior 2 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    3.95
+   ]
+  },
+  {
+   "objects": [
+    "Interior 2 west spine east partition segment 2",
+    "Interior 2 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    3.95
+   ]
+  },
+  {
+   "objects": [
+    "Interior 2 west spine east partition segment 1",
+    "Interior 2 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    6.7
+   ]
+  },
+  {
+   "objects": [
+    "Interior 2 west spine east partition segment 2",
+    "Interior 2 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    6.7
+   ]
+  },
+  {
+   "objects": [
+    "Interior 3 west spine east partition segment 1",
+    "Interior 3 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    7.65
+   ]
+  },
+  {
+   "objects": [
+    "Interior 3 west spine east partition segment 2",
+    "Interior 3 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    7.65
+   ]
+  },
+  {
+   "objects": [
+    "Interior 3 west spine east partition segment 1",
+    "Interior 3 west room partition -3.0"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    -3.0,
+    10.4
+   ]
+  },
+  {
+   "objects": [
+    "Interior 3 west spine east partition segment 2",
+    "Interior 3 west room partition 1.5"
+   ],
+   "materials": [
+    "Interior | painted warm off white",
+    "Interior | painted warm off white"
+   ],
+   "area_m2": 0.0044,
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "centroid": [
+    -2.135,
+    1.5,
+    10.4
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat1 monitor",
+    "Interpretive PRCE classroom chair r2s1 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    7.76,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat1 monitor",
+    "Interpretive PRCE classroom chair r2s1 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    8.24,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat2 monitor",
+    "Interpretive PRCE classroom chair r2s2 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    9.76,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat2 monitor",
+    "Interpretive PRCE classroom chair r2s2 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    10.24,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat3 monitor",
+    "Interpretive PRCE classroom chair r2s3 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    11.76,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat3 monitor",
+    "Interpretive PRCE classroom chair r2s3 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    12.24,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat4 monitor",
+    "Interpretive PRCE classroom chair r2s4 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    13.76,
+    3.755,
+    1.355
+   ]
+  },
+  {
+   "objects": [
+    "Interpretive PRCE classroom row1 seat4 monitor",
+    "Interpretive PRCE classroom chair r2s4 back"
+   ],
+   "materials": [
+    "Peirce | dark bronze window and door frames",
+    "Interior | lounge upholstery"
+   ],
+   "area_m2": 0.0002,
+   "normal": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "centroid": [
+    14.24,
+    3.755,
+    1.355
+   ]
+  }
+ ]
+}

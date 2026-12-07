@@ -1,0 +1,85 @@
+{
+ "reviewer": "Independent second-pass visual review agent",
+ "review_type": "primary",
+ "review_mode": "exterior-only (brief 1.6)",
+ "asset_sha256_start": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+ "criteria": {
+  "windows_and_openings": {
+   "max": 3.0,
+   "deductions": [
+    {"points": 0.30,
+     "reason": "North face east segment (x 7.2-17.3): the middle (second-floor) row is modelled as 6 blind recessed brick panels with sills; the reference shows 6 real tall white-framed windows (3+3), the same type as the east-face middle row. Known wrong window pattern on a public face (Stadium Mall / Stanley Coulter side).",
+     "evidence": "SC-SV research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png; camera-matched zoom cmp_scsv_zoom_ne_corner.jpg (photo u 683-724, middle row = dark glazed sashes with white frames); SC-N-FAR crops evidence_sc_streetview_far_crops.jpg",
+     "view": "sv_match, el_N, ne_eye, cu_ne"},
+    {"points": 0.15,
+     "reason": "Wing south face (y -12.7, x -3.7..3.7) is dressed as an exterior elevation (3 ground windows, 3 blind panels, 3 top windows, base course) although the measured mass continues south into the CL50 footprint (LiDAR about 11.0 m roof with 11.3-11.4 m parapet lines at x about -3.5 and 4.5 south of y -12.7). The face is a party wall, so these 9 openings are invented and would collide with CL50 in the campus scene.",
+     "evidence": "IndianaMap 2018 QL2 LiDAR clip vs model heightmap (cmp_lidar_vs_model_heights.jpg; cache lidar_compare.json); GIS PRCE ring; Esri aerial (cmp_aerial_vs_render.jpg: CL50 roof directly south of the wing roof, no exposed south wall)",
+     "view": "el_S, se_eye, sw_eye, roof_sw"},
+    {"points": 0.10,
+     "reason": "South-facing walls measured on the aerial do not match the modelled bay positions. Notch north wall: four-bay group at x about 5.3/6.8/8.4/9.9 (first bay about 0.8 m from the wing face) and three-bay group at about 13.6/15.3/16.8, versus model 6.2/7.8/9.4/11.0 and 14.0/15.65/17.3 (model 0.4-1.1 m too far east; more after the tile's 0.3-0.8 m eastward registration offset). The three-bay group reads as a distinct framed type with a second row of bright marks; the model gives all seven bays the same stack. Main south wall above the low zone: top windows at about -16.0/-14.4/-12.8 (pitch about 1.6 m) versus model -16.6/-14.6/-12.6 (pitch 2.0 m).",
+     "evidence": "Esri World Imagery tile (cache aerial_psyc_4326.jpg, local x -32..32, y -24..28); zoom cmp_aerial_zoom_south_walls.jpg with 1 m ticks; registration checked on the roof outline and wall-strip ends",
+     "view": "aerial_lean, el_S, cu_notch"},
+    {"points": 0.20,
+     "reason": "Supported points reduced for openings without photo coverage (about 45% of modelled openings): north face west-centre group at x -11.0..-8.0 (9 openings, labelled estimate), east face south group and most of the middle group, east and north-east ground rows (hidden by Stanley Coulter and hedges), wing east and west faces, projection south face (the aerial there shows a grey band with a pale edge rather than a windowed brick strip; inconclusive). Lack of evidence is not evidence of accuracy.",
+     "evidence": "viewpoint_coverage.json (gaps); change_log.md Assumptions; second_pass_findings.md labels A/E",
+     "view": "el_N, el_E, el_S, se_eye, cu_notch"}
+   ],
+   "notes": "West face (27 openings) matches P1 exactly: 3 groups x 3 bays, pitch 1.54, ground double-hung with the louvred sash at y 7.16, blind middle panels with the shorter south group, 6-over-6 top windows. North-west group (door + windows, blind panels, top windows) and the east north group (real middle windows) agree with PS-SIGN and SC-SV. No slabs, voids or clipping visible through any glazing."
+  },
+  "signature_architecture": {
+   "max": 2.5,
+   "deductions": [
+    {"points": 0.05,
+     "reason": "Elevation character of the north-east segment: the west-face blind-panel motif is carried round onto the north face east segment, so that elevation reads like the west face instead of the three-storey window grid of the east face seen in SC-SV (the openings themselves are deducted under windows).",
+     "evidence": "SC-SV zoom cmp_scsv_zoom_ne_corner.jpg",
+     "view": "sv_match, ne_eye"},
+    {"points": 0.05,
+     "reason": "North service door at x -16.5: PS-SIGN shows a broad white surround and a large white louvre/panel taking roughly the upper half of the opening above a dark lower part; the model has a narrow frame and a small louvre strip (about one eighth of the height) over a full-height dark door. The blank brick between the corner and this bay also reads somewhat narrower in the photo than the modelled 2.7 m.",
+     "evidence": "PS-SIGN research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg, full-resolution grid crops (cache d_ps_n_low.jpg, d_ps_n_top.jpg, d_pssign_grid.jpg); cmp_pssign_vs_render.jpg",
+     "view": "cu_north_door, nw_eye, pssign_a"},
+    {"points": 0.10,
+     "reason": "Signature-level details on unphotographed elevations (north face centre, east face south part, notch, wing and projection faces) cannot be confirmed; they repeat the photographed module by analogy.",
+     "evidence": "viewpoint_coverage.json",
+     "view": "el_N, el_E, el_S"}
+   ],
+   "notes": "Captured well: 3-bay window groups, blind recessed middle-row panels with pale stone sills (west and north-west), white double-hung windows with muntins, louvred sash, pale base course, mitred limestone coping, the one-storey louvre-screen enclosure with brick pier, pale pier and braced gate (P1 low-zone), the blank connector zone on the north face."
+  },
+  "proportions_massing_roof": {
+   "max": 2.0,
+   "deductions": [
+    {"points": 0.10,
+     "reason": "Roof equipment incomplete and partly misplaced: LiDAR shows a 5-6 m long N-S rooftop element at x about -13, y about 4..10.5 (1.1-1.6 m above the membrane), also visible in the aerial as a chain of units, but the model has one AHU/fan box near y 9-10; the LiDAR stack/fan peak at about (-10.5, -2.5) is modelled at about (-12, -1.5..-2.25), about 1.5 m off.",
+     "evidence": "LiDAR heightmap comparison cmp_lidar_vs_model_heights.jpg and cache lidar_compare.json; aerial cmp_aerial_vs_render.jpg",
+     "view": "roof, roof_ne, roof_sw, aerial_lean"},
+    {"points": 0.05,
+     "reason": "South projection (x -9.5..-4.5, y -9..-7) is solid to coping height (model median 11.4 m) while LiDAR gives its roof at 10.94 m (median): about 0.45 m too tall, with no roof surface inside a parapet.",
+     "evidence": "cache lidar_compare.json zone 'projection' (LiDAR p50 10.94 vs model 11.40)",
+     "view": "roof_sw, el_S"}
+   ],
+   "notes": "780-cell LiDAR comparison: median difference -0.03 m, p90 absolute 0.20 m; main roof 10.81 vs 10.83, wing 10.81 vs 10.86, low zone 3.10 vs 3.13, parapets 11.40 vs 11.25-11.38. Outline within +-0.11 m of the GIS ring; P1 matched view aligns floor heights, coping and base exactly."
+  },
+  "materials_and_colour": {
+   "max": 1.5,
+   "deductions": [
+    {"points": 0.20,
+     "reason": "Brick colour: the rendered brick is a muted pink-brown while P1 (and PS-SIGN, SC-SV) show a saturated orange-red. Matched sunlit brick bands in the P1 frame: P1 median sRGB (163,97,83) upper band and (171,103,82) left pier vs render (151,120,111) and (155,120,111): about half the red chroma (R-G about 31-35 vs 66-68) and a pinker hue. Cross-check on the OFFICIAL sp_render eye_west view (Standard view transform, as the modeler's tools): wall brick (113,90,85) and (119,95,89), R/G about 1.25 vs 1.55-1.6 in P1. In close-up (glz_w_top) the individual brick units are near P1 (warm-pixel median 163,110,97), but the light, wide mortar joints pull the wall average to (170,131,120), so at normal viewing distance the wall reads pink-brown, whereas the real wall still reads (153-162, 95-105, 81-90) from 47 m.",
+     "evidence": "P1 research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg vs p1_match (cmp_p1_vs_render.jpg); cache colour_samples.json",
+     "view": "p1_match, cu_west_mid, cu_north_door, glz_e_mid"},
+    {"points": 0.05,
+     "reason": "Roof membrane renders light cool grey (152,155,162) while the aerial shows a mid-dark warm grey roof (mean 107,107,99; luma-median 107,103,100), clearly darker than the adjacent pavements and the white CL50 roof.",
+     "evidence": "Esri aerial vs aerial_lean, cache colour_samples.json",
+     "view": "aerial_lean, roof"}
+   ],
+   "notes": "Correct material set and placement: brick, limestone coping, pale base course and sills, white frames and muntins, glass with blinds, light-grey louvre screen, black steel fence/gate."
+  },
+  "consistency_across_views": {
+   "max": 1.0,
+   "deductions": [
+    {"points": 0.05,
+     "reason": "Fidelity is uneven across views: west and north-west views match the references closely, but views from the south and south-east show the party-face openings on the wing, the aerial-offset notch bays and assumed projection/wing bays. No voids, clipping, black coplanar patches or slabs across windows were found; the four closed white blinds on the notch top row (deliberate, hiding the mural 0.5 m behind, change_log D10) look uniform but acceptable.",
+     "evidence": "review renders listed in reviewed_views; change_log.md D10",
+     "view": "el_S, se_eye, sw_eye, cu_notch, glz_w_top, glz_w_ground, glz_e_mid, glz_n_top"}
+   ]
+  }
+ }
+}

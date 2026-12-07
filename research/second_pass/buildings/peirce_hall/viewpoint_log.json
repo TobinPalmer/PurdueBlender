@@ -1,0 +1,41 @@
+{
+  "building_id": "peirce_hall",
+  "frame": "asset local metres, X east, Y north, Z up; heading = compass degrees clockwise from +Y",
+  "viewpoints": [
+    {
+      "id": "P1",
+      "source": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
+      "image_px": [478, 310],
+      "face": "west (frontal)",
+      "camera_estimate": {"x": -47.3, "y": 3.6, "z": 1.6, "heading_deg": 90.0, "pitch_deg": 2.0, "focal_px": 414},
+      "method": "facade px 103-390 spans the 19.7 m west face (about 14.5-15 px/m); grade at px y 195, coping at px y 24; focal assumed from a ~60 deg horizontal FOV, distance = focal / scale",
+      "status": "estimated; refined by the matched render camera in audit/peirce_hall/second_pass/tools/render_peirce.py"
+    },
+    {
+      "id": "PS-SIGN",
+      "source": "research/second_pass/buildings/psychological_sciences/sources/psych_sciences_sign_2014_original.jpg",
+      "image_px": [3264, 2448],
+      "exif_orientation": 6,
+      "face": "west + north west segment, from the NW at low height",
+      "camera_estimate": {"x": -40.0, "y": 34.0, "z": 1.2, "heading_deg": 135.0, "pitch_deg": 8.0, "focal_px": 2700},
+      "method": "iPhone 4S (4.28 mm lens, 4.54 mm sensor width -> about 2600-2800 px focal in the long axis); position from the visible NW corner and the PSYC sign in the foreground",
+      "status": "estimated; oblique, used for bay order and the door/louvre only"
+    },
+    {
+      "id": "SC-SV",
+      "source": "research/second_pass/buildings/stanley_coulter_hall/sources/streetview_northwest_context_2017.png",
+      "face": "east face north group + north face east segment",
+      "camera_estimate": {"x": 58.6, "y": 31.6, "z": 2.5, "heading_deg": 240.0, "pitch_deg": 12.0, "focal_px": 469},
+      "method": "fitted earlier from known SC/PRCE corners (see second_pass_findings.md)",
+      "status": "fitted, +-1 m / +-2 deg"
+    },
+    {
+      "id": "AER-CL50",
+      "source": "Esri World Imagery crop in the CL50 dossier (repo copy)",
+      "scale_m_per_px": 0.1855,
+      "transform": "local x = (px - 500.5) / 5.389 - 19.65",
+      "lean": "tall features displaced north about 1.55 px per metre of height",
+      "use": "notch north wall bays, south wall above the low zone, roof units"
+    }
+  ]
+}
