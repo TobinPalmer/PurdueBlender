@@ -1,0 +1,437 @@
+"""Union Club Hotel (massing_union_club_hotel_0d22460) second-pass helper library.
+
+Building-specific helpers on top of scripts/second_pass/sp_kit.py (read-only shared kit):
+materials (variegated slate, cream frames), world-coordinate window placement on Wing
+edges, paired windows with one shared limestone surround/reveal, coped gable walls,
+gable roof prisms, a per-edge mansard, louvred dormers, crenellations, dentil courses
+and text-to-mesh lettering.
+
+All geometry is built in research-local metres (x east, y north, z up from grade);
+the main builder translates finished meshes into the asset's campus frame at the end.
+"""
+import math
+import os
+import importlib.util
+import bpy
+import bmesh
+from mathutils import Vector, Matrix
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+
+
+def load_kit():
+    p = os.path.join(REPO, 'scripts', 'second_pass', 'sp_kit.py')
+    spec = importlib.util.spec_from_file_location('sp_kit', p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+K = load_kit()
+
+# ----------------------------------------------------------------------------
+# Materials
+# ----------------------------------------------------------------------------
+
+
+def mat_slate(name, scale_w=0.30, row=0.21):
+    """Variegated purple / blue-grey / green-grey slate courses on roof UVs
+    (u along eave, v up-slope; see sp_kit.uv_roof)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    p.inputs['Roughness'].default_value = 0.55
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    bt = nt.nodes.new('ShaderNodeTexBrick')
+    bt.offset = 0.5
+    bt.inputs['Scale'].default_value = 1.0
+    bt.inputs['Brick Width'].default_value = scale_w
+    bt.inputs['Row Height'].default_value = row
+    bt.inputs['Mortar Size'].default_value = 0.008
+    bt.inputs['Color1'].default_value = (0, 0, 0, 1)
+    bt.inputs['Color2'].default_value = (1, 1, 1, 1)
+    bt.inputs['Mortar'].default_value = (0, 0, 0, 1)
+    nt.links.new(tc.outputs['UV'], bt.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    els = ramp.color_ramp.elements
+    stops = [(0.0, (0.115, 0.085, 0.105)), (0.22, (0.135, 0.120, 0.150)), (0.45, (0.105, 0.115, 0.105)),
+             (0.62, (0.150, 0.125, 0.140)), (0.80, (0.095, 0.100, 0.120))]
+    els[0].position = stops[0][0]; els[0].color = (*stops[0][1], 1)
+    els[1].position = stops[1][0]; els[1].color = (*stops[1][1], 1)
+    for pos, col in stops[2:]:
+        e = els.new(pos); e.color = (*col, 1)
+    nt.links.new(bt.outputs['Color'], ramp.inputs['Fac'])
+    mix = nt.nodes.new('ShaderNodeMix')
+    mix.data_type = 'RGBA'
+    mix.inputs['B'].default_value = (0.035, 0.032, 0.035, 1)
+    nt.links.new(bt.outputs['Fac'], mix.inputs['Factor'])
+    nt.links.new(ramp.outputs['Color'], mix.inputs['A'])
+    nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+    m.diffuse_color = (0.12, 0.11, 0.13, 1)
+    return m
+
+
+def setup_materials(A):
+    p = A.prefix
+    A.mats.update({
+        'brick': K.mat_brick(p + '_Brick', (0.33, 0.10, 0.06), mortar=(0.45, 0.42, 0.38), var=0.18),
+        'stone': K.mat_plain(p + '_Limestone', (0.60, 0.55, 0.44), 0.75),
+        'frame': K.mat_plain(p + '_CreamFrame', (0.70, 0.66, 0.55), 0.5),
+        'glass': K.mat_glass(p + '_Glass', (0.03, 0.035, 0.04), 0.05),
+        'slate': mat_slate(p + '_Slate'),
+        'roof': mat_slate(p + '_SlateB'),
+        'membrane': K.mat_plain(p + '_Membrane', (0.08, 0.08, 0.085), 0.9),
+        'metal': K.mat_plain(p + '_BlackMetal', (0.02, 0.02, 0.022), 0.4, 0.5),
+        'dark': K.mat_plain(p + '_DarkRecess', (0.03, 0.03, 0.03), 0.8),
+        'soffit': K.mat_plain(p + '_Soffit', (0.65, 0.62, 0.55), 0.7),
+        'louvre': K.mat_plain(p + '_Louvre', (0.07, 0.07, 0.07), 0.6, 0.3),
+        'lamp': K.mat_plain(p + '_LampGlass', (0.85, 0.78, 0.55), 0.3),
+    })
+    return A.mats
+
+# ----------------------------------------------------------------------------
+# Placement helpers
+# ----------------------------------------------------------------------------
+
+
+def edge_for(W, x, y):
+    """Nearest polygon edge of Wing W to point (x, y): returns (edge index, u along edge)."""
+    best = None
+    p = Vector((x, y))
+    for i in range(len(W.P)):
+        a, t, n, L = W.edge(i)
+        d = p - a
+        u = d.dot(t)
+        if u < -0.05 or u > L + 0.05:
+            continue
+        dist = abs(d.dot(n))
+        if best is None or dist < best[0]:
+            best = (dist, i, u)
+    if best is None:
+        raise ValueError(f'no edge near {x},{y} on {W.name}')
+    return best[1], best[2]
+
+
+def _box(bmx, a, t, n, u0, u1, z0, z1, d0, d1):
+    K.bm_box_oriented(bmx, a, t, n, u0, u1, z0, z1, d0, d1)
+
+
+def surround(W, i, u0, u1, zb, zt, sw=0.13, depth=0.22, proj=0.05, mullions=(), sill=True, head=True,
+             mat='stone', sill_ext=0.08):
+    """Limestone reveal and surround for a rectangular opening group spanning u0..u1.
+    Lines the reveals (5 mm into the opening, so no brick shows inside) and adds stone
+    mullions at the listed (uc, w) positions between adjacent cutters."""
+    a, t, n, L = W.edge(i)
+    st = W.part(mat)
+    dback = -depth + 0.035
+    _box(st, a, t, n, u0 - sw, u0 + 0.005, zb, zt, dback, proj)
+    _box(st, a, t, n, u1 - 0.005, u1 + sw, zb, zt, dback, proj)
+    if head:
+        _box(st, a, t, n, u0 - sw, u1 + sw, zt - 0.005, zt + sw, dback, proj)
+    if sill:
+        _box(st, a, t, n, u0 - sw - sill_ext, u1 + sw + sill_ext, zb - 0.11, zb + 0.005, dback, proj + 0.04)
+    for uc, w in mullions:
+        _box(st, a, t, n, uc - w / 2 - 0.005, uc + w / 2 + 0.005, zb, zt, dback, proj)
+
+
+def win(W, x, y, zb, w, h, sw=0.13, mull=(1, 2), transom=None, depth=0.22, sill=True, head=True, door=False,
+        frame_w=0.06):
+    """Single rectangular window (or door) at world (x, y) on W with a stone reveal/surround."""
+    i, u = edge_for(W, x, y)
+    W.opening(i, u, zb, w, h, kind='rect', depth=depth, mull=mull, frame_w=frame_w, sill=False,
+              transom=transom, door=door)
+    if sw:
+        surround(W, i, u - w / 2, u + w / 2, zb, zb + h, sw=sw, depth=depth, sill=sill and not door, head=head)
+    return i, u
+
+
+def pair(W, x, y, zb, h, lw=0.72, gap=0.2, sw=0.13, mull=(1, 2), transom=None, depth=0.22, n=2):
+    """Group of n lights (default a pair) separated by stone mullions, one shared surround."""
+    i, u = edge_for(W, x, y)
+    tot = n * lw + (n - 1) * gap
+    u0 = u - tot / 2
+    mulls = []
+    for k in range(n):
+        uc = u0 + lw / 2 + k * (lw + gap)
+        W.opening(i, uc, zb, lw, h, kind='rect', depth=depth, mull=mull, frame_w=0.055, sill=False,
+                  transom=transom)
+        if k < n - 1:
+            mulls.append((uc + lw / 2 + gap / 2, gap))
+    surround(W, i, u0, u0 + tot, zb, zb + h, sw=sw, depth=depth, mullions=mulls)
+    return i, u
+
+
+def arched(W, x, y, zb, w, h, ring=0.14, n=1, gap=0.25, depth=0.22, keystone=False, sill=True, mat='stone'):
+    """Round-arched light(s) with a stone voussoir ring and sill."""
+    i, u = edge_for(W, x, y)
+    tot = n * w + (n - 1) * gap
+    u0 = u - tot / 2
+    a, t, nn, L = W.edge(i)
+    for k in range(n):
+        uc = u0 + w / 2 + k * (w + gap)
+        W.opening(i, uc, zb, w, h, kind='round', depth=depth, mull=(1, 1), frame_w=0.05, sill=False,
+                  head=ring, head_mat=mat, keystone=keystone)
+    if sill:
+        st = W.part(mat)
+        _box(st, a, t, nn, u0 - 0.12, u0 + tot + 0.12, zb - 0.11, zb + 0.005, -depth + 0.035, 0.09)
+    return i, u
+
+
+def string_course(W, z, h, proj=0.06, edges=None, mat='stone'):
+    W.band(z, h, proj=proj, mat=mat, edges=edges)
+
+
+def edges_facing(W, nx, ny, tol=0.8):
+    """Indices of Wing edges whose outward normal is within tol (dot) of (nx, ny)."""
+    out = []
+    v = Vector((nx, ny)).normalized()
+    for i in range(len(W.P)):
+        a, t, n, L = W.edge(i)
+        if n.dot(v) > tol and L > 0.3:
+            out.append(i)
+    return out
+
+
+def dentils(W, z0, z1, step=0.6, bw=0.22, proj=0.12, edges=None, mat='stone', margin=0.3):
+    bmx = W.part(mat)
+    E = range(len(W.P)) if edges is None else edges
+    for i in E:
+        a, t, n, L = W.edge(i)
+        k = int((L - 2 * margin) / step)
+        if k < 1:
+            continue
+        s0 = (L - k * step) / 2
+        for j in range(k + 1):
+            uc = s0 + j * step
+            _box(bmx, a, t, n, uc - bw / 2, uc + bw / 2, z0, z1, -0.02, proj)
+
+# ----------------------------------------------------------------------------
+# Free-standing parts (added straight to the asset)
+# ----------------------------------------------------------------------------
+
+
+def add(A, name, bmx, mat, uv='walls'):
+    bmesh.ops.recalc_face_normals(bmx, faces=bmx.faces)
+    mats = [A.mat(m) for m in (mat if isinstance(mat, (list, tuple)) else [mat])]
+    ob = A.add_mesh(f'{A.prefix}_{name}', bmx, mats)
+    if uv == 'walls':
+        K.uv_walls(ob)
+    elif uv == 'roof':
+        K.uv_roof(ob)
+    return ob
+
+
+def frame_of(p0, p1):
+    """Origin, unit tangent, outward normal (right of p0->p1), length for a wall line."""
+    a = Vector(p0); b = Vector(p1)
+    t = b - a; L = t.length; t = t / L
+    n = Vector((t.y, -t.x))
+    return a, t, n, L
+
+
+def gable_wall(A, name, p0, p1, z0, z_eave, z_apex, thick=0.45, mat='brick', coping=True, cw=0.40, ch=0.16,
+               kneeler=True, bands=(), out=0.0):
+    """Coped parapet gable wall standing on the line p0->p1 (outward normal on the right).
+    bands: list of (z, h) stone courses across the gable face."""
+    a, t, n, L = frame_of(p0, p1)
+    prof = [(0, z0), (L, z0), (L, z_eave), (L / 2, z_apex), (0, z_eave)]
+    bmx = bmesh.new()
+    K.bm_profile_extrude(bmx, a, t, n, prof, -thick + out, out, 0)
+    add(A, name + '_Gable', bmx, mat)
+    st = bmesh.new()
+    if coping:
+        k = (z_apex - z_eave) / (L / 2)
+        ov = 0.08
+        dz = ch * math.sqrt(1 + k * k)
+        outer = [(-ov, z_eave - ov * k + dz), (L / 2, z_apex + dz), (L + ov, z_eave - ov * k + dz)]
+        inner = [(L + ov, z_eave - ov * k - 0.02), (L / 2, z_apex - 0.02), (-ov, z_eave - ov * k - 0.02)]
+        K.bm_profile_extrude(st, a, t, n, outer + inner, -thick - 0.05 + out, 0.06 + out, 0)
+    if kneeler:
+        for u0, u1 in ((-0.08, 0.5), (L - 0.5, L + 0.08)):
+            _box(st, a, t, n, u0, u1, z_eave - 0.42, z_eave + 0.04, -thick - 0.04 + out, 0.07 + out)
+    for zb, h in bands:
+        # clip the band to the gable outline at its height
+        if zb + h <= z_eave:
+            u0, u1 = 0, L
+        else:
+            f = max(0.0, (zb + h - z_eave) / (z_apex - z_eave))
+            u0, u1 = f * L / 2, L - f * L / 2
+        _box(st, a, t, n, u0 - 0.02, u1 + 0.02, zb, zb + h, -0.02 + out, 0.05 + out)
+    if len(st.verts):
+        add(A, name + '_GableStone', st, 'stone')
+    else:
+        st.free()
+
+
+def gable_roof(A, name, a2, b2, half_w, z_eave, z_ridge, ov_side=0.30, ov0=0.0, ov1=0.0, th=0.14, mat='slate'):
+    """Slate gable roof slab; ridge from a2 to b2 (2D) at z_ridge, eaves half_w either side at z_eave."""
+    a, t, n, L = frame_of(a2, b2)
+    m = Vector((-t.y, t.x))
+    k = (z_ridge - z_eave) / half_w
+    e = half_w + ov_side
+    ze = z_ridge - e * k
+    prof = [(-e, ze), (0, z_ridge), (e, ze), (e, ze - th), (0, z_ridge - th * math.sqrt(1 + k * k)), (-e, ze - th)]
+    bmx = bmesh.new()
+    K.bm_profile_extrude(bmx, a, m, t, prof, -ov0, L + ov1, 0)
+    return add(A, name + '_Roof', bmx, mat, uv='roof')
+
+
+def _line_isect(p, d, q, e):
+    den = d.x * e.y - d.y * e.x
+    if abs(den) < 1e-9:
+        return None
+    s = ((q.x - p.x) * e.y - (q.y - p.y) * e.x) / den
+    return p + d * s
+
+
+def _offset_per_edge(P, offs):
+    n = len(P)
+    lines = []
+    for i in range(n):
+        a, t, nn, L = K.edge_frame(P, i)
+        lines.append((a + nn * offs[i], t))
+    out = []
+    for i in range(n):
+        p0, d0 = lines[(i - 1) % n]
+        p1, d1 = lines[i]
+        q = _line_isect(p0, d0, p1, d1)
+        out.append(q if q is not None else p1)
+    return out
+
+
+def mansard(A, name, poly, z_eave, z_top, run=2.0, ov=0.15, vertical=(), vert_off=-0.02, mat='slate',
+            vmat='brick', top_mat='membrane'):
+    """Mansard over a (possibly non-convex) footprint with per-edge control.
+    vertical: indices (on the CCW polygon) of edges that rise vertically (party walls / abutments)."""
+    P = K.ccw(poly)
+    n = len(P)
+    base = _offset_per_edge(P, [vert_off if i in vertical else ov for i in range(n)])
+    top = _offset_per_edge(P, [vert_off if i in vertical else -run for i in range(n)])
+    bmx = bmesh.new()
+    bv = [bmx.verts.new((p.x, p.y, z_eave)) for p in base]
+    tv = [bmx.verts.new((p.x, p.y, z_top)) for p in top]
+    for i in range(n):
+        j = (i + 1) % n
+        f = bmx.faces.new((bv[i], bv[j], tv[j], tv[i]))
+        f.material_index = 1 if i in vertical else 0
+    f = bmx.faces.new(tv); f.material_index = 2
+    f = bmx.faces.new(list(reversed(bv))); f.material_index = 3
+    bmesh.ops.recalc_face_normals(bmx, faces=bmx.faces)
+    ob = A.add_mesh(f'{A.prefix}_{name}_Mansard', bmx, [A.mat(mat), A.mat(vmat), A.mat(top_mat), A.mat('soffit')])
+    K.uv_roof(ob)
+    return ob, base, top
+
+
+def dormer(A, name, x, y, facing, w=1.3, h=1.25, z0=10.45, depth=1.9, pitch=50, louvre=True, mat='slate'):
+    """Louvred gablet dormer on a mansard slope. facing: outward unit (fx, fy) of the slope.
+    (x, y): centre of the dormer front at roof-eave line."""
+    f = Vector(facing).normalized()
+    t = Vector((-f.y, f.x))
+    c = Vector((x, y))
+    a = c - t * (w / 2)
+    hw = w / 2
+    zr = z0 + h + hw * math.tan(math.radians(pitch))
+    # body: front (stone-trimmed) + cheeks, from the front plane back into the roof
+    bmx = bmesh.new()
+    prof = [(0, z0), (w, z0), (w, z0 + h), (hw, zr), (0, z0 + h)]
+    K.bm_profile_extrude(bmx, a, t, f, prof, -depth, 0.0, 0)
+    add(A, name + '_Dormer', bmx, mat)
+    st = bmesh.new()
+    _box(st, a, t, f, -0.06, w + 0.06, z0 - 0.12, z0 + 0.02, -0.1, 0.06)
+    _box(st, a, t, f, -0.06, 0.1, z0, z0 + h, -0.05, 0.04)
+    _box(st, a, t, f, w - 0.1, w + 0.06, z0, z0 + h, -0.05, 0.04)
+    add(A, name + '_DormerTrim', st, 'stone')
+    if louvre:
+        lv = bmesh.new()
+        _box(lv, a, t, f, 0.1, w - 0.1, z0 + 0.02, z0 + h - 0.02, -0.06, 0.005)
+        nb = int((h - 0.1) / 0.11)
+        for k in range(nb):
+            zz = z0 + 0.08 + k * 0.11
+            _box(lv, a, t, f, 0.1, w - 0.1, zz, zz + 0.035, -0.05, 0.03)
+        add(A, name + '_DormerLouvre', lv, 'louvre')
+    # small gable roof over the dormer
+    gable_roof(A, name + '_Dormer', c, c - f * depth, hw, z0 + h, zr, ov_side=0.14, ov0=0.1, ov1=0.0, th=0.08,
+               mat=mat)
+
+
+def crenellate(A, name, poly, z0, z1, thick=0.4, merlon=0.9, crenel=0.6, cz=None, coping=0.08, mat='brick'):
+    """Parapet ring z0..cz (crenel bottom) with merlons up to z1 and stone caps."""
+    P = K.ccw(poly)
+    cz = cz if cz is not None else z0 + (z1 - z0) * 0.45
+    bmx = bmesh.new(); st = bmesh.new()
+    inner = K.offset_poly(P, -thick)
+    k = len(P)
+    ob_ = [bmx.verts.new((x, y, z0)) for x, y in P]; ot = [bmx.verts.new((x, y, cz)) for x, y in P]
+    ib = [bmx.verts.new((x, y, z0)) for x, y in inner]; it = [bmx.verts.new((x, y, cz)) for x, y in inner]
+    for i in range(k):
+        j = (i + 1) % k
+        bmx.faces.new((ob_[i], ob_[j], ot[j], ot[i])); bmx.faces.new((ib[j], ib[i], it[i], it[j]))
+        bmx.faces.new((ot[i], ot[j], it[j], it[i]))
+    for i in range(k):
+        a, t, n, L = K.edge_frame(P, i)
+        m = max(1, int(round((L + crenel) / (merlon + crenel))))
+        mw = (L - (m - 1) * crenel) / m if m > 1 else L
+        for j in range(m):
+            u0 = j * (mw + crenel)
+            u0c = u0 - (thick if j == 0 else 0)
+            _box(bmx, a, t, n, max(u0c, -thick) if j == 0 else u0, u0 + mw, cz, z1, -thick, 0.0)
+            _box(st, a, t, n, (u0 - 0.04) if j else -0.04, u0 + mw + 0.04, z1, z1 + coping, -thick - 0.04, 0.05)
+        # caps on crenel bottoms
+        for j in range(m - 1):
+            u0 = j * (mw + crenel) + mw
+            _box(st, a, t, n, u0, u0 + crenel, cz, cz + coping * 0.8, -thick - 0.02, 0.04)
+    add(A, name + '_Battlement', bmx, mat)
+    add(A, name + '_BattlementCaps', st, 'stone')
+
+
+def text_mesh(A, name, text, loc, rot_deg, size=0.4, extrude=0.02, mat='metal', bold=0.008):
+    """Raised lettering as a mesh (font curve evaluated and baked), centred on loc."""
+    cu = bpy.data.curves.new(name + '_txt', 'FONT')
+    cu.body = text
+    cu.size = size
+    cu.extrude = extrude
+    cu.offset = bold
+    cu.align_x = 'CENTER'
+    cu.align_y = 'CENTER'
+    ob = bpy.data.objects.new(name + '_txt', cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.location = loc
+    ob.rotation_euler = tuple(math.radians(r) for r in rot_deg)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    me.transform(ob.matrix_world)
+    bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.curves.remove(cu)
+    me.name = f'{A.prefix}_{name}'
+    o = bpy.data.objects.new(f'{A.prefix}_{name}', me)
+    A.col.objects.link(o)
+    if A.root is not None:
+        o.parent = A.root
+    me.materials.append(A.mat(mat))
+    return o
+
+
+def lantern(A, name, x, y, z, s=0.32):
+    """Black box lantern with warm glass panes (wall or beam mounted)."""
+    bm1 = bmesh.new()
+    K.bm_prism(bm1, [(x - s / 2, y - s / 2), (x + s / 2, y - s / 2), (x + s / 2, y + s / 2), (x - s / 2, y + s / 2)],
+               z, z + 0.06)
+    K.bm_prism(bm1, [(x - s / 2 - 0.03, y - s / 2 - 0.03), (x + s / 2 + 0.03, y - s / 2 - 0.03),
+                     (x + s / 2 + 0.03, y + s / 2 + 0.03), (x - s / 2 - 0.03, y + s / 2 + 0.03)],
+               z + 0.06 + s * 1.3, z + 0.12 + s * 1.3)
+    K.bm_prism(bm1, [(x - 0.05, y - 0.05), (x + 0.05, y - 0.05), (x + 0.05, y + 0.05), (x - 0.05, y + 0.05)],
+               z + 0.12 + s * 1.3, z + 0.3 + s * 1.3)
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            cx, cy = x + dx * (s / 2 - 0.015), y + dy * (s / 2 - 0.015)
+            K.bm_prism(bm1, [(cx - 0.015, cy - 0.015), (cx + 0.015, cy - 0.015), (cx + 0.015, cy + 0.015),
+                             (cx - 0.015, cy + 0.015)], z + 0.06, z + 0.06 + s * 1.3)
+    add(A, name + '_Lantern', bm1, 'metal')
+    bm2 = bmesh.new()
+    i = s / 2 - 0.02
+    K.bm_prism(bm2, [(x - i, y - i), (x + i, y - i), (x + i, y + i), (x - i, y + i)], z + 0.06, z + 0.06 + s * 1.3)
+    add(A, name + '_LanternGlass', bm2, 'lamp')
