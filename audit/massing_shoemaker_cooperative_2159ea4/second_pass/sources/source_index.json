@@ -1,0 +1,117 @@
+{
+  "building_id": "massing_shoemaker_cooperative_2159ea4",
+  "name": "Shoemaker Cooperative House",
+  "purdue_abbr": "SOSH",
+  "address": "351 Northwestern Avenue, West Lafayette, IN 47906",
+  "gis_fid": 800,
+  "history_note": "Shoemaker Cooperative (founded 1938 as Twin Pines) moved into the existing 351 Northwestern Avenue residence in 1994. All exterior and interior references below strictly document the current 351 Northwestern Avenue house (GIS FID 800).",
+  "retrieved_date": "2026-12-07",
+  "exact_coordinate_frame": {
+    "placement_transform": "identity; object coordinates retained in campus world space (modular/manifest.json)",
+    "gis_centroid_xy_m": [346.4000, -50.1382],
+    "u_axis_sw_to_ne_deg": 38.5604,
+    "v_axis_se_to_nw_deg": 128.5604,
+    "nw_front_gable_width_m": 12.658,
+    "ne_northwestern_ave_front_wing_len_m": 11.124,
+    "ne_step_in_m": 1.147,
+    "ne_northwestern_ave_entry_wing_len_m": 11.944,
+    "se_rear_gable_width_m": 11.346,
+    "sw_rear_projecting_wing_m": [4.45, 2.49]
+  },
+  "exterior_sources": [
+    {
+      "id": "GIS-800",
+      "file": "../../../../audit/shoemaker_cooperative/source_feature_800_raw.json",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer/0, FID 800)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "source_date": "2026-10-30",
+      "coverage": "Exact 10-vertex rectilinear building footprint (498.85 m2), campus world bounds X=[334.44, 357.82], Y=[-59.58, -33.65]. Resolves NE 1.15 m wall step and SW 4.45 x 2.49 m projecting rear entry/stair wing."
+    },
+    {
+      "id": "AERIAL-ESRI-2023",
+      "file": "aerial_esri_shoemaker_zoom.png",
+      "overlay_file": "aerial_FID800_outline_overlay.png",
+      "wayback_file": "aerial_wayback_2023.jpg",
+      "provider": "Esri World Imagery / ArcGIS Wayback (z=19)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "source_date": "2023",
+      "coverage": "Locks exact compass orientation and complete roof massing: NE side faces Northwestern Ave sidewalk; NW broad gable faces lawn triangle; SW side faces parking lot with projecting pitched-roof rear stair/service wing; dark weathered charcoal-gray asphalt shingle gable roof with NW-SE ridge aligned to rear body (u=+1.84 m), slight step-down onto NW front wing, and central chimney on NE slope."
+    },
+    {
+      "id": "EXT-COLOR-HERO",
+      "file": "shoemaker_exterior_color_hero.jpg",
+      "provider": "Shoemaker Cooperative Official Website (shoemakercooperative.com/our-history)",
+      "url": "https://static.wixstatic.com/media/c8d403_c9a5363d80414458a4586ff326368cbb~mv2.png",
+      "source_date": "2020-2024",
+      "coverage": "Full daylight color view of NW broad gable & NE corner: warm-white textured stucco walls, horizontal inter-floor drip band, medium slate-gray louvered shutters (1-2-1 bay rhythm across both floors: narrow single left, paired central double, narrow single right), 3 small round gable vents in triangular cluster, white vinyl soffit/fascia/gutters/downspouts, dark charcoal-gray asphalt shingle roof, and curved-top gray-brick-base 'SHOEMAKER COOPERATIVE EST. 1938' lawn monument sign with yellow roses."
+    },
+    {
+      "id": "EXT-BW-FULL-2016",
+      "file": "wix_26_c8d403_a163853f3667420d855151d1498e9df9~mv2.jpg",
+      "zoom_file": "_zoom_roof_bw.jpg",
+      "provider": "Shoemaker Cooperative Official Website (shoemakercooperative.com/our-home)",
+      "url": "https://static.wixstatic.com/media/c8d403_a163853f3667420d855151d1498e9df9~mv2.jpg",
+      "source_date": "2016-09-29",
+      "coverage": "Unobstructed high-res oblique of NW gable & NE Northwestern Ave side: shows recessed 2F corner sleeping balcony cantilevered on scalloped slate-gray timber knee brackets (4 square posts, 3 NE bays + 1 NW bay, decorative arched corner brackets, vertical picket balustrade), paired NE windows behind balcony, slight step-up to main SE roof ridge, low basement garden windows at grade, horizontal inter-floor drip molding, and long black wrought-iron stair rail along Northwestern Ave."
+    },
+    {
+      "id": "EXT-NE-PORTAL-2024",
+      "file": "fcsla_2024_p18_img0_Im0.jpg",
+      "sign_closeup_file": "fcsla_2024_p18_img3_Im3.jpg",
+      "porch_side_file": "wix_22_c8d403_8a3303dfae8e4a76a4d3dd21978ae6db~mv2.jpg",
+      "winter_file": "wix_40_c8d403_d37dc6b346b44698bc0483687f706911f000.jpg",
+      "provider": "FCSLA Life Magazine (Nov 2024, p.18) & Shoemaker Cooperative Official Site",
+      "url": "https://www.shoemakercooperative.com/",
+      "source_date": "2020-2024",
+      "coverage": "Color views of the signature NE Northwestern Ave Main Entrance Portal directly beside the 1.15 m wall step & 2F corner balcony: carved Indiana limestone Tudor-Revival doorway surround with stepped jambs & raised central carved crest medallion, flanked by twin warm brass coach lanterns, approached by broad concrete steps with matte-black wrought-iron picket railings, plus tall shuttered NE 1F windows to the SE and close-up of the yellow-rose 'SHOEMAKER COOPERATIVE EST. 1938' monument sign."
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "INT-FOYER",
+      "file": "shoemaker_interior_foyer.jpg",
+      "provider": "Shoemaker Cooperative Official Website ('Our Home' Photo Tour — Foyer)",
+      "url": "https://www.shoemakercooperative.com/our-home",
+      "source_date": "2024",
+      "coverage": "Spanish-trowel textured warm cream/pale-gray plaster walls, walnut console table with slatted lower shelf, paired textured white ceramic table lamps, yellow roses in cream vase, 3 brass taper candlesticks, framed navy-and-gold Shoemaker Composite Portrait Board ('Purdue University', white rose), and reflection of green EXIT sign over paneled front entry door."
+    },
+    {
+      "id": "INT-BUM-ROOM",
+      "file": "wix_24_c8d403_8fd142ce029a4e09853b5d9f8db4c633~mv2.jpg",
+      "provider": "Shoemaker Cooperative Official Website ('Our Home' Photo Tour — Our Bum)",
+      "url": "https://www.shoemakercooperative.com/our-home",
+      "source_date": "2023-2025",
+      "coverage": "Iconic 'Bum Room' cooperative lounge: warm honey-oak hardwood floor, pale distressed patterned area rug, large wraparound dark-charcoal U/L-shaped sectional sofa with throw pillows, dark-wood-top white X-frame side tables with floral vases, glowing white neon 'Shoemaker Est. 1938' wall script, 2 recessed arched plaster wall niches holding framed composite portrait boards, narrow recessed display shelf niche, arched/cased windows with floor-length white curtains on black rods, and brushed-nickel ceiling fan with light kit."
+    },
+    {
+      "id": "INT-LIVING-ARCHES",
+      "file": "wix_23_c8d403_8b577fa42cfe48e0a15b718f70167512~mv2.jpg",
+      "composite_file": "wix_05_c8d403_201208d5c26f4519820612585270667d~mv2.jpg",
+      "provider": "Shoemaker Cooperative Official Website",
+      "url": "https://www.shoemakercooperative.com/new-membership",
+      "source_date": "2024-2025",
+      "coverage": "Main floor living/meeting room architectural openings: broad flat-topped rounded-corner Spanish plaster archways connecting common rooms, warm honey-oak hardwood floors, white baseboards and crown molding, ceiling fans, glowing green EXIT sign over paneled door, white curtains, and framed Shoemaker composite boards."
+    },
+    {
+      "id": "INT-DINING-HALL",
+      "file": "shoemaker_interior_dining.jpg",
+      "provider": "Shoemaker Cooperative Official Website ('Our Home' Photo Tour — Dining Room)",
+      "url": "https://www.shoemakercooperative.com/our-home",
+      "source_date": "2023-2025",
+      "coverage": "Lower/garden-level Formal Cooperative Dining Hall: speckled gray epoxy floor, textured plaster soffit beam with recessed LED downlights, long white-linened banquet table with black curved-back Windsor spindle dining chairs and floral centerpieces, white swinging commercial kitchen door with narrow vertical vision glass and brass pull handle, oval 'S' monogram wreath, round wood-framed mirror, and buffet table."
+    },
+    {
+      "id": "INT-KITCHEN-2024",
+      "file": "fcsla_2024_p18_img1_Im1.jpg",
+      "angle2_file": "fcsla_2024_p18_img4_Im4.jpg",
+      "provider": "FCSLA Life Magazine (Nov 2024, p.18 — Kitchen Remodel Feature)",
+      "url": "https://www.shoemakercooperative.com/",
+      "source_date": "2024",
+      "coverage": "Lower/garden-level Commercial Cooperative Kitchen adjacent to Dining Hall: dark gray ceramic tile / speckled epoxy floor, white Shaker cabinets with black pulls and mottled stone countertops, double stainless steel sink beneath high garden-level window, commercial stainless range under deep stainless exhaust hood, double commercial stainless refrigerators, stainless prep tables, microwaves/coffee station, and swinging vision-lite kitchen door opening directly into Dining Hall."
+    }
+  ],
+  "uncertainties": [
+    "No published interior floor plan PDF exists for 351 Northwestern Avenue; interior room partitions across Basement (Dining Hall, Commercial Kitchen, Laundry, Study, Mechanical), Floor 1 (Foyer, Living/Meeting Room, Bum Room, 3 bedrooms, Study, Bathroom), and Floor 2 (7 bedrooms, Shared Bathroom, Upper Study Nook, 2F Corner Balcony) are grounded directly in the official operator room inventory ('10 rooms', Foyer, Study, Living/Meeting Room, Bum Room, Dining Room, Kitchen, Floor Two) and photo tour, strictly aligned to all exterior window piers and entrances.",
+    "SW parking-lot and SE rear wall elevations lack direct ground-level photos; window rhythms on SW/SE walls follow the documented 2-story white-stucco + slate-gray shuttered sash vocabulary consistent with the 2023 aerial and interior room lighting requirements."
+  ]
+}
