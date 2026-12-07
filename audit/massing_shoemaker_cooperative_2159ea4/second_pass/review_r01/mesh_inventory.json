@@ -1,0 +1,218 @@
+[
+  {
+    "name": "SOSH_Exterior_Stucco_Shell",
+    "verts": 3418,
+    "faces": 3696,
+    "mats": [
+      "SOSH_Interior_Plaster",
+      "SOSH_Stucco_White",
+      "SOSH_Trim_White",
+      "SOSH_Slate_Dark",
+      "SOSH_Slate_Gray_Wood",
+      "SOSH_Concrete",
+      "SOSH_Wrought_Iron",
+      "SOSH_Indiana_Limestone",
+      "SOSH_Limestone_Carved",
+      "SOSH_Brass_Warm",
+      "SOSH_Lamp_Warm",
+      "SOSH_Sign_GrayBrick",
+      "SOSH_Mat_MonumentSign"
+    ]
+  },
+  {
+    "name": "SOSH_Exterior_Windows_Trim",
+    "verts": 16816,
+    "faces": 13374,
+    "mats": [
+      "SOSH_Trim_White",
+      "SOSH_Glass_Clear",
+      "SOSH_Slate_Dark",
+      "SOSH_Slate_Gray_Wood",
+      "SOSH_Window_AC",
+      "SOSH_Brass_Warm"
+    ]
+  },
+  {
+    "name": "SOSH_Interior_Window_Reveals",
+    "verts": 2980,
+    "faces": 2464,
+    "mats": [
+      "SOSH_Interior_Plaster",
+      "SOSH_Trim_White",
+      "SOSH_Wrought_Iron",
+      "SOSH_Linen_White"
+    ]
+  },
+  {
+    "name": "SOSH_Roof_Assembly",
+    "verts": 234,
+    "faces": 210,
+    "mats": [
+      "SOSH_Roof_Shingle",
+      "SOSH_Trim_White",
+      "SOSH_Stucco_White",
+      "SOSH_Interior_Plaster",
+      "SOSH_Slate_Dark",
+      "SOSH_Indiana_Limestone"
+    ]
+  },
+  {
+    "name": "SOSH_Interior_Main_Stairwell",
+    "verts": 990,
+    "faces": 716,
+    "mats": [
+      "SOSH_Wood_Oak",
+      "SOSH_Trim_White",
+      "SOSH_Interior_Plaster",
+      "SOSH_Wood_Walnut"
+    ]
+  },
+  {
+    "name": "SOSH_Interior_Basement_Level",
+    "verts": 10427,
+    "faces": 6037,
+    "mats": [
+      "SOSH_Epoxy_Speckled",
+      "SOSH_Concrete",
+      "SOSH_Plaster_DiningTaupe",
+      "SOSH_Trim_White",
+      "SOSH_Wrought_Iron",
+      "SOSH_Glass_Clear",
+      "SOSH_Linen_White",
+      "SOSH_Runner_BlushPink",
+      "SOSH_Porcelain",
+      "SOSH_Rose_Yellow",
+      "SOSH_Wood_BlackWindsor",
+      "SOSH_Wood_Walnut",
+      "SOSH_Mat_MonogramS",
+      "SOSH_Wood_Oak",
+      "SOSH_Mirror",
+      "SOSH_Slate_Dark",
+      "SOSH_Tile_Kitchen",
+      "SOSH_Counter_Granite",
+      "SOSH_Stainless_Steel",
+      "SOSH_LED_Recessed",
+      "SOSH_Tile_Bath",
+      "SOSH_Carpet_Bedroom",
+      "SOSH_Sofa_Charcoal",
+      "SOSH_Pillow_Slate",
+      "SOSH_Pillow_Cream",
+      "SOSH_Slate_Gray_Wood",
+      "SOSH_Book_Navy",
+      "SOSH_Book_Cream"
+    ]
+  },
+  {
+    "name": "SOSH_Slab_Floor1_Base",
+    "verts": 44,
+    "faces": 41,
+    "mats": [
+      "SOSH_Hardwood_HoneyOak",
+      "SOSH_Ceiling_White"
+    ]
+  },
+  {
+    "name": "SOSH_Neon_Shoemaker_BumRoom",
+    "verts": 5940,
+    "faces": 4411,
+    "mats": [
+      "SOSH_Neon_Shoemaker"
+    ]
+  },
+  {
+    "name": "SOSH_Interior_Floor1_Level",
+    "verts": 10227,
+    "faces": 7139,
+    "mats": [
+      "SOSH_Interior_Plaster",
+      "SOSH_Trim_White",
+      "SOSH_Wrought_Iron",
+      "SOSH_Wood_Walnut",
+      "SOSH_Ceramic_Dimpled",
+      "SOSH_Brass_Warm",
+      "SOSH_Linen_Shade",
+      "SOSH_Porcelain",
+      "SOSH_Foliage_Green",
+      "SOSH_Rose_Yellow",
+      "SOSH_Linen_White",
+      "SOSH_Book_Sage",
+      "SOSH_Glass_Clear",
+      "SOSH_Rose_Coral",
+      "SOSH_Rug_BumRoom",
+      "SOSH_Mat_Composite",
+      "SOSH_Exit_Green",
+      "SOSH_Stainless_Steel",
+      "SOSH_Lamp_Warm",
+      "SOSH_Sofa_Charcoal",
+      "SOSH_Pillow_Slate",
+      "SOSH_Pillow_Cream",
+      "SOSH_Book_Navy",
+      "SOSH_Book_Cream",
+      "SOSH_Wood_Oak",
+      "SOSH_Screen_Monitor",
+      "SOSH_LED_Recessed",
+      "SOSH_Carpet_Bedroom",
+      "SOSH_Book_Burgundy",
+      "SOSH_Cork_Board",
+      "SOSH_Bedding_Sage",
+      "SOSH_Mirror",
+      "SOSH_Bedding_Blush",
+      "SOSH_Bedding_Navy",
+      "SOSH_Tile_Bath",
+      "SOSH_Counter_Granite"
+    ]
+  },
+  {
+    "name": "SOSH_Slab_Floor2_Base",
+    "verts": 36,
+    "faces": 35,
+    "mats": [
+      "SOSH_Hardwood_HoneyOak",
+      "SOSH_Ceiling_White"
+    ]
+  },
+  {
+    "name": "SOSH_Ceiling_Floor2",
+    "verts": 30,
+    "faces": 29,
+    "mats": [
+      "SOSH_Concrete",
+      "SOSH_Ceiling_White"
+    ]
+  },
+  {
+    "name": "SOSH_Interior_Floor2_Level",
+    "verts": 6721,
+    "faces": 4649,
+    "mats": [
+      "SOSH_Interior_Plaster",
+      "SOSH_Trim_White",
+      "SOSH_Wrought_Iron",
+      "SOSH_Carpet_Bedroom",
+      "SOSH_Wood_Oak",
+      "SOSH_Linen_White",
+      "SOSH_Bedding_Gold",
+      "SOSH_Pillow_Cream",
+      "SOSH_Wood_Walnut",
+      "SOSH_Porcelain",
+      "SOSH_Linen_Shade",
+      "SOSH_Screen_Monitor",
+      "SOSH_Pillow_Slate",
+      "SOSH_Brass_Warm",
+      "SOSH_Ceramic_Dimpled",
+      "SOSH_Book_Navy",
+      "SOSH_Book_Burgundy",
+      "SOSH_Mirror",
+      "SOSH_Bedding_Blush",
+      "SOSH_Bedding_Sage",
+      "SOSH_Bedding_Navy",
+      "SOSH_Tile_Bath",
+      "SOSH_Counter_Granite",
+      "SOSH_Stainless_Steel",
+      "SOSH_Slate_Gray_Wood",
+      "SOSH_Glass_Clear",
+      "SOSH_LED_Recessed",
+      "SOSH_Lamp_Warm"
+    ]
+  }
+]

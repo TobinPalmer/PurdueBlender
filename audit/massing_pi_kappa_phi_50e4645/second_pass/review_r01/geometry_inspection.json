@@ -1,0 +1,489 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_pi_kappa_phi_50e4645.blend",
+  "asset_sha256": "46c9cc81465a96a338bd0e54a8c633db8be6d7f731a57dc45d2e9315918bf793",
+  "expected_collection": "Asset_massing_pi_kappa_phi_50e4645",
+  "collection_found": true,
+  "object_count": 95,
+  "mesh_count": 61,
+  "light_count": 34,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 158086,
+  "total_faces": 36395,
+  "bounds_min": [
+    300.0027,
+    -89.4867,
+    0.0
+  ],
+  "bounds_max": [
+    318.5401,
+    -65.4844,
+    10.57
+  ],
+  "size_m": [
+    18.5374,
+    24.0023,
+    10.57
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 110,
+  "blocked_glazing_count": 98,
+  "blocked_glazing_sample": [
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 18,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.331,
+        -87.14,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.272,
+        -87.141,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 19,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.341,
+        -87.14,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.272,
+        -87.141,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 24,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.305,
+        -84.441,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.246,
+        -84.441,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 25,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.315,
+        -84.441,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.246,
+        -84.441,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 30,
+      "mat": "PKP_Glass",
+      "area": 1.63,
+      "center": [
+        301.277,
+        -81.591,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.218,
+        -81.591,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 31,
+      "mat": "PKP_Glass",
+      "area": 1.63,
+      "center": [
+        301.287,
+        -81.591,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.218,
+        -81.591,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 50,
+      "mat": "PKP_Glass",
+      "area": 1.63,
+      "center": [
+        301.199,
+        -73.491,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.14,
+        -73.492,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 51,
+      "mat": "PKP_Glass",
+      "area": 1.63,
+      "center": [
+        301.209,
+        -73.491,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.14,
+        -73.492,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 56,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.172,
+        -70.641,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.113,
+        -70.642,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 57,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.182,
+        -70.641,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.113,
+        -70.642,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 62,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.146,
+        -67.941,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.087,
+        -67.942,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 63,
+      "mat": "PKP_Glass",
+      "area": 1.871,
+      "center": [
+        301.156,
+        -67.941,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.087,
+        -67.942,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 68,
+      "mat": "PKP_Glass",
+      "area": 1.366,
+      "center": [
+        302.706,
+        -79.402,
+        1.715
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        302.647,
+        -79.402,
+        1.715
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 69,
+      "mat": "PKP_Glass",
+      "area": 1.366,
+      "center": [
+        302.716,
+        -79.402,
+        1.715
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        302.647,
+        -79.402,
+        1.715
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 74,
+      "mat": "PKP_Glass",
+      "area": 1.366,
+      "center": [
+        302.67,
+        -75.652,
+        1.715
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        302.611,
+        -75.653,
+        1.715
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 75,
+      "mat": "PKP_Glass",
+      "area": 1.366,
+      "center": [
+        302.68,
+        -75.652,
+        1.715
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        302.611,
+        -75.653,
+        1.715
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 80,
+      "mat": "PKP_Glass",
+      "area": 1.946,
+      "center": [
+        300.735,
+        -79.271,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        300.676,
+        -79.271,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 81,
+      "mat": "PKP_Glass",
+      "area": 1.946,
+      "center": [
+        300.745,
+        -79.271,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        300.676,
+        -79.271,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 86,
+      "mat": "PKP_Glass",
+      "area": 1.946,
+      "center": [
+        300.702,
+        -75.821,
+        5.25
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        300.643,
+        -75.822,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 87,
+      "mat": "PKP_Glass",
+      "area": 1.946,
+      "center": [
+        300.712,
+        -75.821,
+        5.25
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        300.643,
+        -75.822,
+        5.25
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 92,
+      "mat": "PKP_Glass",
+      "area": 1.161,
+      "center": [
+        301.318,
+        -85.766,
+        7.85
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.259,
+        -85.766,
+        7.85
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 93,
+      "mat": "PKP_Glass",
+      "area": 1.161,
+      "center": [
+        301.328,
+        -85.765,
+        7.85
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.259,
+        -85.766,
+        7.85
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 98,
+      "mat": "PKP_Glass",
+      "area": 1.161,
+      "center": [
+        301.159,
+        -69.316,
+        7.85
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        301.1,
+        -69.317,
+        7.85
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 99,
+      "mat": "PKP_Glass",
+      "area": 1.161,
+      "center": [
+        301.169,
+        -69.316,
+        7.85
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.039,
+      "hit_loc": [
+        301.1,
+        -69.317,
+        7.85
+      ]
+    },
+    {
+      "obj": "PKP_ExtTrim_Glass",
+      "face": 102,
+      "mat": "PKP_Glass",
+      "area": 2.114,
+      "center": [
+        303.543,
+        -88.914,
+        1.77
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.029,
+      "hit_loc": [
+        303.544,
+        -88.973,
+        1.77
+      ]
+    }
+  ]
+}

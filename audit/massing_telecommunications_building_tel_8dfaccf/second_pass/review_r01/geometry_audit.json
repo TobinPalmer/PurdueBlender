@@ -1,0 +1,54 @@
+{
+  "asset_path": "modular/buildings/massing_telecommunications_building_tel_8dfaccf.blend",
+  "asset_sha256": "01c86c5af3e264f2adb4a833f75e60267b10c5de16239ca837f28f5c99e792c7",
+  "scene_name": "Building_massing_telecommunications_building_tel_8dfaccf",
+  "collection_found": true,
+  "collection_name": "Asset_massing_telecommunications_building_tel_8dfaccf",
+  "collection_objects": 8,
+  "scene_objects": 8,
+  "stray_objects": [],
+  "mesh_objects": 8,
+  "light_objects": 0,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 59,
+  "total_verts": 47806,
+  "total_faces": 34641,
+  "packed_images": [],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -297.4518,
+    -163.4898,
+    0.0
+  ],
+  "bbox_max": [
+    -263.6867,
+    -143.2737,
+    10.74
+  ],
+  "bbox_size": [
+    33.7651,
+    20.2161,
+    10.74
+  ],
+  "visible_true_2d_sat_diff_overlaps": 8,
+  "visible_true_2d_sat_same_overlaps": 5,
+  "diff_overlap_samples": [
+    "TEL_Exterior_Shell[TEL_Vault_Wall_CoolGray] vs TEL_Exterior_Trim_Coping[TEL_Limestone_Trim] @ (-280.76,-162.00,0.90) n=(0.0,1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Vault_Wall_CoolGray] vs TEL_Exterior_Trim_Coping[TEL_Limestone_Trim] @ (-280.76,-162.00,1.34) n=(0.0,1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Vault_Wall_CoolGray] vs TEL_Exterior_Trim_Coping[TEL_Limestone_Trim] @ (-280.76,-162.00,8.52) n=(0.0,1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Brick_Running] vs TEL_Exterior_Trim_Coping[TEL_Limestone_Trim] @ (-296.79,-162.02,1.42) n=(-1.0,0.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Brick_Running] vs TEL_Interior_Structure_Floors_Ceilings[TEL_Cove_Baseboard] @ (-295.52,-159.72,1.42) n=(1.0,-0.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Bronze_Anodized] vs TEL_Interior_Structure_Floors_Ceilings[TEL_Cove_Baseboard] @ (-295.52,-160.87,1.42) n=(1.0,-0.0,0.0)",
+    "TEL_Interior_Structure_Floors_Ceilings[TEL_Vault_Wall_CoolGray] vs TEL_Interior_Structure_Floors_Ceilings[TEL_Drywall_WarmOffWhite] @ (-271.76,-157.90,3.19) n=(0.0,0.0,1.0)",
+    "TEL_Interior_Furniture_Fixtures[TEL_Stainless_Rail] vs TEL_Interior_Furniture_Fixtures[TEL_Rack_MatteBlack] @ (-276.86,-157.96,5.05) n=(0.0,0.0,-1.0)"
+  ],
+  "same_overlap_samples": [
+    "TEL_Exterior_Shell[TEL_Drywall_WarmOffWhite] vs TEL_Exterior_Trim_Coping[TEL_Drywall_WarmOffWhite] @ (-282.26,-144.32,0.48) n=(-0.0,-1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Drywall_WarmOffWhite] vs TEL_Exterior_Trim_Coping[TEL_Drywall_WarmOffWhite] @ (-282.26,-144.32,0.48) n=(-0.0,-1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Drywall_WarmOffWhite] vs TEL_Exterior_Trim_Coping[TEL_Drywall_WarmOffWhite] @ (-289.52,-144.31,2.11) n=(-0.0,-1.0,0.0)",
+    "TEL_Exterior_Shell[TEL_Drywall_WarmOffWhite] vs TEL_Exterior_Trim_Coping[TEL_Drywall_WarmOffWhite] @ (-275.00,-144.34,2.11) n=(-0.0,-1.0,0.0)",
+    "TEL_Interior_Structure_Floors_Ceilings[TEL_Cove_Baseboard] vs TEL_Interior_Furniture_Fixtures[TEL_Cove_Baseboard] @ (-271.68,-157.83,4.38) n=(0.0,0.0,1.0)"
+  ]
+}

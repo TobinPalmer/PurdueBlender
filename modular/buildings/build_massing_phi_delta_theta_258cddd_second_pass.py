@@ -396,38 +396,39 @@ def build_materials() -> dict[str, bpy.types.Material]:
     nt.links.new(n.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # 5. Architectural Charcoal Slate Roof (triplanar shingle courses, matte low-glare dark charcoal slate!)
+    # 5. Architectural Charcoal Slate Roof (deep matte low-IOR charcoal slate — zero oblique grazing washout!)
     m, nt, bsdf = new_mat("PDT_Roof_Slate")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     slate_vec = make_triplanar_hv(nt, tc, z_scale=1.65)
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
-    br.inputs["Color1"].default_value = (0.026, 0.029, 0.036, 1.0)
-    br.inputs["Color2"].default_value = (0.014, 0.016, 0.022, 1.0)
-    br.inputs["Mortar"].default_value = (0.008, 0.009, 0.012, 1.0)
+    br.inputs["Color1"].default_value = (0.024, 0.028, 0.036, 1.0)
+    br.inputs["Color2"].default_value = (0.011, 0.014, 0.020, 1.0)
+    br.inputs["Mortar"].default_value = (0.004, 0.005, 0.008, 1.0)
     br.inputs["Scale"].default_value = 1.0
-    br.inputs["Mortar Size"].default_value = 0.009
-    br.inputs["Mortar Smooth"].default_value = 0.15
-    br.inputs["Brick Width"].default_value = 0.28
-    br.inputs["Row Height"].default_value = 0.22
+    br.inputs["Mortar Size"].default_value = 0.018
+    br.inputs["Mortar Smooth"].default_value = 0.22
+    br.inputs["Brick Width"].default_value = 0.30
+    br.inputs["Row Height"].default_value = 0.24
     nt.links.new(slate_vec, br.inputs["Vector"])
     sn = nt.nodes.new("ShaderNodeTexNoise")
-    sn.inputs["Scale"].default_value = 2.4
-    sn.inputs["Detail"].default_value = 5.0
+    sn.inputs["Scale"].default_value = 3.2
+    sn.inputs["Detail"].default_value = 6.0
     nt.links.new(tc.outputs["Object"], sn.inputs["Vector"])
     smix = nt.nodes.new("ShaderNodeMix")
     smix.data_type = "RGBA"
     smix.blend_type = "MULTIPLY"
-    smix.inputs["Factor"].default_value = 0.20
+    smix.inputs["Factor"].default_value = 0.28
     nt.links.new(br.outputs["Color"], smix.inputs[6])
     nt.links.new(sn.outputs["Color"], smix.inputs[7])
     nt.links.new(smix.outputs[2], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.90
+    bsdf.inputs["Roughness"].default_value = 0.96
+    bsdf.inputs["IOR"].default_value = 1.12
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.08
+        bsdf.inputs["Specular IOR Level"].default_value = 0.02
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.28
-    bump.inputs["Distance"].default_value = 0.012
+    bump.inputs["Strength"].default_value = 0.55
+    bump.inputs["Distance"].default_value = 0.022
     nt.links.new(br.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
@@ -553,22 +554,28 @@ def build_materials() -> dict[str, bpy.types.Material]:
     bsdf.inputs["Base Color"].default_value = (0.80, 0.79, 0.76, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.85
 
-    # Veined White Bathroom Marble (1910 Scroll exact spec!)
+    # Veined White Carrara Bathroom Marble (isotropic 3D organic veining — zero vertical stretching!)
     m, nt, bsdf = new_mat("PDT_Marble_White")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    w = nt.nodes.new("ShaderNodeTexWave")
-    w.inputs["Scale"].default_value = 2.4
-    w.inputs["Distortion"].default_value = 7.5
-    w.inputs["Detail"].default_value = 5.0
-    nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+    mp_m = nt.nodes.new("ShaderNodeMapping")
+    mp_m.inputs["Scale"].default_value = (1.6, 1.6, 1.6)
+    mp_m.inputs["Rotation"].default_value = (0.45, 0.35, 0.60)
+    nt.links.new(tc.outputs["Object"], mp_m.inputs["Vector"])
+    mn1 = nt.nodes.new("ShaderNodeTexNoise")
+    mn1.inputs["Scale"].default_value = 2.4
+    mn1.inputs["Detail"].default_value = 8.0
+    mn1.inputs["Distortion"].default_value = 2.6
+    nt.links.new(mp_m.outputs["Vector"], mn1.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.15
-    cr.color_ramp.elements[0].color = (0.58, 0.60, 0.63, 1.0)
-    cr.color_ramp.elements[1].position = 0.55
-    cr.color_ramp.elements[1].color = (0.86, 0.86, 0.84, 1.0)
-    nt.links.new(w.outputs["Fac"], cr.inputs["Fac"])
+    cr.color_ramp.elements[0].position = 0.22
+    cr.color_ramp.elements[0].color = (0.64, 0.66, 0.70, 1.0)
+    e_m = cr.color_ramp.elements.new(0.42)
+    e_m.color = (0.83, 0.84, 0.85, 1.0)
+    cr.color_ramp.elements[2].position = 0.72
+    cr.color_ramp.elements[2].color = (0.91, 0.91, 0.89, 1.0)
+    nt.links.new(mn1.outputs["Fac"], cr.inputs["Fac"])
     nt.links.new(cr.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.16
+    bsdf.inputs["Roughness"].default_value = 0.18
 
     # Bathroom Ceramic Floor Tile
     m, nt, bsdf = new_mat("PDT_Tile_Bath")
@@ -649,45 +656,73 @@ def build_materials() -> dict[str, bpy.types.Material]:
     bsdf.inputs["Emission Color"].default_value = (0.035, 0.30, 0.075, 1.0)
     bsdf.inputs["Emission Strength"].default_value = 0.55
 
-    # Rich Woven Deep Burgundy-Crimson Heritage Wool Rug (zero blotches, classic tailored weave!)
+    # Rich Woven Deep Burgundy-Crimson Oriental / Mission Wool Rug (crisp geometric pattern & woven wool relief!)
     m, nt, bsdf = new_mat("PDT_Rug_Heritage")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    rw = nt.nodes.new("ShaderNodeTexBrick")
-    rw.offset = 0.5
-    rw.inputs["Scale"].default_value = 22.0
-    rw.inputs["Brick Width"].default_value = 0.24
-    rw.inputs["Row Height"].default_value = 0.14
-    rw.inputs["Mortar Size"].default_value = 0.025
-    rw.inputs["Color1"].default_value = (0.155, 0.022, 0.020, 1.0)
-    rw.inputs["Color2"].default_value = (0.105, 0.014, 0.015, 1.0)
-    rw.inputs["Mortar"].default_value = (0.21, 0.135, 0.045, 1.0)
-    nt.links.new(tc.outputs["Object"], rw.inputs["Vector"])
-    rn = nt.nodes.new("ShaderNodeTexNoise")
-    rn.inputs["Scale"].default_value = 6.5
-    rn.inputs["Detail"].default_value = 5.0
-    nt.links.new(tc.outputs["Object"], rn.inputs["Vector"])
+    # Diamond / lattice woven pattern using rotated checker + fine wool weave
+    mp_r = nt.nodes.new("ShaderNodeMapping")
+    mp_r.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(45.0))
+    nt.links.new(tc.outputs["Object"], mp_r.inputs["Vector"])
+    pat = nt.nodes.new("ShaderNodeTexBrick")
+    pat.offset = 0.5
+    pat.inputs["Scale"].default_value = 3.6
+    pat.inputs["Brick Width"].default_value = 0.45
+    pat.inputs["Row Height"].default_value = 0.45
+    pat.inputs["Mortar Size"].default_value = 0.045
+    pat.inputs["Mortar Smooth"].default_value = 0.20
+    pat.inputs["Color1"].default_value = (0.145, 0.018, 0.022, 1.0)
+    pat.inputs["Color2"].default_value = (0.095, 0.012, 0.016, 1.0)
+    pat.inputs["Mortar"].default_value = (0.24, 0.165, 0.055, 1.0)
+    nt.links.new(mp_r.outputs["Vector"], pat.inputs["Vector"])
+    weave = nt.nodes.new("ShaderNodeTexNoise")
+    weave.inputs["Scale"].default_value = 65.0
+    weave.inputs["Detail"].default_value = 8.0
+    nt.links.new(tc.outputs["Object"], weave.inputs["Vector"])
     rmix = nt.nodes.new("ShaderNodeMix")
     rmix.data_type = "RGBA"
     rmix.blend_type = "MULTIPLY"
-    rmix.inputs["Factor"].default_value = 0.18
-    nt.links.new(rw.outputs["Color"], rmix.inputs[6])
-    nt.links.new(rn.outputs["Color"], rmix.inputs[7])
+    rmix.inputs["Factor"].default_value = 0.25
+    nt.links.new(pat.outputs["Color"], rmix.inputs[6])
+    nt.links.new(weave.outputs["Color"], rmix.inputs[7])
     nt.links.new(rmix.outputs[2], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.94
+    bsdf.inputs["Roughness"].default_value = 0.95
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.06
+        bsdf.inputs["Specular IOR Level"].default_value = 0.04
     rb = nt.nodes.new("ShaderNodeBump")
-    rb.inputs["Strength"].default_value = 0.16
-    rb.inputs["Distance"].default_value = 0.004
-    nt.links.new(rw.outputs["Fac"], rb.inputs["Height"])
+    rb.inputs["Strength"].default_value = 0.22
+    rb.inputs["Distance"].default_value = 0.005
+    nt.links.new(weave.outputs["Fac"], rb.inputs["Height"])
     nt.links.new(rb.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # Classic Navy-Gold Woven Rug Border
+    # Classic Woven Navy-Gold Rug Border
     m, nt, bsdf = new_mat("PDT_Rug_Border")
-    bsdf.inputs["Base Color"].default_value = (0.032, 0.052, 0.115, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.94
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    bw = nt.nodes.new("ShaderNodeTexNoise")
+    bw.inputs["Scale"].default_value = 60.0
+    bw.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Object"], bw.inputs["Vector"])
+    bcr = nt.nodes.new("ShaderNodeValToRGB")
+    bcr.color_ramp.elements[0].color = (0.024, 0.042, 0.095, 1.0)
+    bcr.color_ramp.elements[1].color = (0.045, 0.070, 0.145, 1.0)
+    nt.links.new(bw.outputs["Fac"], bcr.inputs["Fac"])
+    nt.links.new(bcr.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.95
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.06
+        bsdf.inputs["Specular IOR Level"].default_value = 0.04
+    bb = nt.nodes.new("ShaderNodeBump")
+    bb.inputs["Strength"].default_value = 0.18
+    bb.inputs["Distance"].default_value = 0.004
+    nt.links.new(bw.outputs["Fac"], bb.inputs["Height"])
+    nt.links.new(bb.outputs["Normal"], bsdf.inputs["Normal"])
+
+    # Commercial Range Red Control Knob & Matte Black Rubber Cove Base
+    m, nt, bsdf = new_mat("PDT_Knob_Red")
+    bsdf.inputs["Base Color"].default_value = (0.58, 0.035, 0.025, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.25
+
+    m, nt, bsdf = new_mat("PDT_Cove_Dark")
+    bsdf.inputs["Base Color"].default_value = (0.045, 0.048, 0.052, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.65
 
     # Mirror
     m, nt, bsdf = new_mat("PDT_Mirror")
@@ -924,6 +959,59 @@ class UVBuilder:
         ft = self.bm.faces.new(top)
         ft.material_index = mi
 
+    def add_sphere(self, uc: float, vc: float, zc: float, radius: float, mat_name: str, u_segs: int = 16, v_rings: int = 10):
+        """True smooth UV sphere (for billiards balls, finials, lamp globes, etc.)."""
+        mi = self.midx(mat_name)
+        ret = bmesh.ops.create_uvsphere(
+            self.bm, u_segments=u_segs, v_segments=v_rings, radius=radius,
+            matrix=Matrix.Translation(to_world(uc, vc, zc)),
+        )
+        verts_set = set(ret["verts"])
+        for v in ret["verts"]:
+            for f in v.link_faces:
+                if all(fv in verts_set for fv in f.verts):
+                    f.material_index = mi
+                    f.smooth = True
+
+    def add_ellipsoid(self, uc: float, vc: float, zc: float, ru: float, rv: float, rz: float,
+                      mat_name: str, u_segs: int = 16, v_rings: int = 10):
+        """True smooth scaled UV ellipsoid (for soft plump bed pillows & cushions!)."""
+        mi = self.midx(mat_name)
+        ret = bmesh.ops.create_uvsphere(
+            self.bm, u_segments=u_segs, v_segments=v_rings, radius=1.0,
+        )
+        verts_set = set(ret["verts"])
+        for v in ret["verts"]:
+            v.co = to_world(uc + v.co.x * ru, vc + v.co.y * rv, zc + v.co.z * rz)
+        for v in ret["verts"]:
+            for f in v.link_faces:
+                if all(fv in verts_set for fv in f.verts):
+                    f.material_index = mi
+                    f.smooth = True
+
+    def add_sloped_prism_v(self, u0: float, u1: float, v0: float, z0_bot: float, z0_top: float,
+                           v1: float, z1_bot: float, z1_top: float, mat_name: str):
+        """True continuous sloped architectural beam/handrail/soffit running along V from (v0, z0) to (v1, z1)."""
+        mi = self.midx(mat_name)
+        pts = [
+            to_world(u0, v0, z0_bot), to_world(u1, v0, z0_bot),
+            to_world(u1, v1, z1_bot), to_world(u0, v1, z1_bot),
+            to_world(u0, v0, z0_top), to_world(u1, v0, z0_top),
+            to_world(u1, v1, z1_top), to_world(u0, v1, z1_top),
+        ]
+        vs = [self.bm.verts.new(p) for p in pts]
+        quads = [
+            (0, 3, 2, 1),  # bottom soffit
+            (4, 5, 6, 7),  # top rail
+            (0, 1, 5, 4),  # v0 end
+            (2, 3, 7, 6),  # v1 end
+            (3, 0, 4, 7),  # west (-u)
+            (1, 2, 6, 5),  # east (+u)
+        ]
+        for q in quads:
+            f = self.bm.faces.new([vs[i] for i in q])
+            f.material_index = mi
+
     def add_prism(self, poly_uv: list[tuple[float, float]], z0: float, z1: float, mat_name: str):
         """Extrude a CCW 2D polygon in (u,v) from z0 to z1."""
         mi = self.midx(mat_name)
@@ -938,6 +1026,59 @@ class UVBuilder:
         fb.material_index = mi
         ft = self.bm.faces.new(top)
         ft.material_index = mi
+
+    def add_sphere(self, uc: float, vc: float, zc: float, radius: float, mat_name: str, u_segs: int = 16, v_rings: int = 10):
+        """True smooth UV sphere (for billiards balls, finials, lamp globes, etc.)."""
+        mi = self.midx(mat_name)
+        ret = bmesh.ops.create_uvsphere(
+            self.bm, u_segments=u_segs, v_segments=v_rings, radius=radius,
+            matrix=Matrix.Translation(to_world(uc, vc, zc)),
+        )
+        verts_set = set(ret["verts"])
+        for v in ret["verts"]:
+            for f in v.link_faces:
+                if all(fv in verts_set for fv in f.verts):
+                    f.material_index = mi
+                    f.smooth = True
+
+    def add_ellipsoid(self, uc: float, vc: float, zc: float, ru: float, rv: float, rz: float,
+                      mat_name: str, u_segs: int = 16, v_rings: int = 10):
+        """True smooth scaled UV ellipsoid (for soft plump bed pillows & cushions!)."""
+        mi = self.midx(mat_name)
+        ret = bmesh.ops.create_uvsphere(
+            self.bm, u_segments=u_segs, v_segments=v_rings, radius=1.0,
+        )
+        verts_set = set(ret["verts"])
+        for v in ret["verts"]:
+            v.co = to_world(uc + v.co.x * ru, vc + v.co.y * rv, zc + v.co.z * rz)
+        for v in ret["verts"]:
+            for f in v.link_faces:
+                if all(fv in verts_set for fv in f.verts):
+                    f.material_index = mi
+                    f.smooth = True
+
+    def add_sloped_prism_v(self, u0: float, u1: float, v0: float, z0_bot: float, z0_top: float,
+                           v1: float, z1_bot: float, z1_top: float, mat_name: str):
+        """True continuous sloped architectural beam/handrail/soffit running along V from (v0, z0) to (v1, z1)."""
+        mi = self.midx(mat_name)
+        pts = [
+            to_world(u0, v0, z0_bot), to_world(u1, v0, z0_bot),
+            to_world(u1, v1, z1_bot), to_world(u0, v1, z1_bot),
+            to_world(u0, v0, z0_top), to_world(u1, v0, z0_top),
+            to_world(u1, v1, z1_top), to_world(u0, v1, z1_top),
+        ]
+        vs = [self.bm.verts.new(p) for p in pts]
+        quads = [
+            (0, 3, 2, 1),  # bottom soffit
+            (4, 5, 6, 7),  # top rail
+            (0, 1, 5, 4),  # v0 end
+            (2, 3, 7, 6),  # v1 end
+            (3, 0, 4, 7),  # west (-u)
+            (1, 2, 6, 5),  # east (+u)
+        ]
+        for q in quads:
+            f = self.bm.faces.new([vs[i] for i in q])
+            f.material_index = mi
 
     def add_gable_prism_u(self, u0: float, u1: float, v_s: float, v_n: float, z_eave: float, z_ridge: float, mat_name: str):
         """Solid triangular gable prism along u (ridge runs E-W at v_mid)."""
@@ -1180,14 +1321,35 @@ def add_window_u(b: UVBuilder, u_c: float, w: float, v_out: float, normal_sign: 
     # Clear transparent glazing pane (single unobstructed sheet, >=14mm clear of frame edges!)
     b.add_box(iu0 + 0.014, iu1 - 0.014, gv0, gv1, iz0 + 0.014, iz1 - 0.014, "PDT_Glass_Clear")
 
-    # Dark navy-black louvered shutters (offset cleanly outside siding plane)
+    # Dark navy-black architectural louvered shutters (outer frame stiles/rails + recessed horizontal louvers!)
     if shutters:
         sh_w = 0.36
+        st_w = 0.045
         for side in (-1, 1):
             su0 = (u0 - sh_w - 0.025) if side < 0 else (u1 + 0.025)
             su1 = su0 + sh_w
-            # Outer shutter frame + slats
-            b.add_box(su0, su1, shv0, shv1, z0 + 0.02, z1 - 0.02, "PDT_Shutter_Dark")
+            sz0, sz1 = z0 + 0.02, z1 - 0.02
+            szm = 0.5 * (sz0 + sz1)
+            # Outer stiles, top/bottom/mid rails (full shutter depth)
+            b.add_box(su0, su0 + st_w, shv0, shv1, sz0, sz1, "PDT_Shutter_Dark")
+            b.add_box(su1 - st_w, su1, shv0, shv1, sz0, sz1, "PDT_Shutter_Dark")
+            b.add_box(su0 + st_w + 0.002, su1 - st_w - 0.002, shv0, shv1, sz0, sz0 + 0.055, "PDT_Shutter_Dark")
+            b.add_box(su0 + st_w + 0.002, su1 - st_w - 0.002, shv0, shv1, sz1 - 0.055, sz1, "PDT_Shutter_Dark")
+            b.add_box(su0 + st_w + 0.002, su1 - st_w - 0.002, shv0, shv1, szm - 0.028, szm + 0.028, "PDT_Shutter_Dark")
+            # Recessed back panel + 10 horizontal louvered slats creating crisp architectural shadow relief!
+            if normal_sign > 0:
+                bv0, bv1 = shv0, shv0 + 0.014
+                lv0, lv1 = shv0 + 0.015, shv1 - 0.004
+            else:
+                bv0, bv1 = shv1 - 0.014, shv1
+                lv0, lv1 = shv0 + 0.004, shv1 - 0.015
+            b.add_box(su0 + st_w + 0.002, su1 - st_w - 0.002, bv0, bv1, sz0 + 0.058, szm - 0.030, "PDT_Shutter_Dark")
+            b.add_box(su0 + st_w + 0.002, su1 - st_w - 0.002, bv0, bv1, szm + 0.030, sz1 - 0.058, "PDT_Shutter_Dark")
+            for p_z0, p_z1 in ((sz0 + 0.075, szm - 0.045), (szm + 0.045, sz1 - 0.075)):
+                n_sl = 6
+                for si in range(n_sl):
+                    slz = p_z0 + (si + 0.5) * (p_z1 - p_z0) / n_sl
+                    b.add_box(su0 + st_w + 0.004, su1 - st_w - 0.004, lv0, lv1, slz - 0.016, slz + 0.016, "PDT_Shutter_Dark")
 
 
 def add_window_v(b: UVBuilder, u_out: float, normal_sign: float, v_c: float, w: float,
@@ -1236,9 +1398,30 @@ def add_window_v(b: UVBuilder, u_out: float, normal_sign: float, v_c: float, w: 
 
     if shutters:
         sh_w = 0.34
+        st_w = 0.045
         for side in (-1, 1):
             sv0 = (v0 - sh_w - 0.025) if side < 0 else (v1 + 0.025)
-            b.add_box(shu0, shu1, sv0, sv0 + sh_w, z0 + 0.02, z1 - 0.02, "PDT_Shutter_Dark")
+            sv1 = sv0 + sh_w
+            sz0, sz1 = z0 + 0.02, z1 - 0.02
+            szm = 0.5 * (sz0 + sz1)
+            b.add_box(shu0, shu1, sv0, sv0 + st_w, sz0, sz1, "PDT_Shutter_Dark")
+            b.add_box(shu0, shu1, sv1 - st_w, sv1, sz0, sz1, "PDT_Shutter_Dark")
+            b.add_box(shu0, shu1, sv0 + st_w + 0.002, sv1 - st_w - 0.002, sz0, sz0 + 0.055, "PDT_Shutter_Dark")
+            b.add_box(shu0, shu1, sv0 + st_w + 0.002, sv1 - st_w - 0.002, sz1 - 0.055, sz1, "PDT_Shutter_Dark")
+            b.add_box(shu0, shu1, sv0 + st_w + 0.002, sv1 - st_w - 0.002, szm - 0.028, szm + 0.028, "PDT_Shutter_Dark")
+            if normal_sign > 0:
+                bu0, bu1 = shu0, shu0 + 0.014
+                lu0, lu1 = shu0 + 0.015, shu1 - 0.004
+            else:
+                bu0, bu1 = shu1 - 0.014, shu1
+                lu0, lu1 = shu0 + 0.004, shu1 - 0.015
+            b.add_box(bu0, bu1, sv0 + st_w + 0.002, sv1 - st_w - 0.002, sz0 + 0.058, szm - 0.030, "PDT_Shutter_Dark")
+            b.add_box(bu0, bu1, sv0 + st_w + 0.002, sv1 - st_w - 0.002, szm + 0.030, sz1 - 0.058, "PDT_Shutter_Dark")
+            for p_z0, p_z1 in ((sz0 + 0.075, szm - 0.045), (szm + 0.045, sz1 - 0.075)):
+                n_sl = 6
+                for si in range(n_sl):
+                    slz = p_z0 + (si + 0.5) * (p_z1 - p_z0) / n_sl
+                    b.add_box(lu0, lu1, sv0 + st_w + 0.004, sv1 - st_w - 0.004, slz - 0.016, slz + 0.016, "PDT_Shutter_Dark")
 
 
 def add_balustrade_u(b: UVBuilder, u0: float, u1: float, vc: float, z0: float, z1: float, posts: list[float]):
@@ -1640,13 +1823,13 @@ def build_exterior(b: UVBuilder, coll: bpy.types.Collection, root_empty: bpy.typ
     ped_z0 = ZM_EAVE + 0.02
     ped_peak = ZM_RIDGE - 0.04
 
-    # Main E-W charcoal-slate gable roof: continuous South slope + continuous North slope (center stops cleanly behind brick pediment, ZERO valley hole!)
+    # Main E-W charcoal-slate gable roof: continuous South slope (clean flush at West Wing junction U_MAIN_W, zero protruding wedge!)
     v_n_eave = V_MAIN_N + 0.38
     z_n_eave = ZM_EAVE - 0.02
     v_ped_stop = V_MAIN_N - 0.22
     frac_stop = (v_n_eave - v_ped_stop) / (v_n_eave - v_mid_main)
     z_ped_stop = z_n_eave + frac_stop * (ZM_RIDGE - z_n_eave)
-    b.add_roof_slope_u(U_MAIN_W - 0.20, U_MAIN_E + 0.20, V_MAIN_S - 0.38, v_mid_main, ZM_EAVE - 0.02, ZM_RIDGE, 0.22, "PDT_Roof_Slate")
+    b.add_roof_slope_u(U_MAIN_W - 0.025, U_MAIN_E + 0.20, V_MAIN_S - 0.38, v_mid_main, ZM_EAVE - 0.02, ZM_RIDGE, 0.22, "PDT_Roof_Slate")
     b.add_roof_slope_u(U_MAIN_W - 0.20, ped_w + 0.15, v_n_eave, v_mid_main, z_n_eave, ZM_RIDGE, 0.22, "PDT_Roof_Slate")
     b.add_roof_slope_u(ped_w + 0.15, ped_e - 0.15, v_ped_stop, v_mid_main, z_ped_stop, ZM_RIDGE, 0.22, "PDT_Roof_Slate")
     b.add_roof_slope_u(ped_e - 0.15, U_MAIN_E + 0.20, v_n_eave, v_mid_main, z_n_eave, ZM_RIDGE, 0.22, "PDT_Roof_Slate")
@@ -1656,12 +1839,14 @@ def build_exterior(b: UVBuilder, coll: bpy.types.Collection, root_empty: bpy.typ
     b.add_gable_prism_u(U_MAIN_E - 0.36, U_MAIN_E, V_MAIN_S, V_MAIN_N, ZM_EAVE + 0.004, ZM_RIDGE + 0.04, "PDT_Siding_White")
 
     # Stepped White End-Gable Parapet Rake Coping + Eave Kneelers + Square Peak Chimney Finials (matching 2017 photo!)
-    for pu0, pu1 in ((U_MAIN_W - 0.26, U_MAIN_W + 0.12), (U_MAIN_E - 0.12, U_MAIN_E + 0.26)):
-        # Sloped stepped parapet rake coping strips cleanly capping the slate roof edge (leaving clapboard visible below!)
-        b.add_roof_slope_u(pu0, pu1, V_MAIN_S - 0.26, v_mid_main - 0.03, ZM_EAVE + 0.06, ZM_RIDGE + 0.09, 0.36, "PDT_Trim_White")
+    for side_k, (pu0, pu1) in (("W", (U_MAIN_W - 0.26, U_MAIN_W + 0.12)), ("E", (U_MAIN_E - 0.12, U_MAIN_E + 0.26))):
+        # South rake stops cleanly at V_MAIN_S on West side (meets West Wing roof cleanly without protruding wedge!)
+        s_eave_v = (V_MAIN_S + 0.06) if side_k == "W" else (V_MAIN_S - 0.26)
+        b.add_roof_slope_u(pu0, pu1, s_eave_v, v_mid_main - 0.03, ZM_EAVE + 0.06, ZM_RIDGE + 0.09, 0.36, "PDT_Trim_White")
         b.add_roof_slope_u(pu0, pu1, V_MAIN_N + 0.26, v_mid_main + 0.03, ZM_EAVE + 0.06, ZM_RIDGE + 0.09, 0.36, "PDT_Trim_White")
-        # Kneeler pedestals at eaves (strictly outside roof U edges!)
-        b.add_box(pu0 - 0.04, pu1 + 0.04, V_MAIN_S - 0.34, V_MAIN_S + 0.24, ZM_EAVE - 0.18, ZM_EAVE + 0.50, "PDT_Trim_White")
+        # Kneeler pedestals at eaves (omit South-West protruding kneeler over West Wing roof!)
+        if side_k == "E":
+            b.add_box(pu0 - 0.04, pu1 + 0.04, V_MAIN_S - 0.34, V_MAIN_S + 0.24, ZM_EAVE - 0.18, ZM_EAVE + 0.50, "PDT_Trim_White")
         b.add_box(pu0 - 0.04, pu1 + 0.04, V_MAIN_N - 0.24, V_MAIN_N + 0.34, ZM_EAVE - 0.18, ZM_EAVE + 0.50, "PDT_Trim_White")
         # Iconic vertical white peak cap/finial seen at far-left & mid-right of 2017 photo!
         b.add_box(pu0 - 0.03, pu1 + 0.03, v_mid_main - 0.46, v_mid_main + 0.46, ZM_RIDGE + 0.22, ZM_RIDGE + 0.88, "PDT_Trim_White")
@@ -1805,11 +1990,10 @@ def build_exterior(b: UVBuilder, coll: bpy.types.Collection, root_empty: bpy.typ
     #    Parapet + Flat Roof + Recessed East Window Slot + Vertical White Φ Δ Θ!)
     # =========================================================================
     tow_z1 = ZW_EAVE
-    # North brick wall (continuous red brick outside, cream plaster inside stair shaft!)
-    b.add_box(U_TOW_W, U_TOW_E, V_TOW_N - T_EXT, V_TOW_N, ZW_F1, tow_z1, "PDT_Brick_Red", face_mats={2: "PDT_Plaster_Cream"})
-    # West brick wall (tightly sealed to West Wing North wall with zero sky sliver; plaster on inner & South return faces!)
-    b.add_box(U_TOW_W, U_TOW_W + T_EXT, V_WEST_N - T_EXT, V_TOW_N - T_EXT - 0.002, ZW_F1, ZW_C1, "PDT_Brick_Red", face_mats={5: "PDT_Plaster_Warm", 2: "PDT_Plaster_Warm"})
-    b.add_box(U_TOW_W, U_TOW_W + T_EXT, V_WEST_N - T_EXT, V_TOW_N - T_EXT - 0.002, ZW_C1, tow_z1, "PDT_Brick_Red", face_mats={5: "PDT_Plaster_Cream", 2: "PDT_Plaster_Cream"})
+    # North & West brick walls split cleanly by floor so F1/F2/F3 bisected cutaways show crisp solid walls!
+    for z_a, z_b, imat in ((ZW_F1, ZW_C1, "PDT_Plaster_Warm"), (ZW_C1, ZW_C2 + 0.10, "PDT_Plaster_Cream"), (ZW_C2 + 0.10, tow_z1, "PDT_Plaster_Cream")):
+        b.add_box(U_TOW_W, U_TOW_E, V_TOW_N - T_EXT, V_TOW_N, z_a, z_b, "PDT_Brick_Red", face_mats={2: imat})
+        b.add_box(U_TOW_W, U_TOW_W + T_EXT, V_WEST_N - T_EXT, V_TOW_N - T_EXT - 0.002, z_a, z_b, "PDT_Brick_Red", face_mats={5: imat, 2: imat})
     # East brick return wall with iconic vertical recessed stair-landing window slot + plaster interior faces!
     tow_e_ops = [
         (3.78 - 0.44, 3.78 + 0.44, 1.55, 3.30),
@@ -1817,7 +2001,8 @@ def build_exterior(b: UVBuilder, coll: bpy.types.Collection, root_empty: bpy.typ
         (3.78 - 0.44, 3.78 + 0.44, 7.15, 9.25),
     ]
     b.add_wall_v_punched(U_TOW_E - T_EXT, U_TOW_E, V_WEST_N + 0.002, V_TOW_N - T_EXT - 0.002, ZW_F1, ZW_C1, tow_e_ops, "PDT_Brick_Red", inner_mat="PDT_Plaster_Warm", normal_sign=+1.0)
-    b.add_wall_v_punched(U_TOW_E - T_EXT, U_TOW_E, V_WEST_N + 0.002, V_TOW_N - T_EXT - 0.002, ZW_C1, tow_z1, tow_e_ops, "PDT_Brick_Red", inner_mat="PDT_Plaster_Cream", normal_sign=+1.0)
+    b.add_wall_v_punched(U_TOW_E - T_EXT, U_TOW_E, V_WEST_N + 0.002, V_TOW_N - T_EXT - 0.002, ZW_C1, ZW_C2 + 0.10, tow_e_ops, "PDT_Brick_Red", inner_mat="PDT_Plaster_Cream", normal_sign=+1.0)
+    b.add_wall_v_punched(U_TOW_E - T_EXT, U_TOW_E, V_WEST_N + 0.002, V_TOW_N - T_EXT - 0.002, ZW_C2 + 0.10, tow_z1, tow_e_ops, "PDT_Brick_Red", inner_mat="PDT_Plaster_Cream", normal_sign=+1.0)
     # Interior plaster corner wrap at NW Stair Tower East junction (eliminates exposed red brick & light slit in Chapter Room!)
     b.add_box(U_TOW_E - T_EXT, U_TOW_E - 0.004, V_WEST_N - T_EXT, V_WEST_N - 0.002, ZW_F1, ZW_C1, "PDT_Plaster_Warm")
     b.add_box(U_TOW_E - T_EXT, U_TOW_E - 0.004, V_WEST_N - T_EXT, V_WEST_N - 0.002, ZW_C1, tow_z1, "PDT_Plaster_Cream")
@@ -1908,8 +2093,8 @@ def add_mission_chair(b: UVBuilder, uc: float, vc: float, z0: float, yaw_deg: fl
 
 
 def add_mission_sofa(b: UVBuilder, uc: float, vc: float, z0: float, length: float, facing: str = "N"):
-    """Multi-part Mission oak & tufted brown leather sofa (or club armchair when length ~ 0.95 m)."""
-    # Orient local X along sofa length, local Y toward front of seat
+    """Sculpted Gustav Stickley Mission oak & tufted leather sofa/armchair with open slatted oak sides,
+    chamfered plush cushions, and accent throw pillows (zero blocky crate geometry!)."""
     yaw = {"N": 0.0, "S": 180.0, "E": -90.0, "W": 90.0}[facing]
     rad = math.radians(yaw)
     c, s = math.cos(rad), math.sin(rad)
@@ -1920,27 +2105,52 @@ def add_mission_sofa(b: UVBuilder, uc: float, vc: float, z0: float, length: floa
         b.add_prism(poly, z0 + lz0, z0 + lz1, mat_name)
 
     hl = 0.5 * length
-    # Heavy Mission oak side frames with vertical slats
+    # Open Mission oak side frames: 4 corner posts + bottom/top side rails + 3 open vertical slats + beveled wide armrest!
     for side in (-1, 1):
-        ax0 = side * (hl - 0.10) - 0.05
-        ax1 = ax0 + 0.10
-        rbox(ax0, ax1, -0.44, 0.42, 0.004, 0.64, "PDT_Oak_Dark")
-        # Wide flat Mission oak armrest cap
-        rbox(ax0 - 0.02, ax1 + 0.02, -0.46, 0.44, 0.642, 0.69, "PDT_Oak_Dark")
-    # Oak base apron & rear crest rail
-    rbox(-hl + 0.10, hl - 0.10, -0.44, 0.40, 0.12, 0.28, "PDT_Oak_Dark")
-    rbox(-hl + 0.08, hl - 0.08, -0.44, -0.34, 0.28, 0.86, "PDT_Oak_Dark")
-    # Cushions (split into 2 or 3 cushions for realistic visual articulation!)
+        ax0 = side * (hl - 0.085) - 0.045
+        ax1 = ax0 + 0.09
+        # Front & rear square oak corner posts (legs extending up to armrest & backrest!)
+        rbox(ax0, ax1, 0.34, 0.43, 0.004, 0.62, "PDT_Oak_Dark")
+        rbox(ax0, ax1, -0.44, -0.35, 0.004, 0.84, "PDT_Oak_Dark")
+        # Side bottom rail & under-arm rail + 3 open vertical Mission oak slats
+        rbox(ax0 + 0.015, ax1 - 0.015, -0.35, 0.34, 0.16, 0.24, "PDT_Oak_Dark")
+        rbox(ax0 + 0.015, ax1 - 0.015, -0.35, 0.34, 0.54, 0.60, "PDT_Oak_Dark")
+        for sy in (-0.21, -0.02, 0.17):
+            rbox(ax0 + 0.025, ax1 - 0.025, sy - 0.028, sy + 0.028, 0.242, 0.538, "PDT_Oak_Dark")
+        # Wide overhanging sculpted Mission armrest cap (2-tier chamfer)
+        rbox(ax0 - 0.025, ax1 + 0.025, -0.45, 0.46, 0.622, 0.662, "PDT_Oak_Dark")
+        rbox(ax0 - 0.012, ax1 + 0.012, -0.43, 0.44, 0.664, 0.680, "PDT_Oak_Dark")
+    # Recessed lower front oak stretcher & slatted Mission oak backrest frame!
+    rbox(-hl + 0.09, hl - 0.09, 0.32, 0.39, 0.16, 0.26, "PDT_Oak_Dark")
+    rbox(-hl + 0.09, hl - 0.09, -0.43, -0.35, 0.18, 0.28, "PDT_Oak_Dark")
+    rbox(-hl + 0.09, hl - 0.09, -0.43, -0.35, 0.74, 0.83, "PDT_Oak_Dark")
+    # Open vertical Mission oak backrest spindles (visible cleanly from rear camera angle!)
+    n_sp = max(4, int((length - 0.30) / 0.16))
+    for i in range(n_sp):
+        sx = (-hl + 0.16) + (i + 0.5) * ((length - 0.32) / n_sp)
+        rbox(sx - 0.026, sx + 0.026, -0.415, -0.365, 0.282, 0.738, "PDT_Oak_Dark")
+    # Upholstered seat deck & multi-tiered softened plush leather seat/back cushions!
+    rbox(-hl + 0.11, hl - 0.11, -0.34, 0.34, 0.24, 0.295, "PDT_Oak_Dark")
     n_cush = 1 if length < 1.15 else (2 if length < 1.95 else 3)
-    inner_l = length - 0.24
+    inner_l = length - 0.22
     cw = inner_l / n_cush
     for i in range(n_cush):
-        cx0 = -0.5 * inner_l + i * cw + 0.020
-        cx1 = cx0 + cw - 0.040
-        # Seat cushion (cleanly clear of oak side frames & backrest!)
-        rbox(cx0, cx1, -0.24, 0.39, 0.290, 0.46, "PDT_Leather_Brown")
-        # Back cushion
-        rbox(cx0, cx1, -0.325, -0.14, 0.468, 0.88, "PDT_Leather_Brown")
+        cx0 = -0.5 * inner_l + i * cw + 0.018
+        cx1 = cx0 + cw - 0.036
+        # Plush 3-tier rounded seat cushion (beveled top & front edge!)
+        rbox(cx0 + 0.012, cx1 - 0.012, -0.26, 0.39, 0.300, 0.335, "PDT_Leather_Brown")
+        rbox(cx0, cx1, -0.27, 0.41, 0.337, 0.435, "PDT_Leather_Brown")
+        rbox(cx0 + 0.022, cx1 - 0.022, -0.24, 0.38, 0.437, 0.468, "PDT_Leather_Brown")
+        # Plush reclined back cushion (stepped backward with soft crown — >=14mm clear of armrest Z!)
+        rbox(cx0 + 0.008, cx1 - 0.008, -0.34, -0.14, 0.472, 0.642, "PDT_Leather_Brown")
+        rbox(cx0 + 0.014, cx1 - 0.014, -0.355, -0.17, 0.644, 0.84, "PDT_Leather_Brown")
+        rbox(cx0 + 0.035, cx1 - 0.035, -0.335, -0.20, 0.842, 0.882, "PDT_Leather_Brown")
+    # Accent throw pillows in Phi Delta Theta Azure & Gold at sofa ends (10mm clear of back cushion Z!)
+    if length >= 1.80:
+        for side, pmat in ((-1, "PDT_Fabric_Azure"), (1, "PDT_Fabric_Gold")):
+            px = side * (hl - 0.26)
+            rbox(px - 0.14, px + 0.14, -0.15, 0.05, 0.482, 0.72, pmat)
+            rbox(px - 0.11, px + 0.11, -0.12, 0.03, 0.722, 0.76, pmat)
 
 
 def add_bookcase(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, z1: float,
@@ -2039,14 +2249,16 @@ def add_rug(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float)
 
 
 def add_switchback_stair(b: UVBuilder, u0: float, u1: float, v0: float, v1: float,
-                         z_bot: float, z_top: float, wood_tread="PDT_Oak_Dark", rail_mat="PDT_Oak_Dark"):
-    """Walkable 2-flight switchback staircase (West flight UP to mid-landing on South, East flight UP to top)
-    with full center AND outer code-compliant newels, balusters, and handrails."""
+                         z_bot: float, z_top: float, wood_tread="PDT_Oak_Dark", rail_mat="PDT_Oak_Dark",
+                         soffit_mat="PDT_Plaster_Cream"):
+    """Walkable 2-flight switchback staircase with TRUE continuous sloped handrails, continuous sloped stringers,
+    smooth sloped ceiling soffit underneath the upper flight, and square vertical balusters (zero broken T-posts!)."""
     um = 0.5 * (u0 + u1)
     zm = 0.5 * (z_bot + z_top)
     land_v = v0 + 1.20
-    # Mid-landing slab
+    # Mid-landing slab (oak top + smooth cream plaster soffit underside, cleanly inset 15mm clear of oak edges!)
     b.add_box(u0 + 0.02, u1 - 0.02, v0 + 0.02, land_v, zm - 0.14, zm, wood_tread)
+    b.add_box(u0 + 0.035, u1 - 0.035, v0 + 0.035, land_v - 0.015, zm - 0.175, zm - 0.146, soffit_mat)
     # West flight: North (v1) -> South (land_v), going UP z_bot -> zm
     n_steps = 8
     run_len = (v1 - land_v)
@@ -2056,65 +2268,169 @@ def add_switchback_stair(b: UVBuilder, u0: float, u1: float, v0: float, v1: floa
         sv1 = v1 - i * dv
         sv0 = sv1 - dv
         sz1 = z_bot + (i + 1) * dz
-        b.add_box(u0 + 0.04, um - 0.08, sv0, sv1, max(z_bot, sz1 - dz - 0.12), sz1, wood_tread)
+        b.add_box(u0 + 0.08, um - 0.08, sv0, sv1, max(z_bot, sz1 - dz - 0.04), sz1, wood_tread)
     # East flight: South (land_v) -> North (v1), going UP zm -> z_top
     for i in range(n_steps):
         sv0 = land_v + i * dv
         sv1 = sv0 + dv
         sz1 = zm + (i + 1) * dz
-        b.add_box(um + 0.08, u1 - 0.04, sv0, sv1, max(zm, sz1 - dz - 0.12), sz1, wood_tread)
-    # Center & outer newel posts (offset 10mm above landing/floor slab to avoid coplanar touch!)
-    b.add_box(um - 0.08, um + 0.08, v1 - 0.18, v1 - 0.02, z_bot + 0.010, z_bot + 1.05, rail_mat)
-    b.add_box(u0 + 0.02, u0 + 0.14, v1 - 0.16, v1 - 0.02, z_bot + 0.010, z_bot + 1.05, rail_mat)
-    b.add_box(u0 + 0.02, u0 + 0.14, land_v - 0.06, land_v + 0.06, zm + 0.010, zm + 1.05, rail_mat)
-    b.add_box(um - 0.08, um + 0.08, land_v - 0.08, land_v + 0.08, zm + 0.010, zm + 1.05, rail_mat)
-    b.add_box(um - 0.08, um + 0.08, v1 - 0.18, v1 - 0.02, z_top + 0.010, z_top + 1.05, rail_mat)
-    # Sloped handrails & balusters on center spine + outer West edge of lower flight
-    for i in range(n_steps):
-        sv = v1 - (i + 0.5) * dv
-        sz = z_bot + (i + 0.5) * dz
-        b.add_box(um - 0.07, um - 0.03, sv - 0.02, sv + 0.02, sz + 0.02, sz + 0.92, rail_mat)
-        b.add_box(um - 0.08, um - 0.02, sv - 0.55 * dv, sv + 0.55 * dv, sz + 0.90, sz + 0.97, rail_mat)
-        b.add_box(u0 + 0.05, u0 + 0.09, sv - 0.02, sv + 0.02, sz + 0.02, sz + 0.92, rail_mat)
-        b.add_box(u0 + 0.04, u0 + 0.10, sv - 0.55 * dv, sv + 0.55 * dv, sz + 0.90, sz + 0.97, rail_mat)
-        sv2 = land_v + (i + 0.5) * dv
-        sz2 = zm + (i + 0.5) * dz
-        b.add_box(um + 0.03, um + 0.07, sv2 - 0.02, sv2 + 0.02, sz2 + 0.02, sz2 + 0.92, rail_mat)
-        b.add_box(um + 0.02, um + 0.08, sv2 - 0.55 * dv, sv2 + 0.55 * dv, sz2 + 0.90, sz2 + 0.97, rail_mat)
+        b.add_box(um + 0.08, u1 - 0.08, sv0, sv1, max(zm, sz1 - dz - 0.015), sz1, wood_tread)
+    # Smooth continuous sloped carriage soffit fully enclosing East upper flight underside (15mm inset clear of stringers/steps!)
+    b.add_sloped_prism_v(um + 0.095, u1 - 0.095, land_v + 0.025, zm - 0.32, zm - 0.08, v1 - 0.025, z_top - 0.32, z_top - 0.08, soffit_mat)
+    # Continuous sloped oak outer & center stringer skirts
+    b.add_sloped_prism_v(u0 + 0.02, u0 + 0.08, v1, z_bot + 0.01, z_bot + 0.24, land_v, zm - 0.12, zm + 0.14, rail_mat)
+    b.add_sloped_prism_v(um - 0.08, um - 0.02, v1, z_bot + 0.01, z_bot + 0.24, land_v, zm - 0.12, zm + 0.14, rail_mat)
+    b.add_sloped_prism_v(um + 0.02, um + 0.08, land_v, zm - 0.12, zm + 0.14, v1, z_top - 0.18, z_top + 0.10, rail_mat)
+    # Square oak newel posts w/ pyramid-stepped caps (offset 10mm clear of floor/landing!)
+    for nu, nv, nz in (
+        (um, v1 - 0.08, z_bot), (u0 + 0.06, v1 - 0.08, z_bot),
+        (u0 + 0.06, land_v, zm), (um, land_v, zm), (um, v1 - 0.08, z_top),
+    ):
+        b.add_box(nu - 0.065, nu + 0.065, nv - 0.065, nv + 0.065, nz + 0.010, nz + 1.04, rail_mat)
+        b.add_box(nu - 0.080, nu + 0.080, nv - 0.080, nv + 0.080, nz + 1.042, nz + 1.09, rail_mat)
+    # TRUE CONTINUOUS SLOPED OAK HANDRAILS (zero broken horizontal T-pieces!)
+    b.add_sloped_prism_v(um - 0.075, um - 0.015, v1 - 0.08, z_bot + 0.90, z_bot + 0.97, land_v, zm + 0.90, zm + 0.97, rail_mat)
+    b.add_sloped_prism_v(u0 + 0.025, u0 + 0.085, v1 - 0.08, z_bot + 0.90, z_bot + 0.97, land_v, zm + 0.90, zm + 0.97, rail_mat)
+    b.add_sloped_prism_v(um + 0.015, um + 0.075, land_v, zm + 0.90, zm + 0.97, v1 - 0.08, z_top + 0.90, z_top + 0.97, rail_mat)
+    # Slim vertical square oak balusters rising cleanly from treads into the underside of the continuous sloped handrail!
+    n_bal = 14
+    for i in range(1, n_bal):
+        f = i / n_bal
+        sv_w = (v1 - 0.08) + f * (land_v - (v1 - 0.08))
+        sz_w = z_bot + f * (zm - z_bot)
+        b.add_box(um - 0.062, um - 0.028, sv_w - 0.017, sv_w + 0.017, sz_w + 0.06, sz_w + 0.902, rail_mat)
+        b.add_box(u0 + 0.038, u0 + 0.072, sv_w - 0.017, sv_w + 0.017, sz_w + 0.06, sz_w + 0.902, rail_mat)
+        sv_e = land_v + f * ((v1 - 0.08) - land_v)
+        sz_e = zm + f * (z_top - zm)
+        b.add_box(um + 0.028, um + 0.062, sv_e - 0.017, sv_e + 0.017, sz_e + 0.06, sz_e + 0.902, rail_mat)
+
+
+def add_stairwell_balustrade(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, mat_name="PDT_Oak_Dark"):
+    """Continuous horizontal oak safety balustrade with bottom rail, top handrail & balusters."""
+    if abs(u1 - u0) >= abs(v1 - v0):  # runs along U
+        vc = 0.5 * (v0 + v1)
+        b.add_box(u0, u1, vc - 0.045, vc + 0.045, z0 + 0.010, z0 + 0.09, mat_name)
+        b.add_box(u0, u1, vc - 0.055, vc + 0.055, z0 + 0.94, z0 + 1.01, mat_name)
+        b.add_box(u0 - 0.05, u0 + 0.06, vc - 0.06, vc + 0.06, z0 + 0.010, z0 + 1.05, mat_name)
+        b.add_box(u1 - 0.06, u1 + 0.05, vc - 0.06, vc + 0.06, z0 + 0.010, z0 + 1.05, mat_name)
+        n_b = max(3, int(abs(u1 - u0) / 0.16))
+        for i in range(1, n_b):
+            bu = u0 + i * (u1 - u0) / n_b
+            b.add_box(bu - 0.017, bu + 0.017, vc - 0.017, vc + 0.017, z0 + 0.092, z0 + 0.938, mat_name)
+    else:  # runs along V
+        uc = 0.5 * (u0 + u1)
+        b.add_box(uc - 0.045, uc + 0.045, v0, v1, z0 + 0.010, z0 + 0.09, mat_name)
+        b.add_box(uc - 0.055, uc + 0.055, v0, v1, z0 + 0.94, z0 + 1.01, mat_name)
+        b.add_box(uc - 0.06, uc + 0.06, v0 - 0.05, v0 + 0.06, z0 + 0.010, z0 + 1.05, mat_name)
+        b.add_box(uc - 0.06, uc + 0.06, v1 - 0.06, v1 + 0.05, z0 + 0.010, z0 + 1.05, mat_name)
+        n_b = max(3, int(abs(v1 - v0) / 0.16))
+        for i in range(1, n_b):
+            bv = v0 + i * (v1 - v0) / n_b
+            b.add_box(uc - 0.017, uc + 0.017, bv - 0.017, bv + 0.017, z0 + 0.092, z0 + 0.938, mat_name)
+
+
+def add_cased_door_u(b: UVBuilder, du0: float, du1: float, v0: float, v1: float, z0: float, z1: float,
+                     swing_dir: float = 1.0, casing_mat="PDT_Enamel_White", door_mat="PDT_Oak_Medium"):
+    """White enamel cased corridor doorway with projecting architrave trim + slightly ajar paneled oak door & brass handle."""
+    # Inset jambs & head strictly inside punched opening (6mm clear of plaster faces)
+    b.add_box(du0 + 0.006, du0 + 0.052, v0 - 0.012, v1 + 0.012, z0 + 0.006, z1 - 0.006, casing_mat)
+    b.add_box(du1 - 0.052, du1 - 0.006, v0 - 0.012, v1 + 0.012, z0 + 0.006, z1 - 0.006, casing_mat)
+    b.add_box(du0 + 0.006, du1 - 0.006, v0 - 0.012, v1 + 0.012, z1 - 0.052, z1 - 0.006, casing_mat)
+    # Projecting corridor-side architrave casing trim
+    vc_face = (v0 - 0.022, v0 - 0.004) if swing_dir > 0 else (v1 + 0.004, v1 + 0.022)
+    b.add_box(du0 - 0.055, du0 + 0.050, vc_face[0], vc_face[1], z0 + 0.006, z1 + 0.055, casing_mat)
+    b.add_box(du1 - 0.050, du1 + 0.055, vc_face[0], vc_face[1], z0 + 0.006, z1 + 0.055, casing_mat)
+    b.add_box(du0 - 0.055, du1 + 0.055, vc_face[0], vc_face[1], z1 - 0.045, z1 + 0.055, casing_mat)
+    # Paneled oak bedroom door standing cleanly ajar (~55 deg into suite so rooms stay visibly open!)
+    dw = (du1 - du0) - 0.12
+    dh = (z1 - z0) - 0.07
+    hinge_u = du0 + 0.06
+    hinge_v = v1 if swing_dir > 0 else v0
+    ang = math.radians(58.0 * swing_dir)
+    ca, sa = math.cos(ang), math.sin(ang)
+    t_d = 0.042
+    pts = [
+        (hinge_u, hinge_v),
+        (hinge_u + dw * ca, hinge_v + dw * sa),
+        (hinge_u + dw * ca - t_d * sa, hinge_v + dw * sa + t_d * ca),
+        (hinge_u - t_d * sa, hinge_v + t_d * ca),
+    ]
+    b.add_prism(pts, z0 + 0.012, z0 + 0.012 + dh, door_mat)
+    # Brass lever handle near latch edge
+    hu = hinge_u + (dw - 0.10) * ca
+    hv = hinge_v + (dw - 0.10) * sa
+    b.add_cyl(hu, hv, z0 + 0.94, z0 + 1.00, 0.032, 0.032, 10, "PDT_Brass")
 
 
 def add_student_bedroom(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float,
-                        head_side: str = "E", desk_side: str = "W", z_ceil: float | None = None):
-    """Furnished brotherhood study/bedroom suite (zero furniture collision even in narrow 2.9m suites!)."""
+                        head_side: str = "E", desk_side: str = "W", z_ceil: float | None = None,
+                        g_b: UVBuilder | None = None):
+    """Richly furnished brotherhood study/bedroom suite (collision-free, baseboards, area rug, soft pillows & draped bedding,
+    4-drawer dresser w/ brass pulls, study desk w/ lamp & books, wall art, and ceiling dome luminaire!)."""
     uc = 0.5 * (u0 + u1)
     vc = 0.5 * (v0 + v1)
-    u_span = u1 - u0
     v_span = v1 - v0
     if z_ceil is not None:
         add_ceiling_dome(b, uc, vc, z_ceil, "PDT_Light_Warm")
+        # Decorative brass finial cap below dome
+        b.add_cyl(uc, vc, z_ceil - 0.17, z_ceil - 0.146, 0.025, 0.015, 10, "PDT_Brass")
+
+    # Crisp white enamel baseboards along East & West interior walls (1910 Scroll exact spec!)
+    b.add_box(u0 + 0.004, u0 + 0.026, v0 + 0.04, v1 - 0.04, z0 + 0.004, z0 + 0.135, "PDT_Enamel_White")
+    b.add_box(u1 - 0.026, u1 - 0.004, v0 + 0.04, v1 - 0.04, z0 + 0.004, z0 + 0.135, "PDT_Enamel_White")
 
     if v_span >= 3.60:
-        # Deep room (Main North suites & West Wing suites): orient bed N-S along one side wall, desk on opposite wall!
-        # Guarantees >= 1.15 m wide open aisle between bed & study chair with ZERO clipping!
-        bv0, bv1 = vc - 1.05, vc + 1.00
+        # Deep room (Main North suites & West Wing suites): bed N-S along one side wall, desk opposite + dresser + rug!
+        bv0, bv1 = vc - 1.08, vc + 0.98
         if head_side == "E":
-            bu0, bu1 = u1 - 1.14, u1 - 0.10
-            # Bedside oak nightstand south of bed + area rug beside bed
-            b.add_box(u1 - 0.62, u1 - 0.10, bv0 - 0.58, bv0 - 0.08, z0 + 0.004, z0 + 0.58, "PDT_Oak_Medium")
-            b.add_cyl(u1 - 0.36, bv0 - 0.33, z0 + 0.584, z0 + 0.78, 0.06, 0.03, 12, "PDT_Brass")
-            b.add_cyl(u1 - 0.36, bv0 - 0.33, z0 + 0.782, z0 + 0.94, 0.13, 0.09, 12, "PDT_Light_Warm")
+            bu0, bu1 = u1 - 1.14, u1 - 0.08
+            # Bedside oak nightstand w/ glowing brass lamp south of bed
+            b.add_box(u1 - 0.62, u1 - 0.08, bv0 - 0.58, bv0 - 0.08, z0 + 0.004, z0 + 0.58, "PDT_Oak_Medium")
+            b.add_box(u1 - 0.635, u1 - 0.622, bv0 - 0.52, bv0 - 0.14, z0 + 0.34, z0 + 0.52, "PDT_Oak_Dark")
+            b.add_cyl(u1 - 0.35, bv0 - 0.33, z0 + 0.584, z0 + 0.78, 0.06, 0.025, 12, "PDT_Brass")
+            b.add_cyl(u1 - 0.35, bv0 - 0.33, z0 + 0.782, z0 + 0.96, 0.135, 0.095, 14, "PDT_Light_Warm")
+            # 4-Drawer Oak Dresser w/ brass pulls cleanly north of bed (away from window!)
+            if v1 - bv1 >= 1.15:
+                dr_v0, dr_v1 = bv1 + 0.22, min(v1 - 0.22, bv1 + 1.08)
+                b.add_box(u1 - 0.56, u1 - 0.06, dr_v0, dr_v1, z0 + 0.004, z0 + 0.96, "PDT_Oak_Medium")
+                for dz in (0.14, 0.34, 0.54, 0.74):
+                    b.add_box(u1 - 0.578, u1 - 0.562, dr_v0 + 0.06, dr_v1 - 0.06, z0 + dz, z0 + dz + 0.16, "PDT_Oak_Dark")
+                    b.add_cyl(u1 - 0.59, 0.5 * (dr_v0 + dr_v1), z0 + dz + 0.06, z0 + dz + 0.10, 0.016, 0.016, 8, "PDT_Brass")
+            # Woven bedside area rug cleanly in open aisle clear of desk & chair!
+            rg_u0 = max(u0 + 1.28, bu0 - 0.82)
+            if bu0 - rg_u0 >= 0.48:
+                add_rug(b, rg_u0, bu0 - 0.06, bv0 + 0.12, bv1 - 0.12, z0 + 0.002)
+            # Framed heritage artwork mounted cleanly on East wall above bed!
+            if g_b is not None:
+                add_framed_graphic(g_b, u1 - 0.07, u1 - 0.03, vc - 0.55, vc + 0.45, z0 + 1.48, z0 + 2.18, "W", "PDT_Graphic_Composite", "PDT_Oak_Dark")
         else:
-            bu0, bu1 = u0 + 0.10, u0 + 1.14
-            b.add_box(u0 + 0.10, u0 + 0.62, bv0 - 0.58, bv0 - 0.08, z0 + 0.004, z0 + 0.58, "PDT_Oak_Medium")
-            b.add_cyl(u0 + 0.36, bv0 - 0.33, z0 + 0.584, z0 + 0.78, 0.06, 0.03, 12, "PDT_Brass")
-            b.add_cyl(u0 + 0.36, bv0 - 0.33, z0 + 0.782, z0 + 0.94, 0.13, 0.09, 12, "PDT_Light_Warm")
+            bu0, bu1 = u0 + 0.08, u0 + 1.14
+            b.add_box(u0 + 0.08, u0 + 0.62, bv0 - 0.58, bv0 - 0.08, z0 + 0.004, z0 + 0.58, "PDT_Oak_Medium")
+            b.add_box(u0 + 0.622, u0 + 0.635, bv0 - 0.52, bv0 - 0.14, z0 + 0.34, z0 + 0.52, "PDT_Oak_Dark")
+            b.add_cyl(u0 + 0.35, bv0 - 0.33, z0 + 0.584, z0 + 0.78, 0.06, 0.025, 12, "PDT_Brass")
+            b.add_cyl(u0 + 0.35, bv0 - 0.33, z0 + 0.782, z0 + 0.96, 0.135, 0.095, 14, "PDT_Light_Warm")
+            if v1 - bv1 >= 1.15:
+                dr_v0, dr_v1 = bv1 + 0.22, min(v1 - 0.22, bv1 + 1.08)
+                b.add_box(u0 + 0.06, u0 + 0.56, dr_v0, dr_v1, z0 + 0.004, z0 + 0.96, "PDT_Oak_Medium")
+                for dz in (0.14, 0.34, 0.54, 0.74):
+                    b.add_box(u0 + 0.562, u0 + 0.578, dr_v0 + 0.06, dr_v1 - 0.06, z0 + dz, z0 + dz + 0.16, "PDT_Oak_Dark")
+                    b.add_cyl(u0 + 0.59, 0.5 * (dr_v0 + dr_v1), z0 + dz + 0.06, z0 + dz + 0.10, 0.016, 0.016, 8, "PDT_Brass")
+            rg_u1 = min(u1 - 1.28, bu1 + 0.82)
+            if rg_u1 - bu1 >= 0.48:
+                add_rug(b, bu1 + 0.06, rg_u1, bv0 + 0.12, bv1 - 0.12, z0 + 0.002)
+            if g_b is not None:
+                add_framed_graphic(g_b, u0 + 0.03, u0 + 0.07, vc - 0.55, vc + 0.45, z0 + 1.48, z0 + 2.18, "E", "PDT_Graphic_Composite", "PDT_Oak_Dark")
         # Headboard at South end (bv0), footboard at North end (bv1)
         b.add_box(bu0, bu1, bv0, bv0 + 0.07, z0 + 0.004, z0 + 1.05, "PDT_Oak_Medium")
         b.add_box(bu0, bu1, bv1 - 0.06, bv1, z0 + 0.004, z0 + 0.64, "PDT_Oak_Medium")
         b.add_box(bu0 + 0.02, bu1 - 0.02, bv0 + 0.07, bv1 - 0.06, z0 + 0.18, z0 + 0.34, "PDT_Oak_Medium")
+        # Mattress + draped azure duvet wrapping cleanly over side edges (>=12mm clear of oak frame & footboard!) + soft pillows!
         b.add_box(bu0 + 0.04, bu1 - 0.04, bv0 + 0.08, bv1 - 0.07, z0 + 0.345, z0 + 0.54, "PDT_Bedding_White")
-        b.add_box(bu0 + 0.03, bu1 - 0.03, bv0 + 0.62, bv1 - 0.07, z0 + 0.542, z0 + 0.58, "PDT_Fabric_Azure")
-        b.add_box(bu0 + 0.14, bu1 - 0.14, bv0 + 0.12, bv0 + 0.50, z0 + 0.545, z0 + 0.66, "PDT_Bedding_White")
+        b.add_box(bu0 + 0.006, bu1 - 0.006, bv0 + 0.60, bv1 - 0.076, z0 + 0.455, z0 + 0.575, "PDT_Fabric_Azure")
+        b.add_box(bu0 + 0.028, bu1 - 0.028, bv0 + 0.54, bv0 + 0.72, z0 + 0.577, z0 + 0.602, "PDT_Bedding_White")
+        # Smooth curved plump pillows (soft ellipsoids — zero stepped bricks!)
+        for pi_uc in (bu0 + 0.30, bu1 - 0.30):
+            b.add_ellipsoid(pi_uc, bv0 + 0.30, z0 + 0.605, 0.22, 0.17, 0.072, "PDT_Bedding_White", 16, 10)
     else:
         # Wide shallow room (Main SE suite, 6.82m x 2.52m): bed E-W at one end, desk at far opposite end!
         if head_side == "E":
@@ -2124,8 +2440,8 @@ def add_student_bedroom(b: UVBuilder, u0: float, u1: float, v0: float, v1: float
             b.add_box(bu0, bu0 + 0.06, bv0, bv1, z0 + 0.004, z0 + 0.65, "PDT_Oak_Medium")
             b.add_box(bu0 + 0.06, bu1 - 0.07, bv0 + 0.02, bv1 - 0.02, z0 + 0.18, z0 + 0.34, "PDT_Oak_Medium")
             b.add_box(bu0 + 0.07, bu1 - 0.08, bv0 + 0.04, bv1 - 0.04, z0 + 0.345, z0 + 0.54, "PDT_Bedding_White")
-            b.add_box(bu0 + 0.07, bu0 + 1.38, bv0 + 0.03, bv1 - 0.03, z0 + 0.542, z0 + 0.58, "PDT_Fabric_Azure")
-            b.add_box(bu1 - 0.50, bu1 - 0.12, bv0 + 0.14, bv1 - 0.14, z0 + 0.545, z0 + 0.66, "PDT_Bedding_White")
+            b.add_box(bu0 + 0.076, bu0 + 1.42, bv0 + 0.006, bv1 - 0.006, z0 + 0.455, z0 + 0.575, "PDT_Fabric_Azure")
+            b.add_ellipsoid(bu1 - 0.30, vc, z0 + 0.605, 0.17, 0.34, 0.072, "PDT_Bedding_White", 16, 10)
         else:
             bu0, bu1 = u0 + 0.12, u0 + 2.10
             bv0, bv1 = vc - 0.52, vc + 0.52
@@ -2133,46 +2449,97 @@ def add_student_bedroom(b: UVBuilder, u0: float, u1: float, v0: float, v1: float
             b.add_box(bu1 - 0.06, bu1, bv0, bv1, z0 + 0.004, z0 + 0.65, "PDT_Oak_Medium")
             b.add_box(bu0 + 0.07, bu1 - 0.06, bv0 + 0.02, bv1 - 0.02, z0 + 0.18, z0 + 0.34, "PDT_Oak_Medium")
             b.add_box(bu0 + 0.08, bu1 - 0.07, bv0 + 0.04, bv1 - 0.04, z0 + 0.345, z0 + 0.54, "PDT_Bedding_White")
-            b.add_box(bu1 - 1.38, bu1 - 0.07, bv0 + 0.03, bv1 - 0.03, z0 + 0.542, z0 + 0.58, "PDT_Fabric_Azure")
-            b.add_box(bu0 + 0.12, bu0 + 0.50, bv0 + 0.14, bv1 - 0.14, z0 + 0.545, z0 + 0.66, "PDT_Bedding_White")
+            b.add_box(bu1 - 1.42, bu1 - 0.076, bv0 + 0.006, bv1 - 0.006, z0 + 0.455, z0 + 0.575, "PDT_Fabric_Azure")
+            b.add_ellipsoid(bu0 + 0.30, vc, z0 + 0.605, 0.17, 0.34, 0.072, "PDT_Bedding_White", 16, 10)
 
-    # Study desk + chair on opposite wall (staggered cleanly forward in deep rooms for spacious feel!)
+    # Study desk + chair + brass desk lamp + stacked textbooks on opposite wall!
     desk_vc = vc + (0.25 if v_span >= 3.60 else 0.0)
     if desk_side == "W":
-        du0, du1 = u0 + 0.10, u0 + 0.72
+        du0, du1 = u0 + 0.08, u0 + 0.70
         dv0, dv1 = desk_vc - 0.65, desk_vc + 0.65
         b.add_box(du0, du1, dv0, dv1, z0 + 0.72, z0 + 0.76, "PDT_Oak_Medium")
         b.add_box(du0 + 0.02, du1 - 0.02, dv0 + 0.02, dv0 + 0.36, z0 + 0.004, z0 + 0.718, "PDT_Oak_Medium")
         b.add_box(du0 + 0.02, du1 - 0.02, dv1 - 0.07, dv1 - 0.02, z0 + 0.004, z0 + 0.718, "PDT_Oak_Medium")
-        # Laptop & brass desk lamp
+        # Laptop, glowing brass desk lamp & stacked study books
         b.add_box(du0 + 0.16, du0 + 0.44, desk_vc - 0.18, desk_vc + 0.18, z0 + 0.764, z0 + 0.785, "PDT_Metal_Dark")
         b.add_box(du0 + 0.14, du0 + 0.17, desk_vc - 0.18, desk_vc + 0.18, z0 + 0.785, z0 + 1.02, "PDT_Metal_Dark")
+        b.add_cyl(du0 + 0.22, dv1 - 0.20, z0 + 0.764, z0 + 0.786, 0.065, 0.055, 12, "PDT_Brass")
+        b.add_cyl(du0 + 0.22, dv1 - 0.20, z0 + 0.788, z0 + 1.04, 0.012, 0.010, 8, "PDT_Brass")
+        b.add_cyl(du0 + 0.22, dv1 - 0.20, z0 + 1.042, z0 + 1.15, 0.095, 0.060, 12, "PDT_Banker_Green")
+        b.add_box(du0 + 0.14, du0 + 0.42, dv0 + 0.10, dv0 + 0.34, z0 + 0.764, z0 + 0.805, "PDT_Book_1")
+        b.add_box(du0 + 0.16, du0 + 0.40, dv0 + 0.12, dv0 + 0.32, z0 + 0.807, z0 + 0.840, "PDT_Book_0")
         add_mission_chair(b, du1 + 0.32, desk_vc, z0, 90.0, wood_mat="PDT_Oak_Medium", seat_mat="PDT_Fabric_Azure")
     else:
-        du0, du1 = u1 - 0.72, u1 - 0.10
+        du0, du1 = u1 - 0.70, u1 - 0.08
         dv0, dv1 = desk_vc - 0.65, desk_vc + 0.65
         b.add_box(du0, du1, dv0, dv1, z0 + 0.72, z0 + 0.76, "PDT_Oak_Medium")
         b.add_box(du0 + 0.02, du1 - 0.02, dv0 + 0.02, dv0 + 0.36, z0 + 0.004, z0 + 0.718, "PDT_Oak_Medium")
         b.add_box(du0 + 0.02, du1 - 0.02, dv1 - 0.07, dv1 - 0.02, z0 + 0.004, z0 + 0.718, "PDT_Oak_Medium")
         b.add_box(du1 - 0.44, du1 - 0.16, desk_vc - 0.18, desk_vc + 0.18, z0 + 0.764, z0 + 0.785, "PDT_Metal_Dark")
         b.add_box(du1 - 0.17, du1 - 0.14, desk_vc - 0.18, desk_vc + 0.18, z0 + 0.785, z0 + 1.02, "PDT_Metal_Dark")
+        b.add_cyl(du1 - 0.22, dv1 - 0.20, z0 + 0.764, z0 + 0.786, 0.065, 0.055, 12, "PDT_Brass")
+        b.add_cyl(du1 - 0.22, dv1 - 0.20, z0 + 0.788, z0 + 1.04, 0.012, 0.010, 8, "PDT_Brass")
+        b.add_cyl(du1 - 0.22, dv1 - 0.20, z0 + 1.042, z0 + 1.15, 0.095, 0.060, 12, "PDT_Banker_Green")
+        b.add_box(du1 - 0.42, du1 - 0.14, dv0 + 0.10, dv0 + 0.34, z0 + 0.764, z0 + 0.805, "PDT_Book_1")
+        b.add_box(du1 - 0.40, du1 - 0.16, dv0 + 0.12, dv0 + 0.32, z0 + 0.807, z0 + 0.840, "PDT_Book_0")
         add_mission_chair(b, du0 - 0.32, desk_vc, z0, -90.0, wood_mat="PDT_Oak_Medium", seat_mat="PDT_Fabric_Azure")
 
 
 def add_marble_bathroom(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, z_ceil: float):
-    """White Enamel & Veined Marble Multi-Fixture Chapter Bathroom (per 1910 Scroll!)."""
+    """White Enamel & Veined Carrara Marble Multi-Fixture Chapter Bathroom with REAL recessed porcelain sink basins,
+    chrome drains, curved gooseneck faucets, recessed cabinet doors w/ brass pulls & toe-kick!"""
     # Ceramic tile floor overlay (+8mm above subfloor)
     b.add_box(u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, z0 + 0.004, z0 + 0.016, "PDT_Tile_Bath")
     # Veined white marble wainscot along West & East walls
     b.add_box(u0 + 0.01, u0 + 0.04, v0 + 0.04, v1 - 0.04, z0 + 0.02, z0 + 1.45, "PDT_Marble_White")
     b.add_box(u1 - 0.04, u1 - 0.01, v0 + 0.04, v1 - 0.04, z0 + 0.02, z0 + 1.45, "PDT_Marble_White")
-    # Double Marble Vanity Counter along West wall with porcelain sinks, brass faucets & framed mirrors
-    van_v0, van_v1 = v0 + 0.35, min(v1 - 0.35, v0 + 2.55)
-    b.add_box(u0 + 0.05, u0 + 0.62, van_v0, van_v1, z0 + 0.018, z0 + 0.80, "PDT_Enamel_White")
-    b.add_box(u0 + 0.04, u0 + 0.65, van_v0 - 0.02, van_v1 + 0.02, z0 + 0.802, z0 + 0.86, "PDT_Marble_White")
-    for sv in (van_v0 + 0.55, van_v1 - 0.55):
-        b.add_box(u0 + 0.14, u0 + 0.52, sv - 0.24, sv + 0.24, z0 + 0.862, z0 + 0.885, "PDT_Enamel_White")
-        b.add_cyl(u0 + 0.12, sv, z0 + 0.862, z0 + 1.02, 0.018, 0.018, 10, "PDT_Stainless")
+    # Detailed Double Marble Vanity Cabinet along West wall (recessed toe-kick + 4 framed cabinet doors + brass pulls!)
+    van_v0, van_v1 = v0 + 0.30, min(v1 - 0.30, v0 + 2.50)
+    # Recessed dark toe-kick plinth
+    b.add_box(u0 + 0.05, u0 + 0.54, van_v0 + 0.02, van_v1 - 0.02, z0 + 0.018, z0 + 0.11, "PDT_Cove_Dark")
+    # Main white enamel vanity cabinet carcass (stops cleanly below recessed sink basin depth z0+0.68!)
+    b.add_box(u0 + 0.05, u0 + 0.62, van_v0, van_v1, z0 + 0.112, z0 + 0.66, "PDT_Enamel_White")
+    # Front/side upper apron framing around recessed sink basins (z0+0.662..z0+0.80)
+    b.add_box(u0 + 0.56, u0 + 0.62, van_v0, van_v1, z0 + 0.662, z0 + 0.80, "PDT_Enamel_White")
+    b.add_box(u0 + 0.05, u0 + 0.14, van_v0, van_v1, z0 + 0.662, z0 + 0.80, "PDT_Enamel_White")
+    b.add_box(u0 + 0.142, u0 + 0.558, van_v0, van_v0 + 0.08, z0 + 0.662, z0 + 0.80, "PDT_Enamel_White")
+    b.add_box(u0 + 0.142, u0 + 0.558, van_v1 - 0.08, van_v1, z0 + 0.662, z0 + 0.80, "PDT_Enamel_White")
+    # 4 Articulated Raised-Panel Cabinet Doors + Brass Pulls on front face (+u)!
+    door_span = (van_v1 - van_v0 - 0.12) / 4.0
+    for di in range(4):
+        dv0 = van_v0 + 0.06 + di * door_span + 0.015
+        dv1 = dv0 + door_span - 0.030
+        b.add_box(u0 + 0.622, u0 + 0.642, dv0, dv1, z0 + 0.15, z0 + 0.74, "PDT_Enamel_White")
+        b.add_box(u0 + 0.644, u0 + 0.654, dv0 + 0.05, dv1 - 0.05, z0 + 0.21, z0 + 0.68, "PDT_Plaster_Cream")
+        # Brass vertical handle pull
+        pv = (dv1 - 0.05) if (di % 2 == 0) else (dv0 + 0.05)
+        b.add_box(u0 + 0.644, u0 + 0.672, pv - 0.010, pv + 0.010, z0 + 0.54, z0 + 0.66, "PDT_Brass")
+    # Carved Veined Marble Countertop with TWO REAL RECESSED PORCELAIN SINK CUTOUTS!
+    s1, s2 = van_v0 + 0.55, van_v1 - 0.55
+    sr_v = 0.23
+    su0, su1 = u0 + 0.16, u0 + 0.52
+    # Back & front continuous marble strips around sink openings
+    b.add_box(u0 + 0.04, su0 - 0.002, van_v0 - 0.02, van_v1 + 0.02, z0 + 0.802, z0 + 0.86, "PDT_Marble_White")
+    b.add_box(su1 + 0.002, u0 + 0.66, van_v0 - 0.02, van_v1 + 0.02, z0 + 0.802, z0 + 0.86, "PDT_Marble_White")
+    # Left, center, and right marble bridges between & outside the two sink cutouts
+    for mv0, mv1 in ((van_v0 - 0.02, s1 - sr_v), (s1 + sr_v, s2 - sr_v), (s2 + sr_v, van_v1 + 0.02)):
+        b.add_box(su0, su1, mv0, mv1, z0 + 0.802, z0 + 0.86, "PDT_Marble_White")
+    # Marble backsplash strip along West wall
+    b.add_box(u0 + 0.042, u0 + 0.072, van_v0 - 0.02, van_v1 + 0.02, z0 + 0.862, z0 + 0.98, "PDT_Marble_White")
+    for sv in (s1, s2):
+        # True recessed porcelain sink basin walls & basin floor (0.14m deep!) + chrome drain disc!
+        b.add_box(su0 + 0.004, su1 - 0.004, sv - sr_v + 0.004, sv + sr_v - 0.004, z0 + 0.68, z0 + 0.71, "PDT_Enamel_White")
+        b.add_box(su0 + 0.004, su0 + 0.026, sv - sr_v + 0.004, sv + sr_v - 0.004, z0 + 0.712, z0 + 0.858, "PDT_Enamel_White")
+        b.add_box(su1 - 0.026, su1 - 0.004, sv - sr_v + 0.004, sv + sr_v - 0.004, z0 + 0.712, z0 + 0.858, "PDT_Enamel_White")
+        b.add_box(su0 + 0.028, su1 - 0.028, sv - sr_v + 0.004, sv - sr_v + 0.026, z0 + 0.712, z0 + 0.858, "PDT_Enamel_White")
+        b.add_box(su0 + 0.028, su1 - 0.028, sv + sr_v - 0.026, sv + sr_v - 0.004, z0 + 0.712, z0 + 0.858, "PDT_Enamel_White")
+        b.add_cyl(0.5 * (su0 + su1), sv, z0 + 0.712, z0 + 0.720, 0.032, 0.032, 16, "PDT_Metal_Dark")
+        # Curved Gooseneck Chrome Faucet + Hot/Cold Lever Handles!
+        b.add_cyl(u0 + 0.11, sv, z0 + 0.862, z0 + 1.03, 0.016, 0.014, 12, "PDT_Stainless")
+        b.add_box(u0 + 0.10, u0 + 0.25, sv - 0.014, sv + 0.014, z0 + 1.02, z0 + 1.046, "PDT_Stainless")
+        b.add_cyl(u0 + 0.24, sv, z0 + 0.96, z0 + 1.022, 0.012, 0.014, 12, "PDT_Stainless")
+        for hv in (sv - 0.10, sv + 0.10):
+            b.add_cyl(u0 + 0.11, hv, z0 + 0.862, z0 + 0.91, 0.018, 0.014, 10, "PDT_Stainless")
         # Framed mirror on West wall + warm brass vanity sconce above!
         b.add_box(u0 + 0.045, u0 + 0.075, sv - 0.36, sv + 0.36, z0 + 1.15, z0 + 2.02, "PDT_Enamel_White")
         b.add_box(u0 + 0.076, u0 + 0.088, sv - 0.31, sv + 0.31, z0 + 1.20, z0 + 1.97, "PDT_Mirror")
@@ -2187,13 +2554,12 @@ def add_marble_bathroom(b: UVBuilder, u0: float, u1: float, v0: float, v1: float
             b.add_box(u1 - 1.28, u1 - 0.05, sv0 - 0.06, sv0 - 0.02, z0 + 0.22, z0 + 1.98, "PDT_Marble_White")
         if idx < 2:  # Toilet stall
             b.add_box(u1 - 1.28, u1 - 1.24, sv0, sv1 - 0.18, z0 + 0.22, z0 + 1.98, "PDT_Enamel_White")
-            # Porcelain toilet tank + bowl
             sm = 0.5 * (sv0 + sv1)
             b.add_box(u1 - 0.28, u1 - 0.06, sm - 0.22, sm + 0.22, z0 + 0.38, z0 + 0.86, "PDT_Enamel_White")
-            b.add_cyl(u1 - 0.44, sm, z0 + 0.018, z0 + 0.42, 0.18, 0.20, 14, "PDT_Enamel_White")
+            b.add_cyl(u1 - 0.44, sm, z0 + 0.018, z0 + 0.42, 0.18, 0.20, 16, "PDT_Enamel_White")
         else:  # Shower stall with stainless showerhead
             b.add_box(u1 - 1.28, u1 - 1.24, sv0, sv1, z0 + 0.018, z0 + 0.16, "PDT_Marble_White")
-            b.add_cyl(u1 - 0.12, 0.5 * (sv0 + sv1), z0 + 1.98, z0 + 2.08, 0.05, 0.07, 12, "PDT_Stainless")
+            b.add_cyl(u1 - 0.12, 0.5 * (sv0 + sv1), z0 + 1.98, z0 + 2.08, 0.05, 0.07, 14, "PDT_Stainless")
     # Ceiling luminaire
     b.add_box(0.5 * (u0 + u1) - 0.30, 0.5 * (u0 + u1) + 0.30, 0.5 * (v0 + v1) - 0.30, 0.5 * (v0 + v1) + 0.30,
               z_ceil - 0.06, z_ceil - 0.005, "PDT_Light_Cool")
@@ -2205,17 +2571,17 @@ def add_framed_graphic(b: UVBuilder, u0: float, u1: float, v0: float, v1: float,
     b.add_box(u0, u1, v0, v1, z0, z1, frame_mat)
     pad = 0.055
     if facing == "N":
-        q = [(u1 - pad, v1 + 0.006, z0 + pad), (u0 + pad, v1 + 0.006, z0 + pad),
-             (u0 + pad, v1 + 0.006, z1 - pad), (u1 - pad, v1 + 0.006, z1 - pad)]
+        q = [(u1 - pad, v1 + 0.010, z0 + pad), (u0 + pad, v1 + 0.010, z0 + pad),
+             (u0 + pad, v1 + 0.010, z1 - pad), (u1 - pad, v1 + 0.010, z1 - pad)]
     elif facing == "S":
-        q = [(u0 + pad, v0 - 0.006, z0 + pad), (u1 - pad, v0 - 0.006, z0 + pad),
-             (u1 - pad, v0 - 0.006, z1 - pad), (u0 + pad, v0 - 0.006, z1 - pad)]
+        q = [(u0 + pad, v0 - 0.010, z0 + pad), (u1 - pad, v0 - 0.010, z0 + pad),
+             (u1 - pad, v0 - 0.010, z1 - pad), (u0 + pad, v0 - 0.010, z1 - pad)]
     elif facing == "W":
-        q = [(u0 - 0.006, v1 - pad, z0 + pad), (u0 - 0.006, v0 + pad, z0 + pad),
-             (u0 - 0.006, v0 + pad, z1 - pad), (u0 - 0.006, v1 - pad, z1 - pad)]
+        q = [(u0 - 0.010, v1 - pad, z0 + pad), (u0 - 0.010, v0 + pad, z0 + pad),
+             (u0 - 0.010, v0 + pad, z1 - pad), (u0 - 0.010, v1 - pad, z1 - pad)]
     else:  # "E"
-        q = [(u1 + 0.006, v0 + pad, z0 + pad), (u1 + 0.006, v1 - pad, z0 + pad),
-             (u1 + 0.006, v1 - pad, z1 - pad), (u1 + 0.006, v0 + pad, z1 - pad)]
+        q = [(u1 + 0.010, v0 + pad, z0 + pad), (u1 + 0.010, v1 - pad, z0 + pad),
+             (u1 + 0.010, v1 - pad, z1 - pad), (u1 + 0.010, v0 + pad, z1 - pad)]
     b.add_quad_uv(q[0], q[1], q[2], q[3], img_mat)
 
 
@@ -2224,7 +2590,7 @@ def add_framed_graphic(b: UVBuilder, u0: float, u1: float, v0: float, v1: float,
 # ---------------------------------------------------------------------------
 def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collection, root_empty: bpy.types.Object):
     """Build all 3 complete walkable floors with authentic 1910 Scroll + modern chapter-house spaces."""
-    # Native fixture-matched architectural luminaire emitter (positioned strictly at visible ceiling fixture!)
+    # Native fixture-matched architectural luminaire emitter (invisible to camera, glossy, and transmission!)
     def add_fixture_light(name: str, u: float, v: float, z: float, sx: float, sy: float, energy: float, color=(1.0, 0.90, 0.76)):
         ld = bpy.data.lights.new(name + "_Data", type="AREA")
         ld.shape = "RECTANGLE"
@@ -2236,6 +2602,8 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
         lo.location = to_world(u, v, z)
         lo.rotation_euler = (0.0, 0.0, ANG_RAD)
         lo.visible_camera = False
+        lo.visible_glossy = False
+        lo.visible_transmission = False
         lights_coll.objects.link(lo)
         lo.parent = root_empty
 
@@ -2302,16 +2670,29 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     # CONTINUOUS WALKABLE STAIRCASES (Grand Switchback Stair + NW Tower Stair!)
     # =========================================================================
     # 1. Monumental Grand Switchback Oak Staircase in Main House South Staircase Bay (F1 -> F2 -> F3)
-    add_switchback_stair(b, sw_u0 + 0.10, sw_u1 - 0.10, st_v0 + 0.15, sw_v1 - 0.05, ZM_F1 + 0.022, ZM_F2, "PDT_Oak_Dark", "PDT_Oak_Dark")
-    add_switchback_stair(b, sw_u0 + 0.10, sw_u1 - 0.10, st_v0 + 0.15, sw_v1 - 0.05, ZM_F2 + 0.004, ZM_F3, "PDT_Oak_Dark", "PDT_Oak_Dark")
-    # Upper safety balustrade around F2 & F3 stairwell openings
+    add_switchback_stair(b, sw_u0 + 0.10, sw_u1 - 0.10, st_v0 + 0.15, sw_v1 - 0.05, ZM_F1 + 0.022, ZM_F2, "PDT_Oak_Dark", "PDT_Oak_Dark", "PDT_Plaster_Cream")
+    add_switchback_stair(b, sw_u0 + 0.10, sw_u1 - 0.10, st_v0 + 0.15, sw_v1 - 0.05, ZM_F2 + 0.004, ZM_F3, "PDT_Oak_Dark", "PDT_Oak_Dark", "PDT_Plaster_Cream")
+    # Complete code-compliant F2 & F3 Grand Stairwell safety balustrades (West, East & exposed North edges!)
     for zf in (ZM_F2, ZM_F3):
-        b.add_box(sw_u0 - 0.08, sw_u0 + 0.02, sw_v0 + 0.10, sw_v1 + 0.04, zf + 0.005, zf + 0.98, "PDT_Oak_Dark")
-        b.add_box(sw_u1 - 0.02, sw_u1 + 0.08, sw_v0 + 0.10, sw_v1 + 0.04, zf + 0.005, zf + 0.98, "PDT_Oak_Dark")
+        add_stairwell_balustrade(b, sw_u0 - 0.06, sw_u0 + 0.02, st_v0 + 0.12, sw_v1 + 0.02, zf, "PDT_Oak_Dark")
+        add_stairwell_balustrade(b, sw_u1 - 0.02, sw_u1 + 0.06, st_v0 + 0.12, sw_v1 + 0.02, zf, "PDT_Oak_Dark")
+    # F3 West half stairwell guard balustrade along North edge (East half receives arriving stair flight cleanly!)
+    add_stairwell_balustrade(b, sw_u0 + 0.02, 0.5 * (sw_u0 + sw_u1) - 0.05, sw_v1 - 0.02, sw_v1 + 0.06, ZM_F3, "PDT_Oak_Dark")
+    # F3 South stairwell floor landing gallery (frames South F3 windows cleanly above mid-landing, eliminating open black void in cutaway_f3!)
+    b.add_box(sw_u0 + 0.02, sw_u1 - 0.02, st_v0 + 0.02, st_v0 + 1.15, ZM_C2 + 0.042, ZM_F3, "PDT_Floor_Hardwood")
+    add_stairwell_balustrade(b, sw_u0 + 0.08, sw_u1 - 0.08, st_v0 + 1.10, st_v0 + 1.18, ZM_F3, "PDT_Oak_Dark")
 
-    # 2. NW Brick Stair Tower Switchback Egress Staircase (F1 -> F2 -> F3)
-    add_switchback_stair(b, U_TOW_W + T_EXT + 0.12, U_TOW_E - T_EXT - 0.12, V_WEST_N - 0.25, V_TOW_N - T_EXT - 0.15, ZW_F1 + 0.022, ZW_F2, "PDT_Oak_Dark", "PDT_Metal_Dark")
-    add_switchback_stair(b, U_TOW_W + T_EXT + 0.12, U_TOW_E - T_EXT - 0.12, V_WEST_N - 0.25, V_TOW_N - T_EXT - 0.15, ZW_F2 + 0.004, ZW_F3, "PDT_Oak_Dark", "PDT_Metal_Dark")
+    # 2. NW Brick Stair Tower Switchback Egress Staircase (strictly INSIDE tower shaft v >= V_WEST_N+0.04, F1 -> F2 -> F3) + F3 Top Landing Slab
+    add_switchback_stair(b, U_TOW_W + T_EXT + 0.12, U_TOW_E - T_EXT - 0.12, V_WEST_N + 0.04, V_TOW_N - T_EXT - 0.15, ZW_F1 + 0.022, ZW_F2, "PDT_Oak_Dark", "PDT_Metal_Dark", "PDT_Plaster_Cream")
+    add_switchback_stair(b, U_TOW_W + T_EXT + 0.12, U_TOW_E - T_EXT - 0.12, V_WEST_N + 0.04, V_TOW_N - T_EXT - 0.15, ZW_F2 + 0.004, ZW_F3, "PDT_Oak_Dark", "PDT_Metal_Dark", "PDT_Plaster_Cream")
+    # Fire-rated F1 North partition wall enclosing Formal Chapter Room from NW Stair Tower w/ cased oak egress doorway!
+    b.add_wall_u_punched(U_TOW_W + T_EXT + 0.006, U_TOW_E - T_EXT - 0.006, V_WEST_N - T_EXT, V_WEST_N - 0.06, ZW_F1 + 0.024, ZW_C1 - 0.006, [
+        (U_TOW_C - 0.55, U_TOW_C + 0.55, ZW_F1 + 0.024, ZW_F1 + 2.26),
+    ], "PDT_Plaster_Warm")
+    add_cased_door_u(b, U_TOW_C - 0.55, U_TOW_C + 0.55, V_WEST_N - T_EXT, V_WEST_N - 0.06, ZW_F1 + 0.024, ZW_F1 + 2.26, swing_dir=+1.0, casing_mat="PDT_Oak_Dark", door_mat="PDT_Oak_Dark")
+    # NW Stair Tower F3 arrival landing slab + safety balustrade overlooking shaft!
+    b.add_box(U_TOW_W + T_EXT + 0.02, U_TOW_E - T_EXT - 0.02, V_WEST_N - 0.30, V_WEST_N + 0.35, ZW_C2 + 0.042, ZW_F3, "PDT_Floor_Hardwood")
+    add_stairwell_balustrade(b, U_TOW_W + T_EXT + 0.10, U_TOW_C - 0.06, V_WEST_N + 0.30, V_WEST_N + 0.36, ZW_F3, "PDT_Metal_Dark")
 
     # =========================================================================
     # FLOOR 1 — MAIN HOUSE (Dark Oak + Warm Tinted Plaster + Mission Style!)
@@ -2350,14 +2731,21 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     b.add_box(m_in_u1 - 0.85, m_in_u1 - 0.015, fp_v1 - 0.36, fp_v1, z0 + 0.008, z0 + 0.96, "PDT_Brick_Red")
     b.add_box(m_in_u1 - 0.40, m_in_u1 - 0.015, fp_v0 + 0.362, fp_v1 - 0.362, z0 + 0.008, z0 + 0.96, "PDT_Metal_Dark")
     b.add_box(m_in_u1 - 0.85, m_in_u1 - 0.015, fp_v0, fp_v1, z0 + 0.962, z1 - 0.010, "PDT_Brick_Red")
-    # Raised limestone hearth (strictly clear of brick piers!) + visible glowing amber embers + firewood logs + andirons!
+    # Raised limestone hearth + black wrought-iron log grate + glowing amber embers + firewood logs + sculpted flame tips!
     b.add_box(m_in_u1 - 1.32, m_in_u1 - 0.858, fp_v0 - 0.20, fp_v1 + 0.20, z0 + 0.008, z0 + 0.12, "PDT_Limestone")
     b.add_box(m_in_u1 - 0.856, m_in_u1 - 0.404, fp_v0 + 0.366, fp_v1 - 0.366, z0 + 0.008, z0 + 0.12, "PDT_Limestone")
-    b.add_box(m_in_u1 - 0.74, m_in_u1 - 0.46, fp_v0 + 0.48, fp_v1 - 0.48, z0 + 0.125, z0 + 0.26, "PDT_Fire_Glow")
-    b.add_box(m_in_u1 - 0.76, m_in_u1 - 0.62, fp_v0 + 0.44, fp_v1 - 0.44, z0 + 0.265, z0 + 0.35, "PDT_Oak_Dark")
-    b.add_box(m_in_u1 - 0.66, m_in_u1 - 0.52, fp_v0 + 0.52, fp_v1 - 0.52, z0 + 0.352, z0 + 0.43, "PDT_Oak_Dark")
+    # Wrought-iron fireplace basket grate + brass-capped andirons
     for av in (fp_v0 + 0.54, fp_v1 - 0.54):
-        b.add_box(m_in_u1 - 0.84, m_in_u1 - 0.78, av - 0.03, av + 0.03, z0 + 0.124, z0 + 0.44, "PDT_Metal_Dark")
+        b.add_box(m_in_u1 - 0.84, m_in_u1 - 0.78, av - 0.028, av + 0.028, z0 + 0.124, z0 + 0.44, "PDT_Metal_Dark")
+        b.add_sphere(m_in_u1 - 0.81, av, z0 + 0.47, 0.042, "PDT_Brass", 12, 8)
+    for gv in (fp_v0 + 0.50, fp_v0 + 0.66, fp_v0 + 0.82, fp_v0 + 0.98, fp_v0 + 1.14, fp_v0 + 1.30):
+        b.add_box(m_in_u1 - 0.78, m_in_u1 - 0.46, gv - 0.015, gv + 0.015, z0 + 0.18, z0 + 0.21, "PDT_Metal_Dark")
+    # Glowing ember bed (cleanly below wrought-iron grate!) + stacked oak firewood logs + sculpted glowing flame tongues!
+    b.add_box(m_in_u1 - 0.72, m_in_u1 - 0.48, fp_v0 + 0.50, fp_v1 - 0.50, z0 + 0.125, z0 + 0.172, "PDT_Fire_Glow")
+    b.add_box(m_in_u1 - 0.75, m_in_u1 - 0.61, fp_v0 + 0.48, fp_v1 - 0.48, z0 + 0.228, z0 + 0.320, "PDT_Oak_Dark")
+    b.add_box(m_in_u1 - 0.65, m_in_u1 - 0.52, fp_v0 + 0.52, fp_v1 - 0.52, z0 + 0.285, z0 + 0.390, "PDT_Oak_Dark")
+    for fu, fv, fh in ((-0.66, -0.95, 0.28), (-0.60, -0.78, 0.22), (-0.62, -1.12, 0.24)):
+        b.add_cyl(m_in_u1 + fu, fv, z0 + 0.335, z0 + 0.335 + fh, 0.055, 0.008, 10, "PDT_Fire_Glow")
     # Heavy Mission dark oak mantel shelf, carved corbels & overmantel paneling!
     b.add_box(m_in_u1 - 1.08, m_in_u1 - 0.86, fp_v0 - 0.16, fp_v1 + 0.16, z0 + 1.38, z0 + 1.54, "PDT_Oak_Dark")
     for cv in (fp_v0 + 0.06, fp_v1 - 0.06):
@@ -2423,12 +2811,34 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
             b.add_box(su, su + 0.045, sv, sv + 0.045, z0 + 0.902, z0 + 1.84, "PDT_Oak_Dark")
     b.add_box(ac_u0 + 0.048, ac_u1 - 0.048, ac_v0 + 0.048, ac_v1 - 0.048, z0 + 0.904, z0 + 1.838, "PDT_Glass_Clear", face_mats={5: "PDT_Oak_Dark"})
     b.add_box(ac_u0 - 0.02, ac_u1 + 0.02, ac_v0 - 0.02, ac_v1 + 0.02, z0 + 1.842, z0 + 1.94, "PDT_Oak_Dark")
-    # Azure velvet display riser + gold Apollo 11 Founders Badge emblem + miniature Saturn V/Lunar Module inside!
+    # Azure velvet display riser + DETAILED Multi-Stage Saturn V Model + Gold Apollo Lunar Module + Tilted Brass Founders Badge!
     ac_um, ac_vm = 0.5 * (ac_u0 + ac_u1), 0.5 * (ac_v0 + ac_v1)
-    b.add_box(ac_um - 0.22, ac_um + 0.22, ac_vm - 0.42, ac_vm + 0.42, z0 + 0.918, z0 + 1.05, "PDT_Fabric_Azure")
-    b.add_cyl(ac_um, ac_vm - 0.20, z0 + 1.054, z0 + 1.25, 0.095, 0.085, 16, "PDT_Brass")
-    b.add_cyl(ac_um, ac_vm + 0.18, z0 + 1.054, z0 + 1.56, 0.048, 0.018, 16, "PDT_Bedding_White")
-    b.add_cyl(ac_um, ac_vm + 0.18, z0 + 1.562, z0 + 1.66, 0.018, 0.004, 12, "PDT_Metal_Dark")
+    b.add_box(ac_um - 0.24, ac_um + 0.24, ac_vm - 0.48, ac_vm + 0.48, z0 + 0.918, z0 + 1.04, "PDT_Fabric_Azure")
+    # 1. Detailed Multi-Stage Saturn V Rocket (north side of riser)
+    rv = ac_vm + 0.24
+    # Launch pedestal + 4 engine fins (10mm clear of S-IC base Z!) + F-1 engine skirt
+    b.add_cyl(ac_um, rv, z0 + 1.042, z0 + 1.072, 0.082, 0.075, 16, "PDT_Metal_Dark")
+    b.add_box(ac_um - 0.078, ac_um + 0.078, rv - 0.008, rv + 0.008, z0 + 1.084, z0 + 1.15, "PDT_Metal_Dark")
+    b.add_box(ac_um - 0.008, ac_um + 0.008, rv - 0.078, rv + 0.078, z0 + 1.084, z0 + 1.15, "PDT_Metal_Dark")
+    # S-IC stage (white + black roll-pattern interstage ring)
+    b.add_cyl(ac_um, rv, z0 + 1.074, z0 + 1.32, 0.044, 0.044, 20, "PDT_Bedding_White")
+    b.add_cyl(ac_um, rv, z0 + 1.322, z0 + 1.365, 0.045, 0.045, 20, "PDT_Metal_Dark")
+    # S-II stage + S-IVB tapered interstage + Apollo CSM + Launch Escape Tower needle!
+    b.add_cyl(ac_um, rv, z0 + 1.367, z0 + 1.50, 0.042, 0.042, 20, "PDT_Bedding_White")
+    b.add_cyl(ac_um, rv, z0 + 1.502, z0 + 1.545, 0.042, 0.028, 20, "PDT_Metal_Dark")
+    b.add_cyl(ac_um, rv, z0 + 1.547, z0 + 1.635, 0.028, 0.028, 18, "PDT_Bedding_White")
+    b.add_cyl(ac_um, rv, z0 + 1.637, z0 + 1.690, 0.026, 0.010, 16, "PDT_Stainless")
+    b.add_cyl(ac_um, rv, z0 + 1.692, z0 + 1.775, 0.005, 0.002, 10, "PDT_Bedding_White")
+    # 2. Gold-Foil Apollo 11 Lunar Module (center of riser: octagonal gold descent stage + 4 landing legs + ascent cabin!)
+    b.add_cyl(ac_um, ac_vm - 0.04, z0 + 1.075, z0 + 1.155, 0.075, 0.075, 8, "PDT_Brass")
+    b.add_box(ac_um - 0.055, ac_um + 0.055, ac_vm - 0.095, ac_vm + 0.015, z0 + 1.157, z0 + 1.245, "PDT_Stainless")
+    for la in (0.25 * math.pi, 0.75 * math.pi, 1.25 * math.pi, 1.75 * math.pi):
+        b.add_cyl(ac_um + 0.095 * math.cos(la), (ac_vm - 0.04) + 0.095 * math.sin(la), z0 + 1.044, z0 + 1.095, 0.014, 0.008, 8, "PDT_Brass")
+    # 3. Brass Apollo 11 Founders Badge Display Easel Stand (south side of riser)
+    bv = ac_vm - 0.28
+    b.add_box(ac_um - 0.07, ac_um + 0.07, bv - 0.11, bv + 0.11, z0 + 1.044, z0 + 1.072, "PDT_Oak_Dark")
+    b.add_box(ac_um - 0.03, ac_um + 0.04, bv - 0.09, bv + 0.09, z0 + 1.074, z0 + 1.24, "PDT_Brass")
+    b.add_box(ac_um - 0.038, ac_um - 0.031, bv - 0.065, bv + 0.065, z0 + 1.095, z0 + 1.215, "PDT_Fabric_Azure")
     # Framed Neil Armstrong plaque cleanly mounted on the SOLID East Foyer wall above the vitrine!
     add_framed_graphic(g_b, 14.09, 14.15, 3.38, 4.68, z0 + 2.02, z0 + 2.86, "W", "PDT_Graphic_Armstrong")
     # Framed Indiana Theta chapter composite mounted on the SOLID West Foyer wall!
@@ -2508,18 +2918,28 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     b.add_box(-5.594, -5.51, -1.94, -1.75, wz0 + 0.008, wz0 + 2.342, "PDT_Oak_Dark")
     b.add_box(-4.09, -4.006, -1.94, -1.75, wz0 + 0.008, wz0 + 2.342, "PDT_Oak_Dark")
     b.add_box(-5.594, -4.006, -1.94, -1.75, wz0 + 2.26, wz0 + 2.342, "PDT_Oak_Dark")
-    # 2 Long Communal Dark-Oak Chapter Dining Tables + 16 Multi-Part Mission Oak Dining Chairs + Place Settings!
+    # 2 Long Communal Dark-Oak Chapter Dining Tables + 16 Mission Chairs + Smooth Porcelain Plates, Silverware, Goblets & Candelabra!
     for dv in (-4.10, -6.95):
         b.add_box(-8.80, -1.60, dv - 0.56, dv + 0.56, wz0 + 0.74, wz0 + 0.79, "PDT_Oak_Dark")
-        # Azure & white table runner + porcelain dinner plates along tables
+        # Azure table runner + twin brass table centerpieces/candelabra
         b.add_box(-8.55, -1.85, dv - 0.14, dv + 0.14, wz0 + 0.792, wz0 + 0.798, "PDT_Fabric_Azure")
+        for cbu in (-7.10, -3.50):
+            b.add_cyl(cbu, dv, wz0 + 0.800, wz0 + 0.825, 0.065, 0.055, 18, "PDT_Brass")
+            b.add_cyl(cbu, dv, wz0 + 0.827, wz0 + 0.98, 0.014, 0.012, 12, "PDT_Brass")
+            b.add_cyl(cbu, dv, wz0 + 0.982, wz0 + 1.12, 0.018, 0.016, 12, "PDT_Bedding_White")
         for lu in (-8.50, -5.20, -1.90):
             b.add_box(lu - 0.07, lu + 0.07, dv - 0.42, dv + 0.42, wz0 + 0.004, wz0 + 0.738, "PDT_Oak_Dark")
         for cu in (-8.00, -6.20, -4.40, -2.60):
             add_mission_chair(b, cu, dv - 0.80, wz0, 0.0)
             add_mission_chair(b, cu, dv + 0.80, wz0, 180.0)
-            b.add_cyl(cu, dv - 0.34, wz0 + 0.792, wz0 + 0.812, 0.13, 0.14, 14, "PDT_Enamel_White")
-            b.add_cyl(cu, dv + 0.34, wz0 + 0.792, wz0 + 0.812, 0.13, 0.14, 14, "PDT_Enamel_White")
+            for sgn, pv in ((-1, dv - 0.34), (1, dv + 0.34)):
+                # Smooth 32-segment porcelain dinner plate + salad plate + stainless silverware + goblet!
+                b.add_cyl(cu, pv, wz0 + 0.792, wz0 + 0.806, 0.125, 0.140, 32, "PDT_Enamel_White")
+                b.add_cyl(cu, pv, wz0 + 0.808, wz0 + 0.818, 0.082, 0.092, 32, "PDT_Enamel_White")
+                b.add_box(cu - 0.19, cu - 0.175, pv - 0.09, pv + 0.09, wz0 + 0.792, wz0 + 0.799, "PDT_Stainless")
+                b.add_box(cu + 0.175, cu + 0.19, pv - 0.09, pv + 0.09, wz0 + 0.792, wz0 + 0.799, "PDT_Stainless")
+                b.add_cyl(cu + 0.14, pv - sgn * 0.12, wz0 + 0.792, wz0 + 0.85, 0.024, 0.008, 16, "PDT_Brass")
+                b.add_cyl(cu + 0.14, pv - sgn * 0.12, wz0 + 0.852, wz0 + 0.92, 0.022, 0.036, 16, "PDT_Glass_Clear")
     # Dark oak buffet sideboard along North Dining wall + brass chafing dishes
     b.add_box(-9.40, -6.20, -2.55, -1.96, wz0, wz0 + 0.88, "PDT_Oak_Dark")
     for bu in (-8.60, -7.80, -7.00):
@@ -2531,36 +2951,81 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     add_fixture_light("L_F1_Dining_E", -3.20, -5.50, ZW_C1 - 0.86, 0.76, 0.76, 195.0)
 
     # 1E. COMMERCIAL KITCHEN & PANTRY (NE West Wing: u = -10.15..0.00, v = -1.76..2.30)
-    # Commercial Stainless 6-Burner Range Line + Ceiling-Anchored Exhaust Hood & Duct along West Kitchen wall!
+    # Dark rubber cove baseboards along Kitchen South & North walls
+    b.add_box(-9.15, -5.65, -1.755, -1.73, wz0, wz0 + 0.12, "PDT_Cove_Dark")
+    b.add_box(-3.95, -2.90, -1.755, -1.73, wz0, wz0 + 0.12, "PDT_Cove_Dark")
+    b.add_box(-4.55, -0.05, 2.27, 2.295, wz0, wz0 + 0.12, "PDT_Cove_Dark")
+    # Commercial Stainless 6-Burner Range Line + Cast-Iron Grates, Red Knobs, Oven Doors & Ceiling-Ducted Exhaust Hood!
     b.add_box(-10.10, -9.18, -1.45, 1.85, wz0, wz0 + 0.90, "PDT_Stainless")
-    # Stainless backsplash & stove oven doors/handles
     b.add_box(-10.12, -10.08, -1.45, 1.85, wz0 + 0.902, wz0 + 2.04, "PDT_Tile_Bath")
+    # 5 articulated burner grate grids + 6 red commercial range knobs along bullnose + 2 framed oven doors w/ heavy tubular handles!
     for bv in (-0.95, -0.35, 0.25, 0.85, 1.45):
-        b.add_box(-9.98, -9.32, bv - 0.18, bv + 0.18, wz0 + 0.904, wz0 + 0.94, "PDT_Metal_Dark")
-        b.add_box(-9.175, -9.12, bv - 0.20, bv + 0.20, wz0 + 0.68, wz0 + 0.72, "PDT_Metal_Dark")
-    # Stainless stockpots on range & prep island
-    b.add_cyl(-9.65, -0.35, wz0 + 0.944, wz0 + 1.18, 0.16, 0.16, 16, "PDT_Stainless")
-    b.add_cyl(-9.65, 0.85, wz0 + 0.944, wz0 + 1.12, 0.14, 0.14, 16, "PDT_Stainless")
+        # Outer cast-iron burner ring + cross grate bars
+        b.add_box(-10.00, -9.30, bv - 0.20, bv - 0.16, wz0 + 0.904, wz0 + 0.938, "PDT_Metal_Dark")
+        b.add_box(-10.00, -9.30, bv + 0.16, bv + 0.20, wz0 + 0.904, wz0 + 0.938, "PDT_Metal_Dark")
+        b.add_box(-10.00, -9.96, bv - 0.16, bv + 0.16, wz0 + 0.904, wz0 + 0.938, "PDT_Metal_Dark")
+        b.add_box(-9.34, -9.30, bv - 0.16, bv + 0.16, wz0 + 0.904, wz0 + 0.938, "PDT_Metal_Dark")
+        b.add_box(-9.96, -9.34, bv - 0.015, bv + 0.015, wz0 + 0.906, wz0 + 0.934, "PDT_Metal_Dark")
+        b.add_box(-9.67, -9.63, bv - 0.16, bv + 0.16, wz0 + 0.906, wz0 + 0.934, "PDT_Metal_Dark")
+        # Red commercial control knob on front bullnose
+        b.add_box(-9.176, -9.12, bv - 0.032, bv + 0.032, wz0 + 0.78, wz0 + 0.84, "PDT_Knob_Red")
+    for ov0, ov1 in ((-1.30, 0.05), (0.30, 1.70)):
+        # Recessed stainless oven door panel + heavy chrome horizontal tubular handle
+        b.add_box(-9.178, -9.152, ov0, ov1, wz0 + 0.14, wz0 + 0.68, "PDT_Stainless")
+        b.add_box(-9.150, -9.095, ov0 + 0.14, ov1 - 0.14, wz0 + 0.60, wz0 + 0.64, "PDT_Metal_Dark")
+    # Smooth 32-segment stainless stockpots with lids & handles on range
+    b.add_cyl(-9.65, -0.35, wz0 + 0.940, wz0 + 1.18, 0.155, 0.155, 32, "PDT_Stainless")
+    b.add_cyl(-9.65, -0.35, wz0 + 1.182, wz0 + 1.205, 0.162, 0.140, 32, "PDT_Stainless")
+    b.add_cyl(-9.65, 0.85, wz0 + 0.940, wz0 + 1.12, 0.135, 0.135, 32, "PDT_Stainless")
+    b.add_cyl(-9.65, 0.85, wz0 + 1.122, wz0 + 1.142, 0.142, 0.120, 32, "PDT_Stainless")
     # Overhead stainless commercial exhaust hood anchored solidly to ceiling via vertical exhaust duct!
     b.add_box(-10.10, -9.05, -1.55, 1.95, wz0 + 2.05, wz0 + 2.65, "PDT_Stainless")
     b.add_box(-10.06, -9.45, -0.45, 0.85, wz0 + 2.652, ZW_C1 - 0.006, "PDT_Stainless")
-    # Central Stainless Prep Island + cutting board + stainless bowl
+    # Upper Stainless Wall Prep Shelving on South Kitchen wall stocked w/ white plates & bowls!
+    b.add_box(-8.60, -5.85, -1.75, -1.36, wz0 + 1.56, wz0 + 1.60, "PDT_Stainless")
+    b.add_box(-8.60, -5.85, -1.75, -1.36, wz0 + 2.06, wz0 + 2.10, "PDT_Stainless")
+    for su in (-8.45, -7.22, -6.00):
+        b.add_box(su - 0.02, su + 0.02, -1.75, -1.71, wz0 + 1.38, wz0 + 2.12, "PDT_Metal_Dark")
+    for pu in (-8.10, -7.60, -7.10, -6.40):
+        b.add_cyl(pu, -1.55, wz0 + 1.602, wz0 + 1.72, 0.125, 0.130, 28, "PDT_Enamel_White")
+        b.add_cyl(pu, -1.55, wz0 + 2.102, wz0 + 2.24, 0.11, 0.13, 28, "PDT_Stainless")
+    # Central Stainless Prep Island + oak cutting board + smooth 32-segment flared stainless mixing bowl!
     b.add_box(-7.50, -3.80, -0.35, 0.65, wz0 + 0.86, wz0 + 0.92, "PDT_Stainless")
     b.add_box(-6.60, -5.85, -0.15, 0.45, wz0 + 0.924, wz0 + 0.96, "PDT_Oak_Medium")
-    b.add_cyl(-4.85, 0.15, wz0 + 0.924, wz0 + 1.06, 0.15, 0.18, 16, "PDT_Stainless")
+    b.add_cyl(-4.85, 0.15, wz0 + 0.924, wz0 + 0.985, 0.115, 0.150, 32, "PDT_Stainless")
+    b.add_cyl(-4.85, 0.15, wz0 + 0.987, wz0 + 1.065, 0.150, 0.178, 32, "PDT_Stainless")
     for lu in (-7.40, -5.65, -3.90):
         for lv in (-0.28, 0.56):
-            b.add_cyl(lu, lv, wz0 + 0.004, wz0 + 0.858, 0.03, 0.03, 10, "PDT_Stainless")
+            b.add_cyl(lu, lv, wz0 + 0.004, wz0 + 0.858, 0.03, 0.03, 14, "PDT_Stainless")
     b.add_box(-7.42, -3.88, -0.28, 0.58, wz0 + 0.26, wz0 + 0.30, "PDT_Stainless")
-    # Walk-in Cooler & Commercial Double Refrigerator along South-East Kitchen wall
+    # Commercial Double-Door Stainless Reach-In Refrigerator w/ chrome pull handles & top louver grille!
     b.add_box(-2.85, -0.45, -1.70, -0.82, wz0, wz0 + 2.25, "PDT_Stainless")
-    b.add_box(-2.82, -1.68, -0.815, -0.78, wz0 + 0.08, wz0 + 2.15, "PDT_Stainless")
-    b.add_box(-1.60, -0.48, -0.815, -0.78, wz0 + 0.08, wz0 + 2.15, "PDT_Stainless")
-    # Commercial Double-Basin Dishwashing Sink & Gooseneck Faucet along North wall (under sill height Z=0.90!)
-    b.add_box(-8.10, -4.60, 1.55, 2.26, wz0, wz0 + 0.90, "PDT_Stainless")
-    b.add_box(-6.90, -5.80, 1.66, 2.14, wz0 + 0.902, wz0 + 0.916, "PDT_Metal_Dark")
-    b.add_cyl(-6.35, 2.18, wz0 + 0.904, wz0 + 1.24, 0.022, 0.018, 10, "PDT_Stainless")
-    b.add_box(-6.37, -6.33, 1.92, 2.20, wz0 + 1.22, wz0 + 1.26, "PDT_Stainless")
+    b.add_box(-2.82, -1.68, -0.815, -0.775, wz0 + 0.10, wz0 + 1.88, "PDT_Stainless")
+    b.add_box(-1.60, -0.48, -0.815, -0.775, wz0 + 0.10, wz0 + 1.88, "PDT_Stainless")
+    b.add_box(-1.76, -1.71, -0.773, -0.735, wz0 + 0.95, wz0 + 1.48, "PDT_Metal_Dark")
+    b.add_box(-1.57, -1.52, -0.773, -0.735, wz0 + 0.95, wz0 + 1.48, "PDT_Metal_Dark")
+    b.add_box(-2.76, -0.54, -0.815, -0.775, wz0 + 1.94, wz0 + 2.18, "PDT_Metal_Dark")
+    # Commercial TRUE RECESSED Double-Basin Dishwashing Sink + Curved Gooseneck Pre-Rinse Sprayer along North wall!
+    # Lower stainless cabinet carcass (stops below recessed basin floor wz0+0.70!)
+    b.add_box(-8.10, -4.60, 1.55, 2.26, wz0, wz0 + 0.68, "PDT_Stainless")
+    # Upper counter apron framing around TWO recessed sink basins (u=-6.95..-6.38 and u=-6.30..-5.73, v=1.68..2.12)!
+    b.add_box(-8.10, -6.96, 1.55, 2.26, wz0 + 0.682, wz0 + 0.90, "PDT_Stainless")
+    b.add_box(-5.72, -4.60, 1.55, 2.26, wz0 + 0.682, wz0 + 0.90, "PDT_Stainless")
+    b.add_box(-6.958, -5.722, 1.55, 1.678, wz0 + 0.682, wz0 + 0.90, "PDT_Stainless")
+    b.add_box(-6.958, -5.722, 2.122, 2.26, wz0 + 0.682, wz0 + 0.90, "PDT_Stainless")
+    b.add_box(-6.378, -6.302, 1.68, 2.12, wz0 + 0.682, wz0 + 0.90, "PDT_Stainless")
+    # Recessed double stainless basin floors + dark strainer drains + stainless backsplash
+    b.add_box(-8.10, -4.60, 2.22, 2.26, wz0 + 0.902, wz0 + 1.04, "PDT_Stainless")
+    for bu0, bu1 in ((-6.95, -6.38), (-6.30, -5.73)):
+        b.add_box(bu0 + 0.004, bu1 - 0.004, 1.684, 2.116, wz0 + 0.684, wz0 + 0.715, "PDT_Stainless")
+        b.add_cyl(0.5 * (bu0 + bu1), 1.90, wz0 + 0.717, wz0 + 0.726, 0.042, 0.042, 16, "PDT_Metal_Dark")
+    # Curved Commercial Gooseneck Pre-Rinse Sprayer Faucet (segmented arc + downward nozzle + dual handles!)
+    b.add_cyl(-6.34, 2.18, wz0 + 0.904, wz0 + 1.24, 0.018, 0.016, 14, "PDT_Stainless")
+    b.add_cyl(-6.34, 2.14, wz0 + 1.22, wz0 + 1.29, 0.016, 0.015, 12, "PDT_Stainless")
+    b.add_box(-6.356, -6.324, 1.92, 2.15, wz0 + 1.27, wz0 + 1.30, "PDT_Stainless")
+    b.add_cyl(-6.34, 1.93, wz0 + 1.15, wz0 + 1.272, 0.024, 0.014, 14, "PDT_Metal_Dark")
+    for hu in (-6.46, -6.22):
+        b.add_cyl(hu, 2.18, wz0 + 0.904, wz0 + 0.96, 0.016, 0.014, 10, "PDT_Stainless")
     # Cool Kitchen LED troffer luminaires + fixture-matched luminaire lights!
     for idx_k, ku in enumerate((-7.50, -3.80)):
         b.add_box(ku - 0.65, ku + 0.65, -0.10, 0.40, ZW_C1 - 0.07, ZW_C1 - 0.006, "PDT_Light_Cool")
@@ -2576,9 +3041,8 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     b.add_box(-12.28, -12.255, 0.18, 0.42, wz0 + 0.84, wz0 + 1.06, "PDT_Brass")
     # Framed PHI DELTA THETA Azure & Argent Heritage Crest Banner centered on East wall behind dais!
     add_framed_graphic(g_b, -10.37, -10.31, -0.85, 1.45, wz0 + 1.15, wz0 + 2.68, "W", "PDT_Graphic_Banner", "PDT_Oak_Dark")
-    # Dark oak chair rail & safety guardrail on NW stair mid-landing edge
+    # Dark oak chair rail on South wall (NW Stair Tower cleanly separated behind enclosed North wall & cased oak egress door!)
     b.add_box(-21.80, -13.90, -1.755, -1.72, wz0 + 1.18, wz0 + 1.24, "PDT_Oak_Dark")
-    b.add_box(U_TOW_W + T_EXT + 0.14, U_TOW_E - T_EXT - 0.14, V_WEST_N - 0.26, V_WEST_N - 0.20, 0.5 * (ZW_F1 + ZW_F2) + 0.01, 0.5 * (ZW_F1 + ZW_F2) + 0.96, "PDT_Metal_Dark")
     # Stepped Perimeter Chapter Benches (North, South, and West walls — strictly below window sills Z=1.05!)
     b.add_box(-20.80, -13.90, -1.68, -1.05, wz0, wz0 + 0.46, "PDT_Oak_Dark")
     b.add_box(-20.76, -13.94, -1.56, -1.07, wz0 + 0.468, wz0 + 0.515, "PDT_Fabric_Azure")
@@ -2595,34 +3059,55 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
     add_fixture_light("L_F1_Chapter_E", -12.80, 0.25, ZW_C1 - 0.86, 0.76, 0.76, 185.0)
 
     # 1G. RECREATION, BILLIARDS & BROTHERHOOD LOUNGE (SW West Wing: u = -22.20..-10.30, v = -8.98..-1.90)
-    # Full-Size Dark Oak & Green-Felt Billiards / Pool Table + Racked Billiard Balls + Cue Sticks!
+    # Full-Size Dark Oak & Green-Felt Billiards / Pool Table w/ 6 Pocket Cutouts, True Spherical Racked Balls & Cue Sticks!
     pt_u0, pt_u1, pt_v0, pt_v1 = -16.80, -14.00, -6.20, -4.60
     b.add_box(pt_u0, pt_u1, pt_v0, pt_v1, wz0 + 0.66, wz0 + 0.80, "PDT_Oak_Dark")
     b.add_box(pt_u0 + 0.14, pt_u1 - 0.14, pt_v0 + 0.14, pt_v1 - 0.14, wz0 + 0.802, wz0 + 0.835, "PDT_Felt_Green")
-    # Raised oak perimeter rails around green felt
+    # Raised oak perimeter rails around green felt + 6 dark-leather/metal pocket cutouts (4 corners + 2 side pockets!)
     b.add_box(pt_u0, pt_u1, pt_v0, pt_v0 + 0.135, wz0 + 0.802, wz0 + 0.86, "PDT_Oak_Dark")
     b.add_box(pt_u0, pt_u1, pt_v1 - 0.135, pt_v1, wz0 + 0.802, wz0 + 0.86, "PDT_Oak_Dark")
     b.add_box(pt_u0, pt_u0 + 0.135, pt_v0 + 0.14, pt_v1 - 0.14, wz0 + 0.802, wz0 + 0.86, "PDT_Oak_Dark")
     b.add_box(pt_u1 - 0.135, pt_u1, pt_v0 + 0.14, pt_v1 - 0.14, wz0 + 0.802, wz0 + 0.86, "PDT_Oak_Dark")
+    for pku, pkv in (
+        (pt_u0 + 0.09, pt_v0 + 0.09), (pt_u1 - 0.09, pt_v0 + 0.09),
+        (pt_u0 + 0.09, pt_v1 - 0.09), (pt_u1 - 0.09, pt_v1 - 0.09),
+        (0.5 * (pt_u0 + pt_u1), pt_v0 + 0.08), (0.5 * (pt_u0 + pt_u1), pt_v1 - 0.08),
+    ):
+        b.add_cyl(pku, pkv, wz0 + 0.822, wz0 + 0.866, 0.068, 0.068, 16, "PDT_Metal_Dark")
     for lu in (pt_u0 + 0.16, pt_u1 - 0.28):
         for lv in (pt_v0 + 0.16, pt_v1 - 0.28):
             b.add_box(lu, lu + 0.12, lv, lv + 0.12, wz0 + 0.004, wz0 + 0.658, "PDT_Oak_Dark")
-    # Cue ball, racked billiard balls & two resting oak cue sticks on green felt
-    b.add_cyl(-14.70, -5.40, wz0 + 0.838, wz0 + 0.892, 0.028, 0.028, 12, "PDT_Enamel_White")
-    for ri, (du, dv, bm) in enumerate([
-        (-15.95, -5.40, "PDT_Book_3"), (-16.02, -5.36, "PDT_Book_0"), (-16.02, -5.44, "PDT_Book_1"),
-        (-16.09, -5.32, "PDT_Book_2"), (-16.09, -5.40, "PDT_Metal_Dark"), (-16.09, -5.48, "PDT_Book_3"),
-    ]):
-        b.add_cyl(du, dv, wz0 + 0.838, wz0 + 0.892, 0.028, 0.028, 10, bm)
-    b.add_box(-16.50, -15.10, -4.74, -4.70, wz0 + 0.862, wz0 + 0.884, "PDT_Oak_Medium")
+    # True Smooth Spherical Cue Ball + 10 Racked Colored Billiard Balls!
+    br_r = 0.030
+    b.add_sphere(-14.68, -5.40, wz0 + 0.836 + br_r, br_r, "PDT_Enamel_White", 14, 10)
+    rack_balls = [
+        (-15.90, -5.40, "PDT_Book_3"),
+        (-15.96, -5.365, "PDT_Book_0"), (-15.96, -5.435, "PDT_Book_1"),
+        (-16.02, -5.33, "PDT_Book_2"), (-16.02, -5.40, "PDT_Metal_Dark"), (-16.02, -5.47, "PDT_Book_3"),
+        (-16.08, -5.295, "PDT_Book_1"), (-16.08, -5.365, "PDT_Book_0"), (-16.08, -5.435, "PDT_Book_2"), (-16.08, -5.505, "PDT_Book_3"),
+    ]
+    for du, dv, bm in rack_balls:
+        b.add_sphere(du, dv, wz0 + 0.836 + br_r, br_r, bm, 14, 10)
+    # 2 Detailed Cue Sticks resting on table + Mounted Dark Oak Wall Cue Rack holding 4 Cue Sticks on North Wall!
+    b.add_box(-16.52, -15.85, -4.74, -4.71, wz0 + 0.862, wz0 + 0.884, "PDT_Oak_Dark")
+    b.add_box(-15.84, -15.10, -4.736, -4.714, wz0 + 0.864, wz0 + 0.882, "PDT_Oak_Medium")
+    b.add_box(-15.09, -15.05, -4.735, -4.715, wz0 + 0.865, wz0 + 0.881, "PDT_Enamel_White")
+    # Wall cue rack at u = -13.95..-13.25 on North Rec wall (v = -1.96..-1.91)
+    b.add_box(-13.95, -13.25, -1.96, -1.91, wz0 + 0.65, wz0 + 0.72, "PDT_Oak_Dark")
+    b.add_box(-13.95, -13.25, -1.96, -1.91, wz0 + 1.82, wz0 + 1.89, "PDT_Oak_Dark")
+    for qcu in (-13.84, -13.68, -13.52, -13.36):
+        b.add_cyl(qcu, -1.99, wz0 + 0.722, wz0 + 1.38, 0.016, 0.012, 10, "PDT_Oak_Dark")
+        b.add_cyl(qcu, -1.99, wz0 + 1.382, wz0 + 2.04, 0.012, 0.008, 10, "PDT_Oak_Medium")
+    # Dark oak baseboards along Rec Room South & North walls
+    b.add_box(-22.16, -10.34, -1.935, -1.905, wz0, wz0 + 0.14, "PDT_Oak_Dark")
     # Hanging brass & green-shade pool-table light bar SOLIDLY ANCHORED to ceiling via twin brass rods + canopies!
     b.add_box(-16.10, -14.70, -5.45, -5.35, ZW_C1 - 0.85, ZW_C1 - 0.80, "PDT_Brass")
     for ru in (-15.88, -14.92):
         b.add_cyl(ru, -5.40, ZW_C1 - 0.798, ZW_C1 - 0.048, 0.018, 0.018, 10, "PDT_Brass")
         b.add_cyl(ru, -5.40, ZW_C1 - 0.046, ZW_C1 - 0.006, 0.085, 0.085, 14, "PDT_Brass")
     for lu in (-15.90, -15.40, -14.90):
-        b.add_cyl(lu, -5.40, ZW_C1 - 1.05, ZW_C1 - 0.85, 0.18, 0.07, 14, "PDT_Felt_Green")
-        b.add_cyl(lu, -5.40, ZW_C1 - 1.06, ZW_C1 - 1.02, 0.14, 0.14, 12, "PDT_Light_Warm")
+        b.add_cyl(lu, -5.40, ZW_C1 - 1.05, ZW_C1 - 0.85, 0.18, 0.07, 16, "PDT_Felt_Green")
+        b.add_cyl(lu, -5.40, ZW_C1 - 1.06, ZW_C1 - 1.02, 0.14, 0.14, 14, "PDT_Light_Warm")
     # Leather Lounge Sectional + Big-Screen TV Console on West half of Rec Room (u = -21.8..-18.0)
     add_rug(b, -21.42, -18.20, -7.80, -3.20, wz0)
     add_mission_sofa(b, -18.80, -5.40, wz0 + 0.014, 2.60, facing="W")
@@ -2680,13 +3165,23 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
         b.add_box(U_MAIN_W - 0.30, U_MAIN_W + 0.028, -4.18, -2.42, zw0 + 0.010, 0.5 * (zw0 + zm0), "PDT_Oak_Dark")
         b.add_box(U_MAIN_W + 0.056, U_MAIN_W + 0.345, -4.18, -2.42, zw0 + 0.010, zm0 - 0.010, "PDT_Oak_Dark")
 
-        # Populate Main House F2/F3 Suites (each with physical ceiling dome luminaire!) & SW Veined Marble Bathroom!
-        add_student_bedroom(b, m_in_u0 + 0.04, 5.12, 0.74, m_in_v1 - 0.04, zm0, head_side="E", desk_side="W", z_ceil=zm1)
-        add_student_bedroom(b, 5.28, 8.67, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1)
-        add_student_bedroom(b, 8.83, 11.77, 0.74, m_in_v1 - 0.04, zm0, head_side="E", desk_side="W", z_ceil=zm1)
-        add_student_bedroom(b, 11.93, 15.22, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1)
-        add_student_bedroom(b, 15.38, m_in_u1 - 0.04, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1)
-        add_student_bedroom(b, 13.10, m_in_u1 - 0.04, m_in_v0 + 0.04, -2.38, zm0, head_side="W", desk_side="E", z_ceil=zm1)
+        # White enamel cased corridor doorways & ajar oak bedroom doors along Main House F2/F3 corridors!
+        for du0, du1 in ((2.10, 3.05), (6.85, 7.80), (9.85, 10.75), (12.65, 13.60), (16.80, 17.75)):
+            add_cased_door_u(b, du0, du1, 0.56, 0.70, zm0, zm0 + 2.15, swing_dir=+1.0)
+        for du0, du1 in ((2.85, 3.75), (5.55, 6.50), (16.80, 17.75)):
+            add_cased_door_u(b, du0, du1, -2.35, -2.21, zm0, zm0 + 2.15, swing_dir=-1.0)
+
+        # Populate Main House F2/F3 Suites (each richly furnished w/ dresser, rug, art, lamp & dome!) & SW Marble Bathroom!
+        add_student_bedroom(b, m_in_u0 + 0.04, 5.12, 0.74, m_in_v1 - 0.04, zm0, head_side="E", desk_side="W", z_ceil=zm1, g_b=g_b)
+        add_student_bedroom(b, 5.28, 8.67, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1, g_b=g_b)
+        add_student_bedroom(b, 8.83, 11.77, 0.74, m_in_v1 - 0.04, zm0, head_side="E", desk_side="W", z_ceil=zm1, g_b=g_b)
+        add_student_bedroom(b, 11.93, 15.22, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1, g_b=g_b)
+        add_student_bedroom(b, 15.38, m_in_u1 - 0.04, 0.74, m_in_v1 - 0.04, zm0, head_side="W", desk_side="E", z_ceil=zm1, g_b=g_b)
+        # Framed Phi Delta Theta Heritage Banner on NE Corner Suite solid East wall (between East windows v=1.80 & 4.45!)
+        add_framed_graphic(g_b, m_in_u1 - 0.07, m_in_u1 - 0.03, 2.25, 3.65, zm0 + 1.38, zm0 + 2.24, "W", "PDT_Graphic_Banner", "PDT_Oak_Dark")
+        # Framed Phi Delta Theta Heritage Banner anchoring Main House Corridor West end-wall vista!
+        add_framed_graphic(g_b, m_in_u0 + 0.02, m_in_u0 + 0.06, -1.55, 0.05, zm0 + 1.20, zm0 + 2.32, "E", "PDT_Graphic_Banner", "PDT_Oak_Dark")
+        add_student_bedroom(b, 13.10, m_in_u1 - 0.04, m_in_v0 + 0.04, -2.38, zm0, head_side="W", desk_side="E", z_ceil=zm1, g_b=g_b)
         # Main House White Enamel & Veined Marble Bathroom (100% private behind solid West wall: u=1.98..5.10, v=-4.90..-2.38!)
         add_marble_bathroom(b, 1.98, 5.10, m_in_v0 + 0.06, -2.38, zm0, zm1)
         # F2 Rear Service Wing Quiet Study Room (u=8.10..12.70, v=-10.95..-7.35) — zero bare rooms!
@@ -2701,8 +3196,11 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
             add_bookcase(b, 8.15, 8.55, -10.50, -8.60, zm0, zm0 + 2.15, open_face="E", wood_mat="PDT_Oak_Medium")
             add_ceiling_dome(b, 10.42, -9.30, 6.84, "PDT_Light_Warm")
             add_fixture_light("L_F2_RearStudy", 10.42, -9.30, 6.68, 0.44, 0.44, 115.0)
-        # White enamel corridor baseboards (per 1910 Scroll: white enamel woodwork on F2 & F3!)
-        b.add_box(m_in_u0 + 0.02, m_in_u1 - 0.02, 0.535, 0.558, zm0, zm0 + 0.14, "PDT_Enamel_White")
+        # Continuous white enamel corridor baseboards along North & South walls (strictly between door casings!)
+        for bb_u0, bb_u1 in ((m_in_u0 + 0.02, 2.04), (3.11, 6.79), (7.86, 9.79), (10.81, 12.59), (13.66, 16.74), (17.81, m_in_u1 - 0.02)):
+            b.add_box(bb_u0, bb_u1, 0.535, 0.556, zm0 + 0.004, zm0 + 0.14, "PDT_Enamel_White")
+        for bb_u0, bb_u1 in ((1.84, 2.79), (3.81, 5.49), (6.56, sw_u0 - 0.04), (sw_u1 + 0.04, 16.74), (17.81, m_in_u1 - 0.02)):
+            b.add_box(bb_u0, bb_u1, -2.206, -2.185, zm0 + 0.004, zm0 + 0.14, "PDT_Enamel_White")
         # Main House Corridor Luminaires & fixture-matched lights!
         for idx_c, cu in enumerate((4.5, 10.3, 16.0)):
             b.add_box(cu - 0.25, cu + 0.25, -1.05, -0.55, zm1 - 0.06, zm1 - 0.005, "PDT_Light_Warm")
@@ -2738,15 +3236,21 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, lights_coll: bpy.types.Collecti
         for pu in (-18.25, -14.60, -10.95, -7.35, -3.70):
             b.add_box(pu - 0.07, pu + 0.07, w_in_v0 + 0.004, -4.392, zw0, zw1, "PDT_Plaster_Cream")
 
+        # White enamel cased doorways & ajar oak doors along West Wing F2/F3 corridor!
+        for du0, du1 in ((-19.80, -18.85), (-13.20, -12.25), (-9.60, -8.65), (-6.00, -5.05), (-2.40, -1.45)):
+            add_cased_door_u(b, du0, du1, -2.35, -2.21, zw0, zw0 + 2.15, swing_dir=+1.0)
+        for du0, du1 in ((-20.40, -19.45), (-16.80, -15.85), (-13.20, -12.25), (-9.60, -8.65), (-6.00, -5.05), (-2.40, -1.45)):
+            add_cased_door_u(b, du0, du1, -4.39, -4.25, zw0, zw0 + 2.15, swing_dir=-1.0)
+
         # Populate West Wing North Suites (4) + NW Marble Bath + NW Stair Vestibule Bench + South Suites (6)
         add_marble_bathroom(b, w_in_u0 + 0.06, -18.28, -2.18, w_in_v1 - 0.06, zw0, zw1)
         b.add_box(-18.10, -17.55, -1.10, 1.25, zw0, zw0 + 0.46, "PDT_Oak_Medium")
         add_ceiling_dome(b, -16.40, 0.05, zw1, "PDT_Light_Warm")
         for u_a, u_b in ((-14.48, -11.02), (-10.88, -7.42), (-7.28, -3.82), (-3.68, U_MAIN_W - 0.06)):
-            add_student_bedroom(b, u_a, u_b, -2.18, w_in_v1 - 0.06, zw0, head_side="E", desk_side="W", z_ceil=zw1)
+            add_student_bedroom(b, u_a, u_b, -2.18, w_in_v1 - 0.06, zw0, head_side="E", desk_side="W", z_ceil=zw1, g_b=g_b)
         for u_a, u_b in ((w_in_u0 + 0.06, -18.32), (-18.18, -14.68), (-14.52, -11.02),
                          (-10.88, -7.42), (-7.28, -3.78), (-3.62, U_MAIN_W - 0.06)):
-            add_student_bedroom(b, u_a, u_b, w_in_v0 + 0.06, -4.42, zw0, head_side="W", desk_side="E", z_ceil=zw1)
+            add_student_bedroom(b, u_a, u_b, w_in_v0 + 0.06, -4.42, zw0, head_side="W", desk_side="E", z_ceil=zw1, g_b=g_b)
 
         # West Wing Corridor Luminaires & fixture-matched lights!
         for idx_wc, cu in enumerate((-18.5, -13.0, -7.5, -2.5)):

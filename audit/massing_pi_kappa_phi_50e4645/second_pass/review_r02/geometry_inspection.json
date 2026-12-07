@@ -1,0 +1,412 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_pi_kappa_phi_50e4645.blend",
+  "asset_sha256": "1c9de18aea1fde5cffa164af2af659f0509ba46f921105b5895fb8b9559ebabc",
+  "expected_collection": "Asset_massing_pi_kappa_phi_50e4645",
+  "collection_found": true,
+  "object_count": 100,
+  "mesh_count": 65,
+  "light_count": 35,
+  "other_types": [],
+  "visible_lights": [
+    {
+      "name": "PKP_Light_L1_Foyer",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_GreatRoom_W",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_GreatRoom_E",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_FireGlow",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_Library_W",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_Library_E",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_RecRoom",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_Dining",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_Kitchen",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L1_RearHall",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_FrontAlcove",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_Corr_S",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_Corr_N",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_SW_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_South_Ctr",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_WMid_S",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_WMid_N",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_NW_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_North_Ctr",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_SE_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_NE_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_GangBath",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_StudyLge",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L2_StudyComp",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Dormer_S",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Dormer_C",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Dormer_N",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Gable_S",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Gable_N",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Cross_S",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Cross_N",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_Corr",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_SE_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_NE_Suites",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    },
+    {
+      "name": "PKP_Light_L3_GangBath",
+      "visible_camera": false,
+      "visible_glossy": false,
+      "visible_transmission": true
+    }
+  ],
+  "leaked_objects": [],
+  "total_verts": 200883,
+  "total_faces": 55435,
+  "bounds_min": [
+    300.0027,
+    -89.3973,
+    0.0
+  ],
+  "bounds_max": [
+    318.5401,
+    -65.5544,
+    10.55
+  ],
+  "size_m": [
+    18.5374,
+    23.8429,
+    10.55
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 14,
+  "true_2d_diff_mat_coplanar_top": {
+    "PKP_ExtTrim_DarkTrim:PKP_DarkTrim vs PKP_ExtWall_AshlarStone:PKP_AshlarStone": 3,
+    "PKP_ExtRoof_DarkTrim:PKP_DarkTrim vs PKP_ExtRoof_RoofShingle:PKP_RoofShingle": 3,
+    "PKP_ExtTrim_CeilingWhite:PKP_CeilingWhite vs PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim": 2,
+    "PKP_ExtTrim_BrassGold:PKP_BrassGold vs PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim": 2,
+    "PKP_IntFurn_Oak:PKP_Oak vs PKP_IntTrim_DarkWood:PKP_DarkWood": 2,
+    "PKP_ExtTrim_DarkTrim:PKP_DarkTrim vs PKP_IntWall_Plaster:PKP_Plaster": 1,
+    "PKP_IntTrim_DarkWood:PKP_DarkWood vs PKP_IntTrim_Oak:PKP_Oak": 1
+  },
+  "true_2d_diff_mat_samples": [
+    {
+      "a": "PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim",
+      "b": "PKP_ExtTrim_CeilingWhite:PKP_CeilingWhite",
+      "plane_dist": 0.00355,
+      "overlap_area_m2": 0.00614,
+      "center_a": [
+        300.578,
+        -79.114,
+        3.033
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim",
+      "b": "PKP_ExtTrim_CeilingWhite:PKP_CeilingWhite",
+      "plane_dist": 0.0038,
+      "overlap_area_m2": 0.00614,
+      "center_a": [
+        300.566,
+        -77.881,
+        3.033
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim",
+      "b": "PKP_ExtTrim_BrassGold:PKP_BrassGold",
+      "plane_dist": 0.0005,
+      "overlap_area_m2": 0.00146,
+      "center_a": [
+        300.41,
+        -77.549,
+        5.34
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_LimestoneTrim:PKP_LimestoneTrim",
+      "b": "PKP_ExtTrim_BrassGold:PKP_BrassGold",
+      "plane_dist": 0.00025,
+      "overlap_area_m2": 0.00146,
+      "center_a": [
+        300.41,
+        -77.549,
+        5.42
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_DarkTrim:PKP_DarkTrim",
+      "b": "PKP_ExtWall_AshlarStone:PKP_AshlarStone",
+      "plane_dist": 0.00399,
+      "overlap_area_m2": 0.00105,
+      "center_a": [
+        300.981,
+        -71.118,
+        1.815
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_DarkTrim:PKP_DarkTrim",
+      "b": "PKP_ExtWall_AshlarStone:PKP_AshlarStone",
+      "plane_dist": 0.00399,
+      "overlap_area_m2": 0.0219,
+      "center_a": [
+        300.981,
+        -71.118,
+        1.815
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_DarkTrim:PKP_DarkTrim",
+      "b": "PKP_ExtWall_AshlarStone:PKP_AshlarStone",
+      "plane_dist": 0.00399,
+      "overlap_area_m2": 0.0048,
+      "center_a": [
+        300.981,
+        -71.118,
+        1.815
+      ]
+    },
+    {
+      "a": "PKP_ExtRoof_RoofShingle:PKP_RoofShingle",
+      "b": "PKP_ExtRoof_DarkTrim:PKP_DarkTrim",
+      "plane_dist": 0.00038,
+      "overlap_area_m2": 0.0021,
+      "center_a": [
+        303.549,
+        -69.293,
+        10.34
+      ]
+    },
+    {
+      "a": "PKP_ExtTrim_DarkTrim:PKP_DarkTrim",
+      "b": "PKP_IntWall_Plaster:PKP_Plaster",
+      "plane_dist": 0.0037,
+      "overlap_area_m2": 0.02308,
+      "center_a": [
+        317.235,
+        -76.597,
+        1.306
+      ]
+    },
+    {
+      "a": "PKP_ExtRoof_RoofShingle:PKP_RoofShingle",
+      "b": "PKP_ExtRoof_DarkTrim:PKP_DarkTrim",
+      "plane_dist": 0.00065,
+      "overlap_area_m2": 0.00108,
+      "center_a": [
+        300.82,
+        -87.553,
+        8.34
+      ]
+    },
+    {
+      "a": "PKP_ExtRoof_RoofShingle:PKP_RoofShingle",
+      "b": "PKP_ExtRoof_DarkTrim:PKP_DarkTrim",
+      "plane_dist": 0.00038,
+      "overlap_area_m2": 0.0021,
+      "center_a": [
+        303.707,
+        -85.743,
+        10.34
+      ]
+    },
+    {
+      "a": "PKP_IntTrim_DarkWood:PKP_DarkWood",
+      "b": "PKP_IntTrim_Oak:PKP_Oak",
+      "plane_dist": 0.0029,
+      "overlap_area_m2": 0.0556,
+      "center_a": [
+        306.257,
+        -67.792,
+        3.667
+      ]
+    },
+    {
+      "a": "PKP_IntTrim_DarkWood:PKP_DarkWood",
+      "b": "PKP_IntFurn_Oak:PKP_Oak",
+      "plane_dist": 0.00368,
+      "overlap_area_m2": 0.00734,
+      "center_a": [
+        307.643,
+        -87.08,
+        6.747
+      ]
+    },
+    {
+      "a": "PKP_IntTrim_DarkWood:PKP_DarkWood",
+      "b": "PKP_IntFurn_Oak:PKP_Oak",
+      "plane_dist": 0.00154,
+      "overlap_area_m2": 0.00734,
+      "center_a": [
+        307.458,
+        -67.881,
+        6.747
+      ]
+    }
+  ],
+  "glazing_checked": 110,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

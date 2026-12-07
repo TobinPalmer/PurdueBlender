@@ -1,0 +1,41 @@
+{
+  "asset_sha256": "5d9c887bbe1be412bfa7bf40f386a3e84ecb04f368ed9c18015a4f278fb25fd6",
+  "expected_collection": "Asset_massing_hawkins_hall_282335f",
+  "collection_found": true,
+  "object_count": 82,
+  "mesh_count": 57,
+  "light_count": 25,
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 245760,
+  "total_faces": 178268,
+  "bounds_min": [
+    150.1855,
+    -557.4219,
+    0.0
+  ],
+  "bounds_max": [
+    200.9822,
+    -461.2015,
+    42.72
+  ],
+  "size_m": [
+    50.7967,
+    96.2204,
+    42.72
+  ],
+  "packed_images": [
+    "HAWK_MailSign_Tex",
+    "HAWK_PCScreen_Tex",
+    "HAWK_SkyLounge_Tex",
+    "HAWK_WelcomeDir_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 4072,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

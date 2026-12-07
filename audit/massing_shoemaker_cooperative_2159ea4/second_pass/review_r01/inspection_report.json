@@ -1,0 +1,128 @@
+{
+  "asset_path": "modular/buildings/massing_shoemaker_cooperative_2159ea4.blend",
+  "asset_sha256": "2c88b88a7fc6ea6e30afdc76123d98070d752d93121d0faa9fd8976d5dc7022a",
+  "scenes": [
+    "Building_massing_shoemaker_cooperative_2159ea4"
+  ],
+  "active_scene": "Building_massing_shoemaker_cooperative_2159ea4",
+  "collections": [
+    "Asset_massing_shoemaker_cooperative_2159ea4",
+    "SOSH_Exterior_Shell",
+    "SOSH_Exterior_Windows_Portal_Balcony",
+    "SOSH_Interior_Basement",
+    "SOSH_Interior_Circulation",
+    "SOSH_Interior_Floor1",
+    "SOSH_Interior_Floor2",
+    "SOSH_Interior_Lighting",
+    "SOSH_Roof"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_shoemaker_cooperative_2159ea4",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 46,
+  "mesh_object_count": 12,
+  "light_count": 33,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 57863,
+  "total_faces": 42801,
+  "bounds_min": [
+    333.7805,
+    -60.6477,
+    -2.28
+  ],
+  "bounds_max": [
+    358.4825,
+    -32.5209,
+    11.42
+  ],
+  "size_m": [
+    24.702,
+    28.1267,
+    13.7
+  ],
+  "manifest_entry": {
+    "id": "massing_shoemaker_cooperative_2159ea4",
+    "kind": "massing",
+    "file": "buildings/massing_shoemaker_cooperative_2159ea4.blend",
+    "collection": "Asset_massing_shoemaker_cooperative_2159ea4",
+    "scene": "Building_massing_shoemaker_cooperative_2159ea4",
+    "objects": [
+      "Shoemaker Cooperative"
+    ],
+    "object_count": 1,
+    "bounds_world_m": [
+      [
+        334.278839,
+        358.004761
+      ],
+      [
+        -59.76408,
+        -33.46479
+      ],
+      [
+        0.0,
+        10.2
+      ]
+    ],
+    "exterior_bounds_world_m": [
+      [
+        334.278839,
+        358.004761
+      ],
+      [
+        -59.76408,
+        -33.46479
+      ],
+      [
+        0.0,
+        10.2
+      ]
+    ],
+    "accuracy_status": "Independent exact-SHA R3 grade 8.3/10; operator photo supports the gabled facade and the FID 800 ring is retained by construction; color, bearing, roof wings and schematic interior remain estimates. Master relative library link fresh-open verified 2026-10-28. See ../audit/shoemaker_cooperative/independent_grade_codex_r3_2026-10-28.md.",
+    "placement_transform": "identity; object coordinates retained in campus world space",
+    "source_bounds_world_m": [
+      [
+        334.57781982421875,
+        358.2993469238281
+      ],
+      [
+        -60.150367736816406,
+        -33.511871337890625
+      ],
+      [
+        0.0,
+        16.0
+      ]
+    ]
+  },
+  "packed_images": [
+    "SOSH_Composite_Tex",
+    "SOSH_Monogram_S_Tex",
+    "SOSH_Sign_Monument_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 56,
+  "non_ground_diff_mat_coplanar_overlaps": 43
+}

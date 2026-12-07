@@ -1,0 +1,27 @@
+{
+  "asset": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "total_objects": 91,
+  "mesh_objects": 42,
+  "light_objects": 48,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 88316,
+  "total_faces": 58335,
+  "bounds_min": [
+    312.665,
+    61.06,
+    0.0
+  ],
+  "bounds_max": [
+    336.2,
+    104.22,
+    17.39
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "sample_overlaps": []
+}

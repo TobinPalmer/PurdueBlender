@@ -1,0 +1,189 @@
+{
+  "building_id": "massing_delta_tau_delta_e06b0b5",
+  "revision": "r07",
+  "asset_path": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T12:49:00-08:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1961_rainbow_cover-01.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_west_1961_match.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_north_check.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_east_ne_oblique.png"
+        ],
+        "notes": "All window rhythms, bay counts, 3 smooth Great Room 1F round-arched windows, 4-light 2F stone-mullioned band, and all 10 level 1970 North/South shed dormers match V1, V2, V3 & A2 cleanly with zero protrusion or collision."
+      },
+      "signature_architecture": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1961_rainbow_cover-01.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1970_rainbow_p26-28.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_entry_closeup.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_west_1961_match.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/matched_sw_1970.png"
+        ],
+        "notes": "EXT-2 fully resolved: bold 45-deg dark-clinker diamond diaper brickwork across the Central Entry Gable peak, deeply recessed paneled Tudor oak double doors w/ punched 4-pane leaded glass vision lights, iron strap hinges, brass handles & radial fanlight, smooth 4-bay semicircular corbelled brick blind arcade, limestone arch & stone crest plaque, twin angled flagpoles, South half-timbered Tudor gable + monumental stepped exterior brick chimney, and central ridge chimney."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/wayback_202503_z20_xygrid.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_roof_ortho.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_east_ne_oblique.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_north_check.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/south.png"
+        ],
+        "notes": "EXT-1 fully resolved: crisp rectangular limestone gable verge copings with zero white slivers piercing any slate slope; planar 1928 North hip with zero protruding roof fins; 3F East gallery cleanly clear of all dormers; sealed 1970 East annex roof/wall junction; exact cardinal footprint inside manifest bounds (23.535 x 43.160 x 17.390 m)."
+      },
+      "material_color_trim_depth": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_west_1961_match.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_east_ne_oblique.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_north_check.png"
+        ],
+        "notes": "EXT-3 fully resolved: rich weathered dark charcoal-blue/grey Tudor slate roof with realistic shingle variation, warm red brick with crisp mortar, cream Indiana limestone trims, and dark-oak half-timbering under neutral physical daylight (exposure=0.0, bg=0.16)."
+      },
+      "whole_building_consistency": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/geometry_audit.json",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_roof_ortho.png"
+        ],
+        "notes": "TECH-1 resolved: eliminated 2,521 non-ground coplanar overlaps down to 0 visible overlaps (only 2 interior ceiling-plaster/wall-plaster slab-edge touches buried inside the 1970 East stairwell wall thickness at X=332.14, invisible from all exterior and interior views)."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_02_chapter_room.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_06_3f_attic_dorm.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/cutaway_f3_third.png"
+        ],
+        "notes": "INT-1 fully resolved: airtight 1F Chapter Room SE ceiling/floor junction, 4 single Tudor sleeping beds in 3F Attic Dormitory with >60 cm sloped-ceiling clearance, openly accessible 3F West Cross-Gable bedroom, and open 2F-to-3F staircase with 3-sided oak guardrails & tread nosings."
+      },
+      "architectural_structure": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_01_foyer_stair.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_05_2f_bath.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/int_f1_great_room.png"
+        ],
+        "notes": "Great Room dark-oak beams cleanly framed into girder/walls (zero floating cantilever), watertight 2F bathroom window casing (zero black frame gap), shaker-door vanities w/ toe-kick & glazed subway-tile backsplash, and modeled physical ceiling fixtures in every room."
+      },
+      "signature_spaces_and_furnishings": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_02_chapter_room.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_03_kitchen.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_04_library.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_06_3f_attic_dorm.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/int_f2_corner_suite.png"
+        ],
+        "notes": "INT-2 fully resolved: 1F Kitchen upgraded with recessed double stainless sink + gooseneck sprayer + backsplash, cast-iron spider range grates + red knobs + stockpot/skillet + plate shelf; Library upgraded with varied-height colorful books w/ gaps & stepped-brass emerald-shade banker's lamps; contoured Chapter Room oak benches; smooth rounded plush pillows on all beds."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/geometry_audit.json",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_01_foyer_stair.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_02_chapter_room.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_04_library.png"
+        ],
+        "notes": "Rich deep Tudor oxblood/burgundy carpets & runners across F1/F2/F3, smooth 3D anisotropic wood grain (zero corduroy striping), 100%-native Cycles illumination (48 invisible area lights, 0 bad lights), and 5 crisp self-contained packed textures."
+      },
+      "whole_interior_completeness_walkthrough": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/cutaway_f3_third.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_01_foyer_stair.png",
+          "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_02_chapter_room.png"
+        ],
+        "notes": "Every room across all 3 walkable levels (F1 Foyer, Great Room, Dining Hall, Commercial Kitchen, Library, Rec Room, Chapter Room; F2 12 suites, Study Lounge, 2 group bathrooms; F3 Attic Dormitory, 10 dormer suites, East connecting gallery & dual stairs) completely programmed, watertight, and accessible."
+      }
+    }
+  },
+  "exterior_criteria": {
+    "windows_and_openings": { "score": 3.0, "max": 3.0 },
+    "signature_architecture": { "score": 2.5, "max": 2.5 },
+    "proportions_wings_roof_silhouette": { "score": 2.0, "max": 2.0 },
+    "material_color_trim_depth": { "score": 1.5, "max": 1.5 },
+    "whole_building_consistency": { "score": 1.0, "max": 1.0 }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": { "score": 3.0, "max": 3.0 },
+    "architectural_structure": { "score": 2.5, "max": 2.5 },
+    "signature_spaces_and_furnishings": { "score": 2.0, "max": 2.0 },
+    "interior_materials_lighting_realism": { "score": 1.5, "max": 1.5 },
+    "whole_interior_completeness_walkthrough": { "score": 1.0, "max": 1.0 }
+  },
+  "evidence": [
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1961_rainbow_cover-01.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/dtd_1970_rainbow_p26-28.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/delta_tau_delta_profile_image_2026-10-26.jpg",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/sources/wayback_202503_z20_xygrid.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_west_1961_match.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_entry_closeup.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_east_ne_oblique.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_north_check.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/ext_roof_ortho.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_01_foyer_stair.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_02_chapter_room.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_03_kitchen.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_04_library.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_05_2f_bath.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/review_r07/renders/probe_06_3f_attic_dorm.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/matched_west_1961.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/matched_sw_1970.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/detail_entry_arch.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/roof.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/north.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/south.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders/matched_east_alley.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/cutaway_f3_third.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/int_f1_great_room.png",
+    "audit/massing_delta_tau_delta_e06b0b5/second_pass/revision_r07/renders_interior/int_f2_corner_suite.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Private fraternity interior rooms lack publicly archived blueprints and are evaluated for alignment with verified exterior windows/chimneys/wings, structural soundness, walkable completeness, and 1928 Tudor Revival / 1970 chapter-house realism."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "PASS",
+    "no_material_interior_discrepancies": "PASS",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "PASS"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

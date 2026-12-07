@@ -1,0 +1,113 @@
+{
+  "building_id": "asian_american_resource_and_cultural_center",
+  "name": "Asian American and Asian Resource and Cultural Center (AAARCC)",
+  "address": "915 Fifth Street, West Lafayette, IN 47906 (SE corner of Fifth St & Waldron St)",
+  "gis_fid": 926,
+  "bldg_abbr": "AACC",
+  "coordinate_frame": "local_centered",
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-335.25090182338033, 192.38045006796483],
+  "export_scene": "Building_asian_american_resource_and_cultural_center",
+  "export_collection": "Asset_asian_american_resource_and_cultural_center",
+  "gis_local_bounds_m": {
+    "x": [-5.9923, 5.9923],
+    "y": [-4.8548, 4.8548]
+  },
+  "building_axis_rotation_deg": -0.11,
+  "sources": [
+    {
+      "id": "E1",
+      "file": "ext_front1.jpg",
+      "type": "official_exterior_photo",
+      "provider": "Purdue University AAARCC (Our Facilities)",
+      "url": "https://www.purdue.edu/aaarcc/images/our_facilities/1st_floor/front1.jpg",
+      "notes": "Full North (Fifth Street) front elevation: 2.5-story white horizontal clapboard 1927 Colonial Revival house, dark charcoal shingle side-gabled roof, centered brick chimney w/ white flashing & dual metal caps, raised-eave 4-window 2F front bump-out, full-width 1F shingle pent roof, left/east gabled entry pediment hood, center 3-window projecting bay w/ interior prayer flags, Purdue plaque & bulletin board, and right/west set-back 1-story sunroom (3 front windows)."
+    },
+    {
+      "id": "E2",
+      "file": "ext_front2.jpg",
+      "type": "official_exterior_closeup",
+      "provider": "Purdue University AAARCC (Our Facilities)",
+      "url": "https://www.purdue.edu/aaarcc/images/our_facilities/1st_floor/front2.jpg",
+      "notes": "Close-up of East-left North front entry: gabled pediment w/ stepped returns & twin brackets, glazed storm/wood door flanked by twin 4-pane sidelights, vertical '915' numbers, black mailbox & lantern, 4-step concrete stoop w/ white steel pipe handrail, arched dark gold-rimmed Purdue AAARCC wall plaque, and 2-panel white-framed glass outdoor bulletin board."
+    },
+    {
+      "id": "E3",
+      "file": "ext_corner_waldron_5th.jpg",
+      "type": "official_exterior_oblique",
+      "provider": "Purdue University AAARCC (Our Facilities)",
+      "url": "https://www.purdue.edu/aaarcc/images/our_facilities/1st_floor/corner-Waldron-5thSt.JPG",
+      "notes": "NW corner oblique (Fifth & Waldron Streets): confirms main E-W ridge, West gable end (2F 2x 6-over-1 windows + 3F 1x centered attic gable window), West 1-story flat-roofed sunroom wing (3 North windows + 4 West windows facing Waldron St), post-mounted corner Purdue AAARCC yard sign, and white box cornice returns & gutters."
+    },
+    {
+      "id": "A1",
+      "file": "aerial_esri_z20.png",
+      "type": "aerial_orthophoto",
+      "provider": "Esri World Imagery (zoom 20, leaf-off)",
+      "notes": "North-up overhead aerial showing Fifth St to North, Waldron St to West, East Cultural Roots Garden lawn w/ 3 picnic tables, brown-roofed West 1-story sunroom, main E-W charcoal-shingle gable roof, SE 2-story rear cross-gable wing projecting South, SW rear bay & ADA ramp from Waldron St."
+    },
+    {
+      "id": "A2",
+      "file": "aerial_esri_z20_gis_overlay.png",
+      "type": "aerial_gis_overlay",
+      "provider": "Esri World Imagery + Purdue ArcGIS FID 926",
+      "notes": "All 20 unique GIS FID 926 footprint vertices overlaid cleanly on Esri z20 confirming 1:1 North=Fifth St, West=Waldron St orientation (correcting the 90-degree rotation error in the prior first-pass build)."
+    },
+    {
+      "id": "A3",
+      "file": "aerial_indiana_6in_leafoff.png",
+      "type": "aerial_orthophoto_6in",
+      "provider": "IndianaMap Current 6-Inch Leaf-Off Imagery (di-ingov.img.arcgis.com)",
+      "notes": "Ultra-sharp 6-inch leaf-off aerial revealing brick chimney, 2 small south roof vents, SE cross-gable South facade windows, SW projecting dining bay low-slope roof, L-shaped white concrete SW ADA ramp connecting Waldron St to the South sunroom door, and West sunroom brown membrane roof."
+    },
+    {
+      "id": "I1",
+      "file": "int_frontdesk.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "1F West Sunroom & Welcome Desk: 4 West + 3 North 6-over-1 windows, white multi-tier hydroponic tower, check-in desk w/ wooden-framed acrylic screen & prayer flags, honey oak floors, white baseboards, radiator, flush dome light."
+    },
+    {
+      "id": "I2",
+      "file": "int_main_room1.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "1F Main Cultural Lounge & Library looking South: white colonial fireplace mantel w/ red-brick surround & 65-in TV above, twin black-and-red Asian lion dance drums flanking hearth, built-in white library bookcase (East), prayer-flag doorway into Dining Room (West), white sofa + textured grey armchairs + mahogany/steel coffee table w/ origami bowl on woven grey rug."
+    },
+    {
+      "id": "I3",
+      "file": "int_dining_veggies1.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "1F South Dining Area / Pantry looking East: round oak dining table w/ 4 white folding chairs & snack basket, ADA restroom door w/ blue sign & mini-split AC above, black-and-white geometric botanical wallpaper around South bay window, doorway into SE Kitchen."
+    },
+    {
+      "id": "I4",
+      "file": "int_dining_veggies3.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "1F South Dining Area / Pantry looking South toward projecting 3-window South bay: black-and-white Asian botanical wallpaper, black-draped credenza lined w/ potted plants, purple-and-white snack cart, artist easel, overhead prayer flags."
+    },
+    {
+      "id": "I5",
+      "file": "int_kitchen2.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "1F SE Kitchen: cream square ceramic tile floor, white wood-paneled 1927 upper/lower cabinets, butcher-block counter, microwave & coffee maker below window, range w/ white hood on warm taupe accent wall, rolling black/wood utility cart, charcoal fridge."
+    },
+    {
+      "id": "I6",
+      "file": "int_nook.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "Gallery Hall / Nook: white board-and-batten wainscot, warm beige upper plaster, 4 framed colorful Asian American mural prints, white tiled console table w/ spider plant."
+    },
+    {
+      "id": "I7",
+      "file": "int_conference_room.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue University AAARCC",
+      "notes": "2F Conference Room: mahogany table, 6 black-mesh 5-star swivel chairs, white cast-iron radiator under 6-over-1 windows, honey oak floor, colorful framed posters, wall mini-split AC."
+    }
+  ]
+}

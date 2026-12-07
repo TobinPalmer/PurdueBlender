@@ -1,0 +1,105 @@
+{
+  "building_id": "massing_cary_quadrangle_east_cqe_230c813",
+  "name": "Franklin Levering Cary Quadrangle (East) (CQE)",
+  "address": "1016 W Stadium Ave / John R. Wooden Dr, West Lafayette, IN 47906",
+  "rank": 73,
+  "gis_fid": 639,
+  "compiled_date": "2026-12-07",
+  "coordinate_contract": "campus world coordinates (meters, X east, Y north, Z up), identity object transform",
+  "center_world_xy_m": [-277.8764, 551.9038],
+  "theta_deg": 0.284508,
+  "footprint_bounds_world_m": [[-284.8783, -270.8745], [510.8767, 592.9309]],
+  "sources": [
+    {
+      "id": "G1",
+      "file": "purdue_building_shapes_fid639_cqe_2026-10-25.geojson",
+      "provider": "Purdue University Campus Map ArcGIS BuildingShapesZip4 (FID 639)",
+      "coverage": "Authoritative 60-vertex symmetrically stepped footprint polygon (81.99 m x 12.80 m core / 13.63 m projecting pavilions; recessed North and East main entrance portals)."
+    },
+    {
+      "id": "A1",
+      "file": "cqe_orthophoto_footprint_overlay.png",
+      "raw_file": "indiana_2023_orthophoto_cqe.jpg",
+      "provider": "Indiana 2023 6-inch Leaf-Off Orthophoto + FID 639 Overlay",
+      "coverage": "Exact roof geometry: continuous steep N-S dark brown-charcoal slate ridge intersected by 3 full-width cross-gables (North, Central, South), 4 tall 3-flue ridge chimneys, 12 compact hipped attic dormers (6 East, 6 West), and 2 recessed West-slope rooftop mechanical wells."
+    },
+    {
+      "id": "A2",
+      "file": "esri_z19_cqe_aerial.png",
+      "provider": "Esri World Imagery z19",
+      "coverage": "Campus site context confirming CQE orientation along John R. Wooden Dr (East), Cary Quad oval courtyard (West), Mackey Arena to NE, and Cary North/South neighbors."
+    },
+    {
+      "id": "V1",
+      "file": "sv_east_mid_center_gable.jpg",
+      "provider": "Google Street View (2023-07, pano owDGANuPPEj9rt1SLOxJCQ)",
+      "coverage": "Central East cross-gable main portal along John R. Wooden Dr: carved Indiana limestone frieze reading 'Franklin Levering Cary Memorial Hall', stepped quoined limestone Tudor arch portal w/ hanging lantern & stone stair, 3x2 coupled quoined windows on 2F/3F, triple arched attic peak window, flanking 3-pot chimneys."
+    },
+    {
+      "id": "V2",
+      "file": "sv_east_north_oblique.jpg",
+      "provider": "Google Street View (2023-07, pano _XZ_5vmQS2b_cCCi6OcLnw)",
+      "coverage": "East north-half facade showing 3 hipped louvered/glazed roof dormers, 3-single / 1-coupled-quoined-projecting / 3-single window rhythm, limestone ashlar basement plinth w/ punched basement windows, and weathered brown-charcoal slate roof."
+    },
+    {
+      "id": "V3",
+      "file": "sv_east_south_oblique.jpg",
+      "provider": "Google Street View (2023-07, pano iqfuyo1UblPZP5SD6pvlrQ)",
+      "coverage": "East south-half facade confirming exact north-south mirror symmetry, 3-window quoined projecting south cross-gable pavilion w/ narrow peak slit window, limestone corner quoins, and basement plinth louvers/windows."
+    },
+    {
+      "id": "V4",
+      "file": "sv_north_end_gable.jpg",
+      "provider": "Google Street View (2023-07, pano sNCI_5DdnoWWMVmTzv3onA)",
+      "coverage": "Straight-on North gable end elevation: continuous limestone corner quoins, twin stepped limestone cheek-wall entry staircase (8 steps) to carved stone central portal w/ lantern, 1-2-1 quoined window columns on 2F/3F, arched attic window, and massive end-wall 3-pot brick/limestone chimney."
+    },
+    {
+      "id": "V5",
+      "file": "sv_se_corner_oblique.jpg",
+      "provider": "Google Street View (2023-07, pano m6sSk0pDftD03rk7P_BAQQ)",
+      "coverage": "SE corner & South gable end confirming symmetrical 1-2-1 quoined windows, arched attic window, massive 3-pot South gable chimney, and raised South stone entry stair/parapet."
+    },
+    {
+      "id": "V6",
+      "file": "sv_ne_corner_oblique.jpg",
+      "provider": "Google Street View (2023-07, pano T_bRolL9gSSz-iVnwEofjQ)",
+      "coverage": "NE corner oblique confirming 1-bay recessed end section between North gable end and projecting North cross-gable, dark bronze downspouts, and warm variegated Purdue red-brown brick."
+    },
+    {
+      "id": "V7",
+      "file": "sv_nw_corner.jpg",
+      "provider": "Google Street View (2023-07, pano 9KLSOPe1Lm5xZUihAViFFQ)",
+      "coverage": "NW corner looking south along West Courtyard facade confirming identical projecting cross-gables, limestone quoins, ashlar plinth, and courtyard walk."
+    },
+    {
+      "id": "V8",
+      "file": "sv_stadium_south_gable.jpg",
+      "provider": "Google Street View (2023-07, pano M94D8cLoCrAw_npeP96OVg)",
+      "coverage": "South approach from Stadium Ave / John R. Wooden Dr showing full height, slate pitch, and twin Cary Quad neighbors."
+    },
+    {
+      "id": "H1",
+      "file": "purdue_archives_pbuildings_165.jpg",
+      "provider": "Purdue University Libraries Archives (pbuildings:165, 1928)",
+      "coverage": "Full unobstructed 1928 opening photograph of Cary Quadrangle East showing entire 82 m elevation, all 3 projecting cross-gables, all 4 triple-pot chimneys, all 6 facade dormers, and exact window & quoin rhythm."
+    },
+    {
+      "id": "H2",
+      "file": "purdue_archives_161_exterior.jpg",
+      "provider": "Purdue University Libraries Archives (pbuildings:161, 1928)",
+      "coverage": "Crisp oblique 1928 view of Cary East confirming South/North gable end symmetry and full roof silhouette."
+    },
+    {
+      "id": "H3",
+      "file": "purdue_archives_1532_cary_east_1928.jpg",
+      "provider": "Purdue University Libraries Archives (pbuildings:1532, 1928-03-14)",
+      "coverage": "1928 construction photograph of West Courtyard facade confirming identical 3-cross-gable + 6-dormer + 4-chimney symmetry on the courtyard side."
+    },
+    {
+      "id": "I1",
+      "file": "purdue_archives_2685_renovated_lounge_2005.jpg",
+      "provider": "Purdue University Libraries Archives (pbuildings:2685, 2005-09-09)",
+      "coverage": "Color photograph of Scholer Corp. renovated Cary Quadrangle student lounge (warm cream/tan plaster, cylindrical columns, curved sectional lounge seating, round cafe study tables w/ burgundy chairs, patterned lounge carpet, glazed vestibule doors, recessed circular ceiling downlights & ACT grid)."
+    }
+  ]
+}

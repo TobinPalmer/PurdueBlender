@@ -9,6 +9,7 @@ blend_path = os.path.abspath(argv[0])
 ext_dir = os.path.abspath(argv[1])
 int_dir = os.path.abspath(argv[2])
 mode = argv[3] if len(argv) > 3 else "all"
+only_views = set(argv[4].split(",")) if len(argv) > 4 and argv[4] else None
 os.makedirs(ext_dir, exist_ok=True)
 os.makedirs(int_dir, exist_ok=True)
 
@@ -108,7 +109,8 @@ def render_ext():
         ("matched_roof_aerial_a1", (-3.0, 2.5, 76.0), (-3.0, 2.5, 6.0), 42.0),
     ]
     for name, loc, tgt, lens in views:
-        render_cam(name, ext_dir, loc, tgt, lens=lens)
+        if only_views is None or name in only_views:
+            render_cam(name, ext_dir, loc, tgt, lens=lens)
 
 
 def render_cutaways():
@@ -155,16 +157,17 @@ def render_int_batch(batch):
         # 8. Floor 3 Cold-Air Sleeping Dormitory (bunk beds under dormer windows)
         ("int_f3_dormitory", (6.8, 2.2, 8.85), (6.9, 12.2, 8.45), 21.0),
     ]
-    chosen = views_1 if batch == "int1" else views_2
+    chosen = views_1 + views_2 if batch == "int_all" else (views_1 if batch == "int1" else views_2)
     for name, loc, tgt, lens in chosen:
-        render_cam(name, int_dir, loc, tgt, lens=lens)
+        if only_views is None or name in only_views:
+            render_cam(name, int_dir, loc, tgt, lens=lens)
 
 
 if mode == "ext":
     render_ext()
 elif mode == "cut":
     render_cutaways()
-elif mode in ("int1", "int2"):
+elif mode in ("int1", "int2", "int_all"):
     render_int_batch(mode)
 elif mode == "polish_int":
     bpy.ops.wm.open_mainfile(filepath=blend_path)

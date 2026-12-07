@@ -1,0 +1,38 @@
+{
+  "building_id": "massing_shoemaker_cooperative_2159ea4",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_shoemaker_cooperative_2159ea4.blend",
+  "asset_sha256": "2c88b88a7fc6ea6e30afdc76123d98070d752d93121d0faa9fd8976d5dc7022a",
+  "scene": "Building_massing_shoemaker_cooperative_2159ea4",
+  "collection": "Asset_massing_shoemaker_cooperative_2159ea4",
+  "root_identity": true,
+  "object_count": 46,
+  "mesh_count": 12,
+  "light_count": 33,
+  "bad_visible_lights": [],
+  "leaked_objects_outside_collection": [],
+  "material_count": 56,
+  "materialless_meshes": [],
+  "packed_images": [
+    "SOSH_Composite_Tex",
+    "SOSH_Monogram_S_Tex",
+    "SOSH_Sign_Monument_Tex"
+  ],
+  "unpacked_external_images": [],
+  "bounds_min_m": [
+    333.7805,
+    -60.6477,
+    -2.28
+  ],
+  "bounds_max_m": [
+    358.4825,
+    -32.5209,
+    11.42
+  ],
+  "size_m": [
+    24.702,
+    28.1267,
+    13.7
+  ],
+  "blender_version": "5.3.0"
+}

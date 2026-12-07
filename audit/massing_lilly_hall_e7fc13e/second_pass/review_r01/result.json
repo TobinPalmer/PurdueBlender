@@ -1,0 +1,192 @@
+{
+  "building_id": "massing_lilly_hall_e7fc13e",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_lilly_hall_e7fc13e.blend",
+  "asset_sha256": "c7917cc4db64efc31ea741af45fcb4083638b9110bd6e61ec737bf17270405f7",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T20:22:00Z",
+  "exterior_score": 9.2,
+  "interior_score": 7.15,
+  "score": 7.15,
+  "max_score": 10,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 2.9,
+        "max": 3.0,
+        "notes": "Monumental 5-bay North limestone entrance portal w/ 5 glazed double doors & 4 vertical piers, 16-bay West Wing & South Wing continuous ribbon windows w/ dark-bronze under-sill vents, 4 full-height glazed stairwell towers, exact 7x3 West Russell St punched limestone-framed windows, East B1 clerestory ribbon, and 2-story glazed South Connector Bridge; -0.10 for minor glazing reflectivity polish."
+      },
+      "signature_architecture": {
+        "score": 2.35,
+        "max": 2.5,
+        "notes": "Faithful 4-story North Pavilion w/ 8-step grand stairs + stepped cheek walls + 4 sconces, iconic 2 freestanding West red-brick air-intake towers w/ louvered aluminum hoods, SW concrete & picket ADA switchback ramp, 4 north-half twin cylindrical fume-hood exhaust stacks, stepped B2 LILY 1105 Auditorium wing, and West service loading dock; -0.15 because the center-west rooftop mechanical penthouse (ext_04_se_south_bridge.png, ext_07_sw_service_dock.png) is a bare flat pale-grey box lacking brick/louvers/coping."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "notes": "Exact Purdue GIS FID 581 multi-wing massing (139.85 x 115.46 x 20.60 m, campus orientation -0.596584 deg, strictly separated from LSA & LSPS)."
+      },
+      "material_color_trim_depth": {
+        "score": 1.05,
+        "max": 1.5,
+        "notes": "Rich Purdue red brick under neutral daylight; -0.45 because under neutral physical Cycles sky (AgX exposure=0.0, bg=0.16), (a) the West Wing EPDM roof reads pale silver-grey instead of dark charcoal-black EPDM (ext_05_roof_ortho.png vs esri_ortho_gis_overlay.jpg), (b) South Wing & North Pavilion white TPO roofs blow out to flat featureless white, (c) LILY_Limestone carries a cool greyish-sage tint instead of warm buff/tan Indiana limestone (ext_01_north_portal.png vs sv_ped_north_walk.jpg), and (d) oblique moire banding appears on the windowless auditorium brick wall (ext_02_ne_auditorium.png)."
+      },
+      "whole_building_consistency": {
+        "score": 0.9,
+        "max": 1.0,
+        "notes": "All four facades & aerial match Street View + orthophoto cleanly; -0.10 for 3 exterior true-2D SAT diff-mat coplanar overlaps (2 LILY_RedBrick vs LILY_Limestone at portal, 1 LILY_StainlessSteel vs LILY_Concrete on North stair handrail)."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 2.6,
+        "max": 3.0,
+        "notes": "Complete 4-level double-corridor life-sciences program (Main Lobby, Columnar Concourse, double-height 13-tier LILY 1105 Auditorium, Biome Lounge 1125, Wet Labs, Classrooms, Conference Suites 1410/2222, F4 Pavilion, 6 Glazed Stairwells, Restrooms) aligned to exterior fenestration; -0.40 for unguarded open stair-rail fall gaps in int_09_f2_stairwell_nw.png, empty stall-less tiled restrooms across plan_01..04 (plan_04 shows only 3 sink discs with zero stalls/toilets), and raw bright exterior gap at the lower-left exit doorway in LILY 1105 (int_03)."
+      },
+      "architectural_structure_walls_circulation_ceilings_doors": {
+        "score": 1.75,
+        "max": 2.5,
+        "notes": "Clean ACT ceilings, HVAC diffusers, walnut wainscot, and soaring auditorium volume; -0.75 for (a) raw red exterior brick exposed inside interior window reveals in Biome Lounge (int_05) & NW Glazed Stairwell (int_09), (b) protruding 1.5 m wide horizontal metal trip-bars lying across the carpeted LILY 1105 aisle steps (int_03), (c) missing balusters/intermediate guardrails + blotchy unfinished stair soffit & unguarded upper-left slab ledge in int_09, (d) missing corridor doors/signage along right wall of Columnar Concourse (int_02 vs pbuildings:790), and (e) 18 interior true-2D SAT diff-mat coplanar overlaps (LILY_BookRed vs LILY_DarkBronze on Justrite cabinets)."
+      },
+      "signature_interior_spaces_furnishings_fixtures": {
+        "score": 1.2,
+        "max": 2.0,
+        "notes": "Archival Main Lobby mural wall, Columnar Concourse, LILY 1105 Auditorium, Biome Lounge, Wet Labs, Classrooms & Conference Suites; -0.80 for crude stick-doodle mural artwork on flat charcoal-black (instead of warm fluted walnut paneling + crisp mid-century aluminum bas-relief) & origami plants & blank display case (int_01..02), rigid 90-degree flat-slab chairs/auditorium seats/lounge blocks building-wide (int_03..05, 07..08, 10), opaque matte traffic-cone lab glassware & boxy L-bracket microscopes & missing lab sinks/faucets (int_06), giant square crayon-block library books (int_05), blank classroom clock (int_07), and sparse bare walls + TV straddling the window pier corner in Conference 2222 (int_08) & F4 Seminar (int_10)."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 0.95,
+        "max": 1.5,
+        "notes": "100% native illumination (204 invisible Cycles area lights, 0 bad lights); -0.55 for the loud cartoonish cow-spot high-contrast green/white LILY_VerdeMarble shader on lobby planter & concourse columns (int_01, int_02 vs refined fine-veined dark serpentine marble in pbuildings:790) and flat near-black mural wall background."
+      },
+      "whole_interior_completeness_walkthrough_consistency": {
+        "score": 0.65,
+        "max": 1.0,
+        "notes": "Full 4-story interior populated across all wings; -0.35 for empty/stall-less restrooms, unguarded stairwell rails, auditorium aisle trip-bars, and sparse F4 offices/seminar rooms."
+      }
+    }
+  },
+  "evidence": {
+    "real_sources_inspected": [
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_main_entrance.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_ped_north_walk.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_north_main_oblique_e.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_nw_corner.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_west_north.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_south_west_wing.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_south_south_wing.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/sv_east_mid.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/esri_ortho_gis_overlay.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_789.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_790.jpg",
+      "audit/massing_lilly_hall_e7fc13e/second_pass/sources/purdue_archives_pbuildings_793.jpg"
+    ],
+    "inspection_report": "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/inspect_and_render.py",
+    "sha256_matches_builder_claim": true,
+    "geometry_stats": {
+      "object_count": 216,
+      "mesh_count": 11,
+      "light_count": 204,
+      "bad_visible_lights": 0,
+      "total_verts": 402918,
+      "total_faces": 266980,
+      "materials_count": 45,
+      "packed_images": [
+        "LILY_LifeSciencesMural"
+      ],
+      "unpacked_images": [],
+      "bounds_min": [
+        -458.9187,
+        -518.0823,
+        -0.25
+      ],
+      "bounds_max": [
+        -319.0673,
+        -402.6237,
+        20.35
+      ],
+      "size_m": [
+        139.8514,
+        115.4586,
+        20.6
+      ],
+      "non_ground_diff_mat_coplanar_overlaps": 21
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/ext_01_north_portal.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/ext_02_ne_auditorium.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/ext_03_west_russell.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/ext_04_se_south_bridge.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/ext_05_roof_ortho.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/int_01_lobby_mural.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/review_r01/renders/int_02_concourse.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_03_f1_lily_1105_auditorium.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_04_f1_lily_1105_from_stage.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_05_f1_biome_lounge_1125.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_06_f1_wet_lab_west.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_07_f1_classroom.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_08_f2_conference_2222.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_09_f2_stairwell_nw.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/int_10_f4_pavilion_seminar.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/plan_01_first.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/plan_02_second.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/plan_03_third.png",
+    "audit/massing_lilly_hall_e7fc13e/second_pass/revision_r01/renders_interior/plan_04_fourth_pavilion.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Neutral-Daylight Roof Albedo, Warm Indiana Limestone & Mechanical Penthouse (ext_01, ext_02, ext_04, ext_05)",
+      "issue": "(a) Under neutral physical daylight (AgX exposure=0.0, bg=0.16), the West Wing EPDM roof reads pale silver-grey instead of dark weathered charcoal-black EPDM (ext_05_roof_ortho.png vs esri_ortho_gis_overlay.jpg), and the South Wing & North Pavilion white TPO roofs blow out to flat white. (b) LILY_Limestone reads cool greyish-sage instead of warm buff/tan Indiana limestone (ext_01 vs sv_ped_north_walk.jpg). (c) The center-west rooftop mechanical penthouse (ext_04, ext_07) is a bare flat pale-grey box lacking masonry/louvers/parapet coping. (d) Subtle circular moire banding appears on the oblique brick auditorium wall (ext_02).",
+      "fix": "Calibrate West Wing EPDM roof to dark charcoal (linear ~0.03-0.05, Roughness 0.90) with subtle seam variation and South/North TPO membranes to realistic weathered off-white (~0.52-0.58) with membrane seams; warm LILY_Limestone to buff Indiana limestone (~(0.47, 0.42, 0.34)); finish the center-west mechanical penthouse with tan/buff masonry or metal siding, intake louver grilles & parapet coping; soften oblique brick bump contrast to eliminate moire."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "Stairwell Safety Guardrails, Window Reveals & Auditorium Aisle Trip-Bars (int_03, int_05, int_09, plan_01..04)",
+      "issue": "(a) In int_09_f2_stairwell_nw.png, the stainless stair railing has only 1 vertical post every ~2 m with zero balusters/intermediate rails (open 1.0 m fall hazard), an unguarded concrete ledge overhangs on the upper-left wall, the upper flight underside shows coarse blotchy concrete, and raw red exterior brick shows along the tall curtain-wall reveal. (b) In int_05_f1_biome_lounge_1125.png, raw red exterior brick is exposed on the interior ribbon-window jamb reveal. (c) In int_03_f1_lily_1105_auditorium.png, thick 1.5 m wide horizontal metal bars lie across the carpeted aisle steps like trip hazards, and the lower-left front exit doorway leaks raw bright exterior ground/sky. (d) Across plan_01..04 (clearly visible in plan_04_fourth_pavilion.png), tiled restrooms are largely empty shells with only sink counter discs and zero toilet stalls, partitions, toilets, or mirrors.",
+      "fix": "Add dense vertical stainless balusters or horizontal cable/bar infills (<=0.11 m spacing) + smooth plastered stair soffits + wall-mounted stair luminaires across all 6 stairwells and guard/clean up the upper-left ledge; wrap ALL interior window reveals (Biome Lounge, Labs, Classrooms, Stairwells) in finished plaster/anodized-metal jamb liners so zero raw exterior brick appears indoors; remove the oversized protruding aisle horizontal bars in LILY 1105 (keep slim flush step nosings and floor-mounted handrail stanchions) and enclose the lower-left exit doorway with a solid vestibule/door; fully outfit all stacked restrooms (toilet stalls w/ floor pilasters/headrail/doors, porcelain toilets, recessed oval sink basins + faucets + mirrors + tile wainscot) and render at least 1 restroom eye-level verification view."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "Main Lobby Mural, Verde Marble Shader & Columnar Concourse (int_01_lobby_mural.png, int_02_concourse.png vs pbuildings:789, 790)",
+      "issue": "(a) LILY_VerdeMarble has loud cartoonish high-contrast white cow-spot/camo blobs on dark green instead of refined fine-veined glossy dark serpentine verde marble (int_01, int_02 vs pbuildings:790). (b) The Main Lobby mural wall background reads flat charcoal-black instead of warm vertical-fluted dark walnut wood paneling (pbuildings:789), the mural artwork looks like crude thick MS-Paint stick doodles, and the flanking tropical plants are stiff flat origami blades. (c) The Columnar Concourse display case is a blank flat grey slab (no glass/shelves/specimens) and the right wall lacks corridor doors, signage & wall clock shown in pbuildings:790.",
+      "fix": "Refine LILY_VerdeMarble into deep glossy dark emerald/charcoal marble with delicate fine diagonal white/sage mineral veins (higher vein frequency, softer contrast, Roughness 0.14); give the Main Lobby feature wall warm vertical dark-walnut wood paneling behind a crisp high-resolution mid-century brushed-aluminum Life Sciences bas-relief mural + lush organic curved-frond tropical plants; glaze and stock the Concourse display case with shelves/specimens/plaques and add walnut-framed doors, room signage & wall clock along the Concourse."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "area": "Building-Wide Sculpted Seating, Biome Lounge, Wet Labs, Classrooms & Conference Suites (int_03..08, int_10)",
+      "issue": "(a) Auditorium seats (int_03..04), Biome Lounge armchairs & study chairs (int_05), Classroom chairs (int_07), and Conference swivel chairs (int_08, int_10) are all rigid 90-degree un-beveled flat slabs/blocks. (b) Biome Lounge bookcase is filled with oversized uniform square crayon-colored blocks and a spiky polygonal plant (int_05). (c) Wet Lab reagent shelves hold opaque matte traffic-cone flasks & boxy hexagonal cylinders, microscopes are rectangular L-brackets, and epoxy lab benches lack sinks, gooseneck faucets, and gas turrets (int_06). (d) Classroom clock is a blank grey frame (int_07); Conference 2222 TV straddles the limestone window pier corner (int_08); Conference 2222, F4 Seminar & F4 Offices have vast bare walls with minimal furnishings (int_08, int_10, plan_04).",
+      "fix": "Upgrade chairs/seats/lounge armchairs building-wide to contoured beveled ergonomic forms (rounded cushioned auditorium backs/seats & sleek tablet arms, cushioned curved lounge armchairs, contoured classroom/swivel chairs); replace Biome Lounge toy-block books with slim varied-height archival volumes + gaps/stacks & organic plant; upgrade Wet Labs with transparent tinted borosilicate glass Erlenmeyer flasks/beakers/reagent bottles, curved-arm binocular microscopes w/ revolving objective turret, and recessed epoxy lab sinks + gooseneck faucets + gas turrets; add a real clock face/hands in classrooms, relocate Conference 2222 display cleanly onto a solid wall with credenza/whiteboard/acoustic panels/table phones, and enrich F4 Seminar & Offices with wall displays, whiteboards, bookcases, filing cabinets & wall art."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "major",
+      "area": "True-2D SAT Different-Material Coplanar Overlaps (inspection_report.json)",
+      "issue": "Independent SAT audit (area >= 0.01 m²) detected 21 non-ground different-material coplanar overlaps: 18 LILY_BookRed vs LILY_DarkBronze on the yellow Justrite flammable cabinets across Floors 1–3, 2 LILY_RedBrick vs LILY_Limestone at the North Portal, and 1 LILY_StainlessSteel vs LILY_Concrete on the North entrance stair handrail.",
+      "fix": "Offset the Justrite cabinet red hazard band (>=3–5 mm proud of the cabinet door seam), portal limestone/brick abutment, and North stair rail base plate so independent SAT check reports 0 non-ground diff-mat overlaps down to 0.01 m²."
+    }
+  ],
+  "uncertainties": [
+    "Exact interior partitions and room schedules for non-archival upper-floor labs, offices, and F4 pavilion spaces are not fully documented by public measured drawings and were evaluated for architectural realism, safety, walkability, and consistency with Purdue Archives (pbuildings:789, 790) and GIS FID 581."
+  ],
+  "gates": {
+    "identity": true,
+    "exterior_reference_coverage": true,
+    "interior_reference_coverage": true,
+    "no_material_exterior_discrepancies": false,
+    "no_material_interior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "footprint_orientation_scale_preserved": true,
+    "no_clipping_or_zfighting": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

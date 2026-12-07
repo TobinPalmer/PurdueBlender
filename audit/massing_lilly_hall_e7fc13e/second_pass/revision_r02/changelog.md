@@ -1,0 +1,33 @@
+# Lilly Hall of Life Sciences (LILY) — Second-Pass `revision_r02` Changelog
+
+- **Building ID:** `massing_lilly_hall_e7fc13e` (Rank 59, GIS FID 581, 34-vertex polygon, 7,121.6 m²)
+- **Asset Path:** `modular/buildings/massing_lilly_hall_e7fc13e.blend`
+- **Asset SHA-256:** `d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba`
+- **Builder Script:** `modular/buildings/build_massing_lilly_hall_e7fc13e_second_pass.py`
+- **Verification & Render Script:** `audit/massing_lilly_hall_e7fc13e/second_pass/render_lily_review.py`
+
+## Technical & Portability Gates (Verified via Strict Reopen Audit, `area >= 0.01 m²`)
+- **Scene / Collection / Root:** `Building_massing_lilly_hall_e7fc13e` / `Asset_massing_lilly_hall_e7fc13e` / `AssetRoot_massing_lilly_hall_e7fc13e` (identity world transform, exact GIS FID 581 bounds `min=[-458.919, -518.082, -0.250]`, `max=[-319.067, -402.624, 20.350]`).
+- **Geometry & Lights:** `216` objects (`11` batched procedural PBR meshes, `513,556` verts / `340,988` faces + `204` native invisible Cycles `AREA` lights + root empty).
+- **Zero Leaks / Zero Overlaps:** `0` leaked objects, `0` materialless meshes, `0` visible lights (`visible_camera=False`, `visible_glossy=False`, `visible_transmission=False`), `1` self-contained packed mural image (`LILY_LifeSciencesMural`), `0` unpacked images/external libraries, **`0` true-2D different-material SAT coplanar overlaps at strict `area >= 0.01 m²`**.
+
+## All 5 `review_r01` Findings Resolved
+1. **`EXT-1` (Neutral-Daylight Roof Albedo, Warm Buff Indiana Limestone, Center-West Mechanical Penthouse & Oblique Brick Moiré):**
+   - Calibrated all exterior materials directly against neutral physical Cycles sky (`ShaderNodeTexSky MULTIPLE_SCATTERING, bg=0.16, AgX exposure=0.0`): deepened `LILY_DarkEPDM` to weathered dark charcoal-black (`0.022–0.048`, Roughness `0.90`), toned down `LILY_WhiteMembrane` TPO roofs (`0.44–0.48`) with architectural seam grids, warmed `LILY_Limestone` & `LILY_LimestoneFluted` to warm buff Indiana limestone (`0.43–0.55`).
+   - Finished the center-west east-end mechanical penthouse with warm buff `LILY_PenthouseBrick`, multi-slat aluminum intake louver banks on West, South & East elevations, a recessed South steel access door, and buff limestone parapet coping.
+   - Reduced `LILY_RedBrick` bump strength (`0.28 -> 0.11`) and smoothed mortar transitions (`0.10 -> 0.24`), eliminating oblique moiré on the East Auditorium wall (`ext_02`).
+2. **`INT-1` (Stairwell Safety Guardrails/Soffits/Reveals, Auditorium Aisle Trip-Bars/Exit Vestibule & Complete ADA Restrooms):**
+   - **All 6 Glazed Stairwells (`int_09`):** Installed code-compliant dense vertical stainless balusters (`<=0.105 m` spacing) + bottom rail along every sloped flight and around upper/mid landing openings; finished flight undersides & stringers as silky-smooth cream architectural plaster; added glowing mid-landing linear stair sconces; assigned interior cream plaster to ALL window-opening reveal jambs/heads/sills building-wide so **zero raw exterior red brick** shows indoors (`int_05`, `int_06`, `int_07`, `int_09`, `int_10`).
+   - **LILY 1105 Auditorium (`int_03`, `int_04`):** Removed raised silver aisle trip-bars (replaced with flush dark-bronze step-edge nosings + stanchion-supported tier-edge handrails w/ mid-rails); replaced clear-glass front exit doors with solid dark-bronze acoustic fire-exit doors w/ stainless push bars (zero bright bare lawn leaking into darkened auditorium).
+   - **Complete Stacked ADA Restrooms (`int_11_f1_restroom.png`, `plan_01..04`):** Populated all restrooms with full ceramic tile wall wainscot, marble multi-sink vanity w/ recessed oval porcelain basins, chrome drains, curved gooseneck faucets, soap dispensers & framed mirrors, floor-pilastered toilet stall banks w/ continuous overhead aluminum headrails, hinged stall doors w/ chrome latches, sculpted porcelain toilets w/ flushometer pipes, stainless ADA grab bars, and central tiled wet-wall islands w/ hand dryers & waste bins for wide restrooms.
+3. **`INT-2` (Main Lobby Mural, Serpentine Emerald/Charcoal Verde Marble & Columnar Concourse):**
+   - Rebuilt `LILY_VerdeMarble` via domain-warped `Voronoi DISTANCE_TO_EDGE` producing authentic glossy deep dark serpentine emerald/charcoal marble with fine delicate mineral veining (zero camo/cow-spot blobs).
+   - Warmed the Lobby feature wall to sRGB-calibrated vertical-fluted dark American walnut behind the brushed-aluminum Life Sciences bas-relief mural, flanked by lush multi-tier curved-frond tropical ferns/palms (`int_01`).
+   - Rebuilt the Concourse display case (`int_02`) as a hollow aluminum shadow-box with clear glass front, warm walnut interior, top LED lighting, 2 glass shelves & visible borosilicate flasks/plaques; added flush walnut corridor doors w/ stainless kickplates & room plaques plus an analog wall clock above the drinking fountain.
+4. **`INT-3` (Contoured Seating Building-Wide, Transparent Borosilicate Lab Glassware & Conference/F4 Polish):**
+   - Upgraded classroom chairs, 5-star executive swivel chairs, LILY 1105 auditorium seats, and Biome Lounge armchairs to contoured beveled ergonomic forms (3-segment curved lumbar backs, rounded multi-tier cushions, rolled/beveled arms, contrasting throw pillows).
+   - Upgraded Biome Lounge bookcase (`int_05`) with slim varied-thickness (`2.6–6.2 cm`) varied-height archival science books, horizontal book stacks & organic shelf gaps, plus graceful multi-frond curved palm plants.
+   - Upgraded Wet Labs (`int_06`) with refractive transparent `LILY_GlassBorosilicate` / `LILY_GlassReagentBlue` / `LILY_GlassReagentAmber` Erlenmeyer flasks, graduated beakers & capped reagent bottles, curved C-arm binocular microscopes w/ 3-lens revolving turret & specimen slide, recessed epoxy sinks w/ curved 3-segment gooseneck faucets & chrome lab gas turrets.
+   - Added real dial/ticks/hands analog wall clocks in classrooms (`int_07`); relocated Conference 2222 (`int_08`) & Pavilion F4 Seminar (`int_10`) 75-inch displays, walnut acoustic slats & credenzas onto solid interior plaster walls completely clear of windows, plus Polycom conference phones, framed whiteboards & botanical wall art.
+5. **`TECH-1` (Zero True-2D SAT Coplanar Overlaps at `area >= 0.01 m²`):**
+   - Split Justrite flammable cabinet red hazard stripes cleanly around the vertical door seam (`18` fixed), inset North Portal outer limestone jambs/header `8 mm` inside the brick opening (`2` fixed), centered the bottom North stair handrail stanchion on the bottom tread (`1` fixed), and verified **`0` total true-2D diff-material SAT overlaps** across all `340,988` faces at `area >= 0.01 m²`.

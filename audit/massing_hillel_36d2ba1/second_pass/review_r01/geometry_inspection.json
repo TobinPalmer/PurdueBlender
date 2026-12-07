@@ -1,0 +1,75 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hillel_36d2ba1.blend",
+  "asset_sha256": "02fa375713f9d550f1c4f4eec89e22a94e180b4a4c0a5c6e3af012c3fc4cadfa",
+  "expected_collection": "Asset_massing_hillel_36d2ba1",
+  "collection_found": true,
+  "object_count": 83,
+  "mesh_count": 25,
+  "light_count": 57,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 61160,
+  "total_faces": 52635,
+  "bounds_min": [
+    -338.0374,
+    -342.5907,
+    -3.12
+  ],
+  "bounds_max": [
+    -305.1602,
+    -315.4879,
+    5.42
+  ],
+  "size_m": [
+    32.8772,
+    27.1028,
+    8.54
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 3,
+  "true_2d_diff_mat_coplanar_top": {
+    "Hillel_L1_Fireside_Lounge_And_Library:Hillel_Dark_Walnut vs Hillel_L1_Fireside_Lounge_And_Library:Hillel_Golden_Oak": 2,
+    "Hillel_L1_Sanctuary_And_Bimah:Hillel_Black_Metal vs Hillel_L1_Sanctuary_And_Bimah:Hillel_Tablecloth": 1
+  },
+  "true_2d_diff_mat_samples": [
+    {
+      "a": "Hillel_L1_Sanctuary_And_Bimah:Hillel_Tablecloth",
+      "b": "Hillel_L1_Sanctuary_And_Bimah:Hillel_Black_Metal",
+      "plane_dist": 0.00328,
+      "overlap_area_m2": 0.027,
+      "center_a": [
+        -331.09,
+        -334.44,
+        0.67
+      ]
+    },
+    {
+      "a": "Hillel_L1_Fireside_Lounge_And_Library:Hillel_Golden_Oak",
+      "b": "Hillel_L1_Fireside_Lounge_And_Library:Hillel_Dark_Walnut",
+      "plane_dist": 0.00088,
+      "overlap_area_m2": 0.308,
+      "center_a": [
+        -318.968,
+        -329.68,
+        0.66
+      ]
+    },
+    {
+      "a": "Hillel_L1_Fireside_Lounge_And_Library:Hillel_Golden_Oak",
+      "b": "Hillel_L1_Fireside_Lounge_And_Library:Hillel_Dark_Walnut",
+      "plane_dist": 0.00282,
+      "overlap_area_m2": 0.2856,
+      "center_a": [
+        -318.963,
+        -329.42,
+        2.16
+      ]
+    }
+  ],
+  "glazing_checked": 101,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
