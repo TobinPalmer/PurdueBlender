@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\agricultural_administration_building.blend",
+ "asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 6,
+ "mesh_count": 6,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -34.49,
+   29.587
+  ],
+  [
+   -28.783,
+   16.887
+  ],
+  [
+   -0.065,
+   17.22
+  ]
+ ],
+ "footprint_object": "AGAD_GIS_outline_primary_shell",
+ "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba",
+ "footprint_vertex_count": 48,
+ "evidence_tag_counts": {}
+}
