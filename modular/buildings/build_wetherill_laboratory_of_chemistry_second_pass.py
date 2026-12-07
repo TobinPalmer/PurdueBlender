@@ -1795,8 +1795,9 @@ COURT_ROWS = {2: (3.62, 5.70), 3: ROW_B, 4: ROW_A, 5: (15.15, 16.85)}
 COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
 HALL_DOORS_S = ((-5.4, -3.1), (3.3, 5.6))         # from the 2nd-floor corridor onto the top cross aisle
 HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north corridor onto the platform
-MONITOR = (18.0, -11.0, 23.0, -7.0, 3.5, 5.2)
-MATDEF['laylight'] = lambda n: mat_plain(n, (0.78, 0.80, 0.79), 0.35)
+# east-court raised monitor: an OPAQUE curbed sheet-metal plenum box, not a laylight (research ANSWER 4:
+# wthr_floorplan_1.jpg puts the windowless WTHR 104 below; jwmcq_wthr104_wthr320_sheet.jpg shows no daylight)
+MONITOR = (18.5, -11.0, 22.5, -7.5, 3.5, 5.2)
 PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
 
 
@@ -1934,28 +1935,22 @@ def court_walls(B):
 
 
 def monitor(B):
+    """Opaque plenum box on the east court roof: concrete curb, standing-seam sheet-metal sides, membrane top
+    with a metal coping (no glazing anywhere, research ANSWER 4)."""
     x0, y0, x1, y1, zb, zt = MONITOR
     acc = B('WTHR2_Court_Monitor')
-    # concrete curb as a ring outside the glass line (no solid block under the laylight, so no coplanar faces)
-    c = 0.25
-    acc.box(x0 - c, y0 - c, zb, x1 + c, y0, zb + 0.30, 'concrete')
-    acc.box(x0 - c, y1, zb, x1 + c, y1 + c, zb + 0.30, 'concrete')
-    acc.box(x0 - c, y0, zb, x0, y1, zb + 0.30, 'concrete')
-    acc.box(x1, y0, zb, x1 + c, y1, zb + 0.30, 'concrete')
-    flat_box(acc, x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, zt - 0.22, zt, 'copper', 'ceiling', 'copper_dark')
-    for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
-        acc.box(x - 0.08, y - 0.08, zb + 0.30, x + 0.08, y + 0.08, zt - 0.22, 'frame')
-    acc.poly([(x0, y0, zb + 0.30), (x1, y0, zb + 0.30), (x1, y1, zb + 0.30), (x0, y1, zb + 0.30)], 'laylight',
-             (0, 0, 1))
-    for k in range(1, 5):          # laylight glazing bars over WTHR 120
-        xg = x0 + (x1 - x0) * k / 5.0
-        acc.box(xg - 0.03, y0, zb + 0.30, xg + 0.03, y1, zb + 0.33, 'frame')
-    for k in range(1, 4):
-        yg = y0 + (y1 - y0) * k / 4.0
-        acc.box(x0, yg - 0.03, zb + 0.30, x1, yg + 0.03, zb + 0.33, 'frame')
+    zc = zb + 0.30
+    acc.box(x0 - 0.15, y0 - 0.15, zb, x1 + 0.15, y1 + 0.15, zc, 'concrete')
+    flat_box(acc, x0, y0, x1, y1, zc, zt, 'membrane', None, 'galv')
+    for (a0, b0, a1, b1) in ((x0 - 0.05, y0 - 0.05, x1 + 0.05, y0 + 0.05), (x0 - 0.05, y1 - 0.05, x1 + 0.05, y1 + 0.05),
+                             (x0 - 0.05, y0 + 0.05, x0 + 0.05, y1 - 0.05), (x1 - 0.05, y0 + 0.05, x1 + 0.05, y1 - 0.05)):
+        acc.box(a0, b0, zt - 0.06, a1, b1, zt + 0.04, 'galv')
     for f, a, b in ((Face('y', y0, -1, 'MON_S'), x0, x1), (Face('y', y1, 1, 'MON_N'), x0, x1),
                     (Face('x', x0, -1, 'MON_W'), y0, y1), (Face('x', x1, 1, 'MON_E'), y0, y1)):
-        multipane(B, f, a + 0.08, b - 0.08, zb + 0.30, zt - 0.22, nc=max(2, int((b - a) / 0.9)), nr=1, sb=0.02)
+        n = max(2, int((b - a) / 0.45))
+        for k in range(1, n):
+            u = a + (b - a) * k / n
+            f.box(acc, u - 0.012, u + 0.012, 0.0, 0.025, zc, zt - 0.06, 'galv')
 
 
 def penthouse(B):
