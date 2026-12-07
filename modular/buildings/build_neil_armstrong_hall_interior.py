@@ -17,6 +17,7 @@ Evidence and estimates: research/second_pass/buildings/neil_armstrong_hall/inter
 """
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 FP_TAG = "sp_r8_world"
 STRAYS = ("ARMS_Apollo_Service_Module", "ARMS_Apollo_Engine_Nozzle")   # first-pass pieces hidden under the capsule in r8
@@ -184,8 +185,9 @@ def add_materials(MM):
     m, nt, b = _mat(P + "Polished_Stone_Grey", (0.30, 0.30, 0.29), 0.1)
     _speckle(nt, b, (0.33, 0.33, 0.32), (0.21, 0.21, 0.205), 45.0)
     M["stone_grey"] = m
-    M["capsule"] = _mat(P + "Capsule_Grey", (0.30, 0.305, 0.31), 0.45, 0.35)[0]
-    M["capsule_base"] = _mat(P + "Capsule_Base", (0.20, 0.20, 0.205), 0.6, 0.2)[0]
+    # int3: darker and less metallic; the int2 renders showed the capsule near-white under its four spots
+    M["capsule"] = _mat(P + "Capsule_Grey", (0.16, 0.165, 0.17), 0.5, 0.1)[0]
+    M["capsule_base"] = _mat(P + "Capsule_Base", (0.11, 0.11, 0.115), 0.6, 0.05)[0]
     M["flag_red"] = _mat(P + "Flag_Red", (0.45, 0.04, 0.05), 0.6)[0]
     M["flag_blue"] = _mat(P + "Flag_Blue", (0.05, 0.07, 0.24), 0.6)[0]
     # atrium east wall: large cream stone-look panels in stack bond (Commons 2025 photo)
@@ -1103,23 +1105,27 @@ def fit(ob, P, Q, sxy=1.0):
 CAP_C, CAP_Z = Vector((-35.5, -5.8)), 7.6   # capsule axis; underside of its heat-shield rim
 
 
-def capsule_marks(mb, X, cmo, f=0.56, az=math.radians(200.0)):
-    """'UNITED STATES' over a small flag on the cone, facing the west end of the atrium (Commons 2025 photo)."""
+def capsule_marks(mb, X, cmo, az=math.radians(200.0)):
+    """'UNITED STATES' over a small flag on the cone, facing the west end of the atrium (Commons 2025 photo).
+    int3: each sits on the facet that a horizontal ray toward the capsule axis hits (BVH ray cast against the placed
+    command module), 8-12 mm out along that facet's normal. int2 put them on the straight chord from the widest ring
+    to the hatch ring; neither rendered (the log line compares that chord point with the shell)."""
     ws = [X @ r8m(cmo) @ v.co for v in cmo.data.vertices]
-    C = CAP_C
-    rad = lambda p: math.hypot(p.x - C.x, p.y - C.y)
-    rb = max(rad(p) for p in ws)
-    zb = min(p.z for p in ws if rad(p) > rb - 0.03)
-    zt = max(p.z for p in ws)
-    rt = max(rad(p) for p in ws if p.z > zt - 0.03)
-    z = zb + f * (zt - zb)
-    r = rb + (rt - rb) * f
-    beta = math.atan2(rb - rt, zt - zb)
+    tree = BVHTree.FromPolygons(ws, [tuple(p.vertices) for p in cmo.data.polygons])
+    rad = lambda p: math.hypot(p.x - CAP_C.x, p.y - CAP_C.y)
+    zb, zt = min(p.z for p in ws), max(p.z for p in ws)
     d = Vector((math.cos(az), math.sin(az), 0.0))
-    Zn = Vector((d.x * math.cos(beta), d.y * math.cos(beta), math.sin(beta)))
-    Yu = Vector((-d.x * math.sin(beta), -d.y * math.sin(beta), math.cos(beta)))
-    Xr = Yu.cross(Zn)
-    S = Vector((C.x + d.x * r, C.y + d.y * r, z))
+
+    def facet(z):
+        hit, n, _i, _dist = tree.ray_cast(Vector((CAP_C.x, CAP_C.y, z)) + d * 6.0, -d)
+        if hit is None:
+            raise RuntimeError("capsule_marks: horizontal ray at z %.2f missed the command module" % z)
+        n = (n if n.dot(d) > 0 else -n).normalized()
+        yu = (Vector((0.0, 0.0, 1.0)) - n * n.z).normalized()
+        return hit, n, yu, yu.cross(n)
+
+    z0 = zb + 0.56 * (zt - zb)
+    S, Zn, Yu, Xr = facet(z0 + 0.06)
     cu = bpy.data.curves.new("ARMS_SP_Int_Capsule_Text", "FONT")
     cu.body, cu.size, cu.extrude = "UNITED\nSTATES", 0.17, 0.004
     cu.align_x, cu.align_y = "CENTER", "CENTER"
@@ -1128,16 +1134,24 @@ def capsule_marks(mb, X, cmo, f=0.56, az=math.radians(200.0)):
     bpy.data.collections[G["COLL"]].objects.link(ob)
     ob.parent = ROOT
     m = Matrix((Xr, Yu, Zn)).transposed().to_4x4()
-    m.translation = S + Zn * 0.012 + Yu * 0.06
+    m.translation = S + Zn * 0.012
     ob.matrix_world = m
-    w, h, v0 = 0.27, 0.14, -0.26
-    Q = lambda u, v, e: S + Xr * u + Yu * v + Zn * e
+    F, Fn, Fu, Fr = facet(z0 - 0.27)
+    w, h = 0.27, 0.14
+    Q = lambda u, v, e: F + Fr * u + Fu * v + Fn * e
     for i in range(13):
-        va, vb = v0 + h / 2 - (i + 1) * h / 13, v0 + h / 2 - i * h / 13
+        va, vb = h / 2 - (i + 1) * h / 13, h / 2 - i * h / 13
         mb.quad("flag_red" if i % 2 == 0 else "whitepanel", [Q(-w / 2, va, 0.006), Q(w / 2, va, 0.006),
                                                              Q(w / 2, vb, 0.006), Q(-w / 2, vb, 0.006)])
-    mb.quad("flag_blue", [Q(-w / 2, v0 + h / 2 - 7 * h / 13, 0.008), Q(-w / 2 + 0.4 * w, v0 + h / 2 - 7 * h / 13, 0.008),
-                          Q(-w / 2 + 0.4 * w, v0 + h / 2, 0.008), Q(-w / 2, v0 + h / 2, 0.008)])
+    mb.quad("flag_blue", [Q(-w / 2, h / 2 - 7 * h / 13, 0.008), Q(-w / 2 + 0.4 * w, h / 2 - 7 * h / 13, 0.008),
+                          Q(-w / 2 + 0.4 * w, h / 2, 0.008), Q(-w / 2, h / 2, 0.008)])
+    rb = max(rad(p) for p in ws)
+    zo = min(p.z for p in ws if rad(p) > rb - 0.03)
+    ro = rb + (max(rad(p) for p in ws if p.z > zt - 0.03) - rb) * 0.56
+    zo += 0.56 * (zt - zo)
+    LOG.append("capsule marks: text on the shell at r %.2f z %.2f, flag at r %.2f z %.2f; shell z %.2f-%.2f; "
+               "int2 chord point r %.2f vs shell r %.2f at z %.2f" % (rad(S), S.z, rad(F), F.z, zb, zt, ro,
+                                                                    rad(facet(zo)[0]), zo))
 
 
 def place_atrium_fp(mb):
@@ -1158,6 +1172,8 @@ def place_atrium_fp(mb):
             if "Docking" not in ob.name:
                 for i in range(len(ob.data.materials)):
                     ob.data.materials[i] = M["capsule_base" if "HeatShield" in ob.name else "capsule"]
+                LOG.append("capsule shading %s: smooth, %d of %d edges sharp (> 40 deg)" % (
+                    ob.name, smooth_sharp(ob.data), len(ob.data.edges)))
         hs = [o for o in vis if "HeatShield" in o.name]
         if hs:
             l2, h2 = r8box(hs)
@@ -1531,6 +1547,88 @@ def window_check():
     return bad
 
 
+def smooth_sharp(me, deg=40.0):
+    """Smooth shading split at edges sharper than deg: drop the generic 'sharp_face' attribute (absent = smooth) and
+    write 'sharp_edge' from the face angles (Blender 4.1+ attribute API). Returns the number of sharp edges."""
+    if "sharp_face" in me.attributes:
+        me.attributes.remove(me.attributes["sharp_face"])
+    nrm = {}
+    for p in me.polygons:
+        for k in p.edge_keys:
+            nrm.setdefault(k, []).append(p.normal.copy())
+    lim = math.radians(deg)
+    flags = [len(nrm.get(e.key, ())) != 2 or nrm[e.key][0].angle(nrm[e.key][1], 0.0) > lim for e in me.edges]
+    sh = me.attributes.get("sharp_edge") or me.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+    sh.data.foreach_set("value", flags)
+    me.update()
+    return sum(flags)
+
+
+# int3: first-pass furniture boxes get real shapes in place. Parts are (u0, u1, v0, v1, w0, w1, slot) in the object's
+# own local bounding box: u along x, v along y with v = 1 the side the piece faces, w up; slot 0 = the first-pass
+# finish, slot 1 = black. Each part list spans the whole box, so local bounds (and r8box) stay the same on re-runs.
+CHAIR = ((0, 1, 0.05, 1, 0.50, 0.58, 0), (0, 1, 0, 0.12, 0.58, 1, 0),                 # seat, back
+         (0.42, 0.58, 0.45, 0.61, 0.04, 0.50, 1), (0.2, 0.8, 0.25, 0.85, 0, 0.04, 1))   # post, base
+SOFA = ((0, 1, 0, 1, 0, 0.55, 0), (0, 1, 0, 0.25, 0.55, 1, 0),                         # seat block, back
+        (0, 0.1, 0.25, 1, 0.55, 0.75, 0), (0.9, 1, 0.25, 1, 0.55, 0.75, 0))             # arms
+SCREEN = ((0, 1, 0, 0.5, 0, 1, 1), (0.03, 0.97, 0.5, 1, 0.04, 0.96, 0))                # black frame, panel in front
+BOX_FACES = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5))
+
+
+def reshape(ob, parts, flip):
+    """Rebuild one first-pass box mesh as the given parts inside its local bounds (flip: the piece faces local -y)."""
+    me = ob.data
+    co = [v.co.copy() for v in me.vertices]
+    lo = Vector([min(c[i] for c in co) for i in range(3)])
+    hi = Vector([max(c[i] for c in co) for i in range(3)])
+    d = hi - lo
+    names = [m.name if m else "" for m in me.materials]
+    if M["chair"].name not in names:
+        me.materials.append(M["chair"])
+        names.append(M["chair"].name)
+    slot = (0, names.index(M["chair"].name))
+    verts, faces, mats = [], [], []
+    for (u0, u1, v0, v1, w0, w1, s) in parts:
+        xs = sorted((lo.x + u0 * d.x, lo.x + u1 * d.x))
+        ys = sorted((hi.y - v0 * d.y, hi.y - v1 * d.y) if flip else (lo.y + v0 * d.y, lo.y + v1 * d.y))
+        zs = (lo.z + w0 * d.z, lo.z + w1 * d.z)
+        b = len(verts)
+        verts += [(xs[1 if i in (1, 2) else 0], ys[1 if i > 1 else 0], zs[k]) for k in (0, 1) for i in range(4)]
+        faces += [tuple(b + j for j in f) for f in BOX_FACES]
+        mats += [slot[s]] * 6
+    me.clear_geometry()
+    me.from_pydata(verts, [], faces)
+    me.polygons.foreach_set("material_index", mats)
+    me.update()
+    return d
+
+
+def reshape_fp():
+    """Lecture-hall and study chairs (seat, back, black post and base), lounge sofas (seat block, back, arms) and the
+    ARMS 1010 projection screens (black frame round the first-pass white panel) rebuilt inside their first-pass
+    boxes; objects keep names, poses, materials and local bounds. A mesh shared by pieces facing opposite ways is
+    copied first. Re-runs rebuild the same geometry from the same bounds."""
+    jobs = ((("ARMS_Aud1010_Chair_", "ARMS_Chair_S_"), CHAIR, False), (("ARMS_Chair_N_",), CHAIR, True),
+            (("ARMS_Lounge_Sofa_",), SOFA, False), (("ARMS_Aud1010_Screen_",), SCREEN, True))
+    done, n, skip, dims = {}, 0, [], {}
+    for pre, parts, flip in jobs:
+        for ob in sorted(fp(*pre), key=lambda o: o.name):
+            if ob.type != "MESH" or len(ob.data.vertices) not in (8, 8 * len(parts)):
+                skip.append(ob.name)
+                continue
+            key = (pre[0], flip)
+            if done.get(ob.data.name, key) != key:
+                ob.data = ob.data.copy()
+            if ob.data.name not in done:
+                d = reshape(ob, parts, flip)
+                done[ob.data.name] = key
+                tag = next(p for p in pre if ob.name.startswith(p))
+                dims.setdefault(tag, "%s %.2f x %.2f x %.2f" % (ob.name, d.x, d.y, d.z))
+            n += 1
+    LOG.append("furniture reshaped in place: %d objects on %d meshes; skipped %d %s; boxes: %s" % (
+        n, len(done), len(skip), skip[:4], "; ".join(dims.values())))
+
+
 def run(G_in, MM, root, mb):
     """Build the whole interior into the shared MB, one object per material and stage; first-pass objects re-placed."""
     global ROOT, M
@@ -1560,7 +1658,7 @@ def run(G_in, MM, root, mb):
     stage("ARMS_SP_Int_Wing", lambda: west_wing(mb))
     stage("ARMS_SP_Int_HighBay", lambda: high_bay(mb))
     stage("ARMS_SP_Int_SE", lambda: se_wing(mb))
-    stage("ARMS_SP_Int_Finish", lambda: finish(mb))
+    stage("ARMS_SP_Int_Finish", lambda: finish(mb), reshape_fp)
     try:
         window_check()
     except Exception:
