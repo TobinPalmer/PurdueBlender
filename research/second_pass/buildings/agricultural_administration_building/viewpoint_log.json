@@ -1,0 +1,163 @@
+{
+  "building_id": "agricultural_administration_building",
+  "local_origin_campus_xy_m": [-57.69633181530767, -443.67338239975965],
+  "local_axes": "+X east, +Y north, +Z up (m above local ground datum ~188.91 m NAVD88)",
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_2023",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_local_xyz_m": [0.0, -50.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_all", "north_pediment_top", "south_courtyard_sunlit_bands", "west_south_terrace", "east_south_end_bands"],
+      "limitations": "Near-nadir (slight S->N tilt exposes south lintel/sill dashes); does not resolve vertical sash divisions on south courtyard walls."
+    },
+    {
+      "view_id": "V02_LIDAR_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_local_xyz_m": [0.0, 0.0, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_all_12_planes", "north_pediment", "west_south_terrace", "south_courtyard_porch", "ground_all_sides"],
+      "limitations": "QL2 point spacing (~0.5 m); measures roof slopes, ridges, eaves, and terrace heights to +/-0.07 m, not facade ornament."
+    },
+    {
+      "view_id": "V03_NORTH_FRONTAL",
+      "source_id": "S03",
+      "type": "ground_photo",
+      "capture_date": "contemporary summer",
+      "approx_local_xyz_m": [-2.0, 62.0, 1.65],
+      "compass_bearing_deg": 180.0,
+      "blender_rotation_deg": [90.0, 0.0, 180.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["north_west_pavilion_E01", "north_west_hyphen_E03", "north_central_pavilion_E05", "north_east_hyphen_E07", "north_east_pavilion_E09", "north_roof_slope"],
+      "limitations": "Summer deciduous trees on North lawn partially screen outer bays of E01, E03, and E09 (fully resolved by leaf-off V06, V08, and archival V10)."
+    },
+    {
+      "view_id": "V04_NORTH_NE_WALK_SUNNY",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "contemporary summer",
+      "approx_local_xyz_m": [11.5, 34.0, 1.6],
+      "compass_bearing_deg": 225.0,
+      "blender_rotation_deg": [92.0, 0.0, -135.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": ["north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01"],
+      "limitations": "Summer tree canopy screens cornice/roof over West hyphen; clean detail of North stair, cheek walls, and window mullions."
+    },
+    {
+      "view_id": "V05_NORTH_AGCOMM_BANNER",
+      "source_id": "S05",
+      "type": "ground_photo",
+      "capture_date": "contemporary summer",
+      "approx_local_xyz_m": [9.0, 38.0, 1.6],
+      "compass_bearing_deg": 215.0,
+      "blender_rotation_deg": [91.0, 0.0, -145.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01"],
+      "limitations": "Wide horizontal banner crop omits upper 2nd floor and roof; strong reference for limestone base, stairs, and brick/stone color."
+    },
+    {
+      "view_id": "V06_NORTH_NW_LAWN_2017",
+      "source_id": "S06",
+      "type": "ground_photo",
+      "capture_date": "2017-04",
+      "approx_local_xyz_m": [-18.0, 52.0, 1.6],
+      "compass_bearing_deg": 162.0,
+      "blender_rotation_deg": [88.0, 0.0, 198.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["north_west_pavilion_E01", "north_west_hyphen_E03", "north_central_pavilion_E05"],
+      "limitations": "Foreground bronze sculpture masks part of central entrance steps; overcast leaf-off lighting exposes West pavilion and hyphen bays clearly."
+    },
+    {
+      "view_id": "V07_EAST_PORTAL_2023",
+      "source_id": "S07",
+      "type": "ground_photo",
+      "capture_date": "2023",
+      "approx_local_xyz_m": [44.5, 4.4, 0.5],
+      "compass_bearing_deg": 270.0,
+      "blender_rotation_deg": [93.0, 0.0, 90.0],
+      "focal_mm_35mm_equiv": 50.0,
+      "faces_covered": ["east_face_E10_bays_E1_E2_E3"],
+      "limitations": "Tight vertical crop omits roof cornice and bays E4-E8; primary calibrated close-up for East accessible storefront portal (AGAD3), sunken walk, retaining walls, basement arches, and crossette-eared window heads."
+    },
+    {
+      "view_id": "V08_NE_THREE_QUARTER_2024",
+      "source_id": "S08",
+      "type": "ground_photo",
+      "capture_date": "2024-03-20",
+      "approx_local_xyz_m": [42.0, 32.0, 1.65],
+      "compass_bearing_deg": 232.0,
+      "blender_rotation_deg": [94.0, 0.0, 128.0],
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": ["east_face_E10_full_8_bays", "north_east_pavilion_E09", "north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01", "roof_ne_hip"],
+      "limitations": "Bare winter tree branches cross middle of North facade; East facade is foreshortened toward south end (Bays E6-E8) but clearly shows matching 1908 vocabulary and continuous cornice/roof."
+    },
+    {
+      "view_id": "V09_NORTH_PORTAL_TELE_2013",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "2013-06-24",
+      "approx_local_xyz_m": [-2.0, 56.0, 1.65],
+      "compass_bearing_deg": 180.0,
+      "blender_rotation_deg": [93.0, 0.0, 180.0],
+      "focal_mm_35mm_equiv": 105.0,
+      "faces_covered": ["north_central_pavilion_E05", "north_pediment", "north_roof_standing_seam"],
+      "limitations": "Telephoto crop of central bay only; flanking trees clip outer pilaster edges; definitive detail view of 'ERECTED A.D. 1908.' tympanum, columns, 3x3 arched window, modillions, and standing-seam metal roof."
+    },
+    {
+      "view_id": "V10_ARCHIVAL_NORTH_FULL",
+      "source_id": "S10",
+      "type": "historic_photo",
+      "capture_date": "c. 1909",
+      "approx_local_xyz_m": [-2.0, 68.0, 1.8],
+      "compass_bearing_deg": 180.0,
+      "faces_covered": ["north_facade_all_11_bays"],
+      "limitations": "Historical state (shows original 6-over-1 / multi-pane wood sash, clay tile roof, brick chimneys, and 'AGRICULTURAL EXPERIMENT STATION' frieze panel); confirms complete unobstructed 11-bay North rhythm (3+2+1+2+3)."
+    },
+    {
+      "view_id": "V11_ARCHIVAL_NE_OBLIQUE",
+      "source_id": "S10",
+      "type": "historic_photo",
+      "capture_date": "c. 1909",
+      "approx_local_xyz_m": [46.0, 34.0, 1.8],
+      "compass_bearing_deg": 230.0,
+      "faces_covered": ["east_face_northern_5_bays", "north_facade_all"],
+      "limitations": "Historical state before southern 3-bay extension of East wing (or cropped/terminated at 5th bay)."
+    },
+    {
+      "view_id": "V12_ARCHIVAL_NW_WEST_FACE",
+      "source_id": "S10",
+      "type": "historic_photo",
+      "capture_date": "c. 1909-1918",
+      "approx_local_xyz_m": [-52.0, 36.0, 1.8],
+      "compass_bearing_deg": 132.0,
+      "faces_covered": ["west_face_E00_full_5_bays", "north_facade_all"],
+      "limitations": "Historical state; unobstructed full view of the 25.78 m West facade (Edge 00: Bay W1 paired, Bay W2 West entrance door + shifted stair window, Bays W3-W5 three single windows). Contemporary sash/door frame finishes inferred from matching North/East 2023-2024 renovations."
+    },
+    {
+      "view_id": "V13_ARCHIVAL_SOUTH_COURTYARD_AERIAL_1925",
+      "source_id": "S12",
+      "type": "oblique_aerial",
+      "capture_date": "c. 1923-1925",
+      "approx_local_xyz_m": [35.0, -140.0, 65.0],
+      "compass_bearing_deg": 345.0,
+      "faces_covered": ["south_courtyard_main_wall_E13_E17", "west_wing_south_wall_and_terrace_E20_E22", "west_wing_east_return_E18"],
+      "limitations": "Historical low-altitude oblique aerial (pre-post-1978 East wing south extension and pre-standing-seam reroofing); directly resolves the 7-bay Main Bar South courtyard wall (3+1+3), 4-single-bay West wing south wall, and 3-bay 1-story flat-roofed south terrace."
+    },
+    {
+      "view_id": "V14_ARCHIVAL_SOUTH_AERIAL_1978",
+      "source_id": "S12",
+      "type": "oblique_aerial",
+      "capture_date": "1978-11-04",
+      "approx_local_xyz_m": [0.0, -260.0, 140.0],
+      "compass_bearing_deg": 0.0,
+      "faces_covered": ["south_courtyard_main_wall_E13_E17", "west_wing_south_wall_and_terrace"],
+      "limitations": "Medium-resolution 1978 oblique aerial proving the 3-bay southward extension of the East wing occurred after November 1978."
+    }
+  ]
+}

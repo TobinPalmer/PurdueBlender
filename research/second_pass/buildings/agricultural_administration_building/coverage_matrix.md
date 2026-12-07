@@ -1,0 +1,25 @@
+# Coverage Matrix — Agricultural Administration Building (`agricultural_administration_building`)
+
+**Mode:** Exterior-only (brief 1.6) · **Split research mode** (brief 1.7) · **Updated:** 2026-12-07
+
+Source IDs refer to `audit/agricultural_administration_building/second_pass/reference_index.json`; View IDs refer to `viewpoint_log.json`.
+
+| Face / Architectural Feature | GIS Edge(s) & Span | S01 (2023 Ortho) | S02 (2018 LiDAR) | S03–S06 (Purdue N Photos) | S07 (2023 E Entry) | S08 (2024 NE 3/4) | S09 (2013 N Portal) | S10 (1909–18 Archival) | S11 (GIS + OSM) | Coverage Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Footprint & 24-vertex perimeter** | `E00–E23` (`63.42 × 42.14 m`) | **X** | **X** | — | — | — | — | — | **X** | **Verified (measured)** |
+| **North West Pavilion (3 paired bays)** | `E01` (`17.57 m`), return `E02` (`1.73 m`) | **X** | **X** | **X** (`S03, S04, S06`) | — | distant | — | **X** (`pb 120, 2862`) | **X** | **Verified (current + archival)** |
+| **North West Recessed Hyphen (2 paired bays)** | `E03` (`8.34 m`), step `E04` (`0.35 m`) | **X** | **X** | **X** (`S03, S04, S06`) | — | partial | — | **X** (`pb 120, 2862`) | **X** | **Verified (current + archival)** |
+| **North Central Pavilion, Stair, Portal & Pediment** | `E05` (`11.62 m`), step `E06` (`0.73 m`) | **X** | **X** | **X** (`S03–S06`) | — | **X** | **X** (close) | **X** (`pb 120, 121`) | **X** (`OSM entry`) | **Verified (high-detail current)** |
+| **North East Recessed Hyphen (2 paired bays)** | `E07` (`7.91 m`), return `E08` (`1.55 m`) | **X** | **X** | **X** (`S03, S04, S05`) | — | **X** | — | **X** (`pb 120, 121`) | **X** | **Verified (current + archival)** |
+| **North East Pavilion (3 paired bays)** | `E09` (`17.52 m`) | **X** | **X** | **X** (`S03`) | — | **X** (close) | — | **X** (`pb 120, 121`) | **X** | **Verified (high-detail 2024)** |
+| **East Facade — N 1908 Section & Accessible Portal (`AGAD3`)** | `E10` N (`25.2 m`, Bays `E1–E5`) | **X** (walk/ramp) | **X** (sunken walk) | — | **X** (frontal `E1–E3`) | **X** (`E1–E5`) | — | **X** (`pb 121`) | **X** (`AGAD3` + OSM) | **Verified (2023 + 2024)** |
+| **East Facade — S Wing Extension** | `E10` S (`15.1 m`, Bays `E6–E8`) | **X** | **X** | — | — | **X** (oblique) | — | — | **X** | **Verified in 2024 oblique (`S08`)** |
+| **East Wing South End** | `E11` (`17.38 m`, 3 bays + SE door) | **X** (sunlit lintels + walk) | **X** (eave/hip/grade) | — | — | — | — | — | **X** (`OSM entry` at E bay) | **Constrained (ortho lintels + OSM door + symmetry; no close ground photo)** |
+| **East Wing West Courtyard Wall** | `E12` (`20.90 m`) | **X** (areaway/roof) | **X** (wall/window returns) | — | — | — | — | — | **X** | **Estimated bay detail (LiDAR + module; no courtyard ground photo)** |
+| **Main Bar South Courtyard Wall & Central Porch** | `E13–E17` (`28.12 m` + `3.77×1.59 m` porch) | **X** (sunlit lintels `3+porch+3`) | **X** (porch roof `3.3 m`, eave `14.7 m`) | — | — | — | — | **X** (`S12 pb 2046, 2088` 7 bays!) | **X** | **Verified 7-bay layout (`3+1+3` in `S12` + `S01`; modern porch roof in `S01/S02`)** |
+| **West Wing East Courtyard Return & S Main Wall** | `E18–E19, E23` (`6.19 m` E return, `17.37 m` S wall) | **X** (sunlit S lintels) | **X** (hip eave `14.7 m`) | — | — | — | — | **X** (`S12 pb 2046` 4 single bays!) | **X** | **Verified 4-single-bay S wall (`S12` + `S01` + `S02`)** |
+| **West Wing South 1-Story Flat Terrace / Vestibule** | `E20–E22` (`14.53 × 3.86 m`, `Z=3.43 m`) | **X** (membrane + stone coping + S walk) | **X** (`3.43 m` deck, `3.54 m` coping) | — | — | — | — | **X** (`S12 pb 2046` 3 bays + coping!) | **X** (`OSM entry` at `-25.64, -13.36`) | **Verified original 1908 1-story terrace (`S12` + `S01` + `S02` + `S11`)** |
+| **West Facade (`Edge 00`)** | `E00` (`25.78 m`, 5 bays `W1–W5` + W door) | **X** (W entry plaza at `Y=+6`) | **X** (eave `14.66 m`, grade `+0.15 m`) | — | — | — | — | **X** (`pb 2862, 79, 1313` full 5 bays) | **X** (`OSM entry` at `-33.76, +6.03`) | **Verified layout (archival + 2023 ortho + OSM; modern dark sash inferred from N/E)** |
+| **Roof — Slopes, Ridges, Hips, Standing-Seam & Vents** | All wings (`Z = 14.66 .. 21.28 m`, `38.1°`) | **X** (`7.6 cm` native ortho) | **X** (12 fitted planes, RMSE `0.06 m`) | **X** (`S03`) | — | **X** (`S08`) | **X** (`S09` close seam) | **X** (historic clay tile & chimneys) | **X** (`R=70 ft`) | **Verified (measured 3D + current material)** |
+| **Materials & Palette (Brick, Limestone, Bronze Frames, Roof)** | All faces | **X** | — | **X** (`S03–S06` sun + overcast) | **X** (`S07` close) | **X** (`S08` 2024) | **X** (`S09` close) | — | — | **Verified across 6 independent daylight conditions** |
+| **Interior (Out of scope — Exterior-only brief 1.6)** | Basement, Floors 1–2, Attic | — | — |Glazing views (`S03, S04`) | Glazing (`S07`) | Glazing (`S08`) | Glazing (`S09`) | `pb 128` (view out 2F arch) + BEP text | `GIS_BID` | **Presence noted only (see Dossier Section 9)** |
