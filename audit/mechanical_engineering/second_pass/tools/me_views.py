@@ -26,7 +26,7 @@ def opt(name, default):
     return ARGS[ARGS.index(name) + 1] if name in ARGS else default
 
 
-SETS = opt("--sets", "interior,cut,glaze").split(",")
+SETS = opt("--sets", "interior,cut,glaze,match").split(",")
 ONLY = [v for v in opt("--views", "").split(",") if v]
 SCALE = float(opt("--scale", "1.0"))
 SAMPLES = opt("--samples", None)
@@ -73,6 +73,16 @@ GV = [
     ("glz_bar_mall", uv(30.0, -8.0, 1.7), uv(30.0, 0.0, 6.5), 30),
     ("glz_g3_south", gf(10.0, 30.0, 1.7), gf(10.0, 19.1, 6.0), 28),
     ("glz_1942_east", uv(80.0, 40.0, 1.7), uv(69.42, 40.0, 4.0), 28),
+]
+# matched views for the key references (poses ESTIMATED from the photos): (name, eye, target, lens, (w, h), kind)
+MV = [
+    ("match_m01_old_portal", uv(49.5, -8.5, 1.4), uv(54.5, 0.0, 8.0), 18, (1350, 900), "ext"),
+    ("match_m11_old_portal", uv(55.0, -14.0, 1.7), uv(54.0, 0.0, 3.4), 22, (1600, 800), "ext"),
+    ("match_m02_gatewood", uv(-33.0, -7.0, 1.5), uv(-10.0, 2.3, 8.5), 20, (1500, 1000), "ext"),
+    ("match_ne_corner_2015", uv(84.0, -16.0, 1.7), uv(40.0, 2.0, 8.0), 24, (1500, 900), "ext"),
+    ("match_m13_aerial", uv(48.0, -62.0, 78.0), uv(30.0, 26.0, 0.0), 30, (1600, 1100), "ext"),
+    ("match_i14_atrium", uv(-10.5, 17.6, 9.5), uv(7.1, 35.8, 9.0), 20, (1280, 1024), "int"),
+    ("match_i15_classroom", uv(14.5, 23.0, 3.2), uv(21.0, 38.0, 2.0), 16, (1280, 800), "int"),
 ]
 C_UV = uv(14.5, 33.5)
 # cutaways: (name, plane point, plane normal (removed side), camera direction, ortho scale, (w, h), centre)
@@ -145,9 +155,21 @@ def setup():
     return sc, coll, cam, g
 
 
-def aim(cam, eye, target):
+def aim(cam, eye, target, level=False):
+    """Point the camera at target. level=True keeps verticals vertical: horizontal view axis, with the pitch
+    taken up by a vertical lens shift (tan(pitch) * lens / sensor width, clamped to +-0.6)."""
+    eye, target = Vector(eye), Vector(target)
+    d = target - eye
+    cam.data.shift_x = 0.0
+    cam.data.shift_y = 0.0
+    if level:
+        h = Vector((d.x, d.y, 0.0))
+        pitch = math.atan2(d.z, h.length)
+        cam.data.shift_y = max(-0.6, min(0.6, math.tan(pitch) * cam.data.lens / cam.data.sensor_width))
+        d = h
     cam.location = eye
-    cam.rotation_euler = (Vector(target) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
+    cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    return cam.data.shift_y
 
 
 def render(sc, name, w, h, samples, exposure):
@@ -197,9 +219,12 @@ def main():
     fonts = [o for o in coll.all_objects if o.type == "FONT"]
     todo = []
     if "interior" in SETS:
-        todo += [("persp", n, e, t, l, 1.6, 48, (1280, 800)) for n, e, t, l in IV]
+        todo += [("persp", n, e, t, l, 2.0, 48, (1280, 800), True) for n, e, t, l in IV]
     if "glaze" in SETS:
-        todo += [("persp", n, e, t, l, 0.0, 32, (1280, 800)) for n, e, t, l in GV]
+        todo += [("persp", n, e, t, l, 0.0, 32, (1280, 800), True) for n, e, t, l in GV]
+    if "match" in SETS:
+        todo += [("persp", n, e, t, l, 2.0 if k == "int" else 0.0, 48 if k == "int" else 32, wh, k == "int")
+                 for n, e, t, l, wh, k in MV]
     if "cut" in SETS:
         todo += [("cut",) + c for c in CV]
     for item in todo:
@@ -207,16 +232,16 @@ def main():
         if ONLY and name not in ONLY:
             continue
         if item[0] == "persp":
-            _, n, eye, tgt, lens, expo, smp, (w, h) = item
+            _, n, eye, tgt, lens, expo, smp, (w, h), lev = item
             cam.data.type = "PERSP"
             cam.data.lens = lens
             cam.data.clip_start = 0.05
             cam.data.clip_end = 1000
-            aim(cam, eye, tgt)
+            sy = aim(cam, eye, tgt, level=lev)
             s = render(sc, n, w, h, smp, expo)
             meta["views"].append({"name": n, "type": "perspective", "eye": list(eye), "target": list(tgt),
-                                  "lens_mm": lens, "exposure": expo, "samples": s, "res": [int(w * SCALE),
-                                                                                           int(h * SCALE)]})
+                                  "lens_mm": lens, "exposure": expo, "samples": s, "level_camera": lev,
+                                  "shift_y": round(sy, 4), "res": [int(w * SCALE), int(h * SCALE)]})
             continue
         _, n, co, no, cdir, osc, (w, h), ctr = item
         for f in fonts:
@@ -227,6 +252,8 @@ def main():
         cam.data.clip_start = 0.1
         cam.data.clip_end = 2000
         if cdir is None:  # plan: u to the right, the mall (-v) up
+            cam.data.shift_x = 0.0
+            cam.data.shift_y = 0.0
             cam.location = Vector((ctr.x, ctr.y, 120.0))
             cam.rotation_euler = (0, 0, math.atan2(U2.y, U2.x))
         else:

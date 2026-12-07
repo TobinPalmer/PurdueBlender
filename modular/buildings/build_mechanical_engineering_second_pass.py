@@ -908,6 +908,53 @@ GW_BANDS16 = [(0.0, 0.6, 0.06, "stone"), (12.95, 13.25, 0.18, "stone"), (15.5, 1
 GW_BANDS20 = [(0.0, 0.6, 0.06, "stone"), (12.95, 13.25, 0.18, "stone"), (16.45, 16.7, 0.10, "stone"),
               (19.35, 19.6, 0.06, "brick_gw")]
 INNER = {"brick_old": "int_wall", "brick_gw": "int_wall_gw", "brick_paint": "int_wall"}
+GI = 0.2  # glass line: window() puts the frames at 0.14-0.20 and the glass at 0.20-0.24 behind the wall face
+
+
+def wbox(mb, wm, im, A, t, out, a, b, za, zb, ru0, ru1, zlo, zhi, th=WALL_T, gi=GI, voids=()):
+    """Wall piece u a..b, z za..zb of a run u ru0..ru1, z zlo..zhi, in two layers (r03 revision): the outer
+    gi metres keep the wall material on every face (exterior reveals, returns at the pier steps); the inner layer
+    takes the interior finish im on its inner side and on the jambs, heads and sills behind the glass, on a raised
+    run base and on run ends that open into a building volume at least as tall as the piece (re-entrant corners,
+    pier steps); convex corners keep the wall material so nothing z-fights with the neighbouring outer face.
+    voids: openings built separately (portal), whose reveals stay in the wall material."""
+    inw = -out
+    P = A + t * a
+    if not im:
+        mb.box(wm, P, t, inw, b - a, th, za, zb)
+        return
+    e = 1e-4
+
+    def at_void(face):
+        for (v0, v1, vz0, vz1) in voids:
+            zo = min(zb, vz1) - max(za, vz0) > e
+            uo = min(b, v1) - max(a, v0) > e
+            if (face == "f1" and abs(b - v0) < e and zo) or (face == "f3" and abs(a - v1) < e and zo) or \
+                    (face == "bottom" and abs(za - vz1) < e and uo) or (face == "top" and abs(zb - vz0) < e and uo):
+                return True
+        return False
+
+    def opens(u, s, d):
+        q = A + t * (u + s * 0.05) + inw * d
+        return covered((q.x, q.y)) >= zb - 1e-3
+
+    raised = zlo > 0.05
+    fo, fi = {}, {"f2": im}
+    for key, u, s, ru in (("f1", b, 1.0, ru1), ("f3", a, -1.0, ru0)):
+        if at_void(key):
+            fo[key] = fi[key] = wm
+        elif abs(u - ru) < 1e-6:  # run end: corner, pier step or the edge of a covered stretch
+            fi[key] = im if opens(u, s, (gi + th) / 2) else wm
+            fo[key] = im if (opens(u, s, gi / 2) and opens(u, s, -0.10)) else wm
+        else:  # window jamb
+            fi[key] = im
+    if za <= zlo + 1e-6:
+        fo["bottom"] = fi["bottom"] = im if raised else wm
+    else:
+        fi["bottom"] = wm if at_void("bottom") else im
+    fi["top"] = wm if (zb >= zhi - 1e-6 or at_void("top")) else im
+    mb.box(wm, P, t, inw, b - a, gi, za, zb, skip=("f2",), fm=fo)
+    mb.box(wm, P + inw * gi, t, inw, b - a, th - gi, za, zb, skip=("f0",), fm=fi)
 
 
 def window(mb, A, t, out, u0, u1, za, zb, nm, transom, inset=0.2, glass="glass"):
@@ -946,7 +993,6 @@ def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False,
     out = Vector((t.y, -t.x))
     wm = wall_mat or fam["mat"]
     im = INNER.get(wm) if inner == "auto" else inner
-    fm = {"f2": im} if im else None
     hd = heads or (fam.get("heads") if fam is not None else None)
     holes = []
     if fam is not None:
@@ -966,8 +1012,9 @@ def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False,
         if zb0 >= z_top - 1e-3:
             continue
         hh = [h for h in holes if h[0] >= u0 - 1e-3 and h[1] <= u1 + 1e-3 and h[2] >= zb0 - 1e-6]
+        vd = [h[:4] for h in hh if len(h) > 6 and h[6] == "void"]
         for (a, b, za, zb) in rect_fill(u0, u1, zb0, z_top, [h[:4] for h in hh]):
-            mb.box(wm, A + t * a, t, -out, b - a, WALL_T, za, zb, fm=fm)
+            wbox(mb, wm, im, A, t, out, a, b, za, zb, u0, u1, zb0, z_top, voids=vd)
         for h in hh:
             g = h[6] if len(h) > 6 else "glass"
             if g == "void":
@@ -1155,7 +1202,7 @@ def gw_portal(mb, A, B, v_door):
     D = at(0.0, -rec)
     window(mb, D, t, out, 0.6, 3.4, 0.06, 4.6, 3, [0.78], inset=0.05, glass="door_glass")
     for (a_, b_, za, zb) in rect_fill(0.0, 4.0, 0.0, 7.8, [(0.6, 3.4, 0.06, 4.6)]):
-        mb.box("brick_gw", D + t * a_, t, inw, b_ - a_, 0.3, za, zb, fm={"f2": "int_wall_gw"})
+        wbox(mb, "brick_gw", "int_wall_gw", D, t, out, a_, b_, za, zb, 0.0, 4.0, 0.0, 7.8, th=0.3, gi=0.05)
     # arch piers
     for s0, s1 in ((-0.05, 1.0), (3.0, 4.05)):
         w = s1 - s0
@@ -1203,12 +1250,12 @@ def gw_portal(mb, A, B, v_door):
     mb.poly("brick_gw", spand[::-1])
     # glazed side door SW of the arch
     for (a_, b_, za, zb) in rect_fill(4.05, L, 0.0, 7.8, [(4.2, 4.9, 0.0, 3.2)]):
-        mb.box("brick_gw", A + t * a_, t, inw, b_ - a_, WALL_T, za, zb, fm={"f2": "int_wall_gw"})
+        wbox(mb, "brick_gw", "int_wall_gw", A, t, out, a_, b_, za, zb, 4.05, L, 0.0, 7.8)
     window(mb, A, t, out, 4.2, 4.9, 0.0, 3.2, 0, [0.8], glass="door_glass")
     # upper wall: two windows per floor, continuous floor-2 sill, stringcourse, frieze
     holes = [(0.55, 2.05, 8.6, 11.7), (2.91, 4.41, 8.6, 11.7), (0.6, 2.0, 13.25, 15.35), (2.96, 4.36, 13.25, 15.35)]
     for (a_, b_, za, zb) in rect_fill(0.0, L, 7.8, 16.0, holes):
-        mb.box("brick_gw", A + t * a_, t, inw, b_ - a_, WALL_T, za, zb, fm={"f2": "int_wall_gw"})
+        wbox(mb, "brick_gw", "int_wall_gw", A, t, out, a_, b_, za, zb, 0.0, L, 7.8, 16.0)
     for (a_, b_, za, zb) in holes:
         window(mb, A, t, out, a_, b_, za, zb, 1, [0.25, 0.5, 0.75] if zb < 12 else [0.5])
         mb.box("brick_soldier", A + t * (a_ - 0.05), t, out, b_ - a_ + 0.1, 0.02, zb, zb + 0.22)
@@ -2346,12 +2393,13 @@ def build_g3_interior(mb):
     g3p = gfp(G3P)
     sth = gfp(rect(G3_ST[0], G3_ST[1] + 1.3, G3_ST[2], G3_ST[3]))
     well = rect(6.5, 6.5, 27.7, 12.6)
+    wellb = rect(6.38, 6.38, 27.82, 12.72)  # bulkhead 0.12 m outside the brick light-well walls (no z-fighting)
     slab(mb, g3p, [], 0.15, 0.15, "terrazzo", None, "int_white")
     for zt, zb in GW_LV[1:]:
         slab(mb, g3p, [sth], zt, zt - zb, "carpet", "ceil_g3", "int_white")
-    slab(mb, g3p, [gfp(well)], 19.4, 0.0, None, "ceil_g3")
-    slab(mb, gfp(well), [], 17.5, 0.0, None, "ceil_g3")
-    F.box(mb, "int_white", *well[0], *well[2], 17.5, 19.4, skip=("top", "bottom"))   # bulkhead under the well
+    slab(mb, g3p, [gfp(wellb)], 19.4, 0.0, None, "ceil_g3")
+    slab(mb, gfp(wellb), [], 17.5, 0.0, None, "ceil_g3")
+    F.box(mb, "int_white", *wellb[0], *wellb[2], 17.5, 19.4, skip=("top", "bottom"))   # bulkhead under the well
     S = [Vector(p) for p in VOL["g3_south"]]
     fam = FAM["gw20"]
     sp = sorted(piers(S[0], S[1], fam, F) + piers(S[4], S[5], fam, F) +
@@ -2393,7 +2441,7 @@ def build_g3_interior(mb):
     # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
     z0 = 12.5
     grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
-    plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(well)], 3.4, 3.0)
+    plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(wellb)], 3.4, 3.0)
     lights(mb, F, 6.8, 6.8, 27.4, 12.3, 17.5, sa=3.4, sb=2.0)
     # ---- stair and enclosure (all floors)
     ustair(mb, F, *G3_ST, [0.15, 7.9, 12.5])
