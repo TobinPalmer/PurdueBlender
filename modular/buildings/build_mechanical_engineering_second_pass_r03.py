@@ -1,24 +1,26 @@
-"""Mechanical Engineering second-pass exterior rebuild (rank 2 of the central-campus ranking, Rossen).
+"""Mechanical Engineering second-pass rebuild, revision r03 (rank 2, Rossen; exterior and interior).
 
 Run headless on the saved library, which it edits in place and saves:
     blender -b modular/buildings/mechanical_engineering.blend --python modular/buildings/build_mechanical_engineering_second_pass.py
 
-Idempotent: deletes every object in Asset_mechanical_engineering except AssetRoot_mechanical_engineering (the
-first-pass single 18.5 m extrusion, its orthophoto-textured roof, uniform window grid and floor slabs) and rebuilds
-the five connected wings as separate volumes:
+Assembled by audit/mechanical_engineering/second_pass/tools/assemble_r03.py from the Rossen local r5 builder
+(audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the r03 parts
+in audit/mechanical_engineering/second_pass/tools/r03_parts/. Base asset for this run: the Tobin second-pass r02
+library (sha256 e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9), which still carries the
+first-pass interior (first-pass asset sha256 06dd926b...).
 
-* 1932 north wing along Purdue Mall: 4 floors + basement, pilaster piers, hipped red tile roof with a flat
-  membrane crown and vents, carved historic portal in the 4th bay from the NE corner.
-* 1929 central laboratory strip: 3 floors + basement, flat roofs behind a parapet and a central red gable.
-* 1942/1948 east wing: 2 floors + basement, flat roof, brick penthouse.
-* 2011/2012 Gatewood addition: hipped mall wing with its own stone portal and GIS pilaster rhythm, hipped west
-  wing, hipped-ring courtyard block, low connector and east service block with brick rooftop enclosures.
-
-Plan polygons come from audit/mechanical_engineering/second_pass/volumes.json (derive_volumes.py: Purdue GIS
-FID857 + 2018 Indiana 3DEP LiDAR); heights from lidar_profiles.md; facade families from the photographs indexed in
-audit/mechanical_engineering/second_pass/reference_index.json. Collection, root and local frame are unchanged.
-All heights and opening sizes are estimates, not survey values. Unseen rear/court faces reuse the observed family
-of their own wing and are flagged as estimated in coverage_matrix.md.
+What it does:
+* keeps AssetRoot_mechanical_engineering, the collection, scene and local frame unchanged;
+* moves the first-pass interior objects (estimated floor plates, slide-12 partitions) unchanged into the hidden
+  child collection ME_FirstPass_Interior_Superseded_r03 (brief 1.5: never delete interiors), deletes every other
+  object of the collection and rebuilds:
+  - the exterior of the five connected wings (1932 bar, 1929 laboratory strip, 1942/1948 east wing, 2011 Gatewood
+    mall wing, west wing, court block, atrium connector and east block) from volumes.json (Purdue GIS FID857 +
+    2018 Indiana 3DEP LiDAR) and the r03 re-measured facade families; the detached RAIL block of r5 is dropped;
+  - a full interior per wing (floor plates at the levels read from the sill/head lines, corridors, rooms, labs,
+    classrooms, stairs, the Gatewood atrium with its balconies, columns, skylights and the Heavilon clock).
+All heights, opening sizes and estimated rooms are labelled in research/second_pass/buildings/mechanical_engineering/
+interior_layout.md and the dossier; nothing here is a survey value.
 """
 import bpy, bmesh, json, math, os
 from mathutils import Vector
@@ -101,100 +103,7 @@ def tile(name, c1, c2):
     return m
 
 
-def mats():
-    M = {}
-    # old wings: darker variegated red-brown with light mortar (M01, M11, NE-corner study photo)
-    M["brick_old"] = brick(PFX + "Brick_1930s_RedBrown", (0.19, 0.06, 0.038), (0.14, 0.045, 0.03), (0.42, 0.39, 0.34))
-    # Gatewood: brighter orange-red blend (M02 daylight, M12)
-    M["brick_gw"] = brick(PFX + "Brick_Gatewood_Red", (0.27, 0.075, 0.04), (0.20, 0.055, 0.032), (0.46, 0.43, 0.38))
-    # patterned spandrel panels: herringbone read as darker, finer brick
-    M["brick_pat"] = brick(PFX + "Brick_Patterned_Panel", (0.13, 0.042, 0.028), (0.24, 0.08, 0.05), (0.40, 0.37, 0.32),
-                           w=0.2032, h=0.0677, bump=0.6, rot=math.radians(45))
-    M["stone"] = principled(PFX + "Limestone_Smooth", (0.50, 0.42, 0.30), rough=0.8, spec=0.2)[0]
-    M["stone_old"] = principled(PFX + "Limestone_Weathered_Carved", (0.40, 0.34, 0.25), rough=0.9, spec=0.15)[0]
-    M["copper"] = principled(PFX + "Copper_Patina_Gutter", (0.20, 0.31, 0.25), rough=0.6, metal=0.3)[0]
-    M["frame"] = principled(PFX + "Window_Frame_DarkBronze", (0.035, 0.03, 0.025), rough=0.45, metal=0.5)[0]
-    M["glass"] = principled(PFX + "Glass_BlueGray", (0.05, 0.07, 0.09), rough=0.06, metal=0.4)[0]
-    M["glassblock"] = principled(PFX + "Glass_Block", (0.30, 0.36, 0.38), rough=0.35, spec=0.6)[0]
-    M["tile_old"] = tile(PFX + "Roof_Tile_1932", (0.28, 0.055, 0.035), (0.24, 0.045, 0.03))
-    M["tile_gw"] = tile(PFX + "Roof_Tile_Gatewood", (0.30, 0.07, 0.04), (0.26, 0.06, 0.035))
-    M["memb_dark"] = principled(PFX + "Roof_Membrane_Dark", (0.10, 0.105, 0.11), rough=0.9)[0]
-    M["memb_gray"] = principled(PFX + "Roof_Membrane_Gray", (0.30, 0.30, 0.29), rough=0.9)[0]
-    M["memb_white"] = principled(PFX + "Roof_Membrane_White", (0.72, 0.72, 0.70), rough=0.85)[0]
-    M["metal_dark"] = principled(PFX + "Eave_Gutter_Dark", (0.06, 0.06, 0.055), rough=0.4, metal=0.6)[0]
-    M["metal_panel"] = principled(PFX + "Rooftop_Metal_Panel", (0.55, 0.57, 0.58), rough=0.4, metal=0.6)[0]
-    M["vent"] = principled(PFX + "Roof_Vent_Terracotta", (0.33, 0.10, 0.06), rough=0.6)[0]
-    M["door_glass"] = principled(PFX + "Entry_Glass_Warm", (0.10, 0.09, 0.07), rough=0.08, metal=0.3)[0]
-    M["letter"] = principled(PFX + "Engraved_Lettering", (0.30, 0.28, 0.23), rough=0.9)[0]
-    return M
-
-
 # ---------------------------------------------------------------- mesh accumulation
-class MB:
-    """Accumulates polygons per material; vertical faces get metre-scaled planar UVs, slopes get slope UVs."""
-
-    def __init__(self):
-        self.parts = {}
-
-    def poly(self, mat, pts):
-        self.parts.setdefault(mat, []).append([Vector(p) for p in pts])
-
-    def box(self, mat, origin, ax, ay, sx, sy, z0, z1, skip=()):
-        o = Vector((origin[0], origin[1]))
-        a = Vector((ax[0], ax[1])) * sx
-        b = Vector((ay[0], ay[1])) * sy
-        c = [o, o + a, o + a + b, o + b]
-        if a.cross(b) < 0:
-            c = [o, o + b, o + a + b, o + a]
-        lo = [Vector((p.x, p.y, z0)) for p in c]
-        hi = [Vector((p.x, p.y, z1)) for p in c]
-        faces = {"bottom": [lo[0], lo[3], lo[2], lo[1]], "top": [hi[0], hi[1], hi[2], hi[3]],
-                 "f0": [lo[0], lo[1], hi[1], hi[0]], "f1": [lo[1], lo[2], hi[2], hi[1]],
-                 "f2": [lo[2], lo[3], hi[3], hi[2]], "f3": [lo[3], lo[0], hi[0], hi[3]]}
-        for k, f in faces.items():
-            if k not in skip:
-                self.poly(mat, f)
-
-    def build(self, name, M, parent):
-        objs = []
-        for mat, polys in self.parts.items():
-            bm = bmesh.new()
-            uvl = bm.loops.layers.uv.new("UVMap")
-            for q in polys:
-                n = Vector((0, 0, 0))
-                for i in range(len(q)):
-                    n += q[i].cross(q[(i + 1) % len(q)])
-                if n.length < 1e-9:
-                    continue
-                try:
-                    f = bm.faces.new([bm.verts.new(p) for p in q])
-                except ValueError:
-                    continue
-                n.normalize()
-                if abs(n.z) > 0.97:
-                    for l in f.loops:
-                        l[uvl].uv = (l.vert.co.x, l.vert.co.y)
-                elif abs(n.z) > 0.08:
-                    h = Vector((n.x, n.y, 0)).normalized()
-                    t = Vector((-h.y, h.x, 0))
-                    s = t.cross(n).normalized()  # up-slope direction
-                    for l in f.loops:
-                        l[uvl].uv = (l.vert.co.dot(t), l.vert.co.dot(s))
-                else:
-                    t = Vector((-n.y, n.x, 0)).normalized()
-                    for l in f.loops:
-                        l[uvl].uv = (l.vert.co.dot(t), l.vert.co.z)
-            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
-            me = bpy.data.meshes.new(f"{name}_{mat}")
-            bm.to_mesh(me)
-            bm.free()
-            me.materials.append(M[mat])
-            ob = bpy.data.objects.new(f"{name}_{mat}", me)
-            bpy.data.collections[COLL].objects.link(ob)
-            ob.parent = parent
-            objs.append(ob)
-        self.parts = {}
-        return objs
 
 
 # ---------------------------------------------------------------- volumes & coverage
@@ -240,29 +149,6 @@ def ccw(poly):
 
 # ---------------------------------------------------------------- facade families
 # rows: (label, sill z, head z, width, vertical mullions, transom fraction or None)
-FAM = {
-    # basement below a heavy stone water table, two tall six-light floors, short top floor (2015 NE-corner photo, M01)
-    "old": dict(pitch=3.49, end=1.7, mat="brick_old", rows=[("b", 0.45, 2.2, 1.6, 1, [0.5]), ("1", 4.45, 7.55, 1.75, 1, [0.34, 0.67]),
-                                                            ("2", 9.1, 12.05, 1.75, 1, [0.34, 0.67]), ("3", 13.45, 15.1, 1.5, 1, [0.5])],
-                pier=(0.55, 0.10, 3.3, 15.45)),
-    "gw16": dict(pitch=3.25, end=1.2, mat="brick_gw", rows=[("1", 0.9, 4.2, 1.0, 0, 0.8), ("2", 5.6, 9.4, 1.6, 2, 0.75),
-                                                            ("3", 10.6, 13.0, 1.4, 1, None)], pier=(1.02, 0.12, 0.6, 14.8)),
-    "gw20": dict(pitch=3.4, end=1.4, mat="brick_gw", rows=[("1", 0.9, 4.2, 1.0, 0, 0.8), ("2", 5.6, 9.4, 1.6, 2, 0.75),
-                                                           ("3", 10.6, 13.0, 1.5, 1, None), ("4", 14.2, 16.6, 1.5, 1, None)],
-                 pier=(1.0, 0.12, 0.6, 18.6)),
-    "gw18": dict(pitch=3.4, end=1.4, mat="brick_gw", rows=[("1", 0.9, 4.2, 1.0, 0, 0.8), ("2", 5.6, 9.4, 1.6, 2, 0.75),
-                                                           ("3", 10.6, 13.0, 1.5, 1, None), ("4", 14.0, 16.4, 1.5, 1, None)],
-                 pier=(1.0, 0.12, 0.6, 16.9)),
-    "gw13": dict(pitch=3.4, end=1.4, mat="brick_gw", rows=[("1", 0.9, 4.2, 1.0, 0, 0.8), ("2", 5.6, 9.4, 1.6, 2, 0.75),
-                                                           ], pier=(1.0, 0.12, 0.6, 12.0)),
-    "1929": dict(pitch=4.5, end=1.4, mat="brick_old", rows=[("b", 0.3, 1.1, 2.3, 2, None), ("1", 1.9, 4.6, 2.6, 3, 0.7),
-                                                            ("2", 5.4, 8.1, 2.6, 3, 0.7), ("3", 8.9, 11.3, 2.6, 3, 0.7)],
-                 pier=(0.8, 0.12, 1.4, 12.4)),
-    "1942": dict(pitch=3.4, end=1.3, mat="brick_old", rows=[("b", 0.3, 1.0, 1.7, 1, None), ("1", 1.7, 4.2, 2.0, 1, 0.7),
-                                                            ("2", 4.9, 7.2, 2.0, 1, 0.7)], pier=(0.5, 0.08, 1.3, 7.6)),
-    # detached two-storey block (1926 American Railway Building): bay count and window sizes are estimated
-    "rail": dict(pitch=3.2, end=1.3, mat="brick_old", rows=[("1", 1.0, 3.6, 1.6, 1, 0.7), ("2", 5.3, 7.6, 1.6, 1, None)]),
-}
 WALL_T = 0.35
 
 
@@ -273,26 +159,6 @@ def bays(L, fam):
         return [], 0
     pitch = (L - 2 * e) / n
     return [e + pitch * (i + 0.5) for i in range(n)], pitch
-
-
-def window(mb, A, t, out, u0, u1, za, zb, nm, transom, inset=0.2, glass="glass"):
-    inw = -out
-    mb.box(glass, A + t * u0 + inw * inset, t, inw, u1 - u0, 0.04, za, zb)
-    p = A + inw * (inset - 0.06)
-    fw = 0.07
-    mb.box("frame", p + t * u0, t, inw, fw, 0.06, za, zb)
-    mb.box("frame", p + t * (u1 - fw), t, inw, fw, 0.06, za, zb)
-    mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, za, za + fw)
-    mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, zb - fw, zb)
-    w = u1 - u0
-    for k in range(1, nm + 1):
-        uu = u0 + w * k / (nm + 1) - 0.03
-        mb.box("frame", p + t * uu, t, inw, 0.06, 0.06, za, zb)
-    for tr in (transom if isinstance(transom, (list, tuple)) else ([transom] if transom else [])):
-        zt = za + (zb - za) * tr
-        mb.box("frame", p + t * u0, t, inw, w, 0.06, zt, zt + 0.06)
-    # stone sill
-    mb.box("stone", A + t * (u0 - 0.08) + out * 0.06, t, inw, w + 0.16, 0.3, za - 0.10, za + 0.03)
 
 
 def rect_fill(u0, u1, z0, z1, holes):
@@ -327,63 +193,6 @@ def runs(A, t, out, L, step=0.75, ignore=()):
         else:
             res.append([u0, u1, c])
     return res
-
-
-def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False, mat=None, piers=True,
-           wall_mat=None, bands=(), z_bottom=0.0, ignore=(), gaps=(), gaps_z=8.0, skip_row=lambda uc, lab: False):
-    """Exterior wall from A to B (counter-clockwise polygon edge => outward is to the right of A->B).
-    gaps: (u0, u1) spans along the wall with no piers, and no bands below gaps_z (entrance surrounds)."""
-    A, B = Vector(A), Vector(B)
-    d = B - A
-    L = d.length
-    if L < 0.4:
-        return
-    t = d / L
-    out = Vector((t.y, -t.x))
-    wm = wall_mat or fam["mat"]
-    holes = []
-    if fam is not None:
-        centers, pitch = bays(L, fam)
-        for i, uc in enumerate(centers):
-            if skip_bay(i, uc):
-                continue
-            for (lab, za, zb, w, nm, tr) in fam["rows"]:
-                if zb > z_top - 0.4 or skip_row(uc, lab):
-                    continue
-                holes.append((uc - w / 2, uc + w / 2, za, zb, nm, tr))
-    for o in openings_extra:
-        holes.append(o)
-    for (u0, u1, cov) in runs(A, t, out, L, ignore=ignore):
-        zb0 = max(z_bottom, cov)
-        if zb0 >= z_top - 1e-3:
-            continue
-        hh = [h for h in holes if h[0] >= u0 - 1e-3 and h[1] <= u1 + 1e-3 and h[2] >= zb0 - 1e-6]
-        for (a, b, za, zb) in rect_fill(u0, u1, zb0, z_top, [h[:4] for h in hh]):
-            mb.box(wm, A + t * a, t, -out, b - a, WALL_T, za, zb)
-        for h in hh:
-            if len(h) > 6 and h[6] == "void":
-                continue
-            window(mb, A, t, out, h[0], h[1], h[2], h[3], h[4], h[5], glass=h[6] if len(h) > 6 else "glass")
-        if fam is not None and piers:
-            pw, pp, pz0, pz1 = fam["pier"]
-            centers, pitch = bays(L, fam)
-            edges = [c - pitch / 2 for c in centers] + ([centers[-1] + pitch / 2] if centers else [])
-            for ue in edges:
-                if any(g0 - pw / 2 <= ue <= g1 + pw / 2 for g0, g1 in gaps):
-                    continue
-                if u0 + pw / 2 <= ue <= u1 - pw / 2:
-                    z0 = max(pz0, zb0)
-                    z1 = min(pz1, z_top)
-                    if z1 > z0:
-                        mb.box(wm, A + t * (ue - pw / 2), t, out, pw, pp, z0, z1)
-        for (bz0, bz1, proj, bmat) in bands:
-            if bz0 >= zb0 and bz1 <= z_top + 0.01:
-                segs = [(u0, u1)]
-                for g0, g1 in gaps:  # bands stop at entrance surrounds
-                    if bz0 < gaps_z:
-                        segs = [s for a, b in segs for s in ((a, min(b, g0)), (max(a, g1), b)) if s[1] - s[0] > 0.01]
-                for a, b in segs:
-                    mb.box(bmat, A + t * a, t, out, b - a, proj, bz0, bz1)
 
 
 # ---------------------------------------------------------------- roofs
@@ -505,88 +314,6 @@ def cyl(mb, mat, c, r, z0, z1, n=14, cap=True):
 
 
 # ---------------------------------------------------------------- 1932 north wing
-def build_1932(mb):
-    poly = VOL["w1932"]  # [uv(0,0), uv(69.73,0), uv(69.73,19.55), uv(0,19.55)]
-    fam = FAM["old"]
-    L = 69.73
-    # pavilion = bays 3+4 from the NE end (u 50.58..57.56), centred u 54.07
-    pc = 54.07
-    old_bands = [(0.0, 0.3, 0.06, "stone"), (2.65, 3.3, 0.2, "stone"), (15.45, 15.8, 0.10, "brick_old"),
-                 (15.8, 16.2, 0.32, "stone")]
-
-    # NW (mall) facade: walk from NE corner to SW corner so the outward normal faces the mall.
-    A, B = Vector(uv(L, 0)), Vector(uv(0, 0))
-    t = (B - A).normalized()
-    out = Vector((t.y, -t.x))
-    s_pc = L - pc  # pavilion centre measured from A
-
-    def skip(i, uc):
-        return abs(uc - s_pc) < 3.5
-
-    extra = []
-    for side in (-1, 1):  # narrow pavilion windows flanking the portal
-        c = s_pc + side * 2.85
-        for (lab, za, zb, w, nm, tr) in fam["rows"]:
-            extra.append((c - 0.33, c + 0.33, za, zb, 0, tr))
-    for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, 2015 photo)
-        extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.45, 15.1, 0, None))
-    extra.append((s_pc - 1.35, s_pc + 1.35, 0.0, 6.72, 0, None, "void"))  # portal opening (built separately)
-    facade(mb, A, B, 16.2, fam, openings_extra=extra, skip_bay=skip, bands=old_bands,
-           gaps=[(s_pc - 2.4, s_pc + 2.4)], gaps_z=8.0)
-    # pavilion edges: brick pilasters outside the narrow flanking windows (2015 photo, M01)
-    for (a, b) in ((s_pc - 3.49, s_pc - 3.22), (s_pc + 3.22, s_pc + 3.49)):
-        mb.box("brick_old", A + t * a, t, out, b - a, 0.18, 3.3, 15.45)
-    old_portal(mb, A + t * s_pc, t, out)
-    # crest above the portal: octagonal carved stone panel (M01 close view), raised inner octagon and boss
-    C = A + t * s_pc
-    octa(mb, "stone_old", C, t, out, 10.7, 0.78, 0.0, 0.16)
-    octa(mb, "stone_old", C, t, out, 10.7, 0.55, 0.16, 0.24)
-    octa(mb, "stone", C, t, out, 10.7, 0.2, 0.24, 0.3)
-    # herringbone spandrel panels between floors 1 and 2, framed panels under floor-1 sills (2015 photo)
-    centers, pitch = bays(L, fam)
-    for i, uc in enumerate(centers):
-        if skip(i, uc):
-            continue
-        mb.box("brick_pat", A + t * (uc - 0.85), t, out, 1.7, 0.03, 7.85, 8.85)
-        mb.box("stone", A + t * (uc - 0.95), t, out, 1.9, 0.06, 7.75, 7.85)
-        mb.box("brick_old", A + t * (uc - 0.8), t, out, 1.6, 0.04, 3.55, 3.6)
-        mb.box("brick_old", A + t * (uc - 0.8), t, out, 1.6, 0.04, 4.15, 4.2)
-    # copper downpipes (M01 left of the pavilion, 2015 photo)
-    for uu in (s_pc - 3.75, s_pc + 3.75, 2.2, L - 2.2):
-        mb.box("copper", A + t * (uu - 0.08) + out * 0.05, t, out, 0.16, 0.14, 0.0, 15.6)
-    # NE end (u = L): 4 bays (2015 NE-corner photo: three bays visible near the corner, the rest behind a tree)
-    facade(mb, uv(L, 19.55), uv(L, 0), 16.2, dict(fam, pitch=4.0), bands=old_bands)
-    A2, B2 = Vector(uv(L, 19.55)), Vector(uv(L, 0))
-    t2 = (B2 - A2).normalized()
-    o2 = Vector((t2.y, -t2.x))
-    for uc in bays(19.55, dict(fam, pitch=4.0))[0]:
-        mb.box("brick_pat", A2 + t2 * (uc - 0.85), t2, o2, 1.7, 0.03, 7.85, 8.85)
-        mb.box("stone", A2 + t2 * (uc - 0.95), t2, o2, 1.9, 0.06, 7.75, 7.85)
-    # SE face (court side): same family where it rises above neighbours
-    facade(mb, uv(0, 19.55), uv(L, 19.55), 16.2, fam, bands=old_bands)
-    # SW end (u = 0): mostly behind Gatewood; the exposed 2.3 m strip carries one window column (M02, M12)
-    sw_ops = [(0.55, 1.75, za, zb, 1, tr) for (lab, za, zb, w, nm, tr) in fam["rows"]]
-    facade(mb, uv(0, 0), uv(0, 19.55), 16.2, None, openings_extra=sw_ops, wall_mat="brick_old", bands=old_bands)
-    # roof: truncated hip, eave 16.2, crest 19.0 (LiDAR), equal 6.0 m slope bands with 45-degree hips (user
-    # direction 2026-10-30), flat crown membrane at the crest height, terracotta vents
-    rp = [Vector(p) for p in poly]
-    crest = hip_roof(mb, rp, 16.25, [6.0] * 4, 19.0, "tile_old", "memb_dark", over=0.5, fascia="copper")
-    # flat-roofed extension of the crown toward the 1929 wing and a brick stair/lift box at the junction
-    # (LiDAR 19.3-19.8 at u 32-48, v 13.5-23; dark flat area on the M10/M13 aerials)
-    q = [uv(32.0, 12.4), uv(47.3, 12.4), uv(47.3, 19.6), uv(32.0, 19.6)]
-    for i in range(4):
-        facade(mb, q[i], q[(i + 1) % 4], 19.35, None, wall_mat="brick_old", z_bottom=16.2)
-    flat(mb, "memb_dark", q, 19.35)
-    coping(mb, q, 19.45)
-    q = [uv(42.0, 19.6), uv(47.3, 19.6), uv(47.3, 23.6), uv(42.0, 23.6)]
-    for i in range(4):
-        facade(mb, q[i], q[(i + 1) % 4], 19.8, None, wall_mat="brick_old", z_bottom=11.7)
-    flat(mb, "memb_dark", q, 19.8)
-    coping(mb, q, 19.9)
-    for u in (11.0, 23.0, 37.0, 49.5, 55.5):
-        c = uv(u, 10.6)
-        cyl(mb, "vent", c, 0.42, 18.95, 19.75)
-        cyl(mb, "vent", c, 0.55, 19.75, 19.9)
 
 
 def old_portal(mb, C, t, out):
@@ -678,131 +405,6 @@ def old_portal(mb, C, t, out):
 
 
 # ---------------------------------------------------------------- Gatewood
-GW_BANDS16 = [(0.0, 0.6, 0.06, "stone"), (4.6, 4.9, 0.10, "stone"), (10.15, 10.32, 0.08, "stone")]
-GW_BANDS20 = [(0.0, 0.6, 0.06, "stone"), (4.6, 4.9, 0.10, "stone"), (10.15, 10.32, 0.08, "stone"), (17.4, 17.6, 0.16, "stone")]
-
-
-def build_g1(mb):
-    """Gatewood mall wing: NW face uses the GIS pilaster rhythm (piers at v=2.30, bays at v=2.50)."""
-    fam = FAM["gw16"]
-    z = 16.0
-    rows = fam["rows"]
-
-    def bay_windows(u0, u1, rows_sel=(0, 1, 2)):
-        c = (u0 + u1) / 2
-        o = []
-        for k in rows_sel:
-            lab, za, zb, w, nm, tr = rows[k]
-            o.append((c - w / 2, c + w / 2, za, zb, nm, tr))
-        return o
-
-    # segments along the NW face in u (SW -> NE), with their v offset
-    segs = [(-28.61, -26.09, 2.30, "corner"), (-26.09, -25.87, 2.50, None), (-25.87, -20.91, 3.82, "portal"),
-            (-20.91, -20.71, 2.50, None), (-20.71, -18.27, 2.30, "pier"), (-18.27, -16.04, 2.50, "bay"),
-            (-16.04, -15.02, 2.30, None), (-15.02, -12.79, 2.50, "bay"), (-12.79, -11.77, 2.30, None),
-            (-11.77, -9.54, 2.50, "bay"), (-9.54, -8.53, 2.30, None), (-8.53, -6.29, 2.50, "bay"),
-            (-6.29, -3.76, 2.30, "pier")]
-    # facade is walked NE -> SW so the outward normal faces the mall: reverse each segment
-    for (u0, u1, v, kind) in segs:
-        A, B = uv(u1, v), uv(u0, v)
-        L = u1 - u0
-        if kind == "portal":
-            gw_portal(mb, uv(u1, 2.30), uv(u0, 2.30), v)
-            continue
-        ex = []
-        if kind == "bay":
-            ex = [(o[0] - u0, o[1] - u0, *o[2:]) for o in bay_windows(u0, u1)]
-            ex = [(L - b, L - a, *rest) for (a, b, *rest) in ex]
-        elif kind == "corner":
-            mb.box("stone", A + (B - A).normalized() * 0.85 + (Vector((-(B - A).y, (B - A).x)).normalized() * -0.05),
-                   (B - A).normalized(), Vector((-(B - A).y, (B - A).x)).normalized() * -1, 0.8, 0.06, 0.7, 1.5)  # 2011 stone
-        facade(mb, A, B, z, None, openings_extra=ex, wall_mat="brick_gw", ignore=("g1",),
-               bands=[(0.0, 0.6, 0.06, "stone"), (4.6, 4.9, 0.10, "stone"), (10.15, 10.32, 0.08, "stone")])
-        # side returns between the 2.30 and 2.50 planes
-    for u in (-26.09, -20.71, -18.27, -16.04, -15.02, -12.79, -11.77, -9.54, -8.53, -6.29):
-        a = uv(u, 2.30)
-        mb.box("brick_gw", a, V2, U2, 0.2, 0.001, 0.0, 14.8)
-    # stone blocks on the piers at the ground-floor window heads (commons 2024 photo)
-    for (u0, u1, v, kind) in segs:
-        if v == 2.30 and kind in (None, "pier"):
-            c = (u0 + u1) / 2
-            mb.box("stone", uv(c - 0.5, v - 0.14), U2, V2, 1.0, 0.34, 3.85, 4.35)
-    # NE end (u -3.76, above the low connector), SE and SW faces
-    facade(mb, uv(-3.76, 2.30), uv(-3.76, 14.30), z, FAM["gw16"], bands=GW_BANDS16, ignore=("g1",))
-    facade(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
-    facade(mb, uv(-28.61, 2.30), uv(-28.61, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
-    # roof: eaves 16.0, ridge 19.0 on the centre line (LiDAR); equal 6.0 m bands give 45-degree hips at both ends
-    A, B = Vector(uv(-3.76, 2.30)), Vector(uv(-28.61, 2.30))
-    q = [Vector(uv(-28.61, 2.30)), Vector(uv(-3.76, 2.30)), Vector(uv(-3.76, 14.30)), Vector(uv(-28.61, 14.30))]
-    hip_roof(mb, q, 16.0, [6.0] * 4, 19.0, "tile_gw", "tile_gw", over=0.6)
-
-
-def gw_portal(mb, A, B, v_door):
-    """Gatewood portal bay (M02/M03/M12), walked NE -> SW: limestone arch (square piers with banding, spring cap,
-    lintel, voussoir ring, projecting keystone, brick tympanum) over a recessed glazed entry, a glazed side entry
-    SW of the arch, a continuous stone sill and two windows on each upper floor."""
-    A, B = Vector(A), Vector(B)
-    L = (B - A).length
-    t = (B - A) / L
-    out = Vector((t.y, -t.x))
-    inw = -out
-    rec = v_door - 2.30
-    La = 3.7                   # arch part (NE); the rest is the side entry
-    pw = 0.62
-    zs = 3.7
-    r_in, r_out = La / 2 - pw, La / 2 - 0.02
-    zc = zs + 0.28
-    ztop = zc + r_out + 0.25
-    D = A + inw * rec
-    # recess: back wall with entry glazing, side returns, soffit
-    for a_ in (0.0, L - 0.001):
-        mb.box("brick_gw", A + t * a_, t, inw, 0.001, rec, 0.0, 4.2)
-    mb.box("brick_gw", D, t, inw, L, 0.3, 4.2, ztop)
-    window(mb, D, t, out, pw + 0.1, La - pw - 0.1, 0.06, 3.6, 2, 0.72, inset=0.05, glass="door_glass")
-    mb.box("brick_gw", D, t, inw, pw + 0.1, 0.3, 0.0, 4.2)
-    mb.box("brick_gw", D + t * (La - pw - 0.1), t, inw, pw + 0.2, 0.3, 0.0, 4.2)
-    window(mb, D, t, out, La + 0.1, L - 0.1, 0.06, 4.0, 1, 0.72, inset=0.05, glass="door_glass")  # side entry
-    mb.box("stone", A, t, inw, L, rec, 4.2, 4.32)
-    # piers
-    for a_ in (0.0, La - pw):
-        mb.box("stone", A + t * a_, t, out, pw, 0.5, 0.0, zs)
-        mb.box("stone", A + t * (a_ - 0.05), t, out, pw + 0.1, 0.58, 0.0, 0.45)
-        mb.box("stone", A + t * (a_ - 0.07), t, out, pw + 0.14, 0.62, zs, zs + 0.28)
-        for zb_ in (1.4, 2.5):
-            mb.box("stone", A + t * (a_ - 0.03), t, out, pw + 0.06, 0.55, zb_, zb_ + 0.1)
-    mb.box("stone", A + t * pw, t, out, La - 2 * pw, 0.42, zs, zs + 0.4)  # lintel
-    C = A + t * (La / 2)
-    n = 16
-    for i in range(n):
-        a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
-        p = [(C + t * (r * math.cos(a)), zc + r * math.sin(a)) for (r, a) in ((r_in, a0), (r_out, a0), (r_out, a1), (r_in, a1))]
-        qf = [Vector((pp.x + out.x * 0.48, pp.y + out.y * 0.48, z)) for pp, z in p]
-        qb = [Vector((pp.x, pp.y, z)) for pp, z in p]
-        mb.poly("stone", qf[::-1])
-        for k in range(4):
-            mb.poly("stone", [qf[k], qb[k], qb[(k + 1) % 4], qf[(k + 1) % 4]])
-    mb.box("stone", C - t * 0.3, t, out, 0.6, 0.62, zc + r_in - 0.12, zc + r_out + 0.2)  # keystone
-    tym = [Vector((C.x + t.x * r_in * math.cos(math.pi * i / n) + out.x * 0.1,
-                   C.y + t.y * r_in * math.cos(math.pi * i / n) + out.y * 0.1, zc + r_in * math.sin(math.pi * i / n)))
-           for i in range(n + 1)]
-    mb.poly("brick_gw", tym[::-1])
-    mb.box("brick_gw", C - t * r_in, t, out, 2 * r_in, 0.1, zs + 0.4, zc)
-    # front wall: spandrels beside the ring, brick over the side entry, then the two upper floors
-    spand = [Vector((A.x, A.y, zc)), Vector((A.x, A.y, ztop)), Vector(((A + t * La).x, (A + t * La).y, ztop)),
-             Vector(((A + t * La).x, (A + t * La).y, zc))]
-    spand += [Vector(((C + t * (r_out * math.cos(math.pi * i / n))).x, (C + t * (r_out * math.cos(math.pi * i / n))).y,
-                      zc + r_out * math.sin(math.pi * i / n))) for i in range(1, n)]
-    mb.poly("brick_gw", spand[::-1])
-    mb.box("brick_gw", A + t * La, t, inw, L - La, WALL_T, 4.2, ztop)
-    c1, c2 = L / 2 - 1.18, L / 2 + 1.18
-    holes = [(c1 - 0.75, c1 + 0.75, 6.75, 9.4), (c2 - 0.75, c2 + 0.75, 6.75, 9.4),
-             (c1 - 0.7, c1 + 0.7, 10.6, 13.0), (c2 - 0.7, c2 + 0.7, 10.6, 13.0)]
-    for (a_, b_, za, zb) in rect_fill(0.0, L, ztop, 16.0, holes):
-        mb.box("brick_gw", A + t * a_, t, inw, b_ - a_, WALL_T, za, zb)
-    for (a_, b_, za, zb) in holes:
-        window(mb, A, t, out, a_, b_, za, zb, 2 if zb < 10 else 1, 0.75 if zb < 10 else None)
-    mb.box("stone", A + t * 0.05 + out * 0.04, t, inw, L - 0.1, 0.3, 6.45, 6.66)   # continuous floor-2 sill
-    mb.box("stone", A + t * 0.0, t, out, L, 0.1, 10.15, 10.32)
 
 
 def up(mb, mat, pts):
@@ -887,71 +489,6 @@ def build_quad_block(mb, poly, z, fam, bands, roof):
     for i in range(len(P)):
         facade(mb, P[i], P[(i + 1) % len(P)], z, fam, bands=bands)
     roof([Vector(p) for p in P])
-
-
-def build_gatewood(mb):
-    build_g1(mb)
-    # west wing: GIS north-south west wall, other walls on the courtyard block's 45-degree frame; eave 15.8
-    g2 = ccw([tuple(p) for p in VOL["g2_west"]])
-    build_quad_block(mb, g2, 15.8, FAM["gw16"], GW_BANDS16, lambda P: roof_g2(mb, P))
-    # courtyard block: rectangle at 45 deg to the 1932 bar, GIS south entrance recess, eave 20.0, equal 6.5 m hip
-    # bands rising straight to the 23.0 light-well rim, sunken well floor 17.8
-    g3 = ccw([tuple(p) for p in VOL["g3_court"]])
-    S = [Vector(p) for p in VOL["g3_south"]]
-    fam = FAM["gw20"]
-    facade(mb, S[0], S[1], 20.0, fam, bands=GW_BANDS20, ignore=("g3",))
-    facade(mb, S[1], S[2], 20.0, None, wall_mat="brick_gw", bands=GW_BANDS20, ignore=("g3",))
-    # recessed south entrance: storefront glazing across the recess on the ground floor
-    rec_ops = [(0.5, 6.9, 0.0, 4.3, 5, 0.7, "door_glass")]
-    facade(mb, S[2], S[3], 20.0, dict(fam, rows=fam["rows"][1:]), openings_extra=rec_ops, bands=GW_BANDS20, ignore=("g3",))
-    facade(mb, S[3], S[4], 20.0, None, wall_mat="brick_gw", bands=GW_BANDS20, ignore=("g3",))
-    facade(mb, S[4], S[5], 20.0, fam, bands=GW_BANDS20, ignore=("g3",))
-    P = [Vector(p) for p in g3]
-    for i in range(4):
-        a, b = P[i], P[(i + 1) % 4]
-        if a.y < -25 and b.y < -25:
-            continue  # south edge handled above
-        facade(mb, a, b, 20.0, fam, bands=GW_BANDS20)
-    hip_roof(mb, P, 20.0, [6.5] * 4, 23.0, "tile_gw", "memb_white", over=0.6, well=([6.5] * 4, 23.0, 17.8))
-    # low connector (12.7) and east service block (17.8)
-    for poly in VOL["gw_low"]:
-        P = ccw([tuple(p) for p in poly])
-        for i in range(len(P)):
-            facade(mb, P[i], P[(i + 1) % len(P)], 13.3, FAM["gw13"], bands=GW_BANDS16[:2])
-        flat(mb, "memb_white", P, 12.7)
-        coping(mb, P, 13.3)
-    for poly in VOL["gw_east"]:
-        P = ccw([tuple(p) for p in poly])
-        for i in range(len(P)):
-            # short GIS steps on the south face still carry one window bay each (finer pitch, small end piers)
-            facade(mb, P[i], P[(i + 1) % len(P)], 19.2, dict(FAM["gw18"], end=0.45, pitch=2.9),
-                   bands=GW_BANDS16)
-        flat(mb, "memb_white", P, 17.8)
-        coping(mb, P, 19.2)
-    # brick rooftop enclosure on the east service block (LiDAR parapet 21.7, roof 21.0; aligned with the 1932 axis)
-    q = [uv(18.0, 43.0), uv(23.2, 43.0), uv(23.2, 52.6), uv(18.0, 52.6)]
-    for i in range(4):
-        facade(mb, q[i], q[(i + 1) % 4], 21.7, None, wall_mat="brick_gw", z_bottom=17.8)
-    flat(mb, "memb_white", [(p.x, p.y) for p in inset_poly([Vector(p) for p in q], [0.3] * 4)], 21.0)
-    coping(mb, q, 21.75)
-    for k in range(2):  # louvres (M13 shows dark openings on the enclosure)
-        mb.box("metal_dark", uv(18.6 + k * 2.5, 43.0), U2, -V2, 1.6, 0.04, 18.6, 19.8)
-    # ribbed metal-clad box parallel to the 1932 bar (M13; LiDAR 16.3 zone u 10.2-23, v 30.4-36.8)
-    q = [uv(10.8, 31.0), uv(23.0, 31.0), uv(23.0, 36.8), uv(10.8, 36.8)]
-    for i in range(4):
-        facade(mb, q[i], q[(i + 1) % 4], 15.6, None, wall_mat="metal_panel", z_bottom=12.7)
-    a, b, c, d = [Vector((p.x, p.y, 15.6)) for p in q]
-    r0, r1 = Vector((*uv(10.8, 33.9), 16.4)), Vector((*uv(23.0, 33.9), 16.4))
-    mb.poly("metal_panel", [a, b, r1, r0])
-    mb.poly("metal_panel", [c, d, r0, r1])
-    mb.poly("metal_panel", [d, a, r0])
-    mb.poly("metal_panel", [b, c, r1])
-    for k in range(1, 21):
-        mb.box("metal_dark", uv(10.8 + k * 0.6, 31.0), U2, -V2, 0.04, 0.03, 13.0, 15.5)
-    for c in ((3.6, -13.6), (4.6, -15.4)):  # exhaust stacks (LiDAR 23.3)
-        cyl(mb, "metal_panel", c, 0.42, 17.8, 23.3)
-    build_side_entry(mb)
-    build_dock(mb)
 
 
 def build_side_entry(mb):
@@ -1109,47 +646,1860 @@ def build_1942(mb):
         mb.box("metal_panel", c - U2 * 0.45 - V2 * 0.45, U2, V2, 0.9, 0.9, 7.92, 8.4)
 
 
-def build_rail(mb):
-    """Detached two-storey block SW of the 1929 wing (user direction: part of ME; GIS FID 107, 1926 American Railway
-    Building). LiDAR: flat roof 9.15, parapet 9.65, cornice line about 8.2. The SE entrance follows the 2025 Exponent
-    photo: dark-framed glass storefront between brick piers on limestone bases, limestone lintel; it is centred on
-    the SE face as the aerial suggests. Window bays are estimated."""
-    P = ccw([tuple(p) for p in VOL["rail"]])
-    P = [Vector(p) for p in P]
-    bands = [(0.0, 0.9, 0.06, "stone"), (4.4, 4.6, 0.08, "stone"), (8.0, 8.25, 0.45, "stone")]
+# ---------------------------------------------------------------- main
+
+
+# ======================================================================== r03 overrides: exterior
+# Appended by audit/mechanical_engineering/second_pass/tools/assemble_r03.py after the Rossen local r5 base.
+# Every top-level name defined again in this section replaces the r5 definition (the assembler removes the
+# earlier copy), so the code below is the authoritative r03 exterior.
+BAR_DEG = math.degrees(math.atan2(U2.y, U2.x))
+TEXTS = []  # (name, body, size, (x, y, z), heading, material key) created in main()
+
+
+def glass_mat(name, tint, refl=(0.9, 0.92, 0.95), rough=0.03, add=0.10, dark=(0.06, 0.08, 0.10)):
+    """Daylight glazing: Fresnel-weighted mix of a lightly tinted transparent BSDF and a sharp glossy reflection,
+    so a lit interior reads faintly through the glass (brief 1.5 'through the glazing')."""
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (*tint, 1)
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gl.inputs["Color"].default_value = (*refl, 1)
+    gl.inputs["Roughness"].default_value = rough
+    fr = nt.nodes.new("ShaderNodeFresnel")
+    fr.inputs["IOR"].default_value = 1.52
+    ad = nt.nodes.new("ShaderNodeMath")
+    ad.operation = "ADD"
+    ad.use_clamp = True
+    ad.inputs[1].default_value = add
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(fr.outputs[0], ad.inputs[0])
+    nt.links.new(ad.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(gl.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    m.diffuse_color = (*dark, 1)
+    return m
+
+
+def noise_mat(name, c1, c2, scale, rough):
+    """Speckled floor finish (terrazzo, vinyl, carpet, concrete): noise between two colours on metre UVs."""
+    m, nt, b = principled(name, c1, rough=rough, spec=0.35)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale
+    nz.inputs["Detail"].default_value = 3.0
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].position = 0.38
+    cr.color_ramp.elements[0].color = (*c1, 1)
+    cr.color_ramp.elements[1].position = 0.62
+    cr.color_ramp.elements[1].color = (*c2, 1)
+    nt.links.new(tc.outputs["UV"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Base Color"])
+    m.diffuse_color = (*[(x + y) / 2 for x, y in zip(c1, c2)], 1)
+    return m
+
+
+def ceiling_tile(name, rot_deg, c=(0.80, 0.80, 0.78), line=(0.50, 0.50, 0.49), size=0.6):
+    """Suspended acoustic ceiling: 0.6 m tile grid rotated onto the wing's axes."""
+    m, nt, b = principled(name, c, rough=0.9, spec=0.1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(rot_deg))
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    br.offset = 0.0
+    br.inputs["Scale"].default_value = 1.0
+    br.inputs["Brick Width"].default_value = size
+    br.inputs["Row Height"].default_value = size
+    br.inputs["Mortar Size"].default_value = 0.012
+    br.inputs["Color1"].default_value = (*c, 1)
+    br.inputs["Color2"].default_value = (*[x * 0.97 for x in c], 1)
+    br.inputs["Mortar"].default_value = (*line, 1)
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
+    nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def emit(name, color=(1.0, 0.96, 0.88), strength=1.0):
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (*color, 1)
+    e.inputs["Strength"].default_value = strength
+    nt.links.new(e.outputs[0], out.inputs[0])
+    m.diffuse_color = (*color, 1)
+    return m
+
+
+def mats():
+    M = {}
+    # old wings: darker variegated red-brown with light mortar (M01, M11, NE-corner study photo)
+    M["brick_old"] = brick(PFX + "Brick_1930s_RedBrown", (0.19, 0.06, 0.038), (0.14, 0.045, 0.03), (0.42, 0.39, 0.34))
+    # Gatewood: brighter orange-red blend (M02 daylight, M12); soldier-course heads over the windows
+    M["brick_gw"] = brick(PFX + "Brick_Gatewood_Red", (0.27, 0.075, 0.04), (0.20, 0.055, 0.032), (0.46, 0.43, 0.38))
+    M["brick_soldier"] = brick(PFX + "Brick_Gatewood_Soldier_Course", (0.25, 0.07, 0.038), (0.20, 0.055, 0.032),
+                               (0.46, 0.43, 0.38), rot=math.radians(90))
+    M["brick_pat"] = brick(PFX + "Brick_Patterned_Panel", (0.13, 0.042, 0.028), (0.24, 0.08, 0.05), (0.40, 0.37, 0.32),
+                           w=0.2032, h=0.0677, bump=0.6, rot=math.radians(45))
+    # the 1932 court facade kept inside the Gatewood atrium is painted (atrium photos)
+    M["brick_paint"] = brick(PFX + "Brick_Painted_Atrium_Wall", (0.60, 0.53, 0.42), (0.56, 0.49, 0.39),
+                             (0.64, 0.59, 0.50), bump=0.12)
+    M["stone"] = principled(PFX + "Limestone_Smooth", (0.50, 0.42, 0.30), rough=0.8, spec=0.2)[0]
+    M["stone_old"] = principled(PFX + "Limestone_Weathered_Carved", (0.40, 0.34, 0.25), rough=0.9, spec=0.15)[0]
+    M["copper"] = principled(PFX + "Copper_Patina_Gutter", (0.20, 0.31, 0.25), rough=0.6, metal=0.3)[0]
+    M["frame"] = principled(PFX + "Window_Frame_DarkBronze", (0.035, 0.03, 0.025), rough=0.45, metal=0.5)[0]
+    M["glass"] = glass_mat(PFX + "Glass_Clear_Window", (0.80, 0.84, 0.86))
+    M["glass_dark"] = principled(PFX + "Glass_Dark_Basement", (0.05, 0.07, 0.09), rough=0.06, metal=0.4)[0]
+    M["door_glass"] = glass_mat(PFX + "Entry_Glass_Warm", (0.82, 0.80, 0.74), refl=(0.9, 0.88, 0.84))
+    M["rail_glass"] = glass_mat(PFX + "Int_Balcony_Glass", (0.86, 0.90, 0.88), add=0.06)
+    M["glassblock"] = principled(PFX + "Glass_Block", (0.30, 0.36, 0.38), rough=0.35, spec=0.6)[0]
+    M["tile_old"] = tile(PFX + "Roof_Tile_1932", (0.28, 0.055, 0.035), (0.24, 0.045, 0.03))
+    M["tile_gw"] = tile(PFX + "Roof_Tile_Gatewood", (0.30, 0.07, 0.04), (0.26, 0.06, 0.035))
+    M["memb_dark"] = principled(PFX + "Roof_Membrane_Dark", (0.10, 0.105, 0.11), rough=0.9)[0]
+    M["memb_gray"] = principled(PFX + "Roof_Membrane_Gray", (0.30, 0.30, 0.29), rough=0.9)[0]
+    M["memb_white"] = principled(PFX + "Roof_Membrane_White", (0.72, 0.72, 0.70), rough=0.85)[0]
+    M["metal_dark"] = principled(PFX + "Eave_Gutter_Dark", (0.06, 0.06, 0.055), rough=0.4, metal=0.6)[0]
+    M["metal_panel"] = principled(PFX + "Rooftop_Metal_Panel", (0.55, 0.57, 0.58), rough=0.4, metal=0.6)[0]
+    M["vent"] = principled(PFX + "Roof_Vent_Terracotta", (0.33, 0.10, 0.06), rough=0.6)[0]
+    M["letter"] = principled(PFX + "Engraved_Lettering", (0.30, 0.28, 0.23), rough=0.9)[0]
+    M["bronze"] = principled(PFX + "Bronze_Lettering", (0.30, 0.18, 0.08), rough=0.35, metal=0.85)[0]
+    M["bronze_dark"] = principled(PFX + "Bronze_Plaque", (0.10, 0.065, 0.035), rough=0.4, metal=0.8)[0]
+    # ---- interior finishes (atrium, lab and classroom photos; see interior_layout.md)
+    M["int_wall"] = principled(PFX + "Int_Wall_Cream_Plaster", (0.72, 0.68, 0.58), rough=0.85, spec=0.2)[0]
+    M["int_wall_gw"] = principled(PFX + "Int_Wall_Gatewood_Beige", (0.70, 0.62, 0.50), rough=0.85, spec=0.2)[0]
+    M["int_white"] = principled(PFX + "Int_Wall_Lab_White", (0.80, 0.80, 0.78), rough=0.85, spec=0.2)[0]
+    M["wainscot"] = principled(PFX + "Int_Wainscot_GrayGreen", (0.25, 0.30, 0.26), rough=0.45, spec=0.4)[0]
+    M["terrazzo"] = noise_mat(PFX + "Int_Floor_Terrazzo", (0.52, 0.50, 0.46), (0.74, 0.72, 0.67), 38.0, 0.35)
+    M["vinyl"] = noise_mat(PFX + "Int_Floor_Vinyl_Speckled", (0.48, 0.48, 0.47), (0.62, 0.62, 0.60), 60.0, 0.5)
+    M["carpet"] = noise_mat(PFX + "Int_Floor_Carpet_Gray", (0.24, 0.24, 0.26), (0.31, 0.31, 0.33), 90.0, 1.0)
+    M["concrete"] = noise_mat(PFX + "Int_Floor_Sealed_Concrete", (0.40, 0.39, 0.37), (0.50, 0.49, 0.46), 6.0, 0.7)
+    M["ceil_bar"] = ceiling_tile(PFX + "Int_Ceiling_Tile_Bar_Axis", -BAR_DEG)
+    M["ceil_g3"] = ceiling_tile(PFX + "Int_Ceiling_Tile_Court_Axis", -BAR_DEG - 45.0)
+    M["plaster_ceil"] = principled(PFX + "Int_Ceiling_Plaster", (0.80, 0.79, 0.76), rough=0.9, spec=0.1)[0]
+    M["wood"] = principled(PFX + "Int_Wood_Handrail", (0.33, 0.19, 0.09), rough=0.45, spec=0.4)[0]
+    M["column"] = principled(PFX + "Int_Column_DarkBrown", (0.13, 0.075, 0.045), rough=0.4, spec=0.4)[0]
+    M["metal_rail"] = principled(PFX + "Int_Metal_Rail", (0.09, 0.09, 0.09), rough=0.35, metal=0.7)[0]
+    M["int_light"] = emit(PFX + "Int_Ceiling_Light_Panel", (1.0, 0.96, 0.88), 1.0)
+    M["desk"] = principled(PFX + "Int_Desk_Top", (0.55, 0.45, 0.32), rough=0.5)[0]
+    M["furn_dark"] = principled(PFX + "Int_Furniture_Dark_Base", (0.10, 0.10, 0.10), rough=0.6, metal=0.3)[0]
+    M["chair"] = principled(PFX + "Int_Chair_Black", (0.03, 0.03, 0.03), rough=0.6)[0]
+    M["lab_top"] = principled(PFX + "Int_Lab_Bench_Wood_Top", (0.45, 0.30, 0.16), rough=0.5)[0]
+    M["lab_base"] = principled(PFX + "Int_Lab_Bench_Steel", (0.45, 0.47, 0.46), rough=0.45, metal=0.5)[0]
+    M["machine"] = principled(PFX + "Int_Machine_Tool_Green", (0.30, 0.38, 0.33), rough=0.5, metal=0.3)[0]
+    M["board"] = principled(PFX + "Int_Whiteboard", (0.88, 0.88, 0.88), rough=0.2, spec=0.5)[0]
+    M["sofa"] = principled(PFX + "Int_Leather_Sofa", (0.20, 0.10, 0.05), rough=0.45)[0]
+    M["clock_face"] = principled(PFX + "Int_Clock_Face", (0.90, 0.90, 0.88), rough=0.3)[0]
+    M["door"] = principled(PFX + "Int_Door_Wood", (0.40, 0.25, 0.12), rough=0.5)[0]
+    return M
+
+
+# ---------------------------------------------------------------- mesh accumulation (r03: per-face materials)
+class MB:
+    """Accumulates polygons per material; vertical faces get metre-scaled planar UVs, slopes get slope UVs.
+    r03: box(..., fm={face key: material}) gives single faces (e.g. the inner wall face 'f2') another material."""
+
+    def __init__(self):
+        self.parts = {}
+
+    def poly(self, mat, pts):
+        self.parts.setdefault(mat, []).append([Vector(p) for p in pts])
+
+    def box(self, mat, origin, ax, ay, sx, sy, z0, z1, skip=(), fm=None):
+        o = Vector((origin[0], origin[1]))
+        a = Vector((ax[0], ax[1])) * sx
+        b = Vector((ay[0], ay[1])) * sy
+        c = [o, o + a, o + a + b, o + b]
+        if a.cross(b) < 0:
+            c = [o, o + b, o + a + b, o + a]
+        lo = [Vector((p.x, p.y, z0)) for p in c]
+        hi = [Vector((p.x, p.y, z1)) for p in c]
+        faces = {"bottom": [lo[0], lo[3], lo[2], lo[1]], "top": [hi[0], hi[1], hi[2], hi[3]],
+                 "f0": [lo[0], lo[1], hi[1], hi[0]], "f1": [lo[1], lo[2], hi[2], hi[1]],
+                 "f2": [lo[2], lo[3], hi[3], hi[2]], "f3": [lo[3], lo[0], hi[0], hi[3]]}
+        for k, f in faces.items():
+            if k not in skip:
+                self.poly((fm or {}).get(k, mat), f)
+
+    def build(self, name, M, parent):
+        objs = []
+        for mat, polys in self.parts.items():
+            bm = bmesh.new()
+            uvl = bm.loops.layers.uv.new("UVMap")
+            for q in polys:
+                n = Vector((0, 0, 0))
+                for i in range(len(q)):
+                    n += q[i].cross(q[(i + 1) % len(q)])
+                if n.length < 1e-9:
+                    continue
+                try:
+                    f = bm.faces.new([bm.verts.new(p) for p in q])
+                except ValueError:
+                    continue
+                n.normalize()
+                if abs(n.z) > 0.97:
+                    for l in f.loops:
+                        l[uvl].uv = (l.vert.co.x, l.vert.co.y)
+                elif abs(n.z) > 0.08:
+                    h = Vector((n.x, n.y, 0)).normalized()
+                    t = Vector((-h.y, h.x, 0))
+                    s = t.cross(n).normalized()  # up-slope direction
+                    for l in f.loops:
+                        l[uvl].uv = (l.vert.co.dot(t), l.vert.co.dot(s))
+                else:
+                    t = Vector((-n.y, n.x, 0)).normalized()
+                    for l in f.loops:
+                        l[uvl].uv = (l.vert.co.dot(t), l.vert.co.z)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0005)
+            me = bpy.data.meshes.new(f"{name}_{mat}")
+            bm.to_mesh(me)
+            bm.free()
+            me.materials.append(M[mat])
+            ob = bpy.data.objects.new(f"{name}_{mat}", me)
+            bpy.data.collections[COLL].objects.link(ob)
+            ob.parent = parent
+            objs.append(ob)
+        self.parts = {}
+        return objs
+
+
+# ---------------------------------------------------------------- facade families (r03 re-measured)
+# rows: (label, sill z, head z, width, vertical mullions, transom fraction(s) or None[, glass material])
+FAM = {
+    # 1932 bar: basement row under the stone water table, two tall floors of three-transom sash pairs, short top
+    # floor; sills/heads re-measured on the ruler-scaled 2015 NE-corner photo and the 2015 study sections (r03)
+    "old": dict(pitch=3.49, end=1.7, mat="brick_old",
+                rows=[("b", 0.4, 2.25, 1.6, 1, [0.5]), ("1", 4.3, 7.2, 1.75, 1, [0.25, 0.5, 0.75]),
+                      ("2", 8.75, 11.45, 1.75, 1, [0.25, 0.5, 0.75]), ("3", 13.15, 15.05, 1.5, 1, [0.5])],
+                pier=(0.55, 0.10, 3.4, 15.45)),
+    # Gatewood: tall floor-1 windows, blank band at the high-bay labs, floor-2 and floor-3 rows (2024 photos)
+    "gw16": dict(pitch=3.25, end=1.2, mat="brick_gw", heads="brick_soldier",
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
+                       ("3", 13.25, 15.35, 1.5, 1, [0.5])], pier=(1.02, 0.12, 0.6, 15.6)),
+    "gw20": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
+                       ("3", 13.25, 15.35, 1.5, 1, [0.5]), ("4", 16.7, 18.9, 1.5, 1, [0.5])],
+                 pier=(1.0, 0.12, 0.6, 19.35)),
+    "gw18": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75]),
+                       ("3", 13.25, 15.35, 1.5, 1, [0.5])], pier=(1.0, 0.12, 0.6, 15.6)),
+    "gw13": dict(pitch=3.4, end=1.4, mat="brick_gw", heads="brick_soldier",
+                 rows=[("1", 0.6, 3.8, 1.2, 1, [0.8]), ("2", 8.5, 11.7, 1.6, 1, [0.25, 0.5, 0.75])],
+                 pier=(1.0, 0.12, 0.6, 12.7)),
+    # 1929 / 1942: basement rows sit below the raised ground floors (crawl space), so they get dark glass
+    "1929": dict(pitch=4.5, end=1.4, mat="brick_old",
+                 rows=[("b", 0.3, 1.1, 2.3, 2, None, "glass_dark"), ("1", 1.9, 4.6, 2.6, 3, 0.7),
+                       ("2", 5.4, 8.1, 2.6, 3, 0.7), ("3", 8.9, 11.3, 2.6, 3, 0.7)],
+                 pier=(0.8, 0.12, 1.4, 12.4)),
+    "1942": dict(pitch=3.4, end=1.3, mat="brick_old",
+                 rows=[("b", 0.3, 1.0, 1.7, 1, None, "glass_dark"), ("1", 1.7, 4.2, 2.0, 1, 0.7),
+                       ("2", 4.9, 7.2, 2.0, 1, 0.7)], pier=(0.5, 0.08, 1.3, 7.6)),
+}
+# Gatewood bands: stone base, floor-3 stringcourse, brick eave frieze (the r5 4.6/10.15 courses are not in the photos)
+GW_BANDS16 = [(0.0, 0.6, 0.06, "stone"), (12.95, 13.25, 0.18, "stone"), (15.5, 15.75, 0.06, "brick_gw")]
+GW_BANDS20 = [(0.0, 0.6, 0.06, "stone"), (12.95, 13.25, 0.18, "stone"), (16.45, 16.7, 0.10, "stone"),
+              (19.35, 19.6, 0.06, "brick_gw")]
+INNER = {"brick_old": "int_wall", "brick_gw": "int_wall_gw", "brick_paint": "int_wall"}
+
+
+def window(mb, A, t, out, u0, u1, za, zb, nm, transom, inset=0.2, glass="glass"):
+    inw = -out
+    mb.box(glass, A + t * u0 + inw * inset, t, inw, u1 - u0, 0.04, za, zb)
+    p = A + inw * (inset - 0.06)
+    fw = 0.07
+    mb.box("frame", p + t * u0, t, inw, fw, 0.06, za, zb)
+    mb.box("frame", p + t * (u1 - fw), t, inw, fw, 0.06, za, zb)
+    mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, za, za + fw)
+    mb.box("frame", p + t * u0, t, inw, u1 - u0, 0.06, zb - fw, zb)
+    w = u1 - u0
+    for k in range(1, nm + 1):
+        uu = u0 + w * k / (nm + 1) - 0.03
+        mb.box("frame", p + t * uu, t, inw, 0.06, 0.06, za, zb)
+    for tr in (transom if isinstance(transom, (list, tuple)) else ([transom] if transom else [])):
+        zt = za + (zb - za) * tr
+        mb.box("frame", p + t * u0, t, inw, w, 0.06, zt, zt + 0.06)
+    if za >= 0.5:  # stone sill (doors at grade get none, so nothing drops below z = 0)
+        mb.box("stone", A + t * (u0 - 0.08) + out * 0.06, t, inw, w + 0.16, 0.3, za - 0.10, za + 0.03)
+
+
+def facade(mb, A, B, z_top, fam, openings_extra=(), skip_bay=lambda i, u: False, mat=None, piers=True,
+           wall_mat=None, bands=(), z_bottom=0.0, ignore=(), gaps=(), gaps_z=8.0, skip_row=lambda uc, lab: False,
+           heads=None, inner="auto"):
+    """Exterior wall from A to B (counter-clockwise polygon edge => outward is to the right of A->B).
+    gaps: (u0, u1) spans along the wall with no piers, and no bands below gaps_z (entrance surrounds).
+    r03: a row may carry a 7th element (glass material key, or 'void'); the inner wall face gets the interior
+    finish (INNER); heads=<material> (or fam['heads']) adds a soldier course over every clear-glazed window."""
+    A, B = Vector(A), Vector(B)
+    d = B - A
+    L = d.length
+    if L < 0.4:
+        return
+    t = d / L
+    out = Vector((t.y, -t.x))
+    wm = wall_mat or fam["mat"]
+    im = INNER.get(wm) if inner == "auto" else inner
+    fm = {"f2": im} if im else None
+    hd = heads or (fam.get("heads") if fam is not None else None)
+    holes = []
+    if fam is not None:
+        centers, pitch = bays(L, fam)
+        for i, uc in enumerate(centers):
+            if skip_bay(i, uc):
+                continue
+            for row in fam["rows"]:
+                lab, za, zb, w, nm, tr = row[:6]
+                if zb > z_top - 0.4 or skip_row(uc, lab):
+                    continue
+                holes.append((uc - w / 2, uc + w / 2, za, zb, nm, tr) + tuple(row[6:7]))
+    for o in openings_extra:
+        holes.append(o)
+    for (u0, u1, cov) in runs(A, t, out, L, ignore=ignore):
+        zb0 = max(z_bottom, cov)
+        if zb0 >= z_top - 1e-3:
+            continue
+        hh = [h for h in holes if h[0] >= u0 - 1e-3 and h[1] <= u1 + 1e-3 and h[2] >= zb0 - 1e-6]
+        for (a, b, za, zb) in rect_fill(u0, u1, zb0, z_top, [h[:4] for h in hh]):
+            mb.box(wm, A + t * a, t, -out, b - a, WALL_T, za, zb, fm=fm)
+        for h in hh:
+            g = h[6] if len(h) > 6 else "glass"
+            if g == "void":
+                continue
+            window(mb, A, t, out, h[0], h[1], h[2], h[3], h[4], h[5], glass=g)
+            if hd and g == "glass":
+                mb.box(hd, A + t * (h[0] - 0.05), t, out, h[1] - h[0] + 0.1, 0.02, h[3], h[3] + 0.22)
+        if fam is not None and piers:
+            pw, pp, pz0, pz1 = fam["pier"]
+            centers, pitch = bays(L, fam)
+            edges = [c - pitch / 2 for c in centers] + ([centers[-1] + pitch / 2] if centers else [])
+            for ue in edges:
+                if any(g0 - pw / 2 <= ue <= g1 + pw / 2 for g0, g1 in gaps):
+                    continue
+                if u0 + pw / 2 <= ue <= u1 - pw / 2:
+                    z0 = max(pz0, zb0)
+                    z1 = min(pz1, z_top)
+                    if z1 > z0:
+                        mb.box(wm, A + t * (ue - pw / 2), t, out, pw, pp, z0, z1)
+        for (bz0, bz1, proj, bmat) in bands:
+            if bz0 >= zb0 and bz1 <= z_top + 0.01:
+                segs = [(u0, u1)]
+                for g0, g1 in gaps:  # bands stop at entrance surrounds
+                    if bz0 < gaps_z:
+                        segs = [s for a, b in segs for s in ((a, min(b, g0)), (max(a, g1), b)) if s[1] - s[0] > 0.01]
+                for a, b in segs:
+                    mb.box(bmat, A + t * a, t, out, b - a, proj, bz0, bz1)
+
+
+# ---------------------------------------------------------------- 1932 north wing (r03)
+def build_1932(mb):
+    poly = VOL["w1932"]  # [uv(0,0), uv(69.73,0), uv(69.73,19.55), uv(0,19.55)]
+    fam = FAM["old"]
+    L = 69.73
+    pc = 54.07  # pavilion = bays 3+4 from the NE end (u 50.58..57.56)
+    # stone base course, water table under the floor-1 sills, floor-3 sill course, brick frieze and stone cornice
+    old_bands = [(0.0, 0.3, 0.06, "stone"), (2.8, 3.4, 0.2, "stone"), (12.95, 13.1, 0.10, "stone"),
+                 (15.45, 15.8, 0.10, "brick_old"), (15.8, 16.2, 0.32, "stone")]
+    A, B = Vector(uv(L, 0)), Vector(uv(0, 0))  # NW (mall) facade walked NE -> SW
+    t = (B - A).normalized()
+    out = Vector((t.y, -t.x))
+    s_pc = L - pc
+
+    def skip(i, uc):
+        return abs(uc - s_pc) < 3.5
+
+    extra = []
+    for side in (-1, 1):  # narrow pavilion windows flanking the portal (stair hall)
+        c = s_pc + side * 2.85
+        for row in fam["rows"]:
+            extra.append((c - 0.33, c + 0.33, row[1], row[2], 0, row[5]))
+    for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, 2015 photo)
+        extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
+    extra.append((s_pc - 1.35, s_pc + 1.35, 0.0, 6.72, 0, None, "void"))  # portal opening (built separately)
+    facade(mb, A, B, 16.2, fam, openings_extra=extra, skip_bay=skip, bands=old_bands,
+           gaps=[(s_pc - 2.4, s_pc + 2.4)], gaps_z=8.0)
+    for (a, b) in ((s_pc - 3.49, s_pc - 3.22), (s_pc + 3.22, s_pc + 3.49)):  # pavilion pilasters
+        mb.box("brick_old", A + t * a, t, out, b - a, 0.18, 3.4, 15.45)
+    old_portal(mb, A + t * s_pc, t, out)
+    C = A + t * s_pc  # crest: octagonal carved stone panel, raised inner octagon and boss
+    octa(mb, "stone_old", C, t, out, 10.7, 0.78, 0.0, 0.16)
+    octa(mb, "stone_old", C, t, out, 10.7, 0.55, 0.16, 0.24)
+    octa(mb, "stone", C, t, out, 10.7, 0.2, 0.24, 0.3)
+
+    def bay_details(A_, t_, o_, uc):
+        # herringbone spandrel between floors 1 and 2 on a stone strip, framed panel lines under the floor-1
+        # sills, two-course corbelled head over the floor-2 windows (2015 NE-corner photo, ruler-scaled)
+        mb.box("brick_pat", A_ + t_ * (uc - 0.85), t_, o_, 1.7, 0.03, 7.4, 8.6)
+        mb.box("stone", A_ + t_ * (uc - 0.95), t_, o_, 1.9, 0.06, 7.3, 7.4)
+        mb.box("brick_old", A_ + t_ * (uc - 0.8), t_, o_, 1.6, 0.04, 3.48, 3.52)
+        mb.box("brick_old", A_ + t_ * (uc - 0.8), t_, o_, 1.6, 0.04, 4.10, 4.14)
+        mb.box("brick_old", A_ + t_ * (uc - 0.975), t_, o_, 1.95, 0.04, 11.55, 11.75)
+        mb.box("brick_old", A_ + t_ * (uc - 1.075), t_, o_, 2.15, 0.08, 11.75, 11.9)
+
+    centers, pitch = bays(L, fam)
+    for i, uc in enumerate(centers):
+        if not skip(i, uc):
+            bay_details(A, t, out, uc)
+    for uu in (s_pc - 3.75, s_pc + 3.75, 2.2, L - 2.2):  # copper downpipes
+        mb.box("copper", A + t * (uu - 0.08) + out * 0.05, t, out, 0.16, 0.14, 0.0, 15.6)
+    # NE end (u = L): 4 bays
+    fam_ne = dict(fam, pitch=4.0)
+    facade(mb, uv(L, 19.55), uv(L, 0), 16.2, fam_ne, bands=old_bands)
+    A2, B2 = Vector(uv(L, 19.55)), Vector(uv(L, 0))
+    t2 = (B2 - A2).normalized()
+    o2 = Vector((t2.y, -t2.x))
+    for uc in bays(19.55, fam_ne)[0]:
+        bay_details(A2, t2, o2, uc)
+    # SE face (court side): same family where it rises above neighbours
+    facade(mb, uv(0, 19.55), uv(L, 19.55), 16.2, fam, bands=old_bands)
+    # SW end (u = 0): mostly behind Gatewood; the exposed strip carries one window column (M02, M12)
+    sw_ops = [(0.55, 1.75, r[1], r[2], 1, r[5]) for r in fam["rows"]]
+    facade(mb, uv(0, 0), uv(0, 19.55), 16.2, None, openings_extra=sw_ops, wall_mat="brick_old", bands=old_bands)
+    # roof: truncated hip, eave 16.2, crest 19.0 (LiDAR), flat crown membrane, terracotta vents
+    rp = [Vector(p) for p in poly]
+    hip_roof(mb, rp, 16.25, [6.0] * 4, 19.0, "tile_old", "memb_dark", over=0.5, fascia="copper")
+    q = [uv(32.0, 12.4), uv(47.3, 12.4), uv(47.3, 19.6), uv(32.0, 19.6)]
+    for i in range(4):
+        facade(mb, q[i], q[(i + 1) % 4], 19.35, None, wall_mat="brick_old", z_bottom=16.2)
+    flat(mb, "memb_dark", q, 19.35)
+    coping(mb, q, 19.45)
+    q = [uv(42.0, 19.6), uv(47.3, 19.6), uv(47.3, 23.6), uv(42.0, 23.6)]
+    for i in range(4):
+        facade(mb, q[i], q[(i + 1) % 4], 19.8, None, wall_mat="brick_old", z_bottom=11.7)
+    flat(mb, "memb_dark", q, 19.8)
+    coping(mb, q, 19.9)
+    for u in (11.0, 23.0, 37.0, 49.5, 55.5):
+        c = uv(u, 10.6)
+        cyl(mb, "vent", c, 0.42, 18.95, 19.75)
+        cyl(mb, "vent", c, 0.55, 19.75, 19.9)
+
+
+# ---------------------------------------------------------------- Gatewood (r03)
+def build_g1(mb):
+    """Gatewood mall wing: NW face uses the GIS pilaster rhythm (piers at v=2.30, bays at v=2.50). r03: Gatewood
+    bands, soldier-course heads, stone caps on the narrow piers and bands on the wide piers, returns to the eave."""
+    fam = FAM["gw16"]
+    z = 16.0
+    rows = fam["rows"]
+
+    def bay_windows(u0, u1):
+        c = (u0 + u1) / 2
+        return [(c - r[3] / 2, c + r[3] / 2, r[1], r[2], r[4], r[5]) for r in rows]
+
+    segs = [(-28.61, -26.09, 2.30, "corner"), (-26.09, -25.87, 2.50, None), (-25.87, -20.91, 3.82, "portal"),
+            (-20.91, -20.71, 2.50, None), (-20.71, -18.27, 2.30, "pier"), (-18.27, -16.04, 2.50, "bay"),
+            (-16.04, -15.02, 2.30, None), (-15.02, -12.79, 2.50, "bay"), (-12.79, -11.77, 2.30, None),
+            (-11.77, -9.54, 2.50, "bay"), (-9.54, -8.53, 2.30, None), (-8.53, -6.29, 2.50, "bay"),
+            (-6.29, -3.76, 2.30, "pier")]
+    for (u0, u1, v, kind) in segs:
+        A, B = uv(u1, v), uv(u0, v)
+        L = u1 - u0
+        if kind == "portal":
+            gw_portal(mb, uv(u1, 2.30), uv(u0, 2.30), v)
+            continue
+        ex = []
+        if kind == "bay":
+            ex = [(o[0] - u0, o[1] - u0, *o[2:]) for o in bay_windows(u0, u1)]
+            ex = [(L - b, L - a, *rest) for (a, b, *rest) in ex]
+        elif kind == "corner":
+            mb.box("stone", A + (B - A).normalized() * 0.85 + (Vector((-(B - A).y, (B - A).x)).normalized() * -0.05),
+                   (B - A).normalized(), Vector((-(B - A).y, (B - A).x)).normalized() * -1, 0.8, 0.06, 0.7, 1.5)
+        facade(mb, A, B, z, None, openings_extra=ex, wall_mat="brick_gw", ignore=("g1",), bands=GW_BANDS16,
+               heads="brick_soldier")
+        if v == 2.30 and kind is None:  # stone caps on the narrow piers (2024 Commons photo)
+            c = (u0 + u1) / 2
+            mb.box("stone", uv(c - 0.55, v - 0.12), U2, V2, 1.1, 0.32, 3.1, 3.6)
+        elif kind in ("pier", "corner"):
+            mb.box("stone", uv(u0, v - 0.08), U2, V2, u1 - u0, 0.28, 3.4, 4.0)
+    for u in (-26.09, -20.71, -18.27, -16.04, -15.02, -12.79, -11.77, -9.54, -8.53, -6.29):
+        mb.box("brick_gw", uv(u, 2.30), V2, U2, 0.2, 0.001, 0.0, z)  # returns between the 2.30 and 2.50 planes
+    # NE face, walked ccw (v 14.30 -> 2.30) so 'out' points away from g1; the part hidden by gw_low (v > 5.15,
+    # below 13.3) is dropped by runs() and replaced by the int_gw party wall
+    facade(mb, uv(-3.76, 14.30), uv(-3.76, 2.30), z, FAM["gw16"], bands=GW_BANDS16, ignore=("g1",))
+    facade(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
+    facade(mb, uv(-28.61, 2.30), uv(-28.61, 14.30), z, FAM["gw16"], bands=GW_BANDS16)
+    q = [Vector(uv(-28.61, 2.30)), Vector(uv(-3.76, 2.30)), Vector(uv(-3.76, 14.30)), Vector(uv(-28.61, 14.30))]
+    hip_roof(mb, q, 16.0, [6.0] * 4, 19.0, "tile_gw", "tile_gw", over=0.6)
+
+
+def gw_portal(mb, A, B, v_door):
+    """Gatewood portal bay (r03 rebuild; 2024 Commons view, Scholer 0727-35, study photos x483-x486), walked NE -> SW
+    from A (u -20.91) to B (u -25.87) on the v = 2.30 plane: limestone arch on square piers (plinth, two fillets,
+    capital) with a flat lintel carrying the bronze 'ROGER B. GATEWOOD WING' plaque, a moulded voussoir ring with
+    keystone and brick tympanum, an open porch (stone soffit, paving) in front of the recessed glazed entry, a glazed
+    side door SW of the arch, and the two-bay upper wall with a continuous floor-2 sill, the floor-3 stringcourse
+    and the eave frieze."""
+    A, B = Vector(A), Vector(B)
+    L = (B - A).length
+    t = (B - A) / L
+    out = Vector((t.y, -t.x))
+    inw = -out
+    rec = v_door - 2.30
+    zs, sc, r_in, r_out = 5.35, 2.0, 1.42, 2.05
+    pf = 0.55
+
+    def at(s, d=0.0):
+        return A + t * s + out * d
+
+    # porch: paving, side walls, soffit and the glazed back wall at v_door
+    mb.box("stone", at(-0.05, pf), t, inw, 4.1, pf + rec, 0.0, 0.06)
+    for s0, s1 in ((-0.3, 0.0), (4.0, 4.12)):
+        mb.box("brick_gw", at(s0, -0.15), t, inw, s1 - s0, rec - 0.15, 0.0, 4.8)
+    mb.box("stone", at(0.0, -0.15), t, inw, 4.0, rec - 0.15, 4.8, 5.0)
+    D = at(0.0, -rec)
+    window(mb, D, t, out, 0.6, 3.4, 0.06, 4.6, 3, [0.78], inset=0.05, glass="door_glass")
+    for (a_, b_, za, zb) in rect_fill(0.0, 4.0, 0.0, 7.8, [(0.6, 3.4, 0.06, 4.6)]):
+        mb.box("brick_gw", D + t * a_, t, inw, b_ - a_, 0.3, za, zb, fm={"f2": "int_wall_gw"})
+    # arch piers
+    for s0, s1 in ((-0.05, 1.0), (3.0, 4.05)):
+        w = s1 - s0
+        mb.box("stone", at(s0, pf), t, inw, w, pf + 0.15, 0.0, zs - 0.35)
+        mb.box("stone", at(s0 - 0.04, pf + 0.05), t, inw, w + 0.08, pf + 0.2, 0.0, 1.1)
+        for z0, z1 in ((1.25, 1.43), (4.15, 4.3)):
+            mb.box("stone", at(s0 - 0.02, pf + 0.03), t, inw, w + 0.04, pf + 0.18, z0, z1)
+        mb.box("stone", at(s0 - 0.06, pf + 0.07), t, inw, w + 0.12, pf + 0.22, zs - 0.35, zs)
+    # lintel with the bronze plaque and lettering
+    mb.box("stone", at(1.0, 0.5), t, inw, 2.0, 0.65, 4.8, 5.3)
+    mb.box("bronze_dark", at(1.15, 0.515), t, inw, 1.7, 0.015, 4.85, 5.2)
+    C = at(sc, 0.518)
+    hdg = math.atan2(t.y, t.x)
+    TEXTS.append(("GW_Plaque_0", "ROGER B. GATEWOOD WING", 0.12, (C.x, C.y, 5.02), hdg, "bronze"))
+    TEXTS.append(("GW_Plaque_1", "OF MECHANICAL ENGINEERING", 0.07, (C.x, C.y, 4.885), hdg, "bronze"))
+    # voussoir ring with inner and outer fasciae, keystone, tympanum
+    Cc = at(sc)
+    n = 18
+
+    def ring(r0, r1, d0, d1, mat):
+        for i in range(n):
+            a0, a1 = math.pi * i / n, math.pi * (i + 1) / n
+            p = [(r0, a0), (r1, a0), (r1, a1), (r0, a1)]
+            qf = [Vector(((Cc + t * (r * math.cos(a)) + out * d1).x, (Cc + t * (r * math.cos(a)) + out * d1).y,
+                          zs + r * math.sin(a))) for r, a in p]
+            qb = [Vector(((Cc + t * (r * math.cos(a)) + out * d0).x, (Cc + t * (r * math.cos(a)) + out * d0).y,
+                          zs + r * math.sin(a))) for r, a in p]
+            mb.poly(mat, qf[::-1])
+            for k in range(4):
+                mb.poly(mat, [qf[k], qb[k], qb[(k + 1) % 4], qf[(k + 1) % 4]])
+
+    ring(r_in, r_out, 0.0, 0.5, "stone")
+    ring(r_in, r_in + 0.1, 0.5, 0.55, "stone")
+    ring(r_out - 0.1, r_out, 0.5, 0.55, "stone")
+    mb.box("stone", Cc - t * 0.3 + out * 0.62, t, inw, 0.6, 0.62, 6.6, 7.75)
+    tym = [Vector(((Cc + t * (r_in * math.cos(math.pi * i / n)) - out * 0.05).x,
+                   (Cc + t * (r_in * math.cos(math.pi * i / n)) - out * 0.05).y, zs + r_in * math.sin(math.pi * i / n)))
+           for i in range(n + 1)]
+    mb.poly("brick_gw", tym[::-1])
+    mb.box("brick_gw", at(1.0, 0.0), t, inw, 2.0, 0.1, 5.3, zs)
+    spand = [Vector((at(-0.05).x, at(-0.05).y, zs)), Vector((at(-0.05).x, at(-0.05).y, 7.8)),
+             Vector((at(4.05).x, at(4.05).y, 7.8)), Vector((at(4.05).x, at(4.05).y, zs))]
+    spand += [Vector(((Cc + t * (r_out * math.cos(math.pi * i / n))).x, (Cc + t * (r_out * math.cos(math.pi * i / n))).y,
+                      zs + r_out * math.sin(math.pi * i / n))) for i in range(1, n)]
+    mb.poly("brick_gw", spand[::-1])
+    # glazed side door SW of the arch
+    for (a_, b_, za, zb) in rect_fill(4.05, L, 0.0, 7.8, [(4.2, 4.9, 0.0, 3.2)]):
+        mb.box("brick_gw", A + t * a_, t, inw, b_ - a_, WALL_T, za, zb, fm={"f2": "int_wall_gw"})
+    window(mb, A, t, out, 4.2, 4.9, 0.0, 3.2, 0, [0.8], glass="door_glass")
+    # upper wall: two windows per floor, continuous floor-2 sill, stringcourse, frieze
+    holes = [(0.55, 2.05, 8.6, 11.7), (2.91, 4.41, 8.6, 11.7), (0.6, 2.0, 13.25, 15.35), (2.96, 4.36, 13.25, 15.35)]
+    for (a_, b_, za, zb) in rect_fill(0.0, L, 7.8, 16.0, holes):
+        mb.box("brick_gw", A + t * a_, t, inw, b_ - a_, WALL_T, za, zb, fm={"f2": "int_wall_gw"})
+    for (a_, b_, za, zb) in holes:
+        window(mb, A, t, out, a_, b_, za, zb, 1, [0.25, 0.5, 0.75] if zb < 12 else [0.5])
+        mb.box("brick_soldier", A + t * (a_ - 0.05), t, out, b_ - a_ + 0.1, 0.02, zb, zb + 0.22)
+    mb.box("stone", A + t * 0.05, t, out, L - 0.1, 0.04, 8.45, 8.62)
+    mb.box("stone", A, t, out, L, 0.18, 12.95, 13.25)
+    mb.box("brick_gw", A, t, out, L, 0.06, 15.5, 15.75)
+
+
+def build_gatewood(mb):
+    build_g1(mb)
+    # west wing: GIS north-south west wall, other walls on the courtyard block's 45-degree frame; eave 15.8
+    g2 = ccw([tuple(p) for p in VOL["g2_west"]])
+    build_quad_block(mb, g2, 15.8, FAM["gw16"], GW_BANDS16, lambda P: roof_g2(mb, P))
+    # courtyard block: eave 20.0, equal 6.5 m hip bands rising to the 23.0 light-well rim, well floor 17.8
+    g3 = ccw([tuple(p) for p in VOL["g3_court"]])
+    S = [Vector(p) for p in VOL["g3_south"]]
+    fam = FAM["gw20"]
+    facade(mb, S[0], S[1], 20.0, fam, bands=GW_BANDS20, ignore=("g3",))
+    facade(mb, S[1], S[2], 20.0, None, wall_mat="brick_gw", bands=GW_BANDS20, ignore=("g3",))
+    rec_ops = [(0.5, 6.9, 0.0, 4.3, 5, 0.7, "door_glass")]  # recessed south entrance storefront
+    facade(mb, S[2], S[3], 20.0, dict(fam, rows=fam["rows"][1:]), openings_extra=rec_ops, bands=GW_BANDS20,
+           ignore=("g3",))
+    facade(mb, S[3], S[4], 20.0, None, wall_mat="brick_gw", bands=GW_BANDS20, ignore=("g3",))
+    facade(mb, S[4], S[5], 20.0, fam, bands=GW_BANDS20, ignore=("g3",))
+    P = [Vector(p) for p in g3]
     for i in range(4):
         a, b = P[i], P[(i + 1) % 4]
-        t = (b - a).normalized()
-        o = Vector((t.y, -t.x))
-        if o.dot(V2) > 0.9:  # SE face: entrance
-            L = (b - a).length
-            c = L / 2
-            ops = [(c - 1.9, c + 1.9, 0.0, 3.4, 3, 0.78, "door_glass")]
-            facade(mb, a, b, 9.65, FAM["rail"], openings_extra=ops,
-                   skip_row=lambda uc, lab, c=c: lab == "1" and abs(uc - c) < 2.4,
-                   piers=False, bands=bands, gaps=[(c - 2.6, c + 2.6)], gaps_z=4.0)
-            for x0 in (c - 2.6, c + 1.9):  # brick piers with limestone base and cap blocks
-                mb.box("brick_old", a + t * x0, t, o, 0.7, 0.2, 0.0, 4.0)
-                mb.box("stone", a + t * (x0 - 0.04), t, o, 0.78, 0.26, 0.0, 1.0)
-                mb.box("stone", a + t * (x0 - 0.04), t, o, 0.78, 0.26, 3.6, 4.0)
-            mb.box("stone", a + t * (c - 1.9), t, o, 3.8, 0.12, 3.4, 3.85)  # lintel
-            continue
-        facade(mb, a, b, 9.65, FAM["rail"], piers=False, bands=bands)
-    ip = inset_poly(P, [0.3] * 4)
-    flat(mb, "memb_gray", ip, 9.15)
-    coping(mb, P, 9.65)
+        if a.y < -25 and b.y < -25:
+            continue  # south edge handled above
+        facade(mb, a, b, 20.0, fam, bands=GW_BANDS20)
+    hip_roof(mb, P, 20.0, [6.5] * 4, 23.0, "tile_gw", "memb_white", over=0.6, well=([6.5] * 4, 23.0, 17.8))
+    # low connector over the atrium (roof 12.7) with the six diamond skylights over the two voids (p46)
+    for poly in VOL["gw_low"]:
+        P = ccw([tuple(p) for p in poly])
+        for i in range(len(P)):
+            facade(mb, P[i], P[(i + 1) % len(P)], 13.3, FAM["gw13"], bands=GW_BANDS16[:1])
+        slab(mb, P, [sky_poly(c, SKY_R) for c in skylights()], 12.7, 0.0, "memb_white", None, None)
+        coping(mb, P, 13.3)
+    for c in skylights():
+        skylight(mb, c)
+    for poly in VOL["gw_east"]:
+        P = ccw([tuple(p) for p in poly])
+        for i in range(len(P)):
+            facade(mb, P[i], P[(i + 1) % len(P)], 19.2, dict(FAM["gw18"], end=0.45, pitch=2.9), bands=GW_BANDS16)
+        flat(mb, "memb_white", P, 17.8)
+        coping(mb, P, 19.2)
+    q = [uv(18.0, 43.0), uv(23.2, 43.0), uv(23.2, 52.6), uv(18.0, 52.6)]  # brick rooftop enclosure (LiDAR 21.7)
     for i in range(4):
-        a, b = ip[i], ip[(i + 1) % 4]
-        mb.poly("brick_old", [Vector((b.x, b.y, 9.15)), Vector((a.x, a.y, 9.15)), Vector((a.x, a.y, 9.55)), Vector((b.x, b.y, 9.55))])
+        facade(mb, q[i], q[(i + 1) % 4], 21.7, None, wall_mat="brick_gw", z_bottom=17.8)
+    flat(mb, "memb_white", [(p.x, p.y) for p in inset_poly([Vector(p) for p in q], [0.3] * 4)], 21.0)
+    coping(mb, q, 21.75)
+    for k in range(2):
+        mb.box("metal_dark", uv(18.6 + k * 2.5, 43.0), U2, -V2, 1.6, 0.04, 18.6, 19.8)
+    q = [uv(10.8, 31.0), uv(23.0, 31.0), uv(23.0, 36.8), uv(10.8, 36.8)]  # ribbed metal-clad box (M13, LiDAR 16.3)
+    for i in range(4):
+        facade(mb, q[i], q[(i + 1) % 4], 15.6, None, wall_mat="metal_panel", z_bottom=12.7)
+    a, b, c, d = [Vector((p.x, p.y, 15.6)) for p in q]
+    r0, r1 = Vector((*uv(10.8, 33.9), 16.4)), Vector((*uv(23.0, 33.9), 16.4))
+    mb.poly("metal_panel", [a, b, r1, r0])
+    mb.poly("metal_panel", [c, d, r0, r1])
+    mb.poly("metal_panel", [d, a, r0])
+    mb.poly("metal_panel", [b, c, r1])
+    for k in range(1, 21):
+        mb.box("metal_dark", uv(10.8 + k * 0.6, 31.0), U2, -V2, 0.04, 0.03, 13.0, 15.5)
+    for c in ((3.6, -13.6), (4.6, -15.4)):  # exhaust stacks (LiDAR 23.3)
+        cyl(mb, "metal_panel", c, 0.42, 17.8, 23.3)
+    build_side_entry(mb)
+    build_dock(mb)
 
 
-# ---------------------------------------------------------------- main
+# ======================================================================== r03 interior: core helpers
+# Levels, layouts and their evidence: research/second_pass/buildings/mechanical_engineering/interior_layout.md
+import mathutils.geometry as MG
+
+SQ2 = math.sqrt(2.0)
+
+
+class Fr:
+    """Local plan frame: p(a, b) = o + ax * a + ay * b (metres). box() normalises min/max, skips degenerate boxes."""
+
+    def __init__(self, o, ax, ay):
+        self.o, self.ax, self.ay = Vector(o), Vector(ax).normalized(), Vector(ay).normalized()
+
+    def p(self, a, b):
+        return self.o + self.ax * a + self.ay * b
+
+    def pts(self, ab):
+        return [tuple(self.p(a, b)) for a, b in ab]
+
+    def box(self, mb, mat, a0, b0, a1, b1, z0, z1, fm=None, skip=()):
+        a0, a1 = sorted((a0, a1))
+        b0, b1 = sorted((b0, b1))
+        z0, z1 = sorted((z0, z1))
+        if a1 - a0 < 1e-3 or b1 - b0 < 1e-3 or z1 - z0 < 1e-3:
+            return
+        mb.box(mat, self.p(a0, b0), self.ax, self.ay, a1 - a0, b1 - b0, z0, z1, skip=skip, fm=fm)
+
+
+BAR = Fr(uv(0, 0), U2, V2)                                    # a = u, b = v (1932/1929/1942 and the low connector)
+GF = Fr(uv(-17.36, 13.47), (U2 + V2) / SQ2, (V2 - U2) / SQ2)  # courtyard block: a along the NE face, b to the SW
+
+
+def slab(mb, outer, holes, z, th, top, bot=None, side=None):
+    """Floor plate / ceiling / roof deck on an arbitrary polygon (xy) with holes: top face at z, optional
+    downward face at z - th and optional edge faces."""
+    rings = [[Vector((p[0], p[1], 0.0)) for p in r] for r in [outer] + list(holes)]
+    allp = [p for r in rings for p in r]
+    for tri in MG.tessellate_polygon(rings):
+        a, b, c = (allp[i] for i in tri)
+        if (b - a).cross(c - a).z < 0:
+            b, c = c, b
+        if top:
+            mb.poly(top, [(q.x, q.y, z) for q in (a, b, c)])
+        if bot:
+            mb.poly(bot, [(q.x, q.y, z - th) for q in (a, c, b)])
+    if side and th > 0:
+        for r in rings:
+            for i in range(len(r)):
+                p, q = r[i], r[(i + 1) % len(r)]
+                mb.poly(side, [(p.x, p.y, z - th), (q.x, q.y, z - th), (q.x, q.y, z), (p.x, p.y, z)])
+
+
+def plate(mb, F, ab, holes_ab, z, th, top, bot, side="int_white"):
+    slab(mb, F.pts(ab), [F.pts(h) for h in holes_ab], z, th, top, bot, side)
+
+
+def rect(a0, b0, a1, b1):
+    return [(a0, b0), (a1, b0), (a1, b1), (a0, b1)]
+
+
+def wall(mb, F, a0, b0, a1, b1, z0, z1, doors=(), mat="int_wall", th=0.15, wins=(), dh=2.2, dw=1.0):
+    """Partition centred on an axis-aligned line of frame F. doors: centres along the wall (wood leaf in a dark
+    frame); wins: (centre, width, sill z, head z) interior glazing in dark bronze frames."""
+    along_a = abs(a1 - a0) >= abs(b1 - b0)
+    s0, s1 = sorted((a0, a1)) if along_a else sorted((b0, b1))
+    c = (b0 + b1) / 2 if along_a else (a0 + a1) / 2
+    doors = [d for d in doors if s0 + 0.05 <= d - dw / 2 and d + dw / 2 <= s1 - 0.05]
+    wins = [w for w in wins if s0 + 0.05 <= w[0] - w[1] / 2 and w[0] + w[1] / 2 <= s1 - 0.05]
+    holes = [(d - dw / 2, d + dw / 2, z0, min(z1, z0 + dh)) for d in doors] + \
+            [(w - ww / 2, w + ww / 2, za, zb) for w, ww, za, zb in wins]
+
+    def bx(m, sa, sb, d0, d1, za, zb):
+        if along_a:
+            F.box(mb, m, sa, c + d0, sb, c + d1, za, zb)
+        else:
+            F.box(mb, m, c + d0, sa, c + d1, sb, za, zb)
+
+    for (sa, sb, za, zb) in rect_fill(s0, s1, z0, z1, holes):
+        bx(mat, sa, sb, -th / 2, th / 2, za, zb)
+    e = th / 2 + 0.012
+    for d in doors:
+        zt = min(z1, z0 + dh)
+        bx("door", d - dw / 2 + 0.04, d + dw / 2 - 0.04, -0.022, 0.022, z0, zt - 0.04)
+        for s in (d - dw / 2, d + dw / 2 - 0.05):
+            bx("frame", s, s + 0.05, -e, e, z0, zt)
+        bx("frame", d - dw / 2, d + dw / 2, -e, e, zt - 0.05, zt)
+    for w, ww, za, zb in wins:
+        bx("rail_glass", w - ww / 2, w + ww / 2, -0.01, 0.01, za, zb)
+        for s in (w - ww / 2, w + ww / 2 - 0.06):
+            bx("frame", s, s + 0.06, -e, e, za, zb)
+        bx("frame", w - ww / 2, w + ww / 2, -e, e, za, za + 0.06)
+        bx("frame", w - ww / 2, w + ww / 2, -e, e, zb - 0.06, zb)
+        n = int(ww / 1.6)
+        for k in range(1, n + 1):
+            s = w - ww / 2 + ww * k / (n + 1)
+            bx("frame", s - 0.03, s + 0.03, -e, e, za, zb)
+
+
+def lights(mb, F, a0, b0, a1, b1, z, sa=2.4, sb=2.4, pa=0.6, pb=1.2):
+    """Emissive 0.6 x 1.2 ceiling panels on a grid, hung just below the ceiling at z."""
+    a0, a1 = sorted((a0, a1))
+    b0, b1 = sorted((b0, b1))
+    na, nb = max(1, int((a1 - a0) / sa)), max(1, int((b1 - b0) / sb))
+    for i in range(na):
+        for j in range(nb):
+            ca, cb = a0 + (a1 - a0) * (i + 0.5) / na, b0 + (b1 - b0) * (j + 0.5) / nb
+            F.box(mb, "int_light", ca - pa / 2, cb - pb / 2, ca + pa / 2, cb + pb / 2, z - 0.025, z - 0.002,
+                  skip=("top",))
+
+
+def flight(mb, F, a0, b0, a1, b1, z0, z1, axis="b", rev=False, mat="terrazzo"):
+    """Straight solid stair in the rectangle, rising z0 -> z1 along +axis (rev: along -axis); 0.17 m risers."""
+    L = (b1 - b0) if axis == "b" else (a1 - a0)
+    n = max(2, int(round((z1 - z0) / 0.17)))
+    for k in range(n):
+        s0, s1 = L * k / n, L * (k + 1) / n
+        if rev:
+            s0, s1 = L - s1, L - s0
+        zt = z0 + (z1 - z0) * (k + 1) / n
+        zb = max(z0, zt - 0.42)
+        if axis == "b":
+            F.box(mb, "int_white", a0, b0 + s0, a1, b0 + s1, zb, zt, fm={"top": mat})
+        else:
+            F.box(mb, "int_white", a0 + s0, b0, a0 + s1, b1, zb, zt, fm={"top": mat})
+
+
+def ustair(mb, F, a0, b0, a1, b1, levels, mat="terrazzo", land=1.3):
+    """Switch-back stair: up along b on the a0 half, half landing at b1, back along -b on the a1 half. The floor
+    landings are the slabs at b0..b0+land (cut the slab holes over a0..a1, b0+land..b1)."""
+    am = (a0 + a1) / 2
+    for zl, zh in zip(levels, levels[1:]):
+        zm = (zl + zh) / 2
+        flight(mb, F, a0, b0 + land, am - 0.06, b1 - land, zl, zm, "b", mat=mat)
+        F.box(mb, "int_white", a0, b1 - land, a1, b1, zm - 0.3, zm, fm={"top": mat})
+        flight(mb, F, am + 0.06, b0 + land, a1, b1 - land, zm, zh, "b", rev=True, mat=mat)
+    F.box(mb, "int_white", am - 0.06, b0 + land, am + 0.06, b1 - land, levels[0], levels[-1] + 1.0)
+    F.box(mb, "wood", am - 0.08, b0 + land, am + 0.08, b1 - land, levels[-1] + 1.0, levels[-1] + 1.06)
+
+
+def seg_rail(mb, P0, P1, z, h=1.07):
+    """Glass balustrade with a wood handrail and a dark shoe along the segment P0 -> P1 (xy)."""
+    P0, P1 = Vector(P0[:2]), Vector(P1[:2])
+    d = P1 - P0
+    L = d.length
+    if L < 0.05:
+        return
+    t = d / L
+    n = Vector((-t.y, t.x))
+    mb.box("rail_glass", P0 - n * 0.012, t, n, L, 0.024, z + 0.05, z + h - 0.06)
+    mb.box("wood", P0 - n * 0.045, t, n, L, 0.09, z + h - 0.06, z + h)
+    mb.box("metal_rail", P0 - n * 0.035, t, n, L, 0.07, z, z + 0.05)
+
+
+# ---------------------------------------------------------------- furniture (simple boxes, one mesh per material)
+def table(mb, F, a, b, la, lb, z, top="desk", h=0.74):
+    F.box(mb, top, a, b, a + la, b + lb, z + h - 0.04, z + h)
+    if la >= lb:
+        for s in (a + 0.06, a + la - 0.11):
+            F.box(mb, "furn_dark", s, b + 0.08, s + 0.05, b + lb - 0.08, z, z + h - 0.04)
+    else:
+        for s in (b + 0.06, b + lb - 0.11):
+            F.box(mb, "furn_dark", a + 0.08, s, a + la - 0.08, s + 0.05, z, z + h - 0.04)
+
+
+def chair(mb, F, a, b, z, face="+b"):
+    """Black task chair centred at (a, b); the back is on the side opposite 'face'."""
+    F.box(mb, "chair", a - 0.23, b - 0.23, a + 0.23, b + 0.23, z + 0.42, z + 0.49)
+    F.box(mb, "furn_dark", a - 0.03, b - 0.03, a + 0.03, b + 0.03, z, z + 0.42)
+    off = {"+b": (0, -1), "-b": (0, 1), "+a": (-1, 0), "-a": (1, 0)}[face]
+    if off[1]:
+        bb = b + off[1] * 0.21
+        F.box(mb, "chair", a - 0.22, bb - 0.03, a + 0.22, bb + 0.03, z + 0.49, z + 0.92)
+    else:
+        aa = a + off[0] * 0.21
+        F.box(mb, "chair", aa - 0.03, b - 0.22, aa + 0.03, b + 0.22, z + 0.49, z + 0.92)
+
+
+def bench(mb, F, a, b, la, lb, z, top="lab_top"):
+    F.box(mb, "lab_base", a, b, a + la, b + lb, z, z + 0.86)
+    F.box(mb, top, a - 0.03, b - 0.03, a + la + 0.03, b + lb + 0.03, z + 0.86, z + 0.91)
+
+
+def machine(mb, F, a, b, la, lb, z, h=1.6):
+    F.box(mb, "machine", a, b, a + la, b + lb, z, z + h * 0.62)
+    F.box(mb, "machine", a + la * 0.15, b + lb * 0.2, a + la * 0.65, b + lb * 0.8, z + h * 0.62, z + h)
+    F.box(mb, "lab_base", a + la * 0.65, b + lb * 0.3, a + la * 0.95, b + lb * 0.7, z + h * 0.62, z + h * 0.7)
+
+
+def sofa(mb, F, a, b, la, lb, z, back="-b"):
+    F.box(mb, "sofa", a, b, a + la, b + lb, z, z + 0.43)
+    if back in ("-b", "+b"):
+        bb = b if back == "-b" else b + lb - 0.2
+        F.box(mb, "sofa", a, bb, a + la, bb + 0.2, z + 0.43, z + 0.82)
+    else:
+        aa = a if back == "-a" else a + la - 0.2
+        F.box(mb, "sofa", aa, b, aa + 0.2, b + lb, z + 0.43, z + 0.82)
+
+
+def wboard(mb, F, a0, b0, a1, b1, z):
+    """Whiteboard 1.2 m high on a wall line (thin box), aluminium edge."""
+    F.box(mb, "board", a0, b0, a1, b1, z + 0.9, z + 2.1)
+    F.box(mb, "lab_base", a0, b0, a1, b1, z + 0.86, z + 0.9)
+
+
+def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
+    """Rows of 2-seat tables with black chairs facing 'front' (a whiteboard on the front wall)."""
+    if front in ("-b", "+b"):
+        span, depth = (a0 + 0.9, a1 - 0.9), (b0 + 1.9, b1 - 0.8) if front == "-b" else (b0 + 0.8, b1 - 1.9)
+    else:
+        span, depth = (b0 + 0.9, b1 - 0.9), (a0 + 1.9, a1 - 0.8) if front == "-a" else (a0 + 0.8, a1 - 1.9)
+    n = rows or max(2, int((depth[1] - depth[0]) / 1.25))
+    m = max(1, int((span[1] - span[0] + 0.6) / 2.0))
+    for i in range(n):
+        d = depth[0] + (depth[1] - depth[0]) * (i + 0.5) / n
+        for j in range(m):
+            s = span[0] + (span[1] - span[0]) * (j + 0.5) / m
+            if front in ("-b", "+b"):
+                table(mb, F, s - 0.8, d - tw / 2, 1.6, tw, z)
+                cb = d + (0.45 if front == "-b" else -0.45)
+                for k in (-0.4, 0.4):
+                    chair(mb, F, s + k, cb, z, face="+b" if front == "+b" else "-b")
+            else:
+                table(mb, F, d - tw / 2, s - 0.8, tw, 1.6, z)
+                ca = d + (0.45 if front == "-a" else -0.45)
+                for k in (-0.4, 0.4):
+                    chair(mb, F, ca, s + k, z, face="+a" if front == "+a" else "-a")
+    if front == "-b":
+        wboard(mb, F, a0 + 1.5, b0, a1 - 1.5, b0 + 0.03, z)
+    elif front == "+b":
+        wboard(mb, F, a0 + 1.5, b1 - 0.03, a1 - 1.5, b1, z)
+    elif front == "-a":
+        wboard(mb, F, a0, b0 + 1.5, a0 + 0.03, b1 - 1.5, z)
+    else:
+        wboard(mb, F, a1 - 0.03, b0 + 1.5, a1, b1 - 1.5, z)
+
+
+def office(mb, F, a0, b0, a1, b1, z, win="-b"):
+    """One desk under the window wall with a chair, a bookcase on the back wall."""
+    ca, cb = (a0 + a1) / 2, (b0 + b1) / 2
+    if win in ("-b", "+b"):
+        bd = b0 + 0.6 if win == "-b" else b1 - 1.35
+        table(mb, F, ca - 0.75, bd, 1.5, 0.75, z)
+        chair(mb, F, ca, bd + (1.15 if win == "-b" else -0.4), z, face=win)
+        bb = b1 - 0.4 if win == "-b" else b0 + 0.05
+        F.box(mb, "furn_dark", a0 + 0.3, bb, min(a1 - 0.3, a0 + 1.3), bb + 0.35, z, z + 1.8)
+    else:
+        ad = a0 + 0.6 if win == "-a" else a1 - 1.35
+        table(mb, F, ad, cb - 0.75, 0.75, 1.5, z)
+        chair(mb, F, ad + (1.15 if win == "-a" else -0.4), cb, z, face=win)
+        aa = a1 - 0.4 if win == "-a" else a0 + 0.05
+        F.box(mb, "furn_dark", aa, b0 + 0.3, aa + 0.35, min(b1 - 0.3, b0 + 1.3), z, z + 1.8)
+
+
+# ---------------------------------------------------------------- atrium skylights (gw_low roof, p46 roof plan)
+SKY_R = 1.13  # half-diagonal of the 1.6 m diamond (45-degree square) skylights
+
+
+def skylights():
+    """Centres (u, v) of the six diamond skylights: three over void A, three over void B (estimated positions)."""
+    return [(-8.0, 20.9), (-5.3, 20.9), (-2.6, 20.9), (0.0, 28.7), (2.6, 28.7), (2.6, 31.3)]
+
+
+def sky_poly(c, r):
+    u, v = c
+    return [tuple(uv(u + r, v)), tuple(uv(u, v + r)), tuple(uv(u - r, v)), tuple(uv(u, v - r))]
+
+
+def skylight(mb, c):
+    """White lined well from the 11.9 atrium ceiling to the 12.7 deck, dark curb to 13.0, glazed top with a cross."""
+    P = [Vector(p) for p in sky_poly(c, SKY_R)]
+    for i in range(4):
+        a, b = P[i], P[(i + 1) % 4]
+        mb.poly("int_white", [(a.x, a.y, 11.9), (b.x, b.y, 11.9), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
+        mb.poly("metal_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.02), (a.x, a.y, 13.02)])
+    mb.poly("glass", [(p.x, p.y, 13.0) for p in P])
+    for i in (0, 1):
+        a, b = P[i], P[i + 2]
+        t = (b - a).normalized()
+        n = Vector((-t.y, t.x))
+        mb.box("metal_dark", a - n * 0.03, t, n, (b - a).length, 0.06, 12.96, 13.04)
+
+
+# ======================================================================== r03 interior: 1932 bar (BAR frame: a = u, b = v)
+# Levels from the r03 window rows (slab bottom >= head, floor top <= sill - 0.35): G 0.05, F1 3.45, F2 7.9, F3 12.45,
+# attic 15.75. Double-loaded corridor b 8.975-11.325; rooms split on the 3.4911 m bay piers. Layout = estimate
+# (no public plans of the 1932 wing); see interior_layout.md.
+BAR_LV = [(0.05, None), (3.45, 3.0), (7.9, 7.25), (12.45, 11.5), (15.75, 15.1)]
+BAR_CEIL = [3.0, 7.25, 11.5, 15.1]
+BM0, BM1, BC0, BC1 = 0.35, 8.825, 11.475, 19.2   # mall-side and court-side room depths (b)
+CORR = (8.975, 11.325)
+END_A = 1.7 + 3.4911 * 18   # 64.54: NE end rooms run the full depth (NE-face windows at v 10.9-12.7)
+ST1, ST1_LV = (12.3, 11.55, 15.55, 19.1), [0.05, 3.45, 7.9, 12.45, 15.75]
+ST2, ST2_LV = (43.7, 11.55, 47.0, 19.1), [0.05, 3.45, 7.9, 12.45]
+HALL = (52.2, 55.9)   # portal stair hall: F1 slab notch over the entrance stair
+OUT_F1 = [(0.35, 0.35), (HALL[0], 0.35), (HALL[0], 8.52), (HALL[1], 8.52), (HALL[1], 0.35), (69.38, 0.35),
+          (69.38, 19.2), (0.35, 19.2)]
+
+
+def EK(k):
+    return 1.7 + 3.4911 * k
+
+
+def offices(a0, a1, kind="office"):
+    e = [a0] + [EK(k) for k in range(1, 20) if a0 + 1.0 < EK(k) < a1 - 1.0] + [a1]
+    return [(x, y, kind) for x, y in zip(e, e[1:])]
+
+
+M_ROOMS = {
+    0: [(0.35, EK(5), "lab"), (EK(5), EK(11), "lab"), (EK(11), 50.65, "lab"), (50.65, 57.48, "hall"),
+        (57.48, END_A, "lab")],
+    1: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), EK(11), "class"), (EK(11), 50.65, "class"),
+                               (50.65, 57.48, "hall"), (57.48, END_A, "class")],
+    2: offices(0.35, EK(8)) + [(EK(8), EK(11), "class"), (EK(11), 50.65, "class"), (50.65, 57.48, "class")] +
+       offices(57.48, END_A),
+    3: offices(0.35, EK(5)) + [(EK(5), EK(8), "class"), (EK(8), 50.65, "complab"), (50.65, 57.48, "class")] +
+       offices(57.48, END_A),
+}
+C_ROOMS = {
+    0: [(0.35, EK(3), "lab"), (EK(3), EK(4), "stair"), (EK(4), EK(7), "lab"), (EK(7), EK(12), "lab"),
+        (EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_A, "lab")],
+    1: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(7), "class"), (EK(7), EK(10), "class"),
+                               (EK(10), EK(12), "class"), (EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"),
+                               (EK(14), EK(15), "rest"), (EK(15), EK(17), "class")] + offices(EK(17), END_A),
+    2: [(0.35, EK(3), "class"), (EK(3), EK(4), "stair")] + offices(EK(4), EK(7)) + [(EK(7), EK(10), "class")] +
+       offices(EK(10), EK(12)) + [(EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest")] +
+       offices(EK(15), END_A),
+    3: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(7), "class")] + offices(EK(7), EK(12)) +
+       [(EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), EK(17), "class")] +
+       offices(EK(17), END_A),
+}
+END_ROOM = {0: "lab", 1: "class", 2: "class", 3: "complab"}
+
+
+def pwall(mb, F, a0, b0, a1, b1, z0, z1, holes=(), doors=(), mat="int_wall", th=0.15, dh=2.2, dw=1.0):
+    """Partition on an axis line of F with cased open passages (holes: (s0, s1, za, zb)) and leafed doors."""
+    along_a = abs(a1 - a0) >= abs(b1 - b0)
+    s0, s1 = sorted((a0, a1)) if along_a else sorted((b0, b1))
+    c = (b0 + b1) / 2 if along_a else (a0 + a1) / 2
+
+    def bx(m, sa, sb, d0, d1, za, zb):
+        if along_a:
+            F.box(mb, m, sa, c + d0, sb, c + d1, za, zb)
+        else:
+            F.box(mb, m, c + d0, sa, c + d1, sb, za, zb)
+
+    H = [(max(s0, h0), min(s1, h1), max(z0, za), min(z1, zb)) for h0, h1, za, zb in holes
+         if h1 > s0 + 0.01 and h0 < s1 - 0.01]
+    D = [d for d in doors if s0 + 0.05 <= d - dw / 2 and d + dw / 2 <= s1 - 0.05 and
+         not any(h0 - 0.1 < d + dw / 2 and d - dw / 2 < h1 + 0.1 for h0, h1, _, _ in H)]
+    zt = min(z1, z0 + dh)
+    for (sa, sb, za, zb) in rect_fill(s0, s1, z0, z1, H + [(d - dw / 2, d + dw / 2, z0, zt) for d in D]):
+        bx(mat, sa, sb, -th / 2, th / 2, za, zb)
+    e = th / 2 + 0.012
+    for h0, h1, za, zb in H:
+        for s in (h0, h1 - 0.05):
+            bx("frame", s, s + 0.05, -e, e, za, zb)
+        if zb < z1 - 0.01:
+            bx("frame", h0, h1, -e, e, zb - 0.05, zb)
+    for d in D:
+        bx("door", d - dw / 2 + 0.04, d + dw / 2 - 0.04, -0.022, 0.022, z0, zt - 0.04)
+        for s in (d - dw / 2, d + dw / 2 - 0.05):
+            bx("frame", s, s + 0.05, -e, e, z0, zt)
+        bx("frame", d - dw / 2, d + dw / 2, -e, e, zt - 0.05, zt)
+
+
+def party(mb, A, t, out, u0, u1, z0, z1, m_out, m_in, wins=(), cased=()):
+    """Party wall that replaces the hidden part of an exterior wall (same 0.35 m slot as the facade wall):
+    outer half m_out, inner half m_in; wins = facade-style windows (old court windows kept inside the atrium)."""
+    inw = -out
+    for (a, b, za, zb) in rect_fill(u0, u1, z0, z1, [h[:4] for h in list(wins) + list(cased)]):
+        mb.box(m_out, A + t * a, t, inw, b - a, 0.175, za, zb)
+        mb.box(m_in, A + t * a + inw * 0.175, t, inw, b - a, 0.175, za, zb)
+    for h in wins:
+        window(mb, A, t, out, h[0], h[1], h[2], h[3], h[4], h[5])
+    for (a, b, za, zb) in cased:
+        for s in (a, b - 0.06):
+            mb.box("frame", A + t * s - inw * 0.01, t, inw, 0.06, 0.37, za, zb)
+        mb.box("frame", A + t * a - inw * 0.01, t, inw, b - a, 0.37, zb - 0.06, zb)
+
+
+def _edge(p0, p1):
+    A, B = Vector(p0), Vector(p1)
+    L = (B - A).length
+    t = (B - A) / L
+    return A, t, Vector((t.y, -t.x)), L
+
+
+def labroom(mb, F, a0, b0, a1, b1, z, machines=False):
+    la, lb = a1 - a0, b1 - b0
+    blen = min(3.2, la - 2.2)
+    if blen < 1.2 or lb < 2.6:
+        return
+    nb = max(1, int((la - 1.6) / (blen + 1.2)))
+    rows = max(1, int((lb - 1.8) / 2.4))
+    for j in range(rows):
+        cb = b0 + 1.1 + (lb - 2.2) * (j + 0.5) / rows
+        for i in range(nb):
+            ca = a0 + 0.8 + (la - 1.6) * (i + 0.5) / nb
+            if machines and (i + j) % 2:
+                machine(mb, F, ca - 0.8, cb - 0.6, 1.6, 1.2, z)
+            else:
+                bench(mb, F, ca - blen / 2, cb - 0.45, blen, 0.9, z)
+
+
+def restroom(mb, F, a0, b0, a1, b1, z):
+    """Toilet stalls along the a0 wall, vanity along the a1 wall."""
+    n = max(1, int((b1 - b0 - 2.0) / 0.95))
+    for k in range(n + 1):
+        b = b0 + 1.2 + 0.95 * k
+        F.box(mb, "int_white", a0, b - 0.015, a0 + 1.5, b + 0.015, z + 0.3, z + 2.0)
+    F.box(mb, "int_white", a0 + 1.47, b0 + 1.2, a0 + 1.5, b0 + 1.2 + 0.95 * n, z + 0.3, z + 2.0)
+    F.box(mb, "furn_dark", a1 - 0.55, b0 + 1.0, a1 - 0.1, b1 - 1.0, z, z + 0.8)
+    F.box(mb, "lab_top", a1 - 0.6, b0 + 1.0, a1 - 0.05, b1 - 1.0, z + 0.8, z + 0.86)
+
+
+def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a"):
+    if a1 - a0 < 2.0 or b1 - b0 < 2.0:
+        return
+    if kind == "office":
+        office(mb, F, a0, b0, a1, b1, z, win)
+    elif kind in ("class", "complab"):
+        classroom(mb, F, a0, b0, a1, b1, z, front=front)
+    elif kind == "lab":
+        labroom(mb, F, a0, b0, a1, b1, z, machines=z < 1.0)
+    elif kind == "rest":
+        restroom(mb, F, a0, b0, a1, b1, z)
+
+
+def portal_hall(mb):
+    """1932 main entrance: vestibule screen, two straight flights up to floor 1 inside the F1 slab notch."""
+    F = BAR
+    z0, z1 = 0.05, 3.45
+    F.box(mb, "terrazzo", 50.73, 0.35, 57.4, 8.825, z0, z0 + 0.008, skip=("bottom",))
+    pwall(mb, F, 52.2, 2.35, 55.9, 2.35, z0, 3.0, doors=(53.3, 54.8), dh=2.6)
+    flight(mb, F, 52.4, 2.5, 55.7, 4.92, z0, 1.75)
+    F.box(mb, "int_white", 52.4, 4.92, 55.7, 6.0, 1.45, 1.75, fm={"top": "terrazzo"})
+    flight(mb, F, 52.4, 6.0, 55.7, 8.52, 1.75, z1)
+    for a0, a1 in ((52.2, 52.35), (55.75, 55.9)):   # stair side walls up to the F1 floor edge
+        F.box(mb, "int_wall", a0, 2.5, a1, 8.52, z0, z1, fm={"top": "vinyl"})
+    for a in HALL:
+        seg_rail(mb, F.p(a, 0.4), F.p(a, 8.52), z1)
+    lights(mb, F, 52.4, 0.6, 55.7, 8.4, 7.25, sa=3.0, sb=2.6)
+    lights(mb, F, 50.9, 0.6, 52.0, 8.4, 3.0, sa=1.1, sb=2.6)
+    lights(mb, F, 56.1, 0.6, 57.3, 8.4, 3.0, sa=1.1, sb=2.6)
+
+
+def build_bar_interior(mb):
+    F = BAR
+    # ---- floor plates (vinyl over a tiled ceiling; concrete ground floor and attic)
+    for i, (zt, zb) in enumerate(BAR_LV):
+        if i == 0:
+            plate(mb, F, rect(0.35, 0.35, 69.38, 19.2), [], zt, 0.05, "concrete", None, None)
+            continue
+        holes = [rect(ST1[0], ST1[1] + 1.3, ST1[2], ST1[3])]
+        if i <= 3:
+            holes.append(rect(ST2[0], ST2[1] + 1.3, ST2[2], ST2[3]))
+        plate(mb, F, OUT_F1 if i == 1 else rect(0.35, 0.35, 69.38, 19.2), holes, zt, zt - zb,
+              "concrete" if i == 4 else "vinyl", "ceil_bar")
+    # ---- floors G..F3: corridor, rooms, partitions, lights
+    for i in range(4):
+        z0, z1 = BAR_LV[i][0], BAR_CEIL[i]
+        F.box(mb, "terrazzo", 0.35, CORR[0], END_A - 0.075, CORR[1], z0, z0 + 0.008, skip=("bottom",))
+        lights(mb, F, 0.6, CORR[0], END_A - 0.3, CORR[1], z1, sa=3.49, sb=2.35)
+        for rooms, (b0, b1), bw, win in ((M_ROOMS[i], (BM0, BM1), 8.9, "-b"), (C_ROOMS[i], (BC0, BC1), 11.4, "+b")):
+            doors, holes = [], []
+            for (a0, a1, kind) in rooms:
+                if kind == "hall":
+                    if i == 1:
+                        holes.append((HALL[0], HALL[1], z0, z0 + 2.75))
+                    else:
+                        doors.append(51.4)
+                elif kind == "stair":
+                    doors.append((a0 + a1) / 2)
+                else:
+                    doors.append(a0 + 1.0 if a1 - a0 > 2.6 else (a0 + a1) / 2)
+                    room_fill(mb, F, kind, a0 + 0.075, b0, a1 - 0.075, b1, z0, win)
+                    lights(mb, F, a0 + 0.4, b0 + 0.4, a1 - 0.4, b1 - 0.4, z1)
+            pwall(mb, F, 0.35, bw, END_A, bw, z0, z1, holes=holes, doors=doors)
+            for (a0, a1, kind) in rooms[1:]:
+                wall(mb, F, a0, b0, a0, b1, z0, z1)
+        wall(mb, F, END_A, 0.35, END_A, 19.2, z0, z1, doors=(10.15,))
+        room_fill(mb, F, END_ROOM[i], END_A + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b")
+        lights(mb, F, END_A + 0.4, 0.75, 69.0, 18.8, z1)
+    # ---- stairs (switch-back, court side) and the portal stair hall
+    for (a0, b0, a1, b1), lv in ((ST1, ST1_LV), (ST2, ST2_LV)):
+        ustair(mb, F, a0, b0, a1, b1, lv)
+        seg_rail(mb, F.p(a0, b0 + 1.3), F.p((a0 + a1) / 2, b0 + 1.3), lv[-1])
+    portal_hall(mb)
+    # ---- attic: air handlers on the attic floor, a few service lights under the roof crown
+    for a in (20.0, 34.0, 48.0):
+        machine(mb, F, a, 7.5, 2.4, 1.6, 15.75, h=1.4)
+    lights(mb, F, 8.0, 7.5, 62.0, 12.0, 18.9, sa=6.0, sb=4.5)
+    # ---- party walls where the exterior wall is hidden by Gatewood / 1929 / 1942 (same runs() as facade())
+    fam = FAM["old"]
+    A, t, out, L = _edge(uv(0, 19.55), uv(69.73, 19.55))
+    cen, _ = bays(L, fam)
+    for (u0, u1, cov) in runs(A, t, out, L):
+        if cov <= 0.0:
+            continue
+        gw = (u0 + u1) / 2 < 26.8   # atrium side: the old court windows stay as dark-framed interior windows
+        wins = []
+        if gw:
+            for uc in cen:
+                if EK(3) < uc < EK(4):
+                    continue   # stair bay (landings would cross the windows)
+                for r in fam["rows"]:
+                    lab, za, zb, w = r[:4]
+                    if lab in ("b", "1") and uc + w / 2 > 10.45:
+                        continue   # back wall of Classroom 1130 (tiered floor, ceiling 7.3): rows b and 1 bricked
+                    if lab in ("b", "1", "2") and zb <= cov - 0.3 and u0 + 0.05 <= uc - w / 2 and uc + w / 2 <= u1 - 0.05:
+                        wins.append((uc - w / 2, uc + w / 2, za, zb, r[4], r[5]))
+        party(mb, A, t, out, u0, u1, 0.0, cov, "int_wall_gw" if gw else "int_wall", "int_wall", wins)
+    A, t, out, L = _edge(uv(0, 0), uv(0, 19.55))   # SW end behind Gatewood: corridor openings at G and F2
+    for (s0, s1, cov) in runs(A, t, out, L):
+        if cov <= 0.0:
+            continue
+        cased = [c for c in ((9.65, 10.65, 0.05, 2.3), (9.65, 10.65, 7.9, 10.2))
+                 if c[0] >= s0 + 0.05 and c[1] <= s1 - 0.05 and c[3] <= cov]
+        party(mb, A, t, out, s0, s1, 0.0, cov, "int_wall_gw", "int_wall", (), cased)
+
+
+# ======================================================================== r03 interior: 1929 and 1942/1948 wings (BAR frame)
+# 1929: raised ground floor 1.2 over a crawl space (dark basement glass), floors 5.0 and 8.5, ceiling 11.35 under the
+# 11.7 roof; central corridor u 36.2-38.6; G machine shop at the SE end with the loading dock (evidence: ME shop
+# G039, labs 1030A-F, floor-2 computer labs / electronics shop / lab 2046). 1942/1948: floors 1.3 and 4.5, ceiling
+# 7.25; double-loaded office corridor u 60.8-62.8, research lab across the SE end, NE entrance hall with the
+# glass-block stair light. Room sizes are estimates on the window piers (interior_layout.md).
+
+
+def VK(k):
+    return 20.95 + 4.503 * k
+
+
+def WK(k):
+    return 20.85 + 3.4754 * k
+
+
+ST29 = (27.3, 21.1, 30.5, 29.9)
+E29 = [VK(k) for k in range(1, 10)]
+E42 = [WK(k) for k in range(1, 13)]
+
+
+def vsplit(v0, v1, edges, kind):
+    e = [v0] + [x for x in edges if v0 + 1.0 < x < v1 - 1.0] + [v1]
+    return [(x, y, kind) for x, y in zip(e, e[1:])]
+
+
+W29_ROOMS = [
+    ([(19.55, VK(2), "stair"), (VK(2), VK(4), "lab"), (VK(4), VK(6), "lab")],
+     [(19.55, VK(3), "lab"), (VK(3), VK(6), "lab")], VK(6), "shop"),
+    ([(19.55, VK(2), "stair"), (VK(2), VK(4), "lab"), (VK(4), VK(6), "lab"), (VK(6), VK(8), "lab"),
+      (VK(8), VK(9), "lab")],
+     [(19.55, VK(2), "lab"), (VK(2), VK(4), "lab"), (VK(4), VK(6), "lab"), (VK(6), VK(8), "lab"),
+      (VK(8), VK(9), "office")], VK(9), "lab"),
+    ([(19.55, VK(2), "stair"), (VK(2), VK(4), "complab"), (VK(4), VK(6), "complab"), (VK(6), VK(9), "lab")],
+     [(19.55, VK(2), "complab"), (VK(2), VK(3), "office"), (VK(3), VK(4), "office"), (VK(4), VK(6), "lab"),
+      (VK(6), VK(9), "lab")], VK(9), "lab"),
+]
+
+
+def wing_side(mb, z0, z1, rooms, ua, ub, cwu, win, holes=(), doors=()):
+    """One side of a wing corridor (rooms along v): furniture, lights, corridor wall with doors, cross walls."""
+    F = BAR
+    dd = list(doors)
+    for (v0, v1, kind) in rooms:
+        if kind in ("stair", "hall", "balcony"):
+            continue
+        dd.append(v0 + 1.0 if v1 - v0 > 2.6 else (v0 + v1) / 2)
+        room_fill(mb, F, kind, ua, v0 + 0.075, ub, v1 - 0.075, z0, win, front="-b")
+        lights(mb, F, ua + 0.4, v0 + 0.4, ub - 0.4, v1 - 0.4, z1)
+    pwall(mb, F, cwu, rooms[0][0], cwu, rooms[-1][1], z0, z1, holes=holes, doors=dd)
+    for (v0, v1, kind) in rooms[1:]:
+        wall(mb, F, ua, v0, ub, v0, z0, z1)
+
+
+def machine_shop(mb, F, a0, b0, a1, b1, z):
+    ni, nj = int((a1 - a0 - 2.0) / 3.4), int((b1 - b0 - 2.0) / 3.2)
+    for i in range(ni):
+        for j in range(nj):
+            ca = a0 + 1.0 + (a1 - a0 - 2.0) * (i + 0.5) / ni
+            cb = b0 + 1.0 + (b1 - b0 - 2.0) * (j + 0.5) / nj
+            if ca < a0 + 4.5 and 54.0 < cb < 64.0:
+                continue   # clear aisle inside the loading-dock door
+            if (i + j) % 3 == 2:
+                bench(mb, F, ca - 1.2, cb - 0.45, 2.4, 0.9, z)
+            else:
+                machine(mb, F, ca - 0.9, cb - 0.6, 1.8, 1.2, z, h=1.7)
+
+
+def build_1929_interior(mb):
+    F = BAR
+    ua, ub = 27.15, 47.75
+    cw = (36.2, 38.6)
+    outer = rect(ua, 19.55, ub, 67.03)
+    hole = rect(ST29[0], ST29[1] + 1.3, ST29[2], ST29[3])
+    plate(mb, F, outer, [], 1.2, 1.2, "concrete", None, "int_white")
+    plate(mb, F, outer, [hole], 5.0, 0.35, "vinyl", "ceil_bar")
+    plate(mb, F, outer, [hole], 8.5, 0.35, "vinyl", "ceil_bar")
+    slab(mb, F.pts(outer), [], 11.35, 0.0, None, "ceil_bar")
+    for i, (z0, z1) in enumerate(((1.2, 4.65), (5.0, 8.15), (8.5, 11.35))):
+        sw, ne, vend, endk = W29_ROOMS[i]
+        F.box(mb, "terrazzo", cw[0] + 0.075, 19.55, cw[1] - 0.075, vend - 0.075, z0, z0 + 0.008, skip=("bottom",))
+        lights(mb, F, cw[0] + 0.3, 19.9, cw[1] - 0.3, vend - 0.3, z1, sa=2.0, sb=3.4)
+        wing_side(mb, z0, z1, sw, ua, cw[0] - 0.075, cw[0], "-a", doors=[25.45])
+        wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a")
+        wall(mb, F, ua, vend, ub, vend, z0, z1, doors=(37.4,), dw=1.8 if i == 0 else 1.0)
+        wall(mb, F, 30.575, ST29[1] + 1.3, 30.575, VK(2) - 0.075, z0, z1)   # stair enclosure
+        lights(mb, F, 30.9, 19.9, 35.9, 29.6, z1)                           # stair lobby
+        if endk == "shop":
+            machine_shop(mb, F, ua, vend + 0.075, ub, 67.03, z0)
+        else:
+            room_fill(mb, F, endk, ua, vend + 0.075, ub, 67.03, z0, "+b", front="-b")
+        lights(mb, F, ua + 0.5, vend + 0.5, ub - 0.5, 66.6, z1)
+    ustair(mb, F, *ST29, [1.2, 5.0, 8.5])
+    seg_rail(mb, F.p(ST29[0], ST29[1] + 1.3), F.p((ST29[0] + ST29[2]) / 2, ST29[1] + 1.3), 8.5)
+    # SW face behind Gatewood (gw_low / gw_east): party wall in the hidden runs of the exterior wall
+    poly = ccw([tuple(p) for p in VOL["w1929"]])
+    for i in range(4):
+        A, t, out, L = _edge(poly[i], poly[(i + 1) % 4])
+        if out.dot(Vector(U2)) < -0.9:
+            for (s0, s1, cov) in runs(A, t, out, L):
+                if cov > 0.0:
+                    party(mb, A, t, out, s0, s1, 0.0, min(cov, 13.0), "int_wall_gw", "int_wall")
+
+
+def build_1942_interior(mb):
+    F = BAR
+    ua, ub = 54.55, 69.07
+    cw = (60.8, 62.8)
+    v9 = WK(9)
+    g_out = [(ua, 19.55), (ub, 19.55), (ub, 41.85), (66.2, 41.85), (66.2, 45.03), (ub, 45.03), (ub, 66.98), (ua, 66.98)]
+    f1_out = [(ua, 19.55), (ub, 19.55), (ub, 41.85), (65.0, 41.85), (65.0, 45.03), (ub, 45.03), (ub, 66.98),
+              (ua, 66.98)]
+    plate(mb, F, g_out, [], 1.3, 1.3, "vinyl", None, "int_white")
+    plate(mb, F, f1_out, [rect(57.6, 36.2, 60.5, 41.45)], 4.5, 0.25, "vinyl", "ceil_bar")
+    slab(mb, F.pts(rect(ua, 19.55, ub, 66.98)), [], 7.25, 0.0, None, "ceil_bar")
+    for i, (z0, z1) in enumerate(((1.3, 4.25), (4.5, 7.25))):
+        sw = vsplit(19.55, WK(4), E42, "office") + [(WK(4), WK(6), "stair")] + vsplit(WK(6), v9, E42, "office")
+        ne = vsplit(19.55, WK(6), E42, "office") + [(WK(6), WK(7), "hall" if i == 0 else "balcony")] + \
+            vsplit(WK(7), v9, E42, "office")
+        F.box(mb, "terrazzo", cw[0] + 0.075, 19.55, cw[1] - 0.075, v9 - 0.075, z0, z0 + 0.008, skip=("bottom",))
+        lights(mb, F, cw[0] + 0.3, 19.9, cw[1] - 0.3, v9 - 0.3, z1, sa=1.6, sb=3.4)
+        wing_side(mb, z0, z1, sw, ua, cw[0] - 0.075, cw[0], "-a", doors=[35.4])
+        if i == 0:
+            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", holes=[(42.4, 44.5, z0, z0 + 2.4)])
+        else:
+            wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", doors=[42.4])
+        wall(mb, F, ua, v9, ub, v9, z0, z1, doors=(61.8,))
+        labroom(mb, F, ua, v9 + 0.075, ub, 66.98, z0)   # SE research lab across the end
+        lights(mb, F, ua + 0.5, v9 + 0.5, ub - 0.5, 66.6, z1)
+        lights(mb, F, 54.9, WK(4) + 0.4, 60.4, WK(6) - 0.4, z1, sa=2.7)   # stair hall
+    # straight stair G -> F1 inside the stair hall (rises toward -v), rails round the F1 opening
+    flight(mb, F, 57.6, 36.2, 60.5, 41.45, 1.3, 4.5, axis="b", rev=True)
+    seg_rail(mb, F.p(57.6, 36.2), F.p(57.6, 41.45), 4.5)
+    seg_rail(mb, F.p(57.6, 41.45), F.p(60.5, 41.45), 4.5)
+    # NE entrance: vestibule at the door sill (0.35), short flight up to the raised ground floor, double-height hall
+    F.box(mb, "int_white", 67.9, 41.85, ub, 45.03, 0.0, 0.35, fm={"top": "terrazzo"})
+    F.box(mb, "int_white", 66.2, 41.85, 67.9, 45.03, 0.0, 0.35)
+    flight(mb, F, 66.2, 41.85, 67.9, 45.03, 0.35, 1.3, axis="a", rev=True)
+    seg_rail(mb, F.p(65.0, 41.85), F.p(65.0, 45.03), 4.5)
+    lights(mb, F, 65.3, 42.2, 68.8, 44.7, 7.25, sa=1.7, sb=1.6)
+
+
+# ======================================================================== r03 interior: Gatewood (shared constants/helpers)
+# Gatewood levels: floor 1 at 0.15 (double height to the 7.3 slab soffit; small rooms get a 4.0 drop ceiling),
+# floor 2 at 7.9 (soffit 7.3), floor 3 at 12.5 (soffit 11.75); ceilings 15.45 (W block, east wing), 19.4 / 17.5
+# (courtyard block under the hip / light well), 11.9 under the atrium roof. Plates are inset on exterior faces and
+# reach the party line where the neighbour owns the wall slot. Room names/numbers: Purdue room lists and photos;
+# positions are estimates (interior_layout.md).
+GW_LV = [(0.15, None), (7.9, 7.3), (12.5, 11.75)]
+W_F1 = [(-28.44, 2.85), (-25.87, 2.85), (-25.87, 4.15), (-20.91, 4.15), (-20.91, 2.85), (-4.11, 2.85),
+        (-4.11, 13.95), (-18.335, 13.95), (-30.87, 26.485), (-40.18, 17.175)]
+W_UP = [(-28.44, 2.85), (-4.11, 2.85), (-4.11, 13.95), (-18.335, 13.95), (-30.87, 26.485), (-40.18, 17.175)]
+G3P = [(0, 0.68), (0.68, 0), (33.85, 0), (33.85, 18.75), (21.75, 18.75), (21.75, 17.255), (13.65, 17.255),
+       (13.65, 18.75), (0, 18.75)]
+LOW = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (6.825, 37.655), (5.03, 39.45), (26.8, 39.45),
+       (26.8, 19.55), (0, 19.55)]
+VOID_A = [(-11.7, 18.6), (-1.2, 18.6), (-1.2, 23.4), (-6.9, 23.4)]
+VOID_B = [(-3.4, 27.43), (3.9, 27.43), (3.9, 34.73)]
+EAST = [(26.8, 39.8), (26.8, 53.99), (9.365, 53.99), (6.04, 50.665), (2.86, 53.845), (-0.32, 50.665),
+        (-3.5, 53.845), (-6.4325, 50.9125), (4.68, 39.8)]
+LOBBY = [(6.04, 50.665), (9.22, 53.845), (6.955, 56.11), (3.775, 52.93)]
+W_ST = (-13.0, 9.0, -9.7, 18.4)     # W block switch-back stair (GF frame)
+G3_ST = (0.25, 4.2, 3.55, 13.4)     # courtyard-block stair (GF frame)
+E_ST = (23.0, 44.5, 26.3, 53.5)     # east wing stair (BAR frame)
+
+
+def xy(F, ab):
+    return F.pts(ab) if F is not None else [tuple(p) for p in ab]
+
+
+def uvp(ab):
+    """BAR-frame (u, v) list -> xy list."""
+    return [tuple(uv(u, v)) for u, v in ab]
+
+
+def gfp(ab):
+    return GF.pts(ab)
+
+
+def ok_xy(p, poly, excl=()):
+    return pip(p, poly) and not any(pip(p, e) for e in excl)
+
+
+def fits(F, a0, b0, a1, b1, poly, excl=(), m=0.4):
+    """True when the rectangle (grown by m) lies inside poly (xy) and outside every excluded polygon."""
+    pts = [tuple(F.p(a, b))[:2] for a in (a0 - m, (a0 + a1) / 2, a1 + m) for b in (b0 - m, (b0 + b1) / 2, b1 + m)]
+    return all(ok_xy(p, poly, excl) for p in pts)
+
+
+def grid_fill(mb, F, a0, b0, a1, b1, z, poly, kind="bench", excl=(), sa=3.8, sb=2.8):
+    """Furniture grid on frame F, keeping only items that fit inside poly and outside excl (xy polygons)."""
+    na, nb = max(1, int((a1 - a0) / sa)), max(1, int((b1 - b0) / sb))
+    for i in range(na):
+        for j in range(nb):
+            ca, cb = a0 + (a1 - a0) * (i + 0.5) / na, b0 + (b1 - b0) * (j + 0.5) / nb
+            if kind == "bench" and fits(F, ca - 1.4, cb - 0.45, ca + 1.4, cb + 0.45, poly, excl, 0.7):
+                bench(mb, F, ca - 1.4, cb - 0.45, 2.8, 0.9, z)
+            elif kind == "machine" and fits(F, ca - 0.9, cb - 0.6, ca + 0.9, cb + 0.6, poly, excl, 0.8):
+                if (i + j) % 3 == 2:
+                    bench(mb, F, ca - 1.2, cb - 0.45, 2.4, 0.9, z)
+                else:
+                    machine(mb, F, ca - 0.9, cb - 0.6, 1.8, 1.2, z, h=1.8)
+            elif kind == "desk" and fits(F, ca - 1.5, cb - 0.8, ca + 1.5, cb + 0.8, poly, excl, 0.5):
+                for s in (-0.75, 0.75):   # four-desk pod with low screens
+                    table(mb, F, ca + s - 0.7, cb - 0.75, 1.4, 0.7, z)
+                    table(mb, F, ca + s - 0.7, cb + 0.05, 1.4, 0.7, z)
+                    chair(mb, F, ca + s, cb - 1.05, z, face="+b")
+                    chair(mb, F, ca + s, cb + 1.05, z, face="-b")
+                F.box(mb, "furn_dark", ca - 1.45, cb - 0.02, ca + 1.45, cb + 0.02, z + 0.74, z + 1.2)
+            elif kind == "study" and fits(F, ca - 0.9, cb - 0.9, ca + 0.9, cb + 0.9, poly, excl, 0.4):
+                table(mb, F, ca - 0.6, cb - 0.6, 1.2, 1.2, z)
+                for (da, db, f) in ((0, -0.85, "+b"), (0, 0.85, "-b"), (-0.85, 0, "+a"), (0.85, 0, "-a")):
+                    chair(mb, F, ca + da, cb + db, z, face=f)
+            elif kind == "lounge" and fits(F, ca - 1.2, cb - 1.2, ca + 1.2, cb + 1.2, poly, excl, 0.4):
+                sofa(mb, F, ca - 1.0, cb - 1.2, 2.0, 0.8, z, back="-b")
+                sofa(mb, F, ca - 1.0, cb + 0.4, 2.0, 0.8, z, back="+b")
+                F.box(mb, "wood", ca - 0.5, cb - 0.3, ca + 0.5, cb + 0.3, z, z + 0.4)
+
+
+def plights(mb, F, a0, b0, a1, b1, z, poly, excl=(), sa=2.4, sb=2.4):
+    """Ceiling panels on a grid, kept only where the panel lies inside poly / outside excl."""
+    na, nb = max(1, int((a1 - a0) / sa)), max(1, int((b1 - b0) / sb))
+    for i in range(na):
+        for j in range(nb):
+            ca, cb = a0 + (a1 - a0) * (i + 0.5) / na, b0 + (b1 - b0) * (j + 0.5) / nb
+            if fits(F, ca - 0.3, cb - 0.6, ca + 0.3, cb + 0.6, poly, excl, 0.2):
+                F.box(mb, "int_light", ca - 0.3, cb - 0.6, ca + 0.3, cb + 0.6, z - 0.025, z - 0.002, skip=("top",))
+
+
+def row(mb, F, rooms, b0, b1, z0, z1, cw, win, front="-a", dc=None, ceil=None, ends=(False, False)):
+    """Room row between b0 and b1 along a: rooms = [(a0, a1, kind)], cross walls at each a0 (after the first;
+    ends adds the outer end walls), corridor wall on line b = cw with a door per room (dc: door offset from a0) and
+    a cased opening for 'open' rooms, fill + lights, optional drop ceiling height for the row."""
+    doors, holes = [], []
+    for (a0, a1, kind) in rooms:
+        if kind == "open":
+            holes.append((a0 + 0.15, a1 - 0.15, z0, min(z1, z0 + 3.2)))
+            lights(mb, F, a0 + 0.4, min(b0, b1) + 0.4, a1 - 0.4, max(b0, b1) - 0.4, ceil if ceil else z1)
+            continue
+        if kind == "void":
+            continue
+        doors.append(a0 + (dc if dc else (1.0 if a1 - a0 > 2.6 else (a1 - a0) / 2)))
+        if kind != "none":
+            room_fill(mb, F, kind, a0 + 0.075, min(b0, b1), a1 - 0.075, max(b0, b1), z0, win, front=front)
+        zl = ceil if ceil else z1
+        lights(mb, F, a0 + 0.4, min(b0, b1) + 0.4, a1 - 0.4, max(b0, b1) - 0.4, zl)
+        if ceil:
+            F.box(mb, "int_white", a0, min(b0, b1), a1, max(b0, b1), ceil, ceil + 0.05, fm={"bottom": "ceil_bar"})
+    pwall(mb, F, rooms[0][0], cw, rooms[-1][1], cw, z0, z1, holes=holes, doors=doors)
+    for (a0, a1, kind) in rooms[1:]:
+        wall(mb, F, a0, b0, a0, b1, z0, z1)
+    for flag, a in zip(ends, (rooms[0][0], rooms[-1][1])):
+        if flag:
+            wall(mb, F, a, b0, a, b1, z0, z1)
+
+
+def piers(P0, P1, fam, F):
+    """Frame-a coordinates of the pier midpoints between the window centres of facade P0 -> P1 (bays())."""
+    A, B = Vector(P0), Vector(P1)
+    t = (B - A).normalized()
+    cen = [A + t * c for c in bays((B - A).length, fam)[0]]
+    a = sorted((p - F.o).dot(F.ax) for p in cen)
+    return [(x + y) / 2 for x, y in zip(a, a[1:])]
+
+
+def snap(x, mids, tol=1.8):
+    m = min(mids, key=lambda q: abs(q - x)) if mids else x
+    return m if abs(m - x) <= tol else x
+
+
+def iwall(mb, F, a0, b0, a1, b1, z0, z1, pitch=3.4, ww=2.6, doors=(), sill=0.9, head=3.1, mat="int_wall"):
+    """Corridor wall with a run of dark-framed interior windows on 'pitch' (doors take precedence)."""
+    along_a = abs(a1 - a0) >= abs(b1 - b0)
+    s0, s1 = sorted((a0, a1)) if along_a else sorted((b0, b1))
+    wins = []
+    n = int((s1 - s0) / pitch)
+    for k in range(n):
+        c = s0 + (s1 - s0 - n * pitch) / 2 + pitch * (k + 0.5)
+        if all(abs(c - d) > ww / 2 + 0.7 for d in doors):
+            wins.append((c, ww, z0 + sill, z0 + head))
+    wall(mb, F, a0, b0, a1, b1, z0, z1, doors=doors, mat=mat, wins=wins)
+
+
+def party_runs(mb, p0, p1, z0, zmax, m_out="int_wall_gw", m_in="int_wall", only=None, cased=(), clip=None):
+    """Party wall in the hidden runs of the exterior edge p0 -> p1 (ccw, so 'out' points at the neighbour):
+    z0 .. min(cov, zmax); only = covering height to accept (e.g. 13.3 for the atrium); clip = (smin, smax)."""
+    A, t, out, L = _edge(p0, p1)
+    for (s0, s1, cov) in runs(A, t, out, L):
+        if cov <= 0.0 or (only is not None and abs(cov - only) > 0.05):
+            continue
+        if clip:
+            s0, s1 = max(s0, clip[0]), min(s1, clip[1])
+            if s1 - s0 < 0.05:
+                continue
+        zt = min(cov, zmax)
+        if zt - z0 < 0.05:
+            continue
+        cs = [c for c in cased if c[0] >= s0 + 0.05 and c[1] <= s1 - 0.05 and c[3] <= zt]
+        party(mb, A, t, out, s0, s1, z0, zt, m_out, m_in, (), cs)
+
+
+def clock(mb, c_uv, z0=4.9):
+    """Heavilon Hall clock (salvaged 1894 clock, displayed in the Gatewood atrium): dark wood case on a plinth,
+    white dial facing +v with hands and a bronze bezel."""
+    F = BAR
+    u, v = c_uv
+    F.box(mb, "furn_dark", u - 0.9, v - 0.25, u + 0.9, v + 0.25, z0, z0 + 2.4)
+    F.box(mb, "wood", u - 1.0, v - 0.3, u + 1.0, v + 0.3, z0 + 2.4, z0 + 2.55)
+    zc = z0 + 1.25
+    P = BAR.p(u, v + 0.26)
+    n = 16
+    ring = [Vector((*(BAR.p(u + 0.8 * math.cos(2 * math.pi * k / n), v + 0.26))[:2], zc + 0.8 * math.sin(2 * math.pi * k / n)))
+            for k in range(n)]
+    mb.poly("clock_face", ring[::-1])
+    for k in range(n):
+        a, b = ring[k], ring[(k + 1) % n]
+        mb.poly("bronze", [a, b, b + Vector((0, 0, 0)) + (b - Vector((*P[:2], zc))) * 0.08,
+                           a + (a - Vector((*P[:2], zc))) * 0.08])
+    F.box(mb, "metal_dark", u - 0.025, v + 0.27, u + 0.025, v + 0.29, zc, zc + 0.6)     # minute hand
+    F.box(mb, "metal_dark", u, v + 0.27, u + 0.42, v + 0.29, zc - 0.025, zc + 0.025)    # hour hand
+
+
+# ======================================================================== r03 interior: Gatewood W block and courtyard block
+
+
+def w_excl(fl):
+    """Areas of the W block that are not the open g2 zone on floor fl (1, 2, 3), as xy polygons."""
+    ex = [uvp(rect(-30.6, 8.45, -4.11, 10.75)), uvp(rect(-17.7, 10.6, -4.11, 13.95)),
+          gfp(rect(W_ST[0] - 0.7, W_ST[1] - 0.7, W_ST[2] + 0.7, W_ST[3] + 0.4))]
+    ex.append(uvp(rect(-28.7, 2.85, -4.11, 10.75)) if fl == 1 else uvp(rect(-26.2, 2.85, -4.11, 8.6)))
+    return ex
+
+
+def build_w_interior(mb):
+    F = BAR
+    wf1, wup = uvp(W_F1), uvp(W_UP)
+    sth = gfp(rect(W_ST[0], W_ST[1] + 1.3, W_ST[2], W_ST[3]))
+    slab(mb, wf1, [], 0.15, 0.15, "terrazzo", None, "int_white")
+    for zt, zb in GW_LV[1:]:
+        slab(mb, wup, [sth], zt, zt - zb, "carpet", "ceil_bar", "int_white")
+    slab(mb, wup, [], 15.45, 0.0, None, "ceil_bar")
+    se = piers(uv(-28.61, 14.30), uv(-3.76, 14.30), FAM["gw16"], BAR)
+    s13, s85, s175 = snap(-13.0, se), snap(-8.5, se), snap(-17.5, se)
+    # ---- floor 1 (0.15, double height to 7.3)
+    z0, z1 = 0.15, 7.3
+    wall(mb, F, -25.87, 4.15, -25.87, 7.4, z0, 4.6)                     # vestibule 1H12 behind the portal
+    wall(mb, F, -20.91, 4.15, -20.91, 8.525, z0, z1)
+    wall(mb, F, -25.87, 7.4, -20.91, 7.4, z0, 4.6, doors=(-24.5, -22.3), mat="rail_glass", th=0.04, dh=2.6, dw=1.6)
+    F.box(mb, "int_white", -25.87, 4.15, -20.91, 7.4, 4.6, 4.66, fm={"bottom": "ceil_bar"})
+    F.box(mb, "int_wall_gw", -25.87, 4.15, -20.91, 4.3, 4.66, z1)
+    lights(mb, F, -25.5, 4.5, -21.3, 7.0, 4.6, sa=2.0, sb=1.6)
+    F.box(mb, "wood", -27.7, 8.1, -26.6, 10.3, z0, z0 + 1.05)            # lobby: reception desk, seating
+    F.box(mb, "lab_top", -27.75, 8.05, -26.55, 10.35, z0 + 1.05, z0 + 1.1)
+    sofa(mb, F, -25.0, 9.7, 2.4, 0.8, z0, back="+b")
+    sofa(mb, F, -22.3, 9.7, 1.2, 0.8, z0, back="+b")
+    lights(mb, F, -28.0, 7.7, -21.2, 10.4, z1, sa=2.3, sb=1.4)
+    iwall(mb, F, -20.91, 8.525, -4.11, 8.525, z0, z1, doors=(-19.7, -6.2))   # Research Lab 1164 (high bay)
+    grid_fill(mb, F, -20.4, 3.5, -4.6, 8.0, z0, wf1, "machine", sa=3.4, sb=2.25)
+    for b in (3.3, 8.1):   # bridge-crane runway beams and the bridge with its hoist
+        F.box(mb, "metal_dark", -20.8, b - 0.12, -4.25, b + 0.12, 6.3, 6.6)
+    F.box(mb, "metal_dark", -12.6, 3.2, -12.2, 8.2, 6.0, 6.3)
+    F.box(mb, "machine", -12.55, 5.4, -12.25, 5.9, 5.4, 6.0)
+    lights(mb, F, -20.5, 3.3, -4.5, 8.1, z1, sa=3.3, sb=2.4)
+    F.box(mb, "int_white", -20.91, 8.6, -4.11, 10.6, 4.0, 4.06, fm={"bottom": "ceil_bar"})   # corridor ceiling
+    lights(mb, F, -20.6, 8.6, -4.4, 10.6, 4.0, sa=2.4, sb=2.0)
+    row(mb, F, [(s175, s13, "rest"), (s13, -8.7, "rest"), (-8.7, -6.3, "open"), (-6.3, -4.11, "office")],
+        10.675, 13.95, z0, z1, 10.675, "+b", ceil=4.0, ends=(True, False))
+    grid_fill(mb, GF, -15.5, 0.5, -0.5, 18.5, z0, wf1, "machine", w_excl(1), sa=3.4, sb=2.6)
+    plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wf1, w_excl(1)[2:3], 3.0, 3.0)
+    # ---- floors 2 and 3 (offices and conference rooms on the mall side, lab / open office in the g2 tail)
+    nw = [-26.1, -23.39, -19.5, -15.53, -12.28, -9.035, -4.11]   # pier centres of the NW face
+    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.5, 15.45))):
+        F.box(mb, "vinyl", -30.5, 8.6, -4.11, 10.6, z0, z0 + 0.006, skip=("bottom",))
+        lights(mb, F, -30.2, 8.6, -4.4, 10.6, z1, sa=3.25, sb=2.0)
+        mr = [(x, y, "office") for x, y in zip(nw, nw[1:])]
+        if k == 0:   # conference rooms 2163-2165
+            mr[2:5] = [(x, y, "class") for (x, y, _) in mr[2:5]]
+            sr = [(s175, s13, "rest"), (s13, -9.0, "office"), (-9.0, -6.0, "open"), (-6.0, -4.11, "office")]
+        else:
+            sr = [(s175, s13, "rest"), (s13, s85, "office"), (s85, -4.11, "office")]
+        row(mb, F, mr, 2.85, 8.525, z0, z1, 8.525, "-b", front="-a", ends=(True, False))
+        row(mb, F, sr, 10.675, 13.95, z0, z1, 10.675, "+b", ends=(True, False))
+        grid_fill(mb, GF, -15.5, 0.5, -0.5, 18.5, z0, wup, ("desk", "bench")[k], w_excl(2), sa=3.6, sb=3.0)
+        plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wup, w_excl(2)[2:3], 3.0, 3.0)
+    # ---- W stair (switch-back against the SW wall) with its enclosure
+    ustair(mb, GF, *W_ST, [0.15, 7.9, 12.5])
+    seg_rail(mb, GF.p(W_ST[0], W_ST[1] + 1.3), GF.p((W_ST[0] + W_ST[2]) / 2, W_ST[1] + 1.3), 12.5)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 15.45)):
+        wall(mb, GF, W_ST[0] - 0.1, W_ST[1], W_ST[0] - 0.1, W_ST[3], z0, z1)
+        wall(mb, GF, W_ST[2] + 0.1, W_ST[1], W_ST[2] + 0.1, W_ST[3], z0, z1, doors=(W_ST[1] + 0.65,))
+    # ---- party walls: g1 / atrium (cased links at the corridor and the balcony), g1 / g3 corner, g2 / g3
+    party_runs(mb, uv(-3.76, 14.30), uv(-3.76, 2.30), 0.0, 13.3, only=13.3,
+               cased=[(3.9, 5.5, 0.15, 3.4), (3.9, 5.5, 7.9, 10.2)])
+    party_runs(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), 0.0, 13.3, only=13.3,
+               cased=[(20.11, 22.11, 0.15, 3.4), (19.61, 22.61, 7.9, 10.2)])
+    party_runs(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), 0.0, 16.0, only=20.0)
+    party_runs(mb, GF.p(0.0, 19.1), GF.p(0.0, 0.0), 0.0, 15.8, clip=(0.0, 18.42),
+               cased=[(15.6, 17.6, 0.15, 3.4), (15.6, 17.6, 7.9, 10.2), (15.6, 17.6, 12.5, 14.8)])
+
+
+def build_g3_interior(mb):
+    F = GF
+    g3p = gfp(G3P)
+    sth = gfp(rect(G3_ST[0], G3_ST[1] + 1.3, G3_ST[2], G3_ST[3]))
+    well = rect(6.5, 6.5, 27.7, 12.6)
+    slab(mb, g3p, [], 0.15, 0.15, "terrazzo", None, "int_white")
+    for zt, zb in GW_LV[1:]:
+        slab(mb, g3p, [sth], zt, zt - zb, "carpet", "ceil_g3", "int_white")
+    slab(mb, g3p, [gfp(well)], 19.4, 0.0, None, "ceil_g3")
+    slab(mb, gfp(well), [], 17.5, 0.0, None, "ceil_g3")
+    F.box(mb, "int_white", *well[0], *well[2], 17.5, 19.4, skip=("top", "bottom"))   # bulkhead under the well
+    S = [Vector(p) for p in VOL["g3_south"]]
+    fam = FAM["gw20"]
+    sp = sorted(piers(S[0], S[1], fam, F) + piers(S[4], S[5], fam, F) +
+                piers(S[2], S[3], dict(fam, rows=fam["rows"][1:]), F))
+    a7, a28 = snap(7.0, sp), snap(28.0, sp)
+    # ---- floor 1: corridor open to the atrium, interior-window wall, study rooms, labs 1185 / 1183, south lobby
+    z0, z1 = 0.15, 7.3
+    iwall(mb, F, 3.8, 4.0, 13.65, 4.0, z0, z1, doors=(5.4, a7 + 1.0))
+    pwall(mb, F, 13.65, 4.0, 21.75, 4.0, z0, z1, holes=[(14.0, 21.4, z0, 4.3)])
+    iwall(mb, F, 21.75, 4.0, 33.85, 4.0, z0, z1, doors=(22.8, a28 + 1.0))
+    for a in (a7, 13.65, 21.75, a28):
+        wall(mb, F, a, 4.0, a, 17.3 if a in (13.65, 21.75) else 18.75, z0, z1)
+    wall(mb, F, 3.8, 11.4, a7, 11.4, z0, 4.0, doors=(5.4,))
+    for r in (rect(3.8, 4.0, a7, 18.75), rect(0.0, 13.5, 3.8, 18.75)):
+        F.box(mb, "int_white", *r[0], *r[2], 4.0, 4.06, fm={"bottom": "ceil_bar"})
+        lights(mb, F, r[0][0] + 0.4, r[0][1] + 0.4, r[2][0] - 0.4, r[2][1] - 0.4, 4.0)
+    grid_fill(mb, F, 3.9, 4.1, a7 - 0.1, 11.3, z0, g3p, "study", sa=3.0, sb=3.4)
+    grid_fill(mb, F, 3.9, 11.5, a7 - 0.1, 18.6, z0, g3p, "study", sa=3.0, sb=3.4)
+    grid_fill(mb, F, 0.1, 13.6, 3.7, 18.6, z0, g3p, "study", sa=3.6, sb=2.5)
+    labroom(mb, F, a7 + 0.1, 4.1, 13.55, 18.65, z0)
+    grid_fill(mb, F, 14.3, 5.2, 21.1, 16.4, z0, g3p, "lounge", sa=3.4, sb=3.7)
+    grid_fill(mb, F, 21.9, 4.2, a28 - 0.1, 18.6, z0, g3p, "machine", sa=3.0, sb=2.8)
+    labroom(mb, F, a28 + 0.1, 4.1, 33.75, 18.65, z0, machines=True)
+    for a0, a1 in ((a7, 13.65), (13.65, 21.75), (21.75, a28), (a28, 33.85)):
+        lights(mb, F, a0 + 0.4, 4.4, a1 - 0.4, 18.3, z1, sa=2.6, sb=2.8)
+    lights(mb, F, 0.8, 0.6, 33.4, 3.6, z1, sa=3.4, sb=3.0)
+    # ---- floor 2: balcony over the atrium, inner rooms, corridor, south offices on the window piers
+    z0, z1 = 7.9, 11.75
+    seg_rail(mb, F.p(19.72, 0.0), F.p(30.04, 0.0), z0)
+    iwall(mb, F, 3.8, 4.0, 33.85, 4.0, z0, z1, doors=(5.0, 11.6, 18.4, 25.2, 31.0))
+    row(mb, F, [(3.8, 10.6, "class"), (10.6, 17.4, "class"), (17.4, 24.2, "lab"), (24.2, 33.85, "lab")],
+        4.0, 11.0, z0, z1, 11.0, "-b", front="-a")
+    lights(mb, F, 0.8, 0.6, 33.4, 3.6, z1, sa=3.4, sb=3.0)
+    lights(mb, F, 4.1, 11.1, 33.6, 13.5, z1, sa=3.4, sb=2.4)
+    for (a0, a1, b1) in ((3.8, 13.65, 18.75), (13.65, 21.75, 17.255), (21.75, 33.85, 18.75)):
+        e = [a0] + [m for m in sp if a0 + 1.5 < m < a1 - 1.5] + [a1]
+        row(mb, F, [(x, y, "office") for x, y in zip(e, e[1:])], 13.6, b1, z0, z1, 13.6, "+b", ends=(True, False))
+    lights(mb, F, 0.4, 13.9, 3.4, 18.4, z1, sa=1.5, sb=2.4)
+    # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
+    z0 = 12.5
+    grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
+    plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(well)], 3.4, 3.0)
+    lights(mb, F, 6.8, 6.8, 27.4, 12.3, 17.5, sa=3.4, sb=2.0)
+    # ---- stair and enclosure (all floors)
+    ustair(mb, F, *G3_ST, [0.15, 7.9, 12.5])
+    seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.5)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 19.4)):
+        wall(mb, F, 3.8, 4.0, 3.8, 13.5, z0, z1, doors=(4.85,))
+        wall(mb, F, 0.0, 13.5, 3.8, 13.5, z0, z1)
+    # ---- party walls: east wing / atrium corner (cased links), floor-3 strip above the atrium roof
+    party_runs(mb, F.p(34.2, 19.1), F.p(34.2, 0.0), 0.0, 19.2,
+               cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.5, 14.8)])
+    party_runs(mb, F.p(34.2, 0.0), F.p(0.0, 0.0), 12.5, 13.3, only=13.3)
+
+
+# ======================================================================== r03 interior: Gatewood atrium, east wing, assembly
+LOW2 = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (-3.4, 27.43), (3.9, 27.43), (3.9, 34.73),
+        (6.825, 37.655), (5.03, 39.45), (26.8, 39.45), (26.8, 19.55), (0, 19.55)]   # floor 2: void B on the edge
+COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (-2.7, 27.75), (3.55, 27.75), (3.55, 34.0)]
+
+
+def edge_piers(poly, d, fam, F):
+    """Pier midpoints (frame a) of the facade edges of poly whose outward normal is along d (xy)."""
+    P = ccw([tuple(p) for p in poly])
+    res = []
+    for i in range(len(P)):
+        A, t, out, L = _edge(P[i], P[(i + 1) % len(P)])
+        if out.dot(Vector(d)) > 0.9 and L > 3.0:
+            res += piers(P[i], P[(i + 1) % len(P)], fam, F)
+    return sorted(res)
+
+
+def classroom_1130(mb):
+    """Tiered classroom (Purdue room list: ME 1130 in the Gatewood atrium block): eight 0.15 m tiers rising to the
+    back (the old court wall of the 1932 bar), continuous tables with black chairs, centre aisle, front flat zone
+    with lectern and whiteboards; double height to the 7.3 soffit. Size and orientation are estimates."""
+    F = BAR
+    wall(mb, F, 10.6, 19.55, 10.6, 39.45, 0.15, 7.3, doors=(35.8, 38.2), dw=1.6)
+    for k in range(8):
+        v1 = 34.5 - 1.87 * k
+        v0, h = v1 - 1.87, 0.15 + 0.15 * (k + 1)
+        F.box(mb, "int_white", 10.675, max(19.55, v0), 26.8, v1, 0.15, h, fm={"top": "carpet"}, skip=("bottom",))
+        for (s0, s1) in ((11.3, 17.9), (19.3, 26.2)):
+            table(mb, F, s0, v1 - 0.58, s1 - s0, 0.45, h)
+            n = int((s1 - s0) / 0.7)
+            for j in range(n):
+                chair(mb, F, s0 + (s1 - s0) * (j + 0.5) / n, v1 - 1.05, h, face="+b")
+    wboard(mb, F, 12.5, 39.42, 18.2, 39.45, 0.15)
+    wboard(mb, F, 19.0, 39.42, 24.7, 39.45, 0.15)
+    F.box(mb, "wood", 17.9, 37.0, 19.3, 37.6, 0.15, 1.1)   # lectern / instructor station
+    F.box(mb, "board", 14.5, 39.4, 23.2, 39.42, 3.3, 6.6)  # projection screen
+    lights(mb, F, 11.0, 19.9, 26.4, 39.1, 7.3, sa=2.4, sb=2.4)
+
+
+def build_atrium(mb):
+    F = BAR
+    low, low2 = uvp(LOW), uvp(LOW2)
+    va, vb = uvp(VOID_A), uvp(VOID_B)
+    sky = [sky_poly(c, SKY_R) for c in skylights()]
+    slab(mb, low, [], 0.15, 0.15, "terrazzo", None, "int_white")
+    slab(mb, low2, [va], 7.9, 0.6, "carpet", "ceil_bar", "int_white")
+    slab(mb, low, sky, 11.9, 0.0, None, "ceil_bar")
+    for c in COLS:
+        cyl(mb, "column", uv(*c), 0.33, 0.15, 11.9)
+    for P in (VOID_A, VOID_B[:2] + VOID_B[2:]):
+        for i in range(len(P) - (1 if P is not VOID_A else 0)):
+            seg_rail(mb, uv(*P[i]), uv(*P[(i + 1) % len(P)]), 7.9)
+    clock(mb, (-6.45, 18.35), 4.9)
+    # ---- floor 1: link corridor, open atrium (lounge, study, display cases), kitchen / IDF, classroom 1130
+    classroom_1130(mb)
+    wall(mb, F, 7.0, 22.0, 7.0, 32.0, 0.15, 4.0, doors=(24.5, 29.5))
+    for v in (22.0, 27.0, 32.0):
+        wall(mb, F, 7.0, v, 10.6, v, 0.15, 4.0)
+    F.box(mb, "int_white", 7.0, 22.0, 10.6, 32.0, 4.0, 4.06, fm={"bottom": "ceil_bar"})
+    F.box(mb, "furn_dark", 9.95, 22.3, 10.5, 26.7, 0.15, 1.05)
+    F.box(mb, "lab_top", 9.9, 22.3, 10.55, 26.7, 1.05, 1.1)
+    F.box(mb, "machine", 9.7, 27.6, 10.45, 31.4, 0.15, 2.3)
+    lights(mb, F, 7.4, 22.4, 10.2, 31.6, 4.0, sa=1.8, sb=2.5)
+    for (a0, a1) in ((1.0, 4.4), (5.0, 8.4)):   # display cases along the old court wall
+        F.box(mb, "wood", a0, 19.75, a1, 20.25, 0.15, 0.95)
+        F.box(mb, "glass", a0 + 0.05, 19.8, a1 - 0.05, 20.2, 0.95, 1.95)
+    cx = [uvp(rect(c[0] - 0.9, c[1] - 0.9, c[0] + 0.9, c[1] + 0.9)) for c in COLS]
+    ex1 = cx + [uvp(rect(6.8, 19.55, 26.8, 39.45)), uvp(rect(-3.76, 5.5, 0.0, 19.9)), uvp(rect(-8.0, 17.6, -4.9, 19.4))]
+    grid_fill(mb, F, -12.0, 15.0, 6.8, 27.0, 0.15, low, "lounge", ex1, sa=4.2, sb=4.0)
+    grid_fill(mb, F, -3.0, 27.0, 6.8, 38.5, 0.15, low, "study", ex1, sa=3.2, sb=3.0)
+    plights(mb, F, -16.0, 5.5, 26.8, 39.45, 7.3, low2, [va, uvp(rect(6.8, 19.55, 26.8, 39.45))], 3.0, 3.0)
+    lights(mb, F, -3.5, 5.8, -0.25, 19.3, 7.3, sa=3.0, sb=2.4)
+    # ---- floor 2: tutoring rooms 2142 / 2139, workroom, lounge, offices, student organisation room
+    z0, z1 = 7.9, 11.9
+    for a in (0.0, 4.4, 9.0):
+        wall(mb, F, a, 19.55, a, 24.8, z0, z1)
+    iwall(mb, F, 0.0, 24.8, 9.0, 24.8, z0, z1, pitch=2.3, ww=1.6, doors=(1.1, 5.5))
+    classroom(mb, F, 0.1, 19.6, 4.3, 24.7, z0, front="-a")
+    classroom(mb, F, 4.5, 19.6, 8.9, 24.7, z0, front="+a")
+    wall(mb, F, 21.0, 19.55, 21.0, 39.45, z0, z1, doors=(20.6, 28.0, 33.0))
+    wall(mb, F, 21.0, 31.0, 26.8, 31.0, z0, z1)
+    labroom(mb, F, 21.1, 19.65, 26.7, 30.9, z0)
+    classroom(mb, F, 21.1, 31.1, 26.7, 39.35, z0, front="+b")
+    wall(mb, F, 16.0, 26.0, 16.0, 39.45, z0, z1, doors=(27.7, 31.1, 34.4, 37.8))
+    wall(mb, F, 16.0, 26.0, 21.0, 26.0, z0, z1)
+    for (v0, v1) in ((26.0, 29.4), (29.4, 32.8), (32.8, 36.1), (36.1, 39.45)):
+        if v0 > 26.0:
+            wall(mb, F, 16.0, v0, 21.0, v0, z0, z1)
+        office(mb, F, 16.1, v0 + 0.1, 20.9, v1 - 0.1, z0, win="+a")
+        lights(mb, F, 16.4, v0 + 0.4, 20.6, v1 - 0.4, z1)
+    for (a0, b0, a1, b1) in ((0.1, 19.65, 4.3, 24.7), (4.5, 19.65, 8.9, 24.7), (21.1, 19.65, 26.7, 30.9),
+                             (21.1, 31.1, 26.7, 39.35)):
+        lights(mb, F, a0 + 0.3, b0 + 0.3, a1 - 0.3, b1 - 0.3, z1)
+    ex2 = cx + [uvp(rect(-0.2, 19.55, 9.2, 25.0)), uvp(rect(15.8, 19.55, 26.8, 39.45)), va, vb]
+    grid_fill(mb, F, 10.0, 26.0, 15.6, 32.0, z0, low2, "lounge", ex2, sa=2.8, sb=3.0)
+    grid_fill(mb, F, 4.0, 32.4, 15.6, 39.0, z0, low2, "study", ex2, sa=2.9, sb=3.0)
+    grid_fill(mb, F, 9.4, 19.8, 15.6, 25.8, z0, low2, "study", ex2, sa=3.0, sb=3.0)
+    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2[-2:] + [uvp(rect(-0.2, 19.55, 9.2, 25.0)),
+                                                                 uvp(rect(15.8, 19.55, 26.8, 39.45))] + sky, 3.0, 3.0)
+    # ---- party walls: atrium / east wing (classroom front, doors at floors 1 and 2); side lobby
+    pwall(mb, F, 5.03, 39.625, 26.8, 39.625, 0.0, 13.3, th=0.35, mat="int_wall_gw",
+          holes=[(5.4, 6.8, 0.15, 2.5), (13.4, 14.6, 7.9, 10.1), (23.4, 24.6, 7.9, 10.1)])
+    lob = uvp(LOBBY)
+    slab(mb, lob, [], 0.15, 0.15, "terrazzo", None, "int_white")
+    slab(mb, lob, [], 4.0, 0.0, None, "ceil_bar")
+    for poly in VOL["gw_east"]:
+        P = ccw([tuple(p) for p in poly])
+        for i in range(len(P)):
+            party_runs(mb, P[i], P[(i + 1) % len(P)], 4.0, 4.6, only=4.6)
+    plights(mb, F, 3.8, 50.7, 9.2, 56.1, 4.0, lob, (), 1.6, 1.6)
+
+
+def build_east_interior(mb):
+    F = BAR
+    east = uvp(EAST)
+    sth = uvp(rect(E_ST[0], E_ST[1] + 1.3, E_ST[2], E_ST[3]))
+    slab(mb, east, [], 0.15, 0.15, "terrazzo", None, "int_white")
+    for zt, zb in GW_LV[1:]:
+        slab(mb, east, [sth], zt, zt - zb, "vinyl", "ceil_bar", "int_white")
+    slab(mb, east, [], 15.45, 0.0, None, "ceil_bar")
+    fam = dict(FAM["gw18"], end=0.45, pitch=2.9)
+    npr = edge_piers(VOL["gw_east"][0], -Vector(V2), fam, F)
+    spr = edge_piers(VOL["gw_east"][0], Vector(V2), fam, F)
+    ex = [uvp(rect(E_ST[0] - 0.6, E_ST[1] - 0.4, 26.8, 53.99))]
+    # ---- floor 1: high-bay lab open to the side lobby, stair enclosure
+    grid_fill(mb, F, -5.0, 40.4, 22.4, 53.6, 0.15, east, "machine", ex + [uvp(rect(2.5, 47.5, 9.5, 54.0))],
+              sa=3.4, sb=2.6)
+    plights(mb, F, -6.0, 39.8, 26.8, 54.0, 7.3, east, ex, 3.0, 3.0)
+    for (z0, z1) in ((0.15, 7.3), (7.9, 11.75), (12.5, 15.45)):
+        wall(mb, F, 22.9, 44.4, 22.9, 53.99, z0, z1, doors=(45.15,))
+        wall(mb, F, 22.9, 44.4, 26.8, 44.4, z0, z1)
+    ustair(mb, F, *E_ST, [0.15, 7.9, 12.5])
+    seg_rail(mb, F.p(E_ST[0], E_ST[1] + 1.3), F.p((E_ST[0] + E_ST[2]) / 2, E_ST[1] + 1.3), 12.5)
+    # ---- floors 2 and 3: corridor v 44.5-46.5, offices / classroom on the north, labs in the sawtooth bays
+    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.5, 15.45))):
+        F.box(mb, "terrazzo", -0.5, 44.5, 22.9, 46.5, z0, z0 + 0.006, skip=("bottom",))
+        lights(mb, F, 0.0, 44.5, 22.6, 46.5, z1, sa=3.0, sb=2.0)
+        e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [22.9]
+        kinds = ("office", "class", "office", "office") if k == 0 else ("office",) * 4
+        row(mb, F, [(x, y, kd) for x, y, kd in zip(e, e[1:], kinds)], 39.8, 44.5, z0, z1, 44.5, "-b",
+            front="-a", ends=(False, False))
+        s1 = snap(14.5, spr)
+        pwall(mb, F, -0.5, 46.5, 22.9, 46.5, z0, z1, doors=(1.0, 7.0, s1 + 1.0))
+        wall(mb, F, 6.04, 46.5, 6.04, 50.6, z0, z1)
+        wall(mb, F, s1, 46.5, s1, 53.9, z0, z1)
+        grid_fill(mb, F, -6.0, 46.8, 22.6, 53.8, z0, east, "bench" if k == 0 else "desk", ex, sa=3.6, sb=2.6)
+        plights(mb, F, -6.0, 46.6, 22.8, 54.0, z1, east, ex, 2.8, 2.6)
+    # ---- party walls: gw_east / 1929 above the 1929 roof belongs to the facade; nothing else to add
+
+
+def build_interior(M, root):
+    """r03 interior: one object per material for each part, all parented to AssetRoot (first-pass interior objects
+    stay in the hidden ME_FirstPass_Interior_Superseded_r03 collection)."""
+    parts = (("Interior_1932_Bar", build_bar_interior), ("Interior_1929", build_1929_interior),
+             ("Interior_1942_1948", build_1942_interior), ("Interior_Gatewood_W", build_w_interior),
+             ("Interior_Gatewood_Court", build_g3_interior), ("Interior_Gatewood_East", build_east_interior),
+             ("Interior_Gatewood_Atrium", build_atrium))
+    n = 0
+    for name, fn in parts:
+        mb = MB()
+        fn(mb)
+        n += len(mb.build(PFX + name, M, root))
+    return n
+
+
+# ======================================================================== r03 main
+SUPERSEDED = "ME_FirstPass_Interior_Superseded_r03"
+FIRST_PASS_INTERIOR = ("ME_Official_857_Estimated_Floor", "ME_Official_108_Estimated_Floor", "ME_Slide12_Partition")
+
+
+def keep_first_pass_interior(coll, root):
+    """Brief 1.5: never delete the first-pass interior. Its estimated floor plates and slide-12 partitions are
+    superseded by the r03 interior, so they move (unchanged in world space) into a hidden child collection of
+    Asset_mechanical_engineering instead of being deleted. Their parent becomes AssetRoot (identity) with the world
+    matrix preserved: in the base asset some were parented to first-pass shell objects that are deleted below,
+    which would otherwise shift them."""
+    sub = bpy.data.collections.get(SUPERSEDED)
+    if sub is None:
+        sub = bpy.data.collections.new(SUPERSEDED)
+    if sub.name not in [c.name for c in coll.children]:
+        coll.children.link(sub)
+    moved = []
+    before = {}
+    for ob in list(coll.all_objects):
+        if ob.name.startswith(FIRST_PASS_INTERIOR):
+            mw = ob.matrix_world.copy()
+            before[ob.name] = mw.copy()
+            if ob.parent is not None and ob.parent != root:
+                print(PFX + "REPARENT", ob.name, "from", ob.parent.name)
+            ob.parent = root
+            ob.matrix_parent_inverse.identity()
+            ob.matrix_world = mw
+            for c in list(ob.users_collection):
+                if c != sub:
+                    c.objects.unlink(ob)
+            if sub not in ob.users_collection:
+                sub.objects.link(ob)
+            ob.hide_render = True
+            ob.hide_viewport = True
+            moved.append(ob.name)
+    sub.hide_render = True
+    sub.hide_viewport = True
+    def walk(lc):
+        if lc.collection == sub:
+            lc.hide_viewport = True
+        for ch in lc.children:
+            walk(ch)
+
+    for sc in bpy.data.scenes:
+        for vl in sc.view_layers:
+            walk(vl.layer_collection)
+    return sub, moved, before
+
+
 def main():
     coll = bpy.data.collections[COLL]
     root = bpy.data.objects[ROOT]
-    for ob in list(coll.objects):
-        if ob.name != ROOT:
-            bpy.data.objects.remove(ob, do_unlink=True)
+    sub, moved, before = keep_first_pass_interior(coll, root)
+    print(PFX + "KEPT_FIRST_PASS_INTERIOR", len(moved), sorted(moved)[:3], "...")
+    removed = {}
+    for ob in list(coll.all_objects):
+        if ob.name == ROOT or sub in ob.users_collection:
+            continue
+        key = "_".join(ob.name.split("_")[:3])
+        removed[key] = removed.get(key, 0) + 1
+        bpy.data.objects.remove(ob, do_unlink=True)
+    print(PFX + "REMOVED", sum(removed.values()), sorted(removed.items()))
+    bpy.context.view_layer.update()
+    dmax = max((max(abs(a - b) for ra, rb in zip(before[n], bpy.data.objects[n].matrix_world) for a, b in zip(ra, rb))
+                for n in moved), default=0.0)
+    print(PFX + "FIRST_PASS_MAX_MATRIX_DELTA", round(dmax, 6))
+    for ch in list(coll.children):
+        if ch != sub and len(ch.all_objects) == 0:
+            bpy.data.collections.remove(ch)
     for me in list(bpy.data.meshes):
         if me.users == 0:
             bpy.data.meshes.remove(me)
@@ -1164,12 +2514,15 @@ def main():
             bpy.data.images.remove(img)
         elif img.packed_file and os.path.isabs(img.filepath_raw):
             img.filepath_raw = "//" + bpy.path.basename(img.filepath_raw)
+    for lib in list(bpy.data.libraries):
+        print(PFX + "LIBRARY_PRESENT", lib.filepath)
     M = mats()
     VOLUMES.clear()
     VOLUMES.extend([("w1932", VOL["w1932"], 16.2), ("w1929", VOL["w1929"], 13.0), ("w1942", VOL["w1942"], 8.4),
                     ("g1", VOL["g1_mall"], 16.0), ("g2", VOL["g2_west"], 15.8), ("g3", VOL["g3_court"], 20.0)] +
                    [("gw_low", p, 13.3) for p in VOL["gw_low"]] + [("gw_east", p, 19.2) for p in VOL["gw_east"]] +
                    [("side_entry", VOL["side_entry"], 4.6)])
+    TEXTS.clear()
     mb = MB()
     build_1932(mb)
     mb.build(PFX + "1932_North_Wing", M, root)
@@ -1179,26 +2532,30 @@ def main():
     mb.build(PFX + "1942_1948_East_Wing", M, root)
     build_gatewood(mb)
     mb.build(PFX + "Gatewood", M, root)
-    build_rail(mb)
-    mb.build(PFX + "Detached_Block_RAIL", M, root)
     # engraved name over the historic doors (M01: two lines, MECHANICAL / ENGINEERING)
     A, B = Vector(uv(69.73, 0)), Vector(uv(0, 0))
     t = (B - A).normalized()
     out = Vector((t.y, -t.x))
     C = A + t * (69.73 - 54.07) - out * 0.45 + out * 0.026
-    for k, (txt, z) in enumerate((("MECHANICAL", 5.0), ("ENGINEERING", 4.7))):
-        cu = bpy.data.curves.new(f"{PFX}Name_{k}", "FONT")
-        cu.body = txt
-        cu.size = 0.22
+    hdg = math.atan2(t.y, t.x)
+    texts = [("Entrance_Name_0", "MECHANICAL", 0.22, (C.x, C.y, 5.0), hdg, "letter"),
+             ("Entrance_Name_1", "ENGINEERING", 0.22, (C.x, C.y, 4.7), hdg, "letter")] + list(TEXTS)
+    for (nm, body, size, loc, h, mk) in texts:
+        cu = bpy.data.curves.new(PFX + nm, "FONT")
+        cu.body = body
+        cu.size = size
         cu.align_x = "CENTER"
-        cu.extrude = 0.01
-        ob = bpy.data.objects.new(f"{PFX}Entrance_Name_{k}", cu)
+        cu.extrude = 0.01 if size > 0.1 else 0.004
+        ob = bpy.data.objects.new(PFX + nm, cu)
         coll.objects.link(ob)
         ob.parent = root
-        ob.location = (C.x, C.y, z)
-        ob.rotation_euler = (math.pi / 2, 0, math.atan2(t.y, t.x))
-        ob.data.materials.append(M["letter"])
-    print(PFX + "DONE", len(coll.objects))
+        ob.location = loc
+        ob.rotation_euler = (math.pi / 2, 0, h)
+        ob.data.materials.append(M.get(mk) or M["letter"])
+    n_int = build_interior(M, root)
+    n_mesh = sum(1 for o in coll.all_objects if o.type == "MESH")
+    print(PFX + "DONE", len(coll.all_objects), "objects", n_mesh, "meshes", n_int, "interior objects,",
+          len(sub.objects), "superseded first-pass interior objects kept hidden")
 
 
 main()
