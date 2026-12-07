@@ -14,6 +14,8 @@ param(
     [switch]$SkipFresh,
     [switch]$ForceBuilderCopy,
     [string]$SpViews = "",
+    [string]$ExtraViews = "",
+    [int]$ExtraTimeout = 9000,
     [string]$Note = ""
 )
 $wc = "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
@@ -59,7 +61,9 @@ if (-not $SkipSp) {
     python "$t\contact.py" "$ci\sp_contact.jpg" --cols 4 "$rd"
 }
 if (-not $SkipExtra) {
-    python $rb --building knoy_hall --timeout 5400 --tail 4 -- --python "$t\render_knoy_extra.py" -- "$asset" "$rd\extra" --viewfile "$t\knoy_views.json" --res $ExtraRes --samples $ExtraSamples --format JPEG
+    $exArgs = @("$asset", "$rd\extra", "--viewfile", "$t\knoy_views.json", "--res", "$ExtraRes", "--samples", "$ExtraSamples", "--format", "JPEG")
+    if ($ExtraViews) { $exArgs += @("--views", $ExtraViews) }
+    python $rb --building knoy_hall --timeout $ExtraTimeout --tail 4 -- --python "$t\render_knoy_extra.py" -- @exArgs
     if ($LASTEXITCODE -ne 0) { "extra renders FAILED"; exit 1 }
     python "$t\make_sheets.py" match "$t\knoy_views.json" "$s\sources" "$rd\extra" "$rd\comparisons" --tag $Rev
     foreach ($g in @("int", "close", "glaze", "plan", "section", "cut3d")) {
