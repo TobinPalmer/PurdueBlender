@@ -1,0 +1,188 @@
+{
+  "building_id": "hansen_life_sciences",
+  "revision": "r02",
+  "asset_path": "modular/buildings/hansen_life_sciences.blend",
+  "asset_sha256": "f882e1b52dc8d8202eaa8f979dcab72095b56ba78af583056503bc8694644a08",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T20:54:00Z",
+  "exterior_score": 9.15,
+  "interior_score": 7.1,
+  "score": 7.1,
+  "max_score": 10,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 3.0,
+        "max": 3.0,
+        "notes": "Signature Scholer Corp. stepped-drop ('inverted-L') dark-bronze horizontal ribbon windows on F2–F4 w/ crisp single-sheet glazing, recessed ground-floor glazed arcade under cantilevered brick piers, twin 1-story glazed East entrance vestibules, recessed stairwell slit windows on inward tower faces, lower intake louver pairs, and twin sectional overhead loading-dock doors."
+      },
+      "signature_architecture": {
+        "score": 2.3,
+        "max": 2.5,
+        "notes": "All 6 projecting dark-bronze horizontal-paneled towers (Z=21.05 m) w/ sunken inner TPO roof wells matching 2018 3DEP LiDAR, East fascia canopy + Purdue pole lantern + crisp black-and-gold Hansen/Cancer Research monument sign, SW rooftop mechanical penthouse + 7 lab fume-hood exhaust stack & insulated ductwork arrays + L-shaped NW white duct + twin west blowers matching ortho_2023_closeup.png, and SW loading dock w/ bumpers/bollards; -0.20 for the flat-shaded faceted polygon icosphere/rock chunks used for the red Japanese maple tree and green shrubs in the East entrance planter (ext_02_east_entrance.png)."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "notes": "Exact 26-vertex GIS FID 237 footprint (62.43 x 46.12 x 27.57 m) in manifest local coordinates at (0,0,0) (axis -1.2814 deg, placement_origin_xy_m=[-288.0, -570.0]) with LiDAR-verified tower & penthouse heights."
+      },
+      "material_color_trim_depth": {
+        "score": 0.95,
+        "max": 1.5,
+        "notes": "Clean panel lines and monument graphics; -0.55 because under neutral physical daylight (AgX exposure=0.0, bg=0.16), (a) sunlit brick washes out toward smooth pale dusty salmon-terracotta (reading almost stucco-like in ext_03_nw_oblique.png, north.png & south.png vs rich deeper terracotta running-bond Purdue brick w/ crisp mortar & tonal variation in purdue_hansen_event_photo_2022.jpg), and (b) the 6 projecting metal towers & East entrance fascia read light warm taupe/khaki-grey instead of deep dark espresso/chocolate-bronze (purdue_hansen_event_photo_2022.jpg, purdue_earchives_hansen_hall_2000s.jpg)."
+      },
+      "whole_building_consistency": {
+        "score": 0.9,
+        "max": 1.0,
+        "notes": "All four elevations, corner obliques, entrance, loading dock & aerial roof match reference photography and 2023 orthophoto closely; -0.10 for 1 exterior/slab true-2D SAT diff-mat overlap (HANS_Concrete_Dark vs HANS_Concrete at (31.2, 1.53, -0.17))."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 2.7,
+        "max": 3.0,
+        "notes": "Complete 5-level walkable life-sciences research facility (Basement NMR Core/Imaging/Chiller/Shelter, F1 East Main Lobby/Seminar 105/Admin/Dock, F2–F4 Wet Labs, F3 Break Lounge, F4 Library/Microscopy, NE/NW Stairwells, SW Elevator Core) aligned cleanly with exterior fenestration; -0.30 for bare un-outfitted restrooms on plan_f1..f4 (2 bare angled partition fins with zero visible toilets/sinks/vanities/mirrors and no eye-level restroom view) and sparse southern half of F4 Library/Microscopy (plan_f4.png)."
+      },
+      "architectural_structure_walls_circulation_ceilings_doors": {
+        "score": 1.65,
+        "max": 2.5,
+        "notes": "Watertight ceilings, recessed LED fixtures, oak acoustic wall slats, and full-height interior drywall (zero raw brick indoors); -0.85 for (a) open fall hazard under NE/NW stair handrails (only 1 sloped mid-rail & sparse posts ~1.5 m apart w/ zero vertical balusters) + raw jagged stepped concrete flight underside + pitch-black unlit shaft void below (int_05_stairwell.png), (b) missing interior door leaves along corridors (int_f2_corridor_elevator.png) & blank square elevator shaft cutouts with no stainless elevator doors/call panels (plan_f1..f4), and (c) 38 interior true-2D SAT diff-mat coplanar overlaps."
+      },
+      "signature_interior_spaces_furnishings_fixtures": {
+        "score": 1.15,
+        "max": 2.0,
+        "notes": "Crisp packed graphics (Molecular Oncology poster, Cancer Research donor wall, Cellular Imaging screen), realistic lab bench drawer fronts, ducted fume hoods, and NMR cryostat stairs + 5-Gauss rings; -0.85 for rigid 90-degree flat-slab chairs/armchairs & octagonal puck bases building-wide (int_01_f1_lobby.png, int_f1_seminar_105.png, int_03_f3_lounge.png, int_f4_library_microscopy.png, int_04_bsmt_nmr.png), sharp faceted rock ficus trees & bare slab reception desk in Lobby (int_01), completely featureless flat tan kitchenette cabinets + plain gray fridge + faceted polygonal café tables in 3F Break Lounge (int_03), blank yellow monolith flammable cabinet + opaque solid matte reagent cylinders + missing lab sinks/faucets/microscopes in F2 Wet Labs (int_02), bare smooth silver cylinder NMR magnets/dewars + bare desks in Basement NMR Core (int_04), and mint-green brick-on-a-stick banker's lamps in 4F Library."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.0,
+        "max": 1.5,
+        "notes": "100% native illumination (54 invisible Cycles area lights, 0 bad lights) and crisp packed signage; -0.50 for pitch-black unlit stairwell shaft below (int_05_stairwell.png), flat untextured plaster ceilings lacking ACT grid & HVAC diffusers in labs/corridors/lounges, and flat unarticulated cabinetry."
+      },
+      "whole_interior_completeness_walkthrough_consistency": {
+        "score": 0.6,
+        "max": 1.0,
+        "notes": "All 5 levels built out; -0.40 for unguarded stair rails, unfinished restrooms, missing corridor doors/elevator fronts, and sparse F4 microscopy & mechanical rooms."
+      }
+    }
+  },
+  "evidence": {
+    "real_sources_inspected": [
+      "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg",
+      "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
+      "audit/hansen_life_sciences/second_pass/sources/ortho_2023_closeup.png",
+      "audit/hansen_life_sciences/second_pass/sources/ortho_gis_overlay.png"
+    ],
+    "inspection_report": "audit/hansen_life_sciences/second_pass/review_r02/inspection_report.json",
+    "evaluator_script": "audit/hansen_life_sciences/second_pass/review_r02/inspect_and_render.py",
+    "sha256_matches_builder_claim": true,
+    "geometry_stats": {
+      "object_count": 63,
+      "mesh_count": 8,
+      "light_count": 54,
+      "bad_visible_lights": 0,
+      "total_verts": 99036,
+      "total_faces": 70244,
+      "materials_count": 55,
+      "packed_images": [
+        "HANS_LobbyDonorWall_Tex",
+        "HANS_MonumentSign_Tex",
+        "HANS_Projection_Tex",
+        "HANS_SafetyPoster_Tex"
+      ],
+      "unpacked_images": [],
+      "bounds_min": [
+        -24.7628,
+        -20.8628,
+        -4.262
+      ],
+      "bounds_max": [
+        37.6702,
+        25.2567,
+        23.308
+      ],
+      "size_m": [
+        62.4329,
+        46.1194,
+        27.57
+      ],
+      "non_ground_diff_mat_coplanar_overlaps": 39
+    }
+  },
+  "reviewed_views": [
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/ext_01_east_hero.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/ext_02_east_entrance.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/ext_03_nw_oblique.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/ext_04_roof_ortho.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/int_01_f1_lobby.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/int_02_f2_wet_lab.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/int_03_f3_lounge.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/int_04_bsmt_nmr.png",
+    "audit/hansen_life_sciences/second_pass/review_r02/renders/int_05_stairwell.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders/closeup_west_dock.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders/north.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders/south.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/int_f1_seminar_105.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/int_f2_corridor_elevator.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/int_f4_library_microscopy.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/plan_basement.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/plan_f1.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/plan_f2.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/plan_f3.png",
+    "audit/hansen_life_sciences/second_pass/revision_r02/renders_interior/plan_f4.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Terracotta Brick & Dark-Bronze Tower Albedo Calibration + East Planter Foliage (ext_01..03, north, south)",
+      "issue": "(a) Under neutral physical daylight (AgX exposure=0.0, bg=0.16), sunlit brick washes out toward smooth pale dusty salmon-terracotta (reading almost stucco-like in ext_03_nw_oblique.png, north.png & south.png vs rich deeper Purdue terracotta running-bond brick w/ crisp mortar & brick-to-brick color variation in purdue_hansen_event_photo_2022.jpg). (b) The 6 projecting metal towers & East entrance fascia read light warm taupe/khaki-grey instead of deep dark espresso/chocolate-bronze (purdue_hansen_event_photo_2022.jpg, purdue_earchives_hansen_hall_2000s.jpg). (c) The East entrance planter red Japanese maple tree and green shrubs are flat-shaded sharp polygonal rock/icosphere chunks (ext_02_east_entrance.png).",
+      "fix": "Deepen terracotta brick linear albedo & boost mortar contrast/tonal brick variation so running-bond masonry reads crisply at both close and oblique distances; deepen tower & canopy dark-bronze panels to rich dark chocolate-bronze/espresso (~(0.055, 0.045, 0.038), Roughness 0.48); replace flat-shaded faceted planter rock chunks with smooth organically sculpted multi-lobe evergreen shrubs and a smoothly branched burgundy-leaf Japanese maple."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "NE/NW Stairwell Safety Balusters, Sloped Soffit & Restrooms / Corridor Doors (int_05_stairwell.png, int_f2_corridor_elevator.png, plan_f1..f4)",
+      "issue": "(a) In int_05_stairwell.png, stair railings have only 1 sloped mid-rail and sparse posts ~1.5 m apart leaving giant open fall gaps into the pitch-black unlit shaft void below, and the underside of the upper concrete flight is a jagged un-finished staircase zig-zag. (b) Across plan_f1..f4, the stacked restrooms next to the SW elevator core show only 2 bare angled partition fins with zero visible toilets, sinks, vanities, or mirrors (and no eye-level restroom view was rendered). (c) Corridors (int_f2_corridor_elevator.png) have bare frame-only doorways with zero interior door leaves, and the SW elevator core has blank square cutouts without stainless elevator doors or call buttons.",
+      "fix": "Add dense vertical stainless balusters (<=0.11 m spacing) along all stair flights & landings, finish stair flight undersides with smooth sloped concrete/plaster soffits, and illuminate stair shafts cleanly; fully furnish all stacked restrooms (floor-pilastered toilet stalls + headrail + doors + porcelain toilets + multi-sink vanity w/ recessed oval basins, faucets, cabinet doors & framed mirror + tile wainscot) and render an eye-level restroom verification view; add corridor wood/glass door leaves w/ levers & glazing plus brushed-stainless elevator doors, hall lanterns & call buttons at the SW core."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "Building-Wide Sculpted Seating, Lobby Reception/Trees & 3F Break Lounge Kitchenette (int_01, int_03, int_f1_seminar_105, int_f4_library_microscopy)",
+      "issue": "(a) Every chair/armchair across Lobby, Seminar 105, 3F Break Lounge, 4F Library & Basement NMR Core is a sharp un-beveled 90-degree flat slab/cube (with clunky octagonal hockey-puck bases in Seminar/Library/NMR). (b) In F1 Lobby (int_01), indoor ficus trees are jagged faceted rock polygons and the reception desk is a bare featureless tan slab box. (c) In 3F Break Lounge (int_03), upper & lower kitchenette cabinets are 100% blank flat tan slabs (zero doors, seam reveals, handles, backsplash, or sink faucet), the refrigerator is a plain gray monolith, and round café tabletops are visibly faceted polygons.",
+      "fix": "Upgrade all seating building-wide to contoured beveled ergonomic chairs (5-star caster swivel bases for Seminar/Library/NMR, curved cushioned café chairs in Break Lounge, soft beveled upholstered lounge armchairs in Lobby); replace faceted rock ficus trees w/ smooth multi-lobe foliage and add architectural recessed front paneling, transaction return, monitor & task chair to the Lobby reception desk; detail 3F Break Lounge kitchenette with recessed-panel cabinet doors, pulls, tile backsplash, recessed sink + gooseneck faucet, espresso/coffee station, brushed-stainless fridge w/ handles, and smooth 32-segment round café tabletops."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "area": "F2 Wet Labs, Basement NMR Core, 4F Library & ACT Ceilings (int_02_f2_wet_lab.png, int_04_bsmt_nmr.png, int_f4_library_microscopy.png)",
+      "issue": "(a) In F2 Wet Labs (int_02), the yellow flammable safety cabinet is a completely blank featureless yellow rectangle (zero doors, seam, handle, or red hazard stripe/label), reagent bottles are opaque matte solid cylinders, benches lack recessed lab sinks/gooseneck faucets/gas turrets/microscopes, and benchtop instruments are blank white boxes. (b) In Basement NMR Core (int_04), the 800 & 500 MHz magnets and cryogenic dewars are completely bare smooth silver cylinders (missing sample-changer turret/carousel, cryogen fill ports, RF probe cables, gauges & magnetic-field warning signage) and operator desks lack keyboards/mice/proper monitor orientation. (c) In 4F Library, banker's lamps are mint-green rectangular bricks on sticks, laptops are blank white slabs, and the southern half of 4F Microscopy (plan_f4) is nearly empty. (d) Labs, corridors & lounges have flat smooth ceilings lacking ACT ceiling grid lines & HVAC diffusers.",
+      "fix": "Detail the yellow flammable cabinet w/ recessed double doors, locking handle & red FLAMMABLE hazard band; upgrade Wet Labs w/ transparent tinted borosilicate Erlenmeyer flasks/beakers/bottles, binocular microscopes, recessed epoxy lab sinks + gooseneck faucets + gas turrets & detailed benchtop analyzers; detail NMR cryostats w/ sample-changer carousels, top fill necks/valves, pressure gauges, RF cable conduits & 5-Gauss warning placards + complete operator workstations; upgrade 4F Library w/ classic brass/emerald banker's lamps, detailed laptops & stocked confocal microscopy tables; add subtle 2x2 ACT ceiling grids & 4-way HVAC diffusers across lab/corridor/lounge ceilings."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "major",
+      "area": "True-2D SAT Different-Material Coplanar Overlaps (inspection_report.json)",
+      "issue": "Independent SAT audit (area >= 0.005 m²) detected 39 non-ground different-material coplanar overlaps: 20 HANS_Rubber_Black vs HANS_Stainless_Steel, 18 HANS_Fabric_Charcoal vs HANS_Rubber_Black (Seminar 105 chair seat undersides at Z=0.50), and 1 HANS_Concrete_Dark vs HANS_Concrete at (31.2, 1.53, -0.17).",
+      "fix": "Offset those seat/equipment/slab contact faces >=5-10 mm so exact independent 2D SAT audit reports 0 non-ground diff-mat overlaps."
+    }
+  ],
+  "uncertainties": [
+    "Exact interior partitions and room schedules for upper-floor laboratories, offices, and basement plant/NMR spaces are not publicly documented by measured drawings and were evaluated for architectural realism, safety/walkability, and consistency with Purdue GIS FID 237, 2018 3DEP LiDAR, and Purdue Hansen Research references."
+  ],
+  "gates": {
+    "identity": true,
+    "exterior_reference_coverage": true,
+    "interior_reference_coverage": true,
+    "no_material_exterior_discrepancies": false,
+    "no_material_interior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "footprint_orientation_scale_preserved": true,
+    "no_clipping_or_zfighting": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
