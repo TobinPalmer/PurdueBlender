@@ -60,9 +60,12 @@ VIEWS = [
     # ---- matched reference views (camera from the reference metadata; heading = bearing of the view axis)
     dict(name="m_herzog02", group="matched", loc=W(19.47, 62.0, 1.6), heading=230.7, pitch=0.0,
          fov=("h", 2 * math.degrees(math.atan(1920 / 4440))), res=(1200, 800), ref=SRC + "herzog_2016_02.jpg",
-         note="Herzog 2016 02 (CC BY 4.0): portico axis, 48 m, f about 4300-4580 px at 3840 px"),
+         shift=(0.0, 0.17),
+         note="Herzog 2016 02 (CC BY 4.0): portico axis, 48 m, f about 4300-4580 px at 3840 px; level camera with "
+              "a vertical lens shift (the photo keeps verticals parallel and has the horizon below the centre)"),
     dict(name="m_herzog01", group="matched", loc=W(30.03, 60.67, 1.6), heading=222.0, pitch=0.0,
-         fov=("lens", 34.0), res=(1200, 800), ref=SRC + "herzog_2016_01.jpg", note="Herzog 2016 01, 34 mm FF"),
+         fov=("lens", 34.0), res=(1200, 800), ref=SRC + "herzog_2016_01.jpg", shift=(0.0, 0.14),
+         note="Herzog 2016 01, 34 mm FF; level camera with a vertical lens shift (verticals parallel in the photo)"),
     dict(name="m_rear2019", group="matched", loc=XY(-14.27, -44.84, 2.5), heading=29.33, pitch=-1.18,
          fov=("v", 75.0), ref=SV + "streetview_southeast_rear_oblique_2019.png", note="Street View 2019, 75y 88.82t"),
     dict(name="m_se2017", group="matched", loc=XY(43.73, -11.29, 2.5), heading=300.0, pitch=12.0,
@@ -97,7 +100,13 @@ VIEWS = [
     look("i_trustees", "interior", W(38.4, 4.89, F[2] + 1.6), W(26.0, 4.89, F[2] + 1.0), ("h", 72.0),
          mode="int", note="Trustees' Room along the table (cf. e-Archives pada/197)"),
     look("i_trustees_rev", "interior", W(26.5, 1.8, F[2] + 1.6), W(38.0, 7.6, F[2] + 1.0), ("h", 84.0),
-         mode="int", note="Trustees' Room from the lectern corner toward the windows"),
+         mode="int", note="Trustees' Room from the SE door-wall corner toward the windows and the NW end wall "
+                          "(lectern corner, screens on the NW end wall)"),
+    look("i_trustees_p196", "interior", W(38.3, 2.4, F[2] + 1.75), W(26.0, 5.6, F[2] + 1.1), ("h", 72.0),
+         mode="int", note="Trustees' Room from the NW end, corridor-side corner, toward the SE door wall "
+                          "(cf. e-Archives pada/196: windows on the left)"),
+    look("i_f02_hall", "interior", W(37.5, -0.6, F[2] + 1.6), W(24.0, 0.4, F[2] + 1.5), ("h", 70.0), mode="int",
+         note="NW wing F02 corridor toward the central block: past-president portraits on the front-room wall"),
     look("i_corridor", "interior", W(-13.6, -0.4, F[2] + 1.6), W(12.0, -0.4, F[2] + 1.3), ("h", 70.0), mode="int",
          note="SE wing F02 corridor"),
     look("i_office", "interior", W(0.6, 1.5, F[1] + 1.6), W(5.0, 8.58, F[1] + 1.2), ("h", 84.0), mode="int",
@@ -221,6 +230,7 @@ def camera(sc, v):
         else:
             cd.sensor_fit = "HORIZONTAL"
             cd.lens = val
+    cd.shift_x, cd.shift_y = v.get("shift", (0.0, 0.0))
     cd.clip_start = v.get("clip", 0.05)
     cd.clip_end = 3000.0
     ob.location = v["loc"]
@@ -330,7 +340,7 @@ def main():
             for e in extra + [cam]:
                 bpy.data.objects.remove(e, do_unlink=True)
         rec = {k: v[k] for k in ("name", "group", "heading", "pitch", "note") if k in v}
-        rec.update(loc_xyz=[round(x, 2) for x in v["loc"]], fov=v.get("fov"), ortho=v.get("ortho"),
+        rec.update(loc_xyz=[round(x, 2) for x in v["loc"]], fov=v.get("fov"), ortho=v.get("ortho"), shift=v.get("shift"),
                    clip_start=v.get("clip", 0.05), cut=v.get("cut"), ref=v.get("ref"), mode=mode,
                    res=[sc.render.resolution_x, sc.render.resolution_y], samples=sc.cycles.samples,
                    exposure=sc.view_settings.exposure, sun_azimuth=round(az, 1), file=os.path.basename(path),

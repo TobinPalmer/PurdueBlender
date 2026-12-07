@@ -188,9 +188,9 @@ def trustees(coll, g, log):
     shift([way], 29.30 - (e[0] + e[1]) / 2, 1.30 - (e[2] + e[3]) / 2, DZ)
     ac = [g("HOVD_Board_Acoustic_Panel"), g("HOVD_Board_Gold_Seal_Ring"), g("HOVD_Board_Gold_Seal_Emblem")]
     place(ac, [ac[0]], 32.86, 1.35, 3.20, rot=-90)
-    for nm, tv in (("HOVD_Screen_W", 3.17), ("HOVD_Screen_E", 6.61)):
-        s = g(nm)
-        place([s], [s], 26.03, tv, rot=-90)
+    for nm, tv in (("HOVD_Screen_W", 2.69), ("HOVD_Screen_E", 7.09)):  # NW end wall, either side of the portrait
+        s = g(nm)  # (the SE end wall carries the r02 double door, pada 196)
+        place([s], [s], 38.77, tv, rot=90)
 
 
 def presidents(coll, g, log):

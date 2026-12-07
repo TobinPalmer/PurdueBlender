@@ -17,7 +17,7 @@ REAR = [(-14.96, -3.68, -10.30), (0.44, 6.0, -9.43), (6.2, 13.08, -9.43)]
 PART_F = [(-3.58, 9.44), (-0.06, 8.58), (6.10, 8.58)]
 PART_R = [(-3.58, -10.30), (0.34, -9.43), (6.10, -9.43)]
 SA, SB = (-3.48, -1.72), (-1.52, 0.24)  # secondary stair: flight lanes
-TR_DOORS = (0.82, 12.30)  # Trustees' Room corridor doors (SE-equivalent u)
+TR_DOOR = (4.89, 0.90, 2.75)  # Trustees' Room double door in the SE-equivalent end wall u 13.08: v centre, half width, h
 
 
 def slab(s, u0, u1, v0, v1, top, th, fmat, cmat):
@@ -97,8 +97,8 @@ def wing(s, w, d, st, b, lt, nw):
         slab(s, 0.24, 13.08, -9.73, -2.0, top, th, fl, cm_below)
         z0, z1 = top, ceil
         fdoors = [(-13.9, 1.0), (-2.4, 1.0), (1.1, 1.0), (7.3, 1.0)]
-        if trustees:
-            fdoors = [(-13.9, 1.0), (-2.4, 1.0), (TR_DOORS[0], 1.2), (TR_DOORS[1], 1.2)]
+        if trustees:  # pada 196 (1942): the room is entered by one double door in its end wall, not from the corridor
+            fdoors = [(-13.9, 1.0), (-2.4, 1.0)]
         pwall(w, d, "v", 1.1, -14.96, 13.08, z0, z1, fdoors)
         pwall(w, d, "v", -2.0, -14.96, 13.08, z0, z1, [(-13.9, 1.0), (1.5, 1.0), (7.3, 1.0)],
               opens=[(-3.40, 0.16, 2.45)])
@@ -108,7 +108,10 @@ def wing(s, w, d, st, b, lt, nw):
             pwall(w, d, "u", c, 1.2, vin, z0, z1)
         for (c, vin) in PART_R:
             pwall(w, d, "u", c, vin, -2.0, z0, z1)
-        pwall(w, d, "u", 13.18, -9.87, 9.18, z0, z1, opens=[(-1.9, 1.0, 2.6)])
+        eo = [(-1.9, 1.0, 2.6)]
+        if trustees:
+            eo.append((TR_DOOR[0] - TR_DOOR[1], TR_DOOR[0] + TR_DOOR[1], TR_DOOR[2]))
+        pwall(w, d, "u", 13.18, -9.87, 9.18, z0, z1, opens=eo)
         for (a0, a1, vin) in FRONT + REAR:
             if trustees and a0 > -0.1 and vin > 0:
                 continue
@@ -294,13 +297,80 @@ def panelling(pan, wallsegs, z0, z1, ledge=True, gaps=()):
             lbox(pan, pl, a0, a1, 0.0, 0.09, z1, z1 + 0.06, "wood_dark", "b")
 
 
-def trustees(t, pan, rad):
-    """Trustees' Room, F02 NW front, authored in SE-equivalent coordinates (u' = 38.96 - u) and mirrored."""
+def sitter(art, pl, ac, zb, s, d, variant):
+    """Generic painted half-length sitter (BUST scaled by s; subject not identified) on a canvas face at depth d of
+    wall frame pl. variant = (hair material, suit material, beard, long hair and no tie)."""
+    hair, suit, beard, longhair = variant
+    swap = {"hair": hair, "suit": suit}
+    for off, mat, pts in BUST:
+        if longhair and mat == "tie":
+            continue
+        if longhair and mat == "hair":
+            pts = _ell(0.0, 1.17, 0.15, 0.20)
+        art.face([pl.P(ac + dv * s, d + off, zb + dz * s) for (dv, dz) in pts], swap.get(mat, mat), pl.nd(1))
+    if beard:
+        art.face([pl.P(ac + dv * s, d + 0.0075, zb + dz * s) for (dv, dz) in _ell(0.0, 1.08, 0.095, 0.10)], hair,
+                 pl.nd(1))
+
+
+def framed_portrait(art, pl, ac, zb, cw, ch, fw, variant, d0=0.0, s=None):
+    """Gilt frame fw wide round a cw x ch oil canvas (canvas bottom at zb) on wall frame pl, standing off at d0."""
+    a0, a1 = ac - cw / 2, ac + cw / 2
+    for (b0, b1, z0, z1) in ((a0 - fw, a1 + fw, zb - fw, zb), (a0 - fw, a1 + fw, zb + ch, zb + ch + fw),
+                             (a0 - fw, a0, zb, zb + ch), (a1, a1 + fw, zb, zb + ch)):
+        lbox(art, pl, b0, b1, d0, d0 + 0.06, z0, z1, "brass", "b")
+    lbox(art, pl, a0, a1, d0 + 0.015, d0 + 0.02, zb, zb + ch, "canvas", "blrzZ")
+    sitter(art, pl, ac, zb, s or 0.74 * cw, d0 + 0.02, variant)
+
+
+def tr_door(t, c, h, z0, dh):
+    """Trustees' Room double door (pada 196, 1942): two panelled leaves in a wood-lined opening of the end wall
+    (13.08-13.28), fluted pilasters, frieze and cornice on the room side, a plain architrave on the anteroom side."""
+    pl = Plane("u", 13.08, -1)  # d > 0 into the room
+    for (a0, a1) in ((c - h + 0.002, c - h + 0.032), (c + h - 0.032, c + h - 0.002)):
+        lbox(t, pl, a0, a1, -0.20, 0.0, z0, z0 + dh, "wood_dark")
+    lbox(t, pl, c - h, c + h, -0.20, 0.0, z0 + dh - 0.032, z0 + dh - 0.002, "wood_dark")
+    for (a0, a1) in ((c - h + 0.032, c - 0.003), (c + 0.003, c + h - 0.032)):
+        lbox(t, pl, a0, a1, -0.13, -0.08, z0 + 0.005, z0 + dh - 0.032, "wood_dark")
+        for (p0, p1) in ((0.25, 1.30), (1.50, dh - 0.25)):
+            lbox(t, pl, a0 + 0.12, a1 - 0.12, -0.08, -0.065, z0 + p0, z0 + p1, "panel", "b")
+        hx = a1 - 0.10 if a1 < c else a0 + 0.04
+        lbox(t, pl, hx, hx + 0.06, -0.065, -0.035, z0 + 1.00, z0 + 1.14, "brass", "b")
+    for sg in (-1, 1):
+        e = c + sg * h
+        p0, p1 = sorted((e + sg * 0.04, e + sg * 0.32))
+        lbox(t, pl, p0, p1, 0.0, 0.07, z0 + 0.22, z0 + dh - 0.13, "wood_dark", "b")
+        lbox(t, pl, p0 - 0.02, p1 + 0.02, 0.0, 0.09, z0, z0 + 0.22, "wood_dark", "b")
+        lbox(t, pl, p0 - 0.02, p1 + 0.02, 0.0, 0.10, z0 + dh - 0.13, z0 + dh, "wood_dark", "b")
+        for k in range(5):  # flutes read as fillets between grooves
+            f0 = p0 + 0.04 + k * 0.045
+            lbox(t, pl, f0, f0 + 0.02, 0.07, 0.082, z0 + 0.34, z0 + dh - 0.25, "panel", "b")
+        q0, q1 = sorted((e - sg * 0.032, e + sg * 0.04))
+        lbox(t, pl, q0, q1, 0.0, 0.03, z0, z0 + dh, "wood_dark", "b")
+    f0, f1 = c - h - 0.34, c + h + 0.34
+    lbox(t, pl, f0, f1, 0.0, 0.08, z0 + dh, z0 + dh + 0.26, "wood_dark", "b")
+    lbox(t, pl, f0 + 0.10, f1 - 0.10, 0.08, 0.095, z0 + dh + 0.06, z0 + dh + 0.20, "panel", "b")
+    lbox(t, pl, f0 - 0.06, f1 + 0.06, 0.0, 0.16, z0 + dh + 0.26, z0 + dh + 0.34, "wood_dark", "b")
+    lbox(t, pl, f0 - 0.03, f1 + 0.03, 0.0, 0.12, z0 + dh + 0.34, z0 + dh + 0.37, "wood_dark", "b")
+    pa = Plane("u", 13.28, 1)
+    for sg in (-1, 1):
+        q0, q1 = sorted((c + sg * (h - 0.032), c + sg * (h + 0.12)))
+        lbox(t, pa, q0, q1, 0.0, 0.025, z0, z0 + dh - 0.032, "wood_dark", "b")
+    lbox(t, pa, c - h - 0.12, c + h + 0.12, 0.0, 0.025, z0 + dh - 0.032, z0 + dh + 0.12, "wood_dark", "b")
+
+
+def trustees(t, pan, rad, art):
+    """Trustees' Room, F02 NW front, authored in SE-equivalent coordinates (u' = 38.96 - u) and mirrored. pada 196
+    (1942, looking SE from the NW end): one double door centred in the SE end wall between fluted pilasters under a
+    corniced overdoor, a small portrait on the panelling beside it, three bowl pendants on the long axis and small
+    framed photographs above the panelling ledge (also pada 179, 192)."""
     z0, zp, zc = 7.97, 10.57, 11.30
+    c, h, dh = TR_DOOR
     wins = [1.48, 4.56, 7.64, 10.72]
-    gaps = [(x - 0.68, x + 0.68, z0 + 2.28) for x in TR_DOORS]
-    panelling(pan, [("v", 1.2, 1, 0.04, 13.08)], z0, zp, gaps=gaps)
-    panelling(pan, [("u", 0.04, 1, 1.2, 8.58), ("u", 13.08, -1, 1.2, 8.58)], z0, zp)
+    panelling(pan, [("v", 1.2, 1, 0.04, 13.08)], z0, zp)
+    panelling(pan, [("u", 0.04, 1, 1.2, 8.58), ("u", 13.08, -1, 1.2, c - h - 0.34),
+                    ("u", 13.08, -1, c + h + 0.34, 8.58)], z0, zp)
+    tr_door(t, c, h, z0, dh)
     edges = [0.04] + [x for b in wins for x in (b - 0.71, b + 0.71)] + [13.08]
     for i in range(0, len(edges), 2):
         panelling(pan, [("v", 8.58, -1, edges[i], edges[i + 1])], z0, zp)
@@ -310,15 +380,65 @@ def trustees(t, pan, rad):
     for a in (3.02, 6.10, 9.18):
         box(t, a - 0.22, a + 0.22, 8.46, 8.58, z0, zp, "panel", "V")
         box(t, a - 0.27, a + 0.27, 8.42, 8.58, zp - 0.25, zp, "wood_dark", "V")
-    for k, a in enumerate((1.50, 2.70, 3.90, 8.30, 9.50, 10.70)):
-        box(t, a - 0.32, a + 0.32, 1.23, 1.26, 10.72, 11.12, "brass", "")
-        box(t, a - 0.27, a + 0.27, 1.26, 1.27, 10.77, 11.07, "photo", "")
-    box(t, 0.07, 0.10, 4.09, 5.69, 8.70, 10.35, "brass", "")
-    box(t, 0.10, 0.11, 4.19, 5.59, 8.80, 10.25, "canvas", "")
-    for a in (3.6, 8.6):
-        box(t, a - 0.01, a + 0.01, 4.88, 4.90, 10.45, zc, "brass", "z")
-        lathe(t, a, 4.89, [(0.05, 10.30), (0.30, 10.34), (0.36, 10.45), (0.08, 10.48)], 16, "lamp", True, False,
+    for a in [0.55 + 0.40 * k for k in range(9)] + [8.25 + 0.40 * k for k in range(11)]:  # dense row (pada 179)
+        box(t, a - 0.16, a + 0.16, 1.20, 1.225, 10.70, 11.10, "brass", "v")
+        box(t, a - 0.12, a + 0.12, 1.225, 1.23, 10.74, 11.06, "photo", "v")
+    framed_portrait(art, Plane("u", 0.04, 1), 4.89, 8.84, 1.32, 1.37, 0.14, ("hair", "suit", False, False), 0.03,
+                    0.85)  # NW end wall (pada 197)
+    framed_portrait(art, Plane("u", 13.08, -1), c + 2.49, 9.48, 0.50, 0.64, 0.07, ("hair2", "suit", False, False),
+                    0.03)  # beside the door (pada 196)
+    pe = Plane("u", 13.08, -1)
+    for a in (1.75, 2.40, 3.05, 6.75, 7.40, 8.05):
+        lbox(t, pe, a - 0.15, a + 0.15, 0.0, 0.025, 10.70, 11.06, "brass", "b")
+        lbox(t, pe, a - 0.11, a + 0.11, 0.025, 0.03, 10.74, 11.02, "photo", "blrzZ")
+    pw = Plane("v", 8.58, -1)
+    for a in (3.02, 6.10, 9.18):
+        for b in (a - 0.17, a + 0.17):
+            lbox(t, pw, b - 0.13, b + 0.13, 0.0, 0.025, 10.70, 11.04, "brass", "b")
+            lbox(t, pw, b - 0.10, b + 0.10, 0.025, 0.03, 10.73, 11.01, "photo", "blrzZ")
+    for a in (2.24, 6.56, 10.88):  # inverted-bowl pendants on the long axis (pada 196 shows three)
+        lathe(t, a, 4.89, [(0.09, zc - 0.035), (0.09, zc)], 16, "brass", True, False, True)
+        box(t, a - 0.01, a + 0.01, 4.88, 4.90, 10.62, zc - 0.035, "brass", "zZ")
+        lathe(t, a, 4.89, [(0.06, 10.50), (0.06, 10.62)], 12, "brass", True, True, True)
+        lathe(t, a, 4.89, [(0.43, 10.355), (0.40, 10.39), (0.24, 10.46), (0.06, 10.51)], 24, "metal", True)
+        lathe(t, a, 4.89, [(0.02, 10.26), (0.09, 10.27), (0.17, 10.31), (0.21, 10.37)], 16, "lamp", True, False,
               True)
+
+
+# F02 hall portraits of the past presidents (uns_past_presidents_2007: the official oils hang in the second-floor
+# hallway outside the executive offices). Positions and sizes estimated; generic sitters, subjects not identified.
+PRES_VARIANTS = [("hair2", "suit", True, False), ("hair", "suit", True, False), ("hair", "suit2", True, False),
+                 ("hair2", "suit", False, False), ("hair", "suit", False, False), ("hair2", "suit2", False, False),
+                 ("hair", "suit", False, False), ("hair2", "suit", False, False), ("hair", "suit2", False, False),
+                 ("hair", "suit", False, False), ("hair2", "suit2", False, True), ("hair", "suit", False, False)]
+
+
+def corridor_portraits(pf, pf_nw):
+    pl = Plane("v", 1.0, -1)  # corridor face of the front corridor wall, d > 0 into the corridor
+    spots = [(pf, a) for a in (16.0, 18.1, 20.86, 22.96, 9.45, 11.55)]
+    spots += [(pf_nw, a) for a in (1.6, 3.6, 5.6, 7.6, 9.6, 11.6)]
+    for (m, a), var in zip(spots, PRES_VARIANTS):
+        framed_portrait(m, pl, a, 9.11, 0.76, 0.96, 0.09, var)
+        lbox(m, pl, a - 0.10, a + 0.10, 0.0, 0.012, 8.88, 8.95, "brass", "b")
+
+
+def hovde_plaque(pf):
+    """1975 dedication plaque/portrait of Frederick L. Hovde on F01 (campus_db_132; form and position estimated): a
+    bronze tablet with a relief medallion and text lines on the lobby face of the SE corridor pier."""
+    pl = Plane("v", 1.2, 1)
+    a, z0, z1 = 14.14, 5.42, 6.12
+    lbox(pf, pl, a - 0.28, a + 0.28, 0.0, 0.02, z0, z1, "bronze", "b")
+    for (b0, b1, c0, c1) in ((a - 0.28, a + 0.28, z0, z0 + 0.03), (a - 0.28, a + 0.28, z1 - 0.03, z1),
+                             (a - 0.28, a - 0.25, z0 + 0.03, z1 - 0.03), (a + 0.25, a + 0.28, z0 + 0.03, z1 - 0.03)):
+        lbox(pf, pl, b0, b1, 0.02, 0.03, c0, c1, "brass", "b")
+    pf.face([pl.P(a + dv, 0.032, z) for (dv, z) in _ell(0.0, 5.86, 0.13, 0.16, 24)], "brass", pl.nd(1))
+    pf.face([pl.P(a + dv, 0.034, z) for (dv, z) in _ell(0.0, 5.92, 0.045, 0.06, 16)], "bronze", pl.nd(1))
+    pf.face([pl.P(a + dv, 0.034, z) for (dv, z) in ((-0.10, 5.73), (0.10, 5.73), (0.08, 5.81), (0.03, 5.85),
+                                                     (-0.03, 5.85), (-0.08, 5.81))], "bronze", pl.nd(1))
+    for k in range(5):
+        zz = 5.50 + 0.045 * k
+        w = 0.12 if k == 4 else 0.18
+        lbox(pf, pl, a - w, a + w, 0.02, 0.026, zz, zz + 0.016, "brass", "b")
 
 
 def bookcase(t, u0, u1, v0, v1, z0, h, inward):
@@ -437,14 +557,14 @@ def place_furniture(ws_ob, sto_ob, ms_ob, coll, parent):
     for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (14.4, -6.0, 0.02, math.pi),
                          (24.6, -6.0, 0.02, math.pi), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
                          (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi),
-                         (14.34, 6.6, 7.97, math.pi / 2), (24.62, 5.3, 7.97, -math.pi / 2)):
+                         (14.34, 6.6, 7.97, math.pi / 2), (24.62, 8.3, 7.97, -math.pi / 2)):
         dup(ws_ob, u, v, z, t, "HOVD2_Workstation_%03d" % n)
         n += 1
     return out
 
 
 def build_interior(M, coll, parent, build):
-    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad", "art")
+    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad", "art", "pf")
     mb = {k: MB("HOVD2_Int_" + k.capitalize()) for k in names}
     mb["slab"].name, mb["wall"].name = "HOVD2_Floor_Slabs", "HOVD2_Interior_Walls"
     mb["door"].name, mb["stair"].name = "HOVD2_Interior_Doors", "HOVD2_Interior_Stairs"
@@ -452,10 +572,13 @@ def build_interior(M, coll, parent, build):
     mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Coffers", "HOVD2_Wood_Panelling"
     mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
     mb["rad"].name, mb["art"].name = "HOVD2_Radiators", "HOVD2_Lobby_Portrait_Canvases"
+    mb["pf"].name = "HOVD2_Portraits_And_Plaque"
     for nw in (False, True):
         g = (lambda k: Mirror(mb[k])) if nw else (lambda k: mb[k])
         wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw)
-    trustees(Mirror(mb["tr"]), Mirror(mb["pan"]), Mirror(mb["rad"]))
+    trustees(Mirror(mb["tr"]), Mirror(mb["pan"]), Mirror(mb["rad"]), Mirror(mb["pf"]))
+    corridor_portraits(mb["pf"], Mirror(mb["pf"]))
+    hovde_plaque(mb["pf"])
     central(mb["slab"], mb["wall"], mb["door"], mb["stair"], mb["bal"], mb["light"], mb["cof"], mb["pan"])
     presidents(mb["po"], mb["pan"], mb["rad"])
     portrait_canvases(mb["art"])

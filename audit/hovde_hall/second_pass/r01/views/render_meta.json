@@ -286,6 +286,38 @@
    "file": "m_e604.jpg",
    "seconds": null,
    "reused_from_earlier_run": true
+  },
+  {
+   "name": "i_lobby_front",
+   "group": "interior",
+   "heading": 50.69769630446001,
+   "pitch": 5.079701964648445,
+   "note": "F01 lobby toward the front doors: seal, coffers, chandeliers, portraits",
+   "loc_xyz": [
+    -11.02,
+    16.15,
+    5.59
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    1024,
+    640
+   ],
+   "samples": 40,
+   "exposure": 0.6000000238418579,
+   "sun_azimuth": 140.0,
+   "file": "i_lobby_front.jpg",
+   "seconds": null,
+   "reused_from_earlier_run": true
   }
  ]
 }

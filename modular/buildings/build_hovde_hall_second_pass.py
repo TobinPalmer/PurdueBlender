@@ -24,7 +24,7 @@ import time
 import bpy
 from mathutils import Matrix, Vector
 
-REV = "r01"
+REV = "r02"
 WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
 try:
     HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +46,13 @@ from build_hovde_hall_sp_int import build_interior  # noqa: E402
 
 ASSET = os.path.join(HERE, "hovde_hall.blend")
 OUT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "audit", "hovde_hall", "second_pass", REV)
+# test builds: blender r00.blend --python <builder> -- --out-asset <cache .blend> --out-dir <cache dir>
+_ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+for _i, _a in enumerate(_ARGS[:-1]):
+    if _a == "--out-asset":
+        ASSET = os.path.abspath(_ARGS[_i + 1])
+    elif _a == "--out-dir":
+        OUT = os.path.abspath(_ARGS[_i + 1])
 COLL, ROOT, SCENE = "Asset_hovde_hall", "AssetRoot_hovde_hall", "Building_hovde_hall"
 
 

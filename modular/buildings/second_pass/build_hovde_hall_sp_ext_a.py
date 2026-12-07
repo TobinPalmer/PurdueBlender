@@ -19,8 +19,12 @@ B_STONE = [(0.0, 14.15, "lime"), (14.15, 16.67, "lime_s")]
 BW = [10.72, 7.64, 4.56, 1.48, -1.60]          # wing bays, from the portico outward (measured, Herzog 02)
 BP = [-12.24, -9.47, -6.70]                     # pavilion bays
 PIL_P = [-13.62, -10.85, -8.09, -5.32]          # pavilion pilasters
-BE = [-8.806, -4.618, -0.43, 3.758, 7.946]      # end-face bays (estimated, equal spacing)
-PIL_E = [-6.712, -2.524, 1.664, 5.852]
+# end faces (r02): six bays, pbuildings/405, 374, 604 and 2009 Street View via second_pass_findings.md: outer brick
+# bays 1 and 6, four limestone frontispiece bays 2-5 between five colossal pilasters, twin G doors in bays 3-4
+BE = [-8.72, -5.00, -1.94, 1.08, 4.14, 7.86]
+PIL_E = [-6.44, -3.48, -0.43, 2.62, 5.58]
+E_FR = (-6.84, 5.98)                            # limestone frontispiece field = outer pilaster edges
+ZE1, ZE2 = (4.35, 6.95), (8.10, 10.55)          # end-face F01 / F02 windows (estimated from 405, +/- 0.3 m)
 BL = [0.0, 0.35, 0.0, 0.6, 0.2, 0.0, 0.8, 0.0, 0.45, 0.1, 0.0, 0.3]  # deterministic blind fractions
 
 PATH = [(12.68, 9.18), (-3.38, 9.18), (-3.38, 10.04), (-15.56, 10.04), (-15.56, -10.90), (-3.38, -10.90),
@@ -253,15 +257,22 @@ def surround(t, pl, a0, a1, z0, z1, w=0.22, proj=0.10, stoop=True):
         lbox(t, pl, a0 - w - 0.30, a1 + w + 0.30, 0, 1.0, 0.0, z0, "step", "bz")
 
 
-def f01_hood(t, pl, a0, a1, kind):
-    """Stone architrave, frieze, shelf and triangular (T) or segmental (S) hood over a front-wing F01 window."""
-    w, zb, zh = 0.16, Z1[0] - 0.08, Z1[1]
+def architrave(t, pl, a0, a1, zb, zh, w=0.16):
     lbox(t, pl, a0 - w, a0, 0, 0.06, zb, zh + w, "lime_s", "b")
     lbox(t, pl, a1, a1 + w, 0, 0.06, zb, zh + w, "lime_s", "b")
     lbox(t, pl, a0, a1, 0, 0.06, zh, zh + w, "lime_s", "blr")
+
+
+def f01_hood(t, pl, a0, a1, kind, zz=Z1):
+    """Stone architrave, frieze, shelf and triangular (T), segmental (S) or no (F, flat shelf) hood over an F01
+    window."""
+    w, zb, zh = 0.16, zz[0] - 0.08, zz[1]
+    architrave(t, pl, a0, a1, zb, zh, w)
     lbox(t, pl, a0 - w, a1 + w, 0, 0.035, zh + w, zh + w + 0.20, "lime_s", "b")
     zs = zh + w + 0.20
     lbox(t, pl, a0 - 0.30, a1 + 0.30, 0, 0.20, zs, zs + 0.12, "lime_s", "b")
+    if kind == "F":
+        return
     zs += 0.12
     l0, l1 = a0 - 0.30, a1 + 0.30
     am = (l0 + l1) / 2
@@ -279,9 +290,25 @@ def f01_hood(t, pl, a0, a1, kind):
     lprism(t, pl, poly, 0.0, 0.18, "lime_s")
 
 
-def spandrel(t, pl, a):
-    lbox(t, pl, a - 0.60, a + 0.60, 0, 0.04, 6.85, 8.20, "lime_s", "b")
-    lbox(t, pl, a - 0.45, a + 0.45, 0.04, 0.08, 7.00, 8.05, "lime_c", "b")
+def apron(t, pl, a, z0, z1, hw=0.66):
+    """Sunk-framed stone apron panel (under an end-face F01 sill or a pavilion F02 sill)."""
+    lbox(t, pl, a - hw, a + hw, 0, 0.03, z0, z1, "lime_s", "b")
+    lbox(t, pl, a - hw + 0.14, a + hw - 0.14, 0.03, 0.06, z0 + 0.06, z1 - 0.06, "lime_c", "b")
+
+
+def lantern(m, pl, a, z):
+    """Bronze wall lantern on a bracket (end-face entrance pier); z = bottom of the lantern body."""
+    lbox(m, pl, a - 0.09, a + 0.09, 0, 0.03, z + 0.50, z + 0.86, "bronze", "b")
+    lbox(m, pl, a - 0.025, a + 0.025, 0.03, 0.30, z + 0.72, z + 0.77, "bronze", "")
+    d0, d1 = 0.17, 0.43
+    lbox(m, pl, a - 0.15, a + 0.15, d0 - 0.02, d1 + 0.02, z + 0.56, z + 0.62, "bronze", "")
+    lbox(m, pl, a - 0.09, a + 0.09, d0 + 0.04, d1 - 0.04, z + 0.62, z + 0.70, "bronze", "z")
+    lbox(m, pl, a - 0.12, a + 0.12, d0 + 0.01, d1 - 0.01, z, z + 0.05, "bronze", "")
+    for (sa, sd) in ((-1, 0), (1, 0), (-1, 1), (1, 1)):
+        ac, dc = a + sa * 0.11, (d0 + 0.02) if sd == 0 else (d1 - 0.02)
+        lbox(m, pl, ac - 0.015, ac + 0.015, dc - 0.015, dc + 0.015, z + 0.05, z + 0.56, "bronze", "zZ")
+    lbox(m, pl, a - 0.10, a + 0.10, d0 + 0.01, d1 - 0.01, z + 0.05, z + 0.56, "glass", "zZ")
+    lbox(m, pl, a - 0.04, a + 0.04, (d0 + d1) / 2 - 0.04, (d0 + d1) / 2 + 0.04, z + 0.18, z + 0.36, "lamp", "")
 
 
 # ---------------------------------------------------------------- facades
@@ -300,37 +327,68 @@ def front_wing(c):
 
 def pavilion(c, v, osign):
     pl = Plane("v", v, osign)
-    ops = [op(BP[0], 1.42, ZG, "G"), op(BP[2], 1.42, ZG, "G"), (BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60, "D2", False)]
-    for b in BP:
-        ops += [op(b, 1.42, Z1, "F1"), op(b, 1.42, Z2, "F2"), op(b, 1.42, Z3, "F3", False)]
-    facade(c, pl, -15.56, -3.38, 0.0, 14.67, ops, B_PAV)
     t = c.trim
+    front = osign > 0  # NE front pavilions: three G windows, no door (Debris 25666 via second_pass_findings.md)
+    if front:
+        # r02 (Debris 25666, 1937 frontal crop; 2017 SE Street View): limestone frontispiece between the outer
+        # pilaster edges from the G storey to the belt, brick strips outside it; F01 triangular hood in the centre
+        # bay and flat shelf hoods in the outer bays, sunk aprons under the outer F02 sills, stone F02 surrounds
+        f0, f1 = PIL_P[0] - 0.40, PIL_P[-1] + 0.40
+        facade(c, pl, -15.56, f0, 0.0, 14.67, [], B_PAV)
+        facade(c, pl, f1, -3.38, 0.0, 14.67, [], B_PAV)
+        ops = []
+        for b in BP:
+            ops += [op(b, 1.42, ZG, "G"), op(b, 1.42, Z1, "F1"), op(b, 1.42, Z2, "F2"), op(b, 1.42, Z3, "F3", False)]
+        facade(c, pl, f0, f1, 0.0, 14.67, ops, B_END)
+        for i, b in enumerate(BP):
+            f01_hood(t, pl, b - 0.71, b + 0.71, "T" if i == 1 else "F")
+            architrave(t, pl, b - 0.71, b + 0.71, Z2[0] - 0.08, Z2[1])
+            if i != 1:
+                apron(t, pl, b, 7.12, 8.34, hw=0.80)
+    else:
+        ops = [op(BP[0], 1.42, ZG, "G"), op(BP[2], 1.42, ZG, "G"),
+               (BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60, "D2", False)]
+        for b in BP:
+            ops += [op(b, 1.42, Z1, "F1"), op(b, 1.42, Z2, "F2"), op(b, 1.42, Z3, "F3", False)]
+        facade(c, pl, -15.56, -3.38, 0.0, 14.67, ops, B_PAV)
+        for b in BP:
+            lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
+            lintel(t, pl, b - 0.71, b + 0.71, Z2[1])
+        surround(t, pl, BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60)
     for a in PIL_P:
         pilaster(t, pl, a, 0.8, 3.80, 10.99)
         finial(t, pl, a, 0.06, 12.14)
-    for b in BP:
-        lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
-        lintel(t, pl, b - 0.71, b + 0.71, Z2[1])
-    surround(t, pl, BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60)
     rv0, rv1 = (9.18, 10.04) if osign > 0 else (-10.90, -10.03)
     facade(c, Plane("u", -3.38, 1), rv0, rv1, 0.0, 14.67, [], B_PAV)
 
 
 def end_face(c):
+    """End face (r02): six bays. Outer brick bays 1 and 6 (flat F01 shelf; F02 architrave with keystone), a limestone
+    frontispiece over bays 2-5 between five colossal pilasters (triangular F01 hoods over sunk aprons, finials), a
+    limestone G storey across the full width with twin doors in bays 3-4 and one bronze lantern on the centre pier."""
     pl = Plane("u", -15.56, -1)
-    ops = []
-    for b in BE:
-        ops += [op(b, 1.42, ZG, "G"), op(b, 1.42, Z1, "F1"), op(b, 1.42, Z2, "F2"), op(b, 1.42, Z3, "F3", False)]
-    facade(c, pl, -10.90, 10.04, 0.0, 14.67, ops, B_END)
     t = c.trim
+    for (a0, a1, b) in ((-10.90, E_FR[0], BE[0]), (E_FR[1], 10.04, BE[5])):
+        ops = [op(b, 1.42, ZG, "G"), op(b, 1.42, ZE1, "F1"), op(b, 1.42, ZE2, "F2"), op(b, 1.42, Z3, "F3", False)]
+        facade(c, pl, a0, a1, 0.0, 14.67, ops, B_PAV)
+        f01_hood(t, pl, b - 0.71, b + 0.71, "F", ZE1)
+        architrave(t, pl, b - 0.71, b + 0.71, ZE2[0] - 0.08, ZE2[1])
+        keystone(t, pl, b, ZE2[1] - 0.05, ZE2[1] + 0.41)
+    ops = []
+    for i, b in enumerate(BE[1:5]):
+        if i in (1, 2):
+            ops.append((b - 0.62, b + 0.62, 0.02, 2.70, "D2", False))
+        else:
+            ops.append(op(b, 1.42, ZG, "G"))
+        ops += [op(b, 1.42, ZE1, "F1"), op(b, 1.42, ZE2, "F2"), op(b, 1.42, Z3, "F3", False)]
+    facade(c, pl, E_FR[0], E_FR[1], 0.0, 14.67, ops, B_END)
     for a in PIL_E:
         pilaster(t, pl, a, 0.8, 3.80, 10.99)
         finial(t, pl, a, 0.06, 12.14)
-    for a in (-10.60, 9.74):
-        pilaster(t, pl, a, 0.6, 3.80, 10.99)
-        finial(t, pl, a, 0.06, 12.14)
-    for b in BE:
-        spandrel(t, pl, b)
+    for b in BE[1:5]:
+        f01_hood(t, pl, b - 0.71, b + 0.71, "T", ZE1)
+        apron(t, pl, b, 3.90, 4.22)
+    lantern(c.dr, pl, PIL_E[2], 2.05)
 
 
 def rear_wing(c):
