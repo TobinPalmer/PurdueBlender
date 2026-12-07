@@ -1,0 +1,110 @@
+[
+  {
+    "file": "sv_01_east_curved_entry.jpg",
+    "panoid": "T2uIdtMFu-0EMzLsFjBzPw",
+    "lat": 40.433350045301935,
+    "lon": -86.91509765018745,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 265.9,
+    "bytes": 95404
+  },
+  {
+    "file": "sv_02_east_north_p3.jpg",
+    "panoid": "ufHHKv9Sc36UgczbHb9vYw",
+    "lat": 40.4339287743628,
+    "lon": -86.91516768929006,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 272.7,
+    "bytes": 115238
+  },
+  {
+    "file": "sv_03_east_north_p4.jpg",
+    "panoid": "Ngl2K-rFapUpLgjq_Es-oQ",
+    "lat": 40.43438870859484,
+    "lon": -86.91518925152609,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 264.8,
+    "bytes": 124129
+  },
+  {
+    "file": "sv_04_ne_rounded_apse.jpg",
+    "panoid": "xg_IsKK6bcyVP-uxBmF1GA",
+    "lat": 40.43484187401128,
+    "lon": -86.91521631900021,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 225.9,
+    "bytes": 111232
+  },
+  {
+    "file": "sv_05_north_apse_weist.jpg",
+    "panoid": "dMMIOV0RtyIzu6DU4eeSBg",
+    "lat": 40.435283887265406,
+    "lon": -86.91587816754203,
+    "date": [
+      2025,
+      8
+    ],
+    "yaw": 172.2,
+    "bytes": 117349
+  },
+  {
+    "file": "sv_06_west_annex_wooden.jpg",
+    "panoid": "fL66c44WozzuxGIXBiBQBA",
+    "lat": 40.43341747603926,
+    "lon": -86.91698469441415,
+    "date": [
+      2023,
+      7
+    ],
+    "yaw": 89.7,
+    "bytes": 173107
+  },
+  {
+    "file": "sv_07_nw_annex_drum.jpg",
+    "panoid": "JG9bj9fcfj-eoueAej1MKQ",
+    "lat": 40.433955769503484,
+    "lon": -86.91708202658232,
+    "date": [
+      2023,
+      7
+    ],
+    "yaw": 127.0,
+    "bytes": 119147
+  },
+  {
+    "file": "sv_08_south_block.jpg",
+    "panoid": "waTD3tpkY5UTj_FfEuF-dg",
+    "lat": 40.4325584087765,
+    "lon": -86.91670538899554,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 37.9,
+    "bytes": 95123
+  },
+  {
+    "file": "sv_09_se_prow_tip.jpg",
+    "panoid": "EEa38CMl_OfxU56PcHXdYQ",
+    "lat": 40.43258981264027,
+    "lon": -86.91520270880326,
+    "date": [
+      2026,
+      4
+    ],
+    "yaw": 320.0,
+    "bytes": 90666
+  }
+]
