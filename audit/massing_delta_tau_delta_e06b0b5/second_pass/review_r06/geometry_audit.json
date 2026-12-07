@@ -1,0 +1,69 @@
+{
+  "asset_path": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "95890d50813fd37e30f3da25dfaa121fad1f73dbe99c8112db4e4ca54bb1bb95",
+  "scene_name": "Building_massing_delta_tau_delta_e06b0b5",
+  "collection_found": true,
+  "collection_name": "Asset_massing_delta_tau_delta_e06b0b5",
+  "collection_objects": 90,
+  "scene_objects": 90,
+  "stray_objects": [],
+  "mesh_objects": 41,
+  "light_objects": 48,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "total_verts": 74360,
+  "total_faces": 47480,
+  "packed_images": [
+    "DTD_Delt_Crest_Img",
+    "DTD_Flag_Delt_Img",
+    "DTD_Flag_US_Img",
+    "DTD_Persian_Rug_Img",
+    "DTD_Stone_Crest_Img"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    312.42,
+    61.06,
+    0.0
+  ],
+  "bbox_max": [
+    336.2,
+    104.26,
+    17.39
+  ],
+  "bbox_size": [
+    23.78,
+    43.2,
+    17.39
+  ],
+  "diff_mat_coplanar_overlaps": 2833,
+  "same_mat_coplanar_overlaps": 25,
+  "diff_overlap_samples": [
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Limestone[DTD_Limestone] @ (317.78,77.54,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Limestone[DTD_Limestone] @ (317.78,74.06,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (319.81,73.38,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,72.82,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,72.19,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,71.35,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,70.51,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,69.77,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,69.04,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,68.20,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,67.36,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,66.62,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,65.89,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,65.05,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,64.21,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,63.57,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.66,63.57,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.48,68.20,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (321.48,68.20,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (322.31,63.16,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (323.95,63.16,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (326.62,63.16,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (328.95,63.16,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (330.11,63.16,0.00)",
+    "Ext_Brick[DTD_Brick_Red] vs Ext_Terrace[DTD_Stone_Terrace] @ (326.15,62.98,0.00)"
+  ]
+}
