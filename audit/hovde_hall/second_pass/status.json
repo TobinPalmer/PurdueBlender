@@ -31,7 +31,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r02 code committed; cache test chain chain_r02t.json queued (task-1779); research request 7 pending",
+  "work_in_progress": "r02 code committed (7d509dc7 rear wing bays, raised stair-bay entrance with side flight, dog-leg secondary stair; 031caf9f Trustees' Room wooden armchairs, uplighter pendants, continuous photo row, unsourced acoustic panel and gold seal removed). First test chain chain_r02t.json finished OK (fresh-open ok, 501 objects). Second test chain chain_r02t2.json queued 22:55Z (task-1935, Blender queue position 26). Research requests 7 (rear projection) and 8 (Elliott connector, rear materials, stair-bay entrance, interior_layout updates) pending. The official r02 waits for the r01 review result.",
   "blockers": [],
-  "updated_at": "2026-12-07T17:35:00-05:00"
+  "updated_at": "2026-12-07T17:58:00-05:00"
 }
