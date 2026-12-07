@@ -90,9 +90,9 @@
       "image_px": [1250, 850],
       "scale_m_per_px": 0.04,
       "native_sensor_m_per_px": 0.1524,
-      "lean": "near-true-nadir (<0.15 m roof lean)",
+      "lean": "near-true-nadir (<0.15 m roof lean); GIS roof coping edges at px x=103..1086 (-19.65..+19.63 m), y=98..722 (+12.71..-12.71 m)",
       "face": "roof equipment, membrane, WingS/CL50 junction",
-      "status": "registered to EPSG:3857 / local frame (+-0.10 m)"
+      "status": "registered directly to GIS roof coping edges (+-0.15 m; removes +0.5 m EPSG/LiDAR shift)"
     },
     {
       "id": "ORTHO-2005",

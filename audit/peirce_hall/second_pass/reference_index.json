@@ -143,9 +143,10 @@
       "retrieved": "2026-12-07",
       "native_resolution_m": 0.1524,
       "local_path": "audit/peirce_hall/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "annotated_sheet": "audit/peirce_hall/second_pass/sources/evidence_roof_units_2018_2013_registered.jpg",
       "faces": ["roof", "wing_south_party_wall", "projection_roof"],
-      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 0.0, "note": "near-true-nadir ortho (zero lean, +-0.10 m alignment to GIS)"},
-      "use": "Zero-lean positions of rooftop equipment: N-S unit chain x=-13.3, y=+4.4..+10.6; SW fan/stack (-10.8, -2.4) with south flue; NE unit (+3.8, +9.2); SE small white vent (+5.25, +0.35); membrane sRGB (108,109,98)"
+      "viewpoint": {"pos_local_m": [0.0, 0.0, 1500.0], "heading_deg": 0.0, "note": "near-true-nadir ortho registered directly to GIS roof coping edges (px x 103..1086 = -19.65..+19.63 m, px y 98..722 = +12.71..-12.71 m; removes +0.5 m EPSG/LiDAR datum shift)"},
+      "use": "GIS-roof-edge-registered rooftop equipment (cross-verified on ORTHO-2013 3-in): NW unit chain x=-14.45..-12.95, y=+3.5..+9.9; SW fan (-10.9, -2.8) 1.4 m sq with x=-10.9 horizontal south flue over MainS coping; NE unit x=+3.4..+4.6, y=+8.4..+10.0 (+ low south hood y=+7.4..+8.4); SE small white vent (+5.8, +0.1) 0.6 m sq; membrane sRGB (108,109,98)"
     },
     {
       "id": "ORTHO-2005",
