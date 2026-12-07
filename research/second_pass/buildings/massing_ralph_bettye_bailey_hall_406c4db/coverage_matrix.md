@@ -1,0 +1,33 @@
+# Coverage Matrix — Ralph & Bettye Bailey Hall (`massing_ralph_bettye_bailey_hall_406c4db`)
+
+**Mode:** `exterior_only` (AGENT_BRIEF.md §1.6 / §1.7) · **Updated:** `2026-12-07`
+
+Legend:
+- **OBS-F:** Observed in near-frontal / orthogonal photograph
+- **OBS-O:** Observed in oblique photograph or close-up detail
+- **PLAN:** Mapped on calibrated Schmidt Associates First Floor Plan (`P3`)
+- **AER/LID:** Constrained by nadir 6-inch orthophoto (`A1`), Esri zoom-20 (`A2`), or 2018 QL2 LiDAR (`L4`)
+- **EST:** Estimated from architectural continuity / paired room symmetry (explicitly labeled)
+- **UNSEEN:** Not directly visible in public ground photography
+
+| Face / Architectural Feature | `P1` (2026 OEP W+SW) | `P2` / `P6` (NW Oblique) | `P4` (Lib 304 N Frontal) | `P5` (2014 NE Oblique) | `P7` / `P8` (Close-ups) | `P3` (1st Fl Plan) | `A1` / `A2` (Aerials) | `L4` / `G2` (LiDAR+GIS) | Overall Evidence Status |
+|---|---|---|---|---|---|---|---|---|---|
+| **Footprint & Site Orientation (22 vertices)** | OBS-O | OBS-O | OBS-F | OBS-O | — | PLAN | AER | **MEAS** | **Verified** (`842.12 m²`, North-Up registered) |
+| **West — North Lounge Wing (`e18`, 3×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | — | **PLAN** (F1) | AER | MEAS (rim) | **Verified** (F1 `3×3/1×3/3×3` on watertable; F2 `3×2/1×2/3×2`) |
+| **West — Recessed Entrance Bay (`e15–17`), Canopy, Doors** | **OBS-F/O** | **OBS-O** | — | — | **OBS-F** (`P7`) | **PLAN** | AER | **MEAS** (`+10.19 m`) | **Verified** (`1.10 m` recess, curved canopy, 4-bay storefront, sculpture, letters) |
+| **West — South Rehearsal Wing (`e14`, 6×2 bays)** | **OBS-F/O** | **OBS-O** | — | — | **OBS-O** (`P8`) | **PLAN** (F1) | AER | **MEAS** (`+10.64 m`) | **Verified** (3 pairs/floor, `1×2` mullions, F1 `+0.75 m` above watertable) |
+| **West — Steps, Planter Curb & ADA Ramp** | **OBS-F/O** | **OBS-O** | — | — | — | **PLAN** | AER | MEAS (grade) | **Verified** (5 risers / 4 treads to `Z=+0.62 m`, ramp south to north) |
+| **North — NW Lounge Wing (`e19`, 2×2 bays)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** (F1) | AER | MEAS | **Verified** (2 wide `1.96 m` bays/floor, `3×3` F1 on watertable, `3×2` F2) |
+| **North — Recessed Curtain Wall (`e21`, 7×6 grid)** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** | AER | **MEAS** (`+10.19 m`) | **Verified** (`6.68×7.52 m`, `7 cols × 6 rows` silver aluminum on `0.57 m` curb) |
+| **North — NE Buff-Brick Logo Block (`e1`) & Sculpture** | — | **OBS-O** | **OBS-F** | **OBS-O** | — | **PLAN** | AER | MEAS | **Verified** (`4.38×7.09 m` cast-stone framed buff-brick panel, 3D note + 2-line text) |
+| **East — Recessed NE 2-Story Wall (`e2`)** | — | — | — | **OBS-O** (N half) | — | **PLAN** (F1) | AER | MEAS (`+10.64 m`) | **Substantially Verified** (F1 0 openings; F2 N half 0 openings; S half F2 tree-obscured) |
+| **East — North Return of 1-Story Wing (`e3`)** | — | — | — | **OBS-O** | — | **PLAN** | AER | **MEAS** (`+8.00 m`) | **Verified** (0 openings, red brick + twin frieze bands + coping at `Z=+8.00 m`) |
+| **East — Outer 1-Story Wall (`e4`, `LR1/ELEC/PLUMB`)** | — | — | — | — | — | **PLAN** (F1) | AER | **MEAS** (`+8.00 m`) | **Plan + LiDAR Constrained** (1-story only; 4 `LR1` windows + 2 doors on `P3`; sills EST) |
+| **East — Stepped-Back Upper C-Notch Walls (`x=+1.5 m`)** | — | — | — | — | — | — | **AER** (shadow) | **MEAS** (`+10.64 m`) | **Aerial + LiDAR Constrained** (C-shaped step-back proven; upper openings UNSEEN) |
+| **South — SW 2-Story `SR1` Wall (`e13`, 4×2 bays)** | **OBS-O** | — | — | — | — | **PLAN** (F1) | AER | MEAS (`+10.64 m`) | **Verified** (2 pairs = 4 narrow `0.94 m` windows/floor on both F1 and F2) |
+| **South — Vestibule (`e11`) & Overhead Door (`e7`)** | OBS-O (shaded) | — | — | — | — | **PLAN** | AER | MEAS (notches) | **Plan + Text Verified** (`2.44 m` vestibule doors + `2.44 m` motorized garage door [`H4`]) |
+| **South — Outdoor Loading Canopy (`Porte-Cochere`)** | **OBS-O** | — | — | — | — | **PLAN** | **AER** | **MEAS** (`+5.12 m`) | **Verified BALY** (`9.0×4.6 m`, `Z=+5.12 m`, 2 brick-base + white-steel columns, [`OSM1, H4`]) |
+| **South — SE Mechanical/Storage Wall (`e5`) & F2 Mid** | — | — | — | — | — | **PLAN** (F1) | AER | **MEAS** (`+8.00 m`) | **Plan + LiDAR Constrained** (`e5` 0 openings, `Z=+8.00 m` screen wall; mid-F2 UNSEEN) |
+| **Roofs — 2-Story TPO, `LR1` 1-Story TPO, SE Mech Well** | — | — | — | — | — | — | **AER** | **MEAS** | **Verified** (`+10.18 m` main TPO w/ 2 drains, `+7.53 m` `LR1` TPO, `+5.45 m` SE well w/ 2 RTUs at `+8.33 m`) |
+| **Materials — Red Brick, Buff Brick, Cast Stone, Silver Alum.** | **OBS-F/O** | **OBS-O** | **OBS-F** | **OBS-O** | **OBS-F** | — | AER (roof) | — | **Verified across multiple lighting conditions** (overcast `P1`, sun `P2/P4/P5`, close `P7/P8`) |
+| **Interior (Unscored Presence Note — Brief 1.6)** | Faint thru glass | Faint thru glass | Stair hint thru CW | — | — | **PLAN** (F1) | — | — | **Out of Scope** (15 F1 + 23 F2 rooms in `DB #304`, 0 basement; F2 slab/backing only for glazing) |

@@ -1,0 +1,20 @@
+{
+ "_note": "Every step opens the byte-identical cache copy of the baseline asset (SHA-256 99e0f25c9028151179f7c28a98f2b358ad65b64c4f4bdbbc81f8658816f23b76), so a later revision written to the official asset path cannot leak into the baseline record.",
+ "steps": [
+  {"script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/inspect_asset.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+   "argv": ["C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/baseline_next30/inspect_baseline.json"]},
+  {"script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+   "argv": ["Asset_massing_ralph_bettye_bailey_hall_406c4db", "Building_massing_ralph_bettye_bailey_hall_406c4db", "AssetRoot",
+            "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/baseline_next30/fresh_open_baseline.json"]},
+  {"script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/tools/cutaways.py",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+   "argv": ["C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/interior_status",
+            "baseline", "Asset_massing_ralph_bettye_bailey_hall_406c4db", "1.2,5.5"]},
+  {"script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": ["C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/baseline_99e0f25c9028.blend",
+            "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/baseline_next30",
+            "--collection", "Asset_massing_ralph_bettye_bailey_hall_406c4db"]}
+ ]
+}
