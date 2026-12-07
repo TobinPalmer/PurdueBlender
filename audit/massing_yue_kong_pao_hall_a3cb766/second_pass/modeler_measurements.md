@@ -190,3 +190,64 @@ The window positions are an **estimate** (the lead gives the count, not the spac
 - SE corner wedge at u 88-89.1, v 24.4-27.5: the LiDAR reads about 12 m there (about 8 m at u 89-89.5), not the
   main band's 15.6 / 16.3; the main band's east parapet there is at u 87.5-88.0. To check against photo P3 in
   the matched renders before changing.
+
+## 8. Side bays and vertical control joints (ortho + matched photos; supersede section 6 for W1-W3, E1-E3)
+
+**Finding.** The six two-storey side bays sit on the same 4.256 m module as the seven tall bays, have the same
+width (2.84 m), and are symmetric about bay 4 (u 45.742; the arc apex is u 45.675). The lead's plan-calibrated
+schedule (README 4.1: W 9.88-24.47, E 67.40-81.09, bays 3.6-3.8 m wide) is 3-5 m off at W1/W2 and E2/E3, and
+the builder no longer uses it. Its registration was about 2 m off: the "x = 36.5 sidewalk" it aligns W3 to is at
+u about 24.5 (campus x about 38.5) in the ortho.
+
+| Bay | centre u | u0-u1 | canopy | door |
+|---|---|---|---|---|
+| W1 | 15.950 | 14.530-17.370 | yes (ortho, P4) | lower part not seen; none modelled (lead: none) |
+| W2 | 20.206 | 18.786-21.626 | yes (ortho, P4) | lower part not seen; none modelled (lead: none) |
+| W3 | 24.462 | 23.042-25.882 | yes (ortho, P1) | single leaf (P1) |
+| E1 | 67.022 | 65.602-68.442 | no (P1) | none (P1) |
+| E2 | 71.278 | 69.858-72.698 | no (**estimate**: behind a tree in P1) | none (**estimate**) |
+| E3 | 75.534 | 74.114-76.954 | yes (ortho) | lead schedule; W3 layout copied (**estimate**) |
+
+**Evidence and method.**
+1. Ortho `refs/sheets/indiana_2018_ortho_pao_1600.jpg`: scale 13.82 px/m from the vestibule roofs at bays 1
+   and 7 (x about 587 and 940, 25.536 m apart). Check: the door pads at bays 3 and 5 read u 41.66 / 49.97 (module
+   41.486 / 49.998). The canopy roofs (light rectangles) at x about 350 / 407.5 / 467.5 read u 15.82 / 19.98 /
+   24.33 (W1-W3, within 0.25 m of the module); the east canopy at x about 1180 reads u 75.9 (E3). Canopy width
+   about 3.26 m (opening + about 0.2 m each side).
+2. P1 through the fitted m_p1 camera (camera_fit.json, rms 1.8 px): W3 reads u 23.84-26.64 at head height; the
+   E1 jambs (x 1163 / 1190) read u 65.15-68.03. The lead's E1 (67.40-70.99) would project to x 1185-1217, which
+   does not match. Both bays are near the image edges, where uncorrected barrel distortion pulls points toward
+   the centre (W3 reads about 0.9 m east and E1 about 0.45 m west of the module), so P1 supports the module to
+   about +-1 m, not better.
+3. P4 `refs/sheets/P4_rueff_banner_1600.jpg`: a camera fitted to the 14 tall-bay top corners (pitch 0, camera
+   height fixed, rms 0.72 px; scratch `p4_fit2.py`) puts the W bays at u 15.1-17.9 / 19.6-21.9 / 23.55-26.2. A
+   1-D homography along the head line gives 13.3-16.6 / 18.6-21.1 / 23.0-25.9. Both agree with the module to
+   about 1 m, and both rule out the lead's W1 at 9.88-13.68.
+4. The pier between the SW corner (u 7.062) and W1 is then about 7.5 m wide, wider than a bay; photo
+   pinola_snokeh_theater_2 shows a wide pier there (qualitative check only).
+
+**Details** (P1 W3 and E1 crops through the m_p1 camera, P4 W1 crop; **estimate** grade, +-0.15 m):
+- Head z about 5.1 (E1 5.1, W3 5.08; P4 gives about 5.3 with an assumed 1.6 m camera height). Was 5.6.
+- Three columns 0.45 | 1.94 | 0.45 (W3 head 0.43 | 1.90 | 0.47; P4 W1 about 0.45 | 1.9 | 0.5). Was 0.80-0.85
+  side columns.
+- Transom band at z about 2.63 (seen on E1, which has no canopy; on W3 the canopy covers it). Upper rail at z
+  about 3.71, which gives a short row (2.73-3.71) under a tall row (3.71-5.1). The lead's "upper ~0.75 m transom
+  row" is not seen. Lower rail at z about 1.25 in the fixed panels.
+- W3 door: one leaf, about 0.95 m wide with its frame, directly east of the west column; the rest of the centre
+  column is a fixed panel with the 1.25 rail.
+- W3 canopy: top z about 2.76-2.84, bottom about 2.51; modelled z 2.55-2.80, 1.1 m deep (depth is an
+  **estimate**; the ortho shows about 1 m).
+
+**Vertical control joints (new).** At u = 32.974 + 8.512 n (15.950, 24.462, 32.974, 41.486, 49.998, 58.510,
+67.022, 75.534), over the centres of W1, W3, bays 1/3/5/7, E1 and E3. Seen in P4 at x 559.6 / 645 / 716.7 /
+777.6 (over bays 1/3/5/7) and x 314 / 455 (over W1 / W3), and in P1 at x about 600 / 827.6 / 978.8 (bays 1/3/5),
+1172 (u 67.02), 1240 (u 75.53) and 182 (W3). They run from the coping down to the opening heads. Modelled from
+grade (over openings: from the head) to just under the coping, interrupted by openings. The lead's "3.5-4.3 m
+vertical joint grid" is not seen; only the 8.512 m spacing is.
+
+**Chord breaks** re-placed so that each side bay sits on one chord (chords up to 4.4 m, sagitta up to 9 mm): 7.062,
+10.8, 14.3, 18.078, 22.334, 26.59, 28.9, 31.2, the tall-bay breaks 35.102-56.382 unchanged, 60.3, 62.584,
+64.894, 69.15, 73.406, 77.184, 80.684, 84.849.
+
+**Open:** E2 is not seen from the front; the lower parts of W1 and W2 are not seen (canopy and below hidden in
+P4); the E3 door layout is copied from W3.
