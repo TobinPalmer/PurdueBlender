@@ -1,0 +1,555 @@
+{
+ "building_id": "materials_science_and_electrical_engineering_msee",
+ "updated": "2026-12-07",
+ "notes": "Viewpoint headings are true-north degrees; the building frame is u=(-0.632,0.775) along the long axis (NW) and v=(0.775,0.632) across it (NE); the SW facade faces heading ~231 deg. Cache paths are outside git (unlicensed images are not committed).",
+ "references": [
+  {
+   "id": "M01",
+   "kind": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Material_Science_and_Electrical_Engineering_Building,_Purdue_University_(2007).jpg",
+   "provider": "Wikimedia Commons",
+   "author": "Jainrajat11",
+   "license": "CC BY-SA 3.0 (GFDL notice retained)",
+   "capture_date": "2007-11-23 (EXIF)",
+   "retrieved": "2026-10-29 (first pass); re-inspected 2026-12-07",
+   "shows": [
+    "SW (Mall/fountain) long facade, full width, frontal",
+    "18-bay rhythm on 2nd and 3rd floors",
+    "central half-round arch and tall bays 8/11",
+    "pale stone sill bands, window ears",
+    "modillion cornice in shadow, red tile hipped roof band",
+    "SW stair/walkway with pineapple piers (site, not asset)"
+   ],
+   "viewpoint": "On the Mall axis walkway SW of the facade centre, about 85-100 m from the wall, eye height ~1.6 m, heading ~51 deg true (NE, square to the facade); normal lens. Trees hide most of the ground floor.",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/M01_center_ruler_measure.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/M01_right_ruler_measure.jpg"
+   ],
+   "use": "Primary measurement source: bay count, bay spacing, end-piece width, band/sill/head/eave heights (photo scale 15.07 px/m vertical, 14.66 px/m horizontal at the facade plane, anchored to the 75.0 m GIS facade length).",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+     "sha256": "bcf6e00b2d2e8661a32e968ba0a939d91e70d8cb4b790f586562f3de8b734790",
+     "bytes": 317927
+    },
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/M01_center_ruler_measure.jpg",
+     "sha256": "3f1d71315a00383096f4f007ef65baf09132cee2954000dd44b6c0116050f2aa",
+     "bytes": 354558
+    },
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/M01_right_ruler_measure.jpg",
+     "sha256": "4dad5df13bc272c0badd6b08513215c4aab8df7d537dcb4760e0a4755435c58b",
+     "bytes": 374819
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "kind": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Engineeringmallentrance.jpg",
+   "provider": "Wikimedia Commons (from Flickr)",
+   "author": "English106",
+   "license": "CC BY 2.0",
+   "capture_date": "2010-02-14",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "Engineering Mall entrance arch context; MSEE not usable"
+   ],
+   "viewpoint": "Far axial view along the Engineering Mall; MSEE identity at the far end not registered.",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/engineering_mall_entrance_english106_2010.jpg"
+   ],
+   "use": "Context only; no schedule taken from it.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/engineering_mall_entrance_english106_2010.jpg",
+     "sha256": "5289f8705ef4ae9e97efc836c452b77fcad8644f1470cc6546564d826cf2245f",
+     "bytes": 346769
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "kind": "photo",
+   "url": "https://engineering.purdue.edu/~ips/photos/msee_rear.jpg (embedded on https://engineering.purdue.edu/~ips/visit.html)",
+   "provider": "Purdue VIPER laboratory web page",
+   "author": "not stated",
+   "license": "not stated (kept in cache only, not committed)",
+   "capture_date": "unknown (leaf-on season; pre-2019 doors)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW entrance close-up: half-round arch fanlight muntin pattern (transom at springing, centre bar, two radials, two inner concentric rings)",
+    "tall glazed bays 8 and 11 with transom",
+    "3 glazed GF entrance openings under the arch with pale impost blocks",
+    "GF doors in bays 8/11",
+    "eared stone lintels over GF windows",
+    "entrance stair with central handrail, brick cheek walls, stone piers with pineapple finials",
+    "planting beds with brick walls"
+   ],
+   "viewpoint": "On the SW plaza ~20-25 m from the entrance, eye height ~1.6 m, heading ~51 deg (NE), looking at bays 6-13.",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\M04_VIPER_msee_rear.jpg"
+   ],
+   "use": "Detail source for the arch, entrance and tall bays; confirms SW ground-floor opening types near the centre.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\M04_VIPER_msee_rear.jpg",
+     "sha256": "cf1c2d59280df09e688a79cecc3e044aebf2abdd4072aa702730ec16bacb7556",
+     "bytes": 65454
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "kind": "photo",
+   "url": "Daniel Klass Purdue 2013 gallery (page snapshot research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/Daniel_Klass_Purdue_2013_gallery.html), image DSC0214",
+   "provider": "photographer web gallery",
+   "author": "Daniel Klass",
+   "license": "not stated (kept in cache only, not committed)",
+   "capture_date": "2013 (gallery date)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW facade oblique from the W/NW end",
+    "18-bay count independently confirmed",
+    "ground-floor opening pattern (paired 4-light openings under eared lintels, single end windows)",
+    "NW end corner and roof hip"
+   ],
+   "viewpoint": "On the Mall lawn W of the facade, ~60-80 m from the W corner, eye height ~1.6 m, heading ~70-80 deg (ENE), oblique to the SW facade.",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\M05_DanielKlass_2013_DSC0214.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_DanielKlass_2013_DSC0214_1600.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_left.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_mid.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_right.jpg"
+   ],
+   "use": "Second independent count of the SW bays and the ground-floor schedule.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\M05_DanielKlass_2013_DSC0214.jpg",
+     "sha256": "b1ae5f2bf3c6823452d3a5dcbea9ec0275acf727db45c50162b456a744164361",
+     "bytes": 1277601
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_DanielKlass_2013_DSC0214_1600.jpg",
+     "sha256": "a1be3d1ebfa68f2262a0a8aba1d6d7c9f1834adde83c06619231476fd842d2c9",
+     "bytes": 426678
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_left.jpg",
+     "sha256": "9cec81ed5b7c4ac4281233795257d7ca6eda2f8250719afc5d387371501d63c6",
+     "bytes": 136897
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_mid.jpg",
+     "sha256": "9cd7fdbcb1134307a3249a7d8f00164db319825cd7ff3b8748edc8298e130ff5",
+     "bytes": 182126
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\M05_gf_right.jpg",
+     "sha256": "3c703c7f935821a1704a872cc2d302637cf76526b9bb24fa8f7110c973aaa890",
+     "bytes": 158905
+    }
+   ]
+  },
+  {
+   "id": "DD19",
+   "kind": "photo",
+   "url": "https://commons.wikimedia.org/wiki/File:Purdue_University,_West_Lafayette,_Indiana,_Estados_Unidos,_2012-10-15,_DD_19.jpg",
+   "provider": "Wikimedia Commons",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 3.0",
+   "capture_date": "2012-10-15",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "SW facade frontal behind the Engineering Fountain",
+    "hipped roof ends at both short sides (red tile)",
+    "window ears and both sill bands",
+    "Physics (left) and EE (right) context"
+   ],
+   "viewpoint": "Engineering Fountain plaza, ~120-140 m SW of the facade, eye height ~1.6 m, heading ~51 deg (NE).",
+   "local_paths": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg"
+   ],
+   "use": "Roof hip geometry and the overall silhouette; corroborates M01 bands and ears.",
+   "files": [
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+     "sha256": "428660f3dbc2f9dbbbf609158d0e9a018b7795ebdb441411136181855f1cfb63",
+     "bytes": 334331
+    }
+   ]
+  },
+  {
+   "id": "DD26_DD27_Herzog2016_Amerique2009_ChrisLight2005",
+   "kind": "photo (negative result)",
+   "url": "Commons: DD_26, DD_27 (Diego Delso 2012-10-15), Engineering_Fountain_Purdue_University_2016_01 and Physics_Building_Purdue_University_2016_01 (Julian Herzog), Purdue_Engineering_Fountain.JPG (Amerique 2009), Purdue_University_Engineering_Quad_Fountain.JPG (Chris Light)",
+   "provider": "Wikimedia Commons",
+   "author": "various",
+   "license": "CC BY-SA / CC BY (per file page)",
+   "capture_date": "2005-2016",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "MSEE not visible or not usable (other buildings / fountain only)"
+   ],
+   "viewpoint": "various",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\commons2000"
+   ],
+   "use": "Inspected; no MSEE evidence.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\commons2000",
+     "sha256": null,
+     "bytes": null
+    }
+   ]
+  },
+  {
+   "id": "ECN_EXT",
+   "kind": "photo",
+   "url": "https://engineering.purdue.edu/ECN/AboutUs/History/MSEE/msee",
+   "provider": "Purdue ECN",
+   "author": "not stated",
+   "license": "not stated",
+   "capture_date": "unknown",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "SW centre facade (same composition as M01)"
+   ],
+   "viewpoint": "as M01",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg"
+   ],
+   "use": "Corroboration only (200x150).",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_exterior.jpg",
+     "sha256": "1d0a5cb6c8157626be322aa5bf6b76e3e65ac36c03de568c2528a927562a9728",
+     "bytes": 27906
+    }
+   ]
+  },
+  {
+   "id": "ECN_HALL",
+   "kind": "interior photo",
+   "url": "https://engineering.purdue.edu/ECN/AboutUs/History/MSEE/mseeHall",
+   "provider": "Purdue ECN history page",
+   "author": "not stated",
+   "license": "not stated (cache only)",
+   "capture_date": "unknown (pre-2014)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "typical double-loaded corridor: cream walls, light glossy resilient floor, lay-in ceiling with 2x4 troffers, wood doors with narrow vision panels in steel frames"
+   ],
+   "viewpoint": "1st-floor ECN corridor (104/150 hallway per page text), eye height",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECN_mseeHall.jpg"
+   ],
+   "use": "Corridor finish and ceiling type.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECN_mseeHall.jpg",
+     "sha256": "82442f36d30d1a0e9372f19406c4dd1f12cf86edd05b3580351aa8af735ff9a5",
+     "bytes": 11893
+    }
+   ]
+  },
+  {
+   "id": "ECE2019_BROWN",
+   "kind": "interior photo",
+   "url": "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/brown.jpg",
+   "provider": "Purdue Elmore Family School of ECE news (2019-11-26)",
+   "author": "Purdue ECE (photographer not stated)",
+   "license": "not stated (cache only)",
+   "capture_date": "2019-11 (dedication)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Max W. Brown Atrium (1st floor): blue-grey painted wall with metal letters, pale limestone-look wainscot/base, beige stone band, dark ceiling with linear LED strips",
+    "stone-clad stair balustrade with stainless handrail",
+    "glass-fronted cafe with wood-lined interior at the atrium edge"
+   ],
+   "viewpoint": "Inside the atrium, eye height, facing an inner (NE) wall",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECE2019_brown_atrium.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_brown_atrium_1600.jpg"
+   ],
+   "use": "Atrium finishes and features.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECE2019_brown_atrium.jpg",
+     "sha256": "0685c66339e4885cbd0e79a1a5c5c4a6d018d47257b59ba59954a05326afb6a6",
+     "bytes": 6787169
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_brown_atrium_1600.jpg",
+     "sha256": "890394ae6531682f6c17b3c699ad27203f32a737f87068bed9f505c5178ee75c",
+     "bytes": 247490
+    }
+   ]
+  },
+  {
+   "id": "ECE2019_RICE",
+   "kind": "interior photo",
+   "url": "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students/rice.jpg",
+   "provider": "Purdue Elmore Family School of ECE news (2019-11-26)",
+   "author": "Purdue ECE (photographer not stated)",
+   "license": "not stated (cache only)",
+   "capture_date": "2019-11",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "Bill and Shirley Rice Design Studio (MSEE 190, converted 1st-floor computer lab near the atrium): charcoal walls, maroon upper band with letters, wood double door, white tables in rows, grey chairs, red lounge chairs, grey carpet tile, high ceiling"
+   ],
+   "viewpoint": "Inside the studio, eye height",
+   "local_paths": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECE2019_rice_studio.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_rice_studio_1600.jpg"
+   ],
+   "use": "Signature room finishes and furniture.",
+   "files": [
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\interior\\ECE2019_rice_studio.jpg",
+     "sha256": "3f0f47a184ee5bb4ffe9d50a28249eb5dc93d2511dbe2318fd4afe5fc53b0c69",
+     "bytes": 7353010
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view\\ECE2019_rice_studio_1600.jpg",
+     "sha256": "eaefef363dbf39e605d4cf40e0977ef544ce9cc315539c46ecb1a932cdf81cfb",
+     "bytes": 267041
+    }
+   ]
+  },
+  {
+   "id": "ECE2019_TEXT",
+   "kind": "text",
+   "url": "https://engineering.purdue.edu/ECE/News/2019/msee-building-opens-two-new-spaces-for-students",
+   "provider": "Purdue ECE news",
+   "author": "Purdue ECE",
+   "license": "n/a (snapshot)",
+   "capture_date": "2019-11-26",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "Brown Atrium renovated Aug-Nov 2019; Rice Design Studio is a converted and expanded first-floor computer lab near the atrium"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECE_MSEE_atrium_renovation_2019.html"
+   ],
+   "use": "Interior programme.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECE_MSEE_atrium_renovation_2019.html",
+     "sha256": "72c64169244cb1d9fd01aafedf44f06ed0ec462219ec434415a16ca3dce3acd7",
+     "bytes": 59436
+    }
+   ]
+  },
+  {
+   "id": "IMPRINTS2018",
+   "kind": "text",
+   "url": "https://engineering.purdue.edu/Imprints/fall-2018/materials-and-electrical-engineering-atrium-gets-a-major-upgrade",
+   "provider": "Purdue College of Engineering Imprints",
+   "author": "Purdue Engineering",
+   "license": "n/a (snapshot)",
+   "capture_date": "Fall 2018",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "MSEE completed 1989; large open atrium with views toward the Purdue Mall; first-floor student commons; ECE advising and administrative offices on the 1st floor"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECE_MSEE_atrium_upgrade_2018.html"
+   ],
+   "use": "Atrium position (Mall side, behind the arch) and 1st-floor programme.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECE_MSEE_atrium_upgrade_2018.html",
+     "sha256": "252c13ca66ce4ff0d8c32c884a5d09d11a7cbb5451f506337c7ff6d7eeec4c7e",
+     "bytes": 18729
+    }
+   ]
+  },
+  {
+   "id": "ECN_TEXT",
+   "kind": "text",
+   "url": "https://engineering.purdue.edu/ECN/AboutUs/History/MSEE",
+   "provider": "Purdue ECN",
+   "author": "Purdue ECN",
+   "license": "n/a (snapshot)",
+   "capture_date": "page modified 2014-03-18",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "ECN central staff on the 1st floor (104 and 150 hallways); moved in 1988"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_history_page.html"
+   ],
+   "use": "Room-number/hallway evidence for the 1st floor.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/ECN_MSEE_history_page.html",
+     "sha256": "c914b26876f8a2ef594645ac2e3e7956bfe471e4a3e17c9a8e7fb50211563735",
+     "bytes": 36773
+    }
+   ]
+  },
+  {
+   "id": "BEP",
+   "kind": "document",
+   "url": "https://engineering.purdue.edu/ECE/Safety/MSEE_BEP_12-3-13.pdf ; https://engineering.purdue.edu/MSE/research/safety/BuildingEmergencyPlan.pdf",
+   "provider": "Purdue ECE / MSE",
+   "author": "Purdue",
+   "license": "n/a",
+   "capture_date": "2013-12-03 / undated",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "no floor plans (Attachment 2 missing); campus assembly map only"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_building_emergency_plan_2013.pdf",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_building_emergency_plan_web_version.pdf"
+   ],
+   "use": "Negative result for plans.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_building_emergency_plan_2013.pdf",
+     "sha256": "6cf5520887c1a0634e1ff30f299da9300788a742f44054664428e11ef409c2c0",
+     "bytes": 562490
+    },
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_building_emergency_plan_web_version.pdf",
+     "sha256": "370af81edf39296dbd98bc53e24a66e766c4dcec2b41c5f04c345a68f41d5f44",
+     "bytes": 531998
+    }
+   ]
+  },
+  {
+   "id": "REGISTRAR_B012",
+   "kind": "search lead",
+   "url": "https://www.purdue.edu/registrar/calendars/classrooms/index.html (Purdue classroom database, via search_web summary)",
+   "provider": "Purdue Office of the Registrar",
+   "author": "Purdue",
+   "license": "n/a",
+   "capture_date": "unknown",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "MSEE B012: 96 fixed tiered stations, 24 ft whiteboard, dual projection (search summary; the database page itself was not opened)"
+   ],
+   "viewpoint": "n/a",
+   "local_paths": [],
+   "use": "Lead for the basement lecture hall size (estimate status).",
+   "files": []
+  },
+  {
+   "id": "GIS_FID646",
+   "kind": "GIS",
+   "url": "Purdue BuildingShapes FeatureServer, FID 646",
+   "provider": "Purdue GIS",
+   "author": "Purdue",
+   "license": "public service",
+   "capture_date": "snapshot 2026-10-29",
+   "retrieved": "2026-10-29",
+   "shows": [
+    "footprint polygon (4 vertices, 75.0 x 34.7 m rotated rectangle)",
+    "Elevation 624.8 ft (ground at NE side)",
+    "floor heights F02 +6.31, F03 +10.79, R +15.27 above G"
+   ],
+   "viewpoint": "plan",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/Purdue_BuildingShapes_FID646_feature_snapshot.json"
+   ],
+   "use": "Footprint (kept exactly) and storey heights.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/Purdue_BuildingShapes_FID646_feature_snapshot.json",
+     "sha256": "6dfa5b2985a0f54a1bcea67d56927ed9707af726cf1a48c6315de8a4e6977482",
+     "bytes": 14227
+    }
+   ]
+  },
+  {
+   "id": "LIDAR2018",
+   "kind": "point cloud",
+   "url": "Indiana statewide LiDAR 2018 (IndianaMap / USGS 3DEP), tile in2018_30001885_12",
+   "provider": "State of Indiana / USGS",
+   "author": "State of Indiana",
+   "license": "public domain",
+   "capture_date": "2018-04-20",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "roof: perimeter hipped tile band ~24-25 deg, eave ~206.6 m NAVD88 (~15.45 m above the SW terrace), ridge ring 209.86 m (~18.73 m), flat deck ~15.42 m, two penthouses (~19.7 m), stacks and units",
+    "grades around the building"
+   ],
+   "viewpoint": "overhead",
+   "local_paths": [
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/in2018_30001885_12.msee_clip.laz",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/lidar_analysis.json",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/lidar_hmax_building_frame.png",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/profiles.txt",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/rooftop_objects.json"
+   ],
+   "use": "Absolute heights, roof geometry and rooftop equipment. CRS NAD83(HARN) Indiana West ftUS; NAVD88 (Geoid12B) ftUS; converted to metres; shift to GIS frame: x-0.76, y+1.25 m.",
+   "files": [
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/in2018_30001885_12.msee_clip.laz",
+     "sha256": "c118aab986403e418a72475bb7901bc62b32f5723f9b946af9599be6670308a8",
+     "bytes": 273602
+    },
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/lidar_analysis.json",
+     "sha256": "01ff2b557aeaa8fc0ef55a78495cb3678af1bdbbaff2bc31435734541c7bf77b",
+     "bytes": 47828
+    },
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/lidar_hmax_building_frame.png",
+     "sha256": "ef45f6c3b1fa951700f98a3a555d7b99f43005c8230e9b3b989620ad48105ede",
+     "bytes": 80461
+    },
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/profiles.txt",
+     "sha256": "4b86a71247deea2099edec9008f6367d392a0910cd03b325c2cc5f802bbf86c3",
+     "bytes": 13529
+    },
+    {
+     "path": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/data/lidar/rooftop_objects.json",
+     "sha256": "713e21071df32f10afc6bc56e1a39986774bec1ae48a3ccc33c6c2df3716f9f5",
+     "bytes": 7506
+    }
+   ]
+  },
+  {
+   "id": "ESRI_Z18_Z20",
+   "kind": "orthophoto",
+   "url": "Esri World Imagery tiles z18 and z20 (tools/tiles.py)",
+   "provider": "Esri, Maxar and partners",
+   "author": "Esri",
+   "license": "Esri terms (reference use)",
+   "capture_date": "unknown (current mosaic)",
+   "retrieved": "2026-12-07",
+   "shows": [
+    "roof plan: perimeter red tile band, flat grey centre deck, penthouses and units; skybridge toward EE; SW stair and planters"
+   ],
+   "viewpoint": "overhead",
+   "local_paths": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_context_z18.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_msee_z20.jpg"
+   ],
+   "use": "Roof plan and connections.",
+   "files": [
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_context_z18.jpg",
+     "sha256": "d7abf6278ecab58a3550400c3fb4cd04c9bf9ebd2c3563a1296b00d96ba2a6db",
+     "bytes": 217609
+    },
+    {
+     "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_msee_z20.jpg",
+     "sha256": "8b7134a34824fd85e91f60155c523a5b04642b0248eec8e14eb81f0983b4972b",
+     "bytes": 286900
+    }
+   ]
+  }
+ ]
+}
