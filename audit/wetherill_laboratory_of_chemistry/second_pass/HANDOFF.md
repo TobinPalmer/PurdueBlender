@@ -3,23 +3,28 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
-## Paused 2026-12-07 ~15:12Z (coordinator pause request: laptop restart)
+## Paused 2026-12-07 ~15:15Z (coordinator pause request: laptop restart)
 
-- Asset on disk = last built r01 draft, SHA `65a3fff0a364b59bc7fa7ba7784c76542da219f30673df0ce97f968a77ff485e`
-  (235 objects, 218 meshes, 0 z violations; `r01/fresh_open_check.json` is for this SHA; committed in cacb406;
-  cache copy `assets/r01_65a3fff0a364.blend`). It is NOT the final r01: newer builder edits are not built yet.
-- Committed with this pause but NOT built: builder_src p2 (brighter interior paints, `lobby_light`, `plaster_warm`),
-  p6b (warm lobby walls/panels/sconces, sculpture emission cap 1.0), p5 (E court monitor deck = laylight with bars),
-  p3b (north recess row D panel at col 3; louvered brick vents under rows C/B/A), `tools/render_extra.py` (matched
-  cameras m_north_service / m_northwest / m_northeast solved from the street-view frames); assembled builder
-  (static checks 0 problems); change_log bullets for these (SHA/MB placeholders still unfilled).
-- The rebuild task (build -> SHA -> cache copy -> quick renders into `cache/.../renders/r01_test4`) was killed while
-  still waiting for a Blender slot: no Blender ran, no partial outputs. `r01_test4` is empty/partial: ignore it.
+- CORRECTION to commit e1cece0's message ("unbuilt", "asset unchanged 65a3fff0"): that is wrong. Killing the
+  rebuild task stopped its PowerShell but not its run_blender child, which got a slot at ~15:11Z and completed the
+  build. The asset on disk (and committed in e1cece0) is the rebuilt r01 draft with all the edits listed below:
+  SHA `847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96`, 11.65 MB, 235 objects, 218 meshes,
+  369,956 faces, 77 materials, 0 libraries, 0 file images, min-z violations 0, bounds unchanged
+  (-39.33, -38.05, -0.62)..(39.37, 31.79, 22.60). Full build log:
+  `.git/next30/logs/blender_wetherill_laboratory_of_chemistry_20261207_100103_253592.log` (`build_r01e.log` in the
+  cache only has the slot-wait lines because its writer was killed).
+- Edits in this build (builder_src): p2 brighter interior paints, `lobby_light`, `plaster_warm`; p6b warm lobby
+  walls/panels/sconces, sculpture emission cap 1.0; p5 E court monitor deck = laylight with bars; p3b north recess row
+  D panel at col 3 and louvered brick vents under rows C/B/A; `tools/render_extra.py` matched cameras m_north_service /
+  m_northwest / m_northeast. change_log has bullets for them (SHA/MB placeholders still unfilled).
+- NOT done for 847190a3: cache copy (cache still holds only `assets/r01_65a3fff0a364.blend`, the previous draft),
+  fresh-open check (`r01/fresh_open_check.json` is still for 65a3fff0), quick renders (`renders/r01_test4` empty).
 - No reviewer subagent has been started (no review in flight).
-- Re-run first: assemble + rebuild (`build_r01e.log`), SHA, replace the cache copy, quick renders of m_north_service,
-  m_northwest, m_northeast, int_lobby, int_hall200, int_commons, int_lab_n3, int_lab_w3, cut_plan_f2 (scale 0.5,
-  12 samples) + contact sheets; check them; then fresh-open check for the new SHA, full r01 package, change_log
-  placeholders, status.json, commit, primary review r01.
+- Re-run first: verify the asset still hashes to 847190a3; copy it to `assets/r01_847190a37c0b.blend`; quick renders
+  of m_north_service, m_northwest, m_northeast, int_lobby, int_hall200, int_commons, int_lab_n3, int_lab_w3,
+  cut_plan_f2 (scale 0.5, 12 samples) + contact sheets; check them; then the fresh-open check, the full r01 package,
+  change_log placeholders, status.json, commit, primary review r01.
+- Lesson: to stop a queued Blender job, also stop the `run_blender.py --building wetherill...` python process.
 
 ## State (2026-12-07 ~11:00Z, superseded by the pause entry above)
 
