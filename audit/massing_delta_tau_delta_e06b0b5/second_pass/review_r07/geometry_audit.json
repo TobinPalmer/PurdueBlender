@@ -1,0 +1,47 @@
+{
+  "asset_path": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
+  "scene_name": "Building_massing_delta_tau_delta_e06b0b5",
+  "collection_found": true,
+  "collection_name": "Asset_massing_delta_tau_delta_e06b0b5",
+  "collection_objects": 91,
+  "scene_objects": 91,
+  "stray_objects": [],
+  "mesh_objects": 42,
+  "light_objects": 48,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "total_verts": 88316,
+  "total_faces": 58335,
+  "packed_images": [
+    "DTD_Delt_Crest_Img",
+    "DTD_Flag_Delt_Img",
+    "DTD_Flag_US_Img",
+    "DTD_Persian_Rug_Img",
+    "DTD_Stone_Crest_Img"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    312.665,
+    61.06,
+    0.0
+  ],
+  "bbox_max": [
+    336.2,
+    104.22,
+    17.39
+  ],
+  "bbox_size": [
+    23.535,
+    43.16,
+    17.39
+  ],
+  "visible_true_2d_sat_diff_overlaps": 2,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [
+    "Int_Ceilings[DTD_Ceiling_Plaster] vs Int_Walls[DTD_Plaster_Warm] @ (332.14,99.50,3.82) n=(-1.0,0.0,0.0)",
+    "Int_Ceilings[DTD_Ceiling_Plaster] vs Int_Walls[DTD_Plaster_Warm] @ (332.14,99.50,6.92) n=(-1.0,0.0,0.0)"
+  ],
+  "same_overlap_samples": []
+}
