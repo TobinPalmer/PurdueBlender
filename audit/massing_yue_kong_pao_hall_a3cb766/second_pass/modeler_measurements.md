@@ -88,3 +88,44 @@ s(x) = (690 - x) / (0.023545 x + 14.81) m from the SW corner; heights from the 1
 - Box A / fly tower: cream panel cladding with vertical joints (frp) and light-grey horizontally ribbed panels
   with white coping (rea_gallery1 upper right); shaded side reads dark grey.
 - North side and both low northern structures: **no photos yet** (REQUEST 2 Q9).
+
+## 6. Values used by the r01 builder (supersedes earlier estimates above where they differ)
+
+Builder: `modular/buildings/second_pass/build_massing_yue_kong_pao_hall_a3cb766_second_pass{,_part2,_part3}.py`
+(frozen copies `*_r01.py`). Lead research: RESEARCH READY 1ac8bccb, ANSWER 1, ANSWER 2.
+
+- **Frame:** unchanged (t = -1.968 deg, O = (14, -570)). The lead's -0.37 deg compared two non-collinear walls; not used.
+  `cache/.../scratch/lidar_massing.txt` (section 1) is invalid (Douglas-Peucker bug in `lidar_massing.py`);
+  the ring in (u, v) comes from `tools/gis_ring_uv.py` instead.
+- **South arc:** least-squares circle fit of the raw GIS south-edge vertices (`tools/arc_fit.py`): centre
+  (45.675, -267.390) local, R = 273.434 m, rms 1.7 mm. Supersedes the hand fit (R ~272) in section 3. The facade
+  is built as chords between the GIS vertices (max 8 mm off the true arc); lettering follows the chords.
+- **South wing north edge:** v = 24.4 (section 2 said 24.8). Reason: at 24.8 the south-wing parapet stood in
+  front of the L3 step-wall windows and its slanted ends overlapped the main band coplanar. The south roof is
+  an open parapet ring (arc, SE, SW sides only), no parapet against the L3 wall (estimate, consistent with P1).
+- **Tall bays (measured, rea_gallery1 bay-4 zoom vs the 12.55 m LiDAR parapet):** 7 bays, centres
+  u = 32.974 + 4.256 k, width 2.84 m, glazing z 0.15-10.20, 3 columns 0.42 | 2.0 | 0.42 m, door-head band
+  2.29-2.60, then rows 2.60-3.67 + 5 x 1.306 m. Supersedes "6 rows of ~1.27 m" and the 2-column reading in
+  section 3. Doors at bays 3 and 5 (k = 2, 4), vestibules at bays 1 and 7 (GIS bumps, 1.8 m deep; 3.05 m
+  tall = estimate).
+- **Side bays W1-W3 / E1-E3 (lead schedule, plan-calibrated):** W u 9.88-13.68, 15.27-19.07, 20.67-24.47;
+  E u 67.40-70.99, 72.49-76.09, 77.49-81.09; two storeys (5.6 m), canopy line z 3.0, transom 4.85; entrance
+  doors in W3 and E3; canopies (1.1 m projection, 4.0-4.2 m wide) on W1-W3 and E3. W3/E1 seen in photo P1;
+  the others are the lead's plan positions (**estimate**).
+- **SW slanted wall:** 3 windows per the lead schedule (centres 6.95 / 12.35 / 17.75 m from the north end
+  of the wall, 3.10 m wide, z 1.50-9.35, spandrel band 5.25-5.73). Replaces my photo estimate in section 4
+  (centres 8.2 / 12.45 / 16.7 from the SW corner); the lead's values come from plans plus the same photo.
+- **SE slanted wall:** 3 blind brick niches (same positions), precast jambs, dark head band (lead schedule,
+  photo P3; **estimate** of depth 0.18 m).
+- **Lettering:** u 35.8-55.7, letters z 10.62-11.06 (pixel ratios in P1/P2; **estimate** grade). Default
+  Blender font: the real typeface is not matched.
+- **Control joints:** z 1.4 / 3.9 / 6.4 / 8.9 / 11.4 (vertical profile on P1; **estimate** grade).
+- **Heights where I differ from the lead:** NW block parapet 12.45 (LiDAR, section 2) vs lead 11.35; box A
+  parapet 21.4 (LiDAR) vs lead 21.75. The builder uses the LiDAR values.
+- **Fly-tower smoke hatches (LiDAR, measured):** two at u 70.2-73.0 and 74.2-77.0, v 29.0-33.0, top ~23.9.
+- **Glass towers:** row lines ZT = 0, 1.83, 3.66, 5.49, 7.11, 8.74, 10.36, 11.81, 13.27, 14.72 (aligned to
+  floors; lead photos); 6 columns on the outer face, 3 on the returns; no glazing on the face against the main
+  band. Stair inside = **estimate**.
+- **North side, dock, canopy, kiln shed, screen wall:** lead plans + LiDAR outlines; all openings there are
+  **estimates**. The dock reaches local y -506.3, outside the manifest bound -507.40 (LiDAR 5 m structure
+  and the lead's plan put the C10 dock there).
