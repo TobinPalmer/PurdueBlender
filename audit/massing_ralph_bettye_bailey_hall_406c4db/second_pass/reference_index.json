@@ -545,6 +545,45 @@
         "basis": "exact 4-point planar homography per wall segment"
       },
       "design_intent_only": false
+    },
+    {
+      "id": "D3",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D3_west_site_cad_and_aerial_crickets.jpg",
+        "bytes": 559974,
+        "width_px": 1600,
+        "height_px": 1485,
+        "original_width_px": 1600,
+        "original_height_px": 1485,
+        "sha256": "da8e4dcf75aa69ae503e6fe4d3ad24e23fbc5790b768a04625f4a490909458cb"
+      },
+      "url": "Derived from contrast-enhanced P3 CAD linework + georeferenced A1 IGIO 2023 orthophoto + P1/P6 zoomed site details",
+      "page_url": null,
+      "provider": "Derived multi-source photogrammetric & CAD site analysis by research lead",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Computed 2026-12-07",
+      "faces_shown": [
+        "west site works (steps, planters, 180-deg switchback ADA ramp)",
+        "roof (tapered drain crickets)"
+      ],
+      "features_shown": [
+        "Contrast-stretched Schmidt Associates CAD lines on P3 revealing exact West steps, top landing, square lamp planter, sidewalk cutout, 180-deg switchback 2-run ADA ramp, intermediate U-turn landing, and planter curbs",
+        "Asset-local 1m grid over A1 showing ground-level site works and tapered-insulation diamond roof drain crickets",
+        "2x zooms of P1 and P6 confirming curb heights, handrail pairs, and south curb termination at y=-11.0 m"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": null,
+        "perspective": "composite orthographic plan, aerial grid, and oblique detail zooms",
+        "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
+      },
+      "design_intent_only": false
     }
   ]
 }
