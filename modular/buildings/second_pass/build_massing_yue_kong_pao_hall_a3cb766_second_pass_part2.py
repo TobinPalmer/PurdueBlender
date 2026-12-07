@@ -7,11 +7,13 @@ Sources (modeler_measurements.md 3-4; lead README south schedule):
              rows 2.60-3.67 + 5 x 1.306 (measured, rea_gallery1 bay-4 zoom vs 12.55 m LiDAR parapet);
   vestibules at bays 1 and 7 = GIS bumps u 31.55-34.39 / 57.09-59.93, 1.8 m deep (GIS), 3.05 m tall (estimate);
   W1-W3, E1-E3 (modeler_measurements.md 8): on the same 4.256 m module, 2.84 wide, symmetric about bay 4
-              (ortho canopies/vestibules at 13.8 px/m, P1 fitted camera W3/E1, P4 bay fits); head 5.1, columns
-              0.45|1.94|0.45, transom band 2.63, rails 3.71 / 1.25, single door leaf at W3 (P1); canopies on
-              W1-W3 and E3 (ortho, P4); E2 and the E3 door layout are estimates (not seen frontally);
+              (ortho canopies/vestibules at 13.8 px/m, P1 fitted camera W3/E1, P4 bay fits); head 5.25, columns
+              0.45|1.94|0.45, transom band 2.78, rails 3.90 / 1.25, single door leaf at W3 (P1); canopies on
+              W1-W3 and E3 (ortho, P4), z 2.70-2.95; heights from P4 brick coursing (measurements section 9),
+              shapes from P1; E2 and the E3 door layout are estimates (not seen frontally);
   lettering extent u 35.8-55.7, z 10.62-11.06 (measured in P1/P2, estimate grade);
-  control joints z 1.4/3.9/6.4/8.9/11.4 (vprofile on P1, estimate grade); vertical joints every 8.512 m
+  control joints z 1.54/3.97/6.41/8.85/11.29 (P4: 36 brick courses apart, FFT of the coursing, anchored on
+              the brick top under the coping, 12.47); vertical joints every 8.512 m
               above W1/W3/bays 1-3-5-7/E1/E3 (seen in P1 and P4).
 """
 import math
@@ -22,8 +24,9 @@ import bpy
 TEXT = 'YUE-KONG PAO HALL of VISUAL and PERFORMING ARTS'
 W_BAYS = [(15.950, True, False), (20.206, True, False), (24.462, True, True)]    # (centre u, canopy, door)
 E_BAYS = [(67.022, False, False), (71.278, False, False), (75.534, True, True)]
-JOINTS = [1.4, 3.9, 6.4, 8.9, 11.4]
+JOINTS = [1.54, 3.97, 6.41, 8.85, 11.29]   # 36 brick courses (2.438 m) apart, from the brick top 12.47 (P4)
 VJOINTS = [32.974 + 8.512 * k for k in range(-2, 6)]                            # 15.950 ... 75.534
+HEAD = 5.25                                # side-bay head (P4 W1/E1 brick coursing 5.17-5.30; P1 5.1 +-0.3)
 
 
 def seg_of(C, u):
@@ -62,25 +65,25 @@ def run(C):
         a, t, n, L = W.edge(i)
         s0, s1 = cs(W, i, uc - 1.42), cs(W, i, uc + 1.42)
         sc, w = 0.5 * (s0 + s1), s1 - s0
-        op(W, i, sc, 0.0, w, 5.1, depth=0.21, mull=(1, 1), sill=False, door=True, frame_w=0.07)
+        op(W, i, sc, 0.0, w, HEAD, depth=0.21, mull=(1, 1), sill=False, door=True, frame_w=0.07)
         gd = -0.21 + 0.03
         cl, cr = s0 + 0.45, s1 - 0.45                                       # column mullions (P1 W3, P4 W1)
-        bars(i, [cl, cr], 0.0, 5.1, 0.07, gd - 0.005, gd + 0.09)
-        hbars(i, s0, s1, [2.63], 0.20, gd - 0.005, gd + 0.09)              # transom band (P1 E1/W3)
-        hbars(i, s0, s1, [3.71], 0.06, gd - 0.005, gd + 0.07)              # upper rail (P1, P4)
+        bars(i, [cl, cr], 0.0, HEAD, 0.07, gd - 0.005, gd + 0.09)
+        hbars(i, s0, s1, [2.78], 0.20, gd - 0.005, gd + 0.09)              # transom band (P1 E1/W3, + P4 shift)
+        hbars(i, s0, s1, [3.90], 0.06, gd - 0.005, gd + 0.07)              # upper rail (P4 W1 coursing)
         hbars(i, s0, cl, [1.25], 0.05, gd - 0.005, gd + 0.07)              # lower rails of the fixed panels
         hbars(i, cr, s1, [1.25], 0.05, gd - 0.005, gd + 0.07)
         if door:                                                           # single leaf east of the west column
             d1 = cl + 0.95
-            bars(i, [d1], 0.0, 2.53, 0.07, gd - 0.005, gd + 0.09)
+            bars(i, [d1], 0.0, 2.68, 0.07, gd - 0.005, gd + 0.09)
             hbars(i, d1, cr, [1.25], 0.05, gd - 0.005, gd + 0.07)
-            bars(i, [cl + 0.08, d1 - 0.08], 0.0, 2.53, 0.10, gd + 0.01, gd + 0.07)   # door stiles
-            hbars(i, cl, d1, [0.12, 2.47], 0.12, gd + 0.01, gd + 0.07)             # bottom / top rails
+            bars(i, [cl + 0.08, d1 - 0.08], 0.0, 2.68, 0.10, gd + 0.01, gd + 0.07)   # door stiles
+            hbars(i, cl, d1, [0.12, 2.62], 0.12, gd + 0.01, gd + 0.07)             # bottom / top rails
             hbars(i, cl + 0.15, d1 - 0.15, [1.0], 0.035, gd + 0.07, gd + 0.11)    # push bar
         else:
             hbars(i, cl, cr, [1.25], 0.05, gd - 0.005, gd + 0.07)
         if canopy:                                                         # opening + 0.2 m each side (ortho)
-            box(acc('South_Canopies', 'frame'), a, t, n, s0 - 0.2, s1 + 0.2, 2.55, 2.80, -0.02, 1.1)
+            box(acc('South_Canopies', 'frame'), a, t, n, s0 - 0.2, s1 + 0.2, 2.70, 2.95, -0.02, 1.1)
 
     # ---------------------------------------------------------- seven tall plaza bays
     for k in range(7):

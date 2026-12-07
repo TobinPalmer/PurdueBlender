@@ -251,3 +251,39 @@ vertical joint grid" is not seen; only the 8.512 m spacing is.
 
 **Open:** E2 is not seen from the front; the lower parts of W1 and W2 are not seen (canopy and below hidden in
 P4); the E3 door layout is copied from W3.
+
+## 9. P4 brick coursing: joint module and side-bay heights (goes into r02)
+
+**Method.** In P4 (`refs/sheets/P4_rueff_banner_1600.jpg`, 1170 x 565) the brick courses show as a periodic
+luminance pattern. Between two adjacent horizontal control joints (each joint picked as a luminance minimum
+with its own slope), I took the FFT of the luminance along a short strip that follows the joint slopes
+(scratch `p4_courses.py x0 hw yA yB slopeA slopeB`) and read off the number of courses between the joints.
+Vertical profiles for heads, rails and canopy: scratch `p4_vprof.py` / `p4_vprof2.py` (dark minima, bright maxima).
+
+**Joint module.** 35.7-36.6 courses between adjacent horizontal joints at x 165 / 205 / 250 / 305 / 440, so 36
+courses. At the US modular course of 67.7 mm (3 courses = 8 in) that is 2.438 m (8 ft) per joint band.
+- Anchor: brick top under the coping at z 12.47 (LiDAR parapet 12.55 minus the coping). At x about 455 (over W3)
+  the brick top is about 17.2 courses (1.16 m) above the upper joint, so the upper joint is at about 11.29-11.31.
+- Joints therefore at z 11.29 / 8.85 / 6.41 / 3.97 / 1.54 (r01: 11.4 / 8.9 / 6.4 / 3.9 / 1.4, estimated from P1).
+- Cross-check: the tall-bay tops sit about 17.2 courses below the upper joint, giving z 10.13 (modelled 10.20).
+
+**Side-bay heights**, measured against the nearest joint with the local course period as the scale (this does
+not depend on the camera fit):
+- W1 (x 283-305; course period 3.50 px, so 51.7 px/m; 6.41 joint at y 277 at x 305): head z 5.27-5.30, upper
+  rail 3.93, canopy top 2.96.
+- E1 (x 829-836; joints at y 324 / 377 / 431, so 21.9 px/m): head z about 5.17.
+- P1 gave E1 5.1 and W3 5.08 (section 8). At E1, P1 resolves only about 15 px/m (+-0.3 m), and W3 sits at the
+  left edge of P1, where uncorrected barrel distortion biases it low by about 0.17 m (**estimate**).
+
+**r02 change.** All side-bay elements move up 0.15 m: head 5.10 -> 5.25, transom band 2.63 -> 2.78, canopy
+2.55-2.80 -> 2.70-2.95, door leaf top 2.53 -> 2.68. The upper rail moves 3.71 -> 3.90 (measured 3.93). The lower
+rail stays at 1.25. Joints move to the 8 ft module above. Not measured, carried over from W1/E1: W2, W3, E2 and E3
+heights (**estimate**).
+
+**Camera check** (fitted m_p4 camera: camera_fit.json, rms 1.78 px on 20 points: 14 tall-bay top corners, the
+brick top at W3 and over bay 1, and 4 joint crossings over W1 / W3). Model minus picked, in px, for the new
+heights: W1 head (+4.7, +5.6) / (+1.8, +6.4), E1 head (+2.3, +3.9), W1 upper rail (+4.7, +10.1), canopy top
+(+0.6, +11.1), E1 joints +4 to +5. The lower W1 features project 6-11 px low (0.1-0.2 m at 51.7 px/m), but the
+coursing measurement above is local and does not depend on the camera. I read this residual as a camera-model
+limit (banner aspect stretch or lens distortion, neither modelled), not a geometry error; it is not proven.
+Heading and shift_x trade off in this fit (hdg 97.5 / sx -0.705 fits about as well).

@@ -2,7 +2,8 @@
 # run: python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_yue_kong_pao_hall_a3cb766 -- \
 #        <ABS asset.blend> --python <ABS this file> -- <ABS out_dir> [--views a,b] [--scale 1.0] [--samples 16]
 #   or: -- --python <ABS this file> -- <ABS out_dir> --blend <ABS asset.blend>   (opens the asset itself)
-# Photo-matched cameras: m_p1 is fitted to hand-picked photo points by tools/cam_fit.py (camera_fit/camera_fit.json);
+# Photo-matched cameras: m_p1 and m_p4 are fitted to hand-picked photo points by tools/cam_fit.py (camera_fit/camera_fit.json;
+# m_p4 also uses the fitted lens shift sx/sy);
 # the other positions/headings/lenses are my estimates from the photos + GIS (modeler_measurements.md);
 # estimated renders are framed a little wider than the photos and cropped in the pair sheets.
 import bpy, sys, os, json, math
@@ -112,9 +113,12 @@ VIEWS = {
     "m_frp01": ((1200, 939), 22.0, Vector((1.0, -564.0, 1.6)), 48.0, 10.0, 230, 40, "frp_cpa_vpac_01"),
     "m_ptf01": ((1600, 833), 24.0, Vector((-6.0, -562.0, 1.6)), 56.0, 7.0, 250, 25, "PTF_p01_cover"),
     "m_p3": ((1600, 821), 20.0, Vector((114.0, -581.0, 1.6)), 325.0, 7.0, 160, 40, "P3_commons_pano"),
+    "m_p4": ((1170, 565), 60.594, Vector((-4.910, -582.174, 1.374)), 81.060, 0.0, 175, 50, "P4_rueff_banner"),
 }
 ROLL = {"m_p1": 1.408}          # fitted views only (deg)
-FITTED = {"m_p1": "camera_fit/camera_fit.json, rms 1.8 px on 20 bay points"}
+SHIFT = {"m_p4": (-0.243, 0.228)}  # fitted lens shift (Blender shift_x, shift_y; cam_fit sx, sy)
+FITTED = {"m_p1": "camera_fit/camera_fit.json, rms 1.8 px on 20 bay points",
+          "m_p4": "camera_fit/camera_fit.json, rms 1.8 px on 20 points (bay tops, brick top, joint crossings)"}
 CLOSE = {
     # name: (res, lens, camera loc, target, sun az, sun el)
     "c_plaza_bays": ((1500, 1000), 30.0, UV(45.7, -16.0, 1.6), UV(45.7, 5.5, 5.5), 200, 50),
@@ -136,6 +140,7 @@ for nm in names:
         res, lens, loc, hdg, pitch, saz, sel, ref = VIEWS[nm]
         setup(res, lens)
         heading(loc, hdg, pitch, ROLL.get(nm, 0.0))
+        cam_d.shift_x, cam_d.shift_y = SHIFT.get(nm, (0.0, 0.0))
     else:
         res, lens, loc, tgt, saz, sel = CLOSE[nm]
         ref = None
@@ -147,6 +152,7 @@ for nm in names:
     meta["views"][nm] = {"reference": ref, "location": [round(c, 3) for c in cam.location],
                          "rotation_euler_deg": [round(math.degrees(a), 3) for a in cam.rotation_euler],
                          "lens_mm": lens, "sensor_mm": 36.0, "resolution": list(res), "sun_az_el": [saz, sel],
+                         "shift_xy": [round(cam_d.shift_x, 3), round(cam_d.shift_y, 3)],
                          "camera": ("fitted: " + FITTED[nm]) if nm in FITTED else ("estimate" if ref else "close-up")}
     print("RENDERED", nm)
 with open(os.path.join(OUT, "matched_render_meta.json"), "w") as f:
