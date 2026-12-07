@@ -26,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "RESEARCH READY received (research lead commit 9d2d0c79). Writing a new r01 builder from the dossier; the 12:44 draft builder is obsolete (wrong roof forms and heights). Baseline fresh-open check, 13 views and cutaways still waiting for a main-queue Blender slot (tools/chain.py, baseline_next30/chain_spec.json, trimmed to those 3 steps).",
-  "updated_at": "2026-12-07T13:45:00-05:00"
+  "notes": "New r01 builder written; express-lane dry run at 14:23 passed without saving (r01/diag_build.json: 33 meshes, 116 wall cutters). Baseline (fresh-open, 13 views, cutaways) and the r01 build/fresh-open/views/cutaways are queued as one 8-step main-queue chain (baseline_next30/chain_spec.json). RESEARCH REQUEST 1 pending.",
+  "updated_at": "2026-12-07T14:25:00-05:00"
 }

@@ -1,0 +1,346 @@
+{
+ "elapsed_s": 1.5,
+ "objects": [
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "MTHW_Eave_Coffer",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 16,
+   "faces": 16,
+   "mats": [
+    "MTHW_SP_Coffer"
+   ]
+  },
+  {
+   "name": "MTHW_Eave_Trim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 6848,
+   "faces": 4748,
+   "mats": [
+    "MTHW_SP_Trim"
+   ]
+  },
+  {
+   "name": "MTHW_JunctionPenthouse",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_PenthouseMetal"
+   ]
+  },
+  {
+   "name": "MTHW_JunctionPenthouse_Cap",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Door",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 1120,
+   "faces": 840,
+   "mats": [
+    "MTHW_SP_Door"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 5964,
+   "faces": 4454,
+   "mats": [
+    "MTHW_SP_Frame"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 1062,
+   "faces": 787,
+   "mats": [
+    "MTHW_SP_Glass"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Lamp",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 16,
+   "faces": 12,
+   "mats": [
+    "MTHW_SP_Lamp"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Metal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 48,
+   "faces": 36,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_RoofTile",
+    "MTHW_SP_Membrane"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 1396,
+   "faces": 950,
+   "mats": [
+    "MTHW_SP_Stone"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Trim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 280,
+   "faces": 200,
+   "mats": [
+    "MTHW_SP_Trim"
+   ]
+  },
+  {
+   "name": "MTHW_Main_White",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 80,
+   "faces": 60,
+   "mats": [
+    "MTHW_SP_White"
+   ]
+  },
+  {
+   "name": "MTHW_NEProjection_Membrane",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Membrane"
+   ]
+  },
+  {
+   "name": "MTHW_NEProjection_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 40,
+   "faces": 34,
+   "mats": [
+    "MTHW_SP_Stone"
+   ]
+  },
+  {
+   "name": "MTHW_NEProjection_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Brick",
+    "MTHW_SP_Stone"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Brick",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 40,
+   "faces": 30,
+   "mats": [
+    "MTHW_SP_Brick"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Door",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 256,
+   "faces": 192,
+   "mats": [
+    "MTHW_SP_Door"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Epdm",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 12,
+   "faces": 8,
+   "mats": [
+    "MTHW_SP_Epdm"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Infill",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 64,
+   "faces": 48,
+   "mats": [
+    "MTHW_SP_Infill"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 208,
+   "faces": 156,
+   "mats": [
+    "MTHW_SP_Stone"
+   ]
+  },
+  {
+   "name": "MTHW_NorthWing_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 172,
+   "faces": 115,
+   "mats": [
+    "MTHW_SP_Brick",
+    "MTHW_SP_Stone"
+   ]
+  },
+  {
+   "name": "MTHW_RoofGable_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 6,
+   "faces": 5,
+   "mats": [
+    "MTHW_SP_Green"
+   ]
+  },
+  {
+   "name": "MTHW_RoofGable_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Green"
+   ]
+  },
+  {
+   "name": "MTHW_RoofHatch",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Roof_Hood",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 160,
+   "faces": 120,
+   "mats": [
+    "MTHW_SP_Hood"
+   ]
+  },
+  {
+   "name": "MTHW_Roof_Metal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 16,
+   "faces": 16,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Roof_Ridge",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 80,
+   "faces": 48,
+   "mats": [
+    "MTHW_SP_HipRoll"
+   ]
+  },
+  {
+   "name": "MTHW_Site_Concrete",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 16,
+   "faces": 12,
+   "mats": [
+    "MTHW_SP_Concrete"
+   ]
+  },
+  {
+   "name": "MTHW_Site_Metal",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 48,
+   "faces": 36,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Skylight_Curb",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 8,
+   "faces": 6,
+   "mats": [
+    "MTHW_SP_Metal"
+   ]
+  },
+  {
+   "name": "MTHW_Skylight_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 6,
+   "faces": 5,
+   "mats": [
+    "MTHW_SP_White",
+    "MTHW_SP_White"
+   ]
+  },
+  {
+   "name": "Matthews Hall (MTHW)",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 990,
+   "faces": 637,
+   "mats": [
+    "MTHW_SP_Brick",
+    "MTHW_SP_Stone"
+   ]
+  }
+ ],
+ "saved": false
+}
