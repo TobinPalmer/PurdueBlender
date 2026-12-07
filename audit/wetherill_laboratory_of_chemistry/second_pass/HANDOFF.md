@@ -3,7 +3,30 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
-## State 2026-12-07 ~18:25Z (resumed after the 15:25Z reboot; split research mode since 17:37Z)
+## State 2026-12-07 ~23:50Z (after the 22:10Z server restart)
+
+- The restart killed the queued r01 session; the coordinator committed my WIP (c26aa3e0). Relaunched the one-slot
+  r01 session at 22:25Z (`blender_session.py --rev r01`, builder `..._second_pass_r01.py`, logs
+  `cache/.../session_r01.log` and `session_r01_blender.log`). At ~23:00Z it had built, passed the fresh-open check
+  and the monitor gate, and rendered the extra views through `int_2h01_east`; the sp_render set and
+  `make_package.py r01` follow in the same task. Its outputs (`r01/fresh_open_check.json`, `r01/extra/`, the asset)
+  are NOT verified or committed yet.
+- r02 builder committed in a116f915 (not built): room 281 West Study Lounge (`builder_src/p6b2_commons_west.py`,
+  from `leighty_commons_1.jpg` / `_3.jpg`), portal head +2.6 and west parapet per Commons photo 1, S2_2/S2_3
+  partition removed on floor 2, step '281 lounge' in p7 and in `tools/dry_run.py` (that file has its own step list:
+  add every new build step to both), `blender_session.py --builder` picks `..._second_pass_<rev>.py`.
+  `safe_build.py r02`: dry run OK, 350,960 faces, 98 materials, static checks clean.
+- New `deviations.md`: deliberate deviations, estimates, and the open r02 candidates (WTHR 200 18 rows + balcony
+  + ceiling 10.2; tiered 104/160/172; SW stair; per-wall court windows; Mellon Library; connector breezeway; roof
+  overruns).
+- Research conflict: the RR10 proof sheet `sources/south_west_wing_5_names_proof.jpg` says the SW wing has 7
+  columns (model: 7, two blank panels), but research README.md:173-175, research discrepancy_checklist.md:9 and
+  interior_layout.md:126 still say 5 columns / no blank panels. RESEARCH REQUEST 11 asks the lead to reconcile.
+- Next: when the r01 task ends, verify (SHA, fresh-open, gate crop, every render, package), cache copy,
+  change_log r01 entry, status.json, commit; then the int_281 / m_commons camera edits in render_extra and the
+  make_package pair; then the r01 primary reviewer (none started yet).
+
+## State 2026-12-07 ~18:25Z (resumed after the 15:25Z reboot; split research mode since 17:37Z; superseded)
 
 - Asset on disk: still the r01 draft `847190a3...` (11.65 MB, committed in e1cece0; its fresh-open check is
   `r01/fresh_open_check.json`). NOT the final r01: builder_src has edits not yet built - p2 darker red-brown brick
