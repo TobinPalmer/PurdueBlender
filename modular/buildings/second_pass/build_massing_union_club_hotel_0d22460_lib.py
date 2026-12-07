@@ -77,10 +77,12 @@ def mat_slate(name, scale_w=0.30, row=0.21):
 def setup_materials(A):
     p = A.prefix
     A.mats.update({
-        'brick': K.mat_brick(p + '_Brick', (0.33, 0.10, 0.06), mortar=(0.45, 0.42, 0.38), var=0.18),
+        'brick': mat_brick2(p + '_Brick'),
         'stone': K.mat_plain(p + '_Limestone', (0.60, 0.55, 0.44), 0.75),
         'frame': K.mat_plain(p + '_CreamFrame', (0.70, 0.66, 0.55), 0.5),
-        'glass': K.mat_glass(p + '_Glass', (0.03, 0.035, 0.04), 0.05),
+        'glass': mat_glass2(p + '_Glass'),
+        'skyglass': K.mat_glass(p + '_SkyGlass', (0.30, 0.34, 0.37), 0.15),
+        'carved': mat_carved(p + '_CarvedStone'),
         'slate': mat_slate(p + '_Slate'),
         'roof': mat_slate(p + '_SlateB'),
         'membrane': K.mat_plain(p + '_Membrane', (0.08, 0.08, 0.085), 0.9),
@@ -366,9 +368,9 @@ def dormer(A, name, x, y, facing, w=1.3, h=1.25, z0=10.45, depth=1.9, pitch=50, 
                mat=mat)
 
 
-def gablet(A, name, x, y, facing, w=2.3, rise=1.12, z0=10.52, depth=1.5, lv=(0.64, 0.48), mat='slate'):
-    """Low triangular louvred gablet (MARR-EXT-02 crop): slate-grey triangular front with dark
-    bronze raking trim and a small cream louvre at its base; the ridge dies into the main slope.
+def gablet(A, name, x, y, facing, w=2.45, rise=1.2, z0=10.52, depth=1.6, lv=(0.56, 0.42), mat='slate'):
+    """Low triangular louvred gablet (MARR-EXT-02 crop): slate-grey triangular front with light
+    limestone raking trim and a small cream louvre at its base; the ridge dies into the main slope.
     (x, y): centre of the front base line; facing: outward unit (fx, fy)."""
     f = Vector(facing).normalized()
     t = Vector((-f.y, f.x))
@@ -388,7 +390,7 @@ def gablet(A, name, x, y, facing, w=2.3, rise=1.12, z0=10.52, depth=1.5, lv=(0.6
     _box(tr, a, t, f, -e, w + e, z0 - 0.08, z0 + 0.04, -0.03, 0.05)
     lw, lh = lv
     _box(tr, a, t, f, hw - lw / 2 - 0.05, hw + lw / 2 + 0.05, z0 + 0.04, z0 + 0.14 + lh, -0.02, 0.04)
-    add(A, name + '_GabletTrim', tr, 'bronze')
+    add(A, name + '_GabletTrim', tr, 'stone')
     sl = bmesh.new()
     _box(sl, a, t, f, hw - lw / 2, hw + lw / 2, z0 + 0.09, z0 + 0.09 + lh, -0.04, 0.045)
     add(A, name + '_GabletRecess', sl, 'dark')
@@ -478,3 +480,211 @@ def lantern(A, name, x, y, z, s=0.32, fin=0.18):
     i = s / 2 - 0.02
     K.bm_prism(bm2, [(x - i, y - i), (x + i, y - i), (x + i, y + i), (x - i, y + i)], z + 0.06, z + 0.06 + s * 1.3)
     add(A, name + '_LanternGlass', bm2, 'lamp')
+
+
+# ----------------------------------------------------------------------------
+# r02 additions: anti-coplanar box wrapper, materials, tower parapet
+# ----------------------------------------------------------------------------
+
+_box_orig = K.bm_box_oriented
+_JIT = [0]
+
+
+def _grow(a, b, e):
+    return (a - e, b + e) if a <= b else (a + e, b - e)
+
+
+def bm_box_jitter(bm, origin, t, n, u0, u1, z0, z1, d0, d1, mat_index=0):
+    """Anti-coplanar wrapper for sp_kit.bm_box_oriented (installed on the kit module, so it is
+    also used by Wing.opening frames and Wing.band courses). Each box grows outward on all faces
+    by 0.25-1.45 mm, cycling through 11 levels, so overlapping trim members built one after the
+    other (frame stiles/rails/transoms, band corners, surround heads/jambs) never share a plane.
+    r01 rendered those coplanar overlaps as black squares and slivers."""
+    k = _JIT[0]
+    _JIT[0] = k + 1
+    e = 0.00025 + (k % 11) * 0.00012
+    u0, u1 = _grow(u0, u1, e)
+    z0, z1 = _grow(z0, z1, e)
+    d0, d1 = _grow(d0, d1, e)
+    return _box_orig(bm, origin, t, n, u0, u1, z0, z1, d0, d1, mat_index)
+
+
+K.bm_box_oriented = bm_box_jitter
+
+
+def _sock(coll, ident):
+    for s in coll:
+        if s.identifier == ident:
+            return s
+    raise KeyError(f'socket identifier {ident!r} not found')
+
+
+def _mix_rgb(nt, fac, a, b, blend='MIX'):
+    """ShaderNodeMix in RGBA mode, sockets picked by identifier (names are ambiguous)."""
+    mx = nt.nodes.new('ShaderNodeMix')
+    mx.data_type = 'RGBA'
+    mx.blend_type = blend
+    f = _sock(mx.inputs, 'Factor_Float')
+    if isinstance(fac, (int, float)):
+        f.default_value = fac
+    else:
+        nt.links.new(fac, f)
+    for v, ident in ((a, 'A_Color'), (b, 'B_Color')):
+        s = _sock(mx.inputs, ident)
+        if isinstance(v, (tuple, list)):
+            s.default_value = (v[0], v[1], v[2], 1.0)
+        else:
+            nt.links.new(v, s)
+    return _sock(mx.outputs, 'Result_Color')
+
+
+def _ramp(nt, stops, interp='CONSTANT'):
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    r.color_ramp.interpolation = interp
+    els = r.color_ramp.elements
+    els[0].position = stops[0][0]
+    els[0].color = (*stops[0][1], 1)
+    els[1].position = stops[1][0]
+    els[1].color = (*stops[1][1], 1)
+    for pos, col in stops[2:]:
+        e = els.new(pos)
+        e.color = (*col, 1)
+    return r
+
+
+# per-brick tones: ~14 % dark headers, deep red, red-orange, orange, brown (photo crops)
+BRICK_STOPS = [(0.0, (0.100, 0.036, 0.026)), (0.14, (0.230, 0.058, 0.033)), (0.34, (0.290, 0.078, 0.040)),
+               (0.55, (0.250, 0.070, 0.043)), (0.72, (0.340, 0.104, 0.052)), (0.88, (0.190, 0.064, 0.040))]
+
+
+def mat_brick2(name, mortar=(0.27, 0.25, 0.22), brick_w=0.215, course=0.0762, joint=0.005):
+    """Variegated red-orange running bond with dark headers, a 10 mm warm-grey joint and a
+    mortar bump (r01 review: brick read pinkish and uniform; the 18 mm light joint was ~30 %
+    of the wall area). UV u = metres along the wall, v = metres up (sp_kit.uv_walls)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    p.inputs['Roughness'].default_value = 0.86
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    bt = nt.nodes.new('ShaderNodeTexBrick')
+    bt.offset = 0.5
+    bt.squash = 1.0
+    bt.inputs['Scale'].default_value = 1.0
+    bt.inputs['Brick Width'].default_value = brick_w
+    bt.inputs['Row Height'].default_value = course
+    bt.inputs['Mortar Size'].default_value = joint
+    bt.inputs['Bias'].default_value = 0.0
+    bt.inputs['Color1'].default_value = (0, 0, 0, 1)
+    bt.inputs['Color2'].default_value = (1, 1, 1, 1)
+    bt.inputs['Mortar'].default_value = (0, 0, 0, 1)
+    nt.links.new(tc.outputs['UV'], bt.inputs['Vector'])
+    ramp = _ramp(nt, BRICK_STOPS)
+    nt.links.new(bt.outputs['Color'], ramp.inputs['Fac'])
+    col = _mix_rgb(nt, bt.outputs['Fac'], ramp.outputs['Color'], mortar)
+    nt.links.new(col, p.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.invert = True
+    bump.inputs['Strength'].default_value = 0.3
+    bump.inputs['Distance'].default_value = 0.004
+    nt.links.new(bt.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    m.diffuse_color = (0.25, 0.08, 0.05, 1)
+    return m
+
+
+def mat_glass2(name):
+    """Window glass: per-pane random interior tone (dark rooms, some drawn light sheers) under a
+    Fresnel sky tint and a sharp specular (r01 review: glass read as opaque flat dark panels).
+    The walls behind the panes are solid, so transmission would only show brick."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    p.inputs['Roughness'].default_value = 0.04
+    p.inputs['Specular IOR Level'].default_value = 1.0
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    ramp = _ramp(nt, [(0.0, (0.010, 0.012, 0.015)), (0.40, (0.028, 0.030, 0.033)),
+                      (0.70, (0.150, 0.132, 0.098)), (0.86, (0.205, 0.190, 0.155))])
+    nt.links.new(geo.outputs['Random Per Island'], ramp.inputs['Fac'])
+    lw = nt.nodes.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.3
+    col = _mix_rgb(nt, lw.outputs['Fresnel'], ramp.outputs['Color'], (0.12, 0.14, 0.17))
+    nt.links.new(col, p.inputs['Base Color'])
+    m.diffuse_color = (0.03, 0.035, 0.04, 1)
+    return m
+
+
+def mat_carved(name, rgb=(0.60, 0.55, 0.44)):
+    """Limestone with a cellular relief bump and darker hollows for the carved tower panels."""
+    m = K.mat_plain(name, rgb, 0.8)
+    nt = m.node_tree
+    p = nt.nodes.get('Principled BSDF')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    vo = nt.nodes.new('ShaderNodeTexVoronoi')
+    vo.inputs['Scale'].default_value = 7.0
+    nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump')
+    bp.inputs['Strength'].default_value = 0.9
+    bp.inputs['Distance'].default_value = 0.03
+    nt.links.new(vo.outputs['Distance'], bp.inputs['Height'])
+    nt.links.new(bp.outputs['Normal'], p.inputs['Normal'])
+    ramp = _ramp(nt, [(0.0, (rgb[0] * 0.55, rgb[1] * 0.55, rgb[2] * 0.55)), (0.18, rgb)], 'LINEAR')
+    nt.links.new(vo.outputs['Distance'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    return m
+
+
+def ring_wall(bmx, P, thick, z0, z1):
+    """Closed wall ring (outer CCW polygon P, given thickness) between z0 and z1."""
+    inner = K.offset_poly(P, -thick)
+    k = len(P)
+    ob_ = [bmx.verts.new((x, y, z0)) for x, y in P]
+    ot = [bmx.verts.new((x, y, z1)) for x, y in P]
+    ib = [bmx.verts.new((x, y, z0)) for x, y in inner]
+    it = [bmx.verts.new((x, y, z1)) for x, y in inner]
+    for i in range(k):
+        j = (i + 1) % k
+        bmx.faces.new((ob_[i], ob_[j], ot[j], ot[i]))
+        bmx.faces.new((ib[j], ib[i], it[i], it[j]))
+        bmx.faces.new((ot[i], ot[j], it[j], it[i]))
+        bmx.faces.new((ob_[j], ob_[i], ib[i], ib[j]))
+    return bmx
+
+
+def tower_top(A, name, poly, z0, z1, thick=0.4, cop_h=0.2, cop_ov=0.07, panels=(), strips=(),
+              peak_w=1.5, peak_h=0.16, corner_w=0.55, corner_h=0.07):
+    """Flat stone-coped tower parapet (MARR-EXT-01 crop): brick ring z0..z1, a coping slab
+    z1..z1+cop_h with a low raised gablet over each carved panel and slightly raised corner
+    blocks. panels / strips: (edge, u_centre, width, z_bottom, z_top) carved limestone slabs
+    standing 45 mm proud of the brick (edges of the CCW polygon, u from the edge start)."""
+    P = K.ccw(poly)
+    add(A, name + '_Parapet', ring_wall(bmesh.new(), P, thick, z0, z1), 'brick')
+    st = bmesh.new()
+    ring_wall(st, [tuple(q) for q in K.offset_poly(P, cop_ov)], thick + cop_ov + 0.04, z1, z1 + cop_h)
+    zc = z1 + cop_h
+    for i in range(len(P)):
+        a, t, n, L = K.edge_frame(P, i)
+        _box(st, a, t, n, -cop_ov, corner_w, zc - 0.01, zc + corner_h, -corner_w, cop_ov)
+    for (i, uc, w, za, zb) in panels:
+        a, t, n, L = K.edge_frame(P, i)
+        hw = peak_w / 2
+        prof = [(uc - hw, zc - 0.01), (uc + hw, zc - 0.01), (uc + hw, zc + 0.05), (uc, zc + 0.05 + peak_h),
+                (uc - hw, zc + 0.05)]
+        K.bm_profile_extrude(st, a, t, n, prof, -thick - 0.04, cop_ov + 0.012, 0)
+    add(A, name + '_Coping', st, 'stone')
+    cv = bmesh.new()
+    bd = bmesh.new()
+    for (i, uc, w, za, zb) in list(panels) + list(strips):
+        a, t, n, L = K.edge_frame(P, i)
+        _box(cv, a, t, n, uc - w / 2, uc + w / 2, za, zb, -0.03, 0.045)
+        # raised plain border so the panel reads as a framed relief
+        for u0, u1, q0, q1 in ((uc - w / 2, uc - w / 2 + 0.06, za, zb), (uc + w / 2 - 0.06, uc + w / 2, za, zb),
+                               (uc - w / 2, uc + w / 2, za, za + 0.06), (uc - w / 2, uc + w / 2, zb - 0.06, zb)):
+            _box(bd, a, t, n, u0, u1, q0, q1, 0.0, 0.07)
+    if len(cv.verts):
+        add(A, name + '_Carved', cv, 'carved')
+        add(A, name + '_PanelFrames', bd, 'stone')
+    else:
+        cv.free()
+        bd.free()

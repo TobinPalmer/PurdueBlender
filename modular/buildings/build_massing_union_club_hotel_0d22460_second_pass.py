@@ -178,6 +178,29 @@ def scrub_paths():
     return rep
 
 
+def hygiene(asset_col):
+    """r01 review (file hygiene): drop the factory-startup 'Collection' (Cube, Light, Camera) that
+    the base file carried, then any data blocks left without users (e.g. the orphan 'Material')."""
+    rep = {'objects': [], 'collections': [], 'data': []}
+    keep = {o.name for o in asset_col.all_objects}
+    for c in list(bpy.data.collections):
+        if c == asset_col or c.name.split('.')[0] != 'Collection':
+            continue
+        for o in list(c.objects):
+            if o.name not in keep and o.name.split('.')[0] in ('Cube', 'Light', 'Camera'):
+                rep['objects'].append(o.name)
+                bpy.data.objects.remove(o, do_unlink=True)
+        if len(c.all_objects) == 0 and len(c.children) == 0:
+            rep['collections'].append(c.name)
+            bpy.data.collections.remove(c)
+    for blk in (bpy.data.meshes, bpy.data.materials, bpy.data.cameras, bpy.data.lights):
+        for d in list(blk):
+            if d.users == 0:
+                rep['data'].append(d.name)
+                blk.remove(d)
+    return rep
+
+
 def main():
     base, out = args()
     got = sha256(base)
@@ -222,6 +245,7 @@ def main():
 
     rep = drop_brush_links()
     print('BRUSH/LIBRARY CLEANUP', rep)
+    print('HYGIENE', hygiene(A.col))
     if linked_tmp:
         bpy.context.scene.collection.children.unlink(A.col)
 
