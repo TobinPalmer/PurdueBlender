@@ -5,8 +5,10 @@
   "base_commit": "7baec6c86c91bf91a222ae929819cc4cd4b37ad7",
   "acceptance_threshold": 9.5,
   "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "mode_default": "exterior_only",
+  "mode_note": "User instruction 2026-12-07 01:15 EST: future agents focus only on the exterior and record which buildings do not have an interior done (AGENT_BRIEF.md section 1.6). The ten wave-1 buildings keep mode exterior_and_interior (section 1.5).",
   "created_at": "2026-12-06",
-  "scope": "Every modelable Rossen-owned building in the README second-pass ranking after 885ff52 (2026-12-06, 50/50 split: even ranks are Rossen's), in rank order; 10 building agents at a time. Felix Haas Hall (Rossen, unranked, already second-passed r04) is handled after the ranked rows.",
+  "scope": "Every modelable Rossen-owned building in the README second-pass ranking after 885ff52 (2026-12-06, 50/50 split: even ranks are Rossen's), in rank order; 17 building agents at a time (the 10 wave-1 agents plus 7 more from 2026-12-07 01:15 EST). Felix Haas Hall (Rossen, unranked, already second-passed r04) is handled after the ranked rows.",
   "skipped": [
     {
       "rank": 48,
@@ -34,7 +36,7 @@
     }
   ],
   "target_score": 10.0,
-  "interiors": "included (user /goal instruction 2026-12-07)",
+  "interiors": "Wave 1 only (mode exterior_and_interior, AGENT_BRIEF.md 1.5). Every later agent is exterior_only and records interior_status so the batch lists which buildings lack an interior (user instruction 2026-12-07 01:15 EST; AGENT_BRIEF.md 1.6; interior_status.md).",
   "updated_at": "2026-12-07",
   "registry_base_commit": "885ff523494a41193fcd940221652fc073dde0f2",
   "buildings": [
@@ -79,7 +81,8 @@
       "base_asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
       "extra_paths": [],
       "prior_work": "Tobin's second-pass run on master (2026-11-03) already reviewed this building: review_baseline, review_r01 = 3.05, review_r02 = 2.8, both rejected. Builders: modular/buildings/build_mechanical_engineering_second_pass.py and _r02.py. Photos are in audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/. research/second_pass/modeling_progress.json lists r03 as planned. Rossen's earlier uncommitted local work (r1-r5; independent review_r01 = 5.90 on his r1) has been copied in as a reference: audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/. Compare both builders and start from the better base. Number new revisions r03, r04, ... and reviews review_r03, ... Tobin's run may resume this building, so treat git_sync exit 3 seriously.",
-      "branch": "rossen/second-pass-mechanical_engineering"
+      "branch": "rossen/second-pass-mechanical_engineering",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 4,
@@ -119,7 +122,8 @@
       "base_asset_sha256": "e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7",
       "extra_paths": [],
       "prior_work": "audit/wetherill_lab holds the first-pass work. Tobin's 2026-11-03 directive lists Wetherill third; watch for upstream changes (git_sync exit 3).",
-      "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry"
+      "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 6,
@@ -161,7 +165,8 @@
       "base_asset_sha256": "05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-hovde_hall"
+      "branch": "rossen/second-pass-hovde_hall",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 8,
@@ -205,7 +210,8 @@
       "base_asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-potter_engineering"
+      "branch": "rossen/second-pass-potter_engineering",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 10,
@@ -246,7 +252,8 @@
       "base_asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-lambertus_hall"
+      "branch": "rossen/second-pass-lambertus_hall",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 12,
@@ -287,7 +294,8 @@
       "base_asset_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
       "extra_paths": [],
       "prior_work": "MSEE and Electrical Engineering (rank 7) are neighbours with a shared first-pass audit (audit/electrical_engineering_independent_grade_r2). Another agent owns EE; edit only your own files.",
-      "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee"
+      "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 14,
@@ -326,7 +334,8 @@
         "audit/forney_hall_of_chemical_engineering_frny_d94ba3a",
         "audit/forney_hall_of_chemical_engineering_frny_d94ba3a_independent_grade",
         "research/second_pass/buildings/forney_hall_of_chemical_engineering"
-      ]
+      ],
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 16,
@@ -369,7 +378,8 @@
       "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
       "extra_paths": [],
       "prior_work": "",
-      "branch": "rossen/second-pass-stewart_center"
+      "branch": "rossen/second-pass-stewart_center",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 18,
@@ -413,7 +423,8 @@
       "base_asset_sha256": "8cfc96fecdf425422f200b4d5a849e527cfe26781f55ce3fd71f07ab89de3084",
       "extra_paths": [],
       "prior_work": "Rossen's earlier second pass has been brought in from origin/second-pass-rossen-1-30 (2026-10-28/29): r1-r8, plus a quick independent review_r02 = 6.95. r3-r8 implement the USER'S OWN manual review instructions; see change_log.md. They cover the west wing's 45-degree wall with the curved glass top floor bowing 4 m past its chord, the red roof band (6.5 m wide, 0.42 m eave, flat underside on the wall tops), the 9.6 m glazed doors bay, and more. Treat these user decisions as authoritative. If evidence contradicts one, document it and message the coordinator; do not silently revert it. Continue at r09 / review_r03.",
-      "branch": "rossen/second-pass-neil_armstrong_hall"
+      "branch": "rossen/second-pass-neil_armstrong_hall",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 20,
@@ -459,7 +470,8 @@
         "modular/buildings/knoy_hall_evidence/"
       ],
       "prior_work": "",
-      "branch": "rossen/second-pass-knoy_hall"
+      "branch": "rossen/second-pass-knoy_hall",
+      "mode": "exterior_and_interior"
     },
     {
       "rank": 22,
@@ -516,7 +528,8 @@
       },
       "related_dirs_checked_out": [
         "audit/american_railway"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 24,
@@ -569,7 +582,8 @@
       ],
       "reference_dirs": [
         "audit/new_psyc"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 26,
@@ -623,7 +637,8 @@
       },
       "related_dirs_checked_out": [
         "audit/batch2_lawson"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 28,
@@ -685,7 +700,8 @@
       ],
       "reference_dirs": [
         "audit/batch2_hicks"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 30,
@@ -745,7 +761,8 @@
       "reference_dirs": [
         "audit/batch3_math",
         "audit/next_math"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 32,
@@ -780,7 +797,8 @@
         ],
         "image_paths": []
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 34,
@@ -830,7 +848,8 @@
           "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 36,
@@ -864,7 +883,8 @@
       },
       "related_dirs_checked_out": [
         "audit/matthews_hall_mthw_9326885"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 38,
@@ -920,7 +940,8 @@
       "related_dirs_checked_out": [
         "audit/agricultural_administration_building_independent_grade_r2",
         "audit/agricultural_administration_building_independent_grade_r3"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 40,
@@ -954,7 +975,8 @@
       },
       "related_dirs_checked_out": [
         "audit/yue_kong_pao_hall"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 42,
@@ -1002,7 +1024,8 @@
       },
       "related_dirs_checked_out": [
         "audit/purdue_graduate_student_center"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 44,
@@ -1057,7 +1080,8 @@
       },
       "related_dirs_checked_out": [
         "audit/ralph_bettye_bailey_hall"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 46,
@@ -1093,7 +1117,8 @@
       },
       "related_dirs_checked_out": [
         "audit/triangle"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 50,
@@ -1130,7 +1155,8 @@
           "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_johnson_hall_of_nursing_jnsn_823fca7\\renders\\johnson_hall_nursing_exterior_preview.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 52,
@@ -1180,7 +1206,8 @@
       },
       "related_dirs_checked_out": [
         "audit/purdue_university_church"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 56,
@@ -1237,7 +1264,8 @@
       },
       "related_dirs_checked_out": [
         "audit/purdue_lutheran_ministry"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 58,
@@ -1269,7 +1297,8 @@
         "blend_paths": [],
         "image_paths": []
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 60,
@@ -1305,7 +1334,8 @@
           "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_twin_pines_cooperative_8f606f9\\renders\\twin_pines_east.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 62,
@@ -1368,7 +1398,8 @@
           "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\kappa_delta\\kappa_delta_interior_oblique.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 64,
@@ -1402,7 +1433,8 @@
       },
       "related_dirs_checked_out": [
         "audit/glenwood_fid794"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 66,
@@ -1434,7 +1466,8 @@
         "blend_paths": [],
         "image_paths": []
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 68,
@@ -1486,7 +1519,8 @@
       },
       "related_dirs_checked_out": [
         "audit/purdue_university_book_store"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 70,
@@ -1520,7 +1554,8 @@
       },
       "related_dirs_checked_out": [
         "audit/smith_hall"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 72,
@@ -1570,7 +1605,8 @@
           "C:\\Users\\gotse\\Documents\\Codex\\2026-10-25\\github-plugin-github-openai-curated-remote\\outputs\\PurdueBlender\\audit\\massing_kappa_sigma_c1b36ec\\kappa_sigma_preview.png"
         ]
       },
-      "related_dirs_checked_out": []
+      "related_dirs_checked_out": [],
+      "mode": "exterior_only"
     },
     {
       "rank": 74,
@@ -1621,7 +1657,8 @@
       "related_dirs_checked_out": [
         "audit/alpha_kappa_lambda",
         "audit/alpha_kappa_lambda_independent_grade_r3"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 76,
@@ -1666,7 +1703,8 @@
       },
       "related_dirs_checked_out": [
         "audit/delta_gamma_fid783"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 78,
@@ -1720,7 +1758,8 @@
       },
       "related_dirs_checked_out": [
         "audit/whistler_hall"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 80,
@@ -1781,7 +1820,8 @@
         "audit/abe",
         "audit/agricultural_and_biological_engineering_abe_independent_grade",
         "audit/agricultural_and_biological_engineering_abe_independent_grade_r2"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 82,
@@ -1838,7 +1878,8 @@
       },
       "related_dirs_checked_out": [
         "audit/biochemistry_building_independent_grade"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 84,
@@ -1895,7 +1936,8 @@
       },
       "related_dirs_checked_out": [
         "audit/bechtel_innovation_design_center_bidc_independent_grade"
-      ]
+      ],
+      "mode": "exterior_only"
     },
     {
       "rank": 86,
@@ -1929,7 +1971,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301836568_0fbca0e/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301836568_0fbca0e"
+      "branch": "rossen/second-pass-massing_house_301836568_0fbca0e",
+      "mode": "exterior_only"
     },
     {
       "rank": 88,
@@ -1972,7 +2015,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/rawls_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-rawls_hall"
+      "branch": "rossen/second-pass-rawls_hall",
+      "mode": "exterior_only"
     },
     {
       "rank": 90,
@@ -2007,7 +2051,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841254_29ab02d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841254_29ab02d"
+      "branch": "rossen/second-pass-massing_house_301841254_29ab02d",
+      "mode": "exterior_only"
     },
     {
       "rank": 92,
@@ -2042,7 +2087,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840871_5d1bc06/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301840871_5d1bc06"
+      "branch": "rossen/second-pass-massing_house_301840871_5d1bc06",
+      "mode": "exterior_only"
     },
     {
       "rank": 94,
@@ -2074,7 +2120,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_honors_college_and_residences_south_c663781/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_honors_college_and_residences_south_c663781"
+      "branch": "rossen/second-pass-massing_honors_college_and_residences_south_c663781",
+      "mode": "exterior_only"
     },
     {
       "rank": 96,
@@ -2108,7 +2155,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_honors_college_and_residences_north_3de3b7c/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_honors_college_and_residences_north_3de3b7c"
+      "branch": "rossen/second-pass-massing_honors_college_and_residences_north_3de3b7c",
+      "mode": "exterior_only"
     },
     {
       "rank": 98,
@@ -2148,7 +2196,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841251_8a9a05b/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841251_8a9a05b"
+      "branch": "rossen/second-pass-massing_house_301841251_8a9a05b",
+      "mode": "exterior_only"
     },
     {
       "rank": 100,
@@ -2176,7 +2225,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_our_saviour_lutheran_church_118afa2/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_our_saviour_lutheran_church_118afa2"
+      "branch": "rossen/second-pass-massing_our_saviour_lutheran_church_118afa2",
+      "mode": "exterior_only"
     },
     {
       "rank": 102,
@@ -2216,7 +2266,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_windsor_halls_80aeb51/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_windsor_halls_80aeb51"
+      "branch": "rossen/second-pass-massing_windsor_halls_80aeb51",
+      "mode": "exterior_only"
     },
     {
       "rank": 104,
@@ -2251,7 +2302,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840870_c45a5f4/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301840870_c45a5f4"
+      "branch": "rossen/second-pass-massing_house_301840870_c45a5f4",
+      "mode": "exterior_only"
     },
     {
       "rank": 106,
@@ -2296,7 +2348,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/life_science_plant_and_soils_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-life_science_plant_and_soils_laboratory"
+      "branch": "rossen/second-pass-life_science_plant_and_soils_laboratory",
+      "mode": "exterior_only"
     },
     {
       "rank": 108,
@@ -2333,7 +2386,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841252_e4f8f05/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841252_e4f8f05"
+      "branch": "rossen/second-pass-massing_house_301841252_e4f8f05",
+      "mode": "exterior_only"
     },
     {
       "rank": 110,
@@ -2377,7 +2431,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/winifred_parker_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-winifred_parker_hall"
+      "branch": "rossen/second-pass-winifred_parker_hall",
+      "mode": "exterior_only"
     },
     {
       "rank": 112,
@@ -2412,7 +2467,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841250_d63b09a/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841250_d63b09a"
+      "branch": "rossen/second-pass-massing_house_301841250_d63b09a",
+      "mode": "exterior_only"
     },
     {
       "rank": 114,
@@ -2452,7 +2508,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/dauch_alumni_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-dauch_alumni_center"
+      "branch": "rossen/second-pass-dauch_alumni_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 116,
@@ -2485,7 +2542,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_mri_modular_facility_mri1_a93e22b/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_mri_modular_facility_mri1_a93e22b"
+      "branch": "rossen/second-pass-massing_mri_modular_facility_mri1_a93e22b",
+      "mode": "exterior_only"
     },
     {
       "rank": 118,
@@ -2538,7 +2596,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/delta_chi/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-delta_chi"
+      "branch": "rossen/second-pass-delta_chi",
+      "mode": "exterior_only"
     },
     {
       "rank": 120,
@@ -2581,7 +2640,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_life_science_ranges_greenhouse_and_service_building_c96231f"
+      "branch": "rossen/second-pass-massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+      "mode": "exterior_only"
     },
     {
       "rank": 122,
@@ -2618,7 +2678,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_cary_quadrangle_west_cqw_3d47a7d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_cary_quadrangle_west_cqw_3d47a7d"
+      "branch": "rossen/second-pass-massing_cary_quadrangle_west_cqw_3d47a7d",
+      "mode": "exterior_only"
     },
     {
       "rank": 124,
@@ -2640,7 +2701,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_von_s_d207e41/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_von_s_d207e41"
+      "branch": "rossen/second-pass-massing_von_s_d207e41",
+      "mode": "exterior_only"
     },
     {
       "rank": 126,
@@ -2691,7 +2753,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840865_cbf7de2/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301840865_cbf7de2"
+      "branch": "rossen/second-pass-massing_house_301840865_cbf7de2",
+      "mode": "exterior_only"
     },
     {
       "rank": 128,
@@ -2731,7 +2794,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/krach_leadership_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-krach_leadership_center"
+      "branch": "rossen/second-pass-krach_leadership_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 130,
@@ -2772,7 +2836,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/tarkington_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-tarkington_hall"
+      "branch": "rossen/second-pass-tarkington_hall",
+      "mode": "exterior_only"
     },
     {
       "rank": 132,
@@ -2821,7 +2886,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_purdue_drug_discovery_facility_fc72a4a/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_purdue_drug_discovery_facility_fc72a4a"
+      "branch": "rossen/second-pass-massing_purdue_drug_discovery_facility_fc72a4a",
+      "mode": "exterior_only"
     },
     {
       "rank": 134,
@@ -2845,7 +2911,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a"
+      "branch": "rossen/second-pass-massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "mode": "exterior_only"
     },
     {
       "rank": 136,
@@ -2871,7 +2938,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_henni_s_hair_shop_57f732b/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_henni_s_hair_shop_57f732b"
+      "branch": "rossen/second-pass-massing_henni_s_hair_shop_57f732b",
+      "mode": "exterior_only"
     },
     {
       "rank": 138,
@@ -2912,7 +2980,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/ray_w_herrick_laboratories/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-ray_w_herrick_laboratories"
+      "branch": "rossen/second-pass-ray_w_herrick_laboratories",
+      "mode": "exterior_only"
     },
     {
       "rank": 140,
@@ -2958,7 +3027,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/ross_ade/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-ross_ade"
+      "branch": "rossen/second-pass-ross_ade",
+      "mode": "exterior_only"
     },
     {
       "rank": 142,
@@ -2984,7 +3054,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_veterinary_pathology_building_48b5a5b/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_veterinary_pathology_building_48b5a5b"
+      "branch": "rossen/second-pass-massing_veterinary_pathology_building_48b5a5b",
+      "mode": "exterior_only"
     },
     {
       "rank": 144,
@@ -3035,7 +3106,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_wood_street_garage_pgw_2fa056e/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_wood_street_garage_pgw_2fa056e"
+      "branch": "rossen/second-pass-massing_wood_street_garage_pgw_2fa056e",
+      "mode": "exterior_only"
     },
     {
       "rank": 146,
@@ -3061,7 +3133,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_herrick_laboratories_2138103/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_herrick_laboratories_2138103"
+      "branch": "rossen/second-pass-massing_herrick_laboratories_2138103",
+      "mode": "exterior_only"
     },
     {
       "rank": 148,
@@ -3102,7 +3175,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/national_soil_erosion_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-national_soil_erosion_laboratory"
+      "branch": "rossen/second-pass-national_soil_erosion_laboratory",
+      "mode": "exterior_only"
     },
     {
       "rank": 150,
@@ -3142,7 +3216,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_chauncey_cooperative_fid805/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_chauncey_cooperative_fid805"
+      "branch": "rossen/second-pass-massing_chauncey_cooperative_fid805",
+      "mode": "exterior_only"
     },
     {
       "rank": 152,
@@ -3166,7 +3241,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_hanley_hall_c8a4551/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_hanley_hall_c8a4551"
+      "branch": "rossen/second-pass-massing_hanley_hall_c8a4551",
+      "mode": "exterior_only"
     },
     {
       "rank": 154,
@@ -3204,7 +3280,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/brees_student_athletic_academic_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-brees_student_athletic_academic_center"
+      "branch": "rossen/second-pass-brees_student_athletic_academic_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 156,
@@ -3228,7 +3305,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_mann_hall_2b4ebda/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_mann_hall_2b4ebda"
+      "branch": "rossen/second-pass-massing_mann_hall_2b4ebda",
+      "mode": "exterior_only"
     },
     {
       "rank": 158,
@@ -3252,7 +3330,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d"
+      "branch": "rossen/second-pass-massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "mode": "exterior_only"
     },
     {
       "rank": 160,
@@ -3294,7 +3373,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/morgan_j_burke_boilermaker_aquatic_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-morgan_j_burke_boilermaker_aquatic_center"
+      "branch": "rossen/second-pass-morgan_j_burke_boilermaker_aquatic_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 162,
@@ -3318,7 +3398,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_smalley_center_1902608/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_smalley_center_1902608"
+      "branch": "rossen/second-pass-massing_smalley_center_1902608",
+      "mode": "exterior_only"
     },
     {
       "rank": 164,
@@ -3343,7 +3424,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_meredith_hall_4bb4188/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_meredith_hall_4bb4188"
+      "branch": "rossen/second-pass-massing_meredith_hall_4bb4188",
+      "mode": "exterior_only"
     },
     {
       "rank": 166,
@@ -3385,7 +3467,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/birck_nanotechnology_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-birck_nanotechnology_center"
+      "branch": "rossen/second-pass-birck_nanotechnology_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 168,
@@ -3436,7 +3519,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/animal_disease_diagnostic_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-animal_disease_diagnostic_laboratory"
+      "branch": "rossen/second-pass-animal_disease_diagnostic_laboratory",
+      "mode": "exterior_only"
     },
     {
       "rank": 170,
@@ -3471,7 +3555,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_veterinary_medicine_isolation_facility_66d1305/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_veterinary_medicine_isolation_facility_66d1305"
+      "branch": "rossen/second-pass-massing_veterinary_medicine_isolation_facility_66d1305",
+      "mode": "exterior_only"
     },
     {
       "rank": 172,
@@ -3514,7 +3599,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/bindley_bioscience_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-bindley_bioscience_center"
+      "branch": "rossen/second-pass-bindley_bioscience_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 174,
@@ -3549,7 +3635,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_first_street_towers_central_fstc_929924d/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_first_street_towers_central_fstc_929924d"
+      "branch": "rossen/second-pass-massing_first_street_towers_central_fstc_929924d",
+      "mode": "exterior_only"
     },
     {
       "rank": 176,
@@ -3583,7 +3670,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_sigma_chi_fid828/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_sigma_chi_fid828"
+      "branch": "rossen/second-pass-massing_sigma_chi_fid828",
+      "mode": "exterior_only"
     },
     {
       "rank": 178,
@@ -3615,7 +3703,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_beta_theta_pi_fid826/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_beta_theta_pi_fid826"
+      "branch": "rossen/second-pass-massing_beta_theta_pi_fid826",
+      "mode": "exterior_only"
     },
     {
       "rank": 182,
@@ -3650,7 +3739,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_phi_kappa_sigma_fid829/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_phi_kappa_sigma_fid829"
+      "branch": "rossen/second-pass-massing_phi_kappa_sigma_fid829",
+      "mode": "exterior_only"
     },
     {
       "rank": 184,
@@ -3685,7 +3775,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_utility_plant_office_facility_e219ef5/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_utility_plant_office_facility_e219ef5"
+      "branch": "rossen/second-pass-massing_utility_plant_office_facility_e219ef5",
+      "mode": "exterior_only"
     },
     {
       "rank": 186,
@@ -3720,7 +3811,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_sigma_alpha_epsilon_fid849/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_sigma_alpha_epsilon_fid849"
+      "branch": "rossen/second-pass-massing_sigma_alpha_epsilon_fid849",
+      "mode": "exterior_only"
     },
     {
       "rank": 188,
@@ -3755,7 +3847,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_first_street_towers_west_fstw_b6c3bbe/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_first_street_towers_west_fstw_b6c3bbe"
+      "branch": "rossen/second-pass-massing_first_street_towers_west_fstw_b6c3bbe",
+      "mode": "exterior_only"
     },
     {
       "rank": 190,
@@ -3796,7 +3889,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/mccutcheon_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-mccutcheon_hall"
+      "branch": "rossen/second-pass-mccutcheon_hall",
+      "mode": "exterior_only"
     },
     {
       "rank": 192,
@@ -3823,7 +3917,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_samara_f6b8e61/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_samara_f6b8e61"
+      "branch": "rossen/second-pass-massing_samara_f6b8e61",
+      "mode": "exterior_only"
     },
     {
       "rank": 194,
@@ -3874,7 +3969,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841333_affe21e/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841333_affe21e"
+      "branch": "rossen/second-pass-massing_house_301841333_affe21e",
+      "mode": "exterior_only"
     },
     {
       "rank": 196,
@@ -3909,7 +4005,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_faith_west_community_center_84aa829/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_faith_west_community_center_84aa829"
+      "branch": "rossen/second-pass-massing_faith_west_community_center_84aa829",
+      "mode": "exterior_only"
     },
     {
       "rank": 198,
@@ -3936,7 +4033,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_redeemer_lutheran_church_2e5ce2f/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_redeemer_lutheran_church_2e5ce2f"
+      "branch": "rossen/second-pass-massing_redeemer_lutheran_church_2e5ce2f",
+      "mode": "exterior_only"
     },
     {
       "rank": 200,
@@ -3971,7 +4069,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841331_735e92f/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841331_735e92f"
+      "branch": "rossen/second-pass-massing_house_301841331_735e92f",
+      "mode": "exterior_only"
     },
     {
       "rank": 202,
@@ -4024,7 +4123,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/alpha_chi_omega_fid765/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-alpha_chi_omega_fid765"
+      "branch": "rossen/second-pass-alpha_chi_omega_fid765",
+      "mode": "exterior_only"
     },
     {
       "rank": 204,
@@ -4064,7 +4164,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/chi_psi/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-chi_psi"
+      "branch": "rossen/second-pass-chi_psi",
+      "mode": "exterior_only"
     },
     {
       "rank": 206,
@@ -4089,7 +4190,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_fairway_cooperative_2101b77/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_fairway_cooperative_2101b77"
+      "branch": "rossen/second-pass-massing_fairway_cooperative_2101b77",
+      "mode": "exterior_only"
     },
     {
       "rank": 208,
@@ -4132,7 +4234,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/convergence_center/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-convergence_center"
+      "branch": "rossen/second-pass-convergence_center",
+      "mode": "exterior_only"
     },
     {
       "rank": 212,
@@ -4182,7 +4285,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/gamma_phi_beta/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-gamma_phi_beta"
+      "branch": "rossen/second-pass-gamma_phi_beta",
+      "mode": "exterior_only"
     },
     {
       "rank": 214,
@@ -4233,7 +4337,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_970455277_a3fb72a/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_970455277_a3fb72a"
+      "branch": "rossen/second-pass-massing_house_970455277_a3fb72a",
+      "mode": "exterior_only"
     },
     {
       "rank": 216,
@@ -4273,7 +4378,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841610_b6ad6ed/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841610_b6ad6ed"
+      "branch": "rossen/second-pass-massing_house_301841610_b6ad6ed",
+      "mode": "exterior_only"
     },
     {
       "rank": 218,
@@ -4326,7 +4432,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/phi_kappa_psi_fid856/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-phi_kappa_psi_fid856"
+      "branch": "rossen/second-pass-phi_kappa_psi_fid856",
+      "mode": "exterior_only"
     },
     {
       "rank": 220,
@@ -4354,7 +4461,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841328_39f169f/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_house_301841328_39f169f"
+      "branch": "rossen/second-pass-massing_house_301841328_39f169f",
+      "mode": "exterior_only"
     },
     {
       "rank": 222,
@@ -4380,7 +4488,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_purdue_university_daniel_turf_center_e69b7da/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_purdue_university_daniel_turf_center_e69b7da"
+      "branch": "rossen/second-pass-massing_purdue_university_daniel_turf_center_e69b7da",
+      "mode": "exterior_only"
     },
     {
       "rank": 224,
@@ -4422,7 +4531,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_zundo_family_dentistry_f840e2b/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_zundo_family_dentistry_f840e2b"
+      "branch": "rossen/second-pass-massing_zundo_family_dentistry_f840e2b",
+      "mode": "exterior_only"
     },
     {
       "rank": 226,
@@ -4446,7 +4556,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_the_caretaker_s_cottage_6b24af9/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_the_caretaker_s_cottage_6b24af9"
+      "branch": "rossen/second-pass-massing_the_caretaker_s_cottage_6b24af9",
+      "mode": "exterior_only"
     },
     {
       "rank": 228,
@@ -4472,7 +4583,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_family_express_a07e1fb/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_family_express_a07e1fb"
+      "branch": "rossen/second-pass-massing_family_express_a07e1fb",
+      "mode": "exterior_only"
     },
     {
       "rank": 230,
@@ -4497,7 +4609,8 @@
       "base_asset_sha256": null,
       "extra_paths": [],
       "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_village_bottle_shoppe_6a17e23/README.md to the full research_standard.md before or alongside the first rebuild.",
-      "branch": "rossen/second-pass-massing_village_bottle_shoppe_6a17e23"
+      "branch": "rossen/second-pass-massing_village_bottle_shoppe_6a17e23",
+      "mode": "exterior_only"
     }
   ]
 }

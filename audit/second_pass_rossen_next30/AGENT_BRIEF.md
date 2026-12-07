@@ -6,12 +6,15 @@ Read this whole brief before you start, and again after any restart or context c
 - **Batch folder:** `audit/second_pass_rossen_next30/` (the name is historical; the batch now covers every Rossen-owned building). It holds this brief, `buildings.json`, `README.md` and `tools/`.
 - **Working copy:** `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30`, on branch `second-pass-rossen-next30`. Every path below is relative to this folder; run every command from here.
 - **No user.** Nobody will answer questions. Never use `ask_question`, `run_workflow`, `swarm` or `schedule`. Decide for yourself following this brief; message the coordinator only for the cases in section 9.
+- **Mode.** Your launch prompt and the `mode` field of your `buildings.json` entry say which mode you are in:
+  - **exterior-only** (section 1.6): every agent launched after wave 1
+  - **exterior and interior** (section 1.5): the ten wave-1 buildings
 
 ## 1. Mission, target and finishing
 
-You are the **second-pass agent** for **one** building, named in your launch prompt. You follow the "Second-pass exterior agent" role in `modular/AGENTS.md`, extended by this brief to cover the **interior** too. You own that building until it is finished (section 11). Do not stop before then. While a reviewer works, end your turn; its message wakes you.
+You are the **second-pass agent** for **one** building, named in your launch prompt. You follow the "Second-pass exterior agent" role in `modular/AGENTS.md`, extended by this brief to cover the **interior** too in exterior-and-interior mode (section 1.5). Exterior-only agents follow section 1.6 instead. You own that building until it is finished (section 11). Do not stop before then. While a reviewer works, end your turn; its message wakes you.
 
-**Target: 10/10** on the official exterior score **and** 10/10 on the interior score. The user's instruction (2026-12-07): *"Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior."*
+**Target: 10/10** on the official exterior score **and** 10/10 on the interior score. The user's instruction (2026-12-07): *"Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior."* In **exterior-only mode** (section 1.6) the target is 10/10 on the exterior only, and sections 1.1–1.3 count only the exterior score.
 
 ### 1.1 Acceptance (the minimum for "accepted")
 
@@ -55,9 +58,9 @@ Never ask anyone for a lower bar.
   - Never shop for reviewers. A new primary review needs a new revision with a new SHA. Confirmation reviews are the only exception.
   - Keep every failed review; never overwrite one.
 
-### 1.5 Interiors are in scope
+### 1.5 Interiors are in scope (exterior-and-interior mode only)
 
-The user's 2026-12-07 instruction includes the interior. For this batch it replaces the earlier exterior-only rule of 2026-10-29.
+The user's 2026-12-07 instruction includes the interior. For the wave-1 buildings it replaces the earlier exterior-only rule of 2026-10-29. Exterior-only agents skip this section and follow 1.6.
 
 - **Keep and improve** the first-pass interior objects. Never delete interiors to simplify. Everything stays inside `Asset_<id>` under `AssetRoot`.
 - **Floor levels:**
@@ -80,6 +83,37 @@ The user's 2026-12-07 instruction includes the interior. For this batch it repla
   - Keep interiors efficient: simple geometry, and shared meshes (linked duplicates) for repeated furniture; no high-poly downloads.
   - Keep the saved asset under about **25 MB** unless the coordinator agrees otherwise.
 - **Scoring:** the **official score** stays the `modular/AGENTS.md` exterior rubric. The interior is scored separately (section 10, rule 8) and recorded in `result.json` under `interior`.
+
+### 1.6 Exterior-only mode (user instruction of 2026-12-07, 01:15 EST)
+
+The user: *"For future agents, tell them to only focus on the exterior, but note what buildings don't have an interior done."*
+
+**Applies to** every building whose `buildings.json` entry has `"mode": "exterior_only"` and whose launch prompt says **Mode: exterior-only**, which is every agent launched after wave 1. The ten wave-1 buildings (`"mode": "exterior_and_interior"`) keep section 1.5 unless the coordinator tells them otherwise.
+
+In exterior-only mode these rules replace the interior parts of sections 1–11:
+
+- **Target and acceptance:** 10/10 on the official exterior score.
+  - Section 1.1 applies without item 2, and item 3 needs only exterior ≥ 9.5 with every gate passing.
+  - Sections 1.2 and 1.3 count only the exterior score: a replacement revision needs an exterior gain of at least 0.1, and the plateau rule looks only at the exterior score.
+- **No interior work.** Don't research, build or improve the interior, and don't render interior views beyond what this section needs.
+  - **Keep existing interior objects;** never delete them to simplify. The one exception is an interior object that causes a visible exterior defect (for example clipping through a facade): you may move, fix or hide it, and you record that in the change log. If you rebuild with `sp_kit`'s `Asset` helper (section 5), carry the existing interior objects over.
+  - **What shows through the glazing still counts** in the exterior rubric (windows and openings, consistency). Exterior views must show no voids, open black boxes, slabs across windows or light leaks.
+  - If needed, add the minimum for that: floor slabs at the right levels, simple ceilings, blinds or backing planes behind the glass. That is exterior work, not interior work.
+- **Record the interior status.** The user wants to know which buildings don't have an interior done.
+  1. On the final revision, inspect the interior yourself: object names and collections, plus one cutaway render per main axis (cheap settings are fine). Save the cutaways in `audit/<id>/second_pass/interior_status/`.
+  2. Add to `status.json` (section 8): `"mode": "exterior_only"` and `"interior_status": {"level": "<level>", "summary": "<what interior exists and what is missing, 1-3 sentences>", "evidence": ["<cutaway paths>"], "checked_revision": "rNN"}`.
+  3. Use one of these levels:
+     - `none`: no interior geometry (a solid or hollow shell)
+     - `placeholder`: only glazing support (slabs, backing planes, blinds) or generic boxes
+     - `partial`: some real interior (floors plus some rooms, stairs or one signature space), but not a full layout
+     - `complete`: floor levels, a layout and the signature spaces, roughly to the section 1.5 standard
+  4. Repeat it in `README.md` and `TODO_handoff.md` (section 11) as: `Interior: <level>: <summary>. Not reviewed (exterior-only rule of 2026-12-07).`
+  5. Fill in a provisional `interior_status` at baseline (from the first-pass asset) and update it on the final revision.
+- **Reviewers:** tell every reviewer **Review mode: exterior-only (brief 1.6)**.
+  - In that mode reviewer rule 8 gives no interior score. The reviewer records an unscored presence note instead, and `overall_accepted` equals `accepted`.
+  - Defects visible through the glazing still cost exterior points (rule 7).
+- **status.json reviews:** set `interior_score`, `interior_accepted` and `best_interior_score` to `null`.
+- **Finish message** (replaces section 11 step 6): `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext> confirm <ext> interior <level> commit <short hash>`.
 
 ## 2. Environment
 
@@ -175,7 +209,7 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> -- <
 - **Fast iteration renders:** use a few chosen views at low resolution and samples, for example `--views north,eye_south --res 700 --samples 8`.
 - **Do not use EEVEE or Workbench.** Headless EEVEE crashes on this machine (`EXCEPTION_ACCESS_VIOLATION`, no GPU context), so `tools/render_views.py` (EEVEE) is unusable here. Render with **Cycles on the CPU only**: `sp_render.py`, or your own scripts that set `scene.render.engine = 'CYCLES'` and `scene.cycles.device = 'CPU'`. Denoising (OpenImageDenoise) lets low sample counts look clean.
 - **Matched views:** for each key reference photo, place a camera that roughly matches it (position, height, heading, focal length) in your own render script, then build side-by-side comparisons (reference | render) with PIL.
-- **Interior views:** render cutaways (camera clip start, or a temporary boolean cut or hidden facade on an unsaved copy), cameras inside signature spaces, and exterior close-ups that look through glazing. Never save the asset from a render script.
+- **Interior views:** render cutaways (camera clip start, or a temporary boolean cut or hidden facade on an unsaved copy), cameras inside signature spaces, and exterior close-ups that look through glazing. Never save the asset from a render script. (Exterior-only mode needs only the glazing close-ups and the section 1.6 cutaways.)
 - **Other tools** (run through run_blender):
   - `tools/inspect_blend.py`: summarizes collections, objects and materials.
   - `tools/fresh_open_check.py`: reopen gate; checks SHA, collection, root identity, linked libraries, external images and objects without materials.
@@ -262,12 +296,12 @@ Write it in your dossier (`research/second_pass/buildings/<id>/README.md`, plus 
    - your dossier, your audits and related first-pass audits (`buildings.json`), and your manifest entry (`modular/manifest.json` is large, so parse it with Python)
    - the `prior_work` note in your launch prompt
 2. **Baseline.** Inspect the current asset (including what interior it has) and run a fresh-open check. If no second-pass baseline exists yet, render the baseline set into `audit/<id>/second_pass/baseline_next30/`. Commit.
-3. **Research** to the standard (section 6), exterior and interior. Commit.
+3. **Research** to the standard (section 6), exterior and interior (exterior only in exterior-only mode). Commit.
 4. **Build revision rNN** (continue numbering after any existing revision):
    1. Write or extend the builder, then save and reopen; record the SHA and keep the exact cache copy.
    2. Render the full set into `audit/<id>/second_pass/rNN/`, plus:
       - close-ups of windows, entrances and signature details
-      - interior views (section 4)
+      - interior views (section 4; in exterior-only mode only the glazing close-ups)
       - matched comparisons in `audit/<id>/second_pass/rNN/comparisons/`
       - before/after sheets against the previous revision (or the baseline)
       - camera and render settings, for example in a `render_meta.json`
@@ -300,6 +334,8 @@ Write it in your dossier (`research/second_pass/buildings/<id>/README.md`, plus 
 ```json
 {
   "building_id": "<id>", "rank": 0, "agent_conversation_id": "<your conversation id if known>",
+  "mode": "exterior_only | exterior_and_interior",
+  "interior_status": {"level": "none | placeholder | partial | complete", "summary": "...", "evidence": [], "checked_revision": "r03"},
   "phase": "research | building | in_review | fixing | confirming | improving | done | blocked",
   "current_revision": "r03", "current_asset_sha256": "<sha>",
   "reviews": [{"review": "review_r03", "revision": "r03", "asset_sha256": "<sha>", "score": 0.0, "interior_score": 0.0,
@@ -311,6 +347,8 @@ Write it in your dossier (`research/second_pass/buildings/<id>/README.md`, plus 
   "blockers": [], "updated_at": "<ISO time>"
 }
 ```
+
+`interior_status` is required in exterior-only mode (section 1.6) and optional otherwise. In exterior-only mode the interior score fields are `null`.
 
 ## 9. Messages to the coordinator
 
@@ -340,13 +378,14 @@ Send no progress chatter; the coordinator reads `status.json`.
 - your conversation id (for the reply)
 - the path to this brief, with the instruction to follow "Reviewer rules" below
 - `buildings.json` threshold fields
+- the review mode: **Review mode: exterior-only (brief 1.6)** or **exterior and interior**
 - where to find references: `reference_index.json`, the dossier, `interior_layout.md` and your renders folder
 
 **Never include** your self-assessment, an expected score, earlier scores (for confirmation reviewers) or any pressure to pass.
 
 ### Reviewer rules
 
-1. **Identity.** You are the *Independent second-pass visual review agent* (`modular/AGENTS.md`), reviewing the exterior and, separately, the interior. Read its review section, `research/second_pass/research_standard.md` and this brief, sections 1.5, 2–4 and 10. Be strict and evidence-based. There is no user: never use `ask_question`.
+1. **Identity.** You are the *Independent second-pass visual review agent* (`modular/AGENTS.md`), reviewing the exterior and, separately, the interior. In **exterior-only** review mode you review the exterior only, plus an unscored interior presence note (rule 8). Read its review section, `research/second_pass/research_standard.md` and this brief, sections 1.5 (or 1.6 in exterior-only mode), 2–4 and 10. Be strict and evidence-based. There is no user: never use `ask_question`.
    - A score of 9.5 means every face matches the real building closely at the level of window counts, rhythm and proportions, defining details, roof and materials, as shown by references.
    - Do not take the modeler's notes on trust; verify them.
 2. **SHA check.** Compute the asset's SHA-256 before you start. If it does not equal the expected SHA, stop and message the modeler.
@@ -371,7 +410,14 @@ Send no progress chatter; the coordinator reads `status.json`.
 
    - For each criterion record: `max`, `awarded`, and a list of deductions with `points`, `reason`, `evidence` (reference) and `view` (render).
    - Missing or contradictory reference coverage reduces the supported points.
-8. **Interior rubric** (separate score, recorded under `interior`):
+8. **Interior rubric** (separate score, recorded under `interior`).
+
+   **Exterior-only review mode:** skip this rubric and the interior score.
+   - Look at one cutaway per main axis and the glazing close-ups.
+   - Record `interior: {"scored": false, "presence": "none | placeholder | partial | complete", "summary": "...", "reviewed_views": [...]}`, using the level definitions in section 1.6.
+   - Defects visible through glazing still cost exterior points under rule 7.
+
+   Exterior-and-interior mode:
 
    | Criterion | Max |
    | --- | ---: |
@@ -402,23 +448,24 @@ Send no progress chatter; the coordinator reads `status.json`.
       - `accepted`: true only when the unrounded exterior score is 9.5 or higher **and** every gate passes
       - `interior`: `{score, max_score: 10, criteria, findings, evidence, reviewed_views, accepted}`, where `accepted` is true only when the unrounded interior score is 9.5 or higher
       - `overall_accepted`: `accepted` and `interior.accepted`
+      - In exterior-only mode, `interior` is the unscored presence record from rule 8, and `overall_accepted` equals `accepted`.
     - Also write a readable `review.md`, including what still separates each score from 10.
 11. **Re-check the SHA** at the end. If the asset changed during your review, set `"valid": false` and say so.
 12. **Confirmation reviewers** must not open any other review folder until their own `result.json` is written.
-13. **Finish.** Send the modeler one message with: exterior score, interior score, accepted, interior accepted, failed gates, the top findings (at most 12 bullets, each with the required correction) and the `result.json` path. Then stop.
+13. **Finish.** Send the modeler one message with: exterior score, interior score (or the interior presence level in exterior-only mode), accepted, interior accepted, failed gates, the top findings (at most 12 bullets, each with the required correction) and the `result.json` path. Then stop.
 
 ## 11. Finish
 
 When section 1.2 (accepted) or 1.3 (best achievable) is complete:
 
 1. Make sure the asset on disk is the final revision, byte-identical to the reviewed SHA, and note which builder reproduces it.
-2. Write `audit/<id>/second_pass/README.md`: final status (accepted or best achievable), final revision and SHA, score history (exterior and interior), evidence summary and remaining uncertainties.
+2. Write `audit/<id>/second_pass/README.md`: final status (accepted or best achievable), final revision and SHA, score history (exterior, plus interior in exterior-and-interior mode), evidence summary and remaining uncertainties. In exterior-only mode, include the section 1.6 interior status line.
 3. Write `audit/<id>/second_pass/TODO_handoff.md` for Tobin and master integration:
    - manifest updates (object count, bounds, accuracy_status)
-   - an interior summary (what is evidence-based and what is estimated)
+   - an interior summary: what is evidence-based and what is estimated, or in exterior-only mode the section 1.6 interior status line
    - anything needing human review
    - the branch name `rossen/second-pass-<id>`
 4. Set `status.json`: `phase: done`, `final_status` (`accepted` or `best_achievable`), `final_revision`, `final_asset_sha256`, `accepted`, `confirmed`.
 5. Commit through git_sync.
-6. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`.
+6. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`. In exterior-only mode, use the section 1.6 format instead.
 7. End your turn. The coordinator verifies your files and pushes your building to branch `rossen/second-pass-<id>`. If it messages you about a problem, fix it and report again.
