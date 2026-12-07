@@ -48,6 +48,8 @@ ap.add_argument('--skip-build', action='store_true')
 ap.add_argument('--skip-official', action='store_true')
 ap.add_argument('--skip-matched', action='store_true')
 ap.add_argument('--matched-views', default='')
+ap.add_argument('--log-name', default='pipeline_log.json')     # second job of a revision: e.g. pipeline_log_renders.json
+ap.add_argument('--require-built', action='store_true')       # with --skip-build: render only a clean build of rev
 a = ap.parse_args(argv)
 REV_DIR = Path(a.rev_dir)
 REV_DIR.mkdir(parents=True, exist_ok=True)
@@ -79,7 +81,7 @@ def stage(name, script, args, run_name='__main__'):
 
 
 def dump():
-    (REV_DIR / 'pipeline_log.json').write_text(json.dumps(LOG, indent=1), encoding='utf-8')
+    (REV_DIR / a.log_name).write_text(json.dumps(LOG, indent=1), encoding='utf-8')
 
 
 # 1. build
@@ -89,6 +91,17 @@ if not a.skip_build:
 
 # 2. snapshot
 digest = sha256(a.out)
+if a.require_built:
+    # a queued render-only job must not render an asset that no clean build of this revision saved
+    prev = REV_DIR / 'pipeline_log.json'
+    P = json.loads(prev.read_text(encoding='utf-8')) if prev.exists() else {}
+    st = P.get('stages', {})
+    if not (st.get('build', {}).get('exit') == 0 and st.get('fresh_open', {}).get('exit') == 0
+            and P.get('asset', {}).get('sha256') == digest):
+        LOG['precondition_failed'] = 'no clean build + fresh open of the current asset in pipeline_log.json'
+        dump()
+        raise SystemExit('PIPELINE precondition failed: ' + LOG['precondition_failed'])
+    LOG['built_by'] = {'log': str(prev), 'build_started': P.get('started')}
 size = os.path.getsize(a.out)
 (CACHE / 'assets').mkdir(parents=True, exist_ok=True)
 cache_copy = CACHE / 'assets' / f'{a.rev}_{digest[:12]}.blend'

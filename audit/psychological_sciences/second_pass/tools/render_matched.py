@@ -24,7 +24,7 @@ import sp_render as R  # noqa: E402
 VIEWS = {
     'm_events_e': ((58.045, 10.667, 1.6), (33.718, 7.702, 6.542), 41.22, 750 / 563, None, 'EVENTS-PSYC-2022 (Purdue Events place photo, main-block E face): camera solved from hand-read pixels, Z fixed 1.6 m, k1 -0.007, rms 0.42 px (measure_events_e.py solve_fix_Z); roll -0.02 deg ignored'),
     'c_e_windows': ((44.0, 9.0, 7.0), (35.4, 9.0, 7.6), 35.0, 1.5, None, 'close-up: E face narrow windows, blank recesses, sills, panel joints (EVENTS measured)'),
-    'm_peirce_p1': ((-56.0, -37.0, 1.6), (-26.091, -35.956, 3.693), 26.7, 750 / 499, None, 'PEIRCE-P1 (Purdue Events Peirce Hall photo 2022): research-lead camera estimate (-56,-37,1.6) heading 88 deg; pitch +4 deg from the eye-level line on Peirce Hall (~y 290 of 499) and HFOV ~68 deg are ESTIMATES; Peirce Hall is not modelled, so compare only the PSYC stem W face / F4 brick at the left'),
+    'm_peirce_p1': ((-56.0, -37.0, 1.6), (-26.047, -35.954, 2.909), 22.6, 750 / 499, None, 'PEIRCE-P1 (Purdue Events Peirce Hall photo 2022): research-lead camera position (-56,-37,1.6), heading 88 deg; focal 470.6 px (HFOV 77 deg) and pitch +2.5 deg fitted by hand to the F4 SW/SE top corners (orig px 77,102 / 135,142) = ESTIMATE; Peirce Hall is not modelled, so compare only the PSYC stem W face / F4 brick at the left'),
     'm_w004': ((45.5, 35.2, 1.7), (8.0, 19.3, 3.2), 31.2, 400 / 188, None, 'w004 Building2.jpg: N face east part from the NE, eye level, heading ~247 deg (r02: farther back)'),
     'm_w001': ((-0.8, 46.0, 1.7), (-5.0, 24.0, 8.5), 44.6, 218 / 150, None, 'w001 psychmap: N face west part from the north (r02: x fitted to the flush F4/precast NW edge, framed higher)'),
     'm_k7006': ((0.5, 50.0, 1.6), (-3.0, 24.0, 7.0), 35.0, 200 / 152, None, 'k7_006 buildfr.jpg: N face from Third Street (r02: x re-fitted to the NW edge)'),
@@ -42,6 +42,7 @@ VIEWS = {
     'c_stem_e': ((12.0, -24.0, 2.0), (-3.06, -12.0, 6.0), 28.0, 1.5, None, 'close-up: stem east face + vestibule + main block SW corner (r02 LiDAR wall)'),
     'c_nw_corner': ((-30.0, 40.0, 2.0), (-12.0, 21.0, 9.0), 30.0, 1.5, None, 'close-up: NW returns, west brick and 4th-floor west face (r02)'),
     'c_west_wing': ((-52.0, 12.0, 2.0), (-38.9, 8.0, 3.5), 30.0, 1.5, None, 'close-up: west wing west face + fascia, brick main block behind'),
+    'c_f4_split': ((42.0, -30.0, 32.0), (8.0, 6.0, 14.0), 35.0, 1.5, None, 'close-up from the SE, elevated: 4th floor light east part with the south-wall door, brick west part + penthouse, stem shaft (r02, EARCH-2617/2618/2621 reading)'),
 }
 
 
@@ -64,9 +65,22 @@ def main():
     sc = R.setup_scene(a.res)
     sc.cycles.samples = a.samples
     R.add_ground(mn, mx)
-    sel = [v for v in a.views.split(',') if v] or list(VIEWS)
+    spec = a.views
+    if spec.startswith('file:'):       # view list read at render time, so a queued job picks up views added later
+        spec = Path(spec[5:]).read_text(encoding='utf-8').replace('\n', ',')
+    sel = [v.strip() for v in spec.split(',') if v.strip()] or list(VIEWS)
+    unknown = [v for v in sel if v not in VIEWS]
+    sel = [v for v in sel if v in VIEWS]
+    if unknown:
+        print('render_matched: skipping unknown views', unknown, flush=True)
     meta = {'asset_path': a.blend, 'asset_sha256': digest, 'engine': 'CYCLES CPU', 'samples': a.samples,
-            'world': 'sp_render.setup_scene (uniform sky 0.6 + sun 2.6, Standard, exposure -0.4)', 'cameras': {}}
+            'world': 'sp_render.setup_scene (uniform sky 0.6 + sun 2.6, Standard, exposure -0.4)', 'cameras': {},
+            'skipped_unknown': unknown}
+    mp = Path(a.out, 'render_meta_matched.json')
+    if mp.exists():                    # keep the cameras of an earlier job on the same asset
+        old = json.loads(mp.read_text(encoding='utf-8'))
+        if old.get('asset_sha256') == digest:
+            meta['cameras'].update(old.get('cameras', {}))
     for nm in sel:
         loc, tgt, lens, aspect, ortho, note = VIEWS[nm]
         for o in list(bpy.data.objects):
@@ -81,7 +95,7 @@ def main():
         meta['cameras'][nm] = {'loc': loc, 'target': tgt, 'lens_mm': lens, 'hfov_deg': hfov, 'ortho_scale': ortho,
                                'res': [sc.render.resolution_x, sc.render.resolution_y], 'note': note}
         print('rendered', nm, flush=True)
-    Path(a.out, 'render_meta_matched.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
+    mp.write_text(json.dumps(meta, indent=1), encoding='utf-8')
     print('MATCHED_OK', len(sel))
 
 

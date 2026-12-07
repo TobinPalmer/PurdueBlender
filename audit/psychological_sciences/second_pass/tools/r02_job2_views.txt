@@ -1,0 +1,3 @@
+m_peirce_p1,m_k7006,m_s7001,m_k7005_north_elev,m_ortho_roof
+c_e_vestibule,c_e_door_lettering,c_nw_corner,c_west_wing,c_f4_split
+m_earch2618,m_earch2621,m_earch2617

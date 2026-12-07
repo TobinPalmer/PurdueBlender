@@ -37,7 +37,7 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     z 0.98 under the north window; grey utility box; light, almost neutral grey precast and the NE-strip brick
     colour sampled from the photo (tools/sample_colors.py); light band on top of the 4th floor (seen over the
     main coping).
-  * North, south and stem-east rows reuse the measured module and row heights with glass in the wide bays
+  * North, south and stem-east rows reuse the measured module and row heights; the north row has glass in the wide bays
     (w001 wide + narrow panes, 60/18/6 px of 84 = 0.71/0.21/0.07 = (2.09+0.24)/0.70/0.24 of 3.27 m); F1
     windows under each narrow window (w004 even slot rhythm; the measured E-face F1 window sits under its
     narrow window). These faces are ESTIMATES by analogy.
@@ -52,6 +52,14 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     brick to a light metal cap (no precast band). The north-face NW corner (w001: partial wide pane + short corner
     pier) uses the measured east-face corner condition; the south and stem-east faces get blank wide recesses by
     analogy (estimates). The NE-strip south face slot is removed (plain brick in EVENTS-PSYC-2022).
+  * Research lead, RESEARCH ANSWER 1 (independent check of the EVENTS-PSYC-2022 reading: window centres agree within
+    0.02 m): precast overhang ~0.15 m proud of the F1 brick; 3-course dark brick band on the NE strip at that line;
+    F4 = brick + ~0.15 m metal coping (kept for the F4 west part; see the next item for the east part).
+  * 2007 aerial obliques (EARCH-2617/2618 from the south, EARCH-2621 from the NE; the research lead's crops in
+    sources/), read by the modeler: south courtyard face 11 narrow windows per row on a ~3.27 m pitch with blank wide
+    coffers, last window ~2.2 m from the SE corner (tools/measure_aerial_s_face.py on EARCH-2618; supports the south
+    layout below); the 4th-floor east part over the main block (x -3..28.6) is light like the precast, with one dark
+    door in its south wall (~1.4 x 2.7 m at x ~4.0, ESTIMATE); the west part over the stem and the penthouse are brick.
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -106,9 +114,10 @@ ROW_Z = (4.71, 8.87)  # r02: recess bottoms of the two window rows (measured; up
 ROW_H = 1.74          # recess height (measured 4.71-6.45 / 8.87-10.62)
 SILL_H = 0.24         # sloped light sill under the glass (measured glass bottoms 4.95 / 9.11)
 BAY = dict(narrow=0.70, wide=2.09, pier=0.24)      # r02: measured east-face module 3.27 m
-WIN_DEPTH = 0.30     # glazed recess depth (estimate)
-REC_DEPTH = 0.15     # blank recess depth (estimate)
-SPAN_PROJ = 0.06     # lower spandrel projection over the brick (shadow line seen; depth estimate)
+WIN_DEPTH = 0.45     # glazed recess depth (estimate; review_r01 finding 4 asks 0.4-0.6 m from the w004/w001 head shadows)
+REC_DEPTH = 0.20     # blank recess depth (estimate; PEIRCE-P1 head shadow ~1/5 of the recess height)
+SPAN_PROJ = 0.15     # lower precast projection over the brick (research-lead reading of EVENTS-PSYC-2022, RESEARCH
+                     # ANSWER 1: ~0.15 m proud overhang; r02 draft had 0.06); depth ESTIMATE
 LAMP_Z = PC_BOT + 0.25   # lantern base on the precast just above the brick (w004); estimate
 X_STEM_E = -3.06     # r02: stem east wall (LiDAR deck edge; ring is -3.80..-3.94)
 # measured east-face layout, metres from the SE corner (EVENTS-PSYC-2022 solve, mean of 3 variants). The S-end
@@ -232,6 +241,7 @@ A.mats['joint'] = K.mat_plain('PSYC_SP_ShadowJoint', (0.022, 0.018, 0.015), 0.9)
 A.mats['vinyl'] = K.mat_plain('PSYC_SP_SignWhite', (0.85, 0.85, 0.83), 0.5)
 A.mats['gold'] = K.mat_plain('PSYC_SP_SignGold', (0.62, 0.42, 0.16), 0.45)
 A.mats['capmetal'] = K.mat_plain('PSYC_SP_MetalCoping', (0.55, 0.55, 0.56), 0.4, 0.5)   # r02: F4 cap (estimate)
+A.mats['darkbrick'] = K.mat_plain('PSYC_SP_DarkBrickBand', (0.07, 0.03, 0.026), 0.85)   # r02: NE-strip band (estimate)
 
 
 def mat_glass_var(name, rgb, rough=(0.03, 0.10)):
@@ -599,9 +609,20 @@ NE_N = ((32.384, 20.761), (38.858, 20.749))
 NE_E = ((38.858, 20.749), (38.85, 16.53))
 NE_S = ((38.85, 16.53), (35.395, 16.537))
 N1 = K.Wing(A, 'NE_Strip', NE_POLY, 0.0, NE_TOP, 'brick')
-slots(N1, *NE_N, 'slots_ne', margin=1.0)
-slots(N1, *NE_E, 'slots_ne', margin=1.0)
+ne_slots = {f: slots(N1, *f, 'slots_ne', margin=1.0) for f in (NE_N, NE_E)}
 # r02: no slot on the NE-strip south face (EVENTS-PSYC-2022 shows it plain brick)
+# r02: 3-course dark brick band at the precast-overhang line (research lead, RESEARCH ANSWER 1, EVENTS-PSYC-2022);
+# left open at the slot windows
+for f in (NE_N, NE_E, NE_S):
+    i = eidx(N1, *f)
+    a, t, n, L = N1.edge(i)
+    cuts = sorted((u_at(N1, i, p.x, p.y) - 0.36, u_at(N1, i, p.x, p.y) + 0.36) for p in ne_slots.get(f, []))
+    lo = 0.0
+    for c0, c1 in cuts + [(L, L)]:
+        if c0 > lo + 0.01:
+            K.bm_box_oriented(N1.part('darkbrick'), a, t, n, lo, c0, PC_BOT, PC_BOT + 0.203, -0.01, 0.008)
+        lo = max(lo, c1)
+note('ne_dark_band_faces', 3)
 iNN = eidx(N1, *NE_N)
 for zb in (F2 + 1.7, F3 + 1.7):          # two small stair windows (k7_005 cartoon; estimate)
     N1.opening(iNN, N1.edge_len(iNN) / 2, zb, 0.9, 1.5, depth=0.2, sill=True, sill_mat='stone', frame_w=0.05)
@@ -609,12 +630,23 @@ note('ne_small_windows', 2)
 N1.build()
 K.flat_roof(A, 'NE', NE_POLY, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick', coping_mat='stone', thick=0.3)
 
-# ----------------------------------------------------------------------------- 4th floor + penthouse (brick, windowless)
-W4 = K.Wing(A, 'F4', F4_POLY, DECK, F4_TOP, 'brick')
+# ----------------------------------------------------------------------------- 4th floor + penthouse (windowless)
+# r02: east part (x -3..28.6, over the main block) light precast (EARCH-2617/2618/2621; the light strip over the main
+# coping in EVENTS-PSYC-2022); west part over the stem (x -13.02..-3; PEIRCE-P1 west wall, w001 north wall) brick
+# panels over the precast wall, parapet included; ~0.15 m silver metal coping; top 17.5 inside the LiDAR 17.4-17.9
+W4 = K.Wing(A, 'F4', F4_POLY, DECK, F4_TOP, 'stone')
+F4_BRICK = (((-13.02, -7.6), (-3.0, -7.6)), ((-3.0, -7.6), (-3.0, 0.4)), ((-3.0, 19.3), (-3.0, 20.94)),
+            ((-3.0, 20.94), (-13.02, 20.94)), ((-13.02, 20.94), (-13.02, -7.6)))
+for f in F4_BRICK:
+    i = eidx(W4, *f)
+    W4.panel(i, 0.0, W4.edge_len(i), DECK, F4_TOP + 0.35, proj=0.03, mat='brick')
+note('f4_brick_faces', len(F4_BRICK))
+iF4S = eidx(W4, (-3.0, 0.4), (28.6, 0.4))
+W4.opening(iF4S, u_at(W4, iF4S, 4.0, 0.4), DECK + 0.15, 1.4, 2.6, depth=0.12, door=True, mull=(2, 1), frame_w=0.05,
+           glass_mat='frame')      # dark door in the light south wall (EARCH-2617/2618; size + position ESTIMATES)
+note('f4_doors', 1)
 W4.build()
-# r02: brick up to a light metal cap (PEIRCE-P1 F4 west/south walls; EVENTS-PSYC-2022 shows only the light cap above
-# the main coping, ~10 px = ~0.35 m at that range); cap height ESTIMATE
-K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.2, coping=0.3, wall_mat='brick', coping_mat='capmetal', thick=0.3)
+K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.35, coping=0.15, wall_mat='stone', coping_mat='capmetal', thick=0.3)
 WP = K.Wing(A, 'Penthouse', PH_POLY, F4_TOP, PH_TOP, 'brick')
 WP.build()
 K.flat_roof(A, 'Penthouse', PH_POLY, PH_TOP, parapet=0.25, coping=0.06, wall_mat='brick', coping_mat='stone', thick=0.25)
