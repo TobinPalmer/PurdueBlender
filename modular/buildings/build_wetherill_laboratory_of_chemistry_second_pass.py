@@ -2049,7 +2049,8 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
           ('S3', (-38.0, 5.83, -33.0, 8.53), 'x', 1, 1.3),
           ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
-          ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3)]
+          ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
+          ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0)]    # SE stair: 2006 plan hatch east of the corridor end
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
 W_CUTS = [-17.06, -7.76, 2.74, 5.83, 8.53, 11.74, 20.94]
 E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
@@ -2132,7 +2133,7 @@ def corridor_lines(n):
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
-    L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
+    L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
     L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
     L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
     inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
@@ -2205,7 +2206,8 @@ def core_lines(n=1):
     if n < 5:
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
               ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                           # S5
-              ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35)]  # S6
+              ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
+              ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825)]                         # S7
     return L
 
 
@@ -2392,7 +2394,59 @@ def build_partitions(B):
 # Plan outlines are evidence (BCCE 2006 2nd-floor plan); the fit-out is an ESTIMATE (interior_layout.md).
 # ----------------------------------------------------------------------------------------------
 
+def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
+    """Polished veined stone: distorted wave bands; the band troughs give thin light veins."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, rough)
+    uv = _uv(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'BANDS'
+    w.bands_direction = 'DIAGONAL'
+    _set(w, 'Scale', vscale)
+    _set(w, 'Distortion', distortion)
+    _set(w, 'Detail', 6.0)
+    _set(w, 'Detail Scale', 1.4)
+    nt.links.new(uv, w.inputs['Vector'])
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    els = r.color_ramp.elements
+    els[0].position, els[0].color = 0.0, _rgba(vein)
+    els[1].position, els[1].color = 0.012, _rgba(c1)
+    for pos, c in ((0.35, c0), (0.75, c1), (1.0, c0)):
+        e = els.new(pos)
+        e.color = _rgba(c)
+    nt.links.new(w.outputs['Fac'], r.inputs['Fac'])
+    nt.links.new(r.outputs['Color'], b.inputs['Base Color'])
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_reeded(name, color, rough=0.35, scale=15.0):
+    """Translucent reeded (horizontally ribbed) glass: rough transmission plus a banded bump."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, color, rough)
+    _set(b, ('Transmission Weight', 'Transmission'), 0.9)
+    _set(b, 'IOR', 1.45)
+    uv = _uv(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'BANDS'
+    w.bands_direction = 'Y'
+    _set(w, 'Scale', scale)
+    _set(w, 'Distortion', 0.0)
+    nt.links.new(uv, w.inputs['Vector'])
+    _bump(nt, b, w.outputs['Fac'], 0.3, 0.003)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
 MATDEF['display'] = lambda n: mat_emit(n, (0.32, 0.52, 0.75), 1.0)
+# Leighty Commons / lobby finishes read from audit/wetherill_lab/reference_commons.jpg (2014 Commons photo):
+# dark burgundy veined stone piers and bands, white stepped ceiling with warm cove light, glass cylinder
+# pendants, stone-topped study counter with a reeded glass divider on steel posts
+MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.13, 0.035, 0.03), (0.27, 0.085, 0.07), (0.60, 0.52, 0.50))
+MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.82, 0.85, 0.86))
+MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.84, 0.62), 5.0)
+MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.92, 0.78), 4.0)
+MATDEF['counter_stone'] = lambda n: mat_stone(n, (0.58, 0.52, 0.42), (0.68, 0.62, 0.51), 0.35, 6.0, 0.01)
 MATDEF['carpet'] = lambda n: mat_plain(n, (0.17, 0.12, 0.11), 0.95, noise=0.08)
 MATDEF['label_white'] = lambda n: mat_plain(n, (0.85, 0.85, 0.82), 0.5)
 
@@ -2488,7 +2542,8 @@ def build_lobby(B):
             for dy in (-0.09, 0.09):
                 lb.box(xm + dx - 0.015, SCREEN_Y + dy - 0.015, VEST_Z + 0.85, xm + dx + 0.015,
                        SCREEN_Y + dy + 0.015, VEST_Z + 1.75, 'steel')
-    # lobby side walls: double height, oak wainscot on the lobby side, doors and a window on the 2nd floor
+    # lobby side walls: double height, doors and a window on the 2nd floor; dark veined stone cladding on
+    # the lobby faces and full-height stone piers at the ends of the void (Commons photo)
     for s in (-1, 1):
         ents = [D(-22.5)]
         if s > 0:
@@ -2496,25 +2551,37 @@ def build_lobby(B):
         thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
         x0 = s * W
-        lb.box(x0, y_in, FFL[1], x0 - s * 0.02, -20.075, 2.3, 'wood_panel')
-        lb.box(x0, y_in, 2.3, x0 - s * 0.035, -20.075, 2.36, 'oak')
-    # bronze dedication plaque and directory board on the vestibule walls
-    lb.box(-W, -29.6, 1.9, -W + 0.03, -28.4, 2.7, 'bronze')
-    lb.box(W - 0.03, -29.8, 1.6, W, -28.2, 2.8, 'wood_panel')
-    # recessed ceiling lights over the double-height entrance volume (ceiling = underside of the 3rd floor)
+        lb.box(x0, y_in, FFL[1], x0 - s * 0.03, LOBBY_TOP, FFL[2] + 0.5, 'marble_dark')
+        lb.box(x0, LOBBY_TOP, FFL[1], x0 - s * 0.03, -20.075, CEIL[1], 'marble_dark')
+        for (ya, yb) in ((y_in, y_in + 0.6), (-24.0, -23.4)):
+            lb.box(x0, ya, FFL[1], x0 - s * 0.09, yb, CEIL[2] - 0.5, 'marble_dark')
+    # bronze dedication plaque and directory board on the vestibule walls (proud of the stone cladding)
+    lb.box(-W + 0.03, -29.6, 1.9, -W + 0.05, -28.4, 2.7, 'bronze')
+    lb.box(W - 0.05, -29.8, 1.6, W - 0.03, -28.2, 2.8, 'wood_panel')
+    # stepped white ceiling over the entrance volume (two 0.25 m steps) with warm cove-light lines
     lt = B('WTHR2_Lobby_Lights')
-    zc = CEIL[2] - 0.01
-    for x in (-2.8, 2.8):
-        for y in (-29.3, -25.9, -22.5):
-            lt.box(x - 0.5, y - 0.5, zc - 0.03, x + 0.5, y + 0.5, zc, 'frame')
-            lt.poly([(x - 0.45, y - 0.45, zc - 0.035), (x + 0.45, y - 0.45, zc - 0.035), (x + 0.45, y + 0.45, zc - 0.035),
-                     (x - 0.45, y + 0.45, zc - 0.035)], 'lobby_light', (0, 0, -1))
-    # bronze wall sconces on the side walls above the oak wainscot (warm uplight)
-    for s in (-1, 1):
-        for y in (-29.0, -25.2):
-            xw = s * W
-            lt.box(min(xw, xw - s * 0.14), y - 0.16, 3.2, max(xw, xw - s * 0.14), y + 0.16, 3.26, 'bronze')
-            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'lobby_light')
+    cf = B('WTHR2_Lobby_Coffer')
+    zc = CEIL[2] - 0.005
+    xa, xb, ya, yb = -W, W, y_in, -20.075
+    for k, (inset, dz) in enumerate(((0.0, 0.50), (0.75, 0.25))):
+        x0, x1, y0, y1 = xa + inset, xb - inset, ya + inset, yb - inset
+        w = 0.75
+        for (bx0, by0, bx1, by1) in ((x0, y0, x1, y0 + w), (x0, y1 - w, x1, y1), (x0, y0 + w, x0 + w, y1 - w),
+                                     (x1 - w, y0 + w, x1, y1 - w)):
+            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling')
+        zl = zc - dz + 0.02
+        xi0, xi1, yi0, yi1 = x0 + w + 0.005, x1 - w - 0.005, y0 + w + 0.005, y1 - w - 0.005
+        lt.poly([(xi0, yi0, zl), (xi1, yi0, zl), (xi1, yi0, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (0, 1, 0))
+        lt.poly([(xi0, yi1, zl), (xi1, yi1, zl), (xi1, yi1, zl + 0.05), (xi0, yi1, zl + 0.05)], 'cove_light', (0, -1, 0))
+        lt.poly([(xi0, yi0, zl), (xi0, yi1, zl), (xi0, yi1, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (1, 0, 0))
+        lt.poly([(xi1, yi0, zl), (xi1, yi1, zl), (xi1, yi1, zl + 0.05), (xi1, yi0, zl + 0.05)], 'cove_light', (-1, 0, 0))
+    # glass cylinder pendants on long stems around the sculpture (hung from the central ceiling field)
+    for x in (-3.0, 3.0):
+        for y in (-28.6, -26.3, -24.0, -21.8):
+            lt.cyl(x, y, 5.0, zc, 0.006, 'steel', 6)
+            lt.cyl(x, y, 4.62, 4.66, 0.075, 'steel', 12)
+            lt.cyl(x, y, 4.66, 5.0, 0.07, 'pendant_glow', 12)
+            lt.cyl(x, y, 5.0, 5.03, 0.075, 'steel', 12)
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
@@ -3195,7 +3262,7 @@ def rooms_of(n):
             hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
             R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood))
         R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
-        R.append(Room(n, 'SEL%d' % n, (29.675, -20.075, 38.023, -17.825), 'E', islands=False, side_bench='u1'))
+        # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
         for k, (a, b) in enumerate(W_RANGE):
             R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W',
@@ -3261,8 +3328,10 @@ def build_labs(B):
 CZ = {1: 1.95, 2: 5.85, 3: 9.85, 4: 13.5}
 CORR_CEIL = [(-29.425, -19.925, 29.525, -17.525), (-29.425, -17.525, -27.025, 19.525),
              (26.525, -17.525, 29.525, 19.525), (-27.025, 17.775, 26.525, 19.525), (-27.025, 5.825, 26.525, 8.625)]
-CORR_LIGHTS = [('y', -18.725, -29.0, 29.1), ('x', -28.225, -17.0, 19.1), ('x', 28.025, -17.0, 19.1),
+CORR_LIGHTS = [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 18.8), ('x', 28.025, -17.0, 18.8),
                ('y', 18.65, -26.5, 26.0), ('y', 7.225, -26.5, 26.0)]       # (fixed axis, value, run from, to)
+# strips stay 0.1 m clear of the corridor end walls (the old runs poked 0.045 m through x +-29.5 / y 19.6)
+STAIR_LIGHTS = [(30.5, -19.025, 31.7, -18.875)]            # S7 floor landings (ceiling = slab underside)
 
 
 def build_ceilings_and_lights(B):
@@ -3285,6 +3354,11 @@ def build_ceilings_and_lights(B):
                     x0, x1, y0, y1 = c - 0.075, c + 0.075, m - 0.6, m + 0.6
                 lt.poly([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], 'strip_light', (0, 0, -1))
                 lt.box(x0 - 0.02, y0 - 0.02, z + 0.001, x1 + 0.02, y1 + 0.02, z + 0.004, 'frame')
+        if n < 5:
+            zs = CEIL[n] - 0.005
+            for (x0, y0, x1, y1) in STAIR_LIGHTS:
+                lt.poly([(x0, y0, zs), (x1, y0, zs), (x1, y1, zs), (x0, y1, zs)], 'strip_light', (0, 0, -1))
+                lt.box(x0 - 0.02, y0 - 0.02, zs + 0.001, x1 + 0.02, y1 + 0.02, zs + 0.004, 'frame')
 
 
 

@@ -3,13 +3,21 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
-## State 2026-12-07 ~18:00Z (resumed after the 15:25Z reboot; split research mode since 17:37Z)
+## State 2026-12-07 ~18:25Z (resumed after the 15:25Z reboot; split research mode since 17:37Z)
 
 - Asset on disk: still the r01 draft `847190a3...` (11.65 MB, committed in e1cece0; its fresh-open check is
   `r01/fresh_open_check.json`). NOT the final r01: builder_src has edits not yet built - p2 darker red-brown brick
   (photo sRGB ~118/47/37), p5 E court monitor as a 4-box ring curb outside the glass instead of the solid block (fix
   attempt #1 for the black monitor panes seen in the r01_test4 cut plan; root cause NOT confirmed), render_extra
   matched-view suns.
+- Also in builder_src since 18:00Z (assembled r01 builder 3615 lines; `tools/dry_run.py` OK, NOT built yet; the queued
+  session builds whatever is assembled when its slot starts): p6b lobby remodel per `audit/wetherill_lab/reference_commons.jpg`
+  (marble_dark cladding + piers instead of the oak wainscot, 2-step coffer with cove light strips, 8 glass-cylinder
+  pendants; the new `mat_marble` / `mat_reeded` node code has not run in Blender yet); p6a SE stair S7 from the 2006
+  plan hatch (hole (32.6, -20.075, 36.4, -17.825), walls y -20.175 and x 36.5, door y -18.95 in the x 29.6 corridor end
+  wall, room SEL removed from `rooms_of`; dry-run probe of the S7 box on floors 1-4: only stair/core/partition faces);
+  p6c3 corridor light runs shortened (strips poked 0.045 m through the x +-29.5 / y 19.6 end walls) + S7 landing lights.
+  The SW plan stair stays omitted: its mid-landings would cross the west window column at s 8.9 (y -20.11..-18.61).
 - The r01 build, fresh-open check, probe, monitor gate, render_extra (33 views, scale 0.6, 12 spp) and the official
   sp_render set run in ONE Blender session: `tools/blender_session.py` (writes `r01/session_steps.json`), queued
   17:52Z through run_blender with `--timeout 21600 --wait 28800` (queue ~23 deep, 5 slots). Logs:

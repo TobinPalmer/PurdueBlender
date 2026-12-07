@@ -47,7 +47,7 @@ def rooms_of(n):
             hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
             R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood))
         R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
-        R.append(Room(n, 'SEL%d' % n, (29.675, -20.075, 38.023, -17.825), 'E', islands=False, side_bench='u1'))
+        # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
         for k, (a, b) in enumerate(W_RANGE):
             R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W',
@@ -113,8 +113,10 @@ def build_labs(B):
 CZ = {1: 1.95, 2: 5.85, 3: 9.85, 4: 13.5}
 CORR_CEIL = [(-29.425, -19.925, 29.525, -17.525), (-29.425, -17.525, -27.025, 19.525),
              (26.525, -17.525, 29.525, 19.525), (-27.025, 17.775, 26.525, 19.525), (-27.025, 5.825, 26.525, 8.625)]
-CORR_LIGHTS = [('y', -18.725, -29.0, 29.1), ('x', -28.225, -17.0, 19.1), ('x', 28.025, -17.0, 19.1),
+CORR_LIGHTS = [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 18.8), ('x', 28.025, -17.0, 18.8),
                ('y', 18.65, -26.5, 26.0), ('y', 7.225, -26.5, 26.0)]       # (fixed axis, value, run from, to)
+# strips stay 0.1 m clear of the corridor end walls (the old runs poked 0.045 m through x +-29.5 / y 19.6)
+STAIR_LIGHTS = [(30.5, -19.025, 31.7, -18.875)]            # S7 floor landings (ceiling = slab underside)
 
 
 def build_ceilings_and_lights(B):
@@ -137,6 +139,11 @@ def build_ceilings_and_lights(B):
                     x0, x1, y0, y1 = c - 0.075, c + 0.075, m - 0.6, m + 0.6
                 lt.poly([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], 'strip_light', (0, 0, -1))
                 lt.box(x0 - 0.02, y0 - 0.02, z + 0.001, x1 + 0.02, y1 + 0.02, z + 0.004, 'frame')
+        if n < 5:
+            zs = CEIL[n] - 0.005
+            for (x0, y0, x1, y1) in STAIR_LIGHTS:
+                lt.poly([(x0, y0, zs), (x1, y0, zs), (x1, y1, zs), (x0, y1, zs)], 'strip_light', (0, 0, -1))
+                lt.box(x0 - 0.02, y0 - 0.02, zs + 0.001, x1 + 0.02, y1 + 0.02, zs + 0.004, 'frame')
 
 
 

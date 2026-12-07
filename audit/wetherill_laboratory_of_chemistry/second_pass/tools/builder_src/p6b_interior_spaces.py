@@ -7,7 +7,59 @@
 # Plan outlines are evidence (BCCE 2006 2nd-floor plan); the fit-out is an ESTIMATE (interior_layout.md).
 # ----------------------------------------------------------------------------------------------
 
+def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
+    """Polished veined stone: distorted wave bands; the band troughs give thin light veins."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c1, rough)
+    uv = _uv(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'BANDS'
+    w.bands_direction = 'DIAGONAL'
+    _set(w, 'Scale', vscale)
+    _set(w, 'Distortion', distortion)
+    _set(w, 'Detail', 6.0)
+    _set(w, 'Detail Scale', 1.4)
+    nt.links.new(uv, w.inputs['Vector'])
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    els = r.color_ramp.elements
+    els[0].position, els[0].color = 0.0, _rgba(vein)
+    els[1].position, els[1].color = 0.012, _rgba(c1)
+    for pos, c in ((0.35, c0), (0.75, c1), (1.0, c0)):
+        e = els.new(pos)
+        e.color = _rgba(c)
+    nt.links.new(w.outputs['Fac'], r.inputs['Fac'])
+    nt.links.new(r.outputs['Color'], b.inputs['Base Color'])
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_reeded(name, color, rough=0.35, scale=15.0):
+    """Translucent reeded (horizontally ribbed) glass: rough transmission plus a banded bump."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, color, rough)
+    _set(b, ('Transmission Weight', 'Transmission'), 0.9)
+    _set(b, 'IOR', 1.45)
+    uv = _uv(nt)
+    w = nt.nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'BANDS'
+    w.bands_direction = 'Y'
+    _set(w, 'Scale', scale)
+    _set(w, 'Distortion', 0.0)
+    nt.links.new(uv, w.inputs['Vector'])
+    _bump(nt, b, w.outputs['Fac'], 0.3, 0.003)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
 MATDEF['display'] = lambda n: mat_emit(n, (0.32, 0.52, 0.75), 1.0)
+# Leighty Commons / lobby finishes read from audit/wetherill_lab/reference_commons.jpg (2014 Commons photo):
+# dark burgundy veined stone piers and bands, white stepped ceiling with warm cove light, glass cylinder
+# pendants, stone-topped study counter with a reeded glass divider on steel posts
+MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.13, 0.035, 0.03), (0.27, 0.085, 0.07), (0.60, 0.52, 0.50))
+MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.82, 0.85, 0.86))
+MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.84, 0.62), 5.0)
+MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.92, 0.78), 4.0)
+MATDEF['counter_stone'] = lambda n: mat_stone(n, (0.58, 0.52, 0.42), (0.68, 0.62, 0.51), 0.35, 6.0, 0.01)
 MATDEF['carpet'] = lambda n: mat_plain(n, (0.17, 0.12, 0.11), 0.95, noise=0.08)
 MATDEF['label_white'] = lambda n: mat_plain(n, (0.85, 0.85, 0.82), 0.5)
 
@@ -103,7 +155,8 @@ def build_lobby(B):
             for dy in (-0.09, 0.09):
                 lb.box(xm + dx - 0.015, SCREEN_Y + dy - 0.015, VEST_Z + 0.85, xm + dx + 0.015,
                        SCREEN_Y + dy + 0.015, VEST_Z + 1.75, 'steel')
-    # lobby side walls: double height, oak wainscot on the lobby side, doors and a window on the 2nd floor
+    # lobby side walls: double height, doors and a window on the 2nd floor; dark veined stone cladding on
+    # the lobby faces and full-height stone piers at the ends of the void (Commons photo)
     for s in (-1, 1):
         ents = [D(-22.5)]
         if s > 0:
@@ -111,25 +164,37 @@ def build_lobby(B):
         thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
         x0 = s * W
-        lb.box(x0, y_in, FFL[1], x0 - s * 0.02, -20.075, 2.3, 'wood_panel')
-        lb.box(x0, y_in, 2.3, x0 - s * 0.035, -20.075, 2.36, 'oak')
-    # bronze dedication plaque and directory board on the vestibule walls
-    lb.box(-W, -29.6, 1.9, -W + 0.03, -28.4, 2.7, 'bronze')
-    lb.box(W - 0.03, -29.8, 1.6, W, -28.2, 2.8, 'wood_panel')
-    # recessed ceiling lights over the double-height entrance volume (ceiling = underside of the 3rd floor)
+        lb.box(x0, y_in, FFL[1], x0 - s * 0.03, LOBBY_TOP, FFL[2] + 0.5, 'marble_dark')
+        lb.box(x0, LOBBY_TOP, FFL[1], x0 - s * 0.03, -20.075, CEIL[1], 'marble_dark')
+        for (ya, yb) in ((y_in, y_in + 0.6), (-24.0, -23.4)):
+            lb.box(x0, ya, FFL[1], x0 - s * 0.09, yb, CEIL[2] - 0.5, 'marble_dark')
+    # bronze dedication plaque and directory board on the vestibule walls (proud of the stone cladding)
+    lb.box(-W + 0.03, -29.6, 1.9, -W + 0.05, -28.4, 2.7, 'bronze')
+    lb.box(W - 0.05, -29.8, 1.6, W - 0.03, -28.2, 2.8, 'wood_panel')
+    # stepped white ceiling over the entrance volume (two 0.25 m steps) with warm cove-light lines
     lt = B('WTHR2_Lobby_Lights')
-    zc = CEIL[2] - 0.01
-    for x in (-2.8, 2.8):
-        for y in (-29.3, -25.9, -22.5):
-            lt.box(x - 0.5, y - 0.5, zc - 0.03, x + 0.5, y + 0.5, zc, 'frame')
-            lt.poly([(x - 0.45, y - 0.45, zc - 0.035), (x + 0.45, y - 0.45, zc - 0.035), (x + 0.45, y + 0.45, zc - 0.035),
-                     (x - 0.45, y + 0.45, zc - 0.035)], 'lobby_light', (0, 0, -1))
-    # bronze wall sconces on the side walls above the oak wainscot (warm uplight)
-    for s in (-1, 1):
-        for y in (-29.0, -25.2):
-            xw = s * W
-            lt.box(min(xw, xw - s * 0.14), y - 0.16, 3.2, max(xw, xw - s * 0.14), y + 0.16, 3.26, 'bronze')
-            lt.box(min(xw, xw - s * 0.12), y - 0.13, 3.26, max(xw, xw - s * 0.12), y + 0.13, 3.27, 'lobby_light')
+    cf = B('WTHR2_Lobby_Coffer')
+    zc = CEIL[2] - 0.005
+    xa, xb, ya, yb = -W, W, y_in, -20.075
+    for k, (inset, dz) in enumerate(((0.0, 0.50), (0.75, 0.25))):
+        x0, x1, y0, y1 = xa + inset, xb - inset, ya + inset, yb - inset
+        w = 0.75
+        for (bx0, by0, bx1, by1) in ((x0, y0, x1, y0 + w), (x0, y1 - w, x1, y1), (x0, y0 + w, x0 + w, y1 - w),
+                                     (x1 - w, y0 + w, x1, y1 - w)):
+            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling')
+        zl = zc - dz + 0.02
+        xi0, xi1, yi0, yi1 = x0 + w + 0.005, x1 - w - 0.005, y0 + w + 0.005, y1 - w - 0.005
+        lt.poly([(xi0, yi0, zl), (xi1, yi0, zl), (xi1, yi0, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (0, 1, 0))
+        lt.poly([(xi0, yi1, zl), (xi1, yi1, zl), (xi1, yi1, zl + 0.05), (xi0, yi1, zl + 0.05)], 'cove_light', (0, -1, 0))
+        lt.poly([(xi0, yi0, zl), (xi0, yi1, zl), (xi0, yi1, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (1, 0, 0))
+        lt.poly([(xi1, yi0, zl), (xi1, yi1, zl), (xi1, yi1, zl + 0.05), (xi1, yi0, zl + 0.05)], 'cove_light', (-1, 0, 0))
+    # glass cylinder pendants on long stems around the sculpture (hung from the central ceiling field)
+    for x in (-3.0, 3.0):
+        for y in (-28.6, -26.3, -24.0, -21.8):
+            lt.cyl(x, y, 5.0, zc, 0.006, 'steel', 6)
+            lt.cyl(x, y, 4.62, 4.66, 0.075, 'steel', 12)
+            lt.cyl(x, y, 4.66, 5.0, 0.07, 'pendant_glow', 12)
+            lt.cyl(x, y, 5.0, 5.03, 0.075, 'steel', 12)
 
 
 # ---------------------------------------------------------------------------------------------- WTHR 200
