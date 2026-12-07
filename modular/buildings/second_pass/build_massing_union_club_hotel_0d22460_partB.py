@@ -94,7 +94,7 @@ def build(A, L):
     for zb, h in FLOORS:
         L.win(W, 14.16, 46.0, zb, 0.75, h, mull=(1, 1), transom=tr(h))
     pairs(L, W, [(14.16, y) for y in (50.45, 56.43, 62.50, 68.68)])
-    pairs(L, W, [(23.0, 40.85)])
+    pairs(L, W, [(23.08, 40.85)])                             # research 9e109186 A9(5)
     W.build()
     # NE front-gable bay (research 9d4b8125: y 71.89-76.95 at x 31.00, pair 74.22); the wing
     # stops at 76.93 to avoid a coplanar overlap with the MidBlock north face (76.95)
