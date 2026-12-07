@@ -6,14 +6,25 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **Paused 15:09Z (coordinator pause request, laptop restart).** Asset on disk = r01 `604fd8fde85f…` (unchanged).
+  Primary reviewer r01 (conversation 2a86e00d-b0ba-4fe3-af30-858f30e8aeb5) was told to pause; its `review_r01/` and
+  cache folder are partial. On resume: send_message that reviewer to resume (it must re-run any killed Blender job; if it
+  cannot, start a fresh independent reviewer on the same SHA). Uncommitted-then-committed WIP for r02: ground builder
+  (SE end-bay -y face skipped, north-wing band bottoms staggered), new `tools/cutaways.py`, make_revision `--cutaways`.
+  None of these has been built or run yet. No Blender job of mine was running.
+
 - Baseline r00 `6b9b873d0f82…` (first pass, 8.1). Baseline renders: `baseline_next30/`.
-- Research: `research/` (reference_index.json, coverage_matrix.md, evidence_notes.md), `opening_schedule.md`,
-  `discrepancy_checklist.md` (18 rows), `viewpoint_log.json`, dossier README second-pass section.
+- Research: `reference_index.json`, `coverage_matrix.md` (both in this folder), `research/evidence_notes.md`,
+  `opening_schedule.md`, `discrepancy_checklist.md` (18 rows), `viewpoint_log.json`, dossier README second-pass section
+  (`research/second_pass/buildings/math_sciences/`).
 - **r01** built: SHA-256 `604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77`, 580 objects, inside the
   manifest bounds, cache copy `cache/math_sciences/assets/r01_604fd8fde85f.blend`. Change log: `change_log.md`.
-- r01 revision folder: being produced by `tools/make_revision.py r01 --prev baseline_next30 --coplanar <cache json>`
-  (one Blender slot via `tools/multi_run.py`: fresh-open, 13 official views, close-ups, coplanar audit).
-- Reviews: none yet.
+- r01 revision folder `r01/` complete (MAKE_REV_OK; 13 views, close-ups, comparisons, fresh-open); committed 5863df0.
+  Coplanar audit `cache/math_sciences/coplanar_r01.json`: remaining visible-risk pairs = SE end-bay -y face vs
+  Tower_Precast_White at y -27.05, north-wing band corner bottoms z 5.35 (fix in r02). Lecture hall 175 seen through
+  the west storefront is bright (possible blow-out) - consider dimming in r02.
+- Reviews: primary reviewer r01 started ~15:05Z (folder `review_r01/`, reviewer conversation
+  2a86e00d-b0ba-4fe3-af30-858f30e8aeb5). Do NOT rebuild the asset until its result.json is written.
 
 ## How to rebuild / render
 

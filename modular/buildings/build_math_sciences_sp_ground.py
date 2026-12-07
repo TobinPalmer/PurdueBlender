@@ -75,7 +75,7 @@ def build_ground():
     # corridor x -4.30..CB_W was open to the north at y 11.9..13.35 and read as a black doorway in NW views)
     # (+y skipped: it was coplanar with the tower's white end face at y 13.35 and rendered black - not a void)
     g.box(W, SZ_W, CB_W + 0.15, 11.9, SZ_N, 0.0, 2.95, skip=("-z", "+y"))
-    g.box(W, 16.10, SZ_E, -27.05, -20.2, 0.0, 4.40, skip=("-z",))
+    g.box(W, 16.10, SZ_E, -27.05, -20.2, 0.0, 4.40, skip=("-z", "-y"))  # r02: -y coplanar with the tower face y -27.05
     g.box(W, 16.10, SZ_E, 12.0, SZ_N, 0.0, 2.95, skip=("-z", "+y"))  # +y coplanar with the tower end face
     g.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
     g.box(W, CB_E, 17.87, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
@@ -140,7 +140,7 @@ def build_ground():
     for i in range(len(nw)):
         A, B = nw[i], nw[(i + 1) % len(nw)]
         Fq = Facade(A, B)
-        Fq.slab(g, W, 0.0, Fq.L, 5.35, 5.92 + 0.004 * (i % 3), -0.0, 0.30)  # corner overlaps: distinct tops
+        Fq.slab(g, W, 0.0, Fq.L, 5.35 + 0.004 * (i % 3), 5.92 + 0.004 * (i % 3), -0.0, 0.30)  # corner overlaps: distinct tops/bottoms (r02)
         Fq.rect(g, M["spandrel"], 0.0, Fq.L, 4.80, 5.35, depth=0.0)
         Fq.rect(g, W, 0.0, Fq.L, 4.35, 4.80, depth=0.0)
         k = 1
