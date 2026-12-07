@@ -16,7 +16,17 @@
   "phase": "review",
   "current_revision": "r01",
   "current_asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
-  "reviews": [],
+  "reviews": [
+    {
+      "revision": "r01",
+      "type": "primary",
+      "asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
+      "reviewer_conversation_id": "e5663b36-7288-4c4d-9931-c93399e5cb48",
+      "started_at": "2026-12-07T23:30:00Z",
+      "result": "audit/wetherill_laboratory_of_chemistry/second_pass/review_r01/result.json",
+      "state": "running"
+    }
+  ],
   "best_score": 0.0,
   "best_interior_score": 0.0,
   "accepted": false,
@@ -25,6 +35,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review next. r02 builder work in progress (WTHR 200 rebuild C1, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH REQUEST 11 open.",
-  "updated_at": "2026-12-08T00:50:00Z"
+  "notes": "r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
+  "updated_at": "2026-12-07T23:45:00Z"
 }

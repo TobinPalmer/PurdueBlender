@@ -10,24 +10,48 @@
 # sources/registrar_seating_wthr200.jpg (places per row: 7|10|7 on rows B-O and S-U; A 7|6|7 with two
 # wheelchair places; P 7|P8, 4 wheelchair places, P9|7; Q 7|-|7; R 4|-|4 on the wall side; V 6|8|6;
 # 394 main floor + 92 balcony = 486 stations).
-# ESTIMATES (deviations.md B6): arc centre H_CY, row pitch 0.82, seat width 0.62, even risers, balcony
-# rows stepping DOWN from the rear aisle at FFL3 (the doors are at the back), booth height, ceiling 10.2.
+# ESTIMATES (deviations.md B6): row-arc sags and pitch read from the grid sheet, seat width 0.62, even risers,
+# balcony rows stepping DOWN from the rear aisle at FFL3 (the doors are at the back), booth height, ceiling 10.2.
 
-H_R0, H_PITCH, H_NROW = 35.6, 0.82, 18          # row A front radius about (0, H_CY); row pitch; rows A-R
+# Row edges are arcs through (0, y_mid) and (+-9.5, y_mid + sag). Read on the calibrated grid of
+# sources/wthr_200_and_court_rooms_grid.jpg (RR11(b), my 1.6x crop): row A front y -0.68 at x 0 / +0.9 at the
+# walls, last riser -14.5 / -12.4, so the rear rows curve MORE than the front ones (not concentric).
+H_Y0, H_PITCH, H_NROW = -0.65, 0.813, 18        # row A front at x = 0; row pitch at x = 0; rows A-R
+H_SAG = (1.6, 2.1)                              # sag at the side walls of the row A front / row R front
 H_SEAT = 0.62                                   # seat width, centre to centre
 H_SECT = ((-8.59, -4.25, 7), (-3.10, 3.10, 10), (4.25, 8.59, 7))   # west | centre | east: x0, x1, places
 H_CEIL = 10.2                                   # plaster ceiling (interior_layout.md:88: 10.0-10.4)
-BAL_R = (47.1, 47.3, 48.25, 49.2, 50.15, 51.1)  # parapet N face; fronts of rows S, T, U, V and rear aisle
+# Balcony 300: concentric arcs; parapet N face at y -13.0 (x 0) / -11.6 (walls): the same grid gives
+# -13.4 / -12.0, the research lead -12.4 / -10.8 (RESEARCH ANSWER 11(b)); 0.9 m rows S-V, rear aisle behind V.
+BAL_C = -13.0 + (9.5 ** 2 + 1.4 ** 2) / 2.8     # common centre y of the balcony arcs (sag 1.4 at the parapet)
+BAL_R = tuple((BAL_C + 13.0 + d, BAL_C) for d in (0.0, 0.2, 1.1, 2.0, 2.9, 3.8))  # parapet N face; S, T, U, V, aisle
 BAL_Z = (5.0, 5.4, 5.8, 6.2, FFL[3])            # tread tops S, T, U, V and the rear aisle (= FFL3 doors)
 BAL_PAR = (4.55, 5.85)                          # balcony parapet bottom / top (oak cap above)
-BOOTH = (-1.2, -14.4, 1.2)                      # booth 200A: x0, north face, x1 (back on the south wall)
+BOOTH = (-1.6, -14.3, 1.6)                      # booth 200A: x0, north face, x1 (RR11(b): x -1.6..1.6, y -16.6..-14.2)
 H_SEG = 24                                      # plan segments across the hall for the curved tiers
 H_ROWNAMES = 'ABCDEFGHIJKLMNOPQR'
 
 
-def arc_y(R, x):
-    """y of the arc of radius R about (0, H_CY) at x (the rows curve round the lecture bench)."""
-    return H_CY - math.sqrt(R * R - x * x)
+def row_arc(ym, sag, half=9.5):
+    """(radius, centre y) of the arc through (0, ym) and (+-half, ym + sag)."""
+    R = (half * half + sag * sag) / (2.0 * sag)
+    return (R, ym + R)
+
+
+def hall_edge(k):
+    """Front edge of main-floor row k (0 = A ... 17 = R); k may be fractional."""
+    t = k / float(H_NROW - 1)
+    return row_arc(H_Y0 - H_PITCH * k, H_SAG[0] + (H_SAG[1] - H_SAG[0]) * t)
+
+
+def arc_off(Rc, d):
+    """The parallel arc d metres further from the centre (south)."""
+    return (Rc[0] + d, Rc[1])
+
+
+def arc_y(Rc, x):
+    """y at x of the arc Rc = (radius, centre y); the rows curve round the lecture bench."""
+    return Rc[1] - math.sqrt(Rc[0] * Rc[0] - x * x)
 
 
 def hall_row_z(i):
@@ -52,10 +76,11 @@ def hall_places(row, sec):
     return [(j, True) for j in range(n)]
 
 
-def lecture_place(st, x, R, z, chair):
+def lecture_place(st, x, Rc, z, chair):
     """Continuous writing desk at the row front with a fixed upholstered seat behind it (v grows backwards)."""
-    fy = arc_y(R, x)
-    b = (x / R, (fy - H_CY) / R)
+    fy = arc_y(Rc, x)
+    R = Rc[0]
+    b = (x / R, (fy - Rc[1]) / R)
     t = (-b[1], b[0])
     hd = H_SEAT / 2.0 / max(0.5, -b[1]) + 0.003                     # desks close up along the curve
     pbox(st, x, fy, t, b, -hd, hd, 0.04, 0.30, z + 0.70, z + 0.73, 'oak')
@@ -103,15 +128,15 @@ def build_hall200(B):
     for i in range(H_NROW):
         z = hall_row_z(i)
         zq = FFL[1] if i == 0 else hall_row_z(i - 1)
-        Rf = H_R0 + i * H_PITCH
+        Rf = hall_edge(i)
         last = i == H_NROW - 1                                                  # row R runs to the wall
-        arc_band(tf, xs, Rf, None if last else Rf + H_PITCH, z, 'carpet', (0, 0, 1), y0)
+        arc_band(tf, xs, Rf, None if last else hall_edge(i + 1), z, 'carpet', (0, 0, 1), y0)
         arc_wall(tf, xs, Rf, zq, z, 'wood_panel', (0, 1, 0))
     # seating: 18 main-floor rows and 4 balcony rows, three sections, places per the registrar chart
     st = B('WTHR2_Hall200_Seating')
     n_ch = 0
     for i in range(H_NROW):
-        n_ch += hall_seat_row(st, H_ROWNAMES[i], H_R0 + i * H_PITCH, hall_row_z(i))
+        n_ch += hall_seat_row(st, H_ROWNAMES[i], hall_edge(i), hall_row_z(i))
     for k in range(4):
         n_ch += hall_seat_row(st, 'STUV'[k], BAL_R[k + 1], BAL_Z[k])
     print('WTHR 200 fixed seats:', n_ch, '+ 6 wheelchair places (registrar chart: 486 stations)')
@@ -163,12 +188,13 @@ def build_hall200(B):
     arc_wall(bl, xs, BAL_R[0], p0, p1, 'wood_panel', (0, 1, 0))
     arc_wall(bl, xs, BAL_R[1], p0, p1, 'plaster', (0, -1, 0))
     arc_band(bl, xs, BAL_R[0], BAL_R[1], p0, 'plaster', (0, 0, -1))
-    arc_band(bl, xs, BAL_R[0] - 0.03, BAL_R[1] + 0.03, p1 + 0.05, 'oak', (0, 0, 1))
-    arc_band(bl, xs, BAL_R[0] - 0.03, BAL_R[1] + 0.03, p1, 'oak', (0, 0, -1))
-    arc_wall(bl, xs, BAL_R[0] - 0.03, p1, p1 + 0.05, 'oak', (0, 1, 0))
-    arc_wall(bl, xs, BAL_R[1] + 0.03, p1, p1 + 0.05, 'oak', (0, -1, 0))
-    arc_wall(bl, xs, BAL_R[0] - 0.005, p0, p0 + 0.08, 'oak', (0, 1, 0))           # base rail of the parapet
-    for (Rl, zl) in ((0.5 * (BAL_R[2] + BAL_R[3]), BAL_Z[1] - 0.30), (0.5 * (BAL_R[4] + BAL_R[5]), BAL_Z[3] - 0.30)):
+    ca, cb = arc_off(BAL_R[0], -0.03), arc_off(BAL_R[1], 0.03)
+    arc_band(bl, xs, ca, cb, p1 + 0.05, 'oak', (0, 0, 1))
+    arc_band(bl, xs, ca, cb, p1, 'oak', (0, 0, -1))
+    arc_wall(bl, xs, ca, p1, p1 + 0.05, 'oak', (0, 1, 0))
+    arc_wall(bl, xs, cb, p1, p1 + 0.05, 'oak', (0, -1, 0))
+    arc_wall(bl, xs, arc_off(BAL_R[0], -0.005), p0, p0 + 0.08, 'oak', (0, 1, 0))  # base rail of the parapet
+    for (Rl, zl) in ((arc_off(BAL_R[2], 0.45), BAL_Z[1] - 0.30), (arc_off(BAL_R[4], 0.45), BAL_Z[3] - 0.30)):
         for x in (-6.4, -2.1, 2.1, 6.4):
             bl.cyl(x, arc_y(Rl, x), zl - 0.02, zl - 0.002, 0.11, 'light_panel', 12)  # soffit downlights
     # plaster ceiling with light panels (interior_layout.md:88; the court roof deck is at 11.3)

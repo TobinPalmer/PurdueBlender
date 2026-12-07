@@ -9,7 +9,7 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, 12,674,201 bytes = 12.09 MiB, compressed; 239 objects,
   222 meshes, 379,413 faces, 668,064 verts, 87 materials, no libraries or file images; build log
   `cache/.../session_r01_blender.log` lines 57-60). Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01_7d83dc5062c5.blend`
-  (same SHA, checked 2026-12-08 00:4xZ).
+  (same SHA, checked 2026-12-07 23:27Z).
 - **Builder:** the frozen copy `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass_r01.py`
   (181,024 bytes). The session ran the main builder `build_..._second_pass.py` as committed in c26aa3e0, which is
   byte-identical to `_r01.py` (same length and SHA, checked against `git show c26aa3e0:...`); the main file has since
