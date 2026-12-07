@@ -16,6 +16,12 @@ What it does:
   5. resets scene.render.filepath to '//', saves compressed, writes a JSON report.
 All new objects are named "Peirce2 ..." and parented to AssetRoot_peirce_hall (identity).
 Local frame: X east, Y north, Z up, metres.
+
+r02 (review_r01 findings 1-8): north-east middle row glazed (SC-SV); brick mortar narrower and darker, brick redder
+(P1 wall average); wing south face = plain party wall (LiDAR); notch and main-south bays moved to the aerial
+measurements; roof units completed (LiDAR + aerial); projection lowered to its LiDAR height (roof 10.9, edge 11.0, the
+main south parapet continues behind it) with a pale finish (aerial white band, no window marks); darker warm roof
+membrane (aerial); north service door rebuilt to PS-SIGN (broad white surround, louvred white upper panel, head 2.05).
 """
 import bpy
 import bmesh
@@ -159,7 +165,7 @@ def brick_material(name, c1, c2, mortar, bump=0.35):
     _setin(b, "Color2", (c2[0], c2[1], c2[2], 1.0))
     _setin(b, "Mortar", (mortar[0], mortar[1], mortar[2], 1.0))
     _setin(b, "Scale", 1.0)
-    _setin(b, "Mortar Size", 0.0095)
+    _setin(b, "Mortar Size", 0.005)     # r02: 10 mm joints (mortar 19 % of the wall, was 34 %: P1 wall average)
     _setin(b, "Mortar Smooth", 0.15)
     _setin(b, "Bias", 0.0)
     _setin(b, "Brick Width", 0.2127)
@@ -218,17 +224,18 @@ def glass_material(name, tint=(0.78, 0.82, 0.82)):
     return m
 
 
-# colours are linear RGB; brick from P1 sunlit medians (sRGB ~166/103/88 -> linear 0.37/0.135/0.095), scaled
-# to an albedo (x0.75); samples in audit/peirce_hall/second_pass/evidence/p1/p1_colour_samples.json
-BRICK_C1 = (0.270, 0.098, 0.070)
-BRICK_C2 = (0.315, 0.118, 0.082)
-MORTAR = (0.40, 0.37, 0.33)
+# colours are linear RGB. r02 (review_r01 finding 2): wall average tuned to P1 (patch medians sRGB 163/97/83 and
+# 171/103/82): 0.81 * brick * 0.93 (tone noise) + 0.19 * mortar * 0.93 = linear (0.35, 0.125, 0.088) = sRGB (160, 100, 85)
+BRICK_C1 = (0.355, 0.090, 0.053)
+BRICK_C2 = (0.413, 0.108, 0.064)
+MORTAR = (0.32, 0.29, 0.25)
 brick_material("Peirce2 brick", BRICK_C1, BRICK_C2, MORTAR)
 principled("Peirce2 limestone", (0.64, 0.60, 0.52), rough=0.75, spec=0.35)
 principled("Peirce2 window frame white", (0.80, 0.80, 0.78), rough=0.45)
 glass_material("Peirce2 glass")
 principled("Peirce2 blind", (0.78, 0.76, 0.70), rough=0.7, spec=0.3)
-principled("Peirce2 roof membrane", (0.22, 0.22, 0.23), rough=0.9, spec=0.3)
+principled("Peirce2 roof membrane", (0.155, 0.150, 0.127), rough=0.9, spec=0.3)   # aerial median sRGB ~110/108/100
+principled("Peirce2 pale panel", (0.58, 0.56, 0.51), rough=0.8, spec=0.3)          # projection finish (aerial white band)
 principled("Peirce2 metal grey", (0.40, 0.41, 0.42), rough=0.45, metal=0.5)
 principled("Peirce2 louvre grey", (0.50, 0.51, 0.52), rough=0.55, metal=0.2)   # P1: light-grey screen
 principled("Peirce2 door dark", (0.04, 0.04, 0.045), rough=0.5)
@@ -490,18 +497,19 @@ def louvre_strips(face, acc, a0, a1, z0, z1, pitch=0.10, depth=0.08, rise=0.06, 
         acc.poly(p, mat, (o[0], o[1], 1.0))
 
 
-def door_with_louvre(face, acc, ac, w, z_door, z_top):
+def door_with_louvre(face, acc, ac, w, z_top, z_split=0.95):
+    """r02, PS-SIGN full-resolution crop: head level with the window heads (~2.05 m), a broad white surround, a white
+    panel with a louvre over the upper half, dark below (~0.95 m)."""
     a0, a1 = ac - w / 2, ac + w / 2
     W = "Peirce2 window frame white"
-    face.lbox(acc, a0 + FW, a1 - FW, z_top - FW, z_top, FD0, FD1, W)
-    face.lbox(acc, a0, a0 + FW, 0.0, z_top, FD0, FD1, W)
-    face.lbox(acc, a1 - FW, a1, 0.0, z_top, FD0, FD1, W)
-    face.lbox(acc, a0 + FW, a1 - FW, z_door, z_door + FW, FD0, FD1, W)          # transom bar
-    face.lbox(acc, a0 + FW, a1 - FW, 0.0, z_door, FD0 + 0.03, FD1, "Peirce2 door dark")
-    face.lbox(acc, a0 + FW + 0.06, a1 - FW - 0.06, 0.95, 1.05, FD0 + 0.015, FD0 + 0.03, "Peirce2 metal grey")  # push bar
-    louvre_strips(face, acc, a0 + FW, a1 - FW, z_door + FW, z_top - FW, pitch=0.08, depth=0.07, rise=0.05,
-                  d0=FD0, mat=W)
-    face.lquad(acc, a0 + FW, a1 - FW, z_door + FW, z_top - FW, FD1, "Peirce2 enclosure dark", True)
+    S = 0.10                                                                     # surround width
+    face.lbox(acc, a0 + S, a1 - S, z_top - S, z_top, FD0 - 0.06, FD1, W)        # head between the jambs
+    face.lbox(acc, a0, a0 + S, 0.0, z_top, FD0 - 0.06, FD1, W)                  # jambs
+    face.lbox(acc, a1 - S, a1, 0.0, z_top, FD0 - 0.06, FD1, W)
+    face.lbox(acc, a0 + S, a1 - S, z_split, z_top - S, FD0 + 0.01, FD1 + 0.02, W)  # white upper panel
+    louvre_strips(face, acc, a0 + S + 0.07, a1 - S - 0.07, 1.25, z_top - S - 0.10, pitch=0.06, depth=0.04,
+                  rise=0.035, d0=FD0 - 0.02, mat=W)
+    face.lbox(acc, a0 + S, a1 - S, 0.0, z_split, FD0 + 0.04, FD1 + 0.02, "Peirce2 door dark")
 
 
 def bar(acc, p0, p1, r, mat):
@@ -536,10 +544,14 @@ PITCH = 1.54            # P1 bay pitch inside a group
 BASE_H = 0.62           # P1 pale base band (window sills sit inside it)
 
 ROWS = {                # (z0, z1, depth) of the wall opening
-    "dh_g": (0.20, 2.00, T), "dh_g_louvre": (0.20, 2.00, T), "door": (0.0, 2.60, T),
+    "dh_g": (0.20, 2.00, T), "dh_g_louvre": (0.20, 2.00, T),
+    "door": (0.0, 2.05, T),             # r02: PS-SIGN head level with the window heads
     "blind": (3.70, 6.60, 0.10), "blind_s": (4.60, 6.60, 0.10),
-    "dh_m": (4.00, 6.60, T), "dh_t": (8.40, 10.00, T),
+    "dh_m": (3.85, 6.60, T),            # r02: SC-SV middle/top height ratio ~1.76; sill 3.85 keeps the glass above the 3.95 floor
+    "dh_t": (8.40, 10.00, T),
 }
+DOOR_W = 1.10           # r02: PS-SIGN white surround ~1.15 m wide
+PROJ_TOP, PROJ_COP, PROJ_ROOF = 10.85, 11.00, 10.90   # r02 LiDAR: projection edge max 10.98-11.00, inner roof 10.90-10.93
 
 FACES = {
     "N": Face("N", "x", 12.71, +1, -19.65, 19.63),
@@ -547,20 +559,22 @@ FACES = {
     "NotchN": Face("NotchN", "x", -6.50, -1, 3.74 - T, 19.63),
     "WingE": Face("WingE", "y", 3.74, +1, -12.71, -6.50 + T),
     "WingS": Face("WingS", "x", -12.71, -1, -3.50, 3.74),
-    "WingW": Face("WingW", "y", -3.50, -1, -12.71, -9.00 + T),
-    "ProjS": Face("ProjS", "x", -9.00, -1, -10.00, -3.50 + T),
-    "ProjW": Face("ProjW", "y", -10.00, -1, -9.00, -7.00 + T),
-    "MainS": Face("MainS", "x", -7.00, -1, -19.65, -10.00 + T),
+    "WingW": Face("WingW", "y", -3.50, -1, -12.71, -7.00 + T),     # r02: runs on behind the projection (parapet above it)
+    "ProjS": Face("ProjS", "x", -9.00, -1, -10.00, -3.50, z1=PROJ_TOP),
+    "ProjW": Face("ProjW", "y", -10.00, -1, -9.00, -7.00, z1=PROJ_TOP),
+    "MainS": Face("MainS", "x", -7.00, -1, -19.65, -3.50 + T),      # r02: LiDAR parapet line 11.2-11.3 behind the projection
     "W": Face("W", "y", -19.65, -1, -7.00, 12.71),
 }
 # ends that are concave corners were extended by T (inner faces close); convex ends get the coping overhang
-CONCAVE = {"NotchN": (True, False), "WingE": (False, True), "WingW": (False, True), "ProjS": (False, True),
-           "ProjW": (False, True), "MainS": (False, True)}
+CONCAVE = {"NotchN": (True, False), "WingE": (False, True), "WingW": (False, True), "ProjS": (False, False),
+           "ProjW": (False, False), "MainS": (False, True)}   # r02: ProjS / ProjW end flush on the WingW / MainS faces
 IN_LOW_ZONE = {"WingW", "ProjS", "ProjW", "MainS"}   # lower 3.1 m of these faces is inside the low enclosure
+NO_BAND = {"WingS"}     # r02: party wall with the CL50 mass (LiDAR 11.0 continues south): plain brick, no base course
+FACE_MAT = {"ProjS": "Peirce2 pale panel", "ProjW": "Peirce2 pale panel"}   # r02: aerial white band, no window marks
 # base band ends (start, end extension): at convex corners the x-axis face runs 3 cm past the corner so the corner
 # is closed; at concave corners the band stops at the other wall's outer face (r01: band ends buried in the walls
 # left same-facing coincident faces)
-BAND_EXT = {"N": (0.03, 0.03), "NotchN": (-T, 0.03), "WingS": (0.0, 0.03), "WingE": (0.0, -(T + 0.03))}
+BAND_EXT = {"N": (0.03, 0.03), "NotchN": (-T, 0.03), "WingE": (0.0, -(T + 0.03))}
 
 
 def group(c, n=3, p=PITCH):
@@ -573,28 +587,30 @@ for gi, gc in enumerate((8.7, 3.2, -2.35)):                       # west: P1
         SCHED.append(("W", b, "dh_g_louvre" if abs(b - 7.16) < 0.05 else "dh_g", "P1"))
         SCHED.append(("W", b, "blind_s" if gi == 2 else "blind", "P1"))
         SCHED.append(("W", b, "dh_t", "P1"))
-for gc, p, tag in ((-15.0, 1.5, "PS-SIGN"), (-9.5, PITCH, "E:PS-SIGN"), (9.5, PITCH, "SC-SV"), (15.3, PITCH, "SC-SV")):
-    for b in group(gc, 3, p):                                      # north
-        SCHED.append(("N", b, "door" if abs(b + 16.5) < 0.05 else "dh_g", tag))
-        SCHED.append(("N", b, "blind", tag))
+# r02: NW group 0.15 m nearer the corner (PS-SIGN corner distance ~3.0 m), door in its first bay; the SC-SV groups get
+# glazed middle-row windows of the east-face type (review_r01 finding 1)
+for gc, p, tag in ((-15.15, 1.5, "PS-SIGN"), (-9.5, PITCH, "E:PS-SIGN"), (9.5, PITCH, "SC-SV"), (15.3, PITCH, "SC-SV")):
+    for i, b in enumerate(group(gc, 3, p)):                        # north
+        SCHED.append(("N", b, "door" if (tag == "PS-SIGN" and i == 0) else "dh_g", tag))
+        SCHED.append(("N", b, "dh_m" if tag == "SC-SV" else "blind", tag))
         SCHED.append(("N", b, "dh_t", tag))
 for gc, tag in ((8.7, "SC-SV"), (3.2, "A"), (-2.35, "A")):          # east
     for b in group(gc):
         SCHED.append(("E", b, "dh_g", tag))
         SCHED.append(("E", b, "dh_m", tag))
         SCHED.append(("E", b, "dh_t", tag))
-for b in (6.2, 7.8, 9.4, 11.0, 14.0, 15.65, 17.3):                 # notch north wall: aerial
-    for k in ("dh_g", "blind", "dh_t"):
-        SCHED.append(("NotchN", b, k, "AER"))
+# r02 notch north wall, aerial top-row runs fitted at pitch 1.54 (r02_evidence/aerial_lidar_r02.json): the three-bay
+# group shows a second row of white-framed dark-glass windows, the four-bay group only its top row
+for bays, mid in (((5.39, 6.93, 8.47, 10.01), "blind"), ((13.93, 15.47, 17.01), "dh_m")):
+    for b in bays:
+        for k in ("dh_g", mid, "dh_t"):
+            SCHED.append(("NotchN", b, k, "AER"))
 for k in ("dh_g", "blind", "dh_t"):
     SCHED.append(("WingE", -9.6, k, "A"))
-    for b in group(0.12):
-        SCHED.append(("WingS", b, k, "A"))
+# r02: no WingS openings (party wall); no ProjS openings (aerial: no window marks)
 for k in ("blind", "dh_t"):                                         # faces rising above the low zone
     SCHED.append(("WingW", -10.85, k, "A"))
-    for b in (-7.52, -5.98):
-        SCHED.append(("ProjS", b, k, "A"))
-    for b in (-16.6, -14.6, -12.6):
+    for b in (-15.97, -14.37, -12.77):                              # r02: aerial top row, pitch 1.6
         SCHED.append(("MainS", b, k, "AER"))
 
 
@@ -608,23 +624,36 @@ def _stable(s):
 BLIND_LEVELS = [0.0, 0.0, 0.0, 0.18, 0.3, 0.45, 0.0, 0.62, 0.25, 0.85, 0.0, 0.38]
 
 
+# r02: closed blinds on every notch top-row window in front of the mural (x range read from the mural objects)
+from mathutils import Vector as _V
+_mur = [o for o in interior_objs if o.name.startswith("Third-floor mural") and o.type == "MESH" and o.data.vertices]
+MURAL_X = None
+if _mur:
+    _xs = [(o.matrix_world @ _V(c)).x for o in _mur for c in o.bound_box]
+    MURAL_X = (round(min(_xs), 3), round(max(_xs), 3))
+REPORT_DATA["mural_x_range"] = MURAL_X
+
+
 def blind_for(face_key, a, kind):
-    if face_key == "NotchN" and kind == "dh_t" and 4.4 < a < 11.8:
-        return 1.0            # closed: the interior third-floor mural hangs behind these windows
+    if face_key == "NotchN" and kind == "dh_t":
+        lo, hi = MURAL_X if MURAL_X else (4.4, 11.8)
+        if a + WIN_W / 2 > lo - 0.10 and a - WIN_W / 2 < hi + 0.10:
+            return 1.0        # closed: the interior third-floor mural hangs behind these windows
     return BLIND_LEVELS[_stable("%s|%.2f|%s" % (face_key, a, kind)) % len(BLIND_LEVELS)]
 
 
 openings = {k: [] for k in FACES}
 for fk, a, kind, tag in SCHED:
     z0, z1, dep = ROWS[kind]
-    openings[fk].append({"a0": a - WIN_W / 2, "a1": a + WIN_W / 2, "z0": z0, "z1": z1, "depth": dep,
+    w = DOOR_W if kind == "door" else WIN_W
+    openings[fk].append({"a0": a - w / 2, "a1": a + w / 2, "z0": z0, "z1": z1, "depth": dep,
                          "kind": kind, "a": a, "tag": tag})
 
 coping = Acc("Peirce2 limestone coping (LiDAR top 11.40)")
 base = Acc("Peirce2 pale base band (P1)")
 for fk, face in FACES.items():
     wall = Acc("Peirce2 wall %s" % fk)
-    face.wall(wall, openings[fk])
+    face.wall(wall, openings[fk], mat=FACE_MAT.get(fk, "Peirce2 brick"))
     wall.build()
     win = Acc("Peirce2 openings %s" % fk)
     for o in openings[fk]:
@@ -640,10 +669,10 @@ for fk, face in FACES.items():
         elif kind in ("blind", "blind_s"):
             blind_panel(face, win, a, WIN_W, o["z0"], o["z1"])
         elif kind == "door":
-            door_with_louvre(face, win, a, WIN_W, 2.05, o["z1"])
+            door_with_louvre(face, win, a, DOOR_W, o["z1"])
     if win.f:
         win.build()
-    if fk not in IN_LOW_ZONE:
+    if fk not in IN_LOW_ZONE and fk not in NO_BAND:
         cuts = sorted((o["a0"], o["a1"], o["z0"]) for o in openings[fk] if o["z0"] < BASE_H)
         ext0, ext1 = BAND_EXT.get(fk, (0.0, 0.0))
         s, e = face.a0 - ext0, face.a1 + ext1
@@ -661,8 +690,15 @@ OUTER = [(-19.65, 12.71), (19.63, 12.71), (19.63, -6.50), (3.74, -6.50), (3.74, 
 INSET_SIGN = [(1, -1), (-1, -1), (-1, 1), (-1, 1), (-1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
 
 
-def inset_outline(t):
-    return [(x + sx * t, y + sy * t) for (x, y), (sx, sy) in zip(OUTER, INSET_SIGN)]
+def inset_outline(t, outer=OUTER, signs=INSET_SIGN):
+    return [(x + sx * t, y + sy * t) for (x, y), (sx, sy) in zip(outer, signs)]
+
+
+# r02: the projection (x -10..-3.5, y -9..-7) is a lower volume (LiDAR edge 11.0, roof 10.9) in the angle of the main
+# south wall and the wing west wall, whose parapets (LiDAR 11.2-11.4) run on behind it: high coping on OUTER_MAIN
+OUTER_MAIN = [(-19.65, 12.71), (19.63, 12.71), (19.63, -6.50), (3.74, -6.50), (3.74, -12.71), (-3.50, -12.71),
+              (-3.50, -7.00), (-19.65, -7.00)]
+INSET_MAIN = [(1, -1), (-1, -1), (-1, 1), (-1, 1), (-1, 1), (1, 1), (1, 1), (1, 1)]
 
 
 def ring_slab(acc, outer, inner, z0, z1, mat):
@@ -683,21 +719,39 @@ def ring_slab(acc, outer, inner, z0, z1, mat):
 
 # coping: one mitred ring 4 cm proud of the wall face, 4 cm past the inner wall face (r01 per-face boxes
 # overlapped at the convex corners and rendered as black squares)
-ring_slab(coping, inset_outline(-0.04), inset_outline(T + 0.04), COP0, COP1, "Peirce2 limestone")
+ring_slab(coping, inset_outline(-0.04, OUTER_MAIN, INSET_MAIN), inset_outline(T + 0.04, OUTER_MAIN, INSET_MAIN),
+          COP0, COP1, "Peirce2 limestone")
 coping.build()
 
+pcop = Acc("Peirce2 projection low coping (LiDAR 11.0)")
+pcop.box(-10.04, -3.50, -9.04, -8.56, PROJ_TOP, PROJ_COP, "Peirce2 limestone", skip=("+x",))
+pcop.box(-10.04, -9.56, -8.56, -7.00, PROJ_TOP, PROJ_COP, "Peirce2 limestone", skip=("-y", "+y"))
+pcop.build()
+
 roof = Acc("Peirce2 roof slab and membrane (LiDAR 10.81)")
-roof.ngon_slab(inset_outline(T - 0.02), ROOF - 0.21, ROOF, "Peirce2 roof membrane", "Peirce2 ceiling")
+roof.ngon_slab(inset_outline(T - 0.02, OUTER_MAIN, INSET_MAIN), ROOF - 0.21, ROOF, "Peirce2 roof membrane",
+               "Peirce2 ceiling")
+roof.box(-10.00 + T - 0.02, -3.48, -9.00 + T - 0.02, -6.98, PROJ_ROOF - 0.21, PROJ_ROOF, "Peirce2 roof membrane")
 roof.build()
 
 units = Acc("Peirce2 roof units (LiDAR max-z cells)")
 units.box(-14.0, -12.5, 8.2, 9.8, ROOF, 12.30, "Peirce2 metal grey")
 units.cyl(-13.25, 9.0, 0.36, 12.30, 12.84, "Peirce2 metal grey")
 units.box(-14.1, -12.4, 8.1, 9.9, ROOF, ROOF + 0.15, "Peirce2 concrete")          # curb
+# r02 (review_r01 finding 5; r02_evidence LiDAR 0.5 m cells + aerial chain of units): south unit, duct run to the AHU
+units.box(-14.1, -12.6, 3.6, 5.6, ROOF + 0.10, ROOF + 1.50, "Peirce2 metal grey")
+units.box(-14.2, -12.5, 3.5, 5.7, ROOF, ROOF + 0.15, "Peirce2 concrete")
+units.box(-13.75, -12.95, 5.55, 8.25, ROOF, ROOF + 0.90, "Peirce2 metal grey")
 units.box(4.0, 5.0, 8.5, 9.5, ROOF, 11.55, "Peirce2 metal grey")
 units.box(3.92, 5.08, 8.42, 9.58, ROOF, ROOF + 0.12, "Peirce2 concrete")
-units.cyl(-12.0, -2.25, 0.18, ROOF, 12.65, "Peirce2 metal grey")
-units.cyl(-12.0, -2.25, 0.26, 12.55, 12.62, "Peirce2 metal grey")                 # rain cap
+# r02: exhaust fan at its LiDAR peak (-10.7, -2.5; 1.8-2.1 m) replaces the r01 stack; pipe south to the parapet (aerial)
+units.box(-11.35, -10.15, -3.2, -2.0, ROOF, ROOF + 0.30, "Peirce2 concrete")
+units.box(-11.25, -10.25, -3.1, -2.1, ROOF + 0.25, ROOF + 1.75, "Peirce2 metal grey")
+units.cyl(-10.75, -2.6, 0.55, ROOF + 1.69, ROOF + 2.00, "Peirce2 metal grey")
+units.box(-10.86, -10.74, -6.58, -3.15, ROOF + 0.13, ROOF + 0.25, "Peirce2 metal grey")
+for yy in (-4.4, -5.6):
+    units.box(-10.88, -10.72, yy - 0.08, yy + 0.08, ROOF, ROOF + 0.13, "Peirce2 concrete")
+units.box(5.05, 5.45, 0.25, 0.65, ROOF, ROOF + 0.75, "Peirce2 metal grey")       # r02: small vent (LiDAR 0.8 m cell)
 units.build()
 
 # ---- low zone: one-storey screened enclosure (LiDAR 3.1 m, 3.5 m at the south edge; P1 screen) -----
