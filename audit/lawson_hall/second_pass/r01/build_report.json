@@ -1,0 +1,1742 @@
+{
+ "revision": "r01",
+ "base_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+ "deleted": [
+  "LWSN_Foundation_Base",
+  "LWSN_Exterior_Brick",
+  "LWSN_Limestone_Bands",
+  "LWSN_Window_Glazing",
+  "LWSN_Window_Frames",
+  "LWSN_Rotunda_Curtain_Glass",
+  "LWSN_Rotunda_Spandrel_Panels",
+  "LWSN_Rotunda_Mullions",
+  "LWSN_Rotunda_Parapet_Coping",
+  "LWSN_Mechanical_Penthouse",
+  "LWSN_Rooftop_Mechanical_Units",
+  "LWSN_Entrance_Canopies",
+  "LWSN_Entrance_Plazas",
+  "LWSN_Site_Lawn",
+  "LWSN_First_Floor_Surface",
+  "LWSN_R7_Vestibule_Glass_Panel_00",
+  "LWSN_R7_Vestibule_Glass_Panel_01",
+  "LWSN_R7_Vestibule_Glass_Panel_02",
+  "LWSN_R7_Vestibule_Glass_Panel_03",
+  "LWSN_R7_Vestibule_Glass_Panel_04",
+  "LWSN_R7_Vestibule_Door_Leaf_L",
+  "LWSN_R7_Vestibule_Door_Leaf_R",
+  "LWSN_R7_Vestibule_Glass_Panel_04.001",
+  "LWSN_R7_Vestibule_Glass_Panel_05",
+  "LWSN_R7_Vestibule_Glass_Panel_06",
+  "LWSN_R7_Vestibule_Glass_Panel_07",
+  "LWSN_R7_Vestibule_Glass_Panel_08",
+  "LWSN_R7_Vestibule_Glass_Panel_09",
+  "LWSN_R7_Entrance_Canopy",
+  "LWSN_R7_Vestibule_Mullion_00",
+  "LWSN_R7_Vestibule_Mullion_01",
+  "LWSN_R7_Vestibule_Mullion_02",
+  "LWSN_R7_Vestibule_Mullion_03",
+  "LWSN_R7_Vestibule_Mullion_04",
+  "LWSN_R7_Vestibule_Mullion_05",
+  "LWSN_R7_Vestibule_Mullion_06",
+  "LWSN_R7_Vestibule_Mullion_07",
+  "LWSN_R7_Vestibule_Mullion_08",
+  "LWSN_R7_Vestibule_Mullion_09",
+  "LWSN_R7_Vestibule_Door_Jamb_L",
+  "LWSN_R7_Vestibule_Door_Jamb_R",
+  "LWSN_R7_Vestibule_Door_Center_Stile",
+  "LWSN_R7_Vestibule_Door_Head",
+  "LWSN_R7_Vestibule_Door_Pull_-1",
+  "LWSN_R7_Vestibule_Door_Pull_1",
+  "LWSN_R7_Vestibule_Sign_Text",
+  "LWSN_R7_North_GIS_Footprint_Closure",
+  "LWSN_R7_Vestibule_Approach_Tread_1",
+  "LWSN_R7_Vestibule_Approach_Tread_2",
+  "LWSN_R7_Vestibule_Approach_Tread_3",
+  "LWSN_R7_Entrance_Rail_Post_-1_A",
+  "LWSN_R7_Entrance_Rail_Post_-1_B",
+  "LWSN_R7_Entrance_Handrail_-1",
+  "LWSN_R7_Entrance_Rail_Post_0_A",
+  "LWSN_R7_Entrance_Rail_Post_0_B",
+  "LWSN_R7_Entrance_Handrail_0",
+  "LWSN_R7_Entrance_Rail_Post_1_A",
+  "LWSN_R7_Entrance_Rail_Post_1_B",
+  "LWSN_R7_Entrance_Handrail_1",
+  "LWSN_R8_Roof_Surface_With_L3_Terrace_Notch"
+ ],
+ "shifts": {
+  "0.1": 14,
+  "0.5": 522,
+  "0.9": 18,
+  "1.1": 2,
+  "2.8": 2
+ },
+ "audit": [
+  {
+   "name": "LWSN_Plan_Partition",
+   "bbox": [
+    -8.58,
+    -8.443,
+    37.01,
+    40.242,
+    0.9,
+    3.7
+   ],
+   "diag": 4.28,
+   "action": "moved",
+   "delta": [
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.003",
+   "bbox": [
+    -12.841,
+    -9.525,
+    37.126,
+    37.263,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.004",
+   "bbox": [
+    -12.841,
+    -9.525,
+    33.987,
+    34.123,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.005",
+   "bbox": [
+    -12.841,
+    -9.525,
+    31.032,
+    31.169,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.006",
+   "bbox": [
+    -12.841,
+    -9.525,
+    27.985,
+    28.122,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.007",
+   "action": "opening_overlap_log",
+   "opening": [
+    33.98,
+    35.06,
+    1.6,
+    3.75
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.007",
+   "bbox": [
+    -12.841,
+    -9.525,
+    24.937,
+    25.074,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.1,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.008",
+   "bbox": [
+    -12.841,
+    -9.525,
+    21.798,
+    21.935,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.009",
+   "bbox": [
+    -12.841,
+    -9.525,
+    18.751,
+    18.888,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.010",
+   "bbox": [
+    -12.841,
+    -9.525,
+    14.688,
+    14.825,
+    0.9,
+    3.7
+   ],
+   "diag": 4.34,
+   "action": "moved",
+   "delta": [
+    0.05,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.011",
+   "bbox": [
+    -6.922,
+    -6.785,
+    37.102,
+    40.242,
+    0.9,
+    3.7
+   ],
+   "diag": 4.21,
+   "action": "moved",
+   "delta": [
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.012",
+   "bbox": [
+    -3.606,
+    -3.47,
+    37.102,
+    40.242,
+    0.9,
+    3.7
+   ],
+   "diag": 4.21,
+   "action": "moved",
+   "delta": [
+    0.0,
+    -0.1
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.013",
+   "action": "opening_overlap_log",
+   "opening": [
+    1.59,
+    2.59,
+    0.9,
+    3.2
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.014",
+   "bbox": [
+    2.473,
+    2.609,
+    36.179,
+    40.242,
+    0.9,
+    3.7
+   ],
+   "diag": 4.94,
+   "action": "moved",
+   "delta": [
+    0.0,
+    -0.15
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.033",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.31,
+    22.21,
+    1.0,
+    3.9
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.033",
+   "bbox": [
+    1.067,
+    14.607,
+    15.519,
+    15.656,
+    0.9,
+    3.7
+   ],
+   "diag": 13.83,
+   "action": "log_only"
+  },
+  {
+   "name": "LWSN_Plan_Partition.037",
+   "action": "opening_overlap_log",
+   "opening": [
+    33.02,
+    35.92,
+    1.0,
+    3.9
+   ]
+  },
+  {
+   "name": "LWSN_Plan_Partition.037",
+   "bbox": [
+    1.067,
+    14.607,
+    -0.548,
+    -0.411,
+    0.9,
+    3.7
+   ],
+   "diag": 13.83,
+   "action": "log_only"
+  },
+  {
+   "name": "LWSN_Plan_Partition.053",
+   "bbox": [
+    -5.448,
+    -5.312,
+    -42.216,
+    -32.982,
+    0.9,
+    3.7
+   ],
+   "diag": 9.65,
+   "action": "moved",
+   "delta": [
+    0.0,
+    0.15
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg",
+   "bbox": [
+    -14.359,
+    -14.314,
+    40.288,
+    40.333,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "hidden"
+  },
+  {
+   "name": "LWSN_Table_Leg.001",
+   "bbox": [
+    -14.359,
+    -14.314,
+    40.808,
+    40.853,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "hidden"
+  },
+  {
+   "name": "LWSN_Table_Leg.002",
+   "bbox": [
+    -13.199,
+    -13.154,
+    40.288,
+    40.333,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "near_wall_kept"
+  },
+  {
+   "name": "LWSN_Table_Leg.003",
+   "bbox": [
+    -13.199,
+    -13.154,
+    40.808,
+    40.853,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "hidden"
+  },
+  {
+   "name": "LWSN_Chair_Support.063",
+   "bbox": [
+    -13.086,
+    -13.026,
+    40.541,
+    40.601,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "near_wall_kept"
+  },
+  {
+   "name": "LWSN_Chair_Base.063",
+   "bbox": [
+    -13.256,
+    -12.856,
+    40.371,
+    40.771,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "hidden"
+  },
+  {
+   "name": "LWSN_Table_Leg.004",
+   "bbox": [
+    -14.359,
+    -14.314,
+    37.079,
+    37.124,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.005",
+   "bbox": [
+    -14.359,
+    -14.314,
+    37.599,
+    37.644,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.006",
+   "bbox": [
+    -13.199,
+    -13.154,
+    37.079,
+    37.124,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.007",
+   "bbox": [
+    -13.199,
+    -13.154,
+    37.599,
+    37.644,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.064",
+   "bbox": [
+    -13.086,
+    -13.026,
+    37.331,
+    37.391,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.064",
+   "bbox": [
+    -13.256,
+    -12.856,
+    37.161,
+    37.561,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.008",
+   "bbox": [
+    -14.359,
+    -14.314,
+    34.058,
+    34.103,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.009",
+   "bbox": [
+    -14.359,
+    -14.314,
+    34.578,
+    34.623,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.010",
+   "bbox": [
+    -13.199,
+    -13.154,
+    34.058,
+    34.103,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.011",
+   "bbox": [
+    -13.199,
+    -13.154,
+    34.578,
+    34.623,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.065",
+   "bbox": [
+    -13.086,
+    -13.026,
+    34.31,
+    34.37,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.065",
+   "bbox": [
+    -13.256,
+    -12.856,
+    34.14,
+    34.54,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.012",
+   "bbox": [
+    -14.359,
+    -14.314,
+    30.943,
+    30.988,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.013",
+   "bbox": [
+    -14.359,
+    -14.314,
+    31.463,
+    31.508,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.014",
+   "bbox": [
+    -13.199,
+    -13.154,
+    30.943,
+    30.988,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.015",
+   "bbox": [
+    -13.199,
+    -13.154,
+    31.463,
+    31.508,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.066",
+   "bbox": [
+    -13.086,
+    -13.026,
+    31.195,
+    31.255,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.066",
+   "bbox": [
+    -13.256,
+    -12.856,
+    31.025,
+    31.425,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.016",
+   "bbox": [
+    -14.359,
+    -14.314,
+    27.828,
+    27.872,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.017",
+   "bbox": [
+    -14.359,
+    -14.314,
+    28.348,
+    28.392,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.018",
+   "bbox": [
+    -13.199,
+    -13.154,
+    27.828,
+    27.872,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.019",
+   "bbox": [
+    -13.199,
+    -13.154,
+    28.348,
+    28.392,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.067",
+   "bbox": [
+    -13.086,
+    -13.026,
+    28.08,
+    28.14,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.35,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.067",
+   "bbox": [
+    -13.256,
+    -12.856,
+    27.91,
+    28.31,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.020",
+   "bbox": [
+    -14.359,
+    -14.314,
+    24.618,
+    24.663,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.021",
+   "bbox": [
+    -14.359,
+    -14.314,
+    25.138,
+    25.183,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.022",
+   "bbox": [
+    -13.199,
+    -13.154,
+    24.618,
+    24.663,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.023",
+   "bbox": [
+    -13.199,
+    -13.154,
+    25.138,
+    25.183,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.068",
+   "bbox": [
+    -13.086,
+    -13.026,
+    24.87,
+    24.93,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.068",
+   "bbox": [
+    -13.256,
+    -12.856,
+    24.7,
+    25.1,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.024",
+   "bbox": [
+    -14.359,
+    -14.314,
+    21.503,
+    21.548,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.025",
+   "bbox": [
+    -14.359,
+    -14.314,
+    22.023,
+    22.068,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.026",
+   "bbox": [
+    -13.199,
+    -13.154,
+    21.503,
+    21.548,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.027",
+   "bbox": [
+    -13.199,
+    -13.154,
+    22.023,
+    22.068,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.45,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.069",
+   "bbox": [
+    -13.086,
+    -13.026,
+    21.755,
+    21.815,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.069",
+   "bbox": [
+    -13.256,
+    -12.856,
+    21.585,
+    21.985,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.028",
+   "bbox": [
+    -14.359,
+    -14.314,
+    18.199,
+    18.244,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.029",
+   "bbox": [
+    -14.359,
+    -14.314,
+    18.719,
+    18.764,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    1.6,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.030",
+   "bbox": [
+    -13.199,
+    -13.154,
+    18.199,
+    18.244,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Table_Leg.031",
+   "bbox": [
+    -13.199,
+    -13.154,
+    18.719,
+    18.764,
+    0.9,
+    1.59
+   ],
+   "diag": 0.69,
+   "action": "moved",
+   "delta": [
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Support.070",
+   "bbox": [
+    -13.086,
+    -13.026,
+    18.451,
+    18.511,
+    0.9,
+    1.38
+   ],
+   "diag": 0.49,
+   "action": "moved",
+   "delta": [
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Chair_Base.070",
+   "bbox": [
+    -13.256,
+    -12.856,
+    18.281,
+    18.681,
+    0.915,
+    0.965
+   ],
+   "diag": 0.57,
+   "action": "moved",
+   "delta": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -21.397,
+    -21.113,
+    0.81,
+    0.99
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.001",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -21.66,
+    -21.377,
+    0.99,
+    1.17
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.002",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -21.923,
+    -21.64,
+    1.17,
+    1.35
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.003",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -22.187,
+    -21.903,
+    1.35,
+    1.53
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.004",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -22.45,
+    -22.166,
+    1.53,
+    1.71
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.005",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -22.713,
+    -22.429,
+    1.71,
+    1.89
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.006",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.006",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -22.976,
+    -22.692,
+    1.89,
+    2.07
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.007",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.007",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -23.239,
+    -22.956,
+    2.07,
+    2.25
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.008",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.008",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -23.502,
+    -23.219,
+    2.25,
+    2.43
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.009",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -23.766,
+    -23.482,
+    2.43,
+    2.61
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.010",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -24.029,
+    -23.745,
+    2.61,
+    2.79
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.011",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -24.292,
+    -24.008,
+    2.79,
+    2.97
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.012",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -24.555,
+    -24.271,
+    2.97,
+    3.15
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.013",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -24.818,
+    -24.535,
+    3.15,
+    3.33
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.014",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -25.081,
+    -24.798,
+    3.33,
+    3.51
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.015",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -25.345,
+    -25.061,
+    3.51,
+    3.69
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.016",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -25.608,
+    -25.324,
+    3.69,
+    3.87
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.017",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -25.871,
+    -25.587,
+    3.87,
+    4.05
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_Stair_Flight.018",
+   "bbox": [
+    -15.252,
+    -13.008,
+    -26.134,
+    -25.85,
+    4.05,
+    4.23
+   ],
+   "diag": 2.27,
+   "action": "moved",
+   "delta": [
+    0.2,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_R3_Stair_Landing_Lower_1",
+   "bbox": [
+    -15.594,
+    -12.667,
+    -21.109,
+    -19.544,
+    0.79,
+    0.97
+   ],
+   "diag": 3.32,
+   "action": "hidden"
+  },
+  {
+   "name": "LWSN_R3_Stair_Landing_Upper_1",
+   "bbox": [
+    -15.594,
+    -12.667,
+    -27.704,
+    -26.139,
+    3.99,
+    4.17
+   ],
+   "diag": 3.32,
+   "action": "moved",
+   "delta": [
+    0.55,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_R3_Stair_Steel_Rail_1",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_R3_Stair_Steel_Rail_1",
+   "bbox": [
+    -15.45,
+    -15.386,
+    -26.043,
+    -21.204,
+    1.473,
+    4.767
+   ],
+   "diag": 5.85,
+   "action": "moved",
+   "delta": [
+    0.4,
+    0.0
+   ]
+  },
+  {
+   "name": "LWSN_R3_Stair_Landing_Lower_3",
+   "action": "opening_overlap_log",
+   "opening": [
+    8.31,
+    10.11,
+    0.9,
+    3.5
+   ]
+  },
+  {
+   "name": "LWSN_R3_Stair_Landing_Lower_3",
+   "bbox": [
+    6.696,
+    9.623,
+    39.188,
+    40.753,
+    0.79,
+    0.97
+   ],
+   "diag": 3.32,
+   "action": "moved",
+   "delta": [
+    0.0,
+    -0.65
+   ]
+  },
+  {
+   "name": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_R8_Floor_2_GIS_Outline_Slab",
+   "bbox": [
+    -15.553,
+    16.962,
+    -42.543,
+    42.268,
+    4.94,
+    5.1
+   ],
+   "diag": 90.83,
+   "action": "log_only"
+  },
+  {
+   "name": "LWSN_R8_Floor_2_Plan_Derived_Partitions",
+   "action": "opening_overlap_log",
+   "opening": [
+    0.51,
+    7.67,
+    6.75,
+    8.1
+   ]
+  },
+  {
+   "name": "LWSN_R8_Floor_2_Plan_Derived_Partitions",
+   "bbox": [
+    -12.62,
+    13.99,
+    -38.102,
+    38.746,
+    5.26,
+    7.81
+   ],
+   "diag": 81.36,
+   "action": "log_only"
+  },
+  {
+   "name": "LWSN_R8_Floor_3_GIS_Outline_Slab",
+   "action": "opening_overlap_log",
+   "opening": [
+    19.19,
+    20.39,
+    2.0,
+    14.2
+   ]
+  },
+  {
+   "name": "LWSN_R8_Floor_3_GIS_Outline_Slab",
+   "bbox": [
+    -15.553,
+    16.962,
+    -42.543,
+    42.268,
+    9.84,
+    10.0
+   ],
+   "diag": 90.83,
+   "action": "log_only"
+  },
+  {
+   "name": "LWSN_R8_Floor_3_Plan_Derived_Partitions",
+   "action": "opening_overlap_log",
+   "opening": [
+    49.33,
+    50.41,
+    10.75,
+    12.7
+   ]
+  },
+  {
+   "name": "LWSN_R8_Floor_3_Plan_Derived_Partitions",
+   "bbox": [
+    -12.951,
+    15.813,
+    -41.865,
+    39.328,
+    10.16,
+    12.71
+   ],
+   "diag": 86.18,
+   "action": "log_only"
+  }
+ ],
+ "lights": [
+  {
+   "name": "LWSN_Lobby_Glow",
+   "type": "AREA",
+   "energy": 450.0,
+   "location": [
+    -272.0,
+    34.0,
+    9.4
+   ]
+  }
+ ],
+ "notes": [
+  "part1 walls/windows/copings/roof built",
+  "part2 pavilion/canopy/steps/tower/bow built",
+  "commons curtain wall: 13 panels, rows [0.95, 2.85, 4.8, 5.25, 7.5, 9.75, 10.2, 12.75, 15.35]",
+  "rooftop block 15.08-18.62, overrun, lightning rods",
+  "site: concrete apron 0.0 (no lawn), SE paver fan r=10.0 at [7.31, -34.979]",
+  "part3 commons/rooftop/entrances/ramp/site built"
+ ],
+ "render_filepath_before": "c:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\renders\\lwsn_topdown_footprint.png",
+ "lettering_width_m": 7.452,
+ "new_objects": [
+  "LWSN_SP_Canopy_Lettering",
+  "LWSN_SP_ashlar",
+  "LWSN_SP_ashlar2",
+  "LWSN_SP_blind",
+  "LWSN_SP_brick",
+  "LWSN_SP_ceiling",
+  "LWSN_SP_concrete",
+  "LWSN_SP_coping",
+  "LWSN_SP_curtain",
+  "LWSN_SP_cwglass",
+  "LWSN_SP_fascia",
+  "LWSN_SP_floor",
+  "LWSN_SP_frame",
+  "LWSN_SP_glass",
+  "LWSN_SP_lantern",
+  "LWSN_SP_light",
+  "LWSN_SP_metal",
+  "LWSN_SP_mullion",
+  "LWSN_SP_pavers",
+  "LWSN_SP_paving",
+  "LWSN_SP_precast",
+  "LWSN_SP_roof",
+  "LWSN_SP_spandrel",
+  "LWSN_SP_stone"
+ ],
+ "audit_summary": {
+  "moved": 77,
+  "hidden": 5,
+  "log_only": 6,
+  "near_wall_kept": 2,
+  "opening_overlap": 13
+ },
+ "object_count": 583,
+ "out": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\lawson_hall\\assets\\wip.blend",
+ "out_sha256": "0676fb1a02b85e1f56a56940f9b194f37f69e9ccbf5c48ba77724d7dabccabde",
+ "out_bytes": 960802
+}
