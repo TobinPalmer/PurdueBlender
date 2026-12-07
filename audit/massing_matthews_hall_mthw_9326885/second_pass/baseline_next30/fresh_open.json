@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_matthews_hall_mthw_9326885.blend",
+ "asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": false,
+ "root_is_identity": false,
+ "object_count": 1,
+ "mesh_count": 1,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -240.885,
+   -213.807
+  ],
+  [
+   -337.383,
+   -255.641
+  ],
+  [
+   0.0,
+   11.95
+  ]
+ ],
+ "footprint_object": "Matthews Hall (MTHW)",
+ "footprint_vertex_digest": "e42db7191910b5a2c9059839ab8aa1ca635a9ed193fe69955928a6b8497fdbb8",
+ "footprint_vertex_count": 4320,
+ "evidence_tag_counts": {}
+}
