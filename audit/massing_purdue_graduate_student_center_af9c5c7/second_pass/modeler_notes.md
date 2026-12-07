@@ -60,6 +60,14 @@ Deviation from GIS: FID edge v4-v3 puts the step at u -4.61. The photo evidence 
 46.5 % of the span). The remaining 0.27 m difference in P2 and 0.21 m in W2 comes from the
 vanishing point: the lead used x -646.8, my course-period and solve checks give -292..-351.
 
+RESEARCH ANSWER 3 (lead commit ceba6992, REF-14) re-checked the three open points independently:
+pier width 0.914 m (9 headers / 4.5 stretchers on Piers 1 and 2), graphics grid 2.76 m with the
+corner column at -7.50..-7.13, and the vanishing point at x -347.6 px (four-station course-period
+fit; the earlier -646.8 was a 5 px read error), which puts Pier 2 at -2.39..-1.476. The dossier now
+carries these values. The lead also reads the Bay 2 wall on Pier 2's SE side as recessed 2.5
+stretchers (0.51 m); the model has 0.575 m (pier face VF -13.555, Bay 2 wall on the GIS line
+-12.98). The 6.5 cm difference is inside the estimate tolerance and is kept for r01.
+
 ## Builder constants (second-pass builder)
 
 - Pier face plane VF -13.555 (inside the manifest bounds; dossier outer pier line -13.60..-13.78).

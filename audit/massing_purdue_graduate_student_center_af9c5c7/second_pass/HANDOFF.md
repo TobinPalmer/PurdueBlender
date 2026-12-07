@@ -5,13 +5,13 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
-## State (2026-12-07 18:55 EST)
+## State (2026-12-07 18:50 EST)
 
 - Baseline: first-pass asset sha256 f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b,
   fresh-open check passed (`baseline_next30/fresh_open_check.json`). Exact copy kept at
   `cache/massing_purdue_graduate_student_center_af9c5c7/assets/baseline_f3133fc447a1.blend`
   (cache dir is outside the repo, next to the working copy).
-- Main Blender lane (2 tickets, re-queued after the 22:10Z restart, queue ~13 of 27 at 18:25 EST):
+- Main Blender lane (2 tickets, re-queued after the 22:10Z restart, queue ~10 of 27 at 18:45 EST):
   1. r01 job = `tools/pgsc_job.py` with spec `cache/.../tmp/dev_spec.json`: build r01 into the
      official asset path (report `r01/build_report.json`), official 13-view sp_render into `r01/`,
      pgsc_views close-ups + matched views (photo light) into `r01/comparisons/`.
@@ -20,10 +20,15 @@ Work lands on master via the coordinator (no per-building branch); commit only t
   (`-- --out <abs .blend> --rev rNN --report <abs json>`). Layout revised to the photo evidence
   (see `modeler_notes.md`): pier 0.914 m, Pier 2 / step wall at u -2.39 (GIS step -4.61),
   lobby corner -7.50, grid 2.76 m, windows 9C at -0.69 and 4.21, sign -9.40 + 5.29 m.
-  Offline mock geometry test passes (bounds inside the manifest, z 0..4.0585).
+  Commit 9acc3f8c added the dark brown steel band underside (REF-02) and two precast benches at
+  the storefront (REF-01/REF-02); evidence crops in `evidence/`. Offline mock geometry test
+  passes (17 objects, bounds inside the manifest, z 0..4.0585):
+  `python cache/.../scripts/mock_geom_test.py <builder> <abs png> [<repo root if builder copied>]`.
 - Research: dossier and research answers in
   `research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/`; the lead's
-  RESEARCH UPDATE 5346f823 independently moves Pier 2 to -2.66 (same conclusion, see notes).
+  RESEARCH UPDATE 5346f823 independently moved Pier 2 to -2.66; RESEARCH ANSWER 3 (ceba6992,
+  REF-14) then confirmed pier 0.914, grid 2.76 / corner -7.50 and Pier 2 at -2.39 (VP -347.6 px).
+- Compare sheets: `python cache/.../scripts/compare.py <render> <ref> <out.jpg> [x0 y0 x1 y1]`.
 
 ## Next steps
 
