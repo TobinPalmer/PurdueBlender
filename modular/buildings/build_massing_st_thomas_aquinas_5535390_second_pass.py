@@ -884,7 +884,7 @@ def build_exterior_shell(mats):
     b_conc.box_bounds(-17.32, -14.43, 28.98, 29.45, 0.055, Z_PLINTH)
     b_conc.box_bounds(-17.32, -16.86, 27.50, 29.00, 0.055, Z_PLINTH)
     b_brick.wall_x_with_openings(-17.30, -2.80, 29.00, 29.42, Z_PLINTH, Z_GABLE_EAVE, [(-8.60, 1.80, Z_PLINTH, 2.55)])
-    b_brick.box_bounds(-17.30, -16.88, 27.50, 29.00, Z_PLINTH, Z_GABLE_EAVE)  # solid NW return wall behind Mary statue & Bell Tower!
+    b_brick.box_bounds(-17.30, -16.88, 27.50, 29.00, Z_PLINTH, Z_AISLE_EAVE - 0.05)  # solid NW return wall behind Mary statue & Bell Tower (zero overlap w/ upper West wall)!
     # Exact triangular brick gable pediment (ridge at X = -9.90 m, Z = 13.55 m)
     x_ridge = -9.90
     b_brick.prism_xz([(-17.30, Z_GABLE_EAVE), (-2.80, Z_GABLE_EAVE), (x_ridge, Z_GABLE_RIDGE)], 29.00, 29.42)
@@ -1360,10 +1360,13 @@ def build_church_interior(mats):
     b_bronze.rod((cx_cr - 0.12, ys, cz_cr + 0.74), (cx_cr - 0.12, ys + 0.92, cz_cr + 0.80), 0.055, segs=10)
     b_bronze.rod((cx_cr - 0.12, ys - 0.07, cz_cr - 0.08), (cx_cr - 0.12, ys - 0.03, cz_cr - 0.92), 0.06, segs=10)
     b_bronze.rod((cx_cr - 0.12, ys + 0.07, cz_cr - 0.08), (cx_cr - 0.12, ys + 0.03, cz_cr - 0.92), 0.06, segs=10)
-    # 5 Sleek Architectural Dark-Bronze Sanctuary Ceiling Spotlight Canisters washing High Altar & Crucifix (replaces floating bar!)
+    # 5 Sleek Architectural Dark-Bronze Sanctuary Ceiling Spotlight Canisters washing High Altar + 2 Apse Accent Spots illuminating the Bronze Crucifix!
     for sy_sp in (ys - 3.6, ys - 1.8, ys, ys + 1.8, ys + 3.6):
         b_metal.cyl((16.80, sy_sp, 9.04), 0.10, 0.10, 0.24, segs=16)
         b_led_w.cyl((16.80, sy_sp, 8.91), 0.085, 0.085, 0.03, segs=16)
+    for sy_cr in (ys - 0.85, ys + 0.85):
+        b_metal.cyl((18.55, sy_cr, 9.04), 0.11, 0.11, 0.24, segs=16)
+        b_led_w.cyl((18.55, sy_cr, 8.91), 0.095, 0.095, 0.03, segs=16)
 
     # --- C. SEMI-CIRCULAR / FAN-SHAPED MAIN NAVE PEWS (~800 capacity, 3 Strictly Non-Overlapping Banks facing East Altar! ST-S5!) ---
     def add_pew(center_xy, length, rot_z):
