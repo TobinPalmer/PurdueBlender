@@ -110,10 +110,7 @@ def drop_brush_links():
     for b in list(bpy.data.brushes):
         report.setdefault('brushes_removed', []).append(b.name)
         bpy.data.brushes.remove(b)
-    try:
-        bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
-    except Exception as e:                                   # pragma: no cover
-        report['purge_error'] = repr(e)
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     report['libraries_left'] = [l.filepath for l in bpy.data.libraries]
     report['brushes_left'] = [b.name for b in bpy.data.brushes]
     report.update(scrub_paths())
@@ -121,10 +118,8 @@ def drop_brush_links():
 
 
 def _user_map(ids):
-    try:
-        return bpy.data.user_map(subset=ids)
-    except Exception:                                        # pragma: no cover
-        return {}
+    # no fallback: an empty map would make every weak-referenced ID look unused and delete it
+    return bpy.data.user_map(subset=ids)
 
 
 def scrub_paths():
@@ -173,7 +168,7 @@ def scrub_paths():
                 try:
                     prm.directory = b''
                     rep['file_dirs_cleared'] += 1
-                except Exception as e:                       # pragma: no cover
+                except TypeError as e:                       # recorded and printed, never silent
                     rep.setdefault('file_dir_errors', []).append(repr(e))
     return rep
 
