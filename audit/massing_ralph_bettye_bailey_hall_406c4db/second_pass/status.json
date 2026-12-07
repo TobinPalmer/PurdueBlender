@@ -28,7 +28,8 @@
     "Re-queued 22:37Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json, rewritten 23:14Z before it started to guard (official asset == r01 SHA, frozen r02 builder SHAs) -> r02 build -> fresh-open -> inspect -> official 13-view r02 set -> 11 matched views -> r02 cutaways; job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways).",
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
     "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z.",
-    "r02 frozen 23:14Z (CW transom 1.25, colour calibration, west site works + ADA ramp + rails per ANSWER 3, tapered roof membranes + drains, idempotent rebuild). Express-lane probe r02/probe_r02_part4.json: interior keep path, all new site/roof objects closed. r01 superseded before review."
+    "r02 frozen 23:14Z (CW transom 1.25, colour calibration, west site works + ADA ramp + rails per ANSWER 3, tapered roof membranes + drains, idempotent rebuild). Express-lane probe r02/probe_r02_part4.json: interior keep path, all new site/roof objects closed. r01 superseded before review.",
+    "RESEARCH ANSWER 4 (8fa6e488, 23:30Z) confirms the north curtain wall at 9 x 8 with lines 0.63/1.24/1.69/3.46/3.91/6.03/6.45/7.56/8.01; frozen r02 is within 1 cm, so no change. Lettering stroke ratio measured at 0.18 in both photo P7 and the r01 render (tools/stem_measure.py); no change."
   ],
-  "updated_at": "2026-12-07T23:16:56Z"
+  "updated_at": "2026-12-07T23:33:13Z"
 }

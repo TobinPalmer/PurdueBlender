@@ -1,4 +1,4 @@
-# Ralph & Bettye Bailey Hall (BALY): second-pass change log
+﻿# Ralph & Bettye Bailey Hall (BALY): second-pass change log
 
 Building id `massing_ralph_bettye_bailey_hall_406c4db`, rank 44, mode exterior-only (brief 1.6), split research mode (brief 1.7).
 
@@ -22,6 +22,7 @@ r01 findings from the matched views that drive r02 (modeller checks, not review 
 - West site works: r01 had a generic 5-riser stair (0.506 treads), a 0.62 landing and three rails; RESEARCH ANSWER 3 (commit cb7a1581, source D3) gives the real layout (4 treads of 0.362, plaza, bench alcove, two-run ADA ramp, planter curbs and beds, rails).
 - Roof: r01 had flat membranes; ANSWER 3 gives the tapered drainage (perimeter 10.19, ridge 10.22, drains 10.03 on MAIN; 7.58 / 7.40 on the high bay).
 - Lettering uses Blender's built-in font, narrower and lighter than the photographed bold sans; not changed in r02.
+  - Correction (23:35Z): a pixel measurement does not support "lighter". Script `tools/stem_measure.py`; threshold 0.30 grey. Photo P7, at full resolution: the two L stems in HALL are 39.5-40 px wide and 219-220 px tall, a ratio of 0.18. Render `r01/matched/P7.png`: the L, I and H stems of the N-panel BAILEY HALL are 12-15 px wide and 71-74 px tall, a ratio of about 0.18. The stroke weight therefore matches. Only the glyph shapes differ (a different typeface), and the letter boxes come from the dossier. No lettering change is planned.
 
 Planned changes from the baseline (as written before the r01 build):
 - Replace the first-pass single mesh (generic shell, unsupported west "tower" to x = -15.21, external brick images) with a second-pass exterior on the GIS FID 411 footprint; create an identity `AssetRoot` that parents every object; keep collection, scene and local origin.
@@ -46,6 +47,7 @@ Builder: `modular/buildings/build_massing_ralph_bettye_bailey_hall_406c4db_secon
 
 Changes from r01 and their evidence:
 1. North curtain wall: one more transom at 1.25, level with the watertable cap. Rows now (1.25, 1.68, 3.47, 3.92, 6.03, 6.45, 7.56). Evidence: native-resolution crop of photo P4 compared with `r01/matched/P4.png`. RESEARCH REQUEST 4 asks the research lead to confirm; if the answer differs, r03 follows it.
+   - RESEARCH ANSWER 4 (commit 8fa6e488, received 23:30Z) confirms 9 columns x 8 rows. It used the P4 homography and the high-resolution P5. The frame and transom lines are 0.63, 1.24, 1.69, 3.46, 3.91, 6.03, 6.45, 7.56 and 8.01. The frozen r02 values (0.62, 1.25, 1.68, 3.47, 3.92, 6.03, 6.45, 7.56, 8.01) are within 1 cm, inside the dossier's +-0.03 m tolerance. No change is planned.
 2. Colours (r01 -> r02): red brick (0.33, 0.105, 0.065) -> (0.37, 0.095, 0.050); its mortar (0.50, 0.49, 0.46) -> (0.47, 0.44, 0.38); buff (0.60, 0.48, 0.31) -> (0.62, 0.50, 0.29); buff mortar (0.62, 0.58, 0.50) -> (0.62, 0.58, 0.48). Evidence: the rough r01 chromaticity check above. Not yet verified: the r02 matched views get measured again against P1 and P2.
 3. West site works (new part 4; RESEARCH ANSWER 3, commit cb7a1581, source D3 campus CAD + LiDAR, dossier README section 5.4):
    - outer planter curbs at x -15.80..-15.55: north run y 11.05..18.88 at 0.65; south run y -11.00..1.15 rising 0.46 -> 0.52 (0.46 keeps it above the 0.42 soil); NW return to the building corner; south return.
