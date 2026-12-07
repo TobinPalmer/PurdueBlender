@@ -1,0 +1,12 @@
+{
+  "building_id": "lawson_hall",
+  "frame": "local metres, +X east, +Y north, origin at campus (-282.5, 44.0); heading = compass degrees clockwise from north",
+  "note": "Approximate camera solutions used for the matched comparison renders. They are refined by eye against each photo; the rNN/render_meta.json files hold the exact values used.",
+  "viewpoints": [
+    {"ref": "lawson_ext_2006", "camera_xyz": [32.2, -59.9, 1.7], "heading_deg": 315, "pitch_deg": 8, "focal_mm_35": 26, "aspect": "1400x939", "faces": ["SE pavilion front", "south face oblique", "east face oblique"], "confidence": "medium"},
+    {"ref": "flickr_tim1522_2018", "camera_xyz": [36.0, -64.0, 1.7], "heading_deg": 322, "pitch_deg": 6, "focal_mm_35": 26, "aspect": "1024x768", "faces": ["SE corner", "east face north part", "south face oblique"], "confidence": "medium-low (intersection position estimated)"},
+    {"ref": "w23_commons", "camera_xyz": [8.0, -100.0, 4.0], "heading_deg": 343, "pitch_deg": 5, "focal_mm_35": 35, "aspect": "2048 wide", "faces": ["south face", "SE tower and terrace", "SE canopy"], "confidence": "low-medium (camera height 2-7.5 m uncertain)"},
+    {"ref": "science_2024_entrance", "camera_xyz": [15.9, -43.6, 2.0], "heading_deg": 315, "pitch_deg": 12, "focal_mm_35": 24, "aspect": "600x596", "faces": ["SE storefront", "canopy soffit", "pavilion L2"], "confidence": "medium"},
+    {"ref": "cs_building_update_2006_03 (march1)", "camera_xyz": [30.0, -55.0, 1.7], "heading_deg": 315, "pitch_deg": 8, "focal_mm_35": 30, "faces": ["SE corner during completion"], "confidence": "low"}
+  ]
+}

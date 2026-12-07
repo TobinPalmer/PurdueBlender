@@ -1,29 +1,29 @@
 # lawson_hall: pending shell work
 
-Written by the lawson_hall agent (conversation fb59ef2e-8bc2-491e-aef0-28f4f892c1a6). The harness permission gate blocked
-run_command at 06:28-06:47Z and again at 06:55Z (the coordinator is asking the user to approve real commands).
-Run every command from
-`C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30`.
+Written by the lawson_hall agent (conversation fb59ef2e-8bc2-491e-aef0-28f4f892c1a6).
+Gates: 06:28-06:47Z, 06:55Z, and again at ~09:23Z (right after a context compaction). GATED was sent each time.
+Run every command from `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30`.
 
-## Uncommitted (nothing of lawson_hall has been committed yet)
+## Committed so far (from .git/logs/HEAD)
 
-- `audit/lawson_hall/second_pass/status.json`, `HANDOFF.md`, this file
-- `audit/lawson_hall/second_pass/baseline_next30/fresh_open_baseline.json` (baseline reopen check; it was run with root
-  name `AssetRoot` by mistake, so `root_present` reads false. The real root is `AssetRoot_lawson_hall`. Re-run below.)
-- `audit/lawson_hall/second_pass/tools/{contact_sheet,commons_search,commons_geo,deep_inspect}.py`
-- Cache (outside git, done before the gate): `cache/lawson_hall/assets/base_7a190341cef8.blend` (SHA verified).
+- 08:09Z `lawson_hall baseline: fresh-open check, 13-view Cycles baseline renders, contact sheet, provisional interior status, research tools`
+- 08:31Z `lawson_hall research: reference snapshots (Purdue News 2006, CS building updates, W23 crops, Flickr comparison copy) and research batch tools`
+
+## Probably uncommitted (written after 08:31Z)
+
+- `research/second_pass/buildings/lawson_hall/{facade_schedule.md, coverage_matrix.md, discrepancy_checklist.md, viewpoint_log.json}` and the second-pass section of `README.md`
+- `audit/lawson_hall/second_pass/reference_index.json`, this file
 
 ## Commands needed once the shell returns, in order
 
-1. `python audit/second_pass_rossen_next30/tools/git_sync.py --building lawson_hall --sync-only`
-2. Baseline reopen check with the right root:
-   `python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall -- modular/buildings/lawson_hall.blend --python audit/second_pass_rossen_next30/tools/fresh_open_check.py -- Asset_lawson_hall Building_lawson_hall AssetRoot_lawson_hall C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30\audit\lawson_hall\second_pass\baseline_next30\fresh_open_baseline.json`
-3. Baseline render (13 views, about 10 min, background):
-   `python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall -- --python scripts/second_pass/sp_render.py -- modular/buildings/lawson_hall.blend C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30\audit\lawson_hall\second_pass\baseline_next30\renders --collection Asset_lawson_hall`
-4. Contact sheet of the baseline renders (`tools/contact_sheet.py out.jpg width cols imgs...`).
-5. Commit: `python audit/second_pass_rossen_next30/tools/git_sync.py --building lawson_hall -m "lawson_hall baseline: fresh-open check, 13-view baseline renders, status, handoff"`
-6. Research downloads: Purdue News 2006 photos (`https://www.purdue.edu/uns/images/+2006/kurz-lawsontour.jpg`,
-   `lawson-lobby.jpg`, `lawsons-sculpture.jpg`), the Gibraltar Design project page, the Flickr lead (Tim_1522), the
-   Purdue CS 2005/2006 building-update and dedication pages, Esri tiles of the roof, LiDAR roof levels.
-7. r01 builder (`modular/buildings/second_pass/build_lawson_hall_second_pass.py`), then save, reopen, render, commit and
-   the first primary review.
+1. Commit the research docs (this also pulls origin/master):
+   `python audit/second_pass_rossen_next30/tools/git_sync.py --building lawson_hall -m "lawson_hall research: facade schedule, coverage matrix, viewpoint log, discrepancy checklist, reference index, dossier second-pass update"`
+2. One batched listing of my audit, research and cache folders (to recover file names after the compaction), plus the
+   base-asset object table from `tools/deep_inspect.py` if the earlier JSON is not found.
+3. Write and run the r01 builder (`modular/buildings/second_pass/build_lawson_hall_second_pass.py` plus `_r01.py`):
+   start from the base asset (SHA 7a190341...), keep every interior object (shift slabs/partitions up per floor so no
+   slab crosses a window row; discrepancy item 9), rebuild the exterior from `facade_schedule.md`, reset
+   `scene.render.filepath` to `//`, save compressed to `modular/buildings/lawson_hall.blend`.
+4. Fresh-open check, cache copy `cache/lawson_hall/assets/r01_<sha12>.blend`, 13-view render set into
+   `audit/lawson_hall/second_pass/r01/renders` (absolute path), close-ups, matched comparisons, before/after sheet.
+5. change_log.md, status.json, HANDOFF.md, commit, then the primary review r01.

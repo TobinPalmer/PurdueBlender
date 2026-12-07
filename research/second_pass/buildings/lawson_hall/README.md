@@ -119,3 +119,55 @@ Stable view/source IDs above map to `sources/source_register.json`, which record
 9. [Indiana Statewide 3DEP LiDAR tile](https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz) and [delivery index](https://gisdata.in.gov/server/rest/services/Indiana_Statewide_3DEP_Lidar_Dates/MapServer/4/query?f=pjson&where=1%3D1) — acquisition 2018-04-20; source metadata and clipped points retained locally.
 10. Esri [World Imagery export](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) and [imagery citation layer](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer) — dated point citation 2023-02-11; export response and metadata retained.
 11. [Purdue Archives: Lawson signage materials, c. 2006–2007](https://archives.lib.purdue.edu/repositories/2/archival_objects/3145) and [Computer Science Photographs finding aid](https://archives.lib.purdue.edu/fa/ua34_ComputerSci_photos.pdf) — a concrete archival follow-up lead for original building imagery; no uninspected item is treated as visual evidence.
+
+
+## Second-pass research update (Rossen next30 batch, 2026-12-07, exterior-only mode)
+
+This update supersedes the gap register above where they conflict. Details:
+- `facade_schedule.md`: per-face, per-floor opening schedule, levels, materials.
+- `coverage_matrix.md`, `viewpoint_log.json`, `discrepancy_checklist.md` (all in this folder).
+- `audit/lawson_hall/second_pass/reference_index.json`: every source, with licence and local copy.
+
+**New sources** (downscaled comparison copies in `audit/lawson_hall/second_pass/sources/`):
+- Purdue News 2006 `lawson-ext.jpg`: the key SE frontal view.
+- CS news building updates of Sept 2005 and March 2006, and the 2006 dedication photos.
+- The College of Science 2024 entrance photo.
+- Flickr 49472634441 (tim_1522, 2018-04-27, all rights reserved; comparison only).
+- Wikimedia Commons "Lawson Computer Science Building.jpg" (Moon motif, 2023, CC BY-SA 4.0) and six crops of it.
+
+**Corrections:**
+1. The Flickr photo is **not** a west-face lead. It is taken from the University St / Third St intersection (SE) and shows the SE corner and the north part of the east face.
+2. The floor-plan PDFs are at `https://www.cs.purdue.edu/resources/docs/lawson_{1,2,3}.PDF`; the `ftp.cs.purdue.edu` host fails with an SSL error.
+3. The CS building-hours page confirms the 3rd-floor terrace/balcony and three entrances: Front (SE), Southwest and North.
+
+**LiDAR-aligned heights** (Indiana 2018 tile in2018_29951885_12; shift dx -2.50, dy -0.50; IoU 0.959):
+
+| Element | Height (m) |
+|---|---|
+| Roof deck | 15.1 |
+| Parapets | 15.85 (16.1–16.2 at the north end and SE block) |
+| Raised rooftop block, x -11.5..2.5, Y -30.5..27.5 (wider to x -15.5 at the south end) | 18.62 |
+| North overrun | 18.0 |
+| Stone tower | 17.1 |
+| Terrace | about 10 |
+| Canopy | 5.87 |
+| West porch roof | 5.3 |
+| SW vestibule roof | 4.25 |
+| North vestibule roof | 4.66 |
+
+**SE corner reading** (photos plus GIS):
+- The buff-ashlar two-storey pavilion has a flat 45° front on the GIS box front line (n = 2.87). Its side faces continue the south and east faces from the wedge tips.
+- **L2:** an 8-light window band under a recessed segmental-arch panel; a moulded cornice forms the terrace guard.
+- **L1:** a flat glazed storefront (not a drum; the plans' semicircle is the canopy overhead).
+- **Canopy:** convex, stone-faced, carrying the raised letters LAWSON COMPUTER SCIENCE BUILDING.
+- **L3 behind:** Tolopka Terrace, the lounge 3114 corner window (4 × 2), and the 6 m stone tower with a deep cornice.
+
+**Elsewhere:**
+- **South L3:** a cantilevered 8-panel bow bay.
+- **East face, north part:** 11 punched windows per upper floor (one per faculty office), with wide L1 windows.
+- **Raised rooftop block:** light precast walls and cap. It is only visible from the south near the tower.
+
+**Remaining gaps:**
+- no photographs of the north face, the west face or the roof;
+- the L1 east module and the west window sizes are estimates;
+- interior not researched (exterior-only rule of 2026-12-07).
