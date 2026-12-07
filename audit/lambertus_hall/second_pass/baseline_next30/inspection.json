@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/lambertus_hall.blend",
+  "asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
+  "collection": "Asset_lambertus_hall",
+  "object_count": 102,
+  "mesh_objects": 102,
+  "bounds_min": [
+    -4.457337856292725,
+    -35.99636459350586,
+    0.0
+  ],
+  "bounds_max": [
+    24.672670364379883,
+    35.69482421875,
+    16.0
+  ],
+  "size_m": [
+    29.130008697509766,
+    71.69119262695312,
+    16.0
+  ],
+  "blender": "5.2.3 LTS"
+}

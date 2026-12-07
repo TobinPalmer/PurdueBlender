@@ -1,0 +1,147 @@
+{
+ "scenes": [
+  "Building_lambertus_hall"
+ ],
+ "collection": "Asset_lambertus_hall",
+ "child_collections": [],
+ "object_count": 102,
+ "types": {
+  "MESH": 102
+ },
+ "prefixes": {
+  "Interior | table leg": 10,
+  "Interior | stair flight 1 step ": 10,
+  "Interior | stair flight 2 step ": 10,
+  "Interior | stair flight 3 step ": 10,
+  "Interior | stair flight 4 step ": 10,
+  "Interior | commons table ": 5,
+  "Entry | glazed portal edge": 4,
+  "Entry | thin terracotta canopy edge": 4,
+  "Build@Scale | machine cell ": 4,
+  "Build@Scale | safety base ": 4,
+  "Interior | stair landing ": 4,
+  "Interior | inferred office glass divider ": 4,
+  "Interior | fifth-floor study seat ": 4,
+  "High-bay | overhead crane runway beam": 2,
+  "High-bay | catwalk platform": 2,
+  "Lambertus Hall | GIS perimeter shell": 1,
+  "Roof | screened mechanical plant": 1,
+  "Interior | high-bay manufacturing lab floor": 1,
+  "Interior | high-bay north partition": 1,
+  "Interior | high-bay east partition": 1,
+  "High-bay | yellow overhead bridge crane": 1,
+  "High-bay | hanging crane trolley": 1,
+  "Interior | collaboration commons wood feature wall": 1,
+  "Interior | fifth-floor nuclear engineering study bench": 1,
+  "Lambertus | Lambertus | exposed concrete interior floors assembled detail": 1,
+  "Lambertus | Lambertus | blue-gray low-e glazing estimate assembled detail": 1,
+  "Lambertus | Lambertus | charcoal aluminum assembled detail": 1,
+  "Lambertus | Lambertus | pale precast frame assembled detail": 1,
+  "Lambertus | Lambertus | terracotta solar screen estimate assembled detail": 1,
+  "Lambertus | Lambertus | catwalk green rail assembled detail": 1
+ },
+ "materials": [
+  "Lambertus | blue-gray low-e glazing estimate",
+  "Lambertus | catwalk green rail",
+  "Lambertus | charcoal aluminum",
+  "Lambertus | collaboration wood",
+  "Lambertus | exposed concrete interior floors",
+  "Lambertus | interior light concrete",
+  "Lambertus | lab equipment steel",
+  "Lambertus | lab safety yellow",
+  "Lambertus | pale precast frame",
+  "Lambertus | roof membrane",
+  "Lambertus | subtle brick variation",
+  "Lambertus | terracotta solar screen estimate",
+  "Lambertus | warm interior partition",
+  "Lambertus | warm red-brown brick"
+ ],
+ "roots": [
+  [
+   "Lambertus Hall | GIS perimeter shell",
+   "MESH",
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  [
+   "Entry | glazed portal edge14",
+   "MESH",
+   [
+    20.72735595703125,
+    18.747207641601562,
+    1.4500000476837158
+   ]
+  ],
+  [
+   "Entry | thin terracotta canopy edge14",
+   "MESH",
+   [
+    21.577348709106445,
+    18.750661849975586,
+    3.049999952316284
+   ]
+  ],
+  [
+   "Entry | glazed portal edge18",
+   "MESH",
+   [
+    22.022676467895508,
+    -0.5112314224243164,
+    1.4500000476837158
+   ]
+  ],
+  [
+   "Entry | thin terracotta canopy edge18",
+   "MESH",
+   [
+    22.872671127319336,
+    -0.508201539516449,
+    3.049999952316284
+   ]
+  ],
+  [
+   "Entry | glazed portal edge22",
+   "MESH",
+   [
+    21.556074142456055,
+    -21.153024673461914,
+    1.4500000476837158
+   ]
+  ],
+  [
+   "Entry | thin terracotta canopy edge22",
+   "MESH",
+   [
+    22.40606689453125,
+    -21.14965057373047,
+    3.049999952316284
+   ]
+  ],
+  [
+   "Entry | glazed portal edge25",
+   "MESH",
+   [
+    9.065152168273926,
+    -34.196372985839844,
+    1.4500000476837158
+   ]
+  ]
+ ],
+ "parented": 0,
+ "images": [
+  [
+   "Render Result",
+   "",
+   false
+  ],
+  [
+   "Viewer Node",
+   "",
+   false
+  ]
+ ],
+ "libraries": []
+}
