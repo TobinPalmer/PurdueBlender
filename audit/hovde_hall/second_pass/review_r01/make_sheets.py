@@ -60,8 +60,10 @@ def build(s):
 
 
 def main():
-    with open(sys.argv[1], encoding="utf-8") as fh:
+    with open(sys.argv[1], encoding="utf-8-sig") as fh:
         spec = json.load(fh)
+    if isinstance(spec, dict):
+        spec = [spec]
     for s in spec:
         if not (os.path.isfile(s["left"]) and os.path.isfile(s["right"])):
             print("SKIP (missing input) %s" % s["out"])

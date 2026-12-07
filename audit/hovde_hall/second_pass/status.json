@@ -14,24 +14,37 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "in_review",
+  "phase": "revising",
   "current_revision": "r01",
   "current_asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
   "reviews": [
-    {"review": "review_r01", "revision": "r01", "asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
-     "score": null, "interior_score": null, "accepted": false, "interior_accepted": false, "gates_passed": false,
-     "type": "primary", "reviewer_conversation_id": "1d0df683-a79e-4f09-85d3-24cf38eedfd4",
-     "result": "audit/hovde_hall/second_pass/review_r01/result.json", "state": "running (spawned 2026-12-07T18:53Z; stopped by the 22:10Z server restart; resumed 22:30Z)"}
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
+      "score": 6.8,
+      "interior_score": 8.3,
+      "accepted": false,
+      "interior_accepted": false,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "1d0df683-a79e-4f09-85d3-24cf38eedfd4",
+      "result": "audit/hovde_hall/second_pass/review_r01/result.json",
+      "state": "done (result.json written 2026-12-07T23:49:47Z; SHA verified at start and end)",
+      "failed_gates": [
+        "no_unresolved_material_discrepancy"
+      ]
+    }
   ],
-  "best_score": 0.0,
-  "best_interior_score": 0.0,
+  "best_score": 6.8,
+  "best_interior_score": 8.3,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r02 code committed (7d509dc7 rear wing bays, raised stair-bay entrance with side flight, dog-leg secondary stair; 031caf9f Trustees' Room wooden armchairs, uplighter pendants, continuous photo row, unsourced acoustic panel and gold seal removed). First test chain chain_r02t.json finished OK (fresh-open ok, 501 objects). 82e6c906 adds the President's office r02 furniture (pedestal desk with drawers, leather swivel chair, sage armchairs, sofa and lounge chair, round coffee table, limestone chimney-piece with firebox, limp US and Purdue flags), fluted pilaster strips and the large painting (puhistphot 784, 576, 422; forms estimated). Second test chain chain_r02t2.json queued 22:55Z (task-1935, Blender queue position 25 at 23:15Z); it now also renders i_presidents, i_presidents_rev, i_presidents_w. Rear projection r02 (sp_ext_a): each of the five bays now has its F01, F02 and F03 windows in one recessed strip with red-brown brick spandrels, and the three bump bays get small attic windows in the frieze (2019 Street View SE-rear oblique and pbuildings/404; sizes and depths estimated; rear cornice height left unchanged pending research request 7). Research requests 7 (rear projection) and 8 (Elliott connector, rear materials, stair-bay entrance, interior_layout updates) pending. The official r02 waits for the r01 review result.",
+  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code: 7d509dc7, 031caf9f, 82e6c906, df7c1b59, 10bbd33f committed; now writing the measured rear projection/pediment, end faces, SE rear entrance and NW pavilion fixes from research answers 7-8 (3a00b95b, adfcf14c), then folding the r01 findings (materials, front pavilions, portico, interior circulation). Test chain chain_r02t2 (task-1935) queued; official r02 after the fixes are verified.",
   "blockers": [],
-  "updated_at": "2026-12-07T18:33:00-05:00"
+  "updated_at": "2026-12-07T23:52:53Z"
 }
