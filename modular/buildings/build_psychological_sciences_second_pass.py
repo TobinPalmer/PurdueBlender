@@ -465,16 +465,19 @@ LAMP_GLASS = bmesh.new()
 
 
 def lantern(W, p, q, x, y, z, d0=0.0):
-    """Bronze wall lantern (w004): wall plate + bracket at the base, tall pale-glass body, cap; base at z.
-    d0: wall-face offset (r02: the lanterns sit on the projecting spandrel)."""
+    """Bronze wall lantern (w004): wall plate + bracket arm at the base, short post, tall pale-glass body, cap.
+    d0: wall-face offset (the lanterns sit on the projecting spandrel). r02: enlarged to the w004 proportions;
+    with z = LAMP_Z 2.74 the glass spans ~3.22-3.84 and the cap top is 3.96 (research D9: z ~3.1-3.9). ESTIMATE."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     u = u_at(W, i, x, y)
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.07, u + 0.07, z - 0.12, z + 0.16, d0 - 0.02, d0 + 0.04)   # wall plate
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z - 0.02, z + 0.04, d0, d0 + 0.30)    # bracket arm
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.10, u + 0.10, z + 0.04, z + 0.10, d0 + 0.17, d0 + 0.43)   # base
-    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.09, u + 0.09, z + 0.10, z + 0.60, d0 + 0.19, d0 + 0.41)    # glass body
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.12, u + 0.12, z + 0.60, z + 0.68, d0 + 0.16, d0 + 0.44)   # cap
+    c = d0 + 0.40   # lantern axis offset from the wall face
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z - 0.12, z + 0.20, d0 - 0.02, d0 + 0.04)   # wall plate
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z, z + 0.06, d0, c + 0.03)    # bracket arm
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.06, z + 0.40, c - 0.03, c + 0.03)   # post
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.13, u + 0.13, z + 0.40, z + 0.48, c - 0.13, c + 0.13)   # base
+    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.15, u + 0.15, z + 0.48, z + 1.10, c - 0.15, c + 0.15)    # glass body
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.18, u + 0.18, z + 1.10, z + 1.22, c - 0.18, c + 0.18)   # cap
     note('wall_lanterns', 1)
 
 

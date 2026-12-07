@@ -44,8 +44,11 @@ PAIRS = [
     ('s7_001', 's7_001_sla_1995_quicktake_from_wsw_x3.jpg', 'm_s7001.png'),
     ('k7_005', 'k7_005_psychnet_cartoon_1997_x3.jpg', 'm_k7005_north_elev.png'),
     ('ORT-1', 'PSYC-ORT1_ortho_psyc_ring_grid.jpg', 'm_ortho_roof.png'),
-    ('V1', 'PSYC-V1_door_lettering_2014_1600.jpg', 'c_e_door_lettering.png'),
-    ('V1_context', 'PSYC-V1_door_lettering_2014_1600.jpg', 'c_e_vestibule.png'),
+    ('V1', 'PSYC-V1_door_lettering_2014_1600.jpg', 'c_n_door_lettering.png'),     # r02: V1 = north main entrance (answer 3)
+    ('V1_context', 'PSYC-V1_door_lettering_2014_1600.jpg', 'c_main_door.png'),
+    ('EARCH_2618', 'EARCH-2618_2007_psyc_sw2_crop_x3p5.jpg', 'm_earch2618.png'),   # fitted camera (aerial_cam_fits.json)
+    ('EARCH_2621', 'EARCH-2621_psyc_ne_crop_x2.jpg', 'm_earch2621.png'),           # fitted camera (aerial_cam_fits.json)
+    ('IND_ORT_2023', 'IND-ORT-2023_psyc_crop.jpg', 'm_ortho_roof.png'),            # top view; framing not matched
 ]
 BA_VIEWS = ['north', 'northeast', 'northwest', 'southeast', 'southwest', 'west', 'east', 'south', 'roof',
             'eye_north', 'eye_east', 'eye_south', 'eye_west']
