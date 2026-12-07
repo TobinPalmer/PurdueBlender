@@ -6,6 +6,12 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **17:25Z: resumed after the restart.** Reviewer r01 (2a86e00d-…) resumed at 15:30Z and is still working (review_r01/
+  has evaluator.py and viewpoint_coverage.json so far). `tools/cutaways.py` was tested on the r01 cache copy
+  (`cache/math_sciences/cutaway_test_r01/`, 4 views, 717 s, one slot) and the section lighting was then adjusted.
+  Brief 1.8 (think-like-claude) applies from 17:20Z: proof rules for claims, `final_report.md` (skill section 10
+  format) before the final commit, and the new rule-1 line is in `reviewer_prompt_template.md` for future reviewers.
+
 - **Paused 15:09Z (coordinator pause request, laptop restart).** Asset on disk = r01 `604fd8fde85f…` (unchanged).
   Primary reviewer r01 (conversation 2a86e00d-b0ba-4fe3-af30-858f30e8aeb5) was told to pause; its `review_r01/` and
   cache folder are partial. On resume: send_message that reviewer to resume (it must re-run any killed Blender job; if it
