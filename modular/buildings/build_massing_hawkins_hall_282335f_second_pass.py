@@ -195,7 +195,7 @@ def build_materials():
         MATS[key] = m
 
     # 1. TRUE 4-FACE TRIPLANAR PURDUE MID-CENTURY RED-ORANGE RUNNING-BOND BRICK
-    # Matches sv_03, sv_05, purdue_hawkins_hero_exterior.jpg cleanly across ALL 4 walls!
+    # Calibrated across ALL 4 elevations (N/S/E/W) for crisp variegated terracotta brickwork w/ ZERO moire!
     m, nt, bsdf, _ = new_mat("HAWK_Brick_Purdue")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
@@ -228,15 +228,15 @@ def build_materials():
         brk = nt.nodes.new("ShaderNodeTexBrick")
         brk.offset = 0.5
         brk.inputs["Scale"].default_value = 1.0
-        brk.inputs["Mortar Size"].default_value = 0.012
-        brk.inputs["Mortar Smooth"].default_value = 0.15
-        brk.inputs["Bias"].default_value = -0.10
-        brk.inputs["Brick Width"].default_value = 0.24
-        brk.inputs["Row Height"].default_value = 0.078
-        # Rich warm mid-century Purdue red-orange brick (calibrated to sv_03 / sv_05 / hero photo!)
-        brk.inputs["Color1"].default_value = (0.24, 0.072, 0.044, 1.0)
-        brk.inputs["Color2"].default_value = (0.15, 0.046, 0.030, 1.0)
-        brk.inputs["Mortar"].default_value = (0.35, 0.33, 0.30, 1.0)
+        brk.inputs["Mortar Size"].default_value = 0.008
+        brk.inputs["Mortar Smooth"].default_value = 0.34
+        brk.inputs["Bias"].default_value = -0.14
+        brk.inputs["Brick Width"].default_value = 0.28
+        brk.inputs["Row Height"].default_value = 0.095
+        # Deep rich warm Purdue red-orange terracotta brick + warm recessed shadow mortar (zero sunlit pink washout!)
+        brk.inputs["Color1"].default_value = (0.22, 0.050, 0.023, 1.0)
+        brk.inputs["Color2"].default_value = (0.105, 0.024, 0.013, 1.0)
+        brk.inputs["Mortar"].default_value = (0.165, 0.140, 0.118, 1.0)
         nt.links.new(vec_out, brk.inputs["Vector"])
         return brk
 
@@ -252,19 +252,41 @@ def build_materials():
     nt.links.new(brk_uz.outputs["Fac"], mix_bf.inputs["A"])
     nt.links.new(brk_vz.outputs["Fac"], mix_bf.inputs["B"])
 
-    ns_w = nt.nodes.new("ShaderNodeTexNoise")
-    ns_w.inputs["Scale"].default_value = 0.42; ns_w.inputs["Detail"].default_value = 5.0
-    nt.links.new(mp.outputs["Vector"], ns_w.inputs["Vector"])
+    # Two-scale warm kiln-lot tonal variegation (pure warm tonal ramp — zero rainbow RGB desaturation!)
+    ns_macro = nt.nodes.new("ShaderNodeTexNoise")
+    ns_macro.inputs["Scale"].default_value = 0.32; ns_macro.inputs["Detail"].default_value = 4.0
+    nt.links.new(mp.outputs["Vector"], ns_macro.inputs["Vector"])
+    ns_micro = nt.nodes.new("ShaderNodeTexNoise")
+    ns_micro.inputs["Scale"].default_value = 3.2; ns_micro.inputs["Detail"].default_value = 6.0
+    nt.links.new(mp.outputs["Vector"], ns_micro.inputs["Vector"])
+    mix_ns = nt.nodes.new("ShaderNodeMix"); mix_ns.data_type = 'FLOAT'
+    mix_ns.inputs["Factor"].default_value = 0.55
+    nt.links.new(ns_macro.outputs["Fac"], mix_ns.inputs["A"])
+    nt.links.new(ns_micro.outputs["Fac"], mix_ns.inputs["B"])
+    cr_w = nt.nodes.new("ShaderNodeValToRGB")
+    cr_w.color_ramp.elements[0].position = 0.25; cr_w.color_ramp.elements[0].color = (0.72, 0.58, 0.48, 1.0)
+    cr_w.color_ramp.elements[1].position = 0.78; cr_w.color_ramp.elements[1].color = (1.16, 1.02, 0.90, 1.0)
+    nt.links.new(mix_ns.outputs["Result"], cr_w.inputs["Fac"])
     mix_w = nt.nodes.new("ShaderNodeMix"); mix_w.data_type = 'RGBA'; mix_w.blend_type = 'MULTIPLY'
-    mix_w.inputs["Factor"].default_value = 0.24
+    mix_w.inputs["Factor"].default_value = 0.42
     nt.links.new(mix_bc.outputs["Result"], mix_w.inputs["A"])
-    nt.links.new(ns_w.outputs["Color"], mix_w.inputs["B"])
+    nt.links.new(cr_w.outputs["Color"], mix_w.inputs["B"])
     nt.links.new(mix_w.outputs["Result"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.84
+    bsdf.inputs["Roughness"].default_value = 0.88
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.18
 
+    # Subtle brick mortar + tactile clay-surface micro-bump (zero grazing moire!)
+    ns_grain = nt.nodes.new("ShaderNodeTexNoise")
+    ns_grain.inputs["Scale"].default_value = 14.0; ns_grain.inputs["Detail"].default_value = 5.0
+    nt.links.new(mp.outputs["Vector"], ns_grain.inputs["Vector"])
+    mix_h = nt.nodes.new("ShaderNodeMix"); mix_h.data_type = 'FLOAT'
+    mix_h.inputs["Factor"].default_value = 0.28
+    nt.links.new(mix_bf.outputs["Result"], mix_h.inputs["A"])
+    nt.links.new(ns_grain.outputs["Fac"], mix_h.inputs["B"])
     bmp = nt.nodes.new("ShaderNodeBump")
-    bmp.inputs["Strength"].default_value = 0.32; bmp.inputs["Distance"].default_value = 0.012
-    nt.links.new(mix_bf.outputs["Result"], bmp.inputs["Height"])
+    bmp.inputs["Strength"].default_value = 0.24; bmp.inputs["Distance"].default_value = 0.008
+    nt.links.new(mix_h.outputs["Result"], bmp.inputs["Height"])
     nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     MATS["brick"] = m
 
@@ -401,29 +423,59 @@ def build_materials():
     nt.links.new(bmp_a.outputs["Normal"], bsdf.inputs["Normal"])
     MATS["ceiling_act"] = m
 
-    # Mid-Century Modern Dark Walnut & Warm Oak Veneer (subtle refined wood grain — zero zebra striping!)
-    def wood_pbr(key, name, c0, c1, rough=0.40):
+    # Mid-Century Modern Dark Walnut & Warm Rift-Cut Oak Veneer
+    # Normal-aware fine anisotropic straight noise grain — ZERO wave ripples, camo blotches, or corduroy stripes!
+    def wood_pbr(key, name, c0, c1, rough=0.38):
         m, nt, bsdf, _ = new_mat(name)
         tc = nt.nodes.new("ShaderNodeTexCoord")
-        mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0.0, 0.0, -THETA)
-        mp.inputs["Scale"].default_value = (1.8, 1.8, 0.45)
-        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-        wv_w = nt.nodes.new("ShaderNodeTexWave"); wv_w.wave_type = 'BANDS'; wv_w.bands_direction = 'X'
-        wv_w.inputs["Scale"].default_value = 2.6; wv_w.inputs["Distortion"].default_value = 4.2; wv_w.inputs["Detail"].default_value = 5.0
-        nt.links.new(mp.outputs["Vector"], wv_w.inputs["Vector"])
+        geom = nt.nodes.new("ShaderNodeNewGeometry")
+        sep_n = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geom.outputs["Normal"], sep_n.inputs["Vector"])
+        abs_nz = nt.nodes.new("ShaderNodeMath"); abs_nz.operation = 'ABSOLUTE'
+        nt.links.new(sep_n.outputs["Z"], abs_nz.inputs[0])
+        w_horz = nt.nodes.new("ShaderNodeMapRange")
+        w_horz.inputs["From Min"].default_value = 0.55; w_horz.inputs["From Max"].default_value = 0.80
+        nt.links.new(abs_nz.outputs["Value"], w_horz.inputs["Value"])
+
+        # Vertical faces (walls, doors, bed frames, wardrobes, sconces): fine straight vertical grain
+        mp_v = nt.nodes.new("ShaderNodeMapping"); mp_v.inputs["Rotation"].default_value = (0.0, 0.0, -THETA)
+        mp_v.inputs["Scale"].default_value = (16.0, 16.0, 1.4)
+        nt.links.new(tc.outputs["Object"], mp_v.inputs["Vector"])
+        ns_v = nt.nodes.new("ShaderNodeTexNoise")
+        ns_v.inputs["Scale"].default_value = 2.4; ns_v.inputs["Detail"].default_value = 8.0
+        ns_v.inputs["Roughness"].default_value = 0.62; ns_v.inputs["Distortion"].default_value = 0.10
+        nt.links.new(mp_v.outputs["Vector"], ns_v.inputs["Vector"])
+
+        # Horizontal faces (tabletops, desks, coffee tables): fine straight longitudinal grain
+        mp_h = nt.nodes.new("ShaderNodeMapping"); mp_h.inputs["Rotation"].default_value = (0.0, 0.0, -THETA)
+        mp_h.inputs["Scale"].default_value = (1.6, 16.0, 16.0)
+        nt.links.new(tc.outputs["Object"], mp_h.inputs["Vector"])
+        ns_h = nt.nodes.new("ShaderNodeTexNoise")
+        ns_h.inputs["Scale"].default_value = 2.4; ns_h.inputs["Detail"].default_value = 8.0
+        ns_h.inputs["Roughness"].default_value = 0.62; ns_h.inputs["Distortion"].default_value = 0.10
+        nt.links.new(mp_h.outputs["Vector"], ns_h.inputs["Vector"])
+
+        mix_g = nt.nodes.new("ShaderNodeMix"); mix_g.data_type = 'FLOAT'
+        nt.links.new(w_horz.outputs["Result"], mix_g.inputs["Factor"])
+        nt.links.new(ns_v.outputs["Fac"], mix_g.inputs["A"])
+        nt.links.new(ns_h.outputs["Fac"], mix_g.inputs["B"])
+
         cr_w = nt.nodes.new("ShaderNodeValToRGB")
         cr_w.color_ramp.elements[0].position = 0.25; cr_w.color_ramp.elements[0].color = c0
-        cr_w.color_ramp.elements[1].position = 0.75; cr_w.color_ramp.elements[1].color = c1
-        nt.links.new(wv_w.outputs["Fac"], cr_w.inputs["Fac"])
+        cr_w.color_ramp.elements[1].position = 0.78; cr_w.color_ramp.elements[1].color = c1
+        nt.links.new(mix_g.outputs["Result"], cr_w.inputs["Fac"])
         nt.links.new(cr_w.outputs["Color"], bsdf.inputs["Base Color"])
         bsdf.inputs["Roughness"].default_value = rough
-        bmp_w = nt.nodes.new("ShaderNodeBump"); bmp_w.inputs["Strength"].default_value = 0.05; bmp_w.inputs["Distance"].default_value = 0.003
-        nt.links.new(wv_w.outputs["Fac"], bmp_w.inputs["Height"])
+        if "Coat Weight" in bsdf.inputs:
+            bsdf.inputs["Coat Weight"].default_value = 0.12
+            bsdf.inputs["Coat Roughness"].default_value = 0.35
+        bmp_w = nt.nodes.new("ShaderNodeBump"); bmp_w.inputs["Strength"].default_value = 0.022; bmp_w.inputs["Distance"].default_value = 0.002
+        nt.links.new(mix_g.outputs["Result"], bmp_w.inputs["Height"])
         nt.links.new(bmp_w.outputs["Normal"], bsdf.inputs["Normal"])
         MATS[key] = m
 
-    wood_pbr("walnut", "HAWK_Int_Walnut_MCM", (0.16, 0.10, 0.058, 1.0), (0.24, 0.155, 0.090, 1.0), 0.38)
-    wood_pbr("oak_wood", "HAWK_Int_Oak_Warm", (0.38, 0.25, 0.13, 1.0), (0.52, 0.36, 0.20, 1.0), 0.42)
+    wood_pbr("walnut", "HAWK_Int_Walnut_MCM", (0.165, 0.105, 0.062, 1.0), (0.215, 0.140, 0.084, 1.0), 0.36)
+    wood_pbr("oak_wood", "HAWK_Int_Oak_Warm", (0.39, 0.270, 0.150, 1.0), (0.465, 0.330, 0.190, 1.0), 0.40)
 
     # Furniture & Accent Materials
     quick_pbr("laminate_white", "HAWK_Int_Table_White", (0.86, 0.87, 0.86, 1.0), 0.32, 0.0)
@@ -597,6 +649,18 @@ class MeshBuilder:
         poly = [(uc + rad * math.cos(2 * math.pi * k / segs),
                  vc + rad * math.sin(2 * math.pi * k / segs)) for k in range(segs)]
         self.prism_uv(mat_key, poly, z0, z1, smooth_sides=smooth)
+
+    def sphere(self, mat_key, uc, vc, zc, rad, segs=12, rings=8):
+        if rad <= 1e-5:
+            return
+        bm = self._bm(mat_key)
+        res = bmesh.ops.create_uvsphere(bm, u_segments=segs, v_segments=rings, radius=rad)
+        wc = Vector(to_world(uc, vc, zc))
+        for v in res["verts"]:
+            v.co += wc
+        for v in res["verts"]:
+            for f in v.link_faces:
+                f.smooth = True
 
     def quad_3d(self, mat_key, p0, p1, p2, p3, uv_rect=False):
         bm = self._bm(mat_key)
@@ -1411,22 +1475,118 @@ def build_interior(coll):
         mb.cyl_z("steel_dark", uc + bx * 0.23, vc + by * 0.23, 0.018, zb + 0.40, zb + 0.66, segs=8)
 
     def add_wood_dorm_chair(uc, vc, z0, face_dir='+u'):
-        """Mid-century Purdue oak/walnut dorm desk chair matching HAWK_single_desk.jpg & HAWK_double_desk.jpg!"""
+        """Mid-century Purdue oak/walnut dorm desk chair w/ contoured curved oak backrest (HAWK_single_desk.jpg!)."""
         zb = z0 + (0.048 if z0 < 0.1 else 0.008)
         bx, by = {'+v': (0, -1), '-v': (0, 1), '+u': (-1, 0), '-u': (1, 0)}[face_dir]
         tx, ty = -by, bx
-        # 4 oak frame legs
+        # 4 tapered oak frame legs
         for sb in (-0.19, 0.19):
             for st in (-0.19, 0.19):
                 lu, lv = uc + bx * sb + tx * st, vc + by * sb + ty * st
                 zh = zb + (0.82 if sb > 0 else 0.44)
-                mb.box("oak_wood", lu - 0.018, lu + 0.018, lv - 0.018, lv + 0.018, zb + 0.004, zh)
-        # Cushioned dark seat + curved oak backrest slat
-        mb.box("chair_black", uc - 0.21, uc + 0.21, vc - 0.21, vc + 0.21, zb + 0.442, zb + 0.485)
-        bu, bv = uc + bx * 0.19, vc + by * 0.19
-        du = abs(tx) * 0.21 + abs(bx) * 0.018
-        dv = abs(ty) * 0.21 + abs(by) * 0.018
-        mb.box("oak_wood", bu - du, bu + du, bv - dv, bv + dv, zb + 0.64, zb + 0.81)
+                mb.cyl_z("oak_wood", lu, lv, 0.017, zb + 0.004, zh, segs=8)
+        # Cushioned dark seat + 6-segment contoured curved oak backrest
+        mb.box("chair_black", uc - 0.205, uc + 0.205, vc - 0.205, vc + 0.205, zb + 0.442, zb + 0.486)
+        bm_o = mb._bm("oak_wood")
+        for k in range(6):
+            f0, f1 = -1.0 + 2.0 * k / 6.0, -1.0 + 2.0 * (k + 1) / 6.0
+            t0, t1 = 0.205 * f0, 0.205 * f1
+            bow0, bow1 = 0.028 * (1.0 - f0 * f0), 0.028 * (1.0 - f1 * f1)
+            p00 = (uc + bx * (0.178 + bow0) + tx * t0, vc + by * (0.178 + bow0) + ty * t0, zb + 0.62)
+            p10 = (uc + bx * (0.178 + bow1) + tx * t1, vc + by * (0.178 + bow1) + ty * t1, zb + 0.62)
+            p11 = (uc + bx * (0.202 + bow1) + tx * t1, vc + by * (0.202 + bow1) + ty * t1, zb + 0.81)
+            p01 = (uc + bx * (0.202 + bow0) + tx * t0, vc + by * (0.202 + bow0) + ty * t0, zb + 0.81)
+            q00, q10 = (p00[0] + bx * 0.022, p00[1] + by * 0.022, p00[2]), (p10[0] + bx * 0.022, p10[1] + by * 0.022, p10[2])
+            q11, q01 = (p11[0] + bx * 0.022, p11[1] + by * 0.022, p11[2]), (p01[0] + bx * 0.022, p01[1] + by * 0.022, p01[2])
+            vs = [bm_o.verts.new(to_world(*pt)) for pt in (p00, p10, p11, p01, q00, q10, q11, q01)]
+            for idxs in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (2, 6, 7, 3), (1, 5, 6, 2), (3, 7, 4, 0)):
+                f = bm_o.faces.new([vs[i] for i in idxs]); f.smooth = True
+
+    def add_music_rehearsal_chair(uc, vc, z0, face_dir='+v'):
+        """Slender contoured symphony/music rehearsal chair (tubular steel frame + rounded cushioned seat + curved back!)."""
+        zb = z0 + (0.048 if z0 < 0.1 else 0.008)
+        bx, by = {'+v': (0, -1), '-v': (0, 1), '+u': (-1, 0), '-u': (1, 0)}[face_dir]
+        tx, ty = -by, bx
+        # 4 slender dark tubular steel legs (splayed slightly for realistic music-chair silhouette)
+        for sb in (-0.19, 0.19):
+            for st in (-0.19, 0.19):
+                lu, lv = uc + bx * sb + tx * st, vc + by * sb + ty * st
+                zh = zb + (0.78 if sb > 0 else 0.43)
+                mb.cyl_z("steel_dark", lu, lv, 0.012, zb + 0.004, zh, segs=8)
+        # Rounded contoured upholstered seat cushion
+        mb.cyl_z("chair_black", uc, vc, 0.215, zb + 0.432, zb + 0.480, segs=18)
+        # 8-segment smooth curved ergonomic backrest
+        bm_c = mb._bm("chair_black")
+        for k in range(8):
+            f0, f1 = -1.0 + 2.0 * k / 8.0, -1.0 + 2.0 * (k + 1) / 8.0
+            t0, t1 = 0.21 * f0, 0.21 * f1
+            bow0, bow1 = 0.042 * (1.0 - f0 * f0), 0.042 * (1.0 - f1 * f1)
+            p00 = (uc + bx * (0.175 + bow0) + tx * t0, vc + by * (0.175 + bow0) + ty * t0, zb + 0.56)
+            p10 = (uc + bx * (0.175 + bow1) + tx * t1, vc + by * (0.175 + bow1) + ty * t1, zb + 0.56)
+            p11 = (uc + bx * (0.215 + bow1) + tx * t1, vc + by * (0.215 + bow1) + ty * t1, zb + 0.84)
+            p01 = (uc + bx * (0.215 + bow0) + tx * t0, vc + by * (0.215 + bow0) + ty * t0, zb + 0.84)
+            q00, q10 = (p00[0] + bx * 0.026, p00[1] + by * 0.026, p00[2]), (p10[0] + bx * 0.026, p10[1] + by * 0.026, p10[2])
+            q11, q01 = (p11[0] + bx * 0.026, p11[1] + by * 0.026, p11[2]), (p01[0] + bx * 0.026, p01[1] + by * 0.026, p01[2])
+            vs = [bm_c.verts.new(to_world(*pt)) for pt in (p00, p10, p11, p01, q00, q10, q11, q01)]
+            for idxs in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (2, 6, 7, 3), (1, 5, 6, 2), (3, 7, 4, 0)):
+                f = bm_c.faces.new([vs[i] for i in idxs]); f.smooth = True
+
+    def add_community_restroom(u0, u1, v0, v1, zf, zc, ext_win_side='south'):
+        """Complete residential floor community restroom: ceramic tile, 3 floor-pilastered toilet stalls, recessed vanity sinks & mirrors — 100% clear of exterior windows!"""
+        zb = zf + (0.048 if zf < 0.1 else 0.008)
+        mb.box("tile_restroom", u0 + 0.08, u1 - 0.08, v0 + 0.08, v1 - 0.08, zb + 0.002, zb + 0.012)
+        # Keep exterior window wall 100% clear! Put vanity on solid opposite interior wall & 3 toilet stalls along interior side wall!
+        if ext_win_side == 'south':
+            v_van0, v_van1 = v1 - 0.68, v1 - 0.10
+            vm_m, vf_fauc = v1 - 0.12, v1 - 0.22
+            st_v0, st_v1 = v0 + 1.10, v1 - 1.05
+            st_u_wall, st_u_front, u_dir = u0 + 0.12, u0 + 1.55, 1
+        else:  # ext_win_side == 'north'
+            v_van0, v_van1 = v0 + 0.10, v0 + 0.68
+            vm_m, vf_fauc = v0 + 0.12, v0 + 0.22
+            st_v0, st_v1 = v0 + 1.05, v1 - 1.10
+            st_u_wall, st_u_front, u_dir = u1 - 0.12, u1 - 1.55, -1
+        # 3 floor-pilastered toilet stalls along solid interior side wall
+        n_stalls = 3
+        sw = (st_v1 - st_v0) / n_stalls
+        for k in range(n_stalls + 1):
+            sv = st_v0 + k * sw
+            mb.box("stainless", st_u_front - 0.035, st_u_front + 0.035, sv - 0.035, sv + 0.035, zb + 0.014, zb + 2.12)
+            if 0 < k < n_stalls:
+                mb.box("alum_silver", min(st_u_wall, st_u_front) + 0.04, max(st_u_wall, st_u_front) - 0.04, sv - 0.018, sv + 0.018, zb + 0.30, zb + 1.88)
+        mb.box("stainless", st_u_front - 0.025, st_u_front + 0.025, st_v0 - 0.02, st_v1 + 0.02, zb + 2.08, zb + 2.14)
+        for k in range(n_stalls):
+            sv0 = st_v0 + k * sw
+            svc = sv0 + 0.5 * sw
+            mb.box("alum_silver", st_u_front - 0.016, st_u_front + 0.016, sv0 + 0.10, sv0 + sw - 0.10, zb + 0.32, zb + 1.86)
+            tu_t = st_u_wall + u_dir * 0.18
+            tu_b = st_u_wall + u_dir * 0.48
+            mb.box("laminate_white", min(st_u_wall + u_dir * 0.06, tu_t), max(st_u_wall + u_dir * 0.06, tu_t), svc - 0.20, svc + 0.20, zb + 0.42, zb + 0.84)
+            mb.cyl_z("laminate_white", tu_b, svc, 0.19, zb + 0.016, zb + 0.42, segs=14)
+            mb.cyl_z("steel_dark", tu_b, svc, 0.12, zb + 0.422, zb + 0.432, segs=12)
+        # Multi-sink vanity counter along solid interior wall (walnut cabinet w/ doors/pulls + granite counter + 3 recessed oval basins + curved faucets + framed glossy mirror!)
+        u_va = u0 + 2.60 if ext_win_side == 'south' else u0 + 0.35
+        u_vb = u1 - 0.20 if ext_win_side == 'south' else u1 - 2.10
+        mb.box("walnut", u_va + 0.04, u_vb - 0.04, v_van0 + 0.04, v_van1 - 0.04, zb + 0.016, zb + 0.82)
+        mb.box("granite_desk", u_va, u_vb, v_van0, v_van1, zb + 0.825, zb + 0.875)
+        vc_van = 0.5 * (v_van0 + v_van1)
+        v_cab_front = v_van0 + 0.030 if ext_win_side == 'south' else v_van1 - 0.030
+        v_spout_dir = -1 if ext_win_side == 'south' else 1
+        for k in range(3):
+            su_s = u_va + 0.62 + k * ((u_vb - u_va - 1.24) / 2.0)
+            mb.cyl_z("laminate_white", su_s, vc_van, 0.21, zb + 0.877, zb + 0.892, segs=16)
+            mb.cyl_z("steel_dark", su_s, vc_van, 0.14, zb + 0.894, zb + 0.902, segs=14)
+            mb.cyl_z("stainless", su_s, vf_fauc, 0.015, zb + 0.878, zb + 1.07, segs=8)
+            mb.box("stainless", su_s - 0.012, su_s + 0.012, min(vf_fauc, vf_fauc + v_spout_dir * 0.12),
+                   max(vf_fauc, vf_fauc + v_spout_dir * 0.12), zb + 1.045, zb + 1.072)
+            # Slim stainless cabinet pulls on vanity face
+            mb.box("stainless", su_s - 0.08, su_s + 0.08, v_cab_front - 0.014, v_cab_front + 0.014, zb + 0.66, zb + 0.685)
+        # Framed glossy stainless architectural mirror (bronze frame + polished mirror pane)
+        mb.box("alum_bronze", u_va + 0.06, u_vb - 0.06, vm_m - 0.024, vm_m + 0.024, zb + 1.12, zb + 2.08)
+        v_mir = vm_m + v_spout_dir * 0.028
+        mb.box("stainless", u_va + 0.12, u_vb - 0.12, min(v_mir, v_mir + v_spout_dir * 0.008),
+               max(v_mir, v_mir + v_spout_dir * 0.008), zb + 1.17, zb + 2.03)
+        led_bar(u0 + 0.80, u1 - 0.80, 0.5 * (v0 + v1) - 0.10, 0.5 * (v0 + v1) + 0.10, zc)
 
     def add_lounge_armchair(uc, vc, z0, face_ang=0.0, mat="fabric_green"):
         zb0 = z0 + 0.008
@@ -1679,10 +1839,14 @@ def build_interior(coll):
 
     # -------------------------------------------------------------------
     # MONOLITHIC-SOFFIT SWITCHBACK STAIRWELL BUILDER (3 STAIRWELLS, CODE-COMPLIANT!)
-    # Includes contrasting dark anti-slip nosings & upper-floor landing guardrails!
+    # Floor landing at NORTH end so EVERY exterior window opens onto a 100% clear landing (0% soffit clipping!).
+    # Top landing finishes flush with surrounding floor material (0 protruding concrete lip!).
     # -------------------------------------------------------------------
-    def build_stairwell(u0, u1, v0, v1, n_floors):
+    def build_stairwell(u0, u1, v0, v1, n_floors, landing_depth=1.50, mid_depth=1.15, top_finish="vct_cream", corridor_side='-u'):
         uc = 0.5 * (u0 + u1)
+        v_fl0 = v1 - landing_depth      # North floor landing: [v_fl0 .. v1]
+        v_mid1 = v0 + mid_depth         # South mid-landing:   [v0 .. v_mid1]
+
         def monolithic_flight(ua, ub, va, vb, za, zb, n_st=9):
             bm = mb._bm("concrete_struct")
             soffit_d = 0.22
@@ -1719,60 +1883,66 @@ def build_interior(coll):
             zf = FL_Z[fl] + (0.048 if fl == 0 else 0.008)
             znext = FL_Z[fl + 1]
             zm = 0.5 * (zf + znext)
-            monolithic_flight(u0 + 0.14, uc - 0.09, v0 + 1.35, v1 - 1.35, zf, zm, 9)
-            mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v1 - 1.35, v1 - 0.12, zm - 0.24, zm)
-            mb.box("nosing_dark", uc + 0.11, u1 - 0.16, v1 - 1.34, v1 - 1.29, zm + 0.004, zm + 0.012)
-            monolithic_flight(uc + 0.09, u1 - 0.14, v1 - 1.35, v0 + 1.35, zm, znext, 9)
-            mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v0 + 0.12, v0 + 1.35, max(0.01, FL_Z[fl] - 0.24), max(0.03, FL_Z[fl] - 0.018))
-            mb.box("terrazzo", u0 + 0.16, u1 - 0.16, v0 + 0.14, v0 + 1.33, max(0.036, FL_Z[fl] - 0.012), zf)
-            mb.box("nosing_dark", u0 + 0.16, uc - 0.11, v0 + 1.29, v0 + 1.34, zf + 0.004, zf + 0.012)
+            # Lower flight: West half runs SOUTH from North floor landing (v_fl0) to South mid-landing (v_mid1)
+            monolithic_flight(u0 + 0.14, uc - 0.09, v_fl0, v_mid1, zf, zm, 9)
+            # South mid-landing slab at z = zm (100% behind solid blank corner pier!)
+            mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v0 + 0.12, v_mid1, zm - 0.24, zm)
+            mb.box("nosing_dark", uc + 0.11, u1 - 0.16, v_mid1 - 0.055, v_mid1 - 0.005, zm + 0.004, zm + 0.012)
+            # Upper flight: East half runs NORTH from South mid-landing (v_mid1) up to North floor landing (v_fl0)
+            monolithic_flight(uc + 0.09, u1 - 0.14, v_mid1, v_fl0, zm, znext, 9)
+            # North floor landing slab at z = FL_Z[fl] (skip fl=0 since ground foundation slab already covers floor 0!)
+            if fl > 0:
+                mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v_fl0, v1 - 0.12, FL_Z[fl] - 0.24, FL_Z[fl] - 0.024)
+                mb.box("vct_cream", u0 + 0.16, u1 - 0.16, v_fl0 + 0.01, v1 - 0.14, FL_Z[fl] - 0.014, FL_Z[fl])
+            mb.box("nosing_dark", u0 + 0.16, uc - 0.11, v_fl0 + 0.01, v_fl0 + 0.060, zf + 0.004, zf + 0.012)
             # Continuous stainless balusters & rails on both flights
             for step_k in range(10):
                 t = step_k / 9.0
-                pv_l = (v0 + 1.35) + t * ((v1 - 1.35) - (v0 + 1.35))
+                pv_l = v_fl0 + t * (v_mid1 - v_fl0)
                 pz_l = zf + t * (zm - zf)
                 mb.cyl_z("stainless", uc - 0.07, pv_l, 0.014, pz_l + 0.01, pz_l + 0.94, segs=6)
-                pv_u = (v1 - 1.35) + t * ((v0 + 1.35) - (v1 - 1.35))
+                pv_u = v_mid1 + t * (v_fl0 - v_mid1)
                 pz_u = zm + t * (znext - zm)
                 mb.cyl_z("stainless", uc + 0.07, pv_u, 0.014, pz_u + 0.01, pz_u + 0.94, segs=6)
             for dr in (0.48, 0.94):
-                mb.quad_3d("stainless", (uc - 0.085, v0 + 1.35, zf + dr), (uc - 0.085, v1 - 1.35, zm + dr),
-                           (uc - 0.055, v1 - 1.35, zm + dr + 0.035), (uc - 0.055, v0 + 1.35, zf + dr + 0.035))
-                mb.quad_3d("stainless", (uc + 0.055, v1 - 1.35, zm + dr), (uc + 0.055, v0 + 1.35, znext + dr),
-                           (uc + 0.085, v0 + 1.35, znext + dr + 0.035), (uc + 0.085, v1 - 1.35, zm + dr + 0.035))
-            mb.box("stainless", uc - 0.085, uc + 0.085, v1 - 1.37, v1 - 1.33, zm + 0.92, zm + 0.96)
-            mb.box("led_linear", u0 + 0.40, u1 - 0.40, v0 + 0.55, v0 + 0.75, znext - 0.34, znext - 0.28)
-        # Code-compliant continuous stainless guardrails along exposed upper-floor horizontal corridor/landing slab edges (North + West edges on ALL upper floors!)
+                mb.quad_3d("stainless", (uc - 0.085, v_fl0, zf + dr), (uc - 0.085, v_mid1, zm + dr),
+                           (uc - 0.055, v_mid1, zm + dr + 0.035), (uc - 0.055, v_fl0, zf + dr + 0.035))
+                mb.quad_3d("stainless", (uc + 0.055, v_mid1, zm + dr), (uc + 0.055, v_fl0, znext + dr),
+                           (uc + 0.085, v_fl0, znext + dr + 0.035), (uc + 0.085, v_mid1, zm + dr + 0.035))
+            mb.box("stainless", uc - 0.085, uc + 0.085, v_mid1 - 0.02, v_mid1 + 0.02, zm + 0.92, zm + 0.96)
+            mb.box("led_linear", u0 + 0.40, u1 - 0.40, v_fl0 + 0.50, v_fl0 + 0.70, znext - 0.34, znext - 0.28)
+        # Code-compliant continuous stainless guardrails along ALL exposed upper-floor shaft slab edges!
+        u_rail = (u0 - 0.10) if corridor_side == '-u' else (u1 + 0.10)
         for fl_g in range(1, n_floors + 1):
             zg = FL_Z[fl_g]
-            # North slab edge overlooking stairwell shaft (v = v1 + 0.10)
+            # South slab edge overlooking shaft void (v = v0 - 0.10)
             n_bu = max(7, int(((u1 - 0.08) - (u0 - 0.10)) / 0.36))
             for kb in range(n_bu + 1):
                 bu = (u0 - 0.10) + kb * ((u1 - 0.08) - (u0 - 0.10)) / n_bu
-                mb.cyl_z("stainless", bu, v1 + 0.10, 0.014, zg + 0.022, zg + 1.02, segs=6)
-            for rz0, rz1 in ((0.022, 0.068), (0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
-                mb.box("stainless", u0 - 0.115, u1 - 0.065, v1 + 0.08, v1 + 0.12, zg + rz0, zg + rz1)
-            # West slab edge overlooking stairwell shaft (u = u0 - 0.10, v = v0 + 1.35 .. v1 + 0.10)
-            n_bv = max(6, int(((v1 + 0.10) - (v0 + 1.35)) / 0.36))
+                mb.cyl_z("stainless", bu, v0 - 0.10, 0.014, zg + 0.014, zg + 1.02, segs=6)
+            for rz0, rz1 in ((0.014, 0.058), (0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
+                mb.box("stainless", u0 - 0.115, u1 - 0.065, v0 - 0.12, v0 - 0.08, zg + rz0, zg + rz1)
+            # Corridor-side slab edge overlooking shaft void (v = v0 - 0.10 .. v_fl0)
+            n_bv = max(6, int((v_fl0 - (v0 - 0.10)) / 0.36))
             for kb in range(n_bv + 1):
-                bv = (v0 + 1.35) + kb * ((v1 + 0.10) - (v0 + 1.35)) / n_bv
-                mb.cyl_z("stainless", u0 - 0.10, bv, 0.014, zg + 0.022, zg + 1.02, segs=6)
-            for rz0, rz1 in ((0.022, 0.068), (0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
-                mb.box("stainless", u0 - 0.12, u0 - 0.08, v0 + 1.33, v1 + 0.075, zg + rz0, zg + rz1)
-        # Top landing + safety guardrail closing unused flight opening edge
+                bv = (v0 - 0.10) + kb * (v_fl0 - (v0 - 0.10)) / n_bv
+                mb.cyl_z("stainless", u_rail, bv, 0.014, zg + 0.014, zg + 1.02, segs=6)
+            for rz0, rz1 in ((0.014, 0.058), (0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
+                mb.box("stainless", u_rail - 0.02, u_rail + 0.02, v0 - 0.075, v_fl0 + 0.02, zg + rz0, zg + rz1)
+        # Top floor North landing — 100% FLUSH w/ surrounding floor slab (zero raised concrete lip!) + closing guardrail over west descending flight!
         zf_top = FL_Z[n_floors]
-        mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v0 + 0.12, v0 + 1.35, zf_top - 0.24, zf_top - 0.018)
-        mb.box("terrazzo", u0 + 0.16, u1 - 0.16, v0 + 0.14, v0 + 1.33, zf_top - 0.012, zf_top + 0.008)
+        mb.box("concrete_struct", u0 + 0.14, u1 - 0.14, v_fl0, v1 - 0.12, zf_top - 0.26, zf_top - 0.024)
+        mb.box(top_finish, u0 + 0.16, u1 - 0.16, v_fl0 + 0.01, v1 - 0.14, zf_top - 0.014, zf_top)
         for kb in range(7):
             bu = (u0 - 0.10) + kb * ((uc - 0.07) - (u0 - 0.10)) / 6.0
-            mb.cyl_z("stainless", bu, v0 + 1.33, 0.014, zf_top + 0.022, zf_top + 1.02, segs=6)
-        for rz0, rz1 in ((0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
-            mb.box("stainless", u0 - 0.10, uc - 0.06, v0 + 1.31, v0 + 1.35, zf_top + rz0, zf_top + rz1)
+            mb.cyl_z("stainless", bu, v_fl0, 0.014, zf_top + 0.014, zf_top + 1.02, segs=6)
+        for rz0, rz1 in ((0.014, 0.058), (0.36, 0.395), (0.69, 0.725), (1.00, 1.045)):
+            mb.box("stainless", u0 - 0.10, uc - 0.06, v_fl0 - 0.02, v_fl0 + 0.02, zf_top + rz0, zf_top + rz1)
 
     # -------------------------------------------------------------------
     # 1. STRUCTURAL FLOOR SLABS & ACOUSTIC DROP CEILINGS (ALL 13 FLOORS!)
     #    Stairwell cutouts:
-    #      SW1 (East Wing South): u in [18.2, 22.4], v in [-51.0, -46.2] (13 floors)
+    #      SW1 (East Wing South): u in [18.2, 22.4], v in [-53.2, -47.4] (13 floors; North landing aligns 1:1 w/ Bay 0 window!)
     #      SW2 (East Wing North): u in [18.2, 22.4], v in [1.4, 6.4]     (13 floors)
     #      SW3 (West Wing North): u in [-23.9, -19.7], v in [32.6, 37.6] (10 floors)
     # -------------------------------------------------------------------
@@ -1791,8 +1961,8 @@ def build_interior(coll):
         (-19.60, -8.00, 32.52, 38.22),
         (-7.88, 8.08, -8.24, 7.72),      # Central Lobby
         (8.18, 18.10, -56.70, 6.76),     # East Wing west half
-        (18.12, 22.46, -56.70, -51.10),  # East Wing south of SW1
-        (18.12, 22.46, -46.10, 1.30),    # East Wing between SW1 & SW2
+        (18.12, 22.46, -56.70, -53.30),  # East Wing south of SW1
+        (18.12, 22.46, -47.30, 1.30),    # East Wing between SW1 & SW2
     ):
         mb.box("ceiling_act", u0, u1, v0, v1, 3.45, 3.51)
 
@@ -1818,8 +1988,8 @@ def build_interior(coll):
         # East Wing (Floors 2..13 -> fl = 1..12, split cleanly around SW1 & SW2; TOP FLOOR fl=12 ceiling closes SOLID over stairwells!)
         for (su0, su1, sv0, sv1) in (
             (8.14, 18.14, -56.78, 6.84),
-            (18.18, 22.52, -56.78, -51.06),
-            (18.18, 22.52, -46.14, 1.34),
+            (18.18, 22.52, -56.78, -53.26),
+            (18.18, 22.52, -47.34, 1.34),
             (18.18, 22.52, 6.44, 6.84),
         ):
             mb.box("concrete_struct", su0, su1, sv0, sv1, zf - 0.26, zf - 0.024)
@@ -1832,9 +2002,9 @@ def build_interior(coll):
             mb.box("ceiling_act", 8.18, 22.48, -56.74, 6.80, zc, zc + 0.045)
 
     # Build all 3 full-height monolithic-soffit stairwells (exact OEP: 2 East Wing, 1 West Wing!)
-    build_stairwell(18.20, 22.40, -51.00, -46.20, n_floors=12)   # SW1: East Wing South Stairwell (F1..F13)
-    build_stairwell(18.20, 22.40, 1.40, 6.40, n_floors=12)       # SW2: East Wing North Stairwell (F1..F13)
-    build_stairwell(-23.90, -19.70, 32.60, 37.60, n_floors=9)    # SW3: West Wing North Stairwell (F1..F10)
+    build_stairwell(18.20, 22.40, -53.20, -47.40, n_floors=12, landing_depth=2.25, mid_depth=1.15, top_finish="carpet_slate", corridor_side='-u')
+    build_stairwell(18.20, 22.40, 1.40, 6.40, n_floors=12, landing_depth=1.50, mid_depth=1.15, top_finish="vct_cream", corridor_side='-u')
+    build_stairwell(-23.90, -19.70, 32.60, 37.60, n_floors=9, landing_depth=1.50, mid_depth=1.15, top_finish="vct_cream", corridor_side='+u')
 
     # 4 Central Elevators (exact OEP: "four (4) elevators in the central area"!)
     # Shaft core u in [-2.40, +2.55], v in [4.20, 7.75] (backing directly into north projection v=[8.24..11.80]!)
@@ -1860,10 +2030,15 @@ def build_interior(coll):
     # Purdue Gold inlaid compass medallion centered in lobby terrazzo!
     mb.cyl_z("accent_gold", 0.0, -4.6, 1.25, 0.048, 0.054, segs=32)
     mb.cyl_z("granite_desk", 0.0, -4.6, 0.92, 0.055, 0.059, segs=32)
-    # Wrap interior south lobby brick return jambs cleanly in plaster/bronze (zero raw interior brick in Main Lobby!)
+    # Wrap ALL interior lobby brick return jambs & wing-junction piers cleanly in cream plaster (zero raw interior brick in Main Lobby!)
     for ju in (-7.46, 7.64):
         ja, jb = (ju + 0.41, ju + 0.44) if ju < 0 else (ju - 0.44, ju - 0.41)
         mb.box("plaster_wall", ja, jb, -8.35, -7.08, 0.05, 3.44)
+    # West Wing SW & NW structural brick pier returns facing into Main Lobby (u=-7.48 at v=-7.10..-6.68 & v=7.76..8.24)
+    mb.box("plaster_wall", -7.44, -7.36, -7.10, -6.58, 0.05, 3.44)
+    mb.box("plaster_wall", -7.90, -7.45, -6.66, -6.58, 0.05, 3.44)
+    mb.box("plaster_wall", -7.92, -7.36, 7.72, 8.23, 0.05, 3.44)
+    mb.box("plaster_wall", 7.60, 7.68, 7.26, 7.82, 0.05, 3.44)
     for (p0_u, p1_u) in ((-7.46, -6.42), (-2.58, -2.22), (2.32, 2.68), (6.52, 7.64)):
         mb.box("plaster_wall", p0_u + 0.02, p1_u - 0.02, -8.36, -8.33, 0.05, 3.44)
     # Warm mid-century walnut feature wall behind Front Desk (west side of lobby u = -7.2..-4.2, v = -2.0..+2.8)
@@ -1920,22 +2095,23 @@ def build_interior(coll):
     led_bar(16.2, 21.2, -5.2, -5.0, zc0)
     # Partition dividing Rec Lounge (v = -32.0..-8.8) and Ground Resident Rooms (v = -56.5..-32.0)
     int_wall('v', -32.0, 8.2, 22.4, 0.0, zc0, doors=((14.2, 16.4),))
-    mb.box("carpet_slate", 8.8, 21.8, -31.2, -9.4, 0.048, 0.060)
-    # Billiards / Pool Table (u=12.6, v=-17.5: walnut rails, green felt bed, 6 pockets, racked balls & cues!)
+    # Wall-to-wall striated carpet tile extending cleanly under cove baseboards on ALL 4 walls (zero bare white border strip!)
+    mb.box("carpet_slate", 8.14, 22.46, -31.86, -8.94, 0.048, 0.060)
+    # Billiards / Pool Table (u=12.6, v=-17.5: walnut rails, green felt bed, 6 pockets, true spherical racked balls & cues!)
     mb.box("walnut", 11.4, 13.8, -19.0, -16.0, 0.72, 0.84)
     mb.box("felt_green", 11.55, 13.65, -18.85, -16.15, 0.844, 0.865)
     for (pku, pkv) in ((11.58, -18.82), (13.62, -18.82), (11.58, -17.50), (13.62, -17.50), (11.58, -16.18), (13.62, -16.18)):
         mb.cyl_z("steel_dark", pku, pkv, 0.065, 0.866, 0.874, segs=12)
-    # Triangular rack of billiard balls + white cue ball + 2 cue sticks resting on rail
+    # Triangular rack of true spherical billiard balls + white cue ball + 2 cue sticks resting on rail
     ball_mats = ("accent_gold", "fabric_gold", "mattress_navy", "leather_tan", "accent_sage", "piano_black")
     bi_idx = 0
     for row_b in range(4):
         for col_b in range(row_b + 1):
-            bu_b = 12.60 + (col_b - 0.5 * row_b) * 0.072
-            bv_b = -18.10 + row_b * 0.064
-            mb.cyl_z(ball_mats[bi_idx % len(ball_mats)], bu_b, bv_b, 0.032, 0.868, 0.922, segs=10)
+            bu_b = 12.60 + (col_b - 0.5 * row_b) * 0.070
+            bv_b = -18.10 + row_b * 0.062
+            mb.sphere(ball_mats[bi_idx % len(ball_mats)], bu_b, bv_b, 0.896, 0.030, segs=12, rings=8)
             bi_idx += 1
-    mb.cyl_z("bedding_white", 12.60, -16.75, 0.032, 0.868, 0.922, segs=10)
+    mb.sphere("bedding_white", 12.60, -16.75, 0.896, 0.030, segs=12, rings=8)
     mb.box("oak_wood", 11.44, 11.48, -18.30, -16.85, 0.846, 0.872)
     mb.box("oak_wood", 13.72, 13.76, -18.20, -16.75, 0.846, 0.872)
     for lu in (11.65, 13.55):
@@ -1954,13 +2130,29 @@ def build_interior(coll):
     for lu in (17.2, 18.4):
         for lv in (-18.5, -16.5):
             mb.box("steel_dark", lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, 0.064, 0.735)
-    # Foreground collaborative study tables in Rec Lounge (fills foreground balance!)
-    mb.box("oak_wood", 15.6, 18.4, -13.2, -12.0, 0.72, 0.77)
-    mb.box("steel_dark", 15.9, 16.0, -13.0, -12.2, 0.064, 0.715)
-    mb.box("steel_dark", 18.0, 18.1, -13.0, -12.2, 0.064, 0.715)
-    for cu_r in (16.4, 17.6):
-        add_ergo_chair(cu_r, -13.5, 0.02, face_dir='+v', seat_mat="chair_black")
-        add_ergo_chair(cu_r, -11.7, 0.02, face_dir='-v', seat_mat="chair_black")
+    # Foreground-left Rec Lounge Seating Nook, Billiard Cue Rack, Wall Art & Collaborative Table (enriches foreground-left!)
+    mb.box("oak_wood", 13.8, 16.4, -13.0, -11.8, 0.72, 0.77)
+    mb.box("steel_dark", 14.05, 14.15, -12.8, -12.0, 0.064, 0.715)
+    mb.box("steel_dark", 16.05, 16.15, -12.8, -12.0, 0.064, 0.715)
+    for cu_r in (14.5, 15.7):
+        add_ergo_chair(cu_r, -13.35, 0.02, face_dir='+v', seat_mat="chair_black")
+        add_ergo_chair(cu_r, -11.45, 0.02, face_dir='-v', seat_mat="chair_black")
+    # Cozy foreground-left lounge nook (2 curved armchairs + round walnut side table + ficus!)
+    add_lounge_armchair(20.6, -13.4, 0.060, face_ang=2.65, mat="fabric_green")
+    add_lounge_armchair(20.6, -15.4, 0.060, face_ang=3.65, mat="fabric_gold")
+    mb.cyl_z("walnut", 20.1, -14.4, 0.36, 0.44, 0.485, segs=18)
+    mb.cyl_z("steel_dark", 20.1, -14.4, 0.04, 0.064, 0.436, segs=10)
+    mb.cyl_z("steel_dark", 20.1, -14.4, 0.22, 0.064, 0.088, segs=14)
+    add_indoor_ficus(21.7, -16.8, 0.060)
+    # Wall-mounted walnut billiard cue rack w/ 6 cues + framed mid-century Purdue art on East wall (u = 22.52!)
+    mb.box("walnut", 22.44, 22.52, -19.8, -18.2, 0.65, 2.05)
+    mb.box("walnut", 22.36, 22.44, -19.75, -18.25, 0.68, 0.74)
+    mb.box("walnut", 22.36, 22.44, -19.75, -18.25, 1.92, 1.98)
+    for kc in range(6):
+        mb.cyl_z("oak_wood", 22.40, -19.58 + kc * 0.23, 0.014, 0.745, 2.15, segs=8)
+    for (av0, av1, amat) in ((-16.2, -14.4, "accent_sage"), (-13.6, -11.8, "accent_gold")):
+        mb.box("walnut", 22.45, 22.52, av0, av1, 1.38, 2.22)
+        mb.box(amat, 22.42, 22.448, av0 + 0.08, av1 - 0.08, 1.46, 2.14)
     # Media Viewing Sofa Lounge + Wall-mounted Flat-Screen TV on south wall (v = -31.8)!
     add_sofa(12.5, -24.2, 0.060, axis='u', face_sign=-1, mat="fabric_gold", length=2.40)
     add_lounge_armchair(10.2, -26.2, 0.060, face_ang=-0.6, mat="fabric_green")
@@ -1997,37 +2189,79 @@ def build_interior(coll):
         add_hawkins_single_room(8.08, 1, r0, r1, 0.0, zc0)
     for r0, r1 in ((-36.5, -32.0), (-41.0, -36.5), (-45.5, -41.0)):
         add_hawkins_single_room(22.54, -1, r0, r1, 0.0, zc0)
+    # F1 East South Study & Laundry Lounge (v = -56.6..-51.0)
+    mb.box("carpet_slate", 8.20, 13.88, -56.55, -51.10, 0.048, 0.060)
+    mb.box("oak_wood", 9.6, 12.6, -54.5, -53.3, 0.72, 0.77)
+    for cu_g in (10.3, 11.9):
+        add_ergo_chair(cu_g, -54.8, 0.02, face_dir='+v', seat_mat="chair_black")
+        add_ergo_chair(cu_g, -53.0, 0.02, face_dir='-v', seat_mat="chair_black")
+    for wu_l in (17.0, 18.2, 19.4, 20.6):
+        mb.box("hvac_white", wu_l - 0.42, wu_l + 0.42, -56.40, -55.55, 0.052, 0.96)
+        mb.cyl_z("steel_dark", wu_l, -55.52, 0.24, 0.42, 0.45, segs=12)
     led_bar(15.0, 15.4, -55.0, -33.0, zc0)
 
     # 2C. WEST WING GROUND FLOOR — MUSIC ROOM, ITAP COMPUTER/PRINT STATION, STUDY COMMONS & 4 GROUND DORM ROOMS!
     int_wall('v', 4.5, -24.0, -8.0, 0.0, zc0, doors=((-17.2, -15.0),))
     int_wall('v', 15.5, -24.0, -8.0, 0.0, zc0, doors=((-17.2, -15.0),))
-    # Music Practice Room (u in [-24.0, -16.5], v in [-6.5, +4.4]): Gloss black upright piano w/ keys/pedals, acoustic oak slats clear of doors, music stands & rehearsal chairs!
+    # Music Practice Room (u in [-24.0, -16.5], v in [-6.5, +4.4]): Refined upright piano w/ console legs, angled symphony stands & contoured chairs!
     int_wall('u', -16.5, -6.5, 4.5, 0.0, zc0, doors=((-1.8, -0.4),))
-    mb.box("carpet_slate", -23.6, -16.8, -6.2, 4.1, 0.048, 0.060)
-    # Detailed gloss black upright piano (body, keyboard bed, white/black keys, music desk, brass pedals & bench!)
-    mb.box("piano_black", -21.2, -19.4, 3.40, 4.02, 0.064, 1.32)
-    mb.box("piano_black", -21.2, -19.4, 3.04, 3.40, 0.68, 0.78)
-    mb.box("laminate_white", -21.10, -19.50, 3.06, 3.36, 0.784, 0.812)
-    for bk in range(12):
+    mb.box("carpet_slate", -24.04, -16.60, -6.58, 4.36, 0.048, 0.060)
+    # Sculpted gloss-black studio upright piano (recessed lower case, tapered front console legs + toe blocks, key cheeks, keys, 45-deg music rack, brass pedal lyre & padded bench!)
+    mb.box("piano_black", -21.22, -19.38, 3.52, 4.02, 0.064, 1.28)     # main soundboard cabinet
+    mb.box("piano_black", -21.26, -19.34, 3.48, 4.04, 1.284, 1.335)    # overhanging beveled top lid
+    mb.box("piano_black", -21.18, -19.42, 3.46, 3.52, 0.78, 1.26)      # recessed upper fallboard panel
+    mb.box("piano_black", -21.24, -19.36, 3.04, 3.52, 0.68, 0.765)     # projecting keybed
+    # Front console legs + toe blocks supporting keybed
+    for lu_p in (-21.16, -19.44):
+        mb.box("piano_black", lu_p - 0.04, lu_p + 0.04, 3.10, 3.20, 0.14, 0.676)
+        mb.box("piano_black", lu_p - 0.05, lu_p + 0.05, 3.06, 3.52, 0.064, 0.14)
+        mb.box("piano_black", lu_p - 0.06, lu_p + 0.06, 3.04, 3.48, 0.768, 0.85)  # key cheeks
+    # White & black piano keys
+    mb.box("laminate_white", -21.08, -19.52, 3.06, 3.38, 0.768, 0.802)
+    for bk in range(14):
         if bk % 7 not in (2, 6):
-            ku = -21.02 + bk * 0.125
-            mb.box("piano_black", ku, ku + 0.045, 3.16, 3.35, 0.815, 0.835)
-    mb.box("piano_black", -20.85, -19.75, 3.34, 3.39, 0.92, 1.18)    # sheet music desk
-    mb.box("bedding_white", -20.55, -20.05, 3.30, 3.33, 0.95, 1.15)  # open sheet music
-    for pu_ped in (-20.45, -20.30, -20.15):
-        mb.box("accent_gold", pu_ped - 0.025, pu_ped + 0.025, 3.24, 3.38, 0.08, 0.12)
-    mb.box("piano_black", -20.8, -19.8, 2.40, 2.76, 0.48, 0.54)
+            ku = -21.02 + bk * 0.108
+            mb.box("piano_black", ku, ku + 0.040, 3.18, 3.37, 0.805, 0.828)
+    # Angled 45-deg music desk & open sheet music
+    mb.quad_3d("piano_black", (-20.82, 3.34, 0.90), (-19.78, 3.34, 0.90), (-19.78, 3.45, 1.14), (-20.82, 3.45, 1.14))
+    mb.quad_3d("bedding_white", (-20.60, 3.33, 0.93), (-20.32, 3.33, 0.93), (-20.32, 3.42, 1.12), (-20.60, 3.42, 1.12))
+    mb.quad_3d("bedding_white", (-20.28, 3.33, 0.93), (-20.00, 3.33, 0.93), (-20.00, 3.42, 1.12), (-20.28, 3.42, 1.12))
+    # Brass pedals & pedal base
+    mb.box("piano_black", -20.52, -20.08, 3.40, 3.52, 0.064, 0.16)
+    for pu_ped in (-20.44, -20.30, -20.16):
+        mb.box("accent_gold", pu_ped - 0.022, pu_ped + 0.022, 3.26, 3.40, 0.085, 0.115)
+    # Upholstered gloss-black piano bench
+    mb.box("piano_black", -20.80, -19.80, 2.40, 2.76, 0.45, 0.50)
+    mb.box("chair_black", -20.78, -19.82, 2.42, 2.74, 0.504, 0.545)
     for lu in (-20.72, -19.88):
         for lv in (2.46, 2.70):
-            mb.box("piano_black", lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, 0.064, 0.475)
-    # Music stands + rehearsal chairs + walnut music library cabinet inside Music Room!
+            mb.cyl_z("piano_black", lu, lv, 0.022, 0.064, 0.446, segs=8)
+    # 3 Slender Black Tilted (~45 deg) Symphony Music Stands w/ Sheet Music + Contoured Curved-Back Rehearsal Chairs!
     for (msu, msv) in ((-21.8, -1.6), (-19.8, -1.6), (-20.8, -3.4)):
-        mb.cyl_z("steel_dark", msu, msv, 0.016, 0.066, 1.08, segs=8)
-        mb.cyl_z("steel_dark", msu, msv, 0.18, 0.066, 0.095, segs=12)
-        mb.box("steel_dark", msu - 0.24, msu + 0.24, msv - 0.03, msv + 0.03, 1.04, 1.34)
-        mb.box("bedding_white", msu - 0.19, msu + 0.19, msv - 0.05, msv - 0.035, 1.08, 1.30)
-        add_wood_dorm_chair(msu, msv - 0.72, 0.02, face_dir='+v')
+        mb.cyl_z("piano_black", msu, msv, 0.16, 0.064, 0.086, segs=16)   # slim circular weighted base
+        mb.cyl_z("piano_black", msu, msv, 0.011, 0.086, 1.04, segs=8)    # ultra-slender tubular stem
+        # Thin 45-degree angled black symphony desk plate (tilted back toward +v, facing musician at -v!)
+        hw = 0.23
+        dv_d, dz_d = 0.11, 0.11
+        th_v, th_z = 0.008, -0.008
+        bm_ms = mb._bm("piano_black")
+        p00 = (msu - hw, msv - dv_d, 1.04 - dz_d); p10 = (msu + hw, msv - dv_d, 1.04 - dz_d)
+        p11 = (msu + hw, msv + dv_d, 1.04 + dz_d); p01 = (msu - hw, msv + dv_d, 1.04 + dz_d)
+        q00 = (p00[0], p00[1] + th_v, p00[2] + th_z); q10 = (p10[0], p10[1] + th_v, p10[2] + th_z)
+        q11 = (p11[0], p11[1] + th_v, p11[2] + th_z); q01 = (p01[0], p01[1] + th_v, p01[2] + th_z)
+        vs = [bm_ms.verts.new(to_world(*pt)) for pt in (p00, p10, p11, p01, q00, q10, q11, q01)]
+        for idxs in ((0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (2, 6, 7, 3), (1, 5, 6, 2), (3, 7, 4, 0)):
+            bm_ms.faces.new([vs[i] for i in idxs])
+        # Bottom sheet-music lip ledge protruding forward (-v, +z)
+        mb.quad_3d("piano_black", (msu - hw, msv - dv_d, 1.04 - dz_d), (msu + hw, msv - dv_d, 1.04 - dz_d),
+                   (msu + hw, msv - dv_d - 0.032, 1.04 - dz_d + 0.032), (msu - hw, msv - dv_d - 0.032, 1.04 - dz_d + 0.032))
+        # Open white two-page musical score resting on tilted stand (offset 10mm off front face -> 0 coplanar!)
+        for (pu0, pu1) in ((msu - 0.19, msu - 0.012), (msu + 0.012, msu + 0.19)):
+            mb.quad_3d("bedding_white", (pu0, msv - dv_d - 0.008, 1.04 - dz_d + 0.012),
+                       (pu1, msv - dv_d - 0.008, 1.04 - dz_d + 0.012),
+                       (pu1, msv + dv_d - 0.018, 1.04 + dz_d + 0.002),
+                       (pu0, msv + dv_d - 0.018, 1.04 + dz_d + 0.002))
+        add_music_rehearsal_chair(msu, msv - 0.72, 0.02, face_dir='+v')
     mb.box("walnut", -23.4, -22.8, 1.2, 3.8, 0.064, 1.45)
     # Warm vertical oak acoustic wall slats inside Music Room — STRICTLY SKIPPING DOORWAY v in [-2.0, -0.2]!
     for si in range(15):
@@ -2035,8 +2269,8 @@ def build_interior(coll):
         if -2.05 <= sv <= -0.15 or -2.05 <= sv + 0.16 <= -0.15:
             continue
         mb.box("oak_wood", -16.72, -16.62, sv, sv + 0.16, 0.18, 3.35)
-    # ITaP Computer & Print Station (u in [-16.3, -8.2], v in [-6.5, +4.4]): monitors + keyboards + mice + whiteboard!
-    mb.box("carpet_slate", -16.1, -8.3, -6.2, 4.1, 0.048, 0.060)
+    # ITaP Computer & Print Station (u in [-16.3, -8.2], v in [-6.5, +4.4]): wall-to-wall carpet + monitors + keyboards + mice + whiteboard!
+    mb.box("carpet_slate", -16.40, -8.02, -6.58, 4.36, 0.048, 0.060)
     mb.box("alum_bronze", -14.2, -10.2, 4.35, 4.41, 1.25, 2.45)
     mb.box("laminate_white", -14.12, -10.28, 4.33, 4.346, 1.32, 2.38)  # framed whiteboard on back wall!
     for row_v in (-4.0, -1.0, 2.0):
@@ -2073,6 +2307,12 @@ def build_interior(coll):
     for r0, r1 in ((15.5, 19.7), (19.7, 23.9), (23.9, 28.1), (28.1, 32.3)):
         add_hawkins_double_room(-24.12, 1, r0, r1, 0.0, zc0)
         add_hawkins_double_room(-7.92, -1, r0, r1, 0.0, zc0)
+    # F1 West NE Study & Mail Alcove (u=-14.8..-8.0, v=32.3..38.2)
+    mb.box("carpet_slate", -14.68, -8.10, 32.42, 38.12, 0.048, 0.060)
+    mb.box("oak_wood", -12.8, -9.8, 34.7, 35.9, 0.72, 0.77)
+    for cu_w in (-12.0, -10.6):
+        add_ergo_chair(cu_w, 34.4, 0.02, face_dir='+v', seat_mat="chair_black")
+        add_ergo_chair(cu_w, 36.2, 0.02, face_dir='-v', seat_mat="chair_black")
     led_bar(-16.2, -15.8, 16.5, 37.0, zc0)
 
     # -------------------------------------------------------------------
@@ -2111,6 +2351,36 @@ def build_interior(coll):
                     r0 = -1.10 + i * 4.235
                     r1 = r0 + 4.235
                     add_hawkins_double_room(-7.92, -1, r0, r1, zf, zc)
+                # F2 West Wing SW Corner Floor Study Lounge (u=[-24.0,-17.2], v=[-6.6,-1.10])
+                mb.box("carpet_slate", -23.96, -17.30, -6.54, -1.20, zf + 0.012, zf + 0.022)
+                add_sofa(-20.8, -5.2, zf + 0.022, axis='u', face_sign=1, mat="leather_tan", length=2.20)
+                mb.box("walnut", -21.6, -20.0, -4.1, -3.3, zf + 0.42, zf + 0.47)
+                mb.box("oak_wood", -22.2, -19.2, -2.5, -1.5, zf + 0.72, zf + 0.77)
+                for cu_sw in (-21.4, -20.0):
+                    add_ergo_chair(cu_sw, -2.8, zf, face_dir='+v', seat_mat="chair_black")
+                led_bar(-22.8, -18.2, -4.0, -3.8, zc)
+                # F2 West Wing SE Corner Community Restroom (u=[-14.8,-8.0], v=[-6.6,-1.10]) — doorway strictly clear of vanity & 100% clear of South windows!
+                int_wall('v', -1.10, -14.8, -8.0, zf, zc, doors=((-13.25, -12.25),), add_baseboard=True)
+                add_community_restroom(-14.70, -8.06, -6.54, -1.18, zf, zc, ext_win_side='south')
+                # F2 West Wing East-Central Elevator & Study Commons (u=[-14.8,-8.0], v=[-1.02,+7.32])
+                mb.box("carpet_slate", -14.68, -8.04, -1.00, 7.28, zf + 0.012, zf + 0.022)
+                for tv_c in (1.2, 5.0):
+                    mb.box("oak_wood", -13.0, -9.8, tv_c - 0.55, tv_c + 0.55, zf + 0.72, zf + 0.77)
+                    mb.box("steel_dark", -12.8, -12.7, tv_c - 0.45, tv_c + 0.45, zf + 0.024, zf + 0.715)
+                    mb.box("steel_dark", -10.1, -10.0, tv_c - 0.45, tv_c + 0.45, zf + 0.024, zf + 0.715)
+                    for cu_c in (-12.1, -10.7):
+                        add_ergo_chair(cu_c, tv_c - 0.85, zf, face_dir='+v', seat_mat="chair_black")
+                        add_ergo_chair(cu_c, tv_c + 0.85, zf, face_dir='-v', seat_mat="chair_black")
+                led_bar(-13.6, -9.2, 3.0, 3.2, zc)
+                # F2 West Wing NE Corner Floor Kitchenette & Study Alcove (u=[-14.8,-8.0], v=[32.78,38.20])
+                mb.box("carpet_slate", -14.68, -8.06, 32.88, 38.12, zf + 0.012, zf + 0.022)
+                mb.box("walnut", -14.60, -13.92, 33.4, 37.2, zf + 0.024, zf + 0.90)
+                mb.box("laminate_white", -14.62, -13.90, 33.38, 37.22, zf + 0.905, zf + 0.945)
+                mb.box("oak_wood", -12.4, -9.4, 34.8, 36.0, zf + 0.72, zf + 0.77)
+                for cu_ne in (-11.6, -10.2):
+                    add_ergo_chair(cu_ne, 34.5, zf, face_dir='+v', seat_mat="chair_black")
+                    add_ergo_chair(cu_ne, 36.3, zf, face_dir='-v', seat_mat="chair_black")
+                led_bar(-13.4, -9.2, 35.3, 35.5, zc)
             else:
                 # Streamlined window desks + HVAC units on F3..F10 so every exterior window looks inhabited!
                 for i in range(8):
@@ -2121,15 +2391,19 @@ def build_interior(coll):
 
         # CENTRAL CORE ELEVATOR LOBBY & FLOOR STUDY LOUNGE (Floors 2..13 -> fl = 1..12)
         led_bar(-6.5, 6.5, 1.4, 1.6, zc)
-        if is_hero_f2:
-            # F2 Central Study Lounge & Community Restrooms
+        if is_hero_f2 or is_sky_f13:
+            # Central Elevator Study Lounge (F2 & F13)
             mb.box("oak_wood", -5.6, -2.6, 0.2, 1.4, zf + 0.72, zf + 0.77)
+            mb.box("steel_dark", -5.4, -5.3, 0.35, 1.25, zf + 0.014, zf + 0.715)
+            mb.box("steel_dark", -2.9, -2.8, 0.35, 1.25, zf + 0.014, zf + 0.715)
             for cu in (-4.8, -3.4):
                 add_ergo_chair(cu, -0.3, zf, face_dir='+v', seat_mat="chair_black")
                 add_ergo_chair(cu, 1.9, zf, face_dir='-v', seat_mat="chair_black")
             add_lounge_armchair(4.2, 0.2, zf + 0.01, face_ang=1.8, mat="fabric_green")
-            add_lounge_armchair(5.8, 0.2, zf + 0.01, face_ang=2.6, mat="fabric_green")
+            add_lounge_armchair(5.8, 0.2, zf + 0.01, face_ang=2.6, mat="fabric_gold" if is_sky_f13 else "fabric_green")
             mb.cyl_z("walnut", 5.0, 1.4, 0.48, zf + 0.42, zf + 0.46, segs=20)
+            mb.cyl_z("steel_dark", 5.0, 1.4, 0.04, zf + 0.014, zf + 0.416, segs=10)
+            add_indoor_ficus(-6.8, 3.2, zf + 0.01)
             hvac_diffuser(0.0, 1.5, zc)
 
         # EAST WING RESIDENTIAL CORRIDOR & ROOMS (Floors 2..13 -> fl = 1..12)
@@ -2143,19 +2417,38 @@ def build_interior(coll):
         for i in range(e_bay_start, 13):
             rv = -50.80 + i * 4.304
             int_wall('v', rv, 8.2, 14.0, zf, zc, add_baseboard=(is_hero_f2 or is_sky_f13))
-            if rv < 1.2 and rv > -46.2:
+            if rv < 1.2 and rv > -47.0:
                 int_wall('v', rv, 16.4, 22.4, zf, zc, add_baseboard=(is_hero_f2 or is_sky_f13))
 
         if is_hero_f2:
             # Fully detailed Hawkins Single Rooms across East Wing F2 (exact match to HAWK_single.jpg!)
-            for i in range(10):
+            for i in range(11):
                 r0 = -50.80 + i * 4.304
                 r1 = r0 + 4.304
                 add_hawkins_single_room(8.08, 1, r0, r1, zf, zc)
-            for i in range(2, 11):
+            for i in range(1, 12):
                 r0 = -50.80 + i * 4.304
                 r1 = r0 + 4.304
                 add_hawkins_single_room(22.54, -1, r0, r1, zf, zc)
+            # F2 East Wing NW/North Community Restroom (u=[8.2,14.0], v=[0.90,6.76]) — 100% clear of North windows!
+            add_community_restroom(8.24, 13.90, 0.96, 6.72, zf, zc, ext_win_side='north')
+            # F2 East Wing West-Central Elevator Lounge (u=[8.2,14.0], v=[-3.45,0.85])
+            mb.box("carpet_slate", 8.24, 13.88, -3.38, 0.78, zf + 0.012, zf + 0.022)
+            add_lounge_armchair(10.0, -2.0, zf + 0.022, face_ang=0.75, mat="fabric_green")
+            add_lounge_armchair(12.2, -2.0, zf + 0.022, face_ang=2.35, mat="fabric_gold")
+            mb.cyl_z("walnut", 11.1, -0.7, 0.42, zf + 0.42, zf + 0.46, segs=18)
+            led_bar(9.2, 13.2, -1.4, -1.2, zc)
+            # F2 East Wing South Floor Lounge & Study Commons (u=[8.2,18.0], v=[-56.6,-50.88])
+            mb.box("carpet_slate", 8.24, 17.95, -56.58, -50.92, zf + 0.012, zf + 0.022)
+            add_sofa(11.0, -54.8, zf + 0.022, axis='u', face_sign=1, mat="fabric_gold", length=2.20)
+            add_lounge_armchair(9.4, -52.8, zf + 0.022, face_ang=-0.6, mat="fabric_green")
+            add_lounge_armchair(12.6, -52.8, zf + 0.022, face_ang=3.7, mat="fabric_green")
+            mb.box("walnut", 10.2, 11.8, -53.8, -53.0, zf + 0.42, zf + 0.47)
+            mb.box("oak_wood", 14.4, 17.2, -54.4, -53.2, zf + 0.72, zf + 0.77)
+            for cu_es in (15.1, 16.5):
+                add_ergo_chair(cu_es, -54.7, zf, face_dir='+v', seat_mat="chair_black")
+                add_ergo_chair(cu_es, -52.9, zf, face_dir='-v', seat_mat="chair_black")
+            led_bar(9.4, 17.0, -53.9, -53.7, zc)
         elif is_sky_f13:
             # ICONIC 13TH-FLOOR PANORAMIC CAMPUS SKY LOUNGE (East Wing South, u in [8.2, 22.4], v in [-56.6, -34.0]!)
             int_wall('v', -34.0, 8.2, 22.4, zf, zc, doors=((14.0, 16.4),))
@@ -2193,13 +2486,26 @@ def build_interior(coll):
             for lv in (-54.0, -49.5, -45.0, -40.5, -36.5):
                 led_bar(9.5, 21.0, lv - 0.10, lv + 0.10, zc)
             hvac_diffuser(12.0, -51.0, zc); hvac_diffuser(15.2, -41.0, zc)
-            # Furnish BOTH west & east F13 single rooms so cutaway_f13_sky.png is 100% bright & furnished!
+            # Furnish BOTH west & east F13 single rooms + bright F13 North Study Lounge so cutaway_f13_sky.png is 100% lit & furnished!
             for i in range(4, 12):
                 r0 = -50.80 + i * 4.304
                 r1 = r0 + 4.304
                 add_hawkins_single_room(8.08, 1, r0, r1, zf, zc)
                 if i < 11:
                     add_hawkins_single_room(22.54, -1, r0, r1, zf, zc)
+            # F13 East Wing North Study & Reading Lounge (u=[8.2,14.0], v=[0.90,6.76] — eliminates dark unlit bay!)
+            mb.box("carpet_slate", 8.24, 13.88, 0.94, 6.72, zf + 0.012, zf + 0.022)
+            mb.box("lounge_rug", 8.90, 13.20, 2.20, 5.60, zf + 0.024, zf + 0.030)
+            mb.box("oak_wood", 9.6, 12.6, 3.3, 4.5, zf + 0.72, zf + 0.77)
+            mb.box("steel_dark", 9.8, 9.9, 3.45, 4.35, zf + 0.032, zf + 0.715)
+            mb.box("steel_dark", 12.3, 12.4, 3.45, 4.35, zf + 0.032, zf + 0.715)
+            for cu_fn in (10.3, 11.9):
+                add_ergo_chair(cu_fn, 3.0, zf + 0.014, face_dir='+v', seat_mat="chair_black")
+                add_ergo_chair(cu_fn, 4.8, zf + 0.014, face_dir='-v', seat_mat="chair_black")
+            add_lounge_armchair(9.4, 1.8, zf + 0.022, face_ang=0.8, mat="fabric_green")
+            mb.box("walnut", 10.6, 13.4, 0.98, 1.38, zf + 0.024, zf + 1.55)
+            led_bar(9.0, 13.2, 3.8, 4.0, zc)
+            led_bar(9.0, 13.2, 1.8, 2.0, zc)
         else:
             # Streamlined window desks + HVAC units on F3..F12 for authentic exterior window depth
             for i in range(10):
@@ -2228,23 +2534,24 @@ def build_interior(coll):
         ("HAWK_Light_ITaPLab",    -12.2, -1.0, 3.28, 7.0, 9.0, 380.0, (0.98, 0.98, 1.0)),
         ("HAWK_Light_GndWest_M",  -16.0, 10.0, 3.28, 12.0, 9.0, 460.0, (1.0, 0.96, 0.90)),
         ("HAWK_Light_GndWest_N",  -16.0, 26.0, 3.28, 12.0, 18.0, 620.0, (1.0, 0.96, 0.90)),
-        # Floor 2 Showcase Residential Floor (z = 6.46) — West Doubles, Central Lobby, East Singles
-        ("HAWK_Light_F2_West_S",  -16.0,  6.0, 6.46, 13.0, 20.0, 680.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F2_West_N",  -16.0, 26.0, 6.46, 13.0, 18.0, 620.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F2_Core",      0.0,  1.5, 6.46, 12.0,  5.5, 380.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F2_East_Top", 15.2, -1.0, 6.46, 12.0, 11.0, 460.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F2_East_N",   15.2, -16.0, 6.46, 12.0, 20.0, 680.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F2_East_S",   15.2, -40.0, 6.46, 12.0, 24.0, 720.0, (1.0, 0.96, 0.90)),
-        # Floor 13 Iconic Sky Lounge & North Singles (z = 38.36)
-        ("HAWK_Light_F13_Sky_S",   15.2, -50.5, 38.36, 11.5, 10.0, 560.0, (1.0, 0.95, 0.88)),
-        ("HAWK_Light_F13_Sky_N",   15.2, -39.5, 38.36, 11.5,  9.5, 520.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F13_East_W",  11.5, -15.0, 38.36,  5.5, 32.0, 620.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F13_East_E",  19.2, -15.0, 38.36,  5.5, 32.0, 620.0, (1.0, 0.96, 0.90)),
-        ("HAWK_Light_F13_Core",     0.0,   1.5, 38.36, 12.0,  5.5, 420.0, (1.0, 0.96, 0.90)),
+        # Floor 2 Showcase Residential Floor (z = 6.46) — West Doubles, Central Lobby, East Singles, Restrooms & Floor Lounges
+        ("HAWK_Light_F2_West_S",   -16.0,   5.0, 6.46, 13.5, 22.0, 740.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F2_West_N",   -16.0,  27.0, 6.46, 13.5, 20.0, 680.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F2_Core",       0.0,   1.5, 6.46, 12.0,  5.5, 420.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F2_East_Top",  15.2,   0.0, 6.46, 12.5, 13.0, 560.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F2_East_N",    15.2, -16.5, 6.46, 12.5, 20.0, 680.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F2_East_S",    15.2, -41.5, 6.46, 12.5, 26.0, 780.0, (1.0, 0.96, 0.90)),
+        # Floor 13 Iconic Sky Lounge, North Study Lounge & Singles (z = 38.36)
+        ("HAWK_Light_F13_Sky_S",    15.2, -50.5, 38.36, 11.5, 10.0, 560.0, (1.0, 0.95, 0.88)),
+        ("HAWK_Light_F13_Sky_N",    15.2, -39.5, 38.36, 11.5,  9.5, 520.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F13_East_W",   11.5, -15.5, 38.36,  5.5, 31.0, 620.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F13_East_E",   19.2, -15.5, 38.36,  5.5, 31.0, 620.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F13_NorthBay", 11.2,   3.8, 38.36,  5.0,  5.2, 340.0, (1.0, 0.96, 0.90)),
+        ("HAWK_Light_F13_Core",      0.0,   1.5, 38.36, 12.0,  5.5, 440.0, (1.0, 0.96, 0.90)),
         # Stairwell architectural illumination
-        ("HAWK_Light_SW1_Low",     20.3, -48.6, 5.80, 3.0, 3.6, 180.0, (1.0, 0.97, 0.92)),
-        ("HAWK_Light_SW2_Top",     20.3,   3.9, 38.20, 3.0, 3.6, 180.0, (1.0, 0.97, 0.92)),
-        ("HAWK_Light_SW3_Low",    -21.8,  35.1, 5.80, 3.0, 3.6, 180.0, (1.0, 0.97, 0.92)),
+        ("HAWK_Light_SW1_Low",      20.3, -50.3,  5.80,  3.0,  4.2, 200.0, (1.0, 0.97, 0.92)),
+        ("HAWK_Light_SW2_Top",      20.3,   3.9, 38.20,  3.0,  3.6, 180.0, (1.0, 0.97, 0.92)),
+        ("HAWK_Light_SW3_Low",     -21.8,  35.1,  5.80,  3.0,  3.6, 180.0, (1.0, 0.97, 0.92)),
     ]
     for (nm, lu, lv, lz, su, sv, en, col) in lights:
         add_native_area_light(coll, nm, lu, lv, lz, su, sv, en, col)
