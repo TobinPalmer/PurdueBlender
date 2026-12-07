@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_phi_delta_theta_258cddd.blend",
+  "asset_sha256": "64c25660b8525ba2e3c87649175cb5ae70e9e0b0d3bbbe6765a8a3438d44c62a",
+  "collection": "Asset_massing_phi_delta_theta_258cddd",
+  "object_count": 43,
+  "mesh_objects": 4,
+  "bounds_min": [
+    67.31062316894531,
+    -418.065185546875,
+    0.0
+  ],
+  "bounds_max": [
+    110.89645385742188,
+    -391.4449157714844,
+    15.40999984741211
+  ],
+  "size_m": [
+    43.58583068847656,
+    26.620269775390625,
+    15.40999984741211
+  ],
+  "blender": "5.3.0"
+}
