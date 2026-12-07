@@ -1,0 +1,150 @@
+{
+  "building_id": "massing_chi_omega_a9eb08d",
+  "building_name": "Chi Omega (Chi Beta Chapter)",
+  "address": "402 Waldron St, West Lafayette, IN 47906",
+  "gis_fid": 781,
+  "generated_date": "2026-12-07",
+  "source_count": 20,
+  "sources": [
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/indiana_ortho_close.jpg",
+      "provider": "Indiana GIO Current Imagery (2022-2025 leaf-off)",
+      "description": "High-res top-down roof plan showing N-S main gable, SE 3-dormer wing, NE flat roof w/ lightwell, NW 1-story sun room & patio",
+      "bytes": 162536,
+      "sha256": "49a8831864d05f03627808c815c2fe3b6685e20ed6943ed0b097d133d205c4cf"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/indiana_ortho_gis_overlay.jpg",
+      "provider": "Indiana Current Imagery + GIS FID 781 overlay",
+      "description": "Exact 14-vertex GIS ground perimeter registered over leaf-off orthophoto",
+      "bytes": 115086,
+      "sha256": "6399ae902de6f1e0c1c4da0bbea0e5c156dab4abf8f99e5444277f4a0b5478ad"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif, 5ft)",
+      "description": "Measured roof heights: main N-S ridge 13.7 m, chimneys 14.5-14.8 m, SE ridge 12.5 m, NE flat roof 9.8-10.0 m (penthouse 11.1 m), eaves 7.9 m, NW sun room 4.2 m",
+      "bytes": 10591,
+      "sha256": "22d1b3550e1331abdb26121071baf8d7b6156a13001f1515b3652bbba1e037ff"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/purdue_gis_fid781_chi_omega.json",
+      "provider": "Purdue ArcGIS BuildingShapesZip4 (FID 781)",
+      "description": "Official 14-vertex building footprint polygon (704.18 m2) for Chi Omega (SOCO, 402 Waldron St)",
+      "bytes": 15368,
+      "sha256": "ffa62a7520ba71799b2b3d0601d201441a98b80094e1d55794bab087523ae017"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_01_west_straight_portico.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "West front straight-on monumental portico from Waldron St",
+      "bytes": 211221,
+      "sha256": "e23e3cdb8472ff03bc3e9be3ac193854a25e05ef7da7c821fecf40f206ca3464"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_02_west_portico_closeup.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "Unobstructed close-up of West portico: 4 paired square white columns (8 total), X Omega frieze, 402 doorway + Juliet balcony, arched 1F windows, roof balustrade, twin chimneys",
+      "bytes": 205969,
+      "sha256": "e6a9d3e8b254ef0aa8d1e2a576f759237b71695465555e4398cf19cd63afb250"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_03_west_nw_oblique.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NW oblique showing NW 1-story sun room w/ roof railing & North gable",
+      "bytes": 202838,
+      "sha256": "1b37292bdd67feb524e419667be64a42752d3af5b0f544780520af8b302c533f"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_04_west_north_oblique.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "North-West oblique showing North gable, NW sun room, NE 3-story wing behind",
+      "bytes": 188596,
+      "sha256": "8ef6b5b5e60d92044bb0ce15b76d5504d1c647c3bc07b795ba0e81d9128af5dc"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_05_west_sw_oblique.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SW oblique showing full symmetrical 5-bay West facade & SW corner balustrade",
+      "bytes": 206187,
+      "sha256": "36f752ff7d1662cb8a908537b94f6111322de538a77b3fd84b7f497af3f084c5"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_06_sw_corner.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SW corner from Waldron & 5th St intersection",
+      "bytes": 209601,
+      "sha256": "2c4e3b3970b5ccee7b89c8f34999aa9f0aa47e6a651166499a52aeb3905b9911"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_07_south_west_gable.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "South facade SW corner flat-roofed bay + South brick gable w/ triple Palladian window",
+      "bytes": 203202,
+      "sha256": "1404a11efd9c3df2a633dba63c0050c05c0bfed7e884bfa25917fdcae94bd7fc"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_08_south_straight.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "South facade dead-on along 5th St: SW gable + SE 3-dormer wing",
+      "bytes": 198862,
+      "sha256": "91e0fcd16eb25a3b27fbb2fbddfdd5097faa4f6eecd0f0d5c4b1888c1042858b"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_09_south_east_wing.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "South-East 3-bay gabled wing & 3 roof dormers from 5th St",
+      "bytes": 174135,
+      "sha256": "82f859184738010413bf1033741db9a05e09446ef1bb4af76c895f7b0033afaf"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_10_se_corner_east_rear.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SE corner oblique showing blank East brick gable & arched passage into NE wing",
+      "bytes": 153285,
+      "sha256": "e6828a28053a1c1629f32452a398dc44ce70ea3ffbed59327b127f1d9ecdf5e8"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_11_se_wide_east_facade.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SE wider oblique showing East alley elevation",
+      "bytes": 168385,
+      "sha256": "fc804067b9321b7aa23f90de2c1d8e8717a53455d9075809b32f19c72a90c512"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_12_east_rear_from_russell.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "Dead-on East rear elevation from Russell St: blank SE gable + 3-story 4-bay NE flat-roofed wing w/ brick arch portal",
+      "bytes": 207344,
+      "sha256": "3cfead91add95e1c4aef9e29f3da7b35b199ab2052d5bffea5266391195fdf82"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_13_ne_rear_from_russell.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NE oblique across parking lot showing East wing cornice, 4 window bays & rooftop units",
+      "bytes": 171248,
+      "sha256": "1bfde15651982cf3fdbdba113e96a2542967fb4857e678214b0da25bf85be132"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_14_ne_north_facade.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NE oblique looking SW at East & North-East rear wing",
+      "bytes": 202510,
+      "sha256": "4813fba131859b4876f320ae3c094077d85594c8b240ff974b90265d0d2c259f"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_15_nw_far_north_wing.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NW view along Waldron St showing North flank of 3-story NE brick wing & North gable",
+      "bytes": 138404,
+      "sha256": "a9ee06e90a04f7ac7c387f6b9a2573456e61fba30a1ea9669b9b64bdef447e85"
+    },
+    {
+      "file": "audit/massing_chi_omega_a9eb08d/second_pass/sources/sv_16_nw_terrace_closeup.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "Close-up of NW 1-story sun room windows, white cornice & rooftop balustrade",
+      "bytes": 209712,
+      "sha256": "f8757234813b265ab85d3adda2f9f3cf7208fe2b79ab41608d5a55c02570bdd5"
+    }
+  ]
+}
