@@ -1,0 +1,22 @@
+﻿{
+    "revision":  "r01",
+    "asset_sha256":  "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+    "sp_render":  {
+                      "script":  "scripts/second_pass/sp_render.py",
+                      "res":  1100,
+                      "samples":  24,
+                      "collection":  "Asset_knoy_hall",
+                      "engine":  "CYCLES CPU",
+                      "out":  "audit/knoy_hall/second_pass/r01/"
+                  },
+    "extra":  {
+                  "script":  "audit/knoy_hall/second_pass/tools/render_knoy_extra.py",
+                  "viewfile":  "audit/knoy_hall/second_pass/tools/knoy_views.json",
+                  "res":  900,
+                  "samples":  16,
+                  "format":  "JPEG",
+                  "meta":  "audit/knoy_hall/second_pass/r01/extra/render_meta.json"
+              },
+    "comparisons":  "audit/knoy_hall/second_pass/r01/comparisons/",
+    "note":  "13 official sp_render views (9 rendered 12:59Z + eye_south/north/east/west re-rendered 14:44Z after the force-cancel, identical sp_render settings; render_settings.json covers the eye views only). 31 extra views (matched, close-ups, glazing, interior) at 900 px / 16 samples in extra/. The 16 plan/section/cut3d cutaways were NOT rendered for r01 (Blender queue: first attempt hit the 5400 s run_blender timeout, second was cancelled after 25 min in the queue); reviewers render their own cutaways (render_knoy_extra.py --groups plan,section,cut3d)."
+}

@@ -133,6 +133,8 @@ ext_shots = [
     ("ext_green_roof_courtyard.png", (42.0, -30.0, 26.0), (8.0, -10.0, 8.5), 28.0, 24, 0.0, 210.0),
     # Dramatic street-level oblique of SE L-wing corner (v24) + terracotta mansard + brick pilasters
     ("ext_se_lwing_corner.png", (-44.0, -74.0, 5.0), (-8.0, -42.0, 9.5), 28.0, 24, 0.0, 185.0),
+    # NW wing oblique verifying uniform triplanar brick & 3D standing-seam terracotta mansard across all orientations
+    ("ext_nw_wing_oblique.png", (-45.0, 54.0, 14.0), (-10.0, 32.0, 9.0), 28.0, 20, 0.0, 245.0),
 ]
 for fname, pos, tgt, lens, smp, exp, sun_rot in ext_shots:
     if subset and fname not in subset:
