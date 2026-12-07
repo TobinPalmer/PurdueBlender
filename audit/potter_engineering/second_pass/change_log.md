@@ -207,6 +207,14 @@ are estimates chosen to frame the saved crops).
 
 ### QA
 
+- Pre-build geometry check of the west precast zone change (dry-run geometry from `tools/dryrun_build.py`'s stubs,
+  not the Blender build): `python audit/potter_engineering/second_pass/tools/geo_slice.py <wc> <out.png> 6 -6 12 21 1.5,8.0 40`,
+  run at 23:57Z on the modules at 60e56263 (before) and at 75e6a61b (after). Faces running along y, as x:
+  z 8.00 (spandrel level) before 8.700 (fins) and 9.106 (panels), after 8.294 (fins) and 8.700 (panels);
+  z 1.50 (F1) before piers 8.770, wall 8.950, glass 9.100, after piers 8.500, wall 8.700, glass 8.850.
+  The interior faces at x 9.20-9.41 are the same in both. Plan slices and the full lists:
+  `qa/r03_west_precast_geo_slice.png` and `.txt`.
+
 __R03_QA__
 
 ### Not changed on purpose

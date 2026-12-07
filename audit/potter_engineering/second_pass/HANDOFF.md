@@ -49,7 +49,9 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   (a), tower doors paired 1.48 m (b), SE canopy on the tower wall without west posts (c), dock west return no evidence
   (d), no furniture photos for 102/1H01 or 234, room 141 pool + separate netted arena with sizes (e); fin pitch ~1.80 m
   (RA9 a), all 26 roof units confirmed plus vents/hatches (RA9 b), west precast fins/cornice at x 8.29 and F1 piers at
-  8.50 (RA9 c, modelled at ~23:53Z). The next request number is 10. Discrepancy checklist items 10, 16, 19 and 21-26 record
+  8.50 (RA9 c, modelled at ~23:53Z). RESEARCH REQUEST 10 sent ~23:56Z (open): west F1/F2 belt band on the fin or
+  panel line; any photo of the penthouse east/north faces; room 141 pool/arena placement; tower door leaf type. The
+  next request number is 11. Discrepancy checklist items 10, 16, 19 and 21-26 record
   the r03 evidence conflicts and how RA8/RA9 settled them.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
   SHA, below_grade empty, z min 0, no fallback materials) and r03/fresh_open.json; confirm the new buckets
