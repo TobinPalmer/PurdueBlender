@@ -1,0 +1,686 @@
+{
+  "total_diff_mat_overlaps": 43,
+  "non_ground_diff_mat_overlaps": 43,
+  "counts_by_material_pair": {
+    "SOSH_Interior_Plaster <-> SOSH_Trim_White": 11,
+    "SOSH_Slate_Gray_Wood <-> SOSH_Stucco_White": 9,
+    "SOSH_Stucco_White <-> SOSH_Trim_White": 4,
+    "SOSH_Interior_Plaster <-> SOSH_Wood_Oak": 4,
+    "SOSH_Trim_White <-> SOSH_Wrought_Iron": 3,
+    "SOSH_Roof_Shingle <-> SOSH_Slate_Dark": 2,
+    "SOSH_Roof_Shingle <-> SOSH_Trim_White": 2,
+    "SOSH_Interior_Plaster <-> SOSH_Stucco_White": 2,
+    "SOSH_Trim_White <-> SOSH_Wood_Oak": 2,
+    "SOSH_Roof_Shingle <-> SOSH_Stucco_White": 1,
+    "SOSH_Plaster_DiningTaupe <-> SOSH_Trim_White": 1,
+    "SOSH_Epoxy_Speckled <-> SOSH_Trim_White": 1,
+    "SOSH_Interior_Plaster <-> SOSH_Wood_Walnut": 1
+  },
+  "top_non_ground": [
+    {
+      "obj1": "SOSH_Roof_Assembly",
+      "mat1": "SOSH_Roof_Shingle",
+      "obj2": "SOSH_Roof_Assembly",
+      "mat2": "SOSH_Slate_Dark",
+      "area_m2": 1.1187,
+      "delta_d_m": 0.00186,
+      "normal": [
+        -0.623,
+        0.782,
+        0.0
+      ],
+      "center": [
+        344.73,
+        -39.26,
+        8.31
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Roof_Assembly",
+      "mat1": "SOSH_Roof_Shingle",
+      "obj2": "SOSH_Roof_Assembly",
+      "mat2": "SOSH_Slate_Dark",
+      "area_m2": 0.9549,
+      "delta_d_m": 0.00193,
+      "normal": [
+        -0.623,
+        0.782,
+        0.0
+      ],
+      "center": [
+        339.43,
+        -43.48,
+        8.31
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Roof_Assembly",
+      "mat1": "SOSH_Roof_Shingle",
+      "obj2": "SOSH_Roof_Assembly",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.408,
+      "delta_d_m": 0.00106,
+      "normal": [
+        -0.302,
+        -0.241,
+        0.922
+      ],
+      "center": [
+        337.85,
+        -41.5,
+        8.26
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Basement_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Basement_Level",
+      "mat2": "SOSH_Wrought_Iron",
+      "area_m2": 0.288,
+      "delta_d_m": 0.00192,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        340.89,
+        -40.21,
+        -1.47
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Basement_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Basement_Level",
+      "mat2": "SOSH_Wrought_Iron",
+      "area_m2": 0.288,
+      "delta_d_m": 0.00038,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        345.04,
+        -45.34,
+        -1.47
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Basement_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Basement_Level",
+      "mat2": "SOSH_Wrought_Iron",
+      "area_m2": 0.288,
+      "delta_d_m": 0.00044,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        340.92,
+        -40.18,
+        -1.47
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Interior_Window_Reveals",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.2588,
+      "delta_d_m": 0.0007,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        339.21,
+        -47.25,
+        2.36
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Interior_Window_Reveals",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.248,
+      "delta_d_m": 0.00071,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        339.21,
+        -47.25,
+        5.45
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Roof_Assembly",
+      "mat1": "SOSH_Roof_Shingle",
+      "obj2": "SOSH_Roof_Assembly",
+      "mat2": "SOSH_Stucco_White",
+      "area_m2": 0.2214,
+      "delta_d_m": 0.00121,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        348.78,
+        -44.34,
+        8.31
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.1997,
+      "delta_d_m": 0.00071,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        0.83
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.1997,
+      "delta_d_m": 0.00072,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        0.83
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.1217,
+      "delta_d_m": 0.00073,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        3.62
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.1217,
+      "delta_d_m": 0.00074,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        3.62
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.1096,
+      "delta_d_m": 0.00168,
+      "normal": [
+        -0.623,
+        0.782,
+        0.0
+      ],
+      "center": [
+        354.85,
+        -48.95,
+        2.36
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.1048,
+      "delta_d_m": 0.00168,
+      "normal": [
+        -0.623,
+        0.782,
+        0.0
+      ],
+      "center": [
+        354.85,
+        -48.95,
+        5.45
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.0947,
+      "delta_d_m": 0.00043,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        0.83
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0693,
+      "delta_d_m": 0.00077,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        341.43,
+        -50.31,
+        2.36
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0693,
+      "delta_d_m": 0.00195,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.15,
+        -57.23,
+        2.36
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0693,
+      "delta_d_m": 0.00187,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.15,
+        -57.23,
+        2.36
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0664,
+      "delta_d_m": 0.00077,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        341.43,
+        -50.31,
+        5.45
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0664,
+      "delta_d_m": 0.00195,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.15,
+        -57.23,
+        5.45
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Slate_Gray_Wood",
+      "area_m2": 0.0664,
+      "delta_d_m": 0.00187,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.15,
+        -57.23,
+        5.45
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.0577,
+      "delta_d_m": 0.0004,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        3.62
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.0563,
+      "delta_d_m": 0.00097,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        0.83
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Wood_Oak",
+      "obj2": "SOSH_Interior_Basement_Level",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.0455,
+      "delta_d_m": 0.00045,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.32,
+        -52.61,
+        -2.02
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Wood_Oak",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.0455,
+      "delta_d_m": 0.00018,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        347.32,
+        -52.61,
+        0.85
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Basement_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Basement_Level",
+      "mat2": "SOSH_Plaster_DiningTaupe",
+      "area_m2": 0.0343,
+      "delta_d_m": 0.00123,
+      "normal": [
+        -0.782,
+        -0.623,
+        0.0
+      ],
+      "center": [
+        342.71,
+        -42.35,
+        0.48
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Floor1_Level",
+      "mat1": "SOSH_Trim_White",
+      "obj2": "SOSH_Interior_Floor1_Level",
+      "mat2": "SOSH_Interior_Plaster",
+      "area_m2": 0.0343,
+      "delta_d_m": 0.00093,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        340.31,
+        -43.91,
+        3.62
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Interior_Plaster",
+      "obj2": "SOSH_Interior_Window_Reveals",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.0289,
+      "delta_d_m": 0.00023,
+      "normal": [
+        0.623,
+        -0.782,
+        0.0
+      ],
+      "center": [
+        339.88,
+        -37.64,
+        0.26
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Interior_Plaster",
+      "obj2": "SOSH_Interior_Main_Stairwell",
+      "mat2": "SOSH_Wood_Oak",
+      "area_m2": 0.0246,
+      "delta_d_m": 0.00086,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        348.49,
+        -49.85,
+        3.02
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Interior_Plaster",
+      "obj2": "SOSH_Interior_Main_Stairwell",
+      "mat2": "SOSH_Wood_Oak",
+      "area_m2": 0.0243,
+      "delta_d_m": 0.00087,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        348.49,
+        -49.85,
+        3.02
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Interior_Plaster",
+      "obj2": "SOSH_Interior_Main_Stairwell",
+      "mat2": "SOSH_Wood_Oak",
+      "area_m2": 0.0218,
+      "delta_d_m": 0.0009,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        348.49,
+        -49.85,
+        -0.06
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Interior_Main_Stairwell",
+      "mat1": "SOSH_Interior_Plaster",
+      "obj2": "SOSH_Interior_Main_Stairwell",
+      "mat2": "SOSH_Wood_Oak",
+      "area_m2": 0.0216,
+      "delta_d_m": 0.00094,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        348.49,
+        -49.85,
+        -0.06
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Stucco_White",
+      "obj2": "SOSH_Exterior_Windows_Trim",
+      "mat2": "SOSH_Trim_White",
+      "area_m2": 0.0214,
+      "delta_d_m": 0.00149,
+      "normal": [
+        -0.623,
+        0.782,
+        0.0
+      ],
+      "center": [
+        342.9,
+        -58.89,
+        1.84
+      ],
+      "ground_z0": false
+    },
+    {
+      "obj1": "SOSH_Exterior_Stucco_Shell",
+      "mat1": "SOSH_Slate_Gray_Wood",
+      "obj2": "SOSH_Exterior_Stucco_Shell",
+      "mat2": "SOSH_Stucco_White",
+      "area_m2": 0.0206,
+      "delta_d_m": 0.00097,
+      "normal": [
+        0.782,
+        0.623,
+        0.0
+      ],
+      "center": [
+        347.09,
+        -37.08,
+        3.59
+      ],
+      "ground_z0": false
+    }
+  ]
+}

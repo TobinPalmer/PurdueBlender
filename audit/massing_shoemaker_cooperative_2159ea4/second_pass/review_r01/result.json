@@ -1,0 +1,215 @@
+{
+  "building_id": "massing_shoemaker_cooperative_2159ea4",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_shoemaker_cooperative_2159ea4.blend",
+  "asset_sha256": "2c88b88a7fc6ea6e30afdc76123d98070d752d93121d0faa9fd8976d5dc7022a",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T20:10:00Z",
+  "exterior_score": 8.65,
+  "interior_score": 6.75,
+  "score": 6.75,
+  "max_score": 10,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 2.65,
+        "max": 3.0,
+        "notes": "Faithful NW 1-2-1 shuttered bay rhythm, 3 recessed circular attic louver vents, basement hopper windows, NE stepped elevation + Tudor portal + 2F corner balcony French door, and SW 6-lite rear door; -0.35 for the visible floating dark horizontal bar inside the bright gap directly above the NE front door slab (ext_02_ne_portal.png) and overly transparent glass lacking subtle fresnel reflectivity."
+      },
+      "signature_architecture": {
+        "score": 2.25,
+        "max": 2.5,
+        "notes": "Accurate 2F corner sleeping balcony w/ scalloped ogee under-apron & brackets, NE carved Indiana limestone Tudor portal w/ shield crest & coach lanterns, and 'SHOEMAKER COOPERATIVE EST. 1938' lawn monument sign w/ yellow roses; -0.25 for the thin dark horizontal gap/bar floating between the 2F balcony top fascia and the white sloped roof eave (ext_01_nw_hero.png), tiny dark shingle tab sticking up at the NW gable peak (ext_01_nw_hero.png), dark triangular flashing gap at the NE roof step junction (ext_05_se_rear_oblique.png), and tiny dark vertical sliver poking above the SW rear wing left eave (ext_04_sw_rear_wing.png)."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 1.9,
+        "max": 2.0,
+        "notes": "Exact 10-vertex Purdue GIS FID 800 footprint in campus world space (24.70 x 28.13 x 13.70 m), faithful stepped NW gable roof matching aerial_esri_shoemaker_zoom.png, and lowered SW rear wing clear of 2F sill; -0.10 for the NE roof-step flashing seam and gable-peak tab."
+      },
+      "material_color_trim_depth": {
+        "score": 0.95,
+        "max": 1.5,
+        "notes": "Crisp monument graphic and fine louvered shutters; -0.55 because under neutral physical daylight (AgX, exposure=0.0, bg=0.16), exterior albedos blow out severely (ext_02_ne_portal.png, ext_04_sw_rear_wing.png, ext_05_se_rear_oblique.png, ext_06_roof_ortho.png): SOSH_Roof_Shingle reads pale light silver-grey/cream instead of dark charcoal architectural shingles, SOSH_Limestone blows out to near-white instead of warm buff Indiana limestone (fcsla_2024_p18_img0_Im0.jpg), SOSH_Slate_Gray_Wood shutters/doors wash out to pale silver, SOSH_Stucco_White over-exposes, and monument sign brick is pale blue-grey instead of dark charcoal-slate (shoemaker_exterior_color_hero.jpg)."
+      },
+      "whole_building_consistency": {
+        "score": 0.9,
+        "max": 1.0,
+        "notes": "All four elevations, aerial ortho, and monument sign align cleanly; -0.10 for 18 exterior/roof true-2D SAT different-material coplanar overlaps (SOSH_Roof_Shingle <-> SOSH_Slate_Dark/Trim_White/Stucco_White, SOSH_Stucco_White <-> SOSH_Slate_Gray_Wood/Trim_White/Interior_Plaster)."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 2.3,
+        "max": 3.0,
+        "notes": "Full 3-level cooperative layout (Basement Dining/Kitchen/Laundry/Rec/Bath, 1F Foyer/Bum Room/Living/Study/3 Bedrooms/Bath/Mudroom, 2F 7 Bedrooms/Bath/Study Nook/Balcony) aligns well with exterior openings; -0.70 for the completely unguarded 2.8 m open basement stairwell drop directly along the 1F corridor (probe_10_1f_stairwell.png, cutaway_floor1.png) and the floating 2F bathroom stall partition cutting straight across the exterior window (probe_12_2f_bath.png)."
+      },
+      "architectural_structure_walls_circulation_ceilings_doors": {
+        "score": 1.5,
+        "max": 2.5,
+        "notes": "Authentic rounded-corner Spanish archways (int_04_living_arches.png), recessed Bum Room arched niches, ceiling fans, and baseboards/crown; -1.00 for (a) unguarded 1F corridor stairwell drop + jagged un-cased stair soffit overhang (probe_10_1f_stairwell.png), (b) floating legless/doorless 2F bathroom partitions + opaque black shower slabs + missing bathroom ceiling luminaires (probe_11_1f_bath.png, probe_12_2f_bath.png), (c) exposed brown wood subfloor strips peeking outside carpet/tile perimeters in 1F Study and 1F/2F Bathrooms (int_07_1f_study.png, probe_11_1f_bath.png, probe_12_2f_bath.png), and (d) 25 interior true-2D SAT diff-material coplanar overlaps."
+      },
+      "signature_interior_spaces_furnishings_fixtures": {
+        "score": 1.2,
+        "max": 2.0,
+        "notes": "Recognizable Foyer, Bum Room, Living Room, Dining Hall, Kitchen, Study & Bedrooms referencing real Shoemaker photos; -0.80 for missing upper wall cabinets/backsplash/sink faucet & sterile white boxes in Basement Kitchen (int_06_basement_kitchen.png vs fcsla_2024_p18_img4_Im4.jpg), solid floor-to-top box dining tables & mushroom-cap centerpieces & square-framed 'S' wreath in Dining Hall (int_05_basement_dining.png vs shoemaker_interior_dining.jpg), sharp-edged pale-grey Lego sectionals + flat slab pillows + non-cursive neon in Bum Room (int_02, int_03 vs wix_24), primitive cube roses/stacked-cone Lego plant/stick bud vase in Foyer (int_01 vs shoemaker_interior_foyer.jpg), rigid 90-degree flat-slab chairs across Study/Bedrooms/Balcony, uniform block library books, bare nightstand cube, and missing 1F/2F bathroom vanities/sinks/mirrors/shower hardware."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.05,
+        "max": 1.5,
+        "notes": "100% native illumination with 33 properly invisible Cycles area lights (0 bad visible lights) and clean satin walnut grain; -0.45 for bold wavy zebra-striped procedural rugs in Bum Room & Living Room (int_02..04), opaque black shower glass (probe_11..12), unlit flat white plastic Foyer lamp shades (int_01), and sterile near-white kitchen countertops/floor."
+      },
+      "whole_interior_completeness_walkthrough_consistency": {
+        "score": 0.7,
+        "max": 1.0,
+        "notes": "All three levels modeled and navigable in principle; -0.30 for the unsafe unguarded 1F stairwell drop, broken/unfurnished 1F & 2F bathrooms, and perimeter subfloor strip leaks."
+      }
+    }
+  },
+  "evidence": {
+    "real_sources_inspected": [
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_exterior_color_hero.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/_zoom_roof_bw.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/aerial_FID800_outline_overlay.png",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/aerial_esri_shoemaker_zoom.png",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/fcsla_2024_p18_img0_Im0.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/fcsla_2024_p18_img4_Im4.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_interior_foyer.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/shoemaker_interior_dining.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/wix_22_c8d403_8a3303dfae8e4a76a4d3dd21978ae6db~mv2.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/wix_23_c8d403_8b577fa42cfe48e0a15b718f70167512~mv2.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/wix_24_c8d403_8fd142ce029a4e09853b5d9f8db4c633~mv2.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/wix_26_c8d403_a163853f3667420d855151d1498e9df9~mv2.jpg",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/sources/wix_40_c8d403_d37dc6b346b44698bc0483687f706911f000.jpg"
+    ],
+    "inspection_report": "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/inspection_report.json",
+    "coplanar_report": "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/coplanar_sat_audit.json",
+    "evaluator_scripts": [
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/inspect_and_render.py",
+      "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/render_probes_fast.py"
+    ],
+    "sha256_matches_builder_claim": true,
+    "geometry_stats": {
+      "object_count": 46,
+      "mesh_object_count": 12,
+      "light_count": 33,
+      "bad_visible_lights": 0,
+      "total_verts": 57863,
+      "total_faces": 42801,
+      "materials_count": 56,
+      "packed_images": [
+        "SOSH_Composite_Tex",
+        "SOSH_Monogram_S_Tex",
+        "SOSH_Sign_Monument_Tex"
+      ],
+      "unpacked_images": [],
+      "bounds_min": [
+        333.7805,
+        -60.6477,
+        -2.28
+      ],
+      "bounds_max": [
+        358.4825,
+        -32.5209,
+        11.42
+      ],
+      "size_m": [
+        24.702,
+        28.1267,
+        13.7
+      ],
+      "non_ground_diff_mat_coplanar_overlaps": 43
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_01_nw_hero.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_02_ne_portal.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_03_sign_closeup.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_04_sw_rear_wing.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_05_se_rear_oblique.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/ext_06_roof_ortho.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_01_foyer.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_02_bum_room.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_03_bum_neon.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_04_living_arches.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_05_basement_dining.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_06_basement_kitchen.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_07_1f_study.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/int_08_2f_bedroom.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/probe_10_1f_stairwell.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/probe_11_1f_bath.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/review_r01/renders/probe_12_2f_bath.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/revision_r01/renders_interior/cutaway_basement.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/revision_r01/renders_interior/cutaway_floor1.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/revision_r01/renders_interior/cutaway_floor2.png",
+    "audit/massing_shoemaker_cooperative_2159ea4/second_pass/revision_r01/renders_interior/int_2f_corner_balcony.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Exterior PBR Albedo Calibration Under Neutral Physical Daylight (ext_02, ext_04, ext_05, ext_06)",
+      "issue": "Under neutral physical Cycles sky (ShaderNodeTexSky MULTIPLE_SCATTERING, bg=0.16, AgX exposure=0.0), exterior materials blow out dramatically: SOSH_Roof_Shingle reads pale light silver-grey/cream instead of dark weathered charcoal asphalt shingles, SOSH_Limestone blows out to near-white against the stucco instead of warm buff Indiana limestone (fcsla_2024_p18_img0_Im0.jpg), SOSH_Slate_Gray_Wood shutters and doors wash out to pale silver, SOSH_Stucco_White over-exposes, and monument sign brick is pale blue-grey instead of dark charcoal-slate (shoemaker_exterior_color_hero.jpg).",
+      "fix": "Calibrate physical linear albedos for neutral AgX daylight: SOSH_Roof_Shingle to weathered dark charcoal (~0.045-0.075, Roughness 0.88-0.92, stronger shingle course bump), SOSH_Limestone to warm buff Indiana limestone (~(0.45, 0.39, 0.31), Roughness 0.82), SOSH_Slate_Gray_Wood shutters/balcony/doors to rich dark slate (~(0.11, 0.14, 0.16), Roughness 0.58), SOSH_Stucco_White to physical architectural white (~(0.64, 0.63, 0.61), Roughness 0.88), monument sign brick to dark charcoal-slate (~(0.10, 0.12, 0.14)) with crisp mortar, and add subtle fresnel reflectivity/tint to exterior window glass."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "area": "2F Corner Balcony Top Gap, Roof Step/Peak Tabs & NE Front Door Transom (ext_01, ext_02, ext_04, ext_05)",
+      "issue": "(a) A thin dark horizontal gap/bar floats between the top of the 2F corner balcony header and the white sloped roof soffit (ext_01_nw_hero.png). (b) A small dark shingle tab protrudes above the NW gable peak (ext_01), a dark triangular flashing gap sits at the NE stepped roof junction (ext_05), and a tiny dark vertical sliver pokes above the SW rear wing left roof slope (ext_04). (c) Above the NE front door slab (ext_02), a thin dark horizontal bar sits in a bright open transom gap.",
+      "fix": "Seat the 2F balcony header flush up against the white roof soffit with zero dark gap; trim the NW gable peak tab, SW rear-wing sliver, and close/flash the NE roof-step junction cleanly; frame the NE front doorway with a proper recessed dark-slate paneled door, solid transom frame/mullion, and clean Tudor arch soffit."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "1F Main Stairwell Unguarded Drop & 1F/2F Bathrooms (probe_10_1f_stairwell.png, probe_11_1f_bath.png, probe_12_2f_bath.png, cutaways)",
+      "issue": "(a) In probe_10_1f_stairwell.png & cutaway_floor1.png, the 1F hardwood corridor runs straight along an open, completely unguarded 2.8 m vertical drop into the basement stairwell, and the upper stair flight soffit hangs with a jagged un-cased stepped underside. (b) In probe_12_2f_bath.png, two toilet stall partitions float completely unsupported in mid-air with zero floor pilasters, headrail, or doors, and the front partition slices straight across the exterior window. (c) Both 1F and 2F bathrooms (probe_11, probe_12) show opaque black glass shower slabs (no transparent glass, chrome frame, showerhead, controls, drain, or tile surround), missing visible vanities/sinks/mirrors, zero ceiling light fixtures, clear (non-frosted) bathroom windows, and exposed brown wood subfloor strips peeking outside the white tile floor along the baseboards.",
+      "fix": "(a) Install a full-height stair partition wall or continuous 1.07 m oak-and-baluster safety guardrail enclosing the entire 1F (and 2F) open stairwell drop, and finish the stair flight underside with a smooth plastered sloped soffit. (b) Rebuild 1F & 2F Bathrooms completely: ground all stall partitions on floor pilasters with an overhead stainless headrail and hinged stall doors positioned strictly clear of windows; replace opaque black shower panels with frosted/clear glass in chrome framing + ceramic tile walls, showerhead, mixing valve & floor drain; add complete multi-sink vanities with recessed oval porcelain basins, faucets, cabinet doors/pulls, framed mirrors, recessed ceiling luminaires, frosted privacy window glass, and full-width bathroom tile sealing all wood subfloor perimeter strips."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "Basement Commercial Kitchen & Formal Dining Hall (int_05_basement_dining.png, int_06_basement_kitchen.png vs fcsla_2024_p18_img4_Im4.jpg, shoemaker_interior_dining.jpg)",
+      "issue": "(a) Basement Kitchen lacks upper Shaker wall cabinets, tile backsplash, and sink faucet (left counter); hood and double refrigerators are featureless flat white boxes; cabinet pulls are chunky protruding black blocks; countertops and tile floor read sterile near-white instead of rich speckled brown/beige granite and speckled gray epoxy (fcsla_2024_p18_img4_Im4.jpg). (b) Dining Hall tables are solid floor-to-top opaque white blocks with zero tablecloth drape overhang or leg space for the Windsor chairs; table centerpieces are yellow mushroom-cap cylinders instead of clear glass bud vases with flowers; the oval 'S' wreath is mounted inside a square brown frame instead of an unframed oval wooden wreath plaque.",
+      "fix": "(a) Add white Shaker upper wall cabinets along the Kitchen counter wall, patterned ceramic tile backsplash, curved gooseneck kitchen faucet over the recessed double sink, microwave/toaster/chalkboard menu accents, stainless range hood with ceiling duct & baffle filters, brushed stainless double-door refrigerators with recessed handles, slim realistic cabinet pulls, speckled brown/tan granite countertops, and speckled gray epoxy flooring. (b) Model Dining Hall tables with overhanging draped white tablecloths over recessed legs (real knee clearance for chairs), clear glass bud vases with multi-petal flowers along the blush runners, and a cut-out oval leafy-wreath 'S' wall plaque (removing the outer square picture frame)."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "area": "Bum Room, Living Room & Foyer Furnishings, Rugs & Props (int_01..04 vs shoemaker_interior_foyer.jpg, wix_24)",
+      "issue": "(a) Bum Room & Living Room sectionals are sharp-edged pale-grey Lego blocks with stiff flat rectangular slab pillows instead of plush deep charcoal-black rounded cushions & soft angled throw pillows (wix_24). (b) Both room rugs have giant bold wavy procedural zebra stripes instead of a subtle distressed silver-grey vintage woven rug. (c) Neon sign uses blocky all-caps font instead of cursive script 'Shoemaker / Est. 1938', and curtains read as rigid flat boards. (d) Foyer props (int_01) include blocky square-petal roses, a 4-tier stacked-cone Lego topiary, a pink cylinder on a wireframe stick for the bud vase, and unlit flat white plastic lamp shades.",
+      "fix": "(a) Sculpt Bum Room & Living Room sectionals with deep charcoal-black fabric (linear ~0.03-0.05, velvet/woven roughness 0.90), beveled/rounded seat & back cushions, rolled armrests, and soft puffy angled throw pillows. (b) Replace wavy zebra rug shader with subtle distressed vintage patterned woven rug texture. (c) Render 'Shoemaker' neon in flowing cursive script and add soft pleated wave folds to curtains. (d) Replace Foyer Lego props with rounded multi-petal yellow/pink roses in sculpted ceramic/glass vases, an organic multi-lobe evergreen potted plant, and warm glowing translucent linen lamp shades casting soft uplight onto the textured plaster wall."
+    },
+    {
+      "id": "INT-4",
+      "severity": "major",
+      "area": "1F Study, 2F Bedrooms & 2F Corner Balcony Furnishings & Floor Trim (int_07, int_08, int_2f_corner_balcony.png)",
+      "issue": "(a) In int_07_1f_study.png, a strip of brown hardwood flooring peeks out along the right baseboard outside the beige carpet. (b) All study, bedroom desk, and 2F balcony chairs are rigid un-beveled 90-degree flat slabs on thin stick legs. (c) Study bookshelves are filled with uniform repeating pastel blocks with zero gaps/stacks/leaning books, and laptops are blank flat 2-tone slabs. (d) 2F Bedroom beds have stiff flat box pillows & boxy quilt slabs, nightstands are bare featureless cubes (no drawers/pulls), and bedroom walls lack wall art/closet trim.",
+      "fix": "Extend 1F Study carpet cleanly wall-to-wall under baseboards (eliminating the right-edge wood strip); replace all 90-degree slab chairs with contoured beveled ergonomic chairs (and slatted outdoor bistro chairs on the 2F balcony); populate Study bookshelves with slim varied-height archival books, shelf gaps, horizontal stacks & leaning volumes, plus realistic laptop keyboards/screens; soften 2F bed pillows/duvets, add drawer fronts & knobs to nightstands, and add framed wall art/mirrors/closet doors in bedrooms."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "major",
+      "area": "True-2D SAT Different-Material Coplanar Overlaps (coplanar_sat_audit.json)",
+      "issue": "Independent 2D SAT audit detected 43 non-ground different-material coplanar face overlaps (down to delta_d=0.00018 m), including SOSH_Roof_Shingle vs SOSH_Slate_Dark/Trim_White/Stucco_White (up to 1.12 m²), SOSH_Interior_Plaster vs SOSH_Trim_White (11), SOSH_Stucco_White vs SOSH_Slate_Gray_Wood shutters (9) & SOSH_Interior_Window_Reveals (2), SOSH_Interior_Main_Stairwell Wood_Oak vs Interior_Plaster/Trim_White (6), and Basement Trim_White vs Wrought_Iron (3).",
+      "fix": "Offset roof flashing/trim, exterior shutters, window reveal liners, baseboards/door casings, and stairwell stringers/trim by >=10-15 mm (or split/cut underlying faces) so non-ground different-material true-2D SAT coplanar overlaps drop to 0."
+    }
+  ],
+  "uncertainties": [
+    "Exact interior room partitions and finishes for the 2F residential bedrooms, 1F/2F bathrooms, and basement mechanical/laundry rooms are not fully documented by public photographs and are assessed for architectural realism, safety/walkability, and consistency with Purdue GIS FID 800 and the documented cooperative spaces."
+  ],
+  "gates": {
+    "identity": true,
+    "exterior_reference_coverage": true,
+    "interior_reference_coverage": true,
+    "no_material_exterior_discrepancies": false,
+    "no_material_interior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "footprint_orientation_scale_preserved": true,
+    "no_clipping_or_zfighting": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
