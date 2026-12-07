@@ -201,9 +201,9 @@ Verified by combining historical low-altitude South oblique aerials `S12 (pbuild
 
 ## 5. Signature Architectural Details & Profiles
 
-1. **Deep Classical Modillion Cornice (`Z = 13.85..14.66 m`, all 2-story faces + North Pediment, `S03, S08, S09`):**
+1. **Deep Classical Modillion Cornice (`Z = 13.78..14.66 m`, all 2-story faces + North Pediment, `S03, S08, S09`):**
    - Projects **`0.33–0.55 m`** outward from the brick frieze *(keep outer perimeter drip edge within `±0.33 m` of GIS wall ring on outer N/E/S/W bounds if strict `local_bounds_m` parity is desired, or `0.50 m` with heavy shadow line)*.
-   - **Profile from bottom to top:** Limestone architrave (`11.65..12.10 m`, `+0.08 m` proud) -> red-brick frieze (`12.10..13.85 m`) -> lower stone bed-molding (`13.85..14.05 m`) -> **closely spaced square projecting console modillions** (`~0.18 m` W × `0.22 m` H × `0.32 m` D at **`~0.45 m` on-center**, clearly countable in `S08` and `S09`!) -> corona fascia + cyma gutter molding (`14.30..14.66 m`), painted/finished in warm pale limestone-gray (`S08, S09`).
+   - **Profile from bottom to top (`2.18 m` total entablature `12.48..14.66 m`):** Limestone architrave (`12.48..12.90 m`, `0.42 m` H, `+0.08 m` proud) -> red-brick frieze (`12.90..13.78 m`, `0.88 m` H = `13` brick courses) -> lower bed-molding + **projecting square console modillions** (`13.78..14.08 m`, blocks **`0.30 m` W × `0.24 m` H × `0.32 m` D at `0.60 m` on-center**, verified in `S03` at `21.2 px/m` and `S09` at `42.4 px/m`) -> corona fascia + cyma gutter molding (`14.08..14.66 m`), painted/finished in warm pale limestone-gray (`S08, S09`).
 2. **Crossette-Eared Limestone Window Heads (`S07, S08, S09`):**
    - Defining signature of AGAD! Do **not** use plain rectangular lintel bars: every F1 and F2 rectangular window has **two L-shaped Indiana limestone corner crossette blocks** (stepping outward `0.18 m` beyond jambs and dropping `0.24 m` down) plus a **projecting central trapezoidal limestone keystone** (`+0.05 m` proud), with dark-red brick flat-arch segments between the stone blocks!
 3. **Raised Limestone Ashlar Basement & Water-Table (`Z = 0.00..3.15 m`, `S04, S07, S08, S09`):**
