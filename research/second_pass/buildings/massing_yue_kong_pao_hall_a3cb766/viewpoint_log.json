@@ -1,0 +1,161 @@
+{
+  "building_id": "massing_yue_kong_pao_hall_a3cb766",
+  "frames": "campus_xy: metres (+X east, +Y north). FID 72 bbox x=[14.05, 108.83], y=[-569.69, -508.64]. Heading = compass bearing of camera look direction (0=N, 90=E, 180=S, 270=W).",
+  "viewpoints": [
+    {
+      "ref": "P1_purdue_south_2015",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg",
+      "camera_xy": [
+        31.0,
+        -581.5
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 62.0,
+      "focal": "~24-28 mm full-frame equiv (Nikon D700, 3841x2556)",
+      "faces": [
+        "South curved plaza facade (W3 entry, Bays 1-7, E1-E3)",
+        "Penthouse & SE box upper edges"
+      ]
+    },
+    {
+      "ref": "REA_01_south_plaza_flytower_2018",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/rea_south_plaza_flytower_2018.jpg",
+      "camera_xy": [
+        53.0,
+        -592.0
+      ],
+      "eye_z": 1.7,
+      "heading_deg": 14.0,
+      "focal": "~28-32 mm full-frame equiv (1380x900)",
+      "faces": [
+        "South curved plaza facade frontal (Bays 1-7, vestibules)",
+        "Fly tower south face & horizontal ribs"
+      ]
+    },
+    {
+      "ref": "PTF_p01_west_twilight",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p01_west_twilight.jpg",
+      "camera_xy": [
+        -6.0,
+        -562.0
+      ],
+      "eye_z": 1.7,
+      "heading_deg": 56.0,
+      "focal": "~24 mm tilt-shift / perspective-corrected architectural photo (1633x851)",
+      "faces": [
+        "SW slanted studio wall (3 windows)",
+        "West 6x9 glass stair tower",
+        "NW light-buff 3-story/2-story wing",
+        "Central-W ribbed penthouse + louver bank",
+        "South curved wall oblique"
+      ]
+    },
+    {
+      "ref": "FRP_01_west_elevation",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/frp_west_elevation_portfolio.jpg",
+      "camera_xy": [
+        1.0,
+        -564.0
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 48.0,
+      "focal": "~24 mm full-frame equiv (800x626)",
+      "faces": [
+        "SW slanted studio wall",
+        "West glass stair tower",
+        "NW wing",
+        "South curved wall edge"
+      ]
+    },
+    {
+      "ref": "P3_commons_se_east_pano_2016",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_flytower_connector_crop.jpg",
+      "camera_xy": [
+        114.0,
+        -581.0
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 325.0,
+      "focal": "iPhone 6s cylindrical panorama (full sweep 290-345 deg; crop centered ~325 deg toward SE wall, fly tower & E stair tower)",
+      "faces": [
+        "SE slanted theatre wall (3 blind niches with pale jambs & dark lintels)",
+        "East 6x9 glass stair tower",
+        "Tan 3-story spine collar",
+        "White ribbed fly tower (S & E faces)",
+        "South facade oblique + E3 entry canopy"
+      ]
+    },
+    {
+      "ref": "P4_purdue_rueff_banner",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p4_purdue_rueff_south_banner.jpg",
+      "camera_xy": [
+        12.0,
+        -578.0
+      ],
+      "eye_z": 1.7,
+      "heading_deg": 72.0,
+      "focal": "~50 mm telephoto crop (1170x565)",
+      "faces": [
+        "South curved facade (SW corner, W1-W3 canopies, Bays 1-7, SE end)"
+      ]
+    },
+    {
+      "ref": "P2_pinola_south_2023",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p2_pinola_south_oblique_2023.jpg",
+      "camera_xy": [
+        69.0,
+        -579.0
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 305.0,
+      "focal": "24 mm full-frame (Sony A7R III, 800x534)",
+      "faces": [
+        "South curved facade looking WNW (Bays 1-6, Bay 1 vestibule)"
+      ]
+    },
+    {
+      "ref": "Pinola_2024_1_south_east_snow",
+      "local_path": null,
+      "cache_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\pinola_snokeh_theater_1_2024.jpg",
+      "camera_xy": [
+        76.0,
+        -576.0
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 295.0,
+      "focal": "~28 mm full-frame (800x534)",
+      "faces": [
+        "Bay 7 silver aluminum vestibule close-up, Bays 1-7, W1-W3"
+      ]
+    },
+    {
+      "ref": "Pinola_2024_2_south_west_snow",
+      "local_path": null,
+      "cache_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_photos\\pinola_snokeh_theater_2_2024.jpg",
+      "camera_xy": [
+        46.0,
+        -573.0
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 282.0,
+      "focal": "~35 mm full-frame (800x595)",
+      "faces": [
+        "SW end of South facade: 3 canopied 2-story bays W1, W2, W3"
+      ]
+    },
+    {
+      "ref": "Indiana_Orthophotos_2023_2018",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/indiana_2023_leafoff_ortho.jpg",
+      "camera_xy": [
+        61.5,
+        -540.0
+      ],
+      "eye_z": 500.0,
+      "heading_deg": 0.0,
+      "focal": "Orthographic nadir (bbox [5, -580, 120, -500])",
+      "faces": [
+        "All roof decks, parapets, 2x2 smoke hatches, ductwork, north 5.1m canopy & C10 dock"
+      ]
+    }
+  ]
+}
