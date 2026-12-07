@@ -34,13 +34,14 @@ def R(*ix):
     return [V[i] for i in ix]
 
 
-# Counter-clockwise prisms. MAIN = 2-storey C-shape (roof 10.17); LR1 = 1-storey high bay (roof 7.53);
-# WELL = sunken SE mechanical well (deck 5.45) behind a screen wall.
+# Counter-clockwise prisms. MAIN = 2-storey C-shape; LR1 = 1-storey high bay; WELL = sunken SE mechanical
+# well (deck 5.45) behind a screen wall. r02: the MAIN / LR1 prism tops are the structural roof decks (10.00 /
+# 7.38) under the tapered membranes of RESEARCH ANSWER 3 (ROOF_MAIN / ROOF_LR1 below; r01 used flat 10.17 / 7.53).
 MAIN = R(21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6) + [S1, M1, SW1, N1] + R(3, 2, 1, 0)
 LR1 = [SW1, M1, E1, V[4], V[3], N1]
 WELL = [S1, V[5], E1, M1]
 PL = {'MAIN': MAIN, 'LR1': LR1, 'WELL': WELL}
-Z_ROOF = {'MAIN': 10.17, 'LR1': 7.53, 'WELL': 5.45}
+Z_ROOF = {'MAIN': 10.00, 'LR1': 7.38, 'WELL': 5.45}
 # The two south door recesses (GIS notches v10-v13, v6-v9, traced from the floor plan P3) are modelled as
 # ground-storey recesses under the south canopy only: above the canopy soffit the wall runs flush
 # (estimate; no photo of the south F2 wall exists, dossier 4.3 / gap register).
@@ -157,7 +158,10 @@ _L = elen('MAIN', E_CW); _seq = [0.50, 1.05] * 4 + [0.50]; _s = (_L - 0.02) / su
 _cw_cols = []
 for _k in range(len(_seq) - 1):
     _cw_cols.append(sum(_seq[:_k + 1]) * _s)
-_add('MAIN', E_CW, 'cw', 0.01, _L - 0.01, 0.62, 8.01, _cw_cols, (1.68, 3.47, 3.92, 6.03, 6.45, 7.56))
+# N curtain wall transoms: RESEARCH ANSWER 2 rows plus the low transom level with the watertable cap (1.25),
+# seen in the native-resolution P4 crop (r01 matched-view check; RESEARCH REQUEST 4).
+CW_ROWS = (1.25, 1.68, 3.47, 3.92, 6.03, 6.45, 7.56)
+_add('MAIN', E_CW, 'cw', 0.01, _L - 0.01, 0.62, 8.01, _cw_cols, CW_ROWS)
 _L = elen('MAIN', E_VEST)
 _add('MAIN', E_VEST, 'glassdoor', _L / 2 - 0.925, _L / 2 + 0.925, 0.18, 3.03, (0.925,), (2.38,),
      leaves=((0.0, 0.925), (0.925, 1.85)), leaf_top=2.38)
@@ -195,6 +199,120 @@ MEMBRANE = {'MAIN': [0.28] * len(MAIN_HI), 'LR1': [-0.01, 0.28, 0.28, 0.28, -0.0
             'WELL': [0.28, 0.28, -0.01, -0.01]}
 BUFF_BOXES = [((-11.40, -10.85), (5.88, 10.12)), ((-4.75, 1.91), (18.0, 18.55))]   # e16, e21 face centres
 
+# ---------------------------------------------------------------- tapered roofs (RESEARCH ANSWER 3, D3 LiDAR)
+# MAIN membrane: perimeter 10.19 (1 cm under the buff coping top 10.20), drains N / S at 10.03, cricket ridge on
+# y = 2.10 from x -6.30 to the east parapet (x 1.22), both ends 10.22. LR1: perimeter 7.58, one drain at 7.40.
+ROOF_MAIN = dict(perim=10.19, ridge_y=2.10, ridge_x0=-6.30, ridge_z=10.22,
+                 drains=((-2.70, 11.00, 10.03), (-2.40, -6.80, 10.03)))
+ROOF_LR1 = dict(perim=7.58, drains=((8.60, 1.50, 7.40),))
+DRAIN_R, DRAIN_DOME = 0.20, 0.11            # drain ring radius / dome radius (estimate; not visible in sources)
+
+
+def _area(P):
+    return 0.5 * sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))
+
+
+def _orient(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _inside_pt(p, P):
+    c = False
+    for i in range(len(P)):
+        (x0, y0), (x1, y1) = P[i][:2], P[(i + 1) % len(P)][:2]
+        if (y0 > p[1]) != (y1 > p[1]) and p[0] < x0 + (p[1] - y0) * (x1 - x0) / (y1 - y0):
+            c = not c
+    return c
+
+
+def _fan(P, d, label):
+    """Triangulate the CCW polygon P [(x, y, z)] as a fan from the drain d (x, y, z). A vertex hidden behind a
+    nearer neighbour (seen from d) is first clipped as an ear; any other failure raises (fail closed)."""
+    P = list(P); tris = []
+    for _ in range(len(P)):
+        bad = None
+        for i in range(len(P)):
+            a, b = P[i], P[(i + 1) % len(P)]
+            if _orient(d, a, b) <= 1e-6:
+                da = math.hypot(a[0] - d[0], a[1] - d[1]); db = math.hypot(b[0] - d[0], b[1] - d[1])
+                bad = i if da > db else (i + 1) % len(P)
+                break
+        if bad is None:
+            break
+        a, b, c = P[bad - 1], P[bad], P[(bad + 1) % len(P)]
+        if _orient(a, b, c) <= 1e-6:
+            raise ValueError('%s: hidden vertex %s is not convex' % (label, b[:2]))
+        for q in P:
+            if q not in (a, b, c) and min(_orient(a, b, q), _orient(b, c, q), _orient(c, a, q)) >= -1e-9:
+                raise ValueError('%s: ear at %s contains vertex %s' % (label, b[:2], q[:2]))
+        tris.append((a, b, c)); del P[bad]
+    else:
+        raise ValueError('%s: ear clipping did not converge' % label)
+    if not _inside_pt(d, P):
+        raise ValueError('%s: drain %s outside its catchment' % (label, d[:2]))
+    return tris + [(d, P[i], P[(i + 1) % len(P)]) for i in range(len(P))], len(tris)
+
+
+def roof_main():
+    """MAIN membrane (inset MAIN_HI): boundary ring with the two ridge-line crossings inserted, split into the
+    north / south catchments along y = ridge_y (via the interior ridge end W), each fanned from its drain."""
+    R = ROOF_MAIN; zp, yr = R['perim'], R['ridge_y']
+    P = [(x, y, zp) for x, y in inset_poly(MEMBRANE_POLY['MAIN'], MEMBRANE['MAIN'])]
+    if any(abs(p[1] - yr) < 1e-6 for p in P):
+        raise ValueError('MAIN membrane vertex on the ridge line')
+    cross = [i for i in range(len(P)) if (P[i][1] - yr) * (P[(i + 1) % len(P)][1] - yr) < 0]
+    if len(cross) != 2:
+        raise ValueError('MAIN membrane crosses the ridge line %d times' % len(cross))
+    ring, idx = [], {}
+    for i, p in enumerate(P):
+        ring.append(p)
+        if i in cross:
+            q = P[(i + 1) % len(P)]
+            x = _x_at(p, q, yr)
+            key = 'E' if q[1] > p[1] else 'W'
+            if key in idx:
+                raise ValueError('MAIN ridge crossings run the same way')
+            idx[key] = len(ring)
+            ring.append((x, yr, R['ridge_z'] if key == 'E' else zp))
+    e, w = idx['E'], idx['W']
+    W = (R['ridge_x0'], yr, R['ridge_z'])
+    if not ring[w][0] < W[0] < ring[e][0] or not _inside_pt(W, ring):
+        raise ValueError('ridge end W not between the crossings')
+    north = (ring[e:w + 1] if e < w else ring[e:] + ring[:w + 1]) + [W]
+    south = (ring[w:e + 1] if w < e else ring[w:] + ring[:e + 1]) + [W]
+    tris, ears = [], 0
+    for nm, part in (('MAIN north', north), ('MAIN south', south)):
+        if _area(part) <= 0:
+            raise ValueError(nm + ' catchment not CCW')
+        dr = [d for d in R['drains'] if _inside_pt(d, part)]
+        if len(dr) != 1:
+            raise ValueError('%s catchment holds %d drains' % (nm, len(dr)))
+        t, k = _fan(part, dr[0], nm); tris += t; ears += k
+    return dict(ring=ring, tris=tris, ears=ears, area=_area(P), drains=R['drains'])
+
+
+def roof_lr1():
+    R = ROOF_LR1
+    P = [(x, y, R['perim']) for x, y in inset_poly(MEMBRANE_POLY['LR1'], MEMBRANE['LR1'])]
+    tris, ears = _fan(P, R['drains'][0], 'LR1')
+    return dict(ring=P, tris=tris, ears=ears, area=_area(P), drains=R['drains'])
+
+
+def check_roof(r, nm, zr, verbose):
+    errs = []
+    s = sum(_area(t) for t in r['tris'])
+    if abs(s - r['area']) > 1e-6 * r['area']:
+        errs.append('%s triangles cover %.4f of %.4f m2' % (nm, s, r['area']))
+    if min(_area(t) for t in r['tris']) <= 0:
+        errs.append(nm + ' has a non-CCW triangle')
+    zs = [p[2] for t in r['tris'] for p in t]
+    if min(zs) <= zr + 0.01:
+        errs.append('%s membrane %.3f too close to the deck %.2f' % (nm, min(zs), zr))
+    if verbose:
+        print('%s roof: %d triangles (%d flat ears), area %.2f m2, z %.3f..%.3f, ring %d'
+              % (nm, len(r['tris']), r['ears'], s, min(zs), max(zs), len(r['ring'])))
+    return errs
+
 
 def check_plan(verbose=True):
     errs = []
@@ -218,6 +336,10 @@ def check_plan(verbose=True):
             errs.append(nm + ' not CCW')
         if verbose:
             print('%s area %.2f m2, %d edges' % (nm, a, len(P)))
+    errs += check_roof(roof_main(), 'MAIN', Z_ROOF['MAIN'], verbose)
+    errs += check_roof(roof_lr1(), 'LR1', Z_ROOF['LR1'], verbose)
+    if not Z_ROOF['MAIN'] < Z_BUFF_COP[0] < ROOF_MAIN['perim'] < Z_BUFF_COP[1]:
+        errs.append('buff coping does not cover the MAIN membrane edge')
     if verbose:
         for o in OPENINGS:
             print('%-4s e%-2d %-10s u %6.3f-%6.3f  z %.2f-%.2f cols %s rows %s' % (
@@ -229,6 +351,8 @@ def check_plan(verbose=True):
 
 if __name__ == '__main__' and 'BID' not in globals():      # plain-Python check only, never inside the builder
     e = check_plan()
-    for nm in PL:
-        print(nm, 'membrane', [(round(x, 3), round(y, 3)) for x, y in inset_poly(MEMBRANE_POLY[nm], MEMBRANE[nm])])
+    print('WELL deck', [(round(x, 3), round(y, 3)) for x, y in inset_poly(MEMBRANE_POLY['WELL'], MEMBRANE['WELL'])])
+    for nm, r in (('MAIN', roof_main()), ('LR1', roof_lr1())):
+        for t in r['tris']:
+            print(nm, 'tri', [(round(p[0], 2), round(p[1], 2), round(p[2], 3)) for p in t], 'area %.3f' % _area(t))
     raise SystemExit(1 if e else 0)

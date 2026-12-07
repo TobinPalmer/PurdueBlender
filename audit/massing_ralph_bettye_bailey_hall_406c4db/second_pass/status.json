@@ -12,7 +12,7 @@
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "r01 (built; official set queued as job A)",
+  "current_revision": "r02 (frozen 23:14Z; build + official set queued as job A); official asset still r01",
   "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
   "reviews": [],
   "best_score": null,
@@ -25,9 +25,10 @@
   "blockers": [],
   "notes": [
     "r01 built 19:30Z by job 1: sha 852e1b35d5f0, 447222 bytes, 37 objects, bounds x -14.95..14.89 y -21.30..19.245 z 0..10.64; fresh-open clean (r01/fresh_open_r01.json). Job 1 was cancelled by the 22:10Z server restart after the iteration renders and 5 of 11 matched views.",
-    "Re-queued 22:41Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json (r01 SHA guard, official 13-view r01 set, 6 missing matched views, r01 cutaways); job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways). Job A may be switched to an r02 build if r02 is verified before it starts.",
+    "Re-queued 22:37Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json, rewritten 23:14Z before it started to guard (official asset == r01 SHA, frozen r02 builder SHAs) -> r02 build -> fresh-open -> inspect -> official 13-view r02 set -> 11 matched views -> r02 cutaways; job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways).",
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
-    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z."
+    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z.",
+    "r02 frozen 23:14Z (CW transom 1.25, colour calibration, west site works + ADA ramp + rails per ANSWER 3, tapered roof membranes + drains, idempotent rebuild). Express-lane probe r02/probe_r02_part4.json: interior keep path, all new site/roof objects closed. r01 superseded before review."
   ],
-  "updated_at": "2026-12-07T22:55:00Z"
+  "updated_at": "2026-12-07T23:16:56Z"
 }

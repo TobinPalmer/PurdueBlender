@@ -1,6 +1,7 @@
 # Ralph & Bettye Bailey Hall (BALY), massing_ralph_bettye_bailey_hall_406c4db: second-pass builder part 2 (bpy).
 # Materials, AssetRoot, first-pass interior carry-over, wall wings with openings, buff faces, south recess
-# infills, watertable, frieze bands, parapets, copings and roof membranes.
+# infills, watertable, frieze bands, parapets, copings and the SE well deck (r02: the MAIN / high-bay membranes
+# moved to part 4 as tapered solids).
 # exec'd by modular/buildings/build_massing_ralph_bettye_bailey_hall_406c4db_second_pass*.py after the geom part.
 import bpy
 import bmesh
@@ -8,17 +9,23 @@ import sp_kit as K
 
 PFX = 'BALY'
 OLD_NAME = 'Ralph & Bettye Bailey Hall'
+INTERIOR_NAME = PFX + '_Interior_FirstFloorSchematic'
+KEEP_REGEX = r'^(Ralph & Bettye Bailey Hall|BALY_Interior_FirstFloorSchematic)$'
 OLD_PROPS = ('asset_id', 'gis_feature_id', 'interior_status', 'interior_source', 'documented_first_floor_spaces')
 DEPTH = {'win': 0.17, 'door': 0.12, 'storefront': 0.14, 'cw': 0.14, 'glassdoor': 0.12, 'overhead': 0.15}
 
 
 def make_materials(A):
+    # r02 colour calibration against the r01 matched views (brick read pinker / greyer than photos P1, P2:
+    # render chromaticity ~(0.38, 0.31, 0.31) vs photos (0.47, 0.30, 0.23) / (0.40, 0.32, 0.29); buff slightly
+    # bluer): warmer brick and mortar, less blue in the buff. r01 values: red (0.33, 0.105, 0.065), mortar
+    # (0.50, 0.49, 0.46), buff (0.60, 0.48, 0.31).
     p = PFX + '_SP_'
-    red, mortar = (0.33, 0.105, 0.065), (0.50, 0.49, 0.46)
+    red, mortar = (0.37, 0.095, 0.050), (0.47, 0.44, 0.38)
     pl = K.mat_plain
     A.mats.update({
         'brick': K.mat_brick(p + 'RedBrick', red, mortar, 0.14, 0.2032, 0.0677, 0.85),
-        'buff': K.mat_brick(p + 'BuffBrick', (0.60, 0.48, 0.31), (0.62, 0.58, 0.50), 0.05, 0.2032, 0.0677, 0.82),
+        'buff': K.mat_brick(p + 'BuffBrick', (0.62, 0.50, 0.29), (0.62, 0.58, 0.48), 0.05, 0.2032, 0.0677, 0.82),
         'soldier': K.mat_brick(p + 'SoldierCourse', red, mortar, 0.14, 0.0677, 50.0, 0.85),
         'stone': pl(p + 'CastStone', (0.70, 0.63, 0.49), 0.78),
         'frame': pl(p + 'AnodizedAluminium', (0.55, 0.56, 0.57), 0.35, 0.8),
@@ -33,6 +40,7 @@ def make_materials(A):
         'overhead': pl(p + 'OverheadDoor', (0.62, 0.63, 0.64), 0.5, 0.3),
         'doormetal': pl(p + 'DoorMetal', (0.45, 0.46, 0.47), 0.5, 0.3),
         'rail': pl(p + 'Handrail', (0.80, 0.80, 0.80), 0.4, 0.2),
+        'mulch': pl(p + 'PlanterMulch', (0.12, 0.08, 0.05), 0.95),
     })
 
 
@@ -59,10 +67,34 @@ def _inside(x, y, P):
     return c
 
 
+def _keep_interior(A, ob):
+    """Rebuild of a second-pass file (r02+): the interior carried by an earlier revision is kept unchanged."""
+    if ob.type != 'MESH' or ob.parent != A.root or A.col not in ob.users_collection:
+        raise RuntimeError('%s is not a mesh under AssetRoot in Asset_%s' % (ob.name, BID))
+    M = ob.matrix_world
+    if any(abs(M[i][j] - (1.0 if i == j else 0.0)) > 1e-9 for i in range(4) for j in range(4)):
+        raise RuntimeError('%s is not at identity' % ob.name)
+    names = [m.name for m in ob.data.materials if m is not None]
+    zs = [v.co.z for v in ob.data.vertices]
+    if not ob.data.polygons or not names or not all(n.startswith('Bailey_Schematic') for n in names):
+        raise RuntimeError('%s does not look like the carried schematic interior: %s' % (ob.name, names))
+    if min(zs) < -1e-6:
+        raise RuntimeError('kept interior reaches below z=0')
+    print('BALY interior kept from the previous revision: %d faces, materials %s, z %.3f..%.3f, props %s'
+          % (len(ob.data.polygons), names, min(zs), max(zs), sorted(ob.keys())))
+    return ob
+
+
 def carry_interior(A):
     """Keep the first-pass first-floor schematic room zones (faces with Bailey_Schematic* materials inside
-    the GIS ring) as their own object; the old exterior shell faces are dropped."""
+    the GIS ring) as their own object; the old exterior shell faces are dropped. On a second-pass file the
+    interior object carried by r01 is kept as is (KEEP_REGEX keeps it through the Asset() purge)."""
     old = bpy.data.objects.get(OLD_NAME)
+    kept = bpy.data.objects.get(INTERIOR_NAME)
+    if old is None and kept is not None:
+        return _keep_interior(A, kept)
+    if kept is not None:
+        raise RuntimeError('both %r and %r exist' % (OLD_NAME, INTERIOR_NAME))
     if old is None or old.type != 'MESH':
         raise RuntimeError('first-pass object %r missing' % OLD_NAME)
     mats = list(old.data.materials)
@@ -92,7 +124,7 @@ def carry_interior(A):
     bpy.data.objects.remove(old, do_unlink=True)
     if oldme.users == 0:
         bpy.data.meshes.remove(oldme)
-    ob = A.add_mesh(PFX + '_Interior_FirstFloorSchematic', bm, [mats[i] for i in keep])
+    ob = A.add_mesh(INTERIOR_NAME, bm, [mats[i] for i in keep])
     for k, v in props.items():
         ob[k] = v
     for k in ('asset_id', 'gis_feature_id'):
@@ -210,8 +242,9 @@ def build_trims(A):
     cop += [(r, -0.33, 0.03, Z_PAR1, Z_COP1) for r in (RUN_LR1, RUN_WELL)]
     cop += [(r, -0.33, 0.03, Z_BUFF_COP[0], Z_BUFF_COP[1]) for r in BUFF_RUNS]
     _strip_obj(A, 'Copings', cop, 'stone')
-    for nm, mat, key in (('MAIN', 'membrane', 'RoofMembrane'), ('LR1', 'membrane', 'HighBayMembrane'),
-                         ('WELL', 'deck', 'WellDeck')):
-        bm = bmesh.new()
-        K.bm_prism(bm, inset_poly(MEMBRANE_POLY[nm], MEMBRANE[nm]), Z_ROOF[nm], Z_ROOF[nm] + 0.02, 0)
-        A.add_mesh(PFX + '_' + key, bm, [A.mat(mat)])
+    # r02: the MAIN deck dropped to 10.00 under the tapered membrane, so the buff walls (e16, e21: no parapet)
+    # are closed up to the underside of their coping.
+    _strip_obj(A, 'BuffParapetFill', [(r, -0.30, 0.0, zr, Z_BUFF_COP[0]) for r in BUFF_RUNS], 'buff')
+    bm = bmesh.new()
+    K.bm_prism(bm, inset_poly(MEMBRANE_POLY['WELL'], MEMBRANE['WELL']), Z_ROOF['WELL'], Z_ROOF['WELL'] + 0.02, 0)
+    A.add_mesh(PFX + '_WellDeck', bm, [A.mat('deck')])

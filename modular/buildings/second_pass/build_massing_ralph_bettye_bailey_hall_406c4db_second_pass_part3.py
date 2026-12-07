@@ -1,6 +1,7 @@
 # Ralph & Bettye Bailey Hall (BALY), massing_ralph_bettye_bailey_hall_406c4db: second-pass builder part 3 (bpy).
-# N logo panel, lettering, wall sculptures, west and south canopies, west steps + landing + handrails, south
-# pier columns, concrete apron / recess floors / east stoops, rooftop units in the SE well, cleanup and main().
+# N logo panel, lettering, wall sculptures, west and south canopies, south pier columns, concrete apron / recess
+# floors / east stoops, rooftop units in the SE well, cleanup and main() (r02: the west steps, landing and
+# handrails moved to part 4 as the ANSWER 3 site works).
 # exec'd by modular/buildings/build_massing_ralph_bettye_bailey_hall_406c4db_second_pass*.py after part 2.
 import json
 import math
@@ -30,10 +31,6 @@ WC_TOP, WC_END, WC_MID, WC_PROJ = 4.35, 3.80, 4.02, 1.25
 # S canopy slab and its two columns (buff pier 0-1.15, cast-stone cap 1.15-1.25, white steel column).
 S_CANOPY = ((-3.45, 5.55), (-21.30, -16.60), (4.74, 5.12))
 S_PIERS = [(-2.52, -20.38), (4.03, -20.38)]
-# W steps: 5 risers of 0.124 to the 0.62 landing in the e16 recess; 0.506 treads from the toe at x -14.8.
-ST_TOE, ST_TREAD, ST_RISE, ST_N, ST_TOP_X, ST_Y = -14.8, 0.506, 0.124, 5, -12.27, (6.0, 10.1)
-LANDING = ((-12.27, -11.10), (5.87, 10.13), 0.62)
-RAIL_Y, RAIL_POSTS = (6.05, 8.05, 10.05), (-14.6, -13.5, -12.9)
 RTUS = [((8.8, 12.6), (-11.5, -8.8)), ((9.2, 12.6), (-15.0, -12.0))]   # SE well units, deck 5.47 -> top 8.33
 Z_RTU = (5.47, 8.33)
 
@@ -133,31 +130,9 @@ def _south_canopy(bm_can, bm_buff, bm_stone):
         K.bm_prism(bm_can, _sq(cx, cy, 0.11), 1.25, z0)
 
 
-def _rail_z(x):
-    return 1.024 + (min(x, ST_TOE + (ST_N - 1) * ST_TREAD) - ST_TOE) * (ST_RISE / ST_TREAD)
-
-
-def _step_z(x):
-    return max(k * ST_RISE for k in range(1, ST_N + 1) if x >= ST_TOE + (k - 1) * ST_TREAD)
-
-
-def _west_steps(bm_conc, bm_rail):
-    for k in range(1, ST_N + 1):
-        K.bm_prism(bm_conc, _rect(ST_TOE + (k - 1) * ST_TREAD, ST_TOP_X, ST_Y[0], ST_Y[1]),
-                   (k - 1) * ST_RISE, k * ST_RISE)
-    (x0, x1), (y0, y1), zl = LANDING
-    K.bm_prism(bm_conc, _rect(x0, x1, y0, y1), 0.0, zl)
-    xs = (ST_TOE - 0.15, ST_TOE + (ST_N - 1) * ST_TREAD, -12.40)
-    for y in RAIL_Y:
-        prof = [(x, _rail_z(x) + 0.025) for x in xs] + [(x, _rail_z(x) - 0.025) for x in reversed(xs)]
-        K.bm_profile_extrude(bm_rail, (0.0, y), (1.0, 0.0), (0.0, 1.0), prof, -0.025, 0.025)
-        for x in RAIL_POSTS:
-            K.bm_prism(bm_rail, _sq(x, y, 0.025), _step_z(x), _rail_z(x) - 0.02)
-
-
 def build_details(A):
     keys = ('logo_stone', 'logo_buff', 'letters', 'sc_black', 'sc_white', 'canopy', 'pier_buff', 'pier_stone',
-            'paving', 'rail', 'rtu')
+            'paving', 'rtu')
     B = {k: bmesh.new() for k in keys}
     _logo_panel(B['logo_stone'], B['logo_buff'])
     _sculpture(B['sc_black'], B['sc_white'], E_LOGO, _conv_n, 0.012)
@@ -166,7 +141,6 @@ def build_details(A):
         _text(B['letters'], spec[1], spec[0], *spec[2:])
     _west_canopy(B['canopy'])
     _south_canopy(B['canopy'], B['pier_buff'], B['pier_stone'])
-    _west_steps(B['paving'], B['rail'])
     for P in CONCRETE:
         K.bm_prism(B['paving'], P, 0.0, Z_PAVE)
     for (x0, x1), (y0, y1) in RTUS:
@@ -175,8 +149,7 @@ def build_details(A):
            ('letters', 'Lettering', 'black'), ('sc_black', 'SculptureBlack', 'black'),
            ('sc_white', 'SculptureWhite', 'white'), ('canopy', 'CanopiesAndColumns', 'canopy'),
            ('pier_buff', 'SouthPierBases', 'buff'), ('pier_stone', 'SouthPierCaps', 'stone'),
-           ('paving', 'StepsLandingAndPaving', 'concrete'), ('rail', 'Handrails', 'rail'),
-           ('rtu', 'RooftopUnits', 'rtu')]
+           ('paving', 'SouthAndEastPaving', 'concrete'), ('rtu', 'RooftopUnits', 'rtu')]
     for key, nm, mat in out:
         bm = B[key]
         if not bm.faces:
@@ -228,13 +201,15 @@ def main():
     errs = check_plan(False)
     if errs:
         raise RuntimeError('plan check failed: %s' % errs)
-    A = K.Asset(ASSET, BID, keep_regex=r'^Ralph & Bettye Bailey Hall$', prefix=PFX)
+    A = K.Asset(ASSET, BID, keep_regex=KEEP_REGEX, prefix=PFX)
     ensure_root(A)
     make_materials(A)
     carry_interior(A)
     build_walls(A)
     build_trims(A)
     build_details(A)
+    build_site(A)
+    build_roofs(A)
     cleanup(A)
     info = _summary(A)
     A.save()
