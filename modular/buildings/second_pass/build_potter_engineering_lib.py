@@ -366,7 +366,7 @@ def checker(name, c1, c2, scale, rough):
 
 
 def make_materials():
-    # r03 (23:30Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
+    # r03 (~23:15Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
     # 2 x msize. The old 0.012 gave 24 mm joints (43 % mortar) and r02 rendered the brick mauve-grey (lit S face sRGB
     # 123,105,99, hue 13 deg, sat 0.19). 0.0048 gives a 9.6 mm (3/8 in) joint on the 203 x 67.7 mm modular grid; the
     # orange-red colours are fitted to archives_166 (brick hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38).

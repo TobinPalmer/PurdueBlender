@@ -161,7 +161,7 @@ The r02 renders were not finalized or committed.
   named in a source, Est = estimate.
 - **Asset SHA-256:** __R03_SHA__
 - **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
-  ~23:30Z after the brick material change below, while the job was still waiting for a slot; the module sha256 values
+  ~23:15Z after the brick material change below, while the job was still waiting for a slot; the module sha256 values
   are in its docstring), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
   sections now render at 12 samples in a second details step). Queued 22:54Z.

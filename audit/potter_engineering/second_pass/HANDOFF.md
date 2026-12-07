@@ -13,7 +13,7 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   cache/diag/blender_r03.log (Blender). Command (exit 75 = queue wait expired: relaunch it unchanged):
   `python audit/second_pass_rossen_next30/tools/run_blender.py --building potter_engineering --no-quick --timeout 28800 --wait 57600 --log <cache>\diag\blender_r03.log -- <cache>\assets\base_db9c22c8cd12.blend --python <wc>\audit\potter_engineering\second_pass\tools\pipeline.py -- <wc>\audit\potter_engineering\second_pass\tools\plans\build_final.json rev=r03`
 - The r03 snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` was written from the live builder at
-  22:48Z, before the job, and re-written ~23:30Z after one lib change (brick material: 9.6 mm joint, orange-red colour;
+  22:48Z, before the job, and re-written ~23:15Z after one lib change (brick material: 9.6 mm joint, orange-red colour;
   change_log.md r03) while the job still waited at queue position 27; all six module sha256 values matched after the
   rewrite. pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
   render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
