@@ -15,7 +15,19 @@
     - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
   - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
-## State (2026-12-07 16:43Z)
+## State (2026-12-07 22:40Z, after the 22:10Z server restart)
+
+- **Git:** no per-building branches any more; the coordinator pushes committed work to master (brief section 3). Commit through `git_sync --paths` at least hourly.
+- **r01 primary review:** reviewer `11ecfda2-0ddb-477c-95cf-460027ad825c` was stopped by the restart before writing `result.json`. Resumed by message at 22:35Z. Its partial `review_r01/` files were snapshotted by the coordinator in 4b09e4e5. If it cannot resume, start a fresh independent reviewer on the same SHA with `tools/review_prompt_review_r01.md`.
+- **r02 builders:** committed ed8a508f. Heights and bays follow `facade_schedule.md` at research commit 0337e88c: water table 0-1.43, belt 4.07-4.88, L2 frame 6.43-8.07, L3 frame 11.11-12.75, 19 west bays, east L1 storefront bays, south L2 6 windows and 2 storefronts. Also: Commons 10 bays with no parapet, a precast penthouse with louvers and flues, the rebuilt SE storefront, steps, planters and rails, the bow bay, and site paving/lawn.
+- **Diagnostic:** `tools/lwsn_diag_r02.py` (express lane, no render, no save) ran P1/P2/P3 and the letters without exceptions: 29 objects, bounds [-26,-55,0]..[22,52,19.25], no below-grade builder objects, no zero-area faces (`cache/lawson_hall/scratch/diag_r02.json`).
+- **Official r02 chain queued 22:37Z:**
+  - LWSN_REV=r02; it builds to `cache/lawson_hall/assets/r02_build.blend`, then runs the fresh-open check (`r02/fresh_open_r02.json`), keeps `r02_<sha12>.blend`, renders 13 views to `r02/renders/` and the matched views (mscale 0.8);
+  - log: `cache/lawson_hall/scratch/r02_chain.log`.
+  - The official asset stays r01 until the r01 reviewer reports (its rule 11 re-checks the SHA). Afterwards, copy the r02 cache file byte-for-byte to `modular/buildings/lawson_hall.blend` and verify the SHA before any r02 review.
+- **Next:** post_r r02, snapshot r02, change_log r02, then a review once the r01 findings are folded in.
+
+## State (2026-12-07 16:43Z) [superseded]
 
 - r01 is complete:
   - the official set (13 views) is in `r01/renders/`;
