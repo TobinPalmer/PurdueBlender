@@ -1,0 +1,214 @@
+{
+  "building_id": "university_hall",
+  "building_name": "University Hall",
+  "address": "672 Oval Drive, West Lafayette, IN 47907",
+  "gis_fid": 213,
+  "asset_path": "modular/buildings/university_hall.blend",
+  "collection_name": "Asset_university_hall",
+  "target_era": "Post-2025 renovation (rededicated October 25, 2025; MSKTD & Associates + Workshop Architects)",
+  "baseline_backup": "audit/university_hall/second_pass/baseline/university_hall.blend",
+  "baseline_sha256": "7ed748bb216108115986f276cb5558a445559be75245be95639158221d8538c1",
+  "prepared_at": "2026-12-07",
+  "exterior_sources": [
+    {
+      "id": "U01",
+      "file": "research/second_pass/buildings/university_hall/sources/msktd_2.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v1-1.jpg",
+      "provider": "MSKTD & Associates",
+      "source_date": "2025/2026 gallery upload",
+      "retrieval_date": "2026-10-28",
+      "view": "Northeast oblique, medium distance, eye-level",
+      "resolves": "East frontage, North end (4 bays), NE pavilion & entry portal, bracketed cornice, patterned slate mansard, dormers, SE tower silhouette, rough limestone basement plinth, straight F1/F2 lintels vs arched F3 hoods"
+    },
+    {
+      "id": "U02",
+      "file": "research/second_pass/buildings/university_hall/sources/purdue_2025_hero.jpg",
+      "url": "https://stories.purdue.edu/restoring-purdues-university-hall-as-a-campus-crown-jewel/",
+      "provider": "Purdue University / John Underwood",
+      "source_date": "2025-06-30 publication",
+      "retrieval_date": "2026-10-28",
+      "view": "Southeast oblique, medium-near upward",
+      "resolves": "South end wing (3 east bays), SE pavilion & gabled brick tower with paired lancet + diamond light, steep spire with 4 arched louvered dormers & wrought-iron finial, central 4 bays (F2 segmental vs F3 round-headed), copper roof trim"
+    },
+    {
+      "id": "U04",
+      "file": "research/second_pass/buildings/university_hall/sources/purdue_press_2020_exterior.jpg",
+      "url": "https://www.press.purdue.edu/blog/2025/10/27/a-look-around-purdue-with-purdue-university-press/",
+      "provider": "Purdue University Press",
+      "source_date": "2020-10-22 (Fall Campus Scenes 2020)",
+      "retrieval_date": "2026-10-28",
+      "view": "Northeast oblique, farther ground view",
+      "resolves": "Full east/north silhouette, NE stair proportions, copper downspouts, baseline color check"
+    },
+    {
+      "id": "U05",
+      "file": "research/second_pass/buildings/university_hall/sources/maps_west_denis_2022.png",
+      "url": "research/second_pass/buildings/university_hall/sources/maps_west_denis_2022.txt",
+      "provider": "Google Maps contributor panorama (Denis Uebiyev)",
+      "source_date": "2022-03",
+      "retrieval_date": "2026-10-28",
+      "view": "West lawn frontal, eye-level",
+      "resolves": "Full West elevation 12-bay rhythm, both NW & SW mansard pavilions (no spire on west), 2 central west dormers, grade-level NW stairwell doorway with tall multi-pane transom, window head hierarchy"
+    },
+    {
+      "id": "U06",
+      "file": "research/second_pass/buildings/university_hall/sources/streetview_northeast_2019.png",
+      "url": "research/second_pass/buildings/university_hall/sources/streetview_northeast_2019.txt",
+      "provider": "Google Street View",
+      "source_date": "2019-08",
+      "retrieval_date": "2026-10-28",
+      "view": "Northeast street-level oblique",
+      "resolves": "North end 4-bay elevation, NE corner proportions, limestone plinth"
+    },
+    {
+      "id": "U07",
+      "file": "research/second_pass/buildings/university_hall/sources/streetview_southeast_2019.png",
+      "url": "research/second_pass/buildings/university_hall/sources/streetview_southeast_2019.txt",
+      "provider": "Google Street View",
+      "source_date": "2019-08",
+      "retrieval_date": "2026-10-28",
+      "view": "Southeast street-level oblique",
+      "resolves": "South end 4-bay elevation, SE stair approach, SE corner limestone plinth & downspouts"
+    },
+    {
+      "id": "U08",
+      "file": "research/second_pass/buildings/university_hall/sources/streetview_east_frontal_2019.png",
+      "url": "research/second_pass/buildings/university_hall/sources/streetview_east_frontal_2019.txt",
+      "provider": "Google Street View",
+      "source_date": "2019-08",
+      "retrieval_date": "2026-10-28",
+      "view": "East frontal from Oval Drive",
+      "resolves": "Exact 12-bay East symmetry (3+1+4+1+3), twin raised stone staircases with black railings, sunken central areaway fence, 2 central dormers alignment"
+    },
+    {
+      "id": "U09",
+      "file": "research/second_pass/buildings/university_hall/sources/aerial_world_imagery.png",
+      "url": "research/second_pass/buildings/university_hall/sources/aerial_export_wide.json",
+      "provider": "Esri World Imagery",
+      "source_date": "Unspecified",
+      "retrieval_date": "2026-10-28",
+      "view": "Orthographic overhead",
+      "resolves": "Complete roof plan: low-hip end wings with diamond slate pattern, central mansard flat deck, 3 mansard pavilions, SE spire offset to east half of SE pavilion"
+    },
+    {
+      "id": "U10",
+      "file": "research/second_pass/buildings/university_hall/sources/purdue_footprint.json",
+      "provider": "Purdue University GIS (FID 213)",
+      "crs": "EPSG:4326",
+      "resolves": "20-vertex building footprint polygon (43.26m N-S x 18.00m wings / 19.10m center / 21.88m across pavilions; +1.12 deg CCW)"
+    },
+    {
+      "id": "U11",
+      "file": "research/second_pass/buildings/university_hall/data/lidar/in2018_29951885_12.university_hall_clip.laz",
+      "summary": "research/second_pass/buildings/university_hall/sources/lidar_crop_summary.json",
+      "provider": "Indiana 3DEP Statewide LiDAR (tile in2018_29951885_12)",
+      "source_date": "2018-04-20",
+      "crs": "NAD83(HARN)/Indiana West ftUS + NAVD88 Geoid12B ftUS",
+      "resolves": "Surveyed heights above 623.42 ft ground: p50=19.97m (central mansard top), p90=21.87m (pavilion mansard top), p99=25.80m (spire), Z_max=30.46m (finial tip)"
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "I01",
+      "file": "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_2022_renovation_plans.pdf",
+      "pages": "4-7 (Exhibit A: Ground, First, Second, Third Floor Plans)",
+      "provider": "Purdue University Board of Trustees / Administrative Operations",
+      "source_date": "2022-09-28",
+      "resolves": "Complete 4-floor architectural room layout: NW/SW stairwells, elevator shaft, Ground Floor student services/advising/restrooms, First Floor Student Commons + 4 classrooms, Second Floor Academy Overlook + 2 seminar rooms + 4 classrooms, Third Floor Dean's Suite + Conference Room + Faculty/Grad Commons + offices"
+    },
+    {
+      "id": "I02",
+      "file": "research/second_pass/buildings/university_hall/sources/purdue_university_hall_restoration_brochure.pdf",
+      "pages": "1-4 (incl. p.3 full building longitudinal section cutaway)",
+      "provider": "Purdue for Life Foundation / College of Liberal Arts",
+      "source_date": "2024-04",
+      "resolves": "Vertical section relationships, two-story central gallery & overlook, classroom layouts, elevated SE exterior roof view"
+    },
+    {
+      "id": "I03",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v12.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v12.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Two-Story Central Gallery (Student Commons + Second-Floor Academy Overlook)",
+      "resolves": "Dark charcoal acoustic coffered ceiling, black steel columns & oval-picket railings, 2-story reclaimed timber book art wall with Crestron monitor, oak wainscoting, oak arched window casings, blue lounge furniture, marble tile & patterned carpets"
+    },
+    {
+      "id": "I04",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v16.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "First-Floor Marcel Sassola III Student Commons (eye-level)",
+      "resolves": "Book art wall lower detail, cafe tables, ochre curved sofa, high-top study bar along east windows, gold wall lettering, vestibule doorway with historical display"
+    },
+    {
+      "id": "I05",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v13.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v13.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Ground-Floor Student Services Reception & Lounge",
+      "resolves": "Curved oak arch-paneled reception alcove, veined quartz counter, 2 exposed patinated 1877 cast-iron columns on black marble plinths, blue lounge chairs, marble tile + dark patterned carpet"
+    },
+    {
+      "id": "I06",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v14.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Second-Floor Corridor & Seminar Room 245",
+      "resolves": "Black-steel-mullioned glass storefront framed in warm oak, marble tile with black-bordered mosaic penny-tile insets, oak raised-panel wainscoting + black marble baseboard, gold-framed historic portrait"
+    },
+    {
+      "id": "I07",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v19-1.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v19-1.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Third-Floor Dean's Suite Reception & Conference Room 345",
+      "resolves": "Curved veined-marble/oak reception desk, navy waiting chair, dark patterned carpet, glass storefront into Dean's Conference Room"
+    },
+    {
+      "id": "I08",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v213.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Third-Floor Dean's Conference Room",
+      "resolves": "Long walnut conference table, brass/black executive chairs, black-mullioned frosted/clear glass wall, two brass drum pendant lights, oak credenza + framed wall screen, arched exterior windows with radiator convectors & gold-framed portraits"
+    },
+    {
+      "id": "I09",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v110.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v110.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "Typical Renovated Classroom (1st/2nd Floor)",
+      "resolves": "Slate-teal accent teaching wall, white dry-erase board + projection screen, instructor AV lectern, rolling student desks/chairs, speckled carpet, tall white double-hung exterior windows"
+    },
+    {
+      "id": "I10",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v111-1.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v111-1.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "South Stairwell with Historic Cast-Iron Column & West Entry Door",
+      "resolves": "Black steel stairs with carpet treads, oval-picket wrought-iron balustrades + oak handrails, dark textured acoustic outer wall, white inner wall, exposed 1877 patinated cast-iron column, oak double glazed exterior doors + multi-pane transom"
+    },
+    {
+      "id": "I11",
+      "file": "audit/university_hall/second_pass/sources/msktd_interiors/2025_Project-Images-on-Website_Purdue-University-Hall_v112.jpg",
+      "url": "https://msktd.com/wp-content/uploads/2026/02/2025_Project-Images-on-Website_Purdue-University-Hall_v112.jpg",
+      "provider": "MSKTD & Associates",
+      "retrieval_date": "2026-12-07",
+      "room": "South Stairwell Upward View",
+      "resolves": "4-story continuous stairwell shaft, oval-picket railing pattern, patinated 1877 cast-iron column with square top plate"
+    }
+  ],
+  "uncertainties": [
+    "Exact post-2025 exterior close-up photos of the South and West faces are not publicly posted; verified via 2019 Street View (U07), 2022 West Lawn panorama (U05), 2025 interior window views (I10), and 2022 BOT Exhibit A plans (I01), noting Purdue's preservation scope maintained the historic 1877 exterior shell.",
+    "Ground-floor finished floor is placed at Z=+0.05m (with mn.z=0.00m) to preserve manifest Z_min=0.0m and prevent below-grade clipping against the campus ground plane, while matching the real semi-basement window sill relationship and 2.45m clear height.",
+    "Attic level above Floor 3 houses modern HVAC mechanical systems per MSKTD; modeled as a clean enclosed mechanical attic floor/walls behind the real glazed mansard dormers."
+  ]
+}

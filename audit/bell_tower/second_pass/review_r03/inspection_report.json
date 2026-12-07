@@ -1,0 +1,266 @@
+{
+  "asset_path": "modular/buildings/bell_tower.blend",
+  "asset_sha256": "6164e4861934f0c9306ce69efd8a014472251fc5219d017880763547ee9f57a2",
+  "scenes": [
+    "Building_bell_tower"
+  ],
+  "active_scene": "Building_bell_tower",
+  "collections": [
+    "Asset_bell_tower"
+  ],
+  "expected_collection_present": true,
+  "asset_root": {
+    "name": "AssetRoot_bell_tower",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 1129,
+  "mesh_object_count": 1117,
+  "non_mesh_objects": [
+    {
+      "name": "AssetRoot_bell_tower",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_0",
+      "type": "FONT",
+      "loc": [
+        -0.1459,
+        0.1778,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_1",
+      "type": "FONT",
+      "loc": [
+        -0.0888,
+        0.1082,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_2",
+      "type": "FONT",
+      "loc": [
+        -0.0381,
+        0.0464,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_3",
+      "type": "FONT",
+      "loc": [
+        0.0127,
+        -0.0155,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_4",
+      "type": "FONT",
+      "loc": [
+        0.0888,
+        -0.1082,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_5",
+      "type": "FONT",
+      "loc": [
+        0.1395,
+        -0.1701,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "TimeCapsule_Text_6",
+      "type": "FONT",
+      "loc": [
+        0.2029,
+        -0.2474,
+        0.042
+      ],
+      "rot": [
+        0.0,
+        -0.0,
+        39.361
+      ]
+    },
+    {
+      "name": "Pavilion_WallPlaque_1_Title",
+      "type": "FONT",
+      "loc": [
+        -0.4292,
+        2.0795,
+        2.34
+      ],
+      "rot": [
+        90.0,
+        -0.0,
+        -50.639
+      ]
+    },
+    {
+      "name": "Pavilion_WallPlaque_1_Sub",
+      "type": "FONT",
+      "loc": [
+        -0.4292,
+        2.0795,
+        2.15
+      ],
+      "rot": [
+        90.0,
+        -0.0,
+        -50.639
+      ]
+    },
+    {
+      "name": "Pavilion_WallPlaque_2_Title",
+      "type": "FONT",
+      "loc": [
+        0.4292,
+        -2.0795,
+        2.34
+      ],
+      "rot": [
+        90.0,
+        -0.0,
+        129.361
+      ]
+    },
+    {
+      "name": "Pavilion_WallPlaque_2_Sub",
+      "type": "FONT",
+      "loc": [
+        0.4292,
+        -2.0795,
+        2.15
+      ],
+      "rot": [
+        90.0,
+        -0.0,
+        129.361
+      ]
+    }
+  ],
+  "cameras_or_lights_in_asset": [],
+  "total_verts": 38546,
+  "total_faces": 31228,
+  "bounds_min": [
+    -4.2547,
+    -4.2547,
+    0.0
+  ],
+  "bounds_max": [
+    4.2547,
+    4.2547,
+    48.768
+  ],
+  "size_m": [
+    8.5094,
+    8.5094,
+    48.768
+  ],
+  "manifest_local_bounds": [
+    [
+      -4.282846450805664,
+      4.282846450805664
+    ],
+    [
+      -4.282846450805664,
+      4.282846450805664
+    ],
+    [
+      0.0,
+      48.76799774169922
+    ]
+  ],
+  "unpacked_images": [],
+  "missing_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 24,
+  "materials": [
+    "Bell_Belfry_Gold_Frame",
+    "Bell_Bronze_Metal_Roof",
+    "Bell_Clock_Backlit_Ivory",
+    "Bell_Clock_Black_Bronze",
+    "Bell_Console_Display_Amber",
+    "Bell_Console_LED_Green",
+    "Bell_Dark_Equipment_Steel",
+    "Bell_Dark_Granite_Plinth",
+    "Bell_Galvanized_Steel",
+    "Bell_Historic_Bronze_Patina",
+    "Bell_Indiana_Limestone",
+    "Bell_Interior_CMU_Wall",
+    "Bell_Interior_Concrete",
+    "Bell_Limestone_Weathered_Band",
+    "Bell_Pavilion_Pavers",
+    "Bell_Plaque_Bronze",
+    "Bell_Plaque_Burnished_Brass",
+    "Bell_Purdue_Brick",
+    "Bell_Roof_Interior_Deck",
+    "Bell_Roof_Seam_Trim",
+    "Bell_Safety_Yellow_Steel",
+    "Bell_Structural_Steel",
+    "Bell_Warm_Light_Emissive",
+    "Bell_Workbench_Wood"
+  ]
+}

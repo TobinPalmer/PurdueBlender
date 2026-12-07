@@ -1,0 +1,45 @@
+{
+  "asset_path": "modular/buildings/dudley_hall.blend",
+  "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+  "scene_name": "Building_dudley_hall",
+  "collection_name": "Asset_dudley_hall",
+  "total_scene_objects": 41,
+  "objects_in_collection": 41,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [
+    "Light_WestLobby",
+    "Light_WestAtrium_CeilingBounce",
+    "Light_YellowStair_L2",
+    "Light_YellowStair_L4",
+    "Light_YellowStair_Top",
+    "Light_ABPCafe",
+    "Light_ConstructionLab_W",
+    "Light_ConstructionLab_E",
+    "Light_EastLobby",
+    "Light_F3_WestBox",
+    "Light_F3_TealLounge",
+    "Light_F3_NorthLabs",
+    "Light_F4_WestBox",
+    "Light_F4_LearningFactory",
+    "Light_F4_South",
+    "Light_F5_WestBox",
+    "Light_F5_Gallery",
+    "Light_F5_NorthLabs"
+  ],
+  "total_verts": 176284,
+  "total_faces": 121486,
+  "bounds_min": [
+    159.0552,
+    -42.9764,
+    0.0
+  ],
+  "bounds_max": [
+    256.555,
+    -10.78,
+    26.25
+  ],
+  "external_libraries": [],
+  "images": [],
+  "texts": []
+}

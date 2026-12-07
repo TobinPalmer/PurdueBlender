@@ -1,0 +1,20 @@
+{
+  "building_id": "purdue_memorial_union",
+  "revision": "r02",
+  "asset_path": "modular/buildings/purdue_memorial_union.blend",
+  "asset_sha256": "70061a8a506bd88c0dc29e945a49b4cca263ad87c904a3f5904bb73b4fe7dd18",
+  "collection": "Asset_purdue_memorial_union",
+  "root_object": "AssetRoot_purdue_memorial_union",
+  "root_transform_identity": true,
+  "object_count": 126,
+  "mesh_objects": 105,
+  "light_objects": 20,
+  "bounds_min_m": [-41.8, -48.55, -0.25],
+  "bounds_max_m": [60.45, 62.8, 20.82],
+  "size_m": [102.25, 111.35, 21.07],
+  "gis_fid_644_bounds_m": [[-40.38, 60.09], [-46.32, 62.73]],
+  "union_club_hotel_clearance": "Stops cleanly at y=-12.60 south of Union Club Hotel y=-13.32..108.48 (zero overlap)",
+  "external_images": [],
+  "external_libraries": [],
+  "portable": true
+}

@@ -1,0 +1,191 @@
+{
+  "building_id": "beering_hall",
+  "building_name": "Steven C. Beering Hall of Liberal Arts & Education",
+  "abbreviation": "BRNG",
+  "address": "100 N University Street, West Lafayette, IN 47907",
+  "architect": "Scholer Corporation",
+  "completed": "1992-1993",
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "collection": "Asset_beering_hall",
+  "scene": "Building_beering_hall",
+  "placement_origin_xy_m": [-201.3499984741211, -206.14999389648438],
+  "compiled_on": "2026-12-06",
+  "footprint_and_elevation_sources": [
+    {
+      "id": "S_GIS",
+      "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer (FID 251, BRNG, building 1308)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D%27BRNG%27&outFields=*&returnGeometry=true&f=geojson",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/purdue_footprint.json",
+      "source_crs": "EPSG:4326",
+      "retrieved_date": "2026-10-25",
+      "supports": "51-vertex footprint ring (75.24 x 75.33 m, 3534.6 m2), circular fit of East curved bay (R=3.83 m) and South semicircular auditorium wing (R=15.32 m), and floor elevation attributes in feet (B=-18, F01=0, F02=14.0, F03=27.5, F04=41.1, F05=54.7, F06=68.3, F07=81.6, R=95.1 ft = 28.99 m).",
+      "uncertainty": "Inventory footprint is not a survey; floor attributes interpreted as feet above F01, cross-checked against 2018 Indiana LiDAR."
+    },
+    {
+      "id": "S_LIDAR",
+      "provider": "Indiana Statewide 2018 QL2 LiDAR (tile in2018_29951885_12)",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "local_path": "research/second_pass/buildings/beering_hall/data/lidar/in2018_29951885_12.beering_hall_clip.laz",
+      "source_date": "2018-04-20",
+      "retrieved_date": "2026-10-30",
+      "source_crs": "NAD83(HARN) / Indiana West (ftUS) + NAVD88 Geoid12B (ftUS)",
+      "supports": "Independent roof elevation confirmation above local ground median (624.07 ftUS): p50=16.38 m (3-story west wing hip ridge), p90=30.38 m (7th-floor red hip roof / NE stair block), p99=36.15 m (central square tower pyramid apex).",
+      "uncertainty": "Class 1 returns include roofs and adjacent trees; percentiles corroborate wing datums rather than replacing surveyed sections."
+    }
+  ],
+  "exterior_photo_sources": [
+    {
+      "id": "B01",
+      "provider": "Purdue University College of Education",
+      "url": "https://education.purdue.edu/about/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/purdue_education_beering.jpg",
+      "source_date": "2020-07-17 (EXIF DateTimeOriginal)",
+      "retrieved_date": "2026-10-30",
+      "view": "Ground oblique from SE courtyard looking NW",
+      "supports": "Curved SE brick bay, white rooftop rotunda piers/crown, 6 tall glazing bays, brick/limestone color in direct daylight."
+    },
+    {
+      "id": "B02",
+      "provider": "Purdue University College of Education",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/purdue_education_scenic.jpg",
+      "source_date": "Uploaded 2025-06 (exposure date unknown)",
+      "retrieved_date": "2026-10-30",
+      "view": "Wide ground oblique from Founders Park courtyard looking NNW",
+      "supports": "Full south courtyard wall rhythm: 6 tall 4-story glazing bays with 3 vertical panes each, Floor 6 paired windows, Floor 1 limestone bands, curved SE end, central tower top."
+    },
+    {
+      "id": "B03",
+      "provider": "BCR Masonry / Buckeye Construction & Restoration",
+      "url": "https://bcrmco.com/projects/beering-hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_aerial_0529.jpg",
+      "crop_path": "audit/beering_hall/second_pass/sources/crop_office_bar.jpg",
+      "source_date": "Uploaded 2024-07",
+      "retrieved_date": "2026-10-29",
+      "view": "Elevated SE drone oblique",
+      "supports": "Exact roof transitions, 6 tall glazing bays, Floor 6 paired windows, Floor 7 pale setback penthouse + 11 windows + red pitched roof, Rotunda posts/crown, recessed East 6th-floor terrace, NE brick stair tower with 6 stacked east windows, 2-story courtyard connector entrance, semicircular auditorium roof."
+    },
+    {
+      "id": "B04",
+      "provider": "BCR Masonry",
+      "url": "https://bcrmco.com/projects/beering-hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_aerial_0528.jpg",
+      "source_date": "Uploaded 2024-08",
+      "retrieved_date": "2026-10-29",
+      "view": "Elevated East end-on drone view",
+      "supports": "Curved SE end curvature & window alignment, white rotunda vertical posts & flat roof rim, recessed east terrace (2 windows/floor on F1-F5), projecting NE brick stair tower (1 window/floor on F2-F7) + rooftop white exhaust vent."
+    },
+    {
+      "id": "B05",
+      "provider": "BCR Masonry",
+      "url": "https://bcrmco.com/projects/beering-hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_detail_0543.jpg",
+      "crop_paths": [
+        "audit/beering_hall/second_pass/sources/crop_sw_wing.jpg",
+        "audit/beering_hall/second_pass/sources/crop_tower_sw.jpg"
+      ],
+      "source_date": "Uploaded 2024-07",
+      "retrieved_date": "2026-10-29",
+      "view": "Elevated SW drone oblique from University Street",
+      "supports": "Complete 24-bay West facade (3 stories, limestone ground bands, 2-story vertical brick panel strips, bracketed dark eave), complete South facade (4+portal+2 bays, F2/F3 square cross-medallion window triplets), Central Square Tower (vertical limestone pilaster frame, 6-bay clerestory louvers, red pyramidal hip roof)."
+    },
+    {
+      "id": "B06",
+      "provider": "BCR Masonry",
+      "url": "https://bcrmco.com/projects/beering-hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_detail_0527.jpg",
+      "source_date": "Uploaded 2024-08",
+      "retrieved_date": "2026-10-29",
+      "view": "Elevated South/SSE drone oblique",
+      "supports": "Semicircular 2-story auditorium drum with projecting curved pale limestone cornice & flat membrane roof, relationship of all 6 tall glazing bays (2 above courtyard connector, 4 full height), 7th floor setback, Central Square Tower, West wing hip roof & flat central well."
+    },
+    {
+      "id": "B07",
+      "provider": "BCR Masonry",
+      "url": "https://bcrmco.com/projects/beering-hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_aerial_0561.jpg",
+      "source_date": "Uploaded 2024-07",
+      "retrieved_date": "2026-10-29",
+      "view": "Close frontal ground view of South Entrance Portal",
+      "supports": "Exact portal geometry: double bronze-framed glass doors, dark transom with 'Steven C. Beering Hall of Liberal Arts and Education', deep brick jambs with alternating rough-faced limestone courses, smooth pale limestone entablature with blank recessed rectangular panel, 2 dark polygonal wall lanterns with pale diffusers, overhanging beveled canopy."
+    },
+    {
+      "id": "B08",
+      "provider": "BCR Masonry",
+      "url": "https://bcrmco.com/projects/beering_hall-purdue/",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/bcr_detail_0558.jpg",
+      "source_date": "Uploaded 2024-08",
+      "retrieved_date": "2026-10-29",
+      "view": "Close elevated oblique of Floor 6 paired windows & Floor 7 pale setback terrace",
+      "supports": "Floor 6 paired window vertical-brick center panel & rough limestone lintel/sill, pale precast Floor 7 panels with vertical joints, 11 dark paired windows + west terrace door, white gutter & downspouts, 6th-floor terrace coping & conical dark vents, Central Tower clerestory detail."
+    },
+    {
+      "id": "B09",
+      "provider": "Google Street View",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/streetview_west_2019.png",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-10-30",
+      "view": "Street-level frontal West facade from 103 N University St",
+      "supports": "Eye-level vertical proportions of West 3-story wing, bracketed dark eave overhang, limestone banding, central tower behind."
+    },
+    {
+      "id": "B10",
+      "provider": "Google Street View",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/streetview_southwest_context_2023.png",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-10-30",
+      "view": "Street-level SW context from 27 N University St",
+      "supports": "SW corner massing, South portal alignment, and street-level grade relationship."
+    },
+    {
+      "id": "B11",
+      "provider": "Google Street View",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/streetview_northwest_2019.png",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-10-30",
+      "view": "Street-level NW return from 181 N University St",
+      "supports": "Confirms North facade of West Classroom Wing mirrors the South facade: 4 west bays + identical limestone entrance canopy + F2/F3 square cross-medallion window triplets + 2 east bays."
+    },
+    {
+      "id": "B12",
+      "provider": "Esri World Imagery",
+      "local_path": "research/second_pass/buildings/beering_hall/sources/aerial_world_imagery.png",
+      "calibrated_grid": "audit/beering_hall/second_pass/sources/aerial_calibrated_grid.png",
+      "source_date": "Leaf-off orthoimagery (exact capture date not supplied)",
+      "retrieved_date": "2026-10-30",
+      "view": "North-up overhead aerial georeferenced in EPSG:3857",
+      "supports": "Exact plan registration of West Wing red hip roof & flat central well, Central Square Tower 18.3x18.35 m pyramid, 7th-floor red hip roof, Rotunda circle (R=4.35 m), NE stair tower, Semicircular flat roof, and Courtyard Connector."
+    }
+  ],
+  "interior_sources": [
+    {
+      "id": "I01",
+      "provider": "Purdue University Board of Trustees (Oct 7, 2022 Physical Facilities Committee Packet)",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/09.%20oct/pfc/University%20Hall%20Related%20Renovations.pdf",
+      "local_path": "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_2022_renovation_plans.pdf",
+      "pages": "Pages 8-11 (Exhibit B: Beering Hall Floor Plans — Basement, First, Third, Sixth Floors)",
+      "source_date": "2022-09-28",
+      "retrieved_date": "2026-10-29",
+      "supports": "Exact room-by-room plan layouts: full N-S main corridor (1H02), East Courtyard Main Lobby (1H01), 4-elevator central core + main stair + restrooms, North & South entrance stairs, 8 West-wall classrooms (1222-1268), fan-shaped lecture hall (1245), semicircular Floor 1 suite (1284/1280), twin E-W corridors (6H02/6H04) & 12 north perimeter offices in Office Bar, curved SE corner suites, NE enclosed staircase."
+    },
+    {
+      "id": "I02",
+      "provider": "Purdue University Office of the Registrar — Classroom Database",
+      "url": "https://www.purdue.edu/registrar/",
+      "retrieved_date": "2026-12-06",
+      "supports": "BRNG 2280 (130-seat tiered floor lecture auditorium with moveable seating, dual AV screens, 20-ft whiteboard), BRNG 2290 (82-seat tiered lecture room with fixed seating, dual AV screens, 24-ft chalkboard), BRNG 1245 (44-seat tiered lecture room)."
+    },
+    {
+      "id": "I03",
+      "provider": "Purdue Alumnus & Purdue University College of Liberal Arts",
+      "retrieved_date": "2026-12-06",
+      "supports": "7th-floor Vision 21 Conference Room (nicknamed 'Jedi High Council Chamber'): circular 12-seat conference room inside the white rooftop rotunda with continuous 360-degree panoramic window ring, circular wood conference table, 12 matching conference chairs, classic 1990s wood paneling & commercial carpet."
+    }
+  ],
+  "coverage_matrix": {
+    "west_elevation": "Verified (B05, B09, B10, B11, B12): 24 windows/floor x 3 floors, limestone ground bands, 2-story vertical brick panel strips, bracketed dark eave, red clay tile hip roof.",
+    "south_elevation": "Verified (B01, B02, B03, B05, B06, B07, B08, B12): West wing 4+portal+2 bays + F2/F3 cross-medallion square triplets; Semicircular 2-story drum with curved cornice; Courtyard Connector entrance; Office Bar 6 tall 4-story glazing bays + F6 paired windows + F7 pale setback (11 windows) + red pitched roof; Central Square Tower.",
+    "east_elevation": "Verified (B01, B03, B04, B12): Curved SE bay + white 24-pier circular Rotunda; recessed F1-F5 east wall (2 windows/floor) stepping back at F6 terrace; projecting NE brick stair tower with 6 stacked east windows & rooftop vent; Courtyard Connector entrance & Semicircular drum.",
+    "north_elevation": "Partially photographed (B11 for NW West Wing portal & bays, B12 overhead for roof/plan) + architectural floor-plan corroborated (I01 Pages 9-11 showing 12 north perimeter office bays on F1-F6 + NE stair core). Lower north service-drive doors remain partly inferred from floor plans.",
+    "interior": "Floor plans verified for Floors 1, 3, 6 (I01), tiered lecture halls verified by Registrar specs (I02: BRNG 2280, 2290, 1245), 7th-floor Rotunda verified by Purdue Alumnus/Liberal Arts records (I03); Floors 2, 4, 5, 7 corridor/office layouts extrapolated consistently from verified Floors 1, 3, 6 plans and exterior window grids."
+  }
+}

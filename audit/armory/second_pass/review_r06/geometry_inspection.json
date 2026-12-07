@@ -1,0 +1,520 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\armory.blend",
+  "asset_sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+  "collection_found": true,
+  "object_count": 30,
+  "mesh_objects": [
+    "Armory_Exterior_Headhouse",
+    "Armory_Exterior_DrillHall",
+    "Armory_Interior_DrillHall",
+    "Armory_Interior_Headhouse"
+  ],
+  "light_count": 25,
+  "other_objects": [
+    {
+      "name": "AssetRoot_armory",
+      "type": "EMPTY"
+    }
+  ],
+  "leaked_objects": [],
+  "total_verts": 44577,
+  "total_faces": 31617,
+  "bounds_min": [
+    -36.6851,
+    -44.8873,
+    0.0
+  ],
+  "bounds_max": [
+    15.9988,
+    44.76,
+    18.74
+  ],
+  "size_m": [
+    52.6839,
+    89.6472,
+    18.74
+  ],
+  "gis_vertex_errors": [
+    {
+      "vertex": 0,
+      "gis_local_xy": [
+        15.161,
+        44.646
+      ],
+      "nearest_m": 0.0253
+    },
+    {
+      "vertex": 1,
+      "gis_local_xy": [
+        15.64,
+        -43.693
+      ],
+      "nearest_m": 0.2261
+    },
+    {
+      "vertex": 2,
+      "gis_local_xy": [
+        -34.757,
+        -43.967
+      ],
+      "nearest_m": 0.3236
+    },
+    {
+      "vertex": 3,
+      "gis_local_xy": [
+        -35.236,
+        44.372
+      ],
+      "nearest_m": 0.2271
+    }
+  ],
+  "max_gis_error_m": 0.3236,
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 323,
+  "same_normal_coplanar_top": {
+    "Armory_Interior_DrillHall:AR_Steel_Truss_Grey vs Armory_Interior_DrillHall:AR_Steel_Truss_Grey": 208,
+    "Armory_Interior_Headhouse:AR_Dark_Oak_Wood vs Armory_Interior_Headhouse:AR_Interior_Plaster": 20,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Interior_DrillHall:AR_Brick_Interior": 18,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Steel_Truss_Grey": 12,
+    "Armory_Exterior_Headhouse:AR_Bedford_Limestone vs Armory_Exterior_Headhouse:AR_Bedford_Limestone": 10,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Brick_Interior": 8,
+    "Armory_Exterior_Headhouse:AR_Bedford_Limestone vs Armory_Exterior_Headhouse:AR_Brick_Exterior": 8,
+    "Armory_Exterior_Headhouse:AR_Brick_Exterior vs Armory_Exterior_Headhouse:AR_Brick_Exterior": 6,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Exterior_DrillHall:AR_Bedford_Limestone": 6,
+    "Armory_Interior_Headhouse:AR_Dark_Oak_Wood vs Armory_Interior_Headhouse:AR_Light_Warm": 4,
+    "Armory_Exterior_DrillHall:AR_Bedford_Limestone vs Armory_Interior_DrillHall:AR_Dark_Bronze_Metal": 4,
+    "Armory_Interior_DrillHall:AR_Purdue_Gold vs Armory_Interior_DrillHall:AR_Purdue_Gold": 4,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Exterior_DrillHall:AR_Monitor_StandingSeam": 4,
+    "Armory_Exterior_Headhouse:AR_Brick_Exterior vs Armory_Exterior_Headhouse:AR_Headhouse_Membrane": 2,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Exterior_Headhouse:AR_Bedford_Limestone": 2,
+    "Armory_Exterior_DrillHall:AR_Monitor_StandingSeam vs Armory_Exterior_DrillHall:AR_Monitor_StandingSeam": 2,
+    "Armory_Interior_Headhouse:AR_Interior_Plaster vs Armory_Interior_Headhouse:AR_Restroom_Tile": 2,
+    "Armory_Interior_DrillHall:AR_Brick_Interior vs Armory_Interior_DrillHall:AR_Concrete": 1,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Exterior_DrillHall:AR_Brick_Exterior": 1,
+    "Armory_Exterior_DrillHall:AR_Brick_Exterior vs Armory_Interior_DrillHall:AR_Concrete": 1
+  },
+  "diff_material_zfight_count": 78,
+  "diff_material_zfight_samples": [
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Headhouse_Membrane",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.046,
+        0.3
+      ],
+      "center_a": [
+        -34.57,
+        -30.171,
+        6.185
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "b": "Armory_Exterior_Headhouse:AR_Headhouse_Membrane",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.046,
+        0.3
+      ],
+      "center_a": [
+        14.976,
+        -30.171,
+        6.185
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.12
+      ],
+      "center_a": [
+        -35.239,
+        -37.067,
+        5.69
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.2
+      ],
+      "center_a": [
+        -35.239,
+        -37.067,
+        8.55
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.3
+      ],
+      "center_a": [
+        -35.239,
+        -37.067,
+        9.7
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.3
+      ],
+      "center_a": [
+        -35.239,
+        -37.067,
+        9.7
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.12
+      ],
+      "center_a": [
+        15.645,
+        -37.067,
+        5.69
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.2
+      ],
+      "center_a": [
+        15.645,
+        -37.067,
+        8.55
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.3
+      ],
+      "center_a": [
+        15.645,
+        -37.067,
+        9.7
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_Headhouse:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.84,
+        0.3
+      ],
+      "center_a": [
+        15.645,
+        -37.067,
+        9.7
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.5,
+        0.184
+      ],
+      "center_a": [
+        -29.664,
+        -29.927,
+        10.3
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Dark_Oak_Wood",
+      "b": "Armory_Interior_Headhouse:AR_Light_Warm",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.44,
+        0.14
+      ],
+      "center_a": [
+        -21.835,
+        -32.329,
+        9.196
+      ]
+    },
+    {
+      "a": "Armory_Interior_Headhouse:AR_Dark_Oak_Wood",
+      "b": "Armory_Interior_Headhouse:AR_Light_Warm",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.44,
+        0.14
+      ],
+      "center_a": [
+        2.103,
+        -32.329,
+        9.196
+      ]
+    },
+    {
+      "a": "Armory_Exterior_Headhouse:AR_Bedford_Limestone",
+      "b": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.5,
+        0.184
+      ],
+      "center_a": [
+        10.07,
+        -29.927,
+        10.3
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        -34.393,
+        3.139,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        -34.393,
+        11.339,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        -34.393,
+        27.739,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        -34.393,
+        35.939,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.106,
+        0.494
+      ],
+      "center_a": [
+        15.137,
+        -29.917,
+        1.175
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        -21.461,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        -13.261,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        -5.061,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        3.139,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        19.539,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "b": "Armory_Interior_DrillHall:AR_Steel_Truss_Grey",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.56,
+        0.52
+      ],
+      "center_a": [
+        14.799,
+        35.939,
+        1.155
+      ]
+    },
+    {
+      "a": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        3.946,
+        0.72
+      ],
+      "center_a": [
+        -25.996,
+        44.141,
+        9.335
+      ]
+    },
+    {
+      "a": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.625,
+        0.72
+      ],
+      "center_a": [
+        -25.996,
+        44.141,
+        9.335
+      ]
+    },
+    {
+      "a": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.7,
+        0.22
+      ],
+      "center_a": [
+        -25.996,
+        44.141,
+        9.335
+      ]
+    },
+    {
+      "a": "Armory_Exterior_DrillHall:AR_Brick_Exterior",
+      "b": "Armory_Interior_DrillHall:AR_Brick_Interior",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.7,
+        0.22
+      ],
+      "center_a": [
+        -25.996,
+        44.141,
+        9.335
+      ]
+    },
+    {
+      "a": "Armory_Exterior_DrillHall:AR_Bedford_Limestone",
+      "b": "Armory_Interior_DrillHall:AR_Dark_Bronze_Metal",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.246,
+        0.08
+      ],
+      "center_a": [
+        -23.041,
+        44.055,
+        11.689
+      ]
+    }
+  ]
+}

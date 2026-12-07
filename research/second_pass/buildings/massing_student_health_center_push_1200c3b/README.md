@@ -77,3 +77,19 @@ The prior audit (`audit/massing_student_health_center_push_1200c3b/build_evidenc
 ## Provenance and retained files
 
 `source_register.json` links each retained source/view ID to its provider, original URL, retrieval/publication/capture date as available, local path, image or document dimensions/format, SHA-256 and interpretation limits. Original photo, GIS query/metadata, orthophoto, Purdue pages and map are retained under `sources/`; derivatives are clearly named and not substituted for originals. No camera EXIF, surveyed dimension, elevation drawing, verified specification, or LiDAR point source was obtained. The historic timeline is a chronological source only, not architectural evidence.
+
+
+---
+
+## Second-Pass Multi-Viewpoint Resolution Addendum (2026-12-07)
+
+Five April 2026 Google Street View panoramas (`gsv_nw_stadium_ave.jpg`, `gsv_sw_ramp_closeup.jpg`, `gsv_ne_nw_end.jpg`, `gsv_nw_end_closeup.jpg`, `gsv_sw_univ_south.jpg`) plus high-resolution Esri World Imagery (`esri_aerial_push_zoom.png`) were retrieved and cross-registered against GIS FID 274, `purdue_push_exterior_2020.jpg`, and `indiana_2023_push_orthophoto.jpg` (catalogued in `audit/massing_student_health_center_push_1200c3b/second_pass/sources/source_index.json`). These direct views resolve every major exterior gap from the provisional 2026-10-30 brief:
+
+1. **True Entrance & Wing Orientation:** The 1-story flat white-roofed SE brick wing (`vertices 7-8-9-10-11-12-0`, `Z = 0.00..5.20 m`) houses the **Stadium Mall Drive Main Public Entrance** on its NE face (silver Caduceus emblem on SE corner, 3 monumental pale-limestone-framed glazed bays, broad steps w/ white handrails) and wraps around the SE end and SW loading/clinic extension (flat pale-concrete overhang canopy, 3 yellow dock bumpers, 3 NW clinic windows, 2 SW clinic windows).
+2. **Resolved Story Count & Heights (`Level_ = 4`, `Extrution = 48 ft = 14.63 m`):** Direct SW and NE elevations confirm **3 full above-grade brick stories** (`Floors 1–3`, `3.60 m` floor-to-floor, cornice `Z = 12.48 m`, terracotta hipped roof ridge `15.10 m`) over a **half-exposed Ground/Basement brick plinth** (`Z = 0.00..1.40 m`) with low pale-limestone-framed basement windows below a continuous water-table belt course, plus two upper continuous pale-limestone belt courses (`Z = 5.14 m` & `8.68 m`).
+3. **Complete Per-Face Window Schedule & Signature Rear Architecture:**
+   - **NE Stadium Mall Facade:** 12 main bays (`u = -34.54..+16.57`, Floors 1–3 + Ground) + 4 upper bays above the SE Entrance Pavilion (`u = +16.57..+28.80`, Floors 2–3) = 16 bays.
+   - **SW University St Rear Facade:** 2 bays NW of tower + **projecting NW Stair/Elevator Tower** (`8.015 m` wide, rising to `15.65 m` cornice / `17.25 m` hipped terracotta cap, featuring a **tall vertical translucent glass-block stairwell window**, square attic louver, ground rear entrance canopy, glazed vestibule box, yellow safety bollards, and overhead directional sign) + **exact 12 evenly spaced SW main bays** + **Extended Care covered dark-metal/glass ramp & low brick wall** leading into the SE Clinic Wing.
+   - **NW & SE End Facades:** 2 balanced window columns across all 3 upper floors (+ Ground windows on NW end).
+   - **Roof Form:** Perimeter hipped terracotta clay-tile roof enclosing a recessed dark-EPDM central flat roof well with 3 rectangular mechanical shaft openings and a NW brick chimney.
+4. **Verified Interior Program (`purdue.edu/push`):** Main Floor Welcome Desk & Waiting Lobby (SE Pavilion), Radiology/X-Ray, Labcorp Clinical Lab & Pharmacy (SE Clinic Wing off Covered Ramp), Primary/Urgent Care Exam Rooms & Nurses' Station (Floor 1 Main Block), CAPS Suite 224 Counseling & Student Insurance (Floor 2), and Specialty Medicine / Administration / Boardroom (Floor 3), linked by the NW Glass-Block Stairwell Tower, twin elevators, restrooms, and a secondary SE stairwell.

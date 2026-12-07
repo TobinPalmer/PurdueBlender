@@ -1,0 +1,104 @@
+{
+  "asset_path": "modular/buildings/electrical_engineering.blend",
+  "asset_sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+  "scenes": [
+    "Building_electrical_engineering"
+  ],
+  "active_scene": "Building_electrical_engineering",
+  "collections": [
+    "Asset_electrical_engineering"
+  ],
+  "expected_collection_present": true,
+  "stray_objects_outside_collection": [],
+  "asset_root": {
+    "name": "AssetRoot_electrical_engineering",
+    "type": "EMPTY",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_euler": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 435,
+  "mesh_object_count": 434,
+  "non_mesh_objects": [
+    {
+      "name": "AssetRoot_electrical_engineering",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "total_verts": 126421,
+  "total_faces": 103185,
+  "bounds_min": [
+    -44.306,
+    -51.989,
+    -0.18
+  ],
+  "bounds_max": [
+    52.519,
+    56.868,
+    19.15
+  ],
+  "size_m": [
+    96.825,
+    108.857,
+    19.33
+  ],
+  "manifest_local_bounds": [
+    [
+      -43.502349853515625,
+      52.170570373535156
+    ],
+    [
+      -51.7198600769043,
+      56.10360336303711
+    ],
+    [
+      -0.10000000149011612,
+      18.503435134887695
+    ]
+  ],
+  "gis_fid292_bounds": [
+    [
+      -43.34,
+      51.801
+    ],
+    [
+      -51.264,
+      55.941
+    ]
+  ],
+  "gis_fid109_bounds": [
+    [
+      -0.549,
+      10.644
+    ],
+    [
+      -39.086,
+      -30.012
+    ]
+  ],
+  "unpacked_images": [],
+  "missing_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 44,
+  "exact_duplicate_bounds_count": 0,
+  "exact_duplicate_bounds_sample": []
+}

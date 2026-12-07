@@ -1,0 +1,84 @@
+{
+  "building_id": "massing_st_thomas_aquinas_5535390",
+  "name": "St. Thomas Aquinas Center (The Catholic Center at Purdue)",
+  "address": "535 Mitch Daniels Blvd (535 W. State St), West Lafayette, IN 47906",
+  "gis_feature": "Purdue BuildingShapesZip4 FID 852 / OSM way 117396617",
+  "local_origin_xy_m": [21.32823749544109, -412.2141452954931],
+  "verified_cardinal_registration": {
+    "north_street": "Mitch Daniels Blvd (formerly W. State St), confirmed by green street sign 'Marsteller St / Memorial Mall Dr' in homeofpurdue_exterior_2020.jpg and orthophoto A1",
+    "west_street": "Marsteller Street, confirmed by street sign in homeofpurdue_exterior_2020.jpg, receding West elevation in pinola_photo_2025-01-03.jpg, and orthophoto A1",
+    "east_side": "Projecting trapezoidal 1964 Sanctuary Apse with pitched brown shingle roof facing East courtyard/parking (indiana_2023_ortho_st_thomas_overlay.jpg + indiana_architect_p-13.png)",
+    "south_side": "Connected 1-story Gather Space / courtyard connector + 2-story Office, Classroom & Newman Hall Student Center Wing facing south parking lot (A1 + H1)"
+  },
+  "sources": [
+    {
+      "id": "ST-S1",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/homeofpurdue_exterior_2020.jpg",
+      "provider": "Home of Purdue / Visit Lafayette-West Lafayette",
+      "url": "https://www.homeofpurdue.com/listing/st-thomas-aquinas-the-catholic-center-at-purdue/240/",
+      "source_date": "2020-11-03",
+      "retrieved_date": "2026-10-30",
+      "coverage": "North elevation oblique from Mitch Daniels Blvd x Marsteller St: NW square brick bell tower w/ pierced pale-limestone geometric belfry screen & top cross, white marble statue of Mary on brick corbel, broad windowless 1950 brick gable wall, low projecting rectangular brick entry vestibule, recessed glazed North main entrance w/ 4-step concrete terrace & dark canopy, tall pale limestone vertical slotted panel (staggered 2-column horizontal slots), continuous dark-bronze upper clerestory glazing ribbon, warm red-brown brick nave wall w/ 3D cream emblem + 'ST. THOMAS AQUINAS / THE CATHOLIC CENTER AT PURDUE' lettering.",
+      "uncertainties": "Traffic pole crosses lower gable; exact heights estimated from brick courses and street proportions."
+    },
+    {
+      "id": "ST-S2",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/wbaa_exterior_2017.jpg",
+      "provider": "WBAA Public Radio (Purdue)",
+      "url": "https://www.wbaa.org/",
+      "source_date": "2017-06-30",
+      "retrieved_date": "2026-10-30",
+      "coverage": "Close-up daytime North facade: exact brick color & running bond, continuous dark-bronze clerestory ribbon ending in 2 lighter glass panels above limestone slotted strip, exact staggered 2-column dark slot pattern in pale limestone panel (7 left / 8 right), recessed dark-metal entrance canopy, 4 concrete entrance steps w/ dark metal handrails, recessed bronze double entrance doors, 3D cream arch emblem & lettering, concrete planter curb, and NW bell tower belfry grilles on North & East faces.",
+      "uncertainties": "Temporary Hunger Hike banner on gable excluded as non-architectural."
+    },
+    {
+      "id": "ST-S3",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/pinola_photo_2025-01-03.jpg",
+      "provider": "Dave Wegiel / Pinola Photo",
+      "url": "https://pinolaphoto.com/",
+      "source_date": "2025-01-03",
+      "retrieved_date": "2026-10-30",
+      "coverage": "NW corner oblique at Mitch Daniels Blvd x Marsteller St showing both North & West faces of the NW square bell tower w/ geometric limestone grilles, white marble statue of Mary on brick corbel, North gable & low vestibule porch, and the receding West elevation along Marsteller St displaying the 3 tall vertical pale-limestone-framed stained-glass church windows and the connected South 2-story office/classroom wing.",
+      "uncertainties": "Monochrome snowy night capture; used for massing/geometry/opening rhythm, not daylight color."
+    },
+    {
+      "id": "ST-S4",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/indiana_2023_ortho_st_thomas_overlay.jpg",
+      "provider": "IndianaMap / Indiana GIO 2023 Orthoimagery + Purdue GIS FID 852 + OSM way 117396617",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/852",
+      "source_date": "2023",
+      "retrieved_date": "2026-10-30",
+      "coverage": "Complete north-up aerial roof plan: brown N-S pitched asphalt-shingle gable roof over 1950 West church, NW square bell tower cap, broad dark-gray flat membrane roof over 1964 East nave addition, projecting brown pitched-shingle trapezoidal East Sanctuary Apse roof, 1-story connector courtyard + rooftop HVAC condenser well, and South 2-story flat dark-membrane roof wing with mechanical vents and East projecting bay.",
+      "uncertainties": "Roof heights estimated from multi-view facade triangulation and existing 20.10 m tower-cross benchmark."
+    },
+    {
+      "id": "ST-S5",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/indiana_architect_p-13.png",
+      "provider": "Indiana Architect (Sept. 1964, p. 13)",
+      "url": "research/second_pass/buildings/massing_st_thomas_aquinas_5535390/sources/st_thomas_aquinas_indiana_architect_1964_09.pdf",
+      "source_date": "1964-09",
+      "retrieved_date": "2026-10-30",
+      "coverage": "Official 1964 architectural floor plan (East sanctuary at top, North entry at left), period exterior photo, interior sanctuary photograph, and architectural text: East-facing sanctuary with monumental brick backdrop wall, raised multi-step granite sanctuary platform, monolithic granite High Altar with free-standing relic sepulchre block underneath, left granite Bible-Shrine lectern, flanking candle piers, semi-circular ~800-seat fan of dark wood pews within 60 ft of altar, exposed concrete/granite floor, sunken 3-step Baptistry with granite font & adjoining Blessed Sacrament Chapel in the 1950 West wing.",
+      "uncertainties": "Historical 1964 plan predates 2025-26 ramp/confessional updates; integrated with H1 current parish records."
+    },
+    {
+      "id": "ST-S6",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/project_renewal_page_snapshot_2026-10-30.md",
+      "provider": "St. Thomas Aquinas Catholic Center (boilercatholics.org/project-renewal)",
+      "url": "https://www.boilercatholics.org/project-renewal",
+      "source_date": "2026",
+      "retrieved_date": "2026-10-30",
+      "coverage": "Current 2025-2026 parish building facts: 3 connected buildings (original 1950 church, 1964 new church addition, South office/classroom wing); Newman Hall fellowship/social hall; completed summer 2025 office/classroom window replacement; completed spring 2026 center-church accessibility ramp & two new confessionals; completed summer 2026 bell tower interior LED & Prof. Steve Visser cross lighting; explicit sanctuary glazing schedule (north/south altar-side windows, three large west-wall windows, upper east clerestory glass) and brick wall behind altar.",
+      "uncertainties": "Planned masonry restoration and future stained-glass replacements remain in design review."
+    },
+    {
+      "id": "ST-S7",
+      "file": "audit/massing_st_thomas_aquinas_5535390/second_pass/sources/projected_footprint_evidence_r4.json",
+      "provider": "Purdue GIS FID 852 Local Projected Coordinates",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/852",
+      "source_date": "2026-10-25",
+      "retrieved_date": "2026-10-25",
+      "coverage": "Exact 43-vertex local XY footprint polygon (2,173.60 m2, 42.76 x 65.01 m) preserving exact campus master alignment at placement_origin_xy_m = [21.3282375, -412.2141453]."
+    }
+  ]
+}

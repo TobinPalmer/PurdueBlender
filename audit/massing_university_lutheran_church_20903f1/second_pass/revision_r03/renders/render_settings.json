@@ -1,0 +1,22 @@
+{
+  "engine": "CYCLES CPU",
+  "samples": 20,
+  "res_x": 1000,
+  "res_y": 620,
+  "world": "uniform sky 0.6 + sun 2.6 @ elev 40deg az 35deg, Standard view, exposure -0.4",
+  "cameras": {
+    "north": {
+      "loc": [
+        -0.1614375114440918,
+        73.72736072540283,
+        4.710999536514282
+      ],
+      "target": [
+        -0.1614375114440918,
+        0.16140222549438477,
+        3.871999597549439
+      ],
+      "lens_or_ortho": 35
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "asset_path": "modular/buildings/university_hall.blend",
+  "asset_sha256": "2357ff662c3f1debc4ad04182ac9edd0f05a58c398a19a301315019557dcdc22",
+  "scenes": [
+    "Building_university_hall"
+  ],
+  "active_scene": "Building_university_hall",
+  "collections": [
+    "Asset_university_hall"
+  ],
+  "expected_collection_present": true,
+  "asset_root": {
+    "name": "AssetRoot_university_hall",
+    "location": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 63,
+  "mesh_object_count": 49,
+  "non_mesh_objects": [
+    {
+      "name": "AssetRoot_university_hall",
+      "type": "EMPTY",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "UH_Light_Gallery_Main",
+      "type": "LIGHT",
+      "loc": [
+        -7.33,
+        0.394,
+        10.2
+      ]
+    },
+    {
+      "name": "UH_Light_Gallery_West",
+      "type": "LIGHT",
+      "loc": [
+        -14.329,
+        0.257,
+        10.4
+      ]
+    },
+    {
+      "name": "UH_Light_Gallery_East",
+      "type": "LIGHT",
+      "loc": [
+        -0.531,
+        0.527,
+        6.3
+      ]
+    },
+    {
+      "name": "UH_Light_Ground_Lounge",
+      "type": "LIGHT",
+      "loc": [
+        -3.931,
+        0.46,
+        2.36
+      ]
+    },
+    {
+      "name": "UH_Light_Ground_NorthHall",
+      "type": "LIGHT",
+      "loc": [
+        -7.204,
+        9.298,
+        2.36
+      ]
+    },
+    {
+      "name": "UH_Light_Class_NE_F1",
+      "type": "LIGHT",
+      "loc": [
+        -3.657,
+        17.169,
+        6.42
+      ]
+    },
+    {
+      "name": "UH_Light_Class_NW_F1",
+      "type": "LIGHT",
+      "loc": [
+        -12.056,
+        17.005,
+        6.42
+      ]
+    },
+    {
+      "name": "UH_Light_Sem_245",
+      "type": "LIGHT",
+      "loc": [
+        -0.105,
+        9.437,
+        10.57
+      ]
+    },
+    {
+      "name": "UH_Light_Corridor_N2",
+      "type": "LIGHT",
+      "loc": [
+        -6.204,
+        9.318,
+        10.57
+      ]
+    },
+    {
+      "name": "UH_Light_Dean_Conf",
+      "type": "LIGHT",
+      "loc": [
+        -1.331,
+        0.511,
+        14.7
+      ]
+    },
+    {
+      "name": "UH_Light_Dean_Rec",
+      "type": "LIGHT",
+      "loc": [
+        -6.677,
+        7.908,
+        14.77
+      ]
+    },
+    {
+      "name": "UH_Light_SouthStair_Mid",
+      "type": "LIGHT",
+      "loc": [
+        -14.655,
+        -8.651,
+        8.35
+      ]
+    },
+    {
+      "name": "UH_Light_SouthStair_Low",
+      "type": "LIGHT",
+      "loc": [
+        -14.655,
+        -8.651,
+        4.18
+      ]
+    }
+  ],
+  "total_verts": 88769,
+  "total_faces": 48403,
+  "bounds_min": [
+    -19.5254,
+    -22.2273,
+    -0.0039
+  ],
+  "bounds_max": [
+    9.9039,
+    23.0073,
+    30.45
+  ],
+  "size_m": [
+    29.4293,
+    45.2345,
+    30.4539
+  ],
+  "manifest_local_bounds": [
+    [
+      -19.074993133544922,
+      19.075000762939453
+    ],
+    [
+      -22.299999237060547,
+      22.299999237060547
+    ],
+    [
+      0.0,
+      29.53499984741211
+    ]
+  ],
+  "gis_fid213_bounds": [
+    [
+      -18.723,
+      3.666
+    ],
+    [
+      -21.391,
+      22.173
+    ]
+  ],
+  "unpacked_images": [],
+  "missing_images": [],
+  "external_libraries": [],
+  "text_scripts": [],
+  "missing_material_objs": [],
+  "materials_count": 35,
+  "materials": [
+    "UH_Brick_Red",
+    "UH_Copper_Trim",
+    "UH_Cream_Wood_Trim",
+    "UH_Glass_Arch",
+    "UH_Glass_Frosted",
+    "UH_Int_Acoustic_Charcoal",
+    "UH_Int_Brass",
+    "UH_Int_Carpet_Classroom",
+    "UH_Int_Carpet_Pattern",
+    "UH_Int_Ceiling_Grid",
+    "UH_Int_Column_Historic",
+    "UH_Int_Fabric_Cobalt",
+    "UH_Int_Fabric_Navy",
+    "UH_Int_Fabric_Ochre",
+    "UH_Int_Fabric_Slate",
+    "UH_Int_LED_Light",
+    "UH_Int_Marble_Black",
+    "UH_Int_Marble_White",
+    "UH_Int_Mosaic_Tile",
+    "UH_Int_Oak_Warm",
+    "UH_Int_Plaster_White",
+    "UH_Int_Portrait_Canvas",
+    "UH_Int_Screen_Display",
+    "UH_Int_Stainless",
+    "UH_Int_Teal_Accent",
+    "UH_Int_Timber_Reclaimed",
+    "UH_Int_Walnut_Dark",
+    "UH_Int_Whiteboard",
+    "UH_Lantern_Glow",
+    "UH_Limestone_Rusticated",
+    "UH_Limestone_Trim",
+    "UH_Roof_Membrane",
+    "UH_Slate_Diamond",
+    "UH_Slate_Mansard",
+    "UH_Wrought_Iron"
+  ],
+  "object_names": [
+    "Ext_BrickWalls",
+    "Ext_CopperTrim",
+    "Ext_Cornice",
+    "Ext_DormersSlate",
+    "Ext_DormersTrim",
+    "Ext_EastStairs",
+    "Ext_EastStairsBase",
+    "Ext_Glass",
+    "Ext_Ironwork",
+    "Ext_LanternGlow",
+    "Ext_LimestonePlinth",
+    "Ext_PlinthReveals",
+    "Ext_RoofDiamonds",
+    "Ext_RoofMembrane",
+    "Ext_RoofsSlate",
+    "Ext_StoneTrim",
+    "Ext_TowerBrick",
+    "Ext_TowerTrim",
+    "Ext_WindowReveals",
+    "Ext_WindowTrim",
+    "Int_AcousticCharcoal",
+    "Int_AtticInterior",
+    "Int_BrassAccents",
+    "Int_CeilingLEDs",
+    "Int_ElevatorDoors",
+    "Int_FloorCarpet",
+    "Int_FloorClassCarpet",
+    "Int_FloorMarble",
+    "Int_FloorSlabs",
+    "Int_Furniture",
+    "Int_FurnitureTop",
+    "Int_FurnitureWood",
+    "Int_GalleryStructure",
+    "Int_Glass",
+    "Int_HistoricColumns",
+    "Int_Ironwork",
+    "Int_MarbleBase",
+    "Int_MosaicTile",
+    "Int_PerimeterPlaster",
+    "Int_Portraits",
+    "Int_ReclaimedTimber",
+    "Int_Screens",
+    "Int_StairAcousticWall",
+    "Int_StairTreads",
+    "Int_TealWalls",
+    "Int_Walls",
+    "Int_Whiteboards",
+    "Int_WindowCasings",
+    "Int_Woodwork"
+  ]
+}
