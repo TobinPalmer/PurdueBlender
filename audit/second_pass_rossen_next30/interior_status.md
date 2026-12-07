@@ -1,6 +1,6 @@
 # Interior status: Rossen second-pass batch
 
-Generated 2026-12-07T06:59:07+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
+Generated 2026-12-07T08:02:56+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
 
 **Rule (user, 2026-12-07 01:15 EST):** every agent launched after wave 1 works only on the exterior ([AGENT_BRIEF.md](AGENT_BRIEF.md) section 1.6) and records which interior the building has. The ten wave-1 buildings started with interior scope (section 1.5) and are scored on it. Exterior-only buildings keep whatever interior objects they already had; nobody reviews or improves them.
 
@@ -11,7 +11,7 @@ Generated 2026-12-07T06:59:07+00:00 by [tools/interior_report.py](tools/interior
 ## Summary
 
 - Buildings listed: 115 (including 4 blocked).
-- Sources: inspected 4, reviewed 0, estimate only 107.
+- Sources: inspected 7, reviewed 0, estimate only 104.
 - Levels: none 16, placeholder 19, partial 42, unknown 38.
 - Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 0. **Every other building below does not have a finished interior.**
 
@@ -30,10 +30,10 @@ Generated 2026-12-07T06:59:07+00:00 by [tools/interior_report.py](tools/interior
 | 18 | Neil Armstrong Hall | exterior + interior | partial | estimate | 20 of 446 objects have interior names (ceiling 6, desk 5, atrium 3, partition 3); 91 ambiguous (chair 64, table 20, slab 4) |
 | 20 | Knoy Hall | exterior + interior | partial | estimate | 48 of 158 objects have interior names (partition 45, interior 3, partitions 3); 13 ambiguous (slab 7, stair 6) |
 | 22 | American Railway Building | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (r00 baseline): two floor slabs, a 13-tread interior stair with landing and rails, open-plan worktables with chairs and monitors on both floors, low partitions, a cafe counter, lounge ottomans, a teaming table, a glass partition, a focus booth and pendant light |
-| 24 | Psychological Sciences Building | exterior only | partial | estimate | 60 of 80 objects have interior names (room 40, desk 9, office 6, corridor 5); 5 ambiguous (chair 4, seat 1) |
+| 24 | Psychological Sciences Building | exterior only | partial | inspected (provisional) | Provisional, from object inspection of the first-pass asset: five schematic floor slabs with corridor/room partition walls, simple furniture and 42 room-label text objects; no stairs and no evidence-based layout, and the five above-grade floors disagree with Purdue OEP's four stories plus basement ( |
 | 26 | Lawson Hall | exterior only | partial | inspected (provisional) | Provisional (baseline, first-pass asset; object inventory only, no cutaway yet): floors 1-3 have slabs, plan-derived partitions (59 L1 partition boxes plus merged L2/L3 partition meshes), the tiered 1142 lecture hall with 63 seats, the two-storey Commons with the Harris video wall and Kurz display c |
-| 28 | Hicks Library | exterior only | partial | estimate | 29 of 343 objects have interior names (desk 19, lounge 4, carpet 2, atrium 1); 184 ambiguous (chair 96, table 50, seat 36); README: height, roof, and interior remain estimated |
-| 30 | Math Sciences | exterior only | partial | estimate | 70 of 593 objects have interior names (desk 40, ceiling 12, room 12, carpet 2); 186 ambiguous (chair 165, seat 56, table 14) |
+| 28 | Hicks Library | exterior only | partial | inspected (provisional) | Provisional (first-pass asset): a subterranean interior exists - two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation) |
+| 30 | Math Sciences | exterior only | partial | inspected (provisional) | Provisional, from the baseline (first-pass) object list only, before cutaways. Nine typical floor slabs (02-10) and a ground slab exist, plus three furnished spaces: a third-floor library (stacks, books, carrels, group rooms, testing room 352, core stairs and elevators), the MATH 175 tiered lecture  |
 | 32 | Union Club Hotel | exterior only | none | inspected (provisional) | Provisional (baseline, first-pass asset 716e12ab): no interior geometry. The main mesh 'Union Club Hotel' is the GIS footprint extruded to 19.23 m as a single closed-top shell (8 rings x 53 vertices, no slabs, partitions or rooms); all other objects are facade attachments (glazing, sills, reveals, m |
 | 34 | Peirce Hall | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (SHA 2bdd1fd2981f): an 'Interior_Interpretive' sub-collection of 491 objects plus about 170 'Interpretive PRCE classroom' objects gives three floor plates (z 0.35, 3.95, 7.65), schematic corridor partitions, two stair cores, office and classroom furniture and a |
 | 36 | Matthews Hall (MTHW) | exterior only | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
