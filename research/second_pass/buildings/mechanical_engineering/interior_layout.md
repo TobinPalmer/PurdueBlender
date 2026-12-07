@@ -20,6 +20,11 @@ rotated 45 degrees; it uses a second frame `gf(a, b)` (a = (U+V)/sqrt2, b = (V-U
 | I10-I13 Purdue ME evacuation plans 2025, p12-p15 | post-renovation corridors, portal stair, elevator beside it on every floor, 1929 rooms, exits | schematic, not to scale |
 | I14-I16 Scholer portfolio (atrium, tiered classroom, lab) | atrium voids, balcony rails, finishes; classroom 1130; lab benches | photos |
 | I18 Purdue ME 2025 article (atrium photo) | the Heavilon Hall clock on the atrium floor-2 balcony, pendulum and weights | photo |
+| I22 Purdue ME 2022 booklet p. 3 section (`ren22_p03_wing_heights_section.jpg`) | measured floor-to-floor heights & `3'-8"` (`1.118 m`) inter-wing offsets between 1932 Bar and Gatewood | dimensioned orthographic section |
+| I23-I24 MSKTD 2015 study p. 25 & p. 51 (`study2015_p25_code_story_counts.jpg`, `study2015_p51_basement_room_schedule.jpg`) | official story + basement counts per wing; complete SMAS Basement room schedule (`B024-B086`, `B102-B172`, `BE02-BE04`) | code & SMAS tables |
+| I25-I26 Purdue ME tour & 2025 reopening (`tour_clock_closeup.jpg`, `gallery_25.jpg`) | close-up geometry & human-scale calibration of the 1895 Heavilon Hall clock, stand, frame and pendulum vitrine | photos |
+| I27-I33 MSKTD 2026 & Pepper post-renovation portfolio (`msktd_v11..v18`, `pepper_computer_classroom.jpg`) | post-2025 portal hall & switch-back stair (`I27`), 1932 bar corridor (`I28`), instructional/controls labs (`I29-I30`), blue/green teaming rooms (`I31-I32`), computer classroom (`I33`) | post-2025 photos |
+| I34-I40 Purdue ME tour & 2025 reopening (`tour_machine_shop.jpg`, `tour_instructional_hall.jpg`, `tour_historywall.jpg`, `gallery_18..31.jpg`) | 1929 Manufacturing Studio (`I34-I35`), SAE bay (`I36`), instructional lab hall (`I37`), exposed brick History Wall (`I38`), sloped ME-Gatewood ramp (`I39`), donor corridor (`I40`) | post-2025 photos |
 | Exterior window rows (r03 facades) | every slab level (slab bottom above window heads, floor top at least 0.35 below sills) | measured on the model |
 
 Where plans and model disagree, the **model envelope wins** (the exterior is the reviewed geometry) and the plan
@@ -40,6 +45,14 @@ topology is fitted into it. Known fits:
 | 1942/1948 wing | 1.3, 4.5 | 7.25 | 2 window rows |
 
 Gatewood floor 2 (7.9) equals bar F2 (7.9): the direct floor-2 connection mentioned in the 2025 reopening news (T02).
+**Measured architectural cross-section (`I22`):** 1932 Bar floor-to-floor intervals are `G->F1 = 13'-4"` (`4.064 m`),
+`F1->F2 = 14'-4"` (`4.369 m`), `F2->F3 = 13'-0"` (`3.962 m`), `F3->Attic = 12'-0"` (`3.658 m`, total `G->Attic =
+52'-8" = 16.053 m`), and `Attic->Crown = 11'-10.5"` (`3.620 m`). Gatewood intervals are `Basement->F1 = 16'-8"`
+(`5.080 m`), `F1->F2 = 24'-0"` (`7.315 m`), `F2->F3 = 16'-8"` (`5.080 m`), and `F3->Eave = 16'-8"` (`5.080 m`).
+Gatewood F1 steps up `+3'-8"` (`+1.118 m`) above 1932 Bar G (linked by the interior ramp `I39` and new 2025 stair
+`T05`), so `3'-8" + 24'-0" = 27'-8" = 13'-4" + 14'-4"` puts **Gatewood F2 and 1932 Bar F2 at the exact same datum**,
+while Gatewood F3 sits `+3'-8"` (`+1.118 m`) above 1932 Bar F3. In the model, exterior grade sits ~`0.5-0.6 m` above
+the semi-sunken Bar G slab (`0.05 m`), keeping every slab cleanly between the exterior window heads and sills.
 The 1929 levels differ from the bar's; where the 1929 F2 cross corridor meets the Gatewood east wing the doors are
 shown closed (the ramp/steps between the levels are not modelled).
 
@@ -54,18 +67,27 @@ shown closed (the ramp/steps between the levels are not modelled).
      Railside open lounge 2108 with counters, offices 2129-2121 and 2128-2122 on both sides of the corridor
      u 21.0-22.6 that continues to the party wall.
    - Tiered classroom 1130 on floor 1 (I15): stepped rows facing the front wall.
-2. **Heavilon Hall clock** (I18) - a standing clock case on the floor-2 landing at the far edge of void B
-   (about uv(7.1, 35.8)), dial radius 0.9 at about 10.05 m facing across the void, 12 numerals, pendulum and weights
-   hanging into the double-height space below (5.4-7.3 m). Proportions are estimated from the photo.
-3. **Portal hall and stair (1932 bar)** - evidence I10-I13 (switch-back stair behind the historic portal and
-   "Elev." beside it on every floor); positions fitted to the portal bay u 52.2-55.9.
+2. **Heavilon Hall clock** (I18, I25, I26, T06) - calibrated on frontal close-up `I25` against the `42 in` (`1.067 m`)
+   balcony guardrail and `11-ft` (`3.35 m` overall / `~2.7 m` rod) pendulum (`see facade_and_detail_schedules.md`
+   section 4B): translucent white annulus dial (`1.88 m` face dia, `1.96 m` outer bronze bezel dia, `0.88 m` clear
+   centre window, Roman numerals `I-XII` with `IIII`, dial centre `2.25 m` above F2 = `z ~ 10.15 m`), carried in an
+   **open dark-bronze double-tube steel arch frame** (`~2.15 m` wide x `2.55 m` tall, not a wooden cabinet) over an
+   exposed **1895 green cast-iron cabriole-legged movement table** with brass gears on a low oak plinth; frameless
+   glass guardrail nose (`1.07 m`) in front, and a `0.55 x 0.55 m` x `1.05 m` deep stainless/glass vitrine below the
+   `0.38 m` white slab fascia enclosing the `~0.24 m` lenticular bob and `200-lb` counterweight.
+3. **Portal hall and stair (1932 bar)** - evidence I10-I13, M26, **I27** (`msktd_v15_portal_stair.jpg`, post-2025 photo
+   confirming light terrazzo stair flights/landings, clear glass guardrail with warm wood handrail on brushed steel
+   posts, white walls, and dark-bronze multi-pane pavilion windows), and T05 (intermediate landing + new passenger
+   elevator just inside the north portal); positions fitted to the portal bay u 52.2-55.9.
    - G: vestibule screen at v 1.9 with doors at u 53.2 and 54.9 (behind the portal doors); H1 flight on the west
      half (u 52.275-54.0) from G to F1 with a half landing; a passage on the east half to the corridor.
    - F1-F3: switch-back flights (H1/H2) with a divider wall, landings open to the corridor, rails and lights.
    - Elevator shaft u 46.3-49.6 (back wall v 3.6, doors on the corridor) on G-F3.
-4. **1929 Project Machine Shop (G029/G039)** - u 38.675-47.75, v 25.525-56.97: machines on a grid, overhead
-   lights; receiving/dock room behind the SW overhead door (v 57.4-60.6; plan "Ramp up" G044; the ramp is shown
-   flat).
+4. **1929 Project Machine Shop / Manufacturing Studio (G029/G039)** - evidence I02, I10, **I34-I36**, T06:
+   u 38.675-47.75, v 25.525-56.97: lathes, mills and CNC machines (`I34`), large corridor observation storefront with
+   yellow safety framing and white 2x2 drop ceiling with LED strips (`I35`), exposed original red-brown brick History
+   Wall along the ground corridor (`I38`), SAE/motorsports bay (`I36`), and receiving/dock room behind the SW overhead
+   door (v 57.4-60.6; plan "Ramp up" G044; the ramp is shown flat).
 5. **Research Lab 1164 (Gatewood W block)** - high bay u -20.91..-4.11, v 2.85..8.525, double height to 7.3,
    machines, bridge-crane runway beams with a bridge and hoist (estimate of equipment; the room and its height
    follow p44 and the exterior).
@@ -110,19 +132,27 @@ shown closed (the ramp/steps between the levels are not modelled).
 Brief 1.5 (coordinator ruling, 2026-12-07): fully below-grade levels are documented here, not modelled, because
 `sp_render.add_ground()` puts the ground plane at the asset's lowest z.
 
-- **Evidence:** I01, the 2015 MSKTD "Existing Basement Floor Plan" (study p42, to scale 3/32" = 1'-0"). The whole
-  sheet is hatched "Area not included in scope"; room labels carry a `B` prefix (B0xx under the bar and the
-  1942/1948 wing, B1xx under Gatewood). At the posted resolution most individual numbers are illegible, so no room
-  list is given.
-- **Extent by wing (from p42):**
-  - **Gatewood:** a full basement under the whole polygon, subdivided into many B1xx rooms (uses not labelled;
-    probably mechanical and storage: **estimate**).
-  - **1932 bar:** a basement corridor with B0xx rooms down the middle of the bar; two large blocks on either
-    side are marked "UNEXCAVATED".
-  - **1929 wing:** almost entirely "UNEXCAVATED" (one small room at its NW end, near the elevator). This matches
-    the model's raised 1929 ground floor (1.2 m) over a crawl space.
-  - **1942/1948 wing:** B0xx rooms in the NW half, the SE end "UNEXCAVATED".
-- **Depth:** no public section gives it. About one storey (roughly 3.5 m, **estimate**) below the bar's G floor
-  (0.05 m in the model).
+- **Evidence:** I01, the 2015 MSKTD "Existing Basement Floor Plan" (study p42, to scale 3/32" = 1'-0"), **I24**
+  (`study2015_p51_basement_room_schedule.jpg`, Purdue SMAS Basement Room Schedule), **I23** (Ralph Gerdes Code Study
+  story/basement counts), and **I22** (2022 architectural cross-section).
+- **Official SMAS room list (`I24`):**
+  - **Historic ME Basement (`10,430 GSF`, `B0xx`):** `B024` Mechanical, `B025` Mechanical (Circulating Water Tank),
+    `B060` Mechanical/Storage (Air Compressors), `B070` Mechanical/Central Storage (Ventilation Equip), `B070A`
+    Utility Room, `B082` Custodial, `B084` Building Storage, `B086` Building Storage.
+  - **Gatewood Basement (`B1xx` + `BE02-BE04`):** `B102` Flame Diagnostics Lab, `B103` Lab Support, `B107` Electrical
+    Switchgear Room, `B107A` Transformer Vault, `B135` Elevator Equipment, `B137` Mechanical, `B138` Men's Restroom,
+    `B139` BDF, `B140` Women's Restroom, `B142` Research Lab, `B147` Research Lab, `B150` GA Office / Computational
+    Biomechanics, `B152` Biomaterials & Biomechanics Lab, `B152A` Biological Sample Prep, `B152B` Tissue Engineering
+    Lab, `B157` Applied Optics Lab, `B163` Elevator Equipment, `B164` Bio-ME Lab, `B166`/`B168` Unisex Restrooms,
+    `B170` IDF, `B171` Custodial, `B172` Recycling Room, `BE02`-`BE04` Elevators.
+- **Extent by wing (from I01 & I24):**
+  - **Gatewood:** full basement under the footprint (`B102-B172`, research labs, electrical vaults, mechanical, restrooms).
+  - **1932 bar:** central basement corridor with `B060-B086` mechanical/storage rooms; flanking blocks marked "UNEXCAVATED".
+  - **1929 wing:** almost entirely "UNEXCAVATED" crawlspace except `B024-B025` at its NW end near the elevator, matching
+    the raised 1929 ground floor (`1.2 m`).
+  - **1942/1948 wing:** `B0xx` mechanical/electrical (`MDP` switchboard, study p85) in the NW half; SE end "UNEXCAVATED".
+- **Measured depth (`I22`):** **Gatewood Basement** is **`16'-8"` (`5.080 m`)** floor-to-floor below Gatewood F1
+  (`-3.962 m` relative to 1932 Bar G); **1932 Bar Basement** is **`8'-0"` (`2.438 m`)** plus **`5'-0"` (`1.524 m`)**
+  sub-crawl (**`13'-0"` / `3.962 m` total** below Bar G).
 - **Exterior:** no basement-specific features (areaways, light wells) were identified in the exterior references
   used for this pass, so nothing is modelled for the basement.
