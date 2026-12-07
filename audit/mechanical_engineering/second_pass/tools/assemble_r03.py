@@ -1,7 +1,11 @@
 """Assemble the r03 Mechanical Engineering builder from the Rossen local r5 base and the r03 parts.
 
-    python audit/mechanical_engineering/second_pass/tools/assemble_r03.py
+    python audit/mechanical_engineering/second_pass/tools/assemble_r03.py [--rev rNN] [--no-current]
 
+* parts dir: tools/<rev>_parts/ when it exists, else tools/r03_parts/; an optional <parts dir>/PARTS.txt (names
+  separated by commas or whitespace) replaces the default part order below.
+* --no-current: write only the revision builder, not the current-builder copy (static check while another
+  revision's Blender job still has to exec the current builder).
 * base: audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/build_mechanical_engineering_second_pass_rossen_local_r5.py
   (CRLF -> LF); its docstring is replaced, and every top-level def/class/assignment that a part defines again is
   removed, together with build_rail (the RAIL block is not part of ME), main() and the trailing main()/save calls.
@@ -25,6 +29,9 @@ SP = WC / "audit" / "mechanical_engineering" / "second_pass"
 BASE = SP / "rossen_local_2026-10-30" / "build_mechanical_engineering_second_pass_rossen_local_r5.py"
 PARTS = ["ext", "int_core", "int_bar", "int_wings", "int_gw", "int_gw2", "int_atrium", "main"]
 REV = sys.argv[sys.argv.index("--rev") + 1] if "--rev" in sys.argv else "r03"
+PDIR = HERE / f"{REV}_parts" if (HERE / f"{REV}_parts").is_dir() else HERE / "r03_parts"
+if (PDIR / "PARTS.txt").exists():
+    PARTS = (PDIR / "PARTS.txt").read_text(encoding="utf-8").replace(",", " ").split()
 OUT = WC / "modular" / "buildings" / f"build_mechanical_engineering_second_pass_{REV}.py"
 CUR = WC / "modular" / "buildings" / "build_mechanical_engineering_second_pass.py"
 DROP_ALWAYS = {"build_rail", "main"}
@@ -35,8 +42,8 @@ Run headless on the saved library, which it edits in place and saves:
     blender -b modular/buildings/mechanical_engineering.blend --python modular/buildings/build_mechanical_engineering_second_pass.py
 
 Assembled by audit/mechanical_engineering/second_pass/tools/assemble_r03.py from the Rossen local r5 builder
-(audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the r03 parts
-in audit/mechanical_engineering/second_pass/tools/r03_parts/. Base asset for this run: the Tobin second-pass r02
+(audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/, r5 asset sha256 3fdad4c3...) and the PTAG parts
+in audit/mechanical_engineering/second_pass/tools/PTAG_parts/. Base asset for this run: the Tobin second-pass r02
 library (sha256 e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9), which still carries the
 first-pass interior (first-pass asset sha256 06dd926b...).
 
@@ -72,10 +79,17 @@ def defined_names(tree):
 
 def main():
     base = BASE.read_bytes().decode("utf-8").replace("\r\n", "\n")
-    parts = {p: (HERE / "r03_parts" / f"{p}.py").read_text(encoding="utf-8").replace("\r\n", "\n") for p in PARTS}
+    parts = {p: (PDIR / f"{p}.py").read_text(encoding="utf-8").replace("\r\n", "\n") for p in PARTS}
     redefined = set()
+    seen = {}
     for p in PARTS:
-        redefined |= defined_names(ast.parse(parts[p], filename=f"{p}.py"))
+        names = defined_names(ast.parse(parts[p], filename=f"{p}.py"))
+        for n in names:
+            seen.setdefault(n, []).append(p)
+        redefined |= names
+    dup = {n: ps for n, ps in sorted(seen.items()) if len(ps) > 1}
+    if dup:
+        print("assemble_r03: names defined in more than one part (the last one wins):", dup)
     tree = ast.parse(base)
     lines = base.split("\n")
     drop = []  # (start, end) 1-based inclusive
@@ -101,9 +115,10 @@ def main():
     kept = "\n".join(l for l, k in zip(lines, keep) if k)
     while "\n\n\n\n" in kept:
         kept = kept.replace("\n\n\n\n", "\n\n\n")
-    src = DOC.replace("REVTAG", REV) + kept.strip("\n") + "\n\n\n" + "\n\n".join(parts[p].strip("\n") + "\n" for p in PARTS)
+    src = DOC.replace("REVTAG", REV).replace("PTAG", PDIR.name[:-6]) + kept.strip("\n") + "\n\n\n" + "\n\n".join(parts[p].strip("\n") + "\n" for p in PARTS)
     OUT.write_bytes(src.encode("utf-8"))
-    shutil.copyfile(OUT, CUR)
+    if "--no-current" not in sys.argv:
+        shutil.copyfile(OUT, CUR)
     vol_dst = SP / "volumes.json"
     vol_src = SP / "rossen_local_2026-10-30" / "volumes.json"
     if not vol_dst.exists() or vol_dst.read_bytes() != vol_src.read_bytes():
@@ -129,7 +144,8 @@ def main():
     print("assemble_r03: base lines", len(lines), "-> kept", kept.count("\n") + 1, "; output lines",
           src.count("\n") + 1)
     print("assemble_r03: r5 names replaced by parts:", len(dropped_names))
-    print("assemble_r03: wrote", OUT.relative_to(WC), "and", CUR.relative_to(WC))
+    print("assemble_r03: parts from", PDIR.name, PARTS)
+    print("assemble_r03: wrote", OUT.relative_to(WC), "" if "--no-current" in sys.argv else "and " + str(CUR.relative_to(WC)))
     if missing:
         print("assemble_r03: UNDEFINED GLOBALS:", {k: sorted(v)[:4] for k, v in sorted(missing.items())})
         sys.exit(6)

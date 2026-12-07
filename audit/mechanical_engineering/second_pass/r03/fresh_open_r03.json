@@ -1,13 +1,13 @@
 {
  "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\mechanical_engineering.blend",
- "asset_sha256": "c3bd2296286d966c262f7017abf80ce401f55028270adefc74e5ac455d613522",
+ "asset_sha256": "8f92a3a62dd3bf06458041985985e870481fb776c486c3bd1e55ca24ff6f2f6c",
  "blender": "5.2.3 LTS",
  "scene_present": true,
  "collection_present": true,
  "root_present": true,
  "root_is_identity": true,
- "object_count": 236,
- "mesh_count": 231,
+ "object_count": 250,
+ "mesh_count": 233,
  "linked_libraries": [],
  "external_images": [],
  "objects_without_material": [],
@@ -21,7 +21,7 @@
    58.6
   ],
   [
-   -1.9,
+   0.0,
    23.3
   ]
  ],
