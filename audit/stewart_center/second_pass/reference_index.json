@@ -1,0 +1,159 @@
+{
+  "building_id": "stewart_center",
+  "updated": "2026-12-07",
+  "notes": "Purdue-hosted images are (c) Purdue University and kept here as reference-only downscaled snapshots (long edge <= 1600 px). Full-size originals stay in cache/stewart_center/refs/. Viewpoints are estimates unless stated.",
+  "references": [
+    {
+      "id": "pmu_plan_basement",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/Images/Maps/stew-basement-0223.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "plan dated 02/2023 (file name 0223)",
+      "shows": ["interior: basement plan (Envision Center, production support under Loeb stage, tunnels)"],
+      "viewpoint": "plan, north up",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_basement.jpg"
+    },
+    {
+      "id": "pmu_plan_ground",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/stew-ground-0223.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "plan dated 02/2023",
+      "shows": ["interior: ground floor plan (PCED, Testing, Financial Aid, student orgs; Loeb house open to below; stacks level 1)"],
+      "viewpoint": "plan, north up",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_ground.jpg"
+    },
+    {
+      "id": "pmu_plan_first",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/stew-first-0223.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "plan dated 02/2023",
+      "shows": ["interior: first floor plan (Loeb Playhouse NW, West Foyer, Fowler Hall SW, HSSE Library with oval rotunda, Ringel Gallery, main E-W corridor, Admissions, Team Store, Boilermaker Station Welcome Center, Registrar, Bursar, stacks)", "exterior: building outline and entrances"],
+      "viewpoint": "plan, north up",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_first.jpg"
+    },
+    {
+      "id": "pmu_plan_second",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/stew-second-0223.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "plan dated 02/2023",
+      "shows": ["interior: second floor plan (Loeb balcony, West Foyer open to below, meeting rooms 202-218, 278, 279, Interfaith room)"],
+      "viewpoint": "plan, north up",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_second.jpg"
+    },
+    {
+      "id": "pmu_plan_third",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/stew-third-0223.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "plan dated 02/2023",
+      "shows": ["interior: third floor plan (Loeb projection room and cove bridge, meeting rooms 302-313, Trustees room, NE block open area)"],
+      "viewpoint": "plan, north up",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_plan_third.jpg"
+    },
+    {
+      "id": "pced_loeb_IMG_9719",
+      "url": "https://www.purdue.edu/operations/pced/wp-content/uploads/sites/18/2026/03/IMG_9719.jpg",
+      "page": "https://www.purdue.edu/operations/pced/venue/loeb-playhouse/",
+      "provider": "Purdue Conference and Event Delivery (PCED)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "unknown (uploaded 2026-03)",
+      "shows": ["interior: Loeb Playhouse stage, proscenium, red main curtain and legs, apron/thrust, front orchestra rows"],
+      "viewpoint": "inside Loeb house, orchestra level, looking east toward the stage",
+      "local_path": "audit/stewart_center/second_pass/sources/pced_loeb_IMG_9719.jpg"
+    },
+    {
+      "id": "pced_fowler_IMG_0953",
+      "url": "https://www.purdue.edu/operations/pced/wp-content/uploads/sites/18/2026/03/IMG_0953.jpg",
+      "page": "https://www.purdue.edu/operations/pced/venue/fowler-hall/",
+      "provider": "Purdue Conference and Event Delivery (PCED)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "unknown (uploaded 2026-03)",
+      "shows": ["interior: Fowler Hall (388 seats) seating, stage with black proscenium, pink plaster walls, maroon ceiling with round diffusers, wood-slat wainscot"],
+      "viewpoint": "inside Fowler Hall, rear of house, looking west toward the stage",
+      "local_path": "audit/stewart_center/second_pass/sources/pced_fowler_IMG_0953.jpg"
+    },
+    {
+      "id": "pced_stew_clean",
+      "url": "https://www.purdue.edu/operations/pced/wp-content/uploads/sites/18/2026/03/Stew_Clean.png",
+      "page": "https://www.purdue.edu/operations/pced/venue/stew/",
+      "provider": "Purdue Conference and Event Delivery (PCED)",
+      "author": "Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "unknown (uploaded 2026-03); appears to be a drone photograph",
+      "shows": ["exterior: west face (main entrance, west wing, Loeb house block with tile hip band, fly tower), parts of the north face, roofs"],
+      "viewpoint": "aerial/drone, west-southwest of the building, about 30-50 m up, looking east",
+      "local_path": "audit/stewart_center/second_pass/sources/pced_stew_clean.jpg"
+    },
+    {
+      "id": "pmu_workshop_20",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/03/20230425_WorkshopPurdue_20.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Workshop Purdue / Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "2023-04-25 (file name)",
+      "shows": ["interior: first-floor corridor / lounge finishes (terrazzo, marble door surrounds, stone-clad columns)"],
+      "viewpoint": "interior, eye level",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_workshop_20.jpg"
+    },
+    {
+      "id": "pmu_boilermaker_station_21",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/20230425_WorkshopPurdue_21.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Workshop Purdue / Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "2023-04-25",
+      "shows": ["interior: Boilermaker Station Welcome Center (drum display, seating, carpet)"],
+      "viewpoint": "interior, eye level",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_boilermaker_station_21.jpg"
+    },
+    {
+      "id": "pmu_admissions_01",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/02/20230425_WorkshopPurdue_01-e1772215502114.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Workshop Purdue / Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "2023-04-25",
+      "shows": ["interior: Admissions lounge (orange chairs, wrapped columns)"],
+      "viewpoint": "interior, eye level",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_admissions_01.jpg"
+    },
+    {
+      "id": "pmu_workshop_13",
+      "url": "https://www.purdue.edu/operations/pmu/wp-content/uploads/sites/17/2026/03/20230425_WorkshopPurdue_13.jpg",
+      "page": "https://www.purdue.edu/operations/pmu/events/venues/stew/",
+      "provider": "Purdue Memorial Union (Purdue University)",
+      "author": "Workshop Purdue / Purdue University", "license": "(c) Purdue University, reference only",
+      "retrieved": "2026-12-07", "captured": "2023-04-25",
+      "shows": ["interior: lounge / corridor (Klipsch lounge area)"],
+      "viewpoint": "interior, eye level",
+      "local_path": "audit/stewart_center/second_pass/sources/pmu_workshop_13.jpg"
+    },
+    {
+      "id": "lidar2017",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IN_Statewide_Opt2_B2_2017/ept.json",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR 2017 (Entwine Point Tiles, public)",
+      "author": "State of Indiana / USGS", "license": "public domain",
+      "retrieved": "2026-12-07", "captured": "2017",
+      "shows": ["exterior: roof heights and forms for every block (tile hip bands, decks, fly tower 23-24 m, penthouse 20-21 m, NE wings)"],
+      "viewpoint": "nadir point cloud; rasterised 0.5 m DSM in local coordinates",
+      "local_path": "audit/stewart_center/second_pass/sources/lidar2017_zoom.jpg; audit/stewart_center/second_pass/sources/lidar2017_heightmap.jpg"
+    },
+    {
+      "id": "esri_world_imagery_z20",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "provider": "Esri World Imagery",
+      "author": "Esri and partners", "license": "Esri terms, reference only",
+      "retrieved": "2026-12-07", "captured": "unknown",
+      "shows": ["exterior: roof plan, roof colours (red tile bands, white fly-tower roof), courtyards, loading dock, plaza"],
+      "viewpoint": "near-nadir (not true ortho; roofs lean about 3-7 m north)",
+      "local_path": "audit/stewart_center/second_pass/sources/aerial_overlay_z20.jpg"
+    }
+  ]
+}
