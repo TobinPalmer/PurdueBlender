@@ -293,7 +293,8 @@ def prism(group, mat, pts2d, z0, z1):
     poly_solid(group, mat, [(x, y, z0) for x, y in pts], [(x, y, z1) for x, y in pts])
 
 
-def frustum(group, mat, x0, x1, y0, y1, z0, z1, iw=0.0, ie=0.0, is_=0.0, in_=0.0, top_mat=None, vert_mat='Brick'):
+def frustum(group, mat, x0, x1, y0, y1, z0, z1, iw=0.0, ie=0.0, is_=0.0, in_=0.0, top_mat=None, vert_mat='Brick',
+            bottom=True):
     """Hip frustum: rectangle at z0 rising to a rectangle inset by (W, E, S, N) at z1.
     Sloped faces get `mat`, vertical sides (inset 0, always against a wall) `vert_mat`,
     the top face `top_mat` (separate object so decks can differ)."""
@@ -302,7 +303,8 @@ def frustum(group, mat, x0, x1, y0, y1, z0, z1, iw=0.0, ie=0.0, is_=0.0, in_=0.0
     V, F = _acc(group, mat)
     b = len(V)
     V.extend(bot); V.extend(top)
-    F.append((b + 3, b + 2, b + 1, b + 0))
+    if bottom:                      # bottom=False leaves the roof space open to the attic below
+        F.append((b + 3, b + 2, b + 1, b + 0))
     insets = (is_, ie, in_, iw)
     for i in range(4):
         j = (i + 1) % 4
@@ -1055,7 +1057,8 @@ cyl('Roof', 'SteelBlack', -26.0, 40.5, 0.72, 0.72, 23.92, 24.0)
 # ----------------------------------------------------------------------------
 H = 4.5
 Z_DK2 = Z_DECK - 0.03  # decks that overlap the south-range deck sit 3 cm lower (r01 coplanar black patches)
-frustum('Roof', 'Tile', -58.0, 12.3, -28.5, 7.5, Z_EAVE, Z_DK2, iw=H, ie=0, is_=H, in_=H, top_mat='Membrane')
+frustum('Roof', 'Tile', -58.0, 12.3, -28.5, 7.5, Z_EAVE, Z_DK2, iw=H, ie=0, is_=H, in_=H, top_mat='Membrane',
+        bottom=False)                                   # open underneath: 4F room 462 sits in this roof space
 frustum('Roof', 'Tile', -14.6, 12.8, 2.0, 14.7, Z_EAVE, 15.8, iw=H, ie=H, is_=0, in_=H, top_mat='Membrane')
 frustum('Roof', 'Tile', -43.9, 41.5, -47.1, -19.1, Z_EAVE, Z_DECK, iw=H, ie=0, is_=H, in_=0, top_mat='Membrane')
 frustum('Roof', 'Tile', 41.5, 60.9, -46.8, -18.6, Z_EAVE, Z_DECK, iw=0, ie=H, is_=H, in_=H, top_mat='Membrane')
@@ -1321,8 +1324,8 @@ wall('S', -33.15, -70.15, -43.4, 0.0, 8.8, [(-68.5, -67.0, 1.1, 3.4), (-47.4, -4
                                              (-53.0, -51.8, 6.2, 7.0), (-49.6, -48.4, 6.2, 7.0)],
      group='IntWalls', mat='PlasterWhite')
 # corridor south wall (south rooms side), first floor only
-OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-20.0, -14.0, 1.1, 3.6), (0.0, 4.0, 1.1, 3.6), (16.0, 20.0, 1.1, 3.6),
-         (30.0, 35.6, 1.1, 3.6), (41.0, 45.0, 1.1, 3.6)]
+OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-20.0, -14.0, 1.1, 3.6), (0.0, 4.0, 1.1, 3.6), (14.8, 24.8, 1.1, 4.0),
+         (30.0, 35.6, 1.1, 3.6), (41.0, 45.0, 1.1, 3.6)]                      # (14.8..24.8: Team Store front)
 wall('S', -33.15, -42.95, 59.95, 1.1, 4.9, OPS_S, group='IntWalls', mat='PlasterWhite')
 # south range | NE block (under the strip wall at y -19.1): theatre rear doors, office doors
 wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1.1, 3.4), (40.0, 41.6, 5.2, 7.4),
@@ -1373,11 +1376,12 @@ floor1([(26.9, 36.8, 9.5, 29.8)], 'Vinyl', group='Stacks')
 
 MAIN = [(-57.05, 11.9, -27.55, 6.79)]
 NPART = [(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 13.75)]  # north wall at Y 14.2 (dossier 4.4.4)
-SOUTH2 = [(-42.95, -28.95, -45.46, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
-          (25.1, 40.15, -45.1, -27.55), (40.15, 59.95, -45.85, -27.55)]     # pavilions: 4.5 m set back
 SOUTH3 = [(-42.95, -28.95, -49.51, -27.55), (-28.95, 25.1, -46.15, -27.55), (-28.95, -28.5, -46.6, -46.15),
           (25.55, 39.7, -49.15, -46.6), (25.1, 39.7, -46.6, -46.3), (25.1, 40.15, -46.3, -27.55),
           (40.15, 59.95, -45.85, -27.55)]
+# both pavilions carry full-depth +5.2 slabs behind the light ribbed panel (4.45-6.0) of the entrance bays:
+# 226 Work Room (SW) and 206 Meeting Room (SE) (interior_layout.md section 1, PLAN pmu_plan_second)
+SOUTH2 = list(SOUTH3)
 EASTR = [(11.9, 59.95, -27.55, -19.55)]
 slab(MAIN, Z2, cmat=None)                       # HSSE keeps its first-pass ceiling (refitted at 4.5-4.6)
 slab(NPART + SOUTH2 + EASTR, Z2, drop=0.38)     # first-floor ceilings at 4.5, behind the spandrel band
@@ -1466,11 +1470,11 @@ def seat_row(cx, cy, r, z, ylim, xmax, aisles, aisle_half=0.75):
     return out
 
 
-def seat_geo(x, y, z, ang, group):
+def seat_geo(x, y, z, ang, group, smat='SeatBurgundy'):
     c, s = math.cos(ang), math.sin(ang)
     obox(group, 'SteelBlack', x, y, z, z + 0.40, 0.20, 0.22, ang)
-    obox(group, 'SeatBurgundy', x, y, z + 0.40, z + 0.48, 0.24, 0.25, ang)
-    obox(group, 'SeatBurgundy', x - 0.24 * c, y - 0.24 * s, z + 0.40, z + 0.98, 0.05, 0.25, ang)
+    obox(group, smat, x, y, z + 0.40, z + 0.48, 0.24, 0.25, ang)
+    obox(group, smat, x - 0.24 * c, y - 0.24 * s, z + 0.40, z + 0.98, 0.05, 0.25, ang)
 
 
 # ----------------------------------------------------------------------------
@@ -1719,7 +1723,7 @@ fit('HSSE_Ceiling', -57.05, 4.0, -27.55, 6.79, 4.5, 4.6)
 box('Slabs', 'Acoustic', 4.0, 11.9, -27.55, 6.79, 4.5, 4.53)                       # offices ceiling
 fit('HSSE_Interior_Wall_West', -57.05, -56.87, -27.55, 1.8, Z1, 4.5)               # wood panelling
 fit('HSSE_Interior_Wall_South', -57.05, -2.2, 6.59, 6.79, Z1, 4.5)
-fit('HSSE_Rug_West', -56.0, -34.0, -18.0, 5.0, Z1, Z1 + 0.02)
+fit('HSSE_Rug_West', -56.6, -55.0, 1.9, 4.1, Z1, Z1 + 0.012)                       # entrance mat at the foyer door
 T_FURN = Matrix.Translation((-10.0, 0.0, 0.65))
 for pre in ('HSSE_Table_', 'HSSE_Chair_', 'HSSE_Lamp_', 'HSSE_Laptop_', 'HSSE_Leg_', 'HSSE_OpenBook_'):
     for ob in fam(pre):
@@ -1732,14 +1736,34 @@ for ob in fam('HSSE_Wall_Sconce_'):
     rigid(ob, Matrix.Translation((-10.0, -4.32, 0.4)))
 place_light('HSSE_Main_Light', -27.4, -10.5, 4.2, energy=300.0)                    # first pass 4000 W
 RCX, RCY = -27.4, -10.5                                                             # rotunda
-for i in range(12):
-    a = 2 * PI * (i + 0.5) / 12
-    cyl('HSSE', 'Marble', RCX + 5.1 * math.cos(a), RCY + 5.1 * math.sin(a), 0.3, 0.3, Z1, 4.5, seg=12)
+for i in range(4):                                                                  # 4 radial piers (PLAN)
+    a = PI / 4 + PI / 2 * i
+    obox('HSSE', 'PlasterCream', RCX + 5.0 * math.cos(a), RCY + 5.0 * math.sin(a), Z1, 4.5, 0.6, 0.25, a)
 ring('HSSE', 'PlasterCream', RCX, RCY, 5.5, 5.5, 0.8, 4.2, 4.5, seg=40)
 cyl('HSSE', 'LightPanel', RCX, RCY, 4.2, 4.2, 4.48, 4.5, seg=40)
 ring('HSSE', 'WoodPanel', RCX, RCY, 2.0, 2.0, 0.6, Z1, 2.15, seg=32, gaps=((250, 290),))
 ring('HSSE', 'TableTop', RCX, RCY, 2.05, 2.05, 0.7, 2.15, 2.2, seg=32, gaps=((250, 290),))
-cyl('HSSE', 'StoneHerring', RCX, RCY, 5.1, 5.1, Z1, Z1 + 0.01, seg=40)
+cyl('HSSE', 'StoneHerring', RCX, RCY, 5.1, 5.1, Z1 + 0.003, Z1 + 0.013, seg=40)
+# modern finishes (PHOTO libblog_hsse_asc_sheet): grey / taupe carpet tile over the old parquet, 2x4 troffers in
+# the acoustic ceiling, cream walls with teal and wood accents; canted iDesk inside the west (foyer) door (PLAN)
+mat_noise('CarpetTaupe', (0.36, 0.33, 0.30), (0.27, 0.25, 0.23), scale=35.0, rough=0.95)
+mat_plain('Teal', (0.04, 0.27, 0.28), rough=0.6)
+box('HSSE', 'CarpetTaupe', -57.05, 4.0, -27.55, 6.79, Z1 - 0.004, Z1 + 0.003)
+for i in range(17):
+    for j in range(11):
+        cx, cy = -55.3 + 3.55 * i, -25.9 + 3.05 * j
+        if math.hypot(cx - RCX, cy - RCY) > 6.2 and not (-44.2 < cx < -29.0 and cy < -17.9):
+            box('Lights', 'LightPanel', cx - 0.6, cx + 0.6, cy - 0.3, cy + 0.3, 4.48, 4.5)
+for u0, u1 in ((-57.05, -52.0), (-50.4, -43.7), (-29.5, -24.0), (-22.0, -6.0), (-4.0, 3.92)):
+    lining('X', -27.55, 1, u0, u1, Z1, 4.48, 'PlasterCream', group='HSSE')         # south wall, cream
+for y0, y1 in ((-24.0, -19.0), (-6.0, -1.5)):
+    lining('Y', 3.925, -1, y0, y1, Z1 + 0.9, 3.6, 'Teal', t=0.03, group='HSSE')     # teal accent panels
+for x0 in (-50.0, -40.0, -30.0):
+    lining('X', 6.59, -1, x0, x0 + 4.0, Z1 + 0.9, 3.6, 'Teal', t=0.03, group='HSSE')
+obox('HSSE', 'WoodPanel', -53.4, -1.2, Z1, Z1 + 1.05, 0.45, 2.4, PI / 6)            # canted iDesk
+obox('HSSE', 'TableTop', -53.4, -1.2, Z1 + 1.05, Z1 + 1.09, 0.5, 2.45, PI / 6)
+obox('HSSE', 'Teal', -53.4 - 0.47 * math.cos(PI / 6), -1.2 - 0.47 * math.sin(PI / 6), Z1 + 0.1, Z1 + 0.95,
+     0.02, 2.3, PI / 6)
 
 # Ringel Gallery: diamond off the corridor (S vertex at the corridor door X -36.6), first-pass gallery objects
 RG = [(-36.6, -27.55), (-29.5, -22.975), (-36.6, -18.4), (-43.7, -22.975)]
@@ -1778,6 +1802,9 @@ fit('Ringel_Wall_North', -40.15, -33.05, -20.75, -20.65, Z1, 1.9)               
 fit('Ringel_Wall_East', -36.65, -36.55, -25.0, -21.0, Z1, 1.9)
 fit('Ringel_Floor_Terrazzo', -40.15, -33.05, -25.26, -20.69, Z1, Z1 + 0.01)
 fit('Ringel_Ceiling', -40.15, -33.05, -25.26, -20.69, 4.40, 4.45)
+mat_brick('OakStrip', (0.66, 0.50, 0.33), (0.47, 0.34, 0.21), bw=1.2, rh=0.075, ms=0.003, var=0.10, rough=0.4,
+          along='floor', bump=False)
+prism('Ringel', 'OakStrip', RG, Z1 + 0.004, Z1 + 0.016)       # narrow-strip oak floor (PHOTO ringel_gallery_pyp6)
 for i, (px, py) in enumerate(((-39.6, -22.9), (-33.6, -22.9), (-36.6, -19.9), (-38.6, -25.3))):
     ped = bpy.data.objects.get('Ringel_Pedestal_%d' % (i + 1))
     if ped is None:
@@ -1889,47 +1916,60 @@ for xx in (43.5, 46.5):
     sofa(xx, -44.9, 'N', l=2.2)
 
 # ----------------------------------------------------------------------------
-# 23. Theatre (THEATRE rects): raked rows stepping down to a stage at the north wall, faceted wood ceiling
-#     (PHOTO wa_theater); single storey: a second-floor meeting room sits directly above it (PLAN
-#     pmu_plan_second; the third-floor plan marks this zone OPEN, so that room rises to the 10.2 ceiling);
-#     pre-event lobby with herringbone stone floor (PHOTO wa_theater_preevent); lounge
+# 23. Theatre (THEATRE rects; interior_layout.md section 2, PLAN pmu_plan_first, PHOTO wa_theater): faces WEST.
+#     The audience enters at the rear (east) cross-aisle through the pre-event lobby doors and faces the wide
+#     16:9 screen on the west wall; nine tiered rows step down E->W (+1.1 -> ~+0.2), 20 dark taupe seats per
+#     row, sloped accessible ramp along the north wall with a black pipe rail (audience's right); matte black
+#     screen wall over a ~1.1 m oak wainscot; angled oak side panels with 5 vertical LED coves; matte black open
+#     plenum with faceted warm-wood clouds and round downlights. Single storey under Meeting Room 278 (+5.2
+#     slab; pmu_plan_third marks 278 OPEN, so it rises to the 10.2 ceiling). Pre-event lobby with herringbone
+#     stone floor (PHOTO wa_theater_preevent); lounge. Row depth, step heights and cloud layout are estimates.
 # ----------------------------------------------------------------------------
 TX0, TX1 = 12.35, 29.9
-box('Theatre', 'PlasterWhite', 12.20, 12.36, -19.1, -4.0, 0.0, 10.2)               # side walls (full height)
-box('Theatre', 'PlasterWhite', 29.75, 30.05, -19.1, -4.0, 0.0, 10.2)
-box('Theatre', 'PlasterWhite', TX0, TX1, -4.45, -4.0, 0.0, 10.2)                    # stage wall
-for x0, x1 in ((12.36, 12.40), (29.71, 29.75)):
-    box('Theatre', 'WoodPanel', x0, x1, -19.1, -4.45, 0.0, 3.2)
-box('Theatre', 'CarpetGrey', TX0, TX1, -19.1, -17.6, 0.0, Z1)                      # rear cross-aisle at the doors
-TR = [(-17.6 + 0.95 * k, Z1 - 0.08 * (k + 1)) for k in range(12)]
-for y0, z in TR:
-    box('Theatre', 'CarpetGrey', TX0, TX1, y0, y0 + 0.95, 0.0, z)
-YF = TR[-1][0] + 0.95
-box('Theatre', 'CarpetGrey', TX0, TX1, YF, -5.4, 0.0, 0.10)
-box('Theatre', 'StageWood', TX0, TX1, -5.4, -4.45, 0.0, 0.70)
-box('Theatre', 'Whiteboard', 15.5, 26.8, -4.47, -4.45, 1.55, 3.95)                  # projection screen
-box('Theatre', 'WoodPanel', 26.0, 26.8, -5.2, -4.7, 0.70, 1.75)                     # lectern
+TY0, TY1 = -19.1, -4.45                                                            # room between S and N walls
+mat_plain('TaupeSeat', (0.19, 0.15, 0.12), rough=0.85)
+box('Theatre', 'PlasterWhite', 12.20, 12.36, -19.1, -4.0, 0.0, 10.2)               # screen (west) wall
+box('Theatre', 'PlasterWhite', 29.75, 30.05, -19.1, -4.0, 0.0, 10.2)               # rear (east) wall
+box('Theatre', 'PlasterWhite', TX0, TX1, -4.45, -4.0, 0.0, 10.2)                    # north wall
+box('Theatre', 'CarpetGrey', 26.9, 29.75, TY0, TY1, 0.0, Z1)                       # rear cross-aisle at the doors
+T_DZ = (Z1 - 0.15) / 10.0
+T_ROWS = [(26.9 - 1.0 * (k + 1), Z1 - T_DZ * (k + 1)) for k in range(9)]            # (x0 of the tread, top)
+for x0, z in T_ROWS:
+    box('Theatre', 'CarpetGrey', x0, x0 + 1.0, TY0, -6.0, 0.0, z)
+box('Theatre', 'CarpetGrey', 12.36, T_ROWS[-1][0], TY0, TY1, 0.0, 0.15)              # front floor
+ramp(T_ROWS[-1][0], 26.9, -6.0, TY1, 0.15, Z1, 'x', rails=(True, False), group='Theatre', mat='CarpetGrey')
+lining('Y', 12.36, 1, TY0, TY1, 0.0, 1.25, 'WoodPanel', t=0.04, group='Theatre')     # oak wainscot
+lining('Y', 12.36, 1, TY0, TY1, 1.25, 4.87, 'BlackMatte', t=0.03, group='Theatre')   # black screen wall
+box('Theatre', 'Whiteboard', 12.39, 12.42, -14.62, -8.93, 1.4, 4.6)                 # 16:9 projection screen
+lining('Y', 29.75, -1, TY0, TY1, 0.0, 4.87, 'BlackMatte', t=0.03, group='Theatre')   # rear wall (projection)
+box('Theatre', 'WoodPanel', 13.3, 13.9, -17.6, -16.8, 0.15, 1.25)                   # lectern (E)
+box('Theatre', 'TableTop', 13.25, 13.95, -17.65, -16.75, 1.25, 1.29)
+for wf, sgn in ((TY0, 1), (TY1, -1)):                                              # side walls (N and S)
+    lining('X', wf, sgn, 12.4, 29.75, 0.0, 1.2, 'WoodPanel', t=0.04, group='Theatre')
+    lining('X', wf, sgn, 12.4, 29.75, 1.2, 4.87, 'BlackMatte', t=0.02, group='Theatre')
+    for i in range(6):                                                             # angled oak panels
+        xc = 14.4 + 2.5 * i
+        obox('Theatre', 'WoodPanel', xc, wf + sgn * 0.22, 1.3, 4.4, 1.12, 0.03, sgn * 0.12)
+        if i < 5:                                                                  # 5 vertical LED coves
+            box('Lights', 'CoveGlow', xc + 1.21, xc + 1.29, min(wf, wf + sgn * 0.12),
+                max(wf, wf + sgn * 0.12), 1.4, 4.3)
 nts = 0
-for y0, z in TR:
-    for j in range(30):
-        xx = 13.0 + 0.56 * j
-        if xx > 29.2 or abs(xx - 17.6) < 0.6 or abs(xx - 24.6) < 0.6:
-            continue
-        seat_geo(xx, y0 + 0.55, z, PI / 2, 'TheatreSeats')
+for x0, z in T_ROWS:                                                               # 9 rows x 20 seats, facing west
+    for j in range(20):
+        seat_geo(x0 + 0.45, -17.57 + 0.56 * j, z, PI, 'TheatreSeats', smat='TaupeSeat')
         nts += 1
 REP['theatre_seats'] = nts
-slab(THEATRE, Z2, fmat='CarpetGrey', cmat='PlasterWhite')                         # floor of the room above
-for i in range(8):                                                                 # folded wood ceiling under it
-    y0 = -18.9 + 1.8 * i
-    y1 = y0 + 1.7
-    za, zb = (4.25, 4.75) if i % 2 == 0 else (4.75, 4.25)
-    pb = [(TX0 + 0.3, y0, za), (TX1 - 0.3, y0, za), (TX1 - 0.3, y1, zb), (TX0 + 0.3, y1, zb)]
-    poly_solid('Theatre', 'WoodPanel', pb, [(x, y, z + 0.06) for x, y, z in pb])
-    if i < 7:                                                                      # light slot in each fold gap
-        box('Lights', 'LightPanel', TX0 + 1.0, TX1 - 1.0, y1 + 0.02, y1 + 0.08, zb + 0.07, zb + 0.10)
-    zc = 0.5 * (za + zb)
-    for xx in (15.0, 18.6, 22.2, 25.8, 28.6):                                       # recessed downlights
-        cyl('Lights', 'Downlight', xx, 0.5 * (y0 + y1), 0.14, 0.14, zc - 0.05, zc + 0.02, seg=12)
+slab(THEATRE, Z2, fmat='CarpetGrey', cmat='BlackMatte')                           # 278 floor; black plenum
+for i in range(4):                                                                 # faceted wood clouds
+    for j in range(3):
+        xc, yc = 15.2 + 3.6 * i, -16.6 + 4.6 * j
+        za, zb = (4.05, 4.35) if (i + j) % 2 == 0 else (4.35, 4.05)
+        pb = [(xc - 1.5, yc, za), (xc, yc - 1.9, 0.5 * (za + zb)), (xc + 1.5, yc, zb),
+              (xc, yc + 1.9, 0.5 * (za + zb))]
+        poly_solid('Theatre', 'WoodPanel', pb, [(x, y, z + 0.05) for x, y, z in pb])
+for i in range(5):                                                                 # round downlight cans
+    for j in range(4):
+        cyl('Lights', 'Downlight', 13.4 + 3.6 * i, -18.9 + 4.6 * j + 0.15, 0.13, 0.13, 4.72, 4.87, seg=12)
 # second-floor meeting room over the theatre (open to the 10.2 ceiling): banquet / conference set-up
 for yc in (-16.2, -11.7, -7.2):
     for xc in (16.2, 21.1, 26.0):
@@ -2001,7 +2041,7 @@ def rooms_row(zf, zc, rm, cw, xs, south):
 
 
 def south2(x):
-    return -46.15 if x <= 25.15 else (-45.1 if x <= 40.15 else -45.85)
+    return south3(x)
 
 
 def south3(x):
@@ -2009,21 +2049,31 @@ def south3(x):
 
 
 # second floor: eight per-bay meeting rooms (X -28.95..25.1) and three larger rooms (X 25.1..59.95)
-ptn('X', CW2, -28.95, 59.95, Z2, ZC2, [dr(b - 1.7, Z2) for b in BAYX[1:]] + [dr(34.4, Z2), dr(44.1, Z2),
+ptn('X', CW2, -28.95, 59.95, Z2, ZC2, [dr(b - 1.7, Z2) for b in BAYX[1:]] + [dr(38.4, Z2), dr(44.6, Z2),
                                                                            dr(58.2, Z2)], group='Rooms2')
-rooms_row(Z2, ZC2, 'Rooms2', CW2, BAYX[1:] + [35.8, 45.5], south2)
+rooms_row(Z2, ZC2, 'Rooms2', CW2, BAYX[1:] + [40.0, 46.8], south2)       # 206 | 204 | 202 (PLAN)
 for xa, xb in zip(BAYX[:-1], BAYX[1:]):
     cx = 0.5 * (xa + xb)
     table_set(cx, -39.0, Z2, 'y', n=5, l=6.0, w=1.4, group='Rooms2')
     box('Rooms2', 'Whiteboard', xb - 0.08, xb - 0.06, -37.0, -33.0, Z2 + 0.9, Z2 + 2.1)
     troffers(xa + 0.4, xb - 0.4, -45.8, CW2 - 0.3, ZC2, sx=3.0, sy=3.0)
-for xa, xb, ys in ((25.1, 35.8, -45.1), (35.8, 45.5, -45.1), (45.5, 59.95, -45.85)):
+for xa, xb, ys in ((25.1, 40.0, -49.15), (40.0, 46.8, -45.85), (46.8, 59.95, -45.85)):
     n_t = 1 if xb - xa < 12 else 2
     for k in range(n_t):
-        table_set(xa + (xb - xa) * (k + 0.5) / n_t, -38.4, Z2, 'y', n=6, l=7.0, w=1.6, group='Rooms2')
+        table_set(xa + (xb - xa) * (k + 0.5) / n_t, -39.5, Z2, 'y', n=6, l=7.0, w=1.6, group='Rooms2')
     troffers(xa + 0.4, xb - 0.4, ys + 0.4, CW2 - 0.3, ZC2, sx=3.2, sy=3.0)
-table_set(-36.0, -38.0, Z2, 'y', n=4, l=4.8, w=1.4, group='Rooms2')                 # SW pavilion room
-troffers(-42.7, -29.2, -45.2, CW2 - 0.3, ZC2, sx=3.2, sy=3.0)
+# 226 Work Room / Storage in the SW pavilion, south of the stair cores 2S04 / 2S05 (PLAN; fit-out E)
+rooms_row(Z2, ZC2, 'Rooms2', CW2, [-37.95, -33.95], lambda x: -38.2)
+ptn('X', CW2, -42.95, -28.95, Z2, ZC2, [dr(-41.2, Z2), dr(-36.95, Z2, 2.0), dr(-31.4, Z2)], group='Rooms2')
+ptn('X', -38.2, -42.95, -28.95, Z2, ZC2, [dr(-36.7, Z2, 1.5)], group='Rooms2')
+ptn('Y', -28.95, -46.15, CW2 - 0.075, Z2, ZC2, group='Rooms2')
+for xc in (-39.4, -32.6):
+    box('Rooms2', 'TableTop', xc - 1.6, xc + 1.6, -45.6, -44.4, Z2 + 0.88, Z2 + 0.92)   # work tables
+    box('Rooms2', 'SteelBlack', xc - 1.5, xc + 1.5, -45.5, -44.5, Z2, Z2 + 0.88)
+for y0 in (-48.9, -41.0):
+    box('Rooms2', 'Shelf', -42.85, -42.25, y0, y0 + 2.6, Z2, Z2 + 2.2)                  # storage shelving
+box('Rooms2', 'Shelf', -42.0, -36.0, -38.75, -38.3, Z2, Z2 + 2.0)
+troffers(-42.7, -29.2, -49.2, -38.5, ZC2, sx=3.2, sy=3.0)
 troffers(-42.7, 59.8, CW2 + 0.3, -28.0, ZC2, sx=3.4, sy=2.6)                         # corridor
 ptn('X', -27.775, -42.95, 11.9, Z2, ZC2, [dr(-37.0, Z2, 2.0), dr(-21.5, Z2), dr(-6.0, Z2, 2.0), dr(8.0, Z2)],
     t=0.45, mat='PlasterWhite', group='Rooms2')                                     # library south wall
@@ -2039,10 +2089,22 @@ ptn('X', CW3, -42.95, 59.95, Z3, ZC3, [dr(-41.2, Z3), dr(-37.45, Z3, 3.0), dr(-3
 rooms_row(Z3, ZC3, 'Rooms3', CW3, [-37.95, -33.95], lambda x: -38.2)                # stair cores
 ptn('X', -38.2, -42.95, -28.95, Z3, ZC3, [dr(-36.7, Z3, 1.5)], group='Rooms3')       # Trustees room north wall
 ptn('Y', -28.95, -46.15, CW3 - 0.075, Z3, ZC3, group='Rooms3')
-lining('X', -38.275, -1, -42.9, -29.03, Z3, Z3 + 2.8, 'WoodPanel')
-lining('Y', -29.025, -1, -46.1, -38.3, Z3, Z3 + 2.8, 'WoodPanel')
+# STEW 326 (PHOTO bot_stew326_trustees_2024): grey / taupe linear carpet tile, smooth off-white walls (no full
+# panelling), medium-brown cherry / walnut podium and cabinetry with the gold Purdue seal
+mat_wave('CarpetLinear', (0.36, 0.34, 0.32), (0.27, 0.26, 0.25), scale=4.0, axis='x', rough=0.95, bump=0.1)
+mat_plain('Cherry', (0.30, 0.14, 0.07), rough=0.4)
+box('Rooms3', 'CarpetLinear', -42.95, -28.95, -49.51, -38.2, Z3, Z3 + 0.006)
+lining('X', -38.275, -1, -42.9, -29.03, Z3, ZC3, 'PlasterCream')
+lining('Y', -29.025, -1, -46.1, -38.3, Z3, ZC3, 'PlasterCream')
 table_set(-35.95, -43.9, Z3, 'x', n=8, l=9.0, w=2.2, group='Rooms3')                 # boardroom table
-box('Rooms3', 'Screen', -38.0, -34.0, -38.31, -38.295, Z3 + 1.0, Z3 + 2.6)
+box('Rooms3', 'Cherry', -40.6, -31.3, -38.75, -38.3, Z3, Z3 + 0.95)                 # cabinetry / credenza
+box('Rooms3', 'Cherry', -40.65, -31.25, -38.8, -38.28, Z3 + 0.95, Z3 + 0.99)
+box('Rooms3', 'Cherry', -42.3, -41.5, -44.6, -43.2, Z3, Z3 + 1.15)                  # podium
+box('Rooms3', 'Screen', -38.0, -34.0, -38.31, -38.295, Z3 + 1.25, Z3 + 2.75)
+poly_solid('Rooms3', 'GoldWall', [(-32.2 + 0.45 * math.cos(2 * PI * k / 20), -38.32,
+                                   Z3 + 1.95 + 0.45 * math.sin(2 * PI * k / 20)) for k in range(20)],
+           [(-32.2 + 0.45 * math.cos(2 * PI * k / 20), -38.34,
+             Z3 + 1.95 + 0.45 * math.sin(2 * PI * k / 20)) for k in range(20)])          # Purdue seal (disc)
 troffers(-42.6, -29.3, -49.2, -38.5, ZC3, sx=3.4, sy=2.8)
 ptn('Y', -9.7, -46.15, CW3 - 0.075, Z3, ZC3, t=0.12, mat='WoodPanel', group='Rooms3')   # operable partition
 for xa, xb in ((-28.875, -9.76), (-9.64, 11.1)):                                    # classrooms
