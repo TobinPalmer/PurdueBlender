@@ -13,9 +13,9 @@
     ],
     "checked_revision": "r00"
   },
-  "phase": "building",
-  "current_revision": null,
-  "current_asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
   "baseline": {
     "asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
     "first_pass_grade": "8.5/10 (audit/american_railway/independent_review.md)",
@@ -40,5 +40,5 @@
   "acceptance_threshold": 9.5,
   "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
   "blockers": [],
-  "updated_at": "2026-12-07T08:34:14Z"
+  "updated_at": "2026-12-07T10:35:00Z"
 }

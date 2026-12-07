@@ -320,9 +320,9 @@
    "face": "SW",
    "kind": "door1",
    "uc": 4.141058039063428,
-   "w": 1.0,
-   "zb": 0.18,
-   "zt": 2.38
+   "w": 0.98,
+   "zb": 0.08,
+   "zt": 2.36
   },
   {
    "face": "NE",
@@ -347,10 +347,10 @@
   "openings_cut": 34
  },
  "lettering": {
-  "tablet_text_height": 0.1644518408268207,
-  "tablet_text_width": 4.95,
-  "date_height": 0.1270561621127321,
-  "date_width": 0.32
+  "tablet_text_height": 0.23,
+  "tablet_text_width": 5.2,
+  "date_height": 0.14,
+  "date_width": 0.27
  },
  "slabs_remeshed": {
   "RAIL_Interior_Ground_Floor": {
@@ -391,12 +391,12 @@
  ],
  "pendant_cords": 8,
  "asset_path": "modular/buildings/american_railway_building.blend",
- "asset_sha256": "1e4150833241bdb78c74514c400bef7495a10940211db50e420b54416a08583f",
- "size_bytes": 538362,
- "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\american_railway_building\\assets\\r01_1e4150833241.blend",
- "objects_in_collection": 306,
+ "asset_sha256": "fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c",
+ "size_bytes": 547744,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\american_railway_building\\assets\\r01_fbd1abc7cfc2.blend",
+ "objects_in_collection": 308,
  "new_exterior_objects": [
-  "RAILX_Base_Stoop",
+  "RAILX_Base_Strip",
   "RAILX_Date_1926",
   "RAILX_Equipment_Yard_Estimate",
   "RAILX_Glazing",
@@ -405,13 +405,15 @@
   "RAILX_Pendant_Cords",
   "RAILX_Roof_Membrane_Vents",
   "RAILX_Rowlock_Arch_Rings",
+  "RAILX_SW_Arch_Curtain",
+  "RAILX_SW_Stoop_Mat",
   "RAILX_Shell_Brick",
   "RAILX_Soldier_Lintels",
   "RAILX_Tablet_Inscription",
   "RAILX_Upper_Ceiling",
   "RAILX_Window_Door_Frames"
  ],
- "meshes": 305,
+ "meshes": 307,
  "materials": [
   "RAIL | blue gray glazing",
   "RAIL | charcoal furnishings",
@@ -430,9 +432,11 @@
   "RAIL2 | Brick unit B",
   "RAIL2 | Brick unit C",
   "RAIL2 | Concrete",
+  "RAIL2 | Curtain sheer white",
   "RAIL2 | Door mat",
   "RAIL2 | Fence dark bronze",
   "RAIL2 | Frame dark bronze",
+  "RAIL2 | Glass clear",
   "RAIL2 | Glass clear dark",
   "RAIL2 | Glass film pale green",
   "RAIL2 | Glass frosted mint",
@@ -449,8 +453,8 @@
  "images": [],
  "world_bounds": {
   "min": [
-   -10.482768058776855,
-   -9.918231010437012,
+   -9.948731422424316,
+   -9.563360214233398,
    0.0
   ],
   "max": [

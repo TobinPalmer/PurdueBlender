@@ -30,8 +30,18 @@
       "id": "V03",
       "source": "S03 Emergency Preparedness photo (current)",
       "faces": ["SW", "SE"],
-      "status": "approximate; refine by matching renders",
-      "camera": {"location_local_m": "about 9-12 m southwest of corner C (roughly local (-14, -14)), height about 1.6 m", "view": "toward corner C; SW face fills the left half, SE face recedes to the east corner on the right; 3:2 frame"}
+      "status": "fitted v2 (research_s03_fit.json, tools/fit_s03b.py): 14 SW window corners + 8 SE vertical edges (SE window jambs and corner C), rms 3.04 px (SW points 4.55 px); radial k1 diagnostic 0.02 (negligible), so pinhole; the v1 SW-only fit (rms 4.07 px, SE face too foreshortened) is kept as research_s03_fit_v1.json; matched renders by tools/render_matched.py (view s03_emergency), refreshed for r01 by tools/s03_refresh.py",
+      "camera": {
+        "location_local_m": [-7.832, -17.383, 1.360],
+        "location_building_frame_m": [-16.29, -8.26],
+        "note": "about 8.4 m out from the SW face, level with u = 12.4 m along it (about 4.1 m right of corner C as seen); looks up about 11.7 deg",
+        "compass_bearing_deg": 18.74,
+        "math_heading_deg": 71.26,
+        "blender_rotation_deg": [101.66, 0.22, -18.74],
+        "focal_mm_36mm_sensor": 29.30,
+        "render_size": [1396, 930]
+      },
+      "use": "SW face heights and details (tablet, 1926 block, impost blocks, keystone, door surround, lights, card reader, stoop), SE face window spacing and foreshortening, brick colour calibration; v2 back-projections of cornice-level features run about 0.075 m low against S05, so S03 is used for centring and proportion and S05 for absolute heights"
     },
     {
       "id": "V04",
