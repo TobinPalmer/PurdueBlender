@@ -232,8 +232,8 @@ def main():
         if ob.type != 'MESH':
             continue
         nmesh += 1
-        for c in ob.bound_box:
-            w = ob.matrix_world @ Vector(c)
+        for v in ob.data.vertices:          # (ob.bound_box can be stale after data.transform)
+            w = ob.matrix_world @ v.co
             lo = Vector(map(min, lo, w))
             hi = Vector(map(max, hi, w))
     print(f'OBJECTS {len(A.col.all_objects)} meshes {nmesh}')

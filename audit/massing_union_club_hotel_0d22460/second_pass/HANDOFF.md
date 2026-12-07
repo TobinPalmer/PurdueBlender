@@ -32,3 +32,13 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
 2. r02: narrow the porte-cochere to the GIS ring (6.63 m), re-fit lanterns, check D/F bay widths,
    C link per photos, apply review findings; refit matched cameras (marr02, marr01).
 3. Build, fresh-open, post-build check, snapshot, render, sheets, commit, new primary review.
+
+
+## Paused 2026-12-07T15:12Z (laptop restart, coordinator PAUSE REQUEST)
+
+- Where I stopped: r01 (asset SHA 38af9560ffef..., commit 49373e7) is under primary review. r02 work in progress: builder sources were committed in b14cb67. This commit adds the main-builder bounds-report fix (it iterates mesh vertices because the stale bound_box gave misleading BOUNDS) and tools/cmp_overlay.py.
+- Partial / untrusted outputs:
+  - Reviewer folder `review_r01/` is untracked and partial, with no result.json. The reviewer saved notes in `review_r01/partial_notes_r01.md`. Resume reviewer conversation id `4a30fdfa-f1ef-4e6c-a229-9a2d5d573124`. If it cannot resume, start a fresh independent reviewer on SHA 38af9560....
+  - The LiDAR D-bay probe (lidar_probe.py 19.5 24.5 6 15 0.35) printed only its header row with no grid rows. Re-run it with corrected x/y ranges before changing the D-bay width.
+  - `cache/.../assets/wip_r02b.blend` is a complete scratch WIP build (not the asset). Its printed BOUNDS were a reporting artifact, now fixed.
+- Re-run first: resume the r01 reviewer. Then apply the pending r02 edits (limp flags, lettering and lantern sizes, vestibule entrance, EPart windows, D-bay kneelers and dentils), rebuild to a cache wip, match_render, then build r02.
