@@ -1,0 +1,77 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\brown_laboratory_of_chemistry.blend",
+  "asset_sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
+  "expected_collection": "Asset_brown_laboratory_of_chemistry",
+  "collection_found": true,
+  "object_count": 175,
+  "mesh_objects": [
+    {
+      "name": "BRWN_Exterior_Main",
+      "verts": 48088,
+      "faces": 36030
+    },
+    {
+      "name": "BRWN_Exterior_Bridge_Roof",
+      "verts": 10496,
+      "faces": 7392
+    },
+    {
+      "name": "BRWN_Interior_Core",
+      "verts": 10480,
+      "faces": 7656
+    },
+    {
+      "name": "BRWN_Interior_Rooms",
+      "verts": 390496,
+      "faces": 255738
+    }
+  ],
+  "light_count": 170,
+  "other_objects": [
+    {
+      "name": "AssetRoot_brown_laboratory_of_chemistry",
+      "type": "EMPTY"
+    }
+  ],
+  "leaked_objects": [],
+  "total_verts": 459560,
+  "total_faces": 306816,
+  "bounds_min": [
+    -56.1502,
+    -19.7553,
+    0.0
+  ],
+  "bounds_max": [
+    58.2663,
+    19.7068,
+    24.08
+  ],
+  "size_m": [
+    114.4165,
+    39.4621,
+    24.08
+  ],
+  "gis_vertex_count": 56,
+  "max_gis_error_m": 0.1356,
+  "mean_gis_error_m": 0.0422,
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 697,
+  "same_normal_coplanar_top": {
+    "BRWN_Interior_Rooms:BRWN_Int_CMU_Wall vs BRWN_Interior_Rooms:BRWN_Int_CMU_Wall": 374,
+    "BRWN_Exterior_Main:BRWN_Int_CMU_Wall vs BRWN_Exterior_Main:BRWN_Int_CMU_Wall": 53,
+    "BRWN_Interior_Rooms:BRWN_Int_Plaster vs BRWN_Interior_Rooms:BRWN_Int_Plaster": 50,
+    "BRWN_Exterior_Main:BRWN_Brick_Exterior vs BRWN_Exterior_Main:BRWN_Brick_Exterior": 44,
+    "BRWN_Interior_Core:BRWN_Corridor_Terrazzo vs BRWN_Interior_Core:BRWN_Corridor_Terrazzo": 40,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete vs BRWN_Exterior_Bridge_Roof:BRWN_Precast_Concrete": 32,
+    "BRWN_Interior_Core:BRWN_Acoustic_Ceiling vs BRWN_Interior_Core:BRWN_Acoustic_Ceiling": 28,
+    "BRWN_Exterior_Bridge_Roof:BRWN_Int_Plaster vs BRWN_Exterior_Bridge_Roof:BRWN_Int_Plaster": 28,
+    "BRWN_Exterior_Main:BRWN_Precast_Concrete vs BRWN_Exterior_Main:BRWN_Precast_Concrete": 16,
+    "BRWN_Exterior_Main:BRWN_Dark_Bronze vs BRWN_Exterior_Main:BRWN_Dark_Bronze": 14,
+    "BRWN_Interior_Core:BRWN_Int_CMU_Wall vs BRWN_Interior_Core:BRWN_Int_CMU_Wall": 12,
+    "BRWN_Exterior_Main:BRWN_Concrete_Base vs BRWN_Exterior_Main:BRWN_Concrete_Base": 6
+  },
+  "diff_material_coplanar_total": 0,
+  "diff_material_zfight_samples": []
+}

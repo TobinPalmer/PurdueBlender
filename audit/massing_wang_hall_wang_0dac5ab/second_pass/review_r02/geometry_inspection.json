@@ -1,0 +1,738 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_wang_hall_wang_0dac5ab.blend",
+  "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
+  "expected_collection": "Asset_massing_wang_hall_wang_0dac5ab",
+  "collection_found": true,
+  "object_count": 133,
+  "mesh_count": 110,
+  "light_count": 23,
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 648814,
+  "total_faces": 165053,
+  "bounds_min": [
+    -46.6833,
+    -49.9616,
+    0.0
+  ],
+  "bounds_max": [
+    46.5709,
+    50.0287,
+    25.23
+  ],
+  "size_m": [
+    93.2542,
+    99.9903,
+    25.23
+  ],
+  "packed_images": [
+    "WANG_Mondrian_Tile_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 5292,
+  "same_normal_coplanar_top": {
+    "WANG_ExtTrim_DarkBronze:WANG_DarkBronze vs WANG_ExtTrim_DarkBronze:WANG_DarkBronze": 1262,
+    "WANG_ExtTrim_Limestone:WANG_Limestone vs WANG_ExtTrim_Limestone:WANG_Limestone": 730,
+    "WANG_IntWall_WhiteWall:WANG_WhiteWall vs WANG_IntWall_WhiteWall:WANG_WhiteWall": 409,
+    "WANG_ExtWall_Brick:WANG_Brick vs WANG_ExtWall_Brick:WANG_Brick": 389,
+    "WANG_IntWall_FrostedMint:WANG_FrostedMint vs WANG_IntWall_FrostedMint:WANG_FrostedMint": 360,
+    "WANG_IntCore_WhiteWall:WANG_WhiteWall vs WANG_IntCore_WhiteWall:WANG_WhiteWall": 324,
+    "WANG_ExtTrim_Glass:WANG_Glass vs WANG_ExtTrim_Glass:WANG_Glass": 172,
+    "WANG_IntWall_IntGlass:WANG_IntGlass vs WANG_IntWall_IntGlass:WANG_IntGlass": 166,
+    "WANG_IntStair_WhiteWall:WANG_WhiteWall vs WANG_IntStair_WhiteWall:WANG_WhiteWall": 106,
+    "WANG_IntWall_SilverAlum:WANG_SilverAlum vs WANG_IntWall_SilverAlum:WANG_SilverAlum": 74,
+    "WANG_IntWall_PureWhite:WANG_PureWhite vs WANG_IntWall_PureWhite:WANG_PureWhite": 72,
+    "WANG_IntFurn_PurdueGold:WANG_PurdueGold vs WANG_IntFurn_RoyalBlue:WANG_RoyalBlue": 57,
+    "WANG_IntFurn_DeepNavy:WANG_DeepNavy vs WANG_IntFurn_PurdueGold:WANG_PurdueGold": 47,
+    "WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel vs WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel": 42,
+    "WANG_IntCore_CharcoalSteel:WANG_CharcoalSteel vs WANG_IntCore_CharcoalSteel:WANG_CharcoalSteel": 40,
+    "WANG_IntFurn_DeepNavy:WANG_DeepNavy vs WANG_IntFurn_RoyalBlue:WANG_RoyalBlue": 39,
+    "WANG_IntFurn_WhiteDesk:WANG_WhiteDesk vs WANG_IntFurn_WhiteDesk:WANG_WhiteDesk": 38,
+    "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal vs WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal": 37,
+    "WANG_IntFurn_PurdueGold:WANG_PurdueGold vs WANG_IntFurn_RedSoffit:WANG_RedSoffit": 37,
+    "WANG_IntFurn_DeepNavy:WANG_DeepNavy vs WANG_IntFurn_RedSoffit:WANG_RedSoffit": 36,
+    "WANG_IntFurn_DeepNavy:WANG_DeepNavy vs WANG_IntFurn_WhiteDesk:WANG_WhiteDesk": 36,
+    "WANG_IntFurn_RoyalBlue:WANG_RoyalBlue vs WANG_IntFurn_WhiteDesk:WANG_WhiteDesk": 36,
+    "WANG_IntFurn_PurdueGold:WANG_PurdueGold vs WANG_IntFurn_WhiteDesk:WANG_WhiteDesk": 36,
+    "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile vs WANG_IntWall_WhiteWall:WANG_WhiteWall": 35,
+    "WANG_IntFurn_RedSoffit:WANG_RedSoffit vs WANG_IntFurn_RoyalBlue:WANG_RoyalBlue": 34
+  },
+  "diff_material_coplanar_total": 641,
+  "diff_material_zfight_samples": [
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntWall_WarmPlaster:WANG_WarmPlaster",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.621,
+        1.455
+      ],
+      "center_a": [
+        -31.411,
+        16.194,
+        4.508
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 2e-05,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -33.215,
+        14.703,
+        6.274
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -27.227,
+        7.457,
+        6.274
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeil_TrofferLED:WANG_TrofferLED",
+      "plane_dist": 0.001,
+      "overlap": [
+        1.241,
+        0.124
+      ],
+      "center_a": [
+        -37.257,
+        37.324,
+        4.171
+      ]
+    },
+    {
+      "a": "WANG_IntFurn_Oak:WANG_Oak",
+      "b": "WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        13.012,
+        10.753
+      ],
+      "center_a": [
+        -29.224,
+        32.635,
+        5.475
+      ]
+    },
+    {
+      "a": "WANG_IntFurn_OakGrain:WANG_OakGrain",
+      "b": "WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.611,
+        0.419
+      ],
+      "center_a": [
+        -35.054,
+        36.425,
+        4.504
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeil_TrofferLED:WANG_TrofferLED",
+      "plane_dist": 0.001,
+      "overlap": [
+        0.526,
+        0.392
+      ],
+      "center_a": [
+        -7.926,
+        31.653,
+        4.171
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 4e-05,
+      "overlap": [
+        0.092,
+        0.076
+      ],
+      "center_a": [
+        8.95,
+        -36.318,
+        6.274
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeil_TrofferLED:WANG_TrofferLED",
+      "plane_dist": 0.001,
+      "overlap": [
+        0.685,
+        0.171
+      ],
+      "center_a": [
+        20.066,
+        -2.218,
+        4.171
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 1e-05,
+      "overlap": [
+        0.092,
+        0.076
+      ],
+      "center_a": [
+        30.138,
+        -14.644,
+        6.274
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_DarkBronze:WANG_DarkBronze",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.73,
+        2.254
+      ],
+      "center_a": [
+        42.745,
+        -36.327,
+        3.36
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_DarkBronze:WANG_DarkBronze",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.73,
+        2.254
+      ],
+      "center_a": [
+        42.745,
+        -36.327,
+        3.82
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.27,
+        0.223
+      ],
+      "center_a": [
+        -20.229,
+        -5.124,
+        18.022
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.602,
+        2.151
+      ],
+      "center_a": [
+        -14.73,
+        -10.898,
+        17.63
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.27,
+        0.223
+      ],
+      "center_a": [
+        17.216,
+        5.184,
+        18.022
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.602,
+        2.151
+      ],
+      "center_a": [
+        11.717,
+        10.959,
+        17.63
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.27,
+        0.223
+      ],
+      "center_a": [
+        -10.095,
+        -17.386,
+        18.022
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.602,
+        2.151
+      ],
+      "center_a": [
+        -14.73,
+        -10.898,
+        17.63
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.27,
+        0.223
+      ],
+      "center_a": [
+        7.082,
+        17.447,
+        18.022
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.602,
+        2.151
+      ],
+      "center_a": [
+        11.717,
+        10.959,
+        17.63
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_ChampagneMetal:WANG_ChampagneMetal",
+      "b": "WANG_ExtTrim_DarkBronze:WANG_DarkBronze",
+      "plane_dist": 0.0,
+      "overlap": [
+        20.283,
+        16.761
+      ],
+      "center_a": [
+        -14.638,
+        -10.523,
+        4.58
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 4e-05,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -21.086,
+        0.026,
+        6.274
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.067,
+        6.716
+      ],
+      "center_a": [
+        -15.1,
+        -11.204,
+        4.64
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_DarkBronze:WANG_DarkBronze",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.002,
+      "overlap": [
+        0.163,
+        0.132
+      ],
+      "center_a": [
+        -19.421,
+        -3.802,
+        3.411
+      ]
+    },
+    {
+      "a": "WANG_IntAtrium_Stainless:WANG_Stainless",
+      "b": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.981,
+        1.637
+      ],
+      "center_a": [
+        -9.735,
+        2.35,
+        5.605
+      ]
+    },
+    {
+      "a": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "b": "WANG_IntAtrium_Terrazzo:WANG_Terrazzo",
+      "plane_dist": 0.0,
+      "overlap": [
+        9.458,
+        7.816
+      ],
+      "center_a": [
+        -4.151,
+        5.2,
+        4.237
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_DarkBronze:WANG_DarkBronze",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.002,
+      "overlap": [
+        0.122,
+        0.103
+      ],
+      "center_a": [
+        5.632,
+        16.902,
+        3.411
+      ]
+    },
+    {
+      "a": "WANG_ExtTrim_Limestone:WANG_Limestone",
+      "b": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "plane_dist": 0.0,
+      "overlap": [
+        8.067,
+        6.716
+      ],
+      "center_a": [
+        12.087,
+        11.264,
+        4.64
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.00023,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -45.548,
+        29.627,
+        10.099
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.00023,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -45.548,
+        29.627,
+        10.099
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntFurn_Oak:WANG_Oak",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.36,
+        1.202
+      ],
+      "center_a": [
+        -41.776,
+        28.735,
+        8.358
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.00038,
+      "overlap": [
+        0.092,
+        0.076
+      ],
+      "center_a": [
+        -43.58,
+        27.245,
+        10.099
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.00013,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -39.49,
+        22.296,
+        10.099
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntCeilDeck_CeilingTile:WANG_CeilingTile",
+      "plane_dist": 0.00013,
+      "overlap": [
+        0.093,
+        0.076
+      ],
+      "center_a": [
+        -39.49,
+        22.296,
+        10.099
+      ]
+    },
+    {
+      "a": "WANG_IntWall_WhiteWall:WANG_WhiteWall",
+      "b": "WANG_IntFurn_Oak:WANG_Oak",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.36,
+        1.202
+      ],
+      "center_a": [
+        -37.686,
+        23.787,
+        8.358
+      ]
+    }
+  ],
+  "glazing_checked": 1008,
+  "blocked_glazing_count": 10,
+  "blocked_glazing_sample": [
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 58,
+      "mat": "WANG_IntGlass",
+      "area": 0.18,
+      "center": [
+        -30.951,
+        16.798,
+        6.06
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.082,
+      "hit_loc": [
+        -30.879,
+        16.711,
+        6.06
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 59,
+      "mat": "WANG_IntGlass",
+      "area": 0.18,
+      "center": [
+        -30.935,
+        16.779,
+        6.06
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.058,
+      "hit_loc": [
+        -30.879,
+        16.711,
+        6.06
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 62,
+      "mat": "WANG_IntGlass",
+      "area": 0.18,
+      "center": [
+        -23.144,
+        25.4,
+        6.06
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.212,
+      "hit_loc": [
+        -22.957,
+        25.555,
+        6.06
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 63,
+      "mat": "WANG_IntGlass",
+      "area": 0.18,
+      "center": [
+        -23.125,
+        25.416,
+        6.06
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.188,
+      "hit_loc": [
+        -22.957,
+        25.555,
+        6.06
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 68,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -15.962,
+        26.289,
+        6.2
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -15.877,
+        26.359,
+        6.2
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 69,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -15.943,
+        26.305,
+        6.2
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.055,
+      "hit_loc": [
+        -15.877,
+        26.359,
+        6.2
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 74,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -14.051,
+        23.977,
+        6.2
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -13.966,
+        24.047,
+        6.2
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 75,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -14.032,
+        23.993,
+        6.2
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.055,
+      "hit_loc": [
+        -13.966,
+        24.047,
+        6.2
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 80,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -12.267,
+        21.818,
+        6.2
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.08,
+      "hit_loc": [
+        -12.183,
+        21.888,
+        6.2
+      ]
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 81,
+      "mat": "WANG_IntGlass",
+      "area": 4.352,
+      "center": [
+        -12.248,
+        21.834,
+        6.2
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.055,
+      "hit_loc": [
+        -12.183,
+        21.888,
+        6.2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/baseline/massing_hampton_hall_of_civil_engineering_hamp_9715f0e_baseline.blend",
+  "asset_sha256": "8d8cd3cddc68253a5cec5448dcf8700ae041625f7af31980eafe7e64789dbacd",
+  "collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "object_count": 6,
+  "mesh_objects": 5,
+  "bounds_min": [
+    -142.18948364257812,
+    260.0310974121094,
+    0.0
+  ],
+  "bounds_max": [
+    -38.54063415527344,
+    370.4870300292969,
+    18.25
+  ],
+  "size_m": [
+    103.64884948730469,
+    110.4559326171875,
+    18.25
+  ],
+  "blender": "5.3.0"
+}

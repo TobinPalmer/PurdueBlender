@@ -1,0 +1,46 @@
+{
+  "asset_path": "modular/buildings/heine_pharmacy.blend",
+  "asset_sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+  "scene_name": "Scene",
+  "collection_found": true,
+  "collection_name": "Asset_heine_pharmacy",
+  "collection_objects": 13,
+  "scene_objects": 13,
+  "stray_objects": [],
+  "mesh_objects": 12,
+  "light_objects": 0,
+  "bad_lights": [],
+  "total_verts": 283488,
+  "total_faces": 164703,
+  "packed_images": [],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -36.45,
+    -34.146,
+    -0.25
+  ],
+  "bbox_max": [
+    36.296,
+    34.118,
+    23.35
+  ],
+  "bbox_size": [
+    72.746,
+    68.263,
+    23.6
+  ],
+  "vision_glass_faces_tested": 436,
+  "blocked_vision_glass_hits": 0,
+  "blocked_vision_samples": [],
+  "diff_mat_coplanar_overlaps": 5,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_overlap_samples": [
+    "RHPH_Exterior_Shell[RHPH_Precast_Limestone] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (-26.15,-22.56,4.88)",
+    "RHPH_Exterior_Shell[RHPH_Precast_Limestone] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (-29.44,-27.64,4.88)",
+    "RHPH_Exterior_Shell[RHPH_Precast_Limestone] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (-23.06,-32.72,4.88)",
+    "RHPH_Exterior_Shell[RHPH_Precast_Limestone] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (-3.79,-28.51,4.88)",
+    "RHPH_Exterior_Shell[RHPH_Precast_Limestone] vs RHPH_Exterior_InteriorLining[RHPH_Int_Plaster_Wall] @ (1.45,-20.96,4.88)"
+  ],
+  "same_overlap_samples": []
+}

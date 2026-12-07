@@ -1,0 +1,90 @@
+{
+  "building_id": "massing_pi_kappa_phi_50e4645",
+  "building_name": "Pi Kappa Phi (Omega Chapter House)",
+  "address": "330 N. Grant Street, West Lafayette, IN 47906",
+  "gis_fid": 799,
+  "retrieval_date": "2026-12-07",
+  "interior_evidence_notes": "Private residential fraternity chapter house (68-person occupancy per Tippecanoe County BZA-2225 Staff Report p.9; rebuilt post-1987 fire in 1928 Tudor style). Official chapter website (purduepikapps.com) confirms main Grant St entry foyer, formal Great Hall / Chapter Room, basement/lower-level dining & social/rec facilities, commercial kitchen, study spaces, and upper-floor brothers residential rooms & gang bathrooms.",
+  "sources": [
+    {
+      "id": "V1",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_2019.jpg",
+      "provider": "Pi Kappa Phi Omega Chapter (purduepikapps.com)",
+      "url": "https://purduepikapps.com/wp-content/uploads/2020/01/6898-front-of-house-5-19-1-1536x1025.jpg",
+      "source_date": "2019-05-22",
+      "retrieved": "2026-12-07",
+      "sha256": "5cb90c157147090dc4415757c9581368dc533696f9d3a39703b2300ad5d10c1b",
+      "notes": "West Grant St front low oblique; ashlar limestone, 3 arches, bay windows, 3 barrel dormers, front monument sign"
+    },
+    {
+      "id": "V2",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_undated_2021-copy.jpg",
+      "provider": "Pi Kappa Phi Omega Chapter (purduepikapps.com)",
+      "url": "https://purduepikapps.com/wp-content/uploads/2026/10/8466-front-of-house-at-sidewalk-level-2021-copy.jpg",
+      "source_date": "2021 (pub 2026-10)",
+      "retrieved": "2026-12-07",
+      "sha256": "aadc8011a7341d3d7a405b7c8727650ba7bd94e5179963e8e2f436bb5292815e",
+      "notes": "Near-orthogonal West front elevation: twin steep gables, 3 central barrel dormers, raised crest parapet, 3 round arches, 2 narrow Gothic diamond windows, 2 projecting 3-sided bay windows w/ hipped roofs"
+    },
+    {
+      "id": "V3",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/chapter_house_front_snow_undated.jpg",
+      "provider": "Pi Kappa Phi Omega Chapter (purduepikapps.com)",
+      "url": "https://purduepikapps.com/wp-content/uploads/2025/11/5305-snow-photo-front-of-house-1024x683.jpg",
+      "source_date": "Undated (pub 2025-11)",
+      "retrieved": "2026-12-07",
+      "sha256": "37654f28e1c56611c2c8ecd94f0ed1ff663a92b24d98e8d4fb9879904c877a21",
+      "notes": "Winter frontal view cross-checking roof slopes, 3 barrel dormers, 3 arches, stone retaining wall & front steps"
+    },
+    {
+      "id": "V4",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/recruitment_wide_view_2023.jpg",
+      "provider": "Pi Kappa Phi Omega Chapter (purduepikapps.com)",
+      "url": "https://purduepikapps.com/wp-content/uploads/2023/08/9124-view-of-tent-w-rushees-COVER.jpg",
+      "source_date": "2023-08-20",
+      "retrieved": "2026-12-07",
+      "sha256": "0ebedd7bdf72cb9fc1e11566ff8dbc579c6199dfbabc5c3d0a528842c899bb52",
+      "notes": "SW-to-NE oblique showing South elevation: steep South cross-gable w/ twin tall attic windows, 2F double window, West bay window return, stepped stone walls"
+    },
+    {
+      "id": "V5",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/recruitment_event_house_context_2023.jpg",
+      "provider": "Pi Kappa Phi Omega Chapter (purduepikapps.com)",
+      "url": "https://purduepikapps.com/new-member-recruitment-starts-with-events-on-campus-at-chapter-house/",
+      "source_date": "2023-08-20",
+      "retrieved": "2026-12-07",
+      "sha256": "e61c5ba647f5321cbc78930b87513819629e533b68c092a9e2238a72e913828f",
+      "notes": "South/front event context & house tour recruitment reference"
+    },
+    {
+      "id": "A1",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/esri_aerial_z19_330_n_grant.jpg",
+      "provider": "Esri World Imagery MapServer z19",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197954/135568",
+      "source_date": "2026-12-07 retrieval",
+      "retrieved": "2026-12-07",
+      "sha256": "fd5b431a33ad0e4fff83665920d34350fae7587f9c86c0e796435b6d7941752f",
+      "notes": "Direct overhead aerial resolving exact roof layout: N-S main ridge, twin West front gables, 3 West dormers, North & South cross-gables, East stepped flat light-gray EPDM rear roof deck w/ 2 dark RTUs & white vent stacks"
+    },
+    {
+      "id": "G1",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/purdue_gis_FID799_wgs84.json",
+      "provider": "Purdue University GIS BuildingShapesZip4 FID 799",
+      "url": "https://services.arcgis.com/ (Purdue BuildingShapesZip4 FID 799)",
+      "source_date": "2026-10-26",
+      "retrieved": "2026-12-07",
+      "sha256": "abd0a5ae7b9cca22bc6b957f3b19ca6040195c1e7af2d421bffe005e1a1f519d",
+      "notes": "Exact 9-vertex stepped footprint polygon (16.49 x 23.21 m, +0.553 deg CCW, 330 N Grant St)"
+    },
+    {
+      "id": "G2",
+      "file": "audit/massing_pi_kappa_phi_50e4645/second_pass/sources/purdue_gis_FID799_2026-10-30.json",
+      "provider": "Purdue University GIS BuildingShapesZip4 FID 799",
+      "url": "https://services.arcgis.com/ (Purdue BuildingShapesZip4 FID 799)",
+      "source_date": "2026-10-30",
+      "retrieved": "2026-12-07",
+      "sha256": "abd0a5ae7b9cca22bc6b957f3b19ca6040195c1e7af2d421bffe005e1a1f519d",
+      "notes": "Fresh GIS confirmation of FID 799 polygon and address"
+    }
+  ]
+}

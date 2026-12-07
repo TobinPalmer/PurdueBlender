@@ -1,0 +1,559 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+  "asset_sha256": "5b17f875675c49f0d9927f5eac22fbb4d676c2900cabe83e0c6cefd41993d5c0",
+  "expected_collection": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "collection_found": true,
+  "object_count": 119,
+  "mesh_count": 102,
+  "light_count": 17,
+  "leaked_objects": [],
+  "total_verts": 473202,
+  "total_faces": 118848,
+  "bounds_min": [
+    -131.1525,
+    138.366,
+    0.0
+  ],
+  "bounds_max": [
+    -64.6043,
+    212.2318,
+    17.64
+  ],
+  "size_m": [
+    66.5482,
+    73.8658,
+    17.64
+  ],
+  "gis_vertex_count": 38,
+  "max_gis_error_m": 0.7992,
+  "packed_images": [
+    "DSAI_Donor_Wall_Tex",
+    "DSAI_NeuralNet_Wall_Tex",
+    "DSAI_Purdue_Seal_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 4534,
+  "same_normal_coplanar_top": {
+    "DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntCeil_CeilingWhite:DSAI_CeilingWhite": 1768,
+    "DSAI_ExtWall_Brick:DSAI_Brick vs DSAI_ExtWall_Brick:DSAI_Brick": 840,
+    "DSAI_IntWall_WhiteWall:DSAI_WhiteWall vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 568,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_ExtTrim_Limestone:DSAI_Limestone": 399,
+    "DSAI_IntCeilDeck_CeilingWhite:DSAI_CeilingWhite vs DSAI_IntCeilDeck_CeilingWhite:DSAI_CeilingWhite": 96,
+    "DSAI_IntCore_WhiteWall:DSAI_WhiteWall vs DSAI_IntCore_WhiteWall:DSAI_WhiteWall": 96,
+    "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze vs DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze": 63,
+    "DSAI_ExtRoof_DarkBronze:DSAI_DarkBronze vs DSAI_ExtRoof_DarkBronze:DSAI_DarkBronze": 53,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 48,
+    "DSAI_IntFloorL3_Carpet:DSAI_Carpet vs DSAI_IntFloorL3_Carpet:DSAI_Carpet": 44,
+    "DSAI_IntFloorL2_Carpet:DSAI_Carpet vs DSAI_IntFloorL2_Carpet:DSAI_Carpet": 42,
+    "DSAI_ExtTrim_Limestone:DSAI_Limestone vs DSAI_ExtWall_Brick:DSAI_Brick": 38,
+    "DSAI_IntAtrium_Oak:DSAI_Oak vs DSAI_IntAtrium_Oak:DSAI_Oak": 33,
+    "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel vs DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel": 30,
+    "DSAI_ExtTrim_Concrete:DSAI_Concrete vs DSAI_ExtTrim_Concrete:DSAI_Concrete": 26,
+    "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel vs DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze": 24,
+    "DSAI_IntFurn_ServerBlack:DSAI_ServerBlack vs DSAI_IntFurn_ServerBlack:DSAI_ServerBlack": 24,
+    "DSAI_ExtTrim_Glass:DSAI_Glass vs DSAI_ExtTrim_Glass:DSAI_Glass": 20,
+    "DSAI_IntStair_Oak:DSAI_Oak vs DSAI_IntStair_Oak:DSAI_Oak": 20,
+    "DSAI_ExtTrim_Concrete:DSAI_Concrete vs DSAI_ExtTrim_Limestone:DSAI_Limestone": 18,
+    "DSAI_ExtTrim_Concrete:DSAI_Concrete vs DSAI_ExtWall_Brick:DSAI_Brick": 13,
+    "DSAI_IntCore_Terrazzo:DSAI_Terrazzo vs DSAI_IntCore_WhiteWall:DSAI_WhiteWall": 13,
+    "DSAI_IntStair_CharcoalSteel:DSAI_CharcoalSteel vs DSAI_IntStair_CharcoalSteel:DSAI_CharcoalSteel": 12,
+    "DSAI_ExtRoof_DarkBronze:DSAI_DarkBronze vs DSAI_IntWall_WhiteWall:DSAI_WhiteWall": 11,
+    "DSAI_IntAtrium_NeuralWall:DSAI_NeuralWall vs DSAI_IntAtrium_Oak:DSAI_Oak": 10
+  },
+  "diff_material_coplanar_total": 313,
+  "diff_material_zfight_samples": [
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.002,
+      "overlap": [
+        29.166,
+        24.491
+      ],
+      "center_a": [
+        -117.543,
+        154.304,
+        9.39
+      ]
+    },
+    {
+      "a": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        7.911,
+        1.437
+      ],
+      "center_a": [
+        -110.842,
+        155.011,
+        0.45
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.001,
+      "overlap": [
+        0.72,
+        0.235
+      ],
+      "center_a": [
+        -110.324,
+        145.779,
+        0.004
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.001,
+      "overlap": [
+        1.225,
+        1.143
+      ],
+      "center_a": [
+        -115.773,
+        152.499,
+        0.004
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        5.0,
+        4.511
+      ],
+      "center_a": [
+        -117.361,
+        154.457,
+        0.45
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.833,
+        0.073
+      ],
+      "center_a": [
+        -115.576,
+        153.397,
+        0.45
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.001,
+      "overlap": [
+        1.225,
+        1.143
+      ],
+      "center_a": [
+        -119.007,
+        156.338,
+        0.004
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtTrim_BrickDark:DSAI_BrickDark",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.96,
+        5.862
+      ],
+      "center_a": [
+        -125.624,
+        172.623,
+        8.807
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.002,
+      "overlap": [
+        8.284,
+        6.822
+      ],
+      "center_a": [
+        -125.656,
+        172.692,
+        9.39
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.002,
+      "overlap": [
+        11.76,
+        9.763
+      ],
+      "center_a": [
+        -114.917,
+        180.549,
+        9.39
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_IntWall_WhiteWall:DSAI_WhiteWall",
+      "plane_dist": 0.002,
+      "overlap": [
+        9.669,
+        8.079
+      ],
+      "center_a": [
+        -103.512,
+        189.027,
+        9.39
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        5.262,
+        4.559
+      ],
+      "center_a": [
+        -105.084,
+        187.448,
+        3.55
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        3.121,
+        2.755
+      ],
+      "center_a": [
+        -100.572,
+        191.249,
+        3.55
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 4e-05,
+      "overlap": [
+        0.084,
+        0.071
+      ],
+      "center_a": [
+        -106.811,
+        185.151,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.00015,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -105.733,
+        185.967,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.207,
+        3.543
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.56
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Glass:DSAI_Glass",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 3e-05,
+      "overlap": [
+        4.161,
+        3.505
+      ],
+      "center_a": [
+        -104.643,
+        186.924,
+        1.5
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.127,
+        1.028
+      ],
+      "center_a": [
+        -107.873,
+        185.302,
+        0.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_Limestone:DSAI_Limestone",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.184,
+        0.696
+      ],
+      "center_a": [
+        -107.873,
+        185.302,
+        0.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.059,
+        5.84
+      ],
+      "center_a": [
+        -103.372,
+        188.862,
+        0.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        6.059,
+        5.84
+      ],
+      "center_a": [
+        -103.372,
+        188.862,
+        0.45
+      ]
+    },
+    {
+      "a": "DSAI_ExtWall_Brick:DSAI_Brick",
+      "b": "DSAI_ExtTrim_Concrete:DSAI_Concrete",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.304,
+        0.784
+      ],
+      "center_a": [
+        -103.372,
+        188.862,
+        0.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.0
+      ]
+    },
+    {
+      "a": "DSAI_ExtTrim_DarkBronze:DSAI_DarkBronze",
+      "b": "DSAI_ExtTrim_CharcoalSteel:DSAI_CharcoalSteel",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.076,
+        0.064
+      ],
+      "center_a": [
+        -104.624,
+        186.901,
+        2.0
+      ]
+    }
+  ],
+  "glazing_checked": 784,
+  "blocked_glazing_count": 0
+}

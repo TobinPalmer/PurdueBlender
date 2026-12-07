@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_student_health_center_push_1200c3b.blend",
+  "asset_sha256": "5fc6f6610bf93ba21a5e6dc569897d4db22e67724f4e675adee8168d35bbc15a",
+  "collection": "Asset_massing_student_health_center_push_1200c3b",
+  "object_count": 67,
+  "mesh_objects": 3,
+  "bounds_min": [
+    -229.50363159179688,
+    294.0196838378906,
+    0.0
+  ],
+  "bounds_max": [
+    -172.61529541015625,
+    365.218994140625,
+    17.440000534057617
+  ],
+  "size_m": [
+    56.888336181640625,
+    71.19931030273438,
+    17.440000534057617
+  ],
+  "blender": "5.3.0"
+}

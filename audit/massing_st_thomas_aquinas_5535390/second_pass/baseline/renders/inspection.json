@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_st_thomas_aquinas_5535390/second_pass/baseline/massing_st_thomas_aquinas_5535390_baseline.blend",
+  "asset_sha256": "a06977c0783442a0eb7561d23e294bfc65d11546b3aa4a0c13d9c9b62f68a330",
+  "collection": "Asset_massing_st_thomas_aquinas_5535390",
+  "object_count": 1275,
+  "mesh_objects": 1272,
+  "bounds_min": [
+    -20.208009719848633,
+    -33.84674072265625,
+    0.0
+  ],
+  "bounds_max": [
+    23.296918869018555,
+    37.04270935058594,
+    20.10000228881836
+  ],
+  "size_m": [
+    43.50492858886719,
+    70.88945007324219,
+    20.10000228881836
+  ],
+  "blender": "5.3.0"
+}

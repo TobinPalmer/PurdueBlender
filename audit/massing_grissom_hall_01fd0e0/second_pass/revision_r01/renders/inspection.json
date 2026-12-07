@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_grissom_hall_01fd0e0.blend",
+  "asset_sha256": "e2b80b84540da5c9abd506ab3248ff059bd5cc6a08d0868cf892aabc82c7685d",
+  "collection": "Asset_massing_grissom_hall_01fd0e0",
+  "object_count": 98,
+  "mesh_objects": 55,
+  "bounds_min": [
+    212.7835693359375,
+    -140.34117126464844,
+    -0.03999999910593033
+  ],
+  "bounds_max": [
+    260.87109375,
+    -74.42980194091797,
+    20.600000381469727
+  ],
+  "size_m": [
+    48.0875244140625,
+    65.91136932373047,
+    20.64000129699707
+  ],
+  "blender": "5.3.0"
+}
