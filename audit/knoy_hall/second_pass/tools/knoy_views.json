@@ -1,18 +1,18 @@
 {
- "about": "Knoy Hall second-pass extra review cameras (asset-local metres, +X east, +Y north). Used by render_knoy_extra.py. match_* cameras come from viewpoint_log.json; cut [n, p] removes points with (x - p).n > 0.",
+ "about": "Knoy Hall second-pass extra review cameras (asset-local metres, +X east, +Y north). Used by render_knoy_extra.py. match_* cameras come from viewpoint_log.json (p38/featured re-placed on the SE approach-walk axis: porch centre (10.063, -10.600), bearing 35 deg south of east); cut [n, p] removes points with (x - p).n > 0.",
  "defaults": {"res": 1100, "samples": 24, "exposure": -0.4, "aspect": 0.62},
  "views": {
-  "match_featured": {"group": "match", "loc": [17.5, -17.0, 1.6], "target": [9.0, -6.0, 3.5], "lens": 28, "ref": "purdue_polytechnic_knoy_featured.jpg"},
-  "match_hist152": {"group": "match", "loc": [32.0, -30.0, 1.6], "target": [9.0, -10.0, 5.0], "lens": 30, "ref": "hist152_2018_knoy_main_entrance.jpg"},
-  "match_p38": {"group": "match", "loc": [27.0, -22.0, 1.6], "target": [8.0, -8.0, 6.0], "lens": 30, "ref": "gateway2018_p38_knoy_hall_1984_entrance.jpg"},
-  "match_1125": {"group": "match", "loc": [36.0, -4.0, 1.7], "target": [12.0, -4.0, 4.0], "lens": 35, "ref": "archives_PPBUC01785_cdm1125_exterior.jpg"},
+  "match_featured": {"group": "match", "loc": [19.0, -17.0, 1.6], "target": [9.0, -9.2, 3.8], "lens": 26, "ref": "purdue_polytechnic_knoy_featured.jpg"},
+  "match_hist152": {"group": "match", "loc": [37.1, -29.5, 1.6], "target": [10.06, -10.6, 8.7], "lens": 24, "ref": "hist152_2018_knoy_main_entrance.jpg"},
+  "match_p38": {"group": "match", "loc": [22.76, -19.49, 1.6], "target": [8.42, -9.45, 4.0], "lens": 26, "ref": "gateway2018_p38_knoy_hall_1984_entrance.jpg"},
+  "match_1125": {"group": "match", "loc": [47.0, -8.0, 1.7], "target": [11.8, 11.5, 7.5], "lens": 35, "ref": "archives_PPBUC01785_cdm1125_exterior.jpg"},
   "match_1126": {"group": "match", "loc": [60.0, 0.0, 2.0], "target": [5.0, -12.0, 8.0], "lens": 35, "ref": "archives_PPBUC01786_cdm1126_exterior_winter.jpg"},
   "match_bldg75": {"group": "match", "loc": [75.0, -12.0, 28.0], "target": [0.0, 0.0, 8.0], "lens": 40, "ref": "purdue_campus_bldg75_historic_photo.jpg"},
   "match_pv": {"group": "match", "loc": [8.0, -28.0, 20.5], "target": [0.0, -40.0, 20.5], "lens": 24, "ref": "polytechnic_news_2017_knoy_rooftop_pv.jpg"},
   "top_ortho": {"group": "match", "loc": [0.0, 0.0, 150.0], "rot": [0, 0, 0], "ortho": 110, "aspect": 1.0, "exposure": -0.4, "ref": "esri_world_imagery_z20_mosaic_with_gis_ring.jpg"},
 
   "close_letters": {"group": "close", "loc": [16.0, -9.5, 3.5], "target": [10.1, -10.0, 4.6], "lens": 35},
-  "close_ramp": {"group": "close", "loc": [22.0, -20.0, 2.5], "target": [14.0, -12.0, 0.8], "lens": 28},
+  "close_ramp": {"group": "close", "loc": [19.5, -3.5, 3.2], "target": [12.5, -13.5, 0.5], "lens": 28},
   "close_flags": {"group": "close", "loc": [-20.0, 45.0, 18.0], "target": [-6.75, 25.75, 24.0], "lens": 50},
   "close_ne_ends": {"group": "close", "loc": [32.0, 32.0, 8.0], "target": [12.0, 28.0, 7.0], "lens": 28},
   "close_sw_bump": {"group": "close", "loc": [-35.0, -50.0, 4.0], "target": [-18.0, -35.0, 3.0], "lens": 28},
@@ -22,7 +22,7 @@
   "close_south": {"group": "close", "loc": [0.0, -72.0, 4.0], "target": [0.0, -46.5, 7.0], "lens": 28},
   "close_se_corner": {"group": "close", "loc": [35.0, -60.0, 4.0], "target": [16.9, -46.0, 7.0], "lens": 28},
 
-  "glaze_ent_porch": {"group": "glaze", "loc": [14.5, -10.5, 1.9], "target": [5.0, -10.5, 1.8], "lens": 24},
+  "glaze_ent_porch": {"group": "glaze", "loc": [12.98, -11.67, 2.0], "target": [7.4, -10.6, 1.7], "lens": 24},
   "glaze_sb_e_L2": {"group": "glaze", "loc": [24.0, -37.0, 6.6], "target": [13.0, -33.0, 6.6], "lens": 35},
   "glaze_south_L1": {"group": "glaze", "loc": [2.0, -53.0, 2.2], "target": [0.0, -44.0, 2.0], "lens": 28},
   "glaze_west_L3": {"group": "glaze", "loc": [-24.0, -20.0, 10.8], "target": [-14.0, -22.0, 10.8], "lens": 35},
@@ -45,10 +45,13 @@
   "cut3d_lobby": {"group": "cut", "loc": [22.0, -28.0, 18.0], "target": [4.0, -10.0, 0.5], "lens": 30, "exposure": -0.3, "cuts": [[[0, 0, 1], [0, 0, 3.3]]]},
   "cut3d_labs": {"group": "cut", "loc": [35.0, -65.0, 25.0], "target": [2.0, -34.0, 0.5], "lens": 30, "exposure": -0.3, "cuts": [[[0, 0, 1], [0, 0, 2.6]]]},
 
-  "int_lobby": {"group": "int", "loc": [5.0, -7.3, 2.05], "target": [1.2, -13.5, 1.2], "lens": 16, "exposure": 0.3},
-  "int_lobby_to_entrance": {"group": "int", "loc": [1.5, -12.5, 2.05], "target": [7.4, -8.9, 1.8], "lens": 16, "exposure": 0.3},
+  "int_lobby": {"group": "int", "loc": [4.73, -7.23, 1.6], "target": [2.6, -14.2, 1.2], "lens": 18, "exposure": 0.3},
+  "int_lobby_to_entrance": {"group": "int", "loc": [1.8, -10.6, 1.65], "target": [9.0, -10.2, 1.6], "lens": 18, "exposure": 0.3},
   "int_lab_L1": {"group": "int", "loc": [11.0, -28.8, 2.1], "target": [-6.0, -40.0, 1.0], "lens": 16, "exposure": 0.3},
-  "int_lab_L3": {"group": "int", "loc": [11.0, -28.8, 11.04], "target": [-6.0, -40.0, 9.94], "lens": 16, "exposure": 0.3},
-  "int_penthouse": {"group": "int", "loc": [-7.0, 2.0, 20.2], "target": [-14.0, -1.0, 19.5], "lens": 16, "exposure": 0.3}
+  "int_lab_L3": {"group": "int", "loc": [10.6, -30.9, 11.0], "target": [-2.0, -38.0, 9.9], "lens": 16, "exposure": 0.3},
+  "int_corridor_L1": {"group": "int", "loc": [-9.0, -24.0, 2.1], "target": [-9.0, -6.0, 1.9], "lens": 20, "exposure": 0.3},
+  "int_corridor_L2": {"group": "int", "loc": [-10.6, -30.0, 6.6], "target": [-10.6, -8.0, 6.4], "lens": 20, "exposure": 0.3},
+  "int_corridor_L3": {"group": "int", "loc": [-10.6, -30.0, 11.07], "target": [-10.6, -8.0, 10.87], "lens": 20, "exposure": 0.3},
+  "int_stair_B": {"group": "int", "loc": [-12.3, -5.5, 6.7], "target": [-13.8, -1.6, 7.6], "lens": 14, "exposure": 0.3}
  }
 }

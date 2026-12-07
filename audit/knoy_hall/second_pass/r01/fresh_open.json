@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\knoy_hall.blend",
+ "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 228,
+ "mesh_count": 227,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -28.462,
+   28.463
+  ],
+  [
+   -52.581,
+   52.581
+  ],
+  [
+   -0.15,
+   28.56
+  ]
+ ],
+ "footprint_object": "KNOY_Footprint_Reference_Wire",
+ "footprint_vertex_digest": "e98182cd3c9668ecb7119fc1a8da218352a3ec283f8389323b840e59637d2cd0",
+ "footprint_vertex_count": 30,
+ "evidence_tag_counts": {}
+}

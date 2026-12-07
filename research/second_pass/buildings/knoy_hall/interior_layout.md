@@ -22,8 +22,13 @@ Floors per zone (evidence: LiDAR roof steps, bldg75 photo, Esri/IndianaMap):
 
 Slabs: each storey's slab covers that storey's footprint (region Rk inset 0.2 m), 0.30 m thick, top at the FFL. Window sills are at FFL + 0.95 and heads at FFL + 2.30 (strip windows), so no slab or ceiling crosses a window. Suspended ceilings are at FFL + 3.00 (above every head). The plenum to the next slab is hidden behind brick spandrels.
 
-## 2. Basement (not modelled; reason)
+## 2. Below grade (not modelled: sp_render ground constraint)
 
+This follows the brief section 1.5 "Below grade" ruling (2026-12-07): fully below-grade levels are documented here, not modelled.
+
+- **Levels:** **Upper basement** and **lower basement** (both named on the Knoy Building Emergency Plan page). Neither has any opening above grade: all public photos of the E/SE/NE sides show the brick base meeting the walk, and the LiDAR/ortho show no areaways or light wells.
+- **Rooms known:** B029 (provost space file, now HTTP 404) and G007 (2024 lab refresh listing). The high-bay lab with polar crane and mezzanine (eArchives pbuildings 4) is windowless and probably below grade (location unknown).
+- **Depth:** not documented. The first-pass asset estimated a basement slab at -6.71 m (registry bounds z min -6.706), which is not evidence.
 - **Evidence:** the Knoy Building Emergency Plan page names an **UPPER BASEMENT** and a **LOWER BASEMENT**. Room numbers B029 (provost space file, now HTTP 404) and G007 (2024 lab refresh listing) also exist. No public basement plan, section or floor datum was found.
 - **Decision:** below-grade levels are **not modelled**.
   1. Their extent and depth would be invented.
@@ -40,7 +45,8 @@ Slabs: each storey's slab covers that storey's footprint (region Rk inset 0.2 m)
   - a zig-zag corridor through the diagonal NE wing, lined with rooms.
 - **Kept:** all 48 first-pass trace partitions, rebuilt to the new FFL (0.45 to 3.45 m) and clipped to the 1-storey footprint inset 0.4 m. Pieces that fall inside the porch, vestibule or lobby are removed (logged in `change_log.md`).
 - **Signature: main entrance (evidence + estimate).**
-  - **Evidence** (featured, HIST152 and p38 photos): a recessed porch on the east face (ENT) with a pale soffit band, a recessed bronze storefront and silver serif letters above.
+  - **Evidence** (featured, HIST152 and p38 photos): a recessed porch on the east face (ENT), about 4.5 m wide and centred on the approach walk and ramp, with about 3 m of brick between it and the north ENT strip window; a thin pale trim along the bottom edge of the brick fascia and a dark porch ceiling; a recessed bronze storefront (four leaves, about 4.2 m) and silver serif letters (about 7.4 m long, cap about 0.45 m) centred on the fascia above. Modelled: porch u 7.12..11.72 on ENT (y about -8.3..-12.9), storefront 4.2 m at 2.65 m depth, letters centred at z 4.55.
+  - **Evidence** for the approach walk (p38 and HIST152 are taken standing on the walk; the walk's low brick walls converge symmetrically on the porch while the ENT face recedes to the right and the 4-storey diagonal face is close on the left; the REA site plan shows a rotated paved strip at about (16.9, -13.6)): the walk runs **south-east** from the porch, roughly parallel to the diagonal face. Modelled (estimate for the exact bearing and length): axis 35 deg south of east from the porch centre (10.06, -10.60); 4.0 m clear between low brick walls (0.3 m thick, limestone caps at 0.55 m above the walk) with black pipe rails at 1.0 m; level landing 3 m, then a 1:20 slope to grade, walls ending 12.5 m from the face; round concrete planter on the north-east side near the porch.
   - **Evidence** for the finishes (psd 4198, 2009): terrazzo floor, exposed red brick piers and walls, 2x4 acoustic ceiling with fluorescent troffers, blue lockers and a blue handrail.
   - **Estimate:** porch about 2.5 m deep; vestibule with outer and inner bronze door sets about 2 m apart; lobby/corridor running west from the vestibule. In the lobby: terrazzo floor patch, brick piers, blue lockers, benches and troffers.
 - **Signature: central teaching labs (evidence for location, estimate for furniture).** The two large rooms between the south offices and the corridor loop (about x -9.6..12.8, y -41.3..-27.9) hold lab benches and stools (linked duplicates).
@@ -71,7 +77,7 @@ Slabs: each storey's slab covers that storey's footprint (region Rk inset 0.2 m)
 
 - **Floors:** vinyl composition tile (procedural 0.305 m checker) in offices, corridors and labs; terrazzo in the lobby (psd 4198).
 - **Walls:** painted partitions (first-pass material kept); exposed brick at the lobby piers.
-- **Ceilings:** 0.6 x 1.2 m acoustic grid at FFL + 3.0 with 0.6 x 1.2 m emissive troffers on a regular grid. Strength is kept low so that interiors read faintly through the glass without blowing out in daylight renders.
+- **Ceilings:** 0.6 x 1.2 m acoustic grid at FFL + 3.0 with 0.6 x 1.2 m emissive troffers on a regular 2.44 x 3.05 m grid. A second gap-filler pass adds troffers (about 3 m apart, centred in the free width) in corridors and narrow rooms that the regular grid misses because partitions cut it, so corridors are lit. Emission strength 1.6: interiors read faintly through the glass without blowing out in daylight renders. **Estimate** (fixture layout); evidence for the fixture type: psd 4198.
 - **Glazing:** glass-like (Fresnel mix of transparent and glossy), so interiors read faintly from outside.
 
 ## 5. Evidence vs estimate summary

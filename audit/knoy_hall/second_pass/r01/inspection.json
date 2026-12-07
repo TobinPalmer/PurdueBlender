@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\knoy_hall.blend",
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "collection": "Asset_knoy_hall",
+  "object_count": 228,
+  "mesh_objects": 227,
+  "bounds_min": [
+    -28.462493896484375,
+    -52.58100128173828,
+    -0.15000000596046448
+  ],
+  "bounds_max": [
+    28.462509155273438,
+    52.580997467041016,
+    28.559999465942383
+  ],
+  "size_m": [
+    56.92500305175781,
+    105.16200256347656,
+    28.709999084472656
+  ],
+  "blender": "5.2.3 LTS"
+}

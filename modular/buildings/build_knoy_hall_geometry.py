@@ -272,6 +272,17 @@ def centred(face, k, panes, pane_w, **kw):
     return strip(face, k, (L - w) / 2.0, (L + w) / 2.0, panes, **kw)
 
 
+RAMP_Y = -10.6          # approach ramp axis (ramp walls at y -12.6 and -8.6)
+PORCH_HALF = 2.3        # porch opening 4.6 m wide, centred on the ramp (p38 / featured photos)
+
+
+def porch_u():
+    """(u0, u1) of the porch opening on ENT, centred where the ramp axis meets the face."""
+    A, B = P["v22"], P["v23"]
+    uc = (RAMP_Y - A[1]) / (B[1] - A[1]) * length(sub(B, A))
+    return uc - PORCH_HALF, uc + PORCH_HALF
+
+
 def openings():
     o = []
     L = face_len
@@ -284,7 +295,8 @@ def openings():
         o.append(strip("D", k, u0, L("D"), None, corner_end="CH_A"))
     # ENT: strip south... north of the porch, porch recess, pier at v23
     o.append(strip("ENT", 1, 0.216, 4.516, 5))
-    o.append(_opening("ENT", 1, 5.716, L("ENT") - 0.40, FFL[1], 3.40, 1, "porch"))
+    pu0, pu1 = porch_u()
+    o.append(_opening("ENT", 1, pu0, pu1, FFL[1], 3.40, 1, "porch"))
     o.append(strip("SED", 1, 3.41, 16.51, 18, sill=1.25))
     for k in (1, 2, 3, 4):
         o.append(centred("NE14", k, 4, 1.4))
