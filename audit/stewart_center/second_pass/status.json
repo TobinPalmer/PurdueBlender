@@ -1,0 +1,20 @@
+{
+  "building_id": "stewart_center",
+  "rank": 16,
+  "agent_conversation_id": "19ed0924-9357-433e-8825-73d38311f26b",
+  "mode": "exterior_and_interior",
+  "phase": "building",
+  "current_revision": "base_firstpass_r4",
+  "current_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T02:23:00-05:00"
+}

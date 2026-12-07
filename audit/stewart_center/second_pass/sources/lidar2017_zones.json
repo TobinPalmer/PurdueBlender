@@ -1,0 +1,20 @@
+{
+  "source": "USGS 3DEP / Indiana Statewide LiDAR 2017 (EPT https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IN_Statewide_Opt2_B2_2017/ept.json), first returns rasterised to a 0.5 m DSM in the asset's local frame (origin = manifest placement origin campus XY (91.05, -253.375); +X east, +Y north).",
+  "ground_reference_m_navd88": 188.52,
+  "heights": "metres above the ground reference (median of ground-classified points around the footprint); 85th-percentile per 2 m cell; measured, +/- about 0.3 m",
+  "footprint_ring": "Purdue official building outline OBJECTID 615 (54 vertices), local coordinates listed in research/second_pass/buildings/stewart_center/README.md",
+  "zones": {
+    "A_loeb_house_block": {"x": [-74.1, -42.0], "y": [8.0, 37.2], "roof": "red clay-tile hip band from eave about 13 m to a flat membrane deck at about 16 m"},
+    "B_loeb_fly_tower": {"x": [-38.8, -24.5], "y": [8.0, 42.06], "roof": "flat, 23-24 m, white membrane with smoke hatches; plain brick walls"},
+    "C_scene_shop": {"x": [-24.0, -14.1], "y": [8.0, 37.2], "roof": "flat, 9-10 m"},
+    "D_north_strip_and_dock": {"x": [-12.0, 6.0], "y": [18.0, 20.5], "roof": "flat, about 5 m; loading yard north of it at grade"},
+    "E_main_block": {"x": [-58.0, 12.0], "y": [-46.0, 17.0], "roof": "flat deck about 16 m with a ~4 m red-tile hip band (eave about 13 m); south wing X -44..60, Y -48..-20 same section",
+                      "penthouse": {"x": [-24.0, 8.0], "y": [-29.0, -19.0], "top_m": [20.0, 21.0]}},
+    "F_west_wing_and_fowler": {"x": [-70.6, -58.0], "y": [-48.0, 6.0], "roof": "flat 9-10 m with limestone coping; widens to X -45 for Y -48..-30 (Fowler Hall)",
+                               "main_entrance_projection": {"x": [-73.1, -72.1], "y": [-12.4, 6.8]}},
+    "G_ne_old_library": {"x": [12.3, 51.0], "y": [-19.0, 31.8], "roof": "two N-S tile-roofed wings, ridges about 17 m at X about 19.6 and 43.5, eaves about 13 m, hipped north ends with small dormers; flat roof about 11 m between them; south part hip band eave about 12 m to deck 15-16 m"},
+    "south_pavilions": [{"x": [-43.4, -28.5], "y": [-49.96, -46.7]}, {"x": [25.1, 40.2], "y": [-49.6, -46.4]}],
+    "east_vestibule": {"x": [60.1, 64.3], "y": [-34.2, -24.3]}
+  },
+  "caveats": ["Trees east of X 51 and along the south contaminate first returns; walls were placed from the official outline, heights from roof planes only.", "Esri imagery is not true-ortho (roofs lean 3-7 m north); positions come from LiDAR and the outline."]
+}

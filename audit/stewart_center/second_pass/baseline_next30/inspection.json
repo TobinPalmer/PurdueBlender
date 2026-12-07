@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/stewart_center.blend",
+  "asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+  "collection": "Asset_stewart_center",
+  "object_count": 2764,
+  "mesh_objects": 2752,
+  "bounds_min": [
+    -74.3353500366211,
+    -60.375,
+    0.0
+  ],
+  "bounds_max": [
+    74.6500015258789,
+    60.37500762939453,
+    22.5
+  ],
+  "size_m": [
+    148.9853515625,
+    120.75000762939453,
+    22.5
+  ],
+  "blender": "5.2.3 LTS"
+}
