@@ -37,16 +37,18 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     z 0.98 under the north window; grey utility box; light, almost neutral grey precast and the NE-strip brick
     colour sampled from the photo (tools/sample_colors.py); light band on top of the 4th floor (seen over the
     main coping).
-  * North, south and stem-east rows reuse the measured module and row heights; the north row has glass in the wide bays
-    (w001 wide + narrow panes, 60/18/6 px of 84 = 0.71/0.21/0.07 = (2.09+0.24)/0.70/0.24 of 3.27 m); F1
-    windows under each narrow window (w004 even slot rhythm; the measured E-face F1 window sits under its
-    narrow window). These faces are ESTIMATES by analogy.
+  * North, south and stem-east rows reuse the measured module and row heights with BLANK recessed wide bays (the r02
+    draft had glass in the north wide bays from the grey wide panes of w001; w004, k7_006 and the k7_005 cartoon show
+    light coffers between dark narrow windows, and research answer 4 reads w001 the same way; the w001 rhythm 60/18/6 px
+    of 84 = (2.09+0.24)/0.70/0.24 of 3.27 m is kept); F1 windows under each narrow window (w004 even slot rhythm; the
+    measured E-face F1 window sits under its narrow window). These faces are ESTIMATES by analogy.
   * Kept from the first r02 draft: merged base + stem parapet ring; stem east wall at x=-3.06 (LiDAR deck edge,
     inside the 1 m DSM ring tolerance) with the east vestibule; 4th floor at the LiDAR extents (W -13.02 as in
     w001/k7_006); penthouse re-fit (x -7.75..-2.94, y -1.0..7.6); stem shaft + F4 roof unit (LiDAR stacks);
     NW returns precast above the brick (w001); projecting lower spandrel with a dark shadow joint (w004);
-    reflective tinted glass; V1 door lettering on the east vestibule (estimate); main north door 3 leaves
-    (estimate, top kept under the precast).
+    reflective tinted glass; main north door 3 leaves (estimate, top kept under the precast), recessed 0.75 m between
+    brick jambs without a stone surround (research answer 4); V1 lettering on its west leaf (research answer 3 registers
+    PSYC-V1 to the north main entrance; the r02 draft had it on the east vestibule; size ESTIMATE).
   * PEIRCE-P1 (Purdue Events Peirce Hall photo, 2022, registered by the research lead): the stem west face carries the
     same narrow windows + blank wide recesses over the F1 brick (was windowless brick from s7_001); the 4th floor is
     brick to a light metal cap (no precast band). The north-face NW corner (w001: partial wide pane + short corner
@@ -59,7 +61,10 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     sources/), read by the modeler: south courtyard face 11 narrow windows per row on a ~3.27 m pitch with blank wide
     coffers, last window ~2.2 m from the SE corner (tools/measure_aerial_s_face.py on EARCH-2618; supports the south
     layout below); the 4th-floor east part over the main block (x -3..28.6) is light like the precast, with one dark
-    door in its south wall (~1.4 x 2.7 m at x ~4.0, ESTIMATE); the west part over the stem and the penthouse are brick.
+    door in its south wall (~1.4 x 2.6 m centred at x ~6.5: ray through the door pixels with the EARCH-2618 camera fit
+    of tools/fit_aerial_cams.py gives x ~6.4, research answer 8 gives ~6.5; size ESTIMATE); the west part over the stem
+    and the penthouse are brick, with an orange roof door in the west-part south wall at x ~-10.6 (EARCH-2618 ray;
+    research answer 8 ~-11; 1.0 x 2.2 m ESTIMATE).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -242,6 +247,7 @@ A.mats['vinyl'] = K.mat_plain('PSYC_SP_SignWhite', (0.85, 0.85, 0.83), 0.5)
 A.mats['gold'] = K.mat_plain('PSYC_SP_SignGold', (0.62, 0.42, 0.16), 0.45)
 A.mats['capmetal'] = K.mat_plain('PSYC_SP_MetalCoping', (0.55, 0.55, 0.56), 0.4, 0.5)   # r02: F4 cap (estimate)
 A.mats['darkbrick'] = K.mat_plain('PSYC_SP_DarkBrickBand', (0.07, 0.03, 0.026), 0.85)   # r02: NE-strip band (estimate)
+A.mats['orangedoor'] = K.mat_plain('PSYC_SP_RoofDoorOrange', (0.50, 0.20, 0.05), 0.55)   # r02: F4 roof door (estimate)
 
 
 def mat_glass_var(name, rgb, rough=(0.03, 0.10)):
@@ -472,13 +478,14 @@ def lantern(W, p, q, x, y, z, d0=0.0):
     note('wall_lanterns', 1)
 
 
-def door_lettering(V, face, door_y, door_depth=0.15, zb=1.72, size=0.09):
-    """r02, V1 (Commons 2014 door photo): white three-line 'Psychological / Sciences / Building' lettering and a
-    gold slash on the north leaf of the east-vestibule entrance glass. Size and height are ESTIMATES."""
+def door_lettering(V, face, door_xy, door_depth=0.15, zb=1.72, size=0.09, leaf0=0.5, prefix='PSYC_Door'):
+    """r02, PSYC-V1 (Commons 2014 door photo; research answer 3 registers it to the north main entrance): white
+    three-line 'Psychological / Sciences / Building' lettering and a gold slash on the glass of the leaf that starts
+    leaf0 m from the door centre along the face direction. Size and height are ESTIMATES."""
     from mathutils import Matrix
     i = eidx(V, *face)
     a, t, n, L = V.edge(i)
-    u0 = u_at(V, i, face[0][0], door_y) + 0.5 + 0.21     # north leaf spans uc+0.5..uc+1.5 (3 x 1.0 m leaves)
+    u0 = u_at(V, i, *door_xy) + leaf0 + 0.21
     d = -door_depth + 0.03 + 0.002
     t3, n3, z3 = Vector((t.x, t.y, 0.0)), Vector((n.x, n.y, 0.0)), Vector((0.0, 0.0, 1.0))
     org = Vector((a.x, a.y, 0.0)) + t3 * u0 + n3 * d + z3 * zb
@@ -498,8 +505,8 @@ def door_lettering(V, face, door_y, door_depth=0.15, zb=1.72, size=0.09):
     me.transform(m)
     me.materials.clear()
     me.materials.append(A.mat('vinyl'))
-    me.name = 'PSYC_VestE_DoorLettering'
-    so = bpy.data.objects.new('PSYC_VestE_DoorLettering', me)
+    me.name = prefix + '_DoorLettering'
+    so = bpy.data.objects.new(prefix + '_DoorLettering', me)
     A.col.objects.link(so)
     so.parent = A.root
     gb = bmesh.new()
@@ -507,7 +514,7 @@ def door_lettering(V, face, door_y, door_depth=0.15, zb=1.72, size=0.09):
     vs = [gb.verts.new(org + t3 * (uu * s) + z3 * (zz * s)) for uu, zz in
           ((-0.065, 0.0), (-0.005, 0.0), (-0.09, 0.14), (-0.15, 0.14))]
     gb.faces.new(vs)
-    A.add_mesh('PSYC_VestE_DoorSlash', gb, [A.mat('gold')])
+    A.add_mesh(prefix + '_DoorSlash', gb, [A.mat('gold')])
     note('door_lettering', 1)
 
 
@@ -522,7 +529,8 @@ NE_CORNER_E = ((32.384, 20.761), (32.391, 24.342))
 MAIN_DOOR_X = -8.0          # OSM north main entrance
 B1 = K.Wing(A, 'Base_F1', BASE_POLY, 0.0, PC_BOT, 'brick')
 B2 = K.Wing(A, 'Base_Upper', BASE_POLY, PC_BOT, DECK, 'stone')
-# r02 window rows: east face as measured (blank wide recesses), north/south by analogy (glass in the wide bays)
+# r02 window rows: east face as measured (blank wide recesses), north/south by analogy (blank wide recesses too: w004,
+# k7_006, k7_005; research answer 4)
 # the measured east-face corner condition (0.50 m corner pier, partial wide bay, first narrow window 1.88 m from the
 # corner) is what w001 shows at the north-face NW corner; reused at the south-face SE corner (estimate)
 MOD = BAY['narrow'] + BAY['wide'] + 2 * BAY['pier']
@@ -530,14 +538,16 @@ LN = B2.edge(eidx(B2, *N_FACE))[3]
 LS = B2.edge(eidx(B2, *S_FACE))[3]
 N_LAYOUT = module_layout(LN, (LN - 1.88 - BAY['narrow']) % MOD, partial=(LN - 1.64, LN - 0.50))
 S_LAYOUT = module_layout(LS, (LS - 1.88 - BAY['narrow']) % MOD, partial=(LS - 1.64, LS - 0.50), lead=True)
-north_cs = bay_face(B2, B1, N_FACE, 'north', layout=N_LAYOUT, skip=[(MAIN_DOOR_X, 24.08, 2.7)])
+north_cs = bay_face(B2, B1, N_FACE, 'north', layout=N_LAYOUT, blank_wide=True, skip=[(MAIN_DOOR_X, 24.08, 2.7)])
 # south (courtyard) face: blank wide recesses like the measured east face and the PEIRCE-P1 stem west face (estimate)
 bay_face(B2, B1, S_FACE, 'south', layout=S_LAYOUT, blank_wide=True)
 bay_face(B2, B1, E_FACE, 'east', layout=E_LAYOUT, blank_wide=True)
 iN = eidx(B1, *N_FACE)
-# main north door (OSM node; 3 leaves, size ESTIMATE): top kept under the precast skin (PC_BOT)
-B1.opening(iN, u_at(B1, iN, MAIN_DOOR_X, 24.08), 0.0, 3.6, 2.4, depth=0.5, door=True, mull=(3, 1),
-           transom=2.13, frame_w=0.07, surround={'mat': 'stone', 'w': 0.08, 'proj': 0.06})
+# main north door (OSM node; 3 leaves, size ESTIMATE): top kept under the precast skin (PC_BOT); recessed dark-bronze
+# storefront between brick jambs, no surround (research answer 4); PSYC-V1 lettering on the west leaf (answer 3)
+B1.opening(iN, u_at(B1, iN, MAIN_DOOR_X, 24.08), 0.0, 3.6, 2.4, depth=0.75, door=True, mull=(3, 1),
+           transom=2.13, frame_w=0.07)
+door_lettering(B1, N_FACE, (MAIN_DOOR_X, 24.08), door_depth=0.75, leaf0=0.6, prefix='PSYC_MainN')
 iE = eidx(B1, *NE_CORNER_E)
 B1.opening(iE, 0.9, 0.0, 1.5, 2.35, depth=0.3, door=True, mull=(2, 1), transom=2.05, frame_w=0.06)
 note('entrances', 2)
@@ -637,14 +647,24 @@ K.flat_roof(A, 'NE', NE_POLY, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick
 W4 = K.Wing(A, 'F4', F4_POLY, DECK, F4_TOP, 'stone')
 F4_BRICK = (((-13.02, -7.6), (-3.0, -7.6)), ((-3.0, -7.6), (-3.0, 0.4)), ((-3.0, 19.3), (-3.0, 20.94)),
             ((-3.0, 20.94), (-13.02, 20.94)), ((-13.02, 20.94), (-13.02, -7.6)))
+iF4WS = eidx(W4, (-13.02, -7.6), (-3.0, -7.6))
+UO, WO, HO = u_at(W4, iF4WS, -10.6, -7.6), 1.0, 2.2     # orange roof door, west-part south wall (EARCH-2618; estimate)
 for f in F4_BRICK:
     i = eidx(W4, *f)
-    W4.panel(i, 0.0, W4.edge_len(i), DECK, F4_TOP + 0.35, proj=0.03, mat='brick')
+    L4 = W4.edge_len(i)
+    if i == iF4WS:          # brick panels leave the door opening free (panels are not cut by openings)
+        for u0, u1, z0, z1 in ((0.0, UO - WO / 2, DECK, F4_TOP + 0.35), (UO + WO / 2, L4, DECK, F4_TOP + 0.35),
+                               (UO - WO / 2, UO + WO / 2, DECK + 0.15 + HO, F4_TOP + 0.35),
+                               (UO - WO / 2, UO + WO / 2, DECK, DECK + 0.15)):
+            W4.panel(i, u0, u1, z0, z1, proj=0.03, mat='brick')
+    else:
+        W4.panel(i, 0.0, L4, DECK, F4_TOP + 0.35, proj=0.03, mat='brick')
 note('f4_brick_faces', len(F4_BRICK))
+W4.opening(iF4WS, UO, DECK + 0.15, WO, HO, depth=0.08, door=True, mull=(1, 1), frame_w=0.04, glass_mat='orangedoor')
 iF4S = eidx(W4, (-3.0, 0.4), (28.6, 0.4))
-W4.opening(iF4S, u_at(W4, iF4S, 4.0, 0.4), DECK + 0.15, 1.4, 2.6, depth=0.12, door=True, mull=(2, 1), frame_w=0.05,
-           glass_mat='frame')      # dark door in the light south wall (EARCH-2617/2618; size + position ESTIMATES)
-note('f4_doors', 1)
+W4.opening(iF4S, u_at(W4, iF4S, 6.5, 0.4), DECK + 0.15, 1.4, 2.6, depth=0.12, door=True, mull=(2, 1), frame_w=0.05,
+           glass_mat='frame')      # dark door in the light south wall (EARCH-2618 fit x 6.4, answer 8 x 6.5; size ESTIMATE)
+note('f4_doors', 2)
 W4.build()
 K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.35, coping=0.15, wall_mat='stone', coping_mat='capmetal', thick=0.3)
 WP = K.Wing(A, 'Penthouse', PH_POLY, F4_TOP, PH_TOP, 'brick')
@@ -684,8 +704,6 @@ for nm, poly, face, door_xy, other in (
     V = K.Wing(A, nm, poly, 0.0, VEST_TOP, 'brick')
     i = eidx(V, *face)
     V.opening(i, u_at(V, i, *door_xy), 0.0, 3.0, 2.75, depth=0.15, door=True, mull=(3, 1), transom=2.2, frame_w=0.06)
-    if nm == 'VestE':
-        door_lettering(V, face, door_xy[1])
     note('entrances', 1)
     V.band(VEST_TOP - 0.35, 0.35, proj=0.05, mat='stone', edges=[i] + [eidx(V, *f) for f in other])
     V.build()

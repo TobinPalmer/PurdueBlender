@@ -1,0 +1,4 @@
+m_events_e,c_e_windows,c_e_face,c_n_ribbons,m_w004,m_w001,c_stem_e,c_lantern_slots,c_main_door,c_s_face,c_ne_corner
+m_peirce_p1,m_k7006,m_s7001,m_k7005_north_elev,m_ortho_roof
+c_e_vestibule,c_n_door_lettering,c_nw_corner,c_west_wing,c_f4_split
+m_earch2618,m_earch2621
