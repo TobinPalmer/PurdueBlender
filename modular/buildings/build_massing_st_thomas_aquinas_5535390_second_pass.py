@@ -222,15 +222,33 @@ def make_materials():
     nt.links.new(bmp.outputs["Normal"], bs.inputs["Normal"])
     mats["roof_shingle"] = m
 
-    # 5. Dark Charcoal Flat Membrane Roof (1964 Nave & South Wing — indiana_2023_ortho_st_thomas_overlay.jpg!)
+    # 5. Weathered Dark Charcoal / Slate EPDM Flat Membrane Roof (1964 Nave & South Wing — matched to indiana_2023_ortho_st_thomas_overlay.jpg!)
     m, nt, bs = _new_mat("ST_Dark_Flat_Roof")
     tc = nt.nodes.new("ShaderNodeTexCoord")
+    bt = nt.nodes.new("ShaderNodeTexBrick")
+    bt.offset = 0.0
+    bt.inputs["Scale"].default_value = 1.0
+    bt.inputs["Brick Width"].default_value = 3.20
+    bt.inputs["Row Height"].default_value = 1.60
+    bt.inputs["Mortar Size"].default_value = 0.014
+    bt.inputs["Mortar Smooth"].default_value = 0.25
+    bt.inputs["Color1"].default_value = (0.022, 0.024, 0.027, 1.0)
+    bt.inputs["Color2"].default_value = (0.032, 0.034, 0.038, 1.0)
+    bt.inputs["Mortar"].default_value = (0.012, 0.013, 0.015, 1.0)
+    nt.links.new(tc.outputs["Object"], bt.inputs["Vector"])
     n1 = nt.nodes.new("ShaderNodeTexNoise")
-    n1.inputs["Scale"].default_value = 0.55
-    n1.inputs["Detail"].default_value = 6.0
+    n1.inputs["Scale"].default_value = 0.45
+    n1.inputs["Detail"].default_value = 7.0
     nt.links.new(tc.outputs["Object"], n1.inputs["Vector"])
-    nt.links.new(_mix_rgba(nt, n1.outputs["Fac"], (0.11, 0.115, 0.12, 1.0), (0.17, 0.175, 0.18, 1.0)), bs.inputs["Base Color"])
-    bs.inputs["Roughness"].default_value = 0.84
+    nt.links.new(_mix_rgba(nt, n1.outputs["Fac"], bt.outputs["Color"], (0.042, 0.044, 0.049, 1.0)), bs.inputs["Base Color"])
+    bs.inputs["Roughness"].default_value = 0.90
+    if "Specular IOR Level" in bs.inputs:
+        bs.inputs["Specular IOR Level"].default_value = 0.12
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.14
+    bmp.inputs["Distance"].default_value = 0.005
+    nt.links.new(n1.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bs.inputs["Normal"])
     mats["roof_flat"] = m
 
     # 6. Dark-Bronze / Charcoal Architectural Metal (Fascia, Entrance Canopy, Clerestory & 2025 Window Frames, Handrails)
@@ -454,18 +472,65 @@ def make_materials():
 
     m, nt, bs = _new_mat("ST_Office_Carpet")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = nt.nodes.new("ShaderNodeTexNoise")
-    n1.inputs["Scale"].default_value = 35.0
-    nt.links.new(tc.outputs["Object"], n1.inputs["Vector"])
-    nt.links.new(_mix_rgba(nt, n1.outputs["Fac"], (0.18, 0.20, 0.24, 1.0), (0.24, 0.26, 0.30, 1.0)), bs.inputs["Base Color"])
-    bs.inputs["Roughness"].default_value = 0.92
+    bt = nt.nodes.new("ShaderNodeTexBrick")
+    bt.offset = 0.0
+    bt.inputs["Scale"].default_value = 1.0
+    bt.inputs["Brick Width"].default_value = 0.60
+    bt.inputs["Row Height"].default_value = 0.60
+    bt.inputs["Mortar Size"].default_value = 0.008
+    bt.inputs["Color1"].default_value = (0.13, 0.15, 0.185, 1.0)
+    bt.inputs["Color2"].default_value = (0.165, 0.185, 0.22, 1.0)
+    bt.inputs["Mortar"].default_value = (0.085, 0.095, 0.115, 1.0)
+    nt.links.new(tc.outputs["Object"], bt.inputs["Vector"])
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = "BANDS"
+    wv.bands_direction = "X"
+    wv.inputs["Scale"].default_value = 18.0
+    wv.inputs["Distortion"].default_value = 1.5
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+    nt.links.new(_mix_rgba(nt, wv.outputs["Fac"], bt.outputs["Color"], (0.20, 0.22, 0.26, 1.0)), bs.inputs["Base Color"])
+    bs.inputs["Roughness"].default_value = 0.94
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.18
+    bmp.inputs["Distance"].default_value = 0.003
+    nt.links.new(wv.outputs["Fac"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bs.inputs["Normal"])
     mats["carpet_office"] = m
 
-    # 14. Liturgical Crimson Cushions/Carpets, Leather Lounge, Evergreen Planters, Restroom Ceramic/Porcelain/Mirror, Chalkboard, Water
+    # 14. Liturgical Crimson Cushions, Muted Slate Fabric, Evergreen Foliage, Archival Books, Restroom Tile, Water
     m, nt, bs = _new_mat("ST_Liturgical_Crimson")
-    bs.inputs["Base Color"].default_value = (0.34, 0.035, 0.042, 1.0)
-    bs.inputs["Roughness"].default_value = 0.82
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    n_c = nt.nodes.new("ShaderNodeTexNoise")
+    n_c.inputs["Scale"].default_value = 42.0
+    nt.links.new(tc.outputs["Object"], n_c.inputs["Vector"])
+    nt.links.new(_mix_rgba(nt, n_c.outputs["Fac"], (0.21, 0.032, 0.038, 1.0), (0.28, 0.048, 0.052, 1.0)), bs.inputs["Base Color"])
+    bs.inputs["Roughness"].default_value = 0.86
     mats["crimson"] = m
+
+    m, nt, bs = _new_mat("ST_Fabric_Slate")
+    bs.inputs["Base Color"].default_value = (0.12, 0.15, 0.20, 1.0)
+    bs.inputs["Roughness"].default_value = 0.86
+    mats["fabric_slate"] = m
+
+    m, nt, bs = _new_mat("ST_Book_Forest")
+    bs.inputs["Base Color"].default_value = (0.042, 0.125, 0.075, 1.0)
+    bs.inputs["Roughness"].default_value = 0.72
+    mats["book_forest"] = m
+
+    m, nt, bs = _new_mat("ST_Book_Tan")
+    bs.inputs["Base Color"].default_value = (0.38, 0.29, 0.19, 1.0)
+    bs.inputs["Roughness"].default_value = 0.72
+    mats["book_tan"] = m
+
+    m, nt, bs = _new_mat("ST_Book_Parchment")
+    bs.inputs["Base Color"].default_value = (0.58, 0.53, 0.44, 1.0)
+    bs.inputs["Roughness"].default_value = 0.74
+    mats["book_parch"] = m
+
+    m, nt, bs = _new_mat("ST_Screen_Dark")
+    bs.inputs["Base Color"].default_value = (0.018, 0.022, 0.028, 1.0)
+    bs.inputs["Roughness"].default_value = 0.12
+    mats["screen_dark"] = m
 
     m, nt, bs = _new_mat("ST_Evergreen_Foliage")
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -788,12 +853,13 @@ def build_exterior_shell(mats):
     b_steel = MeshBatch("ST_Ext_Cross_Hardware", mats["stainless"])
     b_marble = MeshBatch("ST_Ext_Mary_Statue_Marble", mats["marble_white"], smooth=True)
     b_bell = MeshBatch("ST_Ext_Tower_Bells", mats["bronze"], smooth=True)
-    b_fol = MeshBatch("ST_Ext_Planter_Shrubs", mats["foliage"], smooth=False)
+    b_fol = MeshBatch("ST_Ext_Planter_Shrubs", mats["foliage"], smooth=True)
     b_led_w = MeshBatch("ST_Ext_Canopy_Tower_LEDs", mats["led_warm"])
+    b_win_pl = MeshBatch("ST_Int_Window_Reveal_Plaster", mats["plaster"])
 
-    # --- A. Authoritative GIS FID 852 Exact 43-Vertex Foundation Plinth (Z = 0.00..0.06 m base pad!) ---
+    # --- A. Authoritative GIS FID 852 Exact Foundation Plinth (Z = 0.00..0.055 m base pad, cleanly mitered flush at East Apse apex!) ---
     fp_data = json.loads(FOOTPRINT_JSON.read_text())
-    ring = fp_data["local_outline_xy_m"][:-1]
+    ring = [(min(x, 22.88), y) if x > 22.88 else (x, y) for x, y in fp_data["local_outline_xy_m"][:-1]]
     b_conc.poly_extrude(ring, 0.00, 0.055)
 
     # --- B. ZONE 1: NW CORNER SQUARE BRICK BELL TOWER (X=-19.70..-16.30, Y=24.10..27.50, Z=0..20.10 m! ST-S1..ST-S3) ---
@@ -997,24 +1063,37 @@ def build_exterior_shell(mats):
     b_conc.box_bounds(1.35, 14.80, 28.78, 29.25, 0.055, Z_PLINTH)
     b_brick.box_bounds(1.35, 14.80, 28.80, 29.22, Z_PLINTH, 3.96)
     b_brick.box_bounds(0.80, 14.80, 28.80, 29.22, 3.96, Z_NAVE_CLER_BOT)
-    # Iconic Concrete Planter Curb + Dense Naturalistic Multi-Branch Evergreen Shrubs & Weeping Cypress (matching wbaa_exterior_2017.jpg!)
+    # Iconic Concrete Planter Curb + Smoothly Sculpted Multi-Lobe Organic Boxwood Shrubs & Softly Tapered Conifer (EXT-1, wbaa_exterior_2017.jpg!)
     b_conc.box_bounds(2.60, 14.60, 29.22, 30.48, 0.055, 0.64)
     b_metal.box_bounds(2.72, 14.48, 29.24, 30.36, 0.60, 0.65)  # dark soil/mulch bed
-    # Dense continuous sculpted evergreen shrub mass with irregular leafy crown tufts (zero stacked balls!)
-    for idx_h in range(68):
-        hx = 3.85 + idx_h * 0.155
-        hz_v = 0.18 * math.sin(idx_h * 0.9) + 0.12 * math.cos(idx_h * 2.1)
-        hy_v = 29.82 + 0.16 * math.sin(idx_h * 1.7)
-        r_leaf = 0.22 + 0.06 * math.cos(idx_h * 2.7)
-        b_fol.box((hx, hy_v, 0.92 + hz_v * 0.35), (r_leaf * 1.5, r_leaf * 1.4, r_leaf * 1.7), rot_euler=(0.3 * math.sin(idx_h), 0.25 * math.cos(idx_h), idx_h * 0.7))
-        b_fol.box((hx + 0.06, hy_v - 0.12, 1.18 + hz_v * 0.55), (r_leaf * 1.3, r_leaf * 1.2, r_leaf * 1.5), rot_euler=(0.4 * math.cos(idx_h), -0.3 * math.sin(idx_h), idx_h * 1.1))
-    # Naturalistic tall weeping conifer at West end of planter (angled layered evergreen boughs — matching wbaa_exterior_2017.jpg!)
-    b_metal.cyl((3.20, 29.78, 1.65), 0.06, 0.02, 2.10, segs=8)
-    for kz_t in range(18):
-        z_t = 0.95 + kz_t * 0.15
-        ang_t = kz_t * 1.95
-        spread = max(0.08, 0.52 * (1.0 - kz_t / 19.0))
-        b_fol.box((3.20 + spread * 0.5 * math.cos(ang_t), 29.78 + spread * 0.5 * math.sin(ang_t), z_t), (spread * 1.4, spread * 0.9, 0.26), rot_euler=(0.42 * math.sin(ang_t), -0.42 * math.cos(ang_t), ang_t))
+    # 9 organic multi-lobe rounded evergreen boxwood shrubs (smoothly subdivided overlapping organic domes — ZERO sharp cubes!)
+    for idx_h in range(9):
+        hx = 4.25 + idx_h * 1.18
+        h_var = 0.08 * math.sin(idx_h * 1.9)
+        # Main lower organic shrub cushion + 5 overlapping rounded botanical foliage lobes
+        b_fol.sphere((hx, 29.82, 0.96 + h_var), 0.56, u_segs=14, v_segs=10, scale_vec=(1.22, 0.88, 0.82))
+        for dlx, dly, dlz, r_l in (
+            (-0.32, 0.14, 0.18, 0.36),
+            ( 0.30, 0.12, 0.22, 0.38),
+            ( 0.02,-0.16, 0.30, 0.40),
+            (-0.18, 0.22, 0.08, 0.32),
+            ( 0.22,-0.10, 0.14, 0.34),
+        ):
+            b_fol.sphere((hx + dlx, 29.82 + dly, 0.96 + h_var + dlz), r_l, u_segs=12, v_segs=8, scale_vec=(1.10, 0.92, 0.88))
+    # Softly tapered sculpted weeping evergreen conifer at West end of planter (smooth overlapping rounded conical bough tiers — wbaa_exterior_2017.jpg!)
+    b_metal.cyl((3.25, 29.80, 1.55), 0.055, 0.02, 1.95, segs=10)
+    for kz_t in range(11):
+        frac = kz_t / 10.0
+        z_t = 0.82 + kz_t * 0.26
+        r_tier = max(0.08, 0.54 * (1.0 - 0.82 * frac))
+        b_fol.sphere((3.25, 29.80, z_t), r_tier, u_segs=14, v_segs=10, scale_vec=(1.02, 0.95, 0.88))
+        if kz_t < 9:
+            for kb in range(5):
+                ab = kb * (2.0 * math.pi / 5.0) + kz_t * 0.65
+                b_fol.sphere(
+                    (3.25 + r_tier * 0.62 * math.cos(ab), 29.80 + r_tier * 0.62 * math.sin(ab), z_t - 0.05),
+                    r_tier * 0.52, u_segs=10, v_segs=8, scale_vec=(1.0, 1.0, 0.78),
+                )
     # Iconic 3D Cream/Limestone Arch Emblem (LEFT/East at X=12.15!) + 'ST. THOMAS AQUINAS / THE CATHOLIC CENTER AT PURDUE' (centered at X=7.25 — exact order of wbaa_exterior_2017.jpg!)
     ex_l, ey_l, ez_l = 12.15, 29.25, 5.42
     for dx_e in (-0.28, 0.0, 0.28):
@@ -1134,12 +1213,18 @@ def build_exterior_shell(mats):
     conn_e_ops = [(-10.5, 3.60, 1.15, 3.25)]
     b_brick.wall_y_with_openings(-13.38, -12.96, -15.25, -5.90, Z_PLINTH, Z_CONN_ROOF, conn_w_ops)
     b_brick.wall_y_with_openings(3.13, 3.55, -15.25, -5.90, Z_PLINTH, Z_CONN_ROOF, conn_e_ops)
-    for cx_w in (-13.17, 3.34):
+    for cx_w, in_sign in ((-13.17, 1), (3.34, -1)):
         b_glass.box((cx_w, -10.5, 2.20), (0.03, 3.48, 1.98))
         b_metal.box((cx_w, -10.5, 1.18), (0.16, 3.60, 0.08))
         b_metal.box((cx_w, -10.5, 3.22), (0.16, 3.60, 0.08))
         for my_c in (-12.26, -11.08, -9.92, -8.74):
             b_metal.box((cx_w, my_c, 2.20), (0.16, 0.07, 2.10))
+        # Painted-plaster interior window reveal liners & stone interior sill (ZERO raw brick in reveals!)
+        rx_in = cx_w + in_sign * 0.16
+        b_stone.box((rx_in, -10.5, 1.16), (0.24, 3.64, 0.04))
+        b_win_pl.box((rx_in, -10.5, 3.24), (0.22, 3.62, 0.03))
+        b_win_pl.box((rx_in, -12.31, 2.20), (0.22, 0.03, 2.10))
+        b_win_pl.box((rx_in, -8.69, 2.20), (0.22, 0.03, 2.10))
     b_flat.box_bounds(-13.00, 3.16, -15.25, -5.90, Z_CONN_ROOF - 0.16, Z_CONN_ROOF)
     b_metal.box_bounds(-13.44, -12.92, -15.25, -5.90, Z_CONN_ROOF, Z_CONN_COPING)
     b_metal.box_bounds(3.09, 3.61, -15.25, -5.90, Z_CONN_ROOF, Z_CONN_COPING)
@@ -1154,16 +1239,18 @@ def build_exterior_shell(mats):
 
     # --- F. ZONE 5: SOUTH 2-STORY OFFICE, CLASSROOM & NEWMAN HALL WING (X=-14.95..+17.48, Y=-33.50..-15.25, Z=0..8.15 m!) ---
     sx0, sx1, sy0, sy1 = -14.95, 17.48, -33.50, -15.25
-    # Concrete base plinth (cut cleanly at South parking entrance X=-2.0..+2.0!)
+    # Concrete base plinth (cut cleanly at South parking entrance X=-2.0..+2.0 AND North Connector opening X=-12.96..+3.13 -> 100% FLUSH WALKABLE FLOOR!)
     b_conc.box_bounds(sx0 - 0.03, -2.00, sy0 - 0.03, sy0 + 0.42, 0.055, Z_PLINTH)
     b_conc.box_bounds(2.00, sx1 + 0.03, sy0 - 0.03, sy0 + 0.42, 0.055, Z_PLINTH)
     b_conc.box_bounds(sx0 - 0.03, sx0 + 0.42, sy0 + 0.42, sy1 + 0.03, 0.055, Z_PLINTH)
     b_conc.box_bounds(sx1 - 0.42, sx1 + 0.03, sy0 + 0.42, sy1 + 0.03, 0.055, Z_PLINTH)
-    b_conc.box_bounds(sx0 + 0.42, sx1 - 0.42, sy1 - 0.42, sy1 + 0.03, 0.055, Z_PLINTH)
+    b_conc.box_bounds(sx0 + 0.42, -12.96, sy1 - 0.42, sy1 + 0.03, 0.055, Z_PLINTH)
+    b_conc.box_bounds(3.13, sx1 - 0.42, sy1 - 0.42, sy1 + 0.03, 0.055, Z_PLINTH)
 
-    # Helper to frame punched 2025 modern dark-bronze rectangular windows cleanly on South Wing!
+    # Helper to frame punched 2025 modern dark-bronze rectangular windows + 4-sided interior plaster reveal liners & stone sills (ZERO raw brick indoors!)
     def frame_rect_win(center, width, height, axis="Y", out_sign=-1):
         cx, cy, cz = center
+        in_sign = -out_sign
         if axis == "Y":
             b_stone.box((cx, cy + out_sign * 0.04, cz - height * 0.5 - 0.05), (width + 0.16, 0.46, 0.10))
             b_metal.box((cx, cy, cz - height * 0.5 + 0.04), (width, 0.16, 0.08))
@@ -1171,6 +1258,12 @@ def build_exterior_shell(mats):
             for dx in (-width * 0.5 + 0.04, 0.0, width * 0.5 - 0.04):
                 b_metal.box((cx + dx, cy, cz), (0.07, 0.16, height))
             b_glass.box((cx, cy, cz), (width - 0.10, 0.03, height - 0.14))
+            # 4-sided interior painted-plaster reveal casing + pale interior sill (covers brick jamb thickness cleanly!)
+            ry_in = cy + in_sign * 0.16
+            b_stone.box((cx, ry_in + in_sign * 0.02, cz - height * 0.5 + 0.015), (width + 0.08, 0.24, 0.035))
+            b_win_pl.box((cx, ry_in, cz + height * 0.5 - 0.01), (width + 0.04, 0.22, 0.025))
+            b_win_pl.box((cx - width * 0.5 + 0.01, ry_in, cz), (0.025, 0.22, height))
+            b_win_pl.box((cx + width * 0.5 - 0.01, ry_in, cz), (0.025, 0.22, height))
         else:
             b_stone.box((cx + out_sign * 0.04, cy, cz - height * 0.5 - 0.05), (0.46, width + 0.16, 0.10))
             b_metal.box((cx, cy, cz - height * 0.5 + 0.04), (0.16, width, 0.08))
@@ -1178,6 +1271,12 @@ def build_exterior_shell(mats):
             for dy in (-width * 0.5 + 0.04, 0.0, width * 0.5 - 0.04):
                 b_metal.box((cx, cy + dy, cz), (0.16, 0.07, height))
             b_glass.box((cx, cy, cz), (0.03, width - 0.10, height - 0.14))
+            # 4-sided interior painted-plaster reveal casing + pale interior sill
+            rx_in = cx + in_sign * 0.16
+            b_stone.box((rx_in + in_sign * 0.02, cy, cz - height * 0.5 + 0.015), (0.24, width + 0.08, 0.035))
+            b_win_pl.box((rx_in, cy, cz + height * 0.5 - 0.01), (0.22, width + 0.04, 0.025))
+            b_win_pl.box((rx_in, cy - width * 0.5 + 0.01, cz), (0.22, 0.025, height))
+            b_win_pl.box((rx_in, cy + width * 0.5 - 0.01, cz), (0.22, 0.025, height))
 
     # South Wall (Y = -33.50): 2-story 2025 dark-bronze windows + South Glazed Entrance (X=-2.0..+2.0)
     s_l1_x = [-12.2, -8.8, -5.4, 5.4, 8.8, 12.2, 15.0]
@@ -1253,7 +1352,7 @@ def build_exterior_shell(mats):
         b_steel.cyl((vx, vy, Z_SWING_ROOF + 0.25), 0.28, 0.34, 0.50, segs=16)
 
     for b in (b_brick, b_stone, b_conc, b_metal, b_shingle, b_flat, b_glass,
-              b_stained, b_steel, b_marble, b_bell, b_fol, b_led_w):
+              b_stained, b_steel, b_marble, b_bell, b_fol, b_led_w, b_win_pl):
         b.finish()
 
 
@@ -1519,11 +1618,31 @@ def build_church_interior(mats):
     for sy_sc in (-4.4, -3.2, -2.0, -0.8, 0.4, 1.6):
         b_oak.box((-10.60, sy_sc, z_fl + 1.50), (0.08, 0.14, 3.00))  # vertical oak chapel screen slats
     b_oak.box((-10.60, -1.40, z_fl + 2.98), (0.14, 6.40, 0.12))
-    # Adoration Chapel Marble Altar, Golden Monstrance, Votive Candle Stand & Kneeling Benches
-    b_marble.box((-15.40, -1.40, z_fl + 0.55), (0.78, 1.75, 1.02))
-    b_gold.cyl((-15.40, -1.40, z_fl + 1.24), 0.08, 0.04, 0.34, segs=14)
-    b_gold.cyl((-15.40, -1.40, z_fl + 1.56), 0.22, 0.22, 0.05, segs=20, rot_euler=(0.0, math.pi * 0.5, 0.0))  # sunburst monstrance
-    b_marble.cyl((-15.40, -1.40, z_fl + 1.56), 0.08, 0.08, 0.06, segs=18, rot_euler=(0.0, math.pi * 0.5, 0.0))
+    # Adoration Chapel Marble Altar dressed w/ Overhanging White Cloth, Liturgical Crimson-Gold Frontal, Twin Candlesticks, Wall Tabernacle & Monstrance!
+    b_marble.box((-15.40, -1.40, z_fl + 0.50), (0.82, 1.82, 0.96))
+    b_marble.box((-15.40, -1.40, z_fl + 1.01), (0.90, 1.92, 0.06))  # overhanging linen mensa cloth
+    b_crim.box((-14.98, -1.40, z_fl + 0.56), (0.03, 1.48, 0.72))    # embroidered crimson liturgical frontal
+    b_gold.box((-14.96, -1.40, z_fl + 0.56), (0.02, 0.06, 0.42))    # gold frontal cross vertical
+    b_gold.box((-14.96, -1.40, z_fl + 0.64), (0.02, 0.28, 0.06))    # gold frontal cross arm
+    for cy_ac in (-2.05, -0.75):
+        b_gold.cyl((-15.32, cy_ac, z_fl + 1.16), 0.055, 0.025, 0.24, segs=12)
+        b_marble.cyl((-15.32, cy_ac, z_fl + 1.38), 0.020, 0.020, 0.22, segs=10)
+        b_cand.sphere((-15.32, cy_ac, z_fl + 1.52), 0.024, scale_vec=(0.8, 0.8, 1.7))
+    b_gold.cyl((-15.40, -1.40, z_fl + 1.22), 0.08, 0.04, 0.34, segs=14)
+    b_gold.cyl((-15.40, -1.40, z_fl + 1.54), 0.22, 0.22, 0.05, segs=20, rot_euler=(0.0, math.pi * 0.5, 0.0))  # sunburst monstrance
+    b_marble.cyl((-15.40, -1.40, z_fl + 1.54), 0.08, 0.08, 0.06, segs=18, rot_euler=(0.0, math.pi * 0.5, 0.0))
+    # Adoration Chapel Wall-Mounted Gilded Tabernacle & Red Sanctuary Lamp (on South wall at Y=-4.85)
+    b_oak.box((-15.40, -4.75, z_fl + 1.15), (0.58, 0.42, 0.10))
+    b_gold.box((-15.40, -4.75, z_fl + 1.44), (0.44, 0.36, 0.48))
+    b_red.cyl((-14.80, -4.60, z_fl + 1.95), 0.08, 0.06, 0.20, segs=14)
+    b_gold.rod((-14.80, -4.60, z_fl + 2.05), (-14.80, -4.60, z_fl + 3.60), 0.014, segs=8)
+    # Framed Oak & Bronze Stations of the Cross Art Panels along South Nave & Adoration Walls (INT-4!)
+    for sx_st in (-11.8, -9.2, -6.6, -2.0, 1.2, 5.2, 9.2, 13.2):
+        b_oak.box((sx_st, -5.58, z_fl + 2.05), (0.62, 0.06, 0.78))
+        b_gran.box((sx_st, -5.55, z_fl + 2.05), (0.50, 0.03, 0.66))
+        b_bronze.box((sx_st, -5.53, z_fl + 2.08), (0.28, 0.03, 0.36))
+        b_gold.box((sx_st, -5.53, z_fl + 2.48), (0.04, 0.03, 0.14))
+        b_gold.box((sx_st, -5.53, z_fl + 2.51), (0.10, 0.03, 0.035))
     # Votive candle rack in Adoration Chapel
     b_metal.box((-15.20, 1.20, z_fl + 0.55), (0.45, 1.10, 0.92))
     for vy_c in (0.85, 1.02, 1.20, 1.38, 1.55):
@@ -1535,10 +1654,14 @@ def build_church_interior(mats):
         b_crim.box((-13.05, ky_a, z_fl + 0.14), (0.18, 1.55, 0.06))
 
     # --- E. NORTH GATHER SPACE / NARTHEX (X=-16.88..+15.60, Y=23.6..28.8) & WALKABLE NORTH COAT VESTIBULE! ---
-    # Partition wall separating North Gather Space from Main Nave (Y=23.60) extending wall-to-wall w/ oak cap rail & wide oak sanctuary portals!
+    # Partition wall separating North Gather Space from Main Nave (Y=23.60) extending wall-to-wall w/ oak cap rail, dark baseboard & wide oak portals!
     gath_ops = [(-7.5, 2.40, z_fl, 2.65), (-0.70, 3.20, z_fl, 2.65), (7.5, 2.40, z_fl, 2.65)]
     b_plaster.wall_x_with_openings(-16.88, 15.80, 23.50, 23.72, z_fl, 3.85, gath_ops)
     b_oak.box((-0.54, 23.61, 3.89), (32.68, 0.28, 0.08))  # continuous oak cap rail along partition top
+    # Crisp dark-walnut cove baseboard along Gather Space partition segments
+    for bx0, bx1 in ((-16.88, -8.70), (-6.30, -2.30), (0.90, 6.30), (8.70, 15.80)):
+        b_timb.box_bounds(bx0, bx1, 23.72, 23.75, z_fl, z_fl + 0.12)
+        b_timb.box_bounds(bx0, bx1, 23.47, 23.50, z_fl, z_fl + 0.12)
     for gx, gw, gz0, gz1 in gath_ops:
         b_oak.box((gx, 23.61, gz1 - 0.04), (gw + 0.12, 0.26, 0.08))
         b_oak.box((gx - gw * 0.5, 23.61, (gz0 + gz1) * 0.5), (0.08, 0.26, gz1 - gz0))
@@ -1555,14 +1678,37 @@ def build_church_interior(mats):
     b_oak.box((-10.50, 30.65, z_fl + 0.22), (0.08, 0.42, 0.44))
     b_metal.rod((-13.4, 30.72, z_fl + 1.65), (-4.0, 30.72, z_fl + 1.65), 0.018)  # coat rail
     b_led_w.box((-8.60, 30.25, 3.64), (1.40, 0.45, 0.04))
-    # Hospitality welcome desk, 2 granite holy water fonts, ministry bulletin display & warm Gather Space ceiling lights!
-    b_oak.box((5.20, 26.80, z_fl + 0.54), (2.80, 0.72, 1.04))
-    b_gran.box((5.20, 26.80, z_fl + 1.08), (2.90, 0.80, 0.05))
+    # Enriched Hospitality Welcome Desk (with brochure stands & parish plaque), Carved Recessed-Bowl Granite Holy Water Fonts, Parish Bulletin Board & Waiting Bench!
+    b_oak.box((5.40, 27.00, z_fl + 0.52), (2.90, 0.76, 1.00))
+    b_timb.box((5.40, 26.61, z_fl + 0.52), (2.68, 0.03, 0.76))  # recessed front panel reveal
+    b_gran.box((5.40, 27.00, z_fl + 1.05), (3.00, 0.84, 0.055))
+    b_gold.box((5.40, 26.59, z_fl + 0.68), (1.10, 0.02, 0.16))  # brass welcome plaque
+    for bx_br in (4.35, 4.75, 6.20):
+        b_marble.box((bx_br, 27.05, z_fl + 1.18), (0.22, 0.14, 0.22), rot_euler=(0.25, 0.0, 0.0))  # parish brochures!
+    # Parish Ministry Bulletin & Photo Display Board on Gather Space partition wall (X=3.6, Y=23.76) + Oak Waiting Bench (X=11.0, Y=27.8)
+    b_oak.box((3.60, 23.76, z_fl + 1.68), (2.80, 0.08, 1.30))
+    b_crim.box((3.60, 23.79, z_fl + 1.68), (2.62, 0.04, 1.12))  # tackboard backing
+    for px_f in (2.65, 3.30, 3.95, 4.55):
+        b_marble.box((px_f, 23.81, z_fl + 1.72 + 0.12 * math.sin(px_f * 2.0)), (0.36, 0.015, 0.46))  # pinned parish flyers
+    b_oak.box((10.80, 27.80, z_fl + 0.46), (2.30, 0.56, 0.06))   # Gather Space oak bench
+    b_crim.box((10.80, 27.80, z_fl + 0.51), (2.22, 0.48, 0.05))  # cushioned pad
+    for bx_l in (9.85, 11.75):
+        b_oak.box((bx_l, 27.80, z_fl + 0.23), (0.10, 0.48, 0.44))
+    # Two Granite Holy Water Fonts with Carved Raised Stone Rim Bowls (water cleanly RECESSED inside the stone rim! INT-4!)
     for hx_f in (-2.2, 0.8):
-        b_gran.cyl((hx_f, 25.00, z_fl + 0.50), 0.16, 0.26, 0.92, segs=18)
-        b_water.cyl((hx_f, 25.00, z_fl + 0.98), 0.21, 0.21, 0.025, segs=18)
+        b_gran.cyl((hx_f, 25.00, z_fl + 0.47), 0.17, 0.27, 0.90, segs=18)  # stone pedestal (top at z_fl + 0.92)
+        for ki_h in range(12):
+            ah = ki_h * (2.0 * math.pi / 12.0)
+            b_gran.box((hx_f + 0.245 * math.cos(ah), 25.00 + 0.245 * math.sin(ah), z_fl + 0.96), (0.065, 0.145, 0.09), rot_z=ah)
+        b_water.cyl((hx_f, 25.00, z_fl + 0.94), 0.215, 0.215, 0.02, segs=18)  # recessed inside carved stone bowl!
+    # 5 Rod-Suspended Architectural Gather Space Pendant Chandeliers anchored CLEANLY into the exact roof deck above each X (ZERO floating fixtures! INT-1!)
     for lx_g in (-10.0, -5.0, -0.7, 4.5, 9.8):
-        b_led_w.box((lx_g, 26.40, 8.60), (0.60, 1.40, 0.04))
+        z_ceil_g = (13.18 - abs(lx_g - (-9.90)) * 0.61) if lx_g < -2.80 else 9.20
+        b_metal.rod((lx_g, 26.30, 5.75), (lx_g, 26.30, z_ceil_g), 0.018, segs=8)
+        b_metal.cyl((lx_g, 26.30, z_ceil_g - 0.04), 0.09, 0.09, 0.08, segs=14)  # ceiling anchor canopy!
+        b_metal.cyl((lx_g, 26.30, 5.55), 0.17, 0.17, 0.48, segs=18)
+        b_led_w.cyl((lx_g, 26.30, 5.29), 0.15, 0.15, 0.06, segs=18)
+        b_led_w.cyl((lx_g, 26.30, 5.81), 0.135, 0.135, 0.04, segs=18)
 
     for b in (b_terr, b_gran, b_gdark, b_marble, b_oak, b_timb, b_cedar, b_brick, b_plaster,
               b_crim, b_metal, b_gold, b_steel, b_bronze, b_water, b_piano, b_glass,
@@ -1583,6 +1729,7 @@ def build_south_wing_interior(mats):
     b_oak = MeshBatch("ST_SW_Doors_Tables_Shelves_Oak", mats["oak"])
     b_timb = MeshBatch("ST_SW_Frames_Stalls_Walnut", mats["timber_dark"])
     b_crim = MeshBatch("ST_SW_Chairs_Sofas_Crimson", mats["crimson"])
+    b_slate = MeshBatch("ST_SW_Chairs_Exec_Slate", mats["fabric_slate"])
     b_steel = MeshBatch("ST_SW_Legs_Rails_Faucets", mats["stainless"])
     b_gran = MeshBatch("ST_SW_Counters_Vanities", mats["granite"])
     b_porc = MeshBatch("ST_SW_Restroom_Porcelain", mats["porcelain"])
@@ -1591,34 +1738,134 @@ def build_south_wing_interior(mats):
     b_metal = MeshBatch("ST_SW_Dark_Trim", mats["dark_metal"])
     b_gold = MeshBatch("ST_SW_Book_Gold_Plaques", mats["gold"])
     b_navy = MeshBatch("ST_SW_Books_Navy", mats["book_navy"])
+    b_forest = MeshBatch("ST_SW_Books_Forest", mats["book_forest"])
+    b_tan = MeshBatch("ST_SW_Books_Tan", mats["book_tan"])
+    b_parch = MeshBatch("ST_SW_Books_Parchment", mats["book_parch"])
+    b_scr = MeshBatch("ST_SW_Monitors_Screens", mats["screen_dark"])
+    b_fol_in = MeshBatch("ST_SW_Indoor_Plants", mats["foliage"], smooth=True)
     b_led_tr = MeshBatch("ST_SW_LED_Troffers", mats["led_troffer"])
     b_led_w = MeshBatch("ST_SW_Newman_Pendants", mats["led_warm"])
     b_exit = MeshBatch("ST_SW_Exit_Signs", mats["exit_green"])
 
-    def add_chair(cx, cy, z_base, rot_z=0.0):
-        """Grounded 4-legged institutional chair (backrest toward +local_x, seat facing -local_x)."""
+    def add_chair(cx, cy, z_base, rot_z=0.0, fabric_batch=None):
+        """Contoured, beveled ergonomic institutional chair (curved waterfall seat, 12-deg reclined contoured backrest, 4 splayed chrome legs + stretchers! INT-3!)."""
+        fb = fabric_batch if fabric_batch is not None else b_crim
         ca, sa = math.cos(rot_z), math.sin(rot_z)
-        b_crim.box((cx, cy, z_base + 0.45), (0.44, 0.42, 0.05), rot_z=rot_z)
-        b_crim.box((cx + 0.20 * ca, cy + 0.20 * sa, z_base + 0.72), (0.045, 0.42, 0.40), rot_z=rot_z)
-        for lx_c in (-0.18, 0.18):
-            for ly_c in (-0.17, 0.17):
-                wx = cx + lx_c * ca - ly_c * sa
-                wy = cy + lx_c * sa + ly_c * ca
-                b_steel.cyl((wx, wy, z_base + 0.22), 0.015, 0.015, 0.44, segs=8)
-            # Backrest upright support struts
-            wx_b = cx + 0.18 * ca - lx_c * 0.9 * sa
-            wy_b = cy + 0.18 * sa + lx_c * 0.9 * ca
-            b_steel.cyl((wx_b, wy_b, z_base + 0.54), 0.013, 0.013, 0.22, segs=8)
+
+        def to_w(lx, ly, lz):
+            return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z_base + lz)
+
+        # Cushioned contoured seat pan + rounded front waterfall roll + dark under-seat shell
+        fb.box(to_w(-0.01, 0.0, 0.455), (0.42, 0.43, 0.048), rot_z=rot_z)
+        fb.cyl(to_w(-0.215, 0.0, 0.452), 0.025, 0.025, 0.425, segs=12, rot_euler=(math.pi * 0.5, 0.0, rot_z))
+        b_metal.box(to_w(0.0, 0.0, 0.425), (0.38, 0.39, 0.018), rot_z=rot_z)
+        # Smoothly reclined 12-degree contoured ergonomic backrest (upper & lower curved lumbar panels — ZERO awkward gap!)
+        tilt = math.radians(12.0)
+        fb.box(to_w(0.20, 0.0, 0.65), (0.042, 0.41, 0.24), rot_euler=(0.0, tilt, rot_z))
+        fb.box(to_w(0.23, 0.0, 0.79), (0.040, 0.42, 0.16), rot_euler=(0.0, tilt * 0.8, rot_z))
+        fb.cyl(to_w(0.245, 0.0, 0.87), 0.020, 0.020, 0.415, segs=10, rot_euler=(math.pi * 0.5, 0.0, rot_z))
+        # Curved tubular chrome lumbar uprights connecting seat frame seamlessly into backrest
+        for ly_u in (-0.14, 0.14):
+            b_steel.rod(to_w(0.14, ly_u, 0.425), to_w(0.21, ly_u, 0.76), 0.013, segs=8)
+        # 4 gently splayed tubular chrome legs + horizontal H-stretchers + black floor glides
+        fl = to_w(-0.18, -0.18, 0.425); fl_g = to_w(-0.205, -0.195, 0.0)
+        fr = to_w(-0.18,  0.18, 0.425); fr_g = to_w(-0.205,  0.195, 0.0)
+        bl = to_w( 0.16, -0.18, 0.425); bl_g = to_w( 0.205, -0.195, 0.0)
+        br = to_w( 0.16,  0.18, 0.425); br_g = to_w( 0.205,  0.195, 0.0)
+        for p_top, p_bot in ((fl, fl_g), (fr, fr_g), (bl, bl_g), (br, br_g)):
+            b_steel.rod(p_top, p_bot, 0.013, segs=8)
+            b_metal.cyl((p_bot[0], p_bot[1], z_base + 0.01), 0.017, 0.017, 0.02, segs=8)
+        # Side & cross structural stretchers
+        b_steel.rod(to_w(-0.195, -0.19, 0.16), to_w(0.185, -0.19, 0.16), 0.010, segs=6)
+        b_steel.rod(to_w(-0.195,  0.19, 0.16), to_w(0.185,  0.19, 0.16), 0.010, segs=6)
+        b_steel.rod(to_w( 0.00,  -0.19, 0.16), to_w(0.00,   0.19, 0.16), 0.010, segs=6)
+
+    def add_swivel_chair(cx, cy, z_base, rot_z=0.0):
+        """High-back 5-star caster executive swivel chair w/ curved armrests (for L2 Pastoral Offices & Parish Conference Room!)."""
+        ca, sa = math.cos(rot_z), math.sin(rot_z)
+
+        def to_w(lx, ly, lz):
+            return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z_base + lz)
+
+        # 5-star brushed steel caster base + pneumatic center cylinder
+        b_steel.cyl(to_w(0.0, 0.0, 0.25), 0.028, 0.028, 0.36, segs=12)
+        for k5 in range(5):
+            a5 = rot_z + k5 * (2.0 * math.pi / 5.0)
+            px5 = cx + 0.27 * math.cos(a5)
+            py5 = cy + 0.27 * math.sin(a5)
+            b_steel.rod((cx, cy, z_base + 0.09), (px5, py5, z_base + 0.055), 0.015, segs=8)
+            b_metal.cyl((px5, py5, z_base + 0.025), 0.024, 0.024, 0.045, segs=10)
+        # Plush cushioned seat + waterfall front + high reclined contoured backrest + curved loop armrests
+        b_slate.box(to_w(-0.01, 0.0, 0.47), (0.46, 0.48, 0.065), rot_z=rot_z)
+        b_slate.cyl(to_w(-0.23, 0.0, 0.468), 0.032, 0.032, 0.47, segs=12, rot_euler=(math.pi * 0.5, 0.0, rot_z))
+        tilt = math.radians(11.0)
+        b_slate.box(to_w(0.22, 0.0, 0.74), (0.055, 0.46, 0.52), rot_euler=(0.0, tilt, rot_z))
+        b_slate.cyl(to_w(0.265, 0.0, 0.99), 0.028, 0.028, 0.45, segs=12, rot_euler=(math.pi * 0.5, 0.0, rot_z))
+        for ly_a in (-0.25, 0.25):
+            b_metal.rod(to_w(-0.14, ly_a, 0.46), to_w(-0.14, ly_a, 0.65), 0.014, segs=8)
+            b_metal.rod(to_w(-0.14, ly_a, 0.65), to_w(0.18, ly_a, 0.65), 0.016, segs=8)
+            b_metal.rod(to_w(0.18, ly_a, 0.65), to_w(0.18, ly_a, 0.46), 0.014, segs=8)
+
+    def add_troffer(cx, cy, z_ceil, w=1.22, d=0.61):
+        """Framed architectural 2x4 recessed LED troffer."""
+        b_metal.box((cx, cy, z_ceil - 0.055), (w + 0.05, d + 0.05, 0.022))
+        b_led_tr.box((cx, cy, z_ceil - 0.068), (w - 0.04, d - 0.04, 0.016))
+
+    def add_diffuser(cx, cy, z_ceil):
+        """Brushed-aluminum concentric 4-way HVAC ceiling diffuser."""
+        b_steel.box((cx, cy, z_ceil - 0.058), (0.58, 0.58, 0.018))
+        b_metal.box((cx, cy, z_ceil - 0.068), (0.44, 0.44, 0.012))
+        b_steel.box((cx, cy, z_ceil - 0.074), (0.28, 0.28, 0.012))
+
+    def add_realistic_bookcase(cx, cy, z_base, rot_z=0.0, width=2.40, seed=0):
+        """Open oak bookcase populated with realistic slim varied-height/varied-thickness muted archival volumes, natural gaps & leaning books (INT-3!)."""
+        ca, sa = math.cos(rot_z), math.sin(rot_z)
+
+        def to_w(lx, ly, lz):
+            return (cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z_base + lz)
+
+        b_oak.box(to_w(0.0, 0.14, 1.12), (width, 0.06, 2.24), rot_z=rot_z)
+        b_oak.box(to_w(-width * 0.5 + 0.03, 0.0, 1.12), (0.06, 0.36, 2.24), rot_z=rot_z)
+        b_oak.box(to_w( width * 0.5 - 0.03, 0.0, 1.12), (0.06, 0.36, 2.24), rot_z=rot_z)
+        for sz_b in (0.08, 0.58, 1.08, 1.58, 2.20):
+            b_oak.box(to_w(0.0, 0.0, sz_b), (width - 0.04, 0.36, 0.04), rot_z=rot_z)
+        palettes = (b_navy, b_forest, b_tan, b_parch, b_crim, b_timb, b_slate)
+        for shelf_i, sz_b in enumerate((0.10, 0.60, 1.10, 1.60)):
+            x_cur = -width * 0.5 + 0.10
+            x_lim = width * 0.5 - 0.12
+            idx_b = 0
+            while x_cur < x_lim - 0.06:
+                h_hash = (idx_b * 17 + shelf_i * 31 + seed * 13) % 100
+                # Occasional natural shelf break / empty space
+                if h_hash in (11, 47, 83):
+                    x_cur += 0.14
+                    idx_b += 1
+                    continue
+                # Occasional horizontal stack of 2 reference books
+                if h_hash in (23, 69) and x_cur < x_lim - 0.28:
+                    palettes[(idx_b + shelf_i) % len(palettes)].box(to_w(x_cur + 0.11, -0.02, sz_b + 0.025), (0.20, 0.24, 0.038), rot_z=rot_z)
+                    palettes[(idx_b + shelf_i + 2) % len(palettes)].box(to_w(x_cur + 0.11, -0.02, sz_b + 0.062), (0.18, 0.22, 0.032), rot_z=rot_z)
+                    x_cur += 0.25
+                    idx_b += 1
+                    continue
+                bk_w = 0.026 + 0.008 * (h_hash % 5)   # realistic slim 2.6..5.8 cm spine thickness!
+                bk_h = 0.20 + 0.022 * ((h_hash // 5) % 7)  # varied 20..33 cm book heights!
+                bk_d = 0.20 + 0.012 * (h_hash % 4)
+                lean = 0.16 if (h_hash % 29 == 0 and x_cur < x_lim - 0.12) else 0.0
+                target_b = palettes[(h_hash // 3 + shelf_i) % len(palettes)]
+                target_b.box(to_w(x_cur + bk_w * 0.5 + lean * 0.12, -0.02, sz_b + bk_h * 0.5), (bk_w, bk_d, bk_h), rot_euler=(0.0, lean, rot_z))
+                x_cur += bk_w + (0.045 if lean > 0 else 0.004)
+                idx_b += 1
 
     sx0, sx1, sy0, sy1 = -14.52, 17.05, -33.07, -15.68
 
-    # --- A. Level 1 Floor Slabs (Connector + Newman Hall + Library + Restrooms) ---
+    # --- A. Level 1 Floor Slabs (100% FLUSH Connector + Newman Hall + Library + Restrooms — ZERO concrete ledge!) ---
     b_wood.box_bounds(-12.95, 3.12, -15.68, -5.90, 0.055, Z_L1_FL + 0.03)  # Connector breezeway
     b_wood.box_bounds(sx0, sx1, sy0, sy1, 0.055, Z_L1_FL + 0.03)
     b_wood.box_bounds(sx1, 18.83, -23.87, -17.73, 0.055, Z_L1_FL + 0.03)
     z1 = Z_L1_FL + 0.03  # 0.09 m
 
-    # Level 1 & Level 2 Perimeter Painted Plaster Interior Linings (CUT CLEANLY around ALL 2025 exterior windows -> ZERO raw red brick inside ANY office/classroom/hall!)
+    # Level 1 & Level 2 Perimeter Painted Plaster Interior Linings (CUT CLEANLY around ALL 2025 exterior windows -> ZERO raw brick indoors!)
     s_l1_x = [-12.2, -8.8, -5.4, 5.4, 8.8, 12.2, 15.0]
     s_l2_x = [-12.2, -8.8, -5.4, -1.6, 1.6, 5.4, 8.8, 12.2, 15.0]
     w_wy = [-30.6, -26.8, -22.2, -18.2]
@@ -1630,12 +1877,12 @@ def build_south_wing_interior(mats):
     # West lining (L1 & L2) + continuous full-height Stairwell plaster lining (ZERO raw red brick band at slab line!)
     b_plaster.wall_y_with_openings(sx0, sx0 + 0.06, sy0 + 0.06, sy1 - 0.06, z1, Z_L1_CEIL, [(y, 1.75, 1.15, 2.85) for y in w_wy])
     b_plaster.wall_y_with_openings(sx0, sx0 + 0.06, sy0 + 0.06, sy1 - 0.06, Z_L2_FL, Z_L2_CEIL, [(y, 1.75, 4.75, 6.45) for y in w_wy])
-    b_plaster.box_bounds(sx0, sx0 + 0.06, -19.85, sy1 - 0.06, Z_L1_CEIL, Z_L2_FL)  # stairwell west slab-band lining!
+    b_plaster.box_bounds(sx0, sx0 + 0.06, -20.85, sy1 - 0.06, Z_L1_CEIL, Z_L2_FL)  # stairwell west slab-band lining!
     b_plaster.box_bounds(sx0, -10.55, sy1 - 0.06, sy1, Z_L1_CEIL, Z_L2_FL)         # stairwell north slab-band lining!
     b_plaster.box_bounds(sx0, -12.96, sy1 - 0.06, sy1, z1, Z_L1_CEIL)              # stairwell NW L1 plaster lining!
-    # Slab-edge finished plaster fascia wrapping Level 2 stairwell cutout
-    b_plaster.box_bounds(-14.52, -10.60, -19.86, -19.80, Z_L1_CEIL, Z_L2_FL)
-    b_plaster.box_bounds(-10.60, -10.54, -19.86, sy1, Z_L1_CEIL, Z_L2_FL)
+    # Slab-edge finished plaster fascia wrapping Level 2 stairwell cutout (Y = -20.80, X = -14.52..-10.60)
+    b_plaster.box_bounds(-14.52, -10.60, -20.86, -20.80, Z_L1_CEIL, Z_L2_FL)
+    b_plaster.box_bounds(-10.60, -10.54, -20.86, sy1, Z_L1_CEIL, Z_L2_FL)
     # East lining (L1 & L2 + East Bay)
     b_plaster.wall_y_with_openings(sx1 - 0.06, sx1, sy0 + 0.06, -23.88, z1, Z_L1_CEIL, [(y, 1.75, 1.15, 2.85) for y in (-30.6, -26.8)])
     b_plaster.wall_y_with_openings(sx1 - 0.06, sx1, sy0 + 0.06, -23.88, Z_L2_FL, Z_L2_CEIL, [(y, 1.75, 4.75, 6.45) for y in (-30.6, -26.8)])
@@ -1650,74 +1897,100 @@ def build_south_wing_interior(mats):
     b_plaster.wall_y_with_openings(-12.95, -12.89, -15.68, -5.90, z1, Z_L1_CEIL, [(-10.5, 3.60, 1.15, 3.25)])
     b_plaster.wall_y_with_openings(3.06, 3.12, -15.68, -5.90, z1, Z_L1_CEIL, [(-10.5, 3.60, 1.15, 3.25)])
 
-    # --- B. Level 1 Ceiling & Level 2 Floor Slab (CLEANLY CUT OUT around SW Switchback Stairwell X=-14.5..-10.6, Y=-19.8..-15.7!) ---
-    # Connector ceiling
+    # Dark-Walnut Architectural Cove Baseboards around ALL L1 & L2 Perimeter & Corridor Walls (INT-4!)
+    for zb_f in (z1, Z_L2_FL):
+        b_timb.box_bounds(sx0 + 0.06, -2.02, sy0 + 0.06, sy0 + 0.085, zb_f, zb_f + 0.11)
+        b_timb.box_bounds(2.02, sx1 - 0.06, sy0 + 0.06, sy0 + 0.085, zb_f, zb_f + 0.11)
+        if zb_f > 2.0:
+            b_timb.box_bounds(-2.02, 2.02, sy0 + 0.06, sy0 + 0.085, zb_f, zb_f + 0.11)
+        b_timb.box_bounds(sx0 + 0.06, sx0 + 0.085, sy0 + 0.06, sy1 - 0.06, zb_f, zb_f + 0.11)
+        b_timb.box_bounds(sx1 - 0.085, sx1 - 0.06, sy0 + 0.06, -23.88, zb_f, zb_f + 0.11)
+        b_timb.box_bounds(sx1 - 0.085, sx1 - 0.06, -17.72, sy1 - 0.06, zb_f, zb_f + 0.11)
+    b_timb.box_bounds(-12.89, -12.865, -15.68, -5.90, z1, z1 + 0.11)
+    b_timb.box_bounds(3.035, 3.06, -15.68, -5.90, z1, z1 + 0.11)
+    b_timb.box_bounds(sx0 + 0.06, sx1 - 0.06, sy1 - 0.085, sy1 - 0.06, Z_L2_FL, Z_L2_FL + 0.11)
+    b_timb.box_bounds(3.13, sx1 - 0.06, sy1 - 0.085, sy1 - 0.06, z1, z1 + 0.11)
+
+    # --- B. Level 1 Ceiling & Level 2 Floor Slab (SPACIOUS 5.12 m Stairwell Cutout X=-14.52..-10.60, Y=-20.80..-15.68 -> FULL HEADROOM!) ---
     b_ceil.box_bounds(-12.92, 3.10, -15.68, -5.90, Z_L1_CEIL - 0.06, Z_L1_CEIL)
-    # South Wing Level 1 ceiling & Level 2 slab split into 2 strictly disjoint rectangles leaving stairwell well 100% OPEN!
-    b_ceil.box_bounds(sx0, sx1, sy0, -19.80, Z_L1_CEIL - 0.06, Z_L1_CEIL)
-    b_ceil.box_bounds(-10.60, sx1, -19.80, sy1, Z_L1_CEIL - 0.06, Z_L1_CEIL)
+    b_ceil.box_bounds(sx0, sx1, sy0, -20.80, Z_L1_CEIL - 0.06, Z_L1_CEIL)
+    b_ceil.box_bounds(-10.60, sx1, -20.80, sy1, Z_L1_CEIL - 0.06, Z_L1_CEIL)
     b_ceil.box_bounds(sx1, 18.80, -23.85, -17.75, Z_L1_CEIL - 0.06, Z_L1_CEIL)
 
-    b_carp.box_bounds(sx0, sx1, sy0, -19.80, Z_L2_SLAB_BOT, Z_L2_FL)
-    b_carp.box_bounds(-10.60, sx1, -19.80, sy1, Z_L2_SLAB_BOT, Z_L2_FL)
+    b_carp.box_bounds(sx0, sx1, sy0, -20.80, Z_L2_SLAB_BOT, Z_L2_FL)
+    b_carp.box_bounds(-10.60, sx1, -20.80, sy1, Z_L2_SLAB_BOT, Z_L2_FL)
     b_carp.box_bounds(sx1, 18.80, -23.85, -17.75, Z_L2_SLAB_BOT, Z_L2_FL)
 
-    # --- C. Enclosed Switchback Stairwell (X=-14.45..-10.65, Y=-19.80..-15.75) w/ Smooth Monolithic Painted-Plaster Soffits! ---
-    st_cx = -12.55
+    # --- C. Code-Compliant Switchback Stairwell (X=-14.46..-10.62, Y=-20.80..-15.72) w/ Full Headroom, Dense-Baluster L2 Guardrail & Clean U-Turn Handrails (INT-2!) ---
     z_mid = (z1 + Z_L2_FL) * 0.5  # 2.085 m
-    y_bot, y_land, y_top = -19.80, -17.00, -15.75
-    # Mid-landing: smooth plaster underside + wood top
-    b_plaster.box_bounds(st_cx - 1.56, st_cx + 1.56, y_land - 0.01, y_top, z_mid - 0.22, z_mid - 0.04)
-    b_wood.box_bounds(st_cx - 1.54, st_cx + 1.54, y_land, y_top, z_mid - 0.04, z_mid)
-    # Smooth monolithic plaster sloped soffits strictly enclosing inset treads (ZERO coplanar tear, flush with L2 slab at y_bot=-19.80!)
+    y_f1_bot, y_land, y_top = -20.50, -17.30, -15.74
+    y_f2_top = -20.80  # arrives 100% FLUSH with Level 2 Lobby slab edge!
+    # Mid-landing: smooth monolithic painted plaster underside + hardwood top
+    b_plaster.box_bounds(-14.42, -10.66, y_land - 0.01, y_top, z_mid - 0.22, z_mid - 0.04)
+    b_wood.box_bounds(-14.40, -10.68, y_land, y_top, z_mid - 0.04, z_mid)
+    # Flight 1 (East side, fx1=-11.54, width=1.42 m) rises North (-20.50 -> -17.30, Z=0.09 -> 2.085) — 100% inside open well -> FULL 7.3 m headroom!
+    # Flight 2 (West side, fx2=-13.56, width=1.42 m) rises South (-17.30 -> -20.80, Z=2.085 -> 4.08) — arrives FLUSH with L2 Lobby!
     n_st = 12
-    run_l = y_land - y_bot
-    sd = run_l / n_st
+    sd1 = (y_land - y_f1_bot) / n_st
+    sd2 = (y_land - y_f2_top) / n_st
     sh = (z_mid - z1) / n_st
-    fx1, fx2 = st_cx - 0.78, st_cx + 0.78
-    b_plaster.sloped_slab(fx1 - 0.73, y_bot, z1 + 0.01,  fx1 + 0.73, y_bot, z1 + 0.01,  fx1 + 0.73, y_land - 0.012, z_mid - 0.04,  fx1 - 0.73, y_land - 0.012, z_mid - 0.04, 0.22)
-    b_plaster.sloped_slab(fx2 - 0.73, y_land - 0.012, z_mid - 0.02,  fx2 + 0.73, y_land - 0.012, z_mid - 0.02,  fx2 + 0.73, y_bot, Z_L2_FL - 0.03,  fx2 - 0.73, y_bot, Z_L2_FL - 0.03, 0.22)
+    fx1, fx2 = -11.54, -13.56
+    b_plaster.sloped_slab(fx1 - 0.72, y_f1_bot, z1 + 0.01,  fx1 + 0.72, y_f1_bot, z1 + 0.01,  fx1 + 0.72, y_land - 0.01, z_mid - 0.04,  fx1 - 0.72, y_land - 0.01, z_mid - 0.04, 0.22)
+    b_plaster.sloped_slab(fx2 - 0.72, y_land - 0.01, z_mid - 0.02,  fx2 + 0.72, y_land - 0.01, z_mid - 0.02,  fx2 + 0.72, y_f2_top, Z_L2_FL - 0.03,  fx2 - 0.72, y_f2_top, Z_L2_FL - 0.03, 0.22)
     for k in range(n_st):
-        ya = y_bot + k * sd
+        ya = y_f1_bot + k * sd1
         za = z1 + (k + 1) * sh
-        b_wood.box_bounds(fx1 - 0.705, fx1 + 0.705, ya, ya + sd, max(z1, za - sh), za)
-        yb = y_land - (k + 1) * sd
+        b_wood.box_bounds(fx1 - 0.70, fx1 + 0.70, ya, ya + sd1, max(z1, za - sh), za)
+        yb = y_land - (k + 1) * sd2
         zb = z_mid + (k + 1) * sh
-        b_wood.box_bounds(fx2 - 0.705, fx2 + 0.705, yb, yb + sd, zb - sh, zb)
-    # Grounded stainless center handrails (with 5 vertical newel posts!) + L2 stairwell guardrails w/ mid-rails!
-    b_steel.rod((st_cx, y_bot, z1 + 0.95), (st_cx, y_land, z_mid + 0.95), 0.024)
-    b_steel.rod((st_cx, y_land, z_mid + 0.95), (st_cx, y_bot, Z_L2_FL + 0.95), 0.024)
-    for py_p, pz_b, pz_t in (
-        (y_bot, z1, z1 + 0.95),
-        ((y_bot + y_land) * 0.5, (z1 + z_mid) * 0.5, (z1 + z_mid) * 0.5 + 0.95),
-        (y_land, z_mid, z_mid + 0.95),
-        ((y_bot + y_land) * 0.5, (z_mid + Z_L2_FL) * 0.5, (z_mid + Z_L2_FL) * 0.5 + 0.95),
-        (y_bot, Z_L2_FL, Z_L2_FL + 0.95),
-    ):
-        b_steel.rod((st_cx, py_p, pz_b), (st_cx, py_p, pz_t), 0.020)
-    b_steel.rod((-14.35, -19.80, Z_L2_FL + 1.05), (-12.55, -19.80, Z_L2_FL + 1.05), 0.024)
-    b_steel.rod((-14.35, -19.80, Z_L2_FL + 0.55), (-12.55, -19.80, Z_L2_FL + 0.55), 0.016)
-    b_steel.rod((-10.60, -19.80, Z_L2_FL + 1.05), (-10.60, -15.75, Z_L2_FL + 1.05), 0.024)
-    b_steel.rod((-10.60, -19.80, Z_L2_FL + 0.55), (-10.60, -15.75, Z_L2_FL + 0.55), 0.016)
-    for px_g in (-14.35, -13.45, -12.55):
-        b_steel.rod((px_g, -19.80, Z_L2_FL), (px_g, -19.80, Z_L2_FL + 1.05), 0.020)
-    for py_g in (-19.80, -18.45, -17.10, -15.75):
-        b_steel.rod((-10.60, py_g, Z_L2_FL), (-10.60, py_g, Z_L2_FL + 1.05), 0.020)
-    b_led_tr.box((st_cx, -17.80, Z_L2_CEIL - 0.06), (1.35, 0.60, 0.03))
+        b_wood.box_bounds(fx2 - 0.70, fx2 + 0.70, yb, yb + sd2, zb - sh, zb)
+    # Cleanly Separated Inner Well Handrails across 0.56 m center eye + Sleek Horizontal 180-deg Mid-Landing U-Turn Bar (ZERO plunging diagonal bars!)
+    x_r1, x_r2 = -12.28, -12.82
+    b_steel.rod((x_r1, y_f1_bot, z1 + 0.92), (x_r1, y_land, z_mid + 0.92), 0.022)
+    b_steel.rod((x_r1, y_f1_bot, z1 + 0.46), (x_r1, y_land, z_mid + 0.46), 0.014)
+    b_steel.rod((x_r2, y_land, z_mid + 0.92), (x_r2, y_f2_top, Z_L2_FL + 0.92), 0.022)
+    b_steel.rod((x_r2, y_land, z_mid + 0.46), (x_r2, y_f2_top, Z_L2_FL + 0.46), 0.014)
+    b_steel.rod((x_r1, y_land, z_mid + 0.92), (x_r2, y_land, z_mid + 0.92), 0.022)  # crisp 180-deg mid-landing return!
+    b_steel.rod((x_r1, y_land, z_mid + 0.46), (x_r2, y_land, z_mid + 0.46), 0.014)
+    for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
+        b_steel.rod((x_r1, y_f1_bot + frac * (y_land - y_f1_bot), z1 + frac * (z_mid - z1)),
+                    (x_r1, y_f1_bot + frac * (y_land - y_f1_bot), z1 + frac * (z_mid - z1) + 0.92), 0.016)
+        b_steel.rod((x_r2, y_land - frac * (y_land - y_f2_top), z_mid + frac * (Z_L2_FL - z_mid)),
+                    (x_r2, y_land - frac * (y_land - y_f2_top), z_mid + frac * (Z_L2_FL - z_mid) + 0.92), 0.016)
+    # Outer wall-mounted stainless handrails along West & East edges
+    b_steel.rod((-14.36, y_land, z_mid + 0.92), (-14.36, y_f2_top, Z_L2_FL + 0.92), 0.020)
+    b_steel.rod((-10.72, y_f1_bot, z1 + 0.92), (-10.72, y_land, z_mid + 0.92), 0.020)
+    # CONTINUOUS 1.07 m Level 2 Safety Guardrail w/ Dense Vertical Balusters (0.14 m spacing) closing the ENTIRE South opening over Flight 1 (X=-12.82..-10.58) + return post!
+    y_gr = -20.82
+    b_steel.rod((-12.82, y_gr, Z_L2_FL + 1.07), (-10.58, y_gr, Z_L2_FL + 1.07), 0.024)
+    b_steel.rod((-12.82, y_gr, Z_L2_FL + 0.08), (-10.58, y_gr, Z_L2_FL + 0.08), 0.016)
+    b_steel.rod((-12.82, y_gr, Z_L2_FL), (-12.82, y_gr, Z_L2_FL + 1.07), 0.024)  # sturdy corner newel post joining Flight 2 rail!
+    b_steel.rod((-10.58, y_gr, Z_L2_FL), (-10.58, y_gr, Z_L2_FL + 1.07), 0.024)
+    n_bal = 15
+    for kb in range(1, n_bal):
+        xb_g = -12.82 + kb * (2.24 / n_bal)
+        b_steel.rod((xb_g, y_gr, Z_L2_FL + 0.08), (xb_g, y_gr, Z_L2_FL + 1.07), 0.011, segs=6)
+    # Full-height East stairwell partition enclosure on L1 (below L2 Office #1 wall at X=-10.55) so East side is cleanly framed & safe!
+    b_plaster.box_bounds(-10.62, -10.48, -20.80, sy1 - 0.06, z1, Z_L1_CEIL)
+    b_timb.box_bounds(-10.48, -10.455, -20.80, sy1 - 0.06, z1, z1 + 0.11)
+    add_troffer(-12.55, -18.20, Z_L2_CEIL)
 
-    # --- D. LEVEL 1 ROOMS: CONNECTOR GALLERY, NEWMAN HALL, COFFEE BAR, LIBRARY & TILED RESTROOMS ---
-    # 0. Connector Gallery & Student Study Alcoves (X=-12.9..+3.1, Y=-15.6..-5.9 — wide central walkthrough clear!)
+    # --- D. LEVEL 1 ROOMS: CONNECTOR GALLERY, NEWMAN HALL, DETAILED KITCHENETTE, LIBRARY & TILED RESTROOMS ---
+    # 0. Connector Gallery & Student Study Alcoves (X=-12.9..+3.1, Y=-15.6..-5.9 — 100% flush walkthrough into Newman Hall!)
     for cx_st in (-10.4, 0.6):
         b_oak.box((cx_st, -10.50, z1 + 0.74), (1.50, 2.20, 0.05))
         for dx_s in (-0.65, 0.65):
             for dy_s in (-0.95, 0.95):
                 b_steel.cyl((cx_st + dx_s, -10.50 + dy_s, z1 + 0.37), 0.022, 0.022, 0.72, segs=8)
         for dy_c in (-0.55, 0.55):
-            add_chair(cx_st - 1.02, -10.50 + dy_c, z1, math.pi)
-            add_chair(cx_st + 1.02, -10.50 + dy_c, z1, 0.0)
-        b_led_tr.box((cx_st, -10.50, Z_L1_CEIL - 0.07), (1.25, 0.58, 0.03))
-    # Partition dividing Newman Hall (X=-14.5..+5.6) from Library & Restrooms (X=+5.8..+17.0) with complete framed walnut jambs & doors!
+            add_chair(cx_st - 1.02, -10.50 + dy_c, z1, math.pi, b_slate)
+            add_chair(cx_st + 1.02, -10.50 + dy_c, z1, 0.0, b_slate)
+        add_troffer(cx_st, -10.50, Z_L1_CEIL)
+    # Partition dividing Newman Hall (X=-14.5..+5.6) from Library & Restrooms (X=+5.8..+17.0) with complete framed walnut jambs, doors & baseboards!
     b_plaster.wall_y_with_openings(5.60, 5.78, sy0 + 0.06, sy1 - 0.06, z1, Z_L1_CEIL, [(-28.5, 1.90, z1, 2.30), (-21.8, 1.15, z1, 2.28), (-18.2, 1.15, z1, 2.28)])
+    for by0, by1 in ((sy0 + 0.06, -29.45), (-27.55, -22.38), (-21.22, -18.78), (-17.62, sy1 - 0.06)):
+        b_timb.box_bounds(5.575, 5.60, by0, by1, z1, z1 + 0.11)
+        b_timb.box_bounds(5.78, 5.805, by0, by1, z1, z1 + 0.11)
     for dy_d, dw_d in ((-28.5, 1.90), (-21.8, 1.15), (-18.2, 1.15)):
         b_timb.box((5.69, dy_d, 2.28), (0.24, dw_d + 0.14, 0.08))
         b_timb.box((5.69, dy_d - dw_d * 0.5, 1.18), (0.24, 0.08, 2.22))
@@ -1728,68 +2001,99 @@ def build_south_wing_interior(mats):
             b_steel.box((5.75, dy_d - 0.35, 1.05), (0.05, 0.14, 0.04))
     # Partition separating Library (Y=-33.0..-24.2) from Restrooms (Y=-24.2..-15.7) + Men's/Women's divider at Y=-19.95
     b_plaster.box_bounds(5.78, sx1 - 0.06, -24.28, -24.12, z1, Z_L1_CEIL)
+    b_timb.box_bounds(5.78, sx1 - 0.06, -24.305, -24.28, z1, z1 + 0.11)
     b_plaster.box_bounds(5.78, 18.77, -20.03, -19.87, z1, Z_L1_CEIL)
 
-    # 1. NEWMAN HALL (X=-14.4..+5.5, Y=-33.0..-19.8): Round Fellowship Tables + Grounded 4-Legged Chairs, Coffee Bar, Grounded Lounge Sofa!
+    # 1. NEWMAN HALL (X=-14.4..+5.5, Y=-33.0..-20.8): Round Fellowship Tables + Contoured Ergonomic Chairs, Detailed Kitchenette, Grounded Lounge!
     for tx_n in (-11.0, -5.8, -0.6, 3.2):
         for ty_n in (-29.8, -25.4):
             if tx_n == -0.6 and ty_n == -29.8:
                 continue  # keep clear walk-in path from South parking doors!
-            b_oak.cyl((tx_n, ty_n, z1 + 0.74), 0.82, 0.82, 0.045, segs=22)
+            b_oak.cyl((tx_n, ty_n, z1 + 0.74), 0.82, 0.82, 0.045, segs=24)
             b_steel.cyl((tx_n, ty_n, z1 + 0.37), 0.07, 0.07, 0.72, segs=12)
             b_steel.cyl((tx_n, ty_n, z1 + 0.02), 0.36, 0.36, 0.03, segs=18)
             for ka in range(4):
                 ac = ka * math.pi * 0.5 + math.pi * 0.25
-                cx_c, cy_c = tx_n + 1.08 * math.cos(ac), ty_n + 1.08 * math.sin(ac)
-                add_chair(cx_c, cy_c, z1, ac)
+                cx_c, cy_c = tx_n + 1.12 * math.cos(ac), ty_n + 1.12 * math.sin(ac)
+                add_chair(cx_c, cy_c, z1, ac, b_crim if (ka % 2 == 0) else b_slate)
             b_led_w.cyl((tx_n, ty_n, Z_L1_CEIL - 0.32), 0.22, 0.22, 0.14, segs=18)
             b_metal.rod((tx_n, ty_n, Z_L1_CEIL - 0.25), (tx_n, ty_n, Z_L1_CEIL), 0.014, segs=8)
-    # Coffee-and-Donuts Hospitality Kitchenette Bar along East Partition Wall of Newman Hall (X=4.68..5.56, Y=-26.6..-22.6 — clear of Connector & doorways!)
-    b_oak.box((5.14, -24.60, z1 + 0.46), (0.86, 4.00, 0.90))
-    b_gran.box((5.10, -24.60, z1 + 0.94), (0.94, 4.10, 0.06))
-    for uy in (-25.6, -24.6, -23.6):
-        b_steel.cyl((5.08, uy, z1 + 1.24), 0.14, 0.14, 0.52, segs=16)  # stainless coffee urns!
-    b_oak.box((5.36, -24.60, z1 + 2.15), (0.42, 4.00, 0.82))           # upper cabinetry
-    # Grounded Student Lounge Seating Corner (North-Center Newman Hall, X=-9.2..-6.8, Y=-21.4..-18.8)
-    b_timb.box((-8.00, -21.00, z1 + 0.10), (2.16, 0.82, 0.20))  # grounded walnut sofa base plinth
-    b_crim.box((-8.00, -21.00, z1 + 0.38), (2.20, 0.86, 0.36))
-    b_crim.box((-8.00, -21.35, z1 + 0.72), (2.20, 0.18, 0.48))
-    b_crim.box((-9.02, -21.00, z1 + 0.54), (0.16, 0.86, 0.36))  # armrests
-    b_crim.box((-6.98, -21.00, z1 + 0.54), (0.16, 0.86, 0.36))
-    b_oak.box((-8.00, -19.65, z1 + 0.42), (1.35, 0.68, 0.05))
+    # Detailed Coffee-and-Donuts Hospitality Kitchenette Bar along East Partition Wall (recessed panel doors, pulls, backsplash, sink, urns, microwave! INT-4!)
+    b_oak.box((5.14, -24.60, z1 + 0.45), (0.84, 4.00, 0.88))
+    b_timb.box((5.10, -24.60, z1 + 0.05), (0.76, 3.98, 0.10))  # recessed walnut toe-kick
+    b_gran.box((5.08, -24.60, z1 + 0.92), (0.94, 4.10, 0.06))  # granite counter
+    b_rtile.box((5.57, -24.60, z1 + 1.32), (0.04, 4.04, 0.74)) # ceramic tile backsplash
+    # Recessed lower & upper oak cabinet doors with dark seam reveals & stainless bar pulls (6 bays!)
+    for ki_c in range(6):
+        yc_d = -26.26 + ki_c * 0.665
+        b_oak.box((4.70, yc_d, z1 + 0.48), (0.03, 0.62, 0.70))
+        b_timb.box((4.715, yc_d, z1 + 0.48), (0.015, 0.52, 0.58))
+        b_steel.box((4.675, yc_d + (0.20 if ki_c % 2 == 0 else -0.20), z1 + 0.68), (0.025, 0.018, 0.14))  # stainless pull
+        b_oak.box((5.36, yc_d, z1 + 2.15), (0.40, 0.63, 0.82))
+        b_oak.box((5.14, yc_d, z1 + 2.15), (0.03, 0.60, 0.76))
+        b_timb.box((5.155, yc_d, z1 + 2.15), (0.015, 0.48, 0.64))
+        b_steel.box((5.115, yc_d + (0.18 if ki_c % 2 == 0 else -0.18), z1 + 1.92), (0.025, 0.018, 0.14))
+    # Stainless sink + arched gooseneck faucet + 3 stainless coffee urns + countertop microwave + serving platters!
+    b_steel.box((5.08, -26.05, z1 + 0.955), (0.46, 0.62, 0.015))
+    b_metal.box((5.08, -26.05, z1 + 0.962), (0.38, 0.52, 0.010))
+    b_steel.cyl((5.36, -26.05, z1 + 1.08), 0.016, 0.014, 0.24, segs=10)
+    b_steel.rod((5.36, -26.05, z1 + 1.20), (5.16, -26.05, z1 + 1.15), 0.012, segs=8)
+    for uy in (-25.25, -24.75, -24.25):
+        b_steel.cyl((5.12, uy, z1 + 1.22), 0.13, 0.13, 0.48, segs=16)  # stainless coffee urns
+        b_metal.cyl((5.12, uy, z1 + 1.48), 0.135, 0.06, 0.06, segs=16)
+    b_metal.box((5.18, -23.35, z1 + 1.16), (0.44, 0.64, 0.38))         # stainless microwave
+    b_scr.box((4.95, -23.42, z1 + 1.16), (0.02, 0.42, 0.28))
+    b_porc.cyl((4.92, -23.90, z1 + 0.97), 0.18, 0.18, 0.02, segs=16)   # donut platter
+    # Framed Wall Art & Crucifix + Potted Indoor Ficus Plants in Newman Hall!
+    b_oak.box((5.57, -31.20, z1 + 1.75), (0.04, 1.35, 0.95))
+    b_parch.box((5.55, -31.20, z1 + 1.75), (0.02, 1.20, 0.80))
+    b_timb.box((-14.44, -28.60, z1 + 1.85), (0.04, 0.06, 0.65))  # wall crucifix
+    b_timb.box((-14.44, -28.60, z1 + 2.00), (0.04, 0.42, 0.06))
+    for px_p, py_p in ((4.90, -32.20), (-13.70, -32.20)):
+        b_porc.cyl((px_p, py_p, z1 + 0.24), 0.20, 0.24, 0.48, segs=14)
+        b_fol_in.sphere((px_p, py_p, z1 + 0.82), 0.36, u_segs=10, v_segs=8, scale_vec=(1.0, 1.0, 1.25))
+    # Grounded Student Lounge Seating Corner (North-Center Newman Hall, X=-8.8..-6.2, Y=-22.2..-20.2 — clear of Stairwell & Connector!)
+    b_timb.box((-7.60, -21.80, z1 + 0.10), (2.16, 0.82, 0.20))
+    b_crim.box((-7.60, -21.80, z1 + 0.38), (2.20, 0.86, 0.36))
+    b_crim.box((-7.60, -22.15, z1 + 0.72), (2.20, 0.18, 0.48))
+    b_crim.box((-8.62, -21.80, z1 + 0.54), (0.16, 0.86, 0.36))
+    b_crim.box((-6.58, -21.80, z1 + 0.54), (0.16, 0.86, 0.36))
+    b_oak.box((-7.60, -20.55, z1 + 0.42), (1.35, 0.68, 0.05))
     for dx_ct in (-0.58, 0.58):
         for dy_ct in (-0.26, 0.26):
-            b_steel.cyl((-8.00 + dx_ct, -19.65 + dy_ct, z1 + 0.21), 0.018, 0.018, 0.40, segs=8)
-    # Connector & South-entry troffers + EXIT sign
+            b_steel.cyl((-7.60 + dx_ct, -20.55 + dy_ct, z1 + 0.21), 0.018, 0.018, 0.40, segs=8)
     for cy_c in (-14.2, -10.5, -7.2):
-        b_led_tr.box((-4.90, cy_c, Z_L1_CEIL - 0.07), (1.25, 0.58, 0.03))
-    b_led_tr.box((-0.6, -29.8, Z_L1_CEIL - 0.07), (1.25, 0.58, 0.03))
-    b_led_tr.box((-2.0, -18.2, Z_L1_CEIL - 0.07), (1.45, 0.58, 0.03))
-    b_led_tr.box((3.2, -21.2, Z_L1_CEIL - 0.07), (1.35, 0.58, 0.03))
+        add_troffer(-4.90, cy_c, Z_L1_CEIL)
+    add_troffer(-0.6, -29.8, Z_L1_CEIL)
+    add_troffer(-2.0, -18.2, Z_L1_CEIL)
+    add_troffer(3.2, -21.2, Z_L1_CEIL)
+    add_diffuser(-4.5, -27.5, Z_L1_CEIL)
+    add_diffuser(1.5, -27.5, Z_L1_CEIL)
     b_exit.box((0.0, sy0 + 0.25, 3.05), (0.46, 0.06, 0.18))
 
-    # 2. ST. THOMAS AQUINAS LIBRARY & QUIET STUDY LOUNGE (X=+5.8..+17.0, Y=-33.0..-24.3) — varied-height books & grounded chairs!
-    for bx_s in (7.8, 11.4, 15.0):
-        b_oak.box((bx_s, -24.48, z1 + 1.15), (2.60, 0.14, 2.26))  # back panel
-        b_oak.box((bx_s - 1.26, -24.64, z1 + 1.15), (0.08, 0.42, 2.26))  # side panels
-        b_oak.box((bx_s + 1.26, -24.64, z1 + 1.15), (0.08, 0.42, 2.26))
-        for sz_b in (0.10, 0.60, 1.10, 1.60, 2.22):
-            b_oak.box((bx_s, -24.64, z1 + sz_b), (2.56, 0.42, 0.05))
-        for shelf_i, sz_b in enumerate((0.12, 0.62, 1.12, 1.62)):
-            for bk_i in range(14):
-                bk_x = bx_s - 1.10 + bk_i * 0.165
-                bk_h = 0.26 + 0.07 * ((bk_i * 3 + shelf_i * 5) % 3)
-                target_b = (b_navy, b_crim, b_gold)[(bk_i + shelf_i) % 3]
-                target_b.box((bk_x, -24.66, z1 + sz_b + bk_h * 0.5), (0.12, 0.24, bk_h))
+    # 2. ST. THOMAS AQUINAS LIBRARY & QUIET STUDY LOUNGE (X=+5.8..+17.0, Y=-33.0..-24.3) — realistic slim archival books & ergonomic chairs!
+    for idx_bc, bx_s in enumerate((7.8, 11.4, 15.0)):
+        add_realistic_bookcase(bx_s, -24.52, z1, rot_z=0.0, width=2.50, seed=idx_bc + 1)
     for lx_t in (8.6, 13.8):
         b_oak.box((lx_t, -29.00, z1 + 0.74), (2.40, 1.10, 0.05))
         for dx_l in (-1.05, 1.05):
             for dy_l in (-0.42, 0.42):
                 b_steel.box((lx_t + dx_l, -29.00 + dy_l, z1 + 0.37), (0.045, 0.045, 0.70))
+        # Brass library banker lamps on study tables
+        b_gold.cyl((lx_t, -29.00, z1 + 0.78), 0.09, 0.07, 0.04, segs=12)
+        b_gold.cyl((lx_t, -29.00, z1 + 0.94), 0.015, 0.015, 0.30, segs=8)
+        b_chalk.box((lx_t, -29.00, z1 + 1.08), (0.26, 0.14, 0.09))
         for cx_l in (-0.65, 0.65):
-            add_chair(lx_t + cx_l, -29.00 + 0.74, z1, math.pi * 0.5)
-            add_chair(lx_t + cx_l, -29.00 - 0.74, z1, -math.pi * 0.5)
-        b_led_tr.box((lx_t, -29.00, Z_L1_CEIL - 0.07), (1.35, 0.60, 0.03))
+            add_chair(lx_t + cx_l, -29.00 + 0.76, z1, math.pi * 0.5, b_slate)
+            add_chair(lx_t + cx_l, -29.00 - 0.76, z1, -math.pi * 0.5, b_slate)
+        add_troffer(lx_t, -27.20, Z_L1_CEIL)
+        add_troffer(lx_t, -30.60, Z_L1_CEIL)
+    add_diffuser(11.2, -28.80, Z_L1_CEIL)
+    # Wall crucifix & framed Catholic university art print in Library
+    b_timb.box((16.95, -28.60, z1 + 1.85), (0.04, 0.06, 0.62))
+    b_timb.box((16.95, -28.60, z1 + 2.00), (0.04, 0.40, 0.06))
+    b_oak.box((5.84, -26.00, z1 + 1.72), (0.05, 1.15, 0.85))
+    b_parch.box((5.87, -26.00, z1 + 1.72), (0.02, 1.00, 0.70))
 
     # 3. MEN'S & WOMEN'S TILED RESTROOMS (X=+5.8..+18.7, Y=-24.1..-15.7) — 4 stalls incl. ADA, sinks, soap, towel dispenser & trash!
     b_rtile.box_bounds(5.78, sx1 - 0.06, -24.12, sy1 - 0.06, z1 + 0.005, z1 + 0.025)
@@ -1797,7 +2101,7 @@ def build_south_wing_interior(mats):
     for ry_b in (-24.02, -19.82):
         for sx_i in range(4):
             sx = 7.4 + sx_i * 1.45 if sx_i < 3 else 11.75
-            w_st = 1.45 if sx_i < 3 else 2.25  # 4th stall is wide ADA stall!
+            w_st = 1.45 if sx_i < 3 else 2.25
             b_timb.box((sx, ry_b + 2.85, 1.18), (0.035, 1.42, 1.72))
             b_timb.box((sx + 0.08, ry_b + 2.14, 1.08), (0.14, 0.04, 2.00))
             b_steel.box((sx + 0.08, ry_b + 2.14, 0.14), (0.15, 0.05, 0.12))
@@ -1815,74 +2119,147 @@ def build_south_wing_interior(mats):
             b_metal.cyl((sk_x, ry_b + 0.44, 0.924), 0.18, 0.18, 0.008, segs=18)
             b_steel.cyl((sk_x, ry_b + 0.22, 1.00), 0.018, 0.014, 0.18, segs=10)
             b_steel.rod((sk_x, ry_b + 0.22, 1.08), (sk_x, ry_b + 0.36, 1.04), 0.012, segs=8)
-            b_steel.box((sk_x + 0.34, ry_b + 0.14, 1.18), (0.09, 0.07, 0.16))  # wall soap dispenser
-        # Wall-mounted stainless paper towel dispenser + floor trash receptacle
+            b_steel.box((sk_x + 0.34, ry_b + 0.14, 1.18), (0.09, 0.07, 0.16))
         b_steel.box((12.35, ry_b + 0.16, 1.38), (0.34, 0.12, 0.46))
         b_steel.box((12.35, ry_b + 0.34, 0.42), (0.38, 0.28, 0.68))
-        b_led_tr.box((9.8, ry_b + 1.85, Z_L1_CEIL - 0.07), (1.35, 0.60, 0.03))
-        b_led_tr.box((14.2, ry_b + 1.85, Z_L1_CEIL - 0.07), (1.35, 0.60, 0.03))
+        add_troffer(9.8, ry_b + 1.85, Z_L1_CEIL)
+        add_troffer(14.2, ry_b + 1.85, Z_L1_CEIL)
 
-    # --- E. LEVEL 2: CENTRAL CORRIDOR, 5 ENCLOSED PASTORAL OFFICES, 2 FAITH FORMATION CLASSROOMS & PARISH CONFERENCE ROOM ---
+    # --- E. LEVEL 2: CENTRAL CORRIDOR, 5 DIFFERENTIATED PASTORAL OFFICES, 2 FAITH FORMATION CLASSROOMS & PARISH CONFERENCE ROOM ---
     b_ceil.box_bounds(sx0, sx1, sy0, sy1, Z_L2_CEIL - 0.06, Z_L2_CEIL)
     b_ceil.box_bounds(sx1, 18.80, -23.85, -17.75, Z_L2_CEIL - 0.06, Z_L2_CEIL)
-    # Central E-W corridor walls at Y = -25.4 and Y = -23.0 with punched framed oak doors (South classroom doors shifted clear of chalkboards!)
+    # Central E-W corridor walls at Y = -25.4 and Y = -23.0 with punched framed oak doors & baseboards!
     n_doors_l2 = [(-7.8, 1.05, Z_L2_FL, Z_L2_FL + 2.22), (-2.2, 1.05, Z_L2_FL, Z_L2_FL + 2.22), (3.4, 1.05, Z_L2_FL, Z_L2_FL + 2.22), (9.8, 1.05, Z_L2_FL, Z_L2_FL + 2.22), (14.4, 1.05, Z_L2_FL, Z_L2_FL + 2.22)]
     s_doors_l2 = [(-5.4, 1.15, Z_L2_FL, Z_L2_FL + 2.22), (4.6, 1.15, Z_L2_FL, Z_L2_FL + 2.22), (10.5, 1.15, Z_L2_FL, Z_L2_FL + 2.22)]
     b_plaster.wall_x_with_openings(-10.55, sx1 - 0.06, -23.08, -22.92, Z_L2_FL, Z_L2_CEIL, n_doors_l2)
     b_plaster.wall_x_with_openings(sx0 + 0.06, sx1 - 0.06, -25.48, -25.32, Z_L2_FL, Z_L2_CEIL, s_doors_l2)
+    # Corridor & room partition baseboards
+    b_timb.box_bounds(-10.55, sx1 - 0.06, -23.105, -23.08, Z_L2_FL, Z_L2_FL + 0.11)
+    b_timb.box_bounds(sx0 + 0.06, sx1 - 0.06, -25.32, -25.295, Z_L2_FL, Z_L2_FL + 0.11)
     for y_w, d_list in ((-23.00, n_doors_l2), (-25.40, s_doors_l2)):
         for dx_o, dw_o, dz0, dz1 in d_list:
             b_timb.box((dx_o, y_w, dz1 - 0.04), (dw_o + 0.14, 0.24, 0.08))
             b_timb.box((dx_o - dw_o * 0.5, y_w, (dz0 + dz1) * 0.5), (0.08, 0.24, dz1 - dz0))
             b_timb.box((dx_o + dw_o * 0.5, y_w, (dz0 + dz1) * 0.5), (0.08, 0.24, dz1 - dz0))
             b_oak.box((dx_o, y_w, (dz0 + dz1 - 0.06) * 0.5), (dw_o - 0.08, 0.05, dz1 - dz0 - 0.08))
+            b_steel.box((dx_o - dw_o * 0.34, y_w - 0.05, Z_L2_FL + 1.02), (0.13, 0.04, 0.035))
+            b_steel.box((dx_o - dw_o * 0.34, y_w + 0.05, Z_L2_FL + 1.02), (0.13, 0.04, 0.035))
             b_gold.box((dx_o + dw_o * 0.5 + 0.22, y_w + (-0.10 if y_w > -24.0 else 0.10), Z_L2_FL + 1.52), (0.20, 0.02, 0.14))
-    # Cross dividers between ALL 5 North Offices (including X = -10.55 enclosing Office #1 from Stairwell Vestibule!) & South Classrooms/Conference Room
+    # Cross dividers between ALL 5 North Offices & South Classrooms/Conference Room + baseboards!
     for px_n in (-10.55, -5.0, 0.6, 6.4, 12.2):
         b_plaster.box_bounds(px_n - 0.08, px_n + 0.08, -22.92, sy1 - 0.06, Z_L2_FL, Z_L2_CEIL)
+        b_timb.box_bounds(px_n - 0.10, px_n - 0.08, -22.92, sy1 - 0.06, Z_L2_FL, Z_L2_FL + 0.11)
+        b_timb.box_bounds(px_n + 0.08, px_n + 0.10, -22.92, sy1 - 0.06, Z_L2_FL, Z_L2_FL + 0.11)
     for px_s in (-4.4, 5.8):
         b_plaster.box_bounds(px_s - 0.08, px_s + 0.08, sy0 + 0.06, -25.48, Z_L2_FL, Z_L2_CEIL)
-    # Corridor LED troffers
+        b_timb.box_bounds(px_s - 0.10, px_s - 0.08, sy0 + 0.06, -25.48, Z_L2_FL, Z_L2_FL + 0.11)
+        b_timb.box_bounds(px_s + 0.08, px_s + 0.10, sy0 + 0.06, -25.48, Z_L2_FL, Z_L2_FL + 0.11)
+    # Corridor LED troffers & EXIT sign
     for lx_c in (-11.5, -6.5, -1.5, 3.5, 8.5, 13.5):
-        b_led_tr.box((lx_c, -24.20, Z_L2_CEIL - 0.07), (1.30, 0.58, 0.03))
+        add_troffer(lx_c, -24.20, Z_L2_CEIL)
+    b_exit.box((-11.8, -22.95, Z_L2_FL + 2.65), (0.44, 0.06, 0.18))
 
-    # Furnish North Row: 4 Dominican Friars & Campus Ministry Pastoral Offices + East Ministry Lounge (ALL grounded chairs!)
-    for ox_c in (-7.8, -2.2, 3.4, 9.3, 14.6):
-        b_oak.box((ox_c, -18.50, Z_L2_FL + 0.74), (1.75, 0.86, 0.05))
-        b_oak.box((ox_c - 0.72, -18.50, Z_L2_FL + 0.37), (0.30, 0.78, 0.70))
-        b_oak.box((ox_c + 0.72, -18.50, Z_L2_FL + 0.37), (0.30, 0.78, 0.70))
-        add_chair(ox_c, -17.65, Z_L2_FL, math.pi * 0.5)
-        add_chair(ox_c - 0.45, -19.55, Z_L2_FL, -math.pi * 0.5)
-        add_chair(ox_c + 0.45, -19.55, Z_L2_FL, -math.pi * 0.5)
-        b_led_tr.box((ox_c, -19.20, Z_L2_CEIL - 0.07), (1.30, 0.58, 0.03))
+    # Furnish North Row: 5 RICHLY DIFFERENTIATED Dominican Friars & Campus Ministry Pastoral Offices (bookcases, monitors, filing cabinets, swivel chairs, counseling table! INT-4!)
+    office_specs = [
+        (-7.8, -10.35, -5.20, False),  # Office 1: Pastor's Study
+        (-2.2,  -4.80,  0.40, False),  # Office 2: Campus Ministry Director
+        ( 3.4,   0.80,  6.20, False),  # Office 3: Dominican Friar Office
+        ( 9.3,   6.60, 12.00, False),  # Office 4: Faith Formation Director
+        (14.6,  12.40, 16.85, True),   # Office 5: Spiritual Direction & Counseling Suite (w/ round table!)
+    ]
+    for idx_o, (ox_c, ox_w, ox_e, is_counsel) in enumerate(office_specs):
+        # Executive oak desk + monitor + keyboard + brass desk lamp + 2-drawer walnut filing cabinet
+        b_oak.box((ox_c, -18.40, Z_L2_FL + 0.74), (1.78, 0.86, 0.05))
+        b_oak.box((ox_c - 0.72, -18.40, Z_L2_FL + 0.37), (0.34, 0.78, 0.70))
+        b_oak.box((ox_c + 0.72, -18.40, Z_L2_FL + 0.37), (0.34, 0.78, 0.70))
+        b_scr.box((ox_c - 0.15, -18.62, Z_L2_FL + 1.00), (0.58, 0.03, 0.34))      # slim-bezel monitor
+        b_metal.box((ox_c - 0.15, -18.62, Z_L2_FL + 0.80), (0.12, 0.12, 0.12))    # monitor stand
+        b_metal.box((ox_c - 0.15, -18.30, Z_L2_FL + 0.78), (0.42, 0.14, 0.015))   # keyboard
+        b_gold.cyl((ox_c + 0.58, -18.55, Z_L2_FL + 0.92), 0.015, 0.015, 0.32, segs=8)
+        b_gold.cyl((ox_c + 0.58, -18.55, Z_L2_FL + 1.08), 0.11, 0.07, 0.09, segs=12)
+        # 2-drawer walnut filing cabinet on east wall
+        b_timb.box((ox_e - 0.28, -17.60, Z_L2_FL + 0.38), (0.48, 0.62, 0.76))
+        b_steel.box((ox_e - 0.53, -17.60, Z_L2_FL + 0.54), (0.02, 0.14, 0.02))
+        b_steel.box((ox_e - 0.53, -17.60, Z_L2_FL + 0.22), (0.02, 0.14, 0.02))
+        # Stocked realistic pastoral bookcase against west wall of each office!
+        add_realistic_bookcase(ox_w + 0.22, -20.30, Z_L2_FL, rot_z=math.pi * 0.5, width=1.80, seed=idx_o + 10)
+        # Swivel executive chair behind desk + 2 contoured guest chairs (or round counseling table in Office #5!)
+        add_swivel_chair(ox_c, -17.55, Z_L2_FL, math.pi * 0.5)
+        if is_counsel:
+            b_oak.cyl((ox_c, -20.80, Z_L2_FL + 0.72), 0.68, 0.68, 0.045, segs=20)
+            b_steel.cyl((ox_c, -20.80, Z_L2_FL + 0.36), 0.055, 0.055, 0.70, segs=10)
+            add_chair(ox_c - 0.95, -20.80, Z_L2_FL, math.pi, b_crim)
+            add_chair(ox_c + 0.95, -20.80, Z_L2_FL, 0.0, b_crim)
+        else:
+            add_chair(ox_c - 0.48, -19.55, Z_L2_FL, -math.pi * 0.5, b_crim if (idx_o % 2 == 0) else b_slate)
+            add_chair(ox_c + 0.48, -19.55, Z_L2_FL, -math.pi * 0.5, b_crim if (idx_o % 2 == 0) else b_slate)
+        # Balanced dual troffers per office + wall crucifix!
+        add_troffer(ox_c, -17.60, Z_L2_CEIL)
+        add_troffer(ox_c, -21.00, Z_L2_CEIL)
+        b_timb.box((ox_e - 0.02, -20.20, Z_L2_FL + 1.85), (0.04, 0.05, 0.50))
+        b_timb.box((ox_e - 0.02, -20.20, Z_L2_FL + 1.97), (0.04, 0.32, 0.05))
 
-    # Furnish South Row: 2 Faith Formation / RCIA Classrooms (chalkboards on 100% solid plaster, ZERO door overlap, grounded 4-legged chairs!)
-    for rx_cl, x_chalk in ((-9.5, -10.3), (0.7, -0.3)):
-        b_chalk.box((x_chalk, -25.54, Z_L2_FL + 1.60), (4.20, 0.04, 1.25))
-        b_steel.box((x_chalk, -25.58, Z_L2_FL + 0.96), (4.24, 0.08, 0.04))
-        b_oak.box((x_chalk - 2.45, -26.40, Z_L2_FL + 0.58), (0.76, 0.52, 1.12))
-        for ry_cl in (-28.2, -30.4):
-            for dx_cl in (-2.0, 0.0, 2.0):
-                b_oak.box((rx_cl + dx_cl, ry_cl, Z_L2_FL + 0.74), (1.60, 0.62, 0.04))
+    # Furnish South Row: 2 Faith Formation / RCIA Classrooms (2x2 balanced troffers, HVAC diffusers, wall crucifix, clock, bulletin board, contoured ergonomic chairs! INT-3 & INT-4!)
+    for idx_cl, (rx_cl, x_chalk) in enumerate(((-9.5, -10.3), (0.7, -0.3))):
+        # Framed chalkboard + chalk rail + pull-down projection screen housing + wall clock + wall crucifix + sloped walnut AV lectern!
+        b_oak.box((x_chalk, -25.52, Z_L2_FL + 1.60), (4.30, 0.04, 1.34))
+        b_chalk.box((x_chalk, -25.55, Z_L2_FL + 1.60), (4.18, 0.03, 1.22))
+        b_steel.box((x_chalk, -25.59, Z_L2_FL + 0.96), (4.26, 0.09, 0.04))
+        b_metal.box((x_chalk, -25.60, Z_L2_FL + 2.48), (2.60, 0.12, 0.12))  # pull-down projection screen housing
+        b_timb.box((x_chalk + 2.75, -25.52, Z_L2_FL + 2.05), (0.05, 0.04, 0.48))  # wall crucifix
+        b_timb.box((x_chalk + 2.75, -25.52, Z_L2_FL + 2.17), (0.30, 0.04, 0.05))
+        b_metal.cyl((x_chalk - 2.65, -25.52, Z_L2_FL + 2.25), 0.18, 0.18, 0.05, segs=20, rot_euler=(math.pi * 0.5, 0.0, 0.0))  # wall clock
+        b_porc.cyl((x_chalk - 2.65, -25.55, Z_L2_FL + 2.25), 0.15, 0.15, 0.02, segs=20, rot_euler=(math.pi * 0.5, 0.0, 0.0))
+        # Framed parish bulletin tackboard on East side wall of each classroom
+        x_side_w = -4.52 if idx_cl == 0 else 5.68
+        b_oak.box((x_side_w, -29.20, Z_L2_FL + 1.60), (0.06, 2.10, 1.15))
+        b_tan.box((x_side_w - 0.03, -29.20, Z_L2_FL + 1.60), (0.03, 1.96, 1.00))
+        for py_fl in (-29.8, -29.2, -28.6):
+            b_parch.box((x_side_w - 0.05, py_fl, Z_L2_FL + 1.64 + 0.08 * math.sin(py_fl * 3.0)), (0.015, 0.34, 0.44))
+        # Sloped-top oak AV instructor lectern
+        b_oak.box((x_chalk - 2.45, -26.40, Z_L2_FL + 0.55), (0.76, 0.52, 1.08))
+        b_oak.box((x_chalk - 2.45, -26.40, Z_L2_FL + 1.12), (0.82, 0.58, 0.04), rot_euler=(-0.18, 0.0, 0.0))
+        b_scr.box((x_chalk - 2.45, -26.40, Z_L2_FL + 1.24), (0.38, 0.03, 0.24), rot_euler=(-0.18, 0.0, 0.0))
+        # 6 classroom tables + 12 contoured ergonomic chairs (cleanly grounded, muted fabric!)
+        for ry_cl in (-28.2, -30.5):
+            for dx_cl in (-2.1, 0.0, 2.1):
+                b_oak.box((rx_cl + dx_cl, ry_cl, Z_L2_FL + 0.74), (1.62, 0.64, 0.04))
                 for sx_l in (-0.68, 0.68):
                     for sy_l in (-0.22, 0.22):
                         b_steel.cyl((rx_cl + dx_cl + sx_l, ry_cl + sy_l, Z_L2_FL + 0.37), 0.018, 0.018, 0.70, segs=8)
                 for cx_cl in (-0.42, 0.42):
-                    add_chair(rx_cl + dx_cl + cx_cl, ry_cl - 0.48, Z_L2_FL, -math.pi * 0.5)
-        for lx_r in (-2.2, 2.2):
-            b_led_tr.box((rx_cl + lx_r, -29.20, Z_L2_CEIL - 0.07), (1.35, 0.60, 0.03))
-    # Parish Conference Room (X=+5.9..+17.0, Y=-33.0..-25.5) — grounded executive chairs!
-    b_timb.box((11.4, -29.20, Z_L2_FL + 0.75), (5.40, 1.55, 0.06))
+                    add_chair(rx_cl + dx_cl + cx_cl, ry_cl - 0.50, Z_L2_FL, -math.pi * 0.5, b_slate if (idx_cl == 1) else b_crim)
+        # Balanced 2x2 grid of 4 framed LED troffers + 2 HVAC diffusers per classroom (INT-4!)
+        for lx_r in (-2.3, 2.3):
+            for ly_r in (-27.4, -30.8):
+                add_troffer(rx_cl + lx_r, ly_r, Z_L2_CEIL)
+        add_diffuser(rx_cl, -27.4, Z_L2_CEIL)
+        add_diffuser(rx_cl, -30.8, Z_L2_CEIL)
+
+    # Parish Conference Room (X=+5.9..+17.0, Y=-33.0..-25.5) — credenza, 75" wall display, whiteboard, grommets, Polycom phone, 10 wheeled executive swivel chairs, 4 troffers! (INT-4!)
+    b_timb.box((11.4, -29.20, Z_L2_FL + 0.75), (5.40, 1.60, 0.06))
     for lx_b in (9.4, 11.4, 13.4):
         b_timb.box((lx_b, -29.20, Z_L2_FL + 0.37), (0.28, 0.85, 0.70))
+        b_steel.box((lx_b, -29.20, Z_L2_FL + 0.785), (0.24, 0.14, 0.01))  # tabletop power grommets
+    b_metal.cyl((11.4, -29.20, Z_L2_FL + 0.81), 0.18, 0.14, 0.05, segs=3)  # triangular Polycom conference phone!
     for cx_b in (9.2, 10.3, 11.4, 12.5, 13.6):
-        add_chair(cx_b, -29.20 + 1.05, Z_L2_FL, math.pi * 0.5)
-        add_chair(cx_b, -29.20 - 1.05, Z_L2_FL, -math.pi * 0.5)
-    for lx_r in (9.4, 13.4):
-        b_led_tr.box((lx_r, -29.20, Z_L2_CEIL - 0.07), (1.35, 0.60, 0.03))
+        add_swivel_chair(cx_b, -29.20 + 1.12, Z_L2_FL, math.pi * 0.5)
+        add_swivel_chair(cx_b, -29.20 - 1.12, Z_L2_FL, -math.pi * 0.5)
+    # Walnut sideboard credenza along East wall + 75" wall TV display + framed whiteboard on North wall!
+    b_timb.box((16.58, -29.20, Z_L2_FL + 0.42), (0.58, 3.40, 0.84))
+    b_gran.box((16.56, -29.20, Z_L2_FL + 0.86), (0.64, 3.46, 0.04))
+    b_metal.box((14.20, -25.54, Z_L2_FL + 1.65), (1.72, 0.06, 1.02))  # 75" display bezel
+    b_scr.box((14.20, -25.57, Z_L2_FL + 1.65), (1.62, 0.03, 0.92))    # glossy display panel
+    b_oak.box((8.00, -25.54, Z_L2_FL + 1.60), (2.40, 0.05, 1.25))     # framed whiteboard
+    b_porc.box((8.00, -25.57, Z_L2_FL + 1.60), (2.28, 0.02, 1.13))
+    for lx_r in (9.2, 13.6):
+        for ly_r in (-27.4, -30.8):
+            add_troffer(lx_r, ly_r, Z_L2_CEIL)
+    add_diffuser(11.4, -29.2, Z_L2_CEIL)
 
-    for b in (b_wood, b_carp, b_rtile, b_plaster, b_ceil, b_oak, b_timb, b_crim, b_steel,
-              b_gran, b_porc, b_mir, b_chalk, b_metal, b_gold, b_navy, b_led_tr, b_led_w, b_exit):
+    for b in (b_wood, b_carp, b_rtile, b_plaster, b_ceil, b_oak, b_timb, b_crim, b_slate, b_steel,
+              b_gran, b_porc, b_mir, b_chalk, b_metal, b_gold, b_navy, b_forest, b_tan, b_parch,
+              b_scr, b_fol_in, b_led_tr, b_led_w, b_exit):
         b.finish()
 
 
