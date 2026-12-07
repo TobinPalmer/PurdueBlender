@@ -65,9 +65,11 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     of tools/fit_aerial_cams.py gives x ~6.4, research answer 8 gives ~6.5; size ESTIMATE); the west part over the stem
     and the penthouse are brick, with an orange roof door in the west-part south wall at x ~-10.6 (EARCH-2618 ray;
     research answer 8 ~-11; 1.0 x 2.2 m ESTIMATE).
-  * Research lead discrepancy checklist (D8, D9): wall lanterns enlarged to the w004 proportions (glass ~3.22-3.84,
-    D9 z ~3.1-3.9; ESTIMATE); NE strip without F1 slots (windowless E and S faces, 2 stair windows on N); vestibule
-    copings metal.
+  * Research lead D8/D9 and RESEARCH ANSWER 9/10 (commit ad513529): wall lanterns sized from the lead's w004
+    measurement (glass 3.18-3.76, cap top 3.88; depths ESTIMATE); NE strip without F1 slots (answer 10b: windowless
+    E and S faces, 2 stair windows on N); vestibule copings metal; narrow blank coffer at the north-face east end
+    (answer 9a; width ESTIMATE); stem shaft top 16.27 under a dark hood (answer 9d); NE-strip roof hood and west-wing
+    roof curbs (answer 10a/10c).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -468,19 +470,21 @@ LAMP_GLASS = bmesh.new()
 
 
 def lantern(W, p, q, x, y, z, d0=0.0):
-    """Bronze wall lantern (w004): wall plate + bracket arm at the base, short post, tall pale-glass body, cap.
-    d0: wall-face offset (the lanterns sit on the projecting spandrel). r02: enlarged to the w004 proportions;
-    with z = LAMP_Z 2.74 the glass spans ~3.22-3.84 and the cap top is 3.96 (research D9: z ~3.1-3.9). ESTIMATE."""
+    """Bronze wall lantern (w004): short tail, wall plate, bracket arm, short post, pale-glass body, cap.
+    d0: wall-face offset (the lanterns sit on the projecting spandrel). Sizes from the research lead's w004
+    measurement (RESEARCH ANSWER 9c, ~24.2 px/m): tail from 2.67, plate 2.77-3.06, arm ~2.89 projecting ~0.38,
+    glass 3.18-3.76 (0.58 tall x 0.33 wide), cap top 3.88, with z = LAMP_Z 2.74. Depths are ESTIMATES."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     u = u_at(W, i, x, y)
-    c = d0 + 0.40   # lantern axis offset from the wall face
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z - 0.12, z + 0.20, d0 - 0.02, d0 + 0.04)   # wall plate
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z, z + 0.06, d0, c + 0.03)    # bracket arm
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.06, z + 0.40, c - 0.03, c + 0.03)   # post
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.13, u + 0.13, z + 0.40, z + 0.48, c - 0.13, c + 0.13)   # base
-    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.15, u + 0.15, z + 0.48, z + 1.10, c - 0.15, c + 0.15)    # glass body
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.18, u + 0.18, z + 1.10, z + 1.22, c - 0.18, c + 0.18)   # cap
+    c = d0 + 0.38   # lantern axis offset from the wall face (answer 9c: arm projects ~0.38)
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.02, u + 0.02, z - 0.07, z + 0.03, d0, d0 + 0.05)   # tail
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z + 0.03, z + 0.32, d0 - 0.02, d0 + 0.04)   # wall plate
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.12, z + 0.18, d0, c + 0.03)    # bracket arm
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.18, z + 0.36, c - 0.03, c + 0.03)   # post
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.13, u + 0.13, z + 0.36, z + 0.44, c - 0.13, c + 0.13)   # base
+    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.165, u + 0.165, z + 0.44, z + 1.02, c - 0.165, c + 0.165)  # glass body
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.20, u + 0.20, z + 1.02, z + 1.14, c - 0.20, c + 0.20)   # cap
     note('wall_lanterns', 1)
 
 
@@ -543,6 +547,9 @@ MOD = BAY['narrow'] + BAY['wide'] + 2 * BAY['pier']
 LN = B2.edge(eidx(B2, *N_FACE))[3]
 LS = B2.edge(eidx(B2, *S_FACE))[3]
 N_LAYOUT = module_layout(LN, (LN - 1.88 - BAY['narrow']) % MOD, partial=(LN - 1.64, LN - 0.50))
+# research answer 9a (k7_005, w004): a narrow blank coffer sits between the first (east) narrow window and the NE pier,
+# like the measured 0.64 m east-face north-end coffer; width 0.70 ESTIMATE (u 0.245..0.945 for n0 = 1.185)
+N_LAYOUT['wide'].insert(0, (N_LAYOUT['narrow'][0][0] - BAY['pier'] - 0.70, N_LAYOUT['narrow'][0][0] - BAY['pier']))
 S_LAYOUT = module_layout(LS, (LS - 1.88 - BAY['narrow']) % MOD, partial=(LS - 1.64, LS - 0.50), lead=True)
 north_cs = bay_face(B2, B1, N_FACE, 'north', layout=N_LAYOUT, blank_wide=True, skip=[(MAIN_DOOR_X, 24.08, 2.7)])
 # south (courtyard) face: blank wide recesses like the measured east face and the PEIRCE-P1 stem west face (estimate)
@@ -723,9 +730,11 @@ if len(LAMP_BRONZE.verts):
     A.add_mesh('PSYC_WallLanterns_Glass', LAMP_GLASS, [A.mat('lamp')])
 
 # ----------------------------------------------------------------------------- rooftop equipment (LiDAR, approximate)
-# r02: brick shaft against the F4 south wall (LiDAR stack, y -9..-8, x -9..-7) replaces the r01 exhaust box
-K.box(A, 'Roof_StemShaft', [(-8.9, -8.9), (-7.1, -8.9), (-7.1, -7.55), (-8.9, -7.55)], DECK, 17.5, 'brick')
-K.box(A, 'Roof_StemShaftCap', [(-8.95, -8.95), (-7.05, -8.95), (-7.05, -7.55), (-8.95, -7.55)], 17.5, 17.58, 'stone')
+# r02: brick shaft against the F4 south wall replaces the r01 exhaust box; research answer 9d (LiDAR, PEIRCE-P1,
+# IND-ORT-2023; scaffolded in the 2007 obliques): x ~-9.0..-7.5, y ~-8.6..-7.55, top 16.27 under a dark overhanging
+# hood/louver (hood size ESTIMATE)
+K.box(A, 'Roof_StemShaft', [(-9.0, -8.6), (-7.5, -8.6), (-7.5, -7.55), (-9.0, -7.55)], DECK, 16.0, 'brick')
+K.box(A, 'Roof_StemShaftHood', [(-9.12, -8.75), (-7.38, -8.75), (-7.38, -7.6), (-9.12, -7.6)], 16.0, 16.27, 'frame')
 K.box(A, 'Roof_F4SmallUnit', [(7.05, 7.05), (7.95, 7.05), (7.95, 8.95), (7.05, 8.95)], F4_TOP, 19.4, 'equip')
 K.box(A, 'Roof_StemAHU', [(-11.6, -11.6), (-6.2, -11.6), (-6.2, -9.4), (-11.6, -9.4)], DECK, 14.0, 'equip')
 K.box(A, 'Roof_F4Unit', [(-7.5, 14.5), (-3.0, 14.5), (-3.0, 17.5), (-7.5, 17.5)], F4_TOP, 18.4, 'equip')
@@ -733,6 +742,21 @@ K.box(A, 'Roof_NorthDuct', [(6.0, 21.6), (9.0, 21.6), (9.0, 22.4), (6.0, 22.4)],
 for k, (x, y) in enumerate(((13.5, 22.4), (15.2, 22.4))):
     K.box(A, f'Roof_ExhaustFan_{k}', [(x - 0.5, y - 0.5), (x + 0.5, y - 0.5), (x + 0.5, y + 0.5), (x - 0.5, y + 0.5)],
           DECK, 13.6, 'equip')
+# research answer 10a: NE-strip roof hood, centre (35.2, 19.0), 1.2 x 1.2, sloped top to 16.53 (height split ESTIMATE)
+hood = bmesh.new()
+K.bm_prism(hood, [(34.6, 18.4), (35.8, 18.4), (35.8, 19.6), (34.6, 19.6)], NE_TOP, NE_TOP + 0.30)
+wedge(hood, Vector((34.6, 18.4)), Vector((1.0, 0.0)), Vector((0.0, -1.0)), 0.0, 1.2, NE_TOP + 0.30, 0.23, -1.2)
+A.add_mesh('PSYC_Roof_NE_Hood', hood, [A.mat('capmetal')])
+note('ne_roof_hood', 1)
+# research answer 10c: west-wing roof curbs (IND-ORT-2023 / LiDAR positions; sizes and 0.25 m height ESTIMATES);
+# the drains and the 0.08 m crickets are not modelled
+curbs = bmesh.new()
+for x, y, s in ((-24.8, 13.0, .75), (-24.8, 6.2, .75), (-24.8, -1.0, .75), (-15.4, 13.0, .75), (-15.4, 6.2, .75),
+                (-15.4, -1.0, .75), (-31.2, -1.0, .75), (-34.4, 13.0, .45), (-34.4, 6.2, .45)):
+    h = s / 2
+    K.bm_prism(curbs, [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)], WW_TOP, WW_TOP + 0.25)
+A.add_mesh('PSYC_Roof_WestWing_Curbs', curbs, [A.mat('capmetal')])
+note('westwing_roof_curbs', 9)
 
 # ----------------------------------------------------------------------------- interior fix (exterior-defect pass)
 VOLS = [('Base', BASE_ROOF, 0.0, DECK), ('Stem', STEM_POLY, 0.0, DECK), ('NE', NE_POLY, 0.0, NE_TOP),
