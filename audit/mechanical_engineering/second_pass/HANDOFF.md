@@ -25,4 +25,10 @@ Updated: 2026-12-07 (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
 
 ## Blockers
 
-- 2026-12-07: tool permission prompts are timing out (no user response) for file writes, Python script runs and git_sync; work is paused until those actions are permitted.
+- None. (The harness permission gate of 06:28-06:47Z on 2026-12-07 was lifted by the coordinator at 06:52Z.)
+
+## Metrology note (M02 = research/.../sources/commons_2024.jpg, read by eye, to be measured properly)
+
+- Gatewood mall face, column next to the portal mass, linear ground->eave(16.0) scale: row 1 0.2-3.9, stone blocks top ~3.3, row 2 8.3-11.6, row 3 13.3-15.0 (linear values overstate mid heights by ~0.3-0.8 m for an upward-tilted camera).
+- There is a tall blank brick band between the ground-floor windows and row 2 (double-height Gatewood floor 1). r5 gw rows (5.6-9.4, 10.6-13.0) are too low.
+- 1932 SW end column in the same photo (eave 16.2): row 1 4.2-6.8, row 2 8.5-11.0, row 3 12.9-14.6 (linear). Gatewood row 2 sill is ~0.2-0.3 m below the 1932 row 2 sill, so Gatewood floor 2 ~= ME floor 2 (direct connection, per Purdue reopening news).
