@@ -4,14 +4,16 @@ Deletes the first-pass shell, site props and placeholder rooms (replaced by the 
 first-pass furniture into the second-pass rooms:
   boardroom set   -> Trustees' Room (F02, NW front, u 25.88-38.92, v 1.2-8.58, floor 7.97)
   President's set -> President's office (F02 centre, u 15.6-23.4, v 1.2-10.7, floor 7.97)
-  seal, chandeliers, portraits -> F01 lobby (u 13.28-25.68, v 1.2-10.7, floor 3.99, coffers 7.40-7.67)
+  seal, chandeliers, portraits -> F01 lobby (u 13.28-25.68, v 1.2-10.7, floor 3.99, coffers 7.40-7.67); the seal is
+  cut to 2.6 m (brass rings on dark marble) and the pendants to 2.0 m rings with globe bulbs
 Positions are in the building frame (u, v, z) of build_hovde_hall_sp_lib (see interior_layout.md).
 """
 import math
 import re
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
-from build_hovde_hall_sp_lib import W, to_uv
+from build_hovde_hall_sp_lib import W, to_uv, new_mat, mat_noise
 
 DELETE = ("HOVD_Wall_", "HOVD_Base_North", "HOVD_Base_South", "HOVD_Base_East", "HOVD_Base_West", "HOVD_Beltcourse_",
           "HOVD_Win_", "HOVD_Sill_", "HOVD_Window_Sash_Detail", "HOVD_Roof_Slab", "HOVD_Inferred_Hipped_Roof",
@@ -236,14 +238,60 @@ def presidents(coll, g, log):
     log["coffee_table_scale"] = round(s, 3)
 
 
+def restyle(obs, mat):
+    """Give each mesh object its own mesh copy with every material slot set to mat."""
+    for o in obs:
+        if o is None or o.type != "MESH":
+            continue
+        o.data = o.data.copy()
+        if not o.data.materials:
+            o.data.materials.append(mat)
+        for i in range(len(o.data.materials)):
+            o.data.materials[i] = mat
+
+
+def globes(bulbs, r=0.055):
+    """The first-pass pendant bulbs are 0.2 m cubes: replace each mesh by a small smooth globe at its centre."""
+    n = 0
+    for o in bulbs:
+        if o.type != "MESH" or not len(o.data.vertices):
+            continue
+        c = Vector(W(*ctr([o])))
+        bm = bmesh.new()
+        try:
+            bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=r)
+        except TypeError:
+            bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, diameter=r)
+        inv = o.matrix_world.inverted()
+        for vt in bm.verts:
+            vt.co = inv @ (c + vt.co)
+        me = bpy.data.meshes.new(o.data.name + "_Globe")
+        bm.to_mesh(me)
+        bm.free()
+        for m in o.data.materials:
+            me.materials.append(m)
+        for p in me.polygons:
+            p.use_smooth = True
+        o.data = me
+        n += 1
+    return n
+
+
 def lobby(coll, g, log):
+    # floor seal: 2.6 m antique-brass rings on a dark marble field (the first pass laid a 4.6 m plain gold disc)
     seal = [o for o in coll.all_objects if o.name.startswith("HOVD_Rotunda_Seal_")]
     ring = g("HOVD_Rotunda_Seal_Gold_Ring_Outer")
     e = ext([ring])
-    s = min(1.0, 2.3 / (max(e[1] - e[0], e[3] - e[2]) / 2))
+    s = min(1.0, 1.3 / (max(e[1] - e[0], e[3] - e[2]) / 2))
     c = ctr([ring])
     xform(seal, (c[0], c[1], 0.0), (19.48, 5.95, 3.495), 0.0, s)
     log["seal_scale"] = round(s, 3)
+    brass = new_mat("HOVD2_Antique_Brass", (0.50, 0.36, 0.17), 0.38, 1.0)[0]
+    marble = mat_noise("HOVD2_Seal_Marble_Dark", (0.03, 0.05, 0.045), 0.15, 4.0, 0.3)
+    alab = new_mat("HOVD2_Alabaster_Bowl", (0.85, 0.78, 0.62), 0.5, emit=(1.0, 0.88, 0.70), estr=1.5)[0]
+    med = g("HOVD_Rotunda_Seal_Medallion")
+    restyle([med], marble)
+    restyle([o for o in seal if o is not med], brass)
     bulbs = [o for o in coll.all_objects if o.name.startswith("HOVD_Chandelier_Bulb")]
     groups = []
     for tag, tu in (("-5.0", 15.68), ("5.0", 23.28)):
@@ -254,12 +302,14 @@ def lobby(coll, g, log):
         groups.append((parts, mine, c, tu))
     for parts, mine, c, tu in groups:
         e = ext([parts[1]])
-        s = min(1.0, 1.40 / (max(e[1] - e[0], e[3] - e[2]) / 2))
+        s = min(1.0, 1.0 / (max(e[1] - e[0], e[3] - e[2]) / 2))
         xform([p for p in parts if p] + mine, (c[0], c[1], 0.0), (tu, 5.94, 0.94), 0.0, s)
         fit_z([parts[0]], ext([parts[1]])[5] - 0.01, 7.66)
         # the first-pass lamp sat inside the closed bowl (it lit only the bowl): hang it just below the bowl
         set_loc(parts[4], tu, 5.94, ext([parts[3]])[4] - 0.22)
-        log["chandelier_%s" % tu] = {"scale": round(s, 3), "bulbs": len(mine)}
+        restyle(parts[:3], brass)  # rod and rings: antique brass instead of saturated gold
+        restyle([parts[3]], alab)  # glowing alabaster bowl
+        log["chandelier_%s" % tu] = {"scale": round(s, 3), "bulbs": len(mine), "globes": globes(mine)}
     for k, (tu, tv, rot) in zip((1, 2, 3, 4), ((13.345, 3.6, 90), (13.345, 8.3, 90), (25.615, 3.6, -90),
                                               (25.615, 8.3, -90))):
         p, lt = g("HOVD_Portrait_%d" % k), g("HOVD_Portrait_Light_%d" % k)

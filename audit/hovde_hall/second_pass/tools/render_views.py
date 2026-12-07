@@ -67,12 +67,14 @@ VIEWS = [
          fov=("v", 90.0), ref=SV + "maps_front_stairs_tyler_2013.png",
          note="user photosphere 2013, 90y 105t; the photosphere heading (155.98) is not georeferenced, so the camera "
               "is aimed along the portico axis as the reference shows (bearing 225.7 from the camera position)"),
-    dict(name="m_e601", group="matched", loc=W(-45.0, 55.0, 1.7), heading=255.0, pitch=4.0, fov=("h", 52.0),
-         res=(1200, 900), note="approximate camera of e-Archives pbuildings/601 (analysis only, not composited)"),
+    look("m_e601", "matched", W(-45.0, 55.0, 1.7), W(5.0, 5.0, 8.0), ("h", 52.0), res=(1200, 900),
+         note="approximate camera of e-Archives pbuildings/601 from the SE front (analysis only, not composited); "
+              "aimed so the whole front from the SE pavilion to the portico is in frame"),
     dict(name="m_e603", group="matched", loc=W(27.0, 24.0, 3.0), heading=170.0, pitch=2.0, fov=("h", 62.0),
          res=(1200, 900), note="approximate camera of e-Archives pbuildings/603 (analysis only, not composited)"),
-    dict(name="m_e604", group="matched", loc=W(85.0, 25.0, 1.7), heading=130.0, pitch=4.0, fov=("h", 52.0),
-         res=(1200, 900), note="approximate camera of e-Archives pbuildings/604 (analysis only, not composited)"),
+    look("m_e604", "matched", W(85.0, 25.0, 1.7), W(50.0, 2.0, 7.0), ("h", 52.0), res=(1200, 900),
+         note="approximate camera of e-Archives pbuildings/604 from the NW front (analysis only, not composited); "
+              "aimed at the NW end face so the end face and the front are in frame"),
     # ---- interiors (eye height 1.6 above the floor)
     look("i_lobby_front", "interior", W(19.48, 1.7, F[1] + 1.6), W(19.48, 10.7, F[1] + 2.4), ("h", 84.0),
          mode="int", note="F01 lobby toward the front doors: seal, coffers, chandeliers, portraits"),

@@ -25,7 +25,7 @@ The GIS basement (B = -3.05) is fully below grade and not modelled (nothing of i
 - Partitions (0.2 m) fall on bay boundaries so that no partition meets a window:
   - SE half: u -3.58 (pavilion / wing), -0.06, 6.10 (front wing rooms); rear: -3.58, 0.34 (stair room), 6.10.
   - NW half: mirror about u 19.48: 42.54, 39.02, 32.86; rear 42.54, 38.62, 32.86.
-  - Central block side walls centred on u 13.18 and 25.78, with a cased opening to each wing corridor.
+  - Central block side walls centred on u 13.18 and 25.78, with a plain opening to each wing corridor.
 - End-face rooms: the pavilions are one room deep front and rear, split at the corridor.
 
 ## Signature spaces
@@ -33,23 +33,23 @@ The GIS basement (B = -3.05) is fully below grade and not modelled (nothing of i
 ### F01 entrance lobby (central block, estimate in size; function certain)
 - u 13.28-25.68, v 1.2-10.7 (inner face of the portico back wall); floor 3.99, coffered ceiling 7.67 (9 x 8 grid of plaster beams 7.40-7.67); open to the cross corridor through a cased opening u 15.0-23.96, 3.2 m high.
 - Entered from the portico loggia by the three doors C2-C4 (u 16.88, 19.48, 22.08; exterior evidence Herzog 2016 02); windows C1 and C5 and one side window per side (portico side faces, e-Archives 601).
-- Finishes (estimate): polished marble floor with the first-pass Purdue seal medallion at the centre, limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, the two first-pass brass chandeliers re-hung on the axis with their lamps just below the bowls, four first-pass portraits of past presidents on the side walls.
+- Finishes (estimate): polished marble floor with the first-pass Purdue seal medallion at the centre, limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, the two first-pass brass ring-and-bowl pendants re-hung on brass rods on the axis with their lamps just below the bowls, four first-pass portraits of past presidents on the side walls (second-pass painted canvases set into the first-pass gilt frames).
 
 ### Main stair hall (rear central projection, estimate)
 - The rear projection (u 12.47-26.49) is the natural place for the main stair; its F02 windows light a double-height hall. Inner u 13.08-25.88, v -9.87 .. -2.0; floor 3.99, ceiling 11.30 (F01-F02 double height); open to the F01 corridor through a cased opening u 16.0-22.96.
-- Imperial stair: central flight u 17.98-20.98 from F01 (v -2.2) up 18 risers of 0.162 (treads 0.30) to a landing at 6.906 against the rear wall (v -7.3 .. -9.87); two return flights (u 14.5-16.9 and 22.06-24.46) of 7 risers up to F02 galleries along the side walls (v -5.5 .. -2.0), joined by a bridge at v -2.6 .. -2.0 above the foot of the central flight. Marble landing and terrazzo treads, plaster string walls with dark wood handrails, plaster guards with wood caps on the landing, galleries and bridge.
+- Imperial stair: central flight u 17.98-20.98 from F01 (v -2.2) up 18 risers of 0.162 (treads 0.30) to a landing at 6.906 against the rear wall (v -7.3 .. -9.87); two return flights (u 14.5-16.9 and 22.06-24.46) of 7 risers up to F02 galleries along the side walls (v -5.5 .. -2.0), joined by a bridge at v -2.6 .. -2.0 above the foot of the central flight. Marble landing and terrazzo treads, plaster string walls with dark wood handrails, plaster guards with wood caps on the landing, galleries and bridge. Limestone-coloured dado to 5.10 with a cap on the side walls and a plaster cornice (11.10-11.30) around the hall (estimate, matching the lobby wainscot).
 - The landing (top 6.906) passes above the head of the bay-5 F01 window (6.57) without crossing it; the F02 windows (8.48-10.55) are above the landing.
 - Light: two 2 x 2 m ceiling panels and a pendant globe lantern on the hall axis (u 19.48, v -5.95, globe 10.10-10.65 on a brass rod) with a point lamp below it (estimate; no photograph of the hall was found).
 - G level below: rear entrance hall behind the G double door of the rear projection (cased openings to the corridor); the Elliott Hall connector beyond is not part of this asset.
 
 ### F02 President's office suite (central block above the lobby; estimate)
 - Purdue's President's Office is in Hovde Hall (Purdue news, 2025). Its exact room is not published; placed here behind the three central F02 windows of the portico back wall (C2-C4), the most prominent room of the building.
-- Office u 15.6-23.4, v 1.2-10.7, entered from two anterooms (u 13.28-15.4 and 23.6-25.68, with windows C1, C5 and the portico side windows) through side doors at v 2.2; the anterooms open to the corridor by doors at u 14.4 and 24.56. Floor 7.97 (blue carpet), ceiling 11.30.
+- Office u 15.6-23.4, v 1.2-10.7, entered from two anterooms (u 13.28-15.4 and 23.6-25.68, with windows C1, C5 and the portico side windows) through side doors at v 2.2; the anterooms open to the corridor by doors at u 14.4 and 24.56. Floor 7.97 (blue carpet), ceiling 11.30. Each anteroom has two ceiling light panels and a secretary's workstation (desk, monitor, chair) by the window (estimate).
 - Finishes from e-Archives puhistphot 515 (president's office, about 1948) and puhistphot 278 (Elliott's office, 1940): dark wood panelling to 10.40 with a ledge, two built-in bookcases with book rows (u 15.63-15.98 / v 3.0-5.0 and u 23.02-23.37 / v 8.3-10.3), radiators under the three windows, a brass ceiling fixture at the centre. First-pass furniture re-placed inside the room: executive desk group, credenza, fireplace (corridor-side wall), sofa, armchair, coffee table and flags.
 
 ### F02 Trustees' Room (NW front wing; arrangement from a photograph, position estimated)
 - e-Archives pada 197 (1954) shows the Trustees' Room in the Executive Building: dark flush vertical panelling to about window-head height with a ledge carrying a row of small framed photographs, light plaster frieze above, fluted wood pilasters between the windows, radiators under the windows, venetian blinds, two inverted-bowl pendants on rods, a portrait on the end wall and a long dark table with leather armchairs.
-- Placed in the NW front wing at F02 (four windows, bays u 28.24-37.48): u 25.88-38.92, v 1.2-8.58, two 1.2 m doors from the corridor at u 26.66 and 38.14. Red carpet, panelling to 10.57 (2.6 m above the floor) with a ledge and six framed photographs above it on the corridor wall, three wood pilasters between the windows, radiators under the windows, a framed portrait on the SE end wall, two brass bowl pendants on rods, plaster above, ceiling 11.30. The first-pass boardroom table, chairs, lectern and screens are re-placed here.
+- Placed in the NW front wing at F02 (four windows, bays u 28.24-37.48): u 25.88-38.92, v 1.2-8.58, two 1.2 m doors from the corridor at u 26.66 and 38.14. Red carpet, panelling to 10.57 (2.6 m above the floor) with a ledge and six framed photographs above it on the corridor wall, three wood pilasters between the windows, radiators under the windows, a framed portrait on the NW end wall, two brass bowl pendants on rods, plaster above, ceiling 11.30. The first-pass boardroom table, chairs, lectern and screens are re-placed here.
 
 ## Secondary stairs (estimate from the rear facade)
 

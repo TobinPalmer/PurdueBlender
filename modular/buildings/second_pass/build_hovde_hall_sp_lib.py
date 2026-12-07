@@ -652,8 +652,15 @@ def make_materials():
     M["lamp"] = new_mat("HOVD2_Lamp_Glow_Warm", (0.9, 0.85, 0.7), 0.5, emit=(1.0, 0.85, 0.6), estr=6.0)[0]
     M["brass"] = new_mat("HOVD2_Brass", (0.75, 0.55, 0.28), 0.3, 1.0)[0]
     M["radiator"] = mat_wave("HOVD2_Radiator", (0.70, 0.68, 0.62), (0.45, 0.44, 0.40), 5.0, 0.5, 0.4, axis="X")
-    M["canvas"] = mat_wave("HOVD2_Portrait_Canvas", (0.20, 0.13, 0.08), (0.06, 0.05, 0.04), 1.2, 0.6, 0.0,
-                           axis="Y", wtype="RINGS", fac_noise=0.2)
+    M["canvas"] = mat_noise("HOVD2_Portrait_Canvas", (0.10, 0.075, 0.05), 0.55, 3.0, 0.35)
+    # painted half-length sitters on the lobby portraits (generic, subjects not identified): flat paint shapes
+    M["skin"] = mat_noise("HOVD2_Portrait_Paint_Skin", (0.55, 0.38, 0.28), 0.5, 8.0, 0.15)
+    M["suit"] = mat_noise("HOVD2_Portrait_Paint_Suit", (0.035, 0.035, 0.04), 0.55, 6.0, 0.2)
+    M["suit2"] = mat_noise("HOVD2_Portrait_Paint_Suit_Grey", (0.12, 0.12, 0.125), 0.55, 6.0, 0.2)
+    M["shirt"] = new_mat("HOVD2_Portrait_Paint_Shirt", (0.75, 0.74, 0.70), 0.5)[0]
+    M["hair"] = mat_noise("HOVD2_Portrait_Paint_Hair_Grey", (0.30, 0.29, 0.27), 0.6, 12.0, 0.25)
+    M["hair2"] = mat_noise("HOVD2_Portrait_Paint_Hair_Dark", (0.10, 0.07, 0.05), 0.6, 12.0, 0.25)
+    M["tie"] = new_mat("HOVD2_Portrait_Paint_Tie", (0.25, 0.04, 0.05), 0.5)[0]
     M["photo"] = mat_noise("HOVD2_Framed_Photo", (0.35, 0.33, 0.30), 0.4, 15.0, 0.4)
     M["base_wood"] = M["wood_dark"]
     return M

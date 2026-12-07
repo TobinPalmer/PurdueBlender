@@ -225,16 +225,41 @@ def lobby(cof, pan, lt):
         light(lt, u, v, 7.67, 0.4, 0.4)
 
 
+def _ell(cv, cz, rv, rz, n=20):
+    return [(cv + rv * math.cos(2 * math.pi * i / n), cz + rz * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+# painted half-length sitter, (offset from the canvas m, material, [(dv, dz) from the canvas bottom centre]),
+# painted back to front; about 1.15x life size on the 1.32 x 1.72 m canvases
+BUST = (
+    (0.003, "suit", [(-0.40, 0.0), (0.40, 0.0), (0.38, 0.55), (0.33, 0.85), (0.22, 0.95), (0.08, 0.99),
+                     (-0.08, 0.99), (-0.22, 0.95), (-0.33, 0.85), (-0.38, 0.55)]),
+    (0.0045, "hair", _ell(0.0, 1.235, 0.10, 0.13)),
+    (0.005, "skin", [(-0.055, 0.95), (0.055, 0.95), (0.055, 1.10), (-0.055, 1.10)]),
+    (0.006, "shirt", [(-0.085, 0.995), (0.0, 0.70), (0.085, 0.995)]),
+    (0.007, "tie", [(-0.022, 0.975), (0.0, 0.76), (0.022, 0.975)]),
+    (0.007, "skin", _ell(0.0, 1.20, 0.09, 0.125)),
+)
+
+
 def portrait_canvases(art):
     """The first-pass lobby portraits are plain gilt slabs: add a dark oil canvas inside a 0.14 m frame on the side
-    facing the room (the portraits hang on the lobby side walls, so the room side is toward the axis u 19.48)."""
+    facing the room (the portraits hang on the lobby side walls, so the room side is toward the axis u 19.48), with
+    a generic painted half-length sitter (dark suit, white shirt, tie; subjects not identified)."""
     for k in (1, 2, 3, 4):
         o = bpy.data.objects.get("HOVD_Portrait_%d" % k)
         if o is None or o.type != "MESH":
             continue
         u0, u1, v0, v1, z0, z1 = fp_ext([o])[:6]
-        a, b = (u1, u1 + 0.008) if (u0 + u1) / 2 < 19.48 else (u0 - 0.008, u0)
+        se = (u0 + u1) / 2 < 19.48
+        a, b = (u1, u1 + 0.008) if se else (u0 - 0.008, u0)
         box(art, a, b, v0 + 0.14, v1 - 0.14, z0 + 0.14, z1 - 0.14, "canvas", "")
+        fu, sg = (b, 1.0) if se else (a, -1.0)
+        vc, zb = (v0 + v1) / 2, z0 + 0.14
+        swap = {"hair": "hair" if k in (1, 3) else "hair2", "suit": "suit2" if k == 3 else "suit"}
+        for off, mat, pts in BUST:
+            uu = fu + sg * off
+            art.face([(uu, vc + dv, zb + dz) for (dv, dz) in pts], swap.get(mat, mat), (sg, 0.0, 0.0))
 
 
 # ---------------------------------------------------------------- signature rooms
