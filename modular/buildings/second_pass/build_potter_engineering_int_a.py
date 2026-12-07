@@ -1,0 +1,213 @@
+"""Potter Engineering second pass: interior structure (slabs, ceilings, mezzanine, stairs, elevators)."""
+import math
+
+from build_potter_engineering_lib import (Frame, box, bucket, fbox, prism, quad_down, rects_minus, stair_flight)
+from build_potter_engineering_ext_a import (WALL, ZB, ZM, Z1, Z2, Z3, ZR, holes_wall)
+from build_potter_engineering_ext_b import (CONC, plate_rects, rail_run)
+
+VCT, TERR, CARPET = "POTR_SP_Interior_VCT", "POTR_SP_Interior_Terrazzo", "POTR_SP_Interior_Carpet"
+CEIL, STAIR, DECK = "POTR_SP_Interior_AcousticCeiling", "POTR_SP_Interior_StairConcrete", "POTR_SP_Interior_SteelDeck"
+ELEV, SHELF, BOOKS = "POTR_SP_Interior_ElevatorSteel", "POTR_SP_Interior_Shelving", "POTR_SP_Interior_Books"
+LIGHT, MGREY = "POTR_SP_Interior_LightPanel", "POTR_SP_Interior_Metal_Grey"
+
+LEVELS = {"B": ZB, "F1": Z1, "F2": Z2, "F3": Z3}
+CEIL_H = 2.75
+S1S03 = (15.5, 33.6, 18.3, 40.1)
+S1S04 = (20.0, 16.0, 23.5, 21.0)
+E1E01 = (13.4, 36.5, 15.5, 40.1)
+E1E02 = (18.3, 20.5, 20.0, 22.5)
+B060A = (8.7, -7.5, 18.4, 22.5)
+MS04 = (16.4, 16.5, 17.4, 19.9)
+HOLES = {"B": [], "F1": [S1S04, E1E02, E1E01], "F2": [S1S03, E1E01], "F3": [S1S03, E1E01]}
+CEIL_HOLES = {"B": [S1S04, E1E01, E1E02, B060A], "F1": [S1S03, E1E01], "F2": [S1S03, E1E01], "F3": [S1S03, E1E01]}
+# basement-only plates: rooms B047-B049 under the plaza deck, B044 under the dock, areaway B038A
+EXTRA_PLATES_B = [(0.82, 19.7, 8.7, 45.0), (13.9, 42.0, 18.3, 46.1), (18.6, 51.75, 21.2, 55.2)]
+
+
+def plates(lv, inset):
+    return plate_rects(inset) + (EXTRA_PLATES_B if lv == "B" else [])
+
+
+def top_vct(nn):
+    return VCT if nn.z > 0.9 else None
+
+
+def build_slabs():
+    for lv, z in LEVELS.items():
+        acc = bucket(f"POTR_SP_Interior_{lv}_Floor_Slab", "M")
+        th = 0.3 if lv == "B" else 0.4
+        for r in plates(lv, 0.48):
+            for (x0, y0, x1, y1) in rects_minus(r, HOLES[lv]):
+                box(acc, x0, y0, z - th, x1, y1, z, CONC, top_vct)
+    # mezzanine M060: steel stack deck inside B060A, with the MS04 opening and guard rails
+    acc = bucket("POTR_SP_Interior_Mezzanine_M060_Deck", "E")
+    for (x0, y0, x1, y1) in rects_minus((9.2, -7.0, 18.2, 22.3), [MS04]):
+        box(acc, x0, y0, ZM - 0.1, x1, y1, ZM, DECK)
+    rails = bucket("POTR_SP_Interior_Mezzanine_M060_Rails", "Est")
+    x0, y0, x1, y1 = MS04
+    rail_run(rails, (x0 - 0.05, y0, ZM), (x0 - 0.05, y1, ZM), posts=3)
+    rail_run(rails, (x1 + 0.05, y0, ZM), (x1 + 0.05, y1, ZM), posts=3)
+    rail_run(rails, (x0, y0 - 0.05, ZM), (x1, y0 - 0.05, ZM), posts=2)
+
+
+def build_ceilings():
+    for lv, z in LEVELS.items():
+        acc = bucket(f"POTR_SP_Interior_{lv}_Ceiling", "Est")
+        for r in plates(lv, 0.49):
+            for (x0, y0, x1, y1) in rects_minus(r, CEIL_HOLES[lv]):
+                quad_down(acc, x0, y0, x1, y1, z + CEIL_H, CEIL)
+
+
+def build_mezzanine_shelving():
+    """Steel stack shelving ranges on both tiers of B060A (count and spacing estimated)."""
+    acc = bucket("POTR_SP_Interior_Mezzanine_Stack_Shelving", "Est")
+    accb = bucket("POTR_SP_Interior_Mezzanine_Stack_Books", "Est")
+    for (zf, h) in ((ZB, 2.0), (ZM, 1.75)):
+        x = 10.2
+        while x < 17.6:
+            y = -6.2
+            while y < 21.2:
+                y1 = min(y + 4.6, 21.4)
+                if not (x > 15.6 and y1 > 15.8 and y < 20.6):
+                    box(acc, x - 0.23, y, zf, x + 0.23, y1, zf + 0.06, SHELF)
+                    box(acc, x - 0.02, y, zf, x + 0.02, y1, zf + h, SHELF)
+                    for k in range(5):
+                        zs = zf + 0.12 + k * (h - 0.2) / 5
+                        box(acc, x - 0.23, y, zs, x + 0.23, y1, zs + 0.025, SHELF)
+                        for sx in (-1, 1):
+                            box(accb, x + sx * 0.03, y + 0.03, zs + 0.025, x + sx * 0.2, y1 - 0.03, zs + 0.025 + 0.24, BOOKS)
+                    box(acc, x - 0.23, y, zf + h - 0.03, x + 0.23, y1, zf + h, SHELF)
+                    for ye in (y, y1 - 0.04):
+                        box(acc, x - 0.23, ye, zf, x + 0.23, ye + 0.04, zf + h, SHELF)
+                y += 5.6
+            x += 1.35
+    lt = bucket("POTR_SP_Interior_Mezzanine_Lights", "Est")
+    for zc in (ZM - 0.14, Z1 - 0.42):
+        for x in (9.55, 10.9, 12.25, 13.6, 14.95, 16.3, 17.65):
+            for y in range(-6, 22, 3):
+                box(lt, x - 0.06, y, zc - 0.03, x + 0.06, y + 1.2, zc, LIGHT)
+
+
+def tower_stairs(tag, tw, y_mouth):
+    cx, rin, sgn, cy, inner = tw["cx"], tw["rin"], tw["sgn"], tw["cy"], tw["inner"]
+    acc = bucket(f"POTR_SP_Interior_Tower_{tag}_Stairs", "Est")
+    rails = bucket(f"POTR_SP_Interior_Tower_{tag}_Rails", "Est")
+    walls = bucket(f"POTR_SP_Interior_Tower_{tag}_Walls", "Est")
+    lights = bucket(f"POTR_SP_Interior_Tower_{tag}_Lights", "Est")
+    F = Frame(cx, y_mouth, 0, sgn)
+    hw = rin
+    dpoly = [(cx - rin, y_mouth)] + inner[1:-1] + [(cx + rin, y_mouth)]
+    prism(acc, [(x, y, ZB - 0.3) for x, y in dpoly], (0, 0, 0.3), STAIR)
+    g = 0.28
+    for (za, zb, n) in ((ZB, Z1, 13), (Z1, Z2, 12), (Z2, Z3, 12)):
+        half = (zb - za) / 2
+        run = (n - 1) * g
+        s_end = 1.4 + run
+        zl = za + half
+        stair_flight(acc, F, 1.4, -hw, -0.1, za, half, n, g, STAIR)
+        Y = y_mouth + sgn * s_end
+        land = [(cx - rin, Y)] + inner[1:-1] + [(cx + rin, Y)]
+        prism(acc, [(x, y, zl - 0.25) for x, y in land], (0, 0, 0.25), STAIR)
+        FB = Frame(cx, Y, 0, -sgn)
+        stair_flight(acc, FB, 0.0, -hw, -0.1, zl, half, n, g, STAIR)
+        fbox(acc, F, 0.0, 1.4, -hw, hw, zb - 0.25, zb, STAIR)
+        rail_run(rails, F.P(1.4, -hw + 0.06, za), F.P(s_end, -hw + 0.06, zl), h=0.9)
+        rail_run(rails, FB.P(0.0, -hw + 0.06, zl), FB.P(run, -hw + 0.06, zb), h=0.9)
+        rail_run(rails, F.P(1.4, -0.16, za), F.P(s_end, -0.16, zl), h=0.9)
+        rail_run(rails, FB.P(0.0, -0.16, zl), FB.P(run, -0.16, zb), h=0.9)
+        ax, ay = cx, cy + sgn * (rin - 0.06)
+        box(lights, ax - 0.25, ay - 0.05, zl + 2.0, ax + 0.25, ay + 0.05, zl + 2.12, LIGHT)
+    fbox(walls, F, 1.4, 4.76, -0.1, 0.1, ZB, Z1, WALL)
+    fbox(walls, F, 1.4, 4.48, -0.1, 0.1, Z1, Z3 + 2.9, WALL)
+    rail_run(rails, F.P(1.4, -hw + 0.05, Z3), F.P(1.4, -0.1, Z3), posts=2)
+    # partition with a door across the tower mouth on every floor
+    M = Frame(cx - rin - 0.05, y_mouth, 1, 0)
+    d0, d1 = (0.0, 0.15) if sgn > 0 else (-0.15, 0.0)
+    L = 2 * rin + 0.1
+    for z in (ZB, Z1, Z2, Z3):
+        top = (Z1 - 0.4) if z == ZB else z + 3.87
+        holes_wall(walls, M, 0.0, L, d0, d1, z, top, [(L / 2 - 0.5, L / 2 + 0.5, z, z + 2.1)], WALL)
+        fbox(rails, M, L / 2 - 0.55, L / 2 - 0.5, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
+        fbox(rails, M, L / 2 + 0.5, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z, z + 2.15, MGREY)
+        fbox(rails, M, L / 2 - 0.55, L / 2 + 0.55, d0 - 0.01, d1 + 0.01, z + 2.1, z + 2.15, MGREY)
+
+
+def core_switchback(tag, F, hw, n, g, pairs, l_half, floor_land=0.0, ev="Est"):
+    acc = bucket(f"POTR_SP_Interior_Stair_{tag}", ev)
+    rails = bucket(f"POTR_SP_Interior_Stair_{tag}_Rails", ev)
+    run = (n - 1) * g
+    for (za, zb) in pairs:
+        half = (zb - za) / 2
+        zl = za + half
+        stair_flight(acc, F, 0.0, -hw, -0.1, za, half, n, g, STAIR)
+        fbox(acc, F, run, run + l_half, -hw, hw, zl - 0.25, zl, STAIR)
+        p = F.P(run, 0, 0)
+        FB = Frame(p.x, p.y, -F.t.x, -F.t.y)
+        stair_flight(acc, FB, 0.0, -hw, -0.1, zl, half, n, g, STAIR)
+        if floor_land > 0 and zb < ZR - 0.01:
+            fbox(acc, F, -floor_land, 0.0, -hw, hw, zb - 0.25, zb, STAIR)
+        rail_run(rails, F.P(0.0, -hw + 0.06, za), F.P(run, -hw + 0.06, zl), h=0.9)
+        rail_run(rails, FB.P(0.0, -hw + 0.06, zl), FB.P(run, -hw + 0.06, zb), h=0.9)
+        rail_run(rails, F.P(0.0, -0.16, za), F.P(run, -0.16, zl), h=0.9)
+    fbox(acc, F, 0.0, run, -0.1, 0.1, pairs[0][0], pairs[-1][1] - 0.3, WALL)
+
+
+def build_stairs(towers):
+    ne, se = towers
+    tower_stairs("NE", ne, 51.75)
+    tower_stairs("SE", se, 2.15)
+    # 1S03 / 2S03 (F1-F3) continuing as 4S04 to the penthouse
+    core_switchback("1S03_4S04", Frame(16.9, 37.9, 0, -1), 1.4, 12, 0.28, [(Z1, Z2), (Z2, Z3), (Z3, ZR)], 1.22, floor_land=2.2)
+    rails = bucket("POTR_SP_Interior_Stair_1S03_4S04_Rails", "Est")
+    rail_run(rails, (15.45, 33.55, ZR), (18.25, 33.55, ZR), posts=3)
+    rail_run(rails, (15.45, 33.55, ZR), (15.45, 37.9, ZR), posts=3)
+    rail_run(rails, (18.35, 33.55, ZR), (18.35, 37.9, ZR), posts=3)
+    rail_run(rails, (16.9, 37.95, ZR), (18.35, 37.95, ZR), posts=2)
+    # 1S04 basement - first floor in the core
+    core_switchback("1S04", Frame(21.75, 20.0, 0, -1), 1.75, 13, 0.25, [(ZB, Z1)], 1.0, floor_land=1.0)
+    # MS04 straight flight basement - mezzanine
+    stair_flight(bucket("POTR_SP_Interior_Stair_MS04", "Est"), Frame(16.9, 16.5, 0, 1), 0.0, -0.5, 0.5, ZB, ZM - ZB, 13, 0.28, STAIR)
+    # 1S05 rounded south-west stair, basement to grade (door at z 0)
+    acc = bucket("POTR_SP_Interior_Stair_1S05", "Est")
+    cx, cy, rin = 5.0, 1.0, 1.3
+    arc = [(cx + rin * math.cos(-math.pi / 2 - math.pi * k / 24), cy + rin * math.sin(-math.pi / 2 - math.pi * k / 24)) for k in range(25)]
+    prism(acc, [(x, y, ZB - 0.3) for x, y in [(8.95, cy - rin)] + arc + [(8.95, cy + rin)]], (0, 0, 0.3), STAIR)
+    stair_flight(acc, Frame(8.6, cy, -1, 0), 0.0, -rin, -0.1, ZB, 2.03, 11, 0.28, STAIR)
+    prism(acc, [(x, y, ZB + 2.03 - 0.25) for x, y in [(5.8, cy - rin)] + arc + [(5.8, cy + rin)]], (0, 0, 0.25), STAIR)
+    stair_flight(acc, Frame(5.8, cy, 1, 0), 0.0, -rin, -0.1, ZB + 2.03, 2.03, 11, 0.28, STAIR)
+    box(acc, 8.6, cy - rin, -0.25, 8.95, cy + rin, 0.0, STAIR)
+    box(acc, 7.0, cy - rin, -0.25, 8.6, cy - 0.1, 0.0, STAIR)
+    fbox(acc, Frame(5.8, cy, 1, 0), 0.0, 2.8, -0.1, 0.1, ZB, 0.0, WALL)
+
+
+def elevator(tag, rect, z0, z1, doors):
+    x0, y0, x1, y1 = rect
+    acc = bucket(f"POTR_SP_Interior_Elevator_{tag}_Shaft", "Est")
+    dacc = bucket(f"POTR_SP_Interior_Elevator_{tag}_Doors", "Est")
+    sides = {"S": (Frame(x0, y0, 1, 0), x1 - x0), "E": (Frame(x1, y0, 0, 1), y1 - y0),
+             "N": (Frame(x1, y1, -1, 0), x1 - x0), "W": (Frame(x0, y1, 0, -1), y1 - y0)}
+    for k, (F, L) in sides.items():
+        holes = [(L / 2 - 0.55, L / 2 + 0.55, z, z + 2.15) for (sd, z) in doors if sd == k]
+        holes_wall(acc, F, 0.0, L, -0.2, 0.0, z0, z1, holes, WALL)
+        for (a, b, za, zb) in holes:
+            m = (a + b) / 2
+            fbox(dacc, F, a, m - 0.005, -0.12, -0.09, za, zb, ELEV)
+            fbox(dacc, F, m + 0.005, b, -0.12, -0.09, za, zb, ELEV)
+            fbox(dacc, F, a - 0.08, b + 0.08, 0.0, 0.03, zb, zb + 0.1, ELEV)
+            fbox(dacc, F, a - 0.08, a, 0.0, 0.03, za, zb, ELEV)
+            fbox(dacc, F, b, b + 0.08, 0.0, 0.03, za, zb, ELEV)
+            fbox(dacc, F, b + 0.2, b + 0.3, 0.0, 0.02, za + 1.0, za + 1.25, ELEV)
+    box(acc, x0, y0, z1, x1, y1, z1 + 0.2, CONC)
+
+
+def build_elevators():
+    elevator("1E01", E1E01, ZB - 0.3, 13.06, [("N", ZB), ("N", Z1), ("N", Z2), ("N", Z3)])
+    elevator("1E02", E1E02, ZB - 0.3, Z1 + 3.0, [("E", ZB), ("W", ZM), ("E", Z1)])
+
+
+def build_int_a(towers):
+    build_slabs()
+    build_ceilings()
+    build_mezzanine_shelving()
+    build_stairs(towers)
+    build_elevators()
