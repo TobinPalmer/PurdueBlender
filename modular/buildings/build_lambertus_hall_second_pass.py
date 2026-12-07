@@ -1,0 +1,988 @@
+"""Lambertus Hall (lambertus_hall): second-pass builder, Rossen next30 batch (2026-12-07).
+
+Rebuilds modular/buildings/lambertus_hall.blend from a factory-empty file in the
+asset's local frame: metres, +X east, +Y north, origin at the manifest placement
+origin. The footprint is the official Purdue GIS polygon (FID 433, BLDG_ABBR LMBS,
+audit/lambertus_hall/sources/purdue_fid433.json), converted with the first-pass
+builder's local geographic approximation. The main walls follow the ring exactly;
+only three collinear split vertices and a 2 cm south-wall jog are merged.
+
+Evidence (see the dossier for measured versus estimated values):
+  research/second_pass/buildings/lambertus_hall/README.md      exterior schedules
+  research/second_pass/buildings/lambertus_hall/interior_layout.md  interior layout
+  audit/lambertus_hall/second_pass/reference_index.json         sources
+All heights are estimates (+-0.5 m). The north and east faces are plan-derived.
+
+Run from the working-copy root through the batch wrapper:
+  python audit/second_pass_rossen_next30/tools/run_blender.py --building lambertus_hall -- \
+      --python modular/buildings/build_lambertus_hall_second_pass.py [-- --out C:\\abs\\file.blend]
+Without --out the asset is saved to its official path. The build is deterministic.
+"""
+import bpy
+import bmesh
+import json
+import math
+import os
+import sys
+from mathutils import Vector, Matrix
+
+REVISION = "r01"
+BUILDING_ID = "lambertus_hall"
+COLLECTION = "Asset_lambertus_hall"
+SCENE = "Building_lambertus_hall"
+SHELL_NAME = "Lambertus Hall | GIS perimeter shell"
+BASE_SHA = "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4"
+
+
+def find_root():
+    d = os.path.dirname(os.path.abspath(__file__))
+    while True:
+        if os.path.isdir(os.path.join(d, "audit", "second_pass_rossen_next30")):
+            return d
+        nd = os.path.dirname(d)
+        if nd == d:
+            raise RuntimeError("working-copy root not found above " + __file__)
+        d = nd
+
+
+ROOT = find_root()
+ASSET = os.path.join(ROOT, "modular", "buildings", "lambertus_hall.blend")
+SOURCE = os.path.join(ROOT, "audit", "lambertus_hall", "sources", "purdue_fid433.json")
+ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OUT = ASSET
+if "--out" in ARGV:
+    OUT = os.path.abspath(ARGV[ARGV.index("--out") + 1])
+
+LON0, LAT0 = (-86.9117600, 40.4276100)
+X_SCALE = 111412.84 * math.cos(math.radians(40.4274))
+Y_SCALE = 111040.0
+
+# ---------------------------------------------------------------- levels (estimates)
+T = 0.50            # main wall thickness (outer brick face to inner finish)
+SLAB = 0.35         # slab thickness; slab top = level
+LV = [0.0, 4.4, 8.4, 12.4, 16.2]   # L1..L5 floor levels
+ROOF = 20.3         # roof deck top
+PARAPET = 21.5      # parapet top (coping above)
+TOPS = LV[1:] + [ROOF]
+G_CW = 0.42         # curtain-wall glass depth behind the brick face
+G_PW = 0.22         # punched-window glass depth (east)
+
+
+def ceil_of(i):
+    """underside of the slab above level index i (0 = L1)"""
+    return TOPS[i] - SLAB
+
+
+def xy(lon, lat):
+    return ((lon - LON0) * X_SCALE, (lat - LAT0) * Y_SCALE)
+
+
+# ---------------------------------------------------------------- geometry accumulation
+def newell(pts):
+    n = Vector((0.0, 0.0, 0.0))
+    m = len(pts)
+    for i in range(m):
+        a = pts[i]
+        b = pts[(i + 1) % m]
+        n.x += (a.y - b.y) * (a.z + b.z)
+        n.y += (a.z - b.z) * (a.x + b.x)
+        n.z += (a.x - b.x) * (a.y + b.y)
+    return n
+
+
+class Part:
+    """Geometry for one object (one mesh, several material slots)."""
+
+    def __init__(self, name):
+        self.name = name
+        self.verts = []
+        self.faces = []
+        self.fmat = []
+        self.fsmooth = []
+        self.mats = []
+        self.props = {}
+
+    def face(self, pts, mat, normal=None, smooth=False):
+        pts = [Vector(p) for p in pts]
+        if len(pts) < 3:
+            return
+        if normal is not None:
+            if newell(pts).dot(Vector(normal)) < 0:
+                pts.reverse()
+        if mat not in self.mats:
+            self.mats.append(mat)
+        b = len(self.verts)
+        self.verts.extend((p.x, p.y, p.z) for p in pts)
+        self.faces.append(tuple(range(b, b + len(pts))))
+        self.fmat.append(self.mats.index(mat))
+        self.fsmooth.append(smooth)
+
+
+PARTS = {}
+PART_ORDER = []
+
+
+def part(name):
+    p = PARTS.get(name)
+    if p is None:
+        p = PARTS[name] = Part(name)
+        PART_ORDER.append(name)
+    return p
+
+
+# face order: -Z, +Z, -Y, +Y, -X, +X (windings verified right-handed)
+BOX_FACES = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5))
+BOX_KEYS = ("-z", "+z", "-y", "+y", "-x", "+x")
+
+
+def box(p, mat, x0, y0, z0, x1, y1, z1, skip=()):
+    x0, x1 = min(x0, x1), max(x0, x1)
+    y0, y1 = min(y0, y1), max(y0, y1)
+    z0, z1 = min(z0, z1), max(z0, z1)
+    if x1 - x0 < 1e-5 or y1 - y0 < 1e-5 or z1 - z0 < 1e-5:
+        return
+    v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
+         (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    for k, f in enumerate(BOX_FACES):
+        if BOX_KEYS[k] in skip:
+            continue
+        p.face([v[i] for i in f], mat)
+
+
+def obox(p, mat, o, U, V, W, su, sv, sw, skip=()):
+    """Box spanning o + U*[0,su] + V*[0,sv] + W*[0,sw] (U,V,W orthonormal)."""
+    o = Vector(o)
+    U = Vector(U) * su
+    V = Vector(V) * sv
+    W = Vector(W) * sw
+    if U.length < 1e-6 or V.length < 1e-6 or W.length < 1e-6:
+        return
+    v = [o, o + U, o + U + V, o + V, o + W, o + U + W, o + U + V + W, o + V + W]
+    hand = U.cross(V).dot(W) >= 0
+    for k, f in enumerate(BOX_FACES):
+        if BOX_KEYS[k] in skip:
+            continue
+        idx = f if hand else tuple(reversed(f))
+        p.face([v[i] for i in idx], mat)
+
+
+def cyl(p, mat, a, b, r, seg=12, caps=True, smooth=True):
+    a = Vector(a)
+    b = Vector(b)
+    ax = b - a
+    if ax.length < 1e-6:
+        return
+    ax.normalize()
+    t = Vector((1, 0, 0)) if abs(ax.x) < 0.9 else Vector((0, 1, 0))
+    u = ax.cross(t).normalized()
+    v = ax.cross(u)
+    ring = [(u * math.cos(2 * math.pi * i / seg) + v * math.sin(2 * math.pi * i / seg)) * r for i in range(seg)]
+    for i in range(seg):
+        j = (i + 1) % seg
+        mid = (ring[i] + ring[j]) * 0.5
+        p.face([a + ring[i], a + ring[j], b + ring[j], b + ring[i]], mat, normal=mid, smooth=smooth)
+    if caps:
+        p.face([a + q for q in ring], mat, normal=-ax)
+        p.face([b + q for q in ring], mat, normal=ax)
+
+
+def bar(p, mat, a, b, w, h=None):
+    """Square-section bar between two points (axis-aligned section around a line)."""
+    a = Vector(a)
+    b = Vector(b)
+    h = w if h is None else h
+    ax = b - a
+    L = ax.length
+    if L < 1e-6:
+        return
+    U = ax / L
+    up = Vector((0, 0, 1)) if abs(U.z) < 0.95 else Vector((1, 0, 0))
+    V = up.cross(U).normalized()
+    W = U.cross(V).normalized()
+    o = a - V * (w / 2) - W * (h / 2)
+    obox(p, mat, o, U, V, W, L, w, h)
+
+
+def area2(poly):
+    s = 0.0
+    n = len(poly)
+    for i in range(n):
+        x0, y0 = poly[i]
+        x1, y1 = poly[(i + 1) % n]
+        s += x0 * y1 - x1 * y0
+    return 0.5 * s
+
+
+def clean(poly, tol=1e-4):
+    out = []
+    for q in poly:
+        if not out or abs(q[0] - out[-1][0]) > tol or abs(q[1] - out[-1][1]) > tol:
+            out.append((q[0], q[1]))
+    if len(out) > 1 and abs(out[0][0] - out[-1][0]) <= tol and abs(out[0][1] - out[-1][1]) <= tol:
+        out.pop()
+    changed = True
+    while changed and len(out) > 3:
+        changed = False
+        for i in range(len(out)):
+            a = out[i - 1]
+            b = out[i]
+            c = out[(i + 1) % len(out)]
+            cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+            if abs(cr) < 1e-6:
+                out.pop(i)
+                changed = True
+                break
+    return out
+
+
+def clip_half(poly, a, b, c):
+    """Keep the part with a*x + b*y + c >= 0 (Sutherland-Hodgman)."""
+    out = []
+    n = len(poly)
+    for i in range(n):
+        P = poly[i]
+        Q = poly[(i + 1) % n]
+        fp = a * P[0] + b * P[1] + c
+        fq = a * Q[0] + b * Q[1] + c
+        if fp >= 0:
+            out.append(P)
+        if (fp >= 0) != (fq >= 0):
+            t = fp / (fp - fq)
+            out.append((P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t))
+    return out
+
+
+def clip_box(poly, x0=None, x1=None, y0=None, y1=None):
+    if x0 is not None:
+        poly = clip_half(poly, 1, 0, -x0)
+    if x1 is not None and poly:
+        poly = clip_half(poly, -1, 0, x1)
+    if y0 is not None and poly:
+        poly = clip_half(poly, 0, 1, -y0)
+    if y1 is not None and poly:
+        poly = clip_half(poly, 0, -1, y1)
+    if len(poly) < 3:
+        return []
+    poly = clean(poly)
+    if len(poly) < 3 or abs(area2(poly)) < 0.01:
+        return []
+    return poly
+
+
+def offset_poly(poly, d):
+    """Miter offset of a simple polygon by d towards its inside; keeps vertex order."""
+    ccw = area2(poly) > 0
+    P = poly if ccw else poly[::-1]
+    n = len(P)
+    lines = []
+    for i in range(n):
+        a = Vector((P[i][0], P[i][1], 0))
+        b = Vector((P[(i + 1) % n][0], P[(i + 1) % n][1], 0))
+        dv = (b - a).normalized()
+        nl = Vector((-dv.y, dv.x, 0))
+        lines.append((a + nl * d, dv))
+    out = []
+    for i in range(n):
+        p1, d1 = lines[i - 1]
+        p2, d2 = lines[i]
+        den = d1.x * d2.y - d1.y * d2.x
+        if abs(den) < 1e-9:
+            q = p2
+        else:
+            t = ((p2.x - p1.x) * d2.y - (p2.y - p1.y) * d2.x) / den
+            q = p1 + d1 * t
+        out.append((q.x, q.y))
+    return out if ccw else out[::-1]
+
+
+def prism(p, mat, poly, z0, z1, mat_bottom=None, mat_side=None, top=True, bottom=True, sides=True):
+    poly = clean(poly)
+    if len(poly) < 3:
+        return
+    if area2(poly) < 0:
+        poly = poly[::-1]
+    n = len(poly)
+    if top:
+        p.face([(x, y, z1) for x, y in poly], mat, normal=(0, 0, 1))
+    if bottom:
+        p.face([(x, y, z0) for x, y in poly], mat_bottom or mat, normal=(0, 0, -1))
+    if sides:
+        for i in range(n):
+            ax_, ay = poly[i]
+            bx, by = poly[(i + 1) % n]
+            p.face([(ax_, ay, z0), (bx, by, z0), (bx, by, z1), (ax_, ay, z1)], mat_side or mat,
+                   normal=(by - ay, -(bx - ax_), 0))
+
+
+def extrude_profile(p, mat, prof, origin, A, B, E):
+    """prof: simple polygon in (a, b); 3D = origin + A*a + B*b, extruded by vector E."""
+    o = Vector(origin)
+    A = Vector(A)
+    B = Vector(B)
+    E = Vector(E)
+    if area2(prof) < 0:
+        prof = prof[::-1]
+    P0 = [o + A * a + B * b for a, b in prof]
+    P1 = [q + E for q in P0]
+    p.face(P0, mat, normal=-E)
+    p.face(P1, mat, normal=E)
+    n = len(prof)
+    for i in range(n):
+        j = (i + 1) % n
+        (a0, b0), (a1, b1) = prof[i], prof[j]
+        nn = A * (b1 - b0) + B * (-(a1 - a0))
+        p.face([P0[i], P0[j], P1[j], P1[i]], mat, normal=nn)
+
+
+# ---------------------------------------------------------------- materials
+MATS = {}
+
+
+def _new_mat(name, viewport):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.diffuse_color = (viewport[0], viewport[1], viewport[2], 1.0)
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (900, 0)
+    MATS[name] = m
+    return m, nt, out
+
+
+def set_in(node, name, val):
+    s = node.inputs.get(name)
+    if s is not None:
+        try:
+            s.default_value = val
+        except Exception:
+            pass
+
+
+def sock(node, ident, outputs=False):
+    coll = node.outputs if outputs else node.inputs
+    for s in coll:
+        if s.identifier == ident:
+            return s
+    raise KeyError(ident)
+
+
+def mnode(nt, op, a, b=None, c=None):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation = op
+    for i, v in enumerate((a, b, c)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[i].default_value = v
+        else:
+            nt.links.new(v, n.inputs[i])
+    return n.outputs[0]
+
+
+def principled(nt, color, rough=0.5, metal=0.0, spec=0.5):
+    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    set_in(b, "Base Color", (color[0], color[1], color[2], 1.0))
+    set_in(b, "Roughness", rough)
+    set_in(b, "Metallic", metal)
+    set_in(b, "Specular IOR Level", spec)
+    return b
+
+
+def mat_basic(name, color, rough=0.6, metal=0.0, spec=0.5, noise=0.0, noise_scale=4.0):
+    m, nt, out = _new_mat(name, color)
+    b = principled(nt, color, rough, metal, spec)
+    if noise > 0:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        set_in(nz, "Scale", noise_scale)
+        set_in(nz, "Detail", 3.0)
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        sock(mix, "Factor_Float").default_value = noise
+        sock(mix, "A_Color").default_value = (color[0], color[1], color[2], 1.0)
+        nt.links.new(nz.outputs["Color"], sock(mix, "B_Color"))
+        brt = nt.nodes.new("ShaderNodeBrightContrast")
+        nt.links.new(sock(mix, "Result_Color", True), brt.inputs["Color"])
+        set_in(brt, "Bright", noise * 0.45)
+        nt.links.new(brt.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(b.outputs[0], out.inputs["Surface"])
+    return name
+
+
+def mat_brick(name):
+    m, nt, out = _new_mat(name, (0.36, 0.13, 0.08))
+    N, L = nt.nodes, nt.links
+    tc = N.new("ShaderNodeTexCoord")
+    sp = N.new("ShaderNodeSeparateXYZ")
+    L.new(tc.outputs["Object"], sp.inputs[0])
+    sn = N.new("ShaderNodeSeparateXYZ")
+    L.new(tc.outputs["Normal"], sn.inputs[0])
+    ax = mnode(nt, "ABSOLUTE", sn.outputs[0])
+    ay = mnode(nt, "ABSOLUTE", sn.outputs[1])
+    u = mnode(nt, "ADD", mnode(nt, "MULTIPLY", ax, sp.outputs[1]), mnode(nt, "MULTIPLY", ay, sp.outputs[0]))
+    cb = N.new("ShaderNodeCombineXYZ")
+    L.new(u, cb.inputs[0])
+    L.new(sp.outputs[2], cb.inputs[1])
+    br = N.new("ShaderNodeTexBrick")
+    br.offset = 0.5
+    br.offset_frequency = 2
+    br.squash = 1.0
+    br.squash_frequency = 2
+    set_in(br, "Scale", 1.0)
+    set_in(br, "Mortar Size", 0.0095)
+    set_in(br, "Mortar Smooth", 0.1)
+    set_in(br, "Bias", 0.0)
+    set_in(br, "Brick Width", 0.2032)
+    set_in(br, "Row Height", 0.0677)
+    set_in(br, "Color1", (0.0, 0.0, 0.0, 1.0))
+    set_in(br, "Color2", (1.0, 1.0, 1.0, 1.0))
+    set_in(br, "Mortar", (0.5, 0.5, 0.5, 1.0))
+    L.new(cb.outputs[0], br.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "CONSTANT"
+    stops = [(0.0, (0.115, 0.080, 0.070)), (0.08, (0.300, 0.100, 0.060)), (0.30, (0.400, 0.140, 0.080)),
+             (0.55, (0.465, 0.180, 0.100)), (0.76, (0.355, 0.128, 0.078)), (0.92, (0.255, 0.090, 0.056))]
+    cr.elements[0].position = stops[0][0]
+    cr.elements[0].color = (*stops[0][1], 1.0)
+    cr.elements[1].position = stops[1][0]
+    cr.elements[1].color = (*stops[1][1], 1.0)
+    for pos, col in stops[2:]:
+        e = cr.elements.new(pos)
+        e.color = (*col, 1.0)
+    L.new(br.outputs["Color"], ramp.inputs["Fac"])
+    mix = N.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MIX"
+    L.new(br.outputs["Fac"], sock(mix, "Factor_Float"))
+    L.new(ramp.outputs["Color"], sock(mix, "A_Color"))
+    sock(mix, "B_Color").default_value = (0.47, 0.45, 0.42, 1.0)
+    b = principled(nt, (0.36, 0.13, 0.08), rough=0.86, spec=0.3)
+    L.new(sock(mix, "Result_Color", True), b.inputs["Base Color"])
+    bump = N.new("ShaderNodeBump")
+    bump.invert = True
+    set_in(bump, "Strength", 0.35)
+    set_in(bump, "Distance", 0.01)
+    L.new(br.outputs["Fac"], bump.inputs["Height"])
+    L.new(bump.outputs["Normal"], b.inputs["Normal"])
+    L.new(b.outputs[0], out.inputs["Surface"])
+    return name
+
+
+def mat_glass(name, tint, refl, fmin, fscale, rough=0.03):
+    m, nt, out = _new_mat(name, (tint[0] * 0.5, tint[1] * 0.5, tint[2] * 0.5))
+    N, L = nt.nodes, nt.links
+    tr = N.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (tint[0], tint[1], tint[2], 1.0)
+    gl = principled(nt, refl, rough=rough, metal=1.0)
+    fr = N.new("ShaderNodeFresnel")
+    fr.inputs["IOR"].default_value = 1.52
+    fac = mnode(nt, "MULTIPLY_ADD", fr.outputs["Fac"], fscale, fmin)
+    mix = N.new("ShaderNodeMixShader")
+    L.new(fac, mix.inputs[0])
+    L.new(tr.outputs[0], mix.inputs[1])
+    L.new(gl.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], out.inputs["Surface"])
+    return name
+
+
+def mat_emit(name, color, strength):
+    m, nt, out = _new_mat(name, color)
+    e = nt.nodes.new("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (color[0], color[1], color[2], 1.0)
+    e.inputs["Strength"].default_value = strength
+    nt.links.new(e.outputs[0], out.inputs["Surface"])
+    return name
+
+
+def make_materials():
+    M = {}
+    M["brick"] = mat_brick("LMBS brick (Glen-Gery 160-M blend, procedural)")
+    M["coping"] = mat_basic("LMBS coping, dark metal", (0.030, 0.030, 0.032), 0.45, 0.5)
+    M["glass"] = mat_glass("LMBS exterior glass", (0.40, 0.44, 0.45), (0.55, 0.58, 0.60), 0.30, 0.70)
+    M["glass_int"] = mat_glass("LMBS interior glass", (0.86, 0.89, 0.89), (0.60, 0.62, 0.62), 0.10, 0.60)
+    M["spandrel"] = mat_basic("LMBS spandrel panel, dark glass", (0.030, 0.034, 0.038), 0.18, 0.35, 0.6)
+    M["frame"] = mat_basic("LMBS frames and fins, dark bronze", (0.035, 0.032, 0.030), 0.40, 0.6)
+    M["sill"] = mat_basic("LMBS metal sill, aluminium", (0.42, 0.42, 0.41), 0.35, 0.8)
+    M["letters"] = mat_basic("LMBS letters, brushed aluminium", (0.72, 0.72, 0.70), 0.30, 1.0)
+    M["membrane"] = mat_basic("LMBS roof membrane, dark grey", (0.105, 0.105, 0.11), 0.90, 0.0, 0.3, 0.25, 2.0)
+    M["cricket"] = mat_basic("LMBS roof cricket strip, pale", (0.40, 0.40, 0.39), 0.85)
+    M["screen"] = mat_basic("LMBS mechanical screen louvres", (0.50, 0.51, 0.51), 0.50, 0.3)
+    M["ahu"] = mat_basic("LMBS rooftop unit casing", (0.60, 0.61, 0.60), 0.45, 0.2)
+    M["duct"] = mat_basic("LMBS exhaust duct, galvanised", (0.52, 0.53, 0.54), 0.35, 0.9)
+    M["canopy"] = mat_basic("LMBS canopy and door frames, dark metal", (0.040, 0.040, 0.045), 0.45, 0.5)
+    M["ohdoor"] = mat_basic("LMBS overhead door panels", (0.46, 0.48, 0.49), 0.45, 0.4)
+    M["bollard"] = mat_basic("LMBS bollard, dark grey", (0.07, 0.07, 0.075), 0.5, 0.3)
+    M["concrete"] = mat_basic("LMBS concrete curb and base", (0.42, 0.41, 0.39), 0.85, 0.0, 0.3, 0.12, 3.0)
+    M["ceiling"] = mat_basic("LMBS int exposed ceiling, light grey", (0.62, 0.62, 0.61), 0.9)
+    M["wall"] = mat_basic("LMBS int painted wall, white", (0.78, 0.78, 0.76), 0.9)
+    M["floor"] = mat_basic("LMBS int polished concrete floor", (0.34, 0.33, 0.31), 0.35, 0.0, 0.5, 0.2, 1.5)
+    M["carpet"] = mat_basic("LMBS int carpet tile, blue-grey", (0.075, 0.085, 0.10), 1.0, 0.0, 0.2, 0.3, 6.0)
+    M["wood"] = mat_basic("LMBS int light wood (slats, panels)", (0.46, 0.31, 0.17), 0.6, 0.0, 0.5, 0.25, 9.0)
+    M["yellow"] = mat_basic("LMBS int crane and safety yellow", (0.85, 0.55, 0.03), 0.45, 0.1)
+    M["green"] = mat_basic("LMBS int catwalk green steel", (0.09, 0.27, 0.16), 0.5, 0.2)
+    M["rail_white"] = mat_basic("LMBS int white guard rail", (0.80, 0.80, 0.78), 0.5)
+    M["steel"] = mat_basic("LMBS int structural steel, grey", (0.30, 0.31, 0.32), 0.5, 0.4)
+    M["dark"] = mat_basic("LMBS int dark metal (legs, frames)", (0.035, 0.035, 0.038), 0.5, 0.4)
+    M["table"] = mat_basic("LMBS int table top, white laminate", (0.74, 0.73, 0.70), 0.4)
+    M["chair_blue"] = mat_basic("LMBS int chair, blue", (0.06, 0.12, 0.30), 0.6)
+    M["chair_green"] = mat_basic("LMBS int chair, green", (0.10, 0.25, 0.14), 0.6)
+    M["fabric"] = mat_basic("LMBS int task chair, dark fabric", (0.06, 0.06, 0.065), 0.9)
+    M["orange"] = mat_basic("LMBS int lounge fabric, orange", (0.72, 0.25, 0.04), 0.85)
+    M["blue_fab"] = mat_basic("LMBS int lounge fabric, blue", (0.05, 0.11, 0.28), 0.85)
+    M["epoxy"] = mat_basic("LMBS int lab bench top, black epoxy", (0.025, 0.025, 0.027), 0.3)
+    M["cabinet"] = mat_basic("LMBS int lab casework, light grey", (0.62, 0.63, 0.63), 0.5)
+    M["machine"] = mat_basic("LMBS int machine casing, grey-white", (0.55, 0.57, 0.58), 0.45, 0.2)
+    M["core"] = mat_basic("LMBS int service core, grey", (0.40, 0.40, 0.41), 0.8)
+    M["accent"] = mat_basic("LMBS int classroom accent wall, blue", (0.07, 0.15, 0.34), 0.8)
+    M["stair"] = mat_basic("LMBS int stair concrete", (0.44, 0.43, 0.41), 0.7)
+    M["screen_av"] = mat_basic("LMBS int display screen, black", (0.01, 0.01, 0.012), 0.2)
+    M["led"] = mat_emit("LMBS int linear LED fixture", (1.0, 0.93, 0.84), 7.0)
+    return M
+
+
+MAT = {}
+
+
+# ---------------------------------------------------------------- footprint (GIS ring FID 433)
+def load_ring():
+    with open(SOURCE, "r", encoding="utf-8") as f:
+        feat = json.load(f)["features"][0]
+    at = feat.get("attributes", {})
+    assert int(at.get("FID", -1)) == 433 and at.get("BLDG_ABBR") == "LMBS", at
+    ring = [xy(q[0], q[1]) for q in feat["geometry"]["rings"][0]]
+    if abs(ring[0][0] - ring[-1][0]) < 1e-9 and abs(ring[0][1] - ring[-1][1]) < 1e-9:
+        ring.pop()
+    assert len(ring) == 39 and abs(ring[0][0] + 2.330) < 0.02 and abs(ring[0][1] - 35.655) < 0.02, ring[:2]
+    assert area2(ring) < 0, "ring expected clockwise"
+    return ring
+
+
+V = load_ring()
+# main block: ring vertices 12..38 closed by the line v38 -> v12 above the vestibule; merged: the
+# collinear split vertices 14, 23, 36 and the south party-wall jog vertices 25, 26 (<= 2 cm off line)
+MAIN_IDX = [12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 24, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38]
+MAIN = [V[i] for i in MAIN_IDX]
+# NW two-storey projection (vestibule + meeting room): open chain v38 -> v12 along the ring
+# (the 3 cm edge 4 and the 1.7 cm edge 10 are merged)
+PJ_IDX = [38, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12]
+PJ = [V[i] for i in PJ_IDX]
+T_PJ = 0.30
+PJ_ROOF = 8.20
+PJ_TOP = 8.90
+
+
+class Edge:
+    def __init__(self, a, b, name, T):
+        self.a = Vector((a[0], a[1], 0.0))
+        self.b = Vector((b[0], b[1], 0.0))
+        d = self.b - self.a
+        self.L = d.length
+        self.D = d / self.L
+        self.N = Vector((-self.D.y, self.D.x, 0.0))   # outward normal (ring is clockwise)
+        self.name = name
+        self.T = T
+        self.yaxis = abs(self.D.y) >= abs(self.D.x)
+
+    def u(self, w):
+        """world coordinate along the dominant axis (y for N-S walls, x for E-W walls) -> u"""
+        if self.yaxis:
+            return (w - self.a.y) / self.D.y
+        return (w - self.a.x) / self.D.x
+
+    def P(self, u, d, z):
+        """point at distance u along the edge, depth d inward from the outer face, height z"""
+        q = self.a + self.D * u - self.N * d
+        return Vector((q.x, q.y, z))
+
+
+def chain_edges(pts, names, T, closed):
+    n = len(pts)
+    m = n if closed else n - 1
+    E = [Edge(pts[i], pts[(i + 1) % n], names[i], T) for i in range(m)]
+    # reflex (left-turn) corners of a clockwise outline: extend the incoming wall by T
+    for i in range(m):
+        E[i].ext0 = 0.0
+        E[i].ext1 = 0.0
+    for i in range(m if closed else m - 1):
+        j = (i + 1) % m
+        if E[i].D.cross(E[j].D).z > 0.3:
+            E[i].ext1 = T
+    return E
+
+
+def wall(p, e, z0, z1, ops, m_out=None, m_in=None, m_rev=None, z_roof=None, ends=(), bottom=False, top=True):
+    """Wall ribbon along edge e, depth 0 (outer face) .. e.T; ops = [(w0, w1, zb, zt)] openings
+    in world coordinates along the edge's dominant axis. Inner face above z_roof uses m_out."""
+    m_out = m_out or MAT["brick"]
+    m_in = m_in or MAT["wall"]
+    m_rev = m_rev or MAT["brick"]
+    u0, u1 = -e.ext0, e.L + e.ext1
+    rects = []
+    for w0, w1, zb, zt in ops:
+        a, b = sorted((e.u(w0), e.u(w1)))
+        a, b = max(a, u0), min(b, u1)
+        zb, zt = max(zb, z0), min(zt, z1)
+        if b - a > 1e-3 and zt - zb > 1e-3:
+            rects.append((a, b, zb, zt))
+    us = sorted(set([u0, u1] + [r[0] for r in rects] + [r[1] for r in rects]))
+    zl = [z0, z1] + [r[2] for r in rects] + [r[3] for r in rects]
+    if z_roof is not None and z0 < z_roof < z1:
+        zl.append(z_roof)
+    zs = sorted(set(zl))
+    T = e.T
+    for i in range(len(us) - 1):
+        for j in range(len(zs) - 1):
+            ua, ub, za, zb_ = us[i], us[i + 1], zs[j], zs[j + 1]
+            uc, zc = (ua + ub) / 2, (za + zb_) / 2
+            if any(r[0] < uc < r[1] and r[2] < zc < r[3] for r in rects):
+                continue
+            p.face([e.P(ua, 0, za), e.P(ub, 0, za), e.P(ub, 0, zb_), e.P(ua, 0, zb_)], m_out, normal=e.N)
+            mi = m_out if (z_roof is not None and za >= z_roof - 1e-6) else m_in
+            p.face([e.P(ua, T, za), e.P(ub, T, za), e.P(ub, T, zb_), e.P(ua, T, zb_)], mi, normal=-e.N)
+    for a, b, zb, zt in rects:
+        if zb > z0 + 1e-4:
+            p.face([e.P(a, 0, zb), e.P(b, 0, zb), e.P(b, T, zb), e.P(a, T, zb)], m_rev, normal=(0, 0, 1))
+        p.face([e.P(a, 0, zt), e.P(b, 0, zt), e.P(b, T, zt), e.P(a, T, zt)], m_rev, normal=(0, 0, -1))
+        p.face([e.P(a, 0, zb), e.P(a, T, zb), e.P(a, T, zt), e.P(a, 0, zt)], m_rev, normal=e.D)
+        p.face([e.P(b, 0, zb), e.P(b, T, zb), e.P(b, T, zt), e.P(b, 0, zt)], m_rev, normal=-e.D)
+    if top:
+        p.face([e.P(u0, 0, z1), e.P(u1, 0, z1), e.P(u1, T, z1), e.P(u0, T, z1)], m_out, normal=(0, 0, 1))
+    if bottom:
+        p.face([e.P(u0, 0, z0), e.P(u1, 0, z0), e.P(u1, T, z0), e.P(u0, T, z0)], m_in, normal=(0, 0, -1))
+    for which, mat, za, zb_ in ends:
+        uu = u0 if which == 0 else u1
+        p.face([e.P(uu, 0, za), e.P(uu, T, za), e.P(uu, T, zb_), e.P(uu, 0, zb_)], mat,
+               normal=(-e.D if which == 0 else e.D))
+
+
+def fbox(p, e, u0, u1, z0, z1, d0, d1, mat):
+    """box in an edge frame: u0..u1 along, z0..z1 up, depth d0..d1 inward"""
+    if u1 < u0:
+        u0, u1 = u1, u0
+    obox(p, mat, e.P(u0, d0, z0), e.D, Vector((0, 0, 1)), -e.N, u1 - u0, z1 - z0, d1 - d0)
+
+
+def glazing(pg, pf, e, w0, w1, bands, hbars=(), spandrels=(), g=G_CW, mull=0.06, mdep=0.10,
+            fin=(0.10, 0.15), glass=None, doors=(), frame=None):
+    """Glazing unit in a wall opening. bands = [(zb, zt, lites, fins)]: vertical mullions per band;
+    hbars = [(z, h)] horizontal bars; spandrels = [(za, zb)] opaque panels; doors = [(wa, wb, zt)]."""
+    a, b = sorted((e.u(w0), e.u(w1)))
+    zlo = min(bd[0] for bd in bands)
+    zhi = max(bd[1] for bd in bands)
+    F = frame or MAT["frame"]
+    pg.face([e.P(a, g, zlo), e.P(b, g, zlo), e.P(b, g, zhi), e.P(a, g, zhi)], glass or MAT["glass"], normal=e.N)
+    d0, d1 = g - mdep / 2, g + mdep / 2
+    fbox(pf, e, a, a + mull, zlo, zhi, d0, d1, F)
+    fbox(pf, e, b - mull, b, zlo, zhi, d0, d1, F)
+    fbox(pf, e, a, b, zlo, zlo + mull, d0, d1, F)
+    fbox(pf, e, a, b, zhi - mull, zhi, d0, d1, F)
+    for zb_, zt_, n, fins in bands:
+        for k in range(1, n):
+            uc = a + (b - a) * k / n
+            fbox(pf, e, uc - mull / 2, uc + mull / 2, zb_, zt_, d0, d1, F)
+            if fins:
+                fbox(pf, e, uc - fin[0] / 2, uc + fin[0] / 2, zb_, zt_, d0 - fin[1], d0, F)
+    for z, h in hbars:
+        fbox(pf, e, a, b, z - h / 2, z + h / 2, d0, d1, F)
+    for za, zb_ in spandrels:
+        fbox(pf, e, a + mull, b - mull, za, zb_, g - 0.03, g + 0.06, MAT["spandrel"])
+    for wa, wb, zt in doors:
+        ua, ub = sorted((e.u(wa), e.u(wb)))
+        for uu in (ua, (ua + ub) / 2, ub):
+            fbox(pf, e, uu - 0.05, uu + 0.05, zlo, zt, d0 - 0.02, d1 + 0.02, F)
+        fbox(pf, e, ua, ub, zt - 0.06, zt + 0.06, d0 - 0.02, d1 + 0.02, F)
+        fbox(pf, e, ua, ub, zlo, zlo + 0.14, d0 - 0.02, d1 + 0.02, F)
+        for uu in ((ua + ub) / 2 - 0.12, (ua + ub) / 2 + 0.12):
+            fbox(pf, e, uu - 0.016, uu + 0.016, 0.85, 1.95, d0 - 0.07, d0 - 0.02, MAT["sill"])
+    return a, b
+
+
+def offset_in(pts, dists, closed=True, s=None):
+    """offset each edge i inward by dists[i] (miter joins); s = +1 ccw, -1 cw (default from area)"""
+    n = len(pts)
+    m = n if closed else n - 1
+    if s is None:
+        s = -1.0 if area2(pts) < 0 else 1.0
+    lines = []
+    for i in range(m):
+        a = Vector((pts[i][0], pts[i][1], 0))
+        b = Vector((pts[(i + 1) % n][0], pts[(i + 1) % n][1], 0))
+        dv = (b - a).normalized()
+        nin = Vector((-dv.y, dv.x, 0)) * s
+        lines.append((a + nin * dists[i], dv))
+    out = []
+    for i in range(n):
+        if not closed and i == 0:
+            out.append((lines[0][0].x, lines[0][0].y))
+            continue
+        if not closed and i == n - 1:
+            p_, d_ = lines[-1]
+            q = p_ + d_ * (Vector((pts[-1][0], pts[-1][1], 0)) - p_).dot(d_)
+            out.append((q.x, q.y))
+            continue
+        p1, d1 = lines[(i - 1) % m]
+        p2, d2 = lines[i % m]
+        den = d1.x * d2.y - d1.y * d2.x
+        if abs(den) < 1e-9:
+            q = p2
+        else:
+            t = ((p2.x - p1.x) * d2.y - (p2.y - p1.y) * d2.x) / den
+            q = p1 + d1 * t
+        out.append((q.x, q.y))
+    return out
+
+
+def coping(p, pts, closed, T_, z, s=-1.0, h=0.09, over=0.04):
+    n = len(pts)
+    m = n if closed else n - 1
+    o = offset_in(pts, [-over] * m, closed, s)
+    q = offset_in(pts, [T_ + over] * m, closed, s)
+    mat = MAT["coping"]
+    for k in range(m):
+        k2 = (k + 1) % n
+        A, B, C, D = o[k], o[k2], q[k2], q[k]
+        dx, dy = pts[k2][0] - pts[k][0], pts[k2][1] - pts[k][1]
+        nout = (dy * s, -dx * s, 0)
+        p.face([(A[0], A[1], z + h), (B[0], B[1], z + h), (C[0], C[1], z + h), (D[0], D[1], z + h)], mat, normal=(0, 0, 1))
+        p.face([(A[0], A[1], z), (B[0], B[1], z), (C[0], C[1], z), (D[0], D[1], z)], mat, normal=(0, 0, -1))
+        p.face([(A[0], A[1], z), (B[0], B[1], z), (B[0], B[1], z + h), (A[0], A[1], z + h)], mat, normal=nout)
+        p.face([(D[0], D[1], z), (C[0], C[1], z), (C[0], C[1], z + h), (D[0], D[1], z + h)], mat,
+               normal=(-nout[0], -nout[1], 0))
+    if not closed:
+        for k, sg in ((0, -1), (n - 1, 1)):
+            A, D = o[k], q[k]
+            j = 1 if k == 0 else n - 2
+            dv = (pts[k][0] - pts[j][0], pts[k][1] - pts[j][1], 0)
+            p.face([(A[0], A[1], z), (D[0], D[1], z), (D[0], D[1], z + h), (A[0], A[1], z + h)], mat, normal=dv)
+
+
+def strips(poly, extra_y=()):
+    ys = sorted(set([round(q[1], 4) for q in poly] + [round(y, 4) for y in extra_y]))
+    out = []
+    for y0, y1 in zip(ys[:-1], ys[1:]):
+        if y1 - y0 < 1e-4:
+            continue
+        q = clip_box(poly, y0=y0, y1=y1)
+        if q:
+            out.append(q)
+    return out
+
+
+def rect_minus(poly, holes):
+    pieces = [poly]
+    for hx0, hx1, hy0, hy1 in holes:
+        nxt = []
+        for q in pieces:
+            for c in (dict(x1=hx0), dict(x0=hx1), dict(x0=hx0, x1=hx1, y1=hy0), dict(x0=hx0, x1=hx1, y0=hy1)):
+                r = clip_box(q, **c)
+                if r:
+                    nxt.append(r)
+        pieces = nxt
+    return pieces
+
+
+# ---------------------------------------------------------------- exterior
+MAIN_NAMES = ["north E", "east N", "east N notch return N", "east N notch back", "east N notch return S",
+              "east M", "east S notch return N", "east S notch back", "east S notch return S", "east S",
+              "south party wall", "west S", "west S notch return S", "west S notch back", "west S notch return N",
+              "west M", "west N notch return S", "west N notch back", "west N notch return N", "west N",
+              "NW brick corner", "north over projection"]
+PJ_NAMES = ["projection west", "NW pier north", "NW pier return", "meeting-room front", "front step",
+            "entry front", "entry jog", "NE pier face", "NE pier return", "NE pier north", "projection east"]
+
+WEST_BAYS = [  # (main edge index, bay y0, y1, lites, mid-bay column y)
+    (11, -26.7, -15.4, 8, -22.4625),
+    (15, -2.4, 8.3, 7, 2.186),
+    (19, 21.5, 32.4, 7, 26.171),
+]
+EAST_FLOORS = [(0.75, 3.6), (5.1, 7.5), (9.1, 11.5), (13.1, 15.5), (16.8, 19.2)]
+EAST_N_WIN = [(14.5, 16.6), (17.5, 19.8), (21.0, 22.7), (23.6, 25.6)]
+EAST_N_STAIR = (30.0, 31.8)
+EAST_M_C = [7.3, 4.1, 0.85, -2.3, -5.2, -8.2]
+EAST_M_DOORS = [0.85, -2.3]
+EAST_S_C = [-16.75, -20.05, -23.2, -26.4, -29.6, -32.6]
+
+
+def spandrel_bands(levels):
+    return [(lv - 0.40, lv + 0.10) for lv in levels]
+
+
+def build_exterior():
+    E = chain_edges(MAIN, MAIN_NAMES, T, closed=True)
+    PE = chain_edges(PJ, PJ_NAMES, T_PJ, closed=False)
+    shell = part(SHELL_NAME)
+    pj = part("Exterior | NW projection brick walls")
+    pg = part("Exterior | curtain wall and window glass")
+    pf = part("Exterior | mullions, fins, transoms and spandrels")
+    ops = {i: [] for i in range(len(E))}
+
+    # west: tall glazed bays (L1 storefront + L2-L4 finned bay) and the L5 ribbon
+    for ei, y0, y1, n, _c in WEST_BAYS:
+        e = E[ei]
+        ops[ei] += [(y0, y1, 0.45, 15.1), (y0, y1, 16.7, 19.2)]
+        glazing(pg, pf, e, y0, y1, [(0.45, 4.10, 5, False), (4.40, 15.1, n, True)],
+                hbars=[(1.67, 0.06), (2.88, 0.06), (4.25, 0.32), (6.4, 0.06), (10.4, 0.06)],
+                spandrels=[(8.0, 8.5), (12.0, 12.5)])
+        glazing(pg, pf, e, y0, y1, [(16.7, 19.2, n, False)], mdep=0.14)
+    # notch slots: full-height glazing behind the notches
+    for ei, lv in ((13, [8.4, 12.4, 16.2]), (17, [8.4, 12.4, 16.2]),
+                   (3, [4.4, 8.4, 12.4, 16.2]), (7, [4.4, 8.4, 12.4, 16.2])):
+        e = E[ei]
+        w0, w1 = sorted((e.a.y, e.b.y))
+        w0, w1 = w0 + 0.25, w1 - 0.25
+        ops[ei].append((w0, w1, 0.3, 19.6))
+        glazing(pg, pf, e, w0, w1, [(0.3, 19.6, 3, False)], hbars=[(2.9, 0.06)] if 4.4 not in lv else [],
+                spandrels=spandrel_bands(lv))
+    # east punched windows, 2 x 2 lites, metal sills
+    def punched(e, w0, w1, zs, zh):
+        ops[E.index(e)].append((w0, w1, zs, zh))
+        a, b = glazing(pg, pf, e, w0, w1, [(zs, zh, 2, False)], hbars=[((zs + zh) / 2 + 0.25, 0.06)],
+                       g=G_PW, mull=0.07, mdep=0.10)
+        fbox(pf, e, a - 0.05, b + 0.05, zs - 0.05, zs + 0.012, -0.05, G_PW - 0.05, MAT["sill"])
+    for li, (zs, zh) in enumerate(EAST_FLOORS):
+        for w0, w1 in EAST_N_WIN + [EAST_N_STAIR]:
+            punched(E[1], w0, w1, zs, zh)
+        for c in EAST_M_C:
+            if li == 0 and c in EAST_M_DOORS:
+                continue
+            punched(E[5], c - 1.0, c + 1.0, zs, zh)
+        for c in EAST_S_C:
+            punched(E[9], c - 1.05, c + 1.05, zs, zh)
+    # east L1 overhead service doors (sectional panels) under the canopy
+    po = part("Exterior | east service overhead doors")
+    for c in EAST_M_DOORS:
+        e = E[5]
+        ops[5].append((c - 1.2, c + 1.2, 0.0, 3.4))
+        a, b = sorted((e.u(c - 1.2), e.u(c + 1.2)))
+        fbox(po, e, a, b, 0.0, 3.4, 0.16, 0.22, MAT["ohdoor"])
+        for k in range(1, 6):
+            z = k * 3.4 / 6
+            fbox(po, e, a, b, z - 0.02, z + 0.02, 0.14, 0.16, MAT["frame"])
+        fbox(po, e, a - 0.06, a + 0.04, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
+        fbox(po, e, b - 0.04, b + 0.06, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
+    # north: corridor-end slot with the L1 door; band over the projection
+    e = E[0]
+    ops[0].append((12.6, 15.7, 0.0, 19.6))
+    glazing(pg, pf, e, 12.6, 15.7, [(0.0, 19.6, 2, False)], spandrels=spandrel_bands([4.4, 8.4, 12.4, 16.2]),
+            hbars=[(2.5, 0.08)], doors=[(14.6, 15.6, 2.4)])
+    e = E[21]
+    ops[21] += [(-2.25, 8.33, 9.0, 15.1), (-2.25, 8.33, 16.7, 19.2)]
+    glazing(pg, pf, e, -2.25, 8.33, [(9.0, 15.1, 7, True)], hbars=[(10.6, 0.06), (13.9, 0.06)],
+            spandrels=[(12.0, 12.5)])
+    glazing(pg, pf, e, -2.25, 8.33, [(16.7, 19.2, 7, False)], mdep=0.14)
+
+    # main walls (the wall over the projection starts on a painted transfer beam at 7.4)
+    for i, e in enumerate(E):
+        if i == 21:
+            wall(shell, e, 7.4, PJ_ROOF, [], m_out=MAT["wall"], bottom=True, top=False)
+            wall(shell, e, PJ_ROOF, PARAPET, ops[i], z_roof=ROOF)
+            continue
+        ends = ()
+        if i == 20:
+            ends = [(1, MAT["wall"], 0.0, 7.4)]
+        if i == 0:
+            ends = [(0, MAT["wall"], 0.0, 7.4)]
+        wall(shell, e, 0.0, PARAPET, ops[i], z_roof=ROOF, ends=ends)
+    coping(part("Exterior | parapet coping"), MAIN, True, T, PARAPET)
+
+    # NW projection: brick sides, glazed north fronts on both storeys, brick parapet band
+    pops = {i: [] for i in range(len(PE))}
+    e = PE[3]
+    pops[3].append((-1.80, 2.12, 0.45, 7.8))
+    glazing(pg, pf, e, -1.80, 2.12, [(0.45, 4.0, 3, False), (4.4, 7.8, 3, False)],
+            hbars=[(2.6, 0.06), (4.2, 0.40), (6.1, 0.06)], g=0.15)
+    e = PE[5]
+    pops[5].append((2.42, 6.90, 0.0, 7.8))
+    glazing(pg, pf, e, 2.42, 6.90, [(0.0, 4.0, 4, False), (4.4, 7.8, 4, False)],
+            hbars=[(2.45, 0.08), (4.2, 0.40), (6.1, 0.06)], g=0.15,
+            doors=[(2.64, 4.44, 2.4), (4.88, 6.68, 2.4)])
+    for i, e in enumerate(PE):
+        wall(pj, e, 0.0, PJ_TOP, pops[i], z_roof=PJ_ROOF)
+    coping(part("Exterior | parapet coping"), PJ, False, T_PJ, PJ_TOP)
+    pr = part("Roof | NW projection roof")
+    proj_in = [(-2.05, 32.81), (8.12, 32.85), (8.12, 34.89), (7.04, 34.89), (7.04, 34.78), (2.28, 34.78),
+               (2.28, 35.09), (-2.05, 35.09)]
+    prism(pr, MAT["membrane"], proj_in, PJ_ROOF - SLAB, PJ_ROOF, mat_bottom=MAT["ceiling"], mat_side=MAT["ceiling"])
+
+    # east service canopy, posts and bollards
+    pc = part("Exterior | east service canopy")
+    x0 = E[5].a.x
+    box(pc, MAT["canopy"], x0, -3.8, 3.85, 24.6, 3.3, 4.15)
+    box(pc, MAT["canopy"], x0, -0.45, 3.55, 24.6, -0.35, 3.85)
+    box(pc, MAT["canopy"], 24.45, -3.8, 3.55, 24.6, 3.3, 3.85)
+    for yy in (-3.55, 3.05):
+        box(pc, MAT["canopy"], 24.3, yy - 0.08, 0.0, 24.46, yy + 0.08, 3.85)
+    pb = part("Exterior | bollards")
+    for yy in (-4.5, -5.2, -5.9, -6.5):
+        cyl(pb, MAT["bollard"], (22.7, yy, 0.0), (22.7, yy, 1.0), 0.11, seg=12)
+
+    # roof equipment (aerial z20, lean-corrected; heights estimated)
+    pd = part("Roof | lab exhaust duct and fan cluster")
+    yS = -34.12 + T + 0.05
+    cyl(pd, MAT["duct"], (0.0, 23.0, ROOF + 0.9), (0.0, yS, ROOF + 0.9), 0.375, seg=16)
+    y = 21.0
+    while y > yS + 0.5:
+        box(pd, MAT["steel"], -0.35, y - 0.06, ROOF, 0.35, y + 0.06, ROOF + 0.55)
+        y -= 2.75
+    for yy in (22.6, 24.1, 25.6):
+        cyl(pd, MAT["duct"], (-2.2, yy, ROOF + 1.05), (2.8, yy, ROOF + 1.05), 0.5, seg=16)
+        cyl(pd, MAT["duct"], (2.4, yy, ROOF + 1.05), (2.4, yy, ROOF + 3.2), 0.28, seg=12)
+    for xx in (-1.6, 1.9):
+        box(pd, MAT["steel"], xx - 0.08, 21.8, ROOF, xx + 0.08, 26.4, ROOF + 0.55)
+    pm = part("Roof | screened mechanical plant")
+    sx0, sx1, sy0, sy1, sh = 2.0, 11.2, -32.3, -23.7, 2.8
+    for (ax_, ay_, bx_, by_) in ((sx0, sy0, sx1, sy0 + 0.15), (sx0, sy1 - 0.15, sx1, sy1),
+                                 (sx0, sy0, sx0 + 0.15, sy1), (sx1 - 0.15, sy0, sx1, sy1)):
+        box(pm, MAT["screen"], ax_, ay_, ROOF, bx_, by_, ROOF + sh)
+    for k in range(1, 9):
+        z = ROOF + 0.3 * k
+        box(pm, MAT["frame"], sx0 - 0.03, sy0 - 0.03, z, sx1 + 0.03, sy0, z + 0.03)
+        box(pm, MAT["frame"], sx0 - 0.03, sy1, z, sx1 + 0.03, sy1 + 0.03, z + 0.03)
+        box(pm, MAT["frame"], sx0 - 0.03, sy0, z, sx0, sy1, z + 0.03)
+        box(pm, MAT["frame"], sx1, sy0, z, sx1 + 0.03, sy1, z + 0.03)
+    box(pm, MAT["ahu"], 2.4, -30.6, ROOF, 10.8, -26.3, ROOF + 2.5)
+    for xx in (4.5, 8.6):
+        cyl(pm, MAT["steel"], (xx, -28.45, ROOF + 2.5), (xx, -28.45, ROOF + 2.85), 0.75, seg=16)
+    box(pm, MAT["steel"], 2.4, -26.3, ROOF, 2.6, -24.2, ROOF + 0.4)
+    ps = part("Roof | south-east hinge penthouse box (estimate)")
+    box(ps, MAT["ahu"], 17.8, -33.62, ROOF, 21.0, -31.0, ROOF + 3.1)
+    box(ps, MAT["coping"], 17.75, -33.62, ROOF + 3.1, 21.0, -30.95, ROOF + 3.18)
+    pk = part("Roof | cricket and valley strips")
+    bays = [(-33.5, -17.0), (-17.0, 0.0), (0.0, 16.0), (16.0, 32.2)]
+    for y0, y1 in bays:
+        for (ax_, ay_, bx_, by_) in ((-2.1, y0, 19.6, y1), (-2.1, y1, 19.6, y0)):
+            bar(pk, MAT["cricket"], (ax_, ay_, ROOF + 0.008), (bx_, by_, ROOF + 0.008), 0.14, 0.016)
+    return E, PE
+
+
+def build_letters(asset_root, coll):
+    cu = bpy.data.curves.new("LMBS letters", "FONT")
+    cu.body = "LAMBERTUS HALL"
+    cu.size = 0.40
+    cu.extrude = 0.012
+    cu.align_x = "CENTER"
+    cu.align_y = "CENTER"
+    tmp = bpy.data.objects.new("tmp letters", cu)
+    bpy.context.scene.collection.objects.link(tmp)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(cu)
+    yc = -31.6
+    e = Edge(V[27], V[28], "w", T)
+    xf = e.a.x + (e.b.x - e.a.x) * (yc - e.a.y) / (e.b.y - e.a.y)
+    R = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+    M_ = Matrix.Translation((xf - 0.012 - 0.006, yc, 2.4)) @ R
+    me.transform(M_)
+    me.name = "Exterior | LAMBERTUS HALL letters"
+    me.materials.clear()
+    me.materials.append(MATS[MAT["letters"]])
+    ob = bpy.data.objects.new("Exterior | LAMBERTUS HALL letters", me)
+    coll.objects.link(ob)
+    ob.parent = asset_root
+    return ob
