@@ -1345,9 +1345,15 @@ def finish(mb):
         ob.parent = ROOT
 
 
+FLOOR_BANDS = ((5.7, 6.1), (11.7, 12.1))   # opaque floor-line transoms on every tall glazed wall (exterior builder)
+
+
 def window_check():
-    """No floor slab or ceiling may cross a glazed opening: sample 0.6 m inside each window at five points along it."""
-    bad = []
+    """No floor slab or ceiling may cross a glazed opening: sample 0.6 m inside each window at five points along it.
+    A slab or ceiling whose whole depth sits behind one of the opaque floor-line transoms of a tall glazed wall
+    (east entrance bay, north curtain wall, south curtain wall, glazed west end and wing bays; all > 8 m tall) is
+    hidden from outside, the way a curtain-wall spandrel hides a slab edge; those are counted separately."""
+    bad, hidden = [], 0
     for (A, t, inw, u0, u1, za, zb, kind, ins) in G["WINDOWS"]:
         if kind != "win":
             continue
@@ -1358,9 +1364,13 @@ def window_check():
             for f in (0.1, 0.3, 0.5, 0.7, 0.9):
                 p = A2 + t2 * (u0 + (u1 - u0) * f) + n2 * (ins + 0.6)
                 if inpoly(p, O, H):
-                    bad.append("%s z %.2f / window z %.2f-%.2f at (%.1f, %.1f)" % (lab, zs, za, zb, p.x, p.y))
+                    if zb - za > 8.0 and any(b0 - 0.01 <= zs - th and zs <= b1 + 0.01 for b0, b1 in FLOOR_BANDS):
+                        hidden += 1
+                    else:
+                        bad.append("%s z %.2f / window z %.2f-%.2f at (%.1f, %.1f)" % (lab, zs, za, zb, p.x, p.y))
                     break
-    LOG.append("window check: %d slab or ceiling crossings" % len(bad))
+    LOG.append("window check: %d slab or ceiling crossings; %d slab edges hidden behind floor-line transoms"
+               % (len(bad), hidden))
     LOG.extend("  " + s for s in bad[:15])
     return bad
 
