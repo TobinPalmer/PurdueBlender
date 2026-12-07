@@ -3,16 +3,34 @@
 Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`
 (exact copy `cache/wetherill_laboratory_of_chemistry/assets/base_e94d053c69ce.blend`; recoverable from git history).
 
-## r01 (2026-12-07)
+## r01 (2026-12-07, built 22:25Z in one Blender session, task-2029)
 
-- **Asset SHA-256:** `847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96` (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, 11.65 MB, compressed;
-  235 objects, 218 meshes, 369,956 faces, 77 materials).
-  Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01_847190a37c0b.blend`.
-- **Builder:** `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py` (+ copy `..._second_pass_r01.py`),
-  assembled from `audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/` by `tools/assemble_builder.py`
-  (static checks: duplicate defs, undefined globals, call signatures). It opens the base asset (SHA-checked), so the
-  first-pass interior objects are carried forward by name.
-- **Fresh-open check:** `r01/fresh_open_check.json`.
+- **Asset SHA-256:** `7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd`
+  (`modular/buildings/wetherill_laboratory_of_chemistry.blend`, 12,674,201 bytes = 12.09 MiB, compressed; 239 objects,
+  222 meshes, 379,413 faces, 668,064 verts, 87 materials, no libraries or file images; build log
+  `cache/.../session_r01_blender.log` lines 57-60). Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r01_7d83dc5062c5.blend`
+  (same SHA, checked 2026-12-08 00:4xZ).
+- **Builder:** the frozen copy `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass_r01.py`
+  (181,024 bytes). The session ran the main builder `build_..._second_pass.py` as committed in c26aa3e0, which is
+  byte-identical to `_r01.py` (same length and SHA, checked against `git show c26aa3e0:...`); the main file has since
+  moved on to r02. Assembled from `tools/builder_src/` by `tools/assemble_builder.py` (static checks: duplicate defs,
+  undefined globals, call signatures). It opens the base asset (SHA-checked), so the first-pass interior objects are
+  carried forward by name.
+- **Session:** `r01/session_steps.json` (build, fresh-open, probe, monitor gate 0.684 vs court roof 0.672 -> PASS,
+  render_extra 38 views, sp_render 13 views; asset SHA unchanged after all renders). Package: `r01/comparisons/`
+  (14 sheets), `r01/renders/`, `r01/extra/`. The first r01 draft `847190a37c0b` (commit e1cece0) was never reviewed.
+- **Fresh-open check:** `r01/fresh_open_check.json` (refers to 7d83dc50).
+
+### Changes from the unreviewed draft 847190a37c0b (in the r01 build)
+
+- Lobby re-finished per `reference_commons.jpg`: red marble cladding on piers and balustrades, stepped ceiling coffer
+  with cove light, glass pendant cylinders, busts on the hall wall, void piers (bacd6206, c4c9721b).
+- SE stair S7 per the 2006 plan, with a grade exit (bacd6206, c4c9721b); corridor light runs kept clear of end walls.
+- Darker brick and RR7 colours, E_U grey panels, spandrel name panels (7 SW columns kept per
+  `sources/south_west_wing_7_cols_proof.jpg`), east exit door with lanterns (53136786, d21f6fdf).
+- East-court monitor as an opaque curbed plenum box with a ring curb (research ANSWER 4; d50f68b1, 53136786).
+- Leighty Commons: study bar per Commons photo 1, curved 2H01 multimedia display with booths (c4c9721b).
+- Matched-view suns and new interior views in `tools/render_extra.py`.
 
 ### What changed
 
@@ -75,7 +93,7 @@ Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395
   panels); Leighty Commons on the 2nd floor (Catalyst Cafe counter, study tables, charging cubbies, multimedia display:
   first-pass objects re-placed, 16 first-pass text objects placed); WTHR 120 under the east court and a lecture room under
   the west court (WTHR 160/172, estimate).
-- Labs: rooms fitted from a kit (fit counts in the build log: 193 lab fit-outs, 12 offices): island benches
+- Labs: rooms fitted from a kit (fit counts in the r01 build log: 189 lab fit-outs, 12 offices): island benches
   perpendicular to the windows and 0.9 m clear of the glass, with reagent shelves, cup sinks and goosenecks, bench
   instruments and bottles; wall benches with shelving; bench fume hoods on the corridor-side wall with exhaust ducts;
   stools; troffer lights; offices with desks; store racks. 5th-floor attic storey inside the roof band with knee walls
@@ -100,8 +118,8 @@ so the space left of Wetherill is empty in the render.
 ### Remaining uncertainties / known deviations
 
 - Basement not modelled (below grade, no plan).
-- The plan's SW stair (x -37.7..-35.1, y -20..-17.8) and SE stair (x 32.7..36.0, y -19.7..-17.8) are not modelled;
-  those slots are lab rooms in r01.
+- The plan's SW stair (x -37.7..-35.1, y -20..-17.8) is not modelled in r01 (that slot is a lab room); the SE stair
+  is modelled as S7 since the r01 build.
 - 1st, 3rd, 4th and 5th floor layouts extrapolated from the 2nd-floor plan; room uses (labs/offices) estimated.
 - West-wing name panel placement, east-face window pitch, NE block (assumed to mirror NW) and the WTHR 200 section are
   estimates (see `discrepancy_checklist.md`).

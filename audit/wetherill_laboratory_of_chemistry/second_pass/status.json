@@ -5,16 +5,17 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan; in builder_src, not built yet) + elevator, split-level entrance lobby (being re-finished per reference_commons.jpg: marble cladding, stepped coffer, glass pendants; not built yet), WTHR 200 tiered lecture hall, Leighty Commons, WTHR 120/160 rooms; basement documented as not modelled (sp_render ground constraint); the SW stair of the 2006 plan is omitted because its landings would cross the west window column at s 8.9 (documented deviation). Self-description, to be checked by the reviewer.",
+    "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods (189 labs, 12 offices in r01), stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan) + elevator, split-level entrance lobby finished per reference_commons.jpg (red marble, stepped coffer, glass pendants, busts), WTHR 200 tiered lecture hall, Leighty Commons (study bar, curved 2H01 display, booths), WTHR 120/160 rooms; basement documented as not modelled (sp_render ground constraint); the SW stair of the 2006 plan is not in r01 (planned for r02). r02 (in the builder, not built): WTHR 200 rebuilt to the registrar seating chart with balcony and booth, room 281 lounge, per-wall court window schedule. Self-description, to be checked by the reviewer.",
     "evidence": [
       "research/second_pass/buildings/wetherill_laboratory_of_chemistry/interior_layout.md",
-      "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md"
+      "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md",
+      "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
     ],
     "checked_revision": "r01"
   },
-  "phase": "building",
+  "phase": "review",
   "current_revision": "r01",
-  "current_asset_sha256": "847190a37c0bc5a17322dc1e846b541620aff5cd64477776c4b0fea624590e96",
+  "current_asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": 0.0,
@@ -24,6 +25,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Asset on disk is still the r01 draft 847190a37c0b (commit e1cece0). Final r01 (darker brick, E court monitor ring curb, matched-view suns, lobby marble/coffer/pendants, SE stair S7, corridor light fix) is queued as one Blender session (build, fresh-open check, probe, monitor gate, render_extra, sp_render) since 17:52Z; it builds the builder assembled when its slot starts. Then make_package, change_log, primary review. Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4).",
-  "updated_at": "2026-12-07T18:25:00Z"
+  "notes": "r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review next. r02 builder work in progress (WTHR 200 rebuild C1, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH REQUEST 11 open.",
+  "updated_at": "2026-12-08T00:50:00Z"
 }

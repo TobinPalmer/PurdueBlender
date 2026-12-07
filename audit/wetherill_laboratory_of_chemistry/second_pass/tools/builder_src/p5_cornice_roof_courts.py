@@ -25,6 +25,16 @@ COURTS = [  # name, x0, y0, x1, y1, court roof (top), floors with court windows
     ('E', 15.0, -15.0, 26.0, -3.0, 3.5, (3, 4, 5)),
 ]
 COURT_ROWS = {2: (3.62, 5.70), 3: ROW_B, 4: ROW_A, 5: (15.15, 16.85)}
+# court windows per (court, wall) -> {floor: count (evenly spaced) or tuple of centres}: CAD plans 2-5,
+# interior_layout.md:30-32. W court: 4 per floor on N/W/S (F2-5), 1 at Stair S2 (y -14.5) on E. E court: N 6
+# (F2-4), E 4 (F2-4) + 2 (F5), S 4 (F2-5), W none. WTHR 200 well: F4 5 N, 5 S, 2 W, 2 E (y -1..4); F5 3 N, 5 S.
+_F25 = {2: 4, 3: 4, 4: 4, 5: 4}
+COURT_WIN = {('W', 'N'): _F25, ('W', 'W'): _F25, ('W', 'S'): _F25,
+             ('W', 'E'): {fl: (-14.5,) for fl in (2, 3, 4, 5)},
+             ('E', 'N'): {2: 6, 3: 6, 4: 6}, ('E', 'E'): {2: 4, 3: 4, 4: 4, 5: 2}, ('E', 'S'): _F25,
+             ('H', 'N'): {4: 5, 5: 3}, ('H', 'S'): {4: 5, 5: 5}, ('H', 'W'): {4: (0.25, 2.75)},
+             ('H', 'E'): {4: (0.25, 2.75)}}
+COURT_WIN_HW = {('E', 'N'): 0.55}       # narrower lights where 6 share the 11 m east-court north wall
 # court walls start under the court roof: W and E courts at the 2nd-floor slab underside (the room
 # below gets a coffer up to the court roof), the hall well at the 1st-floor slab (WTHR 200 walls)
 COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
@@ -143,6 +153,9 @@ def court_walls(B):
             if f.name == 'CH_S':
                 for (u0, u1) in HALL_DOORS_S:
                     fs.op(u0, u1, FFL_2, FFL_2 + 2.2, 'door', None, leaves=2, mat='wood_door', sb=0.12)
+                    # Balcony 300 doors from 3H01 onto the rear aisle at FFL3 (interior_layout.md:72, 87;
+                    # x assumed equal to the FFL2 doors below: ESTIMATE)
+                    fs.op(u0, u1, FFL[3], FFL[3] + 2.2, 'door', None, leaves=2, mat='wood_door', sb=0.12)
             if f.name == 'CH_N':
                 for (u0, u1) in HALL_DOORS_N:
                     fs.op(u0, u1, -0.45, 1.75, 'door', None, leaves=1, mat='wood_door', sb=0.12)
@@ -150,17 +163,17 @@ def court_walls(B):
                 B('WTHR2_Court_Walls').poly([f.p(a - e, 0.0, zbot), f.p(b + e, 0.0, zbot), f.p(b + e, -TW, zbot),
                                              f.p(a - e, -TW, zbot)], 'plaster', (0, 0, -1))
             L = b - a
-            nb = max(1, int(round((L - 0.8) / 3.1)))
-            for k in range(nb):
-                c = a + L * (k + 0.5) / nb
-                for fl in floors:
-                    z0, z1 = COURT_ROWS[fl]
-                    if nm == 'H' and fl == 4:
-                        z0 = 11.9
+            hw = COURT_WIN_HW.get((nm, f.name[-1]), 0.62)
+            for fl, spec in sorted(COURT_WIN.get((nm, f.name[-1]), {}).items()):
+                cs = spec if isinstance(spec, tuple) else [a + L * (k + 0.5) / spec for k in range(spec)]
+                z0, z1 = COURT_ROWS[fl]
+                if nm == 'H' and fl == 4:
+                    z0 = 11.9
+                for c in cs:
                     seed = _h(nm, round(c, 1), fl)
-                    fs.op(c - 0.62, c + 0.62, z0, z1, 'w66', None, ac=(seed % 9 == 0), blinds=True)
-                    fs.box(c - 0.70, c + 0.70, 0.0, 0.06, z0 - 0.08, z0, 'lime')          # sill
-                    fs.box(c - 0.70, c + 0.70, 0.0, 0.02, z1, z1 + 0.16, 'lime')          # lintel
+                    fs.op(c - hw, c + hw, z0, z1, 'w66', None, ac=(seed % 9 == 0), blinds=True)
+                    fs.box(c - hw - 0.08, c + hw + 0.08, 0.0, 0.06, z0 - 0.08, z0, 'lime')          # sill
+                    fs.box(c - hw - 0.08, c + hw + 0.08, 0.0, 0.02, z1, z1 + 0.16, 'lime')          # lintel
             build_face(B, fs)
             # parapet and coping above the flat roof
             tr = B('WTHR2_Court_Trim')

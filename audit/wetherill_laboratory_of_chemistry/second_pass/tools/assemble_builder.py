@@ -11,7 +11,8 @@ WC = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 SRC = os.path.join(HERE, 'builder_src')
 OUT = os.path.join(WC, 'modular', 'buildings', 'build_%s_second_pass.py' % ID)
 PARTS = ['p1_core.py', 'p2_materials_mesh.py', 'p3a_facade_kit.py', 'p3b_faces.py', 'p4_pavilion.py',
-         'p5_cornice_roof_courts.py', 'p6a_interior_shell.py', 'p6b_interior_spaces.py', 'p6c1_lab_kit.py',
+         'p5_cornice_roof_courts.py', 'p6a_interior_shell.py', 'p6b_interior_spaces.py', 'p6b1_hall200.py',
+         'p6c1_lab_kit.py',
          'p6c2_lab_fit.py', 'p6c3_rooms_corridors.py', 'p6b2_commons_west.py', 'p7_cleanup_main.py']
 
 
