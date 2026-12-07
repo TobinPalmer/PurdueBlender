@@ -1,0 +1,414 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_matthews_hall_mthw_9326885.blend",
+ "asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
+ "file_size": 141440,
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  {
+   "name": "Building_massing_matthews_hall_mthw_9326885",
+   "camera": null,
+   "objects": 1,
+   "root_collection_children": [
+    "Asset_massing_matthews_hall_mthw_9326885"
+   ],
+   "root_collection_objects": [],
+   "unit_system": "METRIC",
+   "scale_length": 1.0
+  }
+ ],
+ "collections": [
+  {
+   "name": "Asset_massing_matthews_hall_mthw_9326885",
+   "objects": [
+    "Matthews Hall (MTHW)"
+   ],
+   "children": []
+  }
+ ],
+ "objects": [
+  {
+   "name": "Matthews Hall (MTHW)",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "Asset_massing_matthews_hall_mthw_9326885"
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "hide_viewport": false,
+   "modifiers": [],
+   "custom_props": {},
+   "mesh": "Matthews Hall (MTHW)_mesh",
+   "verts": 4320,
+   "faces": 1387,
+   "materials": [
+    "MTHW_Red_Brick",
+    "MTHW_Pale_Limestone",
+    "MTHW_Window_Glass",
+    "MTHW_Dark_Metal",
+    "MTHW_Roof_Membrane",
+    "MTHW_Entry_Steps"
+   ],
+   "faces_per_material_index": {
+    "0": 14,
+    "1": 934,
+    "2": 127,
+    "3": 288,
+    "4": 12,
+    "5": 12
+   },
+   "world_bounds": [
+    [
+     -240.88510131835938,
+     -213.80685424804688
+    ],
+    [
+     -337.3826599121094,
+     -255.6410369873047
+    ],
+    [
+     0.0,
+     11.949999809265137
+    ]
+   ],
+   "z_levels_top": [
+    [
+     4.68,
+     336
+    ],
+    [
+     6.63,
+     336
+    ],
+    [
+     8.48,
+     336
+    ],
+    [
+     10.43,
+     336
+    ],
+    [
+     0.88,
+     328
+    ],
+    [
+     2.83,
+     328
+    ],
+    [
+     4.637,
+     84
+    ],
+    [
+     4.722,
+     84
+    ],
+    [
+     6.588,
+     84
+    ],
+    [
+     6.673,
+     84
+    ],
+    [
+     5.679,
+     84
+    ],
+    [
+     5.748,
+     84
+    ],
+    [
+     8.438,
+     84
+    ],
+    [
+     8.523,
+     84
+    ],
+    [
+     10.387,
+     84
+    ],
+    [
+     10.472,
+     84
+    ],
+    [
+     9.479,
+     84
+    ],
+    [
+     9.549,
+     84
+    ],
+    [
+     11.24,
+     84
+    ],
+    [
+     0.837,
+     82
+    ],
+    [
+     0.923,
+     82
+    ],
+    [
+     2.787,
+     82
+    ],
+    [
+     2.872,
+     82
+    ],
+    [
+     1.878,
+     82
+    ],
+    [
+     1.949,
+     82
+    ],
+    [
+     11.95,
+     64
+    ],
+    [
+     0.25,
+     56
+    ],
+    [
+     0.59,
+     56
+    ],
+    [
+     3.74,
+     56
+    ],
+    [
+     3.86,
+     56
+    ]
+   ],
+   "brick_ground_verts": [
+    [
+     -240.4051,
+     -274.2321
+    ],
+    [
+     -240.2422,
+     -304.1274
+    ],
+    [
+     -240.2135,
+     -309.9157
+    ],
+    [
+     -240.089,
+     -332.7182
+    ],
+    [
+     -235.6494,
+     -256.1998
+    ],
+    [
+     -235.5615,
+     -274.2077
+    ],
+    [
+     -219.2573,
+     -256.121
+    ],
+    [
+     -219.2533,
+     -257.2183
+    ],
+    [
+     -219.0945,
+     -263.4457
+    ],
+    [
+     -219.0749,
+     -274.0468
+    ],
+    [
+     -216.7493,
+     -257.2109
+    ],
+    [
+     -216.7336,
+     -263.4411
+    ],
+    [
+     -214.3623,
+     -274.0405
+    ],
+    [
+     -214.2868,
+     -332.4165
+    ]
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "MTHW_Dark_Metal",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.07500000298023224,
+    0.07000000029802322,
+    0.05999999865889549,
+    1.0
+   ],
+   "base_color": [
+    0.07500000298023224,
+    0.07000000029802322,
+    0.05999999865889549,
+    1.0
+   ],
+   "roughness": 0.47999998927116394,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "MTHW_Entry_Steps",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.5400000214576721,
+    0.5,
+    0.4300000071525574,
+    1.0
+   ],
+   "base_color": [
+    0.5400000214576721,
+    0.5,
+    0.4300000071525574,
+    1.0
+   ],
+   "roughness": 0.8799999952316284,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "MTHW_Pale_Limestone",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.699999988079071,
+    0.6499999761581421,
+    0.5400000214576721,
+    1.0
+   ],
+   "base_color": [
+    0.699999988079071,
+    0.6499999761581421,
+    0.5400000214576721,
+    1.0
+   ],
+   "roughness": 0.800000011920929,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "MTHW_Red_Brick",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.47999998927116394,
+    0.12999999523162842,
+    0.06499999761581421,
+    1.0
+   ],
+   "base_color": [
+    0.47999998927116394,
+    0.12999999523162842,
+    0.06499999761581421,
+    1.0
+   ],
+   "roughness": 0.9100000262260437,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "MTHW_Roof_Membrane",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.17000000178813934,
+    0.17000000178813934,
+    0.15000000596046448,
+    1.0
+   ],
+   "base_color": [
+    0.17000000178813934,
+    0.17000000178813934,
+    0.15000000596046448,
+    1.0
+   ],
+   "roughness": 0.9399999976158142,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  {
+   "name": "MTHW_Window_Glass",
+   "users": 1,
+   "use_nodes": true,
+   "diffuse": [
+    0.03500000014901161,
+    0.09000000357627869,
+    0.11999999731779099,
+    1.0
+   ],
+   "base_color": [
+    0.03500000014901161,
+    0.09000000357627869,
+    0.11999999731779099,
+    1.0
+   ],
+   "roughness": 0.23999999463558197,
+   "nodes": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  }
+ ],
+ "libraries": [],
+ "images": [],
+ "worlds": [
+  "Indiana daylight.001"
+ ]
+}
