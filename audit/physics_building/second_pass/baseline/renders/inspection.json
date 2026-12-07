@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/physics_building/second_pass/baseline/physics_building_phys_3bf42f3.blend",
+  "asset_sha256": "7dc4f484c84cb0f7c5e6c5c676cf4d3e0e7fb80f434fe4862c1efd4fb342a7f5",
+  "collection": "Asset_physics_building",
+  "object_count": 319,
+  "mesh_objects": 317,
+  "bounds_min": [
+    -53.4164924621582,
+    -60.45307159423828,
+    -0.09000000357627869
+  ],
+  "bounds_max": [
+    53.416481018066406,
+    60.45307922363281,
+    16.09000015258789
+  ],
+  "size_m": [
+    106.83297729492188,
+    120.9061508178711,
+    16.18000030517578
+  ],
+  "blender": "5.3.0"
+}
