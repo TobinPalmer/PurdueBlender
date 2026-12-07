@@ -17,7 +17,14 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   change_log.md r03) while the job still waited at queue position 27; all six module sha256 values matched after the
   rewrite. pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
   render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
-  step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies.
+  step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies. (Exception
+  used once: a change made while the job is still waiting for a slot is safe if the snapshot is re-written right after
+  it and the six module sha256 values are checked against the live files.)
+- Pre-build dry run (~23:20Z): `python audit/potter_engineering/second_pass/tools/dryrun_build.py <wc>` runs the live
+  modules outside Blender with a stub bpy and a pure-Python Vector -> exit 0: all six build steps ran; 149 buckets,
+  132 non-empty objects, 175,978 verts and 44,774 faces after the coplanar resolver; z min 0.0; every face material is
+  defined; the six new r03 buckets are present; no Penthouse_Window bucket. It does not test bpy calls (the lib's node
+  types and socket names are the same as in the r02 lib, which built).
 - What r03 changes: change_log.md "r03" (west window triplets, east F1 storefronts, D-tower doors without curve slots,
   NE/SE canopies, dock fascia, penthouse fins + brick arm, roof equipment from the 2023 ortho, west plaza trees/curb;
   room 102 open to lobby 1H01 with the laptop counter, room 141 SMART lab, exposed-aggregate tower walls, door colours,
