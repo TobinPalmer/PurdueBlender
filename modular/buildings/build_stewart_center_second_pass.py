@@ -209,7 +209,6 @@ mat_wave('SpandrelLight', (0.60, 0.60, 0.58), (0.76, 0.76, 0.74), scale=2.0, axi
 mat_plain('FrameSilver', (0.78, 0.78, 0.75), rough=0.4, metal=0.2)     # off-white / light grey 1958 frames
 mat_wave('Blind', (0.86, 0.85, 0.81), (0.74, 0.73, 0.70), scale=6.0, axis='z', rough=0.7, bump=0.0)
 mat_plain('Sash', (0.87, 0.87, 0.84), rough=0.5)                      # white multi-pane sashes, 1913 NE block
-mat_plain('Awning', (0.55, 0.06, 0.06), rough=0.85)                   # red fabric awning, north entrance 1H08
 mat_wave('Grille', (0.62, 0.62, 0.60), (0.25, 0.25, 0.25), scale=7.0, axis='x', rough=0.4, metal=0.8, bump=0.4)
 mat_plain('Concrete', (0.58, 0.57, 0.54), rough=0.9)
 mat_plain('Rail', (0.20, 0.20, 0.21), rough=0.35, metal=0.9)
@@ -468,15 +467,16 @@ def door_leaves(o, f, u0, u1, z0, z1, n=2, inset=0.20, group='Glazing', fmat='Do
 
 def tall_bay(o, f, uc, w=4.4, ncol=4, z0=1.7, z1=8.1, sp0=4.1, sp1=6.0, sur=0.35, group='Glazing',
              fmat='FrameSilver', blind=0.0, blind1=0.0):
-    """South-face tall bay (dossier 4.1, pmu_stewart_1_se_drone): off-white frames; first-floor glazing z0-sp0
-    with a transom 0.55 below the spandrel; red-brown ribbed spandrel sp0-sp1 crossed by the mullions;
-    second-floor glazing sp1-z1 with a transom 0.5 below the head; white blinds (2F `blind`, 1F `blind1`)."""
+    """South-face tall bay (dossier 4.1, pmu_stewart_1_se_drone, pulibraries_150_pavilions_crop): continuous
+    off-white mullions z0-z1; undivided first-floor lights z0-sp0 and second-floor lights sp1-z1 (no transom bars,
+    research answer 11); red-brown ribbed spandrel sp0-sp1 crossed by the mullions; white blinds (2F `blind`,
+    1F `blind1`)."""
     u0, u1 = uc - w / 2, uc + w / 2
-    glazing(o, f, u0, u1, z0, sp0, ncol, zs=(sp0 - 0.55,), group=group, fr=0.10, mu=0.09, fmat=fmat)
+    glazing(o, f, u0, u1, z0, sp0, ncol, group=group, fr=0.10, mu=0.09, fmat=fmat)
     wbox(o, f, u0, u1, sp0, sp1, 0.16, 0.26, group, 'Spandrel')
     wbox(o, f, u0, u1, sp0 - 0.05, sp0 + 0.05, 0.12, 0.26, group, fmat)
     wbox(o, f, u0, u1, sp1 - 0.05, sp1 + 0.05, 0.12, 0.26, group, fmat)
-    glazing(o, f, u0, u1, sp1, z1, ncol, zs=(z1 - 0.50,), group=group, fr=0.10, mu=0.09, fmat=fmat)
+    glazing(o, f, u0, u1, sp1, z1, ncol, group=group, fr=0.10, mu=0.09, fmat=fmat)
     for i in range(1, ncol):  # continuous mullions read across the spandrel
         c = u0 + i * w / ncol
         wbox(o, f, c - 0.045, c + 0.045, sp0, sp1, 0.12, 0.17, group, fmat)
@@ -494,16 +494,17 @@ def upper_win(o, f, uc, w=3.2, ncol=3, z0=9.8, z1=11.6, group='Glazing', fmat='F
     return (u0, u1, z0, z1)
 
 
-def entrance_trio(o, f, centres, w=2.5, z0=1.1, z1=8.1, door_top=3.15, tr_top=4.45, sp1=6.0, frame=0.45,
+def entrance_trio(o, f, centres, w=2.5, z0=1.1, z1=8.1, door_top=3.1, tr_top=4.4, sp1=6.0, frame=0.45,
                   group='Glazing', blinds=((0.9, 0.6), (1.2, 1.2), (0.5, 0.9))):
-    """Pavilion entrance bays (1H16/1H17; heights read from pmu_stewart_1_se_drone, threshold +1.1, head 8.1):
-    one glazed dark double door per bay (z0-door_top), 2-light transom (door_top-tr_top), light-grey ribbed
+    """Pavilion entrance bays (1H16/1H17 are twins; dossier 4.1, pulibraries_150_pavilions_crop, threshold +1.1,
+    head 8.1): one off-white framed glazed double door per bay (z0-door_top), 2-light transom (door_top-tr_top),
+    light-grey ribbed
     panel (tr_top-sp1, hides the +5.2 slab), 2-light upper glazing with white blinds (sp1-z1); off-white
     frames; limestone frames between and around the bays."""
     ops = []
     for k, c in enumerate(centres):
         u0, u1 = c - w / 2, c + w / 2
-        door_leaves(o, f, u0, u1, z0, door_top, n=2, group=group)
+        door_leaves(o, f, u0, u1, z0, door_top, n=2, group=group, fmat='FrameSilver')
         glazing(o, f, u0, u1, door_top, tr_top, 2, group=group, fr=0.09, mu=0.08, fmat='FrameSilver')
         wbox(o, f, u0, u1, tr_top, sp1, 0.16, 0.26, group, 'SpandrelLight')
         wbox(o, f, c - 0.04, c + 0.04, tr_top, sp1, 0.12, 0.16, group, 'FrameSilver')
@@ -589,8 +590,8 @@ coping('S', f, -70.54, -43.4, 9.5)
 f = -49.96
 sw_centres = [-38.95, -35.95, -32.95]
 ops = entrance_trio('S', f, sw_centres)
-ups = [upper_win('S', f, c, w=2.2, ncol=3, z0=9.8, z1=11.6, blind=b)
-       for c, b in zip((-39.0, -36.0, -33.0), ((0.6, 0.0, 0.4), 0.0, (0.9, 0.9, 0.3)))]
+ups = [upper_win('S', f, c, w=2.2, ncol=2, z0=9.8, z1=11.6, blind=b)  # 3F 2-2-2 (pulibraries_150_pavilions_crop)
+       for c, b in zip((-39.0, -36.0, -33.0), ((0.6, 0.0), 0.0, (0.9, 0.3)))]
 wall('S', f, -43.4, -28.5, 0.0, Z_EAVE, ops + ups)
 std_bands('S', f, -43.4, -28.5)
 steps('S', f, min(sw_centres) - 1.8, max(sw_centres) + 1.8, 1.1, 6)
@@ -780,18 +781,20 @@ for yy, zz, w, h in ((-38.4, 5.6, 0.9, 0.9), (-37.1, 4.9, 0.7, 1.4), (-37.9, 3.4
 wall('S', 6.79, -74.15, -57.5, Z_LOW, Z_EAVE)
 band('S', 6.79, -74.15, -57.5, 9.5, 9.8)
 cornice('S', 6.79, -74.15, -57.5)
-# main block above the West Foyer: 1 + blank + 4 three-light 3F windows (dossier 4.3.4). The dossier's 4th
-# window centre (Y -28.2) lies outside this wall (ends at Y -28.0, LiDAR), so the run of four keeps its 5.6 m
-# module but is shifted 1.6 m north (ESTIMATE; research request 12)
+# main block above the West Foyer: exactly three 3-light 3F windows (~3.2 m wide) lighting the HSSE 3F reading
+# room at Y -2.6, -9.8, -17.2; blank brick over the north and SW stair/restroom cores (dossier 4.3.4, answer 12)
 f = -57.5
-ops = [upper_win('W', f, yc, w=2.2, ncol=3, z0=9.8, z1=11.4) for yc in (4.0, -9.8, -15.4, -21.0, -26.6)]
+ops = [upper_win('W', f, yc, w=3.2, ncol=3, z0=9.8, z1=11.4) for yc in (-2.6, -9.8, -17.2)]
 wall('W', f, -28.0, 6.79, Z_LOW, Z_EAVE, ops)
 band('W', f, -28.0, 6.79, 9.5, 9.8)
 cornice('W', f, -28.0, 6.79)
 wall('S', -28.0, -57.5, -43.4, Z_LOW, Z_EAVE)
 band('S', -28.0, -57.5, -43.4, 9.5, 9.8)
 cornice('S', -28.0, -57.5, -43.4)
-wall('W', -43.4, -48.36, -28.0, Z_LOW, Z_EAVE)
+# south-wing west wall above the Fowler roof: one 3-light 3F window at the west end of corridor 3H01 (Y -29.8;
+# width ESTIMATE), blank brick south of it (stair 3S04, STEW 326)
+ops = [upper_win('W', -43.4, -29.8, w=2.2, ncol=3, z0=9.8, z1=11.4)]
+wall('W', -43.4, -48.36, -28.0, Z_LOW, Z_EAVE, ops)
 band('W', -43.4, -48.36, -28.0, 9.5, 9.8)
 cornice('W', -43.4, -48.36, -28.0)
 
@@ -854,11 +857,12 @@ for yy in (21.3, 24.2):
     box('Steps', 'BlackMatte', -12.4, -12.26, yy - 0.15, yy + 0.15, 0.55, 1.0)  # dock bumpers
 
 # main-block north wall at Y 14.2 (dossier 4.4.4, PLAN): 1F receiving door, freight/dock door, exit door from the
-# east-link ramp; 2F six windows and 3F four windows above the 5.1 m dock roof (sizes/heads estimated)
+# east-link ramp; 2F and 3F six windows each (2 west + 4 east of the elevator core) above the 5.1 m dock roof
+# (dossier 4.4.4, research answer 9; sizes/heads estimated)
 f = 14.2
 ops = [door('N', f, -12.4, -10.6, 3.4, z0=1.1), overhead('N', f, -5.5, -3.0, 1.1, 4.3), door('N', f, 7.0, 8.0, 2.3)]
 ops += [upper_win('N', f, xc, w=1.6, ncol=2, z0=6.0, z1=8.0) for xc in (-12.5, -8.5, -0.5, 2.8, 6.2, 9.5)]
-ops += [upper_win('N', f, xc, w=1.6, ncol=2, z0=9.8, z1=11.4) for xc in (-11.0, -0.5, 2.8, 6.2)]
+ops += [upper_win('N', f, xc, w=1.6, ncol=2, z0=9.8, z1=11.4) for xc in (-12.5, -8.5, -0.5, 2.8, 6.2, 9.5)]
 wall('N', f, -14.1, 12.3, 0.0, Z_EAVE, ops)
 band('N', f, -14.1, 12.3, 0.0, 0.6, proud=0.08)
 band('N', f, -14.1, 12.3, 9.3, 9.8)
@@ -877,10 +881,9 @@ for xx in (-13.8, -6.6, 0.6, 8.2):
 
 wall('W', -14.1, 7.5, 14.2, Z_LOW, Z_EAVE)
 cornice('W', -14.1, 7.5, 14.2)
-# main block north wall above the scene-shop roof: of the dossier's 7 small 3F windows on this line only the three
-# east of the fly tower can be exterior (research request 9)
-ops = [win('N', 7.5, xc, 1.0, 9.8, 11.6, sur=0.18, proud=0.05, sill=0.08, inset=0.15) for xc in (-23.0, -19.5, -16.5)]
-wall('N', 7.5, -24.46, -14.1, Z_LOW, Z_EAVE, ops)
+# main block north wall above the scene-shop roof: solid blank brick (dossier 4.4.3, research answer 9: the marks
+# along Y 7.5 on pmu_plan_third are 5.6 m grid column squares, not windows)
+wall('N', 7.5, -24.46, -14.1, Z_LOW, Z_EAVE)
 cornice('N', 7.5, -24.46, -14.1)
 
 
@@ -904,13 +907,79 @@ def ne_bands(o, f, u0, u1, eave):
     cornice(o, f, u0, u1, z_top=eave, proj=0.45)
 
 
-# south range east end (eave 12.0) with a shallow central projection (f 51.65)
-proj_ops = ne_bay('E', 51.65, -10.2)  # 3 bays on the 1913 front (PLAN); the historic arched door is a window today
-wall('E', 51.65, -14.6, -5.8, 0.0, 12.0, proj_ops)
-ne_bands('E', 51.65, -14.6, -5.8, 12.0)
+def xsolid(group, mat, x0, x1, loop):
+    """Solid extruded along X from x0 to x1 (x0 < x1) over a (y, z) loop of either winding."""
+    n = len(loop)
+    a = sum(loop[i][0] * loop[(i + 1) % n][1] - loop[(i + 1) % n][0] * loop[i][1] for i in range(n))
+    pts = list(loop) if a > 0 else list(reversed(loop))
+    poly_solid(group, mat, [(x0, y, z) for y, z in pts], [(x1, y, z) for y, z in pts])
+
+
+def arch_head(f, u0, u1, zs, back, inset=0.18, seg=12, ring=0.32):
+    """Semicircular head over an east-face window (span u0..u1, springing zs): glass fan, white sash rim with a
+    centre bar and two radial bars, brick spandrel fills back to x = back, limestone voussoirs and keystone."""
+    r = 0.5 * (u1 - u0); uc = 0.5 * (u0 + u1)
+
+    def P(rr, q):
+        return (uc + rr * math.cos(q), zs + rr * math.sin(q))
+    th = [math.pi * i / seg for i in range(seg + 1)]
+    arc = [P(r, q) for q in th]
+    h = seg // 2
+    xsolid('Glazing', 'Glass', f - inset - 0.04, f - inset - 0.02, arc)
+    xsolid('Walls', 'Brick', back, f, [(u1, zs + r)] + arc[h::-1])
+    xsolid('Walls', 'Brick', back, f, [(u0, zs + r)] + arc[h:])
+    d0, d1 = f - inset - 0.06, f - inset + 0.03
+    for a, b in zip(th[:-1], th[1:]):
+        xsolid('Glazing', 'Sash', d0, d1, [P(r, a), P(r, b), P(r - 0.07, b), P(r - 0.07, a)])
+    wbox('E', f, uc - 0.025, uc + 0.025, zs, zs + r - 0.05, inset - 0.03, inset + 0.06, 'Glazing', 'Sash')
+    for q in (math.pi / 3, 2 * math.pi / 3):
+        ny, nz = -math.sin(q) * 0.02, math.cos(q) * 0.02
+        (ya, za), (yb, zb) = P(0.0, q), P(r - 0.07, q)
+        xsolid('Glazing', 'Sash', d0, d1, [(ya + ny, za + nz), (yb + ny, zb + nz), (yb - ny, zb - nz), (ya - ny, za - nz)])
+    tv = [math.pi * i / 9 for i in range(10)]
+    for i, (a, b) in enumerate(zip(tv[:-1], tv[1:])):
+        if i != 4:  # the crown voussoir is the keystone
+            xsolid('Stone', 'Limestone', f - 0.05, f + 0.08, [P(r, a), P(r, b), P(r + ring, b), P(r + ring, a)])
+    zk = zs + r
+    xsolid('Stone', 'Limestone', f - 0.05, f + 0.12, [(uc - 0.26, zk - 0.06), (uc + 0.26, zk - 0.06),
+                                                     (uc + 0.36, zk + 0.45), (uc - 0.36, zk + 0.45)])
+
+
+def pediment(f, u0, u1, z0, rise, back, k=0.32, ext=0.35):
+    """Classical gable on an east face: limestone bed course, brick tympanum, limestone raking cornices and a
+    red-tile gable roof running west to x = back, where it dies into the hip slope."""
+    uc = 0.5 * (u0 + u1); s = rise / (uc - u0); zt = z0 + rise; zl = z0 - ext * s
+    wbox('E', f, u0, u1, z0, z0 + 0.14, -0.30, 0.45, 'Stone', 'Limestone')
+    xsolid('Walls', 'Brick', f - 0.45, f, [(u0, z0), (u1, z0), (uc, zt)])
+    xsolid('Stone', 'Limestone', f - 0.15, f + 0.25, [(u0 - ext, zl), (uc, zt), (uc, zt + k), (u0 - ext, zl + k)])
+    xsolid('Stone', 'Limestone', f - 0.15, f + 0.25, [(uc, zt), (u1 + ext, zl), (u1 + ext, zl + k), (uc, zt + k)])
+    t = k - 0.04
+    xsolid('Roof', 'Tile', back, f - 0.15, [(u0 - ext, zl + t), (u1 + ext, zl + t), (uc, zt + t)])
+
+
+# south range east end: the 1913 east gable pavilion (dossier 4.2, research answer 12: mirror twin of the west
+# pavilion in ea_lib_1904; gable facet in indiana_ortho_2023_leafoff): shallow central projection (f 51.65,
+# Y -14.6..-5.8) with a wide three-light 1F group, a tall round-arched 2F/3F window lighting double-height
+# room 279 and a limestone-trimmed pediment (pitch ~25 deg, ESTIMATE); side bays at Y -16.2 / -4.2 on f 51.3
+F_P = 51.65
+proj_ops = [win('E', F_P, yc, 1.15, 1.6, 4.4, ncol=3, zs=(2.6, 3.6), sur=0, fmat='Sash', mu=0.04)
+            for yc in (-11.6, -10.2, -8.8)]
+for a, b in ((-11.025, -10.775), (-9.625, -9.375)):  # limestone piers between the three lights
+    wbox('E', F_P, a, b, 1.6, 4.4, -0.06, 0.05, 'Stone', 'Limestone')
+surround('E', F_P, -12.175, -8.225, 1.6, 4.4, w=0.3, proud=0.08, sill=0.12)
+glazing('E', F_P, -11.8, -8.6, 5.6, 9.5, 4, zs=(6.9, 8.2), inset=0.18, fmat='Sash', mu=0.05)
+surround('E', F_P, -11.8, -8.6, 5.6, 9.5, w=0.32, proud=0.08, sill=0.12, top=False)
+proj_ops.append((-11.8, -8.6, 5.6, 11.1))
+arch_head(F_P, -11.8, -8.6, 9.5, back=50.85)
+wall('E', F_P, -14.6, -5.8, 0.0, 12.0, proj_ops)
+ne_bands('E', F_P, -14.6, -5.8, 12.0)
+pediment(F_P, -14.6, -5.8, 12.0, 2.05, back=48.0)
 ops = ne_bay('E', 51.3, -16.2) + ne_bay('E', 51.3, -4.2)
 wall('E', 51.3, -19.06, -2.64, 0.0, 12.0, ops + proj_ops)
 ne_bands('E', 51.3, -19.06, -2.64, 12.0)
+# the twin 1913 west gable now abuts the 1958 block (X 12.35 wall to 16.0); its tile roof still reads in the
+# orthophoto as a triangular facet on the south range's west hip
+xsolid('Roof', 'Tile', 12.35, 15.5, [(-14.95, 12.13), (-5.45, 12.13), (-10.2, 14.33)])
 ops = []
 for yc in (0.8, 5.8):  # recessed neck: 2 bays, no door (PLAN; eave 11.2)
     ops += ne_bay('E', 49.6, yc, w=1.5)
@@ -958,58 +1027,49 @@ ops = []
 for xc in (28.4, 30.9, 33.4, 35.9):
     for z0, z1 in ((7.0, 8.6), (9.3, 10.7)):
         ops.append(win('N', f, xc, 0.9, z0, z1, sur=0.15, proud=0.04, sill=0.06))
-for xc in (28.4, 35.9):
-    for z0, z1 in ((1.6, 3.2), (4.0, 5.6)):
-        ops.append(win('N', f, xc, 0.9, z0, z1, sur=0.15, proud=0.04, sill=0.06))
-wall('N', f, 26.9, 36.8, 0.0, 11.6, ops)
-band('N', f, 26.9, 36.8, 0.0, 1.2, proud=0.10)
+# 1H08 north entrance in the stacks' recessed north wall (dossier 4.4.5, research answer 13, pced_academy_park_stew_ne):
+# pale limestone ground storey (0-4.0) under the red-brick stack wall; two pairs of white glazed double doors
+# (X 30.5..34.2, 1.1-3.1) under a white multi-light transom (3.1-3.8); narrow 1F windows at X 28.5 / 35.5
+lo = [win('N', f, xc, 0.9, 1.6, 3.4, sur=0, fmat='Sash', inset=0.15) for xc in (28.5, 35.5)]
+for a, b in ((30.5, 32.35), (32.35, 34.2)):
+    door_leaves('N', f, a, b, 1.1, 3.1, n=2, fmat='Sash')
+wbox('N', f, 32.27, 32.43, 1.1, 3.1, 0.17, 0.27, 'Glazing', 'Sash')       # post between the two pairs
+glazing('N', f, 30.5, 34.2, 3.1, 3.8, 6, fmat='Sash', fr=0.07, mu=0.05)
+lo.append((30.5, 34.2, 1.1, 3.8))
+wall('N', f, 26.9, 36.8, 0.0, 4.0, lo, group='Stone', mat='Limestone')
+band('N', f, 26.9, 36.8, 3.9, 4.2, proud=0.10)
+wall('N', f, 26.9, 36.8, 4.0, 11.6, ops)
 coping('N', f, 26.9, 36.8, 11.6, depth=0.4)
 
-# north porch (LiDAR 6.3-8.6): limestone entrance block, L-shaped
-PH = 6.3
-L = dict(group='Stone', mat='Limestone')
-wall('W', 30.14, 30.25, 34.37, 0.0, PH, [win('W', 30.14, 32.3, 1.2, 1.6, 4.2, sur=0)], **L)
-wall('N', 34.37, 30.14, 34.27, 0.0, PH, [win('N', 34.37, 32.2, 1.6, 1.6, 4.2, ncol=2, sur=0)], **L)
-wall('W', 34.27, 34.37, 36.35, 0.0, PH, **L)
-pd = (37.2, 39.2, 0.6, 2.9)
-glazing('N', 36.35, pd[0], pd[1], pd[2], pd[3], 2, inset=0.2, door_below=2.9)
-surround('N', 36.35, pd[0], pd[1], pd[2], pd[3], w=0.35, proud=0.10, sill=0)
-wall('N', 36.35, 34.27, 41.83, 0.0, PH, [pd, win('N', 36.35, 35.6, 1.2, 1.6, 4.2, sur=0),
-                                          win('N', 36.35, 40.7, 1.2, 1.6, 4.2, sur=0)], **L)
-# 1H08 entrance (dossier 4.4.5; academy_park_north_2017 shows the red bullnose awning on this pale stone porch and
-# dark pipe rails west of it): door landing, steps, ADA ramp west along the porch front (layout ESTIMATE; the
-# dossier box X 30.1..41.8, Y 31.7..36.4 overlaps the porch block -> research request 13), awning raised with the
-# 0.6 m landing (dossier z 1.8-3.0 above grade -> 2.4-3.6)
-box('Steps', 'Concrete', 36.0, 39.9, 36.35, 37.75, 0.0, 0.6)
-steps('N', 37.75, 36.8, 39.6, 0.6, 3, mat='Concrete')
-ramp(29.0, 36.0, 36.35, 37.75, 0.0, 0.6, 'x')
+# open entrance landing (+1.1), steps down to the north, and the E-W ADA ramp climbing west from grade at X 41.83
+# to a turning platform (X 34.27..35.01) beside the landing, dark pipe rails (dossier 4.4.5: the GIS L-bump
+# X 30.14..41.83, Y 30.23..36.35 is <= 1.2 m in LiDAR -> no porch block, no awning; step count, rails ESTIMATE)
+box('Steps', 'Concrete', 30.14, 34.95, 30.25, 33.0, 0.0, 1.1)
+steps('N', 33.0, 30.14, 34.27, 1.1, 6, tread=0.228, mat='Concrete')
+box('Steps', 'Concrete', 34.27, 35.01, 33.0, 36.35, 0.0, 1.1)
+ramp(35.01, 41.83, 33.86, 36.35, 1.1, 0.1, 'x')
+for uu in (30.3, 34.1):
+    rail('N', 33.0, uu, 0.0, -1.37, 0.0, 1.1)
 
 
-def bullnose(f, u0, u1, z_top, z_bot, proj, seg=8, group='Awning', mat='Awning', t=0.03):
-    """Curved fabric bullnose awning on a north face: quarter-round profile from z_top at the wall to z_bot at
-    `proj` out, quarter-disc end caps."""
-    r = min(proj, z_top - z_bot)
-    zc = z_top - r
-    th = [0.5 * math.pi * i / seg for i in range(seg + 1)]
-    for a, b in zip(th[:-1], th[1:]):
-        lo = [(r * math.sin(q), zc + r * math.cos(q)) for q in (a, b)]
-        hi = [((r + t) * math.sin(q), zc + (r + t) * math.cos(q)) for q in (a, b)]
-        poly_solid(group, mat, [(u0, f + lo[0][0], lo[0][1]), (u1, f + lo[0][0], lo[0][1]),
-                                (u1, f + lo[1][0], lo[1][1]), (u0, f + lo[1][0], lo[1][1])],
-                   [(u0, f + hi[0][0], hi[0][1]), (u1, f + hi[0][0], hi[0][1]),
-                    (u1, f + hi[1][0], hi[1][1]), (u0, f + hi[1][0], hi[1][1])])
-    disc = [(f, zc)] + [(f + (r + t) * math.sin(q), zc + (r + t) * math.cos(q)) for q in th]
-    for x0 in (u0, u1 - t):
-        poly_solid(group, mat, [(x0, y, z) for y, z in disc], [(x0 + t, y, z) for y, z in disc])
+def guard(x0, x1, y0, y1, z, h=0.95, step=1.4):
+    """Dark pipe guard rail (top rail + posts) along a landing edge."""
+    box('Rails', 'Rail', x0, x1, y0, y1, z + h - 0.05, z + h)
+    along_y = (y1 - y0) > (x1 - x0)
+    a0, a1 = (y0, y1) if along_y else (x0, x1)
+    n = max(2, int((a1 - a0) / step) + 1)
+    for i in range(n):
+        a = a0 + (a1 - a0) * i / (n - 1)
+        if along_y:
+            box('Rails', 'Rail', x0, x1, a - 0.03, a + 0.03, z, z + h)
+        else:
+            box('Rails', 'Rail', a - 0.03, a + 0.03, y0, y1, z, z + h)
 
 
-bullnose(36.35, 36.9, 39.5, 3.6, 2.4, 1.2)
-wall('E', 41.83, 33.86, 36.35, 0.0, PH, **L)
-wall('S', 33.86, 35.0, 41.83, 0.0, PH, **L)
-wall('E', 35.0, 30.25, 33.86, 0.0, PH, **L)
-for o, f2, a, b in (('W', 30.14, 30.25, 34.37), ('N', 34.37, 30.14, 34.27), ('N', 36.35, 34.27, 41.83),
-                    ('E', 41.83, 33.86, 36.35), ('S', 33.86, 35.0, 41.83), ('E', 35.0, 30.25, 33.86)):
-    cornice(o, f2, a, b, z_top=PH, proj=0.25)
+for g in ((30.14, 30.2, 30.4, 33.0), (34.95, 35.01, 30.4, 33.86), (34.27, 34.33, 34.37, 36.35),
+          (34.27, 35.01, 36.29, 36.35)):
+    guard(*g, z=1.1)
+
 
 # light slot (X 12.3..14.5, Y -4..9.5, open to grade in the LiDAR): windowed walls on both sides
 ops = []
@@ -1070,8 +1130,6 @@ frustum('Roof', 'Tile', 12.3, 51.8, -19.1, -3.5, 12.0, 16.0, iw=5.0, ie=6.0, is_
 frustum('Roof', 'Tile', 14.2, 49.9, -5.0, 9.8, 11.2, 14.4, iw=6.0, ie=6.0, is_=0, in_=3.5, top_mat='Membrane')
 frustum('Roof', 'Tile', 12.0, 27.4, 9.5, 32.16, Z_EAVE, 16.8, iw=7.65, ie=7.65, is_=7.4, in_=7.86, top_mat='Tile')
 frustum('Roof', 'Tile', 36.3, 51.5, 9.5, 32.26, Z_EAVE, 16.8, iw=7.55, ie=7.55, is_=7.4, in_=7.96, top_mat='Tile')
-frustum('Roof', 'Tile', 29.9, 35.25, 30.25, 34.62, PH, 8.4, iw=2.0, ie=2.0, is_=0, in_=2.0, top_mat='Membrane')
-frustum('Roof', 'Tile', 34.0, 42.08, 33.61, 36.6, PH, 8.4, iw=0, ie=1.4, is_=1.4, in_=1.4, top_mat='Membrane')
 
 # mechanical penthouse (dossier 5: brick box X -24..8, Y -29..-19, top 20.0-20.8 M, limestone coping, louvres near
 # the west and east ends of the south wall, tall exhaust stack behind the east-central roof; louvre sizes and the
@@ -1117,14 +1175,15 @@ def dormer(o, xe, uc, ze, slope, w=1.5, df=1.3, h=1.2, group='Dormers'):
                 vert_mat=None)
 
 
-# 13 hipped dormers on the NE block (2023 leaf-off orthophoto, wm_hawkins_se_oblique): east wing 1 N + 2 E + 2 W
-# (court), west wing 1 N + 2 E (court), south range 3 S + 2 E
+# 11 hipped dormers on the NE block (2023 leaf-off orthophoto, wm_hawkins_se_oblique): east wing 1 N + 2 E + 2 W
+# (court), west wing 1 N + 2 E (court), south range 3 S (the facet on the south range's east hip, read in r01 as
+# 2 E dormers, is the 1913 east pediment's gable roof: see section 10)
 SE_, SN_ = 3.8 / 7.55, 3.8 / 7.96
 for args in (('E', 51.5, 16.2, 13.0, SE_), ('E', 51.5, 24.8, 13.0, SE_), ('W', 36.3, 16.2, 13.0, SE_),
              ('W', 36.3, 24.8, 13.0, SE_), ('N', 32.26, 43.9, 13.0, SN_), ('N', 32.16, 19.7, 13.0, 3.8 / 7.86),
              ('E', 27.4, 16.2, 13.0, 3.8 / 7.65), ('E', 27.4, 24.8, 13.0, 3.8 / 7.65),
              ('S', -19.1, 24.0, 12.0, 4.0 / 7.55), ('S', -19.1, 32.0, 12.0, 4.0 / 7.55),
-             ('S', -19.1, 40.0, 12.0, 4.0 / 7.55), ('E', 51.8, -15.0, 12.0, 4.0 / 6.0), ('E', 51.8, -7.6, 12.0, 4.0 / 6.0)):
+             ('S', -19.1, 40.0, 12.0, 4.0 / 7.55)):
     dormer(*args)
 
 # domed roof ventilators and two rooftop units on the decks
