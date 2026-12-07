@@ -49,3 +49,22 @@ then `analyze` in plain Python) finds same-facing coincident faces, which render
 - **Re-run first:** the r02 build (`$env:PEIRCE_REVISION='r02'` + run_blender build command), then fresh_open,
   below_grade, coplanar checks, cache copy, freeze `build_peirce_hall_second_pass_r02.py`, renders, change_log r02.
 - **Reviewer to resume:** none running (r01 reviewer 6384768f finished).
+
+## Resumed 2026-12-07 15:38Z; state at ~18:10Z
+
+- **Split research mode** (brief 1.7, joined 12:30 EST): research lead 5b8a379c-8252-4d61-a570-880af650deb5 owns
+  `research/second_pass/buildings/peirce_hall/`, `audit/peirce_hall/second_pass/sources/` and `reference_index.json`.
+  I don't edit those files and do no primary web research. RESEARCH REQUESTs 1-8 sent ~17:45Z (south projection /
+  MainS photos, east groups, north centre-west, notch faces, brick colour, roof ortho, CL50 junction, plans);
+  RESEARCH READY bd134184 (gaps G1-G9). Commit only with `git_sync --paths`; send `peirce_hall FINISHED` to the
+  research lead with DONE.
+- **Brief 1.8** (think-like-claude): proof rules for claims; `final_report.md` (skill section 10 format) before the
+  final commit; the new reviewer rule 1 line goes into every reviewer prompt.
+- **r02 built** (sha 890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639, cache
+  `r02_890e3d134ba2.blend`, frozen builder `build_peirce_hall_second_pass_r02.py`): fresh_open PASS, below_grade 0,
+  coplanar 21 hidden hits (commit d22e74ea). Change log r02 section written.
+- **Running:** r02 renders in the main Blender queue: `render_peirce.py` (14 views into `cache/peirce_hall/renders/r02_pr`)
+  and `sp_render.py` (13 views into `cache/peirce_hall/renders/r02_sp_final`).
+- **Next:** JPEGs into `r02/views`, `r02/sp`, comparison sheets in `r02/comparisons` (P1 wall-patch colour,
+  SC-SV middle row, PS-SIGN door, roof vs aerial, before/after vs r01); commit; then a fresh primary reviewer for
+  r02 in `review_r02/`.

@@ -13,8 +13,10 @@
     "checked_revision": "r00"
   },
   "phase": "building",
-  "current_revision": "r01",
-  "current_asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
+  "current_revision": "r02",
+  "current_asset_sha256": "890e3d134ba25f179001c421b709718614a9809d6f46ab7f60e6bbcb40e0f639",
+  "research_mode": "split (brief 1.7, joined 2026-12-07 12:30 EST); research lead 5b8a379c-8252-4d61-a570-880af650deb5",
+  "current_step": "r02 built and checked (fresh_open PASS, below_grade 0, coplanar hits hidden; commit d22e74ea); r02 renders queued in the main Blender queue; primary review r02 next",
   "base_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
   "acceptance_threshold": 9.5,
   "target_score": 10.0,
@@ -51,5 +53,5 @@
     "First-pass grade 8.8 (first-pass review). The first pass put the P1 facade (and an unsupported canopy entrance and steps) on the north face; the second-pass reading is that P1 shows the WEST face with a 9-9-9 schedule in three groups of three per floor. See research/second_pass/buildings/peirce_hall/second_pass_findings.md.",
     "scene.render.filepath in the baseline is 'C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png' (not an image datablock); the r01 builder resets it to '//'."
   ],
-  "updated_at": "2026-12-07T13:05:00Z"
+  "updated_at": "2026-12-07T18:10:00Z"
 }
