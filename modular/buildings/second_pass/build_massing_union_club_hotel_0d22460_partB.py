@@ -55,7 +55,7 @@ def build(A, L):
     pairs(L, W, [(31.0, 74.975)], lw=0.7)
     W.build()
     L.gable_roof(A, 'MidGableBay', (30.85, 74.975), (27.6, 74.975), 1.975, 10.4, 12.65, ov_side=0.1)
-    L.gable_wall(A, 'MidGableBayE', (31.0, 73.0), (31.0, 76.95), 9.8, 10.4, 12.9, thick=0.45)
+    L.gable_wall(A, 'MidGableBayE', (31.0, 73.0), (31.0, 76.95), 10.1, 10.4, 12.9, thick=0.45)
 
     # ---- Tower: walls to the 14.0 deck, crenellated parapet -----------------------------------
     W = K.Wing(A, 'Tower', TOWER, 0, 14.0)

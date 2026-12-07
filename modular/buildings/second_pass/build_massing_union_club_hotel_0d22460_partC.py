@@ -90,7 +90,7 @@ def build(A, L):
         L.pair(W, 23.9, 103.54, zb, 1.6, lw=0.62, gap=0.2, sw=0.12, mull=(1, 2))
     W.build()
     L.gable_roof(A, 'NCrossBay', (23.9, 103.7), (23.9, 106.6), 2.3, 16.3, 18.95, ov_side=0.12)
-    L.gable_wall(A, 'NCrossBayS', (21.6, 103.54), (26.2, 103.54), 15.6, 16.3, 19.4, thick=0.4)
+    L.gable_wall(A, 'NCrossBayS', (21.6, 103.54), (26.2, 103.54), 16.0, 16.3, 19.4, thick=0.4)
     a, t, n, Ln = L.frame_of((21.6, 103.54), (26.2, 103.54))
     lv = bmesh.new()
     L._box(lv, a, t, n, 1.85, 2.75, 17.0, 18.3, -0.06, 0.01)

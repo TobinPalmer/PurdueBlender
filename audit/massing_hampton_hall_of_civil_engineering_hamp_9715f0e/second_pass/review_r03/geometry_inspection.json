@@ -1,0 +1,862 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+  "asset_sha256": "e155f1764f534100ac2e08746abf96821b8d427599230fb9d638b5f3e136c475",
+  "expected_collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "collection_found": true,
+  "object_count": 79,
+  "mesh_count": 62,
+  "light_count": 17,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 183460,
+  "total_faces": 146359,
+  "bounds_min": [
+    -142.3303,
+    259.9301,
+    0.0
+  ],
+  "bounds_max": [
+    -38.4256,
+    370.5661,
+    20.65
+  ],
+  "size_m": [
+    103.9047,
+    110.6361,
+    20.65
+  ],
+  "packed_images": [
+    "HAMP_ConnerLab_Tex",
+    "HAMP_Directory_Tex",
+    "HAMP_LectureScreen_Tex",
+    "HAMP_WoodCommons_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 132,
+  "true_2d_diff_mat_coplanar_top": {
+    "HAMP_Int_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_steel_dark:HAMP_Steel_Dark_LoadFrame": 52,
+    "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Ext_concrete_struct:HAMP_Concrete_Structural": 17,
+    "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Ext_limestone:HAMP_Limestone": 12,
+    "HAMP_Int_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_steel_blue:HAMP_Steel_Blue_CraneCol": 8,
+    "HAMP_Int_accent_teal:HAMP_Int_Accent_Teal vs HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite": 8,
+    "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark": 5,
+    "HAMP_Ext_plaster_wall:HAMP_Int_Plaster_WarmWhite vs HAMP_Ext_steel_dark:HAMP_Steel_Dark_LoadFrame": 5,
+    "HAMP_Ext_brick:HAMP_Brick_Clinker vs HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light": 4,
+    "HAMP_Int_alum_white:HAMP_Alum_White vs HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite": 4,
+    "HAMP_Ext_limestone:HAMP_Limestone vs HAMP_Ext_terrazzo:HAMP_Int_Terrazzo_Lobby": 4,
+    "HAMP_Ext_concrete:HAMP_Concrete_Plaza vs HAMP_Ext_limestone:HAMP_Limestone": 3,
+    "HAMP_Ext_limestone:HAMP_Limestone vs HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light": 3,
+    "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_paver_tan:HAMP_GreenRoof_Paver": 2,
+    "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural vs HAMP_Ext_limestone:HAMP_Limestone": 2,
+    "HAMP_Int_concrete_struct:HAMP_Concrete_Structural vs HAMP_Int_oak_wood:HAMP_Int_Oak_Warm": 2,
+    "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze vs HAMP_Ext_concrete:HAMP_Concrete_Plaza": 1
+  },
+  "true_2d_diff_mat_samples": [
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.0,
+      "center_a": [
+        -109.816,
+        289.747,
+        0.0
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_concrete:HAMP_Concrete_Plaza",
+      "plane_dist": 0.0,
+      "center_a": [
+        -107.361,
+        289.599,
+        0.0
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.0,
+      "center_a": [
+        -118.304,
+        300.115,
+        0.0
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_concrete:HAMP_Concrete_Plaza",
+      "plane_dist": 0.0,
+      "center_a": [
+        -116.882,
+        301.228,
+        0.0
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 5e-05,
+      "center_a": [
+        -117.193,
+        301.994,
+        16.4
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 5e-05,
+      "center_a": [
+        -116.872,
+        302.257,
+        8.75
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00031,
+      "center_a": [
+        -103.717,
+        287.115,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark",
+      "plane_dist": 1e-05,
+      "center_a": [
+        -102.83,
+        360.989,
+        15.66
+      ]
+    },
+    {
+      "a": "HAMP_Int_alum_white:HAMP_Alum_White",
+      "b": "HAMP_Int_plaster_wall:HAMP_Int_Plaster_WarmWhite",
+      "plane_dist": 0.0,
+      "center_a": [
+        -99.482,
+        344.215,
+        15.212
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark",
+      "plane_dist": 0.0,
+      "center_a": [
+        -83.804,
+        340.883,
+        15.56
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark",
+      "plane_dist": 0.0,
+      "center_a": [
+        -89.02,
+        325.098,
+        15.55
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark",
+      "plane_dist": 1e-05,
+      "center_a": [
+        -78.315,
+        333.862,
+        15.56
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_dark:HAMP_Roof_EPDM_Dark",
+      "plane_dist": 2e-05,
+      "center_a": [
+        -78.287,
+        334.143,
+        15.55
+      ]
+    },
+    {
+      "a": "HAMP_Ext_alum_bronze:HAMP_Alum_DarkBronze",
+      "b": "HAMP_Ext_paver_tan:HAMP_GreenRoof_Paver",
+      "plane_dist": 0.002,
+      "center_a": [
+        -92.402,
+        314.73,
+        8.01
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 1e-05,
+      "center_a": [
+        -94.115,
+        309.166,
+        15.675
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_concrete:HAMP_Concrete_Plaza",
+      "plane_dist": 0.002,
+      "center_a": [
+        -93.232,
+        274.307,
+        0.364
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00015,
+      "center_a": [
+        -88.704,
+        268.776,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00013,
+      "center_a": [
+        -84.396,
+        263.515,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00051,
+      "center_a": [
+        -82.433,
+        261.116,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00022,
+      "center_a": [
+        -99.346,
+        281.776,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.0,
+      "center_a": [
+        -93.455,
+        274.58,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00051,
+      "center_a": [
+        -82.433,
+        261.116,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00013,
+      "center_a": [
+        -84.396,
+        263.515,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.0,
+      "center_a": [
+        -93.455,
+        274.58,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_limestone:HAMP_Limestone",
+      "plane_dist": 0.00022,
+      "center_a": [
+        -99.346,
+        281.776,
+        8.41
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 0.0,
+      "center_a": [
+        -90.748,
+        276.337,
+        18.26
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 0.0,
+      "center_a": [
+        -94.504,
+        292.757,
+        18.26
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_roof_gray:HAMP_Roof_Membrane_Light",
+      "plane_dist": 2e-05,
+      "center_a": [
+        -83.064,
+        290.615,
+        18.26
+      ]
+    },
+    {
+      "a": "HAMP_Ext_plaster_wall:HAMP_Int_Plaster_WarmWhite",
+      "b": "HAMP_Ext_steel_dark:HAMP_Steel_Dark_LoadFrame",
+      "plane_dist": 0.002,
+      "center_a": [
+        -67.563,
+        311.383,
+        4.382
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural",
+      "plane_dist": 0.0,
+      "center_a": [
+        -69.901,
+        309.061,
+        8.075
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_terrazzo:HAMP_Int_Terrazzo_Lobby",
+      "plane_dist": 0.0,
+      "center_a": [
+        -86.633,
+        302.439,
+        0.08
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural",
+      "plane_dist": 0.0,
+      "center_a": [
+        -85.579,
+        302.76,
+        8.34
+      ]
+    },
+    {
+      "a": "HAMP_Ext_limestone:HAMP_Limestone",
+      "b": "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural",
+      "plane_dist": 0.0,
+      "center_a": [
+        -84.647,
+        303.229,
+        8.34
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural",
+      "plane_dist": 1e-05,
+      "center_a": [
+        -79.558,
+        304.25,
+        8.25
+      ]
+    },
+    {
+      "a": "HAMP_Ext_brick:HAMP_Brick_Clinker",
+      "b": "HAMP_Ext_concrete_struct:HAMP_Concrete_Structural",
+      "plane_dist": 0.0,
+      "center_a": [
+        -78.168,
+        302.552,
+        8.075
+      ]
+    }
+  ],
+  "glazing_checked": 3296,
+  "blocked_glazing_count": 35,
+  "blocked_glazing_sample": [
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 1420,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.714,
+      "center": [
+        -135.217,
+        325.87,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -135.338,
+        325.771,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 1421,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.714,
+      "center": [
+        -135.23,
+        325.86,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -135.338,
+        325.771,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 1432,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.714,
+      "center": [
+        -135.924,
+        326.733,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -136.045,
+        326.635,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 1433,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.714,
+      "center": [
+        -135.937,
+        326.723,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -136.045,
+        326.635,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 3490,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 1.344,
+      "center": [
+        -90.107,
+        358.019,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -89.999,
+        358.107,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 3491,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 1.344,
+      "center": [
+        -90.12,
+        358.009,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -89.999,
+        358.107,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 3502,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 1.344,
+      "center": [
+        -91.384,
+        359.579,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -91.276,
+        359.667,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 3503,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 1.344,
+      "center": [
+        -91.397,
+        359.568,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -91.276,
+        359.667,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 5806,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -90.906,
+        271.713,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -91.027,
+        271.614,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 5807,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -90.918,
+        271.703,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -91.027,
+        271.614,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 5818,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -91.708,
+        272.692,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -91.829,
+        272.593,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 5819,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -91.72,
+        272.682,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -91.829,
+        272.593,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 7250,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -60.753,
+        277.439,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -60.664,
+        277.331,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 7251,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -60.763,
+        277.451,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -60.664,
+        277.331,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 7262,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -59.773,
+        278.241,
+        0.6
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.11,
+      "hit_loc": [
+        -59.685,
+        278.133,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 7263,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.819,
+      "center": [
+        -59.784,
+        278.253,
+        0.6
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.126,
+      "hit_loc": [
+        -59.685,
+        278.133,
+        0.6
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9080,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -75.301,
+        304.808,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -75.396,
+        304.924,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9081,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -75.415,
+        304.947,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -75.32,
+        304.831,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9086,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -74.655,
+        305.337,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -74.75,
+        305.453,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9087,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -74.769,
+        305.476,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.0,
+      "hit_loc": [
+        -74.75,
+        305.453,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9092,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -74.009,
+        305.866,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -74.104,
+        305.982,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9093,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -74.123,
+        306.005,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -74.028,
+        305.889,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9098,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -73.363,
+        306.395,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.0,
+      "hit_loc": [
+        -73.382,
+        306.418,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9099,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.333,
+      "center": [
+        -73.477,
+        306.534,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -73.382,
+        306.418,
+        1.865
+      ]
+    },
+    {
+      "obj": "HAMP_Ext_glass",
+      "face": 9104,
+      "mat": "HAMP_Glass_Architectural",
+      "area": 0.355,
+      "center": [
+        -68.473,
+        310.398,
+        1.865
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.12,
+      "hit_loc": [
+        -68.568,
+        310.514,
+        1.865
+      ]
+    }
+  ]
+}

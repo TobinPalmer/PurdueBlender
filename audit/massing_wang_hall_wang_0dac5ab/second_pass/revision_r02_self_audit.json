@@ -1,0 +1,268 @@
+00:04.875  blend            | Read blend: "C:\Users\Tobin\Documents\Blender\PurdueMap\modular\buildings\massing_wang_hall_wang_0dac5ab.blend"
+{
+  "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
+  "objects": 133,
+  "meshes": 110,
+  "lights": 23,
+  "leaked": 0,
+  "bounds_min": [
+    -46.6833,
+    -49.9616,
+    0.0
+  ],
+  "bounds_max": [
+    46.5709,
+    50.0287,
+    25.23
+  ],
+  "diff_material_coplanar_total": 0,
+  "diff_material_coplanar_top": {},
+  "diff_samples": [],
+  "glazing_checked": 1002,
+  "blocked_glazing_count": 21,
+  "blocked_samples": [
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 48,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        4.548
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 49,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        5.572
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 54,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        4.548
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 55,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        5.572
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 78,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        8.398
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 79,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        9.422
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 84,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        8.398
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 85,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        9.422
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 108,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        12.198
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 109,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        25.43,
+        13.222
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 114,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        12.198
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntAtrium_IntGlass",
+      "face": 115,
+      "area": 0.233,
+      "uvz": [
+        51.85,
+        30.27,
+        13.222
+      ],
+      "hit_dist": 0.003,
+      "hit_obj": "WANG_IntAtrium_Stainless:WANG_Stainless"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 52,
+      "area": 2.205,
+      "uvz": [
+        20.16,
+        14.5,
+        6.15
+      ],
+      "hit_dist": 0.285,
+      "hit_obj": "WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 53,
+      "area": 2.205,
+      "uvz": [
+        20.19,
+        14.5,
+        6.15
+      ],
+      "hit_dist": 0.255,
+      "hit_obj": "WANG_IntFurn_CharcoalSteel:WANG_CharcoalSteel"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 68,
+      "area": 4.352,
+      "uvz": [
+        22.4,
+        23.51,
+        6.2
+      ],
+      "hit_dist": 0.105,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 69,
+      "area": 4.352,
+      "uvz": [
+        22.4,
+        23.53,
+        6.2
+      ],
+      "hit_dist": 0.08,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 74,
+      "area": 4.352,
+      "uvz": [
+        25.4,
+        23.51,
+        6.2
+      ],
+      "hit_dist": 0.105,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 75,
+      "area": 4.352,
+      "uvz": [
+        25.4,
+        23.53,
+        6.2
+      ],
+      "hit_dist": 0.08,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 80,
+      "area": 4.352,
+      "uvz": [
+        28.2,
+        23.51,
+        6.2
+      ],
+      "hit_dist": 0.105,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    },
+    {
+      "obj": "WANG_IntWall_IntGlass",
+      "face": 81,
+      "area": 4.352,
+      "uvz": [
+        28.2,
+        23.53,
+        6.2
+      ],
+      "hit_dist": 0.08,
+      "hit_obj": "WANG_IntWall_DeepNavy:WANG_DeepNavy"
+    }
+  ]
+}
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

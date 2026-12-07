@@ -129,7 +129,7 @@ def build_south(A, L, K):
     quoins(W, 25.24, 3.78, 0.45, 9.75)
     W.build()
     L.gable_roof(A, 'BlockA', (19.85, 0.43), (19.85, 4.70), 5.6, EAVE, 14.0, ov_side=0.12)
-    L.gable_wall(A, 'BlockAN', (25.24, 4.70), (14.5, 4.70), 9.6, EAVE, 14.35, thick=0.45)
+    L.gable_wall(A, 'BlockAN', (25.24, 4.70), (14.5, 4.70), 9.9, EAVE, 14.35, thick=0.45)
 
     # ---- C link: brick ground storey, limestone upper storey, flat roof ------------------------
     cl = rectp(14.5, 4.67, 20.24, 8.76)
@@ -146,16 +146,19 @@ def build_south(A, L, K):
     K.flat_roof(A, 'CLink', cl, 9.1, parapet=0.6, coping=0.08, wall_mat='stone', thick=0.3)
 
     # ---- D bay (cross gable at the south end of the courtyard face) ---------------------------
-    W = K.Wing(A, 'DBay', rectp(21.35, 8.68, 22.7, 12.5), 0, 10.0)
-    trim3(L, W, eave=10.0, edges=live_edges(W))
-    pairs(L, W, [(22.7, 10.59)], floors=(F2, F3), lw=0.62, gap=0.18)
-    singles(L, W, [(22.0, 8.68)], w=0.7)
+    # LiDAR (0.25 m grid, ring-corrected): the bay's coping reaches x ~21.75 over y ~8.75-12.4, so
+    # it projects only ~0.35 m from the courtyard face (r01: 1.35 m); width 3.82 m is kept.
+    W = K.Wing(A, 'DBay', rectp(21.35, 8.68, 21.70, 12.5), 0, 10.0)
+    trim3(L, W, eave=10.0, edges=live_edges(W), dent=False)    # MARR-EXT-02: no dentils on the bay
+    pairs(L, W, [(21.70, 10.59)], floors=(F2, F3), lw=0.62, gap=0.18)
+    # (r01's south-face window removed: the measured 0.35 m return has no room for one)
     W.build()
-    L.gable_roof(A, 'DBay', (22.55, 10.59), (17.0, 10.59), 1.91, 10.0, 12.55, ov_side=0.12)
-    # MARR-EXT-02 (fitted camera): coping springs from kneelers on the shoulder band at ~10.85,
-    # inner band at ~11.6, coping top ~12.8 (LiDAR 12.8).
-    L.gable_wall(A, 'DBayE', (22.7, 8.68), (22.7, 12.5), 9.4, 10.9, 12.62, thick=0.4,
-                 bands=((10.75, 0.15), (11.6, 0.12)))
+    L.gable_roof(A, 'DBay', (21.55, 10.59), (17.0, 10.59), 1.91, 10.0, 12.55, ov_side=0.12)
+    # MARR-EXT-02 (fitted camera): no kneelers; the coping lands on a full-width springing band
+    # (~10.68-10.92) that runs past both walls, inner band at ~11.6, coping top ~12.8 (LiDAR 12.8).
+    L.gable_wall(A, 'DBayE', (21.70, 8.68), (21.70, 12.5), 9.7, 10.9, 12.62, thick=0.4,
+                 bands=((11.6, 0.12),), kneeler=False)
+    K.box(A, 'DBaySpringBand', rectp(21.70 - 0.42, 8.56, 21.70 + 0.07, 12.62), 10.68, 10.92, 'stone')
 
     # ---- F bay (shallow gabled projection at the north end of the courtyard face) -------------
     W = K.Wing(A, 'FBay', rectp(21.33, 34.1, 21.65, 37.9), 0, EAVE)
@@ -163,7 +166,7 @@ def build_south(A, L, K):
     pairs(L, W, [(21.65, 36.0)], lw=0.66, gap=0.18)
     W.build()
     L.gable_roof(A, 'FBay', (21.5, 36.0), (18.6, 36.0), 1.9, EAVE, 12.35, ov_side=0.1)
-    L.gable_wall(A, 'FBayE', (21.65, 34.1), (21.65, 37.9), 9.6, EAVE, 12.65, thick=0.35)
+    L.gable_wall(A, 'FBayE', (21.65, 34.1), (21.65, 37.9), 9.9, EAVE, 12.65, thick=0.35)
 
 
 def build_east(A, L, K):
@@ -174,16 +177,17 @@ def build_east(A, L, K):
     L.string_course(W, 3.15, 0.10, proj=0.05)
     L.dentils(W, 3.25, 3.47, step=0.5, bw=0.18, proj=0.10)
     L.string_course(W, 3.55, 0.25, proj=0.14)
-    for y in (19.5, 22.0, 24.5):
-        L.win(W, 30.0, y, 0.7, 1.1, 2.2, mull=(1, 1), transom=tr(2.2))
+    L.string_course(W, 1.0, 0.12, proj=0.05, edges=L.edges_facing(W, 1, 0))   # east sill band (2020)
+    for y in (20.45, 22.1, 23.75):                    # east face, MARR-EXT-02 2020 (fitted camera)
+        L.win(W, 30.0, y, 1.1, 1.05, 1.45, mull=(1, 1), transom=tr(1.45))
     for x in (25.0, 28.0):                                       # north face (est.)
         L.win(W, x, 26.2, 0.7, 1.1, 2.2, mull=(1, 1), transom=tr(2.2))
     W.build()
     L.gable_roof(A, 'EPart', (26.85, 8.85), (26.85, 26.2), 3.45, 3.8, 7.2, ov_side=0.0)
     K.box(A, 'EPartFlat', rectp(21.35, 8.85, 23.5, 26.2), 3.70, 3.86, 'membrane')
-    L.gable_wall(A, 'EPartS', (23.45, 8.85), (30.25, 8.85), 3.0, 3.8, 7.45, thick=0.4,
+    L.gable_wall(A, 'EPartS', (23.45, 8.85), (30.25, 8.85), 3.6, 3.8, 7.45, thick=0.4,
                  bands=((4.4, 0.15), (5.3, 0.15)))
-    L.gable_wall(A, 'EPartN', (30.25, 26.2), (23.45, 26.2), 3.0, 3.8, 7.45, thick=0.4)
+    L.gable_wall(A, 'EPartN', (30.25, 26.2), (23.45, 26.2), 3.6, 3.8, 7.45, thick=0.4)
     # skylight on the east slope
     k = (7.2 - 3.8) / 3.45
 
@@ -207,10 +211,10 @@ def build_east(A, L, K):
     L.string_course(W, 0.0, 0.45, proj=0.05)
     L.string_course(W, 3.05, 0.25, proj=0.10)
     L.win(W, 31.6, 11.05, 0.0, 2.0, 2.7, mull=(2, 1), transom=2.2, door=True)
-    # east face (under the porte): entrance doors at the south end beside the SW pier and one
-    # window at the north end (MARR-EXT-01, MARR-EXT-02, 2020; door y ~12.0-13.7 est.)
-    L.win(W, 33.0, 12.85, 0.0, 1.7, 2.7, mull=(2, 1), transom=2.2, door=True)
-    L.win(W, 33.0, 16.1, 0.75, 1.3, 1.9, mull=(2, 2))
+    # east face (under the porte): a wide glazed entrance from the SW pier to a stone jamb at y ~14.8,
+    # plain brick to the north (MARR-EXT-02 2020, fitted camera; r01's north window removed)
+    L.win(W, 33.0, 13.3, 0.0, 3.0, 2.95, mull=(3, 1), transom=2.4, door=True)
+
     W.build()
     L.gable_roof(A, 'Vestibule', (33.0, 14.38), (27.5, 14.38), 3.33, 3.4, 6.5, ov_side=0.25)
     L.gable_wall(A, 'VestE', (33.0, 11.05), (33.0, 17.71), 3.3, 3.4, 6.5, thick=0.3, coping=False,

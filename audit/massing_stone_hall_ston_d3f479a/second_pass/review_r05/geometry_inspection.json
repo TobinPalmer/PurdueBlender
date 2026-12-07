@@ -1,0 +1,883 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_stone_hall_ston_d3f479a.blend",
+  "asset_sha256": "20d7ddbcc1f53ea9c32e30fc8e7905ac335ab3a812b6036e9cfcc14a087caf23",
+  "expected_collection": "Asset_massing_stone_hall_ston_d3f479a",
+  "collection_found": true,
+  "object_count": 13,
+  "mesh_count": 13,
+  "light_count": 0,
+  "leaked_objects": [],
+  "total_verts": 283264,
+  "total_faces": 70816,
+  "bounds_min": [
+    -171.8451,
+    -338.6902,
+    0.0
+  ],
+  "bounds_max": [
+    -113.2672,
+    -273.7156,
+    14.51
+  ],
+  "size_m": [
+    58.5779,
+    64.9746,
+    14.51
+  ],
+  "gis_vertex_count": 12,
+  "max_gis_error_m": 0.0669,
+  "gis_errs_over_02m": [],
+  "packed_images": [
+    "STON_LobbyDirectory_PNG"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "same_normal_coplanar_total": 1175,
+  "same_normal_coplanar_top": {
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Ceilings_Lights:STON_Int_Ceiling": 265,
+    "STON_Interior_Slabs_Walls:STON_Int_VCT vs STON_Interior_Slabs_Walls:STON_Int_VCT": 175,
+    "STON_Interior_Slabs_Walls:STON_Int_Plaster vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 137,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Slabs_Walls:STON_Int_VCT": 102,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Exterior_Masonry:STON_Brick_Main": 94,
+    "STON_Interior_Slabs_Walls:STON_Int_Terrazzo vs STON_Interior_Slabs_Walls:STON_Int_Terrazzo": 90,
+    "STON_Interior_Slabs_Walls:STON_Concrete vs STON_Interior_Slabs_Walls:STON_Concrete": 66,
+    "STON_Exterior_Limestone_Trim:STON_Limestone vs STON_Exterior_Limestone_Trim:STON_Limestone": 48,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Slabs_Walls:STON_Concrete": 36,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_Roof_Mansard_And_Decks:STON_Brick_Main": 17,
+    "STON_Interior_Furniture_Labs:STON_Int_Birch vs STON_Interior_Furniture_Labs:STON_Int_Birch": 15,
+    "STON_Exterior_Windows_Frames:STON_DarkMetal vs STON_Exterior_Windows_Frames:STON_DarkMetal": 12,
+    "STON_Interior_Exhibits_Signage:STON_Int_PurdueGold vs STON_Interior_Exhibits_Signage:STON_Int_PurdueGold": 12,
+    "STON_Interior_Slabs_Walls:STON_Concrete vs STON_Interior_Slabs_Walls:STON_Int_Terrazzo": 11,
+    "STON_South_Main_Portal:STON_Limestone vs STON_South_Main_Portal:STON_Limestone": 11,
+    "STON_Interior_Slabs_Walls:STON_Int_VCT vs STON_Interior_Stairs_Elevator:STON_Int_Plaster": 8,
+    "STON_Interior_Exhibits_Signage:STON_Int_SignBlack vs STON_Interior_Exhibits_Signage:STON_Int_Walnut": 4,
+    "STON_Roof_Mansard_And_Decks:STON_GalvSteel vs STON_Roof_Mansard_And_Decks:STON_GalvSteel": 4,
+    "STON_Interior_Slabs_Walls:STON_Concrete vs STON_Interior_Stairs_Elevator:STON_Int_Plaster": 4,
+    "STON_Interior_Ceilings_Lights:STON_Int_Ceiling vs STON_Interior_Stairs_Elevator:STON_Int_Plaster": 4,
+    "STON_Interior_Slabs_Walls:STON_Int_Terrazzo vs STON_Interior_Stairs_Elevator:STON_Int_Plaster": 4,
+    "STON_Interior_Furniture_Labs:STON_Int_Whiteboard vs STON_Interior_Slabs_Walls:STON_Int_Plaster": 4,
+    "STON_Exterior_Masonry:STON_Brick_Main vs STON_South_Main_Portal:STON_Limestone": 3,
+    "STON_Interior_Furniture_Labs:STON_Int_Birch vs STON_Interior_Slabs_Walls:STON_Int_Terrazzo": 3,
+    "STON_Interior_Furniture_Labs:STON_DarkMetal vs STON_Interior_Furniture_Labs:STON_Int_Birch": 3
+  },
+  "diff_material_coplanar_total": 220,
+  "diff_material_zfight_samples": [
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        3.939,
+        0.086
+      ],
+      "center_a": [
+        -167.834,
+        -332.291,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_South_Main_Portal:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.329,
+        0.267
+      ],
+      "center_a": [
+        -137.883,
+        -331.888,
+        1.12
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "b": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "plane_dist": 0.00197,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -148.816,
+        -331.878,
+        1.027
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "b": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "plane_dist": 0.00197,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -148.816,
+        -331.878,
+        1.027
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "b": "STON_Interior_Furniture_Labs:STON_DarkMetal",
+      "plane_dist": 0.00197,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -148.816,
+        -331.878,
+        1.027
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "b": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "plane_dist": 0.00197,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -148.816,
+        -331.878,
+        1.027
+      ]
+    },
+    {
+      "a": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "b": "STON_Interior_Furniture_Labs:STON_DarkMetal",
+      "plane_dist": 0.0,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -149.516,
+        -331.891,
+        1.832
+      ]
+    },
+    {
+      "a": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "b": "STON_Interior_Furniture_Labs:STON_DarkMetal",
+      "plane_dist": 0.0,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -149.516,
+        -331.891,
+        1.312
+      ]
+    },
+    {
+      "a": "STON_Interior_Furniture_Labs:STON_DarkMetal",
+      "b": "STON_Interior_Furniture_Labs:STON_Int_Birch",
+      "plane_dist": 0.0,
+      "overlap": [
+        18.696,
+        0.406
+      ],
+      "center_a": [
+        -149.516,
+        -331.891,
+        1.222
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_South_Main_Portal:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.729,
+        0.139
+      ],
+      "center_a": [
+        -131.265,
+        -331.744,
+        1.12
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Brick_Main",
+      "b": "STON_South_Main_Portal:STON_Limestone",
+      "plane_dist": 0.0,
+      "overlap": [
+        0.329,
+        0.101
+      ],
+      "center_a": [
+        -130.245,
+        -331.722,
+        1.12
+      ]
+    },
+    {
+      "a": "STON_South_Main_Portal:STON_Limestone",
+      "b": "STON_South_Main_Portal:STON_Int_Soil",
+      "plane_dist": 0.0,
+      "overlap": [
+        1.872,
+        0.082
+      ],
+      "center_a": [
+        -131.255,
+        -331.727,
+        1.126
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.895,
+        0.063
+      ],
+      "center_a": [
+        -130.321,
+        -331.475,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 2e-05,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -128.955,
+        -327.5,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.895,
+        0.063
+      ],
+      "center_a": [
+        -130.321,
+        -331.475,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -128.959,
+        -327.5,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 2e-05,
+      "overlap": [
+        3.695,
+        0.08
+      ],
+      "center_a": [
+        -126.946,
+        -331.402,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 2e-05,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -128.955,
+        -327.5,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Exterior_Masonry:STON_Int_Plaster",
+      "b": "STON_Interior_Furniture_Labs:STON_Int_Carpet",
+      "plane_dist": 0.002,
+      "overlap": [
+        3.928,
+        0.109
+      ],
+      "center_a": [
+        -116.949,
+        -331.203,
+        1.158
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        2.695,
+        0.059
+      ],
+      "center_a": [
+        -120.498,
+        -331.262,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -119.161,
+        -327.287,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -119.157,
+        -327.287,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Concrete",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "plane_dist": 0.002,
+      "overlap": [
+        7.888,
+        0.172
+      ],
+      "center_a": [
+        -115.088,
+        -322.258,
+        0.064
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 1e-05,
+      "overlap": [
+        2.695,
+        0.059
+      ],
+      "center_a": [
+        -120.498,
+        -331.262,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        7.738,
+        0.168
+      ],
+      "center_a": [
+        -114.983,
+        -327.196,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.174,
+        0.091
+      ],
+      "center_a": [
+        -118.079,
+        -280.857,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        32.555,
+        0.708
+      ],
+      "center_a": [
+        -115.638,
+        -297.09,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Concrete",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "plane_dist": 0.00199,
+      "overlap": [
+        4.174,
+        0.091
+      ],
+      "center_a": [
+        -124.529,
+        -276.957,
+        0.064
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.174,
+        0.091
+      ],
+      "center_a": [
+        -118.079,
+        -280.857,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.174,
+        0.091
+      ],
+      "center_a": [
+        -118.166,
+        -276.82,
+        8.342
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Concrete",
+      "b": "STON_Interior_Slabs_Walls:STON_Int_Terrazzo",
+      "plane_dist": 0.002,
+      "overlap": [
+        4.033,
+        0.088
+      ],
+      "center_a": [
+        -132.584,
+        -295.439,
+        0.064
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Concrete",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.033,
+        0.088
+      ],
+      "center_a": [
+        -132.935,
+        -279.159,
+        11.39
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Concrete",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.895,
+        0.063
+      ],
+      "center_a": [
+        -131.503,
+        -277.11,
+        11.39
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        4.033,
+        0.088
+      ],
+      "center_a": [
+        -132.935,
+        -279.159,
+        4.685
+      ]
+    },
+    {
+      "a": "STON_Interior_Slabs_Walls:STON_Int_VCT",
+      "b": "STON_Interior_Ceilings_Lights:STON_Int_Ceiling",
+      "plane_dist": 0.0,
+      "overlap": [
+        2.895,
+        0.063
+      ],
+      "center_a": [
+        -131.503,
+        -277.11,
+        4.685
+      ]
+    }
+  ],
+  "glazing_checked": 454,
+  "blocked_glazing_count": 7,
+  "blocked_glazing_sample": [
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1312,
+      "mat": "STON_Glass",
+      "area": 2.952,
+      "center": [
+        -139.88,
+        -325.64,
+        2.627
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.14,
+      "hit_loc": [
+        -140.05,
+        -325.644,
+        2.627
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1340,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -159.296,
+        -321.441,
+        6.41
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.17,
+      "hit_loc": [
+        -159.3,
+        -321.241,
+        6.41
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1341,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -159.296,
+        -321.425,
+        6.41
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.154,
+      "hit_loc": [
+        -159.3,
+        -321.241,
+        6.41
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1346,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -152.997,
+        -321.304,
+        6.41
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.17,
+      "hit_loc": [
+        -153.001,
+        -321.104,
+        6.41
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1347,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -152.997,
+        -321.288,
+        6.41
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.154,
+      "hit_loc": [
+        -153.001,
+        -321.104,
+        6.41
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1352,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -146.499,
+        -321.163,
+        6.41
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.17,
+      "hit_loc": [
+        -146.503,
+        -320.963,
+        6.41
+      ]
+    },
+    {
+      "obj": "STON_Windows_Glazing",
+      "face": 1353,
+      "mat": "STON_Glass",
+      "area": 2.784,
+      "center": [
+        -146.499,
+        -321.147,
+        6.41
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.154,
+      "hit_loc": [
+        -146.503,
+        -320.963,
+        6.41
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "name": "STON_Exterior_Masonry",
+      "verts": 32784,
+      "faces": 8196,
+      "bmin": [
+        -170.657,
+        -332.802,
+        0.0
+      ],
+      "bmax": [
+        -114.429,
+        -273.849,
+        11.55
+      ]
+    },
+    {
+      "name": "STON_Exterior_Limestone_Trim",
+      "verts": 14856,
+      "faces": 3714,
+      "bmin": [
+        -171.845,
+        -333.171,
+        0.0
+      ],
+      "bmax": [
+        -113.267,
+        -273.716,
+        11.59
+      ]
+    },
+    {
+      "name": "STON_Exterior_Windows_Frames",
+      "verts": 58176,
+      "faces": 14544,
+      "bmin": [
+        -170.658,
+        -338.688,
+        0.0
+      ],
+      "bmax": [
+        -114.454,
+        -273.92,
+        10.711
+      ]
+    },
+    {
+      "name": "STON_Windows_Glazing",
+      "verts": 5424,
+      "faces": 1356,
+      "bmin": [
+        -170.44,
+        -332.571,
+        0.264
+      ],
+      "bmax": [
+        -114.674,
+        -274.076,
+        10.656
+      ]
+    },
+    {
+      "name": "STON_South_Main_Portal",
+      "verts": 4728,
+      "faces": 1182,
+      "bmin": [
+        -142.658,
+        -338.69,
+        0.0
+      ],
+      "bmax": [
+        -125.341,
+        -331.479,
+        8.05
+      ]
+    },
+    {
+      "name": "STON_Roof_Mansard_And_Decks",
+      "verts": 504,
+      "faces": 126,
+      "bmin": [
+        -171.02,
+        -333.164,
+        8.17
+      ],
+      "bmax": [
+        -114.067,
+        -273.849,
+        13.816
+      ]
+    },
+    {
+      "name": "STON_Roof_Mechanical_Equipment",
+      "verts": 1776,
+      "faces": 444,
+      "bmin": [
+        -162.638,
+        -325.606,
+        8.338
+      ],
+      "bmax": [
+        -120.593,
+        -277.582,
+        14.51
+      ]
+    },
+    {
+      "name": "STON_Interior_Slabs_Walls",
+      "verts": 16680,
+      "faces": 4170,
+      "bmin": [
+        -170.192,
+        -332.336,
+        0.008
+      ],
+      "bmax": [
+        -114.895,
+        -274.295,
+        11.515
+      ]
+    },
+    {
+      "name": "STON_Interior_Stairs_Elevator",
+      "verts": 10812,
+      "faces": 2703,
+      "bmin": [
+        -170.024,
+        -324.398,
+        0.014
+      ],
+      "bmax": [
+        -115.102,
+        -276.96,
+        12.6
+      ]
+    },
+    {
+      "name": "STON_Interior_Doors_Frames",
+      "verts": 17736,
+      "faces": 4434,
+      "bmin": [
+        -164.531,
+        -329.501,
+        1.156
+      ],
+      "bmax": [
+        -120.563,
+        -282.439,
+        10.665
+      ]
+    },
+    {
+      "name": "STON_Interior_Ceilings_Lights",
+      "verts": 13200,
+      "faces": 3300,
+      "bmin": [
+        -170.19,
+        -332.334,
+        4.214
+      ],
+      "bmax": [
+        -114.897,
+        -274.297,
+        11.1
+      ]
+    },
+    {
+      "name": "STON_Interior_Furniture_Labs",
+      "verts": 103320,
+      "faces": 25830,
+      "bmin": [
+        -170.045,
+        -332.189,
+        1.156
+      ],
+      "bmax": [
+        -115.077,
+        -276.735,
+        13.065
+      ]
+    },
+    {
+      "name": "STON_Interior_Exhibits_Signage",
+      "verts": 3268,
+      "faces": 817,
+      "bmin": [
+        -165.748,
+        -330.693,
+        1.154
+      ],
+      "bmax": [
+        -119.537,
+        -281.493,
+        11.01
+      ]
+    }
+  ]
+}

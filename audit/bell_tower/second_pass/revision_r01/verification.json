@@ -1,0 +1,27 @@
+{
+  "asset_path": "modular/buildings/bell_tower.blend",
+  "asset_sha256": "8fac2eda31435b4771b56d38753caf04f76c05d1e9e3339fde527a5ce980ad3c",
+  "collection": "Asset_bell_tower",
+  "scene": "Building_bell_tower",
+  "object_count": 1091,
+  "mesh_objects": 1079,
+  "bounds_min": [
+    -4.2547,
+    -4.2547,
+    0.0
+  ],
+  "bounds_max": [
+    4.2547,
+    4.2547,
+    48.768
+  ],
+  "size_m": [
+    8.5094,
+    8.5094,
+    48.768
+  ],
+  "cameras_or_lights_in_asset": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "portable": true
+}

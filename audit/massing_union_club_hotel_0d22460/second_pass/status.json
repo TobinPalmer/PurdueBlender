@@ -8,15 +8,31 @@
     "summary": "r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07).",
     "evidence": [
       "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json",
-      "audit/massing_union_club_hotel_0d22460/second_pass/r01/fresh_open_check.json"
+      "audit/massing_union_club_hotel_0d22460/second_pass/r01/fresh_open_check.json",
+      "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json (interior presence: none)"
     ],
     "checked_revision": "r01"
   },
-  "phase": "in_review",
+  "phase": "fixing",
   "current_revision": "r01",
   "current_asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
-  "reviews": [],
-  "best_score": null,
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+      "score": 6.55,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "failed_gates": ["reference_coverage", "no_unresolved_material_discrepancy"],
+      "type": "primary",
+      "reviewer_conversation_id": "4a30fdfa-f1ef-4e6c-a229-9a2d5d573124",
+      "result": "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json"
+    }
+  ],
+  "best_score": 6.55,
   "best_interior_score": null,
   "accepted": false,
   "confirmed": false,
@@ -26,7 +42,8 @@
   "blockers": [],
   "notes": [
     "2026-12-07 01:31 EST: the first baseline sp_render hit a harness permission-prompt timeout; it was later re-run successfully (baseline_next30/).",
-    "r01 built from the r00 baseline (716e12ab...) with modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py; frozen copy build_massing_union_club_hotel_0d22460_r01.py (+ second_pass/*_r01_{lib,partA,partB,partC}.py)."
+    "r01 built from the r00 baseline (716e12ab...) with modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py; frozen copy build_massing_union_club_hotel_0d22460_r01.py (+ second_pass/*_r01_{lib,partA,partB,partC}.py).",
+    "review_r01 (primary, 15:48Z): 6.55/10, not accepted; failed gates reference_coverage (west, north and courtyard faces have no photographs, about 70 % of facade area) and no_unresolved_material_discrepancy (S_body and middle-block east window counts, F bay position, dormer positions/form, tower parapet). r02 addresses the findings; more research for west/north/courtyard photographs is in progress."
   ],
-  "updated_at": "2026-12-07T11:50:00Z"
+  "updated_at": "2026-12-07T15:58:00Z"
 }

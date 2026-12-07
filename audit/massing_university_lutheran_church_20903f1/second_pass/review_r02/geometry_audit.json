@@ -1,0 +1,56 @@
+{
+  "asset_path": "modular/buildings/massing_university_lutheran_church_20903f1.blend",
+  "asset_sha256": "58c3825f99db96cf47af9e8f1319d31d64eef30b99f958e1fa509c691af1d9ed",
+  "scene_name": "Building_massing_university_lutheran_church_20903f1",
+  "collection_found": true,
+  "collection_name": "Asset_massing_university_lutheran_church_20903f1",
+  "collection_objects": 40,
+  "scene_objects": 40,
+  "stray_objects": [],
+  "mesh_objects": 20,
+  "light_objects": 19,
+  "bad_lights": [],
+  "total_verts": 75124,
+  "total_faces": 62468,
+  "packed_images": [
+    "ULu_Floral_Tex",
+    "ULu_StainedGlass_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -15.194,
+    -15.143,
+    -2.84
+  ],
+  "bbox_max": [
+    14.871,
+    15.466,
+    13.94
+  ],
+  "bbox_size": [
+    30.066,
+    30.609,
+    16.78
+  ],
+  "diff_mat_coplanar_overlaps": 223,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_overlap_samples": [
+    "ULu_Exterior_Shell[ULu_Brick] vs ULu_Perimeter_Drywall[ULu_Wall_Cream] @ (8.42,10.17,4.05)",
+    "ULu_Perimeter_Drywall[ULu_Wall_Cream] vs ULu_Interior_Floor1_FuelCafe[ULu_Ceiling_White] @ (11.39,-7.66,3.63)",
+    "ULu_Perimeter_Drywall[ULu_Wall_Cream] vs ULu_Interior_Floor2_Offices[ULu_Carpet_Slate] @ (11.39,-7.66,3.63)",
+    "ULu_Interior_Basement_Fellowship[ULu_Ceiling_White] vs ULu_Interior_Floor1_FuelCafe[ULu_Floor_Tile] @ (3.53,-10.42,-0.27)",
+    "ULu_Interior_Basement_Fellowship[ULu_Ceiling_White] vs ULu_Interior_Floor1_FuelCafe[ULu_Floor_Tile] @ (11.27,-7.69,-0.27)",
+    "ULu_Interior_Floor1_FuelCafe[ULu_Ceiling_White] vs ULu_Interior_Floor2_Offices[ULu_Carpet_Slate] @ (3.53,-10.42,3.53)",
+    "ULu_Interior_Floor1_FuelCafe[ULu_Ceiling_White] vs ULu_Interior_Floor2_Offices[ULu_Carpet_Slate] @ (11.27,-7.69,3.53)",
+    "ULu_Interior_Floor2_Offices[ULu_Ceiling_White] vs ULu_Interior_Floor3_Sanctuary[ULu_Sanctuary_Carpet] @ (3.53,-10.42,7.18)",
+    "ULu_Interior_Floor2_Offices[ULu_Ceiling_White] vs ULu_Interior_Floor3_Sanctuary[ULu_Sanctuary_Carpet] @ (11.27,-7.69,7.18)",
+    "ULu_Exterior_Shell[ULu_Brick] vs ULu_Perimeter_Drywall[ULu_Wall_Cream] @ (-14.31,7.75,4.05)",
+    "ULu_Interior_Basement_Fellowship[ULu_Ceiling_White] vs ULu_Interior_Floor1_FuelCafe[ULu_Floor_Tile] @ (-6.67,10.44,-0.27)",
+    "ULu_Interior_Floor1_FuelCafe[ULu_Ceiling_White] vs ULu_Interior_Floor2_Offices[ULu_Carpet_Slate] @ (-6.67,10.44,3.53)",
+    "ULu_Interior_Floor2_Offices[ULu_Ceiling_White] vs ULu_Interior_Floor3_Sanctuary[ULu_Sanctuary_Carpet] @ (-6.67,10.44,7.18)",
+    "ULu_Exterior_Shell[ULu_Brick] vs ULu_Perimeter_Drywall[ULu_Wall_Cream] @ (-13.99,6.84,4.05)",
+    "ULu_Exterior_Shell[ULu_Dark_Bronze] vs ULu_Perimeter_Drywall[ULu_Wall_Cream] @ (-13.99,6.84,1.44)"
+  ],
+  "same_overlap_samples": []
+}

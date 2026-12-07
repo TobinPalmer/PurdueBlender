@@ -1,0 +1,26 @@
+# Winthrop E. Stone Hall (STON) — Second-Pass Revision `r02` Change Log
+
+- **Building ID:** `massing_stone_hall_ston_d3f479a`
+- **Asset path:** `modular/buildings/massing_stone_hall_ston_d3f479a.blend`
+- **Asset SHA-256:** `042df5d538cc10c26935f1383184a979039b4d6b0d3460f1c91d96fdc9686c96`
+- **Collection:** `Asset_massing_stone_hall_ston_d3f479a` (13 organized mesh objects, 193,448 vertices, 48,362 faces, 100% portable procedural PBR materials, zero external dependencies)
+- **Builder:** `modular/buildings/build_massing_stone_hall_ston_d3f479a_second_pass.py`
+- **Baseline backup:** `audit/massing_stone_hall_ston_d3f479a/second_pass/baseline/massing_stone_hall_ston_d3f479a_baseline.blend` (`sha256: 8d1be2d9528bc66e8f81931f0c7ff5606d26830956f7a7395f89780118d09127`)
+
+## Summary of Exterior Upgrades (Baseline -> `r01` -> `r02`)
+1. **Verified 12-Vertex GIS Footprint & Orientation Preserved**: Exact campus world coordinates anchored at GIS `v10 = (-170.251, -332.802, 0.0)`, rotated `+1.246 deg` CCW matching Purdue GIS FID 240 and the exact `EPSG:3857` IndianaMap aerial overlay (`indianamap_exact_gis_overlay.png`).
+2. **Exact Verified Bay Rhythm & True Punched Masonry Openings**:
+   - **South Facade (55.835 m)**: Exact 15 bays (`9 west + 3-bay limestone Main Portal + 3 east`), offset east of center (`u = 36.20 m`), matching `ARCH-1372`, `ARCH-1373`, `ARCH-1374`, `ARCH-1376`, and `aerial_closeup.png`.
+   - **East Facade (55.294 m)**: Exact 16 bays (`2 south + Bay 3 full-height limestone stairwell curtain-wall entrance with twin vertical sconces + 13 north`), matching `ARCH-1371` and `ARCH-1372`.
+   - **North Facade of East Wing (17.820 m) & West Facade of South Wing (18.685 m)**: 5 bays each centered on full-height limestone stairwell exits aligned with the central corridors (per `ARCH-1371` & Purdue BEP 3-stairwell exit plan).
+   - **West Annex (12.80 x 31.30 m) & Inner L-Crook**: Flat gray roof (`11.45 m`) with north mechanical penthouse, pipe spine, 3 North bays, 8 West bays, and recessed **Back Loading Dock** (overhead sectional roll-up door, service door, concrete dock/steps, canopy, safety bollards per Purdue BEP & aerial), plus dark charcoal EPDM inner L-crook roof (`8.45 m`).
+3. **Signature Walter Scholer Architecture**:
+   - Continuous 2-story pale Indiana limestone window surrounds enclosing Floor 1 & Floor 2 aluminum 2-pane hopper + upper sash windows, recessed darker soldier-bond brick spandrel panels with horizontal brushed-aluminum HVAC louvers (`ARCH-1376`), basement plinth windows, water table, double-profile horizontal belt course (`ARCH-1374`), Floor 3 square limestone-framed windows, and multi-stepped overhanging cornice.
+   - Monumental 3-bay South Main Portal with 17-rib 3D fluted limestone spandrels, true diagonal 3D zigzag chevron molding, smooth arched relief wreath crest & banner, recessed glazed vestibule & double aluminum-glass doors, raised limestone terrace, split steps, chunky square-pier limestone balustrades, smooth continuous stainless handrails, bronze sconces, and Purdue monument sign.
+   - Warm terracotta-brown clay-tile hipped mansard roof skirt (`11.55 -> 13.716 m` matching GIS `Extrution=45 ft`), smooth continuous hip ridge caps, recessed flat gray membrane roof deck (`13.30 m`), and rooftop HVAC units/curbs mapped directly from `aerial_closeup.png`.
+
+## Summary of Complete Walkable Multi-Floor Interior (`r01` -> `r02`)
+1. **Strict Exterior-Interior Alignment (Zero Clipping)**: All floor slabs (`F01=1.152 m`, `F02=4.810 m`, `F03=8.467 m`, `F04=11.515 m`) match Purdue GIS attributes and have clean rectangular cutouts for all 3 multi-flight stairwells and the central elevator shaft. Every interior partition aligns exclusively to solid brick pier centerlines; all corridor doors swing cleanly into rooms with zero hallway obstruction; exterior walls feature interior painted plaster linings (`ARCH-1375`).
+2. **Floor 1**: Main Glazed Vestibule & Terrazzo Lobby (brass divider strips, limestone wainscot w/ walnut trim, Purdue directory, potted planters, benches, vitrine, stainless elevator), **STON 122 Public Student Lounge / Reading Room** (modeled after `ARCH-1375` with continuous birch under-window shelving, stocked open-front birch bookcases, study tables, grounded lounge armchairs, circulation desk), **STON 110 HHS Dean's Suite**, **PCRC Clinical Exam Suites (137-151)**, **PCRC Metabolic Kitchen (136/140)** (stainless islands with 6-burner iron ranges, recessed prep sinks/faucets, baffle-filter range hoods, commercial double-door fridges), and Anthropology Labs (153-154).
+3. **Floor 2**: **STON 215 & STON 217 Academic Classrooms** (podiums, whiteboards, projection screens, ceiling projectors, rows of tables & chairs), **STON 232 Seminar Room**, Nutrition Science & Sensory Testing Labs (**STON 218, 226, 229, 231** with black epoxy benches, fume hoods, sensory booths), Nutrition Science Offices, and illuminated glass-fronted **"Mediums"** Anthropology corridor display vitrines.
+4. **Floor 3 & Attic**: **STON 301 Department of Anthropology Main Office**, **STON 347A Interdisciplinary Studies**, pier-aligned furnished Faculty Offices, Graduate Anthropology Workrooms, **"Field Sights"** rotating 3rd-floor corridor art/photo gallery, and Floor 4 Attic HVAC mechanical deck.

@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "7791fd99fda6ed73de2fc20b5b782dc1363847c5e6e43e1481e4774145353556",
+  "collection": "Asset_beering_hall",
+  "object_count": 19,
+  "mesh_objects": 18,
+  "bounds_min": [
+    -37.46412658691406,
+    -35.23875427246094,
+    -0.28999999165534973
+  ],
+  "bounds_max": [
+    38.809783935546875,
+    42.77656555175781,
+    36.150001525878906
+  ],
+  "size_m": [
+    76.27391052246094,
+    78.01531982421875,
+    36.44000244140625
+  ],
+  "blender": "5.3.0"
+}

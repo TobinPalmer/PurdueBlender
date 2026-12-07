@@ -1,0 +1,1873 @@
+{
+  "asset_path": "modular/buildings/beering_hall.blend",
+  "asset_sha256": "7791fd99fda6ed73de2fc20b5b782dc1363847c5e6e43e1481e4774145353556",
+  "scene_name": "Building_beering_hall",
+  "expected_collection_exists": true,
+  "collection_name": "Asset_beering_hall",
+  "total_objects_in_file": 26,
+  "objects_in_collection": 19,
+  "objects_outside_collection": [
+    "Beering_Preview_Camera",
+    "Beering_Preview_Fill",
+    "Beering_Preview_Ground",
+    "Beering_Preview_Key",
+    "Beering_Preview_Rim",
+    "Beering_Review_Camera",
+    "Beering_Review_Sun"
+  ],
+  "cameras_in_asset": [
+    "Beering_Preview_Camera",
+    "Beering_Review_Camera"
+  ],
+  "lights_in_asset": [
+    "Beering_Preview_Fill",
+    "Beering_Preview_Key",
+    "Beering_Preview_Rim",
+    "Beering_Review_Sun"
+  ],
+  "total_verts": 197084,
+  "total_faces": 111490,
+  "bounds_min": [
+    -37.4641,
+    -35.2388,
+    -0.29
+  ],
+  "bounds_max": [
+    38.8098,
+    42.7766,
+    36.15
+  ],
+  "size_m": [
+    76.2739,
+    78.0153,
+    36.44
+  ],
+  "gis_local_bounds_x": [
+    -36.503,
+    38.732
+  ],
+  "gis_local_bounds_y": [
+    -33.925,
+    41.404
+  ],
+  "gis_vertex_to_model_dist_max_m": 0.637,
+  "gis_vertex_to_model_dist_mean_m": 0.226,
+  "gis_vertex_dists_over_0_5m": [
+    0.504,
+    0.516,
+    0.637
+  ],
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "material_count": 38,
+  "materials": {
+    "Beering Preview Ground": {
+      "use_nodes": true,
+      "base_color": [
+        0.12,
+        0.16,
+        0.2,
+        1.0
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Brick_Accent": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Brick_Main": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.84,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Bronze_Frame": {
+      "use_nodes": true,
+      "base_color": [
+        0.065,
+        0.06,
+        0.058,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.55,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Eave_Dark": {
+      "use_nodes": true,
+      "base_color": [
+        0.1,
+        0.085,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.55,
+      "metallic": 0.25,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Glass_Clear": {
+      "use_nodes": true
+    },
+    "BRNG_Glass_Exterior": {
+      "use_nodes": true
+    },
+    "BRNG_Gutter_White": {
+      "use_nodes": true,
+      "base_color": [
+        0.86,
+        0.85,
+        0.82,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.15,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Carpet_Aud": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Carpet_Office": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Carpet_Rotunda": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Ceiling_Grid": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Concrete": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Fabric_Chair": {
+      "use_nodes": true,
+      "base_color": [
+        0.16,
+        0.19,
+        0.24,
+        1.0
+      ],
+      "roughness": 0.85,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Fabric_Gold": {
+      "use_nodes": true,
+      "base_color": [
+        0.52,
+        0.42,
+        0.2,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Leather": {
+      "use_nodes": true,
+      "base_color": [
+        0.12,
+        0.09,
+        0.07,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Light_Panel": {
+      "use_nodes": true
+    },
+    "BRNG_Int_Light_Warm": {
+      "use_nodes": true
+    },
+    "BRNG_Int_ProjScreen": {
+      "use_nodes": true,
+      "base_color": [
+        0.9,
+        0.91,
+        0.92,
+        1.0
+      ],
+      "roughness": 0.65,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Restroom_Tile": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.3,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Stainless": {
+      "use_nodes": true,
+      "base_color": [
+        0.72,
+        0.73,
+        0.75,
+        1.0
+      ],
+      "roughness": 0.26,
+      "metallic": 0.88,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Terrazzo": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.22,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Terrazzo_Accent": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.24,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Wall_Accent": {
+      "use_nodes": true,
+      "base_color": [
+        0.72,
+        0.68,
+        0.61,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Wall_Plaster": {
+      "use_nodes": true,
+      "base_color": [
+        0.86,
+        0.84,
+        0.8,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Whiteboard": {
+      "use_nodes": true,
+      "base_color": [
+        0.94,
+        0.95,
+        0.95,
+        1.0
+      ],
+      "roughness": 0.14,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Wood_Cherry": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Int_Wood_Oak": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Lantern_Diffuser": {
+      "use_nodes": true
+    },
+    "BRNG_Limestone_Rough": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.78,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Limestone_Smooth": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Precast_Penthouse": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.58,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Purdue_Gold": {
+      "use_nodes": true,
+      "base_color": [
+        0.76,
+        0.6,
+        0.24,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.82,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Roof_Membrane": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.86,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Roof_Tile": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.68,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Rotunda_White": {
+      "use_nodes": true,
+      "base_color": "LINKED",
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Sign_Dark": {
+      "use_nodes": true,
+      "base_color": [
+        0.04,
+        0.04,
+        0.045,
+        1.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.2,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    },
+    "BRNG_Spandrel_Dark": {
+      "use_nodes": true,
+      "base_color": [
+        0.035,
+        0.045,
+        0.055,
+        1.0
+      ],
+      "roughness": 0.08,
+      "metallic": 0.25,
+      "emission_strength": 0.0,
+      "transmission": 0.0,
+      "alpha": 1.0
+    }
+  },
+  "material_face_counts": {
+    "BRNG_Bronze_Frame": 37832,
+    "BRNG_Int_Wood_Oak": 16650,
+    "BRNG_Int_Fabric_Chair": 13224,
+    "BRNG_Int_Wall_Plaster": 11234,
+    "BRNG_Brick_Main": 6725,
+    "BRNG_Limestone_Rough": 4492,
+    "BRNG_Int_Stainless": 3426,
+    "BRNG_Int_Light_Panel": 2430,
+    "BRNG_Int_Concrete": 2208,
+    "BRNG_Limestone_Smooth": 1586,
+    "BRNG_Eave_Dark": 1524,
+    "BRNG_Int_Wood_Cherry": 1304,
+    "BRNG_Int_Wall_Accent": 1242,
+    "BRNG_Int_Light_Warm": 1000,
+    "BRNG_Rotunda_White": 920,
+    "BRNG_Int_Carpet_Aud": 869,
+    "BRNG_Brick_Accent": 612,
+    "BRNG_Int_Carpet_Office": 551,
+    "BRNG_Purdue_Gold": 540,
+    "BRNG_Int_Leather": 528,
+    "BRNG_Glass_Exterior": 487,
+    "BRNG_Int_Whiteboard": 462,
+    "BRNG_Int_Ceiling_Grid": 390,
+    "BRNG_Int_Fabric_Gold": 240,
+    "BRNG_Int_Terrazzo": 210,
+    "BRNG_Glass_Clear": 201,
+    "BRNG_Precast_Penthouse": 154,
+    "BRNG_Roof_Membrane": 139,
+    "BRNG_Spandrel_Dark": 96,
+    "BRNG_Gutter_White": 72,
+    "BRNG_Int_Carpet_Rotunda": 50,
+    "BRNG_Lantern_Diffuser": 24,
+    "BRNG_Roof_Tile": 20,
+    "BRNG_Sign_Dark": 18,
+    "BRNG_Int_Terrazzo_Accent": 12,
+    "BRNG_Int_ProjScreen": 12,
+    "BRNG_Int_Restroom_Tile": 6
+  },
+  "coplanar_diff_mat_overlap_pairs": {
+    "BRNG_Brick_Main <-> BRNG_Bronze_Frame": 2313,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Wood_Oak": 1677,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Wall_Plaster": 1491,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Wall_Plaster": 630,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Carpet_Office": 582,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Rough": 561,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wood_Oak": 461,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wall_Accent": 444,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Light_Panel": 388,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Wood_Oak": 374,
+    "BRNG_Bronze_Frame <-> BRNG_Rotunda_White": 272,
+    "BRNG_Int_Wall_Accent <-> BRNG_Int_Wood_Oak": 254,
+    "BRNG_Brick_Main <-> BRNG_Limestone_Smooth": 220,
+    "BRNG_Brick_Main <-> BRNG_Eave_Dark": 201,
+    "BRNG_Int_Terrazzo <-> BRNG_Int_Wall_Plaster": 155,
+    "BRNG_Brick_Main <-> BRNG_Roof_Membrane": 140,
+    "BRNG_Int_Wood_Oak <-> BRNG_Limestone_Smooth": 81,
+    "BRNG_Brick_Main <-> BRNG_Int_Terrazzo": 78,
+    "BRNG_Bronze_Frame <-> BRNG_Limestone_Rough": 74,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wood_Cherry": 70,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Terrazzo": 66,
+    "BRNG_Brick_Main <-> BRNG_Spandrel_Dark": 66,
+    "BRNG_Limestone_Rough <-> BRNG_Limestone_Smooth": 64,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Light_Warm": 58,
+    "BRNG_Int_Stainless <-> BRNG_Int_Terrazzo": 56,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Stainless": 56,
+    "BRNG_Brick_Main <-> BRNG_Int_Wood_Cherry": 47,
+    "BRNG_Bronze_Frame <-> BRNG_Precast_Penthouse": 44,
+    "BRNG_Brick_Accent <-> BRNG_Limestone_Rough": 36,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Wood_Cherry": 36,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Terrazzo": 35,
+    "BRNG_Int_Terrazzo <-> BRNG_Int_Wood_Oak": 32,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Wall_Plaster": 29,
+    "BRNG_Brick_Main <-> BRNG_Rotunda_White": 28,
+    "BRNG_Bronze_Frame <-> BRNG_Limestone_Smooth": 26,
+    "BRNG_Int_Terrazzo_Accent <-> BRNG_Int_Wall_Plaster": 24,
+    "BRNG_Brick_Main <-> BRNG_Gutter_White": 24,
+    "BRNG_Int_Whiteboard <-> BRNG_Int_Wood_Oak": 24,
+    "BRNG_Int_Carpet_Office <-> BRNG_Precast_Penthouse": 23,
+    "BRNG_Precast_Penthouse <-> BRNG_Roof_Membrane": 23,
+    "BRNG_Gutter_White <-> BRNG_Precast_Penthouse": 23,
+    "BRNG_Bronze_Frame <-> BRNG_Spandrel_Dark": 22,
+    "BRNG_Bronze_Frame <-> BRNG_Glass_Clear": 21,
+    "BRNG_Int_Light_Panel <-> BRNG_Int_Wall_Plaster": 21,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Limestone_Smooth": 20,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Ceiling_Grid": 18,
+    "BRNG_Int_Wall_Plaster <-> BRNG_Int_Whiteboard": 18,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Terrazzo": 15,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Carpet_Rotunda": 12,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Wood_Cherry": 11,
+    "BRNG_Int_Terrazzo <-> BRNG_Limestone_Smooth": 10,
+    "BRNG_Int_Concrete <-> BRNG_Int_Terrazzo": 10,
+    "BRNG_Brick_Main <-> BRNG_Int_Ceiling_Grid": 10,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wood_Oak": 8,
+    "BRNG_Bronze_Frame <-> BRNG_Lantern_Diffuser": 8,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Int_Wall_Accent": 8,
+    "BRNG_Int_Ceiling_Grid <-> BRNG_Limestone_Smooth": 8,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Terrazzo": 7,
+    "BRNG_Bronze_Frame <-> BRNG_Sign_Dark": 6,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Terrazzo_Accent": 6,
+    "BRNG_Purdue_Gold <-> BRNG_Sign_Dark": 6,
+    "BRNG_Brick_Main <-> BRNG_Int_Wall_Plaster": 6,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Concrete": 6,
+    "BRNG_Brick_Main <-> BRNG_Sign_Dark": 5,
+    "BRNG_Brick_Main <-> BRNG_Int_Carpet_Office": 5,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Terrazzo_Accent": 4,
+    "BRNG_Brick_Main <-> BRNG_Int_Wall_Accent": 4,
+    "BRNG_Brick_Main <-> BRNG_Precast_Penthouse": 4,
+    "BRNG_Limestone_Smooth <-> BRNG_Roof_Membrane": 3,
+    "BRNG_Int_Terrazzo <-> BRNG_Int_Terrazzo_Accent": 2,
+    "BRNG_Bronze_Frame <-> BRNG_Roof_Membrane": 2,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Int_Wood_Cherry": 2,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Ceiling_Grid": 2,
+    "BRNG_Int_Terrazzo <-> BRNG_Int_Wall_Accent": 2,
+    "BRNG_Bronze_Frame <-> BRNG_Int_ProjScreen": 2,
+    "BRNG_Int_Terrazzo <-> BRNG_Purdue_Gold": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Terrazzo": 1,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Restroom_Tile": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Terrazzo_Accent": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Wood_Oak": 1,
+    "BRNG_Int_Carpet_Aud <-> BRNG_Int_Wall_Plaster": 1,
+    "BRNG_Int_Restroom_Tile <-> BRNG_Int_Wall_Plaster": 1,
+    "BRNG_Brick_Main <-> BRNG_Int_Concrete": 1,
+    "BRNG_Int_Terrazzo <-> BRNG_Precast_Penthouse": 1,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Int_Ceiling_Grid": 1,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Int_Terrazzo": 1,
+    "BRNG_Int_Carpet_Office <-> BRNG_Int_Carpet_Rotunda": 1,
+    "BRNG_Int_Carpet_Rotunda <-> BRNG_Limestone_Smooth": 1,
+    "BRNG_Int_Stainless <-> BRNG_Roof_Membrane": 1,
+    "BRNG_Roof_Membrane <-> BRNG_Rotunda_White": 1,
+    "BRNG_Bronze_Frame <-> BRNG_Int_Light_Panel": 1,
+    "BRNG_Int_Wood_Cherry <-> BRNG_Int_Wood_Oak": 1
+  },
+  "coplanar_overlap_samples": [
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.282,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.5,
+        40.03,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.801,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.5,
+        40.03,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.014,
+      "same_facing": true,
+      "overlap_approx_m2": 0.617,
+      "center": [
+        -36.5,
+        40.03,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.202,
+      "same_facing": true,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.49,
+        38.12,
+        11.99
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.056,
+      "same_facing": false,
+      "overlap_approx_m2": 0.34,
+      "center": [
+        -36.49,
+        38.12,
+        11.99
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.323,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.49,
+        36.62,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.082,
+      "same_facing": true,
+      "overlap_approx_m2": 0.409,
+      "center": [
+        -36.49,
+        36.62,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.185,
+      "same_facing": true,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.48,
+        35.12,
+        11.99
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.18,
+      "same_facing": true,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.48,
+        35.12,
+        11.99
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.05,
+      "same_facing": false,
+      "overlap_approx_m2": 0.34,
+      "center": [
+        -36.48,
+        35.12,
+        11.99
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.7,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.47,
+        33.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.003,
+      "same_facing": true,
+      "overlap_approx_m2": 0.409,
+      "center": [
+        -36.47,
+        33.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.263,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.46,
+        32.13,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.252,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.46,
+        32.13,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.044,
+      "same_facing": true,
+      "overlap_approx_m2": 0.34,
+      "center": [
+        -36.46,
+        32.13,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.201,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.46,
+        30.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.197,
+      "same_facing": false,
+      "overlap_approx_m2": 0.023,
+      "center": [
+        -36.46,
+        30.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.001,
+      "same_facing": true,
+      "overlap_approx_m2": 0.409,
+      "center": [
+        -36.46,
+        30.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.152,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.45,
+        29.13,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.039,
+      "same_facing": true,
+      "overlap_approx_m2": 0.34,
+      "center": [
+        -36.45,
+        29.13,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.585,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.44,
+        27.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.174,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.44,
+        27.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.003,
+      "same_facing": true,
+      "overlap_approx_m2": 0.409,
+      "center": [
+        -36.44,
+        27.63,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Eave_Dark"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestWing"
+      ],
+      "plane_dist_mm": 0.208,
+      "same_facing": false,
+      "overlap_approx_m2": 0.031,
+      "center": [
+        -36.43,
+        26.14,
+        11.98
+      ]
+    },
+    {
+      "mats": [
+        "BRNG_Brick_Main",
+        "BRNG_Roof_Membrane"
+      ],
+      "objs": [
+        "BRNG_Ext_WestWing",
+        "BRNG_Ext_WestRoof"
+      ],
+      "plane_dist_mm": 0.038,
+      "same_facing": true,
+      "overlap_approx_m2": 0.34,
+      "center": [
+        -36.43,
+        26.14,
+        11.98
+      ]
+    }
+  ],
+  "glass_faces_checked": 688,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": [],
+  "objects": [
+    {
+      "name": "AssetRoot_beering_hall",
+      "type": "EMPTY",
+      "parent": null,
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "BRNG_Ext_WestWing",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 22160,
+      "faces": 10588,
+      "bounds_min": [
+        -37.459,
+        -35.239,
+        0.0
+      ],
+      "bounds_max": [
+        -5.759,
+        42.777,
+        12.59
+      ],
+      "materials": [
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Exterior",
+        "BRNG_Limestone_Rough",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Brick_Accent",
+        "BRNG_Eave_Dark",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Stainless",
+        "BRNG_Lantern_Diffuser",
+        "BRNG_Sign_Dark",
+        "BRNG_Purdue_Gold"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_WestRoof",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 56,
+      "faces": 30,
+      "bounds_min": [
+        -37.464,
+        -34.878,
+        12.3
+      ],
+      "bounds_max": [
+        -5.754,
+        42.369,
+        16.7
+      ],
+      "materials": [
+        "BRNG_Roof_Tile",
+        "BRNG_Roof_Membrane",
+        "BRNG_Bronze_Frame"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Semicircle",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 3506,
+      "faces": 1965,
+      "bounds_min": [
+        -7.002,
+        -33.453,
+        0.0
+      ],
+      "bounds_max": [
+        11.05,
+        -5.079,
+        10.95
+      ],
+      "materials": [
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Exterior",
+        "BRNG_Limestone_Rough",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Roof_Membrane"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_CourtyardConn",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 332,
+      "faces": 183,
+      "bounds_min": [
+        -6.9,
+        -5.825,
+        0.0
+      ],
+      "bounds_max": [
+        5.846,
+        4.125,
+        10.95
+      ],
+      "materials": [
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Stainless",
+        "BRNG_Limestone_Rough",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Roof_Membrane"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_CentralTower",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 8536,
+      "faces": 3610,
+      "bounds_min": [
+        -26.51,
+        3.769,
+        12.53
+      ],
+      "bounds_max": [
+        -7.97,
+        22.407,
+        36.15
+      ],
+      "materials": [
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Exterior",
+        "BRNG_Limestone_Rough",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Eave_Dark",
+        "BRNG_Int_Stainless",
+        "BRNG_Rotunda_White",
+        "BRNG_Roof_Tile"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_OfficeBar",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 31200,
+      "faces": 13739,
+      "bounds_min": [
+        -8.115,
+        3.869,
+        0.0
+      ],
+      "bounds_max": [
+        37.807,
+        22.818,
+        29.17
+      ],
+      "materials": [
+        "BRNG_Bronze_Frame",
+        "BRNG_Spandrel_Dark",
+        "BRNG_Limestone_Rough",
+        "BRNG_Brick_Accent",
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Glass_Exterior",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Roof_Membrane",
+        "BRNG_Gutter_White"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Penthouse7",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 1810,
+      "faces": 845,
+      "bounds_min": [
+        -8.115,
+        4.309,
+        24.69
+      ],
+      "bounds_max": [
+        29.459,
+        22.949,
+        30.97
+      ],
+      "materials": [
+        "BRNG_Roof_Membrane",
+        "BRNG_Eave_Dark",
+        "BRNG_Precast_Penthouse",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Exterior",
+        "BRNG_Gutter_White",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Roof_Tile",
+        "BRNG_Brick_Main"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_Rotunda",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 1476,
+      "faces": 1283,
+      "bounds_min": [
+        28.667,
+        3.829,
+        24.82
+      ],
+      "bounds_max": [
+        38.047,
+        13.209,
+        29.27
+      ],
+      "materials": [
+        "BRNG_Rotunda_White",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Clear",
+        "BRNG_Roof_Membrane"
+      ]
+    },
+    {
+      "name": "BRNG_Ext_NETower",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 1320,
+      "faces": 618,
+      "bounds_min": [
+        29.086,
+        15.847,
+        0.0
+      ],
+      "bounds_max": [
+        38.81,
+        22.676,
+        31.65
+      ],
+      "materials": [
+        "BRNG_Brick_Main",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Glass_Exterior",
+        "BRNG_Limestone_Rough",
+        "BRNG_Eave_Dark",
+        "BRNG_Int_Stainless",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Roof_Membrane",
+        "BRNG_Rotunda_White"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor1",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 27668,
+      "faces": 17504,
+      "bounds_min": [
+        -36.107,
+        -33.781,
+        -0.29
+      ],
+      "bounds_max": [
+        37.307,
+        41.205,
+        3.93
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Terrazzo_Accent",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Int_Stainless",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Wall_Accent",
+        "BRNG_Brick_Main",
+        "BRNG_Limestone_Smooth",
+        "BRNG_Sign_Dark",
+        "BRNG_Int_Carpet_Aud",
+        "BRNG_Int_Fabric_Gold",
+        "BRNG_Int_Restroom_Tile",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor2",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 23096,
+      "faces": 14534,
+      "bounds_min": [
+        -36.107,
+        -33.781,
+        3.93
+      ],
+      "bounds_max": [
+        37.307,
+        41.205,
+        8.06
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Int_Stainless",
+        "BRNG_Glass_Clear",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_BRNG2280_Auditorium",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 7440,
+      "faces": 5944,
+      "bounds_min": [
+        -8.076,
+        -32.736,
+        3.93
+      ],
+      "bounds_max": [
+        10.053,
+        -5.426,
+        10.0
+      ],
+      "materials": [
+        "BRNG_Int_Carpet_Aud",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Int_Wall_Accent",
+        "BRNG_Int_Stainless",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_ProjScreen",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Wood_Cherry",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Light_Panel"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor3",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 25548,
+      "faces": 16099,
+      "bounds_min": [
+        -36.107,
+        -33.781,
+        8.04
+      ],
+      "bounds_max": [
+        37.307,
+        41.205,
+        12.18
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Int_Stainless",
+        "BRNG_Glass_Clear",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor4",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 11136,
+      "faces": 5876,
+      "bounds_min": [
+        -26.011,
+        4.269,
+        12.19
+      ],
+      "bounds_max": [
+        37.307,
+        22.098,
+        16.33
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Stainless",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor5",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 11136,
+      "faces": 5876,
+      "bounds_min": [
+        -26.011,
+        4.269,
+        16.33
+      ],
+      "bounds_max": [
+        37.307,
+        22.098,
+        20.48
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Stainless",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor6",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 11128,
+      "faces": 5870,
+      "bounds_min": [
+        -26.011,
+        4.269,
+        20.48
+      ],
+      "bounds_max": [
+        37.307,
+        22.098,
+        24.53
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Stainless",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Int_Fabric_Chair",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Whiteboard",
+        "BRNG_Int_Wood_Cherry"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Floor7_Vision21",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 6000,
+      "faces": 4274,
+      "bounds_min": [
+        -25.508,
+        4.409,
+        24.53
+      ],
+      "bounds_max": [
+        37.463,
+        22.08,
+        28.55
+      ],
+      "materials": [
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Ceiling_Grid",
+        "BRNG_Int_Wall_Plaster",
+        "BRNG_Bronze_Frame",
+        "BRNG_Int_Stainless",
+        "BRNG_Purdue_Gold",
+        "BRNG_Int_Light_Panel",
+        "BRNG_Int_Carpet_Office",
+        "BRNG_Int_Light_Warm",
+        "BRNG_Int_Wood_Cherry",
+        "BRNG_Glass_Clear",
+        "BRNG_Int_Leather",
+        "BRNG_Int_Carpet_Rotunda",
+        "BRNG_Int_Wood_Oak",
+        "BRNG_Int_Wall_Accent"
+      ]
+    },
+    {
+      "name": "BRNG_Int_Stairwells",
+      "type": "MESH",
+      "parent": "AssetRoot_beering_hall",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verts": 3536,
+      "faces": 2652,
+      "bounds_min": [
+        -15.405,
+        -31.726,
+        -0.29
+      ],
+      "bounds_max": [
+        38.117,
+        40.54,
+        25.83
+      ],
+      "materials": [
+        "BRNG_Int_Concrete",
+        "BRNG_Int_Stainless",
+        "BRNG_Int_Terrazzo",
+        "BRNG_Int_Light_Panel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "asset_path": "modular\\buildings\\purdue_memorial_union.blend",
+  "asset_sha256": "6f342df15ff5d0ab40af64dd20a6fd61cd372645a95156be31ed005f9e062aef",
+  "scene_name": "Building_purdue_memorial_union",
+  "collection_name": "Asset_purdue_memorial_union",
+  "objects_in_collection": 169,
+  "objects_outside_collection": 0,
+  "lights": 44,
+  "cameras": 0,
+  "texts": 0,
+  "images": 0,
+  "libraries": 0,
+  "total_verts": 199218,
+  "total_faces": 151883,
+  "bounds_min": [
+    -41.75,
+    -48.6,
+    -0.2
+  ],
+  "bounds_max": [
+    60.45,
+    62.82,
+    20.88
+  ],
+  "gis": {
+    "n_gis_verts": 263,
+    "gis_max_dist_m": 2.344,
+    "gis_mean_dist_m": 0.128,
+    "top_10_worst": [
+      [
+        2.344,
+        44,
+        -37.18,
+        22.37
+      ],
+      [
+        2.328,
+        32,
+        -37.48,
+        16.17
+      ],
+      [
+        2.023,
+        31,
+        -37.48,
+        15.86
+      ],
+      [
+        2.023,
+        30,
+        -37.18,
+        15.86
+      ],
+      [
+        1.254,
+        159,
+        19.27,
+        -14.21
+      ],
+      [
+        1.252,
+        160,
+        19.27,
+        -17.72
+      ],
+      [
+        1.187,
+        103,
+        18.35,
+        53.11
+      ],
+      [
+        0.954,
+        190,
+        55.32,
+        -37.51
+      ],
+      [
+        0.854,
+        34,
+        -39.16,
+        15.86
+      ],
+      [
+        0.854,
+        33,
+        -39.16,
+        16.17
+      ]
+    ]
+  },
+  "zfighting": {
+    "same_facing_zfighting_total": 0,
+    "top_pairs": {},
+    "samples": {}
+  }
+}

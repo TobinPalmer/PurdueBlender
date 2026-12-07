@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_schleman_hall_schm_ad4b05b/second_pass/baseline/massing_schleman_hall_schm_ad4b05b_baseline.blend",
+  "asset_sha256": "abc68cec386dcad15982cbd0326c456d7fdd32c1f1f2e5cbc584f901ae8c0373",
+  "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
+  "object_count": 1,
+  "mesh_objects": 1,
+  "bounds_min": [
+    -141.88619995117188,
+    -204.37554931640625,
+    -2.8000001907348633
+  ],
+  "bounds_max": [
+    -114.4636001586914,
+    -149.15426635742188,
+    12.8100004196167
+  ],
+  "size_m": [
+    27.42259979248047,
+    55.221282958984375,
+    15.610000610351562
+  ],
+  "blender": "5.3.0"
+}

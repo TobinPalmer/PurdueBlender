@@ -1,0 +1,28 @@
+{
+  "asset_path": "modular/buildings/krannert_building.blend",
+  "asset_sha256": "fda92e511c7b306489aaffb12f8abe54e70528edf95d31c0030ac071f62232bf",
+  "scene": "Building_krannert_building",
+  "collection": "Asset_krannert_building",
+  "total_objects": 433,
+  "mesh_objects": 432,
+  "stray_objects_outside_collection": 0,
+  "cameras_in_file": 0,
+  "lights_in_file": 0,
+  "bounds_min": [
+    -38.53,
+    -25.4,
+    -0.2
+  ],
+  "bounds_max": [
+    40.94,
+    24.4,
+    37.0
+  ],
+  "size_m": [
+    79.47,
+    49.8,
+    37.2
+  ],
+  "unpacked_external_images": [],
+  "blender": "5.3.0"
+}
