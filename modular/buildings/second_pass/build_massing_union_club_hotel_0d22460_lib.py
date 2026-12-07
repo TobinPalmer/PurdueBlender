@@ -64,12 +64,10 @@ def mat_slate(name, scale_w=0.30, row=0.21):
     for pos, col in stops[2:]:
         e = els.new(pos); e.color = (*col, 1)
     nt.links.new(bt.outputs['Color'], ramp.inputs['Fac'])
-    mix = nt.nodes.new('ShaderNodeMix')
-    mix.data_type = 'RGBA'
-    mix.inputs['B'].default_value = (0.035, 0.032, 0.035, 1)
-    nt.links.new(bt.outputs['Fac'], mix.inputs['Factor'])
-    nt.links.new(ramp.outputs['Color'], mix.inputs['A'])
-    nt.links.new(mix.outputs['Result'], p.inputs['Base Color'])
+    # r02: Mix sockets picked by identifier; the r01 by-name links ('A', 'Result') bind the float
+    # sockets, which are unavailable in RGBA mode, so the slate colour never reached Base Color.
+    col = _mix_rgb(nt, bt.outputs['Fac'], ramp.outputs['Color'], (0.035, 0.032, 0.035))
+    nt.links.new(col, p.inputs['Base Color'])
     m.diffuse_color = (0.12, 0.11, 0.13, 1)
     return m
 
@@ -78,6 +76,7 @@ def setup_materials(A):
     p = A.prefix
     A.mats.update({
         'brick': mat_brick2(p + '_Brick'),
+        'brick55': mat_brick2(p + '_Brick1955', header_every=0),
         'stone': K.mat_plain(p + '_Limestone', (0.60, 0.55, 0.44), 0.75),
         'frame': K.mat_plain(p + '_CreamFrame', (0.70, 0.66, 0.55), 0.5),
         'glass': mat_glass2(p + '_Glass'),
@@ -149,11 +148,11 @@ def surround(W, i, u0, u1, zb, zt, sw=0.13, depth=0.22, proj=0.05, mullions=(), 
 
 
 def win(W, x, y, zb, w, h, sw=0.13, mull=(1, 2), transom=None, depth=0.22, sill=True, head=True, door=False,
-        frame_w=0.06):
+        frame_w=0.06, frame_mat='frame'):
     """Single rectangular window (or door) at world (x, y) on W with a stone reveal/surround."""
     i, u = edge_for(W, x, y)
     W.opening(i, u, zb, w, h, kind='rect', depth=depth, mull=mull, frame_w=frame_w, sill=False,
-              transom=transom, door=door)
+              transom=transom, door=door, frame_mat=frame_mat)
     if sw:
         surround(W, i, u - w / 2, u + w / 2, zb, zb + h, sw=sw, depth=depth, sill=sill and not door, head=head)
     return i, u
@@ -552,15 +551,33 @@ def _ramp(nt, stops, interp='CONSTANT'):
     return r
 
 
-# per-brick tones: ~14 % dark headers, deep red, red-orange, orange, brown (photo crops)
-BRICK_STOPS = [(0.0, (0.100, 0.036, 0.026)), (0.14, (0.230, 0.058, 0.033)), (0.34, (0.290, 0.078, 0.040)),
-               (0.55, (0.250, 0.070, 0.043)), (0.72, (0.340, 0.104, 0.052)), (0.88, (0.190, 0.064, 0.040))]
+# per-brick tones (r02, research 9d4b8125: warm terracotta, matte; only ~4 % dark bricks now,
+# the darker headers come from the header courses below): deep red, red-orange, orange, brown
+BRICK_STOPS = [(0.0, (0.150, 0.046, 0.030)), (0.04, (0.235, 0.062, 0.035)), (0.30, (0.290, 0.080, 0.042)),
+               (0.52, (0.255, 0.072, 0.044)), (0.70, (0.335, 0.106, 0.054)), (0.88, (0.215, 0.068, 0.042))]
+MORTAR = (0.42, 0.385, 0.32)       # light warm buff / cream-grey ~10 mm joint (research 9d4b8125)
+HEADER_TINT = (0.62, 0.50, 0.45)   # darker russet header courses (multiplied onto the brick tone)
 
 
-def mat_brick2(name, mortar=(0.27, 0.25, 0.22), brick_w=0.215, course=0.0762, joint=0.005):
-    """Variegated red-orange running bond with dark headers, a 10 mm warm-grey joint and a
-    mortar bump (r01 review: brick read pinkish and uniform; the 18 mm light joint was ~30 %
-    of the wall area). UV u = metres along the wall, v = metres up (sp_kit.uv_walls)."""
+def _math(nt, op, a, b=None):
+    n = nt.nodes.new('ShaderNodeMath')
+    n.operation = op
+    for v, s in ((a, n.inputs[0]), (b, n.inputs[1])):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            s.default_value = float(v)
+        else:
+            nt.links.new(v, s)
+    return n.outputs[0]
+
+
+def mat_brick2(name, mortar=MORTAR, brick_w=0.215, course=0.0762, joint=0.005, header_every=6,
+               header_tint=HEADER_TINT):
+    """Variegated terracotta brick, 10 mm light buff joint (Mortar Size is per side) and a mortar
+    bump. header_every=6 gives 5:1 American bond: every 6th course is a half-width header course
+    tinted darker russet (1929/1939 walls); header_every=0 gives running bond (1955 block).
+    UV u = metres along the wall, v = metres up (sp_kit.uv_walls)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -569,7 +586,9 @@ def mat_brick2(name, mortar=(0.27, 0.25, 0.22), brick_w=0.215, course=0.0762, jo
     tc = nt.nodes.new('ShaderNodeTexCoord')
     bt = nt.nodes.new('ShaderNodeTexBrick')
     bt.offset = 0.5
-    bt.squash = 1.0
+    bt.offset_frequency = 2
+    bt.squash = 0.5 if header_every else 1.0
+    bt.squash_frequency = header_every if header_every else 2
     bt.inputs['Scale'].default_value = 1.0
     bt.inputs['Brick Width'].default_value = brick_w
     bt.inputs['Row Height'].default_value = course
@@ -581,7 +600,16 @@ def mat_brick2(name, mortar=(0.27, 0.25, 0.22), brick_w=0.215, course=0.0762, jo
     nt.links.new(tc.outputs['UV'], bt.inputs['Vector'])
     ramp = _ramp(nt, BRICK_STOPS)
     nt.links.new(bt.outputs['Color'], ramp.inputs['Fac'])
-    col = _mix_rgb(nt, bt.outputs['Fac'], ramp.outputs['Color'], mortar)
+    base = ramp.outputs['Color']
+    if header_every:
+        # same row index as the brick texture (rownum % squash_frequency == 0 is squashed):
+        # |fmod(floor(v / course), n)| < 0.5 -> header course
+        sx = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(tc.outputs['UV'], sx.inputs['Vector'])
+        row = _math(nt, 'FLOOR', _math(nt, 'DIVIDE', sx.outputs['Y'], course))
+        hdr = _math(nt, 'LESS_THAN', _math(nt, 'ABSOLUTE', _math(nt, 'MODULO', row, header_every)), 0.5)
+        base = _mix_rgb(nt, hdr, base, header_tint, blend='MULTIPLY')
+    col = _mix_rgb(nt, bt.outputs['Fac'], base, mortar)
     nt.links.new(col, p.inputs['Base Color'])
     bump = nt.nodes.new('ShaderNodeBump')
     bump.invert = True

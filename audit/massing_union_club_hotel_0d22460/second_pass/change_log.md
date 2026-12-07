@@ -92,3 +92,63 @@ rhythm), GIS footprint. Positions marked (est.) in `build_plan.md` are estimates
   south face); porte-cochere piers span 7.4 m N-S where the GIS ring gives 6.63 m; the D gable bay
   looks narrow against MARR-EXT-02; the marr02 and marr01 matched cameras are badly placed
   (marr02 is a telephoto from about 65 m east).
+
+## r02 (2026-12-07): answers the r01 review (6.55)
+
+- **Asset SHA-256:** `2040c37d354c16c0a94a32cc9333acdfe7b48e45174d613e3626376759d05278` (1,129,669 bytes).
+  It was built into the cache as `cache/.../assets/wip_r02d.blend` and copied byte-for-byte to the asset path.
+  Exact copy: `cache/.../assets/r02_2040c37d354c.blend`.
+- **Base:** the same first-pass r00 file as r01 (SHA-256 `716e12ab...f313`). The builder refuses any other base.
+- **Builder:** the same entry point and parts as r01, plus `..._partD.py` (porte-cochere and vestibule).
+  The sources that built this file are committed (last source commit 22cc3b89). Frozen copies:
+  `modular/buildings/build_massing_union_club_hotel_0d22460_r02.py` and
+  `modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_r02_{lib,partA,partB,partC,partD}.py`.
+- **Build report** (Blender 5.2.3, background):
+  - OBJECTS 209 (meshes 208).
+  - BOUNDS x 235.652..277.905, y -284.826..-165.255, z -0.25..21.6. The x maximum is the three flag poles, which lean 27 deg east from the porte-cochere beam; the building itself stays within r01's x 276.932.
+  - HYGIENE removed objects Cube, Light and Camera, the collection `Collection`, and the orphan data Cube, Material, Camera and Light.
+  - BRUSH/LIBRARY CLEANUP: libraries_left [], brushes_left []. The weak reference on `Material` was replaced by a plain copy, which then went with the Cube. `file_dirs_cleared` 1.
+
+### What changed against r01, by r01 finding
+
+Windows and openings:
+
+- S_body east, floors 2-3: pairs at y 15.6, 21.6, 27.6 and 33.7. Floor 1, north of E_part, keeps only 27.6 and 33.7. The D-bay pair is kept, and the F-bay pair is at 38.0. r01 had six pairs from 14.0 to 32.4.
+  - Evidence: MARR-EXT-02 and SHIEL through the reviewer's fitted cameras, plus LiDAR window-head ticks.
+- S_body west (plan only): a single at 10.0 and pairs at 15.6, 21.6, 27.6 and 33.7. Source: BoT 2019 plan reading shifted -1 m into the photo/LiDAR frame (est.).
+- Middle block east and west pairs at 50.0, 56.1, 62.4 and 68.3; west single at 45.4.
+- North block west windows (80.6 to 112.9) and courtyard windows (83.7 to 99.6) from the plan reading (est.).
+- Dormers moved between the window pairs (MARR-EXT-02 through the fitted camera):
+  - S_body east and west at y 18.4 and 30.6;
+  - middle east at 53.0 and 65.1;
+  - middle west unchanged at 48.0, 58.5 and 69.0.
+- E_part roof skylight: a light-glazed panel x 26.98-28.4, y 19-23, with a perimeter frame and five glazing bars (MARR-EXT-02, est.). The r01 dark flat panel is gone.
+
+Signature features:
+
+- **Tower top:** the crenellation is replaced by a flat brick parapet (14.0-14.9) with a projecting stone coping, small corner blocks and small peaks over the panels. Each face has a recessed carved-stone panel (13.37-14.88) in a raised stone frame, plus 0.3 m vertical strips. The S and E faces are measured on the MARR-EXT-01 crop; N and W mirror them (est.).
+- **Tower string courses** at 10.25 and 13.15. The belfry stage gets paired round-arched lights (0.76 m) in flat limestone frames (head ~12.93) on the S and E faces.
+- **Oriel:** wall top lowered to 9.85, with a dentil course (9.45-9.65) and a two-step cornice to 10.32. The r01 flat roof cap is removed.
+- **Dormers** rebuilt as broad louvred gablets: 2.45 m wide, rise 1.2, depth 1.6, stone trim.
+- **Block A:** the r01 quoins are removed (MARR-EXT-01/02 show plain brick corners).
+- **Porte-cochere and vestibule** (partD): refitted to the GIS ring; bold beam lettering; box lanterns on the beam face; floodlight; three slack flags on leaning poles; vestibule string course.
+
+Massing:
+
+- **F bay:** moved to y 35.9-40.1 (r01 34.1-37.9), with its gable centred at 38.0 (MARR-EXT-02 fitted camera less the ~1 m plan-frame bias).
+- **New W bay** on the west face (x 4.89-5.26, y 35.9-40.1). Source: plan step plus a LiDAR west-slope ridge bump at y ~38. Its detail mirrors the F bay (est.).
+- **Middle block:** gable bay at y 71.7-75.7, and a west step-out bay (plan ~74.5 less 1 m, est.).
+- **North block:** the mansard outline now covers N_proj; the LiDAR 18.6 flat top runs on over it. A stone-coped brick end wall with kneelers closes N_proj's east end (MARR-EXT-01 crop). The r01 parapet box and its flat roof are gone.
+
+Materials:
+
+- **Brick:** variegated, with per-brick colour stops toward deeper red-orange and dark headers, a 10 mm warm-grey mortar joint and recessed-joint bump. r01 read pink and uniform.
+- **Glass:** per-pane tone variation plus a Fresnel sky tint, roughness 0.04. r01 was a flat opaque dark material.
+- **New materials:** light skylight glass, and a carved-stone material (Voronoi bump) for the tower panels.
+
+Consistency and file:
+
+- Every oriented box in the builder grows by 0.25 mm plus (k mod 11) x 0.12 mm, so coincident faces no longer z-fight. This targets the r01 black squares and slivers.
+- `hygiene()` removes the factory-startup collection and orphan data.
+- `scrub_paths()` empties the stored file-browser directory. Residual: the old path bytes stay after the new terminator in the fixed-size buffer. The decompressed file still holds the string `:\Users\gotse\OneDrive\Documents` once. It is not a link or a file reference, and Blender reads the directory as empty.
+- The builder fails closed: there are no fallbacks in the material socket lookup, the orphan purge or the user map.

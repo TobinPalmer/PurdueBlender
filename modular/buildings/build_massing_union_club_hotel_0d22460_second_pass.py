@@ -166,6 +166,9 @@ def scrub_paths():
                 if prm is None:
                     continue
                 try:
+                    # r02: RNA writes only up to the new NUL, so b'' alone left the old path bytes
+                    # in the fixed-size buffer (found by the r01 needle scan); overwrite first
+                    prm.directory = b'x' * 255
                     prm.directory = b''
                     rep['file_dirs_cleared'] += 1
                 except TypeError as e:                       # recorded and printed, never silent
@@ -233,10 +236,9 @@ def main():
         if ob.parent is None:
             ob.parent = A.root
     fp = A.col.all_objects.get(FOOTPRINT)
-    if fp is not None:
-        footprint_slab(A, fp)
-    else:
-        print('WARNING: footprint object missing')
+    if fp is None:
+        raise SystemExit('footprint object missing')   # r02: fail closed (footprint gate)
+    footprint_slab(A, fp)
 
     rep = drop_brush_links()
     print('BRUSH/LIBRARY CLEANUP', rep)

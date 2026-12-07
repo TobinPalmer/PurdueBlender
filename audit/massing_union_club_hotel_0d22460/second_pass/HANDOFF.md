@@ -56,3 +56,22 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
   - The LiDAR D-bay probe (lidar_probe.py 19.5 24.5 6 15 0.35) printed only its header row with no grid rows. Re-run it with corrected x/y ranges before changing the D-bay width.
   - `cache/.../assets/wip_r02b.blend` is a complete scratch WIP build (not the asset). Its printed BOUNDS were a reporting artifact, now fixed.
 - Re-run first: resume the r01 reviewer. Then apply the pending r02 edits (limp flags, lettering and lantern sizes, vestibule entrance, EPart windows, D-bay kneelers and dentils), rebuild to a cache wip, match_render, then build r02.
+
+
+## State 2026-12-07T20:05Z (split research mode; r02 code complete, job queued)
+
+- r01 (SHA 38af9560ffef..., reviewed 6.55) is still on the asset path. Research answers (research
+  commit 9d4b8125) are folded into the builder for r02: partA (curtain wall, S_body window axes,
+  limestone canted bay, D/F/W bays, bronze vestibule doors), partB (middle-block axes, NE/W gabled
+  bays, dormers, tower strips), partC (1955 running bond, step-outs with cross gables, N_cross bay
+  at x 27.94-32.25, fire-stair N_proj, roof plant, stair-tower strips, vent and peaked parapet), lib
+  (slate Mix socket fix, header-course American bond, light buff mortar, `win(frame_mat=)`), main
+  builder (FileSelectParams overwrite, footprint fail-closed).
+- New tools: `tools/build_and_render.py` (one Blender session: hash sources, build, exact cache
+  copy, build_info.json, in-process re-open check, 13-view render) and `tools/static_check.py`
+  (ast call-signature check outside Blender; 516 calls, 0 problems at this commit).
+- Queued jobs: task-1552 renders `cache/.../assets/wip_r02d.blend` (pre-research WIP, visual check
+  only, not r02); task-1632 runs build_and_render.py --rev r02 (main queue, ~20th). Do not edit the
+  builder sources while task-1632 runs (the wrapper aborts if they change).
+- After r02: verify build_info/fresh_open/needle scan, snapshot `_r02.py`, sheets, change_log r02,
+  status.json, commit, RESEARCH REQUEST 10, then a fresh primary reviewer in `review_r02/`.
