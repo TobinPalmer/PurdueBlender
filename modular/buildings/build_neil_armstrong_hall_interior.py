@@ -945,18 +945,26 @@ def bar_level(mb, z):
         lx0, lx1 = G["NORTH_LOBBY"]
         iwall(mb, (lx0, COR_W[1]), (lx0, 16.75), z, zt, poly=out)
         iwall(mb, (lx1, COR_E[1]), (lx1, 16.75), z, zt, poly=out)
+        lxm = (lx0 + lx1) / 2   # lounge set behind the middle blade, clear of the two door paths (estimate)
+        inst(T["sofa"], "lounge", (lxm, 12.4), 0.0, z)
+        inst(T["sofa"], "lounge", (lxm, 15.6), math.pi, z)
+        inst(T["table"], "lounge", (lxm, 14.0), 0.0, z)
     else:
         iwall(mb, (1.66, COR_E[1]), (1.66, 16.75), z, zt, poly=out)
     iwall(mb, (1.66, -2.6), (1.66, COR_E[0]), z, zt, doors=((1.9, 1.0),) if z < L3 else ())
     iwall(mb, (-22.0, -2.6), (-2.5, -2.6), z, zt, doors=((8.0, 1.0), (13.0, 1.0)))
     # south labs / classrooms on the courtyard side (doors on the south corridor)
-    scuts = [-22.0, -15.0, -8.18, -1.36, 5.45] + ([HB_X[0]] if z < L3 else [12.27, 19.09, 25.91, 32.73, 40.5])
+    if G.get("SOUTH_CUTS_L12"):   # r09: partitions on the south facade piers (exterior builder)
+        scuts = [-22.0] + ([x for x in G["SOUTH_CUTS_L12"] if x <= HB_X[0] + 0.01] if z < L3 else list(G["SOUTH_CUTS_L3"]) + [40.5])
+    else:
+        scuts = [-22.0, -15.0, -8.18, -1.36, 5.45] + ([HB_X[0]] if z < L3 else [12.27, 19.09, 25.91, 32.73, 40.5])
     n += rooms(mb, XY, scuts, -12.25, -4.6, z, zt, kind=("lab", "class"), door_v=-4.6, out=out)
     if z < L3:
         iwall(mb, (1.66, -2.6), (HB_X[0], -2.6), z, zt)
         iwall(mb, (1.66, COR_E[0]), (HB_X[0], COR_E[0]), z, zt)
         n += furnish(T, "office", rect(1.8, -2.5, 7.9, 1.2), z)
-        n += rooms(mb, XY, [HB_X[1], 35.25, 40.5], -12.25, COR_E[0], z, zt, kind=("lab", "class"), door_v=COR_E[0], out=out)
+        ecs = [x for x in (G.get("SOUTH_CUTS_L12") or [35.25]) if HB_X[1] + 0.5 < x < 40.0]
+        n += rooms(mb, XY, [HB_X[1]] + ecs + [40.5], -12.25, COR_E[0], z, zt, kind=("lab", "class"), door_v=COR_E[0], out=out)
         n += rooms(mb, XY, [40.5, ESX[0]], -12.5, COR_E[0], z, zt, kind="office", door_v=COR_E[0], out=out)
         n += rooms(mb, XY, [ESX[1], 54.0, 59.0, ELOB_X], -12.5, COR_E[0], z, zt, kind=("office", "class", "office"),
                    door_v=COR_E[0], out=out)
@@ -974,8 +982,8 @@ def bar_level(mb, z):
                    door_v=COR_E[0], out=out)
         n += rooms(mb, XY, [40.5, 47.0, 53.5, 59.0, ELOB_X], -12.25, COR_E[0], z, zt, kind=("lab", "office", "class", "office"),
                    door_v=COR_E[0], out=out)
-    # north rooms east of the connector (doors on COR_E); index 7 = east stair enclosure
-    ks = ["lab", "class", "lab", "office", "lab", "class", "office", None, "class"]
+    # north rooms east of the connector (doors on COR_E); kind None = east stair enclosure
+    ks = list(G.get("NORTH_KINDS_E") or ["lab", "class", "lab", "office", "lab", "class", "office", None, "class"])
     ecuts = list(G.get("NORTH_CUTS_E") or [1.66, 9.0, 16.33, 23.67, 31.0, 38.33, 45.67, 50.2, 58.5, ELOB_X])
     n += rooms(mb, XY, ecuts, COR_E[1], 16.75, z, zt, kind=ks,
                door_v=COR_E[1], out=out)

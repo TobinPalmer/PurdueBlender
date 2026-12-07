@@ -461,27 +461,42 @@ BAR_PITCH = 2.2   # punched-window spacing on the main bar's brick facades (rear
 NORTH_ROWS = [(0.8, 3.7)] + BAR_ROWS[1:]   # taller ground-floor windows on the Stadium Ave facade (2016_01, drone photo)
 
 # ---------------------------------------------------------------- r09 north (Stadium Ave) facade
-# Photo-count ESTIMATES (kawneer_stadium_ave_hero, agm2008_north_facade_010, drone 2016_01; research README section 2
-# rows 183-184): 27 brick modules on the interior 3.667 m grid from BAR_NE westward, a ~3.7 m blank margin at the
-# curtain-wall joint, narrow and wide (two-storey, 3-pane) bays in each flank, a three-blade glazed centre entry.
-N_MOD = 11.0 / 3.0
+# RESEARCH ANSWER 7 (fdc62b65; README section 2 row 184, sources/annotated_north_brick_32cols.jpg): 32 uniform L3
+# windows, k = 1..32 west to east, curtain-wall/brick joint at k = -0.09, BAR_NE at k = 33 (33.09 modules); L1/L2 bays
+# on a 1.5-module super-grid: narrow n under every 3rd L3 window, wide 3-pane W bays centred between two L3 windows,
+# three limestone entry blades at k = 14.5, 16, 17.5. Module scaled to the model's brick run; bay widths are estimates
+# read off the annotated photo (W ~1.2 modules, n ~1.1 m).
+N_MOD = (BAR_NE.x - BAR_NW.x - NORTH_GLASS) / 33.09
 
 
-def nx(j):
-    """x of north module boundary j (j=0: west end of the brick modules, j=27: BAR_NE)."""
-    return BAR_NE.x - 27 * N_MOD + j * N_MOD
+def nx(k):
+    """x of north module position k (README index: L3 window k at k = 1..32, joint at k = -0.09, BAR_NE at k = 33)."""
+    return BAR_NE.x - (33.0 - k) * N_MOD
 
 
-N_NARROW = (0.5, 3.5, 6.5, 9.5, 14.5, 17.5, 20.5, 23.5, 25.5, 26.5)   # module-centre j of the narrow L1/L2 bays
-N_WIDE = (2.0, 5.0, 8.0, 16.0, 19.0, 22.0)                              # centre j of the two-module wide bays
-N_BLADES = (11.0, 12.5, 14.0)                                           # j of the three limestone entry blades
-N_HW_WIDE, N_HW_NARROW, N_HW_L3 = 2.25, 0.55, 0.45
+N_NARROW = (1, 4, 7, 10, 13, 19, 22, 25, 28, 31, 32)     # n1..n11 narrow L1/L2 bays (under L3 windows)
+N_WIDE = (2.5, 5.5, 8.5, 11.5, 20.5, 23.5, 26.5, 29.5)    # W1..W8 wide two-storey 3-pane bays
+N_BLADES = (14.5, 16.0, 17.5)                              # B1..B3 limestone entry blades
+N_HW_WIDE, N_HW_NARROW, N_HW_L3 = 0.6 * N_MOD, 0.55, 0.45
 N_L1, N_SPAN, N_L2W, N_L2N, N_L3 = (0.8, 4.1), (4.1, 6.3), (6.3, 9.8), (6.5, 9.8), (13.0, 15.3)
-# interior partitions behind the piers (read by the interior module through G; harness checks them)
-NORTH_CUTS_W = [-48.0] + [nx(j) for j in (1, 3, 4, 6, 7, 9, 10, 11)]
-NORTH_CUTS_E = [nx(j) for j in (14, 15, 17, 18, 20, 21, 23)] + [50.2, 58.5, 64.0]
-NORTH_LOBBY = (nx(11), nx(14))      # entrance-lobby walls behind the two outer blades
-NORTH_WALLS = [-48.0, nx(11), nx(14)]
+# interior partitions on the piers between bays (read by the interior module through G; harness checks them)
+NORTH_CUTS_W = [-48.0] + [nx(k) for k in (1.5, 3.5, 4.5, 6.5, 7.5, 9.5, 10.5, 12.5, 14.5)]
+NORTH_CUTS_E = [nx(k) for k in (17.5, 19.5, 21.5, 22.5, 24.5, 25.5, 27.5, 28.5, 30.5)] + [51.0, 58.5, 64.0]
+NORTH_KINDS_E = ["lab", "class", "office", "lab", "office", "class", "office", "lab", "office", None, "class"]
+NORTH_LOBBY = (nx(14.5), nx(17.5))      # entrance-lobby walls behind the two outer blades
+NORTH_WALLS = [-48.0, nx(14.5), nx(17.5)]
+# r09 south (courtyard) brick run (RESEARCH ANSWER 7c, README row 186, sources/annotated_south_brick_15cols.jpg):
+# 15 single-window columns; west margin ~10.5 m from the curtain-wall glass (~1.5 m Sea Wolf pier + blank brick),
+# ~1.2-1.5 m from column 15 to the SE wing wall. The model run is longer than the real one (user-fixed SE_W.x), so the
+# pitch stays on the interior 3.667 m grid, phased so the high-bay walls (x 8, 30) and every partition sit on piers.
+S_P = 11.0 / 3.0
+S_X0 = 8.0 - 6 * S_P
+S_N = 15
+S_HW = 0.575
+S_ROWS = [(1.0, 3.2), (6.0, 9.2), (13.2, 15.2)]
+S_PIER = 1.5    # Sea Wolf pier at the curtain-wall edge (estimate of the ~1.48 m ortho width)
+SOUTH_CUTS_L12 = [S_X0 + k * S_P for k in (0, 2, 4, 6, 12, 13)]   # inner partitions at L1/L2 (incl. high-bay walls)
+SOUTH_CUTS_L3 = [S_X0 + k * S_P for k in (0, 2, 4, 6, 8, 10, 12)]
 
 
 def tfins(mb, A, t, nn, ops, proj=0.45):
@@ -508,7 +523,7 @@ def north_bands(mb, A, B, gaps=()):
 
 def north_facade(mb, A, B):
     """r09 north facade A=BAR_NE -> B=BAR_NW (t = -x): brick run with narrow and wide two-storey bays, a glazed
-    three-blade centre entry and 27 L3 windows, then the 22 m curtain wall at the west end (README rows 183-184)."""
+    three-blade centre entry and 32 L3 windows, then the 22 m curtain wall at the west end (README rows 183-184)."""
     _, t, nn, L = seg_frame(A, B)
     LJ = L - NORTH_GLASS
     J = A + t * LJ
@@ -522,7 +537,7 @@ def north_facade(mb, A, B):
     entry = [(ua + 0.3, ub_ - 0.3, (ua + ub_) / 2) for (ua, ub_) in ((ub[2], ub[1]), (ub[1], ub[0]))]
     l1 = [(a, b) + N_L1 + ("win",) for (a, b) in narrow + wide]
     l2 = [(a, b) + N_L2N + ("win",) for (a, b) in narrow] + [(a, b) + N_L2W + ("win",) for (a, b) in wide]
-    l3 = [(U(j + 0.5) - N_HW_L3, U(j + 0.5) + N_HW_L3) + N_L3 + ("win",) for j in range(27)]
+    l3 = [(U(j) - N_HW_L3, U(j) + N_HW_L3) + N_L3 + ("win",) for j in range(1, 33)]
     ops = l1 + l2 + l3 + [(a, b) + N_SPAN + ("void",) for (a, b) in wide]
     for (e0, e1, c) in entry:
         ops += [(e0, c - 0.9, 0.0, N_L1[1], "door"), (c - 0.9, c + 0.9, 0.0, N_L1[1], "door"),
@@ -576,44 +591,55 @@ def build_bar(mb):
             transoms(mb, A, t, nn, ops[4:])
             continue
         if nn.y > 0.9:
-            north_facade(mb, A, B)   # r09: narrow/wide bays, blade entry, 27 L3 windows, 22 m curtain wall
+            north_facade(mb, A, B)   # r09: narrow/wide bays, blade entry, 32 L3 windows, 22 m curtain wall
         elif nn.y < -0.9 and abs(A.y - BAR_S_Y) < 0.1:
-            # south face west->east pieces: curtain wall (separate, holds the rear entrance), blank brick return, punched
-            # brick, the windowless loading-dock stretch, punched brick; above the SE wing only the top storey shows
+            # r09 south face west->east: blank brick return by the curtain wall, then one brick run of single-window
+            # columns (L1 windowless along the loading dock) with the dock doors; above the SE wing only the top storey
+            # shows (research README section 2 row 186; column count and pitch are estimates)
             y = A.y
-            for x0, x1, kind in ((CURTAIN_X[1], -15.0, "blank"), (-15.0, LOADING_DOCK_X[0] - 6.0, "punched"),
-                                 (LOADING_DOCK_X[0] - 6.0, LOADING_DOCK_X[1] + 6.0, "dock"),
-                                 (LOADING_DOCK_X[1] + 6.0, SE_W.x, "punched"), (SE_W.x, E_SOUTH.x, "above_wing")):
-                S0, S1 = Vector((x0, y)), Vector((x1, y))
-                LL = (S1 - S0).length
-                if kind == "above_wing":
-                    wall(mb, S0, S1, WING_BRICK, BAR_H, 0.4)
-                    band(mb, S0, S1, 16.8, 17.0, proj=0.08, ext=0.02)
-                    continue
-                if kind == "dock":
-                    # small loading dock: one overhead door and a man door, no windows on the ground floor
-                    d0, d1 = LOADING_DOCK_X[0] - x0, LOADING_DOCK_X[1] - x0
-                    ops = [o for o in punched(LL, BAR_ROWS[1:], pitch=BAR_PITCH, pair=False, w=1.0)]
-                    trim(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
-                    # doors at truck-bed height above the base band, bumpers below, man door reached by steps
-                    ops += [(d0, d1, 1.0, 5.0, "void"), (d1 + 1.2, d1 + 2.2, 1.0, 3.3, "door")]
-                    wall(mb, S0, S1, 0.0, BAR_H, 0.4, ops)
-                    mb.box("steel", S0 + Vector((d0, 0.3)), (1, 0), (0, 1), d1 - d0, 0.08, 1.0, 5.0)
-                    for k in range(1, 8):   # overhead-door panel joints
-                        mb.box("frame", S0 + Vector((d0, 0.26)), (1, 0), (0, 1), d1 - d0, 0.04, 1.0 + k * 0.5, 1.03 + k * 0.5)
-                    mb.box("seawolf", S0 + Vector((d0 - 0.6, -1.4)), (1, 0), (0, 1), d1 - d0 + 3.8, 1.4, 5.2, 5.45)
-                    for xb in (d0 + 0.3, d1 - 0.5):   # dock bumpers
-                        mb.box("steel", S0 + Vector((xb, -0.3)), (1, 0), (0, 1), 0.2, 0.3, 0.2, 1.0)
-                    for k in range(3):   # steps up to the man door
-                        mb.box("lime", S0 + Vector((d1 + 0.9, -1.2 + 0.4 * k)), (1, 0), (0, 1), 1.6, 1.2 - 0.4 * k, 0.0, 0.35 * (k + 1))
-                    bar_bands(mb, S0, S1, base=1.0)
-                    transoms(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
-                    continue
-                ops = [] if kind == "blank" else punched(LL, BAR_ROWS, pitch=BAR_PITCH, pair=False, w=1.0)
-                trim(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
-                wall(mb, S0, S1, 0.0, BAR_H, 0.4, ops)
-                bar_bands(mb, S0, S1)
-                transoms(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
+            tS, nS = Vector((1, 0)), Vector((0, -1))
+            S0, S1 = Vector((CURTAIN_X[1], y)), Vector((S_X0, y))
+            wall(mb, S0, S1, 0.0, BAR_H, 0.4)
+            mb.box("seawolf", S0 + Vector((0.0, -0.08)), (1, 0), (0, 1), S_PIER, 0.12, 0.0, BAR_H)   # Sea Wolf pier
+            north_bands(mb, S0 + Vector((S_PIER, 0.0)), S1)
+            S0, S1 = Vector((S_X0, y)), Vector((SE_W.x, y))
+            ops = []
+            for k in range(S_N):
+                c = (k + 0.5) * S_P
+                for (z0, z1) in S_ROWS:
+                    if z0 < 4.0 and LOADING_DOCK_X[0] - 6.0 < S_X0 + c < LOADING_DOCK_X[1] + 6.0:
+                        continue   # windowless ground floor along the loading dock (user decision)
+                    if z0 < 10.0 and LOADING_DOCK_X[0] < S_X0 + c < LOADING_DOCK_X[1]:
+                        continue   # L2 over the dock: one grey-framed 2-bay assembly instead (README row 186)
+                    ops.append((c - S_HW, c + S_HW, z0, z1))
+            trim(mb, S0, tS, nS, [o for o in ops if o[2] < 10.0])   # limestone sills and lintels, L1/L2
+            for o in ops:
+                if o[2] > 10.0:   # L3: limestone sill, brick soldier head
+                    mb.box("lime", S0 + tS * (o[0] - 0.1) + nS * 0.07, tS, -nS, o[1] - o[0] + 0.2, 0.12, o[2] - 0.12, o[2])
+                    mb.box("brick", S0 + tS * (o[0] - 0.12) + nS * 0.03, tS, -nS, o[1] - o[0] + 0.24, 0.08, o[3], o[3] + 0.3)
+            transoms(mb, S0, tS, nS, [o for o in ops if o[3] - o[2] <= 3.0])
+            tfins(mb, S0, tS, nS, ops)
+            d0, d1 = LOADING_DOCK_X[0] - S_X0, LOADING_DOCK_X[1] - S_X0
+            dm = (d0 + d1) / 2
+            dock2 = [(d0 + 0.1, dm - 0.1, 6.0, 9.2), (dm + 0.1, d1 - 0.1, 6.0, 9.2)]   # 2-bay high-bay glazing over the dock
+            wall(mb, S0, S1, 0.0, BAR_H, 0.4, ops + dock2 + [(d0, d1, 1.0, 5.0, "void"), (d1 + 1.2, d1 + 2.2, 1.0, 3.3, "door")])
+            for (fu, fw, fz0) in ((d0 - 0.25, 0.25, 1.0), (dm - 0.1, 0.2, 5.0), (d1, 0.25, 1.0)):   # grey frame: jambs, mullion
+                mb.box("seawolf", S0 + Vector((fu, -0.08)), (1, 0), (0, 1), fw, 0.12, fz0, 9.45)
+            for (fz0, fz1) in ((5.0, 6.0), (9.2, 9.45)):   # spandrel panel and head
+                mb.box("seawolf", S0 + Vector((d0 - 0.25, -0.08)), (1, 0), (0, 1), d1 - d0 + 0.5, 0.12, fz0, fz1)
+            north_bands(mb, S0, S1)
+            # small loading dock: overhead door at truck-bed height, bumpers, canopy, man door reached by steps
+            mb.box("steel", S0 + Vector((d0, 0.3)), (1, 0), (0, 1), d1 - d0, 0.08, 1.0, 5.0)
+            for k in range(1, 8):   # overhead-door panel joints
+                mb.box("frame", S0 + Vector((d0, 0.26)), (1, 0), (0, 1), d1 - d0, 0.04, 1.0 + k * 0.5, 1.03 + k * 0.5)
+            mb.box("seawolf", S0 + Vector((d0 - 0.6, -1.4)), (1, 0), (0, 1), d1 - d0 + 3.8, 1.4, 5.2, 5.45)
+            for xb in (d0 + 0.3, d1 - 0.5):   # dock bumpers
+                mb.box("steel", S0 + Vector((xb, -0.3)), (1, 0), (0, 1), 0.2, 0.3, 0.2, 1.0)
+            for k in range(3):   # steps up to the man door
+                mb.box("lime", S0 + Vector((d1 + 0.9, -1.2 + 0.4 * k)), (1, 0), (0, 1), 1.6, 1.2 - 0.4 * k, 0.0, 0.35 * (k + 1))
+            S0, S1 = Vector((SE_W.x, y)), Vector((E_SOUTH.x, y))
+            wall(mb, S0, S1, WING_BRICK, BAR_H, 0.4)
+            band(mb, S0, S1, 16.8, 17.0, proj=0.08, ext=0.02)
     # bar walls standing above the west wing's roof along the bar's west edges (behind the wing's glass top floor)
     for (a, b) in ((BAR[0], BAR[6]), (BAR[6], BAR[5])):
         wall(mb, Vector(a), Vector(b), WING_BRICK, BAR_H, 0.4)
@@ -625,9 +651,10 @@ def build_bar(mb):
     ops = [(0.05, L - 0.05, 4.4, BAR_H - 0.9, "win"), (0.05, 1.2, 0.6, 4.2, "win"), (1.2, 9.2, 0.0, 3.2, "door"),
            (1.2, 9.2, 3.4, 4.2, "win"), (9.2, L - 0.05, 0.6, 4.2, "win")]
     wall(mb, A, B, 0.0, BAR_H, 0.3, ops, mat="seawolf", mullions=None)   # r09: solid up to the wall top (was 16.4)
-    for z in [5.0 + 1.1 * k for k in range(10)]:   # r09: blades only on the western 6 bays (README row 185)
-        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), 6 * 3.0 + 0.04, 0.9, z, z + 0.06)
-    for x in [CURTAIN_X[0] + k * 3.0 for k in range(7)]:
+    LBL = CURTAIN_X[1] - CURTAIN_X[0] - 3.3   # r09: blades on the western ~6.25 of 7.25 bays (RESEARCH ANSWER 7d)
+    for z in [5.0 + 1.1 * k for k in range(10)]:
+        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), LBL, 0.9, z, z + 0.06)
+    for x in [CURTAIN_X[0] + k * LBL / 6 for k in range(7)]:
         mb.box("frame", (x - 0.04, BAR[0][1] - 1.0), (1, 0), (0, 1), 0.08, 1.0, 4.8, BAR_H - 1.0)
     for (za, zb) in ((5.7, 6.1), (11.7, 12.1)):  # floor-line transoms at the L2 / L3 slab levels (r09)
         mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.1), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.12, za, zb)
