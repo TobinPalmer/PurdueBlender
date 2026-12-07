@@ -3,7 +3,21 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
-## Current 2026-12-07 ~19:40Z (modeler, split research mode)
+## Current 2026-12-07 ~22:35Z (after the 22:10Z server restart)
+
+- **Server restart 22:10Z** stopped every agent and Blender job. The coordinator committed my uncommitted work as 9fd67d0e (pushed in f4baef05). There are no per-building branches any more; the coordinator pushes master.
+- **r02 chain re-queued at 22:27Z as task-2050** (`run_rev.ps1 -Rev r02 -SkipBuild -ExtraSamples 16`). The old task-1941 never ran. The asset is still r02 (`74f6708a…`, 621,941 bytes, checked 22:26Z). Log: `cache/lambertus_hall/logs/r02/chain.log`.
+- **Research answers 8–9** (3777ce19, 6f3b539f): interior_layout "Modelled as" rows synced to r02, with 4 known alcove differences queued for r03. **Next request number: 10.**
+- **r03 builder WIP** (`build_lambertus_hall_second_pass.py`, REVISION r03, not built; the asset and r02 renders stay untouched until the r02 review returns, brief 7 step 5):
+  - East notch backs on the GIS ring line: `T_NB` 0.14 wall and `G_NB` 0.05 glass on MAIN edges 3 and 7 (`main_t()`), so the alcoves widen to 2.03 m (N) / 2.12 m (S).
+  - L1 alcoves open to the corridor (no doors); a header at x `XV`−0.12..`XV`, z 3.40–4.05.
+  - L2: solid corridor wall at `XV` = 17.00 over the voids (was glass at 16.60).
+  - Alcove floor stays grey concrete (no carpet); teal wall + banquette mirrored for the south alcove; a round table with 4 seats in each alcove (bsa_n292).
+  - static_check: only `__file__` (expected). dryrun_check (`cache/lambertus_hall/qa/dry_r03.txt`): instances 446, rooms 153, walls 177, doors 148; wall / obstacle / door / overlap hits 0; outside 1 (known false positive).
+  - Still open: the west notches stay as r02 (no new evidence).
+- **Next:** check the r02 chain outputs → commit → spawn the r02 primary reviewer (`tools/prompts/review_r02_prompt.md`) → fold its supported findings into the r03 WIP → build r03 (`run_rev.ps1 -Rev r03`).
+
+## Earlier 2026-12-07 ~19:40Z (modeler, split research mode)
 
 - **Split research mode (brief 1.7) since 17:37Z.**
   - Research lead: Gemini Pro, conversation `6a6d8bec-1dfa-48ad-89c6-3ddfca945152`. It owns `research/second_pass/buildings/lambertus_hall/`, `second_pass/sources/` and `reference_index.json`; the modeler no longer edits them.

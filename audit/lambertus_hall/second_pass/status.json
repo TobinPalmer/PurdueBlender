@@ -3,7 +3,7 @@
   "rank": 10,
   "agent_conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
   "mode": "exterior_and_interior",
-  "interior_status": {"level": "complete", "summary": "r02 built (153 room records): research-answer batch (2042dca8), L1 cores and small offices, NANO-BIO / LASER ADDITIVE labs, double-height notch alcoves with teal wall + banquette, L2 voids, L4 west teaching labs with butcher-block benches, door-aware furniture (dry run: 444 instances, 0 wall/door/overlap hits). Fresh-open check and renders queued (chain task since 19:33Z). r01 review skipped (decision 18:49Z: superseded by ~20 research-answer changes; see HANDOFF / change_log). Split research mode since 17:37Z (research lead 6a6d8bec-1dfa-48ad-89c6-3ddfca945152).", "evidence": ["BSA project-story plans A-F", "Ennead and BSA interior photos", "BEP page", "research answers 2042dca8"], "checked_revision": null},
+  "interior_status": {"level": "complete", "summary": "r02 built (153 room records): research-answer batch (2042dca8), L1 cores and small offices, NANO-BIO / LASER ADDITIVE labs, double-height notch alcoves with teal wall + banquette, L2 voids, L4 west teaching labs with butcher-block benches, door-aware furniture (dry run: 444 instances, 0 wall/door/overlap hits). Fresh-open check and renders re-queued after the 22:10Z server restart (task-2050 since 22:27Z). r03 builder WIP (alcove fixes from research answers 8-9, dry run 0 hits) waits for the r02 review. r01 review skipped (decision 18:49Z: superseded by ~20 research-answer changes; see HANDOFF / change_log). Split research mode since 17:37Z (research lead 6a6d8bec-1dfa-48ad-89c6-3ddfca945152).", "evidence": ["BSA project-story plans A-F", "Ennead and BSA interior photos", "BEP page", "research answers 2042dca8"], "checked_revision": null},
   "phase": "building",
   "current_revision": "r02",
   "current_asset_sha256": "74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334",
@@ -16,5 +16,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T19:36:00Z"
+  "updated_at": "2026-12-07T22:35:00Z"
 }

@@ -1436,14 +1436,22 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
             s = spot(lv, cx, cy, 0.89, 0.89, (x0, x1, y0, y1))
             if s:
                 place("round table, 4 seats", "Interior | %s round table" % tag, s[0], s[1], z)
-    elif kind == "alcove":                       # notch alcove (bsa_n292): teal wall on the north face, banquette
+    elif kind == "alcove":                       # L1 notch alcove (bsa_n292, plan B, research 3777ce19): teal
+        # end wall with the banquette set (north alcove: north wall; the south alcove is its mirror) and a
+        # round table for four in the other half; west of XV the teal face stops under the L2 corridor
         zt = zc if zc not in (None, False) else ceil_of(lv)
-        ya = y1 - 0.012
-        part("Interior | notch alcove accent walls").face(
-            [(x0 + 0.02, ya, z), (x1 - 0.02, ya, z), (x1 - 0.02, ya, zt), (x0 + 0.02, ya, zt)], MAT["teal"])
-        s = spot(lv, (x0 + x1) / 2, y1 - 0.83, 0.74, 0.80, (x0, x1, y0, y1), gap=0.0)
+        south = (y0 + y1) / 2 < 0
+        ya = y0 + 0.012 if south else y1 - 0.012
+        pa = part("Interior | notch alcove accent walls")
+        for xa, xb, zb in ((x0 + 0.02, XV, LV[lv + 1] - SLAB), (XV, x1 - 0.02, zt)):
+            pa.face([(xa, ya, z), (xb, ya, z), (xb, ya, zb), (xa, ya, zb)], MAT["teal"])
+        xm = (x0 + x1) / 2
+        s = spot(lv, xm, y0 + 0.83 if south else y1 - 0.83, 0.74, 0.80, (x0, x1, y0, y1), gap=0.0)
         if s:
-            place("banquette set", "Interior | %s banquette set" % tag, s[0], s[1], z, 0.0)
+            place("banquette set", "Interior | %s banquette set" % tag, s[0], s[1], z, math.pi if south else 0.0)
+        s = spot(lv, xm, -11.55 if south else 10.25, 0.89, 0.89, (x0, x1, y0, y1), gap=0.0)
+        if s:
+            place("round table, 4 seats", "Interior | %s round table" % tag, s[0], s[1], z)
     elif kind == "collab":                       # collaboration area: tables for four on a loose grid
         for cx in axis_positions(x0, x1, 1.03, 2.4, 0.3):
             for cy in axis_positions(y0, y1, 1.03, 2.4, 0.3):
@@ -1608,27 +1616,32 @@ def xr_in(a, b):
 # east-band and west-zone room breaks bracket the notch returns (E: -15.2/-9.7, 8.7/14.15;
 # W: -15.3/-9.7, 8.6/14.15); every other break lands on a pier between punched windows
 def east_band(lv, breaks, kinds, dmap=None, zcs=None):
-    """kinds "void" = open to below (double-height notch alcove: no door, no furniture, a glass wall on
-    the corridor line); zcs = {room index: fixture height} for rooms that rise through the floor above"""
+    """kinds "alcove" = L1 notch alcove open to the corridor (no wall, no door; a painted header under
+    the L2 wall at XV); "void" = open to below (no furniture; the corridor steps east to a solid wall
+    at XV: plan C, research 3777ce19); zcs = {room index: fixture height} for rooms that rise through
+    the floor above"""
     z0, z1 = LV[lv], ceil_of(lv)
     pw = part("Interior | L%d partitions" % (lv + 1))
     walls_x(pw, breaks[1:-1], 16.6, None, z0, z1)
     rooms = list(zip(breaks[:-1], breaks[1:]))
+    OPEN = ("void", "alcove")
     doors = []                            # dmap = {room index: doors} overrides the default north-end door
     for i, (a, b) in enumerate(rooms):
-        if kinds[i] != "void":
+        if kinds[i] not in OPEN:
             doors += (dmap or {}).get(i, doors_for([a, b]))
     s = breaks[0]
     for i, (a, b) in enumerate(rooms):
-        if kinds[i] != "void":
+        if kinds[i] not in OPEN:
             continue
-        if a > s:
-            pwall(pw, "y", 16.54, s, a, z0, z1, t=0.12, doors=[d for d in doors if s <= d[0] < a])
-        gpart(part("Interior | glass partitions"), part("Interior | partition frames and bases"), "y", 16.54,
-              a, b, z0, z1, step=1.4)
-        ROOMS.append((lv + 1, "open to below (double-height notch alcove)", 16.6, round(xr_in(a, b)[1], 2),
-                      round(a, 2), round(b, 2)))
-        s = b
+        if a > s:                         # the corridor wall runs into the break wall's face
+            pwall(pw, "y", 16.54, s, a + 0.07, z0, z1, t=0.12, doors=[d for d in doors if s <= d[0] < a])
+        if kinds[i] == "void":
+            pwall(pw, "y", XV - 0.06, a + 0.07, b - 0.07, z0, z1, t=0.12)
+            ROOMS.append((lv + 1, "open to below (double-height notch alcove)", XV, round(xr_in(a, b)[1], 2),
+                          round(a, 2), round(b, 2)))
+        else:
+            box(pw, MAT["wall"], XV - 0.12, a + 0.07, 3.40, XV, b - 0.07, LV[lv + 1] - SLAB)
+        s = b - 0.07
     pwall(pw, "y", 16.54, s, breaks[-1], z0, z1, t=0.12, doors=[d for d in doors if s <= d[0]])
     for i, ((a, b), k) in enumerate(zip(rooms, kinds)):   # the last room ends on the stair wall
         if k == "void":
@@ -1787,9 +1800,9 @@ def build_l1_commons():
     pwall(pw, "y", 13.8, YS_S, -27.6, 0.0, z1, doors=[(-29.4, -28.4)])
     fill("lab", xr_in(YS_S, -27.6)[0], 6.99, YS_S, -27.65, 0, side="x1", ext="w")
     fill("lab", 7.13, 13.73, YS_S, -27.65, 0, side="x0")
-    # east band (plan B): conference room, benching, team room, double-height notch alcoves (teal accent
-    # wall and a banquette set, bsa_n292; the door is just south of the banquette set), two
-    # service shafts, the loading room behind the overhead door and service door, a store and three
+    # east band (plan B): conference room, benching, team room, double-height notch alcoves open to the
+    # corridor (teal end wall, banquette set and a round table for four: bsa_n292, research 3777ce19),
+    # two service shafts, the loading room behind the overhead door and service door, a store and three
     # conference rooms
     shafts = [(16.67, 18.6, -9.63, -8.6), (16.67, 18.3, 7.6, 8.63)]
     CORES[0] = CORES.get(0, []) + shafts
@@ -1799,7 +1812,7 @@ def build_l1_commons():
         ROOMS.append((1, "service shaft", a, b, c, d))
     east_band(0, [YS_S, -27.55, -21.6, -15.2, -9.7, -6.9, 2.475, 5.7, 8.7, 14.15, 18.65, 21.85, 26.0],
               ["conf", "bench", "team", "alcove", "office", "loading", "store", "office", "alcove", "conf", "conf",
-               "conf"], dmap={3: [(-12.9, -11.9)], 7: [(5.95, 6.95)], 8: [(11.1, 12.1)]},
+               "conf"], dmap={7: [(5.95, 6.95)]},
               zcs={3: ceil_of(1), 8: ceil_of(1)})
 
 
