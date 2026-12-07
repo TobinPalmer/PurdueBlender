@@ -1,0 +1,151 @@
+{
+ "sources": {
+  "s7_001": {
+   "from": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\s7_001.gif",
+   "native": "audit/psychological_sciences/second_pass/sources/s7_001_sla_1995_quicktake_from_wsw.jpg",
+   "x3": "audit/psychological_sciences/second_pass/sources/s7_001_sla_1995_quicktake_from_wsw_x3.jpg",
+   "native_px": [
+    320,
+    240
+   ]
+  },
+  "k7_005": {
+   "from": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_005.jpg",
+   "native": "audit/psychological_sciences/second_pass/sources/k7_005_psychnet_cartoon_1997.jpg",
+   "x3": "audit/psychological_sciences/second_pass/sources/k7_005_psychnet_cartoon_1997_x3.jpg",
+   "native_px": [
+    360,
+    177
+   ]
+  },
+  "k7_006": {
+   "from": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\psychological_sciences\\research\\fetch7\\k7_006.jpg",
+   "native": "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003.jpg",
+   "x3": "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003_x3.jpg",
+   "native_px": [
+    200,
+    152
+   ]
+  }
+ },
+ "comparisons": {
+  "w004": {
+   "ref": "audit/psychological_sciences/second_pass/sources/wayback_2001_psych_dept_building2_w004_x3.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_w004.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_w004.jpg",
+   "size": [
+    1600,
+    375
+   ]
+  },
+  "w001": {
+   "ref": "audit/psychological_sciences/second_pass/sources/wayback_1999_psychmap_w001_crop_x3.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_w001.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_w001.jpg",
+   "size": [
+    1600,
+    548
+   ]
+  },
+  "k7_006": {
+   "ref": "audit/psychological_sciences/second_pass/sources/k7_006_clinical_buildfr_2003_x3.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_k7006.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_k7_006.jpg",
+   "size": [
+    1482,
+    560
+   ]
+  },
+  "s7_001": {
+   "ref": "audit/psychological_sciences/second_pass/sources/s7_001_sla_1995_quicktake_from_wsw_x3.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_s7001.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_s7_001.jpg",
+   "size": [
+    1534,
+    560
+   ]
+  },
+  "k7_005": {
+   "ref": "audit/psychological_sciences/second_pass/sources/k7_005_psychnet_cartoon_1997_x3.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_k7005_north_elev.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_k7_005.jpg",
+   "size": [
+    1600,
+    392
+   ]
+  },
+  "ORT-1": {
+   "ref": "audit/psychological_sciences/second_pass/sources/PSYC-ORT1_ortho_psyc_ring_grid.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/m_ortho_roof.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_ORT_1.jpg",
+   "size": [
+    1600,
+    450
+   ]
+  },
+  "V1": {
+   "ref": "audit/psychological_sciences/second_pass/sources/PSYC-V1_door_lettering_2014_1600.jpg",
+   "render": "audit/psychological_sciences/second_pass/r01/matched/c_e_vestibule.png",
+   "sheet": "audit/psychological_sciences/second_pass/r01/comparisons/cmp_V1.jpg",
+   "size": [
+    1595,
+    560
+   ]
+  }
+ },
+ "before_after": {
+  "north": [
+   1600,
+   494
+  ],
+  "northeast": [
+   1600,
+   494
+  ],
+  "northwest": [
+   1600,
+   494
+  ],
+  "southeast": [
+   1600,
+   494
+  ],
+  "southwest": [
+   1600,
+   494
+  ],
+  "west": [
+   1600,
+   494
+  ],
+  "east": [
+   1600,
+   494
+  ],
+  "south": [
+   1600,
+   494
+  ],
+  "roof": [
+   1600,
+   494
+  ],
+  "eye_north": [
+   1600,
+   494
+  ],
+  "eye_east": [
+   1600,
+   494
+  ],
+  "eye_south": [
+   1600,
+   494
+  ],
+  "eye_west": [
+   1600,
+   494
+  ]
+ },
+ "contact_sheet": "audit/psychological_sciences/second_pass/r01/contact_sheet.jpg"
+}

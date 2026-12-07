@@ -5,15 +5,16 @@
   "mode": "exterior_only",
   "interior_status": {
     "level": "partial",
-    "summary": "Provisional, from object inspection of the first-pass asset: five schematic floor slabs with corridor/room partition walls, simple furniture and 42 room-label text objects; no stairs and no evidence-based layout, and the five above-grade floors disagree with Purdue OEP's four stories plus basement (LiDAR shows one-, three- and four-storey zones). Cutaways will be made on the final revision.",
+    "summary": "Provisional (object inspection of r01; cutaways on the final revision): the first-pass schematic interior is kept: five floor slabs (z 0.28-12.12 m, first-pass levels that do not follow the exterior floor lines), corridor and room partition walls, simple furniture and room-label text objects, re-cut to the new massing. No stairs, no evidence-based layout and no signature spaces; nothing shows through the opaque glazing.",
     "evidence": [
-      "audit/psychological_sciences/second_pass/baseline_next30/fresh_open_check.json"
+      "audit/psychological_sciences/second_pass/r01/builder_report.json",
+      "audit/psychological_sciences/second_pass/r01/asset_inventory.json"
     ],
-    "checked_revision": "r00_baseline (first-pass asset d7ea1a71cb28, provisional)"
+    "checked_revision": "r01 (provisional)"
   },
-  "phase": "building",
-  "current_revision": "r00_baseline",
-  "current_asset_sha256": "d7ea1a71cb285196c42962bea253f90332fd42746cf13ab22402852267030909",
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
   "reviews": [],
   "best_score": null,
   "best_interior_score": null,
@@ -23,6 +24,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "note": "r01 build + fresh-open + official and matched renders queued in one Blender session (tools/rev_pipeline.py); asset on disk is still the first pass until it finishes.",
-  "updated_at": "2026-12-07T11:00:00Z"
+  "updated_at": "2026-12-07T12:05:00Z"
 }
