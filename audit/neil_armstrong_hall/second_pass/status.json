@@ -1,0 +1,33 @@
+{
+  "building_id": "neil_armstrong_hall",
+  "rank": 18,
+  "agent_conversation_id": "3aa93f82-3c80-43b6-87fb-0f8776d06b37",
+  "phase": "research",
+  "current_revision": "r08",
+  "current_asset_sha256": "e899a2878020ad556822b073aa34902907cd50c9bc0220ac58f439887e950915",
+  "reviews": [
+    {
+      "review": "review_r02",
+      "revision": "r02",
+      "asset_sha256": "0baafbd18a2f6079fb7b3064079d479fcf01ab5b61caf39ddba79c985322736d",
+      "score": 6.95,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": false,
+      "gates_passed": false,
+      "type": "primary (October 2026 batch, exterior-only)",
+      "reviewer_conversation_id": null,
+      "result": "audit/neil_armstrong_hall/second_pass/review_r02/review_r02.json"
+    }
+  ],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": "next30 batch resumes from imported r8 (user-directed r3-r8). Baseline fresh-open + 13-view render in baseline_next30/. Interior research in progress; r09 will add the interior.",
+  "updated_at": "2026-12-07T05:50:00Z"
+}
