@@ -1,0 +1,19 @@
+{
+ "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+ "samples": 8,
+ "width": 700,
+ "note": "Iteration copy of r01/cams.json (same stations), cheap settings per brief section 4 current-load note (700 px, 8 samples, OIDN denoise from sp_render.setup_scene). Camera stations from research viewpoint_log.json (estimated, not GPS); pitch and lens are modeller estimates for framing. Extra views (W_ENTRANCE, N_CW, S_CANOPY, E_FACE, SE_OBLIQUE) have no single reference photo.",
+ "cams": [
+  {"id": "P1", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg", "loc": [-36.0, -8.0, 1.65], "heading": 62, "pitch": 3, "lens": 25, "aspect": 1.3333},
+  {"id": "P2", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P2_archives_nw_oblique_2016.jpg", "loc": [-30.0, 28.0, 1.65], "heading": 138, "pitch": 4, "lens": 24, "aspect": 1.8047},
+  {"id": "P4", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg", "loc": [-2.4, 38.0, 1.65], "heading": 180, "pitch": 6, "lens": 25, "aspect": 1.7348},
+  {"id": "P5", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P5_purdue_news_2014_ne_oblique.jpg", "loc": [14.0, 27.0, 1.55], "heading": 225, "pitch": 12, "lens": 22, "aspect": 1.5023},
+  {"id": "P7", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg", "loc": [4.9, 22.5, 1.60], "heading": 180, "pitch": 6, "lens": 26, "aspect": 1.5868},
+  {"id": "P8", "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P8_purdue_news_2014_dedication_detail.jpg", "loc": [-16.0, 9.0, 1.50], "heading": 75, "pitch": 18, "lens": 26, "aspect": 1.2623},
+  {"id": "W_ENTRANCE", "ref": "", "loc": [-24.0, 8.0, 1.65], "heading": 90, "pitch": 9, "lens": 30, "aspect": 1.5},
+  {"id": "N_CW", "ref": "", "loc": [-1.4, 27.0, 1.65], "heading": 180, "pitch": 12, "lens": 26, "aspect": 1.5},
+  {"id": "S_CANOPY", "ref": "", "loc": [1.0, -33.0, 1.65], "heading": 0, "pitch": 6, "lens": 26, "aspect": 1.5},
+  {"id": "E_FACE", "ref": "", "loc": [32.0, -2.0, 1.65], "heading": 255, "pitch": 4, "lens": 24, "aspect": 1.5},
+  {"id": "SE_OBLIQUE", "ref": "", "loc": [30.0, -34.0, 1.65], "heading": 315, "pitch": 5, "lens": 24, "aspect": 1.5}
+ ]
+}

@@ -2,11 +2,13 @@
 
 Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lead (Gemini Pro) `15f2a75e-8e91-46b0-b386-3a4658a7bc2c`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Mode: exterior-only (brief 1.6) + split research (1.7) + think-like-claude (1.8).
 
-## State (2026-12-07 19:15Z)
+## State (2026-12-07 19:35Z)
 
 - Baseline SHA `99e0f25c9028...` verified; byte copy at `cache/<id>/assets/baseline_99e0f25c9028.blend`. Baseline inspect + fresh-open done (express lane): `baseline_next30/inspect_baseline.json`, `fresh_open_baseline.json`.
 - r01 builder written and frozen: `modular/buildings/build_<id>_second_pass_r01.py` + `modular/buildings/second_pass/build_<id>_second_pass_{geom,part2,part3}_r01.py` (byte copies of the working files). Plain-Python plan check passes (`python .../build_<id>_second_pass_geom.py`: 40 openings, no errors). Not yet run in Blender.
-- One combined main-queue job (background task-95, still waiting for a slot) runs `baseline_next30/driver_spec.json`: baseline 13-view renders (cache copy) -> r01 build -> r01 fresh-open -> r01 inspect -> r01 13-view renders -> r01 matched views (`r01/cams.json`) -> baseline and r01 cutaways. The spec was extended to the r01 steps at 19:12Z while the job was still queued (noted in the spec).
+- Brief section 4 current-load note (14:15 EST): main-lane jobs now take 1-2 h, so the work is split into two queued jobs (at most 2 per building):
+  - Job 1 (background task-95, queue position 2, default 3600 s timeout) runs `baseline_next30/driver_spec.json` (restructured 19:25Z while still queued): r01 build -> fresh-open -> inspect -> iteration renders (roof, northwest, southeast at 700 px / 8 samples) into `r01/iter/` -> r01 matched views at iteration quality (`r01/cams_iter.json`) into `r01/matched/` -> baseline iteration renders into `baseline_next30/iter/`.
+  - Job 2 (background task-530, queued last, `--timeout 14400 --wait 36000`) runs `jobs/job2_spec.json` when it gets a slot: a SHA guard (`tools/guard_sha.py`, placeholder value that always fails until I set it), then the official 13-view set of the revision, the official baseline set, and the cutaways. Edit the spec after job 1: either guard = r01 SHA, or an r02 build + checks + official set.
 - Research: RESEARCH READY 818d30ec, ANSWER 1, ANSWER 2 (8b55b8d0, homography-rectified schedules). No open requests. Next request number: 3.
 - No reviews yet.
 
@@ -20,5 +22,5 @@ Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lea
 
 ## Next steps
 
-1. When task-95 ends: check `DRIVER_EXIT`, the log tail, every output; record the r01 SHA; copy the asset to `cache/<id>/assets/r01_<sha12>.blend`; build comparison sheets (`r01/comparisons/`), finish the r01 change-log entry, interior status from the cutaways; commit.
-2. Fix clear defects first (new revision if the asset changes), then spawn the primary reviewer (brief section 10, exterior-only).
+1. When task-95 ends: check `DRIVER_EXIT`, the log tail, every output; record the r01 SHA; copy the asset to `cache/<id>/assets/r01_<sha12>.blend`; build comparison sheets (`tools/compare_sheets.py`), finish the r01 change-log entry; commit.
+2. Update `jobs/job2_spec.json` before job 2 starts (guard SHA or r02 build). Fix clear defects first (new revision if the asset changes), then spawn the primary reviewer (brief section 10, exterior-only) once the official set exists.

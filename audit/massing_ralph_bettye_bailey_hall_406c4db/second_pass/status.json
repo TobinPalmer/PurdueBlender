@@ -7,7 +7,7 @@
   "split_research_mode": true,
   "interior_status": {
     "level": "placeholder",
-    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued and will replace this provisional note.",
+    "summary": "Provisional (from the first-pass builder audit/ralph_bettye_bailey_hall/build_bailey_hall_detail.py and the asset's material list): the single first-pass mesh carries a flat schematic first-floor plate (Bailey_Schematic_Lobby/Rehearsal/Support/Circulation faces at z ~0.08) inside the shell; no second floor, rooms, stairs or signature spaces. Baseline cutaways are queued (job 2) and will replace this provisional note.",
     "evidence": [],
     "checked_revision": "baseline"
   },
@@ -24,9 +24,9 @@
   "final_asset_sha256": null,
   "blockers": [],
   "notes": [
-    "Combined main-queue job (task-95) runs baseline_next30/driver_spec.json: baseline 13-view renders from the byte-identical cache copy, then the r01 build, fresh-open, inspect, 13-view renders, matched views and baseline + r01 cutaways. Spec extended to the r01 steps at 19:12Z while the job was still queued.",
+    "Brief section 4 load note (14:15 EST): work split into two queued main-lane jobs. Job 1 (task-95, baseline_next30/driver_spec.json, restructured 19:25Z while queued): r01 build, fresh-open, inspect, iteration renders (700 px, 8 samples), r01 matched views, baseline iteration renders. Job 2 (task-530, jobs/job2_spec.json, timeout 14400 s): SHA-guarded official 13-view set, official baseline set, cutaways; spec to be set after job 1.",
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
     "Research lead dossier: RESEARCH READY 818d30ec, RESEARCH ANSWER 1 818d30ec, RESEARCH ANSWER 2 8b55b8d0."
   ],
-  "updated_at": "2026-12-07T19:15:00Z"
+  "updated_at": "2026-12-07T19:35:00Z"
 }
