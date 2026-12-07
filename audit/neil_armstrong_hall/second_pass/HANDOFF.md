@@ -64,3 +64,20 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - Next: check the build log (ARMS_INT_ERROR, window check 0, capsule/reshape lines) and the check PNGs; if a defect
   shows, kill, fix, and re-queue build + final_pass; else let it finish; r09 builder copies + cache copy; sheets;
   change_log r9 Interior subsection + final SHA; commit; primary review_r03 (include brief 10 rule 1 skill line).
+
+## State 2026-12-07T19:45Z (supersedes the 17:55Z entry)
+
+- Exterior r09 detail pass committed in 7b13c5a8 and 3b29271e (builder + interior + change_log). RESEARCH ANSWER 7
+  (fdc62b65) applied: north brick run = 32 L3 windows on 33.09 modules with the 1.5-module n/W bay grid and three entry
+  blades (k = 14.5, 16, 17.5); south brick run = 15 columns re-phased one module east (margins as the answer, in metres),
+  1.5 m Sea Wolf pier at the curtain wall, the two columns over the dock share one grey-framed 2-bay assembly; south
+  curtain-wall blades now cover ~6.25 of 7.25 bays. Interior north cuts/kinds follow (`NORTH_CUTS_W/E`, `NORTH_KINDS_E`,
+  east stair wall 50.2 -> 51.0), north lobby x -4.41..4.90 with a lounge set per storey.
+- `tools/facade_harness.py` (no Blender): 0 window/partition conflicts on all 9 faces (harness run ~19:35Z).
+- `r09/sheet_pairs.json` fixed (dbwm_1/2, Kawneer hero, 2016_04, annotated 32/15-column research images); all
+  reference paths exist (the r09/ render paths fill in when the job finishes).
+- Job task-1613 (build + final_pass, all sets) still queued: position 4 of 28 at 19:40Z. It reads both builders at start.
+  No builder edits until it has started and finished (or been killed for a defect).
+- Deferred to r10 (Concerns): rear entrance has 4 door pairs (r2 reading of user photo 2) vs README row 185 "2-door-pair
+  vestibule" -- check both user rear photos first; east-tip ENE curtain-wall wrap; inner roof penthouse; W3 terrace;
+  sloped cap soffit.
