@@ -429,8 +429,8 @@
    "capture_date": "unknown (summer, post-2005)",
    "shows": [
     "SE semicircular brick stair tower (1S01): curved south/east nose is 100% blank brick; straight east wall (x 52.7, facing +X east) has ONE vertical stack of narrow slot windows (1 at F2, 1 at F3) ~1.3 m south of the re-entrant corner, above the F1 egress door",
-    "SE entrance canopy (1H02): cream precast fascia with 4 recessed rectangular panels on south face, supported on square red-brick corner column, wide concrete steps and dark metal rails",
-    "east facade junction at y 2.67: F2-F3 precast fin tips and top cornice sit flush with the SE corner brick wall (x 58.3), while F1 brick piers and F1 brick window wall step inward ~0.18-0.41 m under the F2 spandrel"
+    "SE entrance canopy (1H02): cream precast fascia with 3 recessed rectangular panels on south face (px 495..612) and 2 on short east return (px 625..665), supported on square red-brick corner column, wide concrete steps and dark metal rails",
+    "east facade junction at y 2.67: F2-F3 precast fin tips and top cornice sit flush with the SE corner brick wall (x 58.3), while F1 brick piers and F1 brick window wall step inward ~0.18-0.41 m under the F2 spandrel; Bay 1 (1H02, px 665..705) is solid brick and Bays 2-4 (Malott 102, px 708..765) have tall dark storefront glazing"
    ],
    "viewpoint": {
     "local_xy_m": [
@@ -455,7 +455,7 @@
    "shows": [
     "high-resolution leaf-off roof and site plan: main roof membrane, T-penthouse, NE and SE D-towers, 1S05 rounded SW stair roof",
     "rooftop laboratory exhaust fan/stack clusters: 8-fan cluster at x 40-48, y 34-42; 2-fan pair at x 41-45, y 21-26; 3 units on NW roof x 13-16, y 28-35; 3 units on SW roof x 21-25, y 0-8; 2 units on N roof x 27-30, y 44-47",
-    "west plaza deck (x 0.42-8.7, y 19.3-45.4): 3 trees in southern planter bed (y 19.3-30.5), E-W dividing curb at y ~30.5, bare concrete northern deck with single rectangular white skylight/curb at x ~4.5, y ~33, and sunken lightwell curb along x 7.1-8.7, y 22.8-30.6"
+    "west plaza deck (x 0.42-8.7, y 19.3-45.4): 2-3 small deciduous trees in southern planter bed (y 19.3-26.6, px 440..495, py 650..720), E-W dividing curb at y ~26.6 (py 650), bare concrete northern deck with single rectangular white skylight/curb at x ~4.5, y ~32.8 (px 465, py 590), and sunken lightwell curb along x 7.1-8.7, y 22.8-31.0 (large evergreens south of y 16 at py 750..960 are ground-level trees)"
    ],
    "viewpoint": {
     "local_xy_m": [
@@ -501,9 +501,9 @@
    "capture_date": "2011-07 (directory) and 2016-01 to 2016-07 (study)",
    "shows": [
     "Malott Commons exact location: 2011 directory lists OPP in rooms 110, 114, 118; after the 2012 Malott gift to OPP (p.49), room 110 became open pink 'COE Flex Space' 102 (732 SF, x 50.3-58.3, y 6.0-17.2) with ZERO west corridor wall into lobby 1H01 (2,303 SF) and 3 east windows; CoE minutes p.271 item 16 confirm laptop/small-table teaming lounge",
-    "exact local-metre window/door schedules: East F1 has 13 windows (bays 1 and 14 blank); West F2/F3 brick wing has two triplets [3]+[3] = 6 windows/floor (y 29.6-32.2 and y 35.8-38.4); West F1 has 5 windows (y 6.2-18.2) + 3 windows in Rm 141 lightwell (y 24.2-29.3); SW stair 1S05 is 1-storey internal stair with 0 exterior doors/windows",
+    "exact local-metre window/door schedules (p.54-56 + CAD p.175): East F1 has 11 openings (3 wide/tall storefronts in Malott 102 bays 2-4 + 8 small windows in bays 6-13; bays 1, 5, 14, 15 blank); West brick wing has two triplets [3]+[3] = 6 windows/floor on F1-F3 (y 23.6-25.5 and y 28.6-30.4; solid north of 31.0); West precast F1 has 6 windows (y 17.20, 13.91, 10.64, 7.37, 4.07, -2.45) + 1S05 internal stair (interior door at y ~0.42, 0 exterior doors/windows)",
     "CAD building width calibration (30 modules = 160'-0\" = 48.768 m -> 51.267 px/m): West brick outer face (x 8.70) to East precast fin tip is 49.68 m (x 58.38, matching GIS 58.30 to 0.08 m), resolving Discrepancy Item 19",
-    "p.67 civil/landscape plan: west plaza 3-tree planter bed (y 19.3-30.5) and south terrace ramp ~106 ft west of SE entrance"
+    "p.67 civil/landscape plan: west plaza 3-tree planter bed (y 19.3-26.6) and south terrace ramp ~106 ft west of SE entrance"
    ],
    "local_path": [
     "audit/potter_engineering/second_pass/sources/study2016_cad_evidence_sheet.jpg",
