@@ -1,0 +1,218 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "revision": "revision_r01",
+  "asset_path": "modular\\buildings\\massing_telecommunications_building_tel_8dfaccf.blend",
+  "asset_sha256": "01c86c5af3e264f2adb4a833f75e60267b10c5de16239ca837f28f5c99e792c7",
+  "collection_exists": true,
+  "object_count": 8,
+  "stray_objects": [],
+  "lights_in_asset": 0,
+  "cameras_in_asset": 0,
+  "external_images": [],
+  "external_libraries": [],
+  "materials_count": 59,
+  "total_verts": 47806,
+  "total_faces": 34641,
+  "bounds_min": [
+    -297.4518,
+    -163.4898,
+    0.0
+  ],
+  "bounds_max": [
+    -263.6867,
+    -143.2737,
+    10.74
+  ],
+  "size_m": [
+    33.7651,
+    20.2161,
+    10.74
+  ],
+  "true_coplanar_zfighting_pairs": 161,
+  "diff_material_coplanar_pairs": 14,
+  "non_ground_diff_material_coplanar_pairs": 14,
+  "coplanar_samples": [
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Vault_Wall_CoolGray",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Drywall_WarmOffWhite",
+      "overlap_m2": 0.00887,
+      "plane": [
+        0.0,
+        0.0,
+        1.0,
+        0.014
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Drywall_WarmOffWhite",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Vault_Wall_CoolGray",
+      "overlap_m2": 0.00887,
+      "plane": [
+        0.0,
+        0.0,
+        1.0,
+        3.195
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Drywall_WarmOffWhite",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Cove_Baseboard",
+      "overlap_m2": 0.00568,
+      "plane": [
+        0.0,
+        1.0,
+        0.0,
+        -154.401
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Drywall_WarmOffWhite",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Cove_Baseboard",
+      "overlap_m2": 0.00569,
+      "plane": [
+        0.0,
+        1.0,
+        0.0,
+        -154.251
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Staircases_Guardrails",
+      "mat1": "TEL_Stainless_Rail",
+      "obj2": "TEL_Interior_Staircases_Guardrails",
+      "mat2": "TEL_Concrete_Areaway",
+      "overlap_m2": 0.00116,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -293.633
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00052,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        4.998
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        4.998
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        4.998
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        4.998
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00052,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        4.998
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        0.732
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        0.732
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00052,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        0.732
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_NOC_And_SwitchVault",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_NOC_And_SwitchVault",
+      "mat2": "TEL_Server_Faceplate",
+      "overlap_m2": 0.00053,
+      "plane": [
+        -0.0,
+        -0.0,
+        1.0,
+        0.732
+      ]
+    }
+  ]
+}
