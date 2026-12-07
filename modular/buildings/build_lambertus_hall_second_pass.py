@@ -15,8 +15,10 @@ Heights: the west bay transoms, the coping, the L5 band and ribbon, the sign, th
 entrance and the roof plant footprints follow the research lead's measured answers (commit
 2042dca8); the other heights are estimates (+-0.5 m). The north and east faces are plan- and
 photo-derived. Interior: five floor plates with slabs at the facade floor lines; the west high bay
-(L1-L2) with catwalk, benching and the east strip rooms; double-height east notch alcoves (L1-L2);
-L1-L5 rooms, corridors, service cores and shafts and the NE stair traced from the BSA project-story
+(L1-L2) with catwalk, benching and the east strip rooms; double-height east notch alcoves (L1-L2)
+with a teal accent wall and a banquette set (bsa_n292); two L4 west teaching labs with butcher-block
+benches, instrument shelves and cord drops (ennead_dsc6339); L1-L5 rooms, corridors, service cores
+and shafts and the NE stair traced from the BSA project-story
 plans B-F (labelled estimates where the plans are unreadable); furniture keeps clear of door
 swings, cores and other furniture. Every room is listed in audit/lambertus_hall/second_pass/<rev>/
 interior_rooms.json (level, kind, wall faces); interior_layout.md gives the basis.
@@ -543,6 +545,9 @@ def make_materials():
     M["orange"] = mat_basic("LMBS int lounge fabric, orange", (0.72, 0.25, 0.04), 0.85)
     M["blue_fab"] = mat_basic("LMBS int lounge fabric, blue", (0.05, 0.11, 0.28), 0.85)
     M["epoxy"] = mat_basic("LMBS int lab bench top, black epoxy", (0.025, 0.025, 0.027), 0.3)
+    M["butcher"] = mat_basic("LMBS int teaching bench top, butcher-block maple", (0.58, 0.38, 0.18), 0.55, 0.0,
+                             0.5, 0.25, 9.0)
+    M["teal"] = mat_basic("LMBS int alcove accent wall, teal blue", (0.045, 0.13, 0.17), 0.85)
     M["cabinet"] = mat_basic("LMBS int lab casework, light grey", (0.62, 0.63, 0.63), 0.5)
     M["machine"] = mat_basic("LMBS int machine casing, grey-white", (0.55, 0.57, 0.58), 0.45, 0.2)
     M["core"] = mat_basic("LMBS int service core, grey", (0.40, 0.40, 0.41), 0.8)
@@ -1271,8 +1276,11 @@ def doors_for(breaks, w=1.0, off=0.6, min_len=2.6):
 GRID = {"class": ("class table group", 1.30, 1.00, 3.3, 3.0), "office": ("desk set", 0.80, 0.75, 2.6, 2.8),
         "open": ("desk set", 0.80, 0.75, 2.2, 2.4), "lab": ("lab bench", 1.80, 0.75, 4.6, 3.3),
         "nuclab": ("lab bench", 1.80, 0.75, 4.6, 3.3), "shop": ("workbench", 1.20, 0.45, 3.4, 2.6),
-        "store": ("storage rack", 1.20, 0.30, 3.0, 2.4), "bench": ("bench desks, 4 seats", 1.10, 1.17, 2.5, 2.6)}
-CARPETED = ("class", "office", "open", "conf", "lounge", "study", "meet", "bench", "team", "huddle", "collab")
+        "store": ("storage rack", 1.20, 0.30, 3.0, 2.4), "bench": ("bench desks, 4 seats", 1.10, 1.17, 2.5, 2.6),
+        "tlab": ("teaching lab bench", 1.80, 0.95, 4.4, 3.2)}
+CARPETED = ("class", "office", "open", "conf", "lounge", "study", "meet", "bench", "team", "huddle", "collab",
+            "alcove")
+ROOM_LABEL = {"tlab": "teaching lab", "alcove": "double-height notch alcove (L1-L2)"}   # names in the record
 ROOMS = []           # (level, kind, x0, x1, y0, y1) for the layout record
 
 
@@ -1295,7 +1303,7 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
     turns grid furniture 90 degrees (False: never); pts = explicit table centres for a huddle room;
     side = "y0" puts the single desk of a small office on the south wall instead of the north wall"""
     z = LV[lv]
-    ROOMS.append((lv + 1, kind, round(x0, 2), round(x1, 2), round(y0, 2), round(y1, 2)))
+    ROOMS.append((lv + 1, ROOM_LABEL.get(kind, kind), round(x0, 2), round(x1, 2), round(y0, 2), round(y1, 2)))
     tag = "L%d %s" % (lv + 1, kind)
     if kind in CARPETED:
         if ext is None:
@@ -1367,6 +1375,12 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
                 if s:
                     place(pr, "Interior | %s %s" % (tag, pr), s[0], s[1], z, rot)
                     n += 1
+                    if kind == "tlab":           # cord drops with reels over the instrument shelf (dsc6339)
+                        pc, zt = part("Interior | teaching lab cord drops"), ceil_of(lv)
+                        for d in (-0.9, 0.9):
+                            qx, qy = (s[0] - 0.31, s[1] + d) if rot else (s[0] + d, s[1] + 0.31)
+                            cyl(pc, MAT["dark"], (qx, qy, z + 1.62), (qx, qy, zt - 0.10), 0.018, seg=6)
+                            box(pc, MAT["dark"], qx - 0.07, qy - 0.07, zt - 0.10, qx + 0.07, qy + 0.07, zt - 0.02)
         if n == 0 and kind == "office":          # small office: one desk on the exterior or a cross wall
             yw, sg, r = (y0, 1.0, math.pi) if side == "y0" else (y1, -1.0, 0.0)
             if ext == "e" and clear(lv, x1 - 0.76, (y0 + y1) / 2, 0.73, 0.8, 0.05):
@@ -1406,6 +1420,14 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
             s = spot(lv, cx, cy, 0.89, 0.89, (x0, x1, y0, y1))
             if s:
                 place("round table, 4 seats", "Interior | %s round table" % tag, s[0], s[1], z)
+    elif kind == "alcove":                       # notch alcove (bsa_n292): teal wall on the north face, banquette
+        zt = zc if zc not in (None, False) else ceil_of(lv)
+        ya = y1 - 0.012
+        part("Interior | notch alcove accent walls").face(
+            [(x0 + 0.02, ya, z), (x1 - 0.02, ya, z), (x1 - 0.02, ya, zt), (x0 + 0.02, ya, zt)], MAT["teal"])
+        s = spot(lv, (x0 + x1) / 2, y1 - 0.83, 0.74, 0.80, (x0, x1, y0, y1), gap=0.0)
+        if s:
+            place("banquette set", "Interior | %s banquette set" % tag, s[0], s[1], z, 0.0)
     elif kind == "collab":                       # collaboration area: tables for four on a loose grid
         for cx in axis_positions(x0, x1, 1.03, 2.4, 0.3):
             for cy in axis_positions(y0, y1, 1.03, 2.4, 0.3):
@@ -1715,7 +1737,7 @@ def build_l1_commons():
         y += 0.12
     place("conference table, 8 seats", "Interior | L1 wood meeting room table", 10.8, 29.0, 0.0, 0.0)
     fill("lounge", W(28.0), 2.7, 26.2, YS_N - 0.05, 0, zc=False)
-    for k, x in enumerate((3.9, 6.5)):
+    for k, x in enumerate((3.9, 6.35)):
         place("lobby bench", "Interior | lobby bench %02d" % (k + 1), x, 26.62, 0.0, math.pi)
         place("commons table", "Interior | commons table %02d" % (k + 1), x, 28.4, 0.0)
     fixtures(part("Interior | L1 light fixtures"), W(28.0) + 0.3, 7.5, 26.4, 32.1, LV[2] - SLAB, dx=2.6, dy=2.9)
@@ -1749,7 +1771,8 @@ def build_l1_commons():
     pwall(pw, "y", 13.8, YS_S, -27.6, 0.0, z1, doors=[(-29.4, -28.4)])
     fill("lab", xr_in(YS_S, -27.6)[0], 6.99, YS_S, -27.65, 0, side="x1", ext="w")
     fill("lab", 7.13, 13.73, YS_S, -27.65, 0, side="x0")
-    # east band (plan B): conference room, benching, team room, double-height notch huddle rooms, two
+    # east band (plan B): conference room, benching, team room, double-height notch alcoves (teal accent
+    # wall and a banquette set, bsa_n292; the door is just south of the banquette set), two
     # service shafts, the loading room behind the overhead door and service door, a store and three
     # conference rooms
     shafts = [(16.67, 18.6, -9.63, -8.6), (16.67, 18.3, 7.6, 8.63)]
@@ -1759,8 +1782,9 @@ def build_l1_commons():
         core_box(ps, a, b, c, d, 0.0, z1)
         ROOMS.append((1, "service shaft", a, b, c, d))
     east_band(0, [YS_S, -27.55, -21.6, -15.2, -9.7, -6.9, 2.475, 5.7, 8.7, 14.15, 18.65, 21.85, 26.0],
-              ["conf", "bench", "team", "huddle", "office", "loading", "store", "office", "huddle", "conf", "conf",
-               "conf"], dmap={7: [(5.95, 6.95)]}, zcs={3: ceil_of(1), 8: ceil_of(1)})
+              ["conf", "bench", "team", "alcove", "office", "loading", "store", "office", "alcove", "conf", "conf",
+               "conf"], dmap={3: [(-12.9, -11.9)], 7: [(5.95, 6.95)], 8: [(11.1, 12.1)]},
+              zcs={3: ceil_of(1), 8: ceil_of(1)})
 
 
 
@@ -1825,7 +1849,7 @@ def build_l2():
     pwall(pw, "y", 12.4, 27.6, yn, z0, z1, mat=MAT["wood"])
     pwall(pw, "x", 32.40, 7.79, 8.47, z0, 7.4, t=0.12, mat=MAT["wood"])   # closure under the transfer beam
     for k, yy in enumerate((28.9, 31.1)):        # plan C: two tables for four
-        place("commons table", "Interior | L2 meeting room table %02d" % (k + 1), 10.1, yy, z0)
+        place("commons table", "Interior | L2 meeting room table %02d" % (k + 1), 9.95, yy, z0)
     place("display screen", "Interior | L2 meeting room display screen", 12.285, 30.0, z0 + 1.0, -math.pi / 2)
     carpet(part("Interior | carpet tile areas"), 7.9, 12.33, 27.65, yn, z0)
     fixtures(part("Interior | L2 light fixtures"), 8.2, 12.1, 27.9, yn - 0.2, z1, dx=1.9, dy=2.0)
@@ -1872,8 +1896,9 @@ def build_l4():
     """L4 (plan E): narrow east corridor (wall x 14.85); inner N-S corridor x 0.42..2.12 and a cross
     corridor y 27.73..29.29 that ends at one west lite; west office column, north office row and an
     open meeting area at the stair door; conference room, meeting room, benching and a lounge;
-    table-group classrooms, a lab around the south core, a large classroom, a south-west classroom and
-    a conference room to the south; two grey service cores"""
+    two west teaching labs with butcher-block benches (ennead_dsc6339), an inner table-group classroom,
+    a lab around the south core, a large classroom, a south-west classroom and a conference room to
+    the south; two grey service cores"""
     lv, z0, z1 = 3, LV[3], ceil_of(3)
     pw = part("Interior | L4 partitions")
     XC, yn = 14.85, YS_N - 0.05
@@ -1918,11 +1943,12 @@ def build_l4():
     fill("lounge", 2.2, 13.0, 10.07, 14.37, lv)
     fill("bench", 2.2, 10.93, 2.26, 10.0, lv, turn=True)
     fill("store", 11.07, 14.78, 2.26, 4.6, lv)
-    # south (plan E): table-group classrooms, a lab around the south core, the large classroom, a
-    # south-west classroom and a conference room
-    fill("class", xr_in(-3.93, 2.12)[0], 5.43, -3.93, 2.12, lv, side="x1", ext="w")
+    # south (plan E): two west teaching labs (butcher-block benches, stools on the east side facing the
+    # west windows; ennead_dsc6339), an inner classroom, a lab around the south core, the large
+    # classroom, a south-west classroom and a conference room
+    fill("tlab", xr_in(-3.93, 2.12)[0], 5.43, -3.93, 2.12, lv, ext="w", turn=True)
     fill("class", 5.57, 14.78, -3.93, 2.12, lv, side="x1")
-    fill("class", xr_in(-15.23, -4.07)[0], 7.13, -15.23, -4.07, lv, side="x1", ext="w")
+    fill("tlab", xr_in(-15.23, -4.07)[0], 7.13, -15.23, -4.07, lv, ext="w", turn=True)
     fill("lab", 7.27, 14.78, -15.23, -4.07, lv, side="x1")
     fill("class", xr_in(-27.23, -15.37)[0], 14.78, -27.23, -15.37, lv, ext="w")
     fill("class", xr_in(YS_S, -27.37)[0], 9.38, YS_S, -27.37, lv, side="x1", ext="w")
@@ -2134,6 +2160,36 @@ def make_protos():
     box(p, MAT["cabinet"], -0.6, -0.3, 0.0, 0.6, 0.3, 0.95, skip=("+z",))
     box(p, MAT["table"], -0.62, -0.32, 0.95, 0.62, 0.32, 0.98)
     box(p, MAT["screen_av"], -0.25, -0.10, 0.98, 0.25, -0.07, 1.30)
+    p = proto("banquette set")                 # notch alcove (bsa_n292): wall banquette, table, two chairs
+    for sx in (-0.68, 0.68):
+        for sy in (0.24, 0.74):
+            box(p, D, sx - 0.015, sy - 0.015, 0.0, sx + 0.015, sy + 0.015, 0.20, skip=("+z",))
+    box(p, MAT["chair_blue"], -0.72, 0.20, 0.20, 0.72, 0.66, 0.45)
+    box(p, MAT["blue_fab"], -0.72, 0.66, 0.20, 0.72, 0.78, 0.95)
+    box(p, MAT["table"], -0.70, -0.38, 0.72, 0.70, 0.24, 0.75)
+    cyl(p, D, (0.0, -0.07, 0.03), (0.0, -0.07, 0.72), 0.04, seg=8)
+    box(p, D, -0.30, -0.30, 0.0, 0.30, 0.16, 0.03)
+    for sx in (-0.40, 0.40):
+        chair(p, MAT["rail_white"], sx, -0.62, -1)
+    p = proto("teaching lab bench")            # teaching lab (ennead_dsc6339): butcher-block top, shelf, stools
+    WH = MAT["rail_white"]
+    box(p, MAT["butcher"], -1.80, -0.45, 0.88, 1.80, 0.45, 0.93)
+    for sx in (-1.74, 1.74):
+        for sy in (-0.39, 0.39):
+            box(p, WH, sx - 0.025, sy - 0.025, 0.0, sx + 0.025, sy + 0.025, 0.88, skip=("+z",))
+        box(p, WH, sx - 0.02, -0.37, 0.14, sx + 0.02, 0.37, 0.18)
+    box(p, WH, -1.72, -0.02, 0.14, 1.72, 0.02, 0.18)
+    for sx in (-1.2, 1.2):
+        box(p, WH, sx - 0.025, 0.33, 0.93, sx + 0.025, 0.38, 1.62)
+    box(p, WH, -1.45, 0.18, 1.40, 1.45, 0.44, 1.43)
+    for bx, bw, bh in ((-0.95, 0.42, 0.17), (-0.25, 0.36, 0.14), (0.55, 0.44, 0.19)):
+        box(p, D, bx - bw / 2, 0.20, 1.43, bx + bw / 2, 0.42, 1.43 + bh, skip=("-z",))
+    for mx in (-0.55, 0.65):
+        box(p, MAT["screen_av"], mx - 0.27, 0.10, 1.02, mx + 0.27, 0.13, 1.34)
+        box(p, D, mx - 0.02, 0.13, 0.93, mx + 0.02, 0.16, 1.10)
+        box(p, D, mx - 0.12, 0.08, 0.93, mx + 0.12, 0.22, 0.94)
+    for sx in (-0.8, 0.8):
+        chair(p, WH, sx, -0.74, -1, h=0.64)
 
 
 # ---------------------------------------------------------------- interior assembly
