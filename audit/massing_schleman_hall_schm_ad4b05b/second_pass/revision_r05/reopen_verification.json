@@ -1,0 +1,32 @@
+{
+  "building_id": "massing_schleman_hall_schm_ad4b05b",
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_schleman_hall_schm_ad4b05b.blend",
+  "asset_sha256": "f4916886512d3c81dfff61f5776c51bf943ee5f62ba818ded305bde339bd418f",
+  "scene": "Building_massing_schleman_hall_schm_ad4b05b",
+  "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
+  "root_identity": true,
+  "object_count": 91,
+  "mesh_count": 18,
+  "light_count": 72,
+  "leaked_objects_outside_collection": [],
+  "material_count": 47,
+  "materialless_meshes": [],
+  "unpacked_external_images": [],
+  "bounds_min_m": [
+    -141.8705,
+    -204.8494,
+    -0.15
+  ],
+  "bounds_max_m": [
+    -113.7104,
+    -148.6808,
+    16.73
+  ],
+  "size_m": [
+    28.1602,
+    56.1685,
+    16.88
+  ],
+  "blender_version": "5.3.0"
+}
