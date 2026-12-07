@@ -2,6 +2,8 @@
  "revision": "r01",
  "base_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
  "deleted": [
+  "MATH_10th_Ribbon_Glass_East",
+  "MATH_10th_Ribbon_Glass_West",
   "MATH_2026_Aluminum_Mullions",
   "MATH_2026_East_Entrance_Glazing",
   "MATH_2026_East_Entrance_Mullions",
@@ -768,15 +770,38 @@
     "MATH_10th_Pen_0.9_1.8",
     "MATH_10th_Pen_0.9_3.5",
     "MATH_10th_Persian_Rug",
-    "MATH_10th_Ribbon_Glass_East",
-    "MATH_10th_Ribbon_Glass_West",
     "MATH_10th_Sofa_Back",
     "MATH_10th_Sofa_Base",
     "MATH_10th_Table_Pedestal_-3.2",
     "MATH_10th_Table_Pedestal_0.0",
     "MATH_10th_Table_Pedestal_3.2"
    ],
-   "set_size": 110
+   "set_size": 108
+  },
+  "coplanar_lib_border_terrazzo": {
+   "delta_m": [
+    0.0,
+    0.0,
+    -0.003
+   ],
+   "regex": "^MATH_Lib_Border_Terrazzo$",
+   "top_level_moved": [
+    "MATH_Lib_Border_Terrazzo"
+   ],
+   "set_size": 1
+  },
+  "coplanar_175_screen_displays": {
+   "delta_m": [
+    0.0,
+    0.004,
+    0.0
+   ],
+   "regex": "^MATH_175_Screen_Display_",
+   "top_level_moved": [
+    "MATH_175_Screen_Display_-2.5",
+    "MATH_175_Screen_Display_-7.5"
+   ],
+   "set_size": 2
   }
  },
  "clamped": [
@@ -786,8 +811,6 @@
   "MATH_10th_Floor_Walnut_Parquet"
  ],
  "hidden": [
-  "MATH_10th_Ribbon_Glass_East (glass ribbon inside the new central block)",
-  "MATH_10th_Ribbon_Glass_West (glass ribbon inside the new central block)",
   "collection Reference_Incompatible_Geometry_math_sciences (hide_render + excluded; 179 objects)"
  ],
  "rebuilt_slabs": [
@@ -837,6 +860,95 @@
  "notes": [
   "loaded baseline from cache copy C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\math_sciences\\assets\\r00_6b9b873d0f82.blend"
  ],
+ "true_world_vs_evaluated_mismatch": [
+  "MATH_175_Chair_Back_0_-2.9",
+  "MATH_175_Chair_Back_0_-4.8",
+  "MATH_175_Chair_Back_1_-2.9",
+  "MATH_175_Chair_Back_1_-4.8",
+  "MATH_175_Chair_Back_2_-2.9",
+  "MATH_175_Chair_Back_2_-4.8",
+  "MATH_175_Chair_Back_3_-2.9",
+  "MATH_175_Chair_Back_3_-4.8",
+  "MATH_175_Chair_Back_4_-2.9",
+  "MATH_175_Chair_Back_4_-4.8",
+  "MATH_175_Chair_Back_5_-2.9",
+  "MATH_175_Chair_Back_5_-4.8",
+  "MATH_175_Chair_Back_6_-2.9",
+  "MATH_175_Chair_Back_6_-4.8",
+  "MATH_175_Chair_Back_7_-2.9",
+  "MATH_175_Chair_Back_7_-4.8",
+  "MATH_175_Chair_Pedestal_0_-2.9",
+  "MATH_175_Chair_Pedestal_0_-4.8",
+  "MATH_175_Chair_Pedestal_1_-2.9",
+  "MATH_175_Chair_Pedestal_1_-4.8",
+  "MATH_175_Chair_Pedestal_2_-2.9",
+  "MATH_175_Chair_Pedestal_2_-4.8",
+  "MATH_175_Chair_Pedestal_3_-2.9",
+  "MATH_175_Chair_Pedestal_3_-4.8",
+  "MATH_175_Chair_Pedestal_4_-2.9",
+  "MATH_175_Chair_Pedestal_4_-4.8",
+  "MATH_175_Chair_Pedestal_5_-2.9",
+  "MATH_175_Chair_Pedestal_5_-4.8",
+  "MATH_175_Chair_Pedestal_6_-2.9",
+  "MATH_175_Chair_Pedestal_6_-4.8",
+  "MATH_175_Chair_Pedestal_7_-2.9",
+  "MATH_175_Chair_Pedestal_7_-4.8",
+  "MATH_175_Chair_Seat_0_-2.9",
+  "MATH_175_Chair_Seat_0_-4.8",
+  "MATH_175_Chair_Seat_1_-2.9",
+  "MATH_175_Chair_Seat_1_-4.8",
+  "MATH_175_Chair_Seat_2_-2.9",
+  "MATH_175_Chair_Seat_2_-4.8",
+  "MATH_175_Chair_Seat_3_-2.9",
+  "MATH_175_Chair_Seat_3_-4.8",
+  "MATH_175_Chair_Seat_4_-2.9",
+  "MATH_175_Chair_Seat_4_-4.8",
+  "MATH_175_Chair_Seat_5_-2.9",
+  "MATH_175_Chair_Seat_5_-4.8",
+  "MATH_175_Chair_Seat_6_-2.9",
+  "MATH_175_Chair_Seat_6_-4.8",
+  "MATH_175_Chair_Seat_7_-2.9",
+  "MATH_175_Chair_Seat_7_-4.8",
+  "MATH_175_Desk_Leg_1_-5.0",
+  "MATH_175_Desk_Leg_2_-5.0"
+ ],
+ "objects_with_constraints_or_nonobject_parent": [],
+ "hidden_baked": [
+  "MATH_Lib_Stack_1",
+  "MATH_Lib_Book_0_0_0",
+  "MATH_Lib_Book_0_0_1",
+  "MATH_Lib_Book_0_0_2",
+  "MATH_Lib_Book_0_0_3",
+  "MATH_Lib_Book_0_0_4",
+  "MATH_Lib_Book_0_0_5",
+  "MATH_Lib_Book_0_0_6",
+  "MATH_Lib_Book_0_0_7",
+  "MATH_Lib_Book_0_0_8",
+  "MATH_Lib_Book_0_0_9",
+  "MATH_Lib_Book_0_1_0",
+  "MATH_Lib_Book_0_1_1",
+  "MATH_Lib_Book_0_1_2",
+  "MATH_Lib_Book_0_1_3",
+  "MATH_Lib_Book_0_1_4",
+  "MATH_Lib_Book_0_1_5",
+  "MATH_Lib_Book_0_1_6",
+  "MATH_Lib_Book_0_1_7",
+  "MATH_Lib_Book_0_1_8",
+  "MATH_Lib_Book_0_1_9",
+  "MATH_Lib_Book_0_2_0",
+  "MATH_Lib_Book_0_2_1",
+  "MATH_Lib_Book_0_2_2",
+  "MATH_Lib_Book_0_2_3",
+  "MATH_Lib_Book_0_2_4",
+  "MATH_Lib_Book_0_2_5",
+  "MATH_Lib_Book_0_2_6",
+  "MATH_Lib_Book_0_2_7",
+  "MATH_Lib_Book_0_2_8",
+  "MATH_Lib_Book_0_2_9",
+  "MATH_Lib_Book_0_3_0",
+  "MATH_Lib_Book_0_3_1"
+ ],
+ "hidden_clamped": [],
  "new_objects": [
   "MATH_SP_Coping_Precast_White",
   "MATH_SP_GlazingSupport_Int_Blind",
@@ -883,14 +995,26 @@
    40.5
   ]
  },
+ "bounds_world_incl_hidden": {
+  "min": [
+   -18.815,
+   -33.995,
+   -0.005
+  ],
+  "max": [
+   18.58,
+   33.805,
+   40.5
+  ]
+ },
  "within_manifest_bounds": true,
  "objects_not_under_root": [],
  "root_matrix_identity": true,
  "images": [],
  "libraries": [],
- "object_count_collection": 582,
- "object_count_total": 761,
+ "object_count_collection": 580,
+ "object_count_total": 759,
  "saved": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\math_sciences.blend",
- "sha256": "ccef5dcf7875ac36a67f55287c10d99be7a7a3d860702f227a619aa10df3808e",
- "bytes": 866578
+ "sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
+ "bytes": 869285
 }

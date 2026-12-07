@@ -73,7 +73,8 @@ ROOT = bpy.data.objects["AssetRoot_math_sciences"]
 DELETE = [r"^MATH_SP_", r"^MATH_Ground_Slab", r"^MATH_Corner_Tower", r"^MATH_End_(Glass|Mullion|Wall)", r"^MATH_Pilotis",
           r"^MATH_Ground_Curtain", r"^MATH_Entrance_Canopy", r"^MATH_Fin_", r"^MATH_Rooftop_Penthouse", r"^MATH_Penthouse_",
           r"^MATH_Communications_Mast", r"^MATH_Antenna", r"^MATH_West_Plaza", r"^MATH_Lantern", r"^MATH_Corrected_GIS_",
-          r"^MATH_2026_(Perforated_Brick|Recessed_Facade|Limestone_Window|Aluminum_Mullion|East_Entrance)"]
+          r"^MATH_2026_(Perforated_Brick|Recessed_Facade|Limestone_Window|Aluminum_Mullion|East_Entrance)",
+          r"^MATH_10th_Ribbon_Glass_(East|West)"]  # first-pass 10th-floor ribbon glazing, superseded by the new facade
 DRX = re.compile("|".join(DELETE))
 dels = [o for o in bpy.data.objects if DRX.match(o.name)]
 dset = {o.name for o in dels}
@@ -117,6 +118,10 @@ def move_set(key, regex, delta):
 move_set("lecture_hall_175", r"^MATH_175_", (9.0, 0.0, -0.4))  # base slab (0.4 m plinth) was deleted
 move_set("third_floor_library_set", r"^(MATH_Lib_|MATH_2026_Library_|MATH_2026_Inferred_Group_Room_|MATH_2026_Testing_Room_352_|MATH_2026_Third_Floor_)", (4.6, -18.0, 1.47))
 move_set("tenth_floor_set", r"^MATH_10th_", (6.8, -3.5, 2.57))
+# coincident (coplanar overlapping) faces render black in Cycles; these two pairs can be seen through the glazing
+# (coplanar_audit.py): nudge one member of each pair by a few millimetres
+move_set("coplanar_lib_border_terrazzo", r"^MATH_Lib_Border_Terrazzo$", (0.0, 0.0, -0.003))
+move_set("coplanar_175_screen_displays", r"^MATH_175_Screen_Display_", (0.0, 0.004, 0.0))
 
 for o in bpy.data.objects:
     if o.type == "MESH" and re.match(r"^MATH_10th_(Floor_Walnut_Parquet|Ceiling|Feature_Wall_(North|South))", o.name):
@@ -131,10 +136,6 @@ for o in bpy.data.objects:
             v.co = mi @ w
         o.data.update()
         rep["clamped"].append(o.name)
-    if re.match(r"^MATH_10th_Ribbon_Glass_(East|West)", o.name):
-        o.hide_render = True
-        o.hide_viewport = True
-        rep["hidden"].append(o.name + " (glass ribbon inside the new central block)")
 
 PLATE = [(-5.25, -26.75), (-2.30, -26.75), (-2.30, -28.10), (14.15, -28.10), (14.15, -26.75), (17.05, -26.75),
          (17.05, 13.05), (14.15, 13.05), (14.15, 14.45), (-2.30, 14.45), (-2.30, 13.05), (-5.25, 13.05)]

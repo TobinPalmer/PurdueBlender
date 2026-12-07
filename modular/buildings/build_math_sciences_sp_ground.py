@@ -11,20 +11,25 @@ def _rnd(*k):
     return int(_hl.md5(repr(k).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
 
 
-def storefront(F, mb, u0, u1, z0, z1, pitch=1.525, transom=2.30, doors=()):
-    """Dark-bronze storefront: glass + mullions; doors = list of u centres (double door 1.8 wide)."""
+def storefront(F, mb, u0, u1, z0, z1, pitch=1.525, transom=2.30, doors=(), ends=(True, True)):
+    """Dark-bronze storefront: glass + mullions; doors = list of u centres (double door 1.8 wide).
+    No two crossing members share a face plane (coincident faces render black in Cycles): mullions -0.055..0.035,
+    rails -0.06..0.04, door jambs -0.08..0.045 stopping under the door transom bar, no mullion inside a door
+    opening; ends=(False, .) drops an end mullion that an adjoining storefront already provides."""
     F.rect(mb, M["glass"], u0, u1, z0, z1)
     n = max(1, int(round((u1 - u0) / pitch)))
     p = (u1 - u0) / n
     for i in range(n + 1):
         u = u0 + i * p
-        F.slab(mb, M["bronze"], u - 0.03, u + 0.03, z0, z1, -0.06, 0.04)
+        if (i == 0 and not ends[0]) or (i == n and not ends[1]) or any(abs(u - d) < 1.04 for d in doors):
+            continue
+        F.slab(mb, M["bronze"], u - 0.03, u + 0.03, z0, z1, -0.055, 0.035)
     F.slab(mb, M["bronze"], u0, u1, z0, z0 + 0.10, -0.06, 0.04)
     F.slab(mb, M["bronze"], u0, u1, z1 - 0.08, z1, -0.06, 0.04)
     for d in doors:
         F.slab(mb, M["bronze"], d - 0.95, d + 0.95, transom - 0.04, transom + 0.04, -0.08, 0.04)
         for u in (d - 0.95, d, d + 0.95):
-            F.slab(mb, M["bronze"], u - 0.05, u + 0.05, z0, transom, -0.08, 0.04)
+            F.slab(mb, M["bronze"], u - 0.05, u + 0.05, z0, transom - 0.04, -0.08, 0.045)
         for s in (-1, 1):
             F.slab(mb, M["bronze"], d + s * 0.45 - 0.02, d + s * 0.45 + 0.02, 0.95, 1.05, -0.12, -0.08)
     rest = [d for d in doors]
@@ -66,9 +71,12 @@ def build_ground():
     storefront(Fe, g, 0.0, Fe.L, 0.0, 2.95, doors=(-4.4 + 20.2, 1.7 + 20.2))
     # solid white end bays / ground boxes
     g.box(W, SZ_W, -4.30, -21.46, -20.2, 0.0, 2.95, skip=("-z",))
-    g.box(W, SZ_W, -4.30, 11.9, SZ_N, 0.0, 2.95, skip=("-z",))  # closes the arcade end at the vestibule's north line
+    # closes the arcade end at the vestibule's north line AND the north end of the west corridor (r01d: the
+    # corridor x -4.30..CB_W was open to the north at y 11.9..13.35 and read as a black doorway in NW views)
+    # (+y skipped: it was coplanar with the tower's white end face at y 13.35 and rendered black - not a void)
+    g.box(W, SZ_W, CB_W + 0.15, 11.9, SZ_N, 0.0, 2.95, skip=("-z", "+y"))
     g.box(W, 16.10, SZ_E, -27.05, -20.2, 0.0, 4.40, skip=("-z",))
-    g.box(W, 16.10, SZ_E, 12.0, SZ_N, 0.0, 2.95, skip=("-z",))
+    g.box(W, 16.10, SZ_E, 12.0, SZ_N, 0.0, 2.95, skip=("-z", "+y"))  # +y coplanar with the tower end face
     g.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
     g.box(W, CB_E, 17.87, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
     Fd = Facade((SZ_E, -27.05), (SZ_E, -20.2))
@@ -76,7 +84,8 @@ def build_ground():
     Fd.slab(g, M["bronze"], u - 0.95, u + 0.95, 0.0, 2.35, -0.03, 0.0)
     Fd.slab(g, M["spandrel"], u - 0.85, u + 0.85, 0.08, 2.25, -0.035, -0.03)
     # paving under canopies, interior floor
-    g.hrect(M["paving"], -7.15, -4.30, -21.46, SZ_N, 0.004)
+    g.hrect(M["paving"], -7.15, -4.30, -21.46, 9.0, 0.004)  # split around the vestibule floor (no coplanar overlap)
+    g.hrect(M["paving"], -7.15, SZ_W, 11.9, SZ_N, 0.004)
     g.hrect(M["paving"], 16.10, 18.58, -20.2, SZ_N, 0.004)
     g.hrect(M["terrazzo"], -4.30, 16.10, CB_S, CB_N, 0.003)
     # --- SW projection (white precast, GIS polygon) ---
@@ -87,7 +96,7 @@ def build_ground():
         A, B = sw[i], sw[(i + 1) % len(sw)]
         Fp = Facade(A, B)
         if Fp.L > 0.3 and not (abs(A[0] - SZ_W) < 1e-3 and abs(B[0] - SZ_W) < 1e-3):
-            Fp.slab(g, W, 0.0, Fp.L, 3.70, 3.88, 0.0, 0.25)
+            Fp.slab(g, W, 0.0, Fp.L, 3.70, 3.88 + 0.004 * (i % 3), 0.0, 0.25)  # corner overlaps: distinct tops
     g.box(W, -14.2, -10.8, -25.2, -21.9, 3.70, 5.20, skip=("-z",), mats={"+z": M["membrane_light"]})
     # --- south projection (white precast + roof units) ---
     sp = _ccw([(-2.454, CB_S), (-2.303, -33.774), (12.922, -33.961), (12.829, CB_S)])
@@ -95,7 +104,7 @@ def build_ground():
     for i in range(3):
         A, B = sp[i], sp[i + 1]
         Fp = Facade(A, B)
-        Fp.slab(g, W, -0.03, Fp.L + 0.03, 4.60, 5.00, -0.03, 0.25)
+        Fp.slab(g, W, -0.03, Fp.L + 0.03, 4.60, 5.00 + 0.004 * (i % 3), -0.03, 0.25)  # corner overlaps: distinct tops
     Fe2 = Facade((12.922, -33.961), (12.829, CB_S))
     u = 2.75
     Fe2.slab(g, M["bronze"], u - 0.95, u + 0.95, 0.0, 2.35, -0.03, 0.0)
@@ -108,12 +117,12 @@ def build_ground():
     nx0, nx1, ny0, ny1 = -10.75, SZ_W, 9.0, 11.9
     g.box(W, nx0, nx1, ny0, ny1, 2.90, 3.70, skip=("-z", "+x"), mats={"+z": M["membrane_light"]})
     g.hrect(M["int_ceiling"], nx0 + 0.05, nx1, ny0 + 0.05, ny1 - 0.05, 2.89, up=False)
-    g.hrect(M["terrazzo"], nx0, nx1, ny0, ny1, 0.004)
+    g.hrect(M["terrazzo"], nx0, -4.30, ny0, ny1, 0.004)  # whole vestibule incl. the arcade strip it encloses
     for A, B, dr in [((nx0, ny1), (nx0, ny0), (1.45,)), ((nx0, ny0), (nx1, ny0), ()), ((nx1, ny1), (nx0, ny1), ())]:
         Fv = Facade(A, B)
         storefront(Fv, g, 0.0, Fv.L, 0.0, 2.90, pitch=1.45, doors=dr)
     Fv = Facade((nx1, ny0), (-4.30, ny0))  # vestibule closure under the canopy, back to the storefront line
-    storefront(Fv, g, 0.0, Fv.L, 0.0, 2.95, pitch=1.25)
+    storefront(Fv, g, 0.0, Fv.L, 0.0, 2.95, pitch=1.25, ends=(False, True))
     # --- neck: enclosed glazed link ---
     kx0, kx1, ky0, ky1 = -2.64, 15.0, CB_N, 18.08
     g.box(W, kx0, kx1, ky0, ky1, 3.40, 4.40, skip=("-z", "-y", "+y"), mats={"+z": M["membrane"]})
@@ -122,7 +131,7 @@ def build_ground():
     for A, B in [((kx0, ky1), (kx0, ky0)), ((kx1, ky0), (kx1, ky1))]:
         Fk = Facade(A, B)
         storefront(Fk, g, 0.0, Fk.L, 0.0, 3.40, pitch=1.67, transom=2.4, doors=(Fk.L / 2,))
-        Fk.slab(g, W, Fk.L / 2 - 1.6, Fk.L / 2 + 1.6, 3.10, 3.40, -1.5, 0.0)  # entrance canopy
+        Fk.slab(g, W, Fk.L / 2 - 1.6, Fk.L / 2 + 1.6, 3.10, 3.40, -1.5, -0.065)  # entrance canopy (clear of glass/rail)
     # --- north wing (GIS polygon, brick with bands) ---
     nw = _ccw([(-2.622, 18.098), (-1.448, 18.574), (-1.85, 20.325), (1.998, 33.805), (10.677, 33.801),
                (14.375, 20.379), (13.982, 18.832), (15.034, 18.034)])
@@ -131,7 +140,7 @@ def build_ground():
     for i in range(len(nw)):
         A, B = nw[i], nw[(i + 1) % len(nw)]
         Fq = Facade(A, B)
-        Fq.slab(g, W, 0.0, Fq.L, 5.35, 5.92, -0.0, 0.30)
+        Fq.slab(g, W, 0.0, Fq.L, 5.35, 5.92 + 0.004 * (i % 3), -0.0, 0.30)  # corner overlaps: distinct tops
         Fq.rect(g, M["spandrel"], 0.0, Fq.L, 4.80, 5.35, depth=0.0)
         Fq.rect(g, W, 0.0, Fq.L, 4.35, 4.80, depth=0.0)
         k = 1

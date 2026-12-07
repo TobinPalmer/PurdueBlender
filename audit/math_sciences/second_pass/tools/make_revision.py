@@ -1,0 +1,232 @@
+# Produce a review revision folder for math_sciences from the SAVED asset (never saves it).
+# Blender only via run_blender.py (Cycles CPU, absolute paths). Steps: exact cache copy, builder snapshot, build report,
+# fresh-open check, official 13-view set (sp_render.py), close-ups + matched views (closeups.py), contact sheets,
+# before/after sheets vs the previous revision, captioned matched-view renders (repo) + photo|render sheets (cache only),
+# render_meta.json.
+# Usage: python audit/math_sciences/second_pass/tools/make_revision.py rNN [--prev baseline_next30] [--res 1100]
+#        [--samples 24] [--skip-render] [--skip-closeups]
+import subprocess, sys, os, json, shutil, hashlib, argparse, glob, datetime, math
+
+from PIL import Image, ImageDraw
+
+WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
+C = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\math_sciences"
+SP = os.path.join(WC, "audit", "math_sciences", "second_pass")
+A = os.path.join(WC, "modular", "buildings", "math_sciences.blend")
+RB = [sys.executable, "audit/second_pass_rossen_next30/tools/run_blender.py", "--building", "math_sciences", "--"]
+VIEWS = ["north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "roof",
+         "eye_south", "eye_north", "eye_east", "eye_west"]
+SRC = os.path.join(WC, "research", "second_pass", "buildings", "math_sciences", "sources")
+MATCHED = {
+    "match_823_se": ("HIST823", "Purdue eArchives pbuildings item 823 (undated B&W photograph, south-east)",
+                     "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/823/",
+                     os.path.join(SRC, "archive", "math_sciences_archive_823.jpg")),
+    "match_824_w": ("HIST824", "Purdue eArchives pbuildings item 824 (design illustration, west long face)",
+                    "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/824/",
+                    os.path.join(SRC, "archive", "math_sciences_archive_824.jpg")),
+    "match_stats_sw": ("STATS", "Purdue Statistics department photo (colour, modern, south-west)",
+                       "https://www.stat.purdue.edu/external_relations/statcom/getting_started.html",
+                       os.path.join(SRC, "purdue_statistics_math_building.jpg")),
+}
+
+ap = argparse.ArgumentParser()
+ap.add_argument("tag")
+ap.add_argument("--prev", default="baseline_next30")
+ap.add_argument("--res", type=int, default=1100)
+ap.add_argument("--samples", type=int, default=24)
+ap.add_argument("--skip-render", action="store_true")
+ap.add_argument("--skip-closeups", action="store_true")
+a = ap.parse_args()
+os.chdir(WC)
+T0 = datetime.datetime.now(datetime.timezone.utc)
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def run(args, log):
+    lp = os.path.join(C, log)
+    with open(lp, "w", encoding="utf-8", errors="replace") as f:
+        r = subprocess.run(RB + args, stdout=f, stderr=subprocess.STDOUT)
+    txt = open(lp, encoding="utf-8", errors="replace").read()
+    errs = [l for l in txt.splitlines() if ("Error" in l or "Traceback" in l) and "CUEW" not in l][:10]
+    print("RUN", log, "rc", r.returncode, "errors", errs)
+    return r.returncode, txt
+
+
+def contact(out, W, cols, files, labels=None):
+    cw = W // cols
+    ims = []
+    for f in files:
+        im = Image.open(f).convert("RGB")
+        ims.append(im.resize((cw, max(1, int(im.height * cw / im.width))), Image.LANCZOS))
+    rows = math.ceil(len(ims) / cols)
+    rh = [max(im.height for im in ims[r * cols:(r + 1) * cols]) + 16 for r in range(rows)]
+    sheet = Image.new("RGB", (cw * cols, sum(rh)), "white")
+    dr = ImageDraw.Draw(sheet)
+    y = 0
+    for r in range(rows):
+        for c in range(cols):
+            i = r * cols + c
+            if i >= len(ims):
+                break
+            sheet.paste(ims[i], (c * cw, y + 16))
+            lab = labels[i] if labels else os.path.basename(files[i])
+            dr.text((c * cw + 4, y + 2), lab[:110], fill="black")
+        y += rh[r]
+    sheet.save(out, quality=88)
+    return sheet.size
+
+
+def caption(img_path, out, lines, width=1600):
+    im = Image.open(img_path).convert("RGB")
+    im = im.resize((width, int(im.height * width / im.width)), Image.LANCZOS)
+    hh = 16 * len(lines) + 10
+    sheet = Image.new("RGB", (width, im.height + hh), "white")
+    dr = ImageDraw.Draw(sheet)
+    for i, l in enumerate(lines):
+        dr.text((6, 5 + 16 * i), l[:230], fill="black")
+    sheet.paste(im, (0, hh))
+    sheet.save(out, quality=88)
+
+
+sha_a = sha(A)
+size_a = os.path.getsize(A)
+out = os.path.join(SP, a.tag)
+os.makedirs(out, exist_ok=True)
+print("ASSET", sha_a, size_a)
+
+# 1. exact cache copy
+cp = os.path.join(C, "assets", "%s_%s.blend" % (a.tag, sha_a[:12]))
+if not os.path.exists(cp):
+    shutil.copy2(A, cp)
+print("CACHE_COPY", cp, "match", sha(cp) == sha_a)
+
+# 2. builder snapshot + build report
+bs = os.path.join(out, "builder_src")
+os.makedirs(bs, exist_ok=True)
+for f in ["build_math_sciences_second_pass.py", "build_math_sciences_sp_lib.py", "build_math_sciences_sp_tower.py",
+          "build_math_sciences_sp_ground.py"]:
+    shutil.copy2(os.path.join(WC, "modular", "buildings", f), os.path.join(bs, f))
+br = json.load(open(os.path.join(SP, "build_report.json"), encoding="utf-8"))
+shutil.copy2(os.path.join(SP, "build_report.json"), os.path.join(out, "build_report.json"))
+print("BUILD_REPORT sha", br.get("sha256"), "objects", br.get("object_count"), "within", br.get("within_manifest_bounds"))
+
+# 3. fresh-open check
+fo = os.path.join(out, "fresh_open_%s.json" % a.tag)
+run([A, "--python", os.path.join(WC, "audit", "second_pass_rossen_next30", "tools", "fresh_open_check.py"), "--",
+     "Asset_math_sciences", "Building_math_sciences", "AssetRoot_math_sciences", fo], "fresh_%s.log" % a.tag)
+try:
+    d = json.load(open(fo, encoding="utf-8"))
+    print("FRESH", json.dumps(d)[:900])
+except Exception as e:
+    print("FRESH FAILED", e)
+
+# 4. official 13-view set
+if not a.skip_render:
+    run([A, "--python", os.path.join(WC, "scripts", "second_pass", "sp_render.py"), "--", A, out, "--res", str(a.res),
+         "--samples", str(a.samples), "--collection", "Asset_math_sciences"], "render_%s.log" % a.tag)
+vp = [os.path.join(out, v + ".png") for v in VIEWS]
+fresh_views = [v for v, p in zip(VIEWS, vp) if os.path.exists(p) and
+               datetime.datetime.fromtimestamp(os.path.getmtime(p), datetime.timezone.utc) >= T0]
+print("VIEWS rendered this run", len(fresh_views), "of", len(VIEWS), "present", sum(os.path.exists(p) for p in vp))
+
+# 5. close-ups + matched views (PNG in cache, JPEG in the repo)
+cuc = os.path.join(C, "view", a.tag + "_full_cu")
+cur = os.path.join(out, "closeups")
+if not a.skip_closeups:
+    run([A, "--python", os.path.join(SP, "tools", "closeups.py"), "--", A, cuc, str(a.res), str(a.samples)],
+        "cu_full_%s.log" % a.tag)
+os.makedirs(cur, exist_ok=True)
+cpngs = sorted(glob.glob(os.path.join(cuc, "*.png")))
+for p in cpngs:
+    Image.open(p).convert("RGB").save(os.path.join(cur, os.path.basename(p)[:-4] + ".jpg"), quality=90)
+if os.path.exists(os.path.join(cuc, "closeups_meta.json")):
+    shutil.copy2(os.path.join(cuc, "closeups_meta.json"), os.path.join(cur, "closeups_meta.json"))
+print("CLOSEUPS", len(cpngs))
+
+# 6. contact sheets
+if all(os.path.exists(p) for p in vp):
+    print("CONTACT views", contact(os.path.join(out, "%s_contact.jpg" % a.tag), 1600, 4, vp))
+cj = sorted(glob.glob(os.path.join(cur, "*.jpg")))
+cj = [p for p in cj if not os.path.basename(p).startswith("_")]
+if cj:
+    print("CONTACT closeups", contact(os.path.join(out, "%s_closeups_contact.jpg" % a.tag), 1600, 3, cj))
+
+# 7. before/after sheets vs previous revision (prev | this), 2 columns
+pd = os.path.join(SP, a.prev)
+groups = [VIEWS[0:4], VIEWS[4:8], VIEWS[8:11], VIEWS[11:13]]
+for gi, g in enumerate(groups):
+    files, labels = [], []
+    for v in g:
+        pp, cp_ = os.path.join(pd, v + ".png"), os.path.join(out, v + ".png")
+        if os.path.exists(pp) and os.path.exists(cp_):
+            files += [pp, cp_]
+            labels += ["BEFORE %s / %s" % (a.prev, v), "AFTER %s %s / %s" % (a.tag, sha_a[:12], v)]
+    if files:
+        print("BEFORE_AFTER", gi + 1, contact(os.path.join(out, "before_after_%d.jpg" % (gi + 1)), 1600, 2, files, labels))
+
+# 8. matched comparisons: captioned renders in the repo, photo|render sheets in the cache only
+cmp_r = os.path.join(out, "comparisons")
+cmp_c = os.path.join(C, "compare")
+os.makedirs(cmp_r, exist_ok=True)
+os.makedirs(cmp_c, exist_ok=True)
+vlog = {}
+try:
+    vlog = json.load(open(os.path.join(SP, "viewpoint_log.json"), encoding="utf-8"))
+except Exception:
+    pass
+cmeta = {}
+try:
+    cmeta = json.load(open(os.path.join(cuc, "closeups_meta.json"), encoding="utf-8")).get("cameras", {})
+except Exception:
+    pass
+for v, (sid, title, url, photo) in MATCHED.items():
+    rp = os.path.join(cuc, v + ".png")
+    if not os.path.exists(rp):
+        continue
+    cam = cmeta.get(v, {})
+    caption(rp, os.path.join(cmp_r, "%s_%s.jpg" % (v, a.tag)),
+            ["Matched view %s for source %s: %s" % (v, sid, title),
+             "Source: %s (see reference_index.json; photo not redistributed in this folder)" % url,
+             "Render %s, asset sha256 %s; camera loc %s target %s lens %s mm (approximate match; viewpoint_log.json)" %
+             (a.tag, sha_a[:16], cam.get("loc"), cam.get("target"), cam.get("lens")),
+             "Photo|render side-by-side kept in the cache only: %s" % os.path.join(cmp_c, "%s_%s_photo_vs_render.jpg" % (a.tag, v))])
+    if os.path.exists(photo):
+        ph = Image.open(photo).convert("RGB")
+        rd = Image.open(rp).convert("RGB")
+        H = 760
+        ph = ph.resize((max(1, int(ph.width * H / ph.height)), H), Image.LANCZOS)
+        rd = rd.resize((max(1, int(rd.width * H / rd.height)), H), Image.LANCZOS)
+        sh = Image.new("RGB", (ph.width + rd.width + 10, H + 20), "white")
+        sh.paste(ph, (0, 20))
+        sh.paste(rd, (ph.width + 10, 20))
+        dr = ImageDraw.Draw(sh)
+        dr.text((4, 3), "%s (reference, cache only)" % sid, fill="black")
+        dr.text((ph.width + 14, 3), "%s %s render" % (v, a.tag), fill="black")
+        sh.save(os.path.join(cmp_c, "%s_%s_photo_vs_render.jpg" % (a.tag, v)), quality=88)
+print("COMPARISONS", sorted(os.listdir(cmp_r)))
+
+# 9. render_meta.json
+rs = {}
+try:
+    rs = json.load(open(os.path.join(out, "render_settings.json"), encoding="utf-8"))
+except Exception:
+    pass
+meta = {"revision": a.tag, "asset": "modular/buildings/math_sciences.blend", "asset_sha256": sha_a, "asset_bytes": size_a,
+        "cache_copy": cp, "generated_utc": T0.isoformat(timespec="seconds"),
+        "official_set": {"script": "scripts/second_pass/sp_render.py", "views": VIEWS, "res": a.res, "samples": a.samples,
+                         "engine": rs.get("engine"), "world": rs.get("world"), "res_y": rs.get("res_y"),
+                         "rendered_this_run": fresh_views, "cameras": rs.get("cameras")},
+        "closeups": {"script": "audit/math_sciences/second_pass/tools/closeups.py (sp_render.setup_scene lighting)",
+                     "res": a.res, "samples": a.samples, "cameras": cmeta, "repo_folder": "closeups/ (JPEG q90)"},
+        "matched_views": {v: {"source_id": s[0], "source_url": s[2]} for v, s in MATCHED.items()},
+        "before_after": {"previous": a.prev, "sheets": ["before_after_%d.jpg" % (i + 1) for i in range(len(groups))]},
+        "builder_snapshot": "builder_src/", "fresh_open": os.path.basename(fo), "build_report": "build_report.json"}
+json.dump(meta, open(os.path.join(out, "render_meta.json"), "w", encoding="utf-8"), indent=1)
+print("MAKE_REV_OK", a.tag, sha_a, "views", len(fresh_views), "closeups", len(cpngs))

@@ -62,6 +62,12 @@ try:
     for o in g["nw_corner"]:
         print("NWC", o["name"], o["min"], o["max"], "hide_render", o["hide_render"], o["materials"][:3])
     print("HIDDEN", len(g["hidden"]), g["hidden"][:40])
+    print("LIGHTS", len(g.get("lights", [])), "LIGHTLIKE", len(g.get("lightlike", [])), "WORLD", g.get("world"))
+    for L in g.get("lights", [])[:40]:
+        print("LIGHT", L["name"], L["light_type"], L["energy"], L["size"], L["loc"], "cam", L["visible_camera"],
+              "hr", L["hide_render"], "asset", L["in_asset"])
+    for L in g.get("lightlike", [])[:40]:
+        print("LIGHTLIKE", L["name"], L["min"], L["max"], L["materials"], "hr", L["hide_render"])
 except Exception as e:
     print("DIAG FAILED", e, errors(txt))
 

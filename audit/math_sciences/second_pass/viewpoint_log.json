@@ -1,0 +1,37 @@
+{
+  "building_id": "math_sciences",
+  "updated": "2026-12-07",
+  "frame": "asset local frame: metres, +x east, +y north, origin = manifest placement origin [-181.12, -126.905]; z = height above ground g0 190.022 m NAVD88 (LiDAR)",
+  "note": "All photo viewpoints are ESTIMATES from vanishing lines, visible faces and proportion cross-ratios against the GIS footprint; heights assume eye level 1.7 m unless stated. Matched render cameras are defined in audit/math_sciences/second_pass/tools/closeups.py.",
+  "viewpoints": [
+    {"ref": "HIST823", "kind": "ground photo (B&W, undated)", "faces": ["south", "east"],
+     "camera_est": [42.0, -72.0, 1.7], "target_est": [6.0, -6.0, 17.0], "heading_deg_est": 152, "focal_35mm_est": 35,
+     "confidence": "medium (south and east faces both visible, side-zone setback and ground storey readable)",
+     "matched_render": "match_823_se"},
+    {"ref": "HIST824", "kind": "design illustration (B&W, undated); proportions/rhythm only", "faces": ["west", "south end"],
+     "camera_est": [-110.0, -6.0, 14.0], "target_est": [0.0, -6.0, 15.0], "heading_deg_est": 90, "focal_35mm_est": 50,
+     "confidence": "low-medium (illustration perspective; used for the pair/single rhythm, coping drops and louvre band)",
+     "matched_render": "match_824_w"},
+    {"ref": "STATS", "kind": "ground photo (colour, small 196x258 px)", "faces": ["west (south part)", "side-zone south end"],
+     "camera_est": [-28.0, -44.0, 1.7], "target_est": [-5.5, -14.0, 16.0], "heading_deg_est": 37, "focal_35mm_est": 35,
+     "confidence": "medium (strip pairs with two panes per floor, white frames, fascia and columns visible; top partly hidden by trees)",
+     "matched_render": "match_stats_sw"},
+    {"ref": "AERIAL_Z20", "kind": "orthophoto mosaic (Esri World Imagery zoom 20)", "faces": ["roof", "canopies", "projections"],
+     "camera_est": "near-nadir; tall parts displaced north by ~0.21 x height (camera south of nadir; south faces slightly visible)",
+     "confidence": "high for plan positions of roof features after lean correction", "matched_render": "roof (sp_render) / cu_roof"},
+    {"ref": "AERIAL_FIRSTPASS", "kind": "orthophoto export (first pass, 1200x1200)", "faces": ["roof", "site"],
+     "camera_est": "near-nadir", "confidence": "high (plan only)", "matched_render": "roof"},
+    {"ref": "LIDAR2018", "kind": "airborne LiDAR point cloud (2018-04-20)", "faces": ["roof heights", "canopy extents"],
+     "camera_est": "nadir scan, ~0.47 m point spacing", "confidence": "high for heights (+-0.15 m)", "matched_render": "n/a (heights)"},
+    {"ref": "RCAC2026", "kind": "interior photo through showcase glazing", "faces": ["none (interior view)"],
+     "camera_est": "inside the ground-floor data centre looking out/in through glazing; position not determinable",
+     "confidence": "n/a", "matched_render": "none"},
+    {"ref": "FLICKR_4062109632", "kind": "ground photo (2009, all rights reserved; not retained)", "faces": ["unknown in this pass"],
+     "camera_est": "not re-inspected in the second pass", "confidence": "n/a", "matched_render": "none"}
+  ],
+  "matched_cameras": {
+    "match_823_se": {"loc": [42.0, -72.0, 1.7], "target": [6.0, -6.0, 17.0], "lens_mm": 35},
+    "match_824_w": {"loc": [-110.0, -6.0, 14.0], "target": [0.0, -6.0, 15.0], "lens_mm": 50},
+    "match_stats_sw": {"loc": [-28.0, -44.0, 1.7], "target": [-5.5, -14.0, 16.0], "lens_mm": 35}
+  }
+}

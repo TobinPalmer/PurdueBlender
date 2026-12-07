@@ -75,3 +75,30 @@ For a later modeling pass, use the GIS ring unchanged for plan placement and pre
 10. Pursue original elevation/roof/floor drawings and the physical archive lead for Mathematics Library floor plans; no complete current as-built plan or exterior elevation was inspected.
 
 This package records the strongest available source-backed exterior constraints while retaining these gaps. No geometry, model, manifest, placement, master asset or builder file has been changed.
+
+## Second-pass exterior research (Rossen, 2026-12-07, exterior-only mode)
+
+The second pass (exterior only, per the user's instruction of 2026-12-07) re-analysed the retained sources and added
+LiDAR and zoom-20 aerial evidence. The full working notes are in `audit/math_sciences/second_pass/`:
+`research/evidence_notes.md` (measured vs estimated values), `opening_schedule.md` (per face and floor),
+`coverage_matrix.md` (faces × sources), `viewpoint_log.json` (estimated camera positions),
+`discrepancy_checklist.md` (each discrepancy with its resolution) and `reference_index.json` (all sources).
+
+- **Orientation of the photos (new).** Registering the photos against the GIS ring, LiDAR heights and the canopy
+  V-notch edge ties them to compass faces: archive image 823 is a south-east view (south and east faces), the 824
+  illustration shows the west face, and the Statistics photo shows the south part of the west face from the
+  south-west. All viewpoints are estimates (`viewpoint_log.json`).
+- **Massing (LiDAR 2018, measured).** Central block x −2.60..14.45, y −28.40..14.75, roof 36.48 with coping to
+  37.1; flanking side zones (x −5.55..−2.60 and 14.45..17.35, y −27.05..13.35) roof ~33.0, coping 33.3–33.4;
+  rooftop penthouse screen to 40.5; one-storey south projection (4.4–7.6 incl. roof units); low north wing
+  5.76–5.92; a continuous 35.5 m element on both side-zone roofs (nature unverified; human-review item).
+- **Window system (photo estimates).** Each long face has five pairs of full-height window strips on a ~6.1 m module
+  plus one single-window column north and south of the pairs; the GIS canopy V-notches fall on the piers between
+  the pairs. The colour photo shows two panes per floor in each strip; the 824 illustration simplifies this to one.
+  The side-zone end faces carry one single-window column; the central south and north faces one centred strip pair.
+  A grid of small dark louvres (4 rows) sits on the central long walls above the side-zone roofs (824 only).
+- **Ground storey.** Thick white fascia over white square columns and a recessed dark-bronze storefront on both long
+  faces; a small glazed vestibule at the north-west; white precast south-west and south projections; a glazed neck
+  to the north wing.
+- **Still open (human review):** the nature of the 35.5 m element, the east canopy depth beyond the manifest bound,
+  the louvre-band extent, the exact strip pane pattern, and the position of the 2025–26 east showcase window.

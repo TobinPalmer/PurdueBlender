@@ -83,5 +83,27 @@ for o in col.all_objects:
             d["max"] = [round(max(a, b), 2) for a, b in zip(d["max"], mx)]
         if len(d["names"]) < 8:
             d["names"].append(o.name)
+# light objects (any collection) and light-like meshes in the asset (fixtures that can blow out behind glazing)
+res["lights"], res["lightlike"] = [], []
+anames = {o.name for o in col.all_objects}
+for o in bpy.data.objects:
+    if o.type != "LIGHT":
+        continue
+    L = o.data
+    res["lights"].append({"name": o.name, "light_type": L.type, "energy": round(L.energy, 3),
+                          "color": [round(c, 3) for c in L.color], "loc": [round(v, 2) for v in o.matrix_world.translation],
+                          "size": round(getattr(L, "size", 0.0) or getattr(L, "shadow_soft_size", 0.0), 3),
+                          "hide_render": o.hide_render, "hide_viewport": o.hide_viewport,
+                          "visible_camera": getattr(o, "visible_camera", None), "in_asset": o.name in anames,
+                          "collections": [c.name for c in o.users_collection]})
+import re as _re
+for o in col.all_objects:
+    if o.type == "MESH" and _re.search(r"(?i)light|lamp|fixture|luminaire|downlight|led_|troffer", o.name):
+        mn, mx = bb(o)
+        res["lightlike"].append({"name": o.name, "min": [round(v, 2) for v in mn], "max": [round(v, 2) for v in mx],
+                                 "materials": [s.material.name if s.material else None for s in o.material_slots][:3],
+                                 "hide_render": o.hide_render})
+w = bpy.data.scenes["Building_math_sciences"].world
+res["world"] = None if w is None else {"name": w.name, "use_nodes": w.use_nodes}
 json.dump(res, open(out, "w"), indent=1)
 print("DIAG_OK", len(res["below"]), len(res["nw_corner"]), len(res["hidden"]), len(res["emissive"]))
