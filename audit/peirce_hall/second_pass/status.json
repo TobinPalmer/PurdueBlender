@@ -12,7 +12,7 @@
     ],
     "checked_revision": "r00"
   },
-  "phase": "building",
+  "phase": "in_review",
   "current_revision": "r01",
   "current_asset_sha256": "d629e82487eec929199e1f2e163357e7b7ba798dc31f47d08541ee2d5bd50b7e",
   "base_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
@@ -33,5 +33,5 @@
     "First-pass grade 8.8 (first-pass review). The first pass put the P1 facade (and an unsupported canopy entrance and steps) on the north face; the second-pass reading is that P1 shows the WEST face with a 9-9-9 schedule in three groups of three per floor. See research/second_pass/buildings/peirce_hall/second_pass_findings.md.",
     "scene.render.filepath in the baseline is 'C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png' (not an image datablock); the r01 builder resets it to '//'."
   ],
-  "updated_at": "2026-12-07T10:28:00Z"
+  "updated_at": "2026-12-07T10:47:00Z"
 }
