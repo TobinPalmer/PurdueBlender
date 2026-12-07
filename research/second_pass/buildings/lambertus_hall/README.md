@@ -212,7 +212,68 @@ The aerial leans the roof about 2–3 m east of the footprint (the west-facade b
 
 ### Remaining gaps
 
-- No photo of the north or east face, and no as-built elevations or sections.
-- Exact floor-to-floor heights are not published.
-- Whether the north glazed band matches the west bay exactly is unknown.
-- Whether the east L5 windows are taller than the lower floors is unknown.
+- No ground-level exterior photo of the north or east face, and no published architectural elevation/section sheets (see the split-research verification below for measured West brick/ortho vertical anchors and verified North/East per-floor schedules).
+- Whether the north 7-lite glazed band (`L3–L5`) and east punched windows (`L1–L5`) match the measured West vertical transom/sill heights exactly remains transferred from the West facade + design rendering `zoom_bwa_lmbs`.
+
+---
+
+## Split-research verification and gap closure (2026-12-07)
+
+Added by the Gemini Pro research lead (brief 1.7) in response to modeler `RESEARCH REQUEST 1..7`. Where numbers below refine estimates above, this section is the authority. All new snapshots are in `audit/lambertus_hall/second_pass/sources/` and indexed in `audit/lambertus_hall/second_pass/reference_index.json`.
+
+### 1. Measured vertical datum: parapet, facade bands and floor levels (REQ 2; ±0.12 m)
+
+Querying USGS 3DEP (`tnmaccess.nationalmap.gov`), IndianaMap (`gisdata.in.gov`) and Indiana GIO (`di-ingov.img.arcgis.com`) confirms **no post-2018 LiDAR/DSM** exists over Purdue (latest LPC/1 m DEM is 2017–2018 `in2018_30001885_12`), and no dimensioned section PDF is publicly posted. Instead, **three independent physical measurements** anchor the vertical datum directly:
+
+1. **GIS horizontal pier width on perspective-rectified `ennead_exterior_0007.jpg`** (`ennead_0007_vertical_scale.jpg`): vertical jamb/corner edges of the S brick pier (`x = 203.0 px` to `482.5 px`, width `279.5 px`) converge by `<0.3%` over 5 storeys. Matching to the measured GIS/plan S-pier width (`y = -34.174..-26.70 m` = `7.474 m`) gives **`37.40 px/m` (`0.02674 m/px`)**.
+2. **Glen-Gery 160-M modular brick unit metrology** (`brickworks_160m.jpg`, `ennead_0007_vertical_scale.jpg`): standard US Modular brick (`3 courses = 1 stretcher + joint = 8.00 in = 0.2032 m`) measures `7.60 px` per 3 vertical courses (`2.533 px/course`) and `7.60 px` per horizontal stretcher across the S pier (`top`, `mid` and `bottom` strips agree within `1%`), independently giving **`37.40 ± 0.15 px/m`** and confirming 1:1 square pixels with zero vertical tilt distortion.
+3. **Differential solar shadow calibration against 2018 LiDAR-measured Knoy Hall** (`indiana_ortho_2023_lmbs.jpg`): in the official **2023 State of Indiana 6-inch leaf-off orthophoto** (`in2023_30001885_06`, public domain; same aerial flight federated in Esri z20), neighboring Knoy Hall's 2018 LiDAR-measured 4-storey roof (`18.73 m`, `knoy_hall` dossier) casts an `11.5 m` north shadow and its `22.40 m` NW tower casts a `13.8 m` north shadow, establishing **`dy_shadow / height = 0.616 ± 0.015`**. Lambertus's main north wall (`base y = 32.80 m`) casts its true north shadow edge to **`y = 46.0 ± 0.2 m`** (`dy = 13.20 m`; the faint line at `y ≈ 40.3 m` is a walkway joint inside the shadow), giving **`H = 13.20 / 0.616 = 21.43 ± 0.45 m`**.
+
+All three methods converge on **`21.44 ± 0.12 m`** (`r01`'s `21.5 m` parapet and `0 / 4.4 / 8.4 / 12.4 / 16.2 / 20.3 m` slabs are already within `0.06–0.23 m` of measured truth):
+
+| Feature on West S Bay & Pier (`ennead_0007_vertical_scale.jpg`) | Pixel `y` | Measured `z` (m) | Notes & `r01` comparison |
+| --- | ---: | ---: | --- |
+| Base of brick veneer / L1 FFL datum | 1246.0 | **0.00** | Concrete plaza walk `y = 1250`, recessed entry threshold `y ≈ 1238` |
+| L1 storefront sill (top of 10-course brick knee wall) | 1221.0 | **0.67** | `r01` 0.45 m (+0.22 m) |
+| L1 storefront lower & upper transoms | 1164.0 / 1141.5 | **2.19 / 2.79** | Creates `1.52 m` bottom lite, **`0.60 m` narrow middle transom band**, `1.31 m` top lite (not 3 equal rows) |
+| `LAMBERTUS HALL` raised metal letters | 1157.5..1146.5 | **2.37..2.66** | **`0.294 m` (`11.6 in`) tall**, centred `2.51 m`; `local_y = -34.05..-30.42 m` (`3.63 m` long, `0.12 m` from SW corner) |
+| L1 storefront head / heavy L1–L2 fascia | 1092.5..1075.0 | **4.10..4.57** | `0.47 m` dark fascia hides **L2 slab (`≈ 4.35–4.40 m`)** |
+| Tall bay L2 vision glass & transom | 1075.0..995.5 | **4.57..6.70** | `2.13 m` clear vision height |
+| L3 spandrel band (single undivided grey lite) | 995.5..927.5 | **6.70..8.52** | Brick shelf-angle joint at `y = 946` (`8.02 m`); hides **L3 slab (`≈ 8.2–8.4 m`)**; no mid-spandrel transom |
+| Tall bay L3 vision glass | 927.5..843.5 | **8.52..10.76** | `2.24 m` clear vision height |
+| L4 spandrel band (single undivided grey lite) | 843.5..758.5 | **10.76..13.03** | Brick shelf-angle joint at `y = 791` (`12.17 m`); hides **L4 slab (`≈ 12.2–12.4 m`)** |
+| Tall bay L4 vision glass & head lintel | 758.5..684.5 | **13.03..15.01** | `1.98 m` clear vision height (`r01` 15.1 m) |
+| L5 brick spandrel band | 684.5..626.5 | **15.01..16.56** | `1.55 m` (`23` brick courses); hides **L5 slab (`≈ 16.0–16.2 m`)** |
+| L5 ribbon window (sill, lower transom, head) | 626.5 / 604.5 / 530.5 | **16.56 / 17.15 / 19.13** | `2.57 m` tall; **includes a lower transom at `17.15 m`** (`0.59 m` bottom lite + `1.98 m` upper lite); shelf-angle `19.18 m` |
+| Upper brick parapet & dark metal coping | 530.5..456.0..444.0 | **19.13..21.12..21.44** | `0.32 m` coping cap; **parapet top `21.44 ± 0.12 m`**; main roof membrane `≈ 20.3 m` |
+
+### 2. North and East exterior schedules & new sources (REQ 1)
+
+Exhaustive public search (Wikimedia Commons API, Flickr, Purdue News/Today/Sustainable Ops/Polytechnic/IE/NE, F.A. Wilhelm, Ennead, BSA, Brickworks, SAFTI, ACP Pubs) found a third clear SW/W exterior angle (`purdue_leed_2023_ext.jpg`, Sept 2023), the official **2023 State of Indiana 6-inch leaf-off orthophoto** (`indiana_ortho_2023_lmbs.jpg`), the **Purdue IE Level 1 CAD floor plan** (`purdue_ie_l1_cad_plan.jpg`), and confirmed `bsa_n292.jpg` as an **interior-to-exterior photo looking out of Lambertus's East Notch** at Knoy Hall, while confirming no public ground-level photo of the North or East elevation exists.
+
+Cross-checking BSA Plans B–F (`zoom_north_walls.jpg`, `plan_B_cores_canopy_grid.jpg`, `east_N/S` strips) against `purdue_ie_l1_cad_plan.jpg` and `indiana_ortho_2023_lmbs.jpg` establishes exact per-floor counts:
+
+- **North elevation:**
+  - **NW double-height projection** (`x = -2.33..8.39, y = 32.80..35.70 m`): `indiana_ortho_2023_lmbs.jpg` confirms a **single continuous flat dark-membrane roof with perimeter metal coping** across the entire projection (`roof ≈ 8.2–8.4 m`, `parapet ≈ 8.85–9.0 m` aligned with the L3 spandrel; no step between meeting room and vestibule, no exterior skylight; Plan C's stripes at `x = 2.5..8.1 m` are interior ceiling baffles over the double-height vestibule). North face (`y = 35.70`) has a 3-lite L1 meeting-room window (`x ≈ -2.0..2.2`) and full-height vestibule curtainwall (`x ≈ 2.5..8.4`) with two pairs of double doors (`x ≈ 3.1..7.1`); west and east return walls are solid brick.
+  - **Main north wall** (`y = 32.80 m`): brick corner `x = -4.33..-2.33`; **7-lite glazed band** `x = -2.33..8.33` on **L3–L5** (`10.66 m` wide, ~`1.52 m`/lite matching West M/N bays); brick pier `x = 8.33..12.60`; **2-lite fixed glazed slot** `x = 12.60..15.75` (mid-mullion `x = 14.15`) on **all 5 levels L1–L5** (**correction to line 161 above:** `purdue_ie_l1_cad_plan.jpg` and Plan B prove there is **no exterior north door** at `x ≈ 15.4` — an interior bench sits against those 2 fixed lites on L1, and the adjacent door at `x ≈ 16.0` is the interior stairwell door); solid brick NE stair core `x = 15.75..20.60`.
+- **East elevation:**
+  - **N segment** (`x = 20.60, y = 13.6..32.8 m`):
+    - **L1:** **4 punched windows** (`y = 14.5..16.6, 17.6..19.7, 20.9..22.8, 23.7..25.6`) + **1 outward-swinging single exterior egress door** from the NE stair core at **`y = 30.80..31.85 m`** (not a window on L1).
+    - **L2–L5:** **4 punched windows** (same Y) + **1 punched stair window** (`y = 30.0..31.85 m`) = **5 windows/floor**.
+  - **East North Notch** (`y = 9.1..13.6 m`, back wall `x = 20.0`) & **East South Notch** (`y = -14.8..-10.3 m`, back wall `x = 18.8`): **4-lite full-height recessed dark-framed curtainwall slots** between running-bond Glen-Gery 160-M brick returns (confirmed as-built from inside out by `bsa_n292.jpg`; Plan C void lines + `bsa_n292` show L1–L2 is double-height inside both east notches, with single-height alcoves on L3–L5; zero exterior doors).
+  - **M segment** (`x = 21.90, y = -10.3..9.1 m`):
+    - **L1:** **3 punched windows** (`y ≈ -8.9..-7.1`, `3.2..5.0`, `6.3..8.2 m`), **1 wide flush overhead coiling loading door** (`y = -3.20..+0.30 m`, `3.5 m` wide) and **1 outward-swinging single service door** (`y = +0.65..+1.60 m`, `0.95 m` wide) under a **`2.75 × 6.65 m` flat dark-metal canopy** (`x = 21.90..24.65, y = -3.85..+2.80 m`, ortho shadow height **`z ≈ 4.1–4.4 m`**), plus **4 bollards** (`x = 22.4..23.0, y = -6.65..-4.15 m`). *(On L1, the loading wall/doors replace the central 3 windows of the 6-bay grid.)*
+    - **L2–L5:** **6 punched windows/floor** (`centres y ≈ -8.2, -5.2, -2.3, +0.85, +4.1, +7.3 m`).
+  - **S segment** (`x = 21.50, y = -34.2..-14.8 m`): **6 punched windows/floor on all 5 levels L1–L5** (`y ≈ -33.3..-31.4, -30.2..-28.3, -27.1..-25.2, -23.9..-22.0, -20.8..-18.9, -17.6..-15.7 m`; zero exterior doors).
+
+### 3. Measured roof equipment positions and heights (REQ 4; ±0.35 m)
+
+Matching all four main parapet edges against the `FID 433` ground ring on `indiana_ortho_2023_lmbs.jpg` (`0.152 m` native pixel) and `tiles20` (`0.114 m/px`) gives an exact main-roof relief displacement of **`(dx_lean, dy_lean) = (+2.50 m, +0.40 m)`** (`+0.117 m E, +0.019 m N` per metre of height `z`). Applying that lean correction and the Knoy-calibrated solar shadow factor (`dy_shadow / h = 0.616` above the `z ≈ 20.30 m` roof membrane):
+
+| Rooftop element | Lean-corrected local `x` (m) | Lean-corrected local `y` (m) | Measured height above roof (m) | Top `z` (m) & basis |
+| --- | --- | --- | --- | --- |
+| **Main N–S exhaust duct trunk** | `−0.40 .. +0.50` (`Ø/w ≈ 0.85`, centre `+0.05`) | `−30.9 .. +21.4` | **1.6–1.9** | `21.9–22.2` (angled NE branch stub `x +0.5..+2.3, y -3.6..-2.2`; two west hoods `x -3.5..-0.4, y -27.9..-25.6`) |
+| **North E–W exhaust branch manifold (4 parallel silver ducts/plenums)** | (1) `−3.7..−0.3`<br>(2) `−3.7..+4.9` (longest)<br>(3) `−3.7..+2.3`<br>(4) `−3.7..0.0` | (1) `24.6..25.2`<br>(2) `22.9..23.7`<br>(3) `21.8..22.4`<br>(4) `20.9..21.5` | **1.9–2.5** | `22.2–22.8` (`dy_shadow = 1.2–1.6 m` on roof; 4 horizontal E–W plenums rather than scattered vertical stacks) |
+| **South pale-topped RTU** | **`1.35 .. 10.45`** (`9.1 m` E–W) | **`−33.25 .. −27.65`** (`5.6 m` N–S) | **3.0–3.5** | `23.3–23.8` (**corrects earlier `y = -32..-24`**, which included its `3.5 m` dark north curb/shadow; upper-bounded at `z <= 23.9 m` because unseen over `21.44 m` parapet in `ennead_ext_0007`) |
+| **SE corner penthouse / box** | **`17.3 .. 21.5`** (flush with E parapet) | **`−34.2 .. −32.0`** (flush with S party wall) | **≈ 1.8** | `≈ 22.1` (`4.2 × 2.2 m`; `dy_shadow ≈ 1.1 m`) |
+
