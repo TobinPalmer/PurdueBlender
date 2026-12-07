@@ -1111,11 +1111,29 @@ def build_roof():
                 mp.box(xa, xa + 0.9, yy + sg * 0.0, yy + sg * 0.03, 17.2, 18.6, 'spandrel')
         if name == 'A':
             mp.box(29.0, 30.0, y1, y1 + 0.03, Z_DECK, Z_DECK + 2.2, 'fascia')    # roof access door
-    mp.box(-23.0, -21.5, 4.0, 6.0, Z_DECK, 18.45, 'mech_grey')
-    mp.box(-23.1, -21.4, 3.9, 6.1, 18.45, 18.6, 'fascia')
-    mp.box(-25.0, -23.0, -1.5, 1.0, Z_DECK, 18.13, 'panel_metal', mats={'+z': 'roof_white'})
+    # PH B footprint = LiDAR penthouses_gt_18p2[0] (X'' 6.0..15.5, Y' -3.0..6.5); the dark block NE/NW of it in Esri
+    # z20 is its cast shadow (deck-level LiDAR returns there), not roof structure.
+    # r02: PH3 (LiDAR u 21.5..23, v 4..6, top 18.6) reads in Esri z20 as a round domed tank on a curb (was a box)
+    mp.box(-24.0, -21.2, 3.9, 6.4, Z_DECK, Z_DECK + 0.25, 'mech_grey')
+    for r, za, zb in ((0.95, Z_DECK + 0.25, 18.20), (0.80, 18.20, 18.40), (0.56, 18.40, 18.53), (0.30, 18.53, 18.60)):
+        mp.cyl(-22.6, 5.15, r, za, zb, 'mech_grey', seg=20)
+    # r02: LiDAR item u 23..25 (p50 16.64, max 18.13) = fan unit + exhaust stack (was a solid 2.7 m block)
+    mp.box(-25.0, -23.2, -1.3, 0.8, Z_DECK, 16.64, 'mech_grey')
+    mp.cyl(-23.7, -0.25, 0.2, 16.64, 18.13, 'steel', seg=10)
     units = [(19.5, 23, 8, 10, 16.5), (28.5, 30, -10, -7.5, 16.6), (28.5, 30.5, 8, 10, 16.6), (-16.5, -14.5, 8, 9.5, 16.4),
-             (-22.5, -19.5, -10, -8.5, 16.5), (-7.5, -6.5, -1.5, 0, 16.3), (-17.5, -16, 0, 1, 16.3), (-10, -9, 1.5, 2.5, 16.3)]
+             (-22.5, -19.5, -10, -8.5, 16.5), (-7.5, -6.5, -1.5, 0, 16.3), (-17.5, -16, 0, 1, 16.3), (-10, -9, 1.5, 2.5, 16.3),
+             # r02: smaller units read from the Esri z20 orthophoto (NE-up crop, +-1 m), below the LiDAR 0.7 m / 3-cell
+             # detection threshold, so kept low (~0.6 m)
+             (-11.0, -9.2, 8.2, 9.0, 16.0), (-6.5, -5.0, 8.2, 9.0, 16.0), (-3.0, -1.2, -1.2, -0.3, 16.0),
+             (-11.8, -11.0, -4.6, -3.4, 16.0), (-1.0, -0.3, -4.6, -3.2, 16.0), (-26.0, -25.2, 9.4, 10.3, 15.9),
+             (-27.4, -26.6, 1.8, 2.6, 16.0), (-20.0, -19.0, -2.8, -2.0, 16.0), (-21.8, -21.0, -4.8, -4.0, 16.0),
+             (-21.8, -21.0, -6.3, -5.5, 16.0), (4.4, 5.2, -4.6, -3.6, 16.0), (9.5, 10.3, -4.6, -3.6, 16.0),
+             (2.0, 2.8, -7.8, -6.8, 16.0), (7.2, 8.0, -8.0, -7.0, 16.0), (12.0, 12.8, -7.4, -6.4, 16.0)]
+    # r02: exhaust stacks: LiDAR maxima (18.12 / 18.13) and thin cast shadows in Esri z20 (heights estimated)
+    for sx, sy, zt in ((21.2, 9.0, 18.12), (-20.4, -1.8, 18.1), (-10.6, 8.6, 17.4), (-6.1, 8.6, 17.4),
+                       (-11.4, -3.8, 17.4), (-0.65, -3.6, 17.4), (4.8, -4.1, 17.2), (9.9, -4.1, 17.2)):
+        mp.cyl(sx, sy, 0.13, Z_DECK, zt, 'steel', seg=10)
+    STATS['roof_units'] = len(units)
     for x0, x1, y0, y1, zt in units:
         mp.box(x0, x1, y0, y1, Z_DECK, zt, 'mech_grey')
         mp.face([(x0 + 0.1, y0 + 0.1, zt + 0.003), (x1 - 0.1, y0 + 0.1, zt + 0.003), (x1 - 0.1, y1 - 0.1, zt + 0.003),
