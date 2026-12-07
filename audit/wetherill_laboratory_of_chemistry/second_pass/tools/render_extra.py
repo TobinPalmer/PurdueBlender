@@ -51,6 +51,16 @@ VIEWS = {
     'det_portico': dict(EXT, pos=(0.0, -47.0, 1.7), tgt=(0.0, -31.0, 6.5), lens=40),
     'det_cornice_sw': dict(EXT, pos=(-46.0, -40.0, 6.0), tgt=(-38.4, -28.3, 15.0), lens=50),
     'det_dock': dict(EXT, pos=(13.35, 40.0, 1.7), tgt=(13.35, 28.5, 2.0), lens=35, sun=(320, 35)),
+    # Leighty Commons photo 1 (sources/leighty_commons_1.jpg): from the Commons behind the study bar, due west across
+    # the void to the 281 lounge portal (position / lens ESTIMATED from the photo)
+    'm_commons': dict(INT, pos=(8.4, -26.8, 4.05), tgt=(-20.0, -26.8, 5.3), lens=45, res=(1200, 798),
+                      ref='leighty_commons_1.jpg'),
+    # busts against the wall under WTHR 200, seen from the foot of the centre flight (1S01)
+    'int_busts': dict(INT, pos=(0.0, -24.2, 1.0), tgt=(0.0, -17.45, 0.75), lens=22),
+    # curved multimedia display between the WTHR 200 doors, from the 2nd-floor lobby edge
+    'int_display': dict(INT, pos=(0.0, -22.9, 4.2), tgt=(0.1, -17.5, 4.1), lens=18),
+    # 2H01 looking east: booths on the hall wall (left), Commons storefront (right)
+    'int_2h01_east': dict(INT, pos=(2.5, -18.6, 4.2), tgt=(12.0, -18.1, 3.6), lens=20),
 }
 for n, zc in ((1, 0.85), (2, 4.05), (3, 8.05), (4, 12.05), (5, 15.9)):
     VIEWS['cut_plan_f%d' % n] = dict(kind='top', pos=(0.0, -3.0, 60.0), scale=84.0, res=(1600, 1440), spp=24,
