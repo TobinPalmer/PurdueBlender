@@ -1,14 +1,26 @@
 {
-  "review_date": "2026-10-30",
+  "review_date": "2026-12-07",
+  "earlier_checkpoint_date": "2026-10-30",
   "stable_id": "peirce_hall",
   "sources": [
+    {
+      "id": "P1-ORIG",
+      "provider": "Purdue Events (Localist API v2)",
+      "url": "https://localist-images.azureedge.net/photos/40102458412925/original/dcd8f86af992cb56cc847a7bbf16fdaae69d1eff.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/purdue_events_peirce_west_original_1200x799.jpg",
+      "cache_original_sha256": "f4fd67b06f275d6d9474717a7a6a190fb7a6f8ca57900d827792b2bd750cc53b",
+      "retrieved": "2026-12-07",
+      "source_date": "Uploaded 2022-05-30T12:52:50-04:00; capture date/photographer unstated",
+      "format": "JPEG, 1200x799 (repo copy optimized JPEG 427,095 B)",
+      "sha256": "9695b5eb24d57b390723e84341a79067aac0a6f1be9f543bfc9768ddadc782f0"
+    },
     {
       "id": "P1",
       "provider": "Purdue Events",
       "url": "https://localist-images.azureedge.net/photos/40102458412925/card/dcd8f86af992cb56cc847a7bbf16fdaae69d1eff.jpg",
-      "local_file": "purdue_events_facade_2022.jpg",
+      "local_file": "research/second_pass/buildings/peirce_hall/sources/purdue_events_facade_2022.jpg",
       "retrieved": "2026-10-30",
-      "source_date": "Event page posted 2022-05-30 per prior audit; capture date/photographer unknown",
+      "source_date": "Posted 2022-05-30; superseded in resolution by P1-ORIG (1200x799)",
       "format": "JPEG, 478x318",
       "sha256": "54d85cf16bbc80c4d9cae613e509a9dcdc5eba21ac87a7f5e461616bddd10f0a"
     },
@@ -16,11 +28,100 @@
       "id": "P1-page",
       "provider": "Purdue Events",
       "url": "https://events.purdue.edu/peirce_hall",
-      "local_file": "purdue_events_peirce.html",
+      "local_file": "research/second_pass/buildings/peirce_hall/sources/purdue_events_peirce.html",
       "retrieved": "2026-10-30",
-      "source_date": "page date not stated; image posted 2022-05-30 per prior audit",
+      "source_date": "2022-05-30",
       "format": "HTML",
       "sha256": "95270a96b1e998f73507df0d74d05d55b11f186c25e8caed95ba74f4d3dd0855"
+    },
+    {
+      "id": "WB-BANNER-2010",
+      "provider": "Internet Archive Wayback Machine / Purdue Dept. of Psychological Sciences",
+      "url": "https://web.archive.org/web/20100403085544im_/http://www.psych.purdue.edu:80/images/stories/banners/Psych.png",
+      "local_file": "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "Archived 2010-04-03; capture date <= 2010",
+      "format": "JPEG from 707x300 PNG",
+      "sha256": "7293f84ab0f349c517e54e7f721aaa441c8353697d26f00cf17aee1d57b50898"
+    },
+    {
+      "id": "WB-BLDG1-2002",
+      "provider": "Internet Archive Wayback Machine / Purdue Dept. of Psychological Sciences",
+      "url": "https://web.archive.org/web/20020326194732im_/http://psych.purdue.edu:80/gfx/building1.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "Archived 2002-03-26 (earliest 2001-02-02)",
+      "format": "JPEG, 372x371",
+      "sha256": "fcae1ec0d827a18e8bd29ea7f24dec02609e41dec546137cb13170e3e9dd9e28"
+    },
+    {
+      "id": "ORTHO-2013",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2013 statewide leaf-off 3-inch (0.0762 m/px) aerial orthophotography",
+      "format": "JPEG, 1250x850 (50x34 m @ 0.04 m/px)",
+      "sha256": "891fcd98bb0e52b24478f38ef37f8244437c74df526ceb7e604fada5e49490a6"
+    },
+    {
+      "id": "ORTHO-2018",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2018 statewide leaf-off 6-inch (0.1524 m/px) true-nadir orthophotography",
+      "format": "JPEG, 1250x850",
+      "sha256": "d791af179f4febb71bc123cce250c53894092eacb66111a18bfbd51eaa119d6d"
+    },
+    {
+      "id": "ORTHO-2023",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2023-02-11 statewide leaf-off 3-inch (0.0762 m/px) orthophotography",
+      "format": "JPEG, 1250x850",
+      "sha256": "e0568c252615a32c2827a388a04c1abf508546759b3cc4075a7655cdab5276a6"
+    },
+    {
+      "id": "ORTHO-2005",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+      "local_file": "audit/peirce_hall/second_pass/sources/indiana_gio_2005_ortho_6in_west_lean.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "2005 statewide leaf-off 6-inch (0.1524 m/px) orthophotography",
+      "format": "JPEG, 1250x850",
+      "sha256": "0052d8bd2aa93a17bf0cda5cdc5710f996246a6bd65ae2ca4368f089bb24d3f4"
+    },
+    {
+      "id": "EARCH-2770",
+      "provider": "Purdue University Libraries e-Archives (pbuildings)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2770/full/full/0/default.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/earchives_2770_2005_se_aerial_oblique_crop.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "c. 2005 campus aerial oblique across Memorial Mall",
+      "format": "JPEG crop, 620x175 (from 2000x1362 IIIF)",
+      "sha256": "e86d9dde64e9f1288d96343d425d94e0b263779d4d1c24a452b174f9b484d9d7"
+    },
+    {
+      "id": "SANBORN-1951",
+      "provider": "Library of Congress Geography and Map Division",
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd409m:g4094m:g4094lm:g4094lm_g023861951:02386_1951-0063/1500,4400,1900,1300/full/0/default.jpg",
+      "local_file": "audit/peirce_hall/second_pass/sources/loc_sanborn_1951_sheet63_peirce_82b.jpg",
+      "retrieved": "2026-12-07",
+      "source_date": "1951 Sanborn Fire Insurance Map, Lafayette/West Lafayette Sheet 63",
+      "format": "JPEG, 1500x1026",
+      "sha256": "62e6e639ef51d3e13b3fe76284eae790e23c4229c828fe8cb7ffdff77d4fd4e4"
+    },
+    {
+      "id": "GIS-LIVE",
+      "provider": "Purdue University ArcGIS Online (BuildingShapesZip4 & BldgAccessibleEntry_view)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "local_file": "audit/peirce_hall/second_pass/sources/purdue_gis_prce_neighbors_2026.geojson",
+      "retrieved": "2026-12-07",
+      "source_date": "Live Purdue Campus GIS layer (PRCE FID 506, CL50 FID 534, PSYC FID 551, SC FID 202)",
+      "format": "GeoJSON"
     },
     {
       "id": "A1",
@@ -28,9 +129,8 @@
       "url": "https://archives.lib.purdue.edu/agents/corporate_entities/673",
       "local_file": "",
       "retrieved": "2026-10-30",
-      "source_date": "current finding aid; cited historical database accessed 2020-04-27",
-      "format": "HTML; direct retrieval returned a Cloudflare challenge and is not a clean source snapshot",
-      "sha256": ""
+      "source_date": "Current finding aid (Cloudflare challenge on direct script fetch; indexed text only)",
+      "format": "HTML (not locally snapshotted)"
     },
     {
       "id": "H1",
@@ -38,19 +138,8 @@
       "url": "https://www.physics.purdue.edu/about/history/early_years.html",
       "local_file": "",
       "retrieved": "2026-10-30",
-      "source_date": "page publication date not stated",
-      "format": "HTML; web-accessible text, not locally snapshotted",
-      "sha256": ""
-    },
-    {
-      "id": "G1",
-      "provider": "Purdue campus map ArcGIS building layer; prior audit record",
-      "url": "https://mapsweb.lib.purdue.edu/arcgis/rest/services/Purdue/campus/FeatureServer",
-      "local_file": "audit/official_purdue_buildings_wgs84.json",
-      "retrieved": "2026-10-23 in prior audit",
-      "source_date": "service layer date not established in second pass",
-      "format": "GeoJSON/JSON building footprint snapshot; FID 216",
-      "sha256": "845eb4a349a2f5626e42a907fe6b00cf0b1c0ca328abb385dd387b9ea0f69f08"
+      "source_date": "Historical department context page",
+      "format": "HTML"
     }
   ]
 }
