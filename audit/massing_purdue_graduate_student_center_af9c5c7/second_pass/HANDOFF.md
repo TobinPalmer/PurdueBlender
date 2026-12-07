@@ -5,7 +5,7 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
-## State (2026-12-07 18:50 EST)
+## State (2026-12-07 19:00 EST)
 
 - Baseline: first-pass asset sha256 f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b,
   fresh-open check passed (`baseline_next30/fresh_open_check.json`). Exact copy kept at
@@ -29,6 +29,9 @@ Work lands on master via the coordinator (no per-building branch); commit only t
   RESEARCH UPDATE 5346f823 independently moved Pier 2 to -2.66; RESEARCH ANSWER 3 (ceba6992,
   REF-14) then confirmed pier 0.914, grid 2.76 / corner -7.50 and Pier 2 at -2.39 (VP -347.6 px).
 - Compare sheets: `python cache/.../scripts/compare.py <render> <ref> <out.jpg> [x0 y0 x1 y1]`.
+- `change_log.md` drafted for r01 (baseline description, all r01 changes, deviations, interior
+  note); fill in sha / fresh-open / review lines after the build. Reviewer prompt template (brief
+  section 10 fields, rule 1 skill line, threshold fields): `cache/.../tmp/reviewer_prompt_template.md`.
 
 ## Next steps
 
