@@ -1,34 +1,85 @@
-# Next-30 second-pass batch: agent brief
+# Rossen second-pass batch: agent brief
 
-Read this whole brief before you start, and again after any restart. If an instruction from the coordinator conflicts with this brief, the coordinator wins.
+Read this whole brief before you start, and again after any restart or context compaction. If an instruction from the coordinator conflicts with this brief, the coordinator wins.
 
 - **Coordinator:** conversation `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Use `send_message` to reach it.
-- **Batch folder:** `audit/second_pass_rossen_next30/`. It holds this brief, `buildings.json`, `README.md` and `tools/`.
+- **Batch folder:** `audit/second_pass_rossen_next30/` (the name is historical; the batch now covers every Rossen-owned building). It holds this brief, `buildings.json`, `README.md` and `tools/`.
 - **Working copy:** `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30`, on branch `second-pass-rossen-next30`. Every path below is relative to this folder; run every command from here.
+- **No user.** Nobody will answer questions. Never use `ask_question`, `run_workflow`, `swarm` or `schedule`. Decide for yourself following this brief; message the coordinator only for the cases in section 9.
 
-## 1. Mission and acceptance
+## 1. Mission, target and finishing
 
-You are the **second-pass exterior agent** for **one** building, named in your launch prompt (`modular/AGENTS.md`, section "Second-pass exterior agent"). You own that building until it is accepted **and** confirmed. Do not stop before then. While a reviewer works, end your turn; its message wakes you.
+You are the **second-pass agent** for **one** building, named in your launch prompt. You follow the "Second-pass exterior agent" role in `modular/AGENTS.md`, extended by this brief to cover the **interior** too. You own that building until it is finished (section 11). Do not stop before then. While a reviewer works, end your turn; its message wakes you.
 
-**Acceptance means all of these are true:**
+**Target: 10/10** on the official exterior score **and** 10/10 on the interior score. The user's instruction (2026-12-07): *"Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior."*
 
-1. A fresh **primary** independent reviewer scores the exact saved asset (by SHA-256) at **9.5/10 or higher**, using the unrounded sum. All gates pass and `accepted` is true.
-2. A second fresh **confirmation** reviewer scores the **same SHA** at 9.5 or higher with all gates passing. It works without being told the earlier score.
-3. That SHA is the asset you committed, with both review folders committed too.
+### 1.1 Acceptance (the minimum for "accepted")
 
-If the confirmation review fails, treat it like any failed round: fix its findings, make a new revision and get a new primary review. The latest review of the latest SHA is the one that counts.
+All of these must hold for the **same asset SHA-256**:
 
-- **Threshold:** `acceptance_threshold: 9.5`. Copy `threshold_approval` word for word from `buildings.json`. This is the user's explicit instruction, consistent with the 2026-11-03 directive at the top of `AGENT.md`. Do **not** ask for a lower bar.
-  - If you plateau after **8 or more** genuine reviewed revisions, you may write the protest record described in `modular/AGENTS.md` ("Protest process") to `audit/<id>/second_pass/threshold_protest.md` and message the coordinator. Keep improving the building while you wait.
+1. A fresh **primary** independent reviewer scores the exact saved asset at **9.5/10 or higher** on the official exterior rubric (unrounded sum), every gate passes, and `accepted` is true.
+2. The same review scores the **interior** at **9.5/10 or higher** (`interior.accepted` is true).
+3. A second fresh **confirmation** reviewer, who is not told the earlier scores, also finds exterior ≥ 9.5 with every gate passing and interior ≥ 9.5.
+4. That SHA is the asset you committed, and both review folders are committed.
+
+If any part fails, treat it like any failed round: fix the findings, make a new revision and get a new primary review. The latest review of the latest SHA is the one that counts.
+
+### 1.2 Push toward 10 (after acceptance)
+
+After acceptance, keep improving for **up to 2 more revisions** aimed at the remaining deductions (exterior and interior). Each gets a new primary review.
+
+- A new revision replaces the accepted one only if all of these hold:
+  - its primary review raises the exterior or interior score by at least 0.1 without lowering the other;
+  - every gate still passes;
+  - a confirmation review of that SHA also meets 1.1.
+- Stop early when a round brings no such gain, or when both scores reach 10.0.
+- Then make sure the asset on disk is the best confirmed revision (restore it byte-for-byte from your cache copy, section 5) and finish (section 11).
+
+### 1.3 Best achievable (plateau)
+
+You have plateaued when you have **8 or more** genuine reviewed revisions, neither score has improved over the last 3 reviewed revisions, and the building still does not meet 1.1. Then:
+
+1. Write `audit/<id>/second_pass/threshold_protest.md` following `modular/AGENTS.md` ("Protest process"): what blocks 9.5, which evidence is missing and what you tried.
+2. Restore the revision with the best reviewed scores (exterior first, then interior) byte-for-byte.
+3. If that SHA has no confirmation review, get one.
+4. Finish as **best achievable (not accepted)**.
+
+Never ask anyone for a lower bar.
+
+### 1.4 Threshold fields and honesty
+
+- **Threshold:** `acceptance_threshold: 9.5`. Copy `threshold_approval` word for word from `buildings.json`.
 - **Honesty:**
   - Never inflate a score, fabricate evidence or claim on-site photos.
   - Never tell a reviewer what score to give, and never pass it your self-assessment.
-  - Never shop for reviewers. A new primary review needs a new revision with a new SHA. The confirmation review is the only exception.
+  - Never shop for reviewers. A new primary review needs a new revision with a new SHA. Confirmation reviews are the only exception.
   - Keep every failed review; never overwrite one.
-- **Exterior only.** This is the user's rule for second passes (2026-10-29): the saved asset is an exterior **shell**.
-  - Do not model, keep or refine interiors: rooms, floors, furniture, interior walls, interior lights or program objects.
-  - Delete interior objects carried over from the first pass. Record their names and count in the change log.
-  - Glazing can stay dark or reflective; nothing needs to be behind it.
+
+### 1.5 Interiors are in scope
+
+The user's 2026-12-07 instruction includes the interior. For this batch it replaces the earlier exterior-only rule of 2026-10-29.
+
+- **Keep and improve** the first-pass interior objects. Never delete interiors to simplify. Everything stays inside `Asset_<id>` under `AssetRoot`.
+- **Floor levels:**
+  - Put slabs at levels that agree with the exterior sill and head lines and with the floor count in the evidence.
+  - No slab or wall may cut across a window opening unless the real building does that (for example a mezzanine behind a tall window).
+  - No floating or missing floors.
+- **Layout:** follow public evidence:
+  - Purdue floor plans or room-finder maps where they are publicly posted
+  - photos of evacuation plans
+  - interior photos (Purdue news, Purdue Libraries and e-Archives, architect portfolios, Wikimedia Commons, Flickr)
+
+  Where no public evidence exists, build a plausible layout for the building's type and era that agrees with the exterior (entrances, stair towers, chimneys, window rhythm, corridor lines). Label it as an **estimate** in `research/second_pass/buildings/<id>/interior_layout.md`.
+- **Signature interior spaces:** model the spaces the building is known for, such as lobbies, atria, main stairs, auditoria and lecture halls, reading rooms, chapels or sanctuaries, gyms and dining rooms.
+- **Through the glazing:**
+  - What shows through windows in exterior renders must look right: no voids, open black boxes, clipping, z-fighting, objects intersecting the facade, floating furniture or light leaks.
+  - Use a glass-like glazing material (some reflection, some transmission) so interiors read faintly through the windows, the way they do in daylight reference photos.
+  - Interior clutter must never obscure the facade in review views.
+- **Materials and light:** use procedural materials for floors, walls and ceilings, and simple fixtures or emissive ceiling panels where plausible. Interiors must not blow out in exterior renders.
+- **Weight:**
+  - Keep interiors efficient: simple geometry, and shared meshes (linked duplicates) for repeated furniture; no high-poly downloads.
+  - Keep the saved asset under about **25 MB** unless the coordinator agrees otherwise.
+- **Scoring:** the **official score** stays the `modular/AGENTS.md` exterior rubric. The interior is scored separately (section 10, rule 8) and recorded in `result.json` under `interior`.
 
 ## 2. Environment
 
@@ -37,15 +88,16 @@ If the confirmation review fails, treat it like any failed round: fix its findin
   - No POSIX tools (`head`, `tail`, `grep`, `rm -rf`). Use PowerShell cmdlets or Python.
 - **Python:** `python` is 3.14. It has PIL, numpy, requests, shapely, pyproj, laspy and bs4. It does not have cv2, scipy, matplotlib or rasterio.
   - Never `pip install` into the system Python. If you really need a package, make a venv inside your cache folder.
-- **Shared copy.** About 30 building agents and their reviewers use this one working copy at the same time.
+- **Shared copy.** Up to 10 building agents and their reviewers use this one working copy at the same time.
   - Touch only your own files.
   - Never run commands that rewrite the tree, such as `git checkout`, `git restore` or `git clean`.
-- **Sparse checkout.** Only this batch's folders are on disk. Read anything else with `git show origin/master:<path>`, or list it with `git ls-tree -r --name-only origin/master <dir>`. Never run `git sparse-checkout`.
-- **LFS.** Only the 30 batch assets are real `.blend` files. Every other `modular/buildings/*.blend` is a ~130-byte LFS pointer, so never open those.
+- **Sparse checkout.** Only the folders of buildings currently in the batch are on disk. Read anything else with `git show origin/master:<path>`, or list it with `git ls-tree -r --name-only origin/master <dir>`. Never run `git sparse-checkout`.
+  - In this partial clone, never run `git ls-tree -l`, `git cat-file -s` or anything else that reads blob sizes or contents of many files: each missing blob triggers a slow network fetch.
+- **LFS.** Only the assets of buildings the coordinator has launched are real `.blend` files. Every other `modular/buildings/*.blend` is a ~130-byte LFS pointer, so never open those.
 - **Cache folder** (outside git): `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\<building_id>\`.
   - Put large raw downloads there: LiDAR tiles, full-resolution photos, HTML dumps, temporary renders, scratch scripts and reviewer temp copies.
-  - Committed images should be at most ~2–3 MB each. Prefer JPEG (quality ~88, long edge ≤1600–2048 px) for references and contact sheets.
-- **Shared resources.** The machine (14 CPU threads, one iGPU) and the model API are shared by ~60 agents.
+  - Committed images should be at most ~2–3 MB each. Prefer JPEG (quality ~88, long edge ≤1600–2048 px) for references and contact sheets. Only `*.blend` files go to LFS, so every committed image adds to normal git history.
+- **Shared resources.** The machine (14 CPU threads, 31 GB RAM, one iGPU) and the model API are shared by about 20 agents.
   - Avoid wasted renders and huge command outputs.
   - Spawn no subagents other than your reviewers, one review at a time.
 
@@ -60,7 +112,14 @@ python audit/second_pass_rossen_next30/tools/git_sync.py --building <id> --statu
 python audit/second_pass_rossen_next30/tools/git_sync.py --building <id> --show-paths
 ```
 
-**When to commit:** after every saved revision (asset, builder, renders, comparisons, change log, status), after every review result (the reviewer never commits; you commit its folder), at research checkpoints, and at least every 30–45 minutes of work. Write clear messages that start with your building id.
+**When to commit:**
+
+- after every saved revision (asset, builder, renders, comparisons, change log, status)
+- after every review result (the reviewer never commits; you commit its folder)
+- at research checkpoints
+- at least every 30–45 minutes of work
+
+Write clear messages that start with your building id.
 
 **Exit codes:**
 
@@ -72,9 +131,11 @@ python audit/second_pass_rossen_next30/tools/git_sync.py --building <id> --show-
 | 4 | Bad arguments, or a path outside your write set. | Fix the command. |
 | 5 | Lock timeout or git failure. | Retry in a few minutes. |
 
-**Read-only git you may use:** `git --no-optional-locks status`, `log`, `show`, `diff`, `ls-tree`, `ls-files`, `rev-parse`, `merge-base`.
+**Read-only git you may use:** `git --no-optional-locks status`, `log`, `show`, `diff`, `ls-tree` (without `-l`), `ls-files`, `rev-parse`, `merge-base`.
 
-**Never run:** `add`, `commit`, `fetch`, `pull`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `restore`, `stash`, `clean`, `rm`, `mv`, `lfs`, `push`, `sparse-checkout`, `config`, `gc`, `worktree`, `branch`, `tag`. Pushing is disabled; the coordinator asks the user before anything is pushed.
+**Never run:** `add`, `commit`, `fetch`, `pull`, `merge`, `rebase`, `reset`, `checkout`, `switch`, `restore`, `stash`, `clean`, `rm`, `mv`, `lfs`, `push`, `sparse-checkout`, `config`, `gc`, `worktree`, `branch`, `tag`.
+
+**Pushing:** agents never push. When your building is finished, the coordinator pushes it, as one commit on top of `origin/master`, to its own branch `rossen/second-pass-<id>`. Nothing goes to master.
 
 **Write set:** you may modify **only** the paths printed by `--show-paths`:
 
@@ -88,7 +149,7 @@ python audit/second_pass_rossen_next30/tools/git_sync.py --building <id> --show-
 
 Everything else is read-only, including:
 
-- other buildings
+- other buildings (half of the campus now belongs to Tobin; never touch his buildings)
 - `scripts/second_pass/*`
 - `README.md`, `AGENT.md`, `modular/AGENTS.md`, `BUILDINGS.md`, `TODO.md`
 - `modular/manifest.json` and placement data
@@ -109,10 +170,11 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> -- <
 - Logs go to `.git/next30/logs/`, and only the tail is printed. Read more with `Get-Content <log> -Tail 80`.
 - **Official review render set** (master harness, Cycles CPU): `--python scripts/second_pass/sp_render.py -- <asset.blend> <out_dir> [--views north,roof] [--res 1100] [--samples 24] [--collection Asset_<id>]`.
   - It renders 13 views: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east and eye_west.
-  - Measured cost on this machine (armory, 703 objects, 1100 px, 24 samples, 3 threads): about 40–45 s per view, so a full 13-view set takes about 9–10 minutes of one Blender slot. Render the full set **once per revision**, not after every small change.
+  - Measured cost on this machine (703 objects, 1100 px, 24 samples, 3 threads): about 40–45 s per view, so a full 13-view set takes about 9–10 minutes of one Blender slot. Render the full set **once per revision**, not after every small change.
 - **Fast iteration renders:** use a few chosen views at low resolution and samples, for example `--views north,eye_south --res 700 --samples 8`.
 - **Do not use EEVEE or Workbench.** Headless EEVEE crashes on this machine (`EXCEPTION_ACCESS_VIOLATION`, no GPU context), so `tools/render_views.py` (EEVEE) is unusable here. Render with **Cycles on the CPU only**: `sp_render.py`, or your own scripts that set `scene.render.engine = 'CYCLES'` and `scene.cycles.device = 'CPU'`. Denoising (OpenImageDenoise) lets low sample counts look clean.
 - **Matched views:** for each key reference photo, place a camera that roughly matches it (position, height, heading, focal length) in your own render script, then build side-by-side comparisons (reference | render) with PIL.
+- **Interior views:** render cutaways (camera clip start, or a temporary boolean cut or hidden facade on an unsaved copy), cameras inside signature spaces, and exterior close-ups that look through glazing. Never save the asset from a render script.
 - **Other tools** (run through run_blender):
   - `tools/inspect_blend.py`: summarizes collections, objects and materials.
   - `tools/fresh_open_check.py`: reopen gate; checks SHA, collection, root identity, linked libraries, external images and objects without materials.
@@ -128,16 +190,18 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> -- <
   - the local frame (metres, +X east, +Y north, origin at the manifest's placement origin; see `local_bounds_m`)
   - the verified footprint, orientation and scale (**no footprint regression**)
   - the scene layout already in the file
-- **Portable:** use procedural materials and no external images or libraries (pack anything). Save compressed. `scripts/second_pass/sp_kit.py`'s `Asset` helper (read it) clears the collection except `AssetRoot`, builds procedural materials, and packs and compresses on `save()`.
-- **Builder:** create `modular/buildings/build_<id>_second_pass.py`. A per-revision copy such as `..._rNN.py` is fine, but the main builder must reproduce the current asset. It must be deterministic, run headless through run_blender, and save the asset to its official path.
-- **After every save:** reopen it with `fresh_open_check.py` and record:
+- **Portable:** use procedural materials and no external images or libraries (pack anything). Save compressed. `scripts/second_pass/sp_kit.py`'s `Asset` helper (read it) builds procedural materials, packs and compresses on `save()`, and **clears the collection except `AssetRoot`**. If you use it, your builder must also rebuild or re-import the interior so that nothing is lost silently.
+- **Builder:** create `modular/buildings/build_<id>_second_pass.py`, plus a per-revision copy `..._rNN.py` for every revision. Builders must be deterministic, run headless through run_blender, and save the asset to its official path. If a builder starts from an earlier asset (for example to keep the first-pass interior), record that base asset's SHA-256 in the change log; the base is recoverable from git history.
+- **Keep exact copies:** after each saved revision, copy the asset to `cache/<id>/assets/<rNN>_<sha12>.blend`. Restoring a revision means copying that file back to the asset path (byte-identical, same SHA), not re-running a builder.
+- **After every save:** reopen the asset with `fresh_open_check.py` and record:
   - SHA-256
   - object and mesh counts
   - collection and root identity
   - linked libraries and external images (both must be none)
   - world bounds compared with the verified footprint
+  - file size
 - Do not edit `modular/manifest.json` or placement data. List the manifest updates master will need (object count, bounds, accuracy_status text) in your `TODO_handoff.md`.
-- **Linked libraries.** Some first-pass files carry stray links: `lambertus_hall`, `massing_union_club_hotel_0d22460`, `massing_hampton_hall_of_civil_engineering_hamp_9715f0e` and `massing_wang_hall_wang_0dac5ab` link Blender's bundled brush asset `essentials_brushes-gp_draw.blend` through machine-specific paths, and `armory` links the project foliage library `modular/site/foliage_library/engineering_foliage_library.blend`. Your saved asset must have **no** linked libraries and no missing links: purge brush-asset links, and replace or remove linked foliage (site landscaping is not part of the exterior review, and foliage must never hide facade defects in review renders). Record what you removed in the change log.
+- **Linked libraries.** Some first-pass files carry stray links: `lambertus_hall` and `massing_union_club_hotel_0d22460` (and several of Tobin's buildings) link Blender's bundled brush asset `essentials_brushes-gp_draw.blend` through machine-specific paths, and some files link the project foliage library `modular/site/foliage_library/engineering_foliage_library.blend`. Your saved asset must have **no** linked libraries and no missing links: purge brush-asset links, and replace or remove linked foliage (site landscaping is not part of the review, and foliage must never hide facade defects in review renders). Record what you removed in the change log.
 
 ## 6. Evidence rules (`research/second_pass/research_standard.md` applies in full)
 
@@ -145,12 +209,14 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> -- <
 
 - Wikimedia Commons (MediaWiki API)
 - Purdue official pages, news, archives and e-Archives, and Purdue Libraries digital collections
+- publicly posted Purdue floor plans, room-finder or space maps
 - architect, engineer and contractor portfolios and press
 - Flickr and other photo pages (view individual pages; no bulk scraping)
 - Esri World Imagery tiles (`tools/tiles.py`) and IndianaMap orthophotos
 - USGS 3DEP or Indiana statewide LiDAR (`laspy`)
 - OpenStreetMap
 - this repo's existing dossiers and audits, which you can always read with `git show`
+- the `search_web` tool
 
 **Not allowed:**
 
@@ -168,15 +234,20 @@ Send a descriptive User-Agent and respect rate limits.
 - URL and provider
 - author and license, if known
 - retrieval date, and capture date if known
-- which faces and features it shows
+- which faces, features or interior spaces it shows
 - approximate viewpoint (position, heading, height)
 - local path
 
 Separate **measured** from **estimated**. State uncertainties explicitly.
 
-**Research must give, per face and per floor:** an opening schedule (counts, rhythm, sizes, heads and sills), defining profiles and depth, roof, wing and level constraints, and material and colour comparisons. Write it in your dossier (`research/second_pass/buildings/<id>/README.md`) and in:
+**Research must give:**
 
-- `coverage_matrix.md` (faces × sources)
+- per face and per floor: an opening schedule (counts, rhythm, sizes, heads and sills), defining profiles and depth, roof, wing and level constraints, and material and colour comparisons
+- for the interior: floor-to-floor heights, floor count per wing, plans or layout evidence, signature spaces, and which parts are estimates
+
+Write it in your dossier (`research/second_pass/buildings/<id>/README.md`, plus `interior_layout.md`) and in:
+
+- `coverage_matrix.md` (faces and interior spaces × sources)
 - `viewpoint_log.json`
 - `discrepancy_checklist.md`
 
@@ -187,28 +258,33 @@ Separate **measured** from **estimated**. State uncertainties explicitly.
    - the top of `AGENT.md` (user directives)
    - `modular/AGENTS.md`, the second-pass sections: exterior agent, independent review agent, rubric, gates, result fields and protest
    - `research/second_pass/research_standard.md`
-   - your dossier, your audits and related first-pass audits (`buildings.json`), and your manifest entry (`git show origin/master:modular/manifest.json` is large, so parse it with Python)
+   - your dossier, your audits and related first-pass audits (`buildings.json`), and your manifest entry (`modular/manifest.json` is large, so parse it with Python)
    - the `prior_work` note in your launch prompt
-2. **Baseline.** Inspect the current asset and run a fresh-open check. If no second-pass baseline exists yet, render the baseline set into `audit/<id>/second_pass/baseline_next30/`. Commit.
-3. **Research** to the standard (section 6). Commit.
+2. **Baseline.** Inspect the current asset (including what interior it has) and run a fresh-open check. If no second-pass baseline exists yet, render the baseline set into `audit/<id>/second_pass/baseline_next30/`. Commit.
+3. **Research** to the standard (section 6), exterior and interior. Commit.
 4. **Build revision rNN** (continue numbering after any existing revision):
-   1. Write or extend the builder, then save and reopen it; record the SHA.
-   2. Render the full set into `audit/<id>/second_pass/rNN/`, plus close-ups of windows, entrances and signature details, matched comparisons in `audit/<id>/second_pass/rNN/comparisons/`, and before/after sheets against the previous revision (or baseline). Record camera and render settings (for example a `render_meta.json`).
+   1. Write or extend the builder, then save and reopen; record the SHA and keep the exact cache copy.
+   2. Render the full set into `audit/<id>/second_pass/rNN/`, plus:
+      - close-ups of windows, entrances and signature details
+      - interior views (section 4)
+      - matched comparisons in `audit/<id>/second_pass/rNN/comparisons/`
+      - before/after sheets against the previous revision (or the baseline)
+      - camera and render settings, for example in a `render_meta.json`
    3. Add a `change_log.md` entry with SHA, changes, evidence used and remaining uncertainties.
    4. Update `status.json` and `HANDOFF.md`, then commit.
 5. **Primary review.** Spawn a fresh reviewer (section 10) for that exact SHA, with review folder `audit/<id>/second_pass/review_rNN/`.
    - Do not change the asset or that revision's renders until the review returns. You may keep researching.
    - End your turn and wait for its message. Do not poll or sleep.
 6. **On the result:**
-   1. Check that `result.json` exists, the SHA matches and the score equals the sum of awards.
+   1. Check that `result.json` exists, the SHA matches, and each score (exterior and interior) equals the sum of its awards.
    2. Commit the review folder and update `status.json`.
    3. Fix **every** finding you can support with evidence; get more evidence where the reviewer flagged gaps.
    4. Build rNN+1 and repeat from step 4.
-7. **Confirmation.** When a primary review accepts, spawn a confirmation reviewer on the same SHA with review folder `audit/<id>/second_pass/review_rNN_confirm/`. Do not tell it the earlier score. If it also accepts, go to section 11. If not, fix its findings and repeat from step 4.
+7. **Confirmation.** When a primary review meets 1.1 items 1–2, spawn a confirmation reviewer on the same SHA with review folder `audit/<id>/second_pass/review_rNN_confirm/`. Do not tell it the earlier scores. If it also passes, continue with 1.2. If not, fix its findings and repeat from step 4.
 8. **When stuck:**
-   - Research more: new viewpoints, Purdue archives, historic photos, LiDAR, orthophotos.
+   - Research more: new viewpoints, Purdue archives, historic photos, LiDAR, orthophotos, floor plans.
    - Rebuild problem parts from scratch rather than patching them.
-   - Ask the next reviewer to list exactly what still blocks 9.5.
+   - Ask the next reviewer to list exactly what still blocks 9.5 and 10.
    - If a piece of evidence truly cannot be obtained, record it under `blockers` in `status.json` and keep improving everything else. Message the coordinator only if you cannot make progress at all.
 
 **Context economy.** Your context is finite, so:
@@ -223,12 +299,15 @@ Separate **measured** from **estimated**. State uncertainties explicitly.
 ```json
 {
   "building_id": "<id>", "rank": 0, "agent_conversation_id": "<your conversation id if known>",
-  "phase": "research | building | in_review | fixing | confirming | accepted | blocked",
+  "phase": "research | building | in_review | fixing | confirming | improving | done | blocked",
   "current_revision": "r03", "current_asset_sha256": "<sha>",
-  "reviews": [{"review": "review_r03", "revision": "r03", "asset_sha256": "<sha>", "score": 0.0, "accepted": false,
-               "gates_passed": false, "type": "primary | confirmation", "reviewer_conversation_id": "<id>",
+  "reviews": [{"review": "review_r03", "revision": "r03", "asset_sha256": "<sha>", "score": 0.0, "interior_score": 0.0,
+               "accepted": false, "interior_accepted": false, "gates_passed": false,
+               "type": "primary | confirmation", "reviewer_conversation_id": "<id>",
                "result": "audit/<id>/second_pass/review_r03/result.json"}],
-  "best_score": 0.0, "accepted": false, "confirmed": false, "blockers": [], "updated_at": "<ISO time>"
+  "best_score": 0.0, "best_interior_score": 0.0, "accepted": false, "confirmed": false,
+  "final_status": null, "final_revision": null, "final_asset_sha256": null,
+  "blockers": [], "updated_at": "<ISO time>"
 }
 ```
 
@@ -236,7 +315,7 @@ Separate **measured** from **estimated**. State uncertainties explicitly.
 
 Send short messages, and only for:
 
-- final acceptance
+- finishing (section 11)
 - a hard blocker
 - a git_sync exit 2 that involves **your** files
 - a git_sync exit 3 that shows someone else is actively working on your building
@@ -254,18 +333,19 @@ Send no progress chatter; the coordinator reads `status.json`.
 - building name, id and rank
 - revision and asset path
 - **expected SHA-256**
+- review type (primary or confirmation)
 - working copy path
 - the review folder to create
 - your conversation id (for the reply)
 - the path to this brief, with the instruction to follow "Reviewer rules" below
 - `buildings.json` threshold fields
-- where to find references: `reference_index.json`, the dossier and your renders folder
+- where to find references: `reference_index.json`, the dossier, `interior_layout.md` and your renders folder
 
 **Never include** your self-assessment, an expected score, earlier scores (for confirmation reviewers) or any pressure to pass.
 
 ### Reviewer rules
 
-1. **Identity.** You are the *Independent second-pass visual review agent* (`modular/AGENTS.md`). Read its review section, `research/second_pass/research_standard.md` and this brief, sections 2–4 and 10. Be strict and evidence-based.
+1. **Identity.** You are the *Independent second-pass visual review agent* (`modular/AGENTS.md`), reviewing the exterior and, separately, the interior. Read its review section, `research/second_pass/research_standard.md` and this brief, sections 1.5, 2–4 and 10. Be strict and evidence-based. There is no user: never use `ask_question`.
    - A score of 9.5 means every face matches the real building closely at the level of window counts, rhythm and proportions, defining details, roof and materials, as shown by references.
    - Do not take the modeler's notes on trust; verify them.
 2. **SHA check.** Compute the asset's SHA-256 before you start. If it does not equal the expected SHA, stop and message the modeler.
@@ -274,10 +354,11 @@ Send no progress chatter; the coordinator reads `status.json`.
    - Launch Blender only through `run_blender.py` (`--building <id>`).
    - Write only inside your review folder and your cache folder.
    - Run no git write commands; `git show` and `git log` are fine.
-4. **References.** Gather and inspect references yourself. Start from the modeler's `reference_index.json` and the dossier, and add your own searches under the section 6 rules. Write `viewpoint_coverage.json`: which references cover which faces, and which gaps reduce points.
-5. **Matched views.** Render your own views, at least N/E/S/W, the obliques, the roof, and the closest matches to the key reference photos. Put side-by-side comparison sheets (reference | render) in your review folder (JPEG, ≤2 MB each).
+   - Spawn no subagents.
+4. **References.** Gather and inspect references yourself. Start from the modeler's `reference_index.json` and the dossier, and add your own searches under the section 6 rules. Write `viewpoint_coverage.json`: which references cover which faces and interior spaces, and which gaps reduce points.
+5. **Matched views.** Render your own views: at least N/E/S/W, the obliques, the roof, the closest matches to the key reference photos, and the interior views listed in rule 8. Put side-by-side comparison sheets (reference | render) in your review folder (JPEG, ≤2 MB each).
 6. **Window counts.** For every facade and floor, tabulate the count in the reference against the count in the model.
-7. **Rubric** (exterior only; no points for interiors or polygon count):
+7. **Exterior rubric** (the official score; no points for interiors or polygon count, but interior defects visible through glazing, such as voids, clipping or slabs across windows, count against windows/openings or consistency):
 
    | Criterion | Max |
    | --- | ---: |
@@ -289,7 +370,19 @@ Send no progress chatter; the coordinator reads `status.json`.
 
    - For each criterion record: `max`, `awarded`, and a list of deductions with `points`, `reason`, `evidence` (reference) and `view` (render).
    - Missing or contradictory reference coverage reduces the supported points.
-8. **Gates** (each `pass` or `fail`, with evidence):
+8. **Interior rubric** (separate score, recorded under `interior`):
+
+   | Criterion | Max |
+   | --- | ---: |
+   | Floor levels and slabs agree with openings and floor counts | 3.0 |
+   | Layout follows evidence (estimates plausible, consistent and labelled) | 3.0 |
+   | Signature interior spaces | 2.0 |
+   | Interior materials, ceilings and lighting; nothing wrong through glazing | 2.0 |
+
+   - Render at least: one cutaway per main axis, one view inside each signature space, and two exterior close-ups that look through glazing.
+   - Where public plans or photos exist, compare against them. Where none exist, judge plausibility for the building's type and era and consistency with the exterior. A layout that is plausible, consistent and labelled as an estimate can earn full layout marks; contradicting evidence, implausibility or unlabelled guesses cost points.
+   - Record the same per-criterion structure as for the exterior.
+9. **Gates** (each `pass` or `fail`, with evidence):
    - `identity`
    - `reference_coverage`
    - `no_unresolved_material_discrepancy`
@@ -297,25 +390,34 @@ Send no progress chatter; the coordinator reads `status.json`.
    - `collection` (`Asset_<id>` with `AssetRoot` at identity)
    - `portability` (no external images or linked libraries)
    - `no_footprint_regression` (compare with the verified footprint or manifest bounds)
-9. **Scoring files.**
-   - Write `evaluator.py` in your review folder. It sums the awarded points (unrounded) and writes `result.json` with **all** of these fields:
-     - `building_id`, `revision`, `asset_path`, `asset_sha256`
-     - `reviewer`, `reviewed_at`, `review_type` (`primary` or `confirmation`)
-     - `score`, `max_score` (10), `criteria`, `evidence`, `reviewed_views`
-     - `findings`: list of `{facade_or_feature, problem, required_correction, priority}`
-     - `uncertainties`, `gates`
-     - `acceptance_threshold` (9.5) and `threshold_approval` (copied from `buildings.json`)
-     - `accepted`: true only when the unrounded score is 9.5 or higher **and** every gate passes
-   - Also write a readable `review.md`.
-10. **Re-check the SHA** at the end. If the asset changed during your review, set `"valid": false` and say so.
-11. **Confirmation reviewers** must not open any other review folder until their own `result.json` is written.
-12. **Finish.** Send the modeler one message with: score, accepted, failed gates, the top findings (at most 12 bullets, each with the required correction) and the `result.json` path. Then stop.
+10. **Scoring files.**
+    - Write `evaluator.py` in your review folder. It sums the awarded points (unrounded) and writes `result.json` with **all** of these fields:
+      - `building_id`, `revision`, `asset_path`, `asset_sha256`
+      - `reviewer`, `reviewed_at`, `review_type` (`primary` or `confirmation`)
+      - `score`, `max_score` (10), `criteria`, `evidence`, `reviewed_views`
+      - `findings`: list of `{facade_or_feature, problem, required_correction, priority}`
+      - `uncertainties`, `gates`
+      - `acceptance_threshold` (9.5) and `threshold_approval` (copied from `buildings.json`)
+      - `accepted`: true only when the unrounded exterior score is 9.5 or higher **and** every gate passes
+      - `interior`: `{score, max_score: 10, criteria, findings, evidence, reviewed_views, accepted}`, where `accepted` is true only when the unrounded interior score is 9.5 or higher
+      - `overall_accepted`: `accepted` and `interior.accepted`
+    - Also write a readable `review.md`, including what still separates each score from 10.
+11. **Re-check the SHA** at the end. If the asset changed during your review, set `"valid": false` and say so.
+12. **Confirmation reviewers** must not open any other review folder until their own `result.json` is written.
+13. **Finish.** Send the modeler one message with: exterior score, interior score, accepted, interior accepted, failed gates, the top findings (at most 12 bullets, each with the required correction) and the `result.json` path. Then stop.
 
-## 11. Finish (after both reviews accept the committed SHA)
+## 11. Finish
 
-1. Write `audit/<id>/second_pass/README.md`: final revision and SHA, score history, evidence summary and remaining uncertainties.
-2. Write `audit/<id>/second_pass/TODO_handoff.md` for Tobin and master integration: manifest updates (object count, bounds, accuracy_status), removed interiors, and anything needing human review.
-3. Set `status.json` to `phase: accepted`, `accepted: true`, `confirmed: true`.
-4. Commit through git_sync.
-5. Message the coordinator one line: `<id> ACCEPTED rNN sha <first 12> primary <score> confirm <score> commit <short hash>`.
-6. Stop.
+When section 1.2 (accepted) or 1.3 (best achievable) is complete:
+
+1. Make sure the asset on disk is the final revision, byte-identical to the reviewed SHA, and note which builder reproduces it.
+2. Write `audit/<id>/second_pass/README.md`: final status (accepted or best achievable), final revision and SHA, score history (exterior and interior), evidence summary and remaining uncertainties.
+3. Write `audit/<id>/second_pass/TODO_handoff.md` for Tobin and master integration:
+   - manifest updates (object count, bounds, accuracy_status)
+   - an interior summary (what is evidence-based and what is estimated)
+   - anything needing human review
+   - the branch name `rossen/second-pass-<id>`
+4. Set `status.json`: `phase: done`, `final_status` (`accepted` or `best_achievable`), `final_revision`, `final_asset_sha256`, `accepted`, `confirmed`.
+5. Commit through git_sync.
+6. Message the coordinator one line: `<id> DONE <accepted|best_achievable> rNN sha <first 12> primary <ext>/<int> confirm <ext>/<int> commit <short hash>`.
+7. End your turn. The coordinator verifies your files and pushes your building to branch `rossen/second-pass-<id>`. If it messages you about a problem, fix it and report again.

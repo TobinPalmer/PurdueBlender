@@ -1,1100 +1,4113 @@
 {
- "batch": "second_pass_rossen_next30",
- "owner": "Rossen (gotsevrossen)",
- "branch": "second-pass-rossen-next30",
- "base_commit": "7baec6c86c91bf91a222ae929819cc4cd4b37ad7",
- "acceptance_threshold": 9.5,
- "threshold_approval": "User (Rossen) instruction, 2026-12-06: run multiple independent reviews per building and loop until the reviewer scores >= 9.5; consistent with the user direction of 2026-11-03 recorded at the top of AGENT.md (acceptance target 9.5/10 for this upgrade run).",
- "created_at": "2026-12-06",
- "buildings": [
-  {
-   "rank": 2,
-   "name": "Mechanical Engineering",
-   "building_id": "mechanical_engineering",
-   "asset": "modular/buildings/mechanical_engineering.blend",
-   "collection": "Asset_mechanical_engineering",
-   "scene": "Building_mechanical_engineering",
-   "dossier": "research/second_pass/buildings/mechanical_engineering/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/mechanical_engineering",
-    "renders/mechanical_engineering"
-   ],
-   "related_dirs": [
-    "audit/complete_me"
-   ],
-   "placement_origin_xy_m": [
-    66.30000114440918,
-    86.5
-   ],
-   "local_bounds_m": [
-    [
-     -54.329193115234375,
-     62.83061981201172
-    ],
-    [
-     -34.062767028808594,
-     58.03279113769531
-    ],
-    [
-     0.0,
-     18.75
-    ]
-   ],
-   "manifest_object_count": 55,
-   "base_asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
-   "extra_paths": [],
-   "prior_work": "Tobin's second-pass run on master (2026-11-03) already reviewed this building: review_baseline, review_r01 = 3.05, review_r02 = 2.8, both rejected. Builders: modular/buildings/build_mechanical_engineering_second_pass.py and _r02.py. Photos are in audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/. research/second_pass/modeling_progress.json lists r03 as planned. Rossen's earlier uncommitted local work (r1-r5; independent review_r01 = 5.90 on his r1) has been copied in as a reference: audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/. Compare both builders and start from the better base. Number new revisions r03, r04, ... and reviews review_r03, ... Tobin's run may resume this building, so treat git_sync exit 3 seriously."
-  },
-  {
-   "rank": 3,
-   "name": "Bell Tower",
-   "building_id": "bell_tower",
-   "asset": "modular/buildings/bell_tower.blend",
-   "collection": "Asset_bell_tower",
-   "scene": "Building_bell_tower",
-   "dossier": "research/second_pass/buildings/bell_tower/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 9.3,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/bell_tower"
-   ],
-   "related_dirs": [
-    "audit/bell_tower_independent_grade",
-    "modular/bell_tower_work"
-   ],
-   "placement_origin_xy_m": [
-    -31.121594429016113,
-    -12.983627319335938
-   ],
-   "local_bounds_m": [
-    [
-     -4.282846450805664,
-     4.282846450805664
-    ],
-    [
-     -4.282846450805664,
-     4.282846450805664
-    ],
-    [
-     0.0,
-     48.76799774169922
-    ]
-   ],
-   "manifest_object_count": 578,
-   "base_asset_sha256": "a99f1a20f53cc132cc33c3a376ed17c55762ca0928e5f12ccf0455af6c7c2c81",
-   "extra_paths": [
-    "modular/bell_tower_work/"
-   ],
-   "prior_work": "First-pass grade 9.3. modular/bell_tower_work/ holds first-pass working files and is in your write set. audit/bell_tower_independent_grade holds the first-pass grade. Tobin's 2026-11-03 directive lists Bell Tower right after ME; watch for upstream changes (git_sync exit 3)."
-  },
-  {
-   "rank": 4,
-   "name": "R. B. Wetherill Laboratory of Chemistry",
-   "building_id": "wetherill_laboratory_of_chemistry",
-   "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
-   "collection": "Asset_wetherill_laboratory_of_chemistry",
-   "scene": "Building_wetherill_laboratory_of_chemistry",
-   "dossier": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.3,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [],
-   "related_dirs": [
-    "audit/wetherill_lab"
-   ],
-   "placement_origin_xy_m": [
-    51.0402793884,
-    -103.1483306885
-   ],
-   "local_bounds_m": [
-    [
-     -39.603538513183594,
-     39.47452163696289
-    ],
-    [
-     -36.294227600097656,
-     32.032711029052734
-    ],
-    [
-     -0.5299999713897705,
-     19.040000915527344
-    ]
-   ],
-   "manifest_object_count": 362,
-   "base_asset_sha256": "e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7",
-   "extra_paths": [],
-   "prior_work": "audit/wetherill_lab holds the first-pass work. Tobin's 2026-11-03 directive lists Wetherill third; watch for upstream changes (git_sync exit 3)."
-  },
-  {
-   "rank": 5,
-   "name": "University Hall",
-   "building_id": "university_hall",
-   "asset": "modular/buildings/university_hall.blend",
-   "collection": "Asset_university_hall",
-   "scene": "Building_university_hall",
-   "dossier": "research/second_pass/buildings/university_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/university_hall"
-   ],
-   "related_dirs": [
-    "audit/university_hall_refine"
-   ],
-   "placement_origin_xy_m": [
-    -119.09500122070312,
-    -236.52999877929688
-   ],
-   "local_bounds_m": [
-    [
-     -19.074993133544922,
-     19.075000762939453
-    ],
-    [
-     -22.299999237060547,
-     22.299999237060547
-    ],
-    [
-     0.0,
-     29.53499984741211
-    ]
-   ],
-   "manifest_object_count": 1377,
-   "base_asset_sha256": "7ed748bb216108115986f276cb5558a445559be75245be95639158221d8538c1",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 6,
-   "name": "Hovde Hall",
-   "building_id": "hovde_hall",
-   "asset": "modular/buildings/hovde_hall.blend",
-   "collection": "Asset_hovde_hall",
-   "scene": "Building_hovde_hall",
-   "dossier": "research/second_pass/buildings/hovde_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.7,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/hovde_hall"
-   ],
-   "related_dirs": [
-    "audit/batch3_hovde"
-   ],
-   "placement_origin_xy_m": [
-    -49.802692890167236,
-    78.2442455291748
-   ],
-   "local_bounds_m": [
-    [
-     -44.10956573486328,
-     30.199661254882812
-    ],
-    [
-     -19.642364501953125,
-     54.867530822753906
-    ],
-    [
-     0.0,
-     17.329999923706055
-    ]
-   ],
-   "manifest_object_count": 760,
-   "base_asset_sha256": "05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 7,
-   "name": "Electrical Engineering",
-   "building_id": "electrical_engineering",
-   "asset": "modular/buildings/electrical_engineering.blend",
-   "collection": "Asset_electrical_engineering",
-   "scene": "Building_electrical_engineering",
-   "dossier": "research/second_pass/buildings/electrical_engineering/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.3,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/electrical_engineering"
-   ],
-   "related_dirs": [
-    "audit/electrical_engineering_independent_grade_r2"
-   ],
-   "placement_origin_xy_m": [
-    143.8499984741211,
-    135.0
-   ],
-   "local_bounds_m": [
-    [
-     -43.502349853515625,
-     52.170570373535156
-    ],
-    [
-     -51.7198600769043,
-     56.10360336303711
-    ],
-    [
-     -0.10000000149011612,
-     18.503435134887695
-    ]
-   ],
-   "manifest_object_count": 4774,
-   "base_asset_sha256": "535ff224bd0105389a2fea01c5542e219d48716ad6089b173a42efbe0a7b4612",
-   "extra_paths": [],
-   "prior_work": "Electrical Engineering and MSEE (rank 12) are neighbours with a shared first-pass audit (audit/electrical_engineering_independent_grade_r2). Another agent owns MSEE; edit only your own files."
-  },
-  {
-   "rank": 8,
-   "name": "Potter Engineering",
-   "building_id": "potter_engineering",
-   "asset": "modular/buildings/potter_engineering.blend",
-   "collection": "Asset_potter_engineering",
-   "scene": "Building_potter_engineering",
-   "dossier": "research/second_pass/buildings/potter_engineering/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/potter_engineering"
-   ],
-   "related_dirs": [
-    "audit/batch4_potter",
-    "audit/complete_potter",
-    "audit/potter_engineering_refine"
-   ],
-   "placement_origin_xy_m": [
-    77.4000015258789,
-    -10.0
-   ],
-   "local_bounds_m": [
-    [
-     0.014639679342508316,
-     58.87192153930664
-    ],
-    [
-     -8.036824226379395,
-     59.39519500732422
-    ],
-    [
-     -4.064000129699707,
-     15.5
-    ]
-   ],
-   "manifest_object_count": 500,
-   "base_asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 9,
-   "name": "Stanley Coulter Hall",
-   "building_id": "stanley_coulter_hall",
-   "asset": "modular/buildings/stanley_coulter_hall.blend",
-   "collection": "Asset_stanley_coulter_hall",
-   "scene": "Building_stanley_coulter_hall",
-   "dossier": "research/second_pass/buildings/stanley_coulter_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.1,
-   "research_status": "In progress",
-   "audit_dirs": [
-    "renders/stanley_coulter_hall"
-   ],
-   "related_dirs": [
-    "audit/batch3_stanley"
-   ],
-   "placement_origin_xy_m": [
-    -57.55689525604248,
-    -99.14793586730957
-   ],
-   "local_bounds_m": [
-    [
-     -48.282657623291016,
-     52.62249755859375
-    ],
-    [
-     -31.714492797851562,
-     30.786941528320312
-    ],
-    [
-     -0.20000000298023224,
-     15.869999885559082
-    ]
-   ],
-   "manifest_object_count": 760,
-   "base_asset_sha256": "ecc5c02b4eac97d2afee19602e790b86d84f41b3fe78222b17f75f43e70cc61e",
-   "extra_paths": [],
-   "prior_work": "The dossier's research status is 'In progress'; finish the research to research_standard.md before building."
-  },
-  {
-   "rank": 10,
-   "name": "Lambertus Hall",
-   "building_id": "lambertus_hall",
-   "asset": "modular/buildings/lambertus_hall.blend",
-   "collection": "Asset_lambertus_hall",
-   "scene": "Building_lambertus_hall",
-   "dossier": "research/second_pass/buildings/lambertus_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/lambertus_hall",
-    "renders/lambertus_hall"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": [
-    164.53257208127454,
-    23.3184000003007
-   ],
-   "local_bounds_m": [
-    [
-     -4.457337856292725,
-     24.672670364379883
-    ],
-    [
-     -35.99636459350586,
-     35.69482421875
-    ],
-    [
-     0.0,
-     16.0
-    ]
-   ],
-   "manifest_object_count": 102,
-   "base_asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 11,
-   "name": "Beering Hall",
-   "building_id": "beering_hall",
-   "asset": "modular/buildings/beering_hall.blend",
-   "collection": "Asset_beering_hall",
-   "scene": "Building_beering_hall",
-   "dossier": "research/second_pass/buildings/beering_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/beering_hall",
-    "renders/beering_hall"
-   ],
-   "related_dirs": [
-    "audit/beering_hall_independent_grade",
-    "audit/beering_hall_independent_grade_r2"
-   ],
-   "placement_origin_xy_m": [
-    -201.3499984741211,
-    -206.14999389648438
-   ],
-   "local_bounds_m": [
-    [
-     -39.14999008178711,
-     39.18000030517578
-    ],
-    [
-     -41.350006103515625,
-     41.37999725341797
-    ],
-    [
-     0.0,
-     29.700000762939453
-    ]
-   ],
-   "manifest_object_count": 1137,
-   "base_asset_sha256": "c87471882181febc90e23bef215bae5f9634c710358aa3294fb5321c27e9c81a",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 12,
-   "name": "Materials Science and Electrical Engineering",
-   "building_id": "materials_science_and_electrical_engineering_msee",
-   "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
-   "collection": "Asset_materials_science_and_electrical_engineering_msee",
-   "scene": "Scene",
-   "dossier": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.2,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [],
-   "related_dirs": [
-    "audit/electrical_engineering_independent_grade_r2",
-    "renders/electrical_engineering"
-   ],
-   "placement_origin_xy_m": [
-    87.421,
-    215.992
-   ],
-   "local_bounds_m": [
-    [
-     -37.217369079589844,
-     37.212093353271484
-    ],
-    [
-     -40.19066619873047,
-     40.18327713012695
-    ],
-    [
-     0.020000003278255463,
-     16.575000762939453
-    ]
-   ],
-   "manifest_object_count": 1200,
-   "base_asset_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
-   "extra_paths": [],
-   "prior_work": "MSEE and Electrical Engineering (rank 7) are neighbours with a shared first-pass audit (audit/electrical_engineering_independent_grade_r2). Another agent owns EE; edit only your own files."
-  },
-  {
-   "rank": 14,
-   "name": "Forney Hall of Chemical Engineering",
-   "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
-   "asset": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
-   "collection": "Asset_massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
-   "scene": "Building_massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
-   "dossier": "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md",
-   "dossier_exists": false,
-   "first_pass_grade": 8.2,
-   "research_status": "Queued",
-   "audit_dirs": [],
-   "related_dirs": [
-    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a",
-    "audit/forney_hall_of_chemical_engineering_frny_d94ba3a_independent_grade"
-   ],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 21,
-   "base_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
-   "extra_paths": [],
-   "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md to the full research_standard.md before or alongside the first rebuild."
-  },
-  {
-   "rank": 15,
-   "name": "Dudley Hall",
-   "building_id": "dudley_hall",
-   "asset": "modular/buildings/dudley_hall.blend",
-   "collection": "Asset_dudley_hall",
-   "scene": "Building_dudley_hall",
-   "dossier": "research/second_pass/buildings/dudley_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/dudley_hall",
-    "renders/dudley_hall"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 6,
-   "base_asset_sha256": "1dc6c925c239e64a4333adf4e57844dbefaa48f43bce49f49499cbf65fc71ea5",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 16,
-   "name": "Stewart Center",
-   "building_id": "stewart_center",
-   "asset": "modular/buildings/stewart_center.blend",
-   "collection": "Asset_stewart_center",
-   "scene": "Building_stewart_center",
-   "dossier": "research/second_pass/buildings/stewart_center/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/stewart_center"
-   ],
-   "related_dirs": [
-    "audit/stewart_center_independent_grade",
-    "audit/stewart_fid802"
-   ],
-   "placement_origin_xy_m": [
-    91.04999828338623,
-    -253.375
-   ],
-   "local_bounds_m": [
-    [
-     -74.3353500366211,
-     74.6500015258789
-    ],
-    [
-     -60.375,
-     60.37500762939453
-    ],
-    [
-     0.0,
-     22.5
-    ]
-   ],
-   "manifest_object_count": 2764,
-   "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 17,
-   "name": "Armory",
-   "building_id": "armory",
-   "asset": "modular/buildings/armory.blend",
-   "collection": "Asset_armory",
-   "scene": "Building_armory",
-   "dossier": "research/second_pass/buildings/armory/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.4,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/armory",
-    "renders/armory"
-   ],
-   "related_dirs": [
-    "audit/armory_independent_grade",
-    "audit/armory_independent_grade_r2"
-   ],
-   "placement_origin_xy_m": [
-    -208.7750015258789,
-    68.34999656677246
-   ],
-   "local_bounds_m": [
-    [
-     -35.92665481567383,
-     35.64540481567383
-    ],
-    [
-     -44.51725769042969,
-     45.194984436035156
-    ],
-    [
-     0.0,
-     20.42972183227539
-    ]
-   ],
-   "manifest_object_count": 703,
-   "base_asset_sha256": "1418a8df552289e99c751a1ab0da44da971f24789d537256560a79e52a44f082",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 18,
-   "name": "Neil Armstrong Hall",
-   "building_id": "neil_armstrong_hall",
-   "asset": "modular/buildings/neil_armstrong_hall.blend",
-   "collection": "Asset_neil_armstrong_hall",
-   "scene": "Building_neil_armstrong_hall",
-   "dossier": "research/second_pass/buildings/neil_armstrong_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/neil_armstrong_hall",
-    "renders/neil_armstrong_hall"
-   ],
-   "related_dirs": [
-    "audit/complete_neil_armstrong",
-    "audit/neil_armstrong_hall_refine"
-   ],
-   "placement_origin_xy_m": [
-    -109.0,
-    400.1893310546875
-   ],
-   "local_bounds_m": [
-    [
-     -80.97355651855469,
-     81.28843688964844
-    ],
-    [
-     -38.259952545166016,
-     29.9393253326416
-    ],
-    [
-     -0.10000000894069672,
-     21.600767135620117
-    ]
-   ],
-   "manifest_object_count": 446,
-   "base_asset_sha256": "8cfc96fecdf425422f200b4d5a849e527cfe26781f55ce3fd71f07ab89de3084",
-   "extra_paths": [],
-   "prior_work": "Rossen's earlier second pass has been brought in from origin/second-pass-rossen-1-30 (2026-10-28/29): r1-r8, plus a quick independent review_r02 = 6.95. r3-r8 implement the USER'S OWN manual review instructions; see change_log.md. They cover the west wing's 45-degree wall with the curved glass top floor bowing 4 m past its chord, the red roof band (6.5 m wide, 0.42 m eave, flat underside on the wall tops), the 9.6 m glazed doors bay, and more. Treat these user decisions as authoritative. If evidence contradicts one, document it and message the coordinator; do not silently revert it. Continue at r09 / review_r03."
-  },
-  {
-   "rank": 19,
-   "name": "Stone Hall (STON)",
-   "building_id": "massing_stone_hall_ston_d3f479a",
-   "asset": "modular/buildings/massing_stone_hall_ston_d3f479a.blend",
-   "collection": "Asset_massing_stone_hall_ston_d3f479a",
-   "scene": "Building_massing_stone_hall_ston_d3f479a",
-   "dossier": "research/second_pass/buildings/massing_stone_hall_ston_d3f479a/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/massing_stone_hall_ston_d3f479a"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 1,
-   "base_asset_sha256": "8d1be2d9528bc66e8f81931f0c7ff5606d26830956f7a7395f89780118d09127",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 20,
-   "name": "Knoy Hall",
-   "building_id": "knoy_hall",
-   "asset": "modular/buildings/knoy_hall.blend",
-   "collection": "Asset_knoy_hall",
-   "scene": "Building_knoy_hall",
-   "dossier": "research/second_pass/buildings/knoy_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.1,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/knoy_hall"
-   ],
-   "related_dirs": [
-    "audit/batch4_knoy",
-    "audit/complete_knoy",
-    "modular/buildings/knoy_hall_evidence"
-   ],
-   "placement_origin_xy_m": [
-    218.3895034790039,
-    44.11999797821045
-   ],
-   "local_bounds_m": [
-    [
-     -28.462493896484375,
-     28.462509155273438
-    ],
-    [
-     -52.58100128173828,
-     52.580997467041016
-    ],
-    [
-     -6.705999851226807,
-     24.299999237060547
-    ]
-   ],
-   "manifest_object_count": 158,
-   "base_asset_sha256": "45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
-   "extra_paths": [
-    "modular/buildings/knoy_hall_evidence/"
-   ],
-   "prior_work": ""
-  },
-  {
-   "rank": 25,
-   "name": "Class Of 1950",
-   "building_id": "class_of_1950",
-   "asset": "modular/buildings/class_of_1950.blend",
-   "collection": "Asset_class_of_1950",
-   "scene": "Building_class_of_1950",
-   "dossier": "research/second_pass/buildings/class_of_1950/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.5,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/class_of_1950"
-   ],
-   "related_dirs": [
-    "audit/class_of_1950_evidence",
-    "audit/class_of_1950_independent_grade_r2"
-   ],
-   "placement_origin_xy_m": [
-    -107.69000244140625,
-    -116.9949951171875
-   ],
-   "local_bounds_m": [
-    [
-     -30.941999435424805,
-     13.524999618530273
-    ],
-    [
-     -18.920000076293945,
-     18.9752197265625
-    ],
-    [
-     0.0,
-     18.899999618530273
-    ]
-   ],
-   "manifest_object_count": 2431,
-   "base_asset_sha256": "5df5f8c7d8443ba290b18c2f6ef84a820c9a5e6680b77fed614baa1633ff9564",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 26,
-   "name": "Lawson Hall",
-   "building_id": "lawson_hall",
-   "asset": "modular/buildings/lawson_hall.blend",
-   "collection": "Asset_lawson_hall",
-   "scene": "Building_lawson_hall",
-   "dossier": "research/second_pass/buildings/lawson_hall/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.1,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/lawson_hall"
-   ],
-   "related_dirs": [
-    "audit/batch2_lawson"
-   ],
-   "placement_origin_xy_m": [
-    -282.5,
-    44.0
-   ],
-   "local_bounds_m": [
-    [
-     -27.5,
-     27.5
-    ],
-    [
-     -54.0,
-     54.0
-    ],
-    [
-     -0.01,
-     19.0
-    ]
-   ],
-   "manifest_object_count": 619,
-   "base_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 27,
-   "name": "Grissom Hall",
-   "building_id": "massing_grissom_hall_01fd0e0",
-   "asset": "modular/buildings/massing_grissom_hall_01fd0e0.blend",
-   "collection": "Asset_massing_grissom_hall_01fd0e0",
-   "scene": "Building_massing_grissom_hall_01fd0e0",
-   "dossier": "research/second_pass/buildings/massing_grissom_hall_01fd0e0/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.0,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/massing_grissom_hall_01fd0e0"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 27,
-   "base_asset_sha256": "7e14713e77062f8702bc0a41af71765310a26666b7961ae183e961cde9a43938",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 28,
-   "name": "Hicks Library",
-   "building_id": "hicks_library",
-   "asset": "modular/buildings/hicks_library.blend",
-   "collection": "Asset_hicks_library",
-   "scene": "Building_hicks_library",
-   "dossier": "research/second_pass/buildings/hicks_library/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.5,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/hicks_library"
-   ],
-   "related_dirs": [
-    "audit/batch2_hicks",
-    "modular/buildings/hicks_library_evidence"
-   ],
-   "placement_origin_xy_m": [
-    88.25,
-    -317.24000549316406
-   ],
-   "local_bounds_m": [
-    [
-     -20.25,
-     20.25
-    ],
-    [
-     -14.760009765625,
-     14.759979248046875
-    ],
-    [
-     -9.949999809265137,
-     7.315000057220459
-    ]
-   ],
-   "manifest_object_count": 343,
-   "base_asset_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
-   "extra_paths": [
-    "modular/buildings/hicks_library_evidence/"
-   ],
-   "prior_work": ""
-  },
-  {
-   "rank": 29,
-   "name": "Helen B. Schleman Hall",
-   "building_id": "massing_schleman_hall_schm_ad4b05b",
-   "asset": "modular/buildings/massing_schleman_hall_schm_ad4b05b.blend",
-   "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
-   "scene": "Building_massing_schleman_hall_schm_ad4b05b",
-   "dossier": "research/second_pass/buildings/massing_schleman_hall_schm_ad4b05b/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.6,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [],
-   "related_dirs": [
-    "audit/helen_b_schleman_hall"
-   ],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 1,
-   "base_asset_sha256": "abc68cec386dcad15982cbd0326c456d7fdd32c1f1f2e5cbc584f901ae8c0373",
-   "extra_paths": [],
-   "prior_work": "Arjav Das has an unmerged first-pass Schleman model on origin/arjav/schleman-progress (2026-10-26), graded 8.1 in audit/helen_b_schleman_hall on that branch. Read it only through `git show origin/arjav/schleman-progress:<path>`; never check out or merge that branch. Credit it in your change log if you borrow from it."
-  },
-  {
-   "rank": 30,
-   "name": "Math Sciences",
-   "building_id": "math_sciences",
-   "asset": "modular/buildings/math_sciences.blend",
-   "collection": "Asset_math_sciences",
-   "scene": "Building_math_sciences",
-   "dossier": "research/second_pass/buildings/math_sciences/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.1,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "renders/math_sciences"
-   ],
-   "related_dirs": [
-    "audit/batch3_math",
-    "audit/next_math"
-   ],
-   "placement_origin_xy_m": [
-    -181.1199951171875,
-    -126.90500259399414
-   ],
-   "local_bounds_m": [
-    [
-     -18.814985275268555,
-     18.579999923706055
-    ],
-    [
-     -34.189998626708984,
-     33.80489730834961
-    ],
-    [
-     0.0,
-     42.900001525878906
-    ]
-   ],
-   "manifest_object_count": 593,
-   "base_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
-   "extra_paths": [],
-   "prior_work": ""
-  },
-  {
-   "rank": 31,
-   "name": "Union Club Hotel",
-   "building_id": "massing_union_club_hotel_0d22460",
-   "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
-   "collection": "Asset_massing_union_club_hotel_0d22460",
-   "scene": "Building_massing_union_club_hotel_0d22460",
-   "dossier": "research/second_pass/buildings/massing_union_club_hotel_0d22460/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.1,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/massing_union_club_hotel_0d22460"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 28,
-   "base_asset_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
-   "extra_paths": [],
-   "prior_work": "The Union Club Hotel is part of the Purdue Memorial Union complex. PMU (rank 13) is flagged for human review and is NOT in this batch. You may read PMU evidence through `git show origin/master:audit/purdue_memorial_union/...` and research/second_pass/buildings/purdue_memorial_union/ (also via git show) for shared materials and context, but never edit PMU files."
-  },
-  {
-   "rank": 32,
-   "name": "Physics Building",
-   "building_id": "physics_building",
-   "asset": "modular/buildings/physics_building_phys_3bf42f3.blend",
-   "collection": "Asset_physics_building",
-   "scene": "Scene",
-   "dossier": "research/second_pass/buildings/physics_building/README.md",
-   "dossier_exists": true,
-   "first_pass_grade": 8.4,
-   "research_status": "Prepared with gaps",
-   "audit_dirs": [
-    "audit/physics_building"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": [
-    20.732372,
-    300.324127
-   ],
-   "local_bounds_m": [
-    [
-     -53.4164924621582,
-     53.416481018066406
-    ],
-    [
-     -60.45307159423828,
-     60.45307922363281
-    ],
-    [
-     -0.09000000357627869,
-     16.09000015258789
-    ]
-   ],
-   "manifest_object_count": 319,
-   "base_asset_sha256": "7dc4f484c84cb0f7c5e6c5c676cf4d3e0e7fb80f434fe4862c1efd4fb342a7f5",
-   "extra_paths": [],
-   "prior_work": "Rossen's earlier research start has been brought in from origin/codex/physics-exterior-second-pass (2026-10-28): audit/physics_building/second_pass/ has reference_index.json, viewpoint_log.json, footprint_mapping.json, gallery source notes and baseline/source.blend. There is no modeled revision yet. The asset file is modular/buildings/physics_building_phys_3bf42f3.blend but the building id and collection are physics_building / Asset_physics_building."
-  },
-  {
-   "rank": 33,
-   "name": "Hampton Hall of Civil Engineering (HAMP)",
-   "building_id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
-   "asset": "modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
-   "collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
-   "scene": "Building_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
-   "dossier": "research/second_pass/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/README.md",
-   "dossier_exists": false,
-   "first_pass_grade": 8.2,
-   "research_status": "Queued",
-   "audit_dirs": [
-    "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": null,
-   "local_bounds_m": null,
-   "manifest_object_count": 6,
-   "base_asset_sha256": "8d8cd3cddc68253a5cec5448dcf8700ae041625f7af31980eafe7e64789dbacd",
-   "extra_paths": [],
-   "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/README.md to the full research_standard.md before or alongside the first rebuild."
-  },
-  {
-   "rank": 35,
-   "name": "Wang Hall",
-   "building_id": "massing_wang_hall_wang_0dac5ab",
-   "asset": "modular/buildings/massing_wang_hall_wang_0dac5ab.blend",
-   "collection": "Asset_massing_wang_hall_wang_0dac5ab",
-   "scene": "Building_massing_wang_hall_wang_0dac5ab",
-   "dossier": "research/second_pass/buildings/massing_wang_hall_wang_0dac5ab/README.md",
-   "dossier_exists": false,
-   "first_pass_grade": 8.4,
-   "research_status": "Queued",
-   "audit_dirs": [],
-   "related_dirs": [
-    "audit/wang_hall"
-   ],
-   "placement_origin_xy_m": [
-    98.2954902278031,
-    339.9100960000692
-   ],
-   "local_bounds_m": [
-    [
-     -46.658451080322266,
-     46.65840148925781
-    ],
-    [
-     -49.927513122558594,
-     49.927581787109375
-    ],
-    [
-     0.0,
-     14.8100004196167
-    ]
-   ],
-   "manifest_object_count": 12,
-   "base_asset_sha256": "7c0d3ad6e3399125067a4bb4fec86deee6972b10699f9d95bdce9ae3f11d7cea",
-   "extra_paths": [],
-   "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_wang_hall_wang_0dac5ab/README.md to the full research_standard.md before or alongside the first rebuild."
-  },
-  {
-   "rank": 37,
-   "name": "Heine Pharmacy",
-   "building_id": "heine_pharmacy",
-   "asset": "modular/buildings/heine_pharmacy.blend",
-   "collection": "Asset_heine_pharmacy",
-   "scene": "Scene",
-   "dossier": "research/second_pass/buildings/heine_pharmacy/README.md",
-   "dossier_exists": false,
-   "first_pass_grade": 8.5,
-   "research_status": "Queued",
-   "audit_dirs": [
-    "audit/heine_pharmacy"
-   ],
-   "related_dirs": [],
-   "placement_origin_xy_m": [
-    -193.84218632570293,
-    259.60496004008974
-   ],
-   "local_bounds_m": [
-    [
-     -36.25848388671875,
-     36.23880386352539
-    ],
-    [
-     -37.041168212890625,
-     34.06120300292969
-    ],
-    [
-     -1.1799999475479126,
-     23.52248764038086
-    ]
-   ],
-   "manifest_object_count": 108,
-   "base_asset_sha256": "962fe3572903061e9d590759118ea945b28d32c338a0a5f6b8ce40da18e7d9d7",
-   "extra_paths": [],
-   "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/heine_pharmacy/README.md to the full research_standard.md before or alongside the first rebuild."
-  },
-  {
-   "rank": 38,
-   "name": "Agricultural Administration Building",
-   "building_id": "agricultural_administration_building",
-   "asset": "modular/buildings/agricultural_administration_building.blend",
-   "collection": "Asset_agricultural_administration_building",
-   "scene": "Scene",
-   "dossier": "research/second_pass/buildings/agricultural_administration_building/README.md",
-   "dossier_exists": false,
-   "first_pass_grade": 8.5,
-   "research_status": "Queued",
-   "audit_dirs": [
-    "audit/agricultural_administration_building"
-   ],
-   "related_dirs": [
-    "audit/agricultural_administration_building_independent_grade_r2",
-    "audit/agricultural_administration_building_independent_grade_r3"
-   ],
-   "placement_origin_xy_m": [
-    -57.69633181530767,
-    -443.67338239975965
-   ],
-   "local_bounds_m": [
-    [
-     -34.49016189575195,
-     29.587238311767578
-    ],
-    [
-     -28.78339385986328,
-     16.886789321899414
-    ],
-    [
-     -0.06499999761581421,
-     17.219999313354492
-    ]
-   ],
-   "manifest_object_count": 6,
-   "base_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
-   "extra_paths": [],
-   "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/agricultural_administration_building/README.md to the full research_standard.md before or alongside the first rebuild."
-  }
- ]
+  "batch": "second_pass_rossen_next30",
+  "owner": "Rossen (gotsevrossen)",
+  "branch": "second-pass-rossen-next30",
+  "base_commit": "7baec6c86c91bf91a222ae929819cc4cd4b37ad7",
+  "acceptance_threshold": 9.5,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "created_at": "2026-12-06",
+  "scope": "Every modelable Rossen-owned building in the README second-pass ranking after 885ff52 (2026-12-06, 50/50 split: even ranks are Rossen's), in rank order; 10 building agents at a time. Felix Haas Hall (Rossen, unranked, already second-passed r04) is handled after the ranked rows.",
+  "skipped": [
+    {
+      "rank": 48,
+      "name": "Native American Educational and Cultural Center",
+      "asset": "modular/buildings/native_american_educational_and_cultural_center_nacc.blend",
+      "reason": "README marks the asset unavailable; no source .blend in Git or in Rossen's local clones (checked 2026-12-07). Blocked until the source asset is restored."
+    },
+    {
+      "rank": 54,
+      "name": "Zeta Tau Alpha",
+      "asset": "modular/buildings/zeta_tau_alpha.blend",
+      "reason": "README marks the asset unavailable; no source .blend in Git or in Rossen's local clones (checked 2026-12-07). Blocked until the source asset is restored."
+    },
+    {
+      "rank": 180,
+      "name": "Flex Lab",
+      "asset": "modular/buildings/flex_lab.blend",
+      "reason": "README marks the asset unavailable; no source .blend in Git or in Rossen's local clones (checked 2026-12-07). Blocked until the source asset is restored."
+    },
+    {
+      "rank": 210,
+      "name": "Alpha Epsilon Pi",
+      "asset": "modular/buildings/alpha_epsilon_pi.blend",
+      "reason": "README marks the asset unavailable and flags a location conflict; no source .blend in Git or in Rossen's local clones (checked 2026-12-07). Blocked until the source asset is restored."
+    }
+  ],
+  "target_score": 10.0,
+  "interiors": "included (user /goal instruction 2026-12-07)",
+  "updated_at": "2026-12-07",
+  "registry_base_commit": "885ff523494a41193fcd940221652fc073dde0f2",
+  "buildings": [
+    {
+      "rank": 2,
+      "queue_rank": 2,
+      "name": "Mechanical Engineering",
+      "building_id": "mechanical_engineering",
+      "asset": "modular/buildings/mechanical_engineering.blend",
+      "collection": "Asset_mechanical_engineering",
+      "scene": "Building_mechanical_engineering",
+      "dossier": "research/second_pass/buildings/mechanical_engineering/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/mechanical_engineering",
+        "renders/mechanical_engineering"
+      ],
+      "related_dirs": [
+        "audit/complete_me"
+      ],
+      "placement_origin_xy_m": [
+        66.30000114440918,
+        86.5
+      ],
+      "local_bounds_m": [
+        [
+          -54.329193115234375,
+          62.83061981201172
+        ],
+        [
+          -34.062767028808594,
+          58.03279113769531
+        ],
+        [
+          0.0,
+          18.75
+        ]
+      ],
+      "manifest_object_count": 55,
+      "base_asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
+      "extra_paths": [],
+      "prior_work": "Tobin's second-pass run on master (2026-11-03) already reviewed this building: review_baseline, review_r01 = 3.05, review_r02 = 2.8, both rejected. Builders: modular/buildings/build_mechanical_engineering_second_pass.py and _r02.py. Photos are in audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/. research/second_pass/modeling_progress.json lists r03 as planned. Rossen's earlier uncommitted local work (r1-r5; independent review_r01 = 5.90 on his r1) has been copied in as a reference: audit/mechanical_engineering/second_pass/rossen_local_2026-10-30/. Compare both builders and start from the better base. Number new revisions r03, r04, ... and reviews review_r03, ... Tobin's run may resume this building, so treat git_sync exit 3 seriously.",
+      "branch": "rossen/second-pass-mechanical_engineering"
+    },
+    {
+      "rank": 4,
+      "queue_rank": 4,
+      "name": "R. B. Wetherill Laboratory of Chemistry",
+      "building_id": "wetherill_laboratory_of_chemistry",
+      "asset": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+      "collection": "Asset_wetherill_laboratory_of_chemistry",
+      "scene": "Building_wetherill_laboratory_of_chemistry",
+      "dossier": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.3,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/wetherill_lab"
+      ],
+      "placement_origin_xy_m": [
+        51.0402793884,
+        -103.1483306885
+      ],
+      "local_bounds_m": [
+        [
+          -39.603538513183594,
+          39.47452163696289
+        ],
+        [
+          -36.294227600097656,
+          32.032711029052734
+        ],
+        [
+          -0.5299999713897705,
+          19.040000915527344
+        ]
+      ],
+      "manifest_object_count": 362,
+      "base_asset_sha256": "e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7",
+      "extra_paths": [],
+      "prior_work": "audit/wetherill_lab holds the first-pass work. Tobin's 2026-11-03 directive lists Wetherill third; watch for upstream changes (git_sync exit 3).",
+      "branch": "rossen/second-pass-wetherill_laboratory_of_chemistry"
+    },
+    {
+      "rank": 6,
+      "queue_rank": 6,
+      "name": "Hovde Hall",
+      "building_id": "hovde_hall",
+      "asset": "modular/buildings/hovde_hall.blend",
+      "collection": "Asset_hovde_hall",
+      "scene": "Building_hovde_hall",
+      "dossier": "research/second_pass/buildings/hovde_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.7,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/hovde_hall"
+      ],
+      "related_dirs": [
+        "audit/batch3_hovde"
+      ],
+      "placement_origin_xy_m": [
+        -49.802692890167236,
+        78.2442455291748
+      ],
+      "local_bounds_m": [
+        [
+          -44.10956573486328,
+          30.199661254882812
+        ],
+        [
+          -19.642364501953125,
+          54.867530822753906
+        ],
+        [
+          0.0,
+          17.329999923706055
+        ]
+      ],
+      "manifest_object_count": 760,
+      "base_asset_sha256": "05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-hovde_hall"
+    },
+    {
+      "rank": 8,
+      "queue_rank": 8,
+      "name": "Potter Engineering",
+      "building_id": "potter_engineering",
+      "asset": "modular/buildings/potter_engineering.blend",
+      "collection": "Asset_potter_engineering",
+      "scene": "Building_potter_engineering",
+      "dossier": "research/second_pass/buildings/potter_engineering/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/potter_engineering"
+      ],
+      "related_dirs": [
+        "audit/batch4_potter",
+        "audit/complete_potter",
+        "audit/potter_engineering_refine"
+      ],
+      "placement_origin_xy_m": [
+        77.4000015258789,
+        -10.0
+      ],
+      "local_bounds_m": [
+        [
+          0.014639679342508316,
+          58.87192153930664
+        ],
+        [
+          -8.036824226379395,
+          59.39519500732422
+        ],
+        [
+          -4.064000129699707,
+          15.5
+        ]
+      ],
+      "manifest_object_count": 500,
+      "base_asset_sha256": "db9c22c8cd12012120e3a020dd0d901db4248feed1156f0235ddf4a2ce92dc3f",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-potter_engineering"
+    },
+    {
+      "rank": 10,
+      "queue_rank": 10,
+      "name": "Lambertus Hall",
+      "building_id": "lambertus_hall",
+      "asset": "modular/buildings/lambertus_hall.blend",
+      "collection": "Asset_lambertus_hall",
+      "scene": "Building_lambertus_hall",
+      "dossier": "research/second_pass/buildings/lambertus_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/lambertus_hall",
+        "renders/lambertus_hall"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        164.53257208127454,
+        23.3184000003007
+      ],
+      "local_bounds_m": [
+        [
+          -4.457337856292725,
+          24.672670364379883
+        ],
+        [
+          -35.99636459350586,
+          35.69482421875
+        ],
+        [
+          0.0,
+          16.0
+        ]
+      ],
+      "manifest_object_count": 102,
+      "base_asset_sha256": "2dfe8e5ea016a29f5ee11228d8b0ba62c654be7661dd103452bccf56165fd7b4",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-lambertus_hall"
+    },
+    {
+      "rank": 12,
+      "queue_rank": 12,
+      "name": "Materials Science and Electrical Engineering",
+      "building_id": "materials_science_and_electrical_engineering_msee",
+      "asset": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+      "collection": "Asset_materials_science_and_electrical_engineering_msee",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.2,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/electrical_engineering_independent_grade_r2",
+        "renders/electrical_engineering"
+      ],
+      "placement_origin_xy_m": [
+        87.421,
+        215.992
+      ],
+      "local_bounds_m": [
+        [
+          -37.217369079589844,
+          37.212093353271484
+        ],
+        [
+          -40.19066619873047,
+          40.18327713012695
+        ],
+        [
+          0.020000003278255463,
+          16.575000762939453
+        ]
+      ],
+      "manifest_object_count": 1200,
+      "base_asset_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
+      "extra_paths": [],
+      "prior_work": "MSEE and Electrical Engineering (rank 7) are neighbours with a shared first-pass audit (audit/electrical_engineering_independent_grade_r2). Another agent owns EE; edit only your own files.",
+      "branch": "rossen/second-pass-materials_science_and_electrical_engineering_msee"
+    },
+    {
+      "rank": 14,
+      "queue_rank": 14,
+      "name": "Forney Hall of Chemical Engineering",
+      "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "asset": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+      "collection": "Asset_massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "scene": "Building_massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "dossier": "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/forney_hall_of_chemical_engineering_frny_d94ba3a",
+        "audit/forney_hall_of_chemical_engineering_frny_d94ba3a_independent_grade"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 21,
+      "base_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+    },
+    {
+      "rank": 16,
+      "queue_rank": 16,
+      "name": "Stewart Center",
+      "building_id": "stewart_center",
+      "asset": "modular/buildings/stewart_center.blend",
+      "collection": "Asset_stewart_center",
+      "scene": "Building_stewart_center",
+      "dossier": "research/second_pass/buildings/stewart_center/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/stewart_center"
+      ],
+      "related_dirs": [
+        "audit/stewart_center_independent_grade",
+        "audit/stewart_fid802"
+      ],
+      "placement_origin_xy_m": [
+        91.04999828338623,
+        -253.375
+      ],
+      "local_bounds_m": [
+        [
+          -74.3353500366211,
+          74.6500015258789
+        ],
+        [
+          -60.375,
+          60.37500762939453
+        ],
+        [
+          0.0,
+          22.5
+        ]
+      ],
+      "manifest_object_count": 2764,
+      "base_asset_sha256": "a10c5e28e0e90f83352e871c3deda5a747198d2398969f4491c756cf95a72b9a",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-stewart_center"
+    },
+    {
+      "rank": 18,
+      "queue_rank": 18,
+      "name": "Neil Armstrong Hall",
+      "building_id": "neil_armstrong_hall",
+      "asset": "modular/buildings/neil_armstrong_hall.blend",
+      "collection": "Asset_neil_armstrong_hall",
+      "scene": "Building_neil_armstrong_hall",
+      "dossier": "research/second_pass/buildings/neil_armstrong_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/neil_armstrong_hall",
+        "renders/neil_armstrong_hall"
+      ],
+      "related_dirs": [
+        "audit/complete_neil_armstrong",
+        "audit/neil_armstrong_hall_refine"
+      ],
+      "placement_origin_xy_m": [
+        -109.0,
+        400.1893310546875
+      ],
+      "local_bounds_m": [
+        [
+          -80.97355651855469,
+          81.28843688964844
+        ],
+        [
+          -38.259952545166016,
+          29.9393253326416
+        ],
+        [
+          -0.10000000894069672,
+          21.600767135620117
+        ]
+      ],
+      "manifest_object_count": 446,
+      "base_asset_sha256": "8cfc96fecdf425422f200b4d5a849e527cfe26781f55ce3fd71f07ab89de3084",
+      "extra_paths": [],
+      "prior_work": "Rossen's earlier second pass has been brought in from origin/second-pass-rossen-1-30 (2026-10-28/29): r1-r8, plus a quick independent review_r02 = 6.95. r3-r8 implement the USER'S OWN manual review instructions; see change_log.md. They cover the west wing's 45-degree wall with the curved glass top floor bowing 4 m past its chord, the red roof band (6.5 m wide, 0.42 m eave, flat underside on the wall tops), the 9.6 m glazed doors bay, and more. Treat these user decisions as authoritative. If evidence contradicts one, document it and message the coordinator; do not silently revert it. Continue at r09 / review_r03.",
+      "branch": "rossen/second-pass-neil_armstrong_hall"
+    },
+    {
+      "rank": 20,
+      "queue_rank": 20,
+      "name": "Knoy Hall",
+      "building_id": "knoy_hall",
+      "asset": "modular/buildings/knoy_hall.blend",
+      "collection": "Asset_knoy_hall",
+      "scene": "Building_knoy_hall",
+      "dossier": "research/second_pass/buildings/knoy_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.1,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/knoy_hall"
+      ],
+      "related_dirs": [
+        "audit/batch4_knoy",
+        "audit/complete_knoy",
+        "modular/buildings/knoy_hall_evidence"
+      ],
+      "placement_origin_xy_m": [
+        218.3895034790039,
+        44.11999797821045
+      ],
+      "local_bounds_m": [
+        [
+          -28.462493896484375,
+          28.462509155273438
+        ],
+        [
+          -52.58100128173828,
+          52.580997467041016
+        ],
+        [
+          -6.705999851226807,
+          24.299999237060547
+        ]
+      ],
+      "manifest_object_count": 158,
+      "base_asset_sha256": "45e8c72b96205df43fc0bd89251e2766fc4c754ce14d6e4b257eccf33cbe1016",
+      "extra_paths": [
+        "modular/buildings/knoy_hall_evidence/"
+      ],
+      "prior_work": "",
+      "branch": "rossen/second-pass-knoy_hall"
+    },
+    {
+      "rank": 22,
+      "queue_rank": 22,
+      "name": "American Railway Building",
+      "building_id": "american_railway_building",
+      "asset": "modular/buildings/american_railway_building.blend",
+      "collection": "Asset_american_railway_building",
+      "scene": "Building_american_railway_building",
+      "dossier": "research/second_pass/buildings/american_railway_building/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.5,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/american_railway",
+        "audit/asian_american_resource_and_cultural_center",
+        "audit/asian_american_resource_and_cultural_center_independent_grade",
+        "audit/hull_all_american_marching_band_complex"
+      ],
+      "placement_origin_xy_m": [
+        83.03792572,
+        60.04324341
+      ],
+      "local_bounds_m": [
+        [
+          -9.42767333984375,
+          8.471390724182129
+        ],
+        [
+          -9.08520793914795,
+          10.051583290100098
+        ],
+        [
+          0.0,
+          7.970000267028809
+        ]
+      ],
+      "manifest_object_count": 693,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-american_railway_building"
+    },
+    {
+      "rank": 24,
+      "queue_rank": 24,
+      "name": "Psychological Sciences Building",
+      "building_id": "psychological_sciences",
+      "asset": "modular/buildings/psychological_sciences.blend",
+      "collection": "Asset_psychological_sciences",
+      "scene": "Building_psychological_sciences",
+      "dossier": "research/second_pass/buildings/psychological_sciences/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 9.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -106.6966,
+        -48.275
+      ],
+      "local_bounds_m": [
+        [
+          -39.16771697998047,
+          39.157962799072266
+        ],
+        [
+          -26.950000762939453,
+          24.61444664001465
+        ],
+        [
+          0.0,
+          16.09000015258789
+        ]
+      ],
+      "manifest_object_count": 80,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-psychological_sciences"
+    },
+    {
+      "rank": 26,
+      "queue_rank": 26,
+      "name": "Lawson Hall",
+      "building_id": "lawson_hall",
+      "asset": "modular/buildings/lawson_hall.blend",
+      "collection": "Asset_lawson_hall",
+      "scene": "Building_lawson_hall",
+      "dossier": "research/second_pass/buildings/lawson_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.1,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/lawson_hall"
+      ],
+      "related_dirs": [
+        "audit/batch2_lawson"
+      ],
+      "placement_origin_xy_m": [
+        -282.5,
+        44.0
+      ],
+      "local_bounds_m": [
+        [
+          -27.5,
+          27.5
+        ],
+        [
+          -54.0,
+          54.0
+        ],
+        [
+          -0.01,
+          19.0
+        ]
+      ],
+      "manifest_object_count": 619,
+      "base_asset_sha256": "7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-lawson_hall"
+    },
+    {
+      "rank": 28,
+      "queue_rank": 28,
+      "name": "Hicks Library",
+      "building_id": "hicks_library",
+      "asset": "modular/buildings/hicks_library.blend",
+      "collection": "Asset_hicks_library",
+      "scene": "Building_hicks_library",
+      "dossier": "research/second_pass/buildings/hicks_library/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.5,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/hicks_library"
+      ],
+      "related_dirs": [
+        "audit/batch2_hicks",
+        "modular/buildings/hicks_library_evidence"
+      ],
+      "placement_origin_xy_m": [
+        88.25,
+        -317.24000549316406
+      ],
+      "local_bounds_m": [
+        [
+          -20.25,
+          20.25
+        ],
+        [
+          -14.760009765625,
+          14.759979248046875
+        ],
+        [
+          -9.949999809265137,
+          7.315000057220459
+        ]
+      ],
+      "manifest_object_count": 343,
+      "base_asset_sha256": "3fc4a157b3ee6ce863edcb74155c1463706f75e7b7fb9170e2849b25cde48cf0",
+      "extra_paths": [
+        "modular/buildings/hicks_library_evidence/"
+      ],
+      "prior_work": "",
+      "branch": "rossen/second-pass-hicks_library"
+    },
+    {
+      "rank": 30,
+      "queue_rank": 30,
+      "name": "Math Sciences",
+      "building_id": "math_sciences",
+      "asset": "modular/buildings/math_sciences.blend",
+      "collection": "Asset_math_sciences",
+      "scene": "Building_math_sciences",
+      "dossier": "research/second_pass/buildings/math_sciences/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.1,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "renders/math_sciences"
+      ],
+      "related_dirs": [
+        "audit/batch3_math",
+        "audit/next_math"
+      ],
+      "placement_origin_xy_m": [
+        -181.1199951171875,
+        -126.90500259399414
+      ],
+      "local_bounds_m": [
+        [
+          -18.814985275268555,
+          18.579999923706055
+        ],
+        [
+          -34.189998626708984,
+          33.80489730834961
+        ],
+        [
+          0.0,
+          42.900001525878906
+        ]
+      ],
+      "manifest_object_count": 593,
+      "base_asset_sha256": "6b9b873d0f82dfc411a450c03e4f21849bbb40c9c3472bb0e7a653f92e4b7c3f",
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-math_sciences"
+    },
+    {
+      "rank": 32,
+      "queue_rank": 31,
+      "name": "Union Club Hotel",
+      "building_id": "massing_union_club_hotel_0d22460",
+      "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+      "collection": "Asset_massing_union_club_hotel_0d22460",
+      "scene": "Building_massing_union_club_hotel_0d22460",
+      "dossier": "research/second_pass/buildings/massing_union_club_hotel_0d22460/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.1,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/massing_union_club_hotel_0d22460"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 28,
+      "base_asset_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
+      "extra_paths": [],
+      "prior_work": "The Union Club Hotel is part of the Purdue Memorial Union complex. PMU (rank 13) is flagged for human review and is NOT in this batch. You may read PMU evidence through `git show origin/master:audit/purdue_memorial_union/...` and research/second_pass/buildings/purdue_memorial_union/ (also via git show) for shared materials and context, but never edit PMU files.",
+      "branch": "rossen/second-pass-massing_union_club_hotel_0d22460"
+    },
+    {
+      "rank": 34,
+      "queue_rank": 34,
+      "name": "Peirce Hall",
+      "building_id": "peirce_hall",
+      "asset": "modular/buildings/peirce_hall.blend",
+      "collection": "Asset_peirce_hall",
+      "scene": "Building_peirce_hall",
+      "dossier": "research/second_pass/buildings/peirce_hall/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.8,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/peirce_hall"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -115.170644,
+        -85.321301
+      ],
+      "local_bounds_m": [
+        [
+          -19.90880012512207,
+          19.90886878967285
+        ],
+        [
+          -13.007862091064453,
+          15.34000015258789
+        ],
+        [
+          0.0,
+          12.214999198913574
+        ]
+      ],
+      "manifest_object_count": 1236,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-peirce_hall"
+    },
+    {
+      "rank": 36,
+      "queue_rank": 36,
+      "name": "Matthews Hall (MTHW)",
+      "building_id": "massing_matthews_hall_mthw_9326885",
+      "asset": "modular/buildings/massing_matthews_hall_mthw_9326885.blend",
+      "collection": "Asset_massing_matthews_hall_mthw_9326885",
+      "scene": "Building_massing_matthews_hall_mthw_9326885",
+      "dossier": "research/second_pass/buildings/massing_matthews_hall_mthw_9326885/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.75,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/matthews_hall_mthw_9326885"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_matthews_hall_mthw_9326885"
+    },
+    {
+      "rank": 38,
+      "queue_rank": 38,
+      "name": "Agricultural Administration Building",
+      "building_id": "agricultural_administration_building",
+      "asset": "modular/buildings/agricultural_administration_building.blend",
+      "collection": "Asset_agricultural_administration_building",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/agricultural_administration_building/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/agricultural_administration_building"
+      ],
+      "related_dirs": [
+        "audit/agricultural_administration_building_independent_grade_r2",
+        "audit/agricultural_administration_building_independent_grade_r3"
+      ],
+      "placement_origin_xy_m": [
+        -57.69633181530767,
+        -443.67338239975965
+      ],
+      "local_bounds_m": [
+        [
+          -34.49016189575195,
+          29.587238311767578
+        ],
+        [
+          -28.78339385986328,
+          16.886789321899414
+        ],
+        [
+          -0.06499999761581421,
+          17.219999313354492
+        ]
+      ],
+      "manifest_object_count": 6,
+      "base_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/agricultural_administration_building/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-agricultural_administration_building"
+    },
+    {
+      "rank": 40,
+      "queue_rank": 40,
+      "name": "Yue-Kong Pao Hall",
+      "building_id": "massing_yue_kong_pao_hall_a3cb766",
+      "asset": "modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend",
+      "collection": "Asset_massing_yue_kong_pao_hall_a3cb766",
+      "scene": "Building_massing_yue_kong_pao_hall_a3cb766",
+      "dossier": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/yue_kong_pao_hall"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 363,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_yue_kong_pao_hall_a3cb766"
+    },
+    {
+      "rank": 42,
+      "queue_rank": 42,
+      "name": "Purdue Graduate Student Center",
+      "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+      "asset": "modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend",
+      "collection": "Asset_massing_purdue_graduate_student_center_af9c5c7",
+      "scene": "Building_massing_purdue_graduate_student_center_af9c5c7",
+      "dossier": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.6,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        153.00993420251683,
+        261.4364089509854
+      ],
+      "local_bounds_m": [
+        [
+          -17.118099212646484,
+          15.634297370910645
+        ],
+        [
+          -14.79931926727295,
+          13.577221870422363
+        ],
+        [
+          0.0,
+          3.6500000953674316
+        ]
+      ],
+      "manifest_object_count": 63,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_purdue_graduate_student_center_af9c5c7"
+    },
+    {
+      "rank": 44,
+      "queue_rank": 44,
+      "name": "Ralph & Bettye Bailey Hall (BALY)",
+      "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+      "asset": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+      "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+      "scene": "Building_massing_ralph_bettye_bailey_hall_406c4db",
+      "dossier": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.1,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/ralph_bettye_bailey_hall"
+      ],
+      "placement_origin_xy_m": [
+        308.0088963323173,
+        -22.748264063867406
+      ],
+      "local_bounds_m": [
+        [
+          -15.209487915039062,
+          14.312332153320312
+        ],
+        [
+          -16.991703033447266,
+          19.23043441772461
+        ],
+        [
+          0.0,
+          10.180320739746094
+        ]
+      ],
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_ralph_bettye_bailey_hall_406c4db"
+    },
+    {
+      "rank": 46,
+      "queue_rank": 46,
+      "name": "Triangle",
+      "building_id": "massing_triangle_fraternity_8477ad9",
+      "asset": "modular/buildings/massing_triangle_fraternity_8477ad9.blend",
+      "collection": "Asset_massing_triangle_fraternity_8477ad9",
+      "scene": "Building_massing_triangle_fraternity_8477ad9",
+      "dossier": "research/second_pass/buildings/massing_triangle_fraternity_8477ad9/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.0,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/triangle"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_triangle_fraternity_8477ad9"
+    },
+    {
+      "rank": 50,
+      "queue_rank": 50,
+      "name": "Johnson Hall of Nursing (JNSN)",
+      "building_id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
+      "asset": "modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend",
+      "collection": "Asset_massing_johnson_hall_of_nursing_jnsn_823fca7",
+      "scene": "Building_massing_johnson_hall_of_nursing_jnsn_823fca7",
+      "dossier": "research/second_pass/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 9.3,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/massing_johnson_hall_of_nursing_jnsn_823fca7"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_johnson_hall_of_nursing_jnsn_823fca7"
+    },
+    {
+      "rank": 52,
+      "queue_rank": 52,
+      "name": "University Church",
+      "building_id": "massing_university_church_84b2a1b",
+      "asset": "modular/buildings/massing_university_church_84b2a1b.blend",
+      "collection": "Asset_massing_university_church_84b2a1b",
+      "scene": "Building_massing_university_church_84b2a1b",
+      "dossier": "research/second_pass/buildings/massing_university_church_84b2a1b/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.2,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        323.89398193359375,
+        -140.80984497070312
+      ],
+      "local_bounds_m": [
+        [
+          -27.71722412109375,
+          27.71722412109375
+        ],
+        [
+          -21.521087646484375,
+          21.521087646484375
+        ],
+        [
+          -0.03750000149,
+          28.5399990082
+        ]
+      ],
+      "manifest_object_count": 821,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_university_church_84b2a1b"
+    },
+    {
+      "rank": 56,
+      "queue_rank": 56,
+      "name": "Purdue Lutheran Ministry",
+      "building_id": "massing_purdue_lutheran_ministry_5425b3c",
+      "asset": "modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend",
+      "collection": "Asset_massing_purdue_lutheran_ministry_5425b3c",
+      "scene": "Building_massing_purdue_lutheran_ministry_5425b3c",
+      "dossier": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.4,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/massing_our_saviour_lutheran_church_118afa2",
+        "audit/purdue_lutheran_ministry",
+        "audit/redeemer_lutheran_church",
+        "audit/university_lutheran_church"
+      ],
+      "placement_origin_xy_m": [
+        345.768593,
+        45.9428
+      ],
+      "local_bounds_m": [
+        [
+          -4.540402889251709,
+          4.540402889251709
+        ],
+        [
+          -8.419439315795898,
+          6.379439830780029
+        ],
+        [
+          0.020000003278255463,
+          7.25
+        ]
+      ],
+      "manifest_object_count": 168,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_purdue_lutheran_ministry_5425b3c"
+    },
+    {
+      "rank": 58,
+      "queue_rank": 58,
+      "name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
+      "building_id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+      "asset": "modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend",
+      "collection": "Asset_massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+      "scene": "Building_massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+      "dossier": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.3,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451"
+    },
+    {
+      "rank": 60,
+      "queue_rank": 60,
+      "name": "Twin Pines Cooperative",
+      "building_id": "massing_twin_pines_cooperative_8f606f9",
+      "asset": "modular/buildings/massing_twin_pines_cooperative_8f606f9.blend",
+      "collection": "Asset_massing_twin_pines_cooperative_8f606f9",
+      "scene": "Building_massing_twin_pines_cooperative_8f606f9",
+      "dossier": "research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.3,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/massing_twin_pines_cooperative_8f606f9"
+      ],
+      "related_dirs": [
+        "audit/circle_pines_fid761"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_twin_pines_cooperative_8f606f9"
+    },
+    {
+      "rank": 62,
+      "queue_rank": 62,
+      "name": "Kappa Delta",
+      "building_id": "kappa_delta",
+      "asset": "modular/buildings/kappa_delta.blend",
+      "collection": "Asset_kappa_delta",
+      "scene": "Building_kappa_delta",
+      "dossier": "research/second_pass/buildings/kappa_delta/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.3,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [
+        "audit/kappa_delta"
+      ],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_xi_delta_fid788",
+        "audit/delta_chi",
+        "audit/delta_delta_delta",
+        "audit/delta_gamma_fid783",
+        "audit/delta_sigma_phi",
+        "audit/delta_tau_delta_e06b0b5",
+        "audit/delta_upsilon",
+        "audit/delta_zeta_fid752",
+        "audit/kappa_alpha_theta"
+      ],
+      "placement_origin_xy_m": [
+        379.0652355612492,
+        -12.38651211152874
+      ],
+      "local_bounds_m": [
+        [
+          -19.88482093811035,
+          19.88482093811035
+        ],
+        [
+          -20.749887466430664,
+          20.749887466430664
+        ],
+        [
+          -1.5,
+          15.819999694824219
+        ]
+      ],
+      "manifest_object_count": 1216,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-kappa_delta"
+    },
+    {
+      "rank": 64,
+      "queue_rank": 64,
+      "name": "Glenwood Cooperative",
+      "building_id": "massing_house_301841249_f827941",
+      "asset": "modular/buildings/massing_house_301841249_f827941.blend",
+      "collection": "Asset_massing_house_301841249_f827941",
+      "scene": "Building_massing_house_301841249_f827941",
+      "dossier": "research/second_pass/buildings/massing_house_301841249_f827941/README.md",
+      "dossier_exists": true,
+      "first_pass_grade": 8.6,
+      "research_status": "Prepared with gaps",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/glenwood_fid794"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "",
+      "branch": "rossen/second-pass-massing_house_301841249_f827941"
+    },
+    {
+      "rank": 66,
+      "queue_rank": 66,
+      "name": "The Moosehead Lounge",
+      "building_id": "massing_the_moosehead_lounge_f81529e",
+      "asset": "modular/buildings/massing_the_moosehead_lounge_f81529e.blend",
+      "collection": "Asset_massing_the_moosehead_lounge_f81529e",
+      "scene": "Building_massing_the_moosehead_lounge_f81529e",
+      "dossier": "research/second_pass/buildings/massing_the_moosehead_lounge_f81529e/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_the_moosehead_lounge_f81529e"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_the_moosehead_lounge_f81529e/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_the_moosehead_lounge_f81529e"
+    },
+    {
+      "rank": 68,
+      "queue_rank": 68,
+      "name": "University Book Store",
+      "building_id": "massing_university_book_store_717bf2c",
+      "asset": "modular/buildings/massing_university_book_store_717bf2c.blend",
+      "collection": "Asset_massing_university_book_store_717bf2c",
+      "scene": "Building_massing_university_book_store_717bf2c",
+      "dossier": "research/second_pass/buildings/massing_university_book_store_717bf2c/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.25,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/purdue_university_book_store"
+      ],
+      "placement_origin_xy_m": [
+        306.4291939108263,
+        -351.85244799958355
+      ],
+      "local_bounds_m": [
+        [
+          -15.649999618530273,
+          20.193405151367188
+        ],
+        [
+          -19.024452209472656,
+          22.030336380004883
+        ],
+        [
+          0.0,
+          13.770000457763672
+        ]
+      ],
+      "manifest_object_count": 538,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_university_book_store_717bf2c/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_university_book_store_717bf2c"
+    },
+    {
+      "rank": 70,
+      "queue_rank": 70,
+      "name": "Smith Hall",
+      "building_id": "massing_smith_hall_4c2018f",
+      "asset": "modular/buildings/massing_smith_hall_4c2018f.blend",
+      "collection": "Asset_massing_smith_hall_4c2018f",
+      "scene": "Building_massing_smith_hall_4c2018f",
+      "dossier": "research/second_pass/buildings/massing_smith_hall_4c2018f/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/smith_hall"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_smith_hall_4c2018f/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_smith_hall_4c2018f"
+    },
+    {
+      "rank": 72,
+      "queue_rank": 72,
+      "name": "Kappa Sigma",
+      "building_id": "massing_kappa_sigma_c1b36ec",
+      "asset": "modular/buildings/massing_kappa_sigma_c1b36ec.blend",
+      "collection": "Asset_massing_kappa_sigma_c1b36ec",
+      "scene": "Building_massing_kappa_sigma_c1b36ec",
+      "dossier": "research/second_pass/buildings/massing_kappa_sigma_c1b36ec/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_kappa_sigma_c1b36ec"
+      ],
+      "related_dirs": [
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/delta_sigma_phi",
+        "audit/kappa_alpha_theta",
+        "audit/kappa_delta",
+        "audit/kappa_delta_rho",
+        "audit/kappa_kappa_gamma_fid782",
+        "audit/phi_kappa_psi_fid856",
+        "audit/phi_kappa_sigma",
+        "audit/phi_kappa_tau"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_kappa_sigma_c1b36ec/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_kappa_sigma_c1b36ec"
+    },
+    {
+      "rank": 74,
+      "queue_rank": 74,
+      "name": "Alpha Kappa Lambda",
+      "building_id": "massing_alpha_kappa_lambda_88dda6c",
+      "asset": "modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend",
+      "collection": "Asset_massing_alpha_kappa_lambda_88dda6c",
+      "scene": "Building_massing_alpha_kappa_lambda_88dda6c",
+      "dossier": "research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_alpha_kappa_lambda_88dda6c/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_alpha_kappa_lambda_88dda6c"
+    },
+    {
+      "rank": 76,
+      "queue_rank": 76,
+      "name": "Delta Gamma",
+      "building_id": "massing_house_301840872_582df9d",
+      "asset": "modular/buildings/massing_house_301840872_582df9d.blend",
+      "collection": "Asset_massing_house_301840872_582df9d",
+      "scene": "Building_massing_house_301840872_582df9d",
+      "dossier": "research/second_pass/buildings/massing_house_301840872_582df9d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_xi_delta_fid788",
+        "audit/delta_chi",
+        "audit/delta_delta_delta",
+        "audit/delta_gamma_fid783",
+        "audit/delta_sigma_phi",
+        "audit/delta_tau_delta_e06b0b5",
+        "audit/delta_upsilon",
+        "audit/delta_zeta_fid752",
+        "audit/gamma_phi_beta",
+        "audit/kappa_delta"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840872_582df9d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301840872_582df9d"
+    },
+    {
+      "rank": 78,
+      "queue_rank": 78,
+      "name": "Roy L. Whistler Hall of Agricultural Research (WSLR)",
+      "building_id": "massing_whistler_hall_6f6bf8d",
+      "asset": "modular/buildings/massing_whistler_hall_6f6bf8d.blend",
+      "collection": "Asset_massing_whistler_hall_6f6bf8d",
+      "scene": "Building_massing_whistler_hall_6f6bf8d",
+      "dossier": "research/second_pass/buildings/massing_whistler_hall_6f6bf8d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.9,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/whistler_hall"
+      ],
+      "placement_origin_xy_m": [
+        -156.3101549800784,
+        -497.011397804896
+      ],
+      "local_bounds_m": [
+        [
+          -16.048336029052734,
+          17.47236442565918
+        ],
+        [
+          -43.58485412597656,
+          43.56991195678711
+        ],
+        [
+          0.0,
+          19.350000381469727
+        ]
+      ],
+      "manifest_object_count": 791,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_whistler_hall_6f6bf8d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_whistler_hall_6f6bf8d"
+    },
+    {
+      "rank": 80,
+      "queue_rank": 80,
+      "name": "Agricultural and Biological Engineering",
+      "building_id": "agricultural_and_biological_engineering_abe",
+      "asset": "modular/buildings/agricultural_and_biological_engineering_abe.blend",
+      "collection": "Asset_agricultural_and_biological_engineering_abe",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/agricultural_and_biological_engineering_abe/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/agricultural_and_biological_engineering_abe_independent_grade",
+        "audit/agricultural_and_biological_engineering_abe_independent_grade_r2"
+      ],
+      "placement_origin_xy_m": [
+        -246.71846085020562,
+        -632.8773862787382
+      ],
+      "local_bounds_m": [
+        [
+          -36.17280197143555,
+          33.20452880859375
+        ],
+        [
+          -27.766796112060547,
+          27.37407875061035
+        ],
+        [
+          -0.05000000074505806,
+          20.25
+        ]
+      ],
+      "manifest_object_count": 956,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/agricultural_and_biological_engineering_abe/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-agricultural_and_biological_engineering_abe"
+    },
+    {
+      "rank": 82,
+      "queue_rank": 82,
+      "name": "Biochemistry Building",
+      "building_id": "biochemistry_building",
+      "asset": "modular/buildings/biochemistry_building.blend",
+      "collection": "Asset_biochemistry_building",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/biochemistry_building/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/biochemistry_building"
+      ],
+      "related_dirs": [
+        "audit/biochemistry_building_independent_grade"
+      ],
+      "placement_origin_xy_m": [
+        -233.02125685161437,
+        -509.4598104037796
+      ],
+      "local_bounds_m": [
+        [
+          -41.17759323120117,
+          23.7712345123291
+        ],
+        [
+          -29.154088973999023,
+          37.160709381103516
+        ],
+        [
+          0.0,
+          19.003536224365234
+        ]
+      ],
+      "manifest_object_count": 2049,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/biochemistry_building/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-biochemistry_building"
+    },
+    {
+      "rank": 84,
+      "queue_rank": 84,
+      "name": "Bechtel Innovation Design Center",
+      "building_id": "bechtel_innovation_design_center_bidc",
+      "asset": "modular/buildings/bechtel_innovation_design_center_bidc.blend",
+      "collection": "Asset_bechtel_innovation_design_center_bidc",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/bechtel_innovation_design_center_bidc/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.75,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/bechtel_innovation_design_center_bidc"
+      ],
+      "related_dirs": [
+        "audit/bechtel_innovation_design_center_bidc_independent_grade"
+      ],
+      "placement_origin_xy_m": [
+        -431.49312776561794,
+        14.837793060113258
+      ],
+      "local_bounds_m": [
+        [
+          -18.781593322753906,
+          17.808860778808594
+        ],
+        [
+          -17.899396896362305,
+          15.979743003845215
+        ],
+        [
+          0.0,
+          12.220000267028809
+        ]
+      ],
+      "manifest_object_count": 276,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/bechtel_innovation_design_center_bidc/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-bechtel_innovation_design_center_bidc"
+    },
+    {
+      "rank": 86,
+      "queue_rank": 86,
+      "name": "Sigma Pi",
+      "building_id": "massing_house_301836568_0fbca0e",
+      "asset": "modular/buildings/massing_house_301836568_0fbca0e.blend",
+      "collection": "Asset_massing_house_301836568_0fbca0e",
+      "scene": "Building_massing_house_301836568_0fbca0e",
+      "dossier": "research/second_pass/buildings/massing_house_301836568_0fbca0e/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/delta_sigma_phi",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_kappa_sigma",
+        "audit/sigma_alpha_mu",
+        "audit/sigma_chi",
+        "audit/sigma_kappa_fid780",
+        "audit/sigma_nu",
+        "audit/sigma_phi_epsilon",
+        "audit/sigma_pi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 266,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301836568_0fbca0e/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301836568_0fbca0e"
+    },
+    {
+      "rank": 88,
+      "queue_rank": 88,
+      "name": "Rawls Hall",
+      "building_id": "rawls_hall",
+      "asset": "modular/buildings/rawls_hall.blend",
+      "collection": "Asset_rawls_hall",
+      "scene": "Building_rawls_hall",
+      "dossier": "research/second_pass/buildings/rawls_hall/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.14,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "renders/rawls_hall"
+      ],
+      "related_dirs": [
+        "audit/batch2_rawls",
+        "audit/batch4_rawls"
+      ],
+      "placement_origin_xy_m": [
+        323.6582336425781,
+        -409.62242126464844
+      ],
+      "local_bounds_m": [
+        [
+          -51.718231201171875,
+          50.32124710083008
+        ],
+        [
+          -26.226125717163086,
+          27.6224365234375
+        ],
+        [
+          -5.766000270843506,
+          31.21500015258789
+        ]
+      ],
+      "manifest_object_count": 761,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/rawls_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-rawls_hall"
+    },
+    {
+      "rank": 90,
+      "queue_rank": 90,
+      "name": "Beta Sigma Psi",
+      "building_id": "massing_house_301841254_29ab02d",
+      "asset": "modular/buildings/massing_house_301841254_29ab02d.blend",
+      "collection": "Asset_massing_house_301841254_29ab02d",
+      "scene": "Building_massing_house_301841254_29ab02d",
+      "dossier": "research/second_pass/buildings/massing_house_301841254_29ab02d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 9.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/beta_theta_pi",
+        "audit/delta_sigma_phi",
+        "audit/gamma_phi_beta",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_kappa_sigma",
+        "audit/pi_beta_phi",
+        "audit/sigma_alpha_mu",
+        "audit/sigma_chi",
+        "audit/sigma_kappa_fid780",
+        "audit/sigma_nu"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841254_29ab02d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841254_29ab02d"
+    },
+    {
+      "rank": 92,
+      "queue_rank": 92,
+      "name": "Kappa Kappa Gamma",
+      "building_id": "massing_house_301840871_5d1bc06",
+      "asset": "modular/buildings/massing_house_301840871_5d1bc06.blend",
+      "collection": "Asset_massing_house_301840871_5d1bc06",
+      "scene": "Building_massing_house_301840871_5d1bc06",
+      "dossier": "research/second_pass/buildings/massing_house_301840871_5d1bc06/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/delta_gamma_fid783",
+        "audit/gamma_phi_beta",
+        "audit/kappa_alpha_theta",
+        "audit/kappa_delta",
+        "audit/kappa_delta_rho",
+        "audit/kappa_kappa_gamma_fid782",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_gamma_delta"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840871_5d1bc06/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301840871_5d1bc06"
+    },
+    {
+      "rank": 94,
+      "queue_rank": 94,
+      "name": "Honors College and Residences South",
+      "building_id": "massing_honors_college_and_residences_south_c663781",
+      "asset": "modular/buildings/massing_honors_college_and_residences_south_c663781.blend",
+      "collection": "Asset_massing_honors_college_and_residences_south_c663781",
+      "scene": "Building_massing_honors_college_and_residences_south_c663781",
+      "dossier": "research/second_pass/buildings/massing_honors_college_and_residences_south_c663781/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/finishing_south",
+        "audit/honors_college_and_residences_north",
+        "audit/honors_college_residences_south_c663781",
+        "audit/massing_cary_quadrangle_south_cqs_7ee2283",
+        "audit/massing_cary_quadrangle_south_cqs_independent_grade",
+        "audit/meredith_hall_south",
+        "audit/south_hall_refine",
+        "audit/walc_south",
+        "renders/south_hall"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 149,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_honors_college_and_residences_south_c663781/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_honors_college_and_residences_south_c663781"
+    },
+    {
+      "rank": 96,
+      "queue_rank": 96,
+      "name": "Honors College and Residences North",
+      "building_id": "massing_honors_college_and_residences_north_3de3b7c",
+      "asset": "modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend",
+      "collection": "Asset_massing_honors_college_and_residences_north_3de3b7c",
+      "scene": "Building_massing_honors_college_and_residences_north_3de3b7c",
+      "dossier": "research/second_pass/buildings/massing_honors_college_and_residences_north_3de3b7c/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/finishing_north",
+        "audit/honors_college_and_residences_north",
+        "audit/honors_college_residences_south_c663781",
+        "audit/massing_cary_quadrangle_northeast_cqne_0a76fca",
+        "audit/massing_cary_quadrangle_northeast_cqne_independent_grade",
+        "audit/massing_cary_quadrangle_northeast_cqne_independent_grade_r2",
+        "audit/massing_cary_quadrangle_northwest_cqnw_e8a861e",
+        "audit/massing_cary_quadrangle_northwest_cqnw_independent_grade",
+        "audit/massing_cary_quadrangle_northwest_cqnw_independent_grade_r2",
+        "audit/northwest_chiller_plant_refine",
+        "audit/walc_north"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 58,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_honors_college_and_residences_north_3de3b7c/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_honors_college_and_residences_north_3de3b7c"
+    },
+    {
+      "rank": 98,
+      "queue_rank": 98,
+      "name": "Acacia",
+      "building_id": "massing_house_301841251_8a9a05b",
+      "asset": "modular/buildings/massing_house_301841251_8a9a05b.blend",
+      "collection": "Asset_massing_house_301841251_8a9a05b",
+      "scene": "Building_massing_house_301841251_8a9a05b",
+      "dossier": "research/second_pass/buildings/massing_house_301841251_8a9a05b/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.35,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/acacia"
+      ],
+      "placement_origin_xy_m": [
+        -325.72923278808594,
+        363.0310821533203
+      ],
+      "local_bounds_m": [
+        [
+          -10.459277153015137,
+          10.459311485290527
+        ],
+        [
+          -20.894622802734375,
+          20.8946533203125
+        ],
+        [
+          0.0,
+          14.859999656677246
+        ]
+      ],
+      "manifest_object_count": 509,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841251_8a9a05b/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841251_8a9a05b"
+    },
+    {
+      "rank": 100,
+      "queue_rank": 100,
+      "name": "Our Saviour Lutheran Church",
+      "building_id": "massing_our_saviour_lutheran_church_118afa2",
+      "asset": "modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend",
+      "collection": "Asset_massing_our_saviour_lutheran_church_118afa2",
+      "scene": "Building_massing_our_saviour_lutheran_church_118afa2",
+      "dossier": "research/second_pass/buildings/massing_our_saviour_lutheran_church_118afa2/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.75,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_our_saviour_lutheran_church_118afa2"
+      ],
+      "related_dirs": [
+        "audit/purdue_lutheran_ministry",
+        "audit/redeemer_lutheran_church",
+        "audit/university_lutheran_church"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_our_saviour_lutheran_church_118afa2/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_our_saviour_lutheran_church_118afa2"
+    },
+    {
+      "rank": 102,
+      "queue_rank": 102,
+      "name": "Windsor Halls",
+      "building_id": "massing_windsor_halls_80aeb51",
+      "asset": "modular/buildings/massing_windsor_halls_80aeb51.blend",
+      "collection": "Asset_massing_windsor_halls_80aeb51",
+      "scene": "Building_massing_windsor_halls_80aeb51",
+      "dossier": "research/second_pass/buildings/massing_windsor_halls_80aeb51/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/windsor_halls"
+      ],
+      "placement_origin_xy_m": [
+        -617.8,
+        -96.6
+      ],
+      "local_bounds_m": [
+        [
+          -55.81194305419922,
+          55.76239776611328
+        ],
+        [
+          -71.80635070800781,
+          71.88987731933594
+        ],
+        [
+          -2.799999952316284,
+          25.941360473632812
+        ]
+      ],
+      "manifest_object_count": 196,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_windsor_halls_80aeb51/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_windsor_halls_80aeb51"
+    },
+    {
+      "rank": 104,
+      "queue_rank": 104,
+      "name": "Alpha Tau Omega",
+      "building_id": "massing_house_301840870_c45a5f4",
+      "asset": "modular/buildings/massing_house_301840870_c45a5f4.blend",
+      "collection": "Asset_massing_house_301840870_c45a5f4",
+      "scene": "Building_massing_house_301840870_c45a5f4",
+      "dossier": "research/second_pass/buildings/massing_house_301840870_c45a5f4/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 126,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840870_c45a5f4/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301840870_c45a5f4"
+    },
+    {
+      "rank": 106,
+      "queue_rank": 106,
+      "name": "Life Science Plant and Soils Laboratory",
+      "building_id": "life_science_plant_and_soils_laboratory",
+      "asset": "modular/buildings/life_science_plant_and_soils_laboratory.blend",
+      "collection": "Asset_life_science_plant_and_soils_laboratory",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/life_science_plant_and_soils_laboratory/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/batchC_life_science_plant_soils",
+        "audit/hansen_life_sciences",
+        "audit/life_science_ranges_greenhouse_and_service_building_c96231f",
+        "audit/northwest_chiller_plant_refine",
+        "audit/utility_plant_office_facility",
+        "renders/hansen_life_sciences"
+      ],
+      "placement_origin_xy_m": [
+        -426.819,
+        -466.398
+      ],
+      "local_bounds_m": [
+        [
+          -30.998119354248047,
+          30.998119354248047
+        ],
+        [
+          -18.00682258605957,
+          17.803823471069336
+        ],
+        [
+          -7.295199871063232,
+          11.639999389648438
+        ]
+      ],
+      "manifest_object_count": 641,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/life_science_plant_and_soils_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-life_science_plant_and_soils_laboratory"
+    },
+    {
+      "rank": 108,
+      "queue_rank": 108,
+      "name": "Pi Kappa Alpha (Pike)",
+      "building_id": "massing_house_301841252_e4f8f05",
+      "asset": "modular/buildings/massing_house_301841252_e4f8f05.blend",
+      "collection": "Asset_massing_house_301841252_e4f8f05",
+      "scene": "Building_massing_house_301841252_e4f8f05",
+      "dossier": "research/second_pass/buildings/massing_house_301841252_e4f8f05/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.7,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_house_301841252_e4f8f05"
+      ],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 608,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841252_e4f8f05/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841252_e4f8f05"
+    },
+    {
+      "rank": 110,
+      "queue_rank": 110,
+      "name": "Winifred Parker Hall",
+      "building_id": "winifred_parker_hall",
+      "asset": "modular/buildings/winifred_parker_hall.blend",
+      "collection": "Asset_winifred_parker_hall",
+      "scene": "Building_winifred_parker_hall",
+      "dossier": "research/second_pass/buildings/winifred_parker_hall/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.05,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/winifred_parker_hall",
+        "renders/winifred_parker_hall"
+      ],
+      "related_dirs": [
+        "audit/frieda_parker_hall",
+        "renders/frieda_parker_hall"
+      ],
+      "placement_origin_xy_m": [
+        -544.25,
+        42.42499923706055
+      ],
+      "local_bounds_m": [
+        [
+          -52.25,
+          52.25
+        ],
+        [
+          -47.42499923706055,
+          47.42499923706055
+        ],
+        [
+          0.0,
+          23.399999618530273
+        ]
+      ],
+      "manifest_object_count": 582,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/winifred_parker_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-winifred_parker_hall"
+    },
+    {
+      "rank": 112,
+      "queue_rank": 112,
+      "name": "Sigma Phi Epsilon",
+      "building_id": "massing_house_301841250_d63b09a",
+      "asset": "modular/buildings/massing_house_301841250_d63b09a.blend",
+      "collection": "Asset_massing_house_301841250_d63b09a",
+      "scene": "Building_massing_house_301841250_d63b09a",
+      "dossier": "research/second_pass/buildings/massing_house_301841250_d63b09a/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.65,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/delta_sigma_phi",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_kappa_sigma",
+        "audit/sigma_alpha_mu",
+        "audit/sigma_chi",
+        "audit/sigma_kappa_fid780",
+        "audit/sigma_nu",
+        "audit/sigma_phi_epsilon",
+        "audit/sigma_pi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 639,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841250_d63b09a/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841250_d63b09a"
+    },
+    {
+      "rank": 114,
+      "queue_rank": 114,
+      "name": "Dauch Alumni Center",
+      "building_id": "dauch_alumni_center",
+      "asset": "modular/buildings/dauch_alumni_center.blend",
+      "collection": "Asset_dauch_alumni_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/dauch_alumni_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.45,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/dauch_alumni_center"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        241.19898675231826,
+        -618.1852061961912
+      ],
+      "local_bounds_m": [
+        [
+          -30.668752670288086,
+          29.907840728759766
+        ],
+        [
+          -25.125,
+          16.930883407592773
+        ],
+        [
+          -0.05000000074505806,
+          17.84500503540039
+        ]
+      ],
+      "manifest_object_count": 663,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/dauch_alumni_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-dauch_alumni_center"
+    },
+    {
+      "rank": 116,
+      "queue_rank": 116,
+      "name": "MRI Modular Facility (MRI1 / PMRI)",
+      "building_id": "massing_mri_modular_facility_mri1_a93e22b",
+      "asset": "modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend",
+      "collection": "Asset_massing_mri_modular_facility_mri1_a93e22b",
+      "scene": "Building_massing_mri_modular_facility_mri1_a93e22b",
+      "dossier": "research/second_pass/buildings/massing_mri_modular_facility_mri1_a93e22b/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/animal_holding_facility",
+        "audit/animal_holding_facility_independent_grade_r3",
+        "audit/animal_holding_facility_independent_grade_r4",
+        "audit/animal_holding_facility_independent_grade_r5",
+        "audit/animal_holding_facility_independent_grade_r6",
+        "audit/animal_holding_facility_independent_grade_r7",
+        "audit/mri_modular_facility",
+        "audit/purdue_drug_discovery_facility",
+        "audit/utility_plant_office_facility",
+        "audit/veterinary_medicine_isolation_facility"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_mri_modular_facility_mri1_a93e22b/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_mri_modular_facility_mri1_a93e22b"
+    },
+    {
+      "rank": 118,
+      "queue_rank": 118,
+      "name": "Delta Chi",
+      "building_id": "delta_chi",
+      "asset": "modular/buildings/delta_chi.blend",
+      "collection": "Asset_delta_chi",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/delta_chi/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/delta_chi"
+      ],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_xi_delta_fid788",
+        "audit/delta_delta_delta",
+        "audit/delta_gamma_fid783",
+        "audit/delta_sigma_phi",
+        "audit/delta_tau_delta_e06b0b5",
+        "audit/delta_upsilon",
+        "audit/delta_zeta_fid752",
+        "audit/kappa_delta",
+        "audit/kappa_delta_rho",
+        "audit/massing_phi_delta_theta_258cddd",
+        "audit/phi_gamma_delta"
+      ],
+      "placement_origin_xy_m": [
+        -496.69663676022526,
+        238.53526084630937
+      ],
+      "local_bounds_m": [
+        [
+          -14.06768798828125,
+          16.644861221313477
+        ],
+        [
+          -18.8739070892334,
+          21.437814712524414
+        ],
+        [
+          -0.029999971389770508,
+          9.25
+        ]
+      ],
+      "manifest_object_count": 564,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/delta_chi/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-delta_chi"
+    },
+    {
+      "rank": 120,
+      "queue_rank": 120,
+      "name": "Life Science Ranges Greenhouse & Service Building (LSR)",
+      "building_id": "massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+      "asset": "modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend",
+      "collection": "Asset_massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+      "scene": "Building_massing_life_science_ranges_greenhouse_and_service_building_c96231f",
+      "dossier": "research/second_pass/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/batchC_life_science_plant_soils",
+        "audit/hansen_life_sciences",
+        "audit/life_science_ranges_greenhouse_and_service_building_c96231f",
+        "renders/hansen_life_sciences"
+      ],
+      "placement_origin_xy_m": [
+        -440.05172262549604,
+        -545.2148990903459
+      ],
+      "local_bounds_m": [
+        [
+          -47.48503875732422,
+          47.612091064453125
+        ],
+        [
+          -61.20061492919922,
+          61.20062255859375
+        ],
+        [
+          0.0,
+          7.875
+        ]
+      ],
+      "manifest_object_count": 49,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_life_science_ranges_greenhouse_and_service_building_c96231f"
+    },
+    {
+      "rank": 122,
+      "queue_rank": 122,
+      "name": "Cary Quadrangle West (CQW)",
+      "building_id": "massing_cary_quadrangle_west_cqw_3d47a7d",
+      "asset": "modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend",
+      "collection": "Asset_massing_cary_quadrangle_west_cqw_3d47a7d",
+      "scene": "Building_massing_cary_quadrangle_west_cqw_3d47a7d",
+      "dossier": "research/second_pass/buildings/massing_cary_quadrangle_west_cqw_3d47a7d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.7,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d"
+      ],
+      "related_dirs": [
+        "audit/faith_west_community_center",
+        "audit/faith_west_community_center_independent_grade",
+        "audit/first_street_towers_west_fstw_b6c3bbe",
+        "audit/first_street_towers_west_fstw_independent_grade",
+        "audit/massing_3rd_and_west_ffa3d05",
+        "audit/massing_3rd_and_west_ffa3d05_independent_grade",
+        "audit/massing_cary_quadrangle_east_cqe_230c813",
+        "audit/massing_cary_quadrangle_east_cqe_independent_grade",
+        "audit/massing_cary_quadrangle_east_cqe_independent_grade_r2",
+        "audit/massing_cary_quadrangle_east_cqe_independent_grade_r3",
+        "audit/massing_cary_quadrangle_northeast_cqne_0a76fca",
+        "audit/massing_cary_quadrangle_northeast_cqne_independent_grade"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1667,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_cary_quadrangle_west_cqw_3d47a7d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_cary_quadrangle_west_cqw_3d47a7d"
+    },
+    {
+      "rank": 124,
+      "queue_rank": 124,
+      "name": "Von’s Shops",
+      "building_id": "massing_von_s_d207e41",
+      "asset": "modular/buildings/massing_von_s_d207e41.blend",
+      "collection": "Asset_massing_von_s_d207e41",
+      "scene": "Building_massing_von_s_d207e41",
+      "dossier": "research/second_pass/buildings/massing_von_s_d207e41/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.35,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_von_s_d207e41/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_von_s_d207e41"
+    },
+    {
+      "rank": 126,
+      "queue_rank": 126,
+      "name": "Kappa Alpha Theta",
+      "building_id": "massing_house_301840865_cbf7de2",
+      "asset": "modular/buildings/massing_house_301840865_cbf7de2.blend",
+      "collection": "Asset_massing_house_301840865_cbf7de2",
+      "scene": "Building_massing_house_301840865_cbf7de2",
+      "dossier": "research/second_pass/buildings/massing_house_301840865_cbf7de2/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": [
+        -496.8858331765,
+        343.5669554848
+      ],
+      "local_bounds_m": [
+        [
+          -13.923999786376953,
+          13.923999786376953
+        ],
+        [
+          -17.110000610351562,
+          16.57900047302246
+        ],
+        [
+          0.0,
+          13.90000057220459
+        ]
+      ],
+      "manifest_object_count": 430,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301840865_cbf7de2/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301840865_cbf7de2"
+    },
+    {
+      "rank": 128,
+      "queue_rank": 128,
+      "name": "Krach Leadership Center",
+      "building_id": "krach_leadership_center",
+      "asset": "modular/buildings/krach_leadership_center.blend",
+      "collection": "Asset_krach_leadership_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/krach_leadership_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/krach_leadership_center"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -639.8641814249419,
+        22.387328434462006
+      ],
+      "local_bounds_m": [
+        [
+          -35.40999984741211,
+          35.2349967956543
+        ],
+        [
+          -18.825000762939453,
+          14.188132286071777
+        ],
+        [
+          -1.100000023841858,
+          17.639999389648438
+        ]
+      ],
+      "manifest_object_count": 36,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/krach_leadership_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-krach_leadership_center"
+    },
+    {
+      "rank": 130,
+      "queue_rank": 130,
+      "name": "Tarkington Hall",
+      "building_id": "tarkington_hall",
+      "asset": "modular/buildings/tarkington_hall.blend",
+      "collection": "Asset_tarkington_hall",
+      "scene": "Building_tarkington_hall",
+      "dossier": "research/second_pass/buildings/tarkington_hall/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/tarkington_hall",
+        "renders/tarkington_hall"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -591.6124877929688,
+        348.0
+      ],
+      "local_bounds_m": [
+        [
+          -51.612510681152344,
+          51.61248779296875
+        ],
+        [
+          -70.0,
+          70.0
+        ],
+        [
+          0.0,
+          19.100000381469727
+        ]
+      ],
+      "manifest_object_count": 1361,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/tarkington_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-tarkington_hall"
+    },
+    {
+      "rank": 132,
+      "queue_rank": 132,
+      "name": "Purdue Drug Discovery Facility",
+      "building_id": "massing_purdue_drug_discovery_facility_fc72a4a",
+      "asset": "modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend",
+      "collection": "Asset_massing_purdue_drug_discovery_facility_fc72a4a",
+      "scene": "Building_massing_purdue_drug_discovery_facility_fc72a4a",
+      "dossier": "research/second_pass/buildings/massing_purdue_drug_discovery_facility_fc72a4a/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 9.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/animal_holding_facility",
+        "audit/animal_holding_facility_independent_grade_r3",
+        "audit/animal_holding_facility_independent_grade_r4",
+        "audit/animal_holding_facility_independent_grade_r5",
+        "audit/animal_holding_facility_independent_grade_r6",
+        "audit/animal_holding_facility_independent_grade_r7",
+        "audit/mri_modular_facility",
+        "audit/purdue_drug_discovery_facility",
+        "audit/utility_plant_office_facility",
+        "audit/veterinary_medicine_isolation_facility"
+      ],
+      "placement_origin_xy_m": [
+        -325.6112823486328,
+        -622.8134460449219
+      ],
+      "local_bounds_m": [
+        [
+          -19.7991943359375,
+          19.799163818359375
+        ],
+        [
+          -25.173095703125,
+          25.17315673828125
+        ],
+        [
+          0.0,
+          17.030000686645508
+        ]
+      ],
+      "manifest_object_count": 36,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_purdue_drug_discovery_facility_fc72a4a/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_purdue_drug_discovery_facility_fc72a4a"
+    },
+    {
+      "rank": 134,
+      "queue_rank": 134,
+      "name": "Martin C. Jischke Hall of Biomedical Engineering",
+      "building_id": "massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "asset": "modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend",
+      "collection": "Asset_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "scene": "Building_massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a",
+      "dossier": "research/second_pass/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/martin_c_jischke_hall"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a"
+    },
+    {
+      "rank": 136,
+      "queue_rank": 136,
+      "name": "Henni's Hair Shop",
+      "building_id": "massing_henni_s_hair_shop_57f732b",
+      "asset": "modular/buildings/massing_henni_s_hair_shop_57f732b.blend",
+      "collection": "Asset_massing_henni_s_hair_shop_57f732b",
+      "scene": "Building_massing_henni_s_hair_shop_57f732b",
+      "dossier": "research/second_pass/buildings/massing_henni_s_hair_shop_57f732b/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_henni_s_hair_shop_57f732b"
+      ],
+      "related_dirs": [
+        "audit/village_bottle_shoppe"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_henni_s_hair_shop_57f732b/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_henni_s_hair_shop_57f732b"
+    },
+    {
+      "rank": 138,
+      "queue_rank": 138,
+      "name": "Ray W. Herrick Laboratories",
+      "building_id": "ray_w_herrick_laboratories",
+      "asset": "modular/buildings/ray_w_herrick_laboratories.blend",
+      "collection": "Asset_ray_w_herrick_laboratories",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/ray_w_herrick_laboratories/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/massing_herrick_laboratories_2138103",
+        "audit/ray_w_herrick_refine"
+      ],
+      "placement_origin_xy_m": [
+        -531.9590659304099,
+        -569.0631943790936
+      ],
+      "local_bounds_m": [
+        [
+          -23.1466007232666,
+          23.1466007232666
+        ],
+        [
+          -39.01976776123047,
+          39.01696014404297
+        ],
+        [
+          0.0,
+          18.100000381469727
+        ]
+      ],
+      "manifest_object_count": 80,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/ray_w_herrick_laboratories/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-ray_w_herrick_laboratories"
+    },
+    {
+      "rank": 140,
+      "queue_rank": 140,
+      "name": "Ross Ade",
+      "building_id": "ross_ade",
+      "asset": "modular/buildings/ross_ade.blend",
+      "collection": "Asset_ross_ade",
+      "scene": "Building_ross_ade",
+      "dossier": "research/second_pass/buildings/ross_ade/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/ross_ade",
+        "renders/ross_ade"
+      ],
+      "related_dirs": [
+        "audit/crosswalk_commons",
+        "audit/second_pass_rossen_1_30",
+        "audit/second_pass_rossen_31_60",
+        "audit/second_pass_rossen_61_90"
+      ],
+      "placement_origin_xy_m": [
+        -403.20001220703125,
+        805.2000122070312
+      ],
+      "local_bounds_m": [
+        [
+          -112.5,
+          112.5
+        ],
+        [
+          -152.5,
+          152.5
+        ],
+        [
+          -0.019999999552965164,
+          49.75
+        ]
+      ],
+      "manifest_object_count": 2118,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/ross_ade/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-ross_ade"
+    },
+    {
+      "rank": 142,
+      "queue_rank": 142,
+      "name": "Veterinary Pathology Building",
+      "building_id": "massing_veterinary_pathology_building_48b5a5b",
+      "asset": "modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend",
+      "collection": "Asset_massing_veterinary_pathology_building_48b5a5b",
+      "scene": "Building_massing_veterinary_pathology_building_48b5a5b",
+      "dossier": "research/second_pass/buildings/massing_veterinary_pathology_building_48b5a5b/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/veterinary_animal_isolation_building_2",
+        "audit/veterinary_medicine_isolation_facility",
+        "audit/veterinary_pathology_building"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_veterinary_pathology_building_48b5a5b/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_veterinary_pathology_building_48b5a5b"
+    },
+    {
+      "rank": 144,
+      "queue_rank": 144,
+      "name": "Wood Street Parking Garage",
+      "building_id": "massing_wood_street_garage_pgw_2fa056e",
+      "asset": "modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend",
+      "collection": "Asset_massing_wood_street_garage_pgw_2fa056e",
+      "scene": "Building_massing_wood_street_garage_pgw_2fa056e",
+      "dossier": "research/second_pass/buildings/massing_wood_street_garage_pgw_2fa056e/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.7,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/first_street_towers_central_fstc_929924d",
+        "audit/first_street_towers_central_fstc_independent_grade",
+        "audit/first_street_towers_east",
+        "audit/first_street_towers_east_independent_grade",
+        "audit/first_street_towers_east_independent_grade_r2",
+        "audit/first_street_towers_west_fstw_b6c3bbe",
+        "audit/first_street_towers_west_fstw_independent_grade",
+        "audit/glenwood_fid794",
+        "audit/marwood_fid827",
+        "audit/massing_grant_street_parking_garage_pgg_f46c894",
+        "audit/massing_harrison_street_parking_garage_823c7d2",
+        "audit/massing_harrison_street_parking_garage_823c7d2_independent_grade_r2"
+      ],
+      "placement_origin_xy_m": [
+        313.53060833992083,
+        -503.85230334816924
+      ],
+      "local_bounds_m": [
+        [
+          -19.372295379638672,
+          19.372295379638672
+        ],
+        [
+          -60.41256332397461,
+          60.41256332397461
+        ],
+        [
+          0.0,
+          24.09440040588379
+        ]
+      ],
+      "manifest_object_count": 79,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_wood_street_garage_pgw_2fa056e/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_wood_street_garage_pgw_2fa056e"
+    },
+    {
+      "rank": 146,
+      "queue_rank": 146,
+      "name": "Herrick Laboratories (HERL)",
+      "building_id": "massing_herrick_laboratories_2138103",
+      "asset": "modular/buildings/massing_herrick_laboratories_2138103.blend",
+      "collection": "Asset_massing_herrick_laboratories_2138103",
+      "scene": "Building_massing_herrick_laboratories_2138103",
+      "dossier": "research/second_pass/buildings/massing_herrick_laboratories_2138103/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_herrick_laboratories_2138103"
+      ],
+      "related_dirs": [
+        "audit/ray_w_herrick_refine"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_herrick_laboratories_2138103/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_herrick_laboratories_2138103"
+    },
+    {
+      "rank": 148,
+      "queue_rank": 148,
+      "name": "National Soil Erosion Laboratory",
+      "building_id": "national_soil_erosion_laboratory",
+      "asset": "modular/buildings/national_soil_erosion_laboratory.blend",
+      "collection": "Asset_national_soil_erosion_laboratory",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/national_soil_erosion_laboratory/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/batchC_life_science_plant_soils",
+        "audit/batchC_national_soil_erosion"
+      ],
+      "placement_origin_xy_m": [
+        -548.283,
+        -674.398
+      ],
+      "local_bounds_m": [
+        [
+          -32.5489501953125,
+          32.665916442871094
+        ],
+        [
+          -29.260637283325195,
+          25.790719985961914
+        ],
+        [
+          -0.1599999964237213,
+          8.690000534057617
+        ]
+      ],
+      "manifest_object_count": 560,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/national_soil_erosion_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-national_soil_erosion_laboratory"
+    },
+    {
+      "rank": 150,
+      "queue_rank": 150,
+      "name": "Chauncey Cooperative",
+      "building_id": "massing_chauncey_cooperative_fid805",
+      "asset": "modular/buildings/massing_chauncey_cooperative_fid805.blend",
+      "collection": "Asset_massing_chauncey_cooperative_fid805",
+      "scene": "Building_massing_chauncey_cooperative_fid805",
+      "dossier": "research/second_pass/buildings/massing_chauncey_cooperative_fid805/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/chauncey"
+      ],
+      "placement_origin_xy_m": [
+        476.038305,
+        -651.340747
+      ],
+      "local_bounds_m": [
+        [
+          -17.6581974029541,
+          11.310629844665527
+        ],
+        [
+          -7.891590595245361,
+          8.548471450805664
+        ],
+        [
+          0.0,
+          13.440000534057617
+        ]
+      ],
+      "manifest_object_count": 260,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_chauncey_cooperative_fid805/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_chauncey_cooperative_fid805"
+    },
+    {
+      "rank": 152,
+      "queue_rank": 152,
+      "name": "Hanley Hall",
+      "building_id": "massing_hanley_hall_c8a4551",
+      "asset": "modular/buildings/massing_hanley_hall_c8a4551.blend",
+      "collection": "Asset_massing_hanley_hall_c8a4551",
+      "scene": "Building_massing_hanley_hall_c8a4551",
+      "dossier": "research/second_pass/buildings/massing_hanley_hall_c8a4551/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_hanley_hall_c8a4551"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_hanley_hall_c8a4551/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_hanley_hall_c8a4551"
+    },
+    {
+      "rank": 154,
+      "queue_rank": 154,
+      "name": "Drew and Brittany Brees Student Athletic Academic Center",
+      "building_id": "brees_student_athletic_academic_center",
+      "asset": "modular/buildings/brees_student_athletic_academic_center.blend",
+      "collection": "Asset_brees_student_athletic_academic_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/brees_student_athletic_academic_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -243.35271339058767,
+        745.9921385884661
+      ],
+      "local_bounds_m": [
+        [
+          -48.522804260253906,
+          36.70231628417969
+        ],
+        [
+          -36.431941986083984,
+          40.042076110839844
+        ],
+        [
+          -0.07499992847442627,
+          11.920000076293945
+        ]
+      ],
+      "manifest_object_count": 106,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/brees_student_athletic_academic_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-brees_student_athletic_academic_center"
+    },
+    {
+      "rank": 156,
+      "queue_rank": 156,
+      "name": "Mann Hall",
+      "building_id": "massing_mann_hall_2b4ebda",
+      "asset": "modular/buildings/massing_mann_hall_2b4ebda.blend",
+      "collection": "Asset_massing_mann_hall_2b4ebda",
+      "scene": "Building_massing_mann_hall_2b4ebda",
+      "dossier": "research/second_pass/buildings/massing_mann_hall_2b4ebda/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.2,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_mann_hall_2b4ebda"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_mann_hall_2b4ebda/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_mann_hall_2b4ebda"
+    },
+    {
+      "rank": 158,
+      "queue_rank": 158,
+      "name": "Unitarian Universalist Church of Tippecanoe County",
+      "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "asset": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+      "collection": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "scene": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "dossier": "research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/unitarian_universalist_church_of_tippecanoe_county_2a6793d"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d"
+    },
+    {
+      "rank": 160,
+      "queue_rank": 160,
+      "name": "Morgan J. Burke Boilermaker Aquatic Center",
+      "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+      "asset": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+      "collection": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/morgan_j_burke_boilermaker_aquatic_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/batchC_boilermaker_aquatic_r1",
+        "audit/burton_morgan_center",
+        "audit/burton_morgan_center_independent_grade"
+      ],
+      "placement_origin_xy_m": [
+        -808.683,
+        80.337
+      ],
+      "local_bounds_m": [
+        [
+          -60.0,
+          60.0
+        ],
+        [
+          -51.85505294799805,
+          92.4000015258789
+        ],
+        [
+          -5.00160026550293,
+          12.389999389648438
+        ]
+      ],
+      "manifest_object_count": 1129,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/morgan_j_burke_boilermaker_aquatic_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-morgan_j_burke_boilermaker_aquatic_center"
+    },
+    {
+      "rank": 162,
+      "queue_rank": 162,
+      "name": "Smalley Center",
+      "building_id": "massing_smalley_center_1902608",
+      "asset": "modular/buildings/massing_smalley_center_1902608.blend",
+      "collection": "Asset_massing_smalley_center_1902608",
+      "scene": "Building_massing_smalley_center_1902608",
+      "dossier": "research/second_pass/buildings/massing_smalley_center_1902608/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.3,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/john_c_smalley_center"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_smalley_center_1902608/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_smalley_center_1902608"
+    },
+    {
+      "rank": 164,
+      "queue_rank": 164,
+      "name": "Virginia C. Meredith Residence Hall",
+      "building_id": "massing_meredith_hall_4bb4188",
+      "asset": "modular/buildings/massing_meredith_hall_4bb4188.blend",
+      "collection": "Asset_massing_meredith_hall_4bb4188",
+      "scene": "Building_massing_meredith_hall_4bb4188",
+      "dossier": "research/second_pass/buildings/massing_meredith_hall_4bb4188/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/meredith_hall",
+        "audit/meredith_hall_south"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_meredith_hall_4bb4188/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_meredith_hall_4bb4188"
+    },
+    {
+      "rank": 166,
+      "queue_rank": 166,
+      "name": "Birck Nanotechnology Center",
+      "building_id": "birck_nanotechnology_center",
+      "asset": "modular/buildings/birck_nanotechnology_center.blend",
+      "collection": "Asset_birck_nanotechnology_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/birck_nanotechnology_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/birck_nanotechnology_center"
+      ],
+      "related_dirs": [
+        "audit/birck_nanotechnology_center_independent_grade"
+      ],
+      "placement_origin_xy_m": [
+        -927.154,
+        -525.43
+      ],
+      "local_bounds_m": [
+        [
+          -57.723873138427734,
+          57.269004821777344
+        ],
+        [
+          -50.273075103759766,
+          50.82887268066406
+        ],
+        [
+          0.20000000298023224,
+          16.200000762939453
+        ]
+      ],
+      "manifest_object_count": 110,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/birck_nanotechnology_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-birck_nanotechnology_center"
+    },
+    {
+      "rank": 168,
+      "queue_rank": 168,
+      "name": "Animal Disease Diagnostic Laboratory",
+      "building_id": "animal_disease_diagnostic_laboratory",
+      "asset": "modular/buildings/animal_disease_diagnostic_laboratory.blend",
+      "collection": "Asset_animal_disease_diagnostic_laboratory",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/animal_disease_diagnostic_laboratory/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.3,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/animal_disease_diagnostic_laboratory"
+      ],
+      "related_dirs": [
+        "audit/animal_disease_diagnostic_laboratory_independent_grade",
+        "audit/animal_holding_facility",
+        "audit/animal_holding_facility_independent_grade_r3",
+        "audit/animal_holding_facility_independent_grade_r4",
+        "audit/animal_holding_facility_independent_grade_r5",
+        "audit/animal_holding_facility_independent_grade_r6",
+        "audit/animal_holding_facility_independent_grade_r7",
+        "audit/brunner_farm_animal_hospital",
+        "audit/massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+        "audit/veterinary_animal_isolation_building_2"
+      ],
+      "placement_origin_xy_m": [
+        -196.3559772433905,
+        -1028.3665309334529
+      ],
+      "local_bounds_m": [
+        [
+          -19.950218200683594,
+          19.548385620117188
+        ],
+        [
+          -37.539390563964844,
+          40.96461486816406
+        ],
+        [
+          0.05000000074505806,
+          17.723600387573242
+        ]
+      ],
+      "manifest_object_count": 8,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/animal_disease_diagnostic_laboratory/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-animal_disease_diagnostic_laboratory"
+    },
+    {
+      "rank": 170,
+      "queue_rank": 170,
+      "name": "Veterinary Medicine Isolation Facility",
+      "building_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+      "asset": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+      "collection": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+      "scene": "Building_massing_veterinary_medicine_isolation_facility_66d1305",
+      "dossier": "research/second_pass/buildings/massing_veterinary_medicine_isolation_facility_66d1305/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/animal_holding_facility",
+        "audit/animal_holding_facility_independent_grade_r3",
+        "audit/animal_holding_facility_independent_grade_r4",
+        "audit/animal_holding_facility_independent_grade_r5",
+        "audit/animal_holding_facility_independent_grade_r6",
+        "audit/animal_holding_facility_independent_grade_r7",
+        "audit/mri_modular_facility",
+        "audit/purdue_drug_discovery_facility",
+        "audit/utility_plant_office_facility",
+        "audit/veterinary_animal_isolation_building_2",
+        "audit/veterinary_medicine_isolation_facility",
+        "audit/veterinary_pathology_building"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_veterinary_medicine_isolation_facility_66d1305/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_veterinary_medicine_isolation_facility_66d1305"
+    },
+    {
+      "rank": 172,
+      "queue_rank": 172,
+      "name": "Bindley Bioscience Center",
+      "building_id": "bindley_bioscience_center",
+      "asset": "modular/buildings/bindley_bioscience_center.blend",
+      "collection": "Asset_bindley_bioscience_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/bindley_bioscience_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.8,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/bindley_bioscience_center"
+      ],
+      "related_dirs": [
+        "audit/bindley_bioscience_center_independent_grade",
+        "audit/bindley_bioscience_center_independent_grade_r2"
+      ],
+      "placement_origin_xy_m": [
+        -825.9724870358015,
+        -512.0082823935928
+      ],
+      "local_bounds_m": [
+        [
+          -16.923341751098633,
+          20.75327491760254
+        ],
+        [
+          -51.458152770996094,
+          47.90882110595703
+        ],
+        [
+          0.0,
+          14.5
+        ]
+      ],
+      "manifest_object_count": 528,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/bindley_bioscience_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-bindley_bioscience_center"
+    },
+    {
+      "rank": 174,
+      "queue_rank": 174,
+      "name": "First Street Towers, Central (FSTC)",
+      "building_id": "massing_first_street_towers_central_fstc_929924d",
+      "asset": "modular/buildings/massing_first_street_towers_central_fstc_929924d.blend",
+      "collection": "Asset_massing_first_street_towers_central_fstc_929924d",
+      "scene": "Building_massing_first_street_towers_central_fstc_929924d",
+      "dossier": "research/second_pass/buildings/massing_first_street_towers_central_fstc_929924d/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/first_street_towers_central_fstc_929924d",
+        "audit/first_street_towers_central_fstc_independent_grade",
+        "audit/first_street_towers_east",
+        "audit/first_street_towers_east_independent_grade",
+        "audit/first_street_towers_east_independent_grade_r2",
+        "audit/first_street_towers_west_fstw_b6c3bbe",
+        "audit/first_street_towers_west_fstw_independent_grade",
+        "audit/massing_grant_street_parking_garage_pgg_f46c894",
+        "audit/massing_harrison_street_parking_garage_823c7d2",
+        "audit/massing_harrison_street_parking_garage_823c7d2_independent_grade_r2",
+        "audit/massing_harrison_street_parking_garage_823c7d2_independent_grade_r3",
+        "audit/purdue_wood_street_garage_pgw"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_first_street_towers_central_fstc_929924d/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_first_street_towers_central_fstc_929924d"
+    },
+    {
+      "rank": 176,
+      "queue_rank": 176,
+      "name": "Sigma Chi",
+      "building_id": "massing_sigma_chi_fid828",
+      "asset": "modular/buildings/massing_sigma_chi_fid828.blend",
+      "collection": "Asset_massing_sigma_chi_fid828",
+      "scene": "Building_massing_sigma_chi_fid828",
+      "dossier": "research/second_pass/buildings/massing_sigma_chi_fid828/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.25,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/delta_sigma_phi",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_kappa_sigma",
+        "audit/sigma_alpha_mu",
+        "audit/sigma_chi",
+        "audit/sigma_kappa_fid780",
+        "audit/sigma_nu",
+        "audit/sigma_phi_epsilon",
+        "audit/sigma_pi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 597,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_sigma_chi_fid828/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_sigma_chi_fid828"
+    },
+    {
+      "rank": 178,
+      "queue_rank": 178,
+      "name": "Beta Theta Pi",
+      "building_id": "massing_beta_theta_pi_fid826",
+      "asset": "modular/buildings/massing_beta_theta_pi_fid826.blend",
+      "collection": "Asset_massing_beta_theta_pi_fid826",
+      "scene": "Building_massing_beta_theta_pi_fid826",
+      "dossier": "research/second_pass/buildings/massing_beta_theta_pi_fid826/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/beta_sigma_psi",
+        "audit/beta_theta_pi",
+        "audit/gamma_phi_beta",
+        "audit/kappa_alpha_theta",
+        "audit/massing_phi_delta_theta_258cddd",
+        "audit/phi_kappa_theta",
+        "audit/pi_beta_phi",
+        "audit/theta_chi",
+        "audit/zeta_beta_tau"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 349,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_beta_theta_pi_fid826/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_beta_theta_pi_fid826"
+    },
+    {
+      "rank": 182,
+      "queue_rank": 182,
+      "name": "Phi Kappa Sigma",
+      "building_id": "massing_phi_kappa_sigma_fid829",
+      "asset": "modular/buildings/massing_phi_kappa_sigma_fid829.blend",
+      "collection": "Asset_massing_phi_kappa_sigma_fid829",
+      "scene": "Building_massing_phi_kappa_sigma_fid829",
+      "dossier": "research/second_pass/buildings/massing_phi_kappa_sigma_fid829/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.55,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_sigma_phi",
+        "audit/beta_sigma_psi",
+        "audit/delta_sigma_phi",
+        "audit/kappa_alpha_theta",
+        "audit/kappa_delta",
+        "audit/kappa_delta_rho",
+        "audit/kappa_kappa_gamma_fid782",
+        "audit/massing_kappa_sigma_c1b36ec",
+        "audit/phi_kappa_psi_fid856",
+        "audit/phi_kappa_sigma"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 654,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_phi_kappa_sigma_fid829/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_phi_kappa_sigma_fid829"
+    },
+    {
+      "rank": 184,
+      "queue_rank": 184,
+      "name": "Utility Plant Office Facility",
+      "building_id": "massing_utility_plant_office_facility_e219ef5",
+      "asset": "modular/buildings/massing_utility_plant_office_facility_e219ef5.blend",
+      "collection": "Asset_massing_utility_plant_office_facility_e219ef5",
+      "scene": "Building_massing_utility_plant_office_facility_e219ef5",
+      "dossier": "research/second_pass/buildings/massing_utility_plant_office_facility_e219ef5/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.45,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/animal_holding_facility",
+        "audit/animal_holding_facility_independent_grade_r3",
+        "audit/animal_holding_facility_independent_grade_r4",
+        "audit/animal_holding_facility_independent_grade_r5",
+        "audit/animal_holding_facility_independent_grade_r6",
+        "audit/animal_holding_facility_independent_grade_r7",
+        "audit/batchC_life_science_plant_soils",
+        "audit/mri_modular_facility",
+        "audit/northwest_chiller_plant_refine",
+        "audit/purdue_drug_discovery_facility",
+        "audit/utility_plant_office_facility",
+        "audit/veterinary_medicine_isolation_facility"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_utility_plant_office_facility_e219ef5/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_utility_plant_office_facility_e219ef5"
+    },
+    {
+      "rank": 186,
+      "queue_rank": 186,
+      "name": "Sigma Alpha Epsilon",
+      "building_id": "massing_sigma_alpha_epsilon_fid849",
+      "asset": "modular/buildings/massing_sigma_alpha_epsilon_fid849.blend",
+      "collection": "Asset_massing_sigma_alpha_epsilon_fid849",
+      "scene": "Building_massing_sigma_alpha_epsilon_fid849",
+      "dossier": "research/second_pass/buildings/massing_sigma_alpha_epsilon_fid849/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 520,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_sigma_alpha_epsilon_fid849/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_sigma_alpha_epsilon_fid849"
+    },
+    {
+      "rank": 188,
+      "queue_rank": 188,
+      "name": "First Street Towers, West (FSTW)",
+      "building_id": "massing_first_street_towers_west_fstw_b6c3bbe",
+      "asset": "modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend",
+      "collection": "Asset_massing_first_street_towers_west_fstw_b6c3bbe",
+      "scene": "Building_massing_first_street_towers_west_fstw_b6c3bbe",
+      "dossier": "research/second_pass/buildings/massing_first_street_towers_west_fstw_b6c3bbe/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.7,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/faith_west_community_center",
+        "audit/faith_west_community_center_independent_grade",
+        "audit/first_street_towers_central_fstc_929924d",
+        "audit/first_street_towers_central_fstc_independent_grade",
+        "audit/first_street_towers_east",
+        "audit/first_street_towers_east_independent_grade",
+        "audit/first_street_towers_east_independent_grade_r2",
+        "audit/first_street_towers_west_fstw_b6c3bbe",
+        "audit/first_street_towers_west_fstw_independent_grade",
+        "audit/massing_3rd_and_west_ffa3d05",
+        "audit/massing_3rd_and_west_ffa3d05_independent_grade",
+        "audit/massing_cary_quadrangle_northwest_cqnw_e8a861e"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 32,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_first_street_towers_west_fstw_b6c3bbe/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_first_street_towers_west_fstw_b6c3bbe"
+    },
+    {
+      "rank": 190,
+      "queue_rank": 190,
+      "name": "Mccutcheon Hall",
+      "building_id": "mccutcheon_hall",
+      "asset": "modular/buildings/mccutcheon_hall.blend",
+      "collection": "Asset_mccutcheon_hall",
+      "scene": "Building_mccutcheon_hall",
+      "dossier": "research/second_pass/buildings/mccutcheon_hall/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/mccutcheon_hall",
+        "renders/mccutcheon_hall"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -1215.0,
+        -260.0
+      ],
+      "local_bounds_m": [
+        [
+          -70.0,
+          70.0
+        ],
+        [
+          -85.0,
+          85.0
+        ],
+        [
+          -0.05999999865889549,
+          28.5
+        ]
+      ],
+      "manifest_object_count": 219,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/mccutcheon_hall/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-mccutcheon_hall"
+    },
+    {
+      "rank": 192,
+      "queue_rank": 192,
+      "name": "SAMARA (John and Catherine Christian House)",
+      "building_id": "massing_samara_f6b8e61",
+      "asset": "modular/buildings/massing_samara_f6b8e61.blend",
+      "collection": "Asset_massing_samara_f6b8e61",
+      "scene": "Building_massing_samara_f6b8e61",
+      "dossier": "research/second_pass/buildings/massing_samara_f6b8e61/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.6,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/john_c_smalley_center",
+        "audit/massing_jimmy_john_s_12edba1",
+        "audit/massing_johnson_hall_of_nursing_jnsn_823fca7",
+        "audit/samara"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1102,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_samara_f6b8e61/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_samara_f6b8e61"
+    },
+    {
+      "rank": 194,
+      "queue_rank": 194,
+      "name": "Delta Delta Delta",
+      "building_id": "massing_house_301841333_affe21e",
+      "asset": "modular/buildings/massing_house_301841333_affe21e.blend",
+      "collection": "Asset_massing_house_301841333_affe21e",
+      "scene": "Building_massing_house_301841333_affe21e",
+      "dossier": "research/second_pass/buildings/massing_house_301841333_affe21e/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.3,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_xi_delta_fid788",
+        "audit/delta_chi",
+        "audit/delta_delta_delta",
+        "audit/delta_gamma_fid783",
+        "audit/delta_sigma_phi",
+        "audit/delta_tau_delta_e06b0b5",
+        "audit/delta_upsilon",
+        "audit/delta_zeta_fid752",
+        "audit/kappa_delta",
+        "audit/kappa_delta_rho",
+        "audit/massing_phi_delta_theta_258cddd"
+      ],
+      "placement_origin_xy_m": [
+        -855.1682348028055,
+        694.7302276340654
+      ],
+      "local_bounds_m": [
+        [
+          -28.879446029663086,
+          28.908884048461914
+        ],
+        [
+          -18.709999084472656,
+          16.12579345703125
+        ],
+        [
+          0.0,
+          10.050000190734863
+        ]
+      ],
+      "manifest_object_count": 1328,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841333_affe21e/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841333_affe21e"
+    },
+    {
+      "rank": 196,
+      "queue_rank": 196,
+      "name": "Faith West Community Center",
+      "building_id": "massing_faith_west_community_center_84aa829",
+      "asset": "modular/buildings/massing_faith_west_community_center_84aa829.blend",
+      "collection": "Asset_massing_faith_west_community_center_84aa829",
+      "scene": "Building_massing_faith_west_community_center_84aa829",
+      "dossier": "research/second_pass/buildings/massing_faith_west_community_center_84aa829/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/faith_west_community_center",
+        "audit/faith_west_community_center_independent_grade",
+        "audit/first_street_towers_west_fstw_b6c3bbe",
+        "audit/first_street_towers_west_fstw_independent_grade",
+        "audit/massing_3rd_and_west_ffa3d05",
+        "audit/massing_3rd_and_west_ffa3d05_independent_grade",
+        "audit/massing_cary_quadrangle_northwest_cqnw_e8a861e",
+        "audit/massing_cary_quadrangle_northwest_cqnw_independent_grade",
+        "audit/massing_cary_quadrangle_northwest_cqnw_independent_grade_r2",
+        "audit/massing_cary_quadrangle_west_cqw_3d47a7d",
+        "audit/massing_cary_quadrangle_west_cqw_independent_grade",
+        "audit/massing_cary_quadrangle_west_cqw_independent_grade_r3"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 34,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_faith_west_community_center_84aa829/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_faith_west_community_center_84aa829"
+    },
+    {
+      "rank": 198,
+      "queue_rank": 198,
+      "name": "Redeemer Lutheran Church",
+      "building_id": "massing_redeemer_lutheran_church_2e5ce2f",
+      "asset": "modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend",
+      "collection": "Asset_massing_redeemer_lutheran_church_2e5ce2f",
+      "scene": "Building_massing_redeemer_lutheran_church_2e5ce2f",
+      "dossier": "research/second_pass/buildings/massing_redeemer_lutheran_church_2e5ce2f/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/massing_our_saviour_lutheran_church_118afa2",
+        "audit/purdue_lutheran_ministry",
+        "audit/redeemer_lutheran_church",
+        "audit/university_lutheran_church"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_redeemer_lutheran_church_2e5ce2f/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_redeemer_lutheran_church_2e5ce2f"
+    },
+    {
+      "rank": 200,
+      "queue_rank": 200,
+      "name": "Alpha Phi",
+      "building_id": "massing_house_301841331_735e92f",
+      "asset": "modular/buildings/massing_house_301841331_735e92f.blend",
+      "collection": "Asset_massing_house_301841331_735e92f",
+      "scene": "Building_massing_house_301841331_735e92f",
+      "dossier": "research/second_pass/buildings/massing_house_301841331_735e92f/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.085,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841331_735e92f/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841331_735e92f"
+    },
+    {
+      "rank": 202,
+      "queue_rank": 202,
+      "name": "Alpha Chi Omega",
+      "building_id": "alpha_chi_omega_fid765",
+      "asset": "modular/buildings/alpha_chi_omega_fid765.blend",
+      "collection": "Asset_alpha_chi_omega_fid765",
+      "scene": "Building_alpha_chi_omega_fid765",
+      "dossier": "research/second_pass/buildings/alpha_chi_omega_fid765/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/alpha_chi_omega_fid765"
+      ],
+      "related_dirs": [
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi",
+        "audit/alpha_tau_omega"
+      ],
+      "placement_origin_xy_m": [
+        -1081.086543521541,
+        817.2396545775244
+      ],
+      "local_bounds_m": [
+        [
+          -17.2239933013916,
+          19.692995071411133
+        ],
+        [
+          -19.907468795776367,
+          16.7230167388916
+        ],
+        [
+          -2.7049999237060547,
+          15.199999809265137
+        ]
+      ],
+      "manifest_object_count": 834,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/alpha_chi_omega_fid765/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-alpha_chi_omega_fid765"
+    },
+    {
+      "rank": 204,
+      "queue_rank": 204,
+      "name": "Chi Psi",
+      "building_id": "chi_psi",
+      "asset": "modular/buildings/chi_psi.blend",
+      "collection": "Asset_chi_psi",
+      "scene": "Building_chi_psi",
+      "dossier": "research/second_pass/buildings/chi_psi/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/chi_psi"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": [
+        -923.8331544758521,
+        794.7118364890861
+      ],
+      "local_bounds_m": [
+        [
+          -14.711655616760254,
+          14.711655616760254
+        ],
+        [
+          -15.589272499084473,
+          15.589272499084473
+        ],
+        [
+          0.0,
+          10.055771827697754
+        ]
+      ],
+      "manifest_object_count": 225,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/chi_psi/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-chi_psi"
+    },
+    {
+      "rank": 206,
+      "queue_rank": 206,
+      "name": "Fairway Cooperative",
+      "building_id": "massing_fairway_cooperative_2101b77",
+      "asset": "modular/buildings/massing_fairway_cooperative_2101b77.blend",
+      "collection": "Asset_massing_fairway_cooperative_2101b77",
+      "scene": "Building_massing_fairway_cooperative_2101b77",
+      "dossier": "research/second_pass/buildings/massing_fairway_cooperative_2101b77/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/fairway_cooperative",
+        "audit/fairway_cooperative_independent_grade"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 571,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_fairway_cooperative_2101b77/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_fairway_cooperative_2101b77"
+    },
+    {
+      "rank": 208,
+      "queue_rank": 208,
+      "name": "Convergence Center for Innovation and Collaboration",
+      "building_id": "convergence_center",
+      "asset": "modular/buildings/convergence_center.blend",
+      "collection": "Asset_convergence_center",
+      "scene": "Scene",
+      "dossier": "research/second_pass/buildings/convergence_center/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.6,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/convergence_center"
+      ],
+      "related_dirs": [
+        "audit/bechtel_innovation_design_center_bidc",
+        "audit/bechtel_innovation_design_center_bidc_independent_grade"
+      ],
+      "placement_origin_xy_m": [
+        -1131.698568664057,
+        -405.52500592356535
+      ],
+      "local_bounds_m": [
+        [
+          -23.48466682434082,
+          18.201183319091797
+        ],
+        [
+          -42.623252868652344,
+          42.30495071411133
+        ],
+        [
+          -0.25,
+          21.875
+        ]
+      ],
+      "manifest_object_count": 764,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/convergence_center/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-convergence_center"
+    },
+    {
+      "rank": 212,
+      "queue_rank": 212,
+      "name": "Gamma Phi Beta",
+      "building_id": "gamma_phi_beta",
+      "asset": "modular/buildings/gamma_phi_beta.blend",
+      "collection": "Asset_gamma_phi_beta",
+      "scene": "Building_gamma_phi_beta",
+      "dossier": "research/second_pass/buildings/gamma_phi_beta/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.3,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/gamma_phi_beta"
+      ],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/beta_sigma_psi",
+        "audit/beta_theta_pi",
+        "audit/delta_gamma_fid783",
+        "audit/kappa_kappa_gamma_fid782",
+        "audit/phi_gamma_delta",
+        "audit/pi_beta_phi",
+        "audit/zeta_beta_tau"
+      ],
+      "placement_origin_xy_m": [
+        -1030.3176174569167,
+        706.9364654213132
+      ],
+      "local_bounds_m": [
+        [
+          -16.30776023864746,
+          16.303224563598633
+        ],
+        [
+          -19.39354133605957,
+          19.889719009399414
+        ],
+        [
+          -0.5600000023841858,
+          12.819999694824219
+        ]
+      ],
+      "manifest_object_count": 255,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/gamma_phi_beta/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-gamma_phi_beta"
+    },
+    {
+      "rank": 214,
+      "queue_rank": 214,
+      "name": "Alpha Omicron Pi",
+      "building_id": "massing_house_970455277_a3fb72a",
+      "asset": "modular/buildings/massing_house_970455277_a3fb72a.blend",
+      "collection": "Asset_massing_house_970455277_a3fb72a",
+      "scene": "Building_massing_house_970455277_a3fb72a",
+      "dossier": "research/second_pass/buildings/massing_house_970455277_a3fb72a/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/alpha_chi_omega_fid765",
+        "audit/alpha_chi_rho",
+        "audit/alpha_chi_rho_independent_grade",
+        "audit/alpha_chi_rho_independent_grade_r2",
+        "audit/alpha_epsilon_pi",
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_gamma_rho",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_omicron_pi",
+        "audit/alpha_phi_fid764",
+        "audit/alpha_sigma_phi"
+      ],
+      "placement_origin_xy_m": [
+        308.7021179199219,
+        -719.9722595214844
+      ],
+      "local_bounds_m": [
+        [
+          -11.300000190734863,
+          8.212198257446289
+        ],
+        [
+          -10.011514663696289,
+          10.011514663696289
+        ],
+        [
+          -0.10000000149011612,
+          9.78499984741211
+        ]
+      ],
+      "manifest_object_count": 1780,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_970455277_a3fb72a/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_970455277_a3fb72a"
+    },
+    {
+      "rank": 216,
+      "queue_rank": 216,
+      "name": "Evans Scholars House",
+      "building_id": "massing_house_301841610_b6ad6ed",
+      "asset": "modular/buildings/massing_house_301841610_b6ad6ed.blend",
+      "collection": "Asset_massing_house_301841610_b6ad6ed",
+      "scene": "Building_massing_house_301841610_b6ad6ed",
+      "dossier": "research/second_pass/buildings/massing_house_301841610_b6ad6ed/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/evans_scholars_house"
+      ],
+      "placement_origin_xy_m": [
+        -811.9594174329835,
+        865.1373550740957
+      ],
+      "local_bounds_m": [
+        [
+          -27.86092185974121,
+          27.633508682250977
+        ],
+        [
+          -21.149919509887695,
+          21.234872817993164
+        ],
+        [
+          -0.06499999761581421,
+          8.845000267028809
+        ]
+      ],
+      "manifest_object_count": 202,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841610_b6ad6ed/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841610_b6ad6ed"
+    },
+    {
+      "rank": 218,
+      "queue_rank": 218,
+      "name": "Phi Kappa Psi / Indiana Delta",
+      "building_id": "phi_kappa_psi_fid856",
+      "asset": "modular/buildings/phi_kappa_psi_fid856.blend",
+      "collection": "Asset_phi_kappa_psi_fid856",
+      "scene": "Building_phi_kappa_psi_fid856",
+      "dossier": "research/second_pass/buildings/phi_kappa_psi_fid856/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/phi_kappa_psi_fid856"
+      ],
+      "related_dirs": [
+        "audit/alpha_gamma_delta_fid757",
+        "audit/alpha_kappa_lambda",
+        "audit/alpha_kappa_lambda_independent_grade_r3",
+        "audit/alpha_xi_delta_fid788",
+        "audit/delta_chi",
+        "audit/delta_delta_delta",
+        "audit/delta_gamma_fid783",
+        "audit/delta_sigma_phi",
+        "audit/delta_tau_delta_e06b0b5",
+        "audit/delta_upsilon",
+        "audit/delta_zeta_fid752",
+        "audit/kappa_alpha_theta"
+      ],
+      "placement_origin_xy_m": [
+        -1116.752906,
+        605.237879
+      ],
+      "local_bounds_m": [
+        [
+          -17.80162811279297,
+          17.774078369140625
+        ],
+        [
+          -14.614270210266113,
+          15.168923377990723
+        ],
+        [
+          -0.5199999809265137,
+          18.149999618530273
+        ]
+      ],
+      "manifest_object_count": 969,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/phi_kappa_psi_fid856/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-phi_kappa_psi_fid856"
+    },
+    {
+      "rank": 220,
+      "queue_rank": 220,
+      "name": "Theta Chi",
+      "building_id": "massing_house_301841328_39f169f",
+      "asset": "modular/buildings/massing_house_301841328_39f169f.blend",
+      "collection": "Asset_massing_house_301841328_39f169f",
+      "scene": "Building_massing_house_301841328_39f169f",
+      "dossier": "research/second_pass/buildings/massing_house_301841328_39f169f/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.5,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/beta_theta_pi",
+        "audit/kappa_alpha_theta",
+        "audit/massing_phi_delta_theta_258cddd",
+        "audit/phi_kappa_theta",
+        "audit/theta_chi"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_house_301841328_39f169f/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_house_301841328_39f169f"
+    },
+    {
+      "rank": 222,
+      "queue_rank": 222,
+      "name": "Purdue University Daniel Turf Center",
+      "building_id": "massing_purdue_university_daniel_turf_center_e69b7da",
+      "asset": "modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend",
+      "collection": "Asset_massing_purdue_university_daniel_turf_center_e69b7da",
+      "scene": "Building_massing_purdue_university_daniel_turf_center_e69b7da",
+      "dossier": "research/second_pass/buildings/massing_purdue_university_daniel_turf_center_e69b7da/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.6,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_purdue_university_daniel_turf_center_e69b7da"
+      ],
+      "related_dirs": [
+        "audit/massing_turf_recreation_exercise_center_9622f45"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_purdue_university_daniel_turf_center_e69b7da/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_purdue_university_daniel_turf_center_e69b7da"
+    },
+    {
+      "rank": 224,
+      "queue_rank": 224,
+      "name": "Zundo Family Dentistry",
+      "building_id": "massing_zundo_family_dentistry_f840e2b",
+      "asset": "modular/buildings/zundo_family_dentistry.blend",
+      "collection": "Asset_massing_zundo_family_dentistry_f840e2b",
+      "scene": "Building_zundo_family_dentistry",
+      "dossier": "research/second_pass/buildings/massing_zundo_family_dentistry_f840e2b/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.0,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/family_express",
+        "audit/family_express_independent_grade",
+        "audit/zundo_family_dentistry"
+      ],
+      "placement_origin_xy_m": [
+        -702.407752,
+        2039.75127
+      ],
+      "local_bounds_m": [
+        [
+          -6.538211345672607,
+          12.540401458740234
+        ],
+        [
+          -12.624822616577148,
+          12.376511573791504
+        ],
+        [
+          -0.05000000074505806,
+          3.93999981880188
+        ]
+      ],
+      "manifest_object_count": 275,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_zundo_family_dentistry_f840e2b/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_zundo_family_dentistry_f840e2b"
+    },
+    {
+      "rank": 226,
+      "queue_rank": 226,
+      "name": "The Caretaker’s Cottage",
+      "building_id": "massing_the_caretaker_s_cottage_6b24af9",
+      "asset": "modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend",
+      "collection": "Asset_massing_the_caretaker_s_cottage_6b24af9",
+      "scene": "Building_massing_the_caretaker_s_cottage_6b24af9",
+      "dossier": "research/second_pass/buildings/massing_the_caretaker_s_cottage_6b24af9/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.1,
+      "research_status": "Queued",
+      "audit_dirs": [
+        "audit/massing_the_caretaker_s_cottage_6b24af9"
+      ],
+      "related_dirs": [],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 71,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_the_caretaker_s_cottage_6b24af9/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_the_caretaker_s_cottage_6b24af9"
+    },
+    {
+      "rank": 228,
+      "queue_rank": 228,
+      "name": "Family Express",
+      "building_id": "massing_family_express_a07e1fb",
+      "asset": "modular/buildings/massing_family_express_a07e1fb.blend",
+      "collection": "Asset_massing_family_express_a07e1fb",
+      "scene": "Building_massing_family_express_a07e1fb",
+      "dossier": "research/second_pass/buildings/massing_family_express_a07e1fb/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.4,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/family_express",
+        "audit/family_express_independent_grade",
+        "audit/zundo_family_dentistry"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 503,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_family_express_a07e1fb/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_family_express_a07e1fb"
+    },
+    {
+      "rank": 230,
+      "queue_rank": 230,
+      "name": "Village Bottle Shoppe",
+      "building_id": "massing_village_bottle_shoppe_6a17e23",
+      "asset": "modular/buildings/massing_village_bottle_shoppe_6a17e23.blend",
+      "collection": "Asset_massing_village_bottle_shoppe_6a17e23",
+      "scene": "Building_massing_village_bottle_shoppe_6a17e23",
+      "dossier": "research/second_pass/buildings/massing_village_bottle_shoppe_6a17e23/README.md",
+      "dossier_exists": false,
+      "first_pass_grade": 8.7,
+      "research_status": "Queued",
+      "audit_dirs": [],
+      "related_dirs": [
+        "audit/massing_purdue_village_administration_building_3faae6c",
+        "audit/village_bottle_shoppe"
+      ],
+      "placement_origin_xy_m": null,
+      "local_bounds_m": null,
+      "manifest_object_count": 1,
+      "base_asset_sha256": null,
+      "extra_paths": [],
+      "prior_work": "No second-pass research dossier exists yet. Create research/second_pass/buildings/massing_village_bottle_shoppe_6a17e23/README.md to the full research_standard.md before or alongside the first rebuild.",
+      "branch": "rossen/second-pass-massing_village_bottle_shoppe_6a17e23"
+    }
+  ]
 }
