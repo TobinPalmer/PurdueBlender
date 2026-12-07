@@ -30,10 +30,10 @@
 | 1 | 3.35–3.65 | 7.05 | 7.05 | F1 4.30–6.85 | Slab behind the limestone water table; ceiling behind the brick diaper spandrel (6.95–8.18) |
 | 2 | 7.45–7.75 | 11.00 | 11.00 | F2 8.35–10.85 | Slab behind the spandrel; ceiling between the F2 heads and the belt (11.15–11.55) |
 | 3 | 11.45–11.75 | 14.45 | 15.25 | F3 12.40–14.30 | Slab behind the belt, below the F3 sills |
-| Roof plate | 14.55–14.75 (1939) | – | 16.60–16.75 | – | Behind the frieze and cornice (14.35–15.40); addition roof deck at 17.0 |
+| Roof plate | 14.55–14.75 (1939) | – | 17.40–17.65 | – | Behind the 1939 frieze/cornice (14.35–15.40); addition main roof deck at **17.65 m** behind the **16.05–18.45 m** brick parapet & coping |
 
 - **Floor-to-floor heights (1939):** G→1 3.50 m, 1→2 4.10 m, 2→3 4.00 m. F3 is the squat attic storey under the hipped roof. **D**
-- **Addition:** same four levels, so that the atrium balconies and bridges meet the 1939 corridors level. **E** (the usual way an addition is joined to an existing building; no section drawing was found). The addition's window rows (G 1.0–3.0, F1 4.3–6.85, F2 8.35–10.85, F3 12.4–15.0) sit between these slabs and ceilings.
+- **Addition floor alignment (D/E from I04 & P03):** **I04** confirms the addition's **L1 (3.65 m)** and **L2 (7.75 m)** slabs meet the 1939 corridors dead-level via flat bridges, while **L3** has flush interior windows looking into the coffered skylight wells rather than an open atrium balcony. On the calibrated P03 NE facade (coping **18.45 m**), windows sit at **F1 4.55–6.35 m**, **F2 9.20–11.00 m**, and **F3 14.00–15.75 m**, so L1 (3.35–3.65), L2 (7.45–7.75) and L3 (either kept level at 11.45–11.75 with a high lab sill or stepped to ~12.1–12.4 under the 17.65 m roof deck) all hide cleanly behind solid brick spandrels (`6.35–9.20` and `11.00–13.76 m`) with zero slab-across-glazing conflicts. On the 1939 SW-wing atrium wall (`y′ = 17–50`), only G, F1 and F2 open into the atrium (**I04**); the former 1939 F3 attic openings are closed above the `~12.1 m` atrium soffit / `13.07 m` flat atrium deck.
 - **Double-height rooms:** G140 and G014 rise through levels G and 1 to ceilings at 7.05. The level-1 slab stops at their edges (voids x′ 32.85–50.25 × y′ 34.55–54.7 and x′ 17.0–32.85 × y′ 41.9–62.1). **E**
 - **Atrium balconies and bridges:** slab tops at 3.65 / 7.75 / 11.75, level with the addition floors.
 - **B level:** fully below grade and not modelled; see "Below grade (not modelled: sp_render ground constraint)" below.

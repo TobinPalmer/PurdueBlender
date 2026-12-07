@@ -51,16 +51,18 @@
 | Roof pitch, 1939 hips | about 24° | M (plane fit) |
 | SE wing | Hipped outer slopes. A flat deck at 18.3 m on the outer part, with a lower inner flat at 17.75–17.9 m on the courtyard side carrying multiple rooftop units: x′ 21–27 (to 19.7 m), 33–37 (to 19.8 m), 45–51 (3-fan chiller bank in D07/aerial_z20, to 21.5 m). | M (LIDAR + D07) |
 | NW head block | Hipped, ridge 18.66 m; recessed equipment well on NE half (D07) | M |
-| Addition main roof | 17.0–17.5 m (white membrane; limestone parapet coping ~17.4 m) | M (LIDAR 17.5, P03 coping, D07 white membrane) |
+| Addition main roof & parapet coping | Deck **17.65 m** (p10 17.57, med 17.66, p90 17.74); NE/NW limestone parapet coping **18.45 m** (med 18.40, p90 18.49, p98 18.55) | M (LIDAR `ret==1` above z0 = 190.13 m; P03 coping; D07 white membrane) |
+| Addition SE stair/elevator overrun | **21.1–21.3 m** at `x′ = 46.5–50.8, y′ = 16.0–23.5`, flush with the `x′ ≈ 50.5` NE brick plane (red-brown brick corner pier visible at left edge of P03; white membrane roof & shadow step in aerial_z20) | M (LIDAR + aerial_z20 + P03) |
 | Addition penthouses | 23.0–23.9 m: dark grey/black louvred penthouse (P02) over y′ 47–56, x′ 23–32 (visible above SW bays 4–6 from W in P02); main central/SE penthouses over x′ 26–50, y′ 17–38 at 23.0–23.8 m | M (LIDAR heights/extents, P02 dark cladding); E (louvre blade pitch) |
 | Mechanical plenum and stacks | Plenum x′ 17–26, y′ 17–29 to ~25–26.6 m; cluster of 3–4 thin exhaust stacks of varied height near the pavilion axis in P02/F01 (tops to 26.6 m); white 3-fan cluster around frame (27, 56.6) at 20.3–21.2 m (D07, LIDAR). | M |
-| Crescent (1-storey limestone drum) | 4.4–4.6 m (LIDAR 3–5 m; white membrane deck behind limestone coping in P03, W02) | M / D |
-| N tip (1-storey brick service block) | 6.4 m (LIDAR 5–7 m; white membrane deck behind limestone coping in W01, W02) | M |
+| East 1-storey storefront vestibule | Deck **3.68 m** (med 3.68); brick parapet & limestone coping **4.10 m** (p90 4.05, p98 4.10; ~0.10–0.15 m below crescent coping at their y′ = 29.69 junction in P03) | M (LIDAR + P03) |
+| Crescent (1-storey limestone drum) | Deck **3.70 m** (med 3.70); buff limestone coping **4.15–4.30 m** (p90 4.08, p98 4.15; white membrane deck in W02, D07) | M (LIDAR + P03 + W02) |
+| N tip (1-storey brick service block) | Deck **5.06 m** (med 5.06); limestone parapet coping **5.65 m** (p90 5.63, p98 5.67; white membrane deck in W01, W02) | M (LIDAR + W01 + W02) |
 
 **Roof materials & atrium skylight:**
 - The 1939 hips are red-brown roofing (D07, P01). The exact material, flat clay tile vs architectural shingle, remains unverified (**E**).
 - The hip caps, gutters and downspouts are copper with a green patina (F01, F02, P02).
-- **Henson Atrium skylight strip** (x′ 12.6–16.8, y′ 16.9–50.7): aerial_z20, D07, LIDAR (2 m y′-bins) and interior view I04 show **four raised coffered skylight wells** (`z = 14.4–14.95 m` at y′ ≈ 17–19, 23–27, 31–35 and 39–45) set in a lower flat roof deck (`z ≈ 13.15–13.20 m` in the intervening bays y′ 19–23, 27–31, 35–39, 45–49). Representing the strip either as the four raised skylight wells or as a continuous low glazed strip at ~14.45–14.70 m preserves exterior silhouette below the 15.9 m eave.
+- **Henson Atrium skylight & roof deck** (`x′ = 12.2–16.8, y′ = 16.9–50.7`): LIDAR (`400+` single-return points) places the opaque flat atrium roof deck at **`z = 13.07 ± 0.08 m`**, punctuated by **four raised coffered skylight wells** (`z = 14.4–14.95 m` at `y′ ≈ 17–19, 23–27, 31–35, 39–45`; aerial_z20, D07, I04). Inside the atrium (**I04**), the ceiling soffit meets the 1939 SW-wing brick wall just above the `F2` windows and `11.35 m` belt course (`z ≈ 12.0–12.2 m`); the former 1939 `F3` attic openings along `y′ = 17–50` are closed/infilled so the `13.07 m` deck never cuts across a window.
 
 ## 4. Facade schedules (1939 building)
 
@@ -95,30 +97,43 @@
 | **NE end of the SE wing** (16.74 m, x′ = 56.95) | 5 (**E**) | 5 | 5 | 5 | 5 | **P03** shows the NE corner brick and 3.35–3.75 m limestone water table returning onto this face (`x′ = 55.51–56.95`). Full bay count is **E** (A246 is disqualified; see section 7). |
 | **NW face of the head block** (16.5 m, y′ = 67.3) | 5 (2 **M**, 3 **E**) | 5 | 5 | 5 | 5 | **P02** shows the western 2 bays matching the 1939 4-row grammar; remaining 3 bays **E** by uniform bay spacing. |
 | **NE face of the head block** (light-well notch, 16.6 m, x′ = 16.75) | 5 (**D/E**) | 5 | 5 | 5 | 5 | **W03** (`cam04` Feb 2003) and **W01** show the 4-row 1939 brick/limestone window grammar returning into the light-well notch; exact 5-bay count **D/E** from the 16.6 m length. |
-| **Courtyard (atrium) face of the SW wing** (33.4 m, x′ = 12.2–13.1) | 9 (**M**, W03) | 8 + passage | 9 | 9 | 9 | **M (W03, I04):** pre-addition webcam W03 shows **9 regular window bays** along this 33.4 m wall (central ground passage + multi-pane windows preserved inside the Henson Atrium in I04). Pre-addition SE-wing courtyard wall (y′ = 16.74, 44.7 m) had 12 bays in W03 before the addition abutted it. |
+| **Courtyard (atrium) face of the SW wing** (33.4 m, x′ = 12.2–12.6) | 9 (**M**, W03) | 8 + passage | 9 | 9 | 0 (infilled) | **M (W03, I04, LIDAR):** pre-addition webcam W03 shows 9 bays (`G–F3`); after the 2004 addition, **G, F1 and F2** open into the Henson Atrium (I04), while **F3** along `y′ = 17–50` was closed/bricked over when the `13.07 m` atrium roof deck & `~12.1 m` ceiling soffit were built against the wall above the `11.35 m` stone belt. |
+| **Exposed N strip of 1939 SE-wing courtyard wall** (6.55 m, y′ = 16.74, x′ = 50.4–56.95) | 1–2 (of 12 pre-2002 bays) | 0 (inside vestibule) | 1–2 | 1–2 | 1–2 | **M/D (`cam03`, W03, aerial_z20, LIDAR):** topped by the **continuous 1939 24° hipped roof and 15.9 m copper gutter eave** (not a parapet; lower 6–10 m LiDAR multi-returns at x′ ~56 are oblique wall hits). Above the `4.10 m` East vestibule roof, 1–2 regular 1939 window bays (`F1, F2, F3`) remain exposed. |
 
 ## 5. 2002–04 addition (M/D: verified in P03, W01, W02, LIDAR, D07)
 
-New ground and elevated photographs (**P03** from the Summer 2005 ChE Newsletter / Engineering Facilities page, and **W01–W02** from the Purdue ECN `cam04` webcam archive) establish the exterior architecture of the addition's NE face, East entrance vestibule, curved crescent drum, NW face, and N tip service block:
+Ground and elevated photographs (**P03** from the Summer 2005 ChE Newsletter / Engineering Facilities page, and **W01–W02** from the Purdue ECN `cam04` webcam archive) together with 0.25 m LiDAR wall-step profiles establish the addition's exact wall planes, heights, and opening schedules:
 
-- **1-storey East entrance vestibule** (`x′ = 50.38–55.51, y′ = 16.74–29.69`, height ~4.4 m; **P03**):
-  - Projects ~5.1 m east of the 4-storey main NE wall, abutting the 1939 SE wing (`x′ = 56.95`) with a 1.45 m setback.
-  - Red-brown brick matching the 1939 wing, dressed buff limestone base course, smooth buff limestone parapet coping (~4.4 m), and a **wide recessed dark bronze storefront entrance** (~8.5 m wide, glazed double doors + sidelites + transoms) spanned by a thick (~0.5 m) buff **limestone lintel**.
-- **1-storey curved convex crescent drum** (`y′ = 29.69–57.52`, bowing east to `x′ = 58.52`, height ~4.4–4.6 m; **P03, W02, D07**):
+- **Single coplanar 4-storey NE wall line (`x′ ≈ 50.4–50.6 m` across the entire `y′ = 16.74–62.35` length; M from LIDAR, GIS 12, aerial_z20, P03):**
+  - LiDAR `H > 12 m` returns terminate sharply at `x′ = 50.4–51.0 m` along all three segments (`y′ = 17–29.5`, `30–57`, `57.5–62.3`), matching GIS 12 vertices `12[66]–12[67]` (`x′ = 50.38`) and the straight parapet shadow edge in `aerial_z20`. Both the East storefront vestibule (`x′ = 50.4–55.51`) and the limestone crescent (`x′ = 50.4–58.52`) are **1-storey projections** in front of this single 4-storey wall plane.
+- **1-storey East entrance vestibule** (`x′ = 50.4–55.51, y′ = 16.74–29.69`, deck **3.68 m**, coping **4.10 m**; **P03, LIDAR**):
+  - Projects ~5.1 m east of the 4-storey NE wall, set back 1.45 m from the 1939 SE-wing NE end (`x′ = 56.95`).
+  - Red-brown brick, dressed buff limestone base course, smooth buff limestone coping at **4.10 m** (~0.10–0.15 m below the adjacent crescent coping at `y′ = 29.69` in P03), and a **wide recessed dark bronze storefront entrance** (~8.5 m wide, glazed double doors + sidelites + transoms) under a thick (~0.5 m) buff **limestone lintel**.
+- **1-storey curved convex crescent drum** (`y′ = 29.69–57.52`, bowing east to `x′ = 58.52`, deck **3.70 m**, coping **4.15–4.30 m**; **P03, W02, LIDAR**):
   - Encloses the curved rear tier shell of the 200-seat **G140 Dow Auditorium** (I08).
-  - **Windowless curved buff-limestone ashlar wall** (NOT brick, and **0 windows**): smooth ashlar base (~0.8 m), lower split-face projecting stringcourse, tall smooth limestone ashlar panels (~2.0 m), upper split-face stringcourse, smooth limestone frieze (~0.8 m), and split-face limestone coping (~4.4–4.6 m) around a flat white membrane roof (W02). Terminates at `y′ = 57.52` returning west to `x′ = 50.37` (W02).
-- **4-storey main NE facade** (`x′ = 50.38, y′ = 16.74–62.35`, parapet ~17.4 m; **P03, W02**):
-  - **South curtain-wall zone** (`y′ ≈ 17.5–29.7`, rising above the 1-storey vestibule): full-height dark bronze/black **curtain wall, 4 columns wide × 6 transom rows high** (`z ≈ 4.4–17.0 m`), recessed slightly behind brick piers.
-  - **North brick bay zone** (`y′ ≈ 29.7–62.35`, rising above the crescent roof and continuing across `y′ = 57.53–62.35` to the NE corner): **9 bays total = 1 wide 3-lite bay (south) + 8 single punched bays (north)**, separated by projecting brick pilasters (`z ≈ 4.4–10.95 m`):
-    - **Wide bay 1:** F1 3-lite window (`z ≈ 4.4–6.75 m`), recessed field-colour **basket-weave brick spandrel** (`3×3` squares), F2 3-lite window on limestone sill (`z ≈ 8.4–10.75 m`), and at F3 a **3-panel dark bronze vertical-blade mechanical louvre** (`z ≈ 12.25–14.25 m`).
-    - **Single bays 2–9 (8 bays):** F1 2-lite-with-transom window, recessed field-colour basket-weave brick spandrel, F2 2-lite-with-transom window on limestone sill, and F3 2-lite-with-transom window. **W02** confirms the northernmost bays (`y′ = 57.53–62.35`) sit over a **solid enclosed ground-floor wall** (no exterior void).
-    - **Horizontal stone bands across all 9 brick bays:** continuous buff limestone belt capping the pilasters (~11.0–11.35 m), plain brick spandrel, continuous limestone F3 sill band (~12.1–12.3 m), continuous limestone F3 head/frieze band (~14.25–14.55 m), tall plain brick parapet, and continuous limestone parapet coping (~17.1–17.4 m).
-- **4-storey main NW facade** (`y′ = 62.35, x′ = 19.90–50.27`, width 30.37 m; **W01, W02**):
-  - **East ~60% (`x′ ≈ 31.0–50.27`, behind and east of the N tip):** **blind articulated brick wall with 0 windows**, divided by brick pilasters into **3 wide recessed brick bays** and crossed by **3 continuous buff limestone horizontal bands** plus the ~17.4 m limestone parapet coping.
-  - **West ~40% (`x′ ≈ 21.0–31.0`, beside the light-well notch):** **full-height 4-lite dark glazed curtain wall** (`z ≈ 0–15.0 m`) lighting the open NW dog-leg stair (diagonal stringers visible in `cam04` Nov 2003) and the G014 high bay (I07).
+  - **Windowless curved buff-limestone ashlar wall** (**0 windows**): smooth ashlar base (~0.8 m), lower split-face projecting stringcourse, smooth limestone ashlar panels (~2.0 m), upper split-face stringcourse, smooth limestone frieze (~0.8 m), and split-face limestone coping (**4.15–4.30 m**) around a flat white membrane roof (W02). Returns west at `y′ = 57.52` to `x′ = 50.37` (W02).
+- **4-storey main NE facade** (`x′ ≈ 50.5, y′ = 16.74–62.35`, length 45.61 m, parapet coping **18.45 m**; **P03, W02, LIDAR**):
+  - **Horizontal bay layout** (1D projective homography on P03, RMS < 1 px, single-bay module **B = 4.04 m**):
+    1. **SE stair/elevator overrun corner pier** (`y′ ≈ 16.74–17.80`, `x′ ≈ 46.5–50.8`): red-brown brick block rising flush with the NE wall to **21.1–21.3 m** (buff stone coping, white membrane deck; LIDAR, aerial_z20, P03 left edge).
+    2. **South curtain wall** (`y′ ≈ 17.80–25.95`, width ~8.15 m): **4 columns wide** (~2.04 m/lite) dark bronze/black curtain wall rising from the vestibule deck (~3.7 m) to ~16.0 m under the brick parapet.
+    3. **Wide bay 1 + pier** (`y′ ≈ 25.95–31.52`, ~5.57 m): ~3.35 m wide 3-lite opening at F1 & F2, recessed field-colour **basket-weave brick spandrel** (`3×3` squares), and at F3 a **3-panel dark bronze vertical-blade mechanical louvre**.
+    4. **Single bays 2–9** (`y′ ≈ 31.52–62.35`, 8 bays at **4.04 m** pitch): ~1.95 m wide 2-lite-with-transom windows (`w/B ≈ 0.48`) between ~0.95 m projecting brick pilasters; **W02** confirms bays 8–9 (`y′ = 57.53–62.35`) sit over a **solid enclosed brick ground wall** (no exterior void).
+  - **Calibrated vertical grammar on the `x′ ≈ 50.5` NE wall** (**D**, Euclidean pinhole solve on P03 anchored to the **18.45 m** LiDAR coping and 3.75/4.15 m stone bands, ±0.15 m):
+    - **F1 windows:** **4.55–6.35 m** (transom ~5.82 m; clears the 3.68 m deck / 4.15 m foreground copings and sits above the **3.65 m** L1 slab)
+    - **Basket-weave brick spandrels:** **6.80–8.65 m** (hides the **7.75 m** L2 slab)
+    - **F2 limestone sills & windows:** sills **9.00–9.20 m**; windows **9.20–11.00 m** (transom ~10.42 m)
+    - **Thick limestone belt course** (capping the `4.1–11.75 m` brick pilasters): **11.75–12.10 m**
+    - **Plain brick spandrel:** **12.10–13.76 m** (hides the L3 slab, whether kept level at **11.75 m** with a high sill or stepped to **~12.4 m** under the higher lab roof; note I04 shows atrium balconies/bridges only at L1 and L2, with flush interior L3 windows looking into the skylight wells)
+    - **Continuous limestone F3 sill band:** **13.76–14.00 m**
+    - **F3 windows (bays 2–9) & 3-panel bronze louvre (bay 1):** **14.00–15.75 m** (transom ~15.20 m)
+    - **Continuous limestone F3 head band:** **15.75–16.05 m**
+    - **Plain brick parapet:** **16.05–18.00 m** (hides the **17.65 m** main roof deck); **limestone coping:** **18.00–18.45 m**.
+- **4-storey main NW facade** (`y′ = 62.35, x′ = 19.90–50.27`, width 30.37 m, coping **18.45 m**; **W01, W02**):
+  - **East ~60% (`x′ ≈ 31.0–50.27`, behind and east of the N tip):** **blind articulated brick wall with 0 windows**, divided by brick pilasters into **3 wide tall recessed brick bays** and crossed by continuous buff limestone horizontal bands plus the **18.45 m** parapet coping.
+  - **West ~40% (`x′ ≈ 21.0–31.0`, beside the light-well notch):** **3-storey dark glazed curtain wall** (`G + F1 + F2`, `z ≈ 0–15.5 m`, 4 lites wide) lighting the open NW dog-leg stair and G014 high bay (I07).
   - **Light-well notch return** (`x′ = 19.90, y′ = 50.74–62.35`): unphotographed deep recess; brick/glazing **E**.
-- **1-storey N tip service block** (`x′ = 42.56–50.28, y′ = 62.35–69.77`, height ~6.4 m; **W01, W02**):
-  - **Windowless red-brown brick block** on its NW (`y′ = 69.77`) and NE (`x′ = 50.28`) faces, articulated into 3 recessed brick panels on NW, with a continuous buff limestone frieze band ~1.1 m below a buff limestone parapet coping and a white flat membrane roof. Service door on the SW/apron side (`x′ = 42.56`) is **E** (hidden behind the block in W01).
+- **1-storey N tip service block** (`x′ = 42.56–50.28, y′ = 62.35–69.77`, deck **5.06 m**, coping **5.65 m**; **W01, W02, LIDAR**):
+  - **Windowless red-brown brick block** on its NW (`y′ = 69.77`) and NE (`x′ = 50.28`) faces, articulated into 3 recessed brick panels on NW, with a continuous buff limestone frieze band (~4.5–4.7 m) below the **5.65 m** buff limestone parapet coping and white flat membrane roof. Service door on the SW/apron side (`x′ = 42.56`) is **E**.
 
 ## 6. Materials and colours
 

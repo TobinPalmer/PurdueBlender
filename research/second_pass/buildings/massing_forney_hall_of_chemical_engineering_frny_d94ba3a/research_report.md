@@ -12,12 +12,12 @@ Changed:
 - audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I08_che_fall_2019_G140_auditorium_2004_dedication.jpg: Oct 22, 2004 Forney Hall dedication photo inside 200-seat G140 Dow Auditorium (curved raked tiers, continuous white writing desks, 2 radial aisles, wood rear wall)
 - audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/D09_F02_D06_SE_entrance_and_plaza_piers.jpg: 3-panel F02+D06 proof excluding Engineering Fountain domed balustrade piers (~25-38 m S) and calibrating SE bay-8 pediment, lantern, and F1/F2 glass-block windows
 - audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/reference_index.json: added P03, W01-W03, I04-I08, D09, ECN_WEBCAM, CHE_PUBS; marked A246 disqualified
-- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md: updated sections 3-10 with P03/W01-W03 addition schedules, F01/F02/D09 1939 courses & SE entrance heights, LiDAR eave overhang & rooftop plant, and disqualified A246
-- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/interior_layout.md: added I04-I08 evidence for Henson Atrium, G014, G140, and 2x2 ft T-bar ceiling calibration of I03 display
+- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/README.md: updated sections 3-10 with P03/W01-W03 addition schedules, refined LiDAR heights (17.65 deck / 18.45 coping, 21.2 SE overrun, 5.06/5.65 N tip, 3.68/4.10 vestibule, 3.70/4.25 crescent, 13.07 atrium deck), coplanar x'=50.5 4-storey NE wall, P03 pinhole-calibrated F1-F3 courses, and disqualified A246
+- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/interior_layout.md: added I04-I08 evidence, I03 ceiling-grid calibration, and addition L1-L3 slab vs P03 window/atrium-deck alignment
 - research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/coverage_matrix.md: updated exterior (>85% perimeter photographed) and interior matrices with P03, W01-W03, I04-I08, D09
 - research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/viewpoint_log.json: added camera/viewpoint records for P03, W01-W03, I04-I08; updated A246 as disqualified
-- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/discrepancy_checklist.md: synchronized with r02 (`2f9de49e`) and recorded P03/W01-W03/I04-I08/D09 resolutions (X12 marked open against new P03/W01 facade details for r03 if needed)
-- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/research_report.md: recorded closure of G1-G8 and answers to RESEARCH REQUESTs 1-4
+- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/discrepancy_checklist.md: synchronized with r02 (`2f9de49e`) and recorded P03/W01-W03/I04-I08/D09 resolutions
+- research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/research_report.md: recorded closure of G1-G8 and answers to RESEARCH REQUESTs 1-5
 
 Verified:
 - `python ...\finalize_sources_and_measurements.py` -> wrote P03, W01-W03, I04-I08, D09 to `audit/<id>/second_pass/sources/` (all <=1600 px long edge, <=450 KB each) and verified captions from PDF page text (`fitz`).
