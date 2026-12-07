@@ -6,9 +6,9 @@ Asset-local metres (+X east, +Y north, origin at the manifest placement origin).
 
 | Level | FFL (m) | Ceiling / slab underside | Status | Basis |
 | --- | --- | --- | --- | --- |
-| Basement | -4.2 | -0.95 | Estimate | `oep_wthr_page` lists floor B; GIS gives B 11 ft below G. Not visible; modelled as a plain slab and walls. |
+| Basement | -4.2 | -0.95 | Estimate, **not modelled** | `oep_wthr_page` lists floor B; GIS gives B 11 ft below G. Nothing of it is visible from outside, so the asset stops at the 1st-floor slab (bottom -0.62, the asset's ground line). |
 | 1st | -0.6 | 2.25 | Measured window rows + estimate | North row D sills -0.24 / heads 1.62; east entrance and loading dock at grade (-0.5); OEP calls WTHR 104/160/172/200 "1st floor lecture rooms". |
-| 2nd | 2.6 | 6.25 | Measured + plan | Row C sill 3.31 / head 5.70; BCCE 2006 2nd-floor plan; main entrance landing +1.0 is 1.6 m below (split-level). |
+| 2nd | 2.6 | 6.25 | Measured + plan | Row C sill 3.31 / head 5.70; BCCE 2006 2nd-floor plan; main entrance landing +0.80 is 1.8 m below (split-level). |
 | 3rd | 6.6 | 10.25 | Measured | Row B sill 7.34 / head 9.72; plan notes "WTHR 311 / 317, 3rd floor above". |
 | 4th | 10.6 | 14.15 | Measured | Row A sill 11.37 / head 13.37. |
 | 5th (attic) | 14.5 | sloped under the tile band, 17.15 under the flat roof | Estimate | `oep_wthr_page` lists a 5th floor; the outer walls stop at the cornice (14.2-14.9) and the tile band rises to ~18.0, so the 5th floor sits inside the roof, with knee walls ~2.5 m in from the outer wall and windows only on the court walls. |
@@ -53,7 +53,7 @@ Georeferenced from `bcce_2006_wthr_2nd_floor_northup.jpg` with x = -38.5 + (px-8
   - SE stair x 32.7..36.0, y -19.7..-17.8;
   - north stair near 230 A (x 7.1..9.3, y 19.2..23.0);
   - elevator at the south corridor just SE of WTHR 200 (about x 9.3..12.3, y -16.6..-18.5). The accessibility route from the east entrance ("first left, end of the hallway turn right, elevator on the right") agrees.
-- **Main lobby** in the pavilion x -4.2..4.4, y -31.0..-20.0, with stair arrows: split-level entry (see section 6).
+- **Main lobby** in the pavilion x -4.2..4.4, y -31.0..-20.0, with stair arrows: split-level entry (see section 6). The model puts the lobby side walls on the portico pilaster centres, x +-4.95 (within the +-0.6 m plan accuracy and in line with the facade bays).
 - **Links to Brown** from the east range at y ~17-21 and y ~3.4-6.4 (connector outside the asset ring; wall openings only).
 
 ## 4. Other floors (estimates extrapolated from the 2nd floor)
@@ -68,7 +68,7 @@ Georeferenced from `bcce_2006_wthr_2nd_floor_northup.jpg` with x = -38.5 + (px-8
   - the north loading dock (drive-under opening in the north recess, evidence: street view).
 - **3rd and 4th floors (6.6, 10.6):** the corridor ring and ranges repeat; no lobby (the south range is continuous over the pavilion); the hall and courts are open wells. Research labs with fume hoods in the ranges (evidence: "research labs on all floors", dense stack clusters on the roof above the ranges). NMR facility WTHR 365/367/369 is on the 3rd floor (evidence); its position is unknown and it is modelled as plain lab rooms.
 - **5th floor (14.5):** a ring of rooms inside the roof: knee walls ~2.5 m in from the outer wall line, sloped ceiling following the tile band, flat ceiling under the 17.5 roof. Labs and mechanical rooms lit from the court and hall-well windows. Estimate.
-- **Basement (-4.2):** plain slab and perimeter; links to Brown (BEP: B, 2, 3, 4). Estimate.
+- **Basement (-4.2):** links to Brown (BEP: B, 2, 3, 4). Not modelled (invisible from outside; estimate only).
 
 ## 5. WTHR 200 lecture hall (signature space)
 
@@ -76,19 +76,19 @@ Georeferenced from `bcce_2006_wthr_2nd_floor_northup.jpg` with x = -38.5 + (px-8
 - **Estimate (section):**
   - lecture bench platform at -0.45 on the 1st floor (y 0.7..5.3), with a long demonstration bench, fume hood and boards/screens on the north wall;
   - about 17 curved seat rows at ~0.97 m pitch rising from -0.6 at the front (y ~0.7) to the 2.6 back cross-aisle (y -15.9..-16.6), each about 0.19 m higher than the last;
-  - concentric arcs centred about 25 m north of the front row;
+  - concentric arcs centred 35 m north of the bench line (H_CY = 35.0), 17 tiers (16 seat rows plus the back cross aisle);
   - two radial aisles in line with the doors (x ~+-4.3);
-  - flat plaster ceiling at ~10.4 with emissive panels; the roof deck above at 11.3.
+  - flat plaster ceiling at 8.8 with emissive panels (deep plenum below the 11.3 roof deck, which also clears the 4th-floor hall-well windows, sill 11.9).
 
 ## 6. Main entrance and Leighty Commons (signature space)
 
 - **Evidence:**
-  - three doors in the rusticated base of the pavilion open from the stair landing at +1.0 (photos, LiDAR);
+  - three doors in the rusticated base of the pavilion open from the stair landing at +0.80 (photos, LiDAR: nine risers from grade -0.60);
   - the plan shows the lobby x -4.2..4.4 with stair arrows;
   - Leighty Commons (2014) transformed "the Wetherill main entrance into a collaborative and vital commons ... outside of Wetherill Room 200", with the Catalyst Cafe, displays (Nobel laureates, multimedia hallway display, Negishi bust) and "suspended above the Wetherill entrance ... a caffeine molecule light sculpture".
 - **Estimate (fit-out):**
-  - vestibule at +1.0 (y -30.8..-27.0);
-  - central half flight up (+1.0 to 2.6, x -1.8..1.8, y -27.0..-23.6) to the 2nd-floor lobby;
+  - vestibule at +0.80 (y -30.6..-27.6), closed by a glazed screen at y -27.6;
+  - central half flight up (+0.80 to 2.6, x -1.8..1.8, y -27.0..-23.6) to the 2nd-floor lobby;
   - two side half flights down to the 1st floor (-0.6);
   - the double-height entrance volume (to the 3rd-floor slab at 6.25) holds the suspended caffeine-molecule sculpture (first-pass object, re-hung here);
   - the Commons spreads along the 2nd-floor south corridor in front of the WTHR 200 doors and into the former room 201 (cafe counter, study tables, charging cubbies, multimedia display: first-pass objects, re-placed).
