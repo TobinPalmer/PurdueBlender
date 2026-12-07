@@ -373,6 +373,8 @@ mat_noise('membrane', (0.62, 0.62, 0.60), 0.92, 2.0, 0.05)
 mat_noise('deck', (0.42, 0.42, 0.41), 0.9, 2.0, 0.06)
 mat_grid('louvre', (0.40, 0.42, 0.43), 4.0, 0.12, (0.06, 0.06, 0.065), 0.035, 0.5, 0.02, 0.0, 0.4)
 mat_grid('louvre_dk', (0.12, 0.125, 0.13), 4.0, 0.12, (0.03, 0.03, 0.032), 0.035, 0.5, 0.02, 0.0, 0.4)   # P02: dark louvred penthouse
+mat_grid('louvre_v', (0.10, 0.105, 0.11), 0.12, 4.0, (0.025, 0.025, 0.028), 0.035, 0.5, 0.02, 0.0, 0.4)   # r02 P03: vertical-blade louvre (wide NE bay, F3)
+mat_grid('ashlar', (0.66, 0.61, 0.51), 1.2, 0.6, (0.50, 0.46, 0.39), 0.006, 0.75, 0.05, 0.5)   # r02 P03: limestone ashlar crescent drum
 mat_noise('metal_panel_dk', (0.075, 0.078, 0.082), 0.5, 1.0, 0.04, 0.3)
 mat_noise('metal_panel', (0.55, 0.56, 0.56), 0.5, 1.0, 0.04, 0.3)
 mat_noise('unit', (0.50, 0.51, 0.50), 0.45, 1.0, 0.05, 0.5)
@@ -1194,9 +1196,30 @@ for i in range(nmul + 1):
 mbSky.box(12.6, 13.1, 16.9, 50.74, z_sw - 0.12, z_sw + 0.05, 'copper')            # gutter on the 1939 side
 mbSky.box(x1s - 0.2, x1s, 16.9, 50.74, z_ad - 0.15, z_ad + 0.15, 'frame_alu')     # head member on the addition wall
 
-# ------------------------------------------------------------------ 2002-04 ADDITION (estimate: no facade photos)
+# ------------------------------------------------------------------ 2002-04 ADDITION
+# r02 facade grammar from P03 (NE face, left/right 2x crops) and W01/W02; heights from LiDAR (frny_points.npz,
+# H = z - ground raster): coping ~18.45, deck ~17.65, crescent coping ~4.3, N tip coping ~5.7. Window/spandrel
+# ratios are read from P03 (estimate); the jogged r01 footprint and interior levels are kept for r02.
 mbAW = MB('FRNY_SP_Walls_2004_Addition'); mbAT = MB('FRNY_SP_Addition_Trim'); mbAG = MB('FRNY_SP_Addition_Glass_Frames')
-ROWS_NEW = [(1.0, 3.0, 1.8, 2.45, 0), (4.3, 6.85, 1.8, 5.9, 0), (8.35, 10.85, 1.8, 9.9, 0), (12.4, 15.0, 1.8, 14.1, 0)]
+# (z0, z1, width, transom, muntins): ~1.65 x 1.8 m two-lite windows, transom at ~1/3 of the height (P03)
+ROWS_NEW = [(1.0, 2.8, 1.65, 2.22, 0), (4.75, 6.55, 1.65, 5.97, 0), (8.85, 10.65, 1.65, 10.07, 0),
+            (12.95, 14.75, 1.65, 14.17, 0)]
+# limestone bands (z0, z1, projection): base; belt over the F2 heads; F3 sill band; F3 head band (P03)
+BANDS_NEW = ((0.0, 0.5, 0.04), (11.25, 11.70, 0.10), (12.75, 12.95, 0.07), (14.95, 15.20, 0.07))
+ZA = 18.33          # parapet top; coping to ~18.45 (LiDAR NE/NW edge p90 18.42-18.44)
+_COP = [0]
+
+
+def add_bands(F, z0, z1, bands=BANDS_NEW, spans=None, d0=-0.02):
+    for zb0, zb1, pr in bands:
+        if zb0 >= z0 - 0.01 and zb1 <= z1 + 0.01:
+            for s0, s1 in (spans or [(0.0, F.L)]):
+                mbAT.obox(F.a, F.t, F.n, s0, s1, d0, pr, zb0, zb1, 'stone')
+
+
+def add_coping(F, T, z1):
+    _COP[0] += 1    # staggered coping tops so corner overlaps of adjacent faces never z-fight
+    mbAT.obox(F.a, F.t, F.n, -0.05, F.L + 0.05, -T - 0.05, 0.06, z1, z1 + 0.12 + 0.004 * (_COP[0] % 3), 'stone')
 
 
 def add_face(name, a, b, z0, z1, rows, n_bays=None, centres=None, T=0.40, coping=True, trim=True, end_margin=1.2):
@@ -1209,34 +1232,112 @@ def add_face(name, a, b, z0, z1, rows, n_bays=None, centres=None, T=0.40, coping
         for (r0, r1, w, tr, mu) in rows:
             if r1 <= z0 + 0.2 or r0 >= z1 - 0.3:
                 continue
-            window(F, sc, w, max(r0, z0 + 0.5), r1, mbAG, mbAG, mbAT, transom=tr if tr and tr > max(r0, z0 + 0.5) + 0.3 else None,
-                   mull=True, frame='frame_alu', fw=0.06, gd=0.16)
+            zz0 = max(r0, z0 + 0.2)
+            window(F, sc, w, zz0, r1, mbAG, mbAG, mbAT, transom=tr if tr and tr > zz0 + 0.3 else None,
+                   mull=True, sill=r0 < 12.0, frame='frame_alu', fw=0.06, gd=0.16)
     F.build(mbAW, 'brick_new', 'plaster')
     if trim:
-        for zb0, zb1, pr in ((3.35, 3.75, 0.07), (11.15, 11.55, 0.10), (0.0, 0.5, 0.04)):
-            if zb0 >= z0 - 0.01 and zb1 <= z1:
-                mbAT.obox(F.a, F.t, F.n, 0, L, -0.02, pr, zb0, zb1, 'stone')
-        if z1 > 15.0:
-            mbAT.obox(F.a, F.t, F.n, 0, L, -0.02, 0.08, 15.55, 15.9, 'stone')
-    if coping:   # r02: staggered coping tops so corner overlaps of adjacent faces never z-fight
-        _COP[0] += 1
-        mbAT.obox(F.a, F.t, F.n, -0.05, L + 0.05, -T - 0.05, 0.06, z1, z1 + 0.12 + 0.004 * (_COP[0] % 3), 'stone')
+        add_bands(F, z0, z1)
+    if coping:
+        add_coping(F, T, z1)
     return F
 
 
-_COP = [0]
+def ne_bays(F, bays, z0):
+    """P03 brick bays: windows on F1-F3 (stone sills on F1/F2, the sill band under F3), recessed basket-weave
+    spandrels between F1 and F2, brick pilasters up to the belt course; the wide bay has 4-lite windows and a
+    dark vertical-blade louvre on F3 (P03 left crop)."""
+    O, t, n = F.a, F.t, F.n
+    edges = []
+    for sc, w in bays:
+        edges.append((sc - w / 2, sc + w / 2))
+        for (r0, r1, _w, tr, mu) in ROWS_NEW:
+            if r0 < z0 + 0.2:
+                continue
+            if w > 2.0 and r0 > 12.0:
+                F.cells.append((sc - w / 2, sc + w / 2, r0, r1, 'void'))
+                mbAG.poly([F.P(sc - w / 2, -0.20, r0), F.P(sc + w / 2, -0.20, r0), F.P(sc + w / 2, -0.20, r1),
+                           F.P(sc - w / 2, -0.20, r1)], 'louvre_v')
+                for u in (-w / 2 + 0.04, -w / 6, w / 6, w / 2 - 0.04):
+                    mbAG.obox(O, t, n, sc + u - 0.04, sc + u + 0.04, -0.24, -0.12, r0, r1, 'frame_alu')
+                for zz in (r0, r1 - 0.06):
+                    mbAG.obox(O, t, n, sc - w / 2, sc + w / 2, -0.24, -0.12, zz, zz + 0.06, 'frame_alu')
+                continue
+            window(F, sc, w, r0, r1, mbAG, mbAG, mbAT, transom=tr, mull=True, sill=r0 < 12.0,
+                   frame='frame_alu', fw=0.06, gd=0.16)
+            if w > 2.0:
+                for u in (-w / 4, w / 4):
+                    mbAG.obox(O, t, n, sc + u - 0.03, sc + u + 0.03, -0.19, -0.105, r0, r1, 'frame_alu')
+        F.cells.append((sc - w / 2 - 0.1, sc + w / 2 + 0.1, 6.70, 8.55, 'recess'))
+    F.build(mbAW, 'brick_new', 'plaster', mat_recess='brick_diaper', R=0.06)
+    for (a0, a1), (b0, b1) in zip(edges[:-1], edges[1:]):
+        m = (a1 + b0) / 2
+        hw = min(0.25, (b0 - a1) / 2 - 0.25)
+        if hw > 0.05:
+            mbAW.obox(O, t, n, m - hw, m + hw, -0.02, 0.10, z0, 11.25, 'brick_new')
+    add_bands(F, z0, F.z1)
+    add_coping(F, F.T, F.z1)
+    return F
 
-ZA = 17.38
-add_face('A_E', (55.51, 16.74), (55.51, 29.69), 0.0, ZA, ROWS_NEW, 3)
-add_face('A_Eup', (53.5, 29.69), (53.5, 57.53), 4.5, ZA, ROWS_NEW, 7)
+
+def build_A_E():
+    """A_E, SE end of the NE face (P03 left crop, W01): ground storefront under a limestone lintel, the vestibule
+    coping line, then a full-height dark curtain wall (5 columns, ~1.43 m rows) to the parapet, brick strip to the SE."""
+    F = Facade('A_E', (55.51, 16.74), (55.51, 29.69), T=0.40, z0=0.0, z1=ZA)
+    SF0, SF1, CW0, CW1, CZ0, CZ1 = 2.2, 10.7, 2.0, 12.5, 5.25, 18.1
+    F.cells += [(SF0, SF1, 0.0, 3.40, 'void'), (CW0, CW1, CZ0, CZ1, 'void')]
+    F.build(mbAW, 'brick_new', 'plaster')
+    O, t, n, P = F.a, F.t, F.n, F.P
+    mbAG.poly([P(SF0, -0.30, 0.0), P(SF1, -0.30, 0.0), P(SF1, -0.30, 3.40), P(SF0, -0.30, 3.40)], 'glass')
+    for k in range(9):
+        s = SF0 + (SF1 - SF0) * k / 8
+        mbAG.obox(O, t, n, max(SF0, s - 0.04), min(SF1, s + 0.04), -0.34, -0.24, 0.0, 3.40, 'frame_alu')
+    for z in (0.0, 2.6, 3.34):
+        mbAG.obox(O, t, n, SF0, SF1, -0.34, -0.24, z, z + 0.06, 'frame_alu')
+    mbAT.obox(O, t, n, SF0 - 0.3, SF1 + 0.3, -0.02, 0.06, 3.40, 3.90, 'stone')      # limestone lintel
+    add_bands(F, 0.0, 0.5, spans=[(0.0, SF0), (SF1, F.L)])
+    mbAT.obox(O, t, n, 0.0, F.L, -0.02, 0.10, 4.80, 5.10, 'stone')                  # vestibule coping line (LiDAR ~5.0)
+    mbAG.poly([P(CW0, -0.20, CZ0), P(CW1, -0.20, CZ0), P(CW1, -0.20, CZ1), P(CW0, -0.20, CZ1)], 'glass')
+    for k in range(6):
+        s = CW0 + (CW1 - CW0) * k / 5
+        mbAG.obox(O, t, n, max(CW0, s - 0.05), min(CW1, s + 0.05), -0.24, -0.08, CZ0, CZ1, 'frame_alu')
+    for k in range(10):
+        z = CZ0 + (CZ1 - CZ0) * k / 9
+        mbAG.obox(O, t, n, CW0, CW1, -0.23, -0.10, max(CZ0, z - 0.04), min(CZ1, z + 0.04), 'frame_alu')
+    add_bands(F, 11.0, 15.3, spans=[(0.0, CW0)])          # upper bands stop at the curtain wall
+    add_coping(F, 0.40, ZA)
+
+
+def build_A_NWup():
+    """NW face (W01/W02): blind brick with three tall recessed bays to the E, a three-storey curtain wall to the W."""
+    F = Facade('A_NWup', (50.28, 62.347), (19.904, 62.347), T=0.40, z0=0.0, z1=ZA)
+    NW0, NW1 = 19.28, 29.28
+    for s0, s1 in ((0.9, 6.6), (7.5, 13.2), (14.1, 18.4)):
+        F.cells.append((s0, s1, 0.6, 15.0, 'recess'))
+    F.cells.append((NW0, NW1, 0.6, 15.0, 'void'))
+    F.build(mbAW, 'brick_new', 'plaster', mat_recess='brick_new', R=0.10)
+    O, t, n, P = F.a, F.t, F.n, F.P
+    mbAG.poly([P(NW0, -0.22, 0.6), P(NW1, -0.22, 0.6), P(NW1, -0.22, 15.0), P(NW0, -0.22, 15.0)], 'glass')
+    for k in range(6):
+        s = NW0 + (NW1 - NW0) * k / 5
+        mbAG.obox(O, t, n, max(NW0, s - 0.05), min(NW1, s + 0.05), -0.26, -0.10, 0.6, 15.0, 'frame_alu')
+    for z in (0.6, 3.35, 3.95, 7.45, 8.05, 11.45, 12.05, 14.94):
+        mbAG.obox(O, t, n, NW0, NW1, -0.25, -0.11, z, z + 0.06, 'frame_alu')
+    for zs0, zs1 in ((3.41, 3.95), (7.51, 8.05), (11.51, 12.05)):
+        mbAG.obox(O, t, n, NW0, NW1, -0.23, -0.19, zs0, zs1, 'metal_panel_dk')     # floor-edge spandrels
+    add_bands(F, 0.0, ZA, spans=[(0.0, NW0 - 0.3), (NW1 + 0.3, F.L)], d0=-0.12)
+    add_coping(F, 0.40, ZA)
+
+
+build_A_E()
 add_face('A_Estep', (55.51, 29.69), (53.5, 29.69), 4.0, ZA, ROWS_NEW, None, centres=[], trim=True)   # set-back return wall
 mbAW.box(53.1, 53.5, 29.69, 57.53, 3.16, 4.5, 'brick_new')     # closes A_Eup base above the crescent roof (4.15)
+ne_bays(Facade('A_Eup', (53.5, 29.69), (53.5, 57.53), T=0.40, z0=4.5, z1=ZA),
+        [(1.9, 3.3)] + [(6.0 + 3.45 * k, 1.65) for k in range(7)], 4.5)
 add_face('A_Nst', (53.5, 57.53), (50.374, 57.53), 4.5, ZA, ROWS_NEW, 1, end_margin=0.6)
-add_face('A_E2', (50.374, 57.53), (50.28, 62.347), 4.5, ZA, ROWS_NEW, 1, end_margin=0.8)
-add_face('A_E2lo', (55.837, 57.525), (53.5, 57.53), 0.0, 4.5, ROWS_NEW, None, centres=[], trim=False)
-add_face('A_E2g', (50.374, 57.53), (50.28, 62.347), 0.0, 4.5, ROWS_NEW, None, centres=[2.4], trim=False, coping=False)
-add_face('A_NWup', (50.28, 62.347), (19.904, 62.347), 0.0, ZA, ROWS_NEW, None,
-         centres=[c for c in [1.9 + 3.62 * k for k in range(9)] if c < 30.3], trim=True)
+ne_bays(Facade('A_E2', (50.374, 57.53), (50.28, 62.347), T=0.40, z0=4.5, z1=ZA), [(2.41, 1.65)], 4.5)
+add_face('A_E2g', (50.374, 57.53), (50.28, 62.347), 0.0, 4.5, ROWS_NEW, None, centres=[], trim=True, coping=False)  # W02: solid
+build_A_NWup()
 add_face('A_notchE', (19.904, 62.347), (19.882, 50.739), 0.0, ZA, ROWS_NEW, 3, end_margin=1.0)
 add_face('A_notchS', (19.882, 50.739), (16.752, 50.739), 0.0, ZA, ROWS_NEW, None, centres=[], trim=True)
 # r02: ground-storey wall under A_Nst closing the r01 void at the NE stair (y' 57.53); exit door = estimate
@@ -1249,22 +1350,47 @@ for s0, s1 in ((0.95, 1.0), (2.1, 2.15)):
 mbAG.obox(FNl.a, FNl.t, FNl.n, 0.95, 2.15, -0.30, 0.02, 2.35, 2.40, 'frame_alu')
 for s0, s1 in ((0.0, 0.95), (2.15, FNl.L)):
     mbAT.obox(FNl.a, FNl.t, FNl.n, s0, s1, -0.02, 0.04, 0.0, 0.5, 'stone')
-# crescent (single storey, curved, G140 foyer - estimate) along the GIS arc
+# crescent (single-storey G140 lecture hall along the GIS arc): windowless limestone ashlar drum with plinth, string
+# courses and frieze (P03 right crop, W01/W02); coping ~4.3-4.4 (LiDAR E edge p98 4.16; deck 3.69 below)
+ZC = 4.25
 ARC = [(55.51, 29.69), (55.97, 30.04), (56.76, 32.29), (57.70, 35.81), (58.28, 39.35), (58.53, 43.84), (58.34, 47.31),
        (57.79, 51.01), (56.80, 54.84), (55.837, 57.525)]
+
+
+def stone_face(name, a, b, z1, T=0.35):
+    F = Facade(name, a, b, T=T, z0=0.0, z1=z1)
+    F.build(mbAW, 'ashlar', 'plaster')
+    for zb0, zb1, pr in ((0.0, 0.8, 0.05), (0.8, 0.98, 0.07), (2.98, 3.16, 0.07), (3.5, z1, 0.03)):
+        mbAT.obox(F.a, F.t, F.n, 0.0, F.L, -0.02, pr, zb0, zb1, 'stone')
+    add_coping(F, T, z1)
+    return F
+
+
 for i in range(len(ARC) - 1):
-    a, b = ARC[i], ARC[i + 1]
-    L = math.hypot(b[0] - a[0], b[1] - a[1])
-    add_face('A_arc%d' % i, a, b, 0.0, 4.4, [(1.0, 3.4, 1.9, None, 0)], None,
-             centres=([L / 2] if L > 3.3 else []), T=0.35, trim=False)
-    mbAT.obox(a, unit(a, b)[0], rnorm(unit(a, b)[0]), 0, L, -0.02, 0.05, 0.0, 0.5, 'stone')
-    mbAT.obox(a, unit(a, b)[0], rnorm(unit(a, b)[0]), 0, L, -0.02, 0.06, 3.6, 3.85, 'stone')
-# N tip (single storey service block, estimate)
-add_face('A_tipE', (50.28, 62.347), (50.28, 69.765), 0.0, 6.4, ROWS_NEW, None, centres=[3.7], trim=False)
-add_face('A_tipN', (50.28, 69.765), (42.56, 69.767), 0.0, 6.4, ROWS_NEW, None, centres=[], trim=False)
-add_face('A_tipW', (42.56, 69.767), (42.557, 62.347), 0.0, 6.4, ROWS_NEW, None, centres=[], trim=False)
-mbAT.box(44.4, 48.4, 69.70, 69.82, 0.0, 3.6, 'door')        # service door (estimate)
-mbAT.box(44.2, 48.6, 69.70, 70.6, 3.6, 3.75, 'stone')
+    stone_face('A_arc%d' % i, ARC[i], ARC[i + 1], ZC)
+stone_face('A_E2lo', (55.837, 57.525), (53.5, 57.53), ZC, T=0.40)
+# N tip (single-storey service block; W01/W02: windowless brick, recessed panels, limestone frieze; LiDAR deck ~5.06,
+# coping ~5.7); the service door on the W face is an estimate
+ZT = 5.58
+
+
+def build_tip():
+    FE_ = add_face('A_tipE', (50.28, 62.347), (50.28, 69.765), 0.0, ZT, ROWS_NEW, None, centres=[], trim=False)
+    FN_ = Facade('A_tipN', (50.28, 69.765), (42.56, 69.767), T=0.40, z0=0.0, z1=ZT)
+    pw = (FN_.L - 1.2) / 3
+    for k in range(3):
+        s0 = 0.6 + k * pw
+        FN_.cells.append((s0 + 0.15, s0 + pw - 0.15, 0.6, 4.1, 'recess'))
+    FN_.build(mbAW, 'brick_new', 'plaster', mat_recess='brick_new', R=0.08)
+    add_coping(FN_, 0.40, ZT)
+    FW_ = add_face('A_tipW', (42.56, 69.767), (42.557, 62.347), 0.0, ZT, ROWS_NEW, None, centres=[], trim=False)
+    for F in (FE_, FN_, FW_):
+        mbAT.obox(F.a, F.t, F.n, 0.0, F.L, -0.10, 0.04, 0.0, 0.5, 'stone')
+        mbAT.obox(F.a, F.t, F.n, 0.0, F.L, -0.10, 0.05, 4.35, 4.6, 'stone')
+    mbAT.box(42.50, 42.58, 64.6, 66.4, 0.0, 2.6, 'door')
+
+
+build_tip()
 # addition face toward the atrium (former courtyard wall, brick side into the atrium): glazed bays per floor,
 # floor-level balcony doors at the corridor ends (k 1, 3), open G passage to the lobby (k 2) - estimate
 FAT = Facade('A_atr', (16.8, 50.74), (16.8, 16.9), T=0.3, z1=ZA)
@@ -1296,13 +1422,13 @@ def flat_poly_rects(mb, rects, z, mat, th=0.25):
         mb.box(x0, x1, y0, y1, z - th, z, mat)
 
 
-flat_poly_rects(mbAR, [(17.1, 55.51, 16.9, 29.69), (17.1, 53.5, 29.69, 50.739), (19.9, 53.5, 50.739, 57.53), (19.9, 50.33, 57.53, 62.347)], 17.0, 'membrane')
-mbAR.box(16.8, 55.51, 16.88, 16.92, 17.0, 17.75, 'copper')     # flashing strip at old/new roof junction
+flat_poly_rects(mbAR, [(17.1, 55.51, 16.9, 29.69), (17.1, 53.5, 29.69, 50.739), (19.9, 53.5, 50.739, 57.53), (19.9, 50.33, 57.53, 62.347)], 17.65, 'membrane')   # r02: LiDAR deck 17.6-17.7
+mbAR.box(16.8, 55.51, 16.88, 16.92, 17.5, 17.85, 'copper')     # flashing strip at old/new roof junction
 arc_poly = [(53.5, 29.69)] + ARC + [(53.5, 57.53)]
 for i in range(len(arc_poly) - 1):
     a, b = arc_poly[i], arc_poly[i + 1]
     mbAR.poly([(53.5, 43.6, 4.15), (a[0], a[1], 4.15), (b[0], b[1], 4.15)], 'membrane')
-mbAR.box(42.56, 50.28, 62.347, 69.766, 5.95, 6.2, 'membrane')
+mbAR.box(42.56, 50.28, 62.347, 69.766, 4.85, 5.10, 'membrane')   # r02: N tip deck (LiDAR ~5.06)
 # rooftop penthouses / plenum / stacks / units (LiDAR + Esri aerial)
 mbPH = MB('FRNY_SP_Rooftop_Penthouses_Units')
 for x0, x1, y0, y1, zt in ((17.2, 29.0, 18.0, 39.0, 22.9), (29.0, 42.0, 18.0, 34.0, 22.9), (42.0, 49.0, 17.4, 27.0, 22.9)):
