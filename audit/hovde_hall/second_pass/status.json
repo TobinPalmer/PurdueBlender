@@ -3,9 +3,20 @@
   "rank": 6,
   "agent_conversation_id": "1f9e9364-78d5-48ad-881c-9193dc53cfe6",
   "mode": "exterior_and_interior",
-  "phase": "building",
-  "current_revision": "r00",
-  "current_asset_sha256": "05de95256e9ad09eeb9a43f110988e7fa77453a3d43b86d826834d9726559c77",
+  "interior_status": {
+    "level": "complete",
+    "summary": "Every above-grade floor (G, F01, F02, F03) has double-loaded corridors, offices with furniture and ceiling lights, and the secondary stairs. The signature spaces are the F01 coffered lobby, the imperial main stair in the rear projection, the F02 President's office suite and the F02 Trustees' Room. Only the Trustees' Room, the President's office finishes and the office doors rest on photographs; the plan is a labelled estimate. The basement (Level B) is documented in interior_layout.md and not modelled (sp_render ground constraint).",
+    "evidence": [
+      "e-Archives pada 197 (Trustees' Room), puhistphot 515 and 278 (President's office), puhistphot 291 and 292 (corridor doors); analysis only, cache",
+      "GIS floor attributes and the Herzog 2016 02 elevation calibration (slab levels)",
+      "Street View 2019 rear capture (stair windows, rear bays)",
+      "audit/hovde_hall/second_pass/r01/views/ and cache/hovde_hall/tests/r01_test3/ (r01 lobby renders)"
+    ],
+    "checked_revision": "r01"
+  },
+  "phase": "in_review",
+  "current_revision": "r01",
+  "current_asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": 0.0,
@@ -14,6 +25,7 @@
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
+  "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
   "blockers": [],
-  "updated_at": "2026-12-07T02:40:00-05:00"
+  "updated_at": "2026-12-07T13:49:20-05:00"
 }
