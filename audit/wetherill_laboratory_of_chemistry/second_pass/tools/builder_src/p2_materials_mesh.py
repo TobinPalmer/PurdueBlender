@@ -229,16 +229,20 @@ def mat_emit(name, color, strength):
 P = 'WTHR2 | '
 MATDEF = {
     # exterior
-    # brick darkened after the r01 quick checks read lighter/pinker than the dark red-brown of the photos
-    'brick': lambda n: mat_brick(n, (0.18, 0.045, 0.030), (0.12, 0.032, 0.022), (0.28, 0.26, 0.23)),
+    # colours re-set from research RR7 / sources/color_calibration_samples.jpg (research commit 7d085665):
+    # brick body ~sRGB 125-136/68-82/56-68 with darker headers and pale buff mortar (sunlit pier medians incl.
+    # mortar ~141/113/96); limestone ~194-231/189-223/183-203 (near neutral); verdigris copper mottled
+    # 60-99/78-128/74-127 over dark bronze-brown recesses 48-66/55-70/52-65; clay tile ~178-215/115-145/95-122.
+    # Brick Color1/Color2 are mixed per brick (bias 0), so the mean brick is ~0.5*0.91*c1 + 0.5*c2 = sRGB 125/71/58.
+    'brick': lambda n: mat_brick(n, (0.27, 0.085, 0.056), (0.165, 0.050, 0.034), (0.46, 0.39, 0.28)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
-    'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30), 1.6, 0.78),
+    'lime': lambda n: mat_stone(n, (0.52, 0.49, 0.43), (0.66, 0.62, 0.54)),
+    'lime_carved': lambda n: mat_stone(n, (0.48, 0.45, 0.39), (0.58, 0.545, 0.475), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.52, 0.49, 0.43), (0.62, 0.58, 0.51), (0.42, 0.39, 0.34), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
-    'copper': lambda n: mat_stone(n, (0.13, 0.25, 0.19), (0.22, 0.36, 0.30), 0.55, 2.5, 0.05),
-    'copper_dark': lambda n: mat_plain(n, (0.08, 0.14, 0.11), 0.6, 0.1),
-    'tile': lambda n: mat_tile(n, (0.20, 0.055, 0.03), (0.34, 0.11, 0.055)),
+    'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
+    'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
+    'tile': lambda n: mat_tile(n, (0.36, 0.14, 0.085), (0.60, 0.25, 0.15)),
     'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
     'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
     'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),

@@ -720,16 +720,20 @@ def mat_emit(name, color, strength):
 P = 'WTHR2 | '
 MATDEF = {
     # exterior
-    # brick darkened after the r01 quick checks read lighter/pinker than the dark red-brown of the photos
-    'brick': lambda n: mat_brick(n, (0.18, 0.045, 0.030), (0.12, 0.032, 0.022), (0.28, 0.26, 0.23)),
+    # colours re-set from research RR7 / sources/color_calibration_samples.jpg (research commit 7d085665):
+    # brick body ~sRGB 125-136/68-82/56-68 with darker headers and pale buff mortar (sunlit pier medians incl.
+    # mortar ~141/113/96); limestone ~194-231/189-223/183-203 (near neutral); verdigris copper mottled
+    # 60-99/78-128/74-127 over dark bronze-brown recesses 48-66/55-70/52-65; clay tile ~178-215/115-145/95-122.
+    # Brick Color1/Color2 are mixed per brick (bias 0), so the mean brick is ~0.5*0.91*c1 + 0.5*c2 = sRGB 125/71/58.
+    'brick': lambda n: mat_brick(n, (0.27, 0.085, 0.056), (0.165, 0.050, 0.034), (0.46, 0.39, 0.28)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
-    'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30), 1.6, 0.78),
+    'lime': lambda n: mat_stone(n, (0.52, 0.49, 0.43), (0.66, 0.62, 0.54)),
+    'lime_carved': lambda n: mat_stone(n, (0.48, 0.45, 0.39), (0.58, 0.545, 0.475), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.52, 0.49, 0.43), (0.62, 0.58, 0.51), (0.42, 0.39, 0.34), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
-    'copper': lambda n: mat_stone(n, (0.13, 0.25, 0.19), (0.22, 0.36, 0.30), 0.55, 2.5, 0.05),
-    'copper_dark': lambda n: mat_plain(n, (0.08, 0.14, 0.11), 0.6, 0.1),
-    'tile': lambda n: mat_tile(n, (0.20, 0.055, 0.03), (0.34, 0.11, 0.055)),
+    'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
+    'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
+    'tile': lambda n: mat_tile(n, (0.36, 0.14, 0.085), (0.60, 0.25, 0.15)),
     'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
     'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
     'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),
@@ -1276,8 +1280,13 @@ def corner_quoins(fs, u_corner, direction, z0, z1, long=0.9, short=0.5):
 
 S_W_COLS = [-34.99, -31.82, -28.65, -25.48, -22.31, -19.14, -15.97]
 S_E_COLS = [16.81, 19.98, 23.15, 26.32, 29.49, 32.66, 35.83]
-S_W_NAMES = {-25.48: 'FARADAY', -22.31: 'GIBBS', -19.14: 'PASTEUR', -15.97: 'RAMSAY'}
-S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON'}
+# Spandrel names (research RR3, south_west_wing_5_names_proof.jpg + purdue_front.jpg; Ludomir 2022 GIBBS/FARADAY).
+# The SW wing keeps 7 columns: oep_wthr_southwest_view.jpg shows 7 columns between the SW corner and the pavilion;
+# purdue_front.jpg (camera SE of the pavilion) sees only the 5 western ones because the projecting pavilion hides
+# the two nearest it. Their names are not legible in any source, so those two panels stay blank.
+S_W_NAMES = {-34.99: 'WILLSTATTER', -31.82: "VAN'T HOFF", -28.65: 'LEWIS', -25.48: 'LAVOISIER', -22.31: 'GOMBERG'}
+S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON', 26.32: 'FARADAY', 29.49: 'GIBBS', 32.66: 'PASTEUR',
+             35.83: 'RAMSAY'}
 AC_SOUTH = {(-28.65, 'A'), (-19.14, 'B'), (26.32, 'A'), (32.66, 'C')}
 
 
@@ -1441,6 +1450,31 @@ def face_north(B):
 
 
 E_COLS = [-25.66 + 3.167 * k for k in list(range(10)) + [15, 16, 17]]
+E_DOOR_K = 2      # bay 3 from the SE corner (y ~ -19.3): grade exit of the SE stair S7 (research RR1 / RR9)
+
+
+def east_exit_door(B, fs, c):
+    """Research RR1 (east_and_ne_facade_zoom.jpg): single exit door in a recessed limestone frame with a
+    cornice hood and a wall lantern each side, at grade in Row D of bay 3. Hood stays under the D belt."""
+    z0, z1 = FFL[1], FFL[1] + 2.30
+    fs.op(c - 0.55, c + 0.55, z0, z1, 'door', 'lime', leaves=1, transom=0.0, mat='door_dark')
+    fs.box(c - 0.80, c - 0.55, 0.0, 0.10, ZB, z1 + 0.22, 'lime')            # jambs
+    fs.box(c + 0.55, c + 0.80, 0.0, 0.10, ZB, z1 + 0.22, 'lime')
+    fs.box(c - 0.55, c + 0.55, 0.0, 0.10, z1, z1 + 0.22, 'lime')            # head
+    fs.box(c - 0.98, c + 0.98, 0.0, 0.26, z1 + 0.22, z1 + 0.34, 'lime')     # hood
+    fs.box(c - 1.03, c + 1.03, 0.0, 0.31, z1 + 0.34, z1 + 0.40, 'lime')     # hood cap
+    fs.box(c - 0.75, c + 0.75, 0.0, 0.50, ZB, z0 + 0.02, 'lime')            # sill / landing slab
+    f = fs.face
+    lp = B('WTHR2_Lamp_Posts')
+    for s in (-1, 1):
+        u = c + s * 1.18
+        zb = z1 - 0.35
+        lp.beam(f.p(u, 0.0, zb + 0.12), f.p(u, 0.30, zb + 0.12), 0.04, 0.04, 'lamp_green')
+        q = f.p(u, 0.30, 0.0)
+        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.06, 'lamp_green', 8, True, 0.09)
+        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.09, 'lamp_glass', 8, True, 0.11)
+        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.08, 0.13, 'lamp_green', 8, True, 0.05)
+        lp.sphere(q[0], q[1], zb + 0.11, 0.035, 'lamp_green', 6, 3)
 
 
 def face_east(B):
@@ -1451,13 +1485,18 @@ def face_east(B):
     for k, c in enumerate(E_COLS):
         if c > 20.0:
             continue
-        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), 'multi', ROW_D_NE)
+        # RR1: bay 1 (quoined SE corner) has a dark Row D panel; bay 3 has the stair exit door
+        rd = 'panel' if k == 0 else (None if k == E_DOOR_K else 'multi')
+        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), rd, ROW_D_NE)
+        if k == E_DOOR_K:
+            east_exit_door(B, fs, c)
     build_face(B, fs)
     f = Face('x', 38.65, 1, 'E_U')
     fs = FaceSpec(f, 20.054, 30.865)
     for c in E_COLS:
         if c > 20.0:
-            wing_column(fs, c, 1.6, None, (), 'multi', ROW_D_NE)
+            # RR1: north of the connector the three Row D openings are grey panels, no doors
+            wing_column(fs, c, 1.6, None, (), 'panel', ROW_D_NE)
     # T = 0.63 here (inner face aligned with the lower wall); the cap at the jog faces south
     face = fs.face
     acc = B(fs.wall_obj)
