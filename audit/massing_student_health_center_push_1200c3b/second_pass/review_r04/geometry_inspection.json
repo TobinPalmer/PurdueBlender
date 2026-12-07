@@ -1,0 +1,491 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_student_health_center_push_1200c3b.blend",
+  "asset_sha256": "23aaee5f3cd78d2c04906aa258ae5ef1911f747f4e37bf547d92d4c5e6b50bda",
+  "expected_collection": "Asset_massing_student_health_center_push_1200c3b",
+  "collection_found": true,
+  "object_count": 67,
+  "mesh_count": 3,
+  "light_count": 63,
+  "other_types": [
+    "AssetRoot_massing_student_health_center_push_1200c3b:EMPTY"
+  ],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 74370,
+  "total_faces": 53776,
+  "bounds_min": [
+    -229.5036,
+    294.0197,
+    0.0
+  ],
+  "bounds_max": [
+    -172.6153,
+    365.219,
+    17.44
+  ],
+  "size_m": [
+    56.8883,
+    71.1993,
+    17.44
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 472,
+  "blocked_glazing_count": 34,
+  "blocked_glazing_sample": [
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15408,
+      "mat": "PUSH_Vision_Glass",
+      "area": 4.334,
+      "center": [
+        -223.656,
+        348.505,
+        1.35
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.01,
+      "hit_loc": [
+        -223.686,
+        348.48,
+        1.35
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15408,
+      "mat": "PUSH_Vision_Glass",
+      "area": 4.334,
+      "center": [
+        -223.656,
+        348.505,
+        1.35
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.03,
+      "hit_loc": [
+        -223.609,
+        348.543,
+        1.35
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15409,
+      "mat": "PUSH_Vision_Glass",
+      "area": 4.334,
+      "center": [
+        -223.648,
+        348.511,
+        1.35
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.02,
+      "hit_loc": [
+        -223.609,
+        348.543,
+        1.35
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15409,
+      "mat": "PUSH_Vision_Glass",
+      "area": 4.334,
+      "center": [
+        -223.648,
+        348.511,
+        1.35
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.02,
+      "hit_loc": [
+        -223.686,
+        348.48,
+        1.35
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15432,
+      "mat": "PUSH_Vision_Glass",
+      "area": 12.697,
+      "center": [
+        -223.203,
+        343.988,
+        1.495
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.006,
+      "hit_loc": [
+        -223.231,
+        343.965,
+        1.495
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15432,
+      "mat": "PUSH_Vision_Glass",
+      "area": 12.697,
+      "center": [
+        -223.203,
+        343.988,
+        1.495
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.014,
+      "hit_loc": [
+        -223.169,
+        344.016,
+        1.495
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15433,
+      "mat": "PUSH_Vision_Glass",
+      "area": 12.697,
+      "center": [
+        -223.197,
+        343.993,
+        1.495
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.006,
+      "hit_loc": [
+        -223.169,
+        344.016,
+        1.495
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 15433,
+      "mat": "PUSH_Vision_Glass",
+      "area": 12.697,
+      "center": [
+        -223.197,
+        343.993,
+        1.495
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.014,
+      "hit_loc": [
+        -223.231,
+        343.965,
+        1.495
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17394,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.24,
+      "center": [
+        -198.826,
+        314.997,
+        1.4
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.04,
+      "hit_loc": [
+        -198.88,
+        314.953,
+        1.4
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17395,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.24,
+      "center": [
+        -198.81,
+        315.01,
+        1.4
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.06,
+      "hit_loc": [
+        -198.88,
+        314.953,
+        1.4
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17688,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -182.449,
+        324.543,
+        2.49
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.002,
+      "hit_loc": [
+        -182.473,
+        324.523,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17688,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -182.449,
+        324.543,
+        2.49
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.008,
+      "hit_loc": [
+        -182.419,
+        324.567,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17689,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -182.444,
+        324.547,
+        2.49
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.002,
+      "hit_loc": [
+        -182.419,
+        324.567,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17689,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -182.444,
+        324.547,
+        2.49
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.008,
+      "hit_loc": [
+        -182.473,
+        324.523,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17760,
+      "mat": "PUSH_Vision_Glass",
+      "area": 8.475,
+      "center": [
+        -180.515,
+        322.184,
+        2.608
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.007,
+      "hit_loc": [
+        -180.544,
+        322.161,
+        2.608
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17760,
+      "mat": "PUSH_Vision_Glass",
+      "area": 8.475,
+      "center": [
+        -180.515,
+        322.184,
+        2.608
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.013,
+      "hit_loc": [
+        -180.482,
+        322.212,
+        2.608
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17761,
+      "mat": "PUSH_Vision_Glass",
+      "area": 8.475,
+      "center": [
+        -180.51,
+        322.188,
+        2.608
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.007,
+      "hit_loc": [
+        -180.482,
+        322.212,
+        2.608
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17761,
+      "mat": "PUSH_Vision_Glass",
+      "area": 8.475,
+      "center": [
+        -180.51,
+        322.188,
+        2.608
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.013,
+      "hit_loc": [
+        -180.544,
+        322.161,
+        2.608
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17808,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -178.581,
+        319.826,
+        2.49
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.002,
+      "hit_loc": [
+        -178.606,
+        319.805,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17808,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -178.581,
+        319.826,
+        2.49
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.008,
+      "hit_loc": [
+        -178.552,
+        319.85,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17809,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -178.577,
+        319.829,
+        2.49
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.002,
+      "hit_loc": [
+        -178.552,
+        319.85,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Exterior_Shell",
+      "face": 17809,
+      "mat": "PUSH_Vision_Glass",
+      "area": 9.053,
+      "center": [
+        -178.577,
+        319.829,
+        2.49
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.008,
+      "hit_loc": [
+        -178.606,
+        319.805,
+        2.49
+      ]
+    },
+    {
+      "obj": "PUSH_Interior_Core",
+      "face": 536,
+      "mat": "PUSH_Interior_Glass",
+      "area": 1.23,
+      "center": [
+        -196.291,
+        316.622,
+        2.87
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.03,
+      "hit_loc": [
+        -196.338,
+        316.584,
+        2.87
+      ]
+    },
+    {
+      "obj": "PUSH_Interior_Core",
+      "face": 537,
+      "mat": "PUSH_Interior_Glass",
+      "area": 1.23,
+      "center": [
+        -196.26,
+        316.648,
+        2.87
+      ],
+      "dir_sign": -1.0,
+      "hit_dist": 0.07,
+      "hit_loc": [
+        -196.338,
+        316.584,
+        2.87
+      ]
+    },
+    {
+      "obj": "PUSH_Interior_Core",
+      "face": 578,
+      "mat": "PUSH_Interior_Glass",
+      "area": 1.23,
+      "center": [
+        -194.301,
+        314.194,
+        2.87
+      ],
+      "dir_sign": 1.0,
+      "hit_dist": 0.03,
+      "hit_loc": [
+        -194.347,
+        314.156,
+        2.87
+      ]
+    }
+  ]
+}
