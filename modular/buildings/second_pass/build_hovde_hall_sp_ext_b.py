@@ -76,10 +76,26 @@ def acroterion(t, vface, osign):
     lprism(t, pl, [pts[1]] + pts[2:] + [pts[0]], -0.07, 0.07, "lime_c", back=True)
 
 
-def pediment(t, vface, osign, vmid, w):
+def oculus(t, pl, a, zc, rw, rh, ring=0.15, n=28):
+    """Vertical oval oculus on a tympanum (r02, rear pediment, pbuildings/404; size and height estimated): moulded
+    stone ring proud of the face, glazed field with a thin cross bar."""
+    def ell(k, r0, r1):
+        th = 2 * math.pi * k / n
+        return (a + r0 * math.cos(th), zc + r1 * math.sin(th))
+    for k in range(n):
+        lprism(t, pl, [ell(k, rw, rh), ell(k + 1, rw, rh), ell(k + 1, rw + ring, rh + ring),
+                       ell(k, rw + ring, rh + ring)], 0.0, 0.08, "lime_s")
+    lprism(t, pl, [ell(k, rw, rh) for k in range(n)], 0.0, 0.012, "glass")
+    lbox(t, pl, a - 0.02, a + 0.02, 0.012, 0.04, zc - rh, zc + rh, "frame", "b")
+    lbox(t, pl, a - rw, a + rw, 0.012, 0.04, zc - 0.02, zc + 0.02, "frame", "b")
+
+
+def pediment(t, vface, osign, vmid, w, oc=False):
     pl = Plane("v", vface, osign)
     za, z0 = zr(19.48), zr(12.68)
     lprism(t, pl, [(12.68, 16.67), (26.28, 16.67), (26.28, z0), (19.48, za), (12.68, z0)], -1.0, 0.0, "lime")
+    if oc:
+        oculus(t, pl, 19.48, 18.05, 0.36, 0.52)
     d0, d1 = sorted((vface, vface + 0.12 * osign))
     for m in (t, Mirror(t)):
         beam(m, (12.18, vmid, zr(12.18)), (19.48, vmid, za), w, 0.42, "lime_s")
@@ -232,7 +248,7 @@ def build_exterior_b(M, coll, parent, build):
     rid, un = MB("HOVD2_Roof_Ridges_Flashing"), MB("HOVD2_Rooftop_Units")
     entablature(ent)
     pediment(ent, 13.45, 1, 13.20, 1.50)
-    pediment(ent, -10.47, -1, -10.37, 1.00)
+    pediment(ent, -10.47, -1, -10.37, 1.00, oc=True)
     soffit(ent)
     for cu in COLS:
         column(col, cu, CV)
