@@ -38,9 +38,13 @@ def holes_wall(acc, F, s0, s1, d0, d1, z0, z1, holes, mat, mat_in=None):
         fbox(acc, F, a, b, d0, d1, za, zb, mat, mat_in=mat_in)
 
 
-def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=None, foundation=True, skip_mods=()):
+def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=None, foundation=True, skip_mods=(), thick=0.0):
     """Precast face between s0..s1 (bands/panels), fins evenly from sa..sb (nmod modules).
-    f1: dict(kind='brick', piers=[s...], skip_bays=set()) or dict(kind='storefront', piers=[...])."""
+    f1: dict(kind='brick', piers=[s...], skip_bays=set()) or dict(kind='storefront', piers=[...]); a brick f1 may set
+    'wall' (d of the F1 brick wall face, default -0.25) and 'pier' (d of the pier faces, default -0.07).
+    thick: extra depth added on the inside of the bands, coping, panels and F1 wall, so that a face whose frame was moved
+    outward by `thick` keeps its inner faces (slab edges, partitions, perimeter furniture) where they were."""
+    t = thick
     ap = bucket(f"POTR_SP_Ext_{tag}_Precast_Panels", "M")
     af = bucket(f"POTR_SP_Ext_{tag}_Precast_Fins_Hoods", "E")
     afr = bucket(f"POTR_SP_Ext_{tag}_Window_Frames", "M")
@@ -49,12 +53,12 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
     m = (sb - sa) / nmod
     cents = [sa + (i + 0.5) * m for i in range(nmod) if i not in skip_mods] if windows else []
     # bands
-    fbox(ap, F, s0, s1, -0.6, 0.0, base_z0, 3.5, PRE, mat_in=WALL)
-    fbox(ap, F, s0, s1, -0.6, 0.0, 13.2, ZTOP, PRE)
-    fbox(ap, F, s0, s1, -0.63, 0.03, ZTOP, ZTOP + 0.1, COP)
+    fbox(ap, F, s0, s1, -0.6 - t, 0.0, base_z0, 3.5, PRE, mat_in=WALL)
+    fbox(ap, F, s0, s1, -0.6 - t, 0.0, 13.2, ZTOP, PRE)
+    fbox(ap, F, s0, s1, -0.63 - t, 0.03, ZTOP, ZTOP + 0.1, COP)
     # panels with window holes
     holes = [(c - 0.425, c + 0.425, za, zb) for c in cents for (za, zb) in WIN_ROWS]
-    holes_wall(ap, F, s0, s1, -0.71, -0.406, 3.5, 13.2, holes, PRE, mat_in=WALL)
+    holes_wall(ap, F, s0, s1, -0.71 - t, -0.406, 3.5, 13.2, holes, PRE, mat_in=WALL)
     # fins
     for k in range(nmod + 1):
         s = sa + k * m
@@ -67,19 +71,22 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
             window_unit(afr, ag, asl, F, c, 0.85, za, zb, -0.51)
     # first floor
     ab = bucket(f"POTR_SP_Ext_{tag}_F1_Brick_Piers", "M")
+    dw = f1.get("wall", -0.25) if f1 else -0.25
+    e = dw + 0.25  # shift of the F1 wall face (and of the glass and sills set from it)
     if f1 and f1["kind"] == "brick":
         piers = f1["piers"]
+        dp = f1.get("pier", -0.07)
         skip = f1.get("skip_bays", set())
         wide = f1.get("wide_bays", set())
         bays = [((piers[i] + piers[i + 1]) / 2) for i in range(len(piers) - 1)]
         wh = [(c - 0.375, c + 0.375, 1.325, 2.075) for i, c in enumerate(bays) if i not in skip and i not in wide]
         ww = [(piers[i] + 0.4, piers[i + 1] - 0.4, 0.75, 2.5) for i in range(len(bays)) if i in wide]
-        holes_wall(ab, F, s0, s1, -0.6, -0.25, 0.0, base_z0, wh + ww, BRICK, mat_in=WALL)
+        holes_wall(ab, F, s0, s1, -0.6 - t, dw, 0.0, base_z0, wh + ww, BRICK, mat_in=WALL)
         for p in piers:
-            fbox(ab, F, max(s0, p - 0.25), min(s1, p + 0.25), -0.25, -0.07, 0.0, base_z0, BRICK)
+            fbox(ab, F, max(s0, p - 0.25), min(s1, p + 0.25), dw, dp, 0.0, base_z0, BRICK)
         for (a, b, za, zb) in wh:
-            window_unit(afr, ag, asl, F, (a + b) / 2, 0.75, za, zb, -0.40, sill=False)
-            fbox(ab, F, a - 0.05, b + 0.05, -0.32, -0.19, za - 0.07, za, CONC)
+            window_unit(afr, ag, asl, F, (a + b) / 2, 0.75, za, zb, -0.40 + e, sill=False)
+            fbox(ab, F, a - 0.05, b + 0.05, -0.32 + e, -0.19 + e, za - 0.07, za, CONC)
         for (a, b, za, zb) in ww:
             # r03: full-bay storefront windows (room 102, RA7 c: photo dscf1157; z from the photo, Est)
             fbox(afr, F, a, b, -0.48, -0.40, za, za + 0.06, FR)
@@ -104,7 +111,7 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
         for p in piers:
             fbox(ab, F, max(s0, p - 0.25), min(s1, p + 0.25), -0.6, -0.07, 0.0, base_z0, BRICK, mat_in=WALL)
     if foundation:
-        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.6, -0.25, ZF, 0.0, FOUND, mat_in=WALL)
+        fbox(bucket("POTR_SP_Ext_Foundation_Walls", "Est"), F, s0, s1, -0.6 - t, dw, ZF, 0.0, FOUND, mat_in=WALL)
 
 
 def brick_face(tag, F, s0, s1, openings=(), z0=0.0, z1=ZTOP, foundation=True, dglass=-0.12, evidence="E"):
@@ -165,10 +172,15 @@ def build_facades():
     F = Frame(48.2, 51.75, -1, 0)
     piers = [0.25, 3.35, 6.80, 10.04, 13.30, 16.60, 19.82, 23.10, 26.38, 29.65]
     precast_face("North", F, 0.0, 29.9, 0.1, 29.8, 18, f1=dict(kind="brick", piers=piers, skip_bays={7, 8}))
-    # West precast zone x 8.7, y 19.15 -> -4.62 (14 modules, fins y 18.82 .. -4.26)
-    F = Frame(8.7, 19.15, 0, -1)
+    # West precast zone y 19.15 -> -4.62 (14 modules, fins y 18.82 .. -4.26). r03 (2026-12-07 ~23:52Z) [M: 2016 CAD via research
+    # answer RA9 c, commit a659c95d; LiDAR west roof edge x 8.32]: panels and spandrels on the x 8.70 line, the F2/F3
+    # fins, hoods and cornice 0.406 m proud of them (outer face x 8.294), F1 brick wall face at 8.70 with piers 0.20 m
+    # proud (x 8.50). The frame moves 0.406 m west and `thick` keeps the inner faces at x 9.30-9.42 as before (slab
+    # edges, partitions and perimeter furniture unchanged). Until r03 the fin faces were on 8.70, flush with the brick.
+    F = Frame(8.7 - 0.406, 19.15, 0, -1)
     piers = [0.42, 3.61, 6.88, 10.15, 13.41, 16.76, 19.94, 23.52]
-    precast_face("West", F, 0.0, 23.77, 0.33, 23.41, 14, f1=dict(kind="brick", piers=piers, skip_bays={5}))
+    precast_face("West", F, 0.0, 23.77, 0.33, 23.41, 14, thick=0.406,
+                 f1=dict(kind="brick", piers=piers, skip_bays={5}, wall=-0.406, pier=-0.206))
     # South projection precast strip x 18.44 -> 22.50 (2 modules). It projects 0.53 m from the brick face:
     # GIS ground outline has precast returns to y -8.03 at x 18.44-18.85 and 22.10-22.50, short piers to -7.72
     # at x 18.85-19.15 / 21.79-22.10, the recessed F1 window line at -7.52; LiDAR coping returns reach ~-8.2.

@@ -162,7 +162,8 @@ The r02 renders were not finalized or committed.
 - **Asset SHA-256:** __R03_SHA__
 - **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
   ~23:15Z after the brick material change below, at ~23:27Z after the penthouse fin pitch change, at ~23:41Z after the
-  west-face fin rhythm and room 141 pool/arena changes and at ~23:44Z after the roof hatch/vent change, all while
+  west-face fin rhythm and room 141 pool/arena changes, at ~23:44Z after the roof hatch/vent change and at ~23:53Z after
+  the west precast zone change, all while
   the job was still waiting for a slot; the module sha256 values are in its docstring and matched the live files after
   each rewrite), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
@@ -174,6 +175,7 @@ The r02 renders were not finalized or committed.
 | Part | r02 | r03 | Evidence |
 | --- | --- | --- | --- |
 | West brick zone (x 8.7, y 19.15-42) | one F1 window at y ~40, 6 single windows on F1-F3, 3 small windows at y 29.1-30.9 | two triplets of narrow windows (0.5 m wide, ~1.05 m tall, heads at the precast heads) at y 23.63/24.55/25.48 and 28.55/29.46/30.37 on each of F1-F3; solid wall north of y 31 | M: registered 2016 plans pp. 53-55; E: cam18 2015 (both triplets on F2/F3, tops of F1); Est: heights from cam18 proportions |
+| West precast zone (x 8.7, y -4.62..19.15) | fin, hood and cornice faces on x 8.70, flush with the brick zone; panels recessed to x 9.11; F1 brick wall face x 8.95, pier faces x 8.77 | panels and spandrels on the x 8.70 line; fins, hoods and cornice 0.406 m proud of them (outer face x 8.294); F1 brick wall face x 8.70 with piers 0.20 m proud (x 8.50); the inner faces stay at x 9.30-9.42, so slabs, partitions, perimeter furniture, 1S05 and the plaza did not move | M: 2016 CAD via RA9 c (a659c95d), LiDAR west roof edge x 8.32 (checklist item 19); Est: the F1/F2 base band stays flush with the fins, as on the other precast faces |
 | East F1, room 102 | a small square window in every bay | bays k1-k3 are full-bay storefronts (z 0.75-2.5 above grade, mid mullion, sill); k0, k4, k13, k14 blank | E: DSCF1157 (RA7 c), plan p.53; Est: storefront heights |
 | D-tower openings | slots on the curves (NE 20/45 deg, SE 300/330 deg) | no slots on the curves; on each straight east wall one F2/F3 slot stack and the F1 egress door pair in a dark frame (NE y 52.0-53.46, SE y 0.46-2.0) | M: plan p.53 door openings; E: cam68 2020, DSCF1157; E: paired leaves, 1.48 m opening, CAD p.175 (RA8 b, commit a659c95d) |
 | NE canopy | x 53.0-57.0 on two precast posts, west fascia, west guard rail | from the tower east wall (x 52.6, embedded 0.1 m) to one brick pier at the east end; 3 north fascia panels; no west fascia; landing reaches the tower door | E: cam68 2020 NE crop |
@@ -217,9 +219,9 @@ __R03_QA__
 - RR8 and RR9 were answered by the research lead (RA8/RA9, commit a659c95d, 23:32Z) while the job was still queued;
   the snapshot was re-written for RA8 e (room 141 pool and arena), RA9 a (one fin rhythm on the west face) and RA9 b
   (hatches, vents). RA8 a-c confirmed the r03 plaza strip, tower doors and SE canopy.
-- Still open: dock west return (RA8 d: no evidence, 3 panels kept, Est); the west precast fins and cornice project
-  0.406 m to x 8.29 and the F1 brick piers to x 8.50 (RA9 c; modelled with fin faces at 8.70) - deferred to r04
-  because it moves the slab edges, room 1S05 and the plaza (checklist item 19); room 102/1H01 and K. S. Fu 234
-  furniture has no photo (RA8 e, Est).
+- Still open: dock west return (RA8 d: no evidence, 3 panels kept, Est); room 102/1H01 and K. S. Fu 234 furniture has
+  no photo (RA8 e, Est). The west precast zone follows RA9 c since ~23:53Z (frame moved 0.406 m west with the inner
+  faces kept); whether the F1/F2 base band projects with the fins there is not stated in RA9 c (kept flush with the
+  fins, as on the other faces; Est).
 - Penthouse east and north faces (no photo); roof equipment heights; room 141 positions of the pool and arena.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.

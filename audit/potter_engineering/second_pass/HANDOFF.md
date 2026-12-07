@@ -21,10 +21,13 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   research answers RA8/RA9 (commit a659c95d), still before a slot was free (queue position 22-24): ~23:41Z (ext_b: one
   continuous 1.778 m fin rhythm on the west face, `ph_strip_wall` s_start/face_len; int_c + lib: room 141 Intex frame
   pool 3.0 x 2.0 x 0.84 m beside a separate black-netted arena 3.5 x 5.0 x 2.5 m, new Pool_Liner/Pool_Frame materials,
-  Water recoloured) and ~23:44Z (ext_b: 3 hatches at the lead's ortho fit, 2 minor roof vents). After the last rewrite:
-  sha_check ALL MATCH (lib 1b3f4a7cf771, ext_a b36bd6a0358b, ext_b 7e5cf0b5fdb1, int_a 6128f96f6e7a, int_b
-  30db7cd90b80, int_c cbfe9226e21b, main e1f61dafc416); dry run exit 0, problems 0, 149 buckets, 132 objects, 180,330
-  verts, 45,858 faces, z min 0 (bucket list in the agent scratch `dryrun_r03d_buckets.txt`). pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
+  Water recoloured) and ~23:44Z (ext_b: 3 hatches at the lead's ortho fit, 2 minor roof vents), then once more at
+  ~23:53Z (ext_a: West precast frame 0.406 m west per RA9 c - fin/cornice faces x 8.294, panels and F1 wall 8.70,
+  F1 piers 8.50 - with a new `thick` parameter that keeps the inner faces in place; tested first in a scratch copy).
+  After the last rewrite: sha_check ALL MATCH (lib 1b3f4a7cf771, ext_a e4f2e109c8f9, ext_b 7e5cf0b5fdb1, int_a
+  6128f96f6e7a, int_b 30db7cd90b80, int_c cbfe9226e21b, main e1f61dafc416); dry run exit 0, problems 0, 149 buckets,
+  132 objects, z min 0 (bucket list in the agent scratch `dryrun_r03e_buckets.txt`; only the West precast panels/fins
+  and 1S05 brick face counts changed vs the ~23:44Z list). pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
   render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
   step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies. (Exception
   used once: a change made while the job is still waiting for a slot is safe if the snapshot is re-written right after
@@ -46,7 +49,7 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   (a), tower doors paired 1.48 m (b), SE canopy on the tower wall without west posts (c), dock west return no evidence
   (d), no furniture photos for 102/1H01 or 234, room 141 pool + separate netted arena with sizes (e); fin pitch ~1.80 m
   (RA9 a), all 26 roof units confirmed plus vents/hatches (RA9 b), west precast fins/cornice at x 8.29 and F1 piers at
-  8.50 (RA9 c, deferred to r04). The next request number is 10. Discrepancy checklist items 10, 16, 19 and 21-26 record
+  8.50 (RA9 c, modelled at ~23:53Z). The next request number is 10. Discrepancy checklist items 10, 16, 19 and 21-26 record
   the r03 evidence conflicts and how RA8/RA9 settled them.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
   SHA, below_grade empty, z min 0, no fallback materials) and r03/fresh_open.json; confirm the new buckets
