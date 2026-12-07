@@ -1,0 +1,233 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_phi_delta_theta_258cddd.blend",
+  "asset_sha256": "64c25660b8525ba2e3c87649175cb5ae70e9e0b0d3bbbe6765a8a3438d44c62a",
+  "expected_collection": "Asset_massing_phi_delta_theta_258cddd",
+  "collection_found": true,
+  "object_count": 43,
+  "mesh_count": 4,
+  "light_count": 38,
+  "other_types": [],
+  "visible_lights": [
+    {
+      "name": "L_F1_GreatRoom_N",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_GreatRoom_S",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_RearVest",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Foyer_N",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Foyer_S",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Stair",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Library",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Dining_W",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Dining_E",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Kitchen_0",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Kitchen_1",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Chapter_W",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Chapter_E",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Rec_PoolBar",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F1_Rec_Lounge",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_RearStudy",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_Corr_0",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_Corr_1",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_Corr_2",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_SuiteE",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_SuiteC",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_Main_Bath",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_West_Corr_0",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_West_Corr_1",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_West_Corr_2",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_West_Corr_3",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F2_West_Suite",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_Corr_0",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_Corr_1",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_Corr_2",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_SuiteE",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_SuiteC",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_Main_Bath",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_West_Corr_0",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_West_Corr_1",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_West_Corr_2",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_West_Corr_3",
+      "visible_camera": false,
+      "visible_glossy": true
+    },
+    {
+      "name": "L_F3_West_Suite",
+      "visible_camera": false,
+      "visible_glossy": true
+    }
+  ],
+  "leaked_objects": [],
+  "total_verts": 54102,
+  "total_faces": 39331,
+  "bounds_min": [
+    67.3106,
+    -418.0652,
+    0.0
+  ],
+  "bounds_max": [
+    110.8965,
+    -391.4449,
+    15.41
+  ],
+  "size_m": [
+    43.5858,
+    26.6203,
+    15.41
+  ],
+  "packed_images": [
+    "PDT_Banner_Crest_Img",
+    "PDT_Composite_Img",
+    "PDT_Plaque_Armstrong_Img"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 183,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
