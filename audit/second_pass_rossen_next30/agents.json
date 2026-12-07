@@ -1,0 +1,87 @@
+{
+  "coordinator": "caedf53d-cd98-484b-9f9e-864ecb70a98c",
+  "model": "Antigravity Opus 5.5 (inherit), TypeName self",
+  "updated_at": "2026-12-07T05:18:35+00:00",
+  "agents": [
+    {
+      "building_id": "mechanical_engineering",
+      "rank": 2,
+      "wave": 1,
+      "conversation_id": "39cc46f6-be52-46b7-8f55-e8f13170cd6d",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "wetherill_laboratory_of_chemistry",
+      "rank": 4,
+      "wave": 1,
+      "conversation_id": "7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "hovde_hall",
+      "rank": 6,
+      "wave": 1,
+      "conversation_id": "1f9e9364-78d5-48ad-881c-9193dc53cfe6",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "potter_engineering",
+      "rank": 8,
+      "wave": 1,
+      "conversation_id": "1463f8f8-c3e0-48b5-8ca0-fa6236444b1b",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "lambertus_hall",
+      "rank": 10,
+      "wave": 1,
+      "conversation_id": "e9bf3e13-ed08-4201-9f6f-d093ae6d7127",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "materials_science_and_electrical_engineering_msee",
+      "rank": 12,
+      "wave": 1,
+      "conversation_id": "6176010b-89b2-4773-ad59-77df84da53b4",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "rank": 14,
+      "wave": 1,
+      "conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "stewart_center",
+      "rank": 16,
+      "wave": 1,
+      "conversation_id": "19ed0924-9357-433e-8825-73d38311f26b",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "neil_armstrong_hall",
+      "rank": 18,
+      "wave": 1,
+      "conversation_id": "3aa93f82-3c80-43b6-87fb-0f8776d06b37",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    },
+    {
+      "building_id": "knoy_hall",
+      "rank": 20,
+      "wave": 1,
+      "conversation_id": "a13ac93f-37d1-4e5b-b2b7-fd857a1ca218",
+      "launched_at": "2026-12-07T05:18:35+00:00",
+      "state": "running"
+    }
+  ]
+}
