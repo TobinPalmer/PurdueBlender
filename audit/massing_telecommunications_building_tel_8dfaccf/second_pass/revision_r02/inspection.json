@@ -1,0 +1,179 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "revision": "revision_r02",
+  "asset_path": "modular\\buildings\\massing_telecommunications_building_tel_8dfaccf.blend",
+  "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
+  "collection_exists": true,
+  "object_count": 45,
+  "stray_objects": [],
+  "lights_in_asset": 37,
+  "cameras_in_asset": 0,
+  "external_images": [],
+  "external_libraries": [],
+  "materials_count": 67,
+  "total_verts": 62082,
+  "total_faces": 45149,
+  "bounds_min": [
+    -297.4518,
+    -163.4898,
+    0.0
+  ],
+  "bounds_max": [
+    -263.6867,
+    -143.2737,
+    10.74
+  ],
+  "size_m": [
+    33.7651,
+    20.2161,
+    10.74
+  ],
+  "true_coplanar_zfighting_pairs": 163,
+  "diff_material_coplanar_pairs": 11,
+  "non_ground_diff_material_coplanar_pairs": 11,
+  "coplanar_samples": [
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Chair_MeshCharcoal",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Rack_MatteBlack",
+      "overlap_m2": 0.00076,
+      "plane": [
+        1.0,
+        -0.0,
+        -0.0,
+        -291.449
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Chair_MeshCharcoal",
+      "overlap_m2": 0.00051,
+      "plane": [
+        1.0,
+        -0.0,
+        -0.0,
+        -291.449
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Drywall_WarmOffWhite",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Cove_Baseboard",
+      "overlap_m2": 0.00568,
+      "plane": [
+        0.0,
+        1.0,
+        0.0,
+        -154.401
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat1": "TEL_Drywall_WarmOffWhite",
+      "obj2": "TEL_Interior_Structure_Floors_Ceilings",
+      "mat2": "TEL_Cove_Baseboard",
+      "overlap_m2": 0.00569,
+      "plane": [
+        0.0,
+        1.0,
+        0.0,
+        -154.251
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Staircases_Guardrails",
+      "mat1": "TEL_Stainless_Rail",
+      "obj2": "TEL_Interior_Staircases_Guardrails",
+      "mat2": "TEL_Concrete_Areaway",
+      "overlap_m2": 0.00116,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -293.633
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_NOC_Screen_Map",
+      "overlap_m2": 0.0609,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -270.612
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_NOC_Screen_Map",
+      "overlap_m2": 0.0007,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -270.612
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_NOC_Screen_Map",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Rack_MatteBlack",
+      "overlap_m2": 0.0007,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -270.612
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_NOC_Screen_Map",
+      "overlap_m2": 0.0609,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -270.612
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Chair_MeshCharcoal",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Rack_MatteBlack",
+      "overlap_m2": 0.00076,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -294.349
+      ]
+    },
+    {
+      "obj1": "TEL_Interior_Furniture_Fixtures",
+      "mat1": "TEL_Rack_MatteBlack",
+      "obj2": "TEL_Interior_Furniture_Fixtures",
+      "mat2": "TEL_Chair_MeshCharcoal",
+      "overlap_m2": 0.00051,
+      "plane": [
+        1.0,
+        -0.0,
+        0.0,
+        -294.349
+      ]
+    }
+  ]
+}

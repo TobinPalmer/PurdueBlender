@@ -13,6 +13,9 @@ import bpy
 import bmesh
 import json
 import math
+import struct
+import zlib
+import tempfile
 from pathlib import Path
 from mathutils import Vector, Matrix
 
@@ -195,12 +198,12 @@ def make_brick_material(name, diaper=False):
     brick.inputs["Scale"].default_value = 1.0
     brick.inputs["Brick Width"].default_value = 0.215
     brick.inputs["Row Height"].default_value = 0.068
-    brick.inputs["Mortar Size"].default_value = 0.0075
+    brick.inputs["Mortar Size"].default_value = 0.0065
     brick.inputs["Mortar Smooth"].default_value = 0.15
     brick.inputs["Bias"].default_value = 0.0
-    brick.inputs["Color1"].default_value = (0.165, 0.040, 0.024, 1.0)
-    brick.inputs["Color2"].default_value = (0.095, 0.024, 0.015, 1.0)
-    brick.inputs["Mortar"].default_value = (0.25, 0.23, 0.21, 1.0)
+    brick.inputs["Color1"].default_value = (0.095, 0.018, 0.011, 1.0)
+    brick.inputs["Color2"].default_value = (0.052, 0.011, 0.007, 1.0)
+    brick.inputs["Mortar"].default_value = (0.145, 0.132, 0.120, 1.0)
     nt.links.new(comb.outputs["Vector"], brick.inputs["Vector"])
 
     # Subtle large-scale weathering noise
@@ -257,7 +260,7 @@ def make_brick_material(name, diaper=False):
         nt.links.new(inv_m.outputs["Value"], mask.inputs[1])
 
         mix_d = nt.nodes.new("ShaderNodeMix"); mix_d.data_type = "RGBA"
-        mix_d.inputs["B"].default_value = (0.024, 0.016, 0.015, 1.0) # dark burnt charcoal header brick
+        mix_d.inputs["B"].default_value = (0.012, 0.008, 0.007, 1.0) # dark burnt charcoal header brick
         nt.links.new(mask.outputs["Value"], mix_d.inputs["Factor"])
         nt.links.new(base_out, mix_d.inputs["A"])
         base_out = mix_d.outputs["Result"]
@@ -273,7 +276,9 @@ def make_brick_material(name, diaper=False):
     mix_w.inputs["B"].default_value = (0.12, 0.05, 0.04, 1.0)
     nt.links.new(mix_w.outputs["Result"], bsdf.inputs["Base Color"])
 
-    bsdf.inputs["Roughness"].default_value = 0.82
+    bsdf.inputs["Roughness"].default_value = 0.88
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.24
     bmp = nt.nodes.new("ShaderNodeBump")
     bmp.inputs["Strength"].default_value = 0.35
     bmp.inputs["Distance"].default_value = 0.012
@@ -385,40 +390,248 @@ def make_carpet_material(name, c1=(0.17, 0.21, 0.27), c2=(0.13, 0.16, 0.21)):
     mat.diffuse_color = (*c1, 1.0)
     return mat
 
-def make_noc_screen_material(name, accent=(0.12, 0.68, 0.95), emit=3.8):
-    """Procedural glowing telemetry / network topology display screen for NOC video wall & monitors."""
+# ---------------------------------------------------------------------------
+# 2b. Self-Contained Procedural Packed PNG Generator (0 External Dependencies!)
+# ---------------------------------------------------------------------------
+_FONT5X7 = {
+    'A':["01110","10001","10001","11111","10001","10001","10001"],
+    'B':["11110","10001","10001","11110","10001","10001","11110"],
+    'C':["01111","10000","10000","10000","10000","10000","01111"],
+    'D':["11110","10001","10001","10001","10001","10001","11110"],
+    'E':["11111","10000","10000","11110","10000","10000","11111"],
+    'F':["11111","10000","10000","11110","10000","10000","10000"],
+    'G':["01111","10000","10000","10111","10001","10001","01111"],
+    'H':["10001","10001","10001","11111","10001","10001","10001"],
+    'I':["11111","00100","00100","00100","00100","00100","11111"],
+    'K':["10001","10010","10100","11000","10100","10010","10001"],
+    'L':["10000","10000","10000","10000","10000","10000","11111"],
+    'M':["10001","11011","10101","10101","10001","10001","10001"],
+    'N':["10001","11001","10101","10011","10001","10001","10001"],
+    'O':["01110","10001","10001","10001","10001","10001","01110"],
+    'P':["11110","10001","10001","11110","10000","10000","10000"],
+    'R':["11110","10001","10001","11110","10100","10010","10001"],
+    'S':["01111","10000","10000","01110","00001","00001","11110"],
+    'T':["11111","00100","00100","00100","00100","00100","00100"],
+    'U':["10001","10001","10001","10001","10001","10001","01110"],
+    'V':["10001","10001","10001","10001","01010","01010","00100"],
+    'W':["10001","10001","10001","10101","10101","11011","10001"],
+    'X':["10001","01010","00100","00100","00100","01010","10001"],
+    'Y':["10001","01010","00100","00100","00100","00100","00100"],
+    '0':["01110","10011","10101","10101","11001","10001","01110"],
+    '1':["00100","01100","00100","00100","00100","00100","01110"],
+    '2':["01110","10001","00001","00110","01000","10000","11111"],
+    '3':["11110","00001","00001","01110","00001","00001","11110"],
+    '4':["10010","10010","10010","11111","00010","00010","00010"],
+    '5':["11111","10000","11110","00001","00001","10001","01110"],
+    '6':["01110","10000","11110","10001","10001","10001","01110"],
+    '7':["11111","00001","00010","00100","01000","01000","01000"],
+    '8':["01110","10001","10001","01110","10001","10001","01110"],
+    '9':["01110","10001","10001","01111","00001","00001","01110"],
+    '-':["00000","00000","00000","11111","00000","00000","00000"],
+    '.':["00000","00000","00000","00000","00000","01100","01100"],
+    ':':["00000","01100","01100","00000","01100","01100","00000"],
+    '/':["00001","00010","00100","00100","01000","10000","00000"],
+    ' ':["00000","00000","00000","00000","00000","00000","00000"],
+}
+
+class PixelCanvas:
+    def __init__(self, w, h, bg=(12, 18, 28)):
+        self.w, self.h = w, h
+        self.buf = bytearray(bg * (w * h))
+
+    def set_px(self, x, y, col):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            i = (y * self.w + x) * 3
+            self.buf[i:i+3] = bytes(col)
+
+    def rect(self, x0, y0, x1, y1, col):
+        x0, x1 = max(0, int(x0)), min(self.w, int(x1))
+        y0, y1 = max(0, int(y0)), min(self.h, int(y1))
+        row = bytes(col) * max(0, x1 - x0)
+        for y in range(y0, y1):
+            i = (y * self.w + x0) * 3
+            self.buf[i:i+len(row)] = row
+
+    def line(self, x0, y0, x1, y1, col, thick=1):
+        steps = max(1, int(max(abs(x1 - x0), abs(y1 - y0))))
+        for s in range(steps + 1):
+            t = s / steps
+            x = int(round(x0 + (x1 - x0) * t))
+            y = int(round(y0 + (y1 - y0) * t))
+            if thick <= 1:
+                self.set_px(x, y, col)
+            else:
+                self.rect(x - thick//2, y - thick//2, x + thick//2 + 1, y + thick//2 + 1, col)
+
+    def circle(self, cx, cy, r, col):
+        for y in range(int(cy - r), int(cy + r) + 1):
+            for x in range(int(cx - r), int(cx + r) + 1):
+                if (x - cx)**2 + (y - cy)**2 <= r*r:
+                    self.set_px(x, y, col)
+
+    def text(self, x, y, s, col, scale=2):
+        cx = x
+        for ch in s.upper():
+            glyph = _FONT5X7.get(ch, _FONT5X7[' '])
+            for ry, row in enumerate(glyph):
+                for rx, bit in enumerate(row):
+                    if bit == '1':
+                        self.rect(cx + rx*scale, y + ry*scale, cx + (rx+1)*scale, y + (ry+1)*scale, col)
+            cx += 6 * scale
+
+    def to_packed_blender_image(self, name):
+        # Write PNG bytes in memory via stdlib zlib, load & pack into .blend (0 external paths!)
+        def chunk(tag, data):
+            return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+        raw = bytearray()
+        stride = self.w * 3
+        for y in range(self.h):
+            raw.append(0)
+            raw.extend(self.buf[y*stride:(y+1)*stride])
+        ihdr = struct.pack(">IIBBBBB", self.w, self.h, 8, 2, 0, 0, 0)
+        png_bytes = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b"")
+        tmp = Path(tempfile.gettempdir()) / f"{name}.png"
+        tmp.write_bytes(png_bytes)
+        img = bpy.data.images.load(str(tmp))
+        img.name = name
+        img.pack()
+        img.filepath = ""
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        return img
+
+def make_packed_screen_material(name, img, emit_str=2.6, rough=0.14):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    wave = nt.nodes.new("ShaderNodeTexWave")
-    wave.wave_type = "BANDS"
-    wave.inputs["Scale"].default_value = 18.0
-    wave.inputs["Distortion"].default_value = 3.2
-    nt.links.new(tc.outputs["Object"], wave.inputs["Vector"])
-    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
-    mix.inputs["A"].default_value = (0.04, 0.08, 0.14, 1.0)
-    mix.inputs["B"].default_value = (*accent, 1.0)
-    nt.links.new(wave.outputs["Fac"], mix.inputs["Factor"])
-    nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
-    nt.links.new(mix.outputs["Result"], bsdf.inputs["Emission Color"])
-    bsdf.inputs["Emission Strength"].default_value = emit
-    bsdf.inputs["Roughness"].default_value = 0.15
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if emit_str > 0.0:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = emit_str
+    bsdf.inputs["Roughness"].default_value = rough
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-    mat.diffuse_color = (*accent, 1.0)
+    mat.diffuse_color = (0.12, 0.24, 0.34, 1.0)
     return mat
+
+def build_packed_graphics():
+    G = {}
+    # 1. NOC Campus Fiber Backbone Topology Map (Dark Navy + Purdue Gold & Cyan UI)
+    c = PixelCanvas(384, 192, (8, 14, 24))
+    c.rect(0, 0, 384, 24, (16, 28, 46))
+    c.rect(0, 24, 384, 26, (207, 185, 145))
+    c.text(10, 5, "PURDUE IT // CAMPUS CORE FIBER TOPOLOGY", (207, 185, 145), scale=1)
+    c.text(280, 5, "UPTIME 99.998", (46, 224, 128), scale=1)
+    for gx in range(24, 384, 32):
+        c.line(gx, 28, gx, 186, (16, 26, 40), 1)
+    for gy in range(44, 186, 28):
+        c.line(8, gy, 376, gy, (16, 26, 40), 1)
+    nodes = [(68, 72), (168, 56), (275, 68), (332, 118), (255, 156), (146, 152), (58, 134), (192, 108)]
+    edges = [(0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(6,0),(1,7),(2,7),(4,7),(5,7),(0,7)]
+    for a, b in edges:
+        c.line(nodes[a][0], nodes[a][1], nodes[b][0], nodes[b][1], (34, 188, 242), 2)
+    for idx, (nx, ny) in enumerate(nodes):
+        col = (224, 192, 92) if idx == 7 else (48, 228, 142)
+        c.circle(nx, ny, 7 if idx == 7 else 5, col)
+        c.circle(nx, ny, 3, (8, 14, 24))
+    c.text(178, 92, "TEL CORE", (235, 210, 140), scale=1)
+    c.text(12, 174, "100G RING A: NOMINAL   RING B: NOMINAL   TRAFFIC: 418 GBPS", (120, 210, 245), scale=1)
+    G["noc_map"] = c.to_packed_blender_image("TEL_Packed_NOC_Map")
+
+    # 2. NOC Bandwidth & Thermal Telemetry Graphs
+    c = PixelCanvas(384, 192, (10, 16, 24))
+    c.rect(0, 0, 384, 22, (18, 28, 42))
+    c.text(10, 5, "REALTIME BACKBONE TELEMETRY // BDF SWITCH VAULT", (62, 212, 250), scale=1)
+    # Left panel: multi-series line graph
+    c.rect(12, 32, 232, 148, (14, 22, 34))
+    for gy in range(48, 148, 24):
+        c.line(14, gy, 230, gy, (26, 38, 54), 1)
+    pts1 = [(16 + i*10, int(112 - 36*math.sin(i*0.38) - 12*math.cos(i*0.9))) for i in range(22)]
+    pts2 = [(16 + i*10, int(126 - 24*math.cos(i*0.32) - 8*math.sin(i*0.8))) for i in range(22)]
+    for i in range(len(pts1)-1):
+        c.line(*pts1[i], *pts1[i+1], (42, 226, 138), 2)
+        c.line(*pts2[i], *pts2[i+1], (230, 185, 68), 2)
+    # Right panel: rack thermal & load bars
+    c.rect(244, 32, 372, 148, (14, 22, 34))
+    c.text(252, 38, "RACK LOAD", (207, 185, 145), scale=1)
+    vals = [0.78, 0.64, 0.85, 0.52, 0.71, 0.90, 0.60, 0.74]
+    for i, v in enumerate(vals):
+        bx = 252 + i * 14
+        bh = int(v * 84)
+        col = (242, 168, 46) if v > 0.82 else (46, 196, 245)
+        c.rect(bx, 142 - bh, bx + 9, 142, col)
+    c.rect(12, 158, 372, 182, (16, 26, 38))
+    c.text(20, 165, "CRAC 1: 68F   CRAC 2: 67F   UPS LOAD: 44   ALARMS: 0", (52, 228, 140), scale=1)
+    G["noc_metrics"] = c.to_packed_blender_image("TEL_Packed_NOC_Metrics")
+
+    # 3. NOC Server Status Matrix (Dark + Emerald/Cyan/Gold tiles)
+    c = PixelCanvas(384, 192, (9, 14, 22))
+    c.rect(0, 0, 384, 22, (20, 30, 44))
+    c.text(10, 5, "PURDUE CAMPUS NODE HEALTH // 142 BUILDINGS ONLINE", (56, 232, 146), scale=1)
+    cols_s = [(32, 198, 118), (32, 198, 118), (38, 178, 232), (32, 198, 118), (228, 178, 56)]
+    for r in range(5):
+        for col_i in range(8):
+            x0, y0 = 14 + col_i * 45, 32 + r * 28
+            c.rect(x0, y0, x0 + 38, y0 + 21, (18, 28, 42))
+            c.rect(x0, y0, x0 + 6, y0 + 21, cols_s[(r*7 + col_i*3) % len(cols_s)])
+            c.rect(x0 + 10, y0 + 6, x0 + 32, y0 + 9, (130, 165, 195))
+            c.rect(x0 + 10, y0 + 13, x0 + 26, y0 + 16, (75, 110, 140))
+    c.text(14, 176, "VOICE GATEWAYS: OK   WIFI 6E CONTROLLERS: OK   DNS/DHCP: OK", (180, 205, 225), scale=1)
+    G["noc_status"] = c.to_packed_blender_image("TEL_Packed_NOC_Status")
+
+    # 4. Lobby Directory & Reception Screen (Purdue Black & Old Gold)
+    c = PixelCanvas(384, 192, (16, 16, 18))
+    c.rect(0, 0, 384, 42, (26, 24, 20))
+    c.rect(0, 42, 384, 46, (207, 185, 145))
+    c.text(14, 12, "PURDUE UNIVERSITY // TEL", (207, 185, 145), scale=2)
+    c.text(16, 58, "TELECOMMUNICATIONS BUILDING", (235, 235, 235), scale=2)
+    c.text(16, 86, "L1: RECEPTION - NOC - SWITCH VAULT", (207, 185, 145), scale=1)
+    c.text(16, 106, "L2: ENGINEERING - CONF - FIBER LAB", (207, 185, 145), scale=1)
+    c.text(16, 134, "CAMPUS NETWORK STATUS: ALL SYSTEMS OPERATIONAL", (58, 228, 138), scale=1)
+    c.rect(16, 156, 368, 178, (28, 30, 34))
+    c.text(24, 163, "191 N UNIVERSITY ST // IT INFRASTRUCTURE SERVICES", (190, 190, 190), scale=1)
+    G["lobby_dir"] = c.to_packed_blender_image("TEL_Packed_Lobby_Dir")
+
+    # 5. RF Spectrum Analyzer & Conference Presentation Slide
+    c = PixelCanvas(384, 192, (10, 15, 22))
+    c.rect(0, 0, 384, 22, (22, 26, 36))
+    c.text(10, 5, "RF SPECTRUM ANALYZER // 5.8 GHZ CAMPUS WIRELESS", (240, 200, 72), scale=1)
+    for gx in range(20, 364, 34):
+        c.line(gx, 28, gx, 164, (22, 34, 46), 1)
+    for gy in range(36, 164, 24):
+        c.line(20, gy, 364, gy, (22, 34, 46), 1)
+    # Sharp RF carrier peaks
+    prev = (20, 150)
+    for x in range(22, 364, 2):
+        y = 148 - int(95 * math.exp(-((x - 140)/14.0)**2) + 72 * math.exp(-((x - 246)/18.0)**2) + 38 * math.exp(-((x - 82)/10.0)**2) + 6 * math.sin(x * 0.45))
+        c.line(prev[0], prev[1], x, y, (48, 242, 132), 2)
+        prev = (x, y)
+    c.text(20, 172, "CF: 5.785 GHZ   SPAN: 160 MHZ   PEAK: -18.4 DBM", (120, 225, 245), scale=1)
+    G["rf_spec"] = c.to_packed_blender_image("TEL_Packed_RF_Spectrum")
+
+    # 6. Exterior Main Entrance Nameplate ("Telecommunications Building" crisp white on dark bronze glass)
+    c = PixelCanvas(384, 96, (28, 24, 20))
+    c.rect(4, 4, 380, 92, (36, 32, 28))
+    c.rect(10, 12, 16, 84, (207, 185, 145))
+    c.text(30, 18, "TELECOMMUNICATIONS", (245, 245, 242), scale=3)
+    c.text(30, 54, "BUILDING // 191 N UNIV", (207, 185, 145), scale=2)
+    G["entry_sign"] = c.to_packed_blender_image("TEL_Packed_EntrySign")
+    return G
 
 def build_materials():
     M = {}
     # Exterior masonry & architectural cladding
     M["brick"] = make_brick_material("TEL_Brick_Running", diaper=False)
     M["brick_diaper"] = make_brick_material("TEL_Brick_Diaper", diaper=True)
-    M["limestone"] = make_simple_pbr("TEL_Limestone_Trim", (0.62, 0.59, 0.53), rough=0.72, noise_scale=6.0, noise_amt=0.14, bump_str=0.15)
-    M["precast_south"] = make_simple_pbr("TEL_Precast_South_Cream", (0.64, 0.60, 0.52), rough=0.68, noise_scale=3.5, noise_amt=0.08, bump_str=0.08)
-    M["precast_reveal"] = make_simple_pbr("TEL_Precast_Reveal_Dark", (0.34, 0.32, 0.28), rough=0.78)
+    M["limestone"] = make_simple_pbr("TEL_Limestone_Trim", (0.55, 0.50, 0.42), rough=0.80, spec=0.25, noise_scale=6.0, noise_amt=0.14, bump_str=0.15)
+    M["precast_south"] = make_simple_pbr("TEL_Precast_South_Cream", (0.58, 0.52, 0.43), rough=0.78, spec=0.25, noise_scale=3.5, noise_amt=0.08, bump_str=0.08)
+    M["precast_reveal"] = make_simple_pbr("TEL_Precast_Reveal_Dark", (0.26, 0.23, 0.19), rough=0.82)
     M["bronze_frame"] = make_simple_pbr("TEL_Bronze_Anodized", (0.055, 0.042, 0.032), rough=0.34, metal=0.72)
     M["glass_tower"] = make_glass_material("TEL_Glass_StairTower", tint=(0.10, 0.17, 0.18), rough=0.04, transmission=0.76, alpha=0.30)
     M["glass_window"] = make_glass_material("TEL_Glass_Window", tint=(0.08, 0.12, 0.14), rough=0.05, transmission=0.68, alpha=0.36)
@@ -465,18 +678,27 @@ def build_materials():
     M["book_gold"] = make_simple_pbr("TEL_Book_PurdueGold", (0.72, 0.56, 0.22), rough=0.65)
     M["book_navy"] = make_simple_pbr("TEL_Book_Navy", (0.09, 0.14, 0.28), rough=0.68)
     M["book_burgundy"] = make_simple_pbr("TEL_Book_Burgundy", (0.36, 0.08, 0.09), rough=0.68)
+    M["plant_leaf"] = make_simple_pbr("TEL_Plant_Foliage", (0.07, 0.24, 0.08), rough=0.55)
+    M["planter_pot"] = make_simple_pbr("TEL_Planter_Ceramic", (0.22, 0.22, 0.24), rough=0.38)
+    M["mug_gold"] = make_simple_pbr("TEL_Mug_Gold", (0.76, 0.58, 0.16), rough=0.22)
+    M["mug_white"] = make_simple_pbr("TEL_Mug_White", (0.90, 0.89, 0.86), rough=0.20)
+    M["art_frame"] = make_simple_pbr("TEL_Art_Frame", (0.14, 0.11, 0.09), rough=0.38)
 
-    # 100% Native Emissive Architectural Lighting & Displays
-    M["led_troffer"] = make_simple_pbr("TEL_Emissive_LED_Troffer", (1.0, 0.97, 0.92), rough=0.20, emission=(1.0, 0.96, 0.88), emit_str=11.0)
-    M["led_linear"] = make_simple_pbr("TEL_Emissive_LED_Linear", (0.96, 0.98, 1.0), rough=0.20, emission=(0.95, 0.97, 1.0), emit_str=18.0)
-    M["led_downlight"] = make_simple_pbr("TEL_Emissive_Downlight", (1.0, 0.95, 0.86), rough=0.20, emission=(1.0, 0.93, 0.82), emit_str=14.0)
+    # 100% Native Emissive Architectural Lighting & Self-Contained Packed Screen Graphics
+    G = build_packed_graphics()
+    M["led_troffer"] = make_simple_pbr("TEL_Emissive_LED_Troffer", (1.0, 0.97, 0.92), rough=0.20, emission=(1.0, 0.96, 0.88), emit_str=14.0)
+    M["led_linear"] = make_simple_pbr("TEL_Emissive_LED_Linear", (0.96, 0.98, 1.0), rough=0.20, emission=(0.95, 0.97, 1.0), emit_str=20.0)
+    M["led_downlight"] = make_simple_pbr("TEL_Emissive_Downlight", (1.0, 0.95, 0.86), rough=0.20, emission=(1.0, 0.93, 0.82), emit_str=16.0)
     M["led_green"] = make_simple_pbr("TEL_Emissive_StatusGreen", (0.10, 0.95, 0.35), rough=0.20, emission=(0.10, 0.95, 0.35), emit_str=8.0)
     M["led_amber"] = make_simple_pbr("TEL_Emissive_StatusAmber", (0.98, 0.65, 0.08), rough=0.20, emission=(0.98, 0.65, 0.08), emit_str=7.0)
     M["led_cyan"] = make_simple_pbr("TEL_Emissive_StatusCyan", (0.10, 0.78, 0.98), rough=0.20, emission=(0.10, 0.78, 0.98), emit_str=7.5)
     M["exit_sign"] = make_simple_pbr("TEL_Emissive_ExitSign", (0.95, 0.12, 0.10), rough=0.20, emission=(0.95, 0.10, 0.08), emit_str=6.5)
-    M["noc_screen_1"] = make_noc_screen_material("TEL_NOC_Screen_Cyan", (0.14, 0.66, 0.94), emit=3.6)
-    M["noc_screen_2"] = make_noc_screen_material("TEL_NOC_Screen_Gold", (0.86, 0.66, 0.18), emit=3.4)
-    M["noc_screen_3"] = make_noc_screen_material("TEL_NOC_Screen_Green", (0.16, 0.76, 0.44), emit=3.4)
+    M["noc_screen_1"] = make_packed_screen_material("TEL_NOC_Screen_Map", G["noc_map"], emit_str=2.2)
+    M["noc_screen_2"] = make_packed_screen_material("TEL_NOC_Screen_Metrics", G["noc_metrics"], emit_str=2.2)
+    M["noc_screen_3"] = make_packed_screen_material("TEL_NOC_Screen_Status", G["noc_status"], emit_str=2.2)
+    M["lobby_dir"] = make_packed_screen_material("TEL_Lobby_Directory_UI", G["lobby_dir"], emit_str=1.8)
+    M["rf_spec"] = make_packed_screen_material("TEL_RF_Spectrum_UI", G["rf_spec"], emit_str=2.2)
+    M["entry_sign"] = make_packed_screen_material("TEL_Entry_Nameplate", G["entry_sign"], emit_str=0.0, rough=0.22)
     return M
 
 # ---------------------------------------------------------------------------
@@ -573,9 +795,54 @@ class MeshBuilder:
                 except ValueError:
                     pass
 
-    def cylinder(self, cx, cy, z0, z1, r, mat_key, segs=16):
+    def uv_quad(self, p0, p1, p2, p3, mat_key):
+        """Single planar quad in local (lx, ly, z) coords with explicit (0,0)-(1,1) UV mapping for crisp packed graphics."""
+        uv_layer = self.bm.loops.layers.uv.verify()
+        vs = [self.bm.verts.new(to_world(*p)) for p in (p0, p1, p2, p3)]
+        try:
+            f = self.bm.faces.new(vs)
+            f.material_index = self.mat_idx(mat_key)
+            f.smooth = False
+            uvs = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+            for loop, uv in zip(f.loops, uvs):
+                loop[uv_layer].uv = uv
+            return f
+        except ValueError:
+            return None
+
+    def cylinder(self, cx, cy, z0, z1, r, mat_key, segs=16, smooth_sides=False):
         pts = [(cx + r * math.cos(2*math.pi*i/segs), cy + r * math.sin(2*math.pi*i/segs)) for i in range(segs)]
-        self.prism_poly(pts, z0, z1, mat_key, mat_key, mat_key)
+        n = len(pts)
+        vb = [self.bm.verts.new(to_world(x, y, z0)) for x, y in pts]
+        vt = [self.bm.verts.new(to_world(x, y, z1)) for x, y in pts]
+        mi = self.mat_idx(mat_key)
+        try:
+            fb = self.bm.faces.new(list(reversed(vb))); fb.material_index = mi; fb.smooth = False
+            ft = self.bm.faces.new(vt); ft.material_index = mi; ft.smooth = False
+        except ValueError:
+            pass
+        for i in range(n):
+            j = (i + 1) % n
+            try:
+                f = self.bm.faces.new([vb[i], vb[j], vt[j], vt[i]])
+                f.material_index = mi
+                f.smooth = smooth_sides
+            except ValueError:
+                pass
+
+    def ellipsoid(self, cx, cy, cz, rx, ry, rz, mat_key, segs=10, rings=6):
+        """Smooth organic ellipsoid lobe (for indoor potted plants — zero blocky cubes!)."""
+        res = bmesh.ops.create_uvsphere(self.bm, u_segments=segs, v_segments=rings, radius=1.0)
+        mi = self.mat_idx(mat_key)
+        for v in res["verts"]:
+            lx = cx + v.co.x * rx
+            ly = cy + v.co.y * ry
+            lz = cz + v.co.z * rz
+            v.co = Vector(to_world(lx, ly, lz))
+        for v in res["verts"]:
+            for f in v.link_faces:
+                f.material_index = mi
+                f.smooth = True
 
     def horiz_cyl_x(self, x0, x1, cy, cz, r, mat_key, segs=12):
         pts0 = [self.bm.verts.new(to_world(x0, cy + r*math.cos(2*math.pi*i/segs), cz + r*math.sin(2*math.pi*i/segs))) for i in range(segs)]
@@ -832,11 +1099,13 @@ def build_exterior(M, coll):
     w_l2_wins = [(13.10, 14.75, 5.45, 7.15), (6.50, 8.15, 5.45, 7.15), (1.35, 2.95, 5.45, 7.15)]
     # L1 openings: steel service door (y=5.45..7.05, z=0..2.28), small horiz window (y=3.45..4.65, z=1.45..2.28), SW covered alcove opening (y=0.45..2.65, z=0..2.85)
     w_l1_ops = [(5.45, 7.05, 0.00, 2.28), (3.45, 4.65, 1.45, 2.28), (0.45, 2.65, 0.00, 2.85)]
-    # Split vertically around limestone water-table (0.88..1.04) and frieze (8.20..8.36) so ZERO coplanar overlap!
+    # Exterior limestone bands occupy strictly the outer veneer (depth 0.14m) with backing wall behind them -> ZERO drywall/limestone coplanars!
     add_wall_with_openings_y(ext, 0.00, 18.505, 0.00, WALL_T, 0.00, Z_WT_BOT, w_l1_ops, "brick", "drywall")
-    add_wall_with_openings_y(trim, 0.00, 18.505, -0.015, WALL_T, Z_WT_BOT, Z_WT_TOP, w_l1_ops, "limestone", "drywall")
+    add_wall_with_openings_y(trim, 0.00, 18.505, -0.015, 0.14, Z_WT_BOT, Z_WT_TOP, w_l1_ops, "limestone", "limestone")
+    add_wall_with_openings_y(ext, 0.00, 18.505, 0.15, WALL_T, Z_WT_BOT, Z_WT_TOP, w_l1_ops, "brick", "drywall")
     add_wall_with_openings_y(ext, 0.00, 18.505, 0.00, WALL_T, Z_WT_TOP, Z_FR_BOT, w_l1_ops + w_l2_wins, "brick", "drywall")
-    add_wall_with_openings_y(trim, 0.00, 18.505, -0.015, WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_y(trim, 0.00, 18.505, -0.015, 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_y(ext, 0.00, 18.505, 0.15, WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_y(ext, 0.00, 18.505, 0.00, WALL_T, Z_FR_TOP, Z_PARAPET_STD - 0.14, [], "brick", "brick")
     trim.box(-0.04, WALL_T + 0.03, -0.02, 18.525, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
 
@@ -876,30 +1145,31 @@ def build_exterior(M, coll):
     # --- B. NORTH FACADE ---
     # B1. NW recessed bay (lx=0.38..3.656, ly=18.505)
     add_wall_with_openings_x(ext, WALL_T, 3.656, 18.505, 18.505 - WALL_T, 0.00, Z_WT_BOT, [], "brick", "drywall")
-    add_wall_with_openings_x(trim, WALL_T, 3.656, 18.520, 18.505 - WALL_T, Z_WT_BOT, Z_WT_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, WALL_T, 3.656, 18.520, 18.505 - 0.14, Z_WT_BOT, Z_WT_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, WALL_T, 3.656, 18.505 - 0.15, 18.505 - WALL_T, Z_WT_BOT, Z_WT_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, WALL_T, 3.656, 18.505, 18.505 - WALL_T, Z_WT_TOP, Z_FR_BOT, [], "brick", "drywall")
-    add_wall_with_openings_x(trim, WALL_T, 3.656, 18.520, 18.505 - WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, WALL_T, 3.656, 18.520, 18.505 - 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, WALL_T, 3.656, 18.505 - 0.15, 18.505 - WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, WALL_T, 3.656, 18.505, 18.505 - WALL_T, Z_FR_TOP, Z_PARAPET_STD - 0.14, [], "brick", "brick")
-    trim.box(WALL_T, 3.656, 18.505 - WALL_T - 0.03, 18.545, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
+    trim.box(WALL_T + 0.03, 3.656 - 0.04, 18.505 - WALL_T - 0.03, 18.545, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
     # Red fire alarm bell & white FDC placard on NW recessed wall (sv_07, sv_08)
     roof.horiz_cyl_y(2.15, 18.51, 18.59, 4.75, 0.14, "fire_red", 14)
     roof.box(2.02, 2.28, 18.51, 18.54, 4.10, 4.38, "white_sign")
 
     # B2. NW Projecting Diaper-Brick Pier (lx=3.656..7.439, ly=18.505..19.114, raised parapet Z=9.36)
     def add_north_pier(x0, x1, y_back, y_front, z_par):
-        # Solid masonry pier projection with interior wall lining along y_back - WALL_T
         ext.box(x0, x1, y_back - WALL_T, y_front, 0.00, Z_WT_BOT, "brick", face_mats={"south": "drywall"})
-        trim.box(x0 - 0.015, x1 + 0.015, y_back - WALL_T, y_front + 0.015, Z_WT_BOT, Z_WT_TOP, "limestone", face_mats={"south": "drywall"})
+        trim.box(x0 - 0.015, x1 + 0.015, y_back - 0.02, y_front + 0.015, Z_WT_BOT, Z_WT_TOP, "limestone")
+        ext.box(x0, x1, y_back - WALL_T, y_back - 0.03, Z_WT_BOT, Z_WT_TOP, "brick", face_mats={"south": "drywall"})
         ext.box(x0, x1, y_back - WALL_T, y_front, Z_WT_TOP, Z_FR_BOT, "brick_diaper", face_mats={"south": "drywall"})
-        trim.box(x0 - 0.015, x1 + 0.015, y_back - WALL_T, y_front + 0.015, Z_FR_BOT, Z_FR_TOP, "limestone", face_mats={"south": "drywall"})
+        trim.box(x0 - 0.015, x1 + 0.015, y_back - 0.02, y_front + 0.015, Z_FR_BOT, Z_FR_TOP, "limestone")
+        ext.box(x0, x1, y_back - WALL_T, y_back - 0.03, Z_FR_BOT, Z_FR_TOP, "brick", face_mats={"south": "drywall"})
         ext.box(x0, x1, y_back - WALL_T, y_front, Z_FR_TOP, z_par - 0.14, "brick")
         trim.box(x0 - 0.04, x1 + 0.04, y_back - WALL_T - 0.03, y_front + 0.04, z_par - 0.14, z_par, "limestone")
 
     add_north_pier(3.656, 7.439, 18.505, 19.114, Z_PARAPET_HIGH)
 
     # B3. Central North Recessed Bay (lx=7.439..22.326, ly=18.505)
-    # Level 1 recessed continuous 14-bay ribbon curtain wall: x=7.80..21.96, z=0.96..3.26, recessed 0.42m!
-    # Level 2: EXACTLY 3 evenly spaced square 2x2 windows (sv_04, sv_05, sv_06, sv_07)
     n_l2_wins = [
         (9.35, 11.00, 5.45, 7.15),
         (14.05, 15.70, 5.45, 7.15),
@@ -907,11 +1177,11 @@ def build_exterior(M, coll):
     ]
     n_l1_rib = [(7.80, 21.96, 0.96, 3.26)]
     add_wall_with_openings_x(ext, 7.439, 22.326, 18.505, 18.505 - WALL_T, 0.00, 0.96, [], "brick", "drywall")
-    # Dark steel lintel & recessed wall above L1 ribbon
     add_wall_with_openings_x(ext, 7.439, 22.326, 18.505, 18.505 - WALL_T, 0.96, Z_FR_BOT, n_l1_rib + n_l2_wins, "brick", "drywall")
-    add_wall_with_openings_x(trim, 7.439, 22.326, 18.520, 18.505 - WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, 7.439 + 0.02, 22.326 - 0.02, 18.520, 18.505 - 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, 7.439, 22.326, 18.505 - 0.15, 18.505 - WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, 7.439, 22.326, 18.505, 18.505 - WALL_T, Z_FR_TOP, Z_PARAPET_STD - 0.14, [], "brick", "brick")
-    trim.box(7.439, 22.326, 18.505 - WALL_T - 0.03, 18.545, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
+    trim.box(7.439 + 0.04, 22.326 - 0.04, 18.505 - WALL_T - 0.03, 18.545, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
 
     # Recessed 14-bay x 3-tier North Level 1 Ribbon Curtain Wall (recessed behind brick soffit, zero coplanar)
     rx0, rx1, rz0, rz1 = 7.80, 21.96, 0.96, 3.26
@@ -963,8 +1233,8 @@ def build_exterior(M, coll):
     for x0, x1, z0, z1 in n_l2_wins:
         add_2x2_window_north(glz, x0, x1, 18.505, 18.505 - WALL_T, z0, z1)
 
-    # B4. NE Projecting Diaper-Brick Pier (lx=22.326..27.167, ly=18.505..19.138, raised parapet)
-    add_north_pier(22.326, 27.167, 18.505, 19.138, Z_PARAPET_HIGH)
+    # B4. NE Projecting Diaper-Brick Pier (lx=22.326..27.167, ly=18.505..19.138, raised parapet +8mm cap -> zero miter Z-fighting!)
+    add_north_pier(22.326, 27.167, 18.505, 19.138, Z_PARAPET_HIGH + 0.008)
 
     # --- C. SWEEPING CURVED EAST BRICK WALL + RECESSED MAIN ENTRY + NE GLASS STAIR TOWER ---
     # C1. Upper curved arc behind the NE glass stair tower: ang 43.29 deg (v06) -> 24.03 deg (v10)
@@ -980,10 +1250,10 @@ def build_exterior(M, coll):
     ext.curved_wall_shell(pts_v06_v08_out, pts_v06_v08_in, Z_FR_TOP, Z_PARAPET_HIGH - 0.14, "brick", "brick")
     trim.curved_wall_shell([arc_pt(43.29 + (39.10 - 43.29) * k / 4.0, 0.04) for k in range(5)], [arc_pt(43.29 + (39.10 - 43.29) * k / 4.0, -WALL_T - 0.03) for k in range(5)], Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone", "limestone")
 
-    # Curved brick spandrel/parapet bridging behind top of NE glass stair tower (ang 39.10 -> 24.03, Z = 8.45..Z_PARAPET_HIGH)
+    # Curved brick parapet bridging STRICTLY ABOVE the NE glass stair tower roof (Z=8.85..Z_PARAPET_HIGH -> zero brick jutting inside tower glass!)
     pts_top_out = [arc_pt(39.10 + (24.03 - 39.10) * k / 8.0, 0.0) for k in range(9)]
     pts_top_in  = [arc_pt(39.10 + (24.03 - 39.10) * k / 8.0, -WALL_T) for k in range(9)]
-    ext.curved_wall_shell(pts_top_out, pts_top_in, Z_ROOF - 0.25, Z_PARAPET_HIGH - 0.14, "brick", "brick")
+    ext.curved_wall_shell(pts_top_out, pts_top_in, Z_TOWER_ROOF, Z_PARAPET_HIGH - 0.14, "brick", "brick")
     trim.curved_wall_shell([arc_pt(39.10 + (24.03 - 39.10) * k / 8.0, 0.04) for k in range(9)], [arc_pt(39.10 + (24.03 - 39.10) * k / 8.0, -WALL_T - 0.03) for k in range(9)], Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone", "limestone")
 
     # C2. Main Curved East Diaper-Brick Facade (SEAMLESS continuous upper sweep from ang=24.03 to -1.10!)
@@ -1048,8 +1318,9 @@ def build_exterior(M, coll):
         glz.box(x_entry - 0.01, x_entry + 0.01, ya, yb, 2.30, 2.84, "glass_tower")
     for ya, yb in [(11.14, 11.87), (11.95, 12.64)]:
         glz.box(x_entry - 0.01, x_entry + 0.01, ya, yb, 0.12, 2.22, "glass_tower")
-    # Small white "Telecommunications Building" nameplate strip on north sidelight (sv_01, sv_02)
-    glz.box(x_entry + 0.015, x_entry + 0.025, 11.24, 11.80, 1.98, 2.08, "white_sign")
+    # Crisp packed "Telecommunications Building" nameplate on north entry sidelight (sv_01, sv_02)
+    glz.box(x_entry + 0.012, x_entry + 0.022, 11.18, 11.86, 1.94, 2.11, "bronze_frame")
+    glz.uv_quad((x_entry + 0.024, 11.19, 1.95), (x_entry + 0.024, 11.85, 1.95), (x_entry + 0.024, 11.85, 2.10), (x_entry + 0.024, 11.19, 2.10), "entry_sign")
 
     # C4. ICONIC NE GLASS CURTAIN-WALL STAIR TOWER (v08->v09->v10: lx=28.27..31.42, ly=12.72..17.87, Z=0.0..8.85)
     # East face: 5 bays wide (ly=12.72..17.87 = 5.15 m) x 9 vertical glass tiers!
@@ -1059,9 +1330,11 @@ def build_exterior(M, coll):
     tz_base, tz_top = 0.06, 8.68
     n_tiers = 9
     tier_h = (tz_top - tz_base) / n_tiers
-    # Dark bronze base plinth & top fascia cap of glass tower
+    # Dark bronze base plinth & solid opaque top roof/ceiling deck of glass tower (sealing top cleanly!)
     glz.box(tx0, tx1, ty0, ty1, 0.00, tz_base, "bronze_frame", face_mats={"top": "terrazzo"})
-    glz.box(tx0 - 0.02, tx1 + 0.06, ty0 - 0.02, ty1 + 0.06, tz_top, Z_TOWER_ROOF, "bronze_frame", face_mats={"top": "roof_dark"})
+    glz.box(tx0 - 0.02, tx1 + 0.06, ty0 - 0.02, ty1 + 0.06, tz_top, Z_TOWER_ROOF, "bronze_frame", face_mats={"top": "roof_dark", "bottom": "drywall"})
+    # Interior ceiling soffit bridging from curved stair-tower back wall out to glass frame (clean 15mm clear of tz_top!)
+    glz.box(27.58, tx1 - 0.12, ty0 + 0.02, ty1 - 0.12, tz_top - 0.055, tz_top - 0.015, "drywall")
     # Corner structural steel/bronze column at NE corner (tx1, ty1)
     glz.box(tx1 - 0.14, tx1 + 0.04, ty1 - 0.14, ty1 + 0.04, 0.00, tz_top, "bronze_frame")
     # East curtain wall (5 bays x 9 tiers) - zero coplanar mullion overlaps
@@ -1113,27 +1386,28 @@ def build_exterior(M, coll):
 
     # --- D. SOUTH FACADE ---
     # D1. SE Projecting Red-Brick Bay (lx=29.281..33.44, ly=-0.966, projecting 1.042m south)
-    # Houses 2 stacked square 2x2 windows (sv_11, sv_13, sv_14): L1 & L2!
     se_wins = [(30.52, 32.16, 1.45, 3.10), (30.52, 32.16, 5.45, 7.15)]
     add_wall_with_openings_x(ext, 29.281, x_se_e - WALL_T, -0.966, -0.966 + WALL_T, 0.00, Z_WT_BOT, [], "brick", "drywall")
-    add_wall_with_openings_x(trim, 29.281, x_se_e - WALL_T, -0.981, -0.966 + WALL_T, Z_WT_BOT, Z_WT_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, 29.281, x_se_e - WALL_T, -0.981, -0.966 + 0.14, Z_WT_BOT, Z_WT_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, 29.281, x_se_e - WALL_T, -0.966 + 0.15, -0.966 + WALL_T, Z_WT_BOT, Z_WT_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, 29.281, x_se_e - WALL_T, -0.966, -0.966 + WALL_T, Z_WT_TOP, Z_FR_BOT, se_wins, "brick_diaper", "drywall")
-    add_wall_with_openings_x(trim, 29.281, x_se_e - WALL_T, -0.981, -0.966 + WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, 29.281, x_se_e - WALL_T, -0.981, -0.966 + 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, 29.281, x_se_e - WALL_T, -0.966 + 0.15, -0.966 + WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, 29.281, x_se_e - WALL_T, -0.966, -0.966 + WALL_T, Z_FR_TOP, Z_PARAPET_HIGH - 0.14, [], "brick", "brick")
     trim.box(29.241, x_se_e - WALL_T, -1.006, -0.966 + WALL_T + 0.03, Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone")
     # West cheek return of SE projecting brick bay (lx=29.281..29.661, ly=-0.966..0.456)
     add_wall_with_openings_y(ext, -0.966 + WALL_T, 0.076 + WALL_T, 29.281, 29.281 + WALL_T, 0.00, Z_WT_BOT, [], "brick", "drywall")
-    add_wall_with_openings_y(trim, -0.966 + WALL_T, 0.076 + WALL_T, 29.266, 29.281 + WALL_T, Z_WT_BOT, Z_WT_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_y(trim, -0.966 + WALL_T, 0.076 + 0.14, 29.266, 29.281 + 0.14, Z_WT_BOT, Z_WT_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_y(ext, -0.966 + WALL_T, 0.076 + WALL_T, 29.281 + 0.15, 29.281 + WALL_T, Z_WT_BOT, Z_WT_TOP, [], "brick", "drywall")
     add_wall_with_openings_y(ext, -0.966 + WALL_T, 0.076 + WALL_T, 29.281, 29.281 + WALL_T, Z_WT_TOP, Z_FR_BOT, [], "brick", "drywall")
-    add_wall_with_openings_y(trim, -0.966 + WALL_T, 0.076 + WALL_T, 29.266, 29.281 + WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_y(trim, -0.966 + WALL_T, 0.076 + 0.14, 29.266, 29.281 + 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_y(ext, -0.966 + WALL_T, 0.076 + WALL_T, 29.281 + 0.15, 29.281 + WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_y(ext, -0.966 + WALL_T, 0.076 + WALL_T, 29.281, 29.281 + WALL_T, Z_FR_TOP, Z_PARAPET_HIGH - 0.14, [], "brick", "brick")
-    trim.box(29.241, 29.281 + WALL_T + 0.03, -0.966 + WALL_T, 0.076 + WALL_T + 0.03, Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone")
-    # SE stacked 2x2 windows
+    trim.box(29.241, 29.281 + WALL_T + 0.03, -0.966 + WALL_T, 0.076 + WALL_T - 0.02, Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone")
     for x0, x1, z0, z1 in se_wins:
         add_2x2_window_south(glz, x0, x1, -0.966, -0.966 + WALL_T, z0, z1)
 
     # D2. CENTRAL SOUTH CREAM PRECAST HORIZONTALLY-RIBBED EXPANSION WALL (lx=3.540..29.281, ly=0.076)
-    # 100% photo-verified in sv_12, sv_13, sv_14, sv_18: 10 horizontal cream courses separated by 9 dark recessed reveal grooves, ZERO windows!
     n_courses = 10
     z_top_s = Z_PARAPET_STD - 0.12
     ch = z_top_s / n_courses
@@ -1143,61 +1417,74 @@ def build_exterior(M, coll):
         zb = (c + 1) * ch - (rev_h * 0.5 if c < n_courses - 1 else 0.0)
         ext.box(3.540, 29.281, 0.076, 0.076 + WALL_T, za, zb, "precast_south", face_mats={"north": "drywall_vault"})
         if c < n_courses - 1:
-            # Recessed dark reveal strip cleanly recessed 0.035m inward (zero Z-fighting!)
             ext.box(3.540, 29.281, 0.076 + 0.035, 0.076 + WALL_T, zb, zb + rev_h, "precast_reveal", face_mats={"north": "drywall_vault"})
-    # Buff metal/limestone coping cap along top of south expansion wall
-    trim.box(3.540, 29.281, 0.04, 0.076 + WALL_T + 0.03, z_top_s, Z_PARAPET_STD, "limestone")
+    # Coping cap inset 20mm clear of interior drywall plane (ZERO Vault_Wall vs Limestone coplanar!)
+    trim.box(3.540 + 0.02, 29.281 - 0.04, 0.04, 0.076 + WALL_T - 0.02, z_top_s, Z_PARAPET_STD, "limestone")
 
     # D3. SW Red-Brick Corner Return (lx=0.38..3.540, ly=0.000)
     add_wall_with_openings_x(ext, WALL_T, 3.540, 0.000, WALL_T, 0.00, Z_WT_BOT, [], "brick", "drywall")
-    add_wall_with_openings_x(trim, WALL_T, 3.540, -0.015, WALL_T, Z_WT_BOT, Z_WT_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, WALL_T, 3.540, -0.015, 0.14, Z_WT_BOT, Z_WT_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, WALL_T, 3.540, 0.15, WALL_T, Z_WT_BOT, Z_WT_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, WALL_T, 3.540, 0.000, WALL_T, Z_WT_TOP, Z_FR_BOT, [], "brick", "drywall")
-    add_wall_with_openings_x(trim, WALL_T, 3.540, -0.015, WALL_T, Z_FR_BOT, Z_FR_TOP, [], "limestone", "drywall")
+    add_wall_with_openings_x(trim, WALL_T, 3.540, -0.015, 0.14, Z_FR_BOT, Z_FR_TOP, [], "limestone", "limestone")
+    add_wall_with_openings_x(ext, WALL_T, 3.540, 0.15, WALL_T, Z_FR_BOT, Z_FR_TOP, [], "brick", "drywall")
     add_wall_with_openings_x(ext, WALL_T, 3.540, 0.000, WALL_T, Z_FR_TOP, Z_PARAPET_STD - 0.14, [], "brick", "brick")
-    trim.box(WALL_T, 3.540, -0.04, WALL_T + 0.03, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
+    trim.box(WALL_T + 0.03, 3.540 - 0.02, -0.04, WALL_T - 0.02, Z_PARAPET_STD - 0.14, Z_PARAPET_STD, "limestone")
 
     # --- E. MAIN ROOF DECK (Z_ROOF=8.69, bright off-white TPO membrane matching indiana_current_ortho_tel.jpg) ---
     # Build exact inner roof deck polygon inset by WALL_T inside the exterior parapet walls
     roof_poly = [
-        (WALL_T, WALL_T),
-        (3.540, WALL_T),
-        (3.540, 0.076 + WALL_T),
-        (29.281 + WALL_T, 0.076 + WALL_T),
-        (29.281 + WALL_T, -0.966 + WALL_T),
-        (x_se_e - WALL_T, -0.966 + WALL_T),
-        (x_se_e - WALL_T, 2.91),
+        (WALL_T + 0.012, WALL_T + 0.012),
+        (3.540, WALL_T + 0.012),
+        (3.540, 0.076 + WALL_T + 0.012),
+        (29.281 + WALL_T + 0.012, 0.076 + WALL_T + 0.012),
+        (29.281 + WALL_T + 0.012, -0.966 + WALL_T + 0.012),
+        (x_se_e - WALL_T - 0.012, -0.966 + WALL_T + 0.012),
+        (x_se_e - WALL_T - 0.012, 2.91),
     ]
     for k in range(1, 20):
         ang = -1.10 + (43.29 - (-1.10)) * k / 20.0
-        roof_poly.append(arc_pt(ang, -WALL_T))
+        roof_poly.append(arc_pt(ang, -WALL_T - 0.012))
     roof_poly.extend([
-        (27.167, 19.138 - WALL_T + 0.06),
-        (22.332, 19.138 - WALL_T),
-        (22.332, 18.505 - WALL_T - 0.006),
-        (7.433, 18.505 - WALL_T - 0.006),
-        (7.433, 19.114 - WALL_T - 0.006),
-        (3.662, 19.114 - WALL_T - 0.006),
-        (3.662, 18.505 - WALL_T - 0.006),
-        (WALL_T + 0.006, 18.505 - WALL_T - 0.006),
+        (27.167, 19.138 - WALL_T + 0.04),
+        (22.338, 19.138 - WALL_T - 0.012),
+        (22.338, 18.505 - WALL_T - 0.012),
+        (7.427, 18.505 - WALL_T - 0.012),
+        (7.427, 19.114 - WALL_T - 0.012),
+        (3.668, 19.114 - WALL_T - 0.012),
+        (3.668, 18.505 - WALL_T - 0.012),
+        (WALL_T + 0.012, 18.505 - WALL_T - 0.012),
     ])
     roof.prism_poly(roof_poly, Z_ROOF - 0.30, Z_ROOF, "tpo_roof", mat_top="tpo_roof", mat_bot="drywall")
-    # Small corner coping cap sealing NE pier-to-curve junction cleanly
-    trim.box(27.05, 27.32, 18.70, 19.18, Z_PARAPET_HIGH - 0.14, Z_PARAPET_HIGH, "limestone")
+    # Small corner coping cap + roof filler sealing NE pier-to-curve junction cleanly (8mm below Z_PARAPET_HIGH -> zero coping Z-fighting!)
+    trim.box(26.95, 27.36, 18.62, 19.18, Z_PARAPET_HIGH - 0.148, Z_PARAPET_HIGH - 0.008, "limestone")
+    roof.box(26.80, 27.32, 18.40, 18.92, Z_ROOF - 0.28, Z_ROOF - 0.012, "tpo_roof")
 
-    # --- F. ROOFTOP MECHANICAL EQUIPMENT (Exact layout from indiana_current_ortho_tel.jpg!) ---
+    # --- F. ROOFTOP MECHANICAL EQUIPMENT (Detailed 3-fan RTUs w/ dark wells, blades, grilles & side louvers!) ---
     def add_3fan_rtu(cx, cy, sx=3.20, sy=1.75, h=1.35):
-        # Curb
+        zt = Z_ROOF + 0.25 + h
+        # Curb + Main sheet-metal cabinet
         roof.box(cx - sx/2 + 0.10, cx + sx/2 - 0.10, cy - sy/2 + 0.10, cy + sy/2 - 0.10, Z_ROOF, Z_ROOF + 0.25, "rtu_louver")
-        # Main cabinet
-        roof.box(cx - sx/2, cx + sx/2, cy - sy/2, cy + sy/2, Z_ROOF + 0.25, Z_ROOF + 0.25 + h, "rtu_metal")
-        # Louvered side panels (offset 0.015m to avoid Z-fighting)
-        roof.box(cx - sx/2 + 0.22, cx + sx/2 - 0.22, cy - sy/2 - 0.02, cy - sy/2, Z_ROOF + 0.42, Z_ROOF + 0.10 + h, "rtu_louver")
-        roof.box(cx - sx/2 + 0.22, cx + sx/2 - 0.22, cy + sy/2, cy + sy/2 + 0.02, Z_ROOF + 0.42, Z_ROOF + 0.10 + h, "rtu_louver")
-        # 3 top circular condenser fan shrouds
+        roof.box(cx - sx/2, cx + sx/2, cy - sy/2, cy + sy/2, Z_ROOF + 0.25, zt, "rtu_metal")
+        # Multi-slat side louvers (offset cleanly outside cabinet face)
+        for sgn in (-1, 1):
+            yl = cy + sgn * (sy/2 + 0.015)
+            roof.box(cx - sx/2 + 0.20, cx + sx/2 - 0.20, yl - 0.012, yl + 0.012, Z_ROOF + 0.42, zt - 0.14, "rtu_louver")
+            for sl in range(6):
+                zsl = Z_ROOF + 0.48 + sl * ((h - 0.36) / 6.0)
+                roof.box(cx - sx/2 + 0.22, cx + sx/2 - 0.22, yl - 0.022, yl + 0.022, zsl, zsl + 0.025, "galv_steel")
+        # 3 top recessed dark fan wells + hub + 4 angled fan blades + concentric guard grille!
         for fi in (-1, 0, 1):
             fx = cx + fi * (sx * 0.29)
-            roof.cylinder(fx, cy, Z_ROOF + 0.25 + h, Z_ROOF + 0.25 + h + 0.18, 0.38, "rtu_louver", 14)
-            roof.cylinder(fx, cy, Z_ROOF + 0.25 + h + 0.18, Z_ROOF + 0.25 + h + 0.22, 0.41, "galv_steel", 14)
+            roof.cylinder(fx, cy, zt, zt + 0.18, 0.40, "galv_steel", 18, smooth_sides=True)
+            roof.cylinder(fx, cy, zt + 0.04, zt + 0.185, 0.35, "rack_black", 18) # dark recessed fan well
+            roof.cylinder(fx, cy, zt + 0.170, zt + 0.214, 0.07, "stainless", 10)  # motor hub (cleanly offset from blades)
+            # 4 fan blades inside shroud
+            roof.box(fx - 0.32, fx + 0.32, cy - 0.045, cy + 0.045, zt + 0.188, zt + 0.205, "rtu_metal")
+            roof.box(fx - 0.045, fx + 0.045, cy - 0.32, cy + 0.32, zt + 0.192, zt + 0.208, "rtu_metal")
+            # Cross grille guard bars on top of shroud
+            roof.box(fx - 0.39, fx + 0.39, cy - 0.012, cy + 0.012, zt + 0.215, zt + 0.230, "galv_steel")
+            roof.box(fx - 0.012, fx + 0.012, cy - 0.39, cy + 0.39, zt + 0.218, zt + 0.233, "galv_steel")
 
     # East column of 4 units (X ≈ 23.5..24.5 in local coords = -273.5 campus X)
     add_3fan_rtu(23.8, 16.0, sx=3.3, sy=1.8, h=1.45)  # Northmost 3-fan RTU
@@ -1302,67 +1589,142 @@ def add_door_opening_y(mb, y0, y1, x_mid, z_floor, wall_t=0.14, mat_wall="drywal
         mb.box(x_mid - 0.065, x_mid + 0.065, db - 0.18, db - 0.08, z_floor + 0.96, z_floor + 0.99, "stainless")
 
 def add_troffer_grid(mb, xs, ys, z_ceil, diffusers=None):
-    """Framed 2x2 LED troffers & 4-way HVAC diffusers anchored cleanly to the ACT ceiling."""
+    """Framed 2x2 LED troffers & 4-way HVAC diffusers anchored cleanly to the ACT ceiling (zero SAT overlaps!)."""
     for cx in xs:
         for cy in ys:
-            mb.box(cx - 0.31, cx + 0.31, cy - 0.31, cy + 0.31, z_ceil - 0.022, z_ceil, "stainless")
-            mb.box(cx - 0.27, cx + 0.27, cy - 0.27, cy + 0.27, z_ceil - 0.026, z_ceil - 0.022, "led_troffer")
+            mb.box(cx - 0.31, cx + 0.31, cy - 0.31, cy + 0.31, z_ceil - 0.024, z_ceil - 0.006, "stainless", face_mats={"top": None})
+            mb.box(cx - 0.27, cx + 0.27, cy - 0.27, cy + 0.27, z_ceil - 0.032, z_ceil - 0.025, "led_troffer", face_mats={"top": None})
     for dx, dy in (diffusers or []):
-        mb.box(dx - 0.28, dx + 0.28, dy - 0.28, dy + 0.28, z_ceil - 0.018, z_ceil, "white_sign")
-        mb.box(dx - 0.20, dx + 0.20, dy - 0.20, dy + 0.20, z_ceil - 0.024, z_ceil - 0.018, "rtu_louver")
-        mb.box(dx - 0.12, dx + 0.12, dy - 0.12, dy + 0.12, z_ceil - 0.028, z_ceil - 0.024, "white_sign")
+        mb.box(dx - 0.28, dx + 0.28, dy - 0.28, dy + 0.28, z_ceil - 0.018, z_ceil - 0.006, "white_sign", face_mats={"top": None})
+        mb.box(dx - 0.20, dx + 0.20, dy - 0.20, dy + 0.20, z_ceil - 0.028, z_ceil - 0.019, "rtu_louver", face_mats={"top": None})
+        mb.box(dx - 0.12, dx + 0.12, dy - 0.12, dy + 0.12, z_ceil - 0.036, z_ceil - 0.029, "white_sign", face_mats={"top": None})
 
 def add_swivel_chair(mb, cx, cy, z_fl, facing="N", mat_seat="fabric_chair"):
-    """Contoured 5-star ergonomic office/executive swivel chair (clean non-overlapping 5-star hub)."""
-    # Central pneumatic column & 5-sided wheel hub
-    mb.cylinder(cx, cy, z_fl + 0.055, z_fl + 0.43, 0.028, "rack_black", 10)
-    mb.cylinder(cx, cy, z_fl + 0.042, z_fl + 0.082, 0.052, "rack_black", 10)
+    """Sculpted ergonomic 5-star task/executive swivel chair: connected radial legs, beveled seat & curved lumbar backrest."""
+    # Pneumatic cylinder + central hub
+    mb.cylinder(cx, cy, z_fl + 0.08, z_fl + 0.43, 0.026, "rack_black", 12, smooth_sides=True)
+    mb.cylinder(cx, cy, z_fl + 0.065, z_fl + 0.11, 0.050, "stainless", 12, smooth_sides=True)
+    # 5 connected sloped aluminum caster arms + hooded casters (zero floating dots!)
     for k in range(5):
         ang = math.radians(k * 72 + 18)
         ca, sa = math.cos(ang), math.sin(ang)
-        # Clean non-overlapping radial spoke starting at r=0.055 out to r=0.28
-        sx, sy = cx + 0.165 * ca, cy + 0.165 * sa
-        ex, ey = cx + 0.275 * ca, cy + 0.275 * sa
-        mb.cylinder(sx, sy, z_fl + 0.048, z_fl + 0.072, 0.022, "rack_black", 6)
-        mb.cylinder(ex, ey, z_fl + 0.005, z_fl + 0.055, 0.024, "rack_black", 8)
-    # Contoured seat cushion
-    mb.box(cx - 0.24, cx + 0.24, cy - 0.23, cy + 0.23, z_fl + 0.43, z_fl + 0.49, mat_seat)
-    # Armrests & contoured mesh backrest oriented by facing ('N','S','E','W')
-    if facing == "N":
-        mb.box(cx - 0.22, cx + 0.22, cy - 0.24, cy - 0.18, z_fl + 0.50, z_fl + 0.98, mat_seat)
-        mb.box(cx - 0.26, cx - 0.22, cy - 0.18, cy + 0.14, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        mb.box(cx + 0.22, cx + 0.26, cy - 0.18, cy + 0.14, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        for sx in (cx - 0.24, cx + 0.24):
-            mb.box(sx - 0.018, sx + 0.018, cy - 0.04, cy + 0.04, z_fl + 0.48, z_fl + 0.62, "rack_black")
-    elif facing == "S":
-        mb.box(cx - 0.22, cx + 0.22, cy + 0.18, cy + 0.24, z_fl + 0.50, z_fl + 0.98, mat_seat)
-        mb.box(cx - 0.26, cx - 0.22, cy - 0.14, cy + 0.18, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        mb.box(cx + 0.22, cx + 0.26, cy - 0.14, cy + 0.18, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        for sx in (cx - 0.24, cx + 0.24):
-            mb.box(sx - 0.018, sx + 0.018, cy - 0.04, cy + 0.04, z_fl + 0.48, z_fl + 0.62, "rack_black")
-    elif facing == "E":
-        mb.box(cx - 0.24, cx - 0.18, cy - 0.22, cy + 0.22, z_fl + 0.50, z_fl + 0.98, mat_seat)
-        mb.box(cx - 0.18, cx + 0.14, cy - 0.26, cy - 0.22, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        mb.box(cx - 0.18, cx + 0.14, cy + 0.22, cy + 0.26, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        for sy in (cy - 0.24, cy + 0.24):
-            mb.box(cx - 0.04, cx + 0.04, sy - 0.018, sy + 0.018, z_fl + 0.48, z_fl + 0.62, "rack_black")
-    else: # W
-        mb.box(cx + 0.18, cx + 0.24, cy - 0.22, cy + 0.22, z_fl + 0.50, z_fl + 0.98, mat_seat)
-        mb.box(cx - 0.14, cx + 0.18, cy - 0.26, cy - 0.22, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        mb.box(cx - 0.14, cx + 0.18, cy + 0.22, cy + 0.26, z_fl + 0.62, z_fl + 0.66, "rack_black")
-        for sy in (cy - 0.24, cy + 0.24):
-            mb.box(cx - 0.04, cx + 0.04, sy - 0.018, sy + 0.018, z_fl + 0.48, z_fl + 0.62, "rack_black")
+        px, py = -sa * 0.016, ca * 0.016
+        r0, r1 = 0.042, 0.275
+        p0a = (cx + r0*ca - px, cy + r0*sa - py)
+        p0b = (cx + r0*ca + px, cy + r0*sa + py)
+        p1b = (cx + r1*ca + px*0.8, cy + r1*sa + py*0.8)
+        p1a = (cx + r1*ca - px*0.8, cy + r1*sa - py*0.8)
+        # Sloped arm quad-prism from hub (z+0.075..0.10) down to caster top (z+0.052..0.076)
+        pts = [
+            to_world(*p0a, z_fl + 0.075), to_world(*p0b, z_fl + 0.075),
+            to_world(*p1b, z_fl + 0.052), to_world(*p1a, z_fl + 0.052),
+            to_world(*p0a, z_fl + 0.102), to_world(*p0b, z_fl + 0.102),
+            to_world(*p1b, z_fl + 0.076), to_world(*p1a, z_fl + 0.076),
+        ]
+        vs = [mb.bm.verts.new(p) for p in pts]
+        mi = mb.mat_idx("stainless")
+        for idxs in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(2,3,7,6),(3,0,4,7),(1,2,6,5)]:
+            try:
+                f = mb.bm.faces.new([vs[i] for i in idxs]); f.material_index = mi
+            except ValueError:
+                pass
+        ex, ey = cx + r1 * ca, cy + r1 * sa
+        mb.cylinder(ex, ey, z_fl + 0.004, z_fl + 0.056, 0.025, "rack_black", 10, smooth_sides=True)
+
+    # Rotate local chair coords (u = right, v = forward) by facing
+    rot = {"N": (1, 0, 0, 1), "S": (-1, 0, 0, -1), "E": (0, 1, -1, 0), "W": (0, -1, 1, 0)}[facing]
+    def loc_box(u0, u1, v0, v1, za, zb, mk):
+        # Transform local (u, v) -> building (lx, ly)
+        xs = [cx + rot[0]*u + rot[1]*v for u in (u0, u1) for v in (v0, v1)]
+        ys = [cy + rot[2]*u + rot[3]*v for u in (u0, u1) for v in (v0, v1)]
+        mb.box(min(xs), max(xs), min(ys), max(ys), z_fl + za, z_fl + zb, mk)
+
+    # Under-seat tilt mechanism + contoured waterfall seat cushion (2-layer beveled profile)
+    loc_box(-0.14, 0.14, -0.14, 0.12, 0.39, 0.43, "rack_black")
+    loc_box(-0.235, 0.235, -0.22, 0.22, 0.43, 0.482, mat_seat)
+    loc_box(-0.215, 0.215, -0.20, 0.235, 0.478, 0.498, mat_seat)
+    # Curved rear support spine connecting under-seat to curved ergonomic lumbar backrest
+    loc_box(-0.045, 0.045, -0.26, -0.10, 0.40, 0.44, "stainless")
+    loc_box(-0.040, 0.040, -0.275, -0.235, 0.43, 0.72, "stainless")
+    # 4-segment contoured curved ergonomic backrest (reclined lumbar curve + upper thoracic support!)
+    tiers = [
+        (-0.22, -0.175, 0.50, 0.62, 0.225),
+        (-0.245, -0.20, 0.62, 0.75, 0.220),
+        (-0.265, -0.22, 0.75, 0.88, 0.210),
+        (-0.275, -0.23, 0.88, 0.99, 0.190),
+    ]
+    for v0, v1, za, zb, hw in tiers:
+        loc_box(-hw, hw, v0, v1, za, zb, mat_seat)
+        # Sleek side backrest frame rails
+        loc_box(-hw - 0.018, -hw, v0 + 0.005, v1 - 0.005, za, zb, "rack_black")
+        loc_box(hw, hw + 0.018, v0 + 0.005, v1 - 0.005, za, zb, "rack_black")
+    # Contoured T-armrests with curved vertical stem + soft top pad
+    for sgn in (-1, 1):
+        u_st = sgn * 0.255
+        loc_box(u_st - 0.015, u_st + 0.015, -0.05, 0.03, 0.45, 0.635, "rack_black")
+        loc_box(u_st - 0.026, u_st + 0.026, -0.15, 0.15, 0.635, 0.668, mat_seat)
+
+def add_cafe_chair(mb, cx, cy, z_fl, facing="E"):
+    """Sleek bentwood & dark-steel café bistro chair for L2 Break Lounge."""
+    rot = {"N": (1, 0, 0, 1), "S": (-1, 0, 0, -1), "E": (0, 1, -1, 0), "W": (0, -1, 1, 0)}[facing]
+    def loc_pt(u, v): return (cx + rot[0]*u + rot[1]*v, cy + rot[2]*u + rot[3]*v)
+    def loc_box(u0, u1, v0, v1, za, zb, mk):
+        xs = [cx + rot[0]*u + rot[1]*v for u in (u0, u1) for v in (v0, v1)]
+        ys = [cy + rot[2]*u + rot[3]*v for u in (u0, u1) for v in (v0, v1)]
+        mb.box(min(xs), max(xs), min(ys), max(ys), z_fl + za, z_fl + zb, mk)
+    # 4 tapered steel legs
+    for lu in (-0.18, 0.18):
+        for lv in (-0.18, 0.18):
+            lx, ly = loc_pt(lu, lv)
+            mb.cylinder(lx, ly, z_fl + 0.004, z_fl + 0.45, 0.014, "rack_black", 8, smooth_sides=True)
+    # Rounded oak seat shell + dark seat pad
+    mb.cylinder(cx, cy, z_fl + 0.44, z_fl + 0.475, 0.215, "wood_oak", 18, smooth_sides=True)
+    mb.cylinder(cx, cy, z_fl + 0.475, z_fl + 0.495, 0.195, "fabric_chair", 18, smooth_sides=True)
+    # Curved backrest uprights + sculpted oak lumbar shell
+    for lu in (-0.14, 0.14):
+        lx, ly = loc_pt(lu, -0.19)
+        mb.cylinder(lx, ly, z_fl + 0.45, z_fl + 0.80, 0.013, "rack_black", 8, smooth_sides=True)
+    loc_box(-0.20, 0.20, -0.22, -0.185, 0.66, 0.84, "wood_oak")
+
+def add_potted_plant(mb, cx, cy, z_fl, scale=1.0):
+    """Refined multi-stem indoor potted ficus/dracaena plant in ceramic planter with rim & natural layered foliage."""
+    r_pot = 0.21 * scale
+    h_pot = 0.42 * scale
+    mb.cylinder(cx, cy, z_fl + 0.004, z_fl + h_pot, r_pot, "planter_pot", 18, smooth_sides=True)
+    mb.cylinder(cx, cy, z_fl + h_pot - 0.035, z_fl + h_pot + 0.005, r_pot * 1.04, "planter_pot", 18, smooth_sides=True)
+    mb.cylinder(cx, cy, z_fl + h_pot - 0.025, z_fl + h_pot + 0.010, r_pot * 0.88, "wood_walnut", 16) # dark soil
+    # 3 slender branching woody stems
+    for dx_s, dy_s, h_s in [(0.0, 0.0, 0.56), (0.06, 0.04, 0.44), (-0.06, -0.04, 0.48)]:
+        mb.cylinder(cx + dx_s*scale, cy + dy_s*scale, z_fl + h_pot, z_fl + h_pot + h_s*scale, 0.015*scale, "wood_walnut", 8, smooth_sides=True)
+    # 13 varied organic foliage tufts creating an airy layered botanical crown
+    lobes = [
+        ( 0.00,  0.00, 0.72, 0.16, 0.16, 0.11),
+        ( 0.14,  0.09, 0.56, 0.15, 0.12, 0.09),
+        (-0.14,  0.11, 0.58, 0.14, 0.15, 0.09),
+        ( 0.13, -0.13, 0.53, 0.14, 0.13, 0.09),
+        (-0.15, -0.10, 0.54, 0.15, 0.12, 0.09),
+        ( 0.18, -0.01, 0.66, 0.13, 0.14, 0.08),
+        (-0.17,  0.02, 0.68, 0.13, 0.14, 0.08),
+        ( 0.02,  0.17, 0.67, 0.14, 0.13, 0.08),
+        (-0.02, -0.17, 0.64, 0.14, 0.13, 0.08),
+        ( 0.09,  0.10, 0.80, 0.13, 0.12, 0.09),
+        (-0.10, -0.08, 0.81, 0.13, 0.12, 0.09),
+        ( 0.06, -0.10, 0.86, 0.11, 0.11, 0.08),
+        (-0.03,  0.04, 0.92, 0.11, 0.11, 0.08),
+    ]
+    for dx, dy, dz, rx, ry, rz in lobes:
+        mb.ellipsoid(cx + dx*scale, cy + dy*scale, z_fl + h_pot + dz*scale, rx*scale, ry*scale, rz*scale, "plant_leaf")
 
 def add_workstation_desk(mb, cx, cy, z_fl, w=1.65, d=0.78, facing="S", dual_mon=True, screen_mat="noc_screen_1", mat_top="wood_oak"):
-    """Desk with steel legs, modesty panel, dual glowing monitors, keyboard & mouse."""
+    """Desk with steel legs, drawer pedestal (zero leg overlap!), dual UV-mapped glowing monitors, keyboard & mouse."""
     # Desktop
     mb.box(cx - w/2, cx + w/2, cy - d/2, cy + d/2, z_fl + 0.72, z_fl + 0.76, mat_top)
-    # 4 legs + drawer pedestal
+    # 4 legs (pedestal cleanly inset clear of leg tops -> ZERO TECH-1 underside coplanar!)
     for lx in (cx - w/2 + 0.05, cx + w/2 - 0.05):
         for ly in (cy - d/2 + 0.05, cy + d/2 - 0.05):
-            mb.box(lx - 0.025, lx + 0.025, ly - 0.025, ly + 0.025, z_fl + 0.005, z_fl + 0.72, "rack_black")
-    mb.box(cx + w/2 - 0.42, cx + w/2 - 0.04, cy - d/2 + 0.06, cy + d/2 - 0.06, z_fl + 0.04, z_fl + 0.72, "rack_face")
-    # Monitors & keyboard
+            mb.box(lx - 0.024, lx + 0.024, ly - 0.024, ly + 0.024, z_fl + 0.005, z_fl + 0.715, "rack_black")
+    mb.box(cx + w/2 - 0.44, cx + w/2 - 0.09, cy - d/2 + 0.09, cy + d/2 - 0.09, z_fl + 0.04, z_fl + 0.708, "rack_face")
+    # Monitors & keyboard (crisp UV-mapped packed screens!)
     if facing in ("S", "N"):
         my = cy - d/2 + 0.16 if facing == "S" else cy + d/2 - 0.16
         ky = cy + 0.14 if facing == "S" else cy - 0.14
@@ -1371,8 +1733,12 @@ def add_workstation_desk(mb, cx, cy, z_fl, w=1.65, d=0.78, facing="S", dual_mon=
             mb.box(cx + mo - 0.06, cx + mo + 0.06, my - 0.05, my + 0.05, z_fl + 0.76, z_fl + 0.78, "rack_black")
             mb.box(cx + mo - 0.02, cx + mo + 0.02, my - 0.02, my + 0.02, z_fl + 0.78, z_fl + 0.90, "rack_black")
             mb.box(cx + mo - 0.25, cx + mo + 0.25, my - 0.02, my + 0.02, z_fl + 0.88, z_fl + 1.20, "rack_black")
-            sy_scr = (my + 0.02, my + 0.026) if facing == "S" else (my - 0.026, my - 0.02)
-            mb.box(cx + mo - 0.23, cx + mo + 0.23, sy_scr[0], sy_scr[1], z_fl + 0.90, z_fl + 1.18, screen_mat)
+            if facing == "S":
+                ys = my + 0.026
+                mb.uv_quad((cx + mo + 0.23, ys, z_fl + 0.90), (cx + mo - 0.23, ys, z_fl + 0.90), (cx + mo - 0.23, ys, z_fl + 1.18), (cx + mo + 0.23, ys, z_fl + 1.18), screen_mat)
+            else:
+                ys = my - 0.026
+                mb.uv_quad((cx + mo - 0.23, ys, z_fl + 0.90), (cx + mo + 0.23, ys, z_fl + 0.90), (cx + mo + 0.23, ys, z_fl + 1.18), (cx + mo - 0.23, ys, z_fl + 1.18), screen_mat)
         mb.box(cx - 0.22, cx + 0.18, ky - 0.07, ky + 0.07, z_fl + 0.76, z_fl + 0.785, "rack_black")
         mb.box(cx + 0.24, cx + 0.31, ky - 0.05, ky + 0.05, z_fl + 0.76, z_fl + 0.785, "rack_black")
     else:
@@ -1383,8 +1749,12 @@ def add_workstation_desk(mb, cx, cy, z_fl, w=1.65, d=0.78, facing="S", dual_mon=
             mb.box(mx - 0.05, mx + 0.05, cy + mo - 0.06, cy + mo + 0.06, z_fl + 0.76, z_fl + 0.78, "rack_black")
             mb.box(mx - 0.02, mx + 0.02, cy + mo - 0.02, cy + mo + 0.02, z_fl + 0.78, z_fl + 0.90, "rack_black")
             mb.box(mx - 0.02, mx + 0.02, cy + mo - 0.25, cy + mo + 0.25, z_fl + 0.88, z_fl + 1.20, "rack_black")
-            sx_scr = (mx - 0.026, mx - 0.02) if facing == "E" else (mx + 0.02, mx + 0.026)
-            mb.box(sx_scr[0], sx_scr[1], cy + mo - 0.23, cy + mo + 0.23, z_fl + 0.90, z_fl + 1.18, screen_mat)
+            if facing == "E":
+                xs = mx - 0.026
+                mb.uv_quad((xs, cy + mo + 0.23, z_fl + 0.90), (xs, cy + mo - 0.23, z_fl + 0.90), (xs, cy + mo - 0.23, z_fl + 1.18), (xs, cy + mo + 0.23, z_fl + 1.18), screen_mat)
+            else:
+                xs = mx + 0.026
+                mb.uv_quad((xs, cy + mo - 0.23, z_fl + 0.90), (xs, cy + mo + 0.23, z_fl + 0.90), (xs, cy + mo + 0.23, z_fl + 1.18), (xs, cy + mo - 0.23, z_fl + 1.18), screen_mat)
         mb.box(kx - 0.07, kx + 0.07, cy - 0.20, cy + 0.16, z_fl + 0.76, z_fl + 0.785, "rack_black")
 
 def add_bookcase(mb, x0, x1, y0, y1, z_fl, h=1.85, facing="S"):
@@ -1430,30 +1800,39 @@ def add_bookcase(mb, x0, x1, y0, y1, z_fl, h=1.85, facing="S"):
                 idx += 1
 
 def add_server_rack_42u(mb, cx, cy, z_fl, facing="N", seed=0):
-    """Detailed 42U Telecom Switch / Server Rack (0.76m W x 1.02m D x 2.15m H) with chassis & glowing status LEDs."""
+    """Detailed 42U Telecom Switch / Server Rack populated on front AND rear mesh door + side handle/vent detail!"""
     rw, rd, rh = 0.76, 1.02, 2.15
-    # Outer cabinet frame
     mb.box(cx - rw/2, cx + rw/2, cy - rd/2, cy + rd/2, z_fl + 0.005, z_fl + 0.08, "rack_black")
     mb.box(cx - rw/2, cx + rw/2, cy - rd/2, cy + rd/2, z_fl + rh - 0.06, z_fl + rh, "rack_black")
     mb.box(cx - rw/2, cx - rw/2 + 0.04, cy - rd/2, cy + rd/2, z_fl + 0.08, z_fl + rh - 0.06, "rack_black")
     mb.box(cx + rw/2 - 0.04, cx + rw/2, cy - rd/2, cy + rd/2, z_fl + 0.08, z_fl + rh - 0.06, "rack_black")
-    # Recessed interior core chassis block
     mb.box(cx - rw/2 + 0.04, cx + rw/2 - 0.04, cy - rd/2 + 0.06, cy + rd/2 - 0.06, z_fl + 0.08, z_fl + rh - 0.06, "rack_face")
-    # Populated 2U/4U front blades, blue patch cable management bars & emissive status LEDs
-    yf = cy + rd/2 - 0.05 if facing == "N" else cy - rd/2 + 0.05
-    y_led = (yf + 0.005, yf + 0.022) if facing == "N" else (yf - 0.022, yf - 0.005)
-    y_blk = (yf - 0.01, yf + 0.012) if facing == "N" else (yf - 0.012, yf + 0.01)
+    # Detailed front server chassis blades, blue patch cables & glowing status LEDs
+    # Also add rear perforated vent strips + stainless latch handle on opposite side AND side louver strips on east/west!
     led_mats = ["led_green", "led_cyan", "led_green", "led_amber", "led_green"]
-    for u in range(11):
-        zu = z_fl + 0.16 + u * 0.175
-        mb.box(cx - rw/2 + 0.06, cx + rw/2 - 0.06, y_blk[0], y_blk[1], zu, zu + 0.135, "rack_black" if u % 2 == 0 else "rack_face")
-        # Blue fiber patch jumper bundle on patch-panel tiers
-        if (u + seed) % 3 == 0:
-            mb.box(cx - 0.24, cx + 0.22, y_led[0], y_led[1], zu + 0.04, zu + 0.09, "cable_blue")
-        # Glowing status LED indicators
-        for li in range(3):
-            lx_l = cx - 0.26 + li * 0.055
-            mb.box(lx_l, lx_l + 0.022, y_led[0], y_led[1], zu + 0.05, zu + 0.075, led_mats[(u + li + seed) % len(led_mats)])
+    for side in ("front", "rear"):
+        is_north = (facing == "N") if side == "front" else (facing == "S")
+        yf = cy + rd/2 - 0.05 if is_north else cy - rd/2 + 0.05
+        y_led = (yf + 0.006, yf + 0.024) if is_north else (yf - 0.024, yf - 0.006)
+        y_blk = (yf - 0.008, yf + 0.012) if is_north else (yf - 0.012, yf + 0.008)
+        for u in range(11):
+            zu = z_fl + 0.16 + u * 0.175
+            mb.box(cx - rw/2 + 0.06, cx + rw/2 - 0.06, y_blk[0], y_blk[1], zu, zu + 0.135, "rack_black" if u % 2 == 0 else "rack_face")
+            if side == "front":
+                if (u + seed) % 3 == 0:
+                    mb.box(cx - 0.24, cx + 0.22, y_led[0], y_led[1], zu + 0.04, zu + 0.09, "cable_blue")
+                for li in range(3):
+                    lx_l = cx - 0.26 + li * 0.055
+                    mb.box(lx_l, lx_l + 0.022, y_led[0], y_led[1], zu + 0.05, zu + 0.075, led_mats[(u + li + seed) % len(led_mats)])
+            else:
+                # Rear perforated PDU bars + subtle status LED
+                mb.box(cx - 0.28, cx + 0.28, y_led[0], y_led[1], zu + 0.05, zu + 0.075, "rtu_louver")
+                if u % 3 == 1:
+                    mb.box(cx + 0.22, cx + 0.25, y_led[0], y_led[1], zu + 0.05, zu + 0.075, "led_green")
+    # East/West cabinet handle & vertical cable-management trim so end-of-aisle views read as precision equipment racks!
+    for sx_s in (cx - rw/2 - 0.012, cx + rw/2 + 0.012):
+        mb.box(sx_s - 0.008, sx_s + 0.008, cy - 0.36, cy + 0.36, z_fl + 0.22, z_fl + 1.98, "rack_face")
+        mb.box(sx_s - 0.014, sx_s + 0.014, cy - 0.03, cy + 0.03, z_fl + 0.95, z_fl + 1.18, "stainless")
 
 # ---------------------------------------------------------------------------
 # 7. Build Complete Walkable Multi-Level Interior (Level 1 + Level 2 + Stairs)
@@ -1628,9 +2007,11 @@ def build_interior(M, coll):
     for p in range(22):
         yp = 0.55 + (4.48 - 0.55) * p / 21.0
         stairs.box(1.73, 1.75, yp - 0.01, yp + 0.01, Z_L2, Z_L2 + rail_h - 0.04, "stainless")
-    # SW stairwell ceiling light (at Z = 7.42)
+    # SW stairwell physical ceiling LED linear fixture (at Z = 7.42) + mid-landing wall sconce (Z = 3.85)!
     stairs.box(2.55, 4.05, 2.00, 2.24, Z_L2_CEIL - 0.04, Z_L2_CEIL, "stainless")
     stairs.box(2.61, 3.99, 2.04, 2.20, Z_L2_CEIL - 0.055, Z_L2_CEIL - 0.04, "led_linear")
+    stairs.box(2.90, 3.70, 0.48, 0.56, 3.65, 3.82, "stainless")
+    stairs.box(2.94, 3.66, 0.56, 0.58, 3.68, 3.79, "led_linear")
 
     # =========================================================================
     # LEVEL 1 INTERIOR ROOMS (Z = 0.00..3.20 / 3.97)
@@ -1662,17 +2043,21 @@ def build_interior(M, coll):
     add_door_opening_y(struct, 10.65, 18.12, 23.50, 0.00, doors=[14.2])
     # Vault east wall (lx = 25.40, ly = 0.48..8.65) separating Core Vault from SE Office & Lobby
     add_door_opening_y(struct, 0.48, 8.65, 25.40, 0.00, mat_wall="drywall_vault")
-    # SE Suite north wall (ly = 4.95, lx = 25.40..32.90) with door into Lobby
-    add_door_opening_x(struct, 25.40, 32.90, 4.95, 0.00, doors=[27.2])
+    # SE Suite north wall (ly = 4.95, lx = 25.48..32.90 — starts cleanly east of Vault east wall 25.47 -> ZERO Vault/Drywall coplanar!)
+    add_door_opening_x(struct, 25.48, 32.90, 4.95, 0.00, doors=[27.2])
     # Restroom divider walls (lx = 7.45 separating NW Restrooms from NOC; lx = 3.90 separating Men's & Women's)
     add_door_opening_y(struct, 10.65, 18.12, 7.45, 0.00)
     add_door_opening_y(struct, 10.65, 18.12, 3.90, 0.00)
     # West Service/UPS east wall (lx = 5.40, ly = 0.48..8.65) separating UPS/Receiving from Switch Vault
     add_door_opening_y(struct, 0.48, 8.65, 5.40, 0.00, door_w=1.20, doors=[6.4])
-    # SW Stairwell enclosure walls: lx=1.72 separating from exterior alcove (with interior entry opening behind alcove door), lx=4.95 east, ly=4.55 north
-    add_door_opening_y(struct, 0.40, 4.55, 1.72, 0.00, open_passages=[(1.00, 2.10, 2.25)])
+    # SW Stairwell enclosure walls: lx=1.78 (cleanly clear of exterior alcove x=1.65 -> ZERO TECH-1 coplanar!), lx=4.95 east, ly=4.55 north
+    add_door_opening_y(struct, 0.40, 4.55, 1.78, 0.00, open_passages=[(1.00, 2.10, 2.25)])
     add_door_opening_y(struct, 0.40, 4.55, 4.95, 0.00)
-    add_door_opening_x(struct, 1.72, 4.95, 4.55, 0.00, doors=[4.0])
+    add_door_opening_x(struct, 1.85, 4.95, 4.55, 0.00, doors=[4.0])
+    # Full-height fire-rated shaft plenum/upper closure for SW stairwell (seals Z=3.26..7.50 cleanly with 8mm slab clearance -> zero gap!)
+    struct.box(1.728, 1.85, 0.48, 4.47, Z_L1_CEIL + 0.002, Z_L2_CEIL - 0.005, "drywall")
+    struct.box(4.88, 4.942, 0.48, 4.47, Z_L1_CEIL + 0.002, Z_L2 + 0.006, "drywall")
+    struct.box(1.86, 4.87, 4.48, 4.542, Z_L1_CEIL + 0.002, Z_L2 + 0.006, "drywall")
     # West perimeter & South perimeter interior cove baseboards (offset inward 0.015m)
     struct.box(WALL_T, WALL_T + 0.016, 4.55, 18.10, 0.005, 0.11, "baseboard")
     struct.box(5.40, 25.40, 0.456, 0.472, 0.005, 0.11, "baseboard")
@@ -1690,21 +2075,22 @@ def build_interior(M, coll):
         furn.box(ex - 0.03, ex + 0.03, ey - 0.22, ey + 0.22, 2.62, 2.82, "rack_black")
         furn.box(ex - 0.038, ex + 0.038, ey - 0.18, ey + 0.18, 2.65, 2.79, "exit_sign")
 
-    # --- L1 HERO ROOM 1: EAST MAIN LOBBY & RECEPTION ---
-    # Reception / Security Desk (lx=25.8..27.4, ly=8.4..10.8)
-    furn.box(25.80, 26.55, 8.40, 10.80, 0.012, 0.96, "wood_oak")
-    furn.box(26.55, 26.95, 8.40, 10.80, 0.012, 1.08, "wood_walnut")
+    # --- L1 HERO ROOM 1: EAST MAIN LOBBY & RECEPTION (Enriched per INT-4!) ---
+    furn.box(25.80, 26.55, 8.40, 10.80, 0.014, 0.96, "wood_oak")
+    furn.box(26.55, 26.95, 8.40, 10.80, 0.014, 1.08, "wood_walnut")
     furn.box(26.45, 27.05, 8.35, 10.85, 1.08, 1.13, "counter_stone") # transaction counter
-    furn.box(25.80, 26.55, 8.40, 10.80, 0.72, 0.76, "wood_oak")
-    add_swivel_chair(furn, 25.35, 9.60, 0.012, facing="E")
-    # Dual monitors on reception desk
-    for my in (9.25, 9.95):
-        furn.box(26.35, 26.42, my - 0.22, my + 0.22, 0.84, 1.12, "rack_black")
-        furn.box(26.33, 26.35, my - 0.20, my + 0.20, 0.86, 1.10, "noc_screen_2")
-    # Lobby Waiting Lounge along curved East wall (lx=29.2..31.5, ly=5.6..8.2)
-    furn.box(28.9, 31.4, 5.5, 8.2, 0.012, 0.022, "carpet_noc") # area rug
+    # Front Purdue IT reception desk signage plaque (UV-mapped packed graphic!)
+    furn.box(26.95, 26.97, 8.85, 10.35, 0.48, 0.94, "book_gold")
+    furn.uv_quad((26.975, 8.89, 0.52), (26.975, 10.31, 0.52), (26.975, 10.31, 0.90), (26.975, 8.89, 0.90), "lobby_dir")
+    # Reception desk workstation monitors (visible above transaction counter!), desk phone & badge reader
+    add_swivel_chair(furn, 25.35, 9.60, 0.014, facing="E")
+    for my in (9.22, 9.98):
+        furn.box(26.26, 26.33, my - 0.24, my + 0.24, 0.96, 1.28, "rack_black")
+        furn.uv_quad((26.255, my + 0.22, 0.98), (26.255, my - 0.22, 0.98), (26.255, my - 0.22, 1.26), (26.255, my + 0.22, 1.26), "noc_screen_1")
+    furn.box(26.62, 26.86, 8.62, 8.86, 1.13, 1.18, "rack_black") # visitor badge scanner
+    # Lobby Waiting Lounge along curved East wall + organic potted ficus plant + framed wall art
+    furn.box(28.9, 31.4, 5.5, 8.2, 0.014, 0.022, "carpet_noc", face_mats={"bottom": None})
     for cy_ch in (6.15, 7.55):
-        # Modern leather club armchair
         furn.box(30.45, 31.15, cy_ch - 0.42, cy_ch + 0.42, 0.12, 0.44, "leather_lounge")
         furn.box(30.98, 31.18, cy_ch - 0.42, cy_ch + 0.42, 0.44, 0.84, "leather_lounge")
         furn.box(30.45, 31.15, cy_ch - 0.44, cy_ch - 0.34, 0.44, 0.64, "leather_lounge")
@@ -1712,25 +2098,28 @@ def build_interior(M, coll):
         for lx_l in (30.50, 31.10):
             for ly_l in (cy_ch - 0.38, cy_ch + 0.38):
                 furn.box(lx_l - 0.02, lx_l + 0.02, ly_l - 0.02, ly_l + 0.02, 0.022, 0.12, "stainless")
-    # Coffee table
     furn.box(29.35, 30.15, 6.25, 7.45, 0.40, 0.45, "wood_walnut")
     for lx_l in (29.42, 30.08):
         for ly_l in (6.32, 7.38):
             furn.box(lx_l - 0.025, lx_l + 0.025, ly_l - 0.025, ly_l + 0.025, 0.022, 0.40, "stainless")
-    # Wall-mounted Purdue IT Lobby Directory & Campus Network Status Screen on West Lobby Wall (lx=25.48)
+    # Lush organic potted ficus plant in SW Lobby corner & framed campus fiber art on South Lobby wall
+    add_potted_plant(furn, 26.05, 5.55, 0.014, scale=1.05)
+    furn.box(28.30, 29.90, 5.03, 5.07, 1.32, 2.24, "art_frame")
+    furn.uv_quad((29.85, 5.076, 1.37), (28.35, 5.076, 1.37), (28.35, 5.076, 2.19), (29.85, 5.076, 2.19), "noc_screen_1")
+    # Wall-mounted Purdue IT Lobby Directory Screen on West Lobby Wall (lx=25.48, UV-mapped!)
     furn.box(25.48, 25.54, 5.80, 7.70, 1.25, 2.35, "rack_black")
-    furn.box(25.54, 25.56, 5.86, 7.64, 1.31, 2.29, "noc_screen_1")
+    furn.uv_quad((25.545, 5.86, 1.31), (25.545, 7.64, 1.31), (25.545, 7.64, 2.29), (25.545, 5.86, 2.29), "lobby_dir")
 
     # --- L1 HERO ROOM 2: NORTH RIBBON-WINDOW NETWORK OPERATIONS CENTER (NOC) ---
-    # 6-Screen Glowing Network Monitoring Video Wall mounted cleanly on south NOC wall (ly = 10.74, lx = 12.2..19.4)
-    telecom.box(12.10, 19.50, 10.73, 10.80, 1.15, 2.78, "rack_black") # video wall backing frame
-    scr_mats = ["noc_screen_1", "noc_screen_2", "noc_screen_3", "noc_screen_1", "noc_screen_3", "noc_screen_2"]
+    # 6-Screen UV-Mapped Dark-UI Telemetry Video Wall mounted cleanly on south NOC wall (ly=10.74)
+    telecom.box(12.10, 19.50, 10.73, 10.80, 1.15, 2.78, "rack_black")
+    scr_mats = ["noc_screen_1", "noc_screen_2", "noc_screen_3", "noc_screen_2", "noc_screen_3", "noc_screen_1"]
     for row in range(2):
         for col in range(3):
             sx0 = 12.25 + col * 2.40
             sz0 = 1.24 + row * 0.76
             telecom.box(sx0, sx0 + 2.26, 10.80, 10.84, sz0, sz0 + 0.68, "rack_black")
-            telecom.box(sx0 + 0.04, sx0 + 2.22, 10.84, 10.855, sz0 + 0.04, sz0 + 0.64, scr_mats[row*3 + col])
+            telecom.uv_quad((sx0 + 2.22, 10.845, sz0 + 0.04), (sx0 + 0.04, 10.845, sz0 + 0.04), (sx0 + 0.04, 10.845, sz0 + 0.64), (sx0 + 2.22, 10.845, sz0 + 0.64), scr_mats[row*3 + col])
     # 2 Rows x 4 Operator Consoles facing SOUTH toward the Video Wall (aligned beneath North ribbon glazing!)
     for r_idx, ry in enumerate([13.20, 15.80]):
         for c_idx, rx in enumerate([9.6, 12.8, 16.0, 19.2]):
@@ -1772,16 +2161,20 @@ def build_interior(M, coll):
     for fc_y in [1.4, 2.0, 2.6]:
         telecom.cylinder(24.65, fc_y, 0.014, 1.65, 0.18, "fire_red", 14)
         telecom.cylinder(24.65, fc_y, 1.65, 1.82, 0.06, "stainless", 10)
-    # Rolling diagnostic crash-cart terminal in Vault foreground aisle
-    telecom.box(20.80, 21.55, 5.45, 6.10, 0.88, 0.92, "stainless")
-    telecom.box(20.80, 21.55, 5.45, 6.10, 0.16, 0.20, "stainless")
+    # Rolling diagnostic crash-cart terminal in Vault foreground aisle w/ casters, push bar & sleek hinged laptop w/ packed NOC UI!
+    telecom.box(20.80, 21.55, 5.45, 6.10, 0.88, 0.915, "stainless")
+    telecom.box(20.80, 21.55, 5.45, 6.10, 0.16, 0.195, "stainless")
+    telecom.box(21.53, 21.57, 5.48, 6.07, 0.915, 1.04, "stainless") # push handle uprights
+    telecom.horiz_cyl_y(21.55, 5.48, 6.07, 1.04, 0.016, "rack_black", 8)
     for cx_c in (20.85, 21.50):
         for cy_c in (5.50, 6.05):
-            telecom.cylinder(cx_c, cy_c, 0.014, 0.16, 0.04, "rack_black", 8)
-            telecom.box(cx_c - 0.02, cx_c + 0.02, cy_c - 0.02, cy_c + 0.02, 0.20, 0.88, "stainless")
-    telecom.box(20.92, 21.42, 5.55, 5.95, 0.92, 0.95, "rack_black") # laptop base
-    telecom.box(20.92, 21.42, 5.55, 5.59, 0.95, 1.26, "rack_black") # laptop lid
-    telecom.box(20.95, 21.39, 5.59, 5.60, 0.98, 1.23, "noc_screen_1")
+            telecom.cylinder(cx_c, cy_c, 0.014, 0.12, 0.042, "rack_black", 10, smooth_sides=True)
+            telecom.box(cx_c - 0.018, cx_c + 0.018, cy_c - 0.018, cy_c + 0.018, 0.12, 0.88, "stainless")
+    # Sleek thin-bezel laptop base + angled lid displaying crisp NOC telemetry UI facing camera (+X)!
+    telecom.box(20.96, 21.38, 5.56, 5.98, 0.918, 0.938, "rack_face")
+    telecom.box(21.02, 21.30, 5.60, 5.94, 0.938, 0.944, "rack_black") # keyboard keys
+    telecom.box(20.94, 20.965, 5.56, 5.98, 0.935, 1.21, "rack_black") # sleek thin lid
+    telecom.uv_quad((20.972, 5.58, 0.955), (20.972, 5.96, 0.955), (20.972, 5.96, 1.195), (20.972, 5.58, 1.195), "noc_screen_2")
     # Vault Overhead Linear Industrial LED High-Bay Strips anchored by rods to Z_L2_SLAB_BOT (3.97)
     for ay in [3.55, 5.85]:
         for ax in [8.8, 13.3, 17.8, 22.2]:
@@ -1801,25 +2194,44 @@ def build_interior(M, coll):
     furn.box(25.54, 25.56, 1.14, 3.56, 1.09, 2.21, "whiteboard")
     add_bookcase(furn, 25.50, 25.92, 3.80, 4.82, 0.012, facing="E")
 
-    # --- L1 NW ADA RESTROOMS (Men's lx=0.40..3.83, Women's lx=3.97..7.38) ---
+    # --- L1 NW ADA RESTROOMS (Complete grounded stalls, recessed sinks, gooseneck faucets, soap/dryer & vanity lighting!) ---
     for r_x0, r_x1 in [(0.42, 3.82), (3.98, 7.36)]:
-        # Ceramic wainscot wall cladding (offset 0.012m from drywall to prevent Z-fight)
-        struct.box(r_x0 + 0.02, r_x1 - 0.02, 18.08, 18.10, 0.012, 1.60, "ceramic_wall")
-        # Stone vanity counter + 2 recessed white porcelain sinks + backlit mirror
-        furn.box(r_x0 + 0.15, r_x1 - 0.15, 17.42, 18.06, 0.80, 0.86, "counter_stone")
-        furn.box(r_x0 + 0.20, r_x1 - 0.20, 17.50, 18.06, 0.66, 0.80, "wood_oak")
-        for sx in (r_x0 + 0.95, r_x1 - 0.95):
-            furn.cylinder(sx, 17.74, 0.84, 0.87, 0.22, "porcelain", 14)
-            furn.box(sx - 0.02, sx + 0.02, 17.92, 18.00, 0.86, 0.98, "stainless")
-        furn.box(r_x0 + 0.30, r_x1 - 0.30, 18.04, 18.07, 1.06, 2.08, "stainless")
-        furn.box(r_x0 + 0.34, r_x1 - 0.34, 18.02, 18.04, 1.10, 2.04, "mirror")
-        # 2 Toilet Stalls along west/east side with slate partitions & porcelain toilets
-        for st_y in [13.0, 14.8]:
-            furn.box(r_x0 + 0.04, r_x0 + 1.55, st_y - 0.02, st_y + 0.02, 0.25, 2.05, "partition_slate")
-            furn.box(r_x0 + 1.53, r_x0 + 1.57, st_y - 0.85, st_y - 0.04, 0.25, 2.05, "partition_slate")
-            # Porcelain toilet & tank
+        # Ceramic wainscot wall cladding (offset cleanly from drywall)
+        struct.box(r_x0 + 0.02, r_x1 - 0.02, 18.06, 18.09, 0.014, 1.60, "ceramic_wall")
+        # Stone vanity counter w/ cabinet apron, recessed oval porcelain sink basins + dark drains + chrome gooseneck faucets + soap dispensers!
+        furn.box(r_x0 + 0.14, r_x1 - 0.14, 17.40, 18.05, 0.80, 0.86, "counter_stone")
+        furn.box(r_x0 + 0.18, r_x1 - 0.18, 17.48, 18.05, 0.66, 0.80, "wood_oak")
+        for sx in (r_x0 + 1.02, r_x1 - 1.02):
+            # Recessed porcelain rim + dark recessed oval basin & drain + curved gooseneck faucet + chrome soap pump
+            furn.cylinder(sx, 17.72, 0.855, 0.875, 0.23, "porcelain", 18, smooth_sides=True)
+            furn.cylinder(sx, 17.72, 0.865, 0.878, 0.18, "drywall_vault", 18) # recessed basin bowl shadow
+            furn.cylinder(sx, 17.72, 0.876, 0.882, 0.032, "stainless", 10)    # chrome drain
+            furn.cylinder(sx, 17.95, 0.86, 1.06, 0.016, "stainless", 10, smooth_sides=True) # gooseneck riser
+            furn.box(sx - 0.014, sx + 0.014, 17.80, 17.96, 1.04, 1.065, "stainless")        # gooseneck spout
+            furn.cylinder(sx + 0.24, 17.92, 0.86, 0.96, 0.018, "stainless", 8)              # soap dispenser
+        # Framed vanity mirror + bright linear vanity light bar mounted cleanly above mirror!
+        furn.box(r_x0 + 0.28, r_x1 - 0.28, 18.02, 18.055, 1.08, 2.08, "stainless")
+        furn.box(r_x0 + 0.32, r_x1 - 0.32, 18.00, 18.02, 1.12, 2.04, "mirror")
+        furn.box(r_x0 + 0.42, r_x1 - 0.42, 17.96, 18.04, 2.14, 2.22, "stainless")
+        furn.box(r_x0 + 0.46, r_x1 - 0.46, 17.94, 18.02, 2.12, 2.14, "led_linear")
+        # Wall-mounted stainless paper towel dispenser & electric hand dryer on east restroom wall
+        furn.box(r_x1 - 0.14, r_x1 - 0.02, 16.45, 16.82, 1.18, 1.62, "stainless")
+        furn.box(r_x1 - 0.16, r_x1 - 0.02, 15.80, 16.08, 1.05, 1.32, "stainless")
+        # 2 Floor-Grounded Toilet Stalls w/ stainless floor pilasters, overhead headrail, hinged stall doors + latches!
+        # Continuous stainless overhead headrail spanning both stalls (ly=11.95..15.20 at x=r_x0+1.55)
+        furn.box(r_x0 + 1.52, r_x0 + 1.58, 11.95, 15.10, 2.08, 2.14, "stainless")
+        for py_pil in [12.02, 13.00, 13.98, 15.02]:
+            furn.box(r_x0 + 1.51, r_x0 + 1.59, py_pil - 0.05, py_pil + 0.05, 0.014, 2.14, "stainless") # floor-grounded pilaster!
+        for st_y in [13.00, 15.02]:
+            # Side divider panel anchored into wall & pilaster
+            furn.box(r_x0 + 0.04, r_x0 + 1.51, st_y - 0.02, st_y + 0.02, 0.28, 2.02, "partition_slate")
+            # Hinged stall door leaf w/ chrome latch handle
+            furn.box(r_x0 + 1.53, r_x0 + 1.57, st_y - 0.90, st_y - 0.08, 0.28, 2.00, "partition_slate")
+            furn.box(r_x0 + 1.57, r_x0 + 1.60, st_y - 0.84, st_y - 0.72, 0.98, 1.04, "stainless") # latch
+            # Porcelain toilet, flush valve & ADA stainless grab bar
             furn.box(r_x0 + 0.08, r_x0 + 0.30, st_y - 0.65, st_y - 0.25, 0.42, 0.84, "porcelain")
-            furn.cylinder(r_x0 + 0.46, st_y - 0.45, 0.012, 0.42, 0.19, "porcelain", 12)
+            furn.cylinder(r_x0 + 0.46, st_y - 0.45, 0.014, 0.42, 0.19, "porcelain", 14, smooth_sides=True)
+            furn.horiz_cyl_y(r_x0 + 0.10, st_y - 0.90, st_y - 0.15, 0.86, 0.018, "stainless", 8)
 
     # --- L1 WEST RECEIVING / UPS BATTERY BAY ---
     for ux in [4.55]:
@@ -1834,19 +2246,17 @@ def build_interior(M, coll):
     # LEVEL 2 INTERIOR ROOMS (Z = 4.27..7.45)
     # =========================================================================
     z2 = Z_L2
-    # L2 Finished Floors (100% strictly non-overlapping, ZERO Z-fighting across all rooms!)
-    struct.box(25.42, 27.60, 4.97, 12.58, z2 + 0.004, z2 + 0.010, "terrazzo", face_mats={"bottom": None})
-    struct.box(23.52, 25.42, 8.82, 12.58, z2 + 0.004, z2 + 0.010, "terrazzo", face_mats={"bottom": None})
-    # Curved East Gallery terrazzo strictly NORTH of SE Director's Office wall (ly >= 4.97 -> ZERO overlap with SE carpet!)
+    # L2 Finished Floors (100% strictly non-overlapping & SINGLE seamless terrazzo across East Gallery -> ZERO floor seam!)
     east_l2_terrazzo_poly = [
-        (27.60, 4.97),
+        (25.42, 4.97),
         (arc_x_at_y(4.97, -WALL_T - 0.03), 4.97),
     ]
     for k in range(1, 10):
         ang = 4.04 + (23.5 - 4.04) * k / 10.0
         east_l2_terrazzo_poly.append(arc_pt(ang, -WALL_T - 0.03))
-    east_l2_terrazzo_poly.append((27.60, 12.58))
+    east_l2_terrazzo_poly.append((25.42, 12.58))
     struct.prism_poly(east_l2_terrazzo_poly, z2 + 0.004, z2 + 0.010, "terrazzo", mat_top="terrazzo", mat_bot=None)
+    struct.box(23.52, 25.42, 8.82, 12.58, z2 + 0.004, z2 + 0.010, "terrazzo", face_mats={"bottom": None})
     struct.box(5.42, 23.48, 8.82, 10.88, z2 + 0.004, z2 + 0.010, "carpet_noc", face_mats={"bottom": None})
     struct.box(7.47, 23.48, 10.92, 18.08, z2 + 0.004, z2 + 0.010, "carpet_office", face_mats={"bottom": None})
     struct.box(0.40, 7.43, 10.92, 18.08, z2 + 0.004, z2 + 0.010, "carpet_office", face_mats={"bottom": None})
@@ -1871,9 +2281,9 @@ def build_interior(M, coll):
     add_door_opening_y(struct, 0.40, 8.80, 4.95, z2, doors=[6.8])
     add_door_opening_y(struct, 8.80, 10.90, 5.40, z2)
     add_door_opening_x(struct, 0.40, 4.95, 4.60, z2, doors=[2.5]) # door into SW Stairwell L2 landing!
-    # SE Director's Office walls (lx = 25.40, ly = 0.48..8.80; ly = 4.95, lx = 25.40..32.90)
+    # SE Director's Office walls (lx = 25.40, ly = 0.48..8.80; ly = 4.95 starts at 25.48 -> ZERO wall T-junction overlap!)
     add_door_opening_y(struct, 0.48, 8.80, 25.40, z2)
-    add_door_opening_x(struct, 25.40, 32.90, 4.95, z2, doors=[27.2])
+    add_door_opening_x(struct, 25.48, 32.90, 4.95, z2, doors=[27.2])
     # Perimeter cove baseboards on L2
     struct.box(WALL_T, WALL_T + 0.016, 4.60, 18.10, z2 + 0.008, z2 + 0.11, "baseboard")
     struct.box(5.40, 25.40, 0.456, 0.472, z2 + 0.008, z2 + 0.11, "baseboard")
@@ -1894,19 +2304,19 @@ def build_interior(M, coll):
     furn.box(17.40, 23.20, 3.65, 5.35, z2 + 0.72, z2 + 0.78, "wood_walnut")
     for px in (18.4, 20.3, 22.2):
         furn.box(px - 0.14, px + 0.14, 4.05, 4.95, z2 + 0.008, z2 + 0.72, "rack_black")
-        # Flush recessed metal power/data grommet box (clean 3mm offset above tabletop)
-        furn.box(px - 0.12, px + 0.12, 4.40, 4.60, z2 + 0.783, z2 + 0.798, "stainless")
-    # Polycom conference speakerphone
-    furn.cylinder(20.30, 4.50, z2 + 0.78, z2 + 0.84, 0.16, "rack_black", 6)
+        # Flush recessed metal power/data grommet box (clean 6mm offset above tabletop -> ZERO SAT overlap!)
+        furn.box(px - 0.12, px + 0.12, 4.40, 4.60, z2 + 0.786, z2 + 0.802, "stainless")
+    # Polycom conference speakerphone cleanly offset east of center power grommet!
+    furn.cylinder(20.68, 4.50, z2 + 0.786, z2 + 0.84, 0.16, "rack_black", 6)
     # 10 Contoured 5-star Executive Swivel Chairs (4 north, 4 south, 1 east, 1 west)
     for cx_ch in [18.1, 19.55, 21.05, 22.5]:
-        add_swivel_chair(furn, cx_ch, 3.12, z2 + 0.008, facing="N")
-        add_swivel_chair(furn, cx_ch, 5.88, z2 + 0.008, facing="S")
-    add_swivel_chair(furn, 16.85, 4.50, z2 + 0.008, facing="E")
-    add_swivel_chair(furn, 23.75, 4.50, z2 + 0.008, facing="W")
-    # 85-inch Glowing Presentation Display on West wall (lx=15.28) + Credenza below
+        add_swivel_chair(furn, cx_ch, 3.12, z2 + 0.010, facing="N")
+        add_swivel_chair(furn, cx_ch, 5.88, z2 + 0.010, facing="S")
+    add_swivel_chair(furn, 16.85, 4.50, z2 + 0.010, facing="E")
+    add_swivel_chair(furn, 23.75, 4.50, z2 + 0.010, facing="W")
+    # 85-inch Glowing Presentation Display on West wall (lx=15.28, crisp UV-mapped packed graphic!) + Credenza below
     furn.box(15.28, 15.35, 3.20, 5.80, z2 + 1.12, z2 + 2.52, "rack_black")
-    furn.box(15.35, 15.37, 1.35 + 1.92, 5.72, z2 + 1.18, z2 + 2.46, "noc_screen_1")
+    furn.uv_quad((15.355, 3.28, z2 + 1.18), (15.355, 5.72, z2 + 1.18), (15.355, 5.72, z2 + 2.46), (15.355, 3.28, z2 + 2.46), "noc_screen_1")
     furn.box(15.28, 15.82, 2.80, 6.20, z2 + 0.008, z2 + 0.78, "wood_walnut")
     furn.box(15.28, 15.84, 2.78, 6.22, z2 + 0.78, z2 + 0.82, "counter_stone")
     # Wide Glass-Marker Whiteboard on South Wall (ly=0.52)
@@ -1917,48 +2327,47 @@ def build_interior(M, coll):
         furn.box(25.28, 25.33, ay - 0.75, ay + 0.75, z2 + 0.95, z2 + 2.35, "drywall_accent")
 
     # --- L2 HERO ROOM 2: EAST CURVED GALLERY & DETAILED STAFF KITCHENETTE BREAK LOUNGE ---
-    # Base & upper cabinets with recessed-panel oak doors, dark toe-kick & stainless bar pulls!
-    furn.box(25.48, 26.08, 5.30, 8.40, z2 + 0.010, z2 + 0.11, "baseboard")  # recessed toe-kick
-    furn.box(25.48, 26.15, 5.30, 8.40, z2 + 0.11, z2 + 0.88, "wood_oak")    # lower cabinet carcass
-    furn.box(25.48, 26.20, 5.28, 8.42, z2 + 0.88, z2 + 0.93, "counter_stone")
-    furn.box(25.48, 25.52, 5.30, 8.40, z2 + 0.93, z2 + 1.52, "ceramic_wall") # tiled backsplash
-    furn.box(25.48, 25.88, 5.30, 8.40, z2 + 1.52, z2 + 2.36, "wood_oak")     # upper cabinet carcass
-    # 5 Detailed cabinet door fronts + stainless bar pulls on BOTH lower and upper cabinets
+    # Toe-kick cleanly separated from wall baseboard (x>=25.51, z top 0.100 < 0.110 -> ZERO same-mat overlap!)
+    furn.box(25.51, 26.08, 5.30, 8.40, z2 + 0.011, z2 + 0.100, "baseboard")
+    furn.box(25.50, 26.15, 5.30, 8.40, z2 + 0.105, z2 + 0.88, "wood_oak")
+    furn.box(25.50, 26.20, 5.28, 8.42, z2 + 0.88, z2 + 0.93, "counter_stone")
+    furn.box(25.50, 25.53, 5.30, 8.40, z2 + 0.93, z2 + 1.52, "ceramic_wall")
+    furn.box(25.50, 25.88, 5.30, 8.40, z2 + 1.52, z2 + 2.36, "wood_oak")
     for c_i in range(5):
         ya = 5.34 + c_i * 0.61
         yb = ya + 0.56
-        # Lower door front + pull
-        furn.box(26.15, 26.175, ya, yb, z2 + 0.14, z2 + 0.85, "wood_walnut")
-        furn.box(26.175, 26.20, ya + 0.06, ya + 0.09, z2 + 0.68, z2 + 0.80, "stainless")
-        # Upper door front + pull
-        furn.box(25.88, 25.905, ya, yb, z2 + 1.55, z2 + 2.33, "wood_walnut")
-        furn.box(25.905, 25.93, ya + 0.06, ya + 0.09, z2 + 1.60, z2 + 1.72, "stainless")
-    # Recessed stainless sink basin + arched gooseneck faucet + coffee brewer + detailed microwave
-    furn.box(25.62, 26.08, 6.18, 6.84, z2 + 0.93, z2 + 0.945, "stainless")
-    furn.box(25.67, 26.03, 6.23, 6.79, z2 + 0.945, z2 + 0.952, "rack_black") # dark recessed sink basin
-    furn.cylinder(25.58, 6.51, z2 + 0.93, z2 + 1.24, 0.018, "stainless", 10)
+        furn.box(26.155, 26.18, ya, yb, z2 + 0.14, z2 + 0.85, "wood_walnut")
+        furn.box(26.182, 26.205, ya + 0.06, ya + 0.09, z2 + 0.68, z2 + 0.80, "stainless")
+        furn.box(25.885, 25.91, ya, yb, z2 + 1.55, z2 + 2.33, "wood_walnut")
+        furn.box(25.912, 25.935, ya + 0.06, ya + 0.09, z2 + 1.60, z2 + 1.72, "stainless")
+    furn.box(25.62, 26.08, 6.18, 6.84, z2 + 0.935, z2 + 0.948, "stainless")
+    furn.box(25.67, 26.03, 6.23, 6.79, z2 + 0.949, z2 + 0.956, "rack_black")
+    furn.cylinder(25.58, 6.51, z2 + 0.935, z2 + 1.24, 0.018, "stainless", 12, smooth_sides=True)
     furn.box(25.58, 25.74, 6.495, 6.525, z2 + 1.22, z2 + 1.25, "stainless")
-    # Coffee maker w/ glass carafe (ly=5.55..5.95)
-    furn.box(25.58, 25.92, 5.56, 5.88, z2 + 0.93, z2 + 1.30, "rack_black")
-    furn.cylinder(25.80, 5.72, z2 + 0.94, z2 + 1.14, 0.09, "glass_int", 12)
-    # Microwave w/ dark glass window & stainless trim (ly=7.25..7.85)
-    furn.box(25.58, 26.02, 7.25, 7.85, z2 + 0.93, z2 + 1.26, "stainless")
-    furn.box(26.02, 26.035, 7.30, 7.68, z2 + 0.97, z2 + 1.22, "rack_black")
-    furn.box(26.02, 26.035, 7.72, 7.82, z2 + 1.00, z2 + 1.20, "noc_screen_3")
-    # Detailed 2-Door Stainless Refrigerator w/ freezer split seam & vertical brushed-steel handles!
-    furn.box(25.50, 26.22, 8.55, 9.35, z2 + 0.010, z2 + 1.98, "stainless")
-    furn.box(26.22, 26.25, 8.56, 9.34, z2 + 0.06, z2 + 1.38, "stainless")   # lower fridge door
-    furn.box(26.22, 26.25, 8.56, 9.34, z2 + 1.41, z2 + 1.96, "stainless")   # upper freezer door
-    furn.box(26.22, 26.24, 8.56, 9.34, z2 + 1.38, z2 + 1.41, "rack_black")  # door reveal seam
-    furn.box(26.25, 26.29, 8.62, 8.66, z2 + 0.85, z2 + 1.32, "rack_face")   # fridge handle
-    furn.box(26.25, 26.29, 8.62, 8.66, z2 + 1.46, z2 + 1.88, "rack_face")   # freezer handle
-    # 2 Round Bistro Tables + chairs in L2 East Gallery
+    # Coffee maker w/ glass carafe + dark coffee + 3 colorful ceramic mugs!
+    furn.box(25.58, 25.92, 5.56, 5.88, z2 + 0.935, z2 + 1.30, "rack_black")
+    furn.cylinder(25.80, 5.72, z2 + 0.94, z2 + 1.14, 0.088, "glass_int", 16, smooth_sides=True)
+    furn.cylinder(25.80, 5.72, z2 + 0.945, z2 + 1.06, 0.078, "wood_walnut", 14, smooth_sides=True) # brewed coffee
+    for mx, my, mm in [(25.96, 5.52, "mug_gold"), (26.05, 5.64, "mug_white"), (25.95, 5.96, "mug_gold")]:
+        furn.cylinder(mx, my, z2 + 0.935, z2 + 1.035, 0.040, mm, 14, smooth_sides=True)
+    # Microwave w/ dark glass window & keypad
+    furn.box(25.58, 26.02, 7.25, 7.85, z2 + 0.935, z2 + 1.26, "stainless")
+    furn.box(26.025, 26.04, 7.30, 7.68, z2 + 0.97, z2 + 1.22, "rack_black")
+    furn.box(26.025, 26.04, 7.72, 7.82, z2 + 1.00, z2 + 1.20, "noc_screen_3")
+    # 2-Door Stainless Refrigerator w/ freezer seam & brushed vertical handles
+    furn.box(25.52, 26.22, 8.55, 9.35, z2 + 0.011, z2 + 1.98, "stainless")
+    furn.box(26.225, 26.255, 8.56, 9.34, z2 + 0.06, z2 + 1.38, "stainless")
+    furn.box(26.225, 26.255, 8.56, 9.34, z2 + 1.41, z2 + 1.96, "stainless")
+    furn.box(26.225, 26.245, 8.56, 9.34, z2 + 1.382, z2 + 1.408, "rack_black")
+    furn.box(26.26, 26.295, 8.62, 8.66, z2 + 0.85, z2 + 1.32, "rack_face")
+    furn.box(26.26, 26.295, 8.62, 8.66, z2 + 1.46, z2 + 1.88, "rack_face")
+    # 2 Smooth 32-segment Round Oak Bistro Tables + Sleek Bentwood Café Chairs (zero faceted 12-gons!)
     for by_t in [6.8, 9.6]:
-        furn.cylinder(29.8, by_t, z2 + 0.72, z2 + 0.76, 0.52, "wood_oak", 16)
-        furn.cylinder(29.8, by_t, z2 + 0.008, z2 + 0.72, 0.04, "rack_black", 10)
-        furn.cylinder(29.8, by_t, z2 + 0.008, z2 + 0.03, 0.30, "rack_black", 12)
-        add_swivel_chair(furn, 28.95, by_t, z2 + 0.008, facing="E")
-        add_swivel_chair(furn, 30.65, by_t, z2 + 0.008, facing="W")
+        furn.cylinder(29.8, by_t, z2 + 0.72, z2 + 0.76, 0.54, "wood_oak", 32, smooth_sides=True)
+        furn.cylinder(29.8, by_t, z2 + 0.011, z2 + 0.72, 0.038, "rack_black", 14, smooth_sides=True)
+        furn.cylinder(29.8, by_t, z2 + 0.011, z2 + 0.032, 0.30, "rack_black", 24, smooth_sides=True)
+        add_cafe_chair(furn, 28.95, by_t, z2 + 0.011, facing="E")
+        add_cafe_chair(furn, 30.65, by_t, z2 + 0.011, facing="W")
 
     # --- L2 HERO ROOM 3: 3 DIFFERENTIATED NORTH ENGINEERING OFFICES (Aligned 1:1 with 3 North L2 Windows!) ---
     # Office 203 (West: lx=7.45..12.60, window x=9.35..11.00) - Cybersecurity & Operations Manager
@@ -1973,17 +2382,26 @@ def build_interior(M, coll):
     # Office 202 (Center: lx=12.60..17.50, window x=14.05..15.70) - Campus Voice & Wireless RF Lab Office
     add_workstation_desk(furn, 14.85, 15.90, z2 + 0.008, w=2.10, d=0.85, facing="S", dual_mon=True, screen_mat="noc_screen_3", mat_top="wood_oak")
     add_swivel_chair(furn, 14.85, 16.65, z2 + 0.008, facing="S")
-    # Secondary RF engineering test bench along West wall of Office 202
+    # Secondary RF engineering test bench along West wall of Office 202 (UV-mapped RF spectrum analyzer + framed wall art + desk lamp!)
     furn.box(12.74, 13.54, 12.20, 15.00, z2 + 0.74, z2 + 0.79, "counter_stone")
-    furn.box(12.78, 13.50, 12.26, 12.34, z2 + 0.008, z2 + 0.74, "rack_black")
-    furn.box(12.78, 13.50, 14.86, 14.94, z2 + 0.008, z2 + 0.74, "rack_black")
-    furn.box(12.84, 13.34, 13.10, 13.85, z2 + 0.79, z2 + 1.12, "rack_face") # spectrum analyzer
-    furn.box(13.34, 13.36, 13.20, 13.75, z2 + 0.85, z2 + 1.06, "noc_screen_1")
-    add_swivel_chair(furn, 14.05, 13.50, z2 + 0.008, facing="W")
+    furn.box(12.78, 13.50, 12.26, 12.34, z2 + 0.010, z2 + 0.74, "rack_black")
+    furn.box(12.78, 13.50, 14.86, 14.94, z2 + 0.010, z2 + 0.74, "rack_black")
+    furn.box(12.84, 13.34, 13.10, 13.85, z2 + 0.79, z2 + 1.14, "rack_face") # spectrum analyzer chassis
+    furn.uv_quad((13.345, 13.18, z2 + 0.85), (13.345, 13.77, z2 + 0.85), (13.345, 13.77, z2 + 1.09), (13.345, 13.18, z2 + 1.09), "rf_spec")
+    add_swivel_chair(furn, 14.05, 13.50, z2 + 0.010, facing="W")
+    # Framed Purdue campus wireless/fiber topology display & whiteboard on West wall of Office 202 (lx=12.69 — directly visible in int_08!)
+    furn.box(12.68, 12.72, 15.35, 16.95, z2 + 1.15, z2 + 2.15, "art_frame")
+    furn.uv_quad((12.725, 15.40, z2 + 1.20), (12.725, 16.90, z2 + 1.20), (12.725, 16.90, z2 + 2.10), (12.725, 15.40, z2 + 2.10), "noc_screen_1")
+    # Brushed-steel architect desk lamp + potted succulent on main Office 202 desk
+    furn.cylinder(15.62, 16.05, z2 + 0.76, z2 + 0.79, 0.08, "stainless", 14, smooth_sides=True)
+    furn.cylinder(15.62, 16.05, z2 + 0.79, z2 + 1.16, 0.012, "stainless", 8)
+    furn.box(15.42, 15.66, 16.01, 16.09, z2 + 1.15, z2 + 1.18, "stainless")
+    furn.box(15.44, 15.64, 16.02, 16.08, z2 + 1.14, z2 + 1.15, "led_downlight")
+    add_potted_plant(furn, 13.10, 17.45, z2 + 0.010, scale=0.80)
     # Wall whiteboard & tall reference bookcase on East wall of Office 202 (lx=17.40)
     furn.box(17.38, 17.41, 13.80, 16.00, z2 + 1.08, z2 + 2.22, "bronze_frame")
     furn.box(17.36, 17.38, 13.84, 15.96, z2 + 1.12, z2 + 2.18, "whiteboard")
-    add_bookcase(furn, 16.98, 17.38, 11.40, 13.30, z2 + 0.008, facing="W")
+    add_bookcase(furn, 16.98, 17.38, 11.40, 13.30, z2 + 0.010, facing="W")
 
     # Office 201 (East: lx=17.50..23.50, window x=18.75..20.40) - Network Architecture Suite
     add_workstation_desk(furn, 19.65, 15.80, z2 + 0.008, w=1.95, d=0.84, facing="S", dual_mon=True, screen_mat="noc_screen_1", mat_top="wood_oak")
@@ -2023,6 +2441,61 @@ def build_interior(M, coll):
         b.finalize(coll)
 
 # ---------------------------------------------------------------------------
+# 7b. Native Fixture-Matched Invisible Cycles Area Lights (0 Bad/Visible Lights!)
+# ---------------------------------------------------------------------------
+def build_native_lights(coll):
+    """Add calibrated fixture-matched Cycles AREA lights strictly beneath physical ceiling luminaires
+    with visible_camera/glossy/transmission = False so every room is crisp & naturally bright."""
+    def add_area(name, lx, ly, z, sx, sy, energy, color=(1.0, 0.96, 0.90)):
+        ld = bpy.data.lights.new(name, type="AREA")
+        ld.shape = "RECTANGLE"
+        ld.size = sx
+        ld.size_y = sy
+        ld.energy = energy
+        ld.color = color
+        lo = bpy.data.objects.new(name, ld)
+        lo.location = to_world(lx, ly, z)
+        lo.rotation_euler = (0.0, 0.0, 0.0) # pointing straight down (-Z)
+        lo.visible_camera = False
+        lo.visible_glossy = False
+        lo.visible_transmission = False
+        lo.visible_diffuse = True
+        coll.objects.link(lo)
+
+    # L1 Fixture-matched lights (positioned 4cm cleanly beneath physical 2x2 troffers & linear strips)
+    z1 = Z_L1_CEIL - 0.05
+    for i, (lx, ly, en) in enumerate([
+        (26.5, 9.6, 160), (29.2, 7.2, 150), (29.0, 11.2, 140),           # East Lobby
+        (29.0, 2.5, 160),                                                # SE Suite
+        (10.8, 14.5, 180), (15.5, 14.5, 190), (20.2, 14.5, 180),         # North NOC
+        (9.5, 9.65, 110), (17.5, 9.65, 110),                             # L1 Corridor
+        (2.1, 14.2, 140), (2.1, 17.2, 110), (5.6, 14.2, 140), (5.6, 17.2, 110), # NW Restrooms + Vanity
+        (2.8, 7.5, 130),                                                 # West Receiving/UPS
+    ]):
+        add_area(f"TEL_Light_L1_{i:02d}", lx, ly, z1, 0.55, 0.55, en)
+    # L1 Core Switch Vault high-bay linear strips (bright crisp data-center illumination!)
+    for i, (lx, ly) in enumerate([(10.5, 3.55), (16.5, 3.55), (22.0, 3.55), (10.5, 5.85), (16.5, 5.85), (22.0, 5.85)]):
+        add_area(f"TEL_Light_Vault_{i:02d}", lx, ly, 3.14, 2.20, 0.22, 240, color=(0.95, 0.97, 1.0))
+    # SW Egress Stairwell (ceiling + mid-landing fixture-matched lights!)
+    add_area("TEL_Light_SWStair_Top", 3.30, 2.20, Z_L2_CEIL - 0.08, 1.35, 0.24, 220, color=(0.97, 0.98, 1.0))
+    add_area("TEL_Light_SWStair_Mid", 3.30, 1.40, 3.60, 0.70, 0.24, 170, color=(0.97, 0.98, 1.0))
+    # NE Glass Stair Tower ceiling linear light
+    add_area("TEL_Light_NEStair_Top", 29.6, 15.2, 8.50, 2.00, 0.30, 180, color=(0.98, 0.98, 1.0))
+
+    # L2 Fixture-matched lights
+    z2l = Z_L2_CEIL - 0.05
+    for i, (lx, ly, en) in enumerate([
+        (27.2, 7.2, 180), (29.8, 9.8, 180),                              # L2 Gallery & Kitchenette
+        (29.0, 2.5, 160),                                                # SE Director's Office
+        (18.2, 4.6, 200), (22.4, 4.6, 200),                              # L2 Executive Conference Room
+        (8.8, 4.6, 190), (12.4, 4.6, 190),                               # L2 Fiber Test Lab
+        (9.8, 14.6, 190), (15.0, 14.6, 210), (20.2, 14.6, 190),          # 3 North L2 Offices (203, 202, 201)
+        (3.8, 14.6, 180), (2.8, 7.6, 170),                               # NW Workroom & West Analyst Office
+        (11.5, 9.85, 110), (19.5, 9.85, 110),                            # L2 Corridor
+    ]):
+        add_area(f"TEL_Light_L2_{i:02d}", lx, ly, z2l, 0.55, 0.55, en)
+
+# ---------------------------------------------------------------------------
 # 8. Main Build, Metadata & Portable Asset Save
 # ---------------------------------------------------------------------------
 def main():
@@ -2030,6 +2503,7 @@ def main():
     M = build_materials()
     build_exterior(M, coll)
     build_interior(M, coll)
+    build_native_lights(coll)
 
     # Stamp authoritative identity metadata on all collection objects
     for obj in coll.objects:
@@ -2038,7 +2512,7 @@ def main():
         obj["purdue_code"] = "TEL"
         obj["purdue_address"] = "191 N University Street"
 
-    # Guarantee 0 LIGHT, 0 CAMERA, 0 stray objects outside Asset collection
+    # Guarantee 0 CAMERA, 0 stray objects outside Asset collection, 0 bad lights
     for ob in list(bpy.data.objects):
         if ob.name not in coll.objects:
             bpy.data.objects.remove(ob, do_unlink=True)
@@ -2047,23 +2521,27 @@ def main():
             bpy.data.collections.remove(c)
     scene.camera = None
 
-    # Ensure portable save with zero external files
+    # Ensure portable save with zero external files (all 6 procedural PNGs packed inside .blend)
     bpy.ops.wm.save_as_mainfile(filepath=str(ASSET_PATH))
 
-    # Print quick build stats
     total_v = sum(len(o.data.vertices) for o in coll.objects if o.type == "MESH")
     total_f = sum(len(o.data.polygons) for o in coll.objects if o.type == "MESH")
+    packed_imgs = [im.name for im in bpy.data.images if im.packed_file]
+    ext_imgs = [im.name for im in bpy.data.images if not im.packed_file and im.source == "FILE"]
+    bad_lights = [o.name for o in coll.objects if o.type == "LIGHT" and (o.visible_camera or o.visible_glossy or o.visible_transmission)]
     print(json.dumps({
         "saved_asset": str(ASSET_PATH),
         "scene": scene.name,
         "collection": coll.name,
-        "objects": [o.name for o in coll.objects],
         "object_count": len(coll.objects),
+        "mesh_count": sum(1 for o in coll.objects if o.type == "MESH"),
+        "lights_count": sum(1 for o in coll.objects if o.type == "LIGHT"),
+        "bad_lights": bad_lights,
         "total_verts": total_v,
         "total_faces": total_f,
         "materials_count": len(bpy.data.materials),
-        "images_count": len(bpy.data.images),
-        "lights_count": sum(1 for o in bpy.data.objects if o.type == "LIGHT"),
+        "packed_images": packed_imgs,
+        "external_images": ext_imgs,
     }, indent=2))
 
 if __name__ == "__main__":

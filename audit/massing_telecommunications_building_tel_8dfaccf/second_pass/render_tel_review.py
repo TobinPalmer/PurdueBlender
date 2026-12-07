@@ -243,7 +243,7 @@ w_sky.sky_type = "MULTIPLE_SCATTERING"
 w_sky.sun_disc = True
 w_sky.sun_elevation = math.radians(38.0)
 w_sky.sun_rotation = math.radians(135.0)
-w_bg.inputs["Strength"].default_value = 0.14
+w_bg.inputs["Strength"].default_value = 0.16
 wl.new(w_sky.outputs["Color"], w_bg.inputs["Color"])
 wl.new(w_bg.outputs["Background"], w_out.inputs["Surface"])
 
@@ -299,16 +299,16 @@ render_view("ext_06_sw_corner_oblique.png",     (-20.0, -18.0, 4.0),(10.0, 6.0, 
 render_view("ext_07_roof_aerial_matched.png",   (16.7, 9.1, 65.0),  (16.7, 9.1, 8.7),   ortho_scale=42.0, res=(780, 780), samples=18, sun_rot_deg=145)
 render_view("ext_08_entry_stair_closeup.png",   (41.5, 13.8, 2.2),  (30.5, 13.2, 4.0),  lens=34, samples=22, sun_rot_deg=110)
 
-# --- B. 9 INTERIOR VIEWS (100% Native Emissive Lighting + Sky Daylight through Windows!) ---
-render_view("int_01_east_lobby_reception.png",  (29.7, 11.4, 1.65), (26.6, 7.6, 1.35),  lens=24, samples=26, exposure=0.45)
-render_view("int_02_ne_glass_stair_tower.png",  (30.5, 13.1, 1.60), (29.4, 16.5, 2.70), lens=22, samples=26, exposure=0.30)
-render_view("int_03_l1_noc_operations.png",     (8.5, 17.2, 1.75),  (16.2, 11.5, 1.45), lens=24, samples=28, exposure=0.45)
-render_view("int_04_l1_core_switch_vault.png",  (23.6, 6.2, 1.80),  (13.5, 4.2, 1.45),  lens=24, samples=28, exposure=0.50)
-render_view("int_05_l1_nw_restroom.png",        (2.3, 11.4, 1.60),  (2.0, 17.6, 1.30),  lens=24, samples=24, exposure=0.45)
-render_view("int_06_l2_executive_conference.png",(24.4, 7.6, 5.95), (18.8, 3.8, 5.45),  lens=24, samples=26, exposure=0.45)
-render_view("int_07_l2_gallery_kitchenette.png",(30.8, 11.2, 5.95), (26.5, 7.2, 5.55),  lens=24, samples=26, exposure=0.45)
-render_view("int_08_l2_north_office_202.png",   (16.9, 11.5, 5.95), (14.4, 16.4, 5.65), lens=24, samples=26, exposure=0.45)
-render_view("int_09_sw_egress_stairwell.png",   (2.6, 4.2, 5.85),   (3.3, 1.4, 3.80),   lens=22, samples=24, exposure=0.45)
+# --- B. 9 INTERIOR VIEWS (100% Native Emissive + Fixture-Matched Invisible Area Lights at neutral exposure!) ---
+render_view("int_01_east_lobby_reception.png",  (29.7, 11.4, 1.65), (26.6, 7.6, 1.35),  lens=24, samples=24, exposure=0.10)
+render_view("int_02_ne_glass_stair_tower.png",  (30.5, 13.1, 1.60), (29.4, 16.5, 2.70), lens=22, samples=24, exposure=0.05)
+render_view("int_03_l1_noc_operations.png",     (8.5, 17.2, 1.75),  (16.2, 11.5, 1.45), lens=24, samples=24, exposure=0.10)
+render_view("int_04_l1_core_switch_vault.png",  (23.6, 6.2, 1.80),  (13.5, 4.2, 1.45),  lens=24, samples=24, exposure=0.10)
+render_view("int_05_l1_nw_restroom.png",        (3.35, 12.2, 1.55), (1.90, 16.4, 1.15), lens=22, samples=24, exposure=0.10)
+render_view("int_06_l2_executive_conference.png",(24.4, 7.6, 5.95), (18.8, 3.8, 5.45),  lens=24, samples=24, exposure=0.10)
+render_view("int_07_l2_gallery_kitchenette.png",(30.8, 11.2, 5.95), (26.5, 7.2, 5.55),  lens=24, samples=24, exposure=0.10)
+render_view("int_08_l2_north_office_202.png",   (16.9, 11.5, 5.95), (14.4, 16.4, 5.65), lens=24, samples=24, exposure=0.10)
+render_view("int_09_sw_egress_stairwell.png",   (2.6, 4.2, 5.85),   (3.3, 1.4, 3.80),   lens=22, samples=24, exposure=0.10)
 
 # --- C. 2 BISECTED FLOOR-PLAN CUTAWAYS (Level 1 & Level 2 complete walkable plan checks!) ---
 def render_cutaway(fname, z_cut):
