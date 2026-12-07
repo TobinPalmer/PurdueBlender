@@ -206,17 +206,16 @@ VIEWS = {
     'x_eave_corner_w': dict(cam=(-L - 9, -D - 9, 1.6), tgt=(-L + 2, -D + 2, 13.5), lens=30, sun=SW_SUN, exp=-0.4),
     'x_portal_se': dict(cam=(L + 18, 10.0, 4.0), tgt=(L, 9.5, 7.5), lens=35, sun=(141, 35), exp=-0.4),
     'x_portal_nw': dict(cam=(-L - 18, 7.4, 4.0), tgt=(-L, 7.4, 7.5), lens=35, sun=(321, 35), exp=-0.4),
-    'x_ne_entrance': dict(cam=(-5.5, D + 22, 1.6), tgt=(-5.5, D, 4.5), lens=30, sun=(50, 35), exp=-0.4),
+    'x_ne_entrance': dict(cam=(0.0, D + 24, 1.6), tgt=(0.0, D, 4.0), lens=30, sun=(50, 35), exp=-0.4),
+    'x_ne_portal_glazing': dict(cam=(-6.0, D + 10, 1.6), tgt=(0.0, D, 2.6), lens=30, sun=(50, 35), exp=-0.4),
     'x_roof_oblique': dict(cam=(-60, -70, 45), tgt=(0, 0, 14), lens=35, sun=SW_SUN, exp=-0.4),
     # cutaways (shader section planes, uncapped)
     'c_long_sw': dict(cam=(0, -D - 75, 1.5), tgt=(0, -D, 1.5), lens=30, cut=('y_lt', -16.2), sun=SW_SUN, exp=-0.2),
     'c_long_mid': dict(cam=(0, -D - 75, 1.5), tgt=(0, -D, 1.5), lens=30, cut=('y_lt', -0.6), sun=SW_SUN, exp=-0.2),
     'c_cross_atrium': dict(cam=(L + 20, 0, 3.8), tgt=(2.0, 0, 3.8), lens=40, cut=('x_gt', 2.0), sun=(141, 35), exp=-0.2),
-    'c_cross_lecture': dict(cam=(40.0, 0, 3.8), tgt=(-20.0, 0, 3.8), lens=40, cut=('x_gt', -20.0), sun=(141, 35), exp=-0.2),
+    'c_cross_rice': dict(cam=(40.0, 0, 3.8), tgt=(-20.0, 0, 3.8), lens=40, cut=('x_gt', 22.0), sun=(141, 35), exp=-0.2),
     'c_stair_se': dict(cam=(26.0, -25.0, 3.8), tgt=(26.0, 3.0, 3.8), lens=24, aspect=1.0, cut=('y_lt', 1.45), sun=SW_SUN, exp=-0.2),
-    # plan cuts (top-down ortho, NE up, SE right; cut 1.4-1.5 m above each floor)
-    'p_SB': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', -10.2), sun=(230, 65), exp=-0.4),
-    'p_B': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', -3.4), sun=(230, 65), exp=-0.4),
+    # plan cuts (top-down ortho, NE up, SE right; cut 1.4-1.5 m above each floor; B / SB are not modelled, brief 1.5)
     'p_1F': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', 1.4), sun=(230, 65), exp=-0.4),
     'p_2F': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', 7.7), sun=(230, 65), exp=-0.4),
     'p_3F': dict(cam=(0, 0, 80), plan=True, ortho=80, cut=('z_gt', 12.2), sun=(230, 65), exp=-0.4),
@@ -225,14 +224,13 @@ VIEWS = {
     'i_atrium_arch': dict(cam=(0.5, -3.0, 1.6), tgt=(0.5, -D, 5.2), lens=18, sun=SW_SUN, exp=0.8, interior=True),
     'i_atrium_gallery': dict(cam=(-6.4, -6.0, 7.91), tgt=(5.0, -12.0, 4.0), lens=20, sun=SW_SUN, exp=1.0, interior=True),
     'i_rice': dict(cam=(15.6, -2.3, 1.6), tgt=(28.0, -15.0, 1.0), lens=20, sun=SW_SUN, exp=1.4, interior=True),
-    'i_cafe': dict(cam=(-3.0, 2.0, 1.6), tgt=(3.0, 14.0, 1.1), lens=20, sun=SW_SUN, exp=1.6, interior=True),
-    'i_lobby': dict(cam=(-5.5, 2.0, 1.6), tgt=(-5.5, 16.0, 1.8), lens=20, sun=SW_SUN, exp=1.6, interior=True),
+    'i_cafe': dict(cam=(1.0, -4.6, 1.6), tgt=(12.5, -3.4, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
+    'i_brown': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.42, -8.5, 2.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
+    'i_lobby': dict(cam=(0.0, 2.0, 1.6), tgt=(0.0, 16.0, 2.5), lens=20, sun=SW_SUN, exp=1.4, interior=True),
+    'i_lobby_axis': dict(cam=(0.0, 14.0, 1.6), tgt=(0.0, -12.0, 2.5), lens=20, sun=SW_SUN, exp=1.2, interior=True),
     'i_corridor_1F': dict(cam=(10.0, 0.0, 1.6), tgt=(36.0, 0.0, 1.4), lens=24, sun=SW_SUN, exp=1.6, interior=True),
     'i_corridor_3F': dict(cam=(-20.0, 0.0, 12.39), tgt=(30.0, 0.0, 12.0), lens=24, sun=SW_SUN, exp=1.6, interior=True),
-    'i_lecture_B': dict(cam=(-28.9, -6.7, -3.3), tgt=(-14.9, -7.0, -4.4), lens=18, sun=SW_SUN, exp=1.6, interior=True),
-    'i_lecture_front': dict(cam=(-15.5, -11.3, -4.6), tgt=(-27.5, -4.0, -4.0), lens=18, sun=SW_SUN, exp=1.6, interior=True),
     'i_rice_band': dict(cam=(22.3, -15.6, 1.6), tgt=(22.3, -1.4, 2.7), lens=20, sun=SW_SUN, exp=1.4, interior=True),
-    'i_sb': dict(cam=(-12.6, 0.0, -10.0), tgt=(14.0, -2.0, -10.6), lens=20, sun=SW_SUN, exp=2.0, interior=True),
 }
 
 
