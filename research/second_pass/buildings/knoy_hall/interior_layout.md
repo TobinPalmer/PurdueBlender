@@ -79,8 +79,8 @@ This follows the brief section 1.5 "Below grade" ruling (2026-12-07): fully belo
 
 ### L5 penthouse and tower: estimates
 
-- **Penthouse:** mechanical room with air-handler boxes and a slab at L5, blank brick walls (bldg75 photo shows a blank box).
-- **Tower:** blank-walled stair/elevator tower. It is treated as a closed shaft above L4, with the flagpole on its roof (p38 photo).
+- **Penthouse (`R5_PH`):** mechanical room with air-handler boxes and a slab at L5, blank brick walls except the tan L5 door, galvanized safety-cage ladder and small louver on `PH_S` (`y = -3.75 m`).
+- **Tower (`R5_T`, `2E02`):** NW freight/service elevator hoistway (`gateway2018_p24` label `2E02` and hoistway cross), open vertically from L1 through L4 into the L5 overrun/machine space (`22.40 m` roof), with a tan L5 maintenance door on `TW_sw_10`, a galvanized caged walk-through roof ladder on `TW_13_ne`, and the flagpole on its roof (`p38`, `cam67`).
 
 ## 4. Finishes and lighting
 

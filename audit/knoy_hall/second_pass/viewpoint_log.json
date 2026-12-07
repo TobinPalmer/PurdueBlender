@@ -98,25 +98,27 @@
       ],
       "lens_mm": 35,
       "faces": [
-        "SB_E",
+        "CH_A",
+        "D",
         "ENT",
-        "NE ends"
+        "SED",
+        "NE terrace risers"
       ],
       "confidence": "low"
     },
     {
       "source": "campus_bldg75",
       "camera_local_m": [
-        75.0,
-        -12.0,
-        28.0
+        73.6,
+        -19.1,
+        1.6
       ],
       "target_local_m": [
-        0.0,
-        0.0,
-        8.0
+        4.0,
+        -5.0,
+        8.5
       ],
-      "lens_mm": 40,
+      "lens_mm": 36,
       "faces": [
         "SB_E",
         "CH_A",
@@ -126,7 +128,7 @@
         "penthouse",
         "tower"
       ],
-      "confidence": "medium"
+      "confidence": "high (6-landmark ground-level solve)"
     },
     {
       "source": "polytechnic_news_2017_pv",
@@ -199,7 +201,7 @@
         "W3",
         "RS4S_e"
       ],
-      "confidence": "medium-high"
+      "confidence": "qualitative only (off-centre crop of 4K frame)"
     },
     {
       "source": "flickr_69087768_west_nw",

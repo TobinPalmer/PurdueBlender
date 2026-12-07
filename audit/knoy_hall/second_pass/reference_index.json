@@ -2,7 +2,7 @@
   "building_id": "knoy_hall",
   "building_name": "Maurice G. Knoy Hall of Technology (Purdue bldg 75, KNOY)",
   "frame": "asset-local metres: +X east, +Y north, origin at manifest placement origin (campus 218.3895, 44.1200); headings are degrees clockwise from north",
-  "compiled": "2026-12-07 (round 3 Split research lead added)",
+  "compiled": "2026-12-07 (round 3c: NW tower ladder/door + r01 doc fixes)",
   "compiled_by": "Rossen second-pass agent (knoy_hall)",
   "note": "All images are public Purdue/agency sources viewed through ordinary public pages. Snapshots are downscaled reference copies for review; full-size originals stay in the cache folder. No site visit; no Street View/Maps image endpoints; no AI images.",
   "sources": [
@@ -121,7 +121,7 @@
       "image_url": "https://collections.lib.purdue.edu/campus/images/buildings/75-maurice-g-knoy-hall-of-technology.jpeg",
       "author_license": "Purdue University Libraries; reference only",
       "retrieval_date": "2026-12-07 (first pass record audit/batch4_knoy/purdue_campus_knoy_feature189_r23.json)",
-      "capture_date": "unknown (historic, likely 1980s)",
+      "capture_date": "unknown (2000s-2010s colour ground-level wide-angle photo)",
       "shows": [
         "SB_E east face with 4 ribbon strips",
         "chamfer CH_A/D strips",
@@ -132,12 +132,12 @@
       ],
       "viewpoint": {
         "position_local_m": [
-          70,
-          -10
+          73.6,
+          -19.1
         ],
-        "height_m": 25,
-        "heading_deg": 280,
-        "note": "elevated oblique from the E/SE"
+        "height_m": 1.6,
+        "heading_deg": 285,
+        "note": "ground-level wide-angle oblique from SE plaza (6-landmark camera solve, ~36 mm eq.)"
       },
       "local_path": "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
       "measured_or_estimated": "qualitative; strip counts per face"
@@ -176,7 +176,7 @@
       "retrieval_date": "2026-12-07",
       "capture_date": "unknown (winter, c. 1980s)",
       "shows": [
-        "east faces: SB_E strips, entrance block, NE terrace ends"
+        "CH_A chamfer and D diagonal ribbon strips (left receding walls), 1-storey lettered ENT block, SED and stepped NE terrace risers"
       ],
       "viewpoint": {
         "position_local_m": [
@@ -462,7 +462,7 @@
       "shows": [
         "Full unobstructed South face (S): L1-L3 27-pane ribbon strips (u 6.91..31.60 m), L4 19-pane strip east of S4a (u 6.91..24.28 m), solid 6.91 m east brick pier for Stair 2S01 with L1 double egress door + sconce + retaining wall/rail",
         "4th-storey setback west-facing wall RS4S_e (S4a-S4b): NOT blank - carries a 22-pane L4 ribbon window + tan roof-access door/panel + 6-pane south strip, with exhaust duct and 4 curb units on R3_strip roof",
-        "West faces: W3 (L3 28-pane ribbon strip, L2 completely blank brick, L1 6-pane strip south of MGL scar + 14-pane strip north of MGL scar); W_3_4 + south W_4_Pw + Penthouse completely solid blank brick; northern west wall (y +6.67..+24.83, rooms 297-287) with 18-pane L2/L3/L4 ribbon strips and recessed L1 entrance; NW Tower (TW) completely blank brick with L5 roof-access door, ladder and flagpole",
+        "West faces: W3 (L3 28-pane ribbon strip, L2 completely blank brick, L1 6-pane strip south of MGL scar + 14-pane strip north of MGL scar); W_3_4 + south W_4_Pw + Penthouse completely solid blank brick; northern west wall (y +4.85..+24.83) with 18-pane L2/L3/L4 ribbon strips and recessed L1 4-leaf entrance; NW Tower (TW): blank outer faces, tan L5 roof-access door + sconce on SW-facing TW_sw_10 (near T_sw), galvanized caged walk-through roof ladder on NE-facing TW_13_ne, and flagpole",
         "Thin flush dark metal parapet cap on all 4-storey roofs, R3_strip, Penthouse and Tower (NO pale limestone coping there), plus 28-panel PV array + solar-thermal rack on R4_south"
       ],
       "viewpoint": {
@@ -474,7 +474,7 @@
         "heading_deg": 25,
         "note": "elevated 4K fixed webcam on roof of Brown Laboratory of Chemistry looking NNE across open Gateway excavation"
       },
-      "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_overview.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_knoy_south_west_crop.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+      "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_overview.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_06_01_knoy_south_west_crop.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_cam68_nw_tower_ladder_door_zoom.jpg",
       "measured_or_estimated": "pane counts MEASURED directly on 3840x2160 frames and cross-checked with p24 vector CAD ticks"
     },
     {
@@ -519,7 +519,8 @@
           130
         ],
         "height_m": 22.0,
-        "heading_deg": 155
+        "heading_deg": 155,
+        "note": "off-centre top-left sub-crop (x 0..0.42, y 0.08..0.78) of 3840x2160 frame; use qualitatively (principal point not centred)"
       },
       "local_path": "audit/knoy_hall/second_pass/sources/ecn_cam68_2020_08_25_knoy_nw_west_oblique.jpg",
       "measured_or_estimated": "corroborating oblique"
