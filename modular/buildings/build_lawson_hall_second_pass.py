@@ -113,6 +113,31 @@ REP["new_objects"] = sorted(o.name for o in made)
 # ------------------------------------------------------------------ protrusion / opening audit of kept interior objects
 P3.interior_audit(ctx, interior, REP)
 
+# below-grade check, measured exactly as sp_render measures (evaluated depsgraph; MESH, CURVE and FONT; hidden
+# objects included): sp_render puts its ground plane at the collection's lowest point, so anything below grade
+# makes the site apron read as a raised slab. Kept interior objects are raised (logged, brief 1.6); builder
+# objects are only reported (a builder bug to fix at its source).
+from mathutils import Vector
+def ezmin(o, dg):
+    oe = o.evaluated_get(dg)
+    return min((oe.matrix_world @ Vector(c)).z for c in oe.bound_box)
+
+def depth(o):
+    d = 0
+    while o.parent is not None:
+        o = o.parent; d += 1
+    return d
+
+bpy.context.view_layer.update()
+REP["raised_below_grade"] = []
+for o in sorted((o for o in interior if o.type in ("MESH", "CURVE", "FONT")), key=lambda o: (depth(o), o.name)):
+    zmin = ezmin(o, bpy.context.evaluated_depsgraph_get())
+    if zmin < -1e-4:
+        mw = o.matrix_world.copy(); mw.translation.z -= zmin; o.matrix_world = mw
+        bpy.context.view_layer.update()
+        REP["raised_below_grade"].append({"name": o.name, "type": o.type, "parent": o.parent.name if o.parent else None,
+                                          "hidden": bool(o.hide_render), "zmin_before": round(zmin, 3)})
+
 # ------------------------------------------------------------------ save
 bpy.context.view_layer.update()
 for o in coll.all_objects:
@@ -120,8 +145,12 @@ for o in coll.all_objects:
         o.parent = root
 assert tuple(root.matrix_world.translation) == (0.0, 0.0, 0.0)
 REP["object_count"] = len(coll.all_objects)
-low = sorted(((wbb(o)[4], o.name) for o in coll.all_objects if o.type == "MESH" and not o.hide_render))[:12]
-REP["lowest_objects"] = [[n, round(z, 3)] for z, n in low]
+dg = bpy.context.evaluated_depsgraph_get()
+low = sorted((ezmin(o, dg), o.name, o.type, bool(o.hide_render)) for o in coll.all_objects if o.type in ("MESH", "CURVE", "FONT"))
+REP["lowest_objects"] = [[n, round(z, 3), t, h] for z, n, t, h in low[:12]]
+REP["below_grade_after"] = [n for z, n, t, h in low if z < -1e-4]
+if REP["below_grade_after"]:
+    print("LWSN_WARNING below grade after the raise:", REP["below_grade_after"])
 os.makedirs(os.path.dirname(REPORT), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 REP["out"] = OUT
