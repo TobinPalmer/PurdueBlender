@@ -1,6 +1,6 @@
 # Interior status: Rossen second-pass batch
 
-Generated 2026-12-07T11:34:07+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
+Generated 2026-12-07T17:46:39+00:00 by [tools/interior_report.py](tools/interior_report.py). Do not edit by hand; rerun the tool.
 
 **Rule (user, 2026-12-07 01:15 EST):** every agent launched after wave 1 works only on the exterior ([AGENT_BRIEF.md](AGENT_BRIEF.md) section 1.6) and records which interior the building has. The ten wave-1 buildings started with interior scope (section 1.5) and are scored on it. Exterior-only buildings keep whatever interior objects they already had; nobody reviews or improves them.
 
@@ -11,33 +11,33 @@ Generated 2026-12-07T11:34:07+00:00 by [tools/interior_report.py](tools/interior
 ## Summary
 
 - Buildings listed: 115 (including 4 blocked).
-- Sources: inspected 8, reviewed 0, estimate only 103.
-- Levels: none 16, placeholder 19, partial 41, complete 1, unknown 38.
-- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 1. **Every other building below does not have a finished interior.**
+- Sources: inspected 13, reviewed 1, estimate only 97.
+- Levels: none 16, placeholder 19, partial 37, complete 5, scored 1, unknown 37.
+- Interior done (inspected `complete`, or wave-1 interior confirmed at the bar): 5. **Every other building below does not have a finished interior.**
 
 ## All buildings
 
 | Rank | Building | Mode | Interior | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 2 | Mechanical Engineering | exterior + interior | partial | estimate | 37 of 55 objects have interior names (partition 37) |
-| 4 | R. B. Wetherill Laboratory of Chemistry | exterior + interior | partial | estimate | 33 of 362 objects have interior names (corridor 10, partition 10, elevator 5, interior 5); 15 ambiguous (stair 10, chair 3, table 2) |
+| 4 | R. B. Wetherill Laboratory of Chemistry | exterior + interior | **complete** | inspected (provisional) | All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + elevator, split-level entrance lobby, WTHR 200 tiered lecture hall, Leighty Commons, WTHR 120/160 room |
 | 6 | Hovde Hall | exterior + interior | partial | estimate | 33 of 760 objects have interior names (room 14, desk 7, bookcase 5, ceiling 3); 116 ambiguous (chair 69, stair 36, seat 16) |
-| 8 | Potter Engineering | exterior + interior | partial | estimate | 20 of 500 objects have interior names (cabinet 9, interior 4, partitions 4, room 3); 36 ambiguous (stair 34, seat 2) |
-| 10 | Lambertus Hall | exterior + interior | partial | estimate | 73 of 102 objects have interior names (interior 73, office 4, partition 2) |
+| 8 | Potter Engineering | exterior + interior | **complete** | inspected (provisional) | r01 rebuilt the interior from the registered 2016 plans. r02 (builder ready, not built yet) follows brief 1.5: the fully below-grade basement and mezzanine M060 are documented in interior_layout.md ('Below grade (not modelled: sp_render ground constraint)') and removed from the model; F1-F3 and pent |
+| 10 | Lambertus Hall | exterior + interior | **complete** | inspected (provisional) | r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; revi |
 | 12 | Materials Science and Electrical Engineering | exterior + interior | **complete** | inspected (provisional) | Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos). |
-| 14 | Forney Hall of Chemical Engineering | exterior + interior | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
+| 14 | Forney Hall of Chemical Engineering | exterior + interior | scored | reviewed | interior best 8.75/10 (last 8.75 on r01, 1 reviews) |
 | 16 | Stewart Center | exterior + interior | partial | estimate | 20 of 2764 objects have interior names (ceiling 8, interior 8, desk 4, carpet 1); 617 ambiguous (seat 504, chair 96, stair 8) |
-| 18 | Neil Armstrong Hall | exterior + interior | partial | estimate | 20 of 446 objects have interior names (ceiling 6, desk 5, atrium 3, partition 3); 91 ambiguous (chair 64, table 20, slab 4) |
+| 18 | Neil Armstrong Hall | exterior + interior | **complete** | inspected (provisional) | r09 interior module (build_neil_armstrong_hall_interior.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby, ARMS 1010, high bay, corridors/rooms (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet review |
 | 20 | Knoy Hall | exterior + interior | partial | estimate | 48 of 158 objects have interior names (partition 45, interior 3, partitions 3); 13 ambiguous (slab 7, stair 6) |
 | 22 | American Railway Building | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (r00 baseline): two floor slabs, a 13-tread interior stair with landing and rails, open-plan worktables with chairs and monitors on both floors, low partitions, a cafe counter, lounge ottomans, a teaming table, a glass partition, a focus booth and pendant light |
-| 24 | Psychological Sciences Building | exterior only | partial | inspected (provisional) | Provisional, from object inspection of the first-pass asset: five schematic floor slabs with corridor/room partition walls, simple furniture and 42 room-label text objects; no stairs and no evidence-based layout, and the five above-grade floors disagree with Purdue OEP's four stories plus basement ( |
+| 24 | Psychological Sciences Building | exterior only | partial | inspected (provisional) | Provisional (object inspection of r01; cutaways on the final revision): the first-pass schematic interior is kept: five floor slabs (z 0.28-12.12 m, first-pass levels that do not follow the exterior floor lines), corridor and room partition walls, simple furniture and room-label text objects, re-cut |
 | 26 | Lawson Hall | exterior only | partial | inspected (provisional) | Provisional (baseline, first-pass asset; object inventory only, no cutaway yet): floors 1-3 have slabs, plan-derived partitions (59 L1 partition boxes plus merged L2/L3 partition meshes), the tiered 1142 lecture hall with 63 seats, the two-storey Commons with the Harris video wall and Kurz display c |
-| 28 | Hicks Library | exterior only | partial | inspected (provisional) | Provisional (first-pass asset): a subterranean interior exists - two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation) |
-| 30 | Math Sciences | exterior only | partial | inspected (provisional) | Provisional, from the baseline (first-pass) object list only, before cutaways. Nine typical floor slabs (02-10) and a ground slab exist, plus three furnished spaces: a third-floor library (stacks, books, carrels, group rooms, testing room 352, core stairs and elevators), the MATH 175 tiered lecture  |
-| 32 | Union Club Hotel | exterior only | none | inspected (provisional) | Provisional (baseline, first-pass asset 716e12ab): no interior geometry. The main mesh 'Union Club Hotel' is the GIS footprint extruded to 19.23 m as a single closed-top shell (8 rings x 53 vertices, no slabs, partitions or rooms); all other objects are facade attachments (glazing, sills, reveals, m |
+| 28 | Hicks Library | exterior only | partial | inspected (provisional) | The first-pass underground study floor is kept: two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation). r01 adds a shal |
+| 30 | Math Sciences | exterior only | partial | inspected (provisional) | Provisional (cutaways come with the final revision). Kept first-pass interior: nine typical floor plates (F02-F10) rebuilt at the measured floor levels, the MATH 175 tiered lecture hall on the ground floor, a furnished third-floor library set and a 10th-floor seminar/lounge set, plus glazing support |
+| 32 | Union Club Hotel | exterior only | none | inspected (provisional) | r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07). |
 | 34 | Peirce Hall | exterior only | partial | inspected (provisional) | Provisional, from the first-pass asset (SHA 2bdd1fd2981f): an 'Interior_Interpretive' sub-collection of 491 objects plus about 170 'Interpretive PRCE classroom' objects gives three floor plates (z 0.35, 3.95, 7.65), schematic corridor partitions, two stair cores, office and classroom furniture and a |
 | 36 | Matthews Hall (MTHW) | exterior only | unknown | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior |
-| 38 | Agricultural Administration Building | exterior only | none | estimate | 0 of 6 objects have interior names |
+| 38 | Agricultural Administration Building | exterior only | none | inspected (provisional) | Provisional (pending baseline inspection): first-pass build_evidence.json states 'Interior: Not modeled; no verified floor-plan source was located.' The asset is a 6-object extruded GIS shell with facade boxes. |
 | 40 | Yue-Kong Pao Hall | exterior only | partial | estimate | 34 of 363 objects have interior names (classroom 15, lobby 12, interior 6, ceiling 1); 47 ambiguous (seat 45, slab 2) |
 | 42 | Purdue Graduate Student Center | exterior only | placeholder | estimate | 14 of 63 objects have interior names (lounge 7, desk 2, kitchen 2, lobby 2); 13 ambiguous (chair 12, table 1) |
 | 44 | Ralph & Bettye Bailey Hall (BALY) | exterior only | placeholder | estimate | master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior; README: facade direction, heights, and first-floor interior layout remain estimates or schematic |

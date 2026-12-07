@@ -7,9 +7,17 @@ with a capped thread count, writes the full log to a file and prints only the ta
 Slots are handed out first come first served (heartbeat tickets in <git-dir>/next30/blender_queue/),
 and Blender runs at below-normal CPU priority so the machine stays responsive.
 
+Express lane: short jobs (object inspection, fresh-open checks, probes, diagnostics, --python-expr
+queries) get their own small pool of slots (default 2; <git-dir>/next30/blender_quick_max.txt), so
+they no longer wait hours behind renders. A job goes there automatically when every --python script
+name contains inspect/fresh_open/probe/diag (or it only uses --python-expr) and nothing renders, or
+when you pass --quick. Express jobs run at normal priority with at most 2 threads and are killed
+after 20 minutes (QUICK_CAP); renders and builds never belong there. Pass --no-quick to force the
+main queue.
+
 Usage:
   python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> [--timeout 3600]
-         [--threads 3] [--log path] [--tail 40] -- <blender args>
+         [--threads 3] [--log path] [--tail 40] [--quick | --no-quick] -- <blender args>
 
 Examples:
   ... run_blender.py --building armory -- --python modular/buildings/second_pass/build_armory.py
@@ -33,6 +41,10 @@ import time
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 BLENDER = os.environ.get("NEXT30_BLENDER") or r"C:\Users\gotse\Documents\Codex\2026-10-25\github-plugin-github-openai-curated-remote\outputs\blender\blender-5.2.3-windows-x64\blender.exe"
 DEFAULT_SLOTS = 4
+QUICK_DEFAULT_SLOTS = 2
+QUICK_CAP = 1200  # seconds; hard limit for express-lane jobs
+QUICK_HINTS = ("inspect", "fresh_open", "probe", "diag")
+RENDER_FLAGS = {"-f", "-a", "--render-frame", "--render-anim", "--render-output", "-o"}
 
 
 def now():
@@ -70,12 +82,31 @@ def repo_paths():
     return root, gdir
 
 
-def max_slots(base):
+def max_slots(base, fname="blender_max.txt", default=DEFAULT_SLOTS):
     try:
-        with open(os.path.join(base, "blender_max.txt")) as f:
+        with open(os.path.join(base, fname), encoding="utf-8-sig") as f:
             return max(1, int(f.read().strip()))
     except Exception:
-        return DEFAULT_SLOTS
+        return default
+
+
+def looks_quick(bargs):
+    """True for short read-only jobs: every --python script is an inspect/fresh_open/probe/diag
+    script (or there are only --python-expr queries), and nothing asks Blender to render."""
+    bl = bargs[:bargs.index("--")] if "--" in bargs else list(bargs)
+    if any(x in RENDER_FLAGS for x in bl):
+        return False
+    scripts, exprs = [], []
+    for i, x in enumerate(bl[:-1]):
+        if x in ("--python", "-P"):
+            scripts.append(os.path.basename(bl[i + 1]).lower())
+        elif x == "--python-expr":
+            exprs.append(bl[i + 1].lower())
+    if any("render" in s for s in scripts + exprs):
+        return False
+    if scripts:
+        return all(any(h in s for h in QUICK_HINTS) for s in scripts)
+    return bool(exprs)
 
 
 def rmtree_quiet(d):
@@ -105,7 +136,7 @@ def _write_ticket(path, who):
         pass
 
 
-def acquire(base, who, wait):
+def acquire(base, who, wait, quick=False):
     """Wait for a machine-wide Blender slot, first come first served.
 
     Every waiter keeps a heartbeat ticket in <git-dir>/next30/blender_queue/ named
@@ -113,8 +144,8 @@ def acquire(base, who, wait):
     live tickets that fit into the free slots, so nobody starves while others keep winning a
     random polling race. Tickets of dead waiters (or without a heartbeat) are reaped.
     """
-    sd = os.path.join(base, "blender_slots")
-    qd = os.path.join(base, "blender_queue")
+    sd = os.path.join(base, "blender_qslots" if quick else "blender_slots")
+    qd = os.path.join(base, "blender_qqueue" if quick else "blender_queue")
     os.makedirs(sd, exist_ok=True)
     os.makedirs(qd, exist_ok=True)
     me = "%.6f_%d.json" % (time.time(), os.getpid())
@@ -129,7 +160,7 @@ def acquire(base, who, wait):
                 os.utime(ticket, None)
             except OSError:
                 _write_ticket(ticket, who)
-            n = max_slots(base)
+            n = max_slots(base, "blender_quick_max.txt", QUICK_DEFAULT_SLOTS) if quick else max_slots(base)
             free = [k for k in range(n) if not os.path.isdir(os.path.join(sd, "slot_%d" % k))]
             live = []
             for name in sorted(os.listdir(qd)):
@@ -184,8 +215,8 @@ def acquire(base, who, wait):
                         holders.append("%s(%s)" % (o.get("who"), o.get("since", "")[11:19]))
                     except Exception:
                         pass
-                print("run_blender: waiting for a Blender slot (%d max, queue position %d of %d) held by: %s"
-                      % (n, pos + 1, len(live), ", ".join(holders)), flush=True)
+                print("run_blender: waiting for a%s Blender slot (%d max, queue position %d of %d) held by: %s"
+                      % ("n express" if quick else "", n, pos + 1, len(live), ", ".join(holders)), flush=True)
                 last_note = time.time()
             time.sleep(3 + random.random() * 3)
     finally:
@@ -212,7 +243,15 @@ def main():
     ap.add_argument("--log", default="")
     ap.add_argument("--tail", type=int, default=40)
     ap.add_argument("--wait", type=int, default=4 * 3600)
+    ap.add_argument("--quick", action="store_true", help="short job (< 20 min, no rendering): use the express lane")
+    ap.add_argument("--no-quick", action="store_true", help="never use the express lane")
     a = ap.parse_args(own)
+    quick = (a.quick or looks_quick(bargs)) and not a.no_quick
+    if quick:
+        a.timeout = min(a.timeout, QUICK_CAP)
+        a.threads = min(a.threads, 2)
+        print("run_blender: express lane (short job; %d threads, killed after %ds; --no-quick for the main queue)"
+              % (a.threads, a.timeout), flush=True)
 
     root, gdir = repo_paths()
     base = os.path.join(gdir, "next30")
@@ -228,7 +267,7 @@ def main():
     bargs = [x for x in bargs if x not in drop]
     cmd = [BLENDER, "-b", "--factory-startup", "-noaudio", "-t", str(a.threads), "--python-exit-code", "1"] + bargs
 
-    slot = acquire(base, a.building, a.wait)
+    slot = acquire(base, a.building, a.wait, quick)
     if slot is None:
         print("run_blender: no slot within %ds; try again later" % a.wait)
         return 75
@@ -240,10 +279,12 @@ def main():
             lf.flush()
             # below-normal priority: same render throughput, but the laptop, git and the agents'
             # own tool calls stay responsive while 4-6 renders saturate the CPU
-            flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if os.name == "nt" else 0
+            # express-lane jobs are short (capped), so they run at normal priority and finish quickly
+            flags = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if (os.name == "nt" and not quick) else 0
             p = subprocess.Popen(cmd, cwd=root, stdout=lf, stderr=subprocess.STDOUT, creationflags=flags)
             with open(os.path.join(slot, "owner.json"), "w", encoding="utf-8") as f:
-                json.dump({"pid": os.getpid(), "blender_pid": p.pid, "who": a.building, "since": now()}, f)
+                json.dump({"pid": os.getpid(), "blender_pid": p.pid, "who": a.building, "since": now(),
+                       "lane": "express" if quick else "main"}, f)
             try:
                 rc = p.wait(timeout=a.timeout)
             except subprocess.TimeoutExpired:
@@ -265,6 +306,9 @@ def main():
     print("run_blender: exit %s after %.0fs; full log: %s" % (rc, dt, os.path.relpath(log, root) if log.startswith(root) else log))
     if rc == 124:
         print("run_blender: TIMEOUT after %ds (process tree killed)" % a.timeout)
+        if quick:
+            print("run_blender: express-lane jobs are capped at %ds; rerun with --no-quick if it really needs longer"
+                  % QUICK_CAP)
     return rc
 
 

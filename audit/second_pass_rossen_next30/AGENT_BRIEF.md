@@ -293,6 +293,7 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building <id> -- <
 ```
 
 - The wrapper adds `-b --factory-startup -noaudio -t 3 --python-exit-code 1`. Machine-wide Blender slots are limited, so waiting for one is normal. The timeout defaults to 3600 s (`--timeout`).
+- **Express lane for short jobs (2026-12-07 13:00):** object inspections, fresh-open checks, probes, diagnostics and `--python-expr` queries get their own 2 slots, so they no longer wait hours behind renders. The wrapper picks the lane by itself when every `--python` script name contains `inspect`, `fresh_open`, `probe` or `diag` (or there are only `--python-expr` queries) and nothing renders; pass `--quick` for any other short read-only job. Express jobs get at most 2 threads and are killed after 20 minutes, so never put builds or renders there (`--no-quick` forces the main queue). Keep inspections and renders in **separate** run_blender calls: a combined script waits in the main queue.
 - Logs go to `.git/next30/logs/`, and only the tail is printed. Read more with `Get-Content <log> -Tail 80`.
 - **Official review render set** (master harness, Cycles CPU): `--python scripts/second_pass/sp_render.py -- <asset.blend> <out_dir> [--views north,roof] [--res 1100] [--samples 24] [--collection Asset_<id>]`.
   - It renders 13 views: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east and eye_west.

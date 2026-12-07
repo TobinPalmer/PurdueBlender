@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T11:34:07+00:00",
+  "generated_at": "2026-12-07T17:46:39+00:00",
   "rows": [
     {
       "rank": 2,
@@ -24,14 +24,18 @@
       "mode": "exterior_and_interior",
       "phase": "building",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "33 of 362 objects have interior names (corridor 10, partition 10, elevator 5, interior 5); 15 ambiguous (stair 10, chair 3, table 2)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods, offices, stairs S1/S2/S3/S5/S6 + elevator, split-level entrance lobby, WTHR 200 tiered lecture hall, Leighty Commons, WTHR 120/160 room",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "33 of 362 objects have interior names (corridor 10, partition 10, elevator 5, interior 5); 15 ambiguous (stair 10, chair 3, table 2)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "research/second_pass/buildings/wetherill_laboratory_of_chemistry/interior_layout.md",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md"
+      ],
+      "checked_revision": "r01"
     },
     {
       "rank": 6,
@@ -54,16 +58,22 @@
       "building_id": "potter_engineering",
       "name": "Potter Engineering",
       "mode": "exterior_and_interior",
-      "phase": "research",
+      "phase": "building",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "20 of 500 objects have interior names (cabinet 9, interior 4, partitions 4, room 3); 36 ambiguous (stair 34, seat 2)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "r01 rebuilt the interior from the registered 2016 plans. r02 (builder ready, not built yet) follows brief 1.5: the fully below-grade basement and mezzanine M060 are documented in interior_layout.md ('Below grade (not modelled: sp_render ground constraint)') and removed from the model; F1-F3 and pent",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "20 of 500 objects have interior names (cabinet 9, interior 4, partitions 4, room 3); 36 ambiguous (stair 34, seat 2)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "plans_2016",
+        "study_text",
+        "smart_lab_facilities",
+        "lidar_2018"
+      ],
+      "checked_revision": null
     },
     {
       "rank": 10,
@@ -72,26 +82,37 @@
       "mode": "exterior_and_interior",
       "phase": "building",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "73 of 102 objects have interior names (interior 73, office 4, partition 2)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "r01 built: slabs at 4.4/8.4/12.4/16.2, Build@Scale high bay, north lobby, L2-L5 rooms traced from BSA plans B-F (143 room records), cores, NE stair, furniture, lights; basement documented, not modelled (brief 1.5). r01 fresh-open and official renders done; extra renders and comparisons running; revi",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "73 of 102 objects have interior names (interior 73, office 4, partition 2)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "BSA project-story plans A-F",
+        "Ennead and BSA interior photos",
+        "BEP page"
+      ],
+      "checked_revision": null
     },
     {
       "rank": 12,
       "building_id": "materials_science_and_electrical_engineering_msee",
       "name": "Materials Science and Electrical Engineering",
       "mode": "exterior_and_interior",
-      "phase": "in_review",
+      "phase": "fixing",
       "final_status": null,
       "level": "complete",
       "source": "inspected (provisional)",
       "summary": "Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos).",
-      "interior_score": null,
+      "interior_score": {
+        "best": 8.9,
+        "last": 8.9,
+        "last_revision": "r01",
+        "count": 1,
+        "confirmed_accepted": false
+      },
       "estimate_level": "partial",
       "estimate_summary": "41 of 1200 objects have interior names (atrium 32, interior 9, partition 4)",
       "readme_note": "",
@@ -106,12 +127,18 @@
       "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
       "name": "Forney Hall of Chemical Engineering",
       "mode": "exterior_and_interior",
-      "phase": "in_review",
+      "phase": "fixing",
       "final_status": null,
-      "level": "unknown",
-      "source": "estimate",
-      "summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior",
-      "interior_score": null,
+      "level": "scored",
+      "source": "reviewed",
+      "summary": "interior best 8.75/10 (last 8.75 on r01, 1 reviews)",
+      "interior_score": {
+        "best": 8.75,
+        "last": 8.75,
+        "last_revision": "r01",
+        "count": 1,
+        "confirmed_accepted": false
+      },
       "estimate_level": "unknown",
       "estimate_summary": "master manifest lists only 1 object(s) (joined mesh); names cannot show whether it has an interior",
       "readme_note": "",
@@ -138,23 +165,26 @@
       "building_id": "neil_armstrong_hall",
       "name": "Neil Armstrong Hall",
       "mode": "exterior_and_interior",
-      "phase": "research",
+      "phase": "building",
       "final_status": null,
-      "level": "partial",
-      "source": "estimate",
-      "summary": "20 of 446 objects have interior names (ceiling 6, desk 5, atrium 3, partition 3); 91 ambiguous (chair 64, table 20, slab 4)",
+      "level": "complete",
+      "source": "inspected (provisional)",
+      "summary": "r09 interior module (build_neil_armstrong_hall_interior.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby, ARMS 1010, high bay, corridors/rooms (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet review",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "20 of 446 objects have interior names (ceiling 6, desk 5, atrium 3, partition 3); 91 ambiguous (chair 64, table 20, slab 4)",
       "readme_note": "",
-      "evidence": []
+      "evidence": [
+        "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md"
+      ],
+      "checked_revision": "r09 (WIP)"
     },
     {
       "rank": 20,
       "building_id": "knoy_hall",
       "name": "Knoy Hall",
       "mode": "exterior_and_interior",
-      "phase": "building",
+      "phase": "in_review",
       "final_status": null,
       "level": "partial",
       "source": "estimate",
@@ -170,7 +200,7 @@
       "building_id": "american_railway_building",
       "name": "American Railway Building",
       "mode": "exterior_only",
-      "phase": "in_review",
+      "phase": "fixing",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
@@ -191,26 +221,27 @@
       "building_id": "psychological_sciences",
       "name": "Psychological Sciences Building",
       "mode": "exterior_only",
-      "phase": "building",
+      "phase": "fixing",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
-      "summary": "Provisional, from object inspection of the first-pass asset: five schematic floor slabs with corridor/room partition walls, simple furniture and 42 room-label text objects; no stairs and no evidence-based layout, and the five above-grade floors disagree with Purdue OEP's four stories plus basement (",
+      "summary": "Provisional (object inspection of r01; cutaways on the final revision): the first-pass schematic interior is kept: five floor slabs (z 0.28-12.12 m, first-pass levels that do not follow the exterior floor lines), corridor and room partition walls, simple furniture and room-label text objects, re-cut",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "60 of 80 objects have interior names (room 40, desk 9, office 6, corridor 5); 5 ambiguous (chair 4, seat 1)",
       "readme_note": "",
       "evidence": [
-        "audit/psychological_sciences/second_pass/baseline_next30/fresh_open_check.json"
+        "audit/psychological_sciences/second_pass/r01/builder_report.json",
+        "audit/psychological_sciences/second_pass/r01/asset_inventory.json"
       ],
-      "checked_revision": "r00_baseline (first-pass asset d7ea1a71cb28, provisional)"
+      "checked_revision": "r01 (provisional)"
     },
     {
       "rank": 26,
       "building_id": "lawson_hall",
       "name": "Lawson Hall",
       "mode": "exterior_only",
-      "phase": "research",
+      "phase": "in_review",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
@@ -220,7 +251,8 @@
       "estimate_summary": "89 of 619 objects have interior names (partition 59, office 16, desk 8, restroom 6); 352 ambiguous (chair 166, stair 69, seat 63)",
       "readme_note": "",
       "evidence": [
-        "audit/lawson_hall/second_pass/baseline_next30/fresh_open_baseline.json"
+        "audit/lawson_hall/second_pass/baseline_next30/fresh_open_baseline.json",
+        "audit/lawson_hall/second_pass/r01/build_report.json"
       ],
       "checked_revision": "baseline"
     },
@@ -229,65 +261,73 @@
       "building_id": "hicks_library",
       "name": "Hicks Library",
       "mode": "exterior_only",
-      "phase": "research",
+      "phase": "fixing",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
-      "summary": "Provisional (first-pass asset): a subterranean interior exists - two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation)",
+      "summary": "The first-pass underground study floor is kept: two below-grade slabs (z -5.65 m and -9.95 m), foundation walls, columns, book stacks, an atrium with bronze guardrails and a central spiral stair, a Stewart Center connector and about 311 furniture objects (2013 lounge interpretation). r01 adds a shal",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "29 of 343 objects have interior names (desk 19, lounge 4, carpet 2, atrium 1); 184 ambiguous (chair 96, table 50, seat 36)",
       "readme_note": "height, roof, and interior remain estimated",
       "evidence": [
+        "audit/hicks_library/second_pass/r01/interior_cuts/cut_x.jpg",
+        "audit/hicks_library/second_pass/r01/interior_cuts/cut_y.jpg",
+        "audit/hicks_library/second_pass/r01/interior_cuts/cut_z.jpg",
+        "audit/hicks_library/second_pass/r01/build_log.json",
         "audit/hicks_library/second_pass/baseline_next30/inspect_detail.json"
       ],
-      "checked_revision": "baseline"
+      "checked_revision": "r01"
     },
     {
       "rank": 30,
       "building_id": "math_sciences",
       "name": "Math Sciences",
       "mode": "exterior_only",
-      "phase": "research",
+      "phase": "in_review",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
-      "summary": "Provisional, from the baseline (first-pass) object list only, before cutaways. Nine typical floor slabs (02-10) and a ground slab exist, plus three furnished spaces: a third-floor library (stacks, books, carrels, group rooms, testing room 352, core stairs and elevators), the MATH 175 tiered lecture ",
+      "summary": "Provisional (cutaways come with the final revision). Kept first-pass interior: nine typical floor plates (F02-F10) rebuilt at the measured floor levels, the MATH 175 tiered lecture hall on the ground floor, a furnished third-floor library set and a 10th-floor seminar/lounge set, plus glazing support",
       "interior_score": null,
       "estimate_level": "partial",
       "estimate_summary": "70 of 593 objects have interior names (desk 40, ceiling 12, room 12, carpet 2); 186 ambiguous (chair 165, seat 56, table 14)",
       "readme_note": "",
       "evidence": [
         "audit/math_sciences/second_pass/baseline_next30/inspect_baseline.json",
-        "audit/math_sciences/second_pass/baseline_next30/objects_baseline.json"
+        "audit/math_sciences/second_pass/baseline_next30/objects_baseline.json",
+        "audit/math_sciences/second_pass/r01/closeups/cu_west_entrance.jpg",
+        "audit/math_sciences/second_pass/r01/closeups/cu_west_canopy.jpg"
       ],
-      "checked_revision": "r00"
+      "checked_revision": "r01"
     },
     {
       "rank": 32,
       "building_id": "massing_union_club_hotel_0d22460",
       "name": "Union Club Hotel",
       "mode": "exterior_only",
-      "phase": "research",
+      "phase": "fixing",
       "final_status": null,
       "level": "none",
       "source": "inspected (provisional)",
-      "summary": "Provisional (baseline, first-pass asset 716e12ab): no interior geometry. The main mesh 'Union Club Hotel' is the GIS footprint extruded to 19.23 m as a single closed-top shell (8 rings x 53 vertices, no slabs, partitions or rooms); all other objects are facade attachments (glazing, sills, reveals, m",
+      "summary": "r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07).",
       "interior_score": null,
       "estimate_level": "placeholder",
       "estimate_summary": "1 of 28 objects have interior names (lobby 1)",
       "readme_note": "",
       "evidence": [
-        "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json"
+        "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r01/fresh_open_check.json",
+        "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json (interior presence: none)"
       ],
-      "checked_revision": "baseline"
+      "checked_revision": "r01"
     },
     {
       "rank": 34,
       "building_id": "peirce_hall",
       "name": "Peirce Hall",
       "mode": "exterior_only",
-      "phase": "in_review",
+      "phase": "building",
       "final_status": null,
       "level": "partial",
       "source": "inspected (provisional)",
@@ -323,16 +363,17 @@
       "building_id": "agricultural_administration_building",
       "name": "Agricultural Administration Building",
       "mode": "exterior_only",
-      "phase": "not started",
+      "phase": "research",
       "final_status": null,
       "level": "none",
-      "source": "estimate",
-      "summary": "0 of 6 objects have interior names",
+      "source": "inspected (provisional)",
+      "summary": "Provisional (pending baseline inspection): first-pass build_evidence.json states 'Interior: Not modeled; no verified floor-plan source was located.' The asset is a 6-object extruded GIS shell with facade boxes.",
       "interior_score": null,
       "estimate_level": "none",
       "estimate_summary": "0 of 6 objects have interior names",
       "readme_note": "",
-      "evidence": []
+      "evidence": [],
+      "checked_revision": "baseline"
     },
     {
       "rank": 40,
