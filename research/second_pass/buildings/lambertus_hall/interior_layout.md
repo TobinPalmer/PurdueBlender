@@ -12,86 +12,100 @@ Building: Lambertus Hall (`lambertus_hall`), Purdue Engineering and Polytechnic 
 | **photo** | confirmed in an interior photo |
 | **estimate** | inferred from building type, plan colour or convention |
 
-All heights are estimates (see the levels table).
+All floor levels are anchored within ±0.15 m to the measured West facade spandrels, transoms and brick shelf-angle joints (`README.md` split-research section). Active asset documented below: **`r02`** (SHA-256 `74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334`, 153 room records in `audit/lambertus_hall/second_pass/r02/interior_rooms.json`).
 
-## Levels and floor-to-floor heights (estimate, ±0.5 m)
+## Levels and floor-to-floor heights (anchored to measured West elevation, ±0.15 m)
 
 | Level | Floor z (m) | Floor-to-floor (m) | Notes |
 | --- | --- | --- | --- |
-| Basement | ≈ −4.5 | 4.5 | plan A; below grade, not modelled (see "Below grade") |
-| L1 | 0.0 | 4.4 | high-bay floor; double height to the L3 slab in the high bay |
-| L2 | 4.4 | 4.0 | slab only outside the high-bay and lobby voids |
-| L3 | 8.4 | 4.0 | |
-| L4 | 12.4 | 3.8 | |
-| L5 | 16.2 | 4.1 | |
-| Roof | 20.3 | | parapet top 21.5 |
+| Basement | ≈ −4.5 | 4.5 | plan A (`LMBS B257` + mechanical/labs); below grade, not modelled (see "Below grade") |
+| L1 | 0.0 | 4.4 | high-bay floor; double height to the L3 slab in the high bay, north lobby and east-notch alcoves |
+| L2 | 4.4 | 4.0 | slab stops outside the high-bay, north lobby and east-notch alcove voids (`L2_VOIDS`) |
+| L3 | 8.4 | 4.0 | behind the `6.70–8.52 m` West spandrel (`8.02 m` shelf angle) |
+| L4 | 12.4 | 3.8 | behind the `10.76–13.03 m` West spandrel (`12.17 m` shelf angle) |
+| L5 | 16.2 | 4.1 | behind the `15.01–16.56 m` brick spandrel band |
+| Roof | 20.3 | | brick parapet top 21.12, metal coping top **21.44** |
 
-The slab edges line up with the exterior transoms and spandrels: west bay transoms at 8.4 and 12.4, and the brick band 15.1–16.7 in front of the L5 slab. The L2 slab stops short of the west glazing because the high bay and the lobby are double height behind it. No slab crosses a window except where the real building does so: the L3 and L4 slab edges sit behind the spandrel transoms of the tall west bay, which is the real condition (a tall curtain-wall bay spanning L2–L4).
+The slab edges line up with the measured exterior transoms and spandrels: L1–L2 fascia `4.10–4.57 m`, West tall-bay spandrels `6.70–8.52 m` and `10.76–13.03 m`, and the brick band `15.01–16.56 m` in front of the L5 slab. The L2 slab stops short of the west glazing at the high bay and north lobby and stops short of the east-notch glazing at the two double-height alcoves. No slab crosses a window except behind the opaque spandrel bands of the tall curtain-wall bays, which is the real condition.
 
 ## Circulation (plan)
 
 - **Corridor.** A north–south corridor along the east band of rooms (x 16.6..21.9) on every level. Its west side moves from level to level (plan):
-  - L1–L2: x ≈ 13.8..16.54 (glass high-bay wall on L1, office strip on L2)
-  - L3: x 13.2..16.54, open on its west side to a lounge strip x 10.74..13.2 in front of the classrooms
-  - L4: a narrow corridor x 14.85..16.54, plus an inner corridor x 0.42..2.12 (y 2.19..27.73) and a cross corridor y 27.73..29.29 that runs from the west glazing (it ends on exactly one lite of the north bay) to the east corridor and the stair door
-  - L5: west side at x 13.0 south of y 8.6, then 12.9 (y 8.6..13.5, door y 10.1..11.1), a jog at y 13.5 to 13.8 (y 13.5..19.75), 13.6 (19.75..26.17) and 14.15 at the north classroom, whose east wall meets the north slot glazing (x 12.6..15.7) on its mid mullion (x 14.15), as on plan F
-- **Service cores (grey on the plans; restrooms and shafts, estimate of use).** Two per level beside the corridor: L1 x 11.0..13.6 at y 4.5..8.0 and −9.0..−5.5; L3 x 10.74..13.13 at y 5.3..8.5 and −11.6..−9.0; L4 x 11.0..14.78 at y 4.6..8.5 and −10.5..−6.4; L5 x 10.6..12.93 at y 5.2..8.3 and −10.6..−7.6 (plan). Modelled as hollow grey rooms (four walls, a lid at the ceiling, a closed door leaf on the corridor face; on L1 on the north / south face), so section cuts show an enclosed room; furniture keeps clear of them. On L4 and L5 the corridor wall has a door opening in front of each core door.
-- **NE stair.** An enclosed brick stair core at x 16.3..20.1, y 26.0..32.2 serves all levels.
-- **Shafts.** Vertical shafts sit at x 17.4..18.4, y 7.6..8.6 and y −10..−9 (X-boxes on the plans). The west piers hold shafts too (y 14.3..19.5, −9.65..−4.2, −33.55..−27.6, x wall..−2.5); rooms stop at x −2.43 there.
+  - L1: x 13.8..16.54 (glass high-bay and east-strip wall; breaks at the two service cores)
+  - L2: x 14.45..16.54 (glass-fronted office-strip wall)
+  - L3: x 14.0..16.54, open on its west side to a lounge strip x 10.74..14.0 in front of the classrooms
+  - L4: a narrow corridor x 14.85..16.54, plus an inner corridor x 0.42..2.12 (y 2.19..27.73) and a cross corridor y 27.73..29.29 that runs from the west glazing (ending on one lite of the north bay) to the east corridor and the stair door
+  - L5: west side at x 13.0 south of y 8.6, then 12.9 (y 8.6..13.5, door y 10.1..11.1), a jog at y 13.5 to 13.8 (y 13.5..19.75), 13.6 (19.75..26.17) and 14.15 at the north classroom, whose east wall meets the north slot glazing (x 12.6..15.75) on its mid mullion (x 14.15), as on plan F
+- **Service cores (grey on the plans; `ELECTRICAL`, `IDF`, restrooms and shafts).** Modelled as hollow grey rooms (four walls, ceiling lid, closed door leaf on the east corridor face) with furniture kept ≥0.3 m clear:
+  - L1 (`purdue_ie_l1_cad_plan.jpg`, `plan_B_cores_canopy_grid.jpg`): north `ELECTRICAL` core x 10.94..13.95, y 5.45..8.95 (NW recess, east door y 7.50..8.55); south `IDF` core x 10.85..13.95, y −9.65..−6.45 (east door y −7.85..−6.65) plus south closet/shaft y −10.55..−9.65
+  - L2: one core in the strip at x 10.92..14.38, y 5.73..7.68
+  - L3: x 10.74..13.84 at y 5.45..8.53 and −12.8..−9.77
+  - L4: x 11.0..14.78 at y 4.6..8.5 and −10.5..−6.4 (corridor wall opening in front of each core door)
+  - L5: x 10.6..12.93 at y 5.2..8.3 and −10.6..−7.6 (corridor wall opening in front of each core door)
+- **NE stair.** An enclosed brick stair core at x 16.3..20.1, y 26.0..32.2 serves all levels (L1 exterior east egress door y 30.80..31.85; L2–L5 stair windows).
+- **Shafts.** On L1 two hollow grey shafts sit at x 16.67..18.6, y −9.63..−8.6 and x 16.67..18.3, y 7.6..8.63 (plan B X-boxes); on upper levels vertical shafts sit at x 17.4..18.4, y 7.6..8.6 and y −10..−9. The west piers hold shafts too (y 14.3..19.5, −9.65..−4.2, −33.55..−27.6, x wall..−2.5); rooms stop at x −2.43 there.
 - **Main feature stair.** The yellow SAFTI fire-rated glass stair and the open yellow feature stair (BSA N286/N288, Ennead 0004, SAFTI photos) lie in the **hinge**, inside Dudley Hall's GIS polygon (FID 432) south of the party line. They belong to Dudley's asset and are **not modelled** in Lambertus. Lambertus uses the NE stair plus the hinge connections at the south end.
-- **Elevators.** In the hinge and in Dudley (estimate from the plans). Not modelled.
+- **Elevators.** In the hinge and in Dudley (plan). Not modelled.
 
-## Level 1 (plan, with photo checks)
+## Level 1 (plan B + Purdue IE CAD plan, with photo checks)
 
-| Space | Extent (local m) | Label | Modelled as |
+| Space | Extent (local m) | Label | Modelled as (`r02`) |
 | --- | --- | --- | --- |
-| **Build@Scale high bay** | x −3.4..12.6, y −27.6..26.3, double height to 8.4 | plan, photo (BSA N248/N266/N290, Ennead DSC_6866/6919) | polished concrete floor; yellow 5-ton bridge crane on runway beams; trolley; 4 machine cells with yellow safety bases; workbenches |
-| Lab support rooms and workstations | x 9.7..12.6 along the bay; grey cores at x 11.0..13.6, y 4.5..8 and −9..−5.5 | plan | low partitions and benches |
-| North lounge (orange) | x −3.4..2.7, y 26.8..32.5 (double height with L2) | plan, photo (BSA N283/N284) | lounge seating, wood-slat wall |
-| North lobby | x 2.7..12.5, y 26.3..32.6, with benches | plan, photo (N277) | benches, wood wall |
-| Vestibule and meeting room | NW projection | plan | glass vestibule; meeting-room table |
-| South labs | x −3.4..12.6, y −34..−27.6 | plan | lab benches |
-| East rooms | orange meeting rooms y 12..26; service/loading room y −10..8 (east door, canopy); rooms y −34..−15 | plan | partitions and tables |
-| Glass corridor wall into the high bay | x ≈ 12.6–13.8 | photo (Ennead 0028, BSA N290) | glass partition with a wood-clad base |
+| **Build@Scale high bay** (`LMBS 1263`) | x −3.7..10.6, y −27.6..26.17, double height to 8.4 | plan, photo (`bsa_n248/n266/n290`, `ennead_6866/6919`, `purdue_ie_lightsout/airobotics`) | polished concrete floor; yellow 5-ton bridge crane on runway beams; trolley; 4 machine cells with yellow safety bases; workbenches; south partition east door at x 7.6..8.6 |
+| Open-office benching (in high bay) | under catwalk x 8.2..10.4 (5 clusters y 14.35..24.15, 2 at y −16.3 / −18.75) and south block x 8.4..13.73, y −27.3..−21.8 | plan (`B`, `purdue_ie_l1_cad_plan`) | four-seat bench-desk clusters with screens |
+| East strip rooms | x 10.94..13.8: conference room y 21.2..26.17, office 13.64..21.2, office −21.7..−15.0, small offices y 3.05..5.45 and −6.45..−4.05 against the cores | plan (`B`, `purdue_ie_l1_cad_plan`) | solid x 10.94 walls, doors in x 13.8 glass corridor wall; sized conference table, desks |
+| Service cores (`ELECTRICAL` & `IDF`) | north x 10.94..13.95, y 5.45..8.95 (NW recess, east door y 7.50..8.55); south x 10.85..13.95, y −9.65..−6.45 (east door −7.85..−6.65, closet/shaft −10.55..−9.65) | plan (`B`, `purdue_ie_l1_cad_plan`) | hollow grey rooms with east corridor doors |
+| North lounge (orange) | x −3.83..2.7, y 26.2..32.35 (double height with L2) | plan, complex palette | lounge seating, wood-slat wall |
+| North lobby | x 2.7..12.5, y 26.3..32.6, with benches | plan, complex palette | benches, wood wall (no exterior door at north 2-lite slot) |
+| Vestibule and meeting room | NW projection (x −2.33..8.39, y 32.80..35.70, double height) | plan | glass vestibule with sidelite and 2 pairs of double doors; round table for four at (−0.85, 33.94) clear of door |
+| **NANO-BIO LAB** & **LASER ADDITIVE LAB** | x −2.43..7.06 and 7.06..13.8, y −33.6..−27.6 | plan (`purdue_ie_l1_cad_plan`) | two research labs with lab benches |
+| East band rooms & shafts | x 16.6..21.5, breaks −27.55, −21.6, −15.2, −9.7, −6.9, 2.475, 5.7, 8.7, 14.15, 18.65, 21.85, 25.88 | plan (`B`, `purdue_ie_l1_cad_plan`) | conference room, benching room, team room, office, loading room (behind 3.5 m overhead door & service door), store, office, three conference rooms; two hollow grey shafts |
+| **Double-height east-notch alcoves** (`L1–L2`) | x 16.6..18.36, y −15.13..−9.77 (S) and x 16.6..18.27, y 8.77..14.08 (N) | plan (`B, C`), photo (`bsa_n292`) | double-height alcoves with teal accent wall, navy banquette, white table on pedestal, two white chairs, blue carpet, corridor doors y −12.9..−11.9 and 11.1..12.1 *(see "Known r02 vs evidence differences" below)* |
+| Glass corridor wall into the high bay | x ≈ 13.8 (breaking at the two cores) | photo (`ennead_int0028`, `bsa_n290`) | glass partition with wood-clad base and doors to east-strip rooms |
 
-## Level 2
+## Level 2 (plan C; `LMBS 2235, 2246`)
 
-| Space | Extent | Label | Modelled as |
+| Space | Extent | Label | Modelled as (`r02`) |
 | --- | --- | --- | --- |
-| High-bay void | x −3.4..10.6, y −27.6..26.4 | plan | no slab |
-| Lobby and lounge void | x −3.4..7.8, y 26.4..32.6 | plan | no slab; white rail at the overlook |
-| Catwalk and mezzanine edge | along the east side of the high bay at L2 (x ≈ 10.6..12.6) | plan, photo (green grating and green rails in BSA N248/N266, Ennead DSC_6866) | green grating walkway with green rails |
-| Offices | x 10.6..14 and the east band (partitions at y 23.3, 17.1, 5.2, −0.6, −6.6, −18.5, −24.8, −31.2) | plan | partitions, desks |
-| Meeting rooms | x 7.8..16, y 26.5..32.6 | plan | tables |
-| South lounge (orange) | x −2.6..10.6, y −34..−28 | plan, photo (BSA N299 lounge) | lounge chairs |
+| High-bay void | x −3.7..10.6, y −27.6..26.4 | plan | no slab |
+| Lobby and lounge void | x −3.8..7.8, y 26.4..32.6 | plan | no slab; white rail at the overlook |
+| East-notch alcove voids | over S (`y −15.13..−9.77`) and N (`y 8.77..14.08`) alcoves | plan (`C`), photo (`bsa_n292`) | no slab (`L2_VOIDS`), behind L2 corridor glass wall *(see `r02` notes below)* |
+| Catwalk | x 9.0..10.6 along the high bay, deck z 4.25..4.40 | plan, photo (`bsa_n248/n266`, `ennead_6866`) | green grating walkway with green rails |
+| Glass-fronted strip | x 10.85..14.45, solid dividers at y −24.56, −18.27, −15.06, −9.95, −6.86, −0.51, 5.66, 7.75, 11.02, 17.19, 23.54 | plan | offices, four-seat benching rooms, 6-seat conference room, hollow service core (`y 5.73..7.68`); corridor wall at x 14.45 |
+| North meeting room | x 7.86..12.4, y 27.6..32.36 | plan | two tables for four, display |
+| Huddle room at NE stair | x 12.47..16.48, y 27.6..32.35 | plan | two round tables for four, stair door path kept clear |
+| South collaboration room | x wall..7.86, y −33.6..−27.6, open to cross corridor y −29.62..−27.6 | plan, complex palette | tables for four |
+| South offices and store | x 7.93..14.45, y −33.6..−29.62 | plan | two offices with desks, storage rack |
+| East band | x 16.6..21.5, breaks −31.2, −24.8, −18.5, −6.6, −0.6, 5.6, 17.1, 23.3, 26.0 | plan | offices and five four-seat benching rooms |
 
-## Level 3: active learning (plan D)
+## Level 3: active learning (plan D; `LMBS 3229, 3239, 3261, 3285`)
 
-| Space | Extent | Label | Modelled as |
+| Space | Extent | Label | Modelled as (`r02`) |
 | --- | --- | --- | --- |
 | Three large active-learning classrooms with operable partitions | corridor-side wall x 10.67; S y −33.6..−15.3 (track y −21.05), M y −9.7..8.6 (track −3.2), N y 14.15..32.4 (track 26.171); each track meets the west wall on a mullion or brick | plan | grids of table groups, teaching wall and display on the corridor side, operable-partition track and stack, two doors per room (door positions estimate) |
-| Classrooms in the notches (dark blue) | x −2.3..13.2, y −15.3..−9.7 (teaching wall on the south partition, the core takes its NE corner) and 8.6..14.15 | plan | table groups, display |
-| Lounge strip | x 10.74..13.2, open to the corridor; nine seating groups between the cores and doors | plan, photo (BSA N292 study nook) | facing sofas, low tables, pendants |
-| Service cores | x 10.74..13.13, y 5.3..8.5 and −11.6..−9.0 | plan (use estimate) | hollow grey rooms, door leaf to the corridor |
-| East band | y −33.6..−28.0 office; −28.0..−21.6 meeting room; −21.6..−15.2 office; study alcoves in the notches (−15.2..−9.7, 8.7..14.15); a large classroom y −9.7..8.7 (dark blue); conference room 14.15..20.4; meeting rooms 20.4..23.15 (dark blue) and 23.15..26.0 (orange) | plan | desks, meeting tables, an 8-seat conference table, table groups and teaching wall, study benches |
+| Classrooms in the notches (dark blue) | x −2.3..13.84, y −15.3..−9.7 (teaching wall on south partition, south core takes its NE corner; second door y −11.79..−10.79) and 8.6..14.15 | plan | table groups, display |
+| Lounge strip | x 10.74..14.0, open to corridor x 14.0..16.54 | plan, complex palette | alternating facing-sofa groups and round tables for four, pendants |
+| Service cores | x 10.74..13.84, y 5.45..8.53 and −12.8..−9.77 | plan (use estimate) | hollow grey rooms, door leaf to the corridor |
+| East band | y −33.6..−28.0 office; −28.0..−21.6 meeting room; −21.6..−15.2 office; single-height study alcoves in the notches (−15.2..−9.7, 8.7..14.15); large classroom y −9.7..8.7 (dark blue); conference room 14.15..20.4; meeting rooms 20.4..23.15 and 23.15..26.0 | plan | desks, meeting tables, 8-seat conference table, table groups and teaching wall, study benches |
 
-## Level 4 (plan E)
+## Level 4 (plan E; `LMBS 4247`)
 
-| Space | Extent | Label | Modelled as |
+| Space | Extent | Label | Modelled as (`r02`) |
 | --- | --- | --- | --- |
 | North office row | y 29.29..32.4, dividers x 0.773 / 5.307 (mullions), 8.33 (jamb), 11.35 (brick) | plan | desks |
 | Open meeting area at the stair door | x 11.42..16.47, y 29.29..32.4 (behind the north slot glazing) | plan | commons table |
 | West office column | x wall..0.42, breaks 2.19 / 5.24 / 8.6 / 14.15 / 17.2 / 20.2 / 23.06 / 27.73; the notch room is a meeting room | plan | desks, meeting table |
-| Conference room | x 5.9..14.85, y 20.2..27.73 | plan, photo (BSA N298 meeting room) | 14-seat table, display |
+| Conference room | x 5.9..14.85, y 20.2..27.73 | plan, complex palette | 14-seat table, display |
 | Two small offices | x 2.12..5.9, y 20.2..23.9 and 23.9..27.73 | plan | desks |
-| Meeting room | x 11.0..14.85, y 16.6..20.2 | plan | meeting table |
-| Open workstations | x 2.12..11.0, y 14.37..20.2 and 2.19..10.0 (open to the inner corridor) | plan | desk grids |
+| Meeting room | x 11.0..14.85, y 16.6..20.2 | plan | sized meeting table |
+| Open-office benching | x 2.12..11.0, y 14.37..20.2 and 2.19..10.0 (open to the inner corridor) | plan | four-seat bench-desk clusters |
 | Lounge | y 10.0..14.37, open to the east corridor through a wide opening | plan | three sofa groups |
 | Lab support room (blue) | x 11.0..14.85, y 2.19..4.6 | plan (use estimate) | storage rack |
-| Teaching labs | y −4..2.19 split at x 5.5; y −15.3..−4 split at x 7.2 (connecting door; the core sits in the east lab) | plan | benches, fume hoods (estimate) |
+| **West teaching / capstone labs** (`LMBS 4247`) | x wall..5.5, y −3.93..2.12 and x wall..7.2, y −15.23..−4.07 | plan, photo (`ennead_dsc6339`) | 9 butcher-block maple lab benches with shelf, instruments, dual monitors, overhead cord drops, and stools on the east side facing the west windows |
+| Inner classroom & east lab | x 5.5..14.85, y −4..2.19 (classroom) and x 7.2..14.85, y −15.3..−4 (lab around south core) | plan | table groups in classroom; lab benches and fume hoods in east lab |
 | Large classroom | x wall..14.85, y −27.3..−15.3 | plan | table groups, display |
-| Small labs | y −33.6..−27.3 split at x 9.45 | plan | benches, fume hoods |
-| East offices; study alcoves in the notches | east band, breaks −31.1, −24.8, −18.5, −15.2, −9.7, −3.75, 2.475, 8.7, 14.15, 17.05, 20.4, 23.15, 26.0 (each on a pier between punched windows) | plan | desks, benches |
+| South-west classroom & south-east conference room | y −33.6..−27.3 split at x 9.45 | plan | table groups (west); sized 6/8-seat conference table (east) |
+| East offices; single-height study alcoves in the notches | east band, breaks −31.1, −24.8, −18.5, −15.2, −9.7, −3.75, 2.475, 8.7, 14.15, 17.05, 20.4, 23.15, 26.0 (each on a pier between punched windows) | plan | desks, benches |
 
 ## Level 5 (plan F)
 
@@ -116,35 +130,39 @@ Brief section 1.5: `sp_render.py` puts the ground plane at the asset's lowest z,
 
 ## Signature interior spaces
 
-1. **Build@Scale high bay** (L1–L2 double height, about 930 m²). Yellow bridge crane, runway beams, green catwalk with rails, glass walls to the corridor, polished concrete floor, exposed ceiling, linear LEDs (photos).
-2. **North double-height lobby and lounge.** Wood-slat volumes, benches, white overlook rail at L2 (BSA N277/N283/N284, Ennead DSC_4994).
-3. **L3 active-learning classrooms.** Large rooms with group tables (plan).
-4. **L4 conference room and offices** (plan, BSA N298).
-5. **L5 Nuclear Engineering labs** (plan, BEP).
-6. **NE stair** (plan).
+1. **Build@Scale high bay** (`LMBS 1263`, L1–L2 double height, about 930 m²). Yellow bridge crane, runway beams, green catwalk with rails, glass walls to the corridor, polished concrete floor, exposed ceiling, linear LEDs, under-catwalk benching (photos, `purdue_ie_l1_cad_plan`).
+2. **North double-height lobby and lounge.** Wood-slat volumes, benches, white overlook rail at L2 (plan, complex finish palette).
+3. **Double-height L1–L2 east-notch study alcoves.** Teal accent wall, navy banquette with white table and chairs, blue carpet, double-height clear glazing (`bsa_n292`, `plan_BC_east_alcoves_grid`).
+4. **L3 active-learning classrooms** (`LMBS 3229, 3239, 3261, 3285`). Large divisible rooms with group tables and open lounge strip (plan).
+5. **L4 west teaching / capstone labs** (`LMBS 4247`) **and conference room.** Butcher-block benches with instruments, monitors and overhead cord reels facing the west windows (`ennead_dsc6339`); 14-seat conference room (plan).
+6. **L5 Nuclear Engineering labs** (`LMBS 5281`, including enclosed shielded room) (plan, BEP).
+7. **NE stair** (plan).
 
 ## Materials and lighting (photo-based where possible)
 
 | Surface | Finish |
 | --- | --- |
-| Floors | polished grey concrete (high bay, corridors, labs); carpet tile in offices and classrooms (estimate) |
-| Walls | white gypsum; wood-slat and wood panels at the lobby and the corridor-to-high-bay walls (photo); glass partitions with dark frames (photo) |
-| Ceilings | exposed structure and services painted white or grey in the high bay (photo); acoustic panels in classrooms (estimate) |
-| Lights | linear LED pendants and recessed panels (photo); emissive panels kept at moderate strength so that exterior renders do not blow out |
-| Steel | yellow crane, green catwalk grating and rails, white rails at overlooks (photo) |
+| Floors | polished grey concrete (high bay, corridors, labs); carpet tile in offices and classrooms; blue inset carpet in east-notch alcoves (`bsa_n292`) |
+| Walls | white gypsum; wood-slat and wood panels at the lobby and corridor-to-high-bay walls (photo); teal accent wall in east-notch alcoves (`bsa_n292`); glass partitions with dark frames (photo) |
+| Ceilings | exposed structure and services painted white or grey in the high bay and east-notch alcoves (photo); `2×2` acoustic panels in labs/classrooms (`ennead_dsc6339`) |
+| Lights | linear LED pendants and recessed `2×4` panels (photo); emissive panels kept at moderate strength so exterior renders do not blow out |
+| Steel & casework | yellow crane, green catwalk grating and rails, white rails at overlooks, butcher-block maple lab benchtops (`ennead_dsc6339`) |
 
-## Estimates and uncertainties
+## Estimates, uncertainties and known `r02` differences
 
-- Furniture positions and counts are estimates following the plan room outlines and uses.
+- Furniture positions and counts (`spot()` door- and core-aware grid placement) are estimates following the plan room outlines and uses.
 - Floor-to-floor heights are anchored within ±0.15 m to the measured West facade spandrels and brick shelf-angle joints (`README.md` split-research section).
 - The basement (`LMBS B257` fabrication lab and mechanical/teaching rooms) is not modelled (see "Below grade" above).
 - Room uses come from the BSA plan colours and the Purdue IE Level 1 CAD floor plan (`purdue_ie_l1_cad_plan.jpg`).
+- **Known `r02` vs evidence differences in the L1–L2 east-notch alcoves (landed after the `r02` build; queued for `r03`):**
+  1. Each L1 alcove in `r02` has a west corridor wall and door (`y −12.9..−11.9` and `11.1..12.1`) instead of opening directly across `x = 16.60` to the L1 corridor as on `Plan B` and `bsa_n292`.
+  2. The `r02` alcove clear width is `1.67 m` (N, `x 16.60..18.27`) / `1.76 m` (S, `x 16.60..18.36`) instead of `2.10 m`, because the `r02` east-notch glazing sits ~`0.4 m` west of the `FID 433` notch line (`x = 18.76 / 18.85`).
+  3. Both `r02` alcoves place the teal accent wall and banquette at the north end without the 4-chair lounge group; per `Plan B`, the south alcove mirrors north-to-south (teal wall and banquette on the south wall, plus a 4-chair group in the opposite half of each alcove).
+  4. The `r02` L2 void walls at `x = 16.60` above the alcoves are glass instead of a solid corridor wall above a painted header/soffit at `z ≈ 3.4–4.1 m` (`Plan C`, `bsa_n292`).
 
 ---
 
-## Split-research evidence additions (2026-12-07; verified for r02+)
-
-*(Note: the level tables above describe the `r01` asset as built so `review_r01` evaluates `r01` against its matching documentation. Once `r02` is built to its official SHA, the `"Modelled as"` rows will be updated per `REQ 6` alongside the verified evidence below.)*
+## Split-research evidence record (2026-12-07)
 
 ### 1. Verified interior photo attribution across the Gateway Complex (REQ 3)
 

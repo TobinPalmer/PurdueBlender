@@ -1,9 +1,10 @@
-STATUS: DONE_WITH_CONCERNS
+STATUS: DONE
 
 Changed:
-- research/second_pass/buildings/lambertus_hall/research_report.md: updated with verified closures for GAP-01..GAP-07 (`RESEARCH REQUEST 1..5, 7`), `RESEARCH REQUEST 8` (East Notch alcove geometry, open corridor edge, `FID 433` back-wall reconciliation, mirrored furniture), and queued `r02` layout list for GAP-08 (`RESEARCH REQUEST 6`)
+- research/second_pass/buildings/lambertus_hall/research_report.md: all 8 initial gaps and `RESEARCH REQUEST 1..9` closed; `interior_layout.md` synchronized to `r02` (`74f6708a050b`)
+- research/second_pass/buildings/lambertus_hall/interior_layout.md: updated all `"Modelled as"` tables, circulation bullets, signature spaces, finishes, and explicit `r02` East-Alcove gap notes (`REQ 6` / `REQ 9`, GAP-08) to match committed `r02` (`153` rooms)
+- research/second_pass/buildings/lambertus_hall/discrepancy_checklist.md: updated all 11 rows to `built r02`
 - research/second_pass/buildings/lambertus_hall/README.md: added Split-research verification section (`REQ 2`, `REQ 1`, `REQ 4`) and reconciled East Notch `FID 433` back-wall coordinates (`x = 18.754..18.775 m` N, `x = 18.844..18.866 m` S; curtainwall on `FID 433` line)
-- research/second_pass/buildings/lambertus_hall/interior_layout.md: appended verified interior photo attributions (`REQ 3`), `Plan B` + IE CAD L1 cores/labs (`REQ 5`), exact North vs South East-Notch alcove geometry/open-corridor/mirrored-banquette proof (`REQ 8`), and `LMBS` room numbers (`REQ 7`) without disturbing `r01` active tables
 - audit/lambertus_hall/second_pass/sources/plan_BC_east_alcoves_grid.jpg: calibrated `0.5 m` local-grid crop of BSA Plans B & C across both East Notch alcoves (`reference_index.json` `66` entries total)
 - research/second_pass/buildings/lambertus_hall/coverage_matrix.md: updated exterior & interior coverage marks with 2023 Indiana 6-in ortho, `purdue_leed_2023_ext`, `purdue_ie_l1_cad_plan`, `bsa_n292` and `ennead_dsc6339`
 - research/second_pass/buildings/lambertus_hall/viewpoint_log.json: added 5 verified exterior/ortho/interior viewpoints (`15` total)
@@ -30,13 +31,12 @@ Unverified:
 - Ground-level exterior photos of the North and East facades: unobtainable from public web/archives/Wikimedia/Flickr (documented; openings measured from BSA Plans B–F + IE CAD L1, East Notch brick/glazing verified via `bsa_n292`, roofs/canopy verified via 2023 6-in Indiana ortho).
 - Post-2018 LiDAR/DSM over Tippecanoe County: unobtainable (USGS 3DEP and Indiana GIO serve only 2013 and 2017–2018 LPC/DEM).
 - Interior photos inside `LMBS` L3 active-learning classrooms (`3229/3239/3261/3285`) or L5 Nuclear Engineering suite (`5281`): unobtainable (`itap.purdue.edu/learning/spaces` 404; NE dedication photo `Kim_Blattners.png` is outside `DUDL B317`).
-- GAP-08 (`RESEARCH REQUEST 6`): `interior_layout.md` `"Modelled as"` row replacement for `r02` remains intentionally deferred until `r01` review finishes and the modeler sends the `r02` SHA.
 
 Skipped (out of scope):
 - Asset `.blend`, builders, renders, `status.json`, `HANDOFF.md`, `change_log.md` (modeler write set).
 
 Concerns:
-- `r02` WIP (`r02_doc_draft.md` item 5) reclassifies L1 south rooms (`y -33.6..-27.6`) as orange collaboration rooms, whereas Purdue IE's L1 CAD plan (`purdue_ie_l1_cad_plan.jpg`) labels them `NANO-BIO LAB` (`x -3.4..7.06`) and `LASER ADDITIVE LAB` (`x 7.06..13.8`), and `Plan C` + `bsa_n292` show the L1 East Notch huddle rooms are double-height (`L1–L2`); flagged in `RESEARCH ANSWER 5` & `6` so the modeler can incorporate or note as desired.
+- Four minor L1–L2 East-Notch alcove details from `RESEARCH ANSWER 8` landed just after the `r02` asset build (`74f6708a050b`): (1) L1 corridor doors vs open corridor edge, (2) `1.67/1.76 m` vs `2.10 m` clear width with glazing on `FID 433`, (3) N–S mirroring of the south alcove's teal wall/banquette + 4-chair groups, and (4) L2 glass vs solid header wall above `z ≈ 3.4–4.1 m`. All four are explicitly labelled as known `r02` differences in `interior_layout.md` and queued by the modeler for `r03`.
 
 ---
 
@@ -51,4 +51,4 @@ Concerns:
 | **GAP-05** | REQ 4 | Roof equipment positions & heights | **Closed (measured ±0.35 m)** | Measured lean `(+2.50 E, +0.40 N)` and shadow heights (`dy/h = 0.616`) on 2023 6-in ortho: South RTU `x 1.35..10.45, y -33.25..-27.65, h 3.0–3.5 m` (sightline-bounded `z <= 23.9 m`), SE penthouse `x 17.3..21.5, y -34.2..-32.0, h ~1.8 m`, N–S trunk `x -0.4..+0.5, y -30.9..21.4, h 1.6–1.9 m`, 4 E–W north branch plenums `y 20.9..25.2, h 1.9–2.5 m`. |
 | **GAP-06** | REQ 7 | L3–L5 interior photos & room directory | **Closed to public limit** | Confirmed `LMBS B257, 1263, 2235, 2246, 3229/3239/3261/3285, 4247, 5281`; verified `ennead_dsc6339` for L4/L5 West lab; confirmed no public L3 classroom or L5 lab photos exist. |
 | **GAP-07** | — | West signage measurement & `reference_index.json` URLs | **Closed** | Measured `LAMBERTUS HALL` letters (`z = 2.37–2.66 m`, `0.294 m` tall, `y = -34.05..-30.42 m`); backfilled all missing URLs in `reference_index.json`. |
-| **GAP-08** | REQ 6 | Sync `interior_layout.md` `"Modelled as"` rows with `r02` | **Deferred (awaiting `r02` SHA)** | Research lead owns `interior_layout.md` write set and will apply `r02` layout table updates immediately upon receiving the modeler's `r02` SHA after `review_r01` completes. |
+| **GAP-08** | REQ 6 / REQ 9 | Sync `interior_layout.md` `"Modelled as"` rows with `r02` | **Closed** | Updated all `interior_layout.md` circulation, level tables, signature spaces and finishes to match committed `r02` (`74f6708a050b`, 153 rooms), with the 4 `REQ 8` East-Alcove refinements explicitly labelled as known `r02` differences queued for `r03`. |
