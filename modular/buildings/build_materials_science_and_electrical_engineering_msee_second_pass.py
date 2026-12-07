@@ -33,6 +33,9 @@ EAVE_P = 0.70                # eave overhang (LiDAR 0.43-0.9, mean used)
 Z_EAVE, Z_RIDGE, Z_DECK = 15.45, 18.69, 15.42
 RIDGE_X, RIDGE_Y = 31.0, 10.75
 LV = {'SB': -11.70, 'B': -4.85, '1F': 0.0, '2F': 6.31, '3F': 10.79, 'R': 15.27}
+# r02: SB and B are fully below grade -> documented in interior_layout.md, NOT modelled (brief 1.5 below-grade rule:
+# sp_render.add_ground puts SP_Ground at the asset's lowest z).  Their values are kept only for that record.
+GRADE = 0.0                  # nothing in the asset may go below GRADE - 0.02
 SLAB = 0.30
 CEIL = {'B': -1.55, '1F': 3.60, '2F': 9.31, '3F': 13.64}   # suspended ceiling heights (estimates)
 IN_Y = D - T                 # inner face |Y'| = 16.885
@@ -969,8 +972,7 @@ def build_exterior():
             s0, s1, caps = -L, L, ('top', 'bottom', 'left', 'right')
         else:
             s0, s1, caps = -IN_Y, IN_Y, ('top', 'bottom')
-        wall(mw, f, s0, s1, 0.0, LV['R'], ops, caps=caps)
-        wall(mw, f, s0, s1, LV['B'] - SLAB, 0.0, [], m_out='concrete', m_in='concrete', caps=caps)
+        wall(mw, f, s0, s1, 0.0, LV['R'], ops, caps=caps)          # r02: below-grade wall dropped (brief 1.5)
         for o in ops:
             build_unit(mf, mg, f, o)
         facade_trim(mt, f, ops, half)
@@ -1138,6 +1140,11 @@ SB_BOX = (-14.2, 22.26, -10.0, 10.0)        # r02: west end moved from -22.26 so
 LECT_Y = -11.975                            # r02: partition between the lecture hall (B012) and its support room
 LECT_HOLE = (-29.68 + TH / 2, -14.84 - TH / 2, LECT_Y + TH / 2, -CW - TH / 2)   # B slab opening under the tiered hall
 SB_STAIR = (8.0, 17.5, 8.35, 9.70)          # straight service stair B -> SB, top at X''=8.0
+LOBBY_CEIL = 5.30                           # r02: NE entrance lobby ceiling, above the 5.05 m portal glazing (estimate)
+CAFE_SF = (8.67, 13.45)                     # r02: cafe storefront on the SW corridor wall (X'' range, estimate)
+CAFE_Y = -5.6                               # r02: partition between the cafe and the conference room behind it
+CAFE_XS = 8.4                               # r02: cafe glass front facing the atrium alcove (X'')
+CAFE_XP = 13.6                              # r02: passage wall to the conference room (X'')
 PARTS = []                                  # (level, axis, c, a0, a1, th) for troffer clearance
 TROW = [0.0] + [s * v for v in (3.0, 5.4, 7.8, 10.2, 12.6, 15.0) for s in (1, -1)]
 
@@ -1173,9 +1180,9 @@ def stair_hole(k):
     return (min(a, f), max(a, f), ya, yb)
 
 
-def slab(mb, z_top, holes, top='vct', bottom='concrete', ext=(-FX, FX, -FY, FY)):
+def slab(mb, z_top, holes, top='vct', bottom='concrete', ext=(-FX, FX, -FY, FY), th=SLAB):
     for c in cells(ext[0], ext[1], ext[2], ext[3], holes):
-        mb.box(c[0], c[1], c[2], c[3], z_top - SLAB, z_top, 'paint_white', mats={'+z': top, '-z': bottom})
+        mb.box(c[0], c[1], c[2], c[3], z_top - th, z_top, 'paint_white', mats={'+z': top, '-z': bottom})
 
 
 def floor_fin(mb, x0, x1, y0, y1, z, mat):
@@ -1294,7 +1301,7 @@ def flight(mb, x0, d, y0, y1, z0, n, rh, tr, mat='stone_int', mat_nose='steel'):
         xa = x0 + d * i * tr
         xb = xa + d * tr
         zt = z0 + (i + 1) * rh
-        mb.box(xa, xb, y0, y1, zt - rh - 0.26, zt, mat)
+        mb.box(xa, xb, y0, y1, max(zt - rh - 0.26, GRADE), zt, mat)
         mb.box(xa, xa + d * 0.04, y0 + 0.05, y1 - 0.05, zt, zt + 0.004, mat_nose)
     return x0 + d * (n - 1) * tr
 
@@ -1320,7 +1327,7 @@ def switchback(mb, k, za, zb, mat='stone_int'):
     flight(mb, x2s, -d, ym + 0.1, yb, zmid, n2, rh, tr, mat)
     for yy, (p, q) in ((ym - 0.13, ((x1s, za), (xe1, zmid))), (ym + 0.13, ((x2s, zmid), (x1s, zb)))):
         rail(mb, (p[0], yy, p[1] + 0.92), (q[0], yy, q[1] + 0.92))
-    mb.box(min(x1s, xe1), max(x1s, xe1), ym - 0.1, ym + 0.1, za - 0.2, za + 0.02, mat)
+    mb.box(min(x1s, xe1), max(x1s, xe1), ym - 0.1, ym + 0.1, max(za - 0.2, GRADE), za + 0.02, mat)
     STATS['stair_risers'] = STATS.get('stair_risers', 0) + nr
 
 
@@ -1506,17 +1513,18 @@ def zones(lv):
                 (1, 22.26, 29.68, 'stair'), (1, 29.68, E, 'storage')]
     if lv == '1F':
         return [(-1, -E, -29.68, 'suite'), (-1, -29.68, -22.26, 'openoffice'), (-1, -22.26, -14.84, 'openoffice'),
-                (-1, -14.84, -7.42, 'reception'), (-1, -7.42, 7.42, 'atrium'), (-1, 7.42, 14.84, 'conf'),
+                (-1, -14.84, -7.42, 'reception'), (-1, -7.42, 7.42, 'atrium'), (-1, 7.42, 14.84, 'cafe'),
                 (-1, 14.84, 29.68, 'rice'), (-1, 29.68, E, 'suite'),
                 (1, -E, -29.68, 'suite'), (1, -29.68, -22.26, 'stair'), (1, -22.26, -14.84, 'suite'), (1, -14.84, -7.42, 'suite'),
-                (1, -7.42, -3.71, 'lobby'), (1, -3.71, 3.71, 'cafe'), (1, 3.71, 7.42, 'office1'), (1, 7.42, 14.84, 'elev'),
+                (1, -7.42, 7.42, 'lobby'), (1, 7.42, 14.84, 'elev'),
                 (1, 14.84, 22.26, 'suite'), (1, 22.26, 29.68, 'stair'), (1, 29.68, E, 'suite')]
     if lv == '2F':
         return [(-1, -E, -29.68, 'suite'), (-1, -29.68, -22.26, 'lab'), (-1, -22.26, -14.84, 'lab'), (-1, -14.84, -7.42, 'lab'),
                 (-1, -7.42, 7.42, 'void'), (-1, 7.42, 14.84, 'lab'), (-1, 14.84, 22.26, 'lab'), (-1, 22.26, 29.68, 'lab'),
                 (-1, 29.68, E, 'suite'),
                 (1, -E, -29.68, 'bridge'), (1, -29.68, -22.26, 'stair'), (1, -22.26, -14.84, 'lab'), (1, -14.84, -7.42, 'lab'),
-                (1, -7.42, 0.0, 'lab'), (1, 0.0, 7.42, 'lab'), (1, 7.42, 14.84, 'elev'), (1, 14.84, 22.26, 'lab'),
+                (1, -7.42, -3.71, 'svc'), (1, -3.71, 3.71, 'office1'), (1, 3.71, 7.42, 'svc'), (1, 7.42, 14.84, 'elev'),
+                (1, 14.84, 22.26, 'lab'),
                 (1, 22.26, 29.68, 'stair'), (1, 29.68, E, 'bridge')]
     z = [(-1, -E, -29.68, 'suite')] + [(-1, x, x + 7.42, 'suite3') for x in (-29.68, -22.26, -14.84, -7.42, 0.0, 7.42, 14.84, 22.26)]
     z += [(-1, 29.68, E, 'suite'), (1, -E, -29.68, 'suite'), (1, -29.68, -22.26, 'stair'), (1, -22.26, -14.84, 'suite3'),
@@ -1615,6 +1623,14 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         elif kind == 'office1':
             office_set(z0, cx, sd, IN_Y, CW, 1)
             conf_set(z0, cx, aY(5.0), 1)
+    elif kind == 'svc':                      # r02: windowless 2F NE rooms beside the portal (pb315 elevation: no 2F
+        cdoor(cx, 0.9)                       # windows at bays 8 and 11) - IT / service store (estimate)
+        sub(8.0, [cx])
+        mx.box(x0 + TH / 2, x0 + TH / 2 + 0.6, aY(CW + 1.0), aY(CW + 1.8), z0, z0 + 0.6, 'stone_int')
+        mx.box(x1 - TH / 2 - 0.8, x1 - TH / 2 - 0.2, aY(4.4), aY(5.4), z0, z0 + 2.0, 'black_plastic')
+        for j in range(3):
+            inst('shelf', x0 + TH / 2 + 0.21, aY(9.6 + j * 1.6), z0, yaw_face(1, 0))
+            inst('shelf', x1 - TH / 2 - 0.21, aY(9.6 + j * 1.6), z0, yaw_face(-1, 0))
     elif kind in ('suite', 'suite3', 'bridge', 'tunnel'):
         ys = 12.5 if kind == 'bridge' else 9.0
         if kind == 'bridge':
@@ -1655,8 +1671,8 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         inst('ahu', cx + 0.8, aY(3.4), z0, 0.0)
     elif kind == 'elev':
         e0, e1 = 7.42, 12.42
-        if lv == 'B':          # shaft divider, full height B -> roof slab
-            iwall(mw, lv, 'y', e0 + 2.5, aY(CW), aY(3.85), LV['B'], LV['R'] - SLAB, mA='concrete', mB='concrete')
+        if lv == '1F':         # shaft divider, full height 1F -> roof slab (r02: basement not modelled)
+            iwall(mw, lv, 'y', e0 + 2.5, aY(CW), aY(3.85), LV['1F'], LV['R'] - SLAB, mA='concrete', mB='concrete')
         iwall(mw, lv, 'x', aY(3.85), e0, e1, z0, z1, mA='concrete', mB='paint_cream')
         iwall(mw, lv, 'y', e1, aY(CW), aY(9.5), z0, z1, [dop(5.2, z0), dop(8.2, z0)] if sd > 0 else [])
         for yy in (5.2, 8.2):
@@ -1701,14 +1717,17 @@ def build_level(lv):
             ops.append(dop(sd * yy, z0))
             door(md, 'y', x, sd * yy, z0, side=1 if x > 0 else -1)
         zt = ZTOP[lv] if 'stair' in kinds else z1                  # stair enclosures run slab to slab
+        if lv == '1F' and 'lobby' in kinds:
+            zt = max(zt, LOBBY_CEIL + 0.05)                        # r02: lobby side walls reach its higher ceiling
         iwall(mw, lv, 'y', x, sd * CW, sd * IN_Y, z0, zt, ops)
     for (sd, x0, x1, kind) in zs:
         zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr)
         if kind in ('atrium', 'void', 'lobby'):
             open_corr[sd].append((x0, x1))
-        if kind == 'cafe':
-            corr[sd].append((x0 + 0.25, x1 - 0.25, z0 + 0.05, z0 + 3.0))
-            storefront(mx, md, sd * CW, x0 + 0.25, x1 - 0.25, z0)
+        if kind == 'cafe':                                         # r02: corridor storefront (estimate)
+            a, b = CAFE_SF
+            corr[sd].append((a, b, z0 + 0.05, z0 + 3.0))
+            storefront(mx, md, sd * CW, a, b, z0)
     for sd in (-1, 1):
         ops = list(corr[sd]) + [(a, b, z0 - 1.0, z1 + 1.0) for a, b in open_corr[sd]]
         iwall(mw, lv, 'x', sd * CW, -IN_X, IN_X, z0, z1, ops)
@@ -1883,10 +1902,10 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
 
 def build_slabs():
     ms = MB('slabs', 'interior')
-    se, nw, sb = stair_hole('SE'), stair_hole('NW'), stair_hole('SB')
-    slab(ms, LV['SB'], [], top='concrete', ext=SB_BOX)
-    slab(ms, LV['B'], [sb, LECT_HOLE])
-    slab(ms, LV['1F'], [se, nw])
+    se, nw = stair_hole('SE'), stair_hole('NW')
+    # r02: SB / B slabs dropped (below grade, documented only).  The 1F floor is a 20 mm plate on grade that runs out
+    # to the wall faces, so the asset's lowest point is GRADE - 0.02 and the facade base stays closed.
+    slab(ms, LV['1F'], [], ext=(-L, L, -D, D), th=0.02)
     slab(ms, LV['2F'], ATRIUM + [se, nw])
     slab(ms, LV['3F'], [se, nw], bottom='ceiling_dark')
     slab(ms, LV['R'], [se], top='concrete')
@@ -1898,7 +1917,6 @@ def build_ceilings():
     st = [stair_rect('SE'), stair_rect('NW')]
     el = [(7.42, 12.42, CY, 3.85)]
     atr = [(-7.42, 7.42, -IN_Y - 0.1, -CY)]
-    ceiling(mc, 'B', CEIL['B'], st + el)
     ceiling(mc, '1F', CEIL['1F'], st + el + atr)
     ceiling(mc, '2F', CEIL['2F'], st + el + atr)
     ceiling(mc, '3F', CEIL['3F'], st + el)
@@ -1973,7 +1991,7 @@ def build_atrium():
         for i in range(n - 1):
             x = xa - i * tr
             zz = za + (i + 1) * rh
-            ma.box(x - tr, x, y0, y0 + 0.12, zz - rh - 0.26, zz + 0.9, 'stone_int')
+            ma.box(x - tr, x, y0, y0 + 0.12, max(zz - rh - 0.26, GRADE), zz + 0.9, 'stone_int')
         rail(ma, (xa, y0 + 0.06, za + rh + 0.95), (xa - (n - 1) * tr, y0 + 0.06, za + n * rh + 0.95))
     ma.box(xe - 1.8, xe, y0, y0 + 0.12, zm - 0.26, zm + 0.9, 'stone_int')
     LOG['atrium_stair_top_x'] = xe2
@@ -1990,11 +2008,9 @@ def build_atrium():
 def build_stairs():
     mst = MB('stairs', 'interior')
     for k in ('SE', 'NW'):
-        switchback(mst, k, LV['B'], LV['1F'])
         switchback(mst, k, LV['1F'], LV['2F'])
         switchback(mst, k, LV['2F'], LV['3F'])
     switchback(mst, 'SE', LV['3F'], LV['R'])
-    switchback(mst, 'SB', LV['SB'], LV['B'])
     # guard at the roof-level landing inside penthouse A
     mst.build()
 
@@ -2029,12 +2045,11 @@ def build_sb():
 
 def build_interior():
     build_library()
-    for lv in ('B', '1F', '2F', '3F'):
+    for lv in ('1F', '2F', '3F'):                 # r02: B / SB documented, not modelled (brief 1.5)
         build_level(lv)
     build_atrium()
     build_slabs()
     build_stairs()
-    build_sb()
     build_ceilings()
     STATS['furniture_instances'] = INST['n']
     STATS['library_meshes'] = len(LIB)
@@ -2115,6 +2130,16 @@ def main():
     build_cornice()
     build_roof()
     build_interior()
+    bpy.context.view_layer.update()
+    low = []
+    for o in col.all_objects:
+        if o.type == 'MESH':
+            low.append((round(min((o.matrix_world @ Vector(c)).z for c in o.bound_box), 4), o.name))
+    low.sort()
+    STATS['z_min'] = low[0][0] if low else None
+    LOG['lowest_objects'] = low[:10]
+    if low and low[0][0] < GRADE - 0.021:
+        LOG['warnings'].append('geometry below grade: %s' % low[:5])
     STATS['objects'] = len(col.all_objects)
     STATS['mesh_objects'] = sum(1 for o in col.all_objects if o.type == 'MESH')
     STATS['materials'] = len(MATS)

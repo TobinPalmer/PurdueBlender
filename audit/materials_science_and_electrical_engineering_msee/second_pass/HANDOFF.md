@@ -5,6 +5,17 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## Paused 2026-12-07T15:09Z (coordinator pause request: laptop restart)
+
+- Where I stopped: r02 builder WIP. Committed with this pause (after 82d9b5d): builder edit A, the **below-grade removal** per brief 1.5 (2ef0d01). It removes the SB/B slabs, walls, ceilings, switchbacks and build_sb, adds `GRADE = 0.0`, makes the 1F floor a 20 mm plate out to the wall faces (expected asset z_min -0.02), clamps the stair stringers and flights to GRADE, starts the elevator shaft divider at 1F, and logs `z_min` + `lowest_objects` + a warning in main(). Also builder edit B: constants LOBBY_CEIL / CAFE_SF / CAFE_Y / CAFE_XS / CAFE_XP; 1F cafe moved to SW 7.42-14.84 and lobby NE -7.42..7.42; 2F NE svc/office1/svc; 'svc' zone branch; lobby side walls reach LOBBY_CEIL; cafe storefront uses CAFE_SF.
+- Not yet written:
+  - C1: special_zone 'rice' (plum band, brushed-metal title-case lettering size 0.46 centred X'' 22.26 with the wood double door to its NW/left, 6x4 tables, tablet chairs) and 'cafe' (SW: CAFE_Y partition + passage wall at CAFE_XP, glass front at CAFE_XS, counters, pendants via MB.cyl, conference room).
+  - C2: 'lobby' (full-width glazed vestibule at IN_Y-2.4 with offset door pairs, transom to LOBBY_CEIL, stone wainscot); build_ceilings (lobby ceiling at LOBBY_CEIL + bulkhead at Y'=CW, Rice downlights instead of troffers); build_atrium SE wall (one-storey blue-grey feature box to 3.30 under a stone_beige band 3.30-3.75, cafe alcove opening Y' -5.525..-1.4, lettering 'Max W. Brown Atrium' 0.55).
+  - msee_views.py: drop p_SB/p_B/i_sb/i_lecture_*/c_cross_lecture; add i_brown, i_lobby_axis; move i_cafe/i_lobby/x_ne_entrance.
+- Partial outputs: none. No Blender job and no reviewer were running. The asset on disk is still **r01** (SHA 3dbb22bf..., old below-grade levels); r02 is not built.
+- Re-run first after resume: write C1/C2 and the view edits, then the quick test build from `cache/<id>/assets/r00_baseline_c43c7459528f.blend` -> `cache/<id>/test_r02/r02_test4.blend` (log4.json); check z_min >= -0.021; low-res views; and the official `scripts/second_pass/sp_render.py` on the test copy (absolute out dir) to confirm there is no plinth. Then docs (interior_layout "Below grade (not modelled: sp_render ground constraint)") and the official r02 build, renders and review.
+- Reviewer to resume: none (the r01 reviewer 32a5913e is finished and committed).
+
 ## State (2026-12-07 ~12:16Z)
 
 - Commits: ... b462dcd r01 asset+builder+docs; d9f4fc3 r01 renders/comparisons/status; d6a0657 r02 builder WIP; next commit = review_r01 + status + r02 builder WIP 2.
