@@ -1,0 +1,172 @@
+{
+  "building_id": "heine_pharmacy",
+  "building_name": "Robert E. Heine Pharmacy Building",
+  "abbreviation": "RHPH",
+  "address": "575 Stadium Mall Drive, West Lafayette, IN 47907",
+  "gis_fid": 606,
+  "retrieval_date": "2026-12-07",
+  "author": "builder-5",
+  "key_corrections_vs_first_pass": [
+    "Photographed facade (H1/H2) is the NORTHEAST facade (Stadium Mall Drive, edge 4->5, L=32.91m), NOT the SE facade; proven by 10:25 AM EDT sun/shadow direction, rooftop mechanical penthouse placement, and official Purdue CAD plan RHPH-1.dgn (EAST EXIT / 1H05).",
+    "Exact NE facade counts from H1/H2 + RHPH-1.dgn: 6 narrow vertical dark glazing stacks (outer #1 and #6 full 5-story height; inner #2-#5 terminating above the portico), NOT 7 stacks; 5-bay round-arch precast concrete entrance arcade on 6 slender square columns with 1 side return arch per end, NOT 4 arches.",
+    "True 3-tier stepped massing proven by Esri z19 aerial + RHPH-1.dgn: (1) Main 5-story diagonal tower (Z=0..18.59m deck / 19.55m fluted precast parapet, dark charcoal EPDM roof, NE mechanical penthouse + twin diagonal silver duct runs + lab fume-hood exhaust stacks); (2) 1.5-story/double-height curved SW Auditorium wing housing RHPH 172 (193-seat fan auditorium) and RHPH 164 (70-seat tiered hall) with dark charcoal EPDM roof (Z~4.7-5.05m) stepping well below the 5-story concave/convex curved Collaboration Commons wall; (3) 3-story West University Street wing (x=-33.85..-22.87m, Z=11.16m deck / 11.85m parapet) with bright white TPO roof, mechanical chillers/AHUs, and projecting 1-story West Entrance Vestibule (1H06).",
+    "SE Pharmacy Mall facade (edge 5->6, L=38.09m) has 10 vertical dark glazing stacks matching the NE facade language PLUS a second projecting 5-bay precast concrete round-arch entrance arcade (1H04 SOUTHEAST EXIT, GIS bump v6->v7->v8).",
+    "Complete real interior evidence assembled from official Purdue Maps & Records 1st Floor CAD Plan (RHPH-1.dgn, 1920x1242), Purdue OEP 2026 BEP, Purdue Registrar room data (RHPH 172, RHPH 164, RHPH 118 Purdue University Pharmacy), and 8 high-resolution Design Collaborative photographs of the renovated 7,500 sq ft two-story College of Pharmacy Collaboration Commons (RHPH 272/277A/372) and renovated classroom."
+  ],
+  "sources": [
+    {
+      "id": "S1_H1_NE_EXTERIOR",
+      "file": "audit/heine_pharmacy/heine_exterior_2023.jpg",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_Robert_E_Heine_Pharmacy_Building.jpg",
+      "source_date": "2023-10-18",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Northeast facade (Stadium Mall Drive, edge 4->5), eye-level oblique from NE",
+      "evidence": "6 vertical dark glazing stacks (outer #1/#6 full height, inner #2-#5 above arcade), 5-bay precast round-arch arcade on 6 square columns + side return arches, twin globe sconces under arches, twin horizontal pale limestone belt lines framing F4/F5 limestone spandrel inserts, F5 upper clerestory panes, fluted vertical-ribbed precast parapet cornice, rooftop beige mechanical penthouse + dark/silver screen behind parapet, warm variegated reddish-brown brick."
+    },
+    {
+      "id": "S2_H2_NE_OBLIQUE",
+      "file": "research/second_pass/buildings/heine_pharmacy/sources/purdue_events_heine.jpg",
+      "provider": "Purdue University Events",
+      "url": "https://events.purdue.edu/",
+      "source_date": "undated_recent",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Northeast facade oblique showing NW corner and stepped lower West wing peeking beyond right edge",
+      "evidence": "Confirms 6 glazing stacks, 5-bay arched portico, fluted parapet, NE rooftop penthouse + silver duct screen, and recessed dark glazing behind arches."
+    },
+    {
+      "id": "S3_AERIAL_ESRI_Z19",
+      "file": "audit/heine_pharmacy/second_pass/sources/aerial_esri_rhph_clean.png",
+      "provider": "Esri World Imagery (ArcGIS Online XYZ z=19)",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19",
+      "source_date": "2023-2025",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "High-resolution ortho/near-nadir aerial showing all 4 elevations, roof tiers, and rooftop equipment",
+      "evidence": "Proves 3-tier roof massing (5-story dark EPDM main tower, low dark EPDM curved SW auditorium wing, 3-story bright white TPO West University St wing), 10 vertical glazing stacks on SE facade, second 5-bay arched SE portico (1H04), 5 vertical window stacks on curved 5-story SW wall above auditorium, upper window ring on curved SW auditorium drum, NE penthouse, twin diagonal silver duct runs + 6 white lab exhaust stacks, NW 3-fan exhaust cluster, and West TPO chiller yard."
+    },
+    {
+      "id": "S4_AERIAL_GIS_OVERLAY",
+      "file": "audit/heine_pharmacy/second_pass/sources/aerial_esri_rhph_gis_overlay.png",
+      "provider": "Esri World Imagery + Purdue Campus GIS FID 606",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "source_date": "2023-2026",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Exact GIS FID 606 footprint projected over Esri z19 aerial",
+      "evidence": "Exact local XY alignment verifying all corners, porticos, curved SW auditorium drum, and West entrance vestibule."
+    },
+    {
+      "id": "S5_PURDUE_CAD_FLOOR1_AED",
+      "file": "audit/heine_pharmacy/second_pass/sources/oep_floor1_aed_full.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness / Maps & Records (RHPH-1.dgn)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/AEDrhph-1.jpg",
+      "source_date": "2018-08-10 (published 2026-03)",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Complete 1920x1242 architectural floor plan of Floor 1 (all rooms, walls, doors, stairs, elevators, arcades, north arrow)",
+      "evidence": "Exact 1st-floor room numbers and geometry: 1H05 NE 5-bay arcade lobby, 1H09 inner lobby + AED, 118 Purdue University Pharmacy (curved counter), 1H01 central racetrack corridor, 123 central dispensing/compounding lab, 104 Dean's Suite, 106/108/112 SE offices, 1H04 SE 5-bay arcade entrance, 172 curved fan 193-seat Auditorium + 172A projection booth, 164 70-seat tiered Lecture Hall, 1H03 diagonal spine corridor, 156 Student Services, 1H06 West University St entrance vestibule, 1H02 North exit, 4 stairs (1S01-1S04), 2 elevators (1E01-1E02)."
+    },
+    {
+      "id": "S6_PURDUE_CAD_FLOOR1_EXITS",
+      "file": "audit/heine_pharmacy/second_pass/sources/oep_floor1_exits_full.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness (RHPH-1.dgn)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/EXITS-rhph-1.jpg",
+      "source_date": "2026-03",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Official Floor 1 egress map identifying EAST, SOUTHEAST, WEST, and NORTH exterior exits",
+      "evidence": "Confirms all 4 public exterior entrances and egress paths."
+    },
+    {
+      "id": "S7_DC_COMMONS_CURVED",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_01.jpg",
+      "provider": "Design Collaborative (project architect for RHPH 7,500 sq ft renovation)",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior eye-level perspective of 2-story College of Pharmacy Collaboration Commons (RHPH 272/372)",
+      "evidence": "Sweeping curved exterior wall with tall vertical windows, 4 glowing white circular ring pendant chandeliers, curved mezzanine overlook with frameless glass railing & stainless standoffs, bold teal-blue accent wall under open steel/terrazzo diagonal staircase, molecular-bond frosted mezzanine glass panels, round light-wood cafe tables, sculpted blue & white shell chairs, striped grey/gold carpet tiles."
+    },
+    {
+      "id": "S8_DC_COMMONS_MEZZANINE",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_02.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior view of mezzanine overlook, lower glass-front study rooms, and collaborative tables",
+      "evidence": "Teal-blue mezzanine fascia beam, 5 framed F3 mezzanine windows with amber/gold molecular-bond + pharmacy beaker graphics, 4 glass-front F2 group study rooms with light oak framed glass doors & TVs/whiteboards, long collaborative wood tables with grey mesh rolling chairs, suspended acoustic tile ceiling with louvered diffusers & glowing ring chandeliers."
+    },
+    {
+      "id": "S9_DC_COMMONS_WIDE_STAIR",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_03.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior wide view looking toward open floating stair, blue accent wall, and curved banquette seating",
+      "evidence": "Diagonal open steel-stringer staircase with terrazzo treads & glass balustrades rising against bold blue accent wall, yellow & grey modular curved banquette along curved window wall, yellow sculpted lounge armchairs."
+    },
+    {
+      "id": "S10_DC_COMMONS_UNDER_STAIR",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_04.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior longitudinal view along curved window wall and 4 circular ring chandeliers",
+      "evidence": "Confirms continuous double-height curved exterior window wall, 4 ring chandeliers aligned along curve, and transition to curved glass mezzanine railing."
+    },
+    {
+      "id": "S11_DC_BRANDING_WALL",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_05.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior feature branding lounge wall ('PURDUE UNIVERSITY / College of Pharmacy')",
+      "evidence": "Chevron gold/charcoal molecular-bond feature graphics, crisp Purdue College of Pharmacy wall lettering, twin teal-back / charcoal-base lounge chairs with round white side table."
+    },
+    {
+      "id": "S12_DC_WELCOME_ENTRY",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_06.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior Collaboration Commons entry corridor (Room 277A)",
+      "evidence": "Double aluminum-framed glass doors etched 'PURDUE / College of Pharmacy / Collaboration Commons', vertical 3D 'WELCOME' lettering, gold/charcoal chevron molecular graphic wall, oak-framed glass door into Group Study 277A, illuminated EXIT sign."
+    },
+    {
+      "id": "S13_DC_YELLOW_ALCOVE",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_07.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior study alcove with mustard-yellow accent wall and high-top bistro seating",
+      "evidence": "Vibrant mustard-yellow accent wall recessed alcove with round white high-top tables, teal/white perforated barstools, and corridor standing counter."
+    },
+    {
+      "id": "S14_DC_CLASSROOM",
+      "file": "audit/heine_pharmacy/second_pass/sources/dc_interior_00.jpg",
+      "provider": "Design Collaborative",
+      "url": "https://designcollaborative.com/work/purdue-university-heine-pharmacy-building-renovation/",
+      "source_date": "2019-2023",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Interior renovated active-learning classroom in RHPH",
+      "evidence": "White rectangular tables, teal perforated rolling chairs, grey/gold striped carpet, dual wall-mounted displays, analog clock, markerboard, suspended acoustic ceiling with linear/troffer LED lights."
+    },
+    {
+      "id": "S15_PURDUE_GIS_FID606",
+      "file": "audit/heine_pharmacy/heine_pharmacy_gis_feature.json",
+      "provider": "Purdue University Campus GIS (FID 606)",
+      "url": "https://gis.purdue.edu/",
+      "source_date": "2025-2026",
+      "retrieval_date": "2026-12-07",
+      "viewpoint": "Authoritative footprint polygon and floor datum table",
+      "evidence": "92-vertex footprint ring; floor elevations B=-24.4ft, G=-12.2ft, F01=0.0ft (0.00m), F02=12.2ft (3.72m), F03=24.4ft (7.44m), F04=36.6ft (11.16m), F05=48.8ft (14.87m), R=61.0ft (18.59m)."
+    }
+  ],
+  "uncertainties_and_resolutions": [
+    "Direct street-level photographs of the NW parking-lot elevation and West University St brick facade were not publicly downloadable as standalone files; these faces are constrained directly by the high-resolution Esri z19 aerial (S3/S4), official Purdue CAD Floor 1 plan (S5/S6 showing exact West 1H06 vestibule, North 1H02 exit, and window/room bay rhythm), and consistent Scholer Corp. 1969 architectural language documented in H1/H2.",
+    "Upper-floor CAD plans (F4-F5 MCMP/IPPH wet chemistry research laboratories) are not publicly posted on Purdue OEP; F4-F5 layouts follow the verified structural bay grid and core (1S01-1S03, 1E01-1E02, central racetrack corridor 1H01) from RHPH-1.dgn and Purdue College of Pharmacy MCMP/IPPH laboratory descriptions."
+  ]
+}

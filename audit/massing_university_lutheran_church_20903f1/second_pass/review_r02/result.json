@@ -1,0 +1,125 @@
+{
+  "building_id": "massing_university_lutheran_church_20903f1",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_university_lutheran_church_20903f1.blend",
+  "asset_sha256": "58c3825f99db96cf47af9e8f1319d31d64eef30b99f958e1fa509c691af1d9ed",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T06:50:00-08:00",
+  "exterior_score": 7.6,
+  "interior_score": 7.15,
+  "score": 7.15,
+  "max_score": 10.0,
+  "exterior_criteria": {
+    "windows_and_openings": {
+      "score": 2.0,
+      "max": 3.0,
+      "notes": "Deducted for heavy black/brick Z-fighting speckling across exterior window glazing on North (ext_northwestern.png left 2F/3F & NW 1-story window), South (ext_sw_oblique.png, ext_east_rear.png), and top-right East windows caused by coplanar drywall/brick faces; and incorrect Northwestern Ave 2F/3F vertical pane counts (actual model has 4/3/2 panes instead of the real 6/5/4 panes verified in ulu_full_building.jpg & ulu_visit_banner.jpg)."
+    },
+    "signature_architecture": {
+      "score": 2.15,
+      "max": 2.5,
+      "notes": "Strong 3-bay stepped Northwestern Ave massing, twin cantilevered silver canopies w/ diagonal tie-rods, 3D 5-pipe logo + UNIVERSITY LUTHERAN lettering, and North portico w/ ULu OFFICE & The EXPONENT plaques matching fuelwest_entrance.jpg; deducted for missing the tall blue vertical 'WELCOME' banner on Bay 1 left pier (ulu_full_building.jpg) and faint/blank white Bay 3 'fuel' vertical sign."
+    },
+    "proportions_wings_roof_silhouette": {
+      "score": 1.9,
+      "max": 2.0,
+      "notes": "Exact 17-vertex OSM way 301932784 stepped footprint, 1-story NW corner bump-out, and continuous pitched gable roof matching aerial_wayback_2019_clean.jpg; minor deduction for featureless solid grey cube AC condensers on East rear pads (ext_east_rear.png)."
+    },
+    "material_color_trim_depth": {
+      "score": 0.85,
+      "max": 1.5,
+      "notes": "Under neutral physical daylight sky (exposure=0.0, bg=0.16), ULu_Brick washes out to pale sandy beige-pink (ext_northwestern.png, ext_sw_oblique.png, ext_east_rear.png) and the pitched asphalt-shingle roof washes out to flat medium light-grey (ext_east_rear.png, ext_roof_top.png), whereas ulu_full_building.jpg and aerial_wayback_2019_clean.jpg show deep chocolate/red-brown brick and dark charcoal shingles."
+    },
+    "whole_building_consistency": {
+      "score": 0.7,
+      "max": 1.0,
+      "notes": "Deducted for 223 diff-material coplanar overlaps (geometry_audit.json) producing visible Z-fighting across windows on 3 of the 4 elevations."
+    }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": {
+      "score": 2.35,
+      "max": 3.0,
+      "notes": "Great 4-level walkable layout (Basement Fellowship, 1F Fuel Coffee Shop, 2F Student Center/Offices, 3F Vaulted Sanctuary) with furnished restrooms on all 4 levels; deducted for raw exterior red brick peeking through the ceiling/wall gap above the 3F Sanctuary stepped window (probe_01_sanctuary_wide.png), solid grey interior wall panel slicing horizontally across the middle of the stairwell window (probe_08_stairwell.png), and 223 coplanar slab/wall overlaps."
+    },
+    "architectural_structure": {
+      "score": 1.9,
+      "max": 2.5,
+      "notes": "Strong curved dark-wood slatted Sanctuary barrel vault, curved ledgestone apse, embossed metallic silver-tin 1F ceiling, and monolithic smooth stair soffit; deducted for floating curved Sanctuary communion rails hovering ~6 cm above the chancel dais without grounded end legs or grey padded kneelers (probe_02_sanctuary_chancel.png vs cc_lutheran_5.jpg), flat bare smooth white ceilings on 2F & Basement (missing the promised 2F wood ceiling baffles in probe_06_f2_student.png, ACT ceiling grids, HVAC diffusers & baseboards), and plain solid white column box beside the Sanctuary apse instead of a louvered white return-air grille & wall speaker."
+    },
+    "signature_spaces_and_furnishings": {
+      "score": 1.2,
+      "max": 2.0,
+      "notes": "Deducted for flat-plank 90-degree blocky chairs across Sanctuary/Basement/Fuel & boxy Minecraft sofas w/ stick-L armrests (probe_01..07 vs contoured dark-wood Sanctuary chairs and cushioned patterned mustard-yellow/cream Fuel lounges w/ curved tubular black armrests in cc_lutheran_1..4.jpg), completely bare Fuel coffee counter with zero espresso machine/curved pastry case/grinders/menu board (probe_05_fuel_fireplace.png) + unlit dark firebox & crude 6-circle floral canvas, and simplified Sanctuary props (bar-chart-like stained-glass mural, flat identical cross plaques, plain octagonal font without carved IHS bevel & fluted pedestal)."
+    },
+    "interior_materials_lighting_realism": {
+      "score": 1.05,
+      "max": 1.5,
+      "notes": "Clean 100%-native lighting (19 invisible-to-camera area lights, 0 bad lights) and crisp embossed silver-tin specular reflections in 1F Fuel; deducted for overly pale tan 1F Fuel hardwood floor (vs rich dark espresso-walnut planks in cc_lutheran_3/4.jpg) and bare unfeatured monotone floors/walls in 2F Student Center (probe_06) and Basement (probe_07)."
+    },
+    "whole_interior_completeness_walkthrough": {
+      "score": 0.65,
+      "max": 1.0,
+      "notes": "Deducted for largely empty 3F Narthex (plan_floor3_sanctuary.png — 1 lone bare table in a ~14x5 m hall), sparse 2F Student Center (probe_06 & plan_floor2_offices.png — missing kitchenette equipment, bookshelves, whiteboards, wall art & rugs), and bare NW/kitchen zones in Basement Fellowship Hall (probe_07 & plan_basement.png)."
+    }
+  },
+  "evidence": [
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2019_clean.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_2.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_5.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/ext_northwestern.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/ext_north_portico.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/ext_sw_oblique.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/ext_east_rear.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/ext_roof_top.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_01_sanctuary_wide.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_02_sanctuary_chancel.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_03_sanctuary_east.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_04_fuel_west.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_05_fuel_fireplace.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_06_f2_student.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_07_basement.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/review_r02/renders/probe_08_stairwell.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/revision_r02/renders_interior/plan_basement.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/revision_r02/renders_interior/plan_floor1_fuel.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/revision_r02/renders_interior/plan_floor2_offices.png",
+    "audit/massing_university_lutheran_church_20903f1/second_pass/revision_r02/renders_interior/plan_floor3_sanctuary.png"
+  ],
+  "findings": [
+    "EXT-1 (CRITICAL): Eliminate all heavy black/brick Z-fighting speckling across exterior window glazing on North (ext_northwestern.png left 2F/3F & NW 1-story window), South (ext_sw_oblique.png, ext_east_rear.png), and top-right East windows, and resolve all 223 diff-material coplanar overlaps between ULu_Exterior_Shell, ULu_Perimeter_Drywall, and floor/ceiling slabs (geometry_audit.json).",
+    "EXT-2: Fix Northwestern Ave 2F & 3F vertical window pane counts to match ulu_full_building.jpg & ulu_visit_banner.jpg — Bay 1 must have 6 vertical panes (currently 4), Bay 2 must have 5 panes (currently 3), and Bay 3 must have 4 panes (currently 2) with upper horizontal transom bars.",
+    "EXT-3: Deepen exterior brick and roof shingle linear albedos under neutral daylight sky (exposure=0.0, bg=0.16) — darken ULu_Brick from pale sandy beige-pink to authentic rich dark chocolate/reddish-brown brick and darken the asphalt-shingle roof from light grey to dark charcoal shingles (matching ulu_full_building.jpg & aerial_wayback_2019_clean.jpg).",
+    "EXT-4: Add the iconic vertical blue 'WELCOME' banner on Bay 1's left brick pier (ulu_full_building.jpg & ulu_visit_banner.jpg), make the Bay 3 vertical 'fuel' banner crisp & legible with dark coffee-bean base & bold lettering, and add top fan grilles/side louvers to the 3 East rear AC condenser units (ext_east_rear.png).",
+    "INT-1 (CRITICAL): Seal the raw exterior red brick wedge peeking through the ceiling/wall gap above the 3F Sanctuary stepped window (probe_01_sanctuary_wide.png upper-right), remove the solid grey interior wall panel slicing across the middle of the stairwell exterior window (probe_08_stairwell.png right side), and ground the floating curved Sanctuary communion rails cleanly onto the chancel dais with vertical end posts & grey padded kneelers (probe_02_sanctuary_chancel.png vs cc_lutheran_5.jpg).",
+    "INT-2: Upgrade 3F Sanctuary & 1F Fuel signature furnishings/graphics: (a) replace the bar-chart-striped stained-glass mural texture with a richer figurative leaded stained-glass composition (cc_lutheran_1/2/5.jpg), upgrade the 3 East wall plaques w/ sculpted relief panels & warm accent uplights, replace the plain white box next to the apse with a louvered white return-air grille & wall speaker (cc_lutheran_5.jpg), and add carved IHS panel & fluted pedestal trim to the octagonal baptismal font; (b) darken 1F Fuel's hardwood floor from pale tan to rich dark espresso-walnut planks (cc_lutheran_3/4.jpg), furnish the completely bare Fuel espresso bar with a commercial espresso machine, curved glass pastry display case, grinders, cups & menu signage (probe_05 vs cc_lutheran_4.jpg), add a warm glowing linear flame strip in the stone fireplace, and upgrade the crude 6-circle floral canvas to a lush painterly botanical artwork.",
+    "INT-3: Replace flat-plank 90-degree blocky chairs across Sanctuary/Basement/Fuel & cube lounge sofas with contoured sculpted furniture matching cc_lutheran_1..5.jpg: contoured dark-wood Sanctuary chairs w/ angled backs & cushioned seats, cushioned mustard-yellow & cream Fuel lounge sofas/armchairs w/ dark geometric-patterned backrests & curved tubular black armrests, and curved-back dining/study chairs.",
+    "INT-4: Finish 2F Student Center, 3F Narthex & Basement Fellowship Hall: add the actual 2F wood ceiling baffles (missing in probe_06_f2_student.png!), ACT ceiling grids, HVAC diffusers & baseboards on 2F and Basement; populate 2F Student Center w/ stocked kitchenette counter/appliances, bookshelves, wall whiteboards, lounge rugs & study monitors; enrich 3F Narthex (plan_floor3_sanctuary.png) w/ welcoming seating, bulletin/donor wall, brochure rack & potted plants; and detail Basement Fellowship kitchen & walls (probe_07, plan_basement.png)."
+  ],
+  "uncertainties": [
+    "East rear lawn facade, South gable wall, 2F Student Center, and Basement Fellowship Hall lack direct architectural photography and are evaluated for architectural consistency with the documented brick/limestone/interior design language and walkable completeness."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "FAIL",
+    "no_material_interior_discrepancies": "FAIL",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "FAIL"
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

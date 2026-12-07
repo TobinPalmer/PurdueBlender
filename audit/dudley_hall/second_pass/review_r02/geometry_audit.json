@@ -1,0 +1,321 @@
+{
+  "asset_path": "modular/buildings/dudley_hall.blend",
+  "asset_sha256": "4907a280241df17112a325cfb85a364f205b07ab9701d3e37df8a3781dad9395",
+  "scene_name": "Building_dudley_hall",
+  "collection_name": "Asset_dudley_hall",
+  "total_scene_objects": 41,
+  "objects_in_collection": 41,
+  "objects_outside_collection": [],
+  "cameras_in_asset": [],
+  "lights_in_asset": [
+    "Light_WestLobby",
+    "Light_WestAtrium_CeilingBounce",
+    "Light_YellowStair_L2",
+    "Light_YellowStair_L4",
+    "Light_YellowStair_Top",
+    "Light_ABPCafe",
+    "Light_ConstructionLab_W",
+    "Light_ConstructionLab_E",
+    "Light_EastLobby",
+    "Light_F3_WestBox",
+    "Light_F3_TealLounge",
+    "Light_F3_NorthLabs",
+    "Light_F4_WestBox",
+    "Light_F4_LearningFactory",
+    "Light_F4_South",
+    "Light_F5_WestBox",
+    "Light_F5_Gallery",
+    "Light_F5_NorthLabs"
+  ],
+  "total_verts": 175580,
+  "total_faces": 120958,
+  "bounds_min": [
+    159.0552,
+    -42.9764,
+    0.0
+  ],
+  "bounds_max": [
+    256.555,
+    -10.78,
+    26.25
+  ],
+  "size_m": [
+    97.4998,
+    32.1964,
+    26.25
+  ],
+  "gis_max_dist_m": 6.369,
+  "gis_mean_dist_m": 1.069,
+  "external_libraries": [],
+  "images": [],
+  "texts": [],
+  "same_facing_zfighting_total": 13,
+  "same_facing_zfighting_pairs": {
+    "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver": 13
+  },
+  "zfighting_samples": [
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 6.976,
+      "center": [
+        162.83,
+        -40.94,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.118,
+      "center": [
+        170.12,
+        -41.22,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.034,
+      "center": [
+        177.05,
+        -41.2,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.132,
+      "center": [
+        183.97,
+        -41.18,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.048,
+      "center": [
+        190.9,
+        -41.15,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.034,
+      "center": [
+        197.87,
+        -40.98,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.118,
+      "center": [
+        204.8,
+        -40.96,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.034,
+      "center": [
+        211.73,
+        -40.93,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.035,
+      "center": [
+        218.66,
+        -40.9,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.034,
+      "center": [
+        225.59,
+        -40.88,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 5.034,
+      "center": [
+        232.52,
+        -40.85,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 7.09,
+      "center": [
+        239.88,
+        -40.92,
+        12.87
+      ]
+    },
+    {
+      "pair": "Mat_Curtainwall_Frame <-> Mat_Terracotta_Louver",
+      "objs": [
+        "Dudley_Exterior_Shell",
+        "Dudley_Terracotta_Louvers"
+      ],
+      "dist_mm": 1.401,
+      "area_m2": 18.1,
+      "center": [
+        160.6,
+        -35.31,
+        12.87
+      ]
+    }
+  ],
+  "glass_checked": 852,
+  "blocked_glass_count": 7,
+  "blocked_glass_samples": [
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        190.05,
+        -29.25,
+        1.26
+      ],
+      "hit_obj": "Dudley_Interior_Floor1",
+      "hit_mat": "Mat_Zinc_Trim",
+      "dist_mm": 20.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        207.7,
+        -25.81,
+        4.0
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 106.5
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        207.7,
+        -25.79,
+        4.0
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 106.5
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        188.04,
+        -25.8,
+        4.0
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 60.0
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor1",
+      "center": [
+        215.15,
+        -32.59,
+        1.99
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 53.5
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor2",
+      "center": [
+        236.3,
+        -25.79,
+        6.16
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 106.5
+    },
+    {
+      "glass_obj": "Dudley_Interior_Floor2",
+      "center": [
+        236.3,
+        -25.81,
+        6.16
+      ],
+      "hit_obj": "Dudley_Interior_Structure_Core",
+      "hit_mat": "Mat_Concrete_Raw",
+      "dist_mm": 106.5
+    }
+  ]
+}
