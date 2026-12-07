@@ -28,11 +28,11 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [
-    "Photo coverage: only one public photo (P1, Purdue Events 2022, the west face) is in hand. The north-face segments either side of the PSYC connector, the east face and the SE-notch faces have no photo yet; more research is needed once the shell and network are back."
+    "Photo coverage: the public photos in hand are P1 (Purdue Events 2022, the west face) and the 2014 Wikimedia Commons 'Purdue Psychological Sciences Sign' photo (oblique west face and north-west segment). The north-east segment, the east face and the SE-notch faces have no clear photo; they are built from aerial imagery, LiDAR, the GIS footprint and partial 2017 Street View context frames already in the repo. See research/second_pass/buildings/peirce_hall/coverage_matrix.md."
   ],
   "notes": [
     "First-pass grade 8.8 (first-pass review). The first pass put the P1 facade (and an unsupported canopy entrance and steps) on the north face; the second-pass reading is that P1 shows the WEST face with a 9-9-9 schedule in three groups of three per floor. See research/second_pass/buildings/peirce_hall/second_pass_findings.md.",
     "scene.render.filepath in the baseline is 'C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\peirce_hall\\peirce_exterior.png' (not an image datablock); the r01 builder resets it to '//'."
   ],
-  "updated_at": "2026-12-07T06:55:00Z"
+  "updated_at": "2026-12-07T07:41:00Z"
 }
