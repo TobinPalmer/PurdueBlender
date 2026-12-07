@@ -65,6 +65,9 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     of tools/fit_aerial_cams.py gives x ~6.4, research answer 8 gives ~6.5; size ESTIMATE); the west part over the stem
     and the penthouse are brick, with an orange roof door in the west-part south wall at x ~-10.6 (EARCH-2618 ray;
     research answer 8 ~-11; 1.0 x 2.2 m ESTIMATE).
+  * Research lead discrepancy checklist (D8, D9): wall lanterns enlarged to the w004 proportions (glass ~3.22-3.84,
+    D9 z ~3.1-3.9; ESTIMATE); NE strip without F1 slots (windowless E and S faces, 2 stair windows on N); vestibule
+    copings metal.
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -622,10 +625,12 @@ NE_N = ((32.384, 20.761), (38.858, 20.749))
 NE_E = ((38.858, 20.749), (38.85, 16.53))
 NE_S = ((38.85, 16.53), (35.395, 16.537))
 N1 = K.Wing(A, 'NE_Strip', NE_POLY, 0.0, NE_TOP, 'brick')
-ne_slots = {f: slots(N1, *f, 'slots_ne', margin=1.0) for f in (NE_N, NE_E)}
-# r02: no slot on the NE-strip south face (EVENTS-PSYC-2022 shows it plain brick)
+# r02: no F1 slots on the NE strip (r01 had 5, an estimate): EVENTS-PSYC-2022 shows the south face plain brick; the
+# research lead's D9 (EARCH-2621/2622) reads the east and south faces windowless and only the 2 stair windows on the
+# north face (the k7_005 cartoon shows the same 2 windows and no slots); the F1 zone is tree-hidden in EARCH-2621
+ne_slots = {}
 # r02: 3-course dark brick band at the precast-overhang line (research lead, RESEARCH ANSWER 1, EVENTS-PSYC-2022);
-# left open at the slot windows
+# left open at any slot window (none in r02)
 for f in (NE_N, NE_E, NE_S):
     i = eidx(N1, *f)
     a, t, n, L = N1.edge(i)
@@ -710,7 +715,8 @@ for nm, poly, face, door_xy, other in (
     note('entrances', 1)
     V.band(VEST_TOP - 0.35, 0.35, proj=0.05, mat='stone', edges=[i] + [eidx(V, *f) for f in other])
     V.build()
-    K.flat_roof(A, nm, poly, VEST_TOP, parapet=0.15, coping=0.05, wall_mat='stone', coping_mat='stone', thick=0.25)
+    K.flat_roof(A, nm, poly, VEST_TOP, parapet=0.15, coping=0.05, wall_mat='stone', coping_mat='capmetal', thick=0.25)
+    # r02: metal coping (research D8, IND-ORT-2023; r01 stone)
 
 if len(LAMP_BRONZE.verts):
     A.add_mesh('PSYC_WallLanterns_Bronze', LAMP_BRONZE, [A.mat('bronze')])
