@@ -1071,7 +1071,8 @@
    "viewpoint": "plan (top = NE 50.6 deg, right = SE 140.8 deg)",
    "local_paths": [
     "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\nbr\\bep\\msee__20260410_101359.jpg",
-    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_interior_E1_PB2751_ECE309.jpg"
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_interior_E1_PB2751_ECE309.jpg",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_RQ6_RQ7_measurements.jpg"
    ],
    "use": "Primary 1st-floor plan evidence for the NE and SW vestibules, curved NE portal glass, stair 1S04, spine columns, Brown feature wall, and Starbucks adjacency.",
    "files": [
@@ -1084,6 +1085,11 @@
      "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_interior_E1_PB2751_ECE309.jpg",
      "sha256": "08ae85c0074ed7d9efb436f7cc36c1264797420927fbb5f8cc20bea0d8653748",
      "bytes": 267459
+    },
+    {
+     "path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\materials_science_and_electrical_engineering_msee\\refs\\view_r02_lead\\sheet_RQ6_RQ7_measurements.jpg",
+     "sha256": "44e6c7fd5cc131fc66ff1c93ef26b8f73790dc8fd7de4bcf806259471cc18a45",
+     "bytes": 511220
     }
    ]
   },
