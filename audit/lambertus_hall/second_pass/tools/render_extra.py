@@ -22,6 +22,7 @@ import json
 import math
 import os
 import sys
+import time
 from mathutils import Vector
 
 ARGV = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -36,6 +37,15 @@ GROUPS = opt("--groups", "closeups,glazing,interior,matched,cutaways").split(","
 ONLY = [s for s in opt("--only", "").split(",") if s]
 RES = int(opt("--res", "1100"))
 SAMPLES = int(opt("--samples", "20"))
+# re-runs: keep PNGs written after this epoch time (seconds) and record them with the settings of the run that
+# made them (--prior-res / --prior-samples); --reverse renders the list backwards (cutaways first) so a re-run can
+# overlap a still-running first run without duplicating it; --clean removes sp_render's SP_* objects first (for a
+# chained job that runs this script after sp_render.py in the same Blender process).
+SKIP_AFTER = float(opt("--skip-existing-after", "0"))
+PRIOR_RES = int(opt("--prior-res", "0"))
+PRIOR_SAMPLES = int(opt("--prior-samples", "0"))
+REVERSE = "--reverse" in ARGV
+CLEAN = "--clean" in ARGV
 COLL = "Asset_lambertus_hall"
 ASSET = bpy.data.filepath
 assert os.path.isabs(OUT) and OUT, "--out must be an absolute directory"
@@ -330,47 +340,83 @@ def probe(sc):
     open(os.path.join(OUT, "probe.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
+def utc(t=None):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+def save_meta(meta_p, meta):
+    with open(meta_p + ".tmp", "w") as f:
+        json.dump(meta, f, indent=1)
+    os.replace(meta_p + ".tmp", meta_p)
+
+
+def view_meta(g, name, v, res, samples, when):
+    if g == "cutaways":
+        co, no, loc, tgt, lens, ortho, rotz = v
+        return {"group": g, "plane_co": list(co), "plane_normal_removed_side": list(no), "loc": list(loc),
+                "target": list(tgt) if tgt else None, "lens_mm": lens, "ortho_scale": ortho, "rot_z": rotz,
+                "exposure": -0.1, "res": res, "samples": samples, "rendered_at": when,
+                "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved"}
+    loc, tgt, lens, ex = v[:4]
+    extras = v[4] if len(v) > 4 else {}
+    return {"group": g, "loc": list(loc), "target": [round(t, 3) for t in tgt], "lens_mm": lens, "exposure": ex,
+            "res": res, "samples": samples, "rendered_at": when, **extras}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     meta_p = os.path.join(OUT, "render_meta.json")
     meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
     meta.update({"asset": ASSET, "asset_sha256": sha256(ASSET), "engine": "CYCLES CPU", "samples": SAMPLES, "res_x": RES,
                  "world": "uniform sky (0.62,0.72,0.85) x0.6 + sun 2.6 @ rot (50,0,35) deg, Standard view",
-                 "frame": "asset local frame, metres, +X east, +Y north", "script": "audit/lambertus_hall/second_pass/tools/render_extra.py"})
+                 "frame": "asset local frame, metres, +X east, +Y north", "script": "audit/lambertus_hall/second_pass/tools/render_extra.py",
+                 "note": "top-level samples/res_x are the last run's; each view records its own res, samples and rendered_at"})
+    meta.setdefault("runs", []).append({"started": utc(), "samples": SAMPLES, "res_x": RES, "groups": GROUPS, "only": ONLY,
+                                        "skip_existing_after": utc(SKIP_AFTER) if SKIP_AFTER else None,
+                                        "prior_res": PRIOR_RES or None, "prior_samples": PRIOR_SAMPLES or None})
     views = meta.setdefault("views", {})
+    if CLEAN:
+        for o in list(bpy.data.objects):
+            if o.name.startswith("SP_"):
+                bpy.data.objects.remove(o, do_unlink=True)
     sc = setup()
     if "probe" in GROUPS:
         probe(sc)
-    for g in ("closeups", "glazing", "interior", "matched"):
-        if g not in GROUPS:
-            continue
-        for name, v in VIEWS[g].items():
-            if ONLY and name not in ONLY:
-                continue
-            loc, tgt, lens, ex = v[:4]
-            extras = v[4] if len(v) > 4 else {}
-            clear_cams()
-            sc.view_settings.exposure = ex
-            camera(sc, loc, tgt, lens, extras=extras)
-            render(sc, g, name)
-            views[name] = {"group": g, "loc": list(loc), "target": [round(t, 3) for t in tgt], "lens_mm": lens, "exposure": ex,
-                           "res": [sc.render.resolution_x, sc.render.resolution_y], **extras}
+    tasks = [(g, name, v) for g in ("closeups", "glazing", "interior", "matched") if g in GROUPS
+             for name, v in VIEWS[g].items() if not ONLY or name in ONLY]
     if "cutaways" in GROUPS:
-        names = [o.name for o in bpy.data.collections[COLL].all_objects if o is not None]
-        for name, (co, no, loc, tgt, lens, ortho, rotz) in CUTS.items():
-            if ONLY and name not in ONLY:
-                continue
-            clear_cams()
+        tasks += [("cutaways", name, v) for name, v in CUTS.items() if not ONLY or name in ONLY]
+    if REVERSE:
+        tasks.reverse()
+    names = [o.name for o in bpy.data.collections[COLL].all_objects if o is not None]
+    for g, name, v in tasks:
+        png = os.path.join(OUT, g, name + ".png")
+        if SKIP_AFTER and os.path.exists(png) and os.path.getmtime(png) >= SKIP_AFTER:
+            if name not in views:
+                aspect = v[4].get("aspect", 0.62) if g != "cutaways" and len(v) > 4 else 0.62
+                views[name] = view_meta(g, name, v, [PRIOR_RES, int(PRIOR_RES * aspect)] if PRIOR_RES else None,
+                                        PRIOR_SAMPLES or None, utc(os.path.getmtime(png)))
+                views[name]["note"] = "kept from an earlier run of this script (file time = rendered_at)"
+            print("RX kept", g, name, flush=True)
+            continue
+        clear_cams()
+        if g == "cutaways":
+            co, no, loc, tgt, lens, ortho, rotz = v
             sc.view_settings.exposure = -0.1
             hidden, swapped = cut(co, no, names)
             camera(sc, loc, tgt, lens, ortho, rotz)
-            render(sc, "cutaways", name)
+            render(sc, g, name)
             uncut(hidden, swapped)
-            views[name] = {"group": "cutaways", "plane_co": list(co), "plane_normal_removed_side": list(no), "loc": list(loc),
-                           "target": list(tgt) if tgt else None, "lens_mm": lens, "ortho_scale": ortho, "rot_z": rotz,
-                           "exposure": -0.1, "objects_hidden": len(hidden), "meshes_bisected": len(swapped),
-                           "method": "originals on the removed side hidden; straddling meshes replaced by temporary bisected copies; restored after the render; never saved"}
-    json.dump(meta, open(meta_p, "w"), indent=1)
+        else:
+            loc, tgt, lens, ex = v[:4]
+            sc.view_settings.exposure = ex
+            camera(sc, loc, tgt, lens, extras=v[4] if len(v) > 4 else {})
+            render(sc, g, name)
+        views[name] = view_meta(g, name, v, [sc.render.resolution_x, sc.render.resolution_y], SAMPLES, utc())
+        if g == "cutaways":
+            views[name].update({"objects_hidden": len(hidden), "meshes_bisected": len(swapped)})
+        save_meta(meta_p, meta)
+    save_meta(meta_p, meta)
     print("RX done", len(views), flush=True)
 
 
