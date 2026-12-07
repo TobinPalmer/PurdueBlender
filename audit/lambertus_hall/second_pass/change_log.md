@@ -111,13 +111,13 @@ Full basis: `research/second_pass/buildings/lambertus_hall/interior_layout.md`. 
 
 ### r01 was not reviewed (decision 18:49Z)
 
-- The research answers (commit 0d1de39e, replies to modeler requests 1–7) changed about 20 modelled items, listed below.
+- The research answers (research-lead commit 2042dca8, replies to modeler requests 1–7; applied to the builder in 0d1de39e) changed about 20 modelled items, listed below.
 - When they landed, 29 of the 48 r01 extra renders were still unrendered behind a ~25-deep Blender slot queue, and a review cycle takes about 10 h.
 - A review of r01 would have graded a revision already known to be superseded, so the first reviewed revision is r02.
 - The r01 official renders and the partial extras, comparisons and before/after renders are kept in `r01/`, marked partial.
 - This deviates from the coordinator's 15:31Z resume instruction to spawn an r01 reviewer.
 
-### Exterior (research answers 0d1de39e)
+### Exterior (research answers 2042dca8)
 
 - **Heights:**
   - brick parapet top 21.12 m with a 0.32 m metal coping to 21.44 (r01: parapet 21.5);

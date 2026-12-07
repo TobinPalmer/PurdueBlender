@@ -8,10 +8,10 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any re
 - **Split research mode (brief 1.7) since 17:37Z.**
   - Research lead: Gemini Pro, conversation `6a6d8bec-1dfa-48ad-89c6-3ddfca945152`. It owns `research/second_pass/buildings/lambertus_hall/`, `second_pass/sources/` and `reference_index.json`; the modeler no longer edits them.
   - All commits use `git_sync.py --paths`. The modeler does no primary web research.
-  - RESEARCH REQUEST 1–7 sent at ~17:42Z (N/E photos, heights, interior photo attribution, roof equipment, L1 north core, interior_layout "Modelled as" rows, L3/L5 evidence). Answers landed in commit 0d1de39e. **Next request number: 8.**
+  - RESEARCH REQUEST 1–7 sent at ~17:42Z (N/E photos, heights, interior photo attribution, roof equipment, L1 north core, interior_layout "Modelled as" rows, L3/L5 evidence). Answers landed in research commit 2042dca8 (applied to the builder in 0d1de39e). **Next request number: 8.**
   - At finish: send `lambertus_hall FINISHED` to the research lead along with DONE.
 - **Decision 18:49Z: the r01 review is skipped; the next reviewed revision is r02.**
-  - Why: the research answers (0d1de39e) changed about 20 modelled items (parapet/coping, west bay transoms, notch slots, east openings, canopy, roof equipment, sign, L1 cores, L1 south labs, L2 voids). 29 of the 48 r01 extra renders were still unrendered behind a ~25-deep slot queue, and one review cycle takes ~10 h. A review of a revision already known to be superseded would spend a reviewer round and many slot-hours on findings that are already fixed.
+  - Why: the research answers (2042dca8) changed about 20 modelled items (parapet/coping, west bay transoms, notch slots, east openings, canopy, roof equipment, sign, L1 cores, L1 south labs, L2 voids). 29 of the 48 r01 extra renders were still unrendered behind a ~25-deep slot queue, and one review cycle takes ~10 h. A review of a revision already known to be superseded would spend a reviewer round and many slot-hours on findings that are already fixed.
   - This deviates from the coordinator's 15:31Z resume step 3 ("spawn the r01 primary reviewer"). It is recorded here, in change_log.md and in status.json, and will be in final_report.md.
   - The asset on disk stays r01 (`8719cf4c06ec…`) until the official r02 build.
 - **r01 partial outputs** (committed as partial, 1000 px / 20 spp, no extra render_meta): `r01/extra/` 19 of 48 extras + 3 contact sheets; `r01/comparisons/` 3 comparisons; `r01/before_after/` 13 + sheet.
@@ -60,7 +60,7 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any re
 ## Key facts (details in the dossier)
 
 - **Footprint:** GIS ring FID 433 (39 vertices). The south side is a party wall with the Dudley hinge (FID 432 strip).
-- **Levels:** L1 0, L2 4.4, L3 8.4, L4 12.4, L5 16.2, roof 20.3; brick parapet top 21.12 plus 0.32 m coping to 21.44 (research answer 0d1de39e). Projection roof 8.30.
+- **Levels:** L1 0, L2 4.4, L3 8.4, L4 12.4, L5 16.2, roof 20.3; brick parapet top 21.12 plus 0.32 m coping to 21.44 (research answer 2042dca8). Projection roof 8.30.
 - **West face:** three brick segments.
   - Each has a finned L2–L4 bay with transoms and spandrels over an L1 storefront, and an L5 ribbon.
   - The notches are double-height (L1–L2) glazed slots: west 3 lites, east 4 lites.

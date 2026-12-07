@@ -16,7 +16,8 @@ entrance and the roof plant footprints follow the research lead's measured answe
 2042dca8); the other heights are estimates (+-0.5 m). The north and east faces are plan- and
 photo-derived. Interior: five floor plates with slabs at the facade floor lines; the west high bay
 (L1-L2) with catwalk, benching and the east strip rooms; double-height east notch alcoves (L1-L2)
-with a teal accent wall and a banquette set (bsa_n292); two L4 west teaching labs with butcher-block
+open to the corridor, glazed on the ring line, with a teal end wall, a banquette set and a round
+table (bsa_n292, plan B, research 3777ce19); two L4 west teaching labs with butcher-block
 benches, instrument shelves and cord drops (ennead_dsc6339); L1-L5 rooms, corridors, service cores
 and shafts and the NE stair traced from the BSA project-story
 plans B-F (labelled estimates where the plans are unreadable); furniture keeps clear of door
@@ -36,7 +37,7 @@ import os
 import sys
 from mathutils import Vector, Matrix
 
-REVISION = "r02"
+REVISION = "r03"
 BUILDING_ID = "lambertus_hall"
 COLLECTION = "Asset_lambertus_hall"
 SCENE = "Building_lambertus_hall"
@@ -76,6 +77,9 @@ PARAPET = 21.12     # parapet brick top; the 0.32 m metal coping caps it at 21.4
 TOPS = LV[1:] + [ROOF]
 G_CW = 0.42         # curtain-wall glass depth behind the brick face
 G_PW = 0.22         # punched-window glass depth (east)
+T_NB = 0.14         # east notch backs: the curtain wall sits ON the FID 433 notch line (research 3777ce19)
+G_NB = 0.05         # east notch-back glass depth behind the ring line
+XV = 17.00          # east face of the L2 corridor wall over the east notch alcoves (plan C, research 3777ce19)
 
 
 def ceil_of(i):
@@ -614,17 +618,20 @@ class Edge:
 
 
 def chain_edges(pts, names, T, closed):
+    """T: one wall depth, or one per edge"""
     n = len(pts)
     m = n if closed else n - 1
-    E = [Edge(pts[i], pts[(i + 1) % n], names[i], T) for i in range(m)]
-    # reflex (left-turn) corners of a clockwise outline: extend the incoming wall by T
+    Ts = list(T) if isinstance(T, (list, tuple)) else [T] * m
+    E = [Edge(pts[i], pts[(i + 1) % n], names[i], Ts[i]) for i in range(m)]
+    # reflex (left-turn) corners of a clockwise outline: extend the incoming wall by the depth of the
+    # outgoing wall
     for i in range(m):
         E[i].ext0 = 0.0
         E[i].ext1 = 0.0
     for i in range(m if closed else m - 1):
         j = (i + 1) % m
         if E[i].D.cross(E[j].D).z > 0.3:
-            E[i].ext1 = T
+            E[i].ext1 = E[j].T
     return E
 
 
@@ -754,7 +761,8 @@ def coping(p, pts, closed, T_, z, s=-1.0, h=0.09, over=0.04):
     n = len(pts)
     m = n if closed else n - 1
     o = offset_in(pts, [-over] * m, closed, s)
-    q = offset_in(pts, [T_ + over] * m, closed, s)
+    Ts = list(T_) if isinstance(T_, (list, tuple)) else [T_] * m     # one depth, or one per edge
+    q = offset_in(pts, [t + over for t in Ts], closed, s)
     mat = MAT["coping"]
     for k in range(m):
         k2 = (k + 1) % n
@@ -807,6 +815,13 @@ MAIN_NAMES = ["north E", "east N", "east N notch return N", "east N notch back",
               "NW brick corner", "north over projection"]
 PJ_NAMES = ["projection west", "NW pier north", "NW pier return", "meeting-room front", "front step",
             "entry front", "entry jog", "NE pier face", "NE pier return", "NE pier north", "projection east"]
+EAST_NB = (3, 7)     # MAIN edges "east N notch back", "east S notch back"
+
+
+def main_t():
+    """wall depth per MAIN edge: T, except the thin east notch backs (T_NB, glazing on the ring line)"""
+    return [T_NB if i in EAST_NB else T for i in range(len(MAIN))]
+
 
 WEST_BAYS = [  # (main edge index, bay y0, y1, lites, mid-bay column y)
     (11, -26.7, -15.4, 8, -22.4625),
@@ -829,7 +844,7 @@ def spandrel_bands(levels):
 
 
 def build_exterior():
-    E = chain_edges(MAIN, MAIN_NAMES, T, closed=True)
+    E = chain_edges(MAIN, MAIN_NAMES, main_t(), closed=True)
     PE = chain_edges(PJ, PJ_NAMES, T_PJ, closed=False)
     shell = part(SHELL_NAME)
     pj = part("Exterior | NW projection brick walls")
@@ -849,14 +864,15 @@ def build_exterior():
                 spandrels=[(6.70, 8.52), (10.76, 13.03)])
         glazing(pg, pf, e, y0, y1, [(16.56, 19.13, n, False)], hbars=[(17.15, 0.05)], mdep=0.14)
     # notch slots: full-height glazing behind the notches (west 3 lites, east 4 lites); all four
-    # are double-height at L1-L2 (no spandrel at 4.4; the east L2 slabs stop short, see L2_VOIDS)
+    # are double-height at L1-L2 (no spandrel at 4.4; the east L2 slabs stop short, see L2_VOIDS);
+    # the east notch-back glass sits on the ring line (G_NB, research 3777ce19), the west keeps G_CW
     for ei, n in ((13, 3), (17, 3), (3, 4), (7, 4)):
         e = E[ei]
         w0, w1 = sorted((e.a.y, e.b.y))
         w0, w1 = w0 + 0.25, w1 - 0.25
         ops[ei].append((w0, w1, 0.3, 19.6))
         glazing(pg, pf, e, w0, w1, [(0.3, 19.6, n, False)], hbars=[(2.9, 0.06)],
-                spandrels=spandrel_bands([8.4, 12.4, 16.2]))
+                spandrels=spandrel_bands([8.4, 12.4, 16.2]), g=G_NB if ei in EAST_NB else G_CW)
     # steel shelf angles in the west brick (8.02 and 12.17), outside the glazed bays
     psa = part("Exterior | west brick shelf angles")
     for ei in (11, 12, 14, 15, 16, 18, 19):
@@ -933,7 +949,7 @@ def build_exterior():
         if i == 0:
             ends = [(0, MAT["wall"], 0.0, 7.4)]
         wall(shell, e, 0.0, PARAPET, ops[i], z_roof=ROOF, ends=ends)
-    coping(part("Exterior | parapet coping"), MAIN, True, T, PARAPET, h=0.32)
+    coping(part("Exterior | parapet coping"), MAIN, True, main_t(), PARAPET, h=0.32)
 
     # NW projection: brick sides, glazed north fronts on both storeys, brick parapet band
     pops = {i: [] for i in range(len(PE))}
@@ -1141,7 +1157,7 @@ def grid_place(pr, name, x0, x1, y0, y1, z, nx, ny, rot=0.0):
 # ---------------------------------------------------------------- slabs, roof deck
 STAIR_HOLE = (16.6, 20.1, 26.0, 30.8)
 L2_VOIDS = [(-99.0, 10.6, -27.6, 26.4), (-99.0, 7.8, 26.4, 99.0),   # high bay; north lounge and lobby
-            (16.60, 99.0, -15.13, -9.77), (16.60, 99.0, 8.77, 14.08)]   # double-height east notch alcoves
+            (XV, 99.0, -15.13, -9.77), (XV, 99.0, 8.77, 14.08)]   # east notch alcoves (corridor steps to XV)
 
 
 def build_slabs(IN):
@@ -1278,8 +1294,8 @@ GRID = {"class": ("class table group", 1.30, 1.00, 3.3, 3.0), "office": ("desk s
         "nuclab": ("lab bench", 1.80, 0.75, 4.6, 3.3), "shop": ("workbench", 1.20, 0.45, 3.4, 2.6),
         "store": ("storage rack", 1.20, 0.30, 3.0, 2.4), "bench": ("bench desks, 4 seats", 1.10, 1.17, 2.5, 2.6),
         "tlab": ("teaching lab bench", 1.80, 0.95, 4.4, 3.2)}
-CARPETED = ("class", "office", "open", "conf", "lounge", "study", "meet", "bench", "team", "huddle", "collab",
-            "alcove")
+CARPETED = ("class", "office", "open", "conf", "lounge", "study", "meet", "bench", "team", "huddle", "collab")
+# (the L1 notch alcoves keep the corridor's grey concrete floor: bsa_n292, research 3777ce19)
 ROOM_LABEL = {"tlab": "teaching lab", "alcove": "double-height notch alcove (L1-L2)"}   # names in the record
 ROOMS = []           # (level, kind, x0, x1, y0, y1) for the layout record
 
@@ -2194,7 +2210,7 @@ def make_protos():
 
 # ---------------------------------------------------------------- interior assembly
 def build_interior():
-    IN[:] = offset_in(MAIN, [T - 0.02] * len(MAIN))
+    IN[:] = offset_in(MAIN, [t - 0.02 for t in main_t()])
     build_slabs(IN)
     build_projection_interior(IN)
     build_stair()
