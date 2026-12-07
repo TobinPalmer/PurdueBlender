@@ -805,87 +805,318 @@ def build_materials():
             bsdf_a.inputs["Roughness"].default_value = 0.65
         return m_a
 
+    # Minimal 5x7 crisp bitmap font for packed banners & cafe menu boards (0 external files!)
+    _FONT_5X7 = {
+        'A': ["01110","10001","10001","11111","10001","10001","10001"],
+        'B': ["11110","10001","10001","11110","10001","10001","11110"],
+        'C': ["01110","10001","10000","10000","10000","10001","01110"],
+        'D': ["11100","10010","10001","10001","10001","10010","11100"],
+        'E': ["11111","10000","10000","11110","10000","10000","11111"],
+        'F': ["11111","10000","10000","11110","10000","10000","10000"],
+        'G': ["01110","10001","10000","10111","10001","10001","01110"],
+        'H': ["10001","10001","10001","11111","10001","10001","10001"],
+        'I': ["01110","00100","00100","00100","00100","00100","01110"],
+        'K': ["10001","10010","10100","11000","10100","10010","10001"],
+        'L': ["10000","10000","10000","10000","10000","10000","11111"],
+        'M': ["10001","11011","10101","10101","10001","10001","10001"],
+        'N': ["10001","11001","10101","10011","10001","10001","10001"],
+        'O': ["01110","10001","10001","10001","10001","10001","01110"],
+        'P': ["11110","10001","10001","11110","10000","10000","10000"],
+        'R': ["11110","10001","10001","11110","10100","10010","10001"],
+        'S': ["01111","10000","10000","01110","00001","00001","11110"],
+        'T': ["11111","00100","00100","00100","00100","00100","00100"],
+        'U': ["10001","10001","10001","10001","10001","10001","01110"],
+        'V': ["10001","10001","10001","10001","01010","01010","00100"],
+        'W': ["10001","10001","10001","10101","10101","11011","10001"],
+        'Y': ["10001","10001","01010","00100","00100","00100","00100"],
+        'f': ["00110","01001","01000","11110","01000","01000","01000"],
+        'u': ["00000","00000","10001","10001","10001","10011","01101"],
+        'e': ["01010","00000","01110","10001","11111","10000","01110"],
+        'l': ["01100","00100","00100","00100","00100","00100","01110"],
+        '3': ["11110","00001","00001","01110","00001","00001","11110"],
+        '4': ["10010","10010","10010","11111","00010","00010","00010"],
+        '5': ["11111","10000","11110","00001","00001","10001","01110"],
+        '.': ["00000","00000","00000","00000","00000","01100","01100"],
+        '$': ["00100","01111","10100","01110","00101","11110","00100"],
+        ' ': ["00000","00000","00000","00000","00000","00000","00000"],
+    }
+
+    def _draw_text_on_buf(px, W, H, text, x0, y0, scale, color, vertical_cw=False):
+        r, g, b = color
+        for ci, ch in enumerate(text):
+            gmap = _FONT_5X7.get(ch, _FONT_5X7[' '])
+            for gy in range(7):
+                for gx in range(5):
+                    if gmap[gy][gx] != '1':
+                        continue
+                    for sy in range(scale):
+                        for sx in range(scale):
+                            if not vertical_cw:
+                                px_x = x0 + ci * 6 * scale + gx * scale + sx
+                                px_y = y0 - gy * scale - sy
+                            else:
+                                # Rotated 90 deg CCW so text reads upward bottom->top (like WELCOME banner!)
+                                px_x = x0 + gy * scale + sy
+                                px_y = y0 + ci * 6 * scale + gx * scale + sx
+                            if 0 <= px_x < W and 0 <= px_y < H:
+                                idx = (px_y * W + px_x) * 4
+                                px[idx] = r; px[idx + 1] = g; px[idx + 2] = b; px[idx + 3] = 1.0
+
     def _stained_glass_px(u, v):
-        # Radiant backlit stained-glass mural: 4 leaded panels w/ central Christ in cobalt & gold halo,
-        # flanking robed disciples, golden Gothic arch framing, and diamond quarry leaded background!
-        # Dark lead borders & 4-panel vertical mullions
-        if u < 0.015 or u > 0.985 or v < 0.025 or v > 0.975:
+        # Rich figurative leaded stained-glass mural matching cc_lutheran_5.jpg:
+        # 4x2 dark lightbox grid, seated Christ on left-center (u=0.28) in deep cobalt & crimson robes w/ golden halo
+        # blessing children & disciples (7 standing/kneeling pastel-robed figures across right half) w/ dark lead outlines!
+        if u < 0.012 or u > 0.988 or v < 0.020 or v > 0.980:
             return (0.04, 0.04, 0.05)
         for mu in (0.25, 0.50, 0.75):
-            if abs(u - mu) < 0.008:
+            if abs(u - mu) < 0.006:
                 return (0.05, 0.05, 0.06)
-        if abs(v - 0.50) < 0.007:
-            return (0.06, 0.06, 0.07)
-        # Central Christ figure at u=0.50, v=0.10..0.82 w/ golden halo at (0.50, 0.72)
-        dx_c = (u - 0.50) * 2.1
-        dy_h = (v - 0.73)
-        rh = math.hypot(dx_c, dy_h)
-        if rh < 0.095:
-            if rh > 0.075:
-                return (0.10, 0.08, 0.06)
-            return (0.98, 0.80, 0.24)  # radiant golden halo
-        if abs(u - 0.50) < 0.065 and 0.12 < v < 0.68:
-            # Sapphire blue outer mantle & crimson inner robe
-            if abs(u - 0.50) < 0.028 and 0.20 < v < 0.64:
-                return (0.82, 0.16, 0.18)
-            return (0.14, 0.36, 0.88)
-        # Radiant golden cross behind center
-        if (abs(u - 0.50) < 0.014 and 0.62 < v < 0.94) or (0.43 < u < 0.57 and abs(v - 0.84) < 0.022):
-            return (0.96, 0.78, 0.22)
-        # Flanking standing disciples (6 figures left & right in warm stained-glass robes)
-        robes = [
-            (0.11, (0.78, 0.24, 0.26)), (0.20, (0.22, 0.50, 0.78)), (0.32, (0.86, 0.60, 0.18)),
-            (0.68, (0.20, 0.58, 0.52)), (0.80, (0.74, 0.28, 0.42)), (0.89, (0.26, 0.42, 0.76)),
+        if abs(v - 0.50) < 0.008:
+            return (0.05, 0.05, 0.06)
+        # Subtle organic glass mottling
+        mottle = 0.90 + 0.10 * math.sin(u * 42.0 + math.cos(v * 28.0) * 1.4) * math.cos(v * 35.0)
+        # Seated Christ figure on left-center (u=0.22..0.38, v=0.06..0.86) matching cc_lutheran_5.jpg!
+        # Golden circular nimbus halo behind head at (0.27, 0.76)
+        d_halo = math.hypot((u - 0.27) * 2.0, (v - 0.76))
+        d_head = math.hypot((u - 0.27) * 2.1, (v - 0.75))
+        if d_head < 0.065:
+            if d_head > 0.055:
+                return (0.12, 0.10, 0.12)  # dark lead contour
+            return (0.94 * mottle, 0.78 * mottle, 0.66 * mottle)
+        if d_halo < 0.115:
+            if d_halo > 0.102 or abs(u - 0.27) < 0.007 or (v > 0.75 and abs(v - 0.76) < 0.010):
+                return (0.14, 0.10, 0.08)  # cruciform halo lead lines
+            return (0.98 * mottle, 0.84 * mottle, 0.34 * mottle)
+        # Flowing seated crimson tunic + draped royal-blue mantle + outstretched arm toward children
+        torso_w = 0.055 + 0.065 * max(0.0, (0.68 - v))
+        du_c = (u - (0.27 + 0.04 * max(0.0, 0.42 - v)))
+        if 0.06 < v < 0.68 and abs(du_c) < torso_w:
+            if abs(abs(du_c) - torso_w) < 0.008:
+                return (0.10, 0.10, 0.14)  # crisp lead contour around figure
+            # Fold curve separating crimson upper robe & royal-blue draped lap mantle
+            fold_v = 0.44 + 0.12 * math.sin((u - 0.22) * 14.0)
+            fold_shade = 0.82 + 0.18 * math.sin((du_c * 52.0) + v * 12.0)
+            if v > fold_v and du_c < 0.03:
+                return (0.76 * fold_shade, 0.20 * fold_shade, 0.28 * fold_shade)  # crimson robe
+            return (0.18 * fold_shade, 0.34 * fold_shade, 0.82 * fold_shade)      # royal cobalt mantle
+        # Seated child on Christ's lap (u=0.33, v=0.40..0.64)
+        if math.hypot((u - 0.335) * 2.1, v - 0.60) < 0.040:
+            return (0.95, 0.82, 0.72)
+        # 7 surrounding standing & kneeling figures/children in soft rose, lavender, sky, gold, sage robes
+        figs = [
+            (0.11, 0.10, 0.72, 0.046, (0.74, 0.42, 0.56)),  # tall disciple far-left
+            (0.42, 0.08, 0.50, 0.036, (0.56, 0.72, 0.86)),  # child kneeling center
+            (0.50, 0.08, 0.56, 0.038, (0.86, 0.54, 0.58)),  # child standing
+            (0.56, 0.26, 0.84, 0.048, (0.88, 0.74, 0.62)),  # tall mother/disciple upper center
+            (0.64, 0.08, 0.52, 0.038, (0.68, 0.58, 0.82)),  # child lavender
+            (0.73, 0.22, 0.82, 0.050, (0.84, 0.46, 0.48)),  # standing robed figure right-center
+            (0.84, 0.08, 0.62, 0.044, (0.58, 0.74, 0.66)),  # youth right
+            (0.92, 0.10, 0.74, 0.042, (0.64, 0.68, 0.86)),  # far-right disciple
         ]
-        for fu, fcol in robes:
-            if math.hypot((u - fu) * 2.1, v - 0.64) < 0.055:
-                return (0.96, 0.88, 0.74)  # warm luminous halo/head
-            if abs(u - fu) < 0.036 and 0.10 < v < 0.58:
-                # Subtle vertical drapery fold
-                f_sh = 0.85 + 0.15 * math.sin((u - fu) * 90.0)
-                return (fcol[0] * f_sh, fcol[1] * f_sh, fcol[2] * f_sh)
-        # Soft luminous ivory-and-sky leaded diamond quarry background
-        q1 = abs(((u * 18.0 + v * 9.0) % 1.0) - 0.5)
-        q2 = abs(((u * 18.0 - v * 9.0) % 1.0) - 0.5)
-        if q1 < 0.045 or q2 < 0.045:
-            return (0.24, 0.25, 0.30)  # delicate lead cames
-        tint = 0.88 + 0.12 * math.sin(u * 12.0 + v * 6.0)
-        return (0.92 * tint, 0.94 * tint, 0.98)
+        for fu, fv0, fv1, fw, fcol in figs:
+            hr = 0.036 if (fv1 - fv0) > 0.52 else 0.028
+            dh = math.hypot((u - fu) * 2.0, v - (fv1 - hr * 0.4))
+            if dh < hr:
+                if dh > hr - 0.006:
+                    return (0.14, 0.12, 0.14)
+                return (0.94 * mottle, 0.80 * mottle, 0.70 * mottle)
+            if fv0 < v < (fv1 - hr * 1.1):
+                cur_w = fw * (0.72 + 0.38 * (1.0 - (v - fv0) / max(0.1, fv1 - fv0)))
+                if abs(u - fu) < cur_w:
+                    if abs(abs(u - fu) - cur_w) < 0.006:
+                        return (0.14, 0.13, 0.16)
+                    sh = 0.84 + 0.16 * math.cos((u - fu) * 65.0 + v * 9.0)
+                    return (fcol[0] * sh * mottle, fcol[1] * sh * mottle, fcol[2] * sh * mottle)
+        # Radiant backlit stained-glass pastel quarry backdrop with curved Gothic tracery lead lines
+        arc_d = abs(math.hypot((u - 0.50) * 1.4, (v - 0.15)) - 0.68)
+        q1 = abs(((u * 16.0 + v * 8.0) % 1.0) - 0.5)
+        q2 = abs(((u * 16.0 - v * 8.0) % 1.0) - 0.5)
+        if q1 < 0.038 or q2 < 0.038 or arc_d < 0.012:
+            return (0.28, 0.28, 0.34)
+        # Warm luminous ivory/lavender/sky stained-glass gradient
+        bg_r = (0.90 + 0.08 * math.sin(u * 5.0 + v * 3.0)) * mottle
+        bg_g = (0.88 + 0.08 * math.cos(u * 4.0 - v * 2.5)) * mottle
+        bg_b = (0.94 + 0.05 * math.sin(u * 6.0)) * mottle
+        return (min(1.0, bg_r), min(1.0, bg_g), min(1.0, bg_b))
 
     def _floral_art_px(u, v):
-        # Vibrant botanical floral canvas painting over Fuel Coffee stone fireplace (cc_lutheran_4.jpg!)
-        # Warm cream gallery canvas background
-        r, g, b = 0.94, 0.92, 0.87
-        # Lush botanical green stems & leaves in lower half
-        if v < 0.52:
-            wave = 0.5 + 0.5 * math.sin(u * 26.0 + v * 10.0)
-            if v < 0.26 + 0.18 * wave:
-                r, g, b = 0.14 + 0.10 * wave, 0.38 + 0.12 * wave, 0.18
-        # Colorful painted blossoms (coral red, sunflower gold, sky teal, magenta)
+        # Lush painterly impressionist botanical floral meadow canvas matching cc_lutheran_4.jpg!
+        # Subtle warm linen canvas weave background
+        weave = 0.97 + 0.03 * math.sin(u * 190.0) * math.cos(v * 110.0)
+        r, g, b = 0.92 * weave, 0.90 * weave, 0.84 * weave
+        # Layered organic stems & sweeping sage/emerald/olive foliage brushstrokes across lower 68%
+        foliage_h = 0.42 + 0.14 * math.sin(u * 9.0 + 0.4) + 0.08 * math.cos(u * 23.0)
+        if v < foliage_h:
+            stroke = 0.5 + 0.5 * math.sin(u * 44.0 + v * 26.0 + math.sin(u * 15.0) * 2.0)
+            leaf_d = 0.5 + 0.5 * math.cos(u * 28.0 - v * 38.0)
+            r = 0.10 + 0.14 * stroke
+            g = 0.24 + 0.24 * leaf_d
+            b = 0.11 + 0.08 * stroke
+        # Painterly upward botanical stems & individual angled leaves
+        for su in (0.12, 0.20, 0.29, 0.38, 0.47, 0.56, 0.65, 0.74, 0.83, 0.91):
+            curve_u = su + 0.035 * math.sin(v * 9.0 + su * 12.0)
+            if v < 0.74 and abs(u - curve_u) < 0.008:
+                r, g, b = 0.14, 0.34, 0.15
+            # Diagonal leaves sprouting from stem
+            for lv in (0.18, 0.32, 0.46):
+                du = (u - (curve_u + 0.03)) * 1.9
+                dv = (v - lv)
+                rot_x = du * 0.7 + dv * 0.7
+                rot_y = -du * 0.7 + dv * 0.7
+                if (rot_x / 0.075) ** 2 + (rot_y / 0.026) ** 2 < 1.0:
+                    r, g, b = 0.18, 0.44, 0.20
+        # Multi-layered painterly blossoms (coral-red poppies, golden sunflowers, cobalt delphiniums, magenta/ivory blooms)
         blooms = [
-            (0.22, 0.48, 0.13, (0.86, 0.22, 0.18)),
-            (0.38, 0.62, 0.12, (0.94, 0.68, 0.12)),
-            (0.54, 0.52, 0.14, (0.88, 0.32, 0.16)),
-            (0.68, 0.64, 0.12, (0.16, 0.52, 0.68)),
-            (0.80, 0.46, 0.13, (0.82, 0.20, 0.42)),
-            (0.46, 0.34, 0.10, (0.96, 0.78, 0.20)),
-            (0.28, 0.30, 0.09, (0.20, 0.56, 0.48)),
+            (0.14, 0.42, 0.12, 6, (0.84, 0.20, 0.16), (0.98, 0.72, 0.18)),
+            (0.24, 0.62, 0.13, 8, (0.95, 0.68, 0.12), (0.36, 0.18, 0.08)),
+            (0.34, 0.46, 0.11, 5, (0.88, 0.30, 0.44), (0.98, 0.84, 0.26)),
+            (0.43, 0.68, 0.12, 7, (0.16, 0.38, 0.76), (0.96, 0.86, 0.32)),
+            (0.51, 0.48, 0.15, 6, (0.88, 0.24, 0.14), (0.98, 0.78, 0.16)),
+            (0.61, 0.66, 0.13, 8, (0.94, 0.56, 0.12), (0.32, 0.16, 0.08)),
+            (0.71, 0.44, 0.12, 6, (0.76, 0.18, 0.46), (0.96, 0.82, 0.24)),
+            (0.79, 0.62, 0.11, 7, (0.20, 0.54, 0.66), (0.96, 0.84, 0.30)),
+            (0.88, 0.48, 0.12, 5, (0.90, 0.34, 0.16), (0.98, 0.80, 0.18)),
+            (0.30, 0.28, 0.09, 6, (0.96, 0.80, 0.20), (0.42, 0.22, 0.10)),
+            (0.58, 0.28, 0.10, 5, (0.92, 0.44, 0.52), (0.98, 0.84, 0.28)),
+            (0.82, 0.26, 0.09, 6, (0.94, 0.74, 0.16), (0.38, 0.20, 0.08)),
         ]
-        for bu, bv, br, bcol in blooms:
-            dx, dy = (u - bu) * 1.6, (v - bv)
+        for bu, bv, br, n_pet, bcol, ccol in blooms:
+            dx = (u - bu) * 1.85
+            dy = (v - bv)
             d = math.hypot(dx, dy)
+            if d > br * 1.15:
+                continue
             ang = math.atan2(dy, dx)
-            pet = br * (0.82 + 0.18 * math.cos(5.0 * ang))
-            if d < pet:
-                if d < br * 0.28:
-                    return (0.96, 0.80, 0.18)
-                return bcol
+            pet_wave = 0.72 + 0.28 * abs(math.cos(0.5 * n_pet * ang))
+            if d < br * pet_wave:
+                # Soft painterly radial gradient & petal edge highlight
+                t_r = d / max(1e-4, br * pet_wave)
+                if d < br * 0.24:
+                    sh = 0.82 + 0.18 * math.sin(ang * 5.0)
+                    return (ccol[0] * sh, ccol[1] * sh, ccol[2] * sh)
+                pet_rib = 0.84 + 0.16 * math.sin(n_pet * ang + t_r * 3.0)
+                return (min(1.0, bcol[0] * (0.78 + 0.32 * t_r) * pet_rib),
+                        min(1.0, bcol[1] * (0.78 + 0.32 * t_r) * pet_rib),
+                        min(1.0, bcol[2] * (0.78 + 0.32 * t_r) * pet_rib))
         return (r, g, b)
 
+    def _make_welcome_banner_mat():
+        W, H = 192, 480
+        img = bpy.data.images.new("ULu_WelcomeBanner_Tex", width=W, height=H, alpha=False)
+        px = [0.0] * (W * H * 4)
+        for y in range(H):
+            ny = y / (H - 1)
+            for x in range(W):
+                nx = x / (W - 1)
+                # Iconic royal-to-sky blue diagonal banded WELCOME banner (ulu_full_building.jpg left!)
+                band = math.sin((nx * 1.8 - ny * 0.85) * 4.5)
+                if band > 0.25:
+                    r, g, b = 0.12, 0.42, 0.82
+                elif band > -0.35:
+                    r, g, b = 0.05, 0.24, 0.64
+                else:
+                    r, g, b = 0.03, 0.15, 0.46
+                # Subtle white 5-pipe logo emblem at bottom of blue banner!
+                if 0.04 < ny < 0.22 and 0.16 < nx < 0.84:
+                    bar_f = (nx - 0.16) / 0.68 * 5.0
+                    bi = int(bar_f)
+                    bf = bar_f - bi
+                    b_hs = [0.11, 0.14, 0.17, 0.16, 0.12]
+                    if 0 <= bi < 5 and 0.15 < bf < 0.82 and ny < 0.04 + b_hs[bi]:
+                        r, g, b = 0.95, 0.96, 0.98
+                idx = (y * W + x) * 4
+                px[idx] = r; px[idx + 1] = g; px[idx + 2] = b; px[idx + 3] = 1.0
+        # Bold vertical white "WELCOME" running bottom -> top on right-center of banner!
+        _draw_text_on_buf(px, W, H, "WELCOME", x0=76, y0=125, scale=8, color=(0.98, 0.98, 0.99), vertical_cw=True)
+        img.pixels.foreach_set(px)
+        img.pack()
+        m_w, nt_w, bsdf_w, _ = _new_mat("ULu_Welcome_Banner")
+        tc_w = nt_w.nodes.new("ShaderNodeTexCoord")
+        tex_w = nt_w.nodes.new("ShaderNodeTexImage")
+        tex_w.image = img
+        tex_w.extension = 'CLIP'
+        nt_w.links.new(tc_w.outputs["UV"], tex_w.inputs["Vector"])
+        nt_w.links.new(tex_w.outputs["Color"], bsdf_w.inputs["Base Color"])
+        bsdf_w.inputs["Roughness"].default_value = 0.55
+        return m_w
+
+    def _make_fuel_banner_mat():
+        W, H = 192, 480
+        img = bpy.data.images.new("ULu_FuelBanner_Tex", width=W, height=H, alpha=False)
+        px = [0.0] * (W * H * 4)
+        for y in range(H):
+            ny = y / (H - 1)
+            for x in range(W):
+                nx = x / (W - 1)
+                if ny < 0.24:
+                    # Rich dark roasted coffee-bean graphic base (ulu_full_building.jpg right!)
+                    bean = 0.5 + 0.5 * math.sin(nx * 28.0 + math.sin(ny * 45.0)) * math.cos(ny * 36.0)
+                    r = 0.055 + 0.065 * bean
+                    g = 0.028 + 0.036 * bean
+                    b = 0.015 + 0.018 * bean
+                else:
+                    # Soft cream-ivory upper panel with subtle green/tan border
+                    r, g, b = 0.93, 0.91, 0.85
+                    if nx < 0.04 or nx > 0.96 or ny > 0.97:
+                        r, g, b = 0.14, 0.30, 0.20
+                idx = (y * W + x) * 4
+                px[idx] = r; px[idx + 1] = g; px[idx + 2] = b; px[idx + 3] = 1.0
+        # Bold deep forest-green vertical "f / u / e / l" letters stacked cleanly down the banner!
+        for li, ch in enumerate(["f", "u", "e", "l"]):
+            _draw_text_on_buf(px, W, H, ch, x0=64, y0=430 - li * 76, scale=11, color=(0.10, 0.28, 0.16), vertical_cw=False)
+        _draw_text_on_buf(px, W, H, "COFFEE", x0=24, y0=148, scale=4, color=(0.24, 0.15, 0.09), vertical_cw=False)
+        img.pixels.foreach_set(px)
+        img.pack()
+        m_f, nt_f, bsdf_f, _ = _new_mat("ULu_Fuel_Banner_Art")
+        tc_f = nt_f.nodes.new("ShaderNodeTexCoord")
+        tex_f = nt_f.nodes.new("ShaderNodeTexImage")
+        tex_f.image = img
+        tex_f.extension = 'CLIP'
+        nt_f.links.new(tc_f.outputs["UV"], tex_f.inputs["Vector"])
+        nt_f.links.new(tex_f.outputs["Color"], bsdf_f.inputs["Base Color"])
+        bsdf_f.inputs["Roughness"].default_value = 0.50
+        return m_f
+
+    def _make_fuel_menu_mat():
+        W, H = 512, 256
+        img = bpy.data.images.new("ULu_FuelMenu_Tex", width=W, height=H, alpha=False)
+        px = [0.0] * (W * H * 4)
+        for y in range(H):
+            for x in range(W):
+                # Warm matte slate chalkboard background w/ subtle chalk dust
+                dust = 0.015 * math.sin(x * 0.08) * math.cos(y * 0.11)
+                idx = (y * W + x) * 4
+                px[idx] = 0.045 + dust; px[idx + 1] = 0.052 + dust; px[idx + 2] = 0.050 + dust; px[idx + 3] = 1.0
+                if x < 6 or x > W - 7 or y < 6 or y > H - 7:
+                    px[idx] = 0.52; px[idx + 1] = 0.36; px[idx + 2] = 0.18
+        _draw_text_on_buf(px, W, H, "FUEL COFFEE SHOP", 68, 224, 4, (0.95, 0.78, 0.28))
+        _draw_text_on_buf(px, W, H, "ESPRESSO  $3.5", 26, 174, 2, (0.94, 0.93, 0.90))
+        _draw_text_on_buf(px, W, H, "LATTE     $4.5", 26, 138, 2, (0.94, 0.93, 0.90))
+        _draw_text_on_buf(px, W, H, "MOCHA     $4.5", 26, 102, 2, (0.94, 0.93, 0.90))
+        _draw_text_on_buf(px, W, H, "COLD BREW $4.0", 26, 66,  2, (0.94, 0.93, 0.90))
+        _draw_text_on_buf(px, W, H, "PASTRIES  $3.5", 278, 174, 2, (0.86, 0.92, 0.80))
+        _draw_text_on_buf(px, W, H, "TEA CHAI  $4.0", 278, 138, 2, (0.86, 0.92, 0.80))
+        _draw_text_on_buf(px, W, H, "SMOOTHIE  $5.0", 278, 102, 2, (0.86, 0.92, 0.80))
+        _draw_text_on_buf(px, W, H, "MUFFINS   $3.5", 278, 66,  2, (0.86, 0.92, 0.80))
+        img.pixels.foreach_set(px)
+        img.pack()
+        m_m, nt_m, bsdf_m, _ = _new_mat("ULu_Fuel_Menu_Board")
+        tc_m = nt_m.nodes.new("ShaderNodeTexCoord")
+        tex_m = nt_m.nodes.new("ShaderNodeTexImage")
+        tex_m.image = img
+        tex_m.extension = 'CLIP'
+        nt_m.links.new(tc_m.outputs["UV"], tex_m.inputs["Vector"])
+        nt_m.links.new(tex_m.outputs["Color"], bsdf_m.inputs["Base Color"])
+        bsdf_m.inputs["Roughness"].default_value = 0.65
+        return m_m
+
     mats["art_stained_glass"] = _make_packed_art_mat("ULu_Art_StainedGlass_Mural", "ULu_StainedGlass_Tex",
-                                                     384, 192, _stained_glass_px, emit_strength=2.4)
+                                                     512, 256, _stained_glass_px, emit_strength=2.2)
     mats["art_floral"] = _make_packed_art_mat("ULu_Art_Fireplace_Floral", "ULu_Floral_Tex",
-                                              256, 160, _floral_art_px, emit_strength=0.0)
+                                              512, 256, _floral_art_px, emit_strength=0.0)
+    mats["art_welcome_banner"] = _make_welcome_banner_mat()
+    mats["art_fuel_banner"] = _make_fuel_banner_mat()
+    mats["art_fuel_menu"] = _make_fuel_menu_mat()
 
     return mats
 
@@ -958,125 +1189,122 @@ def add_ulu_logo_5pipes(part, u_center, v_face, z_center, out_dir=-1, scale=1.0,
 def add_window_vwall(ext, int_part, u0, u1, v_ext, v_in_sign, z0, z1, n_panes,
                      has_transom=True, lintel=True, sill=True, is_door_pane=None):
     """
-    Builds a crisp recessed dark-bronze window (or storefront w/ entrance door) on a wall of constant v.
+    Builds a crisp bold dark-bronze window (or storefront w/ entrance door) on a wall of constant v.
     v_in_sign = +1 if interior is at v > v_ext (West wall facing -v); -1 if interior is at v < v_ext (East wall).
-    ZERO raw brick indoors: includes 4-sided interior painted cream drywall reveal liners!
+    ZERO raw brick indoors & ZERO coplanar overlaps!
     """
-    v_frame_c = v_ext + v_in_sign * 0.16
-    v_f0 = min(v_frame_c - 0.055, v_frame_c + 0.055)
-    v_f1 = max(v_frame_c - 0.055, v_frame_c + 0.055)
-    v_g0 = v_frame_c - 0.006
-    v_g1 = v_frame_c + 0.006
+    v_frame_c = v_ext + v_in_sign * 0.125
+    v_f0 = v_frame_c - 0.068
+    v_f1 = v_frame_c + 0.068
+    v_g0 = v_frame_c - 0.005
+    v_g1 = v_frame_c + 0.005
 
-    # Pale limestone lintel & projecting sill cleanly proud of exterior brick (ZERO Brick<->Limestone Z-fighting!)
+    # Warm limestone lintel & projecting sill cleanly proud of exterior brick (ZERO Brick<->Limestone overlap!)
     if lintel:
-        vl0 = v_ext - 0.048 if v_in_sign > 0 else v_ext + 0.005
-        vl1 = v_ext - 0.005 if v_in_sign > 0 else v_ext + 0.048
-        ext.add_box(u0 - 0.08, u1 + 0.08, vl0, vl1, z1 + 0.014, z1 + 0.20, "limestone")
+        vl0 = v_ext - 0.052 if v_in_sign > 0 else v_ext + 0.008
+        vl1 = v_ext - 0.008 if v_in_sign > 0 else v_ext + 0.052
+        ext.add_box(u0 - 0.08, u1 + 0.08, vl0, vl1, z1 + 0.016, z1 + 0.21, "limestone")
     if sill:
-        vs0 = v_ext - 0.068 if v_in_sign > 0 else v_ext + 0.005
-        vs1 = v_ext - 0.005 if v_in_sign > 0 else v_ext + 0.068
-        ext.add_box(u0 - 0.08, u1 + 0.08, vs0, vs1, z0 - 0.14, z0 - 0.014, "limestone")
+        vs0 = v_ext - 0.072 if v_in_sign > 0 else v_ext + 0.008
+        vs1 = v_ext - 0.008 if v_in_sign > 0 else v_ext + 0.072
+        ext.add_box(u0 - 0.08, u1 + 0.08, vs0, vs1, z0 - 0.14, z0 - 0.016, "limestone")
 
-    # Dark-bronze outer perimeter frame (4 strictly disjoint bars!)
-    ft = 0.065
-    ext.add_box(u0 + 0.005, u0 + ft, v_f0, v_f1, z0 + 0.005, z1 - 0.005, "frame")
-    ext.add_box(u1 - ft, u1 - 0.005, v_f0, v_f1, z0 + 0.005, z1 - 0.005, "frame")
-    ext.add_box(u0 + ft + 0.003, u1 - ft - 0.003, v_f0, v_f1, z0 + 0.005, z0 + ft, "frame")
-    ext.add_box(u0 + ft + 0.003, u1 - ft - 0.003, v_f0, v_f1, z1 - ft, z1 - 0.005, "frame")
+    # Bold dark-bronze outer perimeter frame (4 strictly disjoint bars, >= 8 mm inset from brick!)
+    ft = 0.075
+    ext.add_box(u0 + 0.008, u0 + ft, v_f0, v_f1, z0 + 0.008, z1 - 0.008, "frame")
+    ext.add_box(u1 - ft, u1 - 0.008, v_f0, v_f1, z0 + 0.008, z1 - 0.008, "frame")
+    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z0 + 0.008, z0 + ft, "frame")
+    ext.add_box(u0 + ft + 0.004, u1 - ft - 0.004, v_f0, v_f1, z1 - ft, z1 - 0.008, "frame")
 
-    # Vertical mullions & upper horizontal transom rail (~74% height matching ulu_full_building.jpg!)
+    # Bold structural vertical mullions (90 mm wide!) & upper horizontal transom rail (72 mm tall @ 76% height!)
     span = (u1 - ft) - (u0 + ft)
     pw = span / n_panes
-    z_tr = z0 + (z1 - z0) * 0.74
+    z_tr = z0 + (z1 - z0) * 0.76
     for i in range(1, n_panes):
         um = u0 + ft + i * pw
-        ext.add_box(um - 0.028, um + 0.028, v_f0 + 0.005, v_f1 - 0.005, z0 + ft + 0.004, z1 - ft - 0.004, "frame")
+        ext.add_box(um - 0.044, um + 0.044, v_f0 + 0.005, v_f1 - 0.005, z0 + ft + 0.005, z1 - ft - 0.005, "frame")
 
     for i in range(n_panes):
-        pu0 = u0 + ft + i * pw + (0.032 if i > 0 else 0.005)
-        pu1 = u0 + ft + (i + 1) * pw - (0.032 if i < n_panes - 1 else 0.005)
+        pu0 = u0 + ft + i * pw + (0.048 if i > 0 else 0.006)
+        pu1 = u0 + ft + (i + 1) * pw - (0.048 if i < n_panes - 1 else 0.006)
         if is_door_pane is not None and i == is_door_pane:
-            # Dark-bronze storefront door with bottom kickplate, mid push-bar, clear glass & upper transom
             z_door_top = z0 + min(2.22, (z1 - z0) * 0.76)
-            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z0 + ft + 0.005, z0 + 0.30, "frame")
+            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z0 + ft + 0.006, z0 + 0.30, "frame")
             ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z0 + 1.02, z0 + 1.09, "frame")
-            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_door_top - 0.04, z_door_top + 0.03, "frame")
-            # Silver push handle on exterior face
+            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_door_top - 0.04, z_door_top + 0.035, "frame")
             vh = v_f0 - 0.035 if v_in_sign > 0 else v_f1 + 0.035
             ext.add_box(pu0 + 0.14, pu1 - 0.14, vh - 0.015, vh + 0.015, z0 + 1.03, z0 + 1.07, "canopy_metal")
-            # Clear glass panes cleanly clear of horizontal bars!
-            ext.add_box(pu0 + 0.02, pu1 - 0.02, v_g0, v_g1, z0 + 0.31, z0 + 1.01, "glass_ext")
-            ext.add_box(pu0 + 0.02, pu1 - 0.02, v_g0, v_g1, z0 + 1.10, z_door_top - 0.05, "glass_ext")
-            ext.add_box(pu0 + 0.02, pu1 - 0.02, v_g0, v_g1, z_door_top + 0.04, z1 - ft - 0.01, "glass_ext")
+            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z0 + 0.31, z0 + 1.01, "glass_ext")
+            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z0 + 1.10, z_door_top - 0.05, "glass_ext")
+            ext.add_box(pu0 + 0.016, pu1 - 0.016, v_g0, v_g1, z_door_top + 0.045, z1 - ft - 0.01, "glass_ext")
         elif has_transom:
-            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_tr - 0.024, z_tr + 0.024, "frame")
-            ext.add_box(pu0 + 0.012, pu1 - 0.012, v_g0, v_g1, z0 + ft + 0.008, z_tr - 0.028, "glass_ext")
-            ext.add_box(pu0 + 0.012, pu1 - 0.012, v_g0, v_g1, z_tr + 0.028, z1 - ft - 0.008, "glass_ext")
+            ext.add_box(pu0, pu1, v_f0 + 0.008, v_f1 - 0.008, z_tr - 0.034, z_tr + 0.034, "frame")
+            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z0 + ft + 0.008, z_tr - 0.040, "glass_ext")
+            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z_tr + 0.040, z1 - ft - 0.008, "glass_ext")
         else:
-            ext.add_box(pu0 + 0.012, pu1 - 0.012, v_g0, v_g1, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
+            ext.add_box(pu0 + 0.010, pu1 - 0.010, v_g0, v_g1, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
 
-    # 4-sided interior painted cream drywall reveal liners (strictly offset from frame & jambs -> zero Z-fighting!)
+    # 4-sided interior painted cream drywall reveal liners (strictly offset >= 10 mm from brick & frame!)
     if int_part is not None:
         if v_in_sign > 0:
-            vr0, vr1 = v_f1 + 0.008, v_ext + WALL_T + DW_GAP - 0.004
+            vr0, vr1 = v_f1 + 0.012, v_ext + WALL_T + DW_GAP - 0.006
         else:
-            vr0, vr1 = v_ext - WALL_T - DW_GAP + 0.004, v_f0 - 0.008
+            vr0, vr1 = v_ext - WALL_T - DW_GAP + 0.006, v_f0 - 0.012
         if vr1 > vr0 + 0.01:
-            int_part.add_box(u0 + 0.008, u0 + 0.032, vr0, vr1, z0 + 0.014, z1 - 0.014, "wall_cream")
-            int_part.add_box(u1 - 0.032, u1 - 0.008, vr0, vr1, z0 + 0.014, z1 - 0.014, "wall_cream")
-            int_part.add_box(u0 + 0.038, u1 - 0.038, vr0, vr1, z0 + 0.018, z0 + 0.044, "dark_walnut")
-            int_part.add_box(u0 + 0.038, u1 - 0.038, vr0, vr1, z1 - 0.042, z1 - 0.018, "wall_cream")
+            int_part.add_box(u0 + 0.012, u0 + 0.036, vr0, vr1, z0 + 0.018, z1 - 0.018, "wall_cream")
+            int_part.add_box(u1 - 0.036, u1 - 0.012, vr0, vr1, z0 + 0.018, z1 - 0.018, "wall_cream")
+            int_part.add_box(u0 + 0.044, u1 - 0.044, vr0, vr1, z0 + 0.020, z0 + 0.046, "dark_walnut")
+            int_part.add_box(u0 + 0.044, u1 - 0.044, vr0, vr1, z1 - 0.046, z1 - 0.020, "wall_cream")
 
 
 def add_window_uwall(ext, int_part, v0, v1, u_ext, u_in_sign, z0, z1, n_panes,
                      has_transom=True, lintel=True, sill=True):
-    """Punched dark-bronze window on a wall of constant u (North/South ends & step-back return walls!)."""
-    u_frame_c = u_ext + u_in_sign * 0.16
-    u_f0, u_f1 = u_frame_c - 0.055, u_frame_c + 0.055
-    u_g0, u_g1 = u_frame_c - 0.006, u_frame_c + 0.006
+    """Punched bold dark-bronze window on a wall of constant u (North/South ends & step-back return walls!)."""
+    u_frame_c = u_ext + u_in_sign * 0.125
+    u_f0, u_f1 = u_frame_c - 0.068, u_frame_c + 0.068
+    u_g0, u_g1 = u_frame_c - 0.005, u_frame_c + 0.005
 
     if lintel:
-        ul0 = u_ext - 0.048 if u_in_sign > 0 else u_ext + 0.005
-        ul1 = u_ext - 0.005 if u_in_sign > 0 else u_ext + 0.048
-        ext.add_box(ul0, ul1, v0 - 0.06, v1 + 0.06, z1 + 0.014, z1 + 0.19, "limestone")
+        ul0 = u_ext - 0.052 if u_in_sign > 0 else u_ext + 0.008
+        ul1 = u_ext - 0.008 if u_in_sign > 0 else u_ext + 0.052
+        ext.add_box(ul0, ul1, v0 - 0.06, v1 + 0.06, z1 + 0.016, z1 + 0.20, "limestone")
     if sill:
-        us0 = u_ext - 0.068 if u_in_sign > 0 else u_ext + 0.005
-        us1 = u_ext - 0.005 if u_in_sign > 0 else u_ext + 0.068
-        ext.add_box(us0, us1, v0 - 0.06, v1 + 0.06, z0 - 0.13, z0 - 0.014, "limestone")
+        us0 = u_ext - 0.072 if u_in_sign > 0 else u_ext + 0.008
+        us1 = u_ext - 0.008 if u_in_sign > 0 else u_ext + 0.072
+        ext.add_box(us0, us1, v0 - 0.06, v1 + 0.06, z0 - 0.14, z0 - 0.016, "limestone")
 
-    ft = 0.065
-    ext.add_box(u_f0, u_f1, v0 + 0.005, v0 + ft, z0 + 0.005, z1 - 0.005, "frame")
-    ext.add_box(u_f0, u_f1, v1 - ft, v1 - 0.005, z0 + 0.005, z1 - 0.005, "frame")
-    ext.add_box(u_f0, u_f1, v0 + ft + 0.003, v1 - ft - 0.003, z0 + 0.005, z0 + ft, "frame")
-    ext.add_box(u_f0, u_f1, v0 + ft + 0.003, v1 - ft - 0.003, z1 - ft, z1 - 0.005, "frame")
+    ft = 0.075
+    ext.add_box(u_f0, u_f1, v0 + 0.008, v0 + ft, z0 + 0.008, z1 - 0.008, "frame")
+    ext.add_box(u_f0, u_f1, v1 - ft, v1 - 0.008, z0 + 0.008, z1 - 0.008, "frame")
+    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z0 + 0.008, z0 + ft, "frame")
+    ext.add_box(u_f0, u_f1, v0 + ft + 0.004, v1 - ft - 0.004, z1 - ft, z1 - 0.008, "frame")
 
     span = (v1 - ft) - (v0 + ft)
     pw = span / n_panes
-    z_tr = z0 + (z1 - z0) * 0.74
+    z_tr = z0 + (z1 - z0) * 0.76
     for i in range(1, n_panes):
         vm = v0 + ft + i * pw
-        ext.add_box(u_f0 + 0.005, u_f1 - 0.005, vm - 0.028, vm + 0.028, z0 + ft + 0.004, z1 - ft - 0.004, "frame")
+        ext.add_box(u_f0 + 0.005, u_f1 - 0.005, vm - 0.042, vm + 0.042, z0 + ft + 0.005, z1 - ft - 0.005, "frame")
     for i in range(n_panes):
-        pv0 = v0 + ft + i * pw + (0.032 if i > 0 else 0.005)
-        pv1 = v0 + ft + (i + 1) * pw - (0.032 if i < n_panes - 1 else 0.005)
+        pv0 = v0 + ft + i * pw + (0.046 if i > 0 else 0.006)
+        pv1 = v0 + ft + (i + 1) * pw - (0.046 if i < n_panes - 1 else 0.006)
         if has_transom:
-            ext.add_box(u_f0 + 0.008, u_f1 - 0.008, pv0, pv1, z_tr - 0.024, z_tr + 0.024, "frame")
-            ext.add_box(u_g0, u_g1, pv0 + 0.012, pv1 - 0.012, z0 + ft + 0.008, z_tr - 0.028, "glass_ext")
-            ext.add_box(u_g0, u_g1, pv0 + 0.012, pv1 - 0.012, z_tr + 0.028, z1 - ft - 0.008, "glass_ext")
+            ext.add_box(u_f0 + 0.008, u_f1 - 0.008, pv0, pv1, z_tr - 0.032, z_tr + 0.032, "frame")
+            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z_tr - 0.038, "glass_ext")
+            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z_tr + 0.038, z1 - ft - 0.008, "glass_ext")
         else:
-            ext.add_box(u_g0, u_g1, pv0 + 0.012, pv1 - 0.012, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
+            ext.add_box(u_g0, u_g1, pv0 + 0.010, pv1 - 0.010, z0 + ft + 0.008, z1 - ft - 0.008, "glass_ext")
 
     if int_part is not None:
         if u_in_sign > 0:
-            ur0, ur1 = u_f1 + 0.008, u_ext + WALL_T + DW_GAP - 0.004
+            ur0, ur1 = u_f1 + 0.012, u_ext + WALL_T + DW_GAP - 0.006
         else:
-            ur0, ur1 = u_ext - WALL_T - DW_GAP + 0.004, u_f0 - 0.008
+            ur0, ur1 = u_ext - WALL_T - DW_GAP + 0.006, u_f0 - 0.012
         if ur1 > ur0 + 0.01:
-            int_part.add_box(ur0, ur1, v0 + 0.008, v0 + 0.032, z0 + 0.014, z1 - 0.014, "wall_cream")
-            int_part.add_box(ur0, ur1, v1 - 0.032, v1 - 0.008, z0 + 0.014, z1 - 0.014, "wall_cream")
-            int_part.add_box(ur0, ur1, v0 + 0.038, v1 - 0.038, z0 + 0.018, z0 + 0.044, "dark_walnut")
-            int_part.add_box(ur0, ur1, v0 + 0.038, v1 - 0.038, z1 - 0.042, z1 - 0.018, "wall_cream")
+            int_part.add_box(ur0, ur1, v0 + 0.012, v0 + 0.036, z0 + 0.018, z1 - 0.018, "wall_cream")
+            int_part.add_box(ur0, ur1, v1 - 0.036, v1 - 0.012, z0 + 0.018, z1 - 0.018, "wall_cream")
+            int_part.add_box(ur0, ur1, v0 + 0.044, v1 - 0.044, z0 + 0.020, z0 + 0.046, "dark_walnut")
+            int_part.add_box(ur0, ur1, v0 + 0.044, v1 - 0.044, z1 - 0.046, z1 - 0.020, "wall_cream")
 
 
 def add_twin_canopy(ext, u0, u1, v_wall, z_mount=3.18):
@@ -1119,12 +1347,12 @@ def add_punched_vwall_panel(ext, int_part, u0, u1, v_ext, v_in_sign, z_bot, z_to
             if oz0 > cur_z + 1e-3:
                 ext.add_box(a, b, vw0, vw1, cur_z, oz0, "brick")
                 if add_drywall and int_part is not None:
-                    int_part.add_box(a + 0.004, b - 0.004, vd0, vd1, max(cur_z + 0.006, Z_BASEMENT + 0.006), oz0 - 0.006, "wall_cream")
+                    int_part.add_box(a + 0.006, b - 0.006, vd0, vd1, max(cur_z + 0.018, Z_BASEMENT + 0.022), oz0 - 0.012, "wall_cream")
             cur_z = max(cur_z, oz1)
         if z_top > cur_z + 1e-3:
             ext.add_box(a, b, vw0, vw1, cur_z, z_top, "brick")
             if add_drywall and int_part is not None:
-                int_part.add_box(a + 0.004, b - 0.004, vd0, vd1, max(cur_z + 0.006, Z_BASEMENT + 0.006), min(z_top - 0.006, z_roof(vd0) - 0.42), "wall_cream")
+                int_part.add_box(a + 0.006, b - 0.006, vd0, vd1, max(cur_z + 0.018, Z_BASEMENT + 0.022), min(z_top - 0.012, z_roof(vd0) - 0.45), "wall_cream")
 
 
 def add_punched_uwall_panel(ext, int_part, v0, v1, u_ext, u_in_sign, z_bot, z_top, openings, add_drywall=True):
@@ -1144,12 +1372,35 @@ def add_punched_uwall_panel(ext, int_part, v0, v1, u_ext, u_in_sign, z_bot, z_to
             if oz0 > cur_z + 1e-3:
                 ext.add_box(uw0, uw1, a, b, cur_z, oz0, "brick")
                 if add_drywall and int_part is not None:
-                    int_part.add_box(ud0, ud1, a + 0.004, b - 0.004, max(cur_z + 0.006, Z_BASEMENT + 0.006), oz0 - 0.006, "wall_cream")
+                    int_part.add_box(ud0, ud1, a + 0.006, b - 0.006, max(cur_z + 0.018, Z_BASEMENT + 0.022), oz0 - 0.012, "wall_cream")
             cur_z = max(cur_z, oz1)
         if z_top > cur_z + 1e-3:
             ext.add_box(uw0, uw1, a, b, cur_z, z_top, "brick")
             if add_drywall and int_part is not None:
-                int_part.add_box(ud0, ud1, a + 0.004, b - 0.004, max(cur_z + 0.006, Z_BASEMENT + 0.006), min(z_top - 0.006, z_roof(0.5 * (a + b)) - 0.42), "wall_cream")
+                int_part.add_box(ud0, ud1, a + 0.006, b - 0.006, max(cur_z + 0.018, Z_BASEMENT + 0.022), min(z_top - 0.012, z_roof(0.5 * (a + b)) - 0.45), "wall_cream")
+
+
+def _add_uv_quad_v(col, root_obj, name, u0, u1, v_face, z0, z1, mat_art, face_neg_v=True):
+    """Single crisp UV-mapped quad at constant v (for exterior banners, murals, chalkboard menus)."""
+    bm_a = bmesh.new()
+    uv_a = bm_a.loops.layers.uv.new("UVMap")
+    if face_neg_v:
+        pts = [(u0, z0), (u1, z0), (u1, z1), (u0, z1)]
+    else:
+        pts = [(u1, z0), (u0, z0), (u0, z1), (u1, z1)]
+    vs_a = [bm_a.verts.new(uvz_to_xyz(pu, v_face, pz)) for pu, pz in pts]
+    fa = bm_a.faces.new(vs_a)
+    for lp, uv_c in zip(fa.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
+        lp[uv_a].uv = uv_c
+    me_a = bpy.data.meshes.new(name)
+    me_a.materials.append(mat_art)
+    bm_a.to_mesh(me_a)
+    bm_a.free()
+    me_a.update()
+    ob_a = bpy.data.objects.new(name, me_a)
+    ob_a.parent = root_obj
+    col.objects.link(ob_a)
+    return ob_a
 
 
 # ---------------------------------------------------------------------------
@@ -1158,24 +1409,31 @@ def add_punched_uwall_panel(ext, int_part, v0, v1, u_ext, u_in_sign, z_bot, z_to
 def build_exterior(col, root_obj, mats):
     ext = UVPart("ULu_Exterior_Shell",
                  ["brick", "limestone", "shingle", "frame", "canopy_metal",
-                  "glass_ext", "sign_white", "fuel_banner", "fuel_green", "soffit", "dark_steel"])
+                  "glass_ext", "sign_white", "fuel_banner", "fuel_green", "soffit", "dark_steel", "stainless"])
     drywall = UVPart("ULu_Perimeter_Drywall", ["wall_cream", "dark_walnut"])
 
     # 1. NORTHWESTERN AVENUE (WEST / -v) 3 STEPPED BAYS (ulu_full_building.jpg!)
-    # Also check Bay1/2/3 top wall heights stop cleanly at z_roof(v) - roof_t - 0.01 (zero roof/brick overlap!)
+    # Exact 6 / 5 / 4 vertical pane counts on 2F & 3F with bold dark-bronze mullions & upper transoms!
     z_e1 = z_roof(V_BAY1) - 0.25
     b1_ops = [
         (-11.10, -9.80, 0.02, 2.86),   # 460 recessed entrance door bay
-        (-9.45,  -3.60, 0.42, 2.86),   # 4-pane ground storefront window (Fuel/lobby)
-        (-11.10, -3.60, 4.46, 6.56),   # 6-pane Floor 2 ribbon window
-        (-11.10, -3.60, 8.22, 10.36),  # 6-pane Floor 3 Sanctuary ribbon window
+        (-9.45,  -3.55, 0.42, 2.86),   # 4-pane ground storefront window (Fuel/lobby)
+        (-11.15, -3.55, 4.46, 6.56),   # 6-pane Floor 2 ribbon window
+        (-11.15, -3.55, 8.22, 10.36),  # 6-pane Floor 3 Sanctuary ribbon window
     ]
     add_punched_vwall_panel(ext, drywall, U_NW_STEP, U_BAY12, V_BAY1, +1, Z_BASEMENT, z_e1, b1_ops)
     add_window_vwall(ext, drywall, -11.10, -9.80, V_BAY1, +1, 0.02, 2.86, 1, has_transom=False, lintel=True, sill=False, is_door_pane=0)
-    add_window_vwall(ext, drywall, -9.45,  -3.60, V_BAY1, +1, 0.42, 2.86, 4, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, -11.10, -3.60, V_BAY1, +1, 4.46, 6.56, 6, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, -11.10, -3.60, V_BAY1, +1, 8.22, 10.36, 6, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, -9.45,  -3.55, V_BAY1, +1, 0.42, 2.86, 4, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, -11.15, -3.55, V_BAY1, +1, 4.46, 6.56, 6, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, -11.15, -3.55, V_BAY1, +1, 8.22, 10.36, 6, has_transom=True, lintel=True, sill=True)
     add_twin_canopy(ext, -11.18, -3.52, V_BAY1, z_mount=3.18)
+
+    # Iconic tall blue vertical "WELCOME" banner mounted on Bay 1 left brick pier (ulu_full_building.jpg!)
+    ext.add_box(-11.96, -11.24, V_BAY1 - 0.14, V_BAY1 - 0.02, 3.88, 3.95, "dark_steel")  # top bracket
+    ext.add_box(-11.96, -11.24, V_BAY1 - 0.14, V_BAY1 - 0.02, 1.56, 1.63, "dark_steel")  # bottom bracket
+    ext.add_box(-11.94, -11.26, V_BAY1 - 0.11, V_BAY1 - 0.075, 1.635, 3.875, "dark_steel")  # banner backing
+    _add_uv_quad_v(col, root_obj, "ULu_Banner_West_WELCOME", -11.94, -11.26, V_BAY1 - 0.122, 1.635, 3.875,
+                   mats["art_welcome_banner"], face_neg_v=True)
 
     # Signature 5-pipe logo + "UNIVERSITY" / "LUTHERAN" raised white 3D lettering on Bay 1 F2/F3 brick spandrel!
     add_ulu_logo_5pipes(ext, -10.30, V_BAY1, 7.40, out_dir=-1, scale=0.88, on_north=False)
@@ -1185,56 +1443,54 @@ def build_exterior(col, root_obj, mats):
                 -6.85, V_BAY1 - 0.032, 7.22, 0.0, 0.66, 0.024, mats["sign_white"])
     # Crisp "460" address numbers on entry transom
     add_3d_text(col, root_obj, "ULu_Sign_460", "460",
-                -10.45, V_BAY1 + 0.08, 2.52, 0.0, 0.16, 0.01, mats["sign_white"])
+                -10.45, V_BAY1 + 0.04, 2.52, 0.0, 0.16, 0.01, mats["sign_white"])
 
     # Bay 2 (Center, u = -2.82 .. +4.22, v = -8.39, eave Z = 11.84 m)
     z_e2 = z_roof(V_BAY2) - 0.25
     b2_ops = [
-        (-2.12, 3.48, 0.42, 2.86),     # 4-pane Fuel Coffee ground storefront
-        (-2.12, 3.48, 4.46, 6.56),     # 5-pane Floor 2 ribbon window
-        (-2.12, 3.48, 8.22, 10.36),    # 5-pane Floor 3 Sanctuary ribbon window
+        (-2.22, 3.58, 0.42, 2.86),     # 4-pane Fuel Coffee ground storefront
+        (-2.22, 3.58, 4.46, 6.56),     # 5-pane Floor 2 ribbon window
+        (-2.22, 3.58, 8.22, 10.36),    # 5-pane Floor 3 Sanctuary ribbon window
     ]
     add_punched_vwall_panel(ext, drywall, U_BAY12, U_BAY23, V_BAY2, +1, Z_BASEMENT, z_e2, b2_ops)
-    add_window_vwall(ext, drywall, -2.12, 3.48, V_BAY2, +1, 0.42, 2.86, 4, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, -2.12, 3.48, V_BAY2, +1, 4.46, 6.56, 5, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, -2.12, 3.48, V_BAY2, +1, 8.22, 10.36, 5, has_transom=True, lintel=True, sill=True)
-    add_twin_canopy(ext, -2.20, 3.56, V_BAY2, z_mount=3.18)
+    add_window_vwall(ext, drywall, -2.22, 3.58, V_BAY2, +1, 0.42, 2.86, 4, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, -2.22, 3.58, V_BAY2, +1, 4.46, 6.56, 5, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, -2.22, 3.58, V_BAY2, +1, 8.22, 10.36, 5, has_transom=True, lintel=True, sill=True)
+    add_twin_canopy(ext, -2.26, 3.62, V_BAY2, z_mount=3.18)
 
-    # Low stone/brick patio terrace & architectural black monument sign in front of Bay 2 (grounded to Z_BASEMENT for sp_render!)
-    ext.add_box(-2.40, 11.10, V_BAY2 - 2.35, V_BAY2 - 0.05, Z_BASEMENT, 0.02, "limestone")
-    ext.add_box(-0.90, 1.50, V_BAY2 - 2.15, V_BAY2 - 1.75, 0.025, 0.34, "limestone")
-    ext.add_box(-0.82, 1.42, V_BAY2 - 2.10, V_BAY2 - 1.80, 0.345, 1.38, "dark_steel")
+    # Low stone/brick patio terrace & architectural black monument sign in front of Bay 2 (grounded to Z_BASEMENT!)
+    ext.add_box(-2.40, 11.10, V_BAY2 - 2.35, V_BAY2 - 0.08, Z_BASEMENT, 0.02, "limestone")
+    ext.add_box(-0.90, 1.50, V_BAY2 - 2.15, V_BAY2 - 1.75, 0.030, 0.34, "limestone")
+    ext.add_box(-0.82, 1.42, V_BAY2 - 2.10, V_BAY2 - 1.80, 0.350, 1.38, "dark_steel")
     add_3d_text(col, root_obj, "ULu_Monument_Title", "UNIVERSITY\nLUTHERAN",
                 0.30, V_BAY2 - 2.12, 1.02, 0.0, 0.22, 0.012, mats["sign_white"])
 
     # Bay 3 (Southmost, u = +4.22 .. +11.34, v = -5.70, eave Z = 12.47 m)
     z_e3 = z_roof(V_BAY3) - 0.25
     b3_ops = [
-        (4.92,  6.22, 0.02, 2.86),     # Recessed Fuel Coffee entrance door
-        (6.48, 10.52, 0.42, 2.86),     # 3-pane Fuel Coffee ground storefront
-        (4.92, 10.52, 4.46, 6.56),     # 4-pane Floor 2 ribbon window
-        (4.92, 10.52, 8.22, 10.36),    # 4-pane Floor 3 Sanctuary ribbon window
+        (4.86,  6.18, 0.02, 2.86),     # Recessed Fuel Coffee entrance door
+        (6.44, 10.56, 0.42, 2.86),     # 3-pane Fuel Coffee ground storefront
+        (4.86, 10.56, 4.46, 6.56),     # 4-pane Floor 2 ribbon window
+        (4.86, 10.56, 8.22, 10.36),    # 4-pane Floor 3 Sanctuary ribbon window
     ]
     add_punched_vwall_panel(ext, drywall, U_BAY23, U_BAY3S, V_BAY3, +1, Z_BASEMENT, z_e3, b3_ops)
-    add_window_vwall(ext, drywall, 4.92,  6.22, V_BAY3, +1, 0.02, 2.86, 1, has_transom=False, lintel=True, sill=False, is_door_pane=0)
-    add_window_vwall(ext, drywall, 6.48, 10.52, V_BAY3, +1, 0.42, 2.86, 3, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, 4.92, 10.52, V_BAY3, +1, 4.46, 6.56, 4, has_transom=True, lintel=True, sill=True)
-    add_window_vwall(ext, drywall, 4.92, 10.52, V_BAY3, +1, 8.22, 10.36, 4, has_transom=True, lintel=True, sill=True)
-    add_twin_canopy(ext, 4.84, 10.60, V_BAY3, z_mount=3.18)
+    add_window_vwall(ext, drywall, 4.86,  6.18, V_BAY3, +1, 0.02, 2.86, 1, has_transom=False, lintel=True, sill=False, is_door_pane=0)
+    add_window_vwall(ext, drywall, 6.44, 10.56, V_BAY3, +1, 0.42, 2.86, 3, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, 4.86, 10.56, V_BAY3, +1, 4.46, 6.56, 4, has_transom=True, lintel=True, sill=True)
+    add_window_vwall(ext, drywall, 4.86, 10.56, V_BAY3, +1, 8.22, 10.36, 4, has_transom=True, lintel=True, sill=True)
+    add_twin_canopy(ext, 4.82, 10.60, V_BAY3, z_mount=3.18)
 
-    # Vertical "fuel" hanging banner sign on Bay 3 South pier (ulu_full_building.jpg right!)
-    ext.add_box(10.72, 11.24, V_BAY3 - 0.14, V_BAY3 - 0.04, 1.80, 3.65, "fuel_banner")
-    ext.add_box(10.70, 11.26, V_BAY3 - 0.16, V_BAY3 - 0.03, 3.655, 3.72, "dark_steel")
-    ext.add_box(10.70, 11.26, V_BAY3 - 0.16, V_BAY3 - 0.03, 1.73, 1.795, "dark_steel")
-    for idx_ch, ch in enumerate(["f", "u", "e", "l"]):
-        add_3d_text(col, root_obj, f"ULu_Fuel_Letter_{idx_ch}", ch,
-                    10.98, V_BAY3 - 0.155, 3.36 - idx_ch * 0.36, 0.0, 0.30, 0.012, mats["fuel_green"])
+    # Crisp vertical "fuel" hanging banner sign w/ roasted coffee-bean base & bold lettering on Bay 3 South pier!
+    ext.add_box(10.66, 11.28, V_BAY3 - 0.16, V_BAY3 - 0.02, 3.74, 3.81, "dark_steel")
+    ext.add_box(10.66, 11.28, V_BAY3 - 0.16, V_BAY3 - 0.02, 1.72, 1.79, "dark_steel")
+    ext.add_box(10.68, 11.26, V_BAY3 - 0.12, V_BAY3 - 0.08, 1.795, 3.735, "fuel_banner")
+    _add_uv_quad_v(col, root_obj, "ULu_Banner_West_FUEL", 10.68, 11.26, V_BAY3 - 0.132, 1.795, 3.735,
+                   mats["art_fuel_banner"], face_neg_v=True)
 
-    # 2. STEP-BACK RETURN WALLS BETWEEN BAYS 1->2 & 2->3 (with narrow 1-pane windows per cc_lutheran_1 & 3!)
+    # 2. STEP-BACK RETURN WALLS BETWEEN BAYS 1->2 & 2->3 (with narrow 1-pane windows + sealed 3F drywall gable!)
     roof_t = 0.24
     for u_ret, v_out, v_in in [(U_BAY12, V_BAY1, V_BAY2), (U_BAY23, V_BAY2, V_BAY3)]:
         z_lo = z_roof(v_out) - roof_t - 0.01
-        # Rectangular base with 3 punched narrow vertical 1-pane windows (1F, 2F, 3F!)
         vc = 0.5 * (v_out + v_in)
         ret_ops = [
             (vc - 0.42, vc + 0.42, 0.72, 2.86),
@@ -1246,27 +1502,36 @@ def build_exterior(col, root_obj, mats):
             add_window_uwall(ext, drywall, vc - 0.42, vc + 0.42, u_ret, -1, rz0, rz1, 1, has_transom=True)
         # Sloped brick triangle sealing step-back cleanly under the continuous pitched roof!
         ext.add_sloped_wall_u(u_ret - WALL_T, u_ret, v_out, v_in + WALL_T,
-                              lambda v, zl=z_lo: zl + 0.004,
-                              lambda v: z_roof(v) - roof_t - 0.005, "brick")
-        # Interior cream drywall corner wrap covering inside return edge (ZERO raw red brick indoors!)
-        drywall.add_box(u_ret - WALL_T - DW_GAP - DW_T, u_ret + 0.04, v_in - 0.04, v_in + WALL_T + DW_GAP + DW_T,
-                        Z_BASEMENT + 0.006, z_roof(v_in) - 0.44, "wall_cream")
+                              lambda v, zl=z_lo: zl + 0.008,
+                              lambda v: z_roof(v) - roof_t - 0.012, "brick")
+        # Matching interior sloped cream drywall gable liner strictly INSIDE brick (ZERO raw brick wedge in 3F!)
+        drywall.add_sloped_wall_u(u_ret - WALL_T - DW_GAP - DW_T, u_ret - WALL_T - DW_GAP,
+                                  v_out + WALL_T + DW_GAP + 0.006, v_in + WALL_T + DW_GAP - 0.006,
+                                  lambda v, zl=z_lo: zl - 0.04,
+                                  lambda v: z_roof(v) - 0.35, "wall_cream")
+        # Interior cream drywall corner wrap strictly clear of exterior brick (ZERO Brick<->Drywall overlap!)
+        drywall.add_box(u_ret - WALL_T - DW_GAP - DW_T, u_ret - WALL_T - DW_GAP,
+                        v_in + 0.006, v_in + WALL_T + DW_GAP + DW_T,
+                        Z_BASEMENT + 0.012, z_roof(v_in) - 0.36, "wall_cream")
         # Vertical dark-bronze downspout tucked cleanly into inside step corner!
         ext.add_box(u_ret + 0.02, u_ret + 0.14, v_in - 0.14, v_in - 0.02, 0.02, z_roof(v_in) - 0.04, "frame")
 
     # 3. NW END PIER, 1-STORY NW CORNER WING & NORTH PARKING-LOT FACADE (u = -14.08, fuelwest_entrance.jpg!)
-    # Full 3-story NW brick corner pier (u = -14.08 .. -12.06, v = -8.18) + limestone belt courses!
     z_e_nw = z_roof(V_NW_WING) - roof_t - 0.01
     add_punched_vwall_panel(ext, drywall, U_NORTH, U_NW_STEP, V_NW_WING, +1, Z_BASEMENT, z_e_nw, [])
     for zb in (3.68, 7.36, 10.52):
-        ext.add_box(U_NORTH - 0.03, U_NW_STEP + 0.02, V_NW_WING - 0.045, V_NW_WING - 0.005, zb, zb + 0.18, "limestone")
+        ext.add_box(U_NORTH - 0.03, U_NW_STEP + 0.02, V_NW_WING - 0.052, V_NW_WING - 0.008, zb, zb + 0.18, "limestone")
     # Return wall from Bay 1 (v=-11.08) back to NW pier (v=-8.18) at u = -12.06
     z_e1_wall = z_roof(V_BAY1) - roof_t - 0.01
     add_punched_uwall_panel(ext, drywall, V_BAY1 + WALL_T, V_NW_WING, U_NW_STEP, +1, Z_BASEMENT, z_e1_wall, [])
     ext.add_sloped_wall_u(U_NW_STEP, U_NW_STEP + WALL_T, V_BAY1, V_NW_WING + WALL_T,
-                          lambda v, zl=z_e1_wall: zl + 0.004, lambda v: z_roof(v) - roof_t - 0.005, "brick")
-    drywall.add_box(U_NW_STEP - 0.02, U_NW_STEP + WALL_T + DW_GAP + DW_T, V_NW_WING - 0.04, V_NW_WING + WALL_T + DW_GAP + DW_T,
-                    Z_BASEMENT + 0.006, z_roof(V_NW_WING) - 0.44, "wall_cream")
+                          lambda v, zl=z_e1_wall: zl + 0.008, lambda v: z_roof(v) - roof_t - 0.012, "brick")
+    drywall.add_sloped_wall_u(U_NW_STEP + WALL_T + DW_GAP, U_NW_STEP + WALL_T + DW_GAP + DW_T,
+                              V_BAY1 + WALL_T + DW_GAP + 0.006, V_NW_WING + WALL_T + DW_GAP - 0.006,
+                              lambda v, zl=z_e1_wall: zl - 0.04, lambda v: z_roof(v) - 0.35, "wall_cream")
+    drywall.add_box(U_NW_STEP + WALL_T + DW_GAP, U_NW_STEP + WALL_T + DW_GAP + DW_T,
+                    V_NW_WING + 0.006, V_NW_WING + WALL_T + DW_GAP + DW_T,
+                    Z_BASEMENT + 0.012, z_roof(V_NW_WING) - 0.36, "wall_cream")
     # 1-Story NW corner vestibule bump-out visible on far-left of ulu_full_building.jpg (u=-14.08..-12.08, v=-10.96..-8.20)
     add_punched_vwall_panel(ext, None, U_NORTH, U_NW_STEP - 0.02, -10.96, +1, Z_BASEMENT, 3.68,
                             [(-13.42, -12.62, 0.72, 2.76)], add_drywall=False)
@@ -1351,32 +1616,39 @@ def build_exterior(col, root_obj, mats):
     ext.add_box(U_NORTH, U_E_NORTH, V_EAST_IN - WALL_T, V_EAST_IN, Z_BASEMENT, 0.00, "brick")
 
     # 4. EAST REAR LAWN ELEVATION (v = +11.48, u = -10.86 .. +11.34, length 22.20 m)
+    # Stairwell East windows (u=-9.40..-6.80) staggered cleanly ABOVE each mid-landing (1.90 m & 5.625 m) -> ZERO slab slicing windows!
+    # 1F East rear service door moved to u=-5.80..-4.40 (entering lobby corridor cleanly clear of stairs!)
     z_e_east = z_roof(V_EAST) - roof_t - 0.01
     e_ops = [
-        # 1F: rear service door + kitchen/office windows
-        (-9.40, -7.80, 0.02, 2.40),
-        (-5.20, -1.60, 0.85, 2.80),
-        ( 0.80,  4.40, 0.85, 2.80),
+        # Stairwell landing windows strictly above 1F->2F (1.90m) & 2F->3F (5.625m) mid-landings + 3F landing
+        (-9.40, -6.80, 2.55, 4.45),
+        (-9.40, -6.80, 6.25, 8.15),
+        (-9.40, -6.80, 8.75, 10.36),
+        # 1F: rear service door (south of stair!) + kitchen/office windows
+        (-5.80, -4.40, 0.02, 2.40),
+        (-3.60, -0.40, 0.85, 2.80),
+        ( 1.20,  4.60, 0.85, 2.80),
         ( 6.60, 10.00, 0.85, 2.80),
         # 2F: pastor & staff office windows
-        (-9.40, -6.80, 4.46, 6.56),
         (-5.20, -1.60, 4.46, 6.56),
         ( 0.80,  4.40, 4.46, 6.56),
         ( 6.60, 10.00, 4.46, 6.56),
-        # 3F: stair/choir/sanctuary gallery windows (keeps solid East wall behind stained glass mural!)
-        (-9.40, -6.80, 8.22, 10.36),
+        # 3F: stair/choir/sanctuary gallery window (keeps solid East wall behind stained glass mural!)
         (-5.20, -1.60, 8.22, 10.36),
     ]
     add_punched_vwall_panel(ext, drywall, U_E_NORTH, U_BAY3S, V_EAST, -1, Z_BASEMENT, z_e_east, e_ops)
-    add_window_vwall(ext, drywall, -9.40, -7.80, V_EAST, -1, 0.02, 2.40, 1, has_transom=False, lintel=True, sill=False, is_door_pane=0)
+    add_window_vwall(ext, drywall, -5.80, -4.40, V_EAST, -1, 0.02, 2.40, 1, has_transom=False, lintel=True, sill=False, is_door_pane=0)
     for eu0, eu1, ez0, ez1, npn in [
-        (-5.20, -1.60, 0.85, 2.80, 3), (0.80, 4.40, 0.85, 2.80, 3), (6.60, 10.00, 0.85, 2.80, 3),
-        (-9.40, -6.80, 4.46, 6.56, 2), (-5.20, -1.60, 4.46, 6.56, 3), (0.80, 4.40, 4.46, 6.56, 3), (6.60, 10.00, 4.46, 6.56, 3),
-        (-9.40, -6.80, 8.22, 10.36, 2), (-5.20, -1.60, 8.22, 10.36, 3),
+        (-9.40, -6.80, 2.55, 4.45, 2), (-9.40, -6.80, 6.25, 8.15, 2), (-9.40, -6.80, 8.75, 10.36, 2),
+        (-3.60, -0.40, 0.85, 2.80, 3), (1.20, 4.60, 0.85, 2.80, 3), (6.60, 10.00, 0.85, 2.80, 3),
+        (-5.20, -1.60, 4.46, 6.56, 3), (0.80, 4.40, 4.46, 6.56, 3), (6.60, 10.00, 4.46, 6.56, 3),
+        (-5.20, -1.60, 8.22, 10.36, 3),
     ]:
         add_window_vwall(ext, drywall, eu0, eu1, V_EAST, -1, ez0, ez1, npn, has_transom=True)
     for zb in (3.68, 7.36, 10.52):
-        ext.add_box(U_E_NORTH - 0.02, U_BAY3S + 0.02, V_EAST + 0.005, V_EAST + 0.045, zb, zb + 0.18, "limestone")
+        # Stop belt courses cleanly outside stairwell windows at u=-9.40..-6.80
+        ext.add_box(U_E_NORTH - 0.02, -9.45, V_EAST + 0.008, V_EAST + 0.052, zb, zb + 0.18, "limestone")
+        ext.add_box(-6.75, U_BAY3S + 0.02, V_EAST + 0.008, V_EAST + 0.052, zb, zb + 0.18, "limestone")
 
     # 5. SOUTH END WING (u = +11.34 .. +14.41, v = -4.44 .. +5.40, flat-coped parapet at Z = 11.75 m per ulu_full_building.jpg right!)
     z_swing = 11.75
@@ -1431,20 +1703,32 @@ def build_exterior(col, root_obj, mats):
                           lambda v: z_swing + 0.004, lambda v: z_roof(v) - roof_t - 0.005, "brick")
     ext.add_sloped_wall_u(U_BAY3S - WALL_T, U_BAY3S, V_EAST_IN, V_EAST,
                           lambda v: z_e_east + 0.004, lambda v: z_roof(v) - roof_t - 0.005, "brick")
-    # Interior cream drywall lining covering ALL interior South & East-return brick corners (ZERO raw brick indoors!)
+    # Interior cream drywall lining covering ALL interior South & East-return brick corners (strictly >=18 mm clear of slabs!)
     drywall.add_sloped_wall_u(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S - WALL_T - DW_GAP,
-                              V_BAY3 + 0.36, V_RIDGE,
-                              lambda v: Z_F3 + 0.006, lambda v: z_roof(v) - 0.44, "wall_cream")
+                              V_BAY3 + 0.40, V_RIDGE,
+                              lambda v: Z_F3 + 0.025, lambda v: z_roof(v) - 0.48, "wall_cream")
     drywall.add_sloped_wall_u(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S - WALL_T - DW_GAP,
-                              V_RIDGE, V_EAST - 0.36,
-                              lambda v: Z_F3 + 0.006, lambda v: z_roof(v) - 0.44, "wall_cream")
-    # Interior drywall corner wrap at East-South return (u = U_BAY3S, v = V_EAST_IN) & East-North return (u = U_E_NORTH, v = V_EAST_IN)
-    drywall.add_box(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S + 0.04, V_EAST_IN - WALL_T - DW_GAP - DW_T, V_EAST_IN + 0.04,
-                    Z_BASEMENT + 0.006, z_roof(V_EAST_IN) - 0.44, "wall_cream")
-    drywall.add_box(U_E_NORTH - 0.04, U_E_NORTH + WALL_T + DW_GAP + DW_T, V_EAST_IN - WALL_T - DW_GAP - DW_T, V_EAST_IN + 0.04,
-                    Z_BASEMENT + 0.006, z_roof(V_EAST_IN) - 0.44, "wall_cream")
-    drywall.add_box(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S + 0.04, V_SWING - 0.04, V_SWING + WALL_T + DW_GAP + DW_T,
-                    Z_BASEMENT + 0.006, z_roof(V_SWING) - 0.44, "wall_cream")
+                              V_RIDGE, V_EAST - 0.40,
+                              lambda v: Z_F3 + 0.025, lambda v: z_roof(v) - 0.48, "wall_cream")
+    # Interior drywall corner wraps strictly offset >= 15 mm inside exterior brick & sealing ALL inner re-entrant corners!
+    # (1) East-South corner (u=U_BAY3S, v=V_EAST_IN): L-wrap both -v face & -u face so ZERO brick shows near Fuel bar or Basement!
+    drywall.add_box(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S - WALL_T - DW_GAP,
+                    V_EAST_IN - WALL_T - DW_GAP - DW_T, V_EAST_IN + 0.02,
+                    Z_BASEMENT + 0.022, z_roof(V_EAST_IN) - 0.48, "wall_cream")
+    drywall.add_box(U_BAY3S - WALL_T - DW_GAP, U_BAY3S + 0.02,
+                    V_EAST_IN - WALL_T - DW_GAP - DW_T, V_EAST_IN - WALL_T - DW_GAP,
+                    Z_BASEMENT + 0.022, z_roof(V_EAST_IN) - 0.48, "wall_cream")
+    # (2) East-North corner (u=U_E_NORTH, v=V_EAST_IN)
+    drywall.add_box(U_E_NORTH + WALL_T + DW_GAP, U_E_NORTH + WALL_T + DW_GAP + DW_T,
+                    V_EAST_IN - WALL_T - DW_GAP - DW_T, V_EAST_IN - WALL_T - DW_GAP,
+                    Z_BASEMENT + 0.022, z_roof(V_EAST_IN) - 0.48, "wall_cream")
+    # (3) South-West wing corner (u=U_BAY3S, v=V_SWING): L-wrap both +v & -u faces!
+    drywall.add_box(U_BAY3S - WALL_T - DW_GAP - DW_T, U_BAY3S - WALL_T - DW_GAP,
+                    V_SWING - 0.02, V_SWING + WALL_T + DW_GAP + DW_T,
+                    Z_BASEMENT + 0.022, z_roof(V_SWING) - 0.48, "wall_cream")
+    drywall.add_box(U_BAY3S - WALL_T - DW_GAP, U_BAY3S + 0.02,
+                    V_SWING + WALL_T + DW_GAP, V_SWING + WALL_T + DW_GAP + DW_T,
+                    Z_BASEMENT + 0.022, z_roof(V_SWING) - 0.48, "wall_cream")
 
     # 7. CONTINUOUS STEPPED PITCHED CHARCOAL-SHINGLE GABLE ROOF (Z_ridge = 13.84 -> cap 13.94 m!)
     # Strictly disjoint zones in u so ZERO coplanar overlap on the shingle surface!
@@ -1495,11 +1779,39 @@ def build_exterior(col, root_obj, mats):
     ]:
         ext.add_box(du - 0.05, du + 0.05, dv - 0.05, dv + 0.05, 0.02, dz_top, "frame")
 
-    # Ground-level HVAC condensers on East rear lawn (pads grounded to Z_BASEMENT so zero floating in sp_render!)
+    # Detailed Ground-Level HVAC Condenser Units on East Rear Lawn (louvered sides, recessed fan, wire grille & conduit!)
     for hu in (-1.5, 1.5, 4.5):
-        ext.add_box(hu - 0.55, hu + 0.55, V_EAST + 0.45, V_EAST + 1.45, Z_BASEMENT, 0.08, "limestone")
-        ext.add_box(hu - 0.45, hu + 0.45, V_EAST + 0.55, V_EAST + 1.35, 0.085, 0.96, "dark_steel")
-        ext.add_cyl(hu, V_EAST + 0.95, 0.965, 1.01, 0.34, "frame", segs=20)
+        vc_h = V_EAST + 0.96
+        # Grounded concrete equipment pad
+        ext.add_box(hu - 0.56, hu + 0.56, V_EAST + 0.44, V_EAST + 1.48, Z_BASEMENT, 0.08, "limestone")
+        # Inner dark condenser coil core + corner steel posts + top cap rim
+        ext.add_box(hu - 0.40, hu + 0.40, vc_h - 0.36, vc_h + 0.36, 0.09, 0.88, "frame")
+        for cu_p in (hu - 0.44, hu + 0.44):
+            for cv_p in (vc_h - 0.40, vc_h + 0.40):
+                ext.add_box(cu_p - 0.035, cu_p + 0.035, cv_p - 0.035, cv_p + 0.035, 0.09, 0.95, "dark_steel")
+        # Horizontal metallic side louver bands on all 4 faces (6 crisp louvered bands!)
+        for li in range(6):
+            zl = 0.16 + li * 0.125
+            ext.add_box(hu - 0.46, hu + 0.46, vc_h - 0.42, vc_h - 0.38, zl, zl + 0.055, "dark_steel")
+            ext.add_box(hu - 0.46, hu + 0.46, vc_h + 0.38, vc_h + 0.42, zl, zl + 0.055, "dark_steel")
+            ext.add_box(hu - 0.46, hu - 0.42, vc_h - 0.38, vc_h + 0.38, zl, zl + 0.055, "dark_steel")
+            ext.add_box(hu + 0.42, hu + 0.46, vc_h - 0.38, vc_h + 0.38, zl, zl + 0.055, "dark_steel")
+        # Top perimeter shroud frame + recessed circular dark fan well + 4-blade fan + concentric wire fan grille!
+        ext.add_box(hu - 0.46, hu + 0.46, vc_h - 0.42, vc_h - 0.32, 0.90, 0.97, "dark_steel")
+        ext.add_box(hu - 0.46, hu + 0.46, vc_h + 0.32, vc_h + 0.42, 0.90, 0.97, "dark_steel")
+        ext.add_box(hu - 0.46, hu - 0.35, vc_h - 0.315, vc_h + 0.315, 0.90, 0.97, "dark_steel")
+        ext.add_box(hu + 0.35, hu + 0.46, vc_h - 0.315, vc_h + 0.315, 0.90, 0.97, "dark_steel")
+        ext.add_cyl(hu, vc_h, 0.89, 0.935, 0.07, "stainless", segs=12)  # fan motor hub
+        for fa in (0.0, math.pi / 2.0):
+            ext.add_box_rot(hu, vc_h, 0.915, 0.56, 0.075, 0.015, "stainless", yaw_uv=fa)  # fan blades
+        # Concentric top wire fan-guard rings + crossbars
+        for gr in (0.14, 0.24, 0.33):
+            ext.add_curved_wall_arc(hu, vc_h, gr - 0.008, gr + 0.008, 0.0, 2.0 * math.pi, 0.965, 0.980, "stainless", segs=20)
+        ext.add_box(hu - 0.34, hu + 0.34, vc_h - 0.010, vc_h + 0.010, 0.975, 0.990, "stainless")
+        ext.add_box(hu - 0.010, hu + 0.010, vc_h - 0.34, vc_h + 0.34, 0.975, 0.990, "stainless")
+        # Refrigerant conduit line & wall disconnect box running cleanly to East brick wall
+        ext.add_box(hu - 0.10, hu + 0.10, V_EAST + 0.02, V_EAST + 0.14, 0.55, 0.82, "canopy_metal")
+        ext.add_box(hu - 0.03, hu + 0.03, V_EAST + 0.14, vc_h - 0.42, 0.36, 0.42, "frame")
 
     return [ext.finalize(col, mats, root_obj), drywall.finalize(col, mats, root_obj)]
 
@@ -1508,79 +1820,160 @@ def build_exterior(col, root_obj, mats):
 # Reusable Detailed Interior Furniture & Architectural Fixture Builders
 # ---------------------------------------------------------------------------
 def add_sanctuary_chair(part, cu, cv, z0, yaw_uv=0.0):
-    """Authentic cc_lutheran_1/2/5 dark-walnut linking sanctuary chair w/ charcoal cushion & under-seat hymnal!"""
+    """Authentic cc_lutheran_5 contoured dark-walnut linking sanctuary chair w/ angled curved back, patterned seat & hymnal!"""
     R = uv_rot_matrix(yaw_uv)
     def pt(du, dv, dz):
         p = uvz_to_xyz(cu, cv, z0) + R @ Vector((du, dv, dz))
-        # convert back to uvz for add_box_rot
-        u = p.x * UX + p.y * UY
-        v = p.x * VX + p.y * VY
-        return u, v, p.z
+        return p.x * UX + p.y * UY, p.x * VX + p.y * VY, p.z
 
-    # Seat cushion (angled slightly back, 0.44 x 0.48 m, Z = 0.42..0.485)
-    part.add_box_rot(*pt(0.0, 0.0, 0.452), 0.40, 0.46, 0.062, "charcoal_fabric", yaw_uv=yaw_uv)
-    # Curved dark-walnut backrest panel + support uprights strictly BEHIND cushion (ZERO Fabric<->Walnut overlap!)
-    part.add_box_rot(*pt(-0.23, 0.0, 0.72), 0.038, 0.46, 0.34, "dark_walnut", yaw_uv=yaw_uv)
-    for sy in (-0.19, 0.19):
-        part.add_box_rot(*pt(-0.23, sy, 0.31), 0.038, 0.034, 0.60, "dark_walnut", yaw_uv=yaw_uv)  # rear legs + spine
-        part.add_box_rot(*pt( 0.18, sy, 0.21), 0.038, 0.034, 0.41, "dark_walnut", yaw_uv=yaw_uv)  # front legs below seat
-        part.add_box_rot(*pt(-0.02, sy, 0.39), 0.36,  0.030, 0.032, "dark_walnut", yaw_uv=yaw_uv) # side rail below seat
-    # Under-seat hymnal book (visible in cc_lutheran_5.jpg!)
-    part.add_box_rot(*pt(0.0, 0.0, 0.35), 0.22, 0.16, 0.032, "white_gloss", yaw_uv=yaw_uv)
+    # Rounded-front plush upholstered dark-charcoal patterned seat cushion (Z = 0.41..0.475)
+    part.add_box_rot(*pt(0.01, 0.0, 0.445), 0.39, 0.46, 0.056, "charcoal_fabric", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(0.19, 0.0, 0.442), 0.05, 0.44, 0.046, "charcoal_fabric", yaw_uv=yaw_uv)  # waterfall front lip
+    # Gently curved 3-panel angled dark-walnut bentwood backrest tilted back ~12 deg (cc_lutheran_5.jpg!)
+    for seg_i, (sy_off, du_curve, d_yaw) in enumerate([(-0.15, -0.225, 0.22), (0.0, -0.255, 0.0), (0.15, -0.225, -0.22)]):
+        part.add_box_rot(*pt(du_curve, sy_off, 0.65), 0.028, 0.16, 0.17, "dark_walnut", yaw_uv=yaw_uv + d_yaw)
+        part.add_box_rot(*pt(du_curve - 0.032, sy_off, 0.79), 0.026, 0.16, 0.15, "dark_walnut", yaw_uv=yaw_uv + d_yaw)
+    # Tapered splayed dark-walnut legs + angled side stretchers (continuous frame, ZERO detached parts!)
+    for sy in (-0.20, 0.20):
+        part.add_beam_uvz(pt(-0.22, sy, 0.005), pt(-0.19, sy, 0.42), 0.032, 0.034, "dark_walnut")   # rear leg
+        part.add_beam_uvz(pt(-0.19, sy, 0.42),  pt(-0.24, sy, 0.68), 0.028, 0.030, "dark_walnut")   # angled back stile
+        part.add_beam_uvz(pt( 0.21, sy, 0.005), pt( 0.18, sy, 0.415), 0.032, 0.034, "dark_walnut")  # front leg
+        part.add_beam_uvz(pt(-0.19, sy, 0.395), pt( 0.18, sy, 0.395), 0.026, 0.030, "dark_walnut")  # side apron rail
+        part.add_beam_uvz(pt(-0.20, sy, 0.18),  pt( 0.19, sy, 0.18),  0.020, 0.022, "dark_walnut")  # lower stretcher
+    # Under-seat hymnal shelf & cream/burgundy hymnal book (visible in cc_lutheran_5.jpg!)
+    part.add_box_rot(*pt(0.0, 0.0, 0.335), 0.24, 0.22, 0.014, "dark_walnut", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(0.01, 0.0, 0.360), 0.21, 0.15, 0.030, "white_gloss", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(0.01, 0.0, 0.376), 0.215, 0.155, 0.008, "book_red", yaw_uv=yaw_uv)
 
 
 def add_cafe_lounge_chair(part, cu, cv, z0, yaw_uv=0.0, cushion_mat="mustard", width=0.72):
-    """Authentic cc_lutheran_3 mustard/cream lounge chair or sofa w/ dark patterned backrest & black steel loop arms!"""
+    """Authentic cc_lutheran_3/4 sculpted mustard/cream lounge sofa/chair w/ plump cushion, patterned angled back & curved loop arms!"""
     R = uv_rot_matrix(yaw_uv)
     def pt(du, dv, dz):
         p = uvz_to_xyz(cu, cv, z0) + R @ Vector((du, dv, dz))
         return p.x * UX + p.y * UY, p.x * VX + p.y * VY, p.z
 
-    # Solid upholstered box base + cushion (strictly above dark steel sled rails)
-    part.add_box_rot(*pt(0.0, 0.0, 0.27), 0.74, width, 0.36, cushion_mat, yaw_uv=yaw_uv)
-    # Dark patterned cushioned backrest mounted cleanly on top rear
-    part.add_box_rot(*pt(-0.27, 0.0, 0.62), 0.18, width - 0.06, 0.33, "charcoal_fabric", yaw_uv=yaw_uv)
-    # Black steel sled legs & curved loop armrests
-    for sy in (-0.5 * width + 0.04, 0.5 * width - 0.04):
-        part.add_box_rot(*pt(0.0, sy, 0.045), 0.68, 0.035, 0.08, "dark_steel", yaw_uv=yaw_uv)
-        part.add_box_rot(*pt(-0.18, sy, 0.55), 0.035, 0.035, 0.22, "dark_steel", yaw_uv=yaw_uv)
-        part.add_box_rot(*pt(-0.04, sy, 0.64), 0.30, 0.045, 0.03, "dark_steel", yaw_uv=yaw_uv)
+    # Slim dark steel feet & recessed plinth rails (grounded cleanly to floor!)
+    for sy in (-0.5 * width + 0.05, 0.5 * width - 0.05):
+        part.add_box_rot(*pt(-0.28, sy, 0.045), 0.06, 0.04, 0.085, "dark_steel", yaw_uv=yaw_uv)
+        part.add_box_rot(*pt( 0.28, sy, 0.045), 0.06, 0.04, 0.085, "dark_steel", yaw_uv=yaw_uv)
+        part.add_box_rot(*pt( 0.00, sy, 0.085), 0.62, 0.03, 0.030, "dark_steel", yaw_uv=yaw_uv)
+    # Upholstered lower deck frame (Z = 0.10..0.30) + separate beveled plush seat cushion (Z = 0.31..0.44, zero cube look!)
+    part.add_box_rot(*pt(0.0, 0.0, 0.20), 0.72, width, 0.19, cushion_mat, yaw_uv=yaw_uv)
+    # Split multi-cushion seam for wide sofas (> 1.4 m)
+    n_cush = 2 if width > 1.35 else 1
+    cw = (width - 0.04 * (n_cush - 1)) / n_cush
+    for ci in range(n_cush):
+        cy_c = -0.5 * width + 0.5 * cw + ci * (cw + 0.04)
+        part.add_box_rot(*pt(0.02, cy_c, 0.370), 0.68, cw - 0.02, 0.125, cushion_mat, yaw_uv=yaw_uv)
+        part.add_box_rot(*pt(0.03, cy_c, 0.435), 0.62, cw - 0.07, 0.022, cushion_mat, yaw_uv=yaw_uv)  # crowned pillow top
+    # Slightly reclined plush dark geometric-patterned backrest cushion (cc_lutheran_3 & 4!)
+    part.add_box_rot(*pt(-0.24, 0.0, 0.56), 0.15, width - 0.06, 0.24, "charcoal_fabric", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(-0.28, 0.0, 0.72), 0.14, width - 0.08, 0.18, "charcoal_fabric", yaw_uv=yaw_uv)
+    # Continuous curved tubular matte-black steel loop armrests (front upright + sloped arm + rear support!)
+    for sy in (-0.5 * width + 0.025, 0.5 * width - 0.025):
+        part.add_beam_uvz(pt( 0.18, sy, 0.22), pt( 0.20, sy, 0.60), 0.030, 0.030, "dark_steel")
+        part.add_beam_uvz(pt( 0.20, sy, 0.60), pt(-0.24, sy, 0.62), 0.036, 0.028, "dark_steel")
+        part.add_beam_uvz(pt(-0.24, sy, 0.62), pt(-0.26, sy, 0.22), 0.030, 0.030, "dark_steel")
 
 
-def add_cafe_bar_stool(part, cu, cv, z0, high=True):
-    """Authentic cc_lutheran_3/4 black steel & yellow/dark-wood curved cafe bar stool or bistro chair."""
-    h = 0.76 if high else 0.46
+def add_cafe_bar_stool(part, cu, cv, z0, high=True, yaw_uv=0.0):
+    """Authentic cc_lutheran_3/4 bent-plywood contoured shell bar stool or bistro chair w/ mustard cushion & splayed steel legs!"""
+    h = 0.74 if high else 0.45
     r = 0.20 if high else 0.22
-    # 4 slim legs + footrest ring
-    for du in (-r + 0.03, r - 0.03):
-        for dv in (-r + 0.03, r - 0.03):
-            part.add_box(cu + du - 0.014, cu + du + 0.014, cv + dv - 0.014, cv + dv + 0.014, z0 + EPS, z0 + h - 0.03, "dark_steel")
+    R = uv_rot_matrix(yaw_uv)
+    def pt(du, dv, dz):
+        p = uvz_to_xyz(cu, cv, z0) + R @ Vector((du, dv, dz))
+        return p.x * UX + p.y * UY, p.x * VX + p.y * VY, p.z
+
+    # Splayed slim tubular black steel legs (wider stance at floor than at seat!)
+    splay = 0.055 if high else 0.035
+    for su_s in (-1, 1):
+        for sv_s in (-1, 1):
+            p_bot = pt(su_s * (r + splay), sv_s * (r + splay), 0.005)
+            p_top = pt(su_s * (r - 0.04),  sv_s * (r - 0.04),  h - 0.025)
+            part.add_beam_uvz(p_bot, p_top, 0.020, 0.020, "dark_steel")
     if high:
-        part.add_box(cu - r + 0.04, cu + r - 0.04, cv - r + 0.02, cv - r + 0.045, z0 + 0.26, z0 + 0.285, "dark_steel")
-        part.add_box(cu - r + 0.04, cu + r - 0.04, cv + r - 0.045, cv + r - 0.02, z0 + 0.26, z0 + 0.285, "dark_steel")
-    # Curved seat pan & low lip backrest
-    part.add_box(cu - r, cu + r, cv - r, cv + r, z0 + h - 0.028, z0 + h, "mustard" if high else "dark_walnut")
-    part.add_box(cu - r, cu + r, cv + r - 0.035, cv + r, z0 + h + 0.004, z0 + h + (0.20 if high else 0.34), "dark_walnut")
+        # 4-sided footrest rail rung on bar stools (cc_lutheran_4!)
+        fr_r = r + splay * 0.62
+        part.add_beam_uvz(pt(-fr_r, -fr_r, 0.28), pt( fr_r, -fr_r, 0.28), 0.016, 0.016, "dark_steel")
+        part.add_beam_uvz(pt(-fr_r,  fr_r, 0.28), pt( fr_r,  fr_r, 0.28), 0.016, 0.016, "dark_steel")
+        part.add_beam_uvz(pt(-fr_r, -fr_r, 0.28), pt(-fr_r,  fr_r, 0.28), 0.016, 0.016, "dark_steel")
+        part.add_beam_uvz(pt( fr_r, -fr_r, 0.28), pt( fr_r,  fr_r, 0.28), 0.016, 0.016, "dark_steel")
+    # Dark-espresso bent-plywood contoured shell seat & curved wrap backrest + mustard inner seat pad!
+    part.add_box_rot(*pt(0.0, 0.0, h - 0.018), 2 * r, 2 * r, 0.024, "dark_walnut", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(0.01, 0.0, h + 0.006), 2 * r - 0.05, 2 * r - 0.05, 0.026, "mustard" if high else "cream_fabric", yaw_uv=yaw_uv)
+    bh = 0.24 if high else 0.36
+    # 3-segment curved wraparound bentwood backrest tilted gently backward
+    for sy_b, du_b, dy_b in [(-r * 0.65, -r + 0.02, 0.30), (0.0, -r - 0.01, 0.0), (r * 0.65, -r + 0.02, -0.30)]:
+        part.add_box_rot(*pt(du_b, sy_b, h + 0.5 * bh), 0.024, r * 0.72, bh, "dark_walnut", yaw_uv=yaw_uv + dy_b)
 
 
 def add_office_chair(part, cu, cv, z0, yaw_uv=0.0):
-    """Ergonomic 5-star caster swivel office chair with connected spine & armrests."""
+    """Contoured ergonomic 5-star caster swivel chair with curved backrest, waterfall seat & loop armrests."""
     for k in range(5):
         a = yaw_uv + k * 2.0 * math.pi / 5.0
-        part.add_beam_uvz((cu, cv, z0 + 0.06), (cu + 0.26 * math.cos(a), cv + 0.26 * math.sin(a), z0 + 0.035),
-                          0.032, 0.028, "dark_steel")
-    part.add_cyl(cu, cv, z0 + 0.06, z0 + 0.44, 0.028, "dark_steel", segs=12)
+        part.add_beam_uvz((cu, cv, z0 + 0.065), (cu + 0.27 * math.cos(a), cv + 0.27 * math.sin(a), z0 + 0.032),
+                          0.028, 0.024, "dark_steel")
+    part.add_cyl(cu, cv, z0 + 0.06, z0 + 0.43, 0.026, "dark_steel", segs=12)
     R = uv_rot_matrix(yaw_uv)
     def pt(du, dv, dz):
         p = uvz_to_xyz(cu, cv, z0) + R @ Vector((du, dv, dz))
         return p.x * UX + p.y * UY, p.x * VX + p.y * VY, p.z
-    part.add_box_rot(*pt(0.0, 0.0, 0.46), 0.44, 0.46, 0.055, "charcoal_fabric", yaw_uv=yaw_uv)
-    # Connected rear spine from seat underside up into backrest!
-    part.add_box_rot(*pt(-0.21, 0.0, 0.62), 0.04, 0.12, 0.34, "dark_steel", yaw_uv=yaw_uv)
-    part.add_box_rot(*pt(-0.20, 0.0, 0.74), 0.05, 0.44, 0.38, "charcoal_fabric", yaw_uv=yaw_uv)
+    # Contoured waterfall seat cushion
+    part.add_box_rot(*pt(0.0, 0.0, 0.455), 0.42, 0.46, 0.052, "charcoal_fabric", yaw_uv=yaw_uv)
+    part.add_box_rot(*pt(0.20, 0.0, 0.448), 0.05, 0.43, 0.040, "charcoal_fabric", yaw_uv=yaw_uv)
+    # Angled steel spine + 3-segment curved contoured mesh backrest
+    part.add_beam_uvz(pt(-0.16, 0.0, 0.43), pt(-0.24, 0.0, 0.72), 0.036, 0.09, "dark_steel")
+    for sy_b, du_b, dy_b in [(-0.14, -0.205, 0.22), (0.0, -0.23, 0.0), (0.14, -0.205, -0.22)]:
+        part.add_box_rot(*pt(du_b, sy_b, 0.74), 0.036, 0.16, 0.36, "charcoal_fabric", yaw_uv=yaw_uv + dy_b)
     for sy in (-0.23, 0.23):
-        part.add_box_rot(*pt(-0.02, sy, 0.56), 0.035, 0.035, 0.16, "dark_steel", yaw_uv=yaw_uv)
-        part.add_box_rot(*pt( 0.02, sy, 0.65), 0.28, 0.045, 0.028, "dark_steel", yaw_uv=yaw_uv)
+        part.add_beam_uvz(pt(-0.04, sy, 0.45), pt(-0.02, sy, 0.64), 0.028, 0.028, "dark_steel")
+        part.add_box_rot(*pt(0.02, sy, 0.65), 0.26, 0.042, 0.026, "dark_steel", yaw_uv=yaw_uv)
+
+
+def add_potted_plant(part, cu, cv, z0, scale=1.0):
+    """Architectural ceramic planter with multi-frond indoor greenery."""
+    part.add_cone(cu, cv, z0 + EPS, z0 + 0.42 * scale, 0.16 * scale, 0.22 * scale, "limestone", segs=16)
+    part.add_cyl(cu, cv, z0 + 0.38 * scale, z0 + 0.41 * scale, 0.19 * scale, "dark_walnut", segs=14)
+    part.add_cyl(cu, cv, z0 + 0.41 * scale, z0 + 0.92 * scale, 0.022 * scale, "dark_walnut", segs=8)
+    for k in range(7):
+        ang = k * (2.0 * math.pi / 7.0)
+        z_leaf = z0 + (0.68 + 0.12 * (k % 3)) * scale
+        r_leaf = (0.20 + 0.07 * (k % 2)) * scale
+        part.add_beam_uvz((cu, cv, z_leaf - 0.08 * scale),
+                          (cu + r_leaf * math.cos(ang), cv + r_leaf * math.sin(ang), z_leaf + 0.14 * scale),
+                          0.11 * scale, 0.022 * scale, "leaf_green")
+
+
+def add_stocked_bookshelf(part, u0, u1, v0, v1, z0, h=2.05, face_neg_v=True):
+    """Open 5-shelf blonde maple bookcase stocked with varied colored books & binders (not a solid wood block!)."""
+    part.add_box(u0, u0 + 0.035, v0, v1, z0 + EPS, z0 + h, "maple")
+    part.add_box(u1 - 0.035, u1, v0, v1, z0 + EPS, z0 + h, "maple")
+    vb0, vb1 = (v1 - 0.025, v1) if face_neg_v else (v0, v0 + 0.025)
+    part.add_box(u0 + 0.036, u1 - 0.036, vb0, vb1, z0 + EPS, z0 + h, "maple")
+    book_mats = ["book_navy", "book_red", "book_gold", "fuel_green", "charcoal_fabric"]
+    for si in range(6):
+        zs = z0 + 0.05 + si * ((h - 0.09) / 5.0)
+        part.add_box(u0 + 0.038, u1 - 0.038, v0 + 0.03, v1 - 0.03, zs, zs + 0.028, "maple")
+        if si < 5:
+            # Varied book clusters along each shelf!
+            cur_u = u0 + 0.08
+            bi = si * 3
+            while cur_u < u1 - 0.24:
+                bw = 0.045 + 0.025 * ((bi * 7) % 3)
+                bh = 0.21 + 0.07 * ((bi * 5) % 3)
+                part.add_box(cur_u, cur_u + bw, v0 + 0.06, v1 - 0.06, zs + 0.032, zs + 0.032 + bh,
+                             book_mats[bi % len(book_mats)])
+                cur_u += bw + (0.012 if (bi % 4 != 3) else 0.14)
+                bi += 1
+
+
+def add_ceiling_diffuser(part, cu, cv, z_ceil):
+    """Recessed 2x2 architectural white HVAC louver ceiling diffuser."""
+    part.add_box(cu - 0.30, cu + 0.30, cv - 0.30, cv + 0.30, z_ceil - 0.018, z_ceil - 0.004, "white_gloss")
+    for r_d in (0.22, 0.14, 0.06):
+        part.add_box(cu - r_d, cu + r_d, cv - r_d, cv + r_d, z_ceil - 0.024, z_ceil - 0.019, "dark_steel")
 
 
 def add_office_desk(part, cu, cv, z0, yaw_uv=0.0, w=1.60, d=0.78):
@@ -1657,7 +2050,9 @@ def build_interior(col, root_obj, mats):
         "floor_tile", "mustard", "cream_fabric", "charcoal_fabric", "liturgical_red",
         "white_gloss", "stainless", "dark_steel", "frame", "glass_int",
         "led_warm", "sg_blue", "sg_gold", "sg_red", "sg_ivory", "sg_teal",
-        "fire_glow", "exit_green", "screen", "pp_green", "plenum_dark", "limestone", "fuel_green"
+        "fire_glow", "exit_green", "screen", "pp_green", "plenum_dark", "limestone", "fuel_green",
+        "kneeler_grey", "rug_woven", "leaf_green", "coffee_bean", "pastry_gold",
+        "book_navy", "book_red", "book_gold", "whiteboard", "water_blue",
     ]
     struct = UVPart("ULu_Interior_Structure_Stairs", common_mats)
     f0 = UVPart("ULu_Interior_Basement_Fellowship", common_mats)
@@ -1666,44 +2061,40 @@ def build_interior(col, root_obj, mats):
     f3 = UVPart("ULu_Interior_Floor3_Sanctuary", common_mats)
 
     # -----------------------------------------------------------------------
-    # 1. STRICTLY DISJOINT FLOOR SLABS (Basement, 1F, 2F, 3F) WITH STAIR & ELEVATOR CUTOUTS!
-    #    Vertical Core Location (100% consistent across all 4 levels!):
-    #      * Enclosed Switchback Stairwell: u = -10.45 .. -6.55, v = +6.40 .. +11.08
-    #      * Passenger Elevator Shaft:      u = -6.55  .. -4.15, v = +8.50 .. +11.08
-    #    Inset 33 cm from exterior walls so slabs NEVER clip exterior brick or windows!
+    # 1. STRICTLY DISJOINT FLOOR & CEILING SLABS (inset strictly inside drywall -> ZERO diff_mat coplanar overlaps!)
     # -----------------------------------------------------------------------
-    def add_disjoint_level_slab(part, z_bot, z_top, mat_key, with_core_hole=True):
-        # 5 strictly disjoint rectangles in (u, v) spanning exact interior footprint:
-        # (A) North bay west strip: u = -13.70..-12.06, v = -7.80..+5.05
-        part.add_box(-13.70, -12.06, -7.80, 5.05, z_bot, z_top, mat_key)
-        # (B) Bay 1 strip: u = -12.06..-2.82, v = -10.70..+5.05
-        part.add_box(-12.06, -2.82, -10.70, 5.05, z_bot, z_top, mat_key)
-        # (C) Bay 2 strip: u = -2.82..+4.22, v = -8.02..+5.05
-        part.add_box(-2.82, 4.22, -8.02, 5.05, z_bot, z_top, mat_key)
-        # (D) Bay 3 strip: u = +4.22..+11.00, v = -5.32..+5.05
-        part.add_box(4.22, 11.00, -5.32, 5.05, z_bot, z_top, mat_key)
-        # (E) South wing: u = +11.00..+14.05, v = -4.08..+5.05
-        part.add_box(11.00, 14.05, -4.08, 5.05, z_bot, z_top, mat_key)
-        # (F) East wing (v = +5.05..+11.10, u = -10.48..+11.00) — cleanly cut around Stair & Elevator!
+    def add_disjoint_level_slab(part, z_bot, z_top, mat_key, with_core_hole=True, inset=0.0):
+        # Strictly inside perimeter drywall inner face (WALL_T+DW_GAP+DW_T = 0.39 m -> 0.42 m clear of all return walls!)
+        g = 0.008
+        # (A) North bay west strip (v > V_NW_WING + 0.42 = -7.76): u = -13.66..-11.64
+        part.add_box(-13.66 + inset, -11.64 - g, -7.76 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        # (B) Bay 1 strip (strictly inside U_NW_STEP+0.42=-11.64 .. U_BAY12-0.42=-3.24 for outer bay, and -3.24..-2.84 for inner!)
+        part.add_box(-11.64 + g, -3.24 - g, -10.66 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        part.add_box(-3.24 + g, -2.84 - g, -7.97 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        # (C) Bay 2 strip (strictly inside U_BAY23-0.42=+3.80 for outer bay!)
+        part.add_box(-2.83 + g, 3.80 - g, -7.97 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        part.add_box(3.80 + g, 4.20 - g, -5.28 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        # (D) Bay 3 strip: u = +4.21..+10.92, v = -5.28..+4.98
+        part.add_box(4.21 + g, 10.92 - g, -5.28 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        # (E) South wing: u = +10.93..+13.99, v = -4.02..+4.98
+        part.add_box(10.93 + g, 13.99 - inset, -4.02 + inset, 4.98 - g, z_bot, z_top, mat_key)
+        # (F) East wing (v = +5.00..+11.06, u = -10.44..+10.92) — cleanly cut around Stair & Elevator!
         if not with_core_hole:
-            part.add_box(-10.48, 11.00, 5.05, 11.10, z_bot, z_top, mat_key)
+            part.add_box(-10.44 + inset, 10.92 - inset, 5.00 + g, 11.06 - inset, z_bot, z_top, mat_key)
         else:
-            # West lobby corridor strip in front of stair & elevator (v = 5.05..6.40)
-            part.add_box(-10.48, -6.55, 5.05, 6.40, z_bot, z_top, mat_key)
-            # In front of elevator (u = -6.55..-4.15, v = 5.05..8.50)
-            part.add_box(-6.55, -4.15, 5.05, 8.50, z_bot, z_top, mat_key)
-            # Full East wing south of elevator (u = -4.15..+11.00, v = 5.05..11.10)
-            part.add_box(-4.15, 11.00, 5.05, 11.10, z_bot, z_top, mat_key)
+            part.add_box(-10.44 + inset, -6.57 - g, 5.00 + g, 6.38 - inset, z_bot, z_top, mat_key)
+            part.add_box(-6.56 + g, -4.17 - g, 5.00 + g, 8.48 - inset, z_bot, z_top, mat_key)
+            part.add_box(-4.16 + g, 10.92 - inset, 5.00 + g, 11.06 - inset, z_bot, z_top, mat_key)
 
-    add_disjoint_level_slab(f0, Z_BASEMENT - 0.10, Z_BASEMENT, "floor_tile", with_core_hole=False)
-    add_disjoint_level_slab(f1, Z_F1 - SLAB_T, Z_F1, "floor_tile", with_core_hole=True)
-    add_disjoint_level_slab(f2, Z_F2 - SLAB_T, Z_F2, "carpet_slate", with_core_hole=True)
-    add_disjoint_level_slab(f3, Z_F3 - SLAB_T, Z_F3, "carpet_taupe", with_core_hole=True)
+    add_disjoint_level_slab(f0, Z_BASEMENT - 0.10, Z_BASEMENT, "floor_tile", with_core_hole=False, inset=0.0)
+    add_disjoint_level_slab(f1, Z_F1 - SLAB_T, Z_F1, "floor_tile", with_core_hole=True, inset=0.0)
+    add_disjoint_level_slab(f2, Z_F2 - SLAB_T, Z_F2, "carpet_slate", with_core_hole=True, inset=0.0)
+    add_disjoint_level_slab(f3, Z_F3 - SLAB_T, Z_F3, "carpet_taupe", with_core_hole=True, inset=0.0)
 
-    # Finished painted white ceilings under 1F & 2F slabs (offset 6 mm below slab bottom -> zero Z-fighting!)
-    add_disjoint_level_slab(f0, Z_F1 - SLAB_T - 0.045, Z_F1 - SLAB_T - 0.008, "ceil_white", with_core_hole=True)
-    add_disjoint_level_slab(f1, Z_F2 - SLAB_T - 0.045, Z_F2 - SLAB_T - 0.008, "ceil_white", with_core_hole=True)
-    add_disjoint_level_slab(f2, Z_F3 - SLAB_T - 0.045, Z_F3 - SLAB_T - 0.008, "ceil_white", with_core_hole=True)
+    # Finished 2x4 ACT painted white ceilings strictly 20 mm below slab bottom & 22 mm horizontally inset -> ZERO coplanar overlap!
+    add_disjoint_level_slab(f0, Z_F1 - SLAB_T - 0.060, Z_F1 - SLAB_T - 0.020, "ceil_white", with_core_hole=True, inset=0.022)
+    add_disjoint_level_slab(f1, Z_F2 - SLAB_T - 0.060, Z_F2 - SLAB_T - 0.020, "ceil_white", with_core_hole=True, inset=0.022)
+    add_disjoint_level_slab(f2, Z_F3 - SLAB_T - 0.060, Z_F3 - SLAB_T - 0.020, "ceil_white", with_core_hole=True, inset=0.022)
 
     # -----------------------------------------------------------------------
     # 2. STRUCTURAL SQUARE CREAM-PAINTED COLUMNS (seen in cc_lutheran_1 & 3!)
@@ -1725,10 +2116,10 @@ def build_interior(col, root_obj, mats):
     #    Stairwell: u = -10.45 .. -6.55, v = +6.40 .. +11.08
     #    Elevator:  u = -6.55  .. -4.15, v = +8.50 .. +11.08
     # -----------------------------------------------------------------------
-    # Shaft perimeter walls strictly sloped under East roof slope (ZERO white triangle poke-through on roof!)
-    struct.add_sloped_wall_u(-6.55, -6.43, 8.50, 11.04, lambda v: Z_BASEMENT, lambda v: z_roof(v) - 0.48, "wall_cream")
-    struct.add_sloped_wall_u(-4.27, -4.15, 8.50, 11.04, lambda v: Z_BASEMENT, lambda v: z_roof(v) - 0.48, "wall_cream")
-    struct.add_box(-6.425, -4.275, 10.94, 11.06, Z_BASEMENT, z_roof(11.06) - 0.48, "wall_cream")
+    # Shaft perimeter walls strictly sloped under East roof slope & >= 18 mm above Z_BASEMENT (ZERO overlap!)
+    struct.add_sloped_wall_u(-6.55, -6.43, 8.50, 11.02, lambda v: Z_BASEMENT + 0.018, lambda v: z_roof(v) - 0.50, "wall_cream")
+    struct.add_sloped_wall_u(-4.27, -4.15, 8.50, 11.02, lambda v: Z_BASEMENT + 0.018, lambda v: z_roof(v) - 0.50, "wall_cream")
+    struct.add_box(-6.425, -4.275, 10.92, 11.02, Z_BASEMENT + 0.018, z_roof(11.06) - 0.50, "wall_cream")
     for zfl in (Z_BASEMENT, Z_F1, Z_F2, Z_F3):
         zt = zfl + (2.30 if zfl == Z_BASEMENT else (3.25 if zfl < Z_F3 else (z_roof(8.56) - 0.50 - zfl)))
         # Elevator wall above/beside stainless doors
@@ -1742,24 +2133,23 @@ def build_interior(col, root_obj, mats):
         # Walkable lighted elevator cab floor
         struct.add_box(-6.36, -4.34, 8.66, 10.88, zfl + 0.008, zfl + 0.04, "floor_tile")
 
-    # Stairwell South & West enclosure walls strictly under roof slope!
-    struct.add_sloped_wall_u(-6.55, -6.43, 6.40, 8.495, lambda v: Z_BASEMENT, lambda v: z_roof(v) - 0.48, "wall_cream")
+    # Stairwell South & West enclosure walls strictly under roof slope & >= 18 mm above Z_BASEMENT!
+    struct.add_sloped_wall_u(-6.55, -6.43, 6.40, 8.495, lambda v: Z_BASEMENT + 0.018, lambda v: z_roof(v) - 0.50, "wall_cream")
     for zfl in (Z_BASEMENT, Z_F1, Z_F2, Z_F3):
-        zt = zfl + (2.30 if zfl == Z_BASEMENT else (3.25 if zfl < Z_F3 else (z_roof(6.46) - 0.50 - zfl)))
-        struct.add_box(-10.45, -8.90, 6.40, 6.52, zfl + EPS, zt, "wall_cream")
-        struct.add_box(-7.80, -6.555, 6.40, 6.52, zfl + EPS, zt, "wall_cream")
+        zt = zfl + (2.30 if zfl == Z_BASEMENT else (3.25 if zfl < Z_F3 else (z_roof(6.46) - 0.52 - zfl)))
+        struct.add_box(-10.43, -8.90, 6.40, 6.52, zfl + 0.018, zt, "wall_cream")
+        struct.add_box(-7.80, -6.565, 6.40, 6.52, zfl + 0.018, zt, "wall_cream")
         struct.add_box(-8.90, -7.80, 6.40, 6.52, zfl + 2.16, zt, "wall_cream")
-        struct.add_box(-8.86, -7.84, 6.43, 6.49, zfl + EPS, zfl + 2.14, "maple")
+        struct.add_box(-8.86, -7.84, 6.43, 6.49, zfl + 0.018, zfl + 2.14, "maple")
         # Stairwell ceiling LED mounted cleanly on FLAT West floor landing ceiling (NEVER floating across flight!)
         struct.add_box(-9.20, -7.80, 6.85, 7.15, zt - 0.08, zt - 0.02, "led_warm")
 
-    # MONOLITHIC SMOOTH-SOFFIT CLOSED-RISER SWITCHBACK CONCRETE STAIRS (zero open risers, zero floating steps!)
+    # MONOLITHIC SMOOTH-SOFFIT CLOSED-RISER SWITCHBACK CONCRETE STAIRS (offset 8 mm from adjacent slabs -> zero overlap!)
     stair_runs = [(Z_BASEMENT, Z_F1), (Z_F1, Z_F2), (Z_F2, Z_F3)]
     for za, zb in stair_runs:
         zm = 0.5 * (za + zb)
-        # Floor entry landing (v = 6.55..7.55) & East mid-landing (v = 9.75..11.00)
-        struct.add_box(-10.38, -6.62, 6.55, 7.55, za - 0.16, za, "floor_tile")
-        struct.add_box(-10.38, -6.62, 9.75, 11.00, zm - 0.16, zm, "floor_tile")
+        struct.add_box(-10.36, -6.62, 6.55, 7.55, za - 0.175, za - 0.010, "floor_tile")
+        struct.add_box(-10.36, -6.62, 9.75, 11.00, zm - 0.175, zm - 0.010, "floor_tile")
         # Flight 1 (South u = -8.40..-6.68, West->East v = 7.55..9.75): monolithic sloped structural waist slab + solid risers!
         struct.add_sloped_wall_u(-8.40, -6.68, 7.55, 9.75,
                                  lambda v, z0=za, z1=zm: z0 + (z1 - z0) * ((v - 7.55) / 2.20) - 0.24,
@@ -1788,8 +2178,8 @@ def build_interior(col, root_obj, mats):
         struct.add_beam_uvz((-8.44, 7.55, za + 0.92), (-8.44, 9.75, zm + 0.92), 0.04, 0.04, "dark_steel")
         struct.add_beam_uvz((-8.58, 9.75, zm + 0.92), (-8.58, 7.55, zb + 0.92), 0.04, 0.04, "dark_steel")
         struct.add_box(-8.60, -8.42, 9.73, 9.77, zm + 0.02, zm + 0.94, "dark_steel")  # mid-landing guard post
-    # Top landing at 3F + clean guardrail
-    struct.add_box(-10.38, -6.62, 6.55, 7.55, Z_F3 - 0.16, Z_F3, "floor_tile")
+    # Top landing at 3F + clean guardrail (offset 10 mm below Z_F3 so zero Floor<->Stair overlap!)
+    struct.add_box(-10.36, -6.62, 6.55, 7.55, Z_F3 - 0.175, Z_F3 - 0.010, "floor_tile")
     struct.add_box(-8.60, -8.42, 7.55, 9.75, Z_F3 + 0.90, Z_F3 + 0.96, "dark_steel")
     for gv in (7.60, 8.15, 8.70, 9.25, 9.72):
         struct.add_box(-8.53, -8.49, gv - 0.015, gv + 0.015, Z_F3 + 0.02, Z_F3 + 0.90, "dark_steel")
@@ -1798,23 +2188,22 @@ def build_interior(col, root_obj, mats):
     # 4. LEVEL 3 — VAULTED SANCTUARY (Z = 7.45 .. 13.5 m, cc_lutheran_1/2/5 & ulu_communion.jpg!)
     # -----------------------------------------------------------------------
     z3 = Z_F3
-    # (A) Sloped vaulted cream drywall ceiling following roof pitch on West & East sides + Dark Acoustic Plenum
-    # West vaulted ceiling rising from stepped Northwestern Ave windows up to barrel vault edge (v = -3.80)
+    # (A) Sloped vaulted cream drywall ceiling strictly inside interior drywall & >= 16 cm below roof shingle!
     for cu0, cu1, cv_out in [
-        (U_NORTH + 0.36, U_NW_STEP, V_NW_WING + 0.36),
-        (U_NW_STEP, U_BAY12, V_BAY1 + 0.36),
-        (U_BAY12, U_BAY23, V_BAY2 + 0.36),
-        (U_BAY23, U_BAY3S - 0.36, V_BAY3 + 0.36),
+        (U_NORTH + 0.42, U_NW_STEP + 0.40, V_NW_WING + 0.42),
+        (U_NW_STEP + 0.42, U_BAY12 - 0.42, V_BAY1 + 0.42),
+        (U_BAY12 - 0.40, U_BAY23 - 0.42, V_BAY2 + 0.42),
+        (U_BAY23 - 0.40, U_BAY3S - 0.42, V_BAY3 + 0.42),
     ]:
-        f3.add_sloped_wall_u(cu0, cu1, cv_out, -3.75,
-                             lambda v: z_roof(v) - 0.44, lambda v: z_roof(v) - 0.36, "ceil_white")
-    # East vaulted ceiling from v = +4.45 out to East wall (v = +11.10)
-    f3.add_sloped_wall_u(U_NORTH + 0.36, U_E_NORTH, 4.45, V_EAST_IN - 0.36,
-                         lambda v: z_roof(v) - 0.44, lambda v: z_roof(v) - 0.36, "ceil_white")
-    f3.add_sloped_wall_u(U_E_NORTH, U_BAY3S - 0.36, 4.45, V_EAST - 0.36,
-                         lambda v: z_roof(v) - 0.44, lambda v: z_roof(v) - 0.36, "ceil_white")
+        f3.add_sloped_wall_u(cu0, cu1, cv_out, -3.76,
+                             lambda v: z_roof(v) - 0.46, lambda v: z_roof(v) - 0.39, "ceil_white")
+    # East vaulted ceiling from v = +4.46 out to East wall (v = +11.04)
+    f3.add_sloped_wall_u(U_NORTH + 0.42, U_E_NORTH + 0.40, 4.46, V_EAST_IN - 0.42,
+                         lambda v: z_roof(v) - 0.46, lambda v: z_roof(v) - 0.39, "ceil_white")
+    f3.add_sloped_wall_u(U_E_NORTH + 0.42, U_BAY3S - 0.42, 4.46, V_EAST - 0.42,
+                         lambda v: z_roof(v) - 0.46, lambda v: z_roof(v) - 0.39, "ceil_white")
     # South wing flat ceiling over sacristy/rear apse pocket
-    f3.add_box(U_BAY3S - 0.36, U_SOUTH - 0.36, V_SWING + 0.36, V_EAST_IN - 0.36, 11.20, 11.28, "ceil_white")
+    f3.add_box(U_BAY3S - 0.36, U_SOUTH - 0.42, V_SWING + 0.42, V_EAST_IN - 0.42, 11.18, 11.25, "ceil_white")
 
     # (B) SIGNATURE CURVED SLATTED DARK-WALNUT BARREL-VAULT CEILING CANOPY (cc_lutheran_1/2/5!)
     # Dark acoustic plenum backing above the slats (u = -9.6 .. +10.8, v = -3.8 .. +4.45)
@@ -1862,8 +2251,20 @@ def build_interior(col, root_obj, mats):
         z_top_fn=lambda t: min(12.90, z_roof(0.40 + 4.82 * math.sin(-0.72 + 1.54 * t)) - 0.46),
         mkey="wall_cream", segs=26, smooth=False
     )
-    # Recessed stone wall base trim & vertical white return grille on left edge (cc_lutheran_5!)
-    f3.add_box(9.20, 9.48, 4.05, 4.45, z3 + 0.02, z3 + 2.55, "white_gloss")
+    # Recessed louvered white architectural return-air grille & angled PA wall speakers (cc_lutheran_5.jpg!)
+    # Left of apse: dark plenum backing + crisp white outer frame + 26 horizontal louver slats
+    f3.add_box(9.26, 9.48, 4.08, 4.44, z3 + 0.14, z3 + 2.48, "plenum_dark")
+    f3.add_box(9.18, 9.28, 4.02, 4.10, z3 + 0.12, z3 + 2.52, "white_gloss")
+    f3.add_box(9.18, 9.28, 4.42, 4.50, z3 + 0.12, z3 + 2.52, "white_gloss")
+    f3.add_box(9.18, 9.28, 4.10, 4.42, z3 + 0.12, z3 + 0.20, "white_gloss")
+    f3.add_box(9.18, 9.28, 4.10, 4.42, z3 + 2.44, z3 + 2.52, "white_gloss")
+    for gi in range(26):
+        gz = z3 + 0.24 + gi * 0.084
+        f3.add_box(9.20, 9.27, 4.105, 4.415, gz, gz + 0.032, "white_gloss")
+    # Angled trapezoidal cream-white sanctuary PA wall speaker above return grille (left) & matching speaker on West wall (right)!
+    f3.add_box_rot(9.06, 4.26, z3 + 3.02, 0.36, 0.62, 0.38, "cream_fabric", yaw_uv=0.28)
+    f3.add_box_rot(9.14, 4.26, z3 + 3.02, 0.30, 0.56, 0.32, "limestone", yaw_uv=0.28)
+    f3.add_box_rot(5.20, -5.05, z3 + 3.15, 0.62, 0.34, 0.36, "cream_fabric", yaw_uv=-0.22)
 
     # (E) SOARING SUSPENDED WARM HONEY-OAK CROSS ABOVE THE CHANCEL (cc_lutheran_1/2/5!)
     cu_x, cv_x, cz_x = 10.32, 0.25, z3 + 3.65
@@ -1873,35 +2274,50 @@ def build_interior(col, root_obj, mats):
     f3.add_cyl(cu_x, cv_x - 0.48, cz_x + 0.44, 12.80, 0.008, "dark_steel", segs=8)
     f3.add_cyl(cu_x, cv_x + 0.48, cz_x + 0.44, 12.80, 0.008, "dark_steel", segs=8)
 
-    # (F) RAISED CURVED CHANCEL PLATFORM, SPLIT COMMUNION RAILS, ALTAR, PULPIT & CANDLESTICKS!
+    # (F) RAISED CURVED CHANCEL PLATFORM, GROUNDED SPLIT COMMUNION RAILS w/ GREY KNEELERS, ALTAR, PULPIT & CANDLESTICKS!
     z_dais = z3 + 0.20
-    # Curved chancel dais (centered at u=8.2, v=0.4, protruding north toward congregation!)
-    f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=0.05, r_out=3.75,
+    # Curved chancel dais (centered at u=8.90, v=0.40, protruding north toward congregation!)
+    f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=0.05, r_out=3.78,
                            ang0=math.pi - 1.15, ang1=math.pi + 1.15,
-                           z0_fn=z3 + EPS, z_top_fn=z_dais, mkey="carpet_taupe", segs=24)
-    # Split curved dark-walnut communion rails w/ grey padded kneelers (cc_lutheran_5!)
+                           z0_fn=z3 + EPS, z_top_fn=z_dais, mkey="carpet_taupe", segs=26)
+    # Dark-bronze curved bullnose step nosing along dais front arc
+    f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.74, r_out=3.80,
+                           ang0=math.pi - 1.15, ang1=math.pi + 1.15,
+                           z0_fn=z_dais - 0.035, z_top_fn=z_dais + 0.006, mkey="dark_walnut", segs=26)
+    # Split curved dark-walnut communion rails GROUNDED cleanly onto z_dais w/ sturdy end posts & grey padded kneelers (cc_lutheran_5!)
     for a_s, a_e in [(math.pi - 1.05, math.pi - 0.28), (math.pi + 0.28, math.pi + 1.05)]:
-        # Kneeler cushion step at base
-        f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.42, r_out=3.72, ang0=a_s, ang1=a_e,
-                               z0_fn=z3 + 0.01, z_top_fn=z3 + 0.14, mkey="cream_fabric", segs=10)
-        # Top & bottom dark-walnut rail beams
-        f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.26, r_out=3.36, ang0=a_s, ang1=a_e,
-                               z0_fn=z_dais + 0.68, z_top_fn=z_dais + 0.74, mkey="dark_walnut", segs=10)
+        # Curved grey padded kneeler cushions resting directly on front rim of dais (cc_lutheran_5.jpg!)
+        f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.44, r_out=3.74, ang0=a_s, ang1=a_e,
+                               z0_fn=z_dais + 0.004, z_top_fn=z_dais + 0.085, mkey="kneeler_grey", segs=12)
+        f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.46, r_out=3.72, ang0=a_s, ang1=a_e,
+                               z0_fn=z_dais + 0.088, z_top_fn=z_dais + 0.115, mkey="cream_fabric", segs=12)
+        # Wide beveled top & grounded bottom dark-walnut rails
+        f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.24, r_out=3.38, ang0=a_s, ang1=a_e,
+                               z0_fn=z_dais + 0.70, z_top_fn=z_dais + 0.76, mkey="dark_walnut", segs=12)
         f3.add_curved_wall_arc(cu=8.90, cv=0.40, r_in=3.27, r_out=3.35, ang0=a_s, ang1=a_e,
-                               z0_fn=z_dais + 0.08, z_top_fn=z_dais + 0.13, mkey="dark_walnut", segs=10)
-        # Vertical balusters
-        for kb in range(11):
-            ang_b = a_s + (a_e - a_s) * (kb / 10.0)
+                               z0_fn=z_dais + 0.03, z_top_fn=z_dais + 0.09, mkey="dark_walnut", segs=12)
+        # Sturdy square vertical end posts & mid support posts planted directly down into z_dais (ZERO floating!)
+        for ang_p in (a_s, 0.5 * (a_s + a_e), a_e):
+            pu_r = 8.90 + 3.31 * math.cos(ang_p)
+            pv_r = 0.40 + 3.31 * math.sin(ang_p)
+            f3.add_box(pu_r - 0.042, pu_r + 0.042, pv_r - 0.042, pv_r + 0.042, z_dais + 0.002, z_dais + 0.70, "dark_walnut")
+        # 15 closely-spaced vertical walnut balusters matching cc_lutheran_5.jpg!
+        for kb in range(1, 16):
+            ang_b = a_s + (a_e - a_s) * (kb / 16.0)
             bu = 8.90 + 3.31 * math.cos(ang_b)
             bv = 0.40 + 3.31 * math.sin(ang_b)
-            f3.add_box(bu - 0.022, bu + 0.022, bv - 0.022, bv + 0.022, z_dais + 0.135, z_dais + 0.675, "dark_walnut")
+            f3.add_box(bu - 0.018, bu + 0.018, bv - 0.018, bv + 0.018, z_dais + 0.092, z_dais + 0.696, "dark_walnut")
 
-    # Sculpted Honey-Oak Trapezoidal Altar (ulu_communion.jpg!)
+    # Sculpted Honey-Oak Trapezoidal Altar w/ carved front relief medallion & open Bible (cc_lutheran_5 & ulu_communion.jpg!)
     au, av = 8.65, 0.40
     f3.add_box(au - 0.46, au + 0.46, av - 0.88, av + 0.88, z_dais + EPS, z_dais + 0.07, "dark_walnut")  # plinth
     f3.add_box(au - 0.40, au + 0.40, av - 0.80, av + 0.80, z_dais + 0.075, z_dais + 0.94, "honey_oak")  # body
+    # Sculpted carved relief panel & medallion emblem on front (-u) altar face
+    f3.add_box(au - 0.435, au - 0.405, av - 0.58, av + 0.58, z_dais + 0.18, z_dais + 0.84, "maple")
+    f3.add_box(au - 0.455, au - 0.436, av - 0.05, av + 0.05, z_dais + 0.28, z_dais + 0.76, "honey_oak")
+    f3.add_box(au - 0.455, au - 0.436, av - 0.24, av + 0.24, z_dais + 0.54, z_dais + 0.62, "honey_oak")
     f3.add_box(au - 0.54, au + 0.54, av - 1.12, av + 1.12, z_dais + 0.945, z_dais + 1.03, "honey_oak")  # mensa top
-    # Liturgical red altar runner, white fair linen & open Bible!
+    # Liturgical crimson/gold altar paraments, white fair linen & open Bible!
     f3.add_box(au - 0.48, au + 0.48, av - 0.95, av + 0.95, z_dais + 1.035, z_dais + 1.055, "liturgical_red")
     f3.add_box(au - 0.22, au + 0.18, av - 0.28, av + 0.28, z_dais + 1.06, z_dais + 1.12, "white_gloss")
     # Twin tapered honey-oak floor candlesticks flanking altar (ulu_communion.jpg!)
@@ -1913,7 +2329,6 @@ def build_interior(col, root_obj, mats):
     pu_p, pv_p = 8.15, 2.55
     f3.add_box(pu_p - 0.36, pu_p + 0.36, pv_p - 0.44, pv_p + 0.44, z_dais + EPS, z_dais + 1.18, "honey_oak")
     f3.add_box(pu_p - 0.42, pu_p + 0.42, pv_p - 0.50, pv_p + 0.50, z_dais + 1.185, z_dais + 1.26, "honey_oak")
-    # Dark walnut cross on front face (-u) of pulpit + twin crimson stoles
     f3.add_box(pu_p - 0.395, pu_p - 0.365, pv_p - 0.055, pv_p + 0.055, z_dais + 0.18, z_dais + 0.96, "dark_walnut")
     f3.add_box(pu_p - 0.395, pu_p - 0.365, pv_p - 0.28,  pv_p + 0.28,  z_dais + 0.64, z_dais + 0.75, "dark_walnut")
     for sv_s in (pv_p - 0.36, pv_p + 0.36):
@@ -1925,49 +2340,66 @@ def build_interior(col, root_obj, mats):
     f3.add_box(9.17, 9.23, -1.78, -1.32, z_dais + 2.02, z_dais + 2.12, "honey_oak")
 
     # (G) ILLUMINATED BACKLIT STAINED-GLASS ART MURAL WALL ON EAST CHANCEL-LEFT WALL (cc_lutheran_1/2/5!)
-    # Wall enclosing East side of Sanctuary (v = +5.60, u = -3.60 .. +9.20) + dark-walnut baseboard trim!
     f3.add_box(-3.60, 9.20, 5.55, 5.72, z3 + EPS, z_roof(5.6) - 0.44, "wall_cream")
     f3.add_box(-3.60, 9.20, 5.51, 5.545, z3 + EPS, z3 + 0.16, "dark_walnut")
-    # Wide 4.6 m x 2.15 m backlit leaded stained-glass art mural using packed procedural texture (0 external files!)
-    f3.add_box(3.92, 8.68, 5.44, 5.54, z3 + 0.85, z3 + 3.08, "dark_steel")  # Outer frame
-    def _add_art_quad(name, u0, u1, v_face, z0, z1, mat_art):
-        bm_a = bmesh.new()
-        uv_a = bm_a.loops.layers.uv.new("UVMap")
-        vs_a = [
-            bm_a.verts.new(uvz_to_xyz(u0, v_face, z0)),
-            bm_a.verts.new(uvz_to_xyz(u1, v_face, z0)),
-            bm_a.verts.new(uvz_to_xyz(u1, v_face, z1)),
-            bm_a.verts.new(uvz_to_xyz(u0, v_face, z1)),
-        ]
-        fa = bm_a.faces.new(vs_a)
-        for lp, uv_c in zip(fa.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
-            lp[uv_a].uv = uv_c
-        me_a = bpy.data.meshes.new(name)
-        me_a.materials.append(mat_art)
-        bm_a.to_mesh(me_a)
-        bm_a.free()
-        me_a.update()
-        ob_a = bpy.data.objects.new(name, me_a)
-        ob_a.parent = root_obj
-        col.objects.link(ob_a)
-    _add_art_quad("ULu_Sanctuary_StainedGlass_Mural", 3.98, 8.62, 5.432, z3 + 0.90, z3 + 3.02, mats["art_stained_glass"])
-    # 3 Spotlit Carved Honey-Oak Relief Plaques along East nave wall (cc_lutheran_2!) w/ carved cross reliefs!
-    for pu_pl in (-2.2, 0.2, 2.5):
-        f3.add_box(pu_pl - 0.44, pu_pl + 0.44, 5.48, 5.54, z3 + 1.25, z3 + 2.50, "honey_oak")
-        f3.add_box(pu_pl - 0.36, pu_pl + 0.36, 5.45, 5.475, z3 + 1.33, z3 + 2.42, "maple")
-        f3.add_box(pu_pl - 0.04, pu_pl + 0.04, 5.425, 5.448, z3 + 1.50, z3 + 2.25, "honey_oak")
-        f3.add_box(pu_pl - 0.22, pu_pl + 0.22, 5.425, 5.448, z3 + 1.92, z3 + 2.00, "honey_oak")
+    f3.add_box(3.92, 8.68, 5.44, 5.54, z3 + 0.85, z3 + 3.08, "dark_steel")  # Outer lightbox frame
+    _add_uv_quad_v(col, root_obj, "ULu_Sanctuary_StainedGlass_Mural", 3.98, 8.62, 5.428, z3 + 0.90, z3 + 3.02,
+                   mats["art_stained_glass"], face_neg_v=True)
+    # 3 Distinct Sculpted Honey-Oak Liturgical Relief Plaques w/ warm gallery accent downlights (cc_lutheran_2!)
+    for idx_pl, pu_pl in enumerate((-2.2, 0.2, 2.5)):
+        # Multi-tiered beveled frame (dark walnut outer + honey oak bevel + maple panel)
+        f3.add_box(pu_pl - 0.48, pu_pl + 0.48, 5.49, 5.54, z3 + 1.22, z3 + 2.54, "dark_walnut")
+        f3.add_box(pu_pl - 0.43, pu_pl + 0.43, 5.465, 5.488, z3 + 1.27, z3 + 2.49, "honey_oak")
+        f3.add_box(pu_pl - 0.36, pu_pl + 0.36, 5.445, 5.464, z3 + 1.34, z3 + 2.42, "maple")
+        # Warm brass/LED gallery picture accent light above each plaque!
+        f3.add_box(pu_pl - 0.26, pu_pl + 0.26, 5.36, 5.49, z3 + 2.66, z3 + 2.72, "dark_steel")
+        f3.add_box(pu_pl - 0.22, pu_pl + 0.22, 5.37, 5.44, z3 + 2.635, z3 + 2.658, "led_warm")
+        if idx_pl == 0:
+            # Plaque 1: Luther Rose sculpted relief (medallion ring + heart + center cross)
+            f3.add_box(pu_pl - 0.26, pu_pl + 0.26, 5.425, 5.444, z3 + 1.62, z3 + 2.14, "honey_oak")
+            f3.add_box(pu_pl - 0.16, pu_pl + 0.16, 5.405, 5.424, z3 + 1.72, z3 + 2.04, "liturgical_red")
+            f3.add_box(pu_pl - 0.03, pu_pl + 0.03, 5.388, 5.404, z3 + 1.74, z3 + 2.02, "dark_walnut")
+            f3.add_box(pu_pl - 0.11, pu_pl + 0.11, 5.388, 5.404, z3 + 1.87, z3 + 1.93, "dark_walnut")
+        elif idx_pl == 1:
+            # Plaque 2: Carved Latin Cross w/ radiating sunburst beams
+            f3.add_box(pu_pl - 0.045, pu_pl + 0.045, 5.41, 5.442, z3 + 1.46, z3 + 2.30, "dark_walnut")
+            f3.add_box(pu_pl - 0.24,  pu_pl + 0.24,  5.41, 5.442, z3 + 1.94, z3 + 2.03, "dark_walnut")
+            f3.add_beam_uvz((pu_pl - 0.22, 5.43, z3 + 1.62), (pu_pl + 0.22, 5.43, z3 + 2.24), 0.03, 0.025, "honey_oak")
+            f3.add_beam_uvz((pu_pl + 0.22, 5.43, z3 + 1.62), (pu_pl - 0.22, 5.43, z3 + 2.24), 0.03, 0.025, "honey_oak")
+        else:
+            # Plaque 3: Chalice, Host & Wheat Sheaf liturgical relief
+            f3.add_box(pu_pl - 0.18, pu_pl + 0.18, 5.415, 5.442, z3 + 1.48, z3 + 1.56, "honey_oak")
+            f3.add_box(pu_pl - 0.04, pu_pl + 0.04, 5.415, 5.442, z3 + 1.56, z3 + 1.84, "honey_oak")
+            f3.add_box(pu_pl - 0.20, pu_pl + 0.20, 5.415, 5.442, z3 + 1.84, z3 + 2.04, "honey_oak")
+            f3.add_box(pu_pl - 0.13, pu_pl + 0.13, 5.405, 5.438, z3 + 2.10, z3 + 2.32, "white_gloss")
     # Dark-walnut Organ Console & Sanctuary Piano at North-East nave (cc_lutheran_2 left!)
     f3.add_box(-6.20, -4.60, 4.10, 5.30, z3 + EPS, z3 + 1.28, "dark_walnut")
-    f3.add_box(-6.05, -4.75, 4.00, 4.15, z3 + 0.72, z3 + 0.80, "white_gloss")  # organ manuals
-    f3.add_box(-5.90, -4.90, 3.25, 3.65, z3 + EPS, z3 + 0.56, "dark_walnut")   # organ bench
+    f3.add_box(-6.05, -4.75, 4.00, 4.15, z3 + 0.72, z3 + 0.80, "white_gloss")
+    f3.add_box(-5.90, -4.90, 3.25, 3.65, z3 + EPS, z3 + 0.56, "dark_walnut")
 
-    # (H) OCTAGONAL CARVED LIMESTONE BAPTISMAL FONT IN NAVE AISLE (cc_lutheran_1 & 2!)
+    # (H) SCULPTED OCTAGONAL CARVED LIMESTONE BAPTISMAL FONT w/ FLUTED PEDESTAL, IHS RELIEF & WATER (cc_lutheran_1 & 2!)
     fu_b, fv_b = -4.20, -1.85
-    f3.add_cyl(fu_b, fv_b, z3 + EPS, z3 + 0.14, 0.42, "limestone", segs=8, smooth=False)
-    f3.add_cyl(fu_b, fv_b, z3 + 0.145, z3 + 0.72, 0.22, "limestone", segs=8, smooth=False)
-    f3.add_cyl(fu_b, fv_b, z3 + 0.725, z3 + 1.04, 0.38, "limestone", segs=8, smooth=False)
-    f3.add_cyl(fu_b, fv_b, z3 + 1.045, z3 + 1.08, 0.24, "stainless", segs=16)  # silver baptismal basin
+    # Multi-stepped molded octagonal plinth
+    f3.add_cyl(fu_b, fv_b, z3 + EPS, z3 + 0.08, 0.46, "limestone", segs=8, smooth=False)
+    f3.add_cyl(fu_b, fv_b, z3 + 0.084, z3 + 0.16, 0.36, "limestone", segs=8, smooth=False)
+    # Fluted octagonal pedestal shaft with 8 vertical carved ribs & neck collar!
+    f3.add_cyl(fu_b, fv_b, z3 + 0.164, z3 + 0.68, 0.20, "limestone", segs=8, smooth=False)
+    for fi in range(8):
+        fa = fi * (math.pi / 4.0)
+        f3.add_cyl(fu_b + 0.205 * math.cos(fa), fv_b + 0.205 * math.sin(fa), z3 + 0.17, z3 + 0.67, 0.024, "limestone", segs=8)
+    f3.add_cyl(fu_b, fv_b, z3 + 0.684, z3 + 0.74, 0.27, "limestone", segs=8, smooth=False)
+    # Beveled octagonal font bowl with carved dark-walnut/bronze IHS cross relief plaques on 4 cardinal faces!
+    f3.add_cone(fu_b, fv_b, z3 + 0.744, z3 + 0.84, 0.28, 0.41, "limestone", segs=8, smooth=False)
+    f3.add_cyl(fu_b, fv_b, z3 + 0.844, z3 + 1.05, 0.41, "limestone", segs=8, smooth=False)
+    for fa in (0.0, math.pi / 2.0, math.pi, 1.5 * math.pi):
+        ru_f = fu_b + 0.39 * math.cos(fa)
+        rv_f = fv_b + 0.39 * math.sin(fa)
+        f3.add_box_rot(ru_f, rv_f, z3 + 0.945, 0.025, 0.16, 0.15, "honey_oak", yaw_uv=fa)
+        f3.add_box_rot(ru_f + 0.015 * math.cos(fa), rv_f + 0.015 * math.sin(fa), z3 + 0.945, 0.012, 0.03, 0.11, "dark_walnut", yaw_uv=fa)
+        f3.add_box_rot(ru_f + 0.015 * math.cos(fa), rv_f + 0.015 * math.sin(fa), z3 + 0.965, 0.012, 0.08, 0.025, "dark_walnut", yaw_uv=fa)
+    # Recessed brushed-stainless baptismal basin + shimmering blue water!
+    f3.add_cyl(fu_b, fv_b, z3 + 1.052, z3 + 1.078, 0.28, "stainless", segs=20)
+    f3.add_cyl(fu_b, fv_b, z3 + 1.079, z3 + 1.088, 0.24, "water_blue", segs=20)
 
     # (I) CURVED/ANGLED ROWS OF DARK-WOOD LINKING SANCTUARY CHAIRS (cc_lutheran_1/2/5!)
     # Center nave block (6 rows x 6 chairs) facing +u toward altar + West wing angled block (5 rows x 4 chairs)
@@ -1995,11 +2427,30 @@ def build_interior(col, root_obj, mats):
     f3.add_sloped_wall_u(-7.68, -7.54,  1.20,  5.54, lambda v: z3 + EPS, lambda v: z_roof(v) - 0.48, "wall_cream")
     f3.add_sloped_wall_u(-7.68, -7.54, -2.00,  0.20, lambda v: z3 + 2.38, lambda v: z_roof(v) - 0.48, "wall_cream")
     f3.add_sloped_wall_u(-7.68, -7.54,  0.20,  1.20, lambda v: z3 + 2.38, lambda v: z_roof(v) - 0.48, "wall_cream")
-    # Welcome table & bulletin display in North Narthex
-    f3.add_box(-10.80, -9.90, -4.50, -1.50, z3 + 0.80, z3 + 0.86, "maple")
-    for lu in (-10.72, -9.98):
-        for lv in (-4.42, -1.58):
-            f3.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, z3 + EPS, z3 + 0.795, "dark_steel")
+    # Enriched North Narthex / Gathering Vestibule (u = -13.6..-7.6): welcome desk, lounge clusters, donor/bulletin wall, fellowship credenza & plants!
+    # Curved/beveled maple Welcome & Greeter Desk w/ guestbook & vase
+    f3.add_box(-10.80, -9.85, -3.20, -0.40, z3 + EPS, z3 + 0.96, "maple")
+    f3.add_box(-10.86, -9.80, -3.26, -0.34, z3 + 0.965, z3 + 1.02, "white_gloss")
+    f3.add_box(-10.45, -10.05, -2.10, -1.50, z3 + 1.025, z3 + 1.06, "book_navy")  # open guestbook
+    # West Narthex Gathering Lounge (woven rug + 2 cream lounge chairs + round maple coffee table!)
+    f3.add_box(-11.40, -8.40, -9.80, -6.20, z3 + 0.008, z3 + 0.018, "rug_woven")
+    add_cafe_lounge_chair(f3, -9.90, -9.05, z3 + 0.02, yaw_uv=math.pi / 2.0, cushion_mat="cream_fabric", width=1.65)
+    add_cafe_lounge_chair(f3, -9.90, -6.85, z3 + 0.02, yaw_uv=-math.pi / 2.0, cushion_mat="mustard", width=0.82)
+    f3.add_cyl(-9.90, -7.95, z3 + 0.02, z3 + 0.44, 0.48, "maple", segs=20)
+    # East Narthex Fellowship Coffee Credenza + Literature/Brochure Rack + Donor Recognition Wall!
+    f3.add_box(-11.20, -8.80, 1.80, 2.55, z3 + EPS, z3 + 0.88, "maple")
+    f3.add_box(-11.24, -8.76, 1.76, 2.59, z3 + 0.885, z3 + 0.93, "white_gloss")
+    for cu_cr in (-10.6, -9.8, -9.2):
+        f3.add_cyl(cu_cr, 2.15, z3 + 0.935, z3 + 1.24, 0.11, "stainless", segs=14)  # coffee carafes
+    # Donor & Ministry Bulletin Wall on North Narthex partition face (-u side of u=-7.68)
+    f3.add_box(-7.75, -7.69, -6.20, -3.20, z3 + 1.15, z3 + 2.35, "dark_walnut")
+    f3.add_box(-7.77, -7.752, -6.10, -3.30, z3 + 1.24, z3 + 2.26, "cream_fabric")
+    for bv_d in (-5.6, -4.7, -3.8):
+        f3.add_box(-7.79, -7.772, bv_d - 0.34, bv_d + 0.34, z3 + 1.48, z3 + 2.04, "honey_oak")
+    # Angled literature/brochure rack & 3 sculpted potted plants in Narthex
+    add_stocked_bookshelf(f3, -13.45, -12.60, -1.80, 0.60, z3, h=1.45, face_neg_v=False)
+    for pu_pl3, pv_pl3 in [(-8.2, -10.1), (-11.6, -5.0), (-8.2, 4.4)]:
+        add_potted_plant(f3, pu_pl3, pv_pl3, z3, scale=1.10)
     # 3F Restrooms along East rear wing south of elevator (u = -3.80..+1.80, v = 6.20..11.05)
     add_restroom_suite(f3, -3.80, -1.05, 6.20, 11.05, z3, z3 + 3.10, door_on_west=True)
     add_restroom_suite(f3, -0.95,  1.80, 6.20, 11.05, z3, z3 + 3.10, door_on_west=True)
@@ -2018,11 +2469,11 @@ def build_interior(col, root_obj, mats):
     # -----------------------------------------------------------------------
     z1 = Z_F1
     zc1 = Z_F2 - SLAB_T - 0.05  # 3.51 m ceiling plane
-    # Rich dark walnut hardwood plank floor across entire Fuel Coffee & Student Commons (strictly +8 mm above slab!)
-    f1.add_box(-11.80, -2.85, -10.65, 5.00, z1 + 0.008, z1 + 0.024, "walnut_floor")
-    f1.add_box(-2.85,   4.18,  -7.98, 5.00, z1 + 0.008, z1 + 0.024, "walnut_floor")
-    f1.add_box( 4.18,  10.95,  -5.28, 5.00, z1 + 0.008, z1 + 0.024, "walnut_floor")
-    z1f = z1 + 0.026
+    # Rich dark espresso-walnut hardwood plank floor across Fuel Coffee & Student Commons (strictly +14 mm above slab!)
+    f1.add_box(-11.60, -3.26, -10.62, 4.94, z1 + 0.014, z1 + 0.026, "walnut_floor")
+    f1.add_box(-3.24,   3.78,  -7.94, 4.94, z1 + 0.014, z1 + 0.026, "walnut_floor")
+    f1.add_box( 3.80,  10.88,  -5.24, 4.94, z1 + 0.014, z1 + 0.026, "walnut_floor")
+    z1f = z1 + 0.028
 
     # SIGNATURE EMBOSSED SILVER-TIN CEILING TILE STRIPS + CONICAL WHITE PENDANT SHADES (cc_lutheran_3 & 4!)
     f1.add_box(-10.50, 9.80, -5.20, -1.20, zc1 - 0.048, zc1 - 0.012, "tin_ceiling")
@@ -2072,35 +2523,90 @@ def build_interior(col, root_obj, mats):
         for ang_s in (0.4, 2.5, 4.6):
             add_cafe_bar_stool(f1, tu + 0.76 * math.cos(ang_s), tv + 0.76 * math.sin(ang_s), z1f, high=is_hi)
 
-    # MODERN LINEAR STONE FIREPLACE, BLONDE MANTEL & FLORAL ARTWORK (cc_lutheran_4 center!)
-    # Interior feature wall at v = +4.70 (u = -3.60 .. +1.20)
-    f1.add_box(-3.60, 1.20, 4.68, 4.86, z1 + EPS, zc1, "wall_cream")
+    # MODERN LINEAR STONE FIREPLACE, BLONDE MANTEL, MAPLE DOOR & PAINTERLY FLORAL ARTWORK (cc_lutheran_4 center!)
+    # Interior feature wall at v = +4.70 (u = -3.60 .. +1.20) + maple door on left (-u) matching cc_lutheran_4!
+    f1.add_box(-3.60, 1.20, 4.68, 4.86, z1 + EPS, zc1 - 0.02, "wall_cream")
+    f1.add_box(-3.55, 1.15, 4.64, 4.675, z1f + EPS, z1f + 0.14, "dark_walnut")  # dark walnut baseboard!
+    # Blonde maple door w/ trim frame & brushed handle left of fireplace (cc_lutheran_4!)
+    f1.add_box(-3.48, -2.72, 4.62, 4.675, z1f + EPS, z1f + 2.16, "maple")
+    f1.add_box(-2.86, -2.78, 4.58, 4.62, z1f + 0.98, z1f + 1.04, "stainless")
     # Linear stone hearth & surround
     f1.add_box(-2.55, -0.55, 4.20, 4.67, z1f + EPS, z1f + 0.42, "ledgestone")
     f1.add_box(-2.55, -0.55, 4.20, 4.67, z1f + 0.92, z1f + 1.56, "ledgestone")
     f1.add_box(-2.55, -2.25, 4.20, 4.67, z1f + 0.425, z1f + 0.915, "ledgestone")
     f1.add_box(-0.85, -0.55, 4.20, 4.67, z1f + 0.425, z1f + 0.915, "ledgestone")
-    f1.add_box(-2.24, -0.86, 4.28, 4.66, z1f + 0.43, z1f + 0.91, "dark_steel")  # firebox recess
-    f1.add_box(-2.12, -0.98, 4.34, 4.56, z1f + 0.46, z1f + 0.56, "fire_glow")   # warm ember bed!
-    # Blonde wood mantel & vibrant packed botanical floral canvas painting above (cc_lutheran_4!)
+    f1.add_box(-2.24, -0.86, 4.38, 4.66, z1f + 0.43, z1f + 0.91, "dark_steel")  # deep firebox backing
+    # Bright visible warm orange-amber linear gas flame & glowing glass-ember strip right at firebox front!
+    f1.add_box(-2.16, -0.94, 4.23, 4.37, z1f + 0.45, z1f + 0.56, "fire_glow")
+    for fl_u in (-2.00, -1.78, -1.55, -1.32, -1.10):
+        f1.add_cone(fl_u, 4.30, z1f + 0.565, z1f + 0.72, 0.065, 0.012, "fire_glow", segs=10)
+    # Blonde wood mantel & lush painterly botanical floral canvas painting above (cc_lutheran_4!)
     f1.add_box(-2.65, -0.45, 4.14, 4.67, z1f + 1.565, z1f + 1.66, "maple")
-    f1.add_box(-2.22, -0.88, 4.62, 4.67, z1f + 1.76, z1f + 2.54, "maple")  # slim canvas stretcher frame
-    _add_art_quad("ULu_Cafe_Fireplace_Floral_Art", -2.18, -0.92, 4.612, z1f + 1.79, z1f + 2.51, mats["art_floral"])
-    # Warm glowing ember log strip clearly visible inside firebox
-    f1.add_box(-2.12, -0.98, 4.30, 4.54, z1f + 0.565, z1f + 0.68, "fire_glow")
+    f1.add_box(-2.26, -0.84, 4.62, 4.67, z1f + 1.76, z1f + 2.56, "maple")
+    _add_uv_quad_v(col, root_obj, "ULu_Cafe_Fireplace_Floral_Art", -2.22, -0.88, 4.610, z1f + 1.79, z1f + 2.53,
+                   mats["art_floral"], face_neg_v=True)
 
-    # FUËL COFFEE SERVICE BAR & ESPRESSO COUNTER ON SOUTH-EAST SIDE (cc_lutheran_4 right!)
+    # RICHLY FURNISHED FUËL COFFEE ESPRESSO BAR & PASTRY COUNTER (cc_lutheran_4 right — unmistakably detailed!)
     f1.add_box(4.60, 10.20, 4.90, 5.75, z1f + EPS, z1f + 1.02, "maple")         # front counter cabinetry
-    f1.add_box(4.56, 10.24, 4.82, 5.80, z1f + 1.025, z1f + 1.08, "white_gloss") # bar top
-    f1.add_box(5.20,  6.50, 4.95, 5.65, z1f + 1.085, z1f + 1.62, "glass_int")   # glass pastry case
-    f1.add_box(7.20,  8.30, 5.05, 5.60, z1f + 1.085, z1f + 1.56, "stainless")   # commercial espresso machine!
-    # Back-bar counter & overhead dark-steel pendant beam valance (cc_lutheran_4!)
+    f1.add_box(4.60, 10.20, 4.86, 4.895, z1f + EPS, z1f + 0.12, "dark_steel")   # recessed toe kick
+    # Cabinet door reveals & stainless handles along front of counter
+    for cu_cab in (5.0, 5.9, 6.8, 7.7, 8.6, 9.5):
+        f1.add_box(cu_cab - 0.012, cu_cab + 0.012, 4.885, 4.90, z1f + 0.14, z1f + 0.98, "dark_walnut")
+    f1.add_box(4.56, 10.24, 4.80, 5.80, z1f + 1.025, z1f + 1.08, "white_gloss") # quartz bar top
+    # 1. Curved-glass refrigerated pastry display case w/ 3 shelves & golden pastries (u=4.95..6.35)!
+    f1.add_box(4.95, 6.35, 4.90, 5.66, z1f + 1.085, z1f + 1.24, "stainless")    # chilled base
+    f1.add_box(4.96, 5.01, 4.90, 5.66, z1f + 1.245, z1f + 1.72, "dark_steel")   # left side frame
+    f1.add_box(6.30, 6.35, 4.90, 5.66, z1f + 1.245, z1f + 1.72, "dark_steel")   # right side frame
+    f1.add_box(4.96, 6.35, 4.90, 5.66, z1f + 1.72,  z1f + 1.75, "dark_steel")   # top frame
+    f1.add_box(5.01, 6.30, 4.90, 4.93, z1f + 1.245, z1f + 1.72, "glass_int")    # clear front glass
+    for sh_z in (1.36, 1.54):
+        f1.add_box(5.02, 6.28, 4.98, 5.58, z1f + sh_z, z1f + sh_z + 0.015, "stainless")
+        for pu_pas in (5.20, 5.45, 5.70, 5.95, 6.14):
+            f1.add_cyl(pu_pas, 5.26, z1f + sh_z + 0.018, z1f + sh_z + 0.088, 0.075, "pastry_gold", segs=12)
+    # 2. Prominent 2-Group Commercial Stainless & Matte-Black Espresso Machine (u=6.75..7.85)!
+    f1.add_box(6.75, 7.85, 4.96, 5.62, z1f + 1.085, z1f + 1.18, "dark_steel")   # drip tray & base
+    f1.add_box(6.75, 7.85, 5.12, 5.64, z1f + 1.185, z1f + 1.62, "stainless")    # brushed boiler body
+    f1.add_box(6.75, 6.84, 4.96, 5.64, z1f + 1.185, z1f + 1.65, "dark_steel")   # matte black left cheek
+    f1.add_box(7.76, 7.85, 4.96, 5.64, z1f + 1.185, z1f + 1.65, "dark_steel")   # matte black right cheek
+    for gh_u in (7.05, 7.55):
+        f1.add_cyl(gh_u, 5.04, z1f + 1.34, z1f + 1.48, 0.065, "stainless", segs=14)  # espresso group heads
+        f1.add_cyl(gh_u, 5.02, z1f + 1.24, z1f + 1.34, 0.052, "dark_steel", segs=12) # portafilters
+    for cm_u in (6.94, 7.14, 7.34, 7.54, 7.70):
+        f1.add_cyl(cm_u, 5.38, z1f + 1.625, z1f + 1.72, 0.045, "white_gloss", segs=12)  # ceramic mug warmer stack!
+    # 3. Twin Conical Burr Coffee Grinders w/ Roasted Bean Hoppers (u=8.05..8.65) + POS Register (u=9.05..9.65)!
+    for gr_u in (8.18, 8.50):
+        f1.add_box(gr_u - 0.11, gr_u + 0.11, 5.10, 5.42, z1f + 1.085, z1f + 1.46, "dark_steel")
+        f1.add_cone(gr_u, 5.26, z1f + 1.465, z1f + 1.72, 0.05, 0.11, "coffee_bean", segs=14)
+    f1.add_box(9.05, 9.55, 5.05, 5.45, z1f + 1.085, z1f + 1.18, "dark_steel")   # cash drawer
+    f1.add_box_rot(9.30, 5.25, z1f + 1.38, 0.36, 0.05, 0.26, "dark_steel", yaw_uv=0.0)
+    f1.add_box_rot(9.30, 5.22, z1f + 1.38, 0.32, 0.015, 0.22, "screen", yaw_uv=0.0)  # POS touchscreen
+    # Stacked paper coffee cups & syrup bottles
+    for sy_u, sy_m in [(8.80, "book_red"), (8.88, "book_gold"), (8.96, "fuel_green")]:
+        f1.add_cyl(sy_u, 5.35, z1f + 1.085, z1f + 1.36, 0.032, sy_m, segs=10)
+    for cp_u in (9.75, 9.92):
+        f1.add_cyl(cp_u, 5.25, z1f + 1.085, z1f + 1.44, 0.048, "white_gloss", segs=12)
+    # Back-bar counter, wall-mounted chalkboard FUEL MENU BOARD, floating shelves & pendant beam valance (cc_lutheran_4!)
     f1.add_box(4.60, 10.20, 7.60, 8.30, z1f + EPS, z1f + 0.96, "maple")
     f1.add_box(4.60, 10.20, 7.56, 8.32, z1f + 0.965, z1f + 1.02, "dark_steel")
+    # Back-bar partition wall at v=8.32 so menu board & shelves sit cleanly behind barista zone (visible in probe_05!)
+    f1.add_box(4.55, 10.25, 8.33, 8.46, z1 + EPS, zc1 - 0.02, "wall_cream")
+    f1.add_box(5.60, 9.20, 8.24, 8.325, z1f + 1.62, z1f + 2.86, "dark_walnut")  # Menu board wood frame
+    _add_uv_quad_v(col, root_obj, "ULu_Fuel_Menu_Board_Quad", 5.68, 9.12, 8.232, z1f + 1.68, z1f + 2.80,
+                   mats["art_fuel_menu"], face_neg_v=True)
+    # Floating blonde-maple back-bar display shelf w/ coffee bags & mugs + black dispenser (cc_lutheran_4!)
+    f1.add_box(4.80, 9.90, 7.98, 8.32, z1f + 1.38, z1f + 1.43, "maple")
+    for bg_u in (5.05, 5.35, 5.65, 9.35, 9.65):
+        f1.add_box(bg_u - 0.07, bg_u + 0.07, 8.05, 8.22, z1f + 1.435, z1f + 1.68, "coffee_bean")
+    f1.add_box(4.85, 5.20, 8.15, 8.32, z1f + 1.85, z1f + 2.28, "dark_steel")  # black towel dispenser
     f1.add_box(4.55, 10.25, 5.10, 5.40, zc1 - 0.34, zc1 - 0.22, "dark_steel")   # black overhead beam
     for bp_u in (5.4, 6.8, 8.2, 9.4):
         f1.add_cyl(bp_u, 5.25, zc1 - 0.92, zc1 - 0.34, 0.010, "dark_steel", segs=8)
         f1.add_cyl(bp_u, 5.25, zc1 - 1.16, zc1 - 0.92, 0.042, "led_warm", segs=12)
+    # 1F ACT ceiling HVAC diffusers + potted plants!
+    for du_1, dv_1 in [(-6.5, -0.3), (0.5, -0.3), (6.5, -0.3), (-3.5, 4.2)]:
+        add_ceiling_diffuser(f1, du_1, dv_1, zc1 - 0.01)
+    for pu_p1, pv_p1 in [(-3.3, 4.1), (4.3, 4.8), (-10.8, -8.8)]:
+        add_potted_plant(f1, pu_p1, pv_p1, z1f, scale=1.05)
 
     # 1F North Entry GLAZED Aluminum Vestibule Wall (crisp perimeter mullions + crystal-clear glass + open doorway!)
     f1.add_box(-11.40, -11.30, -7.80, -7.72, z1 + EPS, zc1, "frame")
@@ -2126,69 +2632,103 @@ def build_interior(col, root_obj, mats):
     # 6. LEVEL 2 — CAMPUS MINISTRY STUDENT CENTER, OFFICES & BIBLE STUDY (Z = 3.80..7.45 m)
     # -----------------------------------------------------------------------
     z2 = Z_F2
-    zc2 = Z_F3 - SLAB_T - 0.05  # 7.16 m
-    # Central corridor wall separating East Pastor/Staff Offices (v > 4.6) WITH 3 PUNCHED MAPLE OFFICE DOORWAYS!
+    zc2 = Z_F3 - SLAB_T - 0.065  # 7.145 m (cleanly below ceiling plane!)
+    # Central corridor wall separating East Pastor/Staff Offices (v > 4.6) WITH 3 PUNCHED MAPLE OFFICE DOORWAYS & BASEBOARD!
     f2.add_box(-3.80, 2.25, 4.60, 4.74, z2 + EPS, zc2, "wall_cream")
+    f2.add_box(-3.80, 2.25, 4.57, 4.598, z2 + EPS, z2 + 0.14, "dark_walnut")
     for du0, du1, u_next in [(2.25, 3.20, 5.45), (5.45, 6.40, 8.25), (8.25, 9.20, 10.80)]:
-        f2.add_box(du0, du1, 4.60, 4.74, z2 + 2.16, zc2, "wall_cream")     # door header
-        f2.add_box(du0 + 0.02, du1 - 0.02, 4.63, 4.69, z2 + EPS, z2 + 2.14, "maple")  # maple office door!
-        f2.add_box(du1, u_next, 4.60, 4.74, z2 + EPS, zc2, "wall_cream")   # wall pier to next door
-    # 3 Pastor & Ministry Staff Offices along East windows (u = 2.0..10.8, v = 4.75..11.05)
+        f2.add_box(du0, du1, 4.60, 4.74, z2 + 2.16, zc2, "wall_cream")
+        f2.add_box(du0 + 0.02, du1 - 0.02, 4.63, 4.69, z2 + EPS, z2 + 2.14, "maple")
+        f2.add_box(du1, u_next, 4.60, 4.74, z2 + EPS, zc2, "wall_cream")
+        f2.add_box(du1, u_next, 4.57, 4.598, z2 + EPS, z2 + 0.14, "dark_walnut")
+    # 3 Pastor & Ministry Staff Offices along East windows (u = 2.0..10.8, v = 4.75..11.05) w/ stocked bookshelves!
     for ou_div in (2.00, 5.20, 8.00):
-        f2.add_box(ou_div - 0.06, ou_div + 0.06, 4.75, 11.05, z2 + EPS, zc2, "wall_cream")
+        f2.add_box(ou_div - 0.06, ou_div + 0.06, 4.75, 11.02, z2 + EPS, zc2, "wall_cream")
     for oc_u in (3.60, 6.60, 9.40):
         add_office_desk(f2, oc_u, 8.20, z2, yaw_uv=-math.pi / 2.0, w=1.70, d=0.80)
-        # Tall maple bookshelf on office side wall
-        f2.add_box(oc_u - 1.35, oc_u - 1.00, 6.20, 8.20, z2 + EPS, z2 + 2.10, "maple")
+        add_stocked_bookshelf(f2, oc_u - 1.40, oc_u - 1.02, 6.20, 8.40, z2, h=2.05, face_neg_v=False)
     # 2F Restrooms aligned cleanly above 1F restrooms (plumbing stack!)
-    add_restroom_suite(f2, -3.80, -1.05, 6.20, 11.05, z2, zc2, door_on_west=True)
-    add_restroom_suite(f2, -0.95,  1.80, 6.20, 11.05, z2, zc2, door_on_west=True)
-    # Bible Study Conference Room along Bay 1 West windows (u = -11.4..-3.2, v = -10.5..-3.4)
-    f2.add_box(-3.26, -3.14, -8.00, -3.40, z2 + EPS, zc2, "wall_cream")
-    f2.add_box(-8.60, -5.40, -7.80, -6.20, z2 + 0.72, z2 + 0.78, "maple")  # large conference table
+    add_restroom_suite(f2, -3.80, -1.05, 6.20, 11.02, z2, zc2, door_on_west=True)
+    add_restroom_suite(f2, -0.95,  1.80, 6.20, 11.02, z2, zc2, door_on_west=True)
+
+    # SIGNATURE 2F SUSPENDED WARM-OAK WOOD CEILING BAFFLES (prominently visible in probe_06_f2_student.png!)
+    for bi in range(18):
+        bu_baf = -2.40 + bi * 0.68
+        f2.add_box(bu_baf - 0.028, bu_baf + 0.028, -5.10, 3.80, zc2 - 0.24, zc2 - 0.03, "honey_oak")
+    # 2F Recessed HVAC ceiling diffusers
+    for du_2, dv_2 in [(-7.5, -5.5), (-1.0, -5.5), (5.5, -2.5), (-1.5, 2.2), (6.5, 2.2)]:
+        add_ceiling_diffuser(f2, du_2, dv_2, zc2 - 0.004)
+
+    # Bible Study Conference Room along Bay 1 West windows (u = -11.4..-3.2, v = -10.5..-3.4) + FRAMED WHITEBOARD!
+    f2.add_box(-3.26, -3.14, -7.95, -3.40, z2 + EPS, zc2, "wall_cream")
+    f2.add_box(-3.135, -3.11, -7.90, -3.45, z2 + EPS, z2 + 0.14, "dark_walnut")  # baseboard
+    # Framed magnetic dry-erase whiteboard on BOTH sides of partition wall (visible in probe_06_f2_student.png!)
+    f2.add_box(-3.13, -3.09, -6.95, -4.45, z2 + 1.05, z2 + 2.25, "stainless")
+    f2.add_box(-3.088, -3.072, -6.90, -4.50, z2 + 1.10, z2 + 2.20, "whiteboard")
+    f2.add_box(-3.08, -3.00, -6.85, -4.55, z2 + 1.03, z2 + 1.07, "stainless")  # marker tray
+    f2.add_box(-8.60, -5.40, -7.80, -6.20, z2 + 0.72, z2 + 0.78, "maple")
     for lu in (-8.30, -5.70):
         for lv in (-7.55, -6.45):
             f2.add_box(lu - 0.04, lu + 0.04, lv - 0.04, lv + 0.04, z2 + EPS, z2 + 0.715, "dark_steel")
     for cu_c in (-8.0, -7.0, -6.0):
         add_office_chair(f2, cu_c, -8.35, z2, yaw_uv=math.pi / 2.0)
         add_office_chair(f2, cu_c, -5.65, z2, yaw_uv=-math.pi / 2.0)
-    # Student Study & Small-Group Lounges along Bay 2 & Bay 3 West windows!
-    add_cafe_lounge_chair(f2, 0.80, -5.80, z2, yaw_uv=math.pi / 2.0, cushion_mat="mustard", width=2.00)
-    f2.add_box(0.20, 1.40, -4.60, -3.80, z2 + 0.08, z2 + 0.44, "maple")
-    add_cafe_lounge_chair(f2, 0.80, -3.00, z2, yaw_uv=-math.pi / 2.0, cushion_mat="cream_fabric", width=2.00)
-    # 2F Central Ministry Hub & Student Study Tables (fills North-Center space cleanly!)
+
+    # Student Study & Small-Group Lounges along Bay 2 & Bay 3 West windows WITH WOVEN AREA RUG!
+    f2.add_box(-1.20, 2.80, -6.50, -2.20, z2 + 0.008, z2 + 0.018, "rug_woven")
+    add_cafe_lounge_chair(f2, 0.80, -5.80, z2 + 0.02, yaw_uv=math.pi / 2.0, cushion_mat="mustard", width=2.00)
+    f2.add_box(0.20, 1.40, -4.60, -3.80, z2 + 0.10, z2 + 0.44, "maple")
+    f2.add_box(0.28, 1.32, -4.52, -3.88, z2 + 0.02, z2 + 0.095, "dark_steel")
+    add_cafe_lounge_chair(f2, 0.80, -3.00, z2 + 0.02, yaw_uv=-math.pi / 2.0, cushion_mat="cream_fabric", width=2.00)
+
+    # 2F Central Ministry Hub, Stocked Student Kitchenette Nook & Study Tables w/ Laptops/Monitors!
     add_office_desk(f2, -6.50, 0.60, z2, yaw_uv=0.0, w=2.00, d=0.85)
+    # Stocked 2F Student Kitchenette along East core wall (u = -3.80..-0.60, v = 3.85..4.56): cabinets, sink, microwave, fridge!
+    f2.add_box(-3.75, -1.55, 3.88, 4.55, z2 + EPS, z2 + 0.90, "maple")
+    f2.add_box(-3.78, -1.52, 3.84, 4.56, z2 + 0.905, z2 + 0.95, "white_gloss")
+    f2.add_box(-3.20, -2.55, 3.96, 4.44, z2 + 0.952, z2 + 0.968, "stainless")  # sink basin
+    f2.add_cyl(-2.88, 4.46, z2 + 0.955, z2 + 1.24, 0.018, "stainless", segs=10) # gooseneck faucet
+    f2.add_box(-2.35, -1.75, 4.02, 4.48, z2 + 0.955, z2 + 1.28, "dark_steel")   # countertop microwave
+    f2.add_box(-3.75, -1.55, 4.18, 4.55, z2 + 1.48, z2 + 2.25, "maple")         # upper kitchenette cabinets
+    f2.add_box(-1.45, -0.60, 3.82, 4.55, z2 + EPS, z2 + 1.98, "stainless")      # stainless fridge!
+    # Stocked Campus Ministry Library Bookshelf along 2F East Corridor wall (u = -0.35..+2.10)
+    add_stocked_bookshelf(f2, -0.35, 2.10, 4.12, 4.56, z2, h=2.12, face_neg_v=True)
+
+    # Study tables w/ slim study laptops/monitors + potted plants!
     for su_2 in (-10.5, -2.5):
         f2.add_box(su_2 - 0.90, su_2 + 0.90, -1.60, -0.50, z2 + 0.72, z2 + 0.77, "maple")
         for lu in (su_2 - 0.80, su_2 + 0.80):
             for lv in (-1.50, -0.60):
                 f2.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, z2 + EPS, z2 + 0.715, "dark_steel")
+        # Open laptop on study table
+        f2.add_box(su_2 - 0.22, su_2 + 0.14, -1.18, -0.92, z2 + 0.775, z2 + 0.79, "dark_steel")
+        f2.add_box_rot(su_2 - 0.22, -1.05, z2 + 0.90, 0.015, 0.34, 0.22, "screen", yaw_uv=0.0)
         add_office_chair(f2, su_2 - 0.45, -2.05, z2, yaw_uv=math.pi / 2.0)
         add_office_chair(f2, su_2 + 0.45,  0.00, z2, yaw_uv=-math.pi / 2.0)
-    # Campus Ministry Library Bookshelf along 2F East Corridor wall
-    f2.add_box(-3.20, 0.80, 4.18, 4.58, z2 + EPS, z2 + 2.15, "maple")
-    # Study tables & chairs in Bay 3 + Choir/Music Rehearsal Room in South Wing!
     for tu_s in (6.0, 9.0):
         f2.add_box(tu_s - 0.90, tu_s + 0.90, -3.60, -2.50, z2 + 0.72, z2 + 0.77, "maple")
         for lu in (tu_s - 0.80, tu_s + 0.80):
             for lv in (-3.50, -2.60):
                 f2.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, z2 + EPS, z2 + 0.715, "dark_steel")
+        f2.add_box(tu_s - 0.20, tu_s + 0.16, -3.18, -2.92, z2 + 0.775, z2 + 0.79, "dark_steel")
+        f2.add_box_rot(tu_s - 0.20, -3.05, z2 + 0.90, 0.015, 0.34, 0.22, "screen", yaw_uv=0.0)
         add_office_chair(f2, tu_s - 0.45, -4.05, z2, yaw_uv=math.pi / 2.0)
         add_office_chair(f2, tu_s + 0.45, -2.05, z2, yaw_uv=-math.pi / 2.0)
+    for pu_p2, pv_p2 in [(-2.7, -3.7), (3.6, -4.8), (10.4, 3.8)]:
+        add_potted_plant(f2, pu_p2, pv_p2, z2, scale=1.05)
     # 2F ceiling linear LED troffers
     for lu in (-9.0, -5.0, -1.0, 3.0, 7.0, 10.5):
         for lv in (-5.5, 0.5, 7.5):
             if (lv < -5.0 and lu > 4.0) or (lv > 6.0 and lu < -4.0):
                 continue
-            f2.add_box(lu - 0.70, lu + 0.70, lv - 0.14, lv + 0.14, zc2 - 0.06, zc2 - 0.01, "led_warm")
+            f2.add_box(lu - 0.70, lu + 0.70, lv - 0.14, lv + 0.14, zc2 - 0.055, zc2 - 0.008, "led_warm")
 
     # -----------------------------------------------------------------------
     # 7. BASEMENT — ULu FELLOWSHIP HALL, COMMERCIAL KITCHEN & REC LOUNGE (Z = -2.60..0.00 m)
     # -----------------------------------------------------------------------
     z0 = Z_BASEMENT
-    zc0 = Z_F1 - SLAB_T - 0.05  # -0.29 m
-    # Open Fellowship Dining Hall (West & Center: u = -10.5 .. +9.5, v = -8.0 .. +4.6)
-    # 6 long banquet tables for Sunday "Come Hungry" student fellowship lunches + chairs (100% clear of columns!)
+    zc0 = Z_F1 - SLAB_T - 0.065  # -0.305 m (cleanly below ceiling plane!)
+    # Open Fellowship Dining Hall (West & Center) w/ contoured curved-back bistro dining chairs!
     for bu in (-5.2, -1.8, 1.8, 5.4):
         for bv in (-3.6, 0.8):
             if bv < -3.0 and bu > 4.2:
@@ -2198,30 +2738,53 @@ def build_interior(col, root_obj, mats):
                 for lv in (bv - 0.38, bv + 0.38):
                     f0.add_box(lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, z0 + EPS, z0 + 0.715, "dark_steel")
             for cu_b in (bu - 0.68, bu, bu + 0.68):
-                add_cafe_bar_stool(f0, cu_b, bv - 0.78, z0, high=False)
-                add_cafe_bar_stool(f0, cu_b, bv + 0.78, z0, high=False)
-    # Commercial Fellowship Kitchen on East side (u = 2.0..10.8, v = 5.4..11.05) with serving pass-through!
+                add_cafe_bar_stool(f0, cu_b, bv - 0.78, z0, high=False, yaw_uv=math.pi / 2.0)
+                add_cafe_bar_stool(f0, cu_b, bv + 0.78, z0, high=False, yaw_uv=-math.pi / 2.0)
+    # Detailed Commercial Fellowship Kitchen on East side (u = 2.0..10.8, v = 5.4..11.02) w/ serving pass-through & chafing trays!
     f0.add_box(2.00, 10.80, 5.30, 5.44, z0 + EPS, z0 + 1.02, "wall_cream")
-    f0.add_box(2.00, 10.80, 5.20, 5.65, z0 + 1.025, z0 + 1.08, "stainless")  # serving pass-through counter!
+    f0.add_box(2.00, 10.80, 5.26, 5.298, z0 + EPS, z0 + 0.14, "dark_walnut")    # dark baseboard!
+    f0.add_box(2.00, 10.80, 5.18, 5.66, z0 + 1.025, z0 + 1.08, "stainless")     # serving pass-through counter!
+    for ct_u in (3.0, 4.4, 5.8, 7.2, 8.6):
+        f0.add_box(ct_u - 0.32, ct_u + 0.32, 5.28, 5.56, z0 + 1.085, z0 + 1.24, "stainless")  # stainless buffet chafing trays!
     f0.add_box(2.00, 10.80, 5.30, 5.44, z0 + 2.00, zc0, "wall_cream")
-    # Stainless steel prep island, commercial 6-burner range + exhaust hood, double commercial fridge
+    # Stainless steel prep island w/ undershelf + twin prep sinks + gooseneck faucet
     f0.add_box(3.40, 8.60, 7.10, 8.15, z0 + 0.84, z0 + 0.90, "stainless")
+    f0.add_box(3.52, 8.48, 7.20, 8.05, z0 + 0.24, z0 + 0.27, "stainless")  # lower wire undershelf
     for lu in (3.55, 6.00, 8.45):
         for lv in (7.22, 8.02):
             f0.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, z0 + EPS, z0 + 0.835, "stainless")
-    f0.add_box(4.20, 6.40, 9.95, 10.95, z0 + EPS, z0 + 0.92, "stainless")    # commercial range
+    f0.add_cyl(4.20, 7.62, z0 + 0.905, z0 + 1.26, 0.020, "stainless", segs=10)  # commercial faucet
+    # Commercial 6-burner range w/ cast-iron burner grates, control knobs & stainless exhaust hood
+    f0.add_box(4.20, 6.40, 9.95, 10.95, z0 + EPS, z0 + 0.92, "stainless")
+    for bu_g in (4.55, 5.30, 6.05):
+        for bv_g in (10.22, 10.68):
+            f0.add_box(bu_g - 0.26, bu_g + 0.26, bv_g - 0.18, bv_g + 0.18, z0 + 0.925, z0 + 0.955, "dark_steel")
     f0.add_box(4.10, 6.50, 9.85, 10.95, z0 + 1.85, zc0 - 0.02, "stainless")  # exhaust hood
     f0.add_box(7.40, 9.40, 9.95, 10.95, z0 + EPS, z0 + 2.05, "stainless")    # double reach-in fridge
-    # Student Rec Lounge in South Wing (ping-pong table!)
+    f0.add_box(8.38, 8.42, 9.93, 9.95, z0 + 0.12, z0 + 1.98, "dark_steel")   # fridge parting seam
+    # NW Fellowship Corner: Youth Ministry Credenza, Stocked Bookcase, Bulletin Board & Seating (fills empty NW zone!)
+    add_stocked_bookshelf(f0, -10.80, -8.20, -10.45, -10.02, z0, h=1.85, face_neg_v=False)
+    f0.add_box(-11.20, -8.00, 1.80, 2.50, z0 + EPS, z0 + 0.85, "maple")      # fellowship beverage credenza
+    f0.add_box(-11.24, -7.96, 1.76, 2.54, z0 + 0.855, z0 + 0.90, "white_gloss")
+    # Framed ministry bulletin boards on West & North Basement walls
+    for bu_bd in (-6.8, 0.2):
+        f0.add_box(bu_bd - 1.10, bu_bd + 1.10, 4.92, 4.98, z0 + 1.10, z0 + 2.05, "dark_walnut")
+        f0.add_box(bu_bd - 1.02, bu_bd + 1.02, 4.90, 4.918, z0 + 1.16, z0 + 1.99, "cream_fabric")
+    # Student Rec Lounge in South Wing (ping-pong table + youth sofa + coffee table + wall TV!)
     f0.add_box(11.40, 13.60, -1.60, 1.15, z0 + 0.72, z0 + 0.77, "pp_green")
-    f0.add_box(12.48, 12.52, -1.62, 1.17, z0 + 0.775, z0 + 0.92, "white_gloss")  # ping-pong net
+    f0.add_box(12.48, 12.52, -1.62, 1.17, z0 + 0.775, z0 + 0.92, "white_gloss")
     for lu in (11.65, 13.35):
         for lv in (-1.30, 0.85):
             f0.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, z0 + EPS, z0 + 0.715, "dark_steel")
+    add_cafe_lounge_chair(f0, 11.80, 3.20, z0, yaw_uv=0.0, cushion_mat="mustard", width=1.95)
+    f0.add_box(13.86, 13.94, 2.30, 4.10, z0 + 1.15, z0 + 2.10, "dark_steel")  # wall TV
+    f0.add_box(13.84, 13.86, 2.38, 4.02, z0 + 1.22, z0 + 2.03, "screen")
     # Basement Restrooms aligned cleanly under 1F/2F/3F plumbing stack!
-    add_restroom_suite(f0, -3.80, -1.05, 6.20, 11.05, z0, zc0, door_on_west=True)
-    add_restroom_suite(f0, -0.95,  1.80, 6.20, 11.05, z0, zc0, door_on_west=True)
-    # Basement ceiling linear LEDs
+    add_restroom_suite(f0, -3.80, -1.05, 6.20, 11.02, z0, zc0, door_on_west=True)
+    add_restroom_suite(f0, -0.95,  1.80, 6.20, 11.02, z0, zc0, door_on_west=True)
+    # Basement HVAC ceiling diffusers & linear LEDs!
+    for du_0, dv_0 in [(-6.5, -1.8), (0.0, -1.8), (6.5, -1.8), (5.5, 7.8)]:
+        add_ceiling_diffuser(f0, du_0, dv_0, zc0 - 0.004)
     for lu in (-8.5, -4.5, -0.5, 3.5, 7.5, 12.4):
         for lv in (-4.5, 0.8, 7.8):
             if (lv < -3.5 and lu > 4.0) or (lv > 5.0 and (lu < -4.0 or lu > 10.0)):
