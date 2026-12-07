@@ -1,0 +1,18 @@
+{
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "rank": 12,
+  "agent_conversation_id": "6176010b-89b2-4773-ad59-77df84da53b4",
+  "phase": "research",
+  "current_revision": "r00_baseline",
+  "current_asset_sha256": "c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701",
+  "reviews": [],
+  "best_score": 0.0,
+  "best_interior_score": 0.0,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "updated_at": "2026-12-07T05:35:00Z"
+}
