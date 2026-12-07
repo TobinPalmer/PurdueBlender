@@ -27,15 +27,31 @@ Evidence (see audit/psychological_sciences/second_pass/reference_index.json and 
 Counts, spacings, sill/head heights and rooftop equipment are ESTIMATES scaled from the photos
 (see change_log.md and the opening schedule in research/second_pass/buildings/psychological_sciences/).
 
-r02 (review_r01 findings): base + stem roofs merged into one parapet ring (no double parapet at y=-3.25);
-stem east wall moved to x=-3.06 over its full length and the east vestibule 0.9 m east with it (LiDAR deck
-edge -3.0..-2.75 vs ring -3.8..-3.94; kept inside the 1 m DSM ring tolerance); 4th floor enlarged to the
-LiDAR extents (E 28.6, S -7.6 over the stem, W flush with the west brick at -13.02 as in w001/k7_006);
-penthouse re-fitted (x -7.75..-2.94, y -1.0..7.6); stem roof shaft + small F4 roof unit (LiDAR stacks);
-NW returns precast above F2 (w001); window rows 0.45 m deep with light fins (w004 deep recesses);
-projecting lower precast spandrel with a dark shadow joint over the brick (w004); lanterns raised;
-reflective glass with slight tint/roughness variation; brick less pink; V1 door lettering on the east
-vestibule (estimate); main north door 3 leaves (estimate).
+r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the main-block east face, 2022):
+  * East face MEASURED by a camera solve on hand-read pixels (audit/psychological_sciences/second_pass/tools/
+    measure_events_e.py: least-squares pinhole + k1; free, k1=0 and Z=1.6 variants agree within 0.05 m;
+    audit/psychological_sciences/second_pass/research/events_e_solve*.json): precast skin from z 2.49 over the
+    F1 brick (dark shadow line under it = overhang); two recess rows 4.71-6.45 and 8.87-10.62; six narrow deep
+    windows (0.70 wide, glass 1.50 tall above a sloped light sill) alternating with wide BLANK recessed precast
+    panels (2.09 wide) on a 3.27 m module; vertical panel joints at the mid-piers; one F1 window 0.47 x 1.29 at
+    z 0.98 under the north window; grey utility box; light, almost neutral grey precast and the NE-strip brick
+    colour sampled from the photo (tools/sample_colors.py); light band on top of the 4th floor (seen over the
+    main coping).
+  * North, south and stem-east rows reuse the measured module and row heights with glass in the wide bays
+    (w001 wide + narrow panes, 60/18/6 px of 84 = 0.71/0.21/0.07 = (2.09+0.24)/0.70/0.24 of 3.27 m); F1
+    windows under each narrow window (w004 even slot rhythm; the measured E-face F1 window sits under its
+    narrow window). These faces are ESTIMATES by analogy.
+  * Kept from the first r02 draft: merged base + stem parapet ring; stem east wall at x=-3.06 (LiDAR deck edge,
+    inside the 1 m DSM ring tolerance) with the east vestibule; 4th floor at the LiDAR extents (W -13.02 as in
+    w001/k7_006); penthouse re-fit (x -7.75..-2.94, y -1.0..7.6); stem shaft + F4 roof unit (LiDAR stacks);
+    NW returns precast above the brick (w001); projecting lower spandrel with a dark shadow joint (w004);
+    reflective tinted glass; V1 door lettering on the east vestibule (estimate); main north door 3 leaves
+    (estimate, top kept under the precast).
+  * PEIRCE-P1 (Purdue Events Peirce Hall photo, 2022, registered by the research lead): the stem west face carries the
+    same narrow windows + blank wide recesses over the F1 brick (was windowless brick from s7_001); the 4th floor is
+    brick to a light metal cap (no precast band). The north-face NW corner (w001: partial wide pane + short corner
+    pier) uses the measured east-face corner condition; the south and stem-east faces get blank wide recesses by
+    analogy (estimates). The NE-strip south face slot is removed (plain brick in EVENTS-PSYC-2022).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -73,7 +89,7 @@ if base_sha != BASE_SHA:
     raise SystemExit(f'base asset SHA mismatch: {base_sha}')
 
 # ----------------------------------------------------------------------------- levels (m)
-F2 = 4.06            # top of the F1 brick / F2 floor line (estimate from w004 + LiDAR deck)
+F2 = 4.06            # F2 floor line, used only for the NE-strip stair windows (estimate)
 F3 = 8.13
 DECK = 12.6          # main block + stem roof deck (LiDAR)
 PAR = 0.6            # parapet height above the deck (LiDAR coping 13.0-13.3)
@@ -83,13 +99,24 @@ PH_TOP = 20.0        # penthouse (LiDAR)
 WW_TOP = 4.4         # west wing deck (LiDAR)
 SW_TOP = 4.8         # SW bump (LiDAR parapet 5.3-5.4)
 VEST_TOP = 3.3       # vestibules (LiDAR)
-SLOT = dict(zb=1.25, w=0.6, h=2.3, spacing=3.15)   # F1 slot windows (w004 perspective scaling; estimate)
-RIB_Z = (6.1, 9.6)                                  # window-row sills (w001 scaled to the LiDAR coping)
-RIB_H = 1.55
-RIB = dict(wide=1.80, narrow=0.56, mull=0.22)        # pane rhythm (w001: 60 / 18 / 6 px of an 84 px module = 2.8 m)
-RIB_DEPTH = 0.45     # r02: deep window recesses with fins (w004); estimate
-LAMP_Z = F2 + 0.80   # r02: lantern base height (review_r01: lanterns too low); estimate
+PC_BOT = 2.49        # r02: bottom of the precast skin = top of the F1 brick (measured, EVENTS-PSYC-2022 solve)
+SLOT = dict(zb=1.25, w=0.6, h=2.3, spacing=3.15)   # west wing / SW bump / NE strip slots (w004 scaling; estimate)
+SLOT_PC = dict(zb=0.98, w=0.47, h=1.29)            # r02: F1 windows under the precast (measured, EVENTS east face)
+ROW_Z = (4.71, 8.87)  # r02: recess bottoms of the two window rows (measured; upper via the measured 4.16 m pitch)
+ROW_H = 1.74          # recess height (measured 4.71-6.45 / 8.87-10.62)
+SILL_H = 0.24         # sloped light sill under the glass (measured glass bottoms 4.95 / 9.11)
+BAY = dict(narrow=0.70, wide=2.09, pier=0.24)      # r02: measured east-face module 3.27 m
+WIN_DEPTH = 0.30     # glazed recess depth (estimate)
+REC_DEPTH = 0.15     # blank recess depth (estimate)
+SPAN_PROJ = 0.06     # lower spandrel projection over the brick (shadow line seen; depth estimate)
+LAMP_Z = PC_BOT + 0.25   # lantern base on the precast just above the brick (w004); estimate
 X_STEM_E = -3.06     # r02: stem east wall (LiDAR deck edge; ring is -3.80..-3.94)
+# measured east-face layout, metres from the SE corner (EVENTS-PSYC-2022 solve, mean of 3 variants). The S-end
+# blank recess right edge uses the 0.24 m pier rule (the oblique S end read 1.85, i.e. a 0.03 m pier).
+E_LAYOUT = {'narrow': [(1.88, 2.53), (4.99, 5.71), (8.27, 9.00), (11.64, 12.34), (14.95, 15.63), (18.19, 18.87)],
+            'wide': [(0.50, 1.64), (2.78, 4.76), (5.92, 8.07), (9.23, 11.36), (12.53, 14.68), (15.90, 17.95),
+                     (19.08, 19.72)],
+            'joints': [1.76, 2.66, 4.88, 5.82, 8.20, 9.11, 11.51, 12.45, 14.74, 15.67, 18.02, 18.84]}
 
 # ----------------------------------------------------------------------------- footprint (GIS ring)
 BASE_POLY = [(-12.958, -3.25), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
@@ -147,34 +174,46 @@ for o in kept:
 # ----------------------------------------------------------------------------- materials
 
 
-def mat_panel(name, rgb, pw=3.0, ph=2.03, joint=0.011, var=0.035, rough=0.8):
-    """Buff precast panels: stack-bond joints on metric wall UVs."""
+def mat_precast(name, rgb, var=0.045, rough=0.85):
+    """r02 (EVENTS-PSYC-2022): light exposed-aggregate precast; slow tone variation, fine speckle and bump. No texture
+    joints: the panel joints are geometry at the measured positions."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     p = nt.nodes.get('Principled BSDF')
     p.inputs['Roughness'].default_value = rough
     tc = nt.nodes.new('ShaderNodeTexCoord')
-    bt = nt.nodes.new('ShaderNodeTexBrick')
-    bt.offset = 0.0
-    bt.squash = 1.0
-    bt.inputs['Scale'].default_value = 1.0
-    bt.inputs['Brick Width'].default_value = pw
-    bt.inputs['Row Height'].default_value = ph
-    bt.inputs['Mortar Size'].default_value = joint
-    bt.inputs['Color1'].default_value = (*[min(1.0, c * (1 + var)) for c in rgb], 1)
-    bt.inputs['Color2'].default_value = (*[c * (1 - var) for c in rgb], 1)
-    bt.inputs['Mortar'].default_value = (*[c * 0.62 for c in rgb], 1)
-    nt.links.new(tc.outputs['UV'], bt.inputs['Vector'])
-    nt.links.new(bt.outputs['Color'], p.inputs['Base Color'])
+    coarse = nt.nodes.new('ShaderNodeTexNoise')
+    coarse.inputs['Scale'].default_value = 0.5
+    fine = nt.nodes.new('ShaderNodeTexNoise')
+    fine.inputs['Scale'].default_value = 90.0
+    mad = nt.nodes.new('ShaderNodeMath')
+    mad.operation = 'MULTIPLY_ADD'
+    mad.inputs[1].default_value = 0.35
+    cr = nt.nodes.new('ShaderNodeValToRGB')
+    cr.color_ramp.elements[0].position = 0.45
+    cr.color_ramp.elements[1].position = 0.85
+    cr.color_ramp.elements[0].color = (*[c * (1 - var) for c in rgb], 1)
+    cr.color_ramp.elements[1].color = (*[min(1.0, c * (1 + var)) for c in rgb], 1)
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.12
+    for s in (coarse, fine):
+        nt.links.new(tc.outputs['Object'], s.inputs['Vector'])
+    nt.links.new(fine.outputs['Fac'], mad.inputs[0])
+    nt.links.new(coarse.outputs['Fac'], mad.inputs[2])
+    nt.links.new(mad.outputs['Value'], cr.inputs['Fac'])
+    nt.links.new(cr.outputs['Color'], p.inputs['Base Color'])
+    nt.links.new(fine.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
     m.diffuse_color = (*rgb, 1)
     return m
 
 
 # colours: medians sampled from w004 / w001 (sRGB -> linear), normalised to plausible albedo
-BRICK = (0.20, 0.075, 0.055)       # red-brown (w004 F1 + NE corner, Commons door photos); r02 less pink
+BRICK = (0.19, 0.076, 0.070)       # red-brown; r02: EVENTS-PSYC-2022 NE-strip brick 1 : 0.40 : 0.37 (sample_colors.py)
 MORTAR = (0.40, 0.36, 0.31)        # light mortar
-PRECAST = (0.50, 0.37, 0.26)       # warm buff precast (w001 spandrel 1:0.73:0.53, w004 1:0.73:0.48)
+PRECAST = (0.48, 0.46, 0.42)       # r02: light grey precast (EVENTS-PSYC-2022 ~1 : 1 : 1, overcast) with a slight warm
+                                   # cast kept from w001/w004 (1 : 0.73 : 0.5, older web JPEGs)
 MULLION = (0.62, 0.60, 0.55)       # white/light window mullions (w001)
 M = K.standard_materials(A, brick=BRICK, stone=PRECAST, frame=(0.04, 0.03, 0.022), glass=(0.03, 0.035, 0.04),
                          membrane=(0.40, 0.40, 0.39))
@@ -182,7 +221,8 @@ bt = [n for n in M['brick'].node_tree.nodes if n.bl_idname == 'ShaderNodeTexBric
 bt.inputs['Brick Width'].default_value = 0.203     # modular brick
 bt.inputs['Row Height'].default_value = 0.0677
 bt.inputs['Mortar'].default_value = (*MORTAR, 1)
-A.mats['stone'] = mat_panel('PSYC_SP_Precast', PRECAST)
+A.mats['stone'] = mat_precast('PSYC_SP_Precast', PRECAST)
+A.mats['sealant'] = K.mat_plain('PSYC_SP_PanelJoint', (0.13, 0.125, 0.12), 0.7)
 A.mats['mullion'] = K.mat_plain('PSYC_SP_Mullion', MULLION, 0.45)
 A.mats['reveal'] = K.mat_plain('PSYC_SP_BrickReveal', (0.07, 0.025, 0.018), 0.9)
 A.mats['bronze'] = K.mat_plain('PSYC_SP_Bronze', (0.07, 0.05, 0.032), 0.4, 0.6)
@@ -191,6 +231,7 @@ A.mats['equip'] = K.mat_plain('PSYC_SP_RoofEquipment', (0.36, 0.37, 0.38), 0.5, 
 A.mats['joint'] = K.mat_plain('PSYC_SP_ShadowJoint', (0.022, 0.018, 0.015), 0.9)
 A.mats['vinyl'] = K.mat_plain('PSYC_SP_SignWhite', (0.85, 0.85, 0.83), 0.5)
 A.mats['gold'] = K.mat_plain('PSYC_SP_SignGold', (0.62, 0.42, 0.16), 0.45)
+A.mats['capmetal'] = K.mat_plain('PSYC_SP_MetalCoping', (0.55, 0.55, 0.56), 0.4, 0.5)   # r02: F4 cap (estimate)
 
 
 def mat_glass_var(name, rgb, rough=(0.03, 0.10)):
@@ -217,6 +258,9 @@ def mat_glass_var(name, rgb, rough=(0.03, 0.10)):
     return m
 
 
+_old_glass = A.mats.get('glass')
+if _old_glass is not None:
+    _old_glass.name = _old_glass.name + '_unused'      # replaced below; purged at save (no users)
 A.mats['glass'] = mat_glass_var('PSYC_SP_Glass', (0.040, 0.050, 0.062))
 
 # ----------------------------------------------------------------------------- helpers
@@ -246,48 +290,141 @@ def note(key, k):
     COUNTS[key] = COUNTS.get(key, 0) + k
 
 
-def slots(W, p, q, key, spacing=SLOT['spacing'], margin=1.2, skip=()):
+def slots(W, p, q, key, spacing=SLOT['spacing'], margin=1.2, skip=(), slot=SLOT):
     """F1 slot windows evenly spaced on the edge p-q; skip: (x, y, half-width) keep-clear zones."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     span = L - 2 * margin
-    if span < SLOT['w']:
+    if span < slot['w']:
         return []
     k = max(1, int(round(span / spacing)) + 1)
     pos = [margin + span * j / (k - 1) for j in range(k)] if k > 1 else [L / 2]
     zones = [(u_at(W, i, x, y) - hw, u_at(W, i, x, y) + hw) for x, y, hw in skip]
     pos = [u for u in pos if not any(lo <= u <= hi for lo, hi in zones)]
     for u in pos:
-        W.opening(i, u, SLOT['zb'], SLOT['w'], SLOT['h'], depth=0.2, sill=False, frame_w=0.04)
+        W.opening(i, u, slot['zb'], slot['w'], slot['h'], depth=0.2, sill=False, frame_w=0.04)
     note(key, len(pos))
     return [(a + t * u) for u in pos]
 
 
-def ribbon(W, p, q, key, m0=0.35, m1=0.35, floors=RIB_Z):
-    """Continuous window rows (w001): wide pane, then (mullion, narrow, mullion, wide) repeated, light frames."""
-    i = eidx(W, p, q)
+def xy_at(W, face, u):
+    a, t, n, L = W.edge(eidx(W, *face))
+    q = a + t * u
+    return q.x, q.y
+
+
+def bay_layout(L, m_min=0.6):
+    """Row layout for faces without a measured one: the BAY module centred on the face, narrow windows at both
+    ends and wide bays between. Returns {'narrow': [(u0, u1)], 'wide': [(u0, u1)], 'joints': [u]}."""
+    nw, ww, pr = BAY['narrow'], BAY['wide'], BAY['pier']
+    mod = nw + ww + 2 * pr
+    k = max(0, int((L - nw - 2 * m_min) // mod))
+    u0 = (L - nw - k * mod) / 2
+    narrow = [(u0 + j * mod, u0 + j * mod + nw) for j in range(k + 1)]
+    wide = [(u0 + nw + pr + j * mod, u0 + nw + pr + ww + j * mod) for j in range(k)]
+    joints = [x for a0, a1 in narrow for x in (a0 - pr / 2, a1 + pr / 2) if 0.1 < x < L - 0.1]
+    return {'narrow': narrow, 'wide': wide, 'joints': joints}
+
+
+def module_layout(L, n0, partial=None, lead=False, m_end=0.6):
+    """r02: the BAY module from a given first narrow-window start n0 (u): narrow windows while they fit (m_end from the
+    far end), wide bays between. partial: extra end bay (u0, u1) (measured east-face corner bay; w001 NW corner);
+    lead: add a full wide bay before the first narrow window if it fits."""
+    nw, ww, pr = BAY['narrow'], BAY['wide'], BAY['pier']
+    mod = nw + ww + 2 * pr
+    narrow, a0 = [], n0
+    while a0 + nw <= L - m_end:
+        narrow.append((a0, a0 + nw))
+        a0 += mod
+    wide = [(p[1] + pr, q[0] - pr) for p, q in zip(narrow, narrow[1:])]
+    if lead and n0 - pr - ww >= m_end:
+        wide.insert(0, (n0 - pr - ww, n0 - pr))
+    if partial:
+        wide.append(partial)
+    joints = sorted(x for a, b in narrow for x in (a - pr / 2, b + pr / 2) if 0.1 < x < L - 0.1)
+    return {'narrow': narrow, 'wide': wide, 'joints': joints}
+
+
+def split_layout(lay, breaks):
+    """Cut a layout along a slightly kinked face (consecutive polygon edges) into per-edge layouts; u restarts at each
+    edge. Elements may not straddle a break."""
+    out = []
+    for lo, hi in zip([0.0] + list(breaks), list(breaks) + [1e9]):
+        e = {'narrow': [], 'wide': [], 'joints': [u - lo for u in lay['joints'] if lo + 0.05 < u < hi - 0.05]}
+        for k in ('narrow', 'wide'):
+            for u0, u1 in lay[k]:
+                if lo <= u0 and u1 <= hi:
+                    e[k].append((u0 - lo, u1 - lo))
+                else:
+                    assert u1 <= lo or u0 >= hi, ('layout element straddles an edge break', k, u0, u1, lo, hi)
+        out.append(e)
+    return out
+
+
+def wedge(bm, a, t, n, u0, u1, zb, h, d_back, d_front=0.0):
+    """Sloped sill along a face: z = zb at the front (d_front), rising to zb + h at d_back inside the recess."""
+    def P(u, z, d):
+        q = a + t * u + n * d
+        return bm.verts.new((q.x, q.y, z))
+    s0 = (P(u0, zb, d_front), P(u0, zb, d_back), P(u0, zb + h, d_back))
+    s1 = (P(u1, zb, d_front), P(u1, zb, d_back), P(u1, zb + h, d_back))
+    for f in ((s0[0], s0[2], s0[1]), (s1[0], s1[1], s1[2]), (s0[0], s0[1], s1[1], s1[0]),
+              (s0[1], s0[2], s1[2], s1[1]), (s0[2], s0[0], s1[0], s1[2])):
+        bm.faces.new(f)
+
+
+def glazed(W, i, a, t, n, u0, u1, zb, key):
+    """Deep glazed recess (EVENTS-PSYC-2022): full-height cut, glass above a sloped light sill, dark frame."""
+    W.opening(i, (u0 + u1) / 2, zb, u1 - u0, ROW_H, depth=WIN_DEPTH, sill=False, frame_w=0.05)
+    gd = -WIN_DEPTH + 0.03
+    wedge(W.part('stone'), a, t, n, u0, u1, zb, SILL_H, gd - 0.01)
+    K.bm_box_oriented(W.part('frame'), a, t, n, u0, u1, zb + SILL_H, zb + SILL_H + 0.05, gd - 0.005, gd + 0.05)
+    note(key, 1)
+
+
+def bay_face(Wu, Wf, face, key, layout=None, blank_wide=False, skip=(), m_min=0.6):
+    """r02 window rows (EVENTS-PSYC-2022 east face, camera-solved): narrow deep windows, wide bays (glass, or blank
+    recessed precast with a sloped sill on the east face), vertical panel joints at the mid-piers (sealant), and an
+    F1 window (SLOT_PC) under each narrow window outside the skip zones. Returns the narrow-window centres (u)."""
+    i = eidx(Wu, *face)
+    a, t, n, L = Wu.edge(i)
+    lay = layout or bay_layout(L, m_min)
+    for zb in ROW_Z:
+        for u0, u1 in lay['narrow']:
+            glazed(Wu, i, a, t, n, u0, u1, zb, key + '_narrow')
+        for u0, u1 in lay['wide']:
+            if blank_wide:
+                Wu.opening(i, (u0 + u1) / 2, zb, u1 - u0, ROW_H, depth=REC_DEPTH, sill=False, frame_w=0.02,
+                           glass_mat='stone', frame_mat='stone')
+                wedge(Wu.part('stone'), a, t, n, u0, u1, zb, 0.12, -REC_DEPTH + 0.02)
+                note(key + '_blank', 1)
+            else:
+                glazed(Wu, i, a, t, n, u0, u1, zb, key + '_wide')
+    jt = Wu.part('sealant')
+    for u in lay['joints']:
+        K.bm_box_oriented(jt, a, t, n, u - 0.012, u + 0.012, PC_BOT, ROW_Z[0], SPAN_PROJ - 0.01, SPAN_PROJ + 0.004)
+        K.bm_box_oriented(jt, a, t, n, u - 0.012, u + 0.012, ROW_Z[0], DECK + PAR, -0.01, 0.004)
+    note(key + '_joints', len(lay['joints']))
+    iF = eidx(Wf, *face)
+    zones = [(u_at(Wf, iF, x, y) - hw, u_at(Wf, iF, x, y) + hw) for x, y, hw in skip]
+    cs = [(u0 + u1) / 2 for u0, u1 in lay['narrow']]
+    f1 = [u for u in cs if not any(lo <= u <= hi for lo, hi in zones)]
+    for u in f1:
+        Wf.opening(iF, u, SLOT_PC['zb'], SLOT_PC['w'], SLOT_PC['h'], depth=0.2, sill=False, frame_w=0.04)
+    note(key + '_f1', len(f1))
+    return cs
+
+
+def spandrel(W, face, ext0=0.0, ext1=0.0, proj=SPAN_PROJ):
+    """r02: lower precast spandrel PC_BOT..first row standing proud of the brick (EVENTS-PSYC-2022 shadow line under
+    the precast; w004), dark shadow joint below. ext0/ext1: extension past the face ends given as (p, q)."""
+    i = eidx(W, *face)
     a, t, n, L = W.edge(i)
-    wd, nr, mu = RIB['wide'], RIB['narrow'], RIB['mull']
-    mod = wd + nr + 2 * mu
-    span = L - m0 - m1
-    if span < wd:
-        return
-    k = int((span - wd) // mod)
-    length = wd + k * mod
-    u0 = m0 + (span - length) / 2
-    fr = W.part('mullion')
-    gd = -0.22 + 0.03
-    panes = 0
-    for zb in floors:
-        W.opening(i, u0 + length / 2, zb, length, RIB_H, depth=0.22, sill=False, frame_w=0.08,
-                  frame_mat='mullion')
-        u = u0 + wd
-        for _ in range(k):
-            for c in (u + mu / 2, u + mu + nr + mu / 2):
-                K.bm_box_oriented(fr, a, t, n, c - mu / 2, c + mu / 2, zb, zb + RIB_H, gd - 0.005, gd + 0.07)
-            u += mod
-        panes += 2 * k + 1
-    note(key, panes)
+    if (Vector(a) - Vector(face[0])).length > 0.05:
+        ext0, ext1 = ext1, ext0
+    K.bm_box_oriented(W.part('stone'), a, t, n, -ext0, L + ext1, PC_BOT, ROW_Z[0], -0.02, proj)
+    K.bm_box_oriented(W.part('joint'), a, t, n, -ext0, L + ext1, PC_BOT - 0.04, PC_BOT, -0.02, 0.006)
+    note('spandrel_faces', 1)
 
 
 def brick_face(W, p, q, z0, z1, u0=None, u1=None, bands=True, key='brick_faces'):
@@ -311,60 +448,114 @@ LAMP_BRONZE = bmesh.new()
 LAMP_GLASS = bmesh.new()
 
 
-def lantern(W, p, q, x, y, z):
-    """Bronze wall lantern (w004): wall plate + bracket at the base, tall pale-glass body, cap; base at z."""
+def lantern(W, p, q, x, y, z, d0=0.0):
+    """Bronze wall lantern (w004): wall plate + bracket at the base, tall pale-glass body, cap; base at z.
+    d0: wall-face offset (r02: the lanterns sit on the projecting spandrel)."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     u = u_at(W, i, x, y)
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.07, u + 0.07, z - 0.12, z + 0.16, -0.02, 0.04)   # wall plate
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z - 0.02, z + 0.04, 0.0, 0.30)    # bracket arm
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.10, u + 0.10, z + 0.04, z + 0.10, 0.17, 0.43)   # base
-    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.09, u + 0.09, z + 0.10, z + 0.60, 0.19, 0.41)    # glass body
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.12, u + 0.12, z + 0.60, z + 0.68, 0.16, 0.44)   # cap
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.07, u + 0.07, z - 0.12, z + 0.16, d0 - 0.02, d0 + 0.04)   # wall plate
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z - 0.02, z + 0.04, d0, d0 + 0.30)    # bracket arm
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.10, u + 0.10, z + 0.04, z + 0.10, d0 + 0.17, d0 + 0.43)   # base
+    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.09, u + 0.09, z + 0.10, z + 0.60, d0 + 0.19, d0 + 0.41)    # glass body
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.12, u + 0.12, z + 0.60, z + 0.68, d0 + 0.16, d0 + 0.44)   # cap
     note('wall_lanterns', 1)
+
+
+def door_lettering(V, face, door_y, door_depth=0.15, zb=1.72, size=0.09):
+    """r02, V1 (Commons 2014 door photo): white three-line 'Psychological / Sciences / Building' lettering and a
+    gold slash on the north leaf of the east-vestibule entrance glass. Size and height are ESTIMATES."""
+    from mathutils import Matrix
+    i = eidx(V, *face)
+    a, t, n, L = V.edge(i)
+    u0 = u_at(V, i, face[0][0], door_y) + 0.5 + 0.21     # north leaf spans uc+0.5..uc+1.5 (3 x 1.0 m leaves)
+    d = -door_depth + 0.03 + 0.002
+    t3, n3, z3 = Vector((t.x, t.y, 0.0)), Vector((n.x, n.y, 0.0)), Vector((0.0, 0.0, 1.0))
+    org = Vector((a.x, a.y, 0.0)) + t3 * u0 + n3 * d + z3 * zb
+    m = Matrix.Identity(4)
+    for r in range(3):
+        m[r][0], m[r][1], m[r][2], m[r][3] = t3[r], z3[r], n3[r], org[r]
+    cu = bpy.data.curves.new('PSYC_tmp_sign', 'FONT')
+    cu.body = 'Psychological\nSciences\nBuilding'
+    cu.size = size
+    cu.space_line = 1.15
+    ob = bpy.data.objects.new('PSYC_tmp_sign', cu)
+    A.col.objects.link(ob)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.curves.remove(cu)
+    me.transform(m)
+    me.materials.clear()
+    me.materials.append(A.mat('vinyl'))
+    me.name = 'PSYC_VestE_DoorLettering'
+    so = bpy.data.objects.new('PSYC_VestE_DoorLettering', me)
+    A.col.objects.link(so)
+    so.parent = A.root
+    gb = bmesh.new()
+    s = size / 0.09
+    vs = [gb.verts.new(org + t3 * (uu * s) + z3 * (zz * s)) for uu, zz in
+          ((-0.065, 0.0), (-0.005, 0.0), (-0.09, 0.14), (-0.15, 0.14))]
+    gb.faces.new(vs)
+    A.add_mesh('PSYC_VestE_DoorSlash', gb, [A.mat('gold')])
+    note('door_lettering', 1)
 
 
 # ----------------------------------------------------------------------------- main block (F1 brick, F2-F3 precast)
 N_FACE = ((31.629, 24.039), (-11.376, 24.121))
-S_FACE = ((-3.913, -3.249), (35.357, -3.324))
+S_FACE = ((X_STEM_E, -3.2506), (35.357, -3.324))
 E_FACE = ((35.357, -3.324), (35.395, 16.537))
 W_FACE = ((-12.96, 20.885), (-12.958, -3.25))
 NW_RETURNS = (((-11.376, 24.121), (-11.382, 21.402)), ((-11.382, 21.402), (-12.219, 21.404)),
               ((-12.219, 21.404), (-12.22, 20.883)), ((-12.22, 20.883), (-12.96, 20.885)))
 NE_CORNER_E = ((32.384, 20.761), (32.391, 24.342))
 MAIN_DOOR_X = -8.0          # OSM north main entrance
-B1 = K.Wing(A, 'Base_F1', BASE_POLY, 0.0, F2, 'brick')
-B2 = K.Wing(A, 'Base_Upper', BASE_POLY, F2, DECK, 'stone')
-north_slots = slots(B1, *N_FACE, 'slots_north', skip=[(MAIN_DOOR_X, 24.08, 2.7)])
-slots(B1, *S_FACE, 'slots_south')
-slots(B1, *E_FACE, 'slots_east')
+B1 = K.Wing(A, 'Base_F1', BASE_POLY, 0.0, PC_BOT, 'brick')
+B2 = K.Wing(A, 'Base_Upper', BASE_POLY, PC_BOT, DECK, 'stone')
+# r02 window rows: east face as measured (blank wide recesses), north/south by analogy (glass in the wide bays)
+# the measured east-face corner condition (0.50 m corner pier, partial wide bay, first narrow window 1.88 m from the
+# corner) is what w001 shows at the north-face NW corner; reused at the south-face SE corner (estimate)
+MOD = BAY['narrow'] + BAY['wide'] + 2 * BAY['pier']
+LN = B2.edge(eidx(B2, *N_FACE))[3]
+LS = B2.edge(eidx(B2, *S_FACE))[3]
+N_LAYOUT = module_layout(LN, (LN - 1.88 - BAY['narrow']) % MOD, partial=(LN - 1.64, LN - 0.50))
+S_LAYOUT = module_layout(LS, (LS - 1.88 - BAY['narrow']) % MOD, partial=(LS - 1.64, LS - 0.50), lead=True)
+north_cs = bay_face(B2, B1, N_FACE, 'north', layout=N_LAYOUT, skip=[(MAIN_DOOR_X, 24.08, 2.7)])
+# south (courtyard) face: blank wide recesses like the measured east face and the PEIRCE-P1 stem west face (estimate)
+bay_face(B2, B1, S_FACE, 'south', layout=S_LAYOUT, blank_wide=True)
+bay_face(B2, B1, E_FACE, 'east', layout=E_LAYOUT, blank_wide=True)
 iN = eidx(B1, *N_FACE)
-B1.opening(iN, u_at(B1, iN, MAIN_DOOR_X, 24.08), 0.0, 3.6, 3.0, depth=0.5, door=True, mull=(4, 1),
-           transom=2.35, frame_w=0.07, surround={'mat': 'stone', 'w': 0.25, 'proj': 0.06})
+# main north door (OSM node; 3 leaves, size ESTIMATE): top kept under the precast skin (PC_BOT)
+B1.opening(iN, u_at(B1, iN, MAIN_DOOR_X, 24.08), 0.0, 3.6, 2.4, depth=0.5, door=True, mull=(3, 1),
+           transom=2.13, frame_w=0.07, surround={'mat': 'stone', 'w': 0.08, 'proj': 0.06})
 iE = eidx(B1, *NE_CORNER_E)
-B1.opening(iE, 0.9, 0.0, 1.5, 2.55, depth=0.3, door=True, mull=(2, 1), transom=2.1, frame_w=0.06)
+B1.opening(iE, 0.9, 0.0, 1.5, 2.35, depth=0.3, door=True, mull=(2, 1), transom=2.05, frame_w=0.06)
 note('entrances', 2)
-# recessed bands on the brick NE corner, F1 part (w004 left foreground); split around the NE door
+# recessed band on the brick NE corner, F1 part (w004 left foreground); split around the NE door
 rvb = B1.part('reveal')
 aE, tE, nE, LE = B1.edge(iE)
-for z, spans in ((1.35, ((0.0, 0.08), (1.72, 1.84))), (2.704, ((0.0, 1.84),))):
-    for lo, hi in spans:
-        K.bm_box_oriented(rvb, aE, tE, nE, lo, hi, z, z + 0.05, 0.0, 0.006)
-for f, key in ((N_FACE, 'ribbon_north'), (S_FACE, 'ribbon_south'), (E_FACE, 'ribbon_east')):
-    ribbon(B2, *f, key)
-B2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=[eidx(B2, *f) for f in (N_FACE, S_FACE, E_FACE)])
-# west elevation and NW returns: brick, windowless above the west wing (s7_001)
-brick_face(B2, *W_FACE, WW_TOP, DECK + PAR, bands=False)
-for f in NW_RETURNS:
-    brick_face(B2, *f, F2 - 0.02, DECK + PAR, bands=False)
+for lo, hi in ((0.0, 0.08), (1.72, 1.84)):
+    K.bm_box_oriented(rvb, aE, tE, nE, lo, hi, 1.35, 1.40, 0.0, 0.006)
+# grey utility box on the east F1 brick near the NE corner (EVENTS-PSYC-2022: s 19.31-19.61, z 0.62-0.91)
+aX, tX, nX, LX = B1.edge(eidx(B1, *E_FACE))
+K.bm_box_oriented(B1.part('equip'), aX, tX, nX, 19.31, 19.61, 0.62, 0.91, 0.0, 0.14)
+note('utility_box', 1)
+# projecting lower spandrel + shadow joint; the NW returns are precast above the brick (w001)
+spandrel(B2, N_FACE, SPAN_PROJ, SPAN_PROJ)
+spandrel(B2, S_FACE, 0.0, SPAN_PROJ)
+spandrel(B2, E_FACE, SPAN_PROJ, 0.0)
+for f, e0, e1 in zip(NW_RETURNS, (SPAN_PROJ, 0.0, SPAN_PROJ, 0.0), (0.0, SPAN_PROJ, 0.0, 0.0)):
+    spandrel(B2, f, e0, e1)
+# west elevation: brick, windowless above the west wing (s7_001); the 4th floor covers it above the deck
+brick_face(B2, *W_FACE, WW_TOP, DECK, bands=False)
 # NE corner east face: full-height brick with recessed bands (w004); the pier below covers u > 1.84
-brick_face(B2, *NE_CORNER_E, F2 - 0.02, DECK + PAR, u0=0.0, u1=1.84, bands=True)
-for j in (1, 11):           # two lanterns, ten slot spacings apart, above slots 1 and 11 (w004)
-    if j < len(north_slots):
-        lantern(B2, *N_FACE, north_slots[j].x, north_slots[j].y, F2 + 0.42)
+brick_face(B2, *NE_CORNER_E, PC_BOT - 0.02, DECK + PAR, u0=0.0, u1=1.84, bands=True)
+for j in (1, 11):           # two lanterns, ten bay spacings apart, above F1 windows 1 and 11 (w004)
+    if j < len(north_cs):
+        lantern(B2, *N_FACE, *xy_at(B2, N_FACE, north_cs[j]), LAMP_Z, d0=SPAN_PROJ)
 B1.build()
 B2.build()
-K.flat_roof(A, 'Base', BASE_ROOF, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+# r02: the main-block roof is built once together with the stem (merged parapet ring, see below)
 
 # NE brick corner pier with recessed bands (w004), full height to the coping
 pier = bmesh.new()
@@ -379,29 +570,29 @@ A.add_mesh('PSYC_NE_CornerPier_Reveals', rv, [A.mat('reveal')])
 K.uv_walls(bpy.data.objects['PSYC_NE_CornerPier'])
 
 # ----------------------------------------------------------------------------- stem (3 storeys, link to Peirce)
-ST_E1 = ((-3.938, -16.115), (-3.876, -6.319))
-ST_E2 = ((-3.876, -6.319), (-3.913, -3.249))
-ST_EV = ((-3.796, -21.906), (-3.938, -16.115))
-ST_ES = ((-3.801, -24.345), (-3.796, -21.906))
+ST_E = ((X_STEM_E, -21.906), (X_STEM_E, -3.2506))
+ST_ES = ((X_STEM_E, -24.3465), (X_STEM_E, -21.906))
 ST_W0 = ((-12.958, -3.25), (-12.958, -6.573))
 ST_W1 = ((-12.958, -6.573), (-12.976, -16.098))
 ST_WV = ((-12.976, -16.098), (-13.139, -21.889))
 ST_WS = ((-13.139, -21.889), (-13.144, -24.327))
-S1 = K.Wing(A, 'Stem_F1', STEM_POLY, 0.0, F2, 'brick')
-S2 = K.Wing(A, 'Stem_Upper', STEM_POLY, F2, DECK, 'stone')
-slots(S1, *ST_E1, 'slots_stem_east')
-slots(S1, *ST_E2, 'slots_stem_east', margin=1.0)
-slots(S1, *ST_W1, 'slots_stem_west')
-ribbon(S2, *ST_E1, 'ribbon_stem_east', m1=0.0)
-ribbon(S2, *ST_E2, 'ribbon_stem_east', m0=0.0)
-ribbon(S2, *ST_EV, 'ribbon_stem_east')
-S2.band(F2 - 0.06, 0.26, proj=0.12, mat='stone', edges=[eidx(S2, *f) for f in (ST_E1, ST_E2, ST_EV, ST_ES)])
-brick_face(S2, *ST_W0, WW_TOP, DECK + PAR, bands=False)        # west elevation brick (s7_001; lower confidence)
-for f in (ST_W1, ST_WV, ST_WS):
-    brick_face(S2, *f, F2 - 0.02, DECK + PAR, bands=False)
+S1 = K.Wing(A, 'Stem_F1', STEM_POLY, 0.0, PC_BOT, 'brick')
+S2 = K.Wing(A, 'Stem_Upper', STEM_POLY, PC_BOT, DECK, 'stone')
+# r02: PEIRCE-P1 (2022) shows the stem west face with the east-face vocabulary (narrow windows + blank wide recesses
+# over the F1 brick); the stem east face follows it by analogy (estimate)
+bay_face(S2, S1, ST_E, 'stem_east', blank_wide=True, skip=[(X_STEM_E, -19.01, 3.3)])   # vestibule kept clear
+ST_WEST = (ST_W1, ST_WV, ST_WS)
+LW = [S2.edge(eidx(S2, *f))[3] for f in ST_WEST]
+W_LAYOUTS = split_layout(module_layout(sum(LW), 2.26, partial=(0.50, 2.02)), [LW[0], LW[0] + LW[1]])
+for f, lay in zip(ST_WEST, W_LAYOUTS):
+    bay_face(S2, S1, f, 'stem_west', layout=lay, blank_wide=True, skip=[(-13.0, -18.99, 3.0)])  # vestibule clear
+    spandrel(S2, f)
+spandrel(S2, ST_E)
+spandrel(S2, ST_ES)
+brick_face(S2, *ST_W0, WW_TOP, DECK, bands=False)        # main-block west wall above the west wing: brick (s7_001)
 S1.build()
 S2.build()
-K.flat_roof(A, 'Stem', STEM_POLY, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+K.flat_roof(A, 'Main', MAIN_ROOF, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
 
 # ----------------------------------------------------------------------------- NE strip (brick stair / mechanical mass, 16 m)
 NE_N = ((32.384, 20.761), (38.858, 20.749))
@@ -410,7 +601,7 @@ NE_S = ((38.85, 16.53), (35.395, 16.537))
 N1 = K.Wing(A, 'NE_Strip', NE_POLY, 0.0, NE_TOP, 'brick')
 slots(N1, *NE_N, 'slots_ne', margin=1.0)
 slots(N1, *NE_E, 'slots_ne', margin=1.0)
-slots(N1, *NE_S, 'slots_ne', margin=1.0)
+# r02: no slot on the NE-strip south face (EVENTS-PSYC-2022 shows it plain brick)
 iNN = eidx(N1, *NE_N)
 for zb in (F2 + 1.7, F3 + 1.7):          # two small stair windows (k7_005 cartoon; estimate)
     N1.opening(iNN, N1.edge_len(iNN) / 2, zb, 0.9, 1.5, depth=0.2, sill=True, sill_mat='stone', frame_w=0.05)
@@ -421,7 +612,9 @@ K.flat_roof(A, 'NE', NE_POLY, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick
 # ----------------------------------------------------------------------------- 4th floor + penthouse (brick, windowless)
 W4 = K.Wing(A, 'F4', F4_POLY, DECK, F4_TOP, 'brick')
 W4.build()
-K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.5, coping=0.08, wall_mat='brick', coping_mat='stone', thick=0.3)
+# r02: brick up to a light metal cap (PEIRCE-P1 F4 west/south walls; EVENTS-PSYC-2022 shows only the light cap above
+# the main coping, ~10 px = ~0.35 m at that range); cap height ESTIMATE
+K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.2, coping=0.3, wall_mat='brick', coping_mat='capmetal', thick=0.3)
 WP = K.Wing(A, 'Penthouse', PH_POLY, F4_TOP, PH_TOP, 'brick')
 WP.build()
 K.flat_roof(A, 'Penthouse', PH_POLY, PH_TOP, parapet=0.25, coping=0.06, wall_mat='brick', coping_mat='stone', thick=0.25)
@@ -454,11 +647,13 @@ K.flat_roof(A, 'SWBump', SW_POLY, SW_TOP, parapet=0.47, coping=0.08, wall_mat='s
 for nm, poly, face, door_xy, other in (
         ('VestW', VW_POLY, ((-15.818, -16.092), (-15.829, -21.883)), (-15.82, -18.2),
          (((-15.829, -21.883), (-13.139, -21.889)), ((-12.976, -16.098), (-15.818, -16.092)))),
-        ('VestE', VE_POLY, ((-1.095, -16.12), (-1.106, -21.912)), (-1.10, -18.0),
-         (((-3.938, -16.115), (-1.095, -16.12)), ((-1.106, -21.912), (-3.796, -21.906))))):
+        ('VestE', VE_POLY, ((-0.2, -16.12), (-0.21, -21.912)), (-0.2, -18.0),
+         (((X_STEM_E, -16.115), (-0.2, -16.12)), ((-0.21, -21.912), (X_STEM_E, -21.906))))):
     V = K.Wing(A, nm, poly, 0.0, VEST_TOP, 'brick')
     i = eidx(V, *face)
     V.opening(i, u_at(V, i, *door_xy), 0.0, 3.0, 2.75, depth=0.15, door=True, mull=(3, 1), transom=2.2, frame_w=0.06)
+    if nm == 'VestE':
+        door_lettering(V, face, door_xy[1])
     note('entrances', 1)
     V.band(VEST_TOP - 0.35, 0.35, proj=0.05, mat='stone', edges=[i] + [eidx(V, *f) for f in other])
     V.build()
@@ -469,7 +664,10 @@ if len(LAMP_BRONZE.verts):
     A.add_mesh('PSYC_WallLanterns_Glass', LAMP_GLASS, [A.mat('lamp')])
 
 # ----------------------------------------------------------------------------- rooftop equipment (LiDAR, approximate)
-K.box(A, 'Roof_StemExhaustUnit', [(-9.6, -9.2), (-7.6, -9.2), (-7.6, -7.2), (-9.6, -7.2)], DECK, 16.2, 'equip')
+# r02: brick shaft against the F4 south wall (LiDAR stack, y -9..-8, x -9..-7) replaces the r01 exhaust box
+K.box(A, 'Roof_StemShaft', [(-8.9, -8.9), (-7.1, -8.9), (-7.1, -7.55), (-8.9, -7.55)], DECK, 17.5, 'brick')
+K.box(A, 'Roof_StemShaftCap', [(-8.95, -8.95), (-7.05, -8.95), (-7.05, -7.55), (-8.95, -7.55)], 17.5, 17.58, 'stone')
+K.box(A, 'Roof_F4SmallUnit', [(7.05, 7.05), (7.95, 7.05), (7.95, 8.95), (7.05, 8.95)], F4_TOP, 19.4, 'equip')
 K.box(A, 'Roof_StemAHU', [(-11.6, -11.6), (-6.2, -11.6), (-6.2, -9.4), (-11.6, -9.4)], DECK, 14.0, 'equip')
 K.box(A, 'Roof_F4Unit', [(-7.5, 14.5), (-3.0, 14.5), (-3.0, 17.5), (-7.5, 17.5)], F4_TOP, 18.4, 'equip')
 K.box(A, 'Roof_NorthDuct', [(6.0, 21.6), (9.0, 21.6), (9.0, 22.4), (6.0, 22.4)], DECK, 13.3, 'equip')
@@ -546,7 +744,7 @@ for o in kept:
     if comps and len(bad) == len(comps):
         o.hide_render = True
         o.hide_viewport = True
-        o['psyc_hidden_reason'] = 'r01: every part lies outside the second-pass massing (would show outside)'
+        o['psyc_hidden_reason'] = f'{REV}: every part lies outside the second-pass massing (would show outside)'
         rec['hidden'] = True
         fix['hidden_objects'].append(o.name)
     elif bad:
@@ -560,7 +758,7 @@ for o in kept:
         if not all(inside_any(c) for c in corners):
             o.hide_render = True
             o.hide_viewport = True
-            o['psyc_hidden_reason'] = 'r01: label lies outside the second-pass massing'
+            o['psyc_hidden_reason'] = f'{REV}: label lies outside the second-pass massing'
             fix['fonts_hidden'].append(o.name)
 report['interior_fix'] = fix
 report['facade_counts'] = COUNTS

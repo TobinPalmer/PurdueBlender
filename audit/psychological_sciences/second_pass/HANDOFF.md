@@ -3,19 +3,14 @@
 Agent: Rossen second-pass agent, conversation `0873d7ff-89d4-4212-823e-213a9930e5b8`. Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Mode: **exterior-only** (brief 1.6). Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any compaction).
 
-## Paused 2026-12-07 ~15:15Z (coordinator pause for a laptop restart)
+## Status 2026-12-07 ~18:25Z (r02 in progress, split research mode)
 
-- Stopped right after the **r01 primary review returned: exterior 6.1/10**, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy. Interior presence: partial.
-- Reviewer: `05d51d88-5eb7-464d-9aa0-ba38b9725e35`, finished; no need to resume it.
-- `review_r01/` is complete and committed in the pause commit, and status.json records the review.
-- **No partial outputs.** No Blender job, timer or reviewer is running.
-- **First thing to re-run after the resume:** nothing needs re-running. Start r02:
-  1. Fix the review_r01 findings in the builder: F4 west wall flush with the main-block west face and the corner pier removed; F4 footprint re-fitted to the LiDAR (W/E/S edges about 1 m out, S edge over the stem); stem east wall moved out to x about -1..-2; deeper ribbon reveals with projecting fins; a precast/brick shadow joint; glass reflection; lanterns raised; penthouse shifted east; stem exhaust unit lowered and the small roof unit added; V1 lettering.
-  2. Set REV='r02' and run rev_pipeline.py (command below).
-  3. Then make_comparisons, change_log, status, commit, and a new primary review `review_r02`.
-- Coverage gap (finding 3): look for face-registered photos of the E face, the S courtyard, the stem faces and the west-wing N face.
+- **Split research mode** since 17:38Z (brief 1.7). Research lead `c9682f05-3ba2-43a1-97ac-33c4e6c784e1` (Gemini Pro) owns `research/second_pass/buildings/psychological_sciences/`, `second_pass/sources/` and `second_pass/reference_index.json`. This agent does no primary web research and commits only with `git_sync --paths`. RESEARCH REQUESTS 1-7 were sent ~17:42Z; the lead reported `RESEARCH READY ab440528` (8 gaps) and registered EVENTS-PSYC-2022 (main-block E face) and PEIRCE-P1 (stem W face left of Peirce Hall).
+- r01: exterior 6.1 (`review_r01/`, primary, reviewer `05d51d88-5eb7-464d-9aa0-ba38b9725e35`, finished).
+- r02 builder `modular/buildings/build_psychological_sciences_second_pass.py` (REV='r02'): E face from the EVENTS-PSYC-2022 camera solve (`tools/measure_events_e.py`, `research/events_e_solve*.json`); colours from `tools/sample_colors.py` -> `research/events_colors.json`; N/S corner module layouts; stem W face precast from PEIRCE-P1; F4 metal cap; F4/stem extents from the LiDAR. Matched views `m_events_e`, `m_peirce_p1`, `c_e_windows` added to `tools/render_matched.py`.
+- If interrupted: re-run the r02 build (command below, add `--skip-official --matched-views ...`), then the official views with `--skip-build`, make_comparisons, change_log, status, commit, and a fresh primary review `review_r02`.
 
-## State (2026-12-07 ~12:05Z)
+## State at r01 (2026-12-07 ~12:05Z)
 
 - Phase: **in_review**. Current revision **r01**, SHA-256 `3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28` (289,360 bytes), exact copy `cache/psychological_sciences/assets/r01_3e2648a40998.blend`.
 - r01 is described in `change_log.md`; renders in `r01/` (13 official views), `r01/matched/` (6 matched + 8 close-ups), `r01/comparisons/` (7 reference pairs, 13 before/after vs `baseline_next30/`), `r01/contact_sheet.jpg`.
