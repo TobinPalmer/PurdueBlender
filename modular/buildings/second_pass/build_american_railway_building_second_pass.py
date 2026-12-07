@@ -135,9 +135,11 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         else:
             nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
         ramp = nt.nodes.new("ShaderNodeValToRGB")
-        stops = [(0.0, (0.09, 0.030, 0.022)), (0.20, (0.12, 0.040, 0.028)), (0.21, (0.16, 0.052, 0.031)),
-                 (0.38, (0.19, 0.061, 0.035)), (0.39, (0.26, 0.078, 0.044)), (0.78, (0.31, 0.093, 0.051)),
-                 (0.79, (0.34, 0.108, 0.058)), (1.0, (0.38, 0.120, 0.065))]
+        # r02d: the two dark classes lifted (r02c S05 match read as purple-black checkering; S03 ratios 1.1-1.4)
+        # r02e: chroma eased (r02d S03 lin-ratios photo/render R 1.05-1.17, G 1.16-1.23, B 1.21-1.30): R x1.03, G x1.10, B x1.14
+        stops = [(0.0, (0.134, 0.0473, 0.0365)), (0.20, (0.1545, 0.055, 0.041)), (0.21, (0.1854, 0.0627, 0.0399)),
+                 (0.38, (0.206, 0.0704, 0.0433)), (0.39, (0.2678, 0.0858, 0.0502)), (0.78, (0.3193, 0.1023, 0.0581)),
+                 (0.79, (0.3502, 0.1188, 0.0661)), (1.0, (0.3914, 0.132, 0.0741))]
         els = ramp.color_ramp.elements
         while len(els) < len(stops):
             els.new(0.5)
@@ -148,7 +150,7 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         mx = nt.nodes.new("ShaderNodeMix")
         mx.data_type = "RGBA"
         sock = lambda socks, nm: [s for s in socks if s.name == nm and s.type == "RGBA"][0]
-        sock(mx.inputs, "B").default_value = (0.36, 0.35, 0.33, 1)   # r02: mid-grey mortar (S03/S05; reviewer r01)
+        sock(mx.inputs, "B").default_value = (0.40, 0.39, 0.37, 1)   # r02: mid-grey mortar (S03/S05; reviewer r01)
         nt.links.new(br.outputs["Fac"], mx.inputs[0])
         nt.links.new(ramp.outputs["Color"], sock(mx.inputs, "A"))
         col_socket = sock(mx.outputs, "Result")
@@ -189,10 +191,12 @@ MAT = {
     "brick_v": material("RAIL2 | Brick frieze band vertical bond", (0.2425, 0.0725, 0.04), 0.88, kind="brick", var=0.10, vscale=2.0, rot90=True),
     "shadow": material("RAIL2 | Frieze joint shadow", (0.035, 0.03, 0.025), 0.95),
     "base_dark": material("RAIL2 | Grade line dark", (0.10, 0.095, 0.085), 0.95),
-    "brickA": material("RAIL2 | Brick unit A", (0.32, 0.095, 0.052), 0.85, var=0.08, vscale=40),
-    "brickB": material("RAIL2 | Brick unit B", (0.2425, 0.0725, 0.04), 0.85, var=0.08, vscale=40),
-    "brickC": material("RAIL2 | Brick unit C", (0.165, 0.05, 0.028), 0.85, var=0.08, vscale=40),
-    "mortar": material("RAIL2 | Mortar", (0.36, 0.35, 0.33), 0.95),
+    # r02d: modelled units (soldier/rowlock courses) use the four unit classes of the wall's brick ramp
+    "brickA": material("RAIL2 | Brick unit A", (0.3605, 0.121, 0.0684), 0.85, var=0.08, vscale=40),   # r02e: same chroma easing as the ramp
+    "brickB": material("RAIL2 | Brick unit B", (0.2936, 0.0941, 0.0542), 0.85, var=0.08, vscale=40),
+    "brickC": material("RAIL2 | Brick unit C", (0.1957, 0.0666, 0.0416), 0.85, var=0.08, vscale=40),
+    "brickD": material("RAIL2 | Brick unit D", (0.1442, 0.0512, 0.0388), 0.85, var=0.08, vscale=40),
+    "mortar": material("RAIL2 | Mortar", (0.40, 0.39, 0.37), 0.95),
     "curtain": material("RAIL2 | Curtain sheer white", (0.78, 0.77, 0.74), 0.9),
     "stone": material("RAIL2 | Limestone", (0.70, 0.64, 0.53), 0.75, var=0.06, vscale=6),
     "stone_dark": material("RAIL2 | Limestone incised letter shadow", (0.42, 0.38, 0.31), 0.9),
@@ -207,6 +211,7 @@ MAT = {
     "metal": material("RAIL2 | Metal light grey", (0.55, 0.56, 0.57), 0.40, metal=0.7),
     "grille": material("RAIL2 | Metal dark grille", (0.06, 0.06, 0.06), 0.6, metal=0.5),
     "fence": material("RAIL2 | Fence bronze khaki slats", (0.20, 0.15, 0.09), 0.5, metal=0.3),   # r02: S05 light bronze/khaki
+    "fence_dark": material("RAIL2 | Fence dark bronze pickets", (0.03, 0.03, 0.028), 0.5, metal=0.3),   # r02: NE/NW yard return (S10, S03, S15)
     "mat": material("RAIL2 | Door mat", (0.04, 0.04, 0.04), 0.95),
     "sign": material("RAIL2 | Sign white", (0.85, 0.85, 0.84), 0.5),
 }
@@ -441,16 +446,17 @@ rowlock = MB([MAT["mortar"]])
 
 
 def brick_key():
-    return RNG.choice(("brickA", "brickA", "brickB", "brickB", "brickC"))
+    return RNG.choice(("brickA", "brickB", "brickB", "brickC", "brickD"))
 
 
-def soldier_course(face, u0, u1, z0, h=0.22):
-    soldier.fbox(face, u0, u1, z0, z0 + h, -0.01, 0.002, "mortar")
+def soldier_course(face, u0, u1, z0, h=0.22, mb=None):
+    mb = mb or soldier
+    mb.fbox(face, u0, u1, z0, z0 + h, -0.01, 0.0045, "mortar")   # r02d: near-flush joints (S05 lintels read light-jointed)
     n = max(1, round((u1 - u0) / 0.0715))
     bw = (u1 - u0) / n
     for k in range(n):
         a = u0 + k * bw + 0.0045
-        soldier.fbox(face, a, a + bw - 0.009, z0 + 0.0045, z0 + h - 0.0045, -0.01, 0.006, brick_key())
+        mb.fbox(face, a, a + bw - 0.009, z0 + 0.0045, z0 + h - 0.0045, -0.01, 0.006, brick_key())
 
 
 def rowlock_ring(face, uc, zs, r0, r1, skip_half_angle):
@@ -580,8 +586,16 @@ for k in range(3):
     stone.fbox("SW", TAB[k] + (0.003 if k else 0.0), TAB[k + 1] - (0.003 if k < 2 else 0.0), TZ0, TZ1, -0.01, 0.02, "stone")
 for uj in TAB[1:3]:
     stone.fbox("SW", uj - 0.004, uj + 0.004, TZ0 + 0.002, TZ1 - 0.002, -0.01, 0.012, "stone_dark")   # recessed joint
-for u in (1.91, 6.37):   # date blocks (r02: S03 fit ~0.42 x 0.33, z 5.945-6.275; plain left, "1926" right)
-    stone.fbox("SW", u - 0.21, u + 0.21, 5.945, 6.275, -0.01, 0.02, "stone")
+for u in (1.91, 6.37):   # date blocks (r02: both incised "1926"; 2 stretchers x ~4 courses, centred on the windows; S11/S12 count, 405cde47)
+    stone.fbox("SW", u - 0.205, u + 0.205, 5.96, 6.25, -0.01, 0.02, "stone")
+# tablet margin (r02: S10/S11 ~3.5-4 cm raised flat border on the outer edges, inner panel ~1 cm lower; cut by the joints)
+BM_W, BM_D = 0.038, 0.030
+for k in range(3):
+    a_, b_ = TAB[k] + (0.003 if k else 0.0), TAB[k + 1] - (0.003 if k < 2 else 0.0)
+    stone.fbox("SW", a_, b_, TZ0, TZ0 + BM_W, 0.015, BM_D, "stone")
+    stone.fbox("SW", a_, b_, TZ1 - BM_W, TZ1, 0.015, BM_D, "stone")
+stone.fbox("SW", TAB[0], TAB[0] + BM_W, TZ0 + BM_W, TZ1 - BM_W, 0.015, BM_D, "stone")
+stone.fbox("SW", TAB[3] - BM_W, TAB[3], TZ0 + BM_W, TZ1 - BM_W, 0.015, BM_D, "stone")
 stone_ob = stone.finish("RAILX_Limestone_Trim", uv=True)
 
 # r02 frieze belts on all four faces (S05 corner B dark-line profile: z 6.67-6.68, 7.03-7.04, 7.61, 7.69-7.70, 7.82-7.83;
@@ -604,22 +618,48 @@ for fc, ln in (("SE", L), ("NW", L), ("SW", W), ("NE", W)):
     soldier_course(fc, ua, ub, 7.705, h=0.125)   # rowlock course under the cornice (units ~0.06 x 0.12 on end)
 fb.finish("RAILX_Frieze_Belts", uv=True)
 
-base = MB([MAT["base_dark"]])
+# r02 NW frieze louver (S11 2018 + proof sheet; RESEARCH ANSWER 1, 405cde47): dark bronze 8-blade louver ~0.41 x 0.50 m,
+# z 7.10-7.60, centred over the 6th NW arch (u_NW 13.81 from corner A = 2.05 m from corner D)
+lv = MB([MAT["frame"]])
+LU0, LU1, LZ0, LZ1 = 13.81 - 0.205, 13.81 + 0.205, 7.10, 7.60
+lv.fbox("NW", LU0, LU1, LZ0, LZ1, -0.01, 0.002, "shadow")   # dark recess behind the blades
+lv.fring("NW", [(LU0, LZ0), (LU1, LZ0), (LU1, LZ1), (LU0, LZ1)],
+         [(LU0 + 0.03, LZ0 + 0.03), (LU1 - 0.03, LZ0 + 0.03), (LU1 - 0.03, LZ1 - 0.03), (LU0 + 0.03, LZ1 - 0.03)], -0.005, 0.014, "frame")
+LP = (LZ1 - LZ0 - 0.06) / 8
+for k in range(8):   # blades sloping down and out, section in (d, z), run along u between the jambs
+    zt_ = LZ1 - 0.03 - k * LP - 0.004
+    sec = [(-0.004, zt_), (-0.004, zt_ - 0.006), (0.012, zt_ - 0.046), (0.012, zt_ - 0.040)]
+    lv.prism([F("NW", LU0 + 0.03, z, d) for d, z in sec], [F("NW", LU1 - 0.03, z, d) for d, z in sec], "frame")
+lv.finish("RAILX_NW_Frieze_Louver")
+
+# r02 water table (S10/S11; RESEARCH ANSWER 4, 405cde47; D14): thin concrete foundation edge z 0-0.05 and a soldier
+# course z 0.05-0.26 on all four faces, stopping at the SE storefront and the SW door surround
+base = MB([MAT["concrete"]])
 DOOR1_HALF = 0.49 + 0.29   # half door width + surround jamb
 for fc, ln in (("SE", L), ("NW", L), ("SW", W), ("NE", W)):
-    spans = [(-0.02, ln + 0.02)]
+    e1, e2 = (0.010, 0.006) if fc in ("SE", "NW") else (0.0, 0.0)   # long faces run past the corners
+    spans = [(0.0, ln)]
     if fc == "SE":
-        spans = [(-0.02, 6.62), (9.06, ln + 0.02)]
+        spans = [(0.0, 6.62), (9.06, ln)]
     if fc == "SW":
-        spans = [(-0.02, W / 2 - DOOR1_HALF), (W / 2 + DOOR1_HALF, ln + 0.02)]
-    for a, b in spans:   # r02: thin dark grade line only (S03/S05: brick runs down to the mulch; reviewer r01; D14)
-        base.fbox(fc, a, b, 0.0, 0.05, -0.03, 0.006, "base_dark")
-base_ob = base.finish("RAILX_Base_Strip", uv=True)
+        spans = [(0.0, W / 2 - DOOR1_HALF), (W / 2 + DOOR1_HALF, ln)]
+    for a, b in spans:
+        a0, b0 = (a - e1 if a == 0.0 else a), (b + e1 if b == ln else b)
+        a1, b1 = (a - e2 if a == 0.0 else a), (b + e2 if b == ln else b)
+        base.fbox(fc, a0, b0, 0.0, 0.05, -0.03, 0.010, "concrete")
+        soldier_course(fc, a1, b1, 0.05, h=0.21, mb=base)
+base_ob = base.finish("RAILX_Base_WaterTable", uv=True)
 # SW stoop: low concrete pad, asymmetric as in S03 (from the surround's right edge toward corner D), and doormat
 stp = MB([MAT["concrete"]])
 stp.fbox("SW", 0.70, W / 2 + DOOR1_HALF, 0.0, 0.08, 0.0, 1.50, "concrete")
 stp.fbox("SW", W / 2 - 1.20, W / 2 + 0.49, 0.08, 0.09, 0.06, 0.80, "mat")
 stp.finish("RAILX_SW_Stoop_Mat", uv=True)
+# r02 SE landing pad (S10, S14 ortho; RESEARCH ANSWER 4, 405cde47): concrete ~2.6 m wide centred on the storefront x ~1.7 m
+# deep, dark entrance mat ~1.5 x 0.9 m. Top kept at the threshold (z 0.02): the scene ground is z 0 and nothing goes below it.
+pad = MB([MAT["concrete"]])
+pad.fbox("SE", 7.84 - 1.30, 7.84 + 1.30, 0.0, 0.02, 0.02, 1.70, "concrete")
+pad.fbox("SE", 7.84 - 0.75, 7.84 + 0.75, 0.02, 0.028, 0.05, 0.95, "mat")
+pad.finish("RAILX_SE_Landing_Pad_Mat", uv=True)
 
 frames.finish("RAILX_Window_Door_Frames")
 glass.finish("RAILX_Glazing", shadow=False)
@@ -695,14 +735,15 @@ sx_t = min((TAB[k + 1] - TAB[k] - 0.20) / ext_[k][0] for k in range(3))   # one 
 for k, wd in enumerate(WORDS):
     text_object("RAILX_Tablet_Inscription_%d" % (k + 1), wd, "SW", (TAB[k] + TAB[k + 1]) / 2, (TZ0 + TZ1) / 2, 0.0215, scale=(sx_t, sy_t))
 dw_, dh_ = text_extent("1926")
-dsy = 0.205 / dh_
-dsx = min(dsy, 0.31 / dw_)
-text_object("RAILX_Date_1926", "1926", "SW", 6.37, (5.945 + 6.275) / 2, 0.0215, scale=(dsx, dsy))
+dsy = 0.18 / dh_   # r02: ~62 % of the 0.29 m block (proof sheet, 405cde47)
+dsx = min(dsy, 0.30 / dw_)
+for k, u in enumerate((1.91, 6.37)):   # r02: both blocks carry "1926" (S11 grazing light; S03 glare hid the left one)
+    text_object("RAILX_Date_1926_%s" % ("L", "R")[k], "1926", "SW", u, (5.96 + 6.25) / 2, 0.0215, scale=(dsx, dsy))
 if FONT:
     bpy.data.fonts.remove(FONT)
 LOG["lettering"] = {"font": FONT_PATH or "Blender built-in (no serif system font found)", "words": WORDS, "stone_edges_u": TAB,
                     "text_height": TXT_H, "condense_sx_over_sy": sx_t / sy_t, "word_widths": [sx_t * e[0] for e in ext_],
-                    "date_height": 0.205, "date_width": dsx * dw_}
+                    "date_height": 0.18, "date_width": dsx * dw_}
 
 # ---------------------------------------------------------------- lights, card reader
 fx = MB([MAT["frame"]])
@@ -728,10 +769,13 @@ def gooseneck(face, u, zp, reach=0.34):   # r02 barn light (S05): round wall pla
     for a, b in zip(P[:-1], P[1:]):
         tube(a, b, 0.012, "frame")
     c = F(face, u, 0.0, reach)
-    for z0, r0, z1, r1 in ((0.08, 0.022, 0.12, 0.022), (0.04, 0.07, 0.08, 0.03), (-0.02, 0.13, 0.04, 0.07),
-                           (-0.08, 0.17, -0.02, 0.13), (-0.10, 0.19, -0.08, 0.17)):
+    # r02d: convex dome profile (S03 / S05 shades read as domes, not straight cones): neck, shoulder, dome, rim
+    # r02e: radii x0.79 (r02d S03 matched crop: shades 1.3-1.4x too wide; S10 ~0.30 m across)
+    for z0, r0, z1, r1 in ((0.085, 0.022, 0.12, 0.022), (0.072, 0.059, 0.085, 0.022), (0.045, 0.099, 0.072, 0.059),
+                           (0.010, 0.125, 0.045, 0.099), (-0.035, 0.141, 0.010, 0.125), (-0.080, 0.149, -0.035, 0.141),
+                           (-0.100, 0.150, -0.080, 0.149)):
         fx.cone(c.x, c.y, zp + z0, r0, zp + z1, r1, "frame", nseg=24)
-    fx.cone(c.x, c.y, zp - 0.102, 0.18, zp - 0.1005, 0.18, "sign", nseg=24)   # white shade interior seen from below
+    fx.cone(c.x, c.y, zp - 0.102, 0.142, zp - 0.1005, 0.142, "sign", nseg=24)   # white shade interior seen from below
 
 
 for u in (3.11, 5.41):   # S03 fit: lamps at u 3.07 / 5.37, shade mid z 1.90
@@ -768,9 +812,13 @@ crt.finish("RAILX_SW_Arch_Curtain")
 # ---------------------------------------------------------------- roof, ceiling (glazing support)
 rf = MB([MAT["membrane"]])
 rf.pbox(-L / 2 + T - 0.005, L / 2 - T + 0.005, -W / 2 + T - 0.005, W / 2 - T + 0.005, 9.05, Z_ROOF, "membrane")
-for x in (-1.6, 1.6):
-    rf.cone(x, 0.0, Z_ROOF, 0.11, 9.55, 0.11, "metal", nseg=16)
-    rf.cone(x, 0.0, 9.55, 0.20, 9.61, 0.20, "metal", nseg=16)
+# r02 roof (RESEARCH ANSWER 3, 405cde47: 2023/2025 orthos + 2018 LiDAR): no hatch, no RTUs; two dark pipe vents
+# (dia ~0.22 m, ~0.40 m above the membrane) and a low drain strainer; membrane kept flat at the LiDAR median 9.25
+for vx, vy in ((-2.0075, -0.201), (1.3025, -0.431)):
+    rf.cone(vx, vy, Z_ROOF, 0.16, Z_ROOF + 0.06, 0.13, "grille", nseg=16)   # flashing boot
+    rf.cone(vx, vy, Z_ROOF, 0.11, Z_ROOF + 0.40, 0.11, "grille", nseg=16)
+rf.cone(-6.1875, -0.411, Z_ROOF, 0.12, Z_ROOF + 0.015, 0.12, "grille", nseg=16)   # drain flange
+rf.cone(-6.1875, -0.411, Z_ROOF + 0.015, 0.08, Z_ROOF + 0.06, 0.05, "grille", nseg=16)   # strainer dome
 rf.finish("RAILX_Roof_Membrane_Vents", uv=True)
 cl = MB([MAT["plaster"]])
 cl.pbox(-L / 2 + T - 0.005, L / 2 - T + 0.005, -W / 2 + T - 0.005, W / 2 - T + 0.005, 6.40, 6.45, "plaster")
@@ -778,33 +826,36 @@ cl.finish("RAILX_Upper_Ceiling")
 
 # ---------------------------------------------------------------- equipment yard (estimate)
 yd = MB([MAT["fence"]])
-def fence_run(x0, x1, y, gate=None, h=1.95):   # r02: S05 shows the NE ground window heads above the fence
-    n = int((x1 - x0) / 0.08)
+def fence_run(x0, x1, y, gate=None, h=1.95, key="fence", pw=0.066, pitch=0.08):   # r02: S05 NE ground window heads above the fence
+    n = int((x1 - x0) / pitch)
     for k in range(n):
-        a = x0 + 0.015 + k * 0.08
+        a = x0 + 0.015 + k * pitch
         if gate and abs(a + 0.025 - gate) < 0.02:
             continue
-        yd.pbox(a, a + 0.066, y - 0.012, y + 0.012, 0.06, h, "fence")
+        yd.pbox(a, a + pw, y - 0.012, y + 0.012, 0.06, h, key)
     for z in (0.12, h - 0.10):
-        yd.pbox(x0, x1, y + 0.012, y + 0.05, z, z + 0.06, "fence")
-def fence_run_y(y0, y1, x, h=1.95):
-    n = int((y1 - y0) / 0.08)
+        yd.pbox(x0, x1, y + 0.012, y + 0.05, z, z + 0.06, key)
+def fence_run_y(y0, y1, x, h=1.95, key="fence", pw=0.066, pitch=0.08):
+    n = int((y1 - y0) / pitch)
     for k in range(n):
-        a = y0 + 0.015 + k * 0.08
-        yd.pbox(x - 0.012, x + 0.012, a, a + 0.066, 0.06, h, "fence")
+        a = y0 + 0.015 + k * pitch
+        yd.pbox(x - 0.012, x + 0.012, a, a + pw, 0.06, h, key)
     for z in (0.12, h - 0.10):
-        yd.pbox(x + 0.012, x + 0.05, y0, y1, z, z + 0.06, "fence")
+        yd.pbox(x + 0.012, x + 0.05, y0, y1, z, z + 0.06, key)
 YF = -W / 2 - 0.40
 X0 = L / 2 + 0.05
-fence_run(X0, X0 + 3.65, YF, gate=X0 + 1.85)
+XE = X0 + 3.65
+fence_run(X0, XE, YF, gate=X0 + 1.85)   # SE double gate, tan/khaki slats (S05, S10)
 fence_run_y(YF, -W / 2 - 0.01, X0)
-for x in (X0, X0 + 0.65, X0 + 3.05, X0 + 3.65):
+for x in (X0, X0 + 0.65, X0 + 3.05, XE):
     yd.pbox(x - 0.04, x + 0.04, YF - 0.04, YF + 0.04, 0.0, 2.02, "fence")
 yd.pbox(X0 + 1.20, X0 + 1.50, YF - 0.035, YF - 0.025, 1.15, 1.55, "sign")
 YN = W / 2 - 0.10
-fence_run(X0, L / 2 + 3.67, YN)
-for x in (X0, L / 2 + 1.85, L / 2 + 3.67):
-    yd.pbox(x - 0.04, x + 0.04, YN - 0.04, YN + 0.04, 0.0, 2.02, "fence")
+DK = dict(key="fence_dark", pw=0.025, pitch=0.11)   # r02: NE/NW return, dark bronze pickets (S10 far right, S03, S15; 405cde47)
+fence_run(X0, XE, YN, **DK)
+fence_run_y(YF + 0.05, YN, XE, **DK)   # NE end of the FID 110 enclosure
+for x in (X0, X0 + 1.80, XE):
+    yd.pbox(x - 0.04, x + 0.04, YN - 0.04, YN + 0.04, 0.0, 2.02, "fence_dark")
 yd.pbox(L / 2 + 0.02, L / 2 + 3.30, 0.97, 4.00, 0.0, 0.10, "concrete")
 for y in (3.35, 2.15):
     cx = L / 2 + 1.10

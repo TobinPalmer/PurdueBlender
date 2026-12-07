@@ -196,6 +196,27 @@ def _():
     set_sun(120, 40, 2.4)
 
 
+@view("close_nw_louver")   # r02: NW frieze louver near corner D (S11)
+def _():
+    setup((1500, 1000), 50.0)
+    look(Fw("NW", 12.6, 3.0, 6.0), Fw("NW", 13.81, 7.0, 0.0))
+    set_sun(320, 35, 2.0)
+
+
+@view("close_se_pad_base")   # r02: SE landing pad, storefront and the soldier water table
+def _():
+    setup((1500, 1000), 35.0)
+    look(Fw("SE", 10.6, 1.5, 5.0), Fw("SE", 7.0, 0.6, 0.0))
+    set_sun(150, 40, 2.4)
+
+
+@view("close_roof")   # r02: roof vents and drain from above the SE side
+def _():
+    setup((1500, 1000), 35.0)
+    look(Bw(-2.0, -W / 2 - 7.0, 15.5), Bw(-1.5, 0.0, 9.3))
+    set_sun(200, 50, 2.4)
+
+
 names = list(VIEWS) if opts["--views"] == "all" else opts["--views"].split(",")
 meta = {"engine": "CYCLES", "device": "CPU", "samples": SAMPLES, "scale": SCALE, "views": {}}
 for nm in names:
