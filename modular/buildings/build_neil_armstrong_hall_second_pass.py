@@ -1,4 +1,4 @@
-"""Neil Armstrong Hall of Engineering second-pass exterior rebuild (rank 2, Rossen second pass).
+"""Neil Armstrong Hall of Engineering second-pass rebuild, exterior + interior (r09+, rank 18, Rossen second pass).
 
 Run headless on the saved library, which it edits in place and saves:
     blender -b modular/buildings/neil_armstrong_hall.blend --python modular/buildings/build_neil_armstrong_hall_second_pass.py
@@ -10,7 +10,7 @@ the published floor plan (Sensors 2020 fig. 4) and the photographs indexed in au
 Interior program objects are kept and moved inside the corrected envelope; the Armstrong statue moves to the
 NW atrium entrance. Collection, root and local frame are unchanged. Dimensions are estimates, not survey values.
 """
-import bpy, bmesh, math
+import bpy, bmesh, math, os, sys, importlib
 from mathutils import Vector
 
 COLL = "Asset_neil_armstrong_hall"
@@ -47,7 +47,7 @@ class MB:
     def quad(self, mat, pts):
         self.parts.setdefault(mat, []).append([Vector(p) for p in pts])
 
-    def box(self, mat, origin, ax, ay, sx, sy, z0, z1, skip=()):
+    def box(self, mat, origin, ax, ay, sx, sy, z0, z1, skip=(), fm=None):
         """Box with base corner origin (2D), local axes ax/ay (unit 2D), extents sx, sy, z0..z1."""
         o = Vector((origin[0], origin[1]))
         a = Vector(ax) * sx
@@ -60,7 +60,7 @@ class MB:
                  "f2": [lo[2], lo[3], hi[3], hi[2]], "f3": [lo[3], lo[0], hi[0], hi[3]]}
         for k, f in faces.items():
             if k not in skip:
-                self.quad(mat, f)
+                self.quad(fm.get(k, mat) if fm else mat, f)
 
     def build(self, name, M, parent):
         objs = []
@@ -124,21 +124,30 @@ def seg_frame(A, B):
     return A, t, n, L
 
 
+WINDOWS = []      # every glazed opening built by wall(): (A, t, inw, u0, u1, z0, z1, kind, inset); blinds + checks
+TOP_FLOORS = []   # (outline, holes) of each glass top floor, for its interior ceiling
+
+
 def wall(mb, A, B, z0, z1, thick, openings=(), mat="brick", glass="glass", inset=0.22, frame="bronze",
-         mullions=None, outward=True):
+         mullions=None, outward=True, mat_in=None):
     """Straight wall A->B (outer face on the A-B line, thickness inward).
     openings: list of (u0, u1, zb, zt[, kind]) in metres along the segment."""
     A, t, n, L = seg_frame(A, B)
     inw = -n if outward else n
+    if mat_in is None:   # r09 interior face: painted plaster behind brick / panel / stone walls
+        mat_in = "plaster" if mat in ("brick", "seawolf", "lime") else mat
     for (u0, u1, za, zb) in rect_fill(0, L, z0, z1, [o[:4] for o in openings]):
-        mb.box(mat, A + t * u0, t, inw, u1 - u0, thick, za, zb)
+        mb.box(mat, A + t * u0, t, inw, u1 - u0, thick, za, zb, fm={"f2": mat_in})
     for o in openings:
         u0, u1, za, zb = o[:4]
         kind = o[4] if len(o) > 4 else "win"
         if kind == "void":
             continue
         g = glass if kind != "door" else "glass"
-        mb.box(g, A + t * u0 + inw * inset, t, inw, u1 - u0, 0.04, za, zb)
+        # r09: a single glass sheet (the closed 4 cm glass box doubled every reflection and hid the interior)
+        q0, q1 = A + t * u0 + inw * (inset + 0.02), A + t * u1 + inw * (inset + 0.02)
+        mb.quad(g, [Vector((q0.x, q0.y, za)), Vector((q1.x, q1.y, za)), Vector((q1.x, q1.y, zb)), Vector((q0.x, q0.y, zb))])
+        WINDOWS.append((A.copy(), t.copy(), inw.copy(), u0, u1, za, zb, kind, inset))
         fw = 0.06
         # perimeter frame + mullions sitting just proud of the glass
         p = A + inw * (inset - 0.05)
@@ -175,6 +184,37 @@ def flat_poly(mb, mat, pts, z, flip=False):
     if flip:
         P = P[::-1]
     mb.parts.setdefault(mat, []).append(P)
+
+
+def poly_holes(mb, mat, outer, holes, z, under=None, thick=0.0, edge=None):
+    """Flat polygon with holes at height z (constrained Delaunay + centroid filter, as in build_high_roof); optional
+    underside `thick` below in material `under` and side faces round the holes in material `edge`."""
+    from mathutils.geometry import delaunay_2d_cdt
+    O = [Vector((p[0], p[1])) for p in outer]
+    H = [[Vector((p[0], p[1])) for p in h] for h in holes]
+    verts, edges = [], []
+    for lp in [O] + H:
+        i0 = len(verts)
+        verts.extend(lp)
+        edges.extend((i0 + k, i0 + (k + 1) % len(lp)) for k in range(len(lp)))
+    ov, _, of, _, _, _ = delaunay_2d_cdt(verts, edges, [], 0, 1e-5)
+    for f in of:
+        P = [Vector((ov[q].x, ov[q].y)) for q in f]
+        c = sum(P, Vector((0, 0))) / len(P)
+        if not inside(c, O) or any(inside(c, h) for h in H):
+            continue
+        top = [Vector((p.x, p.y, z)) for p in P]
+        if (top[1] - top[0]).cross(top[2] - top[0]).z < 0:
+            top = top[::-1]
+        mb.parts.setdefault(mat, []).append(top)
+        if under:
+            mb.parts.setdefault(under, []).append([Vector((p.x, p.y, z - thick)) for p in top][::-1])
+    if edge and thick > 0:
+        for h in H:
+            for k in range(len(h)):
+                a, b = h[k], h[(k + 1) % len(h)]
+                mb.quad(edge, [Vector((a.x, a.y, z - thick)), Vector((b.x, b.y, z - thick)), Vector((b.x, b.y, z)),
+                               Vector((a.x, a.y, z))])
 
 
 
@@ -221,6 +261,36 @@ def panel_material():
     return m
 
 
+def glass_material():
+    """r09: glass that both reflects and transmits (Fresnel-weighted mix), so interiors read faintly through the
+    windows as in the daylight photos; tint from the r8 samples (DD_24 ~(98,106,109), rear curtain wall ~(41,84,86))."""
+    m = bpy.data.materials.get("ARMS_SP_Glass") or bpy.data.materials.new("ARMS_SP_Glass")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (0.80, 0.88, 0.88, 1)
+    pb = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    pb.inputs["Base Color"].default_value = (0.30, 0.38, 0.40, 1)
+    pb.inputs["Metallic"].default_value = 1.0
+    pb.inputs["Roughness"].default_value = 0.04
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.2
+    ma = nt.nodes.new("ShaderNodeMath")
+    ma.operation = "MULTIPLY_ADD"
+    ma.inputs[1].default_value = 0.7
+    ma.inputs[2].default_value = 0.25
+    nt.links.new(lw.outputs["Fresnel"], ma.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(ma.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(pb.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.30, 0.38, 0.40, 1)
+    return m
+
+
 def mats():
     """Base colours from audit/neil_armstrong_hall/second_pass/sources/color_samples.json and the
     Reynobond 'Mayflower Red' / 'Sea Wolf' specification (design_facts.json)."""
@@ -231,7 +301,7 @@ def mats():
     M["seawolf"] = principled("ARMS_SP_Sea_Wolf_ACM", (0.36, 0.37, 0.37), rough=0.35, metal=0.5)[0]
     M["white"] = principled("ARMS_SP_White_Overhang", (0.66, 0.66, 0.63), rough=0.45, metal=0.2)[0]
     # lighter, reflective blue-green-grey glazing (DD_24 window sRGB ~(98,106,109), rear curtain wall ~(41,84,86))
-    M["glass"] = principled("ARMS_SP_Glass", (0.17, 0.23, 0.24), rough=0.04, metal=0.55, spec=0.8)[0]
+    M["glass"] = glass_material()
     M["frame"] = principled("ARMS_SP_Mullion_Silver", (0.58, 0.60, 0.61), rough=0.3, metal=0.75)[0]
     M["bronze"] = M["frame"]
     M["roof"] = principled("ARMS_SP_Roof_Membrane", (0.55, 0.56, 0.56), rough=0.85)[0]
@@ -306,6 +376,22 @@ FLOORS = [(1.2, 3.2), (5.2, 7.2), (9.2, 11.2), (13.0, 15.2)]
 RED_Z_BOT = 17.8  # flat underside of the red roof band (it tilts up only at the NW point)
 TOP_IN = 1.0      # wing glass top floors sit this far back; their white cap projects back out flush with the brick
 CURTAIN_X = (-45.8, -22.0)  # south curtain wall with horizontal sun-shade blades (2016_02, user photo 2)
+# r09 storey lines, shared by the exterior and the interior: bar and SE wing slab tops L1 0.05, L2 5.95, L3 11.95;
+# west wing ground floor double height up to its W2 slab (top 8.25); glass top floors W3 at 11.95. Window rows sit
+# between the slabs (the r1-r8 rows and bands were assumptions; see change_log r09).
+L2_Z, L3_Z, W2_Z = 5.95, 11.95, 8.25
+BAR_ROWS = [(1.3, 3.6), (6.8, 9.5), (13.0, 15.4)]
+SE_ROWS = [(1.0, 3.2), (6.3, 9.1)]
+U_W = U_DIAG.normalized()
+V_W = Vector((-U_W.y, U_W.x))
+
+
+def WL(a, b):
+    """West wing local frame (a along the NW/SE faces from the brick S corner, b toward the NW face) -> world XY."""
+    return W_SB + U_W * a + V_W * b
+
+
+WING_STAIR_HOLE = [WL(-0.2, 24.2), WL(3.5, 24.2), WL(3.5, 30.9), WL(-0.2, 30.9)]   # roof / W3 opening over the wing stair
 
 
 def ccw(poly):
@@ -340,11 +426,21 @@ def punched(L, rows, pitch=3.6, pair=True, w=0.95, gap=0.35):
     return ops
 
 
-def bar_bands(mb, A, B):
-    band(mb, A, B, 0.0, 1.0, proj=0.10, ext=0.02)
-    for z in (4.2, 8.2, 12.2):
-        band(mb, A, B, z - 0.12, z + 0.12, proj=0.05, ext=0.02)
-    band(mb, A, B, 15.8, 16.2, proj=0.08, ext=0.02)
+def bar_bands(mb, A, B, base=1.1):
+    """r09: base course, belt courses at the L2 and L3 floor lines, pale coping course at the wall top."""
+    band(mb, A, B, 0.0, base, proj=0.10, ext=0.02)
+    for (za, zb) in ((5.9, 6.1), (12.0, 12.2)):
+        band(mb, A, B, za, zb, proj=0.05, ext=0.02)
+    band(mb, A, B, 16.8, 17.0, proj=0.08, ext=0.02)
+
+
+def transoms(mb, A, t, nn, ops, f=0.72, inset=0.22):
+    """Horizontal transom bar in each punched window (r09)."""
+    for o in ops:
+        if len(o) > 4 or o[3] - o[2] < 1.8:
+            continue
+        zt = o[2] + (o[3] - o[2]) * f
+        mb.box("frame", A + t * o[0] - nn * (inset - 0.05), t, -nn, o[1] - o[0], 0.05, zt, zt + 0.05)
 
 
 def trim(mb, A, t, nn, ops, jambs=False):
@@ -361,7 +457,7 @@ def trim(mb, A, t, nn, ops, jambs=False):
 
 
 BAR_PITCH = 2.2   # punched-window spacing on the main bar's brick facades (rear photo 1)
-NORTH_ROWS = [(0.8, 3.7)] + FLOORS[1:]   # taller ground-floor windows on the Stadium Ave facade (2016_01, drone photo)
+NORTH_ROWS = [(0.8, 3.7)] + BAR_ROWS[1:]   # taller ground-floor windows on the Stadium Ave facade (2016_01, drone photo)
 
 
 def build_bar(mb):
@@ -378,15 +474,13 @@ def build_bar(mb):
             g0, g1 = 0.8, 8.8
             ops = [(g0, g1, 4.0, BAR_H - 0.5, "win"), (g0, g0 + 0.9, 0.4, 3.8, "win"), (g0 + 0.9, g1 - 0.9, 0.0, 3.3, "door"),
                    (g1 - 0.9, g1, 0.4, 3.8, "win")]
-            ops += [(o[0] + 11.0, o[1] + 11.0, o[2], o[3]) for o in punched(L - 12.0, FLOORS[1:3], pitch=6.0, pair=False, w=1.0)]
+            ops += [(o[0] + 11.0, o[1] + 11.0, o[2], o[3]) for o in punched(L - 12.0, BAR_ROWS[1:], pitch=6.0, pair=False, w=1.0)]
             wall(mb, A, B, 0.0, BAR_H, 0.4, ops, mullions=None)
-            for z in [4.0, 8.2, 12.2]:
-                mb.box("frame", A + t * g0 + nn * 0.02, t, -nn, g1 - g0, 0.1, z, z + 0.08)
+            for (za, zb) in ((4.0, 4.08), (5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)):
+                mb.box("frame", A + t * g0 + nn * 0.02, t, -nn, g1 - g0, 0.1, za, zb)
             mb.box("seawolf", A + t * (g0 + 0.6), t, nn, g1 - g0 - 1.2, 2.0, 3.5, 3.9)
-            band(mb, A + t * (g1 + 0.3), B, 0.0, 1.0, proj=0.10, ext=0.02)
-            band(mb, A + t * (g1 + 0.3), B, 8.1, 8.35, proj=0.06, ext=0.02)
-            band(mb, A + t * (g1 + 0.3), B, 12.1, 12.35, proj=0.06, ext=0.02)
-            band(mb, A + t * (g1 + 0.3), B, 15.8, 16.2, proj=0.08, ext=0.02)
+            bar_bands(mb, A + t * (g1 + 0.3), B)
+            transoms(mb, A, t, nn, ops[4:])
             continue
         if nn.y > 0.9:
             gw = NORTH_GLASS  # full-height curtain wall from the entrance corner eastward (Kawneer/AGM photos)
@@ -395,9 +489,10 @@ def build_bar(mb):
             trim(mb, A, t, nn, [o for o in ops if o[2] < 1.0], jambs=True)
             ops.append((L - gw, L - 0.05, 0.4, BAR_H - 0.4, "win"))
             wall(mb, A, B, 0.0, BAR_H, 0.4, ops, mullions=int(gw / 1.6))
-            bar_bands(mb, A, A + t * (L - gw))
-            for z in [4.2, 8.2, 12.2]:
-                mb.box("frame", A + t * (L - gw) + nn * 0.02, t, -nn, gw, 0.12, z, z + 0.1)
+            bar_bands(mb, A, A + t * (L - gw), base=0.75)
+            for (za, zb) in ((2.95, 3.03), (5.7, 6.1), (8.9, 8.98), (11.7, 12.1), (14.85, 14.93)):
+                mb.box("frame", A + t * (L - gw) + nn * 0.02, t, -nn, gw, 0.12, za, zb)
+            transoms(mb, A, t, nn, [o for o in ops if len(o) == 4])
             mb.box("lime", A + t * (L - gw - 0.8) + nn * 0.05, t, nn, 0.8, 1.2, 0.0, BAR_H - 0.5)  # pale pier at the glass end
         elif nn.y < -0.9 and abs(A.y - BAR_S_Y) < 0.1:
             # south face west->east pieces: curtain wall (separate, holds the rear entrance), blank brick return, punched
@@ -410,12 +505,12 @@ def build_bar(mb):
                 LL = (S1 - S0).length
                 if kind == "above_wing":
                     wall(mb, S0, S1, WING_BRICK, BAR_H, 0.4)
-                    band(mb, S0, S1, 15.8, 16.2, proj=0.08, ext=0.02)
+                    band(mb, S0, S1, 16.8, 17.0, proj=0.08, ext=0.02)
                     continue
                 if kind == "dock":
                     # small loading dock: one overhead door and a man door, no windows on the ground floor
                     d0, d1 = LOADING_DOCK_X[0] - x0, LOADING_DOCK_X[1] - x0
-                    ops = [o for o in punched(LL, FLOORS[1:], pitch=BAR_PITCH, pair=False, w=1.0)]
+                    ops = [o for o in punched(LL, BAR_ROWS[1:], pitch=BAR_PITCH, pair=False, w=1.0)]
                     trim(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
                     # doors at truck-bed height above the base band, bumpers below, man door reached by steps
                     ops += [(d0, d1, 1.0, 5.0, "void"), (d1 + 1.2, d1 + 2.2, 1.0, 3.3, "door")]
@@ -428,17 +523,14 @@ def build_bar(mb):
                         mb.box("steel", S0 + Vector((xb, -0.3)), (1, 0), (0, 1), 0.2, 0.3, 0.2, 1.0)
                     for k in range(3):   # steps up to the man door
                         mb.box("lime", S0 + Vector((d1 + 0.9, -1.2 + 0.4 * k)), (1, 0), (0, 1), 1.6, 1.2 - 0.4 * k, 0.0, 0.35 * (k + 1))
-                    band(mb, S0, S1, 0.0, 1.0, proj=0.10, ext=0.02)
-                    for (a, b) in ((S0, S0 + Vector((d0 - 0.6, 0))), (S0 + Vector((d1 + 3.2, 0)), S1)):
-                        band(mb, a, b, 4.08, 4.32, proj=0.05)
-                    for z in (8.2, 12.2):
-                        band(mb, S0, S1, z - 0.12, z + 0.12, proj=0.05, ext=0.02)
-                    band(mb, S0, S1, 15.8, 16.2, proj=0.08, ext=0.02)
+                    bar_bands(mb, S0, S1, base=1.0)
+                    transoms(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
                     continue
-                ops = [] if kind == "blank" else punched(LL, FLOORS, pitch=BAR_PITCH, pair=False, w=1.0)
+                ops = [] if kind == "blank" else punched(LL, BAR_ROWS, pitch=BAR_PITCH, pair=False, w=1.0)
                 trim(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
                 wall(mb, S0, S1, 0.0, BAR_H, 0.4, ops)
                 bar_bands(mb, S0, S1)
+                transoms(mb, S0, Vector((1, 0)), Vector((0, -1)), ops)
     # bar walls standing above the west wing's roof along the bar's west edges (behind the wing's glass top floor)
     for (a, b) in ((BAR[0], BAR[6]), (BAR[6], BAR[5])):
         wall(mb, Vector(a), Vector(b), WING_BRICK, BAR_H, 0.4)
@@ -449,13 +541,13 @@ def build_bar(mb):
     L = (A - B).length
     ops = [(0.05, L - 0.05, 4.4, BAR_H - 0.9, "win"), (0.05, 1.2, 0.6, 4.2, "win"), (1.2, 9.2, 0.0, 3.2, "door"),
            (1.2, 9.2, 3.4, 4.2, "win"), (9.2, L - 0.05, 0.6, 4.2, "win")]
-    wall(mb, A, B, 0.0, BAR_H - 0.6, 0.3, ops, mat="seawolf", mullions=None)
+    wall(mb, A, B, 0.0, BAR_H, 0.3, ops, mat="seawolf", mullions=None)   # r09: solid up to the wall top (was 16.4)
     for z in [5.0 + 1.1 * k for k in range(10)]:
         mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.95), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.9, z, z + 0.06)
     for x in [CURTAIN_X[0] + k * 3.0 for k in range(7)]:
         mb.box("frame", (x - 0.04, BAR[0][1] - 1.0), (1, 0), (0, 1), 0.08, 1.0, 4.8, BAR_H - 1.0)
-    for z in (4.2, 8.2, 12.2):  # floor-edge transoms
-        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.1), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.12, z, z + 0.12)
+    for (za, zb) in ((5.7, 6.1), (11.7, 12.1)):  # floor-line transoms at the L2 / L3 slab levels (r09)
+        mb.box("frame", (CURTAIN_X[0], BAR[0][1] - 0.1), (1, 0), (0, 1), CURTAIN_X[1] - CURTAIN_X[0], 0.12, za, zb)
     mb.box("seawolf", (CURTAIN_X[1] - 9.6, BAR[0][1] - 2.2), (1, 0), (0, 1), 9.0, 2.2, 3.5, 3.9)
     # four pairs of glass doors in dark aluminium frames: stiles, head and bottom rails, push bars
     y0, x0 = BAR[0][1] - 0.9, CURTAIN_X[1] - 9.2
@@ -490,8 +582,8 @@ def glass_face(mb, A, B, H, doors=False):
         mb.box("seawolf", A + t * 0.2 + nn * 0.05, t, -nn, L - 0.4, 0.35, 3.3, 4.5)   # flat door head / canopy
         mb.box("seawolf", A + t * 0.2, t, nn, L - 0.4, 2.2, 3.9, 4.3)
     wall(mb, A, B, 0.0, H, 0.25, ops, mullions=max(1, int(L / 1.6)) - 1, inset=0.12)
-    for z in [4.4 + 2.2 * q for q in range(6)]:
-        mb.box("frame", A + nn * 0.02, t, -nn, L, 0.1, z, z + 0.07)
+    for (za, zb) in ((5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)) + (() if doors else ((2.95, 3.02),)):
+        mb.box("frame", A + nn * 0.02, t, -nn, L, 0.1, za, zb)
 
 
 def build_atrium(mb):
@@ -510,9 +602,10 @@ def bezier(p0, c, p1, n=16):
     return [(1 - u) ** 2 * p0 + 2 * (1 - u) * u * c + u ** 2 * p1 for u in [k / n for k in range(n + 1)]]
 
 
-def wing_bands(mb, A, B):
+def wing_bands(mb, A, B, mids=((4.0, 4.2),)):
     band(mb, A, B, 0.0, 0.9, proj=0.10, ext=0.02)
-    band(mb, A, B, 4.0, 4.2, proj=0.05, ext=0.02)
+    for (za, zb) in mids:
+        band(mb, A, B, za, zb, proj=0.05, ext=0.02)
     band(mb, A, B, WING_BRICK - 0.35, WING_BRICK + 0.15, proj=0.12, ext=0.02)
 
 
@@ -535,10 +628,12 @@ def limestone_surrounds(mb, A, t, nn, ops):
             mb.box("lime", A + t * (o[0] - 0.25) + nn * 0.12, t, -nn, o[1] - o[0] + 0.5, 0.2, 7.6, 7.95)
 
 
-def top_floor(mb, outline, over=TOP_IN):
-    """Glass top storey on a wing roof; its white cap projects `over` past the glass (flush with the brick below)."""
+def top_floor(mb, outline, over=TOP_IN, holes=()):
+    """Glass top storey on a wing roof; its white cap projects `over` past the glass (flush with the brick below).
+    r09: carpeted floor (with any stair opening); the interior module adds its ceiling and fit-out."""
     T = [Vector(p) for p in ccw([(p.x, p.y) for p in outline])]
-    flat_poly(mb, "white", [(p.x, p.y) for p in T], WING_BRICK + 0.15)
+    poly_holes(mb, "carpet", [(p.x, p.y) for p in T], holes, WING_BRICK + 0.15)
+    TOP_FLOORS.append(([(p.x, p.y) for p in T], [list(h) for h in holes]))
     n = len(T)
     for k in range(n):
         A, B = T[k], T[(k + 1) % n]
@@ -628,7 +723,7 @@ def build_sw_wing(mb):
             mb.box("lime", A + t * (c + 2.4) + nn * 0.15, t, -nn, 0.4, 0.55, 0.0, WING_BRICK)
             for k in range(3):   # steps down to the walk, with a landing
                 mb.box("lime", A + t * (c - 4.5) + nn * (3.6 - 0.8 * k), t, -nn, 9.0, 0.8 + 0.8 * k + (1.2 if k == 2 else 0),
-                       -0.6 + 0.2 * k, -0.4 + 0.2 * k)
+                       -0.1, -0.05 + 0.05 * k)   # r09: kept above -0.1 (they hung to -0.6 below grade)
             for s in (-4.4, 4.4):  # hand rails
                 mb.box("frame", A + t * (c + s) + nn * 3.4, t, -nn, 0.06, 3.0, 0.0, 0.95)
     # NE face: only the part south of the main bar is exposed
@@ -639,10 +734,13 @@ def build_sw_wing(mb):
     _, t, nn, L = seg_frame(A, B)
     wall(mb, A, B, 0.0, WING_BRICK, 0.4, punched(L, [(5.2, 7.2), (9.2, 11.2)], pitch=3.2, pair=False, w=1.0))
     wing_bands(mb, A, B)
-    flat_poly(mb, "roof", SW_WING, WING_BRICK + 0.1)
+    # r09: roof clipped to the wing outside the bar (the r8 polygon ran on under the bar and cut its L3 floor), with
+    # the opening for the wing stair up to the glass top floor
+    poly_holes(mb, "roof", [tuple(W_WB), tuple(W_SB), tuple(W_E), BAR[0], BAR[6], tuple(ENTRY_CORNER)], [WING_STAIR_HOLE],
+               WING_BRICK + 0.1)
     # separate glass top floor ON the block (only the part outside the main bar), set back TOP_IN from the brick all
     # round and following the same west curve, so neither the glass nor the white cap overhangs the brick
-    top_floor(mb, inset(SW_VISIBLE, TOP_IN))
+    top_floor(mb, inset(SW_VISIBLE, TOP_IN), holes=[WING_STAIR_HOLE])
 
 
 def sw_arc():
@@ -673,8 +771,11 @@ def build_wing(mb, poly, style="se"):
         _, t, nn, L = seg_frame(A, B)
         if L < 0.5 or nn.y > 0.9:   # north side is inside the main bar
             continue
-        wall(mb, A, B, 0.0, WING_BRICK, 0.4, punched(L, [(1.3, 3.1), (5.1, 6.9), (8.4, 10.2)], pitch=3.4, pair=False, w=1.1))
-        wing_bands(mb, A, B)
+        ops = punched(L, SE_ROWS, pitch=3.4, pair=False, w=1.1)   # r09: two storeys below the glass top floor
+        trim(mb, A, t, nn, ops)
+        wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
+        transoms(mb, A, t, nn, ops)
+        wing_bands(mb, A, B, mids=((5.85, 6.05), (10.2, 10.4)))
     flat_poly(mb, "roof", [(p.x, p.y) for p in P], WING_BRICK + 0.1)
     top_floor(mb, inset(P, TOP_IN))
 
@@ -888,6 +989,18 @@ def relocate():
         ob.location = Vector(ob["sp_orig"]) + off
 
 
+INTERIOR_MODULE = "build_neil_armstrong_hall_interior"
+
+
+def load_interior():
+    """Interior builder (r09+) next to this file; a per-revision copy imports its own _rNN copy."""
+    f = globals().get("__file__") or (sys.argv[sys.argv.index("--python") + 1] if "--python" in sys.argv else "")
+    here = os.path.dirname(os.path.abspath(f))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    return importlib.reload(importlib.import_module(INTERIOR_MODULE))
+
+
 def main():
     root = bpy.data.objects[ROOT]
     for ob in list(bpy.data.objects):
@@ -897,8 +1010,10 @@ def main():
         for d in list(coll):
             if d.users == 0:
                 coll.remove(d)
-    relocate()
+    INT = load_interior()
+    INT.capture_first_pass(root)   # remember each first-pass object's r8 world matrix before anything moves
     M = mats()
+    INT.add_materials(M)
     mb = MB()
     build_bar(mb)
     mb.build("ARMS_SP_MainBar", M, root)
@@ -912,8 +1027,7 @@ def main():
     mb.build("ARMS_SP_HighRoof", M, root)
     build_roof_infill(mb)
     mb.build("ARMS_SP_RoofInfill", M, root)
-    floors(mb)
-    mb.build("ARMS_SP_Floors", M, root)
+    INT.run(globals(), M, root, mb)   # r09: floors, rooms, signature spaces, first-pass program objects, lights
     # building name letters on the SW wing north face beside the atrium (photo 2016_01)
     cu = bpy.data.curves.new("ARMS_SP_Name", "FONT")
     cu.body = "NEIL ARMSTRONG HALL OF ENGINEERING"
@@ -934,7 +1048,7 @@ def main():
     for m in list(bpy.data.materials):
         if m.users == 0:
             bpy.data.materials.remove(m)
-    bpy.ops.wm.save_mainfile()
+    bpy.ops.wm.save_mainfile(compress=True)
     print("ARMS_SP_DONE", len(bpy.data.collections[COLL].objects))
 
 
