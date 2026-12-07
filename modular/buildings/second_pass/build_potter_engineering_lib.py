@@ -366,7 +366,11 @@ def checker(name, c1, c2, scale, rough):
 
 
 def make_materials():
-    brick_like("POTR_SP_Brick_RedBrown", (0.25, 0.072, 0.045), (0.19, 0.058, 0.038), (0.40, 0.38, 0.34), 0.203, 0.0677, 0.012, 0.85)
+    # r03 (23:30Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
+    # 2 x msize. The old 0.012 gave 24 mm joints (43 % mortar) and r02 rendered the brick mauve-grey (lit S face sRGB
+    # 123,105,99, hue 13 deg, sat 0.19). 0.0048 gives a 9.6 mm (3/8 in) joint on the 203 x 67.7 mm modular grid; the
+    # orange-red colours are fitted to archives_166 (brick hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38).
+    brick_like("POTR_SP_Brick_RedBrown", (0.31, 0.125, 0.062), (0.26, 0.103, 0.052), (0.38, 0.36, 0.32), 0.203, 0.0677, 0.0048, 0.85)
     precast("POTR_SP_Precast_Cream", (0.60, 0.56, 0.47))
     precast("POTR_SP_Precast_Coping", (0.56, 0.53, 0.45))
     glass("POTR_SP_Glass_Window")

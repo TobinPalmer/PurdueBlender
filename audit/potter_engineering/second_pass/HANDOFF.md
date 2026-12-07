@@ -13,7 +13,9 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   cache/diag/blender_r03.log (Blender). Command (exit 75 = queue wait expired: relaunch it unchanged):
   `python audit/second_pass_rossen_next30/tools/run_blender.py --building potter_engineering --no-quick --timeout 28800 --wait 57600 --log <cache>\diag\blender_r03.log -- <cache>\assets\base_db9c22c8cd12.blend --python <wc>\audit\potter_engineering\second_pass\tools\pipeline.py -- <wc>\audit\potter_engineering\second_pass\tools\plans\build_final.json rev=r03`
 - The r03 snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` was written from the live builder at
-  22:48Z, before the job. pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
+  22:48Z, before the job, and re-written ~23:30Z after one lib change (brick material: 9.6 mm joint, orange-red colour;
+  change_log.md r03) while the job still waited at queue position 27; all six module sha256 values matched after the
+  rewrite. pipeline.py runs the LIVE builder and reads build_final.json, viewpoint_log.json and
   render_details.py only when Blender starts, so **do not edit those files or the builder modules until the r03 build
   step has finished**, or the snapshot would not match the build. Prepare r04 changes in scratch copies.
 - What r03 changes: change_log.md "r03" (west window triplets, east F1 storefronts, D-tower doors without curve slots,
@@ -26,7 +28,7 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   reviewed. Its 8 official PNGs stay in cache/renders/r02/official for before/after pairs only.
 - RESEARCH REQUEST 8 to the lead (sent 22:49Z, open): plaza strip x 7.1-8.7 raised or sunken; tower egress door leaves
   and width; SE canopy west support / SW pier; dock west-return panel count; photos or furniture plans of 102/1H01 and
-  K.S. Fu 234; whether and where the room 141 robot pool exists. RESEARCH REQUEST 9 (sent ~23:20Z, open): penthouse
+  K.S. Fu 234; whether and where the room 141 robot pool exists. RESEARCH REQUEST 9 (sent ~23:06Z, open): penthouse
   fin pitch (cam18), roof equipment counts (ortho 2023), west precast fin line (CAD x 8.29). The next request number
   is 10. Discrepancy checklist items 16, 19 and 21-26 record the r03 evidence conflicts.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset

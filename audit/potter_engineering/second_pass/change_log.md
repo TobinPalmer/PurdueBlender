@@ -160,8 +160,9 @@ The r02 renders were not finalized or committed.
   the 2016 lab photos (`interior_layout.md`). Labels: M = measured from registered plans/ortho, E = shown in a photo or
   named in a source, Est = estimate.
 - **Asset SHA-256:** __R03_SHA__
-- **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z; the module
-  sha256 values are in its docstring), built from the first-pass base in one Blender session with
+- **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
+  ~23:30Z after the brick material change below, while the job was still waiting for a slot; the module sha256 values
+  are in its docstring), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
   sections now render at 12 samples in a second details step). Queued 22:54Z.
 - **Result:** __R03_RESULT__
@@ -179,6 +180,7 @@ The r02 renders were not finalized or committed.
 | Penthouse walls | windowed walls (Est) | strip: cream precast band with close vertical fins (~1.07 m) between a sill band and a plain cornice over a dark brick base, no windows; 4S04 arm: windowless red-brown brick with a pale coping | E: cam18 2015 (west face); Est: east and north faces assumed to match |
 | Roof equipment | first-pass boxes, hatch and small vents | 20 lab exhaust fans on curbs with round stacks, one larger fan, 2 small fans at the north edge, 3 mushroom vents near the west edge, an expansion-joint curb at y 32.2, 3 small hatches on the penthouse | E: IndianaMap ortho 2023 (positions +/-0.7 m), cam18; Est: heights from shadow lengths |
 | West plaza | planter x 6.7-8.7, y 23.3-32.5; benches at y 27/36/40 | planter x 7.1-8.7, y 22.8-31.0 (kept raised; raised vs sunken is open, RR8 a); E-W brick curb with coping at y 26.45-26.75; three small trees in pits at (3.0, 21.3), (5.7, 22.7), (3.3, 24.9); bench moved to y 28.6 | E: civil plan p.67 "West Plaza 3-Tree Planter", ortho 2023, cam18 2015; Est: sizes, tree form |
+| Brick material (every brick face) | `POTR_SP_Brick_RedBrown`: deep red bricks, `Mortar Size` 0.012. Blender draws the mortar band on each side of a brick, so the joint was 24 mm (43 % mortar). r02 renders read mauve-grey: lit south face of the west block, mean sRGB (123,105,99), hue 13 deg, sat 0.19 | 9.6 mm joint (`Mortar Size` 0.0048 on the 203 x 67.7 mm modular grid, 19 % mortar); orange-red bricks (0.31,0.125,0.062)/(0.26,0.103,0.052); mortar (0.38,0.36,0.32). Expected lit-face hue ~20 deg, sat ~0.37 (Est: scaled from the r02 lighting ratio; to be checked in the r03 renders) | M: mean sRGB of crops of archives_166 (boxes 600,60,760,580 and 370,140,555,450: hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38) and r02 `south.png` (box 345,285,435,415); Est: standard 3/8 in joint |
 
 ### Interior changes
 
