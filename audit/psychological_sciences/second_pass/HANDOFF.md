@@ -3,6 +3,18 @@
 Agent: Rossen second-pass agent, conversation `0873d7ff-89d4-4212-823e-213a9930e5b8`. Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Mode: **exterior-only** (brief 1.6). Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any compaction).
 
+## Paused 2026-12-07 ~15:15Z (coordinator pause for a laptop restart)
+
+- Stopped right after the **r01 primary review returned: exterior 6.1/10**, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy. Interior presence: partial.
+- Reviewer: `05d51d88-5eb7-464d-9aa0-ba38b9725e35`, finished; no need to resume it.
+- `review_r01/` is complete and committed in the pause commit, and status.json records the review.
+- **No partial outputs.** No Blender job, timer or reviewer is running.
+- **First thing to re-run after the resume:** nothing needs re-running. Start r02:
+  1. Fix the review_r01 findings in the builder: F4 west wall flush with the main-block west face and the corner pier removed; F4 footprint re-fitted to the LiDAR (W/E/S edges about 1 m out, S edge over the stem); stem east wall moved out to x about -1..-2; deeper ribbon reveals with projecting fins; a precast/brick shadow joint; glass reflection; lanterns raised; penthouse shifted east; stem exhaust unit lowered and the small roof unit added; V1 lettering.
+  2. Set REV='r02' and run rev_pipeline.py (command below).
+  3. Then make_comparisons, change_log, status, commit, and a new primary review `review_r02`.
+- Coverage gap (finding 3): look for face-registered photos of the E face, the S courtyard, the stem faces and the west-wing N face.
+
 ## State (2026-12-07 ~12:05Z)
 
 - Phase: **in_review**. Current revision **r01**, SHA-256 `3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28` (289,360 bytes), exact copy `cache/psychological_sciences/assets/r01_3e2648a40998.blend`.

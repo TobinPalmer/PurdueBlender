@@ -1,0 +1,62 @@
+{
+ "building_id": "psychological_sciences",
+ "revision": "r01",
+ "review_type": "primary",
+ "reviewer": "independent second-pass visual review agent (primary, r01)",
+ "generated": "2026-12-07",
+ "frame": "local metres, origin = manifest placement_origin_xy_m [-106.6966, -48.275]; +y = north; GIS ring 239 from audit/psychological_sciences/second_pass/research/lidar_analysis.json ring_local",
+ "faces": [
+  {"face": "N face, main block on Third Street (y = 24.1, x -11.4..31.6, 43.0 m, 13 m + set-back 4th floor)", "area_m2_est": 559,
+   "references": ["w004 (east ~2/3 of F1 + spandrel, oblique upper rows, NE pier)", "w001 = w022 (west part of both window rows + brick 4th floor + NW corner)", "k7_006 (probable, from Third Street, 200x152 px)", "k7_005 (schematic cartoon of the whole elevation)"],
+   "coverage": "partial, low resolution (200-526 px native, 1995-2003); no post-2003 view of the face",
+   "verifiable": ["F1 brick with tall narrow slots, ~12 visible in w004", "two lanterns on the spandrel (w004 + cartoon)", "solid precast spandrel over F1", "two window rows in buff precast with deep reveals / fin-like mullions (w004 right, w001, k7_006)", "brick 4th floor whose west edge is flush with the NW corner (w001, k7_006)", "brick NE corner pier with recessed bands (w004)"],
+   "not_verifiable": ["exact pane count and mullion layout per row along the full 43 m (only partial, blurred views)", "main-entrance design at x = -8 (k7_006 too small; cartoon schematic)", "current (post-2003) condition: windows, doors, signage, lanterns"],
+   "point_effect": "N-face elements are only partly supported; window-pattern details beyond the visible bays are estimates"},
+  {"face": "NE corner: pier (x 31.6-32.4) and NE-corner east face (x = 32.38, 3.6 m)", "area_m2_est": 74,
+   "references": ["w004 left foreground", "k7_005 cartoon (brick mass with 2 small windows + door at the east end)"],
+   "coverage": "partial", "point_effect": "brick pier and bands supported; small windows/door only schematic"},
+  {"face": "NE strip faces (N y = 20.75 x 32.4..38.9; E x = 38.86; S y = 16.53), 16 m high", "area_m2_est": 227,
+   "references": [], "coverage": "none (roof outline only: PSYC-ORT-1, LiDAR heights)", "point_effect": "unverified; modeller estimate"},
+  {"face": "E face, main block (x = 35.4, y -3.3..16.5, 19.9 m)", "area_m2_est": 259,
+   "references": [], "coverage": "none", "point_effect": "unverified: windows/openings modelled as the N-face vocabulary (estimate); reduces Windows, Signature and Consistency support"},
+  {"face": "S face, main block, courtyard (y = -3.3, x -3.9..35.4, 39.3 m)", "area_m2_est": 511,
+   "references": [], "coverage": "none", "point_effect": "unverified estimate; the largest unseen face"},
+  {"face": "Stem E side incl. E vestibule (x -1.1..-3.9, y -24.3..-3.3, ~26.8 m of perimeter)", "area_m2_est": 239,
+   "references": ["PSYC-V1 (2014 door lettering close-up, face not registered; colour of a dark bronze storefront and brick only)"],
+   "coverage": "none for geometry", "point_effect": "unverified estimate"},
+  {"face": "Stem S face (y = -24.3, x -13.1..-3.8, 9.3 m)", "area_m2_est": 121, "references": [], "coverage": "none", "point_effect": "unverified estimate"},
+  {"face": "Stem W side incl. W vestibule (x -12.96..-15.83, y -24.3..-6.4)", "area_m2_est": 239,
+   "references": ["s7_001 = w031 (c.1995 QuickTake, 320x240, from WSW, interpretation)"], "coverage": "very low resolution, interpretive",
+   "point_effect": "massing/brick only; openings unverifiable"},
+  {"face": "West wing W faces (x = -38.86 and -35.3) and S faces (y = -6.4 / -3.2)", "area_m2_est": 249,
+   "references": ["s7_001 = w031"], "coverage": "very low resolution: long low wing with a light fascia band and dark wall below",
+   "point_effect": "fascia band supported; slot count/rhythm not verifiable"},
+  {"face": "West wing N face (y = 20.9, x -35.3..-12.2, 23.1 m) facing Third Street", "area_m2_est": 120,
+   "references": [], "coverage": "none (w001 right edge is trees)", "point_effect": "unverified estimate"},
+  {"face": "Main block W face above the wing (x ~ -12.2/-13, 4.4-17 m) and 4th-floor faces", "area_m2_est": null,
+   "references": ["s7_001 (plain brick, windowless; interpretation)", "w001/k7_006 (4th-floor N face, brick)", "k7_005 (schematic: grey set-back storey, brick W mass with chimney)"],
+   "coverage": "low", "point_effect": "brick/windowless reading supported only at very low resolution; cartoon colour conflict (grey 4th floor) unresolved"},
+  {"face": "Roof / massing", "references": ["LIDAR-2018 (USGS 3DEP, building DSM, 1 m)", "PSYC-ORT-1 (Esri World Imagery, date unknown)", "PSYC-GIS-1 ring 239"],
+   "coverage": "good for heights and outline; roof equipment/penthouse form not photographed", "point_effect": "massing can be measured; reviewer DSM comparison in dsm_compare.json"}
+ ],
+ "coverage_summary": {
+  "facade_area_m2_est_total_excl_upper_setbacks": 2597,
+  "covered_by_photos_m2": 633, "covered_share": 0.24,
+  "covered_only_by_s7_001_interpretation_m2": 488, "s7_001_share": 0.19,
+  "no_reference_m2": 1477, "no_reference_share": 0.57,
+  "photo_vintage": "all facade photos 1995-2003 (Wayback captures of department pages), 200-526 px native; PSYC-V1 (2014) is a door close-up",
+  "verdict": "inadequate for a 9.5 exterior: more than half of the facade area (E, S, stem E/S, NE strip, wing N) has no reference, and the covered N face is only seen in low-resolution, partial, 20+ year-old views"
+ },
+ "reviewer_searches": [
+  {"what": "Wikimedia Commons geosearch (MediaWiki API, radius 350 m around 40.426965, -86.914958)", "result": "34 files; none show PSYC (bell tower, University Hall, Hovde, fountain, an unrelated classical brick building, people). Files checked at 500 px: 'Purdue University bell tower.png', 'Bell tower at Purdue University on a fall day.jpg', 'Purdue University - panoramio.jpg', 'A building at Purdue University at mid-morning.jpg'", "cache": "cache/psychological_sciences/review_r01/geo_hits.json, geo_sheet.jpg"},
+  {"what": "search_web: 'Purdue \"Psychological Sciences Building\" exterior photo' and 'Purdue PSYC building 703 Third Street West Lafayette building photo precast'", "result": "address/location only (703 Third Street, across from Elliott Hall); no image source found"},
+  {"what": "modeller fetch6 sheets (Wayback personal pages c001-c040)", "result": "photos of people/posters, not building evidence; correctly excluded"},
+  {"what": "aliases", "result": "w031 = s7_001 and w022 = w001 confirmed (same images)"}
+ ],
+ "gaps_that_reduce_points": [
+  "E face of the main block, S (courtyard) face, stem E/S faces and vestibules, NE strip faces, west-wing N face: no reference; modelled as estimates -> Windows/openings, Signature and Consistency cannot be awarded as verified",
+  "N face: pane counts beyond the visible bays, entrance design and current condition unverifiable",
+  "Penthouse form and roof equipment: heights from LiDAR only",
+  "4th-floor material: w001/k7_006 brick vs cartoon grey; resolved by the modeller to brick (plausible, low-res)"
+ ]
+}
