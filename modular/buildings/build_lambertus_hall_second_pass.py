@@ -11,11 +11,14 @@ Evidence (see the dossier for measured versus estimated values):
   research/second_pass/buildings/lambertus_hall/README.md      exterior schedules
   research/second_pass/buildings/lambertus_hall/interior_layout.md  interior layout
   audit/lambertus_hall/second_pass/reference_index.json         sources
-All heights are estimates (+-0.5 m). The north and east faces are plan-derived.
-Interior: five floor plates with slabs at the facade floor lines; the west high bay
-(L1-L2) with catwalk; L2-L5 rooms, corridors, two service cores per level and the NE
-stair traced from the BSA project-story plans B-F (labelled estimates where the plans
-are unreadable). Every room is listed in audit/lambertus_hall/second_pass/<rev>/
+Heights: the west bay transoms, the coping, the L5 band and ribbon, the sign, the east service
+entrance and the roof plant footprints follow the research lead's measured answers (commit
+2042dca8); the other heights are estimates (+-0.5 m). The north and east faces are plan- and
+photo-derived. Interior: five floor plates with slabs at the facade floor lines; the west high bay
+(L1-L2) with catwalk, benching and the east strip rooms; double-height east notch alcoves (L1-L2);
+L1-L5 rooms, corridors, service cores and shafts and the NE stair traced from the BSA project-story
+plans B-F (labelled estimates where the plans are unreadable); furniture keeps clear of door
+swings, cores and other furniture. Every room is listed in audit/lambertus_hall/second_pass/<rev>/
 interior_rooms.json (level, kind, wall faces); interior_layout.md gives the basis.
 
 Run from the working-copy root through the batch wrapper:
@@ -67,7 +70,7 @@ T = 0.50            # main wall thickness (outer brick face to inner finish)
 SLAB = 0.35         # slab thickness; slab top = level
 LV = [0.0, 4.4, 8.4, 12.4, 16.2]   # L1..L5 floor levels
 ROOF = 20.3         # roof deck top
-PARAPET = 21.5      # parapet top (coping above)
+PARAPET = 21.12     # parapet brick top; the 0.32 m metal coping caps it at 21.44 (research 2042dca8)
 TOPS = LV[1:] + [ROOF]
 G_CW = 0.42         # curtain-wall glass depth behind the brick face
 G_PW = 0.22         # punched-window glass depth (east)
@@ -577,7 +580,7 @@ MAIN = [V[i] for i in MAIN_IDX]
 PJ_IDX = [38, 0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12]
 PJ = [V[i] for i in PJ_IDX]
 T_PJ = 0.30
-PJ_ROOF = 8.20
+PJ_ROOF = 8.30
 PJ_TOP = 8.90
 
 
@@ -807,9 +810,12 @@ WEST_BAYS = [  # (main edge index, bay y0, y1, lites, mid-bay column y)
 ]
 EAST_FLOORS = [(0.75, 3.6), (5.1, 7.5), (9.1, 11.5), (13.1, 15.5), (16.8, 19.2)]
 EAST_N_WIN = [(14.5, 16.6), (17.5, 19.8), (21.0, 22.7), (23.6, 25.6)]
-EAST_N_STAIR = (30.0, 31.8)
-EAST_M_C = [7.3, 4.1, 0.85, -2.3, -5.2, -8.2]
-EAST_M_DOORS = [0.85, -2.3]
+EAST_N_STAIR = (30.0, 31.8)              # L2-L5 stair windows
+EAST_N_EGRESS = (30.80, 31.85)           # L1 stair egress door in place of the stair window
+EAST_M_C = [7.3, 4.1, 0.85, -2.3, -5.2, -8.2]   # L2-L5 window centres
+EAST_M_L1_WIN = [(-8.9, -7.1), (3.2, 5.0), (6.3, 8.2)]
+EAST_M_OH = (-3.20, 0.30)                # one flush 3.5 m overhead door
+EAST_M_SD = (0.65, 1.60)                 # service door
 EAST_S_C = [-16.75, -20.05, -23.2, -26.4, -29.6, -32.6]
 
 
@@ -829,20 +835,37 @@ def build_exterior():
     # west: tall glazed bays (L1 storefront + L2-L4 finned bay) and the L5 ribbon
     for ei, y0, y1, n, _c in WEST_BAYS:
         e = E[ei]
-        ops[ei] += [(y0, y1, 0.45, 15.1), (y0, y1, 16.7, 19.2)]
-        glazing(pg, pf, e, y0, y1, [(0.45, 4.10, 5, False), (4.40, 15.1, n, True)],
-                hbars=[(1.67, 0.06), (2.88, 0.06), (4.25, 0.32), (6.4, 0.06), (10.4, 0.06)],
-                spandrels=[(8.0, 8.5), (12.0, 12.5)])
-        glazing(pg, pf, e, y0, y1, [(16.7, 19.2, n, False)], mdep=0.14)
-    # notch slots: full-height glazing behind the notches
-    for ei, lv in ((13, [8.4, 12.4, 16.2]), (17, [8.4, 12.4, 16.2]),
-                   (3, [4.4, 8.4, 12.4, 16.2]), (7, [4.4, 8.4, 12.4, 16.2])):
+        ops[ei] += [(y0, y1, 0.67, 15.01), (y0, y1, 16.56, 19.13)]
+        # L1 storefront (sill 0.67, transoms 2.19/2.79), fascia 4.10-4.57, L2-L4 finned bay with
+        # transoms 6.70/8.52/10.76/13.03 and spandrels over the floor lines (research 2042dca8)
+        glazing(pg, pf, e, y0, y1, [(0.67, 4.10, 5, False), (4.57, 15.01, n, True)],
+                hbars=[(2.19, 0.06), (2.79, 0.06), (4.335, 0.47), (6.70, 0.06), (8.52, 0.06),
+                       (10.76, 0.06), (13.03, 0.06)],
+                spandrels=[(6.70, 8.52), (10.76, 13.03)])
+        glazing(pg, pf, e, y0, y1, [(16.56, 19.13, n, False)], hbars=[(17.15, 0.05)], mdep=0.14)
+    # notch slots: full-height glazing behind the notches (west 3 lites, east 4 lites); all four
+    # are double-height at L1-L2 (no spandrel at 4.4; the east L2 slabs stop short, see L2_VOIDS)
+    for ei, n in ((13, 3), (17, 3), (3, 4), (7, 4)):
         e = E[ei]
         w0, w1 = sorted((e.a.y, e.b.y))
         w0, w1 = w0 + 0.25, w1 - 0.25
         ops[ei].append((w0, w1, 0.3, 19.6))
-        glazing(pg, pf, e, w0, w1, [(0.3, 19.6, 3, False)], hbars=[(2.9, 0.06)] if 4.4 not in lv else [],
-                spandrels=spandrel_bands(lv))
+        glazing(pg, pf, e, w0, w1, [(0.3, 19.6, n, False)], hbars=[(2.9, 0.06)],
+                spandrels=spandrel_bands([8.4, 12.4, 16.2]))
+    # steel shelf angles in the west brick (8.02 and 12.17), outside the glazed bays
+    psa = part("Exterior | west brick shelf angles")
+    for ei in (11, 12, 14, 15, 16, 18, 19):
+        e = E[ei]
+        segs = [(0.02, e.L - 0.02)]
+        for bi, y0, y1, _n, _c in WEST_BAYS:
+            if bi == ei:
+                a, b = sorted((e.u(y0), e.u(y1)))
+                segs = [(s0, min(s1, a)) for s0, s1 in segs if s0 < a] + \
+                       [(max(s0, b), s1) for s0, s1 in segs if s1 > b]
+        for z in (8.02, 12.17):
+            for s0, s1 in segs:
+                if s1 - s0 > 0.05:
+                    fbox(psa, e, s0, s1, z - 0.04, z + 0.04, -0.012, 0.02, MAT["frame"])
     # east punched windows, 2 x 2 lites, metal sills
     def punched(e, w0, w1, zs, zh):
         ops[E.index(e)].append((w0, w1, zs, zh))
@@ -850,36 +873,48 @@ def build_exterior():
                        g=G_PW, mull=0.07, mdep=0.10)
         fbox(pf, e, a - 0.05, b + 0.05, zs - 0.05, zs + 0.012, -0.05, G_PW - 0.05, MAT["sill"])
     for li, (zs, zh) in enumerate(EAST_FLOORS):
-        for w0, w1 in EAST_N_WIN + [EAST_N_STAIR]:
+        for w0, w1 in EAST_N_WIN + ([EAST_N_STAIR] if li > 0 else []):
             punched(E[1], w0, w1, zs, zh)
-        for c in EAST_M_C:
-            if li == 0 and c in EAST_M_DOORS:
-                continue
-            punched(E[5], c - 1.0, c + 1.0, zs, zh)
+        for w0, w1 in (EAST_M_L1_WIN if li == 0 else [(c - 1.0, c + 1.0) for c in EAST_M_C]):
+            punched(E[5], w0, w1, zs, zh)
         for c in EAST_S_C:
             punched(E[9], c - 1.05, c + 1.05, zs, zh)
-    # east L1 overhead service doors (sectional panels) under the canopy
-    po = part("Exterior | east service overhead doors")
-    for c in EAST_M_DOORS:
-        e = E[5]
-        ops[5].append((c - 1.2, c + 1.2, 0.0, 3.4))
-        a, b = sorted((e.u(c - 1.2), e.u(c + 1.2)))
-        fbox(po, e, a, b, 0.0, 3.4, 0.16, 0.22, MAT["ohdoor"])
-        for k in range(1, 6):
-            z = k * 3.4 / 6
-            fbox(po, e, a, b, z - 0.02, z + 0.02, 0.14, 0.16, MAT["frame"])
-        fbox(po, e, a - 0.06, a + 0.04, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
-        fbox(po, e, b - 0.04, b + 0.06, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
-    # north: corridor-end slot with the L1 door; band over the projection
+    # east L1 service entrance under the canopy: one flush 3.5 m overhead door and a service door;
+    # the NE stair's L1 egress door on the east N face (research 2042dca8)
+    po = part("Exterior | east service overhead door and doors")
+    e = E[5]
+    ops[5].append((EAST_M_OH[0], EAST_M_OH[1], 0.0, 3.4))
+    a, b = sorted((e.u(EAST_M_OH[0]), e.u(EAST_M_OH[1])))
+    fbox(po, e, a, b, 0.0, 3.4, 0.16, 0.22, MAT["ohdoor"])
+    for k in range(1, 7):
+        z = k * 3.4 / 7
+        fbox(po, e, a, b, z - 0.008, z + 0.008, 0.155, 0.16, MAT["frame"])
+    fbox(po, e, a - 0.06, a + 0.04, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
+    fbox(po, e, b - 0.04, b + 0.06, 0.0, 3.45, 0.10, 0.24, MAT["canopy"])
+    fbox(po, e, a, b, 3.36, 3.45, 0.10, 0.24, MAT["canopy"])
+
+    def solid_door(ei, w0, w1, zt):
+        ed = E[ei]
+        ops[ei].append((w0, w1, 0.0, zt))
+        ua, ub = sorted((ed.u(w0), ed.u(w1)))
+        fbox(po, ed, ua, ua + 0.06, 0.0, zt, 0.12, 0.24, MAT["frame"])
+        fbox(po, ed, ub - 0.06, ub, 0.0, zt, 0.12, 0.24, MAT["frame"])
+        fbox(po, ed, ua + 0.06, ub - 0.06, zt - 0.06, zt, 0.12, 0.24, MAT["frame"])
+        fbox(po, ed, ua + 0.06, ub - 0.06, 0.0, zt - 0.06, 0.17, 0.215, MAT["canopy"])
+        fbox(po, ed, ub - 0.22, ub - 0.19, 0.90, 1.20, 0.13, 0.17, MAT["sill"])
+    solid_door(5, EAST_M_SD[0], EAST_M_SD[1], 2.25)
+    solid_door(1, EAST_N_EGRESS[0], EAST_N_EGRESS[1], 2.25)
+    # north: corridor-end glazed slot (no door, research 2042dca8); band over the projection with
+    # the west bay's transom and spandrel heights and the L5 ribbon
     e = E[0]
-    ops[0].append((12.6, 15.7, 0.0, 19.6))
-    glazing(pg, pf, e, 12.6, 15.7, [(0.0, 19.6, 2, False)], spandrels=spandrel_bands([4.4, 8.4, 12.4, 16.2]),
-            hbars=[(2.5, 0.08)], doors=[(14.6, 15.6, 2.4)])
+    ops[0].append((12.6, 15.75, 0.0, 19.6))
+    glazing(pg, pf, e, 12.6, 15.75, [(0.0, 19.6, 2, False)], spandrels=spandrel_bands([4.4, 8.4, 12.4, 16.2]),
+            hbars=[(2.5, 0.08)])
     e = E[21]
-    ops[21] += [(-2.25, 8.33, 9.0, 15.1), (-2.25, 8.33, 16.7, 19.2)]
-    glazing(pg, pf, e, -2.25, 8.33, [(9.0, 15.1, 7, True)], hbars=[(10.6, 0.06), (13.9, 0.06)],
-            spandrels=[(12.0, 12.5)])
-    glazing(pg, pf, e, -2.25, 8.33, [(16.7, 19.2, 7, False)], mdep=0.14)
+    ops[21] += [(-2.30, 8.33, 9.0, 15.01), (-2.30, 8.33, 16.56, 19.13)]
+    glazing(pg, pf, e, -2.30, 8.33, [(9.0, 15.01, 7, True)], hbars=[(10.76, 0.06), (13.03, 0.06)],
+            spandrels=[(10.76, 13.03)])
+    glazing(pg, pf, e, -2.30, 8.33, [(16.56, 19.13, 7, False)], hbars=[(17.15, 0.05)], mdep=0.14)
 
     # main walls (the wall over the projection starts on a painted transfer beam at 7.4)
     for i, e in enumerate(E):
@@ -893,19 +928,20 @@ def build_exterior():
         if i == 0:
             ends = [(0, MAT["wall"], 0.0, 7.4)]
         wall(shell, e, 0.0, PARAPET, ops[i], z_roof=ROOF, ends=ends)
-    coping(part("Exterior | parapet coping"), MAIN, True, T, PARAPET)
+    coping(part("Exterior | parapet coping"), MAIN, True, T, PARAPET, h=0.32)
 
     # NW projection: brick sides, glazed north fronts on both storeys, brick parapet band
     pops = {i: [] for i in range(len(PE))}
     e = PE[3]
-    pops[3].append((-1.80, 2.12, 0.45, 7.8))
-    glazing(pg, pf, e, -1.80, 2.12, [(0.45, 4.0, 3, False), (4.4, 7.8, 3, False)],
+    pops[3].append((-1.90, 2.20, 0.45, 7.8))
+    glazing(pg, pf, e, -1.90, 2.20, [(0.45, 4.0, 3, False), (4.4, 7.8, 3, False)],
             hbars=[(2.6, 0.06), (4.2, 0.40), (6.1, 0.06)], g=0.15)
     e = PE[5]
     pops[5].append((2.42, 6.90, 0.0, 7.8))
-    glazing(pg, pf, e, 2.42, 6.90, [(0.0, 4.0, 4, False), (4.4, 7.8, 4, False)],
+    # vestibule front: sidelite and two pairs of doors x 3.10-6.90 (research 2042dca8)
+    glazing(pg, pf, e, 2.42, 6.90, [(0.0, 4.0, 1, False), (4.4, 7.8, 4, False)],
             hbars=[(2.45, 0.08), (4.2, 0.40), (6.1, 0.06)], g=0.15,
-            doors=[(2.64, 4.44, 2.4), (4.88, 6.68, 2.4)])
+            doors=[(3.10, 4.98, 2.4), (5.02, 6.90, 2.4)])
     for i, e in enumerate(PE):
         wall(pj, e, 0.0, PJ_TOP, pops[i], z_roof=PJ_ROOF)
     coping(part("Exterior | parapet coping"), PJ, False, T_PJ, PJ_TOP)
@@ -914,49 +950,52 @@ def build_exterior():
                (2.28, 35.09), (-2.05, 35.09)]
     prism(pr, MAT["membrane"], proj_in, PJ_ROOF - SLAB, PJ_ROOF, mat_bottom=MAT["ceiling"], mat_side=MAT["ceiling"])
 
-    # east service canopy, posts and bollards
+    # east service canopy (x 21.90-24.65, y -3.85..2.80, 4.10-4.40; research 2042dca8), posts, bollards
     pc = part("Exterior | east service canopy")
     x0 = E[5].a.x
-    box(pc, MAT["canopy"], x0, -3.8, 3.85, 24.6, 3.3, 4.15)
-    box(pc, MAT["canopy"], x0, -0.45, 3.55, 24.6, -0.35, 3.85)
-    box(pc, MAT["canopy"], 24.45, -3.8, 3.55, 24.6, 3.3, 3.85)
-    for yy in (-3.55, 3.05):
-        box(pc, MAT["canopy"], 24.3, yy - 0.08, 0.0, 24.46, yy + 0.08, 3.85)
+    box(pc, MAT["canopy"], x0, -3.85, 4.10, 24.65, 2.80, 4.40)
+    for yy in (-3.55, 2.50):
+        box(pc, MAT["canopy"], 24.30, yy - 0.08, 0.0, 24.46, yy + 0.08, 4.10)
     pb = part("Exterior | bollards")
     for yy in (-4.5, -5.2, -5.9, -6.5):
         cyl(pb, MAT["bollard"], (22.7, yy, 0.0), (22.7, yy, 1.0), 0.11, seg=12)
 
-    # roof equipment (aerial z20, lean-corrected; heights estimated)
-    pd = part("Roof | lab exhaust duct and fan cluster")
-    yS = -34.12 + T + 0.05
-    cyl(pd, MAT["duct"], (0.0, 23.0, ROOF + 0.9), (0.0, yS, ROOF + 0.9), 0.375, seg=16)
+    # roof equipment (aerial z20 trace by the research lead, 2042dca8; heights estimated)
+    pd = part("Roof | lab exhaust duct trunk, branch and north manifold")
+    r_t, zc_t = 0.45, ROOF + 1.30          # N-S trunk x -0.40..0.50, top 1.75 above the deck
+    cyl(pd, MAT["duct"], (0.05, 21.40, zc_t), (0.05, -30.90, zc_t), r_t, seg=16)
     y = 21.0
-    while y > yS + 0.5:
-        box(pd, MAT["steel"], -0.35, y - 0.06, ROOF, 0.35, y + 0.06, ROOF + 0.55)
-        y -= 2.75
-    for yy in (22.6, 24.1, 25.6):
-        cyl(pd, MAT["duct"], (-2.2, yy, ROOF + 1.05), (2.8, yy, ROOF + 1.05), 0.5, seg=16)
-        cyl(pd, MAT["duct"], (2.4, yy, ROOF + 1.05), (2.4, yy, ROOF + 3.2), 0.28, seg=12)
-    for xx in (-1.6, 1.9):
-        box(pd, MAT["steel"], xx - 0.08, 21.8, ROOF, xx + 0.08, 26.4, ROOF + 0.55)
-    pm = part("Roof | screened mechanical plant")
-    sx0, sx1, sy0, sy1, sh = 2.0, 11.2, -32.3, -23.7, 2.8
-    for (ax_, ay_, bx_, by_) in ((sx0, sy0, sx1, sy0 + 0.15), (sx0, sy1 - 0.15, sx1, sy1),
-                                 (sx0, sy0, sx0 + 0.15, sy1), (sx1 - 0.15, sy0, sx1, sy1)):
-        box(pm, MAT["screen"], ax_, ay_, ROOF, bx_, by_, ROOF + sh)
-    for k in range(1, 9):
-        z = ROOF + 0.3 * k
-        box(pm, MAT["frame"], sx0 - 0.03, sy0 - 0.03, z, sx1 + 0.03, sy0, z + 0.03)
-        box(pm, MAT["frame"], sx0 - 0.03, sy1, z, sx1 + 0.03, sy1 + 0.03, z + 0.03)
-        box(pm, MAT["frame"], sx0 - 0.03, sy0, z, sx0, sy1, z + 0.03)
-        box(pm, MAT["frame"], sx1, sy0, z, sx1 + 0.03, sy1, z + 0.03)
-    box(pm, MAT["ahu"], 2.4, -30.6, ROOF, 10.8, -26.3, ROOF + 2.5)
-    for xx in (4.5, 8.6):
-        cyl(pm, MAT["steel"], (xx, -28.45, ROOF + 2.5), (xx, -28.45, ROOF + 2.85), 0.75, seg=16)
-    box(pm, MAT["steel"], 2.4, -26.3, ROOF, 2.6, -24.2, ROOF + 0.4)
-    ps = part("Roof | south-east hinge penthouse box (estimate)")
-    box(ps, MAT["ahu"], 17.8, -33.62, ROOF, 21.0, -31.0, ROOF + 3.1)
-    box(ps, MAT["coping"], 17.75, -33.62, ROOF + 3.1, 21.0, -30.95, ROOF + 3.18)
+    while y > -30.6:
+        box(pd, MAT["steel"], -0.40, y - 0.06, ROOF, 0.50, y + 0.06, zc_t - r_t)
+        y -= 3.0
+    cyl(pd, MAT["duct"], (0.40, -2.35, zc_t - 0.10), (2.20, -3.45, zc_t - 0.10), 0.32, seg=16)
+    cyl(pd, MAT["duct"], (2.20, -3.45, ROOF + 0.25), (2.20, -3.45, zc_t + r_t + 0.15), 0.34, seg=16)
+    box(pd, MAT["steel"], 1.80, -3.85, ROOF, 2.60, -3.05, ROOF + 0.25)
+    for (ya, yb, xa, xb, top) in ((24.6, 25.2, -3.7, -0.3, 2.5), (22.9, 23.7, -3.7, 4.9, 2.3),
+                                  (21.8, 22.4, -3.7, 2.3, 2.1), (20.9, 21.5, -3.7, 0.0, 1.9)):
+        r = (yb - ya) / 2
+        yc_, zc = (ya + yb) / 2, ROOF + top - r
+        cyl(pd, MAT["duct"], (xa, yc_, zc), (xb, yc_, zc), r, seg=16)
+        x = xa + 0.5
+        while x < xb - 0.2:
+            box(pd, MAT["steel"], x - 0.06, ya, ROOF, x + 0.06, yb, zc - r)
+            x += 2.2
+    ph = part("Roof | west lab exhaust hoods")
+    box(ph, MAT["steel"], -3.50, -27.90, ROOF, -0.40, -25.60, ROOF + 0.45)
+    for xa, xb in ((-3.30, -2.10), (-1.80, -0.60)):
+        box(ph, MAT["duct"], xa, -27.65, ROOF + 0.45, xb, -25.85, ROOF + 1.30)
+        box(ph, MAT["steel"], xa - 0.08, -27.73, ROOF + 1.30, xb + 0.08, -25.77, ROOF + 1.38)
+    pm = part("Roof | south rooftop air handler, pale casing")
+    box(pm, MAT["steel"], 1.35, -33.25, ROOF, 10.45, -27.65, ROOF + 0.30)
+    box(pm, MAT["ahu"], 1.45, -33.15, ROOF + 0.30, 10.35, -27.75, ROOF + 3.20)
+    for k in range(6):
+        z = ROOF + 0.70 + 0.22 * k
+        box(pm, MAT["screen"], 1.42, -33.18, z, 10.38, -27.72, z + 0.05)
+    for xx in (3.9, 7.9):
+        cyl(pm, MAT["steel"], (xx, -30.45, ROOF + 3.20), (xx, -30.45, ROOF + 3.50), 0.80, seg=20)
+    ps = part("Roof | south-east corner box on the parapet line (estimate)")
+    box(ps, MAT["ahu"], 17.30, -34.03, ROOF, 21.48, -32.00, ROOF + 1.80)
+    box(ps, MAT["coping"], 17.27, -34.06, ROOF + 1.80, 21.51, -31.97, ROOF + 1.86)
     pk = part("Roof | cricket and valley strips")
     bays = [(-33.5, -17.0), (-17.0, 0.0), (0.0, 16.0), (16.0, 32.2)]
     for y0, y1 in bays:
@@ -978,11 +1017,17 @@ def build_letters(asset_root, coll):
     me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
     bpy.data.objects.remove(tmp)
     bpy.data.curves.remove(cu)
-    yc = -31.6
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    w, h = max(xs) - min(xs), max(ys) - min(ys)
+    cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    # measured sign: 3.63 m x 0.294 m, z 2.37-2.66, y -34.05..-30.42 (research 2042dca8)
+    me.transform(Matrix.Diagonal((3.63 / w, 0.294 / h, 1.0, 1.0)) @ Matrix.Translation((-cx, -cy, 0.0)))
+    yc = -32.235
     e = Edge(V[27], V[28], "w", T)
     xf = e.a.x + (e.b.x - e.a.x) * (yc - e.a.y) / (e.b.y - e.a.y)
     R = Matrix(((0, 0, -1, 0), (-1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
-    M_ = Matrix.Translation((xf - 0.012 - 0.006, yc, 2.4)) @ R
+    M_ = Matrix.Translation((xf - 0.012 - 0.006, yc, 2.515)) @ R
     me.transform(M_)
     me.name = "Exterior | LAMBERTUS HALL letters"
     me.materials.clear()
@@ -1090,7 +1135,8 @@ def grid_place(pr, name, x0, x1, y0, y1, z, nx, ny, rot=0.0):
 
 # ---------------------------------------------------------------- slabs, roof deck
 STAIR_HOLE = (16.6, 20.1, 26.0, 30.8)
-L2_VOIDS = [(-99.0, 10.6, -27.6, 26.4), (-99.0, 7.8, 26.4, 99.0)]   # high bay; north lounge and lobby
+L2_VOIDS = [(-99.0, 10.6, -27.6, 26.4), (-99.0, 7.8, 26.4, 99.0),   # high bay; north lounge and lobby
+            (16.60, 99.0, -15.13, -9.77), (16.60, 99.0, 8.77, 14.08)]   # double-height east notch alcoves
 
 
 def build_slabs(IN):
@@ -1130,7 +1176,7 @@ def build_projection_interior(IN):
     place("round table, 4 seats", "Interior | projection meeting table", -0.85, 33.94, 0.0)
     carpet(part("Interior | carpet tile areas"), -2.02, 2.09, 32.86, 35.06, 0.0)
     # entry airlock: inner glass doors and a wood-slat soffit
-    gpart(pg, pfr, "x", 33.50, 2.26, 7.04, 0.0, 3.0, step=1.2, doors=[(2.64, 4.44), (4.88, 6.68)])
+    gpart(pg, pfr, "x", 33.50, 2.26, 7.04, 0.0, 3.0, step=1.2, doors=[(3.10, 4.98), (5.02, 6.90)])
     x = 2.30
     while x < 7.0:
         box(pm, MAT["wood"], x, 33.50, 2.98, x + 0.07, 34.77, 3.08)
@@ -1490,6 +1536,8 @@ def core_box(p, x0, x1, y0, y1, z0, z1, door="e", t=0.15):
     box(p, C, x0 + t, y0, z0, x1 - t, y0 + t, z1)
     box(p, C, x0 + t, y1 - t, z0, x1 - t, y1, z1)
     box(p, C, x0 + t, y0 + t, z1 - 0.05, x1 - t, y1 - t, z1)
+    if door is None:
+        return
     xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
     d = part("Interior | service core doors")
     if door == "e":
@@ -1521,17 +1569,34 @@ def xr_in(a, b):
 
 # east-band and west-zone room breaks bracket the notch returns (E: -15.2/-9.7, 8.7/14.15;
 # W: -15.3/-9.7, 8.6/14.15); every other break lands on a pier between punched windows
-def east_band(lv, breaks, kinds, dmap=None):
+def east_band(lv, breaks, kinds, dmap=None, zcs=None):
+    """kinds "void" = open to below (double-height notch alcove: no door, no furniture, a glass wall on
+    the corridor line); zcs = {room index: fixture height} for rooms that rise through the floor above"""
     z0, z1 = LV[lv], ceil_of(lv)
     pw = part("Interior | L%d partitions" % (lv + 1))
     walls_x(pw, breaks[1:-1], 16.6, None, z0, z1)
+    rooms = list(zip(breaks[:-1], breaks[1:]))
     doors = []                            # dmap = {room index: doors} overrides the default north-end door
-    for i, (a, b) in enumerate(zip(breaks[:-1], breaks[1:])):
-        doors += (dmap or {}).get(i, doors_for([a, b]))
-    pwall(pw, "y", 16.54, breaks[0], breaks[-1], z0, z1, t=0.12, doors=doors)
-    for (a, b), k in zip(zip(breaks[:-1], breaks[1:]), kinds):   # the last room ends on the stair wall
+    for i, (a, b) in enumerate(rooms):
+        if kinds[i] != "void":
+            doors += (dmap or {}).get(i, doors_for([a, b]))
+    s = breaks[0]
+    for i, (a, b) in enumerate(rooms):
+        if kinds[i] != "void":
+            continue
+        if a > s:
+            pwall(pw, "y", 16.54, s, a, z0, z1, t=0.12, doors=[d for d in doors if s <= d[0] < a])
+        gpart(part("Interior | glass partitions"), part("Interior | partition frames and bases"), "y", 16.54,
+              a, b, z0, z1, step=1.4)
+        ROOMS.append((lv + 1, "open to below (double-height notch alcove)", 16.6, round(xr_in(a, b)[1], 2),
+                      round(a, 2), round(b, 2)))
+        s = b
+    pwall(pw, "y", 16.54, s, breaks[-1], z0, z1, t=0.12, doors=[d for d in doors if s <= d[0]])
+    for i, ((a, b), k) in enumerate(zip(rooms, kinds)):   # the last room ends on the stair wall
+        if k == "void":
+            continue
         fill(k, 16.60, xr_in(a, b)[1], a + (0.0 if a == breaks[0] else 0.07),
-             b - (0.12 if b == breaks[-1] else 0.07), lv, side="x0", ext="e")
+             b - (0.12 if b == breaks[-1] else 0.07), lv, side="x0", ext="e", zc=(zcs or {}).get(i))
 
 
 def west_zone(lv, breaks, kinds, xe=9.9, dmap=None, sides=None, open_at=()):
@@ -1606,10 +1671,19 @@ def build_high_bay():
         place("workbench", "Build@Scale | workbench %02d" % (k + 1), 7.0, y, 0.0, math.pi / 2)
     for k, x in enumerate((2.3, 4.9)):
         place("storage rack", "Build@Scale | storage rack %02d" % (k + 1), x, -26.75, 0.0)
+    # L1 cores (research 2042dca8): north x 10.94-13.95, y 5.45-8.95 less a NW recess (x 10.94-12.35,
+    # y 8.15-8.95), door on the east face y 7.50-8.55; south x 10.85-13.95, y -9.65..-6.45, door
+    # y -7.85..-6.65, with a closet / shaft y -10.55..-9.65
     pc2 = part("Interior | L1 service cores (estimate)")
-    for y0, y1, dr in ((4.5, 8.0, "n"), (-9.0, -5.5, "s")):
-        core_box(pc2, 11.0, 13.6, y0, y1, 0.0, LV[1] - SLAB, door=dr)
-    CORES[0] = [(11.0, 13.6, 4.5, 8.0), (11.0, 13.6, -9.0, -5.5)]
+    for x0, x1, y0, y1 in ((12.35, 13.95, 5.45, 8.95), (10.94, 12.35, 5.45, 8.15),
+                           (10.85, 13.95, -9.65, -6.45), (10.85, 13.95, -10.55, -9.65)):
+        core_box(pc2, x0, x1, y0, y1, 0.0, LV[1] - SLAB, door=None)
+    pd2 = part("Interior | service core doors")
+    for y0, y1 in ((7.50, 8.55), (-7.85, -6.65)):
+        box(pd2, MAT["wood"], 13.95, y0, 0.0, 13.99, y1, 2.15)
+    CORES[0] = [(10.94, 13.95, 5.45, 8.95), (10.85, 13.95, -10.55, -6.45)]
+    ROOMS.append((1, "service core", 10.94, 13.95, 5.45, 8.95))
+    ROOMS.append((1, "service core", 10.85, 13.95, -10.55, -6.45))
     fixtures(part("High-bay | LED light rows"), -1.6, 9.4, -27.0, 25.6, LV[2] - SLAB, dx=2.75, dy=2.6, L=1.6, w=0.22)
     fixtures(part("Interior | L1 light fixtures"), 10.9, 13.6, -27.2, 26.0, LV[1] - SLAB, dx=2.6, dy=3.0)
     ROOMS.append((1, "high bay (Build@Scale)", -3.7, 10.6, -27.6, 26.17))
@@ -1621,8 +1695,9 @@ def build_high_bay():
     gpart(p, p, "x", -27.6, W(-27.6), 13.8, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-1.0, 0.8), (7.6, 8.6)])
     gpart(p, p, "x", -27.6, W(-27.6), 9.0, LV[1], LV[2] - SLAB, step=1.6, base=0.0)
     p = part("Interior | high-bay east partition")
-    gpart(p, p, "y", 13.8, -27.6, 26.3, 0.0, LV[1] - SLAB, step=1.6, base=0.9,
-          doors=[(-16.4, -15.5), (-12.0, -10.8), (12.0, 13.2), (20.0, 20.9), (21.6, 22.5)])
+    for a0, a1, dd in ((-27.6, -10.55, [(-16.4, -15.5), (-12.0, -10.8)]), (-6.45, 5.45, []),
+                       (8.95, 26.3, [(12.0, 13.2), (20.0, 20.9), (21.6, 22.5)])):   # broken by the cores
+        gpart(p, p, "y", 13.8, a0, a1, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=dd)
 
 
 def build_l1_commons():
@@ -1655,12 +1730,12 @@ def build_l1_commons():
     pwall(pw, "y", 10.94, -21.7, -15.0, 0.0, z1)
     walls_x(pw, [-21.7, -15.0], 10.94, 13.87, 0.0, z1)
     fill("office", 11.01, 13.73, -21.63, -15.07, 0, zc=False)
-    pwall(pw, "x", 2.1, 10.94, 13.87, 0.0, z1, doors=[(11.6, 12.5)])
-    pwall(pw, "y", 10.94, 2.1, 4.5, 0.0, z1)
-    fill("office", 11.01, 13.73, 2.17, 4.43, 0, zc=False)
-    pwall(pw, "x", -3.2, 10.94, 13.87, 0.0, z1, doors=[(11.6, 12.5)])
-    pwall(pw, "y", 10.94, -5.5, -3.2, 0.0, z1)
-    fill("office", 11.01, 13.73, -5.43, -3.27, 0, side="y0", zc=False)
+    pwall(pw, "x", 3.05, 10.94, 13.87, 0.0, z1, doors=[(11.6, 12.5)])
+    pwall(pw, "y", 10.94, 3.05, 5.45, 0.0, z1)
+    fill("office", 11.01, 13.73, 3.12, 5.38, 0, zc=False)
+    pwall(pw, "x", -4.05, 10.94, 13.87, 0.0, z1, doors=[(11.6, 12.5)])
+    pwall(pw, "y", 10.94, -6.45, -4.05, 0.0, z1)
+    fill("office", 11.01, 13.73, -6.38, -4.12, 0, side="y0", zc=False)
     # plan B benching: four-seat clusters under the catwalk (x 8.2..10.4, clear of the crane columns)
     # and a block of four south of the south office
     pb = [(9.3, y) for y in (24.15, 21.7, 19.25, 16.8, 14.35, -16.3, -18.75)]
@@ -1668,13 +1743,15 @@ def build_l1_commons():
     for k, (x, y) in enumerate(pb):
         place("bench desks, 4 seats", "Interior | L1 open office bench desks %02d" % (k + 1), x, y, 0.0)
     ROOMS.append((1, "open office benching (in the high bay)", 8.2, 13.73, -27.3, 26.1))
-    # south: two collaboration rooms (plan B orange) either side of a wall on x 7.06
+    # south: NANO-BIO LAB (x -3.4..7.06) and LASER ADDITIVE LAB (x 7.06..13.8) either side of a wall
+    # on x 7.06 (research 2042dca8 room names; plan B walls)
     pwall(pw, "y", 7.06, YS_S, -27.6, 0.0, z1)
     pwall(pw, "y", 13.8, YS_S, -27.6, 0.0, z1, doors=[(-29.4, -28.4)])
-    fill("collab", xr_in(YS_S, -27.6)[0], 6.99, YS_S, -27.65, 0, ext="w")
-    fill("collab", 7.13, 13.73, YS_S, -27.65, 0)
-    # east band (plan B): conference room, benching, team room, notch huddle rooms, two service
-    # shafts, the loading room behind the overhead doors, a store and three conference rooms
+    fill("lab", xr_in(YS_S, -27.6)[0], 6.99, YS_S, -27.65, 0, side="x1", ext="w")
+    fill("lab", 7.13, 13.73, YS_S, -27.65, 0, side="x0")
+    # east band (plan B): conference room, benching, team room, double-height notch huddle rooms, two
+    # service shafts, the loading room behind the overhead door and service door, a store and three
+    # conference rooms
     shafts = [(16.67, 18.6, -9.63, -8.6), (16.67, 18.3, 7.6, 8.63)]
     CORES[0] = CORES.get(0, []) + shafts
     ps = part("Interior | L1 service cores (estimate)")
@@ -1683,7 +1760,7 @@ def build_l1_commons():
         ROOMS.append((1, "service shaft", a, b, c, d))
     east_band(0, [YS_S, -27.55, -21.6, -15.2, -9.7, -6.9, 2.475, 5.7, 8.7, 14.15, 18.65, 21.85, 26.0],
               ["conf", "bench", "team", "huddle", "office", "loading", "store", "office", "huddle", "conf", "conf",
-               "conf"], dmap={7: [(5.95, 6.95)]})
+               "conf"], dmap={7: [(5.95, 6.95)]}, zcs={3: ceil_of(1), 8: ceil_of(1)})
 
 
 
@@ -1766,7 +1843,7 @@ def build_l2():
     fill("office", 10.54, XC - 0.07, -31.93, -29.69, lv, side="y0")
     fill("store", 10.54, XC - 0.07, YS_S, -32.07, lv)
     east_band(lv, [YS_S, -31.2, -24.8, -18.5, -15.2, -9.7, -6.6, -0.9, 5.6, 8.7, 14.15, 17.1, 23.3, 26.0],
-              ["office", "bench", "bench", "office", "study", "office", "bench", "bench", "office", "study",
+              ["office", "bench", "bench", "office", "void", "office", "bench", "bench", "office", "void",
                "office", "bench", "office"])
 
 
