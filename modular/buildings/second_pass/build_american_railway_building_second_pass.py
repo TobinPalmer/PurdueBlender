@@ -96,7 +96,7 @@ def _in(node, names, val):
             return
 
 
-def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, var=0.0, vscale=3.0):
+def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, var=0.0, vscale=3.0, rot90=False):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -122,12 +122,18 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         _in(br, ["Color2"], (1.0, 1.0, 1.0, 1))
         _in(br, ["Mortar"], (0.5, 0.5, 0.5, 1))
         _in(br, ["Scale"], 1.0)
-        _in(br, ["Mortar Size"], 0.0055)   # per-edge band: ~11 mm joints (S03 close range)
+        _in(br, ["Mortar Size"], 0.0042)   # r02: thinner joints (S05/S03 close range: thin light-grey mortar; reviewer r01)
         _in(br, ["Mortar Smooth"], 0.1)
         _in(br, ["Bias"], 0.0)
         _in(br, ["Brick Width"], 0.2032)
         _in(br, ["Row Height"], 0.0715)
-        nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
+        if rot90:   # r02 frieze band: vertical running bond (S05 corner B / S03: staggered columns of units on end)
+            mp = nt.nodes.new("ShaderNodeMapping")
+            _in(mp, ["Rotation"], (0.0, 0.0, math.pi / 2))
+            nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+            nt.links.new(mp.outputs["Vector"], br.inputs["Vector"])
+        else:
+            nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
         ramp = nt.nodes.new("ShaderNodeValToRGB")
         stops = [(0.0, (0.09, 0.030, 0.022)), (0.20, (0.12, 0.040, 0.028)), (0.21, (0.16, 0.052, 0.031)),
                  (0.38, (0.19, 0.061, 0.035)), (0.39, (0.26, 0.078, 0.044)), (0.78, (0.31, 0.093, 0.051)),
@@ -142,7 +148,7 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
         mx = nt.nodes.new("ShaderNodeMix")
         mx.data_type = "RGBA"
         sock = lambda socks, nm: [s for s in socks if s.name == nm and s.type == "RGBA"][0]
-        sock(mx.inputs, "B").default_value = (0.45, 0.43, 0.40, 1)   # mortar (S03)
+        sock(mx.inputs, "B").default_value = (0.36, 0.35, 0.33, 1)   # r02: mid-grey mortar (S03/S05; reviewer r01)
         nt.links.new(br.outputs["Fac"], mx.inputs[0])
         nt.links.new(ramp.outputs["Color"], sock(mx.inputs, "A"))
         col_socket = sock(mx.outputs, "Result")
@@ -180,10 +186,13 @@ def material(name, color, rough=0.8, metal=0.0, trans=0.0, ior=1.45, kind=None, 
 
 MAT = {
     "brick": material("RAIL2 | Brick running bond", (0.2425, 0.0725, 0.04), 0.88, kind="brick", var=0.10, vscale=2.0),
+    "brick_v": material("RAIL2 | Brick frieze band vertical bond", (0.2425, 0.0725, 0.04), 0.88, kind="brick", var=0.10, vscale=2.0, rot90=True),
+    "shadow": material("RAIL2 | Frieze joint shadow", (0.035, 0.03, 0.025), 0.95),
+    "base_dark": material("RAIL2 | Grade line dark", (0.10, 0.095, 0.085), 0.95),
     "brickA": material("RAIL2 | Brick unit A", (0.32, 0.095, 0.052), 0.85, var=0.08, vscale=40),
     "brickB": material("RAIL2 | Brick unit B", (0.2425, 0.0725, 0.04), 0.85, var=0.08, vscale=40),
     "brickC": material("RAIL2 | Brick unit C", (0.165, 0.05, 0.028), 0.85, var=0.08, vscale=40),
-    "mortar": material("RAIL2 | Mortar", (0.45, 0.43, 0.40), 0.95),
+    "mortar": material("RAIL2 | Mortar", (0.36, 0.35, 0.33), 0.95),
     "curtain": material("RAIL2 | Curtain sheer white", (0.78, 0.77, 0.74), 0.9),
     "stone": material("RAIL2 | Limestone", (0.70, 0.64, 0.53), 0.75, var=0.06, vscale=6),
     "stone_dark": material("RAIL2 | Limestone incised letter shadow", (0.42, 0.38, 0.31), 0.9),
@@ -197,7 +206,7 @@ MAT = {
     "membrane": material("RAIL2 | Roof membrane", (0.62, 0.62, 0.60), 0.85, var=0.04, vscale=1.5),
     "metal": material("RAIL2 | Metal light grey", (0.55, 0.56, 0.57), 0.40, metal=0.7),
     "grille": material("RAIL2 | Metal dark grille", (0.06, 0.06, 0.06), 0.6, metal=0.5),
-    "fence": material("RAIL2 | Fence dark bronze", (0.075, 0.06, 0.045), 0.5, metal=0.6),
+    "fence": material("RAIL2 | Fence bronze khaki slats", (0.20, 0.15, 0.09), 0.5, metal=0.3),   # r02: S05 light bronze/khaki
     "mat": material("RAIL2 | Door mat", (0.04, 0.04, 0.04), 0.95),
     "sign": material("RAIL2 | Sign white", (0.85, 0.85, 0.84), 0.5),
 }
@@ -331,16 +340,16 @@ UP_SILL = 3.48
 OPEN = []
 for fc in ("SE", "NW"):
     for u in LONG_U:
-        OPEN.append(dict(face=fc, kind="arch", uc=u, w=1.17, zb=UP_SILL, zs=5.475, transom=5.37, bar=4.12, key_top=6.67))
+        OPEN.append(dict(face=fc, kind="arch", uc=u, w=1.17, zb=UP_SILL, zs=5.475, transom=5.37, bar=4.12, key_top=6.675))
 for u in (2.05, 4.17, 11.68, 13.81):
     OPEN.append(dict(face="SE", kind="ground", uc=u, w=1.17, zb=1.39, zt=2.35))
 for u in LONG_U:
     OPEN.append(dict(face="NW", kind="ground", uc=u, w=1.17, zb=1.39, zt=2.35))
-OPEN.append(dict(face="SE", kind="door2", uc=7.93, w=1.78, zb=0.0, zt=2.35))
+OPEN.append(dict(face="SE", kind="store", uc=7.84, w=2.44, zb=0.0, zt=2.35))   # r02 S05 u-ruler: storefront frame u 6.62-9.06
 for fc, aw in (("SW", 1.52), ("NE", 1.50)):
     for u in (1.91, 6.37):
         OPEN.append(dict(face=fc, kind="rect", uc=u, w=0.87, zb=UP_SILL, zt=5.40, bar=4.15))
-    OPEN.append(dict(face=fc, kind="arch", uc=W / 2, w=aw, zb=UP_SILL, zs=5.43, transom=5.37, bar=4.12, key_top=6.67))
+    OPEN.append(dict(face=fc, kind="arch", uc=W / 2, w=aw, zb=UP_SILL, zs=5.43, transom=5.37, bar=4.12, key_top=6.675))
 for u in (1.91, 6.37):
     OPEN.append(dict(face="SW", kind="ground", uc=u, w=0.87, zb=1.39, zt=2.35))
 OPEN.append(dict(face="SW", kind="door1", uc=W / 2, w=0.98, zb=0.08, zt=2.36))   # S03 fit: w 0.97, head 2.31-2.36, sill ~0
@@ -374,7 +383,7 @@ shell = sh.finish("RAILX_Shell_Brick")
 
 cut = MB([MAT["brick"]])
 for op in OPEN:
-    zb_cut = op["zb"] - (0.10 if op["kind"] == "door2" else (0.0 if op["kind"] == "door1" else 0.01))
+    zb_cut = op["zb"] - (0.10 if op["kind"] == "store" else (0.0 if op["kind"] == "door1" else 0.01))
     if op["kind"] == "arch":
         pts = outline(op["uc"], op["w"], zb_cut, zs=op["zs"])
     else:
@@ -492,14 +501,14 @@ for op in OPEN:
         pane(fc, fan, "glass_clear")
         window_sill(fc, uc, w, zb)
         r0, r1 = w / 2, w / 2 + 0.22
-        rowlock_ring(fc, uc, zs, r0, r1, skip_half_angle=0.13 / r1)
+        rowlock_ring(fc, uc, zs, r0, r1, skip_half_angle=0.115 / r1)
         for sgn in (-1, 1):   # limestone impost blocks at the spring line (S03 fit z 5.42-5.56; spoint_02; 1926 photo)
             ua, ub = uc + sgn * r0, uc + sgn * (r1 + 0.02)
             stone.fbox(fc, min(ua, ub), max(ua, ub), zs - 0.01, zs + 0.13, -0.01, 0.03, "stone")
         crown = zs + r0
-        kb = 0.10
+        kb = 0.11   # r02: narrow rectangular keystone (p.104 ~0.22 m) from the crown up to the frieze band bottom (S05 6.673)
         zbk = zs + math.sqrt(r0 * r0 - kb * kb)
-        stone.fprism(fc, [(uc - kb, zbk), (uc, crown), (uc + kb, zbk), (uc + 0.15, op["key_top"]), (uc - 0.15, op["key_top"])], -0.01, 0.035, "stone")
+        stone.fprism(fc, [(uc - kb, zbk), (uc, crown), (uc + kb, zbk), (uc + kb, op["key_top"]), (uc - kb, op["key_top"])], -0.01, 0.035, "stone")
     elif kind in ("rect", "ground"):
         zt = op["zt"]
         frames.fring(fc, outline(uc, w, zb, zt=zt), outline(uc, w, zb, zt=zt, inset=FW), DF0, DF1, "frame")
@@ -511,23 +520,28 @@ for op in OPEN:
             pane(fc, outline(uc, w, zb, zt=zt, inset=FW), "glass_frost")
         window_sill(fc, uc, w, zb)
         soldier_course(fc, u0 - 0.10, u1 + 0.10, zt)
-    elif kind == "door2":   # SE storefront double door, black aluminium, full glass
+    elif kind == "store":   # r02 SE storefront (S05 u-ruler): sidelight | single door, pull on its left stile | sidelight
         zt = op["zt"]
         fw = 0.05
         frames.fring(fc, outline(uc, w, zb, zt=zt), outline(uc, w, zb, zt=zt, inset=fw), DDF0, DDF1, "frame")
         frames.fbox(fc, u0 + fw, u1 - fw, 0.0, 0.02, -T - 0.02, 0.02, "frame")  # threshold plate
-        lw = (w - 2 * fw) / 2
-        for k in range(2):
-            a = u0 + fw + k * lw
-            b = a + lw
-            st, tr, brl = 0.055, 0.07, 0.13
-            outer = [(a + 0.003, 0.02), (b - 0.003, 0.02), (b - 0.003, zt - fw), (a + 0.003, zt - fw)]
-            inner = [(a + st, 0.02 + brl), (b - st, 0.02 + brl), (b - st, zt - fw - tr), (a + st, zt - fw - tr)]
-            frames.fring(fc, outer, inner, -0.17, -0.13, "frame")
-            pane(fc, inner, "glass_clear", d=DDG)
-            px = b - 0.10 if k == 0 else a + 0.10
-            frames.fbox(fc, px - 0.015, px + 0.015, 0.85, 1.85, -0.13, -0.07, "frame")  # pull handles
-        soldier_course(fc, u0 - 0.10, u1 + 0.10, zt)
+        m0, m1 = 7.44, 8.35   # mullion centres either side of the door leaf (S05: dark mullion band u 8.23-8.39)
+        for mc in (m0, m1):
+            frames.fbox(fc, mc - 0.03, mc + 0.03, 0.0, zt - fw, DDF0, DDF1, "frame")
+        for a, b in ((u0 + fw, m0 - 0.03), (m1 + 0.03, u1 - fw)):   # fixed sidelights with a bottom rail
+            frames.fbox(fc, a, b, 0.0, 0.15, DDF0 + 0.01, DDF1 - 0.01, "frame")
+            pane(fc, [(a, 0.15), (b, 0.15), (b, zt - fw), (a, zt - fw)], "glass_clear", d=DDG)
+        a, b = m0 + 0.03, m1 - 0.03
+        st, tr, brl = 0.06, 0.07, 0.13
+        outer = [(a + 0.003, 0.02), (b - 0.003, 0.02), (b - 0.003, zt - fw), (a + 0.003, zt - fw)]
+        inner = [(a + st, 0.02 + brl), (b - st, 0.02 + brl), (b - st, zt - fw - tr), (a + st, zt - fw - tr)]
+        frames.fring(fc, outer, inner, -0.17, -0.13, "frame")
+        pane(fc, inner, "glass_clear", d=DDG)
+        px = a + 0.035   # S05: offset pull on the left stile at u ~7.5, z ~0.85-1.15
+        frames.fbox(fc, px - 0.012, px + 0.012, 0.85, 1.15, -0.105, -0.085, "metal")
+        for zz in (0.87, 1.13):
+            frames.fbox(fc, px - 0.008, px + 0.008, zz - 0.008, zz + 0.008, -0.13, -0.085, "metal")
+        soldier_course(fc, 6.40, 9.25, zt)   # S05: soldier lintel u 6.40-9.25
     elif kind == "door1":   # SW entrance: full-lite black aluminium door in a limestone surround
         zt = op["zt"]
         fw = 0.05
@@ -547,33 +561,59 @@ for op in OPEN:
         stone.fbox(fc, u0 - SJ, u1 + SJ, zt, zt + 0.24, -0.01, 0.045, "stone")
 
 # ---------------------------------------------------------------- stone trim, cornice, coping, base
-for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):   # corner blocks under the cornice
-    p, e, a = 0.02, 0.05, 0.46
+for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):   # corner blocks (r02: S05 corner B ~0.33 m per face, z 6.675-7.095)
+    p, e, a = 0.02, 0.05, 0.33
     pts = [(sx * (L / 2 + p), sy * (W / 2 + p)), (sx * (L / 2 - a), sy * (W / 2 + p)), (sx * (L / 2 - a), sy * (W / 2 - e)),
            (sx * (L / 2 - e), sy * (W / 2 - e)), (sx * (L / 2 - e), sy * (W / 2 - a)), (sx * (L / 2 + p), sy * (W / 2 - a))]
     if sx * sy < 0:
         pts = pts[::-1]
-    stone.pprism(pts, 6.77, 7.18, "stone")
+    stone.pprism(pts, 6.675, 7.095, "stone")
 stone.rect_ring(0.05, -0.10, 7.83, 8.15, "stone")   # cornice fascia
 stone.rect_ring(0.12, -0.10, 8.15, 8.23, "stone")   # bed moulding
 stone.rect_ring(0.20, -0.10, 8.23, 8.31, "stone")   # corona
 stone.rect_ring(0.05, -T - 0.05, Z_TOP, 9.66, "stone")   # coping
-# SW tablet and date blocks
-stone.fbox("SW", W / 2 - 2.84, W / 2 + 2.84, 7.20, 7.62, -0.01, 0.02, "stone")   # S03 fit: tablet u 1.19-6.87 about the arch axis
-for u in (1.91, 6.37):   # date blocks (S03 crop check ~0.34 x 0.25, z 6.07-6.32; plain left, "1926" right)
-    stone.fbox("SW", u - 0.17, u + 0.17, 6.07, 6.32, -0.01, 0.02, "stone")
+# SW tablet: three jointed stones (r02: S03 fit z 7.12-7.58; joints from the S03 v2 ray/plane, tablet-relative; p.104 shows
+# no joint between AMERICAN and RAILWAY) and the date blocks
+TZ0, TZ1 = 7.12, 7.58
+TAB = [W / 2 - 2.84, W / 2 - 2.84 + 2.704, W / 2 - 2.84 + 4.386, W / 2 + 2.84]
+for k in range(3):
+    stone.fbox("SW", TAB[k] + (0.003 if k else 0.0), TAB[k + 1] - (0.003 if k < 2 else 0.0), TZ0, TZ1, -0.01, 0.02, "stone")
+for uj in TAB[1:3]:
+    stone.fbox("SW", uj - 0.004, uj + 0.004, TZ0 + 0.002, TZ1 - 0.002, -0.01, 0.012, "stone_dark")   # recessed joint
+for u in (1.91, 6.37):   # date blocks (r02: S03 fit ~0.42 x 0.33, z 5.945-6.275; plain left, "1926" right)
+    stone.fbox("SW", u - 0.21, u + 0.21, 5.945, 6.275, -0.01, 0.02, "stone")
 stone_ob = stone.finish("RAILX_Limestone_Trim", uv=True)
 
-base = MB([MAT["concrete"]])
+# r02 frieze belts on all four faces (S05 corner B dark-line profile: z 6.67-6.68, 7.03-7.04, 7.61, 7.69-7.70, 7.82-7.83;
+# S03 and p.104 show them running from corner block to corner block and round the building)
+fb = MB([MAT["brick_v"]])
+for fc, ln in (("SE", L), ("NW", L), ("SW", W), ("NE", W)):
+    fb.fbox(fc, 0.33, ln - 0.33, 6.68, 7.03, -0.01, 0.004, "brick_v")   # lower band, vertical running bond, between corner blocks
+    for z0, z1 in ((6.668, 6.68), (7.03, 7.042)):
+        fb.fbox(fc, 0.33, ln - 0.33, z0, z1, -0.01, 0.002, "shadow")
+    ext = 0.0125 if fc in ("SE", "NW") else 0.0   # long faces run past the corners (no coplanar overlaps)
+    ua, ub = -ext, ln + ext
+    for z0, z1 in ((7.605, 7.615), (7.695, 7.705)):
+        fb.fbox(fc, ua, ub, z0, z1, -0.01, 0.002, "shadow")
+    fb.fbox(fc, ua, ub, 7.615, 7.695, -0.01, 0.008, "mortar")   # stretcher course, units ~12 mm proud
+    n = max(1, round((ub - ua) / 0.2032))
+    bw = (ub - ua) / n
+    for k in range(n):
+        a = ua + k * bw + 0.0045
+        fb.fbox(fc, a, a + bw - 0.009, 7.6195, 7.6905, -0.01, 0.012, brick_key())
+    soldier_course(fc, ua, ub, 7.705, h=0.125)   # rowlock course under the cornice (units ~0.06 x 0.12 on end)
+fb.finish("RAILX_Frieze_Belts", uv=True)
+
+base = MB([MAT["base_dark"]])
 DOOR1_HALF = 0.49 + 0.29   # half door width + surround jamb
 for fc, ln in (("SE", L), ("NW", L), ("SW", W), ("NE", W)):
     spans = [(-0.02, ln + 0.02)]
     if fc == "SE":
-        spans = [(-0.02, 7.04), (8.82, ln + 0.02)]
+        spans = [(-0.02, 6.62), (9.06, ln + 0.02)]
     if fc == "SW":
         spans = [(-0.02, W / 2 - DOOR1_HALF), (W / 2 + DOOR1_HALF, ln + 0.02)]
-    for a, b in spans:   # low concrete foundation strip (no stone water table; D14)
-        base.fbox(fc, a, b, 0.0, 0.20, -0.03, 0.012, "concrete")
+    for a, b in spans:   # r02: thin dark grade line only (S03/S05: brick runs down to the mulch; reviewer r01; D14)
+        base.fbox(fc, a, b, 0.0, 0.05, -0.03, 0.006, "base_dark")
 base_ob = base.finish("RAILX_Base_Strip", uv=True)
 # SW stoop: low concrete pad, asymmetric as in S03 (from the surround's right edge toward corner D), and doormat
 stp = MB([MAT["concrete"]])
@@ -586,13 +626,37 @@ glass.finish("RAILX_Glazing", shadow=False)
 soldier.finish("RAILX_Soldier_Lintels")
 rowlock.finish("RAILX_Rowlock_Arch_Rings")
 
-# ---------------------------------------------------------------- lettering (Bfont -> mesh)
-def text_object(name, body, face, uc, zc, d, width=None, height=None, stretch=False):
+# ---------------------------------------------------------------- lettering (r02: system serif font -> mesh; font datablock removed)
+FONT_PATH = next((p for p in (r"C:\Windows\Fonts\pala.ttf", r"C:\Windows\Fonts\BKANT.TTF", r"C:\Windows\Fonts\times.ttf",
+                              r"C:\Windows\Fonts\georgia.ttf") if os.path.exists(p)), None)
+FONT = bpy.data.fonts.load(FONT_PATH) if FONT_PATH else None
+
+
+def text_extent(body):   # natural (width, height) of one line at size 1
+    cu = bpy.data.curves.new("tmp_measure_crv", "FONT")
+    cu.body = body
+    cu.size = 1.0
+    if FONT:
+        cu.font = FONT
+    tob = bpy.data.objects.new("tmp_measure", cu)
+    scene.collection.objects.link(tob)
+    me = bpy.data.meshes.new_from_object(tob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(tob, do_unlink=True)
+    bpy.data.curves.remove(cu)
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    bpy.data.meshes.remove(me)
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+
+def text_object(name, body, face, uc, zc, d, width=None, height=None, stretch=False, scale=None):
     cu = bpy.data.curves.new(name + "_crv", "FONT")
     cu.body = body
     cu.align_x = "CENTER"
     cu.align_y = "CENTER"
     cu.size = 1.0
+    if FONT:
+        cu.font = FONT
     tob = bpy.data.objects.new(name + "_tmp", cu)
     scene.collection.objects.link(tob)
     deps = bpy.context.evaluated_depsgraph_get()
@@ -610,6 +674,8 @@ def text_object(name, body, face, uc, zc, d, width=None, height=None, stretch=Fa
     sx = sy = s
     if stretch and width and height:   # condensed lettering: fit width and height independently
         sx, sy = width / (max(xs) - min(xs)), height / (max(ys) - min(ys))
+    if scale:   # explicit (sx, sy): one condensing factor shared by several lines
+        sx, sy = scale
     for v in me.vertices:
         v.co = F(face, uc + sx * (v.co.x - cx), zc + sy * (v.co.y - cy), d)
     me.materials.clear()
@@ -621,21 +687,57 @@ def text_object(name, body, face, uc, zc, d, width=None, height=None, stretch=Fa
     return ob, sy * (max(ys) - min(ys)), sx * (max(xs) - min(xs))
 
 
-_, th, tw = text_object("RAILX_Tablet_Inscription", "AMERICAN RAILWAY ASSOCIATION BUILDING", "SW", W / 2, 7.41, 0.0215, width=5.20, height=0.23, stretch=True)
-_, dh, dw = text_object("RAILX_Date_1926", "1926", "SW", 6.37, 6.195, 0.0215, width=0.27, height=0.14, stretch=True)
-LOG["lettering"] = {"tablet_text_height": th, "tablet_text_width": tw, "date_height": dh, "date_width": dw}
+WORDS = ("AMERICAN RAILWAY", "ASSOCIATION", "BUILDING")   # one word group per stone (p.104 / S03)
+TXT_H = 0.32   # ~70 % of the 0.46 m tablet (reviewer r01: 70-80 %; p.104/S03 measure ~60-72 %)
+ext_ = [text_extent(wd) for wd in WORDS]
+sy_t = TXT_H / max(h for _, h in ext_)
+sx_t = min((TAB[k + 1] - TAB[k] - 0.20) / ext_[k][0] for k in range(3))   # one condensing factor for all three stones
+for k, wd in enumerate(WORDS):
+    text_object("RAILX_Tablet_Inscription_%d" % (k + 1), wd, "SW", (TAB[k] + TAB[k + 1]) / 2, (TZ0 + TZ1) / 2, 0.0215, scale=(sx_t, sy_t))
+dw_, dh_ = text_extent("1926")
+dsy = 0.205 / dh_
+dsx = min(dsy, 0.31 / dw_)
+text_object("RAILX_Date_1926", "1926", "SW", 6.37, (5.945 + 6.275) / 2, 0.0215, scale=(dsx, dsy))
+if FONT:
+    bpy.data.fonts.remove(FONT)
+LOG["lettering"] = {"font": FONT_PATH or "Blender built-in (no serif system font found)", "words": WORDS, "stone_edges_u": TAB,
+                    "text_height": TXT_H, "condense_sx_over_sy": sx_t / sy_t, "word_widths": [sx_t * e[0] for e in ext_],
+                    "date_height": 0.205, "date_width": dsx * dw_}
 
 # ---------------------------------------------------------------- lights, card reader
 fx = MB([MAT["frame"]])
-def gooseneck(face, u, z_arm, reach=0.32):
-    fx.fbox(face, u - 0.06, u + 0.06, z_arm - 0.08, z_arm + 0.08, -0.005, 0.02, "frame")       # wall plate
-    fx.fbox(face, u - 0.015, u + 0.015, z_arm - 0.015, z_arm + 0.015, 0.02, reach, "frame")   # arm
-    p = F(face, u, 0.0, reach)
-    fx.cone(p.x, p.y, z_arm - 0.17, 0.16, z_arm - 0.03, 0.05, "frame")                      # shade
+
+
+def tube(p0, p1, r, key, nseg=8):   # round bar between two building-frame points (ends overlap by r/2)
+    ax = p1 - p0
+    ax.normalize()
+    ref = Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))
+    e1 = ax.cross(ref)
+    e1.normalize()
+    e2 = ax.cross(e1)
+    a, b = p0 - ax * (r / 2), p1 + ax * (r / 2)
+    ring = lambda c: [c + r * (math.cos(2 * math.pi * k / nseg) * e1 + math.sin(2 * math.pi * k / nseg) * e2) for k in range(nseg)]
+    fx.prism(ring(b), ring(a), key)
+
+
+def gooseneck(face, u, zp, reach=0.34):   # r02 barn light (S05): round wall plate, gooseneck arm, dome shade with flared rim
+    fx.fprism(face, [(u + 0.075 * math.cos(2 * math.pi * k / 20), zp + 0.075 * math.sin(2 * math.pi * k / 20)) for k in range(20)],
+              -0.005, 0.02, "frame")
+    arm = [(0.02, 0.0), (0.08, 0.04), (0.14, 0.14), (0.22, 0.20), (0.30, 0.19), (reach, 0.14), (reach, 0.12)]
+    P = [F(face, u, zp + dz, d) for d, dz in arm]
+    for a, b in zip(P[:-1], P[1:]):
+        tube(a, b, 0.012, "frame")
+    c = F(face, u, 0.0, reach)
+    for z0, r0, z1, r1 in ((0.08, 0.022, 0.12, 0.022), (0.04, 0.07, 0.08, 0.03), (-0.02, 0.13, 0.04, 0.07),
+                           (-0.08, 0.17, -0.02, 0.13), (-0.10, 0.19, -0.08, 0.17)):
+        fx.cone(c.x, c.y, zp + z0, r0, zp + z1, r1, "frame", nseg=24)
+    fx.cone(c.x, c.y, zp - 0.102, 0.18, zp - 0.1005, 0.18, "sign", nseg=24)   # white shade interior seen from below
+
+
 for u in (3.11, 5.41):   # S03 fit: lamps at u 3.07 / 5.37, shade mid z 1.90
-    gooseneck("SW", u, 2.00)
-for u in (6.43, 9.14):
-    gooseneck("SE", u, 2.01)
+    gooseneck("SW", u, 1.89)
+for u in (6.44, 9.19):   # r02 S05 u-ruler: wall plates at the storefront frame edges, plate centre z ~1.92
+    gooseneck("SE", u, 1.92)
 fx.fbox("SW", W / 2 - 0.94, W / 2 - 0.86, 0.84, 0.99, -0.005, 0.03, "frame")   # card reader (S03 fit z 0.91)
 fx.finish("RAILX_Lights_CardReader")
 
@@ -676,7 +778,7 @@ cl.finish("RAILX_Upper_Ceiling")
 
 # ---------------------------------------------------------------- equipment yard (estimate)
 yd = MB([MAT["fence"]])
-def fence_run(x0, x1, y, gate=None, h=2.40):
+def fence_run(x0, x1, y, gate=None, h=1.95):   # r02: S05 shows the NE ground window heads above the fence
     n = int((x1 - x0) / 0.08)
     for k in range(n):
         a = x0 + 0.015 + k * 0.08
@@ -685,7 +787,7 @@ def fence_run(x0, x1, y, gate=None, h=2.40):
         yd.pbox(a, a + 0.066, y - 0.012, y + 0.012, 0.06, h, "fence")
     for z in (0.12, h - 0.10):
         yd.pbox(x0, x1, y + 0.012, y + 0.05, z, z + 0.06, "fence")
-def fence_run_y(y0, y1, x, h=2.40):
+def fence_run_y(y0, y1, x, h=1.95):
     n = int((y1 - y0) / 0.08)
     for k in range(n):
         a = y0 + 0.015 + k * 0.08
@@ -697,12 +799,12 @@ X0 = L / 2 + 0.05
 fence_run(X0, X0 + 3.65, YF, gate=X0 + 1.85)
 fence_run_y(YF, -W / 2 - 0.01, X0)
 for x in (X0, X0 + 0.65, X0 + 3.05, X0 + 3.65):
-    yd.pbox(x - 0.04, x + 0.04, YF - 0.04, YF + 0.04, 0.0, 2.48, "fence")
-yd.pbox(X0 + 1.20, X0 + 1.50, YF - 0.035, YF - 0.025, 1.45, 1.90, "sign")
+    yd.pbox(x - 0.04, x + 0.04, YF - 0.04, YF + 0.04, 0.0, 2.02, "fence")
+yd.pbox(X0 + 1.20, X0 + 1.50, YF - 0.035, YF - 0.025, 1.15, 1.55, "sign")
 YN = W / 2 - 0.10
 fence_run(X0, L / 2 + 3.67, YN)
 for x in (X0, L / 2 + 1.85, L / 2 + 3.67):
-    yd.pbox(x - 0.04, x + 0.04, YN - 0.04, YN + 0.04, 0.0, 2.48, "fence")
+    yd.pbox(x - 0.04, x + 0.04, YN - 0.04, YN + 0.04, 0.0, 2.02, "fence")
 yd.pbox(L / 2 + 0.02, L / 2 + 3.30, 0.97, 4.00, 0.0, 0.10, "concrete")
 for y in (3.35, 2.15):
     cx = L / 2 + 1.10

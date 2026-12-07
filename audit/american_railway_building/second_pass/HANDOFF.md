@@ -1,38 +1,32 @@
 # HANDOFF: american_railway_building (Rossen second pass, exterior-only)
 
-Updated: 2026-12-07 ~11:20Z. r01 is committed in 072a734, and its primary review is running. Read `audit/second_pass_rossen_next30/AGENT_BRIEF.md` first.
+Updated: 2026-12-07 ~14:45Z (after the 13:07Z force-cancel and 14:34Z restart). Read `audit/second_pass_rossen_next30/AGENT_BRIEF.md` first.
 
 ## State
 
-- **Phase:** in_review.
-  - Current revision: r01. Asset SHA-256 `fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c`.
+- **Phase:** fixing (r02 in development).
+- **Asset on disk:** still r01. SHA-256 `fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c`.
   - Cache copy: `cache/american_railway_building/assets/r01_fbd1abc7cfc2.blend`.
-  - Commit: 072a734.
-- **Primary review r01:** started about 11:12Z. Reviewer conversation `7c7f1247-8bdb-4b00-8523-7aa7d4d563e6`; review folder `review_r01/`. Do not change the asset or the r01 renders until it returns.
-- **Baseline cache copy:** `cache/american_railway_building/assets/r00_baseline_27999a009409.blend` (first pass, graded 8.5).
-- **r01 folder** `r01/` contains:
-  - the 13 official views
-  - `change_log.md`, including the S03 camera refit note
-  - `fresh_open_check.json`, `build_summary.json`, `render_meta.json`
-  - `comparisons/`
-  - Matched renders and close-ups are in `cache/american_railway_building/dev/r01_final/`, outside git.
-- **Research:**
-  - `reference_index.json`, `coverage_matrix.md`, `discrepancy_checklist.md`, `lidar_stats.json`
-  - `viewpoint_log.json`: V03 is the S03 camera, v2 fit.
-  - `research_s03_fit.json` is v2: SW and SE points, rms 3.04 px. The v1 SW-only fit is kept as `research_s03_fit_v1.json`.
-  - `research_spoint02_fit.json`
-  - Dossier addendum in `research/second_pass/buildings/american_railway_building/README.md`.
-- **interior_status:** provisional `partial` (from r00). Re-check it with cutaways at the end.
+  - Baseline cache copy: `cache/american_railway_building/assets/r00_baseline_27999a009409.blend` (first pass, graded 8.5).
+- **Commits:** f5a1ecd baseline, a289706 research, e35f9ef research checkpoint, 24c294e dev build and tools, 072a734 r01, d51b9c9 review_r01 + status + r02 WIP.
+- **Primary review r01** (`review_r01/`, reviewer conversation `7c7f1247-8bdb-4b00-8523-7aa7d4d563e6`):
+  - Exterior **8.80**: windows 2.65, signature 1.90, proportions 1.95, materials 1.30, consistency 1.00.
+  - Failed gate: `no_unresolved_material_discrepancy` (frieze belts missing; D04 storefront wrong).
+  - Interior: partial, not scored (exterior-only mode).
+- **interior_status:** provisional `partial`. Re-check with cutaways at the end (`tools/interior_cutaways.py`).
 
-## r02 work in progress (builder only; the asset is untouched)
+## r02 changes (builder edited; verify with a dev build before packaging)
 
-- The builder now says `REV = "r02"`.
-- `ARB_OUT` / `ARB_SUMMARY` env overrides let dev builds go to the cache. A dev build makes no cache asset copy. Use `dev_batch.py <tag> --out <cache path>.blend` while a review is running.
-- Candidate brick change, dev tag r02a:
-  - The brick Color output now carries a per-unit random value. A ramp maps it to 4 unit classes: dark purple-brown, dark red, red and light red-orange.
-  - The r01 mean albedo is kept.
-  - The bump is inverted, so joints are recessed.
-  - Check the S03 colour ratios against r01 (1.00-1.10) before adopting it.
+See `r02/change_log.md` (asset SHA placeholder `ASSET_SHA_PENDING` must be filled in) and `discrepancy_checklist.md` D04 and D16-D22.
+
+- Frieze belts `RAILX_Frieze_Belts` on all four faces: vertical-bond band z 6.68-7.03 (material `brick_v`, rotated brick mapping), shadow strips, stretcher course 7.62-7.69 and a rowlock course from 7.705 (h 0.125).
+- SE storefront (D04): `kind="store"` at u 6.62-9.06, mullions 7.44 / 8.35, sidelights with bottom rails, door leaf 7.47-8.32 with a metal pull, soldier lintel 6.40-9.25 at z 2.35.
+- Tablet: three stone blocks with recessed joints, z 7.12-7.58, symmetric about W/2; serif lettering (Palatino, converted to mesh, font datablock removed), "1926" on the right date block.
+- Corner blocks a 0.33, z 6.675-7.095; keystones 0.11 from intrados to key_top 6.675.
+- Date blocks 0.42 x 0.33 at u 1.91 / 6.37, z 5.945-6.275.
+- Gooseneck lamps (SW 3.11 / 5.41, SE 6.44 / 9.19), domed shades.
+- Mortar size 0.0042, colour (0.36, 0.35, 0.33); dark base strip z 0-0.05.
+- Yard fence h 1.95, khaki bronze slats.
 
 ## Builder
 
@@ -42,6 +36,7 @@ Updated: 2026-12-07 ~11:20Z. r01 is committed in 072a734, and its primary review
   - removes the foliage library
   - rebuilds the exterior (RAILX_* objects)
   - writes the asset plus a cache copy `assets/rNN_<sha12>.blend`
+  - `ARB_OUT` / `ARB_SUMMARY` env overrides send dev builds to the cache (no cache asset copy).
 - **Building frame:** origin O = (-0.478138, -0.657878), rot z 39.37 deg.
   - Corners: A = (+L/2, +W/2), B = (+L/2, -W/2), C = (-L/2, -W/2), D = (-L/2, +W/2), with L 15.855, W 8.282.
   - u per face: SE from C, NW from A, SW from D, NE from B.
@@ -50,39 +45,24 @@ Updated: 2026-12-07 ~11:20Z. r01 is committed in 072a734, and its primary review
 
 The tools are in `tools/`. Run them from the working copy, starting with `Set-Location <WC>;`.
 
-- `dev_batch.py <tag> [--out <path>] [--views a,b|none]`: build, fresh-open check, S03 matched render, crops and a colour check, into `cache/.../dev/<tag>`.
-- `package_rev.py rNN [--prev rMM]`:
-  - copies the builder
-  - renders the official 13 views (sp_render) into `rNN/`
-  - puts matched renders into `cache/.../dev/rNN_final`
-  - writes comparison JPEGs into `rNN/comparisons/`
-  - writes `render_meta.json`
-  - It uses the v2 S03 camera.
+- `dev_batch.py <tag> [--out <path>] [--views a,b|none] [--scale f]`: build, fresh-open check, S03 matched render, crops and colour check, into `cache/.../dev/<tag>`. With no `--out` it writes the canonical asset and the cache copy.
+- `package_rev.py rNN [--prev rMM]`: copies the builder, renders the 13 official views into `rNN/`, matched renders into `cache/.../dev/rNN_final`, comparison JPEGs into `rNN/comparisons/`, and `render_meta.json`.
 - `s03_refresh.py rNN`: re-renders S03 only, plus its 4 comparisons.
-- Other tools: `render_matched.py`, `crop_compare.py`, `compare_sheets.py`, `fit_s03.py`, `fit_s03b.py`, `fit_spoint02.py`.
+- `interior_cutaways.py`: end-of-run interior evidence (run through `run_blender.py`).
+- Others: `render_matched.py`, `crop_compare.py`, `compare_sheets.py`, `fit_s03.py`, `fit_s03b.py`, `fit_spoint02.py`, `frieze_zoom.py`, `frieze_courses.py`, `frieze_part3.py`.
+- Camera fits: `research_s03_fit.json` (v2), `research_spoint02_fit.json` (S05; source px = view px x 1.31).
 - Commit: `python audit/second_pass_rossen_next30/tools/git_sync.py --building american_railway_building -m "..."`
 
 ## Next steps
 
-1. When review_r01 returns:
-   - Verify `result.json`: the SHA, and that the score equals the sum of the awards.
-   - Commit it and add it to the status.json reviews.
-2. Fix every supported finding in r02:
-   - Set `REV` to r02 (already done).
-   - Run a dev build at the canonical path, then `package_rev.py r02 --prev r01`.
-   - Write the change log, update status.json, commit.
-   - Get a fresh primary review.
-3. When a primary review reaches 9.5 with every gate passing, run a confirmation review (`review_rNN_confirm/`), then follow brief 1.2.
-4. Finish:
-   - Restore the best confirmed asset byte-for-byte.
-   - Interior cutaways.
-   - README, TODO_handoff, status.json done fields.
-   - Send the DONE message.
+1. Check the r02 dev build (`cache/.../dev/r02b`): BUILD_OK, fresh-open check, lettering, S05 storefront and frieze crops, S03 colour ratios.
+2. Final r02 build: `dev_batch.py r02f` (no `--out`), then `package_rev.py r02 --prev r01`.
+3. Fill in the SHA in `r02/change_log.md`, update status.json (in_review, r02), commit, start a fresh primary review (`review_r02/`).
+4. Iterate (r03...) until a primary review reaches 9.5 with every gate passing; then a confirmation review (`review_rNN_confirm/`), then brief 1.2 / 1.3.
+5. Finish: restore the best confirmed asset byte-for-byte, interior cutaways, README, TODO_handoff, status.json done fields, DONE message.
 
-## Open findings
+## Open findings (from review_r01 and own checks)
 
-None yet; review_r01 is pending. Known minor differences, from my own S03 check:
-- The stoop reads thin, because the ground is flat at z 0.
-- The interior seen through the SW arch is brighter than in the photo.
-- The brick unit contrast is lower than in the photo.
-- The fixtures are generic.
+- Resolved in r02 (pending review): frieze belts, storefront, tablet joints/lettering, corner blocks, keystones, lamps, date blocks.
+- Not fixable without new sources: NW/NE coverage limits, roof estimate, rooftop vent (D21, not modelled).
+- The stoop reads thin because the ground is flat at z 0.
