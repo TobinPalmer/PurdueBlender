@@ -1,0 +1,23 @@
+{
+  "asset_path": "audit/massing_lilly_hall_e7fc13e/second_pass/baseline/massing_lilly_hall_e7fc13e_baseline.blend",
+  "asset_sha256": "a623cd170e2569c280604ec0606f19a085e75f5ad0203fa26c3b7bed4b3f3017",
+  "collection": "Asset_massing_lilly_hall_e7fc13e",
+  "object_count": 4,
+  "mesh_objects": 4,
+  "bounds_min": [
+    -458.8880310058594,
+    -518.1865844726562,
+    0.0
+  ],
+  "bounds_max": [
+    -320.99774169921875,
+    -408.013427734375,
+    25.0545597076416
+  ],
+  "size_m": [
+    137.89028930664062,
+    110.17315673828125,
+    25.0545597076416
+  ],
+  "blender": "5.3.0"
+}

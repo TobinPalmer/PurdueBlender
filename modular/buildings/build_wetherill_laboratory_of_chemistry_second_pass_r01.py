@@ -720,7 +720,8 @@ def mat_emit(name, color, strength):
 P = 'WTHR2 | '
 MATDEF = {
     # exterior
-    'brick': lambda n: mat_brick(n, (0.235, 0.062, 0.036), (0.15, 0.04, 0.026), (0.36, 0.33, 0.29)),
+    # brick darkened after the r01 quick checks read lighter/pinker than the dark red-brown of the photos
+    'brick': lambda n: mat_brick(n, (0.18, 0.045, 0.030), (0.12, 0.032, 0.022), (0.28, 0.26, 0.23)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
     'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
     'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
@@ -1935,7 +1936,12 @@ def court_walls(B):
 def monitor(B):
     x0, y0, x1, y1, zb, zt = MONITOR
     acc = B('WTHR2_Court_Monitor')
-    acc.box(x0, y0, zb, x1, y1, zb + 0.30, 'concrete')
+    # concrete curb as a ring outside the glass line (no solid block under the laylight, so no coplanar faces)
+    c = 0.25
+    acc.box(x0 - c, y0 - c, zb, x1 + c, y0, zb + 0.30, 'concrete')
+    acc.box(x0 - c, y1, zb, x1 + c, y1 + c, zb + 0.30, 'concrete')
+    acc.box(x0 - c, y0, zb, x0, y1, zb + 0.30, 'concrete')
+    acc.box(x1, y0, zb, x1 + c, y1, zb + 0.30, 'concrete')
     flat_box(acc, x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, zt - 0.22, zt, 'copper', 'ceiling', 'copper_dark')
     for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
         acc.box(x - 0.08, y - 0.08, zb + 0.30, x + 0.08, y + 0.08, zt - 0.22, 'frame')

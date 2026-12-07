@@ -171,7 +171,12 @@ def court_walls(B):
 def monitor(B):
     x0, y0, x1, y1, zb, zt = MONITOR
     acc = B('WTHR2_Court_Monitor')
-    acc.box(x0, y0, zb, x1, y1, zb + 0.30, 'concrete')
+    # concrete curb as a ring outside the glass line (no solid block under the laylight, so no coplanar faces)
+    c = 0.25
+    acc.box(x0 - c, y0 - c, zb, x1 + c, y0, zb + 0.30, 'concrete')
+    acc.box(x0 - c, y1, zb, x1 + c, y1 + c, zb + 0.30, 'concrete')
+    acc.box(x0 - c, y0, zb, x0, y1, zb + 0.30, 'concrete')
+    acc.box(x1, y0, zb, x1 + c, y1, zb + 0.30, 'concrete')
     flat_box(acc, x0 - 0.25, y0 - 0.25, x1 + 0.25, y1 + 0.25, zt - 0.22, zt, 'copper', 'ceiling', 'copper_dark')
     for (x, y) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
         acc.box(x - 0.08, y - 0.08, zb + 0.30, x + 0.08, y + 0.08, zt - 0.22, 'frame')

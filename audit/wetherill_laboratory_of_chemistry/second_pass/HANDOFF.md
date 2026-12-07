@@ -3,7 +3,33 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
-## Paused 2026-12-07 ~15:15Z (coordinator pause request: laptop restart)
+## State 2026-12-07 ~18:00Z (resumed after the 15:25Z reboot; split research mode since 17:37Z)
+
+- Asset on disk: still the r01 draft `847190a3...` (11.65 MB, committed in e1cece0; its fresh-open check is
+  `r01/fresh_open_check.json`). NOT the final r01: builder_src has edits not yet built - p2 darker red-brown brick
+  (photo sRGB ~118/47/37), p5 E court monitor as a 4-box ring curb outside the glass instead of the solid block (fix
+  attempt #1 for the black monitor panes seen in the r01_test4 cut plan; root cause NOT confirmed), render_extra
+  matched-view suns.
+- The r01 build, fresh-open check, probe, monitor gate, render_extra (33 views, scale 0.6, 12 spp) and the official
+  sp_render set run in ONE Blender session: `tools/blender_session.py` (writes `r01/session_steps.json`), queued
+  17:52Z through run_blender with `--timeout 21600 --wait 28800` (queue ~23 deep, 5 slots). Logs:
+  `cache/.../session_r01.log`, `cache/.../session_r01_blender.log`. Afterwards: `tools/make_package.py r01 --skip-sp
+  --skip-extra --scale 0.6 --samples 12` (comparisons, before/after, render_meta.json) and the gate crop
+  `cache/.../renders/r01_gate/crop_monitor.png`.
+- If the session dies: read `r01/session_steps.json` (finished steps), stop any leftover
+  `run_blender.py --building wetherill...` python process, `assemble_builder.py r01`, relaunch (command in Builder).
+- Monitor gate: the session stops after the gate render if the mean display value in the monitor is < 0.10 (black).
+  Then find the root cause from the PROBE lines (object/material hit at the monitor points) and make fix attempt #2;
+  if that fails too, record both attempts instead of guessing again.
+- Research (brief 1.7): research lead `c89286f2-b2f6-4067-95d4-93a61be95db4` owns the dossier folder,
+  `second_pass/sources/` and `reference_index.json`; I commit with git_sync `--paths` only. Sent RESEARCH REQUEST 1-8.
+  RESEARCH READY 36dbbfc1: `research_report.md` (10 ranked gaps; top: east facade schedule; Commons/lobby finishes,
+  where first-pass `audit/wetherill_lab/reference_commons.jpg` shows dark burgundy veined stone piers, a stepped
+  coffered ceiling with cove light, pendants and a frosted-glass study counter, unlike r01's oak wainscot).
+- No reviewer started yet.
+- Lesson: to stop a queued Blender job, also stop the `run_blender.py --building wetherill...` python process.
+
+## Paused 2026-12-07 ~15:15Z (superseded)
 
 - CORRECTION to commit e1cece0's message ("unbuilt", "asset unchanged 65a3fff0"): that is wrong. Killing the
   rebuild task stopped its PowerShell but not its run_blender child, which got a slot at ~15:11Z and completed the
@@ -20,11 +46,6 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restar
 - NOT done for 847190a3: cache copy (cache still holds only `assets/r01_65a3fff0a364.blend`, the previous draft),
   fresh-open check (`r01/fresh_open_check.json` is still for 65a3fff0), quick renders (`renders/r01_test4` empty).
 - No reviewer subagent has been started (no review in flight).
-- Re-run first: verify the asset still hashes to 847190a3; copy it to `assets/r01_847190a37c0b.blend`; quick renders
-  of m_north_service, m_northwest, m_northeast, int_lobby, int_hall200, int_commons, int_lab_n3, int_lab_w3,
-  cut_plan_f2 (scale 0.5, 12 samples) + contact sheets; check them; then the fresh-open check, the full r01 package,
-  change_log placeholders, status.json, commit, primary review r01.
-- Lesson: to stop a queued Blender job, also stop the `run_blender.py --building wetherill...` python process.
 
 ## State (2026-12-07 ~11:00Z, superseded by the pause entry above)
 
@@ -41,7 +62,8 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restar
 - Assemble: `python audit/wetherill_laboratory_of_chemistry/second_pass/tools/assemble_builder.py rNN` -> `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py` (+ `_rNN.py` copy); runs static checks (exit 1 on problems).
 - Build: `python audit/second_pass_rossen_next30/tools/run_blender.py --building wetherill_laboratory_of_chemistry -- --python modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass.py -- --base <cache base copy> --out <ABS asset path>`.
   The builder opens the base (SHA-checked), deletes the first-pass shell prefixes, rebuilds exterior + interior meshes by name, keeps/re-hangs the other first-pass objects (sculpture, rooftop units, Commons letters), checks bounds and z >= -0.62, purges and saves compressed.
-- Render helpers (never save): `tools/render_extra.py` (interior views, glazing/detail close-ups, plan/axo/section cutaways via in-memory bisect), `tools/contact_sheet.py`.
+- Render helpers (never save): `tools/render_extra.py` (interior views, glazing/detail close-ups, plan/axo/section cutaways via in-memory bisect), `tools/contact_sheet.py`, `tools/probe_points.py` (ray probes at the monitor + overlap list).
+- One-slot session (current way): `python audit/second_pass_rossen_next30/tools/run_blender.py --building wetherill_laboratory_of_chemistry --timeout 21600 --wait 28800 --log <cache>\session_rNN_blender.log -- --python <ABS tools\blender_session.py> -- --rev rNN --scale 0.6 --samples 12 --gate-min 0.1`, then `python audit/wetherill_laboratory_of_chemistry/second_pass/tools/make_package.py rNN --prev <previous> --skip-sp --skip-extra --scale 0.6 --samples 12`.
 
 ## Known deviations / open items
 
@@ -51,6 +73,6 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restar
 
 ## Next steps
 
-1. Check `r01/fresh_open_check.json` and the test renders in `cache/.../renders/r01_test/`; fix defects (rebuild keeps the r01 name until it is reviewed).
-2. Full r01 package in `second_pass/r01/` (13-view sp_render, render_extra interiors/close-ups/cutaways, comparisons, before/after vs baseline, render_meta.json), change_log, status, commit.
-3. Primary review r01 (fresh reviewer, brief section 10), then fix findings -> r02.
+1. When the session ends: read the build/fresh/probe/gate lines, the new SHA, `r01/fresh_open_check.json` (must be for the new SHA), the check sheets; fix defects (a rebuild keeps the r01 name until it is reviewed).
+2. make_package r01, change_log r01 entry (SHA, MB, counts, cache copy, brick + monitor before/after), status.json, commit (`--paths`, own files).
+3. Primary review r01 (fresh reviewer, brief section 10 incl. the new rule 1 line), then fix findings + research answers -> r02.
