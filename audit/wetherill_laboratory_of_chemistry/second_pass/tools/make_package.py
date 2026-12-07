@@ -26,6 +26,7 @@ PAIRS = [  # (sheet name, reference file, render_extra view)
     ('roof_aerial', 'aerial_esri_z20_plain.jpg', 'top_roof'),
     ('plan_f2', 'bcce_2006_wthr_2nd_floor_northup.jpg', 'cut_plan_f2'),
     ('portico', 'front_full_1600.jpg', 'det_portico'),
+    ('commons', 'leighty_commons_1.jpg', 'm_commons'),
 ]
 GROUPS = [('elevations', ['north', 'south', 'east', 'west']),
           ('obliques', ['northeast', 'northwest', 'southeast', 'southwest']),

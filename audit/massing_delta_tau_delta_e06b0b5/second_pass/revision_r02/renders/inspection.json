@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:/Users/Tobin/Documents/Blender/PurdueMap/modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "asset_sha256": "80cd664a7d0788ce14bf095ebfc9302eccfa2581e1495c6be0db9d945bd47fac",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "object_count": 87,
+  "mesh_objects": 38,
+  "bounds_min": [
+    312.4200134277344,
+    61.060001373291016,
+    0.0
+  ],
+  "bounds_max": [
+    336.20001220703125,
+    104.26000213623047,
+    17.389999389648438
+  ],
+  "size_m": [
+    23.779998779296875,
+    43.20000076293945,
+    17.389999389648438
+  ],
+  "blender": "5.3.0"
+}

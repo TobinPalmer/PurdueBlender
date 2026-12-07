@@ -317,6 +317,12 @@ def build_stairs_and_cores(B):
         cw = B('WTHR_StairCoreWall_F%d' % n)
         z0 = ZB if n == 1 else FFL[n] - 0.35
         for (axis, c, a, b) in core_lines(n):
+            if n == 1 and axis == 'x' and abs(c - 36.5) < 0.01:
+                # 1S02 grade exit (wthr_floorplan_1.jpg; research RR1/RR9): the east end of the SE stair opens to
+                # the exterior door in the east wall (p3b east_exit_door). Simplification (deviations.md): the
+                # real east landing is at grade; the model keeps its mid-landing over this end and leaves the
+                # end wall open on the 1st floor instead of sealing the door off in a closed pocket.
+                continue
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
         if n == 5:
             # S6 stands under the north roof slope: its walls follow the attic ceiling profile

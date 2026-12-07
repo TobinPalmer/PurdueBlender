@@ -720,16 +720,20 @@ def mat_emit(name, color, strength):
 P = 'WTHR2 | '
 MATDEF = {
     # exterior
-    # brick darkened after the r01 quick checks read lighter/pinker than the dark red-brown of the photos
-    'brick': lambda n: mat_brick(n, (0.18, 0.045, 0.030), (0.12, 0.032, 0.022), (0.28, 0.26, 0.23)),
+    # colours re-set from research RR7 / sources/color_calibration_samples.jpg (research commit 7d085665):
+    # brick body ~sRGB 125-136/68-82/56-68 with darker headers and pale buff mortar (sunlit pier medians incl.
+    # mortar ~141/113/96); limestone ~194-231/189-223/183-203 (near neutral); verdigris copper mottled
+    # 60-99/78-128/74-127 over dark bronze-brown recesses 48-66/55-70/52-65; clay tile ~178-215/115-145/95-122.
+    # Brick Color1/Color2 are mixed per brick (bias 0), so the mean brick is ~0.5*0.91*c1 + 0.5*c2 = sRGB 125/71/58.
+    'brick': lambda n: mat_brick(n, (0.27, 0.085, 0.056), (0.165, 0.050, 0.034), (0.46, 0.39, 0.28)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.50, 0.45, 0.36), (0.60, 0.55, 0.45)),
-    'lime_carved': lambda n: mat_stone(n, (0.46, 0.41, 0.33), (0.56, 0.51, 0.42), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.50, 0.45, 0.36), (0.58, 0.53, 0.44), (0.40, 0.36, 0.30), 1.6, 0.78),
+    'lime': lambda n: mat_stone(n, (0.52, 0.49, 0.43), (0.66, 0.62, 0.54)),
+    'lime_carved': lambda n: mat_stone(n, (0.48, 0.45, 0.39), (0.58, 0.545, 0.475), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.52, 0.49, 0.43), (0.62, 0.58, 0.51), (0.42, 0.39, 0.34), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
-    'copper': lambda n: mat_stone(n, (0.13, 0.25, 0.19), (0.22, 0.36, 0.30), 0.55, 2.5, 0.05),
-    'copper_dark': lambda n: mat_plain(n, (0.08, 0.14, 0.11), 0.6, 0.1),
-    'tile': lambda n: mat_tile(n, (0.20, 0.055, 0.03), (0.34, 0.11, 0.055)),
+    'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
+    'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
+    'tile': lambda n: mat_tile(n, (0.36, 0.14, 0.085), (0.60, 0.25, 0.15)),
     'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
     'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
     'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),
@@ -1276,8 +1280,13 @@ def corner_quoins(fs, u_corner, direction, z0, z1, long=0.9, short=0.5):
 
 S_W_COLS = [-34.99, -31.82, -28.65, -25.48, -22.31, -19.14, -15.97]
 S_E_COLS = [16.81, 19.98, 23.15, 26.32, 29.49, 32.66, 35.83]
-S_W_NAMES = {-25.48: 'FARADAY', -22.31: 'GIBBS', -19.14: 'PASTEUR', -15.97: 'RAMSAY'}
-S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON'}
+# Spandrel names (research RR3, south_west_wing_5_names_proof.jpg + purdue_front.jpg; Ludomir 2022 GIBBS/FARADAY).
+# The SW wing keeps 7 columns: oep_wthr_southwest_view.jpg shows 7 columns between the SW corner and the pavilion;
+# purdue_front.jpg (camera SE of the pavilion) sees only the 5 western ones because the projecting pavilion hides
+# the two nearest it. Their names are not legible in any source, so those two panels stay blank.
+S_W_NAMES = {-34.99: 'WILLSTATTER', -31.82: "VAN'T HOFF", -28.65: 'LEWIS', -25.48: 'LAVOISIER', -22.31: 'GOMBERG'}
+S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON', 26.32: 'FARADAY', 29.49: 'GIBBS', 32.66: 'PASTEUR',
+             35.83: 'RAMSAY'}
 AC_SOUTH = {(-28.65, 'A'), (-19.14, 'B'), (26.32, 'A'), (32.66, 'C')}
 
 
@@ -1441,6 +1450,31 @@ def face_north(B):
 
 
 E_COLS = [-25.66 + 3.167 * k for k in list(range(10)) + [15, 16, 17]]
+E_DOOR_K = 2      # bay 3 from the SE corner (y ~ -19.3): grade exit of the SE stair S7 (research RR1 / RR9)
+
+
+def east_exit_door(B, fs, c):
+    """Research RR1 (east_and_ne_facade_zoom.jpg): single exit door in a recessed limestone frame with a
+    cornice hood and a wall lantern each side, at grade in Row D of bay 3. Hood stays under the D belt."""
+    z0, z1 = FFL[1], FFL[1] + 2.30
+    fs.op(c - 0.55, c + 0.55, z0, z1, 'door', 'lime', leaves=1, transom=0.0, mat='door_dark')
+    fs.box(c - 0.80, c - 0.55, 0.0, 0.10, ZB, z1 + 0.22, 'lime')            # jambs
+    fs.box(c + 0.55, c + 0.80, 0.0, 0.10, ZB, z1 + 0.22, 'lime')
+    fs.box(c - 0.55, c + 0.55, 0.0, 0.10, z1, z1 + 0.22, 'lime')            # head
+    fs.box(c - 0.98, c + 0.98, 0.0, 0.26, z1 + 0.22, z1 + 0.34, 'lime')     # hood
+    fs.box(c - 1.03, c + 1.03, 0.0, 0.31, z1 + 0.34, z1 + 0.40, 'lime')     # hood cap
+    fs.box(c - 0.75, c + 0.75, 0.0, 0.50, ZB, z0 + 0.02, 'lime')            # sill / landing slab
+    f = fs.face
+    lp = B('WTHR2_Lamp_Posts')
+    for s in (-1, 1):
+        u = c + s * 1.18
+        zb = z1 - 0.35
+        lp.beam(f.p(u, 0.0, zb + 0.12), f.p(u, 0.30, zb + 0.12), 0.04, 0.04, 'lamp_green')
+        q = f.p(u, 0.30, 0.0)
+        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.06, 'lamp_green', 8, True, 0.09)
+        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.09, 'lamp_glass', 8, True, 0.11)
+        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.08, 0.13, 'lamp_green', 8, True, 0.05)
+        lp.sphere(q[0], q[1], zb + 0.11, 0.035, 'lamp_green', 6, 3)
 
 
 def face_east(B):
@@ -1451,13 +1485,18 @@ def face_east(B):
     for k, c in enumerate(E_COLS):
         if c > 20.0:
             continue
-        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), 'multi', ROW_D_NE)
+        # RR1: bay 1 (quoined SE corner) has a dark Row D panel; bay 3 has the stair exit door
+        rd = 'panel' if k == 0 else (None if k == E_DOOR_K else 'multi')
+        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), rd, ROW_D_NE)
+        if k == E_DOOR_K:
+            east_exit_door(B, fs, c)
     build_face(B, fs)
     f = Face('x', 38.65, 1, 'E_U')
     fs = FaceSpec(f, 20.054, 30.865)
     for c in E_COLS:
         if c > 20.0:
-            wing_column(fs, c, 1.6, None, (), 'multi', ROW_D_NE)
+            # RR1: north of the connector the three Row D openings are grey panels, no doors
+            wing_column(fs, c, 1.6, None, (), 'panel', ROW_D_NE)
     # T = 0.63 here (inner face aligned with the lower wall); the cap at the jog faces south
     face = fs.face
     acc = B(fs.wall_obj)
@@ -2341,6 +2380,12 @@ def build_stairs_and_cores(B):
         cw = B('WTHR_StairCoreWall_F%d' % n)
         z0 = ZB if n == 1 else FFL[n] - 0.35
         for (axis, c, a, b) in core_lines(n):
+            if n == 1 and axis == 'x' and abs(c - 36.5) < 0.01:
+                # 1S02 grade exit (wthr_floorplan_1.jpg; research RR1/RR9): the east end of the SE stair opens to
+                # the exterior door in the east wall (p3b east_exit_door). Simplification (deviations.md): the
+                # real east landing is at grade; the model keeps its mid-landing over this end and leaves the
+                # end wall open on the 1st floor instead of sealing the door off in a closed pocket.
+                continue
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
         if n == 5:
             # S6 stands under the north roof slope: its walls follow the attic ceiling profile
@@ -2445,10 +2490,22 @@ MATDEF['counter_stone'] = lambda n: mat_stone(n, (0.58, 0.52, 0.42), (0.68, 0.62
 MATDEF['carpet'] = lambda n: mat_plain(n, (0.17, 0.12, 0.11), 0.95, noise=0.08)
 MATDEF['label_white'] = lambda n: mat_plain(n, (0.85, 0.85, 0.82), 0.5)
 
-LOBBY_W = 4.95                    # lobby side walls on the portico pilaster centres
-VEST_Y, VEST_Z = -27.0, 0.80      # foot of the half flights / entrance landing level
+MATDEF['pedestal_grey'] = lambda n: mat_plain(n, (0.40, 0.41, 0.42), 0.55, noise=0.05)
+MATDEF['mosaic'] = lambda n: mat_plain(n, (0.16, 0.36, 0.34), 0.3, noise=0.45)
+MATDEF['banner_blue'] = lambda n: mat_plain(n, (0.04, 0.10, 0.28), 0.6)
+MATDEF['booth_grey'] = lambda n: mat_plain(n, (0.28, 0.29, 0.30), 0.85, noise=0.05)
+MATDEF['display_blue'] = lambda n: mat_plain(n, (0.01, 0.025, 0.08), 0.4)
+MATDEF['disc_glow'] = lambda n: mat_emit(n, (0.15, 0.45, 1.0), 2.5)
+MATDEF['letter_green'] = lambda n: mat_emit(n, (0.35, 1.0, 0.55), 3.0)
+
+LOBBY_W = 4.95                    # lobby side walls on the portico pilaster centres (photos: ~4.4, deviations.md)
+VEST_Y, VEST_Z = -27.2, 0.80      # entrance landing behind the vestibule screen = head of all three flights
 SCREEN_Y = -27.6                  # glazed vestibule screen
-LOBBY_TOP = -23.6                 # head of the central flight = edge of the 2nd-floor lobby
+LOBBY_TOP = -23.6                 # head of the two side flights = edge of the 2nd-floor lobby
+FLIGHT_X, STRINGER_X = 1.8, 2.8   # centre flight half width / outer face of the marble stringer walls
+COUNTER_SIDE = 1                  # the Commons study bar (reeded divider, Commons photo 1) is on the east side
+DISP_X0, DISP_X1, DISP_SAG = -3.1, 3.3, 0.25   # 2H01 display wall between the WTHR 200 doors; plan bulge
+DOOR_PLAQUE_X = (-5.75, 5.8)      # room plaques beside the two WTHR 200 doors (outer jamb side)
 H_ROWS = 17                       # WTHR 200 tiers (16 seat rows + back cross aisle)
 H_CY = 35.0                       # centre of the seat arcs (north of the lecture bench)
 FACING = {'N': (0.0, 1.0), 'S': (0.0, -1.0), 'E': (1.0, 0.0), 'W': (-1.0, 0.0)}
@@ -2461,17 +2518,18 @@ def pbox(acc, cx, cy, t, b, u0, u1, v0, v1, z0, z1, mat):
              (0.0, 0.0, z1 - z0), mat)
 
 
-def chair(seat, back, leg, cx, cy, facing, zf, mat='seat', w=0.44):
+def chair(seat, back, leg, cx, cy, facing, zf, mat='seat', w=0.44, sh=0.44):
+    """Side chair; sh = seat height (0.62 for counter chairs)."""
     f = FACING[facing]
     t = (-f[1], f[0])
     b = (-f[0], -f[1])
     h = w / 2.0
-    pbox(seat, cx, cy, t, b, -h, h, -h, h, zf + 0.44, zf + 0.48, mat)
-    pbox(back, cx, cy, t, b, -h, h, h - 0.035, h, zf + 0.50, zf + 0.88, mat)
+    pbox(seat, cx, cy, t, b, -h, h, -h, h, zf + sh, zf + sh + 0.04, mat)
+    pbox(back, cx, cy, t, b, -h, h, h - 0.035, h, zf + sh + 0.06, zf + sh + 0.44, mat)
     for su in (-1, 1):
         for sv in (-1, 1):
             u, v = su * (h - 0.035), sv * (h - 0.035)
-            pbox(leg, cx, cy, t, b, u - 0.014, u + 0.014, v - 0.014, v + 0.014, zf, zf + 0.44, 'steel')
+            pbox(leg, cx, cy, t, b, u - 0.014, u + 0.014, v - 0.014, v + 0.014, zf, zf + sh, 'steel')
 
 
 def fume_hood(H, face, u0, u1, zf, zc=None, d0=0.0, D=0.85):
@@ -2493,7 +2551,20 @@ def fume_hood(H, face, u0, u1, zf, zc=None, d0=0.0, D=0.85):
 
 # ---------------------------------------------------------------------------------------------- lobby
 
+def bust(acc, ped, cx, cy, ang, zf):
+    """Bronze portrait bust on a grey pedestal, turned ang (rad) from facing south (Commons photo 2)."""
+    t, b = (math.cos(ang), math.sin(ang)), (-math.sin(ang), math.cos(ang))
+    pbox(ped, cx, cy, t, b, -0.26, 0.26, -0.26, 0.26, zf, zf + 1.10, 'pedestal_grey')
+    pbox(ped, cx, cy, t, b, -0.30, 0.30, -0.30, 0.30, zf + 1.10, zf + 1.15, 'pedestal_grey')
+    pbox(acc, cx, cy, t, b, -0.21, 0.21, -0.10, 0.10, zf + 1.15, zf + 1.36, 'bronze')        # shoulders
+    acc.cyl(cx, cy, zf + 1.36, zf + 1.45, 0.055, 'bronze', 10)                           # neck
+    acc.sphere(cx, cy, zf + 1.56, 0.115, 'bronze', 12, 8)                                 # head
+    pbox(acc, cx, cy, t, b, -0.12, 0.12, -0.275, -0.26, zf + 0.80, zf + 0.95, 'bronze')      # name plate
+
+
 def build_lobby(B):
+    """Entrance lobby: from the entrance landing the centre flight runs DOWN to the 1st-floor lobby 1S01 and
+    the two side flights run UP to the 2nd-floor lobby; double-height void with the caffeine sculpture."""
     lb = B('WTHR2_Lobby')
     ls = B('WTHR2_Lobby_Stairs')
     gl = B('WTHR2_Interior_Glass')
@@ -2501,29 +2572,50 @@ def build_lobby(B):
     y_in = -30.585
     # vestibule at the entrance landing level behind the three portico doors
     ls.box(-W, y_in, FFL[1], W, VEST_Y, VEST_Z, 'marble')
-    # central half flight up to the 2nd-floor lobby (10 risers, solid below)
-    n = 10
-    run, rise = (LOBBY_TOP - VEST_Y) / n, (FFL[2] - VEST_Z) / n
-    for k in range(n):
-        ls.box(-1.8, VEST_Y + k * run, FFL[1], 1.8, VEST_Y + (k + 1) * run, VEST_Z + (k + 1) * rise, 'marble')
-    # side half flights down to the 1st floor (8 risers)
-    n2 = 8
-    rise2 = (VEST_Z - FFL[1]) / n2
+    # centre flight down to the 1st floor: 9 risers, 8 treads of 0.30 (solid below)
+    n1 = 9
+    r1 = (VEST_Z - FFL[1]) / n1
+    for k in range(n1 - 1):
+        ls.box(-FLIGHT_X, VEST_Y + k * 0.30, FFL[1], FLIGHT_X, VEST_Y + (k + 1) * 0.30, VEST_Z - (k + 1) * r1,
+               'marble')
+    y_foot = VEST_Y + (n1 - 1) * 0.30
+    # side flights up to the 2nd floor: 12 risers, 11 treads, the top riser on the slab edge (solid below)
+    n2 = 12
+    r2, t2 = (FFL[2] - VEST_Z) / n2, (LOBBY_TOP - VEST_Y) / (n2 - 1)
     for s in (-1, 1):
-        a, b = sorted((s * 2.2, s * W))
+        a, b = sorted((s * STRINGER_X, s * W))
         for k in range(n2 - 1):
-            ls.box(a, VEST_Y + k * 0.30, FFL[1], b, VEST_Y + (k + 1) * 0.30, VEST_Z - (k + 1) * rise2, 'marble')
-        # balustrade wall between the flights (follows the central flight) with an oak rail
-        f = Face('x', 1.8 if s > 0 else -2.2, 1)
-        f.prism(ls, [(VEST_Y, FFL[1]), (LOBBY_TOP, FFL[1]), (LOBBY_TOP, FFL[2] + 0.9), (VEST_Y, VEST_Z + 0.9)],
-                0.0, 0.4, 'marble')
-        ls.beam((s * 2.0, VEST_Y, VEST_Z + 0.96), (s * 2.0, LOBBY_TOP, FFL[2] + 0.96), 0.14, 0.06, 'oak')
-        xw = s * (W - 0.07)
-        ls.beam((xw, VEST_Y, VEST_Z + 0.9), (xw, VEST_Y + (n2 - 1) * 0.30, FFL[1] + rise2 + 0.9), 0.05, 0.05,
-                'steel')
-        # glass balustrade on the 2nd-floor edge above the side flights
-        gl.box(a, LOBBY_TOP - 0.03, FFL[2], b, LOBBY_TOP - 0.01, FFL[2] + 1.05, 'glass')
-        lb.box(a, LOBBY_TOP - 0.05, FFL[2] + 1.05, b, LOBBY_TOP + 0.01, FFL[2] + 1.10, 'steel')
+            ls.box(a, VEST_Y + k * t2, FFL[1], b, VEST_Y + (k + 1) * t2, VEST_Z + (k + 1) * r2, 'marble')
+        # marble stringer wall between the flights, top 0.95 above the side-flight nosings, dark stone cap
+        x0 = FLIGHT_X if s > 0 else -STRINGER_X
+        Face('x', x0, 1).prism(ls, [(VEST_Y, FFL[1]), (LOBBY_TOP, FFL[1]), (LOBBY_TOP, FFL[2] + 0.95),
+                                    (VEST_Y, VEST_Z + 0.95)], 0.0, STRINGER_X - FLIGHT_X, 'marble')
+        Face('x', x0 - 0.02, 1).prism(ls, [(VEST_Y, VEST_Z + 0.95), (LOBBY_TOP, FFL[2] + 0.95),
+                                           (LOBBY_TOP, FFL[2] + 1.0), (VEST_Y, VEST_Z + 1.0)],
+                                      0.0, STRINGER_X - FLIGHT_X + 0.04, 'marble_dark')
+        # wall handrails: side flight on both of its walls (outer one stops at the void pier), centre flight
+        ye = -24.05
+        ze = VEST_Z + 0.9 + (ye - VEST_Y) * (FFL[2] - VEST_Z) / (LOBBY_TOP - VEST_Y)
+        ls.beam((s * (W - 0.07), VEST_Y, VEST_Z + 0.9), (s * (W - 0.07), ye, ze), 0.05, 0.05, 'steel')
+        xr = s * (STRINGER_X + 0.07)
+        ls.beam((xr, VEST_Y, VEST_Z + 0.9), (xr, LOBBY_TOP, FFL[2] + 0.9), 0.05, 0.05, 'steel')
+        xr = s * (FLIGHT_X - 0.07)
+        ls.beam((xr, VEST_Y, VEST_Z + 0.9), (xr, y_foot, FFL[1] + r1 + 0.9), 0.05, 0.05, 'steel')
+        # bronze busts (Brown, Negishi) on grey pedestals against the wall under WTHR 200, facing the foot of
+        # the centre flight across 1S01/1H01 (interior_layout.md 6), each before a reeded glass screen with
+        # mosaic edge strips (Commons photo 2; exact positions ESTIMATE)
+        bust(lb, lb, s * 1.4, -18.05, -s * math.radians(15.0), FFL[1])
+        xa, xb = sorted((s * 0.5, s * 2.3))
+        gl.box(xa, -17.49, FFL[1] + 0.1, xb, -17.46, FFL[1] + 2.4, 'glass_reeded')
+        for (xs0, xs1) in ((xa - 0.14, xa), (xb, xb + 0.14)):
+            lb.box(xs0, -17.51, FFL[1], xs1, -17.455, FFL[1] + 2.5, 'mosaic')
+        # square stone piers at the two ends of the void balustrade (interior_layout.md 6)
+        pa, pb = sorted((s * 2.55, s * 3.05))
+        lb.box(pa, LOBBY_TOP, FFL[1], pb, LOBBY_TOP + 0.5, CEIL[2] - 0.005, 'marble_dark')
+    lb.box(-0.30, -17.49, FFL[1] + 0.35, 0.30, -17.465, FFL[1] + 2.45, 'banner_blue')   # banner between the busts
+    # glass balustrade on the 2nd-floor edge above the centre flight
+    gl.box(-FLIGHT_X, LOBBY_TOP - 0.03, FFL[2], FLIGHT_X, LOBBY_TOP - 0.01, FFL[2] + 1.05, 'glass')
+    lb.box(-FLIGHT_X, LOBBY_TOP - 0.05, FFL[2] + 1.05, FLIGHT_X, LOBBY_TOP + 0.01, FFL[2] + 1.10, 'steel')
     # glazed vestibule screen with three pairs of glass doors
     zt = VEST_Z + 2.6
     gl.poly([(-W, SCREEN_Y, VEST_Z), (W, SCREEN_Y, VEST_Z), (W, SCREEN_Y, zt), (-W, SCREEN_Y, zt)], 'glass',
@@ -2537,19 +2629,36 @@ def build_lobby(B):
             for dy in (-0.09, 0.09):
                 lb.box(xm + dx - 0.015, SCREEN_Y + dy - 0.015, VEST_Z + 0.85, xm + dx + 0.015,
                        SCREEN_Y + dy + 0.015, VEST_Z + 1.75, 'steel')
-    # lobby side walls: double height, doors and a window on the 2nd floor; dark veined stone cladding on
-    # the lobby faces and full-height stone piers at the ends of the void (Commons photo)
+    # lobby side walls (double height). 2nd floor: a counter-height portal from the Commons study bar (east)
+    # and a parapet portal plus a doorway from the 281 lounge (west) onto the void (Commons photos 1 and 3)
     for s in (-1, 1):
-        ents = [D(-22.5)]
-        if s > 0:
-            ents = [G(-26.5, -24.0, 0.9, 3.0)] + ents         # Commons window onto the lobby
+        sill = 0.95 if s == COUNTER_SIDE else 1.05
+        ents = [(-29.9, -24.1, sill, 2.15, 'open')]
+        ents += [D(-22.5)] if s == COUNTER_SIDE else [(-23.4, -22.4, 0.0, DOOR_H, 'open')]
         thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
         x0 = s * W
-        lb.box(x0, y_in, FFL[1], x0 - s * 0.03, LOBBY_TOP, FFL[2] + 0.5, 'marble_dark')
-        lb.box(x0, LOBBY_TOP, FFL[1], x0 - s * 0.03, -20.075, CEIL[1], 'marble_dark')
+        xa, xb = sorted((x0, x0 - s * 0.03))
+        # dark veined stone cladding on the lobby faces (up to the portal sill), full-height piers at the void
+        lb.box(xa, y_in, FFL[1], xb, LOBBY_TOP, FFL[2] + sill, 'marble_dark')
+        lb.box(xa, LOBBY_TOP, FFL[1], xb, -20.075, CEIL[1], 'marble_dark')
+        xp0, xp1 = sorted((x0, x0 - s * 0.09))
         for (ya, yb) in ((y_in, y_in + 0.6), (-24.0, -23.4)):
-            lb.box(x0, ya, FFL[1], x0 - s * 0.09, yb, CEIL[2] - 0.5, 'marble_dark')
+            lb.box(xp0, ya, FFL[1], xp1, yb, CEIL[2] - 0.5, 'marble_dark')
+        # light fascia lip over the portal head; 2nd-floor stone wainscot north of the void pier
+        xf0, xf1 = sorted((x0, x0 - s * 0.05))
+        lb.box(xf0, -29.9, FFL[2] + 2.15, xf1, -24.1, FFL[2] + 2.25, 'ceiling')
+        lb.box(xa, -21.98 if s == COUNTER_SIDE else -22.38, FFL[2], xb, -20.075, FFL[2] + 0.85, 'marble_dark')
+        if s != COUNTER_SIDE:
+            # west portal: stone sill cap and a reeded glass parapet band on steel posts
+            xw = s * LOBBY_W
+            xc0, xc1 = sorted((s * (LOBBY_W - 0.13), s * (LOBBY_W + 0.13)))
+            lb.box(xc0, -29.9, FFL[2] + sill, xc1, -24.1, FFL[2] + sill + 0.04, 'marble_dark')
+            gl.box(xw - 0.01, -29.9, FFL[2] + sill + 0.04, xw + 0.01, -24.1, FFL[2] + sill + 0.40, 'glass_reeded')
+            lb.box(xw - 0.02, -29.9, FFL[2] + sill + 0.40, xw + 0.02, -24.1, FFL[2] + sill + 0.43, 'steel')
+            for yp in (-29.85, -27.0, -24.15):
+                lb.box(xw - 0.02, yp - 0.02, FFL[2] + sill + 0.04, xw + 0.02, yp + 0.02, FFL[2] + sill + 0.40,
+                       'steel')
     # bronze dedication plaque and directory board on the vestibule walls (proud of the stone cladding)
     lb.box(-W + 0.03, -29.6, 1.9, -W + 0.05, -28.4, 2.7, 'bronze')
     lb.box(W - 0.05, -29.8, 1.6, W - 0.03, -28.2, 2.8, 'wood_panel')
@@ -2719,7 +2828,8 @@ def build_commons(B):
         stl.cyl(11.15, y, zf + 0.74, zf + 0.79, 0.19, 'oak', 12)
     tb, tl = B('Leighty_Commons_StudyTable'), B('Leighty_Commons_TableLeg')
     cs, cbk, clg = B('Leighty_Commons_ChairSeat'), B('Leighty_Commons_ChairBack'), B('Leighty_Commons_ChairLeg')
-    for xc in (7.0, 9.4):
+    for xc in (7.7, 9.85):                                   # clear of the study-bar chairs
+
         for yc in (-22.6, -25.4, -28.2):
             tb.box(xc - 0.6, yc - 0.4, zf + 0.72, xc + 0.6, yc + 0.4, zf + 0.75, 'oak')
             for sx in (-1, 1):
@@ -2729,21 +2839,118 @@ def build_commons(B):
             for dx in (-0.3, 0.3):
                 chair(cs, cbk, clg, xc + dx, yc + 0.68, 'S', zf, 'accent_green')
                 chair(cs, cbk, clg, xc + dx, yc - 0.68, 'N', zf, 'accent_green')
-    # charging cubbies on the lobby wall
+    # study bar on the lobby portal (Commons photo 1): desk-height stone counter, a raised dark ledge with
+    # white power outlets on its riser, a reeded glass divider on steel posts on the wall line, lime chairs
+    sb = B('Leighty_Commons_StudyBar')
+    gl = B('WTHR2_Interior_Glass')
+    xw = LOBBY_W + 0.1                                       # Commons face of the lobby wall
+    sb.box(xw, -29.9, zf + 0.74, xw + 0.75, -24.1, zf + 0.78, 'counter_stone')
+    for yp in (-29.8, -27.0, -24.2):
+        sb.box(xw + 0.68, yp - 0.02, zf, xw + 0.72, yp + 0.02, zf + 0.74, 'steel')
+    sb.box(xw, -29.9, zf + 0.78, xw + 0.2, -24.1, zf + 0.95, 'casework')
+    sb.box(LOBBY_W - 0.13, -29.9, zf + 0.95, xw + 0.2, -24.1, zf + 0.98, 'phenolic')
+    gl.box(LOBBY_W - 0.01, -29.9, zf + 0.98, LOBBY_W + 0.01, -24.1, zf + 1.45, 'glass_reeded')
+    sb.box(LOBBY_W - 0.02, -29.9, zf + 1.45, LOBBY_W + 0.02, -24.1, zf + 1.48, 'steel')
+    for yp in (-29.85, -28.4, -27.0, -25.55, -24.15):
+        sb.box(LOBBY_W - 0.02, yp - 0.02, zf + 0.98, LOBBY_W + 0.02, yp + 0.02, zf + 1.45, 'steel')
+    for k in range(7):
+        y = -29.3 + 0.8 * k
+        sb.box(xw + 0.2, y - 0.05, zf + 0.83, xw + 0.21, y + 0.05, zf + 0.90, 'label_white')
+        chair(cs, cbk, clg, xw + 1.15, y, 'W', zf, 'accent_green')
+    # charging cubbies on the east wall (the lobby wall now holds the study-bar portal)
     cb, cd, chd = B('Leighty_Commons_ChargingCubbies'), B('Leighty_Commons_CubbyDoor'), B('Leighty_Commons_CubbyHandle')
-    cb.box(LOBBY_W + 0.1, -29.8, zf, LOBBY_W + 0.5, -27.2, zf + 1.65, 'casework')
-    xf = LOBBY_W + 0.5
+    xf = 13.362
+    cb.box(xf, -30.0, zf, 13.762, -27.4, zf + 1.65, 'casework')
     for r in range(3):
         for j in range(3):
-            ya, za = -29.75 + j * 0.85, zf + 0.15 + (2 - r) * 0.5
-            cd.box(xf, ya, za, xf + 0.02, ya + 0.8, za + 0.45, 'teal')
-            chd.box(xf + 0.02, ya + 0.62, za + 0.17, xf + 0.05, ya + 0.66, za + 0.30, 'steel')
-    # multimedia hallway display on the corridor face of the WTHR 200 wall (between the two hall doors)
+            ya, za = -29.95 + j * 0.85, zf + 0.15 + (2 - r) * 0.5
+            cd.box(xf - 0.02, ya, za, xf, ya + 0.8, za + 0.45, 'teal')
+            chd.box(xf - 0.05, ya + 0.14, za + 0.17, xf - 0.02, ya + 0.18, za + 0.30, 'steel')
+    # Catalyst Cafe finishes (Commons photos 4 and 6): teal back wall, mosaic backsplash, reeded glass counter
+    # front and a wood-slat canopy on two steel bearers hung from the ceiling
+    cf = B('Leighty_Commons_CafeFinish')
+    cf.box(13.752, -27.3, zf + 0.92, 13.762, -20.2, zf + 3.4, 'teal')
+    cf.box(13.745, -26.4, zf + 0.92, 13.752, -21.6, zf + 1.25, 'mosaic')
+    gl.box(11.56, -26.4, zf + 0.08, 11.6, -21.6, zf + 0.98, 'glass_reeded')
+    for k in range(22):
+        y = -26.9 + k * 0.27
+        cf.box(11.1, y, zf + 3.0, 13.74, y + 0.07, zf + 3.08, 'oak')
+    for xh in (11.35, 13.45):
+        cf.box(xh - 0.03, -26.95, zf + 3.08, xh + 0.03, -21.1, zf + 3.14, 'steel')
+        for yh in (-26.5, -24.0, -21.5):
+            cf.cyl(xh, yh, zf + 3.14, CEIL[2], 0.006, 'steel', 6)
+    build_display_wall(B, zf)
+    build_booths(B, zf)
+
+
+def disp_y(x):
+    """Front face of the curved 2H01 display wall (plan parabola bulging south from the hall wall)."""
+    xm, hw = (DISP_X0 + DISP_X1) / 2.0, (DISP_X1 - DISP_X0) / 2.0
+    return -17.50 - DISP_SAG * (1.0 - ((x - xm) / hw) ** 2)
+
+
+def disp_angle(x):
+    """Plan angle (rad) of the display tangent at x; the outward normal is (sin a, -cos a)."""
+    xm, hw = (DISP_X0 + DISP_X1) / 2.0, (DISP_X1 - DISP_X0) / 2.0
+    return math.atan(2.0 * DISP_SAG * (x - xm) / (hw * hw))
+
+
+def build_display_wall(B, zf):
+    """Multimedia display in 2H01 (interior_layout.md 6): a curved wall of backlit blue discs between the two
+    WTHR 200 doors (HALL_DOORS_S), a central screen, the title in glowing letters (fonts), door plaques."""
     md, ds = B('Leighty_Commons_MultimediaDisplay'), B('Leighty_Commons_DisplayScreen')
-    f = Face('y', -17.45, -1)
-    for xc in (-1.75, 0.0, 1.75):
-        f.box(md, xc - 0.8, xc + 0.8, 0.0, 0.07, zf + 0.95, zf + 1.95, 'frame')
-        f.quad(ds, xc - 0.75, xc + 0.75, zf + 1.0, zf + 1.9, 0.075, 'display')
+    za, zb = zf + 0.3, zf + 3.1
+    n = 16
+    xs = [DISP_X0 + (DISP_X1 - DISP_X0) * k / n for k in range(n + 1)]
+    for k in range(n):
+        xa, xb = xs[k], xs[k + 1]
+        ya, yb = disp_y(xa), disp_y(xb)
+        L = math.hypot(xb - xa, yb - ya)
+        ix, iy = -(yb - ya) / L * 0.06, (xb - xa) / L * 0.06          # inward, toward the hall wall
+        md.obox((xa, ya, za), (xb - xa, yb - ya, 0.0), (ix, iy, 0.0), (0.0, 0.0, zb - za), 'display_blue')
+    # backlit disc grid; the central panel (screen and two title lines) is left clear
+    xm = (DISP_X0 + DISP_X1) / 2.0
+    r = 0.11
+    for i in range(21):
+        x = DISP_X0 + 0.2 + 0.3 * i
+        a = disp_angle(x)
+        tx, ty, nx, ny = math.cos(a), math.sin(a), math.sin(a), -math.cos(a)
+        cx, cy = x + 0.004 * nx, disp_y(x) + 0.004 * ny
+        for j in range(9):
+            z = zf + 0.45 + 0.3 * j
+            if abs(x - xm) < 1.5 and z > zf + 0.95:
+                continue
+            pts = [(cx + r * math.cos(t) * tx, cy + r * math.cos(t) * ty, z + r * math.sin(t))
+                   for t in [2.0 * math.pi * q / 8.0 for q in range(8)]]
+            ds.poly(pts, 'disc_glow', (nx, ny, 0.0))
+    # central screen in a dark bezel
+    y0 = disp_y(xm)
+    md.box(xm - 1.05, y0 - 0.04, zf + 1.05, xm + 1.05, y0 + 0.02, zf + 2.25, 'frame')
+    ds.poly([(xm - 1.0, y0 - 0.041, zf + 1.1), (xm + 1.0, y0 - 0.041, zf + 1.1), (xm + 1.0, y0 - 0.041, zf + 2.2),
+             (xm - 1.0, y0 - 0.041, zf + 2.2)], 'display', (0, -1, 0))
+    # room plaques beside the two hall doors (text: fonts DisplaySubtitle_-6 / _6)
+    for xc in DOOR_PLAQUE_X:
+        md.box(xc - 0.17, -17.50, zf + 1.44, xc + 0.17, -17.45, zf + 1.60, 'frame')
+
+
+def build_booths(B, zf):
+    """Four high-back booth seats with small round tables on the hall wall between the east WTHR 200 door
+    and the lift (interior_layout.md 6, 2H01; sizes ESTIMATE)."""
+    bo = B('Leighty_Commons_Booths')
+    f = Face('y', -17.45, -1)                                # d grows south into 2H01
+    for k in range(4):
+        u0 = 6.0 + 0.95 * k
+        u1 = u0 + 0.9
+        f.box(bo, u0, u1, 0.0, 0.12, zf, zf + 1.40, 'booth_grey')                  # high back
+        f.box(bo, u0 + 0.06, u1 - 0.06, 0.12, 0.15, zf + 0.62, zf + 1.30, 'teal')   # upholstered back panel
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.62, zf, zf + 0.42, 'booth_grey')    # seat base
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.60, zf + 0.42, zf + 0.50, 'teal')   # seat cushion
+        for uw in (u0, u1 - 0.05):
+            f.box(bo, uw, uw + 0.05, 0.12, 0.70, zf, zf + 1.25, 'booth_grey')     # side wings
+        p = f.p((u0 + u1) / 2.0, 1.05, 0.0)
+        bo.cyl(p[0], p[1], zf + 0.72, zf + 0.75, 0.28, 'oak', 16)                 # round table
+        bo.cyl(p[0], p[1], zf + 0.02, zf + 0.72, 0.03, 'steel', 8)
+        bo.cyl(p[0], p[1], zf, zf + 0.02, 0.2, 'steel', 12)
 
 
 def place_font(name, pos, theta_deg, width, height, mat):
@@ -2768,17 +2975,36 @@ def place_font(name, pos, theta_deg, width, height, mat):
     log('font', name, repr(cu.body), 'scale %.4f' % s)
 
 
+def set_font_body(name, body):
+    ob = bpy.data.objects.get(name)
+    if ob is not None and ob.type == 'FONT':
+        ob.data.body = body
+
+
 def relocate_commons_fonts():
     zf = FFL[2]
     place_font('Leighty_Commons_CafeLabel_9', (13.64, -24.0, zf + 2.3), -90.0, 3.4, 0.42, 'label_white')
     for k in range(1, 10):
         r, j = (k - 1) // 3, (k - 1) % 3
-        ya, za = -29.75 + j * 0.85, zf + 0.15 + (2 - r) * 0.5
-        place_font('Leighty_Commons_CubbyNumber_%d' % k, (LOBBY_W + 0.53, ya + 0.12, za + 0.36), 90.0, 0.10,
+        ya, za = -29.95 + j * 0.85, zf + 0.15 + (2 - r) * 0.5
+        place_font('Leighty_Commons_CubbyNumber_%d' % k, (13.335, ya + 0.68, za + 0.36), -90.0, 0.10,
                    0.07, 'label_white')
-    for key, xc in (('-6', -1.75), ('0', 0.0), ('6', 1.75)):
-        place_font('Leighty_Commons_DisplayTitle_' + key, (xc, -17.48, zf + 2.1), 0.0, 1.5, 0.13, 'teal')
-        place_font('Leighty_Commons_DisplaySubtitle_' + key, (xc, -17.48, zf + 0.82), 0.0, 1.5, 0.08, 'frame')
+    # display title in two lines over the central screen (the wall curve is tangent to the text at its centre)
+    xm = (DISP_X0 + DISP_X1) / 2.0
+    yt = disp_y(xm) - 0.012
+    for key, body, zt in (('-6', 'Shaping the Future', zf + 2.72), ('6', 'Through Chemistry', zf + 2.44)):
+        set_font_body('Leighty_Commons_DisplayTitle_' + key, body)
+        place_font('Leighty_Commons_DisplayTitle_' + key, (xm, yt, zt), 0.0, 2.8, 0.24, 'letter_green')
+    for key, xc in zip(('-6', '6'), DOOR_PLAQUE_X):
+        set_font_body('Leighty_Commons_DisplaySubtitle_' + key, 'WTHR 200')
+        place_font('Leighty_Commons_DisplaySubtitle_' + key, (xc, -17.505, zf + 1.52), 0.0, 0.28, 0.08,
+                   'label_white')
+    # building name on the directory board in the vestibule (facing west)
+    xd = LOBBY_W - 0.1 - 0.053
+    set_font_body('Leighty_Commons_DisplayTitle_0', 'WETHERILL LABORATORY OF CHEMISTRY')
+    place_font('Leighty_Commons_DisplayTitle_0', (xd, -29.0, 2.62), -90.0, 1.45, 0.10, 'label_white')
+    set_font_body('Leighty_Commons_DisplaySubtitle_0', 'DEPARTMENT OF CHEMISTRY')
+    place_font('Leighty_Commons_DisplaySubtitle_0', (xd, -29.0, 2.45), -90.0, 1.2, 0.07, 'label_white')
 
 
 def hang_sculpture():

@@ -64,8 +64,13 @@ def corner_quoins(fs, u_corner, direction, z0, z1, long=0.9, short=0.5):
 
 S_W_COLS = [-34.99, -31.82, -28.65, -25.48, -22.31, -19.14, -15.97]
 S_E_COLS = [16.81, 19.98, 23.15, 26.32, 29.49, 32.66, 35.83]
-S_W_NAMES = {-25.48: 'FARADAY', -22.31: 'GIBBS', -19.14: 'PASTEUR', -15.97: 'RAMSAY'}
-S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON'}
+# Spandrel names (research RR3, south_west_wing_5_names_proof.jpg + purdue_front.jpg; Ludomir 2022 GIBBS/FARADAY).
+# The SW wing keeps 7 columns: oep_wthr_southwest_view.jpg shows 7 columns between the SW corner and the pavilion;
+# purdue_front.jpg (camera SE of the pavilion) sees only the 5 western ones because the projecting pavilion hides
+# the two nearest it. Their names are not legible in any source, so those two panels stay blank.
+S_W_NAMES = {-34.99: 'WILLSTATTER', -31.82: "VAN'T HOFF", -28.65: 'LEWIS', -25.48: 'LAVOISIER', -22.31: 'GOMBERG'}
+S_E_NAMES = {16.81: 'BUNSEN', 19.98: 'CURIE', 23.15: 'DALTON', 26.32: 'FARADAY', 29.49: 'GIBBS', 32.66: 'PASTEUR',
+             35.83: 'RAMSAY'}
 AC_SOUTH = {(-28.65, 'A'), (-19.14, 'B'), (26.32, 'A'), (32.66, 'C')}
 
 
@@ -229,6 +234,31 @@ def face_north(B):
 
 
 E_COLS = [-25.66 + 3.167 * k for k in list(range(10)) + [15, 16, 17]]
+E_DOOR_K = 2      # bay 3 from the SE corner (y ~ -19.3): grade exit of the SE stair S7 (research RR1 / RR9)
+
+
+def east_exit_door(B, fs, c):
+    """Research RR1 (east_and_ne_facade_zoom.jpg): single exit door in a recessed limestone frame with a
+    cornice hood and a wall lantern each side, at grade in Row D of bay 3. Hood stays under the D belt."""
+    z0, z1 = FFL[1], FFL[1] + 2.30
+    fs.op(c - 0.55, c + 0.55, z0, z1, 'door', 'lime', leaves=1, transom=0.0, mat='door_dark')
+    fs.box(c - 0.80, c - 0.55, 0.0, 0.10, ZB, z1 + 0.22, 'lime')            # jambs
+    fs.box(c + 0.55, c + 0.80, 0.0, 0.10, ZB, z1 + 0.22, 'lime')
+    fs.box(c - 0.55, c + 0.55, 0.0, 0.10, z1, z1 + 0.22, 'lime')            # head
+    fs.box(c - 0.98, c + 0.98, 0.0, 0.26, z1 + 0.22, z1 + 0.34, 'lime')     # hood
+    fs.box(c - 1.03, c + 1.03, 0.0, 0.31, z1 + 0.34, z1 + 0.40, 'lime')     # hood cap
+    fs.box(c - 0.75, c + 0.75, 0.0, 0.50, ZB, z0 + 0.02, 'lime')            # sill / landing slab
+    f = fs.face
+    lp = B('WTHR2_Lamp_Posts')
+    for s in (-1, 1):
+        u = c + s * 1.18
+        zb = z1 - 0.35
+        lp.beam(f.p(u, 0.0, zb + 0.12), f.p(u, 0.30, zb + 0.12), 0.04, 0.04, 'lamp_green')
+        q = f.p(u, 0.30, 0.0)
+        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.06, 'lamp_green', 8, True, 0.09)
+        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.09, 'lamp_glass', 8, True, 0.11)
+        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.08, 0.13, 'lamp_green', 8, True, 0.05)
+        lp.sphere(q[0], q[1], zb + 0.11, 0.035, 'lamp_green', 6, 3)
 
 
 def face_east(B):
@@ -239,13 +269,18 @@ def face_east(B):
     for k, c in enumerate(E_COLS):
         if c > 20.0:
             continue
-        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), 'multi', ROW_D_NE)
+        # RR1: bay 1 (quoined SE corner) has a dark Row D panel; bay 3 has the stair exit door
+        rd = 'panel' if k == 0 else (None if k == E_DOOR_K else 'multi')
+        wing_column(fs, c, 1.6, None, (('B',) if k in (2, 6) else ()), rd, ROW_D_NE)
+        if k == E_DOOR_K:
+            east_exit_door(B, fs, c)
     build_face(B, fs)
     f = Face('x', 38.65, 1, 'E_U')
     fs = FaceSpec(f, 20.054, 30.865)
     for c in E_COLS:
         if c > 20.0:
-            wing_column(fs, c, 1.6, None, (), 'multi', ROW_D_NE)
+            # RR1: north of the connector the three Row D openings are grey panels, no doors
+            wing_column(fs, c, 1.6, None, (), 'panel', ROW_D_NE)
     # T = 0.63 here (inner face aligned with the lower wall); the cap at the jog faces south
     face = fs.face
     acc = B(fs.wall_obj)

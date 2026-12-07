@@ -26,3 +26,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Krannert Building (KRAN) | `krannert_building` | `revision_r04` | 8 |
 | St. Thomas Aquinas Center | `massing_st_thomas_aquinas_5535390` | `revision_r04` | 8 |
 | University Lutheran Church (ULu) | `massing_university_lutheran_church_20903f1` | `revision_r04` | 8 |
+| Hampton Hall of Civil Engineering (HAMP) | `massing_hampton_hall_of_civil_engineering_hamp_9715f0e` | `revision_r05` | 8 |
