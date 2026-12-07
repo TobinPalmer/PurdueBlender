@@ -1,0 +1,34 @@
+{
+  "building_id": "massing_purdue_graduate_student_center_af9c5c7",
+  "rank": 42,
+  "agent_conversation_id": "7e5fb402-7a31-4153-a328-aa02751863af",
+  "research_lead_conversation_id": "138fff30-2476-4c49-8c87-9969b5edd67b",
+  "mode": "exterior_only",
+  "interior_status": {
+    "level": "placeholder",
+    "summary": "Provisional, from the first-pass asset (sha f3133fc4...): one schematic floor outline at z 0.12 m, two 2.75 m gypsum partitions and 19 furniture cubes (meeting table, 6 chairs + 6 backs, sofa, coffee table, kitchen island, kitchenette counter, study desk, information desk). The first-pass builder itself labels them schematic, not a measured plan.",
+    "evidence": [
+      "modular/buildings/build_massing_purdue_graduate_student_center_af9c5c7.py lines 231-236 and 313-334 (first-pass interior code)",
+      "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/baseline_next30/fresh_open_check.json"
+    ],
+    "checked_revision": "baseline"
+  },
+  "phase": "building",
+  "current_revision": "baseline",
+  "current_asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
+  "reviews": [],
+  "best_score": null,
+  "best_interior_score": null,
+  "accepted": false,
+  "confirmed": false,
+  "final_status": null,
+  "final_revision": null,
+  "final_asset_sha256": null,
+  "blockers": [],
+  "notes": [
+    "Baseline fresh-open check passed for the first-pass asset (exit 0); baseline 13-view render is queued in the main Blender lane (run_blender queue ~21 of 29 at 14:44 EST).",
+    "Second-pass builder written and API-probed in Blender 5.2.3 (express lane, PGSC_PROBE_OK); first dev build+render job is queued (main lane).",
+    "Open evidence conflict: REF-01 photogrammetry puts Pier 2 about 2.4 m further SE than the GIS step at u -4.61; see modeler_notes.md. No geometry change made for it yet."
+  ],
+  "updated_at": "2026-12-07T14:50:00-05:00"
+}
