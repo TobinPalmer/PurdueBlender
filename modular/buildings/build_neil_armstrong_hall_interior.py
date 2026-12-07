@@ -19,7 +19,8 @@ import bpy, bmesh, math
 from mathutils import Vector, Matrix
 
 FP_TAG = "sp_r8_world"
-STRAYS = ("ARMS_Apollo_Service_Module", "ARMS_Apollo_Engine_Nozzle")   # hidden first-pass strays at the origin
+STRAYS = ("ARMS_Apollo_Service_Module", "ARMS_Apollo_Engine_Nozzle")   # first-pass pieces hidden under the capsule in r8
+R8_BASE = "r08_e899a2878020.blend"   # cached copy of the r8 asset (SHA-256 e899a287...), outside the working copy
 M = {}
 ROOT = None
 SLABS = []      # (outer, holes, ztop, thickness, label) for the window check
@@ -28,12 +29,47 @@ LOG = []
 
 
 # ---------------------------------------------------------------- first-pass capture
+def restore_strays(root):
+    """Early r09 builds dropped the two hidden first-pass pieces under the capsule (service module, engine nozzle).
+    The brief keeps every first-pass object, so they are appended back from the cached r8 asset with their r8 pose,
+    material and hidden state (the 2025 photo shows the command module alone). No-op once they are present."""
+    import os
+    miss = [n for n in STRAYS if n not in bpy.data.objects]
+    if not miss:
+        return
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.normpath(os.path.join(here, "..", "..", "..", "cache", "neil_armstrong_hall", "assets", R8_BASE))
+    if not os.path.exists(src):
+        print("ARMS_INT_WARN r8 base not found, strays not restored:", src)
+        return
+    with bpy.data.libraries.load(src, link=False) as (a, b):
+        b.objects = [n for n in a.objects if n in miss]
+    coll = root.users_collection[0]
+    for ob in [o for o in b.objects if o]:
+        par = ob.parent
+        w = (par.matrix_basis if par else Matrix()) @ ob.matrix_parent_inverse @ ob.matrix_basis
+        coll.objects.link(ob)
+        ob.parent = root
+        ob.matrix_parent_inverse = root.matrix_world.inverted()
+        ob.matrix_basis = w
+        if par and par.name != root.name and not par.users_collection:
+            bpy.data.objects.remove(par, do_unlink=True)   # appended copy of the r8 root
+        for i, m in enumerate(ob.data.materials):
+            base = m.name[:-4] if m and m.name[-4:-3] == "." and m.name[-3:].isdigit() else None
+            if base and base in bpy.data.materials:
+                ob.data.materials[i] = bpy.data.materials[base]
+        ob[FP_TAG] = [v for row in w for v in row]
+        print("ARMS_INT restored first-pass %s at %s hide_render=%s hide_viewport=%s" % (
+            ob.name, tuple(round(c, 2) for c in w.translation), ob.hide_render, ob.hide_viewport))
+        ob.hide_render = ob.hide_viewport = True
+    for lib in list(bpy.data.libraries):
+        if os.path.basename(lib.filepath) == R8_BASE:
+            bpy.data.libraries.remove(lib)
+
+
 def capture_first_pass(root):
     """Store each first-pass object's r8 world matrix once, so relocation is idempotent on re-runs."""
-    for n in STRAYS:   # two hidden duplicates sitting at the asset origin, 9-12 m up (no photo shows them)
-        ob = bpy.data.objects.get(n)
-        if ob:
-            bpy.data.objects.remove(ob, do_unlink=True)
+    restore_strays(root)
     for ob in bpy.data.objects:
         if not ob.name.startswith(("ARMS_", "Apollo")) or ob.name.startswith("ARMS_SP_"):
             continue
@@ -65,10 +101,10 @@ def _mat(name, col, rough=0.6, metal=0.0, emit=0.0, ecol=None):
     return m, nt, b
 
 
-def _brick(nt, b, c1, c2, mcol, w, h, mortar, bump=0.0):
+def _brick(nt, b, c1, c2, mcol, w, h, mortar, bump=0.0, offset=0.5):
     uv = nt.nodes.new("ShaderNodeTexCoord")
     t = nt.nodes.new("ShaderNodeTexBrick")
-    t.offset = 0.5
+    t.offset = offset
     t.inputs["Scale"].default_value = 1.0
     t.inputs["Brick Width"].default_value = w
     t.inputs["Row Height"].default_value = h
@@ -144,6 +180,18 @@ def add_materials(MM):
     M["board"] = _mat(P + "Whiteboard", (0.92, 0.92, 0.92), 0.15)[0]
     M["intglass"] = M.get("glass") or _mat(P + "Glass", (0.8, 0.85, 0.85), 0.05)[0]
     M["dock"] = _mat(P + "Dock_Concrete", (0.50, 0.50, 0.48), 0.8)[0]
+    # r09: atrium floor = polished mid-grey stone with strong reflections; capsule replica in matte grey (Commons 2025)
+    m, nt, b = _mat(P + "Polished_Stone_Grey", (0.30, 0.30, 0.29), 0.1)
+    _speckle(nt, b, (0.33, 0.33, 0.32), (0.21, 0.21, 0.205), 45.0)
+    M["stone_grey"] = m
+    M["capsule"] = _mat(P + "Capsule_Grey", (0.30, 0.305, 0.31), 0.45, 0.35)[0]
+    M["capsule_base"] = _mat(P + "Capsule_Base", (0.20, 0.20, 0.205), 0.6, 0.2)[0]
+    M["flag_red"] = _mat(P + "Flag_Red", (0.45, 0.04, 0.05), 0.6)[0]
+    M["flag_blue"] = _mat(P + "Flag_Blue", (0.05, 0.07, 0.24), 0.6)[0]
+    # atrium east wall: large cream stone-look panels in stack bond (Commons 2025 photo)
+    m, nt, b = _mat(P + "Cream_Panel", (0.66, 0.62, 0.55), 0.55)
+    _brick(nt, b, (0.67, 0.63, 0.56), (0.64, 0.60, 0.53), (0.45, 0.43, 0.39), 1.5, 1.2, 0.008, offset=0.0)
+    M["creampanel"] = m
 
 
 # ---------------------------------------------------------------- 2D helpers
@@ -978,6 +1026,15 @@ def atrium(mb):
     for za, zb in ((CEIL[L1], L2 + 0.3), (CEIL[L2], L3 + 0.3), (CEIL[L3], ROOF_IN)):
         bx(mb, "whitepanel", -48.0, ATR_N - 0.08, ATR_X[1], ATR_N + 0.08, za, zb)
     iwall(mb, (ATR_X[1], -12.25), (ATR_X[1], ATR_N), L1, ROOF_IN, doors=((8.65, 1.8),))
+    # its atrium face above the vestibule: cream panels up to the red ceiling, with groups of narrow vertical slots
+    # (dark louvres) by the lab-wall corner on each level (Commons 2025 photo; slot sizes estimated)
+    xc = ATR_X[1] - 0.085
+    mb.quad("creampanel", [Vector((xc, -12.25, 3.75)), Vector((xc, -12.25, zred(-12.25))),
+                           Vector((xc, ATR_N - 0.08, zred(ATR_N - 0.08))), Vector((xc, ATR_N - 0.08, 3.75))])
+    for za, zb in ((4.5, 5.5), (7.2, 9.8), (12.6, 14.6)):
+        for k in range(3):
+            y0 = ATR_N - 1.6 + 0.3 * k
+            bx(mb, "spandrel", xc - 0.012, y0, xc, y0 + 0.14, za, zb)
     # red sloped ceiling, dark shadow box above it behind the curtain glass, white N-S trusses under it
     poly = G["ccw"]([tuple(p) for p in xyclip(B, x1=ATR_X[1], y1=ATR_N)])
     poly = [V2(p) for p in offs(poly, [0.15] * len(poly))]
@@ -1007,6 +1064,8 @@ def atrium(mb):
     iwall(mb, (-31.4, -8.3), (ATR_X[1], -8.3), L1, 3.6, t=0.2, mat="seawolf", doors=((2.8, 2.0, 2.6), (6.6, 2.0, 2.6)),
           leaf="intglass")
     bx(mb, "seawolf", -31.5, -12.25, ATR_X[1] - 0.08, -8.2, 3.6, 3.75)
+    # polished grey stone over the atrium floor (Commons 2025 photo)
+    rug(mb, xyclip(B, x0=-48.0, x1=ATR_X[1], y1=ATR_N), L1, mat="stone_grey")
     # benches along the lab wall and by the curtain wall
     for (x, y) in ((-46.0, -1.4), (-30.0, -1.4), (-26.0, -1.4), (-44.0, -11.3), (-40.5, -11.3)):
         bx(mb, "oak", x, y, x + 2.4, y + 0.5, L1 + 0.40, L1 + 0.46)
@@ -1014,23 +1073,120 @@ def atrium(mb):
             bx(mb, "stainless", x + dx, y + 0.05, x + dx + 0.1, y + 0.45, L1, L1 + 0.40)
 
 
-def place_atrium_fp():
-    """First-pass atrium program re-fitted: compass inlay, suspended Apollo capsule (cables up to the red ceiling),
-    its spot lights, one lounge group."""
-    C = Vector((-35.5, -5.8))
-    place(fp("ARMS_Terrazzo_Inlay_Ring_", "ARMS_Compass_Radial_"), C, z0=L1 + 0.002, s=(0.4, 0.4, 1.0), tag="inlay")
-    cap = fp("ARMS_Apollo_")
-    if cap:
-        lo, hi = r8box(cap)
+def dome(mb, mat, c, r, sag, z, n=32, rings=4):
+    """Shallow spherical cap hanging below z (rim radius r, depth sag): the capsule's blunt heat-shield face."""
+    R = (r * r + sag * sag) / (2 * sag)
+    zc = z - sag + R
+    ring = [(r * (1 - i / rings), zc - math.sqrt(max(R * R - (r * (1 - i / rings)) ** 2, 0.0))) for i in range(rings + 1)]
+    P = lambda rr, aa, zz: Vector((c[0] + rr * math.cos(aa), c[1] + rr * math.sin(aa), zz))
+    for i in range(rings):
+        (r0, z0), (r1, z1) = ring[i], ring[i + 1]
+        for k in range(n):
+            a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+            if r1 < 1e-6:
+                mb.quad(mat, [P(r0, a1, z0), P(r0, a0, z0), P(0.0, 0.0, z1)])
+            else:
+                mb.quad(mat, [P(r0, a1, z0), P(r0, a0, z0), P(r1, a0, z1), P(r1, a1, z1)])
+
+
+def fit(ob, P, Q, sxy=1.0):
+    """Stretch a first-pass rod (long along its local z) so its local base centre sits at P and its top at Q."""
+    bb = [Vector(c) for c in ob.bound_box]
+    zl, zh = min(c.z for c in bb), max(c.z for c in bb)
+    cx, cy = sum(c.x for c in bb) / 8.0, sum(c.y for c in bb) / 8.0
+    v = Q - P
+    R = v.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    ob.matrix_world = (Matrix.Translation(P) @ R @ Matrix.Diagonal(Vector((sxy, sxy, v.length / (zh - zl), 1.0))) @
+                       Matrix.Translation((-cx, -cy, -zl)))
+
+
+CAP_C, CAP_Z = Vector((-35.5, -5.8)), 7.6   # capsule axis; underside of its heat-shield rim
+
+
+def capsule_marks(mb, X, cmo, f=0.56, az=math.radians(200.0)):
+    """'UNITED STATES' over a small flag on the cone, facing the west end of the atrium (Commons 2025 photo)."""
+    ws = [X @ r8m(cmo) @ v.co for v in cmo.data.vertices]
+    C = CAP_C
+    rad = lambda p: math.hypot(p.x - C.x, p.y - C.y)
+    rb = max(rad(p) for p in ws)
+    zb = min(p.z for p in ws if rad(p) > rb - 0.03)
+    zt = max(p.z for p in ws)
+    rt = max(rad(p) for p in ws if p.z > zt - 0.03)
+    z = zb + f * (zt - zb)
+    r = rb + (rt - rb) * f
+    beta = math.atan2(rb - rt, zt - zb)
+    d = Vector((math.cos(az), math.sin(az), 0.0))
+    Zn = Vector((d.x * math.cos(beta), d.y * math.cos(beta), math.sin(beta)))
+    Yu = Vector((-d.x * math.sin(beta), -d.y * math.sin(beta), math.cos(beta)))
+    Xr = Yu.cross(Zn)
+    S = Vector((C.x + d.x * r, C.y + d.y * r, z))
+    cu = bpy.data.curves.new("ARMS_SP_Int_Capsule_Text", "FONT")
+    cu.body, cu.size, cu.extrude = "UNITED\nSTATES", 0.17, 0.004
+    cu.align_x, cu.align_y = "CENTER", "CENTER"
+    cu.materials.append(M["monitor"])
+    ob = bpy.data.objects.new("ARMS_SP_Int_Capsule_Text", cu)
+    bpy.data.collections[G["COLL"]].objects.link(ob)
+    ob.parent = ROOT
+    m = Matrix((Xr, Yu, Zn)).transposed().to_4x4()
+    m.translation = S + Zn * 0.012 + Yu * 0.06
+    ob.matrix_world = m
+    w, h, v0 = 0.27, 0.14, -0.26
+    Q = lambda u, v, e: S + Xr * u + Yu * v + Zn * e
+    for i in range(13):
+        va, vb = v0 + h / 2 - (i + 1) * h / 13, v0 + h / 2 - i * h / 13
+        mb.quad("flag_red" if i % 2 == 0 else "whitepanel", [Q(-w / 2, va, 0.006), Q(w / 2, va, 0.006),
+                                                             Q(w / 2, vb, 0.006), Q(-w / 2, vb, 0.006)])
+    mb.quad("flag_blue", [Q(-w / 2, v0 + h / 2 - 7 * h / 13, 0.008), Q(-w / 2 + 0.4 * w, v0 + h / 2 - 7 * h / 13, 0.008),
+                          Q(-w / 2 + 0.4 * w, v0 + h / 2, 0.008), Q(-w / 2, v0 + h / 2, 0.008)])
+
+
+def place_atrium_fp(mb):
+    """First-pass atrium program re-fitted: compass inlay; the suspended Apollo command module, now matte grey with a
+    blunt rounded base like the replica in the Commons 2025 photo (the r8 service module and nozzle stay hidden in
+    it); its four cables re-rigged from the hatch ring up to the red ceiling; the four RCS blocks re-used as spot-light
+    cans hung from the truss bottom chords and aimed at the capsule (with the four first-pass spots); one lounge group."""
+    C = CAP_C
+    place(fp("ARMS_Terrazzo_Inlay_Ring_", "ARMS_Compass_Radial_"), C, z0=L1 + 0.016, s=(0.4, 0.4, 1.0), tag="inlay")
+    vis = fp("ARMS_Apollo_Command_Module", "ARMS_Apollo_HeatShield", "ARMS_Apollo_Docking_Probe")
+    cm = [o for o in vis if o.name.startswith("ARMS_Apollo_Command_Module")]
+    if cm:
+        lo, hi = r8box(vis)
         a = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
-        place(cap, C, z0=7.6, anchor=a, tag="capsule")
-        place(fp("ARMS_Suspension_Cable_"), C, z0=7.6 + (13.69 - a.z), s=(1.0, 1.0, 1.73), anchor=(a.x, a.y, 13.69),
-              tag="cables")
-        for ob in fp("ARMS_Light_Spacecraft_Spot_"):
+        X = place(vis + fp(*STRAYS), C, z0=CAP_Z, anchor=a, tag="capsule")
+        capsule_marks(mb, X, cm[0])
+        for ob in vis:
+            if "Docking" not in ob.name:
+                for i in range(len(ob.data.materials)):
+                    ob.data.materials[i] = M["capsule_base" if "HeatShield" in ob.name else "capsule"]
+        hs = [o for o in vis if "HeatShield" in o.name]
+        if hs:
+            l2, h2 = r8box(hs)
+            dome(mb, "capsule_base", C, 0.49 * min(h2.x - l2.x, h2.y - l2.y), 0.32, CAP_Z + 0.003)
+        mw = r8m(cm[0])
+        ws = [mw @ v.co for v in cm[0].data.vertices]
+        ztop = max(p.z for p in ws)
+        rt = max(math.hypot(p.x - a.x, p.y - a.y) for p in ws if p.z > ztop - 0.03)
+        zt = CAP_Z + (ztop - a.z)
+        for ob in fp("ARMS_Suspension_Cable_"):
             p0 = r8m(ob).translation
-            p = Vector((C.x + 0.5 * (p0.x - a.x), C.y + 0.5 * (p0.y - a.y), 14.2))
-            q = (Vector((C.x, C.y, 9.0)) - p).to_track_quat("-Z", "Y")
-            ob.matrix_world = Matrix.Translation(p) @ q.to_matrix().to_4x4()
+            d = Vector((p0.x - a.x, p0.y - a.y)).normalized()
+            q = C + d * 1.3
+            fit(ob, Vector((C.x + d.x * 0.8 * rt, C.y + d.y * 0.8 * rt, zt - 0.01)), Vector((q.x, q.y, zred(q.y) - 0.02)))
+        cans = sorted(fp("ARMS_Apollo_RCS_Block_"), key=lambda o: o.name)
+        spots = sorted(fp("ARMS_Light_Spacecraft_Spot_"), key=lambda o: o.name)
+        aim = Vector((C.x, C.y, CAP_Z + 1.4))
+        for k, (x, dy) in enumerate(((-40.0, 3.0), (-40.0, -3.0), (-32.0, 3.0), (-32.0, -3.0))):
+            y = C.y + dy
+            F = Vector((x, y, zred(y) - 0.12 - 0.9 - 0.22))
+            q = (aim - F).to_track_quat("-Z", "Y").to_matrix().to_4x4()
+            if k < len(cans):
+                c0 = sum((Vector(c) for c in cans[k].bound_box), Vector()) / 8.0
+                cans[k].matrix_world = (Matrix.Translation(F) @ q @ Matrix.Diagonal(Vector((0.55, 0.55, 0.8, 1.0))) @
+                                        Matrix.Translation(-c0))
+            if k < len(spots):
+                spots[k].matrix_world = Matrix.Translation(F + (aim - F).normalized() * 0.17) @ q
+        LOG.append("capsule: grey CM at (%.1f, %.1f) z %.2f-%.2f, hatch ring r %.2f; %d cables, %d cans, %d spots" % (
+            C.x, C.y, CAP_Z - 0.32, zt, rt, len(fp("ARMS_Suspension_Cable_")), len(cans), len(spots)))
     place(fp("ARMS_Lounge_Sofa_1", "ARMS_Coffee_Table_1"), (-38.0, -10.5), z0=L1, tag="lounge1")
 
 
@@ -1399,7 +1555,7 @@ def run(G_in, MM, root, mb):
 
     stage("ARMS_SP_Int_Floors", lambda: floors(mb))
     stage("ARMS_SP_Int_Bar", *[(lambda z=z: (bar_level(mb, z), bar_ceilings(mb, z))) for z in (L1, L2, L3)])
-    stage("ARMS_SP_Int_Atrium", lambda: atrium(mb), place_atrium_fp)
+    stage("ARMS_SP_Int_Atrium", lambda: atrium(mb), lambda: place_atrium_fp(mb))
     stage("ARMS_SP_Int_Lobby", lambda: nw_lobby(mb), place_lobby_fp)
     stage("ARMS_SP_Int_Wing", lambda: west_wing(mb))
     stage("ARMS_SP_Int_HighBay", lambda: high_bay(mb))

@@ -40,16 +40,30 @@ shafts are not carried below grade.
   - glazed lab wall on the north side, three storeys high, between white floor bands;
   - curved balcony at L2;
   - red sloped ceiling with white steel trusses under it;
-  - suspended Apollo capsule replica;
+  - suspended Apollo command-module replica: matte medium grey, blunt rounded base, "UNITED STATES" over a small flag on
+    the cone, thin cables (Commons 2025);
   - grey vestibule inside the rear doors at the sunshade curtain wall;
-  - light terrazzo floor.
+  - polished mid-grey stone floor with strong reflections (Commons 2025; the 2007 photos show a lighter finish);
+  - east wall of large cream stone-look panels, with groups of narrow vertical slots by the lab-wall corner (Commons 2025);
+  - a glass guard along the lab wall at L1 over an opening to the lower level (Commons 2025). The lower level is not
+    modelled (see Below grade), so neither are the opening and its guard.
 - **Estimate**:
   - balcony curve (Bezier) and truss count/spacing (6 trusses at 4 m);
   - ceiling slope (16.1 m at the lab wall, falling 0.143 m per m toward the curtain wall);
-  - capsule height (base at 7.6 m);
+  - capsule height (heat-shield rim at 7.6 m) and the cable rig (four cables from the hatch ring splaying up to the red
+    ceiling; the photo shows thin cables but not where they end);
+  - the spot-light cans on the truss chords, the panel module (1.5 x 1.2 m) and the slot sizes;
   - bench positions.
-- First-pass objects re-used: compass inlay (scaled 0.4), capsule, cables (stretched up to the red ceiling), spacecraft
-  spot lights (re-aimed at the capsule), lounge group 1.
+- First-pass objects re-used:
+  - compass inlay (scaled 0.4);
+  - command module, heat shield and docking probe, re-finished in grey (the first pass had a white cone over a gold base);
+    a shallow dome under the heat shield gives the blunt rounded base;
+  - the first-pass service module and engine nozzle stay hidden inside the capsule, as they were in r8 (the photo shows
+    the command module alone);
+  - four cables, re-rigged from the hatch ring to the ceiling (in r8 they hung beside the cone and ended in mid-air);
+  - the four RCS blocks, which floated about 1 m off the cone in r8, now serve as the spot-light cans on the truss
+    chords, with the four first-pass spacecraft spot lights in them, aimed at the capsule;
+  - lounge group 1.
 
 ### NW entrance lobby + Hall of Heroes (x < -58, y 3 .. 13.6), three-storey void behind the glazed west end
 - **Evidence**:
@@ -117,7 +131,7 @@ shafts are not carried below grade.
 - **Evidence** (MDPI fig. 5; atrium photos):
   - painted CMU in corridors and cores;
   - polished concrete corridors;
-  - terrazzo in the atrium and lobbies;
+  - polished grey stone in the atrium (Commons 2025), terrazzo in the lobbies;
   - lay-in ceilings with linear lamps;
   - oak doors with vision panels;
   - white panels and steel in the atrium.
