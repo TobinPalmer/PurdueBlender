@@ -36,6 +36,10 @@ RP_BELT = [(12.68, -10.03), (12.68, -10.47), (15.84, -10.47), (15.84, -11.07), (
            (26.28, -10.47), (26.28, -10.03)]
 ED = [(-2.55, -1.11), (0.31, 1.75)]            # end-face twin G doors (v ranges) for the base moulding gaps
 WT_DOOR = (-2.87, -1.21)                        # SE rear Staff Entrance surround (u range) for the water table gap
+# r02 portico doors: 2.15 m glazed leaves, 0.10 transom bar, 0.73 m grilled transom (Herzog 2016-02 crop zz_door_c.jpg:
+# transom 0.73, frieze 0.44, cornice 0.09, hood 0.48 m at 76.5 px/m from the 2.68 m column spacing; leaf height and the
+# opening top are estimates because no current photo shows the door foot)
+ZDL = (3.99, 7.05)
 ZE1, ZE2 = (4.35, 6.95), (8.10, 10.55)          # end-face F01 / F02 windows (estimated from 405, +/- 0.3 m)
 BL = [0.0, 0.35, 0.0, 0.6, 0.2, 0.0, 0.8, 0.0, 0.45, 0.1, 0.0, 0.3]  # deterministic blind fractions
 
@@ -173,7 +177,7 @@ def window(c, pl, a0, a1, z0, z1, kind, sill=True):
         lbox(c.trim, pl, a0 - 0.08, a1 + 0.08, -0.10, 0.07, z0 - 0.08, z0 + 0.02, "lime_s", "b")
 
 
-def lattice(c, pl, a0, a1, zb, zt):
+def lattice(c, pl, a0, a1, zb, zt, mat="bronze", d0=-0.22, d1=-0.17):
     w = a1 - a0
     n = max(3, int(round(w / 0.42)))
     half, zm, hh = w / (2 * n), (zb + zt) / 2, (zt - zb) / 2
@@ -186,10 +190,50 @@ def lattice(c, pl, a0, a1, zb, zt):
             l = math.hypot(ea, ez)
             na, nz = -ez / l * 0.018, ea / l * 0.018
             lprism(c.fr, pl, [(p[0] - na, p[1] - nz), (q[0] - na, q[1] - nz), (q[0] + na, q[1] + nz),
-                              (p[0] + na, p[1] + nz)], -0.22, -0.17, "bronze")
+                              (p[0] + na, p[1] + nz)], d0, d1, mat)
+
+
+def grille(c, pl, a0, a1, zb, zt, mat="frame"):
+    """Portico transom grille (r02): white border frame, two vertical bars and a diamond lattice."""
+    d0, d1, w = -0.25, -0.20, 0.035
+    for (q0, q1, r0, r1) in ((a0, a1, zb, zb + w), (a0, a1, zt - w, zt), (a0, a0 + w, zb, zt), (a1 - w, a1, zb, zt)):
+        lbox(c.fr, pl, q0, q1, d0, d1, r0, r1, mat, "")
+    for i in (1, 2):
+        a = a0 + i * (a1 - a0) / 3
+        lbox(c.fr, pl, a - 0.016, a + 0.016, d0, d1, zb + w, zt - w, mat, "zZ")
+    lattice(c, pl, a0 + w, a1 - w, zb + w, zt - w, mat, d0 + 0.01, d1 - 0.01)
+
+
+def glazed_door(c, pl, a0, a1, z0, z1):
+    """Portico entrance (r02; Herzog 2016-02 crops z_h02_portico.jpg / zz_door_c.jpg, commons 2016): a pair of
+    glazed leaves in white metal frames with two horizontal push bars, white jambs, head and transom bar, and a glazed
+    transom with a white geometric grille. Leaf height 2.15 m is an estimate (the door foot is hidden in every
+    current photo)."""
+    fr, F = c.fr, "frame"
+    zt = z0 + 2.15
+    lbox(fr, pl, a0, a0 + 0.08, -0.36, -0.14, z0, z1, F, "l")
+    lbox(fr, pl, a1 - 0.08, a1, -0.36, -0.14, z0, z1, F, "r")
+    lbox(fr, pl, a0 + 0.08, a1 - 0.08, -0.36, -0.14, z1 - 0.08, z1, F, "Zlr")
+    lbox(fr, pl, a0 + 0.08, a1 - 0.08, -0.34, -0.16, zt, zt + 0.10, F, "lr")
+    am = (a0 + a1) / 2
+    for (b0, b1) in ((a0 + 0.08, am - 0.004), (am + 0.004, a1 - 0.08)):
+        lbox(c.dr, pl, b0, b0 + 0.10, -0.30, -0.24, z0, zt, F, "z")
+        lbox(c.dr, pl, b1 - 0.10, b1, -0.30, -0.24, z0, zt, F, "z")
+        lbox(c.dr, pl, b0 + 0.10, b1 - 0.10, -0.30, -0.24, zt - 0.12, zt, F, "lr")
+        lbox(c.dr, pl, b0 + 0.10, b1 - 0.10, -0.30, -0.24, z0, z0 + 0.24, F, "lrz")
+        c.gl.face([pl.P(b0 + 0.10, -0.27, z0 + 0.24), pl.P(b1 - 0.10, -0.27, z0 + 0.24),
+                   pl.P(b1 - 0.10, -0.27, zt - 0.12), pl.P(b0 + 0.10, -0.27, zt - 0.12)], "glass", pl.nd(1))
+        for zb in (1.02, 1.19):
+            lbox(c.dr, pl, b0 + 0.07, b1 - 0.07, -0.33, -0.21, z0 + zb, z0 + zb + 0.035, "metal", "")
+    c.gl.face([pl.P(a0 + 0.08, -0.26, zt + 0.10), pl.P(a1 - 0.08, -0.26, zt + 0.10), pl.P(a1 - 0.08, -0.26, z1 - 0.08),
+               pl.P(a0 + 0.08, -0.26, z1 - 0.08)], "glass", pl.nd(1))
+    grille(c, pl, a0 + 0.08, a1 - 0.08, zt + 0.10, z1 - 0.08)
 
 
 def door(c, pl, a0, a1, z0, z1, kind):
+    if kind == "DL":
+        glazed_door(c, pl, a0, a1, z0, z1)
+        return
     fr = c.fr
     zt = min(z1 - 0.08, z0 + (2.0 if kind == "DL" else 2.40))
     lbox(fr, pl, a0, a0 + 0.08, -0.34, -0.16, z0, z1, "door_ext", "l")
@@ -208,8 +252,6 @@ def door(c, pl, a0, a1, z0, z1, kind):
         lbox(fr, pl, a0 + 0.08, a1 - 0.08, -0.32, -0.18, zt, zt + 0.08, "door_ext", "lr")
         c.gl.face([pl.P(a0, -0.24, zt), pl.P(a1, -0.24, zt), pl.P(a1, -0.24, z1), pl.P(a0, -0.24, z1)], "glass",
                   pl.nd(1))
-        if kind == "DL":
-            lattice(c, pl, a0 + 0.08, a1 - 0.08, zt + 0.08, z1 - 0.08)
 
 
 def railing(mb, pl, a0, a1, z0, d=-0.3, h=0.95, pitch=0.12, mat="metal"):
@@ -536,17 +578,47 @@ def central(c):
     pl = Plane("v", 11.2, 1)
     C = [14.28, 16.88, 19.48, 22.08, 24.68]
     ops = [op(C[0], 1.42, Z1, "F1"), op(C[4], 1.42, Z1, "F1")]
-    ops += [(x - 0.75, x + 0.75, 3.99, 6.75, "DL", False) for x in C[1:4]]
+    ops += [(x - 0.75, x + 0.75, ZDL[0], ZDL[1], "DL", False) for x in C[1:4]]
     ops += [op(x, 1.42, Z2, "F2") for x in C] + [op(x, 1.42, Z3, "F3", True) for x in C]
     facade(c, pl, 13.28, 25.68, 0.0, 14.95, ops, [(0.0, 14.95, "lime")], omat="lime", th=0.5)
     for x in C[1:4]:
-        a0, a1 = x - 0.75, x + 0.75
-        lbox(t, pl, a0 - 0.15, a0, 0, 0.05, 3.99, 6.90, "lime_s", "bz")
-        lbox(t, pl, a1, a1 + 0.15, 0, 0.05, 3.99, 6.90, "lime_s", "bz")
-        lbox(t, pl, a0, a1, 0, 0.05, 6.75, 6.90, "lime_s", "blr")
-    lbox(t, pl, 19.48 - 1.15, 19.48 + 1.15, 0, 0.26, 6.93, 7.13, "lime_s", "b")
-    lbox(t, pl, 19.48 - 0.95, 19.48 + 0.95, 0, 0.06, 7.13, 7.75, "lime_c", "b")
-    lbox(t, pl, 19.48 - 0.50, 19.48 + 0.50, 0.06, 0.10, 7.22, 7.66, "lime_c", "b")
+        door_hood(t, pl, x - 0.75, x + 0.75, x == C[2])
+
+
+def swag(t, pl, s0, s1, ztop, sag=0.17, th=0.07, n=8):
+    """Shallow carved garland (crescent) hanging between s0 and s1 below ztop."""
+    lo = [(s0 + (s1 - s0) * k / n, ztop - sag * math.sin(math.pi * k / n)) for k in range(n + 1)]
+    hi = [(s0 + (s1 - s0) * k / n, ztop - (sag - th) * math.sin(math.pi * k / n)) for k in range(n, -1, -1)]
+    lprism(t, pl, lo + hi[1:-1], 0.06, 0.10, "lime_c")
+
+
+def door_hood(t, pl, a0, a1, ped):
+    """Portico door surround (r02, Herzog 2016-02 crop zz_door_c.jpg): stone architrave, carved frieze with swags and a
+    cartouche, bed moulding and cornice shelf; a low triangular pediment (apex 8.16, below the 8.40 F02 sill) over the
+    centre door only, flat cornices over the side doors."""
+    z0, z1 = ZDL
+    am = (a0 + a1) / 2
+    lbox(t, pl, a0 - 0.15, a0, 0, 0.05, z0, z1 + 0.07, "lime_s", "bz")
+    lbox(t, pl, a1, a1 + 0.15, 0, 0.05, z0, z1 + 0.07, "lime_s", "bz")
+    lbox(t, pl, a0, a1, 0, 0.05, z1, z1 + 0.07, "lime_s", "blr")
+    zf0, zf1 = z1 + 0.07, z1 + 0.47
+    lbox(t, pl, a0 - 0.15, a1 + 0.15, 0, 0.06, zf0, zf1, "lime_c", "b")
+    zm = (zf0 + zf1) / 2
+    lprism(t, pl, [(am - 0.15, zf0 + 0.07), (am + 0.15, zf0 + 0.07), (am + 0.20, zm), (am + 0.15, zf1 - 0.07),
+                   (am - 0.15, zf1 - 0.07), (am - 0.20, zm)], 0.06, 0.11, "lime_c")
+    for sg in (-1, 1):
+        swag(t, pl, am + sg * 0.24, am + sg * 0.80, zf1 - 0.08)
+    lbox(t, pl, a0 - 0.19, a1 + 0.19, 0, 0.12, zf1, zf1 + 0.04, "lime_s", "b")
+    zc = zf1 + 0.16
+    lbox(t, pl, a0 - 0.24, a1 + 0.24, 0, 0.22, zf1 + 0.04, zc, "lime_s", "b")
+    if not ped:
+        return
+    ap = 8.16
+    e0, e1 = a0 - 0.24, a1 + 0.24
+    lprism(t, pl, [(e0 + 0.06, zc), (e1 - 0.06, zc), (am, ap)], 0.0, 0.10, "lime_s")
+    for (ea, eb) in ((e0, am), (e1, am)):
+        za, zb = zc, ap
+        lprism(t, pl, [(ea, za), (eb, zb), (eb, zb + 0.13), (ea, za + 0.13)], 0.0, 0.20, "lime_s")
 
 
 def fillers(c):

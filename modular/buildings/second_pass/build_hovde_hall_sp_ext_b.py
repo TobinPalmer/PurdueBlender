@@ -41,6 +41,19 @@ CHEEK = [(13.65, 4.28), (15.0, 4.28), (17.31, 3.056), (18.81, 3.056), (21.12, 1.
 HR = [(14.70, 3.68), (15.0, 3.68), (17.31, 2.456), (18.81, 2.456), (21.12, 1.232), (22.62, 1.232), (24.93, 0.0),
       (25.30, 0.0)]
 PEDS = [(13.65, 14.40), (17.685, 18.435), (21.495, 22.245), (24.93, 25.68)]
+# r02 stair foot: a low limestone block each side carrying a dark name plaque on its plaza face (Herzog 2016-02 crops
+# zz_h02_footL_x3.jpg / zz_h02_footR_x3.jpg, Tyler 2013): u from FOOT[0] to the cheek, v FOOT[1]..FOOT[2], height
+# FOOT[3] (size estimated at 64 px/m from the 12.6 m stair width). The lantern piers seen on these blocks in 2013 and
+# 2015 are absent in Dec 2016 (same crops; research findings) and are not modelled.
+FOOT = (10.30, 24.18, 25.68, 0.95)
+# r02 rooftop units read from the World Imagery aerial (aerial_world_imagery.png, crop z_aerial_rot.jpg, deck mapping in
+# the change log; LiDAR 2018 shows ~1 m units near u -5, 10, 40, 45): kind, u, v, size
+UNITS = [("round", -6.5, -1.8, 0.55), ("box", -0.6, -2.2, (1.4, 1.2, 0.9)), ("box", -3.4, -5.6, (1.2, 1.2, 0.8)),
+         ("round", 9.8, -2.8, 0.60), ("vent", 12.0, 1.4, 0.12), ("vent", 9.8, 1.1, 0.12),
+         ("box", -4.3, 4.6, (0.7, 0.6, 0.5)), ("box", -10.3, 3.1, (0.7, 0.6, 0.5)),
+         ("round", 46.6, -1.7, 0.55), ("vent", 41.6, -3.1, 0.15), ("box", 39.4, -2.2, (1.4, 1.2, 0.9))]
+# low tapered-insulation crickets (faint diagonal lines on the aerial; positions and sizes are estimates)
+CRICKETS = [(3.0, 1.6), (-8.5, 0.8), (33.0, 1.6), (45.0, 0.8)]
 
 
 def zr(u):
@@ -71,16 +84,30 @@ def entablature(t):
             dentils(t, path[i], path[i + 1], outs[i], zd0, zd1, 0.12, 0.12, 0.24, "lime_s", 0.0, 0.14)
 
 
-def acroterion(t, vface, osign):
+def acroterion(t, vface, osign, s=0.85):
+    """Anthemion acroterion (r02; Herzog 2016-01/02 show a carved palmette about 1.1 m tall and 1.3 m wide; research
+    answer 7 gives its top about 20.6 at the front and 20.2-20.4 at the rear): plinth, half-disc boss, seven pointed
+    leaves fanning out and two volutes; s = length of the central leaf (front 0.85, rear 0.70)."""
     pl = Plane("v", vface, osign)
     z0 = zr(19.48) + 0.52
     lbox(t, pl, 19.16, 19.80, -0.22, 0.12, z0 - 0.12, z0 + 0.12, "lime_s", "")
-    pts = [(19.22, z0 + 0.12), (19.74, z0 + 0.12)]
-    for i in range(17):
-        th = math.pi * i / 16
-        r = 0.34 + 0.11 * (0.5 + 0.5 * math.cos(8 * th))
-        pts.append((19.48 + r * math.cos(th), z0 + 0.30 + r * math.sin(th)))
-    lprism(t, pl, [pts[1]] + pts[2:] + [pts[0]], -0.07, 0.07, "lime_c", back=True)
+    zb, k = z0 + 0.12, s / 0.85
+    lprism(t, pl, [(19.48 + 0.20 * k * math.cos(math.pi * i / 10), zb + 0.20 * k * math.sin(math.pi * i / 10))
+                   for i in range(11)], -0.09, 0.09, "lime_c", back=True)
+    for i in range(7):
+        th = math.radians(21 + 23 * i)
+        L, hw = s * (0.65 + 0.35 * math.sin(th)), 0.05 * k
+        ca, sa = math.cos(th), math.sin(th)
+
+        def P(r, w):
+            return (19.48 + r * ca - w * sa, zb + r * sa + w * ca)
+        rm = 0.08 + 0.5 * (L - 0.08)
+        lprism(t, pl, [P(0.08, -hw), P(rm, -1.3 * hw), P(L, 0.0), P(rm, 1.3 * hw), P(0.08, hw)], -0.07, 0.07,
+               "lime_c", back=True)
+    for sg in (-1, 1):
+        lprism(t, pl, [(19.48 + sg * 0.30 * k + 0.08 * k * math.cos(math.pi * j / 6),
+                        zb + 0.07 * k + 0.08 * k * math.sin(math.pi * j / 6)) for j in range(12)], -0.08, 0.08,
+               "lime_c", back=True)
 
 
 def oculus(t, pl, a, zc, rw, rh, ring=0.15, n=28):
@@ -146,7 +173,7 @@ def pediment(t, vface, osign, vmid, w, base, bump=None):
                 d0, d1 = sorted((vf, vf + 0.12 * osign))
                 box(m, u - 0.06, u + 0.06, d0, d1, rk(u) - 0.20, rk(u) + 0.02, "lime_s", "")
             u += 0.24
-    acroterion(t, vface + (vstep + 0.10) * osign, osign)
+    acroterion(t, vface + (vstep + 0.10) * osign, osign, 0.70 if bump else 0.85)
 
 
 def soffit(t):
@@ -218,6 +245,17 @@ def step_top(segs, v):
     return 0.0
 
 
+def foot_block(m):
+    """Stair-foot plaque block (r02, see FOOT): body, projecting cap, dark plaque with two light text lines."""
+    u0, v0, v1, h = FOOT
+    box(m, u0, 13.255, v0, v1, 0.0, h - 0.10, "lime_s", "z")
+    box(m, u0 - 0.04, 13.295, v0 - 0.04, v1 + 0.04, h - 0.10, h, "lime_s", "")
+    pl = Plane("v", v1, 1)
+    lbox(m, pl, 11.15, 12.35, 0.0, 0.025, 0.38, 0.72, "metal", "b")
+    for (q0, q1, zz) in ((11.30, 12.20, 0.60), (11.40, 12.10, 0.49)):
+        lbox(m, pl, q0, q1, 0.025, 0.032, zz, zz + 0.045, "frame", "b")
+
+
 def stair(s, r):
     box(s, 12.68, 26.28, 11.2, 12.45, 0.0, 3.99, "step", "zv")
     box(s, 12.58, 26.38, 12.45, 15.0, 0.0, 3.68, "step", "z")
@@ -229,18 +267,21 @@ def stair(s, r):
         pl = Plane("u", 13.18, -1)
         for (a, za), (b, zb) in zip(CHEEK, CHEEK[1:]):
             lprism(m, pl, [(a, 0.0), (b, 0.0), (b, zb), (a, za)], 0.0, 0.6, "lime_s", back=True)
-        for (a, b) in PEDS:
+        for (a, b) in PEDS[:-1]:
             zt = max(interp(CHEEK, a), interp(CHEEK, b)) + 0.66
             box(m, 12.505, 13.255, a, b, 0.0, zt, "lime_s", "z")
             box(m, 12.455, 13.305, a - 0.05, b + 0.05, zt, zt + 0.09, "lime_s", "")
             box(m, 12.545, 13.215, a + 0.04, b - 0.04, zt + 0.09, zt + 0.16, "lime_s", "z")
+        foot_block(m)
         vv = PEDS[0][1] + 0.10
-        while vv < PEDS[-1][0] - 0.06:
+        while vv < FOOT[1] - 0.06:
             if not any(a - 0.03 < vv < b + 0.03 for a, b in PEDS):
                 zt = interp(CHEEK, vv)
                 box(rm, 12.865, 12.895, vv - 0.015, vv + 0.015, zt, zt + 0.55, "rail_white", "z")
             vv += 0.15
-        rp = [(PEDS[0][1], CHEEK[1][1])] + CHEEK[1:-1]  # top rail from the first to the last pedestal
+        # top rail from the first pedestal down to the foot block
+        rp = ([(PEDS[0][1], CHEEK[1][1])] + [p for p in CHEEK[1:-1] if p[0] < FOOT[1]] +
+              [(FOOT[1], interp(CHEEK, FOOT[1]))])
         for (a, za), (b, zb) in zip(rp, rp[1:]):
             beam(rm, (12.88, a, za), (12.88, b, zb), 0.07, 0.05, "rail_white", lift=0.55)
     for u in (18.13, 20.83):
@@ -274,14 +315,40 @@ def gable(t, rid):
     beam(rid, (19.48, -10.47, za), (19.48, 13.45, za), 0.32, 0.14, "ridge", lift=-0.07)
 
 
-def rooftop_unit(m, cu, cv):
-    box(m, cu - 1.30, cu + 1.30, cv - 0.90, cv + 0.90, ZD, ZD + 0.12, "metal", "z")
-    box(m, cu - 1.20, cu + 1.20, cv - 0.80, cv + 0.80, ZD + 0.12, ZD + 1.00, "unit", "z")
-    for k in range(6):
-        z = ZD + 0.25 + k * 0.11
-        box(m, cu - 1.10, cu - 0.10, cv - 0.82, cv - 0.80, z, z + 0.04, "metal", "Vz")
-    lathe(m, cu + 0.55, cv, [(0.42, ZD + 1.00), (0.42, ZD + 1.12), (0.38, ZD + 1.14)], 16, "metal", smooth=False,
-          cap_top=True)
+def unit_box(m, cu, cv, lx, ly, h):
+    """Packaged unit on a curb: light casing, louvre slats on the -v side, top fan ring."""
+    hx, hy = lx / 2, ly / 2
+    box(m, cu - hx - 0.08, cu + hx + 0.08, cv - hy - 0.08, cv + hy + 0.08, ZD, ZD + 0.10, "metal", "z")
+    box(m, cu - hx, cu + hx, cv - hy, cv + hy, ZD + 0.10, ZD + h, "unit", "z")
+    for k in range(max(2, int((h - 0.30) / 0.11))):
+        z = ZD + 0.22 + k * 0.11
+        box(m, cu - hx + 0.08, cu + 0.05, cv - hy - 0.02, cv - hy, z, z + 0.04, "metal", "Vz")
+    r = 0.28 * min(lx, ly)
+    lathe(m, cu + hx / 2, cv, [(r, ZD + h), (r, ZD + h + 0.10), (r - 0.04, ZD + h + 0.12)], 16, "metal",
+          smooth=False, cap_top=True)
+
+
+def unit_round(m, cu, cv, r):
+    """Round exhaust ventilator: light square curb, dark drum and dome (about 1 m tall, LiDAR 2018)."""
+    box(m, cu - r - 0.12, cu + r + 0.12, cv - r - 0.12, cv + r + 0.12, ZD, ZD + 0.25, "unit", "z")
+    lathe(m, cu, cv, [(r, ZD + 0.25), (r, ZD + 0.70), (r * 1.08, ZD + 0.74), (r * 1.08, ZD + 0.80),
+                      (r * 0.62, ZD + 0.95), (0.05, ZD + 1.00)], 20, "metal", smooth=True, cap_top=True)
+
+
+def unit_vent(m, cu, cv, r):
+    """Small vent stack with a mushroom cap."""
+    lathe(m, cu, cv, [(r, ZD), (r, ZD + 0.45), (r * 1.9, ZD + 0.50), (r * 1.9, ZD + 0.56), (0.02, ZD + 0.62)], 12,
+          "metal", smooth=False, cap_top=True)
+
+
+def cricket(d, cu, cv, hu=2.4, hv=1.4, h=0.07):
+    """Very low diamond cricket in the deck membrane."""
+    z0 = ZD + 0.003
+    pts = [(cu - hu, cv, z0), (cu, cv - hv, z0), (cu + hu, cv, z0), (cu, cv + hv, z0)]
+    top = (cu, cv, z0 + h)
+    for i in range(4):
+        a, b = pts[i], pts[(i + 1) % 4]
+        d.face([a, b, top], "membrane", ((a[0] + b[0]) / 2 - cu, (a[1] + b[1]) / 2 - cv, 1.0))
 
 
 # ---------------------------------------------------------------- build
@@ -299,8 +366,11 @@ def build_exterior_b(M, coll, parent, build):
     stair(st, rl)
     for mirror in (False, True):
         wing_roof(Mirror(roof) if mirror else roof, Mirror(deck) if mirror else deck, Mirror(rid) if mirror else rid)
-    for cu in (-5.0, 10.0, 40.0, 45.0):  # not mirrored: the deck units are not symmetric
-        rooftop_unit(un, cu, -2.5)
+    fn = {"box": unit_box, "round": unit_round, "vent": unit_vent}
+    for (kind, cu, cv, sz) in UNITS:  # not mirrored: the deck units are not symmetric
+        fn[kind](un, cu, cv, *(sz if isinstance(sz, tuple) else (sz,)))
+    for (cu, cv) in CRICKETS:
+        cricket(deck, cu, cv)
     gable(roof, rid)
     out = []
     for mb, mg in ((ent, True), (col, False), (st, True), (rl, True), (roof, True), (deck, False), (rid, True),
