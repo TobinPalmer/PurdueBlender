@@ -61,3 +61,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Alpha Chi Rho Fraternity — Alpha Phi Chapter (27 N. Russell St.) | `massing_alpha_chi_rho_0cb591a` | `revision_r02` | 8 |
 | Philip E. Nelson Hall of Food Science (NLSN) | `massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b` | `revision_r02` | 8 |
 | Unitarian Universalist Church of Tippecanoe County (333 Meridian St.) | `massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d` | `revision_r03` | 8 |
+| FarmHouse Fraternity, Purdue Chapter (1028 Mitch Daniels Blvd.) | `massing_farmhouse_fraternity_purdue_chapter_0b8908b` | `revision_r02` | 8 |

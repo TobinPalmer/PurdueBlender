@@ -1,0 +1,103 @@
+{
+  "building_id": "massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "asset_path": "modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+  "asset_sha256": "77bb15b42274978de7e6763b14fdaca24aa8dfd63fd4fe74a02c0455a47ea1b6",
+  "scene_name": "Building_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "scene_matches": true,
+  "collection_name": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "collection_exists": true,
+  "root_name": "AssetRoot_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "objects_in_collection": 83,
+  "mesh_objects": [
+    "FH_Exterior_Shell",
+    "FH_Interior_Walkable",
+    "FH_Glazing",
+    "FH_Signage_Art"
+  ],
+  "total_verts": 100050,
+  "total_faces": 78411,
+  "light_count": 78,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras_in_asset": [],
+  "packed_images": [
+    "FH_Tex_Art_Img",
+    "FH_Tex_Banner_Img",
+    "FH_Tex_Belt_Img",
+    "FH_Tex_Composite_Img",
+    "FH_Tex_Court_Img",
+    "FH_Tex_Crest_Img",
+    "FH_Tex_Exit_Img",
+    "FH_Tex_Flag_Img",
+    "FH_Tex_Monument_Img",
+    "FH_Tex_Portico_Img"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "unpacked_fonts": [],
+  "bounds_world_min": [
+    -508.3884,
+    -339.0478,
+    -3.25
+  ],
+  "bounds_world_max": [
+    -476.8402,
+    -299.7442,
+    16.36
+  ],
+  "bounds_local_min": [
+    -15.78,
+    -19.66,
+    -3.25
+  ],
+  "bounds_local_max": [
+    15.6723,
+    19.62,
+    16.36
+  ],
+  "size_local_m": [
+    31.4523,
+    39.28,
+    19.61
+  ],
+  "sat_diff_5mm": 0,
+  "sat_same_5mm": 2,
+  "sat_diff_6mm": 0,
+  "sat_same_6mm": 2,
+  "sat_diff_6mm_samples": [],
+  "sat_same_6mm_samples": [
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat": "FH_Porch_Red",
+      "local_center": [
+        11.65,
+        -10.0,
+        0.974
+      ],
+      "plane_dist_mm": 0.002,
+      "area_m2": 0.0048
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat": "FH_Porch_Red",
+      "local_center": [
+        11.65,
+        -10.0,
+        0.974
+      ],
+      "plane_dist_mm": 0.033,
+      "area_m2": 0.0048
+    }
+  ],
+  "glass_ext_faces": 594,
+  "blocked_glass_45cm": 0,
+  "blocked_glass_samples": []
+}
