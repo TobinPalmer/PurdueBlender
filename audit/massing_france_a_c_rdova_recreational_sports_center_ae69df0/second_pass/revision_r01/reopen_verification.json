@@ -1,0 +1,47 @@
+{
+  "asset": "modular\\buildings\\massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+  "sha256": "f6684bbc449821616b191b4a678bdb493b6645a317dce8a276a2df102f660014",
+  "scene": "Building_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "collection": "Asset_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "total_objects": 70,
+  "mesh_objects": 28,
+  "light_objects": 41,
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "CREC_Sign_AtriumWelcome_Tex",
+    "CREC_Sign_BistroMenu_Tex",
+    "CREC_Sign_CanopyEast_Tex",
+    "CREC_Sign_CanopyWest_Tex",
+    "CREC_Sign_CourtLogo_Tex",
+    "CREC_Sign_Directory_Tex",
+    "CREC_Sign_GiantLeaps_Tex",
+    "CREC_Sign_Pinnacle_Tex",
+    "CREC_Sign_TVRecWell_Tex",
+    "CREC_Sign_WellnessArt_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 99758,
+  "total_faces": 40339,
+  "bounds_min": [
+    -793.3944,
+    16.3444,
+    0.0
+  ],
+  "bounds_max": [
+    -691.484,
+    209.6304,
+    17.76
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "exterior_glass_panes_checked": 27,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "diff_group_counts": {},
+  "diff_group_samples": {},
+  "same_overlap_samples": []
+}
