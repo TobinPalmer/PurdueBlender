@@ -88,3 +88,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | France A. Córdova Recreational Sports Center (CoRec, CREC) | `massing_france_a_c_rdova_recreational_sports_center_ae69df0` | `r03` | 11 |
 | Harrison Street Parking Garage (PGH, 719 Clinic Dr.) | `massing_harrison_street_parking_garage_823c7d2` | `r02` | 11 |
 | Duhme (Ophelia) Residence Hall (DUHM, Windsor Halls) | `massing_duhme_ophelia_residence_hall_1bb4e9c` | `r04` | 11 |
+| Campus Edge on Pierce (134 Pierce St.) | `massing_campus_edge_343e3d8` | `r03` | 11 |
