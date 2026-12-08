@@ -6,6 +6,17 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **00:20Z (12-08): r02 builder moved onto the RA7 vertical datum** (RESEARCH ANSWER 7, research commit b62687f2;
+  builder commit 2d33e1a9): 3.556 m storey grid from F02 = 4.600, RA7 window profile 0.60–2.51, base belt 4.35–4.73,
+  side band 32.74–33.41 + curb to 33.62, central band 36.78–37.40, soffit/canopy underside 3.60, lobby recesses and
+  doors per RA7, penthouse 6 bays, north roof boxes removed, precast/screen/soffit colours. Dry run after the edits:
+  0 errors, 54 objects, 0 same-normal pairs, nothing outside the bounds. `make_revision.py r02 --prev r01 --build
+  --coplanar <cache>\coplanar_r02.json` (background task, queued 22:44Z) had NOT started Blender at 00:10Z (queue
+  position 19 of 28), so it builds 2d33e1a9. Its CHANGED_DURING_RUN warning is expected (see change_log Run note).
+  Do not edit the builders until it finishes, or the edits land in r02 without being reviewed separately. If it dies,
+  re-run the same command. Next: check the markers in `<cache>\make_rev_r02.log`, inspect the renders, commit, and
+  start a fresh primary reviewer r02.
+
 - **22:50Z: resumed after the 22:10Z server restart** (coordinator committed my WIP as 1deb4d01). Review r01 is
   complete: **6.5, not accepted** (gate no_unresolved_material_discrepancy failed); `review_r01/result.json`, entry in
   status.json. r02 builder (not built yet): F03 library ceiling lamps (`MATH_Lib_Ceiling_*`, the hot spot through the

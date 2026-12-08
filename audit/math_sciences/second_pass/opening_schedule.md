@@ -1,38 +1,41 @@
 # Math Sciences — opening schedule (second pass, exterior; r02)
 
-Units m, asset local frame (+x east, +y north). Floor levels (F02–F10): 4.602, 8.047, 11.491, 14.935, 18.379,
-21.824, 25.268, 28.712, 32.370; central roof 36.484 (GIS floor attributes; they are exact 0.1 ft values: 15.1, 26.4 …
-106.2, 119.7 ft). **Measured** = GIS/LiDAR/plan; everything else is an **estimate** from photo proportions
-(FLICKR_4062109632 1:1, PURDUE_EVENTS_EAST, HIST823, HIST824, STATS), cross-checked with the GIS ring and the
-BOT2022_EXB F3 plan. See `discrepancy_checklist.md` and `change_log.md`.
+Units m, asset local frame (+x east, +y north). r02 storey grid (RESEARCH ANSWER 7, "RA7"): floor levels F02–F10 =
+4.600 + 3.556 i = 4.600, 8.156, 11.712, 15.268, 18.824, 22.380, 25.936, 29.492, 33.048 (F10 exists only in the central
+block). RA7 sources: LiDAR (F02 sill 5.20, side deck 32.96–33.05, ledge 33.41, screen top 35.55, central membrane
+37.10, coping 37.40) and the calibrated EVENTS/FLICKR views. The kept legacy floor plates stay at the GIS levels
+(4.602 … 32.370) inside the opaque spandrels. **Measured** = GIS/LiDAR/plan/RA7; everything else is an **estimate**
+from photo proportions (FLICKR_4062109632 1:1, PURDUE_EVENTS_EAST, HIST823, HIST824, STATS), cross-checked with the GIS
+ring and the BOT2022_EXB F3 plan. See `discrepancy_checklist.md` and `change_log.md`.
 
 ## Window profile (all strips and singles, heights above each floor level f)
 
-White sill frame f+1.00–1.16, dark hopper f+1.16–1.45, white rail f+1.45–1.61, light vision pane f+1.61–2.71, white
-head frame f+2.71–2.91. In the strips, a black-glass spandrel fills f+2.93 → next floor +0.98. Estimate from my FLICKR
-row-luminance profile (171 px = one 3.444 m storey). Strips are 0.99 m wide with 0.15 m jambs; singles have 0.09 m
-frames and deep white reveals.
+White sill frame f+0.60–0.77, dark hopper f+0.77–1.06, white rail f+1.06–1.22, light vision pane f+1.22–2.31, white
+head frame f+2.31–2.51 (frame 0.99 × 1.91 m; RA7 single-window measurement: head 0.19 / vision 1.09 / rail 0.16 /
+hopper 0.29 / sill 0.17). In the strips a charcoal black-glass spandrel fills the ~1.65 m between one head frame and
+the next sill frame (RA7: 1.60–1.72). Strips are 0.99 m wide with 0.15 m jambs; singles have 0.09 m frames and deep
+white reveals.
 
 ## West long face (side zone, face x −5.55, y −27.05..13.35) — east face mirrored (x 17.35)
 
 | Level | Openings | Rhythm / positions (y) | Notes |
 | --- | --- | --- | --- |
-| Ground 0–2.95, south core y −27.05..−21.46 | none on the long faces (white precast) | — | Its north wall faces the breezeway, with one punched door (1.9 m) at x 15.6. E side: curb 0–0.55. |
-| Ground, open breezeway y −21.46..−4.59 | open passage (no glazing) | square precast columns 0.58 m with joint rings at y −19.90, −13.83, −7.74 (x −5.25, −2.30, 14.15, 17.05) | Soffit at 2.95 with downlights; paving. Lecture hall 175 hidden. |
-| Ground, north lobby y −4.59..7.2 | punched doors in white walls set back at x −4.30 (W) / 16.10 (E) | doors at y −1.66 (1.9 m) and 4.45 (3.0 m) on both faces; face-line columns at the same y (x −5.25 / 17.05) | Recess soffits at 2.95. |
-| Ground, y 7.2..13.35 | W: opening into the NW vestibule (y 9.0–11.9); E: white wall | — | See the NW vestibule below. |
-| Canopy 2.95–4.40 | none (thick white fascia) | W: GIS edge with V-notches (measured); E: deep fascia to x 18.55 with V-notches at the piers y −16.85, −10.74, −4.63, 1.46 | East depth clipped at the manifest bound (human review). |
-| Base belt 4.40–4.75 | — | links the strip feet (top 5.60) | white precast |
-| F02–F09 (8 floors) | 5 strip pairs = 10 full-height strips | pair centres −19.90, −13.83, −7.74, −1.66, 4.45; strips at ±0.815 | 2 panes per strip per floor (hopper + vision) = 160 panes per face; white drop panel from the top head to the cornice. |
+| Ground 0–3.60, south core y −27.05..−21.46 | none on the long faces (white precast) | — | Its north wall faces the breezeway, with one punched door (1.9 m) at x 15.6 (RA7: doors x 14.5–16.5). E side: curb 0–0.55. |
+| Ground, open breezeway y −21.46..−4.59 | open passage (no glazing) | 0.58 m precast columns with joint rings at 0.90/1.80/2.70, at y −19.90, −13.83, −7.74 (x −5.25, −2.30, 14.15, 17.05) | Soffit at 3.60 with downlights (RA7 3.55–3.60); paving. Lecture hall 175 hidden. |
+| Ground, lobby recess | punched doors in white walls set back at x 15.80 (E, y −4.59..6.87) / −4.30 (W, y −4.59..9.01) | doors y −3.8..−2.0 (1.8 m) and 1.9..4.1 (2.2 m) on both faces (RA7 E; W assumed symmetric); face-line columns at y −1.66 and 4.45 (x −5.25 / 17.05) | Recess soffits at 3.60. |
+| Ground, north of the recess | E: solid white face wall y 6.87..13.35 (bench not modelled). W: opening into the NW vestibule y 9.01..11.9 under a header 2.90–3.60, solid y 11.9..13.35 | — | See the NW vestibule below. |
+| Canopy 3.60–4.35 | none (thick white fascia) | W: GIS edge with V-notches (measured); E: deep fascia to x 18.55 with V-notches at the piers y −16.85, −10.74, −4.63, 1.46 | RA7 LiDAR fascia 3.60–4.35. East depth clipped at the manifest bound (human review). |
+| Base belt 4.35–4.73 | — | links the strip feet (feet up to the F02 sill 5.20) | white precast |
+| F02–F09 (8 floors) | 5 strip pairs = 10 full-height strips | pair centres −19.90, −13.83, −7.74, −1.66, 4.45; strips at ±0.815 | 2 panes per strip per floor (hopper + vision) = 160 panes per face. F09 head 32.00. White drop from the top head to just below the band top, 0.01 m proud of the band. |
 | F02–F09 | 2 single-window columns = 16 windows | y −24.47 (1.02 wide) and 9.00 (0.96 wide) | Same profile as above. |
-| Cornice + crown | none | cornice band 32.31–32.96 with relief blocks over the pairs; solid ribbed light-grey metal screen to 35.47 (cap 35.55), raised panels over each strip | No louvres (none visible in FLICKR/EVENTS). |
+| Cornice + crown | none | cornice band 32.74–33.41 (deck 33.00), light curb 33.41–33.62, relief block on the pier between the two drops of each pair; solid ribbed light blue-grey metal screen to 35.47 (cap 35.55), trim 35.05–35.15, raised panels to 35.40 over each pair | No louvres (none visible in FLICKR/EVENTS). |
 
 ## South faces
 
 | Face | Openings | Notes |
 | --- | --- | --- |
-| Central block (y −28.40, x −2.60..14.45) | One centred strip pair (x 5.90 ± 0.815), F02–F10 (9 floors), drop panel to the cornice | South projection in front: low west bay (roof 4.45) + east plant bay (deck 5.05, parapet 7.60) with two white units; bronze upper doors at the east and west stairs; louvred ground door on the east face. |
-| Side-zone south ends (y −27.05; W x −5.55..−2.60, E 14.45..17.35) | One single-window column each at x −4.05 / 15.85, F02–F09 (8 windows) | One-storey white ground boxes 0–4.40 below. |
+| Central block (y −28.40, x −2.60..14.45) | One centred strip pair (x 5.90 ± 0.815), F02–F10 (9 floors), drop panel to the band | Central band 36.78–37.40 (depth estimated like the side band; no photo of the central top), deck 37.10. South projection in front: low west bay (roof 4.45) + east plant bay (deck 5.05, parapet 7.60) with two white units; bronze upper doors at the east and west stairs; louvred ground door on the east face. |
+| Side-zone south ends (y −27.05; W x −5.55..−2.60, E 14.45..17.35) | One single-window column each at x −4.05 / 15.85, F02–F09 (8 windows) | One-storey white ground boxes 0–4.35 below. |
 | SW block (x −18.8..−5.55, y −28.4..−21.5) | none modelled (solid white precast) | Roof 3.70, raised roof box to 5.20; steel stair with a landing on the south side (x −14.6..−9.8). |
 
 ## North faces
@@ -47,5 +50,5 @@ frames and deep white reveals.
 ## Counts per long face (W = E)
 
 10 strips × 8 floors × 2 panes = 160 strip panes; 16 single windows. Ground storey: solid south core; open breezeway
-with 3 face-line columns per face (plus 6 inner columns in total); north lobby with 2 punched doors per face and 2
+with 3 face-line columns per face (plus 6 inner columns in total); lobby recess with 2 punched doors per face and 2
 face-line columns in front of it.
