@@ -134,10 +134,12 @@ def build(A, L, K):
     # south lettering centre x 37.3, z ~4.42. r03: SHIEL-EXT 2024 (shiel_ext_2024.jpg) shows clear gaps to
     # both lanterns: text span / lantern spacing = 273 / 324 px = 0.84 -> span ~4.15 m between the
     # lanterns at 34.8 / 39.75 (r02 size 0.49 spanned 34.99-39.64 and touched the lantern bodies);
-    # caps ~6% of the span (16.5 / 273 px) -> ~0.25 m, so the 0.8 vertical squash is kept.
+    # caps ~6% of the span (16.5 / 273 px) -> ~0.25 m, so the 0.8 vertical squash is kept. The photo gaps
+    # are equal (18 / 19 px), so the text is centred on the lantern midpoint 37.275 (r02 mesh centre sat
+    # 0.015 m east of the text origin: inspect_copy x 270.79-275.44 = local 34.99-39.64).
     L.text_mesh(A, 'PorteE_Letters', 'UNION CLUB HOTEL', (PXE + 0.012, PYC, 3.60), (90, 0, 90),
                 size=0.45, extrude=0.012, mat='metal', bold=0.014)
-    o = L.text_mesh(A, 'PorteS_Letters', 'UNION CLUB HOTEL', (37.3, PY0 - 0.012, 4.42), (90, 0, 0),
+    o = L.text_mesh(A, 'PorteS_Letters', 'UNION CLUB HOTEL', (37.26, PY0 - 0.012, 4.42), (90, 0, 0),
                     size=0.435, extrude=0.012, mat='metal', bold=0.012)
     zscale(o, 4.42, 0.8)
     # ---- slim box lanterns on the south beam fascia at both ends of the lettering (z ~4.16-4.63)
