@@ -1,0 +1,43 @@
+{
+  "asset_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "revision": "revision_r03",
+  "blend_sha256": "49b0b3c99ed1af3fb43c082a3cc72d1224e28274d75a4fcd33ed9505acd1fab3",
+  "scene_ok": true,
+  "collection_ok": true,
+  "root_empty_ok": true,
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "curve_datablocks": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "unpacked_images": [],
+  "light_count": 29,
+  "bad_visible_lights": [],
+  "mesh_count": 8,
+  "total_objects": 38,
+  "total_verts": 28380,
+  "total_faces": 20865,
+  "triangulated_faces_audited": 43189,
+  "bounds_world_m": [
+    [
+      -140.7435,
+      -99.6736
+    ],
+    [
+      -1055.5654,
+      -1031.5172
+    ],
+    [
+      -0.25,
+      6.77
+    ]
+  ],
+  "sat_4mm_diff_material": 0,
+  "sat_4mm_cross_same_material": 0,
+  "sat_6mm_diff_material": 0,
+  "sat_6mm_cross_same_material": 0,
+  "sat_6mm_samples": [],
+  "ext_glazing_faces_checked": 86,
+  "blocked_exterior_glazing": 0
+}
