@@ -1,0 +1,94 @@
+{
+  "asset_sha256": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "file_size_bytes": 5048135,
+  "contract": {
+    "scenes": [
+      "Building_massing_sigma_chi_fid828"
+    ],
+    "collections": [
+      "Asset_massing_sigma_chi_fid828"
+    ],
+    "cameras": [],
+    "fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      [
+        "SC_ArtComposite",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtCrest",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtLandscape",
+        [
+          1024,
+          768
+        ]
+      ]
+    ],
+    "external_libs": [],
+    "light_count": 47,
+    "bad_lights": [],
+    "mesh_count": 6,
+    "total_triangles": 132060
+  },
+  "sat_coplanar_audit": {
+    "4mm": {
+      "diff_mat_same_facing": 0,
+      "diff_mat_opp_facing": 3930,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 12,
+      "same_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_opp_facing": 5866,
+      "samples": {
+        "diff_mat": [],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": []
+      }
+    },
+    "6mm": {
+      "diff_mat_same_facing": 0,
+      "diff_mat_opp_facing": 5157,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 12,
+      "same_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_opp_facing": 6562,
+      "samples": {
+        "diff_mat": [],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": []
+      }
+    }
+  },
+  "interior_protrusions": {
+    "xy_outside_footprint_verts": 0,
+    "xy_samples": [],
+    "above_roof_envelope_verts": 0,
+    "roof_samples": [],
+    "below_floor1_slab_verts": 0,
+    "below_samples": []
+  },
+  "glazing_audit": {
+    "total_ext_window_panes": 60,
+    "blocked_inward_count": 0,
+    "blocked_outward_count": 0,
+    "blocked_inward": [],
+    "blocked_outward": []
+  },
+  "f3_and_materials": {
+    "light_placement_issues": [],
+    "has_3f_rear_stair_light": true,
+    "exposed_exterior_material_hits": 0,
+    "exposed_samples": [],
+    "materials_with_bump_or_normal": 44,
+    "total_materials": 53
+  }
+}
