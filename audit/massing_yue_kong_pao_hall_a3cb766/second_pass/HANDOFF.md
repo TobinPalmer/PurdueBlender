@@ -24,7 +24,7 @@ Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-
 - Plan: when (a) finishes, check the log (DRIVER_ASSET sha, DRIVER_REOPEN, RENDERED), copy the asset to the repo path and to `cache/<id>/assets/r02_<sha12>.blend`, run fresh_open_check + inspect_detail (express lane), make before/after pairs and matched pairs, update change_log/status, commit, then start the primary review.
 - Baseline asset SHA `b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d` (825,451 B), exact copy in `cache/<id>/assets/baseline_b7b9c7be7aba.blend`.
 - Baseline fresh-open (`baseline_next30/fresh_open_check.json`): scene + collection present, **no AssetRoot**, 363 mesh objects, no libraries/images, every object has a material, world bounds x 13.071..108.377, y -570.277..-507.398, **z -0.065**..18.87 (3 first-pass window frame objects dip below z=0). Baseline renders committed: 8 of 13 views (the other 5 are ticket (b)). Baseline interior cutaways were lost in the restart; not needed (exterior-only; final-revision cutaways are made at the finish).
-- Research: the lead's sources and reference_index.json are in place; I analyse them read-only. My own measurements: `modeler_measurements.md` sections 1-9 and `modeler_measurements_2.md` sections 10-11 (SW wall from PTF p01; west stair tower check and the PTF p01 pixel aspect). Section 8 replaced the lead's side-bay schedule and section 10 the lead's SW-wall schedule; the lead has not been told yet (planned with the r02 FYI).
+- Research: the lead's sources and reference_index.json are in place; I analyse them read-only. My own measurements: `modeler_measurements.md` sections 1-9 and `modeler_measurements_2.md` sections 10-11 (SW wall from PTF p01; west stair tower check and the PTF p01 pixel aspect). Section 8 replaced the lead's side-bay schedule and section 10 the lead's SW-wall schedule; the lead was told in RESEARCH REQUEST 3 (see Open evidence items).
 
 ## Key files
 - `modeler_measurements.md`: grid frame (rotation -1.968 deg, origin (14,-570)), simplified GIS ring in (u,v), LiDAR massing heights, south facade and SW wall measurements with methods; estimates marked.
@@ -40,6 +40,7 @@ Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-
 1. Ticket (b) done: check `EXIT_RENDER=0`, commit the 5 baseline views.
 2. Ticket (a) done: see the plan above; record the r02 SHA in change_log; primary review (fresh reviewer, brief section 10 + the skill rule-1 line).
 3. PTF p01 matched camera: done (11.4). When the r02 matched render exists, pair m_ptf01 with `camera_fit/PTF_p01_unsqueezed.jpg` to check the Blender camera against the photo.
+4. Sheets after (a): `python audit/massing_yue_kong_pao_hall_a3cb766/second_pass/tools/make_pairs.py r02 <cache>\renders\r02_matched` writes `r02/r02_contact.jpg` and `r02/pairs/` (before/after vs baseline_next30, matched pairs, close-up contact sheet). The reviewer prompt is filled by a script in the modeler's brain scratch folder (`fill_review_prompt.py`, template `review_prompt_template.md`; rules pasted verbatim from brief section 10).
 
 ## Open evidence items
 - The lead answered Q1-Q14 on 2026-12-07 at 18:20Z (research commit 1ac8bccb: dossier README, coverage_matrix,
@@ -49,5 +50,7 @@ Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-
   the CAD plans p05/p08/p10/p12 and LiDAR heights there; a reviewer may still mark these faces as thin evidence.
 - Brick colour: dossier material map (README section 5): russet-brown brick on the south, SW and SE wings,
   light-buff/tan brick on the main spine and north wings. Box C is pale grey/tan panel.
-- Not yet sent to the lead: my side-bay schedule (measurements section 8), P4 heights (section 9), the SW-wall
-  schedule correction (section 10) and the PTF p01 squeeze (section 11). Planned with the r02 FYI.
+- Sent to the lead as RESEARCH REQUEST 3 (about 02:38Z on 12-08; coordinator told `RR-PENDING ... 3`): (A) please
+  reconcile the dossier with my side-bay schedule (measurements section 8), side-bay details and P4 heights
+  (section 9), facade joint grid, SW-wall schedule (section 10) and the PTF p01 squeeze (section 11); (B) photos of
+  E2/E3, lower W1/W2, the SW wall's north end, and anything new on the north/NE faces. No answer yet.
