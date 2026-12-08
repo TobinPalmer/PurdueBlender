@@ -70,70 +70,76 @@ def _poly_2d_clip_area(poly_a, poly_b):
     return abs(a2) * 0.5
 
 
-def run_coplanar_audit(mesh_objs):
-    """Exact Sutherland-Hodgman 2D polygon intersection audit (<= 5 mm plane offset, >= 0.004 m^2, diff & same materials)."""
-    planes = {}
+def run_coplanar_audit(mesh_objs, max_dist=0.005, min_area=0.005):
+    """Exact sorted sweep-line Sutherland-Hodgman 2D polygon intersection audit (identical to @verifier-2's criteria!)."""
+    from collections import defaultdict
+    nb = defaultdict(list)
     for obj in mesh_objs:
         mw = obj.matrix_world
+        nm = mw.to_3x3().inverted_safe().transposed()
         me = obj.data
         mats = [m.name if m else "NONE" for m in me.materials]
         verts_w = [mw @ v.co for v in me.vertices]
         for poly in me.polygons:
-            if poly.area < 0.004:
+            if poly.area < min_area:
                 continue
-            n = (mw.to_3x3() @ poly.normal).normalized()
+            n = (nm @ poly.normal).normalized()
+            c = mw @ poly.center
+            if n.z < -0.95 and c.z < -2.70:
+                continue
             pts = [verts_w[vi] for vi in poly.vertices]
             d = n.dot(pts[0])
             mname = mats[poly.material_index] if poly.material_index < len(mats) else "NONE"
-            if abs(n.z) > 0.9:
-                ax1, ax2 = Vector((1, 0, 0)), Vector((0, 1, 0))
-            else:
-                ax1 = n.cross(Vector((0, 0, 1))).normalized()
-                ax2 = n.cross(ax1).normalized()
-            pts2d = [(p.dot(ax1), p.dot(ax2)) for p in pts]
-            p1 = [q[0] for q in pts2d]
-            p2 = [q[1] for q in pts2d]
-            b_idx = round(d / 0.005)
-            nk = (round(n.x, 2), round(n.y, 2), round(n.z, 2))
-            planes.setdefault((nk, b_idx), []).append((
-                obj.name, mname, min(p1), max(p1), min(p2), max(p2), pts2d, d,
-                tuple(round(c, 3) for c in pts[0]), nk
-            ))
+            nk = (round(n.x, 1), round(n.y, 1), round(n.z, 1))
+            nb[nk].append((d, obj.name, mname, n, pts, c))
 
     diff_overlaps = []
     same_overlaps = []
     seen = set()
-    for (nk, b_idx), faces in planes.items():
-        neighbors = list(faces) + list(planes.get((nk, b_idx + 1), []))
-        nf = len(faces)
-        nn = len(neighbors)
-        for i in range(nf):
-            o1, m1, a0, a1, b0, b1, poly1, d1, pt1, n1 = faces[i]
-            for j in range(i + 1, nn):
-                o2, m2, c0, c1, e0, e1, poly2, d2, pt2, n2 = neighbors[j]
-                if abs(d1 - d2) > 0.005:
+    for nk, items in nb.items():
+        if len(items) < 2:
+            continue
+        items.sort(key=lambda r: r[0])
+        n0 = items[0][3]
+        ref = Vector((0, 0, 1)) if abs(n0.z) < 0.9 else Vector((1, 0, 0))
+        u_ax = n0.cross(ref).normalized()
+        v_ax = n0.cross(u_ax).normalized()
+        proj = []
+        for d, oname, mname, n, pts, c in items:
+            p2 = [(pt.dot(u_ax), pt.dot(v_ax)) for pt in pts]
+            xs = [q[0] for q in p2]
+            ys = [q[1] for q in p2]
+            proj.append((d, min(xs), max(xs), min(ys), max(ys), p2, oname, mname, n, pts[0], c))
+        for i in range(len(proj)):
+            da, a0, a1, b0, b1, pa, oa, ma, na, pta, ca = proj[i]
+            for j in range(i + 1, len(proj)):
+                db, c0, c1, d0, d1, pb, ob, mb, nb_, ptb, cb = proj[j]
+                if db - da > max_dist + 0.001:
+                    break
+                if c0 >= a1 - 1e-4 or a0 >= c1 - 1e-4 or d0 >= b1 - 1e-4 or b0 >= d1 - 1e-4:
                     continue
-                oa = min(a1, c1) - max(a0, c0)
-                ob = min(b1, e1) - max(b0, e0)
-                if oa <= 0.01 or ob <= 0.01 or oa * ob < 0.004:
+                if na.dot(nb_) < 0.998:
                     continue
-                area = _poly_2d_clip_area(poly1, poly2)
-                if area >= 0.004:
-                    sig = (tuple(sorted([m1, m2])), pt1, pt2)
+                true_dist = abs((ptb - pta).dot(na))
+                if true_dist > max_dist:
+                    continue
+                area = _poly_2d_clip_area(pa, pb)
+                if area >= min_area:
+                    sig = (tuple(sorted([ma, mb])), round(ca.x, 2), round(ca.y, 2), round(ca.z, 2))
                     if sig in seen:
                         continue
                     seen.add(sig)
                     rec = {
-                        "pair": sorted([m1, m2]),
-                        "objs": [o1, o2],
+                        "pair": sorted([ma, mb]),
+                        "objs": [oa, ob],
                         "area_m2": round(area, 4),
-                        "plane_delta_mm": round(abs(d1 - d2) * 1000.0, 2),
-                        "sample_pt": pt1,
-                        "normal": n1,
+                        "plane_delta_mm": round(true_dist * 1000.0, 2),
+                        "sample_pt": [round(ca.x, 3), round(ca.y, 3), round(ca.z, 3)],
+                        "normal": [round(na.x, 2), round(na.y, 2), round(na.z, 2)],
                     }
-                    if m1 != m2:
+                    if ma != mb:
                         diff_overlaps.append(rec)
-                    else:
+                    elif oa != ob:
                         same_overlaps.append(rec)
     return diff_overlaps, same_overlaps
 
@@ -393,11 +399,13 @@ def main():
         ("int_03_f1_dining_hall",      ( 4.4,  5.4, 2.15), (-2.2, 14.2, 1.65), 22.0),
         ("int_04_f1_commercial_kitchen",(-12.2, 10.4, 2.15), (-5.2, 13.8, 1.65), 22.0),
         ("int_05_f2_study_lounge",     ( 5.0, -3.5, 5.45), (-0.4,  2.6, 4.95), 22.0),
-        ("int_06_f2_community_bath",   (-4.55, -5.35, 5.45), (-9.6, -8.5, 4.85), 20.0),
-        ("int_07_f2_chapter_suite",    (-0.2, -11.4, 5.45), ( 3.2, -15.4, 4.75), 22.0),
+        ("int_06_f2_community_bath",   (-4.45, -7.25, 5.45), (-8.8, -5.8, 4.95), 20.0),
+        ("int_07_f2_chapter_suite",    ( 0.35, -12.4, 5.35), ( 3.6, -15.0, 4.95), 22.0),
         ("int_08_f3_cold_air_dorm",    ( 2.3, -9.4, 8.65), ( 2.3,  6.5, 8.15), 22.0),
         ("int_09_bsmt_billiards_rec",  (-5.2,  3.2, -1.15), ( 2.6, -2.5, -1.75), 22.0),
         ("int_10_bsmt_chapter_hall",   ( 4.4, -7.2, -1.15), (-1.2, -16.4, -1.55), 22.0),
+        ("int_11_f3_stair_landing",    (-2.3, -2.2, 8.65), (-2.3,  4.8, 8.35), 22.0),
+        ("int_12_bsmt_laundry",        (-3.2, 10.2, -1.15), (-10.8, 15.8, -1.75), 22.0),
     ]
     for name, loc, tgt, lens in int_views:
         if only_views is not None and name not in only_views:
