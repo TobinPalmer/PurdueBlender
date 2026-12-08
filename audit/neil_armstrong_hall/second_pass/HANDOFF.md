@@ -158,3 +158,20 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - After task-2566: check EXIT/SHA/size, `ARMS_INT release r10 d`, no ARMS_INT_ERROR / ARMS_EXT_SOFT_ERROR, window
   check, min z (expect -0.10), object count, bounds; look at the east end, roof court and tower interior renders; copy the
   asset to `modular/buildings/neil_armstrong_hall.blend`; commit; start the primary review (review_r03).
+
+## 2026-12-08 02:45Z - r10 built; renders re-queued after the 02:16Z restart
+- task-2566 built r10 before the restart killed it: `cache/neil_armstrong_hall/assets/r10_cand.blend`, SHA-256
+  796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f, 1,393,556 bytes. Its Blender log
+  (`.git/next30/logs/blender_neil_armstrong_hall_20261207_200210_38700.log`) shows `ARMS_INT release r10 d src c694b4bf1af3`,
+  window check 0 slab/ceiling crossings, `ARMS_SP_DONE 1802`, and no ARMS_INT_ERROR / ARMS_EXT_SOFT_ERROR lines.
+- Finished in that job: check set (6 views, `r10/wip/check/`, settings record complete) and fresh-open
+  (`r10/fresh_open_r10.json`: 1802 objects, root identity, no libraries/external images/unassigned materials; world
+  z -0.10..22.911, so the stray-bake fix holds). The interior set got 5/16 views and no settings record, so it is re-run whole.
+- `interior_render.py` now rewrites `interior_render_settings.json` after every camera (`run_complete` false until the end),
+  and `final_pass.py` passes `--ionly/--monly/--ponly` to the interior/matched/plans sets, so a killed job can resume.
+- Re-queued 02:40Z (queue position 24 of 24): task-2819 = final_pass plans,interior; task-2820 = final_pass matched,views
+  (both on r10_cand.blend, --res 1000 --samples 24). If they are lost: re-run the same commands; use --ionly/--monly with the
+  views that are missing from the settings record.
+- Footprint note for the review/handoff: the west wing's north end lies about 11-14 m west of the ortho/LiDAR outline because
+  of the user's r5 widening (change_log r6), and the SE wing west junction is at x 40.5 versus about 31.5 on the ortho
+  (dossier README, south brick run). Both are user decisions; they stay as they are and go into TODO_handoff as human-review items.
