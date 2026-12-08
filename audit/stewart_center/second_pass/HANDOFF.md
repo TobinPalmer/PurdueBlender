@@ -1,69 +1,56 @@
 # stewart_center second pass: HANDOFF (Rossen modeler 19ed0924)
 
-Updated 2026-12-07 23:00Z.
+Updated 2026-12-08 00:35Z.
 
 ## Mode and partners
 - Mode exterior_and_interior (wave 1); brief 1.5 (below-grade rule), 1.7 split research mode (joined 17:38Z), 1.8.
 - Research lead (Gemini Pro): `aa2fc6d8-9b1d-4279-b18b-e5bac962b13c`. It owns
   `research/second_pass/buildings/stewart_center/` (incl. `interior_layout.md`), `audit/stewart_center/second_pass/sources/`
   and `reference_index.json`. I don't edit them; evidence questions go as `stewart_center RESEARCH REQUEST <n>`.
-  Requests 1-8 answered at b2a5515c (18:53Z); 9-13 answered in the dossier committed in fa23cbe8 (research_report:
-  all 13 requests and gaps G1-G11 closed). Request 14 (Loeb lobby section) sent 22:00Z, resent ~22:55Z: open.
+  Requests 1-14 answered (14 = Loeb lobby section and west doors, research commit 5820e720). No request open.
 - Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Commit only with `git_sync --paths <my files>`.
   Since 22:10Z there are no per-building branches: the coordinator pushes committed work to origin/master.
-- Primary reviewer r01: `17d1c53d-bc51-40a4-a6a5-b2c4ae098a39` (folder `review_r01`). Stopped by the 22:10Z restart,
-  asked to RESUME at ~22:35Z (it keeps its context and re-runs its killed Blender jobs).
+- Primary reviewer r01: `17d1c53d-bc51-40a4-a6a5-b2c4ae098a39` (folder `review_r01`). Its render job renders its own copy
+  `cache/stewart_center/review_r01/stewart_center.blend`; at 00:13Z it was at queue position 1. Its evaluator re-checks the
+  SHA of `modular/buildings/stewart_center.blend` (brief 10 rule 11), so **the official r02 run must not start before
+  review_r01 is finished** (run_revision.ps1 overwrites the asset path).
 
 ## State
 - Base asset = first pass r4, sha a10c5e28e0e9 (graded 8.0); exact copy `cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend`.
 - **r01** = `modular/buildings/stewart_center.blend` sha `329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436`,
   1121 objects, 1,559,318 bytes, fresh-open OK (`r01/fresh_open_check.json`). Cache copy `assets/r01_329aa63f2959.blend`.
   Builder copy `build_stewart_center_second_pass_r01.py`. r01 renders: 13-view sp set + before/after + contact sheet.
-- **r02 WIP** (builder `modular/buildings/build_stewart_center_second_pass.py`, ~2470 lines; last commit ba49427b).
-  Not yet built in Blender:
-  - exterior, answers 1-8: north face + covered dock, NE dormers/vestibule/bays, west 3F windows, silver south frames
-    + blinds, east doors; west vent top 24.0; main roof frustum without bottom cap; decks overlapping the south-range
-    deck 3 cm lower (fixes the r01 black roof patches).
-  - exterior, answers 9-13: south tall bays without transom bars; twin pavilion portals (off-white framed doors
-    1.1-3.1, 2-light transom to 4.4, light-grey spandrel to 6.0, 2-2-2 3F windows); west setback X -57.5 with 3
-    three-light 3F windows and X -43.4 with 1 window (Y -29.8); blank fly tower and blank 3F wall above the scene
-    shop; Y 14.2 windows at X -12.5/-8.5/-0.5/2.8/6.2/9.5; NE north entrance = limestone ground storey with 2 pairs
-    of white doors + transom on the stacks wall, open landing +1.1, 6 steps, E-W ramp from X 41.83, guard rails (no
-    porch block, no awning); 1913 east gable pavilion (3-light 1F group, round-arched 2F/3F window, limestone
-    pediment and tile gable roof; twin west gable roof); the 2 "E dormers" on the south range removed (orthophoto
-    shows the gable facet there).
-  - theatre faces west (screen X 12.4), 9 treads + rear cross-aisle, 180 taupe seats, oak panels, clouds, downlights.
-  - pavilion 2F slabs (SOUTH2 = SOUTH3), rooms 202/204/206, 226 Work Room, Trustees 326 fit-out (carpet, cherry, seal).
-  - HSSE (radial piers, carpet, herringbone disc, iDesk), Ringel oak floor.
-  - Team Store storefront (2 glazed bays, header, gold lettering band), 110A storage, 3 round racks, 2 mannequins,
-    linear LED strips + cans; south lobby 1H21 (cream terrazzo + inlay grid, 4 marble columns, red marble portal).
-  - Welcome Center: first-pass emitters capped (screen 0.8, lamp 1.5, green glass 1.2; cause of the blown window in
-    r01 `south.png`), maple / white desk finishes.
-  - Attic 462 (archives/exhibit room X -40..-14, Y -18.5..-1.0: striped carpet, cream walls, cases, shelving, table).
-- `tools/render_interiors.py`: int_theatre faces west; views int_teamstore, int_south_lobby, int_attic, glass_welcome;
-  exterior check views ext_ne_north, ext_east_gable, ext_ne_aerial, ext_sw_pav, ext_se_pav, ext_west_setback, ext_north.
-- Test chains (cache only, 8 samples, scale 0.45):
-  - task-1673 (queued 22:29Z): build + 9 interior views -> `cache/stewart_center/test_r02a/` (log `logs/test_r02a_chain.log`).
-  - task-1790 (queued 22:52Z): build + 8 exterior check views -> `cache/stewart_center/test_r02b/` (asset
-    `assets/test_build_ext.blend`, log `logs/test_r02b_chain.log`).
-- Pipeline: `audit/stewart_center/second_pass/tools/run_revision.ps1 -Rev rNN -Prev rMM [-IntViews a,b] [-Scale s]`
-  (chain.py in ONE slot: build, fresh, sp, int, matched; then copies builder to `_rNN.py`, cache copy, sheets).
-  Do not edit the builder while a chain runs. Post-processing only: `-NoChain`.
-- Reviewer prompt template (rules identical to brief section 10, plus the 1.8 reviewer rule 1 line): `review_prompt_template.md`.
+- **r02 WIP** builder `modular/buildings/build_stewart_center_second_pass.py` (2685 lines, commit a0d6382c):
+  - exterior answers 1-13 (north face + dock, NE entrance without porch, west setback, pavilion portals, east gable,
+    south bays, roof decks), theatre facing west (180 seats), pavilion 2F slabs, rooms 202/204/206/226, Trustees 326,
+    HSSE, Ringel, Team Store, south lobby 1H21, Welcome emitters capped, attic 462.
+  - Loeb lobby per answer 14: recessed west door bays (Option A'), stair rooms (Towers) to +5.2, booth 181/182,
+    sound-lock vestibule, 2H10 balcony slab (+5.2) with semicircular bays, upstands and guards, +9.0 floor with
+    partitions, troffers, linings; rear wall straight at X -66.45 with doors, vomitories and booth window.
+  - West Foyer north wall (photo ea_1355): wood linings, canopy with fluted posts, poster pier, LOEB PLAYHOUSE
+    letters, clock. Matched pair ea_1355 = `int_foyer_north`.
+- Last full test build: task-1673 (builder f4627633): BUILD_OK 1167 objects, oob 0, theatre 180, fowler 388,
+  loeb 1011 (`cache/stewart_center/test_r02a/`). The Loeb lobby / foyer north edits are not built yet.
+- Queued: task-1790 (since 22:52Z; position 20 at 00:15Z): build of the current builder -> `assets/test_build_ext.blend`,
+  8 exterior check views + 8 extra views from `cache/stewart_center/test_r02b/extra_views.txt` (Loeb lobby, 2H10, house,
+  foyer north, glass_loeb_west, plan_f1, plan_f2, welcome) -> `cache/stewart_center/test_r02b/`.
+- Tools: `chain.py` now runs a snapshot of the builder (`<cache rev dir>/builder_snapshot.py`, sha in the log and in
+  build_report.json) and `run_revision.ps1` keeps that snapshot as `_rNN.py`, so builder edits while a job waits in the
+  queue no longer corrupt the per-revision copy (commit 934b9ac4).
 
 ## Next steps
-1. When the test chains end: check BUILD_OK, build_report (Z max <= 24.0, 180 theatre seats), the PNGs; fix.
-2. Loeb lobby (stairs to 1S06/1S07 positions, 2H10 slab + overlook bays, clock) after RESEARCH ANSWER 14.
-3. On review_r01: verify result.json (SHA, sums), commit it, update status.json, fold findings into r02.
-4. Official r02 (`run_revision.ps1 -Rev r02 -Prev r01`, reduced interior list), docs, commit, new primary review r02.
+1. task-1790 results: BUILD_OK, oob 0, Z max <= 24.0, seat counts; inspect the 16 PNGs; fix.
+2. review_r01 result: verify result.json (SHA, sums), commit `review_r01`, update status.json, fold findings into r02.
+3. Then official r02: `run_revision.ps1 -Rev r02 -Prev r01 -Samples 16 -Scale 0.6 -IntViews <list in summary>`;
+   change_log r02 entry (SHA, changes, evidence, Unverified list), status.json, commit, new primary reviewer r02.
 
 ## Open findings / watch list
-- Loeb lobby: plan shows a 2H10 floor at +5.2 over the lobby strip, but photo ea_1355 shows the house wall panelled
-  continuously from the canopy past the clock (REQUEST 14).
-- Fly tower south wall kept at Y 7.5 (research 7.2; 0.3 m, within the CAD tolerance): note in the r02 change_log.
+- 2H10 semicircular bays sit over the recessed door-bay soffits (top 4.9) and read as 0.3 m pits (consequence of the
+  door-recess deviation); judge in the int_loeb_2h10 test render.
+- Deviations to log for r02: recessed west door bays (real doors flush, stairs project ~1.8 m west past the bounds),
+  planter omitted, straight rear wall (real wall curves), vomitory geometry, well stopped at 0.0 (real floor -3.0),
+  stair rooms reach +5.2 only, fly tower south wall at Y 7.5 (research 7.2).
 - Fly tower vent at 24.0 m exceeds local_bounds Z 22.5 (LiDAR; documented in the dossier).
-- Resolved by answers 9-13: fly-tower 3F windows (blank), pavilion +5.2 slab edge (hidden by the grey spandrel).
 
 ## Restarts / pauses
 - 13:07Z force-cancel, 15:25Z laptop restart, 22:10Z server restart: all jobs and subagents stopped each time.
-  Test build task-1650 (queued 20:00Z) never got a slot before the 22:10Z restart; re-queued as task-1673.

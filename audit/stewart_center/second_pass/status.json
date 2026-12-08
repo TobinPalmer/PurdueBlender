@@ -22,6 +22,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "review_r01 in progress (reviewer 17d1c53d-bc51-40a4-a6a5-b2c4ae098a39, resumed after the 22:10Z restart); r02 WIP in the builder, test chain queued (cache only).",
-  "updated_at": "2026-12-07T22:45:00Z"
+  "notes": "review_r01 in progress (reviewer 17d1c53d-bc51-40a4-a6a5-b2c4ae098a39; its render job was at queue position 1 at 00:13Z). r02 WIP in the builder (commit a0d6382c, Loeb lobby per research answer 14); test chain task-1790 queued (cache only, 16 views). Official r02 run waits for review_r01 to finish (the run overwrites the asset path the reviewer re-checks).",
+  "updated_at": "2026-12-08T00:35:00Z"
 }
