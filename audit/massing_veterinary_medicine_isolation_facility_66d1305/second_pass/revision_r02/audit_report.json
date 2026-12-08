@@ -1,0 +1,50 @@
+{
+  "asset_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "blend_sha256": "3c981a14ea600bb0be97bbd5ab5686d309ce6abf8f11b16f4412397d7e822371",
+  "scene_ok": true,
+  "scenes": [
+    "Building_massing_veterinary_medicine_isolation_facility_66d1305"
+  ],
+  "collection_ok": true,
+  "collections": [
+    "Asset_massing_veterinary_medicine_isolation_facility_66d1305"
+  ],
+  "stray_root_objects": [],
+  "root_empty_ok": true,
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "curve_datablocks": [],
+  "font_datablocks": [],
+  "external_libraries": [],
+  "unpacked_images": [],
+  "light_count": 29,
+  "bad_visible_lights": [],
+  "mesh_count": 8,
+  "total_objects": 38,
+  "total_verts": 28380,
+  "total_faces": 20865,
+  "bounds_world_m": [
+    [
+      -140.7435,
+      -99.6736
+    ],
+    [
+      -1055.5654,
+      -1031.5172
+    ],
+    [
+      -0.25,
+      6.77
+    ]
+  ],
+  "sat_4mm_diff_material": 0,
+  "sat_4mm_cross_same_material": 0,
+  "sat_6mm_diff_material": 0,
+  "sat_6mm_cross_same_material": 0,
+  "sat_6mm_samples": [],
+  "sat_6mm_groups": [],
+  "ext_glazing_faces_checked": 86,
+  "blocked_exterior_glazing": 0,
+  "blocked_glazing_samples": []
+}

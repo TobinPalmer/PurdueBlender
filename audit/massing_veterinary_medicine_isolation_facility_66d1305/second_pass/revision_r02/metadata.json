@@ -1,0 +1,90 @@
+{
+  "asset_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "rank": 170,
+  "building_name": "Veterinary Medicine Isolation Facility (VMIF)",
+  "address": "402 S University Street, West Lafayette, IN 47907",
+  "revision": "revision_r02",
+  "builder": "Tobin Mac",
+  "blender_version": "5.3.0",
+  "asset_path": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "builder_script": "modular/buildings/build_massing_veterinary_medicine_isolation_facility_66d1305_second_pass.py",
+  "research_dossier": "research/second_pass/buildings/massing_veterinary_medicine_isolation_facility_66d1305/README.md",
+  "sources_archive": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/sources/README.md",
+  "baseline_backup": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/baseline/baseline.blend",
+  "blend_sha256": "3c981a14ea600bb0be97bbd5ab5686d309ce6abf8f11b16f4412397d7e822371",
+  "addressed_review_r01_findings": {
+    "EXT-1": "Extended dark-bronze N/S parapet coping continuously to flash tightly against the standing-seam mansard at all 4 re-entrant corners (zero raw uncapped CMU tops), added watertight dark-bronze triangular mansard end-cap counter-flashing at all 4 re-entrant junctions, and aligned & connected both East and West longitudinal galvanized rooftop ducts directly into the central HEPA AHU-1 plenum and East ERV unit with bolted dark-bronze transition flange collars.",
+    "EXT-2": "Re-centered North staff entrance concrete stoop symmetrically on the glazed entry door + sidelight centerline (u=12.88..15.62, matching canopy & flanking sconces) with a chamfered sloped ADA front apron nose and inset dark-bronze doorway threshold.",
+    "EXT-3": "Sealed all horizontal West receiving overhead sectional door panel seams with continuous dark rubberized weatherstrip backing (zero light leaks; daylight enters strictly through the 4 framed glass vision lites), and graded the West concrete receiving pad smoothly down to Z=0.00 via a sloped large-animal unloading ramp.",
+    "INT-1": "Rebuilt the ADA restroom toilet as a properly joined 2-piece porcelain fixture with pedestal foot, solid rear floor trapway shroud, tapered bowl, integral rear porcelain bowl deck directly supporting the tank with zero air gap, sculpted seat/closed lid ring, chrome hinge bar, and flush handle.",
+    "INT-2": "Upgraded West-wing Feed/Bedding Storage (recognizable wheeled equine muck cart with hollowed blue poly tub, golden straw bedding, flared rim, twin pneumatic wheels + aluminum hubs on steel axle, rear stand legs, and push handles w/ rubber grips; twine-strapped hay bales; blue-labeled shavings bags; latched stainless grain bins) and Bio-Security Laundry/Decon Utility (two wheeled tubular-chrome biohazard linen hampers with recessed hollowed red liner bags, hinged stainless lids, swivel casters & foot pedals; detailed folding counter w/ recessed toe-kick, 4 framed cabinet doors w/ chrome pulls, folded green isolation gowns & clean towel stacks, detergent jugs, upper stainless shelf; commercial stainless washer/dryer w/ sloped dark-bronze control consoles, cycle displays, knobs & glazed porthole doors).",
+    "INT-3": "Added dark-bronze hollow-metal cased doorway frames to all 3 previously uncased West-wing CMU openings (Treatment corridor, Treatment-to-Sterilization, Feed Storage corridor); capped & overhead-tied all 4 equine exam-stock posts; upgraded the horizontal steam autoclave with a 4-leg tubular stainless steel stand & lower shelf, recessed dark-bronze chamber bezel, 4-spoke chrome locking handwheel, twin analog dial gauges, digital cycle display & overhead steam exhaust vent; mounted separate flush red hazard placards per door leaf on the yellow chemical cabinet (clear of the center seam).",
+    "INT-4": "Hollowed out all equine stall automatic waterers (w/ water surface & chrome valve nozzle) and corner grain troughs (w/ grain fill) and added visible high-wall slatted stainless HEPA exhaust grilles + ceiling exhaust grilles in all 8 stalls; contoured the clinician office chair (seat pan, waterfall bolster, lumbar spine, 2-tier contoured backrest, armrests, 5-star chrome spider base) and moved the open-shelf oak bookcase onto the unobstructed SW wall; unified the HEPA mechanical plant floor in seamless VM_MechFloor with a central stainless floor trench drain and added interior aluminum damper blades to all mechanical louvers."
+  },
+  "contract": {
+    "scene": "Building_massing_veterinary_medicine_isolation_facility_66d1305",
+    "collection": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+    "sole_collection": true,
+    "root_empty": "AssetRoot_massing_veterinary_medicine_isolation_facility_66d1305",
+    "root_location": [0.0, 0.0, 0.0],
+    "cameras": 0,
+    "stray_objects": 0,
+    "font_objects": 0,
+    "curve_datablocks": 0,
+    "font_datablocks": 0,
+    "external_libraries": 0,
+    "unpacked_images": 0,
+    "bad_visible_lights": 0
+  },
+  "geometry_and_lighting": {
+    "total_objects": 38,
+    "mesh_objects": 8,
+    "native_invisible_area_lights": 29,
+    "root_empties": 1,
+    "total_vertices": 28380,
+    "total_faces": 20865,
+    "bounds_world_m": [
+      [-140.7435, -99.6736],
+      [-1055.5654, -1031.5172],
+      [-0.25, 6.77]
+    ]
+  },
+  "strict_self_audit": {
+    "audit_script": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/self_audit.py",
+    "audit_report": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/audit_report.json",
+    "sat_4mm_diff_material": 0,
+    "sat_4mm_cross_same_material": 0,
+    "sat_6mm_diff_material": 0,
+    "sat_6mm_cross_same_material": 0,
+    "ext_glazing_faces_checked": 86,
+    "blocked_exterior_glazing": 0
+  },
+  "renders_exterior": [
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_elev_north.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_elev_south.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_elev_east.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_elev_west.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_hero_nw.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_hero_ne.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_hero_sw.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_hero_se.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_closeup_staff_entry.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_closeup_receiving_bay.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_closeup_roof_reentrant_hvac.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_exterior/ext_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_00_cutaway_plan.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_01_corridor_stalls.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_02_equine_stall_hollows.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_03_cattle_stall.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_04_treatment_exam.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_05_sterilization_autoclave.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_06_feed_bedding_storage.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_07_laundry_decon_utility.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_08a_staff_airlock.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_08b_ada_restroom_toilet.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_09_clinician_office.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r02/renders_interior/int_10_hepa_mechanical.png"
+  ]
+}
