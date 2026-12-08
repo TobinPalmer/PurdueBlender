@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **46 / 232 buildings verified 10/10 (186 remaining).** Tobin: **46 / 116** (70 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **47 / 232 buildings verified 10/10 (185 remaining).** Tobin: **47 / 116** (69 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **46** | **70** | 39.7% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **47** | **69** | 40.5% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **46** | **186** | **19.8%** |
+| **All campus buildings** | **232** | **47** | **185** | **20.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -133,7 +133,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Rossen | Remaining |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | In progress |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Rossen | Remaining |
-| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | In progress |
+| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301838781_891384f/) |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Rossen | Remaining |
 | 101 | [McDonald's](modular/buildings/massing_mcdonald_s_ab77b70.blend) | Tobin | In progress |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Rossen | Remaining |
@@ -147,7 +147,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Rossen | Remaining |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | In progress |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Rossen | Remaining |
-| 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | Remaining |
+| 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | In progress |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | Remaining |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | Remaining |

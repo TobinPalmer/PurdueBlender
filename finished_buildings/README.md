@@ -50,3 +50,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Black Cultural Center (BCC, 1100 Third St.) | `black_cultural_center` | `revision_r02` | 8 |
 | Ward L. Lambert Fieldhouse and Gymnasium (LAMB, 800 W. Stadium Ave) | `lambert_fieldhouse` | `revision_r02` | 8 |
 | Phi Mu Fraternity — Delta Epsilon Chapter (201 Waldron St.) | `massing_house_301836574_fff1661` | `revision_r03` | 8 |
+| Pi Beta Phi — Indiana Delta Chapter House (1012 W. State St.) | `massing_house_301838781_891384f` | `revision_r02` | 8 |
