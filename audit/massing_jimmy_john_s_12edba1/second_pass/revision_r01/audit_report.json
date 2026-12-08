@@ -1,0 +1,44 @@
+{
+  "building_id": "massing_jimmy_john_s_12edba1",
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_jimmy_john_s_12edba1.blend",
+  "sha256": "ca649c938a588b879757e07e512a33f1ae3fc6157b230a86eaf392e8aafadd36",
+  "meshes": 9,
+  "lights": 14,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": 0,
+  "packed_images": [
+    "jj_exit_sign.png",
+    "jj_free_smells_neon.png",
+    "jj_medallion_sign.png",
+    "jj_menu_board.png",
+    "jj_pylon_sign.png",
+    "jj_wall_sign_1.png",
+    "jj_wall_sign_2.png",
+    "jj_window_poster.png"
+  ],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "bounds_world_m": {
+    "x": [
+      441.1205,
+      457.9797
+    ],
+    "y": [
+      -411.6749,
+      -389.5259
+    ],
+    "z": [
+      0.0,
+      5.6194
+    ]
+  },
+  "sat_polygon_diff_count": 0,
+  "sat_polygon_same_count": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "exterior_glass_faces_checked": 63,
+  "blocked_exterior_glazing": 0,
+  "blocked_glazing_samples": []
+}
