@@ -1,0 +1,72 @@
+{
+  "module_id": "roads_parking_service",
+  "revision": "r01",
+  "asset_path": "modular/site/roads/roads_parking_service.blend",
+  "asset_sha256": "3ac3de5469ecf0ed3b040b3490a4ecb086eb05837f32e5e5af11fc3eac8aa31a",
+  "builder_script_sha256": "f2f8b78575f30249ea977467dd2f34db862f79ba2774df5404169283372643dd",
+  "curbs_json_sha256": "d82a3d3be222bf52a2c5071181a372e66a374de721b84a6b8675dd71126db326",
+  "reviewer": "reviewer-2",
+  "reviewed_at": "2026-12-08T18:19:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "acceptance_bar": 9.5,
+  "accepted": true,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "288 campus surface parking lots accurately aligned to OSM polygons across Ross-Ade/Mackey, Discovery Park, South Campus/Vet Med, Central Campus, and Chauncey/River Rd with all 15 multi-story garages & building footprints excluded. 763/939 active service ways honor all 640 cross-corridor stop_bar_offset_m seams. Independent Blender 5.3 verify_site_module.py confirmed 0 building clipping across 533 campus footprints, and roads_parking_service_curbs.json (240 lot curb rings, 636 service drive curb polylines) is valid and cleanly formatted."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Crisp 7,695 white parking stalls aligned to OSM parking_aisle axes, 371 MUTCD blue ADA spaces with diagonally-hatched 1.5m access aisles and geometric white ISA wheelchair icons (06), 243 rounded-nose 6-inch curbed landscape islands (-0.025..+0.150m; 02, 03, 04, 07), 2,376 beveled precast concrete wheel stops (+0.120m; 04, 06), watertight beveled perimeter curbs with capped driveway openings (02-05), crowned service drives de-duplicated inside lots (05), and 53 solid 3D exposed-aggregate concrete loading aprons (-0.025..+0.022m) with yellow safety hatching (08). Minor -0.1 for tiny coplanar blue border corner overlaps on the ADA access aisle box in 06 and a small triangular curb/paving sliver at the far-right service-drive/lot junction in 05."
+    },
+    "vegetation_and_island_turf_calibration": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "All 243 curbed parking lot islands alternate cleanly between lush calibrated Mat_Turf_Midwest_Lush (02, 03, 06, 07) and dark hardwood Mat_Mulch_Hardwood_Dark (02, 03, 04) framed cleanly by 6-inch beveled curbs with zero bleed."
+    },
+    "street_furniture_signage_and_infrastructure": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "1,772/1,772 linked collection-instance props strictly from campus_props_library.blend: 160 twin-arm island LED poles grounded on solid octagonal concrete pedestals (-0.020..+0.165m; 07), 960 perimeter single-arm LEDs flush at Z=0 (02-05), 278 STOP signs at seam exits (02), 220 flush storm grates, 129 steel/granite bollards at loading aprons (08), and 25 Purdue Blue-Light Emergency Phones (06). Zero floating props across all 8 views and verified in Blender 5.3."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "115,544 static faces across 15 merged meshes (<150k budget), 0 local duplicated materials, calibrated weathered-vs-fresh asphalt variation (04, 05), zero Z-fighting across markings/aprons, forward-slash '//../libraries/...' portable relative links verified in Blender 5.3 read logs, and independent verify_site_module.py --module-type roads 7/7 gates PASS with 0 errors and 0 warnings. Minor -0.1 for tiny overlapping blue border corners in 06 and subtle fresh-vs-weathered driveway apron seam in 05."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "All 8 Cycles OPTIX views (01-08) read authentically as Purdue West Lafayette parking lots & service drives, with standout close-up detail in 04, 06, and 07. Minor -0.1 for 08 loading apron partially cast in building shadow and minor far-right corner sliver in 05."
+    }
+  },
+  "findings": [
+    "Passed Wave 1 acceptance bar (>=9.5/10) at 9.7/10 (r01) with all 7/7 independent verify_site_module.py gates PASS (0 errors, 0 warnings), exact SHA-256 verified, and all 8 curated proof renders saved in finished_site/roads_parking_service/.",
+    "Minor non-blocking polish notes: tiny coplanar overlap squares at the 4 corners of the blue ADA access-aisle border box (06); small corner curb/asphalt sliver on far-right of central service drive (05); 08 loading apron partly in building shadow."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "z_stack_compliance": true,
+    "instance_only_props": true,
+    "zero_duplicated_local_materials": true,
+    "zero_floating_or_sunken_props": true,
+    "curbs_json_exported_and_valid": true
+  },
+  "independent_verification": {
+    "verify_report": "audit/site/roads_parking_service/review_r01/verify_independent.json",
+    "exported_collection": "Roads_Parking_Service",
+    "static_mesh_objects": 15,
+    "static_total_faces": 115544,
+    "prop_instances_total": 1772,
+    "local_materials": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "curated_gallery": "finished_site/roads_parking_service/"
+}
