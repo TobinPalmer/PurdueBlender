@@ -1,0 +1,39 @@
+{
+  "asset": "modular\\buildings\\massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+  "sha256": "5513834689498e8e501d197aacffc04e12d434da1758d8c477c36c58911a6abe",
+  "scene_ok": true,
+  "collection_ok": true,
+  "mesh_count": 5,
+  "total_faces": 93770,
+  "light_count": 126,
+  "bad_lights": [],
+  "cameras": 0,
+  "fonts": 0,
+  "unpacked_images": [],
+  "bounds_world": {
+    "x": [
+      -486.927,
+      -386.887
+    ],
+    "y": [
+      -690.789,
+      -650.886
+    ],
+    "z": [
+      0.0,
+      20.3
+    ],
+    "size_xyz": [
+      100.04,
+      39.9,
+      20.3
+    ]
+  },
+  "sat_diff_mat_count": 0,
+  "sat_same_mat_count": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "ext_glass_faces": 1134,
+  "blocked_ext_glass": 0,
+  "blocked_samples": []
+}
