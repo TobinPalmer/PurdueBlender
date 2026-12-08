@@ -1,0 +1,79 @@
+{
+  "module_id": "precinct_slayter_north_res",
+  "revision": "r01",
+  "wave": "Wave 3",
+  "tier": "Tier 3 (Slayter Hill, North Intramurals, NW Greek Row, Ackerman-Allen Golf & McCormick Woods)",
+  "asset_path": "modular/site/precincts/precinct_slayter_north_res.blend",
+  "asset_sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e",
+  "script_path": "modular/site/precincts/build_precinct_slayter_north_res.py",
+  "script_sha256": "54334ed89ec207f93606da39c6ebcef082d6bdece46b5ece924183e9543d10c5",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T19:30:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "accepted": true,
+  "criteria": {
+    "geographic_and_building_clearance": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "Strict half-open bounds X[-1500.0, -700.0) x Y[380.0, 1200.0) respected with 0.000 m static mesh overshoot and 0 out-of-bounds instances across all 1,338 linked instances. Zero building or road/parking footprint overlaps; McCormick Woods, Ackerman-Allen Golf, NW Greek Row, Slayter Hill/Center, and North Intramural Fields sit cleanly in their real-world Purdue coordinates."
+    },
+    "roadway_plaza_and_slope_accuracy": {
+      "score": 2.4,
+      "max": 2.5,
+      "notes": "Excellent terrain draping across the Slayter Hill concert bowl (+12.5 m crest overlook down to Slayter Center arrival plaza) with verified max_abs_dz_from_terrain_m = 0.108 m (BVHTree check PASS). Crisp herringbone brick plazas, limestone seatwalls, golf cart paths, sand bunkers, and striped 10-yard North Intramural athletic fields. Minor -0.1 for a small miter overlap triangle where the concrete walkway joins the exposed-aggregate pad in close-up 07 and a faint narrow seam sliver on the foreground brick in 03."
+    },
+    "vegetation_and_landscaping_realism": {
+      "score": 2.0,
+      "max": 2.0,
+      "notes": "1,278 linked foliage instances spanning dense LOD2 hardwood canopy in McCormick Woods, deciduous park trees framing Slayter Hill without obstructing the iconic concert bowl sightline, curbed foundation mulch beds with layered shrubs at NW Greek Row, and blooming perennial plantings inside the Bedford limestone seatwall planters."
+    },
+    "street_furniture_and_landmarks": {
+      "score": 1.5,
+      "max": 1.5,
+      "notes": "60 linked Purdue props grounded cleanly on sloped and flat pads (INST_Z_RANGE -0.005 m to +13.239 m): circular Slayter Hill Crest Overlook with granite seatwall and illuminated bollard, double acorn street lamps, teak/limestone and steel-slat benches, bike racks, waste/recycling stations, tree grates, and an unobstructed Wayfinding Monolith at the Intramural edge."
+    },
+    "materials_bounds_and_performance": {
+      "score": 0.9,
+      "max": 1.0,
+      "notes": "23,461 total static faces (well under 150k cap) cleanly organized into 6 merged meshes and 8 logical collections; 0 local duplicate materials (75 linked Wave 0 materials with forward-slash relative library paths verified); 100% linked collection instances (0 local geometry copies). Minor -0.1 for slight angular faceting along the narrow foreground Todd's Creek waterway ribbon in shot 06."
+    },
+    "photorealism_and_multi_angle_qa": {
+      "score": 0.9,
+      "max": 1.0,
+      "notes": "All 8 Cycles OPTIX renders (ortho + 5 eye-level + 2 close-up) show cohesive, realistic Purdue campus atmosphere—especially the iconic Slayter Hill crest view looking down the unobstructed green bowl toward Slayter Center and the crisp striped Intramural fields. Minor deductions (-0.1 combined across close-up seam/faceting polish) do not detract from Wave 3 Tier 3 excellence."
+    }
+  },
+  "metrics": {
+    "total_static_faces": 23461,
+    "static_face_budget": 150000,
+    "static_mesh_count": 6,
+    "total_linked_instances": 1338,
+    "foliage_instances": 1278,
+    "prop_instances": 60,
+    "local_duplicate_materials": 0,
+    "linked_materials": 75,
+    "mesh_oob_count": 0,
+    "instance_oob_count": 0,
+    "max_abs_dz_from_terrain_m": 0.108,
+    "instance_z_range_m": [-0.005, 13.239]
+  },
+  "findings": [
+    "Independent SHA-256 verified for both precinct_slayter_north_res.blend and build_precinct_slayter_north_res.py.",
+    "Independent headless Blender 5.3 reopen + verify_site_module.py (--module-type precinct --precinct-id precinct_slayter_north_res) passed 7/7 gates with 0 errors and 0 warnings (terrain_draped_check: true, max_abs_dz_from_terrain_m: 0.108 m).",
+    "Deep Blender inspection confirmed 8 clean collections, 23,461 static faces across 6 merged meshes, 1,338 100% linked instances (1,278 foliage + 60 props), 0 local duplicate materials, 0.000 m static mesh boundary overshoot, and 0 out-of-bounds instances.",
+    "Non-blocking minor polish observations: faint brick seam sliver in foreground of shot 03, narrow angular faceting on foreground Todd's Creek ribbon in shot 06, and small walkway/pad miter overlap triangle in bottom-left of close-up shot 07."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "headless_reopen_ok": true,
+    "verify_site_module_7of7_pass": true,
+    "zero_missing_external_files": true,
+    "zero_local_duplicate_materials": true,
+    "linked_instances_only": true,
+    "zero_boundary_overshoot": true,
+    "terrain_draped_within_tolerance": true,
+    "visual_qa_pass": true
+  }
+}
