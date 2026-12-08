@@ -32,13 +32,13 @@ For each focal point, centrality stays at its cap within 100 m, then decreases l
 <!-- 10-of-10-progress:start -->
 ### 10/10 Second-Pass Progress (Exterior + Interior)
 
-**Last updated:** 2026-12-07 — **39 / 232 buildings are verified 10/10 (193 remaining).** Tobin-assigned: **39 / 116 verified 10/10 (77 remaining**, including user-handled Rank 1 WALC; 76 agent-assigned remaining). See curated exterior + interior renders in [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **40 / 232 buildings are verified 10/10 (192 remaining).** Tobin-assigned: **40 / 116 verified 10/10 (76 remaining**, including user-handled Rank 1 WALC; 75 agent-assigned remaining). See curated exterior + interior renders in [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231) | 116 | **39** | **77** | 33.6% |
+| **Tobin** (odd ranks 1–231) | 116 | **40** | **76** | 34.5% |
 | **Rossen** (even ranks 2–230 + Felix Haas) | 116 | **0** | **116** | 0.0% |
-| **All campus buildings** | **232** | **39** | **193** | **16.8%** |
+| **All campus buildings** | **232** | **40** | **192** | **17.2%** |
 <!-- 10-of-10-progress:end -->
 
 ### Research progress
@@ -123,7 +123,7 @@ Location labels: **[location proxy]** means the official GIS name match is unres
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | [8.5/10](audit/massing_kappa_sigma_c1b36ec/independent_grade/result.json) | 72.8 | 2 | 63.31 | Rossen | Queued | Remaining |
 | 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | [8.0/10](audit/massing_cary_quadrangle_east_cqe_independent_grade_r3/result.json) | 54.3 | 4 | 63.01 | Tobin | Queued | **[10.0/10 (r02)](audit/massing_cary_quadrangle_east_cqe_230c813/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_cary_quadrangle_east_cqe_230c813/) |
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | [8.0/10](audit/alpha_kappa_lambda_independent_grade_r3/result.json) | 68.5 | 2 | 62.98 | Rossen | Queued | Remaining |
-| 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | [9.0/10](audit/chi_omega_independent_grade_r2/result.json) | 75.8 | 2 | 62.77 | Tobin | Queued | In progress |
+| 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | [9.0/10](audit/chi_omega_independent_grade_r2/result.json) | 75.8 | 2 | 62.77 | Tobin | Queued | **[10.0/10 (revision_r04)](audit/massing_chi_omega_a9eb08d/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/massing_chi_omega_a9eb08d/) |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | [8.1/10](audit/delta_gamma_fid783/independent_grade_2026-10-28.md) | 68.9 | 2 | 62.69 | Rossen | Queued | Remaining |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | 8.0/10 | 46.6 | 5 | 62.61 | Tobin | Queued | **[10.0/10 (r03)](audit/mackey_arena/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/mackey_arena/) |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | [8.9/10](audit/whistler_hall/independent_grade_r2/result.json) | 74.8 | 2 | 62.60 | Rossen | Queued | Remaining |
