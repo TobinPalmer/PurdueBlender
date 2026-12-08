@@ -2,6 +2,8 @@
   "building_id": "agricultural_administration_building",
   "local_origin_campus_xy_m": [-57.69633181530767, -443.67338239975965],
   "local_axes": "+X east, +Y north, +Z up (m above local ground datum ~188.91 m NAVD88)",
+  "shift_convention": "overlay",
+  "shift_convention_note": "shift_x/y in blender_camera_fit use overlay convention (u = W/2 + shift_x*span + f*x/d, v = H/2 - shift_y*span - f*y/d); in Blender Camera data, negate both: cam.shift_x = -shift_x, cam.shift_y = -shift_y.",
   "viewpoints": [
     {
       "view_id": "V01_ORTHO_2023",
@@ -30,20 +32,20 @@
       "source_id": "S03",
       "type": "ground_photo",
       "capture_date": "contemporary summer",
-      "approx_local_xyz_m": [-7.25, 69.52, 1.16],
-      "compass_bearing_deg": 178.4,
+      "approx_local_xyz_m": [-5.62, 75.24, 1.44],
+      "compass_bearing_deg": 177.3,
       "blender_camera_fit": {
         "image_size": [1600, 1050],
-        "location_xyz_m": [-7.25, 69.52, 1.16],
-        "rotation_euler_xyz_deg": [87.64, 0.09, 181.64],
+        "location_xyz_m": [-5.616, 75.242, 1.444],
+        "rotation_euler_xyz_deg": [93.40, -0.25, 182.72],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 27.6,
-        "shift_x": 0.027,
-        "shift_y": -0.046,
-        "reprojection_rmse_px": 10.7
+        "focal_length_mm": 30.65,
+        "shift_x": -0.0180,
+        "shift_y": 0.0349,
+        "reprojection_rmse_px": 9.86
       },
       "faces_covered": ["north_west_pavilion_E01", "north_west_hyphen_E03", "north_central_pavilion_E05", "north_east_hyphen_E07", "north_east_pavilion_E09", "north_roof_slope"],
-      "limitations": "Summer deciduous trees on North lawn partially screen outer bays of E01, E03, and E09 (fully resolved by leaf-off V06, V08, and archival V10)."
+      "limitations": "Summer deciduous trees on North lawn partially screen outer bays of E01, E03, E07, and E09; note image-left is East (+X: E09, E07) and image-right is West (-X: E03, E01), and GIS E09/E01 corners include ~0.55 m cornice overhang relative to recessed brick corners (E05 11-point subset RMSE = 2.1 px)."
     },
     {
       "view_id": "V04_NORTH_NE_WALK_SUNNY",
@@ -86,20 +88,20 @@
       "source_id": "S07",
       "type": "ground_photo",
       "capture_date": "2023",
-      "approx_local_xyz_m": [44.04, -1.80, 0.66],
-      "compass_bearing_deg": 275.0,
+      "approx_local_xyz_m": [55.16, 3.94, -0.12],
+      "compass_bearing_deg": 269.1,
       "blender_camera_fit": {
         "image_size": [660, 825],
-        "location_xyz_m": [44.04, -1.80, 0.66],
-        "rotation_euler_xyz_deg": [89.40, 0.83, 85.00],
+        "location_xyz_m": [55.156, 3.936, -0.119],
+        "rotation_euler_xyz_deg": [94.35, -0.07, 89.12],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 31.7,
-        "shift_x": -0.336,
-        "shift_y": -0.056,
-        "reprojection_rmse_px": 9.4
+        "focal_length_mm": 53.87,
+        "shift_x": -0.0593,
+        "shift_y": 0.0172,
+        "reprojection_rmse_px": 1.26
       },
       "faces_covered": ["east_face_E10_bays_E1_E2_E3"],
-      "limitations": "Tight vertical crop omits roof cornice and bays E4-E8; 3D wireframe calibration proves East portal frame runs from Z_real=-1.41 m (sunken walk) to Z=+4.22 m (0.87 m above F1 sill 3.35 m), below shifted stair window Z=5.94..11.22 m."
+      "limitations": "Tight vertical crop omits roof cornice and bays E4-E8; 27-point walk-axis pinhole fit (RMSE = 1.26 px) locks E1 (+5.33 m), E3 (-5.35 m), brick base panels (+-2.63 m), narrow basement arches (+4.54, +6.37, -4.55 m, Z=0.28..1.85 m), East portal frame (Z_real=-1.42..+4.44 m), and shifted stair window sill (Z=+6.26 m)."
     },
     {
       "view_id": "V08_NE_THREE_QUARTER_2024",
@@ -118,25 +120,25 @@
         "shift_y": -0.030,
         "reprojection_rmse_px": 18.3
       },
-      "faces_covered": ["east_face_E10_full_8_bays", "north_east_pavilion_E09", "north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01", "roof_ne_hip"],
-      "limitations": "Bare winter tree branches cross middle of North facade; East facade is foreshortened toward south end (Bays E6-E8) but clearly shows matching 1908 vocabulary and continuous cornice/roof."
+      "faces_covered": ["east_face_E10_full_7_bays", "north_east_pavilion_E09", "north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01", "roof_ne_hip"],
+      "limitations": "Bare winter tree branches cross middle of North facade; East facade E10 (7 bays total: E1-E4 1908 block + E5-E7 post-1978 extension, no intermediate pilasters south of Y=+1.73 m) is foreshortened toward south end but clearly shows matching 1908 vocabulary and continuous cornice/roof."
     },
     {
       "view_id": "V09_NORTH_PORTAL_TELE_2013",
       "source_id": "S09",
       "type": "ground_photo",
       "capture_date": "2013-06-24",
-      "approx_local_xyz_m": [-3.26, 71.83, 3.50],
-      "compass_bearing_deg": 175.5,
+      "approx_local_xyz_m": [-3.093, 65.603, 2.297],
+      "compass_bearing_deg": 177.8,
       "blender_camera_fit": {
         "image_size": [768, 1024],
-        "location_xyz_m": [-3.26, 71.83, 3.50],
-        "rotation_euler_xyz_deg": [94.03, -1.33, 184.50],
+        "location_xyz_m": [-3.093, 65.603, 2.297],
+        "rotation_euler_xyz_deg": [92.08, -0.19, 182.24],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 83.6,
-        "shift_x": -0.163,
-        "shift_y": -0.055,
-        "reprojection_rmse_px": 26.7
+        "focal_length_mm": 76.18,
+        "shift_x": -0.0627,
+        "shift_y": -0.2121,
+        "reprojection_rmse_px": 5.08
       },
       "faces_covered": ["north_central_pavilion_E05", "north_pediment", "north_roof_standing_seam"],
       "limitations": "Telephoto crop of central bay only; flanking trees clip outer pilaster edges; definitive detail view of 'ERECTED A.D. 1908.' tympanum, columns, 3x3 arched window, modillions, and standing-seam metal roof."

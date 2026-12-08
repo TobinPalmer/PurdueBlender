@@ -23,20 +23,23 @@ import time
 
 import bpy
 
+ARGV0 = sys.argv[:sys.argv.index("--") + 1]
+A = sys.argv[sys.argv.index("--") + 1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 WC = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 BID = "mechanical_engineering"
 COLL = "Asset_mechanical_engineering"
 SP = os.path.join(WC, "audit", BID, "second_pass")
-ASSET = os.path.join(WC, "modular", "buildings", BID + ".blend")
+# r04 staging: --asset <file> (the .blend Blender was started with; default the official asset), --out <dir>
+# (default second_pass/<rev>) and --builder <file> (default the current assembled builder) let a revision be built
+# and rendered on a cache copy while the previous revision's review still holds the official asset
+ASSET = A[A.index("--asset") + 1] if "--asset" in A else os.path.join(WC, "modular", "buildings", BID + ".blend")
 CACHE = os.path.join(os.path.dirname(WC), "cache", BID)
 SPR = os.path.join(WC, "scripts", "second_pass", "sp_render.py")
 BASE_SHA = "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9"
 OFFICIAL = ["north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "roof",
             "eye_south", "eye_north", "eye_east", "eye_west"]
 
-ARGV0 = sys.argv[:sys.argv.index("--") + 1]
-A = sys.argv[sys.argv.index("--") + 1:]
 T0 = time.time()
 
 
@@ -64,10 +67,15 @@ def reopen(p):
 
 def main():
     rev = A[A.index("--rev") + 1]
-    out = os.path.join(SP, rev)
+    out = A[A.index("--out") + 1] if "--out" in A else os.path.join(SP, rev)
+    assert os.path.isabs(out) and os.path.isabs(ASSET), "absolute --out / --asset paths only"
+    if os.path.normcase(os.path.abspath(bpy.data.filepath)) != os.path.normcase(os.path.abspath(ASSET)):
+        raise RuntimeError("Blender opened %s, but --asset is %s" % (bpy.data.filepath, ASSET))
     os.makedirs(out, exist_ok=True)
     if "--build" in A:
-        run_script(os.path.join(WC, "modular", "buildings", "build_%s_second_pass.py" % BID), [])
+        builder = A[A.index("--builder") + 1] if "--builder" in A else \
+            os.path.join(WC, "modular", "buildings", "build_%s_second_pass.py" % BID)
+        run_script(builder, [])
         reopen(ASSET)
     run_script(os.path.join(HERE, "post_check.py"),
                [os.path.join(out, "fresh_open_%s.json" % rev), os.path.join(out, "diag_bounds_%s.json" % rev)])

@@ -243,7 +243,22 @@ VIEWS = {
     'i_ne_vestibule': dict(cam=(-1.5, 10.5, 1.6), tgt=(5.8, 15.5, 2.2), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_stair_1s04': dict(cam=(-5.5, -4.5, 1.7), tgt=(0.0, 0.5, 0.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
     'i_sw_vestibules': dict(cam=(0.0, -6.0, 1.6), tgt=(0.0, -D, 2.0), lens=18, sun=SW_SUN, exp=0.8, interior=True),
-    'm_ECE2019_BROWN': dict(cam=(-3.0, -5.0, 1.6), tgt=(7.42, -9.5, 2.3), lens=24, sun=SW_SUN, exp=1.0, interior=True),
+    # r04: ECE2019_BROWN camera from RESEARCH ANSWER 9 (research commit 4ecddcc9): EXIF-calibrated fit (Nikon D4S, 38 mm,
+    # f 1587.7 px at 1500x998): camera (-3.15, -5.42, 1.50), yaw +14.90 deg from +X'' toward +Y', pitch +0.67 deg;
+    # target 10 m along the view axis.  Check: the Brown wall ends (Y' +1.36 / -6.11 at X'' 7.22) project to x 225.6 /
+    # 1287.6 of 1500.  (r03 used an uncalibrated refit: cam (-1.0, -5.0, 1.6) -> (8.68, -2.50, 1.0), 30 mm.)
+    'm_ECE2019_BROWN': dict(cam=(-3.15, -5.42, 1.50), tgt=(6.514, -2.849, 1.617), lens=38.0, aspect=0.665, sun=SW_SUN,
+                            exp=1.0, interior=True),
+    # r03 (RA4-RA8 answers, 513de6a3 / c8130e34; layouts are estimates): Brown wall lettering, Starbucks, recess and
+    # elevator lobby, NE passage, 2F upper elevator lobby, 3F corridor jog, core stair section
+    'i_brown_r03': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.22, -2.98, 2.4), lens=22, sun=SW_SUN, exp=1.0, interior=True),
+    'i_starbucks': dict(cam=(8.0, 5.0, 1.6), tgt=(13.5, 14.5, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
+    'i_recess': dict(cam=(2.5, -9.0, 1.6), tgt=(12.0, -6.6, 1.5), lens=22, sun=SW_SUN, exp=1.2, interior=True),
+    'i_passage': dict(cam=(6.0, 3.0, 1.6), tgt=(14.5, 6.0, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
+    'i_core_2F': dict(cam=(5.5, -7.2, 7.91), tgt=(14.0, -7.0, 7.6), lens=20, sun=SW_SUN, exp=1.2, interior=True),
+    'i_jog_3F': dict(cam=(3.0, -0.3, 12.39), tgt=(12.5, 2.8, 12.2), lens=20, sun=SW_SUN, exp=1.6, interior=True),
+    'c_core_stair': dict(cam=(9.4, -25.0, 8.0), tgt=(9.4, 3.0, 8.0), lens=35, aspect=1.0, cut=('y_lt', -2.8), sun=SW_SUN,
+                         exp=-0.2),
 }
 
 
@@ -277,6 +292,10 @@ def main():
     mats.add(gm)
     wrapped = sum(1 for m in mats if wrap_material(m, ng))
     sel = [v for v in a.only.split(',') if v] or list(VIEWS)
+    xf = os.path.join(out, 'extra_views.txt')  # names appended after --only (a queued job picks up views added later)
+    if os.path.exists(xf):
+        with open(xf) as fh:
+            sel += [n.strip() for n in fh.read().replace('\n', ',').split(',') if n.strip() and n.strip() not in sel]
     meta = {'asset_path': a.blend, 'asset_sha256': digest, 'script': 'audit/' + BID + '/second_pass/tools/msee_views.py',
             'engine': 'CYCLES CPU (OpenImageDenoise), Standard view transform, sky 0.6 (0.62,0.72,0.85), sun 2.6 angle 2 deg',
             'frame': {k: list(v) for k, v in FR.items()}, 'materials_wrapped_for_sections': wrapped,

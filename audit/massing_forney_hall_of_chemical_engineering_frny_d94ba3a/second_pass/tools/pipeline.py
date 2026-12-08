@@ -38,8 +38,9 @@ COLN, SCENE, ROOT = 'Asset_' + BID, 'Building_' + BID, 'AssetRoot'
 OFFICIAL = ['north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest', 'roof',
             'eye_south', 'eye_north', 'eye_east', 'eye_west']
 PAIRS = [('F01', 'match_F01'), ('F02', 'match_F02'), ('P01', 'match_P01'), ('P02', 'match_P02'),
-         ('A425', 'match_A425'), ('A427', 'match_A427'), ('D07', 'roof'), ('D08', 'close_roof_junction'),
-         ('I01', 'int_i01_wall'), ('I02', 'int_corridor_sw'), ('I03', 'int_lobby_display')]
+         ('A425', 'match_A425'), ('A427', 'match_A427'), ('P03', 'match_P03'), ('D07', 'roof'), ('D08', 'close_roof_junction'),
+         ('I01', 'int_i01_wall'), ('I02', 'int_corridor_sw'), ('I03', 'int_lobby_display'),
+         ('I06', 'int_unitops_i06'), ('I08', 'int_auditorium_i08')]
 WIP = os.path.join(CACHE, 'assets', 'wip.blend')
 QC_DEFAULT = ('close_atrium_top,close_add_step,cut_x14,cut_y45,plan_G,plan_F1,int_auditorium,int_lobby_display,'
               'int_atrium,int_atrium_ne,close_roof_junction,close_addition_arc')

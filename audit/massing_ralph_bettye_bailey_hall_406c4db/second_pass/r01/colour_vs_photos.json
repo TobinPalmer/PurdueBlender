@@ -1,0 +1,332 @@
+{
+ "P4": {
+  "photo": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\sources\\P4_purdue_lib304_north_frontal.jpg",
+   "size": [
+    1400,
+    807
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      1040,
+      280,
+      1120,
+      370
+     ],
+     "n": 7200,
+     "lin_rgb": [
+      0.0776,
+      0.0528,
+      0.0425
+     ],
+     "chroma": [
+      0.449,
+      0.305,
+      0.246
+     ],
+     "lin_std": [
+      0.0658,
+      0.0554,
+      0.0491
+     ]
+    },
+    "buff": {
+     "box": [
+      540,
+      66,
+      835,
+      150
+     ],
+     "n": 24780,
+     "lin_rgb": [
+      0.2524,
+      0.2426,
+      0.1808
+     ],
+     "chroma": [
+      0.373,
+      0.359,
+      0.267
+     ],
+     "lin_std": [
+      0.0163,
+      0.0161,
+      0.0143
+     ]
+    }
+   },
+   "ratios": {
+    "red/buff": [
+     0.308,
+     0.218,
+     0.235
+    ]
+   }
+  },
+  "render": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\r01\\matched\\P4.png",
+   "size": [
+    700,
+    404
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      482,
+      115,
+      518,
+      190
+     ],
+     "n": 2700,
+     "lin_rgb": [
+      0.0886,
+      0.0619,
+      0.0599
+     ],
+     "chroma": [
+      0.421,
+      0.294,
+      0.285
+     ],
+     "lin_std": [
+      0.0069,
+      0.0126,
+      0.0141
+     ]
+    },
+    "buff": {
+     "box": [
+      260,
+      55,
+      390,
+      95
+     ],
+     "n": 5200,
+     "lin_rgb": [
+      0.1418,
+      0.1374,
+      0.1135
+     ],
+     "chroma": [
+      0.361,
+      0.35,
+      0.289
+     ],
+     "lin_std": [
+      0.0041,
+      0.005,
+      0.0067
+     ]
+    }
+   },
+   "ratios": {
+    "red/buff": [
+     0.625,
+     0.45,
+     0.528
+    ]
+   }
+  }
+ },
+ "P5": {
+  "photo": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\sources\\P5_purdue_news_2014_ne_oblique.jpg",
+   "size": [
+    1920,
+    1278
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      532,
+      450,
+      568,
+      900
+     ],
+     "n": 16200,
+     "lin_rgb": [
+      0.1715,
+      0.1374,
+      0.121
+     ],
+     "chroma": [
+      0.399,
+      0.32,
+      0.281
+     ],
+     "lin_std": [
+      0.1228,
+      0.1233,
+      0.1117
+     ]
+    },
+    "buff": {
+     "box": [
+      600,
+      520,
+      680,
+      760
+     ],
+     "n": 19200,
+     "lin_rgb": [
+      0.3275,
+      0.3159,
+      0.2628
+     ],
+     "chroma": [
+      0.361,
+      0.349,
+      0.29
+     ],
+     "lin_std": [
+      0.0537,
+      0.0526,
+      0.0478
+     ]
+    }
+   },
+   "ratios": {
+    "red/buff": [
+     0.524,
+     0.435,
+     0.46
+    ]
+   }
+  },
+  "render": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\r01\\matched\\P5.png",
+   "size": [
+    700,
+    466
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      303,
+      120,
+      316,
+      300
+     ],
+     "n": 2340,
+     "lin_rgb": [
+      0.0955,
+      0.0662,
+      0.0626
+     ],
+     "chroma": [
+      0.426,
+      0.295,
+      0.279
+     ],
+     "lin_std": [
+      0.0112,
+      0.0198,
+      0.0217
+     ]
+    },
+    "buff": {
+     "box": [
+      326,
+      110,
+      346,
+      230
+     ],
+     "n": 2400,
+     "lin_rgb": [
+      0.1445,
+      0.1403,
+      0.1165
+     ],
+     "chroma": [
+      0.36,
+      0.35,
+      0.29
+     ],
+     "lin_std": [
+      0.0045,
+      0.0059,
+      0.0106
+     ]
+    }
+   },
+   "ratios": {
+    "red/buff": [
+     0.661,
+     0.472,
+     0.538
+    ]
+   }
+  }
+ },
+ "P1": {
+  "photo": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\sources\\P1_oep_west_south_2026.jpg",
+   "size": [
+    1920,
+    1440
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      1047,
+      620,
+      1117,
+      698
+     ],
+     "n": 5460,
+     "lin_rgb": [
+      0.275,
+      0.1088,
+      0.068
+     ],
+     "chroma": [
+      0.609,
+      0.241,
+      0.151
+     ],
+     "lin_std": [
+      0.1513,
+      0.0891,
+      0.0679
+     ]
+    }
+   },
+   "ratios": {}
+  },
+  "render": {
+   "image": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\massing_ralph_bettye_bailey_hall_406c4db\\second_pass\\r01\\matched\\P1.png",
+   "size": [
+    700,
+    525
+   ],
+   "boxes": {
+    "red": {
+     "box": [
+      530,
+      195,
+      580,
+      235
+     ],
+     "n": 2000,
+     "lin_rgb": [
+      0.0897,
+      0.0618,
+      0.0593
+     ],
+     "chroma": [
+      0.426,
+      0.293,
+      0.281
+     ],
+     "lin_std": [
+      0.0062,
+      0.0119,
+      0.0131
+     ]
+    }
+   },
+   "ratios": {}
+  }
+ }
+}

@@ -67,16 +67,26 @@ def UV(p):
 # ---------------------------------------------------------------- plan (m, u/v frame)
 VF = -13.555          # outer face of piers + fascia (estimate: REF-11 pier return 0.55-0.60 m
 #                       in front of FID edge v3-v2 at v=-12.98; REF-06/07/09 put it outside GIS)
-PIER_W = 0.813        # square piers, 4 modular brick lengths (REF-11 course/bond count)
+PIER_W = 0.914        # square piers, 4.5 brick lengths (estimate: REF-01 Pier 2 face 55 px at the
+#                       4.14 px soldier pitch = 0.90 m; 4.5 stretchers counted on its face)
 U_NW = -10.30         # NW face line (FID v5) = outer face of Pier 1 and of the fascia return
-U_STEP = -4.61        # Bay 1 / Bay 2 step wall (FID v4-v3)
+U_STEP = -2.39        # Pier 2 NW face = Bay 1 / Bay 2 step wall (REF-02: the step wall returns into
+#                       Pier 2's NW face).  Estimate: REF-01 fascia soldier counts P1->P2 120.8 and
+#                       P2->P3 126.8 (bay ratio 0.96, camera solve agrees), fitted to the GIS span
+#                       v5..v2 (photo span 17.6 m, GIS 17.07 m).  GIS edge v4-v3 lies at u=-4.61;
+#                       the deviation is documented in change_log.md / TODO_handoff.md
 U_SE = 6.77           # SE end of the modeled arcade at FID v2 (Piers 4-6 stand outside GIS)
 PIERS = [(U_NW, U_NW + PIER_W), (U_STEP, U_STEP + PIER_W), (U_SE - PIER_W, U_SE)]
 T_F = 0.36            # fascia beam depth (veneer + backup, estimate)
 V_SF = -11.785        # Bay 1 storefront line (FID v5-v4)
 V_B2 = -12.98         # Bay 2 brick wall outer face (FID v3-v2)
 V_G = -6.79           # garage edge: end of the strip roof and of the NW fascia return (FID v6)
-U_C = -8.69           # lobby corner pier u -8.69..-8.44 (RESEARCH ANSWER 2 Q2, REF-01/REF-02)
+U_C = -7.50           # lobby corner brick column u -7.50..-7.13 (estimate: REF-01 camera solve at
+#                       f 700-1100 px, scaled to this layout; RESEARCH ANSWER 2 had -8.69)
+CORNER_W = 0.37       # corner column width (same solve, 0.35-0.38 m)
+SF_SIDE, SF_DOORS = 0.42, 1.56   # sidelight / paired doors (RESEARCH ANSWER 2 Q2); the 2x4
+#                       graphics grid takes the rest (2.76 m: REF-01 solve puts its right edge at
+#                       u -4.32..-4.42, and its panels read about 2:1 wide in REF-01)
 V_NWG = -9.75         # NE end of the lobby's NW-facing glazing (RESEARCH ANSWER 2 Q1)
 V_JAMB = -7.85        # NW face: open portal ends, brick jamb pier to v6 (RESEARCH ANSWER 2 Q1)
 WALL_T = 0.30         # enclosure walls (veneer + CMU backup, estimate)
@@ -95,7 +105,9 @@ Z_ROOF_FLAT = 3.90          # under-garage roof top (hidden by the garage deck i
 FLOOR_Z = 0.12              # first-pass interior floor plate level (kept)
 SF_ROWS = [0.10, 0.725, 1.385, 2.045, Z_SLAB0 - 0.02]   # storefront rails (REF-01/REF-02)
 BRICK_ZREF = 2 * C          # 8:1 common-bond header rows at courses 3, 12, 21, 30, 39 (REF-13)
-WIN_U = [(-2.657, -2.047), (3.902, 4.512)]   # Bay 2 windows (REF-01 pixel positions, estimate)
+WIN_W = 9 * C               # 9 soldiers wide = 0.61 m (REF-01 soldier count under/over W1 and W2)
+WIN_U = [(-0.69, -0.69 + WIN_W), (4.82 - WIN_W, 4.82)]   # Bay 2 windows: W1 left / W2 right edge
+#                       from the REF-01 camera solve (f 700-1100), scaled to this layout (estimate)
 WIN_Z = (12 * C, 30 * C)    # sill / head: 0.61 x 1.22 m openings (REF-13 course counts)
 
 
@@ -265,6 +277,9 @@ def make_materials():
     M["glass"] = mat_plain("PGSC | tinted storefront glass", (0.08, 0.10, 0.10), 0.02, 0.0,
                            Transmission_Weight=0.85, IOR=1.5)
     M["soffit"] = mat_plain("PGSC | painted arcade soffit", (0.753, 0.716, 0.610), 0.85)
+    M["lintel"] = mat_plain("PGSC | dark brown painted steel band underside", (0.12, 0.065, 0.06), 0.55)
+    M["bench"] = mat_plain("PGSC | light precast concrete (benches, planters)", (0.55, 0.51, 0.42), 0.85)
+    M["soil"] = mat_plain("PGSC | planter soil and mulch", (0.09, 0.06, 0.04), 1.0)
     M["letters"] = mat_plain("PGSC | off-white dimensional letters", (0.83, 0.83, 0.77), 0.35)
     M["roof"] = mat_plain("PGSC | tan roof membrane", (0.305, 0.262, 0.188), 0.9)
     M["lens"] = mat_plain("PGSC | recessed downlight lens", (0.9, 0.88, 0.8), 0.3, 0.0,
@@ -390,12 +405,14 @@ def emit(name, mb, coll, role, ev):
 
 
 def text_obj(name, body, coll, mat, origin, R, N, cap_h, length=None, depth=0.0, standoff=0.0,
-             role="exterior_signage", ev=""):
+             role="exterior_signage", ev="", spacing=(1.0, 1.0)):
     """Letters laid out along R (2D, right as seen from outside), up = +Z, faces toward N (2D
     outward normal, R x Z = N, so nothing is mirrored).  cap_h = capital height; length
-    condenses the line to that overall length; depth = letter thickness; standoff = gap."""
+    condenses the line to that overall length; depth = letter thickness; standoff = gap;
+    spacing = (character, word) spacing factors applied before the fit to length."""
     cu = bpy.data.curves.new(name + " | layout", "FONT")
     cu.body = body
+    cu.space_character, cu.space_word = spacing
     cu.align_x, cu.align_y = "LEFT", "BOTTOM_BASELINE"
     cu.size, cu.extrude, cu.resolution_u = 1.0, depth * 0.5, 5
     tmp = bpy.data.objects.new(name + " | layout", cu)
@@ -435,13 +452,14 @@ def build_arcade(M, coll):
                [None, None if k == len(PIERS) - 1 else br, br, None if k == 0 else br],
                zref=BRICK_ZREF, skip_top=True, skip_bot=True)
     emit("PGSC arcade brick piers 1-3", mb, coll, "exterior_structure",
-         "REF-01/REF-02/REF-11: three square brick piers (0.81 m, 4 brick lengths), outer face on "
-         "the pier line VF=-13.555 (estimate, outside FID edge v3-v2 per REF-06/07/09)")
+         "REF-01/REF-02/REF-11: three square brick piers (0.91 m, 4.5 brick lengths, estimate), "
+         "outer face on the pier line VF=-13.555 (estimate, outside FID edge v3-v2 per REF-06/07/09); "
+         "spacing from REF-01 soldier counts fitted to the GIS span v5..v2 (estimate)")
     mb = MB()
     for key, z0, z1 in BAND:
         m = M[key]
         zr = z0 - C if key == "brick" else z0      # stretcher zones: no common-bond header row
-        bot = M["brick"] if z0 == BAND[0][1] else None
+        bot = M["lintel"] if z0 == BAND[0][1] else None   # REF-02: smooth dark brown, no joints
         mb.box(U_NW, U_SE, VF, VF + T_F, z0, z1, [m, m, m, m], bot=bot, zref=zr,
                skip_top=True, skip_bot=bot is None)
         mb.box(U_NW, U_NW + T_F, VF + T_F, V_G, z0, z1, [None, m, None, m], bot=bot, zref=zr,
@@ -451,7 +469,8 @@ def build_arcade(M, coll):
     emit("PGSC brick fascia band (soldier, stretcher, header, stretcher, soldier)", mb, coll,
          "exterior_band", "REF-13 course recount of REF-01: soldier 2.64-2.84, 6 stretcher courses, "
          "header course 3.25-3.32, 6 stretcher courses, soldier 3.73-3.93 (modular course counts); "
-         "returns along the NW face to the garage edge (PRIOR-SV) and closes at the SE end (v2)")
+         "returns along the NW face to the garage edge (PRIOR-SV) and closes at the SE end (v2); "
+         "underside dark brown painted steel (REF-02 4x crop: uniform, no mortar joints)")
     mb = MB()
     c = M["coping"]
     mb.box(U_NW - COP_OVER, U_SE + COP_OVER, VF - COP_OVER, VF + T_F + 0.02, Z_BRICK_TOP, Z_COPING, c)
@@ -479,12 +498,14 @@ def frame_grid(mb, F, s0, s1, M, cols, rows=SF_ROWS, w=0.05, depth=0.15):
 
 def build_storefront(M, coll):
     F = Facade(L(0.0, V_SF), -EN)          # s = u along the Bay 1 storefront line
-    s0, s1 = U_C + 0.25, U_STEP
-    g1, d1 = s0 + 1.85, s0 + 1.85 + 1.56   # grid | paired doors | sidelight (RESEARCH ANSWER 2 Q2)
+    s0, s1 = U_C + CORNER_W, U_STEP
+    d1 = s1 - SF_SIDE                      # grid | paired doors | sidelight (widths: constants)
+    g1 = d1 - SF_DOORS
+    cm = 0.5 * (s0 + g1)                   # the grid's single vertical mullion
     mb = MB()
     b = M["bronze"]
     w = 0.05
-    frame_grid(mb, F, s0, g1, M, [s0 + 0.925])
+    frame_grid(mb, F, s0, g1, M, [cm])
     frame_grid(mb, F, d1, s1, M, [])
     F.box(mb, g1, d1, 0, 0.15, SF_ROWS[3] - w / 2, SF_ROWS[3] + w / 2, b)     # door head rail
     F.box(mb, g1, d1, 0, 0.15, Z_SLAB0 - 0.07, Z_SLAB0, b, skip_top=True)    # transom head rail
@@ -502,20 +523,21 @@ def build_storefront(M, coll):
                   skip_top=True, skip_bot=True)
     emit("PGSC Bay 1 dark bronze storefront frame and paired doors", mb, coll, "exterior_storefront",
          "REF-01/REF-02: 2x4 grid, paired glazed doors under a glass transom, 1x4 sidelight; rails at "
-         "0.10/0.725/1.385/2.045 m and widths 1.85/1.56/0.42 m are photo-derived estimates "
-         "(RESEARCH ANSWER 2 Q2); lobby corner u=-8.69 (estimate)")
+         "0.10/0.725/1.385/2.045 m and widths 2.76/1.56/0.42 m are photo-derived estimates "
+         "(door/sidelight RESEARCH ANSWER 2 Q2; grid and lobby corner u=-7.50 from the REF-01 "
+         "camera solve)")
     mb = MB()
     F.box(mb, s0 + w, s1 - w, 0.065, 0.085, SF_ROWS[0], Z_SLAB0 - 0.07, M["glass"])
     emit("PGSC Bay 1 storefront glass", mb, coll, "exterior_glazing", "REF-01/REF-02")
     films = [  # (row 1 = top, column, material, word, cap height m, start / length as panel fraction)
-        (1, 0, "film_gold", "PURDUE", 0.20, 0.03, 0.92), (1, 1, "film_photo", None, 0, 0, 0),
-        (2, 0, "film_photo", None, 0, 0, 0), (2, 1, "film_green", "GRADUATE", 0.13, 0.04, 0.88),
-        (3, 0, "film_blue", "STUDENT", 0.17, 0.03, 0.92), (3, 1, "film_photo", None, 0, 0, 0),
-        (4, 0, "film_photo", None, 0, 0, 0), (4, 1, "film_red", "CENTER", 0.15, 0.12, 0.74)]
+        (1, 0, "film_gold", "PURDUE", 0.22, 0.04, 0.90), (1, 1, "film_photo", None, 0, 0, 0),
+        (2, 0, "film_photo", None, 0, 0, 0), (2, 1, "film_green", "GRADUATE", 0.19, 0.03, 0.94),
+        (3, 0, "film_blue", "STUDENT", 0.21, 0.04, 0.90), (3, 1, "film_photo", None, 0, 0, 0),
+        (4, 0, "film_photo", None, 0, 0, 0), (4, 1, "film_red", "CENTER", 0.20, 0.10, 0.80)]
     mb = MB()
     zb = {1: (SF_ROWS[3] + w / 2, SF_ROWS[4] - w), 2: (SF_ROWS[2] + w / 2, SF_ROWS[3] - w / 2),
           3: (SF_ROWS[1] + w / 2, SF_ROWS[2] - w / 2), 4: (SF_ROWS[0], SF_ROWS[1] - w / 2)}
-    cs = {0: (s0 + w, s0 + 0.925 - w / 2), 1: (s0 + 0.925 + w / 2, g1 - w)}
+    cs = {0: (s0 + w, cm - w / 2), 1: (cm + w / 2, g1 - w)}
     for r, c, mk, word, cap, f0, fl in films:
         F.box(mb, cs[c][0], cs[c][1], 0.090, 0.093, zb[r][0], zb[r][1], M[mk])
         if word:
@@ -532,13 +554,14 @@ def build_storefront(M, coll):
     # brick corner pier, lobby NW brick wall (to the walkway end wall), NW-facing lobby glazing
     mb = MB()
     br, iw = M["brick"], M["i_wall"]
-    mb.box(U_C, U_C + 0.25, V_SF - 0.04, V_SF + 0.25, 0.0, Z_SLAB0, br, zref=BRICK_ZREF,
+    mb.box(U_C, U_C + CORNER_W, V_SF - 0.04, V_SF + 0.25, 0.0, Z_SLAB0, br, zref=BRICK_ZREF,
            skip_top=True, skip_bot=True)
     mb.box(U_C, U_C + WALL_T, V_NWG, V_G + WALL_T, 0.0, Z_SLAB0, [br, iw, iw, br], zref=BRICK_ZREF,
            skip_top=True, skip_bot=True)
     emit("PGSC lobby brick corner pier and NW lobby wall", mb, coll, "exterior_walls",
-         "REF-01 narrow brick corner pier left of the graphics grid; RESEARCH ANSWER 2 Q1: lobby NW "
-         "wall on u=-8.69, glazed from the corner to v=-9.75, brick beyond (positions estimate)")
+         "REF-01 narrow brick corner column left of the graphics grid (u -7.50..-7.13, REF-01 "
+         "camera solve, estimate); RESEARCH ANSWER 2 Q1: lobby NW wall glazed from the corner to "
+         "v=-9.75, brick beyond (positions estimate)")
     G = Facade(L(U_C, 0.0), -EU)           # s = -v along the NW-facing lobby glazing
     g0s, g1s = -V_NWG, -(V_SF + 0.25)
     mb = MB()
@@ -680,31 +703,111 @@ def build_roof(M, coll, fp):
 # ---------------------------------------------------------------- soffit details, sign
 def build_details(M, coll):
     mb = MB()
-    for u in (-9.0, -6.9, -5.2):           # recessed downlights (REF-02 shows two in Bay 1)
+    for u in (-8.2, -5.8, -3.4):           # recessed downlights (REF-02 shows them in Bay 1)
         c = L(u, -12.49)
         mb.cyl(c, 0.095, Z_SLAB0 - 0.006, Z_SLAB0 - 0.001, M["letters"], seg=20, skip_top=True)
         mb.cyl(c, 0.070, Z_SLAB0 - 0.008, Z_SLAB0 - 0.006, M["lens"], seg=20, skip_top=True)
     emit("PGSC arcade recessed downlights", mb, coll, "exterior_lighting",
          "REF-02 recessed round downlights in the Bay 1 soffit (count and spacing estimate)")
     mb = MB()
-    cu, cv = -9.30, -12.90                 # dome camera arm beside Pier 1 (REF-02)
+    cu, cv = -9.25, -12.90                 # dome camera arm beside Pier 1 (REF-02)
     mb.cyl(L(cu, cv), 0.022, Z_SLAB0 - 0.11, Z_SLAB0 - 0.001, M["camera"], seg=12, skip_top=True)
     mb.box(cu - 0.05, cu + 0.13, cv - 0.045, cv + 0.045, Z_SLAB0 - 0.20, Z_SLAB0 - 0.11, M["camera"])
     emit("PGSC security camera under the soffit", mb, coll, "exterior_fixtures",
          "REF-02 black security camera hanging from the soffit next to Pier 1 (size estimate)")
+    mb = MB()
+    for b0, b1 in BENCH_U:                 # seat block on a recessed base, 0.19 m off the glass
+        v1 = V_SF - 0.19
+        v0 = v1 - 0.45
+        mb.box(b0 + 0.10, b1 - 0.10, v0 + 0.08, v1 - 0.08, 0.0, 0.20, M["bench"],
+               skip_top=True, skip_bot=True)
+        mb.box(b0, b1, v0, v1, 0.20, 0.55, M["bench"])
+    emit("PGSC precast concrete benches at the storefront", mb, coll, "exterior_site",
+         "REF-01/REF-02: two light precast concrete block benches on recessed bases in front of "
+         "the lobby storefront; u from REF-01 against the storefront ruler with parallax, size "
+         "from REF-01 proportions (estimate)")
+    mb = MB()                              # long bench centred in Bay 2: thick seat slab on 2 recessed legs
+    (b0, b1), (v0, v1), (zl, zs) = BENCH2_U, BENCH2_V, BENCH2_Z
+    for l0, l1 in BENCH2_LEGS:
+        mb.box(l0, l1, v0 + 0.06, v1 - 0.06, 0.0, zl, M["bench"], skip_top=True, skip_bot=True)
+    mb.box(b0, b1, v0, v1, zl, zs, M["bench"])
+    emit("PGSC precast concrete bench in Bay 2", mb, coll, "exterior_site",
+         "REF-01 native x 1407-1615: long light precast concrete bench, 0.33 m seat slab on two low "
+         "block legs (x 1425-1461 / 1556-1599), centred between the Bay 2 windows; u and front v "
+         "from the REF-01 camera solve (f 900) with the leg base read against the local wall base "
+         "(estimate, about +-0.15 m in v); 0.45 m depth assumed (seat top not readable)")
+    mb = MB()
+    for wu0, wu1 in WIN_U:                 # one round planter centred under each Bay 2 window
+        planter(mb, M, L((wu0 + wu1) * 0.5, PLANTER_V))
+    ob = emit("PGSC round precast planters in Bay 2", mb, coll, "exterior_site",
+              "REF-01 native x 1279-1344 / 1700-1801 and REF-11: two round light precast bowl planters "
+              "(rounded foot) centred under the Bay 2 windows; diameter about 0.89 m, height about 0.53 m from "
+              "the REF-01 camera solve (estimate); centre about 0.6 m off the wall from the base "
+              "read against the local wall base (estimate, about +-0.2 m); flowers omitted "
+              "(no-foliage rule), soil top only")
+    smooth_curved(ob)
+
+
+def planter(mb, M, c, seg=40):
+    """Round bowl planter: rounded foot, straight body, flat rim annulus, inner lip, soil top."""
+    ri, zs = PLANTER_IN
+
+    def ring(r, z):
+        return [(c.x + r * math.cos(2 * math.pi * k / seg), c.y + r * math.sin(2 * math.pi * k / seg), z)
+                for k in range(seg)]
+    rings = [ring(r, z) for r, z in PLANTER_PROFILE]
+    ro, zr = PLANTER_PROFILE[-1]
+    b1, i1, i0 = rings[-1], ring(ri, zr), ring(ri, zs)
+    for k in range(seg):
+        j = (k + 1) % seg
+        for a, b in zip(rings, rings[1:]):
+            mb.face([a[k], a[j], b[j], b[k]], M["bench"])       # foot and body, outward
+        mb.face([b1[k], b1[j], i1[j], i1[k]], M["bench"])     # rim annulus, up
+        mb.face([i0[j], i0[k], i1[k], i1[j]], M["bench"])     # inner lip, facing the axis
+    mb.face(i0, M["soil"])                                    # soil, up
+
+
+def smooth_curved(ob, angle=30.0):
+    """Weld the per-face vertices and smooth-shade; edges sharper than angle stay crisp.
+    (Mesh.set_sharp_from_angle is absent in Blender 5.2.3, so the edges are marked in bmesh.)"""
+    if ob is None:
+        return
+    try:
+        import bmesh
+        me = ob.data
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        lim = math.radians(angle)
+        for e in bm.edges:
+            e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0.0) > lim)
+        for f in bm.faces:
+            f.smooth = True
+        bm.to_mesh(me)                      # the mesh stays flat and unwelded if anything above fails
+        bm.free()
+        me.update()
+    except Exception as exc:
+        print("PGSC_WARNING smoothing skipped", ob.name, exc)
 
 
 def build_sign(M, coll):
     o = L(SIGN_U0, VF)
     text_obj("PGSC fascia sign PURDUE GRADUATE STUDENT CENTER", "PURDUE GRADUATE STUDENT CENTER",
              coll, M["letters"], Vector((o.x, o.y, SIGN_Z)), EU, -EN, SIGN_CAP, length=SIGN_LEN,
-             depth=0.025, standoff=0.02, role="exterior_signage",
+             depth=0.025, standoff=0.02, role="exterior_signage", spacing=(1.10, 1.6),
              ev="REF-01/REF-02: one line of off-white dimensional capitals on the band, standing on "
-                "the lower soldier course; cap height 3 courses (0.203 m), start and length from "
-                "REF-01 pixel positions (estimate)")
+                "the lower soldier course; cap height 3 courses (0.203 m); starts at Pier 1's SE face "
+                "and runs 5.29 m (REF-01 camera solve at f 700-1100, scaled to this layout; estimate)")
 
 
-SIGN_U0, SIGN_LEN = -9.82, 3.70
+SIGN_U0, SIGN_LEN = -9.40, 5.29
+BENCH_U = [(-7.60, -6.60), (-5.65, -4.65)]   # REF-01 x 957-996 / 1035-1077 (estimate)
+BENCH2_U, BENCH2_V, BENCH2_Z = (1.03, 3.26), (-13.86, -13.41), (0.13, 0.46)   # REF-01 x 1407-1615
+BENCH2_LEGS = [(1.22, 1.64), (2.65, 3.07)]     # REF-01 x 1425-1461 / 1556-1599 (estimate)
+PLANTER_V = -13.66                              # planter centres (REF-01 base offsets; estimate)
+PLANTER_PROFILE = [(0.32, 0.0), (0.365, 0.018), (0.405, 0.055), (0.432, 0.11), (0.445, 0.18),
+                   (0.445, 0.535)]              # (r, z) bowl profile (REF-01 x 1700-1801 outline; estimate)
+PLANTER_IN = (0.385, 0.47)                      # inner lip radius, soil level (estimate)
 SIGN_CAP = 3 * C
 SIGN_Z = 42 * C + 0.01
 

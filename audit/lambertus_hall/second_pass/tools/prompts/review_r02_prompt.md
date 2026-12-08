@@ -89,3 +89,11 @@ You are a fresh, independent reviewer for a Purdue campus Blender building asset
 11. **Re-check the SHA** at the end. If the asset changed during your review, set `"valid": false` and say so.
 12. **Confirmation reviewers** must not open any other review folder until their own `result.json` is written.
 13. **Finish.** Send the modeler one message with: exterior score, interior score (or the interior presence level in exterior-only mode), accepted, interior accepted, failed gates, the top findings (at most 12 bullets, each with the required correction) and the `result.json` path. Then stop.
+
+### Slot note (tooling, not a claim about quality)
+
+- Blender slots are scarce right now: 5 machine-wide main-lane slots, a queue that has run ~29 jobs deep, and 1–2 h per main-lane job (brief section 4 "Current load"). Every separate `run_blender.py` call queues again.
+- Batch your renders into as few main-lane jobs as possible: one job can chain several `--python` scripts (for example `sp_render.py` on your copy, then your own camera script, then `render_extra.py --only a,b,c`). Write your own render script so it skips views that already exist, so a timed-out job can be resumed without redoing finished views.
+- Pass `--timeout` to `run_blender.py` large enough for the whole batch (the default is 3600 s; an interior view at 1000 px / 16 samples took about 1–3 min here).
+- Reopen checks and object inspections whose `--python` script names contain `inspect`, `fresh_open`, `probe` or `diag` (or `--python-expr` queries, or `--quick`) run in the 2-slot express lane (at most 20 min, 2 threads). Never put renders in that lane.
+- The modeler's r02 renders listed above exist for this SHA (see `r02/extra/render_meta.json`), if you want to inspect a view before deciding to render your own; rule 5 still requires your own matched views.

@@ -28,6 +28,12 @@ import time
 
 import bpy
 
+# r03: line-buffered stdout, so the --log file keeps the builder's prints (EDGE_FAR, OBJECTS, JOB ...)
+# even when the job is killed (r02 lost them at the 00:53Z restart). Tested in Blender 5.2.3 with an
+# express --python-expr job on 2026-12-08 (logs/expr_linebuf.log): sys.stdout is an _io.TextIOWrapper,
+# line_buffering False -> True after reconfigure.
+sys.stdout.reconfigure(line_buffering=True)
+
 BID = 'massing_union_club_hotel_0d22460'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))

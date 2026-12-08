@@ -366,7 +366,11 @@ def checker(name, c1, c2, scale, rough):
 
 
 def make_materials():
-    brick_like("POTR_SP_Brick_RedBrown", (0.25, 0.072, 0.045), (0.19, 0.058, 0.038), (0.40, 0.38, 0.34), 0.203, 0.0677, 0.012, 0.85)
+    # r03 (~23:15Z): Blender's brick texture puts a mortar band of "Mortar Size" on EACH side of a brick, so the joint is
+    # 2 x msize. The old 0.012 gave 24 mm joints (43 % mortar) and r02 rendered the brick mauve-grey (lit S face sRGB
+    # 123,105,99, hue 13 deg, sat 0.19). 0.0048 gives a 9.6 mm (3/8 in) joint on the 203 x 67.7 mm modular grid; the
+    # orange-red colours are fitted to archives_166 (brick hue 20-21 deg, sat 0.34-0.39, linear ratio 1:0.55:0.38).
+    brick_like("POTR_SP_Brick_RedBrown", (0.31, 0.125, 0.062), (0.26, 0.103, 0.052), (0.38, 0.36, 0.32), 0.203, 0.0677, 0.0048, 0.85)
     precast("POTR_SP_Precast_Cream", (0.60, 0.56, 0.47))
     precast("POTR_SP_Precast_Coping", (0.56, 0.53, 0.45))
     glass("POTR_SP_Glass_Window")
@@ -416,7 +420,9 @@ def make_materials():
     plain("POTR_SP_Interior_Whiteboard", (0.86, 0.86, 0.85), 0.15)
     plain("POTR_SP_Interior_Metal_Blue", (0.12, 0.20, 0.30), 0.45, 0.5)
     plain("POTR_SP_Interior_Cubicle_Fabric", (0.33, 0.33, 0.34), 0.95)
-    plain("POTR_SP_Interior_Water", (0.05, 0.16, 0.20), 0.05)
+    plain("POTR_SP_Interior_Water", (0.30, 0.50, 0.62), 0.05, 0, 0.35, 6)  # r03: clear water over the printed liner
+    plain("POTR_SP_Interior_Pool_Liner", (0.55, 0.70, 0.80), 0.5, 0, 0.45, 12)  # Intex liner print (sheet photo)
+    plain("POTR_SP_Interior_Pool_Frame", (0.74, 0.75, 0.76), 0.4)  # grey-white frame tubes, outer liner walls
     plain("POTR_SP_Interior_Net", (0.08, 0.08, 0.08), 0.8)
     plain("POTR_SP_Interior_Cabinet_RedOrange", (0.55, 0.13, 0.04), 0.5)
     plain("POTR_SP_Interior_Metal_DarkFrame", (0.06, 0.055, 0.05), 0.45, 0.6)

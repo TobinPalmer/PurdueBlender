@@ -15,9 +15,9 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "fixing",
-  "current_revision": "r01",
-  "current_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "phase": "in_review",
+  "current_revision": "r03",
+  "current_asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
   "reviews": [
     {
       "review": "review_r01",
@@ -47,7 +47,16 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T17:21:38Z",
+  "updated_at": "2026-12-08T02:33:10Z",
   "best_revision": "r01",
-  "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8"
+  "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "review_in_progress": {
+    "folder": "review_r03",
+    "review_type": "primary",
+    "revision": "r03",
+    "asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
+    "asset_commit": "78c1f599",
+    "reviewer_conversation": "c6be197b-b70e-42fa-9d36-e86fd21a2b49",
+    "started_at": "2026-12-08T02:33:10Z"
+  }
 }

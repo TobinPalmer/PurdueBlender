@@ -162,7 +162,7 @@ def wall(mb, A, B, z0, z1, thick, openings=(), mat="brick", glass="glass", inset
             mb.box(frame, p + t * uu, t, inw, 0.06, 0.05, za, zb)
         if kind == "door":
             mb.box(frame, p + t * u0, t, inw, w, 0.05, za + 2.6, za + 2.68)
-        elif zb - za > 3.0:
+        elif zb - za > 3.0 and kind != "cw":   # r10: curtain-wall panes carry caps instead
             zt = za + (zb - za) * 0.78
             mb.box(frame, p + t * u0, t, inw, w, 0.05, zt, zt + 0.06)
 
@@ -393,6 +393,20 @@ def WL(a, b):
 
 WING_STAIR_HOLE = [WL(-0.2, 24.2), WL(3.5, 24.2), WL(3.5, 30.9), WL(-0.2, 30.9)]   # roof / W3 opening over the wing stair
 SE_STAIR_HOLE = [Vector((54.0, -17.6)), Vector((60.28, -17.6)), Vector((60.28, -14.4)), Vector((54.0, -14.4))]   # SE wing stair to W3 (landing clear of the corridor)
+# r10 east tower (RESEARCH ANSWER 8; research README rows 187/188/203/204; sources/annotated_roof_and_east_end_req8.jpg):
+# the SE face is brick with 7 window bays up to a door bay at EE_U0..EE_U1, then a full-height curtain wall runs to the
+# east point and wraps NE_WRAP onto the NE face. All widths are estimates from the photos; the real wall bends north at
+# the door bay, the model keeps the user-fixed flush wedge (no notch).
+EE_U0, EE_U1 = 26.55, 28.75                     # door bay along SE_TIP -> E_TIP
+EE_PITCH = (EE_U0 - 0.35 - 3.7) / 7.0           # 7 window bays, then 3.7 m blank brick and the limestone strip
+EE_T = (E_TIP - SE_TIP).normalized()
+EE_Q0 = SE_TIP + EE_T * EE_U0
+EE_C0 = isect(EE_Q0, Vector((-EE_T.y, EE_T.x)), (0.0, BAR_S_Y), (1.0, 0.0))
+SE_WING_W = [tuple(SE_W), tuple(SE_TIP), tuple(EE_Q0), tuple(EE_C0)]   # brick wing west of the tower (roof, top floor)
+EE_TOWER = [tuple(EE_Q0), tuple(E_SOUTH), tuple(EE_C0)]                # tower part south of the bar line
+NE_WRAP = 6.2
+CW_CAPS = ((2.95, 3.03), (5.7, 6.1), (8.9, 8.98), (11.7, 12.1), (14.85, 14.93))   # curtain-wall caps (as the north CW)
+SE_CUTS_SE = [4 * EE_PITCH, 6 * EE_PITCH, 7 * EE_PITCH, EE_U0 - 0.15]          # SE-face room cuts (interior + harness)
 
 
 def ccw(poly):
@@ -442,6 +456,31 @@ def transoms(mb, A, t, nn, ops, f=0.72, inset=0.22):
             continue
         zt = o[2] + (o[3] - o[2]) * f
         mb.box("frame", A + t * o[0] - nn * (inset - 0.05), t, -nn, o[1] - o[0], 0.05, zt, zt + 0.05)
+
+
+def caps(mb, A, t, nn, u0, u1, zs=CW_CAPS, proj=0.15):
+    """r10: projecting horizontal curtain-wall caps across u0..u1 of a face."""
+    for (za, zb) in zs:
+        mb.box("frame", A + t * u0 + nn * proj, t, -nn, u1 - u0, proj + 0.08, za, zb)
+
+
+def strut3(mb, mat, p, q, w):
+    """r10: square member of width w from 3D point p to q."""
+    p, q = Vector(p), Vector(q)
+    d = q - p
+    if d.length < 1e-4:
+        return
+    a = d.cross(Vector((0.0, 0.0, 1.0)))
+    if a.length < 1e-6:
+        a = d.cross(Vector((1.0, 0.0, 0.0)))
+    a = a.normalized() * (w / 2)
+    b = d.cross(a).normalized() * (w / 2)
+    c = [p + a + b, p - a + b, p - a - b, p + a - b]
+    e = [v + d for v in c]
+    for k in range(4):
+        mb.quad(mat, [c[k], c[(k + 1) % 4], e[(k + 1) % 4], e[k]])
+    mb.quad(mat, c[::-1])
+    mb.quad(mat, e)
 
 
 def trim(mb, A, t, nn, ops, jambs=False):
@@ -577,18 +616,19 @@ def build_bar(mb):
         if L < 1.0:
             continue
         if nn.x > 0.5 and nn.y > 0.3:
-            # diagonal east face from the flush east point (A) to the north facade: a glazed east entrance bay at the
-            # point (doors, Sea Wolf canopy), then brick with limestone bands and a few punched windows
-            g0, g1 = 0.8, 8.8
-            ops = [(g0, g1, 4.0, BAR_H - 0.5, "win"), (g0, g0 + 0.9, 0.4, 3.8, "win"), (g0 + 0.9, g1 - 0.9, 0.0, 3.3, "door"),
-                   (g1 - 0.9, g1, 0.4, 3.8, "win")]
-            ops += [(o[0] + 11.0, o[1] + 11.0, o[2], o[3]) for o in punched(L - 12.0, BAR_ROWS[1:], pitch=6.0, pair=False, w=1.0)]
-            wall(mb, A, B, 0.0, BAR_H, 0.4, ops, mullions=None)
-            for (za, zb) in ((4.0, 4.08), (5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)):
-                mb.box("frame", A + t * g0 + nn * 0.02, t, -nn, g1 - g0, 0.1, za, zb)
-            mb.box("seawolf", A + t * (g0 + 0.6), t, nn, g1 - g0 - 1.2, 2.0, 3.5, 3.9)
-            north_bands(mb, A + t * (g1 + 0.3), B)   # r09: same courses as the north brick run (README row 187)
-            transoms(mb, A, t, nn, ops[4:])
+            # r10 diagonal east face (RESEARCH ANSWER 8): the east point's curtain wall wraps NE_WRAP onto this face
+            # (no caps on the pane at the point), a Sea Wolf pier, then brick with limestone bands and a few punched
+            # windows; the east doors are in the SE door bay now (build_east_end)
+            wall(mb, A, A + t * NE_WRAP, 0.0, BAR_H, 0.3, [(0.0, NE_WRAP, 0.4, 16.2, "cw")], mat="seawolf", mullions=3,
+                 inset=0.12)
+            caps(mb, A, t, nn, NE_WRAP / 4, NE_WRAP)
+            mb.box("seawolf", A + t * NE_WRAP + nn * 0.04, t, -nn, 0.3, 0.44, 0.0, BAR_H)
+            C = A + t * (NE_WRAP + 0.3)
+            ops = [(o[0] + 11.0 - NE_WRAP - 0.3, o[1] + 11.0 - NE_WRAP - 0.3, o[2], o[3])
+                   for o in punched(L - 12.0, BAR_ROWS[1:], pitch=6.0, pair=False, w=1.0)]
+            wall(mb, C, B, 0.0, BAR_H, 0.4, ops, mullions=None)
+            north_bands(mb, C, B)   # r09: same courses as the north brick run (README row 187)
+            transoms(mb, C, t, nn, ops)
             continue
         if nn.y > 0.9:
             north_facade(mb, A, B)   # r09: narrow/wide bays, blade entry, 32 L3 windows, 22 m curtain wall
@@ -637,8 +677,11 @@ def build_bar(mb):
                 mb.box("steel", S0 + Vector((xb, -0.3)), (1, 0), (0, 1), 0.2, 0.3, 0.2, 1.0)
             for k in range(3):   # steps up to the man door
                 mb.box("lime", S0 + Vector((d1 + 0.9, -1.2 + 0.4 * k)), (1, 0), (0, 1), 1.6, 1.2 - 0.4 * k, 0.0, 0.35 * (k + 1))
-            S0, S1 = Vector((SE_W.x, y)), Vector((E_SOUTH.x, y))
+            # r10: over the SE wing only the top storey shows; over the east tower (open to the east lobby) only the
+            # strip above its ceiling (RESEARCH ANSWER 8)
+            S0, S1, S2 = Vector((SE_W.x, y)), Vector((EE_C0.x, y)), Vector((E_SOUTH.x, y))
             wall(mb, S0, S1, WING_BRICK, BAR_H, 0.4)
+            wall(mb, S1, S2, 16.65, BAR_H, 0.4)
             band(mb, S0, S1, 16.8, 17.0, proj=0.08, ext=0.02)
     # bar walls standing above the west wing's roof along the bar's west edges (behind the wing's glass top floor)
     for (a, b) in ((BAR[0], BAR[6]), (BAR[6], BAR[5])):
@@ -676,7 +719,7 @@ def build_bar(mb):
     mb.box("lime", (CURTAIN_X[1] - 10.0, BAR[0][1] - 6.0), (1, 0), (0, 1), 10.0, 6.0, -0.05, 0.1)   # entry pad
     # roof membrane, deck under the red roof and a pale fascia band between the wall tops and the red soffit
     flat_poly(mb, "roof", BAR, BAR_H - 0.3)
-    flat_poly(mb, "roof", BAR, RED_Z_BOT - 0.05)
+    poly_holes(mb, "roof", BAR, [court_poly()], RED_Z_BOT - 0.05)   # r10: open over the roof court
     P = [Vector(p) for p in ccw(BAR)]
     for k in range(len(P)):
         A, B = P[k], P[(k + 1) % len(P)]
@@ -689,8 +732,15 @@ def glass_face(mb, A, B, H, doors=False):
     ops = [(0.1, L - 0.1, 4.6 if doors else 0.4, H - 0.4, "win")]
     if doors:
         ops += [(0.4, L - 0.4, 0.0, 3.3, "door"), (0.1, 0.4, 0.4, 4.4, "win")]
-        mb.box("seawolf", A + t * 0.2 + nn * 0.05, t, -nn, L - 0.4, 0.35, 3.3, 4.5)   # flat door head / canopy
-        mb.box("seawolf", A + t * 0.2, t, nn, L - 0.4, 2.2, 3.9, 4.3)
+        mb.box("seawolf", A + t * 0.2 + nn * 0.05, t, -nn, L - 0.4, 0.35, 3.3, 4.5)   # flat door head band
+        # r10 (README row 189, photo 2016_01; positions are estimates scaled from the photo): two pairs of glazed
+        # aluminium doors whose meeting stiles sit on the 3rd and 5th mullions, a Sea Wolf pier between the pairs and
+        # the projecting flat canopy over the doors only (the two panes next to the corner are plain glass)
+        m = (L - 0.8) / 6
+        for c in (0.4 + 3 * m, 0.4 + 5 * m):
+            door_leaves(mb, A + nn * 0.03, t, nn, c - 1.0, c + 1.0, 2)
+        mb.box("seawolf", A + t * (0.4 + 3 * m + 1.0) + nn * 0.05, t, -nn, 2 * m - 2.0, 0.3, 0.0, 3.3)   # pier
+        mb.box("seawolf", A + t * 3.0, t, nn, L - 3.2, 2.2, 3.9, 4.3)   # flat canopy
     wall(mb, A, B, 0.0, H, 0.25, ops, mullions=max(1, int(L / 1.6)) - 1, inset=0.12)
     for (za, zb) in ((5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)) + (() if doors else ((2.95, 3.02),)):
         mb.box("frame", A + nn * 0.02, t, -nn, L, 0.1, za, zb)
@@ -895,17 +945,41 @@ def build_wing(mb, poly, style="se"):
         if L < 0.5 or nn.y > 0.9:   # north side is inside the main bar
             continue
         ops = punched(L, SE_ROWS, pitch=3.4, pair=False, w=1.1)   # r09: two storeys below the glass top floor
-        if nn.x > 0.5:   # r09 SE face: 7 window bays from SE_TIP, blank brick by the east entrance (README row 188)
-            bw = L / max(1, int(L / 3.4))
-            ops = [o for o in ops if (o[0] + o[1]) / 2 < 7 * bw]
-            mb.box("lime", B - t * 0.7 + nn * 0.02, t, nn, 0.7, 0.08, 0.0, WING_BRICK)   # vertical limestone edge strip
+        if nn.x > 0.5:   # r10 SE face up to the tower's door bay: 7 window bays from SE_TIP, then blank brick and a
+            L = EE_U0    # limestone edge strip (README rows 188/203, RESEARCH ANSWER 8; the pitch is an estimate)
+            B = A + t * L
+            ops = [((b + 0.5) * EE_PITCH - 0.55, (b + 0.5) * EE_PITCH + 0.55, z0, z1) for b in range(7) for (z0, z1) in SE_ROWS]
+            mb.box("lime", B - t * 0.35 + nn * 0.08, t, -nn, 0.35, 0.08, 0.0, WING_BRICK)   # vertical limestone edge strip
         trim(mb, A, t, nn, ops)
         wall(mb, A, B, 0.0, WING_BRICK, 0.4, ops)
         transoms(mb, A, t, nn, ops)
         tfins(mb, A, t, nn, ops)
         wing_bands(mb, A, B, mids=((10.8, 11.0),))   # r09: no L1/L2 belt course; double pale band under the cap
-    poly_holes(mb, "roof", [(p.x, p.y) for p in P], [SE_STAIR_HOLE], WING_BRICK + 0.1)   # r09: opening for the SE stair
-    top_floor(mb, inset(P, TOP_IN), holes=[SE_STAIR_HOLE])
+    W = [Vector(p) for p in SE_WING_W]   # r10: the east tower stands clear of the wing roof and its glass top floor
+    poly_holes(mb, "roof", [(p.x, p.y) for p in W], [SE_STAIR_HOLE], WING_BRICK + 0.1)   # r09: opening for the SE stair
+    top_floor(mb, inset(W, TOP_IN), holes=[SE_STAIR_HOLE])
+    build_east_end(mb)
+
+
+def build_east_end(mb):
+    """r10 east tower (RESEARCH ANSWER 8, README rows 187/188/203/204, annotated_roof_and_east_end_req8.jpg): past the
+    SE wing's brick a door bay (two glass doors under a Sea Wolf canopy, curtain wall above, pier), then the full-height
+    curtain wall to the east point, where it wraps onto the NE face (build_bar); Sea Wolf fascia, flat roof. Widths and
+    cap heights are estimates."""
+    A, t, nn, L = seg_frame(EE_Q0, E_TIP)
+    D = EE_U1 - EE_U0
+    wall(mb, A, A + t * D, 0.0, BAR_H, 0.3, [(0.2, D - 0.2, 0.0, 2.5, "door"), (0.1, D - 0.1, 3.1, 16.2, "cw")],
+         mat="seawolf", mullions=0, inset=0.12)
+    caps(mb, A, t, nn, 0.1, D - 0.1, zs=CW_CAPS[1:])
+    door_leaves(mb, A + nn * 0.03, t, nn, 0.2, D - 0.2, 2, z1=2.5)
+    mb.box("seawolf", A + t * 0.05 + nn * 1.1, t, -nn, 2.1, 1.1, 2.8, 3.05)           # canopy over the doors
+    mb.box("seawolf", A + t * (D - 0.1) + nn * 0.04, t, -nn, 0.2, 0.34, 0.0, BAR_H)    # pier
+    C = A + t * D
+    wall(mb, C, E_TIP, 0.0, BAR_H, 0.3, [(0.0, L - D, 0.4, 16.2, "cw")], mat="seawolf", mullions=4, inset=0.12)
+    caps(mb, C, t, nn, 0.0, (L - D) * 4 / 5)                                           # no caps on the pane at the point
+    mb.box("seawolf", A, t, -nn, (Vector(E_SOUTH) - A).length, 0.4, BAR_H, DECK_Z)    # fascia (the bar's own goes on)
+    wall(mb, EE_C0, EE_Q0, WING_BRICK, DECK_Z, 0.3, mat="seawolf")                     # west face above the wing roof
+    flat_poly(mb, "roof", EE_TOWER, DECK_Z - 0.05)
 
 
 RED_OVER = 2.0         # band edge beyond the north, south and east walls ("it just sticks out a bit")
@@ -990,6 +1064,19 @@ def red_geometry():
     return outer, inner, hole, foot, ztop, zbot
 
 
+# r10 main-bar top (RESEARCH ANSWER 8, sources/annotated_roof_and_east_end_req8.jpg): a long low penthouse with louvre
+# banks in its north wall on the flat top; east of it the top is open down to the wall-top roof (court). Estimates.
+PENT_X = 43.35        # penthouse east wall = court west edge
+PENT_TOP = 21.53      # LiDAR flat top ~21.6
+PENT = [(-56.2, 10.9), (-39.6, -5.7), (PENT_X, -5.7), (PENT_X, 10.9)]   # ccw
+PENT_LOUVRES = ((24.5, 32.2), (13.3, 22.2), (-17.4, -8.7), (-26.0, -18.9), (-47.2, -39.6))   # x ranges, north wall
+
+
+def court_poly():
+    inner = red_geometry()[1]
+    return [(PENT_X, inner[2].y), tuple(inner[2]), tuple(inner[1]), (PENT_X, inner[1].y)]
+
+
 def build_high_roof(mb):
     """The red Mayflower ACM roof is ONE continuous piece (user review): a band of uniform width with a flat underside
     on the wall tops, whose top rises evenly from the eave just past the walls to the flat main-bar top, flush with it.
@@ -1025,6 +1112,11 @@ def build_high_roof(mb):
         i0 = len(verts)
         verts.extend(pts)
         edges.extend((i0 + j, i0 + j + 1) for j in range(len(pts) - 1))
+    a, b = Vector((PENT_X, inner[1].y)), Vector((PENT_X, inner[2].y))   # r10: west edge of the open roof court
+    pts = seg(a, b) + [b]
+    i0 = len(verts)
+    verts.extend(pts)
+    edges.extend((i0 + j, i0 + j + 1) for j in range(len(pts) - 1))
     lo = Vector((min(p.x for p in outer), min(p.y for p in outer)))
     hi = Vector((max(p.x for p in outer), max(p.y for p in outer)))
     g = 1.5
@@ -1040,6 +1132,8 @@ def build_high_roof(mb):
         if not inside(c, outer) or inside(c, hole):
             continue
         band = not inside(c, inner)
+        if not band and c.x > PENT_X:   # r10: open roof court (RESEARCH ANSWER 8)
+            continue
         top = [Vector((p.x, p.y, ztop(p))) for p in P]
         if (top[1] - top[0]).cross(top[2] - top[0]).z < 0:
             top = top[::-1]
@@ -1067,7 +1161,6 @@ def build_high_roof(mb):
     mb.quad("red", [dn[0], dn[3], dn[2], dn[1]])
     for k in (0, 2):
         mb.quad("red", [dn[k], dn[(k + 1) % 4], up[(k + 1) % 4], up[k]])
-    mb.box("unit", (40.0, -2.0), (1, 0), (0, 1), 9.0, 9.0, Z_TOP, Z_TOP + 1.6)
 
 
 def build_roof_infill(mb):
@@ -1087,6 +1180,74 @@ def build_roof_infill(mb):
             if max(zp, zq) > DECK_Z + 0.02:
                 mb.quad("red", [Vector((p.x, p.y, DECK_Z)), Vector((q.x, q.y, DECK_Z)), Vector((q.x, q.y, zq)),
                                 Vector((p.x, p.y, zp))])
+
+
+def prism(mb, mat, c, r, z0, z1, n=16, top=None):
+    P = [Vector((c[0] + r * math.cos(2 * math.pi * k / n), c[1] + r * math.sin(2 * math.pi * k / n))) for k in range(n)]
+    for k in range(n):
+        a, b = P[k], P[(k + 1) % n]
+        mb.quad(mat, [Vector((a.x, a.y, z0)), Vector((b.x, b.y, z0)), Vector((b.x, b.y, z1)), Vector((a.x, a.y, z1))])
+    flat_poly(mb, top or mat, [(p.x, p.y) for p in P], z1)
+
+
+def truss(mb, p, q, z0=16.75, z1=17.75, ch=0.28, step=2.5):
+    """r10: white steel truss in the roof court: two chords, posts at the panel points, alternating diagonals."""
+    p, q = Vector(p), Vector(q)
+    L = (q - p).length
+    t = (q - p) / L
+    s = Vector((-t.y, t.x))
+    for (za, zb) in ((z0, z0 + ch), (z1 - ch, z1)):
+        mb.box("white", p - s * (ch / 2), t, s, L, ch, za, zb)
+    n = max(1, int(round(L / step)))
+    for i in range(n + 1):
+        c = p + t * (L * i / n)
+        mb.box("white", c - t * 0.06 - s * 0.06, t, s, 0.12, 0.12, z0 + ch, z1 - ch)
+    for i in range(n):
+        a, b = p + t * (L * i / n), p + t * (L * (i + 1) / n)
+        if i % 2:
+            a, b = b, a
+        strut3(mb, "white", Vector((a.x, a.y, z0 + ch)), Vector((b.x, b.y, z1 - ch)), 0.1)
+
+
+def build_inner_roof(mb):
+    """r10 (RESEARCH ANSWER 8, annotated_roof_and_east_end_req8.jpg): a long low penthouse on the flat main-bar top
+    with louvre banks in its north wall and two small units beside it; east of it the top is open down to the
+    wall-top roof as a court framed by the band's inner faces, with a plant skid, two fans, a cabinet and exposed
+    white trusses. All sizes and positions are estimates from the aerial images."""
+    P = [Vector(p) for p in PENT]
+    for k in range(len(P)):
+        A, B = P[k], P[(k + 1) % len(P)]
+        _, t, nn, L = seg_frame(A, B)
+        east = abs(A.x - PENT_X) < 1e-6 and abs(B.x - PENT_X) < 1e-6
+        ops = []
+        if nn.y > 0.9:
+            ops = [(A.x - x1, A.x - x0, Z_TOP + 0.12, PENT_TOP - 0.12, "void") for (x0, x1) in PENT_LOUVRES]
+        wall(mb, A, B, BAR_H - 0.3 if east else Z_TOP - 0.3, PENT_TOP, 0.3, ops, mat="unit", mat_in="unit")
+        inw = -nn
+        for (u0, u1, za, zb, _kind) in ops:
+            mb.box("steel", A + t * u0 + inw * 0.22, t, inw, u1 - u0, 0.05, za, zb)   # dark backing
+            for i in range(6):
+                zc = za + (zb - za) * (i + 0.5) / 6
+                mb.box("steel", A + t * u0 + inw * 0.03, t, inw, u1 - u0, 0.12, zc - 0.015, zc + 0.015)
+        mb.box("seawolf", A - t * 0.05 + nn * 0.05, t, -nn, L + 0.1, 0.4, PENT_TOP - 0.05, PENT_TOP + 0.05)
+    flat_poly(mb, "roof", PENT, PENT_TOP - 0.15)
+    for x0 in (-20.4, -16.9):
+        mb.box("unit", (x0, -7.8), (1, 0), (0, 1), 1.8, 1.4, Z_TOP, Z_TOP + 1.0)
+    C = [Vector(p) for p in court_poly()]
+    for k in range(3):   # court sides under the band: Sea Wolf up to the deck, red up to the flat top
+        _, t, nn, L = seg_frame(C[k], C[k + 1])
+        mb.box("seawolf", C[k] + nn * 0.3, t, -nn, L, 0.3, BAR_H - 0.3, DECK_Z, skip=("bottom", "top"))
+        mb.box("red", C[k] + nn * 0.3, t, -nn, L, 0.3, DECK_Z, Z_TOP, skip=("bottom", "top"))
+    for (y0, y1) in ((10.9, 12.5), (-8.0, -5.7)):   # court west side beyond the penthouse ends
+        mb.box("seawolf", (PENT_X - 0.3, y0), (1, 0), (0, 1), 0.3, y1 - y0, BAR_H - 0.3, Z_TOP, skip=("bottom", "top"))
+    mb.box("white", (48.8, -4.5), (1, 0), (0, 1), 2.2, 6.7, BAR_H - 0.3, 18.3)   # plant skid
+    for y in (1.1, -0.9):
+        prism(mb, "white", (49.9, y), 0.8, 18.3, 18.55, top="steel")            # exhaust fans
+    mb.box("white", (49.1, -3.8), (1, 0), (0, 1), 1.6, 1.6, 18.3, 18.9)         # cabinet
+    for (p, q) in (((53.0, -8.0), (53.0, 10.8)), ((58.3, -8.0), (58.3, 5.0)), ((53.0, 6.6), (63.5, -3.2)),
+                   ((53.0, 0.7), (68.0, -8.0)), ((53.0, -3.7), (60.5, -8.0)), ((53.0, 2.5), (58.3, 2.5)),
+                   ((53.0, -3.5), (58.3, -3.5))):
+        truss(mb, p, q)
 
 
 def floors(mb):
@@ -1155,6 +1316,14 @@ def main():
     mb.build("ARMS_SP_HighRoof", M, root)
     build_roof_infill(mb)
     mb.build("ARMS_SP_RoofInfill", M, root)
+    try:   # r10 roof court, penthouse, louvres and court plant; a failure here must not lose the rest of the build
+        build_inner_roof(mb)
+    except Exception:
+        import traceback
+        print("ARMS_EXT_SOFT_ERROR build_inner_roof")
+        traceback.print_exc()
+        mb.parts = {}
+    mb.build("ARMS_SP_InnerRoof", M, root)
     INT.run(globals(), M, root, mb)   # r09: floors, rooms, signature spaces, first-pass program objects, lights
     # building name letters on the SW wing north face beside the atrium (photo 2016_01)
     cu = bpy.data.curves.new("ARMS_SP_Name", "FONT")

@@ -241,12 +241,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "high bay seen through glass corridor wall with wood base/bench"
+    "Lambertus North Double-Height Lobby looking SOUTH (~180 deg) through y=26.45 m high-bay glass partition into Build@Scale (tighter horizontal crop of same exposure as ennead_int0028)"
    ],
-   "viewpoint": "corridor L1 looking west into high bay",
+   "viewpoint": "Lambertus L1 North Lobby approx local (6.3, 32.1, 1.50), heading 180 deg",
    "local_path": "audit/lambertus_hall/second_pass/sources/bsa_n290.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified REQ 10: identical camera/exposure to ennead_int0028."
   },
   {
    "id": "bsa_n292",
@@ -394,12 +394,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "glass wall from corridor into high bay, wood wall panels, bench"
+    "Lambertus North Double-Height Lobby looking SOUTH (~180 deg) through y=26.45 m high-bay glass partition into Build@Scale (LMBS 1263): 1.50 m mullion module, 0.64 m white knee-wall base, white transom bar at z=4.33..4.44 m (L2 slab level), 3 slatted wood benches, white ramp guardrail, L1/L2 wood-slat & maple volume at x=8.2..11.4"
    ],
-   "viewpoint": "corridor L1",
+   "viewpoint": "Lambertus L1 North Lobby approx local (6.3, 32.1, 1.50), heading 180 deg (due south), ~22-24 mm tilt-shift lens",
    "local_path": "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
    "design_intent_only": false,
-   "notes": "Interior reference."
+   "notes": "Verified REQ 10: looks N-S along yellow 5-ton crane runways (same exposure as bsa_n290)."
   },
   {
    "id": "safti_2",
@@ -462,12 +462,12 @@
    "retrieved": "2026-12-07",
    "capture_date": "2022-2023 (post-completion) unless stated",
    "faces_features_spaces": [
-    "corridor with glass wall into high bay, orange accent"
+    "Dudley Hall (FID 432) L1 corridor next to Au Bon Pain (abp yellow sign) looking into Dudley construction lab high bay (context only)"
    ],
    "viewpoint": "interior",
    "local_path": "research/second_pass/buildings/lambertus_hall/sources/ennead_6919.jpg",
    "design_intent_only": false,
-   "notes": "Committed by the first research pass."
+   "notes": "Verified REQ 10 check: yellow abp sign confirms Dudley Hall L1 corridor."
   },
   {
    "id": "ennead_4994",
@@ -1138,6 +1138,40 @@
    "local_path": "audit/lambertus_hall/second_pass/sources/plan_BC_east_alcoves_grid.jpg",
    "design_intent_only": false,
    "notes": "Resolves REQ 8: glazing sits on FID 433 notch line (~2.10 m clear alcove depth), L1 alcoves are open to corridor, South Alcove mirrors North Alcove."
+  },
+  {
+   "id": "ennead_int0028_lobby_scale",
+   "kind": "crop",
+   "provider": "derived (ennead_int0028 158.7 px/m photogrammetric ruler)",
+   "url": null,
+   "page_url": "https://ennead.com/work/purdue-university-dudley-and-lambertus-hall/",
+   "author_license": "derived",
+   "retrieved": "2026-12-08",
+   "capture_date": "2022-2023",
+   "faces_features_spaces": [
+    "measured heights on y=26.45 m high-bay north glass wall: white base sill 0.64 m, white transom bar 4.33..4.44 m, 1.50 m lite module, wood soffit 3.26 m"
+   ],
+   "viewpoint": "frontal rectified crop with 100 px grid",
+   "local_path": "audit/lambertus_hall/second_pass/sources/ennead_int0028_lobby_scale.jpg",
+   "design_intent_only": false,
+   "notes": "Scale 158.7 px/m from 1.50 m Plan B mullion spacing (238 px)."
+  },
+  {
+   "id": "plan_BC_north_lobby_grid",
+   "kind": "plan crops",
+   "provider": "derived (BSA Plans B & C calibrated 0.5 m PLAN_CAL grid)",
+   "url": null,
+   "page_url": null,
+   "author_license": "derived",
+   "retrieved": "2026-12-08",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "Lambertus L1 & L2 North Lobby (x -4.5..16.8, y 25.5..33.2): 8-lite high-bay north glass wall (x -3.15..8.15, zero doors), open L1 lobby under L2 box, fluted slat wall (x 8.15..11.5, y 26.65), ramp & rail (y 26.65..27.75, x 3.95..10.75), 3 benches, east stair risers (x 10.75..11.35), L2 maple/glazed gallery box (x 8.05..11.30, y 26.45..32.30)"
+   ],
+   "viewpoint": "plan (0.5 m red Y / blue X model-frame grid)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/plan_BC_north_lobby_grid.jpg",
+   "design_intent_only": false,
+   "notes": "Resolves REQ 11 (a)-(f) in exact PLAN_CAL / model coordinates."
   }
  ]
 }

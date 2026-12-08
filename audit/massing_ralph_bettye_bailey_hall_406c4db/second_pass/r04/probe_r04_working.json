@@ -1,0 +1,754 @@
+{
+ "source": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_ralph_bettye_bailey_hall_406c4db/assets/r01_852e1b35d5f0.blend",
+ "suffix": "",
+ "interior": "BALY_Interior_FirstFloorSchematic",
+ "summary": {
+  "objects": 26,
+  "mesh_objects": 25,
+  "verts": 18734,
+  "faces": 8445,
+  "bounds_min": [
+   -16.121,
+   -21.3,
+   0.0
+  ],
+  "bounds_max": [
+   14.89,
+   19.2453,
+   10.64
+  ],
+  "materials": [
+   "BALY_SP_BuffBrick",
+   "BALY_SP_CanopyWhite",
+   "BALY_SP_CastStone",
+   "BALY_SP_Concrete",
+   "BALY_SP_Handrail",
+   "BALY_SP_MatteBlack",
+   "BALY_SP_PlanterMulch",
+   "BALY_SP_RedBrick",
+   "BALY_SP_RoofMembrane",
+   "BALY_SP_RooftopUnit",
+   "BALY_SP_SculptureWhite",
+   "BALY_SP_WellDeck",
+   "Bailey_Schematic_Circulation",
+   "Bailey_Schematic_Lobby",
+   "Bailey_Schematic_Rehearsal",
+   "Bailey_Schematic_Support"
+  ],
+  "images": []
+ },
+ "materials": {
+  "brick": {
+   "name": "BALY_SP_RedBrick",
+   "specular_ior_level": 0.25,
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "color1": [
+    0.4608,
+    0.1728,
+    0.0936
+   ],
+   "color2": [
+    0.3072,
+    0.1152,
+    0.0624
+   ],
+   "mortar": [
+    0.47,
+    0.44,
+    0.38
+   ]
+  },
+  "soldier": {
+   "name": "BALY_SP_SoldierCourse",
+   "specular_ior_level": 0.25,
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "color1": [
+    0.4608,
+    0.1728,
+    0.0936
+   ],
+   "color2": [
+    0.3072,
+    0.1152,
+    0.0624
+   ],
+   "mortar": [
+    0.47,
+    0.44,
+    0.38
+   ]
+  },
+  "buff": {
+   "name": "BALY_SP_BuffBrick",
+   "specular_ior_level": 0.5,
+   "roughness": 0.82,
+   "metallic": 0.0,
+   "color1": [
+    0.651,
+    0.525,
+    0.3045
+   ],
+   "color2": [
+    0.589,
+    0.475,
+    0.2755
+   ],
+   "mortar": [
+    0.62,
+    0.58,
+    0.48
+   ]
+  },
+  "rtu": {
+   "name": "BALY_SP_RooftopUnit",
+   "specular_ior_level": 0.5,
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "base_color": [
+    0.49,
+    0.51,
+    0.53
+   ]
+  },
+  "deck": {
+   "name": "BALY_SP_WellDeck",
+   "specular_ior_level": 0.5,
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "base_color": [
+    0.78,
+    0.78,
+    0.76
+   ]
+  }
+ },
+ "infill": {
+  "south_facing_planes_y": {
+   "-16.671": 1,
+   "-16.661": 1,
+   "-16.502": 1,
+   "-16.492": 1
+  },
+  "pocket_backs": [
+   {
+    "x": [
+     -2.035,
+     -1.54
+    ],
+    "z": [
+     6.36,
+     7.8
+    ],
+    "y": -16.502,
+    "area": 0.7122
+   },
+   {
+    "x": [
+     1.417,
+     2.52
+    ],
+    "z": [
+     6.36,
+     7.8
+    ],
+    "y": -16.492,
+    "area": 1.587
+   }
+  ]
+ },
+ "objects": {
+  "BALY_BuffParapetFill": {
+   "verts": 16,
+   "faces": 12,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": [
+    12
+   ],
+   "min": [
+    -11.1723,
+    5.8695,
+    10.0
+   ],
+   "max": [
+    1.9181,
+    18.3013,
+    10.03
+   ]
+  },
+  "BALY_CanopiesAndColumns": {
+   "verts": 78,
+   "faces": 47,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CanopyWhite"
+   ],
+   "faces_per_material": [
+    47
+   ],
+   "min": [
+    -12.4223,
+    -21.3,
+    1.25
+   ],
+   "max": [
+    5.55,
+    10.1468,
+    5.12
+   ]
+  },
+  "BALY_Copings": {
+   "verts": 124,
+   "faces": 74,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": [
+    74
+   ],
+   "min": [
+    -12.3311,
+    -16.7316,
+    7.84
+   ],
+   "max": [
+    14.0522,
+    18.9703,
+    10.64
+   ]
+  },
+  "BALY_FriezeBands": {
+   "verts": 192,
+   "faces": 108,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": [
+    108
+   ],
+   "min": [
+    -12.3261,
+    -16.7266,
+    6.51
+   ],
+   "max": [
+    14.0472,
+    18.9653,
+    9.77
+   ]
+  },
+  "BALY_HighBayMembrane": {
+   "verts": 17,
+   "faces": 17,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_RoofMembrane"
+   ],
+   "faces_per_material": [
+    17
+   ],
+   "min": [
+    1.49,
+    -5.31,
+    7.385
+   ],
+   "max": [
+    13.7097,
+    5.9454,
+    7.58
+   ]
+  },
+  "BALY_Interior_FirstFloorSchematic": {
+   "verts": 10440,
+   "faces": 2610,
+   "open_edges": 10440,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "Bailey_Schematic_Lobby",
+    "Bailey_Schematic_Rehearsal",
+    "Bailey_Schematic_Support",
+    "Bailey_Schematic_Circulation"
+   ],
+   "faces_per_material": [
+    110,
+    1108,
+    486,
+    906
+   ],
+   "min": [
+    -11.751,
+    -16.1515,
+    0.08
+   ],
+   "max": [
+    13.549,
+    18.4985,
+    0.08
+   ]
+  },
+  "BALY_Lettering": {
+   "verts": 5720,
+   "faces": 4202,
+   "open_edges": 5720,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": [
+    4202
+   ],
+   "min": [
+    -11.2414,
+    6.1748,
+    2.08
+   ],
+   "max": [
+    6.7201,
+    19.0191,
+    5.45
+   ]
+  },
+  "BALY_LogoPanelField": {
+   "verts": 8,
+   "faces": 6,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": [
+    6
+   ],
+   "min": [
+    2.8702,
+    18.9064,
+    1.72
+   ],
+   "max": [
+    6.8903,
+    18.9496,
+    8.45
+   ]
+  },
+  "BALY_LogoPanelFrame": {
+   "verts": 32,
+   "faces": 24,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": [
+    24
+   ],
+   "min": [
+    2.6902,
+    18.9059,
+    1.54
+   ],
+   "max": [
+    7.0703,
+    18.9631,
+    8.63
+   ]
+  },
+  "BALY_Parapets": {
+   "verts": 108,
+   "faces": 62,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_RedBrick"
+   ],
+   "faces_per_material": [
+    62
+   ],
+   "min": [
+    -12.301,
+    -16.7015,
+    5.45
+   ],
+   "max": [
+    14.0221,
+    18.9402,
+    10.48
+   ]
+  },
+  "BALY_RoofDrains": {
+   "verts": 288,
+   "faces": 162,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": [
+    162
+   ],
+   "min": [
+    -2.9,
+    -7.0,
+    7.39
+   ],
+   "max": [
+    8.8,
+    11.2,
+    10.11
+   ]
+  },
+  "BALY_RoofMembrane": {
+   "verts": 47,
+   "faces": 49,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_RoofMembrane"
+   ],
+   "faces_per_material": [
+    49
+   ],
+   "min": [
+    -12.0202,
+    -16.4207,
+    10.005
+   ],
+   "max": [
+    7.5857,
+    18.6594,
+    10.22
+   ]
+  },
+  "BALY_SculptureBlack": {
+   "verts": 16,
+   "faces": 12,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": [
+    12
+   ],
+   "min": [
+    -11.449,
+    7.9519,
+    3.66
+   ],
+   "max": [
+    5.87,
+    19.2267,
+    8.9286
+   ]
+  },
+  "BALY_SculptureWhite": {
+   "verts": 148,
+   "faces": 82,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_SculptureWhite"
+   ],
+   "faces_per_material": [
+    82
+   ],
+   "min": [
+    -11.4677,
+    7.0526,
+    3.49
+   ],
+   "max": [
+    5.37,
+    19.2453,
+    9.2506
+   ]
+  },
+  "BALY_SouthAndEastPaving": {
+   "verts": 40,
+   "faces": 30,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_Concrete"
+   ],
+   "faces_per_material": [
+    30
+   ],
+   "min": [
+    -3.45,
+    -21.3,
+    0.0
+   ],
+   "max": [
+    14.89,
+    -3.455,
+    0.18
+   ]
+  },
+  "BALY_SouthPierBases": {
+   "verts": 16,
+   "faces": 12,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": [
+    12
+   ],
+   "min": [
+    -2.9,
+    -20.76,
+    0.0
+   ],
+   "max": [
+    4.41,
+    -20.0,
+    1.15
+   ]
+  },
+  "BALY_SouthPierCaps": {
+   "verts": 16,
+   "faces": 12,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": [
+    12
+   ],
+   "min": [
+    -2.95,
+    -20.81,
+    1.15
+   ],
+   "max": [
+    4.46,
+    -19.95,
+    1.25
+   ]
+  },
+  "BALY_SouthRecessInfill": {
+   "verts": 32,
+   "faces": 20,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_RedBrick",
+    "BALY_SP_CanopyWhite"
+   ],
+   "faces_per_material": [
+    18,
+    2
+   ],
+   "min": [
+    -2.0369,
+    -16.6731,
+    4.74
+   ],
+   "max": [
+    3.855,
+    -15.8408,
+    10.0
+   ]
+  },
+  "BALY_Watertable": {
+   "verts": 112,
+   "faces": 68,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_BuffBrick"
+   ],
+   "faces_per_material": [
+    68
+   ],
+   "min": [
+    -12.313,
+    -16.7135,
+    0.0
+   ],
+   "max": [
+    14.0341,
+    18.9522,
+    1.15
+   ]
+  },
+  "BALY_WatertableCap": {
+   "verts": 112,
+   "faces": 68,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_CastStone"
+   ],
+   "faces_per_material": [
+    68
+   ],
+   "min": [
+    -12.3411,
+    -16.7416,
+    1.15
+   ],
+   "max": [
+    14.0622,
+    18.9803,
+    1.25
+   ]
+  },
+  "BALY_WellAHUAndDucts": {
+   "verts": 384,
+   "faces": 224,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_RooftopUnit",
+    "BALY_SP_MatteBlack"
+   ],
+   "faces_per_material": [
+    136,
+    88
+   ],
+   "min": [
+    7.83,
+    -14.95,
+    5.46
+   ],
+   "max": [
+    12.65,
+    -5.28,
+    8.345
+   ]
+  },
+  "BALY_WellDeck": {
+   "verts": 8,
+   "faces": 6,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_WellDeck"
+   ],
+   "faces_per_material": [
+    6
+   ],
+   "min": [
+    7.84,
+    -16.3655,
+    5.45
+   ],
+   "max": [
+    13.7413,
+    -5.29,
+    5.47
+   ]
+  },
+  "BALY_WestHandrailsAndGuardrails": {
+   "verts": 544,
+   "faces": 362,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_Handrail"
+   ],
+   "faces_per_material": [
+    362
+   ],
+   "min": [
+    -16.121,
+    -3.921,
+    0.0
+   ],
+   "max": [
+    -12.779,
+    10.671,
+    1.541
+   ]
+  },
+  "BALY_WestPlanterBeds": {
+   "verts": 44,
+   "faces": 32,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_PlanterMulch"
+   ],
+   "faces_per_material": [
+    32
+   ],
+   "min": [
+    -15.59,
+    -11.8,
+    0.0
+   ],
+   "max": [
+    -12.2,
+    18.64,
+    0.57
+   ]
+  },
+  "BALY_WestStepsRampAndCurbs": {
+   "verts": 192,
+   "faces": 144,
+   "open_edges": 0,
+   "nonmanifold_edges": 0,
+   "tiny_faces": 0,
+   "materials": [
+    "BALY_SP_Concrete"
+   ],
+   "faces_per_material": [
+    144
+   ],
+   "min": [
+    -15.8,
+    -11.0,
+    0.0
+   ],
+   "max": [
+    -11.1,
+    18.88,
+    0.65
+   ]
+  }
+ },
+ "checks": {
+  "ahu_present": true,
+  "old_rtu_absent": true,
+  "no_tmp_objects": true,
+  "dup_material_names": []
+ }
+}

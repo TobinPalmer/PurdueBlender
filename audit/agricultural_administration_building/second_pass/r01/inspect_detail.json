@@ -1,0 +1,1253 @@
+{
+ "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\agricultural_administration_building.blend",
+ "sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  {
+   "name": "Scene",
+   "render_filepath": "//",
+   "engine": "BLENDER_EEVEE",
+   "camera": "AGAD_Preview_Overview",
+   "world": "AGAD_Render_World",
+   "root_children": [
+    "Asset_agricultural_administration_building",
+    "AGAD_Preview_Only"
+   ],
+   "root_objects": []
+  }
+ ],
+ "collections": {
+  "AGAD_Preview_Only": {
+   "children": [],
+   "objects": 3,
+   "all_objects": 3
+  },
+  "Asset_agricultural_administration_building": {
+   "children": [],
+   "objects": 20,
+   "all_objects": 20
+  }
+ },
+ "objects": [
+  {
+   "name": "AGAD_agricultural_administration_building_render_ground_details",
+   "type": "MESH",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 8,
+   "faces": 6,
+   "mesh": "AGAD_AGAD_Preview_Only_agricultural_administration_building_ren",
+   "materials": [
+    "agricultural_administration_building_render_ground"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -0.48,
+     -0.08
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 6
+   },
+   "props": {
+    "geometry_component_count": "1",
+    "component_names": "[\"render_ground_not_exported\"]"
+   }
+  },
+  {
+   "name": "AGAD_Base_Panels",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 384,
+   "faces": 288,
+   "mesh": "AGAD_Base_Panels",
+   "materials": [
+    "AGAD_SP_Brick_Base_Panel"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.095,
+     29.167
+    ],
+    [
+     -25.501,
+     16.501
+    ],
+    [
+     1.28,
+     2.32
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 288
+   }
+  },
+  {
+   "name": "AGAD_Blinds",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 188,
+   "faces": 47,
+   "mesh": "AGAD_Blinds",
+   "materials": [
+    "AGAD_SP_Blind_Cream"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.445,
+     28.819
+    ],
+    [
+     -25.184,
+     16.095
+    ],
+    [
+     3.44,
+     11.331
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 47
+   }
+  },
+  {
+   "name": "AGAD_Brick_Pilasters",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 342,
+   "faces": 257,
+   "mesh": "AGAD_Brick_Pilasters",
+   "materials": [
+    "AGAD_SP_Brick_Russet"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.174,
+     29.268
+    ],
+    [
+     -25.577,
+     16.578
+    ],
+    [
+     3.36,
+     16.96
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 257
+   }
+  },
+  {
+   "name": "AGAD_Brick_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1882,
+   "faces": 1049,
+   "mesh": "AGAD_Brick_Walls.001",
+   "materials": [
+    "AGAD_SP_Brick_Russet"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.082,
+     29.176
+    ],
+    [
+     -25.485,
+     16.486
+    ],
+    [
+     2.62,
+     13.78
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 1049
+   }
+  },
+  {
+   "name": "AGAD_Cornice",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 3616,
+   "faces": 2712,
+   "mesh": "AGAD_Cornice",
+   "materials": [
+    "AGAD_SP_Limestone_Cornice"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.48,
+     29.577
+    ],
+    [
+     -25.886,
+     16.884
+    ],
+    [
+     13.78,
+     16.72
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 2712
+   }
+  },
+  {
+   "name": "AGAD_Doors",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 608,
+   "faces": 456,
+   "mesh": "AGAD_Doors",
+   "materials": [
+    "AGAD_SP_Bronze_Door"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.668,
+     28.784
+    ],
+    [
+     -25.29,
+     14.505
+    ],
+    [
+     0.05,
+     4.98
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 456
+   }
+  },
+  {
+   "name": "AGAD_GIS_outline_primary_shell",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1932,
+   "faces": 1045,
+   "mesh": "AGAD_GIS_outline_primary_shell.001",
+   "materials": [
+    "AGAD_SP_Limestone_Ashlar"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.164,
+     29.258
+    ],
+    [
+     -25.567,
+     16.568
+    ],
+    [
+     0.0,
+     2.7
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 1045
+   }
+  },
+  {
+   "name": "AGAD_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1606,
+   "faces": 138,
+   "mesh": "AGAD_Glass",
+   "materials": [
+    "AGAD_SP_Glass"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.942,
+     28.979
+    ],
+    [
+     -25.245,
+     16.352
+    ],
+    [
+     0.05,
+     11.95
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 138
+   }
+  },
+  {
+   "name": "AGAD_Inscription",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1176,
+   "faces": 850,
+   "mesh": "AGAD_Inscription",
+   "materials": [
+    "AGAD_SP_Limestone_Incised"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -2.78,
+     -1.18
+    ],
+    [
+     14.673,
+     14.711
+    ],
+    [
+     5.445,
+     6.02
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 850
+   }
+  },
+  {
+   "name": "AGAD_Interior_Backing",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 1606,
+   "faces": 138,
+   "mesh": "AGAD_Interior_Backing",
+   "materials": [
+    "AGAD_SP_Interior_Dark"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.732,
+     28.769
+    ],
+    [
+     -25.035,
+     16.142
+    ],
+    [
+     0.05,
+     11.95
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 138
+   }
+  },
+  {
+   "name": "AGAD_Limestone_Trim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 10198,
+   "faces": 7291,
+   "mesh": "AGAD_Limestone_Trim",
+   "materials": [
+    "AGAD_SP_Limestone_Trim"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -34.246,
+     29.341
+    ],
+    [
+     -25.649,
+     16.878
+    ],
+    [
+     0.0,
+     17.05
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 7291
+   }
+  },
+  {
+   "name": "AGAD_Porch_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 6,
+   "faces": 5,
+   "mesh": "AGAD_Porch_Roof",
+   "materials": [
+    "AGAD_SP_Roof_StandingSeam"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -5.25,
+     -1.116
+    ],
+    [
+     -5.564,
+     -3.271
+    ],
+    [
+     3.0,
+     3.55
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 5
+   }
+  },
+  {
+   "name": "AGAD_Preview_Area",
+   "type": "LIGHT",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": false,
+   "loc": [
+    45.0,
+    -60.0,
+    75.0
+   ],
+   "hide_render": false
+  },
+  {
+   "name": "AGAD_Preview_Overview",
+   "type": "CAMERA",
+   "parent": null,
+   "collections": [
+    "AGAD_Preview_Only"
+   ],
+   "matrix_identity": false,
+   "loc": [
+    72.0,
+    -92.0,
+    70.0
+   ],
+   "hide_render": false
+  },
+  {
+   "name": "AGAD_Rails",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 200,
+   "faces": 150,
+   "mesh": "AGAD_Rails",
+   "materials": [
+    "AGAD_SP_Aluminium_Rail"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.714,
+     28.809
+    ],
+    [
+     -25.334,
+     16.799
+    ],
+    [
+     0.239,
+     2.7
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 150
+   }
+  },
+  {
+   "name": "AGAD_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 40,
+   "faces": 28,
+   "mesh": "AGAD_Roof.001",
+   "materials": [
+    "AGAD_SP_Roof_StandingSeam"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.879,
+     28.924
+    ],
+    [
+     -25.243,
+     16.279
+    ],
+    [
+     14.4,
+     21.266
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 28
+   }
+  },
+  {
+   "name": "AGAD_Roof_Vents_Dark",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 72,
+   "faces": 42,
+   "mesh": "AGAD_Roof_Vents_Dark",
+   "materials": [
+    "AGAD_SP_Vent_Dark"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -29.925,
+     18.375
+    ],
+    [
+     -10.875,
+     4.325
+    ],
+    [
+     17.28,
+     21.8
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 42
+   }
+  },
+  {
+   "name": "AGAD_Roof_Vents_White",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 16,
+   "faces": 12,
+   "mesh": "AGAD_Roof_Vents_White",
+   "materials": [
+    "AGAD_SP_Vent_White"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -13.962,
+     18.508
+    ],
+    [
+     0.038,
+     3.308
+    ],
+    [
+     16.959,
+     20.658
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 12
+   }
+  },
+  {
+   "name": "AGAD_Terrace_Ashlar",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 8,
+   "faces": 6,
+   "mesh": "AGAD_Terrace_Ashlar",
+   "materials": [
+    "AGAD_SP_Limestone_Ashlar"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.029,
+     -18.416
+    ],
+    [
+     -13.429,
+     -8.929
+    ],
+    [
+     2.7,
+     3.4
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 6
+   }
+  },
+  {
+   "name": "AGAD_Terrace_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 8,
+   "faces": 6,
+   "mesh": "AGAD_Terrace_Deck",
+   "materials": [
+    "AGAD_SP_Roof_Membrane"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -32.622,
+     -18.823
+    ],
+    [
+     -13.02,
+     -8.939
+    ],
+    [
+     3.36,
+     3.43
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 6
+   }
+  },
+  {
+   "name": "AGAD_Window_Frames",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false,
+   "verts": 10838,
+   "faces": 7067,
+   "mesh": "AGAD_Window_Frames",
+   "materials": [
+    "AGAD_SP_Bronze_Frame"
+   ],
+   "modifiers": [],
+   "bbox": [
+    [
+     -33.982,
+     29.019
+    ],
+    [
+     -25.275,
+     16.392
+    ],
+    [
+     0.45,
+     11.95
+    ]
+   ],
+   "faces_per_mat_index": {
+    "0": 7067
+   }
+  },
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "parent": null,
+   "collections": [
+    "Asset_agricultural_administration_building"
+   ],
+   "matrix_identity": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hide_render": false
+  }
+ ],
+ "materials": {
+  "AGAD_SP_Aluminium_Rail": {
+   "users": 1,
+   "diffuse": [
+    0.7,
+    0.7,
+    0.72,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.7,
+    0.7,
+    0.72,
+    1.0
+   ],
+   "roughness": 0.3,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.85
+  },
+  "AGAD_SP_Blind_Cream": {
+   "users": 1,
+   "diffuse": [
+    0.6,
+    0.56,
+    0.47,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.6,
+    0.56,
+    0.47,
+    1.0
+   ],
+   "roughness": 0.9,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Brick_Base_Panel": {
+   "users": 1,
+   "diffuse": [
+    0.072,
+    0.025,
+    0.02,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexBrick"
+   ],
+   "base_color": "linked",
+   "roughness": 0.9,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Brick_Russet": {
+   "users": 2,
+   "diffuse": [
+    0.14,
+    0.052,
+    0.038,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexBrick"
+   ],
+   "base_color": "linked",
+   "roughness": 0.88,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Bronze_Door": {
+   "users": 1,
+   "diffuse": [
+    0.028,
+    0.021,
+    0.015,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.028,
+    0.021,
+    0.015,
+    1.0
+   ],
+   "roughness": 0.35,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.6
+  },
+  "AGAD_SP_Bronze_Frame": {
+   "users": 1,
+   "diffuse": [
+    0.02,
+    0.018,
+    0.016,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.02,
+    0.018,
+    0.016,
+    1.0
+   ],
+   "roughness": 0.4,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.55
+  },
+  "AGAD_SP_Glass": {
+   "users": 1,
+   "diffuse": [
+    0.1,
+    0.12,
+    0.14,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeBsdfTransparent",
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeFresnel",
+    "ShaderNodeMixShader"
+   ],
+   "base_color": [
+    0.92,
+    0.95,
+    0.98,
+    1.0
+   ],
+   "roughness": 0.04,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 1.0
+  },
+  "AGAD_SP_Interior_Dark": {
+   "users": 1,
+   "diffuse": [
+    0.012,
+    0.012,
+    0.013,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.012,
+    0.012,
+    0.013,
+    1.0
+   ],
+   "roughness": 0.95,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Limestone_Ashlar": {
+   "users": 2,
+   "diffuse": [
+    0.5,
+    0.465,
+    0.39,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexBrick"
+   ],
+   "base_color": "linked",
+   "roughness": 0.82,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Limestone_Cornice": {
+   "users": 1,
+   "diffuse": [
+    0.5,
+    0.48,
+    0.43,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.5,
+    0.48,
+    0.43,
+    1.0
+   ],
+   "roughness": 0.72,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Limestone_Incised": {
+   "users": 1,
+   "diffuse": [
+    0.17,
+    0.155,
+    0.13,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.17,
+    0.155,
+    0.13,
+    1.0
+   ],
+   "roughness": 0.85,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Limestone_Trim": {
+   "users": 1,
+   "diffuse": [
+    0.53,
+    0.495,
+    0.415,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.53,
+    0.495,
+    0.415,
+    1.0
+   ],
+   "roughness": 0.74,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Roof_Membrane": {
+   "users": 1,
+   "diffuse": [
+    0.065,
+    0.068,
+    0.072,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.065,
+    0.068,
+    0.072,
+    1.0
+   ],
+   "roughness": 0.9,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "AGAD_SP_Roof_StandingSeam": {
+   "users": 2,
+   "diffuse": [
+    0.4,
+    0.125,
+    0.085,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeSeparateXYZ",
+    "ShaderNodeMath",
+    "ShaderNodeMath",
+    "ShaderNodeMath",
+    "ShaderNodeMix",
+    "ShaderNodeBump"
+   ],
+   "base_color": "linked",
+   "roughness": 0.48,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.15
+  },
+  "AGAD_SP_Vent_Dark": {
+   "users": 1,
+   "diffuse": [
+    0.05,
+    0.05,
+    0.05,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.05,
+    0.05,
+    0.05,
+    1.0
+   ],
+   "roughness": 0.5,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.4
+  },
+  "AGAD_SP_Vent_White": {
+   "users": 1,
+   "diffuse": [
+    0.7,
+    0.7,
+    0.68,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.7,
+    0.7,
+    0.68,
+    1.0
+   ],
+   "roughness": 0.5,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  },
+  "agricultural_administration_building_render_ground": {
+   "users": 1,
+   "diffuse": [
+    0.35,
+    0.38,
+    0.42,
+    1.0
+   ],
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base_color": [
+    0.35,
+    0.38,
+    0.42,
+    1.0
+   ],
+   "roughness": 1.0,
+   "Transmission Weight": 0.0,
+   "Alpha": 1.0,
+   "Metallic": 0.0
+  }
+ },
+ "images": [],
+ "libraries": []
+}

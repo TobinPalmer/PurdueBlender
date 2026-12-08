@@ -1,7 +1,7 @@
 
 
 # ----------------------------------------------------------------------------------------------
-# Copper cornice, red tile roof band, flat roof, light courts, monitor, penthouse, rooftop units
+# Copper cornice, red tile roof band, flat roof, light courts, monitor, penthouse (roof equipment: p5b)
 # (research_notes.md "Roof"; aerial imagery: tile band about 5.6 m deep around a flat centre)
 # ----------------------------------------------------------------------------------------------
 
@@ -25,6 +25,16 @@ COURTS = [  # name, x0, y0, x1, y1, court roof (top), floors with court windows
     ('E', 15.0, -15.0, 26.0, -3.0, 3.5, (3, 4, 5)),
 ]
 COURT_ROWS = {2: (3.62, 5.70), 3: ROW_B, 4: ROW_A, 5: (15.15, 16.85)}
+# court windows per (court, wall) -> {floor: count (evenly spaced) or tuple of centres}: CAD plans 2-5,
+# interior_layout.md:30-32. W court: 4 per floor on N/W/S (F2-5), 1 at Stair S2 (y -14.5) on E. E court: N 6
+# (F2-4), E 4 (F2-4) + 2 (F5), S 4 (F2-5), W none. WTHR 200 well: F4 5 N, 5 S, 2 W, 2 E (y -1..4); F5 3 N, 5 S.
+_F25 = {2: 4, 3: 4, 4: 4, 5: 4}
+COURT_WIN = {('W', 'N'): _F25, ('W', 'W'): _F25, ('W', 'S'): _F25,
+             ('W', 'E'): {fl: (-14.5,) for fl in (2, 3, 4, 5)},
+             ('E', 'N'): {2: 6, 3: 6, 4: 6}, ('E', 'E'): {2: 4, 3: 4, 4: 4, 5: 2}, ('E', 'S'): _F25,
+             ('H', 'N'): {4: 5, 5: 3}, ('H', 'S'): {4: 5, 5: 5}, ('H', 'W'): {4: (0.25, 2.75)},
+             ('H', 'E'): {4: (0.25, 2.75)}}
+COURT_WIN_HW = {('E', 'N'): 0.55}       # narrower lights where 6 share the 11 m east-court north wall
 # court walls start under the court roof: W and E courts at the 2nd-floor slab underside (the room
 # below gets a coffer up to the court roof), the hall well at the 1st-floor slab (WTHR 200 walls)
 COURT_WALL_Z0 = {'W': 2.25, 'H': ZB, 'E': 2.25}
@@ -33,7 +43,9 @@ HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north cor
 # east-court raised monitor: an OPAQUE curbed sheet-metal plenum box, not a laylight (research ANSWER 4:
 # wthr_floorplan_1.jpg puts the windowless WTHR 104 below; jwmcq_wthr104_wthr320_sheet.jpg shows no daylight)
 MONITOR = (18.5, -11.0, 22.5, -7.5, 3.5, 5.2)
-PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
+# NE penthouse from the 2018 LiDAR blob x 12.6..18.6, y 8.1..15.1, top 22.04 (slab top = zt + 0.25); research
+# README:222 gives y ~12..16 from the oblique views, the orthographic LiDAR is used for the plan position
+PENTHOUSE = (12.6, 8.2, 18.4, 15.0, Z_FLAT, 21.75)
 
 
 def court_holes(expand=TW):
@@ -115,9 +127,9 @@ def tile_roof(B):
 def flat_roof(B):
     acc = B('WTHR2_Roof')
     poly = offset_pts(RING_ROOF, -ROOF_IN - 0.10)    # runs 2 cm under the curb face (no slot at the edge)
-    slab_cells(acc, poly, court_holes(), Z_FLAT_U, Z_FLAT, 'membrane', 'ceiling', None, sides=False)
-    # roof hatches and drains
-    for (x, y) in ((-6.5, 14.0), (12.0, 19.0), (-30.0, 0.0), (30.0, 12.0)):
+    slab_cells(acc, poly, court_holes(), Z_FLAT_U, Z_FLAT, 'roof_dark', 'ceiling', None, sides=False)
+    # roof hatches and drains (hatches kept clear of the p5b fan curbs and ducts)
+    for (x, y) in ((-4.6, 14.6), (12.0, 19.0), (-27.7, -1.2), (30.0, 12.0)):
         acc.box(x - 0.55, y - 0.55, Z_FLAT, x + 0.55, y + 0.55, Z_FLAT + 0.35, 'galv')
     for (x, y) in ((-20.0, -20.0), (0.0, -21.0), (20.0, -20.0), (-30.0, 20.0), (0.0, 20.5), (30.0, 22.0)):
         acc.cyl(x, y, Z_FLAT, Z_FLAT + 0.05, 0.18, 'iron', 10)
@@ -128,7 +140,7 @@ def court_walls(B):
     for (nm, x0, y0, x1, y1, zr, floors) in COURTS:
         zbot = COURT_WALL_Z0[nm]
         zc = zr - 0.35
-        flat_box(rf, x0, y0, x1, y1, zc, zr, 'gravel', 'ceiling')
+        flat_box(rf, x0, y0, x1, y1, zc, zr, 'roof_white' if nm == 'H' else 'gravel', 'ceiling')  # aerial: white hall roof
         faces = [(Face('y', y0, 1, 'C%s_S' % nm), x0, x1, True), (Face('y', y1, -1, 'C%s_N' % nm), x0, x1, True),
                  (Face('x', x0, 1, 'C%s_W' % nm), y0, y1, False), (Face('x', x1, -1, 'C%s_E' % nm), y0, y1, False)]
         for (f, a, b, ext) in faces:
@@ -143,6 +155,9 @@ def court_walls(B):
             if f.name == 'CH_S':
                 for (u0, u1) in HALL_DOORS_S:
                     fs.op(u0, u1, FFL_2, FFL_2 + 2.2, 'door', None, leaves=2, mat='wood_door', sb=0.12)
+                    # Balcony 300 doors from 3H01 onto the rear aisle at FFL3 (interior_layout.md:72, 87;
+                    # x assumed equal to the FFL2 doors below: ESTIMATE)
+                    fs.op(u0, u1, FFL[3], FFL[3] + 2.2, 'door', None, leaves=2, mat='wood_door', sb=0.12)
             if f.name == 'CH_N':
                 for (u0, u1) in HALL_DOORS_N:
                     fs.op(u0, u1, -0.45, 1.75, 'door', None, leaves=1, mat='wood_door', sb=0.12)
@@ -150,17 +165,17 @@ def court_walls(B):
                 B('WTHR2_Court_Walls').poly([f.p(a - e, 0.0, zbot), f.p(b + e, 0.0, zbot), f.p(b + e, -TW, zbot),
                                              f.p(a - e, -TW, zbot)], 'plaster', (0, 0, -1))
             L = b - a
-            nb = max(1, int(round((L - 0.8) / 3.1)))
-            for k in range(nb):
-                c = a + L * (k + 0.5) / nb
-                for fl in floors:
-                    z0, z1 = COURT_ROWS[fl]
-                    if nm == 'H' and fl == 4:
-                        z0 = 11.9
+            hw = COURT_WIN_HW.get((nm, f.name[-1]), 0.62)
+            for fl, spec in sorted(COURT_WIN.get((nm, f.name[-1]), {}).items()):
+                cs = spec if isinstance(spec, tuple) else [a + L * (k + 0.5) / spec for k in range(spec)]
+                z0, z1 = COURT_ROWS[fl]
+                if nm == 'H' and fl == 4:
+                    z0 = 11.9
+                for c in cs:
                     seed = _h(nm, round(c, 1), fl)
-                    fs.op(c - 0.62, c + 0.62, z0, z1, 'w66', None, ac=(seed % 9 == 0), blinds=True)
-                    fs.box(c - 0.70, c + 0.70, 0.0, 0.06, z0 - 0.08, z0, 'lime')          # sill
-                    fs.box(c - 0.70, c + 0.70, 0.0, 0.02, z1, z1 + 0.16, 'lime')          # lintel
+                    fs.op(c - hw, c + hw, z0, z1, 'w66', None, ac=(seed % 9 == 0), blinds=True)
+                    fs.box(c - hw - 0.08, c + hw + 0.08, 0.0, 0.06, z0 - 0.08, z0, 'lime')          # sill
+                    fs.box(c - hw - 0.08, c + hw + 0.08, 0.0, 0.02, z1, z1 + 0.16, 'lime')          # lintel
             build_face(B, fs)
             # parapet and coping above the flat roof
             tr = B('WTHR2_Court_Trim')
@@ -197,19 +212,11 @@ def penthouse(B):
     fs.box(acc, 14.2, 15.2, 0.0, 0.05, zb, zb + 2.2, 'door_dark')
     fs.box(acc, 14.1, 15.3, 0.0, 0.07, zb + 2.2, zb + 2.3, 'frame')
     fe = Face('x', x1, 1, 'PH_E')
-    fe.box(acc, 12.8, 15.2, 0.0, 0.06, zb + 0.9, zb + 2.7, 'frame')
+    fe.box(acc, 10.0, 12.4, 0.0, 0.06, zb + 0.9, zb + 2.7, 'frame')
     for k in range(9):
         z = zb + 0.98 + k * 0.19
-        fe.box(acc, 12.88, 15.12, 0.06, 0.14, z, z + 0.07, 'louver')
-    for (x, y) in ((14.0, 13.2), (15.5, 14.0), (17.0, 14.8)):
-        acc.cyl(x, y, zt + 0.25, 22.4, 0.28, 'galv', 16)
-        acc.cyl(x, y, 22.4, 22.6, 0.40, 'galv', 16, r1=0.18)
-
-
-# Rooftop units of the first pass: lifted onto the new roof (17.5) and moved off the courts and hall well.
-UNIT_MOVES = {'01': (-20.0, 9.0), '02': (-27.0, -20.0), '03': (22.0, 8.5), '04': (12.2, -10.0),
-              '05': (-12.6, 2.0), '06': (-20.0, 17.0), '07': (29.2, -8.0)}
-UNIT_LIFT = 1.15
+        fe.box(acc, 10.08, 12.32, 0.06, 0.14, z, z + 0.07, 'louver')
+    # no stacks on the penthouse: the LiDAR blob is flat at 22.0 (the exhaust fans stand on the ranges, p5b)
 
 
 def apply_world(objs, T):
@@ -227,27 +234,6 @@ def apply_world(objs, T):
         bpy.context.view_layer.update()
 
 
-def move_rooftop_units():
-    moved = 0
-    for k in ['%02d' % i for i in range(1, 11)]:
-        ah = bpy.data.objects.get('WTHR_RooftopAirHandler_' + k)
-        if ah is None:
-            continue
-        group = [o for o in bpy.data.objects if o.name.startswith('WTHR_Rooftop') and
-                 (o.name.endswith('_' + k) or ('_' + k + '.') in o.name)]
-        bb = [ah.matrix_world @ Vector(c) for c in ah.bound_box]
-        cx = sum(v.x for v in bb) / 8.0
-        cy = sum(v.y for v in bb) / 8.0
-        dx = dy = 0.0
-        if k in UNIT_MOVES:
-            t = to_local((UNIT_MOVES[k][0], UNIT_MOVES[k][1], 0.0))
-            dx, dy = t[0] - cx, t[1] - cy
-        T = Matrix.Translation((dx, dy, UNIT_LIFT))
-        apply_world(group, T)
-        moved += len(group)
-    log('rooftop objects moved:', moved)
-
-
 def build_roof(B):
     cornice(B)
     tile_roof(B)
@@ -255,3 +241,4 @@ def build_roof(B):
     court_walls(B)
     monitor(B)
     penthouse(B)
+    roof_equipment(B)

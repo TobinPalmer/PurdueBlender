@@ -12,11 +12,27 @@
     ],
     "checked_revision": "baseline"
   },
-  "phase": "in_review",
+  "phase": "building",
   "current_revision": "r01",
   "current_asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
-  "reviews": [],
-  "best_score": 0.0,
+  "reviews": [
+    {
+      "review": "review_r01",
+      "revision": "r01",
+      "asset_sha256": "d403c2ca0d69d88a21b8f9228255b28947a4f2c899e916310119d6557a25e23e",
+      "score": 7.6,
+      "interior_score": null,
+      "accepted": false,
+      "interior_accepted": null,
+      "gates_passed": false,
+      "failed_gates": ["reference_coverage", "no_unresolved_material_discrepancy"],
+      "type": "primary",
+      "reviewer_conversation_id": "11ecfda2-0ddb-477c-95cf-460027ad825c",
+      "result": "audit/lawson_hall/second_pass/review_r01/result.json",
+      "note": "Final (reviewer finish message 02:33Z): 7.60 exact 38/5 (windows 1.90, signature 2.05, proportions 1.85, materials 1.00, consistency 0.80), valid, SHA re-checked at finish; interior presence complete with caveats (unscored)."
+    }
+  ],
+  "best_score": 7.6,
   "best_interior_score": null,
   "accepted": false,
   "confirmed": false,
@@ -26,6 +42,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r01 saved 14:57Z (584 objects, fresh-open clean, cache copy r01_d403c2ca0d69.blend); official set + matched/close-up comparisons in r01/. r01 committed bc77025d. Primary review r01 running: reviewer conversation 11ecfda2-0ddb-477c-95cf-460027ad825c (spawned 16:42Z), folder review_r01/. Split research mode (brief 1.7) since 17:39Z: research lead 2c681fc3-bdbb-4c65-9d2b-57bbc6b138dc owns the dossier, sources/ and reference_index.json; RESEARCH REQUEST 1-7 sent 17:45Z, answered in research commit 0337e88c. r02 builders committed ed8a508f (facade heights/bays from facade_schedule.md at 0337e88c). 22:10Z server restart: r01 reviewer resumed by message 22:35Z (its partial folder was snapshotted by the coordinator in 4b09e4e5); r02 builder diagnostic (express lane, tools/lwsn_diag_r02.py) ran without exceptions (29 objects, no below-grade or zero-area faces); official r02 chain (build to cache r02_build.blend + fresh-open + keep + 13 views + matched) queued 22:37Z. The official asset stays r01 until the r01 review reports.",
-  "updated_at": "2026-12-07T22:40:00Z"
+  "notes": "02:40Z: r01 primary review final 7.60 (not accepted; failed gates reference_coverage, no_unresolved_material_discrepancy). Builder edit 02:38Z: remove the 2 scene lights outside the asset (LWSN_Sun, LWSN_Sky_Fill; review_r01 finding 12). UNPAUSED 02:21Z: r03 chain re-queued (task-1419, log cache/lawson_hall/scratch/r03_chain.log); RR-PENDING 8 sent to the coordinator. Earlier: PAUSED 01:24Z (coordinator pause on user request). Resume point: re-queue the r03 build/render chain (command in HANDOFF.md, 'Paused 2026-12-08 01:24Z'). r03 builders committed e998f566 (slab cuts for the north plates and the terrace z-fight, viewport-unhide pass for the z -0.345 objects, tower terrace door, Commons transoms at the research rows, overrun coping, 4 crickets, paver fan); py_compile and the express diag (cache/lawson_hall/scratch/diag_r03.json) are clean. The r03 build has NOT run (queued 00:39Z and lost to the 00:53Z restart; re-queued 01:05Z and dequeued at 01:22Z before it started). r02 (cache r02_2bdcb617ee5e.blend) was built but never reviewed; r03 supersedes it. The official asset stays r01 until the r01 reviewer finishes (its rule 11 re-checks the SHA). RESEARCH REQUEST 8 (sent ~00:37Z) has no reply yet; the next request number is 9.",
+  "updated_at": "2026-12-08T02:40:00Z"
 }

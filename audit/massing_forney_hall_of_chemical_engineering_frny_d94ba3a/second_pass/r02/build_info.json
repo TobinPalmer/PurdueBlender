@@ -1,0 +1,27 @@
+{
+ "revision": "r02",
+ "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "0e37e9837da717f0706d3d85c9e1763e9a1b8994a6a1d7852d6b5206cd09cec5",
+ "size_bytes": 1880356,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_forney_hall_of_chemical_engineering_frny_d94ba3a\\assets\\r02_0e37e9837da7.blend",
+ "base_asset_sha256": "24d28f5617a7b9a9604812a49f7c9e855d75257ac4832ea44d7e8eed6d51b216",
+ "builder": "modular/buildings/second_pass/build_massing_forney_hall_of_chemical_engineering_frny_d94ba3a_second_pass_r02.py",
+ "builder_sha256": "a75f9c4b2058879b7192b616c7fa22e6f9bb9b2a4f93e466e1d6c85d6839c851",
+ "built_at": "2026-12-07T23:31:54+00:00",
+ "fresh_open_check_method": "chain.py step 2: wm.open_mainfile(asset) from disk after the build save, then fresh_open_check.py (same session, one run_blender slot)",
+ "fresh_open_check_status": "ok",
+ "chain_steps": {
+  "build": {
+   "status": "ok",
+   "seconds": 6.8
+  },
+  "fresh_open_check": {
+   "status": "ok",
+   "seconds": 0.4
+  },
+  "render_extra": {
+   "status": "ok",
+   "seconds": 685.5
+  }
+ }
+}

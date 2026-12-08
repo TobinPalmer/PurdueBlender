@@ -9,6 +9,7 @@ DELETE_PREFIXES = (
     'WTHR_WindowStoneHeadSill', 'WTHR_WindowGlass', 'WTHR_WindowSash', 'WTHR_WindowMullion',
     'WTHR_StonePilaster', 'WTHR_PilasterBase', 'WTHR_PilasterCapital', 'WTHR_MainEntry_',
     'WTHR_Chemistry', 'WTHR_EngravedName_', 'WTHR_CopperCornice', 'WTHR_CorniceMolding', 'WTHR_RoofDeck',
+    'WTHR_Rooftop',   # first-pass air handlers, louvers, lids and fan cowls: no LiDAR/aerial support (C7, p5b)
 )
 # first-pass objects that are handled without a Builder accumulator (moved, re-placed or relabelled)
 HANDLED_SUBSTR = ('Rooftop', 'Molecular', 'CafeLabel', 'CubbyNumber', 'DisplayTitle', 'DisplaySubtitle',
@@ -169,11 +170,13 @@ def main():
     deleted = delete_first_pass_shell(coll, root)
     B = Builder(coll, root)
     steps = [('exterior faces', lambda: build_exterior_faces(B)), ('pavilion', lambda: build_pavilion(B)),
-             ('roof and courts', lambda: build_roof(B)), ('rooftop units', move_rooftop_units),
+             ('roof and courts', lambda: build_roof(B)),
              ('slabs', lambda: build_slabs(B)), ('stairs and cores', lambda: build_stairs_and_cores(B)),
              ('partitions', lambda: build_partitions(B)), ('lobby', lambda: build_lobby(B)),
              ('WTHR 200', lambda: build_hall200(B)), ('room 120', lambda: build_room120(B)),
-             ('Leighty Commons', lambda: build_commons(B)), ('labs', lambda: build_labs(B)),
+             ('Leighty Commons', lambda: build_commons(B)), ('281 lounge', lambda: build_commons_west(B)),
+             ('Mellon Library', lambda: build_mellon_library(B)),
+             ('labs', lambda: build_labs(B)),
              ('ceilings and lights', lambda: build_ceilings_and_lights(B)),
              ('corridor trim', lambda: build_corridor_trim(B)), ('flush', B.flush),
              ('commons fonts', relocate_commons_fonts), ('sculpture', hang_sculpture),

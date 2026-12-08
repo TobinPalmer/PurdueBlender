@@ -26,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "New r01 builder written; express-lane dry run at 14:23 passed without saving (r01/diag_build.json: 33 meshes, 116 wall cutters). Baseline (fresh-open, 13 views, cutaways) and the r01 build/fresh-open/views/cutaways are queued as one 8-step main-queue chain (baseline_next30/chain_spec.json). RESEARCH REQUEST 1 pending.",
-  "updated_at": "2026-12-07T14:25:00-05:00"
+  "notes": "r01 builder adopts research answers 1-4 plus modeler fixes (louvers, bronze header, N7 sign, A3 E portal top 5.38 + back wall, arch slip sill, pale blinds behind glass c1b6f470); express dry run 22:11 EST exit 0 (42 meshes, 34856 faces, bounds unchanged). Main lane: Job A r01 chain and Job B baseline views still queued (position 7 of 30 at 22:14 EST). Details: HANDOFF.md.",
+  "updated_at": "2026-12-07T22:16:00-05:00"
 }

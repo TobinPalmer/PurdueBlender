@@ -28,6 +28,11 @@ def opt(name, default):
 
 SETS = opt("--sets", "interior,cut,glaze,match").split(",")
 ONLY = [v for v in opt("--views", "").split(",") if v]
+# r04: a views_override.txt beside out_dir (one comma-separated line) replaces --views, so a job that is already
+# waiting in the Blender queue (its command line fixed) can render views added after it was queued
+_OV = os.path.join(os.path.dirname(OUT.rstrip("\\/")), "views_override.txt")
+if os.path.exists(_OV):
+    ONLY = [v.strip() for v in open(_OV, encoding="utf-8").read().split(",") if v.strip()]
 SCALE = float(opt("--scale", "1.0"))
 SAMPLES = opt("--samples", None)
 COLL = "Asset_mechanical_engineering"
@@ -62,11 +67,19 @@ IV = [
     ("int_bar_elev_f1", uv(40.0, 9.6, 5.1), uv(58.0, 10.4, 4.6), 20),
     ("int_bar_corridor_f2", uv(4.0, 10.15, 9.5), uv(60.0, 10.15, 9.3), 24),
     ("int_1929_shop", uv(39.4, 26.3, 2.9), uv(46.5, 55.0, 1.6), 18),
-    ("int_1942_hall", uv(68.6, 43.4, 1.95), uv(60.0, 43.4, 3.0), 18),
+    ("int_1942_hall", uv(68.6, 41.3, 1.95), uv(60.0, 41.3, 3.0), 18),   # r04: hall re-centred on the v 41.3 entrance
     ("int_g1_lab1164", uv(-5.0, 5.7, 3.0), uv(-20.0, 5.7, 3.5), 18),
     ("int_g3_f1", gf(2.0, 2.0, 1.8), gf(30.0, 2.0, 1.8), 20),
     ("int_g3_f3_lab", gf(3.0, 15.0, 14.2), gf(30.0, 5.0, 13.5), 18),
     ("int_east_f1", uv(0.0, 46.0, 1.8), uv(20.0, 48.0, 2.0), 18),
+    # r04 corridor features (poses near the photo viewpoints, estimates): I38 history wall (bar G), I40 donor wall
+    # (bar F1), I32 room 1057, I28 1929 F1 corridor, I31 pod 1034, I35 1929 G corridor
+    ("int_bar_history_wall_g", uv(36.0, 9.6, 1.65), uv(16.0, 11.0, 1.9), 18),
+    ("int_bar_f1_donor", uv(59.4, 9.3, 5.05), uv(50.0, 13.8, 4.7), 18),   # REQ 12g: I40 camera near u 58.5
+    ("int_bar_1057_collab", uv(57.4, 8.3, 5.05), uv(57.4, 0.5, 4.8), 16),
+    ("int_1929_f1_corridor", uv(47.2, 40.9, 6.55), uv(38.7, 55.6, 6.35), 17),   # I28: axis ~30 deg left of centre
+    ("int_1929_pod_1034", uv(44.05, 35.0, 6.5), uv(44.05, 43.0, 6.0), 16),
+    ("int_1929_g_corridor", uv(37.2, 50.0, 2.8), uv(37.6, 30.0, 2.6), 18),
 ]
 GV = [
     ("glz_gw_mall", uv(-12.2, -9.0, 1.7), uv(-12.2, 2.3, 6.0), 28),
@@ -83,6 +96,8 @@ MV = [
     ("match_m13_aerial", uv(48.0, -62.0, 78.0), uv(30.0, 26.0, 0.0), 30, (1600, 1100), "ext"),
     ("match_i14_atrium", uv(-10.5, 17.6, 9.5), uv(7.1, 35.8, 9.0), 20, (1280, 1024), "int"),
     ("match_i15_classroom", uv(14.5, 23.0, 3.2), uv(21.0, 38.0, 2.0), 16, (1280, 800), "int"),
+    ("match_i25_clock", uv(4.8, 26.4, 9.2), uv(7.24, 35.66, 8.93), 67, (900, 1350), "int"),
+    ("match_i27_portal_stair", uv(55.2, 9.6, 5.1), uv(53.6, 0.5, 5.0), 22, (1280, 960), "int"),
 ]
 C_UV = uv(14.5, 33.5)
 # cutaways: (name, plane point, plane normal (removed side), camera direction, ortho scale, (w, h), centre)
@@ -106,6 +121,7 @@ def setup():
         sc.collection.children.link(coll)
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
+    sc.render.use_persistent_data = True   # r04: keep the synced scene between the many camera-only renders
     sc.cycles.use_denoising = True
     try:
         sc.cycles.denoiser = "OPENIMAGEDENOISE"

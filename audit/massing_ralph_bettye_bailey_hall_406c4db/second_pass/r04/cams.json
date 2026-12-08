@@ -1,0 +1,151 @@
+{
+ "collection": "Asset_massing_ralph_bettye_bailey_hall_406c4db",
+ "samples": 16,
+ "width": 1000,
+ "note": "Camera stations from research viewpoint_log.json (estimated, not GPS) except P1 and P7. r04: P1 lens 31.8 mm from its EXIF (SM-S901U, 23 mm equiv x DigitalZoomRatio 1.33, 36 mm horizontal fit) and a 4-coping-corner + south-top-edge solve with the lens and eye height fixed (rms 8.6 px, cache tmp/camsolve2.py); P7 from the scale of the BAILEY HALL letters (about 85 percent of the frame width at the top edge), looking slightly down. Other pitches and lenses are modeller framing estimates. Extra views (W_ENTRANCE, N_CW, S_CANOPY, E_FACE, SE_OBLIQUE) have no single reference photo.",
+ "cams": [
+  {
+   "id": "P1",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+   "loc": [
+    -46.31,
+    -19.68,
+    1.65
+   ],
+   "heading": 63.68,
+   "pitch": 2.92,
+   "lens": 31.8,
+   "aspect": 1.3333
+  },
+  {
+   "id": "P2",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P2_archives_nw_oblique_2016.jpg",
+   "loc": [
+    -30.0,
+    28.0,
+    1.65
+   ],
+   "heading": 138,
+   "pitch": 4,
+   "lens": 24,
+   "aspect": 1.8047
+  },
+  {
+   "id": "P4",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+   "loc": [
+    -2.4,
+    38.0,
+    1.65
+   ],
+   "heading": 180,
+   "pitch": 6,
+   "lens": 25,
+   "aspect": 1.7348
+  },
+  {
+   "id": "P5",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P5_purdue_news_2014_ne_oblique.jpg",
+   "loc": [
+    14.0,
+    27.0,
+    1.55
+   ],
+   "heading": 225,
+   "pitch": 12,
+   "lens": 22,
+   "aspect": 1.5023
+  },
+  {
+   "id": "P7",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
+   "loc": [
+    4.65,
+    22.5,
+    1.6
+   ],
+   "heading": 180,
+   "pitch": -6,
+   "lens": 29,
+   "aspect": 1.5868
+  },
+  {
+   "id": "P8",
+   "ref": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P8_purdue_news_2014_dedication_detail.jpg",
+   "loc": [
+    -16.0,
+    9.0,
+    1.5
+   ],
+   "heading": 75,
+   "pitch": 18,
+   "lens": 26,
+   "aspect": 1.2623
+  },
+  {
+   "id": "W_ENTRANCE",
+   "ref": "",
+   "loc": [
+    -24.0,
+    8.0,
+    1.65
+   ],
+   "heading": 90,
+   "pitch": 9,
+   "lens": 30,
+   "aspect": 1.5
+  },
+  {
+   "id": "N_CW",
+   "ref": "",
+   "loc": [
+    -1.4,
+    27.0,
+    1.65
+   ],
+   "heading": 180,
+   "pitch": 12,
+   "lens": 26,
+   "aspect": 1.5
+  },
+  {
+   "id": "S_CANOPY",
+   "ref": "",
+   "loc": [
+    1.0,
+    -33.0,
+    1.65
+   ],
+   "heading": 0,
+   "pitch": 6,
+   "lens": 26,
+   "aspect": 1.5
+  },
+  {
+   "id": "E_FACE",
+   "ref": "",
+   "loc": [
+    32.0,
+    -2.0,
+    1.65
+   ],
+   "heading": 255,
+   "pitch": 4,
+   "lens": 24,
+   "aspect": 1.5
+  },
+  {
+   "id": "SE_OBLIQUE",
+   "ref": "",
+   "loc": [
+    30.0,
+    -34.0,
+    1.65
+   ],
+   "heading": 315,
+   "pitch": 5,
+   "lens": 24,
+   "aspect": 1.5
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# same, r01 render
+Ewall_upper    n=21835  photo med (85, 73, 70) cv 0.14 | render med (94, 76, 71) cv 0.04 | lin ratio p/r (0.812, 0.922, 0.972)
+Ewall_slotband n= 2750  photo med (72, 59, 51) cv 0.30 | render med (95, 76, 70) cv 0.04 | lin ratio p/r (0.566, 0.605, 0.541)
+Nwall_upper    n=16335  photo med (42, 34, 27) cv 0.12 | render med (73, 58, 55) cv 0.06 | lin ratio p/r (0.348, 0.378, 0.287)
+berm_E_sunlit  n= 2800  photo med (231, 215, 206) cv 0.14 | render med (210, 172, 151) cv 0.04 | lin ratio p/r (1.24, 1.647, 1.994)
+berm_SE_toe    n=11200  photo med (164, 145, 116) cv 0.44 | render med (194, 155, 133) cv 0.35 | lin ratio p/r (0.688, 0.864, 0.751)
+berm_hipmid    n=15750  photo med (218, 179, 155) cv 0.21 | render med (178, 149, 130) cv 0.11 | lin ratio p/r (1.575, 1.5, 1.468)
+roof_coping    n= 1650  photo med (234, 238, 246) cv 0.38 | render med (158, 170, 182) cv 0.28 | lin ratio p/r (2.406, 2.127, 1.97)
+E-face dark vertical dips (y, depth): -7.19(-14.4), -5.98(-4.2), -5.05(-1.5), -3.50(-2.2), -2.72(-3.1), 0.57(-1.6), 0.65(-1.6), 0.92(-1.5), 1.53(-1.7), 2.39(-1.9), 3.41(-1.6), 4.31(-1.9)
+px of y=-7.5/0/4.7 at z=3.7: (393, 574) (580, 488) (822, 367)

@@ -18,7 +18,7 @@ BAND2 = (4.26, 0.18)
 EAVE = 5.14                      # gable eave band 4.98-5.14 = beam caps
 APEX = 7.68                      # gable apex (coping top ~7.88)
 RIDGE = 7.50
-ROOF_EAVE = 5.20
+ROOF_EAVE = 5.28                 # slate top at the eave edge: the 0.14 slab edge sits on the beam cap
 BEAM = (4.0, 5.0)                # south / north / west limestone beams
 BEAM_D = 0.45
 SOFFIT = 4.25
@@ -121,17 +121,29 @@ def build(A, L, K):
     K.box(A, 'PorteSoffit', rectp(PXW + BEAM_D, PY0 + BEAM_D, PXE - PW, PY1 - BEAM_D), SOFFIT, SOFFIT + 0.06,
           'soffit')
     # ---- roof and the two coped gables
-    L.gable_roof(A, 'Porte', (PXE - 0.3, PYC), (PXW + 0.1, PYC), HALF, ROOF_EAVE, RIDGE, ov_side=0.15)
+    # r03: SHIEL-EXT (2024) shows the slate starting on top of the beam caps with no drip edge past
+    # the cap face (r02 hung a 0.10 m slate overhang over the caps). ov_side 0 puts the slab edge
+    # 0.05 behind the cap face at z 5.14-5.28 (LiDAR eave 5.3-5.5).
+    L.gable_roof(A, 'Porte', (PXE - 0.3, PYC), (PXW + 0.1, PYC), HALF, ROOF_EAVE, RIDGE, ov_side=0.0)
     L.gable_wall(A, 'PorteE', (PXE, PY0), (PXE, PY1), LINTEL[1], EAVE, APEX, thick=PW,
-                 bands=(BAND2, (4.98, 0.16)))
+                 bands=(BAND2, (4.98, 0.16), (6.18, 0.17)))
+    # r03: the (6.18, 0.17) course is the limestone band across the east gable triangle: DD33 (2012,
+    # face-on) column profile at the gable's left third gives band rows 166-190 px against the eave
+    # band top (334 px = 5.14) and the coping apex (-47 px = 7.88), i.e. 139 px/m -> z 6.18-6.35
+    # (+-0.08); FLICKR-52518027190 (2022) shows the same band after the 2020 renovation.
     L.gable_wall(A, 'PorteW', (PXW, PY1), (PXW, PY0), BEAM[1], EAVE, APEX, thick=BEAM_D)
     # ---- lettering (2020+: black raised caps on the east gable and the south beam).
     # MARR-EXT-02 (fitted camera): east lettering spans y ~12.38-16.60, caps ~0.33 m, centre z ~3.6;
-    # south lettering spans x ~35.0-39.6 (centre 37.3), condensed caps ~0.28 m, centre z ~4.42.
+    # south lettering centre x 37.3, z ~4.42. r03: SHIEL-EXT 2024 (shiel_ext_2024.jpg) shows clear gaps to
+    # both lanterns: text span / lantern spacing = 273 / 324 px = 0.84 -> span ~4.15 m between the
+    # lanterns at 34.8 / 39.75 (r02 size 0.49 spanned 34.99-39.64 and touched the lantern bodies);
+    # caps ~6% of the span (16.5 / 273 px) -> ~0.25 m, so the 0.8 vertical squash is kept. The photo gaps
+    # are equal (18 / 19 px), so the text is centred on the lantern midpoint 37.275 (r02 mesh centre sat
+    # 0.015 m east of the text origin: inspect_copy x 270.79-275.44 = local 34.99-39.64).
     L.text_mesh(A, 'PorteE_Letters', 'UNION CLUB HOTEL', (PXE + 0.012, PYC, 3.60), (90, 0, 90),
                 size=0.45, extrude=0.012, mat='metal', bold=0.014)
-    o = L.text_mesh(A, 'PorteS_Letters', 'UNION CLUB HOTEL', (37.3, PY0 - 0.012, 4.42), (90, 0, 0),
-                    size=0.49, extrude=0.012, mat='metal', bold=0.012)
+    o = L.text_mesh(A, 'PorteS_Letters', 'UNION CLUB HOTEL', (37.26, PY0 - 0.012, 4.42), (90, 0, 0),
+                    size=0.435, extrude=0.012, mat='metal', bold=0.012)
     zscale(o, 4.42, 0.8)
     # ---- slim box lanterns on the south beam fascia at both ends of the lettering (z ~4.16-4.63)
     rod = bmesh.new()

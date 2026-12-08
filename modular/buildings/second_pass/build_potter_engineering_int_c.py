@@ -6,7 +6,7 @@ Malott Commons, room 141 POTR lab with 12 workstations and a meeting table). Run
 from build_potter_engineering_lib import Frame, box, bucket, quad_up
 from build_potter_engineering_ext_a import ZB, Z1, Z2, Z3, WALL
 from build_potter_engineering_int_b import WALLS, hits_wall, inside
-from build_potter_engineering_int_a import plates
+from build_potter_engineering_int_a import CEIL_H, plates
 
 WOOD, DARK, MGREY = "POTR_SP_Interior_Wood", "POTR_SP_Interior_Furniture_Dark", "POTR_SP_Interior_Metal_Grey"
 TOP, CAB, MON = "POTR_SP_Interior_LabTop_Black", "POTR_SP_Interior_Cabinet", "POTR_SP_Interior_Monitor"
@@ -16,6 +16,7 @@ EQUIP = "POTR_SP_Interior_AHU"
 # r03 materials (interior_layout.md: smartlab_potr141 sheet; casework colours from the study2016 lab photos)
 TAN, PEG, WB = "POTR_SP_Interior_Carpet_TanTile", "POTR_SP_Interior_Pegboard", "POTR_SP_Interior_Whiteboard"
 BLUE, CUB, WATER, NET = "POTR_SP_Interior_Metal_Blue", "POTR_SP_Interior_Cubicle_Fabric", "POTR_SP_Interior_Water", "POTR_SP_Interior_Net"
+LINER, POOLF = "POTR_SP_Interior_Pool_Liner", "POTR_SP_Interior_Pool_Frame"
 REDCAB = "POTR_SP_Interior_Cabinet_RedOrange"
 
 
@@ -91,7 +92,7 @@ F1_PIERS = {"E": ((58.3, 2.67, 0, 1), [0.25 + i * (_LE - 0.5) / 15 for i in rang
             "W": ((8.7, 19.15, 0, -1), [0.42, 3.61, 6.88, 10.15, 13.41, 16.76, 19.94, 23.52], {5})}
 UPPER = {("F2", "E"): "office", ("F2", "N"): "office", ("F2", "W"): "lab",
          ("F3", "S"): "office", ("F3", "E"): "office", ("F3", "N"): "lab", ("F3", "W"): "office"}
-SKIP = {"F2": [(31.4, 42.5, 48.1, 51.8)], "F3": [], "F1": []}  # K.S. Fu Room furnished separately
+SKIP = {"F2": [(31.7, 41.55, 48.45, 51.8)], "F3": [], "F1": []}  # K.S. Fu Room furnished separately (r03c outline)
 
 
 def ok(lv, r, extra=()):
@@ -148,8 +149,8 @@ def ks_fu_room():
     """K.S. Fu Room 234 (F2): 50 chairs at tables facing a projection screen on the west wall [E seats 50; Est layout]."""
     a = bucket("POTR_SP_Interior_F2_KSFu_Room234", "Est")
     z = Z2
-    box(a, 31.58, 44.4, z + 0.95, 31.62, 49.6, z + 2.55, SCR)
-    box(a, 31.58, 44.3, z + 2.55, 31.68, 49.7, z + 2.62, DARK)
+    box(a, 31.88, 44.4, z + 0.95, 31.92, 49.6, z + 2.55, SCR)  # r03c: west wall x 31.8 (face 31.875)
+    box(a, 31.88, 44.3, z + 2.55, 31.98, 49.7, z + 2.62, DARK)
     box(a, 32.4, 43.1, z, 33.0, 43.6, z + 1.1, WOOD)  # lectern
     for xr in (34.2, 35.9, 37.6, 39.3, 41.0):
         box(a, xr - 0.78, 43.05, z + 0.71, xr - 0.33, 50.75, z + 0.74, WOOD)
@@ -223,52 +224,79 @@ def workbench(a, x0, y0, x1, y1, z, back):
             xb += 0.18
 
 
-def robot_pool(a, px0, py0, px1, py1, z):
-    """r03: netted indoor aquatic robot pool [E: smartlab_potr141 sheet; Est: 0.9 m tank, net to 2.6 m, size, position]."""
-    for (x0, y0, x1, y1) in ((px0, py0, px1, py0 + 0.1), (px0, py1 - 0.1, px1, py1),
-                             (px0, py0 + 0.1, px0 + 0.1, py1 - 0.1), (px1 - 0.1, py0 + 0.1, px1, py1 - 0.1)):
-        box(a, x0, y0, z, x1, y1, z + 0.9, BLUE)
-    quad_up(a, px0 + 0.1, py0 + 0.1, px1 - 0.1, py1 - 0.1, z + 0.75, WATER)
-    zt, zn = z + 0.9, z + 2.6
-    mx, my = (px0 + px1) / 2, (py0 + py1) / 2
-    for (x, y) in ((px0, py0), (px1 - 0.05, py0), (px0, py1 - 0.05), (px1 - 0.05, py1 - 0.05),
-                   (mx - 0.025, py0), (mx - 0.025, py1 - 0.05), (px0, my - 0.025), (px1 - 0.05, my - 0.025)):
-        box(a, x, y, zt, x + 0.05, y + 0.05, zn, MGREY)
-    box(a, px0, py0, zn, px1, py0 + 0.05, zn + 0.04, MGREY)
-    box(a, px0, py1 - 0.05, zn, px1, py1, zn + 0.04, MGREY)
-    box(a, px0, py0 + 0.05, zn, px0 + 0.05, py1 - 0.05, zn + 0.04, MGREY)
-    box(a, px1 - 0.05, py0 + 0.05, zn, px1, py1 - 0.05, zn + 0.04, MGREY)
-    for k in range(1, 100):  # vertical net strings every 0.2 m (skipping the mid posts)
-        x = px0 + 0.2 * k
-        if x > px1 - 0.1:
-            break
-        if abs(x - mx) > 0.06:
-            box(a, x - 0.006, py0 + 0.019, zt, x + 0.006, py0 + 0.031, zn, NET)
-            box(a, x - 0.006, py1 - 0.031, zt, x + 0.006, py1 - 0.019, zn, NET)
-    for k in range(1, 100):
-        y = py0 + 0.2 * k
-        if y > py1 - 0.1:
-            break
-        if abs(y - my) > 0.06:
-            box(a, px0 + 0.019, y - 0.006, zt, px0 + 0.031, y + 0.006, zn, NET)
-            box(a, px1 - 0.031, y - 0.006, zt, px1 - 0.019, y + 0.006, zn, NET)
-    for k in range(1, 5):  # horizontal strings, just outside the verticals
-        h = zt + 0.34 * k
-        box(a, px0 + 0.05, py0 + 0.005, h, px1 - 0.05, py0 + 0.017, h + 0.012, NET)
-        box(a, px0 + 0.05, py1 - 0.017, h, px1 - 0.05, py1 - 0.005, h + 0.012, NET)
-        box(a, px0 + 0.005, py0 + 0.05, h, px0 + 0.017, py1 - 0.05, h + 0.012, NET)
-        box(a, px1 - 0.017, py0 + 0.05, h, px1 - 0.005, py1 - 0.05, h + 0.012, NET)
+def robot_pool(a, px0, py0, px1, py1, z, h=0.84):
+    """r03: Intex rectangular frame pool for aquatic robots, 3.0 x 2.0 x 0.84 m [E: size, SMART Lab facilities page
+    (research answer RA8 e, commit a659c95d); look, smartlab_potr141 sheet photo: grey-white tube frame and legs,
+    light blue printed liner, no net; Est: position, water level]. Not netted: the net in the photo is the arena."""
+    t = 0.03
+    for (x0, y0, x1, y1, ix, iy) in ((px0, py0, px1, py0 + t, 0, 1), (px0, py1 - t, px1, py1, 0, -1),
+                                     (px0, py0 + t, px0 + t, py1 - t, 1, 0), (px1 - t, py0 + t, px1, py1 - t, -1, 0)):
+        box(a, x0, y0, z, x1, y1, z + h - 0.04, POOLF,
+            lambda nn, ix=ix, iy=iy: LINER if nn.x * ix + nn.y * iy > 0.9 else None)
+    quad_up(a, px0 + t, py0 + t, px1 - t, py1 - t, z + h - 0.16, WATER)
+    r, zr = 0.025, z + h - 0.05  # top rail tubes around the rim, just outside the liner
+    box(a, px0 - r, py0 - r, zr, px1 + r, py0 + r, z + h, POOLF)
+    box(a, px0 - r, py1 - r, zr, px1 + r, py1 + r, z + h, POOLF)
+    box(a, px0 - r, py0 + r - 0.005, zr, px0 + r, py1 - r + 0.005, z + h, POOLF)
+    box(a, px1 - r, py0 + r - 0.005, zr, px1 + r, py1 - r + 0.005, z + h, POOLF)
+    for (x0, y0, x1, y1, ox, oy) in ((px0, py0, px1, py0, 0, -1), (px1, py0, px1, py1, 1, 0),
+                                     (px1, py1, px0, py1, 0, 1), (px0, py1, px0, py0, -1, 0)):
+        n = max(2, round((abs(x1 - x0) + abs(y1 - y0)) / 0.75))  # legs every ~0.75 m, each corner once
+        for k in range(n):
+            x, y = x0 + (x1 - x0) * k / n + ox * 0.03, y0 + (y1 - y0) * k / n + oy * 0.03
+            box(a, x - 0.02, y - 0.02, z, x + 0.02, y + 0.02, z + h - 0.02, POOLF)
+
+
+def netted_arena(a, x0, y0, x1, y1, z, h=2.5, step=0.125, open_w=False):
+    """r03: safety-netted drone/robot arena, 2.5 m high [E: SMART Lab facilities page (RA8 e) gives 5.0 x 3.5 x 2.5 m;
+    black floor-to-ceiling netting beside the pool in the smartlab_potr141 sheet photo; Est: footprint, dark frame,
+    mesh drawn as 12 mm strings every ~0.125 m on the sides and the roof]. open_w: no net on the west side (the arena
+    backs onto the room wall, RA10 c)."""
+    zt, s = z + h, 0.006
+    mx = (x0 + x1) / 2
+    for (x, y) in ((x0, y0), (x1 - 0.05, y0), (x0, y1 - 0.05), (x1 - 0.05, y1 - 0.05), (mx - 0.025, y0),
+                   (mx - 0.025, y1 - 0.05), (x0, (y0 + y1) / 2 - 0.025), (x1 - 0.05, (y0 + y1) / 2 - 0.025)):
+        box(a, x, y, z, x + 0.05, y + 0.05, zt - 0.05, DARK)
+    box(a, x0, y0, zt - 0.05, x1, y0 + 0.05, zt, DARK)
+    box(a, x0, y1 - 0.05, zt - 0.05, x1, y1, zt, DARK)
+    box(a, x0, y0 + 0.05, zt - 0.05, x0 + 0.05, y1 - 0.05, zt, DARK)
+    box(a, x1 - 0.05, y0 + 0.05, zt - 0.05, x1, y1 - 0.05, zt, DARK)
+    nx, ny, nz = round((x1 - x0) / step), round((y1 - y0) / step), round(h / step)
+    for k in range(1, nx):  # strings running N-S/vertical at each x: south and north sides, roof
+        x = x0 + (x1 - x0) * k / nx
+        if abs(x - mx) > 0.04:
+            box(a, x - s, y0 + 0.019, z + 0.01, x + s, y0 + 0.031, zt - 0.04, NET)
+            box(a, x - s, y1 - 0.031, z + 0.01, x + s, y1 - 0.019, zt - 0.04, NET)
+        box(a, x - s, y0 + 0.04, zt - 0.031, x + s, y1 - 0.04, zt - 0.019, NET)
+    for k in range(1, ny):  # at each y: west and east sides, roof (just below the N-S roof strings)
+        y = y0 + (y1 - y0) * k / ny
+        if abs(y - (y0 + y1) / 2) > 0.04:
+            if not open_w:
+                box(a, x0 + 0.019, y - s, z + 0.01, x0 + 0.031, y + s, zt - 0.04, NET)
+            box(a, x1 - 0.031, y - s, z + 0.01, x1 - 0.019, y + s, zt - 0.04, NET)
+        box(a, x0 + 0.04, y - s, zt - 0.045, x1 - 0.04, y + s, zt - 0.033, NET)
+    for k in range(1, nz):  # horizontal strings, just outside the verticals
+        hh = z + h * k / nz
+        box(a, x0 + 0.04, y0 + 0.005, hh - s, x1 - 0.04, y0 + 0.017, hh + s, NET)
+        box(a, x0 + 0.04, y1 - 0.017, hh - s, x1 - 0.04, y1 - 0.005, hh + s, NET)
+        if not open_w:
+            box(a, x0 + 0.005, y0 + 0.04, hh - s, x0 + 0.017, y1 - 0.04, hh + s, NET)
+        box(a, x1 - 0.017, y0 + 0.04, hh - s, x1 - 0.005, y1 - 0.04, hh + s, NET)
 
 
 def room_141_lab():
     """Room 141 SMART lab (F1) after the smartlab_potr141 interior sheet [E: tan carpet tile, metal workbenches with
-    pegboard and bin racks, 3D-printer table, grey cubicles, whiteboard, netted robot pool; Est: layout and sizes].
+    pegboard and bin racks, 3D-printer table, grey cubicles, whiteboard, robot pool beside a netted arena; Est: layout
+    and sizes; pool and arena sizes from the SMART Lab facilities page (RA8 e); r03: arena in the NW corner with the
+    pool beside it (RA10 c, commit b724f5c8)].
     12 workstations: 6 at two long desks under the west window triplets + 6 cubicles."""
     a = bucket("POTR_SP_Interior_F1_Room141_POTR_Lab", "Est")
     z = Z1
     carpet = bucket("POTR_SP_Interior_F1_Room141_Carpet", "E")
-    for (x0, y0, x1, y1) in ((9.21, 22.59, 30.92, 33.52), (9.21, 33.52, 13.32, 37.42), (13.32, 33.52, 15.42, 33.92),
-                             (18.38, 33.52, 30.92, 40.02)):
+    # r03: room outline after the NW core re-trace (stair y 31.95-38.45, north walls y 35.3 / 34.2); r03c: east wall
+    # x 31.4, corridor wall y 39.0
+    for (x0, y0, x1, y1) in ((9.21, 22.59, 31.32, 31.87), (9.21, 31.87, 15.42, 34.12), (9.21, 34.12, 13.32, 35.22),
+                             (18.38, 31.87, 31.32, 38.92)):
         quad_up(carpet, x0, y0, x1, y1, z + 0.004, TAN)
     for (y0d, y1d) in ((23.2, 25.9), (28.1, 30.8)):  # long desks under the two window triplets
         desk(a, 9.35, y0d, 10.05, y1d, z)
@@ -300,9 +328,24 @@ def room_141_lab():
         box(a, px, 22.72, z + 1.3, px + 0.5, 23.22, z + 1.34, DARK)
         box(a, px + 0.1, 22.82, z + 0.8, px + 0.4, 23.12, z + 0.81, MGREY)
     for (y0w, y1w) in ((23.3, 25.7), (26.0, 28.4), (28.7, 31.1)):  # workbenches along the east wall
-        workbench(a, 30.2, y0w, 30.9, y1w, z, "E")
+        workbench(a, 30.6, y0w, 31.3, y1w, z, "E")  # r03c: east wall x 31.4
     workbench(a, 22.6, 30.6, 25.6, 31.5, z, "N")
-    robot_pool(a, 21.6, 35.0, 25.6, 38.2, z)
+    # r03 (RA10 c, commit b724f5c8: smartlab_potr141 sheet photos): the arena fills the NW corner (x 9.25-13.2,
+    # y 30.9-35.15), open to the blank west wall with the pilaster screen inside it and the window desk outside its
+    # south net; the pool sits between the arena's east net and the stair wall, a file cabinet and a whiteboard on
+    # the back wall beyond it [E: arrangement; Est: fitted sizes - arena ~3.95 x 4.25 m vs 5.0 x 3.5 m on the
+    # facilities page (same ~17 m2), pool 2.0 x 3.0 m]. Earlier r03 drafts had them at the east wall (x 24.9-30.8).
+    box(a, 9.17, 31.7, z, 9.47, 32.2, z + CEIL_H, WALL)  # west-wall pilaster [M: plan y 31.7-32.2; Est: depth]
+    box(a, 9.48, 31.45, z + 0.9, 9.49, 32.45, z + 2.2, WB)  # projection screen hung on the pilaster
+    box(a, 9.47, 31.42, z + 2.2, 9.55, 32.48, z + 2.28, DARK)  # screen roller case
+    netted_arena(a, 9.25, 30.9, 13.2, 35.15, z, open_w=True)
+    robot_pool(a, 13.35, 30.25, 15.33, 33.25, z)
+    box(a, 13.6, 33.55, z, 14.05, 34.1, z + 1.33, MGREY)  # file cabinet on the back wall
+    box(a, 14.25, 34.105, z + 0.9, 15.3, 34.125, z + 2.1, WB)  # whiteboard on the back wall
+    box(a, 14.23, 34.1, z + 2.1, 15.32, 34.125, z + 2.13, MGREY)
+    box(a, 14.25, 34.05, z + 0.86, 15.3, 34.125, z + 0.9, MGREY)
+    for (x0w, x1w) in ((21.2, 24.2), (25.0, 28.0)):  # r03: NE part, workbenches on the corridor wall [Est]
+        workbench(a, x0w, 38.2, x1w, 38.88, z, "N")  # r03c: corridor wall y 39.0
     box(a, 17.2, 27.0, z + 0.71, 20.4, 29.0, z + 0.75, WOOD)
     for (lx, ly) in ((17.4, 27.2), (20.2, 27.2), (17.4, 28.8), (20.2, 28.8)):
         box(a, lx - 0.03, ly - 0.03, z, lx + 0.03, ly + 0.03, z + 0.71, MGREY)
@@ -317,7 +360,7 @@ def room_205_spine():
     """Back panel and reagent shelf behind the kept first-pass room 205 vignette (it had no wall behind it)."""
     a = bucket("POTR_SP_Interior_F2_Room205_Lab", "Est")
     box(a, 42.2, 10.2, Z2, 44.5, 10.34, Z2 + 2.3, WALL)
-    for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.8, 6.75), (45.0, 9.3, 48.8, 10.05)):
+    for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.2, 6.75), (45.0, 9.3, 48.2, 10.05)):  # r03c: x <= 48.2
         bench(a, x0, y0, x1, y1, Z2, shelf=True, cab=REDCAB)  # r03: red-orange casework (study2016 room 205 photos)
     for x in (40.0, 41.6, 43.2):
         stool(a, x, 10.85, Z2)

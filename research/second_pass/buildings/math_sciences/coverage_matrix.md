@@ -6,9 +6,9 @@ Source IDs: see `audit/math_sciences/second_pass/reference_index.json`. `●` = 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | West long face (F02–F09 strips, singles, feet, drops, cornice) | ○ | ○ | ○ | ● exact jambs | ● full face 1:1 | – | ● STATS + HIST824 | ○ SW single | **Measured** (plan + LiDAR + 1:1 photo) |
 | East long face (F02–F09 strips, singles, feet, drops, cornice) | ○ | ○ | ○ | ● exact jambs | – | ● full face colour | ● HIST823 | – | **Measured** (plan + LiDAR + modern photo) |
-| Central North face (`y = 14.75`, F02–F10 centered strip pair) | ○ | ● | ○ | ● exact jambs | ● oblique colour | – | – | – | **Measured** (plan + high-res photo) |
-| Side-zone North end faces (`y = 13.35`, F02–F09 single columns) | ○ | ● | ○ | ● exact jambs | ● W end colour | ○ NE corner | – | – | **Measured** (plan + W photo) |
-| Central South face (`y = -28.40`, F02–F10 centered strip pair) | ○ | ● | ● south lean | ● exact jambs | – | – | ● HIST823 | ● DJI_0527 | **Measured** |
+| Central North face (`y = 14.75`, F02–F10 centered strip pair + `36.58..37.40` crown) | ○ | ● | ○ | ● exact jambs | ● oblique colour + 1:1 crown | – | – | – | **Measured** (plan + 1:1 photo + precast drops) |
+| Side-zone North end faces (`y = 13.35`, F02–F09 single columns) | ○ | ● | ○ | ● exact jambs | ● W end colour | ○ NE corner | ● `EARCH_2621_NE` (E end!) | – | **Measured** (both W & E ends photographed + CAD plan) |
+| Central South face (`y = -28.40`, F02–F10 centered strip pair + `36.58..37.40` crown) | ○ | ● | ● south lean | ● exact jambs | – | – | ● HIST823 + `EARCH_2617_SW` + `EA_2770_SE` | ● DJI_0527 | **Measured** (precast drops + `36.58..37.40` crown) |
 | Side-zone South end faces (`y = -27.05`, F02–F09 single columns) | ○ | ● | ● south lean | ● exact jambs | – | ○ SE corner | ● HIST823 / STATS | – | **Measured** |
 | 35.5 m side-zone metal screen + central brick parapet (`35.5–37.1`) | – | ● 35.5 / 37.1 | ● line + rungs | – | ● 1:1 W detail | ○ E top edge | – (post-1960s) | ● W + E screens | **Verified** (solid ribbed grey metal screen + pilasters; plain brick above 35.5 m) |
 | Rooftop penthouse (`z = 37.1–40.5`) + plant (`~39.6`) + cross bands | – | ● | ● | – | ● brick wall + N steel frame | – | ○ HIST823 | ● S steel frame | **Verified** (red-brick pilastered penthouse + grey cap) |

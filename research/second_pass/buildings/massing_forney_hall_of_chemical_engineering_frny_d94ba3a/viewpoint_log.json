@@ -67,10 +67,10 @@
     {
       "id": "P03",
       "type": "ground photo (Summer 2005 ChE Newsletter / Purdue Engineering Facilities)",
-      "camera_frame": [78.0, 26.0, 1.6], "camera_campus_xy": [49.9, 270.0],
-      "aim_frame": [52.0, 41.0, 8.0], "heading_deg": 292, "lens_mm_35eq": 32, "aspect": "1103x581",
-      "faces": ["2002-04 addition NE facade (4-col curtain wall + 1 wide louvre/window bay + 8 single bays)", "1-storey brick East storefront vestibule", "1-storey windowless buff-limestone curved crescent drum", "1939 SE-wing NE corner water table", "N tip brick wall edge"],
-      "matched_render": "east / northeast / c_add_east"
+      "camera_frame": [73.48, 13.55, 2.38], "camera_campus_xy": [21.3, 250.4],
+      "aim_frame": [58.1, 26.1, 4.7], "heading_deg": 280, "lens_mm_35eq": 31.2, "aspect": "1103x581",
+      "faces": ["2002-04 addition NE facade (4-col curtain wall y' 17.85-25.35 + Wide Bay 1 y' 25.55-28.70 + 8 single bays on 3.966m/13ft pitch)", "1-storey brick East storefront vestibule (coping 4.10m, lintel 2.58-3.08m)", "1-storey windowless buff-limestone curved crescent drum (coping 4.22m)", "1939 SE-wing NE corner water table"],
+      "matched_render": "east / northeast / c_add_east / match_P03"
     },
     {
       "id": "W01",

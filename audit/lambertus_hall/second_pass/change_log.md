@@ -99,7 +99,7 @@ Full basis: `research/second_pass/buildings/lambertus_hall/interior_layout.md`. 
 ## r02 (2026-12-07)
 
 - **SHA-256:** `74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334`
-- **Size / counts:** 621,941 bytes (ZSTD). 510 objects (509 meshes plus `AssetRoot`), 89 mesh datablocks, 42 procedural materials, 444 furniture instances of shared prototype meshes, 153 room records, 26,424 vertices / 17,688 faces in the part meshes, libraries 0, brushes 0. World bounds x −4.371..24.65, y −34.197..35.736, z 0..23.8. Source: the build log's `LMBS_BUILD` line; the fresh-open check (`r02/fresh_open_r02.json`) is pending.
+- **Size / counts:** 621,941 bytes (ZSTD). 510 objects (509 meshes plus `AssetRoot`), 89 mesh datablocks, 42 procedural materials, 444 furniture instances of shared prototype meshes, 153 room records, 26,424 vertices / 17,688 faces in the part meshes, libraries 0, brushes 0. World bounds x −4.371..24.65, y −34.197..35.736, z 0..23.8. Source: the build log's `LMBS_BUILD` line. The fresh-open check (`r02/fresh_open_r02.json`, Blender 5.2.3, run in the r02 chain at 22:27Z) agrees: scene, collection and `AssetRoot` present, root at identity, 510 objects / 509 meshes, no linked libraries, no external images, no objects without a material, same bounds.
 - **Builder:** `modular/buildings/build_lambertus_hall_second_pass.py` (REVISION "r02", commit a9391822); exact copy `modular/buildings/build_lambertus_hall_second_pass_r02.py` (same git blob 6dc45ac1). Full rebuild from factory settings, like r01.
 - **How it was built:**
   - run_blender started Blender at 19:29:43Z with the committed builder; the builder was last written at 19:23:54Z.
@@ -192,7 +192,7 @@ Full basis: `research/second_pass/buildings/lambertus_hall/interior_layout.md`. 
 ### Remaining uncertainties
 
 - North and east faces: no elevation photo; they rest on the plans and the research answers.
-- Notch alcoves (sent to the research lead as request 8):
+- Notch alcoves (sent to the research lead as request 8; answered in research commits 3777ce19 / 6f3b539f, applied in the r03 builder):
   - which alcove bsa_n292 shows;
   - the door position (the photo hints at the north end, beside the teal wall);
   - the alcove width (the photo reads about 2.1 m, the GIS notch 1.67 m);

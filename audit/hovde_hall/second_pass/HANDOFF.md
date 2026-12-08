@@ -1,31 +1,31 @@
 # Hovde Hall second pass: handoff (modeler, conversation 1f9e9364-78d5-48ad-881c-9193dc53cfe6)
 
-Updated 2026-12-07 ~22:35Z (after the 22:10Z server restart).
+Updated 2026-12-08 ~03:15Z.
 
 ## State
 
-- Mode exterior_and_interior. Split research mode: research lead `c47a1bba-7981-4c74-b5d5-28ae019f02ef` owns `research/second_pass/buildings/hovde_hall/`, `audit/hovde_hall/second_pass/sources/` and `reference_index.json`.
-- **r01** asset SHA-256 `bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb`, built from r00 by `modular/buildings/build_hovde_hall_second_pass_r01.py` with the `second_pass/build_hovde_hall_sp_*.py` modules at commit 5470f78c. Cache copy `cache/hovde_hall/assets/r01_bd1d8ae7864f.blend`. The repo asset still equals r01 (re-hashed 22:26Z); keep it that way until the r01 review returns.
-- r01 outputs: 13 sp_render PNGs, build_summary / inspect_bounds / fresh_open_check, the 9 matched views plus `i_lobby_front` in `r01/views/` (render_meta.json reconciled, 10 records). The other interior, cutaway, glazing, plan and section views were not rendered (slot timeout at 9000 s). See `change_log.md`.
-- r01 primary review: reviewer `1d0df683-a79e-4f09-85d3-24cf38eedfd4`, folder `review_r01/` (partial files committed by the coordinator in 0c9d8be0). It was stopped by the 22:10Z restart and re-messaged to resume at 22:30Z.
-- Research requests 1-6 answered (research commit d902de48). Request 7 (rear pediment extent / cross-gable termination, bump zones, end-face door and lantern sizes, NW rear pavilion G centre bay) first sent ~18:50Z, re-sent 22:30Z; no answer yet.
+- Mode exterior_and_interior. Split research mode: research lead `c47a1bba-7981-4c74-b5d5-28ae019f02ef` owns `research/second_pass/buildings/hovde_hall/`, `audit/hovde_hall/second_pass/sources/` and `reference_index.json`. Research requests 1-8 answered (research commits d902de48, 3a00b95b, adfcf14c); none pending.
+- **r01** asset SHA-256 `bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb` (cache copy `cache/hovde_hall/assets/r01_bd1d8ae7864f.blend`). Until the r02 chain saves, the repo asset equals r01.
+- r01 primary review (reviewer `1d0df683-a79e-4f09-85d3-24cf38eedfd4`, `review_r01/`, committed): exterior 6.80, interior 8.30, failed gate `no_unresolved_material_discrepancy`. Not accepted.
 
-## r02 work in progress (code committed, not yet visually verified)
+## r02
 
-- `second_pass/build_hovde_hall_sp_ext_a.py`: six-bay end faces (limestone frontispiece, pilasters, finials, hoods, aprons, G windows, twin doors, lantern); front pavilions get a limestone frontispiece between brick strips, a pedimented F01 hood in the centre bay, flat hoods and aprons in the outer bays, F02 architraves.
-- `second_pass/build_hovde_hall_sp_ext_b.py`: rear pediment keeps the full r01 width and gains an oval oculus (size estimated from pbuildings 404).
-- `second_pass/build_hovde_hall_sp_int.py`: Trustees' Room single centred double door in the SE end wall (pilasters, frieze, cornice), three pendants, portraits and photo rows; F02 corridor portraits; F01 Hovde plaque; NW anteroom workstation moved.
-- `second_pass/build_hovde_hall_sp_place.py`: Trustees' screens moved to the NW end wall.
-- `audit/hovde_hall/second_pass/tools/render_views.py`: per-view lens shift (Herzog views), new views `i_trustees_p196` and `i_f02_hall`.
-- Main builder `build_hovde_hall_second_pass.py` (REV r02): `--out-asset` / `--out-dir` for cache test builds.
-- Express build check (19:33Z, before the oculus edit): build, inspect and fresh-open all passed on the cache test asset.
+- r02 code commits: dfd62181, 7d509dc7, 031caf9f, 82e6c906, df7c1b59, a3b46768, c899b17c, 5b06bb39, 5cfb31e0, 33f4db9a, a6ed53b4, 52a802f7, 742b9ce9. They target every r01 review deduction (exterior W1-W6, S1-S6, P1, M1-M4; interior I1, L1-L5, T, P, Lobby, Corridor, IM1-IM3). Code-level claim only until the r02 renders exist.
+- Test chain r02t3 (task-2832) built and rendered: 459 objects, bounds OK, z min 0. Its views (`cache/hovde_hall/tests/r02t3_views/`) showed the HOVD 200 reception mirrored relative to the 2026 photo and three dark stair/doorway views; 742b9ce9 fixes both (reception layout mirrored, sign digits, counter normal; light panels and hidden lamps in the stair hall, landing, side wells and secondary stairs; i_recep_photo camera re-estimated).
+- Builder copy `modular/buildings/build_hovde_hall_second_pass_r02.py` (REV r02) made from the main builder at 742b9ce9.
 
 ## Queued
 
-- Test chain `cache/hovde_hall/tests/chain_r02t.json` (task-1779, main lane, timeout 9000 s): build to `cache/hovde_hall/tests/r02t.blend`, inspect_bounds, fresh_open_check, 8 quick exterior views and 5 interior views into `cache/hovde_hall/tests/r02t_views/`.
+- **Official r02 chain** `cache/hovde_hall/tests/chain_r02.json` (task-2981, queued ~03:06Z, main lane, timeout 18000 s). Steps: build_r02 (saves the repo asset and `r02/build_summary.json`), inspect_bounds -> `r02/inspect_bounds_r02.json`, fresh_open_check -> `r02/fresh_open_check.json`, views_key (7 changed interior views), views_all (30 views, `--skip-existing`, scale 0.7, 24/20 samples) -> `r02/views/`, sp_render (13 views, 1200 px, 32 samples) -> `r02/`.
+
+## Next
+
+1. When views_key lands, check the reception against the photo, the sign digits, the open leaf and the stair lighting. If something is wrong: kill the chain, fix, re-queue.
+2. After the chain: verify that the SHA in build_summary, inspect_bounds, fresh_open_check and render_meta equals the SHA-256 of the asset; copy the asset to `cache/hovde_hall/assets/r02_<sha12>.blend`; run `post_rev --rev r02 ... --sheets --status`; write the change log r02 entry (draft: scratch `change_log_r02_draft.md`), the checklist rows and the viewpoint log; commit; start a fresh primary reviewer in `review_r02/`.
 
 ## Re-run first after an interruption
 
 1. `python audit/second_pass_rossen_next30/tools/git_sync.py --building hovde_hall --sync-only`
-2. If `review_r01/result.json` is missing: message reviewer `1d0df683-a79e-4f09-85d3-24cf38eedfd4` to resume, or start a fresh primary reviewer on the r01 SHA.
-3. If `cache/hovde_hall/tests/chain_r02t.json.log.json` is missing or incomplete: re-queue the r02t test chain (spec above) from `cache/hovde_hall/assets/r00_05de95256e9a.blend`.
+2. Read `cache/hovde_hall/tests/chain_r02.json.log.json`.
+   - If build_r02 did not finish with status ok, re-queue the whole chain: `run_blender.py --building hovde_hall --timeout 18000 -- cache/hovde_hall/assets/r00_05de95256e9a.blend --python <wc>/audit/hovde_hall/second_pass/tools/chain.py -- cache/hovde_hall/tests/chain_r02.json` (generator: scratch `gen_chain_r02.py`).
+   - If the build and checks are done but renders are missing: `python gen_chain_r02.py resume` writes `chain_r02_resume.json` (views_all with `--skip-existing`, then sp_render). Run it on the repo asset.

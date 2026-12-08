@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\stewart_center\\r02\\stewart_center.blend",
+ "asset_sha256": "6cfd1e47e74793ca5714b8e80ec4d47d78993aa6dd7755629f54cdc266973696",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1174,
+ "mesh_count": 1163,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -74.3,
+   64.25
+  ],
+  [
+   -58.025,
+   42.16
+  ],
+  [
+   -0.0,
+   24.0
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

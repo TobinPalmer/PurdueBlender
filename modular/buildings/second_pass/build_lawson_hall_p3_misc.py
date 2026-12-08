@@ -76,10 +76,11 @@ def rect(x0, x1, y0, y1):
 
 # ------------------------------------------------------------------ Commons curtain wall (GIS 12..40)
 def commons(REP):
-    # r02: full-height glass on a 0.2 m curb, 10 bays, 6 transoms (my brightness profile of gibraltar_design_se_2017 /
-    # cs_2006_movie_se_wide, label P), thin silver cap 15.45-15.63, no brick parapet and no spandrel bands.
+    # r02: full-height glass on a 0.2 m curb, 10 bays, thin silver cap 15.45-15.63, no brick parapet, no spandrels.
+    # r03: 6 glass rows / 5 transoms at 2.40, 4.70 (flush with the belt-course top), 7.50, 10.10, 12.75
+    # (facade_schedule.md Commons rows, R; review_r01 windows item 4: 10 bays x 6 rows).
     R = P1.RING; src = R[12:41]; path = resample(src, 10)
-    ZR = [0.2, 1.95, 4.45, 6.75, 8.7, 11.1, 13.1, 15.45]
+    ZR = [0.2, 2.40, 4.70, 7.50, 10.10, 12.75, 15.45]
     g = offset(path, 0.04)
     for i in range(len(path) - 1):
         o = lft(path[i], path[i + 1]); out = (o[0], o[1], 0.0)
@@ -125,7 +126,15 @@ def rooftop(REP):
         box("louver", x0, x1, -30.56, -30.46, 16.7, 17.9)
     for y in (-26.5, -28.0):
         cyl("coping", -12.5, y, 0.3, 18.6, 19.0)
-    box("precast", -7.5, -1.5, 27.5, 32.0, 15.08, 18.0)
+    # r03 north overrun: precast walls to 17.85, light coping rim 17.85-18.0, charcoal membrane top (3-inch ortho shows
+    # a dark top with a white outline; r02 had a solid precast top).
+    ox0, ox1, oy0, oy1, w = -7.5, -1.5, 27.5, 32.0, 0.25
+    L.prism(L.A("precast"), rect(ox0, ox1, oy0, oy1), 15.08, 17.85, top=False, bottom=False)
+    for a0, a1, b0, b1 in ((ox0 - 0.06, ox1 + 0.06, oy0 - 0.06, oy0 + w), (ox0 - 0.06, ox1 + 0.06, oy1 - w, oy1 + 0.06),
+                           (ox0 - 0.06, ox0 + w, oy0 + w, oy1 - w), (ox1 - w, ox1 + 0.06, oy0 + w, oy1 - w)):
+        box("coping", a0, a1, b0, b1, 17.85, 18.0)
+    box("roof", ox0 + w, ox1 - w, oy0 + w, oy1 - w, 17.80, 17.93)
+    crickets(REP)
     acc = L.A("metal")
     R = P1.RING; T1, T2, T3, T4 = P1.T1, P1.T2, P1.T3, P1.T4
     per = R[0:6] + R[8:43] + [T1, T2, T3, T4, R[51], R[52]]
@@ -142,6 +151,25 @@ def rooftop(REP):
     for c in blk:
         beam(acc, (c[0], c[1], 18.60), (c[0], c[1], 19.25), 0.012)
     REP["notes"].append("rooftop block 15.08-18.62, overrun, lightning rods")
+
+def crickets(REP):
+    # r03: 4 diamond drainage crickets on the east half of the 15.08 deck plus 1 smaller E-W diamond on the south bay
+    # (facade_schedule.md roof at research commit 6886cedd, R: east x ~3.5..14.2, Y ~-18..+38; south Y ~-36,
+    # x ~-12..+2; 4 IGIO epochs). Positions and sizes are my reading of indiana_gio_2023_ortho_3in.jpg at ~0.098 m/px
+    # anchored on the north parapet py 125 = y 40.6 and the east parapet px 760 = x 14.9 (label P/E); the third east
+    # cricket (Y ~1) is placed from R between the drain at py ~465 and the V at py ~620. Low membrane pyramids (0.14 m)
+    # with light edge lines.
+    D = ((8.0, 28.9, 3.4, 5.6), (7.6, 14.7, 3.4, 8.5), (7.3, 1.0, 3.3, 4.8), (7.1, -10.0, 3.2, 5.0),
+         (-5.0, -35.8, 6.5, 2.6))
+    z0, h = 15.08, 0.14; rf = L.A("roof"); ln = L.A("concrete")
+    for cx, cy, hx, hy in D:
+        V = [(cx, cy + hy), (cx + hx, cy), (cx, cy - hy), (cx - hx, cy)]; ap = (cx, cy, z0 + h)
+        for i in range(4):
+            a, b = V[i], V[(i + 1) % 4]; m = ((a[0] + b[0]) / 2 - cx, (a[1] + b[1]) / 2 - cy)
+            L.opoly(rf, [(a[0], a[1], z0 + 0.003), (b[0], b[1], z0 + 0.003), ap], (m[0], m[1], 1.0))
+            dx, dy = (b[0] - a[0]) / 2, (b[1] - a[1]) / 2; k = math.hypot(dx, dy)
+            L.obox(ln, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), (dx, dy), (-dy / k * 0.06, dx / k * 0.06), 0, z0, z0 + 0.012)
+    REP["notes"].append("roof crickets r03: %s" % (D,))
 
 # ------------------------------------------------------------------ entrances outside the ring
 def steps_x(x_edge, sgn, y0, y1, n=4, rise=0.18, run=0.3, key="concrete"):
@@ -220,21 +248,42 @@ def site(REP):
     quad_up("grass", -17.6, 2.0, -52.0, -44.6, 0.0)              # south turf lawn between the ramp and the Third St walk
     quad_up("concrete", -26.0, 22.0, -55.0, -52.0, 0.0)          # Third St walk
     quad_up("grass", 19.0, 22.0, -52.0, 52.0, 0.0)               # east turf parkway strip
-    c = P1.se(5.98, -3.204); th = math.atan2(P1.SE_N[1], P1.SE_N[0]); ph = 1.0897; rp = 10.0
-    pts = [(c[0], c[1], 0.01)] + [(c[0] + rp * math.cos(th - ph + 2 * ph * k / 48), c[1] + rp * math.sin(th - ph + 2 * ph * k / 48), 0.01)
-                                  for k in range(49)]
-    L.opoly(L.A("pavers"), pts, (0, 0, 1))
+    c = P1.se(5.98, -3.204); th = math.atan2(P1.SE_N[1], P1.SE_N[0]); ph = 1.0897; rp = 18.0
+    # r03: the r02 fan (r 10 from the canopy centre, 3.2 m inside the SE line) showed only as a thin rim beyond the
+    # steps; the 3-inch ortho shows the paving reaching the Third/University corner (~24 m, P). Radius 18, clipped to
+    # the site (x 2..19, y >= -52), grey bands every 3 m and 6 radials (pattern E).
+    CL = ((0, 2.0, True), (0, 19.0, False), (1, -52.0, True))
+    def put(acc, q):
+        q = clip(q, CL)
+        if len(q) >= 3:
+            L.opoly(acc, q, (0, 0, 1))
+    put(L.A("pavers"), [(c[0], c[1], 0.01)] + [(c[0] + rp * math.cos(th - ph + 2 * ph * k / 96),
+                                                c[1] + rp * math.sin(th - ph + 2 * ph * k / 96), 0.01) for k in range(97)])
     band = L.A("concrete")                                        # grey concentric / radial bands on a ~3 m grid
-    for r0 in (3.0, 6.0, 9.0):
-        for k in range(48):
-            a0 = th - ph + 2 * ph * k / 48; a1 = th - ph + 2 * ph * (k + 1) / 48
-            q = [(c[0] + r * math.cos(a), c[1] + r * math.sin(a), 0.015) for r, a in ((r0, a0), (r0, a1), (r0 + 0.3, a1), (r0 + 0.3, a0))]
-            L.opoly(band, q, (0, 0, 1))
-    for j in range(1, 5):
-        a = th - ph + 2 * ph * j / 5; d = (math.cos(a), math.sin(a)); pp = (-d[1] * 0.15, d[0] * 0.15)
-        q = [(c[0] + d[0] * r + s * pp[0], c[1] + d[1] * r + s * pp[1], 0.016) for r, s in ((1.0, -1), (rp, -1), (rp, 1), (1.0, 1))]
-        L.opoly(band, q, (0, 0, 1))
-    REP["notes"].append("site r02: concrete apron/plaza/drive, south lawn, east parkway, SE paver fan r=%.1f with grey bands" % rp)
+    for r0 in (3.0, 6.0, 9.0, 12.0, 15.0):
+        for k in range(96):
+            a0 = th - ph + 2 * ph * k / 96; a1 = th - ph + 2 * ph * (k + 1) / 96
+            put(band, [(c[0] + r * math.cos(a), c[1] + r * math.sin(a), 0.015) for r, a in ((r0, a0), (r0, a1), (r0 + 0.3, a1), (r0 + 0.3, a0))])
+    for j in range(1, 7):
+        a = th - ph + 2 * ph * j / 7; d = (math.cos(a), math.sin(a)); pp = (-d[1] * 0.15, d[0] * 0.15)
+        put(band, [(c[0] + d[0] * r + s * pp[0], c[1] + d[1] * r + s * pp[1], 0.016) for r, s in ((1.0, -1), (rp, -1), (rp, 1), (1.0, 1))])
+    REP["notes"].append("site r03: concrete apron/plaza/drive, south lawn, east parkway, SE paver fan r=%.1f clipped to the site, grey bands" % rp)
+
+def clip(pts, tests):
+    """Sutherland-Hodgman clip of a convex polygon by axis half-planes (axis, value, keep_greater)."""
+    for ax, v, ge in tests:
+        out = []; n = len(pts)
+        for i in range(n):
+            a, b = pts[i], pts[(i + 1) % n]
+            ia = a[ax] >= v if ge else a[ax] <= v; ib = b[ax] >= v if ge else b[ax] <= v
+            if ia:
+                out.append(a)
+            if ia != ib:
+                t = (v - a[ax]) / (b[ax] - a[ax]); out.append(tuple(a[k] + t * (b[k] - a[k]) for k in range(len(a))))
+        pts = out
+        if not pts:
+            break
+    return pts
 
 def build(ctx, REP):
     commons(REP); rooftop(REP)

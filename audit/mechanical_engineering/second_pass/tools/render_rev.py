@@ -56,6 +56,15 @@ MATCH = [
     ("plan_I11_2025_p13_first", "I11", "audit/complete_me/me_safety2025_page_13.png", None, "cut_plan_z05_8"),
     ("plan_I12_2025_p14_second", "I12", "audit/complete_me/me_safety2025_page_14.png", None, "cut_plan_z10_0"),
     ("plan_I13_2025_p15_third", "I13", "audit/complete_me/me_safety2025_page_15.png", None, "cut_plan_z14_0"),
+    # r04 interior references (camera poses near the photo viewpoints, ESTIMATES)
+    ("match_I25_clock", "I25", AS + "tour_2025/tour_clock_closeup.jpg", None, "match_i25_clock"),
+    ("match_I27_portal_stair", "I27", AS + "msktd_2025/msktd_v15_portal_stair.jpg", None, "match_i27_portal_stair"),
+    ("match_I28_1929_f1_corridor", "I28", AS + "msktd_2025/msktd_v17_bar_corridor.jpg", None, "int_1929_f1_corridor"),
+    ("match_I31_pod_1034", "I31", AS + "msktd_2025/msktd_v16_blue_conf_room.jpg", None, "int_1929_pod_1034"),
+    ("match_I32_room_1057", "I32", AS + "msktd_2025/msktd_v14_stair_and_collab.jpg", None, "int_bar_1057_collab"),
+    ("match_I35_1929_g_corridor", "I35", AS + "interior/gallery_20.jpg", None, "int_1929_g_corridor"),
+    ("match_I38_history_wall", "I38", AS + "tour_2025/tour_historywall.jpg", None, "int_bar_history_wall_g"),
+    ("match_I40_bar_f1_donor_wall", "I40", AS + "interior/gallery_18.jpg", None, "int_bar_f1_donor"),
 ]
 
 

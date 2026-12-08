@@ -394,6 +394,35 @@
       "sha256": "55093519463bbfacfbf7d6ec4189d707b15d9ac554db3c962a276ff4dfcfa90b"
     },
     {
+      "id": "REF-14",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Derived 6x\u20138x detail sheet from REF-01 and REF-02 (Purdue OGSPS)",
+      "author": "Purdue University (annotated multi-pier verification sheet)",
+      "license": "Purdue University official public web media (annotated detail)",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "2018\u20132025",
+      "faces_shown": [
+        "Direct proof of 4.5-stretcher / 9-header pier width (36 in = 0.914 m) on unoccluded REF-02 Pier 2 and REF-01 Piers 1 & 2, plus Pier 1/2/3 fascia scales verifying x_VP = -347.6 px"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -20.0,
+          -25.0
+        ],
+        "heading_deg_approx": 15.0,
+        "height_m_approx": 1.55,
+        "type": "annotated pier-width & vanishing-point verification"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref14_pgsc_9header_pier_and_vp_proof.jpg",
+      "dimensions_px": [
+        1480,
+        960
+      ],
+      "bytes": 366455,
+      "sha256": "810dff62dba47c22d0cd5393bfa34fdb5e73661cac0b135ed479504af7a6c173"
+    },
+    {
       "id": "GIS-01",
       "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D526&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
       "provider": "Purdue University BuildingShapesZip4 ArcGIS FeatureServer",

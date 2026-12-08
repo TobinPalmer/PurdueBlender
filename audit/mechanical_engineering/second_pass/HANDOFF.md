@@ -1,42 +1,50 @@
 # Mechanical Engineering second pass (Rossen batch): handoff
 
-Updated: 2026-12-07 ~15:13Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
-
-## Paused 2026-12-07 ~15:13Z (coordinator pause request: laptop restart)
-
-- **Where I stopped:** r03 rebuilt with the first-pass-interior fix (r03_parts/main.py: transforms of the 42 kept,
-  hidden first-pass objects are baked into their mesh data). Builder log
-  `.git/next30/logs/blender_mechanical_engineering_20261207_095900_286028.log`: `FIRST_PASS_MAX_VERTEX_DELTA 2e-06
-  baked 42`, `FIRST_PASS_Z_RESTORED 0`, `ME_SP_DONE 250 objects 233 meshes 146 interior objects`, saved OK.
-- **Partial / not trustworthy:** the post-check + test-render run (fresh_open_check + diag_bounds + me_views) was
-  killed before it ran. `r03/build_record.json`, `r03/fresh_open_r03.json` and `r03/diag_bounds_r03.json` on disk are
-  from the earlier flawed r03 build (sha 6f7f14c9...); do not use them. The asset on disk is the new r03 build
-  (saved, not yet post-checked, uncommitted).
-- **Re-run first** (no `--base`, the build is already done):
-  `python audit/mechanical_engineering/second_pass/tools/build_rev.py --rev r03 --skip-build --views
-  C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\mechanical_engineering\study_x\r03b_test
-  --scale 0.4 --samples 8`
-  Expect z_min_ge_0 and no_geometry_below_ground true; xy_within_manifest_bounds false only by the eaves
-  (<= 0.85 m, to document). If the asset is suspect, rebuild with `--base e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9`.
-- **No reviewer** is running (none started for r03 yet). No timers pending.
+Updated: 2026-12-08 02:50Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
 
 ## State
 
-- Mode: exterior_and_interior (wave 1). Base asset: Tobin r02, sha e8439df6be09... Builder parts in
-  `tools/r03_parts/`, assembled by `tools/assemble_r03.py` into `modular/buildings/build_mechanical_engineering_second_pass[_r03].py`.
-- Research committed: reference_index.json (37 sources), coverage_matrix.md, interior_layout.md (now with the
-  "Below grade (not modelled: sp_render ground constraint)" section, brief 1.5), dossier interior section.
-- Prior scores (not this batch): Tobin 2.45 / 3.05 / 2.8; Rossen local r1 5.90. r03 not yet reviewed.
+- Mode: exterior_and_interior. Split research mode since 17:37Z: research lead `c72e1e2a-8577-4580-a4d6-243c757a51f3`
+  owns `research/second_pass/buildings/mechanical_engineering/`, `second_pass/sources/` and `reference_index.json`.
+  REQ 1-12 answered (REQ 12 a-i in lead commit cb3aa35f; all folded into the r04 parts, commits 587f7a65, 194adf72,
+  245089ce). Next request number: 13 (review_r03 evidence gaps). Leads do not wake from agent messages: after a
+  request, also send the coordinator `RR-PENDING mechanical_engineering <n>`.
+- **r03 built and rendered:** asset sha `fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab`
+  (cache copy `cache/mechanical_engineering/assets/r03_fc9eb2ff2530.blend`), outputs in `r03/` (see change_log.md).
+- **r03 primary review:** reviewer `9989e49d-ac8a-4f12-97f3-1ca865c99fd8` (folder `review_r03/`), resumed after the
+  00:55Z restart; its Blender job was queued at 20:03:55 EST. Do not change the official asset, `r03/` or the
+  current builder (`build_mechanical_engineering_second_pass.py` = r03) until it returns.
+- **r04 builder:** parts in `tools/r04_parts/` (PARTS.txt), assembled with
+  `python audit/mechanical_engineering/second_pass/tools/assemble_r03.py --rev r04 --no-current` into
+  `modular/buildings/build_mechanical_engineering_second_pass_r04.py`. Pre-build dry run without Blender:
+  `python audit/mechanical_engineering/second_pass/tools/drycheck_builder.py <builder.py> --out <txt>` (fake bpy;
+  checks exceptions, material keys, degenerate polys, lost doors/windows, interior faces right behind glass). It is a
+  code check only, not proof of the Blender result.
+- **r04 builder state:** batches 1-4 committed (245089ce), `_r04.py` BUILDER_SHA 6D620C8F...; drycheck
+  `dry_r04j` shows only the 6 hits that predate r04 (Gatewood skirtings/board/chairs, 1929 SE stair wall sliver).
+- **Staged r04 job** (background task-3036, queued 21:21 EST = 02:21Z, still waiting for a slot at 02:45Z; earlier
+  task-2714 was killed by the 02:10Z restart): runs the r04 builder on
+  `cache/mechanical_engineering/stage_r04/me_r04_stage.blend` (a byte copy of the base Tobin r02 asset), reopens it,
+  writes `fresh_open_r04.json` / `diag_bounds_r04.json`, the 13 official views and the me_views set to
+  `cache/mechanical_engineering/stage_r04/r04/`. rev_job reads the builder when the job starts, so keep `_r04.py`
+  compiled. If the job is lost: rename an old `stage_r04/r04`, byte-copy `assets/base_tobin_r02_e8439df6be09.blend`
+  to `stage_r04/me_r04_stage.blend`, then `python audit/second_pass_rossen_next30/tools/run_blender.py --building
+  mechanical_engineering --no-quick --timeout 14400 --tail 60 -- <stage>\me_r04_stage.blend --python
+  <WC>\audit\mechanical_engineering\second_pass\tools\rev_job.py -- --rev r04 --build --builder
+  <WC>\modular\buildings\build_mechanical_engineering_second_pass_r04.py --asset <stage>\me_r04_stage.blend --out
+  <stage>\r04 --sp --views 0.45 10` (absolute paths).
 
 ## Next steps
 
-1. Post-check + test renders (command above); inspect the contact sheets; fix cameras/geometry; re-run if needed.
-2. Full renders into `audit/mechanical_engineering/second_pass/r03/` (sp_render 13 views with ABSOLUTE out dir, then
-   me_views full sets), matched comparisons (M01/M02/M11/M13, I14 atrium, I15 classroom), before/after vs
-   baseline_next30, render_meta.json.
-3. change_log.md, discrepancy_checklist.md (r03), viewpoint_log.json; status.json (in_review); commit (asset +
-   r03 folder + builders).
-4. Primary reviewer -> `review_r03/` (brief section 10, "Review mode: exterior and interior").
+1. When review_r03 returns: check result.json (SHA, sums), commit `review_r03/`, update status.json reviews; send
+   evidence gaps to the lead as REQUEST 13; fold supportable findings into `tools/r04_parts/` (r05 if the staged
+   job has already started).
+2. When the staged job ends: read its log, check fresh_open_r04.json and the renders.
+3. Promote r04 (only after review_r03 is finished): byte-copy the stage file to
+   `modular/buildings/mechanical_engineering.blend`, verify the SHA, copy `stage_r04/r04/*` to `second_pass/r04/`, run
+   a new-process fresh-open on the official path, write build_record.json, cache copy `assets/r04_<sha12>.blend`, run
+   `render_rev.py --rev r04 --steps sheets --before-test <r03/interior> --after-test <r04/interior>`, change_log r04
+   entry, assemble without `--no-current`, commit, primary review r04.
 
 ## Blockers
 

@@ -84,6 +84,18 @@ def find(d, name):
     return None
 
 
+INT_REF = {"i_recep_photo": "audit/hovde_hall/second_pass/sources/oep_aed_hovd_200_2026.jpg"}
+
+
+def overlay(a, b, name, rev, out):
+    """r02: 50/50 blend of reference and render when both have the same aspect ratio (alignment check)."""
+    if abs(a.width / a.height - b.width / b.height) > 0.02:
+        return
+    ov = Image.blend(a.convert("RGB").resize(b.size), b.convert("RGB"), 0.5)
+    save(label(ov, "%s: reference and %s render blended 50/50 (same camera, same frame)" % (name, rev), 16),
+         os.path.join(out, "overlay_%s.jpg" % name), maxw=1600)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rev", required=True)
@@ -127,6 +139,7 @@ def main():
         sheet = cat([label(fit(a, h=h), cap, 16), label(fit(b, h=h), "%s render %s (Cycles CPU, same camera)"
                                                           % (o.rev, v["name"]), 16)])
         save(sheet, os.path.join(out, "match_%s.jpg" % v["name"]), maxw=2400)
+        overlay(a, b, v["name"], o.rev, out)
     if ear:
         save(grid(ear, 2), os.path.join(out, "matched_earchives.jpg"))
     # official views: overview and before/after
@@ -145,6 +158,15 @@ def main():
             for v in byg.get("interior", []) if find(vd, v["name"])]
     for k in range(0, len(ints), 6):
         save(grid(ints[k:k + 6], 2), os.path.join(out, "interior_%d.jpg" % (k // 6 + 1)), maxw=1616)
+    for name, ref in INT_REF.items():  # r02: interior views set up to match a photo
+        rp = find(vd, name)
+        if rp and os.path.isfile(os.path.join(WC, ref)):
+            a, b = Image.open(os.path.join(WC, ref)), Image.open(rp)
+            sheet = cat([label(fit(a, h=1000), "Reference: %s" % os.path.basename(ref), 16),
+                         label(fit(b, h=1000), "%s render %s (Cycles CPU, camera set by eye to the photo)"
+                               % (o.rev, name), 16)])
+            save(sheet, os.path.join(out, "match_%s.jpg" % name), maxw=2000)
+            overlay(a, b, name, o.rev, out)
     cuts = byg.get("cutaway", [])
     plans = [label(fit(Image.open(find(vd, v["name"])), w=1500), "%s: %s" % (v["name"], v.get("note", "")), 17)
              for v in cuts if v["name"].startswith("c_plan") and find(vd, v["name"])]

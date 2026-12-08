@@ -861,6 +861,26 @@
    "camera_coords": null,
    "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_south_brick_15cols.jpg",
    "sha256": "fd713c5194860a5dbc332d1eb92a26c81a9ef378d0db0eb3899002240849802b"
+  },
+  {
+   "file": "annotated_roof_and_east_end_req8.jpg",
+   "provider": "Derived composite measurement sheet from retained sources (Sensors 2020 fig4b, dbwm_1, na_ortho_2023_hr)",
+   "source_page": null,
+   "source_url": null,
+   "author": "Research lead metric/orthophoto verification",
+   "license": "Same as underlying retained sources",
+   "image_date": "2026-12-08",
+   "retrieved": "2026-12-08",
+   "kind": "diagram",
+   "view_direction": "DIAGRAM (Request 8): (1) Sensors 2020 fig4b East Plan calibrated by 3.0 m corridor (0.1154 m/px) + dbwm_1 zoom proving 1 door bay (2.2 m) + 5 stair-curtain-wall panes (8.6 m) before E_TIP + 4 NE-wrap panes (6.2 m, no doors) after E_TIP; (2) Ortho 2023 Penthouse footprint x=-56.2..+43.35, y=-5.7..+10.9 (diagonal W end (-56.2,10.9)->(-39.6,-5.7)) and East Court (x>43.35, chiller skid x=48.8..51.0 y=-4.5..+2.2, 2 N-S trusses at x=53.0 & 58.3 + 3 NW-SE diagonal trusses)",
+   "covers": [
+    "east entrance glazing geometry",
+    "penthouse coordinates and louvers",
+    "east court fans and lattice trusses"
+   ],
+   "camera_coords": null,
+   "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_roof_and_east_end_req8.jpg",
+   "sha256": "cbb5e9e5f6a5c01b20a04eab203e021136c250a77efb442b61e07b972f9ee428"
   }
  ],
  "unavailable": [

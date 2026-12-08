@@ -1,0 +1,100 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "revision": "r01",
+ "steps": [
+  {
+   "step": "build",
+   "script": "modular\\buildings\\build_wetherill_laboratory_of_chemistry_second_pass.py",
+   "argv": [
+    "--base",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\wetherill_laboratory_of_chemistry\\assets\\base_e94d053c69ce.blend",
+    "--out",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend"
+   ],
+   "started": "17:25:29",
+   "ok": true,
+   "seconds": 5.4
+  },
+  {
+   "step": "fresh",
+   "script": "audit\\second_pass_rossen_next30\\tools\\fresh_open_check.py",
+   "argv": [
+    "Asset_wetherill_laboratory_of_chemistry",
+    "Building_wetherill_laboratory_of_chemistry",
+    "AssetRoot_wetherill_laboratory_of_chemistry",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\fresh_open_check.json"
+   ],
+   "started": "17:25:35",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "step": "probe",
+   "script": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\tools\\probe_points.py",
+   "argv": [],
+   "started": "17:25:36",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "step": "gate",
+   "script": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\tools\\render_extra.py",
+   "argv": [
+    "--out",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\wetherill_laboratory_of_chemistry\\renders\\r01_gate",
+    "--views",
+    "cut_plan_f2",
+    "--scale",
+    "0.5",
+    "--samples",
+    "12"
+   ],
+   "started": "17:25:36",
+   "ok": true,
+   "seconds": 21.1
+  },
+  {
+   "step": "extra",
+   "script": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\tools\\render_extra.py",
+   "argv": [
+    "--out",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\extra",
+    "--scale",
+    "0.6",
+    "--samples",
+    "12"
+   ],
+   "started": "17:25:58",
+   "ok": true,
+   "seconds": 2614.9
+  },
+  {
+   "step": "sp",
+   "script": "scripts\\second_pass\\sp_render.py",
+   "argv": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\renders",
+    "--res",
+    "1100",
+    "--samples",
+    "24",
+    "--collection",
+    "Asset_wetherill_laboratory_of_chemistry"
+   ],
+   "started": "18:09:33",
+   "ok": true,
+   "seconds": 893.9
+  }
+ ],
+ "blender": "5.2.3 LTS",
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\wetherill_laboratory_of_chemistry\\assets\\r01_7d83dc5062c5.blend",
+ "asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
+ "monitor_gate": {
+  "monitor_mean": 0.684,
+  "court_roof_mean": 0.672,
+  "min": 0.1,
+  "passed": true
+ },
+ "asset_sha256_after": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
+ "asset_unchanged_after_renders": true
+}

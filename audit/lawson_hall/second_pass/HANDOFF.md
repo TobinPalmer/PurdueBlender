@@ -15,6 +15,41 @@
     - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
   - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
+## State 2026-12-08 02:45Z (resumed after the 02:20Z unpause)
+
+- **r01 primary review: finished** (reviewer `11ecfda2-…`, 02:33Z). `review_r01/result.json`: 7.60, valid, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy. Do not reuse that reviewer.
+- **r03 builders:** committed in e998f566 and e4e19771. e4e19771 adds the removal of the 2 scene lights outside the asset (LWSN_Sun, LWSN_Sky_Fill; review_r01 finding 12) and a 5th cricket on the south bay (research answer 8, research commit 6886cedd).
+- **r03 chain:** queued at 02:20:52Z as one main-lane job (the command is below under "Re-run first"); it was first in the queue at 02:41Z with 5 slots busy. Log: `cache/lawson_hall/scratch/r03_chain.log`.
+- **Research answer 8 received (6886cedd):** 3 CC BY 2.0 Flickr oblique aerials of the west and SW faces (2015), the north street-level exhaustion register, 5 crickets, the SE paver fan photo and the Commons L2 void edge (x +1.25, Y -0.80..-16.8). The next request number is 9.
+- **Next:** check the r03 outputs (build report, fresh open, probes), run post_r/snapshot, write the change_log entry, promote r03 to the official path and start a new primary reviewer.
+
+## Paused 2026-12-08 01:24Z (coordinator pause, user request to halve running agents) [resolved 02:20Z]
+
+- **Where I stopped:**
+  - The r03 builder edits are committed (e998f566):
+    - bmesh cuts on `LWSN_R8_Floor_2/3_GIS_Outline_Slab`. They remove the north overhang (the "grey plates" at y 42.27) and the Floor_3 slab over the SE terrace, which z-fought with the paving and made the terrace look black;
+    - a viewport-unhide pass, the fix for the fresh-open z -0.345 (viewport-hidden objects reopen with an identity world matrix; hiding now uses hide_render only);
+    - the tower terrace door with sidelights and a 6-light transom;
+    - Commons transoms at the research rows (6 rows);
+    - an overrun with a coping and a membrane;
+    - 4 crickets;
+    - a paver fan with radius 18, clipped.
+  - `py_compile` passed and the express diag passed (`cache/lawson_hall/scratch/diag_r03.json`: 29 objects, no below-grade objects, no zero-area faces).
+  - **The r03 build has NOT run.** It was queued at 00:39Z (lost to the 00:53Z restart), then re-queued at 01:05Z and dequeued at 01:22Z for this pause before it started. No r03 outputs exist.
+- **Re-run first:** the r03 chain, as one main-lane job:
+  `Set-Location <wc>; $env:LWSN_REV='r03'; $env:LWSN_OUT="$c\assets\r03_build.blend"; $env:LWSN_REPORT="$sp\r03\build_report.json"; python audit/second_pass_rossen_next30/tools/run_blender.py --building lawson_hall --no-quick --timeout 10800 --log "$c\scratch\r03_chain.log" -- --python "$sp\tools\build_render.py" -- "$sp\r03\renders" --build --fresh "$sp\r03\fresh_open_r03.json" --keep r03 --res 1100 --samples 24 --match --mscale 0.8`
+- **Then:**
+  1. Check `r03/build_report.json`: `slab_cuts` (3 entries, side_quads ≥ 1, non_manifold_edges_after 0), `viewport_unhidden`, and an empty below-grade list.
+  2. Run `tools/lwsn_probe_lowz.py` and `tools/lwsn_probe_rays.py` (express lane) on `cache/lawson_hall/assets/r03_<sha12>.blend`. Expect no z < 0, no Floor_3 hits on the terrace and no Floor_2 hit at y 42.27.
+  3. Run `post_r.py r03 <r02 renders>` and `snapshot.py r03`, write the change_log entry, then commit.
+- **Official asset:** still r01 (`d403c2ca0d69…`). r02 (`cache/lawson_hall/assets/r02_2bdcb617ee5e.blend`) was never reviewed, and r03 supersedes it.
+- **r01 review:**
+  - Reviewer `11ecfda2-0ddb-477c-95cf-460027ad825c`. `review_r01/result.json` (22:51Z): 7.65, valid, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy.
+  - That `result.json` is the reviewer's test run (interior PENDING). Its notes in `review_r01/WIP_reviewer_notes.md` plan a final 7.60 with the same failed gates. 16 of its 18 extra views finished before the 00:53Z restart; it will not re-queue the 2 optional views. It paused at 01:23Z on my message.
+  - **On resume:** message it to finish from its notes and send its finish message. Keep the official asset unchanged until it reports.
+- **Research:** RESEARCH REQUEST 8 (west/north photos, obliques, crickets, the Commons void edge, or an explicit "exhausted" statement) went to `2c681fc3-…` at ~00:37Z and has no reply yet. The next request number is 9.
+- **After r03:** once the r01 reviewer has finished, copy r03 byte-for-byte to the official path, run `fill_prompt.py r03 <sha> primary review_r03`, and spawn a new reviewer.
+
 ## State (2026-12-07 22:40Z, after the 22:10Z server restart)
 
 - **Git:** no per-building branches any more; the coordinator pushes committed work to master (brief section 3). Commit through `git_sync --paths` at least hourly.

@@ -604,17 +604,20 @@ def mat_glass(name, trans=(0.5, 0.54, 0.56), refl=(0.85, 0.88, 0.92), base=0.12)
 
 def make_materials():
     M = {}
-    M["brick"] = mat_brick("HOVD2_Brick_Red", (0.235, 0.072, 0.048), (0.19, 0.058, 0.04), (0.47, 0.44, 0.40))
+    # r02 (r01 review M3): warmer red-brown units and a mortar closer in value to the brick, so the wall still reads
+    # red-brown at distance (photo median hue ~22 deg, sat ~0.35); albedo mean with 18 % joints ~ sRGB (136, 99, 79).
+    M["brick"] = mat_brick("HOVD2_Brick_Red", (0.30, 0.12, 0.058), (0.235, 0.09, 0.045), (0.30, 0.275, 0.24),
+                           noise=0.12)
     M["brick_int"] = M["brick"]
     M["lime"] = mat_brick("HOVD2_Limestone_Ashlar", (0.62, 0.56, 0.42), (0.58, 0.52, 0.39), (0.50, 0.46, 0.36),
                           bw=1.25, rh=0.62, msize=0.006, rough=0.75, bump=0.2, noise=0.25)
     M["lime_s"] = mat_noise("HOVD2_Limestone_Smooth", (0.63, 0.57, 0.43), 0.7, 3.0, 0.2, bump=0.08)
     M["lime_c"] = mat_noise("HOVD2_Limestone_Carved", (0.60, 0.54, 0.40), 0.75, 8.0, 0.3, bump=0.3)
-    M["soldier"] = mat_brick("HOVD2_Brick_Soldier_Course", (0.235, 0.072, 0.048), (0.19, 0.058, 0.04),
-                             (0.47, 0.44, 0.40), bw=0.072, rh=0.215, offset=0.0)
-    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.40, 0.10, 0.055), (0.28, 0.065, 0.04), 1.4, 0.65, 0.6,
-                         axis="X", fac_noise=0.3, dist=0.04)
-    M["ridge"] = mat_noise("HOVD2_Roof_Ridge_Tile", (0.36, 0.09, 0.05), 0.6, 4.0, 0.25)
+    M["soldier"] = mat_brick("HOVD2_Brick_Soldier_Course", (0.30, 0.12, 0.058), (0.235, 0.09, 0.045),
+                             (0.30, 0.275, 0.24), bw=0.072, rh=0.215, offset=0.0, noise=0.12)
+    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.30, 0.078, 0.042), (0.20, 0.05, 0.03), 1.4, 0.72, 0.6,
+                         axis="X", fac_noise=0.2, dist=0.04)
+    M["ridge"] = mat_noise("HOVD2_Roof_Ridge_Tile", (0.25, 0.065, 0.036), 0.7, 4.0, 0.2)
     M["membrane"] = mat_noise("HOVD2_Roof_Membrane", (0.45, 0.45, 0.43), 0.8, 2.0, 0.15)
     M["frame"] = new_mat("HOVD2_Window_Frame_White", (0.74, 0.74, 0.71), 0.45)[0]
     M["glass"] = mat_glass("HOVD2_Glass")
@@ -662,5 +665,24 @@ def make_materials():
     M["hair2"] = mat_noise("HOVD2_Portrait_Paint_Hair_Dark", (0.10, 0.07, 0.05), 0.6, 12.0, 0.25)
     M["tie"] = new_mat("HOVD2_Portrait_Paint_Tie", (0.25, 0.04, 0.05), 0.5)[0]
     M["photo"] = mat_noise("HOVD2_Framed_Photo", (0.35, 0.33, 0.30), 0.4, 15.0, 0.4)
+    # r02 interior additions (r01 review T, L4, L5, IM3): reeded walnut panelling (reed pitch ~0.075 m, estimate),
+    # restroom finishes, reception carpet/counter/upholstery, signage and lift trim
+    M["panel_reed"] = mat_wave("HOVD2_Wood_Reeded_Panelling", (0.13, 0.065, 0.035), (0.085, 0.042, 0.022), 4.19,
+                               0.35, 0.25, axis="X", fac_noise=0.15, dist=0.006)
+    M["porcelain"] = new_mat("HOVD2_Porcelain_White", (0.82, 0.82, 0.80), 0.12)[0]
+    M["partition"] = mat_noise("HOVD2_Toilet_Partition_Grey", (0.50, 0.49, 0.46), 0.4, 6.0, 0.05)
+    M["wall_tile"] = mat_brick("HOVD2_Restroom_Wall_Tile", (0.80, 0.79, 0.74), (0.78, 0.77, 0.72), (0.62, 0.61, 0.58),
+                               bw=0.15, rh=0.15, msize=0.003, rough=0.2, bump=0.05, offset=0.0, noise=0.04)
+    M["floor_tile"] = mat_brick("HOVD2_Restroom_Floor_Tile", (0.42, 0.42, 0.40), (0.39, 0.39, 0.37),
+                                (0.30, 0.30, 0.28), bw=0.30, rh=0.30, msize=0.004, rough=0.4, bump=0.05, offset=0.0,
+                                noise=0.06)
+    M["carpet_tan"] = mat_wave("HOVD2_Carpet_Tan_Linear", (0.36, 0.29, 0.20), (0.30, 0.24, 0.165), 2.0, 1.0, 0.05,
+                               axis="X", fac_noise=0.3, dist=0.003)
+    M["counter_top"] = new_mat("HOVD2_Counter_Top_Dark", (0.035, 0.033, 0.03), 0.25)[0]
+    M["uph_cream"] = mat_noise("HOVD2_Upholstery_Cream", (0.66, 0.60, 0.48), 0.85, 25.0, 0.08)
+    M["sign_dark"] = new_mat("HOVD2_Sign_Dark", (0.04, 0.04, 0.045), 0.35)[0]
+    M["sign_white"] = new_mat("HOVD2_Sign_Letters_White", (0.85, 0.85, 0.82), 0.4)[0]
+    M["stainless"] = new_mat("HOVD2_Stainless_Steel", (0.55, 0.55, 0.53), 0.3, 1.0)[0]
+    M["mirror"] = new_mat("HOVD2_Mirror", (0.9, 0.9, 0.9), 0.03, 1.0)[0]
     M["base_wood"] = M["wood_dark"]
     return M

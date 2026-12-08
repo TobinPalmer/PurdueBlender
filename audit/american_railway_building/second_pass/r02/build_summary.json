@@ -1,0 +1,493 @@
+{
+ "revision": "r02",
+ "base_asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
+ "notes": [],
+ "context_scene": "Building_american_railway_building",
+ "scenes": [
+  "Building_american_railway_building"
+ ],
+ "removed_first_pass_exterior_objects": 402,
+ "kept_first_pass_interior_objects": 291,
+ "removed_libraries": [
+  "//..\\site\\foliage_library\\engineering_foliage_library.blend"
+ ],
+ "frame": {
+  "L": 15.85466274666689,
+  "W": 8.282116078126856,
+  "T": 0.4,
+  "rot_deg": 39.37181979057327,
+  "origin": [
+   -0.4781379699707031,
+   -0.6578778028488159
+  ]
+ },
+ "openings": [
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "arch",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NW",
+   "kind": "arch",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 3.48,
+   "zs": 5.475,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "ground",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 2.05,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 4.17,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 6.85,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 9.01,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 11.68,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NW",
+   "kind": "ground",
+   "uc": 13.81,
+   "w": 1.17,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SE",
+   "kind": "store",
+   "uc": 7.84,
+   "w": 2.44,
+   "zb": 0.0,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "rect",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "SW",
+   "kind": "rect",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "SW",
+   "kind": "arch",
+   "uc": 4.141058039063428,
+   "w": 1.52,
+   "zb": 3.48,
+   "zs": 5.43,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "NE",
+   "kind": "rect",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "NE",
+   "kind": "rect",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 3.48,
+   "zt": 5.4,
+   "bar": 4.15
+  },
+  {
+   "face": "NE",
+   "kind": "arch",
+   "uc": 4.141058039063428,
+   "w": 1.5,
+   "zb": 3.48,
+   "zs": 5.43,
+   "transom": 5.37,
+   "bar": 4.12,
+   "key_top": 6.675
+  },
+  {
+   "face": "SW",
+   "kind": "ground",
+   "uc": 1.91,
+   "w": 0.87,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "ground",
+   "uc": 6.37,
+   "w": 0.87,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "SW",
+   "kind": "door1",
+   "uc": 4.141058039063428,
+   "w": 0.98,
+   "zb": 0.08,
+   "zt": 2.36
+  },
+  {
+   "face": "NE",
+   "kind": "ground",
+   "uc": 1.91,
+   "w": 0.9,
+   "zb": 1.39,
+   "zt": 2.35
+  },
+  {
+   "face": "NE",
+   "kind": "ground",
+   "uc": 4.14,
+   "w": 0.9,
+   "zb": 1.39,
+   "zt": 2.35
+  }
+ ],
+ "shell": {
+  "faces": 508,
+  "inner_faces": 20,
+  "openings_cut": 34
+ },
+ "lettering": {
+  "font": "C:\\Windows\\Fonts\\pala.ttf",
+  "words": [
+   "AMERICAN RAILWAY",
+   "ASSOCIATION",
+   "BUILDING"
+  ],
+  "stone_edges_u": [
+   1.3010580390634283,
+   4.005058039063428,
+   5.687058039063428,
+   6.981058039063428
+  ],
+  "text_height": 0.32,
+  "condense_sx_over_sy": 0.4828961409109721,
+  "word_widths": [
+   2.2824175701150584,
+   1.4820000000000004,
+   1.0647258561948598
+  ],
+  "date_height": 0.18,
+  "date_width": 0.3
+ },
+ "slabs_remeshed": {
+  "RAIL_Interior_Ground_Floor": {
+   "old_bframe_bbox": [
+    -11.988302230834961,
+    13.434383392333984,
+    -11.915884017944336,
+    13.678150177001953
+   ],
+   "z": [
+    0.03999999910593033,
+    0.23999999463558197
+   ],
+   "new": "rectangle offset -0.395 from the outer wall planes"
+  },
+  "RAIL_Interior_Second_Floor": {
+   "old_bframe_bbox": [
+    -11.988302230834961,
+    13.434383392333984,
+    -11.915884017944336,
+    13.678150177001953
+   ],
+   "z": [
+    3.3299999237060547,
+    3.5199999809265137
+   ],
+   "new": "rectangle offset -0.395 from the outer wall planes"
+  }
+ },
+ "interior_nudges": [
+  {
+   "object": "RAIL_FocusBooth_Seat",
+   "shift_building_frame_m": [
+    0.0,
+    -0.154
+   ]
+  }
+ ],
+ "pendant_cords": 8,
+ "asset_path": "modular/buildings/american_railway_building.blend",
+ "asset_sha256": "d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d",
+ "size_bytes": 1071735,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\american_railway_building\\assets\\r02_d3daff2cde17.blend",
+ "objects_in_collection": 314,
+ "new_exterior_objects": [
+  "RAILX_Base_WaterTable",
+  "RAILX_Date_1926_L",
+  "RAILX_Date_1926_R",
+  "RAILX_Equipment_Yard_Estimate",
+  "RAILX_Frieze_Belts",
+  "RAILX_Glazing",
+  "RAILX_Lights_CardReader",
+  "RAILX_Limestone_Trim",
+  "RAILX_NW_Frieze_Louver",
+  "RAILX_Pendant_Cords",
+  "RAILX_Roof_Membrane_Vents",
+  "RAILX_Rowlock_Arch_Rings",
+  "RAILX_SE_Landing_Pad_Mat",
+  "RAILX_SW_Arch_Curtain",
+  "RAILX_SW_Stoop_Mat",
+  "RAILX_Shell_Brick",
+  "RAILX_Soldier_Lintels",
+  "RAILX_Tablet_Inscription_1",
+  "RAILX_Tablet_Inscription_2",
+  "RAILX_Tablet_Inscription_3",
+  "RAILX_Upper_Ceiling",
+  "RAILX_Window_Door_Frames"
+ ],
+ "meshes": 313,
+ "materials": [
+  "RAIL | blue gray glazing",
+  "RAIL | charcoal furnishings",
+  "RAIL | clear interior glass",
+  "RAIL | dark bronze window frames",
+  "RAIL | light gray meeting chairs",
+  "RAIL | muted teal chair accent",
+  "RAIL | oak work surfaces",
+  "RAIL | planting",
+  "RAIL | sealed warm concrete",
+  "RAIL | warm LED diffuser",
+  "RAIL | warm off-white plaster",
+  "RAIL | white workstation laminate",
+  "RAIL2 | Brick frieze band vertical bond",
+  "RAIL2 | Brick running bond",
+  "RAIL2 | Brick unit A",
+  "RAIL2 | Brick unit B",
+  "RAIL2 | Brick unit C",
+  "RAIL2 | Brick unit D",
+  "RAIL2 | Concrete",
+  "RAIL2 | Curtain sheer white",
+  "RAIL2 | Door mat",
+  "RAIL2 | Fence bronze khaki slats",
+  "RAIL2 | Fence dark bronze pickets",
+  "RAIL2 | Frame dark bronze",
+  "RAIL2 | Frieze joint shadow",
+  "RAIL2 | Glass clear",
+  "RAIL2 | Glass clear dark",
+  "RAIL2 | Glass film pale green",
+  "RAIL2 | Glass frosted mint",
+  "RAIL2 | Limestone",
+  "RAIL2 | Limestone incised letter shadow",
+  "RAIL2 | Metal dark grille",
+  "RAIL2 | Metal light grey",
+  "RAIL2 | Mortar",
+  "RAIL2 | Plaster",
+  "RAIL2 | Roof membrane",
+  "RAIL2 | Sign white"
+ ],
+ "libraries": [],
+ "images": [],
+ "world_bounds": {
+  "min": [
+   -9.948731422424316,
+   -9.577433586120605,
+   0.0
+  ],
+  "max": [
+   11.454967498779297,
+   9.912215232849121,
+   9.65999984741211
+  ]
+ }
+}

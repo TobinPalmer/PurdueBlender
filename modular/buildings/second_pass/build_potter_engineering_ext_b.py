@@ -21,7 +21,7 @@ RECTS = [
     (48.3, 2.15, 52.7, 51.75, (0, 0, 0, 0)),
     (52.7, 2.67, 58.3, 51.19, (0, 1, 1, 1)),
 ]
-ROOF_HOLES = [(15.5, 33.6, 18.3, 37.9)]  # 4S04 stair to the penthouse arm
+ROOF_HOLES = [(15.5, 31.95, 18.3, 36.25)]  # 4S04 stair to the penthouse arm (r03: NW core re-trace, see int_a S1S03)
 PH_STRIP = (27.3, 11.0, 39.9, 43.0)
 PH_ARM = (15.0, 31.0, 27.3, 39.0)
 
@@ -104,6 +104,10 @@ def build_roof():
         cyl(eq, 14.0, y, 0.75 * s, ZR + 0.9 * s, ZR + 1.15 * s, EQ, 16)
     # expansion-joint curb across the east roof (dark line at y 32.2 in the ortho)
     box(eq, 40.1, 32.0, ZR, 57.9, 32.4, ZR + 0.3, MEM)
+    # two minor vents seen in the 2023 ortho (research answer RA9 b, commit a659c95d): a small curb vent at
+    # (45.3, 8.1) and a tiny round vent at (21.0, 4.1) [Est: sizes]
+    box(eq, 44.95, 7.75, ZR, 45.65, 8.45, ZR + 0.35, FR)
+    cyl(eq, 21.0, 4.1, 0.15, ZR, ZR + 0.5, EQ, 12)
 
 
 def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
@@ -122,9 +126,14 @@ def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
         window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
 
 
-def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.07):
-    """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with close vertical fins (~1.07 m;
-    ~25 visible on the west face) between a sill band and a plain cornice, over a dark brick base; no windows.
+def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.8, s_start=0.0, face_len=None):
+    """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with vertical fins between a sill
+    band and a plain cornice, over a dark brick base; no windows. Fin pitch 1.8 m [M/Est, 2026-12-07 ~23:26Z]:
+    cam18 autocorrelation gives a 19 px period on the west face (~10.4-11.7 px/m there -> 1.6-1.8 m) and 10-11 px
+    on the ~70 px south face (6.5-7 bays of 12.6 m). Research answer RA9 a (commit a659c95d) confirms ~1.80 m: west
+    face 18 bays / 19 fins incl. both corners (2 interior fins north of the 4S04 arm, 3-4 hidden behind it, 12 south
+    of it), south face 7 bays / 8 fins. The earlier 1.07 m pitch drew about twice as many fins as the photo shows.
+    s_start/face_len keep one fin rhythm along a face split into segments (the west face around the arm).
     East/north faces assumed to match the west [Est]. ext_end closes the cornice at a convex corner."""
     F, L = seg_frame(x0, y0, x1, y1)
     e = 0.12 if ext_end else 0.0
@@ -141,18 +150,36 @@ def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, 
         if z0 < zb:
             fbox(acc, F, 0.0, L + e, 0.0, 0.12, zb, zb + 0.15, PRE)
             zf = zb + 0.15
-        nb = max(1, round(L / pitch))
-        m = L / nb
+        fl = face_len or L
+        nb = max(1, round(fl / pitch))
+        m = fl / nb
         for i in range(1, nb):
-            fbox(acc, F, m * i - 0.1, m * i + 0.1, 0.0, 0.12, zf, zc, PRE)
+            s = m * i - s_start
+            if 0.15 < s < L - 0.15:
+                fbox(acc, F, s - 0.1, s + 0.1, 0.0, 0.12, zf, zc, PRE)
 
 
-def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop):
-    """r03 [E: cam18 2015]: the 4S04 arm is windowless red-brown brick with a thin pale coping."""
+def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, holes=()):
+    """r03 [E: cam18 2015]: the 4S04 arm is windowless red-brown brick with a thin pale coping. holes: door openings
+    (s0, s1, za, zb) in the wall frame."""
     F, L = seg_frame(x0, y0, x1, y1)
-    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, [], BRICK, mat_in=WALL)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, list(holes), BRICK, mat_in=WALL)
     holes_wall(acc, F, 0.0, L, -0.3, 0.0, zroof, ztop, [], BRICK)
     fbox(acc, F, -0.02, L + 0.02, -0.34, 0.06, ztop, ztop + 0.08, COP)
+
+
+def roof_door(acc, F, a, b, za, zb):
+    """r03 (RA10 b, commit b724f5c8: potter_study.pdf p.57): ~1.5 m double roof-access door from the 4S04 arm onto
+    the main roof. Dark hollow-metal pair with vertical pulls in a dark frame, set mid-wall [Est: leaf type, colour,
+    height]."""
+    for (s0, s1, z0, z1) in ((a, b, zb - 0.06, zb), (a, a + 0.06, za, zb), (b - 0.06, b, za, zb)):
+        fbox(acc, F, s0, s1, -0.2, -0.1, z0, z1, FR)
+    w = (b - a - 0.12 - 0.006) / 2
+    for k in range(2):
+        la = a + 0.06 + k * (w + 0.006)
+        fbox(acc, F, la, la + w, -0.1725, -0.1275, za, zb - 0.06, FR)
+        hs = la + w - 0.12 if k == 0 else la + 0.12
+        fbox(acc, F, hs - 0.015, hs + 0.015, -0.1275, -0.09, za + 0.9, za + 1.25, RAIL)
 
 
 def build_penthouse():
@@ -165,18 +192,21 @@ def build_penthouse():
     ph_strip_wall(acc, sx0, sy0, sx1, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
-    ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP)
-    ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
+    ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP, face_len=sy1 - sy0)
+    door = (sx0 - 25.5, sx0 - 24.0, ZR, ZR + 2.2)  # r03 (RA10 b): roof door at x 24.0-25.5 in the arm's north wall
+    ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP, [door])
+    roof_door(bucket("POTR_SP_Ext_Penthouse_Roof_Door", "E"), seg_frame(sx0, ay1, ax0, ay1)[0], *door)
     ph_brick_wall(accb, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
     ph_brick_wall(accb, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
-    ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True)
-    ph_strip_wall(acc, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP)
+    ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True, s_start=sy1 - ay0, face_len=sy1 - sy0)
+    ph_strip_wall(acc, sx0, ay1, sx0, ay0, A_ROOF, S_ROOF - 0.3, S_TOP, s_start=sy1 - ay1, face_len=sy1 - sy0)
     box(accr, sx0 + 0.28, sy0 + 0.28, S_ROOF - 0.3, sx1 - 0.28, sy1 - 0.28, S_ROOF, MEM, under(MEM, DECK))
     box(accr, ax0 + 0.28, ay0 + 0.28, A_ROOF - 0.3, sx0 + 0.3, ay1 - 0.28, A_ROOF, MEM, under(MEM, DECK))
-    # r03: no boxes on the strip roof in the 2023 ortho; three dark ~0.9 m hatches/louvred vents on the arm and the
-    # strip roof edge [Est: ortho positions]
+    # r03: no boxes on the strip roof in the 2023 ortho; three dark ~0.9 m hatches/louvred vents at the research
+    # lead's ortho fit (RA9 b, commit a659c95d: (24.1, 36.6), (26.0, 35.5), (27.7, 36.1)); the third sits 0.4 m east
+    # of the fit (x 28.1, strip roof) so it clears the strip's west parapet at x 27.3-27.6 [Est: sizes]
     eq = bucket("POTR_SP_Ext_Roof_Equipment", "Est")
-    for (x, y, z) in ((25.0, 37.8, A_ROOF), (26.6, 36.6, A_ROOF), (29.6, 37.0, S_ROOF)):
+    for (x, y, z) in ((24.1, 36.6, A_ROOF), (26.0, 35.5, A_ROOF), (28.1, 36.1, S_ROOF)):
         box(eq, x - 0.45, y - 0.45, z, x + 0.45, y + 0.45, z + 0.35, FR)
     # penthouse interior: floor finish, air handlers, ducts, lights
     ins = bucket("POTR_SP_Interior_Penthouse_Floor", "Est")
@@ -185,7 +215,7 @@ def build_penthouse():
             quad_up(ins, x0, y0, x1, y1, ZR + 0.004, CONC)
     ah = bucket("POTR_SP_Interior_Penthouse_AHUs", "Est")
     for (x0, y0, x1, y1, h) in ((29.0, 13.5, 37.6, 19.5, 2.7), (29.0, 22.0, 37.6, 28.0, 2.7), (29.4, 32.5, 37.6, 40.6, 2.9),
-                                (19.6, 32.0, 26.2, 34.9, 2.0), (19.6, 35.8, 26.2, 38.3, 2.0)):
+                                (19.6, 32.0, 26.2, 34.9, 2.0), (19.6, 35.9, 26.2, 37.4, 2.0)):  # r03: 1.2 m kept clear to the roof door
         box(ah, x0, y0, ZR + 0.15, x1, y1, ZR + 0.15 + h, AHU)
         box(ah, x0 - 0.1, y0 - 0.1, ZR, x1 + 0.1, y1 + 0.1, ZR + 0.15, CONC)
         for k in range(1, int((x1 - x0) / 1.6)):

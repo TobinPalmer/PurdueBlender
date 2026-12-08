@@ -1,0 +1,191 @@
+{
+ "asset": "modular/buildings/agricultural_administration_building.blend",
+ "asset_bytes": 843773,
+ "asset_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
+ "blender": "5.2.3 LTS",
+ "build_seconds": 16.6,
+ "builder": "modular/buildings/build_agricultural_administration_building_second_pass_r01.py",
+ "builder_sha256": "7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b",
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\agricultural_administration_building\\assets\\r01_f5375efb4b13.blend",
+ "finished": "2026-12-07T19:59:49",
+ "rev": "r01",
+ "summary": {
+  "bounds_max": [
+   29.5767,
+   16.8839,
+   21.8
+  ],
+  "bounds_min": [
+   -34.4799,
+   -25.8857,
+   0.0
+  ],
+  "footprint": {
+   "max_ring_to_z0_m": 1.4668292244451573e-06,
+   "max_z0_to_ring_m": 1.4668292244451573e-06,
+   "ring_verts": 24,
+   "shell_min_z": 0.0,
+   "z0_verts": 24
+  },
+  "object_count": 20,
+  "objects": {
+   "AGAD_Base_Panels": {
+    "faces": 288,
+    "materials": [
+     "AGAD_SP_Brick_Base_Panel"
+    ],
+    "parent": "AssetRoot",
+    "verts": 384
+   },
+   "AGAD_Blinds": {
+    "faces": 47,
+    "materials": [
+     "AGAD_SP_Blind_Cream"
+    ],
+    "parent": "AssetRoot",
+    "verts": 188
+   },
+   "AGAD_Brick_Pilasters": {
+    "faces": 257,
+    "materials": [
+     "AGAD_SP_Brick_Russet"
+    ],
+    "parent": "AssetRoot",
+    "verts": 342
+   },
+   "AGAD_Brick_Walls": {
+    "faces": 1049,
+    "materials": [
+     "AGAD_SP_Brick_Russet"
+    ],
+    "parent": "AssetRoot",
+    "verts": 1882
+   },
+   "AGAD_Cornice": {
+    "faces": 2712,
+    "materials": [
+     "AGAD_SP_Limestone_Cornice"
+    ],
+    "parent": "AssetRoot",
+    "verts": 3616
+   },
+   "AGAD_Doors": {
+    "faces": 456,
+    "materials": [
+     "AGAD_SP_Bronze_Door"
+    ],
+    "parent": "AssetRoot",
+    "verts": 608
+   },
+   "AGAD_GIS_outline_primary_shell": {
+    "faces": 1045,
+    "materials": [
+     "AGAD_SP_Limestone_Ashlar"
+    ],
+    "parent": "AssetRoot",
+    "verts": 1932
+   },
+   "AGAD_Glass": {
+    "faces": 138,
+    "materials": [
+     "AGAD_SP_Glass"
+    ],
+    "parent": "AssetRoot",
+    "verts": 1606
+   },
+   "AGAD_Inscription": {
+    "faces": 850,
+    "materials": [
+     "AGAD_SP_Limestone_Incised"
+    ],
+    "parent": "AssetRoot",
+    "verts": 1176
+   },
+   "AGAD_Interior_Backing": {
+    "faces": 138,
+    "materials": [
+     "AGAD_SP_Interior_Dark"
+    ],
+    "parent": "AssetRoot",
+    "verts": 1606
+   },
+   "AGAD_Limestone_Trim": {
+    "faces": 7291,
+    "materials": [
+     "AGAD_SP_Limestone_Trim"
+    ],
+    "parent": "AssetRoot",
+    "verts": 10198
+   },
+   "AGAD_Porch_Roof": {
+    "faces": 5,
+    "materials": [
+     "AGAD_SP_Roof_StandingSeam"
+    ],
+    "parent": "AssetRoot",
+    "verts": 6
+   },
+   "AGAD_Rails": {
+    "faces": 150,
+    "materials": [
+     "AGAD_SP_Aluminium_Rail"
+    ],
+    "parent": "AssetRoot",
+    "verts": 200
+   },
+   "AGAD_Roof": {
+    "faces": 28,
+    "materials": [
+     "AGAD_SP_Roof_StandingSeam"
+    ],
+    "parent": "AssetRoot",
+    "verts": 40
+   },
+   "AGAD_Roof_Vents_Dark": {
+    "faces": 42,
+    "materials": [
+     "AGAD_SP_Vent_Dark"
+    ],
+    "parent": "AssetRoot",
+    "verts": 72
+   },
+   "AGAD_Roof_Vents_White": {
+    "faces": 12,
+    "materials": [
+     "AGAD_SP_Vent_White"
+    ],
+    "parent": "AssetRoot",
+    "verts": 16
+   },
+   "AGAD_Terrace_Ashlar": {
+    "faces": 6,
+    "materials": [
+     "AGAD_SP_Limestone_Ashlar"
+    ],
+    "parent": "AssetRoot",
+    "verts": 8
+   },
+   "AGAD_Terrace_Deck": {
+    "faces": 6,
+    "materials": [
+     "AGAD_SP_Roof_Membrane"
+    ],
+    "parent": "AssetRoot",
+    "verts": 8
+   },
+   "AGAD_Window_Frames": {
+    "faces": 7067,
+    "materials": [
+     "AGAD_SP_Bronze_Frame"
+    ],
+    "parent": "AssetRoot",
+    "verts": 10838
+   },
+   "AssetRoot": {
+    "parent": null,
+    "type": "EMPTY"
+   }
+  },
+  "revision": "r01"
+ }
+}

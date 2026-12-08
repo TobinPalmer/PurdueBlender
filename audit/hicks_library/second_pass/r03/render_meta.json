@@ -1,0 +1,188 @@
+{
+  "building_id": "hicks_library",
+  "revision": "r03",
+  "asset": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
+  "blender": "5.2.3 LTS (Cycles, CPU, OpenImageDenoise)",
+  "produced_by": "ONE Blender session: tools/pipeline.py with tools/jobs/job_r03.json, launched by audit/second_pass_rossen_next30/tools/run_blender.py --building hicks_library (log .git/next30/logs/blender_hicks_library_20261207_211653_30264.log); pipeline log lines: PIPE_STEP build OK 0s | PIPE_STEP fresh_open OK 0s | PIPE_STEP mr_compare OK 62s | PIPE_STEP mr_closeups OK 215s | PIPE_STEP sp_grade OK 278s | PIPE_STEP mr_cuts OK 78s | PIPE_DONE ALL_OK",
+  "pipeline_steps": [
+    {
+      "name": "build",
+      "what": "open the base copy (SHA 3fc4a157...) and run build_hicks_library_second_pass.py, which saves modular/buildings/hicks_library.blend and writes build_log.json"
+    },
+    {
+      "name": "fresh_open",
+      "what": "re-open the saved asset fresh (open_mainfile) and run audit/second_pass_rossen_next30/tools/fresh_open_check.py -> fresh_open.json"
+    },
+    {
+      "name": "mr_compare",
+      "what": "match_render.py --views phys23,plan --samples 10 --scale 2 -> comparisons/"
+    },
+    {
+      "name": "mr_closeups",
+      "what": "match_render.py --views c_erecess2,c_eslot,w_elev,c_wslot,c_nrecess,s_elev,c_sslot,c_coping --samples 8 --res 900 -> closeups/"
+    },
+    {
+      "name": "sp_grade",
+      "what": "sp_render.py --views east,west,north,south --res 1100 --samples 10 --collection HIKS_SP_Exterior -> renders_grade/"
+    },
+    {
+      "name": "mr_cuts",
+      "what": "match_render.py --views cut_x,cut_y,cut_z --samples 8 --res 900 -> C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r03_cuts (cache; copied to interior_cuts/)"
+    }
+  ],
+  "sets": {
+    "renders_grade": {
+      "role": "PRIMARY grading set: sp_render views east, north, south, west (sp_render.py --views east,west,north,south --res 1100 --samples 10 --collection HIKS_SP_Exterior -> renders_grade/)",
+      "framing": "framed on the bounds of collection HIKS_SP_Exterior (box, berms, recess fronts, site lawn and paving, x +-20.3 m, y -14.8..15.0 m)",
+      "lighting": "as in render_settings.json: sun from the SE (az 145, el 40), world (0.62, 0.72, 0.85) x 0.6, exposure -0.4, Standard view transform",
+      "notes": "sp_render is a shared script (not editable). Its own ground plane SP_Ground (grey 0.32) shows a glossy sky streak in some views (eye_west, north, northwest) and it frames the site from far away, so the building is small in the frame; closeups/ gives the near views."
+    },
+    "closeups": {
+      "tool": "tools/match_render.py (works on the opened file, never saves it)",
+      "lighting": "sun az 145 / el 40 (same as sp_render), world (0.62, 0.72, 0.85) x 0.6, exposure -0.4, Standard, 900 x 600 px, 8 samples",
+      "ground": "a temporary matte plane MR_Ground at z -0.02 (grey 0.24, roughness 1.0, low specular) so views from outside the 40 m site do not see the soil plinth sides; it is never saved",
+      "views_loc_target_lens_mm": {
+        "c_coping": [
+          [
+            16,
+            10,
+            6.5
+          ],
+          [
+            13.1,
+            6.35,
+            4.7
+          ],
+          35
+        ],
+        "c_erecess2": [
+          [
+            20,
+            -1.0,
+            1.7
+          ],
+          [
+            13.0,
+            0.5,
+            1.4
+          ],
+          30
+        ],
+        "c_eslot": [
+          [
+            23,
+            -4.8,
+            1.7
+          ],
+          [
+            13.13,
+            -4.8,
+            2.0
+          ],
+          35
+        ],
+        "c_nrecess": [
+          [
+            0,
+            16,
+            1.7
+          ],
+          [
+            0,
+            5,
+            1.6
+          ],
+          28
+        ],
+        "c_sslot": [
+          [
+            -8.5,
+            -17,
+            1.7
+          ],
+          [
+            -8.5,
+            -7.55,
+            2.0
+          ],
+          35
+        ],
+        "c_wslot": [
+          [
+            -23,
+            -4.6,
+            1.7
+          ],
+          [
+            -13.08,
+            -4.6,
+            2.0
+          ],
+          35
+        ],
+        "s_elev": [
+          [
+            0.4,
+            -46,
+            1.6
+          ],
+          [
+            0.4,
+            -0.6,
+            2.2
+          ],
+          35
+        ],
+        "w_elev": [
+          [
+            -48,
+            -0.6,
+            1.6
+          ],
+          [
+            0,
+            -0.6,
+            2.2
+          ],
+          35
+        ]
+      },
+      "view_notes": "asset-local metres, z up, +y north. s_elev / w_elev: eye-height elevations, approximate framing of e-Archives pulibraries 150 / 151 (1982). c_eslot / c_sslot / c_wslot: slot close-ups. c_erecess2: E recess from the SE (door at the S end). c_herring is a legacy name: the berm field is running bond along the fall line."
+    },
+    "comparisons": {
+      "phys23.jpg": "camera Cam_HIKS_08_PHYS23_NE_Match (pose fitted to PHYS23 by tools/cam_fit.py, research/cam_fit_phys23_v2.json: local (16.681, 9.908, 0.777), heading 225.1, pitch 7.0, lens 14.813 mm), 1232 x 818 px (2x the 616 x 409 photo), sun az 150 / el 60 (estimate from the photo's shadows), exposure -0.1; samples 10",
+      "cmp_phys23.jpg": "tools/compare.py: photo | render warped into the photo radial lens (k1 0.219, f 253.47 px) | 50 % blend | render edges over the photo; COMPARE_STATS photo/render {'wall_left': [[100.4, 86.0, 84.8], [96.3, 87.6, 88.3]], 'wall_right': [[115.5, 111.5, 110.9], [108.4, 108.9, 114.1]], 'berm_left': [[220.9, 195.3, 182.6], [184.0, 150.7, 128.9]], 'berm_right': [[206.8, 150.9, 120.4], [154.2, 125.8, 107.6]], 'lawn': [[78.3, 83.8, 12.1], [78.0, 87.2, 25.0]]}",
+      "plan.jpg": "orthographic top view, 60 m square centred on the local origin (north up), 1060 px, sun az 175 / el 33 (orthophoto 2023-02-11 near midday)",
+      "cmp_plan_orthophoto.jpg": "tools/plan_compare.py: ESRI z20 orthophoto (2023-02-11, +-30 m) | plan render | 50 % blend, 10 m grid",
+      "before_after/": "tools/before_after.py: r01 renders_grade (left) vs r03 renders_grade (right), the views present in both",
+      "before_after_closeups/": "tools/before_after.py: r01 closeups vs r03 closeups (views present in both)",
+      "before_after_matched/": "tools/before_after.py: r01 vs r03 phys23 / plan / cmp_phys23 / cmp_plan_orthophoto",
+      "hp/": "tools/hires_pairs.py: the 1920 x 1278 original of the PHYS23 photo (WILCOX15_NE; credit Purdue University / Rebecca Wilcox; the photo itself stays in the cache) vs the r03 phys23 render warped into its lens: hp_<box>.jpg detail pairs, warped_full.jpg, blend_full.jpg. Known bias: up to 1.5 px vertical offset at 1920 px (616 x 409 vs 1920 x 1278 aspect).",
+      "hp_prev/": "the same for the r01 phys23 render",
+      "before_after_hp/": "tools/before_after.py: hp_prev (r01) vs hp (r03) detail pairs",
+      "photo_stats.txt": "tools/photo_stats.py: median colours photo vs warped render in fixed wall / berm / coping regions, E-face joint search"
+    },
+    "interior_cuts": {
+      "views": "cut_x: section plane x = 0, camera on +x looking west, ortho 34 m, centre z -4.5; cut_y: section plane y = 0, camera on +y looking south, ortho 44 m, centre z -4.5; cut_z: plan cut at z -3.6 m (camera at z 60, clip_start 63.6) looking down on the underground floor, ortho 44 m",
+      "settings": "orthographic, camera clip_start at the section plane, soil plinth, plinth ground and MR_Ground hidden, shadows off, sun az 145 / el 40, samples 8",
+      "purpose": "interior presence record only (exterior-only mode; interior not scored)"
+    },
+    "contact_sheets": "contact_closeups_01.jpg, contact_renders_grade_01.jpg (tools/sheet_dir.py, 4 columns x 400 px)"
+  },
+  "builder_sha256_16": {
+    "build_hicks_library_second_pass_r03.py": {
+      "live_sha256": "0ad7673c13d28e32",
+      "bytes": 39500
+    },
+    "build_hicks_library_sp_geo_r03.py": {
+      "live_sha256": "3dacdf92cfb3a663",
+      "bytes": 6646
+    },
+    "build_hicks_library_sp_mats_r03.py": {
+      "live_sha256": "8379115c97b8e74f",
+      "bytes": 13464
+    }
+  },
+  "generated_at": "2026-12-08T02:28:09Z"
+}

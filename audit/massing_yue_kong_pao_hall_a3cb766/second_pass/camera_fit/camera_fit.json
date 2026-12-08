@@ -161,5 +161,536 @@
     ]
    }
   }
+ },
+ "m_p4": {
+  "params": {
+   "x": -4.9097,
+   "y": -582.174,
+   "z": 1.3738,
+   "hdg": 81.0603,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "lens": 60.5941,
+   "sx": -0.2429,
+   "sy": 0.2284
+  },
+  "rms_px": 1.78,
+  "n_points": 20,
+  "fixed": [
+   "pitch",
+   "roll"
+  ],
+  "image": "P4_rueff_banner_1600.jpg",
+  "size": [
+   1170,
+   565
+  ],
+  "residuals_px": {
+   "b1_TL": [
+    1.7,
+    -1.9
+   ],
+   "b1_TR": [
+    -0.5,
+    -1.8
+   ],
+   "b2_TL": [
+    -0.0,
+    -1.8
+   ],
+   "b2_TR": [
+    -1.3,
+    0.0
+   ],
+   "b3_TL": [
+    0.1,
+    -1.3
+   ],
+   "b3_TR": [
+    -1.3,
+    -0.1
+   ],
+   "b4_TL": [
+    -1.0,
+    -0.4
+   ],
+   "b4_TR": [
+    -1.1,
+    0.1
+   ],
+   "b5_TL": [
+    -0.1,
+    -0.0
+   ],
+   "b5_TR": [
+    -0.1,
+    0.2
+   ],
+   "b6_TL": [
+    0.9,
+    -0.0
+   ],
+   "b6_TR": [
+    0.5,
+    -0.2
+   ],
+   "b7_TL": [
+    1.0,
+    0.4
+   ],
+   "b7_TR": [
+    0.6,
+    0.8
+   ],
+   "brick_top_j2": [
+    0.1,
+    -0.7
+   ],
+   "brick_top_j3": [
+    0.4,
+    5.3
+   ],
+   "jx_W1_8.85": [
+    0.0,
+    -2.0
+   ],
+   "jx_W1_6.41": [
+    0.0,
+    1.7
+   ],
+   "jx_W3_11.29": [
+    0.1,
+    -0.2
+   ],
+   "jx_W3_8.85": [
+    0.1,
+    2.0
+   ]
+  },
+  "checks_px": {
+   "W1_TL_head5.25": {
+    "picked": [
+     283.0,
+     330.0
+    ],
+    "model": [
+     287.7,
+     335.6
+    ]
+   },
+   "W1_TR_head5.25": {
+    "picked": [
+     340.8,
+     345.0
+    ],
+    "model": [
+     342.6,
+     351.4
+    ]
+   },
+   "E1_TL_head5.25": {
+    "picked": [
+     823.5,
+     457.0
+    ],
+    "model": [
+     825.8,
+     460.9
+    ]
+   },
+   "W1_rail3.90": {
+    "picked": [
+     283.0,
+     400.0
+    ],
+    "model": [
+     287.7,
+     410.1
+    ]
+   },
+   "W1_canopy_top2.95_back": {
+    "picked": [
+     283.0,
+     451.0
+    ],
+    "model": [
+     283.6,
+     462.1
+    ]
+   },
+   "E1_joint6.41": {
+    "picked": [
+     832.5,
+     431.0
+    ],
+    "model": [
+     834.9,
+     436.2
+    ]
+   },
+   "E1_joint8.85": {
+    "picked": [
+     832.5,
+     377.0
+    ],
+    "model": [
+     834.9,
+     381.2
+    ]
+   }
+  }
+ },
+ "m_ptf01": {
+  "params": {
+   "x": -20.9949,
+   "y": -612.5116,
+   "z": 1.6042,
+   "hdg": 32.3897,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "lens": 66.2729,
+   "sx": 0.0,
+   "sy": 0.1539
+  },
+  "rms_px": 0.77,
+  "n_points": 26,
+  "fixed": [
+   "pitch",
+   "roll",
+   "sx"
+  ],
+  "image": "PTF_p01_cover_west_twilight.jpg",
+  "size": [
+   1600,
+   833
+  ],
+  "residuals_px": {
+   "corner_top": [
+    2.1,
+    1.8
+   ],
+   "far_coping": [
+    -0.2,
+    1.3
+   ],
+   "frame_top_x1085": [
+    -0.0,
+    -0.4
+   ],
+   "frame_bot_x1085": [
+    -0.0,
+    0.0
+   ],
+   "frame_top_x1070": [
+    -0.0,
+    -0.4
+   ],
+   "frame_bot_x1070": [
+    -0.0,
+    0.4
+   ],
+   "frame_top_x1100": [
+    -0.1,
+    -0.4
+   ],
+   "frame_bot_x1100": [
+    -0.1,
+    0.7
+   ],
+   "frame_top_x953": [
+    0.1,
+    -0.7
+   ],
+   "frame_bot_x953": [
+    0.1,
+    0.1
+   ],
+   "frame_top_x966": [
+    0.1,
+    -0.4
+   ],
+   "frame_bot_x966": [
+    0.1,
+    -0.2
+   ],
+   "frame_top_x834": [
+    0.1,
+    0.3
+   ],
+   "frame_bot_x834": [
+    0.1,
+    -0.2
+   ],
+   "frame_top_x846": [
+    0.2,
+    -0.4
+   ],
+   "frame_bot_x846": [
+    0.2,
+    0.5
+   ],
+   "joint11.29_x1235": [
+    -0.5,
+    -0.2
+   ],
+   "joint8.85_x1235": [
+    -0.5,
+    -0.6
+   ],
+   "joint6.41_x1235": [
+    -0.5,
+    -1.0
+   ],
+   "joint3.97_x1235": [
+    -0.5,
+    0.6
+   ],
+   "joint1.54_x1235": [
+    -0.5,
+    -0.2
+   ],
+   "joint11.29_x715": [
+    0.0,
+    -0.5
+   ],
+   "joint8.85_x715": [
+    0.0,
+    -0.0
+   ],
+   "joint6.41_x715": [
+    0.0,
+    -0.5
+   ],
+   "joint3.97_x715": [
+    0.0,
+    0.1
+   ],
+   "joint1.54_x715": [
+    0.0,
+    0.2
+   ]
+  },
+  "checks_px": {
+   "towerW_top_SE": {
+    "picked": [
+     null,
+     null
+    ],
+    "model": [
+     647.9,
+     179.2
+    ]
+   },
+   "towerW_top_SW": {
+    "picked": [
+     null,
+     null
+    ],
+    "model": [
+     478.9,
+     163.4
+    ]
+   }
+  }
+ },
+ "m_ptf01_aspect": {
+  "params": {
+   "x": -14.87958,
+   "y": -574.01281,
+   "z": 1.25221,
+   "hdg": 57.42264,
+   "pitch": 0.0,
+   "roll": 0.0,
+   "lens": 36.83994,
+   "sx": -0.0407,
+   "sy": 0.16286,
+   "a": 0.73744
+  },
+  "rms_px": 1.52,
+  "n_points": 31,
+  "n_vanishing_points": 2,
+  "fixed": [
+   "pitch",
+   "roll"
+  ],
+  "image": "PTF_p01_cover_west_twilight.jpg",
+  "size": [
+   1600,
+   833
+  ],
+  "model": "pinhole (cam_fit.project) then x_photo = cx + a (x - cx), cx = W/2 - sx W (horizontal pixel aspect a)",
+  "residuals_px": {
+   "corner_top": [
+    2.4,
+    2.9
+   ],
+   "far_coping": [
+    -2.4,
+    3.1
+   ],
+   "frame_top_x1085": [
+    0.3,
+    0.3
+   ],
+   "frame_bot_x1085": [
+    0.3,
+    -0.9
+   ],
+   "frame_top_x1070": [
+    0.3,
+    0.3
+   ],
+   "frame_bot_x1070": [
+    0.3,
+    -0.4
+   ],
+   "frame_top_x1100": [
+    0.3,
+    0.3
+   ],
+   "frame_bot_x1100": [
+    0.3,
+    -0.3
+   ],
+   "frame_top_x953": [
+    0.1,
+    0.2
+   ],
+   "frame_bot_x953": [
+    0.1,
+    -0.2
+   ],
+   "frame_top_x966": [
+    0.1,
+    0.5
+   ],
+   "frame_bot_x966": [
+    0.1,
+    -0.5
+   ],
+   "frame_top_x834": [
+    -0.5,
+    1.4
+   ],
+   "frame_bot_x834": [
+    -0.5,
+    0.2
+   ],
+   "frame_top_x846": [
+    -0.4,
+    0.8
+   ],
+   "frame_bot_x846": [
+    -0.4,
+    0.8
+   ],
+   "joint11.29_x1235": [
+    -0.1,
+    0.6
+   ],
+   "joint8.85_x1235": [
+    -0.1,
+    -0.5
+   ],
+   "joint6.41_x1235": [
+    -0.1,
+    -1.6
+   ],
+   "joint3.97_x1235": [
+    -0.1,
+    -0.7
+   ],
+   "joint1.54_x1235": [
+    -0.1,
+    -2.2
+   ],
+   "joint11.29_x715": [
+    -1.4,
+    1.0
+   ],
+   "joint8.85_x715": [
+    -1.4,
+    1.4
+   ],
+   "joint6.41_x715": [
+    -1.4,
+    0.7
+   ],
+   "joint3.97_x715": [
+    -1.4,
+    1.1
+   ],
+   "joint1.54_x715": [
+    -1.4,
+    1.1
+   ]
+  },
+  "west_face_residuals_px": {
+   "towNW_top": [
+    4.4,
+    -2.0
+   ],
+   "towSW_top": [
+    1.2,
+    -5.1
+   ],
+   "MAIN_NW_top": [
+    -0.3,
+    -2.0
+   ],
+   "NW_SW_top": [
+    2.0,
+    -4.3
+   ],
+   "NW_NW_top": [
+    -1.0,
+    4.2
+   ]
+  },
+  "vanishing_points_x": {
+   "vp_u": {
+    "observed": 1690.0,
+    "model": 1696.4
+   },
+   "vp_v": {
+    "observed": -900.0,
+    "model": -888.7
+   }
+  },
+  "checks_px": {
+   "boxA_SW_top": {
+    "picked": [
+     858,
+     62
+    ],
+    "model": [
+     894.4,
+     62.8
+    ]
+   },
+   "MAIN_SW_top": {
+    "picked": [
+     693,
+     118
+    ],
+    "model": [
+     696.2,
+     105.3
+    ]
+   }
+  },
+  "blender_unsqueezed": {
+   "image": "camera_fit/PTF_p01_unsqueezed.jpg",
+   "size": [
+    2170,
+    833
+   ],
+   "lens": 27.163,
+   "shift_x": -0.0407,
+   "shift_y": 0.1201,
+   "sensor_fit": "HORIZONTAL",
+   "sensor_mm": 36.0
+  },
+  "note": "adopted PTF p01 camera (modeler_measurements_2.md section 11); box A corner residual is unresolved (camera-model residual, lens distortion untested); the a = 1 joint fit gives wall rms 19.6 px (rejected)"
  }
 }

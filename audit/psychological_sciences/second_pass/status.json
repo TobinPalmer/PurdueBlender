@@ -13,6 +13,7 @@
     "checked_revision": "r01 (provisional)"
   },
   "phase": "fixing",
+  "resume_point": "Resumed 2026-12-08T02:22Z: r02 chained rev_pipeline job re-queued (builder as committed in 02502a3b); after it: make_comparisons, change_log r02, commit, fresh primary reviewer review_r02. RESEARCH REQUEST 11 sent 02:23Z.",
   "current_revision": "r01",
   "current_asset_sha256": "3e2648a40998623975a577ac57243449a93e7eb2928f2a05831184567c3c3c28",
   "reviews": [
@@ -38,5 +39,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T15:12:09Z"
+  "updated_at": "2026-12-08T02:24:00Z"
 }

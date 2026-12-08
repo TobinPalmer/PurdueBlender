@@ -57,7 +57,7 @@ def pair(a):
     h = a.height
     ref = ref.resize((int(ref.width * h / ref.height), h), Image.LANCZOS)
     ren = ren.resize((int(ren.width * h / ren.height), h), Image.LANCZOS)
-    label(ref, 'REFERENCE: ' + os.path.basename(a.reference))
+    label(ref, a.ref_label or ('REFERENCE: ' + os.path.basename(a.reference)))
     label(ren, 'RENDER: ' + os.path.basename(a.render) + ((' | ' + a.label) if a.label else ''))
     sheet = Image.new('RGB', (ref.width + ren.width + 6, h), (255, 255, 255))
     sheet.paste(ref, (0, 0))
@@ -72,6 +72,7 @@ def main():
     c.add_argument('--cols', type=int, default=4); c.add_argument('--width', type=int, default=1600)
     p = sub.add_parser('pair'); p.add_argument('out'); p.add_argument('reference'); p.add_argument('render')
     p.add_argument('--label', default=''); p.add_argument('--height', type=int, default=700)
+    p.add_argument('--ref-label', default='', help='replaces the left label (e.g. BEFORE: baseline north.png)')
     a = ap.parse_args()
     sheet = contact(a) if a.cmd == 'contact' else pair(a)
     q = save_jpeg(sheet, a.out)

@@ -6,6 +6,70 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **03:10Z (12-08): RESEARCH ANSWER 9 installed before Blender started.** RL answer 03:00Z (research commit 197de67e).
+  Ground builder now: 12 columns x −2.45/5.88/14.21 by y −16.85/−10.74/−4.63/+1.46 (0.86 m); breezeway open to y 6.87
+  (x < 9.80) / −2.45 (x > 9.80); solid north core y 6.87..13.35; E lobby wing x 9.80..13.30, y −2.45..6.87 with door
+  sets y −1.95..−0.35 and 3.95..6.15 on the x 13.30 wall; no W lobby; NW vestibule S wall solid. Tested first in a
+  cache copy (`<cache>\alt_ra9\`), copied in at 03:09Z with `multi_r02_blender.log` absent. Dry run of the installed
+  builder: 0 errors, 54 objects, 8881 faces, same_normal 0, outside []. change_log r02 Ground storey, checklist rows
+  19/23/26 and the evidence file updated. r02 job (task-1825, 02:22Z) still queued, position 11 of 30 at 03:09Z.
+  RR9 is answered; next request number 10.
+
+- **02:50Z (12-08): late r02 column edit committed before Blender started.** Breezeway columns moved onto the F3 grid
+  (x −2.30/5.90/14.10 by y −16.85/−10.74/−4.63, 0.86 m; ESTIMATE, RESEARCH REQUEST 9 pending), dry run clean (0
+  errors, 9026 faces, outside []). Evidence: `evidence/breezeway_columns_backprojection.md`; change_log r02 + checklist
+  row 26. `tools/dry_run_builder.py` gained `DRY_ALT_DIR`. r02 job (02:22Z) still queued in the main lane (position 14
+  of 24 at 02:38Z). Do NOT edit builders once `<cache>\multi_r02_blender.log` exists.
+
+- **02:23Z (12-08): resumed after the 02:20Z UNPAUSE (and server restart).** Asset still r01 604fd8fde85f (hash
+  checked), working tree clean. Re-queued `make_revision.py r02 --prev r01 --build --coplanar <cache>\coplanar_r02.json
+  > <cache>\make_rev_r02.log` at 02:22Z (main lane; builds a5d1966b). Sent `math_sciences RESEARCH REQUEST 9`
+  (breezeway column positions, item 1 below) to the research lead and `RR-PENDING math_sciences 9` to the
+  coordinator. If the answer arrives before Blender starts (`<cache>\multi_r02_blender.log` absent), fold it into
+  the ground builder + dry run; otherwise it goes into r03. Next request number: 10.
+
+- **Paused 01:25Z (12-08), coordinator PAUSE request (01:21Z, halve running agents).** Where I stopped: r02 builders
+  are committed (a5d1966b) but r02 is NOT built. The queued job (task-1672, queue position 13 of 26) was killed
+  before Blender started (`<cache>\multi_r02_blender.log` absent). Asset on disk is still r01 604fd8fde85f. No
+  partial outputs. Resume steps:
+  1. Breezeway column check first. `tools/dry_match.py` (dry-run mesh drawn through the reviewer EVENTS camera,
+     edges over the photo; `<cache>\preview_r02\m_events_overlay.jpg`) puts the strips, single windows, crown and
+     lobby doors on the photo. But the big front columns in EVENTS stand at photo x about 470, 713 and 808, while
+     the model's E columns (x 17.05 at y -19.90/-13.83/-7.74/-1.66/4.45) project to 380, 542, 680, 798 and 901.
+     So the real E columns seem to stand between the pairs (and/or set back), not under them. Ground-plane
+     back-projection is unreliable here (15.9 mm wide-angle lens; door tops do not back-project onto x 15.8), so
+     this is unverified. Send it to the research lead as `math_sciences RESEARCH REQUEST 9` (column positions:
+     plan BOT2022 / EVENTS / Alumnus 2019; also the W row), and fold the answer into r02 before re-queueing.
+  2. Re-queue: `python audit/math_sciences/second_pass/tools/make_revision.py r02 --prev r01 --build --coplanar
+     <cache>\coplanar_r02.json > <cache>\make_rev_r02.log 2>&1` (main lane), then the steps in the 01:06Z entry.
+  - Reviewer: none running (r01 reviewer 2a86e00d finished; no r02 reviewer started yet).
+
+- **01:25Z (12-08): r02 still queued (position 14 of 16 at 01:06Z, no Blender log yet).** New no-Blender check:
+  `tools/dry_preview.py` draws z-buffer elevations and axonometric views of the dry-run mesh (run
+  `dry_run_builder.py` with env `DRY_MESH_OUT=<mesh.json>`, then `dry_preview.py <mesh.json> <out_dir> [px/m]
+  [crops]`). It is a geometry sanity check, not render evidence. On a5d1966b it showed the breezeway, lobby doors,
+  central band and cap, S louvre spandrels, crown screen and drops where the builders put them. The squares in the W
+  fascia are the GIS V-notches (by design). Drafted `TODO_handoff.md`.
+
+- **01:06Z (12-08): the 00:53Z restart cancelled the queued r02 job before Blender started** (asset still r01
+  604fd8fde85f, no r02 outputs). Re-queued the same `make_revision.py r02 --prev r01 --build --coplanar
+  <cache>\coplanar_r02.json` at 01:05Z. It builds the committed builders a5d1966b (RA7 + RA8).
+
+- **00:20Z (12-08): r02 builder moved onto the RA7 vertical datum** (RESEARCH ANSWER 7, research commit b62687f2;
+  builder commit 2d33e1a9): 3.556 m storey grid from F02 = 4.600, RA7 window profile 0.60–2.51, base belt 4.35–4.73,
+  side band 32.74–33.41 + curb to 33.62, central band 36.78–37.40, soffit/canopy underside 3.60, lobby recesses and
+  doors per RA7, penthouse 6 bays, north roof boxes removed, precast/screen/soffit colours. Dry run after the edits:
+  0 errors, 54 objects, 0 same-normal pairs, nothing outside the bounds. `make_revision.py r02 --prev r01 --build
+  --coplanar <cache>\coplanar_r02.json` (background task, queued 22:44Z) had NOT started Blender at 00:10Z (queue
+  position 19 of 28), so it builds 2d33e1a9. Its CHANGED_DURING_RUN warning is expected (see change_log Run note).
+  Do not edit the builders until it finishes, or the edits land in r02 without being reviewed separately. If it dies,
+  re-run the same command. Next: check the markers in `<cache>\make_rev_r02.log`, inspect the renders, commit, and
+  start a fresh primary reviewer r02.
+- **00:35Z: RESEARCH ANSWER 8 (research 7bbc528f) folded into r02 before Blender started** (queue position 15 of 26):
+  F10 level 33.31, central fascia 36.58–37.24 + cap ledge 37.24–37.40, central drops to the cap with a mid-pier block,
+  pale louvre spandrels above F09 on the central S face, NW header 3.05, E bench. Dry run: 0 errors, 55 objects,
+  0 same-normal pairs, nothing outside. RESEARCH REQUEST 8 is answered; the next request number is 9.
+
 - **22:50Z: resumed after the 22:10Z server restart** (coordinator committed my WIP as 1deb4d01). Review r01 is
   complete: **6.5, not accepted** (gate no_unresolved_material_discrepancy failed); `review_r01/result.json`, entry in
   status.json. r02 builder (not built yet): F03 library ceiling lamps (`MATH_Lib_Ceiling_*`, the hot spot through the

@@ -95,3 +95,83 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
   arguments are unchanged). Then: verify the log and check views, copy the builders to `*_r09.py` from 3b29271e, build
   the comparison sheets (`tools/sheets.py r09/sheet_pairs.json r09/comparisons`), update the docs, commit, and start the
   primary review_r03.
+
+## State 2026-12-07T23:40Z (supersedes the 22:31Z entry)
+
+- task-1975 (r09 build + final_pass) built the asset: SHA-256 98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543,
+  1,294,885 bytes; `r09/fresh_open_r09.json` written; at 23:30Z the interior set had 9/13 views, then plans, matched,
+  views. Backup copy: `cache/neil_armstrong_hall/assets/r09_98cdcb520153.blend`.
+- `*_r09.py` builder copies (from 3b29271e, INTERIOR_MODULE -> `_r09`) exist in the working copy, not committed yet.
+- The working builders now hold r10 WIP (ARMS 1010 rebuilt as the 150-seat tiered hall; all dimensions estimates).
+  Do NOT commit them as r09.
+- r10 job queued at 23:37Z as task-2196 (position 29 of 29). It builds on the cache copy
+  `cache/neil_armstrong_hall/assets/r10_cand.blend` (copied from the r09 asset), never on the asset, and runs
+  `modular/buildings/build_neil_armstrong_hall_second_pass_r10.py` + `..._interior_r10.py`. These are frozen copies made
+  by `cache/neil_armstrong_hall/scratch/mk_release.py r10 <tag>` (atomic replace; the interior copy prints
+  "ARMS_INT release <tag>" in the Blender log). Blender reads them when the job starts, so they can be refreshed until
+  then. Release r10 a = working interior sha12 5d389fc5a5be (23:37Z). Cameras: `r10/cams_*.json`, `r10/wip/cams_check.json`
+  (new arms1010 camera on the cross aisle, new arms1010_stage view).
+- If task-2196 is lost: re-run the same run_blender command on a fresh Copy-Item of the r09 asset to r10_cand.blend.
+
+## State 2026-12-07T23:50Z (r09 bounds defect; release r10 b)
+- r09 interior set done (13 views, 2813 s); plans/matched/views still running in task-1975.
+- Found (express inspects on the r09 cache copy, scratch `inspect_rawbounds.py`, `inspect_strays.py`): the hidden r8 strays
+  `ARMS_Apollo_Service_Module` / `ARMS_Apollo_Engine_Nozzle` are viewport-disabled, so they are not in the depsgraph and
+  their matrix_world reads (0,0,0) after a fresh open, although matrix_basis is (-35.5,-5.8,8.35)/(…,6.65). sp_render
+  world_bounds therefore sees the service module mesh at the origin down to z -1.40 and puts SP_Ground at -1.42: the
+  r09 official views show the building ~1.3 m above the harness ground. Also `ARMS_SP_Int_Lobby_whitepanel` (NW lobby
+  feature-stair stringer foot) reached z -0.25.
+- Fix in the working interior module (r10 WIP): `bake_pose()` bakes the strays' pose into their meshes after the
+  capsule placement (undo-able via `sp_baked`, identity transform left); straight_stair's first-flight stringer foot
+  stops at z0 - 0.05. Expected r10 bounds min z -0.10 (SW wing plinth) -> ground -0.12. Verify in r10 fresh_open and
+  views/inspection.json.
+- Release refreshed: `RELEASE = "r10 b src 0b976b45c978 2026-12-07T18:47:51-0500"`, interior_r10 sha256 175fed54…,
+  104,614 bytes; exterior_r10 unchanged (c8ffcbdd…). task-2196 still queued (position 27 of 27).
+
+## 2026-12-08 00:06Z - r10 release "c"
+- Released the NW doors-bay edit (2 door pairs + Sea Wolf pier, canopy u 3.0-9.4; an estimate from 2016_01 / purdue_bep_2026_arms_nw) into the r10 copies: `mk_release.py r10 c`.
+  - ext_src f314664280c8 -> `build_neil_armstrong_hall_second_pass_r10.py` sha256 69b7030b1f1e...
+  - int_src 0b976b45c978 -> `build_neil_armstrong_hall_interior_r10.py` sha256 513ac07d1908... (RELEASE "r10 c ...")
+- Static checks: py_compile OK, undef_check 0 problems on both builders; facade harness 0 conflicts on all 9 faces (same opening counts as r09).
+- task-1975 (r09) is in the plans stage; task-2196 (r10) is queued at position 27 of 28.
+
+## 2026-12-08 01:35Z - r09 superseded; r10 release "d" (RESEARCH ANSWER 8)
+- r09 is closed as an incomplete, unreviewed revision: asset 98cdcb52...c543 (committed 7515f36b) with fresh_open, the
+  interior set (13), plans (4) and a partial matched set (11 views); the views set never ran because the 00:53Z server
+  restart killed task-1975. Not re-run: r10 supersedes it.
+- r10 job = task-2566 (queued 01:02Z; position 2 of 13 at 01:31Z). It builds on `cache/.../assets/r10_cand.blend` with the
+  `_r10.py` copies, then `final_pass.py` sets check,fresh,interior,plans,matched,views into `audit/.../second_pass/r10`.
+- Release `mk_release.py r10 d` at 01:31Z: ext_src bf05c9e20c35 -> `_second_pass_r10.py` sha256 29bda9b3...,
+  int_src c694b4bf1af3 -> `_interior_r10.py` sha256 e89631b1... (RELEASE "r10 d ...").
+- r10 d adds RESEARCH ANSWER 8 (east end + roof; estimates): SE face = 7 window bays (pitch 3.214) + blank brick +
+  limestone strip to a 2.2 m door bay (2 glass doors, canopy, CW above, pier) at u 26.55; full-height curtain wall from
+  there to the east point, wrapping 6.2 m onto the NE face (no caps on the panes at the point); NE east doors removed;
+  east tower (SE face u > 26.55, south of the bar line) open to the east lobby inside, tower floors L2 (se_L2), L3
+  (tw_L3), ceiling deck_tw; main-bar top: long low penthouse (x -56.2..43.35, top 21.53) with 5 louvre banks in its
+  north wall, 2 units; open roof court east of x 43.35 down to the 16.7 roof, with a plant skid, 2 fans, a cabinet
+  and 7 white trusses; r09 placeholder roof unit removed. Interior: SW-side corridor v 5.5-7.25, SE-face rooms cut at
+  7.3/12.86/19.29/22.5/26.4, SE corner room wall removed.
+- Patch scripts: `cache/.../scratch/patch_a8a.py`, `patch_a8b.py` (pre-patch copy `build_ext_pre_a8.py`).
+- Static checks (01:30Z): py_compile OK and undef_check 0 problems on both builders; facade harness 0 conflicts on all 9
+  faces (se_se 17 openings = 14 windows + door + 2 CW; ne 9 = CW + 8 windows); stub run of build_inner_roof z
+  16.70..21.58 (< 21.6), build_wing x max 83.114; penthouse NW corner sits where the band top is 20.65 (< lid 21.38).
+- After task-2566: check EXIT/SHA/size, `ARMS_INT release r10 d`, no ARMS_INT_ERROR / ARMS_EXT_SOFT_ERROR, window
+  check, min z (expect -0.10), object count, bounds; look at the east end, roof court and tower interior renders; copy the
+  asset to `modular/buildings/neil_armstrong_hall.blend`; commit; start the primary review (review_r03).
+
+## 2026-12-08 02:45Z - r10 built; renders re-queued after the 02:16Z restart
+- task-2566 built r10 before the restart killed it: `cache/neil_armstrong_hall/assets/r10_cand.blend`, SHA-256
+  796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f, 1,393,556 bytes. Its Blender log
+  (`.git/next30/logs/blender_neil_armstrong_hall_20261207_200210_38700.log`) shows `ARMS_INT release r10 d src c694b4bf1af3`,
+  window check 0 slab/ceiling crossings, `ARMS_SP_DONE 1802`, and no ARMS_INT_ERROR / ARMS_EXT_SOFT_ERROR lines.
+- Finished in that job: check set (6 views, `r10/wip/check/`, settings record complete) and fresh-open
+  (`r10/fresh_open_r10.json`: 1802 objects, root identity, no libraries/external images/unassigned materials; world
+  z -0.10..22.911, so the stray-bake fix holds). The interior set got 5/16 views and no settings record, so it is re-run whole.
+- `interior_render.py` now rewrites `interior_render_settings.json` after every camera (`run_complete` false until the end),
+  and `final_pass.py` passes `--ionly/--monly/--ponly` to the interior/matched/plans sets, so a killed job can resume.
+- Re-queued 02:40Z (queue position 24 of 24): task-2819 = final_pass plans,interior; task-2820 = final_pass matched,views
+  (both on r10_cand.blend, --res 1000 --samples 24). If they are lost: re-run the same commands; use --ionly/--monly with the
+  views that are missing from the settings record.
+- Footprint note for the review/handoff: the west wing's north end lies about 11-14 m west of the ortho/LiDAR outline because
+  of the user's r5 widening (change_log r6), and the SE wing west junction is at x 40.5 versus about 31.5 on the ortho
+  (dossier README, south brick run). Both are user decisions; they stay as they are and go into TODO_handoff as human-review items.

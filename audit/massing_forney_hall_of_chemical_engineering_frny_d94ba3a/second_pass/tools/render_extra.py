@@ -78,6 +78,8 @@ persp('close_atrium_top', 'close', (5.0, 75.0, 34.0), (14.7, 33.0, 15.0), 30,
       note='Henson Atrium skylight between the SW wing hip and the addition roof (D07, D08)')
 persp('close_add_step', 'close', (70.0, 45.0, 14.0), (54.5, 29.69, 10.0), 30,
       note='addition E face set-back (A_Estep) above the crescent roof (GIS jog, D07)')
+persp('close_vestibule', 'close', (66.0, 21.0, 1.7), (55.51, 23.5, 2.6), 28,
+      note='r03 E storefront vestibule (lintel, coping) with the NE curtain wall and proud overrun pier above (P03, README 110-118)')
 # ---------------------------------------------------------------- through the glazing
 persp('glass_sw', 'glazing', (-3.2, 21.0, 5.6), (1.0, 21.7, 5.4), 28,
       note='through the SW F1 window of bay 6')
@@ -110,9 +112,9 @@ persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, ex
       note='atrium balconies, bridges and skylight (T03 multi-level balconies)')
 persp('int_i01_wall', 'interior', (15.5, 48.0, 1.6), (14.3, 50.7, 2.1), 22, exposure=0.5,
       note='I01 analogue: cream panel wall, hexagon cluster, two-tone orange pier at the atrium NW end (placement estimate)')
-persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=0.5,
-      note='G140 Dow multimedia auditorium, 10 rows / 200 seats, from the rear cross-aisle (layout estimate)')
-persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.5,
+persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=1.0,   # r03 QC: +0.5 stop (I08 is bright)
+      note='G140 Dow multimedia auditorium, flat front row + 9 curved tiers (~200 seats), from the rear cross-aisle (layout estimate)')
+persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=1.2,   # r03 QC: I06 / I07 are bright
       note='G014 Fox unit operations laboratory, double height (layout estimate)')
 persp('int_lobby_display', 'interior', (29.1, 33.5, 1.6), (29.1, 43.7, 1.7), 24, exposure=0.5,
       note='G lobby research display on the G014 south wall (I03)')
@@ -122,8 +124,14 @@ persp('int_corridor_se', 'interior', (14.0, 8.9, 1.75), (40.0, 8.9, 1.6), 20, ex
       note='SE wing G corridor (layout estimate)')
 persp('int_lab_add', 'interior', (31.0, 27.0, 9.35), (24.8, 18.6, 8.6), 18, exposure=0.5,
       note='addition floor-2 S teaching lab: benches and fume hoods (layout estimate)')
-persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.5,
+persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=1.0,   # r03 QC: +0.5 stop (r01: dim)
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
+persp('int_crescent_foyer', 'interior', (51.4, 31.2, 1.6), (56.0, 50.0, 2.0), 18, exposure=0.5,
+      note='r03 G foyer in the vestibule and crescent drum looking N along the arc (layout estimate; P03/W02 show the exterior only)')
+persp('int_unitops_i06', 'interior', (21.8, 50.2, 1.5), (21.4, 60.5, 2.6), 19, aspect=1.0, exposure=1.2,
+      note='r03 I06 analogue from near the stair foot: grey stair along the W window wall to the crossover, black strut cages right (layout estimate)')
+persp('int_auditorium_i08', 'interior', (35.6, 41.5, 1.6), (49.0, 46.0, 3.2), 16, exposure=1.0,
+      note='r03 I08 analogue from the front: curved tiers, white desks, converging strips (layout estimate)')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
 # r02: level cameras + vertical lens shift (the photos have vertical verticals), solved by hand from the image
 # positions of the S corner / W corner / portal / far ends and their eave-to-ground heights (approximate).
@@ -139,6 +147,10 @@ persp('match_A425', 'matched', (-28.5, -19.7, 1.6), (-8.7, 2.8, 1.6), 33.7, aspe
       note='A425 e-Archives PPBUC00372; camera solved from the S corner, portal and W end (approx.; reference has border/caption)')
 persp('match_A427', 'matched', (-54.0, -144.0, 1.6), (-37.1, -119.2, 1.6), 47, aspect=448 / 560, shift=(0.0, 0.036),
       note='A427 e-Archives PPBUC00374 from the old fountain plaza; camera solved from the facade spans (approx.; reference has border/caption)')
+# r03: P03 camera fitted by the modeler (hand-written numpy Levenberg-Marquardt, zero roll, 36 mm sensor fit to width) to
+# 40 window head/sill points of NE bays 2-9 (z 15.75/14.0/11.0/9.2/6.35) + the NE-wall N corner: RMS 2.3 px (estimate).
+persp('match_P03', 'matched', (74.14, 12.19, 3.21), (59.37, 25.03, 7.31), 32.84, aspect=581 / 1103, shift=(0.0, -0.0657),
+      note='P03 2005 photo of the addition NE wall, vestibule and crescent; camera fitted to bays 2-9 + N corner, RMS 2.3 px (approx.)')
 
 
 def world_bounds(objs):

@@ -26,9 +26,15 @@
   "final_asset_sha256": null,
   "blockers": [],
   "notes": [
-    "Baseline fresh-open check passed for the first-pass asset (exit 0); baseline 13-view render is queued in the main Blender lane (run_blender queue ~21 of 29 at 14:44 EST).",
-    "Second-pass builder written and API-probed in Blender 5.2.3 (express lane, PGSC_PROBE_OK); first dev build+render job is queued (main lane).",
-    "Open evidence conflict: REF-01 photogrammetry puts Pier 2 about 2.4 m further SE than the GIS step at u -4.61; see modeler_notes.md. No geometry change made for it yet."
+    "Baseline fresh-open check passed for the first-pass asset (exit 0); baseline 13-view render re-queued in the main Blender lane after the 22:10Z restart.",
+    "Second-pass builder written and API-probed in Blender 5.2.3 (express lane, PGSC_PROBE_OK); the r01 build + official render job is queued in the main lane (queue ~13 of 27 at 18:25 EST).",
+    "Layout revised to the photo evidence before r01 (modeler_notes.md): Pier 2 / step wall at u -2.39 instead of the GIS step -4.61 (the lead's RESEARCH UPDATE 5346f823 reaches the same conclusion), pier 0.914 m, lobby corner -7.50, windows 9 courses wide. All estimates.",
+    "RESEARCH ANSWER 3 (lead commit ceba6992, REF-14) confirms pier 0.914 m, grid 2.76 m / corner -7.50 and Pier 2 at -2.39 (VP -347.6 px). Builder 9acc3f8c adds the dark brown steel band underside and two precast benches (REF-01/REF-02). r01 job still queued (~10 of 27 at 18:45 EST).",
+    "pgsc_views.py gained cut_s / cut_w / cut_top cutaway views (a0eb10cd) for the interior presence note; change_log.md drafted for r01 (19:00 EST); r01 job still queued (10 of 28).",
+    "Before the queued r01 job started, the builder gained the Bay 2 long precast bench and two bowl planters centred under W1/W2 (REF-01 back-projection; estimates; evidence/ref01_bay2_bench_planters_2x.jpg). Mock geometry test passes (19 objects, bounds unchanged); express probe confirmed the planter smoothing code in Blender 5.2.3. r01 job still queued (9 of 27 at 19:50 EST).",
+    "Server restart at 00:53Z cancelled both queued jobs before they started (asset still the baseline, sha f3133fc4...); both re-queued at 20:07 EST (main lane positions 18 and 20 of 20).",
+    "PAUSED 2026-12-07 20:23 EST on the coordinator's pause order (user request to halve running agents). Both main-lane jobs were still waiting (positions 17 and 19, never started), so they were cancelled to keep Blender slots free; nothing was built or rendered and the asset on disk is still the baseline (sha f3133fc4...). Resume point: re-queue the r01 job and the baseline render with the exact commands in HANDOFF.md, then continue with HANDOFF 'Next steps'.",
+    "RESUMED 2026-12-07 21:22 EST (coordinator unpause): r01 job and baseline render re-queued in the main lane (positions 8 and 10 of 10). Asset on disk still the baseline (sha f3133fc4...), builder still the r01 version (98D46D753B17)."
   ],
-  "updated_at": "2026-12-07T14:50:00-05:00"
+  "updated_at": "2026-12-07T21:23:00-05:00"
 }

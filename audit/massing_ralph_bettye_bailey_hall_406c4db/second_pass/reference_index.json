@@ -39,6 +39,15 @@
       "local_path": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_archives_article_2016-12-01.html",
       "retrieval_date": "2026-12-07",
       "notes": "Confirms 15,300 GSF, Architect Schmidt Associates, Structural Engineer LHB, Contractor Kettelhut Construction ($4.04M contract, $7.6M-$8.18M project), 15 Floor 1 rooms + 23 Floor 2 rooms (no basement), and ground-floor motorized garage door + outdoor loading canopy"
+    },
+    {
+      "id": "H5",
+      "kind": "trustees_minutes",
+      "url": "https://earchives.lib.purdue.edu/digital/api/collection/bot/id/54660/download",
+      "provider": "Purdue University Board of Trustees Physical Facilities Committee (2010-12-18 id 37380 & 2013-05-09 id 54660)",
+      "local_path": "cache_only: refs/req5_bot_pdfs/bot_2013-05-09_physical_facilities_54660.pdf",
+      "retrieval_date": "2026-12-07",
+      "notes": "Reconciles initial 2010 18,000 GSF/$8.182M concept (PID 10069) with final May 2013 as-built contract (PID 11983: 15,328 GSF / 8,490 ASF, $7,636,500, Kettelhut Construction, including Alternate No. 1 South Canopy $42,000 and Alternate No. 7 Mechanical acoustical upgrade $4,800)"
     }
   ],
   "references": [
@@ -512,12 +521,12 @@
       "kind": "derived_analysis",
       "file_meta": {
         "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D2_homography_rectified_west_and_north_schedules.jpg",
-        "bytes": 766313,
+        "bytes": 744687,
         "width_px": 1600,
-        "height_px": 1408,
+        "height_px": 1358,
         "original_width_px": 1600,
-        "original_height_px": 1408,
-        "sha256": "60f2750f80f96a9079bc5842742f19678357943d042fec1afbcc43b206c14ae0"
+        "original_height_px": 1358,
+        "sha256": "b87117f53f2ff8684d6a727d339e9412c2ec8b647c16bbf9a8aec461e222edd1"
       },
       "url": "Derived via 4-corner planar projective homography from P4 (Purdue Libraries #304) and P1 (Purdue OEP 2026-04-02), anchored to FID 411 and 2018 3DEP LiDAR",
       "page_url": null,
@@ -530,7 +539,7 @@
         "west (orthographic rectified)"
       ],
       "features_shown": [
-        "Exact 9x7 North curtain wall grid (5 narrow 0.50m + 4 wide 1.05m cols; 7 rows Z=+0.62..+8.01m)",
+        "Exact 9x8 North curtain wall grid (5 narrow 0.50m / 0.44m clear + 4 wide 1.05m / 1.11m clear cols; 8 rows w/ 7 transoms at Z=+1.24, +1.69, +3.46, +3.91, +6.03, +6.45, +7.56 m inside +0.63..+8.01 m frame, confirmed by P4 & P5)",
         "Exact North NW wing 2x2 windows (3x3 F1 Z=+1.28..+3.90m, 3x3 F2 Z=+5.90..+7.96m)",
         "Exact West Lounge wing 3x2 windows and West South wing 6x2 punched windows (1.18x1.44m, F1 Z=+2.31..+3.75m, F2 Z=+6.36..+7.80m)"
       ],
@@ -581,6 +590,86 @@
         "camera_height_m": null,
         "heading_deg": null,
         "perspective": "composite orthographic plan, aerial grid, and oblique detail zooms",
+        "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D4",
+      "kind": "orthophoto_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D4_igio_lossless_south_f2_windows_and_se_ahu.jpg",
+        "bytes": 272047,
+        "width_px": 1580,
+        "height_px": 1260,
+        "original_width_px": 1580,
+        "original_height_px": 1260,
+        "sha256": "5283415745355564a4fdc53d8c6ca0233bc48de50c4206eebb9e58fad68722c0"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage (format=png) & Indiana_2018_Imagery/ImageServer",
+      "page_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Indiana Geographic Information Office (IGIO) 2018 & 2023 6-inch Lossless PNG Exports + Purdue for Life Foundation YouTube thumbnail",
+      "author_license": "Public domain state orthophotography + public video thumbnail",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Spring 2018 & Spring 2023",
+      "faces_shown": [
+        "south (full F2 window row + e5 red-brick screen wall)",
+        "east C-notch south-facing upper wall",
+        "SE mechanical well (4-fan AHU)"
+      ],
+      "features_shown": [
+        "Exposes 3 single Floor-2 punched office windows above the South loading canopy at lean-corrected x in [-2.72,-1.54], [+1.34,+2.52], [+3.98,+5.16] m, plus refined e13 pairs clearing the x=-3.45 m canopy edge",
+        "Proves e5 SE screen wall is red brick with pale watertable, white cast-stone coping, and 0 openings",
+        "Resolves SE well equipment as a stepped grey packaged AHU with 4 circular exhaust fan shrouds and west/north ductwork bridges",
+        "Confirms south-facing upper wall of NE 2-story C-notch arm (y=+5.94 m, x=+1.5..+7.87 m) is windowless red brick"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": 1500.0,
+        "heading_deg": 0.0,
+        "perspective": "lossless PNG slight-SSW off-nadir orthophoto + radiometric profile",
+        "basis": "calibrated to SW (-12.202 m), 2-story step (+7.85 m), SE (+14.022 m), and South canopy (-3.45..+5.55 m)"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D5",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D5_se_well_lidar_ahu_ducts_and_frieze.jpg",
+        "bytes": 509593,
+        "width_px": 1580,
+        "height_px": 1130,
+        "original_width_px": 1580,
+        "original_height_px": 1130,
+        "sha256": "c2f602cfed9d701c473359c4c9db33aa4914f3c4f996ce6b2c8108c102d03a97"
+      },
+      "url": "Derived from 2018 3DEP QL2 LiDAR point returns + lossless IGIO 2018 & 2023 6-inch PNGs + P5 e3 parapet close-up",
+      "page_url": null,
+      "provider": "Derived LiDAR + multi-sun orthophoto radiometric & elevation overlay by research lead",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Computed 2026-12-07",
+      "faces_shown": [
+        "SE mechanical well (deck, 4-fan AHU, south hood, west & north duct bridges)",
+        "east 1-story north return (e3 frieze coursing)"
+      ],
+      "features_shown": [
+        "Point-by-point 2018 LiDAR Z overlay on 0.5m local grid over both 2018 (SE sun) and 2023 (SSW sun) lossless PNGs",
+        "Proves SE well deck (Z=+5.45 m, n=74) is the same bright white TPO membrane as MAIN and LR1 (darkness in 2023 is wall/AHU cast shadow)",
+        "Measures AHU main cabinet (Z=+8.33 m, n=43), stepped south intake hood (Z=+8.15 m, n=7), 4 flush bellmouth fan shrouds (Z=+8.32..+8.35 m, n=17), west & north duct bridges, AHU cool-grey reflectance (~0.65x linear of white TPO), and e3 10.5-course frieze stack (Z=+6.51/+6.92 m)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          10.8,
+          -11.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic 0.5m local XY grid with point-elevation labels + P5 oblique crop",
         "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
       },
       "design_intent_only": false

@@ -65,6 +65,20 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
     of tools/fit_aerial_cams.py gives x ~6.4, research answer 8 gives ~6.5; size ESTIMATE); the west part over the stem
     and the penthouse are brick, with an orange roof door in the west-part south wall at x ~-10.6 (EARCH-2618 ray;
     research answer 8 ~-11; 1.0 x 2.2 m ESTIMATE).
+  * Research lead D8/D9 and RESEARCH ANSWER 9/10 (commit ad513529): wall lanterns sized from the lead's w004
+    measurement (glass 3.18-3.76, cap top 3.88; depths ESTIMATE); NE strip without F1 slots (answer 10b: windowless
+    E and S faces, 2 stair windows on N); vestibule copings metal; narrow blank coffer at the north-face east end
+    (answer 9a; width ESTIMATE); stem shaft top 16.27 under a dark hood (answer 9d); NE-strip roof hood and west-wing
+    roof curbs (answer 10a/10c).
+  * Roof edges at the NE strip (answer 10a + the lead's EARCH-2622 zoom, read by the modeler): the main parapet ring
+    skips the edges the NE strip and its neck stand on (roof_parapet below; sp_kit.flat_roof has no edge skip); the NE
+    strip proper and the neck get their own parapet rings with metal caps; a 0.9 x 2.1 m door in the neck south wall
+    at x ~29.8 (answer 10a; size ESTIMATE); a metal step-over ladder at the strip's west end (sizes ESTIMATE);
+    penthouse cap metal (coverage matrix). RESEARCH ANSWER 11 (lead commit b1b475e2, per-swath LiDAR + EARCH-2622
+    projection + IND-ORT-2023): the 14.50 "NW neck shelf" was a LiDAR binning artifact (retracted, not modelled); neck
+    north edge y 19.12 (was 19.6); the strip's upper west face at x ~31.5 over the main deck (was 32.384, the GIS
+    F1-F3 wall line), with the ladder moved along; two white goosenecks on the neck deck at (29.0, 18.0) and
+    (29.6, 17.8), tops ~16.9 / ~17.0 (pipe size and bend direction ESTIMATE).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -134,19 +148,23 @@ E_LAYOUT = {'narrow': [(1.88, 2.53), (4.99, 5.71), (8.27, 9.00), (11.64, 12.34),
 
 # ----------------------------------------------------------------------------- footprint (GIS ring)
 BASE_POLY = [(-12.958, -3.25), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
-             (28.1, 19.6), (32.384, 19.6), (32.384, 20.761), (32.391, 24.342), (31.629, 24.344),
+             (28.1, 19.12), (31.5, 19.12), (31.5, 20.755), (32.384, 20.761), (32.391, 24.342), (31.629, 24.344),
              (31.629, 24.039), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404), (-12.22, 20.883),
              (-12.96, 20.885)]
-BASE_ROOF = [(-12.958, -3.25), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53), (28.1, 19.6),
-             (32.384, 19.6), (32.39, 24.04), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404),
+BASE_ROOF = [(-12.958, -3.25), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53), (28.1, 19.12),
+             (31.5, 19.12), (31.5, 20.755), (32.386, 20.761), (32.39, 24.04), (-11.376, 24.121),
+             (-11.382, 21.402), (-12.219, 21.404),
              (-12.22, 20.883), (-12.96, 20.885)]
 STEM_POLY = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -21.906), (X_STEM_E, -3.2506),
              (-12.958, -3.25), (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
 # r02: one parapet ring over the main block and the stem (merged roofs)
 MAIN_ROOF = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537),
-             (28.1, 16.53), (28.1, 19.6), (32.384, 19.6), (32.39, 24.04), (-11.376, 24.121), (-11.382, 21.402),
-             (-12.219, 21.404), (-12.22, 20.883), (-12.96, 20.885), (-12.958, -6.573), (-12.976, -16.098),
-             (-13.139, -21.889)]
+             (28.1, 16.53), (28.1, 19.12), (31.5, 19.12), (31.5, 20.755), (32.386, 20.761), (32.39, 24.04),
+             (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404), (-12.22, 20.883), (-12.96, 20.885),
+             (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
+# r02: MAIN_ROOF edges against the NE strip and its neck get no parapet (roof_parapet below)
+SKIP_MAIN = (((35.395, 16.537), (28.1, 16.53)), ((28.1, 16.53), (28.1, 19.12)), ((28.1, 19.12), (31.5, 19.12)),
+             ((31.5, 19.12), (31.5, 20.755)), ((31.5, 20.755), (32.386, 20.761)))
 WW_POLY = [(-35.346, -3.203), (-31.802, -3.208), (-31.809, -6.665), (-31.047, -6.666), (-31.047, -6.361),
            (-14.024, -6.394), (-14.024, -6.571), (-12.958, -6.573), (-12.96, 20.885), (-35.309, 20.927),
            (-35.346, 0.962)]
@@ -155,8 +173,11 @@ WW_ROOF = [(-35.346, -3.203), (-31.802, -3.208), (-31.8, -6.38), (-12.958, -6.4)
 SW_POLY = [(-38.858, -3.195), (-35.346, -3.203), (-35.346, 0.962), (-38.85, 0.969)]
 VW_POLY = [(-15.829, -21.883), (-13.139, -21.889), (-12.976, -16.098), (-15.818, -16.092)]
 VE_POLY = [(X_STEM_E, -16.115), (-0.2, -16.12), (-0.21, -21.912), (X_STEM_E, -21.906)]   # r02: moved with the stem wall
+# research answer 11 (lead commit b1b475e2): neck north edge y 19.12 (EARCH-2622 solve + swath-0 coping returns; was
+# 19.6) and the NE strip's upper west face at x ~31.5 over the main deck (per-point LiDAR, IND-ORT-2023, EARCH-2622;
+# 32.384 is the GIS F1-F3 wall line north of the strip); the 14.50 'shelf' was a LiDAR binning artifact (retracted)
 NE_POLY = [(28.1, 16.53), (35.395, 16.537), (38.85, 16.53), (38.858, 20.749), (32.384, 20.761),
-           (32.384, 19.6), (28.1, 19.6)]
+           (31.5, 20.755), (31.5, 19.12), (28.1, 19.12)]
 # 4th floor (r02: LiDAR extents; west/north-west faces just outside the main coping so it is buried, w001)
 F4_POLY = [(-13.02, -7.6), (-3.0, -7.6), (-3.0, 0.4), (28.6, 0.4), (28.6, 19.95), (5.5, 19.95), (5.5, 19.3),
            (-3.0, 19.3), (-3.0, 20.94), (-13.02, 20.94)]
@@ -460,24 +481,62 @@ def brick_face(W, p, q, z0, z1, u0=None, u1=None, bands=True, key='brick_faces')
     note(key, 1)
 
 
+def roof_parapet(name, poly, z, h, thick, coping, skip, wall_mat='stone', coping_mat='stone'):
+    """r02: K.flat_roof parapet + coping ring without the `skip` edges ((p, q) pairs). Where a roof meets a taller
+    wall (NE strip, neck) there is flashing, not a parapet; a segment next to a skipped edge ends square against that
+    wall. Same offsets as K.flat_roof (coping 0.05 out, thick + 0.03 in). Returns the number of segments built."""
+    P = K.ccw(poly)
+    k = len(P)
+
+    def hit(p, q, a, b):
+        return max(abs(p[0] - a[0]), abs(p[1] - a[1]), abs(q[0] - b[0]), abs(q[1] - b[1])) < 0.02
+
+    def skipped(i):
+        p, q = P[i % k], P[(i + 1) % k]
+        return any(hit(p, q, a, b) or hit(p, q, b, a) for a, b in skip)
+
+    inner, out2, in2 = K.offset_poly(P, -thick), K.offset_poly(P, 0.05), K.offset_poly(P, -thick - 0.03)
+    wall, cap, nseg = bmesh.new(), bmesh.new(), 0
+    for i in range(k):
+        if skipped(i):
+            continue
+        j = (i + 1) % k
+        nrm = K.edge_frame(P, i)[2]
+        sq = {i: skipped(i - 1), j: skipped(j)}
+
+        def c(ring, v, d):
+            return (P[v][0] + nrm.x * d, P[v][1] + nrm.y * d) if sq[v] else tuple(ring[v])
+
+        K.bm_prism(wall, [c(P, i, 0.0), c(P, j, 0.0), c(inner, j, -thick), c(inner, i, -thick)], z, z + h)
+        K.bm_prism(cap, [c(out2, i, 0.05), c(out2, j, 0.05), c(in2, j, -thick - 0.03), c(in2, i, -thick - 0.03)],
+                   z + h, z + h + coping)
+        nseg += 1
+    o = A.add_mesh(f'PSYC_{name}_Parapet', wall, [A.mat(wall_mat)])
+    K.uv_walls(o)
+    A.add_mesh(f'PSYC_{name}_Coping', cap, [A.mat(coping_mat)])
+    return nseg
+
+
 LAMP_BRONZE = bmesh.new()
 LAMP_GLASS = bmesh.new()
 
 
 def lantern(W, p, q, x, y, z, d0=0.0):
-    """Bronze wall lantern (w004): wall plate + bracket arm at the base, short post, tall pale-glass body, cap.
-    d0: wall-face offset (the lanterns sit on the projecting spandrel). r02: enlarged to the w004 proportions;
-    with z = LAMP_Z 2.74 the glass spans ~3.22-3.84 and the cap top is 3.96 (research D9: z ~3.1-3.9). ESTIMATE."""
+    """Bronze wall lantern (w004): short tail, wall plate, bracket arm, short post, pale-glass body, cap.
+    d0: wall-face offset (the lanterns sit on the projecting spandrel). Sizes from the research lead's w004
+    measurement (RESEARCH ANSWER 9c, ~24.2 px/m): tail from 2.67, plate 2.77-3.06, arm ~2.89 projecting ~0.38,
+    glass 3.18-3.76 (0.58 tall x 0.33 wide), cap top 3.88, with z = LAMP_Z 2.74. Depths are ESTIMATES."""
     i = eidx(W, p, q)
     a, t, n, L = W.edge(i)
     u = u_at(W, i, x, y)
-    c = d0 + 0.40   # lantern axis offset from the wall face
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z - 0.12, z + 0.20, d0 - 0.02, d0 + 0.04)   # wall plate
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z, z + 0.06, d0, c + 0.03)    # bracket arm
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.06, z + 0.40, c - 0.03, c + 0.03)   # post
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.13, u + 0.13, z + 0.40, z + 0.48, c - 0.13, c + 0.13)   # base
-    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.15, u + 0.15, z + 0.48, z + 1.10, c - 0.15, c + 0.15)    # glass body
-    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.18, u + 0.18, z + 1.10, z + 1.22, c - 0.18, c + 0.18)   # cap
+    c = d0 + 0.38   # lantern axis offset from the wall face (answer 9c: arm projects ~0.38)
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.02, u + 0.02, z - 0.07, z + 0.03, d0, d0 + 0.05)   # tail
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.08, u + 0.08, z + 0.03, z + 0.32, d0 - 0.02, d0 + 0.04)   # wall plate
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.12, z + 0.18, d0, c + 0.03)    # bracket arm
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.03, u + 0.03, z + 0.18, z + 0.36, c - 0.03, c + 0.03)   # post
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.13, u + 0.13, z + 0.36, z + 0.44, c - 0.13, c + 0.13)   # base
+    K.bm_box_oriented(LAMP_GLASS, a, t, n, u - 0.165, u + 0.165, z + 0.44, z + 1.02, c - 0.165, c + 0.165)  # glass body
+    K.bm_box_oriented(LAMP_BRONZE, a, t, n, u - 0.20, u + 0.20, z + 1.02, z + 1.14, c - 0.20, c + 0.20)   # cap
     note('wall_lanterns', 1)
 
 
@@ -540,6 +599,9 @@ MOD = BAY['narrow'] + BAY['wide'] + 2 * BAY['pier']
 LN = B2.edge(eidx(B2, *N_FACE))[3]
 LS = B2.edge(eidx(B2, *S_FACE))[3]
 N_LAYOUT = module_layout(LN, (LN - 1.88 - BAY['narrow']) % MOD, partial=(LN - 1.64, LN - 0.50))
+# research answer 9a (k7_005, w004): a narrow blank coffer sits between the first (east) narrow window and the NE pier,
+# like the measured 0.64 m east-face north-end coffer; width 0.70 ESTIMATE (u 0.245..0.945 for n0 = 1.185)
+N_LAYOUT['wide'].insert(0, (N_LAYOUT['narrow'][0][0] - BAY['pier'] - 0.70, N_LAYOUT['narrow'][0][0] - BAY['pier']))
 S_LAYOUT = module_layout(LS, (LS - 1.88 - BAY['narrow']) % MOD, partial=(LS - 1.64, LS - 0.50), lead=True)
 north_cs = bay_face(B2, B1, N_FACE, 'north', layout=N_LAYOUT, blank_wide=True, skip=[(MAIN_DOOR_X, 24.08, 2.7)])
 # south (courtyard) face: blank wide recesses like the measured east face and the PEIRCE-P1 stem west face (estimate)
@@ -615,17 +677,21 @@ spandrel(S2, ST_ES)
 brick_face(S2, *ST_W0, WW_TOP, DECK, bands=False)        # main-block west wall above the west wing: brick (s7_001)
 S1.build()
 S2.build()
-K.flat_roof(A, 'Main', MAIN_ROOF, DECK, parapet=PAR, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+# r02: deck from K.flat_roof; parapet ring without the edges against the NE strip and its neck (roof_parapet)
+K.flat_roof(A, 'Main', MAIN_ROOF, DECK, parapet=0, coping=0.08, wall_mat='stone', coping_mat='stone', thick=0.3)
+note('main_parapet_segments', roof_parapet('Main', MAIN_ROOF, DECK, PAR, 0.3, 0.08, SKIP_MAIN, 'stone', 'stone'))
 
 # ----------------------------------------------------------------------------- NE strip (brick stair / mechanical mass, 16 m)
 NE_N = ((32.384, 20.761), (38.858, 20.749))
 NE_E = ((38.858, 20.749), (38.85, 16.53))
 NE_S = ((38.85, 16.53), (35.395, 16.537))
 N1 = K.Wing(A, 'NE_Strip', NE_POLY, 0.0, NE_TOP, 'brick')
-ne_slots = {f: slots(N1, *f, 'slots_ne', margin=1.0) for f in (NE_N, NE_E)}
-# r02: no slot on the NE-strip south face (EVENTS-PSYC-2022 shows it plain brick)
+# r02: no F1 slots on the NE strip (r01 had 5, an estimate): EVENTS-PSYC-2022 shows the south face plain brick; the
+# research lead's D9 (EARCH-2621/2622) reads the east and south faces windowless and only the 2 stair windows on the
+# north face (the k7_005 cartoon shows the same 2 windows and no slots); the F1 zone is tree-hidden in EARCH-2621
+ne_slots = {}
 # r02: 3-course dark brick band at the precast-overhang line (research lead, RESEARCH ANSWER 1, EVENTS-PSYC-2022);
-# left open at the slot windows
+# left open at any slot window (none in r02)
 for f in (NE_N, NE_E, NE_S):
     i = eidx(N1, *f)
     a, t, n, L = N1.edge(i)
@@ -640,8 +706,20 @@ iNN = eidx(N1, *NE_N)
 for zb in (F2 + 1.7, F3 + 1.7):          # two small stair windows (k7_005 cartoon; estimate)
     N1.opening(iNN, N1.edge_len(iNN) / 2, zb, 0.9, 1.5, depth=0.2, sill=True, sill_mat='stone', frame_w=0.05)
 note('ne_small_windows', 2)
+# research answer 10a (EARCH-2618/2621): door in the neck's south wall onto the 12.6 main deck, 0.9 x 2.1 at x 29.8
+iNK = eidx(N1, (28.1, 16.53), (35.395, 16.537))
+N1.opening(iNK, u_at(N1, iNK, 29.8, 16.53), DECK + 0.05, 0.9, 2.1, depth=0.1, door=True, mull=(1, 1), frame_w=0.04,
+           sill=False, glass_mat='frame')
+note('ne_neck_door', 1)
 N1.build()
-K.flat_roof(A, 'NE', NE_POLY, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick', coping_mat='stone', thick=0.3)
+# research answer 10a / EARCH-2622: the NE strip proper has its own parapet ring, including its west end next to the
+# neck; the neck gets its own ring; metal caps (research coverage matrix). Research answer 11: the strip's upper west
+# face is at x ~31.5 (was 32.38); its west-end parapet is taken on the same line beside the neck (ESTIMATE)
+NE_PROPER = [(31.5, 16.533), (38.85, 16.53), (38.858, 20.749), (31.5, 20.755)]
+NE_NECK = [(28.1, 16.53), (31.5, 16.533), (31.5, 19.12), (28.1, 19.12)]
+K.flat_roof(A, 'NE', NE_PROPER, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick', coping_mat='capmetal', thick=0.3)
+K.flat_roof(A, 'NENeck', NE_NECK, NE_TOP, parapet=0.33, coping=0.08, wall_mat='brick', coping_mat='capmetal',
+            thick=0.3)
 
 # ----------------------------------------------------------------------------- 4th floor + penthouse (windowless)
 # r02: east part (x -3..28.6, over the main block) light precast (EARCH-2617/2618/2621; the light strip over the main
@@ -672,7 +750,8 @@ W4.build()
 K.flat_roof(A, 'F4', F4_POLY, F4_TOP, parapet=0.35, coping=0.15, wall_mat='stone', coping_mat='capmetal', thick=0.3)
 WP = K.Wing(A, 'Penthouse', PH_POLY, F4_TOP, PH_TOP, 'brick')
 WP.build()
-K.flat_roof(A, 'Penthouse', PH_POLY, PH_TOP, parapet=0.25, coping=0.06, wall_mat='brick', coping_mat='stone', thick=0.25)
+K.flat_roof(A, 'Penthouse', PH_POLY, PH_TOP, parapet=0.25, coping=0.06, wall_mat='brick', coping_mat='capmetal',
+            thick=0.25)      # r02: metal cap (research coverage matrix)
 
 # ----------------------------------------------------------------------------- west wing + SW bump (1 storey)
 WW_W = ((-35.309, 20.927), (-35.346, 0.962))
@@ -710,16 +789,19 @@ for nm, poly, face, door_xy, other in (
     note('entrances', 1)
     V.band(VEST_TOP - 0.35, 0.35, proj=0.05, mat='stone', edges=[i] + [eidx(V, *f) for f in other])
     V.build()
-    K.flat_roof(A, nm, poly, VEST_TOP, parapet=0.15, coping=0.05, wall_mat='stone', coping_mat='stone', thick=0.25)
+    K.flat_roof(A, nm, poly, VEST_TOP, parapet=0.15, coping=0.05, wall_mat='stone', coping_mat='capmetal', thick=0.25)
+    # r02: metal coping (research D8, IND-ORT-2023; r01 stone)
 
 if len(LAMP_BRONZE.verts):
     A.add_mesh('PSYC_WallLanterns_Bronze', LAMP_BRONZE, [A.mat('bronze')])
     A.add_mesh('PSYC_WallLanterns_Glass', LAMP_GLASS, [A.mat('lamp')])
 
 # ----------------------------------------------------------------------------- rooftop equipment (LiDAR, approximate)
-# r02: brick shaft against the F4 south wall (LiDAR stack, y -9..-8, x -9..-7) replaces the r01 exhaust box
-K.box(A, 'Roof_StemShaft', [(-8.9, -8.9), (-7.1, -8.9), (-7.1, -7.55), (-8.9, -7.55)], DECK, 17.5, 'brick')
-K.box(A, 'Roof_StemShaftCap', [(-8.95, -8.95), (-7.05, -8.95), (-7.05, -7.55), (-8.95, -7.55)], 17.5, 17.58, 'stone')
+# r02: brick shaft against the F4 south wall replaces the r01 exhaust box; research answer 9d (LiDAR, PEIRCE-P1,
+# IND-ORT-2023; scaffolded in the 2007 obliques): x ~-9.0..-7.5, y ~-8.6..-7.55, top 16.27 under a dark overhanging
+# hood/louver (hood size ESTIMATE)
+K.box(A, 'Roof_StemShaft', [(-9.0, -8.6), (-7.5, -8.6), (-7.5, -7.55), (-9.0, -7.55)], DECK, 16.0, 'brick')
+K.box(A, 'Roof_StemShaftHood', [(-9.12, -8.75), (-7.38, -8.75), (-7.38, -7.6), (-9.12, -7.6)], 16.0, 16.27, 'frame')
 K.box(A, 'Roof_F4SmallUnit', [(7.05, 7.05), (7.95, 7.05), (7.95, 8.95), (7.05, 8.95)], F4_TOP, 19.4, 'equip')
 K.box(A, 'Roof_StemAHU', [(-11.6, -11.6), (-6.2, -11.6), (-6.2, -9.4), (-11.6, -9.4)], DECK, 14.0, 'equip')
 K.box(A, 'Roof_F4Unit', [(-7.5, 14.5), (-3.0, 14.5), (-3.0, 17.5), (-7.5, 17.5)], F4_TOP, 18.4, 'equip')
@@ -727,6 +809,49 @@ K.box(A, 'Roof_NorthDuct', [(6.0, 21.6), (9.0, 21.6), (9.0, 22.4), (6.0, 22.4)],
 for k, (x, y) in enumerate(((13.5, 22.4), (15.2, 22.4))):
     K.box(A, f'Roof_ExhaustFan_{k}', [(x - 0.5, y - 0.5), (x + 0.5, y - 0.5), (x + 0.5, y + 0.5), (x - 0.5, y + 0.5)],
           DECK, 13.6, 'equip')
+# research answer 10a: NE-strip roof hood, centre (35.2, 19.0), 1.2 x 1.2, sloped top to 16.53 (height split ESTIMATE)
+hood = bmesh.new()
+K.bm_prism(hood, [(34.6, 18.4), (35.8, 18.4), (35.8, 19.6), (34.6, 19.6)], NE_TOP, NE_TOP + 0.30)
+wedge(hood, Vector((34.6, 18.4)), Vector((1.0, 0.0)), Vector((0.0, -1.0)), 0.0, 1.2, NE_TOP + 0.30, 0.23, -1.2)
+A.add_mesh('PSYC_Roof_NE_Hood', hood, [A.mat('capmetal')])
+note('ne_roof_hood', 1)
+# research answer 10a (EARCH-2622, EVENTS-PSYC-2022): galvanized step-over ladder crossing the parapets at the strip's
+# west end (x ~31.5 after research answer 11; was 32.38), y ~17.2..17.8, hand-rail top ~17.2 (member sizes ESTIMATE)
+LAD_DX = 31.5 - 32.384
+lad = bmesh.new()
+for y in (17.22, 17.78):
+    for x in (31.85 + LAD_DX, 32.95 + LAD_DX):
+        K.bm_prism(lad, [(x - 0.025, y - 0.025), (x + 0.025, y - 0.025), (x + 0.025, y + 0.025), (x - 0.025, y + 0.025)],
+                   NE_TOP, 17.2)
+    K.bm_prism(lad, [(31.825 + LAD_DX, y - 0.025), (32.975 + LAD_DX, y - 0.025), (32.975 + LAD_DX, y + 0.025),
+                     (31.825 + LAD_DX, y + 0.025)], 17.15, 17.2)
+for x0, x1, zt in ((31.82, 32.08, 16.22), (32.08, 32.69, NE_TOP + 0.47), (32.69, 32.98, 16.22)):
+    K.bm_prism(lad, [(x0 + LAD_DX, 17.22), (x1 + LAD_DX, 17.22), (x1 + LAD_DX, 17.78), (x0 + LAD_DX, 17.78)],
+               zt - 0.04, zt)
+A.add_mesh('PSYC_Roof_NE_StepOver', lad, [A.mat('capmetal')])
+note('ne_stepover_ladder', 1)
+# research answer 11 (EARCH-2622 projection, lead commit b1b475e2): two white gooseneck vents standing on the neck deck
+# at (29.0, 18.0) top ~16.9 and (29.6, 17.8) top ~17.0 (positions +-0.25 m); 0.13 m pipe and bend direction ESTIMATE
+A.mats['ventwhite'] = K.mat_plain('PSYC_SP_VentPipeWhite', (0.80, 0.80, 0.78), 0.5, 0.1)
+OCT = [(0.065, -0.027), (0.065, 0.027), (0.027, 0.065), (-0.027, 0.065), (-0.065, 0.027), (-0.065, -0.027),
+       (-0.027, -0.065), (0.027, -0.065)]
+gn = bmesh.new()
+for x, y, zt in ((29.0, 18.0, 16.9), (29.6, 17.8, 17.0)):
+    K.bm_prism(gn, [(x + dx, y + dy) for dx, dy in OCT], NE_TOP, zt - 0.13)
+    K.bm_prism(gn, [(x - 0.32, y - 0.065), (x + 0.065, y - 0.065), (x + 0.065, y + 0.065), (x - 0.32, y + 0.065)],
+               zt - 0.13, zt)
+    K.bm_prism(gn, [(x - 0.255 + dx, y + dy) for dx, dy in OCT], zt - 0.36, zt - 0.13)
+A.add_mesh('PSYC_Roof_Neck_Goosenecks', gn, [A.mat('ventwhite')])
+note('neck_goosenecks', 2)
+# research answer 10c: west-wing roof curbs (IND-ORT-2023 / LiDAR positions; sizes and 0.25 m height ESTIMATES);
+# the drains and the 0.08 m crickets are not modelled
+curbs = bmesh.new()
+for x, y, s in ((-24.8, 13.0, .75), (-24.8, 6.2, .75), (-24.8, -1.0, .75), (-15.4, 13.0, .75), (-15.4, 6.2, .75),
+                (-15.4, -1.0, .75), (-31.2, -1.0, .75), (-34.4, 13.0, .45), (-34.4, 6.2, .45)):
+    h = s / 2
+    K.bm_prism(curbs, [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)], WW_TOP, WW_TOP + 0.25)
+A.add_mesh('PSYC_Roof_WestWing_Curbs', curbs, [A.mat('capmetal')])
+note('westwing_roof_curbs', 9)
 
 # ----------------------------------------------------------------------------- interior fix (exterior-defect pass)
 VOLS = [('Base', BASE_ROOF, 0.0, DECK), ('Stem', STEM_POLY, 0.0, DECK), ('NE', NE_POLY, 0.0, NE_TOP),

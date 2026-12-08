@@ -14,8 +14,11 @@
             "--collection", "Asset_potter_engineering"]},
   {"op": "open", "path": "{asset}"},
   {"op": "run", "script": "{tools}/render_details.py",
-   "args": ["{cache}/renders/{rev}/details", "--groups", "interiors,glazing,matched,plans,sections",
+   "args": ["{cache}/renders/{rev}/details", "--groups", "interiors,glazing,matched",
             "--res", "1100", "--samples", "20",
-            "--viewpoints", "{wc}/audit/potter_engineering/second_pass/viewpoint_log.json"]}
+            "--viewpoints", "{wc}/audit/potter_engineering/second_pass/viewpoint_log.json"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{tools}/render_details.py",
+   "args": ["{cache}/renders/{rev}/details", "--groups", "plans,sections", "--res", "1100", "--samples", "12"]}
  ]
 }

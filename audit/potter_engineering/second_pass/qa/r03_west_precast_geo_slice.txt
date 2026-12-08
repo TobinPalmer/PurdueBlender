@@ -1,0 +1,71 @@
+# geo_slice.py before/after of the r03 west precast zone change (dry-run geometry, no Blender; run 2026-12-07 23:57Z)
+# before: python geo_slice.py <scratch wc with ext_a from 60e56263, other modules = live> out.png 6 -6 12 21 1.5,8.0 40
+# after:  python geo_slice.py <wc at 75e6a61b> out.png 6 -6 12 21 1.5,8.0 40
+
+## BEFORE (60e56263)
+z 1.50: x of y-running cuts in the window:
+   x 7.000  Brick_RedBrown, Frame_DarkBronze
+   x 7.060  Frame_DarkBronze
+   x 7.140  Frame_DarkBronze
+   x 7.860  Frame_DarkBronze
+   x 7.940  Frame_DarkBronze
+   x 8.000  Brick_RedBrown, Frame_DarkBronze
+   x 8.700  Brick_RedBrown
+   x 8.770  Brick_RedBrown
+   x 8.950  Brick_RedBrown
+   x 9.070  Frame_DarkBronze
+   x 9.100  Glass_Window
+   x 9.130  Frame_DarkBronze
+   x 9.200  Interior_Wall
+   x 9.290  Interior_Wall
+   x 9.300  Interior_Wall
+   x 9.450  Interior_LabTop_Black
+   x 9.475  Interior_Metal_DarkFrame
+   x 9.525  Interior_Metal_DarkFrame
+   x 10.200  Interior_LabTop_Black
+   x 10.430  Interior_DoorWood
+   x 10.475  Interior_DoorWood, Interior_Metal_DarkFrame
+   x 10.525  Interior_Metal_DarkFrame
+   x 11.225  Interior_Wall
+   x 11.375  Interior_Wall
+   x 11.875  Interior_Metal_DarkFrame
+   x 11.925  Interior_Metal_DarkFrame
+z 8.00: x of y-running cuts in the window:
+   x 8.700  Brick_RedBrown, Precast_Cream
+   x 9.106  Precast_Cream
+   x 9.200  Interior_Wall
+   x 9.410  Interior_Wall
+
+## AFTER (75e6a61b)
+z 1.50: x of y-running cuts in the window:
+   x 7.000  Brick_RedBrown, Frame_DarkBronze
+   x 7.060  Frame_DarkBronze
+   x 7.140  Frame_DarkBronze
+   x 7.860  Frame_DarkBronze
+   x 7.940  Frame_DarkBronze
+   x 8.000  Brick_RedBrown, Frame_DarkBronze
+   x 8.500  Brick_RedBrown
+   x 8.700  Brick_RedBrown
+   x 8.820  Frame_DarkBronze
+   x 8.850  Glass_Window
+   x 8.880  Frame_DarkBronze
+   x 8.950  Brick_RedBrown
+   x 9.200  Interior_Wall
+   x 9.290  Interior_Wall
+   x 9.300  Interior_Wall
+   x 9.450  Interior_LabTop_Black
+   x 9.475  Interior_Metal_DarkFrame
+   x 9.525  Interior_Metal_DarkFrame
+   x 10.200  Interior_LabTop_Black
+   x 10.430  Interior_DoorWood
+   x 10.475  Interior_DoorWood, Interior_Metal_DarkFrame
+   x 10.525  Interior_Metal_DarkFrame
+   x 11.225  Interior_Wall
+   x 11.375  Interior_Wall
+   x 11.875  Interior_Metal_DarkFrame
+   x 11.925  Interior_Metal_DarkFrame
+z 8.00: x of y-running cuts in the window:
+   x 8.294  Precast_Cream
+   x 8.700  Brick_RedBrown, Precast_Cream
+   x 9.200  Interior_Wall
+   x 9.410  Interior_Wall

@@ -209,14 +209,20 @@
   ],
   "missing_viewpoints": [
     {
-      "target": "Ground-level frontal/oblique view of outer 1-story East wall (e4) along Northwestern Ave lawn/drive and SE wall (e5)",
+      "target": "Ground-level frontal/oblique view of outer 1-story East wall (e4) along Northwestern Ave lawn/drive and east-facing C-notch spine (x=+1.5 m)",
       "sources_checked": [
-        "Purdue Newsroom, PMO website, Purdue OEP, Purdue Libraries Digital Collections & e-Archives",
-        "Schmidt Associates, LHB, and Kettelhut Construction websites/sitemaps",
+        "Purdue Newsroom & Purdue Today (2013-2015 construction & dedication releases), PMO website & newsletter archive, Purdue OEP",
+        "Purdue University Libraries Digital Collections, Campus Buildings Historic DB (#304), and Quartex e-Archives",
+        "Purdue Board of Trustees Physical Facilities Committee agendas, minutes, and bid tabulations 2010-2014 (bot/36366, bot/37380, bot/42972, bot/46130, bot/50365, bot/54660)",
+        "Purdue University ArcGIS Online organization catalog (2,479 public services, including BuildingShapesZip4, BldgAccessibleEntry_view, Merge Bailey campus_buildings_4_29, and spatial photo layers)",
+        "IGIO IndianaMap multi-year ImageServers 2014-2025 (lossless PNG exports of Indiana_2018_Imagery & Indiana_2023_Imagery resolved South F2 windows S2_W5..S2_W7, e5 red-brick screen wall, windowless south-facing C-notch arm, and SE 4-fan AHU; see D4)",
+        "Schmidt Associates (project/post sitemaps & WP REST API), LHB Engineering, and Kettelhut Construction",
+        "Purdue Exponent, WBAA Public Radio, WLFI TV-18, Journal & Courier (ungated), Inside Indiana Business, Building Indiana, and Purdue/PMO YouTube tour/dedication metadata",
+        "Neighboring property photo galleries (Pi Kappa Phi 330 N Grant St purduepikapps.com; Weida 331 Northwestern Ave weidaapartments.com)",
         "Wikimedia Commons (500m geosearch & categories), Flickr public search/API, KartaView, Panoramax",
-        "Tippecanoe County Beacon (HTTP 403 bot-gated — skipped per brief)"
+        "Tippecanoe County Beacon (HTTP 403 bot-gated — skipped per brief); OnBoard BOT portal (login-gated — skipped)"
       ],
-      "mitigation": "Constrained by FID 411 polygon (G2), Schmidt Associates First Floor Plan (P3: 4 windows + 2 doors on e4, 0 on e5), 2018 3DEP LiDAR 1m grid (L4: proving e4/e5 is 1-story with Z=+8.00 m parapet and sunken Z=+5.45 m SE mechanical well), and P5 NE photo confirming red brick + twin cast-stone frieze bands + coping on the e3 return of this exact 1-story wing."
+      "mitigation": "South F2 above the canopy (3 single office windows S2_W5..S2_W7), e5 red-brick screen wall, SE 4-fan AHU, and south-facing C-notch arm are now directly resolved via lossless off-nadir 2023/2018 IGIO PNGs (D4). Remaining unseen e4 ground wall is tightly constrained by FID 411 (G2), Schmidt Associates First Floor Plan (P3: 4 LR1 windows + 2 doors), 2018 3DEP LiDAR 1m grid (L4: Z=+8.00 m 1-story parapet), D4 concrete stoops/pads, and P5 NE photo confirming red brick + twin cast-stone frieze bands + coping on e3."
     }
   ]
 }

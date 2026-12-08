@@ -133,3 +133,51 @@ the new envelope:
 - ProjS / ProjW finish and openings; MainS middle row (aerial only).
 - East middle and south groups, north centre-west group, WingE / WingW and the notch faces: aerial or analogy only.
 - Brick wall average and membrane colour are predictions until the r02 render patch checks.
+
+### r02 pre-review rebuild 2 (2026-12-08; this is the asset sent to review)
+
+- Same builder file and base; builder edits in commits f90488b3, 1dfa74e6 and 964ff68d. The frozen copy
+  `modular/buildings/build_peirce_hall_second_pass_r02.py` was re-copied from the live builder (both sha256
+  `f3ce12c2f93ca66f29c1041bacd52069cb19bdf536adc8c55f0f4ad8fa43ed85`).
+- Output `modular/buildings/peirce_hall.blend`, sha256 `86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c`,
+  611,970 bytes. Cache copy `cache/peirce_hall/assets/r02_86275803271d.blend` (sha re-checked). The first r02 build
+  (890e3d13...) is superseded and was never reviewed; its bytes stay in commit d22e74ea and in the cache copy.
+- Reports, all run on 86275803 after the last save:
+  - `r02/fresh_open_r02.json`: sha matches; scene, collection and root present, root identity; 687 objects; no linked
+    libraries, no external images, no objects without material; bounds x -19.755..19.69, y -12.75..12.77, z 0..12.84.
+  - `r02/below_grade_r02.json`: 0. `r02/build_report.json`: openings N 36, E 27, NotchN 21, WingE 9, WingS 0, WingW 2,
+    ProjS 0, ProjW 0, MainS 6, W 27.
+  - `r02/coplanar_r02.json`: 6 hits, each 0.007 m2 or less, all on the low-enclosure louvre screen (4 downward faces at
+    z 0, 2 upward rail caps at z 2.80, same material on both sides). Not seen in the r02 renders.
+- Renders (one main-lane job, `tools/render_set.py`, sha checked inside the job): `r02/views/` (15 render_peirce views),
+  `r02/sp/` (official sp_render set), `r02/comparisons/` (reference | render sheets and r01 | r02 before/after sheets).
+
+| change | detail | evidence |
+|---|---|---|
+| WingE east face (D22) | 3 bays at y -7.75, -9.30, -10.85; middle and top rows glazed (IGIO13), ground row by analogy (A); openings 3 -> 9 | E: 2013 east-lean ortho, `sources/evidence_2013_east_face_and_winge_annotated.jpg` |
+| NW roof chain (RESEARCH ANSWER 9, fdef89e3) | three curbed units along x -14.45..-13.00, no duct. North: curb y 8.3-10.0, hood base y 8.4-9.9 to roof + 0.55, stem r 0.45 to 12.30, cap r 0.72 12.30-12.55, motor dome r 0.30 to 12.84 (LiDAR top). Middle: unit y 6.1-7.8 to 11.90 (estimate). South: unit y 3.6-5.6 to roof + 1.50 | M: LiDAR max-z cells (cells sit about 0.5 m east of GIS); 2018 nadir, 2023 south-lean and 2013 leaf-off orthos registered to the coping edges, `sources/evidence_roof_units_2018_2013_registered.jpg` |
+| NE roof unit | box x 3.4-4.6, y 8.4-10.0, top 11.55 (LiDAR) on a curb; low white hood x 3.5-4.5, y 7.4-8.3, top 11.40 (estimate); vent mast at (3.48, 9.92), r 0.05, 11.50-12.15 (estimate) | same |
+| fan, pipe, vent | fan at (-10.9, -2.8): 1.4 m curb, 1.2 m housing, hood r 0.62 to 12.65 (LiDAR). Pipe along x -10.9 on two stands, over the main-south coping at 11.46-11.58 and down the wall face to the 3.11 m low roof (the drop is an estimate). White vent x 5.5-6.1, y -0.2..0.4, top 11.60 | same |
+| roof unit material | `Peirce2 unit light grey` linear (0.60, 0.61, 0.61), roughness 0.4, metallic 0.3 | AER: units read near-white |
+| brick and mortar | brick C1 (0.355, 0.082, 0.050), C2 (0.413, 0.099, 0.061); mortar (0.52, 0.36, 0.28); mortar Size 0.0042 (joints about 16 % of the wall) | E: P1-ORIG 1200 px, research answer 5 |
+| limestone, pale base | limestone (0.59, 0.45, 0.37); separate pale base (0.60, 0.57, 0.485) | E: P1-ORIG coping (205, 185, 175), base band (206, 202, 190) |
+
+Colour method and check:
+- Prediction: the r01 p1_match render over the r01 wall albedo gives a lighting factor E = (1.04, 1.053, 1.096) per
+  channel (`tools/predict_p1_colours.py`, `r02/colour_prediction_r01_basis.json`). Brick G and B were lowered so that the
+  predicted render falls inside the P1-ORIG range.
+- Check on the r02 p1_match render (`r02/colour_check_p1_match.json`, fixed wall boxes): mean of sRGB pixels
+  (168.1, 102.3, 88.0), inside the target (R 161-173, G 97-103, B 82-88); sRGB of the linear mean (168.1, 102.7, 88.5),
+  B 0.5 above the range. The target is an estimate taken from photo pixels. Not tuned further.
+- `r02/comparisons/p1_orig_vs_p1_match.jpg` is the matched-view comparison (3-3-3 grouping, blind middle row, pale base).
+
+Other:
+- `tools/render_peirce.py`: photo-size fallback (P1 478 x 310, SC-SV 1280 x 720, from the r01 meta) when another
+  building's source photo is missing from the sparse checkout. `tools/post_render.py` reads such files from git HEAD.
+
+### Remaining uncertainties (r02 as reviewed)
+
+- ProjS / ProjW finish and openings (aerial inference); MainS middle row (aerial only).
+- East middle and south groups, the north centre-west group, WingW, the notch faces and the WingE ground row: aerial or
+  analogy only.
+- Roof unit heights other than the LiDAR tops (middle NW unit, NE hood and mast, pipe drop) are estimates.

@@ -1,30 +1,34 @@
-# HANDOFF: Ralph & Bettye Bailey Hall (massing_ralph_bettye_bailey_hall_406c4db)
+﻿# HANDOFF: Ralph & Bettye Bailey Hall (massing_ralph_bettye_bailey_hall_406c4db)
 
-Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lead (Gemini Pro) `15f2a75e-8e91-46b0-b386-3a4658a7bc2c`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Mode: exterior-only (brief 1.6) + split research (1.7) + think-like-claude (1.8). No per-building branch any more: the coordinator pushes committed work to master (brief section 3, 22:10Z).
+Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lead (Gemini Pro) `15f2a75e-8e91-46b0-b386-3a4658a7bc2c`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Mode: exterior-only (brief 1.6) + split research (1.7) + think-like-claude (1.8). No per-building branch: the coordinator pushes committed work to master (brief section 3).
 
-## State (2026-12-07 22:55Z)
+## State (2026-12-08 02:25Z)
 
-- Baseline SHA `99e0f25c9028...` verified; byte copy at `cache/<id>/assets/baseline_99e0f25c9028.blend`. Baseline inspect + fresh-open done: `baseline_next30/inspect_baseline.json`, `fresh_open_baseline.json`.
-- r01 built (job 1 started 19:30Z): official asset SHA `852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452`, 447,222 bytes, 37 objects (36 meshes + AssetRoot), bounds x -14.95..14.89, y -21.30..19.245, z 0..10.64. Fresh-open check clean (`r01/fresh_open_r01.json`: root at identity, no libraries, no external images, no objects without material). Byte copy `cache/<id>/assets/r01_852e1b35d5f0.blend`. The coordinator committed these outputs in ed95a50e.
-- Job 1 was cancelled by the 22:10Z server restart after the iteration renders (`r01/iter/`: roof, northwest, southeast) and 5 of 11 matched views (`r01/matched/` P1 P2 P4 P5 P7). Baseline iteration renders were never made (not needed once the official baseline set exists).
-- Re-queued after the restart (main queue, `--timeout 14400`, positions 19 and 20 of 20 at 22:41Z):
-  - Job A (`jobs/jobA_r01_official.json`): SHA guard (r01) -> official 13-view r01 set -> the 6 missing matched views (`r01/cams_iter_rest.json`, opened from the r01 cache copy) -> r01 cutaways. The spec is read when the job starts, so it can still be switched to an r02 build + checks + official set if r02 is ready first (the guard must then name the r02 builder files).
-  - Job B (`jobs/jobB_baseline_official.json`): official 13-view baseline set (brief section 7 step 2) -> baseline cutaways.
-- r01 matched-view check (my sheets in `cache/<id>/tmp/r01_matched/`): masses, parapets, friezes, logo panel, lettering and sculptures read right in P2/P4/P5/P7. Defects found: (1) north curtain wall has 8 rows in P4 (two transoms near the bottom, at about 1.25 and 1.70), not the dossier's 7: RESEARCH REQUEST 4 sent 22:55Z; (2) brick reads pinker and the buff greyer than the photos (colour tweak planned); (3) west site works (curbs, planters, ADA ramp, step cheeks, rails) missing: specified in RESEARCH ANSWER 3 (cb7a1581), planned for r02; (4) roof crickets/drains (ANSWER 3) planned for r02.
-- Research: READY 818d30ec, ANSWER 1, ANSWER 2 (8b55b8d0), ANSWER 3 (cb7a1581, D3 west site CAD/LiDAR + roof crickets). REQUEST 4 open. Next request number: 5.
-- Reviewer prompt template (brief section 10 fields, rule 1 skill line): `cache/<id>/tmp/reviewer_prompt_template.md` (fill REV, SHA, TYPE, FOLDER, CACHE).
-- No reviews yet.
+- Baseline SHA `99e0f25c9028...`; byte copy `cache/<id>/assets/baseline_99e0f25c9028.blend`; baseline inspect + fresh-open in `baseline_next30/`.
+- Official asset is still r01: SHA `852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452`, 37 objects; byte copy `cache/<id>/assets/r01_852e1b35d5f0.blend`. r01 has iteration renders only; superseded before review.
+- r02 (23:14Z) and r03 (before 00:20Z) were frozen but NEVER BUILT: each was superseded by the next revision while job A was still queued. Frozen files are never edited.
+- r04 = r03 + RESEARCH ANSWER 6, frozen before 00:25Z. Files: `modular/buildings/build_<id>_second_pass_r04.py` + `modular/buildings/second_pass/build_<id>_second_pass_{geom,part2,part3,part4}_r04.py`. SHAs are in change_log.md (r04) and in the job A guard. The working files equal the `_r04` files.
+- r04 pre-build checks: compile, name check, dup check, geom `openings 43 errors []`, express probe `r04/probe_r04.json` (all checks true; AHU 384 v / 224 f closed).
+- Flush F2 window path (never run in a full build) checked by code reading 01:13Z: part 2 passes the three flush windows to sp_kit Wing.opening like any other opening; Wing.opening/build never compare u with the edge length, the part past a notch corner lies over the open notch (no wall there) and _cut_flush cuts the same pockets into the notch infill (exercised by the r04 probe: 2 pocket backs). No crash path found, r04 left unchanged.
+- Main-lane jobs (both `--timeout 14400`). History: queued 22:37Z (task-641/642), cancelled by the ~01:06Z restart; re-queued 01:07Z (task-1446/1447), killed unstarted at the 01:23Z coordinator PAUSE. No Blender work was ever lost. Re-queued after the 02:21Z UNPAUSE: job A 9th of 9, job B 14th of 14:
+  - Job A = background task-1545, spec `jobs/jobA_r01_official.json` (filename kept; rewritten atomically 00:43Z for r04). Steps: guard (official == r01 SHA + r04 SHAs) -> r04 build -> fresh-open `r04/fresh_open_r04.json` -> inspect `r04/inspect_r04.json` -> official 13 views in `r04/` -> 11 matched views `r04/matched` (`r04/cams.json`) -> cutaways (`interior_status`, prefix r04) -> LAST swatch panels `r04/swatches` (`jobs/swatches_r04.json`). Prints `JOBA_DRIVER_EXIT=`.
+  - Job B = background task-1547, `jobs/jobB_baseline_official.json`: official baseline set -> `baseline_next30/` + baseline cutaways. Prints `JOBB_DRIVER_EXIT=`.
+  - If job A started before 00:43Z it would have built r02; the log tail at 00:45Z still showed it waiting, so it builds r04.
+- Research: ANSWERS 1-6 received (ANSWER 5 87d9bc46, ANSWER 6 9305a94b). Next request number: 7.
+- Reviewer prompt template: `cache/<id>/tmp/reviewer_prompt_template.md` (fill REV, SHA, TYPE, FOLDER, CACHE; contains the rule-1 skill line). No reviews yet.
 
-## r01 model (details and estimates in change_log.md)
+## Model summary (details and estimates in change_log.md)
 
-- Footprint = GIS FID 411 ring (22 vertices). Masses: MAIN 2-storey C (roof 10.17, red parapet to 10.48, cast-stone coping to 10.64); LR1 1-storey (7.53, coping 8.00); SE well (deck 5.45, screen walls to 8.00, two RTUs to 8.33). South door notches are recessed only below the canopy soffit (4.74); flush above (estimate).
-- Trim: buff watertable 0-1.15 + cast-stone cap to 1.25; twin cast-stone friezes 9.15-9.36 / 9.56-9.77 (2-storey) and 6.51-6.72 / 6.92-7.13 (1-storey); soldier lintels and stone sills on punched windows; buff bays e16 (W entrance) and e21 (N curtain wall) with buff copings 10.03-10.20.
-- Openings from RESEARCH ANSWER 2 homographies and the P3 plan; N curtain wall 9 columns x 7 rows z 0.62-8.01; W storefront with 2 glass leaves on a 0.62 landing.
-- Details: N logo panel, black pin letters (W and N), black/white wall sculptures (N and W), W segmental canopy, S canopy on two pier columns, W steps + handrails, S apron, recess floors, E stoops.
-- Interior: first-pass first-floor schematic room zones carried as `BALY_Interior_FirstFloorSchematic` (not reviewed: exterior-only rule).
+- Footprint = GIS FID 411 ring. MAIN 2-storey C (deck 10.00, tapered membrane 10.03-10.22, coping 10.64); LR1 1-storey (deck 7.38, membrane 7.40-7.58, coping 8.00); SE well (white TPO deck 5.45, screen walls to 8.00, one 4-fan AHU to 8.33 with hood, ducts and plenum per ANSWER 6).
+- Trim: buff watertable + cast-stone cap; twin cast-stone friezes; soldier lintels and stone sills; buff bays e16 (W entrance) and e21 (N curtain wall, 9 x 8).
+- Openings from ANSWER 2 homographies, P3 plan and ANSWER 5 (three flush F2 windows above the S canopy; SW wing S windows at D4 positions).
+- Red brick (0.384, 0.144, 0.078), variation 0.20, specular 0.25 (estimate; to be checked with the swatch panels).
+- Interior: first-pass first-floor schematic `BALY_Interior_FirstFloorSchematic` carried unchanged (not reviewed: exterior-only rule).
 
 ## Next steps
 
-1. Write r02 in the working builder files: new part4 (west site works and ramp per ANSWER 3, roof crickets + drains), curtain-wall transoms (after ANSWER 4), colour tweak. Check with py_compile, the plain-Python plan check and an express-lane dry-run probe (no save, no render) before any main-lane build.
-2. If r02 is verified before job A starts: freeze `_r02` copies and switch job A to guard(r02 files) -> r02 build -> fresh-open -> inspect -> official 13-view r02 set -> r02 matched views -> cutaways. Otherwise let job A render r01 and review r01 while r02 waits for the next slot.
-3. When an official set exists: comparison sheets (`tools/compare_sheets.py`), change-log entry, commit, then the primary reviewer (brief section 10, exterior-only).
+1. When job A ends: check `JOBA_DRIVER_EXIT`, the DRIVER_STEP lines, `BALY_BUILD_SUMMARY` (expect about 41 objects); `python tools/post_job_check.py r04 --copy` (SHA, size, fresh-open gates, inspection, views, matched, cutaways; byte copy to cache); `tools/colour_runs.py r04`; `python tools/swatch_measure.py <ABS r04/swatches>`; look at the key views (south F2 windows, infill pockets, AHU/deck in the roof aerial, brick colour, P1/P7 matched vs photos).
+2. Primary reviewer r04 once the build + fresh-open are verified AND job B is done (template; invoke_subagent self/inherit, role "Bailey Hall Independent Reviewer r04", folder review_r04; no scores in the prompt).
+3. When job B ends: `tools/compare_sheets.py r04 baseline_next30`; check the baseline cutaways.
+4. Then fixes as r05 (review findings + swatch-calibrated colours) in one job; confirmation per brief sections 7 and 10.
+5. Tools: post_job_check.py, colour_runs.py (+colour_compare.py), compare_sheets.py, swatch_measure.py, render_swatches.py, probe_r03_parts.py (`-- <src> <out.json> [suffix]`), probe_swatches.py, guard_sha.py, inspect_asset.py, matched_views.py, cutaways.py, driver.py, stem_measure.py.

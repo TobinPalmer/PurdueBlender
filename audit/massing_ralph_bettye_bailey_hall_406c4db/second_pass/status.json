@@ -12,7 +12,7 @@
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "r01 (built; official set queued as job A)",
+  "current_revision": "r04 (frozen; build + official set + matched views + cutaways + swatches queued as job A); r02 and r03 frozen but never built; official asset still r01",
   "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
   "reviews": [],
   "best_score": null,
@@ -25,9 +25,18 @@
   "blockers": [],
   "notes": [
     "r01 built 19:30Z by job 1: sha 852e1b35d5f0, 447222 bytes, 37 objects, bounds x -14.95..14.89 y -21.30..19.245 z 0..10.64; fresh-open clean (r01/fresh_open_r01.json). Job 1 was cancelled by the 22:10Z server restart after the iteration renders and 5 of 11 matched views.",
-    "Re-queued 22:41Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json (r01 SHA guard, official 13-view r01 set, 6 missing matched views, r01 cutaways); job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways). Job A may be switched to an r02 build if r02 is verified before it starts.",
+    "Re-queued 22:37Z (main queue, timeout 14400 s): job A = jobs/jobA_r01_official.json, rewritten 23:14Z before it started to guard (official asset == r01 SHA, frozen r02 builder SHAs) -> r02 build -> fresh-open -> inspect -> official 13-view r02 set -> 11 matched views -> r02 cutaways; job B = jobs/jobB_baseline_official.json (official baseline set, baseline cutaways).",
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
-    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z."
+    "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z.",
+    "r02 frozen 23:14Z (CW transom 1.25, colour calibration, west site works + ADA ramp + rails per ANSWER 3, tapered roof membranes + drains, idempotent rebuild). Express-lane probe r02/probe_r02_part4.json: interior keep path, all new site/roof objects closed. r01 superseded before review.",
+    "RESEARCH ANSWER 4 (8fa6e488, 23:30Z) confirms the north curtain wall at 9 x 8 with lines 0.63/1.24/1.69/3.46/3.91/6.03/6.45/7.56/8.01; frozen r02 is within 1 cm, so no change. Lettering stroke ratio measured at 0.18 in both photo P7 and the r01 render (tools/stem_measure.py); no change.",
+    "RESEARCH ANSWER 5 (87d9bc46): south F2 windows above the canopy, lean-corrected SW-wing window positions, one 4-fan AHU in the SE well. r03 frozen with these plus the red-brick colour/specular change; never built.",
+    "RESEARCH ANSWER 6 (9305a94b): white TPO well deck, measured AHU cabinet / hood / fans / ducts / plenum and AHU colour, e3 frieze confirmed. r04 = r03 + ANSWER 6, frozen; express probe r04/probe_r04.json all checks true (AHU 384 v / 224 f closed). Next research request number: 7.",
+    "Job A (jobs/jobA_r01_official.json) rewritten atomically 2026-12-08 00:43Z while still queued (position 8): guard (official == r01 SHA, frozen r04 SHAs) -> r04 build -> fresh-open -> inspect -> official 13-view set -> 11 matched views (r04/cams.json, P1 and P7 re-solved) -> cutaways -> swatch panels (last). Job B unchanged.",
+    "Server restart ~01:06Z cancelled both queued jobs before they started; re-queued 01:07Z as task-1446 (job A, r04, position 17 of 17) and task-1447 (job B, baseline, 19 of 19). Code check of the flush F2 window path found no crash path; r04 unchanged.",
+    "PAUSED 2026-12-08T01:22:28Z by the coordinator (halve running agents). Resume point: r04 frozen, official asset still r01; job A (task-1446, r04) and job B (task-1447, baseline) were queued at 01:07Z before the pause and left queued; no new jobs while paused. On resume check their logs/outputs (HANDOFF PAUSED section) and continue with HANDOFF next step 1, or re-queue them if they were cancelled.",
+    "2026-12-08T01:23:44Z: at the coordinator's request both queued jobs (task-1446 job A r04, task-1447 job B baseline) were killed before they started; no run_blender process remains, official asset still r01. On resume job A (r04) AND job B (baseline set) must be re-queued (HANDOFF PAUSED section).",
+    "2026-12-08T02:22:33Z: UNPAUSED by the coordinator. Official asset re-checked = r01 SHA, r04 frozen SHAs re-checked; re-queued job A (task-1545, r04, position 9 of 9) and job B (task-1547, baseline, 14 of 14)."
   ],
-  "updated_at": "2026-12-07T22:55:00Z"
+  "updated_at": "2026-12-08T02:22:33Z"
 }

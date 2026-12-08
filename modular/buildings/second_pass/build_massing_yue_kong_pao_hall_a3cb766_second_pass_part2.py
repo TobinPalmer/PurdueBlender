@@ -6,9 +6,20 @@ Sources (modeler_measurements.md 3-4; lead README south schedule):
   tall bays: centres u = 32.974 + 4.256k, 2.84 wide, z 0.15-10.20, columns 0.42|2.0|0.42, door band 2.29-2.60,
              rows 2.60-3.67 + 5 x 1.306 (measured, rea_gallery1 bay-4 zoom vs 12.55 m LiDAR parapet);
   vestibules at bays 1 and 7 = GIS bumps u 31.55-34.39 / 57.09-59.93, 1.8 m deep (GIS), 3.05 m tall (estimate);
-  W1-W3, E1-E3 positions from the lead's plan-calibrated schedule (W3/E1 seen in P1; others estimate);
+  W1-W3, E1-E3 (modeler_measurements.md 8): on the same 4.256 m module, 2.84 wide, symmetric about bay 4
+              (ortho canopies/vestibules at 13.8 px/m, P1 fitted camera W3/E1, P4 bay fits); head 5.25, columns
+              0.45|1.94|0.45, transom band 2.78, rails 3.90 / 1.25, single door leaf at W3 (P1); canopies on
+              W1-W3 and E3 (ortho, P4), z 2.70-2.95; heights from P4 brick coursing (measurements section 9),
+              shapes from P1; E2 and the E3 door layout are estimates (not seen frontally);
   lettering extent u 35.8-55.7, z 10.62-11.06 (measured in P1/P2, estimate grade);
-  control joints z 1.4/3.9/6.4/8.9/11.4 (vprofile on P1, estimate grade).
+  control joints z 1.54/3.97/6.41/8.85/11.29 (P4: 36 brick courses apart, FFT of the coursing, anchored on
+              the brick top under the coping, 12.47; also found on the SW wall in PTF p01); vertical joints
+              every 8.512 m above W1/W3/bays 1-3-5-7/E1/E3 (seen in P1 and P4);
+  SW wall (r02, PTF p01, modeler_measurements_2.md 10): 3 windows centred 7.34 / 11.67 / 15.95 m from the SW
+              corner (along-wall scale from the running-bond head joints), 3.06 wide, z 3.03-10.10 (from the
+              control-joint lines), columns ~0.47|2.07|0.47, 5 rails 4.01/5.29/6.45/7.68/8.875, no spandrel,
+              no stone sill; the brick wall runs the whole 24.69 m GIS edge, so the MainBand segment on the
+              same line (MAIN edge 11, v 24.4-27.62) gets a brick skin, joints and coping up to 12.55.
 """
 import math
 
@@ -16,9 +27,14 @@ import bmesh
 import bpy
 
 TEXT = 'YUE-KONG PAO HALL of VISUAL and PERFORMING ARTS'
-W_BAYS = [(9.88, 13.68, True), (15.27, 19.07, True), (20.67, 24.47, True)]      # (u0, u1, canopy)
-E_BAYS = [(67.40, 70.99, False), (72.49, 76.09, False), (77.49, 81.09, True)]
-JOINTS = [1.4, 3.9, 6.4, 8.9, 11.4]
+W_BAYS = [(15.950, True, False), (20.206, True, False), (24.462, True, True)]    # (centre u, canopy, door)
+E_BAYS = [(67.022, False, False), (71.278, False, False), (75.534, True, True)]
+JOINTS = [1.54, 3.97, 6.41, 8.85, 11.29]   # 36 brick courses (2.438 m) apart, from the brick top 12.47 (P4)
+VJOINTS = [32.974 + 8.512 * k for k in range(-2, 6)]                            # 15.950 ... 75.534
+HEAD = 5.25                                # side-bay head (P4 W1/E1 brick coursing 5.17-5.30; P1 5.1 +-0.3)
+SW_WIN = (7.34, 11.67, 15.95)              # SW-wall window centres, m from the SW corner (PTF p01, +-0.1)
+SW_W, SW_Z = 3.06, (3.03, 10.10)           # opening width; sill / head (PTF p01 joint lines, +-0.05)
+SW_RAILS = [4.01, 5.29, 6.45, 7.68, 8.875]  # transom rails (3 of them on the control-joint lines)
 
 
 def seg_of(C, u):
@@ -52,23 +68,30 @@ def run(C):
         bars(i, [s - 0.13, s + 0.13], z0 + 0.8, z0 + 1.6, 0.03, d_glass + 0.04, d_glass + 0.09)
 
     # ---------------------------------------------------------- two-storey side bays (W1-W3, E1-E3)
-    for u0, u1, canopy in W_BAYS + E_BAYS:
-        i = seg_of(C, 0.5 * (u0 + u1))
+    for uc, canopy, door in W_BAYS + E_BAYS:
+        i = seg_of(C, uc)
         a, t, n, L = W.edge(i)
-        s0, s1 = cs(W, i, u0), cs(W, i, u1)
+        s0, s1 = cs(W, i, uc - 1.42), cs(W, i, uc + 1.42)
         sc, w = 0.5 * (s0 + s1), s1 - s0
-        side = 0.85 if u1 - u0 > 3.7 else 0.80
-        op(W, i, sc, 0.0, w, 5.6, depth=0.21, mull=(1, 1), sill=False, door=True, frame_w=0.07)
+        op(W, i, sc, 0.0, w, HEAD, depth=0.21, mull=(1, 1), sill=False, door=True, frame_w=0.07)
         gd = -0.21 + 0.03
-        bars(i, [s0 + side, s1 - side], 0.0, 5.6, 0.07, gd - 0.005, gd + 0.09)
-        hbars(i, s0, s1, [3.0], 0.20, gd - 0.005, gd + 0.09)              # floor / canopy line
-        hbars(i, s0, s1, [2.25, 4.85], 0.06, gd - 0.005, gd + 0.07)        # door head / upper transom
-        is_door = (u0, u1) in [(20.67, 24.47), (77.49, 81.09)]
-        if is_door:
-            door_pair(i, sc, 0.0, 2.22, gd)
-        if canopy:
-            cw = 4.2 if u1 - u0 > 3.7 else 4.0
-            box(acc('South_Canopies', 'frame'), a, t, n, sc - cw / 2, sc + cw / 2, 2.92, 3.10, -0.02, 1.1)
+        cl, cr = s0 + 0.45, s1 - 0.45                                       # column mullions (P1 W3, P4 W1)
+        bars(i, [cl, cr], 0.0, HEAD, 0.07, gd - 0.005, gd + 0.09)
+        hbars(i, s0, s1, [2.78], 0.20, gd - 0.005, gd + 0.09)              # transom band (P1 E1/W3, + P4 shift)
+        hbars(i, s0, s1, [3.90], 0.06, gd - 0.005, gd + 0.07)              # upper rail (P4 W1 coursing)
+        hbars(i, s0, cl, [1.25], 0.05, gd - 0.005, gd + 0.07)              # lower rails of the fixed panels
+        hbars(i, cr, s1, [1.25], 0.05, gd - 0.005, gd + 0.07)
+        if door:                                                           # single leaf east of the west column
+            d1 = cl + 0.95
+            bars(i, [d1], 0.0, 2.68, 0.07, gd - 0.005, gd + 0.09)
+            hbars(i, d1, cr, [1.25], 0.05, gd - 0.005, gd + 0.07)
+            bars(i, [cl + 0.08, d1 - 0.08], 0.0, 2.68, 0.10, gd + 0.01, gd + 0.07)   # door stiles
+            hbars(i, cl, d1, [0.12, 2.62], 0.12, gd + 0.01, gd + 0.07)             # bottom / top rails
+            hbars(i, cl + 0.15, d1 - 0.15, [1.0], 0.035, gd + 0.07, gd + 0.11)    # push bar
+        else:
+            hbars(i, cl, cr, [1.25], 0.05, gd - 0.005, gd + 0.07)
+        if canopy:                                                         # opening + 0.2 m each side (ortho)
+            box(acc('South_Canopies', 'frame'), a, t, n, s0 - 0.2, s1 + 0.2, 2.70, 2.95, -0.02, 1.1)
 
     # ---------------------------------------------------------- seven tall plaza bays
     for k in range(7):
@@ -99,16 +122,24 @@ def run(C):
             box(vb, a, t, n, sc - 0.15, sc - 0.12, 0.85, 1.65, 1.80, 1.84)
             box(vb, a, t, n, sc + 0.12, sc + 0.15, 0.85, 1.65, 1.80, 1.84)
 
-    # ---------------------------------------------------------- SW slanted wall: 3 tall windows (lead schedule)
+    # ---------------------------------------------------------- SW slanted wall: 3 tall windows (r02, PTF p01)
     iw = len(C['BREAKS']) + 1                       # edge index of the SW wall (starts at its north end)
     a, t, n, L = W.edge(iw)
-    for s_lead in (6.95, 12.35, 17.75):
-        s = L - s_lead
-        op(W, iw, s, 1.50, 3.10, 7.85, depth=0.21, mull=(1, 1), sill=True, frame_w=0.07)
+    for s_c in SW_WIN:
+        s = L - s_c
+        op(W, iw, s, SW_Z[0], SW_W, SW_Z[1] - SW_Z[0], depth=0.21, mull=(1, 1), sill=False, frame_w=0.07)
         gd = -0.21 + 0.03
-        bars(iw, [s - 0.80, s + 0.80], 1.50, 9.35, 0.07, gd - 0.005, gd + 0.09)
-        hbars(iw, s - 1.55, s + 1.55, [2.35, 4.40, 7.54], 0.06, gd - 0.005, gd + 0.07)
-        box(acc('South_Spandrels', 'spandrel'), a, t, n, s - 1.55, s + 1.55, 5.25, 5.73, gd, gd + 0.02)
+        bars(iw, [s - 1.04, s + 1.04], SW_Z[0], SW_Z[1], 0.07, gd - 0.005, gd + 0.09)
+        hbars(iw, s - SW_W / 2, s + SW_W / 2, SW_RAILS, 0.07, gd - 0.005, gd + 0.07)
+
+    # r02: the brick wall continues on the same line past the south wing (PTF p01: brick parapet up to the
+    # west stair tower, GIS edge 24.69 m), over the MainBand segment v 24.4-27.62 (MAIN edge 11)
+    M = C['WG']['main']
+    a, t, n, L = M.edge(11)
+    M.panel(11, 0.0, L, 0.0, 12.47, proj=0.006, mat='brick')
+    box(M.part('stone'), a, t, n, 0.0, L, 12.47, 12.55, -0.02, 0.05)
+    for z in JOINTS:
+        box(M.part('joint'), a, t, n, 0.0, L, z, z + 0.012, -0.004, 0.008)
 
     # ---------------------------------------------------------- SE slanted wall: 3 blind brick niches
     ie = len(C['BREAKS']) - 1
@@ -126,6 +157,9 @@ def run(C):
         C['strips'](W, i, JOINTS)
     C['strips'](W, iw, JOINTS)
     C['strips'](W, ie, JOINTS, extra=extra)
+    for u in VJOINTS:
+        i = seg_of(C, u)
+        C['vstrips'](W, i, [cs(W, i, u)], 0.0, C['H']['south'][1] - 0.08)
 
     lettering(C, W)
 
@@ -153,7 +187,7 @@ def south_roof(C):
     K.bm_prism(bm, ring(-0.2, vN + 0.1), z - 0.05, z + 0.04)
     A.add_mesh('YKPAO_SouthWing_Deck', bm, [A.mat('roof_white')])
 
-    # r02: raised deck strip between box C and the south/SE parapets, top 11.72 (LiDAR medians 11.71-11.74,
+    # r01: raised deck strip between box C and the south/SE parapets, top 11.72 (LiDAR medians 11.71-11.74,
     # lead README 4.1 "SE strip at 11.74 m"): parapet inner ring east of box C's west face, minus box C
     inner = ring(-th, vN)
     uw, ue, vs = C['BOXC'][0][0], C['BOXC'][1][0], C['BOXC'][0][1]

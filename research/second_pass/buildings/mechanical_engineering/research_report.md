@@ -1,11 +1,11 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/mechanical_engineering/facade_and_detail_schedules.md: complete per-face opening schedules, calibrated `(u, v)` entry positions, 1932 portal carving breakdown, post-2023 roof/material checks, measured `I22` section table, and calibrated Heavilon clock dimensions (answering `RESEARCH REQUEST 1-8` and closing `G01-G10`)
-- research/second_pass/buildings/mechanical_engineering/interior_layout.md: added `I22-I41` evidence, measured `I22` cross-section heights & `3'-8"` (`1.118 m`) inter-wing offsets, calibrated Heavilon clock geometry, post-2025 portal stair/corridor/shop photo references, and complete SMAS Basement room schedule (`B024-B086`, `B102-B172`, `BE02-BE04`)
-- research/second_pass/buildings/mechanical_engineering/README.md: added split-research summary (`M16-M26`, `I22-I41`, `T05-T07`) and link to `facade_and_detail_schedules.md`
-- research/second_pass/buildings/mechanical_engineering/research_report.md: updated status of gaps `G01-G10` and `RESEARCH REQUEST 1-8`
-- audit/mechanical_engineering/second_pass/reference_index.json: expanded to 68 verified image/plan/point-cloud sources (`M16-M26`, `I22-I41`) and 7 text sources (`T05-T07`) with SHA-256 hashes
+- research/second_pass/buildings/mechanical_engineering/facade_and_detail_schedules.md: complete per-face opening schedules, calibrated `(u, v)` entry positions, `M23`-calibrated 1932 portal/pavilion/crest geometry (`REQ 10`), `gw_low` 5-skylight + opaque mechanical penthouse + 1948/1942 roof hatch verification (`REQ 9`), `FID108` GIS/LiDAR measurements (`REQ 10e`), measured `I22` section table, and calibrated Heavilon clock dimensions (`REQ 1-10`, `G01-G10`)
+- research/second_pass/buildings/mechanical_engineering/interior_layout.md: added `I22-I44` evidence, measured `I22` cross-section heights & `3'-8"` (`1.118 m`) inter-wing offsets, calibrated Heavilon clock geometry, `REQ 9` atrium 5-skylight ceiling coffer & `GF` tile orientation, `REQ 11` plaque/tour-verified locations for `I28` (`1929 F1` `1042/1044/1048`), `I38` (`1932 G` SE glazed-brick History Wall), `I40` (`1932 F1` donor wall & `1062/1064` blue-tile restroom core), `I35` (`1929 G` shop corridor walls & flammable cabinet), `I31` (`1034/1044`), and `I32/I42` (`1057`), plus SMAS Basement room schedule (`B024-B086`, `B102-B172`, `BE02-BE04`)
+- research/second_pass/buildings/mechanical_engineering/README.md: added split-research summary (`M16-M26`, `I22-I44`, `T05-T07`) and link to `facade_and_detail_schedules.md`
+- research/second_pass/buildings/mechanical_engineering/research_report.md: updated status of gaps `G01-G10` and `RESEARCH REQUEST 1-12`
+- audit/mechanical_engineering/second_pass/reference_index.json: expanded to 71 verified image/plan/point-cloud sources (`M16-M26`, `I22-I44`) and 7 text sources (`T05-T07`) with SHA-256 hashes
 - audit/mechanical_engineering/second_pass/sources/aerial_2022/ren22_p03_aerial_unannotated.jpg: `M16` un-annotated 2048x1404 3D oblique aerial
 - audit/mechanical_engineering/second_pass/sources/aerial_2023/indiana_igio_2023_ortho_6in.jpg: `M17` 2023 CC0 Tippecanoe 6-inch leaf-off orthophoto (`in2023_30001885_06`)
 - audit/mechanical_engineering/second_pass/sources/flickr/flickr_23053681713_wsw_aerial_2015.jpg: `M18` CC BY 2.0 WSW oblique aerial showing Gatewood W & S faces
@@ -29,9 +29,13 @@ Changed:
 - audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v16_blue_conf_room.jpg: `I31` post-2025 renovated blue-accent conference room
 - audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v14_stair_and_collab.jpg: `I32` post-2025 fire-stair door & green collaboration room
 - audit/mechanical_engineering/second_pass/sources/msktd_2025/pepper_computer_classroom.jpg: `I33` post-2025 renovated computer classroom
+- audit/mechanical_engineering/second_pass/sources/interior/gallery_26.jpg: `I42` 1932 Bar F1 green collaboration room `1057` (`REQ 11e` & `REQ 10b`)
+- audit/mechanical_engineering/second_pass/sources/interior/gallery_27.jpg: `I43` 1929 Ground corridor looking NW toward 1932 T-junction (`REQ 11b, 11d`)
+- audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p81_mech_third.jpg: `I44` Loftus Engineering Existing Third-Floor Mechanical Plan (`REQ 9` 5 skylights)
 
 Verified:
-- `python "...\_prepare_sources_and_index.py"` -> `UPDATED reference_index.json: 68 sources, 7 text_sources` (all 68 local file paths asserted present on disk, all newly added JPEGs <= 621 KB and <= 2048 px long edge)
+- `python "...\_update_index_req9_11.py"` -> `Verified 70 source files on disk; total sources=71` (all local file paths asserted present on disk, all newly added JPEGs <= 621 KB and <= 2048 px long edge)
+- Calibrated `M23` (`75.39 px/m` from `265 px = 3.515 m` regular bay pitch; square pixels verified by semicircular arch `R_x = 152.5 px, R_y = 153.0 px`), `M20`, `I02-I05`, `I10-I14`, `I44`, `GIS FID108`, and `2018 LiDAR` (`8,625` non-ground pts in `gw_low`) to resolve `RESEARCH REQUEST 9, 10, and 11`
 - Calibrated `study2015_p43..p46` (`15.181 px/m` in `u`, `15.006 px/m` in `v`) against `M16` and `M17` to verify exact bay counts and `(u, v)` coordinates across all five wings (`facade_and_detail_schedules.md`)
 - Checked IGIO `Indiana_Current_Imagery` catalog (`OBJECTID=1` `Indiana_2025_SPW_2ft` returned `NoData` over Tippecanoe; `OBJECTID=272464` `in2023_30001885_06` 6-in 2023 ortho is latest state tile)
 

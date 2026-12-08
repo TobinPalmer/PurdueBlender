@@ -1,0 +1,16 @@
+{
+ "_note": "Render-only example for reviewers (no builder step, nothing is saved). Replace <COPY> with the absolute path of YOUR copy of the asset (cache/<id>/review_<rev>/...blend) and <OUT> with absolute output folders inside your review or cache folder. sp_render renders the 13 official views (add --views a,b --res N --samples N to limit); views_extra.py renders named cameras from a JSON file (views_rev.json close-ups, views_match.json photo-matched cameras, or your own).",
+ "steps": [
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": ["<COPY>", "<OUT>/std", "--collection", "Asset_massing_matthews_hall_mthw_9326885"],
+   "open": null
+  },
+  {
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/views_extra.py",
+   "argv": ["<COPY>", "<OUT>/matched", "Asset_massing_matthews_hall_mthw_9326885",
+            "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_matthews_hall_mthw_9326885/second_pass/tools/views_match.json"],
+   "open": null
+  }
+ ]
+}

@@ -1,19 +1,16 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: updated vertical schedule to 58 standard modular courses (39 pier + 19 fascia = 3.94 m + 0.13 m coping = 4.07 m, 0.203 m soldier bands), refined NW return (5.12 m portal + 1.06 m brick jamb pier + u_SE=-8.69 m lobby NW wall), verified u_SE=-8.69..-8.44 m lobby corner pier, added REF-12 CAD ground-plan proof and solved REF-01/REF-02 cameras
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/coverage_matrix.md: updated coverage rows with REF-12 CSO CAD ground-floor plan and REF-13 58-course modular brick recount
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/viewpoint_log.json: updated solved eye-level camera positions/lenses for REF-01 and REF-02 and added REF-12 CAD ground plan
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/discrepancy_checklist.md: updated target heights and soldier-band heights to the 58-course modular brick recount (4.07 m coping top, 0.203 m soldier bands) and refined Bay 1/NW return spans
-- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded RESEARCH REQUEST 2 verification runs and REF-12/REF-13 additions
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json: added REF-12 (CSO Architects ground-floor CAD plan crop) and REF-13 (7x modular brick course recount), totaling 18 indexed sources
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref12_cso_siteplan_pgsc_garage_ground_cad.jpg: 1468x954 crop from CSO Architects Wang Hall site plan showing exact PGSC 9-vertex perimeter, 6-pier colonnade, abutting parking stalls, and v1 stair/elevator core
-- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref13_pgsc_7x_modular_course_recount.jpg: 1300x1020 7x pixel-ruler recount proving 4.170 px/course (39 pier courses in 8:1 common bond + 19 fascia courses)
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/README.md: answered RESEARCH REQUEST 3 — verified 0.914 m (4.5-stretcher / 9-header = 36 in) square pier width, 4-station DFT course-period vanishing point x_VP = -347.6 px (P2 at u_SE = -2.39 .. -1.476 m), and 2.76 m 2x4 landscape storefront grid (u_SE = -7.13 .. -4.37 m) with lobby corner column at -7.50 .. -7.13 m
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/coverage_matrix.md: updated pier width (0.914 m), Bay 1 storefront span (4.74 m), and REF-14 provenance
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/discrepancy_checklist.md: updated target pier width to 0.914 m and Bay 1/Bay 2 opening schedules to match REF-14
+- research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/research_report.md: recorded RESEARCH REQUEST 3 verification commands and outputs
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/reference_index.json: added REF-14 (6x-8x multi-pier stretcher/header count and vanishing-point verification sheet), totaling 19 indexed sources
+- audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref14_pgsc_9header_pier_and_vp_proof.jpg: 1480x960 multi-pier verification sheet from REF-01 and unoccluded REF-02 proving 9-header (0.914 m) pier faces and x_VP = -347.6 px
 
 Verified:
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\verify_q1_q2_q3.py` -> `Q3 Exact DFT brick course period on Pier 2 (1920x1080): 4.1700 px/course -> 163px / 4.170 = 39.09 courses!` (lag-4 autocorrelation = `0.840`)
-- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\add_ref12_and_cameras.py` -> `Saved REF-12: ref12_cso_siteplan_pgsc_garage_ground_cad.jpg (1468, 954)` and solved eye-level matched cameras (`REF-01 RMSE 20.43 px`, `REF-02 RMSE 20.10 px`)
-- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified exact 8 modified/added research files match `Changed:` above
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\refs\lead_geo\verify_r3_p1_p2_p3.py` -> `Outer colonnade linear fit: px_per_course(x) = 0.002718 * x + (0.9449) -> x_VP = -347.6 px!` (`P1=3.1650`, `Fascia_950=3.5800`, `P2=4.1700`, `P3=6.1300 px/course`; `(P1..P2)/(P1..P3) = 49.55%`)
+- `python audit/second_pass_rossen_next30/tools/git_sync.py --building massing_purdue_graduate_student_center_af9c5c7 --status` -> verified exact 6 modified/added research files match `Changed:` above
 
 Unverified:
 - Close-up ground-level opening details on the 21.14 m South face (`v2-v1`) - occluded by courtyard trees in aerials (`REF-04`, `REF-06`) and zero ground-level public photos exist across Purdue, e-Archives, Commons, Flickr, or KartaView (`REF-12` CAD plan shows continuous exterior wall line ending at `v1` stair/elevator core)

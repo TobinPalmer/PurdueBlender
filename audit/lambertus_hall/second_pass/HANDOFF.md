@@ -3,7 +3,30 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
-## Current 2026-12-07 ~22:35Z (after the 22:10Z server restart)
+## Current 2026-12-08 ~02:40Z (r02 in review; r03 north lobby rebuild committed as WIP)
+
+- **Server restart ~02:19Z** stopped the r02 reviewer; resumed by send_message at ~02:25Z (same conversation `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`; it re-runs its killed Blender job). Asset still r02 (sha 74f6708a050b…); untouched until the review returns.
+- **Test-b** (task-2341, exit 0 at 02:06Z, cache only): 10 views in `cache/lambertus_hall/qa/r03_test_b/` (sheet `sheet_b.jpg`): alcove fit-out OK, east shop OK, cut_roof_top OK; its m_int0028 views still showed the r02 lobby.
+- **North lobby rebuild** per research ANSWER 11 (5aaf6ba9), committed 4f73fbed (builder only): glass moved 26.17 → 26.45, no door, L1 open under the maple box (slat wall, slatted soffit, fascia), passage rail, 3 Nelson benches, L2 maple + glazing box; new material pale maple (44). static_check OK; dry run (`cache/lambertus_hall/qa/dry_r03.txt`): 444 instances, 156 rooms, 0 wall / obstacle / door / overlap hits, outside 1 (known false positive), empty 1 (passage).
+- **Test-c queued** (task-2522, cache only): `cache/lambertus_hall/logs/r03test_c/steps.json` builds the builder copy `modular/buildings/build_lambertus_hall_second_pass_r03c.py` (delete after the run) to `cache/lambertus_hall/assets/test_r03c.blend`, then probes and renders the lobby views from `cache/lambertus_hall/drafts/render_extra_r03.py` into `qa/r03_test_c/` at 700 px / 8 samples.
+- Draft tool changes (int0028 camera (6.25, 31.8, 1.48) heading 180 at 22.5 mm; n292 EV 2.0; `int_l1_north_lobby`; `int_l2_meeting` inside the box; lobby plan cuts) and change_log text are in `cache/lambertus_hall/drafts/`; they go into `tools/` after the r02 review.
+
+## Earlier 2026-12-08 ~00:50Z (r02 in review; r03 builder WIP)
+
+- **r02 primary reviewer** `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8` still running; result goes to `review_r02/result.json`. The asset and r02 renders stay untouched until it returns.
+- **r03 test** (task-2120, exit 0 at 00:30Z, cache only; builder blob 59c039ff): 512 objects / 511 meshes, 42 materials, 446 instances, 153 rooms, bounds unchanged. 7 test renders in `cache/lambertus_hall/qa/r03_test/` (sheet `sheet_r03test.jpg`). `audit/lambertus_hall/second_pass/r03/interior_rooms.json` (untracked) is from this test build and will be overwritten by the official r03 build; do not commit it.
+- **Arch-shaped highlight in the east-notch glass (r02 notch close-ups): investigated, no change.** Express probes (`cache/lambertus_hall/scripts/diag_arch_probe.py`, `diag_arch_map.py`, logs in `logs/r03test/`) show transmitted rays reach only sky and the two brick notch returns, and mirror rays reach the shaded east face of the L2 corridor wall; glass faces are flat and not shared, no refraction, no lamps. The curve is a brightness gradient on that reflected wall.
+- **r03 builder edits after the test** (uncommitted until this commit): blue inset carpet in each L1 alcove (new material `carpet_alc`, 43 materials), teal lifted to (0.06, 0.16, 0.22), the round table replaced by a 4-chair lounge group (new proto `lounge group, 4 chairs`) per interior_layout L176, and a linear LED pendant over each banquette table (L148). The first test build had dropped the alcove carpet (L145); this restores it as an inset. static_check OK; dryrun (`qa/dry_r03.txt`): instances 446, rooms 153, 0 wall / obstacle / door / overlap hits, outside 1 (known false positive).
+- **Planned render_extra changes for r03** (after the r02 review): add the 5 alcove cameras from `cache/lambertus_hall/scripts/render_extra_r03test.py`, drop `int_l2_alcove_overlook` (blind behind the solid L2 wall), move `int_l1_east_shop` out of the storage rack to ((17.05, 1.9, 1.7) → (21.0, −6.0, 1.2)).
+- Draft change_log text: `cache/lambertus_hall/drafts/r03_doc_draft.md`.
+
+## Earlier 2026-12-08 ~00:28Z (r02 in review)
+
+- **r02 chain done** (task-2050, 22:27Z–00:22Z, exit 0, `CHAIN done failed=none`): `r02/fresh_open_r02.json` passes (510 objects / 509 meshes, root at identity, no libraries, no external images, no objects without material); `r02/brush_scan_r02.txt` has no `Program Files` / `essentials_brushes-gp_draw` match (the "LI-like markers: 1" line is the scan's crude `LI\0\0` byte count, the same as r01, whose fresh-open also listed no libraries); 13 official views + `contact_r02.jpg`; 51 extras with `render_meta.json` and sheets; 16 comparisons, 13 before/after.
+- **r02 primary reviewer running since 00:27Z:** conversation `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`, prompt `tools/prompts/review_r02_prompt.md` (with a slot note appended). If it is stopped by a restart, send_message it to resume (it keeps its context and must re-run any killed Blender job).
+- **r03 test build queued** (task-2120 since 22:34Z, cache only): `cache/lambertus_hall/logs/r03test/steps.json` runs the main builder (blob 59c039ff) to `cache/lambertus_hall/assets/test_r03.blend`, then `cache/lambertus_hall/scripts/render_extra_r03test.py` (render_extra plus alcove cameras) to `cache/lambertus_hall/qa/r03_test` at 700 px / 8 samples. Do not edit the main builder until its build step has started.
+
+## Earlier 2026-12-07 ~22:35Z (after the 22:10Z server restart)
 
 - **Server restart 22:10Z** stopped every agent and Blender job. The coordinator committed my uncommitted work as 9fd67d0e (pushed in f4baef05). There are no per-building branches any more; the coordinator pushes master.
 - **r02 chain re-queued at 22:27Z as task-2050** (`run_rev.ps1 -Rev r02 -SkipBuild -ExtraSamples 16`). The old task-1941 never ran. The asset is still r02 (`74f6708a…`, 621,941 bytes, checked 22:26Z). Log: `cache/lambertus_hall/logs/r02/chain.log`.

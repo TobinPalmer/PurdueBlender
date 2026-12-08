@@ -67,11 +67,12 @@ def v_arc(u):
     return CEN[1] + math.sqrt(RAD * RAD - (u - CEN[0]) ** 2)
 
 
-# chord break points (grid u): every opening sits on one straight chord (sagitta <= 9 mm)
-BREAKS = [7.062, 9.5, 14.475, 19.87, 24.9, 28.2, 31.2, 35.102, 39.358, 43.614, 47.87, 52.126, 56.382,
-          60.3, 63.85, 67.0, 71.74, 76.79, 81.5, 84.849]
+# chord break points (grid u): every opening sits on one straight chord (chords <= 4.4 m, sagitta <= 9 mm).
+# r01: side bays moved onto the 4.256 m bay module (modeler_measurements.md 8), breaks re-placed around them
+BREAKS = [7.062, 10.8, 14.3, 18.078, 22.334, 26.59, 28.9, 31.2, 35.102, 39.358, 43.614, 47.87, 52.126, 56.382,
+          60.3, 62.584, 64.894, 69.15, 73.406, 77.184, 80.684, 84.849]
 ARC = [(u, v_arc(u)) for u in BREAKS]
-SOUTH = ARC + [(88.588, 24.4), (3.350, 24.4)]          # arc edges 0..18, SE wall 19, north 20, SW wall 21
+SOUTH = ARC + [(88.588, 24.4), (3.350, 24.4)]          # arc edges 0..20, SE wall 21, north 22, SW wall 23
 MAIN = [(3.350, 24.4), (88.588, 24.4), (89.141, 27.534), (87.55, 27.534), (87.55, 39.0), (92.71, 39.0),
         (92.70, 50.95), (-0.932, 50.95), (-0.935, 39.25), (4.166, 39.25), (4.166, 27.5), (2.784, 27.618)]
 # r01: box A north face 37.45, fly tower east 85.65 / north 37.6, box C south 6.65 (0.5 m LiDAR edge grids,
@@ -159,6 +160,19 @@ def strips(W, i, zs, h=0.012, key='joint', s0=0.0, s1=None, extra=()):
             cur = max(cur, c1)
 
 
+def vstrips(W, i, ss, z0, z1, w=0.012, key='joint'):
+    """Thin dark vertical control-joint strips on edge i at distances ss, interrupted by recorded openings."""
+    a, t, n, L = W.edge(i)
+    for s in ss:
+        cuts = sorted([(zb - 0.05, zt + 0.05) for o0, o1, zb, zt in OPEN.get((W.name, i), [])
+                       if o0 - 0.05 <= s <= o1 + 0.05])
+        cur = z0
+        for c0, c1 in cuts + [(z1, z1)]:
+            if c0 > cur + 0.05:
+                K.bm_box_oriented(W.part(key), a, t, n, s - w / 2, s + w / 2, cur, min(c0, z1), -0.01, 0.002)
+            cur = max(cur, c1)
+
+
 def flush(A):
     for name, (bm, key) in ACC.items():
         if len(bm.verts):
@@ -196,9 +210,9 @@ WG = {
     'ne': K.Wing(A, 'NEBlock', NE, 0.0, H['ne'][0], 'buff'),
     'dock': K.Wing(A, 'Dock', DOCK, 0.0, H['dock'][0], 'buff'),
 }
-C = dict(K=K, A=A, WG=WG, acc=acc, op=op, strips=strips, chord_s=chord_s, v_arc=v_arc, BREAKS=BREAKS, H=H,
-         SOUTH=SOUTH, MAIN=MAIN, BOXA=BOXA, FLY=FLY, BOXC=BOXC, TOWER_W=TOWER_W, TOWER_E=TOWER_E, NW=NW, NE=NE,
-         DOCK=DOCK, CANOPY=CANOPY, CEN=CEN, RAD=RAD)
+C = dict(K=K, A=A, WG=WG, acc=acc, op=op, strips=strips, vstrips=vstrips, chord_s=chord_s, v_arc=v_arc,
+         BREAKS=BREAKS, H=H, SOUTH=SOUTH, MAIN=MAIN, BOXA=BOXA, FLY=FLY, BOXC=BOXC, TOWER_W=TOWER_W,
+         TOWER_E=TOWER_E, NW=NW, NE=NE, DOCK=DOCK, CANOPY=CANOPY, CEN=CEN, RAD=RAD)
 P2.run(C)
 P3.run(C)
 WG['south'].build()

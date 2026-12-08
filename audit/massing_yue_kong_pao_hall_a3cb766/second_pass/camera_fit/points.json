@@ -8,21 +8,70 @@
    "fixed": [],
    "points": [
     ["B1L_top", 31.554, "arc", 10.2, 546.5, 325.2], ["B1R_top", 34.394, "arc", 10.2, 647.7, 354.5],
-    ["B2L_top", 35.810, "arc", 10.2, 686.0, 368.2], ["B2R_top", 38.650, "arc", 10.2, 763.2, 390.5],
+    ["B2L_top", 35.81, "arc", 10.2, 686.0, 368.2], ["B2R_top", 38.65, "arc", 10.2, 763.2, 390.5],
     ["B3L_top", 40.066, "arc", 10.2, 795.0, 402.3], ["B3R_top", 42.906, "arc", 10.2, 858.0, 418.2],
     ["B4L_top", 44.322, "arc", 10.2, 883.5, 428.1], ["B4R_top", 47.162, "arc", 10.2, 935.5, 442.1],
     ["B5L_top", 48.578, "arc", 10.2, 957.0, 450.3], ["B5R_top", 51.418, "arc", 10.2, 999.2, 461.5],
     ["B6L_top", 52.834, "arc", 10.2, 1018.0, 467.2], ["B6R_top", 55.674, "arc", 10.2, 1055.8, 476.6],
-    ["B7L_top", 57.090, "arc", 10.2, 1070.3, 482.3], ["B7R_top", 59.930, "arc", 10.2, 1102.7, 490.3],
+    ["B7L_top", 57.09, "arc", 10.2, 1070.3, 482.3], ["B7R_top", 59.93, "arc", 10.2, 1102.7, 490.3],
     ["B3L_band", 40.066, "arc", 2.6, 794.5, 622.5], ["B5L_band", 48.578, "arc", 2.6, 960.0, 627.5],
-    ["B6L_band", 52.834, "arc", 2.6, 1022.0, 631.0],
-    ["B4L_bot", 44.322, "arc", 0.15, 885.0, 696.0], ["B5L_bot", 48.578, "arc", 0.15, 960.0, 691.0],
-    ["B6L_bot", 52.834, "arc", 0.15, 1022.0, 689.0]
+    ["B6L_band", 52.834, "arc", 2.6, 1022.0, 631.0], ["B4L_bot", 44.322, "arc", 0.15, 885.0, 696.0],
+    ["B5L_bot", 48.578, "arc", 0.15, 960.0, 691.0], ["B6L_bot", 52.834, "arc", 0.15, 1022.0, 689.0]
    ],
    "checks": [
     ["W3_TL_lead", 20.67, "arc", 5.6, 73.8, 450.0], ["W3_TR_lead", 24.47, "arc", 5.6, 279.2, 478.1],
     ["parapet_B1L", 31.554, "arc", 12.55, null, null], ["parapet_B7R", 59.93, "arc", 12.55, null, null],
     ["SE_arc_corner_top", 84.849, "arc", 12.55, null, null], ["SW_arc_corner_top", 7.062, "arc", 12.55, null, null]
+   ]
+  },
+  "m_p4": {
+   "image": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_yue_kong_pao_hall_a3cb766/refs/sheets/P4_rueff_banner_1600.jpg",
+   "size": [1170, 565],
+   "init": [-4.909, -582.174, 1.374, 81.057, 0.0, 0.0, 60.594, -0.243, 0.228],
+   "fixed": ["pitch", "roll"],
+   "note": "P4 banner (crop of a larger photo: large lens shifts; heading and shift_x trade off). Fit: 14 tall-bay top corners (z 10.2), the brick top under the coping (z 12.47) over W3 and bay 1, and 4 crossings of the vertical joints over W1/W3 with the horizontal joints (z from the P4 brick coursing, modeler_measurements.md section 9); picks +-1.5 px; camera height free (pitch, roll 0: verticals are vertical). Multi-start search: scratch p4_camfit.py / p4_camfit2.py.",
+   "points": [
+    ["b1_TL", 31.554, "arc", 10.2, 542.2, 221.3], ["b1_TR", 34.394, "arc", 10.2, 575.4, 238.0],
+    ["b2_TL", 35.81, "arc", 10.2, 589.6, 245.7], ["b2_TR", 38.65, "arc", 10.2, 618.9, 258.3],
+    ["b3_TL", 40.066, "arc", 10.2, 630.9, 266.3], ["b3_TR", 42.906, "arc", 10.2, 658.0, 277.6],
+    ["b4_TL", 44.322, "arc", 10.2, 670.0, 283.7], ["b4_TR", 47.162, "arc", 10.2, 693.9, 294.1],
+    ["b5_TL", 48.578, "arc", 10.2, 704.3, 299.3], ["b5_TR", 51.418, "arc", 10.2, 726.5, 308.7],
+    ["b6_TL", 52.834, "arc", 10.2, 736.3, 313.5], ["b6_TR", 55.674, "arc", 10.2, 757.6, 322.2],
+    ["b7_TL", 57.09, "arc", 10.2, 767.2, 325.7], ["b7_TR", 59.93, "arc", 10.2, 787.4, 333.0],
+    ["brick_top_j2", 24.462, "arc", 12.47, 455.0, 71.0], ["brick_top_j3", 32.974, "arc", 12.47, 559.3, 140.0],
+    ["jx_W1_8.85", 15.95, "arc", 8.85, 316.0, 154.5], ["jx_W1_6.41", 15.95, "arc", 6.41, 316.0, 280.5],
+    ["jx_W3_11.29", 24.462, "arc", 11.29, 455.0, 121.5], ["jx_W3_8.85", 24.462, "arc", 8.85, 455.0, 224.7]
+   ],
+   "checks": [
+    ["W1_TL_head5.25", 14.53, "arc", 5.25, 283.0, 330.0], ["W1_TR_head5.25", 17.37, "arc", 5.25, 340.8, 345.0],
+    ["E1_TL_head5.25", 65.602, "arc", 5.25, 823.5, 457.0], ["W1_rail3.90", 14.53, "arc", 3.9, 283.0, 400.0],
+    ["W1_canopy_top2.95_back", 14.33, "arc", 2.95, 283.0, 451.0], ["E1_joint6.41", 67.022, "arc", 6.41, 832.5, 431.0],
+    ["E1_joint8.85", 67.022, "arc", 8.85, 832.5, 377.0]
+   ]
+  },
+  "m_ptf01": {
+   "image": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_yue_kong_pao_hall_a3cb766/refs/sheets/PTF_p01_cover_west_twilight.jpg",
+   "size": [1600, 833],
+   "init": [-20.54, -611.64, 1.625, 32.46, 0.0, 0.0, 65.25, 0.0, 0.1534],
+   "fixed": ["pitch", "roll", "sx"],
+   "note": "PTF p01 cover (SW wall, twilight). Wall-plane points only; pitch/roll/sx fixed at 0 (verticals within 0.5 deg of vertical; principal point assumed at the image centre, so lens and distance trade off with an unknown crop). s along the wall from the brick-module map (measurements_2 section 10).",
+   "points": [
+    ["corner_top", 7.062, 3.3, 12.55, 1338.0, 133.0], ["far_coping", 2.778, 27.662, 12.55, 622.0, 258.0],
+    ["frame_top_x1085", 5.793, 10.518, 10.07, 1085.0, 289.0], ["frame_bot_x1085", 5.793, 10.518, 3.07, 1085.0, 598.0],
+    ["frame_top_x1070", 5.711, 10.983, 10.07, 1070.0, 291.0], ["frame_bot_x1070", 5.711, 10.983, 3.07, 1070.0, 598.0],
+    ["frame_top_x1100", 5.873, 10.059, 10.07, 1100.0, 287.0], ["frame_bot_x1100", 5.873, 10.059, 3.07, 1100.0, 597.0],
+    ["frame_top_x953", 5.041, 14.79, 10.07, 953.0, 307.0], ["frame_bot_x953", 5.041, 14.79, 3.07, 953.0, 601.0],
+    ["frame_top_x966", 5.119, 14.351, 10.07, 966.0, 305.0], ["frame_bot_x966", 5.119, 14.351, 3.07, 966.0, 601.0],
+    ["frame_top_x834", 4.296, 19.027, 10.07, 834.0, 322.0], ["frame_bot_x834", 4.296, 19.027, 3.07, 834.0, 604.0],
+    ["frame_top_x846", 4.375, 18.581, 10.07, 846.0, 321.0], ["frame_bot_x846", 4.375, 18.581, 3.07, 846.0, 603.0],
+    ["joint11.29_x1235", 6.563, 6.135, 11.29, 1235.0, 212.0], ["joint8.85_x1235", 6.563, 6.135, 8.85, 1235.0, 326.0],
+    ["joint6.41_x1235", 6.563, 6.135, 6.41, 1235.0, 440.0], ["joint3.97_x1235", 6.563, 6.135, 3.97, 1235.0, 552.0],
+    ["joint1.54_x1235", 6.563, 6.135, 1.54, 1235.0, 666.0], ["joint11.29_x715", 3.477, 23.685, 11.29, 715.0, 292.0],
+    ["joint8.85_x715", 3.477, 23.685, 8.85, 715.0, 385.0], ["joint6.41_x715", 3.477, 23.685, 6.41, 715.0, 479.0],
+    ["joint3.97_x715", 3.477, 23.685, 3.97, 715.0, 572.0], ["joint1.54_x715", 3.477, 23.685, 1.54, 715.0, 665.0]
+   ],
+   "checks": [
+    ["towerW_top_SE", 4.166, 28.8, 15.0, null, null], ["towerW_top_SW", -0.936, 28.8, 15.0, null, null]
    ]
   }
  }

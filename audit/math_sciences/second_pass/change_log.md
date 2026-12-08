@@ -83,3 +83,133 @@ the AssetRoot with their world transform kept.
 North faces and the NW vestibule have no photo; nature of the 35.5 m element; east canopy depth (clipped at the
 footprint bound); louvre band extent; pane pattern (STATS vs HIST824); exact single-window positions (±0.4 m);
 south projection unit sizes; the 2025–26 RCAC east showcase window (position undocumented).
+
+## r02 — response to review_r01 (6.5, not accepted)
+
+Asset: ASSET_LINE_R02 (filled from `r02/build_report.json` after the build). Builders now also include
+`build_math_sciences_sp_roof.py` (roofs, crown screen, penthouse) and `build_math_sciences_sp_wings.py` (low wings,
+glazing support). Evidence ids are from `reference_index.json`; review_r01 deductions are given in brackets.
+RESEARCH ANSWER 7 (research README "RA7", commit b62687f2) gave LiDAR and photo datums; builder commit 2d33e1a9
+moves every height below onto that datum.
+
+### Vertical datum (RA7) [Prop, W, Sig]
+
+- Storey grid: floor levels `FL = 4.600 + 3.556 i` for F02..F09; F10 = 33.31 (RA8, below). RA7: F02 sill 5.20, storey pitch 3.556 m from LiDAR
+  and the calibrated EVENTS/FLICKR views; review_r01 measured about 1.04 x the old GIS pitch. Top side-zone window
+  head (F09) = 32.00 (RA7: 32.00–32.08).
+- The kept legacy floor plates stay at the GIS levels (`FL_GIS`, 4.602..32.370). They sit inside the 1.6 m opaque
+  spandrels (largest drift 0.78 m). The glazing support boxes span min(FL, FL_GIS), so no gap shows through glass.
+- Base belt 4.35–4.73; strip feet from the belt to the F02 sill 5.20 (RA7 LiDAR canopy roof 4.35).
+- Side-zone cornice band 32.74–33.41, deck 33.00, curb 33.41–33.62 (RA7 LiDAR deck 32.96–33.05, ledge 33.41; gap from
+  the F09 head 0.74 m, RA7 0.74–0.78). My FLICKR_4062109632 column profile agrees: storey 144–146 px, gap ≈ 0.20
+  storey, band ≈ 0.19 storey, light curb strip ≈ 0.06 storey above it.
+- Central band 36.58–37.40 (main fascia 36.58–37.24 + projecting cap ledge 37.24–37.40), deck 37.10: see RESEARCH
+  ANSWER 8 below.
+
+### RESEARCH ANSWER 8 (research commit 7bbc528f; crops in the cache `refs/req8*`)
+
+- F10 (central block only) at 33.31: RA8 measured the F10 head at 35.82 on FLICKR_4062109632 (central N face, 1:1,
+  anchored to the LiDAR coping 37.40). The GIS levels also have a taller top storey (3.658 vs 3.444 m), which scales
+  to 3.777 m, giving 33.27.
+- Central band: main fascia 36.58–37.24 (0.10 m proud) and a cap ledge 37.24–37.40 (0.16 m proud) that gives the drip
+  shadow line. White drops over both central pairs run from the F10 head to just under the cap (37.235), with a
+  mid-pier block like the side zones. Nothing stands above 37.40 at the central edges.
+- Central S face: the spandrel above F09 in both strips is a pale ribbed louvre panel (EA_2770_SE, EARCH_2617_SW,
+  GIO_ORTHO_2023). The N face stays black glass there (FLICKR_4062109632).
+- NW vestibule opening header on the tower W face: 3.05–3.60 (was 2.90).
+- Low precast bench in front of the E wall north of the lobby: y 9.6..13.8, x 17.9..18.5, seat 0.38–0.52 on two
+  pedestals (PURDUE_EVENTS_EAST, calibrated).
+- W lobby: RA8 reported the S door set (y −3.8..−2.0) in FLICKR_4062109632. Superseded by RESEARCH ANSWER 9: there is
+  no W lobby south of y 6.87 (see Ground storey).
+
+### Ground storey [W −0.70, Sig −0.40, Mat −0.05]
+
+- Open breezeway under the tower from y −21.46 north to y 6.87 for x < 9.80 and to y −2.45 for x > 9.80 (RESEARCH
+  ANSWER 9, research commit 197de67e). Twelve freestanding precast columns, 0.86 m square, on the BOT2022_EXB F3 grid:
+  x −2.45 / 5.88 / 14.21 × y −16.85 / −10.74 / −4.63 / +1.46, joint rings at 0.90/1.80/2.70. Flat soffit at 3.60 with
+  downlights (none over the lobby wing or within 0.73 m of a column) and paving. The canopy fascia runs 3.60–4.35 (RA7
+  LiDAR fascia; calibrated soffit 3.55–3.60). The enclosed storefront is gone from that stretch (PURDUE_EVENTS_EAST,
+  PURDUE_ALUMNUS_2019, OEP_MATH, BOT2022_EXB).
+- Precast south core (y −27.05..−21.46) with the north-wall door at x 15.6 (RA7: doors x 14.5–16.5).
+- North core (RA9): solid precast walls 0–3.60 from y 6.87 to the north face (13.35) on the tower faces, with the
+  interior ceiling and floor behind them. RA9 gives the core as x −5.45..17.25; the builder keeps the tower faces at
+  −5.55 / 17.35.
+- Recessed E lobby wing (RA9): x 9.80..13.30, y −2.45..6.87. E wall at x 13.30 with two silver door sets, y −1.95..−0.35
+  (1.60 m) and y 3.95..6.15 (2.20 m with sidelites), openings 0–2.55 (PURDUE_EVENTS_EAST, RL ruler overlay; the
+  transom line at 2.13 is an estimate). S wall at y −2.45 (SE corner seen in PURDUE_EVENTS_EAST). The W wall at x 9.80
+  has no photo: solid, ESTIMATE.
+- NW vestibule (x −10.74..−5.45, y 9.01..11.93): precast N wall with a slot window and a sconce (RCAC2024_NEWS), solid
+  precast S wall (RA9), W glass doors under a band to 3.10. The tower W face carries the opening header at 3.05–3.60.
+- Removed per RA9: the W lobby (RA7/RA8 walls at x −4.30, doors y −3.8..−2.0 and 1.9..4.1), the old E lobby wall at
+  x 15.80, the lobby-zone columns at x −5.25 / 17.05, and the vestibule S storefront.
+- Before RA9 (ESTIMATE, commit 4007b030) the columns stood on x −2.30 / 5.90 / 14.10 in three rows, from my own
+  PURDUE_EVENTS_EAST back-projection (`evidence/breezeway_columns_backprojection.md`). RA9 moves them by at most
+  0.15 m in x and adds the y +1.46 row.
+- Lecture hall 175 set hidden, lights included; it stood in the breezeway. The object count is logged in
+  `build_report.json` "hidden".
+
+### Strips and singles [W −0.30, −0.10]
+
+- Per storey, above each floor level: white sill frame 0.60–0.77, dark hopper 0.77–1.06, white rail 1.06–1.22, light
+  vision pane 1.22–2.31, white head frame 2.31–2.51, black-glass spandrel above (frame 0.99 x 1.91 m). Source: RA7
+  single-window measurement (head 0.19 / vision 1.09 / rail 0.16 / hopper 0.29 / sill 0.17). My earlier FLICKR
+  profile (171 px per storey) was wrong; the storey there is 144–146 px.
+- Pairs re-fitted to the BOT2022_EXB F3 plan: centres at y −19.90, −13.83, −7.74, −1.66 and 4.45. Singles at −24.47
+  (1.02 m wide) and 9.00 (0.96 m). Strips are 0.99 m wide with 0.15 m jambs.
+
+### Crown and roof [Sig −0.60, Prop −0.15/−0.10/−0.05, Mat −0.10]
+
+- Side-zone cornice band, deck and curb: see Vertical datum above.
+- Solid ribbed light-grey metal screen from the deck to 35.47, with a metal cap to 35.55 (RA7 LiDAR 35.55), a trim line
+  at 35.05–35.15 (FLICKR crop: about 0.45 m below the top), raised panels to 35.40 over each strip pair, tie-backs to
+  the central block, and two west exhaust hoods (FLICKR_4062109632,
+  PURDUE_EVENTS_EAST, BRNG_DJI_0527, AERIAL_Z20, LIDAR2018). The open rail and the louvre grid (HIST824 design drawing,
+  not visible in any modern photo) are removed.
+- Brick penthouse at x 3.8–8.1, y −25.5..8.0, 6 recessed bays (7 pilasters, RA7 W wall), metal coping to 40.50 and
+  braced steel end frames; plant inside.
+- Removed the two plant boxes north of the penthouse: RA7 LiDAR shows a flat 37.0–37.1 membrane there, and the dark
+  ortho patch is the penthouse shadow.
+- Precast details: the drops run from the window head to just below the band top, 0.01 m proud of the band (RA7
+  crop); a cornice relief block sits on the pier between the two drops of each pair.
+
+### Low wings [Sig −0.15/−0.10, Prop −0.05, Mat −0.10]
+
+- SW block: raised roof box, steel stair with a landing on the south side, gravel stop flush with the GIS walls.
+- South projection: low west bay (roof 4.45) and east plant bay (deck 5.05, 2.55 m parapet) with two large white units
+  with dark tops (GIO_ORTHO_2023). East steel stair to a landing and upper door, louvred ground door; west platform,
+  short stair and upper door.
+- North wing: brick frieze between a pale coping and a pale trim band (the dark band is gone); pilasters about 3 m
+  apart. The north edge is inset 0.12 m so the band, pilasters and coping stay inside the manifest y bound.
+
+### Materials and lights
+
+- Precast base colour (0.84, 0.75, 0.645). Derivation: in review_r01, r01 albedo (0.78, 0.77, 0.73) rendered as
+  about sRGB 170/173/173, while the PURDUE_EVENTS_EAST sunlit precast is 187/180/173 (hue about 31°, saturation 0.07).
+  I used the per-channel render gain from that sample to pick an albedo aimed at hue 31–35°, with red held at 0.84.
+  Predicted render about 176/171/164. This is an estimate until I sample the r02 render.
+- Crown screen (0.60, 0.67, 0.76) for RA7 sRGB [183,197,212]; breezeway soffit (0.72, 0.69, 0.64).
+- The nine first-pass library ceiling point lights `MATH_Lib_Ceiling_*` are hidden. Each is 700 W, sits 0.39 m below
+  the F03 ceiling, and blew the ceiling out (the review_r01 hot spot at y 5.8, z 10.7 through the W strip). The
+  bankers lamps and the F10 lights are kept. Logged in `build_report.json` "hidden".
+
+### Pre-build check
+
+- `tools/dry_run_builder.py` runs the builder code with stub bpy/bmesh/mathutils in plain Python. Before the RA7 edits
+  it found and fixed the north-wing and SW gravel-stop bound overruns, stair stringers 0.022 m below grade, and
+  storefront corner overlaps. After the RA7 and RA8 edits (the tool now reads FL/FL_GIS from the main builder):
+  0 errors, 55 objects, 9076 faces, 0 degenerate faces, 0 same-normal coincident pairs, nothing outside the bounds.
+  After the late column edit: 0 errors, 55 objects, 9026 faces, 0 degenerate, 0 same-normal coincident pairs, nothing
+  outside the bounds. New option `DRY_ALT_DIR` runs an alternative part builder from another folder (what-if checks).
+  After the RA9 ground storey (installed builder, no `DRY_ALT_DIR`): 0 errors, 54 objects, 8881 faces, 0 degenerate,
+  0 same-normal coincident pairs, nothing outside the bounds. `MATH_SP_Ground_soffit` is gone; its soffit faces are now
+  in `MATH_SP_Breezeway_soffit` (no builder or tool refers to the old name).
+  These dry runs check geometry only; they are not review evidence.
+
+### Run note
+
+- `make_revision.py r02` was first queued at 22:44Z. The server restarts and the 01:21Z pause stopped those queued
+  runs before Blender started, and it was re-queued at 02:22Z (12-08). The late column edit was committed after that
+  but before Blender started, so the build uses it. The RA9 ground storey was installed at 03:09Z, also before Blender
+  started (no `multi_r02_blender.log` at copy time). `CHANGED_DURING_RUN` compares against builder hashes taken at
+  queue time, so that warning is expected for `build_math_sciences_sp_ground.py`. `builder_src/` is copied at the end
+  of the run, and the builders were not edited after Blender started.

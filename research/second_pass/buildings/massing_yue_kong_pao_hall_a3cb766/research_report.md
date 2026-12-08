@@ -1,12 +1,12 @@
 STATUS: DONE_WITH_CONCERNS
 
 Changed:
-- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/README.md: upgraded provisional dossier to a complete second-pass exterior brief with measured 2018 3DEP LiDAR heights, reconciled GIS/section floor datums, two-tone brick & ribbed-metal material map, and per-face/per-floor opening schedules for S, W, E, and N
-- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/coverage_matrix.md: created face/feature-by-source coverage matrix and explicit gap register
-- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/viewpoint_log.json: logged camera campus-XY positions, eye heights, compass headings, focal estimates, and visible faces for 10 primary views
-- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/discrepancy_checklist.md: ranked 9 concrete exterior discrepancies between baseline asset `b7b9c7be7aba...` and verified evidence
+- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/README.md: upgraded provisional dossier to a complete second-pass exterior brief and reconciled photogrammetric/coursing measurements (`4.256 m` symmetric bay grid for `W1..W3`, `Bays 1..7`, `E1..E3`; `5.25 m` side-bay head with `2.78 / 3.90 / 5.25 m` short-below-tall rows; `36`-course `2.438 m` horizontal and `8.512 m` vertical control joints; `3x6` SW studio windows at `z = 3.03..10.10 m`; `E1/E2` flush fixed bays vs `E3` mirrored canopy+east door leaf; `W1/W2` fixed storefront bases; SW `16.30 m` Main Band eastward setback above `12.55 m` brick parapet; `0.73744` horizontal aspect factor on `PTF_p01`)
+- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/coverage_matrix.md: created face/feature-by-source coverage matrix, explicit gap register, and reconciled bay/joint/SW-studio rows
+- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/viewpoint_log.json: logged camera campus-XY positions, eye heights, compass headings, focal estimates, and visible faces for 10 primary views (including calibrated 3-VP camera fit and `0.73744` pixel-aspect note on `PTF_p01_west_twilight`)
+- research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/discrepancy_checklist.md: ranked 9 concrete exterior discrepancies between baseline asset `b7b9c7be7aba...` and verified photogrammetric/LiDAR evidence
 - research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/research_report.md: added think-like-claude section 10 research verification report (brief 1.8)
-- audit/massing_yue_kong_pao_hall_a3cb766/second_pass/reference_index.json: indexed 17 primary/derived source packages with provenance, licenses, capture/retrieval dates, viewpoints, SHA-256 hashes, and local/cache paths
+- audit/massing_yue_kong_pao_hall_a3cb766/second_pass/reference_index.json: indexed 17 primary/derived source packages (plus 3 1:1 native detail crops) with provenance, licenses, capture/retrieval dates, viewpoints, SHA-256 hashes, and local/cache paths
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg: downscaled 1600x1065 snapshot of official Purdue south plaza photo
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p2_pinola_south_oblique_2023.jpg: 800x534 south plaza oblique snapshot
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_commons_se_east_panorama_2016.jpg: downscaled 2000x1027 CC BY-SA 4.0 SE/East panorama
@@ -34,10 +34,14 @@ Changed:
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/indiana_2018_leafoff_ortho.jpg: 1600x1117 IndianaMap 2018 leaf-off orthophoto
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lidar_2018_heightmap.jpg: 1150x800 2018 Indiana 3DEP QL2 LiDAR height-above-grade map
 - audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lidar_2018_roof_tiers_annotated.jpg: 1150x800 annotated LiDAR roof-tier elevation diagram
+- audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_east_bays_canopy_crop.jpg: detail crop from 3841x2556 `P1` confirming `E1/E2` flush brick/glass vs `E3` projecting canopy
+- audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_entry_e3_crop.jpg: 812x757 1:1 native crop from 7376x3786 `P3` proving `E2` has no canopy/doors and `E3` has a canopy + single east-side door leaf in the `1.94 m` centre column (exact mirror of `W3`)
+- audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/ptf_p01_sw_junction_unsqueezed_crop.jpg: aspect-corrected (`0.73744`) detail crop of SW studio wall north junction showing `16.30 m` light-buff Main Band stepping back eastward (`u ≈ 3.80–4.17`) above `12.55 m` russet-brown brick parapet (`u = 3.35 -> 2.78`)
 
 Verified:
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_yue_kong_pao_hall_a3cb766\make_json_deliverables.py` -> `Wrote reference_index.json (17 entries) and viewpoint_log.json (10 views). Max source JPG = 836.5 KB.`
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_yue_kong_pao_hall_a3cb766\refs\helper_geo\segment_pao_complete.py` -> 52,652 cropped 2018 Indiana 3DEP QL2 LiDAR points segmented across 4 ground zones (`ref = 187.334 m` NAVD88) and 10 roof/parapet tiers (`IQR = 0.04–0.11 m`).
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_yue_kong_pao_hall_a3cb766\verify_request3_crops.py` -> extracted 1:1 native crops from `P1` (`3841x2556`), `P3` (`7376x3786`), `Pinola_2024_2`, and aspect-corrected `PTF_p01`, plus LiDAR `(u, v)` SW-junction profile (`v = 24.6..28.6`: max `z = 12.53–12.61 m` for `u = 2.5..3.5`, jumping to `16.34–16.48 m` at `u >= 3.8`).
 - Visually inspected every committed image in `audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/` via `read_file` to confirm legibility, orientation, bay counts, and non-truncation.
 
 Unverified:

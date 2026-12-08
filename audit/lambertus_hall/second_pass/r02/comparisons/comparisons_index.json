@@ -1,0 +1,181 @@
+{
+ "sheets": [
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n248.jpg",
+   "reference": "bsa_n248",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/bsa_n248.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_bsa_n248.jpg",
+   "size": [
+    2206,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n266.jpg",
+   "reference": "bsa_n266",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/bsa_n266.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_bsa_n266.jpg",
+   "size": [
+    2186,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n292.jpg",
+   "reference": "bsa_n292",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/bsa_n292.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_bsa_n292.jpg",
+   "size": [
+    942,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_6866.jpg",
+   "reference": "ennead_6866",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "research/second_pass/buildings/lambertus_hall/sources/ennead_6866.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_ennead_6866.jpg",
+   "size": [
+    2185,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_dsc6339.jpg",
+   "reference": "ennead_dsc6339",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/ennead_dsc6339.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_ennead_dsc6339.jpg",
+   "size": [
+    2191,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_ext_0007.jpg",
+   "reference": "ennead_ext_0007",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "research/second_pass/buildings/lambertus_hall/sources/ennead_exterior_0007.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_ennead_ext_0007.jpg",
+   "size": [
+    1875,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_int0028.jpg",
+   "reference": "ennead_int0028",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/ennead_int0028.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_ennead_int0028.jpg",
+   "size": [
+    2109,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_purdue_dedication_2023.jpg",
+   "reference": "purdue_dedication_2023",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "research/second_pass/buildings/lambertus_hall/sources/purdue_dedication_2023.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/matched/m_purdue_dedication_2023.jpg",
+   "size": [
+    2400,
+    705
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L1_plan.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_B_level1.jpg",
+   "render_rotated_ccw_deg": 90,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/plan_B_level1.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/cutaways/cut_z_L1_plan.jpg",
+   "size": [
+    876,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L2_plan.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_C_level2.jpg",
+   "render_rotated_ccw_deg": 90,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/plan_C_level2.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/cutaways/cut_z_L2_plan.jpg",
+   "size": [
+    875,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L3_plan.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_D_level3.jpg",
+   "render_rotated_ccw_deg": 90,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/plan_D_level3.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/cutaways/cut_z_L3_plan.jpg",
+   "size": [
+    875,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L4_plan.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+   "render_rotated_ccw_deg": 90,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/plan_E_level4.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/cutaways/cut_z_L4_plan.jpg",
+   "size": [
+    876,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L5_plan.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/plan_F_level5.jpg",
+   "render_rotated_ccw_deg": 90,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/plan_F_level5.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/cutaways/cut_z_L5_plan.jpg",
+   "size": [
+    876,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_roof.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/aerial20_ring.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/aerial20_ring.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/renders/roof.jpg",
+   "size": [
+    1524,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cu_west_S_letters.jpg",
+   "reference": "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "audit/lambertus_hall/second_pass/sources/crop_e0007_brick.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/extra/closeups/cu_west_S_letters.jpg",
+   "size": [
+    1603,
+    734
+   ]
+  },
+  {
+   "sheet": "audit/lambertus_hall/second_pass/r02/comparisons/cmp_eye_west.jpg",
+   "reference": "research/second_pass/buildings/lambertus_hall/sources/purdue_dedication_2023.jpg",
+   "render_rotated_ccw_deg": 0,
+   "reference_path": "research/second_pass/buildings/lambertus_hall/sources/purdue_dedication_2023.jpg",
+   "render": "audit/lambertus_hall/second_pass/r02/renders/eye_west.jpg",
+   "size": [
+    2381,
+    734
+   ]
+  }
+ ],
+ "missing": []
+}

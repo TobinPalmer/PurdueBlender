@@ -47,7 +47,7 @@ def build_w_interior(mb):
     plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wf1, w_excl(1)[2:3], 3.0, 3.0)
     # ---- floors 2 and 3 (offices and conference rooms on the mall side, lab / open office in the g2 tail)
     nw = [-26.1, -23.39, -19.5, -15.53, -12.28, -9.035, -4.11]   # pier centres of the NW face
-    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.5, 15.45))):
+    for k, (z0, z1) in enumerate(((7.9, 11.75), (12.9, 15.45))):
         F.box(mb, "vinyl", -30.5, 8.6, -4.11, 10.6, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, -30.2, 8.6, -4.4, 10.6, z1, sa=3.25, sb=2.0)
         mr = [(x, y, "office") for x, y in zip(nw, nw[1:])]
@@ -61,9 +61,9 @@ def build_w_interior(mb):
         grid_fill(mb, GF, -15.5, 0.5, -0.5, 18.5, z0, wup, ("desk", "bench")[k], w_excl(2), sa=3.6, sb=3.0)
         plights(mb, GF, -15.5, 0.5, -0.5, 18.5, z1, wup, w_excl(2)[2:3], 3.0, 3.0)
     # ---- W stair (switch-back against the SW wall) with its enclosure
-    ustair(mb, GF, *W_ST, [0.15, 7.9, 12.5])
-    seg_rail(mb, GF.p(W_ST[0], W_ST[1] + 1.3), GF.p((W_ST[0] + W_ST[2]) / 2, W_ST[1] + 1.3), 12.5)
-    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 15.45)):
+    ustair(mb, GF, *W_ST, [0.15, 7.9, 12.9])
+    seg_rail(mb, GF.p(W_ST[0], W_ST[1] + 1.3), GF.p((W_ST[0] + W_ST[2]) / 2, W_ST[1] + 1.3), 12.9)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.9, 15.45)):
         wall(mb, GF, W_ST[0] - 0.1, W_ST[1], W_ST[0] - 0.1, W_ST[3], z0, z1)
         wall(mb, GF, W_ST[2] + 0.1, W_ST[1], W_ST[2] + 0.1, W_ST[3], z0, z1, doors=(W_ST[1] + 0.65,))
     # ---- party walls: g1 / atrium (cased links at the corridor and the balcony), g1 / g3 corner, g2 / g3
@@ -73,7 +73,7 @@ def build_w_interior(mb):
                cased=[(20.11, 22.11, 0.15, 3.4), (19.61, 22.61, 7.9, 10.2)])
     party_runs(mb, uv(-28.61, 14.30), uv(-3.76, 14.30), 0.0, 16.0, only=20.0)
     party_runs(mb, GF.p(0.0, 19.1), GF.p(0.0, 0.0), 0.0, 15.8, clip=(0.0, 18.42),
-               cased=[(15.6, 17.6, 0.15, 3.4), (15.6, 17.6, 7.9, 10.2), (15.6, 17.6, 12.5, 14.8)])
+               cased=[(15.6, 17.6, 0.15, 3.4), (15.6, 17.6, 7.9, 10.2), (15.6, 17.6, 12.9, 15.2)])
 
 
 def build_g3_interior(mb):
@@ -92,7 +92,8 @@ def build_g3_interior(mb):
     fam = FAM["gw20"]
     sp = sorted(piers(S[0], S[1], fam, F) + piers(S[4], S[5], fam, F) +
                 piers(S[2], S[3], dict(fam, rows=fam["rows"][1:]), F))
-    a7, a28 = snap(7.0, sp), snap(28.0, sp)
+    a7, a28 = snap(8.8, sp), snap(28.0, sp)   # r04: a7 on the pier past the 6.4-7.6 window (snap(7.0) missed by 0.07)
+    a5 = snap(5.1, sp)   # r04: F2 landing / first office wall on the pier between the 2.47-4.07 and 6.2-7.8 windows
     # ---- floor 1: corridor open to the atrium, interior-window wall, study rooms, labs 1185 / 1183, south lobby
     z0, z1 = 0.15, 7.3
     iwall(mb, F, 3.8, 4.0, 13.65, 4.0, z0, z1, doors=(5.4, a7 + 1.0))
@@ -101,12 +102,12 @@ def build_g3_interior(mb):
     for a in (a7, 13.65, 21.75, a28):
         wall(mb, F, a, 4.0, a, 17.3 if a in (13.65, 21.75) else 18.75, z0, z1)
     wall(mb, F, 3.8, 11.4, a7, 11.4, z0, 4.0, doors=(5.4,))
-    for r in (rect(3.8, 4.0, a7, 18.75), rect(0.0, 13.5, 3.8, 18.75)):
+    for r in (rect(3.8, 4.0, a7, 18.75), rect(0.0, 13.75, 3.8, 18.75)):
         F.box(mb, "int_white", *r[0], *r[2], 4.0, 4.06, fm={"bottom": "ceil_bar"})
         lights(mb, F, r[0][0] + 0.4, r[0][1] + 0.4, r[2][0] - 0.4, r[2][1] - 0.4, 4.0)
     grid_fill(mb, F, 3.9, 4.1, a7 - 0.1, 11.3, z0, g3p, "study", sa=3.0, sb=3.4)
     grid_fill(mb, F, 3.9, 11.5, a7 - 0.1, 18.6, z0, g3p, "study", sa=3.0, sb=3.4)
-    grid_fill(mb, F, 0.1, 13.6, 3.7, 18.6, z0, g3p, "study", sa=3.6, sb=2.5)
+    grid_fill(mb, F, 0.1, 13.85, 3.7, 18.6, z0, g3p, "study", sa=3.6, sb=2.5)
     labroom(mb, F, a7 + 0.1, 4.1, 13.55, 18.65, z0)
     grid_fill(mb, F, 14.3, 5.2, 21.1, 16.4, z0, g3p, "lounge", sa=3.4, sb=3.7)
     grid_fill(mb, F, 21.9, 4.2, a28 - 0.1, 18.6, z0, g3p, "machine", sa=3.0, sb=2.8)
@@ -122,22 +123,22 @@ def build_g3_interior(mb):
         4.0, 11.0, z0, z1, 11.0, "-b", front="-a")
     lights(mb, F, 0.8, 0.6, 33.4, 3.6, z1, sa=3.4, sb=3.0)
     lights(mb, F, 4.1, 11.1, 33.6, 13.5, z1, sa=3.4, sb=2.4)
-    for (a0, a1, b1) in ((3.8, 13.65, 18.75), (13.65, 21.75, 17.255), (21.75, 33.85, 18.75)):
+    for (a0, a1, b1) in ((a5, 13.65, 18.75), (13.65, 21.75, 17.255), (21.75, 33.85, 18.75)):
         e = [a0] + [m for m in sp if a0 + 1.5 < m < a1 - 1.5] + [a1]
         row(mb, F, [(x, y, "office") for x, y in zip(e, e[1:])], 13.6, b1, z0, z1, 13.6, "+b", ends=(True, False))
-    lights(mb, F, 0.4, 13.9, 3.4, 18.4, z1, sa=1.5, sb=2.4)
+    lights(mb, F, 0.4, 13.9, a5 - 0.4, 18.4, z1, sa=1.5, sb=2.4)
     # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
-    z0 = 12.5
+    z0 = 12.9
     grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
     plights(mb, F, 0.5, 0.5, 33.6, 18.5, 19.4, g3p, [gfp(wellb)], 3.4, 3.0)
     lights(mb, F, 6.8, 6.8, 27.4, 12.3, 17.5, sa=3.4, sb=2.0)
     # ---- stair and enclosure (all floors)
-    ustair(mb, F, *G3_ST, [0.15, 7.9, 12.5])
-    seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.5)
-    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.5, 19.4)):
-        wall(mb, F, 3.8, 4.0, 3.8, 13.5, z0, z1, doors=(4.85,))
-        wall(mb, F, 0.0, 13.5, 3.8, 13.5, z0, z1)
+    ustair(mb, F, *G3_ST, [0.15, 7.9, 12.9])
+    seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.9)
+    for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.9, 19.4)):
+        wall(mb, F, 3.8, 4.0, 3.8, 13.75, z0, z1, doors=(4.85,))
+        wall(mb, F, 0.0, 13.75, 3.8, 13.75, z0, z1)   # r04: 13.5 -> 13.75, clear of the F3 clerestory window (b 12.07-13.57)
     # ---- party walls: east wing / atrium corner (cased links), floor-3 strip above the atrium roof
     party_runs(mb, F.p(34.2, 19.1), F.p(34.2, 0.0), 0.0, 19.2,
-               cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.5, 14.8)])
-    party_runs(mb, F.p(34.2, 0.0), F.p(0.0, 0.0), 12.5, 13.3, only=13.3)
+               cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.9, 15.2)])
+    party_runs(mb, F.p(34.2, 0.0), F.p(0.0, 0.0), 12.9, 13.3, only=13.3)

@@ -1,0 +1,149 @@
+{
+ "blend": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\agricultural_administration_building\\assets\\r01_f5375efb4b13.blend",
+ "blend_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
+ "cameras": {
+  "S03": {
+   "blender_shift_xy": [
+    0.02630000002682209,
+    0.01810000091791153
+   ],
+   "file": "render_V03.png",
+   "fit": {
+    "focal_length_mm": 32.4,
+    "image_size": [
+     1600,
+     1050
+    ],
+    "location_xyz_m": [
+     -4.42,
+     79.28,
+     1.12
+    ],
+    "reprojection_rmse_px": 10.38,
+    "rotation_euler_xyz_deg": [
+     89.91,
+     -0.34,
+     182.22
+    ],
+    "sensor_width_mm": 36.0,
+    "shift_x": -0.0263,
+    "shift_y": -0.0181
+   },
+   "res": [
+    1000,
+    656
+   ],
+   "seconds": 141.9,
+   "view_id": "V03_NORTH_FRONTAL",
+   "written": true
+  },
+  "S07": {
+   "blender_shift_xy": [
+    0.335999995470047,
+    0.0560000017285347
+   ],
+   "file": "render_V07.png",
+   "fit": {
+    "focal_length_mm": 31.7,
+    "image_size": [
+     660,
+     825
+    ],
+    "location_xyz_m": [
+     44.04,
+     -1.8,
+     0.66
+    ],
+    "reprojection_rmse_px": 9.4,
+    "rotation_euler_xyz_deg": [
+     89.4,
+     0.83,
+     85.0
+    ],
+    "sensor_width_mm": 36.0,
+    "shift_x": -0.336,
+    "shift_y": -0.056
+   },
+   "res": [
+    660,
+    825
+   ],
+   "seconds": 169.0,
+   "view_id": "V07_EAST_PORTAL_2023",
+   "written": true
+  },
+  "S08": {
+   "blender_shift_xy": [
+    0.012000000104308128,
+    0.029999999329447746
+   ],
+   "file": "render_V08.png",
+   "fit": {
+    "focal_length_mm": 27.2,
+    "image_size": [
+     1023,
+     591
+    ],
+    "location_xyz_m": [
+     36.99,
+     44.81,
+     0.88
+    ],
+    "reprojection_rmse_px": 18.3,
+    "rotation_euler_xyz_deg": [
+     95.84,
+     -0.31,
+     141.78
+    ],
+    "sensor_width_mm": 36.0,
+    "shift_x": -0.012,
+    "shift_y": -0.03
+   },
+   "res": [
+    1000,
+    578
+   ],
+   "seconds": 169.1,
+   "view_id": "V08_NE_THREE_QUARTER_2024",
+   "written": true
+  },
+  "S09": {
+   "blender_shift_xy": [
+    0.06270000338554382,
+    0.21209999918937683
+   ],
+   "file": "render_V09.png",
+   "fit": {
+    "focal_length_mm": 76.18,
+    "image_size": [
+     768,
+     1024
+    ],
+    "location_xyz_m": [
+     -3.093,
+     65.603,
+     2.297
+    ],
+    "reprojection_rmse_px": 5.08,
+    "rotation_euler_xyz_deg": [
+     92.08,
+     -0.19,
+     182.24
+    ],
+    "sensor_width_mm": 36.0,
+    "shift_x": -0.0627,
+    "shift_y": -0.2121
+   },
+   "res": [
+    750,
+    1000
+   ],
+   "seconds": 612.5,
+   "view_id": "V09_NORTH_PORTAL_TELE_2013",
+   "written": true
+  }
+ },
+ "convention": "sensor_fit AUTO, sensor width on max(W,H), shifts in max(W,H) units, Euler XYZ deg; fit shifts are in the overlay convention (u = k*x/d + shift) and are negated for the Blender camera unless fit.shift_convention == \"blender\"; render = photo aspect scaled to longest side <= 1000 px",
+ "fits_from": "research/second_pass/buildings/agricultural_administration_building/viewpoint_log.json",
+ "samples": 24
+}

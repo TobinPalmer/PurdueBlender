@@ -1,0 +1,12 @@
+canted_probe.py, express lane, 2026-12-08 01:20Z (run_blender exit 0 after 3 s; log cache/.../logs/canted_probe.log)
+Base: cache r00_baseline_716e12ab4a93.blend; canted-bay code of builder commit 37a5f064 (partA lines 212-241), rebuilt per variant, no save.
+
+PROBE RESULT R02        verts 0   faces 0   non_manifold_edges 0   (as built in r02: windows + spandrels + full-length frieze, EXACT)
+PROBE RESULT NoFrieze   verts 158 faces 111 non_manifold_edges 0   (no frieze cutters)
+PROBE RESULT NoSpandrel verts 0   faces 0   non_manifold_edges 0   (frieze, no spandrels)
+PROBE RESULT Short      verts 193 faces 135 non_manifold_edges 0   (frieze cutters stop 0.03 m short of each corner)
+PROBE RESULT Float      verts 192 faces 133 non_manifold_edges 24  (r02 cutters, FLOAT solver)
+PROBE RESULT FriezeOnly verts 0   faces 0   non_manifold_edges 0   (frieze cutters only)
+PROBE RESULT Poly5      verts 6   faces 5   non_manifold_edges 0   (r02 cutters on the older 5-vertex ring)
+
+Conclusion: the overlapping full-length frieze cutters make the EXACT boolean drop the wall mesh. Fix for r03: the 'Short' variant.

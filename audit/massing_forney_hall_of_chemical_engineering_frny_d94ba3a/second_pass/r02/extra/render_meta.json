@@ -1,0 +1,490 @@
+{
+ "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "0e37e9837da717f0706d3d85c9e1763e9a1b8994a6a1d7852d6b5206cd09cec5",
+ "engine": "CYCLES CPU",
+ "samples": 8,
+ "res_x": 720,
+ "world": "as scripts/second_pass/sp_render.py: uniform sky 0.6 + sun 2.6 @ rot (50,0,35) deg, Standard view",
+ "frame": {
+  "S_corner_campus": [
+   -26.755,
+   193.22
+  ],
+  "E_corner_campus": [
+   17.182,
+   229.45
+  ],
+  "cos": 0.7715286301581348,
+  "sin": 0.6361946029685508
+ },
+ "views": {
+  "int_atrium": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    15.8,
+    18.2,
+    1.7
+   ],
+   "frame_target": [
+    14.6,
+    50.0,
+    6.0
+   ],
+   "campus_cam": [
+    -26.144,
+    217.314,
+    1.7
+   ],
+   "campus_target": [
+    -47.3,
+    241.085,
+    6.0
+   ],
+   "lens_mm": 16,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "Robert T. Henson Atrium looking NW: I01 display wall, benches, balconies (I01, I03, T03)",
+   "file": "int_atrium.png"
+  },
+  "int_atrium_up": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    14.2,
+    30.0,
+    1.5
+   ],
+   "frame_target": [
+    14.9,
+    37.0,
+    14.0
+   ],
+   "campus_cam": [
+    -34.885,
+    225.4,
+    1.5
+   ],
+   "campus_target": [
+    -38.798,
+    231.246,
+    14.0
+   ],
+   "lens_mm": 14,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "atrium balconies, bridges and skylight (T03 multi-level balconies)",
+   "file": "int_atrium_up.png"
+  },
+  "int_auditorium": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    49.6,
+    43.5,
+    5.55
+   ],
+   "frame_target": [
+    33.0,
+    43.5,
+    1.9
+   ],
+   "campus_cam": [
+    -16.162,
+    258.337,
+    5.55
+   ],
+   "campus_target": [
+    -28.969,
+    247.776,
+    1.9
+   ],
+   "lens_mm": 18,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "G140 Dow multimedia auditorium, 10 rows / 200 seats, from the rear cross-aisle (layout estimate)",
+   "file": "int_auditorium.png"
+  },
+  "int_unitops": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    31.6,
+    61.2,
+    2.0
+   ],
+   "frame_target": [
+    21.0,
+    45.5,
+    3.6
+   ],
+   "campus_cam": [
+    -41.31,
+    260.541,
+    2.0
+   ],
+   "campus_target": [
+    -39.5,
+    241.685,
+    3.6
+   ],
+   "lens_mm": 16,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "G014 Fox unit operations laboratory, double height (layout estimate)",
+   "file": "int_unitops.png"
+  },
+  "int_lobby_display": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    29.1,
+    33.5,
+    1.6
+   ],
+   "frame_target": [
+    29.1,
+    43.7,
+    1.7
+   ],
+   "campus_cam": [
+    -25.616,
+    237.579,
+    1.6
+   ],
+   "campus_target": [
+    -32.105,
+    245.449,
+    1.7
+   ],
+   "lens_mm": 24,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "G lobby research display on the G014 south wall (I03)",
+   "file": "int_lobby_display.png"
+  },
+  "int_corridor_sw": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    7.8,
+    13.0,
+    5.3
+   ],
+   "frame_target": [
+    7.8,
+    50.0,
+    5.0
+   ],
+   "campus_cam": [
+    -29.008,
+    208.212,
+    5.3
+   ],
+   "campus_target": [
+    -52.547,
+    236.759,
+    5.0
+   ],
+   "lens_mm": 20,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "SW wing floor-1 corridor (I02 analogue; layout estimate)",
+   "file": "int_corridor_sw.png"
+  },
+  "int_room_sw": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    6.0,
+    18.5,
+    5.3
+   ],
+   "frame_target": [
+    0.2,
+    14.0,
+    5.6
+   ],
+   "campus_cam": [
+    -33.895,
+    211.31,
+    5.3
+   ],
+   "campus_target": [
+    -35.507,
+    204.149,
+    5.6
+   ],
+   "lens_mm": 20,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "SW wing floor-1 room toward the windows: slab, sill and head agreement",
+   "file": "int_room_sw.png"
+  },
+  "int_lab_add": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    31.0,
+    27.0,
+    9.35
+   ],
+   "frame_target": [
+    24.8,
+    18.6,
+    8.6
+   ],
+   "campus_cam": [
+    -20.015,
+    233.773,
+    9.35
+   ],
+   "campus_target": [
+    -19.454,
+    223.348,
+    8.6
+   ],
+   "lens_mm": 18,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "addition floor-2 S teaching lab: benches and fume hoods (layout estimate)",
+   "file": "int_lab_add.png"
+  },
+  "int_i01_wall": {
+   "group": "interior",
+   "kind": "persp",
+   "frame_cam": [
+    15.5,
+    48.0,
+    1.6
+   ],
+   "frame_target": [
+    14.3,
+    50.7,
+    2.1
+   ],
+   "campus_cam": [
+    -45.334,
+    240.114,
+    1.6
+   ],
+   "campus_target": [
+    -47.977,
+    241.434,
+    2.1
+   ],
+   "lens_mm": 22,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": 0.5,
+   "shadowless_headlight_energy": 0.0,
+   "note": "I01 analogue: cream panel wall, hexagon cluster, two-tone orange pier at the atrium NW end (placement estimate)",
+   "file": "int_i01_wall.png"
+  },
+  "plan_G": {
+   "group": "plan",
+   "kind": "plan",
+   "frame_cam": [
+    29.0,
+    34.8,
+    102.6
+   ],
+   "frame_target": [
+    29.0,
+    34.8,
+    2.6
+   ],
+   "campus_cam": [
+    -26.52,
+    238.519,
+    102.6
+   ],
+   "campus_target": [
+    -26.52,
+    238.519,
+    2.6
+   ],
+   "lens_mm": null,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": 76.0,
+   "clip_start": 100.0,
+   "res": [
+    720,
+    720
+   ],
+   "exposure": -0.4,
+   "shadowless_headlight_energy": 1.8,
+   "note": "G floor plan cut at z 2.6 m",
+   "file": "plan_G.png"
+  },
+  "cut_y45": {
+   "group": "cutaway",
+   "kind": "ortho",
+   "frame_cam": [
+    28.0,
+    -34.38,
+    12.0
+   ],
+   "frame_target": [
+    28.0,
+    45.62,
+    12.0
+   ],
+   "campus_cam": [
+    16.72,
+    184.508,
+    12.0
+   ],
+   "campus_target": [
+    -34.175,
+    246.231,
+    12.0
+   ],
+   "lens_mm": null,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": 80.0,
+   "clip_start": 80.0,
+   "res": [
+    720,
+    324
+   ],
+   "exposure": -0.4,
+   "shadowless_headlight_energy": 1.8,
+   "note": "section y'=45.62 through SW bay 12: SW wing, Henson Atrium, G014 unit ops, G140 auditorium, crescent",
+   "file": "cut_y45.png"
+  },
+  "close_se_entrance": {
+   "group": "close",
+   "kind": "persp",
+   "frame_cam": [
+    28.47,
+    -12.0,
+    1.7
+   ],
+   "frame_target": [
+    28.47,
+    0.0,
+    4.6
+   ],
+   "campus_cam": [
+    2.845,
+    202.074,
+    1.7
+   ],
+   "campus_target": [
+    -4.79,
+    211.332,
+    4.6
+   ],
+   "lens_mm": 35,
+   "lens_shift": [
+    0.0,
+    0.0
+   ],
+   "ortho_scale": null,
+   "clip_start": 0.05,
+   "res": [
+    720,
+    446
+   ],
+   "exposure": -0.4,
+   "shadowless_headlight_energy": 0.0,
+   "note": "SE entrance, bay 8 of 15: surround, scrolled pediment, glass-block stair windows (F02, D03)",
+   "file": "close_se_entrance.png"
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "_note": "Hicks Library second pass r04 (flush cheek walls, toe lip 0.08, light hip joints, matte recess fascia, lighter toe-curb faces). Built and rendered in the CACHE (CA/iter/r04) while review_r03 runs, so the working-copy asset stays r03; the asset is copied byte-for-byte into modular/buildings/ after review_r03 reports. phys23 uses a clear-day lighting estimate (sun 4.0 / world 0.3; r01-r03 used 2.6 / 0.6) and the r03 asset is re-rendered with the same lighting for an honest before/after. Run: python audit/second_pass_rossen_next30/tools/run_blender.py --building hicks_library --timeout 7200 -- --python <WC>/audit/hicks_library/second_pass/tools/pipeline.py -- <this json>",
+ "steps": [
+  {
+   "name": "build",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/assets/base_3fc4a157b3ee.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/builder/build_hicks_library_second_pass.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/build_log.json"
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "fresh_open",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/second_pass_rossen_next30/tools/fresh_open_check.py",
+   "argv": [
+    "Asset_hicks_library",
+    "Building_hicks_library",
+    "AssetRoot_hicks_library",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/fresh_open.json"
+   ],
+   "stop_on_fail": true
+  },
+  {
+   "name": "mr_compare",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/comparisons",
+    "--views", "phys23,plan", "--samples", "10", "--scale", "2",
+    "--phys_sun_energy", "4.0", "--phys_world", "0.3"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "mr_closeups",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/closeups",
+    "--views", "c_erecess2,c_eslot,w_elev,c_wslot,c_nrecess,s_elev,c_sslot,c_coping,c_hiptoe,c_toeS",
+    "--samples", "8", "--res", "900"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "sp_grade",
+   "open": null,
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/scripts/second_pass/sp_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/renders_grade",
+    "--views", "east,west,north,south", "--res", "1100", "--samples", "10",
+    "--collection", "HIKS_SP_Exterior"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "r03L_phys",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/assets/r03_4baa83081fa4.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04_r03L",
+    "--views", "phys23", "--samples", "10", "--scale", "2",
+    "--phys_sun_energy", "4.0", "--phys_world", "0.3"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "r03L_close",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/assets/r03_4baa83081fa4.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04_r03L/closeups",
+    "--views", "c_hiptoe,c_toeS", "--samples", "8", "--res", "900"
+   ],
+   "stop_on_fail": false
+  },
+  {
+   "name": "mr_cuts",
+   "open": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04/hicks_library.blend",
+   "script": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/hicks_library/second_pass/tools/match_render.py",
+   "argv": [
+    "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/hicks_library/iter/r04_cuts",
+    "--views", "cut_x,cut_y,cut_z", "--samples", "8", "--res", "900"
+   ],
+   "stop_on_fail": false
+  }
+ ]
+}

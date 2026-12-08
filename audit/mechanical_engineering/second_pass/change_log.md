@@ -7,9 +7,15 @@ Agent: Rossen second-pass agent, conversation 39cc46f6-be52-46b7-8f55-e8f13170cd
 
 ### Identity
 
-- **Asset:** `modular/buildings/mechanical_engineering.blend`, SHA-256 `SHA_PENDING`
-  (exact copy: `cache/mechanical_engineering/assets/r03_SHA12_PENDING.blend`). Build and reopen record:
-  `r03/build_record.json`, `r03/fresh_open_r03.json`, `r03/diag_bounds_r03.json`.
+- **Asset:** `modular/buildings/mechanical_engineering.blend`, SHA-256
+  `fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab`, 3,228,379 bytes
+  (exact copy: `cache/mechanical_engineering/assets/r03_fc9eb2ff2530.blend`, same SHA). Build and reopen record:
+  `r03/build_record.json`, `r03/fresh_open_r03.json`, `r03/fresh_open_r03_new_process.json`, `r03/diag_bounds_r03.json`.
+- **Renders:** 13 official views (`scripts/second_pass/sp_render.py`, 1100 px, 24 samples) in `r03/`; interior,
+  glazing, matched and cutaway views (`tools/me_views.py`, scale 0.45, 10 samples) in `r03/interior/`; contact sheets
+  `r03/contact_*.jpg`; 56 sheets in `r03/comparisons/` (matched `match_*`, before/after against the Tobin r02 base
+  `before_after_<view>`, before/after against the unreviewed r03 test build `before_after_test_*`); settings in
+  `r03/render_meta.json` and `r03/render_settings.json`.
 - **Builder:** `modular/buildings/build_mechanical_engineering_second_pass_r03.py` (identical copy:
   `build_mechanical_engineering_second_pass.py`). It is assembled by `tools/assemble_r03.py` from the Rossen local r5
   builder (the 2026-10-30 exterior work, see `rossen_local_2026-10-30/`) plus the override parts in
@@ -41,8 +47,8 @@ New in r03 (`tools/r03_parts/ext.py`):
 
 - **Glazing:** Fresnel mix of a lightly tinted transparent BSDF and a sharp reflection (brief 1.5), so the lit
   interior reads faintly through the windows.
-- **Window rows re-measured** on the facade photos (M01, M02, M05-M07, M11) per wing and floor; sills and heads match
-  the interior slab levels below.
+- **Window rows re-estimated** from the facade photos (M01, M02, M05-M07, M11) per wing and floor (photo estimates,
+  not survey measurements); sills and heads match the interior slab levels below.
 - **Gatewood:** limestone bands and soldier-course heads per M02/M03; portal rebuilt with the porch, side door, upper
   wall and the bronze name plaque (M02, M03).
 - **1932 pavilion** details (M01, M11, study p65 photos), skylights from study p46, rooftop enclosure, metal box and
@@ -52,9 +58,11 @@ New in r03 (`tools/r03_parts/ext.py`):
 - **Two-layer walls** (this build): every facade and Gatewood portal wall is an outer brick layer (0.20 m) plus an
   inner layer with the interior finish. Window reveals, jambs and sill steps therefore show the interior finish
   inside and brick outside; run ends facing a neighbouring volume get the interior finish only where that volume
-  covers them. This removes the brick-red strips seen inside the earlier unreviewed r03 test build.
+  covers them. This removes the brick-red strips seen inside the earlier unreviewed r03 test build (before/after:
+  `r03/comparisons/before_after_test_int_g3_f3_lab.jpg` and `before_after_test_int_east_f1.jpg`, right side).
 - **Light-well bulkhead** (Gatewood courtyard block, floor 3): the 19.4 m ceiling hole, the 17.5 m well ceiling and
-  a white bulkhead (17.5-19.4 m) now use a footprint offset 0.12 m outside the well walls, removing a z-fight.
+  a white bulkhead (17.5-19.4 m) now use a footprint offset 0.12 m outside the well walls, removing a z-fight
+  (before/after: `r03/comparisons/before_after_test_int_g3_f3_lab.jpg`, top right).
 
 ### Interior (new in r03; layout and evidence in `research/second_pass/buildings/mechanical_engineering/interior_layout.md`)
 
@@ -71,9 +79,15 @@ New in r03 (`tools/r03_parts/ext.py`):
   tile grids, emissive ceiling panels (strength 1.0), linked-duplicate furniture.
 - **Below grade:** the basement (study p42) is documented, not modelled (brief 1.5 coordinator ruling).
 
-### Checks (fill from `r03/build_record.json`)
+### Checks (`r03/build_record.json`)
 
-- STATS_PENDING
+- 250 objects, 233 meshes; world bounds x [-55.176, 62.785], y [-33.895, 58.600], z [0, 23.3] m.
+- Reopen 1: the saved file reopened from disk (`bpy.ops.wm.open_mainfile`) in the build process, then
+  `fresh_open_check.py` (`r03/fresh_open_r03.json`). Reopen 2: a new Blender process (express lane, 2026-12-07
+  23:25Z, `r03/fresh_open_r03_new_process.json`). Both: SHA fc9eb2ff2530..., collection and scene present, root at
+  identity, no linked libraries, no external images, no objects without material.
+- Checks true: sha_matches_fresh_open, z_min_ge_0, size_under_25MB, no_geometry_below_ground. Check false:
+  xy_within_manifest_bounds, because the eaves overhang the manifest bounds (see below).
 
 ### Remaining uncertainties
 

@@ -15,12 +15,14 @@
   "close_ramp": {"group": "close", "loc": [19.5, -3.5, 3.2], "target": [12.5, -13.5, 0.5], "lens": 28},
   "close_flags": {"group": "close", "loc": [-20.0, 45.0, 18.0], "target": [-6.75, 25.75, 24.0], "lens": 50},
   "close_ne_ends": {"group": "close", "loc": [32.0, 32.0, 8.0], "target": [12.0, 28.0, 7.0], "lens": 28},
-  "close_sw_bump": {"group": "close", "loc": [-35.0, -50.0, 4.0], "target": [-18.0, -35.0, 3.0], "lens": 28},
+  "close_west_entrance": {"group": "close", "loc": [-25.0, 9.0, 1.7], "target": [-15.9, 15.0, 1.9], "lens": 28, "note": "r02: W_N entrance alcove (y 12.5-16.2) and the seats north of it, from the south-west at eye height"},
   "close_west": {"group": "close", "loc": [-42.0, -8.0, 5.0], "target": [-17.0, -8.0, 7.0], "lens": 28},
   "close_nw": {"group": "close", "loc": [-40.0, 20.0, 5.0], "target": [-16.0, 18.0, 8.0], "lens": 28},
   "close_north": {"group": "close", "loc": [-20.0, 56.0, 4.0], "target": [-2.3, 38.8, 8.0], "lens": 28},
   "close_south": {"group": "close", "loc": [0.0, -72.0, 4.0], "target": [0.0, -46.5, 7.0], "lens": 28},
   "close_se_corner": {"group": "close", "loc": [35.0, -60.0, 4.0], "target": [16.9, -46.0, 7.0], "lens": 28},
+  "close_ph_south": {"group": "close", "loc": [-2.0, -24.0, 26.0], "target": [-9.0, -4.0, 20.0], "lens": 35, "note": "r02: PH_S door, louver and caged ladder, R4_south exhaust hood"},
+  "close_r3_strip": {"group": "close", "loc": [-30.0, -50.0, 22.0], "target": [-11.0, -32.0, 14.5], "lens": 35, "note": "r02: R3 strip with the RS4S_e door, exhaust duct and white curbs"},
 
   "glaze_ent_porch": {"group": "glaze", "loc": [12.98, -11.67, 2.0], "target": [7.4, -10.6, 1.7], "lens": 24},
   "glaze_sb_e_L2": {"group": "glaze", "loc": [24.0, -37.0, 6.6], "target": [13.0, -33.0, 6.6], "lens": 35},
@@ -52,6 +54,6 @@
   "int_corridor_L1": {"group": "int", "loc": [-9.0, -24.0, 2.1], "target": [-9.0, -6.0, 1.9], "lens": 20, "exposure": 0.3},
   "int_corridor_L2": {"group": "int", "loc": [-10.6, -30.0, 6.6], "target": [-10.6, -8.0, 6.4], "lens": 20, "exposure": 0.3},
   "int_corridor_L3": {"group": "int", "loc": [-10.6, -30.0, 11.07], "target": [-10.6, -8.0, 10.87], "lens": 20, "exposure": 0.3},
-  "int_stair_B": {"group": "int", "loc": [-12.3, -5.5, 6.7], "target": [-13.8, -1.6, 7.6], "lens": 14, "exposure": 0.3}
+  "int_stair_B": {"group": "int", "loc": [-13.3, 4.3, 6.55], "target": [-14.6, -1.6, 6.9], "lens": 14, "exposure": 0.6}
  }
 }

@@ -2,7 +2,9 @@
 # run: python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_yue_kong_pao_hall_a3cb766 -- \
 #        <ABS asset.blend> --python <ABS this file> -- <ABS out_dir> [--views a,b] [--scale 1.0] [--samples 16]
 #   or: -- --python <ABS this file> -- <ABS out_dir> --blend <ABS asset.blend>   (opens the asset itself)
-# Photo-matched cameras: m_p1 is fitted to hand-picked photo points by tools/cam_fit.py (camera_fit/camera_fit.json);
+# Photo-matched cameras: m_p1, m_p4 and m_ptf01 are fitted to hand-picked photo points by tools/cam_fit.py
+# (camera_fit/camera_fit.json; m_p4 and m_ptf01 also use the fitted lens shift sx/sy; m_ptf01 is the
+# m_ptf01_aspect record from tools/ptf_sw/ptf_aspect_record.py, rendered for the un-squeezed reference image);
 # the other positions/headings/lenses are my estimates from the photos + GIS (modeler_measurements.md);
 # estimated renders are framed a little wider than the photos and cropped in the pair sheets.
 import bpy, sys, os, json, math
@@ -110,18 +112,24 @@ VIEWS = {
     "m_rea01": ((1380, 900), 24.0, Vector((53.0, -592.0, 1.6)), 14.0, 9.0, 200, 50, "rea_gallery1"),
     "m_p1": ((1600, 1064), 14.38, Vector((41.148, -582.066, 2.193)), 38.705, 9.21, 215, 45, "P1_south_plaza"),
     "m_frp01": ((1200, 939), 22.0, Vector((1.0, -564.0, 1.6)), 48.0, 10.0, 230, 40, "frp_cpa_vpac_01"),
-    "m_ptf01": ((1600, 833), 24.0, Vector((-6.0, -562.0, 1.6)), 56.0, 7.0, 250, 25, "PTF_p01_cover"),
+    "m_ptf01": ((2170, 833), 27.163, Vector((-14.880, -574.013, 1.252)), 57.423, 0.0, 250, 25, "PTF_p01_unsqueezed"),
     "m_p3": ((1600, 821), 20.0, Vector((114.0, -581.0, 1.6)), 325.0, 7.0, 160, 40, "P3_commons_pano"),
+    "m_p4": ((1170, 565), 60.594, Vector((-4.910, -582.174, 1.374)), 81.060, 0.0, 175, 50, "P4_rueff_banner"),
 }
 ROLL = {"m_p1": 1.408}          # fitted views only (deg)
-FITTED = {"m_p1": "camera_fit/camera_fit.json, rms 1.8 px on 20 bay points"}
+SHIFT = {"m_p4": (-0.243, 0.228), "m_ptf01": (-0.0407, 0.1201)}  # fitted lens shift (Blender shift_x, shift_y)
+FITTED = {"m_p1": "camera_fit/camera_fit.json, rms 1.8 px on 20 bay points",
+          "m_p4": "camera_fit/camera_fit.json, rms 1.8 px on 20 points (bay tops, brick top, joint crossings)",
+          "m_ptf01": "camera_fit/camera_fit.json m_ptf01_aspect: pinhole + horizontal pixel aspect 0.737 fitted to "
+                     "26 SW-wall points (rms 1.5 px), 5 west-face points (<= 5 px) and box A's 2 siding vanishing "
+                     "points; rendered un-squeezed (2170 x 833) to match camera_fit/PTF_p01_unsqueezed.jpg"}
 CLOSE = {
     # name: (res, lens, camera loc, target, sun az, sun el)
     "c_plaza_bays": ((1500, 1000), 30.0, UV(45.7, -16.0, 1.6), UV(45.7, 5.5, 5.5), 200, 50),
     "c_vestibule_w": ((1500, 1000), 30.0, UV(27.0, -6.0, 1.6), UV(33.0, 4.0, 2.0), 200, 50),
     "c_lettering": ((1500, 700), 55.0, UV(45.7, -14.0, 1.6), UV(45.7, 6.0, 10.85), 200, 50),
-    "c_w_side_bays": ((1500, 1000), 28.0, UV(10.0, -9.0, 1.6), UV(18.0, 6.0, 3.5), 215, 45),
-    "c_e_side_bays": ((1500, 1000), 28.0, UV(82.0, -9.0, 1.6), UV(74.0, 6.0, 3.5), 160, 45),
+    "c_w_side_bays": ((1500, 1000), 28.0, UV(12.0, -9.0, 1.6), UV(20.2, 6.0, 3.0), 215, 45),
+    "c_e_side_bays": ((1500, 1000), 28.0, UV(79.5, -9.0, 1.6), UV(71.3, 6.0, 3.0), 160, 45),
     "c_sw_wall_tower": ((1500, 1000), 26.0, UV(-12.0, 6.0, 1.6), UV(4.0, 22.0, 6.0), 240, 35),
     "c_se_wall_niches": ((1500, 1000), 28.0, UV(100.0, 4.0, 1.6), UV(86.0, 14.0, 5.5), 140, 40),
     "c_north_canopy": ((1500, 1000), 24.0, UV(2.0, 76.0, 1.6), UV(28.0, 56.0, 3.5), 300, 25),
@@ -136,6 +144,7 @@ for nm in names:
         res, lens, loc, hdg, pitch, saz, sel, ref = VIEWS[nm]
         setup(res, lens)
         heading(loc, hdg, pitch, ROLL.get(nm, 0.0))
+        cam_d.shift_x, cam_d.shift_y = SHIFT.get(nm, (0.0, 0.0))
     else:
         res, lens, loc, tgt, saz, sel = CLOSE[nm]
         ref = None
@@ -147,6 +156,7 @@ for nm in names:
     meta["views"][nm] = {"reference": ref, "location": [round(c, 3) for c in cam.location],
                          "rotation_euler_deg": [round(math.degrees(a), 3) for a in cam.rotation_euler],
                          "lens_mm": lens, "sensor_mm": 36.0, "resolution": list(res), "sun_az_el": [saz, sel],
+                         "shift_xy": [round(cam_d.shift_x, 3), round(cam_d.shift_y, 3)],
                          "camera": ("fitted: " + FITTED[nm]) if nm in FITTED else ("estimate" if ref else "close-up")}
     print("RENDERED", nm)
 with open(os.path.join(OUT, "matched_render_meta.json"), "w") as f:

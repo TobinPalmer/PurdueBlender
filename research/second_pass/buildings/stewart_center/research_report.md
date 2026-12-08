@@ -4,8 +4,8 @@ Changed:
 - audit/stewart_center/second_pass/sources/* (89 total snapshots: added `pulibraries_150_pavilions_crop.jpg` 1:1 native-resolution crop of SW & SE pavilions and `pced_academy_park_stew_ne.jpg` modern color ground view + 1:1 inset of Stewart's NE north entrance from Academy Park; removed misoriented `academy_park_north_2017.jpg` after verifying its Google Maps `120h` heading faced PMU's NW entrance rather than Stewart)
 - audit/stewart_center/second_pass/reference_index.json: updated to 89 verified entries
 - research/second_pass/buildings/stewart_center/viewpoint_log.json: updated to 89 verified entries
-- research/second_pass/buildings/stewart_center/README.md: refined §§3, 4.1–4.4, 6–8 for Modeler Requests 9–13 (fly-tower `Y 7.2..42.06` & blank `Y ≈ 7.5` 3F wall above scene shop; `6` 2F + `6` 3F windows on `Y = 14.2`; reddish-brown ribbed 4-panel main/east spandrels with continuous off-white mullions vs `~4.4–6.0` light-grey ribbed pavilion spandrels & `2–2–2` 3F windows on **both** SW and SE pavilions; `3` 3F windows on `X = -57.5` at `Y ≈ -2.6, -9.8, -17.2` + `1` on `X = -43.4` at `Y ≈ -29.8`; NE `Y = 30.23` pale limestone ground storey with 2 pairs of white double doors + open `+1.1` concrete landing/steps + west-climbing E–W ADA ramp `z ≤ 1.2 m` and no porch block or awning)
-- research/second_pass/buildings/stewart_center/interior_layout.md: aligned §3 HSSE 3F wall note (`Y ≈ 7.5` solid firewall, 3 west windows on `X = -57.5`)
+- research/second_pass/buildings/stewart_center/README.md: refined §§3, 4.1–4.4, 6–8 for Modeler Requests 9–14 (including the ~15 m 5-bay Loeb west limestone frame `Y ≈ 14.8..29.8` with `1H06`/`1H07` glazed end double doors + 6-riser stairs flanking 3 central window bays)
+- research/second_pass/buildings/stewart_center/interior_layout.md: aligned §2–3 for Request 14 (`ea_1355` LOEB PLAYHOUSE canopy + clock located on the double-height West Foyer north wall `Y ≈ +7.2, X ≈ -65.5..-59.5`; `1H05` at `+1.1`; `2H10` full-length slab at `+5.2` with exact west-edge arcs/shafts; `+9.0` 3F `330` projection booth) and Request 9 (`Y ≈ 7.5` solid firewall)
 - research/second_pass/buildings/stewart_center/coverage_matrix.md: updated south, west, north and NE source strengths and notes
 - research/second_pass/buildings/stewart_center/discrepancy_checklist.md: updated `E1, E5, E6, E7, E11, E14, I8`
 - research/second_pass/buildings/stewart_center/research_report.md: recorded verification of Requests 1–13 and Gaps G1–G11
@@ -24,7 +24,7 @@ Skipped (out of scope):
 - Geometry below `z = 0` (`Ground` and `Basement` documented in `interior_layout.md` §4 per brief §1.5)
 
 Concerns:
-- None open; all 13 modeler requests (`RESEARCH REQUEST 1`–`13`) and all 11 gaps (`G1`–`G11`) are answered and committed.
+- None open; all 14 modeler requests (`RESEARCH REQUEST 1`–`14`) and all 11 gaps (`G1`–`G11`) are answered and committed (`review_r01/window_counts.md` also inspected and confirmed 100% aligned with the refined dossier).
 
 ---
 
@@ -42,6 +42,6 @@ Mode: **exterior and interior** (rank 16, wave 1).
 | 6 | **G6** (Req 8) | **1F Ringel Gallery, HSSE Library, Team Store & South Lobby** | **Settled** (`ringel_gallery_pyp6`, `hsse_3d_map_2021`, `libblog_hsse_asc_sheet`, `pmu_workshop_20`, `oep_stew_1f_se_aed_plan`). | **Closed (rotunda balustrade `E`)** |
 | 7 | **G7** (Req 5) | **1F Renovated Lecture Theatre** (`X 12.35..29.9, Y -19.1..-4.0`) | **Settled** (`wa_theater`, `wa_theater_preevent`, `pmu_plan_first/second`): **faces WEST (`X ≈ 12.8`)**, 9 rows (~165–185 seats), north pipe-rail ramp, black open plenum + diamond wood clouds under `278`. | **Closed** |
 | 8 | **G8** (Req 6) | **2F & 3F rooms, `STEW 326` Trustees Room & HSSE upper levels** | **Settled** (`pmu_plan_second/third`, PMU capacities, `bot_stew326_trustees_2024`, `hsse_3d_map_2021`, `libblog_hsse_asc_sheet`). | **Closed (generic 2xx/3xx furniture `E`)** |
-| 9 | **G9** (Req 7) | **Loeb stage house & lobby balcony stairs** | **Settled** (Hall of Music `34×38 ft` stage, `ea_2806_2807_loeb_plans`, `conv_loeb_front_seats_2015`, `pmu_plan_first/second` `2H10` upper lobby & dog-leg stairs). | **Closed (grid height `E`)** |
+| 9 | **G9** (Reqs 7, 14) | **Loeb stage house, lobby section & `2H10` balcony slab** | **Settled** (Hall of Music `34×38 ft` stage; `ea_1355` canopy + clock proven to sit on the double-height West Foyer's north wall `Y ≈ +7.2, X ≈ -65.5..-59.5`; `1H05` at `+1.1`; `2H10` full-length N–S slab at `+5.2` feeding 4 balcony vomitories, with 2 semicircular west bays around X-shafts at `Y ≈ 16.3, 28.3` + shallow arc `Y 17.5..27.1`; `1H06`/`1H07` glazed west double doors at `Y ≈ 16.0, 28.6`). | **Closed (grid height `E`)** |
 | 10 | **G10** | **Roof penthouse, `X 12.5..14.5` valley & rooftop units** | **Settled** (`pulibraries_150_south_1982`, `indiana_ortho_2023_leafoff`, `wm_hawkins_se_oblique`). | **Closed** |
 | 11 | **G11** | **Below-grade Ground & Basement documentation** | **Settled** (`pmu_plan_ground/basement`, `ea_1946`, `wa_stair_studorgs`, `wa_studorgs_lgbtq_sheet`; excluded below `z = 0` per brief §1.5). | **Closed** |

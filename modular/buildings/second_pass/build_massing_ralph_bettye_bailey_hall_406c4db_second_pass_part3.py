@@ -1,6 +1,9 @@
 # Ralph & Bettye Bailey Hall (BALY), massing_ralph_bettye_bailey_hall_406c4db: second-pass builder part 3 (bpy).
-# N logo panel, lettering, wall sculptures, west and south canopies, west steps + landing + handrails, south
-# pier columns, concrete apron / recess floors / east stoops, rooftop units in the SE well, cleanup and main().
+# N logo panel, lettering, wall sculptures, west and south canopies, south pier columns, concrete apron / recess
+# floors / east stoops, the air-handling unit and duct bridges in the SE well, cleanup and main() (r02: the west
+# steps, landing and handrails moved to part 4 as the ANSWER 3 site works; r03: the two r01 rooftop-unit boxes
+# became the one 4-fan AHU of ANSWER 5; r04: AHU, hood, fan shrouds, ducts and plenum re-dimensioned from the
+# LiDAR points of ANSWER 6).
 # exec'd by modular/buildings/build_massing_ralph_bettye_bailey_hall_406c4db_second_pass*.py after part 2.
 import json
 import math
@@ -30,12 +33,29 @@ WC_TOP, WC_END, WC_MID, WC_PROJ = 4.35, 3.80, 4.02, 1.25
 # S canopy slab and its two columns (buff pier 0-1.15, cast-stone cap 1.15-1.25, white steel column).
 S_CANOPY = ((-3.45, 5.55), (-21.30, -16.60), (4.74, 5.12))
 S_PIERS = [(-2.52, -20.38), (4.03, -20.38)]
-# W steps: 5 risers of 0.124 to the 0.62 landing in the e16 recess; 0.506 treads from the toe at x -14.8.
-ST_TOE, ST_TREAD, ST_RISE, ST_N, ST_TOP_X, ST_Y = -14.8, 0.506, 0.124, 5, -12.27, (6.0, 10.1)
-LANDING = ((-12.27, -11.10), (5.87, 10.13), 0.62)
-RAIL_Y, RAIL_POSTS = (6.05, 8.05, 10.05), (-14.6, -13.5, -12.9)
-RTUS = [((8.8, 12.6), (-11.5, -8.8)), ((9.2, 12.6), (-15.0, -12.0))]   # SE well units, deck 5.47 -> top 8.33
-Z_RTU = (5.47, 8.33)
+# r04: the SE well holds ONE packaged air-handling unit (ANSWER 5 / D4; dimensions from RESEARCH ANSWER 6, commit
+# 9305a94b: L4 LiDAR points + D5 lossless PNG overlay, README 2.3 / 4.4 / 6.7). All parts stand on the deck slab
+# (top 5.47; bases 1 cm into it) and overlap their neighbours by 1-2 cm, so no coplanar faces touch.
+#   cabinet x 9.05..12.65, y -13.85..-8.85: west fan deck x < 10.40 top 8.28, east part top 8.33 (L4 n=43 median
+#     8.31; east half p75 8.33);
+#   4 fan shrouds 0.90 m across at x 9.73, y -9.45 / -10.68 / -11.91 / -13.14: bellmouth lips to 8.34 over the
+#     8.28 fan deck (L4 maxima 8.29..8.35), black grilles inside;
+#   south step / intake hood x 10.00..12.65, y -14.95..-13.85, top 8.16 at the cabinet -> 8.10 at the south edge
+#     (L4 n=7, ~3 deg south pitch); the SW corner x 9.05..10.00 stays open deck (L-notch);
+#   west duct bridge into MAIN y -12.05..-11.20, top 7.95 (ANSWER 6 estimate +-0.25 from a shadow edge);
+#   lower NW side branch into MAIN y -10.00..-8.90, top 6.57 (L4 n=3);
+#   north duct bridge into LR1 x 10.30..11.45, y -8.85..-5.30, top 8.07 (L4 n=4 at the parapet crossing);
+#   lower stepped plenum x 8.75..10.00, y -8.85..-6.40, top 7.10 stepping down to 6.57 (L4 n=3 / n=4).
+# Estimates (no measurement): the duct depths (bottoms 7.10 / 5.97 / 7.07) and the plenum step at y -7.10.
+AHU_CAB = [((9.05, 10.41), (-13.85, -8.85), 8.28), ((10.40, 12.65), (-13.85, -8.85), 8.33)]
+Z_AHU_BASE = 5.46
+AHU_HOOD = ((10.00, 12.65), (-13.84, -14.95), (5.46, 8.16, 8.10))  # x; y cabinet -> S edge; z bottom, top N, top S
+AHU_FANS = [(9.73, y) for y in (-9.45, -10.68, -11.91, -13.14)]
+FAN_R, FAN_GRILLE_R, Z_FAN, Z_GRILLE = 0.45, 0.39, (8.27, 8.34), (8.335, 8.345)
+DUCTS = [((7.83, 9.07), (-12.05, -11.20), (7.10, 7.95)),     # west duct bridge (2 cm into MAIN and the cabinet)
+         ((7.83, 9.07), (-10.00, -8.90), (5.97, 6.57)),      # lower NW side branch
+         ((10.30, 11.45), (-8.87, -5.28), (7.07, 8.07))]     # north duct bridge (2 cm into the cabinet and LR1)
+PLENUM = [((8.75, 10.00), (-8.86, -7.10), 7.10), ((8.75, 10.00), (-7.11, -6.40), 6.57)]
 
 
 def _rect(x0, x1, y0, y1):
@@ -124,6 +144,41 @@ def _west_canopy(bm):
     K.bm_profile_extrude(bm, a, t, n, soffit + [(L + 0.01, WC_TOP), (-0.01, WC_TOP)], -0.02, WC_PROJ)
 
 
+def _circle(cx, cy, r, n=20):
+    return [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+
+
+def _hood_block(bm, x0, x1, ya, yb, zb, za, zt):
+    """Closed block over x0..x1, ya..yb with a flat bottom zb and a top sloping from za (at ya) to zt (at yb).
+    (Named apart from part 4's _wedge_y: all parts share one namespace and part 4 is exec'd last.)"""
+    v = [bm.verts.new(c) for c in ((x0, ya, zb), (x1, ya, zb), (x1, yb, zb), (x0, yb, zb),
+                                   (x0, ya, za), (x1, ya, za), (x1, yb, zt), (x0, yb, zt))]
+    for q in ((0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)):
+        bm.faces.new([v[i] for i in q])
+
+
+def _well_ahu(A):
+    """r04 SE well AHU cabinet, south hood, fan shrouds (black grilles = material 1), duct bridges and the stepped
+    plenum as one object (separate closed shells)."""
+    bm = bmesh.new()
+    for (x0, x1), (y0, y1), zt in AHU_CAB:
+        K.bm_prism(bm, _rect(x0, x1, y0, y1), Z_AHU_BASE, zt)
+    (hx0, hx1), (ya, yb), (hz0, hza, hzb) = AHU_HOOD
+    _hood_block(bm, hx0, hx1, ya, yb, hz0, hza, hzb)
+    for cx, cy in AHU_FANS:
+        K.bm_prism(bm, _circle(cx, cy, FAN_R), Z_FAN[0], Z_FAN[1])
+        K.bm_prism(bm, _circle(cx, cy, FAN_GRILLE_R), Z_GRILLE[0], Z_GRILLE[1], mat_index=1)
+    for (dx0, dx1), (dy0, dy1), (dz0, dz1) in DUCTS:
+        K.bm_prism(bm, _rect(dx0, dx1, dy0, dy1), dz0, dz1)
+    for (px0, px1), (py0, py1), zt in PLENUM:
+        K.bm_prism(bm, _rect(px0, px1, py0, py1), Z_AHU_BASE, zt)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    nf = len(bm.faces)
+    K.uv_walls(A.add_mesh(PFX + '_WellAHUAndDucts', bm, [A.mat('rtu'), A.mat('black')]))
+    print('BALY well AHU: %d faces, %d cabinet blocks, %d fans, %d ducts, %d plenum blocks'
+          % (nf, len(AHU_CAB), len(AHU_FANS), len(DUCTS), len(PLENUM)))
+
+
 def _south_canopy(bm_can, bm_buff, bm_stone):
     (x0, x1), (y0, y1), (z0, z1) = S_CANOPY
     K.bm_prism(bm_can, _rect(x0, x1, y0, y1), z0, z1)
@@ -133,31 +188,9 @@ def _south_canopy(bm_can, bm_buff, bm_stone):
         K.bm_prism(bm_can, _sq(cx, cy, 0.11), 1.25, z0)
 
 
-def _rail_z(x):
-    return 1.024 + (min(x, ST_TOE + (ST_N - 1) * ST_TREAD) - ST_TOE) * (ST_RISE / ST_TREAD)
-
-
-def _step_z(x):
-    return max(k * ST_RISE for k in range(1, ST_N + 1) if x >= ST_TOE + (k - 1) * ST_TREAD)
-
-
-def _west_steps(bm_conc, bm_rail):
-    for k in range(1, ST_N + 1):
-        K.bm_prism(bm_conc, _rect(ST_TOE + (k - 1) * ST_TREAD, ST_TOP_X, ST_Y[0], ST_Y[1]),
-                   (k - 1) * ST_RISE, k * ST_RISE)
-    (x0, x1), (y0, y1), zl = LANDING
-    K.bm_prism(bm_conc, _rect(x0, x1, y0, y1), 0.0, zl)
-    xs = (ST_TOE - 0.15, ST_TOE + (ST_N - 1) * ST_TREAD, -12.40)
-    for y in RAIL_Y:
-        prof = [(x, _rail_z(x) + 0.025) for x in xs] + [(x, _rail_z(x) - 0.025) for x in reversed(xs)]
-        K.bm_profile_extrude(bm_rail, (0.0, y), (1.0, 0.0), (0.0, 1.0), prof, -0.025, 0.025)
-        for x in RAIL_POSTS:
-            K.bm_prism(bm_rail, _sq(x, y, 0.025), _step_z(x), _rail_z(x) - 0.02)
-
-
 def build_details(A):
     keys = ('logo_stone', 'logo_buff', 'letters', 'sc_black', 'sc_white', 'canopy', 'pier_buff', 'pier_stone',
-            'paving', 'rail', 'rtu')
+            'paving')
     B = {k: bmesh.new() for k in keys}
     _logo_panel(B['logo_stone'], B['logo_buff'])
     _sculpture(B['sc_black'], B['sc_white'], E_LOGO, _conv_n, 0.012)
@@ -166,24 +199,21 @@ def build_details(A):
         _text(B['letters'], spec[1], spec[0], *spec[2:])
     _west_canopy(B['canopy'])
     _south_canopy(B['canopy'], B['pier_buff'], B['pier_stone'])
-    _west_steps(B['paving'], B['rail'])
     for P in CONCRETE:
         K.bm_prism(B['paving'], P, 0.0, Z_PAVE)
-    for (x0, x1), (y0, y1) in RTUS:
-        K.bm_prism(B['rtu'], _rect(x0, x1, y0, y1), Z_RTU[0], Z_RTU[1])
     out = [('logo_stone', 'LogoPanelFrame', 'stone'), ('logo_buff', 'LogoPanelField', 'buff'),
            ('letters', 'Lettering', 'black'), ('sc_black', 'SculptureBlack', 'black'),
            ('sc_white', 'SculptureWhite', 'white'), ('canopy', 'CanopiesAndColumns', 'canopy'),
            ('pier_buff', 'SouthPierBases', 'buff'), ('pier_stone', 'SouthPierCaps', 'stone'),
-           ('paving', 'StepsLandingAndPaving', 'concrete'), ('rail', 'Handrails', 'rail'),
-           ('rtu', 'RooftopUnits', 'rtu')]
+           ('paving', 'SouthAndEastPaving', 'concrete')]
     for key, nm, mat in out:
         bm = B[key]
         if not bm.faces:
             raise RuntimeError('detail part %s is empty' % key)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         K.uv_walls(A.add_mesh(PFX + '_' + nm, bm, [A.mat(mat)]))
-    print('BALY details built:', [nm for _, nm, _ in out])
+    _well_ahu(A)
+    print('BALY details built:', [nm for _, nm, _ in out] + ['WellAHUAndDucts'])
 
 
 def cleanup(A):
@@ -228,13 +258,15 @@ def main():
     errs = check_plan(False)
     if errs:
         raise RuntimeError('plan check failed: %s' % errs)
-    A = K.Asset(ASSET, BID, keep_regex=r'^Ralph & Bettye Bailey Hall$', prefix=PFX)
+    A = K.Asset(ASSET, BID, keep_regex=KEEP_REGEX, prefix=PFX)
     ensure_root(A)
     make_materials(A)
     carry_interior(A)
     build_walls(A)
     build_trims(A)
     build_details(A)
+    build_site(A)
+    build_roofs(A)
     cleanup(A)
     info = _summary(A)
     A.save()

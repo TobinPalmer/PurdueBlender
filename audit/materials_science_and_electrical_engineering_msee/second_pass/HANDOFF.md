@@ -5,6 +5,59 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-08 ~02:55Z, r03 under review; r04 official job queued, built to the cache)
+
+- r04 cache test1 (builder e816dca6 = r03 + patches A/B, RA9) finished at 02:33Z with rc 0: 36,741 faces, z_min -0.02, warnings []; 10 views are in `cache/<id>/r04/test1/views`. It showed two problems:
+  - dark stripes on the Brown wall, caused by the core cross-wall end faces being coplanar with its blue-grey face. Patch C starts those walls at X'' 7.37.
+  - the 1S04 guard sat at |X''| 1.33..1.55. Patch D moves it to 1.11..1.33 per RA9, and also makes the passage SE-end face cream.
+  - The builder after C/D is `cache/<id>/r04/work/builder_r04.py`, SHA ea0fa09f. Mock run OK.
+- r04 OFFICIAL job queued at 02:43Z: `python cache/<id>/r04/chain2.py` (wrapper pid 39200; log `cache/<id>/r04/chain2.log`). It is ONE main-lane job:
+  1. `r04/work/official_job.py` reads `r04/official_cfg.json` AT JOB START. Builder patches made while the ticket waits are therefore included. Patch a copy, test it, then replace builder_r04.py in one step.
+  2. It snapshots the builder to `r04/official/builder_used.py` (SHA in `r04/official/provenance.json`) and builds from the r00 base to `cache/<id>/assets/r04_official.blend`.
+  3. The stock sp_render renders that file into SP/r04, then msee_views renders the cfg views into SP/r04/views.
+  4. After the job: SHA checks, a cache copy `r04_<sha12>.blend`, and a fresh-open check on that copy (express lane).
+  - **The installed builder and asset are not touched.** Install them by hand only after the r03 review result is in: copy `builder_used.py` to the installed builder (shutil.copyfile) and the cache asset to `modular/buildings/<id>.blend`, check the SHA, then re-run fresh_open on the installed path.
+  - inspection.json from this job will show the cache path, with the same SHA.
+- r02 -> r03 before/after pairs are in `r03/comparisons/` (i_brown, i_cafe, eye_north end-wall crop). The change_log r03 "Before/after proof" section is filled in.
+- RESEARCH REQUEST 10 (sent 02:30Z) is pending: the RA9 camera vs the SW spine column (3.71, -5.92) and the guard end. RR-PENDING was sent to the coordinator. 45-min check at ~03:15Z.
+- If interrupted: re-run `python cache/<id>/r04/chain2.py`; re-send the resume note to the r03 reviewer (9dbd51e5) if result.json is missing.
+
+## State (2026-12-08 ~02:30Z, r03 under review; r04 cache test running)
+
+- The ~02:15Z server restart killed the r03 chain1 job after the full official set (13/13) and 7 msee_views (i_brown, m_ECE2019_BROWN with the old camera, i_brown_r03, i_starbucks, i_recess, i_passage, i_cafe); committed in b2323d46. The other r03 views are not rendered (low priority; the r04 test views replace them). Cache copy `cache/<id>/assets/r03_647e434bb1de.blend` made by hand (SHA checked).
+- r03 primary review: reviewer conversation `9dbd51e5-fc32-4d6c-aec7-308915689325`, folder `review_r03` (prompt `cache/<id>/r03/review_prompts/review_r03_primary.md`). It was stopped by the restart and resumed by message at 02:18Z. Do not change the installed asset or builder until its result.json is written.
+- RESEARCH ANSWER 9 arrived (research commit 4ecddcc9): Brown wall wainscot 0-1.00, band 4.85-5.30, 5.30 spine ceiling across the crossing / atrium spine, 3.79 soffit SW of Y' -10.2, NE passage lay-in at 4.85, lettering cap 0.354 / baseline 3.78 / run 4.29, calibrated ECE2019_BROWN camera, round tube rail on the 1S04 guard. msee_views.py m_ECE2019_BROWN now uses that camera.
+- r04 work copy `cache/<id>/r04/work/builder_r04.py` = r03 + `patch_r04a.py` + `patch_r04b.py` (RA9; see R04_LOG in the builder). Mock dry run: 36,741 faces, z_min -0.02, no undefined materials, warnings [].
+- r04 cache test (does not touch the installed files): `cache/<id>/r04/chain_r04t.py test1 <views>` = one main-lane job (cache_build.py opens the r00 base and builds to `cache/<id>/assets/r04_test1.blend`, then msee_views 700 px into `cache/<id>/r04/test1/views`). Log `cache/<id>/r04/test1/chain.log`. Matched-view tool: `cache/<id>/r04/work/pair.py`.
+- If interrupted: re-run the test with the same command; re-send the resume note to the r03 reviewer if result.json is missing.
+
+## State (2026-12-08 ~01:50Z, r03 built; primary review next)
+
+- r03 built at 01:31Z in slot 4 (job task-2938, wrapper ticket 7568): SHA-256 `647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05`, 1,794,296 bytes. The builder log `out_sha256` matches the file; z_min -0.02, warnings [], 36,422 faces, 690 objects, 88 core-stair risers.
+- Fresh-open check passed on that SHA (express lane, 01:38Z): `r03/fresh_open_check.json`.
+- The same job renders the stock sp_render official set (`r03/*.png`), then msee_views in the priority ORDER into `r03/views/` (1000 px, 12/16 samples). After it ends, chain1 makes the cache copy `cache/<id>/assets/r03_647e434bb1de.blend` and contact sheets; its fresh-open step is skipped because the check is newer than the builder log.
+- Primary review of r03: folder `review_r03`; the filled prompt is made by `cache/<id>/r03/work/mkprompt.py` from `review_prompt_template.md`.
+- RESEARCH REQUEST 9 (Brown wall heights) is still open. The r03 build started before an answer, so any change goes into r04.
+- If interrupted: re-run `cache/<id>/r03/chain1.py` (reuses the r03 build, skips finished views).
+
+## State (2026-12-08 ~01:15Z, r03 queued)
+
+- The 00:53Z server restart killed chain4 after 21 of the r02 views. The r02 build is complete: 22ac1274, committed in dc06a978, with the official set and the fresh-open check. The extra views (`r02/views/`) are committed as they stand.
+- r02 is not being reviewed. r03 (research answers RA4-RA8) replaced it before a review slot was free. The r02 renders stay as the "before" set for before/after pairs.
+- `cache/<id>/r03/chain1.py` installed the r03 builder at 00:59Z (SHA-256 `517c85f9d168d2f85fe8d446557422d855396a59816cb35f0ad37cb032366ffc`).
+  - Work copy: `cache/<id>/r03/work/builder_r03.py`, made by the patch scripts `patch_a.py` / `patch_b.py`.
+  - Mock dry run (`mock_r03.json`): faces 36422, z_min -0.02, warnings [].
+- Queued as task-2938: one main-lane job, timeout 18000 s.
+  - Inside Blender: ensure build from the r00 base -> stock sp_render official set -> msee_views in the priority ORDER, plus `r03/views/extra_views.txt`.
+  - Afterwards: cache copy, fresh-open check (express lane), contact sheets.
+  - Log: `cache/<id>/r03/chain1.log`.
+- msee_views.py changes:
+  - New r03 views: i_brown_r03, i_starbucks, i_recess, i_passage, i_core_2F, i_jog_3F, c_core_stair.
+  - m_ECE2019_BROWN refit (estimate; `cache/<id>/r03/work/solve_brown_cam.py`).
+  - `extra_views.txt` lets a queued job pick up views added later.
+- RESEARCH REQUEST 9 sent 01:10Z, with a 45-minute timer. Topic: Brown wall ceiling and band height. The camera fit implies about 4.6-4.8 m to the band top; the model has 3.60.
+- If interrupted: re-run `chain1.py`. It re-installs the builder only if the SHA differs, ensure reuses a valid r03 build, and views already done are skipped.
+
 ## State (2026-12-07 ~22:50Z, r02c builder installed, r02 queued)
 
 - Installed builder = r02c (SHA-256 `723990109D37110BC6A9589A61C04C3B7C65B8CCEAA0BF1A116C84DBB321AD3C`, 130,357 bytes, LastWriteTime 22:44:58Z): r02b + Rice studio beam ceiling, cone pendants, perimeter downlights, square column, rolling boards, NW-wall displays, ring_light 2.5 (change_log "r02c additions"). Work copy `cache/<id>/r02/work/builder_r02c.py`, patch `patch_r02c.py`.

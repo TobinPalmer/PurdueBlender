@@ -1,4 +1,4 @@
-# Hovde Hall interior layout (second pass, Rossen, 2026-12-07; updated to the r01 build)
+# Hovde Hall interior layout (second pass, Rossen, 2026-12-07; updated to the r02 build)
 
 Frame: building (u, v) metres as in `second_pass_findings.md` (u along the long axis toward NW, v toward the NE front; axis of symmetry u = 19.48; NW coordinates are the SE ones mirrored, u' = 38.96 - u). Heights are metres above grade (z = 0). Builder: `modular/buildings/second_pass/build_hovde_hall_sp_int.py` (rooms, stairs, fittings) and `build_hovde_hall_sp_place.py` (first-pass furniture moved into the rooms).
 
@@ -37,7 +37,7 @@ Frame: building (u, v) metres as in `second_pass_findings.md` (u along the long 
 ### F01 entrance lobby (central block, estimate in size; function certain)
 - u 13.28-25.68, v 1.2-10.7 (inner face of the portico back wall); floor 3.99, coffered ceiling 7.67 (9 x 8 grid of plaster beams 7.40-7.67); open to the cross corridor through a cased opening u 15.0-23.96, 3.2 m high.
 - Entered from the portico loggia by the three doors C2-C4 (u 16.88, 19.48, 22.08; exterior evidence Herzog 2016 02); windows C1 and C5 and one side window per side (portico side faces, e-Archives 601).
-- Finishes (estimate): polished marble floor with a seal medallion at the centre (the first-pass Purdue seal reduced to 2.6 m: dark marble disc with two brass bands and a brass P set flush in the floor), limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, two pendants on the axis hung from coffer centres (u 15.68 and 23.28; rebuilt from the first-pass fixtures: brass stem and canopy, a 1.1 m brass ring on four spokes carrying eight globes, an alabaster bowl with a brass rim and a lamp below it), four portraits on the side walls (first-pass gilt frames with second-pass painted canvases showing generic half-length sitters; the subjects are not identified).
+- Finishes (estimate): polished marble floor with a seal medallion at the centre (the first-pass Purdue seal reduced to 2.6 m: dark marble disc with two brass bands and a brass P set flush in the floor), limestone-coloured wainscot to 5.10 on the side and corridor walls, plaster above, four recessed light panels in the coffers, two pendants on the axis hung from coffer centres (u 15.68 and 23.28; rebuilt from the first-pass fixtures: brass stem and canopy, a 1.1 m brass ring on four spokes carrying eight globes, an alabaster bowl with a brass rim and a lamp below it), four portraits on the side walls (first-pass gilt frames with second-pass painted canvases showing generic half-length sitters; the subjects are not identified), and a Frederick L. Hovde dedication plaque on F01 (estimate; a 1975 Floor 1 Hovde plaque/portrait is recorded in `purdue:campus_db_132`).
 - No photograph of the lobby was found: the seal, the pendants and the portraits are kept from the first pass as plausible fittings, and their real form is undocumented.
 
 ### Main stair hall (rear central projection, estimate)
@@ -51,10 +51,11 @@ Frame: building (u, v) metres as in `second_pass_findings.md` (u along the long 
 - Purdue's President's Office is in Hovde Hall (Purdue news, 2025). Its exact room is not published; placed here behind the three central F02 windows of the portico back wall (C2-C4), the most prominent room of the building.
 - Office u 15.6-23.4, v 1.2-10.7, entered from two anterooms (u 13.28-15.4 and 23.6-25.68, with windows C1, C5 and the portico side windows) through side doors at v 2.2; the anterooms open to the corridor by doors at u 14.4 and 24.56. Floor 7.97 (blue carpet), ceiling 11.30. Each anteroom has two ceiling light panels and a secretary's workstation (desk, monitor, chair) by the window (estimate).
 - Finishes from e-Archives puhistphot 515 (president's office, about 1948) and puhistphot 278 (Elliott's office, 1940): dark wood panelling to 10.40 with a ledge, two built-in bookcases with book rows (u 15.63-15.98 / v 3.0-5.0 and u 23.02-23.37 / v 8.3-10.3), radiators under the three windows, a brass ceiling fixture at the centre. First-pass furniture re-placed inside the room: executive desk group, credenza, fireplace (corridor-side wall), sofa, armchair, coffee table and flags.
+- **F02 corridor portrait gallery (estimate):** 12 generic past-president oil portraits in frames along the F02 main hallway walls (placement estimated; presence of the 12 past-president portraits in the second-floor hallway is documented in `purdue:uns_past_presidents_2007`).
 
-### F02 Trustees' Room (NW front wing; arrangement from a photograph, position estimated)
-- e-Archives pada 197 (1954) shows the Trustees' Room in the Executive Building: dark flush vertical panelling to about window-head height with a ledge carrying a row of small framed photographs, light plaster frieze above, fluted wood pilasters between the windows, radiators under the windows, venetian blinds, two inverted-bowl pendants on rods, a portrait on the end wall and a long dark table with leather armchairs.
-- Placed in the NW front wing at F02 (four windows, bays u 28.24-37.48): u 25.88-38.92, v 1.2-8.58, two 1.2 m doors from the corridor at u 26.66 and 38.14. Red carpet, panelling to 10.57 (2.6 m above the floor) with a ledge and six framed photographs above it on the corridor wall, three wood pilasters between the windows, radiators under the windows, a framed portrait on the NW end wall, two brass bowl pendants on rods, plaster above, ceiling 11.30. The first-pass boardroom table, chairs, lectern and screens are re-placed here.
+### F02 Trustees' Room (NW front wing; arrangement from photographs, position estimated)
+- e-Archives pada 179, 196 (1942) and 197 (1954) show the Trustees' Room in the Executive Building: dark flush vertical panelling to about window-head height with a ledge carrying one continuous row of small framed photographs along the corridor wall (`pada 179`), light plaster frieze above, fluted wood pilasters between the four windows, radiators under the windows, venetian blinds, three uplighter-bowl pendants on rods along the long axis (`pada 196`), a single centred wood-panelled double door in the SE end wall framed by fluted pilasters and a corniced overdoor (`pada 196`), a portrait on the NW end wall (`pada 197`), and a long dark table surrounded by wooden armchairs with low leather backs (`pada 179/196/197`).
+- Placed in the NW front wing at F02 (four windows, bays u 28.24-37.48): u 25.88-38.92, v 1.2-8.58, with a single centred double door in the SE end wall framed by fluted pilasters and a corniced overdoor (`pada 196`; estimate in exact dimensions) plus corridor access. Red carpet, panelling to 10.57 (2.6 m above the floor) with a ledge and one continuous row of framed photographs above the ledge on the corridor wall (`pada 179`, estimate), three wood pilasters between the windows, radiators under the windows, a framed portrait on the NW end wall, three brass uplighter-bowl pendants on rods along the long axis (`pada 196`), plaster above, ceiling 11.30. Furnished with the boardroom table, wooden armchairs with low leather backs (`pada 179/196/197`, estimate), lectern and screens; the first-pass walnut "acoustic panel" with a gold seal was removed (no source).
 
 ## Secondary stairs (estimate from the rear facade)
 
@@ -63,7 +64,7 @@ The 2019 rear Street View capture shows, in the outermost rear-wing bay of each 
 - Stair rooms u -3.48 .. 0.24 (SE) and 38.72 .. 42.44 (NW), v -9.43 .. -2.0; two lanes (SE: u -3.48 .. -1.72 and -1.52 .. 0.24).
 - F01 (3.99) -> half-landing 5.98 at the rear wall -> F02 (7.97) -> half-landing 9.79 -> F03 (11.60); 13 / 13 / 12 / 12 risers, treads 0.28-0.305, floor landings at the corridor side (v -4.57 .. -2.0; F03 v -4.85 .. -2.0); guards with wood caps along the open well edges.
 - The half-landing at 5.98 explains the blank F01 wall; the stair window 6.3-9.2 sits between the two half-landings (5.98 and the 9.49 underside of the next one).
-- **G -> F01 (estimate):** one straight flight of 24 risers (0.165 x 0.23) in the corridor-side lane, from the rear-entrance vestibule (foot at v -7.93, 1.5 m inside the rear door) up to an F01 landing at v -2.64 .. -2.0. A dog-leg with the upper landings would put a half-landing across the rear door; the straight run is the simplest arrangement that keeps the door clear, but the exterior does not reveal it.
+- **G -> F01 (estimate):** dog-leg stair from G (0.02) up to a half-landing at z = 1.99 m against the rear wall serving the raised rear-wing door (whose exterior stoop rises along the rear facade toward the pavilion), then returning up to the F01 corridor landing (3.99). Exact interior riser layout is an estimate (exterior LiDAR/photo measures the SE exterior stoop landing around 1.60-1.64 m; NW rear wing has the upper stair window in 2009 Street View but no exterior door/stoop in GIS, LiDAR or the 2026 BEP).
 
 ## Other rooms (estimate)
 
@@ -76,7 +77,9 @@ The 2019 rear Street View capture shows, in the outermost rear-wing bay of each 
 
 | Source | What it shows | Used for |
 | --- | --- | --- |
-| e-Archives pada 197 (1954) | Trustees' Room | Trustees' Room finishes, lighting, furniture arrangement |
+| e-Archives pada 179 (undated, ca. 1950s) | Trustees' Room corridor wall and table | wooden armchairs with low leather backs; continuous row of framed photos above panelling ledge |
+| e-Archives pada 196 (1942) | Trustees' Room toward SE end wall | centred double door with fluted pilasters and corniced overdoor; three uplighter-bowl pendants on long axis |
+| e-Archives pada 197 (1954) | Trustees' Room toward NW end wall | Trustees' Room finishes, panelling, furniture arrangement |
 | e-Archives puhistphot 515 (about 1948) | President's office, dark vertical panelling | President's office finishes |
 | e-Archives puhistphot 278 (1940) | Elliott's office, dark wood bookshelves | built-in bookcases |
 | e-Archives puhistphot 291 / 292 (1944) | an office: light plaster walls, dark stained door with architrave casing | office doors, casings, wall colour |
@@ -90,7 +93,7 @@ All e-Archives images are analysis-only (rights not cleared) and stay in the cac
 
 ## Split-research interior evidence additions (2026-12-07, after r01 handover)
 
-Note: the sections above preserve the `r01` as-built model description unchanged. The archival and official-document findings below record newly acquired interior evidence for future revisions and reviews.
+Note: the sections above reflect the `r02` modelled layout (incorporating the `r02` estimates for the Trustees' Room, `F02` corridor portraits, `F01` Hovde plaque, and `G -> F01` dog-leg stair with `1.99 m` half-landing). The archival and official-document findings below record the full primary-source interior evidence gathered during split research.
 
 ### Room directory, floor assignments, and layout constraints (`purdue:oep_hovd_bep_2026`, `purdue:campus_db_132`, `earchives:bot/*`)
 

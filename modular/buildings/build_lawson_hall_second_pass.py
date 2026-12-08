@@ -113,6 +113,66 @@ REP["new_objects"] = sorted(o.name for o in made)
 # ------------------------------------------------------------------ protrusion / opening audit of kept interior objects
 P3.interior_audit(ctx, interior, REP)
 
+# r03: trim the two kept first-pass floor slabs where they show on the exterior (brief 1.6 exterior-defect fix, logged).
+# Probe evidence (r02 asset, tools/lwsn_probe_rays.py): Floor_2 sticks out of the north wall to y 42.268 over the
+# north areaway (x -3.0..0.96; the "grey plates" in c_north) and Floor_3 (top 10.0, normals inverted) z-fights with
+# the SE terrace paving at 10.0 (the black patch in the roof view). Split along vertical planes, drop the faces
+# whose centre lies in the cut region, close the cut with side quads, recompute normals. World space, bmesh only.
+import bmesh
+from mathutils import Vector
+
+def _pip(p, poly):
+    x, y = p; c = False; n = len(poly)
+    for i in range(n):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            c = not c
+    return c
+
+def cut_slab(o, planes, drop, label):
+    if o.data.users > 1:
+        o.data = o.data.copy()
+    me = o.data; mw = o.matrix_world.copy()
+    bm = bmesh.new(); bm.from_mesh(me); bm.transform(mw)
+    nv0, nf0 = len(bm.verts), len(bm.faces)
+    for co, no in planes:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5,
+                               plane_co=Vector(co), plane_no=Vector(no))
+    dead = [f for f in bm.faces if drop(f.calc_center_median())]
+    bmesh.ops.delete(bm, geom=dead, context="FACES")
+    zs = [v.co.z for v in bm.verts]; zt, zb = max(zs), min(zs)
+    bnd = [e for e in bm.edges if len(e.link_faces) == 1]
+    top = [e for e in bnd if all(abs(v.co.z - zt) < 1e-3 for v in e.verts)]
+    bot = [e for e in bnd if all(abs(v.co.z - zb) < 1e-3 for v in e.verts)]
+    made = 0
+    for e in top:
+        a, b = e.verts
+        for eb in bot:
+            c, d = eb.verts
+            m1 = (c.co.xy - a.co.xy).length < 1e-3 and (d.co.xy - b.co.xy).length < 1e-3
+            m2 = (d.co.xy - a.co.xy).length < 1e-3 and (c.co.xy - b.co.xy).length < 1e-3
+            if m1 or m2:
+                a2, b2 = (c, d) if m1 else (d, c)
+                bm.faces.new((a, b, b2, a2)); made += 1
+                break
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    nm = sum(1 for e in bm.edges if len(e.link_faces) != 2)
+    bm.transform(mw.inverted()); bm.to_mesh(me); me.update(); bm.free()
+    REP["slab_cuts"].append({"name": o.name, "cut": label, "verts": [nv0, len(me.vertices)], "faces": [nf0, len(me.polygons)],
+                             "deleted_faces": len(dead), "side_quads": made, "non_manifold_edges_after": nm,
+                             "z": [round(zb, 3), round(zt, 3)]})
+
+REP["slab_cuts"] = []
+T2, T3 = P1.T2, P1.T3
+TERR = [(T3[0], -50.0), (20.0, -50.0), (20.0, T2[1]), T2, T3]          # terrace quadrant minus the tower triangle
+dn = Vector((T2[1] - T3[1], -(T2[0] - T3[0]), 0.0)).normalized()
+for nm_ in ("LWSN_R8_Floor_2_GIS_Outline_Slab", "LWSN_R8_Floor_3_GIS_Outline_Slab"):
+    cut_slab(bpy.data.objects[nm_], [((0.0, 40.45, 0.0), (0.0, 1.0, 0.0))], lambda c: c.y > 40.45,
+             "y > 40.45 (inside the 0.40 north wall; removes the areaway overhang)")
+cut_slab(bpy.data.objects["LWSN_R8_Floor_3_GIS_Outline_Slab"],
+         [((T3[0], 0.0, 0.0), (1.0, 0.0, 0.0)), ((0.0, T2[1], 0.0), (0.0, 1.0, 0.0)), ((T3[0], T3[1], 0.0), tuple(dn))],
+         lambda c: _pip((c.x, c.y), TERR), "SE terrace polygon T4-T3-T2-T1 (open-air terrace over the pavilion)")
+
 # below-grade check, measured exactly as sp_render measures (evaluated depsgraph; MESH, CURVE and FONT; hidden
 # objects included): sp_render puts its ground plane at the collection's lowest point, so anything below grade
 # makes the site apron read as a raised slab. Kept interior objects are raised (logged, brief 1.6); builder
@@ -128,6 +188,24 @@ def depth(o):
         o = o.parent; d += 1
     return d
 
+# r03: Blender keeps an object's world matrix only at runtime; an object excluded from the depsgraph (hide_viewport)
+# reopens with an identity matrix, so the 4 audit-hidden furniture pieces measured z -0.345 on a fresh open (probe
+# r02). Keep every object viewport-evaluated; render hiding (hide_render) is unchanged. Logged.
+REP["viewport_unhidden"] = []
+for o in coll.all_objects:
+    if o.hide_viewport:
+        o.hide_viewport = False
+        REP["viewport_unhidden"].append({"name": o.name, "hide_render": bool(o.hide_render)})
+# r03: two scene lights outside the asset collection (LWSN_Sun 4.2, LWSN_Sky_Fill 1.2, inherited from the base file)
+# stayed on in every sp_render view on top of the standard rig (review_r01 finding 12). They are not asset objects;
+# remove them so renders use only the harness lighting. Lights inside Asset_lawson_hall are kept. Logged.
+_inside = set(coll.all_objects)
+REP["removed_scene_lights"] = []
+for o in list(bpy.data.objects):
+    if o.type == "LIGHT" and o not in _inside:
+        REP["removed_scene_lights"].append({"name": o.name, "type": o.data.type,
+                                            "energy": getattr(o.data, "energy", None)})
+        bpy.data.objects.remove(o, do_unlink=True)
 bpy.context.view_layer.update()
 REP["raised_below_grade"] = []
 for o in sorted((o for o in interior if o.type in ("MESH", "CURVE", "FONT")), key=lambda o: (depth(o), o.name)):

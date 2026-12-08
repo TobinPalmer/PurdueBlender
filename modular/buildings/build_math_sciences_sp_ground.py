@@ -1,8 +1,9 @@
 # Math Sciences second pass (r02) - ground storey: canopies, open breezeway, south core, north lobby, NW vestibule,
 # neck. Exec'd by the main builder after the tower file (uses its constants). Evidence: PURDUE_EVENTS_EAST (E side:
-# deep canopy fascia with V-notches, open breezeway y -21.46..-4.59 with columns and soffit downlights, white walls
-# with punched silver doors), PURDUE_ALUMNUS_2019 + OEP_MATH (breezeway), GIS FID 227 (W canopy edge),
-# FLICKR_4062109632 (W side), RCAC2024_NEWS (NW vestibule).
+# deep canopy fascia with V-notches, open breezeway with columns and soffit downlights, white walls with punched
+# silver doors), PURDUE_ALUMNUS_2019 + OEP_MATH (breezeway), GIS FID 227 (W canopy edge), FLICKR_4062109632 (W side),
+# RCAC2024_NEWS (NW vestibule). RESEARCH ANSWER 9 (research 197de67e): 3 x 4 column grid, breezeway open north to
+# y 6.87 except the recessed east lobby wing, door sets on x 13.30, precast NW vestibule S wall.
 import hashlib as _hl
 
 
@@ -65,60 +66,80 @@ def punched_door(F, mb, uc, w, z_door=2.20, z_top=2.75):
 def build_ground():
     g, bz = MB("Ground"), MB("Breezeway")
     W = M["white"]
-    BY0, BY1 = -21.46, -4.59              # open breezeway
-    LY0, LY1, LXW, LXE = -4.59, 7.2, -4.30, 16.10  # north lobby (walls set back from the face lines)
+    # RA9: open breezeway from the south core (y -21.46) north to the full-width north end core (y 6.87..13.35), except
+    # the recessed east lobby wing x 9.80..13.30, y -2.45..6.87. This replaces the r02-draft lobby (S wall y -4.59,
+    # walls x -4.30 / 15.80), which the PURDUE_EVENTS_EAST rays and PURDUE_ALUMNUS_2019 contradict.
+    BY0, BN = -21.46, 6.87
+    LWX0, LWX1, LWY0 = 9.80, 13.30, -2.45
+    ZS = 3.60  # RA7: breezeway soffit / canopy underside 3.55-3.60 (EVENTS calibrated); canopy roof 4.35 = BELT0
     # --- west canopy (GIS edge with V-notches) + flush fascia band north of the half notch ---
     edge = [(-7.136, -21.46), (-7.052, -17.79), (-5.982, -17.143), (-5.917, -16.564), (-7.07, -15.733),
             (-7.087, -11.789), (-5.922, -11.056), (-5.905, -10.419), (-7.013, -9.701), (-7.026, -5.638),
             (-5.852, -4.915), (-5.851, -4.351), (-7.019, -3.458), (-6.927, 0.437), (-5.81, 1.127),
             (-5.794, 1.785), (-6.974, 2.567), (-6.949, 6.524), (-5.814, 7.217)]
-    g.prism(W, _ccw(edge + [(SZ_W, 7.217), (SZ_W, BY0)]), 2.95, 4.40)
-    g.box(W, SZ_W - 0.25, SZ_W, 7.217, SZ_N, 2.95, 4.40, skip=("-y", "+x"))
+    g.prism(W, _ccw(edge + [(SZ_W, 7.217), (SZ_W, BY0)]), ZS, BELT0)
+    g.box(W, SZ_W - 0.25, SZ_W, 7.217, SZ_N, ZS, BELT0, skip=("-y", "+x"))
     # --- east canopy: deep fascia with V-notches at the piers (PURDUE_EVENTS_EAST) ---
     XO, XI, XN = 18.55, 17.85, 17.60
     e = [(XN, SZ_S), (XN, -21.475), (XO, -20.525)]
     for c in (-16.85, -10.74, -4.63, 1.46):
         e += [(XO, c - 0.90), (XI, c - 0.29), (XI, c + 0.29), (XO, c + 0.90)]
     e += [(XO, 6.395), (XN, 7.345), (XN, SZ_N)]
-    g.prism(W, _ccw(e + [(SZ_E, SZ_N), (SZ_E, SZ_S)]), 2.95, 4.40)
+    g.prism(W, _ccw(e + [(SZ_E, SZ_N), (SZ_E, SZ_S)]), ZS, BELT0)
     # --- open breezeway: soffit with downlights, columns with joint rings, paving ---
-    bz.hrect(M["soffit"], SZ_W, SZ_E, BY0, BY1, 2.95, up=False)
+    for (x0, x1, y0, y1) in ((SZ_W, SZ_E, BY0, LWY0), (SZ_W, LWX0, LWY0, BN), (LWX1, SZ_E, LWY0, BN)):
+        bz.hrect(M["soffit"], x0, x1, y0, y1, ZS, up=False)
+        bz.hrect(M["paving"], x0, x1, y0, y1, 0.004)
+    # columns (RA9: BOT2022_EXB 600-DPI plan, RCAC2024_NEWS G plan, PURDUE_EVENTS_EAST P1..P9 with the review_r01
+    # camera, PURDUE_ALUMNUS_2019, FLICKR_4062109632): 12 freestanding 0.86 m precast-clad columns on the 3 x 4 grid
+    # x -2.45 / 5.88 / 14.21 by y -16.85 / -10.74 / -4.63 / 1.46 (between the window pairs, on the canopy V-notches);
+    # no columns on the outer facade lines (the side zones and canopies cantilever)
+    cols = [(x, y) for y in (-16.85, -10.74, -4.63, 1.46) for x in (-2.45, 5.88, 14.21)]
+    CH = 0.43
     for x in (-3.78, 0.0, 3.0, 6.0, 9.0, 12.0, 15.60):
-        for y in (-20.0, -17.0, -14.0, -11.0, -8.0, -5.5):
-            disc(bz, M["downlight"], x, y, 2.945, 0.12)
-    cols = [(x, y) for y in (-19.90, -13.83, -7.74) for x in (-5.25, -2.30, 14.15, 17.05)]
-    cols += [(x, y) for y in (-1.66, 4.45) for x in (-5.25, 17.05)]
+        for y in (-20.0, -17.0, -14.0, -11.0, -8.0, -5.0, -2.0, 1.0, 4.0):
+            in_wing = LWX0 - 0.3 < x < LWX1 + 0.3 and y > LWY0 - 0.3
+            if not in_wing and all(abs(x - cx) > CH + 0.3 or abs(y - cy) > CH + 0.3 for cx, cy in cols):
+                disc(bz, M["downlight"], x, y, ZS - 0.005, 0.12)
     for x, y in cols:
-        bz.box(W, x - 0.29, x + 0.29, y - 0.29, y + 0.29, 0.0, 2.95, skip=("-z", "+z"))
-        for zr in (0.74, 1.475, 2.21):
-            bz.box(M["joint"], x - 0.293, x + 0.293, y - 0.293, y + 0.293, zr - 0.006, zr + 0.006, skip=("-z", "+z"))
-    bz.hrect(M["paving"], SZ_W, SZ_E, BY0, BY1, 0.004)
+        bz.box(W, x - CH, x + CH, y - CH, y + CH, 0.0, ZS, skip=("-z", "+z"))
+        for zr in (0.90, 1.80, 2.70):  # 3 panel joints (RA7)
+            bz.box(M["joint"], x - CH - 0.003, x + CH + 0.003, y - CH - 0.003, y + CH + 0.003, zr - 0.006, zr + 0.006,
+                   skip=("-z", "+z"))
     # --- south core (y -27.05..-21.46): white walls, punched door, curb; shallow interior behind the door ---
     Fn = Facade((SZ_E, BY0), (SZ_W, BY0))
-    Fn.wall(g, W, 0.0, Fn.L, 0.0, 2.95, [punched_door(Fn, g, SZ_E - 15.6, 1.9)])
-    Facade((SZ_E, SZ_S), (SZ_E, BY0)).rect(g, W, 0.0, BY0 - SZ_S, 0.0, 2.95)
+    Fn.wall(g, W, 0.0, Fn.L, 0.0, ZS, [punched_door(Fn, g, SZ_E - 15.6, 1.9)])
+    Facade((SZ_E, SZ_S), (SZ_E, BY0)).rect(g, W, 0.0, BY0 - SZ_S, 0.0, ZS)
     g.box(M["curb"], SZ_E, 17.75, SZ_S, BY0, 0.0, 0.55, skip=("-x", "-y", "-z"))
-    g.hrect(M["int_ceiling"], SZ_W, SZ_E, -24.0, BY0, 2.94, up=False)
+    g.hrect(M["int_ceiling"], SZ_W, SZ_E, -24.0, BY0, ZS - 0.01, up=False)
     g.hrect(M["terrazzo"], SZ_W, SZ_E, -24.0, BY0, 0.003)
-    Facade((SZ_E, -24.0), (SZ_W, -24.0)).rect(g, M["int_wall"], 0.0, SZ_E - SZ_W, 0.0, 2.94)
-    # --- north lobby (y -4.59..7.2): white walls with punched doors, end blocks, recess soffits ---
-    for F, uy in ((Facade((LXE, LY0), (LXE, LY1)), lambda y: y - LY0), (Facade((LXW, LY1), (LXW, LY0)), lambda y: LY1 - y)):
-        F.wall(g, W, 0.0, F.L, 0.0, 2.95, [punched_door(F, g, uy(-1.66), 1.9), punched_door(F, g, uy(4.45), 3.0)])
-    Facade((LXW, LY0), (LXE, LY0)).rect(g, W, 0.0, LXE - LXW, 0.0, 2.95)
-    Facade((SZ_E, LY1), (SZ_E, SZ_N)).rect(g, W, 0.0, SZ_N - LY1, 0.0, 2.95)
-    Facade((LXE, LY1), (SZ_E, LY1)).rect(g, W, 0.0, SZ_E - LXE, 0.0, 2.95)
-    Fw = Facade((SZ_W, SZ_N), (SZ_W, LY1))
-    Fw.wall(g, W, 0.0, Fw.L, 0.0, 2.95, [(1.45, 4.35, 0.0, 2.90)])  # opening into the NW vestibule
-    Facade((SZ_W, LY1), (LXW, LY1)).rect(g, W, 0.0, LXW - SZ_W, 0.0, 2.95)
-    g.hrect(M["soffit"], LXE, SZ_E, LY0, LY1, 2.95, up=False)
-    g.hrect(M["soffit"], SZ_W, LXW, LY0, LY1, 2.95, up=False)
-    for (x0, x1, y0, y1) in ((LXW, LXE, LY0, LY1), (SZ_W, SZ_E, LY1, SZ_N)):
-        g.hrect(M["int_ceiling"], x0, x1, y0, y1, 2.94, up=False)
+    Facade((SZ_E, -24.0), (SZ_W, -24.0)).rect(g, M["int_wall"], 0.0, SZ_E - SZ_W, 0.0, ZS - 0.01)
+    # --- north end core (y 6.87..13.35, full width) and recessed east lobby wing (RA9): white precast walls ---
+    # E lobby wall x 13.30 (0.91 m west of column (14.21, 1.46)); door sets (RA9, PURDUE_EVENTS_EAST, camera bias
+    # removed): y -1.95..-0.35 (1.60 m) and y 3.95..6.15 (2.20 m incl. sidelites), height 2.55
+    Fl = Facade((LWX1, LWY0), (LWX1, BN))
+    Fl.wall(g, W, 0.0, Fl.L, 0.0, ZS, [punched_door(Fl, g, -1.15 - LWY0, 1.60, z_door=2.13, z_top=2.55),
+                                        punched_door(Fl, g, 5.05 - LWY0, 2.20, z_door=2.13, z_top=2.55)])
+    Facade((LWX0, LWY0), (LWX1, LWY0)).rect(g, W, 0.0, LWX1 - LWX0, 0.0, ZS)  # wing S wall (corner at EVENTS u 738)
+    Facade((LWX0, BN), (LWX0, LWY0)).rect(g, W, 0.0, BN - LWY0, 0.0, ZS)  # wing W wall: no photo, solid (ESTIMATE)
+    Facade((SZ_W, BN), (LWX0, BN)).rect(g, W, 0.0, LWX0 - SZ_W, 0.0, ZS)  # north core S wall, W and centre
+    Facade((LWX1, BN), (SZ_E, BN)).rect(g, W, 0.0, SZ_E - LWX1, 0.0, ZS)  # north core S wall, E return
+    Facade((SZ_E, BN), (SZ_E, SZ_N)).rect(g, W, 0.0, SZ_N - BN, 0.0, ZS)  # E face north of the lobby (RA8)
+    Fw = Facade((SZ_W, SZ_N), (SZ_W, BN))  # W face: solid y 11.9..13.35 and 6.87..9.0, NW vestibule opening between
+    Fw.rect(g, W, 0.0, SZ_N - 11.9, 0.0, ZS)
+    Fw.rect(g, W, SZ_N - 11.9, SZ_N - 9.0, 3.05, ZS)  # RA8 (b): vestibule fascia line 3.05-3.60 under the canopy soffit
+    Fw.rect(g, W, SZ_N - 9.0, Fw.L, 0.0, ZS)
+    for (x0, x1, y0, y1) in ((LWX0, LWX1, LWY0, BN), (SZ_W, SZ_E, BN, SZ_N)):
+        g.hrect(M["int_ceiling"], x0, x1, y0, y1, ZS - 0.01, up=False)
         g.hrect(M["terrazzo"], x0, x1, y0, y1, 0.003)
-    g.box(M["int_wall"], 3.0, 9.0, -2.0, 12.4, 0.0, 2.94, skip=("-z", "+z"))  # lobby core
-    for (x0, x1, y0, y1) in ((-7.15, SZ_W, BY0, 9.0), (-7.15, SZ_W, 11.9, SZ_N), (SZ_W, LXW, LY0, LY1),
-                             (SZ_E, 18.58, SZ_S, SZ_N), (LXE, SZ_E, LY0, LY1)):
+    g.box(M["int_wall"], 3.0, 9.0, 7.40, 12.4, 0.0, ZS - 0.01, skip=("-z", "+z"))  # north stair core block
+    for (x0, x1, y0, y1) in ((-7.15, SZ_W, BY0, 9.0), (-7.15, SZ_W, 11.9, SZ_N), (SZ_E, 18.58, SZ_S, SZ_N)):
         g.hrect(M["paving"], x0, x1, y0, y1, 0.004)
+    # RA8 (c) (PURDUE_EVENTS_EAST, calibrated): low backless precast bench in front of the E wall north of the lobby,
+    # y 9.6..13.8, x 17.9..18.5, seat slab 0.38-0.52 on two inset pedestals
+    g.box(W, 17.90, 18.50, 9.60, 13.80, 0.38, 0.52)
+    for yl in (10.30, 13.10):
+        g.box(W, 18.02, 18.38, yl - 0.20, yl + 0.20, 0.0, 0.38, skip=("-z", "+z"))
     # --- NW vestibule (RCAC2024_NEWS): white north wall with slot window and sconce, storefronts W and S ---
     nx0, nx1, ny0, ny1 = -10.75, SZ_W, 9.0, 11.9
     Fv = Facade((nx1, ny1), (nx0, ny1))
@@ -129,12 +150,14 @@ def build_ground():
     Fv.slab(g, M["frame"], 4.75, 4.95, 2.20, 2.45, -0.06, 0.01)
     Fw2 = Facade((nx0, ny1), (nx0, ny0))
     Fw2.rect(g, W, 0.0, 0.70, 0.0, 2.90)
-    storefront(Fw2, g, 0.70, Fw2.L, 0.0, 2.90, pitch=1.10, transom=2.20, doors=(1.80,))
+    # the W storefront stops 0.05 m short of the S wall, so no rail end face lies in the S wall plane (coincident faces
+    # render black); a white sliver closes the corner
+    storefront(Fw2, g, 0.70, Fw2.L - 0.05, 0.0, 2.90, pitch=1.10, transom=2.20, doors=(1.80,))
+    Fw2.rect(g, W, Fw2.L - 0.05, Fw2.L, 0.0, 2.90)
+    Fw2.rect(g, W, 0.0, Fw2.L, 2.90, 3.10)
+    # RA9 (PURDUE_ALUMNUS_2019): the vestibule S wall (y 9.0) is smooth precast, not a storefront as in the r02 draft
     Fs2 = Facade((nx0, ny0), (nx1, ny0))
-    # starts 0.04 m in: the W storefront's corner mullion closes the corner (no coincident rail ends / glass)
-    storefront(Fs2, g, 0.04, Fs2.L, 0.0, 2.90, pitch=1.30, ends=(False, True))
-    for F in (Fw2, Fs2):
-        F.rect(g, W, 0.0, F.L, 2.90, 3.10)
+    Fs2.rect(g, W, 0.0, Fs2.L, 0.0, 3.10)
     g.box(W, -10.80, nx1, 8.95, 11.95, 3.10, 3.65, skip=("+x",), mats={"+z": M["membrane_light"]})
     band(g, M["metal_dark"], [(nx1, 11.95), (-10.80, 11.95), (-10.80, 8.95), (nx1, 8.95)], 3.65, 3.70, 0.01,
          inn=0.08, closed=False, inner_z0=3.65)

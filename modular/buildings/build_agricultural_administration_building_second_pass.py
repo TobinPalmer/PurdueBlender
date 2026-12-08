@@ -8,6 +8,9 @@ Dimensions: research/second_pass/buildings/agricultural_administration_building/
 LiDAR roof planes, elevation heights, window families) plus modeler measurements on S07/S08/S09 recorded in
 audit/agricultural_administration_building/second_pass/change_log.md.  Exterior-only mode (brief 1.6): no interior.
 The z=0 outline of AGAD_GIS_outline_primary_shell is the exact 24-vertex GIS ring (no footprint change).
+Vertical datum: research answer 2 (52e50fce): water table 2.70-3.02, F1 3.36-6.68, F2 8.50-11.50, capitals
+11.88-12.48, architrave 12.48-12.90 (= GIS F03 slab), brick frieze 12.90-13.78, modillion cornice 13.78-14.66.
+North centre (E05 bay N6): photo composition (S03/S04/S05/S09, hires_pb_120) at true vertical scale.
 """
 import math
 import os
@@ -24,7 +27,7 @@ import sp_kit as K  # noqa: E402
 
 BID = 'agricultural_administration_building'
 BLEND = os.path.join(REPO, 'modular', 'buildings', BID + '.blend')
-REV = 'r01'
+REV = 'r02'
 
 # ----------------------------------------------------------------------------------------------
 # GIS ring (local metres, clockwise), dossier section 2 / cache refs ring_local_xy.json
@@ -41,13 +44,15 @@ P2 = [RING[i] for i in P2_IDX]
 # ----------------------------------------------------------------------------------------------
 # Heights (dossier 3.x; z=0 local grade)
 # ----------------------------------------------------------------------------------------------
-Z_BASE = 2.65            # top of limestone ashlar base
+Z_BASE = 2.70            # top of limestone ashlar base = water-table bottom (research answer 2: 2.70-3.02)
 BRICK_D = -0.08          # brick plane relative to GIS line (base is 0.08 proud)
-F1_SILL, F1_HEAD = 3.35, 6.42
-F2_SILL, F2_HEAD = 8.15, 11.22
-CAP0, CAP1 = 11.20, 11.65
-ARC0, ARC1 = 11.65, 12.10
-COR0, EAVE = 13.85, 14.66
+F1_SILL, F1_HEAD = 3.36, 6.68      # research answer 2 (S03/S06/S09, +-0.05)
+F2_SILL, F2_HEAD = 8.50, 11.50     # lug sills 8.26-8.50; F2 keystones run up to ARC0
+STAIR_HEAD = 11.65                 # E2/W2 stair-window crown (S08)
+CAP0, CAP1 = 11.88, 12.48          # giant pilaster capitals
+ARC0, ARC1 = 12.48, 12.90          # architrave (= GIS F03 slab 40.95 ft)
+COR0, EAVE = 13.78, 14.66          # brick frieze 12.90-13.78; modillion cornice 13.78-14.66 (LiDAR eave)
+MOD0, MOD1 = 13.84, 14.08          # modillion band: 0.24 m blocks, 0.30 wide @ 0.60
 B_SILL, B_SPRING, B_CROWN = 0.45, 1.65, 2.02
 PITCH = math.tan(math.radians(38.1))
 THETA = math.radians(1.5)  # building axes are rotated ~1.5 deg clockwise from local axes
@@ -232,14 +237,16 @@ def mat_glass(name):
     for nd in list(nt.nodes):
         nt.nodes.remove(nd)
     out = nt.nodes.new('ShaderNodeOutputMaterial')
+    # r02: lighter transmission (blinds behind the glass read, S07/S08) and a stronger blue-grey reflection
+    # (unobstructed panes read light in S03/S07/S08; sp_render's sky is dim, so IOR 2.1 read near-black)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
-    tr.inputs['Color'].default_value = (0.50, 0.55, 0.58, 1)
+    tr.inputs['Color'].default_value = (0.80, 0.84, 0.86, 1)
     gl = nt.nodes.new('ShaderNodeBsdfPrincipled')
-    gl.inputs['Base Color'].default_value = (0.92, 0.95, 0.98, 1)
+    gl.inputs['Base Color'].default_value = (0.80, 0.88, 0.95, 1)
     gl.inputs['Metallic'].default_value = 1.0
     gl.inputs['Roughness'].default_value = 0.04
     fr = nt.nodes.new('ShaderNodeFresnel')
-    fr.inputs['IOR'].default_value = 2.1
+    fr.inputs['IOR'].default_value = 3.0
     mx = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(fr.outputs['Fac'], mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1])
@@ -260,10 +267,12 @@ def mat_seam(name, rgb, pitch=0.42):
     sp = nt.nodes.new('ShaderNodeSeparateXYZ')
     dv = nt.nodes.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = pitch
     fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'
-    lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.075
+    # r02: seam band 0.075 -> 0.09 of the pitch and DARKER than the pan (x0.72, was x1.18): S09 shows the seams as
+    # dark lines ~19 px apart (= 0.45 m at the dossier's 42.4 px/m), i.e. the shadowed rib side reads, not a highlight
+    lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.09
     mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
     mixc.inputs[6].default_value = (*rgb, 1)
-    mixc.inputs[7].default_value = (*(c * 1.18 for c in rgb), 1)
+    mixc.inputs[7].default_value = (*(c * 0.72 for c in rgb), 1)
     bump = nt.nodes.new('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.6
     bump.inputs['Distance'].default_value = 0.03
@@ -284,7 +293,10 @@ def build_materials():
         'ashlar': K.mat_brick('AGAD_SP_Limestone_Ashlar', (0.50, 0.465, 0.39), mortar=(0.40, 0.37, 0.31),
                               var=0.05, brick_w=1.25, course=0.35, rough=0.82),
         'stone': K.mat_plain('AGAD_SP_Limestone_Trim', (0.53, 0.495, 0.415), 0.74),
-        'cornice': K.mat_plain('AGAD_SP_Limestone_Cornice', (0.50, 0.48, 0.43), 0.72),
+        'incise': K.mat_plain('AGAD_SP_Limestone_Incised', (0.17, 0.155, 0.13), 0.85),
+        # r02 re-freeze: painted galvanised sheet-metal cornice (research answer 3, dossier materials row:
+        # #9C9FA6-#A6AAB0, metallic ~0.20, roughness ~0.42); mid-range sRGB #A1A5AB -> linear below
+        'cornice': K.mat_plain('AGAD_SP_Cornice_Painted_Metal', (0.356, 0.376, 0.407), 0.42, 0.20),
         'brick': K.mat_brick('AGAD_SP_Brick_Russet', (0.14, 0.052, 0.038), mortar=(0.20, 0.185, 0.165),
                              var=0.24, brick_w=0.213, course=0.0675, rough=0.88),
         'brick_dark': K.mat_brick('AGAD_SP_Brick_Base_Panel', (0.072, 0.025, 0.020), mortar=(0.15, 0.14, 0.13),
@@ -295,7 +307,7 @@ def build_materials():
         'shade': K.mat_plain('AGAD_SP_Shade_Dark', (0.035, 0.035, 0.04), 0.9),
         'backing': K.mat_plain('AGAD_SP_Interior_Dark', (0.012, 0.012, 0.013), 0.95),
         'door': K.mat_plain('AGAD_SP_Bronze_Door', (0.028, 0.021, 0.015), 0.35, 0.6),
-        'roof': mat_seam('AGAD_SP_Roof_StandingSeam', (0.40, 0.125, 0.085)),
+        'roof': mat_seam('AGAD_SP_Roof_StandingSeam', (0.48, 0.15, 0.10)),   # r02: dossier sRGB #B86B58
         'membrane': K.mat_plain('AGAD_SP_Roof_Membrane', (0.065, 0.068, 0.072), 0.9),
         'rail': K.mat_plain('AGAD_SP_Aluminium_Rail', (0.70, 0.70, 0.72), 0.3, 0.85),
         'vent_white': K.mat_plain('AGAD_SP_Vent_White', (0.70, 0.70, 0.68), 0.5),
@@ -387,16 +399,24 @@ def glazing(F, uc, w, z0, zt, crown=None, cols=1, mull=0.16, rails=(), blinds=Tr
         box('frame', F, u0, u1, zr - hr / 2, zr + hr / 2, f0, f1 - 0.005)
     if not blinds:
         return
+    # r02: cream shades are common in S03/S07/S08 (upper sash shade at the meeting rail or part-way down,
+    # lower-sash blinds at varied heights, some full height); non-overlapping sheets per sash column
     rtop = max([zr for zr, _ in rails] + [z0])
+    up = rtop > z0 + 0.5
     for k in range(cols):
         su0 = u0 + k * (sw + mull)
+        a0, a1 = su0 + 0.02, su0 + sw - 0.02
         r = rnd()
-        if r < 0.30:
-            ztop = rtop - 0.05 if rtop > z0 + 0.5 else zt - 0.05
+        if r < 0.12:
+            sheet('blind', F, rp(a0, a1, z0 + 0.08, zt - 0.06), dblind)
+            continue
+        if up and r < 0.52:
+            zb = rtop + 0.04 if rnd() < 0.6 else zt - (0.35 + 0.45 * rnd()) * (zt - rtop)
+            sheet('blind', F, rp(a0, a1, zb, zt - 0.05), dblind)
+        if rnd() < 0.30:
+            ztop = rtop - 0.05 if up else zt - 0.05
             zb = ztop - (0.25 + 0.55 * rnd()) * (ztop - z0)
-            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, max(z0 + 0.08, zb), ztop), dblind)
-        elif r < 0.38:
-            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, z0 + 0.08, zt - 0.06), dblind)
+            sheet('blind', F, rp(a0, a1, max(z0 + 0.08, zb), ztop), dblind)
 
 
 def head_flat(F, uc, w, H, earl=0.72, earr=0.72, d0=-0.10, d1=-0.04):
@@ -411,25 +431,32 @@ def head_flat(F, uc, w, H, earl=0.72, earr=0.72, d0=-0.10, d1=-0.04):
 
 
 def head_arch(F, uc, w, zs, zc, earl=0.36, earr=0.36, top=ARC0, kw=0.42, d0=-0.10, d1=-0.04):
-    """F2 head (S03/S08 crops): segmental brick arch with stone springer ears and a keystone."""
+    """F2 head (S03/S08 crops): segmental brick arch with stone springer ears and a tall trapezoidal keystone
+    that butts against the architrave (research answer 2)."""
     for s, e in ((-1, earl), (1, earr)):
         e = max(0.08, e)
         j = uc + s * w / 2
         box('stone', F, j, j + s * e, zs - 0.24, zs + 0.42, d0, d1)
         zi = arch_z(uc, w / 2, zs, zc, j - s * 0.14) + 0.03
         box('stone', F, j - s * 0.14, j, zi, zs + 0.42, d0, d1)
-    box('stone', F, uc - kw / 2, uc + kw / 2, zc - 0.04, top, d0, d1 + 0.03)
+    kt = kw / 2 + 0.07
+    pex('stone', F, [(uc - kw / 2, zc - 0.04), (uc + kw / 2, zc - 0.04), (uc + kt, top), (uc - kt, top)],
+        d0, d1 + 0.03)
 
 
-def lug_sill(F, uc, w, z, ext=0.15, h=0.22):
-    box('stone', F, uc - w / 2 - ext, uc + w / 2 + ext, z - h, z, -0.10, 0.06)
+def lug_sill(F, uc, w, z, ext=0.15, h=0.24, ext2=None):
+    """F2 stone sill; ext/ext2 = projection past the jambs at the u-start / u-end side."""
+    e2 = ext if ext2 is None else ext2
+    box('stone', F, uc - w / 2 - ext, uc + w / 2 + e2, z - h, z, -0.10, 0.06)
 
 
-KIND = {'pair': (2, 0.16), 'npair': (2, 0.12), 'single': (1, 0.0)}
+KIND = {'pair': (2, 0.36), 'npair': (2, 0.12), 'single': (1, 0.0)}   # r02: pair centre strip 0.16 -> 0.36 (S07)
+MAIN_BW = 0.11                                                       # r02: outer sash frame 0.065 -> 0.11 (S07)
 
 
-def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick'):
-    """Main window: brick cut, glazing, head; floor 1 = flat crossette, floor 2 = segmental arch."""
+def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick', scap=0.25):
+    """Main window: brick cut, glazing, head; floor 1 = flat crossette, floor 2 = segmental arch.
+    scap: F2 sill projection cap (r02: 0.25 short lugs on the north faces, S03/S08; 0.72 on E10, S07)."""
     cols, mull = KIND[kind]
     h = zt - z0
     if floor == 2:
@@ -437,12 +464,14 @@ def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick'):
         zs = zt - rise
         cut(wall, F, opening_prof(uc, w, z0, zs, zt), -0.50)
         hs = zs - z0
-        glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)))
+        glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)),
+                bw=MAIN_BW)
         head_arch(F, uc, w, zs, zt, min(0.36, earl), min(0.36, earr))
-        lug_sill(F, uc, w, z0, ext=min(0.15, max(0.04, min(earl, earr) - 0.02)))
+        lug_sill(F, uc, w, z0, ext=max(0.04, min(scap, earl - 0.02)), ext2=max(0.04, min(scap, earr - 0.02)))
     else:
         cut(wall, F, rp(uc - w / 2, uc + w / 2, z0, zt), -0.50)
-        glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)))
+        glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)),
+                bw=MAIN_BW)
         head_flat(F, uc, w, zt, earl, earr)
 
 
@@ -482,8 +511,10 @@ def base_fill(RF, occ, explicit=(), lo=0.0, hi=None):
     for a, b, fl in items + [(hi, hi, 0)]:
         gap = a - prev_end
         if not (fl or prev_fl) and gap >= 0.9:
-            # 1.93 m standard panel, ~1.35 m on narrower piers (dossier 4.1), 0.14 m margins on the narrowest
-            base_panel(RF, (a + prev_end) / 2, min(1.93, max(gap - 1.14, min(1.35, gap - 0.28))))
+            # 1.93 m standard panel, ~1.35 m on narrower piers (dossier 4.1), 0.14 m margins on the narrowest.
+            # re-freeze: margin term 1.14 -> 0.92 so the wider (2.42) basement arches keep the r02 panel widths
+            # (research answer 3: do not rescale BASE_BRICK_PANEL)
+            base_panel(RF, (a + prev_end) / 2, min(1.93, max(gap - 0.92, min(1.35, gap - 0.28))))
         prev_end, prev_fl = b, fl
 
 
@@ -492,24 +523,30 @@ def volute(F, u, z, r=0.085, d0=0.03, d1=0.075, n=10):
         d0, d1)
 
 
-def pilaster(F, u0, u1, cs=False, ce=False, z0=F1_SILL, z1=CAP0):
-    """Giant brick pilaster (+0.09 proud of the brick field) with a two-step limestone capital.
+def pilaster(F, u0, u1, cs=False, ce=False, z0=F1_SILL, z1=CAP0, cap=True):
+    """Giant brick pilaster (+0.09 proud of the brick field) with a carved limestone capital CAP0-CAP1
+    (astragal, bell with corner volutes, abacus).  cap=False: plain brick pier up to the architrave.
     cs/ce: convex corner at the face start/end -> projecting layers wrap past the corner line."""
     a = -0.01 if cs else u0
     b = F.L + 0.01 if ce else u1
-    box('brick', F, a, b, z0, z1, -0.10, 0.01)
-    box('stone', F, -0.04 if cs else u0 - 0.02, F.L + 0.04 if ce else u1 + 0.02, CAP0, 11.45, -0.10, 0.04)
-    box('stone', F, -0.08 if cs else u0 - 0.06, F.L + 0.08 if ce else u1 + 0.06, 11.45, CAP1, -0.10, 0.08)
+    box('brick', F, a, b, z0, z1 if cap else ARC0, -0.10, 0.01)
+    if not cap:
+        return
+    zb, zm = CAP0 + 0.07, CAP0 + 0.40
+    box('stone', F, -0.02 if cs else u0 - 0.01, F.L + 0.02 if ce else u1 + 0.01, CAP0, zb, -0.10, 0.03)
+    box('stone', F, -0.04 if cs else u0 - 0.02, F.L + 0.04 if ce else u1 + 0.02, zb, zm, -0.10, 0.04)
+    box('stone', F, -0.08 if cs else u0 - 0.06, F.L + 0.08 if ce else u1 + 0.06, zm, CAP1, -0.10, 0.08)
     if u1 - u0 > 0.45:
-        for u in ((u0 + 0.10) if not cs else None, (u1 - 0.10) if not ce else None):
+        for u in ((u0 + 0.12) if not cs else None, (u1 - 0.12) if not ce else None):
             if u is not None:
-                volute(F, u, 11.33)
+                volute(F, u, zm - 0.12, r=0.105)
 
 
 # ----------------------------------------------------------------------------------------------
 # Facade layout table (dossier 4.2-4.6 + modeler photo measurements, change_log.md) and face builder
 # ----------------------------------------------------------------------------------------------
-WIDTH = {'pair': 2.59, 'npair': 1.60, 'single': 1.28}
+# r02: pair 2.59 -> 2.75 (S07 pixel scale); re-freeze: npair 1.60 -> 1.72, single 1.28 -> 1.38 (research answer 3)
+WIDTH = {'pair': 2.75, 'npair': 1.72, 'single': 1.38}
 CORNER_W = 1.45
 
 
@@ -561,22 +598,30 @@ def facade_specs():
     spec(1, 'x', corner=(True, True), pils=[(-27.515, 1.0), (-22.245, 1.0)],
          wins=[(x, P) for x in n1], bs=[(x, 'w') for x in n1])
     spec(2, 'y', rpils=[(0.0, pface(2).L - 0.12, True, False)], fill=False)
-    spec(3, 'x', pils=[(-11.96, 0.95)], wins=[(-13.95, P), (-9.97, P)], bs=[(-13.95, 'w'), (-9.97, 'w')])
+    # E03 / E07 hyphen bays: research answer 3 (S03 refit) windows -14.21/-9.71 and 5.58/9.98, pilasters 1.00
+    spec(3, 'x', pils=[(-11.96, 1.00)], wins=[(-14.21, P), (-9.71, P)], bs=[(-14.21, 'w'), (-9.71, 'w')])
     spec(4, 'y', rpils=[(0.04, pface(4).L, False, True)], fill=False)
-    spec(5, 'x', rpils=[(0.0, 0.95, True, False), (1.10, 2.05, False, False), (9.57, 10.52, False, False),
-                        (10.67, pface(5).L, False, True)],
+    # E05 (research answer 2, S03/S09): plain brick corner piers under the console pendants (c+-4.55..5.60),
+    # giant pilasters c+-(3.00..4.15) with capitals; the continuous frame c+-2.95 is built by north_centre()
+    L5 = pface(5).L
+    spec(5, 'x', rpils=[(0.0, NC_C - 4.55, True, False, False), (NC_C - 4.15, NC_C - 3.00, False, False),
+                        (NC_C + 3.00, NC_C + 4.15, False, False), (NC_C + 4.55, L5, False, True, False)],
          panels=[(('u', 1.02), 1.60), (('u', 10.60), 1.60)], occ=[(('u', 5.81), 3.76)])
     spec(6, 'y', rpils=[(0.0, pface(6).L - 0.06, True, False)], fill=False)
-    spec(7, 'x', pils=[(7.78, 0.95)], wins=[(5.80, P), (9.76, P)], bs=[(5.80, 'w'), (9.76, 'w')])
+    spec(7, 'x', pils=[(7.78, 1.00)], wins=[(5.58, P), (9.98, P)], bs=[(5.58, 'w'), (9.98, 'w')])
     spec(8, 'y', rpils=[(0.12, pface(8).L, False, True)], fill=False)
     n9 = (15.25, 20.50, 25.75)
     spec(9, 'x', corner=(True, True), pils=[(17.875, 1.0), (23.125, 1.0)],
          wins=[(x, P) for x in n9], bs=[(x, 'w') for x in n9])
-    e10 = (9.57, -0.83, -4.83, -8.82, -13.5, -18.0, -22.5)
+    # E10 (research answer 3, S07 walk-axis fit): E1 9.70 / E3 -0.98, portal pilasters + base panels 7.00 / 1.73,
+    # explicit narrow basement arches 8.91, 10.74 (E1) and -0.18, -2.01 (E3).  The E3/E4 pilaster stays centred
+    # between its windows (-2.83 -> -2.905) until research request 4 answers what it is.
+    e10 = (9.70, -0.98, -4.83, -8.82, -13.5, -18.0, -22.5)
     spec(10, 'y', corner=(True, True),
-         pils=[(6.95, 1.0), (1.80, 1.0), (-2.83, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
-         wins=[(y, P) for y in e10], bs=[(y, NN) for y in e10],
-         panels=[(12.6, 1.93), (6.95, 1.93), (1.80, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)])
+         pils=[(7.00, 1.0), (1.73, 1.0), (-2.905, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
+         wins=[(y, P) for y in e10],
+         bs=[(y, 'n') for y in (8.91, 10.74, -0.18, -2.01)] + [(y, NN) for y in e10[2:]],
+         panels=[(12.6, 1.93), (7.00, 1.93), (1.73, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)], f2sill=0.72)
     spec(11, 'x', corner=(True, True), pils=[(22.15, 1.0), (16.65, 1.0)],
          wins=[(x, P) for x in (24.9, 19.4, 13.9)], bs=[(19.4, 'w'), (13.9, 'w')], occ=[(25.35, 0.85)])
     e12 = (-21.8, -17.0, -12.2, -7.4)
@@ -605,9 +650,9 @@ def build_face(s):
         u = cv(c)
         pils.append((u - w / 2, u + w / 2, False, False))
     pils += list(s.get('rpils', []))
-    for a, b, cs, ce in pils:
-        pilaster(F, a, b, cs, ce)
-    pr = [(a, b) for a, b, _, _ in pils]
+    for p in pils:
+        pilaster(F, p[0], p[1], p[2], p[3], cap=p[4] if len(p) > 4 else True)
+    pr = [(p[0], p[1]) for p in pils]
     blk = [(cv(c) - hw, cv(c) + hw) for c, hw in s.get('blk', [])]
     for floor in (1, 2):
         lst = list(s.get('wins', [])) + list(s.get('w%d' % floor, []))
@@ -615,8 +660,8 @@ def build_face(s):
         spans = [(u - w / 2, u + w / 2) for u, w, _ in wins] + blk
         z0, zt = s.get('f%dz' % floor, (F1_SILL, F1_HEAD) if floor == 1 else (F2_SILL, F2_HEAD))
         for i, (u, w, k) in enumerate(wins):
-            el, er = ears(F, spans, pr, i, 0.72 if floor == 1 else 0.36)
-            window(F, u, w, k, z0, zt, floor, el, er)
+            el, er = ears(F, spans, pr, i, 0.72 if floor == 1 else 0.80)
+            window(F, u, w, k, z0, zt, floor, el, er, scap=s.get('f2sill', 0.25))
             box('stone', F, u - w / 2, u + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
     occ = []
     for c, code in s.get('bs', []):
@@ -624,7 +669,7 @@ def build_face(s):
         if code == 'nn':
             items = [(u - 0.89, 0.95, False), (u + 0.89, 0.95, False)]
         elif code == 'w':
-            items = [(u, 2.20, True)]
+            items = [(u, 2.42, True)]          # re-freeze: 2.20 -> 2.42 (research answer 3)
         else:
             items = [(u, 0.95, False)]
         for uc, w, wide in items:
@@ -663,15 +708,16 @@ def door_unit(F, uc, w, z0, zt, transom=None, dd=-0.25, leaves=2, fw=0.08, dback
         box('rail', F, a + 0.14, b - 0.14, z0 + 0.98, z0 + 1.03, f1, f1 + 0.05)
 
 
-def storefront(F, c, z0=0.05, zt=4.22, dd=-0.25):
-    """AGAD3 stacked-glass storefront (S07, research update 8800dc3b): sidelight-door-sidelight, 3 transom rows."""
+def storefront(F, c, z0=0.05, zt=4.44, dd=-0.25):
+    """AGAD3 stacked-glass storefront (S07, research update 8800dc3b): sidelight-door-sidelight, 3 transom rows.
+    re-freeze (research answer 3): head 4.22 -> 4.44, transom bars at 2.13 / 2.90 / 3.67."""
     hw = 1.14
     sheet('glass', F, rp(c - hw, c + hw, z0, zt), dd - 0.01)
     sheet('backing', F, rp(c - hw, c + hw, z0, zt), -0.47)
     f0, f1 = dd - 0.04, dd + 0.04
     for a, b in ((-1.14, -1.06), (-0.515, -0.435), (0.435, 0.515), (1.06, 1.14)):
         box('door', F, c + a, c + b, z0, zt, f0, f1)
-    for zc, h in ((z0 + 0.04, 0.08), (2.18, 0.08), (2.88, 0.07), (3.55, 0.07), (zt - 0.04, 0.08)):
+    for zc, h in ((z0 + 0.04, 0.08), (2.13, 0.08), (2.90, 0.07), (3.67, 0.07), (zt - 0.04, 0.08)):
         box('door', F, c - hw, c + hw, zc - h / 2, zc + h / 2, f0, f1)
     box('door', F, c - 0.435, c + 0.435, z0, z0 + 0.25, f0 + 0.01, f1 - 0.01)
     box('rail', F, c - 0.30, c + 0.30, 1.00, 1.05, f1, f1 + 0.05)
@@ -681,11 +727,14 @@ def storefront(F, c, z0=0.05, zt=4.22, dd=-0.25):
 
 
 def stair_window(F, c, z0, w=2.20):
-    """Stair-hall window (E2/W2): 2 x 7 lights under a segmental head, crossette sill surround (S07/S08)."""
-    zt = F2_HEAD
+    """Stair-hall window (E2/W2): 2 x 7 lights under a segmental head (crown STAIR_HEAD, keystone to the
+    architrave), crossette sill surround (S07/S08, research answer 2)."""
+    zt = STAIR_HEAD
     zs = zt - 0.085 * w
     cut('brick', F, opening_prof(c, w, z0, zs, zt), -0.50)
-    rails = [(z0 + o, h) for o, h in ((0.83, .05), (1.66, .05), (2.49, .10), (3.14, .05), (3.79, .05), (4.44, .065))]
+    hs = zs - z0
+    rails = [(z0 + f * hs, h) for f, h in ((0.163, .05), (0.326, .05), (0.489, .10), (0.617, .05), (0.744, .05),
+                                            (0.872, .065))]
     glazing(F, c, w, z0, zs, zt, 2, 0.14, rails=rails)
     head_arch(F, c, w, zs, zt, 0.36, 0.36)
     box('stone', F, c - 1.50, c + 1.50, z0 - 0.12, z0, -0.10, 0.06)
@@ -702,18 +751,19 @@ def east_portal():
     F = pface(10)
     c = F.uy(4.37)
     for wall in ('base', 'brick'):
-        cut(wall, F, rp(c - 1.16, c + 1.16, 0.05, 4.24), -0.50)
+        cut(wall, F, rp(c - 1.16, c + 1.16, 0.05, 4.46), -0.50)
     storefront(F, c)
     for s in (-1, 1):
         a, b = sorted((c + s * 1.14, c + s * 1.47))
-        box('stone', F, a, b, 0.0, 4.22, -0.30, 0.04)
-    # dossier E2 row: lintel 4.22-4.59, keystone to 4.90 (S07 east-entry photo)
-    box('stone', F, c - 1.47, c + 1.47, 4.22, 4.59, -0.30, 0.05)
-    box('stone', F, c - 0.25, c + 0.25, 4.25, 4.84, -0.10, 0.09)
+        box('stone', F, a, b, 0.0, 4.44, -0.30, 0.04)
+    # research answer 3 (S07 walk-axis fit): jambs 0.33 to 4.44, lintel 4.44-4.83, keystone 0.50 wide,
+    # body 4.47-5.10 + cap 5.10-5.16 (was lintel 4.22-4.59, keystone to 4.90)
+    box('stone', F, c - 1.47, c + 1.47, 4.44, 4.83, -0.30, 0.05)
+    box('stone', F, c - 0.25, c + 0.25, 4.47, 5.10, -0.10, 0.09)
     for du in (-0.13, 0.0, 0.13):
-        box('stone', F, c + du - 0.035, c + du + 0.035, 4.32, 4.80, 0.09, 0.115)
-    box('stone', F, c - 0.31, c + 0.31, 4.84, 4.90, -0.10, 0.12)
-    stair_window(F, c, 5.94)
+        box('stone', F, c + du - 0.035, c + du + 0.035, 4.54, 5.06, 0.09, 0.115)
+    box('stone', F, c - 0.31, c + 0.31, 5.10, 5.16, -0.10, 0.12)
+    stair_window(F, c, 6.26)                  # sill 5.94 -> 6.26 (research answer 3); crown stays STAIR_HEAD
 
 
 def west_entrance():
@@ -740,93 +790,210 @@ def se_door():
     for s in (-1, 1):
         a, b = sorted((c + s * 0.575, c + s * 0.825))
         box('stone', F, a, b, 0.0, 2.60, -0.25, 0.05)
-    box('stone', F, c - 0.85, c + 0.85, 2.60, 2.95, -0.25, 0.06)
+    box('stone', F, c - 0.85, c + 0.85, 2.60, 3.02, -0.25, 0.06)
+
+
+# ----------------------------------------------------------------------------------------------
+# North centre (E05 bay N6), photo composition: S03 / S04 / S05 / S09 + archival hires_pb_120
+# (crops in audit/.../second_pass/r01/evidence).  Heights and widths confirmed by research answer 2
+# (52e50fce; S03 21.18 px/m, S09 42.38 px/m) at true vertical scale with the 12.48 architrave datum.
+# ----------------------------------------------------------------------------------------------
+NC_C = 5.807
+NC_LAND = 1.67          # 7-riser landing (research answer 2)
+
+
+def inscription(F, text, uc, zc, h, wmax, d0, d1, key='incise'):
+    """Blender built-in font text converted to a mesh in the facade plane: cap height h, width <= wmax.
+    Text x runs against +u: u grows to the viewer's left on an outward-facing wall, so this reads correctly."""
+    cu = bpy.data.curves.new('AGAD_tmp_text', 'FONT')
+    cu.body = text
+    cu.align_x = 'CENTER'
+    cu.resolution_u = 3
+    cu.extrude = 0.5
+    ob = bpy.data.objects.new('AGAD_tmp_text', cu)
+    bpy.context.scene.collection.objects.link(ob)
+    try:
+        bpy.context.view_layer.update()
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    finally:
+        bpy.data.objects.remove(ob, do_unlink=True)
+        bpy.data.curves.remove(cu)
+        for f in [f for f in bpy.data.fonts if f.users == 0]:
+            bpy.data.fonts.remove(f)
+    if len(me.vertices) == 0:
+        bpy.data.meshes.remove(me)
+        print('AGAD WARNING: inscription produced no geometry:', text)
+        return False
+    xs = [v.co.x for v in me.vertices]
+    ys = [v.co.y for v in me.vertices]
+    k = h / max(1e-6, max(ys) - min(ys))
+    kx = min(k, wmax / max(1e-6, max(xs) - min(xs)))
+    xm, ym = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    for v in me.vertices:
+        x, y, z = v.co
+        v.co = F.p(uc - (x - xm) * kx, d0 + (z + 0.5) * (d1 - d0), zc + (y - ym) * k)
+    bmk(key).from_mesh(me)
+    bpy.data.meshes.remove(me)
+    return True
 
 
 def north_centre():
-    """E05 bay N6: 1908 columned limestone portal with segmental pediment, 8-riser stair with cheek walls and
-    aluminium rails, and the 3-light arched stair-hall window above (dossier 4.2, S03/S09 measurements)."""
+    """E05 bay N6 (research answer 2): one continuous limestone frame (outer c+-2.95, panelled 0.65 m jambs) from
+    the landing to a segmental arch whose keystone touches the architrave.  Inside it: sidelight | Tuscan column |
+    double door with 4-light transom | column | sidelight, an impost entablature 4.98-5.71, a segmental archivolt
+    to 6.63 over the tympanum (ERECTED / A.D. 1908. and a carved cartouche), a brick spandrel, a sill band on two
+    corbels under the mullions and the 4.60 x 4.30 m window (3 lights x 4 rows + dark arch head).  7-riser stair
+    to the 1.67 landing with stepped cheek blocks (rear block higher) and three aluminium rails; console pendants
+    with paired scroll brackets on the plain corner piers (S03, S04, S05, S09, hires_pb_120)."""
     F = pface(5)
-    c = 5.807
-    for wall in ('base', 'brick'):
-        cut(wall, F, rp(c - 0.955, c + 0.955, 1.80, 5.01), -0.50)
-    door_unit(F, c, 1.85, 1.86, 4.99, transom=4.04, leaves=2)
-    box('door', F, c - 0.035, c + 0.035, 4.04, 4.99, -0.285, -0.215)
-    box('door', F, c - 0.925, c + 0.925, 4.49, 4.55, -0.285, -0.215)
-    fd0, fd1 = -0.08, 0.20
-    for s in (-1, 1):
-        def bx(p, q, z0, z1, d0=fd0, d1=fd1):
-            a, b = sorted((c + s * p, c + s * q))
-            box('stone', F, a, b, z0, z1, d0, d1)
-        bx(0.925, 1.00, 1.84, 5.03, -0.30, fd1)
-        bx(1.00, 1.075, 1.84, 5.15)
-        bx(1.075, 1.495, 1.84, 3.15)
-        bx(1.075, 1.495, 5.00, 5.15)
-        bx(1.495, 2.70, 1.84, 5.15)
-        a, b = sorted((c + s * 1.075, c + s * 1.495))
-        sheet('glass', F, rp(a, b, 3.15, 5.00), 0.02)
-        sheet('backing', F, rp(a, b, 3.15, 5.00), -0.06)
-        for zz in (3.15, 4.04, 5.00):
-            box('door', F, a, b, zz - 0.03, zz + 0.03, 0.0, 0.05)
-        box('door', F, a, a + 0.05, 3.15, 5.00, 0.0, 0.05)
-        box('door', F, b - 0.05, b, 3.15, 5.00, 0.0, 0.05)
-        u = c + s * 2.55
-        x, y, _ = F.p(u, 0.40, 0.0)
-        box('stone', F, u - 0.29, u + 0.29, 1.85, 2.45, 0.13, 0.67)
-        box('stone', F, u - 0.26, u + 0.26, 2.45, 2.55, 0.14, 0.66)
-        cyl('stone', x, y, 0.19, 2.55, 4.95, 20)
-        cyl('stone', x, y, 0.23, 4.95, 5.03, 20)
-        box('stone', F, u - 0.27, u + 0.27, 5.03, 5.15, 0.13, 0.67)
-        a, b = sorted((c + s * 2.30, c + s * 2.85))
-        box('stone', F, a, b, 0.0, 1.85, -0.08, 1.20)
-        box('stone', F, a, b, 0.0, 1.15, 1.20, 2.20)
-    box('stone', F, c - 1.00, c + 1.00, 4.99, 5.15, -0.30, fd1)
-    # entablature and segmental pediment with tympanum and scroll keystone
-    box('stone', F, c - 2.95, c + 2.95, 5.15, 5.33, -0.08, 0.62)
-    box('stone', F, c - 2.95, c + 2.95, 5.33, 5.43, -0.08, 0.58)
-    box('stone', F, c - 3.05, c + 3.05, 5.43, 5.55, -0.08, 0.72)
-    pex('stone', F, seg_ring(c, 2.50, 2.80, 5.55, 6.62, 6.85, 16), -0.08, 0.62)
-    pex('stone', F, seg_pts(c, 2.50, 5.55, 6.62, 16), -0.08, 0.25)
-    pex('stone', F, [(c - 0.15, 6.32), (c + 0.15, 6.32), (c + 0.22, 6.98), (c - 0.22, 6.98)], -0.08, 0.68)
-    # stair: 8 risers x 0.23, 7 treads x 0.28 from d=2.20 back to the landing (1.84) in the door recess
-    prof = [(-0.30, 0.0), (2.20, 0.0)]
-    for k in range(8):
-        d = 2.20 - 0.28 * k
-        prof.append((d, 0.23 * (k + 1)))
-        if k < 7:
-            prof.append((d - 0.28, 0.23 * (k + 1)))
-    prof.append((-0.30, 1.84))
-    K.bm_profile_extrude(bmk('stone'), F.a, F.n, F.t, prof, c - 2.30, c + 2.30)
-    slope = 1.61 / 1.96
+    c, L = NC_C, NC_LAND
+    DT, TR, SB = 4.98, 3.80, 3.30                      # door top, transom bar, sidelight glass bottom
+    LT, IT, SP = 5.23, 5.59, 5.71                      # lintel top, impost-block top, archivolt springing
+    HCI, HCO = 6.33, 6.63                              # archivolt inner / outer crown
+    SL0, SL1 = 7.20, 7.65                              # window sill band
+    WSI, WCI = 11.37, 11.95                            # window springing / inner crown (frame inner arc)
+    WSO, WCO = 11.56, 12.35                            # frame outer arc springing / crown
+    FI, FO = 2.30, 2.95                                # frame inner / outer half-width
+    FD0, FD1 = -0.32, 0.16                             # frame depth (the back fills the opening reveals)
+    MU = FI / 3.0                                      # mullions of the three equal lights (c+-0.767)
 
-    def rail_z(d):
-        return 0.23 + (2.20 - d) * slope + 0.90
-    for du in (-1.6, 0.0, 1.6):
-        u = c + du
-        beam('rail', F.p(u, 2.10, rail_z(2.10)), F.p(u, 0.30, rail_z(0.30)), 0.05)
-        for dp, zb in ((2.10, 0.23), (1.17, 0.92), (0.30, 1.61)):
-            beam('rail', F.p(u, dp, zb), F.p(u, dp, rail_z(dp) + 0.02), 0.045)
-    # second-floor arched stair-hall window: 3 lights x 4 tiers + arched head (S03/S09)
-    w, z0, zs, zc = 3.85, 7.45, 10.30, 11.45
-    cut('brick', F, opening_prof(c, w, z0, zs, zc), -0.50)
-    glazing(F, c, w, z0, zs, zc, 3, 0.14, rails=((8.16, .05), (8.875, .05), (9.59, .05), (10.30, .065)))
-    pex('stone', F, seg_ring(c, 1.925, 2.225, zs, zc, 11.75, 16), -0.10, -0.02)
+    def sym(key, p, q, z0, z1, d0, d1):
+        for s in (-1, 1):
+            a, b = sorted((c + s * p, c + s * q))
+            box(key, F, a, b, z0, z1, d0, d1)
+
+    # openings: door (base + brick), sidelights, window
+    for wall in ('base', 'brick'):
+        cut(wall, F, rp(c - 1.235, c + 1.235, L - 0.05, DT), -0.50)
     for s in (-1, 1):
-        a, b = sorted((c + s * 1.925, c + s * 2.225))
-        box('stone', F, a, b, z0, zs, -0.10, -0.02)
-        a, b = sorted((c + s * 2.225, c + s * 2.40))
-        box('stone', F, a, b, zs - 0.32, zs + 0.02, -0.10, -0.02)
-    pex('stone', F, [(c - 0.28, 11.10), (c + 0.28, 11.10), (c + 0.375, 11.65), (c - 0.375, 11.65)], -0.10, 0.0)
-    box('stone', F, c - 0.16, c + 0.16, 11.16, 11.65, 0.0, 0.03)
-    lug_sill(F, c, w, z0, ext=0.20, h=0.20)
-    box('stone', F, c - w / 2, c + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
+        a, b = sorted((c + s * 1.80, c + s * FI))
+        cut('brick', F, rp(a, b, SB, DT), -0.50)
+    cut('brick', F, opening_prof(c, 2 * FI, SL1, WSI, WCI), -0.50)
+
+    # frame: jambs with a long recessed panel (S09), water table returned round them, arched head, keystone
+    sym('stone', FI - 0.01, FO, 0.0, WSI, FD0, 0.12)
+    sym('stone', FI - 0.01, FI + 0.10, 0.0, WSI, 0.12, FD1)
+    sym('stone', FO - 0.10, FO, 0.0, WSI, 0.12, FD1)
+    sym('stone', FI + 0.10, FO - 0.10, 0.0, F1_SILL, 0.12, FD1)
+    sym('stone', FI + 0.10, FO - 0.10, 6.92, WSI, 0.12, FD1)
+    sym('stone', FI - 0.01, FO + 0.06, Z_BASE, 2.86, FD0, FD1 + 0.08)
+    sym('stone', FI - 0.01, FO + 0.04, 2.86, 3.02, FD0, FD1 + 0.04)
+    head = ([(c + FO, WSI)] + seg_pts(c, FO, WSO, WCO, 18) + [(c - FO, WSI)]
+            + list(reversed(seg_pts(c, FI - 0.01, WSI, WCI - 0.01, 18))))
+    pex('stone', F, head, FD0, FD1)
+    pex('stone', F, [(c - 0.20, WCI - 0.08), (c + 0.20, WCI - 0.08), (c + 0.25, ARC0), (c - 0.25, ARC0)],
+        FD0, FD1 + 0.06)
+
+    # portal: stone piers behind the columns, dado panels under the sidelights, sidelights, door + 4-light transom
+    sym('stone', 1.225, 1.81, L, DT, -0.40, 0.03)
+    sym('stone', 1.80, FI - 0.005, L, SB + 0.01, -0.32, 0.03)
+    for s in (-1, 1):
+        a, b = sorted((c + s * 1.80, c + s * FI))
+        for u0, u1, z0, z1 in ((a, a + 0.08, L, SB), (b - 0.08, b, L, SB), (a, b, L, L + 0.10), (a, b, SB - 0.10, SB)):
+            box('stone', F, u0, u1, z0, z1, 0.03, 0.05)       # dado: raised border round a recessed field
+        sheet('glass', F, rp(a, b, SB, DT), -0.20)
+        sheet('backing', F, rp(a, b, SB, DT), -0.46)
+        box('door', F, a, a + 0.06, SB, DT, -0.23, -0.17)
+        box('door', F, b - 0.06, b, SB, DT, -0.23, -0.17)
+        box('door', F, a, b, SB, SB + 0.06, -0.23, -0.17)
+        box('door', F, a, b, DT - 0.06, DT, -0.23, -0.17)
+    door_unit(F, c, 2.47, L, DT, transom=TR, dd=-0.30, leaves=2)
+    for du in (-0.578, 0.578):
+        box('door', F, c + du - 0.03, c + du + 0.03, L + 0.24, DT - 0.08, -0.325, -0.275)
+    box('door', F, c - 0.03, c + 0.03, TR, DT - 0.08, -0.325, -0.275)
+
+    # Tuscan columns on 0.36 m plinths (c+-1.53), capitals, impost blocks + cornice, lintel, tympanum, archivolt
+    dc = 0.12
+    for s in (-1, 1):
+        u = c + s * 1.53
+        x, y, _ = F.p(u, dc, 0.0)
+        box('stone', F, u - 0.26, u + 0.26, L, L + 0.36, dc - 0.26, dc + 0.26)
+        cyl('stone', x, y, 0.26, L + 0.36, L + 0.42, 24)
+        cyl('stone', x, y, 0.24, L + 0.42, L + 0.46, 24)
+        cyl('stone', x, y, 0.22, L + 0.46, DT - 0.27, 24)
+        cyl('stone', x, y, 0.24, DT - 0.27, DT - 0.21, 24)
+        cyl('stone', x, y, 0.27, DT - 0.21, DT - 0.09, 24)
+        box('stone', F, u - 0.29, u + 0.29, DT - 0.09, DT, dc - 0.29, dc + 0.29)
+        box('stone', F, u - 0.35, u + 0.35, DT, IT, -0.10, 0.40)
+        box('stone', F, u - 0.41, u + 0.41, IT, SP, -0.10, 0.46)
+    sym('stone', 1.88, FI - 0.005, DT - 0.01, IT, -0.32, 0.08)
+    box('stone', F, c - FI + 0.005, c + FI - 0.005, IT, SP, -0.10, 0.16)
+    box('stone', F, c - 1.18, c + 1.18, DT - 0.01, LT, -0.40, 0.12)
+    pex('stone', F, seg_prof(c, 1.45, LT, SP, HCI, 16), -0.12, 0.04)
+    pex('stone', F, seg_ring(c, 1.45, 1.80, SP, HCI, HCO, 18), -0.10, 0.24)
+    inscription(F, 'ERECTED', c, 5.87, 0.30, 1.60, 0.030, 0.052)
+    inscription(F, 'A.D. 1908.', c, 5.56, 0.23, 1.32, 0.030, 0.052)
+    zo = 6.18
+    pex('stone', F, [(c + 0.40 * math.cos(math.pi * k / 10), zo + 0.15 * math.sin(math.pi * k / 10))
+                     for k in range(20)], 0.04, 0.09)
+    for s in (-1, 1):
+        volute(F, c + s * 0.52, zo - 0.04, r=0.09, d0=0.04, d1=0.08)
+
+    # brick spandrel 6.63-7.20 (wall left uncut), sill band 7.20-7.65 on two corbels under the mullions,
+    # 4.60 x 4.30 m window: 3 lights x 4 rows + dark arch head
+    box('stone', F, c - FI + 0.005, c + FI - 0.005, SL0, SL1 - 0.14, -0.32, 0.08)
+    box('stone', F, c - FI + 0.005, c + FI - 0.005, SL1 - 0.14, SL1 + 0.01, -0.32, 0.14)
+    for s in (-1, 1):
+        u = c + s * MU
+        box('stone', F, u - 0.12, u + 0.12, SL0 - 0.26, SL0, -0.10, 0.06)
+        box('stone', F, u - 0.12, u + 0.12, SL0 - 0.13, SL0, 0.06, 0.11)
+    rows = [(SL1 + (WSI - SL1) * k / 4.0, 0.05) for k in (1, 2, 3)] + [(WSI, 0.09)]
+    glazing(F, c, 2 * FI, SL1, WSI, WCI, 3, 0.16, rails=rows, blinds=False)
+    pex('frame', F, seg_pts(c, FI - 0.06, WSI + 0.045, WCI - 0.06, 18), -0.265, -0.250)
+
+    # 7-riser stair to the 1.67 landing (d <= 2.20: manifest Y bound), stepped cheek blocks, 3 rails
+    n, front, back = 7, 2.20, 0.80
+    h = L / n
+    t = (front - back) / (n - 1)
+    prof = [(-0.40, 0.0), (front, 0.0)]
+    for k in range(n):
+        d = front - t * k
+        prof.append((d, h * (k + 1)))
+        if k < n - 1:
+            prof.append((d - t, h * (k + 1)))
+    prof.append((-0.40, L))
+    K.bm_profile_extrude(bmk('stone'), F.a, F.n, F.t, prof, c - 2.65, c + 2.65)
+    # cheek walls (S04/S09, research answer 2): rear block to 0.25 above the landing, lower front block to 1.45;
+    # the caps keep Y max inside the manifest bound
+    sym('stone', 2.65, 3.60, 0.0, L + 0.17, FD1, 1.25)
+    sym('stone', 2.61, 3.64, L + 0.17, L + 0.25, FD1, 1.29)
+    sym('stone', 2.65, 3.60, 0.0, 1.37, 1.25, front - 0.04)
+    sym('stone', 2.62, 3.63, 1.37, 1.45, 1.21, front - 0.01)
+
+    def rz(d):
+        return h + (front - d) * (L - h) / (front - back) + 0.90
+
+    def tread(d):
+        return min(L, h * (1 + int((front - d) / t)))
+    for du in (-2.45, 0.0, 2.45):
+        u = c + du
+        beam('rail', F.p(u, front - 0.10, rz(front - 0.10)), F.p(u, back, rz(back)), 0.05)
+        beam('rail', F.p(u, back, rz(back)), F.p(u, back - 0.30, rz(back)), 0.05)
+        for dp in (front - 0.10, 1.55, back + 0.02):
+            beam('rail', F.p(u, dp, tread(dp)), F.p(u, dp, rz(dp) + 0.02), 0.045)
+
+    # corner console pendants (S03/S09, research answer 2): a 4-block stepped drop 11.05-12.48 on each plain
+    # corner pier (c+-4.55..5.60) under a pair of scroll consoles spanning the architrave and frieze
+    cons = [(0.06, ARC0 + 0.04), (0.17, ARC0 + 0.04), (0.19, ARC0 + 0.40), (0.22, 13.25), (0.29, 13.58),
+            (0.30, MOD0), (0.06, MOD0)]
+    for s in (-1, 1):
+        um = c + s * 5.075
+        for hw, z0, z1, dd in ((0.525, 12.13, ARC0, 0.10), (0.42, 11.78, 12.13, 0.085),
+                               (0.31, 11.43, 11.78, 0.07), (0.20, 11.05, 11.43, 0.055)):
+            box('stone', F, um - hw, um + hw, z0, z1, -0.10, dd)
+        box('stone', F, um - 0.525, um + 0.525, ARC0, MOD0, -0.10, 0.08)
+        for du in (-0.26, 0.26):
+            u = um + du
+            K.bm_profile_extrude(bmk('stone'), F.a, F.n, F.t, cons, u - 0.15, u + 0.15)
+            volute(F, u, ARC0 + 0.17, r=0.09, d0=0.15, d1=0.21)
+            volute(F, u, 13.55, r=0.11, d0=0.25, d1=0.32)
 
 
 def terrace():
     """West-wing 1908 one-storey terrace (E20-E22): ashlar walls, dark membrane deck at 3.43, 0.45 m limestone
     coping to 3.54, centre door (x=-25.64) and two windows on E21 (dossier 4.5, S01/S02/S12)."""
     T = [(RING[20][0], RING[20][1] + 0.30), RING[21], RING[22], (RING[23][0], RING[23][1] + 0.30)]
-    prism('ashlar', T, 2.60, 3.40)
+    prism('ashlar', T, Z_BASE, 3.40)                 # starts on the shell top (no coplanar overlap)
     F20, F21, F22 = ring_face(20), ring_face(21), ring_face(22)
     box('stone', F21, -0.04, F21.L + 0.04, 3.40, 3.54, -0.41, 0.04)
     box('stone', F20, -0.10, F20.L - 0.41, 3.40, 3.54, -0.41, 0.04)
@@ -846,7 +1013,7 @@ def porch():
     """South courtyard 1-storey porch (E14-E16): stone walls to 3.05, south double doors, low hipped
     standing-seam roof 3.00-3.55 (dossier 4.5, S01/S02)."""
     Pp = [(RING[14][0], RING[14][1] + 0.30), RING[15], RING[16], (RING[17][0], RING[17][1] + 0.30)]
-    prism('stone', Pp, 2.60, 3.05)
+    prism('stone', Pp, Z_BASE, 3.05)                 # starts on the shell top (no coplanar overlap)
     F15 = ring_face(15)
     c = F15.L / 2
     cut('base', F15, rp(c - 0.90, c + 0.90, 0.05, 2.55), -0.50)
@@ -879,50 +1046,62 @@ def bands():
     g_wt = {10: [(pface(10).uy(4.37) - 1.50, pface(10).uy(4.37) + 1.50)],
             0: [(pface(0).uy(6.03) - 1.0, pface(0).uy(6.03) + 1.0)],
             11: [(pface(11).ux(25.35) - 0.85, pface(11).ux(25.35) + 0.85)],
-            5: [(5.807 - 2.70, 5.807 + 2.70)]}
+            5: [(5.807 - 2.90, 5.807 + 2.90)]}           # dies into the north frame jambs (outer c+-2.95)
     g_sc = {k: v for k, v in g_wt.items() if k != 11}
-    ring_band('stone', 2.60, 2.80, -0.10, 0.06, g_wt)           # water table drip
-    ring_band('stone', 2.80, 3.05, -0.10, 0.025, g_wt)          # water table wash
-    ring_band('stone', 3.05, 3.35, -0.12, 0.035, g_sc)          # first-floor sill course
+    # research answer 2 datum: water table 2.70-3.02, first-floor sill course to 3.36, architrave 12.48-12.90,
+    # bed moulding + modillions 13.78-14.08, corona + cyma 14.08-14.66
+    ring_band('stone', Z_BASE, 2.86, -0.10, 0.06, g_wt)         # water table drip
+    ring_band('stone', 2.86, 3.02, -0.10, 0.025, g_wt)          # water table wash
+    ring_band('stone', 3.02, F1_SILL, -0.12, 0.035, g_sc)       # first-floor sill course
     ring_band('stone', ARC0, ARC1, -0.12, 0.04)                 # architrave
-    ring_band('stone', 12.02, ARC1, -0.12, 0.07)                # architrave lip
-    ring_band('cornice', COR0, 13.95, -0.20, -0.05)             # bed moulding
-    ring_band('cornice', 13.95, 14.05, -0.20, 0.0)
-    ring_band('cornice', 14.05, 14.27, -0.20, 0.0)              # modillion band
-    ring_band('cornice', 14.27, 14.52, -0.78, 0.29)             # corona
-    ring_band('cornice', 14.52, EAVE, -0.78, 0.31)              # crown
+    ring_band('stone', ARC1 - 0.08, ARC1, -0.12, 0.07)          # architrave lip
+    ring_band('cornice', COR0, MOD0, -0.20, -0.05)              # bed moulding
+    ring_band('cornice', MOD0, MOD1, -0.20, 0.0)                # modillion band
+    ring_band('cornice', MOD1, 14.40, -0.78, 0.29)              # corona
+    ring_band('cornice', 14.40, EAVE, -0.78, 0.31)              # crown (cyma)
     for i in range(len(P2)):
         F = pface(i)
         if F.L < 0.9:
             continue
-        m = int((F.L - 0.6) / 0.45) + 1
-        u0 = (F.L - (m - 1) * 0.45) / 2
+        # modillions 0.30 W x 0.24 H at 0.60 centres (S03/S08/S09 crops, r01 evidence; research answer 2)
+        m = int((F.L - 0.6) / 0.60) + 1
+        u0 = (F.L - (m - 1) * 0.60) / 2
         for k in range(m):
-            u = u0 + 0.45 * k
-            box('cornice', F, u - 0.08, u + 0.08, 14.05, 14.27, -0.02, 0.26)
+            u = u0 + 0.60 * k
+            box('cornice', F, u - 0.15, u + 0.15, MOD0, MOD1, -0.02, 0.26)
 
 
 def pediment():
     """E05 pavilion pediment (S03/S09): raking corona + bed moulding with raking modillions over a brick
-    tympanum, stone diamond, brick acroterion pedestal with a stone cap at the apex (dossier 4.2)."""
+    tympanum, stone lozenge, brick acroterion pedestal with a stone cap at the apex (dossier 4.2).
+    r02 re-freeze: corona apex 16.72 -> 17.08 and rake 21.4 -> 24.0 deg (S03 matched-view apex +0.38 m, S09 +0.5 m,
+    registration-shifted LiDAR rake fits 16.85-17.19 m / 22.4-23.6 deg; method in change_log r02)."""
     F = pface(5)
     c = 5.81
 
     def zt(u):
-        return 16.72 - 0.392 * abs(u - c)
+        return 17.08 - 0.445 * abs(u - c)
     for ua, ub in ((0.25, c), (c, 11.37)):
         pex('cornice', F, [(ua, zt(ua) - 0.22), (ub, zt(ub) - 0.22), (ub, zt(ub)), (ua, zt(ua))], -0.30, 0.36)
         pex('cornice', F, [(ua, zt(ua) - 0.40), (ub, zt(ub) - 0.40), (ub, zt(ub) - 0.22), (ua, zt(ua) - 0.22)],
             -0.30, 0.12)
     for s in (-1, 1):
-        for k in range(9):                       # stop where the soffit meets the horizontal crown (14.66)
-            u = c + s * (0.40 + 0.45 * k)
-            a, b = u - 0.08, u + 0.08
+        for k in range(7):                       # stop where the soffit meets the horizontal crown (14.66)
+            u = c + s * (0.40 + 0.56 * k)        # 0.60 along the rake, 0.28 wide (photo modillion rhythm)
+            a, b = u - 0.14, u + 0.14
             pex('cornice', F, [(a, zt(a) - 0.37), (b, zt(b) - 0.37), (b, zt(b) - 0.21), (a, zt(a) - 0.21)], 0.0, 0.30)
-    pex('brick', F, [(0.9, 14.62), (10.72, 14.62), (c, 16.55)], -1.5, -0.08)
-    pex('stone', F, [(c, 15.35), (c + 0.25, 15.6), (c, 15.85), (c - 0.25, 15.6)], -0.10, -0.04)
-    box('brick', F, c - 0.675, c + 0.675, 16.40, 16.96, -0.60, 0.25)
-    box('stone', F, c - 0.72, c + 0.72, 16.96, 17.02, -0.65, 0.30)
+    pex('brick', F, [(0.9, 14.62), (10.72, 14.62), (c, 16.91)], -1.5, -0.08)
+    # flat stone lozenge 0.44 x 0.24 about 1.1 m below the apex (S03/S09 crops; was a 0.5 m square at 15.6)
+    pex('stone', F, [(c, 15.86), (c + 0.22, 15.98), (c, 16.10), (c - 0.22, 15.98)], -0.10, -0.04)
+    # apex pedestal ~1.5 m wide standing ~0.1 m above the corona apex (S03 1.6 m, S09 1.8 m; was 1.35 m)
+    box('brick', F, c - 0.75, c + 0.75, 16.70, 17.13, -0.60, 0.25)
+    box('stone', F, c - 0.795, c + 0.795, 17.13, 17.22, -0.65, 0.30)
+    # low flat-topped brick wing blocks behind the eave ends (research answer 2: u 0-1.3 / 10.3-11.62, ~15.55;
+    # the modeler's S03/S09 crops read >= 15.9, so 15.85 is used and the difference is logged)
+    wt = 15.85
+    for a, b in ((0.0, 1.30), (F.L - 1.30, F.L)):
+        box('brick', F, a, b, 14.40, wt - 0.06, -1.60, -0.32)
+        box('stone', F, a - 0.03, b + 0.03, wt - 0.06, wt, -1.63, -0.29)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -1005,7 +1184,7 @@ def roof_union(A):
     for _, a0, a1, b0, b1 in ROOFS[1:]:
         hip_bm(op, a0, a1, b0, b1, ROOF_ZB, PITCH, skirt=0.08)
     F5 = pface(5)
-    K.bm_profile_extrude(op, F5.a, F5.t, F5.n, [(0.02, 14.40), (11.60, 14.40), (5.81, 16.67)], -7.0, -0.25)
+    K.bm_profile_extrude(op, F5.a, F5.t, F5.n, [(0.02, 14.40), (11.60, 14.40), (5.81, 17.03)], -7.0, -0.25)
     apply_bool(roof, op, 'UNION', 'roof')
     K.uv_roof(roof)
     return roof
@@ -1018,7 +1197,7 @@ NAMES = {'ashlar': 'AGAD_Terrace_Ashlar', 'stone': 'AGAD_Limestone_Trim', 'corni
          'brick': 'AGAD_Brick_Pilasters', 'brick_dark': 'AGAD_Base_Panels', 'frame': 'AGAD_Window_Frames',
          'glass': 'AGAD_Glass', 'blind': 'AGAD_Blinds', 'backing': 'AGAD_Interior_Backing', 'door': 'AGAD_Doors',
          'membrane': 'AGAD_Terrace_Deck', 'rail': 'AGAD_Rails', 'vent_white': 'AGAD_Roof_Vents_White',
-         'vent_dark': 'AGAD_Roof_Vents_Dark', 'roof_porch': 'AGAD_Porch_Roof'}
+         'vent_dark': 'AGAD_Roof_Vents_Dark', 'roof_porch': 'AGAD_Porch_Roof', 'incise': 'AGAD_Inscription'}
 MATKEY = {'roof_porch': 'roof'}
 UV_WALL_KEYS = ('ashlar', 'stone', 'cornice', 'brick', 'brick_dark')
 
@@ -1064,6 +1243,8 @@ def main(save=True):
         pv.hide_render = True           # kept in the scene layout, excluded from renders
     for sc in bpy.data.scenes:
         sc.render.filepath = '//'       # baseline pointed at another machine's absolute path
+        sc.render.engine = 'CYCLES'     # r02: baseline scene was EEVEE (headless EEVEE crashes here; brief 4)
+        sc.cycles.device = 'CPU'
     if A.root is None:
         root = bpy.data.objects.new('AssetRoot', None)
         root.empty_display_type = 'PLAIN_AXES'

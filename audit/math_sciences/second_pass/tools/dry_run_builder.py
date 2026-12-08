@@ -78,16 +78,28 @@ try:
                 objs.append(types.SimpleNamespace(name=nm))
         return objs
     G["MB"].build = fake_build
-    G.update({"M": KeyDict(), "FL": [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370],
-              "COLL": None, "ROOT": None, "rep": collections.defaultdict(list), "bpy": bpy})
+    G.update({"M": KeyDict(), "COLL": None, "ROOT": None, "rep": collections.defaultdict(list), "bpy": bpy})
+    # r02: take the level lists (FL_GIS, FL) straight from the main builder so the dry run never drifts from it
+    for ln in open(G["__file__"], encoding="utf-8"):
+        if ln.startswith(("FL_GIS =", "FL =", "FL.append(")):
+            exec(ln, G)
+    res["FL"] = G["FL"]
+    res["FL_GIS"] = G.get("FL_GIS")
     for part in ("tower", "roof", "ground", "wings"):
         p = os.path.join(BD, "build_math_sciences_sp_%s.py" % part)
+        alt = os.path.join(os.environ.get("DRY_ALT_DIR", ""), "build_math_sciences_sp_%s.py" % part)
+        if os.environ.get("DRY_ALT_DIR") and os.path.exists(alt):  # scratch variant (what-if checks only)
+            p = alt
+            res.setdefault("alt_parts", []).append(alt)
         exec(compile(open(p, encoding="utf-8").read(), p, "exec"), G)
     objs = G["build_tower"]() + G["build_roof"]() + G["build_ground"]() + G["build_wings"]() + G["build_support"]()
     res["n_build_objects"] = len(objs)
 except Exception:
     res["errors"].append(traceback.format_exc())
 
+if os.environ.get("DRY_MESH_OUT"):  # optional mesh dump for tools/dry_preview.py (z-buffer preview, no Blender)
+    json.dump({k: [[[round(c, 4) for c in p] for p in v], [list(fc) for fc in f]] for k, (v, f) in STATS.items()},
+              open(os.environ["DRY_MESH_OUT"], "w", encoding="utf-8"))
 LB = {"x": [-18.815, 18.58], "y": [-34.19, 33.805], "z": [0.0, 42.9]}
 allf = []
 for nm, (v, f) in sorted(STATS.items()):

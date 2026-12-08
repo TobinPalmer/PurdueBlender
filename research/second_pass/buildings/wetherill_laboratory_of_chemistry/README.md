@@ -158,58 +158,62 @@ East facade frontal view (count and pitch), NE block north face, court walls (se
 
 ## Second-pass gap-closure pass (split research lead), December 7, 2026
 
-Canonical research tables in this dossier folder: [interior_layout.md](interior_layout.md), [coverage_matrix.md](coverage_matrix.md), [discrepancy_checklist.md](discrepancy_checklist.md), [viewpoint_log.json](viewpoint_log.json), and [research_report.md](research_report.md). All 41 indexed sources and SHA-256 hashes are in `audit/wetherill_laboratory_of_chemistry/second_pass/reference_index.json` (snapshots in `audit/wetherill_laboratory_of_chemistry/second_pass/sources/`).
+Canonical research tables in this dossier folder: [interior_layout.md](interior_layout.md), [coverage_matrix.md](coverage_matrix.md), [discrepancy_checklist.md](discrepancy_checklist.md), [viewpoint_log.json](viewpoint_log.json), and [research_report.md](research_report.md). All 46 indexed sources and SHA-256 hashes are in `audit/wetherill_laboratory_of_chemistry/second_pass/reference_index.json` (snapshots in `audit/wetherill_laboratory_of_chemistry/second_pass/sources/`).
 
-### 1. Official Purdue CAD floor plans (`wthr-b.jpg` .. `wthr-5.jpg`) and construction phases
+### 1. Official Purdue CAD floor plans (`wthr-b.jpg` .. `wthr-5.jpg`), e-Archives photos (`pbuildings`), and construction phases
 
-Retrieved all six official Purdue Chemistry CAD floor plans (`purdue_chem_floorplan_b` through `purdue_chem_floorplan_5`, from `https://www.chem.purdue.edu/images/building/wthr-{b,1,2,3,4,5}.jpg`, CAD base `G:\Library\BiblePlan\wthr-g.dgn`, north up) plus archival building history (`mellon_buildings_history`, `https://www.chem.purdue.edu/mellon/buildings.html`):
+Retrieved all six official Purdue Chemistry CAD floor plans (`purdue_chem_floorplan_b` through `purdue_chem_floorplan_5`, from `https://www.chem.purdue.edu/images/building/wthr-{b,1,2,3,4,5}.jpg`, CAD base `G:\Library\BiblePlan\wthr-g.dgn`, north up), archival building history (`mellon_buildings_history`), and Purdue Libraries Karnes Archives `pbuildings` photographs (`1170, 1403, 1404, 1405, 1406, 1408, 1410, 1411, 1412, 2368`):
 
-- **Phase I (May 1929 – Sept 1930, modeled after Cornell's Baker Laboratory):** South-East wing, central pavilion, east range, and WTHR 200 lecture hall, built on a **~3.17 m** window module.
-- **Phase II (1950 – June 1955, supervised by M. G. Mellon):** Doubled the building with the South-West wing, West range, and North-West block on a wider **~4.5–4.7 m** laboratory/library bay module, dedicated in 1955 as R. B. Wetherill Laboratory of Chemistry.
-- **Cause of West-facade SW asymmetry (discrepancy #9 closed):** The southern third of the West facade (`y ~ -28.5..-8.0`, 4 monumental limestone pilasters framing 3 tall bays) houses the double-depth Phase II teaching lab `WTHR 175` (1st floor) and multi-story chemistry/library suites (`273/373/475`) flanking the SW stair (`1S06..499P`).
+- **Phase I (May 1929 – Sept 1930, modeled after Cornell's Baker Laboratory):** East wing (`17` columns on East facade; `pbuildings:1411`) and eastern South stub (`~3.17 m` module).
+- **Phase II (1950 – June 1955, supervised by M. G. Mellon):** Completed the central South Pavilion, **7-column South-West wing (`~3.17 m` pitch, symmetrical with the 7-column South-East wing; `pbuildings:1408`, `oep_wthr_png`, `wthr_floorplan_1..4.jpg`)**, **19-column West range** (`sergeev_1999_june_nw_west.jpg`, `wthr_floorplan_1..3.jpg`, `pbuildings:1170`), North-West block (`6` columns), and 11-column North service recess (`pbuildings:1403`), dedicated in 1955 as R. B. Wetherill Laboratory of Chemistry.
+- **Cause of West-facade & East-facade southern pilaster groups (discrepancy #9 closed):** Both the southern West facade (`pbuildings:1170`) and southern East facade (`pbuildings:1411`, `maps_southeast_andrew_2019.png`) feature **1 corner bay framed by rusticated limestone piers + 4 tall bays framed by 5 giant Ionic limestone pilasters + a northern rusticated limestone pier** (`y ~ -28.3..-10.5 m`), expressing the formal southern cross-wing return before transitioning to punched brick laboratory columns to the north (terminating at **plain brick NW and NE corners with no limestone quoins**; `sergeev_1999_june_nw_west.jpg`, `sv_northwest_2017`, `pbuildings:1403`).
 
-### 2. Corrected South-facade wing counts and all 14 engraved scientist names (Gap 6 / Request 3 closed)
+### 2. Reconciled South-facade wing counts (7 + Pavilion + 7) and scientist spandrel panels (Gap 6 / Requests 3, 10, 11a)
 
-**Critical correction to earlier r01 table:** The South-West wing (`x -38.27..-14.10`, Phase II 1955) has **5 window columns at ~4.6 m pitch**, **NOT 7**. Only the South-East wing (`x 14.47..38.66`, Phase I 1930) has **7 window columns at ~3.17 m pitch**. Confirmed independently in `purdue_front.jpg`, `oep_wthr_png`, and window ticks on `wthr_floorplan_1..4.jpg` (`sources/south_west_wing_5_names_proof.jpg`).
+**Reconciled verification (`RR10` / `RR11a`, superseding the interim 5-col count):** Both the **South-West wing (`x -38.3..-14.1`)** and the **South-East wing (`x +14.5..+38.7`)** have **7 window columns at `~3.17 m` pitch** (`sources/south_west_wing_7_cols_proof.jpg`):
+- In `purdue_front.jpg`, the low SE oblique camera is occluded by the central pavilion's `~2.7 m` southward projection (`y = -31.0` vs `-28.26`), hiding **SW-6 (`x ~ -19.1`) and SW-7 (`x ~ -16.0`)** behind `BOYLE`.
+- Unobstructed views in `oep_wthr_png`, `pbuildings:1408` (`1955-01-25`), `pbuildings:1170`, `aerial_esri_z20_plain.jpg`, and `wthr_floorplan_1..4.jpg` (`5` windows in `373A..377` + `2` windows in `301D` west of the pavilion step = `7`) all confirm **7 columns** on the South-West wing.
+- **Spandrel inscriptions:** The 5 western SW-wing panels (`SW-1..SW-5`), both pavilion end bays, and all 7 SE-wing panels (`SE-1..SE-7`) are directly legible (`14` verified names below). On **`SW-6` and `SW-7`** (and on the 4 pilastered bays of the West and East facades), faint incised horizontal text bands exist in `oep_wthr_png` and `pbuildings:1170`, **but at 21–28 px panel width individual letters are below Nyquist legibility** and no archival text list survives; **keep `SW-6` and `SW-7` (and West/East pilastered spandrels) as plain/blank recessed limestone panels** (zero invented text).
 
-Every spandrel panel between Rows C and B on both wings and both pavilion end bays carries an incised scientist name (14 total; **zero blank panels**), arranged in two separate alphabetical rosters corresponding to the 1930 and 1955 construction phases:
-
-| Zone | Column (W -> E) | Approx. local `x` (m) | Engraved inscription | Source proof |
+| Zone | Column (W -> E) | Approx. local `x` (m) | Spandrel panel | Source proof |
 | --- | --- | ---: | --- | --- |
-| South-West wing (1955, **5 cols**, E->W alphabetical) | SW-1 (quoined SW corner bay) | -34.6 | **WILLSTATTER** | `purdue_front.jpg` 4x crop, `oep_wthr_png` |
-| South-West wing | SW-2 | -30.0 | **VAN'T HOFF** | `purdue_front.jpg`, `oep_wthr_png` |
-| South-West wing | SW-3 | -25.4 | **LEWIS** | `purdue_front.jpg`, `oep_wthr_png` |
-| South-West wing | SW-4 | -20.8 | **LAVOISIER** | `purdue_front.jpg`, `oep_wthr_png` |
-| South-West wing | SW-5 (nearest pavilion) | -16.3 | **GOMBERG** | `purdue_front.jpg`, `oep_wthr_png` |
+| South-West wing (**7 cols**, ~3.17 m) | SW-1 (quoined SW corner bay) | -35.0 | **WILLSTATTER** | `purdue_front.jpg` 4x crop, `oep_wthr_png`, `pbuildings:1170` |
+| South-West wing | SW-2 | -31.8 | **VAN'T HOFF** | `purdue_front.jpg`, `oep_wthr_png`, `pbuildings:1170` |
+| South-West wing | SW-3 | -28.6 | **LEWIS** | `purdue_front.jpg`, `oep_wthr_png`, `pbuildings:1170` |
+| South-West wing | SW-4 | -25.5 | **LAVOISIER** | `purdue_front.jpg`, `oep_wthr_png`, `pbuildings:1170` |
+| South-West wing | SW-5 | -22.3 | **GOMBERG** | `purdue_front.jpg`, `oep_wthr_png`, `pbuildings:1170` |
+| South-West wing | SW-6 | -19.1 | **plain / blank panel** (illegible at 23–28 px; occluded in `purdue_front.jpg`) | `oep_wthr_png`, `pbuildings:1408`, `pbuildings:1170`, `wthr_floorplan_3.jpg` |
+| South-West wing | SW-7 (nearest pavilion) | -16.0 | **plain / blank panel** (illegible at 21–25 px; occluded in `purdue_front.jpg`) | `oep_wthr_png`, `pbuildings:1408`, `pbuildings:1170`, `wthr_floorplan_3.jpg` |
 | South pavilion W end bay | Pav-W | -11.6 | **BOYLE** | `purdue_front.jpg` |
 | South pavilion E end bay | Pav-E | +12.7 | **BERZELIUS** | `purdue_front.jpg` |
-| South-East wing (1930, **7 cols**, W->E alphabetical) | SE-1 (nearest pavilion) | +17.0 | **BUNSEN** | `purdue_front.jpg` |
+| South-East wing (**7 cols**, ~3.17 m) | SE-1 (nearest pavilion) | +17.0 | **BUNSEN** | `purdue_front.jpg` |
 | South-East wing | SE-2 | +20.1 | **CURIE** | `purdue_front.jpg` |
 | South-East wing | SE-3 | +23.25 | **DALTON** | `purdue_front.jpg` |
-| South-East wing | SE-4 | +26.6 | **FARADAY** | `maps_south_names_ludomir_2022.png` (minimap & SE corner match) |
+| South-East wing | SE-4 | +26.6 | **FARADAY** | `maps_south_names_ludomir_2022.png` |
 | South-East wing | SE-5 | +29.75 | **GIBBS** | `maps_south_names_ludomir_2022.png` |
 | South-East wing | SE-6 | +32.9 | **PASTEUR** | `maps_south_names_ludomir_2022.png` |
 | South-East wing | SE-7 (quoined SE corner bay) | +36.0 | **RAMSAY** | `maps_south_names_ludomir_2022.png` + `southeast_andrew_2019` |
 
-*(Note: `maps_south_names_ludomir_2022.png` shows the **East** wing cols SE-4..SE-7, not the West wing; its minimap pegman stands south of the East wing and the quoined pier + dark ground panel at bottom right is SE-7.)*
+### 3. Verified East (17 cols), NE (6 cols), NW (6 cols), West (19 cols), Vertical Belt Schedule, and Light-Court schedules (`RR10c`, `RR13a-f`)
 
-### 3. Verified East, NE, NW, West, and Light-Court opening schedules (Gaps 1, 5, 7, 8 / Requests 1, 2, 4, 9)
-
-- **East facade south of Brown connector (`x ~ +38.5, y = -28.10..+3.75`, span 31.85 m):** **10 columns at ~3.17 m pitch** (`wthr_floorplan_1..4.jpg` + `maps_southeast_andrew_2019.png`, `sources/east_and_ne_facade_zoom.jpg`):
-  - **Bay E-S1 (`y ~ -25.0`, SE quoined corner bay, rooms `110B/210B/310B/410B`):** 6/6 windows in Rows C, B, A within limestone strip/quoins; **dark recessed panel** at Row D (1st floor).
-  - **Bay E-S2 (`y ~ -21.8`, rooms `110B/210B/310B/410`):** 6/6 windows in Rows C, B, A; dark window/panel at Row D.
-  - **Bay E-S3 (`y ~ -18.5`, SE stair `1S02`):** **Row D has a recessed limestone-framed exit doorway with cornice hood and two flanking warm wall lanterns** (`zoom_se_east_3x.jpg` + `wthr_floorplan_1.jpg` stair `1S02` exit); Rows C, B, A above carry standard 6/6 windows.
-  - **Bay E-S4 (`y ~ -15.3`, rooms `111/211/311/411`) & Bays E-S5..E-S10 (`y ~ -12.1..+2.0`, rooms `114/214/312-314/413`):** **7 columns** (1 + 6) with Rows D, C, B, A in limestone vertical strips matching the South-East wing.
-- **East facade at Brown connector (`x ~ +38.5, y = +3.75..+20.31`):** The Brown bridge spans **Floors 2, 3, and 4 only** over an open 1st-floor pedestrian breezeway (`brown_laboratory_of_chemistry` dossier + `wthr_floorplan_1..4.jpg`). At **Floor 1 (`FFL -0.6 m`)** under the breezeway:
-  - **`y ~ +4.2..+6.2` (aligned with corridor `1H02`):** **Accessible double entrance doors** (wheelchair entrance).
-  - **`y ~ +7.5..+19.0` (rooms `116B, 116D, 116F, 116H`):** **4 ground-floor windows** (`wthr_floorplan_1.jpg`).
-  - **Floors 2–4:** Internal bridge corridor links at `y ~ +4.0..+6.5` (`2105/3101/4101`) and `y ~ +16.5..+20.0` (`2100/3100/4100`).
-- **East facade north of Brown connector (`x ~ +38.44, y = +20.31..+31.13`, span 10.82 m):** **3 columns at ~3.2 m pitch** (`wthr_floorplan_1..4.jpg` + `streetview_northeast_connection_2017.png`): 2 brick-pier bays + 1 quoined NE corner bay; Rows C, B, A are 6/6 windows, Row D has **3 solid grey infill panels** and **zero doors**.
-- **NE block north face (`x = +17.34..+38.44, y ~ +31.0`, span 21.10 m):** **6 window columns at ~3.2 m pitch** (`wthr_floorplan_1..4.jpg` + `streetview_northeast_connection_2017.png`), confirming the NW-block mirror: 6/6 windows in Rows C, B, A, **6 solid grey panels** in Row D, **zero exterior doors**.
-- **NW block north face (`x = -38.66..-17.67, y ~ +30.6`) & West facade updates (`sergeev_1999_june_nw_west.jpg` + `oep_west_facade_zoom.jpg` + `wthr_floorplan_1.jpg`):**
-  - **NW block north face:** 6 recessed vertical brick bays between 7 brick pilasters (no limestone window surrounds), with **small dark rectangular brick vents centered under every Row A window and between Row C and Row B in all 6 columns** (`sergeev_1999_june_nw_west.jpg`).
-  - **West facade SW stair bay (`s ~ 8.9 m` from SW corner, `y ~ -19.5`, southernmost of the 3 pilastered bays):** `oep_west_facade_zoom.jpg` confirms **clear 6/6 windows in Rows C, B, and A** (no opaque spandrel infill behind the glass) and a **solid grey panel at Row D** (`wthr_floorplan_1.jpg` shows no 1st-floor window in `1S06`). Meanwhile, the **northernmost pilastered bay (`s ~ 18.1 m, y ~ -10.4`)** has a **louver in the upper sash of Row B** (`oep_west_facade_zoom.jpg`).
-  - **West facade ground entrance (`y ~ +6.0..+8.5`, stair `1S05`):** `wthr_floorplan_1.jpg` and `sergeev_1999_june_nw_west.jpg` show a **grade-level west exit doorway** at Stair `1S05` (`s ~ 35.5 m` from SW corner).
+- **East facade (`x ~ +38.5, y = -28.26..+31.13`, 17 columns total in `pbuildings:1411` & `wthr_floorplan_1..4.jpg`, `sources/east_door_1s02_and_east_facade_1411.jpg`):**
+  - **South of Brown connector (`y = -28.26..+3.75`, 9 columns `E-1..E-9`):** brick corner + rusticated limestone pier + `E-1` SE corner bay (`y ~ -25.3`, Row D dark recessed panel; Rows C, B, A 6/6 windows) + rusticated pier + **4 bays (`E-2..E-5`, `y ~ -22.5, -19.3, -16.2, -13.0`) framed by 5 giant Ionic limestone pilasters** + northern rusticated pier + **4 punched brick bays (`E-6..E-9`, room `114`)**.
+  - **Stair `1S02` East Grade Exit (`Col E-3`, 2nd pilastered bay from south, `y ~ -19.3 m`, `RR10c`/`RR13e`):** **At-grade double-leaf outswinging glazed door** (`~1.7 m` opening width; two outward swing arcs on `wthr_floorplan_1.jpg`; flush stone sill threshold onto concrete plaza with **zero exterior steps**), set in a classical moulded Indiana limestone surround with flat projecting horizontal limestone cornice hood (frieze inscribed **`CHEMISTRY`** in `pbuildings:1411`) right at/under the Row D belt course, flanked by **2 warm carriage wall lanterns** on the left and right limestone jambs (`maps_southeast_andrew_2019.png` + `pbuildings:1411`).
+  - **At Brown connector (`y = +3.75..+20.31`, 5 columns `E-10..E-14`):** Floors 2–4 bridge spans over an open 1st-floor pedestrian breezeway; Floor 1 has **accessible double entrance doors at `E-10` (`y ~ +4.8 m`, `1H02`)** and **4 ground-floor windows (`E-11..E-14`, `y ~ +8..+19 m`, rooms `116B, 116D, 116F, 116H`)**.
+  - **North of Brown connector (`y = +20.31..+31.13`, 3 columns `E-15..E-17`):** 3 punched brick bays ending at a **plain brick NE corner (no quoins)** (`pbuildings:1403`, `streetview_northeast_connection_2017.png`); Rows C, B, A are 6/6 windows, Row D has **3 solid grey infill panels** and **zero doors**.
+- **NE block north face (`x = +17.34..+38.44, y ~ +31.0`, 6 columns):** Directly confirmed by `pbuildings:1403` (`1954-12-16`) + `wthr_floorplan_1..4.jpg`: **6 brick columns** (plain brick NE corner, no quoins) stepping back 6.1 m into the 11-column North recess; Rows C, B, A 6/6 windows, Row D grey panels, **0 doors**.
+- **NW block north face (`x = -38.66..-17.67, y ~ +30.9`, 6 columns) & West facade (`x ~ -38.5, y = -28.26..+30.9`, 19 columns total, `RR13a-c`, `sources/rr12_rr13_west19_belts_281_proof.jpg`):**
+  - **NW block north face:** 6 recessed vertical brick bays (plain brick NW corner, **no quoins**) with small dark rectangular brick vents centered under every Row A window and between Row C and Row B (`sergeev_1999_june_nw_west.jpg`).
+  - **West facade (`19` columns North -> South across `sergeev_1999_june_nw_west.jpg`, `wthr_floorplan_1..3.jpg`, `oep_wthr_png`, and `pbuildings:1170` [whose left frame edge clips off the northernmost 5–6 brick columns]):**
+    1. **Plain brick NW corner** (no limestone quoins; `sergeev_1999`, `sv_northwest_2017`);
+    2. **14 punched brick window columns at `~2.77 m` pitch** (`y ~ +28.5 .. -8.0 m`): **Stair `1S05` grade double-leaf exit door** (`~0.77 m` leaves on `wthr_floorplan_1.jpg`) sits under the **7th brick column north of the pilasters (`8th from NW corner`, `y ~ +7.6 m`)**, with a moulded limestone surround and a **single central overdoor lantern sitting above the Row D belt course** (`z ~ +2.45..+3.05 m`). At Row D today (`sv_northwest_2017`, `oep_wthr_png`, `wthr_floorplan_1.jpg`), the northernmost 1–2 bays (`room 152`) carry opaque grey-taupe panels while the remaining brick bays south of `152` carry dark-tinted/dark-framed 6/6 windows (reading very dark charcoal in shade);
+    3. **Plain rusticated limestone pier** (`y ~ -10.3 m`) + **4 Ionic-pilaster bays at `~3.1 m` pitch** (framed by **5 giant Ionic limestone pilasters**, `y ~ -12.6, -15.7, -18.85, -22.0 m`): `1st` pilaster bay from N has a Row B upper-sash louver; **`3rd` pilaster bay from N (`y ~ -18.85 m`, Stair `1S06`)** has a **recessed modern flush grey metal double door** inside the original limestone portal surround/hood (`wthr_floorplan_1.jpg` double-door arcs + `oep_wthr_png` + `pbuildings:1170`);
+    4. **Rusticated limestone pier** + **1 SW corner bay (`y ~ -25.3 m`)** treated like the pilaster bays + **rusticated limestone pier + narrow brick SW corner**.
+- **Measured vertical belt & window schedule (`pbuildings:1170` 30.8 px/m + `pbuildings:1408` 26.5 px/m, grade `-0.60 m` to eave `+14.90 m`, `RR13f`, `sources/rr12_rr13_west19_belts_281_proof.jpg`):**
+  - Limestone base plinth / water table: `-0.60 .. -0.07 m` (`~0.53 m`); Row D opening: `-0.07 .. +1.67 m`.
+  - **Row D moulded limestone belt course:** **`+1.86 .. +2.35 m`** (`~0.49 m` tall).
+  - **Exposed red-brick band between Row D belt top and Row C sills:** **`+2.35 .. +3.25 m` (`~0.90 m` = 12–13 brick courses!)**, housing the rectangular brick vents (`z ~ +2.65..+2.90 m`) and the **`1S05` / `1S06` central overdoor lanterns (`z ~ +2.45..+3.05 m`)** cleanly below Row C stone sills (`+3.25..+3.38 m`).
+  - Row C window: `+3.38 .. +5.70 m`; spandrel / brick vent: `+5.70 .. +7.34 m`; Row B window: `+7.34 .. +9.72 m`; main entablature limestone belt: `+10.25 .. +11.10 m`; Row A window: `+11.37 .. +13.37 m`; upper limestone frieze + patinated copper cornice: `+13.70 .. +14.90 m` (copper `+14.19 .. +14.90 m`).
 - **Light courts and WTHR 200 well (`wthr_floorplan_2..5.jpg` + `aerial_esri_z20_plain.jpg` + `jwmcq_wthr104_wthr320_sheet.jpg`):**
   - **West court (`x -26.5..-14.0, y -17.0..-3.3`, roof `3.3 m` over `WTHR 160 & 172`):** Pale buff court brick; **North wall = 4 windows/floor (Floors 2–5)**; **West wall = 4 windows/floor (Floors 2–5)**; **South wall = 4 windows/floor (Floors 2–5)**; **East wall = 1 window/floor at Stair `S2` (`y ~ -14.5`, Floors 2–5)** and blank along shaft `262B`.
   - **East court (`x +14.0..+26.6, y -17.0..-3.3`, roof `3.5 m` over `WTHR 104`):** Pale buff court brick; **North wall = 6 windows/floor on Floors 2–4** (`WTHR 221/320/420`, confirmed by 6/6 court windows in `jwmcq_wthr104_wthr320_sheet.jpg`) and **0 on Floor 5**; **East wall = 4 windows/floor on Floors 2–4, 2 on Floor 5**; **South wall = 4 windows/floor on Floors 2–5**; **West wall = 0 windows (blank)**.

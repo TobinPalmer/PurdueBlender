@@ -59,10 +59,11 @@ M01, DD19, M04 (cache), M05 (cache), ECN_EXT, LIDAR2018, ESRI_Z18_Z20, GIS_FID64
 
 ## r02 (2026-12-07)
 
-- **SHA-256 `TBD`**, TBD bytes. Exact copy: `cache/<id>/assets/r02_TBD.blend`.
-- Builder: same script (r02 content committed in 19478c68), revision copy `build_materials_science_and_electrical_engineering_msee_second_pass_r02.py`. Built headless from the r00 cache copy through `tools/msee_build_views.py`: it runs the builder, then renders the inspection views from the saved file, and stops before rendering if anything lies below z -0.021. Log: `r02/builder_log.json`. Fresh-open check: `r02/fresh_open_check.json` (TBD).
-- Counts (builder log): TBD.
-- World bounds: TBD. z-min should be -0.02, the 1F finish plate at grade (r01: -12.0, the sub-basement).
+- **SHA-256 `22ac12741fcc36b3bec9d7b59a52d4c3fcdd10c46a0b4c9c01fe52eead0c5322`**, 1,741,919 bytes. Exact copy: `cache/<id>/assets/r02_22ac12741fcc.blend`.
+- Builder: the r02c script (SHA-256 `723990109d37...`, committed in 151034fd). Built headless from the r00 cache copy by `tools/msee_ensure_build.py` inside the same Blender job as the official set and the views; it stops the job if anything lies below z -0.021. Log: `r02/builder_log.json` (rev r02, warnings []). Fresh-open check: `r02/fresh_open_check.json` (same SHA, root present and identity, no objects without material, no external images or linked libraries).
+- Counts (builder log): 33,651 faces, 723 objects (722 meshes), 62 materials, 698 furniture instances, 150 stair risers.
+- World bounds (fresh-open check): X -38.27..38.271, Y -41.247..41.248, Z -0.02..19.68. z-min -0.02 is the 1F finish plate at grade (r01: -12.0, the sub-basement).
+- Not reviewed: r03 replaced it before a review slot was free. Its official set and `r02/views/` are the "before" renders for r03.
 - Official set: stock `scripts/second_pass/sp_render.py`. r01's `tools/sp_render_grade.py --ground-z 0` is no longer needed and is kept only as the r01 record.
 
 ### Below grade (brief 1.5)
@@ -112,7 +113,7 @@ E1 BEP_MSEE_PLAN_1F (cache only; handed to the research lead for indexing), EARC
 
 ### Before/after proof
 
-TBD (official r01 vs r02 pairs in `r02/comparisons/`, inspection views in `r02/views/`).
+No r02 pairs were made (r02 was not reviewed). The r03 section lists r02 -> r03 pairs for the r03 changes.
 
 ### Remaining uncertainties
 
@@ -146,3 +147,53 @@ Source: ECE_HISTORY_309 photo ECE309_TL (cache only; types and arrangement read 
 - Atrium ring-chandelier emission 4.0 -> 2.5 to avoid blow-out from the large lit area (no render yet).
 - Pre-build mock run (cache `r02/work/mock_r02c_rice.json`): every step completes, 33,651 faces, z_min -0.02, no undefined materials; opening counts unchanged from r02b. Not proof of the Blender build (see the note above).
 - msee_views.py cameras unchanged, so i_rice / i_rice_band stay directly comparable with r01.
+
+## r03 (2026-12-08)
+
+- **SHA-256 `647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05`**, 1,794,296 bytes (the builder log's `out_sha256` matches the file). Built 01:31Z from the r00 cache copy by `tools/msee_ensure_build.py`, in the same Blender job as the stock sp_render official set and the msee_views views. Exact copy: `cache/<id>/assets/r03_647e434bb1de.blend` (made after the job).
+- Counts (builder log): 36,422 faces, 690 objects (689 meshes), 68 materials, 665 furniture instances, 238 stair risers (88 of them in the core stair), z_min -0.02, warnings []. Bounds (`r03/inspection.json`) unchanged from r02: X -38.270..38.271, Y -41.247..41.248, Z -0.02..19.68.
+- Fresh-open check (`r03/fresh_open_check.json`, run 01:38Z on this SHA): scene, collection and AssetRoot present, root at identity, no linked libraries, no external images, no objects without material; footprint digest `df592292...` (16 vertices), the same as r02.
+- Builder: SHA-256 `517c85f9d168d2f85fe8d446557422d855396a59816cb35f0ad37cb032366ffc` (installed 00:59:40Z), made from r02c by the cache patch scripts `r03/work/patch_a.py` and `patch_b.py`. The builder log carries `r03` (sources, changes, deviations).
+- Sources: research answers RA4-RA7 (research commit 513de6a3: Brown wall, core stair, elevator recess, Starbucks photos, RQ6/RQ7 measurement sheet) and RA8 a-e (c8130e34: 2F/3F corridor jog, upper elevator lobby, 3F side corridor, 2F side galleries). Positions, sizes and finishes of the additions below are estimates unless a measurement is cited.
+- Pre-build mock run (cache `r03/work/mock_r03.json`; not proof of the Blender build): every step completes, 36,422 faces, z_min -0.02, no undefined materials, warnings [].
+
+### Atrium and core (1F-3F, X'' -7.42..14.84)
+
+- Max W. Brown atrium is two storeys (RA8 e): 1F floor X'' -7.42..7.42 out to the SW wall; 2F side galleries at |X''| 4.20..7.42 run to the SW wall with glass balustrades, bronze posts and cap rails (post spacing an estimate); the well (|X''| < 4.20) is ceiled on the 2F ceiling line (9.31). The spine columns rise to the well ceiling. The r02 SE feature wall and cafe alcove are removed.
+- Brown-wall core stair (RA4-RA7): an enclosed stair at X'' 7.295..11.50, clear Y' -2.63..1.17, 1F to roof, two switchbacks per storey with a landing between (88 risers in the mock run). Its NW face (X'' 7.22) carries the raised "Max W. Brown Atrium" letters, scaled to the 4.29 m run measured on the RQ6/RQ7 sheet. Wall, base and band heights on this face are open (RESEARCH REQUEST 9).
+- Elevator core SW of the stair (RA4/RA5): recess X'' 7.42..8.04, Y' -8.24..-6.11 off the atrium with a soffit at 3.90 and a double door (1.4 m, at Y' -7.53) to the 1F elevator lobby; restrooms and a janitor closet beside it. Cars at X'' 10.45 and 12.95 (passenger + freight; positions estimates).
+- 1F NE passage (RA6) Y' 1.36..8.11 between the core and the Starbucks, with linear LED ceiling lights and a round column; the Starbucks (RA6/RA7) behind a black-framed glass front: 6 tables, 9 pendants, 3 menu boards, dark open ceiling.
+- 2F/3F (RA8 a-c): the corridor jogs round the stair (X'' 5.525..13.275 to Y' 3.935); upper elevator lobby (SW wall at Y' 8.175, estimate); 3F side corridor to the upper lobby with a small office; 2F windowless rack room NE of the jog (BEP 2F note; rows, sizes and the CRAC unit are estimates).
+- Corridor walls are shortened or skipped round the core; closed door leaves follow the BEP 1F plan E1 (estimate).
+- Chandelier rings (RA3) are smaller and hung lower to fit the two-storey well.
+
+### Rice studio
+
+- A plum soffit band carries the perimeter downlights; the radial beams stop at the soffit and short of the hubs (ECE2019_RICE; estimates).
+
+### Exterior
+
+- End-wall alcoves (RA2 span + RA4-RA7): 2.80 m wide, 1.35 m deep, 3.05 m head (r02: 2.10 x 1.20 estimate), with a 1.83 m bronze door pair, side-lights and a transom at the back and a lantern on the SW pier.
+- SE/NW bridge doors: 1.83 m bronze pair, leaf head 2.20, transom to 3.05, with lanterns on both jambs.
+
+### Deviations from the research answers (estimates)
+
+- Corridor jog SE end at X'' 13.275, not RA8 a's 12.2 (keeps a 1.6 m return).
+- Bridge-door setback 0.34 m, not 0.6-0.9 m (capped by the wall depth).
+- 2F NW gallery door at Y' -4.6 (a shelf blocks -3.1).
+
+### Before/after proof
+
+Pairs in `r03/comparisons/` (made 2026-12-08 02:50Z with cache `r04/work/ba_pair.py`). In each pair, r02 (SHA 22ac1274) is on the left and r03 (SHA 647e434b) on the right, and both renders use the same camera:
+- `before_after_i_brown.jpg` and `before_after_i_cafe.jpg`: the msee_views cameras for these views have not changed since commit 49da2e46 (checked with git log of `tools/msee_views.py`). The pairs show:
+  - the r02 feature wall and cafe alcove replaced by the core stair's NW face with the lettering;
+  - the elevator recess with its double door and soffit downlights;
+  - a defect that is new in r03: dark vertical stripes on the blue-grey face where the core cross walls meet it (coplanar end faces). r04 patch C targets this; r03 -> r04 pairs will check it.
+- `before_after_eye_north_endwall.jpg`: a crop of the stock official eye_north view (same camera, bounds unchanged). It shows the new lanterns at the end-wall alcove and bridge-door openings. The 2.80 m alcove size cannot be read at this scale.
+- No before/after pair exists for the following, so they are unverified: the 2F side galleries, core stair interior, NE passage and Starbucks, 2F/3F jog, upper lobby, rack room, chandelier rings, Rice soffit band and bridge-door details.
+  - Why: the r03 view job was killed by the 02:15Z restart, and the m_ECE2019_BROWN camera was refit between r02 and r03.
+  - r03 single views of the passage, recess and Starbucks are in `r03/views/`, with no r02 counterparts.
+
+### Remaining uncertainties
+
+- Brown wall heights (RESEARCH REQUEST 9): my camera fit of ECE2019_BROWN suggests about 4.6-4.8 m to the band top; the model has a 3.25-3.60 band under the 3.60 1F ceiling. This is an estimate, not applied in r03.

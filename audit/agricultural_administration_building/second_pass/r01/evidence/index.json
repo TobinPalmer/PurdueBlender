@@ -1,0 +1,95 @@
+{
+ "note": "Modeler diagnostic crops of research reference photos (pixel grids are source-image coordinates). Diagnostic only; not renders, not review evidence of the model.",
+ "images": [
+  {
+   "file": "s09_portal_x170-500_y600-910.jpg",
+   "source_crop": "s09_portal2.png",
+   "caption": "S09 north portal, src x170-500 y600-910 at 2.4x",
+   "size": [
+    792,
+    766
+   ]
+  },
+  {
+   "file": "s09_pediment_entablature_x150-620_y170-440.jpg",
+   "source_crop": "s09_top.png",
+   "caption": "S09 pediment, cornice, brick frieze, architrave, window head; src x150-620 y170-440 at 1.7x",
+   "size": [
+    799,
+    481
+   ]
+  },
+  {
+   "file": "s03_pavilion_frame_window_portal.jpg",
+   "source_crop": "s03_pav_ph.png",
+   "caption": "S03 E05 pavilion: stone frame, 3-col window, sill band, hood, portal; 2x crop",
+   "size": [
+    640,
+    802
+   ]
+  },
+  {
+   "file": "s04_portal_oblique_x820-1020_y200-620.jpg",
+   "source_crop": "s04_portal.png",
+   "caption": "S04 NW oblique of the north portal, src x820-1020 y200-620 at 2.5x",
+   "size": [
+    500,
+    1072
+   ]
+  },
+  {
+   "file": "s03_e03_modillions_x860-1060_y225-345.jpg",
+   "source_crop": "s03_e03_top.png",
+   "caption": "S03 E03 cornice modillion spacing, src x860-1060 y225-345 at 3.5x",
+   "size": [
+    700,
+    442
+   ]
+  },
+  {
+   "file": "s03_stair.jpg",
+   "source_crop": "s03_stair_ph3.png",
+   "caption": "S03 north stair crop",
+   "size": [
+    720,
+    502
+   ]
+  },
+  {
+   "file": "pb120_archival_pavilion_x230-430_y85-260.jpg",
+   "source_crop": "pb120_pav.png",
+   "caption": "archival hires_pb_120 pavilion (original frieze panel), x230-430 y85-260 at 4x",
+   "size": [
+    800,
+    722
+   ]
+  },
+  {
+   "file": "s08_east_f2_heads_entablature.jpg",
+   "source_crop": "s08_f2_zoom.png",
+   "caption": "S08 east face F2 heads, architrave, brick frieze, modillion cornice (oblique)",
+   "size": [
+    885,
+    922
+   ]
+  },
+  {
+   "file": "s03_pavilion_overlay_baseline_builder.jpg",
+   "source_crop": "s03_pav_ov.png",
+   "caption": "painter overlay of the PRE-r01 builder through fitted cam S03 (diagnostic)",
+   "size": [
+    640,
+    802
+   ]
+  },
+  {
+   "file": "s09_overlay_edges_pre_r01.jpg",
+   "source_crop": "r01_S09_edges.png",
+   "caption": "edge overlay of the PRE-r01 builder through fitted cam S09 (diagnostic)",
+   "size": [
+    768,
+    1046
+   ]
+  }
+ ]
+}

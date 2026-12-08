@@ -1,7 +1,7 @@
 {
   "building_id": "neil_armstrong_hall",
   "updated_at": "2026-12-07",
-  "total_retained_views": 49,
+  "total_retained_views": 50,
   "coverage_summary": {
     "north_stadium_ave": [
       "V01",
@@ -51,12 +51,14 @@
       "V12",
       "V14",
       "V15",
-      "V16"
+      "V16",
+      "V50"
     ],
     "roof_and_penthouse_truss": [
       "V15",
       "V16",
-      "V29"
+      "V29",
+      "V50"
     ],
     "interior_atrium_and_lobby": [
       "V21",
@@ -1054,6 +1056,26 @@
         "south loading dock rhythm"
       ],
       "sha256": "fd713c5194860a5dbc332d1eb92a26c81a9ef378d0db0eb3899002240849802b"
+    },
+    {
+      "view_id": "V50",
+      "file": "annotated_roof_and_east_end_req8.jpg",
+      "local_path": "audit/neil_armstrong_hall/second_pass/sources/annotated_roof_and_east_end_req8.jpg",
+      "provider": "Derived composite measurement sheet from retained sources (Sensors 2020 fig4b, dbwm_1, na_ortho_2023_hr)",
+      "source_page": null,
+      "capture_date": "2026-12-08",
+      "retrieved_date": "2026-12-08",
+      "kind": "diagram",
+      "camera_coords_latlon": null,
+      "camera_elevation_class": "plan_diagram",
+      "perspective": "diagram",
+      "view_direction_and_features": "DIAGRAM (Request 8): (1) Sensors 2020 fig4b East Plan calibrated by 3.0 m corridor (0.1154 m/px) + dbwm_1 zoom proving 1 door bay (2.2 m) + 5 stair-curtain-wall panes (8.6 m) before E_TIP + 4 NE-wrap panes (6.2 m, no doors) after E_TIP; (2) Ortho 2023 Penthouse footprint x=-56.2..+43.35, y=-5.7..+10.9 (diagonal W end (-56.2,10.9)->(-39.6,-5.7)) and East Court (x>43.35, chiller skid x=48.8..51.0 y=-4.5..+2.2, 2 N-S trusses at x=53.0 & 58.3 + 3 NW-SE diagonal trusses)",
+      "covers": [
+        "east entrance glazing geometry",
+        "penthouse coordinates and louvers",
+        "east court fans and lattice trusses"
+      ],
+      "sha256": "cbb5e9e5f6a5c01b20a04eab203e021136c250a77efb442b61e07b972f9ee428"
     }
   ]
 }

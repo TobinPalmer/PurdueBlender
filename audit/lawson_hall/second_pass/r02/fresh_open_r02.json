@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\lawson_hall\\assets\\r02_build.blend",
+ "asset_sha256": "2bdcb617ee5e30b64f891cb9ce97a274ea7c5627763ecdbaf42301a7afe2f92a",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 588,
+ "mesh_count": 586,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -26.0,
+   22.0
+  ],
+  [
+   -55.0,
+   52.0
+  ],
+  [
+   -0.345,
+   19.25
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

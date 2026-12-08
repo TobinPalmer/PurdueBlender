@@ -2,9 +2,11 @@
   "building_id": "mechanical_engineering",
   "rank": 2,
   "agent_conversation_id": "39cc46f6-be52-46b7-8f55-e8f13170cd6d",
-  "phase": "research",
-  "current_revision": null,
-  "current_asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
+  "mode": "exterior_and_interior",
+  "interior_status": {"level": "partial", "summary": "r03: bar, Gatewood, 1929 and 1942/1948 wings with slabs at the I22/plan levels, corridors, rooms, stairs, Hollander Atrium with the Heavilon clock, classroom 1130, portal hall stair; furniture and room uses are labelled estimates; basement documented as not modelled (brief 1.5).", "evidence": ["I01-I06", "I10-I15", "I18", "I22"], "checked_revision": "r03"},
+  "phase": "in_review",
+  "current_revision": "r03",
+  "current_asset_sha256": "fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab",
   "reviews": [],
   "prior_reviews_not_this_batch": [
     {"review": "review_baseline_2026-11-03", "asset_sha256": "06dd926bcd5c71edcb54a9f7a2073f88048b31664e7e423b9b64bcfed54d561b", "score": 2.45, "line": "Tobin master run"},
@@ -20,6 +22,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Rossen local r1-r5 imported as reference (commit 25f1120). Next: compare lines, baseline inspection, research, then r03.",
-  "updated_at": "2026-12-07T00:25:00-05:00"
+  "notes": "r03 (fc9eb2ff2530) in primary review review_r03 (reviewer 9989e49d, resumed after the 02:10Z restart; its Blender job started 02:39Z). r04 parts batches 1-4 committed (245089ce; REQ 12 a-i folded in), builder _r04.py sha 6D620C8F, dry-run checked without Blender (tools/drycheck_builder.py: compiles, no undefined globals, 254 built objects, only the 6 behind-glass hits that predate r04). Staged r04 build + full render job (task-3036) queued 02:21Z on a cache copy of the base asset (cache/mechanical_engineering/stage_r04), waiting for a slot; official asset untouched until review_r03 returns. Split research mode: lead c72e1e2a (REQ 1-12 answered; REQ 13 after review_r03).",
+  "updated_at": "2026-12-07T21:50:00-05:00"
 }

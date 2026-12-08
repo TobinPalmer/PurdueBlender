@@ -77,9 +77,9 @@ SCREEN_Y = -27.6                  # glazed vestibule screen
 LOBBY_TOP = -23.6                 # head of the two side flights = edge of the 2nd-floor lobby
 FLIGHT_X, STRINGER_X = 1.8, 2.8   # centre flight half width / outer face of the marble stringer walls
 COUNTER_SIDE = 1                  # the Commons study bar (reeded divider, Commons photo 1) is on the east side
+PORTAL_HEAD = 2.60                # 2nd-floor portal head above FFL[2]: head fascia ~2.6 m in Commons photo 1 (r02)
 DISP_X0, DISP_X1, DISP_SAG = -3.1, 3.3, 0.25   # 2H01 display wall between the WTHR 200 doors; plan bulge
 DOOR_PLAQUE_X = (-5.75, 5.8)      # room plaques beside the two WTHR 200 doors (outer jamb side)
-H_ROWS = 17                       # WTHR 200 tiers (16 seat rows + back cross aisle)
 H_CY = 35.0                       # centre of the seat arcs (north of the lecture bench)
 FACING = {'N': (0.0, 1.0), 'S': (0.0, -1.0), 'E': (1.0, 0.0), 'W': (-1.0, 0.0)}
 
@@ -203,10 +203,11 @@ def build_lobby(B):
                 lb.box(xm + dx - 0.015, SCREEN_Y + dy - 0.015, VEST_Z + 0.85, xm + dx + 0.015,
                        SCREEN_Y + dy + 0.015, VEST_Z + 1.75, 'steel')
     # lobby side walls (double height). 2nd floor: a counter-height portal from the Commons study bar (east)
-    # and a parapet portal plus a doorway from the 281 lounge (west) onto the void (Commons photos 1 and 3)
+    # and a parapet portal plus a doorway from the 281 lounge (west) onto the void (Commons photos 1 and 3).
+    # West parapet: cap ~1.20, reeded band to the rail at ~1.45-1.48 (Commons photo 1 geometry, r02)
     for s in (-1, 1):
-        sill = 0.95 if s == COUNTER_SIDE else 1.05
-        ents = [(-29.9, -24.1, sill, 2.15, 'open')]
+        sill = 0.95 if s == COUNTER_SIDE else 1.20
+        ents = [(-29.9, -24.1, sill, PORTAL_HEAD, 'open')]
         ents += [D(-22.5)] if s == COUNTER_SIDE else [(-23.4, -22.4, 0.0, DOOR_H, 'open')]
         thin_wall(lb, 'x', s * LOBBY_W, y_in, -20.075, FFL[1] - 0.02, CEIL[2], FFL[2], ents, mat='plaster_warm',
                   t=0.2, leaf=lb, glass=gl)
@@ -220,17 +221,17 @@ def build_lobby(B):
             lb.box(xp0, ya, FFL[1], xp1, yb, CEIL[2] - 0.5, 'marble_dark')
         # light fascia lip over the portal head; 2nd-floor stone wainscot north of the void pier
         xf0, xf1 = sorted((x0, x0 - s * 0.05))
-        lb.box(xf0, -29.9, FFL[2] + 2.15, xf1, -24.1, FFL[2] + 2.25, 'ceiling')
+        lb.box(xf0, -29.9, FFL[2] + PORTAL_HEAD, xf1, -24.1, FFL[2] + PORTAL_HEAD + 0.10, 'ceiling')
         lb.box(xa, -21.98 if s == COUNTER_SIDE else -22.38, FFL[2], xb, -20.075, FFL[2] + 0.85, 'marble_dark')
         if s != COUNTER_SIDE:
             # west portal: stone sill cap and a reeded glass parapet band on steel posts
             xw = s * LOBBY_W
             xc0, xc1 = sorted((s * (LOBBY_W - 0.13), s * (LOBBY_W + 0.13)))
             lb.box(xc0, -29.9, FFL[2] + sill, xc1, -24.1, FFL[2] + sill + 0.04, 'marble_dark')
-            gl.box(xw - 0.01, -29.9, FFL[2] + sill + 0.04, xw + 0.01, -24.1, FFL[2] + sill + 0.40, 'glass_reeded')
-            lb.box(xw - 0.02, -29.9, FFL[2] + sill + 0.40, xw + 0.02, -24.1, FFL[2] + sill + 0.43, 'steel')
+            gl.box(xw - 0.01, -29.9, FFL[2] + sill + 0.04, xw + 0.01, -24.1, FFL[2] + sill + 0.25, 'glass_reeded')
+            lb.box(xw - 0.02, -29.9, FFL[2] + sill + 0.25, xw + 0.02, -24.1, FFL[2] + sill + 0.28, 'steel')
             for yp in (-29.85, -27.0, -24.15):
-                lb.box(xw - 0.02, yp - 0.02, FFL[2] + sill + 0.04, xw + 0.02, yp + 0.02, FFL[2] + sill + 0.40,
+                lb.box(xw - 0.02, yp - 0.02, FFL[2] + sill + 0.04, xw + 0.02, yp + 0.02, FFL[2] + sill + 0.25,
                        'steel')
     # bronze dedication plaque and directory board on the vestibule walls (proud of the stone cladding)
     lb.box(-W + 0.03, -29.6, 1.9, -W + 0.05, -28.4, 2.7, 'bronze')
@@ -261,90 +262,7 @@ def build_lobby(B):
             lt.cyl(x, y, 5.0, 5.03, 0.075, 'steel', 12)
 
 
-# ---------------------------------------------------------------------------------------------- WTHR 200
-
-def hall_row_y(i, x):
-    R = H_CY + 1.0 + i * 0.93125
-    return H_CY - math.sqrt(R * R - x * x)
-
-
-def hall_row_z(i):
-    return FFL[1] + (i + 1) * (FFL[2] - FFL[1]) / H_ROWS
-
-
-def build_hall200(B):
-    x0, y0, x1, y1 = HALL
-    tf = B('WTHR2_Hall200_Tiers')
-    tf.box(HALL_X[0], HALL_X[1], ZB, HALL_X[2], HALL_X[3], FFL[1], 'vinyl')
-    zp = FFL[1] + 0.15
-    tf.box(x0, 0.7, FFL[1], x1, y1, zp, 'oak')                                   # lecture platform
-    xs = [x0 + (x1 - x0) * k / 16.0 for k in range(17)]
-    for i in range(H_ROWS):
-        z = hall_row_z(i)
-        zq = FFL[1] if i == 0 else hall_row_z(i - 1)
-        for k in range(16):
-            xa, xb = xs[k], xs[k + 1]
-            fa, fb = hall_row_y(i, xa), hall_row_y(i, xb)
-            if i < H_ROWS - 1:
-                ba, bb = hall_row_y(i + 1, xa), hall_row_y(i + 1, xb)
-            else:
-                ba = bb = y0
-            tf.poly([(xa, ba, z), (xb, bb, z), (xb, fb, z), (xa, fa, z)], 'carpet', (0, 0, 1))
-            tf.poly([(xa, fa, zq), (xb, fb, zq), (xb, fb, z), (xa, fa, z)], 'wood_panel', (0, 1, 0))
-    # fixed seats with continuous writing desks, three blocks and two radial aisles in line with the doors
-    st = B('WTHR2_Hall200_Seating')
-    for i in range(H_ROWS - 1):
-        z = hall_row_z(i)
-        R = H_CY + 1.0 + i * 0.93125
-        for (xa, xb) in ((-9.2, -4.9), (-3.7, 3.7), (4.9, 9.2)):
-            n = int((xb - xa) / 0.55)
-            s0 = xa + (xb - xa - n * 0.55) / 2.0 + 0.275
-            for j in range(n):
-                xsj = s0 + j * 0.55
-                fy = hall_row_y(i, xsj)
-                b = (xsj / R, (fy - H_CY) / R)
-                t = (-b[1], b[0])
-                pbox(st, xsj, fy, t, b, -0.275, 0.275, 0.05, 0.35, z + 0.70, z + 0.73, 'oak')
-                pbox(st, xsj, fy, t, b, -0.275, 0.275, 0.05, 0.08, z, z + 0.70, 'wood_panel')
-                pbox(st, xsj, fy, t, b, -0.23, 0.23, 0.50, 0.88, z + 0.40, z + 0.46, 'seat_fabric')
-                pbox(st, xsj, fy, t, b, -0.23, 0.23, 0.84, 0.90, z + 0.46, z + 0.95, 'seat_fabric')
-                pbox(st, xsj, fy, t, b, -0.03, 0.03, 0.62, 0.80, z, z + 0.40, 'steel')
-    # lecture bench, lectern, boards, projection screen, fume hoods on the side walls
-    fr = B('WTHR2_Hall200_Front')
-    fr.box(-4.0, 2.1, zp, 4.0, 3.0, zp + 0.86, 'casework')
-    fr.box(-4.05, 2.05, zp + 0.86, 4.05, 3.05, zp + 0.90, 'phenolic')
-    fr.box(-4.0, 2.06, zp + 0.02, 4.0, 2.10, zp + 0.84, 'wood_panel')
-    fr.box(-0.35, 2.35, zp + 0.90, 0.35, 2.80, zp + 0.905, 'steel')
-    fr.cyl(0.0, 2.9, zp + 0.90, zp + 1.25, 0.015, 'steel', 8)
-    fr.box(5.0, 2.2, zp, 5.6, 2.8, zp + 1.10, 'oak')
-    fn = Face('y', y1, -1)
-    for (a, b) in ((-6.4, -2.2), (-2.1, 2.1), (2.2, 6.4)):
-        fn.box(fr, a, b, 0.0, 0.04, 0.35, 2.55, 'chalkboard')
-    fn.box(fr, -6.5, 6.5, 0.0, 0.05, 2.55, 2.62, 'oak')
-    fn.box(fr, -6.5, 6.5, 0.0, 0.12, 0.31, 0.35, 'oak')
-    fn.box(fr, -4.5, 4.5, 0.0, 0.02, 3.40, 7.40, 'screen')
-    fn.box(fr, -4.7, 4.7, 0.0, 0.16, 7.40, 7.58, 'frame')
-    for f in (Face('x', x1, -1), Face('x', x0, 1)):
-        fume_hood((fr, fr, fr, fr), f, 2.0, 3.8, zp)
-    # projection booth at the back centre (on the cross aisle)
-    zb = FFL[2]
-    fr.box(-1.3, y0, zb, 1.3, -15.95, zb + 1.0, 'wood_panel')
-    fr.box(-1.3, y0, zb + 1.6, 1.3, -15.95, zb + 2.1, 'wood_panel')
-    for (a, b) in ((-1.3, -1.2), (1.2, 1.3)):
-        fr.box(a, y0, zb + 1.0, b, -15.95, zb + 1.6, 'wood_panel')
-    B('WTHR2_Interior_Glass').poly([(-1.2, -15.97, zb + 1.0), (1.2, -15.97, zb + 1.0), (1.2, -15.97, zb + 1.6),
-                                    (-1.2, -15.97, zb + 1.6)], 'glass', (0, 1, 0))
-    # suspended plaster ceiling with light panels (ESTIMATE: 8.8 m; the roof deck is at 11.3)
-    cl = B('WTHR2_Hall200_Ceiling')
-    zc = 8.8
-    cl.box(x0, y0, zc, x1, y1, zc + 0.1, 'ceiling')
-    for cx in (-6.75, -2.25, 2.25, 6.75):
-        for cy in (-14.5, -11.0, -7.5, -4.0, -0.5, 3.0):
-            cl.poly([(cx - 0.6, cy - 0.6, zc - 0.01), (cx + 0.6, cy - 0.6, zc - 0.01),
-                     (cx + 0.6, cy + 0.6, zc - 0.01), (cx - 0.6, cy + 0.6, zc - 0.01)], 'light_panel', (0, 0, -1))
-
-
-# ---------------------------------------------------------------------------------------------- WTHR 120 / 160
+# ---------------------------------------------------------------------------------------------- classroom helpers (p6b3)
 
 def table_room(acc, ch, x_rows, y_spans, zf):
     """Rows of 0.6 m tables facing west with chairs on their east side."""
@@ -362,22 +280,6 @@ def table_room(acc, ch, x_rows, y_spans, zf):
 def board_wall(acc, face, u0, u1, zf):
     face.box(acc, u0, u1, 0.0, 0.03, zf + 0.9, zf + 2.15, 'chalkboard')
     face.box(acc, u0 - 0.1, u1 + 0.1, 0.0, 0.10, zf + 0.86, zf + 0.9, 'oak')
-
-
-def build_room120(B):
-    zf = FFL[1]
-    acc = B('WTHR2_Room120')
-    ch = B('WTHR2_Room120_Chairs')
-    board_wall(acc, Face('x', 12.575 + PT / 2, 1), -13.6, -4.4, zf)
-    acc.box(13.2, -11.0, zf, 14.0, -6.5, zf + 0.86, 'casework')
-    acc.box(13.15, -11.05, zf + 0.86, 14.05, -6.45, zf + 0.90, 'phenolic')
-    table_room(acc, ch, [15.0 + 1.3 * k for k in range(8)], ((-16.5, -10.5), (-9.5, -3.5)), zf)
-    # lecture room under the west court (OEP: WTHR 160/172 are 1st-floor lecture rooms; position ESTIMATE)
-    acc = B('WTHR2_Room160')
-    board_wall(acc, Face('x', -26.95 + PT / 2, 1), -13.3, -6.7, zf)
-    acc.box(-26.1, -11.4, zf, -25.3, -8.6, zf + 0.86, 'casework')
-    acc.box(-26.15, -11.45, zf + 0.86, -25.25, -8.55, zf + 0.90, 'phenolic')
-    table_room(acc, ch, [-24.4 + 1.3 * k for k in range(7)], ((-16.6, -10.6), (-9.6, -3.6)), zf)
 
 
 # ---------------------------------------------------------------------------------------------- Leighty Commons

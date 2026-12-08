@@ -1,0 +1,5610 @@
+{
+ "scenes": [
+  "Building_massing_union_club_hotel_0d22460"
+ ],
+ "collections": {
+  "Asset_massing_union_club_hotel_0d22460": [
+   "Union Club Hotel",
+   "AssetRoot",
+   "UCH_SBody_Walls",
+   "UCH_SBody_Glass",
+   "UCH_SBody_Frame",
+   "..."
+  ]
+ },
+ "children_of_asset": [],
+ "libraries": [],
+ "images": [
+  [
+   "Render Result",
+   "VIEWER",
+   false,
+   ""
+  ]
+ ],
+ "root_matrix_identity": true,
+ "root_parent": null,
+ "not_under_root": [],
+ "objects": [
+  {
+   "name": "Union Club Hotel",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 106,
+   "f": 55,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.8,
+    -284.83,
+    -0.25
+   ],
+   "bmax": [
+    276.51,
+    -165.41,
+    0.0
+   ],
+   "props": {
+    "GIS_FID": "663",
+    "GIS_Name": "Purdue Memorial Union Club",
+    "Official_Name": "Union Club Hotel",
+    "Height_Evidence": "GIS R=63.1 and Extrution=72; units undocumented. If feet, th",
+    "Floor_Evidence": "GIS NUM_LEVELS=7; seven above-grade levels modeled; floor el",
+    "Plan_Source": "Purdue official building GIS FID 663; current WGS84 polygon ",
+    "Roof_Evidence": "Current Marriott Union Club Hotel exterior gallery shows sla",
+    "Facade_Evidence": "Current Marriott gallery confirms red brick, pale stone trim",
+    "Entrance_Tower_Evidence": "Circle Design Group / Union Club Hotel exterior image direct"
+   }
+  },
+  {
+   "name": "AssetRoot",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "UCH_SBody_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 484,
+   "f": 319,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    241.02,
+    -276.07,
+    0.0
+   ],
+   "bmax": [
+    257.15,
+    -240.67,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SBody_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 448,
+   "f": 336,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    241.14,
+    -275.0,
+    0.0
+   ],
+   "bmax": [
+    256.96,
+    -240.86,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SBody_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2120,
+   "f": 1590,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    241.16,
+    -275.0,
+    -0.0
+   ],
+   "bmax": [
+    257.01,
+    -240.8,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SBody_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2704,
+   "f": 2028,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.9,
+    -276.19,
+    -0.0
+   ],
+   "bmax": [
+    257.27,
+    -240.54,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SBody_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 264,
+   "f": 198,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    241.02,
+    -272.12,
+    -0.0
+   ],
+   "bmax": [
+    241.15,
+    -266.09,
+    6.23
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SouthEnd_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 38,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.51,
+    -284.42,
+    0.0
+   ],
+   "bmax": [
+    250.3,
+    -276.07,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SouthEnd_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    240.7,
+    -279.15,
+    1.0
+   ],
+   "bmax": [
+    240.71,
+    -277.51,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SouthEnd_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 240,
+   "f": 180,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    240.65,
+    -279.15,
+    1.0
+   ],
+   "bmax": [
+    240.71,
+    -277.5,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_SouthEnd_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 528,
+   "f": 396,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.39,
+    -284.52,
+    -0.0
+   ],
+   "bmax": [
+    250.42,
+    -275.94,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 0,
+   "f": 0,
+   "mats": [
+    "UCH_Limestone.001",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bmax": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 96,
+   "f": 72,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    239.52,
+    -284.41,
+    0.35
+   ],
+   "bmax": [
+    240.16,
+    -280.95,
+    9.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 832,
+   "f": 624,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    239.47,
+    -284.45,
+    0.35
+   ],
+   "bmax": [
+    240.16,
+    -280.92,
+    9.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 336,
+   "f": 252,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    239.22,
+    -284.94,
+    -0.0
+   ],
+   "bmax": [
+    240.59,
+    -280.42,
+    10.48
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Carved",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_CarvedStone"
+   ],
+   "bmin": [
+    239.37,
+    -284.52,
+    1.98
+   ],
+   "bmax": [
+    240.07,
+    -280.84,
+    7.35
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Membrane"
+   ],
+   "bmin": [
+    239.63,
+    -284.53,
+    10.25
+   ],
+   "bmax": [
+    240.43,
+    -280.84,
+    10.34
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 24,
+   "f": 18,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    239.33,
+    -284.83,
+    10.3
+   ],
+   "bmax": [
+    240.51,
+    -280.54,
+    10.48
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CantedBay_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 24,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    239.28,
+    -284.88,
+    10.48
+   ],
+   "bmax": [
+    240.56,
+    -280.49,
+    10.75
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockA_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 42,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.3,
+    -284.4,
+    0.0
+   ],
+   "bmax": [
+    261.04,
+    -280.02,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockA_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    260.7,
+    -283.86,
+    0.5
+   ],
+   "bmax": [
+    260.72,
+    -282.44,
+    9.6
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockA_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 352,
+   "f": 264,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    260.71,
+    -283.86,
+    0.5
+   ],
+   "bmax": [
+    260.77,
+    -282.44,
+    9.6
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockA_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 344,
+   "f": 258,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.2,
+    -284.5,
+    -0.0
+   ],
+   "bmax": [
+    261.14,
+    -279.91,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockA_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    249.93,
+    -284.4,
+    9.98
+   ],
+   "bmax": [
+    261.37,
+    -280.13,
+    14.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockAN_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    250.3,
+    -280.58,
+    9.9
+   ],
+   "bmax": [
+    261.04,
+    -280.13,
+    14.35
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_BlockAN_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.22,
+    -280.63,
+    9.78
+   ],
+   "bmax": [
+    261.12,
+    -280.06,
+    14.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 10,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.3,
+    -280.16,
+    0.0
+   ],
+   "bmax": [
+    256.04,
+    -276.07,
+    5.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    255.84,
+    -278.63,
+    0.0
+   ],
+   "bmax": [
+    255.85,
+    -277.63,
+    2.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    255.85,
+    -278.63,
+    -0.0
+   ],
+   "bmax": [
+    255.9,
+    -277.62,
+    2.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    255.86,
+    -280.22,
+    -0.0
+   ],
+   "bmax": [
+    256.1,
+    -276.0,
+    5.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLinkUpper_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 38,
+   "f": 23,
+   "mats": [
+    "UCH_Limestone.001",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.3,
+    -280.16,
+    5.0
+   ],
+   "bmax": [
+    256.04,
+    -276.07,
+    9.1
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLinkUpper_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 30,
+   "f": 17,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    255.84,
+    -278.63,
+    6.0
+   ],
+   "bmax": [
+    255.85,
+    -277.63,
+    8.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLinkUpper_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 42,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    255.85,
+    -278.63,
+    6.0
+   ],
+   "bmax": [
+    255.9,
+    -277.62,
+    8.39
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLinkUpper_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 72,
+   "f": 42,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    255.86,
+    -278.77,
+    5.89
+   ],
+   "bmax": [
+    256.14,
+    -277.49,
+    8.66
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Membrane"
+   ],
+   "bmin": [
+    250.6,
+    -279.86,
+    9.05
+   ],
+   "bmax": [
+    255.74,
+    -276.37,
+    9.14
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 12,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.3,
+    -280.16,
+    9.1
+   ],
+   "bmax": [
+    256.04,
+    -276.07,
+    9.7
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_CLink_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 16,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.25,
+    -280.21,
+    9.7
+   ],
+   "bmax": [
+    256.09,
+    -276.02,
+    9.78
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 29,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.15,
+    -276.05,
+    0.0
+   ],
+   "bmax": [
+    257.5,
+    -270.86,
+    10.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    257.3,
+    -274.23,
+    4.2
+   ],
+   "bmax": [
+    257.31,
+    -272.81,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 160,
+   "f": 120,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    257.31,
+    -274.23,
+    4.2
+   ],
+   "bmax": [
+    257.36,
+    -272.8,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 176,
+   "f": 132,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.05,
+    -276.15,
+    -0.0
+   ],
+   "bmax": [
+    257.6,
+    -270.76,
+    10.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    252.8,
+    -275.5,
+    9.71
+   ],
+   "bmax": [
+    257.35,
+    -271.46,
+    12.42
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBayE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    257.1,
+    -275.38,
+    9.7
+   ],
+   "bmax": [
+    257.5,
+    -271.58,
+    12.54
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBayE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 20,
+   "f": 14,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.05,
+    -275.46,
+    10.81
+   ],
+   "bmax": [
+    257.56,
+    -271.5,
+    12.75
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DBaySpringBand",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.08,
+    -275.5,
+    10.68
+   ],
+   "bmax": [
+    257.57,
+    -271.46,
+    10.92
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 40,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.13,
+    -248.54,
+    0.0
+   ],
+   "bmax": [
+    257.45,
+    -243.83,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    257.25,
+    -246.7,
+    1.0
+   ],
+   "bmax": [
+    257.26,
+    -245.06,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 240,
+   "f": 180,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    257.26,
+    -246.7,
+    1.0
+   ],
+   "bmax": [
+    257.31,
+    -245.05,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 328,
+   "f": 246,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.01,
+    -248.64,
+    -0.0
+   ],
+   "bmax": [
+    257.57,
+    -243.73,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    254.4,
+    -247.63,
+    9.93
+   ],
+   "bmax": [
+    257.3,
+    -244.13,
+    12.28
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBayE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    257.1,
+    -247.53,
+    9.9
+   ],
+   "bmax": [
+    257.45,
+    -244.23,
+    12.42
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_FBayE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.05,
+    -247.61,
+    9.78
+   ],
+   "bmax": [
+    257.52,
+    -244.14,
+    12.69
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 38,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.63,
+    -248.74,
+    0.0
+   ],
+   "bmax": [
+    241.02,
+    -243.28,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    240.82,
+    -246.85,
+    1.0
+   ],
+   "bmax": [
+    240.83,
+    -245.35,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 240,
+   "f": 180,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    240.77,
+    -246.85,
+    1.0
+   ],
+   "bmax": [
+    240.83,
+    -245.34,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 368,
+   "f": 276,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.51,
+    -248.84,
+    -0.0
+   ],
+   "bmax": [
+    241.14,
+    -243.18,
+    10.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    240.8,
+    -248.84,
+    9.98
+   ],
+   "bmax": [
+    243.4,
+    -243.18,
+    12.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBayW_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    240.63,
+    -248.74,
+    9.9
+   ],
+   "bmax": [
+    240.98,
+    -243.28,
+    12.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_WBayW_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.56,
+    -248.82,
+    9.78
+   ],
+   "bmax": [
+    241.03,
+    -243.19,
+    12.86
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPart_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.15,
+    -275.98,
+    0.0
+   ],
+   "bmax": [
+    265.8,
+    -258.63,
+    3.7
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPart_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    260.25,
+    -264.9,
+    0.7
+   ],
+   "bmax": [
+    265.61,
+    -258.82,
+    2.9
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPart_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 200,
+   "f": 150,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    260.25,
+    -264.9,
+    0.7
+   ],
+   "bmax": [
+    265.66,
+    -258.76,
+    2.9
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPart_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 1080,
+   "f": 810,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    257.01,
+    -276.12,
+    -0.0
+   ],
+   "bmax": [
+    265.94,
+    -258.48,
+    3.8
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPart_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    259.2,
+    -275.98,
+    3.66
+   ],
+   "bmax": [
+    266.1,
+    -258.63,
+    7.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartFlat",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Membrane"
+   ],
+   "bmin": [
+    257.15,
+    -275.98,
+    3.7
+   ],
+   "bmax": [
+    259.3,
+    -258.63,
+    3.86
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartS_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    259.25,
+    -275.98,
+    3.6
+   ],
+   "bmax": [
+    266.05,
+    -275.58,
+    7.45
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartS_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 44,
+   "f": 32,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    259.17,
+    -276.05,
+    3.38
+   ],
+   "bmax": [
+    266.13,
+    -275.53,
+    7.68
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartN_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    259.25,
+    -259.03,
+    3.6
+   ],
+   "bmax": [
+    266.05,
+    -258.63,
+    7.45
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartN_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    259.17,
+    -259.08,
+    3.38
+   ],
+   "bmax": [
+    266.13,
+    -258.55,
+    7.68
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartSkylightCurb",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 72,
+   "f": 54,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    262.78,
+    -265.83,
+    5.64
+   ],
+   "bmax": [
+    264.2,
+    -261.83,
+    7.24
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_EPartSkylightGlass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_SkyGlass"
+   ],
+   "bmin": [
+    262.83,
+    -265.78,
+    5.82
+   ],
+   "bmax": [
+    264.15,
+    -261.88,
+    7.14
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Vestibule_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 24,
+   "f": 14,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    265.8,
+    -273.78,
+    0.0
+   ],
+   "bmax": [
+    268.8,
+    -267.12,
+    3.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Vestibule_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 12,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    266.4,
+    -273.59,
+    0.0
+   ],
+   "bmax": [
+    268.61,
+    -270.03,
+    2.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Vestibule_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 112,
+   "f": 84,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    265.7,
+    -273.88,
+    -0.0
+   ],
+   "bmax": [
+    268.9,
+    -267.02,
+    3.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Vestibule_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 104,
+   "f": 78,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    266.4,
+    -273.64,
+    -0.0
+   ],
+   "bmax": [
+    268.66,
+    -270.02,
+    2.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Vestibule_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    263.3,
+    -274.03,
+    3.03
+   ],
+   "bmax": [
+    268.8,
+    -266.87,
+    6.5
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_VestE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    268.5,
+    -273.78,
+    3.3
+   ],
+   "bmax": [
+    268.8,
+    -267.12,
+    6.5
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_VestCanopy",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.1,
+    -274.98,
+    3.0
+   ],
+   "bmax": [
+    268.7,
+    -273.73,
+    3.35
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidBlock_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 469,
+   "f": 310,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    249.93,
+    -243.98,
+    0.0
+   ],
+   "bmax": [
+    266.42,
+    -207.88,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidBlock_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 456,
+   "f": 342,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    250.14,
+    -243.79,
+    1.0
+   ],
+   "bmax": [
+    266.23,
+    -215.24,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidBlock_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2280,
+   "f": 1710,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    250.08,
+    -243.84,
+    1.0
+   ],
+   "bmax": [
+    266.28,
+    -215.23,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidBlock_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2704,
+   "f": 2028,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    249.81,
+    -244.1,
+    -0.0
+   ],
+   "bmax": [
+    266.54,
+    -207.75,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 39,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.37,
+    -212.94,
+    0.0
+   ],
+   "bmax": [
+    266.8,
+    -207.9,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    266.6,
+    -211.41,
+    1.0
+   ],
+   "bmax": [
+    266.61,
+    -209.81,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 240,
+   "f": 180,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    266.61,
+    -211.41,
+    1.0
+   ],
+   "bmax": [
+    266.66,
+    -209.8,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 344,
+   "f": 258,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.25,
+    -213.04,
+    -0.0
+   ],
+   "bmax": [
+    266.92,
+    -207.8,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    263.4,
+    -212.99,
+    10.22
+   ],
+   "bmax": [
+    266.65,
+    -207.85,
+    12.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBayE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    266.35,
+    -212.94,
+    10.1
+   ],
+   "bmax": [
+    266.8,
+    -207.9,
+    12.9
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidGableBayE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.3,
+    -213.02,
+    9.98
+   ],
+   "bmax": [
+    266.87,
+    -207.81,
+    13.13
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 38,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    249.58,
+    -213.05,
+    0.0
+   ],
+   "bmax": [
+    249.96,
+    -208.13,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 36,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    249.77,
+    -211.63,
+    1.0
+   ],
+   "bmax": [
+    249.78,
+    -210.03,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBay_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 240,
+   "f": 180,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    249.72,
+    -211.63,
+    1.0
+   ],
+   "bmax": [
+    249.78,
+    -210.02,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 344,
+   "f": 258,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    249.46,
+    -213.15,
+    -0.0
+   ],
+   "bmax": [
+    250.08,
+    -208.03,
+    10.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    249.75,
+    -213.15,
+    10.17
+   ],
+   "bmax": [
+    253.0,
+    -208.09,
+    12.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBayW_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    249.58,
+    -213.05,
+    10.1
+   ],
+   "bmax": [
+    250.03,
+    -208.19,
+    12.9
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_MidWestBayW_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    249.51,
+    -213.13,
+    9.98
+   ],
+   "bmax": [
+    250.08,
+    -208.11,
+    13.13
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 176,
+   "f": 104,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    260.3,
+    -243.98,
+    0.0
+   ],
+   "bmax": [
+    266.47,
+    -237.53,
+    14.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 168,
+   "f": 104,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    262.49,
+    -243.79,
+    1.0
+   ],
+   "bmax": [
+    266.28,
+    -239.61,
+    12.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 464,
+   "f": 348,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    262.49,
+    -243.84,
+    1.0
+   ],
+   "bmax": [
+    266.33,
+    -239.6,
+    12.64
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 776,
+   "f": 490,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    260.22,
+    -244.07,
+    -0.0
+   ],
+   "bmax": [
+    266.55,
+    -237.44,
+    13.35
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 16,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    260.3,
+    -243.98,
+    14.0
+   ],
+   "bmax": [
+    266.47,
+    -237.53,
+    14.9
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 68,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    260.19,
+    -244.09,
+    14.9
+   ],
+   "bmax": [
+    266.58,
+    -237.41,
+    15.31
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_Carved",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 128,
+   "f": 96,
+   "mats": [
+    "UCH_CarvedStone"
+   ],
+   "bmin": [
+    260.26,
+    -244.02,
+    12.0
+   ],
+   "bmax": [
+    266.52,
+    -237.48,
+    14.88
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Tower_PanelFrames",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 512,
+   "f": 384,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    260.23,
+    -244.05,
+    12.0
+   ],
+   "bmax": [
+    266.54,
+    -237.45,
+    14.88
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_TowerDeck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Membrane"
+   ],
+   "bmin": [
+    260.7,
+    -243.58,
+    13.95
+   ],
+   "bmax": [
+    266.07,
+    -237.93,
+    14.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Oriel_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 148,
+   "f": 89,
+   "mats": [
+    "UCH_Limestone.001",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.4,
+    -242.36,
+    0.0
+   ],
+   "bmax": [
+    267.97,
+    -238.68,
+    9.85
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Oriel_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 138,
+   "f": 87,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    266.78,
+    -241.87,
+    1.0
+   ],
+   "bmax": [
+    267.78,
+    -239.16,
+    9.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Oriel_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 408,
+   "f": 306,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    266.79,
+    -241.91,
+    1.0
+   ],
+   "bmax": [
+    267.83,
+    -239.12,
+    9.19
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Oriel_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 456,
+   "f": 306,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.3,
+    -242.44,
+    -0.0
+   ],
+   "bmax": [
+    268.07,
+    -238.59,
+    9.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_OrielCornice",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 12,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.28,
+    -242.58,
+    9.85
+   ],
+   "bmax": [
+    268.09,
+    -238.45,
+    10.32
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_South_Mansard",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 24,
+   "f": 14,
+   "mats": [
+    "UCH_Slate",
+    "UCH_Brick",
+    "UCH_Membrane",
+    "UCH_Soffit"
+   ],
+   "bmin": [
+    240.36,
+    -284.4,
+    10.2
+   ],
+   "bmax": [
+    257.3,
+    -240.52,
+    12.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Middle_Mansard",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 14,
+   "f": 9,
+   "mats": [
+    "UCH_Slate",
+    "UCH_Slate",
+    "UCH_Membrane",
+    "UCH_Soffit"
+   ],
+   "bmin": [
+    249.78,
+    -244.13,
+    10.4
+   ],
+   "bmax": [
+    266.57,
+    -207.73,
+    12.8
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE0_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    255.23,
+    -267.15,
+    10.52
+   ],
+   "bmax": [
+    256.83,
+    -264.5,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE0_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    256.8,
+    -267.2,
+    10.44
+   ],
+   "bmax": [
+    256.88,
+    -264.45,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE0_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    256.79,
+    -266.11,
+    10.61
+   ],
+   "bmax": [
+    256.88,
+    -265.55,
+    11.03
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE0_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    256.81,
+    -266.11,
+    10.64
+   ],
+   "bmax": [
+    256.89,
+    -265.54,
+    10.97
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE0_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    255.23,
+    -267.23,
+    10.38
+   ],
+   "bmax": [
+    256.91,
+    -264.42,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE1_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    255.23,
+    -254.85,
+    10.52
+   ],
+   "bmax": [
+    256.83,
+    -252.2,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE1_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    256.8,
+    -254.9,
+    10.44
+   ],
+   "bmax": [
+    256.88,
+    -252.15,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE1_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    256.79,
+    -253.81,
+    10.61
+   ],
+   "bmax": [
+    256.88,
+    -253.24,
+    11.03
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE1_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    256.81,
+    -253.81,
+    10.64
+   ],
+   "bmax": [
+    256.89,
+    -253.25,
+    10.97
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSE1_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    255.23,
+    -254.93,
+    10.38
+   ],
+   "bmax": [
+    256.91,
+    -252.12,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW0_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    241.34,
+    -267.15,
+    10.52
+   ],
+   "bmax": [
+    242.94,
+    -264.5,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW0_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    241.29,
+    -267.2,
+    10.44
+   ],
+   "bmax": [
+    241.37,
+    -264.45,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW0_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    241.3,
+    -266.11,
+    10.61
+   ],
+   "bmax": [
+    241.38,
+    -265.54,
+    11.03
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW0_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    241.28,
+    -266.11,
+    10.64
+   ],
+   "bmax": [
+    241.36,
+    -265.54,
+    10.97
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW0_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    241.26,
+    -267.23,
+    10.38
+   ],
+   "bmax": [
+    242.94,
+    -264.42,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW1_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    241.34,
+    -254.85,
+    10.52
+   ],
+   "bmax": [
+    242.94,
+    -252.2,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW1_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    241.29,
+    -254.9,
+    10.44
+   ],
+   "bmax": [
+    241.37,
+    -252.15,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW1_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    241.3,
+    -253.81,
+    10.61
+   ],
+   "bmax": [
+    241.38,
+    -253.25,
+    11.03
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW1_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    241.28,
+    -253.81,
+    10.64
+   ],
+   "bmax": [
+    241.36,
+    -253.24,
+    10.97
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerSW1_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    241.26,
+    -254.93,
+    10.38
+   ],
+   "bmax": [
+    242.94,
+    -252.12,
+    11.82
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME0_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    264.5,
+    -232.55,
+    10.75
+   ],
+   "bmax": [
+    266.1,
+    -229.9,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME0_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.07,
+    -232.6,
+    10.67
+   ],
+   "bmax": [
+    266.15,
+    -229.85,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME0_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    266.06,
+    -231.51,
+    10.84
+   ],
+   "bmax": [
+    266.15,
+    -230.95,
+    11.26
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME0_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    266.08,
+    -231.51,
+    10.87
+   ],
+   "bmax": [
+    266.16,
+    -230.95,
+    11.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME0_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    264.5,
+    -232.63,
+    10.61
+   ],
+   "bmax": [
+    266.18,
+    -229.82,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME1_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    264.5,
+    -220.35,
+    10.75
+   ],
+   "bmax": [
+    266.1,
+    -217.7,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME1_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    266.07,
+    -220.4,
+    10.67
+   ],
+   "bmax": [
+    266.15,
+    -217.65,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME1_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    266.06,
+    -219.31,
+    10.84
+   ],
+   "bmax": [
+    266.15,
+    -218.74,
+    11.26
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME1_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    266.08,
+    -219.31,
+    10.87
+   ],
+   "bmax": [
+    266.16,
+    -218.74,
+    11.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerME1_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    264.5,
+    -220.43,
+    10.61
+   ],
+   "bmax": [
+    266.18,
+    -217.62,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW0_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    250.27,
+    -232.55,
+    10.75
+   ],
+   "bmax": [
+    251.87,
+    -229.9,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW0_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.22,
+    -232.6,
+    10.67
+   ],
+   "bmax": [
+    250.3,
+    -229.85,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW0_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    250.23,
+    -231.51,
+    10.84
+   ],
+   "bmax": [
+    250.31,
+    -230.95,
+    11.26
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW0_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    250.21,
+    -231.51,
+    10.87
+   ],
+   "bmax": [
+    250.29,
+    -230.94,
+    11.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW0_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    250.19,
+    -232.63,
+    10.61
+   ],
+   "bmax": [
+    251.87,
+    -229.82,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW1_Gablet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6,
+   "f": 5,
+   "mats": [
+    "UCH_SlateGreyPanel"
+   ],
+   "bmin": [
+    250.27,
+    -220.35,
+    10.75
+   ],
+   "bmax": [
+    251.87,
+    -217.7,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW1_GabletTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    250.22,
+    -220.4,
+    10.67
+   ],
+   "bmax": [
+    250.3,
+    -217.65,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW1_GabletRecess",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    250.23,
+    -219.31,
+    10.84
+   ],
+   "bmax": [
+    250.31,
+    -218.75,
+    11.26
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW1_GabletLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    250.21,
+    -219.31,
+    10.87
+   ],
+   "bmax": [
+    250.29,
+    -218.74,
+    11.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_DormerMW1_Gablet_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    250.19,
+    -220.43,
+    10.61
+   ],
+   "bmax": [
+    251.87,
+    -217.62,
+    12.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Connector_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 205,
+   "f": 139,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    251.13,
+    -207.88,
+    0.0
+   ],
+   "bmax": [
+    263.14,
+    -201.95,
+    10.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Connector_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 192,
+   "f": 144,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    252.99,
+    -207.38,
+    1.0
+   ],
+   "bmax": [
+    262.94,
+    -202.22,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Connector_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 960,
+   "f": 720,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    252.99,
+    -207.38,
+    1.0
+   ],
+   "bmax": [
+    262.99,
+    -202.17,
+    8.95
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Connector_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 624,
+   "f": 468,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    251.03,
+    -207.98,
+    -0.0
+   ],
+   "bmax": [
+    263.24,
+    -201.84,
+    10.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Connector_Mansard",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate",
+    "UCH_Brick",
+    "UCH_Membrane",
+    "UCH_Soffit"
+   ],
+   "bmin": [
+    251.15,
+    -207.86,
+    10.3
+   ],
+   "bmax": [
+    263.29,
+    -201.8,
+    12.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 114,
+   "f": 77,
+   "mats": [
+    "UCH_Brick",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.35,
+    -208.13,
+    0.0
+   ],
+   "bmax": [
+    253.3,
+    -202.23,
+    20.44
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 96,
+   "f": 72,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    241.8,
+    -207.94,
+    1.1
+   ],
+   "bmax": [
+    248.3,
+    -207.93,
+    18.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Frame",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 480,
+   "f": 360,
+   "mats": [
+    "UCH_CreamFrame"
+   ],
+   "bmin": [
+    241.8,
+    -207.99,
+    1.1
+   ],
+   "bmax": [
+    248.3,
+    -207.93,
+    18.2
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 384,
+   "f": 288,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.27,
+    -208.21,
+    -0.0
+   ],
+   "bmax": [
+    253.38,
+    -202.15,
+    21.05
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Dark",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_DarkRecess"
+   ],
+   "bmin": [
+    253.17,
+    -205.63,
+    17.5
+   ],
+   "bmax": [
+    253.18,
+    -204.68,
+    18.85
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Louvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 66,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    253.19,
+    -205.61,
+    17.56
+   ],
+   "bmax": [
+    253.25,
+    -204.7,
+    18.8
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Deck",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Membrane"
+   ],
+   "bmin": [
+    240.65,
+    -207.83,
+    20.39
+   ],
+   "bmax": [
+    253.0,
+    -202.53,
+    20.48
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Parapet",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 12,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    240.35,
+    -208.13,
+    20.44
+   ],
+   "bmax": [
+    253.3,
+    -202.23,
+    21.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTower_Coping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 16,
+   "f": 16,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    240.3,
+    -208.18,
+    21.0
+   ],
+   "bmax": [
+    253.35,
+    -202.18,
+    21.25
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTowerE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    253.01,
+    -206.11,
+    20.44
+   ],
+   "bmax": [
+    253.31,
+    -204.21,
+    21.38
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairTowerE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    252.96,
+    -206.19,
+    20.95
+   ],
+   "bmax": [
+    253.37,
+    -204.13,
+    21.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_StairRoofHatch",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    241.8,
+    -205.83,
+    20.44
+   ],
+   "bmax": [
+    242.8,
+    -204.83,
+    20.86
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthBlock_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 1229,
+   "f": 817,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.8,
+    -206.24,
+    0.0
+   ],
+   "bmax": [
+    268.26,
+    -165.41,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthBlock_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 1200,
+   "f": 900,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    236.0,
+    -206.05,
+    1.25
+   ],
+   "bmax": [
+    268.07,
+    -165.62,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthBlock_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 14608,
+   "f": 10956,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.7,
+    -206.34,
+    -0.0
+   ],
+   "bmax": [
+    268.36,
+    -165.3,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthBlock_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 6000,
+   "f": 4500,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    235.95,
+    -206.1,
+    1.25
+   ],
+   "bmax": [
+    268.12,
+    -165.57,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 58,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.57,
+    -206.25,
+    0.0
+   ],
+   "bmax": [
+    235.88,
+    -201.63,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 80,
+   "f": 60,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    235.76,
+    -204.7,
+    1.25
+   ],
+   "bmax": [
+    235.77,
+    -202.96,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 712,
+   "f": 534,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.47,
+    -206.35,
+    -0.0
+   ],
+   "bmax": [
+    235.98,
+    -201.52,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 400,
+   "f": 300,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    235.71,
+    -204.7,
+    1.25
+   ],
+   "bmax": [
+    235.77,
+    -202.95,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    235.72,
+    -206.33,
+    16.09
+   ],
+   "bmax": [
+    238.57,
+    -201.55,
+    18.32
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick1955"
+   ],
+   "bmin": [
+    235.57,
+    -206.25,
+    16.0
+   ],
+   "bmax": [
+    235.97,
+    -201.63,
+    18.44
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSW_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.51,
+    -206.33,
+    16.21
+   ],
+   "bmax": [
+    236.02,
+    -201.55,
+    18.66
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSWLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    235.55,
+    -204.36,
+    16.75
+   ],
+   "bmax": [
+    235.63,
+    -203.51,
+    17.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepSWLouvreTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.49,
+    -204.52,
+    16.59
+   ],
+   "bmax": [
+    236.04,
+    -203.35,
+    18.72
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 63,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.55,
+    -174.52,
+    0.0
+   ],
+   "bmax": [
+    235.88,
+    -169.9,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 80,
+   "f": 60,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    235.74,
+    -173.08,
+    1.25
+   ],
+   "bmax": [
+    235.75,
+    -171.34,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 712,
+   "f": 534,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.45,
+    -174.62,
+    -0.0
+   ],
+   "bmax": [
+    235.98,
+    -169.79,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 400,
+   "f": 300,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    235.69,
+    -173.08,
+    1.25
+   ],
+   "bmax": [
+    235.75,
+    -171.33,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    235.7,
+    -174.6,
+    16.09
+   ],
+   "bmax": [
+    238.55,
+    -169.82,
+    18.22
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick1955"
+   ],
+   "bmin": [
+    235.55,
+    -174.52,
+    16.0
+   ],
+   "bmax": [
+    235.95,
+    -169.9,
+    18.34
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNW_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.49,
+    -174.6,
+    16.21
+   ],
+   "bmax": [
+    236.0,
+    -169.82,
+    18.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNWLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    235.53,
+    -172.63,
+    16.75
+   ],
+   "bmax": [
+    235.61,
+    -171.78,
+    17.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNWLouvreTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    235.47,
+    -172.79,
+    16.59
+   ],
+   "bmax": [
+    236.02,
+    -171.62,
+    18.61
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 59,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    242.4,
+    -165.54,
+    0.0
+   ],
+   "bmax": [
+    247.01,
+    -165.26,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 80,
+   "f": 60,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    243.31,
+    -165.46,
+    1.25
+   ],
+   "bmax": [
+    245.05,
+    -165.45,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 712,
+   "f": 534,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    242.3,
+    -165.64,
+    -0.0
+   ],
+   "bmax": [
+    247.11,
+    -165.16,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 400,
+   "f": 300,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    243.31,
+    -165.45,
+    1.25
+   ],
+   "bmax": [
+    245.05,
+    -165.39,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    242.32,
+    -168.26,
+    16.08
+   ],
+   "bmax": [
+    247.09,
+    -165.41,
+    18.53
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick1955"
+   ],
+   "bmin": [
+    242.4,
+    -165.66,
+    16.0
+   ],
+   "bmax": [
+    247.01,
+    -165.26,
+    18.65
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepN_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    242.32,
+    -165.71,
+    16.2
+   ],
+   "bmax": [
+    247.09,
+    -165.2,
+    18.88
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    244.28,
+    -165.32,
+    16.75
+   ],
+   "bmax": [
+    245.13,
+    -165.23,
+    17.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNLouvreTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    244.12,
+    -165.73,
+    16.59
+   ],
+   "bmax": [
+    245.29,
+    -165.18,
+    18.94
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 89,
+   "f": 60,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.66,
+    -165.45,
+    0.0
+   ],
+   "bmax": [
+    268.01,
+    -165.16,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 80,
+   "f": 60,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    264.59,
+    -165.36,
+    1.25
+   ],
+   "bmax": [
+    266.33,
+    -165.35,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 696,
+   "f": 522,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.56,
+    -165.55,
+    -0.0
+   ],
+   "bmax": [
+    268.11,
+    -165.05,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 400,
+   "f": 300,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    264.59,
+    -165.35,
+    1.25
+   ],
+   "bmax": [
+    266.33,
+    -165.29,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    263.58,
+    -168.16,
+    16.07
+   ],
+   "bmax": [
+    268.09,
+    -165.31,
+    18.64
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick1955"
+   ],
+   "bmin": [
+    263.66,
+    -165.56,
+    16.0
+   ],
+   "bmax": [
+    268.01,
+    -165.16,
+    18.76
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.58,
+    -165.61,
+    16.19
+   ],
+   "bmax": [
+    268.09,
+    -165.1,
+    19.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNELouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    265.41,
+    -165.22,
+    16.75
+   ],
+   "bmax": [
+    266.26,
+    -165.13,
+    17.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NBStepNELouvreTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    265.25,
+    -165.63,
+    16.59
+   ],
+   "bmax": [
+    266.42,
+    -165.07,
+    19.06
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_North_Mansard",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 24,
+   "f": 14,
+   "mats": [
+    "UCH_Slate",
+    "UCH_Brick1955",
+    "UCH_Membrane",
+    "UCH_Soffit"
+   ],
+   "bmin": [
+    235.65,
+    -206.39,
+    16.3
+   ],
+   "bmax": [
+    270.72,
+    -165.26,
+    18.6
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthRoofPlant",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    244.8,
+    -176.83,
+    18.55
+   ],
+   "bmax": [
+    246.8,
+    -173.83,
+    19.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NorthEndCoping",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 22,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    270.29,
+    -178.56,
+    16.19
+   ],
+   "bmax": [
+    270.81,
+    -168.0,
+    18.83
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 88,
+   "f": 60,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.68,
+    -181.23,
+    0.0
+   ],
+   "bmax": [
+    268.02,
+    -180.83,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 80,
+   "f": 60,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    264.63,
+    -181.04,
+    1.25
+   ],
+   "bmax": [
+    266.37,
+    -181.03,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 696,
+   "f": 522,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.58,
+    -181.33,
+    -0.0
+   ],
+   "bmax": [
+    268.12,
+    -180.72,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 400,
+   "f": 300,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    264.63,
+    -181.09,
+    1.25
+   ],
+   "bmax": [
+    266.37,
+    -181.03,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    263.6,
+    -181.08,
+    16.08
+   ],
+   "bmax": [
+    268.1,
+    -178.23,
+    18.4
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick1955"
+   ],
+   "bmin": [
+    263.68,
+    -181.23,
+    16.0
+   ],
+   "bmax": [
+    268.02,
+    -180.83,
+    18.52
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBay_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    263.6,
+    -181.29,
+    16.2
+   ],
+   "bmax": [
+    268.1,
+    -180.78,
+    18.75
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBayLouvre",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 64,
+   "f": 48,
+   "mats": [
+    "UCH_Louvre"
+   ],
+   "bmin": [
+    265.43,
+    -181.25,
+    16.75
+   ],
+   "bmax": [
+    266.28,
+    -181.17,
+    17.55
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NCrossBayLouvreTrim",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    265.27,
+    -181.31,
+    16.59
+   ],
+   "bmax": [
+    266.44,
+    -180.75,
+    18.81
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NProj_Walls",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 48,
+   "f": 32,
+   "mats": [
+    "UCH_Brick1955",
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    268.2,
+    -178.33,
+    0.0
+   ],
+   "bmax": [
+    270.74,
+    -168.23,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NProj_Glass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_Glass"
+   ],
+   "bmin": [
+    268.96,
+    -178.14,
+    1.25
+   ],
+   "bmax": [
+    270.01,
+    -178.13,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NProj_Stone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 896,
+   "f": 672,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    268.1,
+    -178.43,
+    -0.0
+   ],
+   "bmax": [
+    270.84,
+    -168.13,
+    16.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_NProj_Bronze",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 200,
+   "f": 150,
+   "mats": [
+    "UCH_DarkBronze"
+   ],
+   "bmin": [
+    268.96,
+    -178.19,
+    1.25
+   ],
+   "bmax": [
+    270.01,
+    -178.13,
+    15.3
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PortePiers",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 32,
+   "f": 24,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    268.8,
+    -273.75,
+    0.0
+   ],
+   "bmax": [
+    276.51,
+    -267.12,
+    4.0
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 112,
+   "f": 84,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    268.75,
+    -273.8,
+    0.65
+   ],
+   "bmax": [
+    276.56,
+    -267.07,
+    5.14
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteSoffit",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_Soffit"
+   ],
+   "bmin": [
+    269.25,
+    -273.3,
+    4.25
+   ],
+   "bmax": [
+    275.79,
+    -267.57,
+    4.31
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_Porte_Roof",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 12,
+   "f": 8,
+   "mats": [
+    "UCH_Slate"
+   ],
+   "bmin": [
+    268.9,
+    -273.9,
+    4.96
+   ],
+   "bmax": [
+    276.21,
+    -266.97,
+    7.5
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteE_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    275.79,
+    -273.75,
+    3.08
+   ],
+   "bmax": [
+    276.51,
+    -267.12,
+    7.68
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteE_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 44,
+   "f": 32,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    275.74,
+    -273.83,
+    4.26
+   ],
+   "bmax": [
+    276.58,
+    -267.04,
+    7.88
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteW_Gable",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 10,
+   "f": 7,
+   "mats": [
+    "UCH_Brick"
+   ],
+   "bmin": [
+    268.8,
+    -273.75,
+    5.0
+   ],
+   "bmax": [
+    269.25,
+    -267.12,
+    7.68
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteW_GableStone",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 28,
+   "f": 20,
+   "mats": [
+    "UCH_Limestone.001"
+   ],
+   "bmin": [
+    268.73,
+    -273.83,
+    4.72
+   ],
+   "bmax": [
+    269.3,
+    -267.04,
+    7.88
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteE_Letters",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2484,
+   "f": 1838,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    276.51,
+    -272.56,
+    3.45
+   ],
+   "bmax": [
+    276.54,
+    -268.28,
+    3.79
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteS_Letters",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 2482,
+   "f": 1836,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    270.79,
+    -273.77,
+    4.29
+   ],
+   "bmax": [
+    275.44,
+    -273.75,
+    4.58
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteLantern34_Lantern",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 42,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    270.45,
+    -274.09,
+    4.13
+   ],
+   "bmax": [
+    270.76,
+    -273.78,
+    4.64
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteLantern34_LanternGlass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_LampGlass"
+   ],
+   "bmin": [
+    270.5,
+    -274.04,
+    4.19
+   ],
+   "bmax": [
+    270.71,
+    -273.83,
+    4.51
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteLantern39_Lantern",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 56,
+   "f": 42,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    275.4,
+    -274.09,
+    4.13
+   ],
+   "bmax": [
+    275.71,
+    -273.78,
+    4.64
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteLantern39_LanternGlass",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_LampGlass"
+   ],
+   "bmin": [
+    275.45,
+    -274.04,
+    4.19
+   ],
+   "bmax": [
+    275.66,
+    -273.83,
+    4.51
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteLampRods",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 40,
+   "f": 30,
+   "mats": [
+    "UCH_BlackMetal"
+   ],
+   "bmin": [
+    270.54,
+    -273.81,
+    4.04
+   ],
+   "bmax": [
+    276.73,
+    -270.26,
+    4.6
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFloodLens",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 8,
+   "f": 6,
+   "mats": [
+    "UCH_LampGlass"
+   ],
+   "bmin": [
+    276.73,
+    -270.58,
+    4.07
+   ],
+   "bmax": [
+    276.74,
+    -270.29,
+    4.21
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFlagpoles",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 114,
+   "f": 75,
+   "mats": [
+    "UCH_Aluminium"
+   ],
+   "bmin": [
+    276.51,
+    -272.91,
+    3.14
+   ],
+   "bmax": [
+    277.88,
+    -268.0,
+    7.36
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFlagFinials",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 258,
+   "f": 288,
+   "mats": [
+    "UCH_Aluminium"
+   ],
+   "bmin": [
+    277.8,
+    -272.83,
+    5.99
+   ],
+   "bmax": [
+    277.91,
+    -268.07,
+    7.46
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFlagS",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 126,
+   "f": 60,
+   "mats": [
+    "UCH_FlagGold",
+    "UCH_FlagBlack"
+   ],
+   "bmin": [
+    277.37,
+    -272.77,
+    3.57
+   ],
+   "bmax": [
+    277.82,
+    -272.46,
+    5.87
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFlagC",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 582,
+   "f": 276,
+   "mats": [
+    "UCH_FlagRed",
+    "UCH_FlagWhite",
+    "UCH_FlagNavy"
+   ],
+   "bmin": [
+    277.37,
+    -270.43,
+    4.93
+   ],
+   "bmax": [
+    277.82,
+    -270.11,
+    7.23
+   ],
+   "props": {}
+  },
+  {
+   "name": "UCH_PorteFlagN",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "v": 74,
+   "f": 32,
+   "mats": [
+    "UCH_FlagBlue",
+    "UCH_FlagGold"
+   ],
+   "bmin": [
+    277.37,
+    -268.12,
+    3.57
+   ],
+   "bmax": [
+    277.82,
+    -267.81,
+    5.87
+   ],
+   "props": {}
+  }
+ ],
+ "materials": {
+  "UCH_Aluminium": {
+   "users": 2,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.72,
+    0.72,
+    0.72
+   ],
+   "rough": 0.3,
+   "Transmission Weight": 0.0,
+   "Metallic": 1.0,
+   "Alpha": 1.0
+  },
+  "UCH_BlackMetal": {
+   "users": 6,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "rough": 0.4,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.5,
+   "Alpha": 1.0
+  },
+  "UCH_Brick": {
+   "users": 32,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeBump",
+    "ShaderNodeMath",
+    "ShaderNodeMix",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeSeparateXYZ",
+    "ShaderNodeTexBrick",
+    "ShaderNodeTexCoord",
+    "ShaderNodeValToRGB"
+   ],
+   "base": "linked",
+   "rough": 0.86,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Brick1955": {
+   "users": 13,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeBump",
+    "ShaderNodeMix",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexBrick",
+    "ShaderNodeTexCoord",
+    "ShaderNodeValToRGB"
+   ],
+   "base": "linked",
+   "rough": 0.86,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_CarvedStone": {
+   "users": 2,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeBump",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexCoord",
+    "ShaderNodeTexVoronoi",
+    "ShaderNodeValToRGB"
+   ],
+   "base": "linked",
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_CreamFrame": {
+   "users": 25,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.7,
+    0.66,
+    0.55
+   ],
+   "rough": 0.5,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_DarkBronze": {
+   "users": 9,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.1,
+    0.07,
+    0.045
+   ],
+   "rough": 0.5,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.4,
+   "Alpha": 1.0
+  },
+  "UCH_DarkRecess": {
+   "users": 9,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagBlack": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagBlue": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.04,
+    0.12,
+    0.5
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagGold": {
+   "users": 2,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.72,
+    0.52,
+    0.16
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagNavy": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.02,
+    0.035,
+    0.16
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagRed": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.5,
+    0.04,
+    0.06
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_FlagWhite": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "rough": 0.8,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Glass": {
+   "users": 25,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeLayerWeight",
+    "ShaderNodeMix",
+    "ShaderNodeNewGeometry",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeValToRGB"
+   ],
+   "base": "linked",
+   "rough": 0.04,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_LampGlass": {
+   "users": 3,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.85,
+    0.78,
+    0.55
+   ],
+   "rough": 0.3,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Limestone.001": {
+   "users": 96,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.6,
+    0.55,
+    0.44
+   ],
+   "rough": 0.75,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Louvre": {
+   "users": 7,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "rough": 0.6,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.3,
+   "Alpha": 1.0
+  },
+  "UCH_Membrane": {
+   "users": 9,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.08,
+    0.08,
+    0.085
+   ],
+   "rough": 0.9,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_SkyGlass": {
+   "users": 1,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.3,
+    0.34,
+    0.37
+   ],
+   "rough": 0.15,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Slate": {
+   "users": 27,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeMix",
+    "ShaderNodeOutputMaterial",
+    "ShaderNodeTexBrick",
+    "ShaderNodeTexCoord",
+    "ShaderNodeValToRGB"
+   ],
+   "base": "linked",
+   "rough": 0.55,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_SlateGreyPanel": {
+   "users": 8,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.15,
+    0.17,
+    0.2
+   ],
+   "rough": 0.6,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  },
+  "UCH_Soffit": {
+   "users": 5,
+   "nodes": [
+    "ShaderNodeBsdfPrincipled",
+    "ShaderNodeOutputMaterial"
+   ],
+   "base": [
+    0.65,
+    0.62,
+    0.55
+   ],
+   "rough": 0.7,
+   "Transmission Weight": 0.0,
+   "Metallic": 0.0,
+   "Alpha": 1.0
+  }
+ },
+ "counts": {
+  "objects": 246,
+  "meshes": 245,
+  "tris": 98862
+ }
+}

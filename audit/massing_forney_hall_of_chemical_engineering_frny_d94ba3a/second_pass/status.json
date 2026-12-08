@@ -3,9 +3,9 @@
   "rank": 14,
   "agent_conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
   "mode": "exterior_and_interior",
-  "phase": "building",
-  "current_revision": "r01",
-  "current_asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "phase": "in_review",
+  "current_revision": "r03",
+  "current_asset_sha256": "0d0d7fcd447e02a223dcb2a8644dd774cc8abda419ed5f7e8cbb069239712b26",
   "reviews": [
     {
       "review": "review_r01",
@@ -31,5 +31,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T22:45:00Z"
+  "notes": "r03 built 02:16:55Z by chain task-2871 (2542 s): asset sha256 0d0d7fcd447e..., 2,423,651 bytes; fresh_open ok (576 objects / 569 meshes); official 13 views + 44 extra views + comparisons in r03/. Builder _r03.py sha256 ddcaa2a3...c799 (research answers 7 and 8, G014/G140 from I06/I07/I08, QC polish eca00ccf/9f7dfee8). r02 was superseded unreviewed. Next: fresh primary review of r03 (review_r03/), reviewer d3d4b564-17ae-4dbf-866e-73e8c1f7ebc5 launched 03:10Z.",
+  "updated_at": "2026-12-08T03:11:00Z"
 }

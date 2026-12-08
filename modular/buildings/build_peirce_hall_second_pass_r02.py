@@ -22,6 +22,9 @@ r02 (review_r01 findings 1-8): north-east middle row glazed (SC-SV); brick morta
 measurements; roof units completed (LiDAR + aerial); projection lowered to its LiDAR height (roof 10.9, edge 11.0, the
 main south parapet continues behind it) with a pale finish (aerial white band, no window marks); darker warm roof
 membrane (aerial); north service door rebuilt to PS-SIGN (broad white surround, louvred white upper panel, head 2.05).
+r02 pre-review rebuild 2 (research answers 1e22ef90): wing east face = three glazed bays (IGIO 2013 east-lean ortho,
+D22); roof units placed on the 2018 nadir / 2023 south-lean orthos (LiDAR cells sit ~0.5 m east of GIS), fan pipe over
+the main-south coping and down that wall; mortar, limestone and a separate pale base colour from P1-ORIG (1200 px).
 """
 import bpy
 import bmesh
@@ -165,7 +168,7 @@ def brick_material(name, c1, c2, mortar, bump=0.35):
     _setin(b, "Color2", (c2[0], c2[1], c2[2], 1.0))
     _setin(b, "Mortar", (mortar[0], mortar[1], mortar[2], 1.0))
     _setin(b, "Scale", 1.0)
-    _setin(b, "Mortar Size", 0.005)     # r02: 10 mm joints (mortar 19 % of the wall, was 34 %: P1 wall average)
+    _setin(b, "Mortar Size", 0.0042)    # r02b: joints ~16 % of the wall (P1-ORIG 15-17 %; 0.005 gave 19 %)
     _setin(b, "Mortar Smooth", 0.15)
     _setin(b, "Bias", 0.0)
     _setin(b, "Brick Width", 0.2127)
@@ -226,11 +229,21 @@ def glass_material(name, tint=(0.78, 0.82, 0.82)):
 
 # colours are linear RGB. r02 (review_r01 finding 2): wall average tuned to P1 (patch medians sRGB 163/97/83 and
 # 171/103/82): 0.81 * brick * 0.93 (tone noise) + 0.19 * mortar * 0.93 = linear (0.35, 0.125, 0.088) = sRGB (160, 100, 85)
-BRICK_C1 = (0.355, 0.090, 0.053)
-BRICK_C2 = (0.413, 0.108, 0.064)
-MORTAR = (0.32, 0.29, 0.25)
+# r02b (P1-ORIG 1200 px, research answer 5): sunlit wall mean sRGB (161-173, 97-103, 82-88), warm sandy-tan mortar
+# (188-195, 149-169, 131-158) at ~16 %: 0.93 * (0.84 * brick + 0.16 * mortar) = linear (0.377, 0.131, 0.087) = sRGB
+# (165, 101, 83), R/G 1.63 (estimate: photo pixel values taken as albedo).
+# r02b check against a render: the r01 p1_match render (same camera and lighting) over the r01 wall albedo gives a
+# lighting factor E = (1.04, 1.053, 1.096) per channel (audit/peirce_hall/second_pass/tools/predict_p1_colours.py ->
+# r02/colour_prediction_r01_basis.json); with E the values
+# above would render at sRGB (168, 104, 87), G above the P1-ORIG range, so brick G/B were lowered ~8 %/5 %: albedo
+# linear (0.377, 0.124, 0.085), predicted render sRGB (168, 101, 85) (estimate; confirm on the r02 p1_match render)
+BRICK_C1 = (0.355, 0.082, 0.050)
+BRICK_C2 = (0.413, 0.099, 0.061)
+MORTAR = (0.52, 0.36, 0.28)
 brick_material("Peirce2 brick", BRICK_C1, BRICK_C2, MORTAR)
-principled("Peirce2 limestone", (0.64, 0.60, 0.52), rough=0.75, spec=0.35)
+principled("Peirce2 limestone", (0.59, 0.45, 0.37), rough=0.75, spec=0.35)    # P1-ORIG coping (205,185,175), sills
+principled("Peirce2 pale base", (0.60, 0.57, 0.485), rough=0.8, spec=0.3)    # P1-ORIG base band mean (206,202,190); with E -> ~(207,203,192)
+principled("Peirce2 unit light grey", (0.60, 0.61, 0.61), rough=0.4, metal=0.3)  # roof units read near-white (orthos)
 principled("Peirce2 window frame white", (0.80, 0.80, 0.78), rough=0.45)
 glass_material("Peirce2 glass")
 principled("Peirce2 blind", (0.78, 0.76, 0.70), rough=0.7, spec=0.3)
@@ -605,8 +618,12 @@ for bays, mid in (((5.39, 6.93, 8.47, 10.01), "blind"), ((13.93, 15.47, 17.01), 
     for b in bays:
         for k in ("dh_g", mid, "dh_t"):
             SCHED.append(("NotchN", b, k, "AER"))
-for k in ("dh_g", "blind", "dh_t"):
-    SCHED.append(("WingE", -9.6, k, "A"))
+# r02b (D22, IGIO 2013 east-lean ortho): three bays at pitch 1.55 with top and glazed middle windows; the ground row is
+# in shadow there (kept by analogy with the east face)
+for b in (-7.75, -9.30, -10.85):
+    SCHED.append(("WingE", b, "dh_g", "A"))
+    SCHED.append(("WingE", b, "dh_m", "IGIO13"))
+    SCHED.append(("WingE", b, "dh_t", "IGIO13"))
 # r02: no WingS openings (party wall); no ProjS openings (aerial: no window marks)
 for k in ("blind", "dh_t"):                                         # faces rising above the low zone
     SCHED.append(("WingW", -10.85, k, "A"))
@@ -678,9 +695,9 @@ for fk, face in FACES.items():
         s, e = face.a0 - ext0, face.a1 + ext1
         for c_a0, c_a1, c_z0 in cuts + [(e, e, 0.0)]:
             if c_a0 - s > 1e-4:
-                face.lbox(base, s, c_a0, 0.0, BASE_H, -0.03, 0.0, "Peirce2 limestone")
+                face.lbox(base, s, c_a0, 0.0, BASE_H, -0.03, 0.0, "Peirce2 pale base")
             if c_a1 > c_a0 and c_z0 - 0.09 > 0.02:
-                face.lbox(base, c_a0, c_a1, 0.0, c_z0 - 0.09, -0.03, 0.0, "Peirce2 limestone")  # under the sill
+                face.lbox(base, c_a0, c_a1, 0.0, c_z0 - 0.09, -0.03, 0.0, "Peirce2 pale base")  # under the sill
             s = max(s, c_a1)
 base.build()
 
@@ -734,24 +751,45 @@ roof.ngon_slab(inset_outline(T - 0.02, OUTER_MAIN, INSET_MAIN), ROOF - 0.21, ROO
 roof.box(-10.00 + T - 0.02, -3.48, -9.00 + T - 0.02, -6.98, PROJ_ROOF - 0.21, PROJ_ROOF, "Peirce2 roof membrane")
 roof.build()
 
-units = Acc("Peirce2 roof units (LiDAR max-z cells)")
-units.box(-14.0, -12.5, 8.2, 9.8, ROOF, 12.30, "Peirce2 metal grey")
-units.cyl(-13.25, 9.0, 0.36, 12.30, 12.84, "Peirce2 metal grey")
-units.box(-14.1, -12.4, 8.1, 9.9, ROOF, ROOF + 0.15, "Peirce2 concrete")          # curb
-# r02 (review_r01 finding 5; r02_evidence LiDAR 0.5 m cells + aerial chain of units): south unit, duct run to the AHU
-units.box(-14.1, -12.6, 3.6, 5.6, ROOF + 0.10, ROOF + 1.50, "Peirce2 metal grey")
-units.box(-14.2, -12.5, 3.5, 5.7, ROOF, ROOF + 0.15, "Peirce2 concrete")
-units.box(-13.75, -12.95, 5.55, 8.25, ROOF, ROOF + 0.90, "Peirce2 metal grey")
-units.box(4.0, 5.0, 8.5, 9.5, ROOF, 11.55, "Peirce2 metal grey")
-units.box(3.92, 5.08, 8.42, 9.58, ROOF, ROOF + 0.12, "Peirce2 concrete")
-# r02: exhaust fan at its LiDAR peak (-10.7, -2.5; 1.8-2.1 m) replaces the r01 stack; pipe south to the parapet (aerial)
-units.box(-11.35, -10.15, -3.2, -2.0, ROOF, ROOF + 0.30, "Peirce2 concrete")
-units.box(-11.25, -10.25, -3.1, -2.1, ROOF + 0.25, ROOF + 1.75, "Peirce2 metal grey")
-units.cyl(-10.75, -2.6, 0.55, ROOF + 1.69, ROOF + 2.00, "Peirce2 metal grey")
-units.box(-10.86, -10.74, -6.58, -3.15, ROOF + 0.13, ROOF + 0.25, "Peirce2 metal grey")
+units = Acc("Peirce2 roof units (LiDAR heights, 2018 and 2023 ortho positions)")
+U = "Peirce2 unit light grey"
+# r02b: the LiDAR cells sit ~0.5 m east of the GIS outline. The 2018 nadir and 2023 south-lean orthos, registered to the
+# roof edges (cache r02_evidence/ortho2018, tools/ortho_overlay.py), put the north-west chain tops at x -14.45..-13.0,
+# y ~3.1..9.8 (the dark patch north of it is its shadow): chain moved 0.45 m west, y kept. Heights stay LiDAR.
+# r02b (RESEARCH ANSWER 9, dossier fdef89e3, ORTHO-2013 3-in leaf-off registered to the same coping edges): three
+# contiguous curb units along x -14.45..-13.00: south box y 3.5..5.7, middle curb y 6.1..7.8, north mushroom
+# exhaust hood y 8.4..9.9 (no duct run). LiDAR chain heights 11.9..12.84; the middle top (11.90) and the hood
+# stem/cap split are estimates.
+DXW = -0.45
+CX0, CX1 = -14.45, -13.00
+units.box(CX0 - 0.10, CX1 + 0.10, 8.3, 10.0, ROOF, ROOF + 0.15, "Peirce2 concrete")           # north curb
+units.box(CX0, CX1, 8.4, 9.9, ROOF + 0.10, ROOF + 0.55, U)                                  # hood base
+units.cyl(-13.725, 9.15, 0.45, ROOF + 0.50, 12.30, U)                                      # hood stem
+units.cyl(-13.725, 9.15, 0.72, 12.30, 12.55, U)                                            # mushroom cap
+units.cyl(-13.725, 9.15, 0.30, 12.50, 12.84, U)                                            # motor dome (LiDAR top)
+units.box(CX0 - 0.10, CX1 + 0.10, 6.0, 7.9, ROOF, ROOF + 0.15, "Peirce2 concrete")            # middle curb
+units.box(CX0, CX1, 6.1, 7.8, ROOF + 0.10, 11.90, U)                                        # middle unit
+units.box(CX0, CX1, 3.6, 5.6, ROOF + 0.10, ROOF + 1.50, U)                                  # south unit
+units.box(CX0 - 0.10, CX1 + 0.10, 3.5, 5.7, ROOF, ROOF + 0.15, "Peirce2 concrete")            # south curb
+# north-east curb unit: orthos x ~3.4..4.7 (~1.2 x 1.6 m top), LiDAR top 11.55; ORTHO-2013 adds a lower white hood
+# (~1.0 x 1.0 m) against its south face (y ~7.4..8.4) and a thin vent mast at its north-west corner (heights estimates)
+units.box(3.4, 4.6, 8.4, 10.0, ROOF, 11.55, U)
+units.box(3.32, 4.68, 8.32, 10.08, ROOF, ROOF + 0.12, "Peirce2 concrete")
+units.box(3.5, 4.5, 7.4, 8.30, ROOF, 11.40, "Peirce2 window frame white")                  # low south hood
+units.cyl(3.48, 9.92, 0.05, 11.50, 12.15, "Peirce2 window frame white")                    # vent mast
+# exhaust fan ~1.4 m square (orthos), hood top 12.65 (LiDAR); its pipe runs on stands along x -10.9, over the
+# main-south coping (2018 nadir, 2023 south-lean) and down that wall to the low roof (2023: faint line on the wall,
+# 2018: relief line over the low roof; the drop is an estimate)
+FX0, FY0 = -10.9, -2.8
+units.box(FX0 - 0.7, FX0 + 0.7, FY0 - 0.7, FY0 + 0.7, ROOF, ROOF + 0.30, "Peirce2 concrete")
+units.box(FX0 - 0.6, FX0 + 0.6, FY0 - 0.6, FY0 + 0.6, ROOF + 0.25, ROOF + 1.55, U)
+units.cyl(FX0, FY0, 0.62, ROOF + 1.50, 12.65, U)
+PZ0, PZ1 = 11.46, 11.58           # pipe clears the coping top (11.40)
+units.box(FX0 - 0.06, FX0 + 0.06, -7.17, FY0 - 0.6, PZ0, PZ1, U)                        # run over the coping
+units.box(FX0 - 0.06, FX0 + 0.06, -7.17, -7.05, LOWZ, PZ0, U)                           # drop down the wall
 for yy in (-4.4, -5.6):
-    units.box(-10.88, -10.72, yy - 0.08, yy + 0.08, ROOF, ROOF + 0.13, "Peirce2 concrete")
-units.box(5.05, 5.45, 0.25, 0.65, ROOF, ROOF + 0.75, "Peirce2 metal grey")       # r02: small vent (LiDAR 0.8 m cell)
+    units.box(FX0 - 0.08, FX0 + 0.08, yy - 0.08, yy + 0.08, ROOF, PZ0, "Peirce2 concrete")   # pipe stands
+units.box(5.5, 6.1, -0.2, 0.4, ROOF, 11.60, "Peirce2 window frame white")   # small white vent (orthos; LiDAR cell 5.25)
 units.build()
 
 # ---- low zone: one-storey screened enclosure (LiDAR 3.1 m, 3.5 m at the south edge; P1 screen) -----
@@ -762,7 +800,7 @@ low.ngon_slab(LOWPOLY, LOWZ - 0.15, LOWZ, "Peirce2 roof membrane", "Peirce2 encl
 low.ngon_slab(LOWPOLY, 0.0, 0.02, "Peirce2 concrete", "Peirce2 concrete")
 low.box(-19.72, -19.48, -11.52, -7.60, 2.80, LOWZ + 0.02, "Peirce2 metal grey")        # west fascia
 # no two boxes share a same-facing face (coincident same-facing faces render black in Cycles: r01 coplanar check)
-low.box(-19.72, -19.10, -7.60, -7.00, 0.0, LOWZ + 0.02, "Peirce2 limestone")           # pale pier (P1), 2 cm over the deck
+low.box(-19.72, -19.10, -7.60, -7.00, 0.0, LOWZ + 0.02, "Peirce2 pale base")           # pale pier (P1), 2 cm over the deck
 low.box(-19.65, -19.05, -11.97, -11.52, 0.0, 3.38, "Peirce2 brick")                    # SW pier (under its coping)
 low.box(-18.80, -18.45, -12.71, -11.97, 0.0, 3.38, "Peirce2 brick")                    # jog wall (under its coping)
 low.box(-18.45, -3.50, -12.71, -12.41, 0.0, 3.38, "Peirce2 brick")                     # south wall (starts at the jog)

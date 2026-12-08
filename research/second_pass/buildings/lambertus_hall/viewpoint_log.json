@@ -121,30 +121,30 @@
   {
    "ref": "bsa_n290",
    "position_local_m": [
-    15.0,
-    0,
-    1.6
+    6.3,
+    32.1,
+    1.5
    ],
-   "heading_deg": 270,
-   "lens": "wide",
+   "heading_deg": 180,
+   "lens": "~24-26 mm (horizontal crop of ennead_int0028)",
    "faces": [
-    "corridor glass wall into the high bay"
+    "Lambertus North Lobby looking south through high-bay north glass wall"
    ],
-   "confidence": "approximate"
+   "confidence": "same exposure as ennead_int0028"
   },
   {
    "ref": "ennead_int0028",
    "position_local_m": [
-    15.0,
-    5,
-    1.6
+    6.3,
+    32.1,
+    1.5
    ],
-   "heading_deg": 270,
-   "lens": "wide",
+   "heading_deg": 180,
+   "lens": "~22-24 mm rectilinear (slight upward shift; in model w/ jamb at x=9.0 use x~7.0, y~31.9)",
    "faces": [
-    "corridor glass wall, wood panels"
+    "Lambertus North Lobby looking south through y=26.45 high-bay glass wall into Build@Scale"
    ],
-   "confidence": "approximate"
+   "confidence": "measured from 1.50 m mullions & 54 m runway convergence (+-0.6 m, +-2 deg)"
   },
   {
    "ref": "purdue_leed_2023_ext",

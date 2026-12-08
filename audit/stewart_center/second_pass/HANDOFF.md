@@ -1,57 +1,69 @@
 # stewart_center second pass: HANDOFF (Rossen modeler 19ed0924)
 
-Updated 2026-12-07 22:45Z.
+Updated 2026-12-08 03:00Z (after the ~02:19Z server restart killed the staged r02 run task-2242).
 
 ## Mode and partners
-- Mode exterior_and_interior (wave 1); brief 1.5 (below-grade rule), 1.7 split research mode (joined 17:38Z), 1.8.
+- Mode exterior_and_interior (wave 1); brief 1.5 (below-grade rule), 1.7 split research mode, 1.8 (think-like-claude).
 - Research lead (Gemini Pro): `aa2fc6d8-9b1d-4279-b18b-e5bac962b13c`. It owns
-  `research/second_pass/buildings/stewart_center/` (incl. `interior_layout.md`), `audit/stewart_center/second_pass/sources/`
-  and `reference_index.json`. I don't edit them; evidence questions go as `stewart_center RESEARCH REQUEST <n>`.
-  Requests 1-8 answered at b2a5515c (18:53Z). Requests 9-13 (19:10-19:29Z) and 14 (22:00Z, Loeb lobby section) open.
-- Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Commit only with `git_sync --paths <my files>`.
-  Since 22:10Z there are no per-building branches: the coordinator pushes committed work to origin/master.
-- Primary reviewer r01: `17d1c53d-bc51-40a4-a6a5-b2c4ae098a39` (folder `review_r01`). Stopped by the 22:10Z restart,
-  asked to RESUME at ~22:35Z (it keeps its context and re-runs its killed Blender jobs).
+  `research/second_pass/buildings/stewart_center/`, `audit/stewart_center/second_pass/sources/` and
+  `reference_index.json`. Requests 1-14 answered (14 = research commit 5820e720). Leads do not wake from agent
+  messages: after a request, also send the coordinator `RR-PENDING stewart_center <n>`.
+- Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Commit only with `git_sync --paths <my files>`; the coordinator
+  pushes to origin/master (no per-building branches).
+- Reviewer r01 `17d1c53d-bc51-40a4-a6a5-b2c4ae098a39` is finished (do not reuse; each round gets a new reviewer).
 
 ## State
-- Base asset = first pass r4, sha a10c5e28e0e9 (graded 8.0); exact copy `cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend`.
-- **r01** = `modular/buildings/stewart_center.blend` sha `329aa63f295911066df6e9a0a3eebc769de80ab377a55121d0c6915b5f15b436`,
-  1121 objects, 1,559,318 bytes, fresh-open OK (`r01/fresh_open_check.json`). Cache copy `assets/r01_329aa63f2959.blend`.
-  Builder copy `build_stewart_center_second_pass_r01.py`. r01 renders: 13-view sp set + before/after + contact sheet.
-- **r02 WIP** (builder `modular/buildings/build_stewart_center_second_pass.py`, ~2390 lines; committed in 3c37a5d7,
-  6cef8890 and the coordinator's fa23cbe8). Not yet built in Blender:
-  - exterior: research answers 1-8 (north face + covered dock, NE dormers/vestibule/ramp/bays, west 3F windows,
-    silver south frames + transoms + blinds, east doors), west vent top 24.0, main roof frustum without bottom cap.
-  - theatre faces west (screen X 12.4), 9 treads + rear cross-aisle, 180 taupe seats, oak panels, clouds, downlights.
-  - pavilion 2F slabs (SOUTH2 = SOUTH3), rooms 202/204/206, 226 Work Room, Trustees 326 fit-out (carpet, cherry, seal).
-  - HSSE (radial piers, carpet, herringbone disc, iDesk), Ringel oak floor.
-  - Team Store storefront (2 glazed bays, header, gold lettering band), 110A storage, 3 round racks, 2 mannequins,
-    linear LED strips + cans; south lobby 1H21 (cream terrazzo + inlay grid, 4 marble columns, red marble portal).
-  - Welcome Center: first-pass emitters capped (screen 0.8, lamp 1.5, green glass 1.2; cause of the blown window in
-    r01 `south.png`), maple / white desk finishes.
-  - Attic 462 (archives/exhibit room X -40..-14, Y -18.5..-1.0: striped carpet, cream walls, cases, shelving, table).
-- `tools/render_interiors.py`: int_theatre faces west; new views int_teamstore, int_south_lobby, int_attic, glass_welcome.
-- Test chain (cache only, task-1673, queued 22:29Z, waiting for a slot): build + 9 interior views at 8 samples
-  into `cache/stewart_center/test_r02a/` (log `cache/stewart_center/logs/test_r02a_chain.log`).
-- Pipeline: `audit/stewart_center/second_pass/tools/run_revision.ps1 -Rev rNN -Prev rMM [-IntViews a,b] [-Scale s]`
-  (chain.py in ONE slot: build, fresh, sp, int, matched; then copies builder to `_rNN.py`, cache copy, sheets).
-  Do not edit the builder while a chain runs. Post-processing only: `-NoChain`.
-- Reviewer prompt template (rules identical to brief section 10, plus the 1.8 reviewer rule 1 line): `review_prompt_template.md`.
+- Base asset = first pass r4, sha a10c5e28e0e9 (graded 8.0); copy `cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend`.
+- **r01** (official asset until r03 is verified) sha `329aa63f2959...b436`, 1121 objects. review_r01 (primary,
+  committed d288a462): exterior 6.60, interior 7.30, gate `no_unresolved_material_discrepancy` failed.
+- **r02** = builder with research answers 1-14 (exterior north face/dock, NE entrance, west setback, pavilion portals,
+  east gable, south bays, decks; theatre facing west with 180 seats; Loeb lobby per answer 14; foyer north wall;
+  attic 462; HSSE / Trustees / Welcome finishes). Built and rendered STAGED only (`r02/`, cache `r02/`, 1174 objects,
+  oob 0). Not installed and not reviewed: the renders still showed black coplanar seams. Recorded as an unreviewed
+  intermediate.
+- **r03** builder (commit f9c5299b) = r02 plus:
+  - section 98 coplanar twin-face resolver (`REP['twin_passes']`); offline test: 16,560 twin pairs -> 51 left
+    (mostly horizontal limestone/limestone tops at z 9.8 and coping/brick at z 9.5);
+  - West Foyer exterior: three separate deep limestone frames (centres -6.1/-2.5/1.1) in a brick recess, dark door
+    leaves, light grille band, 4 x 2 upper grid, separate six-riser flights with limestone cheeks (ea_1324);
+  - West Foyer interior: Land Grant mural (procedural `Mural`), stepped coffered ceiling with square downlights and
+    3 area lights, diamond-insert terrazzo floor, plaster west lining, lit poster (ea_1350);
+  - Fowler: 15 large round opal diffusers; Ringel: stub walls refit as one low white bench (open room);
+  - Loeb_Balcony_Seats_1-3 parked inside the solid Fowler stage platform (may not be deleted);
+  - six flat 9.1 m decks in Ballast; darker ribbed barrel `Tile`.
+- Offline dry run of the r03 builder: BUILD_OK 1181 objects, theatre 180 / Loeb 1011 / Fowler 388, notes [].
+  oob=2 there is the known dry-run double-move of first-pass objects (Ringel_Wall_* fit 28x); verify oob 0 in the real
+  build_report.
+
+## Running (queued ~02:43Z / ~03:10Z; ~23 jobs were ahead in the 5-slot queue)
+- Both jobs build from the FROZEN r03 builder `cache/stewart_center/r03_builder_frozen.py` (sha256 AA1ED093..., same
+  as commit f9c5299b) via `<cache rev dir>/builder_source.txt` (chain.py override files, read when the job gets its
+  slot), so the live builder can be edited for r04 meanwhile. The build is deterministic, so both outputs must have the
+  same SHA; check that before using the job B interiors as r03 evidence.
+- Job A task-2520: `run_revision.ps1 -Rev r03 -Prev r01 -Steps build,fresh,sp,matched -Tag A` with
+  `cache/r03/steps_override.txt` = `build,fresh,sp` (non-staged: writes the official asset). Logs
+  `cache/stewart_center/logs/r03A_chain.log`, `r03_run_revision_A.log`.
+- Job B task-2558: `run_revision.ps1 -Rev r03b -Stage -Steps build,int -Tag B -IntViews <15 views>` (own staged build
+  in `cache/r03b/`, interiors in `cache/r03b/interiors` -> `audit/.../r03b/interiors`; move them to `r03/interiors`
+  after the SHA check, then delete `r03b/` and `build_stewart_center_second_pass_r03b.py`).
+- If a restart kills them: re-queue the same commands (the override files stay in place); then
+  `run_revision.ps1 -Rev r03 -Prev r01 -NoChain` for the post-processing.
 
 ## Next steps
-1. When the test chain ends: check BUILD_OK, build_report (Z max <= 24.0, 180 theatre seats), interior PNGs; fix.
-2. Loeb lobby (stairs / 2H10 gallery / clock) after RESEARCH ANSWER 14.
-3. On review_r01: verify result.json (SHA, sums), commit it, update status.json, fold findings into r02.
-4. Official r02 (`run_revision.ps1 -Rev r02 -Prev r01`, reduced interior list), docs, commit, new primary review r02.
+1. Verify r03: BUILD_OK, build_report oob 0, Z max <= 24.0, seats 180/1011/388, `twin_passes`, `notes` without
+   mat_tile / mat_mural / mat_diamond / area-light fallbacks; fresh_open_check; inspect sp set + interiors.
+2. change_log r02 + r03 entries, status.json, commit asset + `_r03.py` + `r03/`.
+3. New primary reviewer r03 (template `review_prompt_template.md`, no scores, rule 1 skill line).
+4. Prepare r04 while r03 is reviewed: Welcome offices 102A-E + conference room, Admissions offices, HSSE alcoves,
+   NE block 1F corridor/offices, Loeb house fascia/coves/aisles, plaster linings with window openings in the Loeb
+   lobby / Welcome / Admissions; RESEARCH REQUEST 15 (spandrel colour, pavilion window counts, West Foyer 4x3 vs 4x2
+   grid and frame proportions, Room 462, dormer and NE court positions, 1913 east-face openings).
 
-## Open findings / watch list
-- Research answer 1 puts 7 small 3F windows on a wall at Y about 8.2 at X -37..-16.5; X -37..-26.5 fall inside the
-  fly tower footprint (X -38.83..-24.46, Y 7.5..42.06): REQUEST 9 asks the research lead to re-check.
-- Loeb lobby: plan shows a 2H10 floor at +5.2 over the lobby strip, but photo ea_1355 shows the house wall panelled
-  continuously from the canopy past the clock (REQUEST 14).
-- Pavilion 2F slab at +5.2 vs portal upper glazing 4.6-8.1: hide the slab edge (blinds / setback), don't move spandrels.
+## Open findings / deviations
+- Recessed west Loeb door bays (real doors flush, stairs project past the bounds), straight Loeb rear wall, well
+  stopped at 0.0 (real floor -3.0), stair rooms to +5.2 only, fly tower south wall at Y 7.5 (research 7.2).
 - Fly tower vent at 24.0 m exceeds local_bounds Z 22.5 (LiDAR; documented in the dossier).
+- West Foyer frames keep the dossier heights (1.1-7.7) and 0.7 m gaps; ea_1324 suggests squatter frames (request 15).
 
 ## Restarts / pauses
-- 13:07Z force-cancel, 15:25Z laptop restart, 22:10Z server restart: all jobs and subagents stopped each time.
-  Test build task-1650 (queued 20:00Z) never got a slot before the 22:10Z restart; re-queued as task-1673.
+- 13:07Z force-cancel, 15:25Z laptop restart, 22:10Z, ~00:53Z and ~02:19Z server restarts: all jobs stopped each time.

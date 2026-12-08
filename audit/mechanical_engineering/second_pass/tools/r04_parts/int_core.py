@@ -162,17 +162,17 @@ def table(mb, F, a, b, la, lb, z, top="desk", h=0.74):
             F.box(mb, "furn_dark", a + 0.08, s, a + la - 0.08, s + 0.05, z, z + h - 0.04)
 
 
-def chair(mb, F, a, b, z, face="+b"):
-    """Black task chair centred at (a, b); the back is on the side opposite 'face'."""
-    F.box(mb, "chair", a - 0.23, b - 0.23, a + 0.23, b + 0.23, z + 0.42, z + 0.49)
+def chair(mb, F, a, b, z, face="+b", mat="chair"):
+    """Task chair centred at (a, b); the back is on the side opposite 'face' (r04: mat = shell colour)."""
+    F.box(mb, mat, a - 0.23, b - 0.23, a + 0.23, b + 0.23, z + 0.42, z + 0.49)
     F.box(mb, "furn_dark", a - 0.03, b - 0.03, a + 0.03, b + 0.03, z, z + 0.42)
     off = {"+b": (0, -1), "-b": (0, 1), "+a": (-1, 0), "-a": (1, 0)}[face]
     if off[1]:
         bb = b + off[1] * 0.21
-        F.box(mb, "chair", a - 0.22, bb - 0.03, a + 0.22, bb + 0.03, z + 0.49, z + 0.92)
+        F.box(mb, mat, a - 0.22, bb - 0.03, a + 0.22, bb + 0.03, z + 0.49, z + 0.92)
     else:
         aa = a + off[0] * 0.21
-        F.box(mb, "chair", aa - 0.03, b - 0.22, aa + 0.03, b + 0.22, z + 0.49, z + 0.92)
+        F.box(mb, mat, aa - 0.03, b - 0.22, aa + 0.03, b + 0.22, z + 0.49, z + 0.92)
 
 
 def bench(mb, F, a, b, la, lb, z, top="lab_top"):
@@ -202,7 +202,7 @@ def wboard(mb, F, a0, b0, a1, b1, z):
     F.box(mb, "lab_base", a0, b0, a1, b1, z + 0.86, z + 0.9)
 
 
-def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
+def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45, bspan=None):
     """Rows of 2-seat tables with black chairs facing 'front' (a whiteboard on the front wall)."""
     if front in ("-b", "+b"):
         span, depth = (a0 + 0.9, a1 - 0.9), (b0 + 1.9, b1 - 0.8) if front == "-b" else (b0 + 0.8, b1 - 1.9)
@@ -224,14 +224,16 @@ def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
                 ca = d + (0.45 if front == "-a" else -0.45)
                 for k in (-0.4, 0.4):
                     chair(mb, F, ca, s + k, z, face="+a" if front == "+a" else "-a")
+    # bspan: explicit board extent along the front wall (keeps the board on a solid stretch, off the windows)
+    s0, s1 = bspan if bspan else ((a0 + 1.5, a1 - 1.5) if front in ("-b", "+b") else (b0 + 1.5, b1 - 1.5))
     if front == "-b":
-        wboard(mb, F, a0 + 1.5, b0, a1 - 1.5, b0 + 0.03, z)
+        wboard(mb, F, s0, b0, s1, b0 + 0.03, z)
     elif front == "+b":
-        wboard(mb, F, a0 + 1.5, b1 - 0.03, a1 - 1.5, b1, z)
+        wboard(mb, F, s0, b1 - 0.03, s1, b1, z)
     elif front == "-a":
-        wboard(mb, F, a0, b0 + 1.5, a0 + 0.03, b1 - 1.5, z)
+        wboard(mb, F, a0, s0, a0 + 0.03, s1, z)
     else:
-        wboard(mb, F, a1 - 0.03, b0 + 1.5, a1, b1 - 1.5, z)
+        wboard(mb, F, a1 - 0.03, s0, a1, s1, z)
 
 
 def office(mb, F, a0, b0, a1, b1, z, win="-b"):
@@ -252,12 +254,26 @@ def office(mb, F, a0, b0, a1, b1, z, win="-b"):
 
 
 # ---------------------------------------------------------------- atrium skylights (gw_low roof, p46 roof plan)
-SKY_R = 1.13  # half-diagonal of the 1.6 m diamond (45-degree square) skylights
+# r04 (research ANSWER 9): five 2.8 m square glass pyramids in one row on the courtyard (GF) axis over void B,
+# centres GF a = 12.80 + 3.95 k, b = -2.10, over one recessed ceiling coffer (GF a 11.4-30.0, b -3.5..-0.7)
+SKY_R = 1.98  # half-diagonal of the 2.8 m square curb (a diamond in uv)
+SKY_A = [12.80 + 3.95 * k for k in range(5)]
+SKY_B = -2.10
 
 
 def skylights():
-    """Centres (u, v) of the six diamond skylights: three over void A, three over void B (estimated positions)."""
-    return [(-8.0, 20.9), (-5.3, 20.9), (-2.6, 20.9), (0.0, 28.7), (2.6, 28.7), (2.6, 31.3)]
+    """uv centres of the five pyramid skylights (GF a = SKY_A, b = SKY_B)."""
+    return [(-17.36 + (a - SKY_B) / SQ2, 13.47 + (a + SKY_B) / SQ2) for a in SKY_A]
+
+
+def sky_coffer():
+    """xy outline of the recessed atrium ceiling coffer under the skylight row (11.9 -> 12.15)."""
+    return gfp(rect(11.4, -3.5, 30.0, -0.7))
+
+
+def sky_shafts():
+    """xy outlines of the 2.6 m white shafts rising from the coffer plane (12.15) to the roof deck (12.7)."""
+    return [gfp(rect(a - 1.3, SKY_B - 1.3, a + 1.3, SKY_B + 1.3)) for a in SKY_A]
 
 
 def sky_poly(c, r):
@@ -266,15 +282,22 @@ def sky_poly(c, r):
 
 
 def skylight(mb, c):
-    """White lined well from the 11.9 atrium ceiling to the 12.7 deck, dark curb to 13.0, glazed top with a cross."""
-    P = [Vector(p) for p in sky_poly(c, SKY_R)]
+    """Pyramid skylight (ANSWER 9; heights are estimates): white 2.6 m shaft from the 12.15 coffer plane to the
+    12.7 deck, 0.1 m dark-bronze curb to 13.15, glass pyramid to 13.78 with hip and mid rafters."""
+    Pi = [Vector(p) for p in sky_poly(c, SKY_R - 0.1 * SQ2)]
+    Po = [Vector(p) for p in sky_poly(c, SKY_R)]
+    for i in range(4):  # sky_poly runs clockwise in world xy: [a, b, b', a'] faces point into the shaft
+        a, b = Pi[i], Pi[(i + 1) % 4]
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("int_white", [(a.x, a.y, 12.15), (b.x, b.y, 12.15), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
+        mb.poly("bronze_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.15), (a.x, a.y, 13.15)])
+        mb.poly("bronze_dark", [(bo.x, bo.y, 12.7), (ao.x, ao.y, 12.7), (ao.x, ao.y, 13.15), (bo.x, bo.y, 13.15)])
+        mb.poly("bronze_dark", [(a.x, a.y, 13.15), (b.x, b.y, 13.15), (bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15)])
+    cx = Vector(uv(*c))
+    apex = (cx.x, cx.y, 13.78)
     for i in range(4):
-        a, b = P[i], P[(i + 1) % 4]
-        mb.poly("int_white", [(a.x, a.y, 11.9), (b.x, b.y, 11.9), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
-        mb.poly("metal_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.02), (a.x, a.y, 13.02)])
-    mb.poly("glass", [(p.x, p.y, 13.0) for p in P])
-    for i in (0, 1):
-        a, b = P[i], P[i + 2]
-        t = (b - a).normalized()
-        n = Vector((-t.y, t.x))
-        mb.box("metal_dark", a - n * 0.03, t, n, (b - a).length, 0.06, 12.96, 13.04)
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("glass", [(bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15), apex])
+        m = (ao + bo) / 2
+        for q in (ao, m):  # hip and mid rafters
+            bar(mb, "bronze_dark", (q.x, q.y, 13.18), (apex[0], apex[1], apex[2] + 0.02), 0.06, 0.06)

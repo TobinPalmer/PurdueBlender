@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_union_club_hotel_0d22460\\assets\\r02_eb2f11307edb.blend",
+ "asset_sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 246,
+ "mesh_count": 245,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   0.0,
+   277.905
+  ],
+  [
+   -284.94,
+   0.0
+  ],
+  [
+   -0.25,
+   21.55
+  ]
+ ],
+ "footprint_object": "Union Club Hotel",
+ "footprint_vertex_digest": "97e4e7cd0179ecb0031f92ac23795b8ecc5a5f5c70cc9f7b3a7fac471b9c481b",
+ "footprint_vertex_count": 106,
+ "evidence_tag_counts": {}
+}

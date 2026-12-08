@@ -133,8 +133,8 @@ def run(C):
     K.box(A, 'North_KilnShedRoof', [(28.4, 55.4), (32.1, 55.4), (32.1, 59.1), (28.4, 59.1)], 3.0, 3.12, 'bronze')
 
     # ---------------------------------------------------------- rooftop equipment (LiDAR clusters, 0.5 m cells)
-    # r02: positions/heights from tools/lidar_roof_objects.py + lidar_grid.py (modeler_measurements.md section 7);
-    # unit shapes are estimates. r01 had a 4.5 m AHU block to 19.1 m that the LiDAR does not show (deck there).
+    # r01: positions/heights from tools/lidar_roof_objects.py + lidar_grid.py (modeler_measurements.md section 7);
+    # unit shapes are estimates. Builder 4c6d5fc6 had a 4.5 m AHU block to 19.1 m that the LiDAR does not show.
     eq = acc('Roof_Equipment', 'metal')
     for u0, v0, du, dv, z0, z1 in (
             (8.0, 48.0, 1.5, 1.5, 15.6, 17.4), (13.0, 47.0, 1.5, 2.0, 15.6, 17.28), (16.0, 44.0, 1.0, 1.0, 15.6, 17.95),
@@ -248,8 +248,8 @@ def slope(bm, uu, ys, ye, z0, z1, th):
 
 
 EVID = [('Lettering', 'measured extent/height (P1/P2 pixel ratios), default font = estimate'),
-        ('SouthWing', 'measured: GIS arc LS fit, LiDAR heights, photo-measured bays; W/E bays lead schedule'),
-        ('South_', 'measured bays/vestibules (GIS bumps, rea_gallery1); canopies lead schedule'),
+        ('SouthWing', 'measured: GIS arc LS fit, LiDAR heights, photo-measured bays and side bays (ortho, P1, P4)'),
+        ('South_', 'measured bays/vestibules/side bays (GIS bumps, rea_gallery1, ortho, P1, P4); E2 estimate'),
         ('MainBand', 'measured volume (GIS+LiDAR); north/east openings from plans = estimate'),
         ('Tower', 'measured volume (GIS+LiDAR); grid from photos; stair = estimate'),
         ('BoxA', 'measured volume (LiDAR); louver bank from photos'), ('FlyTower', 'measured volume (LiDAR)'),

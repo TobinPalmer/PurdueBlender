@@ -77,3 +77,13 @@ then `analyze` in plain Python) finds same-facing coincident faces, which render
 - Re-queued at 22:35Z: one main-lane job, build_and_render.py r02 -> cache renders/r02c_pr (15 render_peirce views, 16 samples, scale 0.75) and renders/r02c_sp (sp_render set), timeout 18000 s.
 - Next after it finishes: express fresh_open / below_grade / coplanar on the new SHA; `python audit/peirce_hall/second_pass/tools/post_render.py r02 <cache>/renders/r02c_pr <cache>/renders/r02c_sp`; freeze the builder as build_peirce_hall_second_pass_r02.py; change_log + status; one git_sync; then the r02 primary review (prompt template in the agent scratch folder: reviewer_prompt_template.md).
 - Branch rule changed (brief section 3): no per-building branch; the coordinator pushes committed work to master.
+
+## 2026-12-08 02:05Z: r02 (rebuild 2) built, checked and rendered; primary review next
+
+- Asset sha 86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c (commit 414d5860), cache
+  `assets/r02_86275803271d.blend`. Checks on that sha: fresh_open PASS, below_grade 0, coplanar 6 tiny louvre hits.
+- The 00:24Z render job was lost in the ~00:50Z restart; re-run 00:59Z -> 01:54Z into cache `renders/r02d_pr` and
+  `renders/r02d_sp` (PEIRCE_RENDER_SET_OK 8627...). Packaged with `tools/post_render.py` into r02/views, r02/sp,
+  r02/comparisons and r02/colour_check_p1_match.json (sRGB-mean wall (168.1, 102.3, 88.0), inside the P1-ORIG range).
+- Frozen builder re-copied: `build_peirce_hall_second_pass_r02.py` = live builder (sha256 f3ce12c2...).
+- Change log: "r02 pre-review rebuild 2" section. Next: fresh primary reviewer r02 in `review_r02/`.
