@@ -1,0 +1,101 @@
+{
+  "building_id": "animal_disease_diagnostic_laboratory",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/animal_disease_diagnostic_laboratory.blend",
+  "asset_sha256": "8f3e092bfa9c9f0d93c631f42d95b5947d35820b0468a87044e5f9a22707cb51",
+  "scene_name": "Scene",
+  "collections": [
+    "Asset_animal_disease_diagnostic_laboratory"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_animal_disease_diagnostic_laboratory",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 169,
+  "mesh_count": 11,
+  "light_count": 157,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "total_verts": 136728,
+  "total_faces": 101656,
+  "material_count": 56,
+  "local_bounds_m": {
+    "x": [
+      -19.9628,
+      19.5392
+    ],
+    "y": [
+      -37.5494,
+      40.9888
+    ],
+    "z": [
+      0.0,
+      17.72
+    ],
+    "dx": 39.502,
+    "dy": 78.5381,
+    "dz": 17.72
+  },
+  "baseline_bounds_m": {
+    "x": [
+      -19.9502,
+      19.5484
+    ],
+    "y": [
+      -37.5394,
+      40.9646
+    ],
+    "z": [
+      0.05,
+      17.7236
+    ]
+  },
+  "sat_coplanar_4mm": 0,
+  "sat_coplanar_6mm": 0,
+  "same_mat_cross_obj_coplanar_4mm": 0,
+  "coplanar_samples": [],
+  "same_mat_cross_samples": [],
+  "exterior_glazing_tris_checked": 2324,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "renders_exterior": [
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_01_west_elevation.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_02_east_elevation.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_03_north_elevation.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_04_south_elevation.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_05_sw_hero_oblique.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_06_nw_hero_oblique.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_07_se_hero_oblique.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_08_ne_hero_oblique.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_09_west_entrance_signage.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_10_east_loading_dock.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_exterior/ext_11_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/plan_01_floor1_cutaway.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/plan_02_floor2_cutaway.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/plan_03_floor3_cutaway.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/plan_04_penthouse_mech.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_01_1f_reception_lobby.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_02_1f_bacteriology_lab.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_03_1f_necropsy_suite.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_04_1f_receiving_dock_int.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_05_2f_bsl3_containment.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_06_2f_histology_lab.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_07_3f_boardroom_conference.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_08_3f_digital_pathology.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_09_1f_ada_restroom.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_10_north_stairwell.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_11_4f_mech_hepa_penthouse.png",
+    "audit/animal_disease_diagnostic_laboratory/second_pass/revision_r01/renders_interior/int_12_2f_faculty_office.png"
+  ]
+}
