@@ -1,0 +1,46 @@
+{
+  "asset": "modular/buildings/massing_house_301837281_58ead22.blend",
+  "sha256": "ad89b0b71bb25d2378c58a828c01aaf8bbda96b02c41df29c064e3a0c11620bc",
+  "scene": "Building_massing_house_301837281_58ead22",
+  "collection": "Asset_massing_house_301837281_58ead22",
+  "root": "AssetRoot_massing_house_301837281_58ead22",
+  "root_loc": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 786,
+  "mesh_count": 712,
+  "light_count": 73,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "materials": 59,
+  "packed_images": 8,
+  "unpacked_images": [],
+  "external_libs": [],
+  "verts": 82568,
+  "faces": 83208,
+  "world_bounds_m": [
+    [
+      -447.9893,
+      -415.7329
+    ],
+    [
+      380.786,
+      425.7222
+    ],
+    [
+      -3.27,
+      12.42
+    ]
+  ],
+  "sat_diff_mat_count": 0,
+  "sat_same_mat_count": 0,
+  "sat_diff_mat_sample": [],
+  "sat_same_mat_sample": [],
+  "glazing_total_panes": 374,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": []
+}
