@@ -159,7 +159,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Rossen | Remaining |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | In progress |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Rossen | Remaining |
-| 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | Remaining |
+| 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | In progress |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Rossen | Remaining |
 | 127 | [Phi Gamma Delta](modular/buildings/massing_house_301837281_58ead22.blend) | Tobin | In progress |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Rossen | Remaining |

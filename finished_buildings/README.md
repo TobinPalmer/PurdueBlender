@@ -64,3 +64,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | FarmHouse Fraternity, Purdue Chapter (1028 Mitch Daniels Blvd.) | `massing_farmhouse_fraternity_purdue_chapter_0b8908b` | `revision_r02` | 8 |
 | Wiley Dining Court (WDCT) | `massing_wiley_dining_court_wdct_8a6c669` | `revision_r02` | 8 |
 | John C. Smalley Center for Housing and Food Services Administration (SMLY, 1225 Third St.) | `massing_smalley_center_1902608` | `revision_r03` | 8 |
+| Virginia C. Meredith Residence Hall (MRDH, 201 N. Russell St.) | `massing_meredith_hall_4bb4188` | `revision_r02` | 8 |
