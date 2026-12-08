@@ -24,6 +24,9 @@ WC = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "
 P1 = os.path.join(WC, "research", "second_pass", "buildings", "peirce_hall", "sources", "purdue_events_facade_2022.jpg")
 SV = os.path.join(WC, "research", "second_pass", "buildings", "stanley_coulter_hall", "sources",
                   "streetview_northwest_context_2017.png")
+# photo pixel sizes, used when a photo is not on disk (sparse checkout drops other buildings' folders); values are
+# the sizes these files had when the views were set up (r01 meta: focal/res)
+PHOTO_SIZE = {P1: (478, 310), SV: (1280, 720)}
 
 # name: (x, y, z, heading_deg, pitch_deg, focal_mm or ("px", f_px, photo), (w, h) or None, sun_az, sun_el)
 VIEWS = {
@@ -139,12 +142,15 @@ names = list(VIEWS) if VIEWSEL == "all" else VIEWSEL.split(",")
 for name in names:
     x, y, z, hd, pt, foc, res, saz, sel = VIEWS[name]
     if isinstance(foc, tuple):
-        img = bpy.data.images.load(foc[2], check_existing=True)
-        w, h = img.size
+        if os.path.exists(foc[2]):
+            img = bpy.data.images.load(foc[2], check_existing=True)
+            w, h = img.size
+            bpy.data.images.remove(img)
+        else:
+            w, h = PHOTO_SIZE[foc[2]]
         focal = foc[1] / w * 36.0
         k = 1400.0 / max(w, h)
         res = (int(round(w * k)), int(round(h * k)))
-        bpy.data.images.remove(img)
     else:
         focal = foc
     cam.location = (x, y, z)
