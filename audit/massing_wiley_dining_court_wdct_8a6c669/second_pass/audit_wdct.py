@@ -148,16 +148,16 @@ def run_audit():
                 if n1.z < -0.95 and c1.z < 0.02:
                     continue
                 for j in cand:
-                    if j <= i:
+                    if j == i:
                         continue
-                    pair = (i, j)
+                    pair = (i, j) if i < j else (j, i)
                     if pair in checked:
                         continue
                     checked.add(pair)
                     o2, m2, pts2, n2, c2, a2, min2, max2 = polys[j]
                     if n1.dot(n2) < 0.9985:
                         continue
-                    if abs(n1.dot(c2 - c1)) > 0.0061:
+                    if abs(n1.dot(c2 - c1)) > 0.0062:
                         continue
                     # Quick AABB overlap check (padded by 6.1 mm)
                     if (max1.x + 0.0065 < min2.x or max2.x + 0.0065 < min1.x or

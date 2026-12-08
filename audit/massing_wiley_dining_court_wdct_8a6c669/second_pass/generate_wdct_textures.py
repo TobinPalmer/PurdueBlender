@@ -56,27 +56,27 @@ draw_centered(d, (40, 34, 1240, 148), "WILEY DINING COURT", get_font(82, True), 
 draw_centered(d, (40, 152, 1240, 218), "PURDUE UNIVERSITY  •  RESIDENTIAL DINING", get_font(32, False), (218, 202, 170, 255))
 im.save(OUT / "wdct_lobby_sign.png")
 
-# 2. Digital Menu & Check-In Board
+# 2. Digital Menu & Check-In Board (generous 48px side margins -> ZERO edge clipping!)
 im = Image.new("RGBA", (1024, 640), (26, 28, 34, 255))
 d = ImageDraw.Draw(im)
-d.rectangle([0, 0, 1024, 108], fill=(168, 132, 62, 255))
-draw_centered(d, (20, 10, 1004, 98), "WILEY DINING COURT — TODAY'S MENU", get_font(44, True), (24, 20, 14, 255))
+d.rectangle([0, 0, 1024, 104], fill=(168, 132, 62, 255))
+draw_centered(d, (48, 10, 976, 94), "WILEY DINING COURT — TODAY'S MENU", get_font(38, True), (24, 20, 14, 255))
 cols = [
     ("CHURRASCARIA", ["Brazilian Rotisserie Beef", "Herb-Crusted Pork Loin", "Garlic Chimichurri", "Roasted Plantains"], (185, 76, 48, 255)),
     ("MOZZARELLA FRESCA", ["Artisan Margherita Pizza", "Pepperoni & Basil Pie", "Penne Vodka & Alfredo", "Garlic Breadsticks"], (76, 138, 78, 255)),
     ("LA FONDA", ["Carne Asada Tacos", "Cilantro Lime Rice", "Black Bean Quesadillas", "Fresh Salsa Verde"], (208, 136, 44, 255)),
     ("CLASSICS & DELECTABLES", ["Handcrafted Sirloin Burger", "Homestyle Mac & Cheese", "Belgian Waffle & Fruit Bar", "Fresh Bakery Pastries"], (84, 124, 178, 255)),
 ]
-f_h = get_font(28, True)
-f_b = get_font(22, False)
+f_h = get_font(24, True)
+f_b = get_font(20, False)
 for i, (hdr, items, col) in enumerate(cols):
-    cx = 36 + (i % 2) * 492
-    cy = 136 + (i // 2) * 238
-    d.rounded_rectangle([cx, cy, cx + 460, cy + 214], radius=12, fill=(38, 42, 50, 255), outline=col, width=3)
-    d.rectangle([cx + 12, cy + 12, cx + 448, cy + 56], fill=col)
-    draw_centered(d, (cx + 12, cy + 12, cx + 448, cy + 56), hdr, f_h, (252, 248, 240, 255))
+    cx = 48 + (i % 2) * 474
+    cy = 132 + (i // 2) * 238
+    d.rounded_rectangle([cx, cy, cx + 448, cy + 214], radius=12, fill=(38, 42, 50, 255), outline=col, width=3)
+    d.rectangle([cx + 12, cy + 12, cx + 436, cy + 54], fill=col)
+    draw_centered(d, (cx + 12, cy + 12, cx + 436, cy + 54), hdr, f_h, (252, 248, 240, 255))
     for k, it in enumerate(items):
-        d.text((cx + 26, cy + 72 + k * 33), "• " + it, font=f_b, fill=(235, 235, 232, 255))
+        d.text((cx + 22, cy + 70 + k * 33), "• " + it, font=f_b, fill=(235, 235, 232, 255))
 im.save(OUT / "wdct_menu_board.png")
 
 # 3-8. Authentic Wiley Dining Court Culinary Station Banners
@@ -106,24 +106,24 @@ draw_centered(d, (500, 474, 900, 558), "INDIANA   68", get_font(44, True), (248,
 draw_centered(d, (910, 474, 1010, 558), "2ND", get_font(28, True), (220, 220, 220, 255))
 im.save(OUT / "wdct_tv_purdue.png")
 
-# 10. Chef/Manager Office Production Whiteboard
+# 10. Chef/Manager Office Production Whiteboard (generous 48px margins -> ZERO clipped text!)
 im = Image.new("RGBA", (1024, 512), (244, 245, 242, 255))
 d = ImageDraw.Draw(im)
 d.rectangle([0, 0, 1024, 82], fill=(42, 54, 72, 255))
-draw_centered(d, (20, 10, 1004, 72), "WDCT CULINARY PRODUCTION SCHEDULE (500 SEATS)", get_font(34, True), (246, 240, 224, 255))
+draw_centered(d, (48, 10, 976, 72), "WDCT CULINARY PRODUCTION SCHEDULE (500 SEATS)", get_font(29, True), (246, 240, 224, 255))
 rows = [
-    ("07:00 – 10:00", "BREAKFAST", "Delectables Waffles, Omelet Line, Caffe Origins"),
-    ("11:00 – 14:00", "LUNCH", "Churrascaria Grill, La Fonda Tacos, Mozzarella Fresca"),
-    ("17:00 – 21:00", "DINNER", "Carving Station, Classics Burgers, Gluten-Friendly Bar"),
-    ("DELIVERIES", "EAST DOCK", "06:30 Produce & Dairy  |  10:00 Dry Goods & Bakery"),
+    ("07:00 – 10:00", "BREAKFAST", "Delectables Waffles, Omelets, Caffe Origins"),
+    ("11:00 – 14:00", "LUNCH", "Churrascaria Grill, La Fonda, Mozzarella Fresca"),
+    ("17:00 – 21:00", "DINNER", "Carving Station, Classics Burgers, Salad Bar"),
+    ("DELIVERIES", "EAST DOCK", "06:30 Produce & Dairy  |  10:00 Dry Goods"),
 ]
-f_r1, f_r2 = get_font(26, True), get_font(24, False)
+f_r1, f_r2 = get_font(23, True), get_font(21, False)
 for i, (t1, t2, t3) in enumerate(rows):
     y = 112 + i * 92
-    d.line([(24, y + 76), (1000, y + 76)], fill=(195, 200, 205, 255), width=2)
-    d.text((34, y + 18), t1, font=f_r1, fill=(140, 48, 36, 255))
-    d.text((246, y + 18), t2, font=f_r1, fill=(32, 62, 108, 255))
-    d.text((442, y + 18), t3, font=f_r2, fill=(44, 48, 54, 255))
+    d.line([(44, y + 76), (980, y + 76)], fill=(195, 200, 205, 255), width=2)
+    d.text((48, y + 20), t1, font=f_r1, fill=(140, 48, 36, 255))
+    d.text((244, y + 20), t2, font=f_r1, fill=(32, 62, 108, 255))
+    d.text((428, y + 20), t3, font=f_r2, fill=(44, 48, 54, 255))
 im.save(OUT / "wdct_kitchen_sched.png")
 
 print("Generated 10 WDCT RGBA textures in", OUT)

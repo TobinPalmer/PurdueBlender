@@ -164,6 +164,13 @@ class MeshBank:
             j = (i + 1) % n
             self.add_poly(group, mat_key, [bot[i], bot[j], top[j], top[i]])
 
+    def _add_indexed_face(self, group, mat_key, f_idx, uvs, smooth=False):
+        g = self._grp(group)
+        g["faces"].append(tuple(f_idx))
+        g["mats"].append(mat_key)
+        g["smooth"].append(smooth)
+        g["uvs"].append(uvs)
+
     def add_cyl(self, group, mat_key, cx, cy, z0, z1, r0, r1=None, segs=20, cap_bot=True, cap_top=True, smooth=True):
         if r1 is None:
             r1 = r0
@@ -179,14 +186,25 @@ class MeshBank:
             self.add_poly(group, mat_key, list(reversed(bot)), smooth=False)
         if cap_top and r1 > 1e-4:
             self.add_poly(group, mat_key, top, smooth=False)
+        # Share side-wall ring vertices so Blender smooth-normal shading interpolates seamlessly around the cylinder!
+        g = self._grp(group)
+        b0 = len(g["verts"])
+        g["verts"].extend(bot)
+        t0 = len(g["verts"])
+        g["verts"].extend(top)
+        circ = 2.0 * math.pi * max(0.05, 0.5 * (r0 + r1))
         for k in range(segs):
             nk = (k + 1) % segs
-            self.add_poly(group, mat_key, [bot[k], bot[nk], top[nk], top[k]], smooth=smooth)
+            u0 = circ * k / segs
+            u1 = circ * (k + 1) / segs
+            self._add_indexed_face(group, mat_key, (b0 + k, b0 + nk, t0 + nk, t0 + k),
+                                   [(u0, z0), (u1, z0), (u1, z1), (u0, z1)], smooth=smooth)
 
     def add_rod(self, group, mat_key, p0, p1, r=0.02, segs=10, smooth=True):
         v0, v1 = Vector(p0), Vector(p1)
         d = v1 - v0
-        if d.length < 1e-5:
+        L = d.length
+        if L < 1e-5:
             return
         ax = d.normalized()
         ref = Vector((0, 0, 1)) if abs(ax.z) < 0.9 else Vector((1, 0, 0))
@@ -200,9 +218,18 @@ class MeshBank:
             ring1.append(tuple(v1 + off))
         self.add_poly(group, mat_key, list(reversed(ring0)), smooth=False)
         self.add_poly(group, mat_key, ring1, smooth=False)
+        g = self._grp(group)
+        b0 = len(g["verts"])
+        g["verts"].extend(ring0)
+        t0 = len(g["verts"])
+        g["verts"].extend(ring1)
+        circ = 2.0 * math.pi * max(0.01, r)
         for k in range(segs):
             nk = (k + 1) % segs
-            self.add_poly(group, mat_key, [ring0[k], ring0[nk], ring1[nk], ring1[k]], smooth=smooth)
+            u0 = circ * k / segs
+            u1 = circ * (k + 1) / segs
+            self._add_indexed_face(group, mat_key, (b0 + k, b0 + nk, t0 + nk, t0 + k),
+                                   [(u0, 0.0), (u1, 0.0), (u1, L), (u0, L)], smooth=smooth)
 
     def add_beam(self, group, mat_key, p0, p1, w=0.20, h=0.24):
         """Oriented rectangular beam from p0 to p1 with width w (horizontal perp) and height h (upward perp)."""
@@ -242,7 +269,7 @@ class MeshBank:
         self.add_poly(group, mat_key, [v[1], v[2], v[6], v[5]])
 
     def add_arc_ring(self, group, mat_key, cx, cy, r_in, r_out, z0, z1, a0_deg, a1_deg, segs=24, smooth=True):
-        """Smooth curved solid arc band (e.g. curved serving counter or sweeping burgundy soffit)."""
+        """Smooth curved solid arc band (shared curved wall vertices for seamless shading!)."""
         pts_in_b, pts_out_b, pts_in_t, pts_out_t = [], [], [], []
         for k in range(segs + 1):
             a = math.radians(a0_deg + (a1_deg - a0_deg) * k / segs)
@@ -254,33 +281,53 @@ class MeshBank:
         for k in range(segs):
             self.add_poly(group, mat_key, [pts_in_t[k], pts_out_t[k], pts_out_t[k + 1], pts_in_t[k + 1]], smooth=False)
             self.add_poly(group, mat_key, [pts_in_b[k], pts_in_b[k + 1], pts_out_b[k + 1], pts_out_b[k]], smooth=False)
-            self.add_poly(group, mat_key, [pts_out_b[k], pts_out_b[k + 1], pts_out_t[k + 1], pts_out_t[k]], smooth=smooth)
-            self.add_poly(group, mat_key, [pts_in_b[k + 1], pts_in_b[k], pts_in_t[k], pts_in_t[k + 1]], smooth=smooth)
+        # Share curved outer and inner cylindrical walls
+        g = self._grp(group)
+        ob0 = len(g["verts"]); g["verts"].extend(pts_out_b)
+        ot0 = len(g["verts"]); g["verts"].extend(pts_out_t)
+        ib0 = len(g["verts"]); g["verts"].extend(pts_in_b)
+        it0 = len(g["verts"]); g["verts"].extend(pts_in_t)
+        span_rad = math.radians(abs(a1_deg - a0_deg))
+        for k in range(segs):
+            uo0, uo1 = r_out * span_rad * k / segs, r_out * span_rad * (k + 1) / segs
+            ui0, ui1 = r_in * span_rad * k / segs, r_in * span_rad * (k + 1) / segs
+            self._add_indexed_face(group, mat_key, (ob0 + k, ob0 + k + 1, ot0 + k + 1, ot0 + k),
+                                   [(uo0, z0), (uo1, z0), (uo1, z1), (uo0, z1)], smooth=smooth)
+            self._add_indexed_face(group, mat_key, (ib0 + k + 1, ib0 + k, it0 + k, it0 + k + 1),
+                                   [(ui1, z0), (ui0, z0), (ui0, z1), (ui1, z1)], smooth=smooth)
         # End caps
         self.add_poly(group, mat_key, [pts_in_b[0], pts_out_b[0], pts_out_t[0], pts_in_t[0]], smooth=False)
         self.add_poly(group, mat_key, [pts_out_b[-1], pts_in_b[-1], pts_in_t[-1], pts_out_t[-1]], smooth=False)
 
     def add_sphere_cluster(self, group, mat_key, cx, cy, cz, rx, ry, rz, u_segs=14, v_segs=10):
-        """Smooth organic dome/bush or fruit orb."""
-        rings = []
+        """Smooth organic dome/bush or fruit orb with shared ring vertices."""
+        g = self._grp(group)
+        top_i = len(g["verts"]); g["verts"].append((cx, cy, cz + rz))
+        bot_i = len(g["verts"]); g["verts"].append((cx, cy, cz - rz))
+        ring_starts = []
         for j in range(1, v_segs):
             phi = math.pi * j / v_segs
             sp, cp = math.sin(phi), math.cos(phi)
-            ring = []
+            rs = len(g["verts"])
+            ring_starts.append(rs)
             for i in range(u_segs):
                 th = 2.0 * math.pi * i / u_segs
-                ring.append((cx + rx * sp * math.cos(th), cy + ry * sp * math.sin(th), cz + rz * cp))
-            rings.append(ring)
-        top = (cx, cy, cz + rz)
-        bot = (cx, cy, cz - rz)
+                g["verts"].append((cx + rx * sp * math.cos(th), cy + ry * sp * math.sin(th), cz + rz * cp))
         for i in range(u_segs):
             ni = (i + 1) % u_segs
-            self.add_poly(group, mat_key, [top, rings[0][i], rings[0][ni]], smooth=True)
-            self.add_poly(group, mat_key, [bot, rings[-1][ni], rings[-1][i]], smooth=True)
-        for j in range(len(rings) - 1):
+            u0, u1 = i / u_segs, (i + 1) / u_segs
+            self._add_indexed_face(group, mat_key, (top_i, ring_starts[0] + i, ring_starts[0] + ni),
+                                   [(0.5 * (u0 + u1), 1.0), (u0, 0.9), (u1, 0.9)], smooth=True)
+            self._add_indexed_face(group, mat_key, (bot_i, ring_starts[-1] + ni, ring_starts[-1] + i),
+                                   [(0.5 * (u0 + u1), 0.0), (u1, 0.1), (u0, 0.1)], smooth=True)
+        for j in range(len(ring_starts) - 1):
+            r0, r1 = ring_starts[j], ring_starts[j + 1]
+            v0, v1 = 1.0 - (j + 1) / v_segs, 1.0 - (j + 2) / v_segs
             for i in range(u_segs):
                 ni = (i + 1) % u_segs
-                self.add_poly(group, mat_key, [rings[j][i], rings[j + 1][i], rings[j + 1][ni], rings[j][ni]], smooth=True)
+                u0, u1 = i / u_segs, (i + 1) / u_segs
+                self._add_indexed_face(group, mat_key, (r0 + i, r1 + i, r1 + ni, r0 + ni),
+                                       [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], smooth=True)
 
 
 # ---------------------------------------------------------------------------
@@ -330,7 +377,42 @@ def build_materials():
         mats[key] = m
         return m
 
-    def make_brick_pbr(key, name, c1, c2, mortar, scale=2.2, bw=0.52, rh=0.18, ms=0.016, rough=0.78, bump=0.16):
+    def make_thin_glass(key, name, tint=(0.86, 0.92, 0.95), refl_rough=0.04, min_refl=0.06, max_refl=0.26):
+        """Non-TIR thin-sheet architectural glass (Transparent + LayerWeight-Facing Glossy + Shadow-Ray Transparent)."""
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+        trans.inputs["Color"].default_value = (*tint, 1.0)
+        gloss = nt.nodes.new("ShaderNodeBsdfGlossy")
+        gloss.inputs["Color"].default_value = (0.94, 0.97, 1.0, 1.0)
+        gloss.inputs["Roughness"].default_value = refl_rough
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.28
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 0.0
+        mr.inputs["From Max"].default_value = 1.0
+        mr.inputs["To Min"].default_value = min_refl
+        mr.inputs["To Max"].default_value = max_refl
+        mix1 = nt.nodes.new("ShaderNodeMixShader")
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        sh_trans = nt.nodes.new("ShaderNodeBsdfTransparent")
+        sh_trans.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+        mix2 = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lw.outputs["Facing"], mr.inputs["Value"])
+        nt.links.new(mr.outputs["Result"], mix1.inputs["Fac"])
+        nt.links.new(trans.outputs["BSDF"], mix1.inputs[1])
+        nt.links.new(gloss.outputs["BSDF"], mix1.inputs[2])
+        nt.links.new(lp.outputs["Is Shadow Ray"], mix2.inputs["Fac"])
+        nt.links.new(mix1.outputs["Shader"], mix2.inputs[1])
+        nt.links.new(sh_trans.outputs["BSDF"], mix2.inputs[2])
+        nt.links.new(mix2.outputs["Shader"], out.inputs["Surface"])
+        mats[key] = m
+        return m
+
+    def make_brick_pbr(key, name, c1, c2, mortar, scale=2.2, bw=0.52, rh=0.18, ms=0.016, rough=0.78, bump=0.16, var_fac=0.18, var_scale=2.4):
         m = bpy.data.materials.new(name)
         m.use_nodes = True
         nt = m.node_tree
@@ -344,16 +426,17 @@ def build_materials():
         bk.inputs["Mortar"].default_value = (*mortar, 1.0)
         bk.inputs["Scale"].default_value = scale
         bk.inputs["Mortar Size"].default_value = ms
-        bk.inputs["Mortar Smooth"].default_value = 0.12
+        bk.inputs["Mortar Smooth"].default_value = 0.10
         bk.inputs["Brick Width"].default_value = bw
         bk.inputs["Row Height"].default_value = rh
         ns = nt.nodes.new("ShaderNodeTexNoise")
-        ns.inputs["Scale"].default_value = 14.0
-        ns.inputs["Detail"].default_value = 4.0
+        ns.inputs["Scale"].default_value = var_scale
+        ns.inputs["Detail"].default_value = 5.0
+        ns.inputs["Roughness"].default_value = 0.65
         mix = nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
         mix.blend_type = "MULTIPLY"
-        mix.inputs["Factor"].default_value = 0.14
+        mix.inputs["Factor"].default_value = var_fac
         nt.links.new(tc.outputs["UV"], bk.inputs["Vector"])
         nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
         nt.links.new(bk.outputs["Color"], mix.inputs[6])
@@ -361,32 +444,33 @@ def build_materials():
         nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
         bp = nt.nodes.new("ShaderNodeBump")
         bp.inputs["Strength"].default_value = bump
-        bp.inputs["Distance"].default_value = 0.015
+        bp.inputs["Distance"].default_value = 0.018
         nt.links.new(bk.outputs["Fac"], bp.inputs["Height"])
         nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
         mats[key] = m
         return m
 
-    # Exterior Masonry & Roofs (deepened & calibrated for neutral MULTIPLE_SCATTERING daylight!)
-    make_brick_pbr("brick", "WDCT_Ext_Brick", (0.145, 0.038, 0.021), (0.088, 0.023, 0.013), (0.28, 0.24, 0.19),
-                   scale=2.2, bw=0.50, rh=0.17, ms=0.015, rough=0.80, bump=0.18)
-    make_brick_pbr("brick_paver", "WDCT_Ext_BrickPaver", (0.18, 0.068, 0.044), (0.12, 0.044, 0.028), (0.28, 0.25, 0.21),
-                   scale=3.2, bw=0.45, rh=0.22, ms=0.018, rough=0.82, bump=0.12)
-    make_pbr("limestone", "WDCT_Ext_Limestone", (0.40, 0.36, 0.29), rough=0.68, noise_scale=3.2, col2=(0.50, 0.46, 0.37), bump=0.08)
-    make_pbr("limestone_carved", "WDCT_Ext_LimestoneCarved", (0.34, 0.30, 0.24), rough=0.72, noise_scale=5.0, col2=(0.44, 0.40, 0.32), bump=0.10)
-    make_brick_pbr("shingle", "WDCT_Ext_CharcoalShingle", (0.022, 0.020, 0.018), (0.040, 0.036, 0.032), (0.012, 0.011, 0.010),
-                   scale=3.4, bw=0.60, rh=0.22, ms=0.018, rough=0.84, bump=0.22)
+    # Exterior Masonry & Roofs (deepened Purdue red-brown brick + crisp charcoal shingles + thin-sheet non-TIR glazing!)
+    make_brick_pbr("brick", "WDCT_Ext_Brick", (0.105, 0.026, 0.011), (0.052, 0.014, 0.006), (0.155, 0.130, 0.105),
+                   scale=2.2, bw=0.50, rh=0.17, ms=0.012, rough=0.82, bump=0.26, var_fac=0.24, var_scale=1.8)
+    make_brick_pbr("brick_paver", "WDCT_Ext_BrickPaver", (0.145, 0.052, 0.032), (0.095, 0.034, 0.020), (0.20, 0.18, 0.15),
+                   scale=3.2, bw=0.45, rh=0.22, ms=0.016, rough=0.84, bump=0.16)
+    make_pbr("limestone", "WDCT_Ext_Limestone", (0.38, 0.34, 0.27), rough=0.70, noise_scale=3.2, col2=(0.48, 0.44, 0.35), bump=0.09)
+    make_pbr("limestone_carved", "WDCT_Ext_LimestoneCarved", (0.32, 0.28, 0.22), rough=0.74, noise_scale=5.0, col2=(0.42, 0.38, 0.30), bump=0.11)
+    make_brick_pbr("shingle", "WDCT_Ext_CharcoalShingle", (0.018, 0.017, 0.016), (0.048, 0.044, 0.040), (0.004, 0.004, 0.004),
+                   scale=5.6, bw=0.72, rh=0.26, ms=0.018, rough=0.84, bump=0.38, var_fac=0.20, var_scale=2.2)
     make_pbr("tpo_roof", "WDCT_Ext_TPOMembrane", (0.56, 0.57, 0.55), rough=0.78, noise_scale=2.2, col2=(0.66, 0.67, 0.64), bump=0.05)
     make_pbr("bronze", "WDCT_Ext_DarkBronze", (0.048, 0.045, 0.038), rough=0.34, metal=0.68)
-    make_pbr("glass", "WDCT_Ext_ClearGlass", (0.24, 0.32, 0.36), rough=0.04, metal=0.0, spec=0.70, alpha=0.34, trans=0.82, ior=1.48)
-    make_pbr("sneeze_glass", "WDCT_Int_SneezeGlass", (0.86, 0.93, 0.96), rough=0.03, metal=0.0, spec=0.55, alpha=0.18, trans=0.92, ior=1.48)
+    make_thin_glass("glass", "WDCT_Ext_ClearGlass", tint=(0.84, 0.90, 0.93), refl_rough=0.04, min_refl=0.06, max_refl=0.28)
+    make_thin_glass("sneeze_glass", "WDCT_Int_SneezeGlass", tint=(0.94, 0.98, 0.99), refl_rough=0.03, min_refl=0.03, max_refl=0.16)
     make_pbr("concrete", "WDCT_Ext_Concrete", (0.36, 0.35, 0.33), rough=0.84, noise_scale=4.5, col2=(0.45, 0.44, 0.41), bump=0.09)
     make_pbr("dock_steel", "WDCT_Ext_DockDoor", (0.30, 0.29, 0.26), rough=0.46, metal=0.55, noise_scale=6.0, col2=(0.36, 0.35, 0.32), bump=0.06)
+    make_pbr("steel_door_dark", "WDCT_Ext_ServiceDoor", (0.085, 0.080, 0.074), rough=0.42, metal=0.58, noise_scale=8.0, col2=(0.115, 0.110, 0.102), bump=0.04)
     make_pbr("hvac_metal", "WDCT_Ext_HVACMetal", (0.42, 0.45, 0.47), rough=0.40, metal=0.74, noise_scale=5.0, col2=(0.52, 0.55, 0.57), bump=0.05)
     make_pbr("rubber_black", "WDCT_Ext_Rubber", (0.030, 0.030, 0.032), rough=0.86)
     make_pbr("dumpster_green", "WDCT_Ext_Dumpster", (0.045, 0.135, 0.065), rough=0.55, metal=0.30)
-    make_pbr("hedge_green", "WDCT_Ext_Boxwood", (0.026, 0.075, 0.018), rough=0.88, noise_scale=22.0, col2=(0.048, 0.125, 0.028), bump=0.25)
-    make_pbr("mulch", "WDCT_Ext_Mulch", (0.075, 0.044, 0.026), rough=0.92, noise_scale=22.0, col2=(0.115, 0.068, 0.038), bump=0.22)
+    make_pbr("hedge_green", "WDCT_Ext_Boxwood", (0.014, 0.044, 0.010), rough=0.90, noise_scale=28.0, col2=(0.028, 0.078, 0.016), bump=0.34)
+    make_pbr("mulch", "WDCT_Ext_Mulch", (0.065, 0.038, 0.022), rough=0.92, noise_scale=22.0, col2=(0.105, 0.060, 0.034), bump=0.22)
 
     # Interior Architectural Surfaces (rich architectural lodge tones 1:1 to frp_wiley_reference_02..04.jpg!)
     make_pbr("plaster_warm", "WDCT_Int_WarmPlaster", (0.58, 0.53, 0.45), rough=0.78, noise_scale=3.0, col2=(0.64, 0.59, 0.50), bump=0.03)
@@ -441,6 +525,17 @@ def build_materials():
     make_pbr("lamp_warm", "WDCT_Int_LampWarm", (1.0, 0.90, 0.72), rough=0.20, emit=(1.0, 0.86, 0.60), emit_str=9.0)
     make_pbr("lamp_cool", "WDCT_Int_LampKitchen", (0.96, 0.97, 1.0), rough=0.22, emit=(0.95, 0.97, 1.0), emit_str=7.5)
     make_pbr("ember_glow", "WDCT_Int_GrillEmber", (1.0, 0.28, 0.04), rough=0.40, emit=(1.0, 0.30, 0.03), emit_str=11.0)
+    # Realistic Commercial Foodservice, Office & Receiving Materials
+    make_pbr("cardboard", "WDCT_Int_KraftCarton", (0.26, 0.17, 0.08), rough=0.88, noise_scale=12.0, col2=(0.34, 0.23, 0.12), bump=0.08)
+    make_pbr("cardboard_dark", "WDCT_Int_KraftCartonDark", (0.18, 0.11, 0.055), rough=0.88, noise_scale=12.0, col2=(0.24, 0.15, 0.075), bump=0.08)
+    make_pbr("flour_sack", "WDCT_Int_BulkSack", (0.64, 0.59, 0.49), rough=0.92, noise_scale=18.0, col2=(0.55, 0.50, 0.41), bump=0.12)
+    make_pbr("safety_yellow", "WDCT_Int_PalletJackYellow", (0.76, 0.48, 0.02), rough=0.36, metal=0.25)
+    make_pbr("rack_blue", "WDCT_Int_DishRackBlue", (0.05, 0.18, 0.44), rough=0.45)
+    make_pbr("velvet_burgundy", "WDCT_Int_StanchionRope", (0.18, 0.020, 0.022), rough=0.86, noise_scale=24.0, col2=(0.24, 0.032, 0.030))
+    make_pbr("wood_maple", "WDCT_Int_ButcherBlock", (0.50, 0.34, 0.17), rough=0.44, noise_scale=10.0, col2=(0.42, 0.28, 0.13), bump=0.04)
+    make_pbr("charcoal_log", "WDCT_Int_CharredWood", (0.024, 0.017, 0.013), rough=0.92, noise_scale=16.0, col2=(0.045, 0.028, 0.018), bump=0.20)
+    make_pbr("knob_red", "WDCT_Int_RangeKnobRed", (0.48, 0.030, 0.020), rough=0.28)
+    make_pbr("office_leather", "WDCT_Int_OfficeChairBlack", (0.045, 0.045, 0.048), rough=0.48, noise_scale=14.0, col2=(0.070, 0.070, 0.074))
 
     # 10 Self-Contained Packed RGBA Signage & Broadcast Graphics
     tex_specs = [
@@ -692,29 +787,83 @@ def add_window_ns(bank, y0, y1, x_mid, thick, z0, z1, ext_dir):
 
 
 def add_service_door_ew(bank, x0, x1, y_mid, thick, z0, z1, ext_dir):
-    """Articulated exterior steel service door w/ bronze frame, kickplate & lever."""
+    """Articulated exterior dark painted-steel service door w/ vision lite, bronze frame, kickplate, lever & wall-pack sconce."""
     f0, f1 = y_mid - 0.09, y_mid + 0.09
+    y_out = y_mid + ext_dir * (thick * 0.5)
     bank.add_box("Ext_Frames", "bronze", x0 + 0.010, x0 + 0.08, f0, f1, z0, z1)
     bank.add_box("Ext_Frames", "bronze", x1 - 0.08, x1 - 0.010, f0, f1, z0, z1)
     bank.add_box("Ext_Frames", "bronze", x0 + 0.088, x1 - 0.088, f0, f1, z1 - 0.08, z1)
-    bank.add_box("Ext_Dock", "dock_steel", x0 + 0.095, x1 - 0.095, y_mid - 0.035, y_mid + 0.035, z0 + 0.010, z1 - 0.088)
-    bank.add_box("Ext_Dock", "stainless", x0 + 0.11, x1 - 0.11,
-                 y_mid + ext_dir * 0.043, y_mid + ext_dir * 0.052, z0 + 0.02, z0 + 0.28)
-    bank.add_box("Ext_Dock", "chrome", x1 - 0.24, x1 - 0.14,
-                 y_mid + ext_dir * 0.045, y_mid + ext_dir * 0.085, z0 + 0.98, z0 + 1.03)
+    # Dark painted-steel leaf punched around narrow vertical glazed vision lite (ZERO SAT!)
+    lx0, lx1 = x0 + 0.095, x1 - 0.095
+    lz0, lz1 = z0 + 0.010, z1 - 0.088
+    vx0, vx1 = lx1 - 0.34, lx1 - 0.14
+    vz0, vz1 = z0 + 1.24, z1 - 0.24
+    bank.add_box("Ext_Dock", "steel_door_dark", lx0, vx0, y_mid - 0.032, y_mid + 0.032, lz0, lz1)
+    bank.add_box("Ext_Dock", "steel_door_dark", vx1, lx1, y_mid - 0.032, y_mid + 0.032, lz0, lz1)
+    bank.add_box("Ext_Dock", "steel_door_dark", vx0, vx1, y_mid - 0.032, y_mid + 0.032, lz0, vz0)
+    bank.add_box("Ext_Dock", "steel_door_dark", vx0, vx1, y_mid - 0.032, y_mid + 0.032, vz1, lz1)
+    # Bronze vision-lite trim + clear thin-sheet glass pane
+    bank.add_box("Ext_Frames", "bronze", vx0 + 0.008, vx0 + 0.024, y_mid - 0.042, y_mid + 0.042, vz0 + 0.008, vz1 - 0.008)
+    bank.add_box("Ext_Frames", "bronze", vx1 - 0.024, vx1 - 0.008, y_mid - 0.042, y_mid + 0.042, vz0 + 0.008, vz1 - 0.008)
+    bank.add_box("Ext_Frames", "bronze", vx0 + 0.028, vx1 - 0.028, y_mid - 0.042, y_mid + 0.042, vz0 + 0.008, vz0 + 0.024)
+    bank.add_box("Ext_Frames", "bronze", vx0 + 0.028, vx1 - 0.028, y_mid - 0.042, y_mid + 0.042, vz1 - 0.024, vz1 - 0.008)
+    if ext_dir > 0:
+        bank.add_quad("Ext_Glass", "glass", (vx0 + 0.026, y_mid, vz0 + 0.026), (vx1 - 0.026, y_mid, vz0 + 0.026),
+                      (vx1 - 0.026, y_mid, vz1 - 0.026), (vx0 + 0.026, y_mid, vz1 - 0.026))
+    else:
+        bank.add_quad("Ext_Glass", "glass", (vx1 - 0.026, y_mid, vz0 + 0.026), (vx0 + 0.026, y_mid, vz0 + 0.026),
+                      (vx0 + 0.026, y_mid, vz1 - 0.026), (vx1 - 0.026, y_mid, vz1 - 0.026))
+    # Stainless kickplate + panic push-bar + lever
+    bank.add_box("Ext_Dock", "stainless", lx0 + 0.02, lx1 - 0.02,
+                 min(y_mid + ext_dir * 0.040, y_mid + ext_dir * 0.050),
+                 max(y_mid + ext_dir * 0.040, y_mid + ext_dir * 0.050), z0 + 0.02, z0 + 0.28)
+    bank.add_box("Ext_Dock", "chrome", lx0 + 0.14, lx1 - 0.14,
+                 min(y_mid + ext_dir * 0.042, y_mid + ext_dir * 0.082),
+                 max(y_mid + ext_dir * 0.042, y_mid + ext_dir * 0.082), z0 + 0.96, z0 + 1.02)
+    # Overhead dark-bronze LED security wall-pack sconce
+    xm = 0.5 * (x0 + x1)
+    ws0, ws1 = (y_out + 0.012, y_out + 0.16) if ext_dir > 0 else (y_out - 0.16, y_out - 0.012)
+    bank.add_box("Ext_Frames", "bronze", xm - 0.18, xm + 0.18, ws0, ws1, z1 + 0.18, z1 + 0.34)
+    bank.add_box("Ext_Frames", "lamp_warm", xm - 0.13, xm + 0.13,
+                 min(ws0, ws1) + 0.02, max(ws0, ws1) - 0.02, z1 + 0.155, z1 + 0.175)
 
 
 def add_service_door_ns(bank, y0, y1, x_mid, thick, z0, z1, ext_dir):
-    """Articulated exterior steel service door on N-S wall."""
+    """Articulated exterior dark painted-steel service door on N-S wall w/ vision lite, kickplate, bar & wall-pack."""
     f0, f1 = x_mid - 0.09, x_mid + 0.09
+    x_out = x_mid + ext_dir * (thick * 0.5)
     bank.add_box("Ext_Frames", "bronze", f0, f1, y0 + 0.010, y0 + 0.08, z0, z1)
     bank.add_box("Ext_Frames", "bronze", f0, f1, y1 - 0.08, y1 - 0.010, z0, z1)
     bank.add_box("Ext_Frames", "bronze", f0, f1, y0 + 0.088, y1 - 0.088, z1 - 0.08, z1)
-    bank.add_box("Ext_Dock", "dock_steel", x_mid - 0.035, x_mid + 0.035, y0 + 0.095, y1 - 0.095, z0 + 0.010, z1 - 0.088)
-    bank.add_box("Ext_Dock", "stainless", x_mid + ext_dir * 0.043, x_mid + ext_dir * 0.052,
-                 y0 + 0.11, y1 - 0.11, z0 + 0.02, z0 + 0.28)
-    bank.add_box("Ext_Dock", "chrome", x_mid + ext_dir * 0.045, x_mid + ext_dir * 0.085,
-                 y1 - 0.24, y1 - 0.14, z0 + 0.98, z0 + 1.03)
+    ly0, ly1 = y0 + 0.095, y1 - 0.095
+    lz0, lz1 = z0 + 0.010, z1 - 0.088
+    vy0, vy1 = ly1 - 0.34, ly1 - 0.14
+    vz0, vz1 = z0 + 1.24, z1 - 0.24
+    bank.add_box("Ext_Dock", "steel_door_dark", x_mid - 0.032, x_mid + 0.032, ly0, vy0, lz0, lz1)
+    bank.add_box("Ext_Dock", "steel_door_dark", x_mid - 0.032, x_mid + 0.032, vy1, ly1, lz0, lz1)
+    bank.add_box("Ext_Dock", "steel_door_dark", x_mid - 0.032, x_mid + 0.032, vy0, vy1, lz0, vz0)
+    bank.add_box("Ext_Dock", "steel_door_dark", x_mid - 0.032, x_mid + 0.032, vy0, vy1, vz1, lz1)
+    bank.add_box("Ext_Frames", "bronze", x_mid - 0.042, x_mid + 0.042, vy0 + 0.008, vy0 + 0.024, vz0 + 0.008, vz1 - 0.008)
+    bank.add_box("Ext_Frames", "bronze", x_mid - 0.042, x_mid + 0.042, vy1 - 0.024, vy1 - 0.008, vz0 + 0.008, vz1 - 0.008)
+    bank.add_box("Ext_Frames", "bronze", x_mid - 0.042, x_mid + 0.042, vy0 + 0.028, vy1 - 0.028, vz0 + 0.008, vz0 + 0.024)
+    bank.add_box("Ext_Frames", "bronze", x_mid - 0.042, x_mid + 0.042, vy0 + 0.028, vy1 - 0.028, vz1 - 0.024, vz1 - 0.008)
+    if ext_dir > 0:
+        bank.add_quad("Ext_Glass", "glass", (x_mid, vy0 + 0.026, vz0 + 0.026), (x_mid, vy1 - 0.026, vz0 + 0.026),
+                      (x_mid, vy1 - 0.026, vz1 - 0.026), (x_mid, vy0 + 0.026, vz1 - 0.026))
+    else:
+        bank.add_quad("Ext_Glass", "glass", (x_mid, vy1 - 0.026, vz0 + 0.026), (x_mid, vy0 + 0.026, vz0 + 0.026),
+                      (x_mid, vy0 + 0.026, vz1 - 0.026), (x_mid, vy1 - 0.026, vz1 - 0.026))
+    bank.add_box("Ext_Dock", "stainless",
+                 min(x_mid + ext_dir * 0.040, x_mid + ext_dir * 0.050),
+                 max(x_mid + ext_dir * 0.040, x_mid + ext_dir * 0.050), ly0 + 0.02, ly1 - 0.02, z0 + 0.02, z0 + 0.28)
+    bank.add_box("Ext_Dock", "chrome",
+                 min(x_mid + ext_dir * 0.042, x_mid + ext_dir * 0.082),
+                 max(x_mid + ext_dir * 0.042, x_mid + ext_dir * 0.082), ly0 + 0.14, ly1 - 0.14, z0 + 0.96, z0 + 1.02)
+    ym = 0.5 * (y0 + y1)
+    ws0, ws1 = (x_out + 0.012, x_out + 0.16) if ext_dir > 0 else (x_out - 0.16, x_out - 0.012)
+    bank.add_box("Ext_Frames", "bronze", ws0, ws1, ym - 0.18, ym + 0.18, z1 + 0.18, z1 + 0.34)
+    bank.add_box("Ext_Frames", "lamp_warm", min(ws0, ws1) + 0.02, max(ws0, ws1) - 0.02,
+                 ym - 0.13, ym + 0.13, z1 + 0.155, z1 + 0.175)
 
 
 # ---------------------------------------------------------------------------
@@ -844,11 +993,32 @@ def build_west_entrance_facade(bank):
     # Top sloped rake caps closing brick gable thickness
     bank.add_quad("Ext_Walls", "brick", gv_out[0], gv_in[0], gv_in[2], gv_out[2])
     bank.add_quad("Ext_Walls", "brick", gv_in[1], gv_out[1], gv_out[2], gv_in[2])
-    # Limestone gable rake coping beams (stop 0.30m clear of central finial -> ZERO apex overlap!) + peaked finial
+    # Limestone gable rake coping beams (seat cleanly against finial sides -> ZERO gap & ZERO SAT!) + flush peaked finial
     for sy in (-1, 1):
-        bank.add_beam("Ext_Limestone", "limestone", (xg0 - 0.06, sy * 8.82, 5.72), (xg0 - 0.06, sy * 0.34, Z_RIDGE - 0.02), w=0.38, h=0.22)
-    bank.add_box("Ext_Limestone", "limestone", xg0 - 0.20, xg1 + 0.08, -0.34, 0.34, Z_RIDGE + 0.16, Z_RIDGE + 0.62)
-    bank.add_box("Ext_Limestone", "limestone_carved", xg0 - 0.24, xg1 + 0.04, -0.22, 0.22, Z_RIDGE + 0.63, Z_RIDGE + 0.80)
+        bank.add_beam("Ext_Limestone", "limestone", (xg0 - 0.06, sy * 8.82, 5.72), (xg0 - 0.06, sy * 0.355, Z_RIDGE + 0.02), w=0.38, h=0.22)
+    bank.add_box("Ext_Limestone", "limestone", xg0 - 0.20, xg1 + 0.08, -0.34, 0.34, Z_RIDGE - 0.04, Z_RIDGE + 0.56)
+    bank.add_box("Ext_Limestone", "limestone_carved", xg0 - 0.24, xg1 + 0.04, -0.22, 0.22, Z_RIDGE + 0.57, Z_RIDGE + 0.76)
+
+    # Watertight curved bow roof cap & interior soffit sealing space between bowed entablature (west_arc_x) & West gable (-39.02)!
+    for k in range(n_arc):
+        ya = -8.78 + 17.56 * k / n_arc
+        yb = -8.78 + 17.56 * (k + 1) / n_arc
+        xa, xb = west_arc_x(ya), west_arc_x(yb)
+        dx, dy = xb - xa, yb - ya
+        L = math.hypot(dx, dy)
+        nx, ny = -dy / L, dx / L
+        # Exterior flashing deck strictly inside entablature cornice back (-0.49) to gable front (-39.44)
+        bx_a = xa - nx * 0.49
+        bx_b = xb - nx * 0.49
+        if bx_a < -39.45 or bx_b < -39.45:
+            p_cap = [(min(bx_a, -39.44), ya), (min(bx_b, -39.44), yb), (-39.43, yb), (-39.43, ya)]
+            if abs(p_cap[0][0] - p_cap[3][0]) > 0.02 or abs(p_cap[1][0] - p_cap[2][0]) > 0.02:
+                bank.add_prism_xy("Ext_FlatRoof", "tpo_roof", p_cap, 5.40, 5.54)
+        # Continuous interior warm-plaster bow ceiling soffit sealing Z = 5.20..5.34 from inner entablature back to X = -39.00!
+        ix_a = xa - nx * 0.46
+        ix_b = xb - nx * 0.46
+        p_sof = [(min(ix_a, -39.02), ya), (min(ix_b, -39.02), yb), (-39.00, yb), (-39.00, ya)]
+        bank.add_prism_xy("Int_Ceilings", "plaster_warm", p_sof, 5.20, 5.34)
     # Iconic 3-Panel Carved Indiana Limestone Crest Medallion on West Gable (1:1 to sv_01 & purdue_wiley_exterior_2008.jpg!)
     bank.add_box("Ext_Limestone", "limestone", xg0 - 0.09, xg0 - 0.014, -0.50, 0.50, 6.85, 8.65)
     for kz in (7.02, 7.56, 8.10):
@@ -901,18 +1071,38 @@ def build_west_entrance_facade(bank):
         bank.add_quad("Ext_Glass", "glass", (xd, yb - 0.10, Z_FL + 0.25), (xd, ya + 0.10, Z_FL + 0.25),
                       (xd, ya + 0.10, 3.49), (xd, yb - 0.10, 3.49))
 
-    # Continuous Lush Deep-Forest-Green Curved Trimmed Boxwood Hedge + Mulch Bed across ENTIRE West Bow (strictly X >= -40.65!)
-    for k in range(30):
-        ym = -8.40 + 16.80 * (k + 0.5) / 30.0
-        xm = west_arc_x(ym) - 0.11
-        bank.add_sphere_cluster("Ext_Landscaping", "hedge_green", xm, ym, 0.44, 0.16, 0.40, 0.40, u_segs=10, v_segs=7)
-        bank.add_sphere_cluster("Ext_Landscaping", "hedge_green", xm + 0.04, ym + 0.15, 0.52, 0.14, 0.30, 0.32, u_segs=8, v_segs=6)
-    for k in range(20):
-        ya = -8.60 + 17.20 * k / 20
-        yb = -8.60 + 17.20 * (k + 1) / 20
+    # Continuous Sculpted Organic Deep-Forest-Green Trimmed Boxwood Hedge + Mulch Bed across West Bow (strictly X >= -40.66!)
+    n_hdg = 24
+    for k in range(n_hdg):
+        ya = -8.50 + 17.00 * k / n_hdg
+        yb = -8.50 + 17.00 * (k + 1) / n_hdg
         xa, xb = west_arc_x(ya), west_arc_x(yb)
-        p_mu = [(max(-40.65, xa - 0.28), ya), (max(-40.65, xb - 0.28), yb), (xb - 0.07, yb), (xa - 0.07, ya)]
+        # Main continuous manicured hedge body (slightly tapered profile with organic height ripple)
+        h_top = 0.64 + 0.035 * math.sin(k * 1.7)
+        p_hg = [
+            (max(-40.64, xa - 0.28), ya),
+            (max(-40.64, xb - 0.28), yb),
+            (xb - 0.075, yb),
+            (xa - 0.075, ya),
+        ]
+        bank.add_prism_xy("Ext_Landscaping", "hedge_green", p_hg, 0.095, h_top)
+        # Mulch bed cleanly beneath & slightly wider than hedge
+        p_mu = [
+            (max(-40.66, xa - 0.34), ya),
+            (max(-40.66, xb - 0.34), yb),
+            (xb - 0.065, yb),
+            (xa - 0.065, ya),
+        ]
         bank.add_prism_xy("Ext_Landscaping", "mulch", p_mu, Z_GRADE, 0.09)
+    # Irregular organic foliage tufts breaking up the top & West front edge of the manicured boxwood hedge!
+    for k in range(44):
+        ym = -8.35 + 16.70 * (k + 0.5) / 44.0
+        xm = max(-40.54, west_arc_x(ym) - 0.16 + 0.025 * math.sin(k * 2.3))
+        rx = 0.10 + 0.03 * ((k * 7) % 3) * 0.5
+        ry = 0.24 + 0.08 * ((k * 5) % 3) * 0.5
+        rz = 0.14 + 0.04 * ((k * 3) % 3) * 0.5
+        cz = 0.58 + 0.05 * math.cos(k * 1.9)
+        bank.add_sphere_cluster("Ext_Landscaping", "hedge_green", xm, ym, cz, rx, ry, rz, u_segs=8, v_segs=6)
 
 
 def build_arched_dining_gable(bank, side_sign):
@@ -1066,13 +1256,13 @@ def build_arched_dining_gable(bank, side_sign):
                      y_m1 + side_sign * 0.048 if side_sign > 0 else y_m0 - 0.075,
                      y_m1 + side_sign * 0.075 if side_sign > 0 else y_m0 - 0.048, kz, kz + 0.36)
 
-    # Limestone gable rake coping beams (stop 0.34m clear of central finial -> ZERO apex overlap!) + peaked finial
+    # Limestone gable rake coping beams (seat cleanly against finial sides -> ZERO gap & ZERO SAT!) + flush peaked finial
     for sx in (-1, 1):
         bank.add_beam("Ext_Limestone", "limestone",
                       (X_DIN_C + sx * 8.82, y_out + side_sign * 0.06, Z_PARAPET + 0.06),
-                      (X_DIN_C + sx * 0.34, y_out + side_sign * 0.06, Z_RIDGE - 0.02), w=0.38, h=0.22)
-    bank.add_box("Ext_Limestone", "limestone", X_DIN_C - 0.34, X_DIN_C + 0.34, ya - 0.12, yb + 0.12, Z_RIDGE + 0.16, Z_RIDGE + 0.60)
-    bank.add_box("Ext_Limestone", "limestone_carved", X_DIN_C - 0.22, X_DIN_C + 0.22, ya - 0.14, yb + 0.14, Z_RIDGE + 0.61, Z_RIDGE + 0.78)
+                      (X_DIN_C + sx * 0.355, y_out + side_sign * 0.06, Z_RIDGE + 0.02), w=0.38, h=0.22)
+    bank.add_box("Ext_Limestone", "limestone", X_DIN_C - 0.34, X_DIN_C + 0.34, ya - 0.12, yb + 0.12, Z_RIDGE - 0.04, Z_RIDGE + 0.56)
+    bank.add_box("Ext_Limestone", "limestone_carved", X_DIN_C - 0.22, X_DIN_C + 0.22, ya - 0.14, yb + 0.14, Z_RIDGE + 0.57, Z_RIDGE + 0.76)
 
 
 def build_perimeter_walls_and_dock(bank):
@@ -1127,7 +1317,51 @@ def build_perimeter_walls_and_dock(bank):
                         (27.20, 30.20, 1.15, 4.10, "win"), (33.50, 34.80, Z_FL, 2.55, "door")],
                        ext_dir=-1, z_parapet=Z_K_PARAPET)
     # East Wing wall South of Loading Dock (aligned flush at X=37.05, stopping at Y=-9.02 strictly clear of canopy -8.99!)
-    add_punched_wall_y(bank, -15.79, -9.02, 37.05, WALL_T, Z_GRADE, Z_K_PARAPET, [], ext_dir=1, z_parapet=Z_K_PARAPET)
+    add_punched_wall_y(bank, -15.78, -9.02, 37.05, WALL_T, Z_GRADE, Z_K_PARAPET, [], ext_dir=1, z_parapet=Z_K_PARAPET)
+
+    # Helper to seal EVERY stepped exterior convex brick corner + continuous wrapped limestone plinth/belt/frieze/coping!
+    def add_convex_corner(x0, x1, y0, y1, z_top, sx, sy):
+        """Solid brick corner pier filling [x0..x1, y0..y1, 0..z_top] + continuous wrapped limestone bands on outward (sx, sy) faces."""
+        bank.add_box("Ext_Walls", "brick", x0, x1, y0, y1, Z_GRADE, z_top)
+        # Wrapped limestone horizontal bands: X-face runs full corner Y+overhang, Y-face runs strictly clear of X-face (>= 8mm) -> ZERO SAT!
+        bands = [(Z_GRADE, Z_PLINTH, 0.068), (2.95, 3.15, 0.056), (4.55, 4.85, 0.072)]
+        for (za, zb, out_d) in bands:
+            # X-facing strip (outward normal sx)
+            if sx < 0:
+                xa_f, xb_f = x0 - out_d, x0 - 0.012
+                x_y0, x_y1 = x0 + 0.002, x1
+            else:
+                xa_f, xb_f = x1 + 0.012, x1 + out_d
+                x_y0, x_y1 = x0, x1 - 0.002
+            if sy < 0:
+                ya_f, yb_f = y0 - out_d, y1
+                y_y0, y_y1 = y0 - out_d, y0 - 0.012
+            else:
+                ya_f, yb_f = y0, y1 + out_d
+                y_y0, y_y1 = y1 + 0.012, y1 + out_d
+            bank.add_box("Ext_Limestone", "limestone", xa_f, xb_f, ya_f, yb_f, za, zb)
+            if x_y1 > x_y0 + 0.01:
+                bank.add_box("Ext_Limestone", "limestone", x_y0, x_y1, y_y0, y_y1, za, zb)
+        # Continuous corner parapet coping cap
+        cx0 = x0 - (0.08 if sx < 0 else 0.0)
+        cx1 = x1 + (0.08 if sx > 0 else 0.0)
+        cy0 = y0 - (0.08 if sy < 0 else 0.0)
+        cy1 = y1 + (0.08 if sy > 0 else 0.0)
+        bank.add_box("Ext_Limestone", "limestone", cx0, cx1, cy0, cy1, z_top + 0.010, z_top + 0.16)
+
+    # Seal ALL 8 stepped convex corners w/ brick + wrapped limestone; SE kitchen corner needs only E-face infill (South wall already extends to 37.25!)
+    add_convex_corner(-33.75, -33.35, 18.14, 18.33, 5.55, sx=-1, sy=1)       # NW wing outer corner
+    add_convex_corner(-29.47, -29.07, 20.31, 20.50, 5.75, sx=-1, sy=1)       # NW upper dining corner
+    add_convex_corner(-33.80, -33.40, -16.80, -16.61, 5.55, sx=-1, sy=-1)    # SW wing outer corner
+    add_convex_corner(-29.54, -29.14, -18.40, -18.21, 5.75, sx=-1, sy=-1)    # SW lower dining corner
+    add_convex_corner(9.86, 10.05, 20.10, 20.50, 5.75, sx=1, sy=1)           # NE dining bay outer corner
+    add_convex_corner(9.86, 10.05, -18.40, -18.00, 5.75, sx=1, sy=-1)        # SE dining bay outer corner
+    add_convex_corner(28.58, 28.98, 19.51, 19.70, Z_K_PARAPET, sx=-1, sy=1)  # NE kitchen projection West corner
+    add_convex_corner(35.49, 35.68, 19.30, 19.70, Z_K_PARAPET, sx=1, sy=1)   # NE kitchen projection East corner
+    # SE kitchen corner infill (bridges South wall Y=-16.00 to East wall Y=-15.78 cleanly -> ZERO duplicate South bands/coping & ZERO SAT!)
+    bank.add_box("Ext_Walls", "brick", 37.05, 37.25, -15.992, -15.790, Z_GRADE, Z_K_PARAPET)
+    for (za, zb, out_d) in ((Z_GRADE, Z_PLINTH, 0.068), (2.95, 3.15, 0.056), (4.55, 4.85, 0.072)):
+        bank.add_box("Ext_Limestone", "limestone", 37.262, 37.25 + out_d, -15.992, -15.790, za, zb)
 
     # --- Covered Recessed East Loading Dock (X = +34.80..+37.25, Y = -9.00..+9.05, 1:1 to sv_07_east_dock.jpg!) ---
     # Deep cantilevered overhead brick/limestone canopy fascia at X = +37.25 (Z = 4.10..5.80 m)
@@ -1141,6 +1375,8 @@ def build_perimeter_walls_and_dock(bank):
     bank.add_box("Int_Walls", "plaster_warm", 34.48, 34.58, -8.96, 9.02, Z_FL, 4.64)
     # North & South dock side cheek walls (stop at X=36.83 strictly clear of canopy fascia 36.85..37.25!)
     bank.add_box("Ext_Walls", "brick", 35.01, 36.83, 8.85, 9.05, Z_GRADE, 4.90)
+    bank.add_box("Ext_Walls", "brick", 35.69, 36.83, 8.85, 9.05, 4.91, Z_K_PARAPET)
+    bank.add_box("Ext_Limestone", "limestone", 35.69, 36.83, 8.82, 9.10, Z_K_PARAPET + 0.010, Z_K_PARAPET + 0.16)
     bank.add_box("Ext_Walls", "brick", 35.01, 36.83, -9.00, -8.80, Z_GRADE, 4.90)
     # Raised Concrete Loading Dock Platform (Z = 0.00..1.10 m) + rubber dock bumpers!
     bank.add_box("Ext_Dock", "concrete", 35.01, 37.18, -8.78, 6.20, Z_GRADE, 1.10)
@@ -1154,10 +1390,17 @@ def build_perimeter_walls_and_dock(bank):
         for p in range(5):
             pz0 = 1.12 + p * 0.50
             bank.add_box("Ext_Dock", "dock_steel", 35.012, 35.09, dy0 + 0.01, dy1 - 0.01, pz0, pz0 + 0.47)
-    # Recessed Dock Personnel Service Door (Y = +4.10..+5.20, Z = 1.12..3.35)
-    bank.add_box("Ext_Frames", "bronze", 35.01, 35.14, 4.02, 4.10, 1.11, 3.40)
-    bank.add_box("Ext_Frames", "bronze", 35.01, 35.14, 5.20, 5.28, 1.11, 3.40)
-    bank.add_box("Ext_Dock", "dock_steel", 35.012, 35.09, 4.11, 5.19, 1.12, 3.36)
+    # Articulated Recessed Dock Fire-Rated Steel Personnel Service Door (Y = +4.10..+5.20, Z = 1.12..3.35) w/ embossed panel, kickplate, bar & wall-pack!
+    bank.add_box("Ext_Frames", "bronze", 35.01, 35.14, 4.02, 4.10, 1.11, 3.42)
+    bank.add_box("Ext_Frames", "bronze", 35.01, 35.14, 5.20, 5.28, 1.11, 3.42)
+    bank.add_box("Ext_Frames", "bronze", 35.01, 35.14, 4.10, 5.20, 3.35, 3.42)
+    bank.add_box("Ext_Dock", "steel_door_dark", 35.012, 35.085, 4.11, 5.19, 1.12, 3.34)
+    bank.add_box("Ext_Frames", "bronze", 35.095, 35.115, 4.82, 5.06, 2.34, 3.06)
+    bank.add_box("Ext_Dock", "iron", 35.125, 35.134, 4.85, 5.03, 2.37, 3.03)
+    bank.add_box("Ext_Dock", "stainless", 35.095, 35.106, 4.13, 5.17, 1.14, 1.40)
+    bank.add_box("Ext_Dock", "chrome", 35.095, 35.142, 4.24, 5.06, 2.08, 2.14)
+    bank.add_box("Ext_Frames", "bronze", 35.012, 35.16, 4.48, 4.82, 3.55, 3.72)
+    bank.add_box("Ext_Frames", "lamp_warm", 35.03, 35.14, 4.52, 4.78, 3.525, 3.545)
     # Sloped Concrete Dock Ramp on North side (Y = +6.20..+8.80, Z = 1.10 -> 0.00) + black steel safety handrail (sv_07!)
     bank.add_poly("Ext_Dock", "concrete", [(35.02, 6.21, 1.10), (37.18, 6.21, 1.10), (37.18, 8.80, 0.04), (35.02, 8.80, 0.04)])
     bank.add_poly("Ext_Dock", "concrete", [(37.18, 6.21, 0.0), (37.18, 8.80, 0.0), (37.18, 8.80, 0.04), (37.18, 6.21, 1.10)])
@@ -1280,47 +1523,80 @@ def build_roof_complex_and_clerestory(bank):
     add_roof_plane([(-39.00, YW1, Z_PARAPET), (XE0, YW1, Z_PARAPET), (XW0, 0.0, Z_RIDGE), (-39.00, 0.0, Z_RIDGE)])
     add_roof_plane([(XE0, YW0, Z_PARAPET), (-39.00, YW0, Z_PARAPET), (-39.00, 0.0, Z_RIDGE), (XW0, 0.0, Z_RIDGE)])
 
-    # Crisp Architectural Charcoal Ridge & Hip Caps along all main ridges & 45-degree corner hips!
-    ridge_lines = [
-        ((-39.42, 0.0, Z_RIDGE + 0.08), (XW0, 0.0, Z_RIDGE + 0.08)),
-        ((X_DIN_C, Y_N_GABLE, Z_RIDGE + 0.08), (X_DIN_C, YW1, Z_RIDGE + 0.08)),
-        ((X_DIN_C, Y_S_GABLE, Z_RIDGE + 0.08), (X_DIN_C, YW0, Z_RIDGE + 0.08)),
-        ((XE0, YE1, Z_PARAPET + 0.06), (XW0, YW1, Z_RIDGE + 0.06)),
-        ((XE0, YE0, Z_PARAPET + 0.06), (XW0, YW0, Z_RIDGE + 0.06)),
-        ((XE1, YE1, Z_PARAPET + 0.06), (XW1, YW1, Z_RIDGE + 0.06)),
-        ((XE1, YE0, Z_PARAPET + 0.06), (XW1, YW0, Z_RIDGE + 0.06)),
+    # Wide Matte Charcoal-Shingle Ridge & 45-Degree Hip Saddle Caps sealing every hip miter seamlessly (ZERO Clerestory overlap!)
+    main_ridges = [
+        ((-39.38, 0.0, Z_RIDGE + 0.04), (XW0 - 0.18, 0.0, Z_RIDGE + 0.04)),
+        ((X_DIN_C, Y_N_GABLE - 0.04, Z_RIDGE + 0.04), (X_DIN_C, YW1 + 0.18, Z_RIDGE + 0.04)),
+        ((X_DIN_C, Y_S_GABLE + 0.04, Z_RIDGE + 0.04), (X_DIN_C, YW0 - 0.18, Z_RIDGE + 0.04)),
     ]
-    for p0, p1 in ridge_lines:
-        bank.add_beam("Ext_ShingleRoof", "bronze", p0, p1, w=0.24, h=0.14)
+    for p0, p1 in main_ridges:
+        bank.add_beam("Ext_ShingleRoof", "shingle", p0, p1, w=0.46, h=0.14)
+    hip_lines = [
+        ((XE0 - 0.04, YE1 + 0.04, Z_PARAPET + 0.01), (XW0, YW1, Z_RIDGE + 0.01)),
+        ((XE0 - 0.04, YE0 - 0.04, Z_PARAPET + 0.01), (XW0, YW0, Z_RIDGE + 0.01)),
+        ((XE1 + 0.04, YE1 + 0.04, Z_PARAPET + 0.01), (XW1, YW1, Z_RIDGE + 0.01)),
+        ((XE1 + 0.04, YE0 - 0.04, Z_PARAPET + 0.01), (XW1, YW0, Z_RIDGE + 0.01)),
+    ]
+    for p0, p1 in hip_lines:
+        bank.add_beam("Ext_ShingleRoof", "shingle", p0, p1, w=0.46, h=0.20)
 
-    # (3) Stepped Flat White-Membrane Perimeter Corner Decks (matching esri_z20_stitched.jpg!)
+    # (3) Stepped Flat White-Membrane Perimeter Corner Decks + Tight Flush Interior Ceilings (ZERO sky slits & ZERO raw brick indoors!)
+    # Tuple: (x0, x1, y0, y1, ztop, cx0, cx1, cy0, cy1) where c* extends interior ceiling cleanly to inner plaster eave bulkheads!
     flat_decks = [
         # NW & SW Vestibule + Corner Wings
-        (-38.00, -29.42, 8.82, 12.50, 5.20),
-        (-33.50, -29.42, 12.50, 18.08, 5.20),
-        (-29.22, -21.22, 17.62, 20.25, 5.38),
-        (-38.00, -29.42, -12.58, -8.82, 5.20),
-        (-33.55, -29.42, -16.55, -12.58, 5.20),
-        (-29.28, -21.22, -18.15, -17.62, 5.38),
+        (-38.00, -29.42, 8.82, 12.50, 5.20,  -37.96, -29.24,  8.62, 12.58),
+        (-33.50, -29.42, 12.50, 18.08, 5.20, -33.44, -29.24, 12.59, 17.98),
+        (-29.22, -21.22, 17.62, 20.25, 5.38, -29.22, -21.20, 17.42, 20.12),
+        (-38.00, -29.42, -12.58, -8.82, 5.20, -37.96, -29.24, -12.58, -8.62),
+        (-33.55, -29.42, -16.55, -12.58, 5.20, -33.48, -29.24, -16.46, -12.59),
+        (-29.28, -21.22, -18.15, -17.62, 5.38, -29.22, -21.20, -18.04, -17.42),
         # North & South Gable Shoulder Flat Roofs (left & right of 8.80 m gable core!)
-        (X_G_W + 0.20, X_GP_W - 0.02, 17.62, Y_N_GABLE - 0.20, 5.55),
-        (X_GP_E + 0.02, X_G_E - 0.20, 17.62, Y_N_GABLE - 0.20, 5.55),
-        (X_G_W + 0.20, X_GP_W - 0.02, Y_S_GABLE + 0.20, -17.62, 5.55),
-        (X_GP_E + 0.02, X_G_E - 0.20, Y_S_GABLE + 0.20, -17.62, 5.55),
+        (X_G_W + 0.20, X_GP_W - 0.02, 17.62, Y_N_GABLE - 0.20, 5.55, X_G_W + 0.24, X_GP_W + 0.18, 17.42, Y_N_GABLE - 0.42),
+        (X_GP_E + 0.02, X_G_E - 0.20, 17.62, Y_N_GABLE - 0.20, 5.55, X_GP_E - 0.18, X_G_E - 0.24, 17.42, Y_N_GABLE - 0.42),
+        (X_G_W + 0.20, X_GP_W - 0.02, Y_S_GABLE + 0.20, -17.62, 5.55, X_G_W + 0.24, X_GP_W + 0.18, Y_S_GABLE + 0.42, -17.42),
+        (X_GP_E + 0.02, X_G_E - 0.20, Y_S_GABLE + 0.20, -17.62, 5.55, X_GP_E - 0.18, X_G_E - 0.24, Y_S_GABLE + 0.42, -17.42),
         # NE & SE Flanking Bay Strips
-        (X_G_E + 0.20, 9.80, 17.62, 20.25, 5.38),
-        (X_G_E + 0.20, 9.80, -18.15, -17.62, 5.38),
+        (X_G_E + 0.20, 9.80, 17.62, 20.25, 5.38, X_G_E - 0.22, 9.64, 17.42, 20.12),
+        (X_G_E + 0.20, 9.80, -18.15, -17.62, 5.38, X_G_E - 0.22, 9.64, -18.04, -17.42),
     ]
-    for (x0, x1, y0, y1, ztop) in flat_decks:
+    for (x0, x1, y0, y1, ztop, cx0, cx1, cy0, cy1) in flat_decks:
         bank.add_box("Ext_FlatRoof", "tpo_roof", x0, x1, y0, y1, ztop - 0.16, ztop)
-        bank.add_box("Int_Ceilings", "ceiling_white", x0 + 0.24, x1 - 0.24, y0 + 0.24, y1 - 0.24, 4.92, 5.02)
+        bank.add_box("Int_Ceilings", "ceiling_white", cx0, cx1, cy0, cy1, 4.91, 5.02)
+
+    # Watertight Vertical Eave Closure Bulkheads sealing Z=5.03..5.54 tucked 20mm inside roof bronze fascia -> ZERO SAT & ZERO sky slits!
+    # (a) North & South roof ring eaves (Y = +-17.58) West & East of the projecting vaulted gables (start at X=-29.24 clear of West eave!)
+    for (bx0, bx1) in ((-29.24, X_GP_W - 0.02), (X_GP_E + 0.02, 9.64)):
+        # North eave (+17.46..+17.58 outer brick, +17.34..+17.44 inner plaster)
+        bank.add_box("Ext_Walls", "brick", bx0, bx1, 17.46, 17.58, 5.03, 5.56)
+        bank.add_box("Int_Walls", "plaster_warm", bx0 + 0.02, bx1 - 0.02, 17.34, 17.44, 5.03, 5.54)
+        # South eave (-17.58..-17.46 outer brick, -17.44..-17.34 inner plaster)
+        bank.add_box("Ext_Walls", "brick", bx0, bx1, -17.58, -17.46, 5.03, 5.56)
+        bank.add_box("Int_Walls", "plaster_warm", bx0 + 0.02, bx1 - 0.02, -17.44, -17.34, 5.03, 5.54)
+    # (b) West roof ring eaves (X = -29.38..-29.26 outer brick, -29.24..-29.14 inner plaster, strictly stopping clear of +-17.34!)
+    for (by0, by1) in ((8.82, 17.58), (-17.58, -8.82)):
+        bank.add_box("Ext_Walls", "brick", -29.38, -29.26, by0, by1, 5.03, 5.56)
+    for (by0, by1) in ((8.84, 17.32), (-17.32, -8.84)):
+        bank.add_box("Int_Walls", "plaster_warm", -29.24, -29.14, by0, by1, 5.03, 5.54)
+    # (c) West projecting gable shoulder cheeks (Y = +-8.78, X = -38.98..-29.40)
+    bank.add_box("Ext_Walls", "brick", -38.98, -29.40, 8.66, 8.78, 5.03, 5.56)
+    bank.add_box("Int_Walls", "plaster_warm", -38.96, -29.42, 8.54, 8.64, 5.03, 5.54)
+    bank.add_box("Ext_Walls", "brick", -38.98, -29.40, -8.78, -8.66, 5.03, 5.56)
+    bank.add_box("Int_Walls", "plaster_warm", -38.96, -29.42, -8.64, -8.54, 5.03, 5.54)
+    # (d) North & South projecting gable shoulder cheeks (tucked 20mm INSIDE gable roof edge & 40mm clear of shoulder TPO roofs!)
+    for (by0, by1) in ((17.64, Y_N_GABLE - 0.44), (Y_S_GABLE + 0.44, -17.64)):
+        bank.add_box("Ext_Walls", "brick", X_GP_W + 0.02, X_GP_W + 0.14, by0, by1, 5.03, 5.56)
+        bank.add_box("Int_Walls", "plaster_warm", X_GP_W + 0.16, X_GP_W + 0.24, by0 + 0.02, by1 - 0.02, 5.03, 5.54)
+        bank.add_box("Ext_Walls", "brick", X_GP_E - 0.14, X_GP_E - 0.02, by0, by1, 5.03, 5.56)
+        bank.add_box("Int_Walls", "plaster_warm", X_GP_E - 0.24, X_GP_E - 0.16, by0 + 0.02, by1 - 0.02, 5.03, 5.54)
 
     # (4) East Commercial Kitchen Flat White-Membrane Roof (clipped cleanly to NE East wall X=35.28 for Y>9.05 -> ZERO overhang!)
     bank.add_box("Ext_FlatRoof", "tpo_roof", 9.98, 37.05, -15.80, 9.04, Z_K_ROOF - 0.18, Z_K_ROOF)
     bank.add_box("Ext_FlatRoof", "tpo_roof", 9.98, 35.28, 9.06, 17.80, Z_K_ROOF - 0.18, Z_K_ROOF)
     bank.add_box("Ext_FlatRoof", "tpo_roof", 28.98, 35.28, 17.82, 19.30, Z_K_ROOF - 0.18, Z_K_ROOF)
-    # Interior kitchen suspended acoustic ceiling at Z = 4.65..4.78 m
-    bank.add_box("Int_Ceilings", "ceiling_white", 10.02, 34.45, -15.70, 17.70, 4.65, 4.78)
+    # Interior kitchen & receiving suspended acoustic ceiling extended airtight to East Dock wall & NE corner bay (Z = 4.65..4.78 m)
+    bank.add_box("Int_Ceilings", "ceiling_white", 10.02, 34.56, -15.78, 9.04, 4.65, 4.78)
+    bank.add_box("Int_Ceilings", "ceiling_white", 10.02, 35.26, 9.06, 17.78, 4.65, 4.78)
+    bank.add_box("Int_Ceilings", "ceiling_white", 28.98, 35.26, 17.80, 19.28, 4.65, 4.78)
     # East Kitchen Rooftop Equipment (2 cylindrical exhaust fans, 4 HVAC curbs & twin linear conduit pipes — esri_z20!)
     for (hx, hy) in ((16.20, 3.80), (16.20, -4.80)):
         bank.add_box("Ext_HVAC", "hvac_metal", hx - 0.70, hx + 0.70, hy - 0.70, hy + 0.70, Z_K_ROOF + 0.01, Z_K_ROOF + 0.48)
@@ -1335,20 +1611,20 @@ def build_roof_complex_and_clerestory(bank):
 # 2. COMPLETE WALKABLE FURNISHED INTERIOR (1:1 to frp_wiley_reference_02..04!)
 # ---------------------------------------------------------------------------
 def add_ladder_back_chair(bank, cx, cy, z0, yaw_deg=0.0):
-    """Articulated warm walnut ladder-back dining chair (1:1 to frp_wiley_reference_02 & 04 — ZERO floating rods!)."""
+    """Articulated warm walnut ladder-back dining chair (clean mortised joinery — ZERO dark rear-stile bleed!)."""
     rad = math.radians(yaw_deg)
     tx = (math.cos(rad), math.sin(rad))
     ty = (-math.sin(rad), math.cos(rad))
     o = (cx, cy, z0)
-    # 4 sturdy tapered legs (rear legs rise continuously up to Z=0.88 as backrest stiles!)
+    # 4 sturdy tapered legs (front legs stop strictly under seat pan; rear stiles rise behind seat pan to Z=0.88!)
     for sx in (-0.19, 0.19):
-        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, sx - 0.020, sx + 0.020, 0.16, 0.20, 0.008, 0.44)
-        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, sx - 0.022, sx + 0.022, -0.21, -0.17, 0.008, 0.88)
-    # Seat apron & sculpted walnut seat pan (Z = 0.445..0.480)
-    bank.add_local_box("Int_Chairs", "oak_warm", o, tx, ty, -0.22, 0.22, -0.21, 0.21, 0.445, 0.480)
-    # 3 horizontal ladder-back slats firmly mortised between the rear stiles (-0.168..+0.168)!
+        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, sx - 0.020, sx + 0.020, 0.14, 0.18, 0.008, 0.440)
+        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, sx - 0.022, sx + 0.022, -0.215, -0.175, 0.008, 0.88)
+    # Sculpted oak seat pan cleanly joining front of rear stiles (-0.168..+0.21 -> ZERO corner penetration!)
+    bank.add_local_box("Int_Chairs", "oak_warm", o, tx, ty, -0.22, 0.22, -0.168, 0.21, 0.445, 0.480)
+    # 3 horizontal ladder-back slats firmly mortised between the rear stiles (-0.166..+0.166)!
     for zs in (0.58, 0.70, 0.81):
-        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, -0.168, 0.168, -0.205, -0.175, zs, zs + 0.055)
+        bank.add_local_box("Int_Chairs", "walnut", o, tx, ty, -0.166, 0.166, -0.208, -0.180, zs, zs + 0.055)
 
 
 def add_dining_table_rect(bank, cx, cy, z0, w=2.20, d=1.00, chairs_per_side=3, slate_top=True):
@@ -1429,10 +1705,11 @@ def add_restroom_suite(bank, x0, x1, y0, y1, z0, door_x, door_on_south=True):
         bank.add_box("Int_BathTile", "tile_subway", x0 + 0.04, door_x - 0.65, y1 - 0.026, y1 - 0.014, z0 + 0.026, zt)
         bank.add_box("Int_BathTile", "tile_subway", door_x + 0.65, x1 - 0.04, y1 - 0.026, y1 - 0.014, z0 + 0.026, zt)
 
-    # Double Vanity along West wall (x0 + 0.05 .. x0 + 0.68, centered in Y)
+    # Double Vanity along West wall (x0 + 0.05 .. x0 + 0.68, centered in Y with >=0.60m clear wall for paper-towel + bin!)
     vx0, vx1 = x0 + 0.05, x0 + 0.68
     yc = 0.5 * (y0 + y1)
-    vy0, vy1 = yc - 1.35, yc + 1.35
+    vh = min(1.35, 0.5 * (y1 - y0) - 0.62)
+    vy0, vy1 = yc - vh, yc + vh
     zv = z0 + 0.86
     # Fully enclosed Shaker walnut cabinet (ZERO side slots or corner notches!)
     bank.add_box("Int_FurnWood", "walnut", vx0, vx1 - 0.06, vy0, vy1, z0 + 0.11, zv - 0.20)
@@ -1467,8 +1744,18 @@ def add_restroom_suite(bank, x0, x1, y0, y1, z0, door_x, door_on_south=True):
         bank.add_cyl("Int_Fixtures", "chrome", fx, sy, zv + 0.008, zv + 0.19, 0.015, 0.015, segs=10)
         bank.add_rod("Int_Fixtures", "chrome", (fx, sy, zv + 0.19), (fx + 0.11, sy, zv + 0.24), r=0.013, segs=8)
         bank.add_rod("Int_Fixtures", "chrome", (fx + 0.11, sy, zv + 0.24), (fx + 0.18, sy, zv + 0.15), r=0.012, segs=8)
+        # Chrome countertop pump soap dispenser beside each basin
+        bank.add_cyl("Int_Fixtures", "chrome", fx + 0.02, sy + 0.34, zv + 0.008, zv + 0.12, 0.022, 0.022, segs=10)
+        bank.add_rod("Int_Fixtures", "chrome", (fx + 0.02, sy + 0.34, zv + 0.12), (fx + 0.09, sy + 0.34, zv + 0.12), r=0.007, segs=8)
         cur_y = bb
     bank.add_box("Int_BathFix", "quartz", vx0, vx1 + 0.02, cur_y, vy1 + 0.02, zv - 0.036, zv)
+
+    # Wall-mounted brushed stainless commercial paper-towel dispenser + recessed waste bin beside vanity!
+    pt_y = vy1 + 0.34 if vy1 + 0.56 < y1 - 0.08 else vy0 - 0.34
+    bank.add_box("Int_Fixtures", "stainless", x0 + 0.036, x0 + 0.17, pt_y - 0.18, pt_y + 0.18, z0 + 1.24, z0 + 1.66)
+    bank.add_box("Int_Fixtures", "iron", x0 + 0.06, x0 + 0.16, pt_y - 0.13, pt_y + 0.13, z0 + 1.225, z0 + 1.238)
+    bank.add_box("Int_Fixtures", "stainless", x0 + 0.036, x0 + 0.26, pt_y - 0.20, pt_y + 0.20, z0 + 0.12, z0 + 0.88)
+    bank.add_box("Int_Fixtures", "iron", x0 + 0.06, x0 + 0.24, pt_y - 0.16, pt_y + 0.16, z0 + 0.885, z0 + 0.90)
 
     # Framed Silvered Mirror + LED Sconces
     bank.add_box("Int_FurnWood", "walnut", x0 + 0.045, x0 + 0.075, vy0, vy1, z0 + 1.12, z0 + 2.08)
@@ -1491,13 +1778,30 @@ def add_restroom_suite(bank, x0, x1, y0, y1, z0, door_x, door_on_south=True):
         if 0 < k < n_stalls:
             bank.add_box("Int_BathFix", "stall_slate", st_x + 0.032, x1 - 0.035, py - 0.02, py + 0.02, z0 + 0.30, z0 + 1.98)
         if k < n_stalls:
-            # Stall door + chrome latch + porcelain toilet inside!
             cy_s = py + sw * 0.5
-            bank.add_box("Int_BathFix", "stall_slate", st_x - 0.018, st_x + 0.018, py + 0.08, py + sw - 0.08, z0 + 0.30, z0 + 1.98)
-            bank.add_box("Int_Fixtures", "chrome", st_x - 0.034, st_x - 0.022, py + 0.14, py + 0.22, z0 + 1.12, z0 + 1.18)
-            # Porcelain toilet
-            bank.add_cyl("Int_BathFix", "porcelain", x1 - 0.42, cy_s, z0 + 0.024, z0 + 0.42, 0.14, 0.19, segs=14)
-            bank.add_box("Int_BathFix", "porcelain", x1 - 0.26, x1 - 0.08, cy_s - 0.18, cy_s + 0.18, z0 + 0.43, z0 + 0.80)
+            dw = sw - 0.16
+            if k == 1:
+                # Middle stall door swung ajar 32 deg inward revealing crisp porcelain toilet & chrome flushometer!
+                ang = math.radians(32.0)
+                tx_d = (math.sin(ang), math.cos(ang))
+                ty_d = (-math.cos(ang), math.sin(ang))
+                o_d = (st_x + 0.02, py + 0.08, z0)
+                bank.add_local_box("Int_BathFix", "stall_slate", o_d, tx_d, ty_d, 0.0, dw, -0.018, 0.018, 0.30, 1.98)
+                bank.add_local_box("Int_Fixtures", "chrome", o_d, tx_d, ty_d, dw - 0.12, dw - 0.04, 0.022, 0.034, 1.12, 1.18)
+            else:
+                bank.add_box("Int_BathFix", "stall_slate", st_x - 0.018, st_x + 0.018, py + 0.08, py + sw - 0.08, z0 + 0.30, z0 + 1.98)
+                bank.add_box("Int_Fixtures", "chrome", st_x - 0.034, st_x - 0.022, py + 0.14, py + 0.22, z0 + 1.12, z0 + 1.18)
+            # Porcelain commercial toilet + chrome flushometer valve + side-wall brushed stainless TP dispenser!
+            bank.add_cyl("Int_BathFix", "porcelain", x1 - 0.44, cy_s, z0 + 0.024, z0 + 0.42, 0.14, 0.20, segs=16)
+            bank.add_cyl("Int_BathFix", "porcelain", x1 - 0.44, cy_s, z0 + 0.422, z0 + 0.445, 0.19, 0.19, segs=16)
+            bank.add_box("Int_BathFix", "porcelain", x1 - 0.28, x1 - 0.08, cy_s - 0.17, cy_s + 0.17, z0 + 0.43, z0 + 0.56)
+            # Commercial chrome flushometer pipe & valve handle
+            bank.add_cyl("Int_Fixtures", "chrome", x1 - 0.18, cy_s, z0 + 0.565, z0 + 0.86, 0.018, 0.018, segs=10)
+            bank.add_rod("Int_Fixtures", "chrome", (x1 - 0.18, cy_s, z0 + 0.82), (x1 - 0.05, cy_s, z0 + 0.82), r=0.016, segs=8)
+            bank.add_rod("Int_Fixtures", "chrome", (x1 - 0.18, cy_s, z0 + 0.80), (x1 - 0.18, cy_s + 0.12, z0 + 0.80), r=0.010, segs=8)
+            # Dual-roll stainless toilet-paper dispenser mounted on partition side
+            tp_y = py + 0.045 if k > 0 else py + sw - 0.045
+            bank.add_box("Int_Fixtures", "stainless", x1 - 0.72, x1 - 0.46, tp_y - 0.04, tp_y + 0.04, z0 + 0.64, z0 + 0.80)
 
 
 def build_interior(bank):
@@ -1525,14 +1829,16 @@ def build_interior(bank):
     bank.add_box("Int_Floors", "tile_kitchen", 9.96, 34.60, -15.80, 17.80, Z_GRADE, Z_FL)
     bank.add_box("Int_Floors", "tile_kitchen", 28.95, 35.25, 17.82, 19.30, Z_GRADE, Z_FL)
 
-    # Signature Dark-Charcoal Terrazzo Promenade Inlays + Warm Russet Dining Hall Carpets (strictly inside stepped walls!)
+    # Signature Dark-Charcoal Terrazzo Promenade Inlays + Seamless Warm Russet Dining Hall Carpets (ZERO SAT & ZERO split seam!)
     bank.add_box("Int_Floors", "terrazzo_dark", -36.60, -24.50, -8.20, 8.20, Z_FL + 0.008, Z_FL + 0.018)
-    # North Vaulted Dining Hall carpet (split cleanly at Y=19.80 so NE wing stays inside Y<=19.80!)
-    bank.add_box("Int_Floors", "carpet_rust", -24.30, 9.45, 10.80, 19.80, Z_FL + 0.008, Z_FL + 0.018)
-    bank.add_box("Int_Floors", "carpet_rust", -20.85, 1.40, 19.82, 23.60, Z_FL + 0.008, Z_FL + 0.018)
-    # South Vaulted Dining Hall carpet (split cleanly at Y=-17.80 so SE wing stays inside Y>=-17.80!)
-    bank.add_box("Int_Floors", "carpet_rust", -24.30, 9.45, -17.80, -10.80, Z_FL + 0.008, Z_FL + 0.018)
-    bank.add_box("Int_Floors", "carpet_rust", -20.85, 1.40, -21.40, -17.82, Z_FL + 0.008, Z_FL + 0.018)
+    # North Vaulted Dining Hall carpet: continuous gable sheet (-20.75..+1.34) + East/West wing carpets (strictly clear of brick return liners!)
+    bank.add_box("Int_Floors", "carpet_rust", -20.75, 1.34, 10.80, 23.72, Z_FL + 0.008, Z_FL + 0.018)
+    bank.add_box("Int_Floors", "carpet_rust", -24.36, -20.76, 10.80, 20.06, Z_FL + 0.008, Z_FL + 0.018)
+    bank.add_box("Int_Floors", "carpet_rust", 1.35, 9.60, 10.80, 20.06, Z_FL + 0.008, Z_FL + 0.018)
+    # South Vaulted Dining Hall carpet: continuous gable sheet (-20.75..+1.34) + East/West wing carpets!
+    bank.add_box("Int_Floors", "carpet_rust", -20.75, 1.34, -21.52, -10.80, Z_FL + 0.008, Z_FL + 0.018)
+    bank.add_box("Int_Floors", "carpet_rust", -24.36, -20.76, -17.96, -10.80, Z_FL + 0.008, Z_FL + 0.018)
+    bank.add_box("Int_Floors", "carpet_rust", 1.35, 9.60, -17.96, -10.80, Z_FL + 0.008, Z_FL + 0.018)
     # Charcoal terrazzo accent borders flanking Marketplace promenade (frp_wiley_reference_03.jpg!)
     bank.add_box("Int_Floors", "terrazzo_dark", -23.80, -20.80, -9.80, 9.80, Z_FL + 0.008, Z_FL + 0.018)
     bank.add_box("Int_Floors", "terrazzo_dark", 1.80, 6.20, -9.80, 9.80, Z_FL + 0.008, Z_FL + 0.018)
@@ -1540,12 +1846,18 @@ def build_interior(bank):
     # ------------------------------------------------------------------
     # (2) WEST MAIN ENTRY LOBBY, CHECK-IN DESK & NW/SW TILED RESTROOMS
     # ------------------------------------------------------------------
-    # Partition walls enclosing NW Men's Restroom (X=-33.15..-24.60, Y=+12.75..+17.90) & SW Women's Restroom (Y=-16.40..-12.80)
-    # NW Restroom South wall (Y = 12.60..12.78, cased oak door at X = -27.20)
-    bank.add_box("Int_Walls", "plaster_warm", -33.20, -27.78, 12.60, 12.78, Z_FL + 0.01, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -26.62, -24.48, 12.60, 12.78, Z_FL + 0.01, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -27.78, -26.62, 12.60, 12.78, Z_FL + 2.22, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -24.65, -24.48, 12.80, 18.00, Z_FL + 0.01, 4.78)
+    # Partition walls enclosing NW Men's Restroom (X=-33.30..-24.66, Y=+12.79..+17.90) & SW Women's Restroom (Y=-16.38..-12.79)
+    # NW Restroom South wall + East wall + North closure wall (rise cleanly to Z=4.90 flush under 4.91 ceiling -> ZERO light glow!)
+    bank.add_box("Int_Walls", "plaster_warm", -33.20, -27.78, 12.60, 12.78, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -26.62, -24.48, 12.60, 12.78, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -27.78, -26.62, 12.60, 12.78, Z_FL + 2.22, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -24.65, -24.48, 12.80, 18.08, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -29.26, -24.67, 17.91, 18.09, Z_FL + 0.01, 4.90)
+    # Walnut baseboards on Lobby/Dining sides of NW Restroom enclosure
+    bank.add_box("Int_FurnWood", "walnut", -33.18, -27.80, 12.575, 12.592, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -26.60, -24.50, 12.575, 12.592, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -24.472, -24.452, 12.82, 18.06, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -29.24, -24.68, 18.098, 18.116, Z_FL + 0.02, Z_FL + 0.14)
     # Cased walnut restroom door (closed, crisp frame + chrome lever)
     bank.add_box("Int_FurnWood", "walnut", -27.76, -27.68, 12.56, 12.82, Z_FL + 0.01, Z_FL + 2.20)
     bank.add_box("Int_FurnWood", "walnut", -26.72, -26.64, 12.56, 12.82, Z_FL + 0.01, Z_FL + 2.20)
@@ -1554,33 +1866,50 @@ def build_interior(bank):
     bank.add_box("Int_Fixtures", "chrome", -26.90, -26.78, 12.58, 12.65, Z_FL + 0.98, Z_FL + 1.03)
     add_restroom_suite(bank, -33.30, -24.66, 12.79, 17.90, Z_FL, door_x=-27.20, door_on_south=True)
     # Airtight continuous acoustic white ceiling + recessed LED light panel inside NW Restroom (ZERO top brick crack!)
-    bank.add_box("Int_Ceilings", "ceiling_white", -33.32, -24.67, 12.80, 17.90, 4.65, 4.75)
+    bank.add_box("Int_Ceilings", "ceiling_white", -33.34, -24.66, 12.79, 17.90, 4.65, 4.75)
     bank.add_box("Int_Fixtures", "lamp_warm", -29.80, -28.20, 14.90, 15.80, 4.61, 4.645)
 
-    # SW Restroom North wall (Y = -12.78..-12.60, cased oak door at X = -27.20)
-    bank.add_box("Int_Walls", "plaster_warm", -33.20, -27.78, -12.78, -12.60, Z_FL + 0.01, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -26.62, -24.48, -12.78, -12.60, Z_FL + 0.01, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -27.78, -26.62, -12.78, -12.60, Z_FL + 2.22, 4.78)
-    bank.add_box("Int_Walls", "plaster_warm", -24.65, -24.48, -16.45, -12.80, Z_FL + 0.01, 4.78)
+    # SW Restroom North wall + East wall + South closure wall (rise cleanly to Z=4.90 flush under 4.91 ceiling -> ZERO light glow!)
+    bank.add_box("Int_Walls", "plaster_warm", -33.20, -27.78, -12.78, -12.60, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -26.62, -24.48, -12.78, -12.60, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -27.78, -26.62, -12.78, -12.60, Z_FL + 2.22, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -24.65, -24.48, -16.56, -12.80, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -29.33, -24.67, -16.56, -16.39, Z_FL + 0.01, 4.90)
+    # Walnut baseboards on Lobby/Dining sides of SW Restroom enclosure
+    bank.add_box("Int_FurnWood", "walnut", -33.18, -27.80, -12.592, -12.575, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -26.60, -24.50, -12.592, -12.575, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -24.472, -24.452, -16.54, -12.82, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", -29.31, -24.68, -16.585, -16.568, Z_FL + 0.02, Z_FL + 0.14)
     bank.add_box("Int_FurnWood", "walnut", -27.76, -27.68, -12.82, -12.56, Z_FL + 0.01, Z_FL + 2.20)
     bank.add_box("Int_FurnWood", "walnut", -26.72, -26.64, -12.82, -12.56, Z_FL + 0.01, Z_FL + 2.20)
     bank.add_box("Int_FurnWood", "walnut", -27.68, -26.72, -12.82, -12.56, Z_FL + 2.13, Z_FL + 2.20)
     bank.add_box("Int_FurnWood", "oak_warm", -27.66, -26.74, -12.72, -12.66, Z_FL + 0.02, Z_FL + 2.12)
     bank.add_box("Int_Fixtures", "chrome", -26.90, -26.78, -12.65, -12.58, Z_FL + 0.98, Z_FL + 1.03)
     add_restroom_suite(bank, -33.35, -24.66, -16.38, -12.79, Z_FL, door_x=-27.20, door_on_south=False)
-    bank.add_box("Int_Ceilings", "ceiling_white", -33.36, -24.67, -16.38, -12.80, 4.65, 4.75)
+    bank.add_box("Int_Ceilings", "ceiling_white", -33.36, -24.66, -16.38, -12.79, 4.65, 4.75)
     bank.add_box("Int_Fixtures", "lamp_warm", -29.80, -28.20, -15.05, -14.15, 4.61, 4.645)
 
     # Curved Walnut BoilerExpress Check-In Host Counter in Entry Lobby (X = -30.50, Y = -3.8..+3.8)
-    bank.add_arc_ring("Int_FurnWood", "walnut", -28.00, 0.0, 2.30, 3.10, Z_FL + 0.02, Z_FL + 1.04, 130.0, 230.0, segs=20)
-    bank.add_arc_ring("Int_Counters", "granite_dark", -28.00, 0.0, 2.24, 3.18, Z_FL + 1.048, Z_FL + 1.11, 130.0, 230.0, segs=20)
-    # Twin BoilerExpress card-swipe POS monitors + Purdue brass queue stanchions
+    bank.add_arc_ring("Int_FurnWood", "walnut", -28.00, 0.0, 2.30, 3.10, Z_FL + 0.02, Z_FL + 1.04, 130.0, 230.0, segs=24)
+    bank.add_arc_ring("Int_Counters", "granite_dark", -28.00, 0.0, 2.24, 3.18, Z_FL + 1.048, Z_FL + 1.11, 130.0, 230.0, segs=24)
+    # Twin BoilerExpress card-swipe POS monitors + Purdue brass queue stanchions w/ draped burgundy velvet ropes!
     for sy in (-1.35, 1.35):
         bank.add_box("Int_Fixtures", "iron", -30.92, -30.72, sy - 0.20, sy + 0.20, Z_FL + 1.118, Z_FL + 1.16)
         bank.add_box("Int_Fixtures", "iron", -30.86, -30.80, sy - 0.24, sy + 0.24, Z_FL + 1.168, Z_FL + 1.48)
     for sy in (-2.4, -1.0, 1.0, 2.4):
-        bank.add_cyl("Int_Fixtures", "brass", -33.20, sy, Z_FL + 0.02, Z_FL + 0.06, 0.16, 0.14, segs=14)
-        bank.add_cyl("Int_Fixtures", "brass", -33.20, sy, Z_FL + 0.064, Z_FL + 0.96, 0.024, 0.024, segs=10)
+        bank.add_cyl("Int_Fixtures", "brass", -33.20, sy, Z_FL + 0.02, Z_FL + 0.06, 0.16, 0.14, segs=16)
+        bank.add_cyl("Int_Fixtures", "brass", -33.20, sy, Z_FL + 0.064, Z_FL + 0.94, 0.024, 0.024, segs=12)
+        bank.add_sphere_cluster("Int_Fixtures", "brass", -33.20, sy, Z_FL + 0.97, 0.042, 0.042, 0.042, u_segs=10, v_segs=8)
+    # Curved catenary burgundy velvet queue ropes connecting (-2.4 -> -1.0) & (+1.0 -> +2.4)
+    for (ya_r, yb_r) in ((-2.37, -1.03), (1.03, 2.37)):
+        n_r = 8
+        for rk in range(n_r):
+            t0, t1 = rk / n_r, (rk + 1) / n_r
+            yr0 = ya_r + (yb_r - ya_r) * t0
+            yr1 = ya_r + (yb_r - ya_r) * t1
+            zr0 = Z_FL + 0.90 - 0.18 * (4.0 * t0 * (1.0 - t0))
+            zr1 = Z_FL + 0.90 - 0.18 * (4.0 * t1 * (1.0 - t1))
+            bank.add_rod("Int_Fabrics", "velvet_burgundy", (-33.20, yr0, zr0), (-33.20, yr1, zr1), r=0.018, segs=8)
     # Lobby Header Plaque ("WILEY DINING COURT — PURDUE UNIVERSITY") positioned cleanly inside lobby & visible through center West window!
     bank.add_box("Int_FurnWood", "walnut", -27.80, -27.62, -2.75, 2.75, Z_FL + 2.85, Z_FL + 3.95)
     bank.add_quad("Int_Signage", "sign_lobby", (-27.815, 2.65, Z_FL + 2.95), (-27.815, -2.65, Z_FL + 2.95),
@@ -1610,9 +1939,9 @@ def build_interior(bank):
         (-20.4, 17.4), (1.0, 17.4), (-20.4, -17.4), (1.0, -17.4),
     ]
     for (cx, cy) in col_pts:
-        zc = 4.60 if abs(cy) <= 9.0 else 5.45
-        bank.add_cyl("Int_Columns", "col_charcoal", cx, cy, Z_FL + 0.148, zc, 0.26, 0.26, segs=32)
-        bank.add_cyl("Int_Columns", "walnut", cx, cy, Z_FL + 0.02, Z_FL + 0.14, 0.30, 0.28, segs=32)
+        zc = 4.60 if abs(cy) <= 9.0 else 4.90
+        bank.add_cyl("Int_Columns", "col_charcoal", cx, cy, Z_FL + 0.148, zc, 0.26, 0.26, segs=36)
+        bank.add_cyl("Int_Columns", "walnut", cx, cy, Z_FL + 0.02, Z_FL + 0.14, 0.30, 0.28, segs=36)
 
     # Vaulted Ceiling Height Helper for North & South Chandelier Hangers
     def z_north_ceil(x, y):
@@ -1648,33 +1977,92 @@ def build_interior(bank):
     for (rx, ry) in ((-16.0, -19.2), (-9.7, -19.2), (-3.4, -19.2), (-15.8, -12.6), (-9.7, -12.6), (-3.6, -12.6)):
         add_dining_table_round(bank, rx, ry, Z_FL + 0.018, r=0.80, n_chairs=5)
 
-    # Upholstered Burgundy-Leather Diner Booths along the SE Dining Alcove (X = +3.5..+9.0, Y = -16.8..-11.2) + SW Alcove!
+    # Articulated Upholstered Burgundy-Leather Diner Booths w/ Beveled Walnut Caps, End Panels & Tabletop Props!
     for by in (-16.2, -13.6, -11.0):
-        # Twin facing booth benches + oak-rimmed slate booth table
         for dy in (-0.82, 0.82):
+            sgn = 1.0 if dy > 0 else -1.0
             bank.add_box("Int_FurnWood", "walnut", 5.80, 7.60, by + dy - 0.28, by + dy + 0.28, Z_FL + 0.02, Z_FL + 0.42)
-            bank.add_box("Int_Fabrics", "booth_leather", 5.82, 7.58, by + dy - 0.26, by + dy + 0.26, Z_FL + 0.425, Z_FL + 0.50)
-            bk_y = by + dy + (0.20 if dy > 0 else -0.20)
-            bank.add_box("Int_Fabrics", "booth_leather", 5.82, 7.58, bk_y - 0.08, bk_y + 0.08, Z_FL + 0.505, Z_FL + 1.08)
+            # Walnut aisle end-cap divider panel (stops cleanly at Z_FL+1.080 below walnut top cap -> ZERO SAT!)
+            bank.add_box("Int_FurnWood", "walnut", 5.74, 5.795, by + dy - 0.30, by + dy + 0.30, Z_FL + 0.02, Z_FL + 1.080)
+            # Padded burgundy seat cushion
+            bank.add_box("Int_Fabrics", "booth_leather", 5.82, 7.58, by + dy - 0.26, by + dy + 0.26, Z_FL + 0.425, Z_FL + 0.51)
+            # Channeled upright backrest + plush lumbar bolster + beveled walnut top rail cap!
+            bk_y = by + dy + sgn * 0.20
+            bank.add_box("Int_FurnWood", "walnut", 5.80, 7.60, bk_y + sgn * 0.06, bk_y + sgn * 0.10, Z_FL + 0.42, Z_FL + 1.08)
+            bank.add_box("Int_Fabrics", "booth_leather", 5.82, 7.58, bk_y - 0.055, bk_y + 0.055, Z_FL + 0.515, Z_FL + 1.08)
+            # 3 vertical tufted channel ribs along backrest
+            for rx_b in (6.12, 6.70, 7.28):
+                bank.add_box("Int_Fabrics", "booth_leather", rx_b - 0.24, rx_b + 0.24,
+                             bk_y - sgn * 0.075, bk_y - sgn * 0.058, Z_FL + 0.54, Z_FL + 0.84)
+            # Beveled walnut top cap crowning each booth backrest
+            bank.add_box("Int_FurnWood", "walnut", 5.74, 7.62, bk_y - 0.085, bk_y + 0.115, Z_FL + 1.088, Z_FL + 1.14)
         bank.add_box("Int_Tables", "oak_warm", 5.95, 7.50, by - 0.38, by + 0.38, Z_FL + 0.72, Z_FL + 0.77)
         bank.add_box("Int_Tables", "table_slate", 6.00, 7.45, by - 0.34, by + 0.34, Z_FL + 0.774, Z_FL + 0.782)
-        bank.add_cyl("Int_Tables", "iron", 6.72, by, Z_FL + 0.02, Z_FL + 0.715, 0.055, 0.055, segs=12)
+        bank.add_cyl("Int_Tables", "iron", 6.72, by, Z_FL + 0.058, Z_FL + 0.715, 0.055, 0.055, segs=16)
+        bank.add_cyl("Int_Tables", "iron", 6.72, by, Z_FL + 0.02, Z_FL + 0.05, 0.28, 0.24, segs=16)
+        # Chrome napkin dispenser & S&P shakers on booth table
+        bank.add_box("Int_Fixtures", "chrome", 7.18, 7.32, by - 0.06, by + 0.06, Z_FL + 0.788, Z_FL + 0.94)
+        bank.add_cyl("Int_Props", "porcelain", 7.04, by - 0.04, Z_FL + 0.788, Z_FL + 0.87, 0.020, 0.018, segs=10)
+        bank.add_cyl("Int_Props", "iron", 7.04, by + 0.04, Z_FL + 0.788, Z_FL + 0.87, 0.020, 0.018, segs=10)
 
-    # Wall dividing Dining Halls from East Production Kitchen at X = +9.65..+9.93 (lower wall -15.75..+17.75, upper frieze 4.92..5.58 -> ZERO sky slit & ZERO SAT!)
+    # Wall dividing Dining Halls from East Production Kitchen at X = +9.65..+9.93 (sealed cleanly to Y=-16.00 & +18.00 -> ZERO vertical TV/corner gap!)
     kx0, kx1 = 9.65, 9.93
-    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -15.75, -6.80, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -16.00, -6.80, Z_FL + 0.01, 4.90)
     bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -3.20, 1.50, Z_FL + 0.01, 4.90)
-    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, 4.10, 17.75, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, 4.10, 18.00, Z_FL + 0.01, 4.90)
+    # 4 solid interior concave corner seals closing the 1cm diagonal joint between gable return brick walls & flanking dining plaster walls!
+    bank.add_box("Int_Walls", "plaster_warm", 1.48, 1.76, 20.10, 20.28, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", 1.48, 1.76, -18.18, -18.00, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -21.20, -20.92, 20.10, 20.28, Z_FL + 0.01, 4.90)
+    bank.add_box("Int_Walls", "plaster_warm", -21.20, -20.92, -18.18, -18.00, Z_FL + 0.01, 4.90)
+    # Continuous walnut baseboards along Dining side of Kitchen wall
+    bank.add_box("Int_FurnWood", "walnut", kx0 - 0.022, kx0 - 0.008, -15.96, -6.86, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", kx0 - 0.022, kx0 - 0.008, -3.14, 1.48, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", kx0 - 0.022, kx0 - 0.008, 4.12, 17.96, Z_FL + 0.02, Z_FL + 0.14)
     # Continuous airtight upper plaster header sealing Z = 4.92..5.58 straight up to the sloped East roof eave!
     bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -17.65, 17.65, 4.92, 5.58)
-    # Dish-return spandrel & header (opening Y = -6.80..-3.20, Z = 1.08..2.35)
+    # Articulated Dish-Return Pass-Through (Y = -6.80..-3.20, Z = 1.08..2.42) w/ 4-sided stainless casing, rollers & trays!
     bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -6.80, -3.20, Z_FL + 0.01, 1.08)
-    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -6.80, -3.20, 2.35, 4.90)
-    bank.add_box("Int_Counters", "stainless", kx0 - 0.35, kx1 + 0.35, -6.85, -3.15, 1.088, 1.14)
-    # Kitchen double swinging doors (Y = +1.50..+4.10, Z = 0.20..2.50) + header
+    bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, -6.80, -3.20, 2.428, 4.90)
+    bank.add_box("Int_Counters", "stainless", kx0 - 0.36, kx1 + 0.36, -6.85, -3.15, 1.088, 1.14)
+    bank.add_box("Int_Fixtures", "stainless", kx0 - 0.04, kx1 + 0.04, -6.85, -6.77, 1.146, 2.345)
+    bank.add_box("Int_Fixtures", "stainless", kx0 - 0.04, kx1 + 0.04, -3.23, -3.15, 1.146, 2.345)
+    bank.add_box("Int_Fixtures", "stainless", kx0 - 0.04, kx1 + 0.04, -6.85, -3.15, 2.348, 2.42)
+    # Acoustic rubber strip curtain strips hanging from Dish-Return lintel
+    for k in range(11):
+        sy_c = -6.62 + k * 0.32
+        bank.add_box("Int_Fixtures", "rubber_black", kx0 + 0.12, kx0 + 0.16, sy_c - 0.11, sy_c + 0.11, 1.98, 2.34)
+    # Motorized stainless conveyor roller bed + 3 returned dark-slate dining trays w/ porcelain plates!
+    for rk in range(13):
+        ry_c = -6.55 + rk * 0.255
+        bank.add_rod("Int_Fixtures", "chrome", (kx0 - 0.30, ry_c, 1.168), (kx1 + 0.30, ry_c, 1.168), r=0.018, segs=8)
+    for ty_t in (-6.05, -5.00, -3.95):
+        bank.add_box("Int_Props", "table_slate", kx0 - 0.24, kx0 + 0.24, ty_t - 0.18, ty_t + 0.18, 1.192, 1.210)
+        bank.add_cyl("Int_Props", "porcelain", kx0, ty_t, 1.214, 1.236, 0.11, 0.13, segs=14)
+    # Articulated Commercial Double Swinging Kitchen Doors (Y = +1.50..+4.10, Z = 0.20..2.50) w/ bronze frame, bumpers & vision lites!
     bank.add_box("Int_Walls", "plaster_warm", kx0, kx1, 1.50, 4.10, 2.52, 4.90)
-    bank.add_box("Int_Fixtures", "stainless", kx0 + 0.08, kx1 - 0.08, 1.55, 2.76, Z_FL + 0.02, 2.48)
-    bank.add_box("Int_Fixtures", "stainless", kx0 + 0.08, kx1 - 0.08, 2.84, 4.05, Z_FL + 0.02, 2.48)
+    bank.add_box("Int_Fixtures", "bronze", kx0 - 0.02, kx1 + 0.02, 1.50, 1.58, Z_FL + 0.01, 2.51)
+    bank.add_box("Int_Fixtures", "bronze", kx0 - 0.02, kx1 + 0.02, 4.02, 4.10, Z_FL + 0.01, 2.51)
+    bank.add_box("Int_Fixtures", "bronze", kx0 - 0.02, kx1 + 0.02, 1.58, 4.02, 2.44, 2.51)
+    for (dy0, dy1) in ((1.59, 2.77), (2.83, 4.01)):
+        yc_d = 0.5 * (dy0 + dy1)
+        # Punched stainless leaf around narrow rectangular porthole vision lite (Z = 1.48..2.02)
+        vy0, vy1 = yc_d - 0.16, yc_d + 0.16
+        bank.add_box("Int_Fixtures", "stainless", kx0 + 0.10, kx1 - 0.10, dy0, vy0, Z_FL + 0.02, 2.43)
+        bank.add_box("Int_Fixtures", "stainless", kx0 + 0.10, kx1 - 0.10, vy1, dy1, Z_FL + 0.02, 2.43)
+        bank.add_box("Int_Fixtures", "stainless", kx0 + 0.10, kx1 - 0.10, vy0, vy1, Z_FL + 0.02, 1.48)
+        bank.add_box("Int_Fixtures", "stainless", kx0 + 0.10, kx1 - 0.10, vy0, vy1, 2.02, 2.43)
+        # Bronze vision-lite bezel + crystal-clear thin-sheet glass pane
+        bank.add_box("Int_Fixtures", "bronze", kx0 + 0.08, kx1 - 0.08, vy0 + 0.008, vy0 + 0.028, 1.488, 2.012)
+        bank.add_box("Int_Fixtures", "bronze", kx0 + 0.08, kx1 - 0.08, vy1 - 0.028, vy1 - 0.008, 1.488, 2.012)
+        bank.add_box("Int_Fixtures", "bronze", kx0 + 0.08, kx1 - 0.08, vy0 + 0.030, vy1 - 0.030, 1.488, 1.508)
+        bank.add_box("Int_Fixtures", "bronze", kx0 + 0.08, kx1 - 0.08, vy0 + 0.030, vy1 - 0.030, 1.992, 2.012)
+        xm_d = 0.5 * (kx0 + kx1)
+        bank.add_quad("Int_SneezeGlass", "sneeze_glass", (xm_d, vy0 + 0.030, 1.510), (xm_d, vy1 - 0.030, 1.510),
+                      (xm_d, vy1 - 0.030, 1.990), (xm_d, vy0 + 0.030, 1.990))
+        # Black teardrop rubber crash bumpers on both faces!
+        bank.add_box("Int_Fixtures", "rubber_black", kx0 + 0.075, kx0 + 0.092, dy0 + 0.05, dy1 - 0.05, Z_FL + 0.32, Z_FL + 1.02)
+        bank.add_box("Int_Fixtures", "rubber_black", kx1 - 0.092, kx1 - 0.075, dy0 + 0.05, dy1 - 0.05, Z_FL + 0.32, Z_FL + 1.02)
     # 2 Large-Screen Purdue Athletics TVs mounted on South-East Dining Alcove Wall overlooking the booths!
     for ty in (-15.2, -11.4):
         bank.add_box("Int_Fixtures", "iron", kx0 - 0.09, kx0 - 0.014, ty - 1.15, ty + 1.15, Z_FL + 1.75, Z_FL + 3.05)
@@ -1748,16 +2136,34 @@ def build_interior(bank):
             fy = cy + (-d * 0.5 - 0.75) * ty[1]
             bank.add_cyl("Int_Counters", "stainless", fx, fy, Z_FL + 2.16, 4.64, 0.22, 0.22, segs=16)
         elif style == "churrascaria":
-            # Glowing Brazilian open-flame rotisserie grill w/ dark iron spit frame + ceiling-ducted stainless exhaust hood!
+            # Glowing Brazilian open-flame rotisserie grill w/ charred hardwood logs, cast-iron grate bars, seasoned roasts on twin spits & ducted hood!
             bank.add_local_box("Int_Counters", "stainless", o, tx, ty, -1.40, 1.40, -d * 0.5 - 1.10, -d * 0.5 - 0.10, 0.02, 0.96)
-            bank.add_local_box("Int_Fixtures", "ember_glow", o, tx, ty, -1.25, 1.25, -d * 0.5 - 0.95, -d * 0.5 - 0.22, 0.968, 1.04)
+            bank.add_local_box("Int_Fixtures", "ember_glow", o, tx, ty, -1.25, 1.25, -d * 0.5 - 0.95, -d * 0.5 - 0.22, 0.968, 1.02)
+            # Charred hardwood logs resting over glowing embers
+            for lx_l in (-0.90, -0.45, 0.0, 0.45, 0.90):
+                bank.add_local_box("Int_Props", "charcoal_log", o, tx, ty, lx_l - 0.16, lx_l + 0.16, -d * 0.5 - 0.78, -d * 0.5 - 0.38, 1.025, 1.08)
+            # 12 cast-iron grill grate bars across the open firebox
+            for gk in range(12):
+                gx = -1.16 + gk * (2.32 / 11.0)
+                bank.add_local_box("Int_Fixtures", "iron", o, tx, ty, gx - 0.015, gx + 0.015, -d * 0.5 - 0.94, -d * 0.5 - 0.24, 1.088, 1.112)
             for rx in (-1.15, 1.15):
                 bank.add_local_box("Int_Fixtures", "iron", o, tx, ty, rx - 0.03, rx + 0.03, -d * 0.5 - 0.62, -d * 0.5 - 0.54, 1.048, 1.65)
             bank.add_local_box("Int_Fixtures", "stainless", o, tx, ty, -1.18, 1.18, -d * 0.5 - 0.60, -d * 0.5 - 0.56, 1.32, 1.36)
             bank.add_local_box("Int_Fixtures", "stainless", o, tx, ty, -1.18, 1.18, -d * 0.5 - 0.60, -d * 0.5 - 0.56, 1.54, 1.58)
+            # Seasoned roasted meat skewers impaled on both stainless rotisserie spits!
+            for mz in (1.34, 1.56):
+                for mx in (-0.72, 0.0, 0.72):
+                    bank.add_local_box("Int_Props", "food_grill", o, tx, ty, mx - 0.24, mx + 0.24, -d * 0.5 - 0.68, -d * 0.5 - 0.48, mz - 0.065, mz + 0.065)
             bank.add_local_box("Int_Counters", "stainless", o, tx, ty, -1.55, 1.55, -d * 0.5 - 1.20, -d * 0.5 + 0.10, 2.25, 2.95)
             for dx in (-0.80, 0.80):
                 bank.add_local_box("Int_Counters", "stainless", o, tx, ty, dx - 0.22, dx + 0.22, -d * 0.5 - 0.80, -d * 0.5 - 0.36, 2.96, 4.64 - Z_FL)
+            # Crisp Marketplace-facing (-ty / West-facing) Churrascaria fascia sign plaque directly on hood front (100% unoccluded in int_05!)
+            def _ph(lx, ly, lz):
+                return (cx + lx * tx[0] + ly * ty[0], cy + lx * tx[1] + ly * ty[1], Z_FL + lz)
+            bank.add_local_box("Int_FurnWood", "walnut", o, tx, ty, -1.48, 1.48, -d * 0.5 - 1.26, -d * 0.5 - 1.21, 2.30, 2.90)
+            bank.add_quad("Int_Signage", sign_key,
+                          _ph(-1.42, -d * 0.5 - 1.272, 2.34), _ph(1.42, -d * 0.5 - 1.272, 2.34),
+                          _ph(1.42, -d * 0.5 - 1.272, 2.86), _ph(-1.42, -d * 0.5 - 1.272, 2.86), uv=True)
         elif style == "bakery":
             # Multi-tier crystal-clear glass pastry display case + Diner-Style Swivel Stools (2008 Dedication!)
             bank.add_local_box("Int_SneezeGlass", "sneeze_glass", o, tx, ty, -1.10, 1.10, -0.25, 0.28, 0.98, 1.62)
@@ -1794,15 +2200,19 @@ def build_interior(bank):
             for dx in (-w * 0.26, w * 0.26):
                 bank.add_local_box("Int_Counters", "stainless", o, tx, ty, dx - 0.20, dx + 0.20, -d * 0.5 - 0.50, -d * 0.5 - 0.10, 2.86, 4.64 - Z_FL)
 
-        # Crisp Left-to-Right Packed Overhead Branded Station Banner suspended by twin bronze rods up to Z=4.64!
+        # Crisp DOUBLE-SIDED Left-to-Right Packed Overhead Branded Station Banner suspended by twin bronze rods up to Z=4.64!
         sw_h = min(w * 0.86, 3.40)
         bank.add_local_box("Int_FurnWood", "walnut", o, tx, ty, -sw_h * 0.5, sw_h * 0.5, d * 0.36, d * 0.48, 2.65, 3.35)
         def p_w(lx, ly, lz):
             return (cx + lx * tx[0] + ly * ty[0], cy + lx * tx[1] + ly * ty[1], Z_FL + lz)
-        # Facing outward along +ty: right-hand rule puts left edge at +sw_h*0.48 and right edge at -sw_h*0.48!
+        # Front face (+ty outward): right-hand rule puts left edge at +sw_h*0.48 and right edge at -sw_h*0.48!
         bank.add_quad("Int_Signage", sign_key,
                       p_w(sw_h * 0.48, d * 0.495, 2.70), p_w(-sw_h * 0.48, d * 0.495, 2.70),
                       p_w(-sw_h * 0.48, d * 0.495, 3.30), p_w(sw_h * 0.48, d * 0.495, 3.30), uv=True)
+        # Rear face (-ty inward into Marketplace center): left-to-right when viewed from behind!
+        bank.add_quad("Int_Signage", sign_key,
+                      p_w(-sw_h * 0.48, d * 0.345, 2.70), p_w(sw_h * 0.48, d * 0.345, 2.70),
+                      p_w(sw_h * 0.48, d * 0.345, 3.30), p_w(-sw_h * 0.48, d * 0.345, 3.30), uv=True)
         for rx in (-sw_h * 0.38, sw_h * 0.38):
             bank.add_rod("Int_Fixtures", "bronze", p_w(rx, d * 0.42, 3.36), p_w(rx, d * 0.42, 4.64 - Z_FL), r=0.016, segs=8)
 
@@ -1828,79 +2238,314 @@ def build_interior(bank):
     # ------------------------------------------------------------------
     # (5) EAST COMMERCIAL PRODUCTION KITCHEN, DISHROOM, WALK-INS & RECEIVING BAY (X = +10.0..+34.4)
     # ------------------------------------------------------------------
-    # Dishroom Partition (X = +10.0..+18.5, Y = -15.6..-6.0, open wide pass-through North into main kitchen)
+    # Dishroom Partition (X = +18.40..+18.58, Y = -15.65..-7.80) + walnut baseboards
     bank.add_box("Int_Walls", "plaster_warm", 18.40, 18.58, -15.65, -7.80, Z_FL + 0.01, 4.64)
-    # Commercial Stainless Flight-Type Dish Machine + Spray Pre-Rinse Sink + Rolling Dish Carts!
-    bank.add_box("Int_Kitchen", "stainless", 11.40, 16.80, -11.80, -10.40, Z_FL + 0.015, Z_FL + 1.55)
-    bank.add_box("Int_Kitchen", "stainless", 11.60, 14.80, -14.80, -13.90, Z_FL + 0.015, Z_FL + 0.92)
-    bank.add_box("Int_Kitchen", "stainless", 10.60, 13.30, -6.60, -3.90, Z_FL + 0.015, Z_FL + 0.94)  # Tray-return conveyor table
+    bank.add_box("Int_FurnWood", "walnut", 18.382, 18.394, -15.60, -7.85, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", 18.586, 18.598, -15.60, -7.85, Z_FL + 0.02, Z_FL + 0.14)
 
-    # Main Commercial Cooking & Prep Line (X = +11.8..+24.8, Y = -4.0..+9.5)
-    # Island 1 (Commercial 6-burner ranges, flat-top griddles & double combi-ovens under long stainless exhaust hood!)
-    bank.add_box("Int_Kitchen", "stainless", 13.50, 23.50, 0.60, 2.20, Z_FL + 0.015, Z_FL + 0.92)
-    for bx in (14.5, 16.5, 18.5, 20.5, 22.5):
-        bank.add_box("Int_Kitchen", "iron", bx - 0.65, bx + 0.65, 0.72, 2.08, Z_FL + 0.928, Z_FL + 0.97)
+    # Articulated Commercial Stainless Flight-Type Dish Machine w/ Grounded Full-Height Legs, Doors on BOTH Sides, Curtains, Blue Racks & Steam Stack!
+    # Outer 4 legs rise full height to support infeed/outfeed decks (Z_FL+0.78); inner 4 legs support central wash tank (Z_FL+0.24)!
+    for lx in (11.55, 16.65):
+        for ly in (-11.65, -10.55):
+            bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.78, 0.028, 0.028, segs=10)
+    for lx in (13.0, 15.2):
+        for ly in (-11.65, -10.55):
+            bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.24, 0.028, 0.028, segs=10)
+    # Soiled infeed & clean outfeed lower stainless wash-deck tables (X = 11.40..12.60 & 15.60..16.80)
+    bank.add_box("Int_Kitchen", "stainless", 11.40, 12.60, -11.75, -10.45, Z_FL + 0.78, Z_FL + 0.92)
+    bank.add_box("Int_Kitchen", "stainless", 15.60, 16.80, -11.75, -10.45, Z_FL + 0.78, Z_FL + 0.92)
+    # Tall central stainless wash/rinse tunnel body (X = 12.62..15.58, Z = 0.24..1.68) w/ twin lift-up inspection doors & handles on BOTH faces!
+    bank.add_box("Int_Kitchen", "stainless", 12.62, 15.58, -11.75, -10.45, Z_FL + 0.24, Z_FL + 1.68)
+    for dx_w in (13.35, 14.85):
+        for (sy_d, sd_dir) in ((-10.45, 1), (-11.75, -1)):
+            bank.add_box("Int_Fixtures", "chrome", dx_w - 0.55, dx_w + 0.55,
+                         min(sy_d + sd_dir * 0.008, sy_d + sd_dir * 0.025),
+                         max(sy_d + sd_dir * 0.008, sy_d + sd_dir * 0.025), Z_FL + 1.02, Z_FL + 1.56)
+            bank.add_rod("Int_Fixtures", "chrome", (dx_w - 0.35, sy_d + sd_dir * 0.068, Z_FL + 1.12),
+                         (dx_w + 0.35, sy_d + sd_dir * 0.068, Z_FL + 1.12), r=0.014, segs=8)
+            bank.add_cyl("Int_Fixtures", "porcelain", dx_w, sy_d + sd_dir * 0.036, Z_FL + 1.58, Z_FL + 1.65, 0.04, 0.04, segs=12)
+    # Black vinyl splash curtains at both tunnel portals + exhaust vent stack rising to ceiling!
+    for cx_v in (12.60, 15.60):
+        bank.add_box("Int_Fixtures", "rubber_black", cx_v - 0.015, cx_v + 0.015, -11.62, -10.58, Z_FL + 0.94, Z_FL + 1.52)
+    bank.add_cyl("Int_Kitchen", "stainless", 14.10, -11.10, Z_FL + 1.69, 4.64, 0.18, 0.18, segs=14)
+    # Blue commercial dish racks loaded with white porcelain plates on infeed & outfeed decks!
+    for rx_d in (11.95, 16.20):
+        bank.add_box("Int_Props", "rack_blue", rx_d - 0.28, rx_d + 0.28, -11.38, -10.82, Z_FL + 0.928, Z_FL + 1.06)
+        for pk in range(4):
+            px_p = rx_d - 0.18 + pk * 0.12
+            bank.add_box("Int_Props", "porcelain", px_p - 0.014, px_p + 0.014, -11.24, -10.96, Z_FL + 1.065, Z_FL + 1.24)
+
+    # Commercial Pre-Rinse Dish Sink (X = 11.60..14.80, Y = -14.80..-13.90) w/ tall chrome coil-spring spray arm!
+    bank.add_box("Int_Kitchen", "stainless", 11.60, 14.80, -14.80, -13.90, Z_FL + 0.56, Z_FL + 0.92)
+    bank.add_box("Int_Kitchen", "stainless", 11.60, 14.80, -14.80, -14.72, Z_FL + 0.925, Z_FL + 1.18)
+    for lx in (11.72, 13.20, 14.68):
+        for ly in (-14.72, -13.98):
+            bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.56, 0.025, 0.025, segs=8)
+    bank.add_cyl("Int_Fixtures", "chrome", 13.20, -14.68, Z_FL + 0.925, Z_FL + 1.62, 0.018, 0.018, segs=10)
+    bank.add_rod("Int_Fixtures", "chrome", (13.20, -14.68, Z_FL + 1.62), (13.20, -14.28, Z_FL + 1.54), r=0.015, segs=8)
+    bank.add_rod("Int_Fixtures", "chrome", (13.20, -14.28, Z_FL + 1.54), (13.20, -14.25, Z_FL + 1.18), r=0.013, segs=8)
+
+    # Dishroom Tray-Return Conveyor Receiving Table (X = 10.60..13.30, Y = -6.60..-3.90) w/ stainless legs & stacked blue racks
+    bank.add_box("Int_Kitchen", "stainless", 10.60, 13.30, -6.60, -3.90, Z_FL + 0.88, Z_FL + 0.94)
+    bank.add_box("Int_Kitchen", "stainless", 10.75, 13.15, -6.45, -4.05, Z_FL + 0.24, Z_FL + 0.28)
+    for lx in (10.75, 13.15):
+        for ly in (-6.45, -4.05):
+            bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.88, 0.026, 0.026, segs=8)
+    bank.add_box("Int_Props", "rack_blue", 11.40, 12.10, -5.60, -4.90, Z_FL + 0.948, Z_FL + 1.12)
+
+    # Main Commercial Cooking & Prep Line (X = +13.5..+23.5, Y = -4.0..+6.5)
+    # Island 1: 5 Articulated Commercial 6-Burner Gas Ranges w/ Oven Doors, Chrome Handles, Red Knobs, Spider Grates & Stockpots!
+    bank.add_box("Int_Kitchen", "stainless", 13.50, 23.50, 0.60, 2.20, Z_FL + 0.14, Z_FL + 0.92)
+    for lx in (13.62, 16.0, 18.5, 21.0, 23.38):
+        for ly in (0.72, 2.08):
+            bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.14, 0.032, 0.032, segs=10)
+    for ri, bx in enumerate((14.5, 16.5, 18.5, 20.5, 22.5)):
+        # Dark cast-iron burner top well + 6 raised spider grates (3x2 grid)
+        bank.add_box("Int_Kitchen", "iron", bx - 0.82, bx + 0.82, 0.68, 2.12, Z_FL + 0.926, Z_FL + 0.952)
+        for gx in (-0.50, 0.0, 0.50):
+            for gy in (1.04, 1.76):
+                bank.add_box("Int_Kitchen", "iron", bx + gx - 0.19, bx + gx + 0.19, gy - 0.19, gy + 0.19, Z_FL + 0.956, Z_FL + 0.985)
+        # Front & Back commercial oven doors + chrome oven handles + red commercial burner knob strips!
+        for sy_f, s_dir in ((0.60, -1), (2.20, 1)):
+            bank.add_box("Int_Fixtures", "stainless", bx - 0.72, bx + 0.72,
+                         min(sy_f + s_dir * 0.008, sy_f + s_dir * 0.030),
+                         max(sy_f + s_dir * 0.008, sy_f + s_dir * 0.030), Z_FL + 0.22, Z_FL + 0.72)
+            bank.add_rod("Int_Fixtures", "chrome", (bx - 0.52, sy_f + s_dir * 0.068, Z_FL + 0.66),
+                         (bx + 0.52, sy_f + s_dir * 0.068, Z_FL + 0.66), r=0.015, segs=8)
+            bank.add_box("Int_Fixtures", "iron", bx - 0.78, bx + 0.78,
+                         min(sy_f + s_dir * 0.008, sy_f + s_dir * 0.042),
+                         max(sy_f + s_dir * 0.008, sy_f + s_dir * 0.042), Z_FL + 0.76, Z_FL + 0.88)
+            for kn in range(6):
+                kx_n = bx - 0.62 + kn * 0.248
+                bank.add_cyl("Int_Props", "knob_red", kx_n, sy_f + s_dir * 0.056, Z_FL + 0.80, Z_FL + 0.84, 0.022, 0.022, segs=10)
+        # Tall gleaming stainless commercial stockpots & wide sauté pans resting on burners!
+        if ri % 2 == 0:
+            bank.add_cyl("Int_Props", "stainless", bx - 0.50, 1.04, Z_FL + 0.988, Z_FL + 1.32, 0.16, 0.16, segs=18)
+            bank.add_cyl("Int_Props", "chrome", bx - 0.50, 1.04, Z_FL + 1.324, Z_FL + 1.345, 0.165, 0.14, segs=18)
+            bank.add_cyl("Int_Props", "iron", bx + 0.50, 1.76, Z_FL + 0.988, Z_FL + 1.06, 0.17, 0.19, segs=18)
+        else:
+            bank.add_cyl("Int_Props", "stainless", bx, 1.76, Z_FL + 0.988, Z_FL + 1.24, 0.15, 0.15, segs=18)
+            bank.add_cyl("Int_Props", "stainless", bx + 0.50, 1.04, Z_FL + 0.988, Z_FL + 1.16, 0.14, 0.14, segs=18)
+
     bank.add_box("Int_Kitchen", "stainless", 13.20, 23.80, 0.35, 2.45, Z_FL + 2.20, Z_FL + 3.05)  # Overhead exhaust hood
     for hx in (14.2, 18.5, 22.8):
-        bank.add_cyl("Int_Kitchen", "stainless", hx, 1.40, Z_FL + 3.06, 4.64, 0.24, 0.24, segs=14)
-    # Island 2 & 3 (Stainless Culinary Prep Tables w/ lower shelves & stacked mixing bowls/cutting boards)
+        bank.add_cyl("Int_Kitchen", "stainless", hx, 1.40, Z_FL + 3.06, 4.64, 0.24, 0.24, segs=16)
+
+    # Island 2 & 3: Stainless Culinary Prep Tables w/ Maple Butcher-Block Boards, Stainless Hotel Pans, Chrome Bowls & Plate Stacks!
     for py in (-3.20, 5.40):
         bank.add_box("Int_Kitchen", "stainless", 13.50, 23.50, py - 0.55, py + 0.55, Z_FL + 0.88, Z_FL + 0.94)
         bank.add_box("Int_Kitchen", "stainless", 13.65, 23.35, py - 0.45, py + 0.45, Z_FL + 0.26, Z_FL + 0.30)
         for lx in (13.65, 18.50, 23.35):
             for ly in (py - 0.45, py + 0.45):
-                bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.88, 0.025, 0.025, segs=8)
-        for pk, col_f in ((15.0, "food_green"), (17.5, "food_orange"), (20.2, "food_red"), (22.0, "food_crust")):
-            bank.add_box("Int_Props", "porcelain", pk - 0.30, pk + 0.30, py - 0.24, py + 0.24, Z_FL + 0.948, Z_FL + 0.97)
-            bank.add_cyl("Int_Props", col_f, pk, py, Z_FL + 0.975, Z_FL + 1.08, 0.16, 0.14, segs=12)
+                bank.add_cyl("Int_Kitchen", "stainless", lx, ly, Z_FL + 0.015, Z_FL + 0.88, 0.025, 0.025, segs=10)
+        # Maple cutting boards, stainless hotel pans w/ fresh prep, gleaming chrome mixing bowls & plate stacks
+        for pk, col_f in ((14.8, "food_green"), (17.2, "food_red"), (19.8, "food_orange"), (22.0, "food_crust")):
+            bank.add_box("Int_Props", "wood_maple", pk - 0.36, pk + 0.18, py - 0.28, py + 0.22, Z_FL + 0.946, Z_FL + 0.985)
+            bank.add_box("Int_Props", "stainless", pk + 0.26, pk + 0.78, py - 0.24, py + 0.24, Z_FL + 0.946, Z_FL + 1.07)
+            bank.add_box("Int_Props", col_f, pk + 0.30, pk + 0.74, py - 0.20, py + 0.20, Z_FL + 1.074, Z_FL + 1.10)
+            bank.add_cyl("Int_Props", "chrome", pk - 0.10, py + 0.34, Z_FL + 0.946, Z_FL + 1.09, 0.09, 0.15, segs=16)
+        # Stacked white ceramic plate towers & extra hotel pans on lower stainless shelf
+        for px_s in (15.5, 19.0, 21.5):
+            bank.add_cyl("Int_Props", "porcelain", px_s, py, Z_FL + 0.306, Z_FL + 0.56, 0.13, 0.13, segs=16)
+            bank.add_box("Int_Props", "stainless", px_s + 0.45, px_s + 1.00, py - 0.22, py + 0.22, Z_FL + 0.306, Z_FL + 0.48)
 
-    # Insulated Stainless-Panel Walk-In Cooler & Freezer Suite (X = +10.2..+24.2, Y = +10.8..+17.4, strictly clear of North windows!)
-    # Leave 1.4 m North aisle along Y = 16.0..17.6 so BOTH North kitchen windows (13.5..16.5 & 22.5..25.5) are 100% UNBLOCKED!
-    bank.add_box("Int_Kitchen", "stainless", 11.20, 22.00, 10.60, 15.20, Z_FL + 0.015, Z_FL + 2.95)
-    # Recessed walk-in cooler & freezer stainless doors facing South into kitchen
-    for dx in (14.0, 19.2):
-        bank.add_box("Int_Fixtures", "bronze", dx - 0.62, dx + 0.62, 10.52, 10.59, Z_FL + 0.02, Z_FL + 2.25)
-        bank.add_box("Int_Kitchen", "chrome", dx + 0.38, dx + 0.48, 10.46, 10.51, Z_FL + 1.05, Z_FL + 1.32)
+    # HOLLOW WALKABLE INSULATED WALK-IN COOLER (X=11.20..16.60) & FREEZER (X=16.60..22.00), Y=10.60..15.20!
+    # Strictly clear of North kitchen windows at Y=18.00 (2.80m aisle -> 0 blocked glazing!)
+    wt = 0.14
+    wz0, wz1 = Z_FL + 0.015, Z_FL + 2.95
+    # Non-slip aluminum insulated floor & insulated stainless ceiling slab
+    bank.add_box("Int_Kitchen", "hvac_metal", 11.20 + wt, 22.00 - wt, 10.60 + wt, 15.20 - wt, wz0, wz0 + 0.025)
+    bank.add_box("Int_Kitchen", "stainless", 11.20, 22.00, 10.60, 15.20, wz1 - 0.13, wz1)
+    # West, East, North & Center Divider insulated stainless walls
+    bank.add_box("Int_Kitchen", "stainless", 11.20, 11.20 + wt, 10.60, 15.20, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 22.00 - wt, 22.00, 10.60, 15.20, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 11.20 + wt + 0.005, 22.00 - wt - 0.005, 15.20 - wt, 15.20, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 16.53, 16.67, 10.60 + wt + 0.005, 15.20 - wt - 0.005, wz0 + 0.032, wz1 - 0.135)
+    # Punched South Walk-In wall (Y = 10.60..10.74) with TWO 1.16m x 2.18m walk-in doorways (13.42..14.58 & 18.62..19.78)!
+    bank.add_box("Int_Kitchen", "stainless", 11.20 + wt + 0.005, 13.42, 10.60, 10.60 + wt, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 14.58, 18.62, 10.60, 10.60 + wt, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 19.78, 22.00 - wt - 0.005, 10.60, 10.60 + wt, wz0, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 13.42, 14.58, 10.60, 10.60 + wt, Z_FL + 2.20, wz1 - 0.135)
+    bank.add_box("Int_Kitchen", "stainless", 18.62, 19.78, 10.60, 10.60 + wt, Z_FL + 2.20, wz1 - 0.135)
+    # Left Walk-In Cooler Door (X = 13.42..14.58): swung 62 deg AJAR outward revealing full brightly-lit stocked produce rack inside!
+    ang_w = math.radians(-62.0)
+    tx_w = (math.cos(ang_w), math.sin(ang_w))
+    ty_w = (-math.sin(ang_w), math.cos(ang_w))
+    ow_d = (13.42, 10.58, Z_FL)
+    bank.add_local_box("Int_Kitchen", "stainless", ow_d, tx_w, ty_w, 0.0, 1.16, -0.09, 0.0, 0.02, 2.19)
+    bank.add_local_box("Int_Fixtures", "rubber_black", ow_d, tx_w, ty_w, 0.02, 1.14, 0.002, 0.024, 0.03, 2.18)
+    bank.add_local_box("Int_Fixtures", "chrome", ow_d, tx_w, ty_w, 0.96, 1.06, -0.15, -0.095, 1.02, 1.28)
+    # Translucent hanging cold-air vinyl strip curtain across Cooler doorway
+    for sc in range(6):
+        sx_v = 13.46 + sc * 0.185
+        bank.add_box("Int_SneezeGlass", "sneeze_glass", sx_v, sx_v + 0.16, 10.68, 10.70, Z_FL + 0.12, Z_FL + 2.18)
+    # Right Walk-In Freezer Door (X = 18.62..19.78): closed w/ magnetic gasket, heavy chrome cam-lift hinges & latch!
+    bank.add_box("Int_Fixtures", "rubber_black", 18.58, 19.82, 10.57, 10.595, Z_FL + 0.02, Z_FL + 2.22)
+    bank.add_box("Int_Kitchen", "stainless", 18.60, 19.80, 10.48, 10.568, Z_FL + 0.02, Z_FL + 2.20)
+    bank.add_box("Int_Fixtures", "chrome", 19.56, 19.68, 10.41, 10.475, Z_FL + 1.02, Z_FL + 1.30)
+    for hz in (Z_FL + 0.36, Z_FL + 1.12, Z_FL + 1.88):
+        bank.add_box("Int_Fixtures", "chrome", 18.50, 18.68, 10.45, 10.58, hz - 0.04, hz + 0.04)
+        bank.add_box("Int_Fixtures", "chrome", 13.34, 13.46, 10.52, 10.60, hz - 0.04, hz + 0.04)
+    # Round external stainless dial thermometers beside BOTH walk-in doors!
+    for tx_g in (14.84, 20.04):
+        bank.add_cyl("Int_Fixtures", "chrome", tx_g, 10.58, Z_FL + 1.56, Z_FL + 1.72, 0.08, 0.08, segs=16)
+        bank.add_box("Int_Props", "porcelain", tx_g - 0.055, tx_g + 0.055, 10.555, 10.575, Z_FL + 1.585, Z_FL + 1.695)
+    # Interior Walk-In Cooler & Freezer Stocked Stainless Shelving, Ceiling Evaporator Fan Units & Vapor-Tight LED Bars!
+    for (cx0, cx1, sd_w) in ((11.42, 16.44, 10), (16.76, 21.78, 20)):
+        xm_c = 0.5 * (cx0 + cx1)
+        # Ceiling evaporator coil blower unit + cool vapor-tight LED fixture
+        bank.add_box("Int_Kitchen", "stainless", xm_c - 0.85, xm_c + 0.85, 14.35, 14.95, Z_FL + 2.40, Z_FL + 2.78)
+        bank.add_box("Int_Fixtures", "lamp_cool", xm_c - 0.70, xm_c + 0.70, 12.75, 13.05, Z_FL + 2.76, Z_FL + 2.81)
+        # Back-wall Metro produce/freezer rack along North interior wall (Y = 14.30..14.98)
+        for ux in (cx0 + 0.12, xm_c, cx1 - 0.12):
+            for uy in (14.32, 14.96):
+                bank.add_cyl("Int_Kitchen", "chrome", ux, uy, Z_FL + 0.04, Z_FL + 2.02, 0.020, 0.020, segs=8)
+        for sh in range(4):
+            zs = Z_FL + 0.24 + sh * 0.46
+            bank.add_box("Int_Kitchen", "stainless", cx0 + 0.10, cx1 - 0.10, 14.30, 14.98, zs, zs + 0.028)
+            cur_x = cx0 + 0.22
+            kk = sd_w + sh * 5
+            while cur_x < cx1 - 0.48:
+                bw = 0.36 + (kk % 2) * 0.12
+                if sh == 0:
+                    bank.add_box("Int_Props", "flour_sack", cur_x, cur_x + bw, 14.38, 14.90, zs + 0.032, zs + 0.26)
+                elif kk % 3 == 0:
+                    bank.add_box("Int_Props", "stainless", cur_x, cur_x + bw, 14.38, 14.90, zs + 0.032, zs + 0.22)
+                else:
+                    bank.add_box("Int_Props", "cardboard" if kk % 2 == 0 else "cardboard_dark",
+                                 cur_x, cur_x + bw, 14.38, 14.90, zs + 0.032, zs + 0.30)
+                cur_x += bw + 0.10
+                kk += 1
 
-    # Dry Storage Chrome Metro Racks & Receiving Bay Pallet Shelving (X = +26.8..+33.6, Y = -14.8..+14.8, strictly clear of South windows!)
+    # Dry Storage Chrome Metro Racks w/ Realistic Kraft Cartons, Silver #10 Tin Cans & Bulk Flour Sacks (X = +26.8..+32.8!)
     def add_metro_rack(rx0, rx1, ry0, ry1, seed=0):
-        for ux in (rx0 + 0.03, rx1 - 0.03):
+        for ux in (rx0 + 0.03, 0.5 * (rx0 + rx1), rx1 - 0.03):
             for uy in (ry0 + 0.03, ry1 - 0.03):
                 bank.add_cyl("Int_Kitchen", "chrome", ux, uy, Z_FL + 0.015, Z_FL + 2.05, 0.022, 0.022, segs=8)
-        b_mats = ["food_red", "food_orange", "food_yellow", "food_green", "food_crust", "art_teal"]
         for sh in range(4):
             zs = Z_FL + 0.24 + sh * 0.48
             bank.add_box("Int_Kitchen", "stainless", rx0 + 0.05, rx1 - 0.05, ry0 + 0.05, ry1 - 0.05, zs, zs + 0.03)
             cur = rx0 + 0.12
             k = seed * 7 + sh * 5
-            while cur < rx1 - 0.38:
-                bw = 0.28 + (k % 3) * 0.10
-                bh = 0.24 + (k % 3) * 0.06
-                bank.add_box("Int_Props", b_mats[k % len(b_mats)], cur, cur + bw, ry0 + 0.10, ry1 - 0.10, zs + 0.036, zs + 0.036 + bh)
-                cur += bw + 0.09
+            while cur < rx1 - 0.44:
+                if sh == 0 and k % 2 == 0:
+                    # 50-lb natural-canvas bulk flour / rice sacks on bottom shelf
+                    bw = 0.48
+                    bank.add_box("Int_Props", "flour_sack", cur, cur + bw, ry0 + 0.10, ry1 - 0.10, zs + 0.036, zs + 0.24)
+                    bank.add_box("Int_Props", "flour_sack", cur + 0.03, cur + bw - 0.03, ry0 + 0.14, ry1 - 0.14, zs + 0.245, zs + 0.38)
+                    cur += bw + 0.10
+                elif sh == 2 and k % 3 == 0:
+                    # Paired silver #10 commercial foodservice tin cans
+                    for dc in (0.09, 0.28):
+                        for yc_t in (ry0 + 0.26, ry1 - 0.26):
+                            bank.add_cyl("Int_Props", "stainless", cur + dc, yc_t, zs + 0.036, zs + 0.24, 0.078, 0.078, segs=14)
+                    cur += 0.44
+                else:
+                    # Warm kraft-brown corrugated foodservice cartons in varied sizes
+                    bw = 0.34 + (k % 3) * 0.09
+                    bh = 0.24 + (k % 3) * 0.06
+                    cmat = "cardboard" if k % 2 == 0 else "cardboard_dark"
+                    bank.add_box("Int_Props", cmat, cur, cur + bw, ry0 + 0.09, ry1 - 0.09, zs + 0.036, zs + 0.036 + bh)
+                    cur += bw + 0.08
                 k += 1
 
     for ry, sd in ((12.5, 1), (9.2, 2), (-8.5, 3), (-11.8, 4)):
         add_metro_rack(26.80, 32.80, ry - 0.45, ry + 0.45, seed=sd)
 
-    # Enclosed Executive Chef / Dining Manager's Office (open doorway X=19.5..20.8 on North wall -> 100% walkable!)
+    # Commercial Yellow-and-Black Hydraulic Pallet Jack + Loaded Wooden Shipping Pallet in Receiving Bay (X = 29.6..32.0, Y = 2.4!)
+    px_j, py_j = 30.20, 2.40
+    # Wooden shipping pallet + stacked kraft foodservice shipping cases
+    bank.add_box("Int_Props", "oak_warm", px_j + 0.10, px_j + 1.30, py_j - 0.52, py_j + 0.52, Z_FL + 0.12, Z_FL + 0.16)
+    for dy_p in (-0.46, 0.0, 0.46):
+        bank.add_box("Int_Props", "oak_warm", px_j + 0.12, px_j + 1.28, py_j + dy_p - 0.04, py_j + dy_p + 0.04, Z_FL + 0.015, Z_FL + 0.118)
+    bank.add_box("Int_Props", "cardboard", px_j + 0.16, px_j + 0.72, py_j - 0.46, py_j - 0.02, Z_FL + 0.165, Z_FL + 0.54)
+    bank.add_box("Int_Props", "cardboard_dark", px_j + 0.74, px_j + 1.24, py_j - 0.46, py_j - 0.02, Z_FL + 0.165, Z_FL + 0.54)
+    bank.add_box("Int_Props", "cardboard_dark", px_j + 0.16, px_j + 0.72, py_j + 0.02, py_j + 0.46, Z_FL + 0.165, Z_FL + 0.54)
+    bank.add_box("Int_Props", "cardboard", px_j + 0.74, px_j + 1.24, py_j + 0.02, py_j + 0.46, Z_FL + 0.165, Z_FL + 0.54)
+    bank.add_box("Int_Props", "cardboard", px_j + 0.24, px_j + 0.88, py_j - 0.36, py_j + 0.36, Z_FL + 0.548, Z_FL + 0.90)
+    # Yellow hydraulic pallet jack forks, pump head, rubber steer wheels & black angled drawbar handle!
+    for dy_f in (-0.24, 0.24):
+        bank.add_box("Int_Kitchen", "safety_yellow", px_j - 0.10, px_j + 1.15, py_j + dy_f - 0.07, py_j + dy_f + 0.07, Z_FL + 0.055, Z_FL + 0.11)
+    bank.add_box("Int_Kitchen", "safety_yellow", px_j - 0.36, px_j - 0.08, py_j - 0.34, py_j + 0.34, Z_FL + 0.11, Z_FL + 0.46)
+    bank.add_cyl("Int_Fixtures", "rubber_black", px_j - 0.24, py_j - 0.18, Z_FL + 0.015, Z_FL + 0.11, 0.07, 0.07, segs=12)
+    bank.add_cyl("Int_Fixtures", "rubber_black", px_j - 0.24, py_j + 0.18, Z_FL + 0.015, Z_FL + 0.11, 0.07, 0.07, segs=12)
+    bank.add_rod("Int_Fixtures", "iron", (px_j - 0.28, py_j, Z_FL + 0.44), (px_j - 0.62, py_j, Z_FL + 1.22), r=0.020, segs=8)
+    bank.add_rod("Int_Fixtures", "rubber_black", (px_j - 0.62, py_j - 0.16, Z_FL + 1.22), (px_j - 0.62, py_j + 0.16, Z_FL + 1.22), r=0.022, segs=8)
+
+    # Enclosed Executive Chef / Dining Manager's Office (cased walnut doorway + ajar oak door X=19.50..20.80 -> 100% walkable!)
+    bank.add_box("Int_Walls", "plaster_warm", 18.60, 19.50, -7.88, -7.72, Z_FL + 0.01, 4.64)
     bank.add_box("Int_Walls", "plaster_warm", 20.80, 25.50, -7.88, -7.72, Z_FL + 0.01, 4.64)
     bank.add_box("Int_Walls", "plaster_warm", 19.50, 20.80, -7.88, -7.72, Z_FL + 2.25, 4.64)
-    bank.add_box("Int_Walls", "plaster_warm", 25.35, 25.52, -14.20, -7.90, Z_FL + 0.01, 4.64)
-    # Walnut Chef desk, computer monitor, chair & packed Culinary Production Schedule Whiteboard!
+    bank.add_box("Int_Walls", "plaster_warm", 25.35, 25.52, -15.65, -7.90, Z_FL + 0.01, 4.64)
+    # Walnut baseboards inside Chef's Office
+    bank.add_box("Int_FurnWood", "walnut", 20.82, 25.33, -7.905, -7.888, Z_FL + 0.02, Z_FL + 0.14)
+    bank.add_box("Int_FurnWood", "walnut", 25.325, 25.342, -15.60, -7.92, Z_FL + 0.02, Z_FL + 0.14)
+    # Walnut door casing + ajar (40 deg inward) oak office door leaf + chrome lever!
+    bank.add_box("Int_FurnWood", "walnut", 19.50, 19.58, -7.91, -7.69, Z_FL + 0.01, Z_FL + 2.24)
+    bank.add_box("Int_FurnWood", "walnut", 20.72, 20.80, -7.91, -7.69, Z_FL + 0.01, Z_FL + 2.24)
+    bank.add_box("Int_FurnWood", "walnut", 19.58, 20.72, -7.91, -7.69, Z_FL + 2.17, Z_FL + 2.24)
+    ang_o = math.radians(-42.0)
+    tx_o = (math.cos(ang_o), math.sin(ang_o))
+    ty_o = (-math.sin(ang_o), math.cos(ang_o))
+    o_off = (19.58, -7.86, Z_FL)
+    bank.add_local_box("Int_FurnWood", "oak_warm", o_off, tx_o, ty_o, 0.0, 1.12, -0.045, 0.0, 0.015, 2.16)
+    bank.add_local_box("Int_Fixtures", "chrome", o_off, tx_o, ty_o, 0.94, 1.04, -0.085, 0.040, 0.98, 1.03)
+    # Articulated Walnut Chef Desk w/ Drawer Fronts, Chrome Pulls, Monitor, Keyboard, Mug & Brass Desk Lamp!
     bank.add_box("Int_FurnWood", "walnut", 20.80, 23.20, -11.40, -10.50, Z_FL + 0.72, Z_FL + 0.77)
-    bank.add_box("Int_FurnWood", "walnut", 20.85, 21.35, -11.35, -10.55, Z_FL + 0.02, Z_FL + 0.715)
-    bank.add_box("Int_FurnWood", "walnut", 22.65, 23.15, -11.35, -10.55, Z_FL + 0.02, Z_FL + 0.715)
+    bank.add_box("Int_FurnWood", "walnut", 20.85, 21.42, -11.35, -10.55, Z_FL + 0.02, Z_FL + 0.715)
+    bank.add_box("Int_FurnWood", "walnut", 22.58, 23.15, -11.35, -10.55, Z_FL + 0.02, Z_FL + 0.715)
+    bank.add_box("Int_FurnWood", "walnut", 21.44, 22.56, -10.62, -10.56, Z_FL + 0.24, Z_FL + 0.715)  # Modesty panel
+    for dx_p in (21.135, 22.865):
+        for dz_d in (0.10, 0.34, 0.56):
+            bank.add_box("Int_FurnWood", "oak_warm", dx_p - 0.24, dx_p + 0.24, -11.375, -11.355, Z_FL + dz_d, Z_FL + dz_d + 0.15)
+            bank.add_box("Int_Fixtures", "chrome", dx_p - 0.08, dx_p + 0.08, -11.395, -11.380, Z_FL + dz_d + 0.06, Z_FL + dz_d + 0.085)
+    # Monitor, keyboard, mouse pad, coffee mug & glowing brass desk lamp
     bank.add_box("Int_Fixtures", "iron", 21.65, 22.35, -10.95, -10.90, Z_FL + 0.88, Z_FL + 1.32)
     bank.add_box("Int_Fixtures", "iron", 21.95, 22.05, -11.00, -10.85, Z_FL + 0.778, Z_FL + 0.88)
-    add_ladder_back_chair(bank, 22.00, -11.90, Z_FL + 0.01, yaw_deg=0.0)
+    bank.add_box("Int_Fixtures", "iron", 21.74, 22.24, -11.24, -11.06, Z_FL + 0.776, Z_FL + 0.794)  # Keyboard
+    bank.add_box("Int_Fixtures", "rubber_black", 22.30, 22.46, -11.22, -11.08, Z_FL + 0.776, Z_FL + 0.785)  # Mouse pad
+    bank.add_cyl("Int_Props", "porcelain", 22.62, -11.12, Z_FL + 0.776, Z_FL + 0.88, 0.042, 0.042, segs=12)  # Coffee mug
+    bank.add_cyl("Int_Fixtures", "brass", 21.15, -10.82, Z_FL + 0.776, Z_FL + 0.81, 0.09, 0.08, segs=14)
+    bank.add_rod("Int_Fixtures", "brass", (21.15, -10.82, Z_FL + 0.81), (21.18, -10.86, Z_FL + 1.18), r=0.012, segs=8)
+    bank.add_cyl("Int_Fixtures", "brass", 21.22, -10.88, Z_FL + 1.16, Z_FL + 1.25, 0.11, 0.06, segs=14)
+    bank.add_cyl("Int_Fixtures", "lamp_warm", 21.22, -10.88, Z_FL + 1.13, Z_FL + 1.16, 0.06, 0.06, segs=12)
+    # Ergonomic Black-Leather 5-Star Caster Swivel Office Chair at (22.00, -11.95)
+    cx_o, cy_o = 22.00, -11.95
+    bank.add_cyl("Int_Chairs", "iron", cx_o, cy_o, Z_FL + 0.10, Z_FL + 0.44, 0.032, 0.032, segs=12)
+    for lk in range(5):
+        la = 2.0 * math.pi * lk / 5.0
+        lx_e, ly_e = cx_o + 0.30 * math.cos(la), cy_o + 0.30 * math.sin(la)
+        bank.add_rod("Int_Chairs", "chrome", (cx_o, cy_o, Z_FL + 0.12), (lx_e, ly_e, Z_FL + 0.06), r=0.018, segs=8)
+        bank.add_cyl("Int_Chairs", "rubber_black", lx_e, ly_e, Z_FL + 0.015, Z_FL + 0.055, 0.028, 0.028, segs=10)
+    bank.add_box("Int_Chairs", "office_leather", cx_o - 0.26, cx_o + 0.26, cy_o - 0.24, cy_o + 0.24, Z_FL + 0.445, Z_FL + 0.51)
+    bank.add_box("Int_Chairs", "office_leather", cx_o - 0.24, cx_o + 0.24, cy_o - 0.26, cy_o - 0.18, Z_FL + 0.515, Z_FL + 1.04)
+    for sx_a in (-0.28, 0.28):
+        bank.add_box("Int_Chairs", "iron", cx_o + sx_a - 0.025, cx_o + sx_a + 0.025, cy_o - 0.16, cy_o + 0.14, Z_FL + 0.64, Z_FL + 0.68)
+        bank.add_box("Int_Chairs", "iron", cx_o + sx_a - 0.018, cx_o + sx_a + 0.018, cy_o - 0.04, cy_o + 0.02, Z_FL + 0.48, Z_FL + 0.64)
+    # Stocked 4-Shelf Walnut Culinary Recipe & Binder Bookcase on East Office Wall (X = 24.82..25.30, Y = -13.40..-9.80)
+    bank.add_box("Int_FurnWood", "walnut", 25.24, 25.30, -13.40, -9.80, Z_FL + 0.02, Z_FL + 1.98)
+    bank.add_box("Int_FurnWood", "walnut", 24.82, 25.23, -13.40, -13.34, Z_FL + 0.02, Z_FL + 1.98)
+    bank.add_box("Int_FurnWood", "walnut", 24.82, 25.23, -9.86, -9.80, Z_FL + 0.02, Z_FL + 1.98)
+    bk_mats = ["art_crimson", "art_teal", "art_ochre", "art_olive", "cardboard", "stall_slate"]
+    for sh in range(5):
+        zb = Z_FL + 0.08 + sh * 0.46
+        bank.add_box("Int_FurnWood", "walnut", 24.82, 25.23, -13.33, -9.87, zb, zb + 0.036)
+        if sh < 4:
+            cy_b = -13.24
+            bi = sh * 11
+            while cy_b < -10.02:
+                bw_b = 0.055 + (bi % 3) * 0.015
+                bh_b = 0.25 + (bi % 4) * 0.032
+                bank.add_box("Int_Props", bk_mats[bi % len(bk_mats)], 24.88, 25.20, cy_b, cy_b + bw_b, zb + 0.040, zb + 0.040 + bh_b)
+                cy_b += bw_b + 0.018
+                bi += 1
     # Packed Whiteboard strictly inside solid North Office Wall (X = 21.05..24.95, left-to-right UV -> ZERO doorway overhang!)
     bank.add_box("Int_Fixtures", "bronze", 21.05, 24.95, -7.94, -7.895, Z_FL + 1.15, Z_FL + 2.35)
     bank.add_quad("Int_Signage", "sign_sched", (21.13, -7.95, Z_FL + 1.22), (24.87, -7.95, Z_FL + 1.22),
                   (24.87, -7.95, Z_FL + 2.28), (21.13, -7.95, Z_FL + 2.28), uv=True)
 
-    # Kitchen & Ceiling Recessed LED Troffers (visible luminous fixture panels paired w/ native AREA lights!)
-    for tx in (13.5, 18.5, 23.5, 29.5):
+    # Kitchen & Ceiling Recessed LED Troffers (tx=(13.2, 16.4, 21.8, 29.5) strictly clear of Dishroom & Office partition walls -> ZERO SAT!)
+    for tx in (13.2, 16.4, 21.8, 29.5):
         for ty in (-11.5, -4.5, 3.5, 11.5):
             bank.add_box("Int_Fixtures", "lamp_cool", tx - 0.60, tx + 0.60, ty - 0.30, ty + 0.30, 4.61, 4.645)
 
@@ -1946,6 +2591,9 @@ def build_native_lights(col, root):
         ("Light_Kit_Office", (22.2, -11.2, 4.45), (4.0, 4.0), 480, (1.0, 0.96, 0.90)),
         ("Light_Kit_RecvN", (30.0, 8.0, 4.45), (6.0, 8.0), 800, (0.96, 0.98, 1.0)),
         ("Light_Kit_RecvS", (30.0, -8.0, 4.45), (6.0, 8.0), 800, (0.96, 0.98, 1.0)),
+        # Hollow Walk-In Cooler & Walk-In Freezer Native Illumination
+        ("Light_WalkIn_Cooler", (13.9, 12.9, 2.75), (3.4, 2.6), 240, (0.94, 0.98, 1.0)),
+        ("Light_WalkIn_Freezer", (19.3, 12.9, 2.75), (3.4, 2.6), 240, (0.94, 0.98, 1.0)),
     ]
     for name, loc, size, energy, color in light_specs:
         ldata = bpy.data.lights.new(name=name, type="AREA")
