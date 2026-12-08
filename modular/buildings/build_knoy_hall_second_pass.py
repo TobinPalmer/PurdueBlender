@@ -834,6 +834,41 @@ def tilted_panel(mb, x0, x1, ylo, zlo, yhi, zhi, th, mat_top, mat_back):
         mb.face([top[i], top[j], bot[j], bot[i]], mat_back)
 
 
+def face_ladder(mb, face, uc, z0, z1, cz0, cz1, zr, mat, half=0.225, off=0.18, w=0.72, dep=0.70):
+    """r02: caged fixed ladder outside a wall face (ANSWER 10): rails at uc +- half, off metres
+    outside the face, from z0 to z1 with rungs every 0.3 m; a U-shaped cage (w wide, dep deep from
+    the rail line) with three hoops from cz0 to cz1 and five vertical bars; walk-through posts at
+    uc +- 0.325 from z1 - 0.6 up to zr that return over the parapet coping."""
+    A, d, ni, no = face_axes(face)
+
+    def p3(u, depth, z):
+        x, y = fpt(A, d, ni, u, depth)
+        return (x, y, z)
+    for s in (-half, half):
+        post(mb, *fpt(A, d, ni, uc + s, -off), z0, z1, 0.06, mat)
+    z = z0 + 0.3
+    while z < z1 - 0.15:
+        bar3(mb, p3(uc - half, -off, z), p3(uc + half, -off, z), 0.025, 0.025, mat)
+        z += 0.3
+    r = w / 2.0
+    zc = dep - r
+    hoop = ([(uc - half, -off)] +
+            [(uc - r * math.cos(math.pi * i / 4), -off - zc - r * math.sin(math.pi * i / 4)) for i in range(5)] +
+            [(uc + half, -off)])
+    for j in range(3):
+        z = cz0 + (cz1 - cz0) * j / 2.0
+        for i in range(len(hoop) - 1):
+            bar3(mb, p3(*hoop[i], z), p3(*hoop[i + 1], z), 0.04, 0.05, mat)
+    for (u, depth) in hoop[1:6]:
+        post(mb, *fpt(A, d, ni, u, depth), cz0, cz1 + 0.05, 0.03, mat)
+    for s in (-1.0, 1.0):
+        x, y = fpt(A, d, ni, uc + 0.325 * s, -off)
+        post(mb, x, y, z1 - 0.6, zr, 0.05, mat)
+        bar3(mb, p3(uc + half * s, -off, z1 - 0.6), (x, y, z1 - 0.6), 0.04, 0.04, mat)
+        bar3(mb, (x, y, zr - 0.05), p3(uc + 0.325 * s, T * 0.5 + 0.025, zr - 0.05), 0.05, 0.05, mat)
+        post(mb, *fpt(A, d, ni, uc + 0.325 * s, T * 0.5), z1 + 0.02, zr - 0.05, 0.05, mat)
+
+
 def storefront(gl, fr, dr, A, d, ni, ua, ub, dep, z0, zt, leaves, doors=None, rail_z=2.71,
                bar_z=1.45):
     """Bronze storefront: glass, rails, transom rail at rail_z (none when None), jambs and
@@ -1236,6 +1271,12 @@ def build_roof_equipment(coll, root):
         z += 0.6
     for (cx, cy) in hoop[1:4]:
         post(gx, cx, cy, 21.0, lt, 0.03, M["ahu"])
+    # r02 (ANSWER 10, research README section 6): caged galvanized ladder on the tower's NE face
+    # from the R4_north roof to the parapet, and the small sconce over the TW_sw_10 door (sizes
+    # are estimates)
+    face_ladder(gx, "TW_13_ne", 3.8, r4, G.PARAPET_Z[5], 20.9, 24.5, 24.52, M["ahu"])
+    A, d, ni, no = face_axes("TW_sw_10")
+    slab2d(gx, A, d, ni, 2.48, 2.72, -0.13, 0.0, 21.15, 21.45, M["bronze"])
     # flagpole and flags on the tower roof
     fx, fy = G.FLAG_XY
     r5 = G.ROOF_Z[5]
@@ -1308,6 +1349,35 @@ CORE_WALLS = [((-9.90, -1.76), (-2.66, -1.655), 0.16),     # W1
               ((-12.13, -6.45), (-12.17, -2.45), 0.12)]    # east wall of WC 299 (estimate)
 W5 = ((-9.02, 5.0), (-2.87, -0.96), 0.22)                 # diagonal core wall under the L4 D face: L2-L3 only
 PORCH_RECT = _ent_rect(_PO[0], _PO[1], 0.0, 2.8, 0.05)              # open porch (no troffers)
+# r02: freight lift 2E02 (interior_layout.md lines 66 / 83; p24 level-2 plan): hoistway in the NW
+# tower lobe v10-v11-v12-v13, open from L1 to the L5 overrun, door on the lobe's internal SE side
+# (p24 door centre ~1.06 m from v10; the u range below is an estimate, +-0.2 m).
+TOWER_LOBE = [G.P[n] for n in ("v10", "v11", "v12", "v13")]
+HOIST_DOOR_U = (0.60, 1.80)
+
+
+def inset_quad(pts, insets):
+    """Polygon with each edge i (pts[i] -> pts[i+1]) moved insets[i] metres toward the centroid."""
+    n = len(pts)
+    c = (sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n)
+    lines = []
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        d = G.unit(G.sub(b, a))
+        nl = G.n_in(d)
+        if G.dot(nl, G.sub(c, a)) < 0:
+            nl = G.mul(nl, -1.0)
+        lines.append((G.add(a, G.mul(nl, insets[i])), d))
+    out = []
+    for i in range(n):
+        x = G.line_intersect(lines[i - 1][0], lines[i - 1][1], lines[i][0], lines[i][1])
+        if x is None:
+            raise RuntimeError("inset_quad: parallel edges at vertex %d" % i)
+        out.append(x)
+    return out
+
+
+TOWER_HOIST = inset_quad(TOWER_LOBE, (G.T_WALL + 0.05,) * 3 + (0.25,))
 INSET_PART = 0.38
 STAIR_HOLES = True
 ROOT_OB = None
@@ -1862,7 +1932,10 @@ def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats, drop=Non
 
 def drop_symbols(a, b):
     """r02: first-pass trace components that are plan symbols, not walls: WC fixture X marks and the
-    old lift-core diagonals (orthogonal core walls are cut by CORE_CUT instead)."""
+    old lift-core diagonals (orthogonal core walls are cut by CORE_CUT instead).  Components whose
+    midpoint lies in the NW tower lobe are dropped too: the lobe is the open 2E02 hoistway."""
+    if G.point_in_poly(G.mul(G.add(a, b), 0.5), TOWER_LOBE):
+        return "hoistway"
     d = G.sub(b, a)
     ang = math.degrees(math.atan2(abs(d[1]), abs(d[0])))
     if min(ang, 90.0 - ang) <= 10.0:
@@ -2252,12 +2325,34 @@ def holes_in(poly, rects, margin=0.05):
     return out
 
 
+def hole_pts(h):
+    """Hole outline: an axis-aligned rect (x0, y0, x1, y1) or a polygon (list of 2D points)."""
+    return [tuple(p) for p in h] if isinstance(h[0], (tuple, list)) else rect4(h)
+
+
+def hole_info(h):
+    if isinstance(h[0], (tuple, list)):
+        return [[round(p[0], 2), round(p[1], 2)] for p in h]
+    return [round(v, 2) for v in h]
+
+
+def poly_holes_in(poly, holes):
+    """r02: polygon holes inside poly with no poly vertex inside them, wound counter-clockwise
+    like rect4 holes."""
+    out = []
+    for h in holes:
+        h = [tuple(p) for p in h]
+        if all(G.point_in_poly(p, poly) for p in h) and not any(G.point_in_poly(v, h) for v in poly):
+            out.append(h if G.signed_area(h) > 0 else h[::-1])
+    return out
+
+
 def _tess(outer, holes, z):
     loops = [[Vector((p[0], p[1], z)) for p in outer]]
-    loops += [[Vector((p[0], p[1], z)) for p in rect4(h)] for h in holes]
+    loops += [[Vector((p[0], p[1], z)) for p in hole_pts(h)] for h in holes]
     flat = [v for lp in loops for v in lp]
     tris = tessellate_polygon(loops)
-    return flat, tris, len(tris) == len(outer) - 2 + 6 * len(holes)
+    return flat, tris, len(tris) == len(outer) - 2 + sum(len(hole_pts(h)) + 2 for h in holes)
 
 
 def cap(mb, outer, holes, z, mat, up):
@@ -2282,10 +2377,10 @@ def slab_prism(mb, outer, holes, z0, z1, mat_side, mat_top, mat_bot):
     cap(mb, outer, holes, z1, mat_top, True)
     cap(mb, outer, holes, z0, mat_bot, False)
     for h in holes:
-        c = ((h[0] + h[2]) / 2, (h[1] + h[3]) / 2)
-        r = rect4(h)
-        for i in range(4):
-            a, b = r[i], r[(i + 1) % 4]
+        r = hole_pts(h)
+        c = (sum(p[0] for p in r) / len(r), sum(p[1] for p in r) / len(r))
+        for i in range(len(r)):
+            a, b = r[i], r[(i + 1) % len(r)]
             n = (c[0] - (a[0] + b[0]) / 2, c[1] - (a[1] + b[1]) / 2, 0.0)
             mb.face([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], mat_side, normal=n)
 
@@ -2301,8 +2396,8 @@ def build_slabs(coll, root):
         if 2 <= k <= 4:
             rects = rects + [ELEV_HOLE]              # r02: open lift hoistway
         for poly in inset_polys(k, 0.2):
-            holes = holes_in(poly, rects)
-            INFO["holes"].append({"slab": names[k], "holes": [[round(v, 2) for v in h] for h in holes]})
+            holes = holes_in(poly, rects) + (poly_holes_in(poly, [TOWER_HOIST]) if k >= 2 else [])
+            INFO["holes"].append({"slab": names[k], "holes": [hole_info(h) for h in holes]})
             slab_prism(mb, poly, holes, G.FFL[k] - 0.30, G.FFL[k], M["concrete"],
                        M["vct"] if k < 5 else M["concrete"], M["concrete"])
         obs.append(mb.build(coll, root))
@@ -2319,9 +2414,9 @@ def build_ceilings(coll, root):
         rects = [s["rect"] for s in STAIR_RECTS if s["k0"] == k] if STAIR_HOLES else []
         for poly in inset_polys(k, 0.40):
             holes = holes_in(poly, rects)
-            eh = holes_in(poly, [ELEV_HOLE])         # r02: open lift hoistway (not lined)
-            INFO["holes"].append({"ceiling": "L%d" % k,
-                                  "holes": [[round(v, 2) for v in h] for h in holes + eh]})
+            # r02: open hoistways of lifts 2E01 and 2E02 (not lined)
+            eh = holes_in(poly, [ELEV_HOLE]) + poly_holes_in(poly, [TOWER_HOIST])
+            INFO["holes"].append({"ceiling": "L%d" % k, "holes": [hole_info(h) for h in holes + eh]})
             if cap(mb, poly, holes + eh, z, M["ceiling"], False):
                 # r02: line each stair hole from the ceiling up to the slab soffit above, so the
                 # unlit plenum no longer shows as a black band over the stairs (r01 int_stair_B)
@@ -2341,7 +2436,7 @@ def build_ceilings(coll, root):
         skip.append(grow_rect(ELEV_RECT, 0.3))
         if k == 1:
             skip.append(PORCH_RECT)
-        parts = [(poly_aabb(r), r) for r in PART_RECTS.get(k, [])]
+        parts = [(poly_aabb(r), r) for r in PART_RECTS.get(k, [])] + [(poly_aabb(TOWER_LOBE), TOWER_LOBE)]
         R = 2.7                                       # min centre spacing for gap-filler fixtures
         cells = {}
 
@@ -2439,7 +2534,41 @@ def build_elevator(coll, root):
         dr.box((x0 - 0.02, yc - hw, top), (x0 + 0.005, yc + hw, top + 0.08), M["alu"])
     INFO["elevator"] = {"rect": list(ELEV_RECT), "door_y": [yc - hw, yc + hw], "z": [zb, zw],
                         "hole": list(ELEV_HOLE)}
-    return [mb.build(coll, root), dr.build(coll, root)]
+    return [mb.build(coll, root), dr.build(coll, root), build_freight_hoistway(coll, root)]
+
+
+def build_freight_hoistway(coll, root):
+    """r02: freight lift 2E02 in the NW tower lobe (interior_layout.md lines 66 / 83): CMU wall on the
+    lobe's internal SE side from the L1 floor into the tower roof slab, with a closed bronze
+    hollow-metal door at L1-L4 (u HOIST_DOOR_U from v10; position and the 2.40 m door height are
+    estimates).  The three outer brick walls of the lobe close the other sides; slabs L2-L5 and
+    ceilings L1-L4 have TOWER_HOIST holes."""
+    M = MATS
+    fw = MB("KNOY2_Freight_Hoistway_2E02")
+    A, B = TOWER_LOBE[0], TOWER_LOBE[3]
+    d = G.unit(G.sub(B, A))
+    L = G.length(G.sub(B, A))
+    c = (sum(p[0] for p in TOWER_LOBE) / 4.0, sum(p[1] for p in TOWER_LOBE) / 4.0)
+    nl = G.n_in(d)
+    if G.dot(nl, G.sub(c, A)) < 0:
+        nl = G.mul(nl, -1.0)                       # depth runs into the lobe
+    du0, du1 = HOIST_DOOR_U
+    zb, zt = G.FFL[1], G.ROOF_Z[5] - 0.40
+    t, dh = 0.20, 2.40
+    slab2d(fw, A, d, nl, 0.30, du0, 0.0, t, zb, zt, M["cmu"])
+    slab2d(fw, A, d, nl, du1, L - 0.30, 0.0, t, zb, zt, M["cmu"])
+    for k in (1, 2, 3, 4):
+        f = G.FFL[k]
+        top = f + dh
+        slab2d(fw, A, d, nl, du0, du1, 0.0, t, top, G.FFL[k + 1] - 0.30 if k < 4 else zt, M["cmu"])
+        slab2d(fw, A, d, nl, du0 + 0.005, du1 - 0.005, 0.06, 0.10, f, top, M["door_metal"])
+        slab2d(fw, A, d, nl, du0 + 0.005, du1 - 0.005, 0.05, 0.06, f + 1.18, f + 1.22, M["alu"])
+        slab2d(fw, A, d, nl, du0 - 0.08, du0, -0.02, 0.005, f, top + 0.08, M["alu"])
+        slab2d(fw, A, d, nl, du1, du1 + 0.08, -0.02, 0.005, f, top + 0.08, M["alu"])
+        slab2d(fw, A, d, nl, du0, du1, -0.02, 0.005, top, top + 0.08, M["alu"])
+    INFO["freight_hoistway"] = {"hole": hole_info(TOWER_HOIST), "door_u": [du0, du1], "z": [zb, zt],
+                                "wall": [list(A), list(B)]}
+    return fw.build(coll, root)
 
 
 def build_lobby(coll, root):

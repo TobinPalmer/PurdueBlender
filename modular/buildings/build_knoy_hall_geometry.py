@@ -398,9 +398,9 @@ def openings():
     o.append(_opening("PH_S", 5, phx + 10.85, phx + 11.80, ROOF_Z[4], ROOF_Z[4] + 2.10, 1,
                       "door", tan=True))
     o.append(_opening("PH_S", 5, phx + 8.35, phx + 9.00, 20.60, 21.25, 1, "louver"))
-    tw = L("TW_ne_sw")
-    o.append(_opening("TW_ne_sw", 5, (tw - 0.95) / 2, (tw + 0.95) / 2, ROOF_Z[4] + 0.2,
-                      ROOF_Z[4] + 2.3, 1, "door", tan=True, estimate=True))
+    # tower roof door: tan 0.95 x 2.10 m on TW_sw_10, u 0.50-1.45 from T_sw; TW_ne_sw is blank
+    # brick (ANSWER 10, research README section 6)
+    o.append(_opening("TW_sw_10", 5, 0.50, 1.45, ROOF_Z[4], ROOF_Z[4] + 2.10, 1, "door", tan=True))
     return o
 
 
