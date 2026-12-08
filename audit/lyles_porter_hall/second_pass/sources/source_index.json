@@ -1,0 +1,106 @@
+{
+  "building_id": "lyles_porter_hall",
+  "building_name": "Lyles-Porter Hall (LYLE)",
+  "address": "715 Clinic Drive, West Lafayette, IN 47907",
+  "gis_feature_id": 891,
+  "generated_on": "2026-12-08",
+  "source_count": 16,
+  "sources": [
+    {
+      "file": "indiana_current_ortho_lyle.jpg",
+      "bytes": 124943,
+      "sha256": "3024eb1d4e95fd30e577d57b3efe8710a45afb90961ae4e375a9ed262cdae28a",
+      "role": "Indiana GIO 6-in leaf-off orthophoto: terracotta clay-tile perimeter hipped roofs, recessed white membrane HVAC roof wells, central N-S pitched atrium spine, West garage connector & SW children playground"
+    },
+    {
+      "file": "official_02_iu_medicine_2014.jpg",
+      "bytes": 25306,
+      "sha256": "23776153607f4bc737f07885e6361174575fc303545e585a1fa353f545052df9",
+      "role": "IU School of Medicine 2014 South courtyard hero view: 3-story red-brown brick, buff Indiana limestone, central limestone/glass atrium tower, East 2-story vertical-fin curtain-wall wing & clay-tile overhanging roofs"
+    },
+    {
+      "file": "sv_01_north_clinic_west.jpg",
+      "bytes": 88630,
+      "sha256": "5aba7935b153722f0483e66219720c6aa99271c059b9798deb3ed801ad4d7d0a",
+      "role": "NW oblique along Clinic Dr: West Wing 3-story brick w/ wide dark overhangs & limestone frieze, 1-story West garage connector w/ red double service doors & brick loading dock"
+    },
+    {
+      "file": "sv_02_north_clinic_main_entry.jpg",
+      "bytes": 124210,
+      "sha256": "9f0903cbb39ae5a185e5b5146301d7be6003d6614538813c324a4b1dc0350450",
+      "role": "North Clinic Dr main entrance: recessed central limestone & carved-screen atrium tower flanked by 2-story vertical-fin glass curtain walls & brick wings"
+    },
+    {
+      "file": "sv_03_north_clinic_east.jpg",
+      "bytes": 112530,
+      "sha256": "e7b158eef0ca864f400dc3146d50449dd98e9ee1596e983ef28434c221b0d84c",
+      "role": "NE Clinic Dr view: East Wing stepped 2-story projecting brick volume + recessed 3F brick & limestone frieze beneath overhanging clay-tile hip roof + covered North drop-off canopy"
+    },
+    {
+      "file": "sv_04_ne_corner_university.jpg",
+      "bytes": 116026,
+      "sha256": "f0553aefa49e16a0c0475e7ed0adfe1c6859bc15921ecb08dc9a73cccd74f6d7",
+      "role": "NE corner oblique (Clinic Dr & S University St): dark bronze monument sign Lyles-Porter Hall / 715 Clinic Dr, East vertical-fin stairwell curtain wall & stepped NE wing"
+    },
+    {
+      "file": "sv_05_east_university_north.jpg",
+      "bytes": 160673,
+      "sha256": "2faa8f6bd9f367d1e44914b0041b8d78561b9f68d4aa40549d496bd1e085e9b6",
+      "role": "East facade (S University St, North half): tall 2-story vertical limestone-fin curtain wall above limestone-framed East entry doors & IU School of Medicine sign"
+    },
+    {
+      "file": "sv_06_east_university_mid.jpg",
+      "bytes": 169290,
+      "sha256": "eebd06483e4c7fa2fb153376feb889fe2c091f48f42a9948b2da293a7491395e",
+      "role": "East facade (S University St, South half): crisp 3-story punched brick window grid (1F tall storefront + 2F/3F stone-lintel double-hung windows) beneath wide dark bracketed eave soffit"
+    },
+    {
+      "file": "sv_07_se_harrison_university.jpg",
+      "bytes": 94459,
+      "sha256": "60063e6e728d7280279530c0207b49764f9b4f82378308ce2a6c9db859c25a79",
+      "role": "SE corner oblique (S University St & W Harrison St): South-East 3-story clay-tile hipped wing"
+    },
+    {
+      "file": "sv_08_south_harrison_east.jpg",
+      "bytes": 116442,
+      "sha256": "e10f9a3647ed0bda31bf979c805053e68b784cdaeb00a1145d9a6c0310346d40",
+      "role": "South facade East wing (W Harrison St): 3-story brick w/ tall 2-story recessed vertical-fin glass bay, limestone cornice & overhanging clay-tile roof + left 2-story flat-limestone-capped glass bay"
+    },
+    {
+      "file": "sv_09_south_harrison_courtyard.jpg",
+      "bytes": 138484,
+      "sha256": "94b8acf302cd3e32e95e5683622f56288d473f0c0093080bf1aa1fe49a49ca69",
+      "role": "South courtyard hero (W Harrison St): U-shaped South courtyard framing West Wing + SW pediatric terrace + Central limestone/carved-screen Atrium Tower + East long vertical-fin Curtain-Wall Wing"
+    },
+    {
+      "file": "sv_10_south_harrison_west.jpg",
+      "bytes": 99966,
+      "sha256": "010644f74c9239942e55687c42f2a86eca3cc305e56bac795df3eff661990cc5",
+      "role": "SW Harrison St view: West Wing 3-story hipped clay-tile roof, projecting 2-story SW clinic block w/ 1-story hipped porch canopy over fenced children playground & West connector to Harrison Garage"
+    },
+    {
+      "file": "sv_11_sw_harrison_garage.jpg",
+      "bytes": 119608,
+      "sha256": "79656a5f87a24464b737ca82fce2156e2783412b63938e83d9a159176575a404",
+      "role": "SW Harrison St wide view showing Harrison Street Parking Garage adjacency immediately West of Lyles-Porter Hall"
+    },
+    {
+      "file": "sv_12_nw_clinic_garage_link.jpg",
+      "bytes": 122318,
+      "sha256": "7fc29c4ce367ff2d513918aef70f6dc8234b2974a4e5b5e1ef92f6ffa99bb2a4",
+      "role": "NW view from Harrison Garage corner looking SE toward Lyles-Porter Hall North facade"
+    },
+    {
+      "file": "sv_13_north_entry_closeup.jpg",
+      "bytes": 110701,
+      "sha256": "39fe919b11992ee7de865c7e8bf413f38bde9c2819bcf8f6c782c0f3d01c58df",
+      "role": "North Clinic Dr masonry & window closeup: variegated Purdue dark red-brown brick, Indiana limestone plinth/belts/lintels/frieze, dark bronze downspouts & tall aluminum vertical-fin curtain wall"
+    },
+    {
+      "file": "sv_14_south_atrium_closeup.jpg",
+      "bytes": 162119,
+      "sha256": "0ec4584082cb533b8f2b0a6be9a9d552620fb0058affe65db3f837dc351af67a",
+      "role": "South Courtyard Atrium closeup: monumental central limestone portal w/ 3 carved square stone filigree frieze panels above tall vertical-fin glass + brick gate piers & East 2-story curtain-wall wing"
+    }
+  ]
+}

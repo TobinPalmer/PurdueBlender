@@ -1,0 +1,142 @@
+[
+  {
+    "file": "sv_01_north_clinic_west.jpg",
+    "panoid": "6IcuOQm2eUwtkI_nVNDBWg",
+    "pano_lat": 40.42145155710576,
+    "pano_lon": -86.91720825991884,
+    "yaw": 151.3,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 88630
+  },
+  {
+    "file": "sv_02_north_clinic_main_entry.jpg",
+    "panoid": "m2MY1WduyappTzCNDpimAA",
+    "pano_lat": 40.42142615761444,
+    "pano_lon": -86.91671746958089,
+    "yaw": 183.2,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 124210
+  },
+  {
+    "file": "sv_03_north_clinic_east.jpg",
+    "panoid": "LTe9mpJNQwn9npDPY5kWJg",
+    "pano_lat": 40.42138151593453,
+    "pano_lon": -86.91624510114848,
+    "yaw": 205.2,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 112530
+  },
+  {
+    "file": "sv_04_ne_corner_university.jpg",
+    "panoid": "6aq7AfiCrniZhXcsJSsfjw",
+    "pano_lat": 40.42140043378295,
+    "pano_lon": -86.91598674164413,
+    "yaw": 219.5,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 116026
+  },
+  {
+    "file": "sv_05_east_university_north.jpg",
+    "panoid": "yZItZDZ4vgjpO0ApH6ntUw",
+    "pano_lat": 40.42112769106264,
+    "pano_lon": -86.91600945042192,
+    "yaw": 251.0,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 160673
+  },
+  {
+    "file": "sv_06_east_university_mid.jpg",
+    "panoid": "Htv_KJcIY7E34TKE5rT-Lg",
+    "pano_lat": 40.42081790647502,
+    "pano_lon": -86.91602091949754,
+    "yaw": 274.2,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 169290
+  },
+  {
+    "file": "sv_07_se_harrison_university.jpg",
+    "panoid": "oZCoyGI7NOfsjH38yp5EJg",
+    "pano_lat": 40.42039463641812,
+    "pano_lon": -86.91591280423636,
+    "yaw": 318.1,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 67503
+  },
+  {
+    "file": "sv_08_south_harrison_east.jpg",
+    "panoid": "tICrEsTxHzCoqHQ9bm_quQ",
+    "pano_lat": 40.42039385562881,
+    "pano_lon": -86.91636246732051,
+    "yaw": 351.7,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 116442
+  },
+  {
+    "file": "sv_09_south_harrison_courtyard.jpg",
+    "panoid": "zk-HY629WdGsHJKe-cDYxQ",
+    "pano_lat": 40.42039992761291,
+    "pano_lon": -86.91678070145622,
+    "yaw": 4.8,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 138484
+  },
+  {
+    "file": "sv_10_south_harrison_west.jpg",
+    "panoid": "s_5Hw2ffs6FhS3NRxNrcoA",
+    "pano_lat": 40.42041700997211,
+    "pano_lon": -86.9172800545038,
+    "yaw": 23.2,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 99966
+  },
+  {
+    "file": "sv_11_sw_harrison_garage.jpg",
+    "panoid": "2veGIxM_YHdVIczZucMWwg",
+    "pano_lat": 40.42041754791351,
+    "pano_lon": -86.91751944547363,
+    "yaw": 33.9,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 119608
+  },
+  {
+    "file": "sv_12_nw_clinic_garage_link.jpg",
+    "panoid": "3mKkRH1XOhq2CErFMcgZtw",
+    "pano_lat": 40.421476363144,
+    "pano_lon": -86.91744887457658,
+    "yaw": 149.6,
+    "pitch": -10,
+    "fov": 88,
+    "bytes": 122318
+  },
+  {
+    "file": "sv_13_north_entry_closeup.jpg",
+    "panoid": "nkNzNqXyphih2jIQgJI3Ug",
+    "pano_lat": 40.42143119169827,
+    "pano_lon": -86.91683376417518,
+    "yaw": 187.4,
+    "pitch": -12,
+    "fov": 65,
+    "bytes": 110701
+  },
+  {
+    "file": "sv_14_south_atrium_closeup.jpg",
+    "panoid": "eUr0WvKAMKQ6xqh_v4yddg",
+    "pano_lat": 40.42040274415889,
+    "pano_lon": -86.91668505078802,
+    "yaw": 5.5,
+    "pitch": -12,
+    "fov": 65,
+    "bytes": 162119
+  }
+]
