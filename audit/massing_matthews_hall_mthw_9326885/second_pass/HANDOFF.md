@@ -13,8 +13,8 @@ owns `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/`, `seco
   - Job B = background task-1816: 11 baseline views of the first-pass cache copy -> `baseline_next30/`.
 - The builder is read when Job A's build step starts. Edits since the 21:23 queueing (all express dry-run checked,
   all committed): louver back plate + bronze header (21:33), N7 sign (c27b9bd5), A3 E portal top 5.38 + back wall +
-  arch slip sill (77d026b2), pale blinds behind the glass (c1b6f470). Current builder = cache
-  `scratch/build_good_a4f.py` (dry run 22:11 EST: exit 0, 42 meshes, 34856 faces, 47797 verts, bounds unchanged).
+  arch slip sill (77d026b2), pale blinds behind the glass (c1b6f470), E water table cut across the portal (22:15). Current builder = cache
+  `scratch/build_good_a4g.py` (dry run 22:15 EST: exit 0, 42 meshes, 34842 faces, 47777 verts, bounds unchanged).
 - Research: answers 1-4 adopted; no open research request; the lead is asleep (any request also needs
   `RR-PENDING <id> <n>` to the coordinator).
 

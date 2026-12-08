@@ -1195,8 +1195,8 @@ def main_block(A):
     # --- Bands (water table cut at doors, S louvers and inside the S portico; 3F band cut by the arch window)
     gS = ([(u - S_DOOR_W / 2 - 0.02, u + S_DOOR_W / 2 + 0.02) for u in S_DOORS]
           + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])] + [(S_POR[0] + 0.02, S_POR[1] - 0.02)])
-    gE = ([(E_N[E_DOOR] - E_WIN_W / 2 - 0.02, E_N[E_DOOR] + E_WIN_W / 2 + 0.02)]
-          + [(u - PORTAL_DOOR_W / 2 - 0.02, u + PORTAL_DOOR_W / 2 + 0.02) for u in pdoors])
+    gE = ([(E_N[E_DOOR] - E_WIN_W / 2 - 0.02, E_N[E_DOOR] + E_WIN_W / 2 + 0.02)]     # E portal: cut between the
+          + [(E_P - hw + PORTAL_PIER - 0.02, E_P + hw - PORTAL_PIER + 0.02)])      # piers, as the S portico (EST)
     band(W, eS, WT_PROF, gaps=gS)
     band(W, eE, WT_PROF, gaps=gE)
     band(W, eW, WT_PROF, gaps=[(wu(E_P) - 1.16, wu(E_P) + 1.16)])
