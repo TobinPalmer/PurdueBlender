@@ -158,6 +158,20 @@ def quoins(W, x, y, z0, z1, step=0.3, long=0.45, short=0.28):
         k += 1
 
 
+def cb_louvre(K, W, i, uc, z0, z1, lw, fw=0.05):
+    """r03, README:168 (pano_b 2x, measured): the upper half of the NW splay's F1 light (z 1.08-1.82)
+    is a dark horizontal intake louvre, not glass. Dark panel just in front of the glass (opening
+    depth 0.22 -> glass at -0.19) and five blades recessed inside the 0.05 frame (frame face -0.14)."""
+    a, t, n, ln = W.edge(i)
+    lv = W.part('louvre')
+    u0, u1 = uc - lw / 2 + fw, uc + lw / 2 - fw
+    za, zb = z0 + fw / 2, z1 - fw
+    K.bm_box_oriented(lv, a, t, n, u0, u1, za, zb, -0.185, -0.175)
+    for k in range(1, 6):
+        zc = za + (zb - za) * k / 6
+        K.bm_box_oriented(lv, a, t, n, u0, u1, zc - 0.012, zc + 0.012, -0.175, -0.15)
+
+
 _BOX = None   # set to sp_kit.bm_box_oriented in build()
 
 
@@ -227,6 +241,8 @@ def build_south(A, L, K):
             for k in range(n):
                 uc = u0 + lw / 2 + k * (lw + gap)
                 W.opening(i, uc, zb, lw, h, mull=mull, frame_w=0.05, sill=False, transom=trn)
+                if trn is not None and y > 3.5:                 # NW splay F1 only (README:168)
+                    cb_louvre(K, W, i, uc, zb + trn, zb + h, lw)
                 if k < n - 1:
                     mulls.append((uc + lw / 2 + gap / 2, gap))
             L.surround(W, i, u0, u0 + tot, zb, zb + h, sw=0.05, proj=0.0, mullions=mulls, sill=False,
