@@ -85,3 +85,85 @@
 - Mullion patterns of a few ground-floor windows are estimated.
 - Rooftop equipment is simplified: the block, the overrun and the rods only.
 - World-bounds Z minimum is -0.345 m: some object reaches below grade. Investigate in r02.
+
+## r02 (2026-12-07, built about 23:44Z in one build-and-render job)
+
+- **Asset:** built to the cache as `cache/lawson_hall/assets/r02_build.blend`.
+  - SHA-256 `2bdcb617ee5e30b64f891cb9ce97a274ea7c5627763ecdbaf42301a7afe2f92a`, 984,696 bytes, 588 objects (586 meshes)
+  - exact copy `cache/lawson_hall/assets/r02_2bdcb617ee5e.blend`
+  - Not yet copied to `modular/buildings/lawson_hall.blend`: the r01 review is still running and re-checks the r01 SHA at the end.
+- **Builder:** the same five files; frozen copies `build_lawson_hall_second_pass_r02.py` and the `*_r02.py` parts.
+- **Fresh open** (`r02/fresh_open_r02.json`, reopened from disk):
+  - scene, collection and root present; root at identity;
+  - no linked libraries, no external images, no mesh without a material;
+  - world bounds X [-26, 22], Y [-55, 52], Z [-0.345, 19.25].
+- **Renders:** 13 official views plus 11 matched/close-up views in `r02/renders/` (1100 px, 24 samples; matched views at 0.8 scale). Sheets are in `r02/comparisons/`.
+
+### Changed
+
+Evidence labels: **R** = `facade_schedule.md` / `research_report.md` at research commit 0337e88c (answers to RESEARCH REQUEST 1-7); **P** = my own measurement on a reference photo; **E** = estimate.
+
+- **Wall datums (R):**
+  - water table 0-1.43 m (0-1.2 m on the east-north face);
+  - belt course 4.07-4.88 m (r01: 3.9-4.7 m);
+  - punched windows on 0.36 m sill blocks, frame width 1.09 m; L2 frames 6.43-8.07 m, L3 frames 11.11-12.75 m.
+- **West face:**
+  - 19 L2/L3 bays at Y = 38.6 - 3.13k (R: plans and ortho);
+  - 15 L1 windows with a transom at 3.25 m (positions R, transom E);
+  - porch doors at Y 5.3-7.5.
+  - The stair window on the SW block's ground floor was removed.
+- **North face (R, Gap 3):**
+  - L1 windows at x -5.45, -2.41, 0.57 and 3.54; the exit door was removed;
+  - one 2-column window on L2 (x 2.4) and one on L3 (x 2.6);
+  - NE stair glazed slot 1.3 m wide, z 1.0-13.5 m.
+- **East-north L1 (R):** 8 storefront bays from z 1.0 to 4.07 m: 7 bays 2.8 m wide with 3 columns, plus a northernmost bay 1.8 m wide with 2 columns.
+- **SE brick block:** 3 flush cast-stone bars at z 7.0, 9.9 and 12.8 m (P; R gives about 6.3, 9.4 and 12.5). Lounge window 10.9-13.7 m with 4 columns and a transom at 12.3 m.
+- **South face (R):**
+  - 6 L2 windows centred at x 3.49, 0.08, -3.33, -6.73, -10.05 and -13.42;
+  - two 3×3 storefronts (x -9.53..-6.33 and -4.90..-1.70) from z 1.1 to 4.07 m, inside a cast-stone zone x -10.21..0.03;
+  - bow opening 10.45-14.50 m.
+- **Copings:** 0.18 m profile. No parapet over the Commons (R: the r01 brick parapet was wrong).
+- **Commons curtain wall:**
+  - 10 bays, all glass with no spandrel bands (R), on a 0.2 m concrete curb, with a silver cap at 15.45-15.63 m;
+  - transom heights 0.2, 1.95, 4.45, 6.75, 8.7, 11.1, 13.1 and 15.45 m (P). These differ from the research rows (2.40/4.70/7.50/10.10/12.75): see Uncertainties.
+- **Rooftop (R):**
+  - precast penthouse 15.08-18.25 m with a coping cap to 18.62 m, a dark membrane top, and the L-leg widened to x -15.2;
+  - 2 dark louvers on its south wall and 2 cylindrical flues to 19.0 m (positions E);
+  - overrun x -7.5..-1.5, Y 27.5..32.0, top 18.0 m.
+- **Entrances (R):**
+  - west porch roof slab;
+  - SW vestibule at Y -33.6..-26.2 with a cast-stone fascia to 4.46 m;
+  - north vestibule fascia to 4.51 m;
+  - the north brick landing replaced by a flush areaway grate (z 0-0.08);
+  - second rail on the south ramp; 3 sconces.
+- **SE entrance** (builder part 2 rewritten):
+  - **Storefront:**
+    - flanking recessed windows with a knee rail;
+    - a central glazed box projecting 0.5 m (R about 0.65; reduced to keep a 0.7 m landing, E);
+    - 2 pairs of silver-framed doors with push bars, sidelights, and a 4-light transom at 3.05-4.15 m.
+  - **Pavilion (R):** walls to 10.1 m; band window 6.35-7.85 m; recessed segmental-arch panel to 8.8 m; cornice 10.1-10.75 m; 2-rail silver terrace guard to 11.15 m.
+  - **Canopy (R):** fascia 4.60-5.87 m with 6 downlights.
+  - **Steps:**
+    - 7 risers;
+    - trapezoidal planted stone planters, flat at 1.05 m then sloping to 0.55 m (my reading of R's "z 0.55-1.05", E);
+    - 4 full-flight pipe rails plus a short centre U-rail.
+    - This fixes an r01 bug where the top rail ran back over the landing.
+  - **South L3 bow:** ledge 9.95-10.45 m, spandrel to 11.28 m, glass 11.28-14.50 m, top slab 14.50-14.70 m.
+- **Site (R, section 3):** concrete apron; north plaza; west drive (x < -17.6); south lawn; Third Street walk; east grass parkway; SE paver fan with concrete bands.
+- **Materials:**
+  - **Brick:** two-tone (0.30, 0.155, 0.092)/(0.20, 0.104, 0.060), with the same hue ratios as the R median (0.22, 0.115, 0.068); mortar (0.52, 0.49, 0.42).
+  - **Stone:** cast stone (0.56, 0.51, 0.41) as in R. Ashlar (0.63, 0.575, 0.46) and precast (0.66, 0.64, 0.57) are lighter than R (E).
+  - **Metal and glass:** clear-anodized frames (0.56, 0.58, 0.58) as in R; darker window and curtain-wall glass.
+  - **Roof and louvers:** roof membrane (0.03, 0.031, 0.034); louvers (0.16, 0.17, 0.18).
+- **Below-grade check:**
+  - The builder's check (evaluated bounds of MESH/CURVE/FONT) found nothing below 0, but the fresh open still reports z -0.345.
+  - The probe `tools/lwsn_probe_lowz.py` (express lane, on the r02 file; output `cache/lawson_hall/scratch/probe_lowz_r02.json`) found the cause: the four audit-hidden interior items outside the ring. `LWSN_Table_Leg`, `.001` and `.003` reach -0.345; `LWSN_Chair_Base.063` reaches -0.025.
+  - The build-session check misses them because viewport-hidden objects are not evaluated there.
+  - Effect in r02: sp_render puts its ground plane at -0.345, so the site apron shows a dark 0.345 m edge (`c_north`, `c_northwest`, `c_southwest`).
+  - Fix planned for r03.
+
+### Uncertainties
+
+- Commons transom heights: my photo measurement differs from the research rows. Re-check on matched views.
+- Louver and flue positions on the penthouse, and the storefront box projection, are estimates.
+- West and north faces: no street-level photos exist in public sources (research Gaps 1 and 3). Counts come from the plans, the ortho and the corner photos.
