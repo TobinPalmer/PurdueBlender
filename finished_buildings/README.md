@@ -84,3 +84,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | R. B. Wetherill Laboratory of Chemistry (WTHR) | `wetherill_laboratory_of_chemistry` | `r04` | 11 |
 | Forney Hall of Chemical Engineering (FRNY) | `massing_forney_hall_of_chemical_engineering_frny_d94ba3a` | `r05` | 11 |
 | Materials Science and Electrical Engineering (MSEE) | `materials_science_and_electrical_engineering_msee` | `r05` | 11 |
+| Maclure Cooperative (128 Wiggins St.) | `maclure_cooperative` | `r03` | 11 |

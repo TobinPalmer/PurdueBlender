@@ -1,0 +1,259 @@
+{
+  "building_id": "maclure_cooperative",
+  "building_name": "Maclure Cooperative (128 Wiggins St., R137)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/maclure_cooperative.blend",
+  "asset_sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T21:12:00Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_01_south_hero_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_02_south_front_straight.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_05_west_chauncey_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_06_nw_corner.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_07_north_rear_parking.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_08_east_elev.png"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_01_south_hero_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_02_south_front_straight.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_03_se_porch_boulder_closeup.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_04_sw_deck_swing_closeup.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p01_south_deck_swing_boulder.png"
+      ],
+      "deductions": []
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/esri_z20_fid822_overlay.png",
+        "audit/maclure_cooperative/second_pass/sources/ndhm_heights_2018.json",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_07_north_rear_parking.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_08_east_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_09_aerial_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_10_aerial_ne.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p02_east_recess_roof_junction.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_05_west_chauncey_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_06_nw_corner.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_08_east_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p02_east_recess_roof_junction.png"
+      ],
+      "deductions": []
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_09_aerial_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_10_aerial_ne.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p02_east_recess_roof_junction.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p03_north_backdoor_stoop.png"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_00_bsm_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_01_1f_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_02_2f_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_03_3f_cad_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_03_1f_living_sofa_windows.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_06_1f_office_guest.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_08_2f_yeehaw_se.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p02_2f_hall_and_stair.png"
+      ],
+      "deductions": []
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/04_1F_img-8289.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/11_1F_img-0562-wecompress-com.png",
+        "audit/maclure_cooperative/second_pass/sources/tour/12_1F_img-0563-wecompress-com.png",
+        "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/28_CAD_img-0228-orig.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/30_BSM_img-8303.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/33_BSM_laundry-room.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_01_1f_foyer_entry.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_08_2f_yeehaw_se.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09_2f_community_bath.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p03_2f_community_bath_check.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p05_bsm_bum_and_boiler.png"
+      ],
+      "deductions": []
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_01_1f_foyer_entry.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_02_1f_living_fireplace_piano.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_04_1f_study_dining_pocket.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_05_1f_kitchen_remodel.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_06_1f_office_guest.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_10_3f_cad_dorm.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_11_bsm_bum_lounge.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_12_bsm_laundry.png"
+      ],
+      "deductions": []
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_01_1f_foyer_entry.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_03_1f_living_sofa_windows.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_05_1f_kitchen_remodel.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_10_3f_cad_dorm.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p03_2f_community_bath_check.png",
+        "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p04_3f_cad_dorm_reverse.png"
+      ],
+      "deductions": []
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/maclure_cooperative/second_pass/revision_r03/fresh_open_check.json",
+    "verify_report": "audit/maclure_cooperative/second_pass/revision_r03/verify_r03.json",
+    "research_dossier": "research/second_pass/buildings/maclure_cooperative/README.md",
+    "sha256_verified_on_disk": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+    "object_count": 38,
+    "mesh_count": 11,
+    "light_count": 26,
+    "empty_count": 1,
+    "camera_count": 0,
+    "font_count": 0,
+    "objects_outside_collection": 0,
+    "total_verts": 44307,
+    "total_faces": 33127,
+    "bounds_local_m": {
+      "x": [-7.5, 7.2],
+      "y": [-14.2, 10.5],
+      "z": [-2.172, 13.145]
+    },
+    "packed_images_count": 8,
+    "unpacked_external_images": 0,
+    "external_libraries": 0,
+    "external_fonts": 0,
+    "bad_lights": 0,
+    "sat_diff_material_total": 0,
+    "sat_same_material_total": 0,
+    "glass_panes_checked": 62,
+    "blocked_glass_count": 0
+  },
+  "reviewed_views": [
+    "audit/maclure_cooperative/second_pass/sources/esri_z20_fid822_overlay.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/04_1F_img-8289.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/11_1F_img-0562-wecompress-com.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/12_1F_img-0563-wecompress-com.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/28_CAD_img-0228-orig.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/30_BSM_img-8303.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/33_BSM_laundry-room.jpg",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_01_south_hero_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_02_south_front_straight.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_03_se_porch_boulder_closeup.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_04_sw_deck_swing_closeup.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_05_west_chauncey_elev.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_06_nw_corner.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_07_north_rear_parking.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_08_east_elev.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_09_aerial_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_10_aerial_ne.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p01_south_deck_swing_boulder.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p02_east_recess_roof_junction.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_p03_north_backdoor_stoop.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_01_1f_foyer_entry.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_02_1f_living_fireplace_piano.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_03_1f_living_sofa_windows.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_04_1f_study_dining_pocket.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_05_1f_kitchen_remodel.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_06_1f_office_guest.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_07_2f_the_tea_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_08_2f_yeehaw_se.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09_2f_community_bath.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_09b_2f_bath_vanity.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_10_3f_cad_dorm.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_11_bsm_bum_lounge.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_12_bsm_laundry.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p01_1f_kitchen_sink_ranges.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p02_2f_hall_and_stair.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p03_2f_community_bath_check.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p04_3f_cad_dorm_reverse.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_p05_bsm_bum_and_boiler.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_00_bsm_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_01_1f_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_02_2f_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_03_3f_cad_cutaway.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking: North and East exterior rear/side elevations lack street-level tour photographs; their window counts and alignments are derived consistently from the official interior room tour photographs (Kitchen, Office, Guest Bath/Bed, 2F Bath, Boxcar/Pink Room) and Esri Z20 aerial roof outline."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": true,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "curated_gallery": [
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_01_south_hero_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_02_south_front_straight.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_03_se_porch_boulder_closeup.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_05_west_chauncey_elev.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_exterior/ext_09_aerial_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_01_1f_foyer_entry.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_02_1f_living_fireplace_piano.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_05_1f_kitchen_remodel.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/int_10_3f_cad_dorm.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_01_1f_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r03/renders_interior/plan_02_2f_cutaway.png"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}
