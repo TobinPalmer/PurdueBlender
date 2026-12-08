@@ -1,0 +1,83 @@
+{
+  "asset_path": "modular/buildings/mackey_arena.blend",
+  "asset_sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+  "scene": "Building_mackey_arena",
+  "collection": "Asset_mackey_arena",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_mackey_arena",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 111,
+  "mesh_count": 84,
+  "light_count": 26,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 187213,
+  "total_faces": 53567,
+  "bounds_min": [
+    -64.2409,
+    -73.929,
+    0.0
+  ],
+  "bounds_max": [
+    66.0333,
+    139.5329,
+    28.5269
+  ],
+  "size_m": [
+    130.2743,
+    213.4619,
+    28.5269
+  ],
+  "materials_count": 76,
+  "packed_images": [
+    "MACK_ArenaBanner_Tex",
+    "MACK_Banner_44_Tex",
+    "MACK_Banner_60_Tex",
+    "MACK_Banner_EastCenter_Tex",
+    "MACK_Concessions_Tex",
+    "MACK_EastBeamSign_Tex",
+    "MACK_Heritage_1_Tex",
+    "MACK_Heritage_2_Tex",
+    "MACK_Heritage_3_Tex",
+    "MACK_Heritage_4_Tex",
+    "MACK_Jumbotron_Tex",
+    "MACK_KeadyCourt_Tex",
+    "MACK_LaptopUI_Tex",
+    "MACK_NorthSign_Tex",
+    "MACK_Playbook_Tex",
+    "MACK_PracticeCourt_Tex",
+    "MACK_RibbonLED_Tex",
+    "MACK_SWSign_Tex",
+    "MACK_SpurgeonSign_Tex",
+    "MACK_TowerP_Tex",
+    "MACK_Wayfinding_Tex",
+    "MACK_WestAnnexP_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "non_ground_diff_mat_coplanar_total": 0,
+  "non_ground_diff_mat_coplanar_top": {},
+  "coplanar_samples": [],
+  "glazing_checked": 209,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
