@@ -112,13 +112,14 @@ def slab4(mb, mat, q, zt, zb=0.0):
 
 
 def old_portal(mb, C, t, out):
-    """1932 entrance, r04 rebuild (M21, M23, M26, M20): smooth inner order (soffit, reveal piers, lettered
-    impost band), continuous carved band, smooth outer order with carved blocks at 45/90/135 degrees standing on
-    carved spring blocks; recessed dark-bronze door frame with paired glazed doors, a single-pane transom and a
-    gridded fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates, door frame = 2.0 m."""
+    """1932 entrance, r04 rebuild (M20, M21, M23, M26; research ANSWER 10): smooth inner order (soffit, reveal
+    piers) with the lettered lintel across it at the spring line, continuous carved rosette band, smooth outer
+    order with carved blocks at 45/135 degrees and a carved keystone, carved acanthus impost panels; recessed
+    dark-bronze door frame (2.10 m) with paired glazed doors, a single-pane transom, a dark head band and a gridded
+    fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates scaled on the frontal M21 close-up."""
     C = Vector((C.x, C.y))
-    R0, R1, R2, R3 = 0.92, 1.32, 1.57, 2.2  # fanlight / inner order / carved band / outer order radii
-    zs, dp = 5.1, -0.45                        # impost and arch centre height; door plane behind the wall face
+    R0, R1, R2, R3 = 0.92, 1.33, 1.56, 2.12  # fanlight / inner order / carved band / outer order radii
+    zs, zi, dp = 5.15, 4.64, -0.45           # spring line, impost (lintel bottom), door plane behind the wall face
     fi, fb, fo = 0.30, 0.47, 0.55              # fronts of the inner order, carved band and outer order
     S = "stone_portal"
 
@@ -126,38 +127,40 @@ def old_portal(mb, C, t, out):
         mb.box(mat, C + t * x0 + out * d0, t, out, x1 - x0, d1 - d0, z0, z1)
 
     for sg in (-1, 1):
-        a, b = (1.0, R1) if sg > 0 else (-R1, -1.0)
-        bx(S, a, b, dp, fi, 0.35, 4.55)                 # inner reveal pier (continues the soffit)
-        bx(S, a, b, dp, fi + 0.04, 0.0, 0.35)           # its plinth
-        a, b = (R1, R3) if sg > 0 else (-R3, -R1)
-        bx(S, a, b, -0.05, fo, 0.35, 4.55)              # outer pier (carved band zone + outer order)
-        bx(S, a, b, -0.05, fo + 0.04, 0.0, 0.35)        # plinth
-        bx("stone_carved", a, b, -0.05, fo + 0.03, 4.55, zs)  # carved spring block
-    bx(S, -R1, R1, dp, fi, 4.55, zs)                    # lettered impost band across the inner order
+        def sx(a, b):
+            return (a, b) if sg > 0 else (-b, -a)
+        bx(S, *sx(1.05, R1), dp, fi, 0.35, zi)                    # inner reveal pier (continues the soffit)
+        bx(S, *sx(1.05, R1), dp, fi + 0.04, 0.0, 0.35)            # its plinth
+        bx(S, *sx(R1, R3), -0.05, fo, 0.35, zi)                   # outer pier (carved band zone + outer order)
+        bx(S, *sx(R1, R3), -0.05, fo + 0.04, 0.0, 0.35)           # plinth
+        bx("stone_carved", *sx(R1, R2 - 0.006), -0.05, fo + 0.03, zi, zs)  # carved impost panel under the band
+        bx("stone_carved", *sx(R2 + 0.006, R3), -0.05, fo + 0.03, zi, zs)  # carved acanthus impost block
+    bx(S, -R1, R1, dp, fi, zi, zs)                      # lettered lintel across the inner order (M20, M21)
     P = C + out * (fi + 0.006)
     hdg = math.atan2(t.y, t.x)
-    TEXTS.append(("Entrance_Name_0", "MECHANICAL", 0.18, (P.x, P.y, 4.86), hdg, "letter"))
-    TEXTS.append(("Entrance_Name_1", "ENGINEERING", 0.18, (P.x, P.y, 4.62), hdg, "letter"))
+    TEXTS.append(("Entrance_Name_0", "MECHANICAL", 0.18, (P.x, P.y, 4.97), hdg, "letter"))
+    TEXTS.append(("Entrance_Name_1", "ENGINEERING", 0.18, (P.x, P.y, 4.78), hdg, "letter"))
     ring(mb, S, C, t, out, zs, R0, R1, 0, 180, dp, fi, n=16, caps=False)               # soffit + inner order
     ring(mb, "stone_carved", C, t, out, zs, R1, R2, 0, 180, dp, fb, n=16, caps=False)  # carved band
     ring(mb, S, C, t, out, zs, R2, R3, 0, 180, -0.05, fo, n=16, caps=False)            # outer order
     rm = (R2 + R3) / 2
-    for ang in (45, 90, 135):  # carved square blocks with a boss
-        ring(mb, "stone_carved", C, t, out, zs, R2, R3, ang - 10, ang + 10, fo, fo + 0.04, n=2)
+    ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.13, 83, 97, -0.05, fo + 0.05, n=2)  # carved keystone (M20)
+    for ang in (45, 135):  # carved square blocks with a boss, standing proud of the extrados (M20)
+        ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.08, ang - 10, ang + 10, -0.05, fo + 0.04, n=2)
         cb = C + t * (rm * math.cos(math.radians(ang)))
         disc_seg(mb, "stone_carved", cb, t, out, zs + rm * math.sin(math.radians(ang)), 0.12, 0, 360,
                  fo + 0.04, fo + 0.09, n=12)
     # recessed door assembly in the door plane
     D = C + out * dp
-    bx(S, -1.0, 1.0, dp, 0.0, 0.0, 0.12)                # threshold
-    bx("frame", -1.0, 1.0, dp, dp + 0.10, 4.15, 4.55)   # dark-bronze head band
-    bx("frame", -1.0, -0.92, dp, dp + 0.10, 0.12, 4.15)
-    bx("frame", 0.92, 1.0, dp, dp + 0.10, 0.12, 4.15)
-    bx("frame", -0.92, 0.92, dp, dp + 0.10, 2.45, 2.75)  # transom bar
-    bx("frame", -0.04, 0.04, dp, dp + 0.08, 0.12, 2.45)  # meeting stiles
-    for (u0, u1) in ((-0.92, -0.04), (0.04, 0.92)):
-        window(mb, D, t, out, u0, u1, 0.12, 2.45, 0, None, inset=0.0, glass="door_glass")
-    window(mb, D, t, out, -0.92, 0.92, 2.75, 4.15, 0, None, inset=0.0, glass="door_glass")
+    bx(S, -1.05, 1.05, dp, 0.0, 0.0, 0.12)               # threshold
+    bx("frame", -1.05, 1.05, dp, dp + 0.10, 4.25, zi)    # dark-bronze head band
+    bx("frame", -1.05, -0.97, dp, dp + 0.10, 0.12, 4.25)  # frame stiles (frame 2.10 m wide, M21)
+    bx("frame", 0.97, 1.05, dp, dp + 0.10, 0.12, 4.25)
+    bx("frame", -0.97, 0.97, dp, dp + 0.10, 2.55, 2.84)  # transom bar
+    bx("frame", -0.04, 0.04, dp, dp + 0.08, 0.12, 2.55)  # meeting stiles
+    for (u0, u1) in ((-0.97, -0.04), (0.04, 0.97)):
+        window(mb, D, t, out, u0, u1, 0.12, 2.55, 0, None, inset=0.0, glass="door_glass")
+    window(mb, D, t, out, -0.97, 0.97, 2.84, 4.25, 0, None, inset=0.0, glass="door_glass")
     # fanlight: glass half-disc, arched frame, 10 x 5 muntin grid, dark central ornament
     disc_seg(mb, "glass", C, t, out, zs, R0, 0, 180, dp - 0.04, dp, n=16)
     ring(mb, "frame", C, t, out, zs, R0 - 0.06, R0, 0, 180, dp, dp + 0.05, n=16, caps=False)
@@ -217,16 +220,33 @@ def portal_ramps(mb, C, t, out):
     rail_line((0.96, 2.3), (3.26, 7.15), zl, z0)
 
 
-def crest_1932(mb, C, t, out, zc=9.6):
-    """Carved limestone crest centred over the portal between the second- and third-floor windows (M21, M23,
-    M16): elongated-octagon patterned-brick border, smooth stone panel, carved inner field and a boss.
-    Size and height are estimates (door frame = 2.0 m scale); the crest height 9.6 vs 10.6 is an open question
-    (RESEARCH REQUEST 10d)."""
+def relief(mb, mat, C, t, out, zc, pts, d0, d1):
+    """Flat relief plate: polygon pts (x, z) about (C, zc), CCW seen from outside, extruded d0..d1 along out."""
+    F = [_wp(C, t, out, x, d1, zc + z) for x, z in pts]
+    Bk = [_wp(C, t, out, x, d0, zc + z) for x, z in pts]
+    mb.poly(mat, F)
+    for i in range(len(F)):
+        j = (i + 1) % len(F)
+        mb.poly(mat, [F[i], Bk[i], Bk[j], F[j]])
+
+
+def crest_1932(mb, C, t, out, zc=9.42):
+    """Carved limestone crest centred over the portal between the second- and third-floor windows (M20, M21,
+    M23; research ANSWER 10): 1.46 x 0.80 m elongated octagon in a patterned-brick border, moulded frame, carved
+    field with a relief shield and ribbon scrolls. Sizes and height are estimates scaled on the M21 door frame."""
     C = Vector((C.x, C.y))
-    octa_e(mb, "brick_pat", C, t, out, zc, 0.85, 0.55, 0.26, 0.0, 0.02)
-    octa_e(mb, "stone_portal", C, t, out, zc, 0.725, 0.425, 0.2, 0.0, 0.12)
-    octa_e(mb, "stone_carved", C, t, out, zc, 0.5, 0.27, 0.13, 0.12, 0.18)
-    octa_e(mb, "stone_carved", C, t, out, zc + 0.02, 0.15, 0.19, 0.07, 0.18, 0.25)
+    octa_e(mb, "brick_pat", C, t, out, zc, 0.86, 0.52, 0.26, 0.0, 0.02)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.73, 0.40, 0.18, 0.0, 0.08)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.66, 0.33, 0.15, 0.08, 0.12)
+    octa_e(mb, "stone_carved", C, t, out, zc, 0.56, 0.26, 0.12, 0.12, 0.125)
+    shield = [(0.16, 0.18), (-0.16, 0.18), (-0.16, -0.02), (-0.12, -0.13), (-0.06, -0.2), (0.0, -0.23),
+              (0.06, -0.2), (0.12, -0.13), (0.16, -0.02)]
+    relief(mb, "stone_carved", C, t, out, zc, shield, 0.125, 0.19)
+    for sg in (-1, 1):  # ribbon scrolls either side of the shield, curled ends
+        rib = [(0.19, -0.05), (0.47, 0.0), (0.47, 0.07), (0.19, 0.03)]
+        relief(mb, "stone_carved", C, t, out, zc, [(sg * x, z) for x, z in (rib if sg > 0 else rib[::-1])],
+              0.125, 0.16)
+        disc_seg(mb, "stone_carved", C + t * (sg * 0.49), t, out, zc + 0.035, 0.05, 0, 360, 0.125, 0.165, n=10)
 
 
 def hip_roof(mb, poly, z_eave, ridge_d, z_ridge, roof_mat, top_mat=None, over=0.45, well=None, fascia="metal_dark",

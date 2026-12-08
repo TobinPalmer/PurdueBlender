@@ -431,19 +431,21 @@ def build_1932(mb):
     t = (B - A).normalized()
     out = Vector((t.y, -t.x))
     s_pc = L - pc
-    # r04 bay rhythm (M21, M23, M16 estimates): pavilion piers carrying the downpipes at s_pc +/- 4.85, three
-    # bays NE of the pavilion (~3.04 m) and fourteen SW of it (~3.39 m); no pilasters (not in the photos)
+    # r04 bay rhythm (research ANSWER 10: plans I02-I05 + M23): fourteen 3.515 m bays SW of the pavilion and three
+    # NE of it, piers midway between bays, pavilion piers carrying the downpipes at s_pc +/- 4.85; no pilasters
     pv = 4.85
-    e0, e1 = fam["end"], L - fam["end"]
-    pier_at = [e0 + (s_pc - pv - e0) * k / 3 for k in range(4)] + \
-        [s_pc + pv + (e1 - s_pc - pv) * k / 14 for k in range(15)]
-    bay_at = [(a + b) / 2 for a, b in zip(pier_at, pier_at[1:]) if not (a < s_pc < b)]
+    bay_u = [1.93 + 3.515 * k for k in range(14)] + [60.53, 64.05, 67.57]
+    bay_at = sorted(L - u_ for u_ in bay_u)
+    ne = [s for s in bay_at if s < s_pc]
+    sw = [s for s in bay_at if s > s_pc]
+    pier_at = [ne[0] - 1.76] + [(a + b) / 2 for a, b in zip(ne, ne[1:])] + [s_pc - pv, s_pc + pv] + \
+        [(a + b) / 2 for a, b in zip(sw, sw[1:])] + [sw[-1] + 1.76]
     extra = []
-    for side in (-1, 1):  # narrow stair-hall windows flanking the portal, half a storey offset (M21, M23)
-        c = s_pc + side * 3.6
-        extra.append((c - 0.225, c + 0.225, 1.35, 1.8, 0, None, "glass_dark"))
-        for (za, zb, tr) in ((3.75, 5.95, [1 / 3, 2 / 3]), (7.6, 9.65, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
-            extra.append((c - 0.33, c + 0.33, za, zb, 0, tr))
+    for side in (-1, 1):  # stair-hall windows flanking the portal, half a storey offset (M20, M21, M23 estimates)
+        c = s_pc + side * 3.63
+        extra.append((c - 0.25, c + 0.25, 1.35, 1.8, 0, None, "glass_dark"))
+        for (za, zb, tr) in ((4.05, 6.15, [1 / 3, 2 / 3]), (7.6, 9.45, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
+            extra.append((c - 0.36, c + 0.36, za, zb, 0, tr))
     for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, M21)
         extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
     extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.04, 0, None, "void"))  # portal opening (built separately)
@@ -469,8 +471,8 @@ def build_1932(mb):
 
     for uc in bay_at:
         bay_details(A, t, out, uc)
-    for uu in (s_pc - pv, s_pc + pv, e0, e1):  # copper downpipes on the pavilion and end piers (M21, M23)
-        mb.box("copper", A + t * (uu - 0.08) + out * 0.10, t, out, 0.16, 0.14, 0.0, 15.6)
+    for uu, so in ((s_pc - pv, 0.10), (s_pc + pv, 0.10), (0.40, 0.10), (L - 0.35, 0.03)):  # copper downpipes (M21, M23)
+        mb.box("copper", A + t * (uu - 0.08) + out * so, t, out, 0.16, 0.14, 0.0, 15.6)
     # NE end (u = L): 4 bays
     fam_ne = dict(fam, pitch=4.0)
     facade(mb, uv(L, 19.55), uv(L, 0), 16.2, fam_ne, bands=old_bands)
@@ -664,7 +666,7 @@ def build_gatewood(mb):
             continue  # south edge handled above
         facade(mb, a, b, 20.0, fam, bands=GW_BANDS20)
     hip_roof(mb, P, 20.0, [6.5] * 4, 23.0, "tile_gw", "memb_white", over=0.6, well=([6.5] * 4, 23.0, 17.8))
-    # low connector over the atrium (roof 12.7) with the six diamond skylights over the two voids (p46)
+    # low connector over the atrium (roof 12.7) with the five pyramid skylights over void B (r04: ANSWER 9, p46)
     for poly in VOL["gw_low"]:
         P = ccw([tuple(p) for p in poly])
         for i in range(len(P)):
@@ -701,3 +703,4 @@ def build_gatewood(mb):
         cyl(mb, "metal_panel", c, 0.42, 17.8, 23.3)
     build_side_entry(mb)
     build_dock(mb)
+    build_annex_108(mb)

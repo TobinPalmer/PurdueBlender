@@ -884,19 +884,21 @@ def build_1932(mb):
     t = (B - A).normalized()
     out = Vector((t.y, -t.x))
     s_pc = L - pc
-    # r04 bay rhythm (M21, M23, M16 estimates): pavilion piers carrying the downpipes at s_pc +/- 4.85, three
-    # bays NE of the pavilion (~3.04 m) and fourteen SW of it (~3.39 m); no pilasters (not in the photos)
+    # r04 bay rhythm (research ANSWER 10: plans I02-I05 + M23): fourteen 3.515 m bays SW of the pavilion and three
+    # NE of it, piers midway between bays, pavilion piers carrying the downpipes at s_pc +/- 4.85; no pilasters
     pv = 4.85
-    e0, e1 = fam["end"], L - fam["end"]
-    pier_at = [e0 + (s_pc - pv - e0) * k / 3 for k in range(4)] + \
-        [s_pc + pv + (e1 - s_pc - pv) * k / 14 for k in range(15)]
-    bay_at = [(a + b) / 2 for a, b in zip(pier_at, pier_at[1:]) if not (a < s_pc < b)]
+    bay_u = [1.93 + 3.515 * k for k in range(14)] + [60.53, 64.05, 67.57]
+    bay_at = sorted(L - u_ for u_ in bay_u)
+    ne = [s for s in bay_at if s < s_pc]
+    sw = [s for s in bay_at if s > s_pc]
+    pier_at = [ne[0] - 1.76] + [(a + b) / 2 for a, b in zip(ne, ne[1:])] + [s_pc - pv, s_pc + pv] + \
+        [(a + b) / 2 for a, b in zip(sw, sw[1:])] + [sw[-1] + 1.76]
     extra = []
-    for side in (-1, 1):  # narrow stair-hall windows flanking the portal, half a storey offset (M21, M23)
-        c = s_pc + side * 3.6
-        extra.append((c - 0.225, c + 0.225, 1.35, 1.8, 0, None, "glass_dark"))
-        for (za, zb, tr) in ((3.75, 5.95, [1 / 3, 2 / 3]), (7.6, 9.65, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
-            extra.append((c - 0.33, c + 0.33, za, zb, 0, tr))
+    for side in (-1, 1):  # stair-hall windows flanking the portal, half a storey offset (M20, M21, M23 estimates)
+        c = s_pc + side * 3.63
+        extra.append((c - 0.25, c + 0.25, 1.35, 1.8, 0, None, "glass_dark"))
+        for (za, zb, tr) in ((4.05, 6.15, [1 / 3, 2 / 3]), (7.6, 9.45, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
+            extra.append((c - 0.36, c + 0.36, za, zb, 0, tr))
     for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, M21)
         extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
     extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.04, 0, None, "void"))  # portal opening (built separately)
@@ -922,8 +924,8 @@ def build_1932(mb):
 
     for uc in bay_at:
         bay_details(A, t, out, uc)
-    for uu in (s_pc - pv, s_pc + pv, e0, e1):  # copper downpipes on the pavilion and end piers (M21, M23)
-        mb.box("copper", A + t * (uu - 0.08) + out * 0.10, t, out, 0.16, 0.14, 0.0, 15.6)
+    for uu, so in ((s_pc - pv, 0.10), (s_pc + pv, 0.10), (0.40, 0.10), (L - 0.35, 0.03)):  # copper downpipes (M21, M23)
+        mb.box("copper", A + t * (uu - 0.08) + out * so, t, out, 0.16, 0.14, 0.0, 15.6)
     # NE end (u = L): 4 bays
     fam_ne = dict(fam, pitch=4.0)
     facade(mb, uv(L, 19.55), uv(L, 0), 16.2, fam_ne, bands=old_bands)
@@ -1117,7 +1119,7 @@ def build_gatewood(mb):
             continue  # south edge handled above
         facade(mb, a, b, 20.0, fam, bands=GW_BANDS20)
     hip_roof(mb, P, 20.0, [6.5] * 4, 23.0, "tile_gw", "memb_white", over=0.6, well=([6.5] * 4, 23.0, 17.8))
-    # low connector over the atrium (roof 12.7) with the six diamond skylights over the two voids (p46)
+    # low connector over the atrium (roof 12.7) with the five pyramid skylights over void B (r04: ANSWER 9, p46)
     for poly in VOL["gw_low"]:
         P = ccw([tuple(p) for p in poly])
         for i in range(len(P)):
@@ -1154,6 +1156,7 @@ def build_gatewood(mb):
         cyl(mb, "metal_panel", c, 0.42, 17.8, 23.3)
     build_side_entry(mb)
     build_dock(mb)
+    build_annex_108(mb)
 
 
 # ======================================================================== r04 overrides: 1929 and 1942/1948 wings
@@ -1318,17 +1321,54 @@ def build_1942(mb):
         facade(mb, q[i], q[(i + 1) % 4], 11.3, None, wall_mat="brick_old", z_bottom=7.6, ignore=("w1942",))
     flat(mb, "memb_gray", q, 11.3)
     coping(mb, q, 11.4)
-    # rooftop duct: 1929 NE wall -> across the light court -> elbow into the penthouse (M16, M17)
-    mb.box("duct", uv(48.1, 31.7), U2, V2, 10.5, 1.4, 8.45, 9.8)
-    mb.box("duct", uv(58.6, 31.7), U2, V2, 1.6, 2.1, 8.45, 9.8)
-    for u in (50.5, 52.9, 55.3, 57.7):
-        mb.box("duct", uv(u - 0.04, 31.66), U2, V2, 0.08, 1.48, 8.41, 9.84)
-    for u in (55.6, 57.9):
-        for v in (31.8, 33.0):
-            mb.box("metal_dark", uv(u - 0.05, v - 0.05), U2, V2, 0.1, 0.1, 7.6, 8.45)
-    for (u, v, zr) in ((62.8, 25.6, 7.6), (59.3, 25.6, 7.6), (62.7, 46.6, 7.9), (59.2, 46.5, 7.9), (59.2, 53.3, 7.9),
-                       (59.1, 60.1, 7.9), (62.5, 65.2, 7.9)):  # roof hatches (M16, M17)
-        mb.box("metal_panel", uv(u, v) - U2 * 0.45 - V2 * 0.45, U2, V2, 0.9, 0.9, zr + 0.02, zr + 0.5)
+    # rooftop duct (research ANSWER 9; M16, M17): 1929 NE wall -> across the light court -> elbow into the
+    # penthouse NW wall (v 33.8); stiffener ribs every 2.4 m; steel legs only where it crosses the 1948 roof
+    mb.box("duct", uv(48.1, 31.5), U2, V2, 15.1, 1.7, 8.42, 9.85)
+    mb.box("duct", uv(61.5, 33.2), U2, V2, 1.7, 0.6, 8.42, 9.85)
+    for u in (50.5, 52.9, 55.3, 57.7, 60.1):
+        mb.box("duct", uv(u - 0.04, 31.46), U2, V2, 0.08, 1.78, 8.38, 9.89)
+    for u in (55.6, 57.9, 60.3):
+        for v in (31.65, 33.05):
+            mb.box("metal_dark", uv(u - 0.05, v - 0.05), U2, V2, 0.1, 0.1, 7.6, 8.42)
+    for (u, v, zr, zt) in ((59.8, 25.8, 7.6, 8.25), (63.6, 25.8, 7.6, 8.25), (59.9, 46.3, 7.9, 8.35),
+                           (63.7, 46.6, 7.9, 8.35), (59.9, 53.3, 7.9, 8.35), (60.0, 59.3, 7.9, 8.35)):
+        hatch(mb, u, v, zr, zt)  # roof hatches with low domes (M16, M17, ANSWER 9)
+    mb.box("metal_panel", uv(62.35, 64.75), U2, V2, 0.7, 0.7, 7.92, 8.6)  # hooded exhaust fan (M17, ANSWER 9)
+    mb.box("metal_panel", uv(62.2, 64.6), U2, V2, 1.0, 1.0, 8.6, 8.68)
+    mb.box("metal_dark", uv(62.3, 64.7), U2, V2, 0.8, 0.8, 8.68, 8.92)
+    cyl(mb, "metal_panel", tuple(uv(63.25, 65.6)), 0.06, 7.92, 9.6)  # thin vent stack beside it
+
+
+def hatch(mb, u, v, zr, zt):
+    """Roof hatch with a low four-sided dome (M16, M17; ANSWER 9): 1.1 m metal curb, translucent dome to zt."""
+    zc = zt - 0.15
+    mb.box("metal_panel", uv(u - 0.55, v - 0.55), U2, V2, 1.1, 1.1, zr + 0.02, zc)
+    lo = [Vector(uv(u + a, v + b)) for a, b in ((0.52, 0.52), (-0.52, 0.52), (-0.52, -0.52), (0.52, -0.52))]
+    hi = [Vector(uv(u + a, v + b)) for a, b in ((0.25, 0.25), (-0.25, 0.25), (-0.25, -0.25), (0.25, -0.25))]
+    for i in range(4):  # uv-CCW runs clockwise in world xy, so each side is listed j -> i to face out
+        j = (i + 1) % 4
+        mb.poly("glassblock", [(lo[j].x, lo[j].y, zc), (lo[i].x, lo[i].y, zc), (hi[i].x, hi[i].y, zt),
+                               (hi[j].x, hi[j].y, zt)])
+    mb.poly("glassblock", [(p.x, p.y, zt) for p in hi[::-1]])
+
+
+def build_annex_108(mb):
+    """FID108 single-storey equipment annex on the 1929 SE end (research REQ 10e: I02 plan rectangle u 32.8-39.6,
+    v 67.38-71.1; 2018 LiDAR roof 3.70-3.74 over local ground -0.29; M17): brick walls on a stone base, double
+    receiving doors on its SE face (G044 at u ~38; door position on the annex face is an estimate), flat roof that
+    continues as a canopy over u 28.0-39.6, v 67.38-75.1 on steel posts, white fascia (facade schedule)."""
+    bands = [(0.0, 0.45, 0.06, "stone")]
+    zt = 3.72
+    facade(mb, uv(32.8, 71.1), uv(39.6, 71.1), zt, None, wall_mat="brick_old", bands=bands,
+           openings_extra=[(4.3, 6.1, 0.0, 2.6, 0, None, "metal_dark")], gaps=[(4.2, 6.2)])
+    facade(mb, uv(32.8, 67.38), uv(32.8, 71.1), zt, None, wall_mat="brick_old", bands=bands)
+    facade(mb, uv(39.6, 71.1), uv(39.6, 67.38), zt, None, wall_mat="brick_old", bands=bands)
+    mb.box("memb_gray", uv(28.0, 67.38), U2, V2, 11.6, 7.72, zt, zt + 0.28)  # roof / canopy deck
+    for (p, ax, ay, la) in ((uv(28.0, 75.1), U2, V2, 11.6), (uv(28.0, 67.38), V2, U2, 7.72),
+                            (uv(39.6, 67.38), V2, U2, 7.72)):  # white fascia on the free edges
+        mb.box("memb_white", Vector(p) - Vector(ay) * 0.03, ax, ay, la, 0.06, zt - 0.06, zt + 0.34)
+    for (u, v) in ((28.15, 74.95), (28.15, 71.2), (34.0, 74.95), (39.45, 74.95)):  # canopy posts
+        mb.box("metal_dark", uv(u - 0.1, v - 0.1), U2, V2, 0.2, 0.2, 0.0, zt)
 
 
 # ======================================================================== r04 overrides: portal, ramps, crest
@@ -1445,13 +1485,14 @@ def slab4(mb, mat, q, zt, zb=0.0):
 
 
 def old_portal(mb, C, t, out):
-    """1932 entrance, r04 rebuild (M21, M23, M26, M20): smooth inner order (soffit, reveal piers, lettered
-    impost band), continuous carved band, smooth outer order with carved blocks at 45/90/135 degrees standing on
-    carved spring blocks; recessed dark-bronze door frame with paired glazed doors, a single-pane transom and a
-    gridded fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates, door frame = 2.0 m."""
+    """1932 entrance, r04 rebuild (M20, M21, M23, M26; research ANSWER 10): smooth inner order (soffit, reveal
+    piers) with the lettered lintel across it at the spring line, continuous carved rosette band, smooth outer
+    order with carved blocks at 45/135 degrees and a carved keystone, carved acanthus impost panels; recessed
+    dark-bronze door frame (2.10 m) with paired glazed doors, a single-pane transom, a dark head band and a gridded
+    fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates scaled on the frontal M21 close-up."""
     C = Vector((C.x, C.y))
-    R0, R1, R2, R3 = 0.92, 1.32, 1.57, 2.2  # fanlight / inner order / carved band / outer order radii
-    zs, dp = 5.1, -0.45                        # impost and arch centre height; door plane behind the wall face
+    R0, R1, R2, R3 = 0.92, 1.33, 1.56, 2.12  # fanlight / inner order / carved band / outer order radii
+    zs, zi, dp = 5.15, 4.64, -0.45           # spring line, impost (lintel bottom), door plane behind the wall face
     fi, fb, fo = 0.30, 0.47, 0.55              # fronts of the inner order, carved band and outer order
     S = "stone_portal"
 
@@ -1459,38 +1500,40 @@ def old_portal(mb, C, t, out):
         mb.box(mat, C + t * x0 + out * d0, t, out, x1 - x0, d1 - d0, z0, z1)
 
     for sg in (-1, 1):
-        a, b = (1.0, R1) if sg > 0 else (-R1, -1.0)
-        bx(S, a, b, dp, fi, 0.35, 4.55)                 # inner reveal pier (continues the soffit)
-        bx(S, a, b, dp, fi + 0.04, 0.0, 0.35)           # its plinth
-        a, b = (R1, R3) if sg > 0 else (-R3, -R1)
-        bx(S, a, b, -0.05, fo, 0.35, 4.55)              # outer pier (carved band zone + outer order)
-        bx(S, a, b, -0.05, fo + 0.04, 0.0, 0.35)        # plinth
-        bx("stone_carved", a, b, -0.05, fo + 0.03, 4.55, zs)  # carved spring block
-    bx(S, -R1, R1, dp, fi, 4.55, zs)                    # lettered impost band across the inner order
+        def sx(a, b):
+            return (a, b) if sg > 0 else (-b, -a)
+        bx(S, *sx(1.05, R1), dp, fi, 0.35, zi)                    # inner reveal pier (continues the soffit)
+        bx(S, *sx(1.05, R1), dp, fi + 0.04, 0.0, 0.35)            # its plinth
+        bx(S, *sx(R1, R3), -0.05, fo, 0.35, zi)                   # outer pier (carved band zone + outer order)
+        bx(S, *sx(R1, R3), -0.05, fo + 0.04, 0.0, 0.35)           # plinth
+        bx("stone_carved", *sx(R1, R2 - 0.006), -0.05, fo + 0.03, zi, zs)  # carved impost panel under the band
+        bx("stone_carved", *sx(R2 + 0.006, R3), -0.05, fo + 0.03, zi, zs)  # carved acanthus impost block
+    bx(S, -R1, R1, dp, fi, zi, zs)                      # lettered lintel across the inner order (M20, M21)
     P = C + out * (fi + 0.006)
     hdg = math.atan2(t.y, t.x)
-    TEXTS.append(("Entrance_Name_0", "MECHANICAL", 0.18, (P.x, P.y, 4.86), hdg, "letter"))
-    TEXTS.append(("Entrance_Name_1", "ENGINEERING", 0.18, (P.x, P.y, 4.62), hdg, "letter"))
+    TEXTS.append(("Entrance_Name_0", "MECHANICAL", 0.18, (P.x, P.y, 4.97), hdg, "letter"))
+    TEXTS.append(("Entrance_Name_1", "ENGINEERING", 0.18, (P.x, P.y, 4.78), hdg, "letter"))
     ring(mb, S, C, t, out, zs, R0, R1, 0, 180, dp, fi, n=16, caps=False)               # soffit + inner order
     ring(mb, "stone_carved", C, t, out, zs, R1, R2, 0, 180, dp, fb, n=16, caps=False)  # carved band
     ring(mb, S, C, t, out, zs, R2, R3, 0, 180, -0.05, fo, n=16, caps=False)            # outer order
     rm = (R2 + R3) / 2
-    for ang in (45, 90, 135):  # carved square blocks with a boss
-        ring(mb, "stone_carved", C, t, out, zs, R2, R3, ang - 10, ang + 10, fo, fo + 0.04, n=2)
+    ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.13, 83, 97, -0.05, fo + 0.05, n=2)  # carved keystone (M20)
+    for ang in (45, 135):  # carved square blocks with a boss, standing proud of the extrados (M20)
+        ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.08, ang - 10, ang + 10, -0.05, fo + 0.04, n=2)
         cb = C + t * (rm * math.cos(math.radians(ang)))
         disc_seg(mb, "stone_carved", cb, t, out, zs + rm * math.sin(math.radians(ang)), 0.12, 0, 360,
                  fo + 0.04, fo + 0.09, n=12)
     # recessed door assembly in the door plane
     D = C + out * dp
-    bx(S, -1.0, 1.0, dp, 0.0, 0.0, 0.12)                # threshold
-    bx("frame", -1.0, 1.0, dp, dp + 0.10, 4.15, 4.55)   # dark-bronze head band
-    bx("frame", -1.0, -0.92, dp, dp + 0.10, 0.12, 4.15)
-    bx("frame", 0.92, 1.0, dp, dp + 0.10, 0.12, 4.15)
-    bx("frame", -0.92, 0.92, dp, dp + 0.10, 2.45, 2.75)  # transom bar
-    bx("frame", -0.04, 0.04, dp, dp + 0.08, 0.12, 2.45)  # meeting stiles
-    for (u0, u1) in ((-0.92, -0.04), (0.04, 0.92)):
-        window(mb, D, t, out, u0, u1, 0.12, 2.45, 0, None, inset=0.0, glass="door_glass")
-    window(mb, D, t, out, -0.92, 0.92, 2.75, 4.15, 0, None, inset=0.0, glass="door_glass")
+    bx(S, -1.05, 1.05, dp, 0.0, 0.0, 0.12)               # threshold
+    bx("frame", -1.05, 1.05, dp, dp + 0.10, 4.25, zi)    # dark-bronze head band
+    bx("frame", -1.05, -0.97, dp, dp + 0.10, 0.12, 4.25)  # frame stiles (frame 2.10 m wide, M21)
+    bx("frame", 0.97, 1.05, dp, dp + 0.10, 0.12, 4.25)
+    bx("frame", -0.97, 0.97, dp, dp + 0.10, 2.55, 2.84)  # transom bar
+    bx("frame", -0.04, 0.04, dp, dp + 0.08, 0.12, 2.55)  # meeting stiles
+    for (u0, u1) in ((-0.97, -0.04), (0.04, 0.97)):
+        window(mb, D, t, out, u0, u1, 0.12, 2.55, 0, None, inset=0.0, glass="door_glass")
+    window(mb, D, t, out, -0.97, 0.97, 2.84, 4.25, 0, None, inset=0.0, glass="door_glass")
     # fanlight: glass half-disc, arched frame, 10 x 5 muntin grid, dark central ornament
     disc_seg(mb, "glass", C, t, out, zs, R0, 0, 180, dp - 0.04, dp, n=16)
     ring(mb, "frame", C, t, out, zs, R0 - 0.06, R0, 0, 180, dp, dp + 0.05, n=16, caps=False)
@@ -1550,16 +1593,33 @@ def portal_ramps(mb, C, t, out):
     rail_line((0.96, 2.3), (3.26, 7.15), zl, z0)
 
 
-def crest_1932(mb, C, t, out, zc=9.6):
-    """Carved limestone crest centred over the portal between the second- and third-floor windows (M21, M23,
-    M16): elongated-octagon patterned-brick border, smooth stone panel, carved inner field and a boss.
-    Size and height are estimates (door frame = 2.0 m scale); the crest height 9.6 vs 10.6 is an open question
-    (RESEARCH REQUEST 10d)."""
+def relief(mb, mat, C, t, out, zc, pts, d0, d1):
+    """Flat relief plate: polygon pts (x, z) about (C, zc), CCW seen from outside, extruded d0..d1 along out."""
+    F = [_wp(C, t, out, x, d1, zc + z) for x, z in pts]
+    Bk = [_wp(C, t, out, x, d0, zc + z) for x, z in pts]
+    mb.poly(mat, F)
+    for i in range(len(F)):
+        j = (i + 1) % len(F)
+        mb.poly(mat, [F[i], Bk[i], Bk[j], F[j]])
+
+
+def crest_1932(mb, C, t, out, zc=9.42):
+    """Carved limestone crest centred over the portal between the second- and third-floor windows (M20, M21,
+    M23; research ANSWER 10): 1.46 x 0.80 m elongated octagon in a patterned-brick border, moulded frame, carved
+    field with a relief shield and ribbon scrolls. Sizes and height are estimates scaled on the M21 door frame."""
     C = Vector((C.x, C.y))
-    octa_e(mb, "brick_pat", C, t, out, zc, 0.85, 0.55, 0.26, 0.0, 0.02)
-    octa_e(mb, "stone_portal", C, t, out, zc, 0.725, 0.425, 0.2, 0.0, 0.12)
-    octa_e(mb, "stone_carved", C, t, out, zc, 0.5, 0.27, 0.13, 0.12, 0.18)
-    octa_e(mb, "stone_carved", C, t, out, zc + 0.02, 0.15, 0.19, 0.07, 0.18, 0.25)
+    octa_e(mb, "brick_pat", C, t, out, zc, 0.86, 0.52, 0.26, 0.0, 0.02)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.73, 0.40, 0.18, 0.0, 0.08)
+    octa_e(mb, "stone_portal", C, t, out, zc, 0.66, 0.33, 0.15, 0.08, 0.12)
+    octa_e(mb, "stone_carved", C, t, out, zc, 0.56, 0.26, 0.12, 0.12, 0.125)
+    shield = [(0.16, 0.18), (-0.16, 0.18), (-0.16, -0.02), (-0.12, -0.13), (-0.06, -0.2), (0.0, -0.23),
+              (0.06, -0.2), (0.12, -0.13), (0.16, -0.02)]
+    relief(mb, "stone_carved", C, t, out, zc, shield, 0.125, 0.19)
+    for sg in (-1, 1):  # ribbon scrolls either side of the shield, curled ends
+        rib = [(0.19, -0.05), (0.47, 0.0), (0.47, 0.07), (0.19, 0.03)]
+        relief(mb, "stone_carved", C, t, out, zc, [(sg * x, z) for x, z in (rib if sg > 0 else rib[::-1])],
+              0.125, 0.16)
+        disc_seg(mb, "stone_carved", C + t * (sg * 0.49), t, out, zc + 0.035, 0.05, 0, 360, 0.125, 0.165, n=10)
 
 
 def hip_roof(mb, poly, z_eave, ridge_d, z_ridge, roof_mat, top_mat=None, over=0.45, well=None, fascia="metal_dark",
@@ -1853,12 +1913,26 @@ def office(mb, F, a0, b0, a1, b1, z, win="-b"):
 
 
 # ---------------------------------------------------------------- atrium skylights (gw_low roof, p46 roof plan)
-SKY_R = 1.13  # half-diagonal of the 1.6 m diamond (45-degree square) skylights
+# r04 (research ANSWER 9): five 2.8 m square glass pyramids in one row on the courtyard (GF) axis over void B,
+# centres GF a = 12.80 + 3.95 k, b = -2.10, over one recessed ceiling coffer (GF a 11.4-30.0, b -3.5..-0.7)
+SKY_R = 1.98  # half-diagonal of the 2.8 m square curb (a diamond in uv)
+SKY_A = [12.80 + 3.95 * k for k in range(5)]
+SKY_B = -2.10
 
 
 def skylights():
-    """Centres (u, v) of the six diamond skylights: three over void A, three over void B (estimated positions)."""
-    return [(-8.0, 20.9), (-5.3, 20.9), (-2.6, 20.9), (0.0, 28.7), (2.6, 28.7), (2.6, 31.3)]
+    """uv centres of the five pyramid skylights (GF a = SKY_A, b = SKY_B)."""
+    return [(-17.36 + (a - SKY_B) / SQ2, 13.47 + (a + SKY_B) / SQ2) for a in SKY_A]
+
+
+def sky_coffer():
+    """xy outline of the recessed atrium ceiling coffer under the skylight row (11.9 -> 12.15)."""
+    return gfp(rect(11.4, -3.5, 30.0, -0.7))
+
+
+def sky_shafts():
+    """xy outlines of the 2.6 m white shafts rising from the coffer plane (12.15) to the roof deck (12.7)."""
+    return [gfp(rect(a - 1.3, SKY_B - 1.3, a + 1.3, SKY_B + 1.3)) for a in SKY_A]
 
 
 def sky_poly(c, r):
@@ -1867,18 +1941,25 @@ def sky_poly(c, r):
 
 
 def skylight(mb, c):
-    """White lined well from the 11.9 atrium ceiling to the 12.7 deck, dark curb to 13.0, glazed top with a cross."""
-    P = [Vector(p) for p in sky_poly(c, SKY_R)]
+    """Pyramid skylight (ANSWER 9; heights are estimates): white 2.6 m shaft from the 12.15 coffer plane to the
+    12.7 deck, 0.1 m dark-bronze curb to 13.15, glass pyramid to 13.78 with hip and mid rafters."""
+    Pi = [Vector(p) for p in sky_poly(c, SKY_R - 0.1 * SQ2)]
+    Po = [Vector(p) for p in sky_poly(c, SKY_R)]
+    for i in range(4):  # sky_poly runs clockwise in world xy: [a, b, b', a'] faces point into the shaft
+        a, b = Pi[i], Pi[(i + 1) % 4]
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("int_white", [(a.x, a.y, 12.15), (b.x, b.y, 12.15), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
+        mb.poly("bronze_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.15), (a.x, a.y, 13.15)])
+        mb.poly("bronze_dark", [(bo.x, bo.y, 12.7), (ao.x, ao.y, 12.7), (ao.x, ao.y, 13.15), (bo.x, bo.y, 13.15)])
+        mb.poly("bronze_dark", [(a.x, a.y, 13.15), (b.x, b.y, 13.15), (bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15)])
+    cx = Vector(uv(*c))
+    apex = (cx.x, cx.y, 13.78)
     for i in range(4):
-        a, b = P[i], P[(i + 1) % 4]
-        mb.poly("int_white", [(a.x, a.y, 11.9), (b.x, b.y, 11.9), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
-        mb.poly("metal_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.02), (a.x, a.y, 13.02)])
-    mb.poly("glass", [(p.x, p.y, 13.0) for p in P])
-    for i in (0, 1):
-        a, b = P[i], P[i + 2]
-        t = (b - a).normalized()
-        n = Vector((-t.y, t.x))
-        mb.box("metal_dark", a - n * 0.03, t, n, (b - a).length, 0.06, 12.96, 13.04)
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("glass", [(bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15), apex])
+        m = (ao + bo) / 2
+        for q in (ao, m):  # hip and mid rafters
+            bar(mb, "bronze_dark", (q.x, q.y, 13.18), (apex[0], apex[1], apex[2] + 0.02), 0.06, 0.06)
 
 
 # ======================================================================== r03 interior: 1932 bar (BAR frame: a = u, b = v)
@@ -2804,7 +2885,7 @@ def build_g3_interior(mb):
 # model envelope (the atrium/east-wing party line at v 39.45-39.8 comes from the exterior).
 LOW2 = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (-3.4, 27.43), (9.2, 27.43), (9.2, 32.31),
         (5.34, 36.17), (6.825, 37.655), (5.03, 39.45), (26.8, 39.45), (26.8, 19.55), (0, 19.55)]   # void B notch
-COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (-2.3, 26.9), (9.55, 27.1), (9.55, 32.3)]
+COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (9.55, 27.1), (9.55, 32.3)]  # r04: no column at (-2.3, 26.9)
 CLOCK_GF = (33.1, -1.5)   # p14 'Clock' at the apex landing (GF frame), dial facing down the atrium (-a)
 
 
@@ -2845,10 +2926,14 @@ def build_atrium(mb):
     F = BAR
     low, low2 = uvp(LOW), uvp(LOW2)
     va, vb = uvp(VOID_A), uvp(VOID_B)
-    sky = [sky_poly(c, SKY_R) for c in skylights()]
+    cof = sky_coffer()
     slab(mb, low, [], 0.15, 0.15, "terrazzo", None, "int_white")
-    slab(mb, low2, [va], 7.9, 0.6, "carpet", "ceil_bar", "int_white")
-    slab(mb, low, sky, 11.9, 0.0, None, "ceil_bar")
+    slab(mb, low2, [va], 7.9, 0.6, "carpet", "ceil_g3", "int_white")
+    slab(mb, low, [cof], 11.9, 0.0, None, "ceil_g3")   # r04: tile grid on the courtyard axis (I25, ANSWER 9)
+    for i in range(4):  # coffer sides 11.9-12.15 (rect runs clockwise in world xy: faces point into the recess)
+        p, q = Vector(cof[i]), Vector(cof[(i + 1) % 4])
+        mb.poly("int_white", [(p.x, p.y, 11.9), (q.x, q.y, 11.9), (q.x, q.y, 12.15), (p.x, p.y, 12.15)])
+    slab(mb, cof, sky_shafts(), 12.15, 0.0, None, "int_white")
     for c in COLS:
         cyl(mb, "column", uv(*c), 0.33, 0.15, 11.9)
     for P in (VOID_A, VOID_B):
@@ -2912,7 +2997,7 @@ def build_atrium(mb):
     lights(mb, F, 21.0, 25.5, 22.6, 39.2, z1, sa=1.6, sb=3.0)
     ex2 = cx + [uvp(rect(-0.2, 19.55, 26.8, 25.4)), uvp(rect(10.45, 27.35, 26.8, 33.3)),
                 uvp(rect(16.25, 33.1, 26.8, 39.45)), va, vb]
-    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2 + sky, 3.0, 3.0)
+    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2 + [cof], 3.0, 3.0)
     # ---- party walls: atrium / east wing (floor-1 lab door; floor-2 corridor u 21.0-22.6 continues north)
     pwall(mb, F, 5.03, 39.625, 26.8, 39.625, 0.0, 13.3, th=0.35, mat="int_wall_gw",
           holes=[(5.4, 6.8, 0.15, 2.5), (21.15, 22.45, 7.9, 10.1)])

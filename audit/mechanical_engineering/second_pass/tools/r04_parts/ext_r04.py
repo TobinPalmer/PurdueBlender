@@ -160,14 +160,51 @@ def build_1942(mb):
         facade(mb, q[i], q[(i + 1) % 4], 11.3, None, wall_mat="brick_old", z_bottom=7.6, ignore=("w1942",))
     flat(mb, "memb_gray", q, 11.3)
     coping(mb, q, 11.4)
-    # rooftop duct: 1929 NE wall -> across the light court -> elbow into the penthouse (M16, M17)
-    mb.box("duct", uv(48.1, 31.7), U2, V2, 10.5, 1.4, 8.45, 9.8)
-    mb.box("duct", uv(58.6, 31.7), U2, V2, 1.6, 2.1, 8.45, 9.8)
-    for u in (50.5, 52.9, 55.3, 57.7):
-        mb.box("duct", uv(u - 0.04, 31.66), U2, V2, 0.08, 1.48, 8.41, 9.84)
-    for u in (55.6, 57.9):
-        for v in (31.8, 33.0):
-            mb.box("metal_dark", uv(u - 0.05, v - 0.05), U2, V2, 0.1, 0.1, 7.6, 8.45)
-    for (u, v, zr) in ((62.8, 25.6, 7.6), (59.3, 25.6, 7.6), (62.7, 46.6, 7.9), (59.2, 46.5, 7.9), (59.2, 53.3, 7.9),
-                       (59.1, 60.1, 7.9), (62.5, 65.2, 7.9)):  # roof hatches (M16, M17)
-        mb.box("metal_panel", uv(u, v) - U2 * 0.45 - V2 * 0.45, U2, V2, 0.9, 0.9, zr + 0.02, zr + 0.5)
+    # rooftop duct (research ANSWER 9; M16, M17): 1929 NE wall -> across the light court -> elbow into the
+    # penthouse NW wall (v 33.8); stiffener ribs every 2.4 m; steel legs only where it crosses the 1948 roof
+    mb.box("duct", uv(48.1, 31.5), U2, V2, 15.1, 1.7, 8.42, 9.85)
+    mb.box("duct", uv(61.5, 33.2), U2, V2, 1.7, 0.6, 8.42, 9.85)
+    for u in (50.5, 52.9, 55.3, 57.7, 60.1):
+        mb.box("duct", uv(u - 0.04, 31.46), U2, V2, 0.08, 1.78, 8.38, 9.89)
+    for u in (55.6, 57.9, 60.3):
+        for v in (31.65, 33.05):
+            mb.box("metal_dark", uv(u - 0.05, v - 0.05), U2, V2, 0.1, 0.1, 7.6, 8.42)
+    for (u, v, zr, zt) in ((59.8, 25.8, 7.6, 8.25), (63.6, 25.8, 7.6, 8.25), (59.9, 46.3, 7.9, 8.35),
+                           (63.7, 46.6, 7.9, 8.35), (59.9, 53.3, 7.9, 8.35), (60.0, 59.3, 7.9, 8.35)):
+        hatch(mb, u, v, zr, zt)  # roof hatches with low domes (M16, M17, ANSWER 9)
+    mb.box("metal_panel", uv(62.35, 64.75), U2, V2, 0.7, 0.7, 7.92, 8.6)  # hooded exhaust fan (M17, ANSWER 9)
+    mb.box("metal_panel", uv(62.2, 64.6), U2, V2, 1.0, 1.0, 8.6, 8.68)
+    mb.box("metal_dark", uv(62.3, 64.7), U2, V2, 0.8, 0.8, 8.68, 8.92)
+    cyl(mb, "metal_panel", tuple(uv(63.25, 65.6)), 0.06, 7.92, 9.6)  # thin vent stack beside it
+
+
+def hatch(mb, u, v, zr, zt):
+    """Roof hatch with a low four-sided dome (M16, M17; ANSWER 9): 1.1 m metal curb, translucent dome to zt."""
+    zc = zt - 0.15
+    mb.box("metal_panel", uv(u - 0.55, v - 0.55), U2, V2, 1.1, 1.1, zr + 0.02, zc)
+    lo = [Vector(uv(u + a, v + b)) for a, b in ((0.52, 0.52), (-0.52, 0.52), (-0.52, -0.52), (0.52, -0.52))]
+    hi = [Vector(uv(u + a, v + b)) for a, b in ((0.25, 0.25), (-0.25, 0.25), (-0.25, -0.25), (0.25, -0.25))]
+    for i in range(4):  # uv-CCW runs clockwise in world xy, so each side is listed j -> i to face out
+        j = (i + 1) % 4
+        mb.poly("glassblock", [(lo[j].x, lo[j].y, zc), (lo[i].x, lo[i].y, zc), (hi[i].x, hi[i].y, zt),
+                               (hi[j].x, hi[j].y, zt)])
+    mb.poly("glassblock", [(p.x, p.y, zt) for p in hi[::-1]])
+
+
+def build_annex_108(mb):
+    """FID108 single-storey equipment annex on the 1929 SE end (research REQ 10e: I02 plan rectangle u 32.8-39.6,
+    v 67.38-71.1; 2018 LiDAR roof 3.70-3.74 over local ground -0.29; M17): brick walls on a stone base, double
+    receiving doors on its SE face (G044 at u ~38; door position on the annex face is an estimate), flat roof that
+    continues as a canopy over u 28.0-39.6, v 67.38-75.1 on steel posts, white fascia (facade schedule)."""
+    bands = [(0.0, 0.45, 0.06, "stone")]
+    zt = 3.72
+    facade(mb, uv(32.8, 71.1), uv(39.6, 71.1), zt, None, wall_mat="brick_old", bands=bands,
+           openings_extra=[(4.3, 6.1, 0.0, 2.6, 0, None, "metal_dark")], gaps=[(4.2, 6.2)])
+    facade(mb, uv(32.8, 67.38), uv(32.8, 71.1), zt, None, wall_mat="brick_old", bands=bands)
+    facade(mb, uv(39.6, 71.1), uv(39.6, 67.38), zt, None, wall_mat="brick_old", bands=bands)
+    mb.box("memb_gray", uv(28.0, 67.38), U2, V2, 11.6, 7.72, zt, zt + 0.28)  # roof / canopy deck
+    for (p, ax, ay, la) in ((uv(28.0, 75.1), U2, V2, 11.6), (uv(28.0, 67.38), V2, U2, 7.72),
+                            (uv(39.6, 67.38), V2, U2, 7.72)):  # white fascia on the free edges
+        mb.box("memb_white", Vector(p) - Vector(ay) * 0.03, ax, ay, la, 0.06, zt - 0.06, zt + 0.34)
+    for (u, v) in ((28.15, 74.95), (28.15, 71.2), (34.0, 74.95), (39.45, 74.95)):  # canopy posts
+        mb.box("metal_dark", uv(u - 0.1, v - 0.1), U2, V2, 0.2, 0.2, 0.0, zt)

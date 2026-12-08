@@ -252,12 +252,26 @@ def office(mb, F, a0, b0, a1, b1, z, win="-b"):
 
 
 # ---------------------------------------------------------------- atrium skylights (gw_low roof, p46 roof plan)
-SKY_R = 1.13  # half-diagonal of the 1.6 m diamond (45-degree square) skylights
+# r04 (research ANSWER 9): five 2.8 m square glass pyramids in one row on the courtyard (GF) axis over void B,
+# centres GF a = 12.80 + 3.95 k, b = -2.10, over one recessed ceiling coffer (GF a 11.4-30.0, b -3.5..-0.7)
+SKY_R = 1.98  # half-diagonal of the 2.8 m square curb (a diamond in uv)
+SKY_A = [12.80 + 3.95 * k for k in range(5)]
+SKY_B = -2.10
 
 
 def skylights():
-    """Centres (u, v) of the six diamond skylights: three over void A, three over void B (estimated positions)."""
-    return [(-8.0, 20.9), (-5.3, 20.9), (-2.6, 20.9), (0.0, 28.7), (2.6, 28.7), (2.6, 31.3)]
+    """uv centres of the five pyramid skylights (GF a = SKY_A, b = SKY_B)."""
+    return [(-17.36 + (a - SKY_B) / SQ2, 13.47 + (a + SKY_B) / SQ2) for a in SKY_A]
+
+
+def sky_coffer():
+    """xy outline of the recessed atrium ceiling coffer under the skylight row (11.9 -> 12.15)."""
+    return gfp(rect(11.4, -3.5, 30.0, -0.7))
+
+
+def sky_shafts():
+    """xy outlines of the 2.6 m white shafts rising from the coffer plane (12.15) to the roof deck (12.7)."""
+    return [gfp(rect(a - 1.3, SKY_B - 1.3, a + 1.3, SKY_B + 1.3)) for a in SKY_A]
 
 
 def sky_poly(c, r):
@@ -266,15 +280,22 @@ def sky_poly(c, r):
 
 
 def skylight(mb, c):
-    """White lined well from the 11.9 atrium ceiling to the 12.7 deck, dark curb to 13.0, glazed top with a cross."""
-    P = [Vector(p) for p in sky_poly(c, SKY_R)]
+    """Pyramid skylight (ANSWER 9; heights are estimates): white 2.6 m shaft from the 12.15 coffer plane to the
+    12.7 deck, 0.1 m dark-bronze curb to 13.15, glass pyramid to 13.78 with hip and mid rafters."""
+    Pi = [Vector(p) for p in sky_poly(c, SKY_R - 0.1 * SQ2)]
+    Po = [Vector(p) for p in sky_poly(c, SKY_R)]
+    for i in range(4):  # sky_poly runs clockwise in world xy: [a, b, b', a'] faces point into the shaft
+        a, b = Pi[i], Pi[(i + 1) % 4]
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("int_white", [(a.x, a.y, 12.15), (b.x, b.y, 12.15), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
+        mb.poly("bronze_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.15), (a.x, a.y, 13.15)])
+        mb.poly("bronze_dark", [(bo.x, bo.y, 12.7), (ao.x, ao.y, 12.7), (ao.x, ao.y, 13.15), (bo.x, bo.y, 13.15)])
+        mb.poly("bronze_dark", [(a.x, a.y, 13.15), (b.x, b.y, 13.15), (bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15)])
+    cx = Vector(uv(*c))
+    apex = (cx.x, cx.y, 13.78)
     for i in range(4):
-        a, b = P[i], P[(i + 1) % 4]
-        mb.poly("int_white", [(a.x, a.y, 11.9), (b.x, b.y, 11.9), (b.x, b.y, 12.7), (a.x, a.y, 12.7)])
-        mb.poly("metal_dark", [(a.x, a.y, 12.7), (b.x, b.y, 12.7), (b.x, b.y, 13.02), (a.x, a.y, 13.02)])
-    mb.poly("glass", [(p.x, p.y, 13.0) for p in P])
-    for i in (0, 1):
-        a, b = P[i], P[i + 2]
-        t = (b - a).normalized()
-        n = Vector((-t.y, t.x))
-        mb.box("metal_dark", a - n * 0.03, t, n, (b - a).length, 0.06, 12.96, 13.04)
+        ao, bo = Po[i], Po[(i + 1) % 4]
+        mb.poly("glass", [(bo.x, bo.y, 13.15), (ao.x, ao.y, 13.15), apex])
+        m = (ao + bo) / 2
+        for q in (ao, m):  # hip and mid rafters
+            bar(mb, "bronze_dark", (q.x, q.y, 13.18), (apex[0], apex[1], apex[2] + 0.02), 0.06, 0.06)

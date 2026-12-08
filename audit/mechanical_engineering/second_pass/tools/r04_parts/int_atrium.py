@@ -3,7 +3,7 @@
 # model envelope (the atrium/east-wing party line at v 39.45-39.8 comes from the exterior).
 LOW2 = [(0, 5.5), (-3.76, 5.5), (-3.76, 14.30), (-16.53, 14.30), (-3.4, 27.43), (9.2, 27.43), (9.2, 32.31),
         (5.34, 36.17), (6.825, 37.655), (5.03, 39.45), (26.8, 39.45), (26.8, 19.55), (0, 19.55)]   # void B notch
-COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (-2.3, 26.9), (9.55, 27.1), (9.55, 32.3)]
+COLS = [(-11.2, 18.95), (-1.55, 18.95), (-1.55, 23.05), (9.55, 27.1), (9.55, 32.3)]  # r04: no column at (-2.3, 26.9)
 CLOCK_GF = (33.1, -1.5)   # p14 'Clock' at the apex landing (GF frame), dial facing down the atrium (-a)
 
 
@@ -44,10 +44,14 @@ def build_atrium(mb):
     F = BAR
     low, low2 = uvp(LOW), uvp(LOW2)
     va, vb = uvp(VOID_A), uvp(VOID_B)
-    sky = [sky_poly(c, SKY_R) for c in skylights()]
+    cof = sky_coffer()
     slab(mb, low, [], 0.15, 0.15, "terrazzo", None, "int_white")
-    slab(mb, low2, [va], 7.9, 0.6, "carpet", "ceil_bar", "int_white")
-    slab(mb, low, sky, 11.9, 0.0, None, "ceil_bar")
+    slab(mb, low2, [va], 7.9, 0.6, "carpet", "ceil_g3", "int_white")
+    slab(mb, low, [cof], 11.9, 0.0, None, "ceil_g3")   # r04: tile grid on the courtyard axis (I25, ANSWER 9)
+    for i in range(4):  # coffer sides 11.9-12.15 (rect runs clockwise in world xy: faces point into the recess)
+        p, q = Vector(cof[i]), Vector(cof[(i + 1) % 4])
+        mb.poly("int_white", [(p.x, p.y, 11.9), (q.x, q.y, 11.9), (q.x, q.y, 12.15), (p.x, p.y, 12.15)])
+    slab(mb, cof, sky_shafts(), 12.15, 0.0, None, "int_white")
     for c in COLS:
         cyl(mb, "column", uv(*c), 0.33, 0.15, 11.9)
     for P in (VOID_A, VOID_B):
@@ -111,7 +115,7 @@ def build_atrium(mb):
     lights(mb, F, 21.0, 25.5, 22.6, 39.2, z1, sa=1.6, sb=3.0)
     ex2 = cx + [uvp(rect(-0.2, 19.55, 26.8, 25.4)), uvp(rect(10.45, 27.35, 26.8, 33.3)),
                 uvp(rect(16.25, 33.1, 26.8, 39.45)), va, vb]
-    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2 + sky, 3.0, 3.0)
+    plights(mb, F, -16.0, 5.5, 26.8, 39.45, z1, low2, ex2 + [cof], 3.0, 3.0)
     # ---- party walls: atrium / east wing (floor-1 lab door; floor-2 corridor u 21.0-22.6 continues north)
     pwall(mb, F, 5.03, 39.625, 26.8, 39.625, 0.0, 13.3, th=0.35, mat="int_wall_gw",
           holes=[(5.4, 6.8, 0.15, 2.5), (21.15, 22.45, 7.9, 10.1)])
