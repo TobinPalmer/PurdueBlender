@@ -1,0 +1,56 @@
+{
+  "module_id": "lib_materials",
+  "revision": "r01",
+  "asset_path": "modular/site/libraries/campus_materials_library.blend",
+  "asset_sha256": "49632f151476f4c6d2c52400082a1efed029a79879b4cb0577412f93847aa1e0",
+  "builder_script_sha256": "a58c20d358f0b142b2280b45b30e1c7345b85e3055360b5cb6c555f984fa9add",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T16:28:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_and_purdue_palette_fidelity": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "All 34 requested Purdue campus materials plus 3 bonus Third Street Promenade branding decals (37 total) faithfully capture West Lafayette asphalt, 5x5 ft (1.524 m) sawcut broom concrete, herringbone/Flemish/soldier red clay pavers, warm variegated dressed and split-face Indiana Bedford limestone, lush Midwest bluegrass turf, 5-yard (4.572 m) striped athletic turf, and muddy-olive-teal Wabash River water."
+    },
+    "hardscape_roadway_and_masonry_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Zero plastic shine across all concrete, asphalt, brick, and stone shaders (linked roughness maps 0.74-0.96, specular 0.25-0.36). Weathered asphalt shows realistic aggregate and subtle tar-sealed cracks; 3 brick bonds use packed 2K seamless CC0 PBR sets with crisp mortar relief; split-face limestone exhibits authentic horizontal coursing on vertical seatwall/pier faces in the diorama."
+    },
+    "turf_soil_and_water_calibration": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Mat_Turf_Midwest_Lush decisively resolves the desaturated brown turf flagged in the v1 Engineering Mall audit with natural multi-scale bluegrass green and micro-blade bump; athletic striping, dark hardwood mulch, damp bioswale soil, river stone gravel, riprap, and Fresnel IOR 1.333 Wabash River water with flow ripples are all convincingly calibrated."
+    },
+    "metals_fixture_finishes_and_branding": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Crisp packed 2K Third Street Promenade decals (Motion P, Boilermaker Special, Bell Tower, Every Giant Leap) plus realistic Purdue black cast iron, crystalline spangled galvanized steel, Corten weathering steel, aged bronze plaque, teak bench slats, and refractive bus-shelter glass."
+    },
+    "object_space_scaling_packaging_and_asset_browser": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "37/37 materials marked as Blender 5.3 Asset Browser assets; 13/13 images packed (0 unpacked/missing); 37/37 wire TEX_COORD Object space for seamless cross-precinct tiling (with UV layout + Object micro-relief on the 4 Third St decals); 37/37 carry full custom metadata (coordinate_space, meter_scale, category, provenance, license, roughness_range); verify_site_module.py passes 7/7 gates with 0 errors and 0 warnings."
+    },
+    "whole_library_photorealism_and_lighting_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Verified across neutral daylight and golden-hour raking sun 37-material swatch boards, hardscape/masonry/turf/water close-ups, and daylight + golden-hour Purdue campus mini-dioramas. Every shader holds up seamlessly across flat tiles, curved spheres, and realistic multi-material campus assemblies."
+    }
+  },
+  "findings": [
+    "No defects found. All 37 PBR materials verified directly in Blender 5.3 headless and visually inspected across 5 daylight and golden-hour proof renders."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "all_assets_marked_browser": true,
+    "all_images_packed_zero_missing": true,
+    "object_space_meter_scaling": true,
+    "zero_plastic_or_muddy_turf": true
+  },
+  "accepted": true
+}
