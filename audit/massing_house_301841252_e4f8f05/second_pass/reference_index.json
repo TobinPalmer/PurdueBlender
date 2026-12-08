@@ -1,0 +1,469 @@
+{
+  "building_id": "massing_house_301841252_e4f8f05",
+  "building_name": "Pi Kappa Alpha (Pike) -- Beta Phi Chapter (SOPKA)",
+  "address": "629 N. University Street, West Lafayette, IN 47906",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7)",
+  "local_frame": "Campus world coordinates directly (kind = massing, placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above adopted reference base grade Z0 = 190.705 m NAVD88 / 625.67 ftUS at the East N. University Street sidewalk). SW corner of W. Stadium Avenue (North) and N. University Street (East); across from Neil Armstrong Hall (ARMS, NE), Lambert Fieldhouse (LAMB, N), and Student Health Center (PUSH, SE); Alpha Gamma Rho (607 University St) to South; private asphalt parking lot and Sigma Phi Epsilon (690 Waldron St) to West.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2013 & 2023-02-11 3-Inch Leaf-Off Orthophotos with Purdue GIS FID 790 Ring & 1 m Campus-XY Rulers",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "secondary_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS orthophotography)",
+      "retrieved": "2026-12-08",
+      "capture_date": "Spring 2013 leaf-off (left) & 2023-02-11 leaf-off (right; 3-inch / 0.0762 m native resolution)",
+      "faces": [
+        "Roof (stepped 5:12 side-gable slopes, central 4-column portico cross-gable, 2013 masonry chimney vs 2023 cylindrical metal boiler flue)",
+        "West rear elevation E10 (all 13 bays W01-W13 exposed in 2013 West-lean off-nadir strip)",
+        "South gable elevation E09 (exposed in 2023 South-lean off-nadir strip)",
+        "East front plaza & steps (2013 PKA brick inlay vs 2023 brushed concrete plaza)",
+        "North fenced HVAC/condenser enclosure against E11"
+      ],
+      "viewpoint": {
+        "type": "orthophoto_pair_with_campus_xy_rulers",
+        "approx_campus_xyz_m": [
+          -279.0,
+          403.6,
+          600.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s01_igio_2013_2023_ortho_1m_rulers.jpg",
+      "size_px": [
+        1600,
+        1194
+      ],
+      "bytes": 298068,
+      "sha256": "349cdcae45d56fc63c5c5f1f9fc833ad1033cdb958913c33bdd3320dc6a0b7fe"
+    },
+    {
+      "id": "S02",
+      "title": "Indiana GIO Multi-Year Orthophoto Evolution (2005, 2013, 2018, 2023) & 180 m Stadium/University Context",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS orthophotography)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2005, 2013, 2018, and 2023-02-11",
+      "faces": [
+        "Roof re-shingling & chimney-to-metal-flue transition (2005/2013 silver-gray 3-tab -> 2018 dark slate -> 2023 weathered charcoal + round metal flue)",
+        "East front plaza replacement (between 2018 and Oct 2022)",
+        "180 m site context (W. Stadium Ave, N. University St, ARMS, LAMB, PUSH, AGR, SOSFE, West parking lot)"
+      ],
+      "viewpoint": {
+        "type": "orthophoto_multiyear_context",
+        "approx_campus_xyz_m": [
+          -279.0,
+          403.6,
+          600.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s02_igio_multiyear_2005_2023_context.jpg",
+      "size_px": [
+        1600,
+        840
+      ],
+      "bytes": 250726,
+      "sha256": "ea4715761a7242081efb14971461864f51dbdae728d4c94ff50c88b351a1fa69"
+    },
+    {
+      "id": "S03",
+      "title": "USGS / Indiana Statewide 2018 3DEP QL2 LiDAR Point Cloud (in2018_29951885_12.copc.laz) Plan, Cross-Sections & Fitted 5:12 Planes",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-04-20 (LAS header 2018-10-19; EPSG:2966 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "faces": [
+        "All main gable roof slopes (22.52-22.76 deg = exact 5:12 pitch, RMSE 0.023-0.027 m)",
+        "Stepped ridge profile (outer wings Z=12.63 m, central 24.02 m block Z=12.89 m, portico peak Z~11.6 m)",
+        "East/West/North/South bare-earth grades (Z0 = 190.705 m NAVD88 at East sidewalk, front plaza +0.42 m, West lot +0.62 m, South +0.96 m, North -0.04 m)",
+        "North HVAC enclosure & West basement service stair envelope"
+      ],
+      "viewpoint": {
+        "type": "airborne_lidar",
+        "approx_campus_xyz_m": [
+          -279.0,
+          403.6,
+          1200.0
+        ],
+        "heading_deg": null,
+        "height_m": 1200.0
+      },
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301841252_e4f8f05/refs/pike_lidar_2018_crop.npz",
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s03_lidar_3dep_2018_planes_and_sections.jpg",
+      "size_px": [
+        1560,
+        960
+      ],
+      "bytes": 439793,
+      "sha256": "a8ad5f7f9c390910c171a022aea6d5beab4cf5ccbd715c188f73b8353461ac61"
+    },
+    {
+      "id": "S04",
+      "title": "Beta Phi Chapter Official Full-Width East Elevation Photograph (Unscaled 3648x2736 Source)",
+      "url": "https://pikapurdue.org/wp-content/uploads/2023/09/Chapter-House.jpg",
+      "context_url": "https://pikapurdue.org/photo-gallery/completed-chapter-house-renovations/",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha at Purdue University",
+      "author": "Beta Phi Chapter / Pi Kappa Alpha",
+      "license": "Public chapter website gallery photograph; downscaled research snapshot (3648x2736 raw cached; prior 2560x1920 snapshot in audit/.../sources/pike_chapter_house_2023.jpg)",
+      "retrieved": "2026-12-08",
+      "capture_date": "Pre-2018 (c. 2010-2014 autumn; uploaded to WordPress 2023-09-22; shows pre-2018 light-gray shingles & PKA inlaid plaza, while structural brickwork, 11-bay fenestration, shutters, portico, crest & downspouts are unchanged)",
+      "faces": [
+        "East front elevation E00-E08 (11 shuttered bays E01-E11 across 3 stepped brick planes, graduated F1/F2/F3 window heights)",
+        "Central 4-column Tuscan portico, horizontal-siding pediment, vertical-grooved 'PI KAPPA ALPHA' frieze, PKA badge crest, brass PKA letters, Greek Revival door portal",
+        "Boxed white eaves, vertical-grooved brick-top frieze, and white square collector-head downspouts"
+      ],
+      "viewpoint": {
+        "type": "ground_photo",
+        "approx_campus_xyz_m": [
+          -243.0,
+          396.5,
+          1.65
+        ],
+        "heading_deg": 284.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s04_chapter_east_elevation_hero_full.jpg",
+      "size_px": [
+        1600,
+        1200
+      ],
+      "bytes": 458397,
+      "sha256": "0bbccbf3cb1e5a7d6e985b382481fa25e9b17b138f212afb66b339d685a9c86d"
+    },
+    {
+      "id": "S05",
+      "title": "1:1 Native-Pixel Metrology Plate of East Elevation (Portico, Graduated F1/F2/F3 Brick-Course Ruler & Wing Step-Backs)",
+      "url": "https://pikapurdue.org/wp-content/uploads/2023/09/Chapter-House.jpg",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha (derived 1:1 native-pixel calibration plate)",
+      "author": "Beta Phi Chapter (annotated metrology crops by research agent)",
+      "license": "Derived research diagnostic from S04",
+      "retrieved": "2026-12-08",
+      "capture_date": "Derived 2026-12-08 from pre-2018 3648x2736 source",
+      "faces": [
+        "Portico columns, limestone/brick pedestals, Tuscan bases & capitals, crest & entrance portal",
+        "Bay E08-E09 vertical Z ruler (F1 full-height shuttered bay + wood spandrel apron Z=0.78..3.69 m, F2 sash Z=5.16..6.97 m, F3 sash Z=8.18..9.51 m)",
+        "North step-back E01 & Bays E10-E11; South recessed wing E08 Bays E01-E02 behind SE tree"
+      ],
+      "viewpoint": {
+        "type": "derived_calibration_plate",
+        "approx_campus_xyz_m": [
+          -243.0,
+          396.5,
+          1.65
+        ],
+        "heading_deg": 284.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s05_east_elevation_1to1_metrology_plate.jpg",
+      "size_px": [
+        1600,
+        1080
+      ],
+      "bytes": 433761,
+      "sha256": "cd9470afe2c104b60b0c946e8a31cc309993f43e425c87e89ddc470c3a669895"
+    },
+    {
+      "id": "S06",
+      "title": "2012 Beta Phi Capital Campaign Leaf-Off Winter East/SE Photograph (Campaign-Announcement.pdf, p. 1)",
+      "url": "https://pikapurdue.org/wp-content/uploads/2023/09/Campaign-Announcement.pdf",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha ('Honoring Our Legacy, Securing Our Future', Feb 9, 2012)",
+      "author": "Beta Phi Chapter / Pennington & Company",
+      "license": "Public chapter capital campaign brochure; extracted research snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2011 (published February 9, 2012; also documents boiler/sprinkler/electrical overhaul explaining post-2018 boiler flue replacement)",
+      "faces": [
+        "Leaf-off winter view exposing South intermediate & recessed bays behind deciduous tree branches",
+        "Portico South entablature return, flat white ceiling soffit & column capitals",
+        "East central bays E02-E09 and North wing E00 in winter daylight"
+      ],
+      "viewpoint": {
+        "type": "ground_photo_oblique",
+        "approx_campus_xyz_m": [
+          -258.5,
+          392.0,
+          1.55
+        ],
+        "heading_deg": 312.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s06_campaign_2012_se_upward_oblique.jpg",
+      "size_px": [
+        1289,
+        698
+      ],
+      "bytes": 243718,
+      "sha256": "289d894e9c4ed0709d8017380bc3c468bf640441e1c388f2d88676b0428b6fa8"
+    },
+    {
+      "id": "S07",
+      "title": "2016 Alumni Reunion Acute Porch-Level North Oblique Photograph (Pike-2016-Reunion-168-scaled.jpg)",
+      "url": "https://pikapurdue.org/wp-content/uploads/2023/09/Pike-2016-Reunion-168-scaled.jpg",
+      "context_url": "https://pikapurdue.org/photo-gallery/2016-reunion/",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha",
+      "author": "Beta Phi Chapter",
+      "license": "Public chapter reunion gallery photograph; downscaled research snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "Autumn 2016",
+      "faces": [
+        "North-facing brick step-back return wall E01 (1.237 m solid red brick, zero windows, collector-head downspout)",
+        "East intermediate bays E08-E09 and North outer bays E10-E11",
+        "NE corner V00 white downspout and Greek Revival boxed white cornice return onto North gable E11",
+        "Inside view of portico porch steps and open front doorway sidelight"
+      ],
+      "viewpoint": {
+        "type": "ground_photo_porch_oblique",
+        "approx_campus_xyz_m": [
+          -269.5,
+          402.0,
+          1.75
+        ],
+        "heading_deg": 338.0,
+        "height_m": 1.75
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s07_reunion_2016_porch_north_oblique.jpg",
+      "size_px": [
+        1024,
+        768
+      ],
+      "bytes": 127581,
+      "sha256": "47597aa5fc725b5bda693cad2ba80be9ccf7fb3f966208cc67100b8821bf7dee"
+    },
+    {
+      "id": "S08",
+      "title": "October 15, 2022 Beta Phi Centennial Reunion Broad East Plaza & Central Block Photograph (Group-photo-scaled.jpg)",
+      "url": "https://pikapurdue.org/wp-content/uploads/2024/06/Group-photo-scaled.jpg",
+      "context_url": "https://pikapurdue.org/photo-gallery/2021-2024-miscellaneous/",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha",
+      "author": "Beta Phi Chapter",
+      "license": "Public chapter gallery photograph; downscaled research snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "2022-10-15 (dated by Centennial banner: '100th Anniversary - October 15th, 2022')",
+      "faces": [
+        "Current poured light-gray brushed concrete front plaza & full-width 2-riser street steps + 2-riser porch steps",
+        "East central 24.02 m flush brick block (all 7 bays E03-E09, F1 & F2)",
+        "Updated '629' black serif numerals in door pediment, brass PKA letters, badge crest, and horizontal white window blinds"
+      ],
+      "viewpoint": {
+        "type": "ground_photo",
+        "approx_campus_xyz_m": [
+          -257.0,
+          403.6,
+          1.65
+        ],
+        "heading_deg": 270.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s08_centennial_2022_east_plaza_and_steps.jpg",
+      "size_px": [
+        1600,
+        1068
+      ],
+      "bytes": 410545,
+      "sha256": "f30d47c1fa86418d4bbe1bc6a587695977e09c6d7047ae2d0f7bad84594c019e"
+    },
+    {
+      "id": "S09",
+      "title": "2023-2024 Main Entrance Portal Close-Ups (PKA-PU.jpg & Toy-Drive.jpg) & Multi-View Calibrated Material Palette",
+      "url": "https://pikapurdue.org/wp-content/uploads/2023/09/PKA-PU.jpg",
+      "secondary_url": "https://pikapurdue.org/wp-content/uploads/2024/06/PKA-PU-S24-Toy-Drive.jpg",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha",
+      "author": "Beta Phi Chapter",
+      "license": "Public chapter gallery photographs + calibrated PBR swatch table",
+      "retrieved": "2026-12-08",
+      "capture_date": "2023-2024 (direct sunlight vs neutral overcast comparison)",
+      "faces": [
+        "Central Greek Revival entrance portal (4-flute pilasters, molded entablature, '629' pediment, recessed paneled jambs, sidelights with blinds, 6-panel door, black hexagonal coach lanterns)",
+        "Attic/Tuscan double-torus column base, 3-course brick collar & chamfered limestone pedestal",
+        "Stretcher-bond wire-cut red-brown brickwork, recessed buff mortar, limestone slip sills, white 2-panel F1 wood spandrel aprons & louvered shutters"
+      ],
+      "viewpoint": {
+        "type": "ground_photo_closeup_pair",
+        "approx_campus_xyz_m": [
+          -266.0,
+          403.6,
+          1.6
+        ],
+        "heading_deg": 270.0,
+        "height_m": 1.6
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s09_portal_2024_closeup_and_materials.jpg",
+      "size_px": [
+        1600,
+        1060
+      ],
+      "bytes": 324744,
+      "sha256": "32d40f621ee8d3487711bee5cb45d6788af5917035b72c247dc44a538143e470"
+    },
+    {
+      "id": "S10",
+      "title": "Calibrated 3-Inch IGIO Off-Nadir Facade Strips: West 13-Bay Rear Elevation (2013), South Gable (2023) & North Gable/HVAC Yard (2018/2023)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage",
+      "secondary_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO (calibrated campus-Y facade strips by research agent)",
+      "license": "Public domain",
+      "retrieved": "2026-12-08",
+      "capture_date": "Spring 2013, Spring 2018, and 2023-02-11",
+      "faces": [
+        "West rear elevation E10 (all 13 bays W01-W13, unshuttered white sash, half-story Stair #2 landing windows at W07, fireplace chimney breast, 3 downspouts, Kitchen basement stair)",
+        "South gable elevation E09 (full-height red brick to 5:12 peak, white raking fascia, ~1.6 m white Greek Revival cornice returns, attic louver, zero F2/F3 windows)",
+        "North gable elevation E11 (triangular gable shadow proving identical 5:12 gable, plus fenced North HVAC condenser enclosure)"
+      ],
+      "viewpoint": {
+        "type": "offnadir_aerial_facade_strips",
+        "approx_campus_xyz_m": [
+          -345.0,
+          403.6,
+          600.0
+        ],
+        "heading_deg": 90.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s10_west_south_north_offnadir_elevation_strips.jpg",
+      "size_px": [
+        1560,
+        1180
+      ],
+      "bytes": 240533,
+      "sha256": "695b96c666994d8cfe4cfdfa99ad02a671e5acdd851bccfcaffc82c94bdaa47d"
+    },
+    {
+      "id": "S11",
+      "title": "Original 1964 Architectural Floor Plans (First Floor, Second Floor & Basement) -- The Shield and Diamond, March 1965, p. 5",
+      "url": "https://www.pikearchive.org/wp-content/uploads/2017/11/PKA_SD_1965_MAR.pdf",
+      "provider": "Pi Kappa Alpha Fraternity Archive (The Shield and Diamond, Vol. 78, No. 3, March 1965, p. 5)",
+      "author": "Pi Kappa Alpha Fraternity (extracted from first-pass cached PDF pike_sheaf_and_diamond_1965.pdf)",
+      "license": "Published archival fraternity magazine record; research plate",
+      "retrieved": "2026-12-08",
+      "capture_date": "1964 architectural plans (published March 1965)",
+      "faces": [
+        "All four exterior wall opening layouts across Basement, First Floor, and typical Upper Floors (F2/F3)",
+        "East front 11 bays + 4 portico columns + stepped wall geometry",
+        "West rear 13 bays + Stair #2 rear entry + Living Room exterior fireplace chimney breast + Basement Kitchen & Stair #2 exterior areaway stairs",
+        "South (E09) & North (E11) centered F1 corridor exit doors and windowless F2/F3 brick gable shear walls"
+      ],
+      "viewpoint": {
+        "type": "architectural_floor_plans",
+        "approx_campus_xyz_m": [
+          -279.0,
+          403.6,
+          50.0
+        ],
+        "heading_deg": 0.0,
+        "height_m": 50.0
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s11_shield_diamond_1965_floor_plans_all_levels.jpg",
+      "size_px": [
+        1520,
+        1460
+      ],
+      "bytes": 294619,
+      "sha256": "75d3267d12b87c3ef0c2fa4a3b3d723c36b6de799a422813325a2b804482ff82"
+    },
+    {
+      "id": "S12",
+      "title": "September 1964 Unobstructed Completion Photograph (Shield & Diamond Mar 1965, p. 4) & Architect's East/North Perspective Drawing (Purdue e-Archives pbuildings/1008)",
+      "url": "https://www.pikearchive.org/wp-content/uploads/2017/11/PKA_SD_1965_MAR.pdf",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1008",
+      "provider": "Pi Kappa Alpha Archive & Purdue University Libraries, Archives and Special Collections",
+      "author": "Pi Kappa Alpha / Purdue University Archives",
+      "license": "Archival educational/research snapshot (Courtesy Purdue University Libraries, ark:/34231/c67m06h2)",
+      "retrieved": "2026-12-08",
+      "capture_date": "1963-1964 (occupied September 1964)",
+      "faces": [
+        "Unobstructed 1964 view of South recessed wing E08 (Bays E01-E02), South step-forward wall E07, and triangular roof step return",
+        "Original 1964 pediment roundel louver & brick chimney (later replaced by horizontal siding, 'PI KAPPA ALPHA' frieze text & round metal boiler flue)",
+        "North gable elevation E11 showing gable profile and F1 hooded North corridor exit door"
+      ],
+      "viewpoint": {
+        "type": "archival_photo_and_perspective",
+        "approx_campus_xyz_m": [
+          -242.0,
+          388.0,
+          1.65
+        ],
+        "heading_deg": 295.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s12_archival_1964_completion_and_drawing.jpg",
+      "size_px": [
+        1600,
+        680
+      ],
+      "bytes": 218340,
+      "sha256": "e0c83189933e275535528f427b8694af1b3549b5c3f90af08b45e4e839338df0"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue Debris Yearbook Exterior & Chapter History Records (1973, 1988, 1992, 1996)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/54376",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue Debris)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Public university digital archive; research composite",
+      "retrieved": "2026-12-08",
+      "capture_date": "1973, 1988, 1992, and 1996",
+      "faces": [
+        "East portico steps, column bases, and chapter-house continuity at 629 University St across 1973-1996",
+        "Documentation of summer 1992 first-floor and basement renovations"
+      ],
+      "viewpoint": {
+        "type": "archival_yearbook_composite",
+        "approx_campus_xyz_m": [
+          -262.0,
+          403.6,
+          1.6
+        ],
+        "heading_deg": 270.0,
+        "height_m": 1.6
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s13_debris_1973_1988_1992_1996_chronology.jpg",
+      "size_px": [
+        1520,
+        980
+      ],
+      "bytes": 218730,
+      "sha256": "10f36679f7af784d1df5b76416850a8c56dc24c21bbb2e04493c616abc630e27"
+    },
+    {
+      "id": "S14",
+      "title": "2023 Completed Chapter House Renovations Interior Gallery Overview (Brief 1.6 Interior Evidence & Window-Blind Documentation)",
+      "url": "https://pikapurdue.org/photo-gallery/completed-chapter-house-renovations/",
+      "provider": "Beta Phi Chapter of Pi Kappa Alpha",
+      "author": "Beta Phi Chapter",
+      "license": "Public chapter gallery photographs; downscaled research composite",
+      "retrieved": "2026-12-08",
+      "capture_date": "Uploaded September 2023",
+      "faces": [
+        "Interior evidence inventory (Foyer inside 629 entrance, First-Floor Trophy Hallway, Living Room fireplace, Alumni Room)",
+        "Exterior glazing backing confirmation: white horizontal Venetian blinds inside deep oak-trimmed window reveals"
+      ],
+      "viewpoint": {
+        "type": "interior_reference_composite",
+        "approx_campus_xyz_m": [
+          -278.0,
+          408.0,
+          2.2
+        ],
+        "heading_deg": null,
+        "height_m": 2.2
+      },
+      "local_path": "audit/massing_house_301841252_e4f8f05/second_pass/sources/s14_interior_evidence_2023_renovations_overview.jpg",
+      "size_px": [
+        1520,
+        1140
+      ],
+      "bytes": 306303,
+      "sha256": "a52a93324fc0defe77e8abcde3c7df4a582d9b28b9acb3c31a5dcfaa84a7ff48"
+    }
+  ]
+}

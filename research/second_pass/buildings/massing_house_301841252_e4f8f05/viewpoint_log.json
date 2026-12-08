@@ -1,0 +1,228 @@
+{
+  "building_id": "massing_house_301841252_e4f8f05",
+  "building_name": "Pi Kappa Alpha (Pike) -- Beta Phi Chapter (629 N. University Street)",
+  "coordinate_frame": "campus world coordinates directly (kind = massing, placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above East N. University Street sidewalk datum Z0 = 190.705 m NAVD88 / 625.67 ftUS)",
+  "footprint_centroid_campus_xy_m": [-279.05, 403.64],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_2023_SOUTH_LEAN",
+      "source_id": "S01",
+      "type": "orthophoto_offnadir",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [-279.0, 340.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "roof_stepped_5_12_gable_slopes_and_portico_pediment",
+        "west_roof_cylindrical_metal_boiler_flue",
+        "south_gable_elevation_E09_brick_peak_and_white_cornice_returns",
+        "east_brushed_concrete_front_plaza_and_steps",
+        "north_fenced_hvac_enclosure"
+      ],
+      "limitations": "3-inch (0.0762 m/px) leaf-off orthophoto with slight south-to-north camera lean; resolves current weathered-charcoal shingles, cylindrical metal flue, South brick gable & white cornice returns, and replaced concrete front plaza, not fine ground-door molding."
+    },
+    {
+      "view_id": "V02_ORTHO_IGIO_2013_WEST_LEAN",
+      "source_id": "S01",
+      "type": "orthophoto_offnadir",
+      "capture_date": "2013-04",
+      "approx_campus_xyz_m": [-355.0, 403.6, 600.0],
+      "compass_bearing_deg": 90.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "west_rear_elevation_E10_all_13_bays_W01_to_W13",
+        "west_stair_2_half_story_landing_windows_W07",
+        "west_exterior_fireplace_chimney_breast_and_pre2018_roof_chimney",
+        "west_3_downspouts",
+        "roof_stepped_side_gable_geometry"
+      ],
+      "limitations": "3-inch leaf-off orthophoto with west-to-east camera lean; exposes all 13 West bays, half-story Stair #2 landing windows, and chimney breast, while pre-2018 silver-gray shingles, upper brick chimney, and PKA inlaid front apron are historical (superseded by V01 and V07)."
+    },
+    {
+      "view_id": "V03_LIDAR_3DEP_2018",
+      "source_id": "S03",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [-279.0, 403.6, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "roof_4_main_5_12_slopes_22_6_deg",
+        "stepped_ridge_12_63m_outer_vs_12_89m_central",
+        "east_portico_pediment_roof",
+        "perimeter_street_plaza_parking_and_lawn_grades",
+        "north_hvac_yard_and_west_kitchen_stair_envelope"
+      ],
+      "limitations": "QL2 airborne point cloud (2,504 roof returns); fits all 4 main 5:12 roof slopes to 0.023-0.027 m RMSE with 7 mm ridge closure after +0.69 m X registration alignment to FID 790; records pre-demolition 2018 brick chimney (Z=13.66 m) and does not resolve wall openings."
+    },
+    {
+      "view_id": "V04_EAST_PRINCIPAL_HERO_FULL",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "c. 2010-2014",
+      "approx_campus_xyz_m": [-243.0, 396.5, 1.65],
+      "compass_bearing_deg": 284.0,
+      "blender_camera_estimate": {
+        "image_size": [1600, 1200],
+        "location_xyz_m": [-243.0, 396.5, 1.65],
+        "rotation_euler_xyz_deg": [93.5, 0.0, 76.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 35.0
+      },
+      "faces_covered": [
+        "east_elevation_E00_to_E08_all_11_bays",
+        "graduated_F1_2_91m_F2_1_81m_F3_1_33m_shuttered_windows",
+        "central_4_column_tuscan_portico_and_PI_KAPPA_ALPHA_pediment",
+        "central_portal_brass_PKA_and_badge_crest",
+        "white_frieze_boxed_eaves_and_collector_head_downspouts"
+      ],
+      "limitations": "Autumn foliage on SE deciduous tree partially screens F2/F3 of Bays E01-E02 (resolved by V05 winter leaf-off view and V10 1964 unobstructed view); shows pre-2018 light-gray roof shingles and PKA brick-inlaid plaza."
+    },
+    {
+      "view_id": "V05_SE_WINTER_LEAFOFF_OBLIQUE_2012",
+      "source_id": "S06",
+      "type": "ground_photo",
+      "capture_date": "c. 2011",
+      "approx_campus_xyz_m": [-258.5, 392.0, 1.55],
+      "compass_bearing_deg": 312.0,
+      "blender_camera_estimate": {
+        "image_size": [1289, 698],
+        "location_xyz_m": [-258.5, 392.0, 1.55],
+        "rotation_euler_xyz_deg": [98.0, 0.0, 48.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0
+      },
+      "faces_covered": [
+        "east_south_wing_E08_bay_E02_and_step_E07_through_bare_winter_branches",
+        "portico_south_entablature_side_return_and_flat_white_soffit",
+        "tuscan_column_capitals_abaci_and_taper",
+        "east_bays_E03_to_E11"
+      ],
+      "limitations": "Cropped at extreme North and South ends; pre-2018 roof shingles and plaza apron."
+    },
+    {
+      "view_id": "V06_INSIDE_PORTICO_NORTH_OBLIQUE_2016",
+      "source_id": "S07",
+      "type": "ground_photo",
+      "capture_date": "2016-10",
+      "approx_campus_xyz_m": [-269.5, 402.0, 1.75],
+      "compass_bearing_deg": 338.0,
+      "blender_camera_estimate": {
+        "image_size": [1024, 768],
+        "location_xyz_m": [-269.5, 402.0, 1.75],
+        "rotation_euler_xyz_deg": [94.0, 0.0, 22.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0
+      },
+      "faces_covered": [
+        "north_step_back_return_wall_E01_unobstructed_solid_brick",
+        "east_intermediate_bays_E08_E09_and_north_wing_bays_E10_E11",
+        "ne_corner_V00_blank_stair_pier_downspout_and_greek_revival_cornice_return_onto_E11",
+        "portico_porch_steps_and_open_entry_sidelight"
+      ],
+      "limitations": "Three alumni in foreground partially overlap lower column shafts C2/C3 while leaving the entire North step-back E01 and NE corner V00 completely clear."
+    },
+    {
+      "view_id": "V07_CENTENNIAL_BROAD_EAST_PLAZA_2022",
+      "source_id": "S08",
+      "type": "ground_photo",
+      "capture_date": "2022-10-15",
+      "approx_campus_xyz_m": [-257.0, 403.6, 1.65],
+      "compass_bearing_deg": 270.0,
+      "blender_camera_estimate": {
+        "image_size": [1600, 1068],
+        "location_xyz_m": [-257.0, 403.6, 1.65],
+        "rotation_euler_xyz_deg": [92.0, 0.0, 90.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 32.0
+      },
+      "faces_covered": [
+        "current_brushed_concrete_front_plaza_and_2_street_steps_plus_2_porch_steps",
+        "east_central_24_02m_block_all_7_bays_E03_to_E09",
+        "current_629_door_pediment_brass_PKA_and_badge_crest",
+        "clear_glazing_over_white_horizontal_venetian_blinds"
+      ],
+      "limitations": "Framed below F3 sills (resolved by V04 and V05); temporary Oct 15, 2022 Centennial vinyl banner hangs between C2 and C3 (do not model temporary banner) and group stands on porch steps."
+    },
+    {
+      "view_id": "V08_PORTAL_SUNLIT_CLOSEUP_2024",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "2024-04",
+      "approx_campus_xyz_m": [-265.5, 403.6, 1.60],
+      "compass_bearing_deg": 270.0,
+      "blender_camera_estimate": {
+        "image_size": [1080, 676],
+        "location_xyz_m": [-265.5, 403.6, 1.60],
+        "rotation_euler_xyz_deg": [94.0, 0.0, 90.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0
+      },
+      "faces_covered": [
+        "central_629_greek_revival_portal_and_brass_PKA_letters",
+        "f1_bays_E05_and_E07_sash_wood_aprons_and_shutters",
+        "sunlit_stretcher_bond_red_brown_brick_and_recessed_buff_mortar"
+      ],
+      "limitations": "Tight close-up of F1 portico center; students stand in front of lower door panels (resolved by V04 closed door)."
+    },
+    {
+      "view_id": "V09_PORTAL_OVERCAST_DETAIL_2024",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "2024-03",
+      "approx_campus_xyz_m": [-268.8, 403.6, 1.55],
+      "compass_bearing_deg": 270.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "4_flute_greek_revival_pilasters_and_629_pediment_molding",
+        "recessed_paneled_jamb_reveals_and_sidelight_blinds",
+        "attic_tuscan_double_torus_column_base"
+      ],
+      "limitations": "Tight close-up of portal header, pilasters, and column base under neutral overcast daylight."
+    },
+    {
+      "view_id": "V10_ARCHIVAL_COMPLETION_UNOBSTRUCTED_1964",
+      "source_id": "S12",
+      "type": "archival_photo",
+      "capture_date": "1964-09",
+      "approx_campus_xyz_m": [-242.0, 388.0, 1.65],
+      "compass_bearing_deg": 295.0,
+      "focal_mm_35mm_equiv": 40.0,
+      "faces_covered": [
+        "east_south_recessed_wing_E08_bays_E01_E02_and_SE_pier_unobstructed",
+        "south_step_forward_wall_E07_and_white_triangular_roof_step_return",
+        "entire_11_bay_east_facade_and_original_1964_pediment_roundel"
+      ],
+      "limitations": "Monochrome 1964 halftone photograph; shows original pediment circular louver and West brick chimney prior to post-1964 frieze lettering and post-2018 boiler flue conversion."
+    },
+    {
+      "view_id": "V11_ARCHITECT_PERSPECTIVE_NE_1964",
+      "source_id": "S12",
+      "type": "architectural_drawing",
+      "capture_date": "1963",
+      "approx_campus_xyz_m": [-240.0, 422.0, 1.70],
+      "compass_bearing_deg": 248.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "north_gable_elevation_E11_windowless_upper_brick_gable_and_F1_hooded_exit_door",
+        "east_elevation_11_bay_stepped_composition"
+      ],
+      "limitations": "Original pen-and-ink architectural perspective (Purdue Libraries pbuildings/1008); corroborates 1964 plans (V12) and modern orthos (V01) on North gable E11."
+    },
+    {
+      "view_id": "V12_ARCHITECTURAL_FLOOR_PLANS_1964",
+      "source_id": "S11",
+      "type": "architectural_plans",
+      "capture_date": "1964",
+      "approx_campus_xyz_m": [-279.0, 403.6, 50.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "all_4_exterior_elevations_window_and_door_locations_across_basement_F1_and_F2_F3",
+        "west_stair_2_rear_entry_fireplace_breast_and_kitchen_basement_stair",
+        "south_and_north_gable_centered_F1_corridor_exit_doors_and_windowless_F2_F3_walls"
+      ],
+      "limitations": "Published small-scale line plans without printed numeric dimension strings; registered piecewise-linearly to Purdue GIS FID 790 vertices with 0.25 m RMS agreement against 2013 3-inch orthophotography."
+    }
+  ]
+}
