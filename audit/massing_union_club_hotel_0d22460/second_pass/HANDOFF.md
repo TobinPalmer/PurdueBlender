@@ -150,3 +150,21 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
      pair against r02.
   5. Assemble r03 like r02 (`make_sheets.py r03 --prev r01`, because the r02 standard views are mis-framed),
      snapshot_builder r03, change_log, status, HANDOFF, git_sync. Then a fresh primary reviewer on r03.
+
+## Resumed 2026-12-08T02:20Z (coordinator UNPAUSE)
+
+- Sync at 02:21Z: exit 3 listed only my own commits (926513e3, 426a3578), already on master d288a462.
+- r03 builder fixes committed as 9f1b8c7b:
+  - partA: the canted-bay frieze cutters now run 0.03..ln-0.03.
+  - main builder: before `A.save()`, SystemExit on any 0-vertex mesh and on mesh bounds outside
+    x 235..280, y -286..-160, z -0.5..25; it also prints `NONMANIFOLD_WALLS`.
+  - build_and_render.py: `sys.stdout.reconfigure(line_buffering=True)`, tested first in an express job
+    (`cache\...\logs\expr_linebuf.log`: _io.TextIOWrapper, line_buffering False -> True).
+  - Checks: py_compile OK; static_check 535 calls / 0 problems; undef_check reports only the two known
+    `__file__` false positives.
+- 02:24Z: ONE main-lane r03 job queued (background task 2039). Logs: `cache\...\logs\job_r03.log`;
+  wrapper stdout in `cache\...\logs\job_r03.stdout.txt`. If a restart kills it, re-queue the same command
+  (see the "Paused 2026-12-08T01:24Z" entry, step 3).
+- Do not edit the repo builder sources until `snapshot_builder.py r03` has run. Edit staging copies instead.
+
+- 02:35Z: r03 job still queued (position 20 of 25), so three small evidence-backed fixes were folded into r03 before it starts: (1) porte south lettering size 0.49 -> 0.435 (shiel_ext_2024.jpg: text/lantern spacing 273/324 px = 0.84; r02 text touched the lantern bodies), (2) cross-gable copings ch 0.16 -> 0.24 (research README, NCrossBay), (3) stair-tower east peak coping ch 0.16 -> 0.22 (research README). Coping tops stay at the measured peaks (apex_for). Do not edit repo builder sources again until snapshot_builder r03 has run.

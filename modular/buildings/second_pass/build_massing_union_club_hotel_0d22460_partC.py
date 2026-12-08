@@ -110,11 +110,13 @@ def cross_gable(L, A, name, g0, g1, top, z_eave=16.3, depth_in=3.0, lv_z=16.75, 
     in a flush fw limestone frame; a cap block on the peak. g0 -> g1: wall line, outward normal on
     the right."""
     a, t, n, ln = L.frame_of(g0, g1)
-    apex = apex_for(top, z_eave, ln / 2)
+    # r03: research README (marr01_nblock_e.jpg, NCrossBay) gives 0.24 m sloped limestone copings
+    apex = apex_for(top, z_eave, ln / 2, ch=0.24)
     mid = a + t * (ln / 2)
     L.gable_roof(A, name, (mid.x - n.x * 0.15, mid.y - n.y * 0.15),
                  (mid.x - n.x * depth_in, mid.y - n.y * depth_in), ln / 2, z_eave, apex - 0.12, ov_side=0.08)
-    L.gable_wall(A, name, g0, g1, z_eave - 0.3, z_eave, apex, thick=0.4, mat='brick55', kneeler=False)
+    L.gable_wall(A, name, g0, g1, z_eave - 0.3, z_eave, apex, thick=0.4, mat='brick55', kneeler=False,
+                 ch=0.24)
     uc = ln / 2
     lv = bmesh.new()
     L._box(lv, a, t, n, uc - lv_w / 2, uc + lv_w / 2, lv_z, lv_z + lv_h, -0.06, 0.01)
@@ -183,8 +185,9 @@ def build(A, L):
     W.build()
     K.flat_roof(A, 'StairTower', sp, 20.44, parapet=0.56, coping=0.25, thick=0.3)
     # central stone-coped east peak (1.90 wide, springing at the 21.0 parapet line, coping top 21.55)
-    L.gable_wall(A, 'StairTowerE', (17.5, 78.72), (17.5, 80.62), 20.44, 21.0, apex_for(21.55, 21.0, 0.95),
-                 thick=0.3, kneeler=False, out=0.012)
+    # r03: 0.22 m sloped stone coping (research README, stair tower east face)
+    L.gable_wall(A, 'StairTowerE', (17.5, 78.72), (17.5, 80.62), 20.44, 21.0,
+                 apex_for(21.55, 21.0, 0.95, ch=0.22), thick=0.3, kneeler=False, out=0.012, ch=0.22)
     # open membrane deck inside the parapet (research a2b4574c, REQUEST 11(e): LiDAR flat at
     # 20.29-20.49 across x 6.5-15.5, y 78.0-81.2; no machine room); a ~1 x 1 m roof-hatch curb only
     K.box(A, 'StairRoofHatch', rectp(6.0, 79.0, 7.0, 80.0), 20.44, 20.86, 'stone')
