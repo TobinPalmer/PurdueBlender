@@ -1,0 +1,59 @@
+{
+  "module_id": "precinct_third_street_promenade",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_third_street_promenade.blend",
+  "asset_sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74",
+  "builder_script_sha256": "07d883eff684d92ba9eaca8dcbcbc9f8eb9d02c66de49472a84f61f94360a59d",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T18:56:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "acceptance_threshold": 10.0,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact alignment across X[-700.0, -160.0) x Y[-130.0, 90.0) from Martin Jischke Dr through Russell St and University St to the X=-160 Centennial Mall seam. Independent Blender 5.3 per-vertex audit verified 0.0000 m boundary overshoot across all 6 static meshes, 0 OOB instances (1,278/1,278 inside bounds), and 0 building-clipping violations across 533 campus footprints (flush Z=+0.004 m concrete sub-aprons eliminate all wall-edge green slivers along Krach, Hagle, Bechtel, Lawson, PGU, Armory, Honors, and Winifred Parker)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Museum-grade recreation of Purdue's signature Third Street Student Success Corridor: continuous 22-ft smooth dark asphalt cycle track with white and Purdue Old Gold edge stripes, 11 crisp UV-mapped Purdue surface branding decals (Motion P, Boilermaker Special, Bell Tower, Every Giant Leap) on sleek medallions, flanking 12-ft sawcut concrete promenades bordered by Flemish-bond/soldier red clay brick bands, 9 architectural sunken bioretention bioswales with tiered split-face/dressed Bedford limestone seatwalls (+0.510 m) and river-stone gravel channels, flush concrete collar aprons (zero green slivers), and seamless curb/seam contact at Jischke, Russell, University, and X=-160 Centennial Mall."
+    },
+    "vegetation_realism_species_habit_and_canopy": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,146/1,146 linked multi-LOD Purdue Arboretum vegetation instances from //../libraries/campus_foliage_library.blend (155 LOD0 hero trees, 197 LOD1 canopy trees, >=1.75 m building clearance, 38 cast-iron grates on fully paved plazas, 294 turf mulch rings, 270 luminous bioswale ornamental grasses/perennials/ferns cleanly inset >=0.90 m inside outer seatwalls, 192 bed-contained shrubs with zero bare-paving orphan shrubs), paired with calibrated lush Midwest turf and 229 dark-mulch mass-planting beds."
+    },
+    "street_furniture_signage_and_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "132/132 linked Purdue street-furniture instances from //../libraries/campus_props_library.blend: 54 single/double fluted acorn lampposts, 6 LED pedestrian bollards, 19 teak/limestone and steel-slat benches, 24 Wave5/U-shape bike racks at Krach/Lawson/Bechtel/Hagle/Honors, 4 unobstructed Wayfinding Monoliths (>=4.5 m foliage clearance confirmed in 08), 4 Code Blue emergency towers (03, 07), 6 waste/recycling stations (02), and 15 vehicle-exclusion bollards framing road crossings (05, 08)."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Ultra-lean 9,697 static faces (<< 150k budget) across 6 merged meshes, 0 duplicated local materials, clean headless Blender 5.3 reopen with forward-slash //../libraries/... read logs for all 3 Wave 0 libraries, 0.0000 m static mesh boundary overshoot, and independent verify_site_module.py 7/7 PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Unmistakably reads like real Purdue West Lafayette's Third Street Promenade across top-down orthophoto, all 5 eye-level corridor/plaza vistas (Krach/Windsor, Lawson/PGU, Armory/Elliott, Hagle/Bechtel looking west, Honors/Winifred Parker), and both close-ups with zero visual defects."
+    }
+  },
+  "findings": [
+    "No defects found. First-attempt 10.0/10.0 verification on Wave 2 Tier 1 Hero Precinct #4: exact SHA-256 verified, verify_site_module.py 7/7 PASS (0 errors, 0 warnings), 0.0000 m boundary overshoot across all 6 static meshes, 0 OOB instances, 0 local duplicate materials, and flawless visual photorealism across all 8 contextual Cycles OPTIX views."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "strict_zero_boundary_overshoot": true,
+    "zero_local_duplicate_materials": true,
+    "hero_10_of_10_visual_authenticity": true
+  },
+  "accepted": true
+}
