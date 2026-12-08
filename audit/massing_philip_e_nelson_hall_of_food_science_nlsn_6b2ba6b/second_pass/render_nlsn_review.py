@@ -353,17 +353,35 @@ def render_views(rev_dir, only_list, samples, width, height):
         ("plan_01_floor1_cutaway",       (-0.5,  -0.5, 29.0),   (-0.5,  -0.5,  0.0),  35.0, 88.0, 29.0 - 3.60, 0.40),
         ("plan_02_floor2_cutaway",       (-0.5,  -0.5, 29.0),   (-0.5,  -0.5,  0.0),  35.0, 88.0, 29.0 - 8.20, 0.40),
         ("plan_03_floor3_cutaway",       (-0.5,  -0.5, 29.0),   (-0.5,  -0.5,  0.0),  35.0, 88.0, 29.0 - 12.85, 0.40),
+
+        # 10 Exact review_r01 Independent Probe Re-Checks (matching verifier-2's exact cameras!)
+        ("probe_ext_01_north_pavilion_sign_close", (-10.0,  49.0,  4.8), ( -4.0,  31.5,  6.2), 32.0, None, None, 0.00),
+        ("probe_ext_02_east_pavilion_steps_close", ( 48.0,  22.0,  4.0), ( 26.5,  14.5,  5.5), 30.0, None, None, 0.00),
+        ("probe_ext_03_se_loading_dock_louver",    ( 44.0, -45.0,  4.2), ( 20.0, -24.0,  5.0), 30.0, None, None, 0.00),
+        ("probe_ext_04_west_pavilion_sw_skirt",    (-52.0, -28.0,  4.6), (-26.0,  -8.0,  5.8), 30.0, None, None, 0.00),
+        ("probe_int_01_f1_west_hall_nw_lab",       (-23.5,  17.5,  2.1), ( -3.5,  17.5,  2.0), 22.0, None, None, 0.35),
+        ("probe_int_02_f1_elevator_south_hall",    (  4.5, -11.5,  2.1), ( -4.0,   4.5,  2.0), 22.0, None, None, 0.40),
+        ("probe_int_03_f2_atrium_overlook_gallery",(  5.0,  14.2,  6.7), ( -4.2,  26.5,  5.1), 20.0, None, None, 0.35),
+        ("probe_int_04_f2_pilot_obs_corridor",     (  5.2, -10.5,  6.7), ( -5.5, -20.5,  5.6), 22.0, None, None, 0.40),
+        ("probe_int_05_f3_west_research_lab",      (-24.2,   8.0, 11.4), (-11.0,  -9.5, 10.6), 22.0, None, None, 0.40),
+        ("probe_int_06_f3_east_research_offices",  ( 10.5,   8.0, 11.4), ( 24.5, -10.0, 10.7), 22.0, None, None, 0.40),
     ]
 
     os.makedirs(rev_dir, exist_ok=True)
     for vname, loc, tgt, lens, ortho_s, clip_s, exp in views:
         if only_list and vname not in only_list:
             continue
-        # Adjust sun direction per exterior side so EVERY facade is cleanly illuminated!
+        # Adjust sun direction & ambient strength per view (dim ambient sky on interior views so native lights dominate!)
         if scene.world and scene.world.node_tree:
+            is_int = vname.startswith("int_") or vname.startswith("probe_int_")
             for n in scene.world.node_tree.nodes:
-                if n.type == "TEX_SKY":
-                    if "north" in vname or "nw_" in vname or "ne_" in vname:
+                if n.type == "BACKGROUND":
+                    n.inputs["Strength"].default_value = 0.06 if is_int else 0.16
+                elif n.type == "TEX_SKY":
+                    if is_int:
+                        n.sun_rotation = math.radians(140.0)
+                        n.sun_elevation = math.radians(38.0)
+                    elif "north" in vname or "nw_" in vname or "ne_" in vname:
                         n.sun_rotation = math.radians(155.0)
                         n.sun_elevation = math.radians(38.0)
                     elif "south" in vname or "sw_" in vname or "se_" in vname:
