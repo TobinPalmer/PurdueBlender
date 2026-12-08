@@ -118,6 +118,29 @@ def area(name, loc, size, power, look=None):
     return o
 
 
+SP = os.path.join(OUT, "interior_render_settings.json")
+KEEP = []
+if ONLY and os.path.exists(SP):
+    _old = json.load(open(SP, encoding="utf-8"))
+    if _old.get("asset_sha256") == sha:
+        KEEP = [c for c in _old.get("cameras", []) if c["name"] not in ONLY]
+    else:
+        print("IR_WARN the old settings record is for another asset sha; its cameras are dropped", flush=True)
+
+
+def write_settings(log, complete):
+    """Rewritten after every camera, so a killed job still leaves a valid record of what it rendered."""
+    settings = {"asset": asset, "asset_sha256": sha, "engine": "CYCLES CPU", "samples": SAMPLES,
+                "denoiser": "OpenImageDenoise", "bounces": {"max": 6, "diffuse": 3, "glossy": 3, "transmission": 6},
+                "view_transform": VT,
+                "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+                "ground_z": zmin - 0.02, "run_complete": complete, "cameras": KEEP + log}
+    tmp = SP + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=1)
+    os.replace(tmp, SP)
+
+
 log = []
 for cam in cams:
     if ONLY and cam["name"] not in ONLY:
@@ -166,20 +189,12 @@ for cam in cams:
     rec = dict(cam)
     rec.update({"file": cam["name"] + ".png", "res": [rx, ry], "hidden_objects": nh})
     log.append(rec)
+    write_settings(log, False)
     for o in tmp:
         bpy.data.objects.remove(o, do_unlink=True)
     bpy.data.objects.remove(co, do_unlink=True)
     for o in objs:
         o.hide_render = orig_hide[o.name]
 
-settings = {"asset": asset, "asset_sha256": sha, "engine": "CYCLES CPU", "samples": SAMPLES, "denoiser": "OpenImageDenoise",
-            "bounces": {"max": 6, "diffuse": 3, "glossy": 3, "transmission": 6}, "view_transform": VT,
-            "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
-            "ground_z": zmin - 0.02, "cameras": log}
-sp = os.path.join(OUT, "interior_render_settings.json")
-if ONLY and os.path.exists(sp):
-    old = json.load(open(sp, encoding="utf-8"))
-    keep = [c for c in old.get("cameras", []) if c["name"] not in ONLY]
-    settings["cameras"] = keep + log
-json.dump(settings, open(sp, "w", encoding="utf-8"), indent=1)
+write_settings(log, True)
 print("IR_DONE", len(log), sha, flush=True)

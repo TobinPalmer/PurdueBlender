@@ -3,7 +3,7 @@
 python audit/second_pass_rossen_next30/tools/run_blender.py --building neil_armstrong_hall --timeout 14400 -- \
     <ABS asset.blend> [--python <ABS builder>] --python <ABS this file> -- <ABS asset.blend> <ABS rev dir> \
     [--sets check,fresh,interior,plans,matched,views] [--res N] [--samples N] [--vres N] [--vsamples N] [--views a,b]
-    [--cres N] [--csamples N]
+    [--cres N] [--csamples N] [--ionly a,b] [--monly a,b] [--ponly a,b]
 
 Sets run in the order given in --sets. Before each set the asset is re-opened from disk, so no set sees another set's
 (or a preceding builder's) in-memory state; that also makes the fresh-open check valid when this script runs right
@@ -42,7 +42,8 @@ def main():
     a = sys.argv[sys.argv.index("--") + 1:]
     asset, rev_dir = a[0], a[1]
     opt = {"--sets": "fresh,matched,interior,plans,views", "--res": "", "--samples": "", "--vres": "",
-           "--vsamples": "", "--views": "", "--cres": "800", "--csamples": "12"}
+           "--vsamples": "", "--views": "", "--cres": "800", "--csamples": "12",
+           "--ionly": "", "--monly": "", "--ponly": ""}
     for i, s in enumerate(a):
         if s in opt and i + 1 < len(a):
             opt[s] = a[i + 1]
@@ -69,7 +70,8 @@ def main():
             call(IR, [os.path.join(rev_dir, "wip", "check"), os.path.join(rev_dir, "wip", "cams_check.json"),
                       "--res", opt["--cres"], "--samples", opt["--csamples"]])
         else:
-            call(IR, [os.path.join(rev_dir, s), os.path.join(rev_dir, CAMS[s])] + q)
+            only = opt[{"interior": "--ionly", "matched": "--monly", "plans": "--ponly"}[s]]
+            call(IR, [os.path.join(rev_dir, s), os.path.join(rev_dir, CAMS[s])] + q + (["--only", only] if only else []))
     print("FINAL_PASS all sets done:", ",".join(sets), flush=True)
 
 

@@ -9,6 +9,8 @@
   {"name": "corridor_l2", "loc": [28.0, 2.7, 7.6], "look": [45.0, 2.7, 7.6], "lens": 20, "shift": [0, 0.05], "exposure": 0.5},
   {"name": "w3_office", "loc": [-49.74, -14.86, 13.55], "look": [-75.97, -24.23, 13.8], "lens": 18, "shift": [0, 0.08]},
   {"name": "east_lobby", "loc": [66.0, 1.0, 1.65], "look": [81.0, -10.0, 1.65], "lens": 18, "shift": [0, 0.2], "exposure": 0.3},
+  {"name": "tower_lobby", "loc": [74.0, -13.2, 1.65], "look": [77.0, -17.0, 2.4], "lens": 16, "shift": [0, 0.15], "exposure": 0.3},
+  {"name": "se_wing_lab", "loc": [60.64, -21.21, 1.65], "look": [68.5, -22.21, 1.5], "lens": 16, "shift": [0, 0.1], "exposure": 0.3},
   {"name": "north_glass_ext", "loc": [-58.0, 34.0, 2.5], "look": [-60.5, 16.0, 6.5], "lens": 28},
   {"name": "south_cw_ext", "loc": [-30.0, -32.0, 2.0], "look": [-34.0, -12.5, 6.5], "lens": 28},
   {"name": "section_N_w", "loc": [-50.0, -80.0, 11.0], "look": [-50.0, 0.0, 11.0], "ortho": 96, "clip_start": 78.0, "fills": [{"loc": [-50.0, -1.95, 11.0], "look": [-50.0, 10.0, 11.0], "size": [96, 24], "power": 2800}], "res": [1600, 440]},
