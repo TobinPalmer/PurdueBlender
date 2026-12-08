@@ -60,21 +60,22 @@ def configure_cycles(sc, res_x=960, res_y=680, samples=26, exposure=0.0, max_bou
     sc.view_settings.exposure = exposure
 
 
-def setup_neutral_daylight(sc, sun_strength=3.6, sky_strength=0.45):
+def setup_neutral_daylight(sc, sun_elev=42.0, sun_rot=235.0):
     w = bpy.data.worlds.new('PKP_ReviewWorld')
     w.use_nodes = True
     nt = w.node_tree
-    bg = nt.nodes['Background']
-    bg.inputs['Color'].default_value = (0.72, 0.80, 0.92, 1.0)
-    bg.inputs['Strength'].default_value = sky_strength
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputWorld')
+    bg = nt.nodes.new('ShaderNodeBackground')
+    sky = nt.nodes.new('ShaderNodeTexSky')
+    sky.sky_type = 'MULTIPLE_SCATTERING'
+    sky.sun_disc = True
+    sky.sun_elevation = math.radians(sun_elev)
+    sky.sun_rotation = math.radians(sun_rot)
+    bg.inputs['Strength'].default_value = 0.16
+    nt.links.new(sky.outputs['Color'], bg.inputs['Color'])
+    nt.links.new(bg.outputs['Background'], out.inputs['Surface'])
     sc.world = w
-    sd = bpy.data.lights.new('Review_Sun', type='SUN')
-    sd.energy = sun_strength
-    sd.color = (1.0, 0.97, 0.92)
-    sd.angle = math.radians(1.5)
-    so = bpy.data.objects.new('Review_Sun', sd)
-    so.rotation_euler = (math.radians(46.0), math.radians(18.0), math.radians(-128.0))
-    sc.collection.objects.link(so)
     bpy.ops.mesh.primitive_plane_add(size=180.0, location=uvz(8.0, 11.55, -0.02))
     gp = bpy.context.active_object
     gp.name = 'Review_Ground'
@@ -83,7 +84,7 @@ def setup_neutral_daylight(sc, sun_strength=3.6, sky_strength=0.45):
     gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.28, 0.31, 0.24, 1.0)
     gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.92
     gp.data.materials.append(gm)
-    return so, gp
+    return None, gp
 
 
 def aim_camera(cam_ob, loc, target, lens=32.0):
@@ -98,7 +99,7 @@ def aim_camera(cam_ob, loc, target, lens=32.0):
 
 def render_exterior_matched(sc, cam_ob, out_ext, only=None):
     os.makedirs(out_ext, exist_ok=True)
-    configure_cycles(sc, res_x=1040, res_y=740, samples=26, exposure=-0.10, max_bounces=4)
+    configure_cycles(sc, res_x=1040, res_y=740, samples=26, exposure=0.0, max_bounces=4)
     views = [
         ('matched_west_front_v2.png',  uvz(-22.5, 11.55,  2.6), uvz( 1.5, 11.55, 5.2), 36.0),
         ('matched_sw_oblique_v4.png',  uvz(-14.5, -14.5,  2.8), uvz( 5.0,  8.50, 5.0), 34.0),

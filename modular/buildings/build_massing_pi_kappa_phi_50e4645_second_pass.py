@@ -104,25 +104,27 @@ def build_materials():
         lk.new(auv.outputs['Value'], cvec.inputs['X']); lk.new(sep.outputs['Z'], cvec.inputs['Y'])
         return geom, cvec, sep
 
-    # 1. Signature Irregular Random-Coursed Warm Indiana Limestone Ashlar (exact V2 warm buff/tan/taupe stone!)
-    stone = simple_mat('PKP_AshlarStone', (0.50, 0.43, 0.35), rough=0.86)
+    # 1. Signature Irregular Random-Coursed Warm Indiana Limestone Ashlar (calibrated for neutral Nishita daylight!)
+    stone = simple_mat('PKP_AshlarStone', (0.36, 0.30, 0.24), rough=0.88)
     nt = stone.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+    if 'Specular IOR Level' in bs.inputs:
+        bs.inputs['Specular IOR Level'].default_value = 0.22
     geom, cvec, _ = add_uv_coord_nodes(nt)
     btex = ns.new('ShaderNodeTexBrick')
     btex.offset = 0.42; btex.inputs['Scale'].default_value = 1.45
     btex.inputs['Mortar Size'].default_value = 0.022; btex.inputs['Mortar Smooth'].default_value = 0.05
     btex.inputs['Brick Width'].default_value = 0.78; btex.inputs['Row Height'].default_value = 0.34
-    btex.inputs['Color1'].default_value = (0.56, 0.47, 0.37, 1.0)  # warm buff-tan limestone
-    btex.inputs['Color2'].default_value = (0.34, 0.29, 0.23, 1.0)  # weathered warm taupe-brown blocks
-    btex.inputs['Mortar'].default_value = (0.20, 0.17, 0.14, 1.0)  # crisp shadowed mortar joints
+    btex.inputs['Color1'].default_value = (0.42, 0.35, 0.27, 1.0)  # warm buff-tan Indiana limestone
+    btex.inputs['Color2'].default_value = (0.24, 0.20, 0.16, 1.0)  # weathered warm taupe-brown blocks
+    btex.inputs['Mortar'].default_value = (0.14, 0.12, 0.095, 1.0) # crisp shadowed mortar joints
     lk.new(cvec.outputs['Vector'], btex.inputs['Vector'])
     btex2 = ns.new('ShaderNodeTexBrick')
     btex2.offset = 0.63; btex2.inputs['Scale'].default_value = 2.15
     btex2.inputs['Mortar Size'].default_value = 0.018; btex2.inputs['Mortar Smooth'].default_value = 0.05
     btex2.inputs['Brick Width'].default_value = 0.92; btex2.inputs['Row Height'].default_value = 0.42
-    btex2.inputs['Color1'].default_value = (0.62, 0.54, 0.43, 1.0)  # pale honey-cream limestone blocks
-    btex2.inputs['Color2'].default_value = (0.41, 0.34, 0.27, 1.0)  # medium warm sandstone blocks
-    btex2.inputs['Mortar'].default_value = (0.22, 0.19, 0.15, 1.0)
+    btex2.inputs['Color1'].default_value = (0.48, 0.41, 0.32, 1.0)  # honey-cream limestone blocks
+    btex2.inputs['Color2'].default_value = (0.30, 0.25, 0.19, 1.0)  # medium warm sandstone blocks
+    btex2.inputs['Mortar'].default_value = (0.15, 0.13, 0.10, 1.0)
     lk.new(cvec.outputs['Vector'], btex2.inputs['Vector'])
     nmask = ns.new('ShaderNodeTexNoise'); nmask.inputs['Scale'].default_value = 1.1; nmask.inputs['Detail'].default_value = 4.0
     lk.new(geom.outputs['Position'], nmask.inputs['Vector'])
@@ -131,32 +133,36 @@ def build_materials():
     n2 = ns.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 2.8; n2.inputs['Detail'].default_value = 8.0
     lk.new(geom.outputs['Position'], n2.inputs['Vector'])
     nrp = ns.new('ShaderNodeValToRGB')
-    nrp.color_ramp.elements[0].position = 0.22; nrp.color_ramp.elements[0].color = (0.74, 0.70, 0.66, 1.0)
+    nrp.color_ramp.elements[0].position = 0.22; nrp.color_ramp.elements[0].color = (0.72, 0.68, 0.64, 1.0)
     nrp.color_ramp.elements[1].position = 0.80; nrp.color_ramp.elements[1].color = (1.02, 0.99, 0.94, 1.0)
     lk.new(n2.outputs['Fac'], nrp.inputs['Fac'])
     cmix = ns.new('ShaderNodeMix'); cmix.data_type = 'RGBA'; cmix.blend_type = 'MULTIPLY'; cmix.inputs['Factor'].default_value = 0.65
     lk.new(bmix.outputs[2], cmix.inputs[6]); lk.new(nrp.outputs['Color'], cmix.inputs[7])
     lk.new(cmix.outputs[2], bs.inputs['Base Color'])
-    bmp = ns.new('ShaderNodeBump'); bmp.inputs['Strength'].default_value = 0.45; bmp.inputs['Distance'].default_value = 0.022
+    bmp = ns.new('ShaderNodeBump'); bmp.inputs['Strength'].default_value = 0.48; bmp.inputs['Distance'].default_value = 0.022
     lk.new(btex.outputs['Fac'], bmp.inputs['Height']); lk.new(bmp.outputs['Normal'], bs.inputs['Normal'])
 
-    # 2. Smooth Cut Indiana Limestone Trim (warm buff-cream cut limestone for arches, belt courses, crest, dormers, coping!)
-    trim = simple_mat('PKP_LimestoneTrim', (0.62, 0.55, 0.45), rough=0.76)
+    # 2. Smooth Cut Indiana Limestone Trim (crisp pale dressed cream-buff contrasting cleanly against variegated ashlar!)
+    trim = simple_mat('PKP_LimestoneTrim', (0.58, 0.53, 0.45), rough=0.80)
     nt = trim.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+    if 'Specular IOR Level' in bs.inputs:
+        bs.inputs['Specular IOR Level'].default_value = 0.24
     geom = ns.new('ShaderNodeNewGeometry')
     tn = ns.new('ShaderNodeTexNoise'); tn.inputs['Scale'].default_value = 4.5; tn.inputs['Detail'].default_value = 6.0
     trp = ns.new('ShaderNodeValToRGB')
-    trp.color_ramp.elements[0].position = 0.25; trp.color_ramp.elements[0].color = (0.55, 0.48, 0.39, 1.0)
-    trp.color_ramp.elements[1].position = 0.78; trp.color_ramp.elements[1].color = (0.68, 0.61, 0.50, 1.0)
+    trp.color_ramp.elements[0].position = 0.25; trp.color_ramp.elements[0].color = (0.52, 0.47, 0.40, 1.0)
+    trp.color_ramp.elements[1].position = 0.78; trp.color_ramp.elements[1].color = (0.64, 0.59, 0.50, 1.0)
     lk.new(geom.outputs['Position'], tn.inputs['Vector']); lk.new(tn.outputs['Fac'], trp.inputs['Fac'])
     lk.new(trp.outputs['Color'], bs.inputs['Base Color'])
-    tbmp = ns.new('ShaderNodeBump'); tbmp.inputs['Strength'].default_value = 0.12; tbmp.inputs['Distance'].default_value = 0.008
+    tbmp = ns.new('ShaderNodeBump'); tbmp.inputs['Strength'].default_value = 0.14; tbmp.inputs['Distance'].default_value = 0.008
     lk.new(tn.outputs['Fac'], tbmp.inputs['Height']); lk.new(tbmp.outputs['Normal'], bs.inputs['Normal'])
 
-    # 3. Deep Dark Chocolate-Espresso Architectural Roof Shingles — Triplanar Slope-Aligned Horizontal Courses!
-    # Every roof slope (West, East, Front Gables, Cross-Gables, Hip-Returns, Barrel Dormers) gets crisp horizontal courses!
-    shing = simple_mat('PKP_RoofShingle', (0.068, 0.052, 0.044), rough=0.88)
+    # 3. Deep Weathered Dark Charcoal-Brown Architectural Roof Shingles — Calibrated for Neutral Physical Daylight!
+    # Low Specular IOR Level (0.16) + Roughness 0.94 prevents sky washout under Nishita MULTIPLE_SCATTERING daylight!
+    shing = simple_mat('PKP_RoofShingle', (0.034, 0.028, 0.024), rough=0.94)
     nt = shing.node_tree; ns = nt.nodes; lk = nt.links; bs = ns['Principled BSDF']
+    if 'Specular IOR Level' in bs.inputs:
+        bs.inputs['Specular IOR Level'].default_value = 0.16
     geom = ns.new('ShaderNodeNewGeometry')
     p_sep = ns.new('ShaderNodeSeparateXYZ'); lk.new(geom.outputs['Position'], p_sep.inputs['Vector'])
     n_sep = ns.new('ShaderNodeSeparateXYZ'); lk.new(geom.outputs['Normal'], n_sep.inputs['Vector'])
@@ -179,9 +185,9 @@ def build_materials():
         bt.offset = 0.5; bt.inputs['Scale'].default_value = 3.0
         bt.inputs['Brick Width'].default_value = 0.72; bt.inputs['Row Height'].default_value = 0.24
         bt.inputs['Mortar Size'].default_value = 0.024; bt.inputs['Mortar Smooth'].default_value = 0.04
-        bt.inputs['Color1'].default_value = (0.088, 0.066, 0.055, 1.0)
-        bt.inputs['Color2'].default_value = (0.046, 0.036, 0.030, 1.0)
-        bt.inputs['Mortar'].default_value = (0.020, 0.016, 0.013, 1.0)
+        bt.inputs['Color1'].default_value = (0.044, 0.036, 0.031, 1.0)
+        bt.inputs['Color2'].default_value = (0.024, 0.020, 0.017, 1.0)
+        bt.inputs['Mortar'].default_value = (0.010, 0.008, 0.007, 1.0)
         lk.new(vec_out, bt.inputs['Vector'])
         return bt
     st_ns = make_shingle_brick(v_ns.outputs['Vector'])
@@ -193,19 +199,21 @@ def build_materials():
     smix_f = ns.new('ShaderNodeMix'); smix_f.data_type = 'FLOAT'
     lk.new(is_ew.outputs['Value'], smix_f.inputs['Factor'])
     lk.new(st_ns.outputs['Fac'], smix_f.inputs[2]); lk.new(st_ew.outputs['Fac'], smix_f.inputs[3])
-    sbmp = ns.new('ShaderNodeBump'); sbmp.inputs['Strength'].default_value = 0.38; sbmp.inputs['Distance'].default_value = 0.014
+    sbmp = ns.new('ShaderNodeBump'); sbmp.inputs['Strength'].default_value = 0.52; sbmp.inputs['Distance'].default_value = 0.015
     lk.new(smix_f.outputs[0], sbmp.inputs['Height']); lk.new(sbmp.outputs['Normal'], bs.inputs['Normal'])
 
     # 4. Light-Gray Flat EPDM Rear Roof Membrane (A1: esri_aerial_z19_330_n_grant.jpg!)
     simple_mat('PKP_FlatRoofEPDM', (0.52, 0.53, 0.52), rough=0.86)
-    simple_mat('PKP_DarkTrim', (0.075, 0.055, 0.045), rough=0.38, metal=0.25)   # Dark espresso Tudor frames/bargeboards/soffits
-    simple_mat('PKP_DarkBronze', (0.055, 0.048, 0.042), rough=0.32, metal=0.65)
+    dt_mat = simple_mat('PKP_DarkTrim', (0.042, 0.032, 0.026), rough=0.58, metal=0.20)   # Rich dark espresso-bronze Tudor frames/bargeboards/dormer cheeks
+    if 'Specular IOR Level' in dt_mat.node_tree.nodes['Principled BSDF'].inputs:
+        dt_mat.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = 0.25
+    simple_mat('PKP_DarkBronze', (0.042, 0.036, 0.031), rough=0.36, metal=0.65)
     simple_mat('PKP_SilverMetal', (0.68, 0.70, 0.72), rough=0.30, metal=0.80)
     simple_mat('PKP_Stainless', (0.78, 0.80, 0.82), rough=0.20, metal=0.92)
     simple_mat('PKP_BrassGold', (0.76, 0.60, 0.22), rough=0.26, metal=0.82)
     simple_mat('PKP_Concrete', (0.56, 0.55, 0.52), rough=0.80)
 
-    # 5. Architectural Exterior Window Glazing (subtle sky-blue fresnel reflectivity + clear daylight transmission!)
+    # 5. Architectural Anti-Reflective Window Glazing (crisp clear interior sky view + subtle oblique exterior Fresnel tint!)
     glass = bpy.data.materials.new('PKP_Glass')
     glass.use_nodes = True
     nt = glass.node_tree; ns = nt.nodes; lk = nt.links
@@ -213,17 +221,19 @@ def build_materials():
         if n.type != 'OUTPUT_MATERIAL':
             ns.remove(n)
     out = ns['Material Output']
-    tr = ns.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.68, 0.77, 0.84, 1.0)
-    gl = ns.new('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value = (0.78, 0.88, 0.96, 1.0); gl.inputs['Roughness'].default_value = 0.03
-    fr = ns.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.52
-    mf = ns.new('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.44
-    lk.new(fr.outputs['Fac'], mf.inputs[0])
-    af = ns.new('ShaderNodeMath'); af.operation = 'ADD'; af.use_clamp = True; af.inputs[1].default_value = 0.12
+    tr = ns.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.84, 0.90, 0.94, 1.0)
+    gl = ns.new('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value = (0.76, 0.86, 0.96, 1.0); gl.inputs['Roughness'].default_value = 0.03
+    lw = ns.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.35
+    pw = ns.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 3.0
+    lk.new(lw.outputs['Facing'], pw.inputs[0])
+    mf = ns.new('ShaderNodeMath'); mf.operation = 'MULTIPLY'; mf.inputs[1].default_value = 0.16
+    lk.new(pw.outputs['Value'], mf.inputs[0])
+    af = ns.new('ShaderNodeMath'); af.operation = 'ADD'; af.use_clamp = True; af.inputs[1].default_value = 0.03
     lk.new(mf.outputs['Value'], af.inputs[0])
     mix = ns.new('ShaderNodeMixShader'); lk.new(af.outputs['Value'], mix.inputs['Fac']); lk.new(tr.outputs['BSDF'], mix.inputs[1]); lk.new(gl.outputs['BSDF'], mix.inputs[2])
     lp = ns.new('ShaderNodeLightPath')
     mix2 = ns.new('ShaderNodeMixShader')
-    tr_sh = ns.new('ShaderNodeBsdfTransparent'); tr_sh.inputs['Color'].default_value = (0.95, 0.97, 0.99, 1.0)
+    tr_sh = ns.new('ShaderNodeBsdfTransparent'); tr_sh.inputs['Color'].default_value = (0.96, 0.98, 1.00, 1.0)
     lk.new(lp.outputs['Is Shadow Ray'], mix2.inputs['Fac']); lk.new(mix.outputs['Shader'], mix2.inputs[1]); lk.new(tr_sh.outputs['BSDF'], mix2.inputs[2])
     lk.new(mix2.outputs['Shader'], out.inputs['Surface'])
     glass.diffuse_color = (0.14, 0.24, 0.30, 0.35)
@@ -505,6 +515,42 @@ class MeshBucket:
         self.add_poly(list(reversed(bot)), smooth=False)
         self.add_poly(top, smooth=False)
 
+    def add_uv_sphere_uvz(self, cu, cv, cz, r, rings=10, segs=16, smooth=True):
+        """True 3D welded smooth UV-sphere centered at (cu, cv, cz) in UVZ space."""
+        top_i = len(self.verts)
+        self.verts.append(uvz_to_world(cu, cv, cz + r))
+        ring_starts = []
+        for ri in range(1, rings):
+            phi = math.pi * ri / rings
+            zr = cz + r * math.cos(phi)
+            rr = r * math.sin(phi)
+            r0 = len(self.verts)
+            ring_starts.append(r0)
+            for si in range(segs):
+                th = 2.0 * math.pi * si / segs
+                self.verts.append(uvz_to_world(cu + rr * math.cos(th), cv + rr * math.sin(th), zr))
+        bot_i = len(self.verts)
+        self.verts.append(uvz_to_world(cu, cv, cz - r))
+        # Top cap triangles
+        r_first = ring_starts[0]
+        for si in range(segs):
+            sj = (si + 1) % segs
+            self.faces.append((top_i, r_first + si, r_first + sj))
+            self.smooth_flags.append(smooth)
+        # Mid latitude quad strips
+        for k in range(len(ring_starts) - 1):
+            ra, rb = ring_starts[k], ring_starts[k + 1]
+            for si in range(segs):
+                sj = (si + 1) % segs
+                self.faces.append((ra + si, rb + si, rb + sj, ra + sj))
+                self.smooth_flags.append(smooth)
+        # Bottom cap triangles
+        r_last = ring_starts[-1]
+        for si in range(segs):
+            sj = (si + 1) % segs
+            self.faces.append((r_last + si, bot_i, r_last + sj))
+            self.smooth_flags.append(smooth)
+
     def build(self, coll):
         if not self.faces:
             return None
@@ -544,6 +590,9 @@ class Builder:
 
     def cyl(self, group, mat_name, cu, cv, z0, z1, r, segs=18, smooth=True):
         self.get(group, mat_name).add_cyl_uvz(cu, cv, z0, z1, r, segs, smooth=smooth)
+
+    def sphere(self, group, mat_name, cu, cv, cz, r, rings=10, segs=16, smooth=True):
+        self.get(group, mat_name).add_uv_sphere_uvz(cu, cv, cz, r, rings=rings, segs=segs, smooth=smooth)
 
     def rod(self, group, mat_name, p0_uvz, p1_uvz, r0, r1=None, segs=10):
         if r1 is None:
@@ -922,8 +971,8 @@ def add_projecting_bay_window(B, vc, ops_list):
     B.prism('IntFurn', 'PKP_Oak', poly_seat, 0.74, 0.81)
     # 2. Dark-espresso 3-sided bay frame + mullions + clear glass!
     z0_b, z1_b = 0.89, 2.74
-    # Corner & front vertical mullions
-    for mu, mv in [(u_proj, v_f0), (u_proj, v_f1), (u_proj, vc - 0.42), (u_proj, vc + 0.42), (-0.04, v_lo + 0.06), (-0.04, v_hi - 0.06)]:
+    # Corner & front vertical mullions (rear jamb mullions shifted cleanly 10mm outside U=0.00 & clear of stone opening!)
+    for mu, mv in [(u_proj, v_f0), (u_proj, v_f1), (u_proj, vc - 0.42), (u_proj, vc + 0.42), (-0.065, v_lo + 0.055), (-0.065, v_hi - 0.055)]:
         B.box('ExtTrim', 'PKP_DarkTrim', mu - 0.055, mu + 0.055, mv - 0.055, mv + 0.055, z0_b, z1_b)
     # Front horizontal sill & head fascia + clear glass
     B.box('ExtTrim', 'PKP_DarkTrim', u_proj - 0.06, u_proj + 0.06, v_f0, v_f1, z0_b, z0_b + 0.08)
@@ -1089,8 +1138,8 @@ def add_three_arch_entry_porch(B, u_proj=-0.52):
             st.add_quad(p0, p1, q1, q0, smooth=True)
     # Continuous horizontal pale limestone belt course ledge above the 3 arches (Z=3.265..3.46)
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_proj - 0.12, u_inner + 0.02, v0 - 0.08, v1 + 0.08, z_belt + 0.005, 3.46)
-    # Recessed Porch Ceiling Soffit (Z=3.20..3.25) + Dark Wood Porch Benches inside Left & Right Arches!
-    B.box('ExtTrim', 'PKP_CeilingWhite', u_proj + 0.02, 1.44, v0 + 0.35, v1 - 0.35, 3.20, 3.25)
+    # Recessed Porch Ceiling Soffit (strictly behind limestone arches U=0.012..1.44!) + Dark Wood Porch Benches!
+    B.box('ExtTrim', 'PKP_CeilingWhite', u_inner + 0.012, 1.44, v0 + 0.35, v1 - 0.35, 3.16, 3.21)
     for bv0, bv1 in [(8.78, 10.30), (12.80, 14.32)]:
         B.box('ExtTrim', 'PKP_DarkWood', 0.85, 1.38, bv0, bv1, Z_L1 + 0.42, Z_L1 + 0.48)
         B.box('ExtTrim', 'PKP_DarkWood', 1.28, 1.38, bv0, bv1, Z_L1 + 0.488, Z_L1 + 0.96)
@@ -1136,7 +1185,7 @@ def add_three_arch_entry_porch(B, u_proj=-0.52):
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_proj - 0.132, u_proj - 0.106, 11.26, 11.84, 4.92, 5.02)
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_proj - 0.160, u_proj - 0.146, 11.36, 11.74, 5.34, 5.42)
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_proj - 0.160, u_proj - 0.146, 11.51, 11.59, 5.14, 5.56)
-    B.cyl('ExtTrim', 'PKP_BrassGold', u_proj - 0.166, 11.55, 5.34, 5.42, 0.055, segs=10)
+    B.cyl('ExtTrim', 'PKP_BrassGold', u_proj - 0.172, 11.55, 5.348, 5.412, 0.048, segs=12)
     # Upper limestone frieze band + projecting parapet coping cap (Z = 6.73 .. 7.36)
     B.box('ExtTrim', 'PKP_LimestoneTrim', u_proj - 0.08, -0.01, v0 - 0.06, v1 + 0.06, 6.73, 6.86)
     B.box('ExtWall', 'PKP_AshlarStone', u_proj, -0.01, v0, v1, 6.868, 7.22)
@@ -1240,15 +1289,15 @@ def build_exterior(B):
     add_tudor_window(B, 'V', U_EAST, +1, 10.95, 12.45, 4.85, 6.05, east_ops, panes=2)
     add_tudor_window(B, 'V', U_EAST, +1, 10.95, 12.45, 7.62, 8.72, east_ops, panes=2)
     add_punched_wall(B, 'V', U_EAST, V_STEP_S + 0.352, V_STEP_N - 0.352, 0.00, Z_FLAT_PARAPET - 0.14, WALL_T, +1, east_ops, plaster_inset_lo=0.06, plaster_inset_hi=0.06)
-    # Rear Alley Entry Door w/ Dark-Bronze Frame, Upper Vision Glass Lite, Brass Hardware, Exterior Sconce & Canopy!
-    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 11.06, 11.13, Z_L1 + 0.012, 2.46)
-    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 12.27, 12.34, Z_L1 + 0.012, 2.46)
-    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 11.135, 12.265, 2.39, 2.46)
-    # Paneled oak rear door leaf punched cleanly for upper vision glass lite (Z = 1.48..2.22)!
-    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.14, 12.26, Z_L1 + 0.012, 1.48)
-    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.14, 12.26, 2.22, 2.385)
-    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.14, 11.34, 1.485, 2.215)
-    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 12.06, 12.26, 1.485, 2.215)
+    # Rear Alley Entry Door w/ Dark-Bronze Frame (strictly 20mm clear of 11.05..12.35 plaster jambs!), Upper Vision Glass & Canopy!
+    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 11.07, 11.14, Z_L1 + 0.012, 2.45)
+    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 12.26, 12.33, Z_L1 + 0.012, 2.45)
+    B.box('ExtTrim', 'PKP_DarkTrim', U_EAST - 0.22, U_EAST - 0.06, 11.145, 12.255, 2.38, 2.45)
+    # Paneled oak rear door leaf punched cleanly for upper vision glass lite (Z = 1.48..2.22, 8mm clear of frame!)
+    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.148, 12.252, Z_L1 + 0.012, 1.48)
+    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.148, 12.252, 2.22, 2.374)
+    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 11.148, 11.34, 1.485, 2.215)
+    B.box('ExtTrim', 'PKP_DarkWood', U_EAST - 0.20, U_EAST - 0.11, 12.06, 12.252, 1.485, 2.215)
     B.box('ExtTrim', 'PKP_Glass', U_EAST - 0.16, U_EAST - 0.15, 11.348, 12.052, 1.490, 2.210)
     B.box('ExtTrim', 'PKP_BrassGold', U_EAST - 0.105, U_EAST - 0.092, 11.20, 12.20, Z_L1 + 0.04, Z_L1 + 0.22)
     B.rod('ExtTrim', 'PKP_BrassGold', (U_EAST - 0.06, 11.26, 1.08), (U_EAST - 0.06, 11.26, 1.32), 0.016, 0.016, segs=8)
@@ -1320,11 +1369,11 @@ def build_exterior(B):
         (u_eave, 16.45, Z_EAVE - 0.05), (u_ridge, 16.45, Z_RIDGE),
         (u_ridge, 19.775, Z_RIDGE), (u_eave, 19.775, Z_RIDGE)
     ], thick=0.22)
-    # Crisp mitered dark-espresso rake bargeboards & front-gable ridge caps stopping cleanly at main ridge U=5.45!
+    # Crisp mitered dark-espresso rake bargeboards & front-gable ridge caps strictly clear of roof planes!
     for v_out, v_in, v_pk in [(v_out_s, 6.65, 3.325), (v_out_n, 16.45, 19.775)]:
-        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_out, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.01), 0.095, 0.095, segs=6)
-        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave + 0.02, v_in, Z_EAVE - 0.08), (u_eave + 0.02, v_pk, Z_RIDGE + 0.01), 0.095, 0.095, segs=6)
-        B.rod('ExtRoof', 'PKP_DarkTrim', (u_eave + 0.02, v_pk, Z_RIDGE + 0.02), (u_ridge - 0.02, v_pk, Z_RIDGE + 0.02), 0.080, 0.080, segs=6)
+        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave - 0.035, v_out, Z_EAVE - 0.08), (u_eave - 0.035, v_pk, Z_RIDGE + 0.02), 0.085, 0.085, segs=8)
+        B.rod('ExtTrim', 'PKP_DarkTrim', (u_eave - 0.035, v_in, Z_EAVE - 0.08), (u_eave - 0.035, v_pk, Z_RIDGE + 0.02), 0.085, 0.085, segs=8)
+        B.rod('ExtRoof', 'PKP_DarkTrim', (u_eave + 0.02, v_pk, Z_RIDGE + 0.045), (u_ridge - 0.02, v_pk, Z_RIDGE + 0.045), 0.055, 0.055, segs=8)
 
     # 4c. South & North Cross-Gable Shingle Roofs (Z_CG_RIDGE = 9.90 — tucked cleanly behind Front Gables, 100% planar valleys!)
     # South Cross-Gable
@@ -1370,8 +1419,8 @@ def build_exterior(B):
         (u_ridge, V_STEP_S, Z_RIDGE), (8.55, V_STEP_S, Z_FLAT_ROOF + 0.08),
         (8.55, V_STEP_N, Z_FLAT_ROOF + 0.08), (u_ridge, V_STEP_N, Z_RIDGE)
     ], thick=0.22)
-    # Continuous dark ridge cap along Main N-S Ridge (12mm inset from roof ends!)
-    B.box('ExtRoof', 'PKP_DarkTrim', u_ridge - 0.14, u_ridge + 0.14, 3.325, 19.775, Z_RIDGE - 0.015, Z_RIDGE + 0.10)
+    # Continuous dark ridge cap along Main N-S Ridge (15mm inset from front-gable V-planes & 10mm above roof peak!)
+    B.box('ExtRoof', 'PKP_DarkTrim', u_ridge - 0.14, u_ridge + 0.14, 3.340, 19.760, Z_RIDGE + 0.010, Z_RIDGE + 0.10)
     # Flat Light-Gray EPDM Rear Roof Deck (12mm clear of sloped back shingle edge & sealed cleanly to stone parapets!)
     B.box('ExtRoof', 'PKP_FlatRoofEPDM', 8.562, U_EAST - 0.36, V_STEP_S + 0.36, V_STEP_N - 0.36, Z_CEIL_L3 + 0.08, Z_FLAT_ROOF)
     # Exact Rooftop Mechanical Units (w/ top fan grilles!) & White Vent Stacks visible on Esri aerial (A1)!
@@ -1632,20 +1681,26 @@ def add_pool_table(B, cu, cv, zf):
     B.box('IntFurn', 'PKP_Walnut', cu - L / 2, cu + L / 2, cv + W / 2 - 0.102, cv + W / 2, zf + 0.790, zf + 0.845)
     B.box('IntFurn', 'PKP_Walnut', cu - L / 2, cu - L / 2 + 0.102, cv - W / 2 + 0.106, cv + W / 2 - 0.106, zf + 0.790, zf + 0.845)
     B.box('IntFurn', 'PKP_Walnut', cu + L / 2 - 0.102, cu + L / 2, cv - W / 2 + 0.106, cv + W / 2 - 0.106, zf + 0.790, zf + 0.845)
-    # 6 brass corner/side pockets
-    for pu in (-L / 2 + 0.08, 0.0, L / 2 - 0.08):
-        for pv in (-W / 2 + 0.08, W / 2 - 0.08):
-            B.cyl('IntFurn', 'PKP_BrassGold', cu + pu, cv + pv, zf + 0.816, zf + 0.858, 0.055, segs=12)
-    # Triangle of billiard balls + cue ball + 2 resting oak pool cues
-    b_mats = ['PKP_PiKappGold', 'PKP_PiKappBlue', 'PKP_CrimsonRug', 'PKP_Charcoal', 'PKP_PiKappGold', 'PKP_CrimsonRug']
+    # 6 Authentic Dark-Recessed Corner & Side Billiard Pockets (matte charcoal drop holes + dark-bronze corner castings!)
+    for pu_s, pu_d in [(-L / 2 + 0.048, -L / 2 + 0.160), (0.0, 0.0), (L / 2 - 0.048, L / 2 - 0.160)]:
+        for pv_s, pv_d in [(-W / 2 + 0.048, -W / 2 + 0.160), (W / 2 - 0.048, W / 2 - 0.160)]:
+            # Outer curved dark-bronze leather pocket corner casting sitting cleanly on walnut rail corner
+            B.cyl('IntFurn', 'PKP_DarkBronze', cu + pu_s, cv + pv_s, zf + 0.851, zf + 0.862, 0.056, segs=14)
+            # Deep dark matte-charcoal recessed pocket drop opening inside rail mouth (strictly clear of walnut rails!)
+            B.cyl('IntFurn', 'PKP_Charcoal', cu + pu_d, cv + pv_d, zf + 0.812, zf + 0.818, 0.048, segs=16)
+    # Full 15-Ball Regulation Racked Triangle + White Cue Ball (TRUE 3D Smooth UV-Spheres!) + 2 Resting Oak Cues
+    b_mats = ['PKP_PiKappGold', 'PKP_PiKappBlue', 'PKP_CrimsonRug', 'PKP_Charcoal', 'PKP_PiKappGold', 'PKP_CrimsonRug', 'PKP_PiKappBlue']
     idx = 0
-    for row in range(4):
+    r_ball = 0.0285
+    cz_ball = zf + 0.808 + r_ball
+    for row in range(5):
         for col in range(row + 1):
-            bu = cu + 0.42 + row * 0.058
-            bv = cv + (col - row * 0.5) * 0.062
-            B.cyl('IntFurn', b_mats[idx % len(b_mats)], bu, bv, zf + 0.812, zf + 0.864, 0.028, segs=10)
+            bu = cu + 0.36 + row * 0.053
+            bv = cv + (col - row * 0.5) * 0.060
+            mat_b = 'PKP_Charcoal' if (row == 2 and col == 1) else b_mats[idx % len(b_mats)]
+            B.sphere('IntFurn', mat_b, bu, bv, cz_ball, r_ball, rings=10, segs=16)
             idx += 1
-    B.cyl('IntFurn', 'PKP_WhiteLinen', cu - 0.56, cv, zf + 0.812, zf + 0.864, 0.028, segs=10)
+    B.sphere('IntFurn', 'PKP_WhiteLinen', cu - 0.56, cv, cz_ball, r_ball, rings=10, segs=16)
     B.rod('IntFurn', 'PKP_Oak', (cu - 1.15, cv - 0.42, zf + 0.865), (cu + 0.18, cv - 0.36, zf + 0.865), 0.015, 0.008, segs=8)
     B.rod('IntFurn', 'PKP_Oak', (cu - 0.95, cv + 0.48, zf + 0.865), (cu + 0.38, cv + 0.42, zf + 0.865), 0.015, 0.008, segs=8)
 
@@ -1739,9 +1794,14 @@ def add_dorm_suite_furniture(B, u0, u1, v0, v1, zf, z_ceil, door_side='E', bunk=
     # Warm rug inset in room center (strictly 6mm above floor & 7mm below furniture legs!)
     B.box('IntFloor', 'PKP_CrimsonRug', cu - min(0.85, du * 0.24), cu + min(0.85, du * 0.24),
           cv - min(0.75, dv * 0.22), cv + min(0.75, dv * 0.22), zf + 0.006, zf + 0.011)
-    # Continuous dark-wood baseboards along the 3 solid non-door walls of every residential suite (12mm clear of wall faces!)
+    # Continuous dark-wood baseboards along the 3 solid non-door walls of every residential suite (strictly clear of spine doors!)
     if door_side != 'W':
-        B.box('IntTrim', 'PKP_DarkWood', u0 + 0.048, u0 + 0.068, v0 + 0.08, v1 - 0.08, zf + 0.014, zf + 0.12)
+        if abs(u0 - 5.22) < 0.05 and v0 < 1.0:
+            B.box('IntTrim', 'PKP_DarkWood', u0 + 0.048, u0 + 0.068, v0 + 0.08, 1.98, zf + 0.014, zf + 0.12)
+        elif abs(u0 - 5.22) < 0.05 and v0 > 19.0:
+            B.box('IntTrim', 'PKP_DarkWood', u0 + 0.048, u0 + 0.068, 21.18, v1 - 0.08, zf + 0.014, zf + 0.12)
+        else:
+            B.box('IntTrim', 'PKP_DarkWood', u0 + 0.048, u0 + 0.068, v0 + 0.08, v1 - 0.08, zf + 0.014, zf + 0.12)
     if door_side != 'E':
         B.box('IntTrim', 'PKP_DarkWood', u1 - 0.068, u1 - 0.048, v0 + 0.08, v1 - 0.08, zf + 0.014, zf + 0.12)
     if door_side != 'S':
@@ -1762,8 +1822,8 @@ def add_dorm_suite_furniture(B, u0, u1, v0, v1, zf, z_ceil, door_side='E', bunk=
                 add_study_desk(B, u0 + 2.75, desk_v, zf, yaw_deg=desk_yaw)
         add_wardrobe(B, u1 - 0.62, bed_v, zf, yaw_deg=180.0 if door_side != 'S' else 0.0)
     else:
-        bed_u = u0 + 0.54 if door_side != 'W' else u1 - 0.54
-        add_dorm_bed(B, bed_u, v0 + 1.04, zf, yaw_deg=90.0, bunk=bunk, blanket_mat='PKP_PiKappGold')
+        bed_u = u0 + 0.59 if door_side != 'W' else u1 - 0.59
+        add_dorm_bed(B, bed_u, v0 + 1.00, zf, yaw_deg=90.0, bunk=bunk, blanket_mat='PKP_PiKappGold')
         desk_u = u1 - 0.36 if door_side != 'W' else u0 + 0.36
         desk_yaw = 90.0 if door_side != 'W' else -90.0
         desk_v = v1 - 0.56 if du < 2.15 else v0 + 1.15
@@ -2519,6 +2579,7 @@ def add_native_lights(coll):
         lo.rotation_euler = (0.0, 0.0, ANG_U)
         lo.visible_camera = False
         lo.visible_glossy = False
+        lo.visible_transmission = False
         coll.objects.link(lo)
 
 
@@ -2539,7 +2600,7 @@ def main():
     coll['building_name'] = 'Pi Kappa Phi (Omega Chapter)'
     coll['address'] = '330 N. Grant Street, West Lafayette, IN'
     coll['gis_fid'] = 799
-    coll['second_pass_revision'] = 'r02'
+    coll['second_pass_revision'] = 'r03'
     coll['placement_transform'] = 'identity; object coordinates retained in campus world space'
 
     # Clean out any unused data blocks & verify zero objects outside export collection
