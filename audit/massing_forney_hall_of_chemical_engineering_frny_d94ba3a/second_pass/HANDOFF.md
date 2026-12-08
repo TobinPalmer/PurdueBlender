@@ -4,6 +4,14 @@
 - **Agent:** `84b45220-dcde-41a1-b050-857cb5494761`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. It is the authority; reread it after any restart.
 
+## PAUSED 2026-12-08T03:20Z (coordinator: the user paused all agents)
+
+- **Where I stopped:** r03 is built, rendered and committed (64cd1898; asset SHA `0d0d7fcd447e...`, verified with Get-FileHash). The r03 primary review is in progress. r04 WIP (CMU window-reveal returns) is committed in the live builder only (0dacf882), not built. Nothing of mine is uncommitted.
+- **My Blender jobs:** none queued or running. I cancelled my 2-hour reviewer check-in timer (task-2991).
+- **Reviewer `d3d4b564-17ae-4dbf-866e-73e8c1f7ebc5`:** told to pause at 03:18Z (kill queued-not-rendering Blender jobs, let a rendering job finish, save notes as `review_r03/PAUSED_notes.md`, end its turn). At the pause it had its asset copy, `fresh_open_check_review.json`, and a render spec (`spec.json`, `rev_views.py`) in `cache/<id>/review_r03/`. `review_r03/` exists but was still empty.
+- **Resume first:** message the reviewer `RESUME: continue your r03 review from your PAUSED_notes.md; re-queue your killed render job if any` (same reviewer, same review, same SHA). Re-check the asset SHA first: it must still be `0d0d7fcd447e02a2...2b26`. Then wait for its `result.json`, verify it, record it in `status.json` and plan r04 from its deductions (add to the WIP already in the live builder).
+- **Jobs to re-queue:** none of mine. The reviewer's own render job, if it killed one.
+
 ## State (updated 2026-12-08T03:11Z)
 
 - **r01:** SHA `d801bd3b3941...`, exact copy `cache/<id>/assets/r01_d801bd3b3941.blend`. Reviewed 8.55 ext / 8.75 int; gate `no_unresolved_material_discrepancy` failed (`review_r01/`, commit c7f0e04).
