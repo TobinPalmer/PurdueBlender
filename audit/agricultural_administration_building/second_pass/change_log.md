@@ -158,3 +158,59 @@ All crops are in `r01/evidence/` (`index.json`).
   - Through V03, it projects about 13 px below it.
   - The two cameras disagree, so the ridge follows LiDAR (21.27 m), not the photos.
 - **Interior:** none (exterior-only). Glazing shows blinds and a dark backing plane. Floor slabs are not modelled.
+
+## r02 (in progress; not built yet)
+
+The changes below are only in the main builder so far. Review findings on r01 will be added before r02 is
+frozen.
+
+### Changes so far
+
+- **Paired-window width 2.59 → 2.75 m**, for every `pair` opening on F1 and F2 (`WIDTH['pair']`).
+  - The README value (2.59 × 3.07 m, w/h 0.844, from S07) was scaled from the old F1 height of 3.07 m.
+  - Research answer 2 set F1 to 3.36–6.68 m (3.32 m), but the width was never rescaled.
+  - Modeler measurement: see "Modeler measurements". Research request 3 asks research to confirm.
+- **F2 sills project unevenly**, each side limited by the free wall beside it:
+  - Most faces: short lugs capped at 0.25 m. S03 E07 shows lug ends about 0.2 m past the jamb, and S08 N11
+    about 0.3 m.
+  - E10: capped at 0.72 m. In S07 the E1 F2 sill spans photo x 431.5–627.5 (about 4.19 m), and the E3 F2 sill runs
+    about 35 px (0.75 m) past its north jamb.
+  - Before this change, every F2 sill projected at most 0.15 m.
+
+### Modeler measurements (S07, frontal pixel scale)
+
+**Method**
+- S07 is nearly frontal to E10: the sunken walk is symmetric about the portal.
+- Horizontal scale, from parts whose size comes from research:
+  - storefront frame: x 228.75–337.5, 108.75 px for 2.28 m (47.7 px/m)
+  - stair window: about 101 px for 2.20 m
+  - base panels: 90 px and 93 px for 1.93 m
+  - E1 basement windows: 44.25 px and 45 px for 0.95 m (46.9 px/m)
+- Vertical scale at E1:
+  - F1 opening: 152.5 px for 3.32 m (45.9 px/m)
+  - basement window: 72.5–73.75 px for 1.57 m (46.5 px/m)
+
+**Results**
+- **E1 F1 frame:** x 467.5–596.75 (129.25 px), y 177.5–330 (152.5 px), so w/h is 0.848.
+  - That gives 2.76 ± 0.05 m.
+  - The E1 F2 frame measures 124.5 px, which matches F1 after the ~3 % keystone between floor levels.
+- **Positions relative to the portal centre**, at 46.8–47.7 px/m:
+  - E1 window: +5.29 m
+  - E1 basement pair: centre +5.45 m, spacing 1.83 m
+  - E2/E1 panel: +2.63 m
+  - E3/E2 panel: −2.64 m
+  - E3 north jamb: −3.97 m
+  - NE panel: south edge +7.27 m
+- **Model values** (portal 4.37, E1 9.57, panels 6.95 / 1.80 / 12.6): within about 0.1 m of these, except the E1
+  basement pair, which is off by about 0.25 m. Positions are left unchanged. Research request 3 asks for a refit.
+- **Earlier back-projection through V07** (E1 ≈ 10.05, pilaster ≈ 7.22): withdrawn. See the next section.
+
+### Diagnostic: V07 camera fit (research viewpoint_log, not changed by the modeler)
+
+- **V07 fit:** camera (44.04, −1.80, 0.66), yaw 85°, shift_x −0.336, RMSE 9.4 px. That puts the camera about 6 m
+  south of the portal axis.
+- **Projected through V07, r01 shows a horizontal-scale gradient that the photo does not have:**
+  - E3 basement window: 51 px wide; E1 basement windows: 38–39 px. The photo has 46 px and 44–45 px.
+  - E1 F1 projects to x 452–560; the photo has 468–597.
+- **Consequence:** S07 matched renders show E1 misaligned by 16–37 px whatever the model does. Research request 3
+  asks for a refit with control points spread across E10.
