@@ -170,29 +170,29 @@ def make_materials():
         nt.links.new(sep.outputs["Z"], cmb.inputs["Y"])
         return cmb.outputs["Vector"]
 
-    # 1. Buff Indiana Limestone Ashlar (horizontal ashlar block coursing on all 4 facades, calibrated for AgX daylight!)
+    # 1. Buff Indiana Limestone Ashlar (warm buff/tan block tonal variation + horizontal coursing on all 4 facades!)
     m, nt, bsdf, _ = new_mat("YONG_Limestone_Ashlar")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
-    brk.inputs["Color1"].default_value = (0.55, 0.49, 0.40, 1.0)
-    brk.inputs["Color2"].default_value = (0.49, 0.44, 0.35, 1.0)
-    brk.inputs["Mortar"].default_value = (0.37, 0.33, 0.27, 1.0)
+    brk.inputs["Color1"].default_value = (0.54, 0.47, 0.36, 1.0)
+    brk.inputs["Color2"].default_value = (0.41, 0.35, 0.27, 1.0)
+    brk.inputs["Mortar"].default_value = (0.28, 0.24, 0.19, 1.0)
     brk.inputs["Scale"].default_value = 1.0
-    brk.inputs["Mortar Size"].default_value = 0.008
-    brk.inputs["Mortar Smooth"].default_value = 0.25
+    brk.inputs["Mortar Size"].default_value = 0.010
+    brk.inputs["Mortar Smooth"].default_value = 0.22
     brk.inputs["Brick Width"].default_value = 1.65
     brk.inputs["Row Height"].default_value = 0.85
     ns = nt.nodes.new("ShaderNodeTexNoise")
-    ns.inputs["Scale"].default_value = 3.5
+    ns.inputs["Scale"].default_value = 1.8
     ns.inputs["Detail"].default_value = 5.0
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = 'RGBA'
-    mix.inputs["Factor"].default_value = 0.10
-    mix.inputs[7].default_value = (0.44, 0.39, 0.32, 1.0)
+    mix.inputs["Factor"].default_value = 0.16
+    mix.inputs[7].default_value = (0.37, 0.32, 0.24, 1.0)
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.07
-    bp.inputs["Distance"].default_value = 0.006
+    bp.inputs["Strength"].default_value = 0.11
+    bp.inputs["Distance"].default_value = 0.008
     nt.links.new(wall_uv(nt, tc), brk.inputs["Vector"])
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], mix.inputs[6])
@@ -201,27 +201,27 @@ def make_materials():
     nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Roughness"].default_value = 0.68
 
-    # 2. Stack-Bonded Deep Red-Brown Brick (offset=0.0, horizontal courses via (X+Y, Z)! Exact match to sv_01/02/11!)
+    # 2. Stack-Bonded Deep Purdue Red-Brown Brick (offset=0.0, horizontal courses via (X+Y, Z)! Exact match to sv_01/11!)
     m, nt, bsdf, _ = new_mat("YONG_Brick_StackBond")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.0  # TRUE STACK BOND (aligned vertical mortar joints, horizontal brick courses!)
-    brk.inputs["Color1"].default_value = (0.145, 0.032, 0.020, 1.0)
-    brk.inputs["Color2"].default_value = (0.205, 0.050, 0.032, 1.0)
-    brk.inputs["Mortar"].default_value = (0.21, 0.19, 0.17, 1.0)
+    brk.inputs["Color1"].default_value = (0.068, 0.014, 0.009, 1.0)
+    brk.inputs["Color2"].default_value = (0.108, 0.025, 0.015, 1.0)
+    brk.inputs["Mortar"].default_value = (0.115, 0.105, 0.095, 1.0)
     brk.inputs["Scale"].default_value = 1.0
-    brk.inputs["Mortar Size"].default_value = 0.009
-    brk.inputs["Mortar Smooth"].default_value = 0.15
+    brk.inputs["Mortar Size"].default_value = 0.007
+    brk.inputs["Mortar Smooth"].default_value = 0.12
     brk.inputs["Brick Width"].default_value = 0.215
     brk.inputs["Row Height"].default_value = 0.072
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.20
-    bp.inputs["Distance"].default_value = 0.006
+    bp.inputs["Strength"].default_value = 0.24
+    bp.inputs["Distance"].default_value = 0.007
     nt.links.new(wall_uv(nt, tc), brk.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(brk.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
-    bsdf.inputs["Roughness"].default_value = 0.78
+    bsdf.inputs["Roughness"].default_value = 0.80
 
     # 3. Signature Young Hall Curtain-Wall Materials (matched to Mar 2026 leaf-off sv_01..sv_12!)
     # Cool pale seafoam / ice-mint-blue opaque porcelain-enameled glass panels (distinct contrast vs white parapet/edges!)
@@ -234,15 +234,39 @@ def make_materials():
     solid("YONG_Alum_Dark",        (0.10, 0.10, 0.11), rough=0.32, metal=0.72)
     # White painted thin-shell concrete (5-barrel scalloped porte-cochere canopy & round columns!)
     solid("YONG_Concrete_White",   (0.76, 0.75, 0.72), rough=0.58, noise=0.05, n_scale=4.0, bump=0.04)
-    # Sidewalk / steps concrete & stacked limestone retaining wall
+    # Sidewalk / steps concrete & stacked split-face retaining wall block coursing
     solid("YONG_Concrete_Gray",    (0.42, 0.41, 0.39), rough=0.82, noise=0.08, n_scale=6.0, bump=0.08)
-    solid("YONG_Block_Retaining",  (0.38, 0.33, 0.27), rough=0.85, noise=0.12, n_scale=8.0, bump=0.12)
+    m, nt, bsdf, _ = new_mat("YONG_Block_Retaining")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    brk = nt.nodes.new("ShaderNodeTexBrick")
+    brk.offset = 0.5
+    brk.inputs["Color1"].default_value = (0.38, 0.31, 0.23, 1.0)
+    brk.inputs["Color2"].default_value = (0.29, 0.24, 0.18, 1.0)
+    brk.inputs["Mortar"].default_value = (0.16, 0.14, 0.11, 1.0)
+    brk.inputs["Scale"].default_value = 1.0
+    brk.inputs["Mortar Size"].default_value = 0.011
+    brk.inputs["Mortar Smooth"].default_value = 0.18
+    brk.inputs["Brick Width"].default_value = 0.42
+    brk.inputs["Row Height"].default_value = 0.14
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.28
+    bp.inputs["Distance"].default_value = 0.010
+    nt.links.new(wall_uv(nt, tc), brk.inputs["Vector"])
+    nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(brk.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = 0.86
     solid("YONG_Asphalt_Drive",    (0.11, 0.11, 0.12), rough=0.88, noise=0.10, n_scale=10.0, bump=0.06)
     solid("YONG_Roof_EPDM",        (0.032, 0.035, 0.038), rough=0.88, noise=0.10, n_scale=1.8, bump=0.05)
     solid("YONG_Penthouse_Panel",  (0.54, 0.53, 0.50), rough=0.52, metal=0.15, noise=0.04, n_scale=3.0)
     solid("YONG_Louver_Dark",      (0.07, 0.075, 0.08), rough=0.45, metal=0.65)
-    solid("YONG_Mulch_Dark",       (0.08, 0.055, 0.038), rough=0.95, noise=0.15, n_scale=12.0, bump=0.14)
-    solid("YONG_Shrub_Juniper",    (0.032, 0.072, 0.028), rough=0.82, noise=0.18, n_scale=14.0, bump=0.12)
+    solid("YONG_Mulch_Dark",       (0.065, 0.042, 0.028), rough=0.95, noise=0.18, n_scale=14.0, bump=0.18)
+    solid("YONG_Shrub_Juniper",    (0.028, 0.068, 0.026), rough=0.82, noise=0.22, n_scale=16.0, bump=0.16)
+    solid("YONG_Shrub_Juniper_Dark",(0.018, 0.048, 0.022), rough=0.84, noise=0.20, n_scale=18.0, bump=0.16)
+    solid("YONG_Book_Gold",        (0.52, 0.39, 0.16), rough=0.62)
+    solid("YONG_Book_Navy",        (0.06, 0.11, 0.22), rough=0.62)
+    solid("YONG_Book_Burgundy",    (0.24, 0.05, 0.06), rough=0.62)
+    solid("YONG_Book_Teal",        (0.08, 0.24, 0.24), rough=0.62)
 
     # 4. Clear Architectural Vision Glass (100% transparent, subtle reflection, ZERO opaque backing!)
     m, nt, bsdf, out = new_mat("YONG_Glass_Vision")
@@ -356,10 +380,11 @@ def make_materials():
     if "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = 0.40
 
-    # Emissive fixture diffusers (warm lobby & crisp office LED troffers)
+    # Emissive fixture diffusers (warm lobby, crisp office LED troffers & green corridor EXIT signs)
     for nm, col, strength in [
-        ("YONG_Emit_Warm", (1.0, 0.93, 0.80), 8.0),
-        ("YONG_Emit_Cool", (0.96, 0.97, 1.00), 7.0),
+        ("YONG_Emit_Warm", (1.0, 0.93, 0.80), 9.0),
+        ("YONG_Emit_Cool", (0.96, 0.97, 1.00), 8.5),
+        ("YONG_Emit_Exit", (0.12, 0.92, 0.32), 6.0),
     ]:
         m, nt, bsdf, _ = new_mat(nm)
         bsdf.inputs["Base Color"].default_value = (*col, 1.0)
@@ -518,6 +543,53 @@ class MeshBuilder:
             f.material_index = m; f.smooth = smooth
         fb = self.bm.faces.new(list(reversed(v_bot))); fb.material_index = m
         ft = self.bm.faces.new(v_top); ft.material_index = m
+
+    def tube(self, p0, p1, r0, r1, segs, mat_name, smooth=True):
+        """Arbitrary 3D tapered cylinder/branch from Vector p0 to Vector p1."""
+        m = self.mi(mat_name)
+        v0, v1 = Vector(p0), Vector(p1)
+        ax = v1 - v0
+        if ax.length < 1e-5:
+            return
+        ax.normalize()
+        ref = Vector((0, 0, 1)) if abs(ax.z) < 0.92 else Vector((1, 0, 0))
+        u = ax.cross(ref).normalized()
+        v = ax.cross(u).normalized()
+        rb, rt = [], []
+        for i in range(segs):
+            a = 2.0 * math.pi * i / segs
+            ca, sa = math.cos(a), math.sin(a)
+            rb.append(self.bm.verts.new(v0 + r0 * (ca * u + sa * v)))
+            rt.append(self.bm.verts.new(v1 + r1 * (ca * u + sa * v)))
+        for i in range(segs):
+            inext = (i + 1) % segs
+            f = self.bm.faces.new([rb[i], rb[inext], rt[inext], rt[i]])
+            f.material_index = m; f.smooth = smooth
+        fb = self.bm.faces.new(list(reversed(rb))); fb.material_index = m
+        ft = self.bm.faces.new(rt); ft.material_index = m
+
+    def leaf_blade(self, p_base, azim, tilt_up, length, width, arch, mat_name):
+        """Sculpted arched botanical leaf frond (4-segment curved tapered ribbon, 0 SAT!)."""
+        m = self.mi(mat_name)
+        p0 = Vector(p_base)
+        ca, sa = math.cos(azim), math.sin(azim)
+        fwd = Vector((ca, sa, 0.0))
+        side = Vector((-sa, ca, 0.0))
+        rings = []
+        fracs = (0.0, 0.30, 0.65, 1.0)
+        wprof = (0.18, 1.0, 0.78, 0.0)
+        for fi, (t, wf) in enumerate(zip(fracs, wprof)):
+            pt = p0 + fwd * (t * length) + Vector((0.0, 0.0, t * tilt_up - (t * t) * arch))
+            if wf <= 0.01:
+                rings.append([self.bm.verts.new(pt)])
+            else:
+                hw = 0.5 * width * wf
+                rings.append([self.bm.verts.new(pt - side * hw), self.bm.verts.new(pt + side * hw)])
+        for i in range(len(rings) - 2):
+            f = self.bm.faces.new([rings[i][0], rings[i][1], rings[i+1][1], rings[i+1][0]])
+            f.material_index = m; f.smooth = True
+        ft = self.bm.faces.new([rings[-2][0], rings[-2][1], rings[-1][0]])
+        ft.material_index = m; ft.smooth = True
 
     def ellipsoid(self, cx, cy, cz, rx, ry, rz, mat_name, segs=10, rings=6, smooth=True, rot_z=0.0, wobble=0.0):
         m = self.mi(mat_name)
@@ -846,6 +918,8 @@ def build_ground_floor_bays_x(mb_wall, mb_trim, mb_glz, mb_int, x_out, y0, y1, n
         by0 = y0 + pier_w + bi * (bay_span + pier_w)
         by1 = by0 + bay_span
         if bi in storefront_bays:
+            # Grounded limestone threshold curb sealing the 16 mm slab gap completely (0 SAT, zero lawn peek!)
+            mb_trim.box(xa + 0.01, xb - 0.01, by0 + 0.006, by1 - 0.006, Z_GRADE + 0.004, Z_F1 - 0.004, "YONG_Limestone_Ashlar")
             # Full-height clear commercial aluminum storefront glazing (0.12..3.54, disjoint transoms -> 0 SAT!)
             gx = x_out - s * 0.14
             mb_trim.box(gx - 0.04, gx + 0.04, by0 + 0.006, by1 - 0.006, Z_F1, Z_F1 + 0.08, "YONG_Alum_Dark")
@@ -963,7 +1037,8 @@ def build_exterior_shell_and_roofs(col, root):
             mb_trim.box(gx_lob - 0.028, gx_lob + 0.028, my0, my1, 2.52, 2.58, "YONG_Alum_Dark")
             mb_glz.quad_x(gx_lob, my0, my1, Z_F1 + 0.085, 2.515, "YONG_Glass_Vision", facing='+x')
             mb_glz.quad_x(gx_lob, my0, my1, 2.585, 3.465, "YONG_Glass_Vision", facing='+x')
-    # Central Main Entrance Bay (-4.65 .. +3.85): 3 pairs of glazed commercial entrance doors (disjoint transoms -> 0 SAT!)
+    # Central Main Entrance Bay (-4.65 .. +3.85): grounded threshold curb + 3 pairs of glazed commercial entrance doors!
+    mb_trim.box(X_CE_E - WT_EXT - 0.008, X_CE_E - 0.01, -4.644, 3.844, Z_GRADE + 0.004, Z_F1 - 0.004, "YONG_Limestone_Ashlar")
     mb_trim.box(gx_lob - 0.045, gx_lob + 0.045, -4.644, 3.844, 3.48, 3.55, "YONG_Alum_Silver")
     ent_cuts = [-4.62, -3.10, -1.30, 0.50, 2.30, 3.82]
     for ey in ent_cuts:
@@ -1019,10 +1094,10 @@ def build_exterior_shell_and_roofs(col, root):
 
         mb_wall.box(x_tw, x_te, ye0, ye1, Z_GRADE, Z_PARAPET, "YONG_Limestone_Ashlar",
                     face_mats={'+y' if is_south else '-y': "YONG_Int_Plaster"})
-        # Limestone end-wall return cheeks where South/North wing steps inward to the narrower end tower!
+        # Limestone end-wall return cheeks where South/North wing steps inward to the narrower end tower (FULL HEIGHT Z_GRADE..Z_PARAPET -> watertight 1F SW & NW ends!)
         mb_wall.box(x_te + 0.004, x_wing_e - WT_EXT - 0.004, y_ret0, y_ret1, Z_GRADE, Z_PARAPET, "YONG_Limestone_Ashlar",
                     face_mats={'+y' if is_south else '-y': "YONG_Int_Plaster"})
-        mb_wall.box(x_wing_w + WT_EXT + 0.004, x_tw - 0.004, y_ret0, y_ret1, Z_F2, Z_PARAPET, "YONG_Limestone_Ashlar",
+        mb_wall.box(x_wing_w + 0.004, x_tw - 0.004, y_ret0, y_ret1, Z_GRADE, Z_PARAPET, "YONG_Limestone_Ashlar",
                     face_mats={'+y' if is_south else '-y': "YONG_Int_Plaster"})
         # Limestone corner framing pilasters & top cornice header framing BOTH 10-story stairwell glass slots!
         for x_st, side in ((x_te, '+x'), (x_tw, '-x')):
@@ -1091,14 +1166,22 @@ def build_exterior_shell_and_roofs(col, root):
             mb_trim.cyl(gx, gy, Z_CAN_LOW - shell_t - 0.36, Z_CAN_LOW - shell_t - 0.006, 0.015, 0.015, 8, "YONG_Alum_Silver")
             mb_trim.ellipsoid(gx, gy, Z_CAN_LOW - shell_t - 0.48, 0.14, 0.14, 0.14, "YONG_Emit_Warm", segs=14, rings=8)
 
-    # --- D. THREE 1-STORY WEST PROJECTING BASE WINGS (LiDAR 3.9-4.7 m + sv_08!) ---
-    def build_west_1f_wing(x0, x1, y0, y1, z_top, n_bays=3, has_door=False, bump=None):
+    # --- D. THREE 1-STORY WEST PROJECTING BASE WINGS (LiDAR 3.9-4.7 m + sv_08 — 100% WATERTIGHT!) ---
+    def build_west_1f_wing(x0, x1_orig, y0, y1, z_top, n_bays=3, has_door=False, bump=None, has_end_piers=True):
         # Inset Y slightly by 12 mm clear of 10-story limestone shear piers -> 0 SAT!
         y0 = y0 + 0.012; y1 = y1 - 0.012
-        x1 = x1 - 0.25  # cleanly clear of 0.24 m projecting limestone shear piers -> 0 SAT!
+        x1 = x1_orig - 0.25  # exterior outer return stops clear of 0.24 m projecting limestone shear piers -> 0 SAT!
         z_roof = z_top - 0.24
         mb_wall.box(x0, x1, y0, y1, z_roof, z_top - 0.08, "YONG_Limestone_Ashlar",
                     face_mats={'+z': "YONG_Roof_EPDM", '-z': "YONG_Int_Ceiling"})
+        # Watertight roof/ceiling bridge strictly between projecting limestone piers sealing the step into main tower (ZERO sky slits, 0 SAT!)
+        yb_a = y0 + (0.72 if has_end_piers else 0.02)
+        yb_b = y1 - (0.72 if has_end_piers else 0.02)
+        mb_wall.box(x1 + 0.006, x1_orig - 0.008, yb_a, yb_b, z_roof, z_top - 0.08, "YONG_Roof_EPDM",
+                    face_mats={'-z': "YONG_Int_Ceiling"})
+        # Interior plaster ceiling-step soffit bulkhead strictly below Z_F2 & 12 mm clear of F2 slab lip (0 sky leaks, 0 SAT!)
+        z_bh_top = min(z_roof - 0.008, Z_F2 - 0.016)
+        mb_intw.box(x1_orig + 0.004, x1_orig + WT_EXT - 0.064, yb_a, yb_b, Z_F1_CLG + 0.006, z_bh_top, "YONG_Int_Plaster")
         # Parapet coping around 3 outer edges (strictly above roof deck!)
         cw = 0.26
         mb_wall.box(x0, x0 + cw, y0, y1, z_top - 0.074, z_top + 0.04, "YONG_Limestone_Ashlar")
@@ -1109,30 +1192,58 @@ def build_exterior_shell_and_roofs(col, root):
                     face_mats={'+y': "YONG_Int_Plaster"})
         mb_wall.box(x0 + WT_EXT + 0.008, x1, y1 - WT_EXT, y1, Z_GRADE, z_roof - 0.006, "YONG_Limestone_Ashlar",
                     face_mats={'-y': "YONG_Int_Plaster"})
-        # West front wall bays (red stack-bonded brick framed by buff limestone piers!)
+        # West front wall bays (deep red-brown stack-bonded brick framed by buff limestone piers!)
         sf_bays = (1,) if has_door else ()
         build_ground_floor_bays_x(mb_wall, mb_trim, mb_glz, mb_intw, x0, y0, y1, n_bays, side='-x',
                                   clerestory=has_door, storefront_bays=sf_bays)
-        # Optional small GIS mechanical/service bumpout (v20..v23 on SW, v00/v33 on NW!)
+        # Upper frieze seal between lintel top (4.04 m) and wing roof underside (z_roof) so ZERO corner sky glint peeks in!
+        if z_roof > 4.05:
+            mb_wall.box(x0 - 0.04, x0 + WT_EXT, y0 + 0.006, y1 - 0.006, 4.046, z_roof - 0.004, "YONG_Limestone_Ashlar",
+                        face_mats={'+x': "YONG_Int_Plaster"})
+        # Articulated GIS mechanical/service bumpout w/ framed angled metallic louver blades (exact X >= -19.28, 0 SAT!)
         if bump:
             bx0, bx1, by0, by1 = bump
             mb_wall.box(bx0, bx1 - 0.008, by0, by1, Z_GRADE, z_roof - 0.40, "YONG_Limestone_Ashlar")
-            mb_trim.box(bx0 - 0.03, bx0 - 0.006, by0 + 0.25, by1 - 0.25, 1.20, 2.40, "YONG_Louver_Dark")
+            ly0, ly1, lz0, lz1 = by0 + 0.24, by1 - 0.24, 1.18, 2.42
+            # Dark recessed louver backing strictly inset 8 mm clear of aluminum frame + 8 tilted metallic blades!
+            mb_trim.box(bx0 - 0.014, bx0 - 0.006, ly0 + 0.054, ly1 - 0.054, lz0 + 0.054, lz1 - 0.054, "YONG_Louver_Dark")
+            mb_trim.box(bx0 - 0.030, bx0 - 0.006, ly0, ly0 + 0.044, lz0, lz1, "YONG_Alum_Silver")
+            mb_trim.box(bx0 - 0.030, bx0 - 0.006, ly1 - 0.044, ly1, lz0, lz1, "YONG_Alum_Silver")
+            mb_trim.box(bx0 - 0.030, bx0 - 0.006, ly0 + 0.048, ly1 - 0.048, lz0, lz0 + 0.044, "YONG_Alum_Silver")
+            mb_trim.box(bx0 - 0.030, bx0 - 0.006, ly0 + 0.048, ly1 - 0.048, lz1 - 0.044, lz1, "YONG_Alum_Silver")
+            n_bl = 8
+            bh = (lz1 - lz0 - 0.14) / n_bl
+            for bi_l in range(n_bl):
+                zb_l = lz0 + 0.08 + bi_l * bh
+                mb_trim.poly_prism_y(ly0 + 0.056, ly1 - 0.056, [
+                    (bx0 - 0.018, zb_l + bh * 0.65),
+                    (bx0 - 0.029, zb_l + bh * 0.15),
+                    (bx0 - 0.029, zb_l + bh * 0.02),
+                    (bx0 - 0.018, zb_l + bh * 0.52),
+                ], "YONG_Alum_Silver")
 
-    build_west_1f_wing(*W1_SW, n_bays=3, has_door=False, bump=(-18.04, -17.25, -47.23, -44.63))
-    build_west_1f_wing(*W1_CW, n_bays=3, has_door=True,  bump=None)
-    build_west_1f_wing(*W1_NW, n_bays=3, has_door=False, bump=(-19.25, -18.30, 37.20, 39.35))
+    build_west_1f_wing(*W1_SW, n_bays=3, has_door=False, bump=(-18.04, -17.25, -47.23, -44.63), has_end_piers=True)
+    build_west_1f_wing(*W1_CW, n_bays=3, has_door=True,  bump=None, has_end_piers=False)
+    build_west_1f_wing(*W1_NW, n_bays=3, has_door=False, bump=(-19.25, -18.30, 37.20, 39.35), has_end_piers=True)
 
     # --- E. RECESSED DARK-EPDM ROOF DECKS, LIMESTONE PARAPET COPING & ROOFTOP PENTHOUSES ---
-    # 3 recessed flat EPDM roof decks at Z_ROOF_DECK = 28.50 (strictly inside outer walls -> 0 SAT!)
+    # Recessed flat EPDM roof decks at Z_ROOF_DECK = 28.50 (strictly clear of stairwell limestone headers -> 0 SAT!)
     for (xa, xb, ya, yb) in [
         (X_SE_W + WT_EXT, X_SE_E - WT_EXT, Y_SW0 + 0.02, Y_SW1 - 0.02),
         (X_CE_W + WT_EXT, X_CE_E - WT_EXT, Y_CW0 + 0.02, Y_CW1 - 0.02),
         (X_NE_W + WT_EXT, X_NE_E - WT_EXT, Y_NW0 + 0.02, Y_NW1 - 0.02),
-        (X_ST_W + 0.38,   X_ST_E - 0.38,   Y_S_END0 + 0.52, Y_SW0 - 0.02),
-        (X_NT_W + 0.38,   X_NT_E - 0.38,   Y_NW1 + 0.02, Y_N_END1 - 0.52),
+        (X_ST_W + 0.37,   X_ST_E - 0.37,   Y_S_END0 + 0.51, Y_SW0 - 0.01),
+        (X_NT_W + 0.37,   X_NT_E - 0.37,   Y_NW1 + 0.01, Y_N_END1 - 0.51),
     ]:
         mb_roof.box(xa, xb, ya, yb, Z_CLGS[10], Z_ROOF_DECK, "YONG_Roof_EPDM", face_mats={'-z': "YONG_Int_Ceiling"})
+    # Narrow 10F stairwell ceiling edge seals strictly bridging the 0.21 m gap from roof deck to stairwell glass (airtight, 0 SAT!)
+    for (xa_s, xb_s, ya_s, yb_s) in [
+        (X_ST_W + 0.155, X_ST_W + 0.362, Y_S_END0 + 0.515, Y_SW0 - 0.172),
+        (X_ST_E - 0.362, X_ST_E - 0.155, Y_S_END0 + 0.515, Y_SW0 - 0.172),
+        (X_NT_W + 0.155, X_NT_W + 0.362, Y_NW1 + 0.172,    Y_N_END1 - 0.515),
+        (X_NT_E - 0.362, X_NT_E - 0.155, Y_NW1 + 0.172,    Y_N_END1 - 0.515),
+    ]:
+        mb_roof.box(xa_s, xb_s, ya_s, yb_s, Z_CLGS[10] - 0.024, Z_CLGS[10] - 0.004, "YONG_Int_Ceiling")
 
     # Perimeter buff Indiana limestone parapet wall caps strictly between end shear piers (0 SAT!)
     pw_c = 0.42
@@ -1174,40 +1285,53 @@ def build_exterior_shell_and_roofs(col, root):
     # --- F. EAST GRANT ST. SITE PLAZA, STEPS, RETAINING WALL & LOW EVERGREEN JUNIPER PLANTINGS (sv_01/09/10/11!) ---
     # Arrival concrete walk & steps directly under & in front of the scalloped canopy (strictly inside building XY bbox X <= 13.44!)
     mb_site.box(X_CE_E + 0.02, 13.42, -9.80, 8.20, Z_GRADE, 0.09, "YONG_Concrete_Gray")
-    # Stacked limestone retaining planter walls flanking the arrival steps (X = 12.10..13.42, sv_01/09!)
-    mb_site.box(12.20, 13.42, -9.60, -2.10, 0.094, 0.62, "YONG_Block_Retaining")
-    mb_site.box(12.20, 13.42,  1.20,  8.00, 0.094, 0.62, "YONG_Block_Retaining")
-    mb_site.box(12.28, 13.34, -9.52, -2.18, 0.624, 0.68, "YONG_Mulch_Dark")
-    mb_site.box(12.28, 13.34,  1.28,  7.92, 0.624, 0.68, "YONG_Mulch_Dark")
+    # Stacked split-face retaining planter walls flanking the arrival steps w/ overhanging limestone coping caps & mulch!
+    for (py0, py1) in ((-9.60, -2.10), (1.20, 8.00)):
+        mb_site.box(12.22, 13.38, py0, py1, 0.094, 0.56, "YONG_Block_Retaining")
+        # Overhanging 4-sided buff limestone coping rim around planter perimeter
+        mb_site.box(12.18, 13.42, py0 - 0.03, py0 + 0.14, 0.564, 0.64, "YONG_Limestone_Ashlar")
+        mb_site.box(12.18, 13.42, py1 - 0.14, py1 + 0.03, 0.564, 0.64, "YONG_Limestone_Ashlar")
+        mb_site.box(12.18, 12.36, py0 + 0.146, py1 - 0.146, 0.564, 0.64, "YONG_Limestone_Ashlar")
+        mb_site.box(13.24, 13.42, py0 + 0.146, py1 - 0.146, 0.564, 0.64, "YONG_Limestone_Ashlar")
+        mb_site.box(12.37, 13.23, py0 + 0.15, py1 - 0.15, 0.564, 0.615, "YONG_Mulch_Dark")
+        # Low varied evergreen juniper plantings seated inside the planter bed!
+        for k_p in range(3):
+            y_p = py0 + 1.15 + k_p * ((py1 - py0 - 2.30) / 2.0)
+            mb_site.ellipsoid(12.80 + 0.04 * (k_p - 1), y_p, 0.78, 0.34, 0.62 + 0.08 * (k_p % 2), 0.17,
+                              "YONG_Shrub_Juniper" if k_p % 2 == 0 else "YONG_Shrub_Juniper_Dark",
+                              segs=14, rings=6, smooth=True, rot_z=k_p * 1.13 + py0, wobble=0.25)
     # Center arrival steps + brushed-steel center handrail
     for si in range(3):
         mb_site.box(12.20 + si * 0.40, 12.58 + si * 0.40, -2.05, 1.15, 0.094, 0.24 + (2 - si) * 0.14, "YONG_Concrete_Gray")
     mb_site.cyl(12.35, -0.45, 0.50, 1.32, 0.020, 0.020, 10, "YONG_Alum_Silver")
     mb_site.cyl(13.30, -0.45, 0.24, 1.06, 0.020, 0.020, 10, "YONG_Alum_Silver")
     mb_site.poly_prism_y(-0.47, -0.43, [(12.35, 1.32), (13.30, 1.06), (13.30, 1.01), (12.35, 1.27)], "YONG_Alum_Silver")
-    # Lush low dark-evergreen juniper foundation beds hugging the East stack-bonded brick bays (sv_01/02/10/11!)
+    # Varied organic spreading evergreen juniper beds hugging East brick bays (irregular groupings, NOT marching identical pebbles!)
     hedge_beds = [
-        (X_CE_E + 0.08, X_CE_E + 1.55, 8.20, 30.80),
-        (X_CE_E + 0.08, X_CE_E + 1.55, -32.60, -10.00),
-        (X_SE_E + 0.08, X_SE_E + 1.45, -56.40, -35.60),
-        (X_NE_E + 0.08, X_NE_E + 1.45,  34.00,  54.60),
+        (X_CE_E + 0.08, X_CE_E + 1.65, 8.20, 30.80),
+        (X_CE_E + 0.08, X_CE_E + 1.65, -32.60, -10.00),
+        (X_SE_E + 0.08, X_SE_E + 1.55, -56.40, -35.60),
+        (X_NE_E + 0.08, X_NE_E + 1.55,  34.00,  54.60),
     ]
     shrub_idx = 0
     for (hx0, hx1, hy0, hy1) in hedge_beds:
         mb_site.box(hx0, hx1, hy0, hy1, Z_GRADE, 0.05, "YONG_Mulch_Dark")
-        n_sh = max(5, int((hy1 - hy0) / 1.85))
-        for si in range(n_sh):
+        # Irregular organic spreading juniper masses separated cleanly (varied lengths/widths/heights/shades -> 0 same-mat SAT!)
+        cur_y = hy0 + 0.95
+        while cur_y < hy1 - 0.95:
             shrub_idx += 1
-            sy = hy0 + (si + 0.5) * (hy1 - hy0) / n_sh
-            sx = 0.5 * (hx0 + hx1)
-            # Lush multi-lobed organic evergreen juniper shrub (single continuous sculpted crown -> 0 same-mat SAT!)
-            jx = 0.94 + 0.045 * ((shrub_idx * 3) % 5)
-            jy = 0.92 + 0.052 * ((shrub_idx * 5) % 5)
-            jz = 0.90 + 0.048 * ((shrub_idx * 2) % 5)
-            rx, ry, rz = 0.56 * jx, 0.72 * jy, 0.36 * jz
-            cz = rz * 1.18 + 0.052
-            mb_site.ellipsoid(sx, sy, cz, rx, ry, rz, "YONG_Shrub_Juniper",
-                              segs=16, rings=7, smooth=True, rot_z=shrub_idx * 0.77, wobble=0.22)
+            ry = 0.72 + 0.42 * (((shrub_idx * 7) % 5) / 4.0)   # 0.72 .. 1.14 m varied spreading lengths
+            rx = 0.42 + 0.22 * (((shrub_idx * 3) % 4) / 3.0)   # 0.42 .. 0.64 m varied widths
+            rz = 0.24 + 0.18 * (((shrub_idx * 5) % 4) / 3.0)   # 0.24 .. 0.42 m varied natural heights
+            sx = 0.5 * (hx0 + hx1) + 0.14 * ((((shrub_idx * 11) % 5) - 2) / 2.0)
+            if cur_y + ry > hy1 - 0.15:
+                break
+            cz = rz * 1.16 + 0.052
+            smat = "YONG_Shrub_Juniper" if shrub_idx % 3 != 0 else "YONG_Shrub_Juniper_Dark"
+            mb_site.ellipsoid(sx, cur_y, cz, rx, ry, rz, smat,
+                              segs=15 + (shrub_idx % 4), rings=7, smooth=True,
+                              rot_z=shrub_idx * 0.89, wobble=0.28)
+            cur_y += ry * 2.05 + 0.35 + 0.45 * (((shrub_idx * 13) % 3) / 2.0)
 
     for mb in (mb_wall, mb_cw, mb_glz, mb_trim, mb_roof, mb_site, mb_intw):
         mb.finalize()
@@ -1222,42 +1346,63 @@ def build_all_four_stairwells(col, root):
     mb_fix = MeshBuilder("YONG_Int_Stairwell_Lights", col, root)
 
     # 4 corner stairwell shaft footprints kept >= 0.48 m clear of exterior stairwell glass (0 blocked glazing!)
+    # Format: (tag, x0, x1, y0, y1, is_east, is_south)
     shafts = [
-        ("SE", -4.40, X_ST_E - 0.62, Y_S_END0 + 0.54, Y_SW0 - 0.04, True),
-        ("SW", X_ST_W + 0.62, -7.75, Y_S_END0 + 0.54, Y_SW0 - 0.04, False),
-        ("NE", -4.40, X_NT_E - 0.62, Y_NW1 + 0.04, Y_N_END1 - 0.54, True),
-        ("NW", X_NT_W + 0.62, -7.75, Y_NW1 + 0.04, Y_N_END1 - 0.54, False),
+        ("SE", -4.40, X_ST_E - 0.62, Y_S_END0 + 0.54, Y_SW0 - 0.18, True,  True),
+        ("SW", X_ST_W + 0.62, -7.75, Y_S_END0 + 0.54, Y_SW0 - 0.18, False, True),
+        ("NE", -4.40, X_NT_E - 0.62, Y_NW1 + 0.18, Y_N_END1 - 0.54, True,  False),
+        ("NW", X_NT_W + 0.62, -7.75, Y_NW1 + 0.18, Y_N_END1 - 0.54, False, False),
     ]
 
-    for tag, x0, x1, y0, y1, is_east in shafts:
+    for tag, x0, x1, y0, y1, is_east, is_south in shafts:
         xm = 0.5 * (x0 + x1)
         ym = 0.5 * (y0 + y1)
-        # Inner solid fire-rated shaft separation wall separating stair from center vestibule (w/ cased doorways on F1..F10!)
+        # 1. Inner solid fire-rated shaft wall separating stair from center vestibule (doorways 100% ON solid landing!)
         w_x = x0 - 0.16 if is_east else x1
-        door_ops = [(y0 + 0.60, y0 + 1.65, Z_FLRS[k], Z_FLRS[k] + 2.18) for k in range(1, 11)]
+        door_a, door_b = y0 + 0.14, y0 + 1.12
+        door_ops = [(door_a, door_b, Z_FLRS[k], Z_FLRS[k] + 2.18) for k in range(1, 11)]
         build_punched_wall_x(mb_st, y0, y1, w_x, w_x + 0.16, Z_F1, Z_CLGS[10], door_ops, "YONG_Int_Plaster")
+        # Cased fire-rated walnut stairwell doors on EVERY floor F1..F10 (swinging cleanly into corridor vestibule!)
+        for k in range(1, 11):
+            add_interior_door(mb_st, 'X', w_x + 0.08, door_a, door_b, Z_FLRS[k],
+                              open_dir=(-1 if is_east else 1), open_ajar=(k in (1, 5, 10)))
+        # 2. Wing-side solid fire-rated shaft back wall separating stairwell from adjacent office wing (100% enclosed!)
+        wy0, wy1 = (Y_SW0 - 0.16, Y_SW0 - 0.004) if is_south else (Y_NW1 + 0.004, Y_NW1 + 0.16)
+        wx_a = w_x if is_east else (x0 - 0.435)
+        wx_b = (x1 + 0.435) if is_east else (w_x + 0.16)
+        mb_st.box(wx_a, wx_b, wy0, wy1, Z_F1, Z_CLGS[10] - 0.004, "YONG_Int_Plaster")
 
-        # Continuous switchback flights from Floor k -> Floor k+1 (k = 1..9) with smooth sloped soffits & guardrails!
+        # Continuous switchback flights from Floor k -> Floor k+1 (k = 1..9) with smooth sloped soffits & code-compliant guardrails!
+        lan_a, lan_b = y0 + 0.02, y0 + 1.24
+        mid_a, mid_b = y1 - 0.88, y1 - 0.02
+        run_a, run_b = lan_b + 0.01, mid_a - 0.01
+        run = run_b - run_a
+        xg = (x1 - 0.045) if is_east else (x0 + 0.045)  # outer glass-side guardrail X
+
         for k in range(1, 10):
             zb = Z_FLRS[k]
             zt = Z_FLRS[k + 1]
             zm = 0.5 * (zb + zt)
-            # Floor landing at y0..y0+1.10 (door side) and mid-landing at y1-0.95..y1
-            lan_a, lan_b = y0 + 0.02, y0 + 1.05
-            mid_a, mid_b = y1 - 0.92, y1 - 0.02
-            run_a, run_b = lan_b + 0.01, mid_a - 0.01
-            run = run_b - run_a
             n_steps = 9 if k == 1 else 7
             rz = (zm - zb) / n_steps
             tr = run / n_steps
 
-            # Main floor landing slab (F2..F10; F1 already sits on ground slab)
+            # Main floor landing slab (F2..F9; F1 sits on ground slab)
             if k > 1:
                 mb_st.box(x0 + 0.02, x1 - 0.02, lan_a, lan_b, zb - 0.18, zb, "YONG_Terrazzo_Light",
                           face_mats={'-z': "YONG_Int_Ceiling"})
-            # Mid-landing slab + twin structural corner steel support columns
+                # Outer glass-side safety guardrail on floor landing
+                mb_st.box(xg - 0.020, xg + 0.020, lan_a + 0.04, lan_b - 0.04, zb + 0.93, zb + 0.98, "YONG_Stainless")
+                for bi in range(4):
+                    by_g = lan_a + 0.08 + (lan_b - lan_a - 0.16) * bi / 3.0
+                    mb_st.box(xg - 0.014, xg + 0.014, by_g - 0.014, by_g + 0.014, zb + 0.004, zb + 0.926, "YONG_Alum_Dark")
+            # Mid-landing slab + twin structural corner steel support columns (F1) + full outer glass-side guardrail!
             mb_st.box(x0 + 0.02, x1 - 0.02, mid_a, mid_b, zm - 0.18, zm, "YONG_Terrazzo_Light",
                       face_mats={'-z': "YONG_Int_Ceiling"})
+            mb_st.box(xg - 0.020, xg + 0.020, mid_a + 0.04, mid_b - 0.04, zm + 0.93, zm + 0.98, "YONG_Stainless")
+            for bi in range(4):
+                by_g = mid_a + 0.08 + (mid_b - mid_a - 0.16) * bi / 3.0
+                mb_st.box(xg - 0.014, xg + 0.014, by_g - 0.014, by_g + 0.014, zm + 0.004, zm + 0.926, "YONG_Alum_Dark")
             if k == 1:
                 mb_st.box(x0 + 0.03, x0 + 0.13, mid_b - 0.10, mid_b, zb, zm - 0.184, "YONG_Alum_Dark")
                 mb_st.box(x1 - 0.13, x1 - 0.03, mid_b - 0.10, mid_b, zb, zm - 0.184, "YONG_Alum_Dark")
@@ -1279,35 +1424,56 @@ def build_all_four_stairwells(col, root):
                 yb = run_b - i * tr
                 mb_st.box(xm + 0.06, x1 - 0.03, yb - tr, yb, za - 0.05, za, "YONG_Terrazzo_Dark")
 
-            # Sloped center steel closed stringers + brushed-steel handrails + vertical balusters!
-            mb_st.poly_prism_x(xm - 0.052, xm - 0.020, [
+            # Sloped center steel handrails + anchored balusters strictly resting ON sloped stair stringers (ZERO hanging below soffit!)
+            mb_st.poly_prism_x(xm - 0.054, xm - 0.022, [
                 (run_a, zb + 0.92), (run_b, zm + 0.92), (run_b, zm + 0.97), (run_a, zb + 0.97)
             ], "YONG_Stainless")
-            mb_st.poly_prism_x(xm + 0.020, xm + 0.052, [
+            mb_st.poly_prism_x(xm + 0.022, xm + 0.054, [
                 (run_b, zm + 0.92), (run_a, zt + 0.92), (run_a, zt + 0.97), (run_b, zm + 0.97)
             ], "YONG_Stainless")
-            for bi in range(6):
-                frac = (bi + 0.5) / 6.0
+            # Sloped stringer curbs anchoring baluster bases cleanly on both flights
+            mb_st.poly_prism_x(xm - 0.054, xm - 0.022, [
+                (run_a + 0.01, zb + 0.04), (run_b - 0.01, zm + 0.04), (run_b - 0.01, zm - 0.06), (run_a + 0.01, zb - 0.06)
+            ], "YONG_Alum_Dark")
+            mb_st.poly_prism_x(xm + 0.022, xm + 0.054, [
+                (run_b - 0.01, zm + 0.04), (run_a + 0.01, zt + 0.04), (run_a + 0.01, zt - 0.06), (run_b - 0.01, zm - 0.06)
+            ], "YONG_Alum_Dark")
+            for bi in range(5):
+                frac = (bi + 0.5) / 5.0
                 yp = run_a + frac * run
                 z1 = zb + frac * (zm - zb)
                 z2 = zt - frac * (zt - zm)
-                mb_st.box(xm - 0.044, xm - 0.028, yp - 0.012, yp + 0.012, z1, z1 + 0.916, "YONG_Alum_Dark")
-                mb_st.box(xm + 0.028, xm + 0.044, yp - 0.012, yp + 0.012, z2, z2 + 0.916, "YONG_Alum_Dark")
-            # Mid-landing guardrail along center turn
-            mb_st.box(xm - 0.04, xm + 0.04, mid_a, mid_a + 0.05, zm, zm + 0.97, "YONG_Alum_Dark")
+                mb_st.box(xm - 0.046, xm - 0.030, yp - 0.012, yp + 0.012, z1 + 0.044, z1 + 0.916, "YONG_Alum_Dark")
+                mb_st.box(xm + 0.030, xm + 0.046, yp - 0.012, yp + 0.012, z2 + 0.044, z2 + 0.916, "YONG_Alum_Dark")
+            # Grounded center newel post & short turn rail at mid-landing
+            mb_st.box(xm - 0.044, xm + 0.044, mid_a + 0.004, mid_a + 0.052, zm + 0.004, zm + 0.97, "YONG_Alum_Dark")
 
-        # Floor 10 top landing slab + safety guardrail around stairwell opening!
-        mb_st.box(x0 + 0.02, x1 - 0.02, y0 + 0.02, y0 + 1.05, Z_FLRS[10] - 0.18, Z_FLRS[10], "YONG_Terrazzo_Light",
+        # Floor 10 top landing slab + code-compliant safety guardrails along BOTH open shaft drop-off AND glass side (100% CLEAR of doorway!)
+        mb_st.box(x0 + 0.02, x1 - 0.02, lan_a, lan_b, Z_FLRS[10] - 0.18, Z_FLRS[10], "YONG_Terrazzo_Light",
                   face_mats={'-z': "YONG_Int_Ceiling"})
-        mb_st.box(x0 + 0.04, xm - 0.04, y0 + 1.00, y0 + 1.04, Z_FLRS[10] + 0.94, Z_FLRS[10] + 0.99, "YONG_Stainless")
+        # Open well drop-off guardrail (at y = lan_b - 0.04, strictly clear of door_a..door_b = y0+0.14..y0+1.12!)
+        mb_st.box(x0 + 0.04, xm - 0.02, lan_b - 0.055, lan_b - 0.015, Z_FLRS[10] + 0.93, Z_FLRS[10] + 0.98, "YONG_Stainless")
         for bi in range(5):
-            bx = x0 + 0.08 + (xm - x0 - 0.16) * bi / 4.0
-            mb_st.box(bx - 0.012, bx + 0.012, y0 + 1.005, y0 + 1.035, Z_FLRS[10], Z_FLRS[10] + 0.936, "YONG_Alum_Dark")
+            bx = x0 + 0.07 + (xm - x0 - 0.12) * bi / 4.0
+            mb_st.box(bx - 0.014, bx + 0.014, lan_b - 0.048, lan_b - 0.022, Z_FLRS[10] + 0.004, Z_FLRS[10] + 0.926, "YONG_Alum_Dark")
+        # Outer glass-side guardrail on 10F top landing
+        mb_st.box(xg - 0.020, xg + 0.020, lan_a + 0.04, lan_b - 0.04, Z_FLRS[10] + 0.93, Z_FLRS[10] + 0.98, "YONG_Stainless")
+        for bi in range(4):
+            by_g = lan_a + 0.08 + (lan_b - lan_a - 0.16) * bi / 3.0
+            mb_st.box(xg - 0.014, xg + 0.014, by_g - 0.014, by_g + 0.014, Z_FLRS[10] + 0.004, Z_FLRS[10] + 0.926, "YONG_Alum_Dark")
 
-        # Native stairwell luminaires on F1, F5, F10 (keeps light count clean & bright!)
-        for k_l in (1, 5, 10):
-            add_downlight(mb_fix, col, root, f"Stair_{tag}_F{k_l}", xm, ym, Z_CLGS[k_l], r=0.14, energy=48.0, warm=False,
-                          add_light=(tag == "SE" and k_l in (1, 10)))
+        # Stairwell lighting strictly mounted on SOLID surfaces (10F solid ceiling downlight + flush wall sconces on inner fire wall — ZERO floating disks!)
+        add_downlight(mb_fix, col, root, f"Stair_{tag}_F10_Ceil", xm, 0.5*(lan_a + lan_b), Z_CLGS[10], r=0.16, energy=115.0, warm=False,
+                      add_light=(tag == "SE"))
+        sx_w = (w_x + 0.164) if is_east else (w_x - 0.054)
+        for k_s in (1, 3, 5, 7, 9):
+            zs = Z_FLRS[k_s] + 2.30
+            mb_fix.box(sx_w, sx_w + 0.050, door_a + 0.12, door_b - 0.12, zs, zs + 0.08, "YONG_Alum_Silver")
+            mb_fix.box(sx_w + (0.052 if is_east else -0.012), sx_w + (0.062 if is_east else -0.002),
+                       door_a + 0.16, door_b - 0.16, zs + 0.01, zs + 0.07, "YONG_Emit_Cool")
+            if tag == "SE" and k_s in (1, 5):
+                add_native_light(col, root, f"Stair_{tag}_F{k_s}_Sconce",
+                                 (xm, 0.5*(lan_a + lan_b), zs - 0.04), energy=95.0, size_x=0.35, size_y=0.70, warm=False)
 
     mb_st.finalize()
     mb_fix.finalize()
@@ -1316,18 +1482,34 @@ def build_all_four_stairwells(col, root):
 # =============================================================================
 # 6. REUSABLE ARCHITECTURAL INTERIORS (RESTROOMS, OFFICES, CONFERENCE, LOUNGES)
 # =============================================================================
-def add_ada_restroom(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, door_side='+x', add_light=True):
-    """Multi-fixture commercial ADA Restroom: ceramic tile floor, continuous subway-tile wainscot,
-    carved quartz vanity w/ 3 true 3D hollow recessed porcelain sink basins + chrome gooseneck faucets,
-    framed mirror + linear vanity light, 3 floor-pilastered slate toilet stalls w/ sculpted toilets!"""
+def add_ada_restroom(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, door_side='+x', add_light=True, door_span=None):
+    """Multi-fixture commercial ADA Restroom: ceramic tile floor, 4-wall subway-tile wainscot,
+    carved quartz vanity w/ 3 hollow porcelain basins, soap dispensers, towel/waste unit,
+    framed mirror + linear light, 3 floor-pilastered slate stalls w/ middle door ajar showing porcelain toilet!"""
     # Ceramic tile floor (+6 mm proud of slab -> 0 SAT!)
     mb.box(x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, zf + 0.006, zf + 0.016, "YONG_Bath_Floor_Tile")
     zf_t = zf + 0.016
-    # Continuous white subway tile wainscot around solid wet walls (keep West exterior wall <= 0.72 m clear of window sills!)
+    # Continuous white subway tile wainscot wrapping ALL 4 WALLS (West exterior wall <= 0.68 m clear of sills!)
     mb.box(x0 + 0.02, x1 - 0.02, y1 - 0.044, y1 - 0.018, zf_t + 0.004, zf_t + 1.35, "YONG_Subway_Tile")
     mb.box(x0 + 0.02, x1 - 0.02, y0 + 0.018, y0 + 0.044, zf_t + 0.004, zf_t + 1.35, "YONG_Subway_Tile")
     if door_side == '+x':
         mb.box(x0 + 0.018, x0 + 0.044, y0 + 0.048, y1 - 0.048, zf_t + 0.004, zf_t + 0.68, "YONG_Subway_Tile")
+        # 4th wall (East entry wall) subway tile wainscot strictly clear of cased doorway!
+        if door_span is not None:
+            da_w, db_w = door_span
+            if da_w - 0.04 > y0 + 0.05:
+                mb.box(x1 - 0.044, x1 - 0.018, y0 + 0.048, da_w - 0.04, zf_t + 0.004, zf_t + 1.35, "YONG_Subway_Tile")
+            if y1 - 0.05 > db_w + 0.04:
+                mb.box(x1 - 0.044, x1 - 0.018, db_w + 0.04, y1 - 0.048, zf_t + 0.004, zf_t + 1.35, "YONG_Subway_Tile")
+        else:
+            mb.box(x1 - 0.044, x1 - 0.018, y0 + 0.048, y1 - 0.048, zf_t + 0.004, zf_t + 1.35, "YONG_Subway_Tile")
+        # Recessed brushed-stainless paper towel dispenser + integrated waste bin on East entry wall beside vanity!
+        ty_a, ty_b = y0 + 0.78, y0 + 1.18
+        if door_span is None or ty_b < door_span[0] - 0.12:
+            mb.box(x1 - 0.11, x1 - 0.046, ty_a, ty_b, zf_t + 0.92, zf_t + 1.68, "YONG_Stainless")
+            mb.box(x1 - 0.118, x1 - 0.112, ty_a + 0.04, ty_b - 0.04, zf_t + 1.04, zf_t + 1.14, "YONG_Alum_Dark")
+            mb.box(x1 - 0.18, x1 - 0.046, ty_a - 0.02, ty_b + 0.02, zf_t + 0.02, zf_t + 0.68, "YONG_Stainless")
+            mb.box(x1 - 0.17, x1 - 0.06, ty_a + 0.02, ty_b - 0.02, zf_t + 0.684, zf_t + 0.70, "YONG_Alum_Dark")
         # Vanity along South wall (y0+0.06..y0+0.64), 3 stalls along North wall (y1-1.50..y1-0.06)
         vx0, vx1 = x0 + 0.25, x1 - 0.35
         n_sinks = 3
@@ -1363,13 +1545,15 @@ def add_ada_restroom(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, door_si
             mb.box(bx0 + 0.030, bx1 - 0.030, sy_c + 0.132, sy_c + 0.16, zf_t + 0.70, zf_t + 0.864, "YONG_Porcelain")
             mb.cyl(sxc, sy_c, zf_t + 0.702, zf_t + 0.712, 0.025, 0.025, 14, "YONG_Chrome")
             mb.gooseneck_faucet(sxc, y0 + 0.11, zf_t + 0.86, facing='+y', reach=0.15, rise=0.20, r=0.011)
+            # Brushed-stainless wall-mounted soap dispenser beside each faucet
+            mb.box(sxc + 0.24, sxc + 0.32, y0 + 0.048, y0 + 0.11, zf_t + 1.02, zf_t + 1.18, "YONG_Stainless")
             cur_x = bx1
         mb.box(cur_x, vx1, y0 + 0.05, y0 + 0.63, zf_t + 0.80, zf_t + 0.86, "YONG_Quartz_White")
         # Framed chrome mirror + glowing linear vanity bar
         mb.box(vx0 + 0.08, vx1 - 0.08, y0 + 0.050, y0 + 0.072, zf_t + 1.24, zf_t + 2.04, "YONG_Alum_Silver")
         mb.box(vx0 + 0.12, vx1 - 0.12, y0 + 0.074, y0 + 0.084, zf_t + 1.28, zf_t + 2.00, "YONG_Mirror")
         mb.box(vx0 + 0.25, vx1 - 0.25, y0 + 0.055, y0 + 0.14, zf_t + 2.08, zf_t + 2.15, "YONG_Emit_Cool")
-        # 3 floor-pilastered slate toilet stalls along North wall
+        # 3 floor-pilastered slate toilet stalls along North wall (middle stall ajar 55 deg revealing porcelain toilet!)
         st_y = y1 - 1.48
         st_x0, st_x1 = x0 + 0.18, x1 - 0.22
         mb.box(st_x0, st_x1, st_y - 0.026, st_y + 0.026, zf_t + 2.08, zf_t + 2.13, "YONG_Chrome")
@@ -1381,54 +1565,133 @@ def add_ada_restroom(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, door_si
             mb.box(px - 0.020, px + 0.020, st_y + 0.040, y1 - 0.05, zf_t + 0.28, zf_t + 1.96, "YONG_Stall_Slate")
         for si in range(n_st):
             sxc = st_x0 + (si + 0.5) * sw
-            mb.box(sxc - sw*0.43, sxc + sw*0.43, st_y - 0.018, st_y + 0.018, zf_t + 0.28, zf_t + 1.96, "YONG_Stall_Slate")
-            mb.box(sxc + sw*0.32, sxc + sw*0.38, st_y - 0.035, st_y + 0.035, zf_t + 1.02, zf_t + 1.07, "YONG_Chrome")
-            # Sculpted 20-seg porcelain commercial toilet
+            if si == 1:
+                # Middle stall door swung ajar inward (+Y) revealing sculpted porcelain commercial toilet!
+                px_hinge = sxc - sw * 0.43
+                dw_s = sw * 0.82
+                mb.box(px_hinge, px_hinge + 0.036, st_y + 0.04, st_y + 0.04 + dw_s, zf_t + 0.28, zf_t + 1.96, "YONG_Stall_Slate")
+                mb.box(px_hinge - 0.016, px_hinge + 0.052, st_y + dw_s - 0.08, st_y + dw_s - 0.02, zf_t + 1.02, zf_t + 1.07, "YONG_Chrome")
+            else:
+                mb.box(sxc - sw*0.43, sxc + sw*0.43, st_y - 0.018, st_y + 0.018, zf_t + 0.28, zf_t + 1.96, "YONG_Stall_Slate")
+                mb.box(sxc + sw*0.32, sxc + sw*0.38, st_y - 0.035, st_y + 0.035, zf_t + 1.02, zf_t + 1.07, "YONG_Chrome")
+            # Sculpted 20-seg porcelain commercial toilet + chrome flushometer
             mb.cyl(sxc, y1 - 0.44, zf_t, zf_t + 0.34, 0.11, 0.14, 20, "YONG_Porcelain", smooth=True)
             mb.cyl(sxc, y1 - 0.48, zf_t + 0.34, zf_t + 0.43, 0.16, 0.20, 20, "YONG_Porcelain", smooth=True)
             mb.cyl(sxc, y1 - 0.22, zf_t + 0.43, zf_t + 0.72, 0.022, 0.022, 10, "YONG_Chrome")
-    add_ceiling_troffer(mb_fix, col, root, f"Bath_{tag}", 0.5*(x0+x1), 0.5*(y0+y1), zc, energy=64.0, warm=False, add_light=add_light)
+    add_ceiling_troffer(mb_fix, col, root, f"Bath_{tag}", 0.5*(x0+x1), 0.5*(y0+y1), zc, energy=155.0, warm=False, add_light=add_light)
 
 
 def add_potted_ficus(mb, cx, cy, zf):
-    """Architectural indoor ficus tree in walnut planter box w/ dark soil, branched trunk & organic 8-cluster crown."""
-    mb.box(cx - 0.24, cx + 0.24, cy - 0.24, cy + 0.24, zf, zf + 0.56, "YONG_Wood_Walnut")
-    mb.box(cx - 0.21, cx + 0.21, cy - 0.21, cy + 0.21, zf + 0.564, zf + 0.58, "YONG_Mulch_Dark")
-    mb.cyl(cx, cy, zf + 0.58, zf + 1.24, 0.032, 0.020, 10, "YONG_Wood_Walnut", smooth=True)
-    mb.ellipsoid(cx, cy, zf + 1.56, 0.42, 0.42, 0.46, "YONG_Shrub_Juniper",
-                 segs=16, rings=8, smooth=True, rot_z=(cx + cy) * 0.73, wobble=0.24)
+    """Multi-branched architectural indoor parlor palm / ficus in walnut planter w/ 3 forked stems & 24 arched leaves!"""
+    mb.box(cx - 0.24, cx + 0.24, cy - 0.24, cy + 0.24, zf, zf + 0.52, "YONG_Wood_Walnut")
+    mb.box(cx - 0.26, cx + 0.26, cy - 0.26, cy + 0.26, zf + 0.524, zf + 0.56, "YONG_Wood_Walnut")
+    mb.box(cx - 0.21, cx + 0.21, cy - 0.21, cy + 0.21, zf + 0.562, zf + 0.58, "YONG_Mulch_Dark")
+    # 3 organic diverging woody trunks/branches rising out of planter soil
+    branches = [
+        ((cx, cy, zf + 0.58), (cx + 0.08, cy + 0.06, zf + 1.28), 0.024, 0.013),
+        ((cx, cy, zf + 0.58), (cx - 0.09, cy + 0.05, zf + 1.18), 0.022, 0.012),
+        ((cx, cy, zf + 0.58), (cx + 0.02, cy - 0.10, zf + 1.12), 0.020, 0.011),
+    ]
+    for bi, (p0, p1, r0, r1) in enumerate(branches):
+        mb.tube(p0, p1, r0, r1, 8, "YONG_Wood_Walnut", smooth=True)
+        # 8 sculpted arched botanical leaf fronds radiating from each branch tip (24 leaves total, 0 SAT!)
+        for li in range(8):
+            az = (2.0 * math.pi * li / 8.0) + bi * 0.42 + (cx + cy) * 0.15
+            tier_z = 0.04 * (li % 3)
+            p_leaf = (p1[0], p1[1], p1[2] - 0.06 + tier_z)
+            tilt = 0.26 + 0.14 * (li % 3)
+            llen = 0.44 + 0.09 * ((li + bi) % 3)
+            arch = 0.22 + 0.06 * (li % 2)
+            lmat = "YONG_Shrub_Juniper" if (li + bi) % 2 == 0 else "YONG_Shrub_Juniper_Dark"
+            mb.leaf_blade(p_leaf, az, tilt, llen, 0.13, arch, lmat)
 
 
 def add_office_chair(mb, cx, cy, zf, facing='+x', mat_up="YONG_Upholst_Charcoal"):
-    """Clean ergonomic modern office chair with 5-star base, stem, armrests, curved seat & backrest (0 clipping!)."""
-    mb.cyl(cx, cy, zf, zf + 0.06, 0.22, 0.05, 10, "YONG_Alum_Dark", smooth=True)
-    mb.cyl(cx, cy, zf + 0.06, zf + 0.43, 0.024, 0.024, 10, "YONG_Chrome", smooth=True)
-    mb.cushion_box(cx - 0.23, cx + 0.23, cy - 0.23, cy + 0.23, zf + 0.43, zf + 0.50, mat_up, bevel=0.022)
-    # Backrest & sleek aluminum armrests strictly clear of seat cushion (0 SAT!)
+    """Executive ergonomic swivel chair w/ true 5-star caster base, gas lift, contoured seat/back & sleek armrests."""
+    # True 5-spoke chrome star base + 5 floor-grounded caster wheels + pneumatic gas column!
+    mb.cyl(cx, cy, zf + 0.06, zf + 0.11, 0.036, 0.030, 10, "YONG_Alum_Dark", smooth=True)
+    for si in range(5):
+        ang = 2.0 * math.pi * si / 5.0 + 0.31
+        ex, ey = cx + 0.26 * math.cos(ang), cy + 0.26 * math.sin(ang)
+        mb.tube((cx, cy, zf + 0.085), (ex, ey, zf + 0.048), 0.015, 0.012, 6, "YONG_Alum_Dark", smooth=True)
+        mb.cyl(ex, ey, zf, zf + 0.045, 0.022, 0.022, 8, "YONG_Alum_Dark", smooth=True)
+    mb.cyl(cx, cy, zf + 0.11, zf + 0.41, 0.022, 0.022, 10, "YONG_Chrome", smooth=True)
+    mb.box(cx - 0.10, cx + 0.10, cy - 0.09, cy + 0.09, zf + 0.40, zf + 0.43, "YONG_Alum_Dark")
+    # Smoothly beveled contoured seat cushion
+    mb.cushion_box(cx - 0.23, cx + 0.23, cy - 0.23, cy + 0.23, zf + 0.434, zf + 0.505, mat_up, bevel=0.028)
+    # Gently contoured lumbar backrest + sleek armrests strictly clear of seat cushion (0 SAT!)
     if facing == '+x':
-        mb.cushion_box(cx - 0.25, cx - 0.19, cy - 0.21, cy + 0.21, zf + 0.54, zf + 0.96, mat_up, bevel=0.022)
-        mb.box(cx - 0.285, cx - 0.260, cy - 0.03, cy + 0.03, zf + 0.44, zf + 0.72, "YONG_Alum_Dark")
+        mb.cushion_box(cx - 0.255, cx - 0.185, cy - 0.21, cy + 0.21, zf + 0.535, zf + 0.96, mat_up, bevel=0.028)
+        mb.tube((cx - 0.08, cy, zf + 0.415), (cx - 0.22, cy, zf + 0.55), 0.018, 0.016, 6, "YONG_Alum_Dark", smooth=True)
         for s_y in (-1, 1):
             mb.box(cx - 0.06, cx + 0.02, cy + s_y*0.240, cy + s_y*0.264, zf + 0.46, zf + 0.65, "YONG_Alum_Dark")
-            mb.box(cx - 0.16, cx + 0.18, cy + s_y*0.236, cy + s_y*0.270, zf + 0.654, zf + 0.678, "YONG_Alum_Dark")
+            mb.box(cx - 0.16, cx + 0.18, cy + s_y*0.236, cy + s_y*0.270, zf + 0.654, zf + 0.680, "YONG_Alum_Dark")
     elif facing == '-x':
-        mb.cushion_box(cx + 0.19, cx + 0.25, cy - 0.21, cy + 0.21, zf + 0.54, zf + 0.96, mat_up, bevel=0.022)
-        mb.box(cx + 0.260, cx + 0.285, cy - 0.03, cy + 0.03, zf + 0.44, zf + 0.72, "YONG_Alum_Dark")
+        mb.cushion_box(cx + 0.185, cx + 0.255, cy - 0.21, cy + 0.21, zf + 0.535, zf + 0.96, mat_up, bevel=0.028)
+        mb.tube((cx + 0.08, cy, zf + 0.415), (cx + 0.22, cy, zf + 0.55), 0.018, 0.016, 6, "YONG_Alum_Dark", smooth=True)
         for s_y in (-1, 1):
             mb.box(cx - 0.02, cx + 0.06, cy + s_y*0.240, cy + s_y*0.264, zf + 0.46, zf + 0.65, "YONG_Alum_Dark")
-            mb.box(cx - 0.18, cx + 0.16, cy + s_y*0.236, cy + s_y*0.270, zf + 0.654, zf + 0.678, "YONG_Alum_Dark")
+            mb.box(cx - 0.18, cx + 0.16, cy + s_y*0.236, cy + s_y*0.270, zf + 0.654, zf + 0.680, "YONG_Alum_Dark")
     elif facing == '+y':
-        mb.cushion_box(cx - 0.21, cx + 0.21, cy - 0.25, cy - 0.19, zf + 0.54, zf + 0.96, mat_up, bevel=0.022)
-        mb.box(cx - 0.03, cx + 0.03, cy - 0.285, cy - 0.260, zf + 0.44, zf + 0.72, "YONG_Alum_Dark")
+        mb.cushion_box(cx - 0.21, cx + 0.21, cy - 0.255, cy - 0.185, zf + 0.535, zf + 0.96, mat_up, bevel=0.028)
+        mb.tube((cx, cy - 0.08, zf + 0.415), (cx, cy - 0.22, zf + 0.55), 0.018, 0.016, 6, "YONG_Alum_Dark", smooth=True)
         for s_x in (-1, 1):
             mb.box(cx + s_x*0.240, cx + s_x*0.264, cy - 0.06, cy + 0.02, zf + 0.46, zf + 0.65, "YONG_Alum_Dark")
-            mb.box(cx + s_x*0.236, cx + s_x*0.270, cy - 0.16, cy + 0.18, zf + 0.654, zf + 0.678, "YONG_Alum_Dark")
+            mb.box(cx + s_x*0.236, cx + s_x*0.270, cy - 0.16, cy + 0.18, zf + 0.654, zf + 0.680, "YONG_Alum_Dark")
     else:
-        mb.cushion_box(cx - 0.21, cx + 0.21, cy + 0.19, cy + 0.25, zf + 0.54, zf + 0.96, mat_up, bevel=0.022)
-        mb.box(cx - 0.03, cx + 0.03, cy + 0.260, cy + 0.285, zf + 0.44, zf + 0.72, "YONG_Alum_Dark")
+        mb.cushion_box(cx - 0.21, cx + 0.21, cy + 0.185, cy + 0.255, zf + 0.535, zf + 0.96, mat_up, bevel=0.028)
+        mb.tube((cx, cy + 0.08, zf + 0.415), (cx, cy + 0.22, zf + 0.55), 0.018, 0.016, 6, "YONG_Alum_Dark", smooth=True)
         for s_x in (-1, 1):
             mb.box(cx + s_x*0.240, cx + s_x*0.264, cy - 0.02, cy + 0.06, zf + 0.46, zf + 0.65, "YONG_Alum_Dark")
-            mb.box(cx + s_x*0.236, cx + s_x*0.270, cy - 0.18, cy + 0.16, zf + 0.654, zf + 0.678, "YONG_Alum_Dark")
+            mb.box(cx + s_x*0.236, cx + s_x*0.270, cy - 0.18, cy + 0.16, zf + 0.654, zf + 0.680, "YONG_Alum_Dark")
+
+
+def add_bookcase(mb, cx, cy, zf, facing='+y', w=1.24, d=0.34, h=1.52):
+    """4-shelf walnut office bookcase stocked with varied colorful Purdue volumes (0 SAT!)."""
+    book_mats = ("YONG_Book_Gold", "YONG_Book_Navy", "YONG_Book_Burgundy", "YONG_Book_Teal")
+    if facing in ('+y', '-y'):
+        x0, x1 = cx - w/2, cx + w/2
+        y0, y1 = cy - d/2, cy + d/2
+        mb.box(x0, x0 + 0.032, y0, y1, zf, zf + h, "YONG_Wood_Walnut")
+        mb.box(x1 - 0.032, x1, y0, y1, zf, zf + h, "YONG_Wood_Walnut")
+        mb.box(x0 + 0.034, x1 - 0.034, (y0 if facing == '+y' else y1 - 0.022), (y0 + 0.022 if facing == '+y' else y1), zf, zf + h, "YONG_Wood_Walnut")
+        for si in range(5):
+            zs = zf + 0.04 + si * ((h - 0.08) / 4.0)
+            mb.box(x0 + 0.036, x1 - 0.036, y0 + 0.026, y1 - 0.026, zs, zs + 0.026, "YONG_Wood_Walnut")
+            if si < 4:
+                bx = x0 + 0.07
+                bi = 0
+                while bx < x1 - 0.14:
+                    bw = 0.036 + 0.014 * ((si * 3 + bi) % 3)
+                    bh = 0.17 + 0.032 * ((si + bi * 5) % 4)
+                    mb.box(bx, bx + bw, y0 + 0.05, y1 - 0.05, zs + 0.030, zs + 0.030 + bh, book_mats[(si + bi) % 4])
+                    bx += bw + 0.014 + (0.04 if bi == 5 else 0.0)
+                    bi += 1
+    else:
+        x0, x1 = cx - d/2, cx + d/2
+        y0, y1 = cy - w/2, cy + w/2
+        mb.box(x0, x1, y0, y0 + 0.032, zf, zf + h, "YONG_Wood_Walnut")
+        mb.box(x0, x1, y1 - 0.032, y1, zf, zf + h, "YONG_Wood_Walnut")
+        mb.box((x0 if facing == '+x' else x1 - 0.022), (x0 + 0.022 if facing == '+x' else x1), y0 + 0.034, y1 - 0.034, zf, zf + h, "YONG_Wood_Walnut")
+        for si in range(5):
+            zs = zf + 0.04 + si * ((h - 0.08) / 4.0)
+            mb.box(x0 + 0.026, x1 - 0.026, y0 + 0.036, y1 - 0.036, zs, zs + 0.026, "YONG_Wood_Walnut")
+            if si < 4:
+                by = y0 + 0.07
+                bi = 0
+                while by < y1 - 0.14:
+                    bw = 0.036 + 0.014 * ((si * 3 + bi) % 3)
+                    bh = 0.17 + 0.032 * ((si + bi * 5) % 4)
+                    mb.box(x0 + 0.05, x1 - 0.05, by, by + bw, zs + 0.030, zs + 0.030 + bh, book_mats[(si + bi) % 4])
+                    by += bw + 0.014 + (0.04 if bi == 5 else 0.0)
+                    bi += 1
+
+
+def add_exit_sign(mb, cx, cy, zc):
+    """Ceiling-mounted double-sided glowing architectural green EXIT sign at corridor ends."""
+    mb.box(cx - 0.19, cx + 0.19, cy - 0.026, cy + 0.026, zc - 0.22, zc - 0.008, "YONG_Alum_Silver")
+    mb.box(cx - 0.16, cx + 0.16, cy - 0.032, cy - 0.028, zc - 0.19, zc - 0.04, "YONG_Emit_Exit")
+    mb.box(cx - 0.16, cx + 0.16, cy + 0.028, cy + 0.032, zc - 0.19, zc - 0.04, "YONG_Emit_Exit")
 
 
 def add_sofa(mb, cx, cy, zf, length=2.10, facing='+x', mat="YONG_Upholst_Charcoal"):
@@ -1477,17 +1740,30 @@ def add_sofa(mb, cx, cy, zf, length=2.10, facing='+x', mat="YONG_Upholst_Charcoa
 
 
 def add_office_desk(mb, cx, cy, zf, facing='+x', w=1.65, d=0.78, with_chair=True):
-    """Walnut executive desk w/ drawer pedestals, aluminum laptop/monitor & ergonomic chair."""
+    """Articulated walnut executive desk w/ 6 paneled pedestal drawers/pulls, modesty panel, monitor, keyboard, mouse & 5-star chair."""
     if facing in ('+x', '-x'):
         x0, x1 = cx - d/2, cx + d/2
         y0, y1 = cy - w/2, cy + w/2
         mb.box(x0, x1, y0, y1, zf + 0.72, zf + 0.76, "YONG_Wood_Walnut")
         mb.box(x0 + 0.03, x1 - 0.03, y0 + 0.02, y0 + 0.40, zf, zf + 0.72, "YONG_Wood_Walnut")
         mb.box(x0 + 0.03, x1 - 0.03, y1 - 0.40, y1 - 0.02, zf, zf + 0.72, "YONG_Wood_Walnut")
-        # Monitor on brushed-aluminum stand
-        mb.box(cx - 0.06, cx + 0.06, cy - 0.08, cy + 0.08, zf + 0.764, zf + 0.782, "YONG_Alum_Silver")
-        mb.box(cx - 0.02, cx + 0.02, cy - 0.02, cy + 0.02, zf + 0.782, zf + 0.90, "YONG_Alum_Silver")
-        mb.box(cx - 0.015, cx + 0.015, cy - 0.28, cy + 0.28, zf + 0.88, zf + 1.22, "YONG_Screen_Dark")
+        # Recessed modesty panel between pedestals
+        mx = (x1 - 0.09) if facing == '+x' else (x0 + 0.06)
+        mb.box(mx, mx + 0.03, y0 + 0.404, y1 - 0.404, zf + 0.14, zf + 0.716, "YONG_Wood_Door")
+        # Articulated 3-drawer fronts + brushed-chrome pulls facing sitter on BOTH pedestals
+        dx_f = (x0 + 0.016) if facing == '+x' else (x1 - 0.028)
+        dx_p = (x0 + 0.002) if facing == '+x' else (x1 - 0.014)
+        for py0, py1 in ((y0 + 0.04, y0 + 0.38), (y1 - 0.38, y1 - 0.04)):
+            for di, (za, zb) in enumerate(((0.08, 0.30), (0.32, 0.50), (0.52, 0.69))):
+                mb.box(dx_f, dx_f + 0.012, py0, py1, zf + za, zf + zb, "YONG_Wood_Door")
+                mb.box(dx_p, dx_p + 0.012, 0.5*(py0+py1)-0.05, 0.5*(py0+py1)+0.05, zf+0.5*(za+zb)-0.008, zf+0.5*(za+zb)+0.008, "YONG_Chrome")
+        # Monitor on brushed-aluminum stand + keyboard & mouse on desktop
+        sd = 1.0 if facing == '+x' else -1.0
+        mb.box(cx + sd*0.04 - 0.06, cx + sd*0.04 + 0.06, cy - 0.08, cy + 0.08, zf + 0.764, zf + 0.782, "YONG_Alum_Silver")
+        mb.box(cx + sd*0.04 - 0.02, cx + sd*0.04 + 0.02, cy - 0.02, cy + 0.02, zf + 0.782, zf + 0.90, "YONG_Alum_Silver")
+        mb.box(cx + sd*0.04 - 0.015, cx + sd*0.04 + 0.015, cy - 0.28, cy + 0.28, zf + 0.88, zf + 1.22, "YONG_Screen_Dark")
+        mb.box(cx - sd*0.18 - 0.065, cx - sd*0.18 + 0.065, cy - 0.19, cy + 0.19, zf + 0.764, zf + 0.778, "YONG_Alum_Dark")
+        mb.box(cx - sd*0.18 - 0.045, cx - sd*0.18 + 0.045, cy + sd*0.24, cy + sd*0.30, zf + 0.764, zf + 0.782, "YONG_Alum_Dark")
         if with_chair:
             chx = cx - 0.62 if facing == '+x' else cx + 0.62
             add_office_chair(mb, chx, cy, zf, facing=facing)
@@ -1497,9 +1773,20 @@ def add_office_desk(mb, cx, cy, zf, facing='+x', w=1.65, d=0.78, with_chair=True
         mb.box(x0, x1, y0, y1, zf + 0.72, zf + 0.76, "YONG_Wood_Walnut")
         mb.box(x0 + 0.02, x0 + 0.40, y0 + 0.03, y1 - 0.03, zf, zf + 0.72, "YONG_Wood_Walnut")
         mb.box(x1 - 0.40, x1 - 0.02, y0 + 0.03, y1 - 0.03, zf, zf + 0.72, "YONG_Wood_Walnut")
-        mb.box(cx - 0.08, cx + 0.08, cy - 0.06, cy + 0.06, zf + 0.764, zf + 0.782, "YONG_Alum_Silver")
-        mb.box(cx - 0.02, cx + 0.02, cy - 0.02, cy + 0.02, zf + 0.782, zf + 0.90, "YONG_Alum_Silver")
-        mb.box(cx - 0.28, cx + 0.28, cy - 0.015, cy + 0.015, zf + 0.88, zf + 1.22, "YONG_Screen_Dark")
+        my = (y1 - 0.09) if facing == '+y' else (y0 + 0.06)
+        mb.box(x0 + 0.404, x1 - 0.404, my, my + 0.03, zf + 0.14, zf + 0.716, "YONG_Wood_Door")
+        dy_f = (y0 + 0.016) if facing == '+y' else (y1 - 0.028)
+        dy_p = (y0 + 0.002) if facing == '+y' else (y1 - 0.014)
+        for px0, px1 in ((x0 + 0.04, x0 + 0.38), (x1 - 0.38, x1 - 0.04)):
+            for di, (za, zb) in enumerate(((0.08, 0.30), (0.32, 0.50), (0.52, 0.69))):
+                mb.box(px0, px1, dy_f, dy_f + 0.012, zf + za, zf + zb, "YONG_Wood_Door")
+                mb.box(0.5*(px0+px1)-0.05, 0.5*(px0+px1)+0.05, dy_p, dy_p + 0.012, zf+0.5*(za+zb)-0.008, zf+0.5*(za+zb)+0.008, "YONG_Chrome")
+        sd = 1.0 if facing == '+y' else -1.0
+        mb.box(cx - 0.08, cx + 0.08, cy + sd*0.04 - 0.06, cy + sd*0.04 + 0.06, zf + 0.764, zf + 0.782, "YONG_Alum_Silver")
+        mb.box(cx - 0.02, cx + 0.02, cy + sd*0.04 - 0.02, cy + sd*0.04 + 0.02, zf + 0.782, zf + 0.90, "YONG_Alum_Silver")
+        mb.box(cx - 0.28, cx + 0.28, cy + sd*0.04 - 0.015, cy + sd*0.04 + 0.015, zf + 0.88, zf + 1.22, "YONG_Screen_Dark")
+        mb.box(cx - 0.19, cx + 0.19, cy - sd*0.18 - 0.065, cy - sd*0.18 + 0.065, zf + 0.764, zf + 0.778, "YONG_Alum_Dark")
+        mb.box(cx + sd*0.24, cx + sd*0.30, cy - sd*0.18 - 0.045, cy - sd*0.18 + 0.045, zf + 0.764, zf + 0.782, "YONG_Alum_Dark")
         if with_chair:
             chy = cy - 0.62 if facing == '+y' else cy + 0.62
             add_office_chair(mb, cx, chy, zf, facing=facing)
@@ -1533,9 +1820,10 @@ def add_conference_room(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, n_pe
         mb.box(0.5*(da+db) - 0.05, 0.5*(da+db) + 0.05, y1 - 0.590, y1 - 0.578, zf_c + 0.60, zf_c + 0.62, "YONG_Brass_Gold")
     mb.box(cx - 1.14, cx + 1.14, y1 - 0.08, y1 - 0.04, zf_c + 1.02, zf_c + 2.13, "YONG_Alum_Dark")
     mb.box(cx - 1.10, cx + 1.10, y1 - 0.095, y1 - 0.082, zf_c + 1.05, zf_c + 2.10, "YONG_Screen_Dark")
-    # Architectural room cove baseboards along North & South solid walls
+    # Architectural room cove baseboards along ALL 4 walls (North, South, East curtain wall & West wall!)
     mb.box(x0 + 0.04, x1 - 0.04, y1 - 0.034, y1 - 0.018, zf + 0.018, zf + 0.12, "YONG_Int_Baseboard")
     mb.box(x0 + 0.04, x1 - 0.04, y0 + 0.018, y0 + 0.034, zf + 0.018, zf + 0.12, "YONG_Int_Baseboard")
+    mb.box(x1 - 0.034, x1 - 0.018, y0 + 0.04, y1 - 0.04, zf + 0.018, zf + 0.12, "YONG_Int_Baseboard")
     # Framed glass-aluminum whiteboard on West solid corridor wall (strictly clear of corridor doorway & jamb!)
     mb.box(x0 + 0.012, x0 + 0.036, y1 - 2.45, y1 - 0.65, zf_c + 0.96, zf_c + 2.08, "YONG_Alum_Silver")
     mb.box(x0 + 0.038, x0 + 0.048, y1 - 2.40, y1 - 0.70, zf_c + 1.01, zf_c + 2.03, "YONG_Whiteboard")
@@ -1543,13 +1831,13 @@ def add_conference_room(mb, mb_fix, col, root, x0, x1, y0, y1, zf, zc, tag, n_pe
     mb.box(cx - 0.88, cx + 0.88, y0 + 0.02, y0 + 0.06, zf_c + 1.10, zf_c + 2.08, "YONG_Brass_Gold")
     mb.uv_quad_pts((cx + 0.82, y0 + 0.066, zf_c + 1.16), (cx - 0.82, y0 + 0.066, zf_c + 1.16),
                    (cx - 0.82, y0 + 0.066, zf_c + 2.02), (cx + 0.82, y0 + 0.066, zf_c + 2.02), "YONG_Tex_CampusArt")
-    # Twin linear LED troffers
-    add_ceiling_troffer(mb_fix, col, root, f"Conf_{tag}_S", cx, cy - tbl_len*0.26, zc, sx=0.56, sy=1.35, energy=78.0, warm=False, add_light=add_light)
-    add_ceiling_troffer(mb_fix, col, root, f"Conf_{tag}_N", cx, cy + tbl_len*0.26, zc, sx=0.56, sy=1.35, energy=78.0, warm=False, add_light=add_light)
+    # Twin linear LED troffers (calibrated for neutral exposure=0.0..0.25!)
+    add_ceiling_troffer(mb_fix, col, root, f"Conf_{tag}_S", cx, cy - tbl_len*0.26, zc, sx=0.56, sy=1.35, energy=165.0, warm=False, add_light=add_light)
+    add_ceiling_troffer(mb_fix, col, root, f"Conf_{tag}_N", cx, cy + tbl_len*0.26, zc, sx=0.56, sy=1.35, energy=165.0, warm=False, add_light=add_light)
 
 
 def add_elevator_bank(mb, zf, zc):
-    """4-car brushed-stainless Elevator Bank facing East into the Central Elevator Lobby (X = X_EL_E = -8.36, Y = -6.0..+4.0)."""
+    """4-car brushed-stainless Elevator Bank facing East w/ stainless threshold sills & continuous baseboards (F1-F10)."""
     # Solid shaft back/sides on this floor
     mb.box(X_EL_W, X_EL_E - 0.16, Y_EL_0, Y_EL_0 + 0.16, zf, zc, "YONG_Int_Plaster")
     mb.box(X_EL_W, X_EL_E - 0.16, Y_EL_1 - 0.16, Y_EL_1, zf, zc, "YONG_Int_Plaster")
@@ -1558,13 +1846,22 @@ def add_elevator_bank(mb, zf, zc):
     door_ys = (-4.60, -2.20, 0.20, 2.60)
     ops = [(dy - 0.62, dy + 0.62, zf, zf + 2.22) for dy in door_ys]
     build_punched_wall_x(mb, Y_EL_0, Y_EL_1, X_EL_E - 0.16, X_EL_E, zf, zc, ops, "YONG_Int_Accent_Slate")
+    # Continuous dark architectural baseboards between & flanking elevator doors on EVERY floor F1..F10!
+    bb_spans = [(Y_EL_0 + 0.02, door_ys[0] - 0.64)]
+    for di_e in range(len(door_ys) - 1):
+        bb_spans.append((door_ys[di_e] + 0.64, door_ys[di_e + 1] - 0.64))
+    bb_spans.append((door_ys[-1] + 0.64, Y_EL_1 - 0.02))
+    for ya_b, yb_b in bb_spans:
+        mb.box(X_EL_E + 0.006, X_EL_E + 0.022, ya_b, yb_b, zf + 0.008, zf + 0.115, "YONG_Int_Baseboard")
     for dy in door_ys:
+        # Grooved brushed-stainless elevator floor threshold sill sealing the bottom door seam completely!
+        mb.box(X_EL_E - 0.15, X_EL_E + 0.020, dy - 0.618, dy + 0.618, zf - 0.006, zf + 0.008, "YONG_Stainless")
         # Brushed-stainless elevator jambs, header & twin sliding center-parting doors!
-        mb.box(X_EL_E - 0.14, X_EL_E + 0.015, dy - 0.62, dy - 0.56, zf + 0.004, zf + 2.22, "YONG_Stainless")
-        mb.box(X_EL_E - 0.14, X_EL_E + 0.015, dy + 0.56, dy + 0.62, zf + 0.004, zf + 2.22, "YONG_Stainless")
+        mb.box(X_EL_E - 0.14, X_EL_E + 0.015, dy - 0.62, dy - 0.56, zf + 0.010, zf + 2.22, "YONG_Stainless")
+        mb.box(X_EL_E - 0.14, X_EL_E + 0.015, dy + 0.56, dy + 0.62, zf + 0.010, zf + 2.22, "YONG_Stainless")
         mb.box(X_EL_E - 0.14, X_EL_E + 0.015, dy - 0.556, dy + 0.556, zf + 2.16, zf + 2.22, "YONG_Stainless")
-        mb.box(X_EL_E - 0.12, X_EL_E - 0.07, dy - 0.55, dy - 0.008, zf + 0.008, zf + 2.155, "YONG_Stainless")
-        mb.box(X_EL_E - 0.12, X_EL_E - 0.07, dy + 0.008, dy + 0.55, zf + 0.008, zf + 2.155, "YONG_Stainless")
+        mb.box(X_EL_E - 0.12, X_EL_E - 0.07, dy - 0.55, dy - 0.008, zf + 0.010, zf + 2.155, "YONG_Stainless")
+        mb.box(X_EL_E - 0.12, X_EL_E - 0.07, dy + 0.008, dy + 0.55, zf + 0.010, zf + 2.155, "YONG_Stainless")
         # Illuminated Purdue Gold floor indicator bar above each car!
         mb.box(X_EL_E + 0.006, X_EL_E + 0.028, dy - 0.20, dy + 0.20, zf + 2.28, zf + 2.38, "YONG_Brass_Gold")
     # Central call button panel between cars 2 & 3
@@ -1590,10 +1887,13 @@ def build_level1_interior(col, root):
     f1_slab(X_NE_W + WT_EXT, X_NE_E - WT_EXT, Y_NW0, Y_NW1, "YONG_Terrazzo_Light")
     f1_slab(X_ST_W + 0.36,   X_ST_E - 0.36,   Y_S_END0 + 0.50, Y_SW0, "YONG_Terrazzo_Light")
     f1_slab(X_NT_W + 0.36,   X_NT_E - 0.36,   Y_NW1, Y_N_END1 - 0.50, "YONG_Terrazzo_Light")
-    # 3 West 1-story base wings
+    # 3 West 1-story base wings + flush brushed-aluminum transition strips sealing slab joints (0 SAT, 0 floor groove!)
     f1_slab(W1_SW[0] + WT_EXT, X_SE_W + WT_EXT, Y_SW0 + WT_EXT, Y_SW1 - WT_EXT, "YONG_Carpet_Office")
     f1_slab(W1_CW[0] + WT_EXT, X_CE_W + WT_EXT, -8.35 + WT_EXT,  5.10 - WT_EXT, "YONG_Terrazzo_Light")
     f1_slab(W1_NW[0] + WT_EXT, X_NE_W + WT_EXT, Y_NW0 + WT_EXT, Y_NW1 - WT_EXT, "YONG_Carpet_Office")
+    mb_arch.box(X_SE_W + WT_EXT - 0.015, X_SE_W + WT_EXT + 0.015, Y_SW0 + 0.34, Y_SW1 - 0.34, Z_GRADE + 0.008, zf + 0.004, "YONG_Alum_Silver")
+    mb_arch.box(X_CE_W + WT_EXT - 0.015, X_CE_W + WT_EXT + 0.015, -8.35 + 0.34,  5.10 - 0.34, Z_GRADE + 0.008, zf + 0.004, "YONG_Alum_Silver")
+    mb_arch.box(X_NE_W + WT_EXT - 0.015, X_NE_W + WT_EXT + 0.015, Y_NW0 + 0.34, Y_NW1 - 0.34, Z_GRADE + 0.008, zf + 0.004, "YONG_Alum_Silver")
 
     # Geometric dark-terrazzo accent border & center medallion in 1F Grand Lobby (+4 mm proud -> 0 SAT!)
     mb_arch.box(-5.50, -0.35, -8.60, 7.90, zf + 0.004, zf + 0.010, "YONG_Terrazzo_Dark")
@@ -1604,19 +1904,14 @@ def build_level1_interior(col, root):
 
     # Corridor walls South of Lobby (-57.65 .. -9.08) & North of Lobby (+8.42 .. +55.80)
     # East corridor wall (X = X_COR_E = -5.80 .. -5.64) — standardized 1.20 m cased doorways on ALL rooms!
-    build_punched_wall_x(mb_arch, Y_SW0 + 0.04, -9.08, X_COR_E, X_COR_E + WT_INT, zf, zc, [
-        (-52.0, -50.8, zf, zf+2.18), (-42.0, -40.8, zf, zf+2.18), (-28.5, -27.3, zf, zf+2.18), (-18.5, -17.3, zf, zf+2.18)
-    ], "YONG_Int_Plaster")
-    build_punched_wall_x(mb_arch, 8.42, Y_NW1 - 0.04, X_COR_E, X_COR_E + WT_INT, zf, zc, [
-        (16.2, 17.4, zf, zf+2.18), (26.5, 27.7, zf, zf+2.18), (40.0, 41.2, zf, zf+2.18), (50.0, 51.2, zf, zf+2.18)
-    ], "YONG_Int_Plaster")
-    # West corridor wall (X = X_COR_W - WT_INT .. X_COR_W = -8.36 .. -8.20)
-    build_punched_wall_x(mb_arch, Y_SW0 + 0.04, -9.08, X_COR_W - WT_INT, X_COR_W, zf, zc, [
-        (-51.0, -49.8, zf, zf+2.18), (-41.0, -39.8, zf, zf+2.18), (-24.0, -22.8, zf, zf+2.18), (-13.5, -12.3, zf, zf+2.18)
-    ], "YONG_Int_Plaster")
-    build_punched_wall_x(mb_arch, 8.42, Y_NW1 - 0.04, X_COR_W - WT_INT, X_COR_W, zf, zc, [
-        (11.0, 12.2, zf, zf+2.18), (24.0, 25.2, zf, zf+2.18), (39.0, 40.2, zf, zf+2.18), (49.0, 50.2, zf, zf+2.18)
-    ], "YONG_Int_Plaster")
+    f1_e_s = [(-52.0, -50.8, zf, zf+2.18), (-42.0, -40.8, zf, zf+2.18), (-28.5, -27.3, zf, zf+2.18), (-18.5, -17.3, zf, zf+2.18)]
+    f1_e_n = [(16.2, 17.4, zf, zf+2.18), (26.5, 27.7, zf, zf+2.18), (40.0, 41.2, zf, zf+2.18), (50.0, 51.2, zf, zf+2.18)]
+    f1_w_s = [(-51.0, -49.8, zf, zf+2.18), (-41.0, -39.8, zf, zf+2.18), (-30.2, -29.0, zf, zf+2.18), (-21.0, -19.8, zf, zf+2.18), (-13.5, -12.3, zf, zf+2.18)]
+    f1_w_n = [(11.0, 12.2, zf, zf+2.18), (18.0, 19.2, zf, zf+2.18), (27.0, 28.2, zf, zf+2.18), (39.0, 40.2, zf, zf+2.18), (49.0, 50.2, zf, zf+2.18)]
+    build_punched_wall_x(mb_arch, Y_SW0 + 0.04, -9.08, X_COR_E, X_COR_E + WT_INT, zf, zc, f1_e_s, "YONG_Int_Plaster")
+    build_punched_wall_x(mb_arch, 8.42, Y_NW1 - 0.04, X_COR_E, X_COR_E + WT_INT, zf, zc, f1_e_n, "YONG_Int_Plaster")
+    build_punched_wall_x(mb_arch, Y_SW0 + 0.04, -9.08, X_COR_W - WT_INT, X_COR_W, zf, zc, f1_w_s, "YONG_Int_Plaster")
+    build_punched_wall_x(mb_arch, 8.42, Y_NW1 - 0.04, X_COR_W - WT_INT, X_COR_W, zf, zc, f1_w_n, "YONG_Int_Plaster")
     # Lobby North & South boundary walls — 100% SOLID behind ERNEST C. YOUNG HALL sign & Building Directory (ONLY corridor archway open!)
     build_punched_wall_y(mb_arch, X_CE_W + WT_EXT + 0.02, X_CE_E - WT_EXT - 0.02, -9.08, -8.92, zf, zc, [
         (X_COR_W, X_COR_E, zf, zf + 2.65)
@@ -1624,19 +1919,51 @@ def build_level1_interior(col, root):
     build_punched_wall_y(mb_arch, X_CE_W + WT_EXT + 0.02, X_CE_E - WT_EXT - 0.02,  8.26,  8.42, zf, zc, [
         (X_COR_W, X_COR_E, zf, zf + 2.65)
     ], "YONG_Int_Plaster")
-    # Cased ajar walnut doors along F1 corridors (including DRC Conference & Grad School Suite!)
-    for dy in (-52.0, -42.0, -28.5, -18.5, 16.2, 26.5, 40.0, 50.0):
-        add_interior_door(mb_arch, 'X', X_COR_E + 0.08, dy, dy + 1.20, zf, open_dir=1)
-    for dy in (-51.0, -41.0, -24.0, -13.5, 11.0, 24.0, 39.0, 49.0):
-        add_interior_door(mb_arch, 'X', X_COR_W - 0.08, dy, dy + 1.20, zf, open_dir=-1)
+    # Cased ajar walnut doors along F1 corridors (including DRC, Grad School & ALL West Student Services suites!)
+    for (da, db, _, _) in f1_e_s + f1_e_n:
+        add_interior_door(mb_arch, 'X', X_COR_E + 0.08, da, db, zf, open_dir=1)
+    for (da, db, _, _) in f1_w_s + f1_w_n:
+        add_interior_door(mb_arch, 'X', X_COR_W - 0.08, da, db, zf, open_dir=-1)
 
-    # Cross partitions for F1 Rooms — aligned strictly onto 1F West limestone piers (-16.40 & +14.00 -> 0 blocked glazing!)
-    # South ADA Restroom: X = X_CE_W+WT_EXT .. X_COR_W-WT_INT, Y = -16.40 .. -9.08 (solid brick + high clerestory on West -> 0 blocked glass!)
+    # Helper to add continuous dark cove baseboards along a corridor/room wall broken cleanly at doorways & cross partitions!
+    def add_wall_baseboards_x(mb_b, x_face, side_s, y_start, y_end, doors_list, z_flr, cross_ys=()):
+        cuts = sorted(
+            [(d[0] - 0.02, d[1] + 0.02) for d in doors_list if d[1] > y_start and d[0] < y_end]
+            + [(cy - 0.10, cy + 0.10) for cy in cross_ys if y_start < cy < y_end]
+        )
+        cur = y_start + 0.06
+        xa, xb = (x_face + 0.008, x_face + 0.022) if side_s > 0 else (x_face - 0.022, x_face - 0.008)
+        for ca, cb in cuts:
+            if ca > cur + 0.06:
+                mb_b.box(xa, xb, cur, ca, z_flr + 0.016, z_flr + 0.12, "YONG_Int_Baseboard")
+            cur = max(cur, cb)
+        if y_end - 0.06 > cur + 0.06:
+            mb_b.box(xa, xb, cur, y_end - 0.06, z_flr + 0.016, z_flr + 0.12, "YONG_Int_Baseboard")
+
+    # Continuous dark architectural baseboards along BOTH sides of ALL 1F corridor walls (broken cleanly at doors & cross partitions!)
+    add_wall_baseboards_x(mb_arch, X_COR_E, -1, Y_SW0 + 0.04, -9.08, f1_e_s, zf)
+    add_wall_baseboards_x(mb_arch, X_COR_E + WT_INT, +1, Y_SW0 + 0.04, -9.08, f1_e_s, zf, cross_ys=(-46.0, -34.48, -23.0))
+    add_wall_baseboards_x(mb_arch, X_COR_E, -1, 8.42, Y_NW1 - 0.04, f1_e_n, zf)
+    add_wall_baseboards_x(mb_arch, X_COR_E + WT_INT, +1, 8.42, Y_NW1 - 0.04, f1_e_n, zf, cross_ys=(22.0, 32.80, 45.0))
+    add_wall_baseboards_x(mb_arch, X_COR_W, +1, Y_SW0 + 0.04, -9.08, f1_w_s, zf)
+    add_wall_baseboards_x(mb_arch, X_COR_W - WT_INT, -1, Y_SW0 + 0.04, -16.56, f1_w_s, zf, cross_ys=(-46.0, -34.48, -24.74))
+    add_wall_baseboards_x(mb_arch, X_COR_W, +1, 8.42, Y_NW1 - 0.04, f1_w_n, zf)
+    add_wall_baseboards_x(mb_arch, X_COR_W - WT_INT, -1, 14.16, Y_NW1 - 0.04, f1_w_n, zf, cross_ys=(22.53, 32.80, 44.30))
+
+    # Cross partitions for F1 Rooms — aligned strictly onto 1F West limestone piers (-24.74, -16.40, +14.00, +22.53 -> 0 blocked glazing!)
+    # South ADA Restroom: X = X_CE_W+WT_EXT .. X_COR_W-WT_INT, Y = -16.40 .. -9.08
     mb_arch.box(X_CE_W + WT_EXT + 0.02, X_COR_W - WT_INT - 0.004, -16.56, -16.40, zf, zc, "YONG_Int_Plaster")
-    add_ada_restroom(mb_furn, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, -16.40, -9.10, zf, zc, "F1_South", door_side='+x', add_light=True)
-    # North ADA Restroom: X = X_CE_W+WT_EXT .. X_COR_W-WT_INT, Y = 8.42 .. 14.00 (solid brick + high clerestory on West -> 0 blocked glass!)
+    add_ada_restroom(mb_furn, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, -16.40, -9.10, zf, zc, "F1_South", door_side='+x', add_light=True, door_span=(-13.5, -12.3))
+    # North ADA Restroom: X = X_CE_W+WT_EXT .. X_COR_W-WT_INT, Y = 8.42 .. 14.00
     mb_arch.box(X_CE_W + WT_EXT + 0.02, X_COR_W - WT_INT - 0.004, 14.00, 14.16, zf, zc, "YONG_Int_Plaster")
-    add_ada_restroom(mb_furn, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, 8.44, 14.00, zf, zc, "F1_North", door_side='+x', add_light=True)
+    add_ada_restroom(mb_furn, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, 8.44, 14.00, zf, zc, "F1_North", door_side='+x', add_light=True, door_span=(11.0, 12.2))
+
+    # 1F West Student Services / Testing / Mailroom cross dividers (strictly on solid limestone piers -> 0 blocked glazing!)
+    for py_w in (-24.74, -34.48, 22.53, 32.80):
+        mb_arch.box(X_CE_W + WT_EXT + 0.02, X_COR_W - WT_INT - 0.004, py_w - 0.08, py_w + 0.08, zf, zc, "YONG_Int_Plaster")
+    # 1-story SW & NW West wing room dividers (mid-wing partitions w/ wide open archways + baseboards!)
+    build_punched_wall_y(mb_arch, W1_SW[0] + WT_EXT + 0.04, X_COR_W - WT_INT - 0.004, -46.08, -45.92, zf, zc, [(-13.8, -11.8, zf, zf + 2.35)], "YONG_Int_Plaster")
+    build_punched_wall_y(mb_arch, W1_NW[0] + WT_EXT + 0.04, X_COR_W - WT_INT - 0.004,  44.22,  44.38, zf, zc, [(-13.8, -11.8, zf, zf + 2.35)], "YONG_Int_Plaster")
 
     # DRC Suite (East South: Y = -33.0..-11.66) & Grad School Suite (East North: Y = +11.66..+31.50) cross dividers
     for py in (-23.0, -34.48, -46.0):
@@ -1644,13 +1971,22 @@ def build_level1_interior(col, root):
     for py in (22.0, 32.80, 45.0):
         mb_arch.box(X_COR_E + WT_INT + 0.004, X_NE_E - WT_EXT - 0.02 if py > 32 else X_CE_E - WT_EXT - 0.02, py - 0.08, py + 0.08, zf, zc, "YONG_Int_Plaster")
 
-    # Continuous dark architectural baseboards along Grand Lobby & Suite walls (+8 mm proud -> 0 SAT!)
+    # Continuous dark architectural baseboards along Grand Lobby, DRC, Grad School & 1F West suites (+8 mm proud -> 0 SAT!)
     for (bx0, bx1, by0, by1) in [
-        (X_EL_E + 0.008, X_EL_E + 0.024, Y_EL_0, Y_EL_1),
         (-5.76, -0.02, -8.91, -8.894),
         (-5.76, -0.02,  8.234, 8.25),
         (-5.60, -0.02, 21.894, 21.91),
         (-5.60, -0.02,  8.44,   8.456),
+        (-0.04, -0.022, 8.48,  21.88),
+        (-0.04, -0.022, -22.88, -9.12),
+        (-13.56, -8.40, -34.38, -34.364),
+        (-13.56, -8.40, -24.84, -24.824),
+        (-13.56, -8.40, -24.64, -24.624),
+        (-13.56, -8.40, -16.58, -16.564),
+        (-16.90, -16.884, Y_SW0 + 0.36, -46.12),
+        (-16.90, -16.884, -45.88, Y_SW1 - 0.36),
+        (-17.95, -17.934, Y_NW0 + 0.36,  44.18),
+        (-17.95, -17.934,  44.42, Y_NW1 - 0.36),
     ]:
         mb_arch.box(bx0, bx1, by0, by1, zf + 0.018, zf + 0.13, "YONG_Int_Baseboard")
 
@@ -1693,13 +2029,13 @@ def build_level1_interior(col, root):
         py_p = ly_c + (2.05 if ly_c > 0 else -2.05)
         add_potted_ficus(mb_furn, -5.18, py_p, zf + 0.020)
 
-    # Grand Lobby Warm Recessed Downlights & Linear Pendants (strictly disjoint -> 0 SAT!)
+    # Grand Lobby Warm Recessed Downlights & Linear Pendants (calibrated bright at neutral exposure!)
     for lx in (-3.8, -1.2):
         for ly in (-7.2, -3.5, 0.0, 3.5, 7.0):
-            add_downlight(mb_fix, col, root, f"Lob_{lx:.0f}_{ly:.0f}", lx, ly, zc, r=0.16, energy=78.0, warm=True,
+            add_downlight(mb_fix, col, root, f"Lob_{lx:.0f}_{ly:.0f}", lx, ly, zc, r=0.16, energy=145.0, warm=True,
                           add_light=(ly in (-7.2, 0.0, 7.0) or lx == -1.2))
-    add_ceiling_troffer(mb_fix, col, root, "Lob_Elev_S", -7.0, -3.5, zc, sx=0.55, sy=1.30, energy=85.0, warm=True, add_light=True)
-    add_ceiling_troffer(mb_fix, col, root, "Lob_Elev_N", -7.0,  2.0, zc, sx=0.55, sy=1.30, energy=85.0, warm=True, add_light=True)
+    add_ceiling_troffer(mb_fix, col, root, "Lob_Elev_S", -7.0, -3.5, zc, sx=0.55, sy=1.30, energy=165.0, warm=True, add_light=True)
+    add_ceiling_troffer(mb_fix, col, root, "Lob_Elev_N", -7.0,  2.0, zc, sx=0.55, sy=1.30, energy=165.0, warm=True, add_light=True)
 
     # --- D. 1F DISABILITY RESOURCE CENTER (DRC, South Wing) & GRADUATE SCHOOL (North Wing) ---
     # 1. DRC Welcome & Consultation Center (Y = -22.8..-11.8, East side X = -5.5..0.0)
@@ -1707,8 +2043,9 @@ def build_level1_interior(col, root):
     add_office_desk(mb_furn, -3.80, -14.80, zf + 0.018, facing='+x', w=2.20, d=0.82)
     add_office_desk(mb_furn, -2.40, -19.20, zf + 0.018, facing='-y', w=1.70, d=0.78)
     add_sofa(mb_furn, -1.30, -14.50, zf + 0.018, length=2.00, facing='-x', mat="YONG_Upholst_Cream")
-    add_ceiling_troffer(mb_fix, col, root, "DRC_1", -2.8, -15.5, zc, energy=75.0, warm=False, add_light=True)
-    add_ceiling_troffer(mb_fix, col, root, "DRC_2", -2.8, -20.0, zc, energy=75.0, warm=False, add_light=True)
+    add_bookcase(mb_furn, -2.80, -22.65, zf + 0.018, facing='+y')
+    add_ceiling_troffer(mb_fix, col, root, "DRC_1", -2.8, -15.5, zc, energy=160.0, warm=False, add_light=True)
+    add_ceiling_troffer(mb_fix, col, root, "DRC_2", -2.8, -20.0, zc, energy=160.0, warm=False, add_light=True)
     # DRC Testing Conference Room (Y = -34.2..-23.2, East)
     add_conference_room(mb_furn, mb_fix, col, root, -5.55, -0.05, -34.20, -23.20, zf, zc, "F1_DRC", n_per_side=5, add_light=True)
 
@@ -1716,6 +2053,7 @@ def build_level1_interior(col, root):
     mb_furn.box(-5.40, -0.20, 8.80, 21.70, zf + 0.008, zf + 0.018, "YONG_Carpet_Office")
     add_office_desk(mb_furn, -3.60, 16.50, zf + 0.018, facing='+x', w=2.40, d=0.84)
     add_sofa(mb_furn, -1.25, 16.50, zf + 0.018, length=2.10, facing='-x', mat="YONG_Upholst_Gold")
+    add_bookcase(mb_furn, -5.42, 12.20, zf + 0.018, facing='+x')
     # Quartz coffee table + walnut credenza & framed Purdue campus artwork on solid North wall (Y = 21.85)!
     mb_furn.cushion_box(-2.48, -1.86, 15.80, 17.20, zf + 0.42, zf + 0.46, "YONG_Quartz_White", bevel=0.012)
     for lx in (-2.40, -1.94):
@@ -1730,25 +2068,70 @@ def build_level1_interior(col, root):
     mb_furn.uv_quad_pts((-3.62, 21.812, zf + 1.21), (-1.98, 21.812, zf + 1.21),
                         (-1.98, 21.812, zf + 2.07), (-3.62, 21.812, zf + 2.07), "YONG_Tex_CampusArt")
     add_potted_ficus(mb_furn, -0.68, 21.15, zf + 0.018)
-    add_ceiling_troffer(mb_fix, col, root, "Grad_1", -2.8, 17.5, zc, energy=80.0, warm=False, add_light=True)
-    add_ceiling_troffer(mb_fix, col, root, "Grad_2", -2.8, 12.6, zc, energy=80.0, warm=False, add_light=True)
+    add_ceiling_troffer(mb_fix, col, root, "Grad_1", -2.8, 17.5, zc, energy=165.0, warm=False, add_light=True)
+    add_ceiling_troffer(mb_fix, col, root, "Grad_2", -2.8, 12.6, zc, energy=165.0, warm=False, add_light=True)
     # Graduate School Orientation Conference Room (Y = 22.2..32.6, East)
     add_conference_room(mb_furn, mb_fix, col, root, -5.55, -0.05, 22.20, 32.60, zf, zc, "F1_Grad", n_per_side=5, add_light=True)
 
-    # 3. Furnish remaining 1F South & North Wing rooms + West 1-story commons so every cutaway/window looks rich!
+    # 3. Subdivided, Brightly Lit & Furnished 1F West Storefront Student Services Suites (South -34.4..-16.6 & North +14.2..+32.7!)
+    # South-West Bay 1 (-24.6..-16.6): Purdue Student Testing & Advising Commons
+    mb_furn.box(-13.40, -8.55, -24.50, -16.80, zf + 0.008, zf + 0.018, "YONG_Carpet_Office")
+    add_office_desk(mb_furn, -10.80, -21.80, zf + 0.018, facing='-x', w=2.00, d=0.80)
+    add_office_chair(mb_furn, -11.95, -21.30, zf + 0.018, facing='+x', mat_up="YONG_Upholst_Gold")
+    add_office_chair(mb_furn, -11.95, -22.30, zf + 0.018, facing='+x', mat_up="YONG_Upholst_Gold")
+    add_sofa(mb_furn, -9.20, -18.40, zf + 0.018, length=2.10, facing='-x', mat="YONG_Upholst_Cream")
+    add_bookcase(mb_furn, -11.20, -24.40, zf + 0.018, facing='+y')
+    mb_furn.box(-11.80, -10.00, -16.64, -16.60, zf + 1.15, zf + 2.13, "YONG_Brass_Gold")
+    mb_furn.uv_quad_pts((-11.74, -16.648, zf + 1.21), (-10.06, -16.648, zf + 1.21),
+                        (-10.06, -16.648, zf + 2.07), (-11.74, -16.648, zf + 2.07), "YONG_Tex_CampusArt")
+    add_potted_ficus(mb_furn, -12.90, -17.30, zf + 0.018)
+    add_ceiling_troffer(mb_fix, col, root, "F1_WSS_1", -11.0, -20.5, zc, energy=165.0, warm=False, add_light=True)
+    # South-West Bay 2 (-34.3..-24.9): Financial Aid & Bursar Consultation Suite
+    mb_furn.box(-13.40, -8.55, -34.10, -25.00, zf + 0.008, zf + 0.018, "YONG_Carpet_Office")
+    add_office_desk(mb_furn, -10.90, -29.80, zf + 0.018, facing='-x', w=2.00, d=0.80)
+    add_office_desk(mb_furn, -10.90, -26.80, zf + 0.018, facing='-x', w=1.80, d=0.78)
+    add_bookcase(mb_furn, -11.20, -34.15, zf + 0.018, facing='+y')
+    add_sofa(mb_furn, -12.40, -31.80, zf + 0.018, length=1.90, facing='+x', mat="YONG_Upholst_Charcoal")
+    add_ceiling_troffer(mb_fix, col, root, "F1_WSS_2", -11.0, -29.5, zc, energy=165.0, warm=False, add_light=True)
+    # North-West Storefront Suites (+14.2..+22.4 & +22.6..+32.6)
+    mb_furn.box(-13.40, -8.55, 14.40, 22.30, zf + 0.008, zf + 0.018, "YONG_Carpet_Office")
+    add_office_desk(mb_furn, -10.90, 18.40, zf + 0.018, facing='-x', w=2.00, d=0.80)
+    add_sofa(mb_furn, -9.20, 15.80, zf + 0.018, length=2.00, facing='-x', mat="YONG_Upholst_Gold")
+    add_bookcase(mb_furn, -11.20, 22.18, zf + 0.018, facing='-y')
+    add_ceiling_troffer(mb_fix, col, root, "F1_WNS_1", -11.0, 18.4, zc, energy=165.0, warm=False, add_light=True)
+    mb_furn.box(-13.40, -8.55, 22.80, 32.50, zf + 0.008, zf + 0.018, "YONG_Carpet_Office")
+    add_office_desk(mb_furn, -10.90, 27.60, zf + 0.018, facing='-x', w=2.10, d=0.82)
+    add_sofa(mb_furn, -12.40, 30.20, zf + 0.018, length=1.90, facing='+x', mat="YONG_Upholst_Cream")
+    add_ceiling_troffer(mb_fix, col, root, "F1_WNS_2", -11.0, 27.6, zc, energy=165.0, warm=False, add_light=True)
+
+    # 4. Brightly Lit & Furnished 1F South/North Wing Offices + 1-Story SW/NW/CW West Projecting Wings!
     for ry in (-40.0, -51.0, 39.0, 50.0):
         add_office_desk(mb_furn, -3.20, ry, zf, facing='+x', w=1.80, d=0.80)
+        add_bookcase(mb_furn, -5.42, ry + 2.2, zf, facing='+x')
         add_office_desk(mb_furn, -11.20, ry, zf, facing='-x', w=1.80, d=0.80)
-        add_ceiling_troffer(mb_fix, col, root, f"F1_Rm_{int(ry)}", -3.2, ry, zc, energy=60.0, warm=False, add_light=False)
-        add_ceiling_troffer(mb_fix, col, root, f"F1_RmW_{int(ry)}", -11.2, ry, zc, energy=60.0, warm=False, add_light=False)
-    # Central West 1-Story Service/Mailroom & SW/NW West 1F Commons
+        add_bookcase(mb_furn, -8.62, ry + 2.2, zf, facing='-x')
+        add_ceiling_troffer(mb_fix, col, root, f"F1_Rm_{int(ry)}", -3.2, ry, zc, energy=145.0, warm=False, add_light=False)
+        add_ceiling_troffer(mb_fix, col, root, f"F1_RmW_{int(ry)}", -11.2, ry, zc, energy=155.0, warm=False, add_light=(ry < 0))
+    # Central West 1-Story Service/Mailroom (W1_CW)
     for wy in (-4.5, 1.5):
         add_office_desk(mb_furn, -15.6, wy, zf, facing='+x', w=2.10, d=0.85)
-    for wy in (-49.0, -40.0, 40.0, 49.0):
-        add_office_desk(mb_furn, -15.8, wy, zf, facing='+x', w=1.75, d=0.78)
-    # Corridor linear lights South & North
-    for cy in (-48.0, -34.0, -20.0, 20.0, 34.0, 48.0):
-        add_ceiling_troffer(mb_fix, col, root, f"F1_Cor_{int(cy)}", -7.0, cy, zc, sx=0.44, sy=1.20, energy=56.0, warm=False, add_light=(abs(cy) <= 22))
+    add_ceiling_troffer(mb_fix, col, root, "F1_W1CW", -15.6, -1.5, zc, energy=155.0, warm=False, add_light=True)
+    # 1-Story SW & NW Projecting West Wings (Testing/Copy Workrooms — brightly lit & richly furnished!)
+    for wy in (-51.2, -40.2):
+        add_office_desk(mb_furn, -15.5, wy, zf, facing='+x', w=1.90, d=0.80)
+        add_office_chair(mb_furn, -14.3, wy - 0.5, zf, facing='-x', mat_up="YONG_Upholst_Gold")
+        add_bookcase(mb_furn, -16.65, wy + 2.6, zf, facing='+x')
+        add_sofa(mb_furn, -15.6, wy - 3.2, zf, length=1.80, facing='+y', mat="YONG_Upholst_Cream")
+        add_ceiling_troffer(mb_fix, col, root, f"F1_W1SW_{int(abs(wy))}", -15.5, wy, zc, energy=165.0, warm=False, add_light=True)
+    for wy in (39.2, 49.8):
+        add_office_desk(mb_furn, -16.0, wy, zf, facing='+x', w=1.90, d=0.80)
+        add_bookcase(mb_furn, -17.65, wy + 2.5, zf, facing='+x')
+        add_ceiling_troffer(mb_fix, col, root, f"F1_W1NW_{int(wy)}", -16.0, wy, zc, energy=155.0, warm=False, add_light=False)
+    # 1F Spine Corridor linear lights + glowing green EXIT signs at BOTH ends!
+    for cy in (-52.0, -38.0, -24.0, -14.0, 14.0, 24.0, 38.0, 52.0):
+        add_ceiling_troffer(mb_fix, col, root, f"F1_Cor_{int(cy)}", -7.0, cy, zc, sx=0.44, sy=1.20, energy=135.0, warm=False, add_light=(abs(cy) <= 40))
+    add_exit_sign(mb_fix, -7.0, -56.5, zc)
+    add_exit_sign(mb_fix, -7.0,  54.6, zc)
 
     for mb in (mb_arch, mb_furn, mb_fix):
         mb.finalize()
@@ -1775,21 +2158,35 @@ def build_upper_levels(col, root, safe_ys_s, safe_ys_c, safe_ys_n):
         z_bot = Z_CLGS[k - 1]
         is_hero_floor = k in (2, 5, 8, 10)  # Showcase eye-level render floors get full dedicated Cycles lights & hero detailing!
 
-        # 1. Structural Floor-Ceiling Slabs (strictly inside outer perimeter & cleanly cut around ALL 4 stairwells + elevator shaft!)
+        # 1. Structural Floor-Ceiling Slabs (STRICTLY recessed >= 0.36 m behind step-return limestone piers -> ZERO slab punch-through!
+        #    AND tucked +0.06 m under curtain-wall interior drywall between piers -> ZERO curtain-wall floor slit!)
         def deck(x0, x1, y0, y1, top_mat="YONG_Carpet_Office"):
             mb_slabs.box(x0, x1, y0, y1, z_bot, zf, "YONG_Int_Ceiling", face_mats={'+z': top_mat, '-z': "YONG_Int_Ceiling"})
 
-        # South Wing slab + South center stairwell connector vestibule (strictly between SW & SE shaft walls -> 0 SAT!)
-        deck(X_SE_W + WT_EXT, X_SE_E - WT_EXT, Y_SW0, Y_SW1, "YONG_Carpet_Office")
-        deck(-7.58, -4.57, Y_S_END0 + 0.52, Y_SW0 - 0.008, "YONG_Terrazzo_Light")
-        # Central Slab cleanly partitioned around Elevator Shaft (X_EL_W..X_EL_E, Y_EL_0..Y_EL_1)!
-        deck(X_CE_W + WT_EXT, X_CE_E - WT_EXT, Y_CW0, Y_EL_0, "YONG_Carpet_Office")
-        deck(X_CE_W + WT_EXT, X_CE_E - WT_EXT, Y_EL_1, Y_CW1, "YONG_Carpet_Office")
+        # South Wing slab (strictly inside Y_SW0+0.04..Y_SW1-0.36 -> 0 protrusion!) + curtain-wall floor seal lips
+        deck(X_SE_W + WT_EXT, X_SE_E - WT_EXT, Y_SW0 + 0.04, Y_SW1 - 0.36, "YONG_Carpet_Office")
+        deck(X_SE_E - WT_EXT + 0.008, X_SE_E - WT_EXT + 0.048, Y_SW0 + 0.72, Y_SW1 - 0.72, "YONG_Carpet_Office")
+        deck(X_SE_W + WT_EXT - 0.048, X_SE_W + WT_EXT - 0.008, Y_SW0 + 0.72, Y_SW1 - 0.72, "YONG_Carpet_Office")
+        deck(-7.58, -4.57, Y_S_END0 + 0.52, Y_SW0 + 0.036, "YONG_Terrazzo_Light")
+        # South step-transition interior floor bridge strictly inside overlapping interior width (0 pier punch-through!)
+        deck(X_CE_W + WT_EXT + 0.02, X_SE_E - WT_EXT - 0.02, Y_CW0 - 0.356, Y_CW0 + 0.356, "YONG_Carpet_Office")
+
+        # Central Slab cleanly partitioned around Elevator Shaft (Y_CW0+0.36 .. Y_CW1-0.36 -> 0 pier punch-through!)
+        deck(X_CE_W + WT_EXT, X_CE_E - WT_EXT, Y_CW0 + 0.36, Y_EL_0, "YONG_Carpet_Office")
+        deck(X_CE_W + WT_EXT, X_CE_E - WT_EXT, Y_EL_1, Y_CW1 - 0.36, "YONG_Carpet_Office")
         deck(X_EL_E,          X_CE_E - WT_EXT, Y_EL_0, Y_EL_1, "YONG_Terrazzo_Light")  # Elevator Lobby floor!
         deck(X_CE_W + WT_EXT, X_EL_W,          Y_EL_0, Y_EL_1, "YONG_Carpet_Office")
-        # North Wing slab + North center stairwell connector vestibule
-        deck(X_NE_W + WT_EXT, X_NE_E - WT_EXT, Y_NW0, Y_NW1, "YONG_Carpet_Office")
-        deck(-7.58, -4.57, Y_NW1 + 0.008, Y_N_END1 - 0.52, "YONG_Terrazzo_Light")
+        # Central curtain-wall floor seal lips (strictly between Central limestone shear piers Y_CW0+1.30..Y_CW1-1.30 -> 0 SAT!)
+        deck(X_CE_E - WT_EXT + 0.008, X_CE_E - WT_EXT + 0.048, Y_CW0 + 1.30, Y_CW1 - 1.30, "YONG_Carpet_Office")
+        deck(X_CE_W + WT_EXT - 0.048, X_CE_W + WT_EXT - 0.008, Y_CW0 + 1.30, Y_CW1 - 1.30, "YONG_Carpet_Office")
+
+        # North step-transition interior floor bridge strictly inside overlapping interior width (0 pier punch-through!)
+        deck(X_CE_W + WT_EXT + 0.02, X_NE_E - WT_EXT - 0.02, Y_CW1 - 0.356, Y_CW1 + 0.356, "YONG_Carpet_Office")
+        # North Wing slab (Y_NW0+0.36..Y_NW1-0.04) + curtain-wall floor seal lips + North vestibule
+        deck(X_NE_W + WT_EXT, X_NE_E - WT_EXT, Y_NW0 + 0.36, Y_NW1 - 0.04, "YONG_Carpet_Office")
+        deck(X_NE_E - WT_EXT + 0.008, X_NE_E - WT_EXT + 0.048, Y_NW0 + 0.72, Y_NW1 - 0.72, "YONG_Carpet_Office")
+        deck(X_NE_W + WT_EXT - 0.048, X_NE_W + WT_EXT - 0.008, Y_NW0 + 0.72, Y_NW1 - 0.72, "YONG_Carpet_Office")
+        deck(-7.58, -4.57, Y_NW1 - 0.036, Y_N_END1 - 0.52, "YONG_Terrazzo_Light")
 
         # Continuous central spine corridor carpet runner (+6 mm proud -> 0 SAT!)
         mb_slabs.box(X_COR_W + 0.04, X_COR_E - 0.04, Y_SW0 + 0.10, Y_EL_0 - 0.05, zf + 0.006, zf + 0.014, "YONG_Carpet_Corridor")
@@ -1826,6 +2223,32 @@ def build_upper_levels(col, root, safe_ys_s, safe_ys_c, safe_ys_n):
             add_interior_door(mb_walls, 'X', X_COR_E + 0.08, da, db, zf, open_dir=1, open_ajar=is_hero_floor)
         for (da, db, _, _) in w_doors:
             add_interior_door(mb_walls, 'X', X_COR_W - 0.08, da, db, zf, open_dir=-1, open_ajar=is_hero_floor)
+
+        # Continuous dark architectural cove baseboards along ALL spine corridor walls & Hero Elevator Lobbies (0 SAT w/ cross walls!)
+        if is_hero_floor:
+            all_cross = part_ys_s + [Y_CW0] + part_ys_c + [Y_CW1] + part_ys_n
+            def add_cor_bb(x_face, side_s, y_s, y_e, d_list, cross_list=()):
+                cuts = sorted(
+                    [(d[0] - 0.02, d[1] + 0.02) for d in d_list if d[1] > y_s and d[0] < y_e]
+                    + [(cy - 0.10, cy + 0.10) for cy in cross_list if y_s < cy < y_e]
+                )
+                cur = y_s + 0.06
+                xa, xb = (x_face + 0.008, x_face + 0.022) if side_s > 0 else (x_face - 0.022, x_face - 0.008)
+                for ca, cb in cuts:
+                    if ca > cur + 0.06:
+                        mb_walls.box(xa, xb, cur, ca, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+                    cur = max(cur, cb)
+                if y_e - 0.06 > cur + 0.06:
+                    mb_walls.box(xa, xb, cur, y_e - 0.06, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+            add_cor_bb(X_COR_E, -1, Y_SW0 + 0.04, Y_EL_0, e_doors)
+            add_cor_bb(X_COR_E + WT_INT, +1, Y_SW0 + 0.04, Y_EL_0, e_doors, all_cross)
+            add_cor_bb(X_COR_E, -1, Y_EL_1, Y_NW1 - 0.04, e_doors)
+            add_cor_bb(X_COR_E + WT_INT, +1, Y_EL_1, Y_NW1 - 0.04, e_doors, all_cross)
+            add_cor_bb(X_COR_W, +1, Y_SW0 + 0.04, Y_EL_0, w_doors)
+            add_cor_bb(X_COR_W, +1, Y_EL_1, Y_NW1 - 0.04, w_doors)
+            # Hero Elevator Lobby South/North return baseboards (strictly proud of partition walls -> 0 SAT!)
+            mb_walls.box(-5.60, -0.02, Y_EL_0 - 0.024, Y_EL_0 - 0.008, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+            mb_walls.box(-5.60, -0.02, Y_EL_1 + 0.008, Y_EL_1 + 0.024, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
 
         # 4. Transverse Demising Partition Walls Landing STRICTLY on Opaque Seafoam Piers (0 BLOCKED WINDOWS!)
         for py in part_ys_s:
@@ -1872,13 +2295,13 @@ def build_upper_levels(col, root, safe_ys_s, safe_ys_c, safe_ys_n):
             mb_target.box(-4.20, -2.40, -6.06, -6.02, zf + 1.08, zf + 2.02, "YONG_Brass_Gold")
             mb_target.uv_quad_pts((-2.46, -6.012, zf + 1.14), (-4.14, -6.012, zf + 1.14),
                                   (-4.14, -6.012, zf + 1.96), (-2.46, -6.012, zf + 1.96), "YONG_Tex_CampusArt")
-            add_ceiling_troffer(mb_fix, col, root, f"F{k}_ElLob_S", -6.9, -2.8, zc, sx=0.52, sy=1.20, energy=72.0, warm=True, add_light=True)
-            add_ceiling_troffer(mb_fix, col, root, f"F{k}_ElLob_N", -6.9,  1.2, zc, sx=0.52, sy=1.20, energy=72.0, warm=True, add_light=True)
-            add_ceiling_troffer(mb_fix, col, root, f"F{k}_Rec_S",   -2.8, -2.4, zc, sx=0.56, sy=1.25, energy=78.0, warm=True, add_light=True)
-            add_ceiling_troffer(mb_fix, col, root, f"F{k}_Rec_N",   -2.8,  1.2, zc, sx=0.56, sy=1.25, energy=78.0, warm=True, add_light=True)
+            add_ceiling_troffer(mb_fix, col, root, f"F{k}_ElLob_S", -6.9, -2.8, zc, sx=0.52, sy=1.20, energy=155.0, warm=True, add_light=True)
+            add_ceiling_troffer(mb_fix, col, root, f"F{k}_ElLob_N", -6.9,  1.2, zc, sx=0.52, sy=1.20, energy=155.0, warm=True, add_light=True)
+            add_ceiling_troffer(mb_fix, col, root, f"F{k}_Rec_S",   -2.8, -2.4, zc, sx=0.56, sy=1.25, energy=165.0, warm=True, add_light=True)
+            add_ceiling_troffer(mb_fix, col, root, f"F{k}_Rec_N",   -2.8,  1.2, zc, sx=0.56, sy=1.25, energy=165.0, warm=True, add_light=True)
             # Multi-fixture ADA Restroom directly South of Elevator Shaft on Hero Floors (Y = -12.50..-6.10, West side!)
             mb_walls.box(X_CE_W + WT_EXT + 0.02, X_COR_W - WT_INT - 0.004, -12.58, -12.42, zf, zc, "YONG_Int_Plaster")
-            add_ada_restroom(mb_hero, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, -12.42, Y_EL_0 - 0.02, zf, zc, f"F{k}_West", door_side='+x', add_light=(k == 5))
+            add_ada_restroom(mb_hero, mb_fix, col, root, X_CE_W + WT_EXT + 0.04, X_COR_W - WT_INT - 0.02, -12.42, Y_EL_0 - 0.02, zf, zc, f"F{k}_West", door_side='+x', add_light=(k == 5), door_span=(-10.0, -8.9))
 
         # 6. Hero Conference Rooms on F2, F5, F8, F10 (spanning 2 bays North of Elevator Lobby!)
         if is_hero_floor:
@@ -1887,13 +2310,15 @@ def build_upper_levels(col, root, safe_ys_s, safe_ys_c, safe_ys_n):
             if len(c_north) >= 2:
                 add_conference_room(mb_hero, mb_fix, col, root, X_COR_E + WT_INT + 0.04, X_CE_E - WT_EXT - 0.04,
                                     c_north[0] + 0.08, c_north[1] - 0.08, zf, zc, f"F{k}_Board", n_per_side=4, add_light=True)
-            # Spine corridor lights all along the North & South corridor runs on Hero Floors (zero dark tunnel!)
-            for cy_l in (-28.0, -14.0, 12.0, 24.0, 38.0):
-                add_ceiling_troffer(mb_fix, col, root, f"F{k}_Cor_{int(cy_l)}", -7.0, cy_l, zc, sx=0.42, sy=1.15, energy=56.0, warm=False,
-                                    add_light=(k == 8 or (k in (2, 10) and abs(cy_l) <= 24.0)))
+            # Full-length Spine Corridor lights & glowing green EXIT signs at BOTH ends on Hero Floors (zero dark tunnels!)
+            for cy_l in (-52.0, -38.0, -24.0, -12.0, 12.0, 24.0, 38.0, 52.0):
+                add_ceiling_troffer(mb_fix, col, root, f"F{k}_Cor_{int(cy_l)}", -7.0, cy_l, zc, sx=0.42, sy=1.15, energy=145.0, warm=False,
+                                    add_light=(k == 8 or (k in (2, 5, 10) and abs(cy_l) <= 40.0)))
+            add_exit_sign(mb_fix, -7.0, -56.4, zc)
+            add_exit_sign(mb_fix, -7.0,  54.6, zc)
 
         # 7. Furnished Perimeter Administrative & Advising Office Suites on EVERY floor F2..F10!
-        # (So EVERY SINGLE ONE of the 330+ exterior curtain-wall windows reveals real furnished Purdue offices inside!)
+        # (Hero Floors get full executive offices: articulated desk + 5-star chair + 2 guest chairs + bookcase + framed art + cove baseboards + 165W light!)
         for idx in range(len(all_py) - 1):
             ya, yb = all_py[idx], all_py[idx + 1]
             ym = 0.5 * (ya + yb)
@@ -1902,15 +2327,30 @@ def build_upper_levels(col, root, safe_ys_s, safe_ys_c, safe_ys_n):
             # East offices (skip open Elevator Lobby & Hero Boardroom already furnished!)
             if not (-6.5 < ym < 4.5) and not (is_hero_floor and 5.0 < ym < 15.0):
                 xe_c = -2.85 if ym < Y_CW1 else -3.30
+                xe_w = (X_CE_E - WT_EXT) if (Y_CW0 < ym < Y_CW1) else ((X_SE_E - WT_EXT) if ym <= Y_CW0 else (X_NE_E - WT_EXT))
                 add_office_desk(mb_furn, xe_c, ym, zf, facing='-x', w=1.65, d=0.76, with_chair=is_hero_floor)
-                if is_hero_floor and -22.0 < ym < 24.0:
-                    add_ceiling_troffer(mb_fix, col, root, f"F{k}_OE_{idx}", xe_c, ym, zc, sx=0.52, sy=1.15, energy=62.0, warm=False, add_light=(idx in (4, 6)))
+                if is_hero_floor:
+                    # Cove baseboards along North, South & East perimeter of Hero offices (8 mm proud -> 0 SAT!)
+                    mb_walls.box(X_COR_E + WT_INT + 0.04, xe_w - 0.04, ya + 0.085, ya + 0.100, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+                    mb_walls.box(X_COR_E + WT_INT + 0.04, xe_w - 0.04, yb - 0.100, yb - 0.085, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+                    mb_walls.box(xe_w - 0.038, xe_w - 0.022, ya + 0.12, yb - 0.12, zf + 0.016, zf + 0.115, "YONG_Int_Baseboard")
+                    if -28.0 < ym < 32.0:
+                        # Executive guest chairs, stocked 4-shelf walnut bookcase & framed Purdue artwork!
+                        add_office_chair(mb_hero, xe_c - 1.15, ym - 0.45, zf, facing='+x', mat_up="YONG_Upholst_Gold")
+                        add_office_chair(mb_hero, xe_c - 1.15, ym + 0.45, zf, facing='+x', mat_up="YONG_Upholst_Gold")
+                        add_bookcase(mb_hero, xe_c, yb - 0.28, zf, facing='-y')
+                        mb_hero.box(xe_c - 0.72, xe_c + 0.72, ya + 0.09, ya + 0.13, zf + 1.15, zf + 2.02, "YONG_Brass_Gold")
+                        mb_hero.uv_quad_pts((xe_c + 0.66, ya + 0.140, zf + 1.20), (xe_c - 0.66, ya + 0.140, zf + 1.20),
+                                            (xe_c - 0.66, ya + 0.140, zf + 1.97), (xe_c + 0.66, ya + 0.140, zf + 1.97), "YONG_Tex_CampusArt")
+                        add_ceiling_troffer(mb_fix, col, root, f"F{k}_OE_{idx}", xe_c, ym, zc, sx=0.52, sy=1.15, energy=165.0, warm=False,
+                                            add_light=(k == 5 and 16.0 < ym < 28.0) or (idx in (4, 6)))
             # West offices (skip Elevator Shaft & Hero Restroom)
             if not (-13.0 < ym < 4.5):
                 xw_c = -11.10
                 add_office_desk(mb_furn, xw_c, ym, zf, facing='+x', w=1.65, d=0.76, with_chair=is_hero_floor)
-                if is_hero_floor and 4.5 < ym < 20.0:
-                    add_ceiling_troffer(mb_fix, col, root, f"F{k}_OW_{idx}", xw_c, ym, zc, sx=0.52, sy=1.15, energy=62.0, warm=False, add_light=(k == 5 and idx == 8))
+                if is_hero_floor and 4.5 < ym < 26.0:
+                    add_bookcase(mb_hero, xw_c, yb - 0.28, zf, facing='-y')
+                    add_ceiling_troffer(mb_fix, col, root, f"F{k}_OW_{idx}", xw_c, ym, zc, sx=0.52, sy=1.15, energy=165.0, warm=False, add_light=(k == 5 and idx == 8))
 
     for mb in (mb_slabs, mb_walls, mb_furn, mb_hero, mb_fix):
         mb.finalize()

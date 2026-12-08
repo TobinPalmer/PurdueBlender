@@ -100,12 +100,15 @@ ext_views = [
     ("ext_08_north_end_sv12",      ( 28.0,  94.0, 10.0), ( -6.0,  36.0, 15.0), 28.0),
     ("ext_09_ne_oblique_sv03",     ( 54.0,  82.0, 10.0), ( -4.0,  15.0, 15.0), 28.0),
     ("ext_10_roof_aerial_top",     ( 26.0, -25.0,155.0), ( -4.0,   0.0, 18.0), 34.0),
+    ("ext_p01_east_canopy_brick_shrubs", ( 22.0,  12.0,  2.2), (  0.0,   9.5,  2.4), 30.0),
+    ("ext_p02_ne_pier_and_stairwell",    ( 22.0,  50.0, 14.5), ( -1.0,  38.0, 14.5), 34.0),
+    ("ext_p03_sw_alcove_and_west_base",  (-32.0, -56.0,  3.2), (-12.5, -42.0,  2.8), 28.0),
 ]
 for name, pos, tgt, lens in ext_views:
     if only_filter and name not in only_filter:
         continue
     # Flip sun to West for West-facing elevations so West facade is cleanly lit!
-    if name in ("ext_05_sw_oblique_sv08", "ext_06_west_rear_full", "ext_07_nw_oblique"):
+    if name in ("ext_05_sw_oblique_sv08", "ext_06_west_rear_full", "ext_07_nw_oblique", "ext_p03_sw_alcove_and_west_base"):
         sky.sun_rotation = math.radians(-120.0)
     else:
         sky.sun_rotation = math.radians(135.0)
@@ -119,7 +122,7 @@ sky.sun_rotation = math.radians(135.0)
 bg.inputs["Strength"].default_value = 0.14
 sc.cycles.samples = 24
 sc.cycles.max_bounces = 5
-sc.view_settings.exposure = 0.65
+sc.view_settings.exposure = 0.25
 int_views = [
     ("int_01_f1_lobby_welcome",     ( -0.6,   4.8,  1.65), ( -5.2,  -1.8,  1.40), 20.0),
     ("int_02_f1_lobby_sign_lounge", ( -0.8,  -1.5,  1.65), ( -3.0,  -8.4,  1.50), 20.0),
@@ -132,6 +135,13 @@ int_views = [
     ("int_09_f8_ogsps_corridor",    ( -6.90, -5.60, 21.80), ( -6.9,  12.0, 21.40), 20.0),
     ("int_10_f10_exec_boardroom",   ( -0.65,  7.65, 27.20), ( -3.6,  12.6, 26.75), 20.0),
     ("int_11_se_corner_stairwell",  ( -4.05, -59.9,  1.85), ( -2.1, -57.2,  2.75), 18.0),
+    ("int_p01_f1_ada_restroom_stalls",     (-12.2, -15.2,  1.55), ( -9.2, -11.4,  1.25), 19.0),
+    ("int_p02_f1_west_suite_hall",         ( -9.2, -17.2,  1.65), (-12.0, -23.5,  1.35), 20.0),
+    ("int_p03_f1_sw_base_wing",            (-14.0, -47.0,  1.65), (-16.2, -52.5,  1.35), 20.0),
+    ("int_p04_f5_typical_office",          ( -1.0,  21.5, 13.70), ( -4.5,  24.5, 13.30), 20.0),
+    ("int_p05_f8_corridor_and_elevators",  ( -6.9,   8.0, 21.80), ( -6.9,  50.0, 21.50), 22.0),
+    ("int_p06_se_stairwell_mid",           ( -2.65, -57.95, 14.00), ( -4.1, -59.9, 13.50), 18.0),
+    ("int_p07_f10_stairwell_top",          ( -2.65, -57.95, 27.30), ( -4.1, -59.9, 27.10), 18.0),
 ]
 for name, pos, tgt, lens in int_views:
     if only_filter and name not in only_filter:
