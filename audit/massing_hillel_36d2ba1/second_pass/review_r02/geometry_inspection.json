@@ -1,0 +1,76 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_hillel_36d2ba1.blend",
+  "asset_sha256": "abd5d33bbddf1c4d89046b41529ae94823e67687d75e8b876bb1564b2be4450b",
+  "expected_collection": "Asset_massing_hillel_36d2ba1",
+  "collection_found": true,
+  "object_count": 84,
+  "mesh_count": 25,
+  "light_count": 58,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 85644,
+  "total_faces": 68439,
+  "bounds_min": [
+    -338.0374,
+    -342.5907,
+    -3.12
+  ],
+  "bounds_max": [
+    -305.1602,
+    -315.4879,
+    5.42
+  ],
+  "size_m": [
+    32.8772,
+    27.1028,
+    8.54
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 3,
+  "true_2d_diff_mat_coplanar_top": {
+    "Hillel_Roof_Canopy_And_Chimney:Hillel_Bronze_Trim vs Hillel_Roof_Canopy_And_Chimney:Hillel_Galvanized": 1,
+    "Hillel_Exterior_Limestone_Shell:Hillel_Interior_Plaster vs Hillel_L1_Interior_Doors_And_Trim:Hillel_Golden_Oak": 1,
+    "Hillel_Lower_Level_Furnishing:Hillel_Stainless vs Hillel_Lower_Level_Furnishing:Hillel_TV_Screen": 1
+  },
+  "true_2d_diff_mat_samples": [
+    {
+      "a": "Hillel_Roof_Canopy_And_Chimney:Hillel_Galvanized",
+      "b": "Hillel_Roof_Canopy_And_Chimney:Hillel_Bronze_Trim",
+      "plane_dist": 0.00363,
+      "overlap_area_m2": 0.0136,
+      "center_a": [
+        -309.743,
+        -329.769,
+        4.25
+      ]
+    },
+    {
+      "a": "Hillel_L1_Interior_Doors_And_Trim:Hillel_Golden_Oak",
+      "b": "Hillel_Exterior_Limestone_Shell:Hillel_Interior_Plaster",
+      "plane_dist": 0.00073,
+      "overlap_area_m2": 0.0022,
+      "center_a": [
+        -306.591,
+        -335.235,
+        0.275
+      ]
+    },
+    {
+      "a": "Hillel_Lower_Level_Furnishing:Hillel_Stainless",
+      "b": "Hillel_Lower_Level_Furnishing:Hillel_TV_Screen",
+      "plane_dist": 0.00156,
+      "overlap_area_m2": 0.12423,
+      "center_a": [
+        -335.185,
+        -324.111,
+        -2.44
+      ]
+    }
+  ],
+  "glazing_checked": 101,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
