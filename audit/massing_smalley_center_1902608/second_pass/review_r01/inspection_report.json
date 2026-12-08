@@ -1,0 +1,236 @@
+{
+  "building_id": "massing_smalley_center_1902608",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_smalley_center_1902608.blend",
+  "asset_sha256": "dbc97af01eb092bbb1b1fab4ec92338fddc431f44ad1383206141aa29f482646",
+  "expected_sha256": "dbc97af01eb092bbb1b1fab4ec92338fddc431f44ad1383206141aa29f482646",
+  "sha256_match": true,
+  "scene_name": "Building_massing_smalley_center_1902608",
+  "scene_match": true,
+  "all_collections": [
+    "Asset_massing_smalley_center_1902608"
+  ],
+  "only_target_collection": true,
+  "collection_name": "Asset_massing_smalley_center_1902608",
+  "root_name": "AssetRoot_massing_smalley_center_1902608",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 75,
+  "mesh_count": 6,
+  "empty_count": 1,
+  "camera_count": 0,
+  "other_object_types": [],
+  "stray_objects": [],
+  "total_verts": 33512,
+  "total_faces": 24590,
+  "material_count": 44,
+  "bad_materials": [],
+  "lights": {
+    "count": 68,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 40.0,
+    "max_energy": 185.0
+  },
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -831.7651,
+      -786.0978
+    ],
+    "y": [
+      -56.4844,
+      -23.8222
+    ],
+    "z": [
+      0.0,
+      8.29
+    ],
+    "dx": 45.6673,
+    "dy": 32.6622,
+    "dz": 8.29
+  },
+  "baseline_bounds": {
+    "file": "baseline.blend",
+    "x": [
+      -831.7303,
+      -785.9567
+    ],
+    "y": [
+      -56.6238,
+      -23.6828
+    ],
+    "z": [
+      0.0,
+      7.6
+    ],
+    "dx": 45.7736,
+    "dy": 32.941,
+    "dz": 7.6
+  },
+  "bounds_delta_vs_baseline": {
+    "x_min_diff": -0.0348,
+    "x_max_diff": -0.1411,
+    "y_min_diff": 0.1394,
+    "y_max_diff": -0.1394,
+    "z_min_diff": 0.0,
+    "z_max_diff": 0.69
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 1408,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "blocked_glazing_unfiltered_count": 0,
+  "blocked_glazing_unfiltered_samples": [],
+  "meshes": [
+    {
+      "name": "SM_ExteriorShell",
+      "verts": 1824,
+      "faces": 1368,
+      "materials": 2,
+      "material_names": [
+        "SM_Brick",
+        "SM_Drywall"
+      ],
+      "bounds_z": [
+        0.56,
+        7.52
+      ]
+    },
+    {
+      "name": "SM_RoofAndMechanical",
+      "verts": 1208,
+      "faces": 822,
+      "materials": 5,
+      "material_names": [
+        "SM_Concrete",
+        "SM_EPDM",
+        "SM_BronzeFrame",
+        "SM_HVACMetal",
+        "SM_HVACDark"
+      ],
+      "bounds_z": [
+        7.06,
+        8.29
+      ]
+    },
+    {
+      "name": "SM_ArchitecturalTrim",
+      "verts": 6624,
+      "faces": 4968,
+      "materials": 7,
+      "material_names": [
+        "SM_Limestone",
+        "SM_BronzeFrame",
+        "SM_Concrete",
+        "SM_Stainless",
+        "SM_Cedar",
+        "SM_PurdueGold",
+        "SM_WarmLamp"
+      ],
+      "bounds_z": [
+        0.0,
+        7.6
+      ]
+    },
+    {
+      "name": "SM_Glazing",
+      "verts": 2960,
+      "faces": 2220,
+      "materials": 2,
+      "material_names": [
+        "SM_Glass",
+        "SM_IntGlass"
+      ],
+      "bounds_z": [
+        0.3,
+        6.345
+      ]
+    },
+    {
+      "name": "SM_InteriorStructure",
+      "verts": 4648,
+      "faces": 3486,
+      "materials": 11,
+      "material_names": [
+        "SM_Concrete",
+        "SM_ACTCeiling",
+        "SM_Terrazzo",
+        "SM_CarpetExec",
+        "SM_CarpetOffice",
+        "SM_BathFloor",
+        "SM_BreakTile",
+        "SM_Drywall",
+        "SM_BronzeFrame",
+        "SM_Stainless",
+        "SM_SubwayTile"
+      ],
+      "bounds_z": [
+        0.0,
+        6.94
+      ]
+    },
+    {
+      "name": "SM_InteriorFurnishings",
+      "verts": 16248,
+      "faces": 11726,
+      "materials": 29,
+      "material_names": [
+        "SM_Stainless",
+        "SM_Walnut",
+        "SM_PurdueGold",
+        "SM_Quartz",
+        "SM_Maple",
+        "SM_ScreenDark",
+        "SM_DeskSteel",
+        "SM_ChairMesh",
+        "SM_CarpetExec",
+        "SM_SofaCharcoal",
+        "SM_SofaGold",
+        "SM_SofaSlate",
+        "SM_PlantPot",
+        "SM_LeafGreen",
+        "SM_BronzeFrame",
+        "SM_WarmLamp",
+        "SM_TrofferLens",
+        "SM_ScreenUI",
+        "SM_Cedar",
+        "SM_LaminateWhite",
+        "SM_StallPanel",
+        "SM_Porcelain",
+        "SM_Chrome",
+        "SM_Mirror",
+        "SM_CubicleFelt",
+        "SM_Whiteboard",
+        "SM_BookGold",
+        "SM_BookBurg",
+        "SM_BookNavy"
+      ],
+      "bounds_z": [
+        0.16,
+        6.825
+      ]
+    }
+  ]
+}
