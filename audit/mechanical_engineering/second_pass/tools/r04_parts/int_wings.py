@@ -307,7 +307,8 @@ def wing_g(mb, z0, z1):
 def wing_f1(mb, z0, z1):
     """r04 1929 floor 1 (I28 NE corridor looking SE, I31 pod 1034; sizes and positions are photo estimates fitted to
     the model's grid): light grey resilient floor with two dark inlay bands, white lay-in ceiling with transverse
-    LED slots, slate-painted brick on the window wall with grey steel columns at the r04 piers, royal-blue pod 1034
+    LED slots, slate-painted brick on the window wall with ~0.16 m grey riser pipes ~0.25 m inside it on the pilaster
+    lines (REQ 12i: no freestanding corridor columns), royal-blue pod 1034
     with a 12-seat table and TV, pod 1044 conference room, a blue bench and TV by the SE stair, a flag sign."""
     F = BAR
     ub = 47.75
@@ -323,14 +324,15 @@ def wing_f1(mb, z0, z1):
         cb = 21.825 + (67.03 - 21.825) * (k + 0.5) / n
         a_lo = 42.8 if any(b0 + 0.3 < cb < b1 - 0.3 for (_, b0, _, b1) in cor[1:]) else 45.9
         F.box(mb, "led_slot", a_lo, cb - 0.05, ub - 0.2, cb + 0.05, z1 - 0.017, z1 - 0.012, skip=("top",))
-    # window wall: painted slate-blue brick between the floor-1 openings (r04 ext_r04 pairs and the narrow window)
+    # window wall: painted slate-blue brick between the floor-1 openings (ext_r04 REQ 12c pairs: 1.775 m sashes at
+    # vc -/+ 1.0375 about a 0.30 m mullion, and the narrow window)
     wins = [(23.45, 24.15)] + [w for vc in (27.6, 32.8, 38.0, 43.1, 48.3, 53.5, 58.6, 63.8)
-                               for w in ((vc - 1.725, vc - 0.175), (vc + 0.175, vc + 1.725))]
+                               for w in ((vc - 1.925, vc - 0.15), (vc + 0.15, vc + 1.925))]
     r2 = FAM["1929"]["rows"][2]
     for (sa, sb, za, zb) in rect_fill(21.825, 67.03, z0, z1, [(w0, w1, r2[1], r2[2]) for w0, w1 in wins]):
         F.box(mb, "brick_slate", ub - 0.012, sa, ub, sb, za, zb)
     for vc in (25.0, 30.2, 35.4, 40.55, 45.7, 50.9, 56.05, 61.2):
-        cyl(mb, "col_grey", F.p(47.35, vc), 0.12, z0, z1)
+        cyl(mb, "col_grey", F.p(47.5, vc), 0.08, z0, z1)   # riser pipe (I28, REQ 12i)
     # pod 1034 (I31): blue carpet, white 4.5 x 1.2 m table, 12 yellow chairs, TV on the SE end wall
     F.box(mb, "carpet_blue", 42.575, 34.675, 45.525, 43.225, z0, z0 + 0.01, skip=("bottom",))
     table(mb, F, 43.45, 36.7, 1.2, 4.5, z0, top="int_white")

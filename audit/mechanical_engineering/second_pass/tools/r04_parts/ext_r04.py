@@ -25,8 +25,9 @@ def _fr4(a, b):
 
 def build_1929(mb):
     """1929 laboratory wing (r04): NE face with paired windows between brick piers and a narrow end column, SE end
-    with two floors of wide windows over a glazed double door and a steel exit door, SW face with the loading-dock
-    overhead door and two window columns; r5 roof (flat membrane behind a parapet, central red gable)."""
+    with two floors of wide windows over the G044B window, G044 receiving door and GS03 stair door / window (REQ
+    12e), SW face with the loading-dock overhead door and two window columns; r5 roof (flat membrane behind a
+    parapet, central red gable)."""
     bands = [(1.25, 1.45, 0.1, "stone")]
     rows = {r[0]: r for r in FAM["1929"]["rows"]}
     # NE face (light court), walked SE -> NW: s = 67.38 - v
@@ -34,29 +35,38 @@ def build_1929(mb):
     ops = []
     for v in (27.6, 32.8, 38.0, 43.1, 48.3, 53.5, 58.6, 63.8):
         sc = 67.38 - v
-        for c in (sc - 0.95, sc + 0.95):
+        for c in (sc - 1.0375, sc + 1.0375):   # r04 (REQ 12c): two 1.775 m sashes about a 0.30 m mullion
             for lab in ("b", "1", "2", "3"):
                 if lab == "3" and abs(v - 32.8) < 0.1:
                     continue  # the rooftop duct enters the wall here
                 za, zb = rows[lab][1], rows[lab][2]
                 if lab == "b":
-                    ops.append((c - 0.775, c + 0.775, za, zb, 1, None, "glass_dark"))
+                    ops.append((c - 0.8875, c + 0.8875, za, zb, 1, None, "glass_dark"))
                 else:
-                    ops.append((c - 0.775, c + 0.775, za, zb, 1, 0.7))
+                    ops.append((c - 0.8875, c + 0.8875, za, zb, 1, 0.7))
     sn = 67.38 - 23.8  # narrow window column next to the 1932 bar
     for lab in ("1", "2", "3"):
         ops.append((sn - 0.35, sn + 0.35, rows[lab][1], rows[lab][2], 0, 0.7))
     facade(mb, A, B, 13.0, None, openings_extra=ops, wall_mat="brick_old", bands=bands)
-    for v in (25.0, 30.2, 35.4, 40.55, 45.7, 50.9, 56.05, 61.2, 66.4):
-        mb.box("brick_old", A + t * (67.38 - v - 0.4), t, out, 0.8, 0.12, 1.4, 12.4)
-    # SE end: s = u - 26.8
+    for v in (25.0, 30.2, 35.4, 40.55, 45.7, 50.9, 56.05, 61.2, 66.4):   # r04 (REQ 12c): ~1.15 m pilasters
+        mb.box("brick_old", A + t * (67.38 - v - 0.575), t, out, 1.15, 0.12, 1.4, 12.4)
+    # SE end: s = u - 26.8. r04 (research REQ 12e, I02 / M14 plans): G044B window (under the FID108 canopy), G044
+    # receiving door (personnel leaf + coiling door, NE of the annex), GS03 stair exit door and stair window; the
+    # F1 / F2 wide windows are unchanged (G heights under the canopy are estimates)
     A, B, t, out = _fr4(uv(26.8, 67.38), uv(48.1, 67.38))
     ops = [(sc - 1.3, sc + 1.3, rows[lab][1], rows[lab][2], 3, 0.7) for sc in (2.7, 8.0, 13.3, 18.6)
            for lab in ("2", "3")]
-    ops.append((10.3, 12.1, 0.15, 2.6, 1, None, "door_glass"))
-    ops.append((16.2, 17.2, 0.15, 2.3, 0, None, "metal_dark"))
+    ops.append((1.05, 2.90, 1.5, 3.4, 1, 0.6))                      # G044B window
+    ops.append((15.9, 17.7, rows["1"][1], rows["1"][2], 1, 0.7))    # GS03 stair window
+    ops.append((9.1, 10.0, 0.0, 2.3, 0, None, "metal_dark"))         # G044 personnel leaf
+    ops.append((10.0, 12.65, 0.0, 3.1, 0, None, "void"))             # G044 coiling door (below)
+    ops.append((13.0, 13.95, 0.0, 2.3, 0, None, "metal_dark"))       # GS03 stair exit door
     facade(mb, A, B, 13.0, None, openings_extra=ops, wall_mat="brick_old", bands=bands,
-           gaps=[(10.2, 12.2), (16.1, 17.3)])
+           gaps=[(9.0, 12.75), (12.9, 14.05)])
+    mb.box("metal_panel", A + t * 10.0 - out * 0.15, t, -out, 2.65, 0.06, 0.0, 3.1)   # coiling door curtain
+    for k in range(1, 11):
+        mb.box("metal_dark", A + t * 10.0 - out * 0.12, t, out, 2.65, 0.02, k * 0.28, k * 0.28 + 0.02)
+    mb.box("metal_dark", A + t * 9.95, t, out, 2.75, 0.30, 3.1, 3.45)   # coil housing under the canopy
     # SW face: s = v - 19.55; loading-dock overhead door under two window columns
     A, B, t, out = _fr4(uv(26.8, 19.55), uv(26.8, 67.38))
     d0, d1 = 37.85, 41.05
@@ -192,19 +202,22 @@ def hatch(mb, u, v, zr, zt):
 
 
 def build_annex_108(mb):
-    """FID108 single-storey equipment annex on the 1929 SE end (research REQ 10e: I02 plan rectangle u 32.8-39.6,
-    v 67.38-71.1; 2018 LiDAR roof 3.70-3.74 over local ground -0.29; M17): brick walls on a stone base, double
-    receiving doors on its SE face (G044 at u ~38; door position on the annex face is an estimate), flat roof that
-    continues as a canopy over u 28.0-39.6, v 67.38-75.1 on steel posts, white fascia (facade schedule)."""
+    """FID108 single-storey annex on the 1929 SE end, r04 (research REQ 12e, I02 / M14 plans + 2018 LiDAR roof
+    3.70-3.74): plan u 30.00-35.82, v 67.38-70.95, brick on a stone base, SE face with a pair of steel doors
+    (u 31.3-32.7) and a single door (u 34.3-35.2); the flat roof continues as a canopy over u 28.0-39.5,
+    v 67.38-75.1 on steel posts, white fascia (facade schedule). The G044 receiving door lies NE of the annex under
+    the canopy (build_1929)."""
     bands = [(0.0, 0.45, 0.06, "stone")]
     zt = 3.72
-    facade(mb, uv(32.8, 71.1), uv(39.6, 71.1), zt, None, wall_mat="brick_old", bands=bands,
-           openings_extra=[(4.3, 6.1, 0.0, 2.6, 0, None, "metal_dark")], gaps=[(4.2, 6.2)])
-    facade(mb, uv(32.8, 67.38), uv(32.8, 71.1), zt, None, wall_mat="brick_old", bands=bands)
-    facade(mb, uv(39.6, 71.1), uv(39.6, 67.38), zt, None, wall_mat="brick_old", bands=bands)
-    mb.box("memb_gray", uv(28.0, 67.38), U2, V2, 11.6, 7.72, zt, zt + 0.28)  # roof / canopy deck
-    for (p, ax, ay, la) in ((uv(28.0, 75.1), U2, V2, 11.6), (uv(28.0, 67.38), V2, U2, 7.72),
-                            (uv(39.6, 67.38), V2, U2, 7.72)):  # white fascia on the free edges
+    facade(mb, uv(30.0, 70.95), uv(35.82, 70.95), zt, None, wall_mat="brick_old", bands=bands,
+           openings_extra=[(1.3, 2.7, 0.0, 2.3, 0, None, "metal_dark"), (4.3, 5.2, 0.0, 2.3, 0, None, "metal_dark")],
+           gaps=[(1.2, 2.8), (4.2, 5.3)])
+    facade(mb, uv(30.0, 67.38), uv(30.0, 70.95), zt, None, wall_mat="brick_old", bands=bands)
+    facade(mb, uv(35.82, 70.95), uv(35.82, 67.38), zt, None, wall_mat="brick_old", bands=bands)
+    mb.box("metal_dark", uv(31.99, 70.95), U2, V2, 0.02, 0.03, 0.0, 2.3)   # meeting stile of the pair
+    mb.box("memb_gray", uv(28.0, 67.38), U2, V2, 11.5, 7.72, zt, zt + 0.28)  # roof / canopy deck
+    for (p, ax, ay, la) in ((uv(28.0, 75.1), U2, V2, 11.5), (uv(28.0, 67.38), V2, U2, 7.72),
+                            (uv(39.5, 67.38), V2, U2, 7.72)):  # white fascia on the free edges
         mb.box("memb_white", Vector(p) - Vector(ay) * 0.03, ax, ay, la, 0.06, zt - 0.06, zt + 0.34)
-    for (u, v) in ((28.15, 74.95), (28.15, 71.2), (34.0, 74.95), (39.45, 74.95)):  # canopy posts
+    for (u, v) in ((28.15, 74.95), (28.15, 71.2), (34.0, 74.95), (39.35, 74.95), (39.35, 71.2)):  # canopy posts
         mb.box("metal_dark", uv(u - 0.1, v - 0.1), U2, V2, 0.2, 0.2, 0.0, zt)
