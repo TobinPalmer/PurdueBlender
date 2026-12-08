@@ -1,0 +1,27 @@
+{
+  "building_id": "massing_latino_cultural_center_lcc_9cc71b3",
+  "rank": 131,
+  "official_name": "Latino Cultural Center at Purdue (LCC)",
+  "address": "426 Waldron Street, West Lafayette, IN 47906",
+  "gis_fid": 925,
+  "bldg_abbr": "LCCP",
+  "other_abbr": "426W",
+  "sources": [
+    {"file": "footprint_gis_fid925.json", "type": "Purdue ArcGIS BuildingShapesZip4 FID 925 (12 unique vertices, campus XY converted)"},
+    {"file": "esri_z20_aerial_clean.png", "type": "Esri World Imagery z20 3x3 stitched aerial around 426 Waldron St"},
+    {"file": "esri_z20_fid925_overlay.png", "type": "Esri z20 aerial with exact GIS FID 925 cyan polygon overlay"},
+    {"file": "gsv_west_front_center.jpg", "type": "Google Street View (2023-07) West Front Facade from Waldron St"},
+    {"file": "gsv_west_sw_oblique.jpg", "type": "Google Street View (2023-07) SW Oblique from Waldron St"},
+    {"file": "gsv_west_nw_oblique.jpg", "type": "Google Street View (2023-07) NW Oblique showing ADA ramp, North windows & North dormer"},
+    {"file": "gsv_west_far_south.jpg", "type": "Google Street View (2023-07) Far SW view along Waldron St showing South dormer"},
+    {"file": "gsv_north_5th_w.jpg", "type": "Google Street View (2023-07) North-West view from 5th St"},
+    {"file": "gsv_north_5th_e.jpg", "type": "Google Street View (2023-07) North-East view showing rear addition, rear concrete steps & triple windows"},
+    {"file": "gsv_east_alley_n.jpg", "type": "Google Street View (2023-07) East-North Oblique from alley showing East rear wall, East dormer, rain barrel & garden"},
+    {"file": "gsv_east_alley_s.jpg", "type": "Google Street View (2019-08) East-South distant alley context"},
+    {"file": "gsv_shots_meta.json", "type": "Exact pano IDs, dates, lat/lon, bearings & distances for all 8 GSV views"},
+    {"file": "purdue_lcc_house_hero_1200x600.png", "type": "Official Purdue LCC hero photo showing turquoise brick, yellow window band, pink door, sign & aluminum ramp"},
+    {"file": "purdue_lcc_2021_exterior.jpg", "type": "Official Purdue LCC closeup of black-and-gold post-mounted sign & porch trim"},
+    {"file": "purdue_lcc_gathering_room.jpg", "type": "Official Purdue LCC interior photo showing coral-red Gathering Room, glass collage table, walnut French doors & navy lounge"},
+    {"file": "purdue_lcc_garden_2023.jpg", "type": "Official Purdue Ag photo of Jardín Semillas community garden, marigolds, purple rain barrel & rear steps"}
+  ]
+}

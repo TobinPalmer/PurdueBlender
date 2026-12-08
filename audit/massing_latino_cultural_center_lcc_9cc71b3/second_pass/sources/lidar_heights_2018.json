@@ -1,0 +1,79 @@
+{
+  "grade_west_walk": {
+    "lon": -86.9178,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "grade_south_lot": {
+    "lon": -86.91763,
+    "lat": 40.4289,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "grade_east_garden": {
+    "lon": -86.91746,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "porch_west_roof": {
+    "lon": -86.91772,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "main_ridge_west": {
+    "lon": -86.91766,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "main_ridge_center": {
+    "lon": -86.91763,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "main_ridge_east": {
+    "lon": -86.91759,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "main_eave_south": {
+    "lon": -86.91763,
+    "lat": 40.42897,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "main_eave_north": {
+    "lon": -86.91763,
+    "lat": 40.42905,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "east_wing_center": {
+    "lon": -86.91754,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  },
+  "east_wing_bump": {
+    "lon": -86.91751,
+    "lat": 40.42901,
+    "dsm_ft": null,
+    "dem_ft": null,
+    "rel_m": null
+  }
+}
