@@ -1,0 +1,255 @@
+{
+  "building_id": "massing_the_moosehead_lounge_f81529e",
+  "building_name": "The Moosehead Lounge (434 North Grant Street)",
+  "official_property_name": "434 North Grant Street (Rusk's Addition Lot 6, 3-Family Dwelling)",
+  "historic_id": "IDNR SHAARD 157-333-13100 (Contributing, Tippecanoe County Interim Report)",
+  "parcel_id": "79-07-19-227-011.000-026 (PIN 164021000187, LRSN 1389778305)",
+  "address": "434 North Grant Street, West Lafayette, IN 47906",
+  "mode": "exterior_only",
+  "compiled": "2026-12-08",
+  "local_frame": "Direct campus world-space coordinates (metres, +X east, +Y north, +Z up; origin at lat 40.4274, lon -86.9137). Building structural/roof ring spans X=[294.615, 322.026] m, Y=[145.684, 158.787] m (covered front porch extends west to X=292.631 m). Reference perimeter ground datum Z0 = 188.342 m NAVD88 (617.92 ftUS).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Esri World Imagery Zoom-20 Orthophoto (Indiana GIO 2023-02-11 3-inch Leaf-Off Capture) and Annotated Roof/South-Gable Detail",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO) via Esri World Imagery (Citation OBJECTID 1294854)",
+      "author_license": "State of Indiana / IGIO public statewide orthoimagery via Esri World Imagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023-02-11 (SRC_DATE=20230211, SRC_RES=0.0762 m / 3 in, SRC_ACC=0.15 m)",
+      "faces": [
+        "roof (all 8 facets: W shed porch, N-S main gable slopes, W front cross-gable dormer, E rear gabled dormer, NE catslide, 1S E wing gable)",
+        "South 1.5-story main house gable wall (exposed by slight S->N off-nadir camera lean)",
+        "South eave line of 1-story East wing",
+        "West front porch steps and Grant St terrace walk",
+        "North bulkhead and W Lutz Ave evergreens"
+      ],
+      "features": "Directly resolves warm reddish-brown architectural asphalt shingle roof across all zones; crisp white painted bargeboard/rake trim on South main gable peaking at X=302.18 m; dark slate/blue-gray shaded South gable wall with two symmetric 2F window openings (X~299.6 m, 304.3 m); West covered front porch shed roof (X=292.6..295.6 m) with 5 white porch steps at Y=151.5 m and 3 street-curb terrace steps at X=289.1 m; West front cross-gable dormer; East rear gabled dormer; and white south fascia/gutter on the 1-story East wing.",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 95.0],
+        "height_above_z0_m": 600.0,
+        "heading_deg": 0.0,
+        "perspective": "near-nadir aerial with slight S->N off-nadir lean (~5 deg)"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s01_esri_z20_2023_ortho_clean.jpg",
+      "annotated_local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s01b_esri_z20_2023_south_gable_zoom.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/esri_z20_2023_clean.jpg",
+      "sha256": "5db93acbf36b1c199911cd6bbdb463d5148b7034cf85db257be4da5a10fd0187",
+      "annotated_sha256": "2ff0eda304b4c1e95e4ff47d67fbcf22e9cf4ef00f0bd716cdbf236a8eb03121"
+    },
+    {
+      "id": "S02",
+      "title": "Indiana Statewide 3DEP QL2 Airborne LiDAR Point Cloud (COPC Tile in2018_30001885_12.copc.laz)",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+      "citation_url": "https://gisdata.in.gov/server/rest/services/Hosted/Indiana3DEPLidarAcquisitionBlockDates/FeatureServer/0",
+      "provider": "Indiana Geographic Information Office (IGIO) / USGS 3DEP QL2 LiDAR",
+      "author_license": "Public domain (State of Indiana / USGS 3DEP)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04-20 (Block OBJECTID 50, April 2018 leaf-off acquisition)",
+      "faces": [
+        "roof (all 8 planes measured to RMSE 0.019-0.044 m)",
+        "West covered porch shed roof",
+        "North basement stair bulkhead roof",
+        "NE vestibule catslide roof",
+        "1-story East rear wing roof",
+        "surrounding street, sidewalk, lawn terrace, and parking lot grades"
+      ],
+      "features": "14,922 cropped 3D returns (1,223 over building+porch+1.2 m eave buffer) in EPSG:2968 + NAVD88 ftUS converted to campus XY and metres above perimeter ground median Z0 = 188.342 m NAVD88. Measures: Grant St sidewalk -0.41 m, front lawn +0.13 m, W Lutz sidewalk -1.01 m, East parking lot -0.79 m; P1 West porch shed roof Z=3.17->4.11 m (25.3 deg / 5.67:12); P2/P3 Main N-S side-gable roof ridge at X=302.18 m, Z=8.07 m, eaves Z~4.34-4.50 m (27.35 deg / 6.2:12); P4/P5 West front cross-gable ridge at Y=152.10 m, Z=7.87 m (33.3 deg / 7.9:12); P6 East rear gabled dormer ridge at Y=152.85 m, Z=7.23 m, eaves Z=6.55 m (20.3 deg); NE catslide down to Z=3.95 m at X=310.95 m; North bulkhead roof Z=1.48-1.62 m; P7/P8 1-story East wing E-W gable ridge at Y=149.76 m, Z=3.29 m, eaves Z=2.58-2.64 m (10.76 deg / 2.28:12).",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 152.0],
+        "height_above_z0_m": 1200.0,
+        "heading_deg": null,
+        "perspective": "airborne LiDAR 3D point cloud + top-down elevation map and 3 orthographic sections"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s02_lidar_3dep_2018_elevation_sections.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/moosehead_lidar_2018.npz",
+      "sha256": "82e9d1e5991f8145dddb24d07bc209044006c419bf435bfaa147e7e2b99b0862"
+    },
+    {
+      "id": "S03",
+      "title": "Indiana Current Imagery Orthophoto Export & Conflicting 2018 State Footprint (OBJECTID 409924) Overlay",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "citation_url": "https://gisdata.in.gov/server/rest/services/Hosted/Building_Footprints/FeatureServer/0",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author_license": "Public domain (State of Indiana / IGIO)",
+      "retrieval_date": "2026-10-26 (verified 2026-12-08)",
+      "capture_date": "2023-02-11 orthophoto; 2018 LiDAR-derived polygon OBJECTID 409924",
+      "faces": [
+        "roof",
+        "West porch outer roof edge",
+        "South boundary conflict with 432 and 428 N Grant St"
+      ],
+      "features": "Demonstrates why 2018 automated state footprint OBJECTID 409924 overlaps 94.45% of OSM 910910470 (including the West porch roof edge to X~291-292.9 m) while erroneously merging across the narrow ~1.1-2.2 m southern roof gap onto 432 and 428 N Grant St.",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 145.0],
+        "height_above_z0_m": 600.0,
+        "heading_deg": 0.0,
+        "perspective": "near-nadir orthophoto with vector footprint overlay"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s03_indiana_current_imagery_footprint_conflict.jpg",
+      "prior_audit_path": "audit/massing_the_moosehead_lounge_f81529e/sources/indiana_current_imagery_site.tif",
+      "sha256": "44bb473edc780c188240ca69a282c8b02de74b2b1031e1939365b33d08a40cf2"
+    },
+    {
+      "id": "S04",
+      "title": "Esri World Imagery Wayback Multi-Epoch Aerial Comparison (2014-02-20 through 2025-04-24)",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/{release}/{z}/{y}/{x}",
+      "citation_url": "https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json",
+      "provider": "Esri World Imagery Wayback Archive (Maxar / IGIO)",
+      "author_license": "Esri World Imagery Wayback public tile archive for reference comparison",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Releases 10 (2014-02-20), 10768 (2018-01-31), 29260 (2020-12-16), 13968 (2024-03-28), 27982 (2025-04-24)",
+      "faces": [
+        "roof (all facets across 11 years and seasonal sun angles)",
+        "South gable wall sunlit/shaded trim"
+      ],
+      "features": "Establishes roof renovation timeline: light-medium gray shingles in 2007-2018 replaced c. 2019-2020 (prior to 2020-12-16 release) with warm reddish-brown architectural asphalt shingles across all roof sections (main house, W porch, dormers, and 1S East wing). Confirms unchanged roof geometry between 2018 LiDAR and 2023-2025 imagery.",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 152.0],
+        "height_above_z0_m": 600.0,
+        "heading_deg": 0.0,
+        "perspective": "multi-epoch near-nadir satellite/aerial sequence"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s04_wayback_multi_epoch_2014_2025.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/wayback_multi_epoch_sheet.jpg",
+      "sha256": "f944053a3b49bf4456433a903923e6d687d432989ab2a38a03737a2b5da7209f"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue Libraries e-Archives Campus Oblique Aerial pbuildings/2613 (Looking NE across PGNW to Grant & Lutz)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2613/full/max/0/default.jpg",
+      "citation_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2613",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue News Service)",
+      "author_license": "Dave Umberger / Purdue University News Service; archival educational reference",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2007-10-30",
+      "faces": [
+        "West cross-gable upper roof silhouette (distant, historical pre-reroof gray shingles)",
+        "Grant & Lutz streetscape massing relationship to PGNW and 442-454 N Grant St"
+      ],
+      "features": "Shows 434 N Grant St at far right edge across N Grant St from Northwestern Parking Garage and south across W Lutz Ave from 442-454 N Grant St; confirms pre-2019 gray shingle roof and demonstrates lower-facade occlusion by PGNW and mature street trees.",
+      "viewpoint": {
+        "position_campus_xy_m": [-220.0, -320.0],
+        "height_above_z0_m": 260.0,
+        "heading_deg": 48.0,
+        "perspective": "distant helicopter oblique looking NE"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s05_purdue_earchives_pb2613_2007_oblique.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/pbuildings_2613_max.jpg",
+      "sha256": "0c614a719b888116ca8d7798e2734e2cc7b4717a7a528a290985c69c5d376c6f"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue Libraries e-Archives Campus Oblique Aerial pbuildings/2618 (Looking NW across Chauncey to Knoy & PGNW)",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2618/full/max/0/default.jpg",
+      "citation_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2618",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Purdue News Service)",
+      "author_license": "Dave Umberger / Purdue University News Service; archival educational reference",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2007-10-30",
+      "faces": [
+        "South/East upper roof context at right frame edge",
+        "neighboring 400 N Grant St and Knoy Hall massing scale"
+      ],
+      "features": "Opposing distant helicopter oblique looking NW across Chauncey Village toward Knoy Hall (401 N Grant St), PGNW, and the tree-lined 400 N Grant St residential block.",
+      "viewpoint": {
+        "position_campus_xy_m": [820.0, -340.0],
+        "height_above_z0_m": 280.0,
+        "heading_deg": 310.0,
+        "perspective": "distant helicopter oblique looking NW"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s06_purdue_earchives_pb2618_2007_oblique.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/pbuildings_2618_max.jpg",
+      "sha256": "7ab1f43fcbfec4ddcc378c18b62c1e6e1c147729335c3b17cb66c278f3a154d9"
+    },
+    {
+      "id": "S07",
+      "title": "Tippecanoe County Assessor WFS/CAMA Records, 2018 Sketch Polygons (FEATID 131177-131180), IDNR SHAARD 157-333-13100 & OpenStreetMap Ways 910910470-910910486",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
+      "additional_urls": [
+        "https://services5.arcgis.com/iQpWpOwgM71J6wag/ArcGIS/rest/services/CAMA_parcel_2024%20improvements%20only/FeatureServer/0",
+        "https://services5.arcgis.com/iQpWpOwgM71J6wag/ArcGIS/rest/services/GRM25_1to4/FeatureServer/0",
+        "https://gisdata.in.gov/server/rest/services/Hosted/IDNR_Historic_Structures/FeatureServer/0",
+        "https://api.openstreetmap.org/api/0.6/map.json?bbox=-86.9112,40.4281,-86.9092,40.4294",
+        "https://d3n9y02raazwpg.cloudfront.net/westlafayette/5d7f7765-cedf-11f0-bb28-005056a89546-9877950e-0676-400b-9b87-858108bdf899-1771880814.pdf"
+      ],
+      "provider": "Tippecanoe County Assessor & GIS / IDNR DHPA SHAARD / OpenStreetMap contributors / City of West Lafayette BPW",
+      "author_license": "Public government records (Tippecanoe County / State of Indiana / City of West Lafayette) & ODbL 1.0 (OpenStreetMap)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Assessor CAMA 2024-2026 roll (sketch check 2018, cyclical camera GPS 2014-10-30); OSM 2021-02-25; WL BPW map 2026-02-19",
+      "faces": [
+        "all 4 exterior perimeter faces (structural wall vs roof-eave offsets)",
+        "West covered porch (Way 910910471 / FEATID 131178)",
+        "North basement bulkhead (FEATID 131179)",
+        "East 1-story addition (FEATID 131180)",
+        "all 5 exterior doorways and approach walks/stairs"
+      ],
+      "features": "Establishes legal parcel 79-07-19-227-011.000-026 (Rusk's Addn Lot 6, 5,655 sq ft, distinct from 432 N Grant St to south); Year Built 1925, Remodeled 1980; 3-Family Dwelling (Units 1-3, 8 BR / 4 BA); StoryHeight 1.5; OverallConstruction '2/6 Masonry' (1/3 masonry, 2/3 frame/siding); exact tape-measured CAMA sub-areas: 131177 1.5S Main House 42x26 ft = 1,092 sf Floor 1 + 1,092 sf Upper + 1,092 sf Basement; 131180 1S East Wing = 794 sf Floor 1 (0 sf Upper, 0 sf Basement; Floor1UseArea = 1,886 sf, TotalUseArea = 2,978 sf); 131178 West Porch 9x26 ft = 234 sf; 131179 North Bulkhead 8x4 ft = 32 sf (TotalPorchArea = 266 sf); SHAARD 157-333-13100 Contributing historic status; 5 OSM doors (V21 Unit 1 main L=0, V20 Unit 2 main L=0, V14 Unit 3 main L=0, V10 Unit 1 secondary L=-0.5, V03 Unit 1 cellar L=-1); and OSM 3+5 front steps + W Lutz side steps.",
+      "viewpoint": {
+        "position_campus_xy_m": [306.0, 152.0],
+        "height_above_z0_m": null,
+        "heading_deg": null,
+        "perspective": "planimetric GIS/CAMA/OSM registration diagram"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s07_assessor_parcel_sketch_osm_plan.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/assessor_GRM25_1to4_L0.json",
+      "sha256": "3e3949111f1b723dfa5632f848bd463922f24d47c8e18e677a0b04e05a21ba18"
+    },
+    {
+      "id": "S08",
+      "title": "Adjacent Streetscape Context Photograph — 442-454 N Grant Street (Directly North Across W Lutz Ave)",
+      "url": "https://irp.cdn-website.com/7b105fe1/dms3rep/multi/opt/442-444-454+N+Grant+Street+Cristie-1920w.jpg",
+      "citation_url": "https://www.weidaapartments.com/west-lafayette-apartments",
+      "provider": "Weida Apartments (property manager for neighboring 442-454 N Grant St; same owner family listed on 434 N Grant St tax roll)",
+      "author_license": "Public property listing photograph (Weida Apartments); saved downscaled for streetscape context only",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "undated contemporary winter leaf-off",
+      "faces": [
+        "adjacent Grant & Lutz intersection curb/sidewalk/material context only (does not show 434 N Grant St directly)"
+      ],
+      "features": "Shows the NE corner of N Grant St & W Lutz Ave (~18 m north of 434 N Grant St) for streetscape curb, sidewalk, and local multi-family masonry/siding context; confirms 434 N Grant St itself is not depicted on Weida's public website.",
+      "viewpoint": {
+        "position_campus_xy_m": [280.0, 172.0],
+        "height_above_z0_m": 1.6,
+        "heading_deg": 45.0,
+        "perspective": "street-level oblique of neighboring parcel north across W Lutz Ave"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s08_weida_442_grant_context.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/weida_442_grant.jpg",
+      "sha256": "7c0a246d0b99b3668557c8d9bf5cb715ab6613e5a36567bc0661e125eb3b5908"
+    }
+  ],
+  "checked_unobtainable_or_negative_sources": [
+    {
+      "source": "Tippecanoe County Assessor Cyclical Street Photos (RIMG0317.JPG-RIMG0322.JPG, 2014-10-30)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/49",
+      "status": "Metadata verified (6 GPS camera positions & compass bearings around 434 N Grant St); image files under beacon.schneidercorp.com/FileData/... return HTTP 403 Forbidden (access/bot gate; not bypassed per hard rules)."
+    },
+    {
+      "source": "IDNR SHAARD Online Portal Survey Card & Photo (SHAARD ID 157-333-13100)",
+      "url": "https://secure.in.gov/apps/dnr/shaard/",
+      "status": "GIS FeatureServer confirms SHAARD 157-333-13100 ('Contributing' House at 434 N Grant St); detailed SHAARD web application requires session/account login (not bypassed)."
+    },
+    {
+      "source": "UDigs Student Rental Listing 15955 (cited in Assessor CAMA DATAURL_URL)",
+      "url": "https://www.udigs.com/listing/15955/",
+      "status": "HTTP 200 'No Listing Found' (listing expired; 0 snapshots in Internet Archive Wayback CDX)."
+    },
+    {
+      "source": "RQAW West Lafayette Historic Housing Inventory Phase 2 & 3 (Survey123 FeatureServer)",
+      "url": "https://services5.arcgis.com/iQpWpOwgM71J6wag/arcgis/rest/services/survey123_98486661c709468ca1da2b31fb5450df_form/FeatureServer/0",
+      "status": "Public FeatureServer covers 100-354 S Grant St, 120-330 N Grant St, and 908-1522 N Grant St, skipping the 400-800 N Grant St New Chauncey blocks (0 features in bbox)."
+    },
+    {
+      "source": "KartaView (OpenStreetCam) & Wikimedia Commons Geosearch",
+      "url": "https://api.kartaview.org/2.0/photo/?lat=40.42878&lng=-86.91025&radius=300",
+      "status": "0 street-level photos within 300 m on KartaView; 0 geosearch files within 600 m on Wikimedia Commons."
+    },
+    {
+      "source": "Google Street View / Maps Image Endpoints",
+      "url": null,
+      "status": "Strictly excluded per Brief Section 6 (unofficial/undocumented Street View endpoints prohibited)."
+    }
+  ]
+}
