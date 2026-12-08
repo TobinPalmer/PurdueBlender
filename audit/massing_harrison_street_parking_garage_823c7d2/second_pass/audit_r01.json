@@ -1,0 +1,51 @@
+{
+  "asset_id": "massing_harrison_street_parking_garage_823c7d2",
+  "blend_path": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+  "sha256": "75ad84c306bc90f9b276e4f412d6cd054c6b63ce2844b7bbd54aa9ac99b41e56",
+  "scene_name": "Building_massing_harrison_street_parking_garage_823c7d2",
+  "scene_ok": true,
+  "collection_ok": true,
+  "object_count": 158,
+  "mesh_count": 69,
+  "light_count": 88,
+  "verts": 155270,
+  "faces": 45183,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "pgh_clearance_bar.png",
+    "pgh_clinical_sign.png",
+    "pgh_do_not_enter.png",
+    "pgh_ev_sign.png",
+    "pgh_led_enter.png",
+    "pgh_led_exit.png",
+    "pgh_level_directory.png",
+    "pgh_monument_sign.png"
+  ],
+  "unpacked_images": [],
+  "external_libs": [],
+  "external_fonts": [],
+  "bounds_world_m": {
+    "x": [
+      -362.6779,
+      -303.1536
+    ],
+    "y": [
+      -748.2751,
+      -662.6541
+    ],
+    "z": [
+      -3.54,
+      19.87
+    ]
+  },
+  "plane_tol_m": 0.006,
+  "sat_diff_same_dir": 0,
+  "sat_same_same_dir": 0,
+  "top_diff_same_dir": [],
+  "top_same_same_dir": [],
+  "glass_faces": 44,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
