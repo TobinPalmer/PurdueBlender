@@ -294,7 +294,9 @@ def build_materials():
                               var=0.05, brick_w=1.25, course=0.35, rough=0.82),
         'stone': K.mat_plain('AGAD_SP_Limestone_Trim', (0.53, 0.495, 0.415), 0.74),
         'incise': K.mat_plain('AGAD_SP_Limestone_Incised', (0.17, 0.155, 0.13), 0.85),
-        'cornice': K.mat_plain('AGAD_SP_Limestone_Cornice', (0.50, 0.48, 0.43), 0.72),
+        # r02 re-freeze: painted galvanised sheet-metal cornice (research answer 3, dossier materials row:
+        # #9C9FA6-#A6AAB0, metallic ~0.20, roughness ~0.42); mid-range sRGB #A1A5AB -> linear below
+        'cornice': K.mat_plain('AGAD_SP_Cornice_Painted_Metal', (0.356, 0.376, 0.407), 0.42, 0.20),
         'brick': K.mat_brick('AGAD_SP_Brick_Russet', (0.14, 0.052, 0.038), mortar=(0.20, 0.185, 0.165),
                              var=0.24, brick_w=0.213, course=0.0675, rough=0.88),
         'brick_dark': K.mat_brick('AGAD_SP_Brick_Base_Panel', (0.072, 0.025, 0.020), mortar=(0.15, 0.14, 0.13),
@@ -509,8 +511,10 @@ def base_fill(RF, occ, explicit=(), lo=0.0, hi=None):
     for a, b, fl in items + [(hi, hi, 0)]:
         gap = a - prev_end
         if not (fl or prev_fl) and gap >= 0.9:
-            # 1.93 m standard panel, ~1.35 m on narrower piers (dossier 4.1), 0.14 m margins on the narrowest
-            base_panel(RF, (a + prev_end) / 2, min(1.93, max(gap - 1.14, min(1.35, gap - 0.28))))
+            # 1.93 m standard panel, ~1.35 m on narrower piers (dossier 4.1), 0.14 m margins on the narrowest.
+            # re-freeze: margin term 1.14 -> 0.92 so the wider (2.42) basement arches keep the r02 panel widths
+            # (research answer 3: do not rescale BASE_BRICK_PANEL)
+            base_panel(RF, (a + prev_end) / 2, min(1.93, max(gap - 0.92, min(1.35, gap - 0.28))))
         prev_end, prev_fl = b, fl
 
 
@@ -541,7 +545,8 @@ def pilaster(F, u0, u1, cs=False, ce=False, z0=F1_SILL, z1=CAP0, cap=True):
 # ----------------------------------------------------------------------------------------------
 # Facade layout table (dossier 4.2-4.6 + modeler photo measurements, change_log.md) and face builder
 # ----------------------------------------------------------------------------------------------
-WIDTH = {'pair': 2.75, 'npair': 1.60, 'single': 1.28}   # r02: pair 2.59 -> 2.75 (S07 pixel scale, change_log)
+# r02: pair 2.59 -> 2.75 (S07 pixel scale); re-freeze: npair 1.60 -> 1.72, single 1.28 -> 1.38 (research answer 3)
+WIDTH = {'pair': 2.75, 'npair': 1.72, 'single': 1.38}
 CORNER_W = 1.45
 
 
@@ -593,7 +598,8 @@ def facade_specs():
     spec(1, 'x', corner=(True, True), pils=[(-27.515, 1.0), (-22.245, 1.0)],
          wins=[(x, P) for x in n1], bs=[(x, 'w') for x in n1])
     spec(2, 'y', rpils=[(0.0, pface(2).L - 0.12, True, False)], fill=False)
-    spec(3, 'x', pils=[(-11.96, 0.95)], wins=[(-13.95, P), (-9.97, P)], bs=[(-13.95, 'w'), (-9.97, 'w')])
+    # E03 / E07 hyphen bays: research answer 3 (S03 refit) windows -14.21/-9.71 and 5.58/9.98, pilasters 1.00
+    spec(3, 'x', pils=[(-11.96, 1.00)], wins=[(-14.21, P), (-9.71, P)], bs=[(-14.21, 'w'), (-9.71, 'w')])
     spec(4, 'y', rpils=[(0.04, pface(4).L, False, True)], fill=False)
     # E05 (research answer 2, S03/S09): plain brick corner piers under the console pendants (c+-4.55..5.60),
     # giant pilasters c+-(3.00..4.15) with capitals; the continuous frame c+-2.95 is built by north_centre()
@@ -602,16 +608,20 @@ def facade_specs():
                         (NC_C + 3.00, NC_C + 4.15, False, False), (NC_C + 4.55, L5, False, True, False)],
          panels=[(('u', 1.02), 1.60), (('u', 10.60), 1.60)], occ=[(('u', 5.81), 3.76)])
     spec(6, 'y', rpils=[(0.0, pface(6).L - 0.06, True, False)], fill=False)
-    spec(7, 'x', pils=[(7.78, 0.95)], wins=[(5.80, P), (9.76, P)], bs=[(5.80, 'w'), (9.76, 'w')])
+    spec(7, 'x', pils=[(7.78, 1.00)], wins=[(5.58, P), (9.98, P)], bs=[(5.58, 'w'), (9.98, 'w')])
     spec(8, 'y', rpils=[(0.12, pface(8).L, False, True)], fill=False)
     n9 = (15.25, 20.50, 25.75)
     spec(9, 'x', corner=(True, True), pils=[(17.875, 1.0), (23.125, 1.0)],
          wins=[(x, P) for x in n9], bs=[(x, 'w') for x in n9])
-    e10 = (9.57, -0.83, -4.83, -8.82, -13.5, -18.0, -22.5)
+    # E10 (research answer 3, S07 walk-axis fit): E1 9.70 / E3 -0.98, portal pilasters + base panels 7.00 / 1.73,
+    # explicit narrow basement arches 8.91, 10.74 (E1) and -0.18, -2.01 (E3).  The E3/E4 pilaster stays centred
+    # between its windows (-2.83 -> -2.905) until research request 4 answers what it is.
+    e10 = (9.70, -0.98, -4.83, -8.82, -13.5, -18.0, -22.5)
     spec(10, 'y', corner=(True, True),
-         pils=[(6.95, 1.0), (1.80, 1.0), (-2.83, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
-         wins=[(y, P) for y in e10], bs=[(y, NN) for y in e10],
-         panels=[(12.6, 1.93), (6.95, 1.93), (1.80, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)], f2sill=0.72)
+         pils=[(7.00, 1.0), (1.73, 1.0), (-2.905, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
+         wins=[(y, P) for y in e10],
+         bs=[(y, 'n') for y in (8.91, 10.74, -0.18, -2.01)] + [(y, NN) for y in e10[2:]],
+         panels=[(12.6, 1.93), (7.00, 1.93), (1.73, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)], f2sill=0.72)
     spec(11, 'x', corner=(True, True), pils=[(22.15, 1.0), (16.65, 1.0)],
          wins=[(x, P) for x in (24.9, 19.4, 13.9)], bs=[(19.4, 'w'), (13.9, 'w')], occ=[(25.35, 0.85)])
     e12 = (-21.8, -17.0, -12.2, -7.4)
@@ -659,7 +669,7 @@ def build_face(s):
         if code == 'nn':
             items = [(u - 0.89, 0.95, False), (u + 0.89, 0.95, False)]
         elif code == 'w':
-            items = [(u, 2.20, True)]
+            items = [(u, 2.42, True)]          # re-freeze: 2.20 -> 2.42 (research answer 3)
         else:
             items = [(u, 0.95, False)]
         for uc, w, wide in items:
@@ -698,15 +708,16 @@ def door_unit(F, uc, w, z0, zt, transom=None, dd=-0.25, leaves=2, fw=0.08, dback
         box('rail', F, a + 0.14, b - 0.14, z0 + 0.98, z0 + 1.03, f1, f1 + 0.05)
 
 
-def storefront(F, c, z0=0.05, zt=4.22, dd=-0.25):
-    """AGAD3 stacked-glass storefront (S07, research update 8800dc3b): sidelight-door-sidelight, 3 transom rows."""
+def storefront(F, c, z0=0.05, zt=4.44, dd=-0.25):
+    """AGAD3 stacked-glass storefront (S07, research update 8800dc3b): sidelight-door-sidelight, 3 transom rows.
+    re-freeze (research answer 3): head 4.22 -> 4.44, transom bars at 2.13 / 2.90 / 3.67."""
     hw = 1.14
     sheet('glass', F, rp(c - hw, c + hw, z0, zt), dd - 0.01)
     sheet('backing', F, rp(c - hw, c + hw, z0, zt), -0.47)
     f0, f1 = dd - 0.04, dd + 0.04
     for a, b in ((-1.14, -1.06), (-0.515, -0.435), (0.435, 0.515), (1.06, 1.14)):
         box('door', F, c + a, c + b, z0, zt, f0, f1)
-    for zc, h in ((z0 + 0.04, 0.08), (2.18, 0.08), (2.88, 0.07), (3.55, 0.07), (zt - 0.04, 0.08)):
+    for zc, h in ((z0 + 0.04, 0.08), (2.13, 0.08), (2.90, 0.07), (3.67, 0.07), (zt - 0.04, 0.08)):
         box('door', F, c - hw, c + hw, zc - h / 2, zc + h / 2, f0, f1)
     box('door', F, c - 0.435, c + 0.435, z0, z0 + 0.25, f0 + 0.01, f1 - 0.01)
     box('rail', F, c - 0.30, c + 0.30, 1.00, 1.05, f1, f1 + 0.05)
@@ -740,18 +751,19 @@ def east_portal():
     F = pface(10)
     c = F.uy(4.37)
     for wall in ('base', 'brick'):
-        cut(wall, F, rp(c - 1.16, c + 1.16, 0.05, 4.24), -0.50)
+        cut(wall, F, rp(c - 1.16, c + 1.16, 0.05, 4.46), -0.50)
     storefront(F, c)
     for s in (-1, 1):
         a, b = sorted((c + s * 1.14, c + s * 1.47))
-        box('stone', F, a, b, 0.0, 4.22, -0.30, 0.04)
-    # dossier E2 row: lintel 4.22-4.59, keystone to 4.90 (S07 east-entry photo)
-    box('stone', F, c - 1.47, c + 1.47, 4.22, 4.59, -0.30, 0.05)
-    box('stone', F, c - 0.25, c + 0.25, 4.25, 4.84, -0.10, 0.09)
+        box('stone', F, a, b, 0.0, 4.44, -0.30, 0.04)
+    # research answer 3 (S07 walk-axis fit): jambs 0.33 to 4.44, lintel 4.44-4.83, keystone 0.50 wide,
+    # body 4.47-5.10 + cap 5.10-5.16 (was lintel 4.22-4.59, keystone to 4.90)
+    box('stone', F, c - 1.47, c + 1.47, 4.44, 4.83, -0.30, 0.05)
+    box('stone', F, c - 0.25, c + 0.25, 4.47, 5.10, -0.10, 0.09)
     for du in (-0.13, 0.0, 0.13):
-        box('stone', F, c + du - 0.035, c + du + 0.035, 4.32, 4.80, 0.09, 0.115)
-    box('stone', F, c - 0.31, c + 0.31, 4.84, 4.90, -0.10, 0.12)
-    stair_window(F, c, 5.94)
+        box('stone', F, c + du - 0.035, c + du + 0.035, 4.54, 5.06, 0.09, 0.115)
+    box('stone', F, c - 0.31, c + 0.31, 5.10, 5.16, -0.10, 0.12)
+    stair_window(F, c, 6.26)                  # sill 5.94 -> 6.26 (research answer 3); crown stays STAIR_HEAD
 
 
 def west_entrance():
@@ -1061,12 +1073,14 @@ def bands():
 
 def pediment():
     """E05 pavilion pediment (S03/S09): raking corona + bed moulding with raking modillions over a brick
-    tympanum, stone diamond, brick acroterion pedestal with a stone cap at the apex (dossier 4.2)."""
+    tympanum, stone lozenge, brick acroterion pedestal with a stone cap at the apex (dossier 4.2).
+    r02 re-freeze: corona apex 16.72 -> 17.08 and rake 21.4 -> 24.0 deg (S03 matched-view apex +0.38 m, S09 +0.5 m,
+    registration-shifted LiDAR rake fits 16.85-17.19 m / 22.4-23.6 deg; method in change_log r02)."""
     F = pface(5)
     c = 5.81
 
     def zt(u):
-        return 16.72 - 0.392 * abs(u - c)
+        return 17.08 - 0.445 * abs(u - c)
     for ua, ub in ((0.25, c), (c, 11.37)):
         pex('cornice', F, [(ua, zt(ua) - 0.22), (ub, zt(ub) - 0.22), (ub, zt(ub)), (ua, zt(ua))], -0.30, 0.36)
         pex('cornice', F, [(ua, zt(ua) - 0.40), (ub, zt(ub) - 0.40), (ub, zt(ub) - 0.22), (ua, zt(ua) - 0.22)],
@@ -1076,10 +1090,12 @@ def pediment():
             u = c + s * (0.40 + 0.56 * k)        # 0.60 along the rake, 0.28 wide (photo modillion rhythm)
             a, b = u - 0.14, u + 0.14
             pex('cornice', F, [(a, zt(a) - 0.37), (b, zt(b) - 0.37), (b, zt(b) - 0.21), (a, zt(a) - 0.21)], 0.0, 0.30)
-    pex('brick', F, [(0.9, 14.62), (10.72, 14.62), (c, 16.55)], -1.5, -0.08)
-    pex('stone', F, [(c, 15.35), (c + 0.25, 15.6), (c, 15.85), (c - 0.25, 15.6)], -0.10, -0.04)
-    box('brick', F, c - 0.675, c + 0.675, 16.40, 16.96, -0.60, 0.25)
-    box('stone', F, c - 0.72, c + 0.72, 16.96, 17.05, -0.65, 0.30)
+    pex('brick', F, [(0.9, 14.62), (10.72, 14.62), (c, 16.91)], -1.5, -0.08)
+    # flat stone lozenge 0.44 x 0.24 about 1.1 m below the apex (S03/S09 crops; was a 0.5 m square at 15.6)
+    pex('stone', F, [(c, 15.86), (c + 0.22, 15.98), (c, 16.10), (c - 0.22, 15.98)], -0.10, -0.04)
+    # apex pedestal ~1.5 m wide standing ~0.1 m above the corona apex (S03 1.6 m, S09 1.8 m; was 1.35 m)
+    box('brick', F, c - 0.75, c + 0.75, 16.70, 17.13, -0.60, 0.25)
+    box('stone', F, c - 0.795, c + 0.795, 17.13, 17.22, -0.65, 0.30)
     # low flat-topped brick wing blocks behind the eave ends (research answer 2: u 0-1.3 / 10.3-11.62, ~15.55;
     # the modeler's S03/S09 crops read >= 15.9, so 15.85 is used and the difference is logged)
     wt = 15.85
@@ -1168,7 +1184,7 @@ def roof_union(A):
     for _, a0, a1, b0, b1 in ROOFS[1:]:
         hip_bm(op, a0, a1, b0, b1, ROOF_ZB, PITCH, skirt=0.08)
     F5 = pface(5)
-    K.bm_profile_extrude(op, F5.a, F5.t, F5.n, [(0.02, 14.40), (11.60, 14.40), (5.81, 16.67)], -7.0, -0.25)
+    K.bm_profile_extrude(op, F5.a, F5.t, F5.n, [(0.02, 14.40), (11.60, 14.40), (5.81, 17.03)], -7.0, -0.25)
     apply_bool(roof, op, 'UNION', 'roof')
     K.uv_roof(roof)
     return roof

@@ -1,6 +1,6 @@
 # AGAD second pass: handoff (Opus modeler 85b3a03a)
 
-Updated 2026-12-07 21:30 EST. Read this file and `status.json` to resume after a restart.
+Updated 2026-12-07 21:59 EST. Read this file and `status.json` to resume after a restart.
 
 ## RESUMED (21:21 EST, coordinator UNPAUSE 02:21Z)
 - **Queued (main lane), re-queue both if a restart kills them:**
@@ -9,12 +9,17 @@ Updated 2026-12-07 21:30 EST. Read this file and `status.json` to resume after a
      `agad_chain.py`, 21:30):
      `python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python "<abs>/audit/agricultural_administration_building/second_pass/tools/agad_chain.py" -- r02 AB --pin "<abs cache>/agricultural_administration_building/tmp/r02_builder.pin"`
   - If r02 AB dies after its build step, do NOT rerun AB (it re-saves the asset): run `-- r02 B` instead.
-- **r02 is FROZEN** (21:26): `_r02.py` sha256 `11c24ecd...` (full hash in status.json and the pin). Express dry
-  runs passed: probe_build_dryrun (20 objects, r01 bounds, footprint 1.5e-6 m), chain A/B/AB `--dry`, errors [].
-  Never edit `_r02.py`; new work goes into the main builder as r03.
+- **r02 is FROZEN and was re-frozen at 21:57** before its AB job started: `_r02.py` sha256 `20f3f168...` (full
+  hash in status.json and the pin; the first freeze `11c24ecd...` was never built). The re-freeze adds research
+  answer 3 (b23778df) and the pediment correction: apex 17.08, 24°. See change_log r02, "Re-freeze at 21:57 EST".
+  - Express checks: probe_build_dryrun (20 objects, bounds unchanged, footprint 1.47e-6 m) and chain AB `--dry`,
+    errors [].
+  - Never edit `_r02.py` again once `r02/chain_AB_progress.json` exists. New work goes into the main builder as
+    r03 (`_r03.py`, `r03_builder.pin`).
 - **r01 review views checked** (21:25): no new defects; see change_log r02.
-- **Research:** request 3 re-sent as one consolidated message at 21:23; coordinator told `RR-PENDING ... 3`
-  (research leads are asleep and only the coordinator wakes them). Answers go into r03.
+- **Research:** answer 3 arrived at 21:45 and is applied. Request 4 was sent at 21:52, with `RR-PENDING ... 4` to
+  the coordinator. It covers the pediment cross-check, the E10 pilaster at −2.83 (now −2.905, provisional) with
+  E4/E5, and the stair-window tier count. Its answers go into r03.
 - **Next:** when r01 B finishes: sheets, change_log r01, status in_review, commit, primary review of r01 (while
   r02 AB waits). Then fold the review findings and research answers into r03 in the main builder.
 
@@ -63,7 +68,12 @@ Updated 2026-12-07 21:30 EST. Read this file and `status.json` to resume after a
 - See PAUSED above. Chain B needs `r01/build_record.json` plus the matching cache copy (both exist).
 
 ## Research requests open
-- Request 3 (~19:45 EST): (a) pair/npair/single/basement-wide widths, (b) V07 refit. Addendum (c) (19:52): S03 E07 bay spacing vs the V03 fit. Addenda (a+) and (d) at 20:17.
+- **Request 3** was answered at 21:45 (b23778df) and is applied in the r02 re-freeze.
+- **Request 4** (21:52 EST) is open:
+  1. Pediment apex and slope cross-check. My evidence: S03 +0.38 m, S09 +0.5 m, shifted-LiDAR rake fits.
+  2. The E10 0.7 m pilaster at −2.83, and E4/E5 positions.
+  3. The stair-window tier count (S07 shows at least 5).
+- Research leads sleep and do not wake from my messages; the coordinator was sent `RR-PENDING ... 4`.
 
 ## Decisions in r01 (research answer 2, commits 1bedff0d / 52e50fce)
 - **Global datum:**

@@ -217,9 +217,13 @@ before chain A started, so r01 was re-frozen with them instead of building them 
 - **Consequence:** S07 matched renders show E1 misaligned by 16–37 px whatever the model does. Research request 3
   asks for a refit with control points spread across E10.
 
-## r02 (in progress; not built yet)
+## r02 (frozen; build queued, not built yet)
 
-Only in the main builder so far (REV 'r02'). Findings from the r01 review are added before r02 is frozen.
+- **Frozen** at 21:26 EST: `_r02.py` sha256 `11c24ecdd471...`. That version was never built.
+- **Re-frozen** at 21:57 EST, before its queued AB job started: sha256
+  `20f3f168892346ad14ad7240cc57c80a5a0483bf9f9c5007f7e2e17ba1110db4`. This version adds research answer 3 and the
+  pediment correction (section "Re-freeze at 21:57 EST" below).
+- The r01 review has not run yet, so its findings go into r03.
 
 - **Scene engine:** set to Cycles with the CPU device. The scene was still EEVEE, inherited from the baseline;
   headless EEVEE crashes on this machine (brief section 4). Renders are not affected, because `sp_render.py` sets
@@ -263,3 +267,82 @@ Only in the main builder so far (REV 'r02'). Findings from the r01 review are ad
 - **r01 review views checked (21:25 EST, all 7 at full frame plus 4x/5x crops of the roof):** no new geometry
   defects. Rooftop items (white hatch and curb, dark stack and caps) match the evidence in the `vents()` docstring.
   The open gaps are the ones listed above (dark glass, narrow centre strip, few blinds, roof tone).
+
+### Re-freeze at 21:57 EST (r02 AB job still queued, position 22; it reads the pin when it starts)
+
+**Pediment: corona apex 16.72 → 17.08 m, rake 21.4° → 24.0°.** This departs from the dossier (21.4°, apex 16.72,
+README line ~140). Research request 4 (sent 21:52 EST) asks research to cross-check it.
+- **S03:** compared with the r01 V03 matched render through a linear vertical map, render y → photo y
+  (y_p ≈ 1.036·y_r + 5.8).
+  - The map is fitted on the parts that agree: rake tips, horizontal cornice, modillion row and wing blocks.
+  - Corona apex: the photo is 9.4 px higher (photo 207.3, mapped model 216.7). At ~0.040 m/px (pediment half-width
+    143 px for 5.56 m) that is ≈ 0.38 m.
+  - Apex pedestal top: photo 205.1, mapped model 209.8, so ≈ 0.2 m higher.
+  - The pedestal clears the corona apex by ~2 px (~0.08 m) in the photo and by 0.33 m in r01.
+- **S09:** measured from the horizontal cornice, the photo apex is ~21 px (~0.5 m) higher than in the r01 V09
+  render. The apparent rake is ~23.5° in the photo and 20.5° in the render.
+- **LiDAR** (research `agad_lidar_merged.npz`):
+  - The merged cloud is offset about +0.88 m in x and −0.73 m in y from the GIS frame. This comes from the
+    roof-edge extents on opposite faces (scratch `lidar_offset.py`).
+  - After removing the offset, per-side gable-plane fits to the pediment rake returns give:
+    - west: apex 17.10–17.19 m, slope 22.9–23.0°
+    - east: apex 16.85–16.96 m, slope 22.4–23.6°
+    - rmse 0.05–0.11 m
+  - Datum check: the main-ridge p98 is 21.22 m, against 21.28 in the dossier.
+- **Chosen values:**
+  - Corona apex 17.08 m with tan 0.445 (24.0°), so the rake tips still land at 14.61 m, under the 14.66 crown.
+  - Tympanum apex 16.55 → 16.91 (same 0.17 m below the corona).
+  - Gable-roof profile apex 16.67 → 17.03 (same 0.05 m below the corona).
+  - 7 raking modillions per side, unchanged (photo count).
+  - Wing blocks unchanged at 15.85.
+- **Apex pedestal:** 1.35 → 1.50 m wide (S03 reads ~1.6 m, S09 ~1.8 m). Brick 16.70–17.13 with a stone cap
+  17.13–17.22; it was 16.40–16.96 and 16.96–17.05.
+- **Tympanum diamond:** the 0.5 m square centred at 15.6 becomes a flat lozenge 0.44 × 0.24 m centred at 15.98,
+  about 1.1 m below the apex (S03 crop).
+- All crops (scratch `ov/s03_ped_45x.png`, `v03_ped_45x.png`, `pair_s09.png`) are diagnostics, not renders.
+
+**Research answer 3 (dossier commit b23778df)**
+- **Window widths:** npair 1.60 → 1.72, single 1.28 → 1.38. Pair stays 2.75, with centre strip 0.36 and frames
+  0.11.
+- **Basement wide arches:** 2.20 → 2.42. Narrow arches stay 0.95.
+  - The generic base-panel margin term goes from 1.14 to 0.92, so the gap panels between wide arches keep their
+    r02 widths (about 1.75–1.93 m). Research said not to rescale BASE_BRICK_PANEL (1.94 × 1.06).
+- **E03 hyphen:** windows −13.95 / −9.97 → −14.21 / −9.71; pilaster −11.96, width 0.95 → 1.00.
+- **E07 hyphen:** windows 5.80 / 9.76 → 5.58 / 9.98; pilaster 7.78, width 0.95 → 1.00. The basement wide arches
+  follow the windows.
+- **E10:**
+  - E1 9.57 → 9.70 and E3 −0.83 → −0.98.
+  - Portal pilasters and base panels 6.95 / 1.80 → 7.00 / 1.73.
+  - Explicit narrow basement arches at 8.91 and 10.74 (E1) and at −0.18 and −2.01 (E3). In those two bays they
+    replace the u ± 0.89 pair rule; the other bays keep it.
+  - **Modeler choice:** the E3/E4 pilaster moves −2.83 → −2.905, so it stays centred between E3 and E4 with 0.20 m
+    clear to each window. Left at −2.83, E3 at −0.98 would have only 0.125 m clear. This is provisional; research
+    request 4 asks what this pilaster is and where E4/E5 are.
+- **AGAD3 storefront:**
+  - Head 4.22 → 4.44; transom bars 2.18 / 2.88 / 3.55 → 2.13 / 2.90 / 3.67.
+  - Jambs (0.33 m) now run to 4.44, and the wall cut to 4.46.
+  - Lintel 4.22–4.59 → 4.44–4.83.
+  - Keystone 0.50 m wide: body 4.25–4.84 → 4.47–5.10, cap 4.84–4.90 → 5.10–5.16.
+- **E10 stair window:** sill 5.94 → 6.26; the crown stays at 11.65. The 2 × 7 lights stay: S07 visibly shows at
+  least 5 tiers, not the dossier's "2 columns × 3 tiers". Research was told in request 4.
+- **Cornice material:**
+  - Was `AGAD_SP_Limestone_Cornice`: (0.50, 0.48, 0.43), roughness 0.72, about sRGB #BCB8AF.
+  - Now `AGAD_SP_Cornice_Painted_Metal`: linear (0.356, 0.376, 0.407), roughness 0.42, metallic 0.20.
+  - That is sRGB #A1A5AB, the middle of the dossier's painted galvanised sheet metal range #9C9FA6–#A6AAB0.
+  - Cross-check: the sunlit cornice in S09 has median sRGB (167, 176, 185), the same blue-grey cast.
+- **Matched cameras:** `agad_chain.py` reads research's `viewpoint_log.json` when the job runs. The r02 matched
+  renders therefore use the b23778df refits (S03: f 30.65, RMSE 9.86 px; S07: f 53.87, RMSE 1.26 px). The chain
+  code did not change.
+
+**Checks (express lane)**
+- **`probe_build_dryrun.py` on the main builder (21:55:58 EST):** ok.
+  - 20 objects; bounds unchanged at [−34.4799, −25.8857, 0] .. [29.5767, 16.8839, 21.8]; footprint deviation
+    1.47e-6 m.
+  - Face counts against the 21:26 freeze: Base_Panels 288 → 270, i.e. three gap panels gone (the two E03 hyphen
+    ends and E10 E3/E4, whose gaps are now under the 0.9 m minimum); shell 1045 → 1030; brick walls 1049 → 1048.
+  - Cornice material renamed. No other object changed.
+- **`agad_chain.py r02 AB --pin ... --dry` (21:57:03 EST):** `errors []`.
+- **Freeze:** `_r02.py` was copied from the main builder in one command that also rewrote the pin. Both now hash
+  to `20f3f168...`.
+  - When I did this, the newest AGAD Blender logs were my two express jobs (21:55, 21:57), so the AB job had not
+    started.

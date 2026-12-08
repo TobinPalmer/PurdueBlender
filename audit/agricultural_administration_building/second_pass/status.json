@@ -45,7 +45,7 @@
  "r01_builder_sha256": "7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b",
  "pending_jobs": [
   "r01 chain B: re-queued 21:22 EST (task-1568, main lane, position 11 of 11 at submit)",
-  "r02 chain AB (build + part A + part B in one job, --pin r02_builder.pin): queued 21:28 EST (task-1647, main lane, position 25 of 25 at submit). A first r02 chain A submit (21:26, position 26) was cancelled before it started, in favour of the single AB job"
+  "r02 chain AB (build + part A + part B in one job, --pin r02_builder.pin, re-frozen sha 20f3f168 read at job start): queued 21:28 EST (task-1647, main lane, position 22 of 29 at 21:57)"
  ],
  "builder_dry_runs": [
   "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
@@ -57,6 +57,12 @@
    "at": "2026-12-07T21:25-21:28 EST",
    "probe_build_dryrun": "ok, 20 objects, bounds [-34.4799,-25.8857,0]..[29.5767,16.8839,21.8], footprint 1.5e-6 m, 24 ring verts",
    "chain_dry": "A (pin) ok, B ok, AB (pin) ok, errors []"
+  },
+  {
+   "rev": "r02 (re-freeze)",
+   "at": "2026-12-07T21:55-21:57 EST",
+   "probe_build_dryrun": "ok, 20 objects, bounds [-34.4799,-25.8857,0]..[29.5767,16.8839,21.8], footprint 1.47e-6 m, 24 ring verts; Base_Panels 288->270 faces, shell 1045->1030, brick walls 1049->1048, cornice material renamed",
+   "chain_dry": "AB (pin 20f3f168) ok, errors []"
   }
  ],
  "research_requests": [
@@ -66,7 +72,9 @@
   "NOTE sent 19:12 EST: research camera fits use u = k*x/d + shift; Blender lens shift has the opposite sign (tools/probe_shift_sign.py); agad_chain.py negates unless fit.shift_convention == blender",
   "REQUEST 3 sent ~19:45 EST: (a) WIN_PAIR width (modeler S07 pixel scale 2.76 +/- 0.05 m; README 2.59 was never rescaled to the 3.32 m F1) and whether NPAIR/SINGLE/BSMT_ARCH_WIDE need the same, (b) V07 refit with control points across E10 (the current fit puts the camera ~6 m south of the portal axis)",
   "ADDENDUM 3(c) sent 19:52 EST: S03 east hyphen E07 - photo bay spacing 104 px vs model 88.75 px through V03; asks for V03 local-scale check, E07/E03 bay X re-measure, refit if needed",
-  "ADDENDA sent 20:17 EST: (a+) S07 E1 profile - frame-to-frame opening ~2.64-2.67 m (the 2.75 includes ~3.5 px of north reveal), centre strip ~0.36-0.37 m; (d) cornice colour (S03 shaded crown reads ~sRGB 68 vs dossier #C2BEB4; S09 sunlit reads pale) - no change until answered. No research reply since 19:45 EST"
+  "ADDENDA sent 20:17 EST: (a+) S07 E1 profile - frame-to-frame opening ~2.64-2.67 m (the 2.75 includes ~3.5 px of north reveal), centre strip ~0.36-0.37 m; (d) cornice colour (S03 shaded crown reads ~sRGB 68 vs dossier #C2BEB4; S09 sunlit reads pale) - no change until answered. No research reply since 19:45 EST",
+  "ANSWER 3 received ~21:45 EST (dossier commit b23778df): widths, E03/E07 bays + V03 refit, V07 walk-axis refit, E10 positions, painted-metal cornice; all applied in the r02 re-freeze 21:57 EST except the dossier stair-window tier count (S07 shows >= 5 tiers)",
+  "REQUEST 4 sent 21:52 EST (RR-PENDING 4 to coordinator): (1) pediment apex/slope cross-check (modeler S03/S09/LiDAR evidence -> 17.08 m, 24 deg), (2) E10 pilaster at -2.83 and E4/E5 positions, (3) stair-window tier count"
  ],
  "reviews": [],
  "best_score": null,
@@ -77,7 +85,7 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-08T02:28:09Z",
+ "updated_at": "2026-12-08T02:58:52Z",
  "chain_fixes": [
   "19:11 EST agad_chain.py matched(): Blender camera shift = -fit shift (proof: tools/probe_shift_sign.py express job, cache tmp/probe_shift_sign.json); chain A dry rerun (pin bd7c13b3) errors [] with blender_shift_xy recorded"
  ],
@@ -93,10 +101,12 @@
   "resumed_by": "coordinator caedf53d UNPAUSE message 02:21Z (user: run as many as the laptop safely handles)"
  },
  "r02_wip": {
-  "frozen": "2026-12-07T21:26 EST",
+  "frozen": "2026-12-07T21:26 EST (sha 11c24ecd..., never built)",
+  "refrozen": "2026-12-07T21:57 EST, before the queued AB job started",
   "builder": "modular/buildings/build_agricultural_administration_building_second_pass_r02.py",
   "pin": "cache/agricultural_administration_building/tmp/r02_builder.pin",
-  "changes": "pair centre strip 0.36, main frames 0.11, lighter reflective glass, more cream blinds, roof #B86B58, darker 0.09 seam band, scene Cycles/CPU (change_log r02)"
+  "changes": "pair centre strip 0.36, main frames 0.11, lighter reflective glass, more cream blinds, roof #B86B58, darker 0.09 seam band, scene Cycles/CPU; re-freeze adds research answer 3 (npair 1.72, single 1.38, basement wide 2.42, E03/E07 bays, E10 E1/E3/pilasters/narrow arches/storefront/stair sill 6.26, painted-metal cornice #A1A5AB metallic 0.2) and the pediment correction (corona apex 17.08, 24.0 deg, pedestal 1.5 m to 17.22, lozenge 0.44x0.24 at 15.98) (change_log r02)"
  },
- "r02_builder_sha256": "11c24ecdd471087de694334742defb302f46a8065a80e9f726698b51563c63de"
+ "r02_builder_sha256": "20f3f168892346ad14ad7240cc57c80a5a0483bf9f9c5007f7e2e17ba1110db4",
+ "r02_builder_sha256_superseded": "11c24ecdd471087de694334742defb302f46a8065a80e9f726698b51563c63de"
 }
