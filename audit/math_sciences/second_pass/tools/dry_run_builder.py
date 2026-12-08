@@ -81,7 +81,7 @@ try:
     G.update({"M": KeyDict(), "COLL": None, "ROOT": None, "rep": collections.defaultdict(list), "bpy": bpy})
     # r02: take the level lists (FL_GIS, FL) straight from the main builder so the dry run never drifts from it
     for ln in open(G["__file__"], encoding="utf-8"):
-        if ln.startswith("FL_GIS =") or ln.startswith("FL ="):
+        if ln.startswith(("FL_GIS =", "FL =", "FL.append(")):
             exec(ln, G)
     res["FL"] = G["FL"]
     res["FL_GIS"] = G.get("FL_GIS")

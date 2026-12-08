@@ -17,7 +17,11 @@ CB_W, CB_E, CB_S, CB_N = -2.60, 14.45, -28.40, 14.75
 # period 144-146 px): brick gap from window head to band 29-30 px (0.20 storey = 0.72 m; RL 0.74-0.78), band face
 # 28 px (0.69 m; RL 0.61), light strip above it 8 px (0.20 m = the 33.41-33.62 curb). Band 32.74-33.41 (estimate).
 SZ_COPE0, SZ_COPE1, SZ_DECK, SZ_CURB = 32.74, 33.41, 33.00, 33.62
-CB_COPE0, CB_COPE1, CB_DECK = 36.78, 37.40, 37.10  # central band height (0.62 m) estimated like the side band
+CB_COPE0, CB_CAP0, CB_COPE1, CB_DECK = 36.58, 37.24, 37.40, 37.10
+# RESEARCH ANSWER 8 (a) (FLICKR_4062109632 central N 1:1, 2.19 cm/px, anchored to LIDAR2018 37.40/37.10; HIST823,
+# EARCH_2617_SW, EA_2770_SE, GIO_ORTHO_2023 central S): central band 36.58-37.40 = main fascia 36.58-37.24 + projecting
+# cap ledge 37.24-37.40 with a drip shadow; F10 head 35.82 (0.76 m brick gap); white drops over both central pairs
+# from the F10 head up to the cap drip line, relief block over the mid-pier; nothing above 37.40.
 BELT0, BELT1, FOOT1 = 4.35, 4.73, 5.20  # RA7: base belt 4.35-4.73, feet from the belt to the F02 sill (5.20)
 # window frame above each floor level (RA7 1:1 FLICKR profile, outer frame 1.91 m): white sill frame 0.60-0.77, dark
 # hopper 0.77-1.06, white rail 1.06-1.22, light vision 1.22-2.31 (1.09 m), white head frame 2.31-2.51
@@ -28,10 +32,11 @@ OUTLINE = [(SZ_W, SZ_S), (CB_W, SZ_S), (CB_W, CB_S), (CB_E, CB_S), (CB_E, SZ_S),
            (SZ_E, SZ_N), (CB_E, SZ_N), (CB_E, CB_N), (CB_W, CB_N), (CB_W, SZ_N), (SZ_W, SZ_N)]
 
 
-def strip(F, mb, uc, floors, z_top, z_drop):
+def strip(F, mb, uc, floors, z_top, z_drop, pale=()):
     """Full-height window strip: white foot under the first sill, white jamb reveals, per floor a dark hopper pane,
     a vision pane and a black-glass spandrel in a white frame, white drop panel from the top head up through the
-    cornice band to just below its top (RA7 item 2: drops 0.01 m proud of the band face)."""
+    cornice band to just below its top (RA7 item 2: drops 0.01 m proud of the band face). `pale`: indices of floors
+    whose spandrel above is a pale louvre panel instead of black glass (RA8: central S face above F09)."""
     W = M["white"]
     u0, u1 = uc - STRIP_W / 2, uc + STRIP_W / 2
     e0, e1 = u0 - 0.06, u1 + 0.06
@@ -50,7 +55,8 @@ def strip(F, mb, uc, floors, z_top, z_drop):
         panes.append((pu0, pu1, f + LOW0, f + RAIL0, "hopper", 0.10))
         panes.append((pu0, pu1, f + RAIL1, f + VIS1, "glass", 0.10))
         if i + 1 < len(floors):
-            panes.append((pu0, pu1, f + HEAD + 0.02, floors[i + 1] + SILL - 0.02, "spandrel", 0.07))
+            panes.append((pu0, pu1, f + HEAD + 0.02, floors[i + 1] + SILL - 0.02,
+                          "screen_silver" if i in pale else "spandrel", 0.07))
     F.wall(mb, M["frame"], u0, u1, FOOT1, z_head, [p[:4] for p in panes], depth=0.04)
     for a, b, c, d, kind, dp in panes:
         F.reveal(mb, M["frame"], a, b, c, d, 0.04, dp)
@@ -105,13 +111,17 @@ def build_tower():
         F.wall(br, B, 0.0, F.L, BELT1, SZ_COPE0, holes)
         if not south:  # the south ends stand on the one-storey ground boxes (their faces close the storey)
             F.rect(br, W, 0.0, F.L, 0.0, BELT0)
-    # --- central block south / north faces: one strip pair (F02..F10) ---
-    for A, B_ in [((CB_W, CB_S), (CB_E, CB_S)), ((CB_E, CB_N), (CB_W, CB_N))]:
+    # --- central block south / north faces: one strip pair (F02..F10), drops to the cap drip line (RA8 a) ---
+    for A, B_, south in [((CB_W, CB_S), (CB_E, CB_S), True), ((CB_E, CB_N), (CB_W, CB_N), False)]:
         F = Facade(A, B_)
         uc = abs(PAIR_X - A[0])
-        holes = [strip(F, win, uc + s * STRIP_OFF, cb_floors, CB_COPE0, CB_COPE1 - 0.08) for s in (-1, 1)]
+        # RA8 (a): on the S face the bay above the F09 window (z ~31.8-33.9) reads as two tall pale louvre panels in
+        # EA_2770_SE (2005), EARCH_2617_SW (2007) and GIO_ORTHO_2023; the N face is glazed there (FLICKR_4062109632)
+        holes = [strip(F, win, uc + s * STRIP_OFF, cb_floors, CB_COPE0, CB_CAP0 - 0.005, pale=(7,) if south else ())
+                 for s in (-1, 1)]
         F.wall(br, B, 0.0, F.L, BELT1, CB_COPE0, holes)
         F.rect(br, W, 0.0, F.L, 0.0, BELT0)
+        F.slab(cp, W, uc - 0.22, uc + 0.22, CB_COPE0 + 0.10, CB_CAP0 - 0.10, -0.125, -0.08)  # mid-pier block
     # --- returns (steps between the central block and the side zones) ---
     for A, B_, north in [((CB_W, SZ_S), (CB_W, CB_S), False), ((CB_E, CB_S), (CB_E, SZ_S), False),
                          ((CB_W, CB_N), (CB_W, SZ_N), True), ((CB_E, SZ_N), (CB_E, CB_N), True)]:
@@ -128,8 +138,9 @@ def build_tower():
                [(CB_E, SZ_S), (SZ_E, SZ_S), (SZ_E, SZ_N), (CB_E, SZ_N)]):
         band(cp, W, pl, SZ_COPE0, SZ_COPE1, 0.12, inn=0.25, closed=False, inner_z0=SZ_DECK)
         band(cp, W, pl, SZ_COPE1, SZ_CURB, 0.04, inn=0.25, closed=False, inner_z0=SZ_COPE1, bottom=False)  # curb
-    band(cp, W, [(CB_W, CB_S), (CB_E, CB_S), (CB_E, CB_N), (CB_W, CB_N)], CB_COPE0, CB_COPE1, 0.10, inn=0.25,
-         inner_z0=CB_DECK)
+    cpl = [(CB_W, CB_S), (CB_E, CB_S), (CB_E, CB_N), (CB_W, CB_N)]  # central fascia + projecting cap ledge (RA8 a)
+    band(cp, W, cpl, CB_COPE0, CB_CAP0, 0.10, inn=0.25, inner_z0=CB_DECK, top=False)
+    band(cp, W, cpl, CB_CAP0, CB_COPE1, 0.16, inn=0.25, inner_z0=CB_CAP0)
     objs = []
     for mb in (br, win, cp):
         objs += mb.build(COLL, ROOT)

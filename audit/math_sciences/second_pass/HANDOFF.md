@@ -16,6 +16,10 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
   Do not edit the builders until it finishes, or the edits land in r02 without being reviewed separately. If it dies,
   re-run the same command. Next: check the markers in `<cache>\make_rev_r02.log`, inspect the renders, commit, and
   start a fresh primary reviewer r02.
+- **00:35Z: RESEARCH ANSWER 8 (research 7bbc528f) folded into r02 before Blender started** (queue position 15 of 26):
+  F10 level 33.31, central fascia 36.58–37.24 + cap ledge 37.24–37.40, central drops to the cap with a mid-pier block,
+  pale louvre spandrels above F09 on the central S face, NW header 3.05, E bench. Dry run: 0 errors, 55 objects,
+  0 same-normal pairs, nothing outside. RESEARCH REQUEST 8 is answered; the next request number is 9.
 
 - **22:50Z: resumed after the 22:10Z server restart** (coordinator committed my WIP as 1deb4d01). Review r01 is
   complete: **6.5, not accepted** (gate no_unresolved_material_discrepancy failed); `review_r01/result.json`, entry in

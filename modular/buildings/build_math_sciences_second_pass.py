@@ -277,7 +277,11 @@ _m("blind", principled(PFX + "Int_Blind", (0.62, 0.62, 0.60), 0.7))
 # side deck 33.05). FL_GIS = the GIS fid227 levels used up to r01; the kept legacy floor plates stay at those levels
 # (they sit inside the 1.6 m opaque spandrels: drift FL - FL_GIS <= 0.78 m).
 FL_GIS = [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370]
-FL = [round(4.600 + 3.556 * i, 3) for i in range(9)]
+FL = [round(4.600 + 3.556 * i, 3) for i in range(8)]
+# F10 (central block only): RESEARCH ANSWER 8 (a) measured the F10 head at 35.82 on FLICKR_4062109632 (central N face,
+# 1:1, anchored to the LIDAR2018 coping 37.40) -> level 35.82 - 2.51 = 33.31. The GIS levels also give a taller top
+# storey (3.658 vs 3.444 m); scaled by 3.556/3.444 that is 3.777 m -> 33.27.
+FL.append(33.31)
 for _f in ("tower", "roof", "ground", "wings"):
     _exec("build_math_sciences_sp_%s.py" % _f)
 new_objs = build_tower() + build_roof() + build_ground() + build_wings() + build_support()

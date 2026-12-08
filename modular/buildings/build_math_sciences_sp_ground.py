@@ -114,7 +114,7 @@ def build_ground():
     Facade((LXE, LY1E), (SZ_E, LY1E)).rect(g, W, 0.0, SZ_E - LXE, 0.0, ZS)
     Fw = Facade((SZ_W, SZ_N), (SZ_W, LY1W))  # solid y 11.9..13.35, header over the NW vestibule opening (y 9.0..11.9)
     Fw.rect(g, W, 0.0, SZ_N - 11.9, 0.0, ZS)
-    Fw.rect(g, W, SZ_N - 11.9, Fw.L, 2.90, ZS)
+    Fw.rect(g, W, SZ_N - 11.9, Fw.L, 3.05, ZS)  # RA8 (b): vestibule fascia line 3.05-3.60 under the canopy soffit
     Facade((SZ_W, LY1W), (LXW, LY1W)).rect(g, W, 0.0, LXW - SZ_W, 0.0, ZS)
     g.hrect(M["soffit"], LXE, SZ_E, LY0, LY1E, ZS, up=False)
     g.hrect(M["soffit"], SZ_W, LXW, LY0, LY1W, ZS, up=False)
@@ -125,6 +125,11 @@ def build_ground():
     for (x0, x1, y0, y1) in ((-7.15, SZ_W, BY0, 9.0), (-7.15, SZ_W, 11.9, SZ_N), (SZ_W, LXW, LY0, LY1W),
                              (SZ_E, 18.58, SZ_S, SZ_N), (LXE, SZ_E, LY0, LY1E)):
         g.hrect(M["paving"], x0, x1, y0, y1, 0.004)
+    # RA8 (c) (PURDUE_EVENTS_EAST, calibrated): low backless precast bench in front of the E wall north of the lobby,
+    # y 9.6..13.8, x 17.9..18.5, seat slab 0.38-0.52 on two inset pedestals
+    g.box(W, 17.90, 18.50, 9.60, 13.80, 0.38, 0.52)
+    for yl in (10.30, 13.10):
+        g.box(W, 18.02, 18.38, yl - 0.20, yl + 0.20, 0.0, 0.38, skip=("-z", "+z"))
     # --- NW vestibule (RCAC2024_NEWS): white north wall with slot window and sconce, storefronts W and S ---
     nx0, nx1, ny0, ny1 = -10.75, SZ_W, 9.0, 11.9
     Fv = Facade((nx1, ny1), (nx0, ny1))

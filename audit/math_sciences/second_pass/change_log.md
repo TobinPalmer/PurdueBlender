@@ -94,7 +94,7 @@ moves every height below onto that datum.
 
 ### Vertical datum (RA7) [Prop, W, Sig]
 
-- Storey grid: floor levels `FL = 4.600 + 3.556 i` (F02..F10). RA7: F02 sill 5.20, storey pitch 3.556 m from LiDAR
+- Storey grid: floor levels `FL = 4.600 + 3.556 i` for F02..F09; F10 = 33.31 (RA8, below). RA7: F02 sill 5.20, storey pitch 3.556 m from LiDAR
   and the calibrated EVENTS/FLICKR views; review_r01 measured about 1.04 x the old GIS pitch. Top side-zone window
   head (F09) = 32.00 (RA7: 32.00–32.08).
 - The kept legacy floor plates stay at the GIS levels (`FL_GIS`, 4.602..32.370). They sit inside the 1.6 m opaque
@@ -103,8 +103,24 @@ moves every height below onto that datum.
 - Side-zone cornice band 32.74–33.41, deck 33.00, curb 33.41–33.62 (RA7 LiDAR deck 32.96–33.05, ledge 33.41; gap from
   the F09 head 0.74 m, RA7 0.74–0.78). My FLICKR_4062109632 column profile agrees: storey 144–146 px, gap ≈ 0.20
   storey, band ≈ 0.19 storey, light curb strip ≈ 0.06 storey above it.
-- Central band 36.78–37.40, deck 37.10 (RA7 LiDAR membrane 37.10, coping 37.40). The band depth (0.62 m) is an
-  estimate copied from the side band: no photo shows the central top.
+- Central band 36.58–37.40 (main fascia 36.58–37.24 + projecting cap ledge 37.24–37.40), deck 37.10: see RESEARCH
+  ANSWER 8 below.
+
+### RESEARCH ANSWER 8 (research commit 7bbc528f; crops in the cache `refs/req8*`)
+
+- F10 (central block only) at 33.31: RA8 measured the F10 head at 35.82 on FLICKR_4062109632 (central N face, 1:1,
+  anchored to the LiDAR coping 37.40). The GIS levels also have a taller top storey (3.658 vs 3.444 m), which scales
+  to 3.777 m, giving 33.27.
+- Central band: main fascia 36.58–37.24 (0.10 m proud) and a cap ledge 37.24–37.40 (0.16 m proud) that gives the drip
+  shadow line. White drops over both central pairs run from the F10 head to just under the cap (37.235), with a
+  mid-pier block like the side zones. Nothing stands above 37.40 at the central edges.
+- Central S face: the spandrel above F09 in both strips is a pale ribbed louvre panel (EA_2770_SE, EARCH_2617_SW,
+  GIO_ORTHO_2023). The N face stays black glass there (FLICKR_4062109632).
+- NW vestibule opening header on the tower W face: 3.05–3.60 (was 2.90).
+- Low precast bench in front of the E wall north of the lobby: y 9.6..13.8, x 17.9..18.5, seat 0.38–0.52 on two
+  pedestals (PURDUE_EVENTS_EAST, calibrated).
+- W lobby: the S door set (y −3.8..−2.0) is now confirmed in FLICKR_4062109632. The N set is still mirrored from the
+  E face (a pine hides it).
 
 ### Ground storey [W −0.70, Sig −0.40, Mat −0.05]
 
@@ -168,11 +184,12 @@ moves every height below onto that datum.
 
 - `tools/dry_run_builder.py` runs the builder code with stub bpy/bmesh/mathutils in plain Python. Before the RA7 edits
   it found and fixed the north-wing and SW gravel-stop bound overruns, stair stringers 0.022 m below grade, and
-  storefront corner overlaps. After the RA7 edits (2d33e1a9; the tool now reads FL/FL_GIS from the main builder):
-  0 errors, 54 objects, 9038 faces, 0 degenerate faces, 0 same-normal coincident pairs, nothing outside the bounds.
+  storefront corner overlaps. After the RA7 and RA8 edits (the tool now reads FL/FL_GIS from the main builder):
+  0 errors, 55 objects, 9076 faces, 0 degenerate faces, 0 same-normal coincident pairs, nothing outside the bounds.
 
 ### Run note
 
 - `make_revision.py r02` was queued at 22:44Z, before the RA7 builder edits, and Blender had not started when they
-  were committed. The build therefore runs builder commit 2d33e1a9. The run's `CHANGED_DURING_RUN` warning compares
+  were committed. The build therefore runs the committed RA7 + RA8 builders. The run's `CHANGED_DURING_RUN` warning
+  compares
   against builder hashes taken at queue time, so it is expected here.
