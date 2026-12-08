@@ -41,3 +41,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Asian American and Asian Resource and Cultural Center (AAARCC, 915 Fifth St) | `asian_american_resource_and_cultural_center` | `revision_r02` | 8 |
 | University Street Parking Garage (PGU, 201 N. University St) | `massing_university_street_parking_garage_pgu_be81bec` | `revision_r02` | 8 |
 | Alpha Xi Delta — Alpha Eta Chapter House (519 N. University St) | `massing_house_301841248_fe939c7` | `revision_r02` | 8 |
+| Franklin Levering Cary Quadrangle East (CQE) | `massing_cary_quadrangle_east_cqe_230c813` | `revision_r02` | 8 |

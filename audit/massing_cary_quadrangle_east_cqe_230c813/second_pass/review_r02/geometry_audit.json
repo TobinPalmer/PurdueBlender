@@ -1,0 +1,49 @@
+{
+  "asset_path": "modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend",
+  "asset_sha256": "0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604",
+  "scene_name": "Building_massing_cary_quadrangle_east_cqe_230c813",
+  "collection_found": true,
+  "collection_name": "Asset_massing_cary_quadrangle_east_cqe_230c813",
+  "collection_objects": 108,
+  "scene_objects": 108,
+  "stray_objects": [],
+  "mesh_objects": 9,
+  "light_objects": 98,
+  "empty_objects": [
+    "AssetRoot_massing_cary_quadrangle_east_cqe_230c813"
+  ],
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 57,
+  "total_verts": 266496,
+  "total_faces": 207442,
+  "packed_images": [
+    "CQE_Frieze_Tex",
+    "CQE_Painting_Tex",
+    "CQE_Plaque_Tex",
+    "CQE_Rug_Tex",
+    "CQE_Vending_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_world_min": [
+    -288.2127,
+    508.6587,
+    -1.83
+  ],
+  "bbox_world_max": [
+    -267.5401,
+    596.5585,
+    18.45
+  ],
+  "bbox_size": [
+    20.6725,
+    87.8998,
+    20.28
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "buried_underside_diff_overlaps": 165,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": []
+}
