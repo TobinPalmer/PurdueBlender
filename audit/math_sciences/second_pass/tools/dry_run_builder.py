@@ -78,8 +78,13 @@ try:
                 objs.append(types.SimpleNamespace(name=nm))
         return objs
     G["MB"].build = fake_build
-    G.update({"M": KeyDict(), "FL": [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370],
-              "COLL": None, "ROOT": None, "rep": collections.defaultdict(list), "bpy": bpy})
+    G.update({"M": KeyDict(), "COLL": None, "ROOT": None, "rep": collections.defaultdict(list), "bpy": bpy})
+    # r02: take the level lists (FL_GIS, FL) straight from the main builder so the dry run never drifts from it
+    for ln in open(G["__file__"], encoding="utf-8"):
+        if ln.startswith("FL_GIS =") or ln.startswith("FL ="):
+            exec(ln, G)
+    res["FL"] = G["FL"]
+    res["FL_GIS"] = G.get("FL_GIS")
     for part in ("tower", "roof", "ground", "wings"):
         p = os.path.join(BD, "build_math_sciences_sp_%s.py" % part)
         exec(compile(open(p, encoding="utf-8").read(), p, "exec"), G)

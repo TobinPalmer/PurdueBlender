@@ -49,8 +49,8 @@ def build_wings():
     stair(lw, ST, "x", 0.80, 1.40, -31.5, -30.5, 4.45, 5.05)
     Facade((2.40, CB_S), (2.40, -33.832)).slab(lw, M["bronze"], 2.15, 3.05, 5.05, 7.05, -0.03, 0.01)
     # one-storey ground boxes under the side-zone south ends
-    lw.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
-    lw.box(W, CB_E, 17.87, CB_S, SZ_S, 0.0, 4.40, skip=("-z",))
+    lw.box(W, -5.95, CB_W, CB_S, SZ_S, 0.0, BELT0, skip=("-z",))
+    lw.box(W, CB_E, 17.87, CB_S, SZ_S, 0.0, BELT0, skip=("-z",))
     # --- north wing (GIS polygon): brick with pilasters, white band and white coping ---
     # north face set 0.12 m inside the GIS line (corners slid along the slanted edges) so the 0.12 m white band,
     # the 0.09 m pilasters and the coping stay inside the manifest y bound; the band face sits on the GIS line
@@ -77,30 +77,34 @@ def build_support():
     s = MB("GlazingSupport")
     IW, IC, BL = M["int_wall"], M["int_ceiling"], M["blind"]
     side_floors = FL[:8]
-    tops_side = FL[1:8] + [SZ_DECK - 0.40]
-    tops_cb = FL[1:9] + [CB_DECK - 0.40]
+    lo = [min(a, b) for a, b in zip(FL, FL_GIS)]  # r02: rooms span the kept GIS-level plates and the new frame levels
+    tops_side = lo[1:8] + [min(SZ_DECK - 0.40, FL_GIS[8])]
+    tops_cb = lo[1:9] + [CB_DECK - 0.40]
     for i, f in enumerate(side_floors):
         zc = tops_side[i] - 0.20
+        fb = lo[i]
         if abs(f - FL[1]) < 1e-6:  # F03 library floor: keep existing interior, add plate ceiling only
             continue
         for (xa, xb, xback) in [(SZ_W + 0.18, CB_W + 0.15, CB_W + 0.15), (CB_E - 0.15, SZ_E - 0.18, CB_E - 0.15)]:
             s.hrect(IC, xa, xb, SZ_S, SZ_N, zc, up=False)
             Fb = Facade((xback, SZ_S), (xback, SZ_N)) if xa < 0 else Facade((xback, SZ_N), (xback, SZ_S))
-            Fb.rect(s, IW, 0.0, Fb.L, f - 0.02, zc)
+            Fb.rect(s, IW, 0.0, Fb.L, fb - 0.02, zc)
             for py in MODB:  # partitions on the piers between window groups
-                s.face(IW, [(xa, py, f), (xb, py, f), (xb, py, zc), (xa, py, zc)])
+                s.face(IW, [(xa, py, fb), (xb, py, fb), (xb, py, zc), (xa, py, zc)])
     # central south / north perimeter rooms (F02..F09; north skips F03; F10 has its own ceiling)
     for i, f in enumerate(FL[:8]):
         zc = tops_cb[i] - 0.20
+        fb = lo[i]
         for (ya, yb, yback, north) in [(CB_S + 0.18, CB_S + 3.1, CB_S + 3.1, False), (CB_N - 3.1, CB_N - 0.18, CB_N - 3.1, True)]:
             if north and abs(f - FL[1]) < 1e-6:
                 continue
             s.hrect(IC, CB_W + 0.15, CB_E - 0.15, ya, yb, zc, up=False)
-            s.face(IW, [(CB_W + 0.15, yback, f), (CB_E - 0.15, yback, f), (CB_E - 0.15, yback, zc), (CB_W + 0.15, yback, zc)])
+            s.face(IW, [(CB_W + 0.15, yback, fb), (CB_E - 0.15, yback, fb), (CB_E - 0.15, yback, zc), (CB_W + 0.15, yback, zc)])
             for px in (3.0, 8.85):
-                s.face(IW, [(px, ya, f), (px, yb, f), (px, yb, zc), (px, ya, zc)])
-    s.hrect(IC, SZ_W + 0.18, SZ_E - 0.18, SZ_S + 0.18, SZ_N - 0.18, FL[2] - 0.19, up=False)  # F03 plate ceiling
-    s.hrect(IC, CB_W + 0.18, CB_E - 0.18, CB_S + 0.18, CB_N - 0.18, CB_DECK - 0.45, up=False)  # F10 ceiling
+                s.face(IW, [(px, ya, fb), (px, yb, fb), (px, yb, zc), (px, ya, zc)])
+    s.hrect(IC, SZ_W + 0.18, SZ_E - 0.18, SZ_S + 0.18, SZ_N - 0.18, lo[2] - 0.19, up=False)  # F03 plate ceiling
+    # F10 ceiling below the kept GIS roof level (36.48) so no legacy roof slab shows through the F10 vision panes
+    s.hrect(IC, CB_W + 0.18, CB_E - 0.18, CB_S + 0.18, CB_N - 0.18, 36.10, up=False)
 
     def blinds(F, uc, floors, key):  # behind the vision panes, deterministic drops (most panes read light)
         for i, f in enumerate(floors):

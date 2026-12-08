@@ -242,13 +242,15 @@ def _m(key, mat):
     M[key] = mat.name
 
 _m("brick", brick_mat(PFX + "Brick_RedBrown", (0.24, 0.105, 0.070), (0.30, 0.135, 0.090), (0.42, 0.40, 0.36)))
-_m("white", principled(PFX + "Precast_White", (0.66, 0.625, 0.58), 0.55))
+# r02: warm buff precast. review_r01 sampled r01 (albedo 0.78/0.77/0.73) at sRGB 170/173/173 in sun against EVENTS
+# 187/180/173 (hue ~31 deg, s 0.07); per-channel render gain from that sample -> albedo for hue 31-35 deg (estimate)
+_m("white", principled(PFX + "Precast_White", (0.84, 0.75, 0.645), 0.55))
 _m("frame", principled(PFX + "Frame_White", (0.80, 0.80, 0.78), 0.35))
 _m("glass", glass_mat(PFX + "Glass_Tinted"))
 _m("spandrel", principled(PFX + "Glass_Spandrel", (0.016, 0.016, 0.015), 0.08, 0.0, 0.7))
 _m("hopper", glass_mat(PFX + "Glass_Hopper", tint=(0.16, 0.17, 0.18)))
 _m("silver", principled(PFX + "Aluminum_Clear_Anodized", (0.62, 0.63, 0.64), 0.30, 0.85))
-_m("screen_silver", ribbed_mat(PFX + "Metal_Screen_Silver", (0.52, 0.58, 0.65)))
+_m("screen_silver", ribbed_mat(PFX + "Metal_Screen_Silver", (0.60, 0.67, 0.76)))  # RA7: light blue-grey
 _m("coping_metal", principled(PFX + "Coping_Metal", (0.33, 0.34, 0.35), 0.40, 0.70))
 _m("metal_dark", principled(PFX + "Metal_Dark", (0.10, 0.10, 0.11), 0.45, 0.60))
 _m("steel", principled(PFX + "Steel_Galvanized", (0.45, 0.46, 0.46), 0.45, 0.80))
@@ -262,7 +264,7 @@ _m("metal", ribbed_mat(PFX + "Metal_Enclosure_Grey", (0.50, 0.51, 0.52), 0.25))
 _m("hvac", principled(PFX + "HVAC_White", (0.70, 0.71, 0.71), 0.45, 0.2))
 _m("hvac_dark", principled(PFX + "HVAC_Top_Dark", (0.12, 0.12, 0.13), 0.6, 0.3))
 _m("bronze", principled(PFX + "Storefront_Bronze", (0.055, 0.042, 0.032), 0.35, 0.6))
-_m("soffit", principled(PFX + "Soffit_White", (0.70, 0.70, 0.68), 0.7))
+_m("soffit", principled(PFX + "Soffit_White", (0.72, 0.69, 0.64), 0.7))
 _m("paving", principled(PFX + "Paving_Concrete", (0.42, 0.41, 0.39), 0.85))
 _m("terrazzo", principled(PFX + "Floor_Terrazzo", (0.48, 0.46, 0.43), 0.4))
 _m("joint", principled(PFX + "Brick_Joint_Dark", (0.10, 0.07, 0.06), 0.9))
@@ -271,7 +273,11 @@ _m("int_ceiling", principled(PFX + "Int_Ceiling_Lit", (0.70, 0.70, 0.68), 0.8, 0
 _m("blind", principled(PFX + "Int_Blind", (0.62, 0.62, 0.60), 0.7))
 
 # ---------------------------------------------------------------- 4. exterior + glazing support
-FL = [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370]
+# r02 (RESEARCH ANSWER 7 item 1): photo storey pitch 3.556 m from F02 = 4.60 (F02 sill 5.20, F09 head 32.00, F10 =
+# side deck 33.05). FL_GIS = the GIS fid227 levels used up to r01; the kept legacy floor plates stay at those levels
+# (they sit inside the 1.6 m opaque spandrels: drift FL - FL_GIS <= 0.78 m).
+FL_GIS = [4.602, 8.047, 11.491, 14.935, 18.379, 21.824, 25.268, 28.712, 32.370]
+FL = [round(4.600 + 3.556 * i, 3) for i in range(9)]
 for _f in ("tower", "roof", "ground", "wings"):
     _exec("build_math_sciences_sp_%s.py" % _f)
 new_objs = build_tower() + build_roof() + build_ground() + build_wings() + build_support()

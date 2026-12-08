@@ -25,7 +25,7 @@ Where to find references and the modeler's material (verify; do not take it on t
 - photo|render sheets (copyrighted photos, cache only): `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\math_sciences\compare\`
 - There is no `interior_layout.md`: the interior is out of scope in exterior-only mode (unscored presence note only, rule 8).
 
-Practical notes: keep each write_file payload under ~300 lines / 20 KB; view downscaled contact sheets (≤1600 px) rather than full images; Blender slots are shared (4 machine-wide), so batch your renders into as few run_blender calls as possible (e.g. one script that renders all your views, cutaways included); give run_blender `--timeout 7200` for long batches. Never save any .blend.
+Practical notes: keep each write_file payload under ~300 lines / 20 KB; view downscaled contact sheets (≤1600 px) rather than full images. Blender slots are shared: 5 main-lane slots machine-wide plus a 2-slot express lane for short read-only jobs (every `--python` script name contains `inspect`, `fresh_open`, `probe` or `diag`, or pass `--quick`; express jobs get 2 threads and are killed after 20 min, so never render there). The main queue often holds 20+ jobs at 1–2 h each (brief section 4 "Current load"), so put ALL your renders (official-angle views, matched views, close-ups, cutaways) into ONE run_blender call with `--timeout 10800`, and run your fresh-open/inspect check as a separate express-lane call. Never pre-queue a job that sleeps waiting for another job. Never save any .blend.
 
 ### Reviewer rules (verbatim from AGENT_BRIEF.md section 10)
 

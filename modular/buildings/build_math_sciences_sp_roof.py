@@ -1,4 +1,4 @@
-# Math Sciences second pass (r02) - roofs, 35.5 m screen wall, penthouse. Exec'd by the main builder after the tower
+# Math Sciences second pass (r02, heights per RESEARCH ANSWER 7 / LIDAR2018) - roofs, 35.55 m screen wall, penthouse. Exec'd by the main builder after the tower
 # file (uses its constants). Evidence: LIDAR2018 heightmap + AERIAL_Z20 + GIO_ORTHO_2023 (decks, cross bands, plant);
 # FLICKR_4062109632 + PURDUE_EVENTS_EAST + BRNG_DJI_0527 (ribbed silver screen wall on the side-zone roofs with
 # pilaster panels over the window strips, trim line, metal cap and tie-backs; brick penthouse with pilasters, metal
@@ -25,12 +25,12 @@ def build_roof():
                [(CB_E, -26.75), (16.90, -26.75), (16.90, 13.00), (CB_E, 13.00)]):
         band(sc, SCR, pl, SZ_DECK, SCR_TOP, 0.0, inn=0.10, closed=False, top=False, bottom=False)
         band(sc, CAP, pl, SCR_TOP, CAP_TOP, 0.04, inn=0.14, closed=False, inner_z0=SCR_TOP)
-        band(sc, SIL, pl, 35.17, 35.27, 0.06, closed=False)
-    for yc in GROUPS_Y:  # pilaster panels over each window strip
+        band(sc, SIL, pl, 35.05, 35.15, 0.06, closed=False)  # RA7: trim batten ~0.45 m below the top
+    for yc in GROUPS_Y:  # paired raised panels over each strip pair, up to just below the cap (RA7, FLICKR crop)
         for s in (-1, 1):
             y = yc + s * STRIP_OFF
-            sc.box(SCR, -5.25, -5.09, y - 0.45, y + 0.45, SZ_DECK, 35.165, skip=("+x", "-z"))
-            sc.box(SCR, 16.89, 17.05, y - 0.45, y + 0.45, SZ_DECK, 35.165, skip=("-x", "-z"))
+            sc.box(SCR, -5.25, -5.09, y - 0.45, y + 0.45, SZ_DECK, 35.40, skip=("+x", "-z"))
+            sc.box(SCR, 16.89, 17.05, y - 0.45, y + 0.45, SZ_DECK, 35.40, skip=("-x", "-z"))
     for yb in MODB:  # tie-back rungs from the screen to the central block walls
         sc.box(ST, -5.00, CB_W, yb - 0.06, yb + 0.06, 34.90, 35.02, skip=("-x", "+x"))
         sc.box(ST, CB_E, 16.80, yb - 0.06, yb + 0.06, 34.90, 35.02, skip=("-x", "+x"))
@@ -42,7 +42,7 @@ def build_roof():
     ph.box(B, PX0, PX0 + 0.30, PY0, PY1, CB_DECK, 40.10, skip=("-z", "+z"))
     ph.box(B, PX1 - 0.30, PX1, PY0, PY1, CB_DECK, 40.10, skip=("-z", "+z"))
     band(ph, CAP, [(PX0, PY0), (PX1, PY0), (PX1, PY1), (PX0, PY1)], 40.10, 40.50, 0.12, inn=0.40, inner_z0=40.10)
-    n = int(round((PY1 - PY0) / 3.35))
+    n = 6  # RA7 item 5: the photographed W wall has 6 recessed bays between pilasters (FLICKR_4062109632)
     for k in range(n + 1):
         yc = PY0 + 0.245 + k * (PY1 - PY0 - 0.49) / n
         ph.box(B, PX0 - 0.10, PX0 + 0.01, yc - 0.225, yc + 0.225, CB_DECK, 40.095, skip=("+x", "-z"))
@@ -71,10 +71,8 @@ def build_roof():
     rf.prism(M["hvac"], ring(1.0), CB_DECK, 38.2, bottom=False)
     rf.prism(M["hvac_dark"], ring(0.8), 38.2, 38.25, bottom=False)
     rf.box(M["hvac_dark"], PX0 + 0.5, PX1 - 0.5, -23.3, -20.7, CB_DECK, 38.6, skip=("-z",))
-    # r02 (review_r01 item 11, GIO_ORTHO_2023): the plant strip runs ~3.8 m north of the penthouse and ends in a dark
-    # box (plan extent from the ortho; heights estimated)
-    rf.box(M["hvac"], PX0 + 0.45, PX1 - 0.45, PY1 + 0.40, PY1 + 2.20, CB_DECK, 37.70, skip=("-z",))
-    rf.box(M["hvac_dark"], PX0 + 0.30, PX1 - 0.30, PY1 + 2.50, PY1 + 3.80, CB_DECK, 38.10, skip=("-z",))
+    # r02: no plant north of the penthouse. RA7 item 4 (LIDAR2018 0.5 m grid): every return at y 8.5-13.5 is the
+    # 37.0-37.1 membrane; the dark patch in GIO_ORTHO_2023 is the penthouse wall's shadow (review_r01 item 11 dropped)
     objs = []
     for mb in (rf, sc, ph):
         objs += mb.build(COLL, ROOT)

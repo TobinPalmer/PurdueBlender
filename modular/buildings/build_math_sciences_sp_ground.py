@@ -66,58 +66,64 @@ def build_ground():
     g, bz = MB("Ground"), MB("Breezeway")
     W = M["white"]
     BY0, BY1 = -21.46, -4.59              # open breezeway
-    LY0, LY1, LXW, LXE = -4.59, 7.2, -4.30, 16.10  # north lobby (walls set back from the face lines)
+    # north lobby (RA7 item 3): recessed walls x -4.30 W / 15.80 E; the recess runs to y 6.87 on the E (solid wall north
+    # of it) and to y 9.01 on the W (NW vestibule north of it)
+    LY0, LY1E, LY1W, LXW, LXE = -4.59, 6.87, 9.01, -4.30, 15.80
+    ZS = 3.60  # RA7: breezeway soffit / canopy underside 3.55-3.60 (EVENTS calibrated); canopy roof 4.35 = BELT0
     # --- west canopy (GIS edge with V-notches) + flush fascia band north of the half notch ---
     edge = [(-7.136, -21.46), (-7.052, -17.79), (-5.982, -17.143), (-5.917, -16.564), (-7.07, -15.733),
             (-7.087, -11.789), (-5.922, -11.056), (-5.905, -10.419), (-7.013, -9.701), (-7.026, -5.638),
             (-5.852, -4.915), (-5.851, -4.351), (-7.019, -3.458), (-6.927, 0.437), (-5.81, 1.127),
             (-5.794, 1.785), (-6.974, 2.567), (-6.949, 6.524), (-5.814, 7.217)]
-    g.prism(W, _ccw(edge + [(SZ_W, 7.217), (SZ_W, BY0)]), 2.95, 4.40)
-    g.box(W, SZ_W - 0.25, SZ_W, 7.217, SZ_N, 2.95, 4.40, skip=("-y", "+x"))
+    g.prism(W, _ccw(edge + [(SZ_W, 7.217), (SZ_W, BY0)]), ZS, BELT0)
+    g.box(W, SZ_W - 0.25, SZ_W, 7.217, SZ_N, ZS, BELT0, skip=("-y", "+x"))
     # --- east canopy: deep fascia with V-notches at the piers (PURDUE_EVENTS_EAST) ---
     XO, XI, XN = 18.55, 17.85, 17.60
     e = [(XN, SZ_S), (XN, -21.475), (XO, -20.525)]
     for c in (-16.85, -10.74, -4.63, 1.46):
         e += [(XO, c - 0.90), (XI, c - 0.29), (XI, c + 0.29), (XO, c + 0.90)]
     e += [(XO, 6.395), (XN, 7.345), (XN, SZ_N)]
-    g.prism(W, _ccw(e + [(SZ_E, SZ_N), (SZ_E, SZ_S)]), 2.95, 4.40)
+    g.prism(W, _ccw(e + [(SZ_E, SZ_N), (SZ_E, SZ_S)]), ZS, BELT0)
     # --- open breezeway: soffit with downlights, columns with joint rings, paving ---
-    bz.hrect(M["soffit"], SZ_W, SZ_E, BY0, BY1, 2.95, up=False)
+    bz.hrect(M["soffit"], SZ_W, SZ_E, BY0, BY1, ZS, up=False)
     for x in (-3.78, 0.0, 3.0, 6.0, 9.0, 12.0, 15.60):
         for y in (-20.0, -17.0, -14.0, -11.0, -8.0, -5.5):
-            disc(bz, M["downlight"], x, y, 2.945, 0.12)
+            disc(bz, M["downlight"], x, y, ZS - 0.005, 0.12)
     cols = [(x, y) for y in (-19.90, -13.83, -7.74) for x in (-5.25, -2.30, 14.15, 17.05)]
     cols += [(x, y) for y in (-1.66, 4.45) for x in (-5.25, 17.05)]
     for x, y in cols:
-        bz.box(W, x - 0.29, x + 0.29, y - 0.29, y + 0.29, 0.0, 2.95, skip=("-z", "+z"))
-        for zr in (0.74, 1.475, 2.21):
+        bz.box(W, x - 0.29, x + 0.29, y - 0.29, y + 0.29, 0.0, ZS, skip=("-z", "+z"))
+        for zr in (0.90, 1.80, 2.70):  # 3 panel joints (RA7)
             bz.box(M["joint"], x - 0.293, x + 0.293, y - 0.293, y + 0.293, zr - 0.006, zr + 0.006, skip=("-z", "+z"))
     bz.hrect(M["paving"], SZ_W, SZ_E, BY0, BY1, 0.004)
     # --- south core (y -27.05..-21.46): white walls, punched door, curb; shallow interior behind the door ---
     Fn = Facade((SZ_E, BY0), (SZ_W, BY0))
-    Fn.wall(g, W, 0.0, Fn.L, 0.0, 2.95, [punched_door(Fn, g, SZ_E - 15.6, 1.9)])
-    Facade((SZ_E, SZ_S), (SZ_E, BY0)).rect(g, W, 0.0, BY0 - SZ_S, 0.0, 2.95)
+    Fn.wall(g, W, 0.0, Fn.L, 0.0, ZS, [punched_door(Fn, g, SZ_E - 15.6, 1.9)])
+    Facade((SZ_E, SZ_S), (SZ_E, BY0)).rect(g, W, 0.0, BY0 - SZ_S, 0.0, ZS)
     g.box(M["curb"], SZ_E, 17.75, SZ_S, BY0, 0.0, 0.55, skip=("-x", "-y", "-z"))
-    g.hrect(M["int_ceiling"], SZ_W, SZ_E, -24.0, BY0, 2.94, up=False)
+    g.hrect(M["int_ceiling"], SZ_W, SZ_E, -24.0, BY0, ZS - 0.01, up=False)
     g.hrect(M["terrazzo"], SZ_W, SZ_E, -24.0, BY0, 0.003)
-    Facade((SZ_E, -24.0), (SZ_W, -24.0)).rect(g, M["int_wall"], 0.0, SZ_E - SZ_W, 0.0, 2.94)
+    Facade((SZ_E, -24.0), (SZ_W, -24.0)).rect(g, M["int_wall"], 0.0, SZ_E - SZ_W, 0.0, ZS - 0.01)
     # --- north lobby (y -4.59..7.2): white walls with punched doors, end blocks, recess soffits ---
-    for F, uy in ((Facade((LXE, LY0), (LXE, LY1)), lambda y: y - LY0), (Facade((LXW, LY1), (LXW, LY0)), lambda y: LY1 - y)):
-        F.wall(g, W, 0.0, F.L, 0.0, 2.95, [punched_door(F, g, uy(-1.66), 1.9), punched_door(F, g, uy(4.45), 3.0)])
-    Facade((LXW, LY0), (LXE, LY0)).rect(g, W, 0.0, LXE - LXW, 0.0, 2.95)
-    Facade((SZ_E, LY1), (SZ_E, SZ_N)).rect(g, W, 0.0, SZ_N - LY1, 0.0, 2.95)
-    Facade((LXE, LY1), (SZ_E, LY1)).rect(g, W, 0.0, SZ_E - LXE, 0.0, 2.95)
-    Fw = Facade((SZ_W, SZ_N), (SZ_W, LY1))
-    Fw.wall(g, W, 0.0, Fw.L, 0.0, 2.95, [(1.45, 4.35, 0.0, 2.90)])  # opening into the NW vestibule
-    Facade((SZ_W, LY1), (LXW, LY1)).rect(g, W, 0.0, LXW - SZ_W, 0.0, 2.95)
-    g.hrect(M["soffit"], LXE, SZ_E, LY0, LY1, 2.95, up=False)
-    g.hrect(M["soffit"], SZ_W, LXW, LY0, LY1, 2.95, up=False)
-    for (x0, x1, y0, y1) in ((LXW, LXE, LY0, LY1), (SZ_W, SZ_E, LY1, SZ_N)):
-        g.hrect(M["int_ceiling"], x0, x1, y0, y1, 2.94, up=False)
+    # doors (RA7 item 3, EVENTS): set 1 y -3.8..-2.0 (1.8 m), set 2 y 1.9..4.1 (2.2 m); W doors assumed symmetric
+    for F, uy in ((Facade((LXE, LY0), (LXE, LY1E)), lambda y: y - LY0),
+                  (Facade((LXW, LY1W), (LXW, LY0)), lambda y: LY1W - y)):
+        F.wall(g, W, 0.0, F.L, 0.0, ZS, [punched_door(F, g, uy(-2.9), 1.8), punched_door(F, g, uy(3.0), 2.2)])
+    Facade((LXW, LY0), (LXE, LY0)).rect(g, W, 0.0, LXE - LXW, 0.0, ZS)
+    Facade((SZ_E, LY1E), (SZ_E, SZ_N)).rect(g, W, 0.0, SZ_N - LY1E, 0.0, ZS)
+    Facade((LXE, LY1E), (SZ_E, LY1E)).rect(g, W, 0.0, SZ_E - LXE, 0.0, ZS)
+    Fw = Facade((SZ_W, SZ_N), (SZ_W, LY1W))  # solid y 11.9..13.35, header over the NW vestibule opening (y 9.0..11.9)
+    Fw.rect(g, W, 0.0, SZ_N - 11.9, 0.0, ZS)
+    Fw.rect(g, W, SZ_N - 11.9, Fw.L, 2.90, ZS)
+    Facade((SZ_W, LY1W), (LXW, LY1W)).rect(g, W, 0.0, LXW - SZ_W, 0.0, ZS)
+    g.hrect(M["soffit"], LXE, SZ_E, LY0, LY1E, ZS, up=False)
+    g.hrect(M["soffit"], SZ_W, LXW, LY0, LY1W, ZS, up=False)
+    for (x0, x1, y0, y1) in ((LXW, LXE, LY0, LY1E), (LXW, SZ_E, LY1E, LY1W), (SZ_W, SZ_E, LY1W, SZ_N)):
+        g.hrect(M["int_ceiling"], x0, x1, y0, y1, ZS - 0.01, up=False)
         g.hrect(M["terrazzo"], x0, x1, y0, y1, 0.003)
-    g.box(M["int_wall"], 3.0, 9.0, -2.0, 12.4, 0.0, 2.94, skip=("-z", "+z"))  # lobby core
-    for (x0, x1, y0, y1) in ((-7.15, SZ_W, BY0, 9.0), (-7.15, SZ_W, 11.9, SZ_N), (SZ_W, LXW, LY0, LY1),
-                             (SZ_E, 18.58, SZ_S, SZ_N), (LXE, SZ_E, LY0, LY1)):
+    g.box(M["int_wall"], 3.0, 9.0, -2.0, 12.4, 0.0, ZS - 0.01, skip=("-z", "+z"))  # lobby core
+    for (x0, x1, y0, y1) in ((-7.15, SZ_W, BY0, 9.0), (-7.15, SZ_W, 11.9, SZ_N), (SZ_W, LXW, LY0, LY1W),
+                             (SZ_E, 18.58, SZ_S, SZ_N), (LXE, SZ_E, LY0, LY1E)):
         g.hrect(M["paving"], x0, x1, y0, y1, 0.004)
     # --- NW vestibule (RCAC2024_NEWS): white north wall with slot window and sconce, storefronts W and S ---
     nx0, nx1, ny0, ny1 = -10.75, SZ_W, 9.0, 11.9
