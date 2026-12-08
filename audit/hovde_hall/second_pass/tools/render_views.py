@@ -122,9 +122,11 @@ VIEWS = [
     look("i_sec_stair", "interior", W(-2.6, -2.4, F[0] + 1.6), W(-1.6, -9.6, F[0] + 2.9), ("h", 80.0), mode="int",
          note="SE secondary stair from G: first flight to the half landing and the raised rear-wing door"),
     # r02 interior views of the rooms added after the r01 review (all estimates except the HOVD 200 reception)
-    look("i_recep_photo", "interior", W(11.62, 0.35, F[2] + 1.5), W(11.40, 6.0, F[2] + 0.0), ("h", 53.0),
+    look("i_recep_photo", "interior", W(7.21, -0.25, F[2] + 1.45), W(7.955, 5.407, F[2] - 0.40), ("h", 53.0),
          res=(900, 1200), mode="int", note="HOVD 200 reception through the glazed entry, camera set to match the 2026 "
-                                          "photo oep_aed_hovd_200_2026.jpg (portrait, about 26 mm equivalent)"),
+                                          "photo oep_aed_hovd_200_2026.jpg (portrait, about 26 mm equivalent; eye "
+                                          "1.45 m, about 1.35 m from the glass, pitch -18 deg, yaw 7.5 deg left, "
+                                          "estimated from the threshold, chair-leg and wall-line positions)"),
     look("i_end_bay", "interior", W(-6.0, -0.45, F[0] + 1.6), W(-15.0, -0.4, F[0] + 1.3), ("h", 70.0), mode="int",
          note="SE wing G corridor toward the end bay and the twin end-face doors; oak wainscot (estimates)"),
     look("i_foyer_elev", "interior", W(-11.6, -0.5, F[0] + 1.6), W(-8.6, -4.2, F[0] + 1.2), ("h", 80.0), mode="int",

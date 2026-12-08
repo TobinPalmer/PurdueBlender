@@ -62,7 +62,7 @@ def flight(st, b, lane, v0, dirn, z0, n, rise, tread, rail_side=None):
             box(b, ur - 0.012, ur + 0.012, vk - 0.012, vk + 0.012, zk, zk + 0.9, "metal", "z")
 
 
-def sec_stair(s, st, b):
+def sec_stair(s, st, b, lt=None):
     """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24). Half landings 1.64 / 5.98 / 9.79 lie against
     the rear wall: the 1.64 landing serves the SE Staff Entrance (door sill z 1.64, CAD/LiDAR, research answer 8;
     the NW mirror has no door there), the 5.98 and 9.79 landings sit below and above the rear stair window."""
@@ -78,6 +78,10 @@ def sec_stair(s, st, b):
     flight(st, b, SB, -7.93, 1, 5.98, 13, 1.99 / 13, 0.28, -1)
     flight(st, b, SA, -4.57, -1, 7.97, 12, 1.82 / 12, 0.305, 1)
     flight(st, b, SB, -7.93, 1, 9.79, 12, 1.81 / 12, 0.28, -1)
+    if lt is not None:  # r02: ceiling panels over each flight start and under the 5.98 / 9.79 landings
+        for (v, z, hv) in ((-3.3, 3.69, 0.6), (-8.7, 5.68, 0.3), (-3.3, 7.67, 0.6), (-8.7, 9.49, 0.3),
+                           (-3.4, 11.30, 0.6), (-6.0, 13.75, 0.6)):
+            light(lt, -1.62, v, z, 0.3, hv)
     # guard along the open well edge at F03
     for (u0, u1, v0, v1, zt) in ((-3.48, -1.52, -4.85, -4.69, 11.60),):
         box(b, u0, u1, v0, v1, zt, zt + 0.95, "plaster", "z")
@@ -89,7 +93,7 @@ def wing(s, w, d, st, b, lt, nw, f=None):
     r02 (r01 review L3, L4, L5, IM3): corridor end bays, HOVD7 foyer and elevator (SE) and restrooms (int2); the
     HOVD 200 reception (SE F02) and the corridor wainscot (int3). All of these are estimates (see those modules)."""
     from build_hovde_hall_sp_int2 import EB_U, rear_doors, rear_slab, service_walls, service_fittings
-    from build_hovde_hall_sp_int3 import RECEP_OPEN, RECEP_LINK, RECEP_SIDE, reception, wainscot
+    from build_hovde_hall_sp_int3 import RECEP_OPEN, RECEP_LINK, reception, wainscot
     for li, (top, th, ceil) in enumerate(LV):
         trustees = nw and li == 2
         recep = (not nw) and li == 2
@@ -113,9 +117,6 @@ def wing(s, w, d, st, b, lt, nw, f=None):
         service_walls(w, d, li, nw, z0, z1)
         for (c, vin) in PART_F:
             if trustees and c > 5:
-                continue
-            if recep and c > 5:
-                pwall(w, d, "u", c, 1.2, vin, z0, z1, [RECEP_SIDE], leaf=False)
                 continue
             pwall(w, d, "u", c, 1.2, vin, z0, z1)
         for (c, vin) in PART_R:
@@ -141,7 +142,7 @@ def wing(s, w, d, st, b, lt, nw, f=None):
                     light(lt, a0 + (k + 0.5) * (a1 - a0) / nu, vlo + fr * (vhi - vlo), z1)
         for k in range(9):
             light(lt, -13.5 + k * 3.2, -0.4, z1, 0.3, 1.2)
-    sec_stair(s, st, b)
+    sec_stair(s, st, b, lt)
 
 
 def light(lt, u, v, z, hu=0.6, hv=0.6):
@@ -190,6 +191,12 @@ def central(s, w, d, st, b, lt, cof, pan):
     pwall(w, d, "v", -2.0, 13.28, 25.68, z[3], c[3], [(15.2, 1.0), (19.48, 1.0), (23.76, 1.0)])
     for x in (18.08, 20.78):
         pwall(w, d, "u", x, 1.2, 10.7, z[3], c[3])
+    # r02: light panels under the imperial landing (bridge doorway, tops of the side stairs) and over the G-F01
+    # side-stair wells (soffits of the F02 galleries)
+    for (u, v, zl, hu, hv) in ((19.48, -8.6, 6.60, 0.3, 0.3), (14.18, -8.3, 6.60, 0.3, 0.3),
+                               (24.78, -8.3, 6.60, 0.3, 0.3), (14.18, -3.8, 7.67, 0.3, 0.6),
+                               (24.78, -3.8, 7.67, 0.3, 0.6)):
+        light(lt, u, v, zl, hu, hv)
     pwall(w, d, "u", 19.38, -9.87, -2.0, z[3], c[3])
     imperial_stair(st, b)
     # r02 (r01 review L1): G-F01 stairs under the stair hall, one along each side wall (the BEP basement main stair
@@ -730,14 +737,28 @@ def build_interior(M, coll, parent, build):
 
 
 def lamps(coll, parent):
-    """Point lamp under the stair-hall lantern (the double-height hall is too deep for the ceiling panels alone)."""
+    """Point lamps: under the stair-hall lantern (the double-height hall is too deep for the ceiling panels alone);
+    r02: under the imperial landing, in the G-F01 side-stair wells and the secondary-stair wells, and two warm
+    lamps in the HOVD 200 reception (the reception photograph is brightly lit). Hidden from camera rays."""
     out = []
-    for (name, u, v, z, watt, rad) in (("HOVD2_Lamp_StairHall", 19.48, -5.95, 9.95, 100.0, 0.2),):
+    rows = (("HOVD2_Lamp_StairHall", 19.48, -5.95, 9.95, 100.0, 0.2),
+            ("HOVD2_Lamp_Landing", 19.48, -8.55, 6.25, 30.0, 0.15),
+            ("HOVD2_Lamp_SideStair_SE", 14.18, -3.6, 3.35, 30.0, 0.15),
+            ("HOVD2_Lamp_SideStair_NW", 24.78, -3.6, 3.35, 30.0, 0.15),
+            ("HOVD2_Lamp_SecStair_SE", -1.62, -6.2, 3.30, 25.0, 0.15),
+            ("HOVD2_Lamp_SecStair_NW", 40.58, -6.2, 3.30, 25.0, 0.15),
+            ("HOVD2_Lamp_Reception_1", 8.2, 3.4, 10.82, 45.0, 0.4),
+            ("HOVD2_Lamp_Reception_2", 9.6, 6.6, 10.82, 45.0, 0.4))
+    for (name, u, v, z, watt, rad) in rows:
         ld = bpy.data.lights.new(name, "POINT")
         ld.energy, ld.shadow_soft_size, ld.color = watt, rad, (1.0, 0.93, 0.84)
         ob = bpy.data.objects.new(name, ld)
         coll.objects.link(ob)
         ob.parent = parent
         ob.location = W(u, v, z)
+        try:
+            ob.visible_camera = False
+        except AttributeError:
+            pass
         out.append(ob)
     return out
