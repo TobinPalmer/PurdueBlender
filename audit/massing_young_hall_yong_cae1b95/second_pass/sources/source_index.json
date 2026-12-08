@@ -1,0 +1,164 @@
+{
+  "building_id": "massing_young_hall_yong_cae1b95",
+  "building_name": "Ernest C. Young Hall (YONG)",
+  "address": "155 S. Grant St., West Lafayette, IN 47907",
+  "gis_fid": 70,
+  "generated_date": "2026-12-07",
+  "source_count": 22,
+  "sources": [
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/aerial_esri_z20_gis_overlay.png",
+      "provider": "Esri World Imagery z20 + Purdue GIS FID 70",
+      "description": "Exact 34-vertex Purdue GIS FID 70 perimeter overlaid on leaf-off z20 aerial",
+      "bytes": 872941,
+      "sha256": "5fdf46d23c1ec4bf18f2d9069d5c930d047c1fa63ace91e32ac139e4b2febcda"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/aerial_esri_z20_raw.png",
+      "provider": "Esri World Imagery z20",
+      "description": "Full context leaf-off aerial around 155 S Grant St, Young Hall, Grant St Parking Garage, Wood St & Krannert",
+      "bytes": 2634523,
+      "sha256": "d61c1f540a5d8c9d8ce7d6c6936b54f012e589cccdb276d9b20844f908d81d52"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/aerial_esri_z20_roof.png",
+      "provider": "Esri World Imagery z20",
+      "description": "High-res top-down roof aerial showing 3 stepped dark-EPDM 10-story slabs, central mechanical penthouse, West elevator overrun, East 5-barrel scalloped canopy & 3 West 1-story wings",
+      "bytes": 877485,
+      "sha256": "1cb6a1c88f3305d6777e8869532232a7177fa415eab9d064b621b898896df4ef"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/esri_aerial_yong.jpg",
+      "provider": "Esri World Imagery Export",
+      "description": "Wider aerial view of Young Hall block showing Grant St semicircular driveway, South plaza, West parking lot & North Krannert plaza",
+      "bytes": 396086,
+      "sha256": "073983fd68afea5abb9abcafee28028f6a357b78aa0e0e73517b8d5e5c58b0dd"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 3DEP LiDAR NDHM (in2018_30001880_12_ndhm.tif, 5ft)",
+      "description": "Exact measured heights: 10F parapet 30.2-30.8 m, roof deck 28.2-28.6 m, central penthouse 32.0-32.4 m, elevator overrun 34.5-34.8 m, East canopy 3.8-4.0 m, 3 West 1F wings 3.9-4.7 m",
+      "bytes": 43278,
+      "sha256": "8e7362dfc3c3d317fb0e922c5b397d817df6bbc40f6dd8954b6629682f2e27b3"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/purdue_young_hall_facade_reference.jpg",
+      "provider": "On-site Reference Photograph",
+      "description": "Close-up of East 1F stack-bonded red-brown brick, brushed-aluminum 'YOUNG HALL' dimensional lettering, aluminum clerestory window & buff Indiana limestone pier",
+      "bytes": 604912,
+      "sha256": "90cc00f4878b01b591df7bd95ffe9e1de78ed53818380a71d2229e02dd790077"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_01_east_canopy_closeup.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "Straight-on East Grant St view of 5-barrel scalloped white thin-shell concrete porte-cochere canopy, 3 glazed double entry doors, 'YOUNG HALL' lettering on stack-bonded brick & 9 upper seafoam/window curtain-wall stories",
+      "bytes": 346489,
+      "sha256": "fdae85b5de60cb8f90c5b65f1ad87692e64906cbc5a1a4eceb3f640b6251301e"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_02_east_south_facade.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "East facade South wing & center slab showing 7 South-wing window columns, vertical buff limestone shear pier, 1F stack-bond brick bays w/ 4-pane clerestories & SE 10-story glass stairwell",
+      "bytes": 421512,
+      "sha256": "f299bdf411b9f9748462f37aac80d8cf0b11aeb41568a2eb63a17cd300bf2e69"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_03_east_north_facade.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "East facade North wing & center slab showing 7 North-wing window columns, NE 10-story transparent stairwell curtain wall & cantilevered corner entry canopy",
+      "bytes": 420679,
+      "sha256": "a422df6127ca6002c8aada001cf354352e7510eb315f2ce09db7e886722d95ee"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_04_se_oblique_grant_wood.jpg",
+      "provider": "Google Street View (Jul 2023)",
+      "description": "SE oblique from Grant St & Wood St intersection showing sheer buff Indiana limestone South tower, recessed SE 10-story glass stairwell & landscaped corner ramp/steps",
+      "bytes": 376963,
+      "sha256": "dfc5c8c26dd02e72bf6f31a4bff40b7e01a6aca95a1618f3f5f872d4f639bb98"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_05_south_end_wood_st.jpg",
+      "provider": "Google Street View (Aug 2019)",
+      "description": "Direct South Wood St elevation confirming solid windowless smooth buff Indiana limestone ashlar end tower & recessed SE cantilevered entry canopy",
+      "bytes": 375591,
+      "sha256": "0d25606dec7648cf223918328ca1843ae1ccd75a058a8621c2a31696f9b6aa5e"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_06_sw_oblique_wood_lot.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "Wide SW oblique showing full West curtain-wall facade, limestone end tower & SW corner stairwell",
+      "bytes": 469183,
+      "sha256": "250697c2fefe54110a67432cb6b606899e9082a4db70f66c854287a4ecd70eca"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_07_sw_close_west_facade.jpg",
+      "provider": "Google Street View (Aug 2019)",
+      "description": "Close SW oblique showing sheer buff Indiana limestone South end tower, 10-story SW glass stairwell curtain wall & West seafoam/window grid",
+      "bytes": 349385,
+      "sha256": "3b89962686603cc5c31172d01943bef1942278e189e0fcd485152a05966b6c0f"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_08_west_facade_from_sw.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "Full West facade elevation showing identical seafoam-blue-green curtain wall + clear windows, elevated West elevator overrun penthouse (34.75 m), SW 1-story brick/limestone projecting wing & recessed central West 1F strip windows",
+      "bytes": 279084,
+      "sha256": "841e067ec944412336678b243d85adb952663c1f99ac110cb9a8070995435dce"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_09_east_south_canopy_obq.jpg",
+      "provider": "Google Street View (Aug 2019)",
+      "description": "SE oblique along semicircular Grant St driveway showing scalloped concrete porte-cochere, limestone block planter wall & evergreen foundation junipers",
+      "bytes": 343704,
+      "sha256": "f393d53d7dcab562c1a44661aa7bd3182c063a3330d0cf3a61692c37162cfcc1"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_10_east_north_canopy_obq.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "NE oblique along Grant St driveway showing full East curtain wall rhythm, scalloped canopy, 'YOUNG HALL' sign & 1F limestone/brick bays",
+      "bytes": 386618,
+      "sha256": "de14a38b72ada306598a8e16547c606c5365645408dc01ee9ae7a5dcbfc0ecb2"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_11_east_sign_and_base.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "Close-up of East 1F base & F2-F6 curtain wall proving exact 1:2 [Window | Seafoam | Seafoam] grid rhythm, white bottom spandrel band, stack-bonded red-brown brick & 'YOUNG HALL' lettering",
+      "bytes": 341094,
+      "sha256": "7b9ab57c0f02822f8659c038a697209945708cdd8b62bf9089b63ac4751f91f6"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_12_ne_oblique_grant.jpg",
+      "provider": "Google Street View (Mar 2026 leaf-off)",
+      "description": "NE oblique from Grant St skybridge showing North sheer Indiana limestone end wall, NE 10-story stairwell curtain wall & East facade",
+      "bytes": 253090,
+      "sha256": "a513a17e8a4d2ddeadb4654259d3a71022bec31ebee61e95266aa274d3cfdbe3"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/sv_panos.json",
+      "provider": "Google Street View Metadata",
+      "description": "Discovered panorama IDs, coordinates, headings & capture dates around Young Hall",
+      "bytes": 3195,
+      "sha256": "9e24e4b60e2847a8d4a55c8455e2aa55e8ad2e360963761c69ca1f00fafb7f9b"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/young_graduate_house_archive_photo_1415.jpg",
+      "provider": "Purdue University Libraries Archives",
+      "description": "Historical SE oblique view of Graduate House East (now Young Hall) showing 3 stepped 10-story blocks, blank limestone end wall & corner stairwell",
+      "bytes": 37930,
+      "sha256": "72b392846a16ef08e6c5069a78b1a0bf8dbde900a317d04ed6db52ff4646cf14"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/young_graduate_house_archive_photo_1417.jpg",
+      "provider": "Purdue University Libraries Archives",
+      "description": "Historical SE view confirming 10 stories, limestone piers, end stairwell curtain wall & Grant St entrance canopy",
+      "bytes": 42342,
+      "sha256": "d499293fbb061cb93a132b09e4788b79e83ccf97f6484dd40b43e85ff9d71ce2"
+    },
+    {
+      "file": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/young_graduate_house_archive_photo_1418.jpg",
+      "provider": "Purdue University Libraries Archives",
+      "description": "Historical view from Grant & Wood intersection",
+      "bytes": 38766,
+      "sha256": "3e947f16558c28b3648951524da356d2fb25281c69fc67d91052e1d27feb6d55"
+    }
+  ]
+}
