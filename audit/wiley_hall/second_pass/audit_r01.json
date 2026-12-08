@@ -1,0 +1,49 @@
+{
+  "asset_id": "wiley_hall",
+  "blend_path": "modular/buildings/wiley_hall.blend",
+  "sha256": "d3dd64783a7dcdc7e832cf08e69b41980420800eb7335716febad9b0c85d305e",
+  "scene_name": "Building_wiley_hall",
+  "scene_ok": true,
+  "collection_ok": true,
+  "object_count": 168,
+  "mesh_count": 74,
+  "light_count": 93,
+  "verts": 463092,
+  "faces": 120603,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "wiley_bulletin_board.png",
+    "wiley_directory.png",
+    "wiley_lobby_sign.png",
+    "wiley_pot_n_derby_sign.png",
+    "wiley_purdue_art.png",
+    "wiley_welcome_transom.png"
+  ],
+  "unpacked_images": [],
+  "external_libs": [],
+  "external_fonts": [],
+  "bounds_local_m": {
+    "x": [
+      -194.9797,
+      -100.612
+    ],
+    "y": [
+      -59.6964,
+      59.7727
+    ],
+    "z": [
+      -1.15,
+      11.06
+    ]
+  },
+  "plane_tol_m": 0.006,
+  "sat_diff_same_dir": 0,
+  "sat_same_same_dir": 0,
+  "top_diff_same_dir": [],
+  "top_same_same_dir": [],
+  "glass_faces": 3172,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
