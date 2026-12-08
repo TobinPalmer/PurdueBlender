@@ -3,7 +3,13 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
-## Current 2026-12-07 ~22:35Z (after the 22:10Z server restart)
+## Current 2026-12-08 ~00:28Z (r02 in review)
+
+- **r02 chain done** (task-2050, 22:27Z–00:22Z, exit 0, `CHAIN done failed=none`): `r02/fresh_open_r02.json` passes (510 objects / 509 meshes, root at identity, no libraries, no external images, no objects without material); `r02/brush_scan_r02.txt` has no `Program Files` / `essentials_brushes-gp_draw` match (the "LI-like markers: 1" line is the scan's crude `LI\0\0` byte count, the same as r01, whose fresh-open also listed no libraries); 13 official views + `contact_r02.jpg`; 51 extras with `render_meta.json` and sheets; 16 comparisons, 13 before/after.
+- **r02 primary reviewer running since 00:27Z:** conversation `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`, prompt `tools/prompts/review_r02_prompt.md` (with a slot note appended). If it is stopped by a restart, send_message it to resume (it keeps its context and must re-run any killed Blender job).
+- **r03 test build queued** (task-2120 since 22:34Z, cache only): `cache/lambertus_hall/logs/r03test/steps.json` runs the main builder (blob 59c039ff) to `cache/lambertus_hall/assets/test_r03.blend`, then `cache/lambertus_hall/scripts/render_extra_r03test.py` (render_extra plus alcove cameras) to `cache/lambertus_hall/qa/r03_test` at 700 px / 8 samples. Do not edit the main builder until its build step has started.
+
+## Earlier 2026-12-07 ~22:35Z (after the 22:10Z server restart)
 
 - **Server restart 22:10Z** stopped every agent and Blender job. The coordinator committed my uncommitted work as 9fd67d0e (pushed in f4baef05). There are no per-building branches any more; the coordinator pushes master.
 - **r02 chain re-queued at 22:27Z as task-2050** (`run_rev.ps1 -Rev r02 -SkipBuild -ExtraSamples 16`). The old task-1941 never ran. The asset is still r02 (`74f6708a…`, 621,941 bytes, checked 22:26Z). Log: `cache/lambertus_hall/logs/r02/chain.log`.
