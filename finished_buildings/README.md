@@ -75,3 +75,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Phi Gamma Delta (FIJI, 640 N. Russell St.) | `massing_house_301837281_58ead22` | `revision_r02` | 8 |
 | Harvey W. Wiley Residence Hall (WILY, 500 N. Martin Jischke Dr.) | `wiley_hall` | `revision_r02` | 8 |
 | Jimmy John's Gourmet Sandwiches (311 W. State St.) | `massing_jimmy_john_s_12edba1` | `revision_r01` | 8 |
+| Hi Vine (302 Vine St.) | `massing_hi_vine_dbdf0c5` | `revision_r02` | 8 |
