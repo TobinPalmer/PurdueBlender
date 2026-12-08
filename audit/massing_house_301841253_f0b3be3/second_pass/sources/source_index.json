@@ -1,0 +1,52 @@
+{
+  "building_id": "massing_house_301841253_f0b3be3",
+  "name": "Alpha Gamma Rho Fraternity (Purdue Delta Chapter)",
+  "address": "607 N University St, West Lafayette, IN 47906",
+  "rank": 83,
+  "osm_way_id": 301841253,
+  "compiled_date": "2026-12-07",
+  "coordinate_contract": {
+    "scene": "Building_massing_house_301841253_f0b3be3",
+    "collection": "Asset_massing_house_301841253_f0b3be3",
+    "root": "AssetRoot_massing_house_301841253_f0b3be3",
+    "local_coordinates": true,
+    "coordinate_frame": "local; master placement marker supplies XY origin",
+    "placement_origin_xy_m": [-280.37159729003906, 346.0006408691406]
+  },
+  "footprint_local_xy_m": [
+    [-15.3969, 18.3660], [-15.3715, 8.7944], [-11.3599, 8.8055], [-11.3175, -10.5266],
+    [-8.9513, -10.5266], [-8.9344, -17.4777], [-5.4656, -17.4666], [-5.4656, -18.4104],
+    [-2.6414, -18.3993], [-2.6414, -17.5443], [9.6392, -17.5221], [9.6222, -8.7166],
+    [6.0771, -8.7166], [6.0686, -3.7420], [9.5544, -3.7310], [9.5374, 4.2306],
+    [6.0093, 4.2306], [5.9923, 10.4600], [3.4056, 10.4489], [3.3886, 18.4104]
+  ],
+  "lidar_2018_ndhm_heights_m": {
+    "source": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+    "main_eave": 9.95,
+    "main_ridge": 13.35,
+    "east_portico_eave": 4.05,
+    "east_portico_ridge": 6.35,
+    "se_wing_eave": 7.45,
+    "se_wing_ridge": 11.75,
+    "nw_wing_eave": 9.95,
+    "nw_wing_ridge": 12.20,
+    "south_chimney_top": 12.40,
+    "north_chimneys_top": 12.75
+  },
+  "sources": [
+    {"id": "S1", "file": "sv_01_east_front.jpg", "date": "2026-04", "coverage": "Full East facade along N University St (leaf-off): SE gabled wing, bay window, 1-story white/navy ΑΓΡ portico, 4 East dormers, green lawn chairs, retaining wall & entry steps."},
+    {"id": "S2", "file": "sv_02_east_portico_close.jpg", "date": "2026-04", "coverage": "Close-up of East portico (4 square fluted white columns, navy fascia/rake, white tympanum w/ semicircular lunette & raised forest-green ΑΓΡ letters, arched 607 doorway, lanterns, triple Palladian F3 window above, bay window to South)."},
+    {"id": "S3", "file": "sv_03_ne_oblique.jpg", "date": "2026-04", "coverage": "NE oblique from N University St showing stepped NE wing, flush corner brick quoins, navy dentil cornice, North hipped roof dormers & 1-story hipped North side entry porch."},
+    {"id": "S4", "file": "sv_04_se_corner_oblique.jpg", "date": "2026-04", "coverage": "SE corner oblique at N University St & W 6th St: corner brick retaining wall w/ carved ALPHA GAMMA RHO limestone sign, 1982 cornerstone, SE gabled wing, South chimney & South elevation."},
+    {"id": "S5", "file": "sv_05_south_6th_st.jpg", "date": "2026-04", "coverage": "Full South elevation facing W 6th St: 3-story stepped exterior brick chimney w/ staggered brass/gold ΑΓΡ letters, exact F1/F2/F3 shuttered window rhythm, centered South arched dormer, SW cedar fence & brick screen wall."},
+    {"id": "S6", "file": "sv_06_sw_corner_oblique.jpg", "date": "2026-04", "coverage": "SW corner oblique showing full West elevation (6 bays on main wall + 2 bays on SW wing), 3 West arched dormers, SW brick courtyard wall, NW projecting gabled wing & rear entry porch."},
+    {"id": "S7", "file": "sv_07_west_alley_south.jpg", "date": "2017-08", "coverage": "West alley view of SW wing & brick courtyard enclosure wall."},
+    {"id": "S8", "file": "sv_08_west_alley_north.jpg", "date": "2017-08", "coverage": "West alley view of NW projecting gabled wing (1-story hipped rear canopy, shuttered windows, corner brick quoins, North flank windows)."},
+    {"id": "S9", "file": "sv_09_north_ne_side.jpg", "date": "2026-04", "coverage": "NE-looking-SW view confirming North roof hipped silhouette & twin North dormers."},
+    {"id": "A1", "file": "esri_z19_agr_aerial.jpg", "date": "leaf-off", "coverage": "Direct overhead leaf-off aerial showing exact H/U roof massing, all 10 gabled dormers (4E, 3W, 1S, 2N), East portico roof, SE & NW cross-gables, South & North chimneys."},
+    {"id": "A2", "file": "esri_z19_footprint_overlay.jpg", "date": "leaf-off", "coverage": "Exact 20-vertex OSM way 301841253 polygon overlaid on Esri z19 aerial confirming sub-decimeter alignment (V13-V16 IS the East portico; V6-V9 IS the South chimney)."},
+    {"id": "P1", "file": "purdue_ag_article_house_2026.jpg", "date": "2025-2026", "coverage": "Close-up Purdue Agriculture photo of East portico (4 square fluted white columns, arched 607 entry, semicircular fanlight, green ΑΓΡ, ALPHA GAMMA RHO porch step inlay, SE bay window roof)."},
+    {"id": "P2", "file": "kjg_agr_project_render.jpg", "date": "2018", "coverage": "KJG Architecture 4-level 24,100 sq ft renovation cutaway showing 3F cold-air bunk dormitory, 2F study rooms + red-armchair lounge + open wardrobes, 1F curved wooden foyer staircase + lounge + study."},
+    {"id": "L1", "file": "ndhm_heights_2018.json", "date": "2018", "coverage": "Exact 2018 Indiana QL2 3DEP 5-ft LiDAR NDHM height matrix across the full building footprint."}
+  ]
+}
