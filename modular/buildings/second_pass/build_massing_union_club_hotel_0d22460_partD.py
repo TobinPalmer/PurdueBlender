@@ -123,7 +123,11 @@ def build(A, L, K):
     # ---- roof and the two coped gables
     L.gable_roof(A, 'Porte', (PXE - 0.3, PYC), (PXW + 0.1, PYC), HALF, ROOF_EAVE, RIDGE, ov_side=0.15)
     L.gable_wall(A, 'PorteE', (PXE, PY0), (PXE, PY1), LINTEL[1], EAVE, APEX, thick=PW,
-                 bands=(BAND2, (4.98, 0.16)))
+                 bands=(BAND2, (4.98, 0.16), (6.18, 0.17)))
+    # r03: the (6.18, 0.17) course is the limestone band across the east gable triangle: DD33 (2012,
+    # face-on) column profile at the gable's left third gives band rows 166-190 px against the eave
+    # band top (334 px = 5.14) and the coping apex (-47 px = 7.88), i.e. 139 px/m -> z 6.18-6.35
+    # (+-0.08); FLICKR-52518027190 (2022) shows the same band after the 2020 renovation.
     L.gable_wall(A, 'PorteW', (PXW, PY1), (PXW, PY0), BEAM[1], EAVE, APEX, thick=BEAM_D)
     # ---- lettering (2020+: black raised caps on the east gable and the south beam).
     # MARR-EXT-02 (fitted camera): east lettering spans y ~12.38-16.60, caps ~0.33 m, centre z ~3.6;
