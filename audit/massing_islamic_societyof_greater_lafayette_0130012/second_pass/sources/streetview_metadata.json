@@ -1,0 +1,62 @@
+{
+  "sv_south_front_first_st.jpg": {
+    "panoid": "YesxuEMxHIzZSYQMM8v-LA",
+    "lat": 40.42520341804103,
+    "lon": -86.9186700500136,
+    "pano_heading": 90.91304,
+    "date": [
+      2026,
+      4
+    ]
+  },
+  "sv_sw_corner_gazebo.jpg": {
+    "panoid": "_4iQOHwwfkTCHOtVdpDzuQ",
+    "lat": 40.42522165575019,
+    "lon": -86.91905240644229,
+    "pano_heading": 113.8344,
+    "date": [
+      2026,
+      4
+    ]
+  },
+  "sv_se_oblique_first_st.jpg": {
+    "panoid": "hkajJ_BxIPcGuWruNepRnw",
+    "lat": 40.425197111890164,
+    "lon": -86.91842982372886,
+    "pano_heading": 92.15035,
+    "date": [
+      2026,
+      4
+    ]
+  },
+  "sv_west_russell_st.jpg": {
+    "panoid": "medd2FvI5F2YkdjuOwBkzA",
+    "lat": 40.42553687026385,
+    "lon": -86.91914675267346,
+    "pano_heading": 175.12328,
+    "date": [
+      2026,
+      4
+    ]
+  },
+  "sv_nw_oblique_russell_st.jpg": {
+    "panoid": "nneqNAiXrAO52sKpdZO9pg",
+    "lat": 40.425714618469065,
+    "lon": -86.91916854249803,
+    "pano_heading": 176.21947,
+    "date": [
+      2026,
+      4
+    ]
+  },
+  "sv_east_far_first_st.jpg": {
+    "panoid": "C4bolU9iO_lyNN7DcnwjRQ",
+    "lat": 40.42519221301488,
+    "lon": -86.91819288390147,
+    "pano_heading": 90.908195,
+    "date": [
+      2026,
+      4
+    ]
+  }
+}
