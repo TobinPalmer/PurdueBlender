@@ -1,6 +1,7 @@
 # stewart_center second pass: HANDOFF (Rossen modeler 19ed0924)
 
-Updated 2026-12-08 00:32Z.
+Updated 2026-12-08 01:05Z (server restart ~00:53Z: task-2098 and the reviewer's job were killed; r02 re-queued as
+task-2242 at ~01:00Z with the same command; reviewer 17d1c53d messaged to resume and re-run its job).
 
 ## Mode and partners
 - Mode exterior_and_interior (wave 1); brief 1.5 (below-grade rule), 1.7 split research mode (joined 17:38Z), 1.8.
@@ -39,6 +40,11 @@ Updated 2026-12-08 00:32Z.
   task-2098 (queued ~00:30Z, `--wait 50400 --timeout 21600`):
   `run_revision.ps1 -Rev r02 -Prev r01 -Stage -Samples 16 -Scale 0.6 -IntViews <27 views>`, wrapper log
   `cache/stewart_center/logs/r02_run_revision.log`, chain log `logs/r02_chain.log`.
+- 00:45Z soft-render check (numpy z-buffer of the dry-run meshes, `scratch/soft_render.py`): lobby plans/sections
+  coherent; the old `int_loeb_lobby` / `int_loeb_2h10` cameras looked into the SW stair-room wall, so both were moved
+  (commit 0a5c4308): 1H05 (-68.3, 15.0, 2.7) -> (-73.7, 23.0, 2.6); 2H10 (-67.2, 14.8, 6.9) -> (-72.5, 27.0, 5.6).
+  Note: the dry-run dump double-applies rigid moves to first-pass objects (they start at r01 positions), so use
+  `_nofp` views for rooms with rigid-moved furniture (e.g. HSSE tables appear in the foyer there; not in the build).
 - Tools: `chain.py` now runs a snapshot of the builder (`<cache rev dir>/builder_snapshot.py`, sha in the log and in
   build_report.json) and `run_revision.ps1` keeps that snapshot as `_rNN.py`, so builder edits while a job waits in the
   queue no longer corrupt the per-revision copy (commit 934b9ac4).
