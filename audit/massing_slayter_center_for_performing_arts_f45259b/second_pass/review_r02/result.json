@@ -1,0 +1,280 @@
+{
+  "building_id": "massing_slayter_center_for_performing_arts_f45259b",
+  "building_name": "Slayter Center of Performing Arts (SCPA, 1209 W. Stadium Ave., R151)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_slayter_center_for_performing_arts_f45259b.blend",
+  "asset_sha256": "39fd3ee0b2a43c648e7c3c7f853ad7a44779fab85feeb9072ec94c71f6182e94",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T23:32:00Z",
+  "score": 8.9,
+  "exterior_score": 8.9,
+  "interior_score": 7.65,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 2.8,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_02_se_stadium_entry.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_05_rear_se_stadium_doors.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_06_rear_se_entry_straight.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_08_stage_stelae_closeup.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_09_aerial_oblique.png"
+      ],
+      "deductions": [
+        "-0.20: SE rear walkout backstage doors (ext_05, ext_06) read as overly flat pale-white slabs lacking the deeper stone wall recess shadows, cool-gray steel panel relief, and hardware detail visible in sv_01/sv_02; the two upper-terrace backstage stairwell cutouts (ext_08, ext_09) lack raised concrete curbs and sturdier guardrails."
+      ]
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.35,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/official_02_wikimedia_2016.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_02_se_stadium_entry.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_03_sw_stadium.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_01_front_hill_hero.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_05_rear_se_stadium_doors.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_06_rear_se_entry_straight.png"
+      ],
+      "deductions": [
+        "-0.15: The 3 tripod thrust buttresses are stark light white instead of the dark charcoal/weathered bronze-slate finish (with light sloped front spine) seen in official_02, sv_01, and sv_03; an oversized gold dedication plaque is placed on the SE rear wall in ext_05/ext_06 that does not exist in sv_01/sv_02 (the real bronze plaque sits on the front-right concrete stela)."
+      ]
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 1.85,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/esri_z20_fid228_overlay.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_01_front_hill_hero.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_02_front_straight_stage.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_10_roof_ortho.png"
+      ],
+      "deductions": [
+        "-0.15: The green Slayter Hill turf embankment skirt shows sharp pinched vertical crease folds below both front wing stairways (ext_01, ext_02) and protrudes ~6.2 m outside the FID 228 uphill bounds."
+      ]
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.15,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/official_02_wikimedia_2016.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_03_sw_stadium.jpg",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_04_sw_profile_stadium.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_05_rear_se_stadium_doors.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_07_east_profile_jischke.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_09_aerial_oblique.png"
+      ],
+      "deductions": [
+        "-0.20: Procedural fieldstone podium texture (ext_04..07) reads flat and overly pastel with bright mortar compared to the rugged, dark-toned glacial granite cobble masonry in sv_01..03 and official_02.",
+        "-0.10: Upper concrete terrace deck (ext_01..03, ext_08, ext_09) is stark flat off-white lacking concrete expansion joints and tonal/roughness variation.",
+        "-0.05: Conical arborvitae shrubs along the SW/East walls (ext_04, ext_07) still read as smooth stacked blobs rather than finely textured dark cedar foliage."
+      ]
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 0.75,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_01_front_hill_hero.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_05_rear_se_stadium_doors.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_09_aerial_oblique.png"
+      ],
+      "deductions": [
+        "-0.25: Noticeable fidelity gap between the high-craft sculptural tripod/canopy/stelae/glass core and the stark white buttresses, pastel flat stone texture, invented SE wall plaque, flat white terrace deck, and pinched turf skirt corners."
+      ]
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 2.8,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_04_b1_loading_corridor.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_07_b1_womens_dressing_room.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08b_b1_restroom_vanity.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/plan_01_lower_backstage.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/plan_02_upper_stage_terrace.png"
+      ],
+      "deductions": [
+        "-0.20: Backstage room doorways (int_04, int_07, int_08b) are open plain drywall cutouts lacking door leaves/ajar doors, metal jamb frames, and floor thresholds; upper-terrace stairwell cutouts (plan_02, ext_09) lack perimeter curbs."
+      ]
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 2.35,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_05_b1_rehearsal_green_room.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08_b1_performer_restroom.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_09_b1_storage_vault.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/plan_01_lower_backstage.png"
+      ],
+      "deductions": [
+        "-0.30: Main Rehearsal & Green Room (int_05, plan_01) leaves over half of its floor area completely barren with only 10 small pink chairs clustered in the middle and bare right/far walls.",
+        "-0.20: SW Storage Vault (int_09) is very sparse (only 2 small wooden racks with identical striped cubes and 2 plain black/tan cylinders on an otherwise empty floor).",
+        "-0.15: Performer Restroom (int_08) stall door swings outward directly across the camera view hiding the toilet completely, and no ceiling light fixture is visible."
+      ]
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 1.25,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_03_stage_upward_canopy_shell.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_05_b1_rehearsal_green_room.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_06_b1_green_room_lounge.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_07_b1_womens_dressing_room.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08b_b1_restroom_vanity.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_10_b1_av_dimmer_mech.png"
+      ],
+      "deductions": [
+        "-0.25: Women's Dressing Room (int_07) hanging garments are giant rigid flat sharp-cornered rectangular boards dominating the foreground left, and the vanity counter is nearly bare.",
+        "-0.20: Green Room armchairs (int_05, int_06) are razor-sharp 90-degree flat rectangular blocks, sofa throw pillows read as upright flat circular pancake disks, and the potted palm reads as thin black sticks with floating horizontal ovals.",
+        "-0.15: AV/Mech Room (int_10) operator chair has a flat sharp-cornered vertical slab backrest, mixing console has oversized chunky blocks instead of detailed faders/knobs, and the far HVAC unit is a featureless plain gray box.",
+        "-0.15: Restroom vanity base (int_08b) is a featureless solid blotchy-brown box (lacking ADA knee-clearance apron/plumbing or paneled doors/toe-kick) with faint shallow sinks; conductor's stand in int_03 holds a blank gray sheet instead of printed musical notation."
+      ]
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 1.25,
+      "citations": [
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_01_stage_orchestra_overview.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_04_b1_loading_corridor.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_05_b1_rehearsal_green_room.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08_b1_performer_restroom.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_09_b1_storage_vault.png",
+        "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_10_b1_av_dimmer_mech.png"
+      ],
+      "deductions": [
+        "-0.25: Primitive un-beveled box furniture, vanity, and HVAC geometry create flat blocky shading in int_05, int_06, int_08b, and int_10.",
+        "-0.20: Large bare clinical drywall expanses across int_04, int_05, int_07, int_08, int_09, and int_10 lack acoustic baffles, directional wayfinding signage, fire extinguisher cabinets, conduit/electrical boxes, and framed archival graphics.",
+        "-0.15: Restroom (int_08) lacks a visible ceiling light fixture and reads dim/flat above the stall partitions.",
+        "-0.15: Stage orchestra chairs (int_01..03) are thin flat sheet-metal rectangles and music stands lack printed staff notation."
+      ]
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/fresh_open_check.json",
+    "sha256_verified_on_disk": "39fd3ee0b2a43c648e7c3c7f853ad7a44779fab85feeb9072ec94c71f6182e94",
+    "blend_size_bytes": 6779565,
+    "blend_mtime": "2026-12-08T15:07:40-08:00",
+    "renders_mtime_range": "2026-12-08T15:08:39-08:00 to 2026-12-08T15:25:59-08:00",
+    "stale_renders_predating_blend": 0,
+    "total_objects": 36,
+    "mesh_count": 14,
+    "vertex_count": 47252,
+    "face_count": 36805,
+    "light_count": 21,
+    "bad_visible_lights": 0,
+    "camera_objects": 0,
+    "font_objects": 0,
+    "stray_objects": 0,
+    "material_count": 54,
+    "packed_images_count": 8,
+    "external_images_count": 0,
+    "external_libraries_count": 0,
+    "world_bounds_min": [
+      -786.8226,
+      474.1213,
+      0.0
+    ],
+    "world_bounds_max": [
+      -729.1516,
+      528.6464,
+      25.4
+    ],
+    "sat_diff_material_overlaps": 0,
+    "sat_same_material_overlaps": 0
+  },
+  "reviewed_views": [
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/official_01_downhill_arboretum.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/official_02_wikimedia_2016.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/official_03_wikimedia_side.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/esri_z20_fid228_overlay.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_01_south_stadium_center.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_02_se_stadium_entry.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_03_sw_stadium.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_06_east_jischke.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/sources/sv_07_ne_jischke.jpg",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_01_front_hill_hero.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_02_front_straight_stage.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_03_front_west_oblique.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_04_sw_profile_stadium.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_05_rear_se_stadium_doors.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_06_rear_se_entry_straight.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_07_east_profile_jischke.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_08_stage_stelae_closeup.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_09_aerial_oblique.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/ext_10_roof_ortho.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_01_stage_orchestra_overview.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_02_stage_piano_and_stelae.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_03_stage_upward_canopy_shell.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_04_b1_loading_corridor.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_05_b1_rehearsal_green_room.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_06_b1_green_room_lounge.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_07_b1_womens_dressing_room.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08_b1_performer_restroom.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_08b_b1_restroom_vanity.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_09_b1_storage_vault.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/int_10_b1_av_dimmer_mech.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/plan_01_lower_backstage.png",
+    "audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/r02/renders/plan_02_upper_stage_terrace.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Tripod thrust buttresses stark white & invented giant gold plaque on SE rear wall",
+      "details": "Darken the 3 tripod thrust buttresses to dark charcoal/weathered bronze-slate (with light concrete sloped top reveal on the front pair) to match official_02_wikimedia_2016.jpg, sv_01, and sv_03. Remove the oversized gold dedication plaque from the SE rear Stadium Ave wall (ext_05, ext_06) — sv_01/sv_02 prove it does not exist there (the real bronze plaque is on the front-right concrete stela)."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Flat pastel fieldstone texture, flat rear doors, stark white terrace deck & pinched turf skirt",
+      "details": "(a) Deepen the fieldstone podium texture (ext_04..07) with richer dark granite/slate/rust-cobble contrast, darker mortar grout, and stronger bump relief matching sv_01..03; (b) recess the 3 SE backstage doors deeper with cool-gray painted steel leaves, door frame trim, panic bars/handles, and recessed upper panels on the center double doors (sv_01/sv_02); (c) add concrete expansion-joint grid & subtle roughness variation to the stark flat-white upper terrace deck + concrete curbs around both backstage stairwell openings (ext_08, ext_09); (d) smooth out the sharp vertical pinch folds in the green turf embankment below the front wing stairs (ext_01, ext_02) and refine the arborvitae evergreen foliage clusters (ext_04, ext_07)."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Dressing room hanging garments are giant rigid flat rectangular boards (int_07)",
+      "details": "Replace the flat sharp-cornered rectangular gray/red boards on the garment rack in int_07 with properly sculpted contoured concert jackets/gowns (sloped shoulders, sleeves, collar, natural tapered drape) tucked cleanly back along the wall so they don't dominate the extreme foreground; dress the bare vanity counter with visible makeup cases/brushes/bottles/tissues and add framed costume/schedule notes on the bare right wall."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Boxy cube armchairs, upright disk pillows, stick-figure palm & giant barren floor in Rehearsal/Green Room",
+      "details": "(a) Replace the sharp 90-degree flat rectangular armchairs (int_05, int_06) with plush smooth-shaded beveled upholstery, reshape the upright circular disk pillows into relaxed soft angled cushions, and replace the thin-stick parlor palm with a lush multi-frond potted plant; (b) populate the massive empty beige rehearsal floor (int_05, plan_01) with a fuller 18-20 seat rehearsal arc + conductor stand, instrument/percussion rack near the upright piano, acoustic wall panels & framed Purdue Bands photos on the bare right/far walls, ceiling acoustic cloud baffles, and inset-panel doors + dark toe-kick on the refreshment credenza (int_06)."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Restroom stall door blocks toilet, missing ceiling light & featureless solid-box vanity (int_08, int_08b)",
+      "details": "(a) Open the ADA stall door wider (or swing/frame it clearly) with latch, hinges, and coat hook so the 3D porcelain toilet & stainless grab bars are clearly visible in int_08, and add a glowing linear/recessed ceiling light fixture; (b) replace the featureless monolithic blotchy-brown vanity box in int_08b with an ADA open knee-clearance apron + chrome P-trap/supply pipes (or paneled cabinet doors + dark toe-kick), deepen the recessed sink basins with crisp chrome gooseneck faucets/drains, and move the paper-towel dispenser clear of the corner."
+    },
+    {
+      "id": "INT-R2-4",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Sparse Storage Vault (int_09), primitive AV chair/console/HVAC box (int_10), bare corridor walls & blank music score",
+      "details": "(a) In int_09, fill the sparse storage vault with recognizable stage gear: stacked folding-chair cart, nested concert risers, coiled XLR cable reels on wall hooks, music-stand rack cart, and flight cases w/ corner protectors, latches & casters (upgrade the int_04 corridor road cases with corner hardware/latches/casters too, plus add directional room signs, fire-extinguisher cabinet, EXIT sign, and framed doorway trim/ajar doors); (b) in int_10, replace the flat-slab operator chair backrest with a contoured ergonomic studio chair (curved lumbar back + armrests), add detailed fader tracks/rotary knobs/LED strips on the mixing console, and detail the plain gray HVAC box with recessed access panels, louvers, gauges, bolted pipe flanges/valves, and wall conduit/disconnect boxes; (c) add printed musical staff sheet-music texture to the conductor's stand & piano desk (int_03) and softly contoured/cushioned orchestra chairs (int_01..03)."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": false,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
