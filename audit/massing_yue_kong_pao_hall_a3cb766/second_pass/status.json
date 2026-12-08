@@ -11,8 +11,8 @@
     ],
     "checked_revision": "baseline"
   },
-  "phase": "building",
-  "current_revision": "r01 (internal iteration build; builder frozen at d04a5360, build + iteration renders queued after the 22:10Z restart; repo asset not yet replaced; r02 will be the first official revision)",
+  "phase": "paused",
+  "current_revision": "r02 (first official revision; builder frozen 2026-12-08 01:10Z; its build + official 13 views + matched views job was queued at 01:12Z and cancelled at 01:22Z for the coordinator's pause, re-queue on resume (HANDOFF PAUSED section); r01 was never built, superseded by r02; repo asset not yet replaced)",
   "current_asset_sha256": "b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d",
   "reviews": [],
   "best_score": null,
@@ -23,5 +23,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T18:26:00-05:00"
+  "updated_at": "2026-12-07T20:25:00-05:00"
 }

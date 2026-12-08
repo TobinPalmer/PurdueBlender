@@ -18,3 +18,11 @@ method, not turnkey tools.
 - ptf_proj.py: projects model corners with the fitted m_ptf01 camera.
 
 Numbers and method: modeler_measurements_2.md section 10.
+
+West stair tower check and pixel aspect (modeler_measurements_2.md section 11). The LiDAR and plan scripts
+read relative paths, so run them from `cache/<id>/scratch`:
+- lidar_vprof.py / lidar_uprof_boxA.py: LiDAR height profiles across the west stair tower and box A's west edge.
+- plan_vruns.py / plan_hruns.py: wall runs on the calibrated plan sheet p12.
+- ptf_vp.py: vanishing point of the siding/coursing lines in a photo region (profile sharpness search).
+- ptf_aspect_fit.py, ptf_aspect_fit2.py, ptf_aspect_proj.py: first fits with a horizontal pixel-aspect factor a.
+- ptf_aspect_fit3.py: joint fit (SW wall points + west-face points + box A siding vanishing points), checks held out.

@@ -3,13 +3,23 @@
 Modeler: Opus subagent `84a9606f-6b7f-4dad-9dd0-395bbd8b1654`. Research lead (Gemini, split mode, brief 1.7): `ac0f522a-1295-4fe3-862f-57052d10ef7d`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-claude rules apply (brief 1.8).
 
-## State (2026-12-07 18:25 EST)
-- Phase: building. r01 builder written and frozen (`_r01.py`, `_part2_r01.py`, `_part3_r01.py`; sha12 729271bfc907 / 819d5f358035 / 92a5aacea34f, commit d04a5360). r01 is an internal iteration build (not copied to the repo asset path, not reviewed). No reviews yet.
-- Main-lane tickets queued from my session (2 = the limit): (a) chained r01 driver `tools/build_and_render.py` (build to `cache/<id>/assets/r01_build.blend`, reopen check, 13 iteration views 700 px / 8 samples to `cache/<id>/renders/r01_iter`, matched views to `cache/<id>/renders/r01_matched`); (b) baseline views roof + eye_* into `baseline_next30/` (reads the repo asset, so the repo asset must not change until it has started). Both were re-queued after the 22:10Z server restart; queue position 21-22 of 29 at 23:24Z.
-- Plan: when (b) finishes, freeze `_r02` copies of the working builders (with any fixes from the r01 iteration renders if they are already in) and queue r02 as one job: build + official 13 views (1100 px, 24 samples) into `r02/` + matched views. Then repo asset copy, fresh_open_check (express lane), records, primary review.
+## PAUSED (2026-12-07 20:25 EST, coordinator request to halve running agents)
+- Both queued main-lane jobs were cancelled before they started (jobs_cancelled=2). Nothing of mine is running.
+- Resume point:
+  1. Optional, before (a): finish the PTF p01 aspect camera (modeler_measurements_2.md 11.4). Make `camera_fit/PTF_p01_unsqueezed.jpg`, then change the m_ptf01 entry in `tools/render_matched.py` (2171 x 833, lens 36.84 * 0.737, shift (-0.0407, 0.1629 * 0.737)) and py_compile it. The matched step reads render_matched.py only when it starts.
+  2. Re-queue (a), r02 build + official 13 views + matched views (run from the working copy):
+     `$A=(Get-Location).Path; $CC='C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_yue_kong_pao_hall_a3cb766'; python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_yue_kong_pao_hall_a3cb766 --no-quick --timeout 14400 --wait 21600 --tail 40 -- --python "$A\audit\massing_yue_kong_pao_hall_a3cb766\second_pass\tools\build_and_render.py" -- --out "$CC\assets\r02_build.blend" --builder "$A\modular\buildings\second_pass\build_massing_yue_kong_pao_hall_a3cb766_second_pass_r02.py" --base "$CC\assets\baseline_b7b9c7be7aba.blend" --sp-out "$A\audit\massing_yue_kong_pao_hall_a3cb766\second_pass\r02" --sp-res 1100 --sp-samples 24 --matched-out "$CC\renders\r02_matched" --matched-scale 1.0 --matched-samples 16`
+  3. Re-queue (b), the 5 missing baseline views:
+     `python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_yue_kong_pao_hall_a3cb766 --no-quick --timeout 10800 --wait 21600 --tail 15 -- --python "$A\scripts\second_pass\sp_render.py" -- "$CC\assets\baseline_b7b9c7be7aba.blend" "$A\audit\massing_yue_kong_pao_hall_a3cb766\second_pass\baseline_next30" --views roof,eye_south,eye_north,eye_east,eye_west --collection Asset_massing_yue_kong_pao_hall_a3cb766`
+  4. Then continue with "Next steps" below.
+
+## State (2026-12-07 20:15 EST)
+- Phase: building r02, the first official revision. Builder frozen as `_r02.py`, `_part2_r02.py`, `_part3_r02.py` (sha12 729271bfc907 / dc2beaebb604 / 92a5aacea34f). r01 (`_r01.py` copies, commit d04a5360) was never built: its job died in the 22:10Z and 00:53Z restarts, and r02 contains all of it. No reviews yet.
+- Main-lane tickets (a) and (b) below were queued at 01:12Z and **cancelled at 01:22Z for the pause**; re-queue them (commands in the PAUSED section). (a) `tools/build_and_render.py` for r02: build to `cache/<id>/assets/r02_build.blend`, reopen check, official 13 views (1100 px, 24 samples) into `r02/`, matched views into `cache/<id>/renders/r02_matched`; (b) baseline views roof + eye_* into `baseline_next30/`, rendered from the cache copy of the baseline (same SHA), so the repo asset may change at any time.
+- Plan: when (a) finishes, check the log (DRIVER_ASSET sha, DRIVER_REOPEN, RENDERED), copy the asset to the repo path and to `cache/<id>/assets/r02_<sha12>.blend`, run fresh_open_check + inspect_detail (express lane), make before/after pairs and matched pairs, update change_log/status, commit, then start the primary review.
 - Baseline asset SHA `b7b9c7be7abad3ad2c25588b299330ff721d81bcb47ced1ed2aa6c7d6e04378d` (825,451 B), exact copy in `cache/<id>/assets/baseline_b7b9c7be7aba.blend`.
 - Baseline fresh-open (`baseline_next30/fresh_open_check.json`): scene + collection present, **no AssetRoot**, 363 mesh objects, no libraries/images, every object has a material, world bounds x 13.071..108.377, y -570.277..-507.398, **z -0.065**..18.87 (3 first-pass window frame objects dip below z=0). Baseline renders committed: 8 of 13 views (the other 5 are ticket (b)). Baseline interior cutaways were lost in the restart; not needed (exterior-only; final-revision cutaways are made at the finish).
-- Research: the lead's sources and reference_index.json are in place; I analyse them read-only. My own measurements: `modeler_measurements.md` sections 1-8 (section 8 replaced the lead's side-bay schedule; the lead has not been told yet, planned with the r02 FYI).
+- Research: the lead's sources and reference_index.json are in place; I analyse them read-only. My own measurements: `modeler_measurements.md` sections 1-9 and `modeler_measurements_2.md` sections 10-11 (SW wall from PTF p01; west stair tower check and the PTF p01 pixel aspect). Section 8 replaced the lead's side-bay schedule and section 10 the lead's SW-wall schedule; the lead has not been told yet (planned with the r02 FYI).
 
 ## Key files
 - `modeler_measurements.md`: grid frame (rotation -1.968 deg, origin (14,-570)), simplified GIS ring in (u,v), LiDAR massing heights, south facade and SW wall measurements with methods; estimates marked.
@@ -22,9 +32,9 @@ Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-
 - Everything else (perimeter brick walls, south piers, glazing, roofs, penthouse, lettering, canopy) is first-pass exterior and gets rebuilt.
 
 ## Next steps
-1. Ticket (b) done: check `EXIT_RENDER=0`, commit the 5 baseline views, freeze `_r02` copies, queue the r02 job.
-2. Ticket (a) done: check the driver log (asset SHA, reopen line, INTERIOR_FIX lines, rendered views), contact sheet + matched pairs, note defects, fix them in the working files and the `_r02` copies if the r02 job has not started yet; record the r01 SHA in change_log; commit.
-3. r02 done: copy to the repo asset path + `cache/<id>/assets/r02_<sha12>.blend`, fresh_open_check for that SHA, before/after pairs vs baseline_next30, change_log, status.json in_review, commit, primary review (fresh reviewer, brief section 10 + the skill rule-1 line).
+1. Ticket (b) done: check `EXIT_RENDER=0`, commit the 5 baseline views.
+2. Ticket (a) done: see the plan above; record the r02 SHA in change_log; primary review (fresh reviewer, brief section 10 + the skill rule-1 line).
+3. PTF p01 matched camera: finish the pixel-aspect fit (section 11), then add the un-squeezed reference + camera to `tools/render_matched.py`.
 
 ## Open evidence items
 - Brick colour (photos disagree: salmon/red vs buff/tan; white-balance check planned).
