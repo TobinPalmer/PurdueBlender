@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **61 / 232 buildings verified 10/10 (171 remaining).** Tobin: **57 / 116** (59 remaining, incl. user-handled R1 WALC). Tobin Mac: **4 / 35** (31 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **62 / 232 buildings verified 10/10 (170 remaining).** Tobin: **58 / 116** (58 remaining, incl. user-handled R1 WALC). Tobin Mac: **4 / 35** (31 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **57** | **59** | 49.1% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **58** | **58** | 50.0% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **4** | **31** | 11.4% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **61** | **171** | **26.3%** |
+| **All campus buildings** | **232** | **62** | **170** | **26.7%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -38,47 +38,47 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | User-handled (remaining) |
 | 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | In progress |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
-| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | In progress |
+| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | Remaining |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | **[10.0/10 (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/) |
-| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | In progress |
+| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | Remaining |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | **[10.0/10 (r06)](audit/electrical_engineering/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/electrical_engineering/) |
-| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | In progress |
+| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | Remaining |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | **[10.0/10 (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/) |
-| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | In progress |
+| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | Remaining |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | **[10.0/10 (r07)](audit/beering_hall/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/beering_hall/) |
-| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | In progress |
+| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | Remaining |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | **[10.0/10 (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/) |
-| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | In progress |
+| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | Remaining |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
-| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | In progress |
+| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | Remaining |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |
 | 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | In progress |
 | 19 | [Stone Hall (STON)](modular/buildings/massing_stone_hall_ston_d3f479a.blend) | Tobin | **[10.0/10 (r06)](audit/massing_stone_hall_ston_d3f479a/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/massing_stone_hall_ston_d3f479a/) |
-| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | In progress |
+| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | Remaining |
 | 21 | [Hall of Data Science and AI](modular/buildings/massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | **[10.0/10 (r03)](audit/massing_hall_of_data_science_and_ai_dsai_c8a41cc/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_hall_of_data_science_and_ai_dsai_c8a41cc/) |
-| 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | In progress |
+| 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | Remaining |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | **[10.0/10 (r04)](audit/brown_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/brown_laboratory_of_chemistry/) |
-| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | In progress |
+| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | Remaining |
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | **[10.0/10 (r04)](audit/class_of_1950/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/class_of_1950/) |
-| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | In progress |
+| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | Remaining |
 | 27 | [Grissom Hall](modular/buildings/massing_grissom_hall_01fd0e0.blend) | Tobin | **[10.0/10 (r05)](audit/massing_grissom_hall_01fd0e0/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/massing_grissom_hall_01fd0e0/) |
-| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | In progress |
+| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | Remaining |
 | 29 | [Helen B. Schleman Hall](modular/buildings/massing_schleman_hall_schm_ad4b05b.blend) | Tobin | **[10.0/10 (r05)](audit/massing_schleman_hall_schm_ad4b05b/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/massing_schleman_hall_schm_ad4b05b/) |
-| 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | In progress |
+| 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | Remaining |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | **[10.0/10 (r04)](audit/physics_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/physics_building/) |
-| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | In progress |
+| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | Remaining |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | **[10.0/10 (r05)](audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/) |
-| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | In progress |
+| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | Remaining |
 | 35 | [Wang Hall](modular/buildings/massing_wang_hall_wang_0dac5ab.blend) | Tobin | **[10.0/10 (r02)](audit/massing_wang_hall_wang_0dac5ab/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_wang_hall_wang_0dac5ab/) |
 | 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | Remaining |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | **[10.0/10 (r05)](audit/heine_pharmacy/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/heine_pharmacy/) |
-| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | In progress |
+| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | Remaining |
 | 39 | [University Lutheran Church](modular/buildings/massing_university_lutheran_church_20903f1.blend) | Tobin | **[10.0/10 (r04)](audit/massing_university_lutheran_church_20903f1/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/massing_university_lutheran_church_20903f1/) |
 | 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | Remaining |
 | 41 | [Marriott Hall](modular/buildings/massing_marriot_hall_7cd3eb5.blend) | Tobin | **[10.0/10 (r04)](audit/massing_marriot_hall_7cd3eb5/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/massing_marriot_hall_7cd3eb5/) |
-| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | In progress |
+| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | Remaining |
 | 43 | [Student Health Center (PUSH)](modular/buildings/massing_student_health_center_push_1200c3b.blend) | Tobin | **[10.0/10 (r06)](audit/massing_student_health_center_push_1200c3b/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/massing_student_health_center_push_1200c3b/) |
-| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | In progress |
+| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | Remaining |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | **[10.0/10 (r04)](audit/krannert_building/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/krannert_building/) |
 | 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | Remaining |
 | 47 | [St. Thomas Aquinas Center](modular/buildings/massing_st_thomas_aquinas_5535390.blend) | Tobin | **[10.0/10 (r04)](audit/massing_st_thomas_aquinas_5535390/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/massing_st_thomas_aquinas_5535390/) |
@@ -147,7 +147,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Rossen | Remaining |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | **[10.0/10 (r02)](audit/lyles_porter_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lyles_porter_hall/) |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Rossen | Remaining |
-| 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | In progress |
+| 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | **[10.0/10 (r02)](audit/massing_young_hall_yong_cae1b95/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_young_hall_yong_cae1b95/) |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | **[10.0/10 (r02)](audit/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/) |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | Remaining |
@@ -163,15 +163,15 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Rossen | Remaining |
 | 127 | [Phi Gamma Delta](modular/buildings/massing_house_301837281_58ead22.blend) | Tobin | In progress |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Rossen | Remaining |
-| 129 | [Frances M. Shealy Residence Hall](modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend) | Tobin | Remaining |
+| 129 | [Frances M. Shealy Residence Hall](modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend) | Tobin | In progress |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Rossen | Remaining |
-| 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend) | Tobin | Remaining |
+| 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend) | Tobin | In progress |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Rossen | Remaining |
-| 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | Remaining |
+| 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | In progress |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Rossen | Remaining |
-| 135 | [France A. Córdova Recreational Sports Center](modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | Remaining |
+| 135 | [France A. Córdova Recreational Sports Center](modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | In progress |
 | 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Rossen | Remaining |
-| 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | Remaining |
+| 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | In progress |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | Remaining |
 | 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | Remaining |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Rossen | Remaining |
@@ -200,15 +200,15 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | Remaining |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Tobin Mac | **[10.0/10 (r02)](audit/massing_meredith_hall_4bb4188/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_meredith_hall_4bb4188/) |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | Remaining |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | In progress |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | Remaining |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | Remaining |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | In progress |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | Remaining |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | Remaining |
-| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | In progress |
+| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | Remaining |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | Remaining |
-| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | In progress |
+| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | Remaining |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | Remaining |
-| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Tobin Mac | In progress |
+| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Tobin Mac | Remaining |
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | Remaining |
 | 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Tobin Mac | Remaining |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | Remaining |
