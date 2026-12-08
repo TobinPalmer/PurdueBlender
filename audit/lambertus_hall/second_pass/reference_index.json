@@ -1155,6 +1155,23 @@
    "local_path": "audit/lambertus_hall/second_pass/sources/ennead_int0028_lobby_scale.jpg",
    "design_intent_only": false,
    "notes": "Scale 158.7 px/m from 1.50 m Plan B mullion spacing (238 px)."
+  },
+  {
+   "id": "plan_BC_north_lobby_grid",
+   "kind": "plan crops",
+   "provider": "derived (BSA Plans B & C calibrated 0.5 m PLAN_CAL grid)",
+   "url": null,
+   "page_url": null,
+   "author_license": "derived",
+   "retrieved": "2026-12-08",
+   "capture_date": "2023",
+   "faces_features_spaces": [
+    "Lambertus L1 & L2 North Lobby (x -4.5..16.8, y 25.5..33.2): 8-lite high-bay north glass wall (x -3.15..8.15, zero doors), open L1 lobby under L2 box, fluted slat wall (x 8.15..11.5, y 26.65), ramp & rail (y 26.65..27.75, x 3.95..10.75), 3 benches, east stair risers (x 10.75..11.35), L2 maple/glazed gallery box (x 8.05..11.30, y 26.45..32.30)"
+   ],
+   "viewpoint": "plan (0.5 m red Y / blue X model-frame grid)",
+   "local_path": "audit/lambertus_hall/second_pass/sources/plan_BC_north_lobby_grid.jpg",
+   "design_intent_only": false,
+   "notes": "Resolves REQ 11 (a)-(f) in exact PLAN_CAL / model coordinates."
   }
  ]
 }
