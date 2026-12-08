@@ -2,13 +2,32 @@
 
 Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lead (Gemini Pro) `15f2a75e-8e91-46b0-b386-3a4658a7bc2c`; coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Mode: exterior-only (brief 1.6) + split research (1.7) + think-like-claude (1.8). No per-building branch: the coordinator pushes committed work to master (brief section 3).
 
-## State (2026-12-08 00:55Z)
+## PAUSED (coordinator, 2026-12-08T01:22:28Z; user request to halve running agents)
+
+Exact resume point:
+- All work is committed. Official asset is still r01 (`852e1b35d5f0...`); r04 is frozen and not built yet.
+- Two main-lane jobs were queued at 01:07Z, before the pause, and were left queued (neither was rendering):
+  task-1446 = job A (r04 build + official set + matched + cutaways + swatches), task-1447 = job B (baseline set).
+  No new Blender jobs are queued while paused.
+- On resume: check whether each job ran (log tails `JOBA_DRIVER_EXIT=` / `JOBB_DRIVER_EXIT=` in the task logs,
+  or the outputs `r04/fresh_open_r04.json`, `r04/inspect_r04.json`, the r04 views and `baseline_next30/` renders).
+  - Job A done with exit 0: next step 1 below (post_job_check r04 --copy etc.).
+  - Job A cancelled or never started: compare the official asset SHA with r01 (guard), then re-queue it with the
+    same command from the repo root: `python audit/second_pass_rossen_next30/tools/run_blender.py --building <id>
+    --timeout 14400 --wait 36000 --no-quick -- "<cache>/assets/r01_852e1b35d5f0.blend" --python
+    "audit/<id>/second_pass/tools/driver.py" -- "audit/<id>/second_pass/jobs/jobA_r01_official.json"`
+    (job B: `baseline_99e0f25c9028.blend` and `jobs/jobB_baseline_official.json`).
+  - Job A failed part-way: read the DRIVER_STEP lines; if the build step failed the official asset may still be r01
+    (check the SHA before anything else).
+
+## State (2026-12-08 01:25Z)
 
 - Baseline SHA `99e0f25c9028...`; byte copy `cache/<id>/assets/baseline_99e0f25c9028.blend`; baseline inspect + fresh-open in `baseline_next30/`.
 - Official asset is still r01: SHA `852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452`, 37 objects; byte copy `cache/<id>/assets/r01_852e1b35d5f0.blend`. r01 has iteration renders only; superseded before review.
 - r02 (23:14Z) and r03 (before 00:20Z) were frozen but NEVER BUILT: each was superseded by the next revision while job A was still queued. Frozen files are never edited.
 - r04 = r03 + RESEARCH ANSWER 6, frozen before 00:25Z. Files: `modular/buildings/build_<id>_second_pass_r04.py` + `modular/buildings/second_pass/build_<id>_second_pass_{geom,part2,part3,part4}_r04.py`. SHAs are in change_log.md (r04) and in the job A guard. The working files equal the `_r04` files.
 - r04 pre-build checks: compile, name check, dup check, geom `openings 43 errors []`, express probe `r04/probe_r04.json` (all checks true; AHU 384 v / 224 f closed).
+- Flush F2 window path (never run in a full build) checked by code reading 01:13Z: part 2 passes the three flush windows to sp_kit Wing.opening like any other opening; Wing.opening/build never compare u with the edge length, the part past a notch corner lies over the open notch (no wall there) and _cut_flush cuts the same pockets into the notch infill (exercised by the r04 probe: 2 pocket backs). No crash path found, r04 left unchanged.
 - Main-lane jobs (both `--timeout 14400`). The ~01:06Z server restart cancelled the 22:37Z queue entries (task-641/642, neither had started, no Blender work lost); re-queued 01:07Z, job A 17th of 17, job B 19th of 19:
   - Job A = background task-1446, spec `jobs/jobA_r01_official.json` (filename kept; rewritten atomically 00:43Z for r04). Steps: guard (official == r01 SHA + r04 SHAs) -> r04 build -> fresh-open `r04/fresh_open_r04.json` -> inspect `r04/inspect_r04.json` -> official 13 views in `r04/` -> 11 matched views `r04/matched` (`r04/cams.json`) -> cutaways (`interior_status`, prefix r04) -> LAST swatch panels `r04/swatches` (`jobs/swatches_r04.json`). Prints `JOBA_DRIVER_EXIT=`.
   - Job B = background task-1447, `jobs/jobB_baseline_official.json`: official baseline set -> `baseline_next30/` + baseline cutaways. Prints `JOBB_DRIVER_EXIT=`.
@@ -31,4 +50,3 @@ Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lea
 3. When job B ends: `tools/compare_sheets.py r04 baseline_next30`; check the baseline cutaways.
 4. Then fixes as r05 (review findings + swatch-calibrated colours) in one job; confirmation per brief sections 7 and 10.
 5. Tools: post_job_check.py, colour_runs.py (+colour_compare.py), compare_sheets.py, swatch_measure.py, render_swatches.py, probe_r03_parts.py (`-- <src> <out.json> [suffix]`), probe_swatches.py, guard_sha.py, inspect_asset.py, matched_views.py, cutaways.py, driver.py, stem_measure.py.
-- 2026-12-08T01:12:56Z: code check of the never-run flush F2 window path (r03/r04): part 2 passes the three flush windows to sp_kit Wing.opening like any other opening; Wing.opening/build never compare u with the edge length, the part past a notch corner lies over the open notch (no wall there) and _cut_flush cuts the same pockets into the notch infill (exercised by the r04 probe: 2 pocket backs). No crash path found, r04 left unchanged.
